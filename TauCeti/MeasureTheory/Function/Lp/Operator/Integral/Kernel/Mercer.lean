@@ -12,51 +12,57 @@ import TauCeti.Analysis.InnerProductSpace.Schmidt
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.Algebra.InfiniteSum.Constructions
 import TauCeti.Topology.Algebra.InfiniteSum.UniformTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mercer's theorem
 
-Let `D` be a compact space with a finite Borel measure `μ`, let `𝕜` be `ℝ` or `ℂ`, and let
-`k : D → D → 𝕜` be continuous and positive semidefinite (`Matrix.PosSemidef k`: every finite Gram
-matrix `(k (x i) (x j))` is positive semidefinite). Mercer's theorem states that the integral
-operator `T` of `k` on `L²(μ)` is trace class with `Tr T = ∫ k x x ∂μ`, that its positive
-eigenvalues `a n` have continuous orthonormal eigenfunctions `e n` with `∑ a n = ∫ k x x ∂μ`, and
-that `k x y = ∑ a n * e n x * conj (e n y)` uniformly for `x` and `y` in the support of `μ`, with
-uniformly small absolute tails there. Off the support the expansion can fail: for the point mass
-at `x₀` on a two-point space and the identity kernel, every eigenfunction of positive eigenvalue
-vanishes at the other point `x₁`, while `k x₁ x₁ = 1`. Finitely many or no positive eigenvalues
-are allowed (`a n = 0` from some index on), which covers finite-rank and zero kernels.
+Let $`D` be a compact space with a finite Borel measure $`\mu`, let $`\mathbb{k}` be $`\mathbb{R}`
+or $`\mathbb{C}`, and let $`k : D \to D \to \mathbb{k}` be continuous and positive semidefinite
+({name}`Matrix.PosSemidef` $`k`: every finite Gram matrix $`(k(x(i), x(j)))` is positive
+semidefinite). Mercer's theorem states that the integral operator $`T` of $`k` on $`L^2(\mu)` is
+trace class with $`\operatorname{Tr} T = \int k(x, x) \, d\mu`, that its positive eigenvalues
+$`a(n)` have continuous orthonormal eigenfunctions $`e(n)` with $`\sum a(n) = \int k(x, x) \, d\mu`,
+and that $`k(x, y) = \sum a(n) \, e(n)(x) \, \overline{e(n)(y)}` uniformly for $`x` and $`y` in the
+support of $`\mu`, with uniformly small absolute tails there. Off the support the expansion can
+fail: for the point mass at $`x_0` on a two-point space and the identity kernel, every eigenfunction
+of positive eigenvalue vanishes at the other point $`x_1`, while $`k x_1 x_1 = 1`. Finitely many or
+no positive eigenvalues are allowed ($`a(n) = 0` from some index on), which covers finite-rank and
+zero kernels.
 
 ## Main results
 
-* `Matrix.PosSemidef.mercer_expansion`: Mercer's theorem.
+* {forward}`Matrix.PosSemidef.mercer_expansion`: Mercer's theorem.
 
 ## Implementation notes
 
-The Kolmogorov feature map `Φ` of `k` (`Matrix.PosSemidef.kolmogorovFeature`) represents the
-kernel by inner products, `k x y = ⟪Φ x, Φ y⟫`. With the feature operator
-`J = Φ.featureToLp 𝕜 μ`, the integral operator of `k` is `J J†`, and the covariance `J† J` is a
+The Kolmogorov feature map $`\Phi` of $`k` ({name}`Matrix.PosSemidef.kolmogorovFeature`) represents
+the kernel by inner products, $`k(x, y) = \langle \Phi(x), \Phi(y) \rangle`. With the feature
+operator $`J` given by {name}`ContinuousMap.featureToLp` applied to $`\Phi`, $`\mathbb{k}` and
+$`\mu`, the integral operator of $`k` is $`J J^\dagger`, and the covariance $`J^\dagger J` is a
 compact positive operator. The covariance eigenvectors of positive eigenvalue, enumerated in
-decreasing order of their eigenvalues (`TauCeti.exists_antitone_enumeration`), give Parseval
-expansions of the kernel and its diagonal on the support of `μ`, where the eigenvectors in the
-kernel of `J` are orthogonal to every feature vector
-(`ContinuousMap.inner_eq_zero_of_featureToLp_eq_zero`). Dini's theorem, on the compact support,
-makes the diagonal convergence uniform, and this bounds the absolute tails off the diagonal
-(`TauCeti.exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq`).
+decreasing order of their eigenvalues ({name}`TauCeti.exists_antitone_enumeration`), give Parseval
+expansions of the kernel and its diagonal on the support of $`\mu`, where the eigenvectors in the
+kernel of $`J` are orthogonal to every feature vector
+({name}`ContinuousMap.inner_eq_zero_of_featureToLp_eq_zero`). Dini's theorem, on the compact
+support, makes the diagonal convergence uniform, and this bounds the absolute tails off the diagonal
+({name}`TauCeti.exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq`).
 
 The uniform absolute tail condition is the uniform Cauchy condition for the absolute series
-`∑ |a n| |e n x| |e n y|`; it is weaker than summability of the supremum norms of the summands,
-which Mercer's theorem does not give.
+$`\sum |a(n)| \, |e(n)(x)| \, |e(n)(y)|`; it is weaker than summability of the supremum norms of the
+summands, which Mercer's theorem does not give.
 
 ## References
 
 * J. Mercer, *Functions of positive and negative type, and their connection with the theory of
   integral equations*, Philos. Trans. Roy. Soc. London Ser. A 209 (1909), 415–446.
-* F. Riesz and B. Sz.-Nagy, *Functional Analysis*, Ungar, 1955, § 98.
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* F. Riesz and B. Sz.-Nagy, _Functional Analysis_, Ungar, 1955, § 98.
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, Lemma 4.2.13.
-* Ported from B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>),
-  `CKMA/Analysis/IntegralEquation/Mercer.lean`, `CKMA.mercer_expansion`.
+* Ported from B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`),
+  file CKMA/Analysis/IntegralEquation/Mercer.lean, its Mercer expansion theorem.
 -/
 
 public section
@@ -70,8 +76,8 @@ namespace TauCeti
 
 variable {D H : Type*} [TopologicalSpace D] [CompactSpace D] [NormedAddCommGroup H]
 
-/-- The `n`-th normalized Mercer function `x ↦ (√(a n))⁻¹ ⟪Φ x, u n⟫`. It is zero when
-`a n = 0`. -/
+/-- The {lean}`n`-th normalized Mercer function
+{lean}`fun x : D ↦ (((√(a n))⁻¹ : ℝ) : 𝕜) * ⟪Φ x, u n⟫_𝕜`. It is zero when {lean}`a n = 0`. -/
 private def mercerFunction (𝕜 : Type*) [RCLike 𝕜] [InnerProductSpace 𝕜 H] (Φ : C(D, H))
     (a : ℕ → ℝ) (u : ℕ → H) (n : ℕ) : C(D, 𝕜) :=
   (((√(a n))⁻¹ : ℝ) : 𝕜) • Φ.featureToContinuousMap 𝕜 (u n)
@@ -83,7 +89,7 @@ private theorem mercerFunction_apply (Φ : C(D, H)) (a : ℕ → ℝ) (u : ℕ �
   rw [mercerFunction, smul_apply, ContinuousMap.featureToContinuousMap_apply,
     smul_eq_mul]
 
-/-- The `n`-th Mercer term is `⟪Φ x, u n⟫ * conj ⟪Φ y, u n⟫`. -/
+/-- The {lean}`n`-th Mercer term is {lean}`⟪Φ x, u n⟫_𝕜 * conj ⟪Φ y, u n⟫_𝕜`. -/
 private theorem mercerTerm_eq (Φ : C(D, H)) {a : ℕ → ℝ} {u : ℕ → H} {n : ℕ} (ha : 0 ≤ a n)
     (hu : a n = 0 → u n = 0) (x y : D) :
     (a n : 𝕜) * mercerFunction 𝕜 Φ a u n x * conj (mercerFunction 𝕜 Φ a u n y) =
@@ -104,8 +110,8 @@ private theorem toLp_mercerFunction (Φ : C(D, H)) (a : ℕ → ℝ) (u : ℕ �
 
 variable [CompleteSpace H]
 
-/-- A Hilbert basis of eigenvectors of the covariance `J† J`, with the eigenvalue of `b i` equal to
-`‖J (b i)‖ ^ 2`. -/
+/-- A Hilbert basis of eigenvectors of the covariance $`J^\dagger J`, with the eigenvalue of $`b(i)`
+equal to $`\|J (b i)\|^2`. -/
 private theorem exists_hilbertBasis_eigen (Φ : C(D, H)) :
     ∃ (ι : Set H) (b : HilbertBasis ι 𝕜 H), ∀ i,
       (Φ.featureToLp 𝕜 μ).adjoint (Φ.featureToLp 𝕜 μ (b i)) =
@@ -115,9 +121,10 @@ private theorem exists_hilbertBasis_eigen (Φ : C(D, H)) :
   exact ⟨ι, b, b.adjoint_apply_apply hT⟩
 
 /-- The eigen-data of Mercer's theorem in the feature space: the positive eigenvalues
-`a n = ‖J (u n)‖ ^ 2` of the covariance `J† J` in decreasing order, padded with zeros, with sum
-`∫ ‖Φ x‖ ^ 2`; eigenvectors `u n`, orthonormal where `a n > 0` and zero where `a n = 0`; and the
-Parseval expansions of `⟪Φ x, Φ y⟫` and `‖Φ x‖ ^ 2` for `x` in the support of `μ`. -/
+$`a n = \|J (u n)\|^2` of the covariance $`J^\dagger J` in decreasing order, padded with zeros, with
+sum $`\int \|\Phi(x)\|^2`; eigenvectors $`u(n)`, orthonormal where $`a(n) > 0` and zero where
+$`a(n) = 0`; and the Parseval expansions of $`\langle \Phi(x), \Phi(y) \rangle` and $`\|\Phi x\|^2`
+for $`x` in the support of {lean}`μ`. -/
 private theorem exists_mercer_data (Φ : C(D, H)) :
     ∃ (a : ℕ → ℝ) (u : ℕ → H), (∀ n, a n = ‖Φ.featureToLp 𝕜 μ (u n)‖ ^ 2) ∧ Antitone a ∧
       HasSum a (∫ x, ‖Φ x‖ ^ 2 ∂μ) ∧ (∀ n, a n = 0 → u n = 0) ∧
@@ -176,7 +183,7 @@ private theorem exists_mercer_data (Φ : C(D, H)) :
     cases h : j n <;> simp [u, Function.comp_def, h, norm_inner_symm (𝕜 := 𝕜) (Φ x)]
 
 /-- The normalized Mercer functions satisfy the eigen-equation of the integral operator of
-`⟪Φ x, Φ y⟫` at every point. -/
+$`\langle \Phi(x), \Phi(y) \rangle` at every point. -/
 private theorem integral_inner_mul_mercerFunction (Φ : C(D, H)) {a : ℕ → ℝ} {u : ℕ → H} {n : ℕ}
     (hu : (Φ.featureToLp 𝕜 μ).adjoint (Φ.featureToLp 𝕜 μ (u n)) = (a n : 𝕜) • u n) (x : D) :
     ∫ y, ⟪Φ x, Φ y⟫_𝕜 * mercerFunction 𝕜 Φ a u n y ∂μ = a n * mercerFunction 𝕜 Φ a u n x := by
@@ -189,7 +196,8 @@ private theorem integral_inner_mul_mercerFunction (Φ : C(D, H)) {a : ℕ → �
   simp only [inner_smul_right]
   ring
 
-/-- The normalized Mercer functions at positive values of `a` are orthonormal in `L²(μ)`. -/
+/-- The normalized Mercer functions at positive values of {lean}`a` are orthonormal in $`L^2(\mu)`.
+-/
 private theorem integral_conj_mercerFunction_mul (Φ : C(D, H)) {a : ℕ → ℝ} {u : ℕ → H} {n m : ℕ}
     (hu : (Φ.featureToLp 𝕜 μ).adjoint (Φ.featureToLp 𝕜 μ (u m)) = (a m : 𝕜) • u m)
     (horth : ⟪u n, u m⟫_𝕜 = if n = m then 1 else 0) (hm : 0 < a m) :
@@ -213,15 +221,17 @@ private theorem integral_conj_mercerFunction_mul (Φ : C(D, H)) {a : ℕ → ℝ
     linear_combination h
   · simp
 
-/-- **Mercer's theorem.** For a continuous positive-semidefinite kernel `k` on a compact
-space with a finite Borel measure `μ`, the integral operator `T` of `k` on `L²(μ)` is trace class
-with `Tr T = ∫ x, k x x ∂μ`; there are eigenvalues `a n ≥ 0`, antitone and summable with
-`∑' n, a n = ∫ x, re (k x x) ∂μ`, and continuous functions `e n`, orthonormal and eigenfunctions
-of the kernel at each positive `a n`, such that `k x y = ∑ n, a n * e n x * conj (e n y)` uniformly
-for `x` and `y` in the support of `μ`, with uniformly small absolute tails there. In particular the
-partial sums converge uniformly on `μ.support ×ˢ μ.support`
-(`HasSumUniformlyOn.tendstoUniformlyOn_finsetRange`), and the series converges pointwise
-(`HasSumUniformlyOn.hasSum`). -/
+/-- *Mercer's theorem.* For a continuous positive-semidefinite kernel {lean}`k` on a compact space
+with a finite Borel measure {lean}`μ`, the integral operator $`T` of {lean}`k` on $`L^2(\mu)` is
+trace class with $`\operatorname{Tr} T = \int k(x, x) \, d\mu(x)`; there are eigenvalues
+$`a n \ge 0`, antitone and summable with
+$`\sum_n a(n) = \int \operatorname{re}(k(x, x)) \, d\mu(x)`, and continuous functions $`e(n)`,
+orthonormal and eigenfunctions of the kernel at each positive $`a(n)`, such that
+$`k(x, y) = \sum_n a(n) \, e(n)(x) \, \overline{e(n)(y)}` uniformly for $`x` and $`y` in the support
+of {lean}`μ`, with uniformly small absolute tails there. In particular the partial sums converge
+uniformly on {lean}`μ.support ×ˢ μ.support`
+({name}`HasSumUniformlyOn.tendstoUniformlyOn_finsetRange`), and the series converges pointwise
+({name}`HasSumUniformlyOn.hasSum`). -/
 theorem _root_.Matrix.PosSemidef.mercer_expansion {k : D → D → 𝕜} (hk : Matrix.PosSemidef k)
     (hc : Continuous fun p : D × D ↦ k p.1 p.2) (μ : Measure D) [IsFiniteMeasure μ] :
     ∃ (a : ℕ → ℝ) (e : ℕ → C(D, 𝕜)) (T : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ),

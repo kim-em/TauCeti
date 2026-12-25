@@ -9,13 +9,15 @@ public import TauCeti.Order.SmallestArgmin
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.Order.Disjointed
 
+set_option doc.verso true
+
 /-!
 # Measurable selection for covers and countable minima
 
-A finite measurable cover of a space admits a measurable choice of a cover index containing
-each point. A countable family of functions attaining its minimum at every point, whose pairwise
-comparison sets are measurable, admits a measurable minimizing selector. For a finite family
-indexed by a linear order, the smallest minimizing index `TauCeti.smallestArgmin` is measurable.
+A finite measurable cover of a space admits a measurable choice of a cover index containing each
+point. A countable family of functions attaining its minimum at every point, whose pairwise
+comparison sets are measurable, admits a measurable minimizing selector. For a finite family indexed
+by a linear order, the smallest minimizing index {name}`TauCeti.smallestArgmin` is measurable.
 -/
 
 public section
@@ -52,10 +54,12 @@ section Selector
 
 variable {X M β : Type*} [MeasurableSpace X] [Countable M] [MeasurableSpace M] [LE β]
 
-/-- **Measurable minimizing selector.** Let `c x m` be indexed by `m` in a countable type, with
-measurable comparison sets `{x | c x m ≤ c x m'}` (for instance, measurable functions into a
-second-countable order-closed space, by `measurableSet_le`), and attaining their minimum at every
-`x`. Then there is a measurable `mh` with `mh x` a minimizer of `c x`. -/
+/-- *Measurable minimizing selector.* Let $`c(x, m)` be indexed by $`m` in a countable type, with
+measurable comparison sets $`\{x \mid c(x, m) \le c(x, m')\}` (for instance, measurable functions
+into a second-countable order-closed space, by
+{name (scope := "Mathlib.MeasureTheory.Constructions.BorelSpace.Order")}`measurableSet_le`), and
+attaining their minimum at every $`x`. Then there is a measurable $`\operatorname{mh}` with
+$`\operatorname{mh}(x)` a minimizer of $`c(x)`. -/
 theorem exists_measurable_forall_le (c : X → M → β)
     (hc : ∀ m m', MeasurableSet {x | c x m ≤ c x m'})
     (hatt : ∀ x, ∃ m, ∀ m', c x m ≤ c x m') :

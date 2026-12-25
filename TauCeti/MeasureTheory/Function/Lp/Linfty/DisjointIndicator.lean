@@ -18,53 +18,59 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded sequences as disjoint step functions in `L∞`
+# Bounded sequences as disjoint step functions in $`L^\infty`
 
-A bounded sequence with values in a normed space defines a bounded Bochner function by placing
-its coordinates on countably many pairwise disjoint measurable sets and using zero elsewhere.
-If every set has positive measure, this gives the linear isometry
-`TauCeti.linftyDisjointIndicatorₗᵢ` from `ℓ∞` into native `L∞`. The sets may have infinite
-measure, and the fibre need not be complete. The series defining the function has at most one
-nonzero term at each point; its finite partial sums need not converge in the `L∞` norm.
+A bounded sequence with values in a normed space defines a bounded Bochner function by placing its
+coordinates on countably many pairwise disjoint measurable sets and using zero elsewhere. If every
+set has positive measure, this gives the linear isometry
+{forward}`TauCeti.linftyDisjointIndicatorₗᵢ` from $`\ell^\infty` into native $`L^\infty`. The sets
+may have infinite measure, and the fibre need not be complete. The series defining the function has
+at most one nonzero term at each point; its finite partial sums need not converge in the $`L^\infty`
+norm.
 
 For cells on which the measure is σ-finite, for instance cells of finite measure, the image
-belongs to `TauCeti.linftySigma`, the endpoint with σ-finite support. This provides disjoint
-sequence-space copies at the infinite exponent, where summation in the norm of `Lᵖ` cannot be
+belongs to {name}`TauCeti.linftySigma`, the endpoint with σ-finite support. This provides disjoint
+sequence-space copies at the infinite exponent, where summation in the norm of $`L^p` cannot be
 used to construct the embedding. Such copies transfer obstructions for operators with
 sequence-space fibres to Bochner fibres.
 
-The pointwise summation formulas use `Pairwise.hasSum_indicator_apply` and
-`Pairwise.tsum_indicator_apply_of_mem`.
+The pointwise summation formulas use {name}`Pairwise.hasSum_indicator_apply` and
+{name}`Pairwise.tsum_indicator_apply_of_mem`.
 
-Such cells exist whenever the space is infinite-dimensional. The scalar space `L∞(μ)` is
-infinite-dimensional exactly when `μ` carries a sequence of pairwise disjoint measurable sets of
-positive measure (`TauCeti.not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint`). Remove one
-such set at a time from a measurable set `u` off which the vanishing classes still form an
-infinite-dimensional space. If no measurable set split `u` into two parts of positive measure,
-every class vanishing off `u` would be almost everywhere constant on `u`
-(`MeasureTheory.AEStronglyMeasurable.exists_ae_eq_const_of_forall_ae_mem_or_ae_notMem`), hence a
-multiple of the indicator of `u`. So some split exists, and the classes living on one of its two
+Such cells exist whenever the space is infinite-dimensional. The scalar space $`L^\infty(\mu)` is
+infinite-dimensional exactly when $`\mu` carries a sequence of pairwise disjoint measurable sets of
+positive measure ({forward}`TauCeti.not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint`).
+Remove one such set at a time from a measurable set $`u` off which the vanishing classes still form
+an infinite-dimensional space. If no measurable set split $`u` into two parts of positive measure,
+every class vanishing off $`u` would be almost everywhere constant on $`u`
+({name}`MeasureTheory.AEStronglyMeasurable.exists_ae_eq_const_of_forall_ae_mem_or_ae_notMem`), hence
+a multiple of the indicator of $`u`. So some split exists, and the classes living on one of its two
 parts still form an infinite-dimensional space. Unlike for finite exponents, the sets may have
-infinite measure, and Mathlib's `MeasureTheory.Measure.IsAtom` does not detect the splits: for a
-measure taking only the values `0` and `∞`, every set of positive measure is an atom.
+infinite measure, and Mathlib's {name}`MeasureTheory.Measure.IsAtom` does not detect the splits: for
+a measure taking only the values $`0` and $`\infty`, every set of positive measure is an atom.
 
-Consequently `ℓ∞(ι; E)` embeds isometrically into `L∞(μ; E)` for countable `ι` whenever scalar
-`L∞(μ)` is infinite-dimensional. When `TauCeti.linftySigma 𝕜 𝕜 μ` is infinite-dimensional, the
-sets can be chosen inside one σ-finite support, so the embedding lands in
-`TauCeti.linftySigma 𝕜 E μ`.
+Consequently $`\ell^\infty(\iota; E)` embeds isometrically into $`L^\infty(\mu; E)` for countable
+$`\iota` whenever scalar $`L^\infty(\mu)` is infinite-dimensional. When the scalar subspace
+{name}`TauCeti.linftySigma` of $`L^\infty(\mu; 𝕜)` is infinite-dimensional, the sets can be chosen
+inside one σ-finite support, so the embedding lands in the subspace {name}`TauCeti.linftySigma` of
+$`L^\infty(\mu; E)`.
 
 ## Main results
 
-* `TauCeti.linftyDisjointIndicatorₗᵢ`: the isometry `ℓ∞(ι; E) → L∞(μ; E)` attached to disjoint
-  sets of positive measure, with image in `TauCeti.linftySigma` for σ-finite cells
-  (`TauCeti.linftyDisjointIndicatorₗᵢ_mem_linftySigma`).
-* `TauCeti.not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint`: infinite dimension of
-  scalar `L∞(μ)` through disjoint sets of positive measure.
-* `TauCeti.exists_linearIsometry_lp_top_Lp_top_of_not_finiteDimensional`,
-  `TauCeti.exists_linearIsometry_lp_top_linftySigma_of_not_finiteDimensional`: copies of `ℓ∞` in
-  infinite-dimensional `L∞` spaces.
+* {forward}`TauCeti.linftyDisjointIndicatorₗᵢ`: the isometry
+  $`\ell^\infty(\iota; E) \to L^\infty(\mu; E)` attached to disjoint sets of positive measure, with
+  image in {name}`TauCeti.linftySigma` for σ-finite cells
+  ({forward}`TauCeti.linftyDisjointIndicatorₗᵢ_mem_linftySigma`).
+* {forward}`TauCeti.not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint`: infinite dimension
+  of scalar $`L^\infty(\mu)` through disjoint sets of positive measure.
+* {forward}`TauCeti.exists_linearIsometry_lp_top_Lp_top_of_not_finiteDimensional`,
+  {forward}`TauCeti.exists_linearIsometry_lp_top_linftySigma_of_not_finiteDimensional`: copies of
+  $`\ell^\infty` in infinite-dimensional $`L^\infty` spaces.
 -/
 
 public noncomputable section
@@ -99,7 +105,7 @@ private theorem linftyDisjointIndicator_memLp (hs : ∀ i, MeasurableSet (s i))
 
 variable (𝕜) in
 /-- Place the coordinates of a bounded sequence on countably many disjoint measurable sets
-of positive measure. This is a linear isometry into `L∞`, even if the cells have infinite
+of positive measure. This is a linear isometry into $`L^\infty`, even if the cells have infinite
 measure. -/
 def linftyDisjointIndicatorₗᵢ (hs : ∀ i, MeasurableSet (s i))
     (hμs : ∀ i, μ (s i) ≠ 0) (hd : Pairwise (Disjoint on s)) :
@@ -170,9 +176,9 @@ theorem linftyDisjointIndicatorₗᵢ_mem_linftySigma (hs : ∀ i, MeasurableSet
 
 section InfiniteDimensional
 
-/-- If no measurable subset splits `u` into two parts of positive measure, the scalar `L∞`
-classes vanishing off `u` are the multiples of the class of its indicator. The set `u` may have
-infinite measure. -/
+/-- If no measurable subset splits {lean}`u` into two parts of positive measure, the scalar
+$`L^\infty` classes vanishing off {lean}`u` are the multiples of the class of its indicator. The set
+{lean}`u` may have infinite measure. -/
 private theorem finiteDimensional_vanishingOn_compl_top {u : Set α} (hu : MeasurableSet u)
     (h : ∀ b ⊆ u, MeasurableSet b → μ b = 0 ∨ μ (u \ b) = 0) :
     FiniteDimensional 𝕜 (Lp.vanishingOn 𝕜 𝕜 ∞ μ uᶜ) := by
@@ -203,9 +209,9 @@ private theorem finiteDimensional_vanishingOn_compl_top {u : Set α} (hu : Measu
   · rw [indicator_of_mem hx, smul_eq_mul, mul_one, h₄ hx]
   · rw [indicator_of_notMem hx, smul_zero, h₃ hx]
 
-/-- One step of the construction: inside a measurable set `u` off which the vanishing scalar `L∞`
-classes form an infinite-dimensional space, there is a set of positive measure whose removal from
-`u` keeps that space infinite-dimensional. -/
+/-- One step of the construction: inside a measurable set {lean}`u` off which the vanishing scalar
+$`L^\infty` classes form an infinite-dimensional space, there is a set of positive measure whose
+removal from {lean}`u` keeps that space infinite-dimensional. -/
 private theorem exists_subset_not_finiteDimensional_vanishingOn_compl_diff_top {u : Set α}
     (hu : MeasurableSet u) (h : ¬ FiniteDimensional 𝕜 (Lp.vanishingOn 𝕜 𝕜 ∞ μ uᶜ)) :
     ∃ s ⊆ u, MeasurableSet s ∧ μ s ≠ 0 ∧
@@ -219,9 +225,9 @@ private theorem exists_subset_not_finiteDimensional_vanishingOn_compl_diff_top {
   · rw [inter_eq_right.2 hbu] at hinter
     exact ⟨u \ b, sdiff_subset, hu.diff hb, hub₀, by rwa [sdiff_sdiff_cancel_left hbu]⟩
 
-/-- **Infinite-dimensional `L∞` spaces.** The scalar space `L∞(μ)` is infinite-dimensional exactly
-when `μ` carries a sequence of pairwise disjoint measurable sets of positive measure. The sets may
-have infinite measure. -/
+/-- *Infinite-dimensional $`L^\infty` spaces.* The scalar space $`L^\infty(\mu)` is
+infinite-dimensional exactly when {lean}`μ` carries a sequence of pairwise disjoint measurable sets
+of positive measure. The sets may have infinite measure. -/
 theorem not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint :
     ¬ FiniteDimensional 𝕜 (Lp 𝕜 ∞ μ) ↔ ∃ s : ℕ → Set α, (∀ n, MeasurableSet (s n)) ∧
       (∀ n, μ (s n) ≠ 0) ∧ Pairwise (Disjoint on s) := by
@@ -248,9 +254,10 @@ theorem not_finiteDimensional_Lp_top_iff_exists_pairwise_disjoint :
 
 variable (E ι)
 
-/-- **Bounded sequences in an infinite-dimensional `L∞`.** If the scalar space `L∞(μ)` is
-infinite-dimensional, then for every countable index type `ι` the sequence space `ℓ∞(ι; E)`
-embeds isometrically into `L∞(μ; E)`, along pairwise disjoint sets of positive measure. -/
+/-- *Bounded sequences in an infinite-dimensional $`L^\infty`.* If the scalar space $`L^\infty(\mu)`
+is infinite-dimensional, then for every countable index type {lean}`ι` the sequence space
+$`\ell^\infty(\iota; E)` embeds isometrically into $`L^\infty(\mu; E)`, along pairwise disjoint sets
+of positive measure. -/
 theorem exists_linearIsometry_lp_top_Lp_top_of_not_finiteDimensional
     (h : ¬ FiniteDimensional 𝕜 (Lp 𝕜 ∞ μ)) :
     Nonempty (lp (fun _ : ι ↦ E) ∞ →ₗᵢ[𝕜] Lp E ∞ μ) := by
@@ -259,10 +266,11 @@ theorem exists_linearIsometry_lp_top_Lp_top_of_not_finiteDimensional
   exact ⟨linftyDisjointIndicatorₗᵢ 𝕜 (fun i ↦ hs (e i)) (fun i ↦ hs₀ (e i))
     fun i j hij ↦ hd (he.ne hij)⟩
 
-/-- **Bounded sequences in an infinite-dimensional `L∞` with σ-finite support.** If the scalar
-space `TauCeti.linftySigma 𝕜 𝕜 μ` is infinite-dimensional, then for every countable index type `ι`
-the sequence space `ℓ∞(ι; E)` embeds isometrically into `TauCeti.linftySigma 𝕜 E μ`, along
-pairwise disjoint sets of positive measure inside a single σ-finite support. -/
+/-- *Bounded sequences in an infinite-dimensional $`L^\infty` with σ-finite support.* If the scalar
+space {lean}`TauCeti.linftySigma 𝕜 𝕜 μ` is infinite-dimensional, then for every countable index type
+{lean}`ι` the sequence space $`\ell^\infty(\iota; E)` embeds isometrically into
+{lean}`TauCeti.linftySigma 𝕜 E μ`, along pairwise disjoint sets of positive measure inside a single
+σ-finite support. -/
 theorem exists_linearIsometry_lp_top_linftySigma_of_not_finiteDimensional
     (h : ¬ FiniteDimensional 𝕜 (linftySigma 𝕜 𝕜 μ)) :
     Nonempty (lp (fun _ : ι ↦ E) ∞ →ₗᵢ[𝕜] linftySigma 𝕜 E μ) := by

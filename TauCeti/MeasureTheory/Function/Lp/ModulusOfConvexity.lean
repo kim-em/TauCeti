@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.Convex.Uniform.Modulus
 public import TauCeti.MeasureTheory.Function.Lp.UniformConvex
 
+set_option doc.verso true
+
 /-!
-# A quantitative modulus of convexity for `Lᵖ`
+# A quantitative modulus of convexity for $`L^p`
 
-For `2 ≤ p < ∞`, Clarkson's inequality gives the closed-unit-ball estimate
+For $`2 \le p < \infty`, Clarkson's inequality gives the closed-unit-ball estimate
 
-`δ(ε) ≥ 1 - (2 ^ p - ε ^ p) ^ (1 / p) / 2`, for `0 ≤ ε ≤ 2`.
+$`\delta(\varepsilon) \ge 1 - (2^p - \varepsilon^p)^{1 / p} / 2`, for $`0 \le \varepsilon \le 2`.
 
-This is the usual bound `1 - (1 - (ε / 2) ^ p) ^ (1 / p)`, expressed without
+This is the usual bound $`1 - (1 - (\varepsilon / 2)^p)^{1 / p}`, expressed without
 moving a scalar through the root. The underlying measure is arbitrary and the target
 may be any normed group satisfying the parallelogram identity, including real and
 complex Hilbert spaces. Neither completeness nor finiteness of the measure is needed.
 
 ## References
 
-* J. A. Clarkson, *Uniformly convex spaces*, Trans. Amer. Math. Soc. 40 (1936), 396–414.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* J. A. Clarkson, _Uniformly convex spaces_, Trans. Amer. Math. Soc. 40 (1936), 396–414.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 4.10.
 -/
 
@@ -36,8 +38,8 @@ namespace MeasureTheory.Lp
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   [InnerProductSpaceable E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Clarkson's quantitative lower bound for the modulus of convexity of `Lᵖ`,
-for `2 ≤ p < ∞` and separation between zero and two. -/
+/-- Clarkson's quantitative lower bound for the modulus of convexity of $`L^p`,
+for $`2 \le p < \infty` and separation between zero and two. -/
 theorem le_modulusOfConvexity (hp : 2 ≤ p) (hp_top : p ≠ ∞) {ε : ℝ}
     (hε : 0 ≤ ε) (hε₂ : ε ≤ 2) :
     1 - (2 ^ p.toReal - ε ^ p.toReal) ^ p.toReal⁻¹ / 2 ≤

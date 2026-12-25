@@ -17,67 +17,73 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.SpanningSets
 import TauCeti.MeasureTheory.Order.Lattice
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norming mixed `L^p_t L^q_x` norms at all exponents
+# Norming mixed $`L^p_t L^q_x` norms at all exponents
 
-Let `F : T → L²(X, E)` be a family of square-integrable functions indexed by a σ-finite measure
-space `T`, for instance a solution `t ↦ u(t)` of an evolution equation. Its mixed norm
+Let $`F : T \to L^2(X, E)` be a family of square-integrable functions indexed by a σ-finite measure
+space $`T`, for instance a solution $`t \mapsto u(t)` of an evolution equation. Its mixed norm
 
-`‖F‖_{L^p_t L^q_x} = ‖t ↦ ‖F t‖_{L^q(X)}‖_{L^p(T)}`
+$`\|F\|_{L^p_t L^q_x} = \|t \mapsto \|F t\|_{L^q(X)}\|_{L^p(T)}`
 
-is written `eLpNorm (fun t ↦ eLpNorm (F t) q μ) p ν`. This file proves the duality bound for
-mixed norms: if
+is written $`\operatorname{eLpNorm}(t \mapsto \operatorname{eLpNorm}(F(t), q, \mu), p, \nu)`. This
+file proves the duality bound for mixed norms: if
 
-`|∫ ⟪F t, G t⟫ dt| ≤ C ‖G‖_{L^{p'}_t L^{q'}_x}`
+$`\left|\int \langle F(t), G(t)\rangle \, dt\right| \le C \|G\|_{L^{p'}_t L^{q'}_x}`
 
-for every bounded `G : T → L²(X, E)` vanishing off a set of finite measure, then
-`‖F‖_{L^p_t L^q_x} ≤ C`, for all Hölder conjugate pairs `(p, p')`, `(q, q')`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`).
-Bounds proved by duality, such as the Strichartz estimates obtained from the `TT*` argument, come
+for every bounded $`G : T \to L^2(X, E)` vanishing off a set of finite measure, then
+$`\|F\|_{L^p_t L^q_x} \le C`, for all Hölder conjugate pairs $`(p, p')`, $`(q, q')`
+({forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`).
+Bounds proved by duality, such as the Strichartz estimates obtained from the $`TT^*` argument, come
 in this tested form, and this theorem turns them into bounds on the mixed norm itself. The
-finiteness of `‖F t‖_q` is not assumed: it follows for almost every `t` when `C < ∞`. The function
-`t ↦ ‖F t‖_q` is almost everywhere measurable
-(`MeasureTheory.AEStronglyMeasurable.aemeasurable_eLpNorm_Lp`).
+finiteness of $`\|F t\|_q` is not assumed: it follows for almost every $`t` when $`C < \infty`. The
+function $`t \mapsto \|F t\|_q` is almost everywhere measurable
+({name}`MeasureTheory.AEStronglyMeasurable.aemeasurable_eLpNorm_Lp`).
 
-Bounds obtained from the `TT*` argument are usually stated against integrable test functions
-`G` with integrable pairing. Bounded test functions of finite-measure support are among them, so
-the same conclusion holds under that hypothesis
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`).
+Bounds obtained from the $`TT^*` argument are usually stated against integrable test functions $`G`
+with integrable pairing. Bounded test functions of finite-measure support are among them, so the
+same conclusion holds under that hypothesis
+({forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`).
 
 ## The argument
 
-The difficulty is to choose, measurably in `t`, a test function `G t` that nearly norms `F t` in
-`L^q`. Each single `h ∈ L²` is normed by test functions `g ∈ L²` in the unit ball of `L^{q'}`
-(`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`). Almost every `F t` lies in a
-separable set `S`, and on `S` countably many test functions suffice
-(`TopologicalSpace.IsSeparable.exists_seq_eLpNorm_eq_iSup_ofReal_re_inner`), because a pointwise
-supremum of continuous functions on the second-countable space `S` is realized by a countable
-subfamily. With such a sequence `gₘ`,
+The difficulty is to choose, measurably in $`t`, a test function $`G(t)` that nearly norms $`F(t)`
+in $`L^q`. Each single $`h \in L^2` is normed by test functions $`g \in L^2` in the unit ball of
+$`L^{q'}` ({name}`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`). Almost every $`F(t)`
+lies in a separable set $`S`, and on $`S` countably many test functions suffice
+({name}`TopologicalSpace.IsSeparable.exists_seq_eLpNorm_eq_iSup_ofReal_re_inner`), because a
+pointwise supremum of continuous functions on the second-countable space $`S` is realized by a
+countable subfamily. With such a sequence $`g_m`,
 
-`‖F t‖_q = supₘ re ⟪F t, gₘ⟫`
+$`\|F(t)\|_q = \sup_m \operatorname{re} \langle F(t), g_m\rangle`
 
-for almost every `t`. For the bound when `p < ∞`, let `φ_N(t) = max_{m < N} (re ⟪F t, gₘ⟫)⁺`, choose
-for each `t` the last index `m < N` attaining the maximum, and test against
-`G t = φ_N(t) ^ (p - 1) gₘ` on a set of finite measure where `‖F t‖₂ ≤ N`. Then
-`re ⟪F t, G t⟫ = φ_N(t) ^ p` and `‖G t‖_{q'} ≤ φ_N(t) ^ (p - 1)`, so the hypothesis gives
-`‖φ_N‖_p ^ p ≤ C ‖φ_N‖_p ^ (p - 1)`, that is `‖φ_N‖_p ≤ C`. Fatou's lemma passes to the limit
-`N → ∞`. For `p = ∞`, testing against `G` supported in a set `A` of finite measure and applying
-the case `p = 1` to the restriction of `ν` to `A` gives `∫_A ‖F t‖_q ≤ C ν(A)` for every such `A`,
-hence `‖F t‖_q ≤ C` for almost every `t`.
+for almost every $`t`. For the bound when $`p < \infty`, let
+$`\varphi_N(t) = \max_{m < N} (\operatorname{re} \langle F(t), g_m\rangle)^+`, choose for each $`t`
+the last index $`m < N` attaining the maximum, and test against $`G t = \varphi_N(t)^{p - 1} g_m` on
+a set of finite measure where $`\|F(t)\|_2 \le N`. Then
+$`\operatorname{re} \langle F(t), G(t)\rangle = \varphi_N(t)^p` and
+$`\|G t\|_{q'} \le \varphi_N(t)^{p - 1}`, so the hypothesis gives
+$`\|\varphi_N\|_p^p \le C \|\varphi_N\|_p^{p - 1}`, that is $`\|\varphi_N\|_p \le C`. Fatou's lemma
+passes to the limit $`N \to \infty`. For $`p = \infty`, testing against $`G` supported in a set $`A`
+of finite measure and applying the case $`p = 1` to the restriction of $`\nu` to $`A` gives
+$`\int_A \|F t\|_q \le C \nu(A)` for every such $`A`, hence $`\|F t\|_q \le C` for almost every
+$`t`.
 
 ## Main declarations
 
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`:
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`:
   the duality bound for mixed norms at all exponents.
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`: the
-  same bound, tested against integrable functions with integrable pairing.
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`:
+  the same bound, tested against integrable functions with integrable pairing.
 
 ## References
 
-* A. Benedek and R. Panzone, *The space `Lᵖ`, with mixed norm*, Duke Math. J. 28 (1961), 301–324,
+* A. Benedek and R. Panzone, _The space $`L^p`, with mixed norm_, Duke Math. J. 28 (1961), 301–324,
   Section 2 (duality of mixed-norm spaces).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3 (Strichartz estimates by duality).
 -/
 
@@ -93,17 +99,20 @@ namespace MeasureTheory.AEStronglyMeasurable
 
 variable {T : Type*} {mT : MeasurableSpace T} {ν : Measure T}
 
-/-- The positive part `t ↦ (re ⟪F t, g⟫)⁺` of the pairing with a fixed `g` is measurable. -/
+/-- The positive part $`t \mapsto (\operatorname{re} \langle F(t), g\rangle)^+` of the pairing with
+a fixed {lean}`g` is measurable. -/
 private theorem measurable_re_inner_toNNReal {F : T → Lp E 2 μ} (hF : StronglyMeasurable F)
     (g : Lp E 2 μ) : Measurable fun t ↦ (RCLike.re ⟪F t, g⟫_𝕜).toNNReal :=
   ((RCLike.continuous_re.comp (continuous_id.inner continuous_const)).comp_stronglyMeasurable
     hF).measurable.real_toNNReal
 
-/-- **Testing against a chosen index.** Let `gₘ` be test functions in the unit ball of `L^{q'}`
-and let `s` be a measurable set of finite measure on which `‖F t‖₂ ≤ R`. Let `φ ≥ 0` and an index
-`ψ` be measurable, with `φ ≤ M` on `s`, `‖g_{ψ(t)}‖₂ ≤ K`, and `re ⟪F t, g_{ψ(t)}⟫ = φ(t)` wherever
-`φ(t) ≠ 0`. Testing against `G t = φ(t) ^ (p - 1) g_{ψ(t)}` on `s ∩ {φ ≠ 0}` bounds `‖1_s φ‖_p`
-by `C`. -/
+/-- *Testing against a chosen index.* Let $`g_m` be test functions in the unit ball of $`L^{q'}` and
+let {lean}`s` be a measurable set of finite measure on which $`\|F(t)\|_2 \le R`. Let
+$`\varphi \ge 0` and an index {lean}`ψ` be measurable, with $`\varphi \le M` on {lean}`s`,
+$`\|g_{\psi(t)}\|_2 \le K`, and $`\operatorname{re} \langle F(t), g_{\psi(t)}\rangle = \varphi(t)`
+wherever $`\varphi(t) \ne 0`. Testing against $`G t = \varphi(t)^{p - 1} g_{\psi(t)}` on
+$`s \cap \{\varphi \ne 0\}` bounds $`\|1_s \varphi\|_p` by {lean}`C`.
+-/
 private theorem eLpNorm_indicator_le_of_re_inner_eq {p p' q' : ℝ≥0∞}
     [hpp : p.HolderConjugate p'] (hp : p ≠ ∞) {F : T → Lp E 2 μ} (hF : StronglyMeasurable F)
     {g : ℕ → Lp E 2 μ} (hg1 : ∀ m, eLpNorm (g m) q' μ ≤ 1) {C : ℝ≥0∞}
@@ -193,10 +202,11 @@ private theorem eLpNorm_indicator_le_of_re_inner_eq {p p' q' : ℝ≥0∞}
   · rw [hG_re, Real.eNorm_eq_ofReal (hu_nonneg t),
       ENNReal.ofReal_rpow_of_nonneg (hu_nonneg t) (by positivity)]
 
-/-- **The truncated testing step.** Let `gₘ` be test functions in the unit ball of `L^{q'}`, let
-`φ_N(t) = max_{m < N} (re ⟪F t, gₘ⟫)⁺`, and let `s` be a measurable set of finite measure on which
-`‖F t‖₂ ≤ R`. Testing against `G t = φ_N(t) ^ (p - 1) gₘ`, where `m < N` is the last index
-attaining the maximum, bounds `‖1_s φ_N‖_p` by `C`. -/
+/-- *The truncated testing step.* Let $`g_m` be test functions in the unit ball of $`L^{q'}`, let
+$`\varphi_N(t) = \max_{m < N} (\operatorname{re} \langle F(t), g_m\rangle)^+`, and let {lean}`s` be
+a measurable set of finite measure on which $`\|F(t)\|_2 \le R`. Testing against
+$`G t = \varphi_N(t)^{p - 1} g_m`, where $`m < N` is the last index attaining the maximum, bounds
+$`\|1_s \varphi_N\|_p` by {lean}`C`. -/
 private theorem eLpNorm_indicator_finsetSup_le {p p' q' : ℝ≥0∞} [hpp : p.HolderConjugate p']
     (hp : p ≠ ∞) {F : T → Lp E 2 μ} (hF : StronglyMeasurable F) {g : ℕ → Lp E 2 μ}
     (hg1 : ∀ m, eLpNorm (g m) q' μ ≤ 1) {C : ℝ≥0∞}
@@ -229,7 +239,8 @@ private theorem eLpNorm_indicator_finsetSup_le {p p' q' : ℝ≥0∞} [hpp : p.H
       exact pos_iff_ne_zero.2 ht
     rw [← hψ t, Real.coe_toNNReal _ (Real.toNNReal_pos.1 h0).le]
 
-/-- The case `p < ∞` of `eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. -/
+/-- The case $`p < \infty` of
+{forward}`eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. -/
 private theorem eLpNorm_eLpNorm_le_of_ne_top [SigmaFinite ν]
     {p p' q q' : ℝ≥0∞} [hpp : p.HolderConjugate p'] [hqq : q.HolderConjugate q'] (hp : p ≠ ∞)
     {F : T → Lp E 2 μ} (hF : AEStronglyMeasurable F ν) {C : ℝ≥0∞}
@@ -283,10 +294,11 @@ private theorem eLpNorm_eLpNorm_le_of_ne_top [SigmaFinite ν]
   exact TauCeti.eLpNorm_ennreal_le_of_ae_tendsto (fun N ↦ (hum N).eNorm.aemeasurable) hΦ
     (Frequently.of_forall fun N ↦ (eLpNorm_eNorm _ (hum N).aestronglyMeasurable).trans_le (hX N))
 
-/-- The case `p = ∞` of `eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. For a
-set `A` of finite measure, testing against `1_A G` and applying the case `p = 1` to the
-restriction of `ν` to `A` gives `∫_A ‖F t‖_q ≤ C ν(A)`. As `A` is arbitrary, `‖F t‖_q ≤ C` for
-almost every `t`. -/
+/-- The case $`p = \infty` of
+{forward}`eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. For a set $`A` of finite
+measure, testing against $`1_A G` and applying the case $`p = 1` to the restriction of {lean}`ν` to
+$`A` gives $`\int_A \|F t\|_q \le C \nu(A)`. As $`A` is arbitrary, $`\|F t\|_q \le C` for almost
+every $`t`. -/
 private theorem eLpNorm_eLpNorm_top_le [SigmaFinite ν] {q q' : ℝ≥0∞}
     [hqq : q.HolderConjugate q'] {F : T → Lp E 2 μ} (hF : AEStronglyMeasurable F ν) {C : ℝ≥0∞}
     (hC : ∀ (G : T → Lp E 2 μ) (s : Set T), ν s ≠ ∞ → (∀ t, t ∉ s → G t = 0) →
@@ -328,16 +340,17 @@ private theorem eLpNorm_eLpNorm_top_le [SigmaFinite ν] {q q' : ℝ≥0∞}
     _ = ν A * eLpNorm (fun t ↦ eLpNorm (G t) q' μ) ∞ (ν.restrict A) := by
         simp [mul_comm]
 
-/-- **Duality for mixed norms.** Let `T` be a σ-finite measure space, let `(p, p')` and `(q, q')`
-be Hölder conjugate pairs, and let `F : T → L²(X, E)` be almost everywhere strongly measurable. If
+/-- *Duality for mixed norms.* Let {lean}`T` be a σ-finite measure space, let $`(p, p')` and
+$`(q, q')` be Hölder conjugate pairs, and let $`F : T \to L^2(X, E)` be almost everywhere strongly
+measurable. If
 
-`|∫ ⟪F t, G t⟫ dt| ≤ C ‖G‖_{L^{p'}_t L^{q'}_x}`
+$`\left|\int \langle F(t), G(t)\rangle \, dt\right| \le C \|G\|_{L^{p'}_t L^{q'}_x}`
 
-for every bounded `G : T → L²(X, E)` vanishing off a set of finite measure, then
+for every bounded $`G : T \to L^2(X, E)` vanishing off a set of finite measure, then
 
-`‖F‖_{L^p_t L^q_x} = ‖t ↦ ‖F t‖_{L^q(X)}‖_{L^p(T)} ≤ C`.
+$`\|F\|_{L^p_t L^q_x} = \|t \mapsto \|F t\|_{L^q(X)}\|_{L^p(T)} \le C`.
 
-In particular `F t ∈ L^q` for almost every `t` as soon as `C < ∞`. -/
+In particular $`F t \in L^q` for almost every $`t` as soon as $`C < \infty`. -/
 theorem eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le [SigmaFinite ν]
     {p p' q q' : ℝ≥0∞} [hpp : p.HolderConjugate p'] [hqq : q.HolderConjugate q']
     {F : T → Lp E 2 μ} (hF : AEStronglyMeasurable F ν) {C : ℝ≥0∞}
@@ -349,16 +362,16 @@ theorem eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le [SigmaFinit
     exact eLpNorm_eLpNorm_top_le hF hC
   · exact eLpNorm_eLpNorm_le_of_ne_top hp hF hC
 
-/-- **Duality for mixed norms, against integrable test functions.** Let `T` be a σ-finite measure
-space, let `(p, p')` and `(q, q')` be Hölder conjugate pairs, and let `F : T → L²(X, E)` be
-almost everywhere strongly measurable. If
+/-- *Duality for mixed norms, against integrable test functions.* Let {lean}`T` be a σ-finite
+measure space, let $`(p, p')` and $`(q, q')` be Hölder conjugate pairs, and let
+$`F : T \to L^2(X, E)` be almost everywhere strongly measurable. If
 
-`|∫ ⟪F t, G t⟫ dt| ≤ C ‖G‖_{L^{p'}_t L^{q'}_x}`
+$`\left|\int \langle F(t), G(t)\rangle \, dt\right| \le C \|G\|_{L^{p'}_t L^{q'}_x}`
 
-for every integrable `G : T → L²(X, E)` for which `t ↦ ⟪F t, G t⟫` is integrable, then
-`‖F‖_{L^p_t L^q_x} ≤ C`. A bounded `G` vanishing off a set of finite measure is integrable, and
-the integral of a non-integrable pairing is zero, so this follows from
-`eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. -/
+for every integrable $`G : T \to L^2(X, E)` for which $`t \mapsto \langle F(t), G(t)\rangle` is
+integrable, then $`\|F\|_{L^p_t L^q_x} \le C`. A bounded $`G` vanishing off a set of finite measure
+is integrable, and the integral of a non-integrable pairing is zero, so this follows from
+{name}`eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_bounded_le`. -/
 theorem eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le [SigmaFinite ν]
     {p p' q q' : ℝ≥0∞} [p.HolderConjugate p'] [q.HolderConjugate q']
     {F : T → Lp E 2 μ} (hF : AEStronglyMeasurable F ν) {C : ℝ≥0∞}

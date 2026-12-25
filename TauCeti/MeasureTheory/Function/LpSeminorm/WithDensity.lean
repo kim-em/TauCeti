@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Scalar multiplication as a change of measure in Lᵖ
 
@@ -29,9 +31,11 @@ variable {α 𝕜 ε : Type*} [MeasurableSpace α]
   [SMul 𝕜 ε] [ContinuousSMul 𝕜 ε] [ENormSMulClass 𝕜 ε]
   {μ : Measure α} {p : ℝ≥0∞}
 
-/-- Scalar multiplication by a coefficient `w` is a change of measure with density `‖w‖ₑ^p`.
-The coefficient may vanish; neither function needs finite Lᵖ norm. For multiplication in a
-normed division ring, take `ε = 𝕜` and rewrite `w • f` with `smul_eq_mul`. -/
+/-- Scalar multiplication by a coefficient {lean}`w` is a change of measure with density
+$`\|w\|_e^p`. The coefficient may vanish; neither function needs finite Lᵖ norm. For multiplication
+in a normed division ring, take $`\varepsilon = \mathbb{k}` and rewrite $`w \cdot f` with
+{name}`smul_eq_mul`.
+-/
 theorem eLpNorm_smul_eq_eLpNorm_withDensity {w : α → 𝕜} {f : α → ε}
     (hw : AEStronglyMeasurable w μ) (hf : AEStronglyMeasurable f μ) (hp : p ≠ ∞) :
     eLpNorm (w • f) p μ =

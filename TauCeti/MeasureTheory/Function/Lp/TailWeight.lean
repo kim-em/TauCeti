@@ -13,23 +13,26 @@ import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Cutoff
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail weights
 
-A *tail weight* with gradient bound `L` (`TauCeti.IsTailWeight`) is a smooth function
-`ψ : E → [0, 1]` whose derivative has operator norm at most `L`. Weighted integrals `∫ ψ ‖g‖²`
-measure the part of a field far from the origin, and localized energy estimates on the whole space
-control them.
+A _tail weight_ with gradient bound $`L` ({forward}`TauCeti.IsTailWeight`) is a smooth function
+$`\psi : E \to [0, 1]` whose derivative has operator norm at most $`L`. Weighted integrals
+$`\int \psi \|g\|^2` measure the part of a field far from the origin, and localized energy estimates
+on the whole space control them.
 
-This file provides multiplication by `ψ` as a bounded symmetric operator on `L²`
-(`TauCeti.IsTailWeight.smulL`, the multiplication operator `MeasureTheory.Lp.multiplicationOperator`
-of the `L^∞` class of `ψ`), the weighted energy `⟪g, ψ g⟫ = ∫ ψ ‖g‖²` and its Cauchy–Schwarz
-inequality, `L^∞` bounds for `ψ` and its gradient, tail weights at every scale `R`, vanishing on
-`B(0, R)` and equal to `1` outside `closedBall 0 (2R)`, with gradient bound a multiple of `1 / R`
-(`TauCeti.exists_forall_isTailWeight`), and the
-vanishing of weighted tails of a fixed integrable function
-(`TauCeti.tendsto_integral_mul_of_isTailWeight`).
+This file provides multiplication by $`\psi` as a bounded symmetric operator on $`L^2`
+({forward}`TauCeti.IsTailWeight.smulL`, the multiplication operator
+{name}`MeasureTheory.Lp.multiplicationOperator` of the $`L^{\infty}` class of $`\psi`), the weighted
+energy $`\langle g, \psi g\rangle = \int \psi \|g\|^2` and its Cauchy–Schwarz inequality,
+$`L^{\infty}` bounds for $`\psi` and its gradient, tail weights at every scale $`R`, vanishing on
+$`B(0, R)` and equal to $`1` outside $`\operatorname{closedBall}(0, 2R)`, with gradient bound a
+multiple of $`1 / R` ({forward}`TauCeti.exists_forall_isTailWeight`), and the vanishing of weighted
+tails of a fixed integrable function ({forward}`TauCeti.tendsto_integral_mul_of_isTailWeight`).
 -/
 
 public section
@@ -44,19 +47,19 @@ open scoped ENNReal InnerProductSpace ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E]
 
-/-- A **tail weight** with gradient bound `L`: a smooth function `ψ : E → [0, 1]` whose derivative
-has operator norm at most `L` everywhere. Localized energy estimates measure the part of a field
-far from the origin through `∫ ψ ‖v‖²`. The predicate itself does not require `ψ` to vanish near
-the origin (`ψ ≡ 1` is a tail weight); the tail weights of `TauCeti.exists_forall_isTailWeight`
-vanish on a large ball and equal `1` far out. -/
+/-- A *tail weight* with gradient bound {lean}`L`: a smooth function $`\psi : E \to [0, 1]` whose
+derivative has operator norm at most {lean}`L` everywhere. Localized energy estimates measure the
+part of a field far from the origin through $`\int \psi \|v\|^2`. The predicate itself does not
+require {lean}`ψ` to vanish near the origin ($`\psi \equiv 1` is a tail weight); the tail weights of
+{forward}`TauCeti.exists_forall_isTailWeight` vanish on a large ball and equal $`1` far out. -/
 structure IsTailWeight (ψ : E → ℝ) (L : ℝ) : Prop where
   /-- A tail weight is smooth. -/
   contDiff : ContDiff ℝ ∞ ψ
   /-- A tail weight is nonnegative. -/
   nonneg (x : E) : 0 ≤ ψ x
-  /-- A tail weight is at most `1`. -/
+  /-- A tail weight is at most $`1`. -/
   le_one (x : E) : ψ x ≤ 1
-  /-- The derivative of a tail weight is bounded by `L`. -/
+  /-- The derivative of a tail weight is bounded by {lean}`L`. -/
   norm_fderiv_le (x : E) : ‖fderiv ℝ ψ x‖ ≤ L
 
 namespace IsTailWeight
@@ -76,14 +79,14 @@ theorem memLp_top : MemLp ψ ∞ μ :=
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Multiplication by a tail weight `ψ`, as a bounded operator on `L²(μ; F)`: the multiplication
-operator of the `L^∞` class of `ψ`. -/
+/-- Multiplication by a tail weight {lean}`ψ`, as a bounded operator on $`L^2(\mu; F)`: the
+multiplication operator of the $`L^{\infty}` class of {lean}`ψ`. -/
 def smulL : Lp F 2 μ →L[ℝ] Lp F 2 μ :=
   Lp.multiplicationOperator ((hψ.memLp_top μ).toLp ψ)
 
 variable {F}
 
-/-- `TauCeti.IsTailWeight.smulL` multiplies pointwise by `ψ`. -/
+/-- {name}`TauCeti.IsTailWeight.smulL` multiplies pointwise by {lean}`ψ`. -/
 theorem coeFn_smulL (g : Lp F 2 μ) : hψ.smulL μ F g =ᵐ[μ] fun x ↦ ψ x • g x := by
   filter_upwards [Lp.multiplicationOperator_ae ((hψ.memLp_top μ).toLp ψ) g,
     (hψ.memLp_top μ).coeFn_toLp] with x h₁ h₂
@@ -93,12 +96,12 @@ section Inner
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
 
-/-- Multiplication by a tail weight is symmetric on `L²`. -/
+/-- Multiplication by a tail weight is symmetric on $`L^2`. -/
 theorem inner_smulL_left (f g : Lp G 2 μ) :
     ⟪hψ.smulL μ G f, g⟫_ℝ = ⟪f, hψ.smulL μ G g⟫_ℝ := by
   rw [smulL, Lp.inner_multiplicationOperator_left, star_trivial]
 
-/-- The weighted energy `⟪f, ψ f⟫` is `∫ ψ ‖f‖²`. -/
+/-- The weighted energy $`\langle f, \psi f\rangle` is $`\int \psi \|f\|^2`. -/
 theorem inner_smulL_self (f : Lp G 2 μ) :
     ⟪f, hψ.smulL μ G f⟫_ℝ = ∫ x, ψ x * ‖f x‖ ^ 2 ∂μ := by
   rw [L2.inner_def]
@@ -118,8 +121,8 @@ theorem inner_smulL_self_le (f : Lp G 2 μ) : ⟪f, hψ.smulL μ G f⟫_ℝ ≤ 
     ((Lp.memLp f).integrable_norm_pow two_ne_zero) (.of_forall fun x ↦ ?_)
   exact mul_le_of_le_one_left (sq_nonneg _) (hψ.le_one x)
 
-/-- **The Cauchy–Schwarz inequality for the weighted pairing:**
-`⟪f, ψ g⟫ ≤ √⟪f, ψ f⟫ √⟪g, ψ g⟫`. -/
+/-- *The Cauchy–Schwarz inequality for the weighted pairing:*
+$`\langle f, \psi g\rangle \le \sqrt{\langle f, \psi f\rangle} \sqrt{\langle g, \psi g\rangle}`. -/
 theorem inner_smulL_le (f g : Lp G 2 μ) :
     ⟪f, hψ.smulL μ G g⟫_ℝ ≤
       √⟪f, hψ.smulL μ G f⟫_ℝ * √⟪g, hψ.smulL μ G g⟫_ℝ := by
@@ -145,13 +148,13 @@ theorem memLp_top_fderiv : MemLp (fderiv ℝ ψ) ∞ μ :=
   memLp_top_of_bound (hψ.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable L
     (.of_forall hψ.norm_fderiv_le)
 
-/-- The gradient `∇ψ` of a tail weight is essentially bounded. -/
+/-- The gradient $`\nabla\psi` of a tail weight is essentially bounded. -/
 theorem memLp_top_gradient : MemLp (gradient ψ) ∞ μ :=
   memLp_top_of_bound (((InnerProductSpace.toDual ℝ E).symm.continuous.comp
     (hψ.contDiff.continuous_fderiv (by simp))).aestronglyMeasurable) L
     (.of_forall fun x ↦ by rw [gradient, LinearIsometryEquiv.norm_map]; exact hψ.norm_fderiv_le x)
 
-/-- The `L^∞` norm of `∇ψ` is at most `L`. -/
+/-- The $`L^{\infty}` norm of $`\nabla\psi` is at most {lean}`L`. -/
 theorem toReal_eLpNorm_gradient_le : (eLpNorm (gradient ψ) ∞ μ).toReal ≤ L := by
   have hL : 0 ≤ L := hψ.bound_nonneg
   refine ENNReal.toReal_le_of_le_ofReal hL ?_
@@ -163,14 +166,14 @@ end FiniteDimensional
 
 end IsTailWeight
 
-/-! ### Tail weights at every scale -/
+/-! ## Tail weights at every scale -/
 
 section Scale
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Tail weights at every scale.** There are a constant `C` and, for every `R > 0`, a tail weight
-`ψ R` with gradient bound `C / R` that vanishes on the ball of radius `R` and equals `1` outside
-the closed ball of radius `2R`. -/
+/-- *Tail weights at every scale.* There are a constant $`C` and, for every $`R > 0`, a tail weight
+$`\psi R` with gradient bound $`C / R` that vanishes on the ball of radius $`R` and equals $`1`
+outside the closed ball of radius $`2R`. -/
 theorem exists_forall_isTailWeight [FiniteDimensional ℝ E] :
     ∃ C : ℝ, ∃ ψ : ℝ → E → ℝ, ∀ R, 0 < R → IsTailWeight (ψ R) (C / R) ∧
       (∀ x, ‖x‖ < R → ψ R x = 0) ∧ ∀ x, 2 * R < ‖x‖ → ψ R x = 1 := by
@@ -187,8 +190,8 @@ theorem exists_forall_isTailWeight [FiniteDimensional ℝ E] :
   · simp only [(hχ1 x hx).eq_of_nhds, sub_self]
   · simp only [(hχ0 x hx).eq_of_nhds, sub_zero]
 
-/-- **The weighted tails of an integrable function vanish:** if tail weights `ψ i` eventually
-vanish at every point, then `∫ ψ i g → 0`. -/
+/-- *The weighted tails of an integrable function vanish:* if tail weights $`\psi i` eventually
+vanish at every point, then $`\int \psi_i g \to 0`. -/
 theorem tendsto_integral_mul_of_isTailWeight {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {ψ : ι → E → ℝ} {L : ι → ℝ} (hψ : ∀ᶠ i in l, IsTailWeight (ψ i) (L i))
     (h0 : ∀ x, ∀ᶠ i in l, ψ i x = 0) {μ : Measure E} {g : E → ℝ} (hg : Integrable g μ) :
@@ -203,8 +206,8 @@ theorem tendsto_integral_mul_of_isTailWeight {ι : Type*} {l : Filter ι} [l.IsC
       exact mul_le_of_le_one_left (norm_nonneg _) (hi.le_one x))
     hg.norm (.of_forall hlim)
 
-/-- The `L²` mass of `g` on a measurable set where the tail weight `ψ` equals `1` is at most its
-mass weighted by `ψ`. -/
+/-- The $`L^2` mass of {lean}`g` on a measurable set where the tail weight {lean}`ψ` equals $`1` is
+at most its mass weighted by {lean}`ψ`. -/
 theorem IsTailWeight.setIntegral_norm_sq_le_integral_mul {ψ : E → ℝ} {L : ℝ}
     (hψ : IsTailWeight ψ L) {μ : Measure E} {G : Type*} [NormedAddCommGroup G] (g : Lp G 2 μ)
     {s : Set E} (hs : MeasurableSet s) (h1 : ∀ x ∈ s, ψ x = 1) :

@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.Lp.Operator.SchurMultiplier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator adjoint of a Schur multiplier
 
-Let `μ` and `ν` be σ-finite measures, with scalars `𝕜 = ℝ` or `ℂ`. For a symbol
-`M ∈ L^∞(μ ⊗ ν)` let `M⋆ ∈ L^∞(ν ⊗ μ)` be its conjugate transpose,
-`M⋆ (y, x) = conj (M (x, y))`, the exponent `∞` case of `TauCeti.adjointKernel`. It is
-multiplicative (`TauCeti.adjointKernel_mul`, `TauCeti.adjointKernel_one`). Taking adjoints of
-operators turns the Schur multiplier with symbol `M` into the one with symbol `M⋆`:
+Let $`\mu` and $`\nu` be σ-finite measures, with scalars $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. For a symbol $`M \in L^{\infty}(\mu \otimes \nu)` let
+$`M^{\star} \in L^{\infty}(\nu \otimes \mu)` be its conjugate transpose,
+$`M^{\star}(y, x) = \operatorname{conj}(M(x, y))`, the exponent $`\infty` case of
+{name}`TauCeti.adjointKernel`. It is multiplicative ({forward}`TauCeti.adjointKernel_mul`,
+{forward}`TauCeti.adjointKernel_one`). Taking adjoints of operators turns the Schur multiplier with
+symbol $`M` into the one with symbol $`M^{\star}`:
 
-`S_M(A)† = S_{M⋆}(A†)`
+$`S_M(A)^{\dagger} = S_{M^{\star}}(A^{\dagger})`
 
-for `A ∈ S₂(L²(ν), L²(μ))` (`TauCeti.adjoint_schurMultiplierOperator`). The adjoint `A†` lies in
-`S₂(L²(μ), L²(ν))`; the statement takes any `B` there with `B = A†` as operators. In kernel form,
-the conjugate transpose of `M · k` is `M⋆ · k⋆` (`TauCeti.adjointKernel_multiplicationOperator`,
-for `k` in any `Lᵖ` with `1 ≤ p`).
+for $`A \in S_2(L^2(\nu), L^2(\mu))` ({forward}`TauCeti.adjoint_schurMultiplierOperator`). The
+adjoint $`A^{\dagger}` lies in $`S_2(L^2(\mu), L^2(\nu))`; the statement takes any $`B` there with
+$`B = A^{\dagger}` as operators. In kernel form, the conjugate transpose of $`M \cdot k` is
+$`M^{\star} \cdot k^{\star}` ({forward}`TauCeti.adjointKernel_multiplicationOperator`, for $`k` in
+any $`L^p` with $`1 \le p`).
 
-This is a different statement from the adjoint of `S_M` for the Hilbert–Schmidt inner product,
-which is `S_{star M}` (`TauCeti.trace_adjoint_schurMultiplierOperator_comp`).
+This is a different statement from the adjoint of $`S_M` for the Hilbert–Schmidt inner product,
+which is $`S_{\operatorname{star}(M)}` ({name}`TauCeti.trace_adjoint_schurMultiplierOperator_comp`).
 
 ## References
 
 * V. Lafforgue and M. de la Salle, *Noncommutative Lp-spaces without the completely bounded
-  approximation property*, Duke Math. J. **160** (2011), 71–116, for Schur multipliers on `S₂`.
+  approximation property*, Duke Math. J. *160* (2011), 71–116, for Schur multipliers on $`S_2`.
 * J. M. Conde-Alonso, A. M. González-Pérez, J. Parcet and E. Tablate, *Schur multipliers in
-  Schatten–von Neumann classes*, Ann. of Math. (2) **198** (2023), 1229–1260, for Schur
-  multipliers on `S₂` and their algebra.
+  Schatten–von Neumann classes*, Ann. of Math. (2) *198* (2023), 1229–1260, for Schur
+  multipliers on $`S_2` and their algebra.
 -/
 
 public section
@@ -51,7 +57,7 @@ section Symbol
 
 variable [SFinite μ] [SFinite ν]
 
-/-- The conjugate transpose of symbols is multiplicative: `(M N)⋆ = M⋆ N⋆`. -/
+/-- The conjugate transpose of symbols is multiplicative: $`(M N)^{\star} = M^{\star} N^{\star}`. -/
 @[simp]
 theorem adjointKernel_mul (M N : Lp 𝕜 ∞ (ν.prod μ)) :
     adjointKernel (M * N) = adjointKernel M * adjointKernel N := by
@@ -63,7 +69,7 @@ theorem adjointKernel_mul (M N : Lp 𝕜 ∞ (ν.prod μ)) :
   simp only [Function.comp_apply, Pi.mul_apply] at h₂ h₅
   rw [h₁, h₂, h₃, h₄, h₅, map_mul]
 
-/-- The conjugate transpose of the constant symbol `1` is `1`. -/
+/-- The conjugate transpose of the constant symbol $`1` is $`1`. -/
 @[simp]
 theorem adjointKernel_one : adjointKernel (1 : Lp 𝕜 ∞ (ν.prod μ)) = 1 := by
   refine Lp.ext ?_
@@ -73,7 +79,8 @@ theorem adjointKernel_one : adjointKernel (1 : Lp 𝕜 ∞ (ν.prod μ)) = 1 := 
   simp only [Function.comp_apply, Pi.one_apply] at h₂ h₃
   rw [h₁, h₂, h₃, map_one]
 
-/-- **The kernel form of the adjoint**: the conjugate transpose of `M · K` is `M⋆ · K⋆`. -/
+/-- *The kernel form of the adjoint*: the conjugate transpose of $`M \cdot K` is
+$`M^{\star} \cdot K^{\star}`. -/
 @[simp]
 theorem adjointKernel_multiplicationOperator {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (M : Lp 𝕜 ∞ (μ.prod ν)) (K : Lp 𝕜 p (μ.prod ν)) :
@@ -88,8 +95,10 @@ end Symbol
 
 variable [SigmaFinite μ] [SigmaFinite ν]
 
-/-- **The adjoint of a Schur multiplier**: `S_M(A)† = S_{M⋆}(A†)`, where `M⋆ (y, x) =
-conj (M (x, y))`, for any `B ∈ S₂(L²(μ), L²(ν))` with `B = A†` as operators. -/
+/-- *The adjoint of a Schur multiplier*: $`S_M(A)^{\dagger} = S_{M^{\star}}(A^{\dagger})`, where
+$`M^{\star}(y, x) = \operatorname{conj}(M(x, y))`, for any $`B \in S_2(L^2(\mu), L^2(\nu))` with
+$`B = A^{\dagger}` as operators.
+-/
 theorem adjoint_schurMultiplierOperator (M : Lp 𝕜 ∞ (μ.prod ν))
     {A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)} {B : SchattenClass 𝕜 2 (Lp 𝕜 2 μ) (Lp 𝕜 2 ν)}
     (h : B.toContinuousLinearMap = ContinuousLinearMap.adjoint A.toContinuousLinearMap) :
@@ -99,8 +108,8 @@ theorem adjoint_schurMultiplierOperator (M : Lp 𝕜 ∞ (μ.prod ν))
     SchattenClass.toContinuousLinearMap_schurMultiplierOperator, adjoint_integralOperatorL2,
     adjointKernel_multiplicationOperator, SchattenClass.kernel_eq_adjointKernel h]
 
-/-- **The adjoint of a Schur multiplier in `S₂`**: if `B = S_M(A)†` and `C = A†` as operators,
-then `B = S_{M⋆}(C)`. -/
+/-- *The adjoint of a Schur multiplier in $`S_2`*: if $`B = S_M(A)^{\dagger}` and $`C = A^{\dagger}`
+as operators, then $`B = S_{M^{\star}}(C)`. -/
 theorem SchattenClass.eq_schurMultiplierOperator_of_adjoint (M : Lp 𝕜 ∞ (μ.prod ν))
     {A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)} {B C : SchattenClass 𝕜 2 (Lp 𝕜 2 μ) (Lp 𝕜 2 ν)}
     (hB : B.toContinuousLinearMap =

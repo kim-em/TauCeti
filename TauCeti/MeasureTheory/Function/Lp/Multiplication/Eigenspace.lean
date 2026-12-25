@@ -7,20 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eigenspaces of `Lᵖ` multiplication operators
+# Eigenspaces of $`L^p` multiplication operators
 
-When an essentially bounded scalar symbol `a : Lp 𝕜 ∞ μ` avoids a scalar `c : 𝕜` almost
-everywhere, `MeasureTheory.Lp.multiplicationOperator a` has trivial `c`-eigenspace on `Lp E p μ`
-(`1 ≤ p ≤ ∞`).
+When an essentially bounded scalar symbol $`a : \operatorname{Lp}(\mathbb{k}, \infty, \mu)` avoids a
+scalar $`c : \mathbb{k}` almost everywhere, {name}`MeasureTheory.Lp.multiplicationOperator` applied
+to $`a` has trivial $`c`-eigenspace on $`\operatorname{Lp}(E, p, \mu)` ($`1 \le p \le \infty`).
 
 ## Main results
 
-* `MeasureTheory.Lp.eq_zero_of_multiplicationOperator_eq_smul`: any `c`-eigenvector vanishes when
-  `∀ᵐ x ∂μ, a x ≠ c`.
-* `MeasureTheory.Lp.not_hasEigenvalue_multiplicationOperator`: `c` is not an eigenvalue of
-  `multiplicationOperator a` when `∀ᵐ x ∂μ, a x ≠ c`.
+* {forward}`MeasureTheory.Lp.eq_zero_of_multiplicationOperator_eq_smul`: any $`c`-eigenvector
+  vanishes when $`\forall^{\mathrm{ae}} x \,\partial\mu,\ a(x) \ne c`.
+* {forward}`MeasureTheory.Lp.not_hasEigenvalue_multiplicationOperator`: $`c` is not an eigenvalue of
+  $`\operatorname{multiplicationOperator}(a)` when
+  $`\forall^{\mathrm{ae}} x \,\partial\mu,\ a(x) \ne c`.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace MeasureTheory.Lp
 variable {α 𝕜 E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- If a symbol `a ∈ Lp 𝕜 ∞ μ` avoids `c` almost everywhere, then `multiplicationOperator a` on
-`Lp E p μ` has trivial `c`-eigenspace. -/
+/-- If a symbol {lean}`(a : Lp 𝕜 ∞ μ)` avoids {lean}`c` almost everywhere, then
+$`\operatorname{multiplicationOperator}(a)` on {lean}`Lp E p μ` has trivial {lean}`c`-eigenspace. -/
 theorem eq_zero_of_multiplicationOperator_eq_smul
     {a : Lp 𝕜 ∞ μ} {c : 𝕜} (ha : ∀ᵐ x ∂μ, a x ≠ c) {f : Lp E p μ}
     (hf : multiplicationOperator a f = c • f) : f = 0 := by
@@ -46,8 +50,8 @@ theorem eq_zero_of_multiplicationOperator_eq_smul
     rw [sub_smul, ← hmul, hsmul, Pi.smul_apply, sub_self]
   exact (smul_eq_zero.mp heq).resolve_left (sub_ne_zero.mpr hne)
 
-/-- If a symbol `a ∈ Lp 𝕜 ∞ μ` avoids `c` almost everywhere, then `c` is not an eigenvalue of
-`multiplicationOperator a` on `Lp E p μ`. -/
+/-- If a symbol {lean}`(a : Lp 𝕜 ∞ μ)` avoids {lean}`c` almost everywhere, then {lean}`c` is not an
+eigenvalue of $`\operatorname{multiplicationOperator}(a)` on {lean}`Lp E p μ`. -/
 theorem not_hasEigenvalue_multiplicationOperator
     (a : Lp 𝕜 ∞ μ) {c : 𝕜} (ha : ∀ᵐ x ∂μ, a x ≠ c) :
     ¬ Module.End.HasEigenvalue (multiplicationOperator (E := E) (p := p) a).toLinearMap c := by

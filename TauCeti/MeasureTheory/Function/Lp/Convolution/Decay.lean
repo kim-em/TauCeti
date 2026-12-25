@@ -12,23 +12,25 @@ import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
 
+set_option doc.verso true
+
 /-!
 # Decay of convolution with broad dilations
 
 On a nonzero finite-dimensional real space, convolution with the mass-preserving dilations
-`k_R(x) = R⁻ᵈ k(R⁻¹ x)` of an integrable scalar kernel tends strongly to zero on Bochner `Lᵖ`
-for `1 < p < ∞`, as `R → ∞`. The kernel may be real or complex and need not have integral zero.
-This estimate allows a shrinking neighbourhood of zero to be removed from Fourier data:
-the removed part corresponds to convolution with a broad kernel.
+$`k_R(x) = R^{-d} k(R^{-1} x)` of an integrable scalar kernel tends strongly to zero on Bochner
+$`L^p` for $`1 < p < \infty`, as $`R \to \infty`. The kernel may be real or complex and need not
+have integral zero. This estimate allows a shrinking neighbourhood of zero to be removed from
+Fourier data: the removed part corresponds to convolution with a broad kernel.
 
-The general convergence criterion first treats kernels bounded in `L¹` whose `Lᵖ` seminorms
-tend to zero. Young's inequality proves convergence on `L¹ ∩ Lᵖ`, and the uniform `Lᵖ` operator
-bound extends it by density. A second density argument removes the `Lᵖ` condition on the
-undilated kernel.
+The general convergence criterion first treats kernels bounded in $`L^1` whose $`L^p` seminorms tend
+to zero. Young's inequality proves convergence on $`L^1 \cap L^p`, and the uniform $`L^p` operator
+bound extends it by density. A second density argument removes the $`L^p` condition on the undilated
+kernel.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.4 (smooth cores and removal of zero frequency).
 -/
 
@@ -45,8 +47,8 @@ variable {𝕜 G X ι : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGrou
   {μ : Measure G} [SFinite μ] [μ.IsAddLeftInvariant] [μ.IsNegInvariant]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Convolution with uniformly `L¹`-bounded kernels whose `Lᵖ` seminorms tend to zero converges
-strongly to zero on `Lᵖ`, for finite `p`. -/
+/-- Convolution with uniformly $`L^1`-bounded kernels whose $`L^p` seminorms tend to zero converges
+strongly to zero on $`L^p`, for finite {lean}`p`. -/
 theorem tendsto_addConvolutionL_of_tendsto_eLpNorm (hp : p ≠ ∞) {l : Filter ι}
     {k : ι → Lp 𝕜 1 μ} {C : ℝ} (hC : ∀ᶠ i in l, ‖k i‖ ≤ C)
     (hk : Tendsto (fun i ↦ eLpNorm (k i) p μ) l (𝓝 0)) (f : Lp X p μ) :
@@ -88,8 +90,8 @@ variable {𝕜 E X ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace
   {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedSpace 𝕜 X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Convolution with the mass-preserving dilations of any `L¹` kernel tends strongly to zero
-on `Lᵖ`, for `1 < p < ∞`, when the positive dilation scales tend to infinity. -/
+/-- Convolution with the mass-preserving dilations of any $`L^1` kernel tends strongly to zero
+on $`L^p`, for $`1 < p < \infty`, when the positive dilation scales tend to infinity. -/
 theorem tendsto_addConvolutionL_dilateLp_atTop (hp : 1 < p) (hp_top : p ≠ ∞)
     {l : Filter ι} {r : ι → ℝ} (hr : ∀ i, 0 < r i) (hlim : Tendsto r l atTop)
     (k : Lp 𝕜 1 μ) (f : Lp X p μ) :
@@ -128,7 +130,7 @@ variable {𝕜 E X : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   [NormedSpace 𝕜 X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- The mass-preserving broad dilations of an integrable real or complex kernel give
-convolution operators converging strongly to zero on Bochner `Lᵖ`, for `1 < p < ∞`. -/
+convolution operators converging strongly to zero on Bochner $`L^p`, for $`1 < p < \infty`. -/
 theorem tendsto_addConvolutionL_inv_pow_finrank_smul_comp_inv_smul_atTop
     {k : E → 𝕜} (hk : Integrable k μ)
     (hp : 1 < p) (hp_top : p ≠ ∞) (f : Lp X p μ) :
@@ -152,7 +154,7 @@ theorem tendsto_addConvolutionL_inv_pow_finrank_smul_comp_inv_smul_atTop
 
 omit [Fact (1 ≤ p)] in
 /-- Convolution with a broad dilation of any integrable scalar kernel tends to zero in the
-`Lᵖ` seminorm for every Bochner `Lᵖ` function, when `1 < p < ∞`. -/
+$`L^p` seminorm for every Bochner $`L^p` function, when $`1 < p < \infty`. -/
 theorem tendsto_eLpNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_atTop
     {k : E → 𝕜} (hk : Integrable k μ)
     (hp : 1 < p) (hp_top : p ≠ ∞) {f : E → X} (hf : MemLp f p μ) :
@@ -169,8 +171,9 @@ theorem tendsto_eLpNorm_convolution_inv_pow_finrank_smul_comp_inv_smul_atTop
     (Lp.coeFn_addConvolutionL_toL1_toLp (hk.inv_pow_finrank_smul_comp_inv_smul r) hf)]
 
 omit [Fact (1 ≤ p)] in
-/-- The broad kernels `εᵈ k(ε ·)` give convolutions tending to zero in `Lᵖ` as `ε → 0⁺`,
-for `1 < p < ∞`. This is the scale convention for removing a shrinking frequency cutoff. -/
+/-- The broad kernels $`\varepsilon^d k(\varepsilon \cdot)` give convolutions tending to zero in
+$`L^p` as $`\varepsilon \to 0^+`, for $`1 < p < \infty`. This is the scale convention for removing a
+shrinking frequency cutoff. -/
 theorem tendsto_eLpNorm_convolution_pow_finrank_smul_comp_smul_nhdsGT_zero
     {k : E → 𝕜} (hk : Integrable k μ)
     (hp : 1 < p) (hp_top : p ≠ ∞) {f : E → X} (hf : MemLp f p μ) :

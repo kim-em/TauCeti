@@ -10,41 +10,51 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 import TauCeti.MeasureTheory.Function.AEEqFun
 public import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The space `L¹ + L^∞`
+# The space $`L^1 + L^{\infty}`
 
-Every `Lᵖ(μ; E)`, `1 ≤ p ≤ ∞`, consists of functions that are the sum of an integrable function and
-an essentially bounded one: split `f` where `‖f‖` exceeds `‖f‖_p` and where it does not
-(`MeasureTheory.Lp.exists_add_ae_eq_of_le_of_le`). The space `L¹ + L^∞` of such sums is therefore a
-common home for all the Lebesgue spaces of one measure space, and is where interpolation theory
-places them (Bergh–Löfström, §2.3 and Chapter 5), so that `L^{p₀}` and `L^{p₁}` form a compatible
-couple (`TauCeti.CompatibleCouple.lebesgue`).
+Every $`L^p(\mu; E)`, $`1 \le p \le \infty`, consists of functions that are the sum of an integrable
+function and an essentially bounded one: split $`f` where $`\|f\|` exceeds $`\|f\|_p` and where it
+does not ({name}`MeasureTheory.Lp.exists_add_ae_eq_of_le_of_le`). The space $`L^1 + L^{\infty}` of
+such sums is therefore a common home for all the Lebesgue spaces of one measure space, and is where
+interpolation theory places them (Bergh–Löfström, §2.3 and Chapter 5), so that $`L^{p_0}` and
+$`L^{p_1}` form a compatible couple
+({name (scope := "TauCeti.Analysis.Normed.Interpolation.Lebesgue")}`TauCeti.CompatibleCouple.lebesgue`).
 
-It is realised as the sum space of the compatible couple `(L¹, L^∞)`
-(`TauCeti.CompatibleCouple.l1Linfty`), whose ambient space is `α →ₘ[μ] E` with the indiscrete
-topology (`TauCeti.L1AddLinfty.Ambient`): the quotient of the `ℓ¹` product `L¹ × L^∞` by the pairs
-`(g, h)` with `g + h = 0` almost everywhere. That subspace is closed, because convergence in `L¹`
-and in `L^∞` both imply convergence in measure, whose limits are unique almost everywhere
-(`TauCeti.CompatibleCouple.isClosed_sumKer_l1Linfty`). The quotient is thus a normed space, with
-norm `‖u‖ = inf {‖g‖₁ + ‖h‖_∞ | u = g + h}`, and a Banach space when `E` is complete; the general
-`TauCeti.CompatibleCouple.SumSpace` API applies to it.
+It is realised as the sum space of the compatible couple $`(L^1, L^{\infty})`
+({forward}`TauCeti.CompatibleCouple.l1Linfty`), whose ambient space is the space of
+$`\mu`-almost-everywhere equivalence classes of functions from $`\alpha` to $`E` with the indiscrete
+topology ({forward}`TauCeti.L1AddLinfty.Ambient`): the quotient of the $`\mathcal{l}^1` product
+$`L^1 \times L^{\infty}` by the pairs $`(g, h)` with $`g + h = 0` almost everywhere. That subspace
+is closed, because convergence in $`L^1` and in $`L^{\infty}` both imply convergence in measure,
+whose limits are unique almost everywhere
+({forward}`TauCeti.CompatibleCouple.isClosed_sumKer_l1Linfty`). The quotient is thus a normed space,
+with norm $`\|u\| = \inf \{\|g\|_1 + \|h\|_{\infty} \mid u = g + h\}`, and a Banach space when $`E`
+is complete; the general {name}`TauCeti.CompatibleCouple.SumSpace` API applies to it.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple.l1Linfty 𝕜 E μ`: the couple `(L¹, L^∞)` in `α →ₘ[μ] E`.
-* `TauCeti.L1AddLinfty 𝕜 E μ`: the space `L¹ + L^∞`, the sum space of that couple.
-* `TauCeti.L1AddLinfty.ofLp`: the continuous injective inclusion `Lᵖ → L¹ + L^∞`, of norm at most
-  `2` (`TauCeti.L1AddLinfty.norm_ofLp_le`), equal to the inclusions of the couple for `p = 1` and
-  `p = ∞` (`TauCeti.L1AddLinfty.ofLp_eq_fstToSum`, `TauCeti.L1AddLinfty.ofLp_eq_sndToSum`).
-* `TauCeti.L1AddLinfty.toAEEqFun`: the almost-everywhere class of an element of `L¹ + L^∞`, in
-  terms of which the decompositions `u = g + h` are characterised
-  (`TauCeti.L1AddLinfty.fstToSum_add_sndToSum_eq_iff`), as are the functions representing an
-  element of `L¹ + L^∞` (`TauCeti.L1AddLinfty.exists_toAEEqFun_ae_eq_iff`).
+* {forward}`TauCeti.CompatibleCouple.l1Linfty` (of $`\Bbbk`, $`E` and $`\mu`): the couple
+  $`(L^1, L^{\infty})` in the space $`\alpha \to_m[\mu] E` of almost-everywhere classes.
+* {forward}`TauCeti.L1AddLinfty` (of $`\Bbbk`, $`E` and $`\mu`): the space $`L^1 + L^{\infty}`,
+  the sum space of that couple.
+* {forward}`TauCeti.L1AddLinfty.ofLp`: the continuous injective inclusion
+  $`L^p \to L^1 + L^{\infty}`, of norm at most $`2` ({forward}`TauCeti.L1AddLinfty.norm_ofLp_le`),
+  equal to the inclusions of the couple for $`p = 1` and $`p = \infty`
+  ({forward}`TauCeti.L1AddLinfty.ofLp_eq_fstToSum`,
+  {forward}`TauCeti.L1AddLinfty.ofLp_eq_sndToSum`).
+* {forward}`TauCeti.L1AddLinfty.toAEEqFun`: the almost-everywhere class of an element of
+  $`L^1 + L^{\infty}`, in terms of which the decompositions $`u = g + h` are characterised
+  ({forward}`TauCeti.L1AddLinfty.fstToSum_add_sndToSum_eq_iff`), as are the functions representing
+  an element of $`L^1 + L^{\infty}` ({forward}`TauCeti.L1AddLinfty.exists_toAEEqFun_ae_eq_iff`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §2.3 and §5.1.
 -/
 
@@ -60,11 +70,11 @@ variable (𝕜 E : Type*) {α : Type*} {mα : MeasurableSpace α} (μ : Measure 
 
 namespace L1AddLinfty
 
-/-- The space `α →ₘ[μ] E` of almost-everywhere equivalence classes of strongly measurable
-functions, with the indiscrete topology. It is the ambient space of the couple `(L¹, L^∞)`
-(`TauCeti.CompatibleCouple.l1Linfty`): every linear map into it is continuous, and the closedness
-of the kernel of addition, which this topology does not give, is proved directly
-(`TauCeti.CompatibleCouple.isClosed_sumKer_l1Linfty`). -/
+/-- The space {lean}`α →ₘ[μ] E` of almost-everywhere equivalence classes of strongly measurable
+functions, with the indiscrete topology. It is the ambient space of the couple $`(L^1, L^{\infty})`
+({forward}`TauCeti.CompatibleCouple.l1Linfty`): every linear map into it is continuous, and the
+closedness of the kernel of addition, which this topology does not give, is proved directly
+({forward}`TauCeti.CompatibleCouple.isClosed_sumKer_l1Linfty`). -/
 def Ambient : Type _ :=
   α →ₘ[μ] E
 
@@ -82,7 +92,7 @@ instance : ContinuousAdd (Ambient E μ) :=
 
 variable {E μ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The class of a function of `Lᵖ` in `TauCeti.L1AddLinfty.Ambient`. -/
+/-- The class of a function of $`L^p` in {name}`TauCeti.L1AddLinfty.Ambient`. -/
 def lpToAmbient : Lp E p μ →L[𝕜] Ambient E μ where
   toFun f := (f : α →ₘ[μ] E)
   map_add' _ _ := rfl
@@ -99,14 +109,14 @@ theorem lpToAmbient_injective : Function.Injective (lpToAmbient 𝕜 : Lp E p μ
 
 variable {r s : ℝ≥0∞} [Fact (1 ≤ r)] [Fact (1 ≤ s)]
 
-/-- The sum of the classes of `f` and `g` is the class of `h` exactly when `f + g = h` almost
-everywhere. -/
+/-- The sum of the classes of {lean}`f` and {lean}`g` is the class of {lean}`h` exactly when
+$`f + g = h` almost everywhere. -/
 theorem lpToAmbient_add_lpToAmbient_eq_iff {f : Lp E p μ} {g : Lp E q μ} {h : Lp E r μ} :
     lpToAmbient 𝕜 f + lpToAmbient 𝕜 g = lpToAmbient 𝕜 h ↔ ⇑f + ⇑g =ᵐ[μ] ⇑h :=
   AEEqFun.ext_iff.trans (AEEqFun.coeFn_add (f : α →ₘ[μ] E) g).congr_left
 
-/-- Two sums of classes of `Lᵖ` functions agree exactly when the sums of the functions agree almost
-everywhere. -/
+/-- Two sums of classes of $`L^p` functions agree exactly when the sums of the functions agree
+almost everywhere. -/
 theorem lpToAmbient_add_lpToAmbient_eq_add_iff {f₀ : Lp E p μ} {f₁ : Lp E q μ} {g₀ : Lp E r μ}
     {g₁ : Lp E s μ} :
     lpToAmbient 𝕜 f₀ + lpToAmbient 𝕜 f₁ = lpToAmbient 𝕜 g₀ + lpToAmbient 𝕜 g₁ ↔
@@ -117,9 +127,9 @@ end L1AddLinfty
 
 namespace CompatibleCouple
 
-/-- The couple `(L¹, L^∞)`, with both spaces embedded in the space of almost-everywhere
-equivalence classes `TauCeti.L1AddLinfty.Ambient E μ`. Its sum is `L¹ + L^∞`
-(`TauCeti.L1AddLinfty`). -/
+/-- The couple $`(L^1, L^{\infty})`, with both spaces embedded in the space of almost-everywhere
+equivalence classes {lean}`TauCeti.L1AddLinfty.Ambient E μ`. Its sum is $`L^1 + L^{\infty}`
+({forward}`TauCeti.L1AddLinfty`). -/
 def l1Linfty : CompatibleCouple 𝕜 (Lp E 1 μ) (Lp E ∞ μ) (L1AddLinfty.Ambient E μ) where
   embed₀ := L1AddLinfty.lpToAmbient 𝕜
   embed₁ := L1AddLinfty.lpToAmbient 𝕜
@@ -138,8 +148,9 @@ theorem l1Linfty_embed₁ : (l1Linfty 𝕜 E μ).embed₁ = L1AddLinfty.lpToAmbi
 
 variable (𝕜 E μ)
 
-/-- The pairs `(g, h)` in `L¹ × L^∞` with `g + h = 0` almost everywhere form a closed subspace.
-Convergence in `L¹` and in `L^∞` both imply convergence in measure, whose limits are unique. -/
+/-- The pairs $`(g, h)` in $`L^1 \times L^{\infty}` with $`g + h = 0` almost everywhere form a
+closed subspace. Convergence in $`L^1` and in $`L^{\infty}` both imply convergence in measure, whose
+limits are unique. -/
 instance isClosed_sumKer_l1Linfty :
     IsClosed ((l1Linfty 𝕜 E μ).sumKer : Set (WithLp 1 (Lp E 1 μ × Lp E ∞ μ))) := by
   refine isClosed_of_closure_subset fun x hx => ?_
@@ -161,10 +172,11 @@ instance isClosed_sumKer_l1Linfty :
 
 end CompatibleCouple
 
-/-- The space `L¹ + L^∞` of functions `g + h` with `g ∈ L¹` and `h ∈ L^∞`: the sum space of the
-couple `(L¹, L^∞)` (`TauCeti.CompatibleCouple.l1Linfty`), normed by
-`‖u‖ = inf {‖g‖₁ + ‖h‖_∞ | u = g + h}`, a Banach space when `E` is complete. Every `Lᵖ`,
-`1 ≤ p ≤ ∞`, embeds continuously into it by `TauCeti.L1AddLinfty.ofLp`. -/
+/-- The space $`L^1 + L^{\infty}` of functions $`g + h` with $`g \in L^1` and $`h \in L^{\infty}`:
+the sum space of the couple $`(L^1, L^{\infty})` ({name}`TauCeti.CompatibleCouple.l1Linfty`), normed
+by $`\|u\| = \inf \{\|g\|_1 + \|h\|_{\infty} \mid u = g + h\}`, a Banach space when {lean}`E` is
+complete. Every $`L^p`, $`1 \le p \le \infty`, embeds continuously into it by
+{forward}`TauCeti.L1AddLinfty.ofLp`. -/
 abbrev L1AddLinfty : Type _ :=
   (CompatibleCouple.l1Linfty 𝕜 E μ).SumSpace
 
@@ -174,9 +186,10 @@ open CompatibleCouple
 
 variable {𝕜 E μ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The inclusion `Lᵖ → L¹ + L^∞` for `1 ≤ p ≤ ∞`: `f` is sent to `g + h` for any decomposition
-`f = g + h` with `g ∈ L¹` and `h ∈ L^∞`. It is injective (`TauCeti.L1AddLinfty.ofLp_injective`)
-of norm at most `2` (`TauCeti.L1AddLinfty.norm_ofLp_le`). -/
+/-- The inclusion $`L^p \to L^1 + L^{\infty}` for $`1 \le p \le \infty`: $`f` is sent to $`g + h`
+for any decomposition $`f = g + h` with $`g \in L^1` and $`h \in L^{\infty}`. It is injective
+({forward}`TauCeti.L1AddLinfty.ofLp_injective`) of norm at most $`2`
+({forward}`TauCeti.L1AddLinfty.norm_ofLp_le`). -/
 def ofLp : Lp E p μ →L[𝕜] L1AddLinfty 𝕜 E μ :=
   (l1Linfty 𝕜 E μ).toSum (lpToAmbient 𝕜 : Lp E p μ →L[𝕜] Ambient E μ) 2 fun f => by
     -- Split `f` where `‖f‖` exceeds `‖f‖_p` and where it does not.
@@ -204,12 +217,14 @@ theorem ofLp_eq_ofLp_iff {q : ℝ≥0∞} [Fact (1 ≤ q)] {f : Lp E p μ} {g : 
 theorem ofLp_injective : Function.Injective (ofLp : Lp E p μ → L1AddLinfty 𝕜 E μ) :=
   toSum_injective _ _ _ _ (lpToAmbient_injective 𝕜)
 
-/-- On `L¹`, the inclusion into `L¹ + L^∞` is the inclusion of the first space of the couple. -/
+/-- On $`L^1`, the inclusion into $`L^1 + L^{\infty}` is the inclusion of the first space of the
+couple. -/
 theorem ofLp_eq_fstToSum (f : Lp E 1 μ) :
     (ofLp f : L1AddLinfty 𝕜 E μ) = (l1Linfty 𝕜 E μ).fstToSum f :=
   sumSpace_ext _ (by simp)
 
-/-- On `L^∞`, the inclusion into `L¹ + L^∞` is the inclusion of the second space of the couple. -/
+/-- On $`L^{\infty}`, the inclusion into $`L^1 + L^{\infty}` is the inclusion of the second space of
+the couple. -/
 theorem ofLp_eq_sndToSum (f : Lp E ∞ μ) :
     (ofLp f : L1AddLinfty 𝕜 E μ) = (l1Linfty 𝕜 E μ).sndToSum f :=
   sumSpace_ext _ (by simp)
@@ -223,10 +238,10 @@ theorem norm_ofLp_top_le (f : Lp E ∞ μ) : ‖(ofLp f : L1AddLinfty 𝕜 E μ)
   exact norm_sndToSum_le _ f
 
 variable (𝕜) in
-/-- The almost-everywhere class of a function of `L¹ + L^∞`: the embedding of the sum space into
-the ambient space `α →ₘ[μ] E` of the couple `(L¹, L^∞)`. It is injective
-(`TauCeti.L1AddLinfty.toAEEqFun_injective`) and sends `f ∈ Lᵖ` to its class
-(`TauCeti.L1AddLinfty.toAEEqFun_ofLp`). -/
+/-- The almost-everywhere class of a function of $`L^1 + L^{\infty}`: the embedding of the sum space
+into the ambient space {lean}`α →ₘ[μ] E` of the couple $`(L^1, L^{\infty})`. It is injective
+({forward}`TauCeti.L1AddLinfty.toAEEqFun_injective`) and sends $`f \in L^p` to its class
+({forward}`TauCeti.L1AddLinfty.toAEEqFun_ofLp`). -/
 def toAEEqFun : L1AddLinfty 𝕜 E μ →ₗ[𝕜] α →ₘ[μ] E where
   -- `Ambient E μ` is by definition `α →ₘ[μ] E`, with the same additive group and module
   -- structures (only the topology differs), so the embedding is read in `α →ₘ[μ] E` as it is.
@@ -250,8 +265,8 @@ theorem toAEEqFun_fstToSum (g : Lp E 1 μ) : toAEEqFun 𝕜 ((l1Linfty 𝕜 E μ
 theorem toAEEqFun_sndToSum (h : Lp E ∞ μ) : toAEEqFun 𝕜 ((l1Linfty 𝕜 E μ).sndToSum h) = h := by
   rw [← ofLp_eq_sndToSum, toAEEqFun_ofLp]
 
-/-- A pair `(g, h)` in `L¹ × L^∞` decomposes an element `u` of `L¹ + L^∞` exactly when `g + h` is
-almost everywhere equal to `u`. -/
+/-- A pair $`(g, h)` in $`L^1 \times L^{\infty}` decomposes an element {lean}`u` of
+$`L^1 + L^{\infty}` exactly when $`g + h` is almost everywhere equal to {lean}`u`. -/
 theorem fstToSum_add_sndToSum_eq_iff {g : Lp E 1 μ} {h : Lp E ∞ μ} {u : L1AddLinfty 𝕜 E μ} :
     (l1Linfty 𝕜 E μ).fstToSum g + (l1Linfty 𝕜 E μ).sndToSum h = u ↔
       ⇑g + ⇑h =ᵐ[μ] ⇑(toAEEqFun 𝕜 u) := by
@@ -259,8 +274,8 @@ theorem fstToSum_add_sndToSum_eq_iff {g : Lp E 1 μ} {h : Lp E ∞ μ} {u : L1Ad
     toAEEqFun_ofLp, toAEEqFun_ofLp]
   exact AEEqFun.ext_iff.trans (AEEqFun.coeFn_add (g : α →ₘ[μ] E) h).congr_left
 
-/-- A function represents an element of `L¹ + L^∞` exactly when it is almost everywhere the sum of
-a function of `L¹` and a function of `L^∞`. -/
+/-- A function represents an element of $`L^1 + L^{\infty}` exactly when it is almost everywhere the
+sum of a function of $`L^1` and a function of $`L^{\infty}`. -/
 theorem exists_toAEEqFun_ae_eq_iff {f : α → E} :
     (∃ u : L1AddLinfty 𝕜 E μ, ⇑(toAEEqFun 𝕜 u) =ᵐ[μ] f) ↔
       ∃ (g : Lp E 1 μ) (h : Lp E ∞ μ), ⇑g + ⇑h =ᵐ[μ] f := by

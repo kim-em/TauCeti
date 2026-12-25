@@ -10,33 +10,39 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential bounds from multiplier estimates
 
-Multiplication by a function `φ` with `‖φ‖ ≤ C` almost everywhere increases `Lᵖ` seminorms by
-at most a factor `C` (`MeasureTheory.eLpNorm_smul_le_of_ae_norm_le`). Dually, multiplication by
-a function with `R ≤ ‖φ‖` almost everywhere on the support of `f` increases the `Lᵖ` seminorm of
-`f` by at least a factor `R` (`MeasureTheory.ofReal_mul_eLpNorm_le_eLpNorm_smul`).
+Multiplication by a function $`\varphi` with $`\|\varphi\| \le C` almost everywhere increases $`L^p`
+seminorms by at most a factor $`C` ({forward}`MeasureTheory.eLpNorm_smul_le_of_ae_norm_le`). Dually,
+multiplication by a function with $`R \le \|\varphi\|` almost everywhere on the support of $`f`
+increases the $`L^p` seminorm of $`f` by at least a factor $`R`
+({forward}`MeasureTheory.ofReal_mul_eLpNorm_le_eLpNorm_smul`).
 
-Conversely, if multiplication by a function `a` increases `Lᵖ` norms by at most a factor `C`, for
-some exponent `p ≠ 0`, then `a` is essentially bounded by `C`. This file proves two forms of
-this multiplier criterion on a sigma-finite measure space:
+Conversely, if multiplication by a function $`a` increases $`L^p` norms by at most a factor $`C`,
+for some exponent $`p \ne 0`, then $`a` is essentially bounded by $`C`. This file proves two forms
+of this multiplier criterion on a sigma-finite measure space:
 
-* `MeasureTheory.eLpNorm_top_le_of_forall_eLpNorm_indicator_le`: it suffices to test the
+* {forward}`MeasureTheory.eLpNorm_top_le_of_forall_eLpNorm_indicator_le`: it suffices to test the
   estimate on indicators of sets of finite measure, that is, to know
-  `‖a 𝟙_s‖_p ≤ C μ(s) ^ (1 / p)` for all such sets `s` (read as `‖a 𝟙_s‖_∞ ≤ C` when `p = ∞`);
-* `MeasureTheory.eLpNorm_top_le_of_dense_of_eLpNorm_mul_le`: it suffices to test the estimate
-  `‖a f‖_p ≤ C ‖f‖_p` on a dense set of functions `f` in `Lᵖ`, for `1 ≤ p ≤ ∞`.
+  $`\|a 𝟙_s\|_p \le C \mu(s)^{1 / p}` for all such sets $`s` (read as $`\|a 𝟙_s\|_{\infty} \le C`
+  when $`p = \infty`);
+* {forward}`MeasureTheory.eLpNorm_top_le_of_dense_of_eLpNorm_mul_le`: it suffices to test the
+  estimate $`\|a f\|_p \le C \|f\|_p` on a dense set of functions $`f` in $`L^p`, for
+  $`1 \le p \le \infty`.
 
-No integrability of `a` is assumed beyond almost-everywhere strong measurability, and in the
-second form not even that: when `C < ∞` it follows from the estimate. In the second form, an
-indicator is approximated in `Lᵖ` by test functions, a subsequence converges almost everywhere,
-and Fatou's lemma for `Lᵖ` seminorms passes the estimate to the indicator.
+No integrability of $`a` is assumed beyond almost-everywhere strong measurability, and in the
+second form not even that: when $`C < \infty` it follows from the estimate. In the second form, an
+indicator is approximated in $`L^p` by test functions, a subsequence converges almost everywhere,
+and Fatou's lemma for $`L^p` seminorms passes the estimate to the indicator.
 
 A typical application is to trigonometric polynomials on the circle: a function whose
-multiplication operator is bounded on trigonometric polynomials in `L²` is essentially bounded.
-This identifies the operators on circle `L²` commuting with the bilateral shift as the
+multiplication operator is bounded on trigonometric polynomials in $`L^2` is essentially bounded.
+This identifies the operators on circle $`L^2` commuting with the bilateral shift as the
 multiplication operators by essentially bounded symbols.
 -/
 
@@ -49,9 +55,9 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
 
-/-- **Multiplication by an essentially bounded factor.** If `‖φ‖ ≤ C` almost everywhere, then
-multiplying by `φ` scales the `Lᵖ` seminorm by at most `C`. This is the easy converse of the
-multiplier criteria below. -/
+/-- *Multiplication by an essentially bounded factor.* If $`\|\varphi\| \le C` almost everywhere,
+then multiplying by {lean}`φ` scales the $`L^p` seminorm by at most {lean}`C`. This is the easy
+converse of the multiplier criteria below. -/
 theorem eLpNorm_smul_le_of_ae_norm_le {𝕜 F : Type*} [SeminormedAddGroup 𝕜]
     [SeminormedAddGroup F] [SMulZeroClass 𝕜 F] [IsBoundedSMul 𝕜 F] {φ : α → 𝕜}
     (hφ : AEStronglyMeasurable φ μ) {C : ℝ} (hC : ∀ᵐ x ∂μ, ‖φ x‖ ≤ C) (f : α → F)
@@ -76,10 +82,10 @@ theorem eLpNorm_smul_le_of_ae_norm_le {𝕜 F : Type*} [SeminormedAddGroup 𝕜]
   simpa using eLpNorm_le_mul_eLpNorm_of_ae_le_mul'' p
     (aestronglyMeasurable_const.congr_inseparable (h0.mono fun _ hx ↦ hx.symm)) hle
 
-/-- **Multiplication by a factor bounded below on the support.** If `R ≤ ‖φ‖` almost everywhere
-on the set where `f` does not vanish, then multiplying by `φ` scales the `Lᵖ` seminorm of `f` by
-at least `R`. No measurability of `f` is assumed: where `f` does not vanish (and `R > 0`),
-`f = φ⁻¹ • (φ • f)`. -/
+/-- *Multiplication by a factor bounded below on the support.* If $`R \le \|\varphi\|` almost
+everywhere on the set where {lean}`f` does not vanish, then multiplying by {lean}`φ` scales the
+$`L^p` seminorm of {lean}`f` by at least {lean}`R`. No measurability of {lean}`f` is assumed: where
+{lean}`f` does not vanish (and $`R > 0`), $`f = \varphi^{-1} \cdot (\varphi \cdot f)`. -/
 theorem ofReal_mul_eLpNorm_le_eLpNorm_smul {𝕜 F : Type*} [NormedDivisionRing 𝕜]
     [NormedAddCommGroup F] [Module 𝕜 F] [NormSMulClass 𝕜 F] {φ : α → 𝕜}
     (hφ : AEStronglyMeasurable φ μ) {f : α → F} {R : ℝ} (hR : ∀ᵐ x ∂μ, f x ≠ 0 → R ≤ ‖φ x‖)
@@ -113,9 +119,10 @@ theorem ofReal_mul_eLpNorm_le_eLpNorm_smul {𝕜 F : Type*} [NormedDivisionRing 
         rw [← mul_assoc, ← ENNReal.ofReal_mul hR0.le, mul_inv_cancel₀ hR0.ne', ENNReal.ofReal_one,
           one_mul]
 
-/-- **Multiplier criterion, indicator form.** On a sigma-finite measure space, if for some
-exponent `p ≠ 0` every set `s` of finite measure satisfies `‖a 𝟙_s‖_p ≤ C μ(s) ^ (1 / p)`,
-then `a` is essentially bounded by `C`. For `p = ∞` the hypothesis reads `‖a 𝟙_s‖_∞ ≤ C`. -/
+/-- *Multiplier criterion, indicator form.* On a sigma-finite measure space, if for some exponent
+$`p \ne 0` every set $`s` of finite measure satisfies $`\|a 𝟙_s\|_p \le C \mu(s)^{1 / p}`, then
+{lean}`a` is essentially bounded by {lean}`C`. For $`p = \infty` the hypothesis reads
+$`\|a 𝟙_s\|_{\infty} \le C`. -/
 theorem eLpNorm_top_le_of_forall_eLpNorm_indicator_le {ε : Type*} [TopologicalSpace ε]
     [ESeminormedAddMonoid ε] [SigmaFinite μ] {a : α → ε} (ha : AEStronglyMeasurable a μ)
     (hp : p ≠ 0) {C : ℝ≥0∞}
@@ -153,10 +160,11 @@ theorem eLpNorm_top_le_of_forall_eLpNorm_indicator_le {ε : Type*} [TopologicalS
 
 variable {𝕜 : Type*} [NormedRing 𝕜] [NormOneClass 𝕜]
 
-/-- **Multiplier criterion.** On a sigma-finite measure space, if for some exponent `1 ≤ p ≤ ∞`
-multiplication by `a` satisfies `‖a f‖_p ≤ C ‖f‖_p` for all `f` in a dense subset of `Lᵖ`, then
-`a` is essentially bounded by `C`. No measurability of `a` is assumed: when `C < ∞`, the estimate
-makes `a` almost everywhere strongly measurable. -/
+/-- *Multiplier criterion.* On a sigma-finite measure space, if for some exponent
+$`1 \le p \le \infty` multiplication by {lean}`a` satisfies $`\|a f\|_p \le C \|f\|_p` for all $`f`
+in a dense subset of $`L^p`, then {lean}`a` is essentially bounded by {lean}`C`. No measurability of
+{lean}`a` is assumed: when $`C < \infty`, the estimate makes {lean}`a` almost everywhere strongly
+measurable. -/
 theorem eLpNorm_top_le_of_dense_of_eLpNorm_mul_le [SigmaFinite μ] [Fact (1 ≤ p)] {a : α → 𝕜}
     {D : Set (Lp 𝕜 p μ)} (hD : Dense D) {C : ℝ≥0∞}
     (h : ∀ f ∈ D, eLpNorm (a * ⇑f) p μ ≤ C * eLpNorm f p μ) :

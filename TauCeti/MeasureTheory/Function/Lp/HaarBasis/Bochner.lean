@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Banach-valued Haar expansions on the unit interval
 
-The scalar Haar functions, with vector-valued coefficients, expand every Bochner `Lᵖ`
-function for `1 ≤ p < ∞`. The ordered partial sums are dyadic conditional expectations,
-so this convergence includes the endpoint `p = 1` and requires no geometric assumption
+The scalar Haar functions, with vector-valued coefficients, expand every Bochner $`L^p`
+function for $`1 \le p < \infty`. The ordered partial sums are dyadic conditional expectations,
+so this convergence includes the endpoint $`p = 1` and requires no geometric assumption
 on the Banach space. For mean-zero functions the constant term can be omitted.
 
-We use the existing unnormalized Haar functions `haarFun`. The coefficient of a
-cancellative Haar function is half the difference of the averages over its children;
-equivalently it is the integral against that Haar function divided by its support's measure.
-This gives the same projection as the `L²`-normalized Haar convention.
+We use the existing unnormalized Haar functions
+{forward_lean (ns := TauCeti.unitInterval)}`haarFun`. The coefficient of a cancellative Haar
+function is half the difference of the averages over its children; equivalently it is the integral
+against that Haar function divided by its support's measure. This gives the same projection as the
+$`L^2`-normalized Haar convention.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 
@@ -37,9 +41,9 @@ namespace TauCeti.unitInterval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The vector coefficient of the unnormalized Haar function `haarFun n`.
+/-- The vector coefficient of the unnormalized Haar function {lean}`haarFun n`.
 The zeroth coefficient is the mean; a positive coefficient is half the difference
-of the averages over the two children of `dyadicCell n`. -/
+of the averages over the two children of {lean}`dyadicCell n`. -/
 def haarCoeff (f : I → E) (n : ℕ) : E :=
   if n = 0 then ∫ x, f x else
     (2⁻¹ : ℝ) • ((⨍ x in dyadicCell (2 * n), f x) - ⨍ x in dyadicCell (2 * n + 1), f x)
@@ -201,7 +205,7 @@ theorem sum_range_haarFun_smul_haarCoeff_ae_eq_condExp [CompleteSpace E]
   refine (Filter.EventuallyEq.of_eq (funext (sum_range_haarFun_smul_haarCoeff hf hN))).trans ?_
   exact (condExp_dyadicFiltration_ae_eq N hf).symm
 
-/-- Every ordered Haar partial sum is contractive in the Bochner `Lᵖ` seminorm. -/
+/-- Every ordered Haar partial sum is contractive in the Bochner $`L^p` seminorm. -/
 theorem eLpNorm_sum_range_haarFun_smul_haarCoeff_le [CompleteSpace E]
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hf : MemLp f p) (N : ℕ) :
     eLpNorm (fun x ↦ ∑ n ∈ Finset.range N, haarFun n x • haarCoeff f n) p volume ≤
@@ -211,7 +215,7 @@ theorem eLpNorm_sum_range_haarFun_smul_haarCoeff_le [CompleteSpace E]
   · rw [eLpNorm_congr_ae (sum_range_haarFun_smul_haarCoeff_ae_eq_condExp (hf.integrable hp) hN)]
     exact eLpNorm_condExp_le_eLpNorm f hp
 
-/-- The ordered Haar expansion converges in every Bochner `Lᵖ`, `1 ≤ p < ∞`,
+/-- The ordered Haar expansion converges in every Bochner $`L^p`, $`1 \le p < \infty`,
 including the constant coefficient. -/
 theorem tendsto_eLpNorm_sum_range_haarFun_smul_haarCoeff [CompleteSpace E]
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hf : MemLp f p) :
@@ -224,7 +228,7 @@ theorem tendsto_eLpNorm_sum_range_haarFun_smul_haarCoeff [CompleteSpace E]
     ((sum_range_haarFun_smul_haarCoeff_ae_eq_condExp (hf.integrable hp1) hN).symm.sub
       Filter.EventuallyEq.rfl)
 
-/-- For a mean-zero Bochner `Lᵖ` function the cancellative Haar expansion alone converges. -/
+/-- For a mean-zero Bochner $`L^p` function the cancellative Haar expansion alone converges. -/
 theorem tendsto_eLpNorm_sum_Ico_haarFun_smul_haarCoeff [CompleteSpace E]
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hf : MemLp f p) (hmean : ∫ x, f x = 0) :
     Tendsto (fun N ↦ eLpNorm

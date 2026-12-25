@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.Lp.WeakLp.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Grothendieck.Basic
 import TauCeti.MeasureTheory.Function.Lp.AverageProduct
 
+set_option doc.verso true
+
 /-!
 # Averaging over a probability factor in weak Lebesgue spaces
 
@@ -18,11 +20,11 @@ continuous linear retract of the weak Lebesgue space on the product.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Lemma 6.6 and Corollary 6.9.
-  <https://resolver.tudelft.nl/uuid:fbb37593-56dd-46ce-af07-92689af74d77>
+  {url}`https://resolver.tudelft.nl/uuid:fbb37593-56dd-46ce-af07-92689af74d77`
 * Adapted from the author's Apache-2.0 Lean formalization.
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`
 -/
 
 public section

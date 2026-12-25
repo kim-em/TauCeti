@@ -11,53 +11,65 @@ public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjoints and compositions of integral operators on `L²`
+# Adjoints and compositions of integral operators on $`L^2`
 
-Let `K : α → β → (F →L[𝕜] G)` be a kernel between Hilbert spaces whose operator-norm row and
-column integrals are bounded, so that by Schur's test `TauCeti.integralOperatorLp K 2` is a bounded
-operator `T : L²(ν; F) → L²(μ; G)`. This file identifies the Hilbert space adjoint of `T`, and the
-composition of one such operator with the adjoint of another, as integral operators.
+Let $`K`, assigning to $`x \in \alpha` and $`y \in \beta` a continuous $`\Bbbk`-linear map
+$`K(x, y)` from $`F` to $`G`, be a kernel between Hilbert spaces whose operator-norm row and column
+integrals are bounded, so that by Schur's test {name}`TauCeti.integralOperatorLp` applied to $`K`
+and $`2` is a bounded operator $`T : L^2(\nu; F) \to L^2(\mu; G)`. This file identifies the Hilbert
+space adjoint of $`T`, and the composition of one such operator with the adjoint of another, as
+integral operators.
 
-* The adjoint `T†` is the integral operator with the adjoint kernel `(y, x) ↦ (K x y)†`
-  (`TauCeti.adjoint_integralOperatorLp`).
-* For kernels `K₁ : α → β → (F →L[𝕜] G)` and `K₂ : α → γ → (E →L[𝕜] G)` with the same target
-  space, `T₂† ∘ T₁` is the integral operator with the kernel
-  `(z, y) ↦ ∫ x, (K₂ x z)† ∘ K₁ x y ∂μ`, whenever that kernel again has bounded row and column
-  integrals (`TauCeti.adjoint_comp_integralOperatorLp`). Symmetrically, for kernels with the same
-  source space, `T₁ ∘ T₂†` has the kernel `(x, z) ↦ ∫ y, K₁ x y ∘ (K₂ z y)† ∂ν`
-  (`TauCeti.integralOperatorLp_comp_adjoint`).
-* More generally, on a proper metric measure space, let `T : L²(V; H) → L²(V; K)` be a bounded
-  operator that is integration against a kernel `k` only away from the support of its argument.
-  If `k` is bounded away from the diagonal, then `T†` is integration against the adjoint kernel
-  `(x, z) ↦ (k z x)†` away from the support of its argument
-  (`ContinuousLinearMap.ae_adjoint_apply_eq_integral`). No integral bound on `k` is needed, so
-  this applies to singular integral operators.
+* The adjoint $`T^\dagger` is the integral operator with the adjoint kernel
+  $`(y, x) \mapsto K(x, y)^\dagger` ({forward}`TauCeti.adjoint_integralOperatorLp`).
+* For kernels $`K_1` on $`\alpha \times \beta` and $`K_2` on $`\alpha \times \gamma` whose values
+  are continuous $`\Bbbk`-linear maps $`F \to G` and $`E \to G` respectively, so with the same
+  target space, $`T_2^\dagger \circ T_1` is the integral operator with the kernel
+  $`(z, y) \mapsto \int K_2(x, z)^\dagger \circ K_1(x, y) \, d\mu(x)`, whenever that kernel again
+  has bounded row and column integrals ({forward}`TauCeti.adjoint_comp_integralOperatorLp`).
+  Symmetrically, for kernels with the same source space, $`T_1 \circ T_2^\dagger` has the kernel
+  $`(x, z) \mapsto \int K_1(x, y) \circ K_2(z, y)^\dagger \, d\nu(y)`
+  ({forward}`TauCeti.integralOperatorLp_comp_adjoint`).
+* More generally, on a proper metric measure space, let $`T : L^2(V; H) \to L^2(V; K)` be a bounded
+  operator that is integration against a kernel $`k` only away from the support of its argument. If
+  $`k` is bounded away from the diagonal, then $`T^\dagger` is integration against the adjoint
+  kernel $`(x, z) \mapsto k(z, x)^\dagger` away from the support of its argument
+  ({forward}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`). No integral bound on $`k` is
+  needed, so this applies to singular integral operators.
 
-The composed kernels are integrals of operators, not of their norms, so cancellation inside them
-can make them much smaller than the products of `‖K₁‖` and `‖K₂‖`. Combined with Schur's test
-`TauCeti.norm_integralOperatorLp_le`, these identities bound the two quantities `‖Tᵢ† ∘ Tⱼ‖` and
-`‖Tᵢ ∘ Tⱼ†‖` entering the Cotlar–Stein almost-orthogonality lemma
-`TauCeti.norm_sum_le_of_almost_orthogonal` in terms of the kernels of the pieces `Tᵢ`. This is
-how the phase-space pieces of a pseudodifferential operator are shown to be almost orthogonal in
-the proof of the Calderón–Vaillancourt theorem.
+The composed kernels are integrals of operators, not of their norms, so cancellation inside them can
+make them much smaller than the products of $`\|K_1\|` and $`\|K_2\|`. Combined with Schur's test
+{name}`TauCeti.norm_integralOperatorLp_le`, these identities bound the two quantities
+$`\|T_i^\dagger \circ T_j\|` and $`\|T_i \circ T_j^\dagger\|` entering the Cotlar–Stein
+almost-orthogonality lemma
+{name (scope := "TauCeti.Analysis.InnerProductSpace.CotlarStein")}`TauCeti.norm_sum_le_of_almost_orthogonal`
+in terms of the kernels of the pieces $`T_i`. This is how the phase-space pieces of a
+pseudodifferential operator are shown to be almost orthogonal in the proof of the
+Calderón–Vaillancourt theorem.
 
 ## Main declarations
 
-* `TauCeti.integrable_inner_apply_kernel`, `TauCeti.inner_integralOperatorLp`: the pairing
-  `⟪T u, v⟫` is the absolutely convergent double integral `∫∫ ⟪K x y (u y), v x⟫`.
-* `TauCeti.adjoint_integralOperatorLp`: the adjoint is the integral operator of the adjoint kernel.
-* `TauCeti.adjoint_comp_integralOperatorLp`, `TauCeti.integralOperatorLp_comp_adjoint`: the
-  kernels of `T₂† ∘ T₁` and `T₁ ∘ T₂†`.
-* `ContinuousLinearMap.ae_adjoint_apply_eq_integral`: the kernel of the adjoint of an operator
-  given by a kernel only away from the support of its argument.
+* {forward}`TauCeti.integrable_inner_apply_kernel`, {forward}`TauCeti.inner_integralOperatorLp`: the
+  pairing $`\langle T u, v \rangle` is the absolutely convergent double integral
+  $`\iint \langle K(x, y)(u(y)), v(x) \rangle`.
+* {forward}`TauCeti.adjoint_integralOperatorLp`: the adjoint is the integral operator of the adjoint
+  kernel.
+* {forward}`TauCeti.adjoint_comp_integralOperatorLp`,
+  {forward}`TauCeti.integralOperatorLp_comp_adjoint`: the kernels of $`T_2^\dagger \circ T_1` and
+  $`T_1 \circ T_2^\dagger`.
+* {forward}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`: the kernel of the adjoint of an
+  operator given by a kernel only away from the support of its argument.
 
 ## References
 
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter VII, §2.
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.18.
 -/
 
@@ -81,8 +93,8 @@ section AdjointKernel
 
 variable [InnerProductSpace 𝕜 F] [CompleteSpace F] [CompleteSpace G] {K : α → β → F →L[𝕜] G}
 
-/-- The adjoint kernel `(y, x) ↦ (K x y)†` of an a.e. strongly measurable kernel is a.e. strongly
-measurable for the swapped product measure. -/
+/-- The adjoint kernel $`(y, x) \mapsto K(x, y)^\dagger` of an a.e. strongly measurable kernel is
+a.e. strongly measurable for the swapped product measure. -/
 theorem aestronglyMeasurable_uncurry_adjoint [SFinite ν]
     (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν)) :
     AEStronglyMeasurable (uncurry fun y x ↦ adjoint (K x y)) (ν.prod μ) :=
@@ -101,8 +113,8 @@ section Pairing
 
 variable [NormedSpace 𝕜 F] [SFinite μ] [SFinite ν] {K : α → β → F →L[𝕜] G}
 
-/-- For a kernel with bounded row and column integrals and `u ∈ L²(ν)`, `v ∈ L²(μ)`, the function
-`(x, y) ↦ ⟪K x y (u y), v x⟫` is integrable on `μ.prod ν`. -/
+/-- For a kernel with bounded row and column integrals and $`u \in L^2(\nu)`, $`v \in L^2(\mu)`, the
+function $`(x, y) \mapsto \langle K(x, y)(u(y)), v(x) \rangle` is integrable on {lean}`μ.prod ν`. -/
 theorem integrable_inner_apply_kernel (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B)
     {u : β → F} {v : α → G} (hu : MemLp u 2 ν) (hv : MemLp v 2 μ) :
@@ -132,9 +144,9 @@ theorem integrable_inner_apply_kernel (hK : AEStronglyMeasurable (uncurry K) (μ
 
 variable [CompleteSpace G] [NormedSpace ℝ G] [SMulCommClass ℝ 𝕜 G]
 
-/-- The pairing of `T u` with `v` for the integral operator `T` with kernel `K` is the double
-integral `∫∫ ⟪K x y (u y), v x⟫`, which converges absolutely by
-`TauCeti.integrable_inner_apply_kernel`. -/
+/-- The pairing of $`T u` with {lean}`v` for the integral operator $`T` with kernel {lean}`K` is the
+double integral $`\iint \langle K(x, y)(u(y)), v(x) \rangle`, which converges absolutely by
+{name}`TauCeti.integrable_inner_apply_kernel`. -/
 theorem inner_integralOperatorLp (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B)
     (u : Lp F 2 ν) (v : Lp G 2 μ) :
@@ -156,9 +168,9 @@ variable [InnerProductSpace 𝕜 F] [SFinite μ] [SFinite ν] [CompleteSpace F] 
   [NormedSpace ℝ F] [SMulCommClass ℝ 𝕜 F] [NormedSpace ℝ G] [SMulCommClass ℝ 𝕜 G]
   {K : α → β → F →L[𝕜] G}
 
-/-- The adjoint of the integral operator with kernel `K : α → β → (F →L[𝕜] G)` on `L²` is the
-integral operator with the adjoint kernel `(y, x) ↦ (K x y)†`. The row and column bounds swap
-roles. -/
+/-- The adjoint of the integral operator with kernel {lean}`K : α → β → (F →L[𝕜] G)` on $`L^2` is
+the integral operator with the adjoint kernel $`(y, x) \mapsto K(x, y)^\dagger`. The row and column
+bounds swap roles. -/
 theorem adjoint_integralOperatorLp (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
     adjoint (integralOperatorLp K 2 hK hA hB) =
@@ -181,8 +193,8 @@ section AdjointComp
 
 variable {K₁ : α → β → F →L[𝕜] G} {K₂ : α → γ → E →L[𝕜] G}
 
-/-- The integrand `((z, y), x) ↦ (K₂ x z)† ∘ K₁ x y` of the kernel of `T₂† ∘ T₁` is a.e.
-strongly measurable. -/
+/-- The integrand $`((z, y), x) \mapsto K_2(x, z)^\dagger \circ K_1(x, y)` of the kernel of
+$`T_2^\dagger \circ T_1` is a.e. strongly measurable. -/
 private theorem aestronglyMeasurable_adjoint_comp
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν))
     (hK₂ : AEStronglyMeasurable (uncurry K₂) (μ.prod ρ)) :
@@ -198,9 +210,10 @@ private theorem aestronglyMeasurable_adjoint_comp
         (measurePreserving_prodAssoc ρ ν μ))
   exact isBoundedBilinearMap_comp.continuous.comp_aestronglyMeasurable₂ h₂ h₁
 
-/-- For `u ∈ L²(ν)`, the function `x ↦ ∫⁻ y, ‖K₁ x y‖ ‖u y‖` is in `L²(μ)` by Schur's test, and
-then so is `z ↦ ∫⁻ x, ‖(K₂ x z)†‖ ∫⁻ y, ‖K₁ x y‖ ‖u y‖` in `L²(ρ)`. In particular the latter is
-finite almost everywhere. -/
+/-- For $`u \in L^2(\nu)`, the function $`x \mapsto \int^{-} \|K_1(x, y)\| \, \|u(y)\| \, dy` is in
+$`L^2(\mu)` by Schur's test, and then so is
+$`z \mapsto \int^{-} \|K_2(x, z)^\dagger\| \int^{-} \|K_1(x, y)\| \, \|u(y)\| \, dy \, dx` in
+$`L^2(\rho)`. In particular the latter is finite almost everywhere. -/
 private theorem ae_lintegral_enorm_adjoint_mul_lt_top
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν)) {A₁ B₁ : ℝ≥0}
     (hA₁ : ∀ᵐ x ∂μ, ∫⁻ y, ‖K₁ x y‖ₑ ∂ν ≤ A₁) (hB₁ : ∀ᵐ y ∂ν, ∫⁻ x, ‖K₁ x y‖ₑ ∂μ ≤ B₁)
@@ -217,7 +230,8 @@ private theorem ae_lintegral_enorm_adjoint_mul_lt_top
 
 variable [NormedSpace ℝ E]
 
-/-- The kernel `(z, y) ↦ ∫ x, (K₂ x z)† ∘ K₁ x y ∂μ` of `T₂† ∘ T₁` is a.e. strongly measurable. -/
+/-- The kernel $`(z, y) \mapsto \int K_2(x, z)^\dagger \circ K_1(x, y) \, d\mu(x)` of
+$`T_2^\dagger \circ T_1` is a.e. strongly measurable. -/
 theorem aestronglyMeasurable_integral_adjoint_comp
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν))
     (hK₂ : AEStronglyMeasurable (uncurry K₂) (μ.prod ρ)) :
@@ -227,9 +241,10 @@ theorem aestronglyMeasurable_integral_adjoint_comp
 variable [NormedSpace ℝ G]
 
 omit [MeasurableSpace γ] in
-/-- Fubini's theorem for `(x, y) ↦ (K₂ x z)† (K₁ x y (u y))` at a single `z` at which the
-dominating integral `∫⁻ x, ‖(K₂ x z)†‖ ∫⁻ y, ‖K₁ x y‖ ‖u y‖` is finite: integrating first in `x`
-or first in `y` gives the same result. -/
+/-- Fubini's theorem for $`(x, y) \mapsto K_2(x, z)^\dagger(K_1(x, y)(u(y)))` at a single {lean}`z`
+at which the dominating integral
+$`\int^{-} \|K_2(x, z)^\dagger\| \int^{-} \|K_1(x, y)\| \, \|u(y)\| \, dy \, dx` is finite:
+integrating first in $`x` or first in $`y` gives the same result. -/
 private theorem integral_adjoint_comp_apply_of_lt_top {z : γ} {u : β → F}
     (hint : ∀ᵐ x ∂μ, Integrable (fun y ↦ K₁ x y (u y)) ν)
     (hΦ : AEStronglyMeasurable (fun q : α × β ↦ adjoint (K₂ q.1 z) (K₁ q.1 q.2 (u q.2)))
@@ -271,9 +286,9 @@ private theorem integral_adjoint_comp_apply_of_lt_top {z : γ} {u : β → F}
         filter_upwards [hint] with x hx
         exact (adjoint (K₂ x z)).integral_comp_comm hx
 
-/-- The pointwise identity behind `TauCeti.adjoint_comp_integralOperatorLp`: for `u ∈ L²(ν)` and
-almost every `z`, integrating `(K₂ x z)† (K₁ x y (u y))` first in `x` or first in `y` gives the
-same result. -/
+/-- The pointwise identity behind {forward}`TauCeti.adjoint_comp_integralOperatorLp`: for
+$`u \in L^2(\nu)` and almost every $`z`, integrating $`K_2(x, z)^\dagger(K_1(x, y)(u(y)))` first in
+$`x` or first in $`y` gives the same result. -/
 private theorem ae_integral_adjoint_comp_apply
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν)) {A₁ B₁ : ℝ≥0}
     (hA₁ : ∀ᵐ x ∂μ, ∫⁻ y, ‖K₁ x y‖ₑ ∂ν ≤ A₁) (hB₁ : ∀ᵐ y ∂ν, ∫⁻ x, ‖K₁ x y‖ₑ ∂μ ≤ B₁)
@@ -305,11 +320,13 @@ private theorem ae_integral_adjoint_comp_apply
 
 variable [SMulCommClass ℝ 𝕜 E] [SMulCommClass ℝ 𝕜 G]
 
-/-- For kernels `K₁ : α → β → (F →L[𝕜] G)` and `K₂ : α → γ → (E →L[𝕜] G)` with bounded row and
-column integrals, the composition `T₂† ∘ T₁` of the integral operators on `L²` is the integral
-operator with the kernel `(z, y) ↦ ∫ x, (K₂ x z)† ∘ K₁ x y ∂μ`, provided this kernel again has
-bounded row and column integrals. In particular `‖T₂† ∘ T₁‖` is bounded by Schur's test for this
-kernel, which can be much smaller than the product of the bounds for `K₁` and `K₂`. -/
+/-- For kernels {lean}`K₁ : α → β → (F →L[𝕜] G)` and {lean}`K₂ : α → γ → (E →L[𝕜] G)` with bounded
+row and column integrals, the composition $`T_2^\dagger \circ T_1` of the integral operators on
+$`L^2` is the integral operator with the kernel
+$`(z, y) \mapsto \int K_2(x, z)^\dagger \circ K_1(x, y) \, d\mu(x)`, provided this kernel again has
+bounded row and column integrals. In particular $`\|T_2^\dagger \circ T_1\|` is bounded by Schur's
+test for this kernel, which can be much smaller than the product of the bounds for {lean}`K₁` and
+{lean}`K₂`. -/
 theorem adjoint_comp_integralOperatorLp
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν)) {A₁ B₁ : ℝ≥0}
     (hA₁ : ∀ᵐ x ∂μ, ∫⁻ y, ‖K₁ x y‖ₑ ∂ν ≤ A₁) (hB₁ : ∀ᵐ y ∂ν, ∫⁻ x, ‖K₁ x y‖ₑ ∂μ ≤ B₁)
@@ -338,7 +355,8 @@ section CompAdjoint
 
 variable [CompleteSpace F] [NormedSpace ℝ G] {K₁ : α → β → F →L[𝕜] G} {K₂ : γ → β → F →L[𝕜] E}
 
-/-- The kernel `(x, z) ↦ ∫ y, K₁ x y ∘ (K₂ z y)† ∂ν` of `T₁ ∘ T₂†` is a.e. strongly measurable. -/
+/-- The kernel $`(x, z) \mapsto \int K_1(x, y) \circ K_2(z, y)^\dagger \, d\nu(y)` of
+$`T_1 \circ T_2^\dagger` is a.e. strongly measurable. -/
 theorem aestronglyMeasurable_integral_comp_adjoint
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν))
     (hK₂ : AEStronglyMeasurable (uncurry K₂) (ρ.prod ν)) :
@@ -349,9 +367,10 @@ theorem aestronglyMeasurable_integral_comp_adjoint
 variable [NormedSpace ℝ E] [SMulCommClass ℝ 𝕜 E] [NormedSpace ℝ F] [SMulCommClass ℝ 𝕜 F]
   [SMulCommClass ℝ 𝕜 G]
 
-/-- For kernels `K₁ : α → β → (F →L[𝕜] G)` and `K₂ : γ → β → (F →L[𝕜] E)` with bounded row and
-column integrals, the composition `T₁ ∘ T₂†` of the integral operators on `L²` is the integral
-operator with the kernel `(x, z) ↦ ∫ y, K₁ x y ∘ (K₂ z y)† ∂ν`, provided this kernel again has
+/-- For kernels {lean}`K₁ : α → β → (F →L[𝕜] G)` and {lean}`K₂ : γ → β → (F →L[𝕜] E)` with bounded
+row and column integrals, the composition $`T_1 \circ T_2^\dagger` of the integral operators on
+$`L^2` is the integral operator with the kernel
+$`(x, z) \mapsto \int K_1(x, y) \circ K_2(z, y)^\dagger \, d\nu(y)`, provided this kernel again has
 bounded row and column integrals. -/
 theorem integralOperatorLp_comp_adjoint
     (hK₁ : AEStronglyMeasurable (uncurry K₁) (μ.prod ν)) {A₁ B₁ : ℝ≥0}
@@ -380,8 +399,8 @@ end TauCeti
 
 /-! ### Kernels known off the support
 
-The rest of the file concerns a bounded operator `T` on `L²` of a proper metric measure space that
-is integration against a kernel `k` only away from the support of its argument, as singular
+The rest of the file concerns a bounded operator $`T` on $`L^2` of a proper metric measure space
+that is integration against a kernel $`k` only away from the support of its argument, as singular
 integral operators are. The kernel need not satisfy any integral bound, only boundedness away from
 the diagonal. -/
 
@@ -396,10 +415,11 @@ variable {𝕜 α β H K : Type*} [RCLike 𝕜] [MeasurableSpace α] [Measurable
   {ν : Measure β}
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [NormedAddCommGroup K] [InnerProductSpace 𝕜 K]
 
-/-- The integrand `⟪g x, k x y (φ y)⟫` of the double integral pairing `g` with `T φ` is integrable
-on the product when `g` and `φ` are integrable and vanish outside sets on whose product `k` is
-bounded. This is the counterpart of `TauCeti.integrable_inner_apply_kernel` for kernels bounded
-on the product of the supports rather than having bounded row and column integrals. -/
+/-- The integrand $`\langle g(x), k(x, y)(\varphi(y)) \rangle` of the double integral pairing
+{lean}`g` with $`T \varphi` is integrable on the product when {lean}`g` and {lean}`φ` are integrable
+and vanish outside sets on whose product {lean}`k` is bounded. This is the counterpart of
+{name}`TauCeti.integrable_inner_apply_kernel` for kernels bounded on the product of the supports
+rather than having bounded row and column integrals. -/
 theorem integrable_inner_apply_kernel_of_norm_le {k : α → β → H →L[𝕜] K}
     (hkm : AEStronglyMeasurable (uncurry k) (μ.prod ν)) {s : Set α} {t : Set β} {M : ℝ}
     (hM : ∀ x ∈ s, ∀ y ∈ t, ‖k x y‖ ≤ M) {g : α → K} (hgi : Integrable g μ)
@@ -442,9 +462,11 @@ variable {𝕜 V H K : Type*} [RCLike 𝕜] [MetricSpace V] [ProperSpace V] [Mea
   [NormedAddCommGroup K] [InnerProductSpace 𝕜 K] [CompleteSpace K] [NormedSpace ℝ K]
 
 omit [BorelSpace V] in
-/-- The pairing identity behind `ContinuousLinearMap.ae_adjoint_apply_eq_integral`: against a test
-function `φ` vanishing outside a compact set `t` disjoint from the compact set `s` outside which
-`g` vanishes, `T† g` pairs like the integral of the transposed kernel. -/
+/-- The pairing identity behind {forward}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`: against
+a test function {lean}`φ` vanishing outside a compact set {lean}`t` disjoint from the compact set
+{lean}`s` outside which {lean}`g` vanishes, $`T^\dagger g` pairs like the integral of the transposed
+kernel.
+-/
 private theorem integral_inner_adjoint_apply_eq (T : Lp H 2 μ →L[𝕜] Lp K 2 μ)
     {k : V → V → H →L[𝕜] K} (hkm : StronglyMeasurable (Function.uncurry k))
     (hrep : ∀ (f : Lp H 2 μ) (s : Set V), IsCompact s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
@@ -484,9 +506,10 @@ private theorem integral_inner_adjoint_apply_eq (T : Lp H 2 μ →L[𝕜] Lp K 2
       · simp [hy hyt]
 
 omit [NormedSpace ℝ K] in
-/-- On a compact set `t` such that `k` is bounded on `s × t`, where `g` vanishes outside `s`, the
-transposed kernel integral `x ↦ ∫ (k z x)† (g z) dz` is bounded, so its restriction to `t` lies in
-`L²`. -/
+/-- On a compact set {lean}`t` such that {lean}`k` is bounded on $`s \times t`, where {lean}`g`
+vanishes outside {lean}`s`, the transposed kernel integral
+$`x \mapsto \int k(z, x)^\dagger(g(z)) \, dz` is bounded, so its restriction to {lean}`t` lies in
+$`L^2`. -/
 private theorem memLp_indicator_integral_adjoint_apply {k : V → V → H →L[𝕜] K}
     (hkm : StronglyMeasurable (Function.uncurry k)) {s t : Set V} (hs : IsCompact s)
     (ht : IsCompact t) {M : ℝ} (hM : ∀ x ∈ s, ∀ y ∈ t, ‖k x y‖ ≤ M) {g : Lp K 2 μ}
@@ -513,8 +536,8 @@ private theorem memLp_indicator_integral_adjoint_apply {k : V → V → H →L[�
       exact (LinearIsometryEquiv.norm_map _ _).trans_le (hM z hzs x hx)
     · simp [hz hzs]
 
-/-- The local form of `ContinuousLinearMap.ae_adjoint_apply_eq_integral`: the identity holds almost
-everywhere on every compact set `t` disjoint from `s`. -/
+/-- The local form of {forward}`ContinuousLinearMap.ae_adjoint_apply_eq_integral`: the identity
+holds almost everywhere on every compact set {lean}`t` disjoint from {lean}`s`. -/
 private theorem ae_adjoint_apply_eq_integral_of_disjoint (T : Lp H 2 μ →L[𝕜] Lp K 2 μ)
     {k : V → V → H →L[𝕜] K} (hkm : StronglyMeasurable (Function.uncurry k))
     (hrep : ∀ (f : Lp H 2 μ) (s : Set V), IsCompact s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
@@ -558,16 +581,17 @@ private theorem ae_adjoint_apply_eq_integral_of_disjoint (T : Lp H 2 μ →L[�
     with x hxφ hx0 hxψ hxw hxt
   simpa [hx0, hxw, hxψ, indicator_of_mem hxt, sub_eq_zero] using hxφ.symm
 
-/-- **The kernel of the adjoint.** Let `T` be a bounded operator `L²(V, H) → L²(V, K)` given by a
-kernel `k` away from the support of its argument: if `f` vanishes outside a compact set `s`, then
-`T f x = ∫ k x z (f z) dz` for almost every `x ∉ s`. If `k` is bounded on the pairs of points at
-distance at least `r`, for every `r > 0`, then the adjoint is given in the same way by the
-transposed kernel `(x, z) ↦ (k z x)†`: if `g` vanishes outside a compact set `s`, then
-`T† g x = ∫ (k z x)† (g z) dz` for almost every `x ∉ s`.
+/-- *The kernel of the adjoint.* Let {lean}`T` be a bounded operator $`L^2(V, H) \to L^2(V, K)`
+given by a kernel {lean}`k` away from the support of its argument: if $`f` vanishes outside a
+compact set {lean}`s`, then $`T(f)(x) = \int k(x, z)(f(z)) \, dz` for almost every $`x \notin s`. If
+{lean}`k` is bounded on the pairs of points at distance at least $`r`, for every $`r > 0`, then the
+adjoint is given in the same way by the transposed kernel $`(x, z) \mapsto k(z, x)^\dagger`: if
+{lean}`g` vanishes outside a compact set {lean}`s`, then
+$`T^\dagger(g)(x) = \int k(z, x)^\dagger(g(z)) \, dz` for almost every $`x \notin s`.
 
 For scalar kernels this is the familiar statement that the adjoint of an integral operator with
-kernel `K (x, y)` has the kernel `conj (K (y, x))`. Only the kernel of `T` enters, and no size or
-smoothness estimate beyond boundedness away from the diagonal. -/
+kernel $`K(x, y)` has the kernel $`\operatorname{conj}(K(y, x))`. Only the kernel of {lean}`T`
+enters, and no size or smoothness estimate beyond boundedness away from the diagonal. -/
 theorem ae_adjoint_apply_eq_integral (T : Lp H 2 μ →L[𝕜] Lp K 2 μ)
     {k : V → V → H →L[𝕜] K} (hkm : StronglyMeasurable (Function.uncurry k))
     (hk : ∀ r > 0, ∃ M, ∀ x y, r ≤ dist x y → ‖k x y‖ ≤ M)

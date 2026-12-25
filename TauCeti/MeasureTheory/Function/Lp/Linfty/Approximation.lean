@@ -12,49 +12,55 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.CountablyValued
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Approximation in Bochner `L∞`
+# Approximation in Bochner $`L^\infty`
 
-Finitely-valued simple functions are in general not norm dense in Banach-valued `L∞`. A class
-`f ∈ L∞` lies in their closure exactly when, for every `ε > 0`, almost all values of `f` lie within
-`ε` of a fixed finite set (`MeasureTheory.Lp.mem_closure_simpleFunc_top_iff`). Simple functions
-are dense when closed balls of `E` are compact (`MeasureTheory.SimpleFunc.denseRange_toLpTop`).
-They are not dense when `E` is infinite-dimensional over a complete nontrivially normed field `𝕜`
-and `μ` has infinitely many pairwise disjoint measurable sets of nonzero measure
-(`MeasureTheory.Lp.simpleFunc.not_dense_top`): by Riesz's lemma a bounded sequence `(eₙ)` with
-`‖eₘ - eₙ‖ ≥ 1` for `m ≠ n` exists, and the class of `∑ₙ 𝟙_{Aₙ} eₙ`
-(`TauCeti.linftyDisjointIndicatorₗᵢ`) is not in the closure. Over `ℝ` or `ℂ`, for such a
-measure, density is therefore equivalent to finite dimension of `E`
-(`MeasureTheory.Lp.simpleFunc.dense_top_iff`).
+Finitely-valued simple functions are in general not norm dense in Banach-valued $`L^\infty`. A class
+$`f \in L^\infty` lies in their closure exactly when, for every $`\varepsilon > 0`, almost all
+values of $`f` lie within $`\varepsilon` of a fixed finite set
+({forward}`MeasureTheory.Lp.mem_closure_simpleFunc_top_iff`). Simple functions are dense when closed
+balls of $`E` are compact ({name}`MeasureTheory.SimpleFunc.denseRange_toLpTop`). They are not dense
+when $`E` is infinite-dimensional over a complete nontrivially normed field $`\mathbb{k}` and $`\mu`
+has infinitely many pairwise disjoint measurable sets of nonzero measure
+({forward}`MeasureTheory.Lp.simpleFunc.not_dense_top`): by Riesz's lemma a bounded sequence $`(e_n)`
+with $`\|e_m - e_n\| \ge 1` for $`m \ne n` exists, and the class of $`\sum_n \mathbb{1}_{A_n} e_n`
+({name}`TauCeti.linftyDisjointIndicatorₗᵢ`) is not in the closure. Over $`\mathbb{R}` or
+$`\mathbb{C}`, for such a measure, density is therefore equivalent to finite dimension of $`E`
+({forward}`MeasureTheory.Lp.simpleFunc.dense_top_iff`).
 
 This file also records the two approximation statements that replace simple-function density at
-the exponent `∞`.
+the exponent $`\infty`.
 
-* In the support-restricted space `L∞_σ` (`TauCeti.linftySigma`), bounded countably-valued
-  functions `∑ₙ 𝟙_{Aₙ} cₙ`, with pairwise disjoint measurable `Aₙ` of finite measure, are norm
-  dense. The approximant can be chosen with `‖cₙ‖ ≤ ‖f‖` and hence with norm at most `‖f‖`
-  (`MeasureTheory.AEFinStronglyMeasurable.exists_ae_eq_tsum_indicator_const_dist_lt`); for
-  σ-finite `μ` these classes are dense in all of native `L∞`
-  (`TauCeti.dense_setOf_ae_hasSum_indicator`). Moreover the closure of these classes is exactly
-  `L∞_σ` (`TauCeti.closure_setOf_ae_eq_tsum_indicator_const`). In a representation
-  `f = ∑ₙ 𝟙_{Aₙ} xₙ` the values on sets of positive measure are bounded by `‖f‖`, and the others
-  can be replaced by zero (`Pairwise.exists_norm_le_ae_hasSum_indicator`).
-* With values in a proper space, simple functions approximate every `Lᵖ` function, including at
-  `p = ∞` (`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_properSpace`).
-* In native `L∞`, simple functions approximate locally in measure: on a set of finite measure and
-  outside a set of arbitrarily small measure, a simple function of finite-measure support bounded
-  by `‖f‖` is uniformly close to `f`
-  (`MeasureTheory.Lp.exists_simpleFunc_norm_le_measure_inter_dist_ge_lt`).
+* In the support-restricted space $`L^\infty_\sigma` ({name}`TauCeti.linftySigma`), bounded
+  countably-valued functions $`\sum_n \mathbb{1}_{A_n} c_n`, with pairwise disjoint measurable
+  $`A_n` of finite measure, are norm dense. The approximant can be chosen with $`\|c_n\| \le \|f\|`
+  and hence with norm at most $`\|f\|`
+  ({forward}`MeasureTheory.AEFinStronglyMeasurable.exists_ae_eq_tsum_indicator_const_dist_lt`); for
+  σ-finite $`\mu` these classes are dense in all of native $`L^\infty`
+  ({forward}`TauCeti.dense_setOf_ae_hasSum_indicator`). Moreover the closure of these classes is
+  exactly $`L^\infty_\sigma` ({forward}`TauCeti.closure_setOf_ae_eq_tsum_indicator_const`). In a
+  representation $`f = \sum_n \mathbb{1}_{A_n} x_n` the values on sets of positive measure are
+  bounded by $`\|f\|`, and the others can be replaced by zero
+  ({forward}`Pairwise.exists_norm_le_ae_hasSum_indicator`).
+* With values in a proper space, simple functions approximate every $`L^p` function, including at
+  $`p = \infty` ({forward}`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_properSpace`).
+* In native $`L^\infty`, simple functions approximate locally in measure: on a set of finite measure
+  and outside a set of arbitrarily small measure, a simple function of finite-measure support
+  bounded by $`\|f\|` is uniformly close to $`f`
+  ({forward}`MeasureTheory.Lp.exists_simpleFunc_norm_le_measure_inter_dist_ge_lt`).
 
 The pointwise constructions are
-`MeasureTheory.AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt` and
-`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`, applied with the
-closed ball of radius `‖f‖` as the set of values.
+{name}`MeasureTheory.AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt` and
+{name}`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`, applied with
+the closed ball of radius $`\|f\|` as the set of values.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Lemma 1.2.19 and Remarks 1.2.20–1.2.21.
 -/
 
@@ -67,10 +73,11 @@ variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] {μ : M
 
 namespace MeasureTheory.AEFinStronglyMeasurable
 
-/-- **Countably-valued approximation in `L∞_σ`.** Every class `f ∈ L∞_σ`, that is, every almost
-everywhere finitely strongly measurable class, is within `ε` of the class of a countable sum
-`∑ₙ 𝟙_{Aₙ} cₙ` over pairwise disjoint measurable sets of finite measure, with `‖cₙ‖ ≤ ‖f‖`. The
-approximating class lies in `L∞_σ` and has norm at most `‖f‖`. -/
+/-- *Countably-valued approximation in $`L^\infty_\sigma`.* Every class $`f \in L^\infty_\sigma`,
+that is, every almost everywhere finitely strongly measurable class, is within {lean}`ε` of the
+class of a countable sum $`\sum_n \mathbb{1}_{A_n} c_n` over pairwise disjoint measurable sets of
+finite measure, with $`\|c_n\| \le \|f\|`. The approximating class lies in $`L^\infty_\sigma` and
+has norm at most $`\|f\|`. -/
 theorem exists_ae_eq_tsum_indicator_const_dist_lt {f : Lp E ∞ μ}
     (hf : AEFinStronglyMeasurable f μ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (A : ℕ → Set α) (c : ℕ → E), (∀ n, MeasurableSet (A n)) ∧ (∀ n, μ (A n) < ∞) ∧
@@ -105,9 +112,9 @@ namespace TauCeti
 
 variable [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- **Density of countably-valued functions in `L∞_σ`.** The closure in native `L∞` of the
-classes of countable sums `∑ₙ 𝟙_{Aₙ} cₙ`, over pairwise disjoint measurable sets of finite
-measure, is the support-restricted space `L∞_σ`. -/
+/-- *Density of countably-valued functions in $`L^\infty_\sigma`.* The closure in native $`L^\infty`
+of the classes of countable sums $`\sum_n \mathbb{1}_{A_n} c_n`, over pairwise disjoint measurable
+sets of finite measure, is the support-restricted space $`L^\infty_\sigma`. -/
 theorem closure_setOf_ae_eq_tsum_indicator_const :
     closure {g : Lp E ∞ μ | ∃ (A : ℕ → Set α) (c : ℕ → E), (∀ n, MeasurableSet (A n)) ∧
       (∀ n, μ (A n) < ∞) ∧ Pairwise (Disjoint on A) ∧
@@ -121,9 +128,9 @@ theorem closure_setOf_ae_eq_tsum_indicator_const :
       (mem_linftySigma_iff.1 hf).exists_ae_eq_tsum_indicator_const_dist_lt hε
     exact ⟨g, ⟨A, c, hA, hμA, hAd, hg⟩, hfg⟩
 
-/-- **Density of countably-valued functions for σ-finite measures.** If `μ` is σ-finite, the
-classes `f = ∑ₙ 𝟙_{Aₙ} cₙ` (almost everywhere), over pairwise disjoint measurable sets of finite
-measure, are dense in native `L∞(μ; E)`. -/
+/-- *Density of countably-valued functions for σ-finite measures.* If {lean}`μ` is σ-finite, the
+classes $`f = \sum_n \mathbb{1}_{A_n} c_n` (almost everywhere), over pairwise disjoint measurable
+sets of finite measure, are dense in native $`L^\infty(\mu; E)`. -/
 theorem dense_setOf_ae_hasSum_indicator [SigmaFinite μ] :
     Dense {g : Lp E ∞ μ | ∃ (A : ℕ → Set α) (c : ℕ → E), (∀ n, MeasurableSet (A n)) ∧
       (∀ n, μ (A n) < ∞) ∧ Pairwise (Disjoint on A) ∧
@@ -137,9 +144,9 @@ theorem dense_setOf_ae_hasSum_indicator [SigmaFinite μ] :
 
 end TauCeti
 
-/-- **Bounding the values of a countably valued class.** If `f = ∑ᵢ 𝟙_{Aᵢ} xᵢ` almost everywhere
-with pairwise disjoint sets `Aᵢ`, then also `f = ∑ᵢ 𝟙_{Aᵢ} yᵢ` almost everywhere, where `‖yᵢ‖ ≤ ‖f‖`
-and `yᵢ = xᵢ` unless `μ Aᵢ = 0`. -/
+/-- *Bounding the values of a countably valued class.* If $`f = \sum_i \mathbb{1}_{A_i} x_i` almost
+everywhere with pairwise disjoint sets $`A_i`, then also $`f = \sum_i \mathbb{1}_{A_i} y_i` almost
+everywhere, where $`\|y_i\| \le \|f\|` and $`y_i = x_i` unless $`\mu A_i = 0`. -/
 theorem Pairwise.exists_norm_le_ae_hasSum_indicator {ι : Type*} [Countable ι] {A : ι → Set α}
     (hd : Pairwise (Disjoint on A)) {x : ι → E} {f : Lp E ∞ μ}
     (hf : ∀ᵐ s ∂μ, HasSum (fun i => (A i).indicator (fun _ => x i) s) (f s)) :
@@ -169,9 +176,10 @@ theorem Pairwise.exists_norm_le_ae_hasSum_indicator {ι : Type*} [Countable ι] 
 
 namespace MeasureTheory.Lp
 
-/-- **Local approximation by simple functions in `L∞`.** For `f ∈ L∞`, a set `B` of finite
-measure, `ε > 0` and `δ > 0`, there is a simple function `φ` of finite-measure support with
-`‖φ‖ ≤ ‖f‖` everywhere such that `‖f - φ‖ < ε` on `B` outside a set of measure less than `δ`. -/
+/-- *Local approximation by simple functions in $`L^\infty`.* For $`f \in L^\infty`, a set {lean}`B`
+of finite measure, $`\varepsilon > 0` and $`\delta > 0`, there is a simple function $`\varphi` of
+finite-measure support with $`\|\varphi\| \le \|f\|` everywhere such that
+$`\|f - \varphi\| < \varepsilon` on {lean}`B` outside a set of measure less than {lean}`δ`. -/
 theorem exists_simpleFunc_norm_le_measure_inter_dist_ge_lt (f : Lp E ∞ μ) {B : Set α}
     (hB : μ B ≠ ∞) {ε : ℝ} (hε : 0 < ε) {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
     ∃ φ : SimpleFunc α E, (∀ x, ‖φ x‖ ≤ ‖f‖) ∧ μ (support φ) < ∞ ∧
@@ -184,9 +192,9 @@ theorem exists_simpleFunc_norm_le_measure_inter_dist_ge_lt (f : Lp E ∞ μ) {B 
   · simp [h]
   · simpa using h
 
-/-- **The closure of the simple functions in `L∞`.** A class `f ∈ L∞` is a norm limit of
-finitely-valued simple functions exactly when, for every `ε > 0`, almost all values of `f` lie
-within `ε` of a fixed finite set. -/
+/-- *The closure of the simple functions in $`L^\infty`.* A class $`f \in L^\infty` is a norm limit
+of finitely-valued simple functions exactly when, for every $`\varepsilon > 0`, almost all values of
+{lean}`f` lie within $`\varepsilon` of a fixed finite set. -/
 theorem mem_closure_simpleFunc_top_iff {f : Lp E ∞ μ} :
     f ∈ closure (Lp.simpleFunc E ∞ μ : Set (Lp E ∞ μ)) ↔
       ∀ ε > 0, ∃ t : Finset E, ∀ᵐ x ∂μ, ∃ c ∈ t, dist (f x) c < ε := by
@@ -224,10 +232,10 @@ section NotDense
 
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- **Simple functions are not dense in `L∞` with infinite-dimensional values.** If `E` is an
-infinite-dimensional normed space over a complete field and `μ` has infinitely many pairwise
-disjoint measurable sets of nonzero measure, then finitely-valued simple functions are not norm
-dense in `L∞(μ; E)`. -/
+/-- *Simple functions are not dense in $`L^\infty` with infinite-dimensional values.* If {lean}`E`
+is an infinite-dimensional normed space over a complete field and {lean}`μ` has infinitely many
+pairwise disjoint measurable sets of nonzero measure, then finitely-valued simple functions are not
+norm dense in $`L^\infty(\mu; E)`. -/
 theorem simpleFunc.not_dense_top [CompleteSpace 𝕜] (hE : ¬FiniteDimensional 𝕜 E)
     {A : ℕ → Set α} (hA : ∀ n, MeasurableSet (A n)) (hAd : Pairwise (Disjoint on A))
     (hμA : ∀ n, μ (A n) ≠ 0) : ¬Dense (Lp.simpleFunc E ∞ μ : Set (Lp E ∞ μ)) := by
@@ -256,10 +264,10 @@ theorem simpleFunc.not_dense_top [CompleteSpace 𝕜] (hE : ¬FiniteDimensional 
   rw [hcmn'] at h₂
   linarith [hc n, dist_triangle_right (e m) (e n) (c n)]
 
-/-- **Simple-function density in `L∞` detects finite dimension.** Over a locally compact field
-such as `ℝ` or `ℂ`, and for a measure with infinitely many pairwise disjoint measurable sets of
-nonzero measure, finitely-valued simple functions are norm dense in `L∞(μ; E)` exactly when `E`
-is finite-dimensional. -/
+/-- *Simple-function density in $`L^\infty` detects finite dimension.* Over a locally compact field
+such as $`\mathbb{R}` or $`\mathbb{C}`, and for a measure with infinitely many pairwise disjoint
+measurable sets of nonzero measure, finitely-valued simple functions are norm dense in
+$`L^\infty(\mu; E)` exactly when {lean}`E` is finite-dimensional. -/
 theorem simpleFunc.dense_top_iff [LocallyCompactSpace 𝕜] {A : ℕ → Set α}
     (hA : ∀ n, MeasurableSet (A n)) (hAd : Pairwise (Disjoint on A)) (hμA : ∀ n, μ (A n) ≠ 0) :
     Dense (Lp.simpleFunc E ∞ μ : Set (Lp E ∞ μ)) ↔ FiniteDimensional 𝕜 E := by
@@ -276,10 +284,10 @@ end MeasureTheory.Lp
 
 namespace MeasureTheory.MemLp
 
-/-- **Simple approximation at every exponent.** An `Lᵖ` function with values in a proper space is
-within any positive `Lᵖ` distance of a simple function, including at `p = ∞`, where this is
-uniform approximation off a null set. For `p < ∞` no properness is needed
-(`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt`). -/
+/-- *Simple approximation at every exponent.* An $`L^p` function with values in a proper space is
+within any positive $`L^p` distance of a simple function, including at $`p = \infty`, where this is
+uniform approximation off a null set. For $`p < \infty` no properness is needed
+({name}`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt`). -/
 theorem exists_simpleFunc_eLpNorm_sub_lt_of_properSpace [ProperSpace E]
     {p : ℝ≥0∞} {f : α → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ g : SimpleFunc α E, eLpNorm (f - ⇑g) p μ < ε := by

@@ -8,15 +8,19 @@ module
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Group.Action.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar measure in local coordinates
 
-The predicate `ControlsTranslations` bounds the Lipschitz constants of right
-translations in a chart. For two compact sets, `ControlsTranslations.measure_mul_le`
-compares the measure of their images with the Hausdorff measure in a metric chart.
-The Hausdorff exponent can be any nonnegative real number for which the measure is s-finite.
-This comparison gives the Haar factor of an automorphism in linear coordinates.
+The predicate {forward (full := MeasureTheory.ControlsTranslations)}`ControlsTranslations` bounds
+the Lipschitz constants of right translations in a chart. For two compact sets,
+{forward (full := MeasureTheory.ControlsTranslations.measure_mul_le)}`ControlsTranslations.measure_mul_le`
+compares the measure of their images with the Hausdorff measure in a metric chart. The Hausdorff
+exponent can be any nonnegative real number for which the measure is s-finite. This comparison gives
+the Haar factor of an automorphism in linear coordinates.
 -/
 
 public section

@@ -13,58 +13,63 @@ import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Multiplier
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local operators on `Lᵖ` are multiplication operators
+# Local operators on $`L^p` are multiplication operators
 
-Let `S` be a bounded linear operator from `Lᵖ(α, E)` to `Lᵖ(α, F)`. Call `S` **local** when it
-does not enlarge supports: whenever `f` vanishes almost everywhere off a measurable set `s`, so
-does `S f`. Multiplication by an essentially bounded operator-valued function, `f ↦ x ↦ m x (f x)`,
-is local. This file proves the converse for `1 ≤ p < ∞` on a σ-finite measure space, when `E` is
-finite-dimensional and separable: a local operator is a multiplication operator, with a symbol
-`m : α → E →L[𝕜] F` of essential supremum at most `‖S‖`.
+Let $`S` be a bounded linear operator from $`L^p(\alpha, E)` to $`L^p(\alpha, F)`. Call $`S` *local*
+when it does not enlarge supports: whenever $`f` vanishes almost everywhere off a measurable set
+$`s`, so does $`S(f)`. Multiplication by an essentially bounded operator-valued function,
+$`f \mapsto (x \mapsto m(x)(f(x)))`, is local. This file proves the converse for $`1 \le p < \infty`
+on a σ-finite measure space, when $`E` is finite-dimensional and separable: a local operator is a
+multiplication operator, with a symbol $`m : \alpha \to \mathcal{L}_{\Bbbk}(E, F)`, valued in
+continuous $`\Bbbk`-linear maps, of essential supremum at most $`\|S\|`.
 
-The argument has three steps. A local operator commutes with the restriction `f ↦ 1_s f` to every
-measurable set (`ContinuousLinearMap.ae_eq_indicator_apply_of_forall_ae_eq_zero`), since `f` is
-the sum of `1_s f`, which vanishes off `s`, and `1_{sᶜ} f`, which vanishes on `s`. Hence on each
-piece `D` of a countable partition of `α` into sets of finite measure, `S (1_A v) = 1_A S (1_D v)`
-for `A` of finite measure and `v ∈ E`, so the values `S (1_D bᵢ)` on a basis `bᵢ` of `E` define the
-symbol on `D`. Testing `S` on `1_A v` bounds the symbol by `‖S‖`, and the identity
-`S f = m f`, known for the indicator classes `1_A v`, extends to all of `Lᵖ` by density of simple
-functions.
+The argument has three steps. A local operator commutes with the restriction $`f \mapsto 1_s f` to
+every measurable set ({forward}`ContinuousLinearMap.ae_eq_indicator_apply_of_forall_ae_eq_zero`),
+since $`f` is the sum of $`1_s f`, which vanishes off $`s`, and $`1_{s^c} f`, which vanishes on
+$`s`. Hence on each piece $`D` of a countable partition of $`\alpha` into sets of finite measure,
+$`S(1_A v) = 1_A S (1_D v)` for $`A` of finite measure and $`v \in E`, so the values $`S(1_D b_i)`
+on a basis $`b_i` of $`E` define the symbol on $`D`. Testing $`S` on $`1_A v` bounds the symbol by
+$`\|S\|`, and the identity $`S(f) = m f`, known for the indicator classes $`1_A v`, extends to all
+of $`L^p` by density of simple functions.
 
-The finite-dimensionality of `E` is needed for the symbol to be strongly measurable: on `L²([0,1],
-ℓ²(ℤ))` the local operator given at `x` by the diagonal unitary with entries `exp (2πinx)` is
-multiplication only by a function that is not almost everywhere separably valued in operator
-norm. The case `p = ∞` is excluded, since simple functions supported on sets of finite measure are
-not dense in `L∞`.
+The finite-dimensionality of $`E` is needed for the symbol to be strongly measurable: on
+$`L^2([0,1], \ell^2(\mathbb{Z}))` the local operator given at $`x` by the diagonal unitary with
+entries $`\exp(2\pi i n x)` is multiplication only by a function that is not almost everywhere
+separably valued in operator norm. The case $`p = \infty` is excluded, since simple functions
+supported on sets of finite measure are not dense in $`L^\infty`.
 
-The main application is to singular integral operators. A bounded operator on `Lᵖ` given off the
-support of its argument by integration against a kernel `K` is determined by `K` only up to a
+The main application is to singular integral operators. A bounded operator on $`L^p` given off the
+support of its argument by integration against a kernel $`K` is determined by $`K` only up to a
 local operator: two operators with the same kernel differ by a bounded multiplication operator.
 This is why the theory of Calderón–Zygmund operators treats the operator, and not its kernel, as
 the primitive datum.
 
 ## Main declarations
 
-* `ContinuousLinearMap.ae_eq_indicator_apply_of_forall_ae_eq_zero`: a local operator commutes with
-  restriction to measurable sets.
-* `ContinuousLinearMap.ae_norm_le_of_forall_apply_indicatorConstLp_ae_eq`: an operator agreeing on
-  indicator classes with multiplication by `m` bounds `‖m x‖` almost everywhere by its norm.
-* `ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_ae_eq_zero`: a local operator is the
-  multiplication operator of an operator-valued symbol of essential supremum at most `‖S‖`.
-* `ContinuousLinearMap.ae_apply_eq_zero_of_forall_isCompact`,
-  `ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_isCompact`: for a measure inner regular
-  with respect to compact sets, locality only has to be checked on compact sets.
-* `ContinuousLinearMap.exists_forall_ae_eq_add_of_forall_isCompact`: two operators agreeing off
-  the compact support of their argument differ by a bounded multiplication operator.
-* `ContinuousLinearMap.exists_forall_ae_eq_add_of_ae_eq_integral`: in particular, two operators
-  given off the support of their argument by the same kernel differ by a bounded multiplication
-  operator.
+* {forward}`ContinuousLinearMap.ae_eq_indicator_apply_of_forall_ae_eq_zero`: a local operator
+  commutes with restriction to measurable sets.
+* {forward}`ContinuousLinearMap.ae_norm_le_of_forall_apply_indicatorConstLp_ae_eq`: an operator
+  agreeing on indicator classes with multiplication by $`m` bounds $`\|m x\|` almost everywhere by
+  its norm.
+* {forward}`ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_ae_eq_zero`: a local operator is
+  the multiplication operator of an operator-valued symbol of essential supremum at most $`\|S\|`.
+* {forward}`ContinuousLinearMap.ae_apply_eq_zero_of_forall_isCompact`,
+  {forward}`ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_isCompact`: for a measure inner
+  regular with respect to compact sets, locality only has to be checked on compact sets.
+* {forward}`ContinuousLinearMap.exists_forall_ae_eq_add_of_forall_isCompact`: two operators agreeing
+  off the compact support of their argument differ by a bounded multiplication operator.
+* {forward}`ContinuousLinearMap.exists_forall_ae_eq_add_of_ae_eq_integral`: in particular, two
+  operators given off the support of their argument by the same kernel differ by a bounded
+  multiplication operator.
 
 ## References
 
-* E. M. Stein, *Harmonic Analysis*, Chapter VII, §3, and L. Grafakos, *Classical Fourier
+* E. M. Stein, _Harmonic Analysis_, Chapter VII, §3, and L. Grafakos, *Classical Fourier
   Analysis*, Section 5.3, for bounded operators given off the diagonal by a kernel.
 -/
 
@@ -79,10 +84,11 @@ variable {α 𝕜 E F : Type*} [MeasurableSpace α] {μ : Measure α}
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **A local operator commutes with restriction.** Let `S` be a bounded operator from
-`Lᵖ(α, E)` to `Lᵖ(α, F)` that is local: whenever `f` vanishes almost everywhere off a measurable
-set, so does `S f`. If `g` is the restriction `1_s f` of `f` to a measurable set `s`, up to
-almost everywhere equality, then `S g` is the restriction `1_s (S f)` of `S f`. -/
+/-- *A local operator commutes with restriction.* Let {lean}`S` be a bounded operator from
+$`L^p(\alpha, E)` to $`L^p(\alpha, F)` that is local: whenever {lean}`f` vanishes almost everywhere
+off a measurable set, so does {lean}`S f`. If {lean}`g` is the restriction $`1_s f` of {lean}`f` to
+a measurable set {lean}`s`, up to almost everywhere equality, then {lean}`S g` is the restriction
+$`1_s (S(f))` of {lean}`S f`. -/
 theorem ae_eq_indicator_apply_of_forall_ae_eq_zero (S : Lp E p μ →L[𝕜] Lp F p μ)
     (hS : ∀ (f : Lp E p μ) (s : Set α), MeasurableSet s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
       ∀ᵐ x ∂μ, x ∉ s → S f x = 0)
@@ -100,8 +106,8 @@ theorem ae_eq_indicator_apply_of_forall_ae_eq_zero (S : Lp E p μ →L[𝕜] Lp 
     exact (sub_eq_zero.1 (hx₃.symm.trans (hx₂ (not_not.2 hxs)))).symm
   · rw [indicator_of_notMem hxs, hx₁ hxs]
 
-/-- On a set `t` of finite measure, a local operator acts on the indicator class `1_s v` of a set
-`s` of finite measure as the restriction to `s` of its action on `1_t v`. -/
+/-- On a set {lean}`t` of finite measure, a local operator acts on the indicator class $`1_s v` of a
+set {lean}`s` of finite measure as the restriction to {lean}`s` of its action on $`1_t v`. -/
 private theorem ae_restrict_apply_indicatorConstLp_eq (S : Lp E p μ →L[𝕜] Lp F p μ)
     (hS : ∀ (f : Lp E p μ) (s : Set α), MeasurableSet s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
       ∀ᵐ x ∂μ, x ∉ s → S f x = 0)
@@ -124,10 +130,10 @@ private theorem ae_restrict_apply_indicatorConstLp_eq (S : Lp E p μ →L[𝕜] 
     ae_restrict_of_ae (hk ht hμt hs (inter_comm s t))] with x hxt hx₁ hx₂
   rw [← hx₂, hx₁, indicator_of_mem hxt]
 
-/-- **A multiplication operator bounds its symbol.** Let `1 ≤ p ≤ ∞`, let `μ` be σ-finite and let
-`E` be separable. If a bounded operator `S` from `Lᵖ(α, E)` to `Lᵖ(α, F)` acts on every indicator
-class `1_s v` as multiplication by an operator-valued function `m`, then `‖m x‖ ≤ ‖S‖` for almost
-every `x`. -/
+/-- *A multiplication operator bounds its symbol.* Let $`1 \le p \le \infty`, let {lean}`μ` be
+σ-finite and let {lean}`E` be separable. If a bounded operator {lean}`S` from $`L^p(\alpha, E)` to
+$`L^p(\alpha, F)` acts on every indicator class $`1_s v` as multiplication by an operator-valued
+function {lean}`m`, then $`\|m x\| \le \|S\|` for almost every $`x`. -/
 theorem ae_norm_le_of_forall_apply_indicatorConstLp_ae_eq [SigmaFinite μ]
     [TopologicalSpace.SeparableSpace E] (S : Lp E p μ →L[𝕜] Lp F p μ) {m : α → E →L[𝕜] F}
     (hmS : ∀ (s : Set α) (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (v : E),
@@ -165,8 +171,8 @@ section Symbol
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
 
-/-- In the coordinates of a basis `b` of `E`, the class `S (1_t v)` depends linearly on `v`: it is
-`x ↦ m x v` for the operator `m x` sending `bᵢ` to `S (1_t bᵢ) x`. -/
+/-- In the coordinates of a basis {lean}`b` of {lean}`E`, the class $`S(1_t v)` depends linearly on
+{lean}`v`: it is $`x \mapsto m x v` for the operator $`m(x)` sending $`b_i` to $`S(1_t b_i)(x)`. -/
 private theorem coeFn_apply_indicatorConstLp_ae_eq {ι : Type*} [Fintype ι]
     (b : Module.Basis ι 𝕜 E) (S : Lp E p μ →L[𝕜] Lp F p μ) {t : Set α} (ht : MeasurableSet t)
     (hμt : μ t ≠ ∞) (v : E) :
@@ -185,7 +191,7 @@ private theorem coeFn_apply_indicatorConstLp_ae_eq {ι : Type*} [Fintype ι]
   rw [h₁]
   simp [h₂]
 
-/-- A local operator acts on indicator classes `1_s v` as multiplication by a strongly measurable
+/-- A local operator acts on indicator classes $`1_s v` as multiplication by a strongly measurable
 operator-valued function. -/
 private theorem exists_stronglyMeasurable_forall_apply_indicatorConstLp_ae_eq [SigmaFinite μ]
     (S : Lp E p μ →L[𝕜] Lp F p μ)
@@ -223,11 +229,12 @@ private theorem exists_stronglyMeasurable_forall_apply_indicatorConstLp_ae_eq [S
   have h' := (ae_eq_restrict_iUnion_iff (μ := μ) _ _ _).2 h
   rwa [iUnion_disjointed, iUnion_spanningSets, Measure.restrict_univ] at h'
 
-/-- **Local operators are multiplication operators.** Let `1 ≤ p < ∞`, let `μ` be σ-finite and
-let `E` be finite-dimensional and separable. If a bounded operator `S` from `Lᵖ(α, E)` to
-`Lᵖ(α, F)` is local, that is, `S f` vanishes almost everywhere off every measurable set off which
-`f` vanishes, then `S` is multiplication by a strongly measurable operator-valued function `m` of
-essential supremum at most `‖S‖`: `S f = m f` almost everywhere for every `f`. -/
+/-- *Local operators are multiplication operators.* Let $`1 \le p < \infty`, let {lean}`μ` be
+σ-finite and let {lean}`E` be finite-dimensional and separable. If a bounded operator {lean}`S` from
+$`L^p(\alpha, E)` to $`L^p(\alpha, F)` is local, that is, $`S(f)` vanishes almost everywhere off
+every measurable set off which $`f` vanishes, then {lean}`S` is multiplication by a strongly
+measurable operator-valued function $`m` of essential supremum at most $`\|S\|`: $`S(f) = m f`
+almost everywhere for every $`f`. -/
 theorem exists_forall_ae_eq_apply_of_forall_ae_eq_zero [SigmaFinite μ]
     [TopologicalSpace.SeparableSpace E] (hp : p ≠ ∞) (S : Lp E p μ →L[𝕜] Lp F p μ)
     (hS : ∀ (f : Lp E p μ) (s : Set α), MeasurableSet s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
@@ -263,11 +270,11 @@ section Compact
 variable [TopologicalSpace α] [OpensMeasurableSpace α] [T2Space α] [μ.InnerRegularCompactLTTop]
   [SigmaFinite μ]
 
-/-- **Locality can be tested on compact sets.** Let `μ` be σ-finite and inner regular with respect
-to compact sets on sets of finite measure, and let `p < ∞`. If a bounded operator `S` from
-`Lᵖ(α, E)` to `Lᵖ(α, F)` maps every `f` vanishing almost everywhere off a compact set `K` to a
-class vanishing almost everywhere off `K`, then the same holds with any measurable set in place
-of `K`. -/
+/-- *Locality can be tested on compact sets.* Let {lean}`μ` be σ-finite and inner regular with
+respect to compact sets on sets of finite measure, and let $`p < \infty`. If a bounded operator
+{lean}`S` from $`L^p(\alpha, E)` to $`L^p(\alpha, F)` maps every {lean}`f` vanishing almost
+everywhere off a compact set $`K` to a class vanishing almost everywhere off $`K`, then the same
+holds with any measurable set in place of $`K`. -/
 theorem ae_apply_eq_zero_of_forall_isCompact (hp : p ≠ ∞) (S : Lp E p μ →L[𝕜] Lp F p μ)
     (hS : ∀ (f : Lp E p μ) (K : Set α), IsCompact K → (∀ᵐ x ∂μ, x ∉ K → f x = 0) →
       ∀ᵐ x ∂μ, x ∉ K → S f x = 0)
@@ -298,12 +305,12 @@ theorem ae_apply_eq_zero_of_forall_isCompact (hp : p ≠ ∞) (S : Lp E p μ →
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [TopologicalSpace.SeparableSpace E]
 
-/-- **Operators local on compact sets are multiplication operators.** Let `μ` be σ-finite and
-inner regular with respect to compact sets on sets of finite measure, let `1 ≤ p < ∞` and let `E`
-be finite-dimensional and separable. If a bounded operator `S` from `Lᵖ(α, E)` to `Lᵖ(α, F)` maps
-every `f` vanishing almost everywhere off a compact set `K` to a class vanishing almost
-everywhere off `K`, then `S` is multiplication by a strongly measurable operator-valued function
-`m` of essential supremum at most `‖S‖`. -/
+/-- *Operators local on compact sets are multiplication operators.* Let {lean}`μ` be σ-finite and
+inner regular with respect to compact sets on sets of finite measure, let $`1 \le p < \infty` and
+let {lean}`E` be finite-dimensional and separable. If a bounded operator {lean}`S` from
+$`L^p(\alpha, E)` to $`L^p(\alpha, F)` maps every $`f` vanishing almost everywhere off a compact set
+$`K` to a class vanishing almost everywhere off $`K`, then {lean}`S` is multiplication by a strongly
+measurable operator-valued function $`m` of essential supremum at most $`\|S\|`. -/
 theorem exists_forall_ae_eq_apply_of_forall_isCompact (hp : p ≠ ∞)
     (S : Lp E p μ →L[𝕜] Lp F p μ)
     (hS : ∀ (f : Lp E p μ) (K : Set α), IsCompact K → (∀ᵐ x ∂μ, x ∉ K → f x = 0) →
@@ -313,12 +320,13 @@ theorem exists_forall_ae_eq_apply_of_forall_isCompact (hp : p ≠ ∞)
   S.exists_forall_ae_eq_apply_of_forall_ae_eq_zero hp fun f _ hs hf ↦
     S.ae_apply_eq_zero_of_forall_isCompact hp hS f hs hf
 
-/-- **Operators agreeing off supports differ by a multiplication operator.** Let `μ` be σ-finite
-and inner regular with respect to compact sets on sets of finite measure, let `1 ≤ p < ∞` and let
-`E` be finite-dimensional and separable. Let `T` and `T'` be bounded operators from `Lᵖ(α, E)` to
-`Lᵖ(α, F)` that agree off the support of their argument: whenever `f` vanishes almost everywhere
-off a compact set `K`, `T f x = T' f x` for almost every `x ∉ K`. Then `T = T' + m` for a strongly
-measurable operator-valued function `m` of essential supremum at most `‖T - T'‖`. -/
+/-- *Operators agreeing off supports differ by a multiplication operator.* Let {lean}`μ` be σ-finite
+and inner regular with respect to compact sets on sets of finite measure, let $`1 \le p < \infty`
+and let {lean}`E` be finite-dimensional and separable. Let {lean}`T` and {lean}`T'` be bounded
+operators from $`L^p(\alpha, E)` to $`L^p(\alpha, F)` that agree off the support of their argument:
+whenever $`f` vanishes almost everywhere off a compact set $`K`, $`T(f)(x) = T'(f)(x)` for almost
+every $`x \notin K`. Then $`T = T' + m` for a strongly measurable operator-valued function $`m` of
+essential supremum at most $`\|T - T'\|`. -/
 theorem exists_forall_ae_eq_add_of_forall_isCompact (hp : p ≠ ∞)
     (T T' : Lp E p μ →L[𝕜] Lp F p μ)
     (hTT' : ∀ (f : Lp E p μ) (K : Set α), IsCompact K → (∀ᵐ x ∂μ, x ∉ K → f x = 0) →
@@ -333,14 +341,14 @@ theorem exists_forall_ae_eq_add_of_forall_isCompact (hp : p ≠ ∞)
   filter_upwards [hTm f, Lp.coeFn_sub (T f) (T' f)] with x hx hsub
   rw [← hx, sub_apply, hsub, Pi.sub_apply, add_sub_cancel]
 
-/-- **Operators with the same kernel differ by a multiplication operator.** Let `μ` be σ-finite
-and inner regular with respect to compact sets on sets of finite measure, let `1 ≤ p < ∞` and let
-`E` be finite-dimensional and separable. Let `T` and `T'` be bounded operators from `Lᵖ(α, E)` to
-`Lᵖ(α, F)` given off the support of their argument by the same kernel `k`: whenever `f` vanishes
-almost everywhere off a compact set `K`, `T f x = ∫ k x y (f y) dy = T' f x` for almost every
-`x ∉ K`. Then `T = T' + m` for a strongly measurable operator-valued function `m` of essential
-supremum at most `‖T - T'‖`: the kernel determines the operator only up to a bounded
-multiplication operator. -/
+/-- *Operators with the same kernel differ by a multiplication operator.* Let {lean}`μ` be σ-finite
+and inner regular with respect to compact sets on sets of finite measure, let $`1 \le p < \infty`
+and let {lean}`E` be finite-dimensional and separable. Let {lean}`T` and {lean}`T'` be bounded
+operators from $`L^p(\alpha, E)` to $`L^p(\alpha, F)` given off the support of their argument by the
+same kernel {lean}`k`: whenever $`f` vanishes almost everywhere off a compact set $`K`,
+$`T(f)(x) = \int k(x, y)(f(y)) \, dy = T'(f)(x)` for almost every $`x \notin K`. Then $`T = T' + m`
+for a strongly measurable operator-valued function $`m` of essential supremum at most $`\|T - T'\|`:
+the kernel determines the operator only up to a bounded multiplication operator. -/
 theorem exists_forall_ae_eq_add_of_ae_eq_integral [NormedSpace ℝ F] (hp : p ≠ ∞)
     (T T' : Lp E p μ →L[𝕜] Lp F p μ) (k : α → α → E →L[𝕜] F)
     (hT : ∀ (f : Lp E p μ) (K : Set α), IsCompact K → (∀ᵐ x ∂μ, x ∉ K → f x = 0) →

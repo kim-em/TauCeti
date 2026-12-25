@@ -7,16 +7,21 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `MemLp` on an interval under translation
+# {name}`MeasureTheory.MemLp` on an interval under translation
 
-A function in `Lᵖ` on `[a, b]` translated by `c` is in `Lᵖ` on `[a - c, b - c]`
-(`MeasureTheory.MemLp.comp_add_left_restrict_Icc`), the `MemLp` counterpart of
-`IntervalIntegrable.comp_add_left`. Likewise a function in `Lᵖ` on `[a, ∞)` translated by `c` is
-in `Lᵖ` on `[a - c, ∞)` (`MeasureTheory.MemLp.comp_add_left_restrict_Ici`), so for `c ≥ 0` its
-tail `f(c + ·)` is again in `Lᵖ` on `[a, ∞)`
-(`MeasureTheory.MemLp.comp_add_left_restrict_Ici_of_nonneg`).
+A function in $`L^p` on $`[a, b]` translated by $`c` is in $`L^p` on $`[a - c, b - c]`
+({forward}`MeasureTheory.MemLp.comp_add_left_restrict_Icc`), the {name}`MeasureTheory.MemLp`
+counterpart of
+{name (scope := "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic")}`IntervalIntegrable.comp_add_left`.
+Likewise a function in $`L^p` on $`[a, \infty)` translated by $`c` is in $`L^p` on
+$`[a - c, \infty)` ({forward}`MeasureTheory.MemLp.comp_add_left_restrict_Ici`), so for $`c \ge 0`
+its tail $`f(c + \cdot)` is again in $`L^p` on $`[a, \infty)`
+({forward}`MeasureTheory.MemLp.comp_add_left_restrict_Ici_of_nonneg`).
 -/
 
 public section
@@ -28,7 +33,8 @@ namespace MeasureTheory.MemLp
 variable {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε] {f : ℝ → ε} {p : ENNReal}
   {a b : ℝ}
 
-/-- A function in `Lᵖ` on `[a, b]`, translated by `c`, is in `Lᵖ` on `[a - c, b - c]`. -/
+/-- A function in $`L^p` on $`[a, b]`, translated by {lean}`c`, is in $`L^p` on $`[a - c, b - c]`.
+-/
 theorem comp_add_left_restrict_Icc (hf : MemLp f p (volume.restrict (Icc a b))) (c : ℝ) :
     MemLp (fun x ↦ f (c + x)) p (volume.restrict (Icc (a - c) (b - c))) := by
   have h := (measurePreserving_add_left volume c).restrict_preimage
@@ -36,7 +42,8 @@ theorem comp_add_left_restrict_Icc (hf : MemLp f p (volume.restrict (Icc a b))) 
   rw [preimage_const_add_Icc] at h
   exact hf.comp_measurePreserving h
 
-/-- A function in `Lᵖ` on `[a, ∞)`, translated by `c`, is in `Lᵖ` on `[a - c, ∞)`. -/
+/-- A function in $`L^p` on $`[a, \infty)`, translated by {lean}`c`, is in $`L^p` on
+$`[a - c, \infty)`. -/
 theorem comp_add_left_restrict_Ici (hf : MemLp f p (volume.restrict (Ici a))) (c : ℝ) :
     MemLp (fun x ↦ f (c + x)) p (volume.restrict (Ici (a - c))) := by
   have h := (measurePreserving_add_left volume c).restrict_preimage
@@ -44,7 +51,8 @@ theorem comp_add_left_restrict_Ici (hf : MemLp f p (volume.restrict (Ici a))) (c
   rw [preimage_const_add_Ici] at h
   exact hf.comp_measurePreserving h
 
-/-- If `f` is in `Lᵖ` on `[a, ∞)` and `c ≥ 0`, then so is its tail `f(c + ·)`. -/
+/-- If {lean}`f` is in $`L^p` on $`[a, \infty)` and $`c \ge 0`, then so is its tail $`f(c + \cdot)`.
+-/
 theorem comp_add_left_restrict_Ici_of_nonneg (hf : MemLp f p (volume.restrict (Ici a)))
     {c : ℝ} (hc : 0 ≤ c) : MemLp (fun x ↦ f (c + x)) p (volume.restrict (Ici a)) :=
   (hf.comp_add_left_restrict_Ici c).mono_measure

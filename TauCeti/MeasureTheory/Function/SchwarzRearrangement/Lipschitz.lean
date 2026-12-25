@@ -14,43 +14,50 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz rearrangement of Lipschitz functions
 
 Schwarz rearrangement preserves Lipschitz bounds. For an additive Haar measure on a
-finite-dimensional real inner product space, if `f : E → ℝ≥0∞` satisfies
-`f x ≤ f y + K * edist x y` for all `x` and `y`, then so does its Schwarz rearrangement `f*`
-(`TauCeti.schwarzRearrangement_le_add_mul_edist`).
+finite-dimensional real inner product space, if $`f : E \to \mathbb{R}\ge0\infty` satisfies
+$`f(x) \le f(y) + K \cdot \operatorname{edist}(x, y)` for all $`x` and $`y`, then so does its
+Schwarz rearrangement $`f^*` ({forward}`TauCeti.schwarzRearrangement_le_add_mul_edist`).
 
-The argument compares superlevel sets. If `f > s + K δ` at a point, then `f > s` on the closed
-`δ`-ball around it, so `{f > s + K δ} + closedBall 0 δ ⊆ {f > s}`. The Brunn–Minkowski inequality
-bounds the dimension root of the measure of the left side below by the sum of those of
-`{f > s + K δ}` and of `closedBall 0 δ`. The dimension root of the measure of a centered ball is
-linear in its radius. So if `{f > s + K δ}` has more measure than the centered ball of radius `r`,
-then `{f > s}` has more measure than the centered ball of radius `r + δ`. In terms of `f*`, the
-level `s + K δ` at radius `r` drops at most to `s` at radius `r + δ`.
+The argument compares superlevel sets. If $`f > s + K \delta` at a point, then $`f > s` on the
+closed $`\delta`-ball around it, so
+$`\{f > s + K \delta\} + \operatorname{closedBall}(0, \delta) \subseteq \{f > s\}`. The
+Brunn–Minkowski inequality bounds the dimension root of the measure of the left side below by the
+sum of those of $`\{f > s + K \delta\}` and of $`\operatorname{closedBall}(0, \delta)`. The
+dimension root of the measure of a centered ball is linear in its radius. So if
+$`\{f > s + K \delta\}` has more measure than the centered ball of radius $`r`, then $`\{f > s\}`
+has more measure than the centered ball of radius $`r + \delta`. In terms of $`f^*`, the level
+$`s + K \delta` at radius $`r` drops at most to $`s` at radius $`r + \delta`.
 
-For a real `K`-Lipschitz function `h`, the real value (`ENNReal.toReal`) of the rearrangement of
-`x ↦ ENNReal.ofReal (h x)` is `K`-Lipschitz (`TauCeti.lipschitzWith_toReal_schwarzRearrangement`).
-If some finite level has a superlevel set of finite measure, for instance when
-`∫⁻ x, ENNReal.ofReal (h x) ∂μ < ∞`, the rearrangement is finite everywhere
-(`TauCeti.schwarzRearrangement_ne_top`). It is then the extended-real coercion of that real
-Lipschitz function at every point, which gives a Lipschitz representative of the rearrangement of a
-nonnegative integrable Lipschitz function.
+For a real $`K`-Lipschitz function $`h`, the real value ({name}`ENNReal.toReal`) of the
+rearrangement of $`x \mapsto \operatorname{ofReal}(h(x))` is $`K`-Lipschitz
+({forward}`TauCeti.lipschitzWith_toReal_schwarzRearrangement`). If some finite level has a
+superlevel set of finite measure, for instance when
+$`\int^{-} \operatorname{ofReal}(h(x)) \, d\mu(x) < \infty`, the rearrangement is finite everywhere
+({forward}`TauCeti.schwarzRearrangement_ne_top`). It is then the extended-real
+coercion of that real Lipschitz function at every point, which gives a Lipschitz representative
+of the rearrangement of a nonnegative integrable Lipschitz function.
 
 ## Main results
 
-* `TauCeti.schwarzRearrangement_le_add_mul_edist`: Lipschitz bounds pass to the rearrangement.
-* `TauCeti.schwarzRearrangement_ne_top`, `LipschitzWith.schwarzRearrangement_ofReal_ne_top`:
-  finiteness of the rearrangement.
-* `TauCeti.lipschitzWith_toReal_schwarzRearrangement`: the real-valued form.
+* {forward}`TauCeti.schwarzRearrangement_le_add_mul_edist`: Lipschitz bounds pass to the
+  rearrangement.
+* {forward}`TauCeti.schwarzRearrangement_ne_top`,
+  {forward}`LipschitzWith.schwarzRearrangement_ofReal_ne_top`: finiteness of the rearrangement.
+* {forward}`TauCeti.lipschitzWith_toReal_schwarzRearrangement`: the real-valued form.
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi and M. Kiderlen, *The Pólya–Szegő inequality for smoothing
   rearrangements*, arXiv:2206.09833, for Lipschitz functions under rearrangement at the
-  `p = 1` endpoint of the Pólya–Szegő inequality.
+  $`p = 1` endpoint of the Pólya–Szegő inequality.
 -/
 
 public section
@@ -63,8 +70,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {f : E → ℝ≥0∞} {K : ℝ≥0}
 
-/-- The radial form of the Lipschitz bound, for Lebesgue measure: moving outward by `δ` lowers the
-rearrangement by at most `K δ`. -/
+/-- The radial form of the Lipschitz bound, for Lebesgue measure: moving outward by $`\delta` lowers
+the rearrangement by at most $`K \delta`. -/
 private theorem schwarzRearrangement_volume_le_add (hf : ∀ x y, f x ≤ f y + K * edist x y)
     {x y : E} (hxy : ‖x‖ ≤ ‖y‖) :
     schwarzRearrangement volume f x ≤
@@ -119,9 +126,9 @@ private theorem schwarzRearrangement_volume_le_add (hf : ∀ x y, f x ≤ f y + 
 
 variable (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **Schwarz rearrangement preserves Lipschitz bounds.** If `f x ≤ f y + K * edist x y` for all
-`x` and `y`, then the Schwarz rearrangement of `f` with respect to an additive Haar measure
-satisfies the same bound. -/
+/-- *Schwarz rearrangement preserves Lipschitz bounds.* If {lean}`f x ≤ f y + K * edist x y` for all
+{lean}`x` and {lean}`y`, then the Schwarz rearrangement of {lean}`f` with respect to an additive
+Haar measure satisfies the same bound. -/
 theorem schwarzRearrangement_le_add_mul_edist (hf : ∀ x y, f x ≤ f y + K * edist x y) (x y : E) :
     schwarzRearrangement μ f x ≤ schwarzRearrangement μ f y + K * edist x y := by
   rw [Measure.isAddLeftInvariant_eq_smul μ volume, ENNReal.smul_def,
@@ -135,9 +142,10 @@ theorem schwarzRearrangement_le_add_mul_edist (hf : ∀ x y, f x ≤ f y + K * e
     exact ENNReal.ofReal_le_ofReal (by simpa [norm_sub_rev] using norm_sub_norm_le y x)
   · exact (schwarzRearrangement_le_of_norm_le volume f hyx).trans le_self_add
 
-/-- **Finiteness of the rearrangement of a Lipschitz function.** If `f` satisfies the Lipschitz
-bound `f x ≤ f y + K * edist x y` and some finite level `t` has a superlevel set of finite measure,
-then the Schwarz rearrangement of `f` is finite everywhere. -/
+/-- *Finiteness of the rearrangement of a Lipschitz function.* If {lean}`f` satisfies the Lipschitz
+bound $`f(x) \le f(y) + K \cdot \operatorname{edist}(x, y)` and some finite level {lean}`t` has a
+superlevel set of finite measure, then the Schwarz rearrangement of {lean}`f` is finite everywhere.
+-/
 theorem schwarzRearrangement_ne_top [Nontrivial E] (hf : ∀ x y, f x ≤ f y + K * edist x y)
     {t : ℝ≥0∞} (ht : t ≠ ∞) (hμt : μ {x | t < f x} ≠ ∞) (x : E) :
     schwarzRearrangement μ f x ≠ ∞ := by
@@ -152,18 +160,18 @@ theorem schwarzRearrangement_ne_top [Nontrivial E] (hf : ∀ x y, f x ≤ f y + 
   exact ENNReal.add_ne_top.2 ⟨ne_top_of_le_ne_top ht (not_lt.1 hy),
     ENNReal.mul_ne_top ENNReal.coe_ne_top (edist_ne_top x y)⟩
 
-/-- **Finiteness of the rearrangement of a real Lipschitz function.** If a real Lipschitz function
-`h` has some superlevel set `{h > t}` of finite measure, then the Schwarz rearrangement of its
-positive part is finite everywhere. -/
+/-- *Finiteness of the rearrangement of a real Lipschitz function.* If a real Lipschitz function
+{lean}`h` has some superlevel set {lean}`{x | t < h x}` of finite measure, then the Schwarz
+rearrangement of its positive part is finite everywhere. -/
 theorem _root_.LipschitzWith.schwarzRearrangement_ofReal_ne_top [Nontrivial E] {h : E → ℝ}
     (hh : LipschitzWith K h) {t : ℝ} (ht : μ {x | t < h x} ≠ ∞) (x : E) :
     schwarzRearrangement μ (fun y ↦ ENNReal.ofReal (h y)) x ≠ ∞ :=
   schwarzRearrangement_ne_top μ hh.ofReal_le_ofReal_add_mul_edist ENNReal.ofReal_ne_top
     (ne_top_of_le_ne_top ht (measure_mono fun _ hy ↦ (ENNReal.ofReal_lt_ofReal_iff'.1 hy).1)) x
 
-/-- **Schwarz rearrangement of a real Lipschitz function.** For a real `K`-Lipschitz function `h`,
-the real value (`ENNReal.toReal`) of the Schwarz rearrangement of its positive part is
-`K`-Lipschitz. -/
+/-- *Schwarz rearrangement of a real Lipschitz function.* For a real {lean}`K`-Lipschitz function
+{lean}`h`, the real value ({name}`ENNReal.toReal`) of the Schwarz rearrangement of its positive part
+is {lean}`K`-Lipschitz. -/
 theorem lipschitzWith_toReal_schwarzRearrangement {h : E → ℝ} (hh : LipschitzWith K h) :
     LipschitzWith K fun x ↦ (schwarzRearrangement μ (fun y ↦ ENNReal.ofReal (h y)) x).toReal := by
   set g := schwarzRearrangement μ fun y ↦ ENNReal.ofReal (h y)

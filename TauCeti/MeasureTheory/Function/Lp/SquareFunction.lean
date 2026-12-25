@@ -9,55 +9,63 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.MeasureTheory.Function.Lp.Duality.L2
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reverse square function inequalities by duality
 
-Let `F` be an inner product space over `𝕜 = ℝ` or `ℂ`, let `Bᵢ` be bounded operators on
-`L²(μ, F)` over any measure space, and let `S f = (∑ᵢ ‖Bᵢ f‖²)^{1/2}` be their square function.
-Suppose that every `Bᵢ f` only sees the operators `Bₖ` with `k` in a finite window
-`W i`, in the sense that `⟪Bᵢ f, g⟫ = ∑_{k ∈ W i} ⟪Bᵢ f, Bₖ g⟫`, that the windows have bounded
-overlap, and that partial sums `∑_{i ∈ t N} Bᵢ f` tend to `f`. Then a square function inequality
-`‖S g‖_q ≤ C ‖g‖_q` at an exponent `q` gives the reverse inequality `‖f‖_p ≤ L C ‖S f‖_p` at
-the conjugate exponent `p`, where `L` bounds the window sizes and overlaps
-(`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`).
+Let $`F` be an inner product space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, let $`B_i` be
+bounded operators on $`L^2(\mu, F)` over any measure space, and let
+$`S f = (\sum_i \|B_i f\|^2)^{1/2}` be their square function. Suppose that every $`B_i f` only sees
+the operators $`B_k` with $`k` in a finite window $`W(i)`, in the sense that
+$`\langle B_i f, g\rangle = \sum_{k \in W(i)} \langle B_i f, B_k g\rangle`, that the windows have
+bounded overlap, and that partial sums $`\sum_{i \in t N} B_i f` tend to $`f`. Then a square
+function inequality $`\|S g\|_q \le C \|g\|_q` at an exponent $`q` gives the reverse inequality
+$`\|f\|_p \le L C \|S f\|_p` at the conjugate exponent $`p`, where $`L` bounds the window sizes and
+overlaps ({forward}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`).
 
-The proof pairs `f` with functions `g ∈ L²` in the unit ball of `L^q`, which norm `f` in `Lᵖ`
-(`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`): the window identity and
-Cauchy–Schwarz for the banded double sum bound `|⟪∑_{i ∈ t N} Bᵢ f, g⟫|` by `L ∫ S f · S g`
-(`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`), and Hölder's inequality and the
-square function inequality for `g` bound this by `L C ‖S f‖_p ‖g‖_q`.
+The proof pairs $`f` with functions $`g \in L^2` in the unit ball of $`L^q`, which norm $`f` in
+$`L^p` ({name}`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`): the window identity and
+Cauchy–Schwarz for the banded double sum bound $`|\langle \sum_{i \in t(N)} B_i f, g\rangle|` by
+$`L \int S f \cdot S g` ({forward}`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`),
+and Hölder's inequality and the square function inequality for $`g` bound this by
+$`L C \|S f\|_p \|g\|_q`.
 
 This is the duality step of the Littlewood–Paley theorem, used both for Fourier multipliers on
-`ℝᵈ` and for the periodic blocks on the torus.
+$`\mathbb{R}^d` and for the periodic blocks on the torus.
 
-At `p = ∞` the reverse inequality can fail. If pieces `gᵢ` have partial sums growing linearly in
-`L^∞`, while each `Bⱼ gᵢ` vanishes off a window `s i` of bounded size, the windows are disjoint and
-`‖Bⱼ gᵢ‖_∞` is bounded, then the square function of `∑_{i < N} gᵢ` only grows like `√N`, and no
-constant `C` gives `‖f‖_∞ ≤ C ‖S f‖_∞`. For Littlewood–Paley blocks such pieces are a lacunary
-sum of functions peaking at one point.
+At $`p = \infty` the reverse inequality can fail. If pieces $`g_i` have partial sums growing
+linearly in $`L^{\infty}`, while each $`B_j g_i` vanishes off a window $`s(i)` of bounded size, the
+windows are disjoint and $`\|B_j g_i\|_{\infty}` is bounded, then the square function of
+$`\sum_{i < N} g_i` only grows like $`\sqrt{N}`, and no constant $`C` gives
+$`\|f\|_{\infty} \le C \|S f\|_{\infty}`. For Littlewood–Paley blocks such pieces are a lacunary sum
+of functions peaking at one point.
 
 ## Main results
 
-* `TauCeti.eLpNorm_tsum_enorm_sq_rpow_eq_iSup`: the `Lᵖ` seminorm of a square function is the
-  supremum of those of its truncations to finitely many terms.
-* `TauCeti.eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le`: the duality step, from any bound
-  `|⟪f, g⟫| ≤ K ∫ S f · S' g` with `‖S' g‖_q ≤ C ‖g‖_q`.
-* `TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`: the pairing bound.
-* `TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`: the reverse square function inequality.
-* `TauCeti.enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul`: the pairing bound for two finite
-  families of `L²` functions, by Cauchy–Schwarz at every point.
-* `TauCeti.enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul` and
-  `TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto`: the same for two families `Bᵢ`,
-  `B'ᵢ` with `⟪f, g⟫ = ∑ᵢ ⟪Bᵢ f, B'ᵢ g⟫`, which allows weighted blocks.
-* `TauCeti.eLpNorm_top_tsum_enorm_sq_rpow_sum_le`: the `L^∞` bound for the square function of a
-  sum of lacunary pieces.
-* `TauCeti.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_sq_rpow`: lacunary pieces defeat
-  the reverse inequality at `p = ∞`.
+* {forward}`TauCeti.eLpNorm_tsum_enorm_sq_rpow_eq_iSup`: the $`L^p` seminorm of a square function is
+  the supremum of those of its truncations to finitely many terms.
+* {forward}`TauCeti.eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le`: the duality step, from any bound
+  $`|\langle f, g\rangle| \le K \int S f \cdot S' g` with $`\|S' g\|_q \le C \|g\|_q`.
+* {forward}`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`: the pairing bound.
+* {forward}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`: the reverse square function
+  inequality.
+* {forward}`TauCeti.enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul`: the pairing bound for two
+  finite families of $`L^2` functions, by Cauchy–Schwarz at every point.
+* {forward}`TauCeti.enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul` and
+  {forward}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto`: the same for two families
+  $`B_i`, $`B'_i` with $`\langle f, g\rangle = \sum_i \langle B_i f, B'_i g\rangle`, which allows
+  weighted blocks.
+* {forward}`TauCeti.eLpNorm_top_tsum_enorm_sq_rpow_sum_le`: the $`L^{\infty}` bound for the square
+  function of a sum of lacunary pieces.
+* {forward}`TauCeti.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_sq_rpow`: lacunary pieces
+  defeat the reverse inequality at $`p = \infty`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, third edition, Graduate Texts in Mathematics 249,
+* L. Grafakos, _Classical Fourier Analysis_, third edition, Graduate Texts in Mathematics 249,
   Springer, 2014, Section 6.1 (the reverse Littlewood–Paley inequality by duality).
 -/
 
@@ -71,9 +79,9 @@ namespace TauCeti
 variable {α ι 𝕜 F : Type*} {mα : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- **Truncation of the square function.** The square function `(∑ⱼ ‖gⱼ‖²)^{1/2}` of a sequence
-of almost everywhere strongly measurable functions is the increasing limit of its truncations
-`(∑_{j < J} ‖gⱼ‖²)^{1/2}`, so its `Lᵖ` seminorm is the supremum of theirs. -/
+/-- *Truncation of the square function.* The square function $`(\sum_j \|g_j\|^2)^{1/2}` of a
+sequence of almost everywhere strongly measurable functions is the increasing limit of its
+truncations $`(\sum_{j < J} \|g_j\|^2)^{1/2}`, so its $`L^p` seminorm is the supremum of theirs. -/
 theorem eLpNorm_tsum_enorm_sq_rpow_eq_iSup {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {g : ℕ → α → ε} (hg : ∀ j, AEStronglyMeasurable (g j) μ) {p : ℝ≥0∞} :
     eLpNorm (fun x ↦ (∑' j, ‖g j x‖ₑ ^ 2) ^ (2⁻¹ : ℝ)) p μ =
@@ -84,10 +92,12 @@ theorem eLpNorm_tsum_enorm_sq_rpow_eq_iSup {ε : Type*} [TopologicalSpace ε] [C
     (.of_forall fun x a b hab ↦ ENNReal.rpow_le_rpow
       (Finset.sum_le_sum_of_subset (Finset.range_subset_range.2 hab)) (by norm_num))
 
-/-- **The pairing bound.** Let `Bᵢ` be bounded operators on `L²(μ, F)` and let `W i` be finite
-windows, each with at most `L` elements, such that every index lies in at most `L` of them and
-`⟪Bᵢ f, g⟫ = ∑_{k ∈ W i} ⟪Bᵢ f, Bₖ g⟫`. Then for every finite set `t` of indices,
-`|⟪∑_{i ∈ t} Bᵢ f, g⟫| ≤ L ∫ S f · S g`, where `S f = (∑ᵢ ‖Bᵢ f‖²)^{1/2}`. -/
+/-- *The pairing bound.* Let $`B_i` be bounded operators on $`L^2(\mu, F)` and let $`W(i)` be finite
+windows, each with at most {lean}`L` elements, such that every index lies in at most {lean}`L` of
+them and $`\langle B_i f, g\rangle = \sum_{k \in W(i)} \langle B_i f, B_k g\rangle`. Then for every
+finite set {lean}`t` of indices,
+$`|\langle \sum_{i \in t} B_i f, g\rangle| \le L \int S f \cdot S g`, where
+$`S f = (\sum_i \|B_i f\|^2)^{1/2}`. -/
 theorem enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow [DecidableEq ι]
     (B : ι → Lp F 2 μ →L[𝕜] Lp F 2 μ) (W : ι → Finset ι) {L : ℕ} (hWL : ∀ i, (W i).card ≤ L)
     (hWL' : ∀ (s : Finset ι) (k : ι), (s.filter (k ∈ W ·)).card ≤ L)
@@ -117,17 +127,18 @@ theorem enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow [DecidableEq ι]
           (ENNReal.tsum_sum_mul_le_of_card_le W hWL hWL' _ _)
     _ = _ := lintegral_const_mul' _ _ (by finiteness)
 
-/-- **The reverse square function inequality by duality, for an abstract pairing bound.** On any
-measure space, let `p` and `q` be Hölder conjugate, let `f ∈ L²(μ, F)`, and let `S f` and `S' g`,
-for `g ∈ L²(μ, F)`, be a.e.-measurable functions with `‖S' g‖_q ≤ C ‖g‖_q`. If
-`|⟪f, g⟫| ≤ K ∫ S f · S' g` for every `g ∈ L²`, then
+/-- *The reverse square function inequality by duality, for an abstract pairing bound.* On any
+measure space, let {lean}`p` and {lean}`q` be Hölder conjugate, let $`f \in L^2(\mu, F)`, and let
+$`S f` and $`S' g`, for $`g \in L^2(\mu, F)`, be a.e.-measurable functions with
+$`\|S' g\|_q \le C \|g\|_q`. If $`|\langle f, g\rangle| \le K \int S f \cdot S' g` for every
+$`g \in L^2`, then
 
-`‖f‖_p ≤ K C ‖S f‖_p`.
+$`\|f\|_p \le K C \|S f\|_p`.
 
 Neither side is assumed finite. The pairing bound comes from a square function decomposition of
-`⟪f, g⟫`, with one family of operators
-(`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`) or two
-(`TauCeti.enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul`). -/
+$`\langle f, g\rangle`, with one family of operators
+({name}`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`) or two
+({forward}`TauCeti.enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul`). -/
 theorem eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le {p q : ℝ≥0∞} [p.HolderConjugate q]
     {f : Lp F 2 μ} {Sf : α → ℝ≥0∞} (S' : Lp F 2 μ → α → ℝ≥0∞) (hSf : AEMeasurable Sf μ)
     (hS' : ∀ g, AEMeasurable (S' g) μ) {C K : ℝ≥0∞}
@@ -157,14 +168,15 @@ theorem eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le {p q : ℝ≥0∞} [p.Holde
         exact hHolder.trans (by gcongr; exact (hC g).trans (by gcongr))
     _ = K * C * eLpNorm Sf p μ := by ring
 
-/-- **The reverse square function inequality by duality.** On any measure space, let `Bᵢ` be
-countably many bounded operators on `L²(μ, F)` with square function
-`S f = (∑ᵢ ‖Bᵢ f‖²)^{1/2}`, and let `W i` be finite windows, each with at most `L` elements, such
-that every index lies in at most `L` of them and `⟪Bᵢ f, g⟫ = ∑_{k ∈ W i} ⟪Bᵢ f, Bₖ g⟫`. Let `p`
-and `q` be Hölder conjugate. If `‖S g‖_q ≤ C ‖g‖_q` for every `g ∈ L²` and the partial sums
-`∑_{i ∈ t N} Bᵢ f` tend to `f`, then
+/-- *The reverse square function inequality by duality.* On any measure space, let $`B_i` be
+countably many bounded operators on $`L^2(\mu, F)` with square function
+$`S f = (\sum_i \|B_i f\|^2)^{1/2}`, and let $`W(i)` be finite windows, each with at most {lean}`L`
+elements, such that every index lies in at most {lean}`L` of them and
+$`\langle B_i f, g\rangle = \sum_{k \in W(i)} \langle B_i f, B_k g\rangle`. Let {lean}`p` and
+{lean}`q` be Hölder conjugate. If $`\|S g\|_q \le C \|g\|_q` for every $`g \in L^2` and the partial
+sums $`\sum_{i \in t N} B_i f` tend to {lean}`f`, then
 
-`‖f‖_p ≤ L C ‖S f‖_p`.
+$`\|f\|_p \le L C \|S f\|_p`.
 
 Neither side is assumed finite. -/
 theorem eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow [DecidableEq ι] [Countable ι]
@@ -186,8 +198,10 @@ theorem eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow [DecidableEq ι] [Countable ι
 
 /-! ### Two families of operators -/
 
-/-- **The pairing bound for two finite families.** For `uᵢ, vᵢ ∈ L²(μ, F)` and a finite set `t`
-of indices, `|∑_{i ∈ t} ⟪uᵢ, vᵢ⟫| ≤ ∫ (∑_{i ∈ t} ‖uᵢ‖²)^{1/2} (∑_{i ∈ t} ‖vᵢ‖²)^{1/2}`. -/
+/-- *The pairing bound for two finite families.* For $`u_i, v_i \in L^2(\mu, F)` and a finite set
+{lean}`t` of indices,
+$`|\sum_{i \in t} \langle u_i, v_i\rangle| \le \int (\sum_{i \in t} \|u_i\|^2)^{1/2} (\sum_{i \in t} \|v_i\|^2)^{1/2}`.
+-/
 theorem enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul (u v : ι → Lp F 2 μ) (t : Finset ι) :
     ‖∑ i ∈ t, ⟪u i, v i⟫_𝕜‖ₑ ≤
       ∫⁻ x, (∑ i ∈ t, ‖u i x‖ₑ ^ 2) ^ (2⁻¹ : ℝ) * (∑ i ∈ t, ‖v i x‖ₑ ^ 2) ^ (2⁻¹ : ℝ) ∂μ := by
@@ -207,9 +221,10 @@ theorem enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul (u v : ι → Lp F 2 
           Real.HolderConjugate.two_two
         simpa only [ENNReal.rpow_two, one_div] using h
 
-/-- **The pairing bound for two families of operators.** For bounded operators `Bᵢ` and `B'ᵢ` on
-`L²(μ, F)` and a finite set `t` of indices, `|∑_{i ∈ t} ⟪Bᵢ f, B'ᵢ g⟫| ≤ ∫ S f · S' g`, where
-`S f = (∑ᵢ ‖Bᵢ f‖²)^{1/2}` and `S' g = (∑ᵢ ‖B'ᵢ g‖²)^{1/2}`. -/
+/-- *The pairing bound for two families of operators.* For bounded operators $`B_i` and $`B'_i` on
+$`L^2(\mu, F)` and a finite set {lean}`t` of indices,
+$`|\sum_{i \in t} \langle B_i f, B'_i g\rangle| \le \int S f \cdot S' g`, where
+$`S f = (\sum_i \|B_i f\|^2)^{1/2}` and $`S' g = (\sum_i \|B'_i g\|^2)^{1/2}`. -/
 theorem enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul (B B' : ι → Lp F 2 μ →L[𝕜] Lp F 2 μ)
     (t : Finset ι) (f g : Lp F 2 μ) :
     ‖∑ i ∈ t, ⟪B i f, B' i g⟫_𝕜‖ₑ ≤
@@ -218,17 +233,18 @@ theorem enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul (B B' : ι → Lp F 
   (enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul (fun i ↦ B i f) (fun i ↦ B' i g) t).trans
     (lintegral_mono fun x ↦ by gcongr <;> exact _root_.sum_le_tsum t)
 
-/-- **The reverse square function inequality by duality, for two families.** On any measure space,
-let `Bᵢ` and `B'ᵢ` be countably many bounded operators on `L²(μ, F)`, with square functions
-`S f = (∑ᵢ ‖Bᵢ f‖²)^{1/2}` and `S' g = (∑ᵢ ‖B'ᵢ g‖²)^{1/2}`, and let `p` and `q` be Hölder
-conjugate. If `‖S' g‖_q ≤ C ‖g‖_q` for every `g ∈ L²`, and the pairings `⟪f, g⟫` are the limits of
-the partial sums `∑_{i ∈ t N} ⟪Bᵢ f, B'ᵢ g⟫`, as when `∑ᵢ B'ᵢ† Bᵢ = 1`, then
+/-- *The reverse square function inequality by duality, for two families.* On any measure space, let
+$`B_i` and $`B'_i` be countably many bounded operators on $`L^2(\mu, F)`, with square functions
+$`S f = (\sum_i \|B_i f\|^2)^{1/2}` and $`S' g = (\sum_i \|B'_i g\|^2)^{1/2}`, and let {lean}`p` and
+{lean}`q` be Hölder conjugate. If $`\|S' g\|_q \le C \|g\|_q` for every $`g \in L^2`, and the
+pairings $`\langle f, g\rangle` are the limits of the partial sums
+$`\sum_{i \in t(N)} \langle B_i f, B'_i g\rangle`, as when $`\sum_i B'^{\dagger}_i B_i = 1`, then
 
-`‖f‖_p ≤ C ‖S f‖_p`.
+$`\|f\|_p \le C \|S f\|_p`.
 
-Neither side is assumed finite. For `B' = B` with `∑ᵢ Bᵢ† Bᵢ = 1` this is the reverse square
-function inequality; a second family allows weights on the blocks, as in the Littlewood–Paley
-characterization of the Bessel-potential spaces. -/
+Neither side is assumed finite. For $`B' = B` with $`\sum_i B_i^{\dagger} B_i = 1` this is the
+reverse square function inequality; a second family allows weights on the blocks, as in the
+Littlewood–Paley characterization of the Bessel-potential spaces. -/
 theorem eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto [Countable ι]
     (B B' : ι → Lp F 2 μ →L[𝕜] Lp F 2 μ) {p q : ℝ≥0∞} [p.HolderConjugate q] {C : ℝ≥0∞}
     (hC : ∀ g : Lp F 2 μ,
@@ -247,16 +263,17 @@ theorem eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto [Countable ι]
       exact le_of_tendsto' ((continuous_eNorm.tendsto _).comp (ht g))
         fun N ↦ enorm_sum_inner_le_lintegral_tsum_enorm_sq_rpow_mul B B' (t N) f g
 
-/-! ### Failure of the reverse inequality at `p = ∞` for lacunary data -/
+/-! ### Failure of the reverse inequality at $`p = \infty` for lacunary data -/
 
 section Lacunary
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The square function of a sum of lacunary pieces `∑_{i < N} gᵢ` is bounded by
-`(N M)^{1/2} b` in `L^∞`, when each piece only has nonzero `Bⱼ gᵢ` for `j` in a window `s i` of at
-most `M` indices, the windows are disjoint, and `‖Bⱼ gᵢ‖_∞ ≤ b` there: at almost every point
-at most `N M` terms of the square sum are nonzero, each of size at most `b`. -/
+/-- The square function of a sum of lacunary pieces $`\sum_{i < N} g_i` is bounded by
+$`(N M)^{1/2} b` in $`L^{\infty}`, when each piece only has nonzero $`B_j g_i` for $`j` in a window
+$`s(i)` of at most {lean}`M` indices, the windows are disjoint, and $`\|B_j g_i\|_{\infty} \le b`
+there: at almost every point at most $`N M` terms of the square sum are nonzero, each of size at
+most {lean}`b`. -/
 theorem eLpNorm_top_tsum_enorm_sq_rpow_sum_le [Countable ι] (B : ι → Lp E 2 μ →L[𝕜] Lp E 2 μ)
     (g : ℕ → Lp E 2 μ) (s : ℕ → Finset ι) {M : ℕ} {b : ℝ≥0∞} (hsM : ∀ i, (s i).card ≤ M)
     (hs : Pairwise fun i i' ↦ Disjoint (s i) (s i'))
@@ -304,19 +321,20 @@ theorem eLpNorm_top_tsum_enorm_sq_rpow_sum_le [Countable ι] (B : ι → Lp E 2 
         rw [Finset.sum_const, nsmul_eq_mul]
         gcongr
 
-/-- **Lacunary data defeat the reverse square function inequality at `p = ∞`.** Let `Bⱼ` be
-bounded operators on `L²(μ, E)` and let `gᵢ ∈ L²`, `i ∈ ℕ`, be pieces such that
+/-- *Lacunary data defeat the reverse square function inequality at $`p = \infty`.* Let $`B_j` be
+bounded operators on $`L^2(\mu, E)` and let $`g_i \in L^2`, $`i \in \mathbb{N}`, be pieces such that
 
-* the partial sums grow linearly in `L^∞`: `N c ≤ ‖∑_{i < N} gᵢ‖_∞` with `c > 0`;
-* `Bⱼ gᵢ = 0` unless `j` lies in a window `s i` of at most `M` indices, the windows being
-  pairwise disjoint;
-* `‖Bⱼ gᵢ‖_∞ ≤ b < ∞` for `j ∈ s i`.
+* the partial sums grow linearly in $`L^{\infty}`: $`N c \le \|\sum_{i < N} g_i\|_{\infty}` with
+  $`c > 0`;
+* $`B_j g_i = 0` unless $`j` lies in a window $`s(i)` of at most {lean}`M` indices, the windows
+  being pairwise disjoint;
+* $`\|B_j g_i\|_{\infty} \le b < \infty` for $`j \in s i`.
 
-Then no constant `C` satisfies `‖f‖_∞ ≤ C ‖S f‖_∞` for all `f ∈ L²`, where
-`S f = (∑ⱼ ‖Bⱼ f‖²)^{1/2}`: the square function of `∑_{i < N} gᵢ` only grows like `√N`
-(`TauCeti.eLpNorm_top_tsum_enorm_sq_rpow_sum_le`). For Littlewood–Paley blocks the pieces are
-functions of comparable size whose frequencies lie in well-separated dyadic shells and which all
-peak at one point, as in a lacunary Fourier series. -/
+Then no constant $`C` satisfies $`\|f\|_{\infty} \le C \|S f\|_{\infty}` for all $`f \in L^2`, where
+$`S f = (\sum_j \|B_j f\|^2)^{1/2}`: the square function of $`\sum_{i < N} g_i` only grows like
+$`\sqrt{N}` ({name}`TauCeti.eLpNorm_top_tsum_enorm_sq_rpow_sum_le`). For Littlewood–Paley blocks the
+pieces are functions of comparable size whose frequencies lie in well-separated dyadic shells and
+which all peak at one point, as in a lacunary Fourier series. -/
 theorem not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_sq_rpow [Countable ι]
     (B : ι → Lp E 2 μ →L[𝕜] Lp E 2 μ) (g : ℕ → Lp E 2 μ) (s : ℕ → Finset ι) {M : ℕ}
     {c : ℝ≥0} (hc : 0 < c) {b : ℝ≥0∞} (hb : b ≠ ∞) (hsM : ∀ i, (s i).card ≤ M)

@@ -7,21 +7,26 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for simple functions
 
-When the first variable enters only through a simple function `φ : α →ₛ β`, integrals over the two
-variables can be exchanged without any σ-finiteness or joint measurability
-(`MeasureTheory.SimpleFunc.lintegral_lintegral_swap`): for `Ψ : β → T → ℝ≥0∞` measurable in the
-second variable, both iterated integrals of `Ψ (φ x) t` are the finite sum over the values `y` of
-`φ` of the integral of `Ψ y` weighted by `ν (φ ⁻¹' {y})`.
+When the first variable enters only through a simple function $`\varphi` from $`\alpha` to $`\beta`
+(a {name}`MeasureTheory.SimpleFunc`), integrals over the two variables can be exchanged without any
+σ-finiteness or joint measurability ({forward}`MeasureTheory.SimpleFunc.lintegral_lintegral_swap`):
+for $`\Psi : \beta \to T \to \mathbb{R}\ge0\infty` measurable in the second variable, both iterated
+integrals of $`\Psi(\varphi(x), t)` are the finite sum over the values $`y` of $`\varphi` of the
+integral of $`\Psi y` weighted by $`\nu(\varphi^{-1}(\{y\}))`.
 
 On a finite type every function with measurable fibres is a simple function, so this applies to
-every function of countably many strongly measurable functions on a finite type, with an
-arbitrary measure (`MeasureTheory.lintegral_lintegral_swap_of_finite`), as when transferring an
-inequality fibrewise from `E` to the Bochner space `Lᵖ(T; E)`. By contrast, Tonelli's theorem
-`MeasureTheory.lintegral_lintegral_swap` needs an s-finite measure.
+every function of countably many strongly measurable functions on a finite type, with an arbitrary
+measure ({forward}`MeasureTheory.lintegral_lintegral_swap_of_finite`), as when transferring an
+inequality fibrewise from $`E` to the Bochner space $`L^p(T; E)`. By contrast, Tonelli's theorem
+{name (scope := "Mathlib.MeasureTheory.Measure.Prod")}`MeasureTheory.lintegral_lintegral_swap` needs
+an s-finite measure.
 -/
 
 public section
@@ -36,8 +41,9 @@ variable {α β T : Type*} [MeasurableSpace α]
 
 variable [MeasurableSpace T] {ν : Measure α} {μ : Measure T}
 
-/-- **Tonelli's theorem for simple functions.** If the first variable enters only through a simple
-function `φ`, the order of integration can be exchanged. Neither measure needs to be σ-finite. -/
+/-- *Tonelli's theorem for simple functions.* If the first variable enters only through a simple
+function {lean}`φ`, the order of integration can be exchanged. Neither measure needs to be σ-finite.
+-/
 theorem lintegral_lintegral_swap (φ : α →ₛ β) {Ψ : β → T → ℝ≥0∞}
     (hΨ : ∀ y, AEMeasurable (Ψ y) μ) :
     ∫⁻ x, ∫⁻ t, Ψ (φ x) t ∂μ ∂ν = ∫⁻ t, ∫⁻ x, Ψ (φ x) t ∂ν ∂μ := by
@@ -58,8 +64,8 @@ namespace MeasureTheory
 
 variable {α β T : Type*} [MeasurableSpace α] [MeasurableSpace T] {ν : Measure α} {μ : Measure T}
 
-/-- **Tonelli's theorem on a finite type.** If the first variable, ranging over a finite type,
-enters only through the values `f k x` of countably many strongly measurable functions, the order
+/-- *Tonelli's theorem on a finite type.* If the first variable, ranging over a finite type,
+enters only through the values $`f(k, x)` of countably many strongly measurable functions, the order
 of integration can be exchanged. Neither measure needs to be σ-finite. -/
 theorem lintegral_lintegral_swap_of_finite [Finite α] {ι : Type*} [Countable ι]
     [TopologicalSpace β] [TopologicalSpace.MetrizableSpace β] {f : ι → α → β}

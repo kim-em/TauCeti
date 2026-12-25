@@ -7,21 +7,29 @@ module
 
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 public import TauCeti.MeasureTheory.Function.LpSection.ExternalTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classes of smooth pure tensors in `L²` sections of an external tensor product
+# Classes of smooth pure tensors in $`L^2` sections of an external tensor product
 
-Let `V → M` and `W → N` be smooth complex vector bundles with Hermitian fibres and continuous fibre
-norms over compact manifolds, with finite measures `μ` and `ν`. A smooth section `σ` of the complex
-external tensor product `V ⊠ W` over `M × N` whose values are the pure tensors
-`σ (x, y) = u x ⊗ v y` of smooth sections `u` of `V` and `v` of `W` has as class in
-`L²(V ⊠ W, μ ⊗ ν)` the pointwise tensor `TauCeti.LpSection.prodTmul [u] [v]` of the classes of `u`
-and `v` (`ContMDiffSection.toLp_eq_prodTmul`).
+Let $`V \to M` and $`W \to N` be smooth complex vector bundles with Hermitian fibres and continuous
+fibre norms over compact manifolds, with finite measures $`\mu` and $`\nu`. A smooth section
+$`\sigma` of the complex external tensor product $`V \boxtimes W` over $`M \times N` whose values
+are the pure tensors $`\sigma (x, y) = u x \otimes v y` of smooth sections $`u` of $`V` and $`v` of
+$`W` has as class in $`L^2(V \boxtimes W, \mu \otimes \nu)` the pointwise tensor
+{name}`TauCeti.LpSection.prodTmul` $`[u]` $`[v]` of the classes of $`u` and $`v`
+({forward}`ContMDiffSection.toLp_eq_prodTmul`).
 
-The statement allows any charts on `M × N` for which `σ` is smooth: the product model, or the
-Euclidean charts `TauCeti.prodEuclideanChartedSpace` for which pseudodifferential operators on
-`M × N` are defined. Examples of such sections are `ContMDiffSection.externalTensorComplex`, and
-its reading `ContMDiffSection.prodEuclideanChartedSpace` in Euclidean charts.
+The statement allows any charts on $`M \times N` for which $`\sigma` is smooth: the product model,
+or the Euclidean charts
+{name (scope := "TauCeti.Geometry.Manifold.Instances.EuclideanProd")}`TauCeti.prodEuclideanChartedSpace`
+for which pseudodifferential operators on $`M \times N` are defined. Examples of such sections are
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Complex")}`ContMDiffSection.externalTensorComplex`,
+and its reading
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.EuclideanProd")}`ContMDiffSection.prodEuclideanChartedSpace`
+in Euclidean charts.
 -/
 
 public section
@@ -52,10 +60,11 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [∀ y, InnerProductSpace ℂ (W y)] [∀ y, FiniteDimensional ℂ (W y)] [FiberBundle G W]
   [VectorBundle ℝ G W] [VectorBundle ℂ G W] [ContinuousFiberNorm G W]
 
-/-- **Classes of smooth pure tensors.** If a smooth section `σ` of the complex external tensor
-product `V ⊠ W`, for any charts on `M × N`, is the pure tensor `σ (x, y) = u x ⊗ v y` of smooth
-sections `u` of `V` and `v` of `W`, then its class in `L²(V ⊠ W, μ ⊗ ν)` is the pointwise tensor
-`TauCeti.LpSection.prodTmul [u] [v]` of the classes of `u` and `v`. -/
+/-- *Classes of smooth pure tensors.* If a smooth section {lean}`σ` of the complex external tensor
+product $`V \boxtimes W`, for any charts on $`M \times N`, is the pure tensor
+$`\sigma (x, y) = u x \otimes v y` of smooth sections {lean}`u` of {lean}`V` and {lean}`v` of
+{lean}`W`, then its class in $`L^2(V \boxtimes W, \mu \otimes \nu)` is the pointwise tensor
+{name}`TauCeti.LpSection.prodTmul` $`[u]` $`[v]` of the classes of {lean}`u` and {lean}`v`. -/
 theorem toLp_eq_prodTmul
     (u : Cₛ^∞⟮I; F, V⟯) (v : Cₛ^∞⟮J; G, W⟯)
     (σ : Cₛ^∞⟮K; ProjectiveTensor ℂ F G, ExternalTensor ℂ V W⟯)

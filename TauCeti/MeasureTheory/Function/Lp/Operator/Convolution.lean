@@ -14,39 +14,44 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 import TauCeti.MeasureTheory.Function.Lp.Operator.Compact
 import TauCeti.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactness of convolution after multiplication on `Lᵖ`
+# Compactness of convolution after multiplication on $`L^p`
 
-Let `E` be a locally compact, second-countable normed additive group with an additive Haar measure
-`μ`, `𝕜` be `ℝ` or `ℂ`, `g : E → 𝕜` integrable and `ψ : E → 𝕜` continuous. The operator
-`w ↦ g ⋆ (ψ w)` on `Lᵖ(μ, F)` is the integral operator with kernel `(x, y) ↦ g (x - y) ψ y`
-(`TauCeti.convMulKernel`). When `ψ` is bounded by `C` and `∫ ‖g‖ ≤ I`,
-the row and column integrals of this kernel are at most `C * I`, so by Schur's test it is bounded
-with norm at most `C * I`. When `F` is finite-dimensional and `ψ` tends to `0` at infinity, it is a
-**compact operator**.
+Let $`E` be a locally compact, second-countable normed additive group with an additive Haar measure
+$`\mu`, $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}`, $`g : E \to \mathbb{k}` integrable and
+$`\psi : E \to \mathbb{k}` continuous. The operator $`w \mapsto g \star (\psi w)` on $`L^p(\mu, F)`
+is the integral operator with kernel $`(x, y) \mapsto g (x - y) \psi y`
+({forward}`TauCeti.convMulKernel`). When $`\psi` is bounded by $`C` and $`\int \|g\| \le I`, the row
+and column integrals of this kernel are at most $`C \cdot I`, so by Schur's test it is bounded with
+norm at most $`C \cdot I`. When $`F` is finite-dimensional and $`\psi` tends to $`0` at infinity, it
+is a *compact operator*.
 
-The proof of compactness approximates in Schur norm. For `ψ` compactly supported, continuous
-compactly supported `gₙ → g` in `L¹` give continuous compactly supported kernels
-`gₙ (x - y) ψ y`, which give compact operators
-(`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`). For `ψ` tending to `0` at
-infinity, the compactly supported multipliers `χₙ ψ` of
-`Continuous.exists_hasCompactSupport_norm_sub_le` tend to `ψ` uniformly.
+The proof of compactness approximates in Schur norm. For $`\psi` compactly supported, continuous
+compactly supported $`g_n \to g` in $`L^1` give continuous compactly supported kernels
+$`g_n (x - y) \psi y`, which give compact operators
+({name}`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`). For $`\psi` tending to $`0`
+at infinity, the compactly supported multipliers $`\chi_n \psi` of
+{name}`Continuous.exists_hasCompactSupport_norm_sub_le` tend to $`\psi` uniformly.
 
-Such operators appear in Rellich-type compactness statements: for `r < 0` the Bessel potential
-`J^r` is convolution with an integrable kernel, so multiplication by a Schwartz function followed
-by `J^r` has this form.
+Such operators appear in Rellich-type compactness statements: for $`r < 0` the Bessel potential
+$`J^r` is convolution with an integrable kernel, so multiplication by a Schwartz function followed
+by $`J^r` has this form.
 
 ## Main declarations
 
-* `TauCeti.convMulKernel`: the kernel `g (x - y) ψ y` of `w ↦ g ⋆ (ψ w)`, acting on `w` by
-  `TauCeti.convMulKernel_apply`.
-* `TauCeti.ae_lintegral_enorm_convMulKernel_le`: its row and column integrals are at most
-  `C * I`.
-* `TauCeti.isCompactOperator_integralOperatorLp_convMulKernel`: `w ↦ g ⋆ (ψ w)` is compact for
-  `ψ` continuous and compactly supported.
-* `TauCeti.isCompactOperator_integralOperatorLp_convMulKernel_of_tendsto`: `w ↦ g ⋆ (ψ w)` is
-  compact for `ψ` continuous, bounded and tending to `0` at infinity.
+* {forward}`TauCeti.convMulKernel`: the kernel $`g (x - y) \psi y` of $`w \mapsto g \star (\psi w)`,
+  acting on $`w` by {forward}`TauCeti.convMulKernel_apply`.
+* {forward}`TauCeti.ae_lintegral_enorm_convMulKernel_le`: its row and column integrals are at most
+  $`C \cdot I`.
+* {forward}`TauCeti.isCompactOperator_integralOperatorLp_convMulKernel`:
+  $`w \mapsto g \star (\psi w)` is compact for $`\psi` continuous and compactly supported.
+* {forward}`TauCeti.isCompactOperator_integralOperatorLp_convMulKernel_of_tendsto`:
+  $`w \mapsto g \star (\psi w)` is compact for $`\psi` continuous, bounded and tending to $`0` at
+  infinity.
 -/
 
 public section
@@ -65,17 +70,19 @@ section NontriviallyNormedField
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
 
 variable (F) in
-/-- The kernel `(x, y) ↦ g (x - y) ψ y` of `w ↦ g ⋆ (ψ w)`, acting on `F` by scalars. -/
+/-- The kernel $`(x, y) \mapsto g (x - y) \psi y` of $`w \mapsto g \star (\psi w)`, acting on
+{lean}`F` by scalars. -/
 def convMulKernel (g ψ : E → 𝕜) (x y : E) : F →L[𝕜] F :=
   (g (x - y) * ψ y) • ContinuousLinearMap.id 𝕜 F
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` at `(x, y)` multiplies by the scalar `g (x - y) ψ y`. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` at $`(x, y)` multiplies by the scalar
+$`g (x - y) \psi y`. -/
 @[simp]
 theorem convMulKernel_apply (g ψ : E → 𝕜) (x y : E) (w : F) :
     convMulKernel F g ψ x y w = (g (x - y) * ψ y) • w := by
   simp [convMulKernel]
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` is bounded by `‖g (x - y)‖ ‖ψ y‖`. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` is bounded by $`\|g (x - y)\| \|\psi y\|`. -/
 theorem enorm_convMulKernel_le (g ψ : E → 𝕜) (x y : E) :
     ‖convMulKernel F g ψ x y‖ₑ ≤ ‖g (x - y)‖ₑ * ‖ψ y‖ₑ := by
   have h : ‖convMulKernel F g ψ x y‖ ≤ ‖g (x - y)‖ * ‖ψ y‖ := calc
@@ -87,24 +94,24 @@ theorem enorm_convMulKernel_le (g ψ : E → 𝕜) (x y : E) :
   rw [← ofReal_norm, ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal h
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` is linear in `g`: the difference of the kernels for `g₁` and
-`g₂` is the kernel for `g₁ - g₂`. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` is linear in $`g`: the difference of the kernels for
+{lean}`g₁` and {lean}`g₂` is the kernel for $`g_1 - g_2`. -/
 theorem convMulKernel_sub_left (g₁ g₂ ψ : E → 𝕜) :
     convMulKernel F (g₁ - g₂) ψ =
       fun x y ↦ convMulKernel F g₁ ψ x y - convMulKernel F g₂ ψ x y := by
   funext x y
   simp only [convMulKernel, Pi.sub_apply, sub_mul, sub_smul]
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` is linear in `ψ`: the difference of the kernels for `ψ₁` and
-`ψ₂` is the kernel for `ψ₁ - ψ₂`. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` is linear in $`\psi`: the difference of the kernels
+for {lean}`ψ₁` and {lean}`ψ₂` is the kernel for $`\psi_1 - \psi_2`. -/
 theorem convMulKernel_sub_right (g ψ₁ ψ₂ : E → 𝕜) :
     convMulKernel F g (ψ₁ - ψ₂) =
       fun x y ↦ convMulKernel F g ψ₁ x y - convMulKernel F g ψ₂ x y := by
   funext x y
   simp only [convMulKernel, Pi.sub_apply, mul_sub, sub_smul]
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` vanishes at `(x, y)` unless `y ∈ tsupport ψ` and
-`x ∈ tsupport g + tsupport ψ`. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` vanishes at $`(x, y)` unless {lean}`y ∈ tsupport ψ`
+and {lean}`x ∈ tsupport g + tsupport ψ`. -/
 theorem convMulKernel_eq_zero {g ψ : E → 𝕜} {x y : E}
     (h : (x, y) ∉ (tsupport g + tsupport ψ) ×ˢ tsupport ψ) : convMulKernel F g ψ x y = 0 := by
   by_cases hy : y ∈ tsupport ψ
@@ -117,8 +124,8 @@ end NontriviallyNormedField
 variable [RCLike 𝕜] [NormedSpace 𝕜 F] [LocallyCompactSpace E] [SecondCountableTopology E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The kernel of `w ↦ g ⋆ (ψ w)` is a.e. strongly measurable for `g` a.e. strongly measurable and
-`ψ` continuous. -/
+/-- The kernel of $`w \mapsto g \star (\psi w)` is a.e. strongly measurable for {lean}`g` a.e.
+strongly measurable and {lean}`ψ` continuous. -/
 theorem aestronglyMeasurable_convMulKernel {g ψ : E → 𝕜} (hg : AEStronglyMeasurable g μ)
     (hψ : Continuous ψ) :
     AEStronglyMeasurable (uncurry (convMulKernel F g ψ)) (μ.prod μ) := by
@@ -128,8 +135,9 @@ theorem aestronglyMeasurable_convMulKernel {g ψ : E → 𝕜} (hg : AEStronglyM
     (hψ.comp continuous_snd).aestronglyMeasurable
   exact (h₁.mul h₂).smul aestronglyMeasurable_const
 
-/-- **Schur bounds for `w ↦ g ⋆ (ψ w)`.** If `‖ψ‖ ≤ C` and `∫ ‖g‖ ≤ I`, the row and the column
-integrals of the kernel `g (x - y) ψ y` are at most `C * I`, by translation invariance. -/
+/-- *Schur bounds for $`w \mapsto g \star (\psi w)`.* If $`\|\psi\| \le C` and $`\int \|g\| \le I`,
+the row and the column integrals of the kernel $`g (x - y) \psi y` are at most $`C \cdot I`, by
+translation invariance. -/
 theorem ae_lintegral_enorm_convMulKernel_le {g ψ : E → 𝕜} {C I : ℝ≥0}
     (hψ : ∀ y, ‖ψ y‖ ≤ C) (hg : ∫⁻ z, ‖g z‖ₑ ∂μ ≤ I) :
     (∀ᵐ x ∂μ, ∫⁻ y, ‖convMulKernel F g ψ x y‖ₑ ∂μ ≤ ((C * I : ℝ≥0) : ℝ≥0∞)) ∧
@@ -149,8 +157,8 @@ theorem ae_lintegral_enorm_convMulKernel_le {g ψ : E → 𝕜} {C I : ℝ≥0}
 
 variable [NormedSpace ℝ F] [SMulCommClass ℝ 𝕜 F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Two integral operators whose kernels differ by the kernel of `w ↦ g ⋆ (ψ w)`, with `‖ψ‖ ≤ C`
-and `∫ ‖g‖ ≤ I`, are at distance at most `C * I`. -/
+/-- Two integral operators whose kernels differ by the kernel of $`w \mapsto g \star (\psi w)`, with
+$`\|\psi\| \le C` and $`\int \|g\| \le I`, are at distance at most $`C \cdot I`. -/
 private theorem norm_integralOperatorLp_sub_le {K₁ K₂ : E → E → F →L[𝕜] F} {g ψ : E → 𝕜}
     {C I : ℝ≥0} (hK : convMulKernel F g ψ = fun x y ↦ K₁ x y - K₂ x y)
     (hg : AEStronglyMeasurable g μ) (hψc : Continuous ψ) (hψ : ∀ y, ‖ψ y‖ ≤ C)
@@ -167,10 +175,11 @@ private theorem norm_integralOperatorLp_sub_le {K₁ K₂ : E → E → F →L[�
   rw [integralOperatorLp_sub (hK := hK') (hA := hAB.1) (hB := hAB.2)]
   exact norm_integralOperatorLp_le_max.trans_eq (by simp)
 
-/-- **Convolution after multiplication is compact on `Lᵖ`.** For an integrable `g` and a continuous
-compactly supported `ψ`, the operator `w ↦ g ⋆ (ψ w)` on `Lᵖ(μ, F)`, with kernel `g (x - y) ψ y`,
-is compact. Its kernel is the limit in Schur norm of the continuous compactly supported kernels
-`gₙ (x - y) ψ y`, for continuous compactly supported `gₙ → g` in `L¹`. -/
+/-- *Convolution after multiplication is compact on $`L^p`.* For an integrable {lean}`g` and a
+continuous compactly supported {lean}`ψ`, the operator $`w \mapsto g \star (\psi w)` on
+$`L^p(\mu, F)`, with kernel $`g (x - y) \psi y`, is compact. Its kernel is the limit in Schur norm
+of the continuous compactly supported kernels $`g_n (x - y) \psi y`, for continuous compactly
+supported $`g_n \to g` in $`L^1`. -/
 theorem isCompactOperator_integralOperatorLp_convMulKernel [FiniteDimensional 𝕜 F]
     {g ψ : E → 𝕜} (hg : Integrable g μ) (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
     {hK : AEStronglyMeasurable (uncurry (convMulKernel F g ψ)) (μ.prod μ)} {A B : ℝ≥0}
@@ -204,11 +213,11 @@ theorem isCompactOperator_integralOperatorLp_convMulKernel [FiniteDimensional �
       (((((hg'cont n).comp continuous_sub).mul (hψ.comp continuous_snd)).smul
         continuous_const).continuousOn) fun x y h ↦ convMulKernel_eq_zero h
 
-/-- **Convolution after multiplication is compact on `Lᵖ`**, for a multiplier vanishing at
-infinity: for an integrable `g` and a continuous `ψ` tending to `0` at infinity, the
-operator `w ↦ g ⋆ (ψ w)` on `Lᵖ(μ, F)` is compact. It is the limit in Schur norm of the operators
-for the compactly supported multipliers `χₙ ψ`, where `χₙ` is a continuous cutoff equal to `1`
-where `‖ψ‖ ≥ 1 / (n + 1)`. -/
+/-- *Convolution after multiplication is compact on $`L^p`*, for a multiplier vanishing at infinity:
+for an integrable {lean}`g` and a continuous {lean}`ψ` tending to $`0` at infinity, the operator
+$`w \mapsto g \star (\psi w)` on $`L^p(\mu, F)` is compact. It is the limit in Schur norm of the
+operators for the compactly supported multipliers $`\chi_n \psi`, where $`\chi_n` is a continuous
+cutoff equal to $`1` where $`\|\psi\| \ge 1 / (n + 1)`. -/
 theorem isCompactOperator_integralOperatorLp_convMulKernel_of_tendsto
     [FiniteDimensional 𝕜 F] {g ψ : E → 𝕜} (hg : Integrable g μ) (hψ : Continuous ψ)
     (hψ0 : Tendsto ψ (cocompact E) (𝓝 0))

@@ -9,31 +9,37 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.Compactness.SigmaCompact
 import TauCeti.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # σ-compact supports of functions with σ-finite support
 
-Let `μ` be a measure on a Hausdorff space that is inner regular for compact sets on sets of finite
-measure, such as a regular measure (`MeasureTheory.Measure.Regular`). No σ-finiteness of `μ` is
-assumed. A function that is almost everywhere finitely strongly measurable, in particular an
-integrable function (`MeasureTheory.Integrable.aefinStronglyMeasurable`) or a function in `Lᵖ`
-with `0 < p < ∞` (`MeasureTheory.MemLp.aefinStronglyMeasurable`), vanishes almost everywhere
-outside a σ-compact set. This sharpens Mathlib's
-`MeasureTheory.AEFinStronglyMeasurable.exists_set_sigmaFinite`, which provides a measurable set
-with σ-finite restriction outside which the function vanishes. Since countable unions of σ-compact
-sets are σ-compact, countably many such functions vanish outside one σ-compact set.
+Let $`\mu` be a measure on a Hausdorff space that is inner regular for compact sets on sets of
+finite measure, such as a regular measure ({name}`MeasureTheory.Measure.Regular`). No σ-finiteness
+of $`\mu` is assumed. A function that is almost everywhere finitely strongly measurable, in
+particular an integrable function
+({name (scope := "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp")}`MeasureTheory.Integrable.aefinStronglyMeasurable`)
+or a function in $`L^p` with $`0 < p < \infty`
+({name (scope := "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp")}`MeasureTheory.MemLp.aefinStronglyMeasurable`),
+vanishes almost everywhere outside a σ-compact set. This sharpens Mathlib's
+{name}`MeasureTheory.AEFinStronglyMeasurable.exists_set_sigmaFinite`, which provides a measurable
+set with σ-finite restriction outside which the function vanishes. Since countable unions of
+σ-compact sets are σ-compact, countably many such functions vanish outside one σ-compact set.
 
-When `μ` is also finite on compact sets, its restriction to a σ-compact set is σ-finite
-(`IsSigmaCompact.sigmaFinite_restrict`). An argument about countably many integrable functions for
-a measure that is not σ-finite, such as a regular Haar measure on a locally compact group that is
-not σ-compact, can therefore take place inside a σ-compact set, where Fubini's theorem applies.
+When $`\mu` is also finite on compact sets, its restriction to a σ-compact set is σ-finite
+({name (scope := "TauCeti.MeasureTheory.Measure.Typeclasses.SFinite")}`IsSigmaCompact.sigmaFinite_restrict`).
+An argument about countably many integrable functions for a measure that is not σ-finite, such as a
+regular Haar measure on a locally compact group that is not σ-compact, can therefore take place
+inside a σ-compact set, where Fubini's theorem applies.
 
 ## Main results
 
-* `MeasureTheory.AEFinStronglyMeasurable.exists_isSigmaCompact`: an almost everywhere finitely
-  strongly measurable function vanishes almost everywhere outside a σ-compact set.
-* `MeasureTheory.exists_isSigmaCompact_forall_ae_eq_zero`: countably many such functions vanish
-  almost everywhere outside a single σ-compact set.
+* {forward}`MeasureTheory.AEFinStronglyMeasurable.exists_isSigmaCompact`: an almost everywhere
+  finitely strongly measurable function vanishes almost everywhere outside a σ-compact set.
+* {forward}`MeasureTheory.exists_isSigmaCompact_forall_ae_eq_zero`: countably many such functions
+  vanish almost everywhere outside a single σ-compact set.
 -/
 
 public section
@@ -45,7 +51,7 @@ namespace MeasureTheory
 variable {α β : Type*} [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α]
   [T2Space α] {μ : Measure α} [μ.InnerRegularCompactLTTop] [Zero β] [TopologicalSpace β] [T2Space β]
 
-/-- **Finitely strongly measurable functions have σ-compact support.** For a measure that is inner
+/-- *Finitely strongly measurable functions have σ-compact support.* For a measure that is inner
 regular for compact sets on sets of finite measure, an almost everywhere finitely strongly
 measurable function vanishes almost everywhere outside some σ-compact set. -/
 theorem AEFinStronglyMeasurable.exists_isSigmaCompact {f : α → β}
@@ -63,7 +69,7 @@ theorem AEFinStronglyMeasurable.exists_isSigmaCompact {f : α → β}
   rw [Measure.restrict_eq_zero.2 hnull, ae_zero]
   exact eventually_bot
 
-/-- **Countably many functions have a common σ-compact support.** For a measure that is inner
+/-- *Countably many functions have a common σ-compact support.* For a measure that is inner
 regular for compact sets on sets of finite measure, countably many almost everywhere finitely
 strongly measurable functions vanish almost everywhere outside a single σ-compact set. -/
 theorem exists_isSigmaCompact_forall_ae_eq_zero {ι : Type*} [Countable ι] {f : ι → α → β}

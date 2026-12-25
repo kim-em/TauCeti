@@ -9,14 +9,16 @@ public import TauCeti.MeasureTheory.Function.Lp.Convolution.DilationAverage
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Geometric
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 
+set_option doc.verso true
+
 /-!
 # Logarithmic averages of dyadic convolutions
 
-For an integrable real or complex kernel, a uniform bound on consecutive finite sums of its
-dyadic dilates, with the base dilation in `[1, 2)`, bounds every continuous scale average with
-the factor `log 2`, for finite exponents `1 ≤ p < ∞`. The cutoffs are arbitrary positive scales.
-The averages exist both as Bochner `Lᵖ` integrals and almost everywhere as ordinary integrals,
-and these agree.
+For an integrable real or complex kernel, a uniform bound on consecutive finite sums of its dyadic
+dilates, with the base dilation in $`[1, 2)`, bounds every continuous scale average with the factor
+$`\log 2`, for finite exponents $`1 \le p < \infty`. The cutoffs are arbitrary positive scales. The
+averages exist both as Bochner $`L^p` integrals and almost everywhere as ordinary integrals, and
+these agree.
 
 This is the passage from consecutive dyadic convolution estimates to continuous scale
 estimates in Haar representations of singular integrals. The finite dyadic estimate is
@@ -24,7 +26,7 @@ an explicit input; integrability and the logarithmic averaging factor are conclu
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (continuous averaging of dyadic shifts).
 -/
 
@@ -42,7 +44,7 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : E → 𝕜} {a b : ℝ}
 
 /-- The dilated convolution, weighted by inverse scale, is Bochner integrable on each
-compact interval of positive scales, for finite `p`. -/
+compact interval of positive scales, for finite {lean}`p`. -/
 theorem intervalIntegrable_inv_smul_addConvolutionL_comp_inv_smul
     (hk : Integrable k μ) (hp : p ≠ ∞) (ha : 0 < a) (hb : 0 < b) (f : Lp F p μ) :
     IntervalIntegrable (fun r : ℝ ↦ r⁻¹ • Lp.addConvolutionL μ p
@@ -55,7 +57,7 @@ theorem intervalIntegrable_inv_smul_addConvolutionL_comp_inv_smul
     ((TauCeti.continuousOn_addConvolutionL_comp_inv_smul hp hk f).mono hs)
 
 /-- A uniform consecutive finite dyadic convolution bound gives a continuous scale bound with the
-factor `log 2`, for arbitrary positive cutoffs and Banach-valued finite-exponent `Lᵖ` inputs. -/
+factor $`\log 2`, for arbitrary positive cutoffs and Banach-valued finite-exponent $`L^p` inputs. -/
 theorem norm_integral_inv_smul_addConvolutionL_le_of_dyadic_sum_le
     (hk : Integrable k μ) (hp : p ≠ ∞) (ha : 0 < a) (hab : a ≤ b)
     (f : Lp F p μ) {C : ℝ}
@@ -70,7 +72,7 @@ theorem norm_integral_inv_smul_addConvolutionL_le_of_dyadic_sum_le
 variable [CompleteSpace F]
 
 /-- Almost everywhere in space the logarithmic scale integral of the classical convolution
-exists, and it represents the corresponding Bochner `Lᵖ` integral. -/
+exists, and it represents the corresponding Bochner $`L^p` integral. -/
 theorem ae_integrableOn_and_coeFn_integral_inv_smul_addConvolutionL
     (hk : Integrable k μ) (hp : p ≠ ∞) (ha : 0 < a) (hab : a ≤ b)
     {f : E → F} (hf : MemLp f p μ) :
@@ -102,8 +104,8 @@ theorem ae_integrableOn_and_coeFn_integral_inv_smul_addConvolutionL
     hi.coeFn_integral_Lp (X := fun r x ↦ r⁻¹ •
       ((fun y ↦ (r ^ finrank ℝ E)⁻¹ • k (r⁻¹ • y)) ⋆[.lsmul 𝕜 𝕜, μ] f) x) hm heq
 
-/-- The ordinary logarithmic convolution average belongs to `Lᵖ` and inherits any uniform
-consecutive finite dyadic bound, with exactly the factor `log 2`. -/
+/-- The ordinary logarithmic convolution average belongs to $`L^p` and inherits any uniform
+consecutive finite dyadic bound, with exactly the factor $`\log 2`. -/
 theorem memLp_and_eLpNorm_integral_inv_smul_convolution_le_of_dyadic_sum_le
     (hk : Integrable k μ) (hp : p ≠ ∞) (ha : 0 < a) (hab : a ≤ b)
     {f : E → F} (hf : MemLp f p μ) {C : ℝ}

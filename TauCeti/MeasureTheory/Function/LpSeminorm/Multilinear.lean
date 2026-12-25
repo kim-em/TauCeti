@@ -14,23 +14,29 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Analysis.Normed.Module.Multilinear.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms and continuous multilinear maps
+# $`L^p` seminorms and continuous multilinear maps
 
-For a continuous multilinear map `B` and functions `w l : α → F l`,
-`ContinuousMultilinearMap.eLpNorm_apply_le_mul_prod_erase` bounds the `Lᵖ` seminorm of
-`x ↦ B (w₀ x, …, w_{r-1} x)` by `‖B‖ ‖w_{l₀}‖_{L^p} ∏_{l ≠ l₀} ‖w_l‖_{L^∞}`: one argument is taken
-in `Lᵖ` and the others in `L^∞`.
+For a continuous multilinear map $`B` and functions $`w l : \alpha \to F l`,
+{forward}`ContinuousMultilinearMap.eLpNorm_apply_le_mul_prod_erase` bounds the $`L^p` seminorm of
+$`x \mapsto B(w_0(x), \dots, w_{r-1}(x))` by
+$`\|B\| \|w_{l_0}\|_{L^p} \prod_{l \ne l_0} \|w_l\|_{L^{\infty}}`: one argument is taken in $`L^p`
+and the others in $`L^{\infty}`.
 
-For a field `H : α → ContinuousMultilinearMap 𝕜 E G` on finite-dimensional spaces `E j` with bases
-`b j`, `ContinuousMultilinearMap.eLpNorm_le_prod_mul_sum_eLpNorm_apply_basis` bounds the `Lᵖ`
-seminorm of `H` by the `Lᵖ` seminorms of its values `x ↦ H x (b j (r j))_j` on tuples of basis
-vectors. For the field of `n`-th derivatives of a function, this controls the full derivative by
-the partial derivatives along the basis directions. For an element `H` of `Lp` with values in
-`n`-linear maps on a single space `E` with basis `b`,
-`MeasureTheory.Lp.norm_le_pow_mul_sum_norm_compLpL_apply_basis` restates this bound for the norms
-of `H` and of its evaluations at the words `b ∘ w`, `w : Fin n → ι`.
+For a field $`H : \alpha \to \operatorname{ContinuousMultilinearMap}(\Bbbk, E, G)` on
+finite-dimensional spaces $`E(j)` with bases $`b(j)`,
+{forward}`ContinuousMultilinearMap.eLpNorm_le_prod_mul_sum_eLpNorm_apply_basis` bounds the $`L^p`
+seminorm of $`H` by the $`L^p` seminorms of its values $`x \mapsto H(x)((b(j)(r(j)))_j)` on tuples
+of basis vectors. For the field of $`n`-th derivatives of a function, this controls the full
+derivative by the partial derivatives along the basis directions. For an element $`H` of
+{name (full := MeasureTheory.Lp)}`Lp` with values in $`n`-linear maps on a single space $`E` with
+basis $`b`, {forward}`MeasureTheory.Lp.norm_le_pow_mul_sum_norm_compLpL_apply_basis` restates this
+bound for the norms of $`H` and of its evaluations at the words $`b \circ w`,
+$`w : \operatorname{Fin}(n) \to \iota`.
 -/
 
 public section
@@ -44,9 +50,10 @@ variable {α 𝕜 ι : Type*} [MeasurableSpace α] {μ : Measure α} [Nontrivial
   [Fintype ι] [DecidableEq ι] {F : ι → Type*} [∀ l, SeminormedAddCommGroup (F l)]
   [∀ l, NormedSpace 𝕜 (F l)] {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Hölder's inequality for a continuous multilinear map**, with the argument `w l₀` in `Lᵖ`
-and the others in `L^∞`:
-`‖B (w₀, …, w_{r-1})‖_{L^p} ≤ ‖B‖ ‖w_{l₀}‖_{L^p} ∏_{l ≠ l₀} ‖w_l‖_{L^∞}`. -/
+/-- *Hölder's inequality for a continuous multilinear map*, with the argument {lean}`w l₀` in $`L^p`
+and the others in $`L^{\infty}`:
+$`\|B (w_0, \ldots, w_{r-1})\|_{L^p} \le \|B\| \|w_{l_0}\|_{L^p} \prod_{l \ne l_0} \|w_l\|_{L^{\infty}}`.
+-/
 theorem eLpNorm_apply_le_mul_prod_erase (B : ContinuousMultilinearMap 𝕜 F G)
     {w : ∀ l, α → F l} (hw : AEStronglyMeasurable (fun x l ↦ w l x) μ) (p : ℝ≥0∞) (l₀ : ι) :
     eLpNorm (fun x ↦ B fun l ↦ w l x) p μ ≤
@@ -74,11 +81,11 @@ variable {α 𝕜 κ G : Type*} [MeasurableSpace α] {μ : Measure α} [Nontrivi
   [∀ j, NormedAddCommGroup (E j)] [∀ j, NormedSpace 𝕜 (E j)] [SeminormedAddCommGroup G]
   [NormedSpace 𝕜 G]
 
-/-- The `Lᵖ` seminorm, `1 ≤ p`, of a field `H` of continuous multilinear maps on finite-dimensional
-spaces `E j` with bases `b j` is at most the product of the norms of the coordinate isomorphisms
-`(b j).equivFunL` times the sum of the `Lᵖ` seminorms of the values of `H` on all tuples of basis
-vectors. This is the `Lᵖ` form of
-`ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis`. -/
+/-- The $`L^p` seminorm, $`1 \le p`, of a field {lean}`H` of continuous multilinear maps on
+finite-dimensional spaces $`E(j)` with bases $`b(j)` is at most the product of the norms of the
+coordinate isomorphisms {name}`Module.Basis.equivFunL` of $`b(j)` times the sum of the $`L^p`
+seminorms of the values of {lean}`H` on all tuples of basis vectors. This is the $`L^p` form of
+{name}`ContinuousMultilinearMap.opNorm_le_prod_mul_sum_norm_apply_basis`. -/
 theorem eLpNorm_le_prod_mul_sum_eLpNorm_apply_basis {H : α → ContinuousMultilinearMap 𝕜 E G}
     (hH : AEStronglyMeasurable H μ) (b : ∀ j, Module.Basis (ι j) 𝕜 (E j)) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
@@ -111,10 +118,12 @@ variable {α 𝕜 ι E G : Type*} [MeasurableSpace α] {μ : Measure α} [Nontri
   [CompleteSpace 𝕜] [Fintype ι] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] {p : ℝ≥0∞} [Fact (1 ≤ p)] {n : ℕ}
 
-/-- The norm of an element `H` of `Lp` with values in `n`-linear maps on a finite-dimensional space
-`E` with basis `b` is at most `‖b.equivFunL‖ ^ n` times the sum of the `Lp` norms of the evaluations
-of `H` at all words `b ∘ w` in the basis. This restates
-`ContinuousMultilinearMap.eLpNorm_le_prod_mul_sum_eLpNorm_apply_basis` for elements of `Lp`. -/
+/-- The norm of an element {lean}`H` of {name}`Lp` with values in {lean}`n`-linear maps on a
+finite-dimensional space {lean}`E` with basis {lean}`b` is at most
+$`\|\operatorname{equivFunL}(b)\|^n` times the sum of the {name}`Lp` norms of the evaluations of
+{lean}`H` at all words $`b \circ w` in the basis. This restates
+{name}`ContinuousMultilinearMap.eLpNorm_le_prod_mul_sum_eLpNorm_apply_basis` for elements of
+{name}`Lp`. -/
 theorem norm_le_pow_mul_sum_norm_compLpL_apply_basis (H : Lp (E [×n]→L[𝕜] G) p μ)
     (b : Module.Basis ι 𝕜 E) :
     ‖H‖ ≤ ‖(b.equivFunL : E →L[𝕜] ι → 𝕜)‖ ^ n * ∑ w : Fin n → ι,

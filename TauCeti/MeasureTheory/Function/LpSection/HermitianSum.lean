@@ -8,56 +8,65 @@ module
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import TauCeti.MeasureTheory.Function.LpSection.BundleMap
 public import TauCeti.Topology.VectorBundle.Riemannian.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` sections of an orthogonal direct sum of Hermitian bundles
+# $`L^2` sections of an orthogonal direct sum of Hermitian bundles
 
-Let `E₁`, `E₂` be vector bundles over a second-countable base `B` whose fibres are inner product
-spaces over `𝕜 = ℝ` or `ℂ`, with continuous fibre norms, and let
-`TauCeti.HermitianSum 𝕜 E₁ E₂` be their direct sum with the orthogonal sum
-`⟪(v₁, v₂), (w₁, w₂)⟫ = ⟪v₁, w₁⟫ + ⟪v₂, w₂⟫` of their metrics. This file identifies the space of
-`L²` sections of the sum with the orthogonal direct sum of the spaces of `L²` sections of the
-summands:
+Let $`E_1`, $`E_2` be vector bundles over a second-countable base $`B` whose fibres are inner
+product spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, with continuous fibre norms, and
+let {forward_lean}`TauCeti.HermitianSum 𝕜 E₁ E₂` be their direct sum with the orthogonal sum
+$`\langle (v_1, v_2), (w_1, w_2) \rangle = \langle v_1, w_1 \rangle + \langle v_2, w_2 \rangle` of
+their metrics. This file identifies the space of $`L^2` sections of the sum with the orthogonal
+direct sum of the spaces of $`L^2` sections of the summands:
 
-`L²(E₁ ⊕ E₂, μ) ≃ₗᵢ L²(E₁, μ) ⊕₂ L²(E₂, μ)`,
+$`L^2(E_1 \oplus E_2, \mu) \simeq_{\ell i} L^2(E_1, \mu) \oplus_2 L^2(E_2, \mu)`,
 
-where `⊕₂` is the `L²` product `WithLp 2 (L²(E₁, μ) × L²(E₂, μ))`
-(`TauCeti.LpSection.hermitianSumEquiv`). A section is sent to the pair of its components, and a
-pair of sections to the section they form together.
+where $`\oplus_2` is the $`L^2` product
+$`\operatorname{WithLp}(2, L^2(E_1, \mu) \times L^2(E_2, \mu))`
+({forward}`TauCeti.LpSection.hermitianSumEquiv`). A section is sent to the pair of its components,
+and a pair of sections to the section they form together.
 
-Operators acting between orthogonal direct sums of bundles, such as the folded operator `d + d*`
-of an elliptic complex or the block `[[P ⊗ 1, -(1 ⊗ Q*)], [1 ⊗ Q, P* ⊗ 1]]` of the external
-product of two elliptic operators, are classical pseudodifferential operators between the sums,
-while the Hilbert-space constructions of their realizations, such as Hermitian dilations and
-graded tensor sums, act on the `L²` products of the spaces of sections of the summands. This unitary
-moves operators between the two descriptions.
+Operators acting between orthogonal direct sums of bundles, such as the folded operator $`d + d^*`
+of an elliptic complex or the block
+$`[[P \otimes 1, -(1 \otimes Q^*)], [1 \otimes Q, P^* \otimes 1]]` of the external product of two
+elliptic operators, are classical pseudodifferential operators between the sums, while the
+Hilbert-space constructions of their realizations, such as Hermitian dilations and graded tensor
+sums, act on the $`L^2` products of the spaces of sections of the summands. This unitary moves
+operators between the two descriptions.
 
-The fibrewise projections `TauCeti.HermitianSum.fstL`, `TauCeti.HermitianSum.sndL` onto the
-summands and the isometric inclusions `TauCeti.HermitianSum.inl`, `TauCeti.HermitianSum.inr` are
-bundle maps continuous in charts over the identity of the base
-(`TauCeti.HermitianSum.isContinuousBundleMap_fstL`, `TauCeti.HermitianSum.isContinuousBundleMap_inl`
-and their counterparts for the second summand), and the unitary is assembled from
-the transports along them (`TauCeti.LpSection.compBundleMap`,
-`TauCeti.LpSection.compBundleMapₗᵢ`): a section is sent to its transports along the projections,
-and a pair of sections to the sum of their transports along the inclusions. In the same way the
-components of a section are measurable exactly when the section is
-(`TauCeti.aestronglyMeasurableSection_hermitianSum_iff`).
+The fibrewise projections {name}`TauCeti.HermitianSum.fstL`, {name}`TauCeti.HermitianSum.sndL` onto
+the summands and the isometric inclusions {name}`TauCeti.HermitianSum.inl`,
+{name}`TauCeti.HermitianSum.inr` are bundle maps continuous in charts over the identity of the base
+({name}`TauCeti.HermitianSum.isContinuousBundleMap_fstL`,
+{name}`TauCeti.HermitianSum.isContinuousBundleMap_inl` and their counterparts for the second
+summand), and the unitary is assembled from the transports along them
+({name}`TauCeti.LpSection.compBundleMap`, {name}`TauCeti.LpSection.compBundleMapₗᵢ`): a section is
+sent to its transports along the projections, and a pair of sections to the sum of their transports
+along the inclusions. In the same way the components of a section are measurable exactly when the
+section is ({forward}`TauCeti.aestronglyMeasurableSection_hermitianSum_iff`).
 
 ## Main definitions
 
-* `TauCeti.LpSection.hermitianSumEquiv`: the unitary `L²(E₁ ⊕ E₂, μ) ≃ₗᵢ L²(E₁, μ) ⊕₂ L²(E₂, μ)`.
+* {forward}`TauCeti.LpSection.hermitianSumEquiv`: the unitary
+  $`L^2(E_1 \oplus E_2, \mu) \simeq_{\ell i} L^2(E_1, \mu) \oplus_2 L^2(E_2, \mu)`.
 
 ## Main results
 
-* `TauCeti.aestronglyMeasurableSection_hermitianSum_iff`: a section of the sum is a.e.-strongly
-  measurable exactly when both of its components are.
-* `TauCeti.memLp_norm_hermitianSum_toProd_fst`, `TauCeti.memLp_norm_hermitianSum_toProd_snd`,
-  `TauCeti.memLp_norm_hermitianSum_toProd_symm`: `p`-integrability of the fibre norms of the
-  components of a section, and of the section formed by two sections.
-* `TauCeti.LpSection.hermitianSumEquiv_mk`, `TauCeti.LpSection.hermitianSumEquiv_symm_toLp_mk`:
-  the unitary on classes of sections, in both directions.
-* `TauCeti.LpSection.coeFn_hermitianSumEquiv_fst`, `TauCeti.LpSection.coeFn_hermitianSumEquiv_snd`,
-  `TauCeti.LpSection.coeFn_hermitianSumEquiv_symm`: its representatives, almost everywhere.
+* {forward}`TauCeti.aestronglyMeasurableSection_hermitianSum_iff`: a section of the sum is
+  a.e.-strongly measurable exactly when both of its components are.
+* {forward}`TauCeti.memLp_norm_hermitianSum_toProd_fst`,
+  {forward}`TauCeti.memLp_norm_hermitianSum_toProd_snd`,
+  {forward}`TauCeti.memLp_norm_hermitianSum_toProd_symm`: $`p`-integrability of the fibre norms of
+  the components of a section, and of the section formed by two sections.
+* {forward}`TauCeti.LpSection.hermitianSumEquiv_mk`,
+  {forward}`TauCeti.LpSection.hermitianSumEquiv_symm_toLp_mk`: the unitary on classes of sections,
+  in both directions.
+* {forward}`TauCeti.LpSection.coeFn_hermitianSumEquiv_fst`,
+  {forward}`TauCeti.LpSection.coeFn_hermitianSumEquiv_snd`,
+  {forward}`TauCeti.LpSection.coeFn_hermitianSumEquiv_symm`: its representatives, almost everywhere.
 -/
 
 public section
@@ -94,8 +103,8 @@ private theorem exists_ae_norm_sndL_le : ∃ C, ∀ᵐ x ∂μ, ‖HermitianSum.
 
 /-! ### Measurability and integrability -/
 
-/-- **Measurability of sections of an orthogonal direct sum.** A section of
-`HermitianSum 𝕜 E₁ E₂` is a.e.-strongly measurable exactly when both of its components are. -/
+/-- *Measurability of sections of an orthogonal direct sum.* A section of
+{lean}`HermitianSum 𝕜 E₁ E₂` is a.e.-strongly measurable exactly when both of its components are. -/
 theorem aestronglyMeasurableSection_hermitianSum_iff {s : ∀ x, HermitianSum 𝕜 E₁ E₂ x} :
     AEStronglyMeasurableSection 𝕜 (V₁ × V₂) μ s ↔
       AEStronglyMeasurableSection 𝕜 V₁ μ (fun x ↦ (HermitianSum.toProd x (s x)).1) ∧
@@ -116,8 +125,8 @@ theorem aestronglyMeasurableSection_hermitianSum_iff {s : ∀ x, HermitianSum �
 variable [ContinuousFiberNorm V₁ E₁] [ContinuousFiberNorm V₂ E₂]
 
 omit [ContinuousFiberNorm V₂ E₂] in
-/-- The first component of a measurable section of `HermitianSum 𝕜 E₁ E₂` with `p`-integrable
-fibre norm has `p`-integrable fibre norm. -/
+/-- The first component of a measurable section of {lean}`HermitianSum 𝕜 E₁ E₂` with
+{lean}`p`-integrable fibre norm has {lean}`p`-integrable fibre norm. -/
 theorem memLp_norm_hermitianSum_toProd_fst {p : ENNReal} {s : ∀ x, HermitianSum 𝕜 E₁ E₂ x}
     (hs : AEStronglyMeasurableSection 𝕜 (V₁ × V₂) μ s) (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     MemLp (fun x ↦ ‖(HermitianSum.toProd x (s x)).1‖) p μ := by
@@ -126,8 +135,8 @@ theorem memLp_norm_hermitianSum_toProd_fst {p : ENNReal} {s : ∀ x, HermitianSu
       exists_ae_norm_fstL_le.choose_spec hs hsp
 
 omit [ContinuousFiberNorm V₁ E₁] in
-/-- The second component of a measurable section of `HermitianSum 𝕜 E₁ E₂` with `p`-integrable
-fibre norm has `p`-integrable fibre norm. -/
+/-- The second component of a measurable section of {lean}`HermitianSum 𝕜 E₁ E₂` with
+{lean}`p`-integrable fibre norm has {lean}`p`-integrable fibre norm. -/
 theorem memLp_norm_hermitianSum_toProd_snd {p : ENNReal} {s : ∀ x, HermitianSum 𝕜 E₁ E₂ x}
     (hs : AEStronglyMeasurableSection 𝕜 (V₁ × V₂) μ s) (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     MemLp (fun x ↦ ‖(HermitianSum.toProd x (s x)).2‖) p μ := by
@@ -135,8 +144,9 @@ theorem memLp_norm_hermitianSum_toProd_snd {p : ENNReal} {s : ∀ x, HermitianSu
     memLp_norm_comp_bundleMap isContinuousBundleMap_sndL (.id μ)
       exists_ae_norm_sndL_le.choose_spec hs hsp
 
-/-- The section of `HermitianSum 𝕜 E₁ E₂` formed by a pair of measurable sections of `E₁` and `E₂`
-with `p`-integrable fibre norms has `p`-integrable fibre norm. -/
+/-- The section of {lean}`HermitianSum 𝕜 E₁ E₂` formed by a pair of measurable sections of
+{lean}`E₁` and {lean}`E₂` with {lean}`p`-integrable fibre norms has {lean}`p`-integrable fibre norm.
+-/
 theorem memLp_norm_hermitianSum_toProd_symm {p : ENNReal} {s₁ : ∀ x, E₁ x} {s₂ : ∀ x, E₂ x}
     (h₁ : AEStronglyMeasurableSection 𝕜 V₁ μ s₁) (h₁p : MemLp (fun x ↦ ‖s₁ x‖) p μ)
     (h₂ : AEStronglyMeasurableSection 𝕜 V₂ μ s₂) (h₂p : MemLp (fun x ↦ ‖s₂ x‖) p μ) :
@@ -156,21 +166,21 @@ namespace LpSection
 /-! ### The forward and inverse maps -/
 
 variable (μ) in
-/-- The first component of an `L²` section of the sum: its transport along the projection onto
-`E₁`. -/
+/-- The first component of an $`L^2` section of the sum: its transport along the projection onto
+{lean}`E₁`. -/
 private def toFst :
     LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ →L[𝕜] LpSection 𝕜 V₁ E₁ 2 μ :=
   compBundleMap 2 (.id μ) _ isContinuousBundleMap_fstL exists_ae_norm_fstL_le
 
 variable (μ) in
-/-- The second component of an `L²` section of the sum: its transport along the projection onto
-`E₂`. -/
+/-- The second component of an $`L^2` section of the sum: its transport along the projection onto
+{lean}`E₂`. -/
 private def toSnd :
     LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ →L[𝕜] LpSection 𝕜 V₂ E₂ 2 μ :=
   compBundleMap 2 (.id μ) _ isContinuousBundleMap_sndL exists_ae_norm_sndL_le
 
-/-- The `L²` section of the sum formed by `g₁` and `g₂`: the sum of their transports along the
-isometric inclusions. -/
+/-- The $`L^2` section of the sum formed by {lean}`g₁` and {lean}`g₂`: the sum of their transports
+along the isometric inclusions. -/
 private def pair (g₁ : LpSection 𝕜 V₁ E₁ 2 μ) (g₂ : LpSection 𝕜 V₂ E₂ 2 μ) :
     LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ :=
   compBundleMapₗᵢ 2 (.id μ) _ (isContinuousBundleMap_inl E₂ V₂) g₁ +
@@ -214,8 +224,8 @@ private theorem toSnd_pair (g₁ : LpSection 𝕜 V₁ E₁ 2 μ) (g₂ : LpSect
   filter_upwards [coeFn_toSnd (pair g₁ g₂), coeFn_pair g₁ g₂] with x h₂ h
   simp [h₂, h]
 
-/-- The pair of components of an `L²` section of the sum has the same norm as the section, by the
-orthogonality of the sum: both squared norms are `∫ ‖(f x).1‖² + ∫ ‖(f x).2‖²`. -/
+/-- The pair of components of an $`L^2` section of the sum has the same norm as the section, by the
+orthogonality of the sum: both squared norms are $`\int \|f(x)_1\|^2 + \int \|f(x)_2\|^2`. -/
 private theorem norm_toLp_toFst_toSnd (f : LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ) :
     ‖WithLp.toLp 2 (toFst μ f, toSnd μ f)‖ = ‖f‖ := by
   refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
@@ -230,10 +240,11 @@ private theorem norm_toLp_toFst_toSnd (f : LpSection 𝕜 (V₁ × V₂) (Hermit
 
 /-! ### The unitary -/
 
-/-- **`L²` sections of an orthogonal direct sum.** The space of `L²` sections of
-`HermitianSum 𝕜 E₁ E₂`, the direct sum of `E₁` and `E₂` with the orthogonal sum of their metrics,
-is the orthogonal direct sum `WithLp 2 (L²(E₁, μ) × L²(E₂, μ))` of the spaces of `L²` sections of
-`E₁` and `E₂`: a section is sent to the pair of its components. -/
+/-- *$`L^2` sections of an orthogonal direct sum.* The space of $`L^2` sections of
+{lean}`HermitianSum 𝕜 E₁ E₂`, the direct sum of {lean}`E₁` and {lean}`E₂` with the orthogonal sum of
+their metrics, is the orthogonal direct sum
+$`\operatorname{WithLp}(2, L^2(E_1, \mu) \times L^2(E_2, \mu))` of the spaces of $`L^2` sections of
+{lean}`E₁` and {lean}`E₂`: a section is sent to the pair of its components. -/
 def hermitianSumEquiv :
     LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ ≃ₗᵢ[𝕜]
       WithLp 2 (LpSection 𝕜 V₁ E₁ 2 μ × LpSection 𝕜 V₂ E₂ 2 μ) where
@@ -259,30 +270,30 @@ private theorem hermitianSumEquiv_symm_apply
     hermitianSumEquiv.symm g = pair g.fst g.snd :=
   (rfl)
 
-/-- The first component of the image under `TauCeti.LpSection.hermitianSumEquiv` of an `L²`
+/-- The first component of the image under {name}`TauCeti.LpSection.hermitianSumEquiv` of an $`L^2`
 section of the sum is its first component, almost everywhere. -/
 theorem coeFn_hermitianSumEquiv_fst (f : LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ) :
     ∀ᵐ x ∂μ, (hermitianSumEquiv f).fst x = (HermitianSum.toProd x (f x)).1 := by
   rw [hermitianSumEquiv_apply, WithLp.toLp_fst]
   exact coeFn_toFst f
 
-/-- The second component of the image under `TauCeti.LpSection.hermitianSumEquiv` of an `L²`
+/-- The second component of the image under {name}`TauCeti.LpSection.hermitianSumEquiv` of an $`L^2`
 section of the sum is its second component, almost everywhere. -/
 theorem coeFn_hermitianSumEquiv_snd (f : LpSection 𝕜 (V₁ × V₂) (HermitianSum 𝕜 E₁ E₂) 2 μ) :
     ∀ᵐ x ∂μ, (hermitianSumEquiv f).snd x = (HermitianSum.toProd x (f x)).2 := by
   rw [hermitianSumEquiv_apply, WithLp.toLp_snd]
   exact coeFn_toSnd f
 
-/-- The inverse of `TauCeti.LpSection.hermitianSumEquiv` sends a pair of `L²` sections to the
-section of the sum they form, almost everywhere. -/
+/-- The inverse of {name}`TauCeti.LpSection.hermitianSumEquiv` sends a pair of $`L^2` sections to
+the section of the sum they form, almost everywhere. -/
 theorem coeFn_hermitianSumEquiv_symm
     (g : WithLp 2 (LpSection 𝕜 V₁ E₁ 2 μ × LpSection 𝕜 V₂ E₂ 2 μ)) :
     ∀ᵐ x ∂μ, hermitianSumEquiv.symm g x = (HermitianSum.toProd x).symm (g.fst x, g.snd x) := by
   rw [hermitianSumEquiv_symm_apply]
   exact coeFn_pair g.fst g.snd
 
-/-- The inverse of `TauCeti.LpSection.hermitianSumEquiv` sends a pair of classes of sections of
-`E₁` and `E₂` to the class of the section of the sum they form. -/
+/-- The inverse of {name}`TauCeti.LpSection.hermitianSumEquiv` sends a pair of classes of sections
+of {lean}`E₁` and {lean}`E₂` to the class of the section of the sum they form. -/
 @[simp]
 theorem hermitianSumEquiv_symm_toLp_mk {s₁ : ∀ x, E₁ x} {s₂ : ∀ x, E₂ x}
     (h₁ : AEStronglyMeasurableSection 𝕜 V₁ μ s₁) (h₁p : MemLp (fun x ↦ ‖s₁ x‖) 2 μ)
@@ -298,8 +309,8 @@ theorem hermitianSumEquiv_symm_toLp_mk {s₁ : ∀ x, E₁ x} {s₂ : ∀ x, E�
       (memLp_norm_hermitianSum_toProd_symm h₁ h₁p h₂ h₂p)] with x h hx₁ hx₂ h'
   rw [h, WithLp.toLp_fst, WithLp.toLp_snd, hx₁, hx₂, h']
 
-/-- `TauCeti.LpSection.hermitianSumEquiv` sends the class of a section of the sum to the pair of
-the classes of its components. -/
+/-- {name}`TauCeti.LpSection.hermitianSumEquiv` sends the class of a section of the sum to the pair
+of the classes of its components. -/
 @[simp]
 theorem hermitianSumEquiv_mk {s : ∀ x, HermitianSum 𝕜 E₁ E₂ x}
     (hs : AEStronglyMeasurableSection 𝕜 (V₁ × V₂) μ s) (hsp : MemLp (fun x ↦ ‖s x‖) 2 μ) :

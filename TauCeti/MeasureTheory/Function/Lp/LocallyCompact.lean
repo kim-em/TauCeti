@@ -10,42 +10,50 @@ public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.UrysohnsLemma
 public import TauCeti.MeasureTheory.Function.Lp.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` functions on a locally compact space
+# $`L^p` functions on a locally compact space
 
-Let `μ` be a measure on a weakly locally compact `R₁` space `X` with its Borel σ-algebra that is
-finite on compact sets and inner regular with respect to compact sets on measurable sets of finite
-measure (`IsFiniteMeasureOnCompacts μ` and `μ.InnerRegularCompactLTTop`), for instance a Haar
-measure on a locally compact group. This file proves that compactly supported continuous functions
-are dense in `Lᵖ(X, μ)` for `p < ∞`.
+Let $`\mu` be a measure on a weakly locally compact $`R_1` space $`X` with its Borel σ-algebra that
+is finite on compact sets and inner regular with respect to compact sets on measurable sets of
+finite measure ({name}`MeasureTheory.IsFiniteMeasureOnCompacts` μ and
+{name}`MeasureTheory.Measure.InnerRegularCompactLTTop` μ), for instance a Haar measure on a locally
+compact group. This file proves that compactly supported continuous functions are dense in
+$`L^p(X, \mu)` for $`p < \infty`.
 
-Mathlib's `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` assumes `NormalSpace X`
-and `μ.Regular` in addition to `R1Space X` and `WeaklyLocallyCompactSpace X`, and Mathlib provides
-no `NormalSpace` instance for locally compact groups. Neither normality nor global outer
-regularity is needed here: the indicator function of a measurable set `t` of finite measure is
-approximated directly. Choose a compact closed `K ⊆ t` with `μ (t \ K)` small and, by local
-finiteness and inner regularity on compact sets, an open `U ⊇ K` with `μ (U \ K)` small, then
-apply Urysohn's lemma for the compact set `K` inside the open set `U`, which holds in every
-locally compact regular space. Mathlib's `MeasureTheory.MemLp.induction_dense` extends the
-approximation from indicator functions to all of `Lᵖ`.
+Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.ContinuousMapDense")}`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`
+assumes {name}`NormalSpace` X and {name}`MeasureTheory.Measure.Regular` μ in addition to
+{name}`R1Space` X and {name}`WeaklyLocallyCompactSpace` X, and Mathlib provides no
+{name}`NormalSpace` instance for locally compact groups. Neither normality nor global outer
+regularity is needed here: the indicator function of a measurable set $`t` of finite measure is
+approximated directly. Choose a compact closed $`K \subseteq t` with $`\mu(t \setminus K)` small
+and, by local finiteness and inner regularity on compact sets, an open $`U \supseteq K` with
+$`\mu(U \setminus K)` small, then apply Urysohn's lemma for the compact set $`K` inside the open set
+$`U`, which holds in every locally compact regular space. Mathlib's
+{name}`MeasureTheory.MemLp.induction_dense` extends the approximation from indicator functions to
+all of $`L^p`.
 
 ## Main results
 
-* `MeasureTheory.exists_hasCompactSupport_eLpNorm_sub_indicator_le`: a constant multiple of the
-  indicator function of a measurable set of finite measure is approximated in `Lᵖ` by compactly
-  supported continuous functions.
-* `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le_of_locallyCompactSpace`: every
-  `Lᵖ` function, `p < ∞`, is approximated in `Lᵖ` by compactly supported continuous functions.
-* `MeasureTheory.Lp.dense_setOf_continuous_hasCompactSupport` and
-  `CompactlySupportedContinuousMap.denseRange_toLp`: the classes of compactly supported continuous
-  functions are dense in `Lᵖ`, `p < ∞`.
-* `CompactlySupportedContinuousMap.exists_hasSum_toLp`: every `Lᵖ` class (`p < ∞`) is the sum of
-  an absolutely norm-summable series of compactly supported continuous functions.
+* {forward}`MeasureTheory.exists_hasCompactSupport_eLpNorm_sub_indicator_le`: a constant multiple of
+  the indicator function of a measurable set of finite measure is approximated in $`L^p` by
+  compactly supported continuous functions.
+* {forward}`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le_of_locallyCompactSpace`:
+  every $`L^p` function, $`p < \infty`, is approximated in $`L^p` by compactly supported continuous
+  functions.
+* {forward}`MeasureTheory.Lp.dense_setOf_continuous_hasCompactSupport` and
+  {forward}`CompactlySupportedContinuousMap.denseRange_toLp`: the classes of compactly supported
+  continuous functions are dense in $`L^p`, $`p < \infty`.
+* {forward}`CompactlySupportedContinuousMap.exists_hasSum_toLp`: every $`L^p` class ($`p < \infty`)
+  is the sum of an absolutely norm-summable series of compactly supported continuous functions.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), Theorem 3.14.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), Theorem 3.14.
 -/
 
 public section
@@ -64,9 +72,9 @@ section Dense
 
 variable [BorelSpace X] [IsFiniteMeasureOnCompacts μ] [μ.InnerRegularCompactLTTop]
 
-/-- In a weakly locally compact `R₁` space, the indicator function of a measurable set of finite
-measure with constant value `c` is approximated in `Lᵖ`, `p < ∞`, by compactly supported continuous
-functions. -/
+/-- In a weakly locally compact $`R_1` space, the indicator function of a measurable set of finite
+measure with constant value {lean}`c` is approximated in $`L^p`, $`p < \infty`, by compactly
+supported continuous functions. -/
 theorem exists_hasCompactSupport_eLpNorm_sub_indicator_le (hp : p ≠ ∞) (c : E) {t : Set X}
     (ht : MeasurableSet t) (htμ : μ t < ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ g : X → E, eLpNorm (g - t.indicator fun _ => c) p μ ≤ ε ∧
@@ -109,10 +117,11 @@ theorem exists_hasCompactSupport_eLpNorm_sub_indicator_le (hp : p ≠ ∞) (c : 
       _ ≤ η / 2 + η / 2 := add_le_add hUK.le hK.le
       _ = η := ENNReal.add_halves _
 
-/-- **Density of compactly supported continuous functions in `Lᵖ`** for a measure on a weakly
-locally compact `R₁` space that is finite on compact sets and inner regular on sets of finite
-measure, `p < ∞`. Unlike `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`, neither
-normality of the space nor global outer regularity of the measure is assumed. -/
+/-- *Density of compactly supported continuous functions in $`L^p`* for a measure on a weakly
+locally compact $`R_1` space that is finite on compact sets and inner regular on sets of finite
+measure, $`p < \infty`. Unlike
+{name (scope := "Mathlib.MeasureTheory.Function.ContinuousMapDense")}`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`,
+neither normality of the space nor global outer regularity of the measure is assumed. -/
 theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le_of_locallyCompactSpace (hp : p ≠ ∞)
     {f : X → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ g : X → E, HasCompactSupport g ∧ eLpNorm (f - g) p μ ≤ ε ∧ Continuous g ∧ MemLp g p μ := by
@@ -125,10 +134,10 @@ theorem MemLp.exists_hasCompactSupport_eLpNorm_sub_le_of_locallyCompactSpace (hp
     (fun _ _ hf hg => ⟨hf.1.add hg.1, hf.2.add hg.2⟩) hε
   exact ⟨g, hgs, hfg, hgc, hgc.memLp_of_hasCompactSupport hgs⟩
 
-/-- **Density of compactly supported continuous functions in `Lᵖ`** for a measure on a weakly
-locally compact `R₁` space that is finite on compact sets and inner regular on sets of finite
-measure, `p < ∞`: the classes of compactly supported continuous functions are dense in
-`Lp E p μ`. -/
+/-- *Density of compactly supported continuous functions in $`L^p`* for a measure on a weakly
+locally compact $`R_1` space that is finite on compact sets and inner regular on sets of finite
+measure, $`p < \infty`: the classes of compactly supported continuous functions are dense in
+{lean}`Lp E p μ`. -/
 theorem Lp.dense_setOf_continuous_hasCompactSupport [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     Dense {u : Lp E p μ | ∃ f : X → E, Continuous f ∧ HasCompactSupport f ∧ u =ᵐ[μ] f} := by
   refine Metric.dense_iff.2 fun u r hr => ?_
@@ -148,7 +157,8 @@ namespace CompactlySupportedContinuousMap
 
 variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [NormedAddCommGroup E]
 
-/-- Compactly supported continuous functions have dense range in `Lp E p μ` for `p < ∞`. -/
+/-- Compactly supported continuous functions have dense range in {lean}`Lp E p μ` for $`p < \infty`.
+-/
 theorem denseRange_toLp [R1Space X] [WeaklyLocallyCompactSpace X] [BorelSpace X]
     [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (μ : Measure X)
     [IsFiniteMeasureOnCompacts μ] [μ.InnerRegularCompactLTTop]
@@ -159,7 +169,7 @@ theorem denseRange_toLp [R1Space X] [WeaklyLocallyCompactSpace X] [BorelSpace X]
   let f' : C_c(X, E) := ⟨⟨f, hfc⟩, hfs⟩
   exact ⟨f', Lp.ext ((coeFn_toLp 𝕜 f').trans hfu.symm)⟩
 
-/-- Every `Lᵖ` class (`p < ∞`) on a weakly locally compact `R₁` space is the sum of an
+/-- Every $`L^p` class ($`p < \infty`) on a weakly locally compact $`R_1` space is the sum of an
 absolutely norm-summable series of compactly supported continuous functions. -/
 theorem exists_hasSum_toLp [R1Space X] [WeaklyLocallyCompactSpace X] [BorelSpace X]
     [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (μ : Measure X)

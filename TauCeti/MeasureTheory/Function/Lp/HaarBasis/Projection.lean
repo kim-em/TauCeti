@@ -10,14 +10,16 @@ public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Basic
 public import TauCeti.Probability.Martingale.Difference.Basic
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Haar projections on Bochner spaces
 
-The Haar coefficient maps give continuous linear projections on Banach-valued `Lᵖ` on
+The Haar coefficient maps give continuous linear projections on Banach-valued $`L^p` on
 the unit interval. Their ranges consist of a scalar Haar function times an arbitrary
 vector, so these projections generally have infinite rank. They form a
-`TauCeti.ProjectionFamily`, and their finite sums of ranges are dense for `1 ≤ p < ∞`.
-For `1 ≤ p < ∞`, the closed span of the cancellative ranges is exactly the space of
+{name}`TauCeti.ProjectionFamily`, and their finite sums of ranges are dense for $`1 \le p < \infty`.
+For $`1 \le p < \infty`, the closed span of the cancellative ranges is exactly the space of
 mean-zero functions.
 
 These are the projections to which unconditional decomposition criteria can be applied;
@@ -26,7 +28,7 @@ Haar convention gives the same projections as the normalized convention.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 
@@ -42,9 +44,9 @@ namespace TauCeti.unitInterval
 variable (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedSpace 𝕜 E] [CompleteSpace E] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The `n`-th Banach-valued Haar projection, including the mean at `n = 0`.
-For positive `n` it is the difference of the dyadic expectations immediately after
-and before splitting the cell numbered `n`. -/
+/-- The {lean}`n`-th Banach-valued Haar projection, including the mean at $`n = 0`.
+For positive {lean}`n` it is the difference of the dyadic expectations immediately after
+and before splitting the cell numbered {lean}`n`. -/
 def haarProjection (n : ℕ) : Lp E p (volume : Measure I) →L[𝕜] Lp E p (volume : Measure I) :=
   TauCeti.MeasureTheory.condExpLp 𝕜 (dyadicFiltration (n + 1)) p volume -
     if n = 0 then 0 else TauCeti.MeasureTheory.condExpLp 𝕜 (dyadicFiltration n) p volume
@@ -166,7 +168,7 @@ theorem haarProjectionFamily_sum_smul_component_ae_eq (s : Finset ℕ)
       smul_comm (a k) (_ : ℝ)] using hx k
 
 /-- Ordered Haar projection sums, including the mean component, are contractive
-in Bochner `Lᵖ` for `p ≥ 1`. -/
+in Bochner $`L^p` for $`p \ge 1`. -/
 theorem norm_haarProjectionFamily_partialSum_range_le
     (f : Lp E p (volume : Measure I)) (n : ℕ) :
     ‖(haarProjectionFamily 𝕜 E p).partialSum (Finset.range n) f‖ ≤ ‖f‖ := by
@@ -187,7 +189,7 @@ theorem tendsto_haarProjectionFamily_partialSum_range (hp : p ≠ ∞)
   exact eLpNorm_congr_ae
     ((haarProjectionFamily_partialSum_ae_eq (Finset.range N) f).symm.sub .rfl)
 
-/-- The finite sums of Banach-valued Haar ranges are dense for every finite `p ≥ 1`. -/
+/-- The finite sums of Banach-valued Haar ranges are dense for every finite $`p \ge 1`. -/
 theorem dense_haarProjectionFamily_finiteSumsOfRanges (hp : p ≠ ∞) :
     Dense (haarProjectionFamily 𝕜 E p).finiteSumsOfRanges := by
   intro f
@@ -218,7 +220,7 @@ theorem haarProjection_zero_eq_zero_iff (f : Lp E p (volume : Measure I)) :
     Filter.EventuallyEq, Filter.eventually_const]
 
 /-- The closed span of the cancellative Haar ranges is the kernel of the mean projection.
-Together with `haarProjection_zero_eq_zero_iff`, this identifies that span with the
+Together with {name}`haarProjection_zero_eq_zero_iff`, this identifies that span with the
 mean-zero subspace, without assuming unconditional convergence. -/
 theorem topologicalClosure_iSup_range_haarProjection_pos (hp : p ≠ ∞) :
     (⨆ n : ℕ+, LinearMap.range (haarProjection 𝕜 E p n).toLinearMap).topologicalClosure =

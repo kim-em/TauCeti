@@ -11,21 +11,24 @@ import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.MetricSpace.Thickening
 import Mathlib.MeasureTheory.Function.UniformIntegrable
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `Lᵖ` norms on small balls
+# Local $`L^p` norms on small balls
 
-Let `f` be locally `Lᵖ` on an open subset `U` of a nontrivial finite-dimensional real normed space
-with an additive Haar measure, `1 ≤ p < ∞`. Its `Lᵖ` norm on a ball `B(x, r)` tends to `0` as
-`r → 0`, uniformly for the centres `x` in a compact subset of `U`
-(`TauCeti.MemLpLoc.exists_pos_forall_eLpNorm_restrict_ball_le`). The balls of radius `r` all have
-the same measure, which tends to `0`, and `f` is uniformly integrable in `Lᵖ` on a compact
-neighbourhood of the centres.
+Let $`f` be locally $`L^p` on an open subset $`U` of a nontrivial finite-dimensional real normed
+space with an additive Haar measure, $`1 \le p < \infty`. Its $`L^p` norm on a ball $`B(x, r)` tends
+to $`0` as $`r \to 0`, uniformly for the centres $`x` in a compact subset of $`U`
+({forward}`TauCeti.MemLpLoc.exists_pos_forall_eLpNorm_restrict_ball_le`). The balls of radius $`r`
+all have the same measure, which tends to $`0`, and $`f` is uniformly integrable in $`L^p` on a
+compact neighbourhood of the centres.
 
-At the critical exponent `p = d`, the dimension, the `Lᵈ` norm of the gradient on a ball bounds
+At the critical exponent $`p = d`, the dimension, the $`L^d` norm of the gradient on a ball bounds
 the mean oscillation of a Sobolev function there independently of the radius, so this uniform
-smallness makes the mean oscillation of a `W^{1,d}_loc` function on small balls uniformly small
-on compact sets.
+smallness makes the mean oscillation of a $`W^{1,d}_{\mathrm{loc}}` function on small balls
+uniformly small on compact sets.
 -/
 
 public section
@@ -41,9 +44,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] {f : E → F} {p : ℝ≥0∞} {U S : Set E}
 
-/-- **Local `Lᵖ` norms on small balls are uniformly small.** If `f` is locally `Lᵖ` on an open set
-`U`, `1 ≤ p < ∞`, and `S ⊆ U` is compact, then for every `ε > 0` there is `r₀ > 0` such that
-`‖f‖_{Lᵖ(B(x, r))} ≤ ε` for every centre `x ∈ S` and every radius `r ≤ r₀`. -/
+/-- *Local $`L^p` norms on small balls are uniformly small.* If {lean}`f` is locally $`L^p` on an
+open set {lean}`U`, $`1 \le p < \infty`, and $`S \subseteq U` is compact, then for every
+$`\varepsilon > 0` there is $`r_0 > 0` such that $`\|f\|_{L^p(B(x, r))} \le \varepsilon` for every
+centre $`x \in S` and every radius $`r \le r_0`. -/
 theorem MemLpLoc.exists_pos_forall_eLpNorm_restrict_ball_le (hf : MemLpLoc p U f μ)
     (hp : 1 ≤ p) (hp' : p ≠ ∞) (hU : IsOpen U) (hS : IsCompact S) (hSU : S ⊆ U) {ε : ℝ≥0∞}
     (hε : 0 < ε) :

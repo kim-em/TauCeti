@@ -11,16 +11,19 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Modulation preserves `Lᵖ` on `ℝ`
+# Modulation preserves $`L^p` on $`\mathbb{R}`
 
-The function `x ↦ e^{iax}` on `ℝ` is continuous and unimodular, so multiplying by it preserves
-membership in `Lᵖ` for every measure and every exponent
-(`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`). Combined with translation, which preserves `Lᵖ`
-for a right-invariant measure, this shows that the Schrödinger operators
-`f ↦ (u ↦ e^{i(z + yu)} f(u + x))` of the real Heisenberg group preserve `Lᵖ`
-(`MeasureTheory.MemLp.cexp_ofReal_mul_I_mul_comp_add_right`).
+The function $`x \mapsto e^{iax}` on $`\mathbb{R}` is continuous and unimodular, so multiplying by
+it preserves membership in $`L^p` for every measure and every exponent
+({forward}`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`). Combined with translation, which preserves
+$`L^p` for a right-invariant measure, this shows that the Schrödinger operators
+$`f \mapsto (u \mapsto e^{i(z + yu)} f(u + x))` of the real Heisenberg group preserve $`L^p`
+({forward}`MeasureTheory.MemLp.cexp_ofReal_mul_I_mul_comp_add_right`).
 -/
 
 public section
@@ -29,16 +32,17 @@ open Complex
 
 namespace MeasureTheory
 
-/-- Multiplying by the unimodular function `e^{iax}` on `ℝ` preserves membership in `Lᵖ`. -/
+/-- Multiplying by the unimodular function $`e^{iax}` on $`\mathbb{R}` preserves membership in
+$`L^p`. -/
 theorem MemLp.cexp_I_mul_ofReal_mul {p : ENNReal} {μ : Measure ℝ}
     {f : ℝ → ℂ} (hf : MemLp f p μ) (a : ℝ) : MemLp (fun x : ℝ ↦ cexp (I * a * x) * f x) p μ :=
   hf.mono ((by fun_prop : Continuous (fun x : ℝ ↦ cexp (I * a * x))).aestronglyMeasurable.mul
     hf.aestronglyMeasurable) (.of_forall fun x ↦ by
       simp [mul_assoc, ← ofReal_mul, norm_exp_I_mul_ofReal])
 
-/-- For a right-invariant measure on `ℝ`, the Schrödinger operator
-`f ↦ (u ↦ e^{i(z + yu)} f(u + x))`, a translation followed by a modulation, preserves membership
-in `Lᵖ`. -/
+/-- For a right-invariant measure on $`\mathbb{R}`, the Schrödinger operator
+$`f \mapsto (u \mapsto e^{i(z + yu)} f(u + x))`, a translation followed by a modulation, preserves
+membership in $`L^p`. -/
 theorem MemLp.cexp_ofReal_mul_I_mul_comp_add_right {p : ENNReal} {μ : Measure ℝ}
     [μ.IsAddRightInvariant] {f : ℝ → ℂ} (hf : MemLp f p μ) (x y z : ℝ) :
     MemLp (fun u : ℝ ↦ cexp (↑(z + y * u) * I) * f (u + x)) p μ := by

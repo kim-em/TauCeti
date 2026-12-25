@@ -10,59 +10,68 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposing a simple function along its fibres
 
-A simple function `u : SimpleFunc α β` is the finite sum, over the values `c` in its range, of the
-constant `c` restricted to the fibre `u ⁻¹' {c}`. More generally, for any `ψ : β → M` into an
-additive commutative monoid, `u.map ψ` is the sum of the constants `ψ c` restricted to the same
-fibres. This is the form in which an operator defined on simple functions is evaluated by
-linearity, as in the Riesz–Thorin theorem. Weighting the fibre pieces by coefficients `a c`
-gives `x ↦ a (u x) • u x` (`MeasureTheory.SimpleFunc.sum_smul_restrict_const_apply`).
-Summing instead over the nonzero values `y`, the scalar indicators of the fibres `u ⁻¹' {y}`
-select `w (u x)` from any family `w` with `w 0 = 0`
-(`MeasureTheory.SimpleFunc.sum_indicator_fiber_smul`). When the support of `u` has finite measure,
-these fibres have finite measure, so constants on them are integrable
-(`MeasureTheory.SimpleFunc.integrable_indicator_fiber`).
+A simple function $`u` of type {name}`MeasureTheory.SimpleFunc` $`\alpha\ \beta` is the finite sum,
+over the values $`c` in its range, of the constant $`c` restricted to the fibre
+{forward_lean}`u ⁻¹' {c}`. More generally, for any $`\psi : \beta \to M` into an additive
+commutative monoid, $`u` mapped along $`\psi` by {name}`MeasureTheory.SimpleFunc.map` is the sum of
+the constants $`\psi c` restricted to the same fibres. This is the form in which an operator defined
+on simple functions is evaluated by linearity, as in the Riesz–Thorin theorem. Weighting the fibre
+pieces by coefficients $`a(c)` gives $`x \mapsto a(u(x)) \cdot u(x)`
+({forward}`MeasureTheory.SimpleFunc.sum_smul_restrict_const_apply`). Summing instead over the
+nonzero values $`y`, the scalar indicators of the fibres {forward_lean}`u ⁻¹' {y}` select $`w(u(x))`
+from any family $`w` with $`w(0) = 0`
+({forward}`MeasureTheory.SimpleFunc.sum_indicator_fiber_smul`). When the support of $`u` has finite
+measure, these fibres have finite measure, so constants on them are integrable
+({forward}`MeasureTheory.SimpleFunc.integrable_indicator_fiber`).
 
-If `u` lies in `Lᵖ` for some `0 < p < ∞`, then for each `c` the constant `c` restricted to
-`u ⁻¹' {c}` lies in every `L^q` (`MeasureTheory.SimpleFunc.memLp_restrict_const_fiber`), for `u`
-with values in any topological space with a zero of extended norm `0`.
+If $`u` lies in $`L^p` for some $`0 < p < \infty`, then for each $`c` the constant $`c` restricted
+to {forward_lean}`u ⁻¹' {c}` lies in every $`L^q`
+({forward}`MeasureTheory.SimpleFunc.memLp_restrict_const_fiber`), for $`u` with values in any
+topological space with a zero of extended norm $`0`.
 
 The file also records that restricting a simple function to a measurable set agrees with
-`SimpleFunc.piecewise` (`MeasureTheory.SimpleFunc.restrict_eq_piecewise`) and preserves
-integrability (`MeasureTheory.SimpleFunc.integrable_restrict`), how products act on
-simple functions supported on a measurable set (extended by zero outside it,
-`MeasureTheory.SimpleFunc.piecewise_zero_mul_piecewise_zero`), how stars act on
-simple functions defined piecewise on a measurable set (`MeasureTheory.SimpleFunc.star_piecewise`),
-and how products and stars act on constant simple functions
-(`MeasureTheory.SimpleFunc.const_mul_const`, `MeasureTheory.SimpleFunc.star_const`).
+{name (full := MeasureTheory.SimpleFunc.piecewise)}`SimpleFunc.piecewise`
+({forward}`MeasureTheory.SimpleFunc.restrict_eq_piecewise`) and preserves integrability
+({forward}`MeasureTheory.SimpleFunc.integrable_restrict`), how products act on simple functions
+supported on a measurable set (extended by zero outside it,
+{forward}`MeasureTheory.SimpleFunc.piecewise_zero_mul_piecewise_zero`), how stars act on simple
+functions defined piecewise on a measurable set
+({forward}`MeasureTheory.SimpleFunc.star_piecewise`), and how products and stars act on constant
+simple functions ({forward}`MeasureTheory.SimpleFunc.const_mul_const`,
+{forward}`MeasureTheory.SimpleFunc.star_const`).
 
 Evaluating a family of strongly measurable functions at the values of a simple function gives a
-jointly strongly measurable function (`MeasureTheory.SimpleFunc.stronglyMeasurable_uncurry_comp`);
-this is how a simple function with values in a space of functions, such as `Lᵖ`, yields a jointly
-measurable function of two variables.
+jointly strongly measurable function
+({forward}`MeasureTheory.SimpleFunc.stronglyMeasurable_uncurry_comp`); this is how a simple function
+with values in a space of functions, such as $`L^p`, yields a jointly measurable function of two
+variables.
 
 The nonempty fibres of a simple function form a finite family of measurable sets
-(`MeasureTheory.SimpleFunc.fibers`). A simple function for one σ-algebra is strongly measurable
-for any σ-algebra containing these fibres
-(`MeasureTheory.SimpleFunc.stronglyMeasurable_of_measurableSet_fiber`), which is how a σ-algebra
-generated by finitely many sets is made large enough for prescribed simple functions.
+({forward}`MeasureTheory.SimpleFunc.fibers`). A simple function for one σ-algebra is strongly
+measurable for any σ-algebra containing these fibres
+({forward}`MeasureTheory.SimpleFunc.stronglyMeasurable_of_measurableSet_fiber`), which is how a
+σ-algebra generated by finitely many sets is made large enough for prescribed simple functions.
 
 A finite family of simple functions is one simple function into the product,
-`MeasureTheory.SimpleFunc.pi`. On a space with measurable singletons, a function vanishing off a
-finite set is a simple function, `MeasureTheory.SimpleFunc.finsetIndicator`. A strongly measurable
-function with finite range into a Hausdorff space is a simple function,
-`MeasureTheory.StronglyMeasurable.toSimpleFunc`. Such functions satisfy
-`MeasureTheory.StronglyMeasurable.memLp_iff_eq_top_or_integrable`; applying a zero-preserving
-binary operation to two integrable finite-range functions preserves integrability
-(`MeasureTheory.StronglyMeasurable.integrable_comp₂_of_finite_range`).
+{forward}`MeasureTheory.SimpleFunc.pi`. On a space with measurable singletons, a function vanishing
+off a finite set is a simple function, {forward}`MeasureTheory.SimpleFunc.finsetIndicator`. A
+strongly measurable function with finite range into a Hausdorff space is a simple function,
+{forward}`MeasureTheory.StronglyMeasurable.toSimpleFunc`. Such functions satisfy
+{forward}`MeasureTheory.StronglyMeasurable.memLp_iff_eq_top_or_integrable`; applying a
+zero-preserving binary operation to two integrable finite-range functions preserves integrability
+({forward}`MeasureTheory.StronglyMeasurable.integrable_comp₂_of_finite_range`).
 
-Over `ℝ` or `ℂ`, a simple function `f` is the image of its scalar norm `‖f‖` under multiplication
-by its direction `f / ‖f‖`, a linear map that does not increase pointwise norms
-(`MeasureTheory.SimpleFunc.exists_linearMap_norm_apply_le`). This reduces bounds for operators on
-vector-valued simple functions to bounds for scalar ones.
+Over $`\mathbb{R}` or $`\mathbb{C}`, a simple function $`f` is the image of its scalar norm $`\|f\|`
+under multiplication by its direction $`f / \|f\|`, a linear map that does not increase pointwise
+norms ({forward}`MeasureTheory.SimpleFunc.exists_linearMap_norm_apply_le`). This reduces bounds for
+operators on vector-valued simple functions to bounds for scalar ones.
 -/
 
 public section
@@ -73,8 +82,9 @@ namespace MeasureTheory.SimpleFunc
 
 variable {α β M : Type*} [MeasurableSpace α] [AddCommMonoid M]
 
-/-- The value of `u.map ψ` at `x` is the sum, over the range of `u`, of the constants `ψ c`
-restricted to the fibres `u ⁻¹' {c}` and evaluated at `x`. -/
+/-- The value of {lean}`u.map ψ` at {lean}`x` is the sum, over the range of {lean}`u`, of the
+constants $`\psi c` restricted to the fibres {forward_lean}`u ⁻¹' {c}` and evaluated at {lean}`x`.
+-/
 theorem map_apply_eq_sum_restrict_const (u : SimpleFunc α β) (ψ : β → M) (x : α) :
     u.map ψ x = ∑ c ∈ u.range, (const α (ψ c)).restrict (u ⁻¹' {c}) x := by
   rw [Finset.sum_eq_single (u x)]
@@ -83,24 +93,24 @@ theorem map_apply_eq_sum_restrict_const (u : SimpleFunc α β) (ψ : β → M) (
     simp [restrict_apply _ (u.measurableSet_fiber c), Ne.symm hc]
   · exact fun h => absurd (u.mem_range_self x) h
 
-/-- A simple function mapped by `ψ` is the sum, over its range, of the constants `ψ c`
-restricted to the fibres `u ⁻¹' {c}`. -/
+/-- A simple function mapped by {lean}`ψ` is the sum, over its range, of the constants $`\psi c`
+restricted to the fibres {forward_lean}`u ⁻¹' {c}`. -/
 theorem map_eq_sum_restrict_const (u : SimpleFunc α β) (ψ : β → M) :
     u.map ψ = ∑ c ∈ u.range, (const α (ψ c)).restrict (u ⁻¹' {c}) := by
   ext x
   rw [map_apply_eq_sum_restrict_const, sum_apply]
 
-/-- A simple function is the sum, over its range, of its values `c` restricted to the fibres
-`u ⁻¹' {c}`. -/
+/-- A simple function is the sum, over its range, of its values $`c` restricted to the fibres
+{forward_lean}`u ⁻¹' {c}`. -/
 theorem eq_sum_restrict_const [AddCommMonoid β] (u : SimpleFunc α β) :
     u = ∑ c ∈ u.range, (const α c).restrict (u ⁻¹' {c}) :=
   -- `u.map id` is `u` by definition of `SimpleFunc.map`.
   map_eq_sum_restrict_const u id
 
-/-- Evaluating a family of strongly measurable functions `φ c` at the values `c = u x` of a simple
-function `u` gives a jointly strongly measurable function `(x, y) ↦ φ (u x) y`. No measurable
-structure on the values of `u` is needed: `u` factors through its finite range, with the discrete
-measurable structure. -/
+/-- Evaluating a family of strongly measurable functions $`\varphi c` at the values $`c = u(x)` of a
+simple function {lean}`u` gives a jointly strongly measurable function
+$`(x, y) \mapsto \varphi(u(x), y)`. No measurable structure on the values of {lean}`u` is needed:
+{lean}`u` factors through its finite range, with the discrete measurable structure. -/
 theorem stronglyMeasurable_uncurry_comp {γ E : Type*} [MeasurableSpace γ] [TopologicalSpace E]
     (u : SimpleFunc α β) {φ : β → γ → E} (hφ : ∀ c, StronglyMeasurable (φ c)) :
     StronglyMeasurable (Function.uncurry (φ ∘ u)) := by
@@ -114,8 +124,9 @@ theorem stronglyMeasurable_uncurry_comp {γ E : Type*} [MeasurableSpace γ] [Top
   exact (stronglyMeasurable_uncurry_of_countable (ι := u.range) fun c ↦ hφ c).comp_measurable
     (hu.prodMap measurable_id)
 
-/-- If a simple function `u` lies in `Lᵖ` for some `0 < p < ∞`, the constant `c` restricted to the
-fibre `u ⁻¹' {c}` lies in every `L^q`. The codomain only needs a zero of extended norm `0`. -/
+/-- If a simple function {lean}`u` lies in $`L^p` for some $`0 < p < \infty`, the constant {lean}`c`
+restricted to the fibre {lean}`u ⁻¹' {c}` lies in every $`L^q`. The codomain only needs a zero of
+extended norm $`0`. -/
 theorem memLp_restrict_const_fiber {ε : Type*} [TopologicalSpace ε] [Zero ε] [ENorm ε]
     (h0 : ‖(0 : ε)‖ₑ = 0) {μ : Measure α} {u : SimpleFunc α ε} {p : ℝ≥0∞} (hu : MemLp u p μ)
     (hp0 : p ≠ 0) (hp : p ≠ ∞) (q : ℝ≥0∞) (c : ε) :
@@ -165,8 +176,8 @@ theorem memLp_restrict_const_fiber {ε : Type*} [TopologicalSpace ε] [Zero ε] 
       eLpNorm_measure_zero]
     exact ENNReal.zero_lt_top
 
-/-- Weighting each fibre piece of `u` by a coefficient depending on its value gives, at `x`, the
-value `u x` weighted by the coefficient of `u x`. -/
+/-- Weighting each fibre piece of {lean}`u` by a coefficient depending on its value gives, at
+{lean}`x`, the value {lean}`u x` weighted by the coefficient of {lean}`u x`. -/
 theorem sum_smul_restrict_const_apply {R : Type*} [AddCommMonoid β] [SMulZeroClass R β]
     (u : SimpleFunc α β) (a : β → R) (x : α) :
     ∑ c ∈ u.range, a c • (const α c).restrict (u ⁻¹' {c}) x = a (u x) • u x := by
@@ -175,8 +186,9 @@ theorem sum_smul_restrict_const_apply {R : Type*} [AddCommMonoid β] [SMulZeroCl
   simp only [restrict_apply _ (u.measurableSet_fiber c), coe_const]
   by_cases hx : x ∈ u ⁻¹' {c} <;> simp [hx]
 
-/-- Summing over the nonzero values `y` of a simple function `u`, the scalar indicators of the
-fibres `u ⁻¹' {y}` select `w (u x)` from a family `w` with `w 0 = 0`. -/
+/-- Summing over the nonzero values $`y` of a simple function {lean}`u`, the scalar indicators of
+the fibres {forward_lean}`u ⁻¹' {y}` select {lean}`w (u x)` from a family {lean}`w` with
+{lean}`w 0 = 0`. -/
 theorem sum_indicator_fiber_smul {F 𝕜 W : Type*} [Zero F] [DecidableEq F] [Semiring 𝕜]
     [AddCommMonoid W] [Module 𝕜 W] (u : SimpleFunc α F) {w : F → W} (hw : w 0 = 0) (x : α) :
     ∑ y ∈ u.range.erase 0, (u ⁻¹' {y}).indicator (fun _ ↦ (1 : 𝕜)) x • w y = w (u x) := by
@@ -192,16 +204,16 @@ theorem sum_indicator_fiber_smul {F 𝕜 W : Type*} [Zero F] [DecidableEq F] [Se
     have hy' : x ∉ u ⁻¹' {y} := by simpa using Ne.symm hy
     simp [hy']
 
-/-- If the support of a simple function `u` has finite measure, then a constant on a fibre
-`u ⁻¹' {y}` over a nonzero value `y` is integrable. -/
+/-- If the support of a simple function {lean}`u` has finite measure, then a constant on a fibre
+{lean}`u ⁻¹' {y}` over a nonzero value {lean}`y` is integrable. -/
 theorem integrable_indicator_fiber {F G : Type*} [Zero F] [NormedAddCommGroup G] {μ : Measure α}
     (u : SimpleFunc α F) (hu : μ (Function.support u) < ∞) {y : F} (hy : y ≠ 0) (c : G) :
     Integrable ((u ⁻¹' {y}).indicator fun _ ↦ c) μ :=
   (integrable_indicator_iff (u.measurableSet_fiber y)).2 (integrableOn_const
     ((SimpleFunc.finMeasSupp_iff_support.2 hu).meas_preimage_singleton_ne_zero hy).ne)
 
-/-- Restricting a simple function `f` to a measurable set `s` agrees with the piecewise function
-equal to `f` on `s` and `0` outside `s`. -/
+/-- Restricting a simple function {lean}`f` to a measurable set {lean}`s` agrees with the piecewise
+function equal to {lean}`f` on {lean}`s` and $`0` outside {lean}`s`. -/
 theorem restrict_eq_piecewise [Zero β] (f : SimpleFunc α β) {s : Set α}
     (hs : MeasurableSet s) : f.restrict s = piecewise s hs f 0 := by
   rw [restrict, dite_eq_left hs]
@@ -213,8 +225,9 @@ theorem integrable_restrict {E : Type*} [NormedAddCommGroup E] {μ : Measure α}
   rw [coe_restrict _ hs]
   exact hf.indicator hs
 
-/-- The product of a simple function `f` on a measurable set `A`, extended by zero, and a simple
-function `g` on a measurable set `B`, extended by zero, is `f * g` on `A ∩ B`, extended by zero. -/
+/-- The product of a simple function {lean}`f` on a measurable set {lean}`A`, extended by zero, and
+a simple function {lean}`g` on a measurable set {lean}`B`, extended by zero, is $`f \cdot g` on
+$`A \cap B`, extended by zero. -/
 theorem piecewise_zero_mul_piecewise_zero [MulZeroClass β] (f g : SimpleFunc α β)
     {A B : Set α} (hA : MeasurableSet A) (hB : MeasurableSet B) :
     piecewise A hA f 0 * piecewise B hB g 0 =
@@ -233,16 +246,17 @@ theorem const_mul_const [Mul β] (a b : β) : const α a * const α b = const α
 theorem star_const [Star β] (b : β) : star (const α b) = const α (star b) :=
   (rfl)
 
-/-- The star of a simple function defined piecewise on a measurable set `A` is defined piecewise
-on `A` by the stars of the two pieces. -/
+/-- The star of a simple function defined piecewise on a measurable set {lean}`A` is defined
+piecewise on {lean}`A` by the stars of the two pieces. -/
 @[simp]
 theorem star_piecewise [Star β] (f g : SimpleFunc α β) {A : Set α} (hA : MeasurableSet A) :
     star (piecewise A hA f g) = piecewise A hA (star f) (star g) := by
   ext x
   by_cases hxA : x ∈ A <;> simp [piecewise_apply, hxA]
 
-/-- A finite family of simple functions `f i : α →ₛ β i`, as one simple function into the
-product `∀ i, β i`. Its fibres are the intersections of the fibres of the `f i`. -/
+/-- A finite family of simple functions $`f(i)`, a simple function from $`\alpha` to $`\beta(i)`, as
+one simple function into the product {lean}`∀ i, β i`. Its fibres are the intersections of the
+fibres of the $`f(i)`. -/
 def pi {ι : Type*} [Finite ι] {β : ι → Type*} (f : ∀ i, SimpleFunc α (β i)) :
     SimpleFunc α (∀ i, β i) where
   toFun a i := f i a
@@ -256,19 +270,19 @@ def pi {ι : Type*} [Finite ι] {β : ι → Type*} (f : ∀ i, SimpleFunc α (�
     rintro _ ⟨a, rfl⟩
     simp
 
-/-- The simple function `pi f` is the function `a ↦ (i ↦ f i a)`. -/
+/-- The simple function {lean}`pi f` is the function $`a \mapsto (i \mapsto f i a)`. -/
 @[simp]
 theorem coe_pi {ι : Type*} [Finite ι] {β : ι → Type*} (f : ∀ i, SimpleFunc α (β i)) :
     ⇑(pi f) = fun a i ↦ f i a :=
   (rfl)
 
-/-- The value of `pi f` at `a` is the family of the values `f i a`. -/
+/-- The value of {lean}`pi f` at {lean}`a` is the family of the values $`f(i, a)`. -/
 theorem pi_apply {ι : Type*} [Finite ι] {β : ι → Type*} (f : ∀ i, SimpleFunc α (β i)) (a : α) :
     pi f a = fun i ↦ f i a :=
   (rfl)
 
-/-- A function vanishing off a finite set `s`, the indicator of `s` of a function `c`, is a simple
-function on a space with measurable singletons. -/
+/-- A function vanishing off a finite set {lean}`s`, the indicator of {lean}`s` of a function
+{lean}`c`, is a simple function on a space with measurable singletons. -/
 noncomputable def finsetIndicator [MeasurableSingletonClass α] [Zero β] (s : Finset α) (c : α → β) :
     SimpleFunc α β where
   toFun := (s : Set α).indicator c
@@ -283,15 +297,15 @@ noncomputable def finsetIndicator [MeasurableSingletonClass α] [Zero β] (s : F
     · simpa [hx] using Or.inr ⟨x, hx, rfl⟩
     · simp [hx]
 
-/-- The simple function `finsetIndicator s c` is the indicator of `s` of `c`. -/
+/-- The simple function {lean}`finsetIndicator s c` is the indicator of {lean}`s` of {lean}`c`. -/
 @[simp]
 theorem coe_finsetIndicator [MeasurableSingletonClass α] [Zero β] (s : Finset α) (c : α → β) :
     ⇑(finsetIndicator s c) = (s : Set α).indicator c :=
   (rfl)
 
-/-- A simple function `f` is the image of the scalar simple function `‖f‖` under multiplication by
-its direction `f / ‖f‖`, a linear map from scalar simple functions that does not increase pointwise
-norms. -/
+/-- A simple function {lean}`f` is the image of the scalar simple function $`\|f\|` under
+multiplication by its direction $`f / \|f\|`, a linear map from scalar simple functions that does
+not increase pointwise norms. -/
 theorem exists_linearMap_norm_apply_le (𝕜 : Type*) {X : Type*} [RCLike 𝕜] [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] (f : SimpleFunc α X) :
     ∃ Ψ : SimpleFunc α 𝕜 →ₗ[𝕜] SimpleFunc α X, (∀ φ x, ‖Ψ φ x‖ ≤ ‖φ x‖) ∧
@@ -315,12 +329,13 @@ section Fibers
 
 variable {α β : Type*} {m : MeasurableSpace α}
 
-/-- The nonempty fibres `f ⁻¹' {x}`, `x ∈ Set.range f`, of a simple function `f`. -/
+/-- The nonempty fibres {forward_lean}`f ⁻¹' {x}`, {forward_lean}`x ∈ Set.range f`, of a simple
+function {lean}`f`. -/
 def fibers (f : @SimpleFunc α m β) : Set (Set α) :=
   (fun x ↦ f ⁻¹' {x}) '' Set.range f
 
-/-- A set is a nonempty fibre of a simple function `f` exactly when it is `f ⁻¹' {x}` for some
-value `x` in the range of `f`. -/
+/-- A set is a nonempty fibre of a simple function {lean}`f` exactly when it is
+{forward_lean}`f ⁻¹' {x}` for some value $`x` in the range of {lean}`f`. -/
 @[simp]
 theorem mem_fibers {f : @SimpleFunc α m β} {B : Set α} :
     B ∈ f.fibers ↔ ∃ x ∈ Set.range f, f ⁻¹' {x} = B :=
@@ -341,8 +356,8 @@ theorem preimage_singleton_mem_fibers (f : @SimpleFunc α m β) {x : β} (hx : x
     f ⁻¹' {x} ∈ f.fibers :=
   mem_fibers.2 ⟨x, hx, rfl⟩
 
-/-- A simple function for one σ-algebra is strongly measurable for another σ-algebra `m₂` as soon
-as each of its nonempty fibres is `m₂`-measurable. -/
+/-- A simple function for one σ-algebra is strongly measurable for another σ-algebra {lean}`m₂` as
+soon as each of its nonempty fibres is {lean}`m₂`-measurable. -/
 theorem stronglyMeasurable_of_measurableSet_fiber [TopologicalSpace β]
     {m₂ : MeasurableSpace α} (f : @SimpleFunc α m β) (hf : ∀ B ∈ f.fibers, MeasurableSet[m₂] B) :
     StronglyMeasurable[m₂] f := by
@@ -362,10 +377,10 @@ namespace MeasureTheory.StronglyMeasurable
 variable {α β : Type*} [MeasurableSpace α] [TopologicalSpace β] [T2Space β]
   {f : α → β}
 
-/-- A strongly measurable function with finite range into a Hausdorff space is a simple
-function for the same domain sigma-algebra. The finite-range construction generalizes
-`stronglyMeasurable_burkholderSlope_simple` from the earlier
-[PR #58935](https://github.com/TauCetiProject/TauCeti/pull/58935). -/
+/-- A strongly measurable function with finite range into a Hausdorff space is a simple function for
+the same domain sigma-algebra. The finite-range construction generalizes the earlier auxiliary lemma
+showing that Burkholder slopes are strongly measurable simple functions from the earlier [PR
+#58935](https://github.com/TauCetiProject/TauCeti/pull/58935). -/
 noncomputable def toSimpleFunc (hf : StronglyMeasurable f) (hfinite : (Set.range f).Finite) :
     SimpleFunc α β where
   toFun := f
@@ -389,14 +404,14 @@ noncomputable def toSimpleFunc (hf : StronglyMeasurable f) (hfinite : (Set.range
     exact MeasurableSet.iUnion fun N ↦ MeasurableSet.iInter fun n ↦
       MeasurableSet.iInter fun _ ↦ (hf.approx n).measurableSet_preimage V
 
-/-- The simple function `hf.toSimpleFunc hfinite` is `f`. -/
+/-- The simple function {lean}`hf.toSimpleFunc hfinite` is {lean}`f`. -/
 @[simp]
 theorem coe_toSimpleFunc (hf : StronglyMeasurable f) (hfinite : (Set.range f).Finite) :
     ⇑(hf.toSimpleFunc hfinite) = f :=
   (rfl)
 
-/-- For a strongly measurable finite-range function on any measure space, membership in
-`Lᵖ` is equivalent to integrability when `p` is finite; `L∞` membership always holds. -/
+/-- For a strongly measurable finite-range function on any measure space, membership in $`L^p` is
+equivalent to integrability when {lean}`p` is finite; $`L^\infty` membership always holds. -/
 theorem memLp_iff_eq_top_or_integrable {E : Type*} [NormedAddCommGroup E]
     {f : α → E} (hf : StronglyMeasurable f) (hfinite : (Set.range f).Finite)
     {μ : Measure α} {p : ℝ≥0∞} : MemLp f p μ ↔ p = ∞ ∨ Integrable f μ := by

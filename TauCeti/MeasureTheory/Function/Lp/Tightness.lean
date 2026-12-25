@@ -10,21 +10,26 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restrictions of `Lᵖ` classes and tightness
+# Restrictions of $`L^p` classes and tightness
 
-The restriction `LpToLpRestrictCLM` of an `Lᵖ` class `g` to a set `s` has norm the `Lᵖ` seminorm
-of `g` on `s` (`MeasureTheory.Lp.norm_LpToLpRestrictCLM_eq`); restriction does not increase
-the norm (`MeasureTheory.norm_Lp_toLp_restrict_le`). In `L²` its squared norm is `∫_s ‖g‖²`,
-and the norm of `g` is at most the sum of the norms of its restrictions to `s` and to `sᶜ`.
+The restriction {forward_lean (ns := MeasureTheory.Lp)}`LpToLpRestrictCLM` of an $`L^p` class $`g`
+to a set $`s` has norm the $`L^p` seminorm of $`g` on $`s`
+({forward}`MeasureTheory.Lp.norm_LpToLpRestrictCLM_eq`); restriction does not increase the norm
+({name}`MeasureTheory.norm_Lp_toLp_restrict_le`). In $`L^2` its squared norm is $`\int_s \|g\|^2`,
+and the norm of $`g` is at most the sum of the norms of its restrictions to $`s` and to $`s^c`.
 
-For functions of a parameter `t` with values in `Lᵖ`, these give a criterion for convergence in
-`L²(τ; L²)` that is used in compactness arguments on unbounded domains, where compactness is only
-available on balls. The restrictions of a fixed `g ∈ L^q(τ; Lᵖ)` to the complements of balls tend
-to zero (`TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_compl_ball`). So if `gₙ → g₀` in
-`L²(τ; L²(B))` on every ball `B` and the tails `∫_{Bᶜ} ‖gₙ‖²` are uniformly small, then `gₙ → g₀`
-in `L²(τ; L²)` (`TauCeti.tendsto_eLpNorm_sub_of_forall_tendsto_restrict`).
+For functions of a parameter $`t` with values in $`L^p`, these give a criterion for convergence in
+$`L^2(\tau; L^2)` that is used in compactness arguments on unbounded domains, where compactness is
+only available on balls. The restrictions of a fixed $`g \in L^q(\tau; L^p)` to the complements of
+balls tend to zero ({forward}`TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_compl_ball`). So if
+$`g_n \to g_0` in $`L^2(\tau; L^2(B))` on every ball $`B` and the tails $`\int_{B^c} \|g_n\|^2` are
+uniformly small, then $`g_n \to g_0` in $`L^2(\tau; L^2)`
+({forward}`TauCeti.tendsto_eLpNorm_sub_of_forall_tendsto_restrict`).
 -/
 
 public section
@@ -39,18 +44,19 @@ namespace MeasureTheory.Lp
 variable {α F 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup F] [NormedRing 𝕜]
   [Module 𝕜 F] [IsBoundedSMul 𝕜 F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The norm of the restriction of `g ∈ Lᵖ` to `s` is the `Lᵖ` seminorm of `g` on `s`. -/
+/-- The norm of the restriction of $`g \in L^p` to {lean}`s` is the $`L^p` seminorm of {lean}`g` on
+{lean}`s`. -/
 theorem norm_LpToLpRestrictCLM_eq (s : Set α) (g : Lp F p μ) :
     ‖LpToLpRestrictCLM α F 𝕜 μ p s g‖ = (eLpNorm g p (μ.restrict s)).toReal := by
   rw [Lp.norm_def, eLpNorm_congr_ae (LpToLpRestrictCLM_coeFn 𝕜 s g)]
 
-/-- The squared norm of the restriction of `g ∈ L²` to `s` is `∫_s ‖g‖²`. -/
+/-- The squared norm of the restriction of $`g \in L^2` to {lean}`s` is $`\int_s \|g\|^2`. -/
 theorem norm_LpToLpRestrictCLM_sq (s : Set α) (g : Lp F 2 μ) :
     ‖LpToLpRestrictCLM α F 𝕜 μ 2 s g‖ ^ 2 = ∫ x in s, ‖g x‖ ^ 2 ∂μ :=
   Lp.norm_sq_eq_integral_of_ae_eq (LpToLpRestrictCLM_coeFn 𝕜 s g)
 
-/-- The norm of `g ∈ L²` is at most the sum of the norms of its restrictions to `s` and to
-`sᶜ`. -/
+/-- The norm of $`g \in L^2` is at most the sum of the norms of its restrictions to {lean}`s` and to
+$`s^c`. -/
 theorem norm_le_norm_LpToLpRestrictCLM_add_norm_LpToLpRestrictCLM_compl {s : Set α}
     (hs : MeasurableSet s) (g : Lp F 2 μ) :
     ‖g‖ ≤ ‖LpToLpRestrictCLM α F 𝕜 μ 2 s g‖ + ‖LpToLpRestrictCLM α F 𝕜 μ 2 sᶜ g‖ := by
@@ -69,9 +75,9 @@ open MeasureTheory
 variable {α F 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup F] [NormedRing 𝕜]
   [Module 𝕜 F] [IsBoundedSMul 𝕜 F] {T : Type*} [MeasurableSpace T] {τ : Measure T}
 
-/-- **The spatial tail of a fixed function vanishes.** For finite exponents `p` and `q` and
-`g ∈ L^q(τ; Lᵖ(μ; F))`, the restrictions of `g` to the complements of the balls `B(x₀, R)` tend to
-zero in `L^q(τ; Lᵖ(μ; F))` as `R → ∞`. -/
+/-- *The spatial tail of a fixed function vanishes.* For finite exponents {lean}`p` and {lean}`q`
+and $`g \in L^q(\tau; L^p(\mu; F))`, the restrictions of {lean}`g` to the complements of the balls
+$`B(x_0, R)` tend to zero in $`L^q(\tau; L^p(\mu; F))` as $`R \to \infty`. -/
 theorem tendsto_eLpNorm_LpToLpRestrictCLM_compl_ball [PseudoMetricSpace α] [OpensMeasurableSpace α]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hq : q ≠ ∞) {g : T → Lp F p μ} (hg : MemLp g q τ)
     (x₀ : α) :
@@ -98,7 +104,8 @@ theorem tendsto_eLpNorm_LpToLpRestrictCLM_compl_ball [PseudoMetricSpace α] [Ope
   rw [sub_zero]
   exact eLpNorm_norm _ (hm R)
 
-/-- For a finite measure `τ` and `η > 0`, there is `δ > 0` with `τ(T)^{1/2} √δ ≤ η`. -/
+/-- For a finite measure {lean}`τ` and $`\eta > 0`, there is $`\delta > 0` with
+$`\tau(T)^{1/2} \sqrt{\delta} \le \eta`. -/
 private theorem exists_rpow_mul_ofReal_sqrt_le (τ : Measure T) [IsFiniteMeasure τ] {η : ℝ≥0∞}
     (hη : 0 < η) :
     ∃ δ : ℝ, τ univ ^ (2 : ℝ≥0∞).toReal⁻¹ * ENNReal.ofReal √δ ≤ η ∧ δ ∈ Ioi 0 := by
@@ -112,11 +119,11 @@ private theorem exists_rpow_mul_ofReal_sqrt_le (τ : Measure T) [IsFiniteMeasure
   exact (((hc.mono_left nhdsWithin_le_nhds).eventually (eventually_le_nhds hη)).and
     (eventually_mem_nhdsWithin (s := Ioi (0 : ℝ)) (a := 0))).exists
 
-/-- **Local convergence and uniform tightness give global convergence.** Let `gₙ, g₀` be functions
-on a finite measure space with values in `L²(μ; F)`, `g₀ ∈ L²(τ; L²(μ; F))`. If `gₙ → g₀` in
-`L²(τ; L²(B(x₀, R); F))` for every radius `R`, and the tails `∫_{d(x, x₀) ≥ R} ‖gₙ‖²` are at most
-any `ε > 0` almost everywhere, uniformly in `n`, for every large enough `R`, then `gₙ → g₀` in
-`L²(τ; L²(μ; F))`. -/
+/-- *Local convergence and uniform tightness give global convergence.* Let $`g_n, g_0` be functions
+on a finite measure space with values in $`L^2(\mu; F)`, $`g_0 \in L^2(\tau; L^2(\mu; F))`. If
+$`g_n \to g_0` in $`L^2(\tau; L^2(B(x_0, R); F))` for every radius $`R`, and the tails
+$`\int_{d(x, x_0) \ge R} \|g_n\|^2` are at most any $`\varepsilon > 0` almost everywhere, uniformly
+in $`n`, for every large enough $`R`, then $`g_n \to g_0` in $`L^2(\tau; L^2(\mu; F))`. -/
 theorem tendsto_eLpNorm_sub_of_forall_tendsto_restrict [PseudoMetricSpace α]
     [OpensMeasurableSpace α] [IsFiniteMeasure τ] {g : ℕ → T → Lp F 2 μ} {g₀ : T → Lp F 2 μ}
     (hg : ∀ n, AEStronglyMeasurable (g n) τ) (hg₀ : MemLp g₀ 2 τ) (x₀ : α)

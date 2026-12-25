@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite families of Bochner functions
@@ -20,8 +23,8 @@ section norms gives the same comparison between the norms of the Lᵖ classes.
 This is useful for lifting finite vector-valued operator inequalities to Bochner spaces at
 the matching exponent.
 
-For `1 ≤ p`, the Lᵖ seminorm of the pointwise sum `∑ᵢ ‖fᵢ‖` of the norms of finitely many
-functions is at most the sum of their Lᵖ seminorms (`TauCeti.eLpNorm_sum_norm_le`).
+For $`1 \le p`, the Lᵖ seminorm of the pointwise sum $`\sum_i \|f_i\|` of the norms of finitely many
+functions is at most the sum of their Lᵖ seminorms ({forward}`TauCeti.eLpNorm_sum_norm_le`).
 -/
 
 public section
@@ -81,8 +84,8 @@ theorem eLpNorm_le_mul_of_ae_section_le (f : ι → Lp E p μ) (g : κ → Lp F 
     simpa only [ENNReal.mul_rpow_of_nonneg _ _ ENNReal.toReal_nonneg] using
       ENNReal.rpow_le_rpow ht ENNReal.toReal_nonneg)
 
-/-- **Triangle inequality for a finite sum of norms.** For `1 ≤ p`, the Lᵖ seminorm of
-`x ↦ ∑ᵢ ‖fᵢ x‖` is at most `∑ᵢ ‖fᵢ‖_p`. -/
+/-- *Triangle inequality for a finite sum of norms.* For $`1 \le p`, the Lᵖ seminorm of
+$`x \mapsto \sum_i \|f_i(x)\|` is at most $`\sum_i \|f_i\|_p`. -/
 theorem eLpNorm_sum_norm_le {β : Type*} (s : Finset β) {f : β → α → E}
     (hf : ∀ i ∈ s, AEStronglyMeasurable (f i) μ) :
     eLpNorm (fun x ↦ ∑ i ∈ s, ‖f i x‖) p μ ≤ ∑ i ∈ s, eLpNorm (f i) p μ := by

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Analysis.Normed.Operator.HomogeneousBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unit-ball bounds of linear maps on `Lᵖ` spaces
+# Unit-ball bounds of linear maps on $`L^p` spaces
 
 An operator norm defined as a supremum over a unit ball, as for Fourier multipliers acting on
-`L² ∩ Lᵖ`, is often measured in a seminorm `‖·‖_p` other than the norm of the space the operator
-acts on. This file records that such a unit-ball bound is still homogeneous: a bound `S` on
-`‖T f‖_s` over the functions with `‖f‖_p ≤ 1` gives `‖T f‖_s ≤ S ‖f‖_p` whenever `‖f‖_p` is
-finite (`TauCeti.eLpNorm_le_mul_of_forall_eLpNorm_le_one`). It is the case of the `Lᵖ`
-seminorms of `LinearMap.le_mul_of_forall_le_one`, the rescaling argument for any pair of absolutely
-homogeneous `ℝ≥0∞`-valued functionals, the first one definite.
+$`L^2 \cap L^p`, is often measured in a seminorm $`\|\cdot\|_p` other than the norm of the space the
+operator acts on. This file records that such a unit-ball bound is still homogeneous: a bound $`S`
+on $`\|T f\|_s` over the functions with $`\|f\|_p \le 1` gives $`\|T f\|_s \le S \|f\|_p` whenever
+$`\|f\|_p` is finite ({forward}`TauCeti.eLpNorm_le_mul_of_forall_eLpNorm_le_one`). It is the case of
+the $`L^p` seminorms of {name}`LinearMap.le_mul_of_forall_le_one`, the rescaling argument for any
+pair of absolutely homogeneous $`\mathbb{R}\ge0\infty`-valued functionals, the first one definite.
 -/
 
 public section
@@ -27,10 +30,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Unit-ball bounds of linear maps are homogeneous in an auxiliary seminorm.** Let `T` be a
-linear map between `Lq` spaces over `𝕜 = ℝ` or `ℂ`, measured in the seminorms `‖·‖_p` and `‖·‖_s`,
-which may differ from the exponents of the spaces. If `‖T f‖_s ≤ S` whenever `‖f‖_p ≤ 1`, then
-`‖T f‖_s ≤ S ‖f‖_p` for every `f` with `‖f‖_p < ∞`. -/
+/-- *Unit-ball bounds of linear maps are homogeneous in an auxiliary seminorm.* Let {lean}`T` be a
+linear map between $`L^q` spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, measured in the
+seminorms $`\|\cdot\|_p` and $`\|\cdot\|_s`, which may differ from the exponents of the spaces. If
+$`\|T f\|_s \le S` whenever $`\|f\|_p \le 1`, then $`\|T f\|_s \le S \|f\|_p` for every {lean}`f`
+with $`\|f\|_p < \infty`. -/
 theorem eLpNorm_le_mul_of_forall_eLpNorm_le_one {𝕜 α β E F : Type*} [RCLike 𝕜]
     [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {μ : Measure α} {ν : Measure β}

@@ -10,68 +10,74 @@ public import TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 public import TauCeti.Topology.VectorBundle.Section
 public import TauCeti.Topology.FiberBundle.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere strongly measurable sections of vector bundles
 
-Let `E → B` be a topological vector bundle over `𝕜` with model fibre `F`, over a base carrying a
-measure `μ` on its Borel sets. A section `s : ∀ x, E x` is *a.e.-strongly measurable*
-(`TauCeti.AEStronglyMeasurableSection 𝕜 F μ s`) when its coordinates `x ↦ (e ⟨x, s x⟩).2` in every
-trivialization `e` of the bundle atlas are a.e.-strongly measurable for `μ` restricted to the base
-set of `e`. This is the measurability notion underlying the spaces `Lᵖ(E, μ)` of sections.
+Let $`E \to B` be a topological vector bundle over $`\mathbb{k}` with model fibre $`F`, over a base
+carrying a measure $`\mu` on its Borel sets. A section $`s : \forall x,\ E(x)` is _a.e.-strongly
+measurable_ ($`\operatorname{AEStronglyMeasurableSection}(\mathbb{k}, F, \mu, s)`) when its
+coordinates $`x \mapsto e(x, s(x))_2` in every trivialization $`e` of the bundle atlas are
+a.e.-strongly measurable for $`\mu` restricted to the base set of $`e`. This is the measurability
+notion underlying the spaces $`L^p(E, \mu)` of sections.
 
 Over a second-countable base, measurability can be tested on any countable family of atlas charts
 whose domains cover the base, and more generally on any countable measurable partition subordinate
-to atlas charts (`TauCeti.aestronglyMeasurableSection_restrict_iUnion_iff`): coordinates in two
-charts differ by the continuous coordinate change. Consequently the fibre norm `x ↦ ‖s x‖` of a
-measurable section is a.e.-strongly measurable when the fibre norm is continuous
-(`TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_norm`), and so is the fibre inner
-product of two measurable sections of a bundle with fibre inner products, by polarization.
+to atlas charts ({forward}`TauCeti.aestronglyMeasurableSection_restrict_iUnion_iff`): coordinates in
+two charts differ by the continuous coordinate change. Consequently the fibre norm
+$`x \mapsto \|s x\|` of a measurable section is a.e.-strongly measurable when the fibre norm is
+continuous ({forward}`TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_norm`), and so is the
+fibre inner product of two measurable sections of a bundle with fibre inner products, by
+polarization.
 
-A *measurable isometric frame* `Φ x : V ≃ₗᵢ[𝕜] E x` (`TauCeti.IsMeasurableIsometricFrame`) is a
-family of linear isometries from a fixed normed space `V` onto the fibres for which a section is
-a.e.-strongly measurable exactly when its coordinates `x ↦ (Φ x).symm (s x)` are. For a
-finite-rank bundle whose fibres carry inner products with continuous norm (a continuous Riemannian
-or Hermitian metric), Gram–Schmidt frames of the atlas charts, glued along a countable Borel
-partition of the base, form a global measurable isometric frame modelled on an inner product space
-(`TauCeti.exists_isMeasurableIsometricFrame`). Such a frame identifies measurable sections of `E`
-with measurable `V`-valued functions, isometrically in each fibre; it is how the spaces of
-`Lᵖ` sections are compared with Mathlib's `MeasureTheory.Lp`.
+A _measurable isometric frame_ $`\Phi(x) : V \to E(x)`, a $`\mathbb{k}`-linear isometric
+equivalence, ({forward}`TauCeti.IsMeasurableIsometricFrame`) is a family of linear isometries from a
+fixed normed space $`V` onto the fibres for which a section is a.e.-strongly measurable exactly when
+its coordinates $`x \mapsto \Phi(x)^{-1}(s(x))` are. For a finite-rank bundle whose fibres carry
+inner products with continuous norm (a continuous Riemannian or Hermitian metric), Gram–Schmidt
+frames of the atlas charts, glued along a countable Borel partition of the base, form a global
+measurable isometric frame modelled on an inner product space
+({forward}`TauCeti.exists_isMeasurableIsometricFrame`). Such a frame identifies measurable sections
+of $`E` with measurable $`V`-valued functions, isometrically in each fibre; it is how the spaces of
+$`L^p` sections are compared with Mathlib's {name}`MeasureTheory.Lp`.
 
-The measurability of functions `x ↦ G x (f x)` with `G x` continuous and `G · c` measurable is
-`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`; it is what lets coordinates be
-changed without any metrizability or countability assumption on the model fibre.
+The measurability of functions $`x \mapsto G(x)(f(x))` with $`G(x)` continuous and $`G \cdot c`
+measurable is {name}`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`; it is what
+lets coordinates be changed without any metrizability or countability assumption on the model fibre.
 
 ## Main definitions
 
-* `TauCeti.AEStronglyMeasurableSection 𝕜 F μ s`: the coordinates of `s` in every atlas chart are
-  a.e.-strongly measurable on the chart domain.
-* `TauCeti.IsMeasurableIsometricFrame F μ Φ`: the family of fibre isometries `Φ` detects
-  a.e.-strong measurability of sections.
+* $`\operatorname{AEStronglyMeasurableSection}(\mathbb{k}, F, \mu, s)`: the coordinates of $`s` in
+  every atlas chart are a.e.-strongly measurable on the chart domain.
+* $`\operatorname{IsMeasurableIsometricFrame}(F, \mu, \Phi)`: the family of fibre isometries $`\Phi`
+  detects a.e.-strong measurability of sections.
 
 ## Main results
 
-* `TauCeti.AEStronglyMeasurableSection.of_continuous`: continuous sections are measurable.
-* `Bundle.Trivialization.aestronglyMeasurable_coord_restrict_inter`: measurability of coordinates
-  passes between any two linear trivializations, in the atlas or not;
-  `TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_coord_of_isLinear` and
-  `Bundle.Trivialization.aestronglyMeasurableSection_sectionFromCoordinates` read measurable
-  sections in, and build them from, such a trivialization.
-* `TauCeti.aestronglyMeasurableSection_restrict_iUnion_iff`: measurability is tested on a
+* {forward}`TauCeti.AEStronglyMeasurableSection.of_continuous`: continuous sections are measurable.
+* {forward}`Bundle.Trivialization.aestronglyMeasurable_coord_restrict_inter`: measurability of
+  coordinates passes between any two linear trivializations, in the atlas or not;
+  {forward}`TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_coord_of_isLinear` and
+  {forward}`Bundle.Trivialization.aestronglyMeasurableSection_sectionFromCoordinates` read
+  measurable sections in, and build them from, such a trivialization.
+* {forward}`TauCeti.aestronglyMeasurableSection_restrict_iUnion_iff`: measurability is tested on a
   countable measurable partition subordinate to atlas charts.
-* `TauCeti.aestronglyMeasurableSection_iUnion_iff`: measurability for a restriction to a countable
-  union is tested on each set.
-* `TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_norm`,
-  `TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_inner`: fibre norms and fibre inner
-  products of measurable sections are measurable.
-* `TauCeti.isMeasurableIsometricFrame_restrict_iUnion`: Gram–Schmidt frames of atlas charts glued
-  along a countable measurable partition form a measurable isometric frame.
-* `TauCeti.exists_isMeasurableIsometricFrame`: a finite-rank bundle with continuous fibre metric
-  over a second-countable base has a global measurable isometric frame.
+* {forward}`TauCeti.aestronglyMeasurableSection_iUnion_iff`: measurability for a restriction to a
+  countable union is tested on each set.
+* {forward}`TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_norm`,
+  {forward}`TauCeti.AEStronglyMeasurableSection.aestronglyMeasurable_inner`: fibre norms and fibre
+  inner products of measurable sections are measurable.
+* {forward}`TauCeti.isMeasurableIsometricFrame_restrict_iUnion`: Gram–Schmidt frames of atlas charts
+  glued along a countable measurable partition form a measurable isometric frame.
+* {forward}`TauCeti.exists_isMeasurableIsometricFrame`: a finite-rank bundle with continuous fibre
+  metric over a second-countable base has a global measurable isometric frame.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., §10.2.3
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., §10.2.3
   (Definition 10.2.30 and Proposition 10.2.31).
 -/
 
@@ -94,15 +100,16 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)] [Fibe
   [VectorBundle 𝕜 F E] {s t : ∀ x, E x}
 
 variable (𝕜 F) in
-/-- A section `s` of the `𝕜`-vector bundle `E` with model fibre `F` is *a.e.-strongly measurable*
-for the measure `μ` on the base when, for every trivialization `e` in the bundle atlas, its
-coordinates `x ↦ e.continuousLinearMapAt 𝕜 x (s x)` (extended by zero outside the base set of `e`)
-are a.e.-strongly measurable for `μ` restricted to the base set of `e`. -/
+/-- A section {lean}`s` of the {lean}`𝕜`-vector bundle {lean}`E` with model fibre {lean}`F` is
+_a.e.-strongly measurable_ for the measure {lean}`μ` on the base when, for every trivialization $`e`
+in the bundle atlas, its coordinates $`x \mapsto L_x(s(x))`, where $`L_x` is
+{name}`Trivialization.continuousLinearMapAt` of $`e` at $`x` (extended by zero outside the base set
+of $`e`) are a.e.-strongly measurable for {lean}`μ` restricted to the base set of $`e`. -/
 def AEStronglyMeasurableSection (μ : Measure B) (s : ∀ x, E x) : Prop :=
   ∀ (e : Trivialization F (π F E)) [MemTrivializationAtlas e],
     AEStronglyMeasurable (fun x ↦ e.continuousLinearMapAt 𝕜 x (s x)) (μ.restrict e.baseSet)
 
-/-- Introduction rule for `TauCeti.AEStronglyMeasurableSection`. -/
+/-- Introduction rule for {name}`TauCeti.AEStronglyMeasurableSection`. -/
 theorem AEStronglyMeasurableSection.mk
     (h : ∀ (e : Trivialization F (π F E)) [MemTrivializationAtlas e],
       AEStronglyMeasurable (fun x ↦ e.continuousLinearMapAt 𝕜 x (s x)) (μ.restrict e.baseSet)) :
@@ -180,8 +187,8 @@ theorem AEStronglyMeasurableSection.sum {ι : Type*} (I : Finset ι) {s : ι →
   fun e _ ↦ (I.aestronglyMeasurable_fun_sum fun i hi ↦ hs i hi e).congr
     (.of_forall fun x ↦ by simp)
 
-/-- The section equal to `s` on a measurable set `A` and to `t` off it is a.e.-strongly measurable
-when `s` and `t` are. -/
+/-- The section equal to {lean}`s` on a measurable set {lean}`A` and to {lean}`t` off it is
+a.e.-strongly measurable when {lean}`s` and {lean}`t` are. -/
 theorem AEStronglyMeasurableSection.piecewise {A : Set B} [DecidablePred (· ∈ A)]
     (hA : MeasurableSet A) (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (ht : AEStronglyMeasurableSection 𝕜 F μ t) :
@@ -201,7 +208,7 @@ theorem AEStronglyMeasurableSection.aestronglyMeasurable_coord
   (hs e).congr <| (ae_restrict_mem e.open_baseSet.measurableSet).mono fun _ hx ↦
     e.continuousLinearMapAt_apply_of_mem (R := 𝕜) hx _
 
-/-- A section is a.e.-strongly measurable once its coordinates `(e ⟨x, s x⟩).2` in every atlas
+/-- A section is a.e.-strongly measurable once its coordinates $`e(x, s(x))_2` in every atlas
 chart are a.e.-strongly measurable on the base set of the chart. -/
 theorem AEStronglyMeasurableSection.of_coord
     (h : ∀ (e : Trivialization F (π F E)) [MemTrivializationAtlas e],
@@ -219,10 +226,11 @@ theorem AEStronglyMeasurableSection.of_continuous [SecondCountableTopologyEither
 
 omit [VectorBundle 𝕜 F E] in
 variable (𝕜) in
-/-- **Change of linear trivialization.** If the coordinates of a section in a linear
-trivialization `e` are a.e.-strongly measurable for `μ` restricted to a subset `U` of the base set
-of `e`, then its coordinates in any linear trivialization `e'` are a.e.-strongly measurable for `μ`
-restricted to `U ∩ e'.baseSet`. Neither trivialization needs to belong to the bundle atlas. -/
+/-- *Change of linear trivialization.* If the coordinates of a section in a linear trivialization
+{lean}`e` are a.e.-strongly measurable for {lean}`μ` restricted to a subset {lean}`U` of the base
+set of {lean}`e`, then its coordinates in any linear trivialization {lean}`e'` are a.e.-strongly
+measurable for {lean}`μ` restricted to {lean}`U ∩ e'.baseSet`. Neither trivialization needs to
+belong to the bundle atlas. -/
 theorem _root_.Bundle.Trivialization.aestronglyMeasurable_coord_restrict_inter
     [SecondCountableTopologyEither B F] (e e' : Trivialization F (π F E)) [e.IsLinear 𝕜]
     [e'.IsLinear 𝕜] {U : Set B} (hU : U ⊆ e.baseSet)
@@ -247,9 +255,10 @@ theorem _root_.Bundle.Trivialization.aestronglyMeasurable_coord_restrict_inter
     simp [e'.continuousLinearMapAt_apply_of_mem (R := 𝕜) hx.2, e.symmL_apply hx.1,
       e.symm_apply_apply_mk hx.1]
 
-/-- Inverse coordinates in a linear trivialization `e` of an a.e.-strongly measurable function, on
-a measurable subset `U` of the base set of `e`, form an a.e.-strongly measurable section for `μ`
-restricted to `U`. The trivialization need not belong to the bundle atlas. -/
+/-- Inverse coordinates in a linear trivialization {lean}`e` of an a.e.-strongly measurable
+function, on a measurable subset {lean}`U` of the base set of {lean}`e`, form an a.e.-strongly
+measurable section for {lean}`μ` restricted to {lean}`U`. The trivialization need not belong to the
+bundle atlas. -/
 theorem aestronglyMeasurableSection_restrict_symm [SecondCountableTopologyEither B F] {U : Set B}
     (hU : MeasurableSet U) (e : Trivialization F (π F E)) [e.IsLinear 𝕜] (hUe : U ⊆ e.baseSet)
     {g : B → F} (hg : AEStronglyMeasurable g (μ.restrict U)) :
@@ -260,9 +269,9 @@ theorem aestronglyMeasurableSection_restrict_symm [SecondCountableTopologyEither
   filter_upwards [ae_restrict_mem hU] with x hx
   rw [e.apply_mk_symm (hUe hx)]
 
-/-- The section with coordinates `g` in a linear trivialization `e`, for a measure carried by the
-base set of `e`, is a.e.-strongly measurable when `g` is. The trivialization need not belong to the
-bundle atlas. -/
+/-- The section with coordinates {lean}`g` in a linear trivialization {lean}`e`, for a measure
+carried by the base set of {lean}`e`, is a.e.-strongly measurable when {lean}`g` is. The
+trivialization need not belong to the bundle atlas. -/
 theorem _root_.Bundle.Trivialization.aestronglyMeasurableSection_sectionFromCoordinates
     [SecondCountableTopologyEither B F] (e : Trivialization F (π F E)) [e.IsLinear 𝕜]
     (hμ : ∀ᵐ x ∂μ, x ∈ e.baseSet) {g : B → F} (hg : AEStronglyMeasurable g μ) :
@@ -275,11 +284,11 @@ theorem _root_.Bundle.Trivialization.aestronglyMeasurableSection_sectionFromCoor
 
 variable [SecondCountableTopology B]
 
-/-- **Independence of the atlas.** Let `A i` be countably many measurable sets, each contained in
-the base set of an atlas chart `e i`. A section is a.e.-strongly measurable for `μ` restricted to
-`⋃ i, A i` exactly when, for each `i`, its coordinates in `e i` are a.e.-strongly measurable for
-`μ` restricted to `A i`. Coordinates in any other atlas chart are obtained by the continuous
-coordinate change. -/
+/-- *Independence of the atlas.* Let $`A(i)` be countably many measurable sets, each contained in
+the base set of an atlas chart $`e(i)`. A section is a.e.-strongly measurable for {lean}`μ`
+restricted to {lean}`⋃ i, A i` exactly when, for each $`i`, its coordinates in $`e(i)` are
+a.e.-strongly measurable for {lean}`μ` restricted to $`A(i)`. Coordinates in any other atlas chart
+are obtained by the continuous coordinate change. -/
 theorem aestronglyMeasurableSection_restrict_iUnion_iff {ι : Type*} [Countable ι]
     {A : ι → Set B} (hA : ∀ i, MeasurableSet (A i)) (e : ι → Trivialization F (π F E))
     [∀ i, MemTrivializationAtlas (e i)] (hAe : ∀ i, A i ⊆ (e i).baseSet) :
@@ -306,8 +315,8 @@ theorem aestronglyMeasurableSection_restrict_iUnion_iff {ι : Type*} [Countable 
     rw [Trivialization.coordChangeL_apply _ _ (hsub hx),
       (e i).symm_apply_apply_mk (hsub hx).1]
 
-/-- On a measurable set inside the base set of an atlas chart `e`, a section is a.e.-strongly
-measurable exactly when its coordinates in `e` are. -/
+/-- On a measurable set inside the base set of an atlas chart {lean}`e`, a section is a.e.-strongly
+measurable exactly when its coordinates in {lean}`e` are. -/
 theorem aestronglyMeasurableSection_restrict_iff_of_subset_baseSet {U : Set B}
     (hU : MeasurableSet U) (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
     (hUe : U ⊆ e.baseSet) :
@@ -349,8 +358,8 @@ theorem AEStronglyMeasurableSection.aestronglyMeasurable_norm [ContinuousFiberNo
   · filter_upwards [ae_restrict_mem hm] with x hx
     rw [e.symmL_apply hx, e.symm_apply_apply_mk hx]
 
-/-- The coordinates of an a.e.-strongly measurable section in any linear trivialization `e`, not
-necessarily in the bundle atlas, are a.e.-strongly measurable on the base set of `e`. -/
+/-- The coordinates of an a.e.-strongly measurable section in any linear trivialization {lean}`e`,
+not necessarily in the bundle atlas, are a.e.-strongly measurable on the base set of {lean}`e`. -/
 theorem AEStronglyMeasurableSection.aestronglyMeasurable_coord_of_isLinear
     (hs : AEStronglyMeasurableSection 𝕜 F μ s) (e : Trivialization F (π F E)) [e.IsLinear 𝕜] :
     AEStronglyMeasurable (fun x ↦ (e ⟨x, s x⟩).2) (μ.restrict e.baseSet) := by
@@ -362,8 +371,8 @@ theorem AEStronglyMeasurableSection.aestronglyMeasurable_coord_of_isLinear
     subset_rfl (hs.aestronglyMeasurable_coord _)
 
 omit [SecondCountableTopology B] in
-/-- A section is a.e.-strongly measurable for `μ` restricted to a countable union of sets exactly
-when it is so for `μ` restricted to each of them. -/
+/-- A section is a.e.-strongly measurable for {lean}`μ` restricted to a countable union of sets
+exactly when it is so for {lean}`μ` restricted to each of them. -/
 theorem aestronglyMeasurableSection_iUnion_iff {ι : Type*} [Countable ι] {A : ι → Set B} :
     AEStronglyMeasurableSection 𝕜 F (μ.restrict (⋃ i, A i)) s ↔
       ∀ i, AEStronglyMeasurableSection 𝕜 F (μ.restrict (A i)) s := by
@@ -380,9 +389,10 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)] [Fibe
   [VectorBundle 𝕜 F E] {s : ∀ x, E x} {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 
 variable (F μ) in
-/-- A family of linear isometries `Φ x : V ≃ₗᵢ[𝕜] E x` from a fixed normed space onto the fibres
-is a *measurable isometric frame* for `μ` when a section is a.e.-strongly measurable for `μ`
-exactly when its coordinates `x ↦ (Φ x).symm (s x)` in the frame are. -/
+/-- A family of linear isometries $`\Phi(x) : V \to E(x)`, a $`\mathbb{k}`-linear isometric
+equivalence, from a fixed normed space onto the fibres is a _measurable isometric frame_ for
+{lean}`μ` when a section is a.e.-strongly measurable for {lean}`μ` exactly when its coordinates
+$`x \mapsto \Phi(x)^{-1}(s(x))` in the frame are. -/
 def IsMeasurableIsometricFrame (Φ : ∀ x, V ≃ₗᵢ[𝕜] E x) : Prop :=
   ∀ s : ∀ x, E x,
     AEStronglyMeasurableSection 𝕜 F μ s ↔ AEStronglyMeasurable (fun x ↦ (Φ x).symm (s x)) μ
@@ -402,8 +412,8 @@ theorem aestronglyMeasurable_symm_apply (hΦ : IsMeasurableIsometricFrame F μ �
     AEStronglyMeasurable (fun x ↦ (Φ x).symm (s x)) μ :=
   (hΦ s).1 hs
 
-/-- A measurable function with values in the model space `V` of a measurable isometric frame gives
-a measurable section through the frame. -/
+/-- A measurable function with values in the model space {lean}`V` of a measurable isometric frame
+gives a measurable section through the frame. -/
 theorem aestronglyMeasurableSection_apply (hΦ : IsMeasurableIsometricFrame F μ Φ) {f : B → V}
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurableSection 𝕜 F μ (fun x ↦ Φ x (f x)) :=
   (hΦ _).2 (by simpa only [LinearIsometryEquiv.symm_apply_apply] using hf)
@@ -446,9 +456,10 @@ variable [OpensMeasurableSpace B] [SecondCountableTopology B] [ContinuousFiberNo
   [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι] (c : Basis ι 𝕜 F)
   (b : OrthonormalBasis ι 𝕜 V)
 
-/-- On a measurable set `A` inside the base set of a linear chart `e`, the coordinates of a section
-in `e` are a.e.-strongly measurable exactly when its coordinates in the Gram–Schmidt orthonormal
-frame of `e` are. The two are related by continuous families of linear maps. -/
+/-- On a measurable set {lean}`A` inside the base set of a linear chart {lean}`e`, the coordinates
+of a section in {lean}`e` are a.e.-strongly measurable exactly when its coordinates in the
+Gram–Schmidt orthonormal frame of {lean}`e` are. The two are related by continuous families of
+linear maps. -/
 private theorem aestronglyMeasurable_coord_iff_orthonormalFrame (e : Trivialization F (π F E))
     [e.IsLinear 𝕜] {A : Set B} (hA : MeasurableSet A) (hAe : A ⊆ e.baseSet)
     {Φ : ∀ x, V ≃ₗᵢ[𝕜] E x} (hΦ : ∀ x (hx : x ∈ A), Φ x = e.orthonormalFrame c b ⟨x, hAe hx⟩) :
@@ -482,10 +493,10 @@ private theorem aestronglyMeasurable_coord_iff_orthonormalFrame (e : Trivializat
       rw [← hΦ' x hx, LinearIsometryEquiv.apply_symm_apply,
         e.continuousLinearMapAt_apply_of_mem (R := 𝕜) (hAe hx)]
 
-/-- **Gluing Gram–Schmidt frames.** Let `A i` be countably many measurable sets, each contained in
-the base set of an atlas chart `e i`, and let `Φ` agree on each `A i` with the Gram–Schmidt
-orthonormal frame of `e i`. Then `Φ` is a measurable isometric frame for `μ` restricted to
-`⋃ i, A i`. -/
+/-- *Gluing Gram–Schmidt frames.* Let $`A(i)` be countably many measurable sets, each contained in
+the base set of an atlas chart $`e(i)`, and let {lean}`Φ` agree on each $`A(i)` with the
+Gram–Schmidt orthonormal frame of $`e(i)`. Then {lean}`Φ` is a measurable isometric frame for
+{lean}`μ` restricted to {lean}`⋃ i, A i`. -/
 theorem isMeasurableIsometricFrame_restrict_iUnion {κ : Type*} [Countable κ] {A : κ → Set B}
     (hA : ∀ i, MeasurableSet (A i)) (e : κ → Trivialization F (π F E))
     [∀ i, MemTrivializationAtlas (e i)] (hAe : ∀ i, A i ⊆ (e i).baseSet)
@@ -496,8 +507,8 @@ theorem isMeasurableIsometricFrame_restrict_iUnion {κ : Type*} [Countable κ] {
   exact forall_congr' fun i ↦
     aestronglyMeasurable_coord_iff_orthonormalFrame c b (e i) (hA i) (hAe i) (hΦ i)
 
-/-- The Gram–Schmidt orthonormal frame of an atlas chart `e`, extended arbitrarily outside its base
-set, is a measurable isometric frame for `μ` restricted to the base set of `e`. -/
+/-- The Gram–Schmidt orthonormal frame of an atlas chart {lean}`e`, extended arbitrarily outside its
+base set, is a measurable isometric frame for {lean}`μ` restricted to the base set of {lean}`e`. -/
 theorem isMeasurableIsometricFrame_restrict_baseSet (e : Trivialization F (π F E))
     [MemTrivializationAtlas e] {Φ : ∀ x, V ≃ₗᵢ[𝕜] E x}
     (hΦ : ∀ x (hx : x ∈ e.baseSet), Φ x = e.orthonormalFrame c b ⟨x, hx⟩) :
@@ -505,8 +516,8 @@ theorem isMeasurableIsometricFrame_restrict_baseSet (e : Trivialization F (π F 
   simpa only [iUnion_const] using isMeasurableIsometricFrame_restrict_iUnion (κ := Unit) c b
     (fun _ ↦ e.open_baseSet.measurableSet) (fun _ ↦ e) (fun _ ↦ subset_rfl) fun _ ↦ hΦ
 
-/-- The chosen orthonormal frame `e.orthonormalFrameAt c b` of an atlas chart `e` is a measurable
-isometric frame for `μ` restricted to the base set of `e`. -/
+/-- The chosen orthonormal frame {lean}`e.orthonormalFrameAt c b` of an atlas chart {lean}`e` is a
+measurable isometric frame for {lean}`μ` restricted to the base set of {lean}`e`. -/
 theorem _root_.Bundle.Trivialization.isMeasurableIsometricFrame_orthonormalFrameAt
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
     IsMeasurableIsometricFrame F (μ.restrict e.baseSet) (e.orthonormalFrameAt c b) :=
@@ -514,9 +525,9 @@ theorem _root_.Bundle.Trivialization.isMeasurableIsometricFrame_orthonormalFrame
 
 omit c b in
 variable (F E V) in
-/-- **Existence of measurable isometric frames.** A finite-rank vector bundle with continuous fibre
+/-- *Existence of measurable isometric frames.* A finite-rank vector bundle with continuous fibre
 metric over a second-countable base has a global measurable isometric frame, modelled on any
-finite-dimensional inner product space `V` of the same dimension as the model fibre, for every
+finite-dimensional inner product space {lean}`V` of the same dimension as the model fibre, for every
 measure on the base. It is obtained by gluing Gram–Schmidt frames of countably many atlas charts
 along the Borel partition of the base they induce. -/
 theorem exists_isMeasurableIsometricFrame [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 V]

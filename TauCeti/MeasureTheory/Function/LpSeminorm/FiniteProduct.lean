@@ -8,15 +8,18 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 
+set_option doc.verso true
+
 /-!
 # Hölder's inequality for finite products
 
-The product inequality for extended `Lᵖ` seminorms follows by iterating the binary inequality.
+The product inequality for extended $`L^p` seminorms follows by iterating the binary inequality.
 At a positive resulting exponent the inequality needs no measurability assumptions. At
 exponent zero the product must be almost everywhere strongly measurable when the right-hand
 side is finite.
 
-For a finite-sum equal-exponent special case see [Axiom Math's `AreaLaw2D`](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/MeanInequalitiesFinProd.lean#L5-L21)
+For a finite-sum equal-exponent special case see [Axiom Math's
+AreaLaw2D](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/MeanInequalitiesFinProd.lean#L5-L21)
 (statement reference).
 -/
 

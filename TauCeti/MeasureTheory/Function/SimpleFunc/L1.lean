@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
+set_option doc.verso true
+
 /-!
 # Common-partition L¹ norm formulas
 

@@ -11,24 +11,28 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` functions on short intervals
+# $`L^p` functions on short intervals
 
-A function `f ∈ Lᵖ(μ)` with `1 ≤ p < ∞` has uniformly small `Lᵖ` seminorm on sets of small
-measure (`MeasureTheory.MemLp.eLpNorm_indicator_le`). For a measure `μ ≤ volume` on `ℝ`, such as
-Lebesgue measure restricted to an interval, this file records the form of this fact used for
-equations in time: the seminorm of `f` on every interval of length at most some `δ > 0` is at most
-`ε` (`MeasureTheory.MemLp.exists_pos_eLpNorm_indicator_le_of_subset_Icc`).
+A function $`f \in L^p(\mu)` with $`1 \le p < \infty` has uniformly small $`L^p` seminorm on sets of
+small measure ({name}`MeasureTheory.MemLp.eLpNorm_indicator_le`). For a measure
+{forward_lean (ns := MeasureTheory)}`μ ≤ (volume : Measure ℝ)` on $`\mathbb{R}`, such as Lebesgue
+measure restricted to an interval, this file records the form of this fact used for equations in
+time: the seminorm of $`f` on every interval of length at most some $`\delta > 0` is at most
+$`\varepsilon` ({forward}`MeasureTheory.MemLp.exists_pos_eLpNorm_indicator_le_of_subset_Icc`).
 
-The `L¹` distance between the function `f = 𝟙_{(a, b)} c`, equal to `c` on the open interval
-`(a, b)` and to `0` elsewhere, and its translate `f (· + t)` is computed exactly: for `a ≤ b` it is
-`‖f (· + t) - f‖_{L¹} = 2 min |t| (b - a) ‖c‖`, and `0` if `b ≤ a`
-(`TauCeti.eLpNorm_indicator_Ioo_comp_add_sub`). Dividing by `|t|`, the difference quotient
-`t⁻¹ • (f (· + t) - f)` has `L¹` norm `2 min |t| (b - a) ‖c‖ / |t|`
-(`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub`). This is at most `2 ‖c‖` for every `t`
-(`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_le`), with equality when
-`0 < |t| ≤ b - a` (`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_of_abs_le`).
+The $`L^1` distance between the function $`f = 𝟙_{(a, b)} c`, equal to $`c` on the open interval
+$`(a, b)` and to $`0` elsewhere, and its translate $`f (\cdot + t)` is computed exactly: for
+$`a \le b` it is $`\|f (\cdot + t) - f\|_{L^1} = 2 \min |t| (b - a) \|c\|`, and $`0` if $`b \le a`
+({forward}`TauCeti.eLpNorm_indicator_Ioo_comp_add_sub`). Dividing by $`|t|`, the difference quotient
+$`t^{-1} \cdot (f (\cdot + t) - f)` has $`L^1` norm $`2 \min |t| (b - a) \|c\| / |t|`
+({forward}`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub`). This is at most $`2 \|c\|` for
+every $`t` ({forward}`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_le`), with equality when
+$`0 < |t| \le b - a` ({forward}`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_of_abs_le`).
 -/
 
 public section
@@ -38,9 +42,10 @@ namespace MeasureTheory.MemLp
 open Set
 open scoped ENNReal
 
-/-- **`Lᵖ` functions are small on short intervals.** Let `μ ≤ volume` be a measure on `ℝ` and
-`f ∈ Lᵖ(μ)` with `1 ≤ p < ∞`. For every `ε > 0` there is `δ > 0` such that `‖1_s f‖_{Lᵖ(μ)} ≤ ε`
-for every measurable subset `s` of an interval `[a, b]` with `b - a ≤ δ`. -/
+/-- *$`L^p` functions are small on short intervals.* Let {lean}`μ ≤ volume` be a measure on
+$`\mathbb{R}` and $`f \in L^p(\mu)` with $`1 \le p < \infty`. For every $`\varepsilon > 0` there is
+$`\delta > 0` such that $`\|1_s f\|_{L^p(\mu)} \le \varepsilon` for every measurable subset $`s` of
+an interval $`[a, b]` with $`b - a \le \delta`. -/
 theorem exists_pos_eLpNorm_indicator_le_of_subset_Icc {F : Type*} [NormedAddCommGroup F]
     {μ : Measure ℝ} (hμ : μ ≤ volume) {f : ℝ → F} {p : ℝ≥0∞} (hf : MemLp f p μ) (hp : 1 ≤ p)
     (hp' : p ≠ ∞) {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -62,9 +67,9 @@ open scoped ENNReal
 
 variable {F : Type*} [NormedAddCommGroup F] {a b : ℝ}
 
-/-- The function equal to `c` on `(a, b)` and to `0` elsewhere differs from its translate by `t`
-by `2 min |t| (b - a) ‖c‖` in `L¹` when `a ≤ b`. If `b ≤ a`, both functions vanish and the
-right-hand side is `0`. -/
+/-- The function equal to {lean}`c` on $`(a, b)` and to $`0` elsewhere differs from its translate by
+{lean}`t` by $`2 \min |t| (b - a) \|c\|` in $`L^1` when $`a \le b`. If $`b \le a`, both functions
+vanish and the right-hand side is $`0`. -/
 theorem eLpNorm_indicator_Ioo_comp_add_sub (c : F) (t : ℝ) :
     eLpNorm (fun x => (Ioo a b).indicator (fun _ => c) (x + t) -
         (Ioo a b).indicator (fun _ => c) x) 1 volume =
@@ -81,9 +86,9 @@ theorem eLpNorm_indicator_Ioo_comp_add_sub (c : F) (t : ℝ) :
 
 variable [NormedSpace ℝ F]
 
-/-- The difference quotient `t⁻¹ • (f (· + t) - f)` of the function `f` equal to `c` on `(a, b)`
-and to `0` elsewhere has `L¹` norm `2 min |t| (b - a) ‖c‖ / |t|` when `a ≤ b`, and `0` if `b ≤ a`
-or `t = 0`. -/
+/-- The difference quotient $`t^{-1} \cdot (f (\cdot + t) - f)` of the function $`f` equal to
+{lean}`c` on $`(a, b)` and to $`0` elsewhere has $`L^1` norm $`2 \min |t| (b - a) \|c\| / |t|` when
+$`a \le b`, and $`0` if $`b \le a` or $`t = 0`. -/
 theorem eLpNorm_inv_smul_indicator_Ioo_comp_add_sub (c : F) (t : ℝ) :
     eLpNorm (fun x => t⁻¹ • ((Ioo a b).indicator (fun _ => c) (x + t) -
         (Ioo a b).indicator (fun _ => c) x)) 1 volume =
@@ -94,10 +99,11 @@ theorem eLpNorm_inv_smul_indicator_Ioo_comp_add_sub (c : F) (t : ℝ) :
     norm_inv, Real.norm_eq_abs, inv_nonneg, abs_nonneg]
   ring_nf
 
-/-- **The difference quotients of an interval indicator are bounded in `L¹`.** The function `f`
-equal to `c` on `(a, b)` and to `0` elsewhere satisfies `‖t⁻¹ • (f (· + t) - f)‖_{L¹} ≤ 2 ‖c‖` for
-every real `t`, with equality when `0 < |t| ≤ b - a`
-(`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_of_abs_le`). -/
+/-- *The difference quotients of an interval indicator are bounded in $`L^1`.* The function $`f`
+equal to {lean}`c` on $`(a, b)` and to $`0` elsewhere satisfies
+$`\|t^{-1} \cdot (f (\cdot + t) - f)\|_{L^1} \le 2 \|c\|` for every real {lean}`t`, with equality
+when $`0 < |t| \le b - a`
+({forward}`TauCeti.eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_of_abs_le`). -/
 theorem eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_le (c : F) (t : ℝ) :
     eLpNorm (fun x => t⁻¹ • ((Ioo a b).indicator (fun _ => c) (x + t) -
         (Ioo a b).indicator (fun _ => c) x)) 1 volume ≤ 2 * ‖c‖ₑ := by
@@ -108,9 +114,9 @@ theorem eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_le (c : F) (t : ℝ) :
   rw [div_le_iff₀ (abs_pos.2 ht)]
   linarith [min_le_left |t| (b - a)]
 
-/-- **The bound on the difference quotients of an interval indicator is attained.** If
-`0 < |t| ≤ b - a`, the function `f` equal to `c` on `(a, b)` and to `0` elsewhere satisfies
-`‖t⁻¹ • (f (· + t) - f)‖_{L¹} = 2 ‖c‖`. -/
+/-- *The bound on the difference quotients of an interval indicator is attained.* If
+$`0 < |t| \le b - a`, the function $`f` equal to {lean}`c` on $`(a, b)` and to $`0` elsewhere
+satisfies $`\|t^{-1} \cdot (f (\cdot + t) - f)\|_{L^1} = 2 \|c\|`. -/
 theorem eLpNorm_inv_smul_indicator_Ioo_comp_add_sub_of_abs_le (c : F) {t : ℝ} (ht : t ≠ 0)
     (htab : |t| ≤ b - a) :
     eLpNorm (fun x => t⁻¹ • ((Ioo a b).indicator (fun _ => c) (x + t) -

@@ -8,25 +8,30 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of families of measure-preserving `L^p` pullbacks
+# Continuity of families of measure-preserving $`L^p` pullbacks
 
-Let `T : Y → α → β` be a family of measure-preserving maps from `μ` to `ν`, parametrized by a
-topological space `Y`. If for every measurable set `s` of finite measure the measure
-`μ ((T y ⁻¹' s) ∆ (T y₀ ⁻¹' s))` tends to `0` as `y → y₀`, then for `1 ≤ p < ∞` the pullback
-`y ↦ f ∘ T y` of every `f ∈ Lᵖ(ν)` is continuous from `Y` to `Lᵖ(μ)`.
+Let $`T : Y \to \alpha \to \beta` be a family of measure-preserving maps from $`\mu` to $`\nu`,
+parametrized by a topological space $`Y`. If for every measurable set $`s` of finite measure the
+measure $`\mu(T(y)^{-1}(s) \mathbin{\triangle} T(y_0)^{-1}(s))` tends to $`0` as $`y \to y_0`, then
+for $`1 \le p < \infty` the pullback $`y \mapsto f \circ T y` of every $`f \in L^p(\nu)` is
+continuous from $`Y` to $`L^p(\mu)`.
 
-The hypothesis is continuity on indicators, and simple functions are dense in `Lᵖ`. This is the
-argument of Mathlib's `MeasureTheory.Lp.compMeasurePreserving_continuous`, which proves joint
-continuity for continuous maps between R₁ spaces; here the maps need not be continuous, and the
-symmetric-difference limit is a hypothesis. It applies to measurable group actions, where no
-topology on `α` is available.
+The hypothesis is continuity on indicators, and simple functions are dense in $`L^p`. This is the
+argument of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving")}`MeasureTheory.Lp.compMeasurePreserving_continuous`,
+which proves joint continuity for continuous maps between R₁ spaces; here the maps need not be
+continuous, and the symmetric-difference limit is a hypothesis. It applies to measurable group
+actions, where no topology on $`\alpha` is available.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.continuous_compMeasurePreserving_of_tendsto_measure_symmDiff`: continuity of
-  the pullbacks from the symmetric-difference limit.
+* {forward}`MeasureTheory.Lp.continuous_compMeasurePreserving_of_tendsto_measure_symmDiff`:
+  continuity of the pullbacks from the symmetric-difference limit.
 -/
 
 public section
@@ -40,9 +45,11 @@ namespace Lp
 variable {α β Y E : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α}
   {ν : Measure β} [TopologicalSpace Y] [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Let `T y` be measure-preserving maps from `μ` to `ν`, and suppose that for every measurable
-set `s` of finite measure, `μ ((T y ⁻¹' s) ∆ (T y₀ ⁻¹' s)) → 0` as `y → y₀`. Then for `p ≠ ∞` the
-pullback `y ↦ f ∘ T y` of every `f ∈ Lᵖ(ν)` is continuous. -/
+/-- Let $`T(y)` be measure-preserving maps from {lean}`μ` to {lean}`ν`, and suppose that for every
+measurable set $`s` of finite measure, $`\mu(T(y)^{-1}(s) \mathbin{\triangle} T(y_0)^{-1}(s)) \to 0`
+as $`y \to y_0`. Then for $`p \ne \infty` the pullback $`y \mapsto f \circ T y` of every
+$`f \in L^p(\nu)` is continuous.
+-/
 theorem continuous_compMeasurePreserving_of_tendsto_measure_symmDiff {T : Y → α → β}
     (hT : ∀ y, MeasurePreserving (T y) μ ν) (hp : p ≠ ∞)
     (h : ∀ ⦃s : Set β⦄, MeasurableSet s → ν s ≠ ∞ → ∀ y₀,

@@ -10,29 +10,35 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Trim
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple functions in `Lᵖ`: fibre decompositions and approximation
+# Simple functions in $`L^p`: fibre decompositions and approximation
 
-A simple function `f` is the sum of its fibre pieces, the constants `c` restricted to the fibres
-`f ⁻¹' {c}` (`MeasureTheory.SimpleFunc.eq_sum_restrict_const`). If each piece is represented by an
-element `u c` of `Lᵖ`, then a combination `∑ c, a c • u c` with coefficients depending on the
-value is the class of `x ↦ a (f x) • f x` (`MeasureTheory.Lp.coeFn_sum_smul_restrict_const`). This
-is how an analytic family built from the fibres of a simple function, as in the complex
-interpolation of the Lebesgue couple, is evaluated pointwise.
+A simple function $`f` is the sum of its fibre pieces, the constants $`c` restricted to the fibres
+{forward_lean}`f ⁻¹' {c}` ({name}`MeasureTheory.SimpleFunc.eq_sum_restrict_const`). If each piece is
+represented by an element $`u(c)` of $`L^p`, then a combination $`\sum_c a(c) \cdot u(c)` with
+coefficients depending on the value is the class of $`x \mapsto a(f(x)) \cdot f(x)`
+({forward}`MeasureTheory.Lp.coeFn_sum_smul_restrict_const`). This is how an analytic family built
+from the fibres of a simple function, as in the complex interpolation of the Lebesgue couple, is
+evaluated pointwise.
 
-For `p < ∞`, every function in `Lᵖ` is the limit in `Lᵖ` of a sequence of simple functions
-lying in every `Lʳ` (`MeasureTheory.MemLp.exists_seq_simpleFunc_memLp_tendsto_eLpNorm_sub`): a
-simple function in `Lᵖ` has level sets of finite measure. So data in `Lᵖ` can be approximated by
-data in `L² ∩ Lᵖ`, to which Hilbert space methods apply, on a measure space of infinite measure.
-For the same reason an integrable simple function lies in every `Lᵖ`
-(`MeasureTheory.SimpleFunc.memLp_of_integrable`). A function in `Lᵖ`, `p < ∞`, that is strongly
-measurable for a sub-σ-algebra is approximated in `Lᵖ` by simple functions of that sub-σ-algebra
-(`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_stronglyMeasurable`). A multiplier
-`v` that is strongly measurable for a sub-σ-algebra and bounded by `c ≥ 0` almost everywhere is
-approximated by simple functions of that sub-σ-algebra, bounded by `c` everywhere, in the sense
-that the products with a fixed function in `Lᵖ`, `p < ∞`, converge in `Lᵖ`
-(`MeasureTheory.StronglyMeasurable.exists_simpleFunc_norm_le_eLpNorm_smul_sub_lt`).
+For $`p < \infty`, every function in $`L^p` is the limit in $`L^p` of a sequence of simple functions
+lying in every $`L^r`
+({forward}`MeasureTheory.MemLp.exists_seq_simpleFunc_memLp_tendsto_eLpNorm_sub`): a simple function
+in $`L^p` has level sets of finite measure. So data in $`L^p` can be approximated by data in
+$`L^2 \cap L^p`, to which Hilbert space methods apply, on a measure space of infinite measure. For
+the same reason an integrable simple function lies in every $`L^p`
+({forward}`MeasureTheory.SimpleFunc.memLp_of_integrable`). A function in $`L^p`, $`p < \infty`, that
+is strongly measurable for a sub-σ-algebra is approximated in $`L^p` by simple functions of that
+sub-σ-algebra
+({forward}`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_stronglyMeasurable`). A
+multiplier $`v` that is strongly measurable for a sub-σ-algebra and bounded by $`c \ge 0` almost
+everywhere is approximated by simple functions of that sub-σ-algebra, bounded by $`c` everywhere, in
+the sense that the products with a fixed function in $`L^p`, $`p < \infty`, converge in $`L^p`
+({forward}`MeasureTheory.StronglyMeasurable.exists_simpleFunc_norm_le_eLpNorm_smul_sub_lt`).
 -/
 
 public section
@@ -45,8 +51,9 @@ namespace MeasureTheory.Lp
 variable {α 𝕜 E : Type*} {mα : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
   [NormedAddCommGroup E] [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- A combination of `Lᵖ` representatives `u c` of the fibre pieces of `f`, with coefficients
-`a c` depending on the value, is the class of the weighted function `x ↦ a (f x) • f x`. -/
+/-- A combination of $`L^p` representatives $`u(c)` of the fibre pieces of {lean}`f`, with
+coefficients $`a(c)` depending on the value, is the class of the weighted function
+$`x \mapsto a(f(x)) \cdot f(x)`. -/
 theorem coeFn_sum_smul_restrict_const (f : SimpleFunc α E) (a : E → 𝕜) (u : E → Lp E p μ)
     (hu : ∀ c, ⇑(u c) =ᵐ[μ] (SimpleFunc.const α c).restrict (f ⁻¹' {c})) :
     ⇑(∑ c ∈ f.range, a c • u c) =ᵐ[μ] fun x => a (f x) • f x := by
@@ -65,8 +72,8 @@ namespace MeasureTheory.SimpleFunc
 
 variable {α E : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
 
-/-- An integrable simple function lies in `Lᵖ` for every exponent `p`, including `p = 0` and
-`p = ∞`. -/
+/-- An integrable simple function lies in $`L^p` for every exponent {lean}`p`, including $`p = 0`
+and $`p = \infty`. -/
 theorem memLp_of_integrable {f : SimpleFunc α E} (hf : Integrable f μ) (p : ℝ≥0∞) :
     MemLp f p μ :=
   memLp_of_finite_measure_preimage p (integrable_iff.1 hf)
@@ -79,8 +86,9 @@ variable {α E : Type*} {mα : MeasurableSpace α} {μ : Measure α} {p : ℝ≥
   [NormedAddCommGroup E]
 
 open scoped Topology in
-/-- **Approximation by simple functions in every exponent.** For `p < ∞`, a function `f ∈ Lᵖ`
-is the limit in `Lᵖ` of simple functions `sₖ` that lie in `Lʳ` for every exponent `r`. -/
+/-- *Approximation by simple functions in every exponent.* For $`p < \infty`, a function
+$`f \in L^p` is the limit in $`L^p` of simple functions $`s_k` that lie in $`L^r` for every exponent
+$`r`. -/
 theorem exists_seq_simpleFunc_memLp_tendsto_eLpNorm_sub {f : α → E} (hf : MemLp f p μ)
     (hp_top : p ≠ ∞) :
     ∃ s : ℕ → SimpleFunc α E, (∀ k r, MemLp (s k) r μ) ∧
@@ -95,9 +103,9 @@ theorem exists_seq_simpleFunc_memLp_tendsto_eLpNorm_sub {f : α → E} (hf : Mem
   rw [eLpNorm_sub_comm]
   exact (hs k).le
 
-/-- **Approximation by simple functions of a sub-σ-algebra.** For `p < ∞`, a function `f ∈ Lᵖ(μ)`
-that is strongly measurable for a sub-σ-algebra `m` is approximated within any `ε > 0` in
-`Lᵖ(μ)` by simple functions measurable for `m`. -/
+/-- *Approximation by simple functions of a sub-σ-algebra.* For $`p < \infty`, a function
+$`f \in L^p(\mu)` that is strongly measurable for a sub-σ-algebra {lean}`m` is approximated within
+any $`\varepsilon > 0` in $`L^p(\mu)` by simple functions measurable for {lean}`m`. -/
 theorem exists_simpleFunc_eLpNorm_sub_lt_of_stronglyMeasurable {m : MeasurableSpace α}
     (hm : m ≤ mα) {f : α → E} (hf : MemLp f p μ) (hfm : StronglyMeasurable[m] f)
     (hp_top : p ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
@@ -120,10 +128,11 @@ variable {α 𝕜 E : Type*} {mα : MeasurableSpace α} {μ : Measure α} {p : �
   [SeminormedAddCommGroup E] [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
 open scoped Topology in
-/-- **Approximation of a bounded multiplier by simple functions.** Let `v` be strongly measurable
-for a sub-σ-algebra `m` and bounded by `c ≥ 0` almost everywhere. For `p < ∞` and `h ∈ Lᵖ`, there
-are simple functions `ψ` of `m`, bounded by `c` everywhere, with `ψ • h` within any `ε > 0` of
-`v • h` in `Lᵖ`. -/
+/-- *Approximation of a bounded multiplier by simple functions.* Let {lean}`v` be strongly
+measurable for a sub-σ-algebra {lean}`m` and bounded by $`c \ge 0` almost everywhere. For
+$`p < \infty` and $`h \in L^p`, there are simple functions $`\psi` of {lean}`m`, bounded by
+{lean}`c` everywhere, with $`\psi \cdot h` within any $`\varepsilon > 0` of $`v \cdot h` in $`L^p`.
+-/
 theorem exists_simpleFunc_norm_le_eLpNorm_smul_sub_lt {m : MeasurableSpace α} (hm : m ≤ mα)
     {v : α → 𝕜} (hv : StronglyMeasurable[m] v) {c : ℝ} (hc : 0 ≤ c)
     (hvc : ∀ᵐ x ∂μ, ‖v x‖ ≤ c) {h : α → E} (hh : MemLp h p μ) (hp_top : p ≠ ∞) {ε : ℝ≥0∞}

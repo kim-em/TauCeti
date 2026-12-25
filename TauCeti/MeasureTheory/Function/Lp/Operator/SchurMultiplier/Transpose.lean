@@ -8,36 +8,42 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Operator.SchurMultiplier.Norm
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Transpose.Schatten
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur multipliers and the transpose
 
-Let `μ` and `ν` be σ-finite measures, with scalars `𝕜 = ℝ` or `ℂ`. For a symbol
-`M ∈ L^∞(μ ⊗ ν)` let `Mᵗ ∈ L^∞(ν ⊗ μ)` be its transpose, `Mᵗ (y, x) = M (x, y)`, the exponent
-`∞` case of `MeasureTheory.Lp.swapKernel`. The transpose `Aᵀ` of a Hilbert–Schmidt operator has
-the flipped kernel, `k_{Aᵀ} (y, x) = k_A (x, y)` (`TauCeti.SchattenClass.kernel_l2Transposeₗᵢ`),
-so transposing operators turns the Schur multiplier with symbol `M` into the one with symbol
-`Mᵗ`:
+Let $`\mu` and $`\nu` be σ-finite measures, with scalars $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. For a symbol $`M \in L^{\infty}(\mu \otimes \nu)` let
+$`M^t \in L^{\infty}(\nu \otimes \mu)` be its transpose, $`M^t (y, x) = M (x, y)`, the exponent
+$`\infty` case of {name}`MeasureTheory.Lp.swapKernel`. The transpose $`A^T` of a Hilbert–Schmidt
+operator has the flipped kernel, $`k_{A^T} (y, x) = k_A (x, y)`
+({name}`TauCeti.SchattenClass.kernel_l2Transposeₗᵢ`), so transposing operators turns the Schur
+multiplier with symbol $`M` into the one with symbol $`M^t`:
 
-`S_M(A)ᵀ = S_{Mᵗ}(Aᵀ)`
+$`S_M(A)^T = S_{M^t}(A^T)`
 
-for `A ∈ S₂(L²(ν), L²(μ))` (`TauCeti.l2Transposeₗᵢ_schurMultiplierOperator`). Since the
-transpose preserves every Schatten gauge (`TauCeti.schattenGauge_l2Transpose`), transposing the
-symbol does not change the `S_p` norm of the multiplier:
+for $`A \in S_2(L^2(\nu), L^2(\mu))` ({forward}`TauCeti.l2Transposeₗᵢ_schurMultiplierOperator`).
+Since the transpose preserves every Schatten gauge ({name}`TauCeti.schattenGauge_l2Transpose`),
+transposing the symbol does not change the $`S_p` norm of the multiplier:
 
-`‖S_{Mᵗ}‖_p = ‖S_M‖_p` for `1 ≤ p ≤ ∞` (`TauCeti.schurMultiplierNorm_swapKernel`).
+$`\|S_{M^t}\|_p = \|S_M\|_p` for $`1 \le p \le \infty`
+({forward}`TauCeti.schurMultiplierNorm_swapKernel`).
 
-Unlike the adjoint identity `S_M(A)† = S_{M⋆}(A†)` (`TauCeti.adjoint_schurMultiplierOperator`),
+Unlike the adjoint identity $`S_M(A)^\dagger = S_{M^\star}(A^\dagger)`
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.Operator.SchurMultiplier.Adjoint")}`TauCeti.adjoint_schurMultiplierOperator`),
 this one involves no complex conjugation of the symbol.
 
 ## References
 
 * V. Lafforgue and M. de la Salle, *Noncommutative Lp-spaces without the completely bounded
-  approximation property*, Duke Math. J. **160** (2011), 71–116, for the transpose of a Schur
+  approximation property*, Duke Math. J. *160* (2011), 71–116, for the transpose of a Schur
   multiplier (§1, lines 230–232 of the arXiv version) and the invariance of its norm (Lemma 1.9).
 * J. M. Conde-Alonso, A. M. González-Pérez, J. Parcet and E. Tablate, *Schur multipliers in
-  Schatten–von Neumann classes*, Ann. of Math. (2) **198** (2023), 1229–1260, for Schur
-  multipliers on `S₂` and their transposes.
+  Schatten–von Neumann classes*, Ann. of Math. (2) *198* (2023), 1229–1260, for Schur
+  multipliers on $`S_2` and their transposes.
 -/
 
 public section
@@ -54,8 +60,8 @@ variable {α β 𝕜 : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ : Me
 
 variable [SigmaFinite μ] [SigmaFinite ν]
 
-/-- **The transpose of a Schur multiplier**: `S_M(A)ᵀ = S_{Mᵗ}(Aᵀ)`, where
-`Mᵗ (y, x) = M (x, y)`. -/
+/-- *The transpose of a Schur multiplier*: $`S_M(A)^T = S_{M^t}(A^T)`, where
+$`M^t (y, x) = M (x, y)`. -/
 @[simp]
 theorem l2Transposeₗᵢ_schurMultiplierOperator (M : Lp 𝕜 ∞ (μ.prod ν))
     (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) :
@@ -63,7 +69,7 @@ theorem l2Transposeₗᵢ_schurMultiplierOperator (M : Lp 𝕜 ∞ (μ.prod ν))
       schurMultiplierOperator (swapKernel M) (SchattenClass.l2Transposeₗᵢ 2 μ ν A) :=
   SchattenClass.kernel_injective (by simp)
 
-/-- Transposing the symbol does not increase the `S_p` norm of a Schur multiplier. -/
+/-- Transposing the symbol does not increase the $`S_p` norm of a Schur multiplier. -/
 private theorem schurMultiplierNorm_swapKernel_le (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (M : Lp 𝕜 ∞ (μ.prod ν)) :
     schurMultiplierNorm p (swapKernel M) ≤ schurMultiplierNorm p M := by
@@ -79,8 +85,8 @@ private theorem schurMultiplierNorm_swapKernel_le (p : ℝ≥0∞) [Fact (1 ≤ 
     _ ≤ schurMultiplierNorm p M * 1 := by gcongr
     _ = schurMultiplierNorm p M := mul_one _
 
-/-- **Transposing the symbol preserves the `S_p` norm**: `‖S_{Mᵗ}‖_p = ‖S_M‖_p`, where
-`Mᵗ (y, x) = M (x, y)`, for `1 ≤ p ≤ ∞`. -/
+/-- *Transposing the symbol preserves the $`S_p` norm*: $`\|S_{M^t}\|_p = \|S_M\|_p`, where
+$`M^t (y, x) = M (x, y)`, for $`1 \le p \le \infty`. -/
 @[simp]
 theorem schurMultiplierNorm_swapKernel (p : ℝ≥0∞) [Fact (1 ≤ p)] (M : Lp 𝕜 ∞ (μ.prod ν)) :
     schurMultiplierNorm p (swapKernel M) = schurMultiplierNorm p M := by

@@ -29,114 +29,124 @@ import Mathlib.MeasureTheory.Measure.Tight
 import TauCeti.Topology.MetricSpace.Bounded
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.MeasureTheory.Integral.Average.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ball average of an `Lᵖ` function
+# The ball average of an $`L^p` function
 
-The **ball average** of `f` at scale `r` is
+The *ball average* of $`f` at scale $`r` is
 
-`A_r f x = ⨍ y in Metric.ball x r, f y ∂μ`,
+$`A_r f(x) = \frac{1}{\mu(\operatorname{ball}(x, r))} \int_{\operatorname{ball}(x, r)} f(y) \, d\mu(y)`,
 
-the mean of `f` over the ball of radius `r` centred at `x`. It is the mollification of `f` by the
-normalized indicator of a ball, and it is the smoothing operator behind the Fréchet--Kolmogorov
-compactness criterion in `Lᵖ`, hence behind the Rellich--Kondrachov theorem.
+the mean of $`f` over the ball of radius $`r` centred at $`x`. It is the mollification of $`f` by
+the normalized indicator of a ball, and it is the smoothing operator behind the Fréchet--Kolmogorov
+compactness criterion in $`L^p`, hence behind the Rellich--Kondrachov theorem.
 
-Four estimates are proved here, for an additive Haar measure `μ` on a proper normed additive
-group, the first two for `1 ≤ p ≤ ∞` and the last two for `1 ≤ p < ∞`. Writing
-`V = μ (Metric.ball 0 r)` for the volume of the ball, they are
+Four estimates are proved here, for an additive Haar measure $`\mu` on a proper normed additive
+group, the first two for $`1 \le p \le \infty` and the last two for $`1 \le p < \infty`. Writing
+$`V = \mu(\operatorname{ball}(0, r))` for the volume of the ball, they are
 
-`‖A_r f x‖ ≤ V ^ (-1/p) ‖f‖_p`,
-`‖A_r f (x + e) - A_r f x‖ ≤ V ^ (-1/p) ‖f(· + e) - f‖_p`,
-`‖A_r f‖_p ≤ ‖f‖_p`,
-`‖A_r f - f‖_p ≤ C` whenever `‖f(· + e) - f‖_p ≤ C` for every `e` in the ball of radius `r`.
+$`\|A_r f x\| \le V^{-1/p} \|f\|_p`,
+$`\|A_r f (x + e) - A_r f x\| \le V^{-1/p} \|f(\cdot + e) - f\|_p`, $`\|A_r f\|_p \le \|f\|_p`,
+$`\|A_r f - f\|_p \le C` whenever $`\|f(\cdot + e) - f\|_p \le C` for every $`e` in the ball of
+radius $`r`.
 
-For each fixed positive `r`, these estimates send a family bounded in `Lᵖ` with uniformly small
-`Lᵖ` translation increments to a uniformly bounded and uniformly equicontinuous family of ball
-averages. The equicontinuity bound includes the scale-dependent factor `V ^ (-1/p)`; its
-remaining modulus is the original family's uniform `Lᵖ` translation modulus. This is exactly the
+For each fixed positive $`r`, these estimates send a family bounded in $`L^p` with uniformly small
+$`L^p` translation increments to a uniformly bounded and uniformly equicontinuous family of ball
+averages. The equicontinuity bound includes the scale-dependent factor $`V^{-1/p}`; its
+remaining modulus is the original family's uniform $`L^p` translation modulus. This is exactly the
 trade-off that the Fréchet--Kolmogorov criterion exploits: a family of functions whose
-translates move little in `Lᵖ` is uniformly close to a family of uniformly equicontinuous ones.
+translates move little in $`L^p` is uniformly close to a family of uniformly equicontinuous ones.
 
-The first two estimates come from a single Hölder bound,
-`TauCeti.enorm_setAverage_le`: the average of `g` over a set `s` of finite positive measure is at
-most `μ s ^ (-1/p) ‖g‖_p`. For the first, apply it to `g = f`; for the second, apply it to
-`g = f(· + e) - f`, using that the ball average commutes with translation.
+The first two estimates come from a single Hölder bound, {name}`TauCeti.enorm_setAverage_le`: the
+average of $`g` over a set $`s` of finite positive measure is at most $`\mu s^{-1/p} \|g\|_p`. For
+the first, apply it to $`g = f`; for the second, apply it to $`g = f(\cdot + e) - f`, using that the
+ball average commutes with translation.
 
-The last two are Hölder again, now in the translation variable, followed by Tonelli's theorem;
-they share the analytic core `lintegral_enorm_setAverage_rpow_le`. For the contraction, apply it
-to `G x e = f (x + e)` and use translation invariance on each slice. For the approximation
-estimate, write the deviation as an average,
+The last two are Hölder again, now in the translation variable, followed by Tonelli's theorem; they
+share the analytic core {forward}`TauCeti.lintegral_enorm_setAverage_rpow_le`. For the contraction,
+apply it to $`G(x, e) = f(x + e)` and use translation invariance on each slice. For the
+approximation estimate, write the deviation as an average,
 
-`A_r f x - f x = ⨍ e in Metric.ball 0 r, (f (x + e) - f x) ∂μ`,
+$`A_r f(x) - f(x) = \frac{1}{\mu(\operatorname{ball}(0, r))} \int_{\operatorname{ball}(0, r)} (f(x + e) - f(x)) \, d\mu(e)`,
 
-so that its `p`-th power is bounded by `V⁻¹ ∫⁻ e in Metric.ball 0 r, ‖f (x + e) - f x‖ₑ ^ p ∂μ`.
-Integrating in `x` and exchanging the two integrations, the inner integral becomes
-`‖f(· + e) - f‖_p ^ p`, uniformly at most `C ^ p`, and the factor `V⁻¹` cancels against the
-measure of the ball the translation ranges over.
+so that its $`p`-th power is bounded by
+$`V^{-1} \int^{-}_{\operatorname{ball}(0, r)} \|f(x + e) - f(x)\|_e^p \, d\mu(e)`. Integrating in
+$`x` and exchanging the two integrations, the inner integral becomes $`\|f(\cdot + e) - f\|_p^p`,
+uniformly at most $`C^p`, and the factor $`V^{-1}` cancels against the measure of the ball the
+translation ranges over.
 
 The definition and the first three estimates require a real normed target; the approximation
 estimate additionally requires completeness. The domain is assumed proper, which makes balls
 have finite measure; finite-dimensional real normed spaces are an important special case.
 
-Two further estimates, for `p = 1`, need no control on the translation increments of `f` and so
-hold uniformly over every family bounded in `L¹`. The ball average has `L¹` translation modulus
+Two further estimates, for $`p = 1`, need no control on the translation increments of $`f` and so
+hold uniformly over every family bounded in $`L^1`. The ball average has $`L^1` translation modulus
 
-`∫ ‖A_r f (x + h) - A_r f x‖ ≤ (μ (B(h, r) ∆ B(0, r)) / V) ∫ ‖f‖`,
+$`\int \|A_r f(x + h) - A_r f(x)\| \le \frac{\mu(B(h, r) \mathbin{\Delta} B(0, r))}{V} \int \|f\|`,
 
-which tends to zero with `h`; and against a bounded `L`-Lipschitz weight `ψ`,
-`|∫ ψ A_r g - ∫ ψ g| ≤ L r ∫ |g|`. For a function with `g ≤ A_r g`, such as a function with the
-sub-mean-value property, the second estimate bounds `∫ ψ |A_r g - g|`, which is how families of
-such functions are shown to be compact in `L¹_loc`.
+which tends to zero with $`h`; and against a bounded $`L`-Lipschitz weight $`\psi`,
+$`\left|\int \psi A_r g - \int \psi g\right| \le L r \int |g|`. For a function with $`g \le A_r g`,
+such as a function with the sub-mean-value property, the second estimate bounds
+$`\int \psi |A_r g - g|`, which is how families of such functions are shown to be compact in
+$`L^1_{\mathrm{loc}}`.
 
 The ball average is also symmetric as an integral operator with the kernel
-`1_{dist x y < r} / V`: for integrable real `f` and `g`, `∫ g · A_r f = ∫ f · A_r g`.
+$`1_{\operatorname{dist} x y < r} / V`: for integrable real $`f` and $`g`,
+$`\int g \cdot A_r f = \int f \cdot A_r g`.
 
 The averages appearing here are the ones the Hardy--Littlewood maximal function
-`TauCeti.maximalFunction` takes a supremum of, so `‖A_r f x‖ ≤ M f x` for every `r > 0`. The two
-are put to opposite uses: the maximal function discards `r` to get a pointwise majorant of `f`,
-while `A_r f` keeps `r` as a smoothing scale and is compared with `f` itself. Nothing below needs
-the maximal inequality, so the two developments are kept apart.
+{name (scope := "TauCeti.MeasureTheory.Integral.MaximalFunction")}`TauCeti.maximalFunction` takes a
+supremum of, so $`\|A_r f x\| \le M f x` for every $`r > 0`. The two are put to opposite uses: the
+maximal function discards $`r` to get a pointwise majorant of $`f`, while $`A_r f` keeps $`r` as a
+smoothing scale and is compared with $`f` itself. Nothing below needs the maximal inequality, so the
+two developments are kept apart.
 
 ## Main declarations
 
-* `TauCeti.ballAverage`: the ball average, with `TauCeti.ballAverage_congr_ae` and
-  `TauCeti.ballAverage_eq_setAverage_ball_zero` as its basic interface.
-* `TauCeti.ballAverage_const`: the ball average of a constant is that constant, so the
+* {forward}`TauCeti.ballAverage`: the ball average, with {forward}`TauCeti.ballAverage_congr_ae` and
+  {forward}`TauCeti.ballAverage_eq_setAverage_ball_zero` as its basic interface.
+* {forward}`TauCeti.ballAverage_const`: the ball average of a constant is that constant, so the
   normalization is the intended one.
-* `TauCeti.stronglyMeasurable_ballAverage`: `A_r f` is strongly measurable when `f` is.
-* `TauCeti.enorm_ballAverage_le`: the `L^∞` bound on `A_r f`.
-* `TauCeti.eLpNorm_ballAverage_le`: `A_r` is an `Lᵖ` contraction.
-* `TauCeti.ballAverage_comp_add`, `TauCeti.ballAverage_sub_ballAverage`: the ball average
-  commutes with translation, and its increment is the ball average of the increment.
-* `TauCeti.ballAverage_comp_add_smul`: on a finite-dimensional real normed space, the ball average
-  commutes with the homotheties `y ↦ c + t • y`, which multiply the radius by `‖t‖`.
-* `TauCeti.enorm_ballAverage_add_sub_ballAverage_le`: the equicontinuity estimate, with modulus
-  the `Lᵖ` modulus of continuity of `f` itself.
-* `TauCeti.uniformEquicontinuous_ballAverage`: equicontinuity of the ball averages of a family.
-* `TauCeti.continuous_ballAverage`, `TauCeti.memLp_ballAverage`,
-  `TauCeti.integrable_ballAverage`: a ball average is continuous and remains in `Lᵖ`;
-  `TauCeti.continuousAt_ballAverage_of_integrableOn` gives continuity at a point for a function
-  integrable only near it.
-* `TauCeti.tendsto_ballAverage_cocompact`: at every fixed scale the ball average of an `Lᵖ`
-  function tends to zero at infinity, since `‖f‖ ^ p` has vanishing mass on far balls.
-* `TauCeti.tendsto_ballAverage_atTop`: at every fixed centre the ball average of an `Lᵖ` function
-  on a finite-dimensional real normed space tends to zero as the radius tends to infinity.
-* `TauCeti.ballAverage_sub_self`, `TauCeti.eLpNorm_ballAverage_sub_le`: the deviation of `f` from
-  its ball average as an average of increments, and the `Lᵖ` approximation estimate.
-* `TauCeti.lintegral_enorm_ballAverage_add_sub_ballAverage_le`: the `L¹` translation modulus of
-  a ball average, uniform over a family bounded in `L¹`; it tends to zero with the translation by
-  `MeasureTheory.Measure.tendsto_addHaar_ball_symmDiff_ball`.
-* `TauCeti.abs_integral_mul_ballAverage_sub_integral_mul_le`: against an `L`-Lipschitz weight,
-  pairing with the ball average at scale `r` moves the pairing by at most `L r ∫ |g|`.
-* `TauCeti.continuous_ballAverage_of_integrable`: the ball average of an integrable function is
-  continuous.
-* `TauCeti.integral_mul_ballAverage_comm`: the ball average is symmetric.
+* {forward}`TauCeti.stronglyMeasurable_ballAverage`: $`A_r f` is strongly measurable when $`f` is.
+* {forward}`TauCeti.enorm_ballAverage_le`: the $`L^{\infty}` bound on $`A_r f`.
+* {forward}`TauCeti.eLpNorm_ballAverage_le`: $`A_r` is an $`L^p` contraction.
+* {forward}`TauCeti.ballAverage_comp_add`, {forward}`TauCeti.ballAverage_sub_ballAverage`: the ball
+  average commutes with translation, and its increment is the ball average of the increment.
+* {forward}`TauCeti.ballAverage_comp_add_smul`: on a finite-dimensional real normed space, the ball
+  average commutes with the homotheties $`y \mapsto c + t \cdot y`, which multiply the radius by
+  $`\|t\|`.
+* {forward}`TauCeti.enorm_ballAverage_add_sub_ballAverage_le`: the equicontinuity estimate, with
+  modulus the $`L^p` modulus of continuity of $`f` itself.
+* {forward}`TauCeti.uniformEquicontinuous_ballAverage`: equicontinuity of the ball averages of a
+  family.
+* {forward}`TauCeti.continuous_ballAverage`, {forward}`TauCeti.memLp_ballAverage`,
+  {forward}`TauCeti.integrable_ballAverage`: a ball average is continuous and remains in $`L^p`;
+  {forward}`TauCeti.continuousAt_ballAverage_of_integrableOn` gives continuity at a point for a
+  function integrable only near it.
+* {forward}`TauCeti.tendsto_ballAverage_cocompact`: at every fixed scale the ball average of an
+  $`L^p` function tends to zero at infinity, since $`\|f\|^p` has vanishing mass on far balls.
+* {forward}`TauCeti.tendsto_ballAverage_atTop`: at every fixed centre the ball average of an $`L^p`
+  function on a finite-dimensional real normed space tends to zero as the radius tends to infinity.
+* {forward}`TauCeti.ballAverage_sub_self`, {forward}`TauCeti.eLpNorm_ballAverage_sub_le`: the
+  deviation of $`f` from its ball average as an average of increments, and the $`L^p` approximation
+  estimate.
+* {forward}`TauCeti.lintegral_enorm_ballAverage_add_sub_ballAverage_le`: the $`L^1` translation
+  modulus of a ball average, uniform over a family bounded in $`L^1`; it tends to zero with the
+  translation by {name}`MeasureTheory.Measure.tendsto_addHaar_ball_symmDiff_ball`.
+* {forward}`TauCeti.abs_integral_mul_ballAverage_sub_integral_mul_le`: against an $`L`-Lipschitz
+  weight, pairing with the ball average at scale $`r` moves the pairing by at most $`L r \int |g|`.
+* {forward}`TauCeti.continuous_ballAverage_of_integrable`: the ball average of an integrable
+  function is continuous.
+* {forward}`TauCeti.integral_mul_ballAverage_comm`: the ball average is symmetric.
 
 ## References
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
 Theorem 4.26 and Lemma 4.3; H. Hanche-Olsen, H. Holden,
-*The Kolmogorov--Riesz compactness theorem*, Expo. Math. 28 (2010).
+_The Kolmogorov--Riesz compactness theorem_, Expo. Math. 28 (2010).
 -/
 
 public section
@@ -153,8 +163,8 @@ section Defs
 variable {E F : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {mu : Measure E} {f : E → F} {r : ℝ}
 
-/-- The **ball average** of `f` at scale `r`: the mean of `f` over the ball of radius `r`
-centred at the point. -/
+/-- The *ball average* of {lean}`f` at scale {lean}`r`: the mean of {lean}`f` over the ball of
+radius {lean}`r` centred at the point. -/
 def ballAverage (mu : Measure E) (r : ℝ) (f : E → F) (x : E) : F := ⨍ y in ball x r, f y ∂mu
 
 /-- The defining equation of the ball average. -/
@@ -167,7 +177,7 @@ theorem ballAverage_zero (mu : Measure E) (r : ℝ) (x : E) :
     ballAverage mu r (0 : E → F) x = 0 :=
   average_zero (mu.restrict (ball x r))
 
-/-- For `r ≤ 0` the balls are empty and the ball average is the zero function. -/
+/-- For $`r \le 0` the balls are empty and the ball average is the zero function. -/
 @[simp]
 theorem ballAverage_eq_zero_of_nonpos (hr : r ≤ 0) : ballAverage mu r f = 0 :=
   funext fun x => by simp [ballAverage, Metric.ball_eq_empty.2 hr]
@@ -189,7 +199,7 @@ theorem ballAverage_smul (c : ℝ) (x : E) :
     ballAverage mu r (c • f) x = c • ballAverage mu r f x :=
   average_const_smul (mu.restrict (ball x r)) c f
 
-/-- The ball average depends on `f` only through its almost-everywhere class. -/
+/-- The ball average depends on {lean}`f` only through its almost-everywhere class. -/
 theorem ballAverage_congr_ae {g : E → F} (h : f =ᵐ[mu] g) :
     ballAverage mu r f = ballAverage mu r g :=
   funext fun _ => average_congr h.restrict
@@ -209,15 +219,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E} [mu.IsAddHaarMeasure] {f : E → F}
   {r : ℝ}
 
-/-- All balls of radius `r` have the measure of the ball about the origin, so the ball average is
-a fixed multiple of the integral of `f` over the ball. -/
+/-- All balls of radius {lean}`r` have the measure of the ball about the origin, so the ball average
+is a fixed multiple of the integral of {lean}`f` over the ball. -/
 theorem ballAverage_eq_smul_integral_indicator (x : E) :
     ballAverage mu r f x = (mu.real (ball (0 : E) r))⁻¹ • ∫ y, (ball x r).indicator f y ∂mu := by
   rw [ballAverage_apply, setAverage_eq, Measure.addHaar_real_ball_center,
     integral_indicator measurableSet_ball]
 
-/-- Recentring the ball at the origin: the ball average is the average of `f` over the
-translates of the point by the vectors of the ball of radius `r`. -/
+/-- Recentring the ball at the origin: the ball average is the average of {lean}`f` over the
+translates of the point by the vectors of the ball of radius {lean}`r`. -/
 theorem ballAverage_eq_setAverage_ball_zero (x : E) :
     ballAverage mu r f x = ⨍ e in ball (0 : E) r, f (x + e) ∂mu := by
   have hset : ∀ e : E, (ball (0 : E) r).indicator (fun e => f (x + e)) e =
@@ -246,8 +256,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [BorelSpace E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {mu : Measure E} [mu.IsAddHaarMeasure]
 
-/-- The ball average commutes with the homothety `y ↦ c + t • y`, `t ≠ 0`, which maps the ball of
-radius `r` about `x` onto the ball of radius `‖t‖ * r` about `c + t • x`. -/
+/-- The ball average commutes with the homothety $`y \mapsto c + t \cdot y`, $`t \ne 0`, which maps
+the ball of radius {lean}`r` about {lean}`x` onto the ball of radius $`\|t\| \cdot r` about
+$`c + t \cdot x`. -/
 theorem ballAverage_comp_add_smul (f : E → F) (c : E) {t : ℝ} (ht : t ≠ 0) (r : ℝ) (x : E) :
     ballAverage mu r (fun y ↦ f (c + t • y)) x = ballAverage mu (‖t‖ * r) f (c + t • x) := by
   -- Dilate by `t`, which rescales `mu` by a constant, then translate by `c`, which preserves it.
@@ -270,9 +281,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [ProperSpace E
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E} [mu.IsAddHaarMeasure]
   {f : E → F} {p : ℝ≥0∞} {r : ℝ}
 
-/-- The analytic core shared by the two `Lᵖ` estimates below: after Hölder's inequality in the
-translation variable and Tonelli's theorem, an integral of averages over the ball of radius `r`
-becomes an average, over the translations of size less than `r`, of integrals. -/
+/-- The analytic core shared by the two $`L^p` estimates below: after Hölder's inequality in the
+translation variable and Tonelli's theorem, an integral of averages over the ball of radius
+{lean}`r` becomes an average, over the translations of size less than {lean}`r`, of integrals. -/
 private theorem lintegral_enorm_setAverage_rpow_le {q : ℝ} (hq : 1 ≤ q) {G : E → E → F}
     (hG : StronglyMeasurable (Function.uncurry G)) (hr : 0 < r) :
     ∫⁻ x, ‖⨍ e in ball (0 : E) r, G x e ∂mu‖ₑ ^ q ∂mu ≤
@@ -307,9 +318,9 @@ theorem stronglyMeasurable_ballAverage (hf : StronglyMeasurable f) :
   exact (StronglyMeasurable.integral_prod_right' hj).const_smul _
 
 omit [ProperSpace E] in
-/-- The `L^∞` bound on the ball average: it is controlled by the `Lᵖ` seminorm of `f`, at the
-cost of the scale-dependent volume factor `μ (ball 0 r) ^ (-1/p)`. No measurability hypothesis
-on `f` is needed. -/
+/-- The $`L^{\infty}` bound on the ball average: it is controlled by the $`L^p` seminorm of
+{lean}`f`, at the cost of the scale-dependent volume factor
+$`\mu(\operatorname{ball}(0, r))^{-1/p}`. No measurability hypothesis on {lean}`f` is needed. -/
 theorem enorm_ballAverage_le (hp : 1 ≤ p) (x : E) :
     ‖ballAverage mu r f x‖ₑ ≤ mu (ball (0 : E) r) ^ (-(p.toReal)⁻¹) * eLpNorm f p mu := by
   have hball : mu (ball x r) = mu (ball (0 : E) r) := Measure.addHaar_ball_center mu x r
@@ -329,18 +340,18 @@ theorem ballAverage_sub_ballAverage (hp : 1 ≤ p) (hf : MemLp f p mu) (e x : E)
     ((hf.restrict _).integrable hp)]
   rfl
 
-/-- **The equicontinuity estimate**: the ball average moves by at most the `Lᵖ` modulus of
-continuity of `f` itself, up to the scale-dependent volume factor
-`μ (ball 0 r) ^ (-1/p)`. Thus, at each fixed positive `r`, a family whose translates move
-uniformly little in `Lᵖ` has uniformly equicontinuous ball averages. -/
+/-- *The equicontinuity estimate*: the ball average moves by at most the $`L^p` modulus of
+continuity of {lean}`f` itself, up to the scale-dependent volume factor
+$`\mu(\operatorname{ball}(0, r))^{-1/p}`. Thus, at each fixed positive {lean}`r`, a family whose
+translates move uniformly little in $`L^p` has uniformly equicontinuous ball averages. -/
 theorem enorm_ballAverage_add_sub_ballAverage_le (hp : 1 ≤ p) (hf : MemLp f p mu) (e x : E) :
     ‖ballAverage mu r f (x + e) - ballAverage mu r f x‖ₑ ≤
       mu (ball (0 : E) r) ^ (-(p.toReal)⁻¹) * eLpNorm (fun y => f (y + e) - f y) p mu := by
   rw [ballAverage_sub_ballAverage hp hf]
   exact enorm_ballAverage_le hp x
 
-/-- The ball averages of a family of `Lᵖ` functions whose translation
-increments are uniformly small in `Lᵖ` form a uniformly equicontinuous family. For `r ≤ 0` the
+/-- The ball averages of a family of $`L^p` functions whose translation
+increments are uniformly small in $`L^p` form a uniformly equicontinuous family. For $`r \le 0` the
 balls are empty and every ball average is zero. -/
 theorem uniformEquicontinuous_ballAverage {ι : Type*} {u : ι → E → F}
     (hp : 1 ≤ p) (hu : ∀ i, MemLp (u i) p mu)
@@ -373,7 +384,7 @@ theorem uniformEquicontinuous_ballAverage {ι : Type*} {u : ι → E → F}
   rw [dist_eq_norm, ← norm_neg, neg_sub]
   linarith
 
-/-- The ball average of an `Lᵖ` function is continuous. For `r ≤ 0` the balls are empty and the
+/-- The ball average of an $`L^p` function is continuous. For $`r \le 0` the balls are empty and the
 ball average is zero. -/
 theorem continuous_ballAverage (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : MemLp f p mu) :
     Continuous (ballAverage mu r f) := by
@@ -399,8 +410,8 @@ theorem continuous_ballAverage (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : MemLp f p 
   have hbound := enorm_ballAverage_add_sub_ballAverage_le (r := r) hp hf (y - x) x
   rwa [add_sub_cancel] at hbound
 
-/-- A ball average is continuous at `x` as soon as `f` is integrable on a closed ball about `x`
-of larger radius: near `x` the averages only read `f` on that ball. -/
+/-- A ball average is continuous at {lean}`x` as soon as {lean}`f` is integrable on a closed ball
+about {lean}`x` of larger radius: near {lean}`x` the averages only read {lean}`f` on that ball. -/
 theorem continuousAt_ballAverage_of_integrableOn {R : ℝ} (hrR : r < R) {x : E}
     (hf : IntegrableOn f (closedBall x R) mu) : ContinuousAt (ballAverage mu r f) x := by
   have hg : MemLp ((closedBall x R).indicator f) 1 mu :=
@@ -413,9 +424,9 @@ theorem continuousAt_ballAverage_of_integrableOn {R : ℝ} (hrR : r < R) {x : E}
   rw [mem_ball] at hy
   linarith
 
-/-- **The ball average is an `Lᵖ` contraction**, for `1 ≤ p < ∞` (for `r ≤ 0` it is zero).
-This is Minkowski's integral inequality for the normalized indicator of a ball; it is the reason
-the smoothing operator does not have to be undone quantitatively. -/
+/-- *The ball average is an $`L^p` contraction*, for $`1 \le p < \infty` (for $`r \le 0` it is
+zero). This is Minkowski's integral inequality for the normalized indicator of a ball; it is the
+reason the smoothing operator does not have to be undone quantitatively. -/
 theorem eLpNorm_ballAverage_le (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : AEStronglyMeasurable f mu)
     : eLpNorm (ballAverage mu r f) p mu ≤ eLpNorm f p mu := by
   rcases le_or_gt r 0 with hr | hr
@@ -441,22 +452,23 @@ theorem eLpNorm_ballAverage_le (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : AEStrongly
     ← mul_assoc, mul_comm (mu (ball (0 : E) r))⁻¹, mul_assoc, ENNReal.inv_mul_cancel hV0 hVt,
     mul_one]
 
-/-- Taking the ball average preserves membership in `Lᵖ`. -/
+/-- Taking the ball average preserves membership in $`L^p`. -/
 theorem memLp_ballAverage (hf : MemLp f p mu) (hp : 1 ≤ p) (hp' : p ≠ ∞) :
     MemLp (ballAverage mu r f) p mu :=
   (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le hp).ne').2
     (lt_of_le_of_lt (eLpNorm_ballAverage_le hp hp' hf.aestronglyMeasurable) hf.eLpNorm_lt_top)
 
-/-- Taking the ball average preserves integrability: the case `p = 1` of
-`TauCeti.memLp_ballAverage`. -/
+/-- Taking the ball average preserves integrability: the case $`p = 1` of
+{name}`TauCeti.memLp_ballAverage`. -/
 theorem integrable_ballAverage (hf : Integrable f mu) : Integrable (ballAverage mu r f) mu :=
   memLp_one_iff_integrable.1
     (memLp_ballAverage (memLp_one_iff_integrable.2 hf) le_rfl ENNReal.one_ne_top)
 
-/-- **Ball averages of an `Lᵖ` function vanish at infinity**, for `1 ≤ p < ∞`: at every fixed
-scale, `A_r f x → 0` as `x` leaves every compact set. The `p`-th power of `‖A_r f x‖` is at most
-`μ (ball 0 r)⁻¹` times the mass of `‖f‖ ^ p` on `ball x r`, and that mass tends to zero because
-the finite measure with density `‖f‖ ^ p` is tight. -/
+/-- *Ball averages of an $`L^p` function vanish at infinity*, for $`1 \le p < \infty`: at every
+fixed scale, $`A_r f x \to 0` as $`x` leaves every compact set. The {lean}`p`-th power of
+$`\|A_r f x\|` is at most $`\mu(\operatorname{ball}(0, r))^{-1}` times the mass of $`\|f\|^p` on
+$`\operatorname{ball}(x, r)`, and that mass tends to zero because the finite measure with density
+$`\|f\|^p` is tight. -/
 theorem tendsto_ballAverage_cocompact (hf : MemLp f p mu) (hp : 1 ≤ p) (hp' : p ≠ ∞) (r : ℝ) :
     Filter.Tendsto (ballAverage mu r f) (Filter.cocompact E) (nhds 0) := by
   rcases le_or_gt r 0 with hr | hr
@@ -495,8 +507,8 @@ theorem tendsto_ballAverage_cocompact (hf : MemLp f p mu) (hp : 1 ≤ p) (hp' : 
     edist_zero_right]
 
 omit [ProperSpace E] in
-/-- **Averages of an `Lᵖ` function over large balls tend to zero**, for `1 ≤ p < ∞`: at every
-fixed centre, `A_r f x → 0` as `r → ∞`. -/
+/-- *Averages of an $`L^p` function over large balls tend to zero*, for $`1 \le p < \infty`: at
+every fixed centre, $`A_r f x \to 0` as $`r \to \infty`. -/
 theorem tendsto_ballAverage_atTop [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
     (hf : MemLp f p mu) (hp : 1 ≤ p) (hp' : p ≠ ∞) (x : E) :
     Filter.Tendsto (fun r => ballAverage mu r f x) Filter.atTop (nhds 0) := by
@@ -514,8 +526,8 @@ theorem tendsto_ballAverage_atTop [NormedSpace ℝ E] [FiniteDimensional ℝ E] 
 
 omit [ProperSpace E] in
 /-- Recentred at the origin, the increment of a ball average is an integral of the translates of
-`f` against the difference of the indicators of two balls, whose modulus is the indicator of their
-symmetric difference. -/
+{lean}`f` against the difference of the indicators of two balls, whose modulus is the indicator of
+their symmetric difference. -/
 private theorem enorm_ballAverage_add_sub_ballAverage_le_lintegral_indicator
     (hf : Integrable f mu) (h x : E) :
     ‖ballAverage mu r f (x + h) - ballAverage mu r f x‖ₑ ≤ (mu (ball (0 : E) r))⁻¹ *
@@ -547,13 +559,13 @@ private theorem enorm_ballAverage_add_sub_ballAverage_le_lintegral_indicator
   by_cases h1 : e ∈ ball h r <;> by_cases h2 : e ∈ ball (0 : E) r <;>
     simp [h1, h2, Set.mem_symmDiff]
 
-/-- **The `L¹` translation modulus of a ball average**: for an integrable `f`,
+/-- *The $`L^1` translation modulus of a ball average*: for an integrable {lean}`f`,
 
-`∫ ‖A_r f (x + h) - A_r f x‖ ≤ (μ (B(h, r) ∆ B(0, r)) / μ (B(0, r))) ∫ ‖f‖`.
+$`\int \|A_r f(x + h) - A_r f(x)\| \le \frac{\mu(B(h, r) \mathbin{\Delta} B(0, r))}{\mu(B(0, r))} \int \|f\|`.
 
-Unlike `TauCeti.enorm_ballAverage_add_sub_ballAverage_le`, the modulus does not involve the
-translation increments of `f`: it only depends on how much the ball of radius `r` moves, so it is
-uniform over every family bounded in `L¹`. -/
+Unlike {name}`TauCeti.enorm_ballAverage_add_sub_ballAverage_le`, the modulus does not involve the
+translation increments of {lean}`f`: it only depends on how much the ball of radius {lean}`r` moves,
+so it is uniform over every family bounded in $`L^1`. -/
 theorem lintegral_enorm_ballAverage_add_sub_ballAverage_le (hf : Integrable f mu) (h : E) :
     ∫⁻ x, ‖ballAverage mu r f (x + h) - ballAverage mu r f x‖ₑ ∂mu ≤
       mu (ball h r ∆ ball (0 : E) r) / mu (ball (0 : E) r) * ∫⁻ x, ‖f x‖ₑ ∂mu := by
@@ -587,9 +599,9 @@ theorem lintegral_enorm_ballAverage_add_sub_ballAverage_le (hf : Integrable f mu
       rw [lintegral_indicator hD, setLIntegral_const, div_eq_mul_inv]
       ring
 
-/-- **Ball averages against a Lipschitz weight.** For an integrable real function `g` and a
-bounded `L`-Lipschitz `ψ`, pairing `ψ` with the ball average of `g` at scale `r`
-differs from pairing it with `g` by at most `L r ∫ |g|`. -/
+/-- *Ball averages against a Lipschitz weight.* For an integrable real function {lean}`g` and a
+bounded {lean}`L`-Lipschitz {lean}`ψ`, pairing {lean}`ψ` with the ball average of {lean}`g` at scale
+{lean}`r` differs from pairing it with {lean}`g` by at most $`L r \int |g|`. -/
 theorem abs_integral_mul_ballAverage_sub_integral_mul_le {ψ g : E → ℝ} {L : ℝ≥0} {C : ℝ}
     (hψ : LipschitzWith L ψ) (hC : ∀ x, ‖ψ x‖ ≤ C) (hg : Integrable g mu) (hr : 0 < r) :
     |∫ x, ψ x * ballAverage mu r g x ∂mu - ∫ x, ψ x * g x ∂mu| ≤ L * r * ∫ x, |g x| ∂mu := by
@@ -644,7 +656,7 @@ theorem abs_integral_mul_ballAverage_sub_integral_mul_le {ψ g : E → ℝ} {L :
 
 variable [CompleteSpace F]
 
-/-- Writing the deviation of `f` from its ball average as an average of increments. -/
+/-- Writing the deviation of {lean}`f` from its ball average as an average of increments. -/
 theorem ballAverage_sub_self (hp : 1 ≤ p) (hf : MemLp f p mu) (hr : 0 < r) (x : E) :
     ballAverage mu r f x - f x = ⨍ e in ball (0 : E) r, (f (x + e) - f x) ∂mu := by
   have : IsFiniteMeasure (mu.restrict (ball (0 : E) r)) :=
@@ -656,7 +668,7 @@ theorem ballAverage_sub_self (hp : 1 ≤ p) (hf : MemLp f p mu) (hr : 0 < r) (x 
       (integrableOn_const measure_ball_lt_top.ne),
     setAverage_const (measure_ball_pos mu 0 hr).ne' measure_ball_lt_top.ne]
 
-/-- The `Lᵖ` approximation estimate for a strongly measurable representative. -/
+/-- The $`L^p` approximation estimate for a strongly measurable representative. -/
 private theorem eLpNorm_ballAverage_sub_le_of_stronglyMeasurable (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hfm : StronglyMeasurable f) (hf : MemLp f p mu) (hr : 0 < r) {C : ℝ≥0∞}
     (hC : ∀ e ∈ ball (0 : E) r, eLpNorm (fun y => f (y + e) - f y) p mu ≤ C) :
@@ -697,10 +709,10 @@ private theorem eLpNorm_ballAverage_sub_le_of_stronglyMeasurable (hp : 1 ≤ p) 
       ≤ (C ^ p.toReal) ^ (1 / p.toReal) := ENNReal.rpow_le_rpow hmain (by positivity)
     _ = C := by rw [← ENNReal.rpow_mul, mul_one_div_cancel hq0.ne', ENNReal.rpow_one]
 
-/-- **The `Lᵖ` approximation estimate**: `f` is close to its ball average at scale `r` by no more
-than the largest `Lᵖ` translation increment of `f` over translations of size less than `r`. This
-is the half of the Fréchet--Kolmogorov criterion that pays for the smoothing: a family whose
-translates move uniformly little in `Lᵖ` is uniformly close to the family of its ball
+/-- *The $`L^p` approximation estimate*: {lean}`f` is close to its ball average at scale {lean}`r`
+by no more than the largest $`L^p` translation increment of {lean}`f` over translations of size less
+than {lean}`r`. This is the half of the Fréchet--Kolmogorov criterion that pays for the smoothing: a
+family whose translates move uniformly little in $`L^p` is uniformly close to the family of its ball
 averages. -/
 theorem eLpNorm_ballAverage_sub_le (hp : 1 ≤ p) (hp' : p ≠ ∞) (hf : MemLp f p mu) (hr : 0 < r)
     {C : ℝ≥0∞} (hC : ∀ e ∈ ball (0 : E) r, eLpNorm (fun y => f (y + e) - f y) p mu ≤ C) :
@@ -737,9 +749,9 @@ theorem continuous_ballAverage_of_integrable {F : Type*} [NormedAddCommGroup F]
     Continuous (ballAverage mu r f) :=
   continuous_ballAverage le_rfl ENNReal.one_ne_top (memLp_one_iff_integrable.2 hf)
 
-/-- **The ball average is symmetric.** For integrable real functions `f` and `g`,
-`∫ g · A_r f = ∫ f · A_r g`: both sides integrate `g x f y` over the pairs at distance less than
-`r`, and all balls of radius `r` have the same measure. -/
+/-- *The ball average is symmetric.* For integrable real functions {lean}`f` and {lean}`g`,
+$`\int g \cdot A_r f = \int f \cdot A_r g`: both sides integrate $`g(x) f(y)` over the pairs at
+distance less than {lean}`r`, and all balls of radius {lean}`r` have the same measure. -/
 theorem integral_mul_ballAverage_comm {f g : E → ℝ} (hf : Integrable f mu) (hg : Integrable g mu)
     (r : ℝ) :
     ∫ x, g x * ballAverage mu r f x ∂mu = ∫ x, f x * ballAverage mu r g x ∂mu := by

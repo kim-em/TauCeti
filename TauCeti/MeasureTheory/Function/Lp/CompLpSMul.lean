@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition with a map commuting with a scalar
 
-Mathlib's `ContinuousLinearMap.compLpL` sends `c • f` to `σ c • L.compLp f` when `c` is a scalar
-of the field over which `L` is semilinear. This file treats a scalar `c` from an unrelated ring
-`R` acting on both the source and the target of `L`: if `L (c • x) = c • L x` for every `x`, then
-pushing an `Lᵖ` class forward along `L` commutes with multiplication by `c`
-(`ContinuousLinearMap.compLpL_smul_of_map_smul`). A typical use is a real-linear map between
-complex Banach spaces that happens to commute with one complex scalar.
+Mathlib's {name}`ContinuousLinearMap.compLpL` sends $`c \cdot f` to
+$`\sigma(c) \cdot \operatorname{compLp}(L, f)` when $`c` is a scalar of the field over which $`L` is
+semilinear. This file treats a scalar $`c` from an unrelated ring $`R` acting on both the source and
+the target of $`L`: if $`L (c \cdot x) = c \cdot L x` for every $`x`, then pushing an $`L^p` class
+forward along $`L` commutes with multiplication by $`c`
+({forward}`ContinuousLinearMap.compLpL_smul_of_map_smul`). A typical use is a real-linear map
+between complex Banach spaces that happens to commute with one complex scalar.
 -/
 
 public section
@@ -30,8 +34,8 @@ variable {α E F 𝕜 𝕜' R : Type*} {_ : MeasurableSpace α} {μ : Measure α
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜' F]
   [NormedRing R] [Module R E] [IsBoundedSMul R E] [Module R F] [IsBoundedSMul R F]
 
-/-- Pushing an `Lᵖ` class forward along a continuous semilinear map that commutes with
-multiplication by a scalar `c` commutes with multiplication by `c`. -/
+/-- Pushing an $`L^p` class forward along a continuous semilinear map that commutes with
+multiplication by a scalar {lean}`c` commutes with multiplication by {lean}`c`. -/
 theorem compLpL_smul_of_map_smul (L : E →SL[σ] F) {c : R} (hL : ∀ x, L (c • x) = c • L x)
     (f : Lp E p μ) : L.compLpL p μ (c • f) = c • L.compLpL p μ f := by
   ext1

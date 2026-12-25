@@ -12,6 +12,8 @@ public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.L2
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Maximal kernel operators on L²
 
@@ -21,7 +23,7 @@ No measurability assumption on the kernel or finiteness of the measures is impos
 on the construction. In particular, the total Bochner integral's value on a
 nonintegrable row does not admit a vector to the domain.
 
-The graph is built using the native L² classes and `Submodule.toLinearPMap`.
+The graph is built using the native L² classes and {name}`Submodule.toLinearPMap`.
 Under explicit product integrability, Fubini gives the formal-adjoint identity
 for the conjugate transpose kernel. Density gives inclusion in the Hilbert
 adjoint, with the actual domains and actions, rather than equality of adjoints.

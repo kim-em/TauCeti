@@ -10,21 +10,24 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Topology.Order.CountableSup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norming `L^q` norms by square-integrable functions
+# Norming $`L^q` norms by square-integrable functions
 
-For `h ∈ L²` and every `1 ≤ q ≤ ∞`, the `L^q` norm of `h` is the supremum of the real parts
-of the `L²` pairings `⟪h, g⟫` over the `g ∈ L²` in the unit ball of `L^{q'}`, the form used to
-norm mixed norms `L^p_t L^q_x`.
+For $`h \in L^2` and every $`1 \le q \le \infty`, the $`L^q` norm of $`h` is the supremum of the
+real parts of the $`L^2` pairings $`\langle h, g\rangle` over the $`g \in L^2` in the unit ball of
+$`L^{q'}`, the form used to norm mixed norms $`L^p_t L^q_x`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`: for `1 ≤ q ≤ ∞`, the `L^q` norm of
-  `h ∈ L²`, finite or not, is the supremum of `re ⟪h, g⟫` over the `g ∈ L²` in the unit ball of
-  `L^{q'}`.
-* `TopologicalSpace.IsSeparable.exists_seq_eLpNorm_eq_iSup_ofReal_re_inner`: a countable family
-  of such `g` norms every element of a separable subset of `L²` in `L^q`.
+* {forward}`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`: for $`1 \le q \le \infty`, the
+  $`L^q` norm of $`h \in L^2`, finite or not, is the supremum of
+  $`\operatorname{re}\langle h, g\rangle` over the $`g \in L^2` in the unit ball of $`L^{q'}`.
+* {forward}`TopologicalSpace.IsSeparable.exists_seq_eLpNorm_eq_iSup_ofReal_re_inner`: a countable
+  family of such $`g` norms every element of a separable subset of $`L^2` in $`L^q`.
 -/
 
 public section
@@ -36,9 +39,10 @@ namespace MeasureTheory
 
 variable {α 𝕜 : Type*} {mα : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜]
 
-/-- Under a bound `re ⟪h, g⟫ ≤ c` on the pairings of `h ∈ L²` with the functions `g ∈ L²` of
-`L^{q'}` norm at most one, every `g ∈ L²` of finite `L^{q'}` norm satisfies
-`‖⟪h, g⟫‖ ≤ c ‖g‖_{q'}`: rescale `g` to norm one and rotate the pairing onto the real axis. -/
+/-- Under a bound {lean}`RCLike.re ⟪h, g⟫_𝕜 ≤ c` on the pairings of $`h \in L^2` with the functions
+$`g \in L^2` of $`L^{q'}` norm at most one, every $`g \in L^2` of finite $`L^{q'}` norm satisfies
+$`\|\langle h, g\rangle\| \le c\,\|g\|_{q'}`: rescale {lean}`g` to norm one and rotate the pairing
+onto the real axis. -/
 private theorem Lp.enorm_inner_le_of_forall_re_inner_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {q' : ℝ≥0∞} (hq' : q' ≠ 0) {h : Lp E 2 μ} {c : ℝ} (hc : 0 ≤ c)
     (H : ∀ g : Lp E 2 μ, eLpNorm g q' μ ≤ 1 → RCLike.re ⟪h, g⟫_𝕜 ≤ c) (g : Lp E 2 μ)
@@ -79,9 +83,10 @@ private theorem Lp.enorm_inner_le_of_forall_re_inner_le {E : Type*} [NormedAddCo
     _ ≤ ENNReal.ofReal (c * a.toReal) := ENNReal.ofReal_le_ofReal hle
     _ = ENNReal.ofReal c * a := by rw [ENNReal.ofReal_mul hc, ENNReal.ofReal_toReal hg]
 
-/-- Under the bound of `Lp.enorm_inner_le_of_forall_re_inner_le`, every bounded `g` vanishing off
-a set of finite measure satisfies `‖∫ ⟪h, g⟫‖ ≤ c ‖g‖_{q'}`: such a `g` is square integrable, and
-the integral is its pairing with `h` in `L²`. -/
+/-- Under the bound of {name}`Lp.enorm_inner_le_of_forall_re_inner_le`, every bounded {lean}`g`
+vanishing off a set of finite measure satisfies
+$`\left\|\int \langle h, g\rangle\right\| \le c\,\|g\|_{q'}`: such a {lean}`g` is square integrable,
+and the integral is its pairing with {lean}`h` in $`L^2`. -/
 private theorem Lp.enorm_integral_inner_le_of_forall_re_inner_le {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {q' : ℝ≥0∞} (hq' : q' ≠ 0) {h : Lp E 2 μ}
     {c : ℝ} (hc : 0 ≤ c) (H : ∀ g : Lp E 2 μ, eLpNorm g q' μ ≤ 1 → RCLike.re ⟪h, g⟫_𝕜 ≤ c)
@@ -93,11 +98,14 @@ private theorem Lp.enorm_integral_inner_le_of_forall_re_inner_le {E : Type*}
   exact Lp.enorm_inner_le_of_forall_re_inner_le hq' hc H _
     (hnorm ▸ (hg.mono_exponent_of_measure_support_ne_top hgs hs le_top).eLpNorm_ne_top)
 
-/-- **Norming `L^q` norms by square-integrable functions.** Let `q` and `q'` be Hölder conjugate,
-`1 ≤ q ≤ ∞`. For every `h ∈ L²`, the `L^q` norm of `h`, finite or not, is the supremum of
-`re ⟪h, g⟫` over the functions `g ∈ L²` in the unit ball of `L^{q'}`: below every `c` with
-`c < ‖h‖_q` there is such a `g` with `c < re ⟪h, g⟫`. The converse bound
-`re ⟪h, g⟫ ≤ ‖h‖_q ‖g‖_{q'}` is Hölder's inequality (`TauCeti.enorm_integral_inner_le`). -/
+/-- *Norming $`L^q` norms by square-integrable functions.* Let {lean}`q` and {lean}`q'` be Hölder
+conjugate, $`1 \le q \le \infty`. For every $`h \in L^2`, the $`L^q` norm of {lean}`h`, finite or
+not, is the supremum of $`\operatorname{re}\langle h, g\rangle` over the functions $`g \in L^2` in
+the unit ball of $`L^{q'}`: below every {lean}`c` with $`c < \|h\|_q` there is such a $`g` with
+$`c < \operatorname{re}\langle h, g\rangle`. The converse bound
+$`\operatorname{re}\langle h, g\rangle \le \|h\|_q \|g\|_{q'}` is Hölder's inequality
+({name}`TauCeti.enorm_integral_inner_le`).
+-/
 theorem Lp.exists_eLpNorm_le_one_and_lt_re_inner {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {q q' : ℝ≥0∞} [hqq : q.HolderConjugate q'] (h : Lp E 2 μ) {c : ℝ}
     (hc : ENNReal.ofReal c < eLpNorm h q μ) :
@@ -142,13 +150,14 @@ namespace TopologicalSpace.IsSeparable
 variable {X 𝕜 E : Type*} [RCLike 𝕜] {mX : MeasurableSpace X} {μ : Measure X}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Countable norming families.** Let `q` and `q'` be Hölder conjugate. For every separable set
-`S` of square-integrable functions there is a sequence `gₙ` of square-integrable functions in the
-unit ball of `L^{q'}` which norms every element of `S` in `L^q`:
+/-- *Countable norming families.* Let {lean}`q` and {lean}`q'` be Hölder conjugate. For every
+separable set {lean}`S` of square-integrable functions there is a sequence $`g_n` of
+square-integrable functions in the unit ball of $`L^{q'}` which norms every element of {lean}`S` in
+$`L^q`:
 
-`‖h‖_q = supₙ re ⟪h, gₙ⟫` for every `h ∈ S`,
+$`\|h\|_q = \sup_n \operatorname{re}\langle h, g_n\rangle` for every $`h \in S`,
 
-whether `‖h‖_q` is finite or not. -/
+whether $`\|h\|_q` is finite or not. -/
 theorem exists_seq_eLpNorm_eq_iSup_ofReal_re_inner {q q' : ℝ≥0∞} [hqq : q.HolderConjugate q']
     {S : Set (Lp E 2 μ)} (hS : IsSeparable S) :
     ∃ g : ℕ → Lp E 2 μ, (∀ n, eLpNorm (g n) q' μ ≤ 1) ∧

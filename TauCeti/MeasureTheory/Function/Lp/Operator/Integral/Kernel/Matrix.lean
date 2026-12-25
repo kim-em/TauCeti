@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of Hilbert–Schmidt operators
 
-For a Hilbert–Schmidt operator `A` with kernel `k_A ∈ L²(μ ⊗ ν)` and measurable sets `s`, `t` of
-finite measure, the coefficient of `A` between the indicators of `t` and `s` is the integral of
-`k_A` over the rectangle `s × t`: `⟪1_s, A 1_t⟫ = ∫_{s × t} k_A`. For counting measures this is
-the matrix formula: the kernel of a Hilbert–Schmidt operator `A` between `L²` spaces of counting
-measures is its matrix, `k_A(i, j) = ⟪δ_i, A δ_j⟫`, where `δ_i` is the point mass of
-`MeasureTheory.L2.countHilbertBasis`. Both are the Hilbert–Schmidt forms of the integral-operator
-formulas `TauCeti.inner_indicatorConstLp_integralOperatorL2` and
-`TauCeti.inner_countHilbertBasis_integralOperatorL2`.
+For a Hilbert–Schmidt operator $`A` with kernel $`k_A \in L^2(\mu \otimes \nu)` and measurable sets
+$`s`, $`t` of finite measure, the coefficient of $`A` between the indicators of $`t` and $`s` is the
+integral of $`k_A` over the rectangle $`s \times t`:
+$`\langle 1_s, A 1_t \rangle = \int_{s \times t} k_A`. For counting measures this is the matrix
+formula: the kernel of a Hilbert–Schmidt operator $`A` between $`L^2` spaces of counting measures is
+its matrix, $`k_A(i, j) = \langle \delta_i, A \delta_j \rangle`, where $`\delta_i` is the point mass
+of {name}`MeasureTheory.L2.countHilbertBasis`. Both are the Hilbert–Schmidt forms of the
+integral-operator formulas {name}`TauCeti.inner_indicatorConstLp_integralOperatorL2` and
+{name}`TauCeti.inner_countHilbertBasis_integralOperatorL2`.
 
 ## Main declarations
 
-* `TauCeti.SchattenClass.inner_indicatorConstLp_apply`: `⟪1_s, A 1_t⟫ = ∫_{s × t} k_A` for a
-  Hilbert–Schmidt operator `A`.
-* `TauCeti.SchattenClass.kernel_apply_eq_inner`: the matrix formula `k_A(i, j) = ⟪δ_i, A δ_j⟫`.
+* {forward}`TauCeti.SchattenClass.inner_indicatorConstLp_apply`:
+  $`\langle 1_s, A 1_t \rangle = \int_{s \times t} k_A` for a Hilbert–Schmidt operator $`A`.
+* {forward}`TauCeti.SchattenClass.kernel_apply_eq_inner`: the matrix formula
+  $`k_A(i, j) = \langle \delta_i, A \delta_j \rangle`.
 -/
 
 public section
@@ -38,8 +43,9 @@ namespace TauCeti
 variable {α β 𝕜 : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {ν : Measure β}
 
-/-- **Coefficients of a Hilbert–Schmidt operator between indicators.** For `A ∈ S₂` and
-measurable sets `s`, `t` of finite measure, `⟪1_s, A 1_t⟫ = ∫_{s × t} k_A`. -/
+/-- *Coefficients of a Hilbert–Schmidt operator between indicators.* For $`A \in S_2` and measurable
+sets {lean}`s`, {lean}`t` of finite measure, $`\langle 1_s, A 1_t \rangle = \int_{s \times t} k_A`.
+-/
 theorem SchattenClass.inner_indicatorConstLp_apply [SigmaFinite μ] [SigmaFinite ν]
     (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) {s : Set α} {t : Set β}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : MeasurableSet t) (hνt : ν t ≠ ∞) :
@@ -48,8 +54,8 @@ theorem SchattenClass.inner_indicatorConstLp_apply [SigmaFinite μ] [SigmaFinite
       ∫ z in s ×ˢ t, kernel A z ∂μ.prod ν := by
   rw [← integralOperatorL2_kernel, inner_indicatorConstLp_integralOperatorL2]
 
-/-- **The kernel of a Hilbert–Schmidt operator between counting measures is its matrix.**
-`k_A(i, j) = ⟪δ_i, A δ_j⟫`. -/
+/-- *The kernel of a Hilbert–Schmidt operator between counting measures is its matrix.*
+$`k_A(i, j) = \langle \delta_i, A \delta_j \rangle`. -/
 theorem SchattenClass.kernel_apply_eq_inner {ι κ : Type*} [MeasurableSpace ι]
     [MeasurableSingletonClass ι] [Countable ι] [MeasurableSpace κ] [MeasurableSingletonClass κ]
     [Countable κ]

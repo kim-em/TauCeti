@@ -15,36 +15,41 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Apply
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms of derivatives
+# $`L^p` seminorms of derivatives
 
-The sum `‖u‖_{Lᵖ} + ‖Du‖_{Lᵖ}` of the `Lᵖ` seminorms of a function and of its derivative, the
-`W^{1,p}` seminorm of a differentiable function, satisfies the triangle inequality for
+The sum $`\|u\|_{L^p} + \|Du\|_{L^p}` of the $`L^p` seminorms of a function and of its derivative,
+the $`W^{1,p}` seminorm of a differentiable function, satisfies the triangle inequality for
 differences of almost everywhere differentiable functions
-(`TauCeti.eLpNorm_sub_add_eLpNorm_fderiv_sub_le`). The `Lᵖ` seminorm of a directional derivative
-`x ↦ Du(x) v` is at most `‖v‖ ‖Du‖_{Lᵖ}` (`TauCeti.eLpNorm_fderiv_apply_le`).
+({forward}`TauCeti.eLpNorm_sub_add_eLpNorm_fderiv_sub_le`). The $`L^p` seminorm of a directional
+derivative $`x \mapsto Du(x)(v)` is at most $`\|v\| \, \|Du\|_{L^p}`
+({forward}`TauCeti.eLpNorm_fderiv_apply_le`).
 
-Let `a : E → (F →L[ℝ] F')` be a `C¹` field of operators that is `K`-Lipschitz. Its derivative is
-bounded by `K`, so for every direction `v` the multiplication operator `u ↦ (∂ᵥ a) u` is bounded on
-`Lᵖ` with norm at most `K ‖v‖`: `‖x ↦ fderiv a x v (u x)‖_p ≤ K ‖v‖ ‖u‖_p`
-(`LipschitzWith.eLpNorm_fderiv_apply_apply_le`). This is the bound for the first-order term in the
-product rule `∂ᵥ (a u) = (∂ᵥ a) u + a ∂ᵥ u`.
+Let $`a : E \to (F \to F')` with values continuous $`\mathbb{R}`-linear maps from $`F` to $`F'` be a
+$`C^1` field of operators that is $`K`-Lipschitz. Its derivative is bounded by $`K`, so for every
+direction $`v` the multiplication operator $`u \mapsto (\partial_v a) u` is bounded on $`L^p` with
+norm at most $`K \|v\|`: $`\|x \mapsto \operatorname{fderiv}(a, x, v, u(x))\|_p \le K \|v\| \|u\|_p`
+({forward}`LipschitzWith.eLpNorm_fderiv_apply_apply_le`). This is the bound for the first-order term
+in the product rule $`\partial_v (a u) = (\partial_v a) u + a \partial_v u`.
 
-The derivative `Ψ' = -Ψ U' Ψ` of the pointwise two-sided inverse `Ψ` of a differentiable path `U`
-of operators between Banach spaces is essentially bounded when `Ψ` and `U'` are
-(`TauCeti.memLp_top_deriv_of_comp_eq_id`).
+The derivative $`\Psi' = -\Psi U' \Psi` of the pointwise two-sided inverse $`\Psi` of a
+differentiable path $`U` of operators between Banach spaces is essentially bounded when $`\Psi` and
+$`U'` are ({forward}`TauCeti.memLp_top_deriv_of_comp_eq_id`).
 
 ## Main results
 
-* `TauCeti.eLpNorm_sub_add_eLpNorm_fderiv_sub_le`: the triangle inequality for the `W^{1,p}`
-  seminorm `‖u‖_{Lᵖ} + ‖Du‖_{Lᵖ}` of almost everywhere differentiable functions.
-* `TauCeti.eLpNorm_fderiv_apply_le`: the `Lᵖ` bound `‖∂ᵥ u‖_{Lᵖ} ≤ ‖v‖ ‖Du‖_{Lᵖ}` for a
-  directional derivative.
-* `LipschitzWith.eLpNorm_fderiv_apply_apply_le`: the `Lᵖ` bound for the directional derivative of
-  a `C¹` Lipschitz field of operators applied to a function.
-* `TauCeti.memLp_top_deriv_of_comp_eq_id`: the derivative of the pointwise inverse `Ψ` of a
-  differentiable path `U` of operators is essentially bounded when `Ψ` and `U'` are.
+* {forward}`TauCeti.eLpNorm_sub_add_eLpNorm_fderiv_sub_le`: the triangle inequality for the
+  $`W^{1,p}` seminorm $`\|u\|_{L^p} + \|Du\|_{L^p}` of almost everywhere differentiable functions.
+* {forward}`TauCeti.eLpNorm_fderiv_apply_le`: the $`L^p` bound
+  $`\|\partial_v u\|_{L^p} \le \|v\| \, \|Du\|_{L^p}` for a directional derivative.
+* {forward}`LipschitzWith.eLpNorm_fderiv_apply_apply_le`: the $`L^p` bound for the directional
+  derivative of a $`C^1` Lipschitz field of operators applied to a function.
+* {forward}`TauCeti.memLp_top_deriv_of_comp_eq_id`: the derivative of the pointwise inverse $`\Psi`
+  of a differentiable path $`U` of operators is essentially bounded when $`\Psi` and $`U'` are.
 -/
 
 public section
@@ -57,8 +62,8 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [MeasurableSpace E]
 
-/-- The `W^{1,p}` seminorm `‖u‖_{Lᵖ} + ‖Du‖_{Lᵖ}` of a difference of maps that are differentiable
-almost everywhere is at most the sum of their seminorms. -/
+/-- The $`W^{1,p}` seminorm $`\|u\|_{L^p} + \|Du\|_{L^p}` of a difference of maps that are
+differentiable almost everywhere is at most the sum of their seminorms. -/
 theorem eLpNorm_sub_add_eLpNorm_fderiv_sub_le {ν : Measure E} {q : ℝ≥0∞} (hq : 1 ≤ q)
     {u₁ u₂ : E → F} (hu₁ : ∀ᵐ x ∂ν, DifferentiableAt 𝕜 u₁ x)
     (hu₂ : ∀ᵐ x ∂ν, DifferentiableAt 𝕜 u₂ x) :
@@ -75,8 +80,8 @@ theorem eLpNorm_sub_add_eLpNorm_fderiv_sub_le {ν : Measure E} {q : ℝ≥0∞} 
           exact eLpNorm_sub_le hq
     _ = _ := by ring
 
-/-- The `Lᵖ` seminorm of the directional derivative `x ↦ Du(x) v` is at most `‖v‖` times the `Lᵖ`
-seminorm of the derivative `Du`. -/
+/-- The $`L^p` seminorm of the directional derivative $`x \mapsto Du(x)(v)` is at most $`\|v\|`
+times the $`L^p` seminorm of the derivative $`Du`. -/
 theorem eLpNorm_fderiv_apply_le {ν : Measure E} {u : E → F}
     (hu : AEStronglyMeasurable (fderiv 𝕜 u) ν) (v : E) (q : ℝ≥0∞) :
     eLpNorm (fun x ↦ fderiv 𝕜 u x v) q ν ≤ ‖v‖ₑ * eLpNorm (fderiv 𝕜 u) q ν := by
@@ -84,9 +89,10 @@ theorem eLpNorm_fderiv_apply_le {ν : Measure E} {u : E → F}
   · exact (ContinuousLinearMap.apply 𝕜 F v).continuous.comp_aestronglyMeasurable hu
   · exact ((fderiv 𝕜 u x).le_opENorm v).trans_eq (mul_comm _ _)
 
-/-- The derivative of the pointwise two-sided inverse `Ψ` of a path `U` of operators between Banach
-spaces, differentiable on an open set `s`, is essentially bounded on `s` when `Ψ` and `U'` are. The
-derivative is `-Ψ U' Ψ` by `TauCeti.hasDerivAt_of_comp_eq_id`. -/
+/-- The derivative of the pointwise two-sided inverse {lean}`Ψ` of a path {lean}`U` of operators
+between Banach spaces, differentiable on an open set {lean}`s`, is essentially bounded on {lean}`s`
+when {lean}`Ψ` and $`U'` are. The derivative is $`-\Psi U' \Psi` by
+{name}`TauCeti.hasDerivAt_of_comp_eq_id`. -/
 theorem memLp_top_deriv_of_comp_eq_id {H K : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [CompleteSpace H] [NormedAddCommGroup K] [NormedSpace ℝ K] {mu : Measure ℝ} {s : Set ℝ}
     (hs : IsOpen s) {U : ℝ → H →L[ℝ] K} {Ψ : ℝ → K →L[ℝ] H} (hU : DifferentiableOn ℝ U s)
@@ -119,8 +125,9 @@ variable {E F F' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace LipschitzWith
 
-/-- **The directional derivative of a Lipschitz field of operators on `Lᵖ`.** If
-`a : E → F →L[ℝ] F'` is `C¹` and `K`-Lipschitz, then `‖(∂ᵥ a) u‖_p ≤ K ‖v‖ ‖u‖_p`. -/
+/-- *The directional derivative of a Lipschitz field of operators on $`L^p`.* If
+{lean}`a : E → F →L[ℝ] F'` is $`C^1` and {lean}`K`-Lipschitz, then
+$`\|(\partial_v a) u\|_p \le K \|v\| \|u\|_p`. -/
 theorem eLpNorm_fderiv_apply_apply_le (haK : LipschitzWith K a) (ha : ContDiff ℝ 1 a) {u : E → F}
     (hu : AEStronglyMeasurable u μ) (v : E) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ fderiv ℝ a x v (u x)) p μ ≤ K * ‖v‖ₑ * eLpNorm u p μ := by

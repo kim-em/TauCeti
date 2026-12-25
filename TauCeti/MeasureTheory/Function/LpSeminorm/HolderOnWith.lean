@@ -12,23 +12,26 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder functions on a ball are in every `Lᵖ`
+# Hölder functions on a ball are in every $`L^p`
 
-Let `G` be `α`-Hölder with constant `K` on a ball `B(x₀, ρ)` of a proper metric space, with
-`α > 0`, and let `μ` be finite on compact sets. Then `G` is continuous on the ball and stays within
-`K ρ^α` of its value at the centre, so `G - G x₀` is a bounded measurable function on a set of
-finite measure.
+Let $`G` be $`\alpha`-Hölder with constant $`K` on a ball $`B(x_0, \rho)` of a proper metric space,
+with $`\alpha > 0`, and let $`\mu` be finite on compact sets. Then $`G` is continuous on the ball
+and stays within $`K \rho^{\alpha}` of its value at the centre, so $`G - G x_0` is a bounded
+measurable function on a set of finite measure.
 
 ## Main declarations
 
-* `TauCeti.MeasureTheory.memLp_sub_of_holderOnWith`: `G - G x₀` lies in every `Lᵖ(B)`, for every
-  measurable `B ⊆ B(x₀, ρ)`.
-* `TauCeti.MeasureTheory.setIntegral_ball_norm_sub_sq_le_of_holderOnWith`:
-  `∫_{B(x₀, ρ)} ‖G x₀ - G‖² ≤ μ(B(x₀, ρ)) (K ρ^α)²`.
-* `HolderOnWith.memLp_top`: a function Hölder with positive exponent on a bounded set `s` is
-  essentially bounded on every measurable `t ⊆ s`, for any measure.
+* {forward}`TauCeti.MeasureTheory.memLp_sub_of_holderOnWith`: $`G - G x_0` lies in every $`L^p(B)`,
+  for every measurable $`B \subseteq B(x_0, \rho)`.
+* {forward}`TauCeti.MeasureTheory.setIntegral_ball_norm_sub_sq_le_of_holderOnWith`:
+  $`\int_{B(x_0, \rho)} \|G(x_0) - G\|^2 \le \mu(B(x_0, \rho)) (K \rho^{\alpha})^2`.
+* {forward}`HolderOnWith.memLp_top`: a function Hölder with positive exponent on a bounded set $`s`
+  is essentially bounded on every measurable $`t \subseteq s`, for any measure.
 -/
 
 public section
@@ -45,8 +48,9 @@ open _root_.MeasureTheory
 variable {X E : Type*} [PseudoMetricSpace X] [ProperSpace X] [MeasurableSpace X]
   [OpensMeasurableSpace X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] [NormedAddCommGroup E]
 
-/-- On a measurable set `B` inside a ball `B(x₀, ρ)` on which `G` is `α`-Hölder with constant
-`K`, with `α > 0`, `G - G x₀` is bounded by `K ρ^α`, so it lies in every `Lᵖ(B)`. -/
+/-- On a measurable set {lean}`B` inside a ball $`B(x_0, \rho)` on which {lean}`G` is
+{lean}`α`-Hölder with constant {lean}`K`, with $`\alpha > 0`, $`G - G x_0` is bounded by
+$`K \rho^{\alpha}`, so it lies in every $`L^p(B)`. -/
 theorem memLp_sub_of_holderOnWith {B : Set X} (hB : MeasurableSet B) {x₀ : X} {ρ : ℝ}
     (hBρ : B ⊆ ball x₀ ρ) {α K : ℝ≥0} (hα : 0 < α) {G : X → E}
     (hGK : HolderOnWith K α G (ball x₀ ρ)) {p : ℝ≥0∞} :
@@ -59,8 +63,9 @@ theorem memLp_sub_of_holderOnWith {B : Set X} (hB : MeasurableSet B) {x₀ : X} 
   rw [← dist_eq_norm]
   exact hGK.dist_le_mul_rpow_of_mem_ball (hBρ hx)
 
-/-- A function `G` that is `α`-Hölder with constant `K` on `B(x₀, ρ)`, with `α > 0`, stays within
-`K ρ^α` of `G x₀`, so `∫_{B(x₀, ρ)} ‖G x₀ - G‖² ≤ μ(B(x₀, ρ)) (K ρ^α)²`. -/
+/-- A function {lean}`G` that is {lean}`α`-Hölder with constant {lean}`K` on $`B(x_0, \rho)`, with
+$`\alpha > 0`, stays within $`K \rho^{\alpha}` of {lean}`G x₀`, so
+$`\int_{B(x_0, \rho)} \|G(x_0) - G\|^2 \le \mu(B(x_0, \rho)) (K \rho^{\alpha})^2`. -/
 theorem setIntegral_ball_norm_sub_sq_le_of_holderOnWith {x₀ : X} {ρ : ℝ} {α K : ℝ≥0}
     (hα : 0 < α) {G : X → E} (hGK : HolderOnWith K α G (ball x₀ ρ)) :
     ∫ x in ball x₀ ρ, ‖G x₀ - G x‖ ^ 2 ∂μ ≤ μ.real (ball x₀ ρ) * (K * ρ ^ (α : ℝ)) ^ 2 := by
@@ -80,8 +85,9 @@ end MeasureTheory
 end TauCeti
 
 open MeasureTheory in
-/-- A function `α`-Hölder on a bounded set `s`, with `α > 0`, is continuous and bounded on `s`,
-so it is essentially bounded on every measurable `t ⊆ s`, for any measure `μ`. -/
+/-- A function {lean}`α`-Hölder on a bounded set {lean}`s`, with $`\alpha > 0`, is continuous and
+bounded on {lean}`s`, so it is essentially bounded on every measurable $`t \subseteq s`, for any
+measure {lean}`μ`. -/
 theorem HolderOnWith.memLp_top {X E : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
     {μ : Measure X} {K α : ℝ≥0} {f : X → E} {s t : Set X} (hf : HolderOnWith K α f s)

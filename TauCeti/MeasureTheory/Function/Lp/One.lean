@@ -9,23 +9,27 @@ public import Mathlib.MeasureTheory.Function.LpOrder
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Analysis.Normed.Order.PositiveLinearMap
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The constant one in `L∞`
+# The constant one in $`L^\infty`
 
-This file equips `L∞(μ)` with the class `1` of the constant function one, for any normed group
-with a distinguished element `1` and on an arbitrary measure space. Unlike
-`MeasureTheory.Lp.const`, the construction needs no finite-measure hypothesis because the
-essential supremum of a constant is always finite. Its norm is that of `1` unless `μ = 0`. In a
-real Banach space its integral is `μ.real univ • 1`, the total mass times `1`, which is zero when
-the mass is infinite.
+This file equips $`L^\infty(\mu)` with the class $`1` of the constant function one, for any normed
+group with a distinguished element $`1` and on an arbitrary measure space. Unlike
+{name}`MeasureTheory.Lp.const`, the construction needs no finite-measure hypothesis because the
+essential supremum of a constant is always finite. Its norm is that of $`1` unless $`\mu = 0`. In a
+real Banach space its integral is $`\mu(\operatorname{univ}) \cdot 1`, the total mass times $`1`,
+which is zero when the mass is infinite.
 
-Every real `L∞` class `f` satisfies `f ≤ ‖f‖ • 1` (`MeasureTheory.Lp.le_norm_smul_one`), so the
-constant one is an order unit, and a positive linear functional on `L∞` is controlled by its value
-at one; in particular it is continuous (`PositiveLinearMap.continuous_lpTop`). Conversely, a
-nonnegative class `f` satisfies `‖‖f‖ • 1 - f‖ ≤ ‖f‖`
-(`MeasureTheory.Lp.norm_norm_smul_one_sub_le_of_nonneg`), which tests positivity of a functional
-bounded by its value at one.
+Every real $`L^\infty` class $`f` satisfies $`f \le \|f\| \cdot 1`
+({forward}`MeasureTheory.Lp.le_norm_smul_one`), so the constant one is an order unit, and a positive
+linear functional on $`L^\infty` is controlled by its value at one; in particular it is continuous
+({forward}`PositiveLinearMap.continuous_lpTop`). Conversely, a nonnegative class $`f` satisfies
+$`\|\|f\| \cdot 1 - f\| \le \|f\|`
+({forward}`MeasureTheory.Lp.norm_norm_smul_one_sub_le_of_nonneg`), which tests positivity of a
+functional bounded by its value at one.
 -/
 
 public section
@@ -38,33 +42,33 @@ namespace MeasureTheory.Lp
 
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E] [One E]
 
-/-- The class of the constant function one, as an element of `L∞(μ)`. -/
+/-- The class of the constant function one, as an element of $`L^\infty(\mu)`. -/
 instance inftyOne : One (Lp E ∞ μ) where
   one := (memLp_top_const (1 : E)).toLp fun _ => 1
 
-/-- The constant one of `L∞(μ)` is the class of the constant function one. -/
+/-- The constant one of $`L^\infty(\mu)` is the class of the constant function one. -/
 theorem one_def : (1 : Lp E ∞ μ) = (memLp_top_const (1 : E)).toLp fun _ => 1 :=
   rfl
 
-/-- The representative of `1 : L∞(μ)` is almost everywhere the constant function one. -/
+/-- The representative of $`1 \in L^\infty(\mu)` is almost everywhere the constant function one. -/
 theorem coeFn_one : ((1 : Lp E ∞ μ) : α → E) =ᵐ[μ] 1 :=
   MemLp.coeFn_toLp (memLp_top_const (1 : E))
 
-/-- On a nonzero measure, the norm of `1 : L∞(μ)` is that of `1`. -/
+/-- On a nonzero measure, the norm of $`1 \in L^\infty(\mu)` is that of $`1`. -/
 theorem norm_one_of_ne_zero (hμ : μ ≠ 0) : ‖(1 : Lp E ∞ μ)‖ = ‖(1 : E)‖ := by
   rw [one_def, norm_toLp, eLpNorm_exponent_top aestronglyMeasurable_const,
     eLpNormEssSup_const _ hμ, toReal_eNorm]
 
-/-- The integral of the constant one of `L∞(μ)` is the total mass `μ.real univ` times `1`; like
-`MeasureTheory.integral_const`, it vanishes when the mass is infinite. -/
+/-- The integral of the constant one of $`L^\infty(\mu)` is the total mass {lean}`μ.real Set.univ`
+times $`1`; like {name}`MeasureTheory.integral_const`, it vanishes when the mass is infinite. -/
 @[simp]
 theorem integral_one [NormedSpace ℝ E] [CompleteSpace E] :
     ∫ x, (1 : Lp E ∞ μ) x ∂μ = μ.real Set.univ • (1 : E) := by
   simp [integral_congr_ae coeFn_one]
 
-/-- Every real `L∞` class lies below its norm times the constant one. With the lemmas of
-`TauCeti/Analysis/Normed/Order/PositiveLinearMap.lean`, this bounds and makes continuous every
-positive linear functional on `L∞`. -/
+/-- Every real $`L^\infty` class lies below its norm times the constant one. With the lemmas of
+{module}`TauCeti.Analysis.Normed.Order.PositiveLinearMap`, this bounds and makes continuous every
+positive linear functional on $`L^\infty`. -/
 theorem le_norm_smul_one (f : Lp ℝ ∞ μ) : f ≤ ‖f‖ • 1 := by
   rw [← Lp.coeFn_le]
   filter_upwards [Lp.ae_norm_le_norm_top f, Lp.coeFn_smul ‖f‖ (1 : Lp ℝ ∞ μ),
@@ -72,7 +76,9 @@ theorem le_norm_smul_one (f : Lp ℝ ∞ μ) : f ≤ ‖f‖ • 1 := by
   rw [hs, Pi.smul_apply, h1, Pi.one_apply, smul_eq_mul, mul_one]
   exact (Real.le_norm_self _).trans hx
 
-/-- A nonnegative real `L∞` class `f` lies within `‖f‖` of `‖f‖` times the constant one. -/
+/-- A nonnegative real $`L^\infty` class {lean}`f` lies within $`\|f\|` of $`\|f\|` times the
+constant one.
+-/
 theorem norm_norm_smul_one_sub_le_of_nonneg {f : Lp ℝ ∞ μ} (hf : 0 ≤ f) :
     ‖‖f‖ • 1 - f‖ ≤ ‖f‖ := by
   refine Lp.norm_le_of_ae_bound_top (norm_nonneg f) ?_
@@ -90,7 +96,7 @@ namespace PositiveLinearMap
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
 
-/-- A positive linear functional on real `L∞` is continuous. -/
+/-- A positive linear functional on real $`L^\infty` is continuous. -/
 theorem continuous_lpTop (M : MeasureTheory.Lp ℝ ∞ μ →ₚ[ℝ] ℝ) : Continuous M :=
   continuous_of_forall_le_norm_smul M MeasureTheory.Lp.le_norm_smul_one
 

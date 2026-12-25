@@ -9,13 +9,17 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.Analysis.Matrix.MeasurableSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the sign of a change of frame
 
-The sign `TauCeti.frameSign (σ x) (τ x)` of the change of frame between two measurable fields of
-frames is measurable (`Measurable.frameSign`): it is read off from the overlap determinant
-`det (⟪σ x i, τ x j⟫)`, a polynomial in measurable inner products.
+The sign $`\operatorname{frameSign}(\sigma(x), \tau(x))` of the change of frame between two
+measurable fields of frames is measurable ({forward}`Measurable.frameSign`): it is read off from the
+overlap determinant $`\det(\langle \sigma(x)(i), \tau(x)(j) \rangle)`, a polynomial in measurable
+inner products.
 -/
 
 public section

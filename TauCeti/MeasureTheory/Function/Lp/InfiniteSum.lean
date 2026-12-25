@@ -12,52 +12,59 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Infinite sums in `Lᵖ`: pointwise behaviour and absolutely convergent series in `L^r`
+# Infinite sums in $`L^p`: pointwise behaviour and absolutely convergent series in $`L^r`
 
-If a family `u` in `Lᵖ` has sum `v` in the `Lᵖ` norm, then `‖v x‖ₑ ≤ ∑' i, ‖u i x‖ₑ` at almost
-every point. Unlike `MeasureTheory.Lp.hasSum_coeFn_tsum`, this needs neither a countable index
-type nor summability of the norms `‖u i‖`: it only uses that some sequence of finite partial sums
-converges to `v` almost everywhere. A typical use is a sum of functions with disjoint supports in
-`L²`, whose norms are square-summable but need not be summable.
+If a family $`u` in $`L^p` has sum $`v` in the $`L^p` norm, then
+$`\|v(x)\|_e \le \sum_i \|u(i, x)\|_e` at almost every point. Unlike
+{name}`MeasureTheory.Lp.hasSum_coeFn_tsum`, this needs neither a countable index type nor
+summability of the norms $`\|u i\|`: it only uses that some sequence of finite partial sums
+converges to $`v` almost everywhere. A typical use is a sum of functions with disjoint supports in
+$`L^2`, whose norms are square-summable but need not be summable.
 
-Countably many integrable functions with summable `L¹` norms have an absolutely convergent
+Countably many integrable functions with summable $`L^1` norms have an absolutely convergent
 pointwise series at almost every point. In the other direction, nonnegative functions whose partial
 sums are dominated by one integrable function have summable integrals.
 
-Conversely, a series `∑ᵢ xᵢ` of `Lᵖ` functions whose `L^r` seminorms are summable has a sum `v` in
-the Banach space `L^r`, even though the `xᵢ` are a priori elements of a different space `Lᵖ`, and
-the tails of the series obey `‖v - ∑_{i ∈ s} xᵢ‖_{L^r} ≤ ∑_{i ∉ s} ‖xᵢ‖_{L^r}`.
+Conversely, a series $`\sum_i x_i` of $`L^p` functions whose $`L^r` seminorms are summable has a sum
+$`v` in the Banach space $`L^r`, even though the $`x_i` are a priori elements of a different space
+$`L^p`, and the tails of the series obey
+$`\|v - \sum_{i \in s} x_i\|_{L^r} \le \sum_{i \notin s} \|x_i\|_{L^r}`.
 
-For `1 ≤ p < ∞`, cutting an `Lᵖ` function off to countably many pairwise disjoint measurable pieces
-covering almost every point where it does not vanish decomposes it as a sum in `Lᵖ`, by dominated
-convergence.
+For $`1 \le p < \infty`, cutting an $`L^p` function off to countably many pairwise disjoint
+measurable pieces covering almost every point where it does not vanish decomposes it as a sum in
+$`L^p`, by dominated convergence.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.ae_enorm_le_tsum_enorm_of_hasSum`: the pointwise bound.
-* `MeasureTheory.Lp.ae_eq_of_hasSum_of_ae_hasSum`: for a countable family, the sum in `Lᵖ`
-  agrees almost everywhere with the pointwise sum, wherever the latter exists.
-* `MeasureTheory.Lp.ae_hasSum_of_hasSum`: for a countable family in `Lᵖ` with sum `v` and
-  summable `Lᵖ` norms, the pointwise series converges absolutely to `v` almost everywhere.
-* `MeasureTheory.ae_summable_norm_of_summable_integral_norm`: countably many integrable functions
-  with summable `L¹` norms have an almost everywhere absolutely convergent pointwise series.
-* `MeasureTheory.ae_summable_of_summable_integral`: the same for almost everywhere nonnegative real
-  functions with summable integrals.
-* `MeasureTheory.summable_integral_of_ae_sum_range_le`: almost everywhere nonnegative real functions
-  whose partial sums are dominated by one integrable function have summable integrals.
-* `MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`: a series of `Lᵖ` functions whose `L^r`
-  seminorms are summable has a sum in `L^r`, with the tail bound
-  `‖v - ∑_{i ∈ s} xᵢ‖_{L^r} ≤ ∑_{i ∉ s} ‖xᵢ‖_{L^r}`.
-* `MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`: a sum in `L^r` agrees almost
-  everywhere with a limit in `Lᵖ` of partial sums along an exhausting sequence of finite sets.
-* `MeasureTheory.MemLp.hasSum_toLp_indicator`: for `1 ≤ p < ∞`, a function in `Lᵖ` is the sum in
-  `Lᵖ` of its cut-offs to countably many disjoint pieces covering almost every point of its
-  support.
-* `CompactlySupportedContinuousMap.ae_hasSum_of_hasSum_toLp`: for a countable family of compactly
-  supported continuous functions whose `Lᵖ` classes sum to `v` with summable `Lᵖ` norms, the
-  pointwise series converges absolutely to `v` almost everywhere.
+* {forward}`MeasureTheory.Lp.ae_enorm_le_tsum_enorm_of_hasSum`: the pointwise bound.
+* {forward}`MeasureTheory.Lp.ae_eq_of_hasSum_of_ae_hasSum`: for a countable family, the sum in
+  $`L^p` agrees almost everywhere with the pointwise sum, wherever the latter exists.
+* {forward}`MeasureTheory.Lp.ae_hasSum_of_hasSum`: for a countable family in $`L^p` with sum $`v`
+  and summable $`L^p` norms, the pointwise series converges absolutely to $`v` almost everywhere.
+* {forward}`MeasureTheory.ae_summable_norm_of_summable_integral_norm`: countably many integrable
+  functions with summable $`L^1` norms have an almost everywhere absolutely convergent pointwise
+  series.
+* {forward}`MeasureTheory.ae_summable_of_summable_integral`: the same for almost everywhere
+  nonnegative real functions with summable integrals.
+* {forward}`MeasureTheory.summable_integral_of_ae_sum_range_le`: almost everywhere nonnegative real
+  functions whose partial sums are dominated by one integrable function have summable integrals.
+* {forward}`MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`: a series of $`L^p` functions whose
+  $`L^r` seminorms are summable has a sum in $`L^r`, with the tail bound
+  $`\|v - \sum_{i \in s} x_i\|_{L^r} \le \sum_{i \notin s} \|x_i\|_{L^r}`.
+* {forward}`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`: a sum in $`L^r` agrees
+  almost everywhere with a limit in $`L^p` of partial sums along an exhausting sequence of finite
+  sets.
+* {forward}`MeasureTheory.MemLp.hasSum_toLp_indicator`: for $`1 \le p < \infty`, a function in
+  $`L^p` is the sum in $`L^p` of its cut-offs to countably many disjoint pieces covering almost
+  every point of its support.
+* {forward}`CompactlySupportedContinuousMap.ae_hasSum_of_hasSum_toLp`: for a countable family of
+  compactly supported continuous functions whose $`L^p` classes sum to $`v` with summable $`L^p`
+  norms, the pointwise series converges absolutely to $`v` almost everywhere.
 -/
 
 public section
@@ -72,8 +79,8 @@ namespace Lp
 variable {α E κ : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- If a family `u` in `Lᵖ` has sum `v`, then at almost every point the extended norm of `v` is at
-most the sum of the extended norms of the `u i`. -/
+/-- If a family {lean}`u` in $`L^p` has sum {lean}`v`, then at almost every point the extended norm
+of {lean}`v` is at most the sum of the extended norms of the $`u(i)`. -/
 theorem ae_enorm_le_tsum_enorm_of_hasSum {u : κ → Lp E p μ} {v : Lp E p μ} (h : HasSum u v) :
     ∀ᵐ x ∂μ, ‖v x‖ₑ ≤ ∑' i, ‖u i x‖ₑ := by
   -- A summable family in the metric space `Lᵖ` has countable support, so we may sum over it.
@@ -88,8 +95,9 @@ theorem ae_enorm_le_tsum_enorm_of_hasSum {u : κ → Lp E p μ} {v : Lp E p μ} 
   exact (eNorm_sum_le _ _).trans <| (_root_.sum_le_tsum _).trans <|
     tsum_comp_le_tsum_of_injective Subtype.val_injective fun i => ‖u i x‖ₑ
 
-/-- If a countable family `u` in `Lᵖ` has sum `v`, and at almost every point the values `u i x`
-have sum `g x`, then `v = g` almost everywhere: the `Lᵖ` sum agrees with the pointwise sum. -/
+/-- If a countable family {lean}`u` in $`L^p` has sum {lean}`v`, and at almost every point the
+values $`u(i, x)` have sum $`g(x)`, then $`v = g` almost everywhere: the $`L^p` sum agrees with the
+pointwise sum. -/
 theorem ae_eq_of_hasSum_of_ae_hasSum [Countable κ] {u : κ → Lp E p μ} {v : Lp E p μ}
     {g : α → E} (h : HasSum u v) (hg : ∀ᵐ x ∂μ, HasSum (fun i ↦ u i x) (g x)) :
     v =ᵐ[μ] g := by
@@ -100,8 +108,8 @@ theorem ae_eq_of_hasSum_of_ae_hasSum [Countable κ] {u : κ → Lp E p μ} {v : 
   simp only [hxsum] at hx
   exact tendsto_nhds_unique hx (hgx.comp hS)
 
-/-- If a countable family `u` in `Lᵖ` has sum `v` with summable `Lᵖ` norms, then at almost every
-point `x` the pointwise series `u i x` converges absolutely to `v x`. -/
+/-- If a countable family {lean}`u` in $`L^p` has sum {lean}`v` with summable $`L^p` norms, then at
+almost every point $`x` the pointwise series $`u(i, x)` converges absolutely to $`v(x)`. -/
 theorem ae_hasSum_of_hasSum [Countable κ] {u : κ → Lp E p μ} {v : Lp E p μ}
     (hsum : HasSum u v) (hnorm : Summable fun i => ‖u i‖) :
     ∀ᵐ x ∂μ, HasSum (fun i => u i x) (v x) ∧ Summable fun i => ‖u i x‖ := by
@@ -120,8 +128,8 @@ end Lp
 variable {α ι F : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup F]
   {p r : ℝ≥0∞} [Fact (1 ≤ r)]
 
-/-- If countably many integrable functions have summable `L¹` norms `∫ ‖f i‖`, then the pointwise
-series `∑ᵢ ‖f i x‖` converges at almost every point. -/
+/-- If countably many integrable functions have summable $`L^1` norms $`\int \|f(i)\|`, then the
+pointwise series $`\sum_i \|f(i, x)\|` converges at almost every point. -/
 theorem ae_summable_norm_of_summable_integral_norm [Countable ι] {f : ι → α → F}
     (hf : ∀ i, Integrable (f i) μ) (hs : Summable fun i ↦ ∫ x, ‖f i x‖ ∂μ) :
     ∀ᵐ x ∂μ, Summable fun i ↦ ‖f i x‖ := by
@@ -131,7 +139,7 @@ theorem ae_summable_norm_of_summable_integral_norm [Countable ι] {f : ι → α
   exact ENNReal.ofReal_ne_top
 
 /-- If countably many almost everywhere nonnegative integrable real functions have summable
-integrals, then the pointwise series `∑ᵢ f i x` converges at almost every point. -/
+integrals, then the pointwise series $`\sum_i f(i, x)` converges at almost every point. -/
 theorem ae_summable_of_summable_integral [Countable ι] {f : ι → α → ℝ} (hf0 : ∀ i, 0 ≤ᵐ[μ] f i)
     (hf : ∀ i, Integrable (f i) μ) (hs : Summable fun i ↦ ∫ x, f i x ∂μ) :
     ∀ᵐ x ∂μ, Summable fun i ↦ f i x := by
@@ -139,8 +147,8 @@ theorem ae_summable_of_summable_integral [Countable ι] {f : ι → α → ℝ} 
     filter_upwards [hf0 i] with x hx using (Real.norm_of_nonneg hx).symm
   filter_upwards [ae_summable_norm_of_summable_integral_norm hf hs'] with x hx using hx.of_norm
 
-/-- If the partial sums of almost everywhere nonnegative real functions `f i` are dominated almost
-everywhere by one integrable function `G`, then the integrals `∫ f i` are summable. -/
+/-- If the partial sums of almost everywhere nonnegative real functions $`f(i)` are dominated almost
+everywhere by one integrable function {lean}`G`, then the integrals $`\int f(i)` are summable. -/
 theorem summable_integral_of_ae_sum_range_le {f : ℕ → α → ℝ}
     (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hf0 : ∀ i, 0 ≤ᵐ[μ] f i) {G : α → ℝ}
     (hG : Integrable G μ) (hsum : ∀ n, ∀ᵐ x ∂μ, ∑ i ∈ Finset.range n, f i x ≤ G x) :
@@ -155,10 +163,11 @@ theorem summable_integral_of_ae_sum_range_le {f : ℕ → α → ℝ}
   rw [← integral_finsetSum _ fun i _ ↦ hint i]
   exact integral_mono_ae (integrable_finsetSum _ fun i _ ↦ hint i) hG (hsum n)
 
-/-- **Absolutely convergent series in `L^r`.** If `xᵢ ∈ Lᵖ(μ)` have summable `L^r` seminorms, then
-`∑ᵢ xᵢ` has a sum `v` in `L^r(μ)`: for every finite set `s` of indices,
-`‖v - ∑_{i ∈ s} xᵢ‖_{L^r} ≤ ∑_{i ∉ s} ‖xᵢ‖_{L^r}`, and
-`‖∑_{i ∈ t} xᵢ - ∑_{i ∈ s} xᵢ‖_{L^r} → ‖v - ∑_{i ∈ s} xᵢ‖_{L^r}` as the finite set `t` grows. -/
+/-- *Absolutely convergent series in $`L^r`.* If $`x_i \in L^p(\mu)` have summable $`L^r` seminorms,
+then $`\sum_i x_i` has a sum $`v` in $`L^r(\mu)`: for every finite set $`s` of indices,
+$`\|v - \sum_{i \in s} x_i\|_{L^r} \le \sum_{i \notin s} \|x_i\|_{L^r}`, and
+$`\|\sum_{i \in t} x_i - \sum_{i \in s} x_i\|_{L^r} \to \|v - \sum_{i \in s} x_i\|_{L^r}` as the
+finite set $`t` grows. -/
 theorem exists_eLpNorm_sub_sum_le_tsum_compl [CompleteSpace F] {x : ι → Lp F p μ}
     (hx : ∑' i, eLpNorm (x i) r μ ≠ ∞) :
     ∃ v : Lp F r μ,
@@ -193,10 +202,10 @@ theorem exists_eLpNorm_sub_sum_le_tsum_compl [CompleteSpace F] {x : ι → Lp F 
     refine hlim.congr fun t ↦ ?_
     rw [eLpNorm_congr_ae ((hcoe t).sub (hcoe s) |>.trans (Lp.coeFn_sub _ _).symm), ← Lp.eNorm_def]
 
-/-- **A sum in `L^r` agrees with a limit in `Lᵖ` of its partial sums.** If the partial sums
-`∑_{i ∈ s} gᵢ` of `gᵢ ∈ Lᵖ(μ)` converge to `U` in `L^r(μ)` along the finite sets `s` of indices,
-and along an exhausting sequence `sₙ` of finite sets they converge to `v` in `Lᵖ(μ)`, then `U = v`
-almost everywhere: both limits are limits in measure. -/
+/-- *A sum in $`L^r` agrees with a limit in $`L^p` of its partial sums.* If the partial sums
+$`\sum_{i \in s} g_i` of $`g_i \in L^p(\mu)` converge to {lean}`U` in $`L^r(\mu)` along the finite
+sets {lean}`s` of indices, and along an exhausting sequence $`s_n` of finite sets they converge to
+{lean}`v` in $`L^p(\mu)`, then $`U = v` almost everywhere: both limits are limits in measure. -/
 theorem ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum [Fact (1 ≤ p)] {g : ι → Lp F p μ}
     {U : Lp F r μ}
     (hU : Tendsto (fun s : Finset ι ↦ eLpNorm (⇑U - ⇑(∑ i ∈ s, g i)) r μ) atTop (𝓝 0))
@@ -215,8 +224,8 @@ open Function
 variable {α E ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   {p : ℝ≥0∞} {f : α → E} {s : ι → Set α}
 
-/-- Cutting `f` off to the union of finitely many pairwise disjoint null-measurable sets gives the
-sum of its cut-offs to these sets, in `Lᵖ`. -/
+/-- Cutting {lean}`f` off to the union of finitely many pairwise disjoint null-measurable sets gives
+the sum of its cut-offs to these sets, in $`L^p`. -/
 theorem sum_toLp_indicator (hf : MemLp f p μ)
     (hs : ∀ i, NullMeasurableSet (s i) μ) (hd : Pairwise (Disjoint on s)) (F : Finset ι) :
     ∑ i ∈ F, (hf.indicator (hs i)).toLp ((s i).indicator f) =
@@ -228,9 +237,10 @@ theorem sum_toLp_indicator (hf : MemLp f p μ)
   rw [hx, Finset.indicator_biUnion_apply F s (hd.set_pairwise _), Finset.sum_apply]
   exact Finset.sum_congr rfl fun i hi ↦ hxi ⟨i, hi⟩
 
-/-- **Decomposition of an `Lᵖ` function along a countable partition**, for `1 ≤ p < ∞`. If pairwise
-disjoint null-measurable sets `sᵢ` cover almost every point where `f` does not vanish, the classes
-of the cut-offs of `f` to the `sᵢ` sum to the class of `f` in `Lᵖ`. -/
+/-- *Decomposition of an $`L^p` function along a countable partition*, for $`1 \le p < \infty`. If
+pairwise disjoint null-measurable sets $`s_i` cover almost every point where {lean}`f` does not
+vanish, the classes of the cut-offs of {lean}`f` to the $`s_i` sum to the class of {lean}`f` in
+$`L^p`. -/
 theorem hasSum_toLp_indicator [Countable ι] [Fact (1 ≤ p)] (hf : MemLp f p μ) (hp : p ≠ ∞)
     (hs : ∀ i, NullMeasurableSet (s i) μ) (hd : Pairwise (Disjoint on s))
     (hcov : ∀ᵐ x ∂μ, f x ≠ 0 → x ∈ ⋃ i, s i) :
@@ -256,9 +266,9 @@ namespace CompactlySupportedContinuousMap
 open MeasureTheory
 open scoped CompactlySupported
 
-/-- If a countable family of compactly supported continuous functions has sum `v` in `Lᵖ` with
-summable `Lᵖ` norms, then at almost every point `t` the pointwise series `ψ i t` converges
-absolutely to `v t`. -/
+/-- If a countable family of compactly supported continuous functions has sum {lean}`v` in $`L^p`
+with summable $`L^p` norms, then at almost every point $`t` the pointwise series $`\psi i t`
+converges absolutely to $`v(t)`. -/
 theorem ae_hasSum_of_hasSum_toLp {X E ι : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [NormedAddCommGroup E] {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
     [Countable ι] {p : ℝ≥0∞} [Fact (1 ≤ p)] (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E]

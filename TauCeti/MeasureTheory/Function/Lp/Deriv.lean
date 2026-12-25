@@ -9,19 +9,24 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of `Lᵖ`-valued functions and pointwise derivatives
+# Derivatives of $`L^p`-valued functions and pointwise derivatives
 
-Let `F s ∈ Lᵖ` be represented by `f s` for `s` near `t`. If `F` has derivative `F'` at `t` in
-`Lᵖ`, and almost every `s ↦ f s r` has derivative `f' t r` at `t`, then `F'` is represented by
-`f' t`: the `Lᵖ` difference quotients converge in measure, so a subsequence converges almost
-everywhere, and its pointwise limit is the classical derivative. This is the converse direction
-of `TauCeti.hasDerivAt_Lp_top_of_ae_eq`, and needs no uniformity.
+Let $`F s \in L^p` be represented by $`f(s)` for $`s` near $`t`. If $`F` has derivative $`F'` at
+$`t` in $`L^p`, and almost every $`s \mapsto f s r` has derivative $`f'(t, r)` at $`t`, then $`F'`
+is represented by $`f'(t)`: the $`L^p` difference quotients converge in measure, so a subsequence
+converges almost everywhere, and its pointwise limit is the classical derivative. This is the
+converse direction of
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Linfty.Deriv")}`TauCeti.hasDerivAt_Lp_top_of_ae_eq`,
+and needs no uniformity.
 
 ## Main results
 
-* `TauCeti.ae_eq_of_hasDerivAt_Lp`: the derivative of `F` in `Lᵖ` is represented by the
+* {forward}`TauCeti.ae_eq_of_hasDerivAt_Lp`: the derivative of $`F` in $`L^p` is represented by the
   pointwise derivative of its representatives.
 -/
 
@@ -36,9 +41,10 @@ variable {α E : Type*} {m : MeasurableSpace α} [NormedAddCommGroup E] [NormedS
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {ν : Measure α} {f f' : ℝ → α → E} {t : ℝ} {F : ℝ → Lp E p ν}
   {F' : Lp E p ν}
 
-/-- **The `Lᵖ` derivative is the pointwise derivative.** Let the classes `F s ∈ Lᵖ` be
-represented by `f s` for `s` near `t`, and let almost every `s ↦ f s r` have derivative `f' t r`
-at `t`. If `F` has derivative `F'` at `t`, then `F'` is represented by `f' t`. -/
+/-- *The $`L^p` derivative is the pointwise derivative.* Let the classes $`F s \in L^p` be
+represented by $`f(s)` for $`s` near {lean}`t`, and let almost every $`s \mapsto f s r` have
+derivative $`f'(t, r)` at {lean}`t`. If {lean}`F` has derivative {lean}`F'` at {lean}`t`, then
+{lean}`F'` is represented by {lean}`f' t`. -/
 theorem ae_eq_of_hasDerivAt_Lp (hF : HasDerivAt F F' t) (hFf : ∀ᶠ s in 𝓝 t, F s =ᵐ[ν] f s)
     (hf : ∀ᵐ r ∂ν, HasDerivAt (f · r) (f' t r) t) : F' =ᵐ[ν] f' t := by
   -- The difference quotients converge to `F'` in `Lᵖ`, hence in measure, so they converge almost

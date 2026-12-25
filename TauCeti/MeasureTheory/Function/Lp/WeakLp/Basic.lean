@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Interpolation.Lorentz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normed weak Lebesgue space
 
-For `1 < p < ∞`, the real interpolation space `(L¹, L^∞)_{1 - 1/p, ∞}` realizes weak `Lᵖ`.
-Its elements are represented by a.e. equivalence classes of functions. Its norm dominates the
-weak Lorentz gauge and is bounded above by `p/(p - 1)` times that gauge. The identification uses
-`CompatibleCouple.exists_mem_kMethod_lebesgue_one_top_iff_memLorentz`. The norm formula uses
-the interpolation formula derived from `CompatibleCouple.ofReal_kFunctional_l1Linfty`.
+For $`1 < p < \infty`, the real interpolation space $`(L^1, L^{\infty})_{1 - 1/p, \infty}` realizes
+weak $`L^p`. Its elements are represented by a.e. equivalence classes of functions. Its norm
+dominates the weak Lorentz gauge and is bounded above by $`p/(p - 1)` times that gauge. The
+identification uses
+{name (full := TauCeti.CompatibleCouple.exists_mem_kMethod_lebesgue_one_top_iff_memLorentz)}`CompatibleCouple.exists_mem_kMethod_lebesgue_one_top_iff_memLorentz`.
+The norm formula uses the interpolation formula derived from
+{name (full := TauCeti.CompatibleCouple.ofReal_kFunctional_l1Linfty)}`CompatibleCouple.ofReal_kFunctional_l1Linfty`.
 
 ## Main declarations
 
-* `TauCeti.WeakLp`: weak Lebesgue space as the real interpolation space of `L¹` and `L^∞`.
-* `TauCeti.WeakLp.exists_ae_eq_iff_memLorentz`: identification with the weak Lorentz class.
-* `TauCeti.MemLorentz.toWeakLp`: construct a weak Lebesgue space element from a function.
-* `TauCeti.WeakLp.eNorm_eq_iSup_integratedDecreasingRearrangement`: the norm as a supremum
+* {forward}`TauCeti.WeakLp`: weak Lebesgue space as the real interpolation space of $`L^1` and
+  $`L^{\infty}`.
+* {forward}`TauCeti.WeakLp.exists_ae_eq_iff_memLorentz`: identification with the weak Lorentz class.
+* {forward}`TauCeti.MemLorentz.toWeakLp`: construct a weak Lebesgue space element from a function.
+* {forward}`TauCeti.WeakLp.eNorm_eq_iSup_integratedDecreasingRearrangement`: the norm as a supremum
   of weighted integrals
   of the decreasing rearrangement.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, Theorems 5.2.1 and 5.3.1.
-  <https://doi.org/10.1007/978-3-642-66451-9>
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+  {url}`https://doi.org/10.1007/978-3-642-66451-9`
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Definitions 3.6 and 3.19 and Lemma 3.20.
-  <https://resolver.tudelft.nl/uuid:fbb37593-56dd-46ce-af07-92689af74d77>
+  {url}`https://resolver.tudelft.nl/uuid:fbb37593-56dd-46ce-af07-92689af74d77`
 -/
 
 public noncomputable section
@@ -47,8 +53,8 @@ open CompatibleCouple
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ}
 
-/-- Weak `Lᵖ` for `1 < p`, with the norm from real interpolation of `(L¹, L^∞)`.
-The interpolation parameter is `1 - p⁻¹`. -/
+/-- Weak $`L^p` for $`1 < p`, with the norm from real interpolation of $`(L^1, L^{\infty})`.
+The interpolation parameter is $`1 - p^{-1}`. -/
 abbrev WeakLp (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (p : ℝ)
     (μ : Measure α) := (lebesgue ℝ E μ 1 ∞).KMethodSpace (1 - p⁻¹) ∞
 
@@ -59,7 +65,7 @@ def toAEEqFun : WeakLp E p μ →ₗ[ℝ] α →ₘ[μ] E :=
   (L1AddLinfty.toAEEqFun ℝ).comp
     ((lebesgue ℝ E μ 1 ∞).sumSpaceEmbed.toLinearMap.comp KMethodSpace.toSumₗ)
 
-/-- The representative of a weak `Lᵖ` element comes from its image in the sum space. -/
+/-- The representative of a weak $`L^p` element comes from its image in the sum space. -/
 theorem toAEEqFun_apply (u : WeakLp E p μ) :
     toAEEqFun u = L1AddLinfty.toAEEqFun ℝ
       ((lebesgue ℝ E μ 1 ∞).sumSpaceEmbed (KMethodSpace.toSumₗ u)) := by
@@ -91,8 +97,8 @@ private theorem inverse_exponent_eq (hp : 0 < p) :
     (ENNReal.ofReal p)⁻¹ = ENNReal.ofReal (1 - (1 - p⁻¹)) := by
   rw [sub_sub_cancel, ENNReal.ofReal_inv_of_pos hp]
 
-/-- A function belongs to weak `Lᵖ` exactly when it is a representative of an element of
-`WeakLp`. This identifies the bundled normed space with the weak Lorentz class. -/
+/-- A function belongs to weak $`L^p` exactly when it is a representative of an element of
+{name}`WeakLp`. This identifies the bundled normed space with the weak Lorentz class. -/
 theorem exists_ae_eq_iff_memLorentz (hp : 1 < p) {f : α → E} :
     (∃ u : WeakLp E p μ, ⇑(toAEEqFun u) =ᵐ[μ] f) ↔ MemLorentz f (ENNReal.ofReal p) ∞ μ := by
   rw [← exists_mem_kMethod_lebesgue_one_top_iff_memLorentz (𝕜 := ℝ)
@@ -102,7 +108,7 @@ theorem exists_ae_eq_iff_memLorentz (hp : 1 < p) {f : α → E} :
         simpa only [toAEEqFun_apply] using hu⟩,
     fun ⟨v, hv, hf⟩ ↦ ⟨KMethodSpace.mk v hv, by simpa only [toAEEqFun_mk] using hf⟩⟩
 
-/-- The interpolation norm is the Marcinkiewicz norm for the power gauge `t ^ (1 - 1/p)`. -/
+/-- The interpolation norm is the Marcinkiewicz norm for the power gauge $`t^{1 - 1/p}`. -/
 theorem eNorm_eq_iSup_integratedDecreasingRearrangement (u : WeakLp E p μ) :
     ‖u‖ₑ = ⨆ t > 0, ENNReal.ofReal (t ^ (p⁻¹ - 1)) *
       μ.integratedDecreasingRearrangement (‖(toAEEqFun u) ·‖ₑ) t := by
@@ -117,7 +123,7 @@ theorem eLorentzNorm_le_eNorm (hp : 1 < p) (u : WeakLp E p μ) :
   exact eLorentzNorm_le_kMethodENorm_lebesgue_one_top (interpolationParameter_mem_Ioo hp)
     (inverse_exponent_eq (zero_lt_one.trans hp)) Filter.EventuallyEq.rfl
 
-/-- The bundled norm is bounded by `p / (p - 1)` times the weak Lorentz gauge. -/
+/-- The bundled norm is bounded by $`p / (p - 1)` times the weak Lorentz gauge. -/
 theorem eNorm_le_mul_eLorentzNorm (hp : 1 < p) (u : WeakLp E p μ) :
     ‖u‖ₑ ≤ ENNReal.ofReal (p / (p - 1)) * eLorentzNorm (toAEEqFun u) (ENNReal.ofReal p) ∞ μ := by
   rw [KMethodSpace.eNorm_eq_kMethodENorm, toAEEqFun_apply u]
@@ -136,12 +142,12 @@ namespace TauCeti.MemLorentz
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure α} {p : ℝ} {f : α → E}
 
-/-- Bundle a function in the weak Lorentz class as an element of weak `Lᵖ`. -/
+/-- Bundle a function in the weak Lorentz class as an element of weak $`L^p`. -/
 def toWeakLp (hf : MemLorentz f (ENNReal.ofReal p) ∞ μ) (hp : 1 < p) :
     TauCeti.WeakLp E p μ :=
   ((TauCeti.WeakLp.exists_ae_eq_iff_memLorentz hp).2 hf).choose
 
-/-- The representative of the bundled weak `Lᵖ` element agrees almost everywhere with the
+/-- The representative of the bundled weak $`L^p` element agrees almost everywhere with the
 original function. -/
 theorem coeFn_toWeakLp (hf : MemLorentz f (ENNReal.ofReal p) ∞ μ) (hp : 1 < p) :
     ⇑(TauCeti.WeakLp.toAEEqFun (hf.toWeakLp hp)) =ᵐ[μ] f :=

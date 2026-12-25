@@ -15,34 +15,44 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of convex integral functionals on Lp
 
-For a continuous real-valued integrand `Φ`, the extended integral of its positive part is
-lower semicontinuous in the norm topology of `Lp`. If `Φ` is convex, it is also lower
-semicontinuous in the weak topology. The integral may be taken against any measure absolutely
-continuous with respect to the measure defining `Lp`; this includes weighted potentials.
+For a continuous real-valued integrand $`\Phi`, the extended integral of its positive part is lower
+semicontinuous in the norm topology of {name (full := MeasureTheory.Lp)}`Lp`. If $`\Phi` is convex,
+it is also lower semicontinuous in the weak topology. The integral may be taken against any measure
+absolutely continuous with respect to the measure defining {name (full := MeasureTheory.Lp)}`Lp`;
+this includes weighted potentials.
 
-Using an extended nonnegative integral is essential: a nonlinear potential need not be
-integrable at every `Lp` function. The proofs use almost-everywhere subsequence convergence,
-Fatou's lemma, and weak lower semicontinuity of lower semicontinuous quasiconvex functions.
+Using an extended nonnegative integral is essential: a nonlinear potential need not be integrable at
+every {name (full := MeasureTheory.Lp)}`Lp` function. The proofs use almost-everywhere subsequence
+convergence, Fatou's lemma, and weak lower semicontinuity of lower semicontinuous quasiconvex
+functions.
 
-In particular the extended integral of the squared norm is weakly lower semicontinuous on `Lp`
-(`TauCeti.lowerSemicontinuous_lintegral_norm_sq_comp_toWeakSpace_symm`).
+In particular the extended integral of the squared norm is weakly lower semicontinuous on
+{name (full := MeasureTheory.Lp)}`Lp`
+({forward}`TauCeti.lowerSemicontinuous_lintegral_norm_sq_comp_toWeakSpace_symm`).
 
-In the same way, for `ν ≪ μ`, every Lebesgue seminorm `eLpNorm u q ν`, including `q = ∞`, is norm
-lower semicontinuous on `Lp`, with the value `∞` allowed (`TauCeti.lowerSemicontinuous_eLpNorm_Lp`).
-Consequently, for an almost everywhere strongly measurable family `G` of `Lp` functions and
-`ν ≪ μ`, `b ↦ eLpNorm (G b) q ν` is almost everywhere measurable
-(`MeasureTheory.AEStronglyMeasurable.aemeasurable_eLpNorm_Lp`), which is what makes mixed norms
-such as `L^p_t L^q_x` of an `L²`-valued function of time meaningful. The same holds for the
-distances `b ↦ eLpNorm (U b - G b) q μ` to an almost everywhere limit `U` of `G` along a sequence
-(`TauCeti.aemeasurable_eLpNorm_sub_of_ae_tendsto`), even though `U b` need not lie in `Lp`.
+In the same way, for $`\nu \ll \mu`, every Lebesgue seminorm $`\operatorname{eLpNorm}(u, q, \nu)`,
+including $`q = \infty`, is norm lower semicontinuous on {name (full := MeasureTheory.Lp)}`Lp`, with
+the value $`\infty` allowed ({forward}`TauCeti.lowerSemicontinuous_eLpNorm_Lp`). Consequently, for
+an almost everywhere strongly measurable family $`G` of {name (full := MeasureTheory.Lp)}`Lp`
+functions and $`\nu \ll \mu`, $`b \mapsto \operatorname{eLpNorm}(G(b), q, \nu)` is almost everywhere
+measurable ({forward}`MeasureTheory.AEStronglyMeasurable.aemeasurable_eLpNorm_Lp`), which is what
+makes mixed norms such as $`L^p_t L^q_x` of an $`L^2`-valued function of time meaningful. The same
+holds for the distances $`b \mapsto \operatorname{eLpNorm}(U(b) - G(b), q, \mu)` to an almost
+everywhere limit $`U` of $`G` along a sequence
+({forward}`TauCeti.aemeasurable_eLpNorm_sub_of_ae_tendsto`), even though $`U(b)` need not lie in
+{name (full := MeasureTheory.Lp)}`Lp`.
 
-On `L²`, the integral of the modular `√(1 + v²) - 1` over any set is moreover norm continuous
-(`TauCeti.continuous_setIntegral_sqrt_one_add_sq_sub_one`). The modular is at most `v² / 2`, and
-its local Lipschitz bound with the Cauchy–Schwarz inequality controls differences.
+On $`L^2`, the integral of the modular $`\sqrt{1 + v^2} - 1` over any set is moreover norm
+continuous ({forward}`TauCeti.continuous_setIntegral_sqrt_one_add_sq_sub_one`). The modular is at
+most $`v^2 / 2`, and its local Lipschitz bound with the Cauchy–Schwarz inequality controls
+differences.
 -/
 
 public section
@@ -55,7 +65,7 @@ namespace TauCeti
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
   {μ ν : Measure α} {p : ℝ≥0∞} {Φ : F → ℝ}
 
-/-- The positive part of a continuous integrand composed with an `Lp` representative is
+/-- The positive part of a continuous integrand composed with an {name}`Lp` representative is
 almost everywhere measurable for any absolutely continuous measure. -/
 theorem aemeasurable_ofReal_comp_Lp (hν : ν ≪ μ) (hΦ : Continuous Φ) (u : Lp F p μ) :
     AEMeasurable (fun x ↦ ENNReal.ofReal (Φ (u x))) ν :=
@@ -63,7 +73,8 @@ theorem aemeasurable_ofReal_comp_Lp (hν : ν ≪ μ) (hΦ : Continuous Φ) (u :
     ((Lp.aestronglyMeasurable u).mono_ac hν)).aemeasurable
 
 /-- The extended integral of the positive part of a continuous integrand is norm lower
-semicontinuous on `Lp`. Absolute continuity makes the integral independent of representatives. -/
+semicontinuous on {name}`Lp`. Absolute continuity makes the integral independent of representatives.
+-/
 theorem lowerSemicontinuous_lintegral_ofReal_comp_Lp [Fact (1 ≤ p)]
     (hν : ν ≪ μ) (hΦ : Continuous Φ) :
     LowerSemicontinuous (fun u : Lp F p μ ↦ ∫⁻ x, ENNReal.ofReal (Φ (u x)) ∂ν) := by
@@ -85,8 +96,9 @@ theorem lowerSemicontinuous_lintegral_ofReal_comp_Lp [Fact (1 ≤ p)]
       lintegral_liminf_le' hmeas
     _ ≤ c := liminf_le_of_frequently_le (Frequently.of_forall fun n ↦ hu (s n))
 
-/-- Every Lebesgue seminorm, for any exponent `q` and any absolutely continuous measure, is norm
-lower semicontinuous on `Lp`. The value `∞` is allowed, so `u ∈ Lp` need not lie in `L^q`. -/
+/-- Every Lebesgue seminorm, for any exponent {lean}`q` and any absolutely continuous measure, is
+norm lower semicontinuous on {name}`Lp`. The value $`\infty` is allowed, so $`u` in
+{name (full := MeasureTheory.Lp)}`Lp` need not lie in $`L^q`. -/
 theorem lowerSemicontinuous_eLpNorm_Lp [Fact (1 ≤ p)] (hν : ν ≪ μ) (q : ℝ≥0∞) :
     LowerSemicontinuous (fun u : Lp F p μ ↦ eLpNorm u q ν) := by
   rw [lowerSemicontinuous_iff_isClosed_preimage]
@@ -135,9 +147,9 @@ theorem convex_setOf_lintegral_ofReal_comp_Lp_le
     _ ≤ ENNReal.ofReal a * c + ENNReal.ofReal b * c := by gcongr <;> assumption
     _ = c := by rw [← add_mul, ← ENNReal.ofReal_add ha hb, hab]; simp
 
-/-- A continuous convex potential has weakly lower semicontinuous extended integral on `Lp`.
-The value `∞` is allowed, so this applies before the effective domain of the potential has been
-identified. The integrating measure can incorporate a nonnegative weight. -/
+/-- A continuous convex potential has weakly lower semicontinuous extended integral on {name}`Lp`.
+The value $`\infty` is allowed, so this applies before the effective domain of the potential has
+been identified. The integrating measure can incorporate a nonnegative weight. -/
 theorem lowerSemicontinuous_lintegral_ofReal_comp_toWeakSpace_symm [Fact (1 ≤ p)]
     (hν : ν ≪ μ) (hΦ : Continuous Φ) (hconv : ConvexOn ℝ univ Φ) :
     LowerSemicontinuous (fun u : WeakSpace ℝ (Lp F p μ) ↦
@@ -146,17 +158,17 @@ theorem lowerSemicontinuous_lintegral_ofReal_comp_toWeakSpace_symm [Fact (1 ≤ 
     (lowerSemicontinuous_lintegral_ofReal_comp_Lp hν hΦ)
   simpa only [mem_univ, true_and] using convex_setOf_lintegral_ofReal_comp_Lp_le hν hΦ hconv c
 
-/-- The extended integral of the squared norm is weakly lower semicontinuous on `Lp`. -/
+/-- The extended integral of the squared norm is weakly lower semicontinuous on {name}`Lp`. -/
 theorem lowerSemicontinuous_lintegral_norm_sq_comp_toWeakSpace_symm [Fact (1 ≤ p)] :
     LowerSemicontinuous (fun u : WeakSpace ℝ (Lp F p μ) ↦
       ∫⁻ x, ENNReal.ofReal (‖(toWeakSpace ℝ (Lp F p μ)).symm u x‖ ^ 2) ∂μ) :=
   lowerSemicontinuous_lintegral_ofReal_comp_toWeakSpace_symm Measure.AbsolutelyContinuous.rfl
     (by fun_prop) (convexOn_univ_norm.pow (fun x _ ↦ norm_nonneg x) 2)
 
-/-- On `L²`, the integral of the modular `√(1 + v²) - 1` over a set is continuous in `v`. The
-modular is at most `v² / 2`, so the integral is finite, and its local Lipschitz bound
-`|g(a) - g(b)| ≤ |a - b| (|a| + |b|)` gives `|∫ g(b) - ∫ g(a)| ≤ ‖b - a‖ (‖b‖ + ‖a‖)` by the
-Cauchy–Schwarz inequality. -/
+/-- On $`L^2`, the integral of the modular $`\sqrt{1 + v^2} - 1` over a set is continuous in $`v`.
+The modular is at most $`v^2 / 2`, so the integral is finite, and its local Lipschitz bound
+$`|g(a) - g(b)| \le |a - b| (|a| + |b|)` gives
+$`|\int g(b) - \int g(a)| \le \|b - a\| (\|b\| + \|a\|)` by the Cauchy–Schwarz inequality. -/
 theorem continuous_setIntegral_sqrt_one_add_sq_sub_one (t : Set α) :
     Continuous fun v : Lp ℝ 2 ν ↦ ∫ x in t, (√(1 + v x ^ 2) - 1) ∂ν := by
   have hint (v : Lp ℝ 2 ν) : Integrable (fun x ↦ √(1 + v x ^ 2) - 1) ν := by
@@ -204,9 +216,9 @@ namespace MeasureTheory.AEStronglyMeasurable
 variable {α β F : Type*} [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup F]
   {μ ν : Measure α} {ρ : Measure β} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Lebesgue seminorms, for any exponent `q` and any measure `ν ≪ μ`, of an almost everywhere
-strongly measurable family of `Lp` functions form an almost everywhere measurable function of the
-parameter. -/
+/-- The Lebesgue seminorms, for any exponent {lean}`q` and any measure $`\nu \ll \mu`, of an almost
+everywhere strongly measurable family of {name}`Lp` functions form an almost everywhere measurable
+function of the parameter. -/
 theorem aemeasurable_eLpNorm_Lp {G : β → Lp F p μ} (hG : AEStronglyMeasurable G ρ)
     (hν : ν ≪ μ) (q : ℝ≥0∞) : AEMeasurable (fun b ↦ eLpNorm (G b) q ν) ρ := by
   borelize ↥(Lp F p μ)
@@ -220,9 +232,10 @@ namespace TauCeti
 variable {α β F ι : Type*} [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup F]
   {μ : Measure α} {ρ : Measure β} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The `Lʳ` distances from `U b` to the members `A i b` of almost everywhere strongly measurable
-`Lp`-valued functions are almost everywhere measurable in `b` when `A (ns k) b → U b` in `Lʳ` at
-almost every `b` along some sequence `ns k`. -/
+/-- The $`L^r` distances from $`U(b)` to the members $`A(i, b)` of almost everywhere strongly
+measurable {name}`Lp`-valued functions are almost everywhere measurable in $`b` when
+$`A(\operatorname{ns}(k), b) \to U(b)` in $`L^r` at almost every $`b` along some sequence
+$`\operatorname{ns}(k)`. -/
 theorem aemeasurable_eLpNorm_sub_of_ae_tendsto {A : ι → β → Lp F p μ}
     (hA : ∀ i, AEStronglyMeasurable (A i) ρ) {r : ℝ≥0∞} {U : β → α → F} {ns : ℕ → ι}
     (hae : ∀ᵐ b ∂ρ, Tendsto (fun k ↦ eLpNorm (U b - ⇑(A (ns k) b)) r μ) atTop (𝓝 0))

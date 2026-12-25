@@ -10,17 +10,20 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.Analysis.InnerProductSpace.BasisSpan
 import TauCeti.MeasureTheory.Function.SpecialFunctions.Reflection
 
+set_option doc.verso true
+
 /-!
 # Measurable orthonormal frames perpendicular to a normal
 
-A measurable vector field admits a componentwise measurable orthonormal basis whose head is
-the given vector wherever it has norm one. The tail is a measurable orthonormal frame of its
+A measurable vector field admits a componentwise measurable orthonormal basis whose head is the
+given vector wherever it has norm one. The tail is a measurable orthonormal frame of its
 perpendicular hyperplane. The companion module
-`TauCeti.MeasureTheory.Function.SpecialFunctions.OrientedNormalFrame` supplies measurable signs
-converting volume-form evaluation into normal flux.
+{module -checked}`TauCeti.MeasureTheory.Function.SpecialFunctions.OrientedNormalFrame` supplies
+measurable signs converting volume-form evaluation into normal flux.
 
-The reflected-basis construction follows `OrthonormalBasis.exists_apply_eq_of_apply_eq_smul`,
-fixing the index at zero and adding measurability, using Mathlib's `Submodule.reflection_sub`.
+The reflected-basis construction follows
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Spectral.Eigenbasis")}`OrthonormalBasis.exists_apply_eq_of_apply_eq_smul`,
+fixing the index at zero and adding measurability, using Mathlib's {name}`Submodule.reflection_sub`.
 -/
 
 public section

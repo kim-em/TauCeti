@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 public import TauCeti.Analysis.InnerProductSpace.Reflection
 
+set_option doc.verso true
+
 /-!
 # Measurability of hyperplane reflections
 

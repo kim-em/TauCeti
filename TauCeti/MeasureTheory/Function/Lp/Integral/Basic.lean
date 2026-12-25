@@ -9,21 +9,26 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of pointwise expressions in `Lᵖ` classes
+# Integrals of pointwise expressions in $`L^p` classes
 
-The representative of `-g` for an `Lᵖ` class `g` agrees with `-g x` only almost everywhere
-(`MeasureTheory.Lp.coeFn_neg`), so integrals of expressions in `(-g) x` do not simplify
+The representative of $`-g` for an $`L^p` class $`g` agrees with $`-g(x)` only almost everywhere
+({name}`MeasureTheory.Lp.coeFn_neg`), so integrals of expressions in $`(-g)(x)` do not simplify
 pointwise. This file records the resulting integral identity
-`∫ (-g) x * h x ∂μ = -∫ g x * h x ∂μ` (`MeasureTheory.Lp.integral_neg_mul`), which applies to set
-integrals by taking `μ` to be a restricted measure. Likewise the representative of the zero class
-vanishes only almost everywhere, so its integral (`MeasureTheory.Lp.integral_coeFn_zero`) and its
-integral against any function (`MeasureTheory.Lp.integral_zero_mul`) are recorded as well.
+$`\int (-g)(x) \, h(x) \, d\mu = -\int g(x) \, h(x) \, d\mu`
+({forward}`MeasureTheory.Lp.integral_neg_mul`), which applies to set integrals by taking $`\mu` to
+be a restricted measure. Likewise the representative of the zero class vanishes only almost
+everywhere, so its integral ({forward}`MeasureTheory.Lp.integral_coeFn_zero`) and its integral
+against any function ({forward}`MeasureTheory.Lp.integral_zero_mul`) are recorded as well.
 
-For an essentially bounded function `F : α → E` (`MemLp F ∞ μ`), pairing with `F` via
-`k ↦ ∫ u, k u • F u ∂μ` is Lipschitz on `Lp 𝕜 1 μ` with constant `lpNorm F ∞ μ`
-(`MeasureTheory.MemLp.lipschitzWith_integral_L1_smul`).
+For an essentially bounded function $`F : \alpha \to E` ($`F \in L^\infty(\mu)`), pairing with $`F`
+via $`k \mapsto \int k(u) \bullet F(u) \, d\mu(u)` is Lipschitz on $`L^1(\mu; \Bbbk)` with constant
+$`\operatorname{lpNorm}(F, \infty, \mu)`
+({forward}`MeasureTheory.MemLp.lipschitzWith_integral_L1_smul`).
 -/
 
 public section
@@ -35,7 +40,7 @@ namespace MeasureTheory.Lp
 variable {α E : Type*} {_ : MeasurableSpace α} {μ : Measure α} [NonUnitalNormedRing E]
   [NormedSpace ℝ E] {p : ℝ≥0∞}
 
-/-- Negating an `Lᵖ` class negates its integral against any function `h`. -/
+/-- Negating an $`L^p` class negates its integral against any function {lean}`h`. -/
 theorem integral_neg_mul (g : Lp E p μ) (h : α → E) :
     ∫ x, (-g) x * h x ∂μ = -∫ x, g x * h x ∂μ := by
   rw [← integral_neg]
@@ -43,7 +48,7 @@ theorem integral_neg_mul (g : Lp E p μ) (h : α → E) :
   filter_upwards [Lp.coeFn_neg g] with x hx
   rw [hx, Pi.neg_apply, neg_mul]
 
-/-- The zero `Lᵖ` class has integral zero against any function `h`. -/
+/-- The zero $`L^p` class has integral zero against any function {lean}`h`. -/
 theorem integral_zero_mul (h : α → E) : ∫ x, (0 : Lp E p μ) x * h x ∂μ = 0 := by
   refine integral_eq_zero_of_ae ?_
   filter_upwards [Lp.coeFn_zero E p μ] with x hx
@@ -56,7 +61,7 @@ namespace MeasureTheory.Lp
 variable {α E : Type*} {_ : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   [NormedSpace ℝ E] {p : ℝ≥0∞}
 
-/-- The zero `Lᵖ` class has integral zero. -/
+/-- The zero $`L^p` class has integral zero. -/
 theorem integral_coeFn_zero : ∫ x, (0 : Lp E p μ) x ∂μ = 0 :=
   integral_eq_zero_of_ae (Lp.coeFn_zero E p μ)
 
@@ -64,8 +69,10 @@ end MeasureTheory.Lp
 
 namespace MeasureTheory
 
-/-- Pairing `L¹(μ; 𝕜)` with an essentially bounded function `F : α → E` (`MemLp F ∞ μ`) via
-`k ↦ ∫ u, k u • F u ∂μ` is Lipschitz with constant `lpNorm F ∞ μ`. -/
+/-- Pairing $`L^1(\mu; \Bbbk)` with an essentially bounded function $`F : \alpha \to E`
+({lean}`MemLp F ∞ μ`) via $`k \mapsto \int k(u) \bullet F(u) \, d\mu(u)` is Lipschitz with constant
+{lean}`lpNorm F ∞ μ`.
+-/
 theorem MemLp.lipschitzWith_integral_L1_smul {α 𝕜 E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedRing 𝕜] [NormedAddCommGroup E] [NormedSpace ℝ E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     {F : α → E} (hF : MemLp F ∞ μ) :

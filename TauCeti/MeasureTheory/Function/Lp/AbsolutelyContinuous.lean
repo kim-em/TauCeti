@@ -12,16 +12,18 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# `L∞` along absolutely continuous measures
+# $`L^\infty` along absolutely continuous measures
 
 Let $`\nu \ll \mu`. A function essentially bounded for $`\mu` is essentially bounded for $`\nu`,
 with no larger essential supremum ({name}`MeasureTheory.MemLp.mono_ac_top`), and functions equal
 $`\mu`-almost everywhere are equal $`\nu`-almost everywhere. Taking $`\nu`-classes of $`\mu`-classes
-is therefore a well-defined linear map
-`MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h : Lp E ∞ μ →L[𝕜] Lp E ∞ ν` of norm at most one.
+is therefore a well-defined continuous $`𝕜`-linear map
+{forward}`MeasureTheory.Lp.linftyOfAbsolutelyContinuous` (applied to $`𝕜` and
+$`h : \nu \ll \mu`) from $`\operatorname{Lp}(E, \infty, \mu)` to
+$`\operatorname{Lp}(E, \infty, \nu)` of norm at most one.
 At the exponent $`\infty` this extends Mathlib's {name}`MeasureTheory.Lp.LpToLpOfMeasureLeSMul`,
 which needs $`\nu \le c \cdot \mu` for a finite constant $`c`, to every absolutely continuous
-$`\nu`: `L∞` only sees a measure through its null sets.
+$`\nu`: $`L^\infty` only sees a measure through its null sets.
 
 When $`\mu` and $`\nu` have the same null sets the maps in both directions are inverse to each
 other, giving the linear isometry equivalence {forward}`MeasureTheory.Lp.linftyCongr`. This applies
@@ -31,14 +33,17 @@ locally compact group.
 For real-valued functions the map is monotone and sends the constant class one to the constant
 class one. It sends the class of a bounded continuous function to the class of the same function,
 and on a group it commutes with left translation when both measures are left invariant. These are
-the properties needed to move invariant means on `L∞` from one measure to another.
+the properties needed to move invariant means on $`L^\infty` from one measure to another.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.linftyOfAbsolutelyContinuous 𝕜 h`: for $`h : \nu \ll \mu`, the map
-  `Lp E ∞ μ →L[𝕜] Lp E ∞ ν` sending a $`\mu`-class to the $`\nu`-class of the same function.
-* `MeasureTheory.Lp.linftyCongr 𝕜 hμν hνμ`: for measures with the same null sets, the resulting
-  linear isometry equivalence `Lp E ∞ μ ≃ₗᵢ[𝕜] Lp E ∞ ν`.
+* {forward}`MeasureTheory.Lp.linftyOfAbsolutelyContinuous` 𝕜 h: for $`h : \nu \ll \mu`, the map
+  (continuous and $`𝕜`-linear) from $`\operatorname{Lp}(E, \infty, \mu)` to
+  $`\operatorname{Lp}(E, \infty, \nu)` sending a $`\mu`-class to the $`\nu`-class of the same
+  function.
+* {forward}`MeasureTheory.Lp.linftyCongr` 𝕜 hμν hνμ: for measures with the same null sets, the
+  resulting linear isometry equivalence over $`𝕜` between $`\operatorname{Lp}(E, \infty, \mu)` and
+  $`\operatorname{Lp}(E, \infty, \nu)`.
 
 ## Main results
 
@@ -163,7 +168,7 @@ theorem linftyCongr_symm (hμν : μ ≪ ν) (hνμ : ν ≪ μ) :
 
 /-! ### Real-valued functions -/
 
-/-- Passing to the class for an absolutely continuous measure is monotone on real `L∞`. -/
+/-- Passing to the class for an absolutely continuous measure is monotone on real $`L^\infty`. -/
 theorem linftyOfAbsolutelyContinuous_mono (h : ν ≪ μ) {f g : Lp ℝ ∞ μ} (hfg : f ≤ g) :
     linftyOfAbsolutelyContinuous ℝ h f ≤ linftyOfAbsolutelyContinuous ℝ h g := by
   rw [← Lp.coeFn_le] at hfg ⊢

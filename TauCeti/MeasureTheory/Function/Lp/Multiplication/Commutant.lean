@@ -9,43 +9,48 @@ public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Local
 import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutant and support-preserving operators on scalar `Lᵖ`
+# Commutant and support-preserving operators on scalar $`L^p`
 
-Let `μ` be a sigma-finite measure, let `1 ≤ p < ∞`, and let `S` be a bounded operator on the scalar
-space `Lᵖ(μ)`. This file proves that `S` is multiplication by an essentially bounded function
-`a ∈ L∞(μ)` (`MeasureTheory.Lp.multiplicationOperator`) exactly when it is local, that is, does not
-enlarge supports: whenever `f` vanishes almost everywhere off a measurable set `s`, so does `S f`
-(`MeasureTheory.Lp.exists_eq_multiplicationOperator_iff`). Equivalently, `S` commutes with every
-multiplication operator (`MeasureTheory.Lp.forall_commute_multiplicationOperator_iff`):
-the commutant of `L∞(μ)` acting on `Lᵖ(μ)` is `L∞(μ)` itself. On a topological space whose measure
-is inner regular for compact sets, compact sets suffice
-(`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_isCompact`). Both the local and global
-multiplier representations in this file are built from the scalar specialization of the
+Let $`\mu` be a sigma-finite measure, let $`1 \le p < \infty`, and let $`S` be a bounded operator on
+the scalar space $`L^p(\mu)`. This file proves that $`S` is multiplication by an essentially bounded
+function $`a \in L^\infty(\mu)` ({name}`MeasureTheory.Lp.multiplicationOperator`) exactly when it is
+local, that is, does not enlarge supports: whenever $`f` vanishes almost everywhere off a measurable
+set $`s`, so does $`S(f)` ({forward}`MeasureTheory.Lp.exists_eq_multiplicationOperator_iff`).
+Equivalently, $`S` commutes with every multiplication operator
+({forward}`MeasureTheory.Lp.forall_commute_multiplicationOperator_iff`): the commutant of
+$`L^\infty(\mu)` acting on $`L^p(\mu)` is $`L^\infty(\mu)` itself. On a topological space whose
+measure is inner regular for compact sets, compact sets suffice
+({forward}`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_isCompact`). Both the local and
+global multiplier representations in this file are built from the scalar specialization of the
 operator-valued locality theorem
-`ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_ae_eq_zero` (applied via
-`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_forall_ae_eq_zero`, where the symbol `m x`
-on `𝕜` is multiplication by `m x 1`).
+{name}`ContinuousLinearMap.exists_forall_ae_eq_apply_of_forall_ae_eq_zero` (applied via
+{forward}`MeasureTheory.Lp.exists_eq_multiplicationOperator_of_forall_ae_eq_zero`, where the symbol
+$`m(x)` on $`\mathbb{k}` is multiplication by $`m(x)(1)`).
 
-Over a complete separable nontrivially normed field `𝕜` and for `1 ≤ p < ∞`, every bounded operator
-commuting with measurable-set indicator multiplications on sets of finite measure is locally
-multiplication by an `L∞` symbol on each finite-measure set
-(`MeasureTheory.Lp.exists_norm_le_and_comp_indicatorMultiplication_eq`),
-and globally multiplication by an `L∞` symbol when the measure is `σ`-finite
-(`MeasureTheory.Lp.exists_multiplicationOperator_eq_of_forall_commute_indicatorMultiplication` and
-`MeasureTheory.Lp.centralizer_range_multiplicationOperator`).
+Over a complete separable nontrivially normed field $`\mathbb{k}` and for $`1 \le p < \infty`, every
+bounded operator commuting with measurable-set indicator multiplications on sets of finite measure
+is locally multiplication by an $`L^\infty` symbol on each finite-measure set
+({forward}`MeasureTheory.Lp.exists_norm_le_and_comp_indicatorMultiplication_eq`), and globally
+multiplication by an $`L^\infty` symbol when the measure is $`\sigma`-finite
+({forward}`MeasureTheory.Lp.exists_multiplicationOperator_eq_of_forall_commute_indicatorMultiplication`
+and {forward}`MeasureTheory.Lp.centralizer_range_multiplicationOperator`).
 
-Without any `σ`-finiteness assumption on `μ`, any two bounded operators on `Lp 𝕜 p μ` (`1 ≤ p < ∞`)
-commuting with all finite-measure indicator multiplications commute with each other
-(`MeasureTheory.Lp.commute_of_forall_commute_indicatorMultiplication`).
+Without any $`\sigma`-finiteness assumption on $`\mu`, any two bounded operators on
+$`L^p(\mu; \mathbb{k})` ($`1 \le p < \infty`) commuting with all finite-measure indicator
+multiplications commute with each other
+({forward}`MeasureTheory.Lp.commute_of_forall_commute_indicatorMultiplication`).
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Section IX.6 (the multiplication
-  algebra `L∞(μ)` on `L²(μ)` is maximal abelian).
-* M. Takesaki, *Theory of Operator Algebras I*, Springer, 2002, Chapter III, §1.
-* R. V. Kadison and J. R. Ringrose, *Fundamentals of the Theory of Operator Algebras I*,
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Section IX.6 (the multiplication
+  algebra $`L^\infty(\mu)` on $`L^2(\mu)` is maximal abelian).
+* M. Takesaki, _Theory of Operator Algebras I_, Springer, 2002, Chapter III, §1.
+* R. V. Kadison and J. R. Ringrose, _Fundamentals of the Theory of Operator Algebras I_,
   Academic Press, 1983, Example 5.1.6.
 -/
 
@@ -66,10 +71,10 @@ variable {α 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α} [NontriviallyN
   [CompleteSpace 𝕜] [TopologicalSpace.SeparableSpace 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {S : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ}
 
-/-- **Local operators on scalar `Lᵖ` are multiplication operators.** On a sigma-finite measure
-space and for `p < ∞`, a bounded operator `S` on the scalar space `Lᵖ(μ)` such that `S f` vanishes
-almost everywhere off every measurable set off which `f` vanishes is multiplication by some
-`a ∈ L∞(μ)`. -/
+/-- *Local operators on scalar $`L^p` are multiplication operators.* On a sigma-finite measure space
+and for $`p < \infty`, a bounded operator {lean}`S` on the scalar space $`L^p(\mu)` such that
+$`S(f)` vanishes almost everywhere off every measurable set off which $`f` vanishes is
+multiplication by some $`a \in L^\infty(\mu)`. -/
 theorem exists_eq_multiplicationOperator_of_forall_ae_eq_zero [SigmaFinite μ] (hp : p ≠ ∞)
     (hS : ∀ (f : Lp 𝕜 p μ) (s : Set α), MeasurableSet s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
       ∀ᵐ x ∂μ, x ∉ s → S f x = 0) :
@@ -84,10 +89,10 @@ theorem exists_eq_multiplicationOperator_of_forall_ae_eq_zero [SigmaFinite μ] (
   filter_upwards [hSm f, multiplicationOperator_ae (ha.toLp _) f, ha.coeFn_toLp] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃, smul_eq_mul, mul_comm, ← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]
 
-/-- **Multiplication operators are the local operators.** On a sigma-finite measure space and for
-`p < ∞`, a bounded operator `S` on the scalar space `Lᵖ(μ)` is multiplication by some
-`a ∈ L∞(μ)` if and only if `S f` vanishes almost everywhere off every measurable set off which `f`
-vanishes. -/
+/-- *Multiplication operators are the local operators.* On a sigma-finite measure space and for
+$`p < \infty`, a bounded operator {lean}`S` on the scalar space $`L^p(\mu)` is multiplication by
+some $`a \in L^\infty(\mu)` if and only if $`S(f)` vanishes almost everywhere off every measurable
+set off which $`f` vanishes. -/
 theorem exists_eq_multiplicationOperator_iff [SigmaFinite μ] (hp : p ≠ ∞) :
     (∃ a : Lp 𝕜 ∞ μ, S = multiplicationOperator a) ↔
       ∀ (f : Lp 𝕜 p μ) (s : Set α), MeasurableSet s → (∀ᵐ x ∂μ, x ∉ s → f x = 0) →
@@ -97,11 +102,11 @@ theorem exists_eq_multiplicationOperator_iff [SigmaFinite μ] (hp : p ≠ ∞) :
   filter_upwards [multiplicationOperator_ae a f, hf] with x h₁ h₂ hx
   rw [h₁, h₂ hx, smul_zero]
 
-/-- **Operators that preserve compact supports are multiplication operators.** Let `μ` be a
-sigma-finite measure on a Hausdorff space, inner regular for compact sets on sets of finite
-measure, and let `p < ∞`. A bounded operator `S` on the scalar space `Lᵖ(μ)` such that `S f`
-vanishes almost everywhere off every compact set off which `f` vanishes almost everywhere is
-multiplication by some `a ∈ L∞(μ)`. -/
+/-- *Operators that preserve compact supports are multiplication operators.* Let {lean}`μ` be a
+sigma-finite measure on a Hausdorff space, inner regular for compact sets on sets of finite measure,
+and let $`p < \infty`. A bounded operator {lean}`S` on the scalar space $`L^p(\mu)` such that
+$`S(f)` vanishes almost everywhere off every compact set off which $`f` vanishes almost everywhere
+is multiplication by some $`a \in L^\infty(\mu)`. -/
 theorem exists_eq_multiplicationOperator_of_isCompact [TopologicalSpace α]
     [OpensMeasurableSpace α] [T2Space α] [SigmaFinite μ] [μ.InnerRegularCompactLTTop]
     (hp : p ≠ ∞)
@@ -120,8 +125,8 @@ section IndicatorCommutantHelpers
 variable {α 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α} [NontriviallyNormedField 𝕜]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Compressing an operator `T` on `Lp 𝕜 p μ` to `Lp 𝕜 p (μ.restrict s)` via zero-extension and
-restriction. -/
+/-- Compressing an operator {lean}`T` on {lean}`Lp 𝕜 p μ` to {lean}`Lp 𝕜 p (μ.restrict s)` via
+zero-extension and restriction. -/
 private def compressRestrict {s : Set α} (hs : MeasurableSet s)
     (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ) :
     Lp 𝕜 p (μ.restrict s) →L[𝕜] Lp 𝕜 p (μ.restrict s) :=
@@ -140,8 +145,8 @@ private theorem compressRestrict_apply_ae {s : Set α} (hs : MeasurableSet s)
       T (TauCeti.extendByZeroRestrict 𝕜 μ hs.nullMeasurableSet g) :=
   LpToLpRestrictCLM_coeFn 𝕜 s (T (TauCeti.extendByZeroRestrict 𝕜 μ hs.nullMeasurableSet g))
 
-/-- Compressing an operator `T` that commutes with measurable-subset indicators on `s` yields a
-local operator on `Lp 𝕜 p (μ.restrict s)`. -/
+/-- Compressing an operator {lean}`T` that commutes with measurable-subset indicators on {lean}`s`
+yields a local operator on {lean}`Lp 𝕜 p (μ.restrict s)`. -/
 private theorem isLocal_comp_extendByZero {s : Set α} (hs : MeasurableSet s)
     (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ)
     (hcomm : ∀ ⦃t : Set α⦄ (ht : MeasurableSet t), t ⊆ s →
@@ -171,8 +176,9 @@ private theorem isLocal_comp_extendByZero {s : Set α} (hs : MeasurableSet s)
         (T (TauCeti.extendByZeroRestrict 𝕜 μ hs.nullMeasurableSet g))))] with x hxR hxT hxt
   rw [hxR, hxT, Set.indicator_of_notMem fun (h : x ∈ r) ↦ hxt h.1]
 
-/-- Gluing on-`s` multiplication representation of the compressed operator and off-`s` vanishing of
-`T ∘L P` back into `T ∘L P = multiplicationOperator (ι ∞ b) ∘L P`. -/
+/-- Gluing on-{lean}`s` multiplication representation of the compressed operator and off-{lean}`s`
+vanishing of $`T \circ P` back into
+$`T \circ P = \operatorname{multiplicationOperator}(\iota(\infty, b)) \circ P`. -/
 private theorem comp_indicatorMultiplication_eq_of_restrict {s : Set α} (hs : MeasurableSet s)
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ} (hcomm_s : Commute T (indicatorMultiplication 𝕜 p hs))
     {b : Lp 𝕜 ∞ (μ.restrict s)}
@@ -213,10 +219,10 @@ section IndicatorCommutant
 variable {α 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α} [NontriviallyNormedField 𝕜]
   [CompleteSpace 𝕜] [TopologicalSpace.SeparableSpace 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Local multiplier representation on a finite-measure set.** On an arbitrary measure space and
-for `1 ≤ p < ∞`, a bounded operator on `Lp 𝕜 p μ` that commutes with indicator multiplications on
-measurable subsets of a finite-measure measurable set `s` agrees after cutoff to `s` with
-multiplication by an `L∞` symbol of norm at most `‖T‖`. -/
+/-- *Local multiplier representation on a finite-measure set.* On an arbitrary measure space and for
+$`1 \le p < \infty`, a bounded operator on {lean}`Lp 𝕜 p μ` that commutes with indicator
+multiplications on measurable subsets of a finite-measure measurable set {lean}`s` agrees after
+cutoff to {lean}`s` with multiplication by an $`L^\infty` symbol of norm at most $`\|T\|`. -/
 theorem exists_norm_le_and_comp_indicatorMultiplication_eq (hp : p ≠ ∞) {s : Set α}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ)
     (hcomm : ∀ ⦃t : Set α⦄ (ht : MeasurableSet t), t ⊆ s →
@@ -244,9 +250,9 @@ theorem exists_norm_le_and_comp_indicatorMultiplication_eq (hp : p ≠ ∞) {s :
   rw [(TauCeti.extendByZeroRestrict 𝕜 μ hs.nullMeasurableSet).norm_map]
   exact hb_norm.trans hS_norm
 
-/-- **Unconditional commutativity of the multiplier commutant.** On an arbitrary measure space —
-with no sigma-finiteness assumption — any two bounded operators on `Lp 𝕜 p μ` (`1 ≤ p < ∞`) that
-commute with all finite-measure indicator multiplications commute with each other. -/
+/-- *Unconditional commutativity of the multiplier commutant.* On an arbitrary measure space — with
+no sigma-finiteness assumption — any two bounded operators on {lean}`Lp 𝕜 p μ` ($`1 \le p < \infty`)
+that commute with all finite-measure indicator multiplications commute with each other. -/
 theorem commute_of_forall_commute_indicatorMultiplication (hp : p ≠ ∞)
     {S T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ}
     (hS : ∀ ⦃s : Set α⦄ (hs : MeasurableSet s), μ s ≠ ∞ →
@@ -279,8 +285,8 @@ theorem commute_of_forall_commute_indicatorMultiplication (hp : p ≠ ∞)
         rw [hBu, ← comp_apply, multiplicationOperator_comp_multiplicationOperator]
   rw [happly ha hb, happly hb ha, mul_comm a b]
 
-/-- On an arbitrary measure space and for `1 ≤ p < ∞`, any two operators in the centralizer of
-the range of `multiplicationOperator` commute with each other. -/
+/-- On an arbitrary measure space and for $`1 \le p < \infty`, any two operators in the centralizer
+of the range of {name}`multiplicationOperator` commute with each other. -/
 theorem commute_of_mem_centralizer_range_multiplicationOperator (hp : p ≠ ∞)
     {S T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ}
     (hS : S ∈
@@ -294,9 +300,9 @@ theorem commute_of_mem_centralizer_range_multiplicationOperator (hp : p ≠ ∞)
     (fun _ hs _ ↦
       (commute_iff_eq _ _).mpr (hT _ ⟨_, multiplicationOperator_linftyIndicator hs⟩).symm)
 
-/-- **Multiplier commutant theorem on sigma-finite `Lᵖ`.** For `1 ≤ p < ∞`, every bounded operator
-on `Lp 𝕜 p μ` that commutes with all finite-measure indicator multiplications is multiplication by
-an essentially bounded symbol. -/
+/-- *Multiplier commutant theorem on sigma-finite $`L^p`.* For $`1 \le p < \infty`, every bounded
+operator on {lean}`Lp 𝕜 p μ` that commutes with all finite-measure indicator multiplications is
+multiplication by an essentially bounded symbol. -/
 theorem exists_multiplicationOperator_eq_of_forall_commute_indicatorMultiplication
     [SigmaFinite μ] (hp : p ≠ ∞) (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ)
     (hcomm : ∀ ⦃s : Set α⦄ (hs : MeasurableSet s), μ s ≠ ∞ →
@@ -328,10 +334,10 @@ theorem exists_multiplicationOperator_eq_of_forall_commute_indicatorMultiplicati
   exact (exists_eq_multiplicationOperator_of_forall_ae_eq_zero hp hloc).imp
     fun _ h ↦ h.symm
 
-/-- **The commutant of `L∞`.** On a sigma-finite measure space and for `p < ∞`, a bounded operator
-on the scalar space `Lᵖ(μ)` commutes with every multiplication operator if and only if it is
-itself a multiplication operator: the multiplication operators form a maximal commutative family
-of operators on `Lᵖ(μ)`. -/
+/-- *The commutant of $`L^\infty`.* On a sigma-finite measure space and for $`p < \infty`, a bounded
+operator on the scalar space $`L^p(\mu)` commutes with every multiplication operator if and only if
+it is itself a multiplication operator: the multiplication operators form a maximal commutative
+family of operators on $`L^p(\mu)`. -/
 theorem forall_commute_multiplicationOperator_iff [SigmaFinite μ] (hp : p ≠ ∞)
     {S : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ} :
     (∀ b : Lp 𝕜 ∞ μ, Commute S (multiplicationOperator b)) ↔
@@ -341,8 +347,9 @@ theorem forall_commute_multiplicationOperator_iff [SigmaFinite μ] (hp : p ≠ �
     fun _ h ↦ h.symm,
     fun ⟨a, ha⟩ b ↦ ha ▸ commute_multiplicationOperator a b⟩
 
-/-- On a sigma-finite measure space and for `1 ≤ p < ∞`, the centralizer in
-`Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ` of the range of `multiplicationOperator` is that range itself. -/
+/-- On a sigma-finite measure space and for $`1 \le p < \infty`, the centralizer in
+{lean}`Lp 𝕜 p μ →L[𝕜] Lp 𝕜 p μ` of the range of {name}`multiplicationOperator` is that range itself.
+-/
 theorem centralizer_range_multiplicationOperator [SigmaFinite μ] (hp : p ≠ ∞) :
     (Set.range (multiplicationOperator (𝕜 := 𝕜) (E := 𝕜) (p := p) (μ := μ))).centralizer =
       Set.range (multiplicationOperator (𝕜 := 𝕜) (E := 𝕜) (p := p) (μ := μ)) := by

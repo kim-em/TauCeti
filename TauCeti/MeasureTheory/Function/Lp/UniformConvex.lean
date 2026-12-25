@@ -20,74 +20,82 @@ import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Duality
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniform convexity of `Lᵖ` spaces for `1 < p < ∞`
+# Uniform convexity of $`L^p` spaces for $`1 < p < \infty`
 
-Let `E` be a uniformly convex real normed space and `1 < p < ∞`. For every `η > 0` there is
-`δ > 0` such that
+Let $`E` be a uniformly convex real normed space and $`1 < p < \infty`. For every $`\eta > 0` there
+is $`\delta > 0` such that
 
-`‖f + g‖ ^ p + δ * ‖f - g‖ ^ p ≤ (2 ^ (p - 1) + δ * η) * (‖f‖ ^ p + ‖g‖ ^ p)`
+$`\|f + g\|^p + \delta \cdot \|f - g\|^p \le (2^{p - 1} + \delta \cdot \eta) \cdot (\|f\|^p + \|g\|^p)`
 
-for all `f g : Lp E p μ`. This is the integral of the pointwise inequality
-`TauCeti.exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le`. On the unit sphere, taking `η`
-small compared with `‖f - g‖ ^ p` bounds `‖f + g‖` away from `2`, so the Lebesgue–Bochner space
-`Lp E p μ` is uniformly convex. By the Milman–Pettis theorem it is then reflexive when `E` is
-complete. The scalar spaces `Lp ℝ p μ` and `Lp ℂ p μ` are the main examples, and so is
-`Lp E p μ` for a Hilbert space `E`.
+for all $`f, g` in {forward_lean (ns := MeasureTheory.Lp)}`MeasureTheory.Lp E p μ`. This is the
+integral of the pointwise inequality
+{name}`TauCeti.exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le`. On the unit sphere, taking
+$`\eta` small compared with $`\|f - g\|^p` bounds $`\|f + g\|` away from $`2`, so the
+Lebesgue–Bochner space $`\operatorname{Lp}(E, p, \mu)` is uniformly convex. By the Milman–Pettis
+theorem it is then reflexive when $`E` is complete. The scalar spaces
+{forward_lean (ns := MeasureTheory.Lp)}`Lp ℝ p μ` and
+{forward_lean (ns := MeasureTheory.Lp)}`Lp ℂ p μ` are the main examples, and so is
+$`\operatorname{Lp}(E, p, \mu)` for a Hilbert space $`E`.
 
-When the norm of `E` satisfies the parallelogram identity and `2 ≤ p < ∞`, integrating the
-pointwise Clarkson inequality `TauCeti.norm_add_rpow_add_norm_sub_rpow_le` gives the sharper
-**Clarkson inequality**
+When the norm of $`E` satisfies the parallelogram identity and $`2 \le p < \infty`, integrating the
+pointwise Clarkson inequality {name}`TauCeti.norm_add_rpow_add_norm_sub_rpow_le` gives the sharper
+*Clarkson inequality*
 
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 ^ (p - 1) * (‖f‖ ^ p + ‖g‖ ^ p)`,
+$`\|f + g\|^p + \|f - g\|^p \le 2^{p - 1} \cdot (\|f\|^p + \|g\|^p)`,
 
-which yields an explicit modulus of convexity. For `p ≤ 2`, integrating
-`TauCeti.norm_add_rpow_add_norm_sub_rpow_le_two_mul` gives instead
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 * (‖f‖ ^ p + ‖g‖ ^ p)`. Both integrate a two-point bound
-(`MeasureTheory.Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall`), as does the uniform
+which yields an explicit modulus of convexity. For $`p \le 2`, integrating
+{name}`TauCeti.norm_add_rpow_add_norm_sub_rpow_le_two_mul` gives instead
+$`\|f + g\|^p + \|f - g\|^p \le 2 \cdot (\|f\|^p + \|g\|^p)`. Both integrate a two-point bound
+({name}`MeasureTheory.Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall`), as does the uniform
 convexity estimate.
 
-For scalar `Lp` with Hölder conjugates `p` and `q` and `1 < p ≤ 2`, the pointwise complex
-inequality and two-coordinate Minkowski give the **second Clarkson inequality**:
-`‖f + g‖ ^ q + ‖f - g‖ ^ q ≤ 2 * (‖f‖ ^ p + ‖g‖ ^ p) ^ (q - 1)`.
-For `2 ≤ p < ∞` its dual is the **mixed Clarkson inequality**
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 * (‖f‖ ^ q + ‖g‖ ^ q) ^ (p - 1)`: testing `f + g` and `f - g`
-against their extremal functions `‖u‖ ^ (p - 2) u` in `L^q` reduces it to the second Clarkson
-inequality in `L^q` and Hölder's inequality in `ℝ²`. In terms of `a = (‖f + g‖, ‖f - g‖)` and
-`b = (‖f‖, ‖g‖)` these give `‖a‖_p ≤ 2 ^ (1 / p) ‖b‖_p` for `p ≤ 2`, `‖a‖_q ≤ 2 ^ (1 / q) ‖b‖_p`
-for `1 < p ≤ 2` and `‖a‖_p ≤ 2 ^ (1 / p) ‖b‖_q` for `2 ≤ p < ∞`.
+For scalar {name}`MeasureTheory.Lp` with Hölder conjugates $`p` and $`q` and $`1 < p \le 2`, the
+pointwise complex inequality and two-coordinate Minkowski give the *second Clarkson inequality*:
+$`\|f + g\|^q + \|f - g\|^q \le 2 \cdot (\|f\|^p + \|g\|^p)^{q - 1}`. For $`2 \le p < \infty` its
+dual is the *mixed Clarkson inequality*
+$`\|f + g\|^p + \|f - g\|^p \le 2 \cdot (\|f\|^q + \|g\|^q)^{p - 1}`: testing $`f + g` and $`f - g`
+against their extremal functions $`\|u\|^{p - 2} u` in $`L^q` reduces it to the second Clarkson
+inequality in $`L^q` and Hölder's inequality in $`\mathbb{R}^2`. In terms of
+$`a = (\|f + g\|, \|f - g\|)` and $`b = (\|f\|, \|g\|)` these give $`\|a\|_p \le 2^{1 / p} \|b\|_p`
+for $`p \le 2`, $`\|a\|_q \le 2^{1 / q} \|b\|_p` for $`1 < p \le 2` and
+$`\|a\|_p \le 2^{1 / p} \|b\|_q` for $`2 \le p < \infty`.
 
 ## Main statements
 
-* `MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le`: Clarkson's inequality for `Lᵖ`,
-  `2 ≤ p < ∞`.
-* `MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_two_mul`: Clarkson's inequality for
-  `Lᵖ`, `p ≤ 2`.
-* `MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`: the second
-  Clarkson inequality for scalar `Lᵖ`, `1 < p ≤ 2`.
-* `MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate_of_two_le`: the mixed
-  Clarkson inequality for scalar `Lᵖ`, `2 ≤ p < ∞`.
-* `MeasureTheory.Lp.exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le`: the uniform convexity
-  estimate for `Lᵖ`, `1 < p < ∞`, with values in a uniformly convex space.
-* `MeasureTheory.Lp.uniformConvexSpace`: `Lp E p μ` is uniformly convex for `1 < p < ∞`.
-* `MeasureTheory.Lp.surjective_inclusionInDoubleDual`: for complete uniformly convex `E`,
-  `Lp E p μ` is reflexive for `1 < p < ∞`.
-* `MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_antilipschitz`: the same for a Banach space
-  `E` that embeds into a uniformly convex Banach space by an antilipschitz bounded linear map, for
-  example a Sobolev space with its graph norm.
-* `MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_finiteDimensional`: the same for every
-  finite-dimensional real or complex `E`, such as a space of matrices with its operator norm.
+* {forward}`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le`: Clarkson's inequality for $`L^p`,
+  $`2 \le p < \infty`.
+* {forward}`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_two_mul`: Clarkson's inequality for
+  $`L^p`, $`p \le 2`.
+* {forward}`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`: the second
+  Clarkson inequality for scalar $`L^p`, $`1 < p \le 2`.
+* {forward}`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate_of_two_le`: the
+  mixed Clarkson inequality for scalar $`L^p`, $`2 \le p < \infty`.
+* {forward}`MeasureTheory.Lp.exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le`: the uniform
+  convexity estimate for $`L^p`, $`1 < p < \infty`, with values in a uniformly convex space.
+* {forward}`MeasureTheory.Lp.uniformConvexSpace`: $`\operatorname{Lp}(E, p, \mu)` is uniformly
+  convex for $`1 < p < \infty`.
+* {forward}`MeasureTheory.Lp.surjective_inclusionInDoubleDual`: for complete uniformly convex $`E`,
+  $`\operatorname{Lp}(E, p, \mu)` is reflexive for $`1 < p < \infty`.
+* {forward}`MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_antilipschitz`: the same for a
+  Banach space $`E` that embeds into a uniformly convex Banach space by an antilipschitz bounded
+  linear map, for example a Sobolev space with its graph norm.
+* {forward}`MeasureTheory.Lp.surjective_inclusionInDoubleDual_of_finiteDimensional`: the same for
+  every finite-dimensional real or complex $`E`, such as a space of matrices with its operator norm.
 
 ## References
 
-* J. A. Clarkson, *Uniformly convex spaces*, Trans. Amer. Math. Soc. 40 (1936), 396–414.
-* M. M. Day, *Some more uniformly convex spaces*, Bull. Amer. Math. Soc. 47 (1941), 504–507.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* J. A. Clarkson, _Uniformly convex spaces_, Trans. Amer. Math. Soc. 40 (1936), 396–414.
+* M. M. Day, _Some more uniformly convex spaces_, Bull. Amer. Math. Soc. 47 (1941), 504–507.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 4.10.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
-  Springer, 2016, §2.2, for Clarkson's inequalities as norm bounds of `(f, g) ↦ (f + g, f - g)`
-  and the duality between the two mixed forms.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
+  Springer, 2016, §2.2, for Clarkson's inequalities as norm bounds of
+  $`(f, g) \mapsto (f + g, f - g)` and the duality between the two mixed forms.
 -/
 
 public section
@@ -103,9 +111,10 @@ section Clarkson
 
 variable [InnerProductSpaceable E]
 
-/-- **Clarkson's inequality.** For `2 ≤ p < ∞` and `f g : Lp E p μ`, where the norm of `E`
+/-- *Clarkson's inequality.* For $`2 \le p < \infty` and $`f, g` in
+{forward_lean (ns := MeasureTheory.Lp)}`MeasureTheory.Lp E p μ`, where the norm of {lean}`E`
 satisfies the parallelogram identity,
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 ^ (p - 1) * (‖f‖ ^ p + ‖g‖ ^ p)`. -/
+$`\|f + g\|^p + \|f - g\|^p \le 2^{p - 1} \cdot (\|f\|^p + \|g\|^p)`. -/
 theorem norm_add_rpow_add_norm_sub_rpow_le (hp : 2 ≤ p) (hp_top : p ≠ ∞) (f g : Lp E p μ) :
     ‖f + g‖ ^ p.toReal + ‖f - g‖ ^ p.toReal ≤
       2 ^ (p.toReal - 1) * (‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal) := by
@@ -113,9 +122,10 @@ theorem norm_add_rpow_add_norm_sub_rpow_le (hp : 2 ≤ p) (hp_top : p ≠ ∞) (
   simpa only [one_mul] using norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall (δ := 1)
     (fun a b ↦ by simpa only [one_mul] using TauCeti.norm_add_rpow_add_norm_sub_rpow_le hq a b) f g
 
-/-- **Clarkson's inequality for `p ≤ 2`.** For `p ≤ 2` and `f g : Lp E p μ`, where the norm
-of `E` satisfies the parallelogram identity,
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 * (‖f‖ ^ p + ‖g‖ ^ p)`. -/
+/-- *Clarkson's inequality for $`p \le 2`.* For $`p \le 2` and $`f, g` in
+{forward_lean (ns := MeasureTheory.Lp)}`MeasureTheory.Lp E p μ`, where the norm of {lean}`E`
+satisfies the parallelogram identity, $`\|f + g\|^p + \|f - g\|^p \le 2 \cdot (\|f\|^p + \|g\|^p)`.
+-/
 theorem norm_add_rpow_add_norm_sub_rpow_le_two_mul (hp : p ≤ 2) (f g : Lp E p μ) :
     ‖f + g‖ ^ p.toReal + ‖f - g‖ ^ p.toReal ≤ 2 * (‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal) := by
   have hq : p.toReal ≤ 2 := by simpa using ENNReal.toReal_mono ENNReal.ofNat_ne_top hp
@@ -126,10 +136,11 @@ theorem norm_add_rpow_add_norm_sub_rpow_le_two_mul (hp : p ≤ 2) (f g : Lp E p 
 
 end Clarkson
 
-/-- **Clarkson’s second inequality** for scalar `Lᵖ` over `ℝ` or `ℂ`: for Hölder conjugates
-`p.toReal` and `q` with `p.toReal ≤ 2`, the sum of the `q`-th powers of the norms of
-`f + g` and `f - g` is bounded by `2 * (‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal) ^ (q - 1)`.
-See Clarkson, *Uniformly convex spaces* (1936), Theorem 2. -/
+/-- *Clarkson’s second inequality* for scalar $`L^p` over $`\mathbb{R}` or $`\mathbb{C}`: for Hölder
+conjugates {lean}`p.toReal` and {lean}`q` with {lean}`p.toReal ≤ 2`, the sum of the {lean}`q`-th
+powers of the norms of $`f + g` and $`f - g` is bounded by
+{lean}`2 * (‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal) ^ (q - 1)`. See Clarkson, _Uniformly convex spaces_
+(1936), Theorem 2. -/
 theorem norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate {𝕜 : Type*} [RCLike 𝕜] {q : ℝ}
     (hpq : p.toReal.HolderConjugate q) (hp : p.toReal ≤ 2) (f g : Lp 𝕜 p μ) :
     ‖f + g‖ ^ q + ‖f - g‖ ^ q ≤ 2 * (‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal) ^ (q - 1) := by
@@ -166,11 +177,11 @@ theorem norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate {𝕜 : Type*} [RC
     hpow _ (norm_nonneg (f + g)), hpow _ (norm_nonneg (f - g))] at h
   exact (Real.rpow_inv_le_mul_iff (by positivity) zero_le_two (by positivity) hr₀).1 h
 
-/-- **Clarkson's mixed inequality** for scalar `Lᵖ`, `2 ≤ p < ∞`: for Hölder conjugates
-`p.toReal` and `q`,
-`‖f + g‖ ^ p + ‖f - g‖ ^ p ≤ 2 * (‖f‖ ^ q + ‖g‖ ^ q) ^ (p - 1)`.
-This is the inequality dual to the second Clarkson inequality in `L^q`,
-`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`. -/
+/-- *Clarkson's mixed inequality* for scalar $`L^p`, $`2 \le p < \infty`: for Hölder conjugates
+{lean}`p.toReal` and {lean}`q`,
+$`\|f + g\|^p + \|f - g\|^p \le 2 \cdot (\|f\|^q + \|g\|^q)^{p - 1}`.
+This is the inequality dual to the second Clarkson inequality in $`L^q`,
+{name}`MeasureTheory.Lp.norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate`. -/
 theorem norm_add_rpow_add_norm_sub_rpow_le_of_holderConjugate_of_two_le {𝕜 : Type*} [RCLike 𝕜]
     {q : ℝ} (hpq : p.toReal.HolderConjugate q) (hp : 2 ≤ p.toReal) (f g : Lp 𝕜 p μ) :
     ‖f + g‖ ^ p.toReal + ‖f - g‖ ^ p.toReal ≤ 2 * (‖f‖ ^ q + ‖g‖ ^ q) ^ (p.toReal - 1) := by
@@ -229,10 +240,11 @@ section UniformConvex
 
 variable [NormedSpace ℝ E] [UniformConvexSpace E]
 
-/-- **The uniform convexity estimate for `Lᵖ`.** Let `E` be a uniformly convex real normed
-space and `1 < p < ∞`. For every `η > 0` there is `δ > 0` such that for all `f g : Lp E p μ`,
-`‖f + g‖ ^ p + δ * ‖f - g‖ ^ p ≤ (2 ^ (p - 1) + δ * η) * (‖f‖ ^ p + ‖g‖ ^ p)`.
-The constant `δ` depends only on `E`, `p` and `η`. -/
+/-- *The uniform convexity estimate for $`L^p`.* Let {lean}`E` be a uniformly convex real normed
+space and $`1 < p < \infty`. For every $`\eta > 0` there is $`\delta > 0` such that for all $`f, g`
+in {forward_lean (ns := MeasureTheory.Lp)}`MeasureTheory.Lp E p μ`,
+$`\|f + g\|^p + \delta \cdot \|f - g\|^p \le (2^{p - 1} + \delta \cdot \eta) \cdot (\|f\|^p + \|g\|^p)`.
+The constant $`\delta` depends only on {lean}`E`, {lean}`p` and {lean}`η`. -/
 theorem exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le (hp : 1 < p) (hp_top : p ≠ ∞)
     {η : ℝ} (hη : 0 < η) :
     ∃ δ, 0 < δ ∧ ∀ f g : Lp E p μ, ‖f + g‖ ^ p.toReal + δ * ‖f - g‖ ^ p.toReal ≤
@@ -241,8 +253,8 @@ theorem exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le (hp : 1 < p) (hp_to
   obtain ⟨δ, hδ, h⟩ := TauCeti.exists_forall_norm_add_rpow_add_mul_norm_sub_rpow_le (E := E) hq hη
   exact ⟨δ, hδ, norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall h⟩
 
-/-- **`Lᵖ` is uniformly convex for `1 < p < ∞`** when `E` is a uniformly convex real normed
-space. -/
+/-- *$`L^p` is uniformly convex for $`1 < p < \infty`* when {lean}`E` is a uniformly convex real
+normed space. -/
 theorem uniformConvexSpace [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
     UniformConvexSpace (Lp E p μ) := by
   refine ⟨fun ε hε ↦ ?_⟩
@@ -274,9 +286,9 @@ theorem uniformConvexSpace [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
 
 end UniformConvex
 
-/-- **`Lᵖ` is reflexive for `1 < p < ∞`** when `E` is a real or complex Banach space that is
-uniformly convex, such as `ℝ`, `ℂ` or a Hilbert space. This is the Milman–Pettis theorem applied
-to `MeasureTheory.Lp.uniformConvexSpace`. -/
+/-- *$`L^p` is reflexive for $`1 < p < \infty`* when {lean}`E` is a real or complex Banach space
+that is uniformly convex, such as $`\mathbb{R}`, $`\mathbb{C}` or a Hilbert space. This is the
+Milman–Pettis theorem applied to {name}`MeasureTheory.Lp.uniformConvexSpace`. -/
 theorem surjective_inclusionInDoubleDual {𝕜 : Type*} [RCLike 𝕜] [Fact (1 ≤ p)]
     [NormedSpace 𝕜 E] [CompleteSpace E] [UniformConvexSpace E] (hp : 1 < p) (hp_top : p ≠ ∞) :
     Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 (Lp E p μ)) :=
@@ -284,10 +296,10 @@ theorem surjective_inclusionInDoubleDual {𝕜 : Type*} [RCLike 𝕜] [Fact (1 �
   have := uniformConvexSpace (E := E) (μ := μ) hp hp_top
   TauCeti.surjective_inclusionInDoubleDual_of_uniformConvexSpace
 
-/-- **`Lᵖ` is reflexive for `1 < p < ∞`** when `E` is a real or complex Banach space that embeds
-into a uniformly convex Banach space `F` by an antilipschitz bounded linear map `T`. The norm of `E`
-itself need not be uniformly convex: composition with `T` embeds `Lp E p μ` into the reflexive space
-`Lp F p μ`, again antilipschitz. -/
+/-- *$`L^p` is reflexive for $`1 < p < \infty`* when {lean}`E` is a real or complex Banach space
+that embeds into a uniformly convex Banach space {lean}`F` by an antilipschitz bounded linear map
+{lean}`T`. The norm of {lean}`E` itself need not be uniformly convex: composition with {lean}`T`
+embeds {lean}`Lp E p μ` into the reflexive space {lean}`Lp F p μ`, again antilipschitz. -/
 theorem surjective_inclusionInDoubleDual_of_antilipschitz {𝕜 F : Type*} [RCLike 𝕜]
     [Fact (1 ≤ p)] [NormedSpace 𝕜 E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] [UniformConvexSpace F] (hp : 1 < p) (hp_top : p ≠ ∞) (T : E →L[𝕜] F)
@@ -300,8 +312,9 @@ theorem surjective_inclusionInDoubleDual_of_antilipschitz {𝕜 F : Type*} [RCLi
   rw [hx]
   exact T.bound_of_antilipschitz hT (f x)
 
-/-- **`Lᵖ` is reflexive for `1 < p < ∞`** when `E` is a finite-dimensional real or complex normed
-space, whatever its norm: `E` is isomorphic to a Euclidean space, which is uniformly convex. -/
+/-- *$`L^p` is reflexive for $`1 < p < \infty`* when {lean}`E` is a finite-dimensional real or
+complex normed space, whatever its norm: {lean}`E` is isomorphic to a Euclidean space, which is
+uniformly convex. -/
 theorem surjective_inclusionInDoubleDual_of_finiteDimensional {𝕜 : Type*} [RCLike 𝕜]
     [Fact (1 ≤ p)] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] (hp : 1 < p) (hp_top : p ≠ ∞) :
     Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 (Lp E p μ)) := by

@@ -7,13 +7,15 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Prod
 
+set_option doc.verso true
+
 /-!
 # Fiber bounds for measure-preserving actions
 
 Integrate the measure of the parameters that send each point into a fixed set.
 A uniform bound on those fibers gives a bound for the product of two measures.
-The fixed set `S`, the parameter set `D` and the set of pairs that enter `S` must
-be measurable. The bounds also require measurability of `B`. The action itself
+The fixed set $`S`, the parameter set $`D` and the set of pairs that enter $`S` must
+be measurable. The bounds also require measurability of $`B`. The action itself
 need not be jointly measurable.
 -/
 
@@ -24,8 +26,8 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- The integral over `μ` of the `ν`-measure of parameters in `D` that send `x` into `S`
-equals `μ S * ν D` if each parameter preserves `μ`. -/
+/-- The integral over {lean}`μ` of the {lean}`ν`-measure of parameters in {lean}`D` that send $`x`
+into {lean}`S` equals {lean}`μ S * ν D` if each parameter preserves {lean}`μ`. -/
 theorem lintegral_measure_smul_mem {Z G X : Type*} [MeasurableSpace Z] [MeasurableSpace X]
     [SMul G X] (ν : Measure Z) [SFinite ν] {μ : Measure X} [SFinite μ] {f : Z → G}
     {S : Set X} (hg : MeasurableSet {u : Z × X | f u.1 • u.2 ∈ S})
@@ -41,8 +43,8 @@ theorem lintegral_measure_smul_mem {Z G X : Type*} [MeasurableSpace Z] [Measurab
   · simpa [hz, Set.preimage] using (hμ z).measure_preimage hs.nullMeasurableSet
   · simp [hz]
 
-/-- Suppose `μ S * ν D < δ * μ univ`. On a measurable set of positive `μ`-measure,
-the parameters in `D` that send `x` into `S` have `ν`-measure at most `δ`. -/
+/-- Suppose {lean}`μ S * ν D < δ * μ univ`. On a measurable set of positive {lean}`μ`-measure, the
+parameters in {lean}`D` that send $`x` into {lean}`S` have {lean}`ν`-measure at most {lean}`δ`. -/
 theorem exists_measure_visits_le {Z G X : Type*} [MeasurableSpace Z] [MeasurableSpace X]
     [SMul G X] (ν : Measure Z) [SFinite ν] {μ : Measure X} [SFinite μ] {f : Z → G}
     {S : Set X} (hg : MeasurableSet {u : Z × X | f u.1 • u.2 ∈ S})
@@ -57,8 +59,8 @@ theorem exists_measure_visits_le {Z G X : Type*} [MeasurableSpace Z] [Measurable
   exact lintegral_mono_ae ((measure_eq_zero_iff_ae_notMem.mp h).mono
     fun _ hx ↦ (lt_of_not_ge hx).le)
 
-/-- An upper bound on the fiber measure over `B` gives an upper bound on
-the product measure when the fibers outside `B` are empty. -/
+/-- An upper bound on the fiber measure over {lean}`B` gives an upper bound on
+the product measure when the fibers outside {lean}`B` are empty. -/
 theorem measure_mul_le_of_fiber_bound {Z G X : Type*} [MeasurableSpace Z]
     [MeasurableSpace X] [SMul G X] (ν : Measure Z) [SFinite ν] {μ : Measure X} [SFinite μ]
     {f : Z → G}
@@ -81,7 +83,7 @@ theorem measure_mul_le_of_fiber_bound {Z G X : Type*} [MeasurableSpace Z]
   rw [he, measure_empty]
   exact zero_le
 
-/-- A lower bound on the fiber measure over `B`, up to a finite factor,
+/-- A lower bound on the fiber measure over {lean}`B`, up to a finite factor,
 gives a lower bound on the scaled product measure. -/
 theorem mul_measure_le_of_fiber_lower_bound {Z G X : Type*} [MeasurableSpace Z]
     [MeasurableSpace X] [SMul G X] (ν : Measure Z) [SFinite ν] {μ : Measure X} [SFinite μ]

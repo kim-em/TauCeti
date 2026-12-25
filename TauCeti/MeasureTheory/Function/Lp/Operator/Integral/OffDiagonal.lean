@@ -13,50 +13,55 @@ public import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Analysis.Normed.Operator.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular integral kernels are determined off the diagonal
 
 A singular integral operator, such as a Calderón–Zygmund operator, is a bounded operator
-`T : Lᵖ(μ; H) → L^q(μ; K)` that is given by a kernel `k : α → α → (H →L K)` only away from the
-support of its argument: if `f` vanishes off a compact set `s`, then
+$`T : L^p(\mu; H) \to L^q(\mu; K)` that is given by a kernel
+$`k : \alpha \to \alpha \to (H \to L K)` only away from the support of its argument: if $`f`
+vanishes off a compact set $`s`, then
 
-`T f x = ∫ k x y (f y) dμ(y)` for almost every `x ∉ s`.
+$`T(f)(x) = \int k(x, y)(f(y)) \, d\mu(y)` for almost every $`x \notin s`.
 
 The kernel need not be integrable near the diagonal, and the operator, not the kernel, is the
-primitive datum. This file shows that the kernel is nevertheless determined by the operator off
-the diagonal: two kernels representing the same operator in this sense agree `μ ⊗ μ`-almost
+primitive datum. This file shows that the kernel is nevertheless determined by the operator off the
+diagonal: two kernels representing the same operator in this sense agree $`\mu \otimes \mu`-almost
 everywhere on the complement of the diagonal
-(`TauCeti.uncurry_ae_eq_restrict_compl_diagonal_of_ae_eq_integral`). On the diagonal
+({forward}`TauCeti.uncurry_ae_eq_restrict_compl_diagonal_of_ae_eq_integral`). On the diagonal
 nothing can be said: the representation never evaluates a kernel there, and the identity is
-represented by the zero kernel. The diagonal is `μ ⊗ μ`-null when `μ` has no atoms, but not in
-general.
+represented by the zero kernel. The diagonal is $`\mu \otimes \mu`-null when $`\mu` has no atoms,
+but not in general.
 
-The kernels are only assumed to be locally integrable in their second variable away from the
-first one, which the size estimate `‖k x y‖ ≤ C dist x y ^ (-n)` of a standard kernel provides.
-The space `α` is a proper metric space with a uniformly locally doubling measure, such as a
-finite-dimensional normed space with Lebesgue measure.
+The kernels are only assumed to be locally integrable in their second variable away from the first
+one, which the size estimate $`\|k x y\| \le C \operatorname{dist} x y^{-n}` of a standard kernel
+provides. The space $`\alpha` is a proper metric space with a uniformly locally doubling measure,
+such as a finite-dimensional normed space with Lebesgue measure.
 
 ## The argument
 
-Testing the operator against `f = 1_B v` for closed balls `B` and vectors `v` shows that the
-difference `k` of the two kernels satisfies `∫_B k x y v dμ(y) = 0` for almost every `x ∉ B`
-(`TauCeti.uncurry_ae_eq_zero_restrict_compl_diagonal_of_forall_ae_setIntegral_closedBall_eq_zero`
+Testing the operator against $`f = 1_B v` for closed balls $`B` and vectors $`v` shows that the
+difference $`k` of the two kernels satisfies $`\int_B k(x, y)(v) \, d\mu(y) = 0` for almost every
+$`x \notin B`
+({forward}`TauCeti.uncurry_ae_eq_zero_restrict_compl_diagonal_of_forall_ae_setIntegral_closedBall_eq_zero`
 takes this as its hypothesis). Only countably many balls are needed, with centres in a dense
-sequence and radii `1 / (n + 1)`, and only countably many vectors: the range of a strongly
+sequence and radii $`1 / (n + 1)`, and only countably many vectors: the range of a strongly
 measurable kernel is separable, so countably many vectors recover the norms of all its values
-(`TopologicalSpace.IsSeparable.exists_countable_norming`). So one null set of first variables
-`x` serves for all of them. For such an `x` and `y ≠ x`, Lebesgue's differentiation theorem
-along balls from the countable family that shrink to `y` and stay away from `x` shows
-`k x y v = 0` for almost every `y`. Fubini's theorem assembles these slices.
+({name}`TopologicalSpace.IsSeparable.exists_countable_norming`). So one null set of first variables
+$`x` serves for all of them. For such an $`x` and $`y \ne x`, Lebesgue's differentiation theorem
+along balls from the countable family that shrink to $`y` and stay away from $`x` shows
+$`k(x, y)(v) = 0` for almost every $`y`. Fubini's theorem assembles these slices.
 
 ## References
 
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter VII, §3 (operators associated to a kernel off the diagonal).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., §5.3.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., §5.3.
 * The Lebesgue differentiation theorem along shrinking closed balls with moving centres is
-  Mathlib's `IsUnifLocDoublingMeasure.ae_tendsto_average`.
+  Mathlib's {name}`IsUnifLocDoublingMeasure.ae_tendsto_average`.
 -/
 
 public section
@@ -86,7 +91,7 @@ private theorem integrableOn_closedBall_apply {k : α → α → H →L[𝕜] K}
 
 omit [IsUnifLocDoublingMeasure μ] [IsLocallyFiniteMeasure μ] [NormedSpace ℝ K] [CompleteSpace K] in
 /-- A kernel that is locally integrable in its second variable away from the first, truncated to
-the second variables at distance at least `r > 0` from the first, is locally integrable. -/
+the second variables at distance at least $`r > 0` from the first, is locally integrable. -/
 private theorem locallyIntegrable_indicator_le_dist_apply {k : α → α → H →L[𝕜] K} {x : α}
     (hk : LocallyIntegrableOn (k x) {x}ᶜ μ) {r : ℝ} (hr : 0 < r) (v : H) :
     LocallyIntegrable ({y | r ≤ dist x y}.indicator fun y ↦ k x y v) μ := by
@@ -101,10 +106,10 @@ private theorem locallyIntegrable_indicator_le_dist_apply {k : α → α → H �
   rw [mem_ofPred_eq, dist_self] at h0
   linarith
 
-/-- One slice of the main theorem. Let `x` be such that `∫_B k x y v dμ(y) = 0` for every ball
-`B` from the countable family of closed balls with centres in a dense sequence and radii
-`1 / (n + 1)` that does not contain `x`, and every `v` in a countable set `t`. Then for almost
-every `y ≠ x`, `k x y` vanishes on `t`. -/
+/-- One slice of the main theorem. Let {lean}`x` be such that $`\int_B k(x, y)(v) \, d\mu(y) = 0`
+for every ball $`B` from the countable family of closed balls with centres in a dense sequence and
+radii $`1 / (n + 1)` that does not contain {lean}`x`, and every $`v` in a countable set {lean}`t`.
+Then for almost every $`y \ne x`, $`k(x, y)` vanishes on {lean}`t`. -/
 private theorem ae_forall_apply_eq_zero_of_forall_setIntegral_closedBall_eq_zero [Nonempty α]
     {k : α → α → H →L[𝕜] K} {x : α} (hk : LocallyIntegrableOn (k x) {x}ᶜ μ)
     {t : Set H} (ht : t.Countable)
@@ -157,11 +162,11 @@ private theorem ae_forall_apply_eq_zero_of_forall_setIntegral_closedBall_eq_zero
     exact indicator_of_mem (hS (hm.trans (half_lt_self hxy)).le) _
   rwa [hgk] at hgy
 
-/-- **A kernel with vanishing integrals over balls avoiding the first variable vanishes off the
-diagonal.** Let `k : α → α → (H →L[𝕜] K)` be strongly measurable and, for almost every first
-variable, locally integrable in its second variable away from the first. If for every closed
-ball `B` and every `v`, `∫_B k x y v dμ(y) = 0` for almost every `x ∉ B`, then `k = 0` almost
-everywhere off the diagonal, for the product measure `μ ⊗ μ`. -/
+/-- *A kernel with vanishing integrals over balls avoiding the first variable vanishes off the
+diagonal.* Let {lean}`k : α → α → (H →L[𝕜] K)` be strongly measurable and, for almost every first
+variable, locally integrable in its second variable away from the first. If for every closed ball
+$`B` and every $`v`, $`\int_B k(x, y)(v) \, d\mu(y) = 0` for almost every $`x \notin B`, then
+$`k = 0` almost everywhere off the diagonal, for the product measure $`\mu \otimes \mu`. -/
 theorem uncurry_ae_eq_zero_restrict_compl_diagonal_of_forall_ae_setIntegral_closedBall_eq_zero
     {k : α → α → H →L[𝕜] K} (hkm : StronglyMeasurable (uncurry k))
     (hk : ∀ᵐ x ∂μ, LocallyIntegrableOn (k x) {x}ᶜ μ)
@@ -194,14 +199,16 @@ theorem uncurry_ae_eq_zero_restrict_compl_diagonal_of_forall_ae_setIntegral_clos
   have hk0 := hnorm (k x y) (mem_range_self (x, y))
   rwa [himg, csSup_singleton, norm_eq_zero] at hk0
 
-/-- **The kernel of a singular integral operator is determined off the diagonal.** Let `T` send
-each `f ∈ Lᵖ(μ; H)` to a function `α → K`, for instance a bounded operator
-`Lᵖ(μ; H) → L^q(μ; K)` followed by the coercion to functions, and let `T` be given away from the
-support of its argument by each of two kernels `k` and `k'`: whenever `f` vanishes off a compact
-set `s`, `T f x = ∫ k x y (f y) dμ(y) = ∫ k' x y (f y) dμ(y)` for almost every `x ∉ s`. If both
-kernels are strongly measurable and, for almost every first variable, locally integrable in their
-second variable away from the first, then `k = k'` almost everywhere off the diagonal, for the
-product measure `μ ⊗ μ`. Neither linearity nor boundedness of `T` is needed. -/
+/-- *The kernel of a singular integral operator is determined off the diagonal.* Let {lean}`T` send
+each $`f \in L^p(\mu; H)` to a function $`\alpha \to K`, for instance a bounded operator
+$`L^p(\mu; H) \to L^q(\mu; K)` followed by the coercion to functions, and let {lean}`T` be given
+away from the support of its argument by each of two kernels {lean}`k` and {lean}`k'`: whenever $`f`
+vanishes off a compact set $`s`,
+$`T(f)(x) = \int k(x, y)(f(y)) \, d\mu(y) = \int k'(x, y)(f(y)) \, d\mu(y)` for almost every
+$`x \notin s`. If both kernels are strongly measurable and, for almost every first variable, locally
+integrable in their second variable away from the first, then $`k = k'` almost everywhere off the
+diagonal, for the product measure $`\mu \otimes \mu`. Neither linearity nor boundedness of {lean}`T`
+is needed. -/
 theorem uncurry_ae_eq_restrict_compl_diagonal_of_ae_eq_integral
     {p : ℝ≥0∞} (T : Lp H p μ → α → K) {k k' : α → α → H →L[𝕜] K}
     (hkm : StronglyMeasurable (uncurry k)) (hk'm : StronglyMeasurable (uncurry k'))

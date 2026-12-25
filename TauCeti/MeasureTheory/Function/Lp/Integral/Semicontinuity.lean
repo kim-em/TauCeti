@@ -12,17 +12,20 @@ import TauCeti.Analysis.Normed.Module.WeakSpace.Semicontinuity
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak lower comparison for quadratic integrals
 
-Quadratic integrals with convergent `L∞` coefficient forms and weakly converging `L²` arguments
-admit convergent lower comparisons when the limiting form is nonnegative almost everywhere.
-The comparison for uniformly convergent representatives on a compact set supplies the
+Quadratic integrals with convergent $`L^\infty` coefficient forms and weakly converging $`L^2`
+arguments admit convergent lower comparisons when the limiting form is nonnegative almost
+everywhere. The comparison for uniformly convergent representatives on a compact set supplies the
 kinetic part of lower semicontinuity of the chart reduced action. For a constant nonnegative form
-`A` and a set `s`, it says that `w ↦ ∫_s A (w x) (w x)` is weakly lower semicontinuous
-on `L²` (`TauCeti.exists_setIntegral_lower_comparison`), as for a dissipation integral over a time
-interval.
+$`A` and a set $`s`, it says that $`w \mapsto \int_s A(w(x), w(x))` is weakly lower semicontinuous
+on $`L^2` ({forward}`TauCeti.exists_setIntegral_lower_comparison`), as for a dissipation integral
+over a time interval.
 -/
 
 public section
@@ -32,8 +35,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Quadratic integrals with weakly converging `L²` arguments and strongly converging
-`L∞` coefficients admit lower bounds converging to the limit integral, provided the limit
+/-- Quadratic integrals with weakly converging $`L^2` arguments and strongly converging
+$`L^\infty` coefficients admit lower bounds converging to the limit integral, provided the limit
 coefficient is nonnegative almost everywhere. -/
 theorem exists_integral_lower_comparison {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure X}
@@ -51,7 +54,7 @@ theorem exists_integral_lower_comparison {X E : Type*} [MeasurableSpace X]
     exists_quadratic_lower_comparison hD hlim hv
 
 /-- On a measurable compact set, if eventually continuous coefficient fields converge uniformly
-to an almost everywhere nonnegative form and the arguments converge weakly in `L²`, then the
+to an almost everywhere nonnegative form and the arguments converge weakly in $`L^2`, then the
 quadratic integrals admit eventual lower bounds converging to the limit integral. -/
 theorem exists_integral_lower_comparison_of_tendstoUniformlyOn {X E : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
@@ -93,9 +96,9 @@ theorem exists_integral_lower_comparison_of_tendstoUniformlyOn {X E : Type*}
   refine ⟨l, hlimit ▸ hl, hB'.mono fun n hn ↦ (hle n).trans_eq ?_⟩
   exact integral_congr_ae (hn.mono fun x hx ↦ congrArg (fun A ↦ A (v n x) (v n x)) hx)
 
-/-- **Weak lower semicontinuity of quadratic integrals over a set.** For a nonnegative bounded
-bilinear form `A` and a set `s`, if `v n → w` weakly in `L²`, then the integrals
-`∫_s A (v n x) (v n x)` admit lower bounds converging to `∫_s A (w x) (w x)`. -/
+/-- *Weak lower semicontinuity of quadratic integrals over a set.* For a nonnegative bounded
+bilinear form {lean}`A` and a set {lean}`s`, if $`v n \to w` weakly in $`L^2`, then the integrals
+$`\int_s A(v(n, x), v(n, x))` admit lower bounds converging to $`\int_s A(w(x), w(x))`. -/
 theorem exists_setIntegral_lower_comparison {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure X} {A : E →L[ℝ] E →L[ℝ] ℝ}
     (hA : ∀ u, 0 ≤ A u u) (s : Set X) {v : ℕ → Lp E 2 μ} {w : Lp E 2 μ}

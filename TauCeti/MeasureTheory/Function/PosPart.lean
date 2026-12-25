@@ -8,11 +8,13 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Measurable positive and negative parts
 
-A measurable real-valued function with values in `[-1,1]` is a difference of two measurable
-`[0,1]`-valued functions. This decomposition extends bounds for nonnegative test functions to
+A measurable real-valued function with values in $`[-1,1]` is a difference of two measurable
+$`[0,1]`-valued functions. This decomposition extends bounds for nonnegative test functions to
 signed test functions.
 -/
 
@@ -22,8 +24,8 @@ open Set
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- A measurable `[-1,1]`-valued function is the difference of its positive and negative parts,
-two measurable `[0,1]`-valued functions. -/
+/-- A measurable $`[-1,1]`-valued function is the difference of its positive and negative parts,
+two measurable $`[0,1]`-valued functions. -/
 theorem Measurable.exists_eq_sub_of_mem_Icc {u : Ω → ℝ} (hu : Measurable u)
     (hu1 : ∀ x, u x ∈ Icc (-1 : ℝ) 1) :
     ∃ p n : Ω → ℝ, Measurable p ∧ Measurable n ∧ (∀ x, p x ∈ Icc (0 : ℝ) 1) ∧

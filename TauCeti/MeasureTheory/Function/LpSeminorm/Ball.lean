@@ -11,30 +11,35 @@ public import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms on all balls of one radius
+# $`L^p` seminorms on all balls of one radius
 
-For an additive Haar measure `μ` on a proper normed additive group, the balls `B(y, r)` of a fixed
-radius cover every point equally often when `y` runs over the whole space: by Tonelli's theorem,
+For an additive Haar measure $`\mu` on a proper normed additive group, the balls $`B(y, r)` of a
+fixed radius cover every point equally often when $`y` runs over the whole space: by Tonelli's
+theorem,
 
-`∫⁻ y, ∫⁻ x in B(y, r), G x ∂μ ∂μ = μ (B(0, r)) * ∫⁻ x, G x ∂μ`.
+$`\int^-_y \int^-_{x \in B(y, r)} G(x) \, d\mu \, d\mu = \mu(B(0, r)) \cdot \int^-_x G(x) \, d\mu`.
 
-Applied to `G = ‖g‖ₑ ^ p`, the `p`-th powers of the `Lᵖ` seminorms of `g` on the balls of radius `r`
-integrate to `μ (B(0, r))` times the `p`-th power of its `Lᵖ` seminorm. Consequently a local
-estimate `‖g‖_{Lᵖ(B(y, r))} ≤ ‖h‖_{Lᵖ(B(y, R))}` holding at (almost) every centre `y` becomes the
-global estimate
+Applied to $`G = \|g\|_e^p`, the $`p`-th powers of the $`L^p` seminorms of $`g` on the balls of
+radius $`r` integrate to $`\mu (B(0, r))` times the $`p`-th power of its $`L^p` seminorm.
+Consequently a local estimate $`\|g\|_{L^p(B(y, r))} \le \|h\|_{L^p(B(y, R))}` holding at (almost)
+every centre $`y` becomes the global estimate
 
-`‖g‖_{Lᵖ} ≤ (μ (B(0, R)) / μ (B(0, r))) ^ (1 / p) ‖h‖_{Lᵖ}`.
+$`\|g\|_{L^p} \le (\mu (B(0, R)) / \mu (B(0, r)))^{1 / p} \|h\|_{L^p}`.
 
-On a finite-dimensional real normed space of dimension `d` the volume ratio for `R = κ r` is
-`κ ^ d`. In this setting, local estimates of the form
-`‖g‖_{Lᵖ(B(y, r))} ≤ c₁ ‖f₁‖_{Lᵖ(B(y, κ r))} + c₂ ‖f₂‖_{Lᵖ(B(y, κ r))}` at almost every centre
-give `‖g‖_{Lᵖ} ≤ 2 κ ^ d (c₁ ‖f₁‖_{Lᵖ} + c₂ ‖f₂‖_{Lᵖ})`, with a constant independent of `r`.
+On a finite-dimensional real normed space of dimension $`d` the volume ratio for $`R = \kappa r` is
+$`\kappa^d`. In this setting, local estimates of the form
+$`\|g\|_{L^p(B(y, r))} \le c_1 \|f_1\|_{L^p(B(y, \kappa r))} + c_2 \|f_2\|_{L^p(B(y, \kappa r))}` at
+almost every centre give $`\|g\|_{L^p} \le 2 \kappa^d (c_1 \|f_1\|_{L^p} + c_2 \|f_2\|_{L^p})`, with
+a constant independent of $`r`.
 
-On the same balls, Hölder's inequality compares the `L^q` and `Lᵖ` seminorms for `q ≤ p`:
-`μ (B(x, r)) ^ (1 / p - 1 / q) ‖f‖_{L^q(B(x, c r))} ≤ c ^ d ‖f‖_{Lᵖ(B(x, c r))}` for `c ≥ 1`, with
-both sides scaling in the same way under dilations.
+On the same balls, Hölder's inequality compares the $`L^q` and $`L^p` seminorms for $`q \le p`:
+$`\mu (B(x, r))^{1 / p - 1 / q} \|f\|_{L^q(B(x, c r))} \le c^d \|f\|_{L^p(B(x, c r))}` for
+$`c \ge 1`, with both sides scaling in the same way under dilations.
 
 This is how interior estimates on balls with constants independent of the centre, such as the
 Calderón–Zygmund estimates for elliptic equations, pass to estimates on the whole space. It
@@ -43,24 +48,25 @@ exact form of the bounded-overlap count.
 
 ## Main declarations
 
-* `TauCeti.lintegral_setLIntegral_ball`: the Tonelli identity above.
-* `TauCeti.lintegral_eLpNorm_restrict_ball_rpow`: its form for `Lᵖ` seminorms.
-* `TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le`: local estimates on balls of one radius give
-  a global estimate.
-* `TauCeti.lintegral_rpow_le_of_forall_setLAverage_rpow_le`: the same for local reverse Hölder
-  inequalities, whose right-hand side is a power of a mean rather than a mean.
-* `TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`: the same for local estimates by two
-  functions on concentric balls of radii `r` and `κ r`, with the explicit constant `2 κ ^ d`.
-* `TauCeti.lpNorm_le_of_ae_lpNorm_restrict_ball_le_add`: its case `κ = 2` for `lpNorm`, with the
-  constant `2 ^ (d + 1)`.
-* `TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`: the local form of
-  `TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`, an estimate on a set `V` from local
-  estimates on the balls meeting `V`, whose enlargements lie in a set `T`.
-* `TauCeti.eLpNorm_le_of_forall_eLpNorm_restrict_ball_le`: estimates on the balls `B(0, R/2)`
-  whose error term carries a factor `μ (B(0, R)) ^ e` with `e < 0`, which vanishes as `R → ∞`,
-  give a global estimate without that term.
-* `TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le`: Hölder's inequality on a ball, scaled
-  by the volume of a concentric smaller ball.
+* {forward}`TauCeti.lintegral_setLIntegral_ball`: the Tonelli identity above.
+* {forward}`TauCeti.lintegral_eLpNorm_restrict_ball_rpow`: its form for $`L^p` seminorms.
+* {forward}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le`: local estimates on balls of one
+  radius give a global estimate.
+* {forward}`TauCeti.lintegral_rpow_le_of_forall_setLAverage_rpow_le`: the same for local reverse
+  Hölder inequalities, whose right-hand side is a power of a mean rather than a mean.
+* {forward}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`: the same for local estimates by
+  two functions on concentric balls of radii $`r` and $`\kappa r`, with the explicit constant
+  $`2 \kappa^d`.
+* {forward}`TauCeti.lpNorm_le_of_ae_lpNorm_restrict_ball_le_add`: its case $`\kappa = 2` for
+  {name}`MeasureTheory.lpNorm`, with the constant $`2^{d + 1}`.
+* {forward}`TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`: the local form of
+  {forward}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`, an estimate on a set $`V` from
+  local estimates on the balls meeting $`V`, whose enlargements lie in a set $`T`.
+* {forward}`TauCeti.eLpNorm_le_of_forall_eLpNorm_restrict_ball_le`: estimates on the balls
+  $`B(0, R/2)` whose error term carries a factor $`\mu (B(0, R))^e` with $`e < 0`, which vanishes as
+  $`R \to \infty`, give a global estimate without that term.
+* {forward}`TauCeti.measure_ball_rpow_mul_eLpNorm_restrict_ball_le`: Hölder's inequality on a ball,
+  scaled by the volume of a concentric smaller ball.
 -/
 
 public section
@@ -73,9 +79,9 @@ open scoped ENNReal NNReal Topology
 variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [ProperSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- Integrating the integrals of `G` over the balls `B(y, r)` against `μ (dy)` gives
-`μ (B(0, r))` times the integral of `G`: every point lies in the balls whose centres form a ball of
-the same radius around it. -/
+/-- Integrating the integrals of {lean}`G` over the balls $`B(y, r)` against $`\mu (dy)` gives
+$`\mu (B(0, r))` times the integral of {lean}`G`: every point lies in the balls whose centres form a
+ball of the same radius around it. -/
 theorem lintegral_setLIntegral_ball {G : E → ℝ≥0∞} (hG : AEMeasurable G μ) (r : ℝ) :
     ∫⁻ y, ∫⁻ x in ball y r, G x ∂μ ∂μ = μ (ball (0 : E) r) * ∫⁻ x, G x ∂μ := by
   have hS : MeasurableSet {z : E × E | dist z.2 z.1 < r} :=
@@ -107,8 +113,9 @@ theorem lintegral_setLIntegral_ball {G : E → ℝ≥0∞} (hG : AEMeasurable G 
 
 variable {F : Type*} [NormedAddCommGroup F] {p : ℝ≥0∞}
 
-/-- The `p`-th powers of the `Lᵖ` seminorms of `g` on the balls `B(y, r)` integrate, against
-`μ (dy)`, to `μ (B(0, r))` times the `p`-th power of the `Lᵖ` seminorm of `g`. -/
+/-- The {lean}`p`-th powers of the $`L^p` seminorms of {lean}`g` on the balls $`B(y, r)` integrate,
+against $`\mu (dy)`, to $`\mu (B(0, r))` times the {lean}`p`-th power of the $`L^p` seminorm of
+{lean}`g`. -/
 theorem lintegral_eLpNorm_restrict_ball_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞) {g : E → F}
     (hg : AEStronglyMeasurable g μ) (r : ℝ) :
     ∫⁻ y, eLpNorm g p (μ.restrict (ball y r)) ^ p.toReal ∂μ =
@@ -121,10 +128,11 @@ theorem lintegral_eLpNorm_restrict_ball_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞) {g
   simp_rw [hpow _ hg.restrict, hpow μ hg]
   exact lintegral_setLIntegral_ball (hg.eNorm.pow_const _) r
 
-/-- **Global estimates from local ones on balls of one radius.** If `0 < r` and, for almost every
-centre `y`, the `Lᵖ` seminorm of `g` on `B(y, r)` is at most that of `h` on `B(y, R)`, then
+/-- *Global estimates from local ones on balls of one radius.* If $`0 < r` and, for almost every
+centre $`y`, the $`L^p` seminorm of {lean}`g` on $`B(y, r)` is at most that of {lean}`h` on
+$`B(y, R)`, then
 
-`‖g‖_{Lᵖ} ≤ (μ (B(0, R)) / μ (B(0, r))) ^ (1 / p) ‖h‖_{Lᵖ}`. -/
+$`\|g\|_{L^p} \le (\mu (B(0, R)) / \mu (B(0, r)))^{1 / p} \|h\|_{L^p}`. -/
 theorem eLpNorm_le_of_ae_eLpNorm_restrict_ball_le (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {G : Type*} [NormedAddCommGroup G] {g : E → F} {h : E → G} (hg : AEStronglyMeasurable g μ)
     (hh : AEStronglyMeasurable h μ) {r R : ℝ} (hr : 0 < r)
@@ -155,13 +163,14 @@ theorem eLpNorm_le_of_ae_eLpNorm_restrict_ball_le (hp0 : p ≠ 0) (hp : p ≠ �
         rw [ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.2 hq.le), ← ENNReal.rpow_mul,
           mul_inv_cancel₀ hq.ne', ENNReal.rpow_one]
 
-/-- **Global estimates from local reverse Hölder inequalities on balls of one radius.** Let
-`0 < t ≤ p` and `0 < r`, and let `g`, `k` be nonnegative functions such that at every centre `y`
+/-- *Global estimates from local reverse Hölder inequalities on balls of one radius.* Let
+$`0 < t \le p` and $`0 < r`, and let {lean}`g`, {lean}`k` be nonnegative functions such that at
+every centre $`y`
 
-`⨍_{B(y, r/2)} g^p ≤ C ((⨍_{B(y, r)} g^t)^(p/t) + ⨍_{B(y, r)} k^p)`.
+$`⨍_{B(y, r/2)} g^p \le C \left(\left(⨍_{B(y, r)} g^t\right)^{p/t} + ⨍_{B(y, r)} k^p\right)`.
 
-Then `∫ g^p ≤ C (μ (B(0, r))^(1 - p/t) (∫ g^t)^(p/t) + ∫ k^p)`. This turns the local higher
-integrability given by Gehring's lemma into a global estimate. -/
+Then $`\int g^p \le C \left(\mu(B(0, r))^{1 - p/t} \left(\int g^t\right)^{p/t} + \int k^p\right)`.
+This turns the local higher integrability given by Gehring's lemma into a global estimate. -/
 theorem lintegral_rpow_le_of_forall_setLAverage_rpow_le {g k : E → ℝ≥0∞} (hg : AEMeasurable g μ)
     (hk : AEMeasurable k μ) {t p r : ℝ} (ht : 0 < t) (htp : t ≤ p) (hr : 0 < r) {C : ℝ≥0}
     (hloc : ∀ y, ⨍⁻ x in ball y (r / 2), g x ^ p ∂μ ≤
@@ -224,11 +233,11 @@ theorem lintegral_rpow_le_of_forall_setLAverage_rpow_le {g k : E → ℝ≥0∞}
         rw [ENNReal.mul_rpow_of_nonneg _ _ he, hpt, ENNReal.rpow_add_of_nonneg _ _ he zero_le_one,
           ENNReal.rpow_one, mul_assoc]
 
-/-- **From balls around the origin to the whole space.** Let `μ` be an additive Haar measure on a
-noncompact space, `e < 0`, and `B, C < ∞`. If for every `R > 0` the `Lᵖ` seminorm of `g` on
-`B(0, R/2)` is at most `C (A + μ (B(0, R)) ^ e B)`, then `‖g‖_{Lᵖ} ≤ C A`: the factor
-`μ (B(0, R)) ^ e` tends to zero as `R → ∞`, and Fatou's lemma along the balls `B(0, k + 1)` passes
-the bound to the whole space. -/
+/-- *From balls around the origin to the whole space.* Let {lean}`μ` be an additive Haar measure on
+a noncompact space, $`e < 0`, and $`B, C < \infty`. If for every $`R > 0` the $`L^p` seminorm of
+{lean}`g` on $`B(0, R/2)` is at most $`C (A + \mu (B(0, R))^e B)`, then $`\|g\|_{L^p} \le C A`: the
+factor $`\mu (B(0, R))^e` tends to zero as $`R \to \infty`, and Fatou's lemma along the balls
+$`B(0, k + 1)` passes the bound to the whole space. -/
 theorem eLpNorm_le_of_forall_eLpNorm_restrict_ball_le [NoncompactSpace E] {g : E → F}
     (hg : AEStronglyMeasurable g μ) {e : ℝ} (he : e < 0) {A B C : ℝ≥0∞} (hB : B ≠ ∞)
     (hC : C ≠ ∞) (h : ∀ R : ℝ, 0 < R → eLpNorm g p (μ.restrict (ball 0 (R / 2))) ≤
@@ -269,16 +278,17 @@ section FiniteDimensional
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E] {G₁ G₂ : Type*} [NormedAddCommGroup G₁]
   [NormedAddCommGroup G₂]
 
-/-- **Hölder's inequality on a ball, scaled by the volume of a smaller ball.** Let `μ` be an
-additive Haar measure on a finite-dimensional real normed space `E`. For `1 ≤ q ≤ p`, `1 ≤ c` and
-`0 < r`,
+/-- *Hölder's inequality on a ball, scaled by the volume of a smaller ball.* Let {lean}`μ` be an
+additive Haar measure on a finite-dimensional real normed space {lean}`E`. For $`1 \le q \le p`,
+$`1 \le c` and $`0 < r`,
 
-`μ (B(x, r)) ^ (1 / p - 1 / q) ‖f‖_{L^q(B(x, c r))} ≤ c ^ dim E ‖f‖_{Lᵖ(B(x, c r))}`.
+$`\mu(B(x, r))^{1/p - 1/q} \|f\|_{L^q(B(x, c r))} \le c^{\dim E} \|f\|_{L^p(B(x, c r))}`.
 
-The factor `μ (B(x, r)) ^ (1 / p - 1 / q)` makes both sides scale in the same way under dilations,
-so the constant does not depend on `r`. Unlike `MeasureTheory.Measure.eLpNorm_ball_le_mul_rpow`,
+The factor $`\mu (B(x, r))^{1 / p - 1 / q}` makes both sides scale in the same way under dilations,
+so the constant does not depend on {lean}`r`. Unlike
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.NormedSpace")}`MeasureTheory.Measure.eLpNorm_ball_le_mul_rpow`,
 which has real exponents and the real volume factor of a single ball, the exponents here are
-extended, `p = ∞` included, and the constant is the dilation factor `c ^ dim E`. -/
+extended, $`p = \infty` included, and the constant is the dilation factor $`c^{\dim E}`. -/
 theorem measure_ball_rpow_mul_eLpNorm_restrict_ball_le {q : ℝ≥0∞} (hq : 1 ≤ q) (hqp : q ≤ p)
     {x : E} {c r : ℝ} (hc : 1 ≤ c) (hr : 0 < r) {f : E → F}
     (hf : AEStronglyMeasurable f (μ.restrict (ball x (c * r)))) :
@@ -314,15 +324,15 @@ theorem measure_ball_rpow_mul_eLpNorm_restrict_ball_le {q : ℝ≥0∞} (hq : 1 
         gcongr
         exact ENNReal.rpow_le_self_of_one_le (one_le_pow₀ (ENNReal.one_le_ofReal.2 hc)) he1
 
-/-- **Global estimates from local ones by two functions on concentric balls.** Let `μ` be an
-additive Haar measure on a finite-dimensional real normed space `E`, let `1 ≤ p < ∞`, `1 ≤ κ`
-and `0 < r`. If, at almost every centre `y`,
+/-- *Global estimates from local ones by two functions on concentric balls.* Let {lean}`μ` be an
+additive Haar measure on a finite-dimensional real normed space {lean}`E`, let $`1 \le p < \infty`,
+$`1 \le \kappa` and $`0 < r`. If, at almost every centre $`y`,
 
-`‖g‖_{Lᵖ(B(y, r))} ≤ c₁ ‖f₁‖_{Lᵖ(B(y, κ r))} + c₂ ‖f₂‖_{Lᵖ(B(y, κ r))}`,
+$`\|g\|_{L^p(B(y, r))} \le c_1 \|f_1\|_{L^p(B(y, \kappa r))} + c_2 \|f_2\|_{L^p(B(y, \kappa r))}`,
 
-then `‖g‖_{Lᵖ} ≤ 2 κ ^ dim E (c₁ ‖f₁‖_{Lᵖ} + c₂ ‖f₂‖_{Lᵖ})`. The constant does not depend on `r`,
-and no integrability is assumed: the seminorms may be infinite. The constants enter only through
-`ENNReal.ofReal`, so a negative constant acts as `0`. -/
+then $`\|g\|_{L^p} \le 2 \kappa^{\dim E} (c_1 \|f_1\|_{L^p} + c_2 \|f_2\|_{L^p})`. The constant does
+not depend on {lean}`r`, and no integrability is assumed: the seminorms may be infinite. The
+constants enter only through {name}`ENNReal.ofReal`, so a negative constant acts as $`0`. -/
 theorem eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add (hp1 : 1 ≤ p) (hp : p ≠ ∞) {g : E → F}
     {f₁ : E → G₁} {f₂ : E → G₂} (hg : AEStronglyMeasurable g μ)
     (hf₁ : AEStronglyMeasurable f₁ μ) (hf₂ : AEStronglyMeasurable f₂ μ) {c₁ c₂ κ r : ℝ}
@@ -376,16 +386,17 @@ theorem eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add (hp1 : 1 ≤ p) (hp : p �
         · exact eLpNorm_add_le hp1
     _ = _ := by ring
 
-/-- **Estimates on a set from local ones on the balls meeting it.** Let `μ` be an additive Haar
-measure on a finite-dimensional real normed space `E`, let `1 ≤ p < ∞`, `1 ≤ κ` and `0 < r`, and let
-`V` and `T` be measurable. If every ball `B(y, r)` that meets `V` satisfies `B(y, κ r) ⊆ T` and
+/-- *Estimates on a set from local ones on the balls meeting it.* Let {lean}`μ` be an additive Haar
+measure on a finite-dimensional real normed space {lean}`E`, let $`1 \le p < \infty`,
+$`1 \le \kappa` and $`0 < r`, and let {lean}`V` and {lean}`T` be measurable. If every ball
+$`B(y, r)` that meets {lean}`V` satisfies $`B(y, \kappa r) \subseteq T` and
 
-`‖g‖_{Lᵖ(B(y, r))} ≤ c₁ ‖f₁‖_{Lᵖ(B(y, κ r))} + c₂ ‖f₂‖_{Lᵖ(B(y, κ r))}`,
+$`\|g\|_{L^p(B(y, r))} \le c_1 \|f_1\|_{L^p(B(y, \kappa r))} + c_2 \|f_2\|_{L^p(B(y, \kappa r))}`,
 
-then `‖g‖_{Lᵖ(V)} ≤ 2 κ ^ dim E (c₁ ‖f₁‖_{Lᵖ(T)} + c₂ ‖f₂‖_{Lᵖ(T)})`. Nothing is assumed on the
-balls that miss `V`, and the functions need only be measurable on `V` and on `T`. This is
-`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add` for the restriction of `g` to `V` and those
-of `f₁`, `f₂` to `T`. -/
+then $`\|g\|_{L^p(V)} \le 2 \kappa^{\dim E} (c_1 \|f_1\|_{L^p(T)} + c_2 \|f_2\|_{L^p(T)})`. Nothing
+is assumed on the balls that miss {lean}`V`, and the functions need only be measurable on {lean}`V`
+and on {lean}`T`. This is {name}`TauCeti.eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add` for the
+restriction of {lean}`g` to {lean}`V` and those of {lean}`f₁`, {lean}`f₂` to {lean}`T`. -/
 theorem eLpNorm_restrict_le_of_forall_ball_inter_nonempty (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     {V T : Set E} (hV : MeasurableSet V) (hT : MeasurableSet T) {g : E → F} {f₁ : E → G₁}
     {f₂ : E → G₂} (hg : AEStronglyMeasurable g (μ.restrict V))
@@ -417,14 +428,16 @@ theorem eLpNorm_restrict_le_of_forall_ball_inter_nonempty (hp1 : 1 ≤ p) (hp : 
       eLpNorm_measure_zero]
     exact zero_le
 
-/-- **Global estimates from local ones on concentric balls.** Let `μ` be an additive Haar measure
-on a finite-dimensional real normed space `E`, let `1 ≤ p < ∞`, and let `g`, `f₁`, `f₂` be in
-`Lᵖ(μ)`. If `0 < r`, `0 ≤ c₁`, `0 ≤ c₂` and, at almost every centre `y`,
+/-- *Global estimates from local ones on concentric balls.* Let {lean}`μ` be an additive Haar
+measure on a finite-dimensional real normed space {lean}`E`, let $`1 \le p < \infty`, and let
+{lean}`g`, {lean}`f₁`, {lean}`f₂` be in $`L^p(\mu)`. If $`0 < r`, $`0 \le c_1`, $`0 \le c_2` and, at
+almost every centre $`y`,
 
-`‖g‖_{Lᵖ(B(y, r))} ≤ c₁ ‖f₁‖_{Lᵖ(B(y, 2r))} + c₂ ‖f₂‖_{Lᵖ(B(y, 2r))}`,
+$`\|g\|_{L^p(B(y, r))} \le c_1 \|f_1\|_{L^p(B(y, 2r))} + c_2 \|f_2\|_{L^p(B(y, 2r))}`,
 
-then `‖g‖_{Lᵖ} ≤ 2 ^ (dim E + 1) (c₁ ‖f₁‖_{Lᵖ} + c₂ ‖f₂‖_{Lᵖ})`. The constant does not depend
-on `r`. This is the case `κ = 2` of `eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`. -/
+then $`\|g\|_{L^p} \le 2^{\dim E + 1} (c_1 \|f_1\|_{L^p} + c_2 \|f_2\|_{L^p})`. The constant does
+not depend on {lean}`r`. This is the case $`\kappa = 2` of
+{name}`eLpNorm_le_of_ae_eLpNorm_restrict_ball_le_add`. -/
 theorem lpNorm_le_of_ae_lpNorm_restrict_ball_le_add (hp1 : 1 ≤ p) (hp : p ≠ ∞) {g : E → F}
     {f₁ : E → G₁} {f₂ : E → G₂} (hg : MemLp g p μ) (hf₁ : MemLp f₁ p μ) (hf₂ : MemLp f₂ p μ)
     {c₁ c₂ r : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hr : 0 < r)

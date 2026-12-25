@@ -10,53 +10,62 @@ public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.MeasureTheory.Measure.SeparableMeasure
 public import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure and normal cores of a.e. stabilizers
 
-For a continuous measure-preserving action of a topological group `G` on a space `X` with a
-σ-finite locally finite measure `μ` that is inner regular on sets of finite measure, the a.e.
-stabilizer `MulAction.aestabilizer G μ s` of a null measurable set `s`, made of the elements `g`
-with `g • s =ᵐ[μ] s`, is a closed subgroup of `G`, whatever the measure of `s`.
+For a continuous measure-preserving action of a topological group $`G` on a space $`X` with a
+σ-finite locally finite measure $`\mu` that is inner regular on sets of finite measure, the a.e.
+stabilizer {name}`MulAction.aestabilizer` applied to G, μ and s of a null measurable set $`s`, made
+of the elements $`g` with $`g \cdot s =^{\mathrm{ae}}_{\mu} s`, is a closed subgroup of $`G`,
+whatever the measure of $`s`.
 
-Mathlib's `isClosed_setOfPred_preimage_ae_eq` (Yury Kudryashov) gives this when `μ s` is finite.
-Here `s` is instead tested against sets `E` of finite measure: moving the translation onto `E`
-gives `μ (g • s ∩ E) = μ (s ∩ (g • ·) ⁻¹' E)`, and `g ↦ (g • ·) ⁻¹' E` is continuous in measure
-(`tendsto_measure_symmDiff_preimage_nhds_zero`). So `g • s` and `s` meet every set of finite
-measure in the same measure when `g` lies in the closure of the a.e. stabilizer, and σ-finiteness
-then makes them a.e. equal (`TauCeti.ae_eq_of_forall_measure_inter_eq`).
+Mathlib's
+{name (full := MeasureTheory.isClosed_setOfPred_preimage_ae_eq)}`isClosed_setOfPred_preimage_ae_eq`
+(Yury Kudryashov) gives this when $`\mu s` is finite. Here $`s` is instead tested against sets $`E`
+of finite measure: moving the translation onto $`E` gives
+$`\mu(g \cdot s \cap E) = \mu(s \cap (g \cdot {-})^{-1}(E))`, and $`g \mapsto (g \cdot {-})^{-1}(E)`
+is continuous in measure
+({name (full := MeasureTheory.tendsto_measure_symmDiff_preimage_nhds_zero)}`tendsto_measure_symmDiff_preimage_nhds_zero`).
+So $`g \cdot s` and $`s` meet every set of finite measure in the same measure when $`g` lies in the
+closure of the a.e. stabilizer, and σ-finiteness then makes them a.e. equal
+({name}`TauCeti.ae_eq_of_forall_measure_inter_eq`).
 
-Write `N A` for the normal core of the a.e. stabilizer of `A`. For an invariant measure and
-arbitrary sets `A` and `B`, each element of `N A ⊔ N B` moves `A` by at most `2 * μ (A ∆ B)`
-in the measure of the symmetric difference. The estimate extends to the closure of the join
-for a continuous action of a topological group on an R₁ space with a locally finite Borel
-measure that is inner regular on sets of finite measure. Here `A` must be null measurable with
-`μ A < ∞`. No measurability assumption on `B` or σ-finiteness of `μ` is needed.
+Write $`N A` for the normal core of the a.e. stabilizer of $`A`. For an invariant measure and
+arbitrary sets $`A` and $`B`, each element of $`N A \sqcup N B` moves $`A` by at most
+$`2 \mu(A \mathbin{\Delta} B)` in the measure of the symmetric difference. The estimate extends to
+the closure of the join for a continuous action of a topological group on an R₁ space with a locally
+finite Borel measure that is inner regular on sets of finite measure. Here $`A` must be null
+measurable with $`\mu A < \infty`. No measurability assumption on $`B` or σ-finiteness of $`\mu` is
+needed.
 
-If `μ` is also separable, an uncountable family of null measurable events of finite measure
-has a member `A i` that is a limit in measure of events with other indices. The estimate shows
-that the intersection of the closed joins of `N (A i)` with all the other cores equals
-`N (A i)`. The flow selection argument uses this intersection property on tangent spaces to
+If $`\mu` is also separable, an uncountable family of null measurable events of finite measure
+has a member $`A_i` that is a limit in measure of events with other indices. The estimate shows
+that the intersection of the closed joins of $`N(A_i)` with all the other cores equals
+$`N(A_i)`. The flow selection argument uses this intersection property on tangent spaces to
 choose one direction that tests invariance of events under the group.
 
 ## Main results
 
-* `TauCeti.measure_smul_inter_eq_of_mem_closure_aestabilizer` and
-  `TauCeti.measure_vadd_inter_eq_of_mem_closure_aestabilizer` preserve measures of intersections
-  with sets of finite measure for elements of the closure of the a.e. stabilizer.
-* `TauCeti.isClosed_aestabilizer` and `TauCeti.isClosed_addAestabilizer` give closedness of
-  the a.e. stabilizer of a null measurable set.
-* `TauCeti.inv_mem_aestabilizer_iff` and `TauCeti.neg_mem_addAestabilizer_iff` characterize
-  membership of an inverse or a negative by almost everywhere equality of preimages.
-* `TauCeti.measure_symmDiff_preimage_smul_le_of_mem_sup_normalCore` and
-  `TauCeti.measure_symmDiff_preimage_vadd_le_of_mem_sup_normalCore` bound the change in `A`
-  for elements of the join of two normal cores.
-* `TauCeti.measure_symmDiff_preimage_smul_le_of_mem_topologicalClosure_sup_normalCore` and
-  `TauCeti.measure_symmDiff_preimage_vadd_le_of_mem_topologicalClosure_sup_normalCore` extend
-  the bound to the closure of the join.
-* `TauCeti.exists_forall_mem_normalCore_aestabilizer_of_mem_topologicalClosure_sup` and
-  `TauCeti.exists_forall_mem_normalCore_addAestabilizer_of_mem_topologicalClosure_sup` detect
-  membership in one normal core from membership in its closed joins with the other cores.
+* {forward}`TauCeti.measure_smul_inter_eq_of_mem_closure_aestabilizer` and
+  {forward}`TauCeti.measure_vadd_inter_eq_of_mem_closure_aestabilizer` preserve measures of
+  intersections with sets of finite measure for elements of the closure of the a.e. stabilizer.
+* {forward}`TauCeti.isClosed_aestabilizer` and {forward}`TauCeti.isClosed_addAestabilizer` give
+  closedness of the a.e. stabilizer of a null measurable set.
+* {forward}`TauCeti.inv_mem_aestabilizer_iff` and {forward}`TauCeti.neg_mem_addAestabilizer_iff`
+  characterize membership of an inverse or a negative by almost everywhere equality of preimages.
+* {forward}`TauCeti.measure_symmDiff_preimage_smul_le_of_mem_sup_normalCore` and
+  {forward}`TauCeti.measure_symmDiff_preimage_vadd_le_of_mem_sup_normalCore` bound the change in
+  $`A` for elements of the join of two normal cores.
+* {forward}`TauCeti.measure_symmDiff_preimage_smul_le_of_mem_topologicalClosure_sup_normalCore` and
+  {forward}`TauCeti.measure_symmDiff_preimage_vadd_le_of_mem_topologicalClosure_sup_normalCore`
+  extend the bound to the closure of the join.
+* {forward}`TauCeti.exists_forall_mem_normalCore_aestabilizer_of_mem_topologicalClosure_sup` and
+  {forward}`TauCeti.exists_forall_mem_normalCore_addAestabilizer_of_mem_topologicalClosure_sup`
+  detect membership in one normal core from membership in its closed joins with the other cores.
 -/
 
 public section
@@ -74,11 +83,12 @@ variable {G X : Type*} [Group G] [TopologicalSpace G]
   {μ : Measure X} [SMulInvariantMeasure G X μ] [μ.InnerRegularCompactLTTop]
   [IsLocallyFiniteMeasure μ]
 
-/-- If `g` lies in the closure of the a.e. stabilizer of `s`, then `g • s` and `s` meet every
-set of finite measure in the same measure. This holds even when `s` has infinite measure. -/
-@[to_additive /-- If `g` lies in the closure of the additive a.e. stabilizer of `s`, then
-`g +ᵥ s` and `s` meet every set of finite measure in the same measure. This holds even when `s`
-has infinite measure. -/]
+/-- If {lean}`g` lies in the closure of the a.e. stabilizer of {lean}`s`, then $`g \cdot s` and
+{lean}`s` meet every set of finite measure in the same measure. This holds even when {lean}`s` has
+infinite measure. -/
+@[to_additive /-- If {lean}`g` lies in the closure of the additive a.e. stabilizer of {lean}`s`,
+then {lean}`g +ᵥ s` and {lean}`s` meet every set of finite measure in the same measure. This holds
+even when {lean}`s` has infinite measure. -/]
 theorem measure_smul_inter_eq_of_mem_closure_aestabilizer {s E : Set X} {g : G}
     (hg : g ∈ closure (MulAction.aestabilizer G μ s : Set G)) (hE : NullMeasurableSet E μ)
     (hμE : μ E ≠ ∞) : μ (g • s ∩ E) = μ (s ∩ E) := by
@@ -121,14 +131,16 @@ theorem measure_smul_inter_eq_of_mem_closure_aestabilizer {s E : Set X} {g : G}
       _ ≤ μ (s ∩ (g • ·) ⁻¹' E) + μ (((h • ·) ⁻¹' E) ∆ ((g • ·) ⁻¹' E)) := le_add _ _
       _ ≤ μ (s ∩ (g • ·) ⁻¹' E) + ε := by gcongr
 
-/-- **The a.e. stabilizer of a set is closed.** For a continuous measure-preserving action of a
+/-- *The a.e. stabilizer of a set is closed.* For a continuous measure-preserving action of a
 topological group on an R₁ space with a σ-finite locally finite measure that is inner regular on
-sets of finite measure, the elements `g` with `g • s =ᵐ[μ] s` form a closed subgroup. The set `s`
-may have infinite measure; compare `isClosed_setOfPred_preimage_ae_eq`, which needs `μ s ≠ ∞`. -/
-@[to_additive isClosed_addAestabilizer /-- **The additive a.e. stabilizer of a set is closed.**
-For a continuous measure-preserving additive action of a topological additive group on an R₁ space
-with a σ-finite locally finite measure that is inner regular on sets of finite measure, the
-elements `g` with `g +ᵥ s =ᵐ[μ] s` form a closed subgroup, whatever the measure of `s`. -/]
+sets of finite measure, the elements $`g` with $`g \cdot s =^{\mathrm{ae}}_{\mu} s` form a closed
+subgroup. The set {lean}`s` may have infinite measure; compare
+{name}`isClosed_setOfPred_preimage_ae_eq`, which needs {lean}`μ s ≠ ∞`. -/
+@[to_additive isClosed_addAestabilizer /-- *The additive a.e. stabilizer of a set is closed.* For a
+continuous measure-preserving additive action of a topological additive group on an R₁ space with a
+σ-finite locally finite measure that is inner regular on sets of finite measure, the elements $`g`
+with $`g +_v s =^{\mathrm{ae}}_{\mu} s` form a closed subgroup, whatever the measure of {lean}`s`.
+-/]
 theorem isClosed_aestabilizer [SigmaFinite μ] {s : Set X} (hs : NullMeasurableSet s μ) :
     IsClosed (MulAction.aestabilizer G μ s : Set G) := by
   refine closure_subset_iff_isClosed.1 fun g hg ↦ ?_
@@ -151,8 +163,8 @@ theorem inv_mem_aestabilizer_iff {g : G} {A : Set X} :
     g⁻¹ ∈ aestabilizer G μ A ↔ (g • ·) ⁻¹' A =ᵐ[μ] A := by
   rw [mem_aestabilizer, preimage_smul]
 
-/-- For arbitrary sets `A` and `B`, each element of the join of the normal cores of their
-a.e. stabilizers moves `A` by at most `2 * μ (A ∆ B)` in symmetric difference. -/
+/-- For arbitrary sets {lean}`A` and {lean}`B`, each element of the join of the normal cores of
+their a.e. stabilizers moves {lean}`A` by at most {lean}`2 * μ (A ∆ B)` in symmetric difference. -/
 @[to_additive
   /-- For arbitrary sets `A` and `B`, each element of the join of the normal cores of their
   additive a.e. stabilizers moves `A` by at most `2 * μ (A ∆ B)` in symmetric difference. -/]
@@ -178,9 +190,9 @@ theorem measure_symmDiff_preimage_smul_le_of_mem_sup_normalCore {A B : Set X} {g
 variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X] [R1Space X]
   [BorelSpace X] [ContinuousSMul G X] [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ]
 
-/-- Let `A` be null measurable with `μ A < ∞` and let `B` be any set. Each element of the
-closure of the join of the normal cores of their a.e. stabilizers moves `A` by at most
-`2 * μ (A ∆ B)` in symmetric difference. -/
+/-- Let {lean}`A` be null measurable with {lean}`μ A < ∞` and let {lean}`B` be any set. Each element
+of the closure of the join of the normal cores of their a.e. stabilizers moves {lean}`A` by at most
+{lean}`2 * μ (A ∆ B)` in symmetric difference. -/
 @[to_additive
   /-- Let `A` be null measurable with `μ A < ∞` and let `B` be any set. Each element of the
   closure of the join of the normal cores of their additive a.e. stabilizers moves `A`

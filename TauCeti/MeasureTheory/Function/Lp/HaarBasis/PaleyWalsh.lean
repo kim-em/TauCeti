@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Module.UMD.Basic
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.BinaryDigit
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Basic
 
+set_option doc.verso true
+
 /-!
 # Paley–Walsh tests inside the Haar system
 
@@ -25,7 +27,7 @@ the right endpoint of the interval, and requires no completeness assumption.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 

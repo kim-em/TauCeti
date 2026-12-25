@@ -9,37 +9,41 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import TauCeti.Algebra.BigOperators.Group.Finset.Indicator
 import TauCeti.MeasureTheory.OuterMeasure.AE
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms of functions constant on disjoint cells
+# $`L^p` seminorms of functions constant on disjoint cells
 
-Let `A i`, for `i` in a finite type, be pairwise disjoint measurable sets. A function that takes
-the value `c i` on `A i` and vanishes off their union is the finite sum of indicators
-`∑ i, 𝟙_{A i} c i`. Its `Lᵖ` seminorm is a weighted `ℓᵖ` norm of the values:
+Let $`A_i`, for $`i` in a finite type, be pairwise disjoint measurable sets. A function that takes
+the value $`c_i` on $`A_i` and vanishes off their union is the finite sum of indicators
+$`\sum_i \mathbb{1}_{A_i} c_i`. Its $`L^p` seminorm is a weighted $`\mathcal{l}^p` norm of the
+values:
 
-* `(∑ i, μ (A i) * c i ^ p) ^ (1 / p)` for `0 < p < ∞`
-  (`TauCeti.eLpNorm_sum_indicator_const`);
-* the largest `c i` over the cells of positive measure for `p = ∞`
-  (`TauCeti.eLpNorm_top_sum_indicator_const`).
+* $`\left(\sum_i \mu(A_i) \cdot c_i^p\right)^{1/p}` for $`0 < p < \infty`
+  ({forward}`TauCeti.eLpNorm_sum_indicator_const`);
+* the largest $`c_i` over the cells of positive measure for $`p = \infty`
+  ({forward}`TauCeti.eLpNorm_top_sum_indicator_const`).
 
 It is finite when the values are finite and the cells have finite measure
-(`TauCeti.eLpNorm_sum_indicator_const_ne_top`), monotone in the values
-(`TauCeti.eLpNorm_sum_indicator_const_mono`), and at least the seminorm of the value on any one
-cell (`TauCeti.eLpNorm_indicator_const_le_eLpNorm_sum_indicator`). Raising the values to a power
-`r` trades the exponent `p = q * r` for `q`: the values `N (c i / N) ^ r` have `L^q` seminorm at
-most `N` once the `c i` have `Lᵖ` seminorm at most `N`
-(`TauCeti.eLpNorm_sum_indicator_mul_div_rpow_le`), and in particular, with singleton cells, for
-functions on a finite discrete space (`TauCeti.eLpNorm_mul_div_rpow_le`).
+({forward}`TauCeti.eLpNorm_sum_indicator_const_ne_top`), monotone in the values
+({forward}`TauCeti.eLpNorm_sum_indicator_const_mono`), and at least the seminorm of the value on any
+one cell ({forward}`TauCeti.eLpNorm_indicator_const_le_eLpNorm_sum_indicator`). Raising the values
+to a power $`r` trades the exponent $`p = q \cdot r` for $`q`: the values $`N (c i / N)^r` have
+$`L^q` seminorm at most $`N` once the $`c_i` have $`L^p` seminorm at most $`N`
+({forward}`TauCeti.eLpNorm_sum_indicator_mul_div_rpow_le`), and in particular, with singleton cells,
+for functions on a finite discrete space ({forward}`TauCeti.eLpNorm_mul_div_rpow_le`).
 
-Consequently, when the values `y i t` also depend on a second variable `t`, taking the `Lᵖ`
-seminorm first in `t` or first on the cells gives the same mixed seminorm, for every exponent
-(`TauCeti.eLpNorm_eLpNorm_sum_indicator`): the cells of positive measure behave like the points of
-a weighted finite measure, since almost every point lies in no null cell
-(`TauCeti.ae_forall_notMem_of_measure_eq_zero`).
+Consequently, when the values $`y_i(t)` also depend on a second variable $`t`, taking the $`L^p`
+seminorm first in $`t` or first on the cells gives the same mixed seminorm, for every exponent
+({forward}`TauCeti.eLpNorm_eLpNorm_sum_indicator`): the cells of positive measure behave like the
+points of a weighted finite measure, since almost every point lies in no null cell
+({name}`TauCeti.ae_forall_notMem_of_measure_eq_zero`).
 
 These identities compute norms of functions that are constant on the cells of a finite partition
-in mixed `Lᵖ` spaces, such as the weighted norms of mean representations in the Bochner couple
-`(L^{p₀}(μ; X₀), L^{p₁}(μ; X₁))`.
+in mixed $`L^p` spaces, such as the weighted norms of mean representations in the Bochner couple
+$`(L^{p_0}(\mu; X_0), L^{p_1}(\mu; X_1))`.
 -/
 
 public section
@@ -58,7 +62,7 @@ theorem measurable_sum_indicator_const (hA : ∀ i, MeasurableSet (A i)) (c : ι
     Measurable fun a ↦ ∑ i, (A i).indicator (fun _ ↦ c i) a :=
   Finset.measurable_fun_sum _ fun i _ ↦ measurable_const.indicator (hA i)
 
-/-- The `Lᵖ` seminorm of a function constant on finitely many measurable sets is monotone in its
+/-- The $`L^p` seminorm of a function constant on finitely many measurable sets is monotone in its
 values. -/
 theorem eLpNorm_sum_indicator_const_mono (hA : ∀ i, MeasurableSet (A i)) {a b : ι → ℝ≥0∞}
     (hab : ∀ i, a i ≤ b i) (p : ℝ≥0∞) :
@@ -68,7 +72,7 @@ theorem eLpNorm_sum_indicator_const_mono (hA : ∀ i, MeasurableSet (A i)) {a b 
     simp only [eNorm_eq_self]
     exact Finset.sum_le_sum fun i _ ↦ Set.indicator_le_indicator (hab i)
 
-/-- The `Lᵖ` seminorm of the value on a single set is at most that of the whole function constant
+/-- The $`L^p` seminorm of the value on a single set is at most that of the whole function constant
 on finitely many sets. -/
 theorem eLpNorm_indicator_const_le_eLpNorm_sum_indicator {i : ι} (hAi : MeasurableSet (A i))
     (c : ι → ℝ≥0∞) (p : ℝ≥0∞) :
@@ -80,7 +84,7 @@ theorem eLpNorm_indicator_const_le_eLpNorm_sum_indicator {i : ι} (hAi : Measura
         (fun _ _ ↦ zero_le) (Finset.mem_univ i)
 
 /-- A function taking finitely many finite values on sets of finite measure, and vanishing off
-their union, has finite `Lᵖ` seminorm for every exponent. -/
+their union, has finite $`L^p` seminorm for every exponent. -/
 theorem eLpNorm_sum_indicator_const_ne_top (hA : ∀ i, MeasurableSet (A i))
     (hμA : ∀ i, μ (A i) ≠ ∞) {c : ι → ℝ≥0∞} (hc : ∀ i, c i ≠ ∞) (p : ℝ≥0∞) :
     eLpNorm (fun a ↦ ∑ i, (A i).indicator (fun _ ↦ c i) a) p μ ≠ ∞ := by
@@ -98,8 +102,10 @@ theorem eLpNorm_sum_indicator_const_ne_top (hA : ∀ i, MeasurableSet (A i))
     · simp only [Set.mem_iUnion, not_exists] at ha
       simp [ha]
 
-/-- For `0 < p < ∞`, the `Lᵖ` seminorm of the function equal to `c i` on the pairwise disjoint
-measurable sets `A i` and to `0` off their union is `(∑ i, μ (A i) * c i ^ p) ^ (1 / p)`. -/
+/-- For $`0 < p < \infty`, the $`L^p` seminorm of the function equal to $`c_i` on the pairwise
+disjoint measurable sets $`A_i` and to $`0` off their union is
+$`\left(\sum_i \mu(A_i) \cdot c_i^p\right)^{1/p}`.
+-/
 theorem eLpNorm_sum_indicator_const {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞)
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A)) (c : ι → ℝ≥0∞) :
     eLpNorm (fun a ↦ ∑ i, (A i).indicator (fun _ ↦ c i) a) p μ =
@@ -113,8 +119,8 @@ theorem eLpNorm_sum_indicator_const {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p �
   rw [lintegral_finsetSum _ fun i _ ↦ measurable_const.indicator (hA i)]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [lintegral_indicator_const (hA i), mul_comm]
 
-/-- The `L^∞` seminorm of the function equal to `c i` on the pairwise disjoint measurable sets
-`A i` and to `0` off their union is the largest `c i` over the sets of positive measure. -/
+/-- The $`L^{\infty}` seminorm of the function equal to $`c_i` on the pairwise disjoint measurable
+sets $`A_i` and to $`0` off their union is the largest $`c_i` over the sets of positive measure. -/
 theorem eLpNorm_top_sum_indicator_const (hA : ∀ i, MeasurableSet (A i))
     (hd : Pairwise (Function.onFun Disjoint A)) (c : ι → ℝ≥0∞) :
     eLpNorm (fun a ↦ ∑ i, (A i).indicator (fun _ ↦ c i) a) ∞ μ =
@@ -136,10 +142,10 @@ theorem eLpNorm_top_sum_indicator_const (hA : ∀ i, MeasurableSet (A i))
             eLpNormEssSup_indicator_const_eq _ _ hi, eNorm_eq_self]
       _ ≤ _ := eLpNorm_indicator_const_le_eLpNorm_sum_indicator (hA i) c ∞
 
-/-- **Rescaling the values by a power.** Let `N > 0` and `c i ≥ 0`. If the function equal to
-`c i` on the pairwise disjoint measurable sets `A i` has `Lᵖ` seminorm at most `N`, then the
-function equal to `N (c i / N) ^ r` on the `A i` has `L^q` seminorm at most `N`, whenever
-`q * r = p` (and `q = ∞` when `r = 0`). -/
+/-- *Rescaling the values by a power.* Let $`N > 0` and $`c i \ge 0`. If the function equal to
+$`c_i` on the pairwise disjoint measurable sets $`A_i` has $`L^p` seminorm at most {lean}`N`, then
+the function equal to $`N (c i / N)^r` on the $`A_i` has $`L^q` seminorm at most {lean}`N`, whenever
+$`q \cdot r = p` (and $`q = \infty` when $`r = 0`). -/
 theorem eLpNorm_sum_indicator_mul_div_rpow_le (hA : ∀ i, MeasurableSet (A i))
     (hd : Pairwise (Function.onFun Disjoint A)) {p q : ℝ≥0∞} {r N : ℝ} (hN : 0 < N) (hr : 0 ≤ r)
     (hqr : r ≠ 0 → q * ENNReal.ofReal r = p) (hq : r = 0 → q = ∞) {c : ι → ℝ}
@@ -174,10 +180,11 @@ theorem eLpNorm_sum_indicator_mul_div_rpow_le (hA : ∀ i, MeasurableSet (A i))
       rw [ENNReal.ofReal_rpow_of_nonneg hN.le hr, ← ENNReal.ofReal_mul (by positivity),
         ← Real.rpow_add hN, sub_add_cancel, Real.rpow_one]
 
-/-- **Rescaling by a power on a finite discrete space.** Let `N > 0` and `c a ≥ 0` on a finite
-type with measurable singletons. If `c` has `Lᵖ` seminorm at most `N`, then `N (c / N) ^ r` has
-`L^q` seminorm at most `N`, whenever `q * r = p` (and `q = ∞` when `r = 0`). This is the case of
-`TauCeti.eLpNorm_sum_indicator_mul_div_rpow_le` whose cells are the singletons. -/
+/-- *Rescaling by a power on a finite discrete space.* Let $`N > 0` and $`c a \ge 0` on a finite
+type with measurable singletons. If {lean}`c` has $`L^p` seminorm at most {lean}`N`, then
+$`N (c / N)^r` has $`L^q` seminorm at most {lean}`N`, whenever $`q \cdot r = p` (and $`q = \infty`
+when $`r = 0`). This is the case of {name}`TauCeti.eLpNorm_sum_indicator_mul_div_rpow_le` whose
+cells are the singletons. -/
 theorem eLpNorm_mul_div_rpow_le [Finite α] [MeasurableSingletonClass α] {p q : ℝ≥0∞} {r N : ℝ}
     (hN : 0 < N) (hr : 0 ≤ r) (hqr : r ≠ 0 → q * ENNReal.ofReal r = p) (hq : r = 0 → q = ∞)
     {c : α → ℝ} (hc : ∀ a, 0 ≤ c a) (hcN : eLpNorm (fun a ↦ ENNReal.ofReal (c a)) p μ ≤
@@ -194,10 +201,10 @@ theorem eLpNorm_mul_div_rpow_le [Finite α] [MeasurableSingletonClass α] {p q :
     hd hN hr hqr hq hc (by rwa [hcell])
   rwa [hcell] at h
 
-/-- **Mixed seminorms of cell functions.** For pairwise disjoint measurable sets `A i` and values
-`y i t` depending on a second variable, the `Lᵖ(ν)` seminorm in `t` of the `Lᵖ(μ)` seminorm of the
-cell function `∑ i, 𝟙_{A i} y i t` is the `Lᵖ(μ)` seminorm of the cell function of the `Lᵖ(ν)`
-seminorms of the `y i`, for every exponent `p`. -/
+/-- *Mixed seminorms of cell functions.* For pairwise disjoint measurable sets $`A_i` and values
+$`y_i(t)` depending on a second variable, the $`L^p(\nu)` seminorm in $`t` of the $`L^p(\mu)`
+seminorm of the cell function $`\sum_i \mathbb{1}_{A_i} y_i(t)` is the $`L^p(\mu)` seminorm of the
+cell function of the $`L^p(\nu)` seminorms of the $`y_i`, for every exponent {lean}`p`. -/
 theorem eLpNorm_eLpNorm_sum_indicator {β : Type*} [MeasurableSpace β] {ν : Measure β}
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Function.onFun Disjoint A))
     {y : ι → β → ℝ≥0∞} (hy : ∀ i, AEMeasurable (y i) ν) (p : ℝ≥0∞) :

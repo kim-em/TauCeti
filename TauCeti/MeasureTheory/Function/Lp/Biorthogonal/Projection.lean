@@ -9,26 +9,30 @@ public import Mathlib.MeasureTheory.Function.Holder
 public import TauCeti.MeasureTheory.Function.Lp.Star
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite biorthogonal projections on Bochner spaces
 
-For scalar coordinates `aᵢ ∈ L^p` and tests `bᵢ ∈ L^q` at conjugate exponents, the operator
-`finiteBiorthogonalProjection` sends `F` to the finite sum `∑ᵢ aᵢ ∫ conj(bᵢ) • F`.
-If the scalar families are biorthogonal, this is a bounded projection onto the space of
-finite sums `∑ᵢ aᵢ xᵢ` with vector coefficients. This range is closed even though it need
-not be finite dimensional. The operator norm is at most `∑ᵢ ‖aᵢ‖_p ‖bᵢ‖_q`.
+For scalar coordinates $`a_i \in L^p` and tests $`b_i \in L^q` at conjugate exponents, the operator
+{forward (full := TauCeti.finiteBiorthogonalProjection)}`finiteBiorthogonalProjection` sends $`F` to
+the finite sum $`\sum_i a_i \int \overline{b_i} \cdot F`. If the scalar families are biorthogonal,
+this is a bounded projection onto the space of finite sums $`\sum_i a_i x_i` with vector
+coefficients. This range is closed even though it need not be finite dimensional. The operator norm
+is at most $`\sum_i \|a_i\|_p \|b_i\|_q`.
 
-The measure and the laws of the coordinates are arbitrary. Both endpoint pairs `(1, ∞)`
-and `(∞, 1)` are included. No representation theorem for the dual of the Banach target is
+The measure and the laws of the coordinates are arbitrary. Both endpoint pairs $`(1, \infty)`
+and $`(\infty, 1)` are included. No representation theorem for the dual of the Banach target is
 needed: scalar biorthogonality suffices.
 
-The construction uses Mathlib's `ContinuousLinearMap.lpPairing` for the vector moments
-and `ContinuousLinearMap.compLpL₂` for multiplication of a scalar coordinate by a vector.
+The construction uses Mathlib's {name}`ContinuousLinearMap.lpPairing` for the vector moments
+and {name}`ContinuousLinearMap.compLpL₂` for multiplication of a scalar coordinate by a vector.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.4 and Remark 6.3.6, pp. 29–33.
 -/
 
@@ -47,7 +51,7 @@ variable {Ω ι 𝕜 E : Type*} [MeasurableSpace Ω] [Fintype ι] [RCLike 𝕜]
   [ENNReal.HolderConjugate q p]
 
 /-- The finite coordinate operator associated with scalar coordinates and conjugate-exponent
-tests. It is a projection when `∫ aᵢ conj(bⱼ) = δᵢⱼ`. -/
+tests. It is a projection when $`\int a_i \overline{b_j} = \delta_{ij}`. -/
 def finiteBiorthogonalProjection (a : ι → Lp 𝕜 p μ) (b : ι → Lp 𝕜 q μ) :
     Lp E p μ →L[𝕜] Lp E p μ := by
   have : Fact (1 ≤ q) := ⟨ENNReal.HolderConjugate.one_le q p⟩

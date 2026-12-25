@@ -8,16 +8,21 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominated convergence for `Lᵖ` seminorms of `[0, ∞]`-valued functions
+# Dominated convergence for $`L^p` seminorms of $`[0, \infty]`-valued functions
 
-For a finite exponent `p`, if functions `e t : Ω → ℝ≥0∞` are dominated almost everywhere by a fixed
-function `G` with `eLpNorm G p μ < ∞` and converge almost everywhere to `g` along a countably
-generated filter, then their `Lᵖ` seminorms converge to that of `g`
-(`TauCeti.tendsto_eLpNorm_of_ae_tendsto`). This is the `ℝ≥0∞`-valued companion of
-`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`, which needs a group as codomain to form the
-differences `f n - g`; here the seminorms themselves converge, as for maximal functions.
+For a finite exponent $`p`, if functions $`e t : \Omega \to \mathbb{R}\ge0\infty` are dominated
+almost everywhere by a fixed function $`G` with $`\operatorname{eLpNorm}(G, p, \mu) < \infty` and
+converge almost everywhere to $`g` along a countably generated filter, then their $`L^p` seminorms
+converge to that of $`g` ({forward}`TauCeti.tendsto_eLpNorm_of_ae_tendsto`). This is the
+$`\mathbb{R}\ge0\infty`-valued companion of
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.DominatedConvergence")}`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`,
+which needs a group as codomain to form the differences $`f(n) - g`; here the seminorms themselves
+converge, as for maximal functions.
 -/
 
 public section
@@ -29,9 +34,9 @@ namespace TauCeti
 
 variable {Ω κ : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {p : ℝ≥0∞}
 
-/-- **Dominated convergence for nonnegative functions in `Lᵖ`.** For a finite exponent, functions
-dominated by a fixed function of finite `Lᵖ` seminorm that converge almost everywhere have
-converging `Lᵖ` seminorms. -/
+/-- *Dominated convergence for nonnegative functions in $`L^p`.* For a finite exponent, functions
+dominated by a fixed function of finite $`L^p` seminorm that converge almost everywhere have
+converging $`L^p` seminorms. -/
 theorem tendsto_eLpNorm_of_ae_tendsto {l : Filter κ}
     [l.IsCountablyGenerated] (hp : p ≠ ∞) {e : κ → Ω → ℝ≥0∞} {g G : Ω → ℝ≥0∞}
     (he : ∀ t, AEMeasurable (e t) μ) (hG : eLpNorm G p μ < ∞)

@@ -7,24 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A lower bound for the `L¹` norm of a square function
+# A lower bound for the $`L^1` norm of a square function
 
-Let `g j`, `j ∈ ι`, be functions on a measure space, and let `S = (∑ⱼ ‖g j‖²)^{1/2}` be their square
-function. If each `g j` with `j` in a finite set `s` has `L¹` norm at least `c`, then
+Let $`g(j)`, $`j \in \iota`, be functions on a measure space, and let
+$`S = \left(\sum_j \|g(j)\|^2\right)^{1/2}` be their square function. If each $`g(j)` with $`j` in a
+finite set $`s` has $`L^1` norm at least $`c`, then
 
-`√#s · c ≤ ‖S‖₁`
+$`\sqrt{\#s} \cdot c \le \|S\|_1`
 
-(`TauCeti.card_rpow_inv_two_mul_le_eLpNorm_one_tsum_enorm_sq_rpow`); in particular `n²` such
-functions give `n c ≤ ‖S‖₁` (`TauCeti.nat_mul_le_eLpNorm_one_tsum_enorm_sq_rpow`). The functions
-may take values in any space with a continuous extended norm. Pointwise, by the
-Cauchy–Schwarz inequality, a sum of `#s` nonnegative numbers is at most `√#s` times the square root
-of the sum of their squares; integrating gives `#s · c ≤ √#s · ‖S‖₁`.
+({forward}`TauCeti.card_rpow_inv_two_mul_le_eLpNorm_one_tsum_enorm_sq_rpow`); in particular $`n^2`
+such functions give $`n c \le \|S\|_1`
+({forward}`TauCeti.nat_mul_le_eLpNorm_one_tsum_enorm_sq_rpow`). The functions may take values in any
+space with a continuous extended norm. Pointwise, by the Cauchy–Schwarz inequality, a sum of $`\#s`
+nonnegative numbers is at most $`\sqrt{\#s}` times the square root of the sum of their squares;
+integrating gives $`\#s \cdot c \le \sqrt{\#s} \cdot \|S\|_1`.
 
-So a square function inequality `‖S f‖₁ ≤ C ‖f‖₁` fails as soon as there are functions `f` of
-bounded `L¹` norm with arbitrarily many pieces of `L¹` norm bounded below. This is how the
-Littlewood–Paley inequality is shown to fail at the endpoint `p = 1`.
+So a square function inequality $`\|S(f)\|_1 \le C \|f\|_1` fails as soon as there are functions
+$`f` of bounded $`L^1` norm with arbitrarily many pieces of $`L^1` norm bounded below. This is how
+the Littlewood–Paley inequality is shown to fail at the endpoint $`p = 1`.
 -/
 
 public section
@@ -34,9 +39,10 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **A lower bound for the `L¹` norm of a square function.** If each of the functions `g j`,
-`j ∈ s`, has `L¹` norm at least `c`, then the square function `(∑ⱼ ‖g j‖²)^{1/2}` has `L¹` norm at
-least `√#s · c`. -/
+/-- *A lower bound for the $`L^1` norm of a square function.* If each of the functions $`g(j)`,
+$`j \in s`, has $`L^1` norm at least {lean}`c`, then the square function
+$`\left(\sum_j \|g(j)\|^2\right)^{1/2}` has $`L^1` norm at least
+{lean}`(s.card : ℝ≥0∞) ^ (2⁻¹ : ℝ) * c`. -/
 theorem card_rpow_inv_two_mul_le_eLpNorm_one_tsum_enorm_sq_rpow {ι X ε : Type*}
     [MeasurableSpace X] {μ : Measure X} [TopologicalSpace ε] [ContinuousENorm ε] {g : ι → X → ε}
     (s : Finset ι) (hg : ∀ j ∈ s, AEStronglyMeasurable (g j) μ) {c : ℝ≥0∞}
@@ -76,9 +82,10 @@ theorem card_rpow_inv_two_mul_le_eLpNorm_one_tsum_enorm_sq_rpow {ι X ε : Type*
   simp_rw [eNorm_eq_self]
   exact (ENNReal.mul_le_mul_iff_right hr0 hrtop).1 hint
 
-/-- **`n²` pieces bound the `L¹` norm of a square function by `n` times their common lower bound.**
-If each of the `n ^ 2` functions `g j`, `j ∈ s`, has `L¹` norm at least `c`, then the square
-function `(∑ⱼ ‖g j‖²)^{1/2}` has `L¹` norm at least `n c`. -/
+/-- *$`n^2` pieces bound the $`L^1` norm of a square function by {lean}`n` times their common lower
+bound.* If each of the $`n^2` functions $`g(j)`, $`j \in s`, has $`L^1` norm at least {lean}`c`,
+then the square function $`\left(\sum_j \|g(j)\|^2\right)^{1/2}` has $`L^1` norm at least
+{lean}`(n : ℝ≥0∞) * c`. -/
 theorem nat_mul_le_eLpNorm_one_tsum_enorm_sq_rpow {ι X ε : Type*} [MeasurableSpace X]
     {μ : Measure X} [TopologicalSpace ε] [ContinuousENorm ε] {g : ι → X → ε} {n : ℕ}
     (s : Finset ι) (hs : s.card = n ^ 2) (hg : ∀ j ∈ s, AEStronglyMeasurable (g j) μ)

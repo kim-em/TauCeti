@@ -17,45 +17,54 @@ import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity, differentiability and integrals of the `Lᵖ` classes of the slices of a family
+# Continuity, differentiability and integrals of the $`L^p` classes of the slices of a family
 
-Let `Φ : X → Y → E` be jointly continuous, with every slice `Φ w` vanishing outside one compact
-set `K ⊆ Y`. For a locally finite measure `ν` on `Y` and `1 ≤ p < ∞`, the `Lᵖ` classes of the
-slices then depend continuously on the parameter: `w ↦ [Φ w] ∈ Lᵖ(Y, ν; E)` is continuous
-(`MeasureTheory.Lp.continuous_of_ae_eq_of_continuous_uncurry`). Indeed
-`‖[Φ w] - [Φ w₀]‖ ^ p = ∫_K ‖Φ w z - Φ w₀ z‖ ^ p dν(z)` is a parametric integral over a compact set
-of a continuous function, hence continuous in `w`, and it vanishes at `w₀`.
+Let $`\Phi : X \to Y \to E` be jointly continuous, with every slice $`\Phi w` vanishing outside one
+compact set $`K \subseteq Y`. For a locally finite measure $`\nu` on $`Y` and $`1 \le p < \infty`,
+the $`L^p` classes of the slices then depend continuously on the parameter:
+$`w \mapsto [\Phi w] \in L^p(Y, \nu; E)` is continuous
+({forward}`MeasureTheory.Lp.continuous_of_ae_eq_of_continuous_uncurry`). Indeed
+$`\|[\Phi w] - [\Phi w_0]\|^p = \int_K \|\Phi w z - \Phi w_0 z\|^p \, d\nu(z)` is a parametric
+integral over a compact set of a continuous function, hence continuous in $`w`, and it vanishes at
+$`w_0`.
 
-Such slices arise for a compactly supported family `Φ` on a product: each slice `Φ (w, ·)`
-vanishes outside the projection of the support of `Φ` to `Y`, and the slices vanish altogether
-for `w` outside its projection to `X`, so the family of their classes has compact support
-(`MeasureTheory.Lp.hasCompactSupport_of_ae_eq_of_hasCompactSupport_uncurry`). Composing with a
-continuous operator on `Lᵖ` and a norm, as for the distance of a slice to a closed subspace of
-`L²`, then gives continuous compactly supported, hence integrable, functions of the parameter.
+Such slices arise for a compactly supported family $`\Phi` on a product: each slice
+$`\Phi (w, \cdot)` vanishes outside the projection of the support of $`\Phi` to $`Y`, and the slices
+vanish altogether for $`w` outside its projection to $`X`, so the family of their classes has
+compact support
+({forward}`MeasureTheory.Lp.hasCompactSupport_of_ae_eq_of_hasCompactSupport_uncurry`). Composing
+with a continuous operator on $`L^p` and a norm, as for the distance of a slice to a closed subspace
+of $`L^2`, then gives continuous compactly supported, hence integrable, functions of the parameter.
 
-When the parameter space `X` is a real normed space and `Φ` is differentiable in the parameter
-near `w`, with derivative `Φ' w' z : X →L[ℝ] E` jointly continuous in `(w', z)` at the points
-`(w, z)`, `z ∈ K`, the classes are moreover differentiable at `w`, and their derivative is the
-class of the derivative of the slices: `D_w [Φ w] v = [z ↦ Φ' w z v]`
-(`MeasureTheory.Lp.hasFDerivAt_of_ae_eq_of_hasFDerivAt`). By the mean value inequality,
-`‖Φ w' z - Φ w z - Φ' w z (w' - w)‖` is at most `sup_{t ∈ [w, w']} ‖Φ' t z - Φ' w z‖ ‖w' - w‖`,
-the supremum tends to zero uniformly in `z ∈ K` by compactness of `K`, and the slices vanish off
-`K`, which has finite measure. For a finite-dimensional parameter space, with `Φ` differentiable
-in the parameter everywhere and `Φ'` jointly continuous, the `Lᵖ` derivative need not be
-supplied: the classes of `z ↦ Φ' w z v` assemble into it
-(`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_hasFDerivAt`), in particular for the slices
-`Ξ (w, ·)` of a compactly supported `C¹` function on a product
-(`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`): this is how the base derivatives of
-the normal slices of a compactly supported `C¹` family are read in `L²`. For `p < ∞` these
-derivatives are again classes of slices of a continuous compactly supported function, so the
-classes are `C¹` (`MeasureTheory.Lp.contDiff_of_ae_eq_of_contDiff`).
+When the parameter space $`X` is a real normed space and $`\Phi` is differentiable in the parameter
+near $`w`, with derivative $`\Phi' w' z`, a continuous $`\mathbb{R}`-linear map from $`X` to $`E`,
+jointly continuous in $`(w', z)` at the points $`(w, z)`, $`z \in K`, the classes are moreover
+differentiable at $`w`, and their derivative is the class of the derivative of the slices:
+$`D_w [\Phi w] v = [z \mapsto \Phi' w z v]`
+({forward}`MeasureTheory.Lp.hasFDerivAt_of_ae_eq_of_hasFDerivAt`). By the mean value inequality,
+$`\|\Phi w' z - \Phi w z - \Phi' w z (w' - w)\|` is at most
+$`\sup_{t \in [w, w']} \|\Phi' t z - \Phi' w z\| \|w' - w\|`, the supremum tends to zero uniformly
+in $`z \in K` by compactness of $`K`, and the slices vanish off $`K`, which has finite measure. For
+a finite-dimensional parameter space, with $`\Phi` differentiable in the parameter everywhere and
+$`\Phi'` jointly continuous, the $`L^p` derivative need not be supplied: the classes of
+$`z \mapsto \Phi' w z v` assemble into it
+({forward}`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_hasFDerivAt`), in particular for the
+slices $`\Xi (w, \cdot)` of a compactly supported $`C^1` function on a product
+({forward}`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`): this is how the base
+derivatives of the normal slices of a compactly supported $`C^1` family are read in $`L^2`. For
+$`p < \infty` these derivatives are again classes of slices of a continuous compactly supported
+function, so the classes are $`C^1` ({forward}`MeasureTheory.Lp.contDiff_of_ae_eq_of_contDiff`).
 
-For `p = 2` and s-finite measures, Fubini's theorem turns the squared `L²` norms of the slices of a
-function `F` on `X × Y` with `‖F‖²` integrable into an integrable function of the parameter whose
-integral is `∫ ‖F‖² d(μ × ν)` (`MeasureTheory.Lp.integrable_norm_sq_of_ae_eq`,
-`MeasureTheory.Lp.integral_norm_sq_eq_integral_prod_of_ae_eq`).
+For $`p = 2` and s-finite measures, Fubini's theorem turns the squared $`L^2` norms of the slices of
+a function $`F` on $`X \times Y` with $`\|F\|^2` integrable into an integrable function of the
+parameter whose integral is $`\int \|F\|^2 \, d(\mu \times \nu)`
+({forward}`MeasureTheory.Lp.integrable_norm_sq_of_ae_eq`,
+{forward}`MeasureTheory.Lp.integral_norm_sq_eq_integral_prod_of_ae_eq`).
 -/
 
 public section
@@ -69,9 +78,10 @@ variable {X Y E : Type*} [TopologicalSpace X] [FirstCountableTopology X] [Locall
   [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] [NormedAddCommGroup E]
   {ν : Measure Y} [IsLocallyFiniteMeasure ν]
 
-/-- **Slices of a continuous family depend continuously on the parameter in `Lᵖ`.** Let
-`Φ : X → Y → E` be jointly continuous, with every slice `Φ w` vanishing outside a fixed compact set
-`K`, and let `u w ∈ Lᵖ(Y, ν; E)`, `1 ≤ p < ∞`, be the class of `Φ w`. Then `u` is continuous. -/
+/-- *Slices of a continuous family depend continuously on the parameter in $`L^p`.* Let
+$`\Phi : X \to Y \to E` be jointly continuous, with every slice $`\Phi w` vanishing outside a fixed
+compact set {lean}`K`, and let $`u(w) \in L^p(Y, \nu; E)`, $`1 \le p < \infty`, be the class of
+$`\Phi w`. Then {lean}`u` is continuous. -/
 theorem Lp.continuous_of_ae_eq_of_continuous_uncurry {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {Φ : X → Y → E} (hΦ : Continuous (Function.uncurry Φ)) {K : Set Y} (hK : IsCompact K)
     (hΦK : ∀ w, ∀ z ∉ K, Φ w z = 0) {u : X → Lp E p ν} (hu : ∀ w, u w =ᵐ[ν] Φ w) :
@@ -102,10 +112,10 @@ theorem Lp.continuous_of_ae_eq_of_continuous_uncurry {p : ℝ≥0∞} [Fact (1 �
 
 omit [FirstCountableTopology X] [LocallyCompactSpace X] [OpensMeasurableSpace Y]
   [IsLocallyFiniteMeasure ν] in
-/-- **Slices of a compactly supported family form a compactly supported family in `Lᵖ`.** Let
-`Φ : X → Y → E` have compact support as a function on `X × Y`, and let `u w ∈ Lᵖ(Y, ν; E)` be the
-class of `Φ w`. Then `u` has compact support: `u w = 0` off the projection of the support of `Φ`
-to `X`. -/
+/-- *Slices of a compactly supported family form a compactly supported family in $`L^p`.* Let
+$`\Phi : X \to Y \to E` have compact support as a function on $`X \times Y`, and let
+$`u(w) \in L^p(Y, \nu; E)` be the class of $`\Phi w`. Then {lean}`u` has compact support:
+$`u(w) = 0` off the projection of the support of {lean}`Φ` to {lean}`X`. -/
 theorem Lp.hasCompactSupport_of_ae_eq_of_hasCompactSupport_uncurry [R1Space X] {p : ℝ≥0∞}
     {Φ : X → Y → E} (hΦ : HasCompactSupport (Function.uncurry Φ)) {u : X → Lp E p ν}
     (hu : ∀ w, u w =ᵐ[ν] Φ w) : HasCompactSupport u := by
@@ -122,16 +132,17 @@ variable {X Y E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Topological
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : X → Y → E} {Φ' : X → Y → X →L[ℝ] E} {K : Set Y}
 
 omit [TopologicalSpace Y] [MeasurableSpace Y] in
-/-- A family vanishing off `K` for every parameter has zero derivative there. -/
+/-- A family vanishing off {lean}`K` for every parameter has zero derivative there. -/
 private theorem eq_zero_of_hasFDerivAt_of_forall_eq_zero (hΦK : ∀ w, ∀ z ∉ K, Φ w z = 0) {w : X}
     {z : Y} (hz : z ∉ K) (hd : HasFDerivAt (fun w' ↦ Φ w' z) (Φ' w z) w) : Φ' w z = 0 :=
   hd.unique (by simpa only [hΦK _ z hz] using hasFDerivAt_const (0 : E) w)
 
-/-- **Slices of a `C¹` family are differentiable in the parameter in `Lᵖ`.** Let `Φ : X → Y → E`
-have every slice `Φ w` vanishing outside a fixed compact set `K`, and near `w` be differentiable
-in the parameter, with derivative `Φ' w' z` jointly continuous in `(w', z)` at every point `(w, z)`
-with `z ∈ K`. If `u w' ∈ Lᵖ(Y, ν; E)` is the class of `Φ w'` and `L v` is the class of
-`z ↦ Φ' w z v` for every `v`, then `u` has derivative `L` at `w`. -/
+/-- *Slices of a $`C^1` family are differentiable in the parameter in $`L^p`.* Let
+$`\Phi : X \to Y \to E` have every slice {lean}`Φ w` vanishing outside a fixed compact set
+{lean}`K`, and near {lean}`w` be differentiable in the parameter, with derivative $`\Phi' w' z`
+jointly continuous in $`(w', z)` at every point $`(w, z)` with $`z \in K`. If
+$`u(w') \in L^p(Y, \nu; E)` is the class of $`\Phi w'` and $`L(v)` is the class of
+$`z \mapsto \Phi' w z v` for every $`v`, then {lean}`u` has derivative {lean}`L` at {lean}`w`. -/
 theorem Lp.hasFDerivAt_of_ae_eq_of_hasFDerivAt [IsFiniteMeasureOnCompacts ν] {w : X}
     (hΦ : ∀ᶠ w' in 𝓝 w, ∀ z, HasFDerivAt (fun w'' ↦ Φ w'' z) (Φ' w' z) w')
     (hΦ' : ∀ z ∈ K, ContinuousAt (Function.uncurry Φ') (w, z)) (hK : IsCompact K)
@@ -187,11 +198,12 @@ theorem Lp.hasFDerivAt_of_ae_eq_of_hasFDerivAt [IsFiniteMeasureOnCompacts ν] {w
           nlinarith
         nlinarith [norm_nonneg h]
 
-/-- **Slices of a `C¹` family over a finite-dimensional parameter space are differentiable in
-`Lᵖ`.** Let `Φ : X → Y → E` be differentiable in the parameter, with derivative `Φ' w z` jointly
-continuous in `(w, z)`, and with every slice `Φ w` vanishing outside a fixed compact set `K`. If
-`u w ∈ Lᵖ(Y, ν; E)` is the class of `Φ w`, then `u` is differentiable at every `w`,
-with derivative sending `v` to the class of `z ↦ Φ' w z v`. -/
+/-- *Slices of a $`C^1` family over a finite-dimensional parameter space are differentiable in
+$`L^p`.* Let $`\Phi : X \to Y \to E` be differentiable in the parameter, with derivative
+$`\Phi' w z` jointly continuous in $`(w, z)`, and with every slice {lean}`Φ w` vanishing outside a
+fixed compact set {lean}`K`. If $`u(w) \in L^p(Y, \nu; E)` is the class of {lean}`Φ w`, then
+{lean}`u` is differentiable at every {lean}`w`, with derivative sending $`v` to the class of
+$`z \mapsto \Phi' w z v`. -/
 theorem Lp.exists_hasFDerivAt_of_ae_eq_of_hasFDerivAt [FiniteDimensional ℝ X]
     [OpensMeasurableSpace Y] [T2Space Y] [IsFiniteMeasureOnCompacts ν]
     (hΦ : ∀ w z, HasFDerivAt (fun w' ↦ Φ w' z) (Φ' w z) w)
@@ -220,10 +232,11 @@ theorem Lp.exists_hasFDerivAt_of_ae_eq_of_hasFDerivAt [FiniteDimensional ℝ X]
   exact ⟨_, Lp.hasFDerivAt_of_ae_eq_of_hasFDerivAt (.of_forall fun w' z ↦ hΦ w' z)
     (fun z _ ↦ hΦ'.continuousAt) hK hΦK hu hL, hL⟩
 
-/-- **Slices of a compactly supported `C¹` function on a product are differentiable in `Lᵖ`.**
-Let `Ξ : X × Y → E` be `C¹` with compact support, `X` finite-dimensional, and let
-`u w ∈ Lᵖ(Y, ν; E)` be the class of the slice `Ξ (w, ·)`. Then `u` is differentiable at every `w`,
-with derivative sending `v` to the class of `z ↦ ∂_w Ξ (w, z) v`. -/
+/-- *Slices of a compactly supported $`C^1` function on a product are differentiable in $`L^p`.* Let
+$`\Xi : X \times Y \to E` be $`C^1` with compact support, {lean}`X` finite-dimensional, and let
+$`u(w) \in L^p(Y, \nu; E)` be the class of the slice $`\Xi (w, \cdot)`. Then {lean}`u` is
+differentiable at every {lean}`w`, with derivative sending $`v` to the class of
+$`z \mapsto \partial_w \Xi(w, z)(v)`. -/
 theorem Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff [FiniteDimensional ℝ X] {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
     {ν : Measure Y} [IsFiniteMeasureOnCompacts ν] {Ξ : X × Y → E} (hΞ : ContDiff ℝ 1 Ξ)
@@ -240,12 +253,14 @@ theorem Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff [FiniteDimensional ℝ X] {Y 
     (fun w z hz ↦ image_eq_zero_of_notMem_tsupport fun h ↦ hz ⟨(w, z), h, rfl⟩) hu w
   exact ⟨L, hL, fun v ↦ (hLv v).trans (.of_forall fun z ↦ by simp only [(hd w z).fderiv])⟩
 
-/-- **Slices of a compactly supported `C¹` function on a product are `C¹` in `Lᵖ`.** Let
-`Ξ : X × Y → E` be `C¹` with compact support, `X` finite-dimensional and `p < ∞`, and let
-`u w ∈ Lᵖ(Y, ν; E)` be the class of the slice `Ξ (w, ·)`. Then `u` is `C¹`: its derivative in a
-direction `v` is the class of `z ↦ ∂_w Ξ (w, z) v`
-(`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`), the class of a slice of the
-continuous compactly supported function `(w, z) ↦ dΞ (w, z) (v, 0)`, so it is continuous in `w`. -/
+/-- *Slices of a compactly supported $`C^1` function on a product are $`C^1` in $`L^p`.* Let
+$`\Xi : X \times Y \to E` be $`C^1` with compact support, {lean}`X` finite-dimensional and
+$`p < \infty`, and let $`u(w) \in L^p(Y, \nu; E)` be the class of the slice $`\Xi (w, \cdot)`. Then
+{lean}`u` is $`C^1`: its derivative in a direction $`v` is the class of
+$`z \mapsto \partial_w \Xi(w, z)(v)`
+({name}`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`), the class of a slice of the
+continuous compactly supported function $`(w, z) \mapsto d\Xi(w, z)(v, 0)`, so it is continuous in
+$`w`. -/
 theorem Lp.contDiff_of_ae_eq_of_contDiff [FiniteDimensional ℝ X] {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
     {ν : Measure Y} [IsLocallyFiniteMeasure ν] (hp : p ≠ ∞)
@@ -272,18 +287,19 @@ variable {X Y E : Type*} [MeasurableSpace X] [MeasurableSpace Y] [NormedAddCommG
   {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν]
 
 omit [SFinite μ] in
-/-- **The `L²` norms of the slices are square integrable.** If `u w ∈ L²(Y, ν; E)` is the class of
-the slice `F (w, ·)` of a function `F` on `X × Y` with `‖F‖²` integrable, then `w ↦ ‖u w‖²` is
-integrable. -/
+/-- *The $`L^2` norms of the slices are square integrable.* If $`u(w) \in L^2(Y, \nu; E)` is the
+class of the slice $`F (w, \cdot)` of a function {lean}`F` on $`X \times Y` with $`\|F\|^2`
+integrable, then $`w \mapsto \|u(w)\|^2` is integrable. -/
 theorem Lp.integrable_norm_sq_of_ae_eq {F : X × Y → E}
     (hF : Integrable (fun q ↦ ‖F q‖ ^ 2) (μ.prod ν)) {u : X → Lp E 2 ν}
     (hu : ∀ w, u w =ᵐ[ν] fun z ↦ F (w, z)) :
     Integrable (fun w ↦ ‖u w‖ ^ 2) μ :=
   hF.integral_prod_left.congr (.of_forall fun w ↦ (Lp.norm_sq_eq_integral_of_ae_eq (hu w)).symm)
 
-/-- **The `L²` norms of the slices integrate to the `L²` norm of the family.** If
-`u w ∈ L²(Y, ν; E)` is the class of the slice `F (w, ·)` of a function `F` on `X × Y` with `‖F‖²`
-integrable, then `∫ ‖u w‖² dμ = ∫ ‖F‖² d(μ × ν)`. -/
+/-- *The $`L^2` norms of the slices integrate to the $`L^2` norm of the family.* If
+$`u(w) \in L^2(Y, \nu; E)` is the class of the slice $`F (w, \cdot)` of a function {lean}`F` on
+$`X \times Y` with $`\|F\|^2` integrable, then
+$`\int \|u(w)\|^2 \, d\mu = \int \|F\|^2 \, d(\mu \times \nu)`. -/
 theorem Lp.integral_norm_sq_eq_integral_prod_of_ae_eq {F : X × Y → E}
     (hF : Integrable (fun q ↦ ‖F q‖ ^ 2) (μ.prod ν)) {u : X → Lp E 2 ν}
     (hu : ∀ w, u w =ᵐ[ν] fun z ↦ F (w, z)) :

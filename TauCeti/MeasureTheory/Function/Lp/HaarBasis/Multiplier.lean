@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.UMD
 import TauCeti.MeasureTheory.Function.Lp.HaarBasis.PaleyWalsh
 
+set_option doc.verso true
+
 /-!
 # The exact finite Haar multiplier bound
 
@@ -23,7 +25,7 @@ interval. Neither direction requires completeness of the fibre.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 

@@ -10,58 +10,68 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import TauCeti.MeasureTheory.Function.LpSection.Measurable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spaces `Lᵖ` of sections of a vector bundle
+# The spaces $`L^p` of sections of a vector bundle
 
-Let `E → B` be a topological vector bundle over `𝕜 = ℝ` or `ℂ` with model fibre `F`, whose fibres
-carry norms varying continuously over the total space (`TauCeti.ContinuousFiberNorm`), over a
-second-countable base with a measure `μ` on its Borel sets. For `1 ≤ p ≤ ∞` the space
-`TauCeti.LpSection 𝕜 F E p μ` consists of the a.e.-strongly measurable sections `s`
-(`TauCeti.AEStronglyMeasurableSection`) whose fibre norm `x ↦ ‖s x‖` lies in `Lᵖ(μ)`, modulo
-equality almost everywhere. With the norm `‖s‖ = ‖x ↦ ‖s x‖‖_{Lᵖ(μ)}`, that is
-`(∫ ‖s x‖ ^ p ∂μ) ^ (1 / p)` for finite `p`, it is a normed space.
+Let $`E \to B` be a topological vector bundle over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` with
+model fibre $`F`, whose fibres carry norms varying continuously over the total space
+({name}`TauCeti.ContinuousFiberNorm`), over a second-countable base with a measure $`\mu` on its
+Borel sets. For $`1 \le p \le \infty` the space {forward}`TauCeti.LpSection` applied to 𝕜, F, E, p
+and μ consists of the a.e.-strongly measurable sections $`s`
+({name}`TauCeti.AEStronglyMeasurableSection`) whose fibre norm $`x \mapsto \|s x\|` lies in
+$`L^p(\mu)`, modulo equality almost everywhere. With the norm
+$`\|s\| = \|x \mapsto \|s x\|\|_{L^p(\mu)}`, that is $`\left(\int \|s(x)\|^p \, d\mu\right)^{1/p}`
+for finite $`p`, it is a normed space.
 
-When the fibres carry inner products (a continuous Riemannian metric for `𝕜 = ℝ`, a continuous
-Hermitian metric for `𝕜 = ℂ`), `L²` is an inner product space for `⟪s, t⟫ = ∫ ⟪s x, t x⟫ ∂μ`.
-A measurable isometric frame `Φ` (`TauCeti.IsMeasurableIsometricFrame`) identifies `Lᵖ(E, μ)` with
-Mathlib's `MeasureTheory.Lp V p μ` by a linear isometry reading sections in the frame
-(`TauCeti.IsMeasurableIsometricFrame.lpSectionEquiv`). For a finite-rank bundle such frames exist,
-so `Lᵖ(E, μ)` is complete for every measure `μ` (`TauCeti.LpSection.instCompleteSpace`) and `L²`
-is a Hilbert space; for finite `p` it is moreover separable for every separable `μ`, such as an
-s-finite Borel measure (`TauCeti.LpSection.instSecondCountableTopology`), being isometric to
-`Lᵖ(μ; 𝕜ʳ)`. Finite rank is what supplies completeness here; without an additional hypothesis
-it can fail: over a one-point base with a Dirac measure the space is the model fibre itself,
-which need not be complete.
+When the fibres carry inner products (a continuous Riemannian metric for $`\mathbb{k} = \mathbb{R}`,
+a continuous Hermitian metric for $`\mathbb{k} = \mathbb{C}`), $`L^2` is an inner product space for
+$`\langle s, t\rangle = \int \langle s(x), t(x)\rangle \, d\mu`. A measurable isometric frame
+$`\Phi` ({name}`TauCeti.IsMeasurableIsometricFrame`) identifies $`L^p(E, \mu)` with Mathlib's
+$`L^p(\mu; V)` ({name}`MeasureTheory.Lp`) by a linear isometry reading sections in the frame
+({forward}`TauCeti.IsMeasurableIsometricFrame.lpSectionEquiv`). For a finite-rank bundle such frames
+exist, so $`L^p(E, \mu)` is complete for every measure $`\mu`
+({forward}`TauCeti.LpSection.instCompleteSpace`) and $`L^2` is a Hilbert space; for finite $`p` it
+is moreover separable for every separable $`\mu`, such as an s-finite Borel measure
+({forward}`TauCeti.LpSection.instSecondCountableTopology`), being isometric to
+$`L^p(\mu; \mathbb{k}^r)`. Finite rank is what supplies completeness here; without an additional
+hypothesis it can fail: over a one-point base with a Dirac measure the space is the model fibre
+itself, which need not be complete.
 
 The norm and inner product are defined intrinsically, through representatives; neither depends
 on a choice of charts or frames.
 
 ## Main definitions
 
-* `TauCeti.memLpSections 𝕜 F E p μ`: the submodule of measurable sections with `p`-integrable
-  fibre norm.
-* `TauCeti.LpSection 𝕜 F E p μ`: its quotient by the sections vanishing almost everywhere, with
-  `TauCeti.LpSection.mk` building classes of sections and a coercion choosing representatives.
-* `TauCeti.LpSection.castₗᵢ`: the linear isometry `Lᵖ(E, μ) ≃ₗᵢ[𝕜] Lᵖ(E, ν)` along an equality
-  of measures `μ = ν`.
-* `TauCeti.IsMeasurableIsometricFrame.lpSectionEquiv`: the linear isometry
-  `LpSection 𝕜 F E p μ ≃ₗᵢ[𝕜] Lp V p μ` given by a measurable isometric frame.
+* {forward}`TauCeti.memLpSections` applied to 𝕜, F, E, p and μ: the submodule of measurable sections
+  with $`p`-integrable fibre norm.
+* {forward}`TauCeti.LpSection` applied to 𝕜, F, E, p and μ: its quotient by the sections vanishing
+  almost everywhere, with {forward}`TauCeti.LpSection.mk` building classes of sections and a
+  coercion choosing representatives.
+* {forward}`TauCeti.LpSection.castₗᵢ`: the linear isometry $`L^p(E, \mu) \simeq L^p(E, \nu)`, a
+  $`\mathbb{k}`-linear isometric equivalence, along an equality of measures $`\mu = \nu`.
+* {forward}`TauCeti.IsMeasurableIsometricFrame.lpSectionEquiv`: the linear isometry
+  $`L^p(E, \mu) \simeq L^p(\mu; V)`, a $`\mathbb{k}`-linear isometric equivalence from
+  {forward}`TauCeti.LpSection` to {name}`MeasureTheory.Lp`, given by a measurable isometric frame.
 
 ## Main results
 
-* `TauCeti.LpSection.ext_iff`: two classes agree exactly when their representatives agree almost
-  everywhere.
-* `TauCeti.LpSection.norm_mk_eq_integral`: the norm is `(∫ ‖s x‖ ^ p ∂μ) ^ (1 / p)` for finite
-  `p ≠ 0`.
-* `TauCeti.LpSection.inner_mk`: the `L²` inner product is `∫ ⟪s x, t x⟫ ∂μ`.
-* `TauCeti.LpSection.instCompleteSpace`: completeness in finite rank, for any measure.
-* `TauCeti.LpSection.instSecondCountableTopology`: separability in finite rank, for finite `p`
-  and any separable measure.
+* {forward}`TauCeti.LpSection.ext_iff`: two classes agree exactly when their representatives agree
+  almost everywhere.
+* {forward}`TauCeti.LpSection.norm_mk_eq_integral`: the norm is
+  $`\left(\int \|s(x)\|^p \, d\mu\right)^{1/p}` for finite $`p \ne 0`.
+* {forward}`TauCeti.LpSection.inner_mk`: the $`L^2` inner product is
+  $`\int \langle s(x), t(x)\rangle \, d\mu`.
+* {forward}`TauCeti.LpSection.instCompleteSpace`: completeness in finite rank, for any measure.
+* {forward}`TauCeti.LpSection.instSecondCountableTopology`: separability in finite rank, for finite
+  $`p` and any separable measure.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., §10.2.3
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., §10.2.3
   (Definition 10.2.30 and Proposition 10.2.31).
 -/
 
@@ -80,8 +90,8 @@ namespace MeasureTheory.Lp
 
 omit [TopologicalSpace B] [OpensMeasurableSpace B] [_root_.SecondCountableTopology B]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpace F E)] in
-/-- Applying a family of linear isometries `Φ x : V ≃ₗᵢ[𝕜] E x` pointwise to an `Lᵖ` function
-gives a family of vectors with `p`-integrable norm. -/
+/-- Applying a family of linear isometries {lean}`(Φ : ∀ x, V ≃ₗᵢ[𝕜] E x)` pointwise to an $`L^p`
+function gives a family of vectors with {lean}`p`-integrable norm. -/
 theorem memLp_norm_linearIsometryEquiv_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)] (g : Lp V p μ)
     (Φ : ∀ x, V ≃ₗᵢ[𝕜] E x) : MemLp (fun x ↦ ‖Φ x (g x)‖) p μ := by
@@ -97,8 +107,8 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace 𝕜 (E x)] [Fibe
   [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E] {s t : ∀ x, E x}
 
 variable (𝕜 F E p μ) in
-/-- The sections of `E` that are a.e.-strongly measurable for `μ` and whose fibre norm lies in
-`Lᵖ(μ)`. -/
+/-- The sections of {lean}`E` that are a.e.-strongly measurable for {lean}`μ` and whose fibre norm
+lies in $`L^p(\mu)`. -/
 def memLpSections : Submodule 𝕜 (∀ x, E x) where
   carrier := {s | AEStronglyMeasurableSection 𝕜 F μ s ∧ MemLp (fun x ↦ ‖s x‖) p μ}
   add_mem' {s t} hs ht := ⟨hs.1.add ht.1, (hs.2.add ht.2).of_le
@@ -116,8 +126,8 @@ theorem mem_memLpSections_iff :
       AEStronglyMeasurableSection 𝕜 F μ s ∧ MemLp (fun x ↦ ‖s x‖) p μ :=
   Iff.rfl
 
-/-- The fibre norm of a sum of measurable sections with `p`-integrable fibre norms is
-`p`-integrable. -/
+/-- The fibre norm of a sum of measurable sections with {lean}`p`-integrable fibre norms is
+{lean}`p`-integrable. -/
 theorem memLp_norm_add (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) (ht : AEStronglyMeasurableSection 𝕜 F μ t)
     (htp : MemLp (fun x ↦ ‖t x‖) p μ) : MemLp (fun x ↦ ‖s x + t x‖) p μ :=
@@ -125,8 +135,8 @@ theorem memLp_norm_add (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (mem_memLpSections_iff.2 ⟨hs, hsp⟩) (mem_memLpSections_iff.2 ⟨ht, htp⟩))).2
 
 omit [TopologicalSpace B] [OpensMeasurableSpace B] [SecondCountableTopology B] in
-/-- Scaling a family of vectors with `p`-integrable norms keeps the norms `p`-integrable; no
-measurability of the vectors themselves is needed. -/
+/-- Scaling a family of vectors with {lean}`p`-integrable norms keeps the norms
+{lean}`p`-integrable; no measurability of the vectors themselves is needed. -/
 theorem memLp_norm_smul (c : 𝕜) (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     MemLp (fun x ↦ ‖c • s x‖) p μ := by
   simpa only [norm_smul] using hsp.const_mul ‖c‖
@@ -138,7 +148,7 @@ theorem memLp_norm_sub (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (mem_memLpSections_iff.2 ⟨hs, hsp⟩) (mem_memLpSections_iff.2 ⟨ht, htp⟩))).2
 
 variable (𝕜 F E p μ) in
-/-- The sections in `memLpSections 𝕜 F E p μ` vanishing `μ`-almost everywhere. -/
+/-- The sections in {lean}`memLpSections 𝕜 F E p μ` vanishing {lean}`μ`-almost everywhere. -/
 def aeZeroSections : Submodule 𝕜 (memLpSections 𝕜 F E p μ) where
   carrier := {s | ∀ᵐ x ∂μ, (s : ∀ x, E x) x = 0}
   add_mem' {s t} hs ht := by
@@ -156,9 +166,9 @@ theorem mem_aeZeroSections_iff {s : memLpSections 𝕜 F E p μ} :
   rfl
 
 variable (𝕜 F E p μ) in
-/-- The space `Lᵖ(E, μ)` of sections of the vector bundle `E` with model fibre `F`: the
-a.e.-strongly measurable sections whose fibre norm lies in `Lᵖ(μ)`, modulo equality
-`μ`-almost everywhere. -/
+/-- The space $`L^p(E, \mu)` of sections of the vector bundle {lean}`E` with model fibre {lean}`F`:
+the a.e.-strongly measurable sections whose fibre norm lies in $`L^p(\mu)`, modulo equality
+{lean}`μ`-almost everywhere. -/
 @[expose] def LpSection : Type _ :=
   memLpSections 𝕜 F E p μ ⧸ aeZeroSections 𝕜 F E p μ
 
@@ -170,13 +180,13 @@ instance : AddCommGroup (LpSection 𝕜 F E p μ) :=
 instance : Module 𝕜 (LpSection 𝕜 F E p μ) :=
   Submodule.Quotient.module _
 
-/-- The class in `Lᵖ(E, μ)` of an a.e.-strongly measurable section with `p`-integrable fibre
-norm. -/
+/-- The class in $`L^p(E, \mu)` of an a.e.-strongly measurable section with {lean}`p`-integrable
+fibre norm. -/
 def mk (s : ∀ x, E x) (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) : LpSection 𝕜 F E p μ :=
   Submodule.Quotient.mk ⟨s, hs, hsp⟩
 
-/-- A representative section of a class in `Lᵖ(E, μ)`. -/
+/-- A representative section of a class in $`L^p(E, \mu)`. -/
 instance : CoeFun (LpSection 𝕜 F E p μ) (fun _ ↦ ∀ x, E x) :=
   ⟨fun f ↦ (Quotient.out f : memLpSections 𝕜 F E p μ).val⟩
 
@@ -202,7 +212,7 @@ theorem mk_eq_mk_iff {hs : AEStronglyMeasurableSection 𝕜 F μ s}
   refine (Submodule.Quotient.eq _).trans ?_
   simp only [mem_aeZeroSections_iff, Submodule.coe_sub, Pi.sub_apply, sub_eq_zero]
 
-/-- Two classes in `Lᵖ(E, μ)` are equal exactly when their representatives agree almost
+/-- Two classes in $`L^p(E, \mu)` are equal exactly when their representatives agree almost
 everywhere. -/
 theorem ext_iff : f = g ↔ ∀ᵐ x ∂μ, f x = g x := by
   conv_lhs => rw [← mk_coeFn f, ← mk_coeFn g]
@@ -212,7 +222,7 @@ theorem ext_iff : f = g ↔ ∀ᵐ x ∂μ, f x = g x := by
 theorem ext (h : ∀ᵐ x ∂μ, f x = g x) : f = g :=
   (ext_iff f g).2 h
 
-/-- The representative of the class of `s` agrees with `s` almost everywhere. -/
+/-- The representative of the class of {lean}`s` agrees with {lean}`s` almost everywhere. -/
 theorem coeFn_mk (hs : AEStronglyMeasurableSection 𝕜 F μ s) (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     ∀ᵐ x ∂μ, mk s hs hsp x = s x :=
   mk_eq_mk_iff.1 (mk_coeFn (mk s hs hsp))
@@ -282,7 +292,7 @@ theorem coeFn_sub : ∀ᵐ x ∂μ, (f - g) x = f x - g x := by
   rw [e]
   exact coeFn_mk _ _
 
-/-- The pointwise sum of finitely many `Lᵖ` sections represents their sum. -/
+/-- The pointwise sum of finitely many $`L^p` sections represents their sum. -/
 theorem coeFn_sum {ι : Type*} (s : Finset ι) (f : ι → LpSection 𝕜 F E p μ) :
     ∀ᵐ x ∂μ, (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x := by
   classical
@@ -293,7 +303,7 @@ theorem coeFn_sum {ι : Type*} (s : Finset ι) (f : ι → LpSection 𝕜 F E p 
     filter_upwards [coeFn_add (f a) (∑ i ∈ s, f i), ih] with x h₁ h₂
     rw [Finset.sum_insert ha, h₁, h₂, Finset.sum_insert ha]
 
-/-- The `Lᵖ` norm of the fibre norm of a representative. -/
+/-- The $`L^p` norm of the fibre norm of a representative. -/
 instance : Norm (LpSection 𝕜 F E p μ) :=
   ⟨fun f ↦ (eLpNorm (fun x ↦ ‖f x‖) p μ).toReal⟩
 
@@ -306,7 +316,8 @@ theorem norm_mk (hs : AEStronglyMeasurableSection 𝕜 F μ s) (hsp : MemLp (fun
   rw [norm_def, eLpNorm_congr_ae (g := fun x ↦ ‖s x‖)
     ((coeFn_mk hs hsp).mono fun x hx ↦ by simp only [hx])]
 
-/-- The norm of a class in `Lᵖ(E, μ)` is the `Lp` norm of the fibre norm of a representative. -/
+/-- The norm of a class in $`L^p(E, \mu)` is the {name}`Lp` norm of the fibre norm of a
+representative. -/
 theorem norm_eq_norm_toLp : ‖f‖ = ‖f.memLp_norm.toLp _‖ := by
   rw [Lp.norm_toLp, norm_def]
 
@@ -314,7 +325,8 @@ theorem norm_mk_eq_norm_toLp (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) : ‖mk s hs hsp‖ = ‖hsp.toLp _‖ := by
   rw [norm_mk, Lp.norm_toLp]
 
-/-- For finite `p ≠ 0`, the norm in `Lᵖ(E, μ)` is `(∫ ‖s x‖ ^ p ∂μ) ^ (1 / p)`. -/
+/-- For finite $`p \ne 0`, the norm in $`L^p(E, \mu)` is
+$`\left(\int \|s(x)\|^p \, d\mu\right)^{1/p}`. -/
 theorem norm_mk_eq_integral (hp0 : p ≠ 0) (hp : p ≠ ∞) (hs : AEStronglyMeasurableSection 𝕜 F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     ‖mk s hs hsp‖ = (∫ x, ‖s x‖ ^ p.toReal ∂μ) ^ p.toReal⁻¹ := by
@@ -326,8 +338,8 @@ theorem norm_eq_integral (hp0 : p ≠ 0) (hp : p ≠ ∞) :
   conv_lhs => rw [← mk_coeFn f]
   exact norm_mk_eq_integral hp0 hp _ _
 
-/-- For a finite measure, a class whose fibre norm is almost everywhere at most `C` has norm at
-most `μ(univ) ^ (1 / p) * C`. -/
+/-- For a finite measure, a class whose fibre norm is almost everywhere at most {lean}`C` has norm
+at most $`\mu(\operatorname{univ})^{1/p} \cdot C`. -/
 theorem norm_le_of_ae_bound [IsFiniteMeasure μ] {C : ℝ} (hC : 0 ≤ C)
     (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) : ‖f‖ ≤ measureUnivNNReal μ ^ p.toReal⁻¹ * C := by
   rw [norm_eq_norm_toLp]
@@ -378,15 +390,16 @@ instance : NormedSpace 𝕜 (LpSection 𝕜 F E p μ) where
 
 variable {ν : Measure B}
 
-/-- **Equal measures give isometrically identical `Lᵖ` spaces of sections**: the transport of
-`Lᵖ(E, μ)` to `Lᵖ(E, ν)` along `μ = ν`, as a linear isometric equivalence, as
-`TauCeti.castLpₗᵢ` does for `MeasureTheory.Lp`. It does not move representatives
-(`TauCeti.LpSection.coeFn_castₗᵢ`). -/
+/-- *Equal measures give isometrically identical $`L^p` spaces of sections*: the transport of
+$`L^p(E, \mu)` to $`L^p(E, \nu)` along $`\mu = \nu`, as a linear isometric equivalence, as
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.CastMeasure")}`TauCeti.castLpₗᵢ` does for
+{name}`MeasureTheory.Lp`. It does not move representatives
+({forward}`TauCeti.LpSection.coeFn_castₗᵢ`). -/
 def castₗᵢ (h : μ = ν) : LpSection 𝕜 F E p μ ≃ₗᵢ[𝕜] LpSection 𝕜 F E p ν :=
   h.rec (motive := fun m _ ↦ LpSection 𝕜 F E p μ ≃ₗᵢ[𝕜] LpSection 𝕜 F E p m)
     (LinearIsometryEquiv.refl 𝕜 _)
 
-/-- Transporting along `rfl` is the identity. -/
+/-- Transporting along {name}`rfl` is the identity. -/
 @[simp]
 theorem castₗᵢ_refl : castₗᵢ (rfl : μ = μ) = LinearIsometryEquiv.refl 𝕜
     (LpSection 𝕜 F E p μ) :=
@@ -399,7 +412,7 @@ theorem castₗᵢ_symm (h : μ = ν) :
   subst h
   rfl
 
-/-- **The isometric transport does not move representatives.** -/
+/-- *The isometric transport does not move representatives.* -/
 @[simp]
 theorem coeFn_castₗᵢ (h : μ = ν) (x : B) : castₗᵢ h f x = f x := by
   subst h
@@ -418,13 +431,13 @@ namespace LpSection
 
 variable (f g h : LpSection 𝕜 F E 2 μ)
 
-/-- The fibre inner product of two `L²` sections is integrable. -/
+/-- The fibre inner product of two $`L^2` sections is integrable. -/
 theorem integrable_inner : Integrable (fun x ↦ ⟪f x, g x⟫_𝕜) μ := by
   refine Integrable.mono' ((memLp_norm f).integrable_mul (memLp_norm g))
     (f.aestronglyMeasurableSection.aestronglyMeasurable_inner g.aestronglyMeasurableSection)
     (.of_forall fun x ↦ norm_inner_le_norm _ _)
 
-/-- The `L²` inner product `⟪s, t⟫ = ∫ ⟪s x, t x⟫ ∂μ`. -/
+/-- The $`L^2` inner product $`\langle s, t\rangle = \int \langle s(x), t(x)\rangle \, d\mu`. -/
 instance : Inner 𝕜 (LpSection 𝕜 F E 2 μ) :=
   ⟨fun f g ↦ ∫ x, ⟪f x, g x⟫_𝕜 ∂μ⟩
 
@@ -440,7 +453,7 @@ theorem inner_mk (hs : AEStronglyMeasurableSection 𝕜 F μ s) (hsp : MemLp (fu
   filter_upwards [coeFn_mk hs hsp, coeFn_mk ht htp] with x hsx htx
   rw [hsx, htx]
 
-/-- The square of the `L²` norm is the integral of the squared fibre norm. -/
+/-- The square of the $`L^2` norm is the integral of the squared fibre norm. -/
 theorem norm_sq_eq_integral : ‖f‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂μ := by
   rw [norm_eq_integral f two_ne_zero ENNReal.ofNat_ne_top]
   simp only [ENNReal.toReal_ofNat, Real.rpow_two]
@@ -486,8 +499,8 @@ theorem memLp_symm_apply (f : LpSection 𝕜 F E p μ) :
 
 variable (p) [Fact (1 ≤ p)]
 
-/-- A measurable isometric frame `Φ` identifies `Lᵖ(E, μ)` with `Lᵖ(μ; V)`: a section is sent to
-its coordinates `x ↦ (Φ x).symm (s x)` in the frame. -/
+/-- A measurable isometric frame {lean}`Φ` identifies $`L^p(E, \mu)` with $`L^p(\mu; V)`: a section
+is sent to its coordinates $`x \mapsto \Phi(x)^{-1}(s(x))` in the frame. -/
 def lpSectionEquiv : LpSection 𝕜 F E p μ ≃ₗᵢ[𝕜] Lp V p μ where
   toFun f := (hΦ.memLp_symm_apply f).toLp _
   invFun g := LpSection.mk (fun x ↦ Φ x (g x))
@@ -541,18 +554,18 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace 𝕜 (E x)]
 
 namespace LpSection
 
-/-- **Completeness.** For a finite-rank bundle with continuous fibre metric over a second-countable
-base, `Lᵖ(E, μ)` is complete for every measure `μ` on the Borel sets of the base. -/
+/-- *Completeness.* For a finite-rank bundle with continuous fibre metric over a second-countable
+base, $`L^p(E, \mu)` is complete for every measure {lean}`μ` on the Borel sets of the base. -/
 instance instCompleteSpace [FiniteDimensional 𝕜 F] [Fact (1 ≤ p)] :
     CompleteSpace (LpSection 𝕜 F E p μ) := by
   obtain ⟨Φ, hΦ⟩ := exists_isMeasurableIsometricFrame F E (EuclideanSpace 𝕜 (Fin (finrank 𝕜 F)))
     (finrank_euclideanSpace_fin)
   exact ((hΦ μ).lpSectionEquiv p).toIsometryEquiv.completeSpace
 
-/-- **Separability.** For a finite-rank bundle with continuous fibre metric over a second-countable
-base and finite `p`, `Lᵖ(E, μ)` is second countable for every separable measure `μ`, for instance
-an s-finite measure on the Borel sets of the base: a measurable isometric frame identifies it with
-`Lᵖ(μ; 𝕜ʳ)`. -/
+/-- *Separability.* For a finite-rank bundle with continuous fibre metric over a second-countable
+base and finite {lean}`p`, $`L^p(E, \mu)` is second countable for every separable measure {lean}`μ`,
+for instance an s-finite measure on the Borel sets of the base: a measurable isometric frame
+identifies it with $`L^p(\mu; \mathbb{k}^r)`. -/
 instance instSecondCountableTopology [FiniteDimensional 𝕜 F] [Fact (1 ≤ p)] [Fact (p ≠ ⊤)]
     [IsSeparable μ] : SecondCountableTopology (LpSection 𝕜 F E p μ) := by
   obtain ⟨Φ, hΦ⟩ := exists_isMeasurableIsometricFrame F E (EuclideanSpace 𝕜 (Fin (finrank 𝕜 F)))

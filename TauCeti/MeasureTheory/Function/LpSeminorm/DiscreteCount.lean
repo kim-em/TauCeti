@@ -12,43 +12,52 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ℓᵖ` and `Lᵖ` of the counting measure on an arbitrary index type
+# $`\mathcal{l}^p` and $`L^p` of the counting measure on an arbitrary index type
 
-Let `α` carry the counting measure. On a countable `α` with measurable singletons, a function
-`f : α → E` lies in Mathlib's sequence space `ℓᵖ` exactly when it lies in the Bochner space
-`Lᵖ(count; E)`. Without countability this can fail at the infinity endpoint: the Bochner space only
-contains strongly measurable functions, and a function on a discrete measurable space is strongly
-measurable exactly when its range is separable, which bounded families over an uncountable index
-type need not be.
+Let $`\alpha` carry the counting measure. On a countable $`\alpha` with measurable singletons, a
+function $`f : \alpha \to E` lies in Mathlib's sequence space $`\mathcal{l}^p` exactly when it lies
+in the Bochner space $`L^p(\operatorname{count}; E)`. Without countability this can fail at the
+infinity endpoint: the Bochner space only contains strongly measurable functions, and a function on
+a discrete measurable space is strongly measurable exactly when its range is separable, which
+bounded families over an uncountable index type need not be.
 
-For an a.e. strongly measurable `f`, membership in `Lᵖ(count; E)` is membership in `ℓᵖ`, whatever
-the σ-algebra (`MeasureTheory.AEStronglyMeasurable.memLp_count_iff`). On a
-discrete measurable space, a function therefore lies in `Lᵖ(count; E)` exactly when it lies in
-`ℓᵖ` and has separable range (`MeasureTheory.memLp_count_iff`). For finite `p` a sequence in `ℓᵖ`
-vanishes outside a countable set, so it is strongly measurable as soon as singletons are
-measurable, and the two spaces have the same members (`MeasureTheory.memLp_count_iff_memℓp`). For
-`p = ∞` and uncountable `α` they can differ, whatever the σ-algebra: for the codomain
-`E = ℓ^∞(α; F)`, the coordinate vectors `i ↦ lp.single ∞ i x`, for a fixed `x ≠ 0`, have norm `‖x‖`
-and are pairwise at distance at least `‖x‖`, so they form a bounded family whose range is not
-separable (`MeasureTheory.exists_memℓp_infty_not_memLp_count`).
+For an a.e. strongly measurable $`f`, membership in $`L^p(\operatorname{count}; E)` is membership in
+$`\mathcal{l}^p`, whatever the σ-algebra
+({forward}`MeasureTheory.AEStronglyMeasurable.memLp_count_iff`). On a discrete measurable space, a
+function therefore lies in $`L^p(\operatorname{count}; E)` exactly when it lies in $`\mathcal{l}^p`
+and has separable range ({forward}`MeasureTheory.memLp_count_iff`). For finite $`p` a sequence in
+$`\mathcal{l}^p` vanishes outside a countable set, so it is strongly measurable as soon as
+singletons are measurable, and the two spaces have the same members
+({forward}`MeasureTheory.memLp_count_iff_memℓp`). For $`p = \infty` and uncountable $`\alpha` they
+can differ, whatever the σ-algebra: for the codomain $`E = \ell^{\infty}(\alpha; F)`, the coordinate
+vectors $`i \mapsto` {name}`lp.single`$`(\infty, i, x)`, for a fixed $`x \ne 0`, have norm $`\|x\|`
+and are pairwise at distance at least $`\|x\|`, so they form a bounded family whose range is not
+separable ({forward}`MeasureTheory.exists_memℓp_infty_not_memLp_count`).
 
 ## Main results
 
-* `MeasureTheory.AEStronglyMeasurable.memLp_count_iff`: `MemLp f p count ↔ Memℓp f p` for an
-  a.e. strongly measurable `f`.
-* `MeasureTheory.memLp_count_iff`: `MemLp f p count ↔ Memℓp f p ∧ IsSeparable (range f)` on a
-  discrete measurable space.
-* `MeasureTheory.memLp_count_iff_memℓp`: `MemLp f p count ↔ Memℓp f p` for `p < ∞` on a type
-  with measurable singletons (`MeasurableSingletonClass α`).
-* `MeasureTheory.exists_memℓp_infty_not_memLp_count`: over an uncountable index type `α` and for a
-  nontrivial normed group `F`, the sequence space `ℓ^∞` with values in `ℓ^∞(α; F)` contains a
-  function that is not in Bochner `L^∞` of the counting measure.
+* {forward}`MeasureTheory.AEStronglyMeasurable.memLp_count_iff`:
+  $`\operatorname{MemLp}(f, p, \operatorname{count}) \iff \operatorname{Mem\ell p}(f, p)` for an
+  a.e. strongly measurable $`f`.
+* {forward}`MeasureTheory.memLp_count_iff`:
+  $`\operatorname{MemLp}(f, p, \operatorname{count}) \iff \operatorname{Mem\ell p}(f, p) \land \operatorname{IsSeparable}(\operatorname{range}(f))`
+  on a discrete measurable space.
+* {forward}`MeasureTheory.memLp_count_iff_memℓp`:
+  $`\operatorname{MemLp}(f, p, \operatorname{count}) \iff \operatorname{Mem\ell p}(f, p)` for
+  $`p < \infty` on a type with measurable singletons ({name}`MeasurableSingletonClass` $`\alpha`).
+* {forward}`MeasureTheory.exists_memℓp_infty_not_memLp_count`: over an uncountable index type
+  $`\alpha` and for a nontrivial normed group $`F`, the sequence space $`\mathcal{l}^{\infty}` with
+  values in $`\ell^{\infty}(\alpha; F)` contains a function that is not in Bochner $`L^{\infty}` of
+  the counting measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I, Springer,
   2016, Section 1.1 (strong measurability and separable range) and the discussion of atomic
   measure spaces preceding Proposition 1.3.3.
 -/
@@ -62,9 +71,10 @@ namespace MeasureTheory
 
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] {p : ℝ≥0∞} {f : α → E}
 
-/-- An a.e. strongly measurable function lies in `Lᵖ` of the counting measure exactly when it lies
-in `ℓᵖ`, for every exponent `p` and with no assumption on the σ-algebra: strong measurability makes
-the support and the functions `‖f ·‖ₑ ^ p` measurable, which is all the comparison uses. -/
+/-- An a.e. strongly measurable function lies in $`L^p` of the counting measure exactly when it lies
+in $`\mathcal{l}^p`, for every exponent {lean}`p` and with no assumption on the σ-algebra: strong
+measurability makes the support and the functions $`\|f(\cdot)\|_e^p` measurable, which is all the
+comparison uses. -/
 theorem AEStronglyMeasurable.memLp_count_iff
     (hf : AEStronglyMeasurable f Measure.count) : MemLp f p Measure.count ↔ Memℓp f p := by
   have hf' := aestronglyMeasurable_count_iff.1 hf
@@ -81,10 +91,10 @@ theorem AEStronglyMeasurable.memLp_count_iff
   simp only [eNorm_eq_nnNorm, ← ENNReal.coe_rpow_of_nonneg _ hr.le, lt_top_iff_ne_top,
     ENNReal.tsum_coe_ne_top_iff_summable_coe, NNReal.coe_rpow, coe_nnNorm]
 
-/-- On a discrete measurable space, a function lies in `Lᵖ` of the counting measure exactly when it
-lies in `ℓᵖ` and has separable range. For finite `p` the second condition follows from the first
-(`MeasureTheory.memLp_count_iff_memℓp`); for `p = ∞` it can fail
-(`MeasureTheory.exists_memℓp_infty_not_memLp_count`). -/
+/-- On a discrete measurable space, a function lies in $`L^p` of the counting measure exactly when
+it lies in $`\mathcal{l}^p` and has separable range. For finite {lean}`p` the second condition
+follows from the first ({forward}`MeasureTheory.memLp_count_iff_memℓp`); for $`p = \infty` it can
+fail ({forward}`MeasureTheory.exists_memℓp_infty_not_memLp_count`). -/
 theorem memLp_count_iff [DiscreteMeasurableSpace α] :
     MemLp f p Measure.count ↔ Memℓp f p ∧ IsSeparable (range f) := by
   refine ⟨fun h ↦ ?_, fun ⟨hℓ, hsep⟩ ↦ ?_⟩
@@ -92,9 +102,10 @@ theorem memLp_count_iff [DiscreteMeasurableSpace α] :
     exact ⟨hf.memLp_count_iff.1 h, aestronglyMeasurable_count_iff_isSeparable_range.1 hf⟩
   · exact (aestronglyMeasurable_count_iff_isSeparable_range.2 hsep).memLp_count_iff.2 hℓ
 
-/-- On a type with measurable singletons, for finite `p`, a function lies in `Lᵖ` of the counting
-measure exactly when it lies in `ℓᵖ`, with no countability assumption on the index type: a sequence
-in `ℓᵖ` vanishes outside a countable set, so it is measurable and has separable range. -/
+/-- On a type with measurable singletons, for finite {lean}`p`, a function lies in $`L^p` of the
+counting measure exactly when it lies in $`\mathcal{l}^p`, with no countability assumption on the
+index type: a sequence in $`\mathcal{l}^p` vanishes outside a countable set, so it is measurable and
+has separable range. -/
 theorem memLp_count_iff_memℓp [MeasurableSingletonClass α] (hp : p ≠ ∞) :
     MemLp f p Measure.count ↔ Memℓp f p := by
   refine ⟨fun h ↦ h.aestronglyMeasurable.memLp_count_iff.1 h, fun hℓ ↦ ?_⟩
@@ -105,11 +116,12 @@ theorem memLp_count_iff_memℓp [MeasurableSingletonClass α] (hp : p ≠ ∞) :
   · exact measurable_const.measurable_of_countable_ne (hs.mono fun _ h ↦ Ne.symm h)
   · exact ((hs.image f).insert 0).isSeparable.mono (Function.range_subset_insert_image_support f)
 
-/-- **The sequence-space infinity endpoint is not Bochner `L^∞`.** Over an uncountable index type
-`α`, with any σ-algebra, and for any nonzero normed group `F`, there is a bounded function
-`f : α → ℓ^∞(α; F)` that is not in `L^∞` of the counting measure. One can take
-`f i = lp.single ∞ i x` for any `x ≠ 0`: these vectors have norm `‖x‖` and are pairwise at
-distance at least `‖x‖`, so the range of `f` is not separable. -/
+/-- *The sequence-space infinity endpoint is not Bochner $`L^{\infty}`.* Over an uncountable index
+type {lean}`α`, with any σ-algebra, and for any nonzero normed group {lean}`F`, there is a bounded
+function $`f : \alpha \to \ell^{\infty}(\alpha; F)` that is not in $`L^{\infty}` of the counting
+measure. One can take $`f(i)` equal to {name}`lp.single`$`(\infty, i, x)` for any $`x \ne 0`: these
+vectors have norm $`\|x\|` and are pairwise at distance at least $`\|x\|`, so the range of $`f` is
+not separable. -/
 theorem exists_memℓp_infty_not_memLp_count [Uncountable α]
     (F : Type*) [NormedAddCommGroup F] [Nontrivial F] :
     ∃ f : α → lp (fun _ : α ↦ F) ∞, Memℓp f ∞ ∧ ¬ MemLp f ∞ Measure.count := by

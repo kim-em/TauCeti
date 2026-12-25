@@ -24,97 +24,108 @@ import TauCeti.MeasureTheory.Function.Lp.Indicator
 public import TauCeti.MeasureTheory.Function.Lp.Submodule
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.AEScalarTests
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor extensions of operators between scalar Lebesgue spaces
 
-Let `T : Lᵖ(μ) → L^q(ν)` be a bounded operator between scalar Lebesgue spaces and let `X` be a
-Banach space. Write `φ ⊗ x` for the class of `s ↦ φ(s) x`. We say that `T` *has a tensor
-extension* to `X` (`ContinuousLinearMap.HasTensorExtension`) if some bounded operator
-`T_X : Lᵖ(μ; X) → L^q(ν; X)` satisfies `T_X (φ ⊗ x) = (T φ) ⊗ x` for all `φ` and `x`. When
-`p < ∞` the elementary tensors span a dense subspace of `Lᵖ(μ; X)`, so such an operator is unique.
-`ContinuousLinearMap.tensorExtension` is this extension when it exists, and zero otherwise.
+Let $`T : L^p(\mu) \to L^q(\nu)` be a bounded operator between scalar Lebesgue spaces and let $`X`
+be a Banach space. Write $`\varphi \otimes x` for the class of $`s \mapsto \varphi(s) x`. We say
+that $`T` *has a tensor extension* to $`X` ({forward}`ContinuousLinearMap.HasTensorExtension`) if
+some bounded operator $`T_X : L^p(\mu; X) \to L^q(\nu; X)` satisfies
+$`T_X (\varphi \otimes x) = (T \varphi) \otimes x` for all $`\varphi` and $`x`. When $`p < \infty`
+the elementary tensors span a dense subspace of $`L^p(\mu; X)`, so such an operator is unique.
+{forward}`ContinuousLinearMap.tensorExtension` is this extension when it exists, and zero otherwise.
 
 General properties of the extension:
 
-* `ContinuousLinearMap.HasTensorExtension.tensorExtension_toSpanSingleton_compLp`: the tensor
-  identity `T_X (φ ⊗ x) = (T φ) ⊗ x`, and
-  `ContinuousLinearMap.HasTensorExtension.eq_tensorExtension_iff`: uniqueness for `p < ∞`.
-* `ContinuousLinearMap.HasTensorExtension.compLpL_comp_tensorExtension`: naturality in the fibre,
-  for bounded operators `X → Y` acting pointwise.
-* `ContinuousLinearMap.HasTensorExtension.tensorExtension_comp`: functoriality in the operator.
-* `ContinuousLinearMap.HasTensorExtension.norm_le_norm_tensorExtension`: `‖T‖ ≤ ‖T_X‖` for a
-  nonzero fibre, and more generally `‖T‖ ≤ ‖U‖` for every bounded operator `U` satisfying the
-  tensor identity (`ContinuousLinearMap.norm_le_norm_of_forall_toSpanSingleton_compLp`).
-* `ContinuousLinearMap.HasTensorExtension.tensorExtension_mem_linftySigma`: at `q = ∞`, if `T`
-  takes values in the classes supported on a σ-finite set (`TauCeti.linftySigma`), so does `T_X`.
-* `MeasureTheory.Lp.tensorToLp`: the map from the algebraic tensor product `Lᵖ(μ) ⊗ X` onto the
-  span of the elementary tensors, dense for `p < ∞` (`MeasureTheory.Lp.denseRange_tensorToLp`).
-  On it the extension acts termwise
-  (`ContinuousLinearMap.HasTensorExtension.tensorExtension_tensorToLp`), and bounded operators
-  `X → Y` act on the fibre factor (`ContinuousLinearMap.compLp_tensorToLp`). On a finite sum
-  `∑ i, ψ i ⊗ e i` with an orthonormal family `e` in an inner product space, its norm is the norm
-  of the square function `(∑ i, |ψ i|²)^{1/2}`
-  (`MeasureTheory.Lp.eNorm_tensorToLp_sum_tmul_of_orthonormal`).
-* `ContinuousLinearMap.hasTensorExtension_of_norm_le`,
-  `ContinuousLinearMap.norm_tensorExtension_le_of_norm_le`: for `p < ∞`, a bound on the termwise
-  action on finite sums of elementary tensors gives the extension and bounds its norm.
-* `ContinuousLinearMap.HasTensorExtension.of_antilipschitz`: for `p < ∞`, an extension to `Y`
-  gives one to every Banach space `X` with an `L`-antilipschitz operator `J : X → Y`, of norm at
-  most `L ‖J‖ ‖T_Y‖`
-  (`ContinuousLinearMap.HasTensorExtension.norm_tensorExtension_le_of_antilipschitz`). This covers
-  closed subspaces of `Y` and Banach spaces isomorphic to them.
-* `ContinuousLinearMap.HasTensorExtension.tensorExtension_mem_lp`: for `p < ∞`, the extension to
-  `Y` preserves classes with values in a closed subspace of `Y`.
-* `ContinuousLinearMap.HasTensorExtension.quotient`: for `p < ∞`, an extension to `Y` gives one to
-  the quotient of `Y` by a closed subspace, when that quotient is complete (as it is for a Banach
-  space `Y`), of norm at most `‖T_Y‖`
-  (`ContinuousLinearMap.HasTensorExtension.norm_tensorExtension_quotient_le`).
+* {forward}`ContinuousLinearMap.HasTensorExtension.tensorExtension_toSpanSingleton_compLp`: the
+  tensor identity $`T_X (\varphi \otimes x) = (T \varphi) \otimes x`, and
+  {forward}`ContinuousLinearMap.HasTensorExtension.eq_tensorExtension_iff`: uniqueness for
+  $`p < \infty`.
+* {forward}`ContinuousLinearMap.HasTensorExtension.compLpL_comp_tensorExtension`: naturality in the
+  fibre, for bounded operators $`X \to Y` acting pointwise.
+* {forward}`ContinuousLinearMap.HasTensorExtension.tensorExtension_comp`: functoriality in the
+  operator.
+* {forward}`ContinuousLinearMap.HasTensorExtension.norm_le_norm_tensorExtension`:
+  $`\|T\| \le \|T_X\|` for a nonzero fibre, and more generally $`\|T\| \le \|U\|` for every bounded
+  operator $`U` satisfying the tensor identity
+  ({forward}`ContinuousLinearMap.norm_le_norm_of_forall_toSpanSingleton_compLp`).
+* {forward}`ContinuousLinearMap.HasTensorExtension.tensorExtension_mem_linftySigma`: at
+  $`q = \infty`, if $`T` takes values in the classes supported on a σ-finite set
+  ({name}`TauCeti.linftySigma`), so does $`T_X`.
+* {forward}`MeasureTheory.Lp.tensorToLp`: the map from the algebraic tensor product
+  $`L^p(\mu) \otimes X` onto the span of the elementary tensors, dense for $`p < \infty`
+  ({forward}`MeasureTheory.Lp.denseRange_tensorToLp`). On it the extension acts termwise
+  ({forward}`ContinuousLinearMap.HasTensorExtension.tensorExtension_tensorToLp`), and bounded
+  operators $`X \to Y` act on the fibre factor ({forward}`ContinuousLinearMap.compLp_tensorToLp`).
+  On a finite sum $`\sum_i \psi_i \otimes e_i` with an orthonormal family $`e` in an inner product
+  space, its norm is the norm of the square function $`\left(\sum_i |\psi_i|^2\right)^{1/2}`
+  ({forward}`MeasureTheory.Lp.eNorm_tensorToLp_sum_tmul_of_orthonormal`).
+* {forward}`ContinuousLinearMap.hasTensorExtension_of_norm_le`,
+  {forward}`ContinuousLinearMap.norm_tensorExtension_le_of_norm_le`: for $`p < \infty`, a bound on
+  the termwise action on finite sums of elementary tensors gives the extension and bounds its norm.
+* {forward}`ContinuousLinearMap.HasTensorExtension.of_antilipschitz`: for $`p < \infty`, an
+  extension to $`Y` gives one to every Banach space $`X` with an $`L`-antilipschitz operator
+  $`J : X \to Y`, of norm at most $`L \|J\| \|T_Y\|`
+  ({forward}`ContinuousLinearMap.HasTensorExtension.norm_tensorExtension_le_of_antilipschitz`). This
+  covers closed subspaces of $`Y` and Banach spaces isomorphic to them.
+* {forward}`ContinuousLinearMap.HasTensorExtension.tensorExtension_mem_lp`: for $`p < \infty`, the
+  extension to $`Y` preserves classes with values in a closed subspace of $`Y`.
+* {forward}`ContinuousLinearMap.HasTensorExtension.quotient`: for $`p < \infty`, an extension to
+  $`Y` gives one to the quotient of $`Y` by a closed subspace, when that quotient is complete (as it
+  is for a Banach space $`Y`), of norm at most $`\|T_Y\|`
+  ({forward}`ContinuousLinearMap.HasTensorExtension.norm_tensorExtension_quotient_le`).
 
-The main results hold over `𝕜 = ℝ` or `ℂ`, for `1 ≤ p < ∞`, `1 ≤ q ≤ ∞` and every Banach space
-`X`. Positivity of an operator (`ContinuousLinearMap.IsPositiveOnLp`) means that it sends almost
-everywhere nonnegative real classes to such classes, in the order of `RCLike`
-(`open scoped ComplexOrder`).
+The main results hold over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for $`1 \le p < \infty`,
+$`1 \le q \le \infty` and every Banach space $`X`. Positivity of an operator
+({forward}`ContinuousLinearMap.IsPositiveOnLp`) means that it sends almost everywhere nonnegative
+real classes to such classes, in the order of {name}`RCLike`
+({syntax command}`open scoped ComplexOrder`).
 
-* **Positive majorants.** Let `D : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` be a positive real operator with
-  `|T φ| ≤ D |φ|` almost everywhere for every `φ`. Then `T` has a tensor extension to `X`
-  (`ContinuousLinearMap.hasTensorExtension_of_ae_norm_le`), dominated pointwise by `D`: if
-  `‖f(s)‖ ≤ F(s)` almost everywhere, then `‖T_X f(t)‖ ≤ (D F)(t)` almost everywhere
-  (`ContinuousLinearMap.ae_norm_tensorExtension_le_of_ae_norm_le`). Hence `‖T_X‖ ≤ ‖D‖`
-  (`ContinuousLinearMap.norm_tensorExtension_le_of_ae_norm_le`). At `q = ∞`, if `D` takes values
-  in `TauCeti.linftySigma`, so does `T_X`
-  (`ContinuousLinearMap.tensorExtension_mem_linftySigma_of_ae_norm_le`).
-* **Positive operators.** A positive `T` is monotone
-  (`ContinuousLinearMap.IsPositiveOnLp.ae_le_of_ae_le`) and satisfies `|T h| ≤ re (T F)` whenever
-  `|h| ≤ F` (`ContinuousLinearMap.IsPositiveOnLp.ae_norm_le_re_of_ae_norm_le`), so `g ↦ re (T g)`
-  is a positive majorant of `T`. Hence `T` has a tensor extension to `X`
-  (`ContinuousLinearMap.IsPositiveOnLp.hasTensorExtension`), dominated pointwise by `T`
-  (`ContinuousLinearMap.IsPositiveOnLp.ae_norm_tensorExtension_le`), and `‖T_X‖ = ‖T‖` for a
-  nonzero fibre (`ContinuousLinearMap.IsPositiveOnLp.norm_tensorExtension`).
+* *Positive majorants.* Let $`D : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` be a positive real
+  operator with $`|T \varphi| \le D |\varphi|` almost everywhere for every $`\varphi`. Then $`T` has
+  a tensor extension to $`X` ({forward}`ContinuousLinearMap.hasTensorExtension_of_ae_norm_le`),
+  dominated pointwise by $`D`: if $`\|f(s)\| \le F(s)` almost everywhere, then
+  $`\|T_X f(t)\| \le (D F)(t)` almost everywhere
+  ({forward}`ContinuousLinearMap.ae_norm_tensorExtension_le_of_ae_norm_le`). Hence
+  $`\|T_X\| \le \|D\|` ({forward}`ContinuousLinearMap.norm_tensorExtension_le_of_ae_norm_le`). At
+  $`q = \infty`, if $`D` takes values in {name}`TauCeti.linftySigma`, so does $`T_X`
+  ({forward}`ContinuousLinearMap.tensorExtension_mem_linftySigma_of_ae_norm_le`).
+* *Positive operators.* A positive $`T` is monotone
+  ({forward}`ContinuousLinearMap.IsPositiveOnLp.ae_le_of_ae_le`) and satisfies $`|T h| \le re (T F)`
+  whenever $`|h| \le F` ({forward}`ContinuousLinearMap.IsPositiveOnLp.ae_norm_le_re_of_ae_norm_le`),
+  so $`g \mapsto \operatorname{re}(T g)` is a positive majorant of $`T`. Hence $`T` has a tensor
+  extension to $`X` ({forward}`ContinuousLinearMap.IsPositiveOnLp.hasTensorExtension`), dominated
+  pointwise by $`T` ({forward}`ContinuousLinearMap.IsPositiveOnLp.ae_norm_tensorExtension_le`), and
+  $`\|T_X\| = \|T\|` for a nonzero fibre
+  ({forward}`ContinuousLinearMap.IsPositiveOnLp.norm_tensorExtension`).
 
 ## Implementation notes
 
-The extension is built on the algebraic tensor product `Lᵖ(μ) ⊗ X`, which maps onto the span of
-the elementary tensors in `Lᵖ(μ; X)`. For an operator `T` with a positive majorant `D` the
-pointwise domination is first proved on finite sums of elementary tensors. A finite sum
-`g = ∑ (T φᵢ) ⊗ xᵢ` is almost everywhere separably valued, so it is enough to bound the real
-parts of its scalar tests of norm at most one
-(`MeasureTheory.AEStronglyMeasurable.ae_norm_le_of_forall_ae_abs_re_le`). Each scalar test `l`
-satisfies `l ∘ g = T (l ∘ f)` for `f = ∑ φᵢ ⊗ xᵢ`, and `|T (l ∘ f)| ≤ D |l ∘ f| ≤ D ‖f‖`. This
-gives the norm bound needed to extend by continuity (`LinearMap.extendOfBound`), and the
-domination passes to all of `Lᵖ(μ; X)` because real `L^q` is order closed. The same reduction to
-real parts of scalar tests on the scalar field shows that a positive operator is majorized by its
-real part.
+The extension is built on the algebraic tensor product $`L^p(\mu) \otimes X`, which maps onto the
+span of the elementary tensors in $`L^p(\mu; X)`. For an operator $`T` with a positive majorant $`D`
+the pointwise domination is first proved on finite sums of elementary tensors. A finite sum
+$`g = \sum (T \varphi_i) \otimes x_i` is almost everywhere separably valued, so it is enough to
+bound the real parts of its scalar tests of norm at most one
+({name}`MeasureTheory.AEStronglyMeasurable.ae_norm_le_of_forall_ae_abs_re_le`). Each scalar test
+$`l` satisfies $`l \circ g = T (l \circ f)` for $`f = \sum \varphi_i \otimes x_i`, and
+$`|T (l \circ f)| \le D |l \circ f| \le D \|f\|`. This gives the norm bound needed to extend by
+continuity ({name}`LinearMap.extendOfBound`), and the domination passes to all of $`L^p(\mu; X)`
+because real $`L^q` is order closed. The same reduction to real parts of scalar tests on the scalar
+field shows that a positive operator is majorized by its real part.
 
-For a quotient `Y ⧸ N` by a closed subspace, a simple function with values in `Y ⧸ N` lifts,
-value by value, to a simple `Y`-valued function whose norm is at most `1 + ε` times its own. Two
-lifts differ by an `N`-valued function, which `T_Y` sends to an `N`-valued function by naturality
-for the inclusion of `N`. This bounds `T_Y` modulo `N` by `‖T_Y‖`, first on simple functions and
-then by density on all of `Lᵖ(μ; Y)`.
+For a quotient $`Y / N` by a closed subspace, a simple function with values in $`Y / N` lifts, value
+by value, to a simple $`Y`-valued function whose norm is at most $`1 + \varepsilon` times its own.
+Two lifts differ by an $`N`-valued function, which $`T_Y` sends to an $`N`-valued function by
+naturality for the inclusion of $`N`. This bounds $`T_Y` modulo $`N` by $`\|T_Y\|`, first on simple
+functions and then by density on all of $`L^p(\mu; Y)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (extension of positive operators, and passage to subspaces and
   quotients).
 -/
@@ -135,21 +146,23 @@ open ContinuousLinearMap
 variable (𝕜 : Type*) {S : Type*} (X : Type*) [NontriviallyNormedField 𝕜] [MeasurableSpace S]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] (p : ℝ≥0∞) (μ : Measure S)
 
-/-- The linear map from the algebraic tensor product `Lᵖ(μ) ⊗ X` to `Lᵖ(μ; X)` sending `φ ⊗ x`
-to the class of `s ↦ φ(s) x`. Its range is the span of the elementary tensors, which is dense for
-`p < ∞` (`MeasureTheory.Lp.denseRange_tensorToLp`). -/
+/-- The linear map from the algebraic tensor product $`L^p(\mu) \otimes X` to $`L^p(\mu; X)` sending
+$`\varphi \otimes x` to the class of $`s \mapsto \varphi(s) x`. Its range is the span of the
+elementary tensors, which is dense for $`p < \infty`
+({forward}`MeasureTheory.Lp.denseRange_tensorToLp`). -/
 def tensorToLp : Lp 𝕜 p μ ⊗[𝕜] X →ₗ[𝕜] Lp X p μ :=
   TensorProduct.lift ((lsmul 𝕜 𝕜 : 𝕜 →L[𝕜] X →L[𝕜] X).flip.compLpₗ₂ p μ).flip
 
 variable {𝕜 X p μ}
 
-/-- `MeasureTheory.Lp.tensorToLp` sends `φ ⊗ x` to the class of `s ↦ φ(s) x`. -/
+/-- {name}`MeasureTheory.Lp.tensorToLp` sends $`\varphi \otimes x` to the class of
+$`s \mapsto \varphi(s) x`. -/
 @[simp]
 theorem tensorToLp_tmul (φ : Lp 𝕜 p μ) (x : X) :
     tensorToLp 𝕜 X p μ (φ ⊗ₜ x) = (toSpanSingleton 𝕜 x).compLp φ := by
   simp [tensorToLp]
 
-/-- For `p < ∞`, finite sums of elementary tensors are dense in `Lᵖ(μ; X)`. -/
+/-- For $`p < \infty`, finite sums of elementary tensors are dense in $`L^p(\mu; X)`. -/
 theorem denseRange_tensorToLp [Fact (1 ≤ p)] (hp : p ≠ ∞) : DenseRange (tensorToLp 𝕜 X p μ) := by
   have hle : Submodule.span 𝕜 {f : Lp X p μ | ∃ (φ : Lp 𝕜 p μ) (x : X),
       (toSpanSingleton 𝕜 x).compLp φ = f} ≤ LinearMap.range (tensorToLp 𝕜 X p μ) :=
@@ -169,7 +182,8 @@ variable {𝕜 S H ι : Type*} [RCLike 𝕜] [MeasurableSpace S] {p : ℝ≥0∞
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [Fintype ι]
 
 /-- On a finite sum of elementary tensors with orthonormal second factors, the norm of
-`MeasureTheory.Lp.tensorToLp` is the `Lᵖ` norm of the square function of the first factors. -/
+{name}`MeasureTheory.Lp.tensorToLp` is the $`L^p` norm of the square function of the first factors.
+-/
 theorem eNorm_tensorToLp_sum_tmul_of_orthonormal (ψ : ι → Lp 𝕜 p μ) {e : ι → H}
     (he : Orthonormal 𝕜 e) :
     ‖tensorToLp 𝕜 H p μ (∑ i, ψ i ⊗ₜ e i)‖ₑ = eLpNorm (fun s ↦ √(∑ i, ‖ψ i s‖ ^ 2)) p μ := by
@@ -199,9 +213,10 @@ variable {𝕜 S R X Y : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace 
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 variable (X) in
-/-- A bounded operator `T : Lᵖ(μ) → L^q(ν)` between scalar Lebesgue spaces *has a tensor
-extension* to `X` if some bounded operator `Lᵖ(μ; X) → L^q(ν; X)` sends the class of `s ↦ φ(s) x`
-to the class of `t ↦ (T φ)(t) x`, for all `φ` and `x`. -/
+/-- A bounded operator $`T : L^p(\mu) \to L^q(\nu)` between scalar Lebesgue spaces *has a tensor
+extension* to {lean}`X` if some bounded operator $`L^p(\mu; X) \to L^q(\nu; X)` sends the class of
+$`s \mapsto \varphi(s) x` to the class of $`t \mapsto (T \varphi)(t) x`, for all $`\varphi` and
+$`x`. -/
 def HasTensorExtension (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) : Prop :=
   ∃ U : Lp X p μ →L[𝕜] Lp X q ν, ∀ (φ : Lp 𝕜 p μ) (x : X),
     U ((toSpanSingleton 𝕜 x).compLp φ) = (toSpanSingleton 𝕜 x).compLp (T φ)
@@ -214,21 +229,22 @@ theorem HasTensorExtension.intro {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (U :
   ⟨U, hU⟩
 
 variable (X) in
-/-- The extension `T_X : Lᵖ(μ; X) → L^q(ν; X)` of a bounded operator `T : Lᵖ(μ) → L^q(ν)`,
-sending the class of `s ↦ φ(s) x` to the class of `t ↦ (T φ)(t) x`, when `T` has a tensor
-extension to `X`, and zero otherwise. For `p < ∞` it is the unique such bounded operator
-(`ContinuousLinearMap.HasTensorExtension.eq_tensorExtension_iff`). -/
+/-- The extension $`T_X : L^p(\mu; X) \to L^q(\nu; X)` of a bounded operator
+$`T : L^p(\mu) \to L^q(\nu)`, sending the class of $`s \mapsto \varphi(s) x` to the class of
+$`t \mapsto (T \varphi)(t) x`, when {lean}`T` has a tensor extension to {lean}`X`, and zero
+otherwise. For $`p < \infty` it is the unique such bounded operator
+({forward}`ContinuousLinearMap.HasTensorExtension.eq_tensorExtension_iff`). -/
 def tensorExtension (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) : Lp X p μ →L[𝕜] Lp X q ν :=
   open Classical in if h : T.HasTensorExtension X then h.choose else 0
 
-/-- Without a tensor extension, `ContinuousLinearMap.tensorExtension` is zero. -/
+/-- Without a tensor extension, {name}`ContinuousLinearMap.tensorExtension` is zero. -/
 @[simp]
 theorem tensorExtension_zero_of_not_hasTensorExtension {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     (h : ¬T.HasTensorExtension X) : T.tensorExtension X = 0 := by
   simp [tensorExtension, h]
 
-/-- **The tensor identity.** The extension sends the class of `s ↦ φ(s) x` to the class of
-`t ↦ (T φ)(t) x`. -/
+/-- *The tensor identity.* The extension sends the class of $`s \mapsto \varphi(s) x` to the class
+of $`t \mapsto (T \varphi)(t) x`. -/
 @[simp]
 theorem HasTensorExtension.tensorExtension_toSpanSingleton_compLp
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (h : T.HasTensorExtension X) (φ : Lp 𝕜 p μ) (x : X) :
@@ -236,7 +252,7 @@ theorem HasTensorExtension.tensorExtension_toSpanSingleton_compLp
   simp only [tensorExtension, h, dite_true]
   exact h.choose_spec φ x
 
-/-- An operator has a tensor extension exactly when `ContinuousLinearMap.tensorExtension`
+/-- An operator has a tensor extension exactly when {name}`ContinuousLinearMap.tensorExtension`
 satisfies the tensor identity. -/
 theorem hasTensorExtension_iff {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} :
     T.HasTensorExtension X ↔ ∀ (φ : Lp 𝕜 p μ) (x : X),
@@ -244,7 +260,7 @@ theorem hasTensorExtension_iff {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} :
         (toSpanSingleton 𝕜 x).compLp (T φ) :=
   ⟨fun h ↦ h.tensorExtension_toSpanSingleton_compLp, HasTensorExtension.intro _⟩
 
-/-- The extension sends the indicator class `𝟙_A x` to the class of `t ↦ (T 𝟙_A)(t) x`. -/
+/-- The extension sends the indicator class $`𝟙_A x` to the class of $`t \mapsto (T 𝟙_A)(t) x`. -/
 @[simp]
 theorem HasTensorExtension.tensorExtension_indicatorConstLp {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     (h : T.HasTensorExtension X) {A : Set S} (hA : MeasurableSet A) (hμA : μ A ≠ ∞) (x : X) :
@@ -253,7 +269,7 @@ theorem HasTensorExtension.tensorExtension_indicatorConstLp {T : Lp 𝕜 p μ �
   rw [← h.tensorExtension_toSpanSingleton_compLp, compLp_indicatorConstLp, toSpanSingleton_apply,
     one_smul]
 
-/-- **Uniqueness.** For `p < ∞`, a bounded operator satisfying the tensor identity is the
+/-- *Uniqueness.* For $`p < \infty`, a bounded operator satisfying the tensor identity is the
 extension. -/
 theorem eq_tensorExtension_of_forall (hp : p ≠ ∞) {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     {U : Lp X p μ →L[𝕜] Lp X q ν}
@@ -265,16 +281,17 @@ theorem eq_tensorExtension_of_forall (hp : p ≠ ∞) {T : Lp 𝕜 p μ →L[�
   rw [h.tensorExtension_indicatorConstLp, ← hU, compLp_indicatorConstLp, toSpanSingleton_apply,
     one_smul]
 
-/-- For `p < ∞`, a bounded operator `U : Lᵖ(μ; X) → L^q(ν; X)` is the extension of `T` exactly
-when it sends the class of `s ↦ φ(s) x` to the class of `t ↦ (T φ)(t) x` for all `φ` and `x`. -/
+/-- For $`p < \infty`, a bounded operator $`U : L^p(\mu; X) \to L^q(\nu; X)` is the extension of
+{lean}`T` exactly when it sends the class of $`s \mapsto \varphi(s) x` to the class of
+$`t \mapsto (T \varphi)(t) x` for all $`\varphi` and $`x`. -/
 theorem HasTensorExtension.eq_tensorExtension_iff (hp : p ≠ ∞) {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     (h : T.HasTensorExtension X) (U : Lp X p μ →L[𝕜] Lp X q ν) :
     U = T.tensorExtension X ↔ ∀ (φ : Lp 𝕜 p μ) (x : X),
       U ((toSpanSingleton 𝕜 x).compLp φ) = (toSpanSingleton 𝕜 x).compLp (T φ) :=
   ⟨fun hU ↦ hU ▸ h.tensorExtension_toSpanSingleton_compLp, eq_tensorExtension_of_forall hp⟩
 
-/-- **Naturality in the fibre.** For `p < ∞`, extending `T` commutes with every bounded operator
-`L : X → Y` acting pointwise. -/
+/-- *Naturality in the fibre.* For $`p < \infty`, extending {lean}`T` commutes with every bounded
+operator $`L : X \to Y` acting pointwise. -/
 theorem HasTensorExtension.compLpL_comp_tensorExtension (hp : p ≠ ∞)
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (hX : T.HasTensorExtension X) (hY : T.HasTensorExtension Y)
     (L : X →L[𝕜] Y) :
@@ -285,12 +302,14 @@ theorem HasTensorExtension.compLpL_comp_tensorExtension (hp : p ≠ ∞)
     comp_toSpanSingleton]
 
 variable (X) in
-/-- The identity of `Lᵖ(μ)` has a tensor extension, the identity of `Lᵖ(μ; X)`. -/
+/-- The identity of $`L^p(\mu)` has a tensor extension, the identity of $`L^p(\mu; X)`. -/
 theorem hasTensorExtension_id : (ContinuousLinearMap.id 𝕜 (Lp 𝕜 p μ)).HasTensorExtension X :=
   .intro (.id 𝕜 _) fun _ _ ↦ rfl
 
 variable (X) in
-/-- For `p < ∞`, the extension of the identity of `Lᵖ(μ)` is the identity of `Lᵖ(μ; X)`. -/
+/-- For $`p < \infty`, the extension of the identity of $`L^p(\mu)` is the identity of
+$`L^p(\mu; X)`.
+-/
 @[simp]
 theorem tensorExtension_id (hp : p ≠ ∞) :
     (ContinuousLinearMap.id 𝕜 (Lp 𝕜 p μ)).tensorExtension X = ContinuousLinearMap.id 𝕜 _ :=
@@ -314,8 +333,8 @@ theorem HasTensorExtension.comp (h : T.HasTensorExtension X) (h₁ : T₁.HasTen
     (T ∘L T₁).HasTensorExtension X :=
   .intro _ (h.comp_tensorExtension_toSpanSingleton_compLp h₁)
 
-/-- **Functoriality.** For `p' < ∞`, the extension of a composite `T ∘ T₁` is the composite of
-the extensions. -/
+/-- *Functoriality.* For $`p' < \infty`, the extension of a composite $`T \circ T_1` is the
+composite of the extensions. -/
 theorem HasTensorExtension.tensorExtension_comp (hp' : p' ≠ ∞) (h : T.HasTensorExtension X)
     (h₁ : T₁.HasTensorExtension X) :
     (T ∘L T₁).tensorExtension X = T.tensorExtension X ∘L T₁.tensorExtension X :=
@@ -323,8 +342,8 @@ theorem HasTensorExtension.tensorExtension_comp (hp' : p' ≠ ∞) (h : T.HasTen
 
 end Comp
 
-/-- At `q = ∞` and `p < ∞`, if `T` takes values in the classes supported on a σ-finite set, then
-so does its extension. -/
+/-- At $`q = \infty` and $`p < \infty`, if {lean}`T` takes values in the classes supported on a
+σ-finite set, then so does its extension. -/
 theorem HasTensorExtension.tensorExtension_mem_linftySigma (hp : p ≠ ∞)
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 ∞ ν} (h : T.HasTensorExtension X)
     (hT : ∀ φ, T φ ∈ linftySigma 𝕜 𝕜 ν) (f : Lp X p μ) :
@@ -338,7 +357,7 @@ theorem HasTensorExtension.tensorExtension_mem_linftySigma (hp : p ≠ ∞)
     exact add_mem hf hg
 
 /-- On finite sums of elementary tensors the extension acts termwise: it sends the image of
-`t ∈ Lᵖ(μ) ⊗ X` to the image of `(T ⊗ id) t ∈ L^q(ν) ⊗ X`. -/
+$`t \in L^p(\mu) \otimes X` to the image of $`(T \otimes id) t \in L^q(\nu) \otimes X`. -/
 @[simp]
 theorem HasTensorExtension.tensorExtension_tensorToLp {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     (h : T.HasTensorExtension X) (t : Lp 𝕜 p μ ⊗[𝕜] X) :
@@ -351,7 +370,7 @@ theorem HasTensorExtension.tensorExtension_tensorToLp {T : Lp 𝕜 p μ →L[�
   exact LinearMap.congr_fun this t
 
 /-- For a nonzero fibre, every bounded operator satisfying the tensor identity has norm at least
-`‖T‖`. -/
+$`\|T\|`. -/
 theorem norm_le_norm_of_forall_toSpanSingleton_compLp [Nontrivial X]
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} {U : Lp X p μ →L[𝕜] Lp X q ν}
     (hU : ∀ (φ : Lp 𝕜 p μ) (x : X),
@@ -362,15 +381,15 @@ theorem norm_le_norm_of_forall_toSpanSingleton_compLp [Nontrivial X]
   rw [← Lp.norm_toSpanSingleton_compLp, ← hU, mul_assoc, ← Lp.norm_toSpanSingleton_compLp]
   exact le_opNorm _ _
 
-/-- For a nonzero fibre, the extension has norm at least `‖T‖`. -/
+/-- For a nonzero fibre, the extension has norm at least $`\|T\|`. -/
 theorem HasTensorExtension.norm_le_norm_tensorExtension [Nontrivial X]
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (h : T.HasTensorExtension X) :
     ‖T‖ ≤ ‖T.tensorExtension X‖ :=
   norm_le_norm_of_forall_toSpanSingleton_compLp h.tensorExtension_toSpanSingleton_compLp
 
 omit [Fact (1 ≤ p)] in
-/-- A bounded operator `J : X → Y` acting pointwise sends the class of a finite sum of elementary
-tensors `∑ φᵢ ⊗ xᵢ` to the class of `∑ φᵢ ⊗ J xᵢ`. -/
+/-- A bounded operator $`J : X \to Y` acting pointwise sends the class of a finite sum of elementary
+tensors $`\sum \varphi_i \otimes x_i` to the class of $`\sum \varphi_i \otimes J x_i`. -/
 @[simp]
 theorem compLp_tensorToLp (J : X →L[𝕜] Y) (t : Lp 𝕜 p μ ⊗[𝕜] X) :
     J.compLp (Lp.tensorToLp 𝕜 X p μ t) =
@@ -384,8 +403,9 @@ section Bound
 
 variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} {C : ℝ}
 
-/-- **Extension from finite tensors.** For `p < ∞` and a Banach space `X`, if the termwise action
-of `T` on finite sums of elementary tensors is bounded, then `T` has a tensor extension to `X`. -/
+/-- *Extension from finite tensors.* For $`p < \infty` and a Banach space {lean}`X`, if the termwise
+action of {lean}`T` on finite sums of elementary tensors is bounded, then {lean}`T` has a tensor
+extension to {lean}`X`. -/
 theorem hasTensorExtension_of_norm_le [CompleteSpace X] (hp : p ≠ ∞)
     (hC : ∀ t : Lp 𝕜 p μ ⊗[𝕜] X,
       ‖Lp.tensorToLp 𝕜 X q ν ((T : Lp 𝕜 p μ →ₗ[𝕜] Lp 𝕜 q ν).rTensor X t)‖ ≤
@@ -397,8 +417,8 @@ theorem hasTensorExtension_of_norm_le [CompleteSpace X] (hp : p ≠ ∞)
   simpa only [f, LinearMap.comp_apply, LinearMap.rTensor_tmul, Lp.tensorToLp_tmul, coe_coe] using
     LinearMap.extendOfBound_apply f _ _ hC hd (φ ⊗ₜ x)
 
-/-- For `p < ∞`, a bound `C ≥ 0` for the termwise action of `T` on finite sums of elementary
-tensors bounds the norm of the extension of `T`. -/
+/-- For $`p < \infty`, a bound $`C \ge 0` for the termwise action of {lean}`T` on finite sums of
+elementary tensors bounds the norm of the extension of {lean}`T`. -/
 theorem norm_tensorExtension_le_of_norm_le (hp : p ≠ ∞) (hC₀ : 0 ≤ C)
     (hC : ∀ t : Lp 𝕜 p μ ⊗[𝕜] X,
       ‖Lp.tensorToLp 𝕜 X q ν ((T : Lp 𝕜 p μ →ₗ[𝕜] Lp 𝕜 q ν).rTensor X t)‖ ≤
@@ -413,8 +433,8 @@ theorem norm_tensorExtension_le_of_norm_le (hp : p ≠ ∞) (hC₀ : 0 ≤ C)
   · rw [tensorExtension_zero_of_not_hasTensorExtension h, norm_zero]
     exact hC₀
 
-/-- On finite sums of elementary tensors, the termwise action of `T` on `X` is bounded by
-`L ‖J‖ ‖T_Y‖` when `J : X → Y` is `L`-antilipschitz. -/
+/-- On finite sums of elementary tensors, the termwise action of {lean}`T` on {lean}`X` is bounded
+by $`L \|J\| \|T_Y\|` when $`J : X \to Y` is {lean}`L`-antilipschitz. -/
 private theorem norm_tensorToLp_rTensor_le_of_antilipschitz (h : T.HasTensorExtension Y)
     {J : X →L[𝕜] Y} {L : ℝ≥0} (hJ : AntilipschitzWith L J) (t : Lp 𝕜 p μ ⊗[𝕜] X) :
     ‖Lp.tensorToLp 𝕜 X q ν ((T : Lp 𝕜 p μ →ₗ[𝕜] Lp 𝕜 q ν).rTensor X t)‖ ≤
@@ -434,16 +454,18 @@ private theorem norm_tensorToLp_rTensor_le_of_antilipschitz (h : T.HasTensorExte
         exact (le_opNorm _ _).trans (by gcongr; exact J.norm_compLp_le _)
     _ = L * ‖J‖ * ‖T.tensorExtension Y‖ * ‖Lp.tensorToLp 𝕜 X p μ t‖ := by ring
 
-/-- **Extension to closed subspaces and isomorphic copies.** For `p < ∞`, if `T` has a tensor
-extension to `Y` and `J : X → Y` is an antilipschitz bounded operator on a Banach space `X`
-(an isomorphism onto a closed subspace of `Y`), then `T` has a tensor extension to `X`. -/
+/-- *Extension to closed subspaces and isomorphic copies.* For $`p < \infty`, if {lean}`T` has a
+tensor extension to {lean}`Y` and $`J : X \to Y` is an antilipschitz bounded operator on a Banach
+space {lean}`X` (an isomorphism onto a closed subspace of {lean}`Y`), then {lean}`T` has a tensor
+extension to {lean}`X`. -/
 theorem HasTensorExtension.of_antilipschitz [CompleteSpace X] (hp : p ≠ ∞)
     (h : T.HasTensorExtension Y) {J : X →L[𝕜] Y} {L : ℝ≥0} (hJ : AntilipschitzWith L J) :
     T.HasTensorExtension X :=
   hasTensorExtension_of_norm_le hp (norm_tensorToLp_rTensor_le_of_antilipschitz h hJ)
 
-/-- For `p < ∞`, if `T` has a tensor extension to `Y` and `J : X → Y` is `L`-antilipschitz, then
-the extension of `T` to `X` has norm at most `L ‖J‖ ‖T_Y‖`. -/
+/-- For $`p < \infty`, if {lean}`T` has a tensor extension to {lean}`Y` and $`J : X \to Y` is
+{lean}`L`-antilipschitz, then the extension of {lean}`T` to {lean}`X` has norm at most
+$`L \|J\| \|T_Y\|`. -/
 theorem HasTensorExtension.norm_tensorExtension_le_of_antilipschitz (hp : p ≠ ∞)
     (h : T.HasTensorExtension Y) {J : X →L[𝕜] Y} {L : ℝ≥0} (hJ : AntilipschitzWith L J) :
     ‖T.tensorExtension X‖ ≤ L * ‖J‖ * ‖T.tensorExtension Y‖ :=
@@ -457,8 +479,8 @@ section Quotient
 variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (N : Submodule 𝕜 Y) [IsClosed (N : Set Y)]
 
 variable {N} in
-/-- For `p < ∞`, the extension of `T` to `Y` sends classes with values in a closed subspace `N`
-to classes with values in `N`. -/
+/-- For $`p < \infty`, the extension of {lean}`T` to {lean}`Y` sends classes with values in a closed
+subspace {lean}`N` to classes with values in {lean}`N`. -/
 theorem HasTensorExtension.tensorExtension_mem_lp (hp : p ≠ ∞) (h : T.HasTensorExtension Y)
     {D : Lp Y p μ} (hD : D ∈ N.lp p μ) : T.tensorExtension Y D ∈ N.lp q ν := by
   -- Write `D` as an `N`-valued class `G` and check the claim on indicator classes of `Lᵖ(μ; N)`.
@@ -477,8 +499,8 @@ theorem HasTensorExtension.tensorExtension_mem_lp (hp : p ≠ ∞) (h : T.HasTen
   · rw [map_add, map_add]
     exact add_mem hf hg
 
-/-- For `p < ∞`, the extension of `T` to `Y`, followed by the quotient map, is bounded by
-`‖T_Y‖` with respect to the norm modulo `N`. -/
+/-- For $`p < \infty`, the extension of {lean}`T` to {lean}`Y`, followed by the quotient map, is
+bounded by $`\|T_Y\|` with respect to the norm modulo {lean}`N`. -/
 private theorem norm_mkQL_compLp_tensorExtension_le (hp : p ≠ ∞) (h : T.HasTensorExtension Y)
     (F : Lp Y p μ) :
     ‖N.mkQL.compLp (T.tensorExtension Y F)‖ ≤ ‖T.tensorExtension Y‖ * ‖N.mkQL.compLp F‖ := by
@@ -505,8 +527,8 @@ private theorem norm_mkQL_compLp_tensorExtension_le (hp : p ≠ ∞) (h : T.HasT
     _ = ‖T.tensorExtension Y‖ * ‖N.mkQL.compLp (f : Lp Y p μ)‖ +
         ε * (‖T.tensorExtension Y‖ * ‖N.mkQL.compLp (f : Lp Y p μ)‖) := by ring
 
-/-- On finite sums of elementary tensors with values in `Y ⧸ N`, the termwise action of `T` is
-bounded by `‖T_Y‖`. -/
+/-- On finite sums of elementary tensors with values in $`Y / N`, the termwise action of {lean}`T`
+is bounded by $`\|T_Y\|`. -/
 private theorem norm_tensorToLp_rTensor_quotient_le (hp : p ≠ ∞) (h : T.HasTensorExtension Y)
     (t : Lp 𝕜 p μ ⊗[𝕜] (Y ⧸ N)) :
     ‖Lp.tensorToLp 𝕜 (Y ⧸ N) q ν ((T : Lp 𝕜 p μ →ₗ[𝕜] Lp 𝕜 q ν).rTensor _ t)‖ ≤
@@ -520,16 +542,16 @@ private theorem norm_tensorToLp_rTensor_quotient_le (hp : p ≠ ∞) (h : T.HasT
     ← h.tensorExtension_tensorToLp]
   exact norm_mkQL_compLp_tensorExtension_le N hp h _
 
-/-- **Extension to quotients.** For `p < ∞`, if `T` has a tensor extension to `Y`, then it has a
-tensor extension to the quotient of `Y` by every closed subspace `N` with complete quotient, for
-instance by every closed subspace of a Banach space `Y`. -/
+/-- *Extension to quotients.* For $`p < \infty`, if {lean}`T` has a tensor extension to {lean}`Y`,
+then it has a tensor extension to the quotient of {lean}`Y` by every closed subspace {lean}`N` with
+complete quotient, for instance by every closed subspace of a Banach space {lean}`Y`. -/
 theorem HasTensorExtension.quotient [CompleteSpace (Y ⧸ N)] (hp : p ≠ ∞)
     (h : T.HasTensorExtension Y) :
     T.HasTensorExtension (Y ⧸ N) :=
   hasTensorExtension_of_norm_le hp (norm_tensorToLp_rTensor_quotient_le N hp h)
 
-/-- For `p < ∞`, if `T` has a tensor extension to `Y`, then its extension to the quotient of `Y` by
-a closed subspace has norm at most `‖T_Y‖`. -/
+/-- For $`p < \infty`, if {lean}`T` has a tensor extension to {lean}`Y`, then its extension to the
+quotient of {lean}`Y` by a closed subspace has norm at most $`\|T_Y\|`. -/
 theorem HasTensorExtension.norm_tensorExtension_quotient_le (hp : p ≠ ∞)
     (h : T.HasTensorExtension Y) : ‖T.tensorExtension (Y ⧸ N)‖ ≤ ‖T.tensorExtension Y‖ :=
   norm_tensorExtension_le_of_norm_le hp (norm_nonneg _)
@@ -545,10 +567,10 @@ variable {𝕜 S R X : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSpace
   {μ : Measure S} {ν : Measure R} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- A bounded operator `T : Lᵖ(μ) → L^q(ν)` between scalar Lebesgue spaces is *positive* if it
-sends almost everywhere nonnegative classes to almost everywhere nonnegative classes. The order is
-that of `RCLike` (`open scoped ComplexOrder`), in which a scalar is nonnegative exactly when it is
-a nonnegative real number. -/
+/-- A bounded operator $`T : L^p(\mu) \to L^q(\nu)` between scalar Lebesgue spaces is _positive_ if
+it sends almost everywhere nonnegative classes to almost everywhere nonnegative classes. The order
+is that of {name}`RCLike` ({syntax command}`open scoped ComplexOrder`), in which a scalar is
+nonnegative exactly when it is a nonnegative real number. -/
 def IsPositiveOnLp (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) : Prop :=
   ∀ φ : Lp 𝕜 p μ, (∀ᵐ s ∂μ, 0 ≤ φ s) → ∀ᵐ t ∂ν, 0 ≤ T φ t
 
@@ -566,14 +588,14 @@ theorem IsPositiveOnLp.ae_nonneg (hT : T.IsPositiveOnLp) {φ : Lp 𝕜 p μ}
     (hφ : ∀ᵐ s ∂μ, 0 ≤ φ s) : ∀ᵐ t ∂ν, 0 ≤ T φ t :=
   hT φ hφ
 
-/-- A positive operator is monotone for the almost everywhere order of `RCLike`. -/
+/-- A positive operator is monotone for the almost everywhere order of {name}`RCLike`. -/
 theorem IsPositiveOnLp.ae_le_of_ae_le (hT : T.IsPositiveOnLp) {φ ψ : Lp 𝕜 p μ}
     (h : ∀ᵐ s ∂μ, φ s ≤ ψ s) : ∀ᵐ t ∂ν, T φ t ≤ T ψ t :=
   (Lp.coeFn_le _ _).2 <| (monotone_iff_map_nonneg T).2
     (fun a ha ↦ (Lp.coeFn_nonneg _).1 <| hT.ae_nonneg <| (Lp.coeFn_nonneg a).2 ha)
     ((Lp.coeFn_le _ _).1 h)
 
-/-- A positive operator bounds the real part of `T h` by `T F` whenever `|h| ≤ F`. -/
+/-- A positive operator bounds the real part of {lean}`T h` by {lean}`T F` whenever $`|h| \le F`. -/
 theorem IsPositiveOnLp.ae_abs_re_le_of_ae_norm_le (hT : T.IsPositiveOnLp) {h F : Lp 𝕜 p μ}
     (hF : ∀ᵐ s ∂μ, (‖h s‖ : 𝕜) ≤ F s) : ∀ᵐ t ∂ν, |re (T h t)| ≤ re (T F t) := by
   -- Split `h = a + I b` into real classes `a`, `b`, each squeezed between `-F` and `F`.
@@ -619,8 +641,8 @@ theorem IsPositiveOnLp.ae_abs_re_le_of_ae_norm_le (hT : T.IsPositiveOnLp) {h F :
   rw [hre]
   exact abs_le.2 ⟨by linarith [h₂.1], h₁.1⟩
 
-/-- **Positive operators dominate their action on moduli.** If `T` is positive and `|h| ≤ F`,
-then `|T h| ≤ re (T F)` almost everywhere. -/
+/-- *Positive operators dominate their action on moduli.* If {lean}`T` is positive and $`|h| \le F`,
+then $`|T h| \le re (T F)` almost everywhere. -/
 theorem IsPositiveOnLp.ae_norm_le_re_of_ae_norm_le (hT : T.IsPositiveOnLp) {h F : Lp 𝕜 p μ}
     (hF : ∀ᵐ s ∂μ, (‖h s‖ : 𝕜) ≤ F s) : ∀ᵐ t ∂ν, ‖T h t‖ ≤ re (T F t) := by
   -- A functional `l` on `𝕜` of norm at most one is multiplication by `c = l 1`, with `‖c‖ ≤ 1`,
@@ -642,8 +664,9 @@ section Majorant
 
 variable {D : Lp ℝ p μ →L[ℝ] Lp ℝ q ν}
 
-/-- On finite sums of elementary tensors `f`, the termwise action of an operator `T` with
-`|T φ| ≤ D |φ|` is dominated pointwise by `D ‖f‖`, for a positive real operator `D`. -/
+/-- On finite sums of elementary tensors $`f`, the termwise action of an operator {lean}`T` with
+$`|T \varphi| \le D |\varphi|` is dominated pointwise by $`D \|f\|`, for a positive real operator
+{lean}`D`. -/
 private theorem ae_norm_tensorToLp_rTensor_le (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t) (t : Lp 𝕜 p μ ⊗[𝕜] X) :
     ∀ᵐ r ∂ν, ‖Lp.tensorToLp 𝕜 X q ν ((T : Lp 𝕜 p μ →ₗ[𝕜] Lp 𝕜 q ν).rTensor X t) r‖ ≤
@@ -671,7 +694,7 @@ private theorem ae_norm_tensorToLp_rTensor_le (hD : D.IsPositiveOnLp)
   exact (abs_re_le_norm _).trans (hr.trans hm)
 
 omit [NormedSpace 𝕜 X] in
-/-- A pointwise bound by `D ‖f‖` gives the norm bound `‖D‖ ‖f‖`. -/
+/-- A pointwise bound by $`D \|f\|` gives the norm bound $`\|D\| \|f\|`. -/
 private theorem norm_le_of_ae_norm_le {u : Lp X q ν} {f : Lp X p μ}
     (hu : ∀ᵐ r ∂ν, ‖u r‖ ≤ D (Lp.normLp f) r) : ‖u‖ ≤ ‖D‖ * ‖f‖ :=
   calc ‖u‖ ≤ ‖D (Lp.normLp f)‖ :=
@@ -682,15 +705,16 @@ private theorem norm_le_of_ae_norm_le {u : Lp X q ν} {f : Lp X p μ}
     _ = ‖D‖ * ‖f‖ := by rw [Lp.norm_normLp]
 
 variable (X) in
-/-- **Operators with a positive majorant extend to Bochner spaces.** For `p < ∞`, if a positive
-real operator `D : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` satisfies `|T φ| ≤ D |φ|` almost everywhere for every
-`φ`, then `T : Lᵖ(μ) → L^q(ν)` has a tensor extension to every Banach space `X`. -/
+/-- *Operators with a positive majorant extend to Bochner spaces.* For $`p < \infty`, if a positive
+real operator $`D : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` satisfies
+$`|T \varphi| \le D |\varphi|` almost everywhere for every $`\varphi`, then
+$`T : L^p(\mu) \to L^q(\nu)` has a tensor extension to every Banach space {lean}`X`. -/
 theorem hasTensorExtension_of_ae_norm_le [CompleteSpace X] (hp : p ≠ ∞) (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t) : T.HasTensorExtension X :=
   hasTensorExtension_of_norm_le hp fun t ↦
     norm_le_of_ae_norm_le (ae_norm_tensorToLp_rTensor_le hD hTD t)
 
-/-- The extension of an operator with a positive majorant `D` is dominated by `D ‖f‖`. -/
+/-- The extension of an operator with a positive majorant {lean}`D` is dominated by $`D \|f\|`. -/
 private theorem ae_norm_tensorExtension_le_normLp (hp : p ≠ ∞) (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t) (f : Lp X p μ) :
     ∀ᵐ t ∂ν, ‖T.tensorExtension X f t‖ ≤ D (Lp.normLp f) t := by
@@ -716,9 +740,10 @@ private theorem ae_norm_tensorExtension_le_normLp (hp : p ≠ ∞) (hD : D.IsPos
   rw [hmem, h.tensorExtension_tensorToLp]
   exact ae_norm_tensorToLp_rTensor_le hD hTD t
 
-/-- **Pointwise domination by a positive majorant.** For `p < ∞`, if a positive real operator `D`
-satisfies `|T φ| ≤ D |φ|` almost everywhere, then the extension of `T` satisfies
-`‖T_X f(t)‖ ≤ (D F)(t)` almost everywhere whenever `‖f(s)‖ ≤ F(s)` almost everywhere. -/
+/-- *Pointwise domination by a positive majorant.* For $`p < \infty`, if a positive real operator
+{lean}`D` satisfies $`|T \varphi| \le D |\varphi|` almost everywhere, then the extension of
+{lean}`T` satisfies $`\|T_X f(t)\| \le (D F)(t)` almost everywhere whenever $`\|f(s)\| \le F(s)`
+almost everywhere. -/
 theorem ae_norm_tensorExtension_le_of_ae_norm_le (hp : p ≠ ∞) (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t) {f : Lp X p μ}
     {F : Lp ℝ p μ} (hF : ∀ᵐ s ∂μ, ‖f s‖ ≤ F s) :
@@ -729,16 +754,17 @@ theorem ae_norm_tensorExtension_le_of_ae_norm_le (hp : p ≠ ∞) (hD : D.IsPosi
   filter_upwards [ae_norm_tensorExtension_le_normLp hp hD hTD f, hle] with t ht hle
   exact ht.trans hle
 
-/-- For `p < ∞`, the extension of an operator with a positive majorant `D` has norm at most
-`‖D‖`. -/
+/-- For $`p < \infty`, the extension of an operator with a positive majorant {lean}`D` has norm at
+most $`\|D\|`. -/
 theorem norm_tensorExtension_le_of_ae_norm_le (hp : p ≠ ∞) (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t) :
     ‖T.tensorExtension X‖ ≤ ‖D‖ :=
   opNorm_le_bound _ (norm_nonneg _) fun f ↦
     norm_le_of_ae_norm_le (ae_norm_tensorExtension_le_normLp hp hD hTD f)
 
-/-- At `q = ∞` and `p < ∞`, if a positive majorant of `T` takes values in the classes supported
-on a σ-finite set (`TauCeti.linftySigma`), then so does the extension of `T`. -/
+/-- At $`q = \infty` and $`p < \infty`, if a positive majorant of {lean}`T` takes values in the
+classes supported on a σ-finite set ({name}`TauCeti.linftySigma`), then so does the extension of
+{lean}`T`. -/
 theorem tensorExtension_mem_linftySigma_of_ae_norm_le (hp : p ≠ ∞)
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 ∞ ν} {D : Lp ℝ p μ →L[ℝ] Lp ℝ ∞ ν} (hD : D.IsPositiveOnLp)
     (hTD : ∀ φ : Lp 𝕜 p μ, ∀ᵐ t ∂ν, ‖T φ t‖ ≤ D (Lp.normLp φ) t)
@@ -753,8 +779,8 @@ end Majorant
 
 /-! ### Positive operators -/
 
-/-- The real operator `g ↦ re (T g)` on real classes: a positive majorant of `T` when `T` is
-positive. -/
+/-- The real operator $`g \mapsto \operatorname{re}(T g)` on real classes: a positive majorant of
+{lean}`T` when {lean}`T` is positive. -/
 private def reRestrict (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) : Lp ℝ p μ →L[ℝ] Lp ℝ q ν :=
   Lp.reCLM 𝕜 q ν ∘L T.restrictScalars ℝ ∘L (Lp.ofRealLI 𝕜 p μ).toContinuousLinearMap
 
@@ -787,14 +813,14 @@ private theorem IsPositiveOnLp.ae_norm_le_reRestrict (hT : T.IsPositiveOnLp) (φ
   rwa [ht']
 
 variable (X) in
-/-- **Positive operators extend to Bochner spaces.** For `p < ∞`, a positive operator
-`T : Lᵖ(μ) → L^q(ν)` has a tensor extension to every Banach space `X`. -/
+/-- *Positive operators extend to Bochner spaces.* For $`p < \infty`, a positive operator
+$`T : L^p(\mu) \to L^q(\nu)` has a tensor extension to every Banach space {lean}`X`. -/
 theorem IsPositiveOnLp.hasTensorExtension [CompleteSpace X] (hp : p ≠ ∞)
     (hT : T.IsPositiveOnLp) : T.HasTensorExtension X :=
   hasTensorExtension_of_ae_norm_le X hp hT.isPositiveOnLp_reRestrict hT.ae_norm_le_reRestrict
 
 omit [NormedSpace 𝕜 X] in
-/-- A positive operator sends the class of `s ↦ ‖f(s)‖` to an almost everywhere nonnegative
+/-- A positive operator sends the class of $`s \mapsto \|f(s)\|` to an almost everywhere nonnegative
 class. -/
 private theorem ae_nonneg_ofRealLI_normLp (hT : T.IsPositiveOnLp) (f : Lp X p μ) :
     ∀ᵐ t ∂ν, 0 ≤ T (Lp.ofRealLI 𝕜 p μ (Lp.normLp f)) t :=
@@ -803,9 +829,10 @@ private theorem ae_nonneg_ofRealLI_normLp (hT : T.IsPositiveOnLp) (f : Lp X p μ
     rw [hs]
     exact ofReal_nonneg.2 (norm_nonneg _))
 
-/-- **Pointwise domination.** For `p < ∞`, the extension of a positive operator `T` satisfies
-`‖T_X f(t)‖ ≤ (T F)(t)` almost everywhere whenever `‖f(s)‖ ≤ F(s)` almost everywhere, in the
-order of `RCLike`. In particular this holds for `F` the class of `s ↦ ‖f(s)‖`. -/
+/-- *Pointwise domination.* For $`p < \infty`, the extension of a positive operator {lean}`T`
+satisfies $`\|T_X f(t)\| \le (T F)(t)` almost everywhere whenever $`\|f(s)\| \le F(s)` almost
+everywhere, in the order of {name}`RCLike`. In particular this holds for {lean}`F` the class of
+$`s \mapsto \|f(s)\|`. -/
 theorem IsPositiveOnLp.ae_norm_tensorExtension_le (hp : p ≠ ∞) (hT : T.IsPositiveOnLp)
     {f : Lp X p μ} {F : Lp 𝕜 p μ} (hF : ∀ᵐ s ∂μ, (‖f s‖ : 𝕜) ≤ F s) :
     ∀ᵐ t ∂ν, (‖T.tensorExtension X f t‖ : 𝕜) ≤ T F t := by
@@ -821,14 +848,14 @@ theorem IsPositiveOnLp.ae_norm_tensorExtension_le (hp : p ≠ ∞) (hT : T.IsPos
   rw [ofReal_re, ofReal_im, ← hnonneg.2, map_zero]
   exact ⟨ht, rfl⟩
 
-/-- For `p < ∞`, the extension of a positive operator has norm at most `‖T‖`. -/
+/-- For $`p < \infty`, the extension of a positive operator has norm at most $`\|T\|`. -/
 theorem IsPositiveOnLp.norm_tensorExtension_le (hp : p ≠ ∞) (hT : T.IsPositiveOnLp) :
     ‖T.tensorExtension X‖ ≤ ‖T‖ :=
   (norm_tensorExtension_le_of_ae_norm_le hp hT.isPositiveOnLp_reRestrict
     hT.ae_norm_le_reRestrict).trans norm_reRestrict_le
 
-/-- **The extension is isometric.** For `p < ∞` and a nonzero fibre, the extension of a positive
-operator `T` has norm `‖T‖`. -/
+/-- *The extension is isometric.* For $`p < \infty` and a nonzero fibre, the extension of a positive
+operator {lean}`T` has norm $`\|T\|`. -/
 theorem IsPositiveOnLp.norm_tensorExtension [Nontrivial X] [CompleteSpace X] (hp : p ≠ ∞)
     (hT : T.IsPositiveOnLp) : ‖T.tensorExtension X‖ = ‖T‖ :=
   le_antisymm (hT.norm_tensorExtension_le hp)

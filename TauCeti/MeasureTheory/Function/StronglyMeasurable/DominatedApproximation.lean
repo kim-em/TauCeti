@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 import Mathlib.Analysis.Normed.Group.Indicator
 import Mathlib.Analysis.Normed.Module.Normalize
 
+set_option doc.verso true
+
 /-!
 # Simple approximation dominated by the pointwise norm
 
@@ -17,10 +19,11 @@ bounded by its norm at each point. This bound lets the approximants inherit any 
 majorant of the function. The almost-everywhere versions use a common null set for convergence
 and domination. Finite strong measurability gives finite-measure supports for arbitrary measures.
 
-For norm-controlled simple approximation, see Hytönen, van Neerven, Veraar and Weis,
-*Analysis in Banach Spaces*, Vol. I, §1.1.
-The construction uses `SimpleFunc.eapprox` on the norm and `StronglyMeasurable.approxBounded`
-on the normalized vector.
+For norm-controlled simple approximation, see Hytönen, van Neerven, Veraar and Weis, _Analysis in
+Banach Spaces_, Vol. I, §1.1. The construction uses
+{name (full := MeasureTheory.SimpleFunc.eapprox)}`SimpleFunc.eapprox` on the norm and
+{name (full := MeasureTheory.StronglyMeasurable.approxBounded)}`StronglyMeasurable.approxBounded` on
+the normalized vector.
 -/
 
 public section

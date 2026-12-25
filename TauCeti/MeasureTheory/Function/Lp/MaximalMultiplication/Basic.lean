@@ -13,62 +13,75 @@ import TauCeti.LinearAlgebra.LinearPMap.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maximal unbounded multiplication operators on `Lᵖ`
+# Maximal unbounded multiplication operators on $`L^p`
 
-Given a scalar function `f : α → 𝕜` on a measure space `(α, μ)` and a normed `𝕜`-space `E`,
-pointwise scalar multiplication `u ↦ (x ↦ f x • u x)` defines a partial linear operator
-`MeasureTheory.Lp.maximalMultiplication p μ f` on `Lp E p μ` whose domain consists of all classes
-`u ∈ Lp E p μ` for which `x ↦ f x • u x` belongs to `MemLp · p μ` (including almost-everywhere
-strong measurability of the product).
+Given a scalar function $`f : \alpha \to \mathbb{k}` on a measure space $`(\alpha, \mu)` and a
+normed $`\mathbb{k}`-space $`E`, pointwise scalar multiplication
+$`u \mapsto (x \mapsto f x \cdot u x)` defines a partial linear operator
+{forward}`MeasureTheory.Lp.maximalMultiplication` (applied to $`p`, $`\mu` and $`f`) on
+$`\operatorname{Lp}(E, p, \mu)` whose domain consists of all classes
+$`u \in \operatorname{Lp}(E, p, \mu)` for which $`x \mapsto f x \cdot u x` satisfies
+{name}`MeasureTheory.MemLp` for $`p` and $`\mu` (including almost-everywhere strong measurability
+of the product).
 
-Because `MemLp` already bundles measurability and `Lᵖ` integrability of the product, the
-definition itself carries no measurability hypothesis on `f`: altering `f` on a `μ`-null set
-produces the identical `LinearPMap` (`MeasureTheory.Lp.maximalMultiplication_congr_ae`), and a pair
-`(u, v)` lies on its graph if and only if `v =ᵐ[μ] fun x ↦ f x • u x`
-(`MeasureTheory.Lp.mem_graph_maximalMultiplication_iff`).
+Because {name}`MeasureTheory.MemLp` already bundles measurability and $`L^p` integrability of the
+product, the definition itself carries no measurability hypothesis on $`f`: altering $`f` on a
+$`\mu`-null set produces the identical {name}`LinearPMap`
+({forward}`MeasureTheory.Lp.maximalMultiplication_congr_ae`), and a pair $`(u, v)` lies on its graph
+if and only if $`v(x) = f(x) \cdot u(x)` for $`\mu`-almost every $`x`
+({forward}`MeasureTheory.Lp.mem_graph_maximalMultiplication_iff`).
 
-For the resolvent and essential-range spectrum of `MeasureTheory.Lp.maximalMultiplication`, see
-`TauCeti.MeasureTheory.Function.Lp.MaximalMultiplication.Spectrum`.
+For the resolvent and essential-range spectrum of {forward}`MeasureTheory.Lp.maximalMultiplication`,
+see {module -checked}`TauCeti.MeasureTheory.Function.Lp.MaximalMultiplication.Spectrum`.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.maximalMultiplication p μ f`: the maximal partial linear operator of
-  multiplication by `f : α → 𝕜` on `Lp E p μ`.
-* `MeasureTheory.Lp.boundedOnSupportSubmodule p μ f`: the submodule of vectors `u : Lp E p μ` on
-  whose support `f` is almost everywhere bounded (vanishing almost everywhere outside a set on which
-  `f` is bounded).
+* {forward}`MeasureTheory.Lp.maximalMultiplication`: the maximal partial linear operator of
+  multiplication by $`f : \alpha \to \mathbb{k}` on $`\operatorname{Lp}(E, p, \mu)`.
+* {forward}`MeasureTheory.Lp.boundedOnSupportSubmodule`: the submodule of vectors
+  $`u : \operatorname{Lp}(E, p, \mu)` on whose support $`f` is almost everywhere bounded (vanishing
+  almost everywhere outside a set on which $`f` is bounded).
 
 ## Main results
 
-* `MeasureTheory.Lp.mem_graph_maximalMultiplication_iff`: `(u, v)` belongs to the graph of
-  `maximalMultiplication p μ f` if and only if `v =ᵐ[μ] fun x ↦ f x • u x`.
-* `MeasureTheory.Lp.maximalMultiplication_eq_maximalMultiplication_iff`: on a sigma-finite space
-  with nontrivial fiber `E`, two almost-everywhere strongly measurable multipliers induce the same
-  maximal operator if and only if they agree almost everywhere.
-* `MeasureTheory.Lp.isClosed_maximalMultiplication`: `maximalMultiplication p μ f` is closed for
-  every `1 ≤ p ≤ ∞`, every measure `μ`, and every symbol `f`.
-* `MeasureTheory.Lp.dense_domain_maximalMultiplication` and
-  `MeasureTheory.Lp.hasCore_maximalMultiplication_boundedOnSupportSubmodule`: when `f` is
-  almost-everywhere strongly measurable and `p ≠ ∞`, `boundedOnSupportSubmodule p μ f` is a dense
-  operator core for `maximalMultiplication p μ f`, so its maximal domain is dense in `Lp E p μ`.
-* `MeasureTheory.Lp.adjoint_maximalMultiplication`: on `Lp E 2 μ` for a complete inner-product
-  space `E` over `𝕜` (`[RCLike 𝕜]`) and any measure `μ`, the Hilbert adjoint of
-  `maximalMultiplication 2 μ f` for an almost-everywhere strongly measurable `f` is
-  `maximalMultiplication 2 μ (star f)`.
-* `MeasureTheory.Lp.isSelfAdjoint_maximalMultiplication` and
-  `MeasureTheory.Lp.isSelfAdjoint_maximalMultiplication_iff`: an almost-everywhere strongly
+* {forward}`MeasureTheory.Lp.mem_graph_maximalMultiplication_iff`: $`(u, v)` belongs to the graph of
+  {forward}`MeasureTheory.Lp.maximalMultiplication` for $`f` if and only if
+  $`v(x) = f(x) \cdot u(x)` for $`\mu`-almost every $`x`.
+* {forward}`MeasureTheory.Lp.maximalMultiplication_eq_maximalMultiplication_iff`: on a sigma-finite
+  space with nontrivial fiber $`E`, two almost-everywhere strongly measurable multipliers induce the
+  same maximal operator if and only if they agree almost everywhere.
+* {forward}`MeasureTheory.Lp.isClosed_maximalMultiplication`:
+  {forward}`MeasureTheory.Lp.maximalMultiplication` is closed for every $`1 \le p \le \infty`,
+  every measure $`\mu`, and every symbol $`f`.
+* {forward}`MeasureTheory.Lp.dense_domain_maximalMultiplication` and
+  {forward}`MeasureTheory.Lp.hasCore_maximalMultiplication_boundedOnSupportSubmodule`: when $`f` is
+  almost-everywhere strongly measurable and $`p \ne \infty`,
+  {forward_lean (ns := MeasureTheory.Lp)}`boundedOnSupportSubmodule p μ f` is a dense operator core
+  for the corresponding {forward}`MeasureTheory.Lp.maximalMultiplication`, so its maximal domain is
+  dense in $`\operatorname{Lp}(E, p, \mu)`.
+* {forward}`MeasureTheory.Lp.adjoint_maximalMultiplication`: on $`\operatorname{Lp}(E, 2, \mu)` for
+  a complete inner-product space $`E` over $`\mathbb{k}` ({forward_lean}`[RCLike 𝕜]`) and any
+  measure $`\mu`, the Hilbert adjoint of {forward}`MeasureTheory.Lp.maximalMultiplication` for
+  $`p = 2` and an almost-everywhere strongly measurable $`f` is the same operator for the pointwise
+  {name}`star` of $`f`.
+* {forward}`MeasureTheory.Lp.isSelfAdjoint_maximalMultiplication` and
+  {forward}`MeasureTheory.Lp.isSelfAdjoint_maximalMultiplication_iff`: an almost-everywhere strongly
   measurable symbol that is self-conjugate almost everywhere gives a self-adjoint operator on any
   measure space, and on a sigma-finite measure space with nontrivial fiber this condition is also
   necessary for an almost-everywhere strongly measurable symbol.
-* `MeasureTheory.Lp.existsUnique_maximal_multiplier`: existence and uniqueness of the closed,
-  densely defined maximal `L²` realization of an almost-everywhere strongly measurable multiplier.
+* {forward}`MeasureTheory.Lp.existsUnique_maximal_multiplier`: existence and uniqueness of the
+  closed, densely defined maximal $`L^2` realization of an almost-everywhere strongly measurable
+  multiplier.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Section 3.1 and Theorem 3.18.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Section 3.1 and Theorem 3.18.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Section VIII.3, Example 1.
 -/
 
@@ -86,8 +99,9 @@ section Basic
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} {μ : Measure α}
 
-/-- The maximal partial linear operator of pointwise scalar multiplication by `f : α → 𝕜` on
-`Lp E p μ`, defined on the submodule `{u : Lp E p μ | MemLp (fun x ↦ f x • u x) p μ}`. -/
+/-- The maximal partial linear operator of pointwise scalar multiplication by
+$`f : \alpha \to \mathbb{k}` on {lean}`Lp E p μ`, defined on the submodule
+{lean}`{u : Lp E p μ | MemLp (fun x ↦ f x • u x) p μ}`. -/
 def maximalMultiplication (p : ℝ≥0∞) (μ : Measure α) (f : α → 𝕜) :
     Lp E p μ →ₗ.[𝕜] Lp E p μ where
   domain :=
@@ -120,40 +134,41 @@ def maximalMultiplication (p : ℝ≥0∞) (μ : Measure α) (f : α → 𝕜) :
         rw [RingHom.id_apply, hcu, hsmul, Pi.smul_apply, hu, SetLike.val_smul, hcoe,
           Pi.smul_apply, smul_comm (f x) c] }
 
-/-- A class `u : Lp E p μ` lies in the domain of `maximalMultiplication p μ f` precisely when
-`x ↦ f x • u x` belongs to `MemLp · p μ`.
+/-- A class {lean}`u : Lp E p μ` lies in the domain of {lean}`maximalMultiplication (E := E) p μ f`
+precisely when $`x \mapsto f x \cdot u x` belongs to {lean}`(MemLp · p μ : (α → E) → Prop)`.
 
-Not a `simp` lemma: on the right-hand side, `simp` tries `MeasureTheory.MemLp.of_discrete`,
-whose `DiscreteMeasurableSpace` search times out in large environments. -/
+Not a {tactic}`simp` lemma: on the right-hand side, {tactic}`simp` tries
+{name}`MeasureTheory.MemLp.of_discrete`, whose {name}`DiscreteMeasurableSpace` search times out in
+large environments. -/
 theorem mem_domain_maximalMultiplication {f : α → 𝕜} {u : Lp E p μ} :
     u ∈ (maximalMultiplication p μ f).domain ↔ MemLp (fun x ↦ f x • u x) p μ :=
   (Iff.rfl)
 
-/-- Applying `maximalMultiplication p μ f` to `u` with membership proof `hu` produces the `Lᵖ`
-class of `x ↦ f x • u x`. -/
+/-- Applying {lean}`maximalMultiplication (E := E) p μ f` to {lean}`u` with membership proof
+{lean}`hu` produces the $`L^p` class of $`x \mapsto f x \cdot u x`. -/
 theorem maximalMultiplication_apply {f : α → 𝕜} {u : Lp E p μ}
     (hu : MemLp (fun x ↦ f x • u x) p μ) :
     maximalMultiplication p μ f ⟨u, mem_domain_maximalMultiplication.2 hu⟩ =
       hu.toLp (fun x ↦ f x • u x) :=
   (rfl)
 
-/-- `maximalMultiplication p μ f` acts by pointwise scalar multiplication almost everywhere on its
-domain. -/
+/-- {lean}`maximalMultiplication (E := E) p μ f` acts by pointwise scalar multiplication almost
+everywhere on its domain. -/
 theorem coeFn_maximalMultiplication {f : α → 𝕜}
     (u : (maximalMultiplication (E := E) p μ f).domain) :
     maximalMultiplication p μ f u =ᵐ[μ] fun x ↦ f x • (u : Lp E p μ) x :=
   u.property.coeFn_toLp
 
-/-- The value of `maximalMultiplication p μ f` at `u` equals `v` if and only if
-`x ↦ f x • u x` agrees with `v` almost everywhere. -/
+/-- The value of {lean}`maximalMultiplication (E := E) p μ f` at {lean}`u` equals {lean}`v` if and
+only if $`x \mapsto f x \cdot u x` agrees with {lean}`v` almost everywhere. -/
 theorem maximalMultiplication_apply_eq_iff {f : α → 𝕜}
     {u : (maximalMultiplication (E := E) p μ f).domain} {v : Lp E p μ} :
     maximalMultiplication p μ f u = v ↔ (fun x ↦ f x • (u : Lp E p μ) x) =ᵐ[μ] v :=
   ⟨fun h ↦ h ▸ (coeFn_maximalMultiplication u).symm,
     fun h ↦ Lp.ext ((coeFn_maximalMultiplication u).trans h)⟩
 
-/-- A pair `w = (u, v)` belongs to the graph of `maximalMultiplication p μ f` if and only if
-`v` agrees almost everywhere with `x ↦ f x • u x`. -/
+/-- A pair $`w = (u, v)` belongs to the graph of {lean}`maximalMultiplication (E := E) p μ f` if and
+only if $`v` agrees almost everywhere with $`x \mapsto f x \cdot u x`. -/
 theorem mem_graph_maximalMultiplication_iff {f : α → 𝕜} {w : Lp E p μ × Lp E p μ} :
     w ∈ (maximalMultiplication (E := E) p μ f).graph ↔
       w.2 =ᵐ[μ] fun x ↦ f x • w.1 x := by
@@ -167,8 +182,9 @@ theorem mem_graph_maximalMultiplication_iff {f : α → 𝕜} {w : Lp E p μ × 
     exact ⟨⟨u₀, mem_domain_maximalMultiplication.2 hu⟩, rfl,
       maximalMultiplication_apply_eq_iff.2 hw.symm⟩
 
-/-- Any partial linear operator on `Lp E p μ` with domain `{u | MemLp (fun x ↦ f x • u x) p μ}`
-that acts almost everywhere as `x ↦ f x • u x` is equal to `maximalMultiplication p μ f`. -/
+/-- Any partial linear operator on {lean}`Lp E p μ` with domain
+{lean}`{u : Lp E p μ | MemLp (fun x ↦ f x • u x) p μ}` that acts almost everywhere as
+$`x \mapsto f x \cdot u x` is equal to {lean}`maximalMultiplication (E := E) p μ f`. -/
 theorem eq_maximalMultiplication_of_domain_of_ae {f : α → 𝕜}
     {T : Lp E p μ →ₗ.[𝕜] Lp E p μ}
     (hdom : ∀ u : Lp E p μ, u ∈ T.domain ↔ MemLp (fun x ↦ f x • u x) p μ)
@@ -178,7 +194,8 @@ theorem eq_maximalMultiplication_of_domain_of_ae {f : α → 𝕜}
     fun u hu₁ hu₂ ↦ ?_
   exact (maximalMultiplication_apply_eq_iff (u := ⟨u, hu₂⟩)).2 (hae ⟨u, hu₁⟩).symm |>.symm
 
-/-- Modifying the symbol on a `μ`-null set leaves `maximalMultiplication p μ f` unchanged. -/
+/-- Modifying the symbol on a {lean}`μ`-null set leaves {lean}`maximalMultiplication (E := E) p μ f`
+unchanged. -/
 theorem maximalMultiplication_congr_ae {f g : α → 𝕜} (hfg : f =ᵐ[μ] g) :
     maximalMultiplication (E := E) p μ f = maximalMultiplication (E := E) p μ g := by
   refine LinearPMap.eq_of_eq_graph (SetLike.ext fun w ↦ ?_)
@@ -187,7 +204,7 @@ theorem maximalMultiplication_congr_ae {f g : α → 𝕜} (hfg : f =ᵐ[μ] g) 
     hfg.mono fun x hx ↦ by dsimp only; rw [hx]
   exact ⟨fun h ↦ h.trans hsmul, fun h ↦ h.trans hsmul.symm⟩
 
-/-- A constant multiplier `c` induces the everywhere-defined scalar multiple `c • id`. -/
+/-- A constant multiplier {lean}`c` induces the everywhere-defined scalar multiple $`c \cdot id`. -/
 theorem maximalMultiplication_const (c : 𝕜) :
     maximalMultiplication (E := E) p μ (fun _ ↦ c) =
       (c • LinearMap.id : Lp E p μ →ₗ[𝕜] Lp E p μ).toPMap ⊤ := by
@@ -203,7 +220,7 @@ theorem maximalMultiplication_zero :
   refine (maximalMultiplication_const (E := E) (p := p) (μ := μ) (0 : 𝕜)).trans ?_
   exact LinearPMap.ext rfl fun _ _ _ ↦ by simp
 
-/-- The unit multiplier `1` induces the everywhere-defined identity operator. -/
+/-- The unit multiplier $`1` induces the everywhere-defined identity operator. -/
 @[simp]
 theorem maximalMultiplication_one :
     maximalMultiplication (E := E) p μ (1 : α → 𝕜) =
@@ -211,8 +228,9 @@ theorem maximalMultiplication_one :
   simpa only [Pi.one_def, one_smul] using
     maximalMultiplication_const (E := E) (p := p) (μ := μ) (1 : 𝕜)
 
-/-- Scaling the multiplier by a nonzero scalar `c` scales the maximal multiplication operator by
-`c`. For `c = 0` the left-hand side has full domain `⊤` while `0 • T` retains `T.domain`. -/
+/-- Scaling the multiplier by a nonzero scalar {lean}`c` scales the maximal multiplication operator
+by {lean}`c`. For $`c = 0` the left-hand side has full domain {lean}`(⊤ : Submodule 𝕜 (Lp E p μ))`
+while $`0 \cdot T` retains {name}`LinearPMap.domain` of $`T`. -/
 theorem maximalMultiplication_smul {c : 𝕜} (hc : c ≠ 0) (f : α → 𝕜) :
     maximalMultiplication (E := E) p μ (c • f) = c • maximalMultiplication (E := E) p μ f := by
   refine (eq_maximalMultiplication_of_domain_of_ae (fun u ↦ ?_) (fun u ↦ ?_)).symm
@@ -233,8 +251,8 @@ theorem maximalMultiplication_neg (f : α → 𝕜) :
   simpa only [neg_one_smul, LinearPMap.neg_smul, one_smul] using
     maximalMultiplication_smul (E := E) (p := p) (μ := μ) (neg_ne_zero.2 one_ne_zero) f
 
-/-- Subtracting a constant scalar `c` from the multiplier shifts the maximal multiplication
-operator by `LinearPMap.subScalar · c`. -/
+/-- Subtracting a constant scalar {lean}`c` from the multiplier shifts the maximal multiplication
+operator by {name}`LinearPMap.subScalar` with scalar {lean}`c`. -/
 theorem maximalMultiplication_sub_const (f : α → 𝕜) (c : 𝕜) :
     maximalMultiplication (E := E) p μ (fun x ↦ f x - c) =
       (maximalMultiplication (E := E) p μ f).subScalar c := by
@@ -269,9 +287,9 @@ theorem le_maximalMultiplication_add (f g : α → 𝕜) :
     coeFn_maximalMultiplication ⟨(u : Lp E p μ), hug⟩] with x hadd hf hg
   rw [hadd, Pi.add_apply, hf, hg, Pi.add_apply, add_smul]
 
-/-- For `u` in the domain of `maximalMultiplication p μ g`, its image lies in the domain of
-`maximalMultiplication p μ f` if and only if `u` lies in the domain of
-`maximalMultiplication p μ (f * g)`. -/
+/-- For {lean}`u` in the domain of {lean}`maximalMultiplication (E := E) p μ g`, its image lies in
+the domain of {lean}`maximalMultiplication (E := E) p μ f` if and only if {lean}`u` lies in the
+domain of {lean}`maximalMultiplication (E := E) p μ (f * g)`. -/
 theorem maximalMultiplication_mem_domain_iff {f g : α → 𝕜}
     (u : (maximalMultiplication (E := E) p μ g).domain) :
     maximalMultiplication p μ g u ∈ (maximalMultiplication (E := E) p μ f).domain ↔
@@ -283,9 +301,10 @@ theorem maximalMultiplication_mem_domain_iff {f g : α → 𝕜}
     rw [hx, Pi.mul_apply, mul_smul]
   exact ⟨fun h ↦ h.ae_eq hae, fun h ↦ h.ae_eq hae.symm⟩
 
-/-- Applying `maximalMultiplication p μ f` after `maximalMultiplication p μ g` agrees with
-`maximalMultiplication p μ (f * g)` whenever `u` belongs to the domain of `g` and its image
-belongs to the domain of `f`. -/
+/-- Applying {lean}`maximalMultiplication (E := E) p μ f` after
+{lean}`maximalMultiplication (E := E) p μ g` agrees with
+{lean}`maximalMultiplication (E := E) p μ (f * g)` whenever {lean}`u` belongs to the domain of
+{lean}`g` and its image belongs to the domain of {lean}`f`. -/
 theorem maximalMultiplication_apply_maximalMultiplication {f g : α → 𝕜}
     (u : (maximalMultiplication (E := E) p μ g).domain)
     (hu : maximalMultiplication p μ g u ∈ (maximalMultiplication (E := E) p μ f).domain) :
@@ -298,8 +317,8 @@ theorem maximalMultiplication_apply_maximalMultiplication {f g : α → 𝕜}
     with x hxg hxfg
   rw [hxg, hxfg, Pi.mul_apply, mul_smul]
 
-/-- A vector `u : Lp E p μ` lies in the kernel of `maximalMultiplication p μ f` if and only if
-at almost every point either `f x = 0` or `u x = 0`. -/
+/-- A vector {lean}`u : Lp E p μ` lies in the kernel of {lean}`maximalMultiplication (E := E) p μ f`
+if and only if at almost every point either $`f(x) = 0` or $`u(x) = 0`. -/
 theorem mem_ker_maximalMultiplication_iff {f : α → 𝕜} {u : Lp E p μ} :
     u ∈ (maximalMultiplication (E := E) p μ f).ker ↔ ∀ᵐ x ∂μ, f x = 0 ∨ u x = 0 := by
   rw [LinearPMap.mem_ker_iff]
@@ -315,15 +334,16 @@ theorem mem_ker_maximalMultiplication_iff {f : α → 𝕜} {u : Lp E p μ} :
     exact (coeFn_maximalMultiplication ⟨u, mem_domain_maximalMultiplication.2 hu⟩).trans
       (hzero.trans (Lp.coeFn_zero E p μ).symm)
 
-/-- When `f` is essentially bounded (`MemLp f ∞ μ`), `maximalMultiplication p μ f` is defined on
-all of `Lp E p μ`. -/
+/-- When {lean}`f` is essentially bounded ({lean}`MemLp f ∞ μ`),
+{lean}`maximalMultiplication (E := E) p μ f` is defined on all of {lean}`Lp E p μ`. -/
 theorem domain_maximalMultiplication_eq_top {f : α → 𝕜} (hf : MemLp f ∞ μ) :
     (maximalMultiplication (E := E) p μ f).domain = ⊤ :=
   Submodule.eq_top_iff'.2 fun u ↦ mem_domain_maximalMultiplication.2 (hf.smul (Lp.memLp u))
 
-/-- For an essentially bounded symbol `a : Lp 𝕜 ∞ μ`, `maximalMultiplication p μ a` (`1 ≤ p ≤ ∞`)
-agrees with `MeasureTheory.Lp.multiplicationOperator a` viewed as an everywhere-defined
-`LinearPMap`. -/
+/-- For an essentially bounded symbol {lean}`a : Lp 𝕜 ∞ μ`,
+{lean}`maximalMultiplication (E := E) p μ a` ($`1 \le p \le \infty`) agrees with
+{lean}`MeasureTheory.Lp.multiplicationOperator (E := E) (p := p) a` viewed as an everywhere-defined
+{name}`LinearPMap`. -/
 @[simp]
 theorem maximalMultiplication_coeFn_eq_multiplicationOperator [Fact (1 ≤ p)] (a : Lp 𝕜 ∞ μ) :
     maximalMultiplication (E := E) p μ a =
@@ -335,15 +355,15 @@ theorem maximalMultiplication_coeFn_eq_multiplicationOperator [Fact (1 ≤ p)] (
 
 end Basic
 
-/-! ### Closedness -/
+/-! # Closedness -/
 
 section Closed
 
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- `maximalMultiplication p μ f` is a closed partial linear operator for every `1 ≤ p ≤ ∞`, every
-measure `μ`, and every symbol `f : α → 𝕜`. -/
+/-- {lean}`maximalMultiplication (E := E) p μ f` is a closed partial linear operator for every
+$`1 \le p \le \infty`, every measure {lean}`μ`, and every symbol $`f : \alpha \to \mathbb{k}`. -/
 theorem isClosed_maximalMultiplication (f : α → 𝕜) :
     (maximalMultiplication (E := E) p μ f).IsClosed := by
   refine IsSeqClosed.isClosed fun w w_lim hw hlim ↦ ?_
@@ -365,15 +385,15 @@ theorem isClosed_maximalMultiplication (f : α → 𝕜) :
 
 end Closed
 
-/-! ### Bounded-on-support vectors, domain density, core property, and symbol faithfulness -/
+/-! # Bounded-on-support vectors, domain density, core property, and symbol faithfulness -/
 
 section CutoffAndFaithful
 
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} {μ : Measure α}
 
-/-- The submodule of vectors `u : Lp E p μ` on whose support `‖f‖` is almost everywhere bounded
-by some finite constant `C`. -/
+/-- The submodule of vectors $`u : \operatorname{Lp}(E, p, \mu)` on whose support $`\|f\|` is almost
+everywhere bounded by some finite constant $`C`. -/
 def boundedOnSupportSubmodule (p : ℝ≥0∞) (μ : Measure α) (f : α → 𝕜) :
     Submodule 𝕜 (Lp E p μ) where
   carrier := {u : Lp E p μ | ∃ C : ℝ, ∀ᵐ x ∂μ, u x ≠ 0 → ‖f x‖ ≤ C}
@@ -394,15 +414,16 @@ def boundedOnSupportSubmodule (p : ℝ≥0∞) (μ : Measure α) (f : α → �
     rw [hsmul, Pi.smul_apply] at hne
     exact hx (right_ne_zero_of_smul hne)
 
-/-- Membership in `boundedOnSupportSubmodule p μ f` means that `‖f‖` is bounded almost everywhere
-on the support of `u`. -/
+/-- Membership in {lean}`boundedOnSupportSubmodule (E := E) p μ f` means that $`\|f\|` is bounded
+almost everywhere on the support of {lean}`u`. -/
 @[simp]
 theorem mem_boundedOnSupportSubmodule_iff {f : α → 𝕜} {u : Lp E p μ} :
     u ∈ boundedOnSupportSubmodule p μ f ↔ ∃ C : ℝ, ∀ᵐ x ∂μ, u x ≠ 0 → ‖f x‖ ≤ C :=
   (Iff.rfl)
 
-/-- For an almost-everywhere strongly measurable symbol `f`, every vector in
-`boundedOnSupportSubmodule p μ f` lies in the domain of `maximalMultiplication p μ f`. -/
+/-- For an almost-everywhere strongly measurable symbol {lean}`f`, every vector in
+{lean}`boundedOnSupportSubmodule (E := E) p μ f` lies in the domain of
+{lean}`maximalMultiplication (E := E) p μ f`. -/
 theorem boundedOnSupportSubmodule_le_domain_maximalMultiplication {f : α → 𝕜}
     (hf : AEStronglyMeasurable f μ) :
     boundedOnSupportSubmodule (E := E) p μ f ≤
@@ -418,7 +439,7 @@ theorem boundedOnSupportSubmodule_le_domain_maximalMultiplication {f : α → �
   · rw [norm_smul]
     exact mul_le_mul_of_nonneg_right ((hx hux).trans (le_max_left _ _)) (norm_nonneg _)
 
-/-- Sublevel set `{x | ‖hf.mk f x‖ ≤ n}` used to truncate vectors along `f`. -/
+/-- Sublevel set {lean}`{x | ‖hf.mk f x‖ ≤ n}` used to truncate vectors along {lean}`f`. -/
 private def cutoffSet {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) (n : ℕ) : Set α :=
   {x | ‖hf.mk f x‖ ≤ n}
 
@@ -431,7 +452,7 @@ private theorem measurableSet_cutoffSet {f : α → 𝕜} (hf : AEStronglyMeasur
   measurableSet_le hf.stronglyMeasurable_mk.norm.measurable measurable_const
 
 omit [NormedSpace 𝕜 E] in
-/-- Truncation of `u : Lp E p μ` to the sublevel set `{x | ‖hf.mk f x‖ ≤ n}`. -/
+/-- Truncation of {lean}`u : Lp E p μ` to the sublevel set {lean}`{x | ‖hf.mk f x‖ ≤ n}`. -/
 private def cutoffLp {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) (n : ℕ)
     (u : Lp E p μ) : Lp E p μ :=
   ((Lp.memLp u).indicator (measurableSet_cutoffSet hf n).nullMeasurableSet).toLp
@@ -464,7 +485,7 @@ private theorem indicatorConstLp_mem_domain_of_subset_cutoffSet {f : α → 𝕜
   rw [hmk]
   exact mem_cutoffSet_iff.1 (hsub (Set.mem_of_indicator_ne_zero hne))
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, two almost-everywhere strongly
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, two almost-everywhere strongly
 measurable symbols induce the same maximal multiplication operator if and only if they agree
 almost everywhere. -/
 theorem maximalMultiplication_eq_maximalMultiplication_iff [SigmaFinite μ] [Nontrivial E]
@@ -505,9 +526,9 @@ theorem maximalMultiplication_eq_maximalMultiplication_iff [SigmaFinite μ] [Non
     mem_cutoffSet_iff.2 ((Nat.le_ceil _).trans (Nat.cast_le.2 (le_max_right _ _)))
   exact hall m n ⟨⟨hm, hnf⟩, hng⟩
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, the kernel of
-`maximalMultiplication p μ f` for an almost-everywhere strongly measurable symbol `f` is trivial
-if and only if `{x | f x = 0}` has measure zero. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, the kernel of
+{lean}`maximalMultiplication (E := E) p μ f` for an almost-everywhere strongly measurable symbol
+{lean}`f` is trivial if and only if {lean}`{x | f x = 0}` has measure zero. -/
 theorem ker_maximalMultiplication_eq_bot_iff [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     (maximalMultiplication (E := E) p μ f).ker = ⊥ ↔ μ {x | f x = 0} = 0 := by
@@ -546,9 +567,10 @@ theorem ker_maximalMultiplication_eq_bot_iff [SigmaFinite μ] [Nontrivial E]
     · exact False.elim (hne0 hfx0)
     · exact hux0.trans h0.symm
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, for an almost-everywhere strongly
-measurable symbol `f`, `z` is not an eigenvalue of `maximalMultiplication p μ f`
-(`ker (smulSub z ·) = ⊥`) if and only if `{x | f x = z}` is `μ`-null. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, for an almost-everywhere
+strongly measurable symbol {lean}`f`, {lean}`z` is not an eigenvalue of
+{lean}`maximalMultiplication (E := E) p μ f` ($`\ker(\operatorname{smulSub}(z) \cdot) = \bot`) if
+and only if {lean}`{x | f x = z}` is {lean}`μ`-null. -/
 theorem ker_smulSub_maximalMultiplication_eq_bot_iff [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) (z : 𝕜) :
     LinearMap.ker ((maximalMultiplication (E := E) p μ f).smulSub z) = ⊥ ↔
@@ -596,8 +618,8 @@ private theorem tendsto_cutoffLp {f : α → 𝕜} (hf : AEStronglyMeasurable f 
       fun n hn ↦ Set.indicator_of_mem
         (mem_cutoffSet_iff.2 ((Nat.le_ceil _).trans (Nat.cast_le.2 hn))) _
 
-/-- When `f` is almost-everywhere strongly measurable and `p ≠ ∞`,
-`boundedOnSupportSubmodule p μ f` is dense in `Lp E p μ`. -/
+/-- When {lean}`f` is almost-everywhere strongly measurable and $`p \ne \infty`,
+{lean}`boundedOnSupportSubmodule (E := E) p μ f` is dense in {lean}`Lp E p μ`. -/
 theorem dense_boundedOnSupportSubmodule {f : α → 𝕜} (hf : AEStronglyMeasurable f μ)
     (hp : p ≠ ∞) :
     Dense (boundedOnSupportSubmodule (E := E) p μ f : Set (Lp E p μ)) := by
@@ -606,17 +628,17 @@ theorem dense_boundedOnSupportSubmodule {f : α → 𝕜} (hf : AEStronglyMeasur
   exact mem_closure_of_tendsto (tendsto_cutoffLp hf hp u)
     (Eventually.of_forall fun n ↦ cutoffLp_mem_boundedOnSupportSubmodule hf n u)
 
-/-- When `f` is almost-everywhere strongly measurable and `p ≠ ∞`, the domain of
-`maximalMultiplication p μ f` is dense in `Lp E p μ`. -/
+/-- When {lean}`f` is almost-everywhere strongly measurable and $`p \ne \infty`, the domain of
+{lean}`maximalMultiplication (E := E) p μ f` is dense in {lean}`Lp E p μ`. -/
 theorem dense_domain_maximalMultiplication {f : α → 𝕜} (hf : AEStronglyMeasurable f μ)
     (hp : p ≠ ∞) :
     Dense ((maximalMultiplication (E := E) p μ f).domain : Set (Lp E p μ)) :=
   (dense_boundedOnSupportSubmodule hf hp).mono
     (boundedOnSupportSubmodule_le_domain_maximalMultiplication hf)
 
-/-- When `f` is almost-everywhere strongly measurable and `p ≠ ∞`,
-`boundedOnSupportSubmodule p μ f` is an operator core (`LinearPMap.HasCore`) for
-`maximalMultiplication p μ f`. -/
+/-- When {lean}`f` is almost-everywhere strongly measurable and $`p \ne \infty`,
+{lean}`boundedOnSupportSubmodule (E := E) p μ f` is an operator core ({name}`LinearPMap.HasCore`)
+for {lean}`maximalMultiplication (E := E) p μ f`. -/
 theorem hasCore_maximalMultiplication_boundedOnSupportSubmodule {f : α → 𝕜}
     (hf : AEStronglyMeasurable f μ) (hp : p ≠ ∞) :
     (maximalMultiplication (E := E) p μ f).HasCore (boundedOnSupportSubmodule p μ f) := by
@@ -651,16 +673,17 @@ end NormedCutoff
 
 end CutoffAndFaithful
 
-/-! ### Star-symbol domain invariance, Hilbert-space adjoint, and self-adjointness -/
+/-! # Star-symbol domain invariance, Hilbert-space adjoint, and self-adjointness -/
 
 section StarDomain
 
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜] [StarAddMonoid 𝕜]
   [NormedStarGroup 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} {μ : Measure α}
 
-/-- Over a normed field `𝕜` with a norm-preserving additive star involution,
-`maximalMultiplication p μ (star f)` has the same domain as `maximalMultiplication p μ f` for
-every symbol `f : α → 𝕜` and every normed `𝕜`-space `E`. -/
+/-- Over a normed field {lean}`𝕜` with a norm-preserving additive star involution,
+{lean}`maximalMultiplication (E := E) p μ (star f)` has the same domain as
+{lean}`maximalMultiplication (E := E) p μ f` for every symbol $`f : \alpha \to \mathbb{k}` and every
+normed {lean}`𝕜`-space {lean}`E`. -/
 @[simp]
 theorem domain_maximalMultiplication_star (f : α → 𝕜) :
     (maximalMultiplication (E := E) p μ (star f)).domain =
@@ -669,9 +692,9 @@ theorem domain_maximalMultiplication_star (f : α → 𝕜) :
   simp only [mem_domain_maximalMultiplication, Pi.star_apply]
   exact memLp_star_smul_iff (Lp.aestronglyMeasurable u)
 
-/-- Over a normed field `𝕜` with a norm-preserving additive star involution,
-`maximalMultiplication p μ (star f)` and `maximalMultiplication p μ f` have the same norm at every
-vector of their common domain. -/
+/-- Over a normed field {lean}`𝕜` with a norm-preserving additive star involution,
+{lean}`maximalMultiplication (E := E) p μ (star f)` and {lean}`maximalMultiplication (E := E) p μ f`
+have the same norm at every vector of their common domain. -/
 theorem norm_maximalMultiplication_star_apply (f : α → 𝕜)
     (u : (maximalMultiplication (E := E) p μ f).domain) :
     ‖maximalMultiplication (E := E) p μ (star f)
@@ -692,8 +715,9 @@ section Hilbert
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {μ : Measure α}
 
-/-- `maximalMultiplication 2 μ (star f)` is a formal adjoint of `maximalMultiplication 2 μ f` on
-`Lp E 2 μ`, with no measurability, completeness, or sigma-finiteness assumptions. -/
+/-- {lean}`maximalMultiplication (E := E) 2 μ (star f)` is a formal adjoint of
+{lean}`maximalMultiplication (E := E) 2 μ f` on {lean}`Lp E 2 μ`, with no measurability,
+completeness, or sigma-finiteness assumptions. -/
 theorem isFormalAdjoint_maximalMultiplication (f : α → 𝕜) :
     (maximalMultiplication (E := E) 2 μ f).IsFormalAdjoint
       (maximalMultiplication (E := E) 2 μ (star f)) := by
@@ -746,8 +770,9 @@ section Complete
 
 variable [CompleteSpace E]
 
-/-- On `Lp E 2 μ` for any measure `μ`, the Hilbert adjoint of `maximalMultiplication 2 μ f` for an
-almost-everywhere strongly measurable symbol `f` is `maximalMultiplication 2 μ (star f)`. -/
+/-- On {lean}`Lp E 2 μ` for any measure {lean}`μ`, the Hilbert adjoint of
+{lean}`maximalMultiplication (E := E) 2 μ f` for an almost-everywhere strongly measurable symbol
+{lean}`f` is {lean}`maximalMultiplication (E := E) 2 μ (star f)`. -/
 @[simp]
 theorem adjoint_maximalMultiplication {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     (maximalMultiplication (E := E) 2 μ f).adjoint =
@@ -768,16 +793,18 @@ theorem adjoint_maximalMultiplication {f : α → 𝕜} (hf : AEStronglyMeasurab
     simpa [Set.indicator_of_mem hmem] using ht ⌈‖hf.mk f t‖⌉₊
   exact mem_domain_maximalMultiplication.2 ((Lp.memLp w).ae_eq hglobal)
 
-/-- The Hilbert adjoint of `maximalMultiplication 2 μ f` has the same domain as
-`maximalMultiplication 2 μ f` when `f` is almost-everywhere strongly measurable. -/
+/-- The Hilbert adjoint of {lean}`maximalMultiplication (E := E) 2 μ f` has the same domain as
+{lean}`maximalMultiplication (E := E) 2 μ f` when {lean}`f` is almost-everywhere strongly
+measurable. -/
 theorem domain_adjoint_maximalMultiplication {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     (maximalMultiplication (E := E) 2 μ f).adjoint.domain =
       (maximalMultiplication (E := E) 2 μ f).domain := by
   rw [adjoint_maximalMultiplication hf, domain_maximalMultiplication_star f]
 
-/-- For an almost-everywhere strongly measurable symbol `f`, the Hilbert adjoint of
-`maximalMultiplication 2 μ f` has the same norm as `maximalMultiplication 2 μ f` at every vector of
-their common domain (`domain_adjoint_maximalMultiplication`). -/
+/-- For an almost-everywhere strongly measurable symbol {lean}`f`, the Hilbert adjoint of
+{lean}`maximalMultiplication (E := E) 2 μ f` has the same norm as
+{lean}`maximalMultiplication (E := E) 2 μ f` at every vector of their common domain
+({name}`domain_adjoint_maximalMultiplication`). -/
 theorem norm_adjoint_maximalMultiplication_apply {f : α → 𝕜} (hf : AEStronglyMeasurable f μ)
     (u : (maximalMultiplication (E := E) 2 μ f).domain) :
     ‖(maximalMultiplication (E := E) 2 μ f).adjoint
@@ -787,17 +814,18 @@ theorem norm_adjoint_maximalMultiplication_apply {f : α → 𝕜} (hf : AEStron
     (by rw [domain_maximalMultiplication_star f]; exact u.property)]
   exact norm_maximalMultiplication_star_apply f u
 
-/-- An almost-everywhere strongly measurable symbol satisfying `star (f t) = f t` almost everywhere
-induces a self-adjoint maximal multiplication operator on `Lp E 2 μ`, for any measure `μ`. -/
+/-- An almost-everywhere strongly measurable symbol satisfying $`\operatorname{star}(f(t)) = f(t)`
+almost everywhere induces a self-adjoint maximal multiplication operator on {lean}`Lp E 2 μ`, for
+any measure {lean}`μ`. -/
 theorem isSelfAdjoint_maximalMultiplication {f : α → 𝕜} (hf : AEStronglyMeasurable f μ)
     (hreal : ∀ᵐ t ∂μ, star (f t) = f t) :
     IsSelfAdjoint (maximalMultiplication (E := E) 2 μ f) := by
   rw [LinearPMap.isSelfAdjoint_def, adjoint_maximalMultiplication hf]
   exact maximalMultiplication_congr_ae hreal
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, for an almost-everywhere strongly
-measurable symbol `f`, `maximalMultiplication 2 μ f` is self-adjoint if and only if
-`star (f t) = f t` almost everywhere. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, for an almost-everywhere
+strongly measurable symbol {lean}`f`, {lean}`maximalMultiplication (E := E) 2 μ f` is self-adjoint
+if and only if $`\operatorname{star}(f(t)) = f(t)` almost everywhere. -/
 theorem isSelfAdjoint_maximalMultiplication_iff [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     IsSelfAdjoint (maximalMultiplication (E := E) 2 μ f) ↔ ∀ᵐ t ∂μ, star (f t) = f t := by
@@ -805,10 +833,10 @@ theorem isSelfAdjoint_maximalMultiplication_iff [SigmaFinite μ] [Nontrivial E]
     maximalMultiplication_eq_maximalMultiplication_iff hf.star hf]
   simp only [Filter.EventuallyEq, Pi.star_apply]
 
-/-- **Existence and uniqueness of the maximal `L²` multiplier.** Every almost-everywhere strongly
-measurable scalar symbol `f : α → 𝕜` on any measure space `(α, μ)` has a unique maximal partial
-linear realization on `Lp E 2 μ`; it is densely defined and closed, and is self-adjoint whenever
-`f` is self-conjugate almost everywhere. -/
+/-- *Existence and uniqueness of the maximal $`L^2` multiplier.* Every almost-everywhere strongly
+measurable scalar symbol $`f : \alpha \to \mathbb{k}` on any measure space $`(\alpha, \mu)` has a
+unique maximal partial linear realization on {lean}`Lp E 2 μ`; it is densely defined and closed, and
+is self-adjoint whenever {lean}`f` is self-conjugate almost everywhere. -/
 theorem existsUnique_maximal_multiplier {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     ∃! T : Lp E 2 μ →ₗ.[𝕜] Lp E 2 μ,
       (∀ x : Lp E 2 μ, x ∈ T.domain ↔ MemLp (fun t ↦ f t • x t) 2 μ) ∧

@@ -10,11 +10,13 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.OfCoercive
 import TauCeti.MeasureTheory.Function.Lp.BilinearMap
 
+set_option doc.verso true
+
 /-!
 # Reflexivity of square-integrable functions from a coercive form
 
-A coercive continuous bilinear form on a real Banach space induces a coercive form on `L²`
-by integrating the pointwise pairing. This implies reflexivity of `L²` for any measure.
+A coercive continuous bilinear form on a real Banach space induces a coercive form on $`L^2`
+by integrating the pointwise pairing. This implies reflexivity of $`L^2` for any measure.
 -/
 
 public section

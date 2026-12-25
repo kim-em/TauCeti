@@ -10,60 +10,66 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` membership at an intermediate exponent
+# $`L^p` membership at an intermediate exponent
 
-A function lying in both `L^{p₀}` and `L^{p₁}` lies in `Lᵖ` for every `0 < p₀ ≤ p ≤ p₁`, on an
-arbitrary measure space. Pointwise, `‖f‖ ^ p ≤ ‖f‖ ^ {p₀} + ‖f‖ ^ {p₁}` when `p₁` is finite,
-according as `‖f‖ ≤ 1` or not, and `‖f‖ ^ p ≤ ‖f‖_∞ ^ {p - p₀} ‖f‖ ^ {p₀}` when `p₁ = ∞`.
+A function lying in both $`L^{p_0}` and $`L^{p_1}` lies in $`L^p` for every
+$`0 < p_0 \le p \le p_1`, on an arbitrary measure space. Pointwise,
+$`\|f\|^p \le \|f\|^{p_0} + \|f\|^{p_1}` when $`p_1` is finite, according as $`\|f\| \le 1` or not,
+and $`\|f\|^p \le \|f\|_\infty^{p - p_0} \|f\|^{p_0}` when $`p_1 = \infty`.
 
-This inclusion `L^{p₀} ∩ L^{p₁} ⊆ Lᵖ` for `0 < p₀ ≤ p ≤ p₁` is what lets an operator bounded
-into two `Lᵖ` spaces be compared with its values in the intermediate space, as in the Riesz–Thorin
-theorem.
+This inclusion $`L^{p_0} \cap L^{p_1} \subseteq L^p` for $`0 < p_0 \le p \le p_1` is what lets an
+operator bounded into two $`L^p` spaces be compared with its values in the intermediate space, as in
+the Riesz–Thorin theorem.
 
-Quantitatively, the `Lᵖ` norms are logarithmically convex in `1 / p`: if
-`1 / p = (1 - θ) / p₀ + θ / p₁` with `0 ≤ θ ≤ 1`, then
+Quantitatively, the $`L^p` norms are logarithmically convex in $`1 / p`: if
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` with $`0 \le \theta \le 1`, then
 
-`‖f‖_p ≤ ‖f‖_{p₀} ^ (1 - θ) ‖f‖_{p₁} ^ θ`
+$`\|f\|_p \le \|f\|_{p_0}^{1 - \theta} \|f\|_{p_1}^{\theta}`
 
-(`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`). This is the case `g = g₀ = g₁` of
-Hölder's inequality for a pointwise geometric mean: if `‖g‖ ≤ ‖g₀‖ ^ (1 - θ) ‖g₁‖ ^ θ` almost
-everywhere, then `‖g‖_p ≤ ‖g₀‖_{p₀} ^ (1 - θ) ‖g₁‖_{p₁} ^ θ`
-(`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le`, and
-`MeasureTheory.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le` with a constant factor), for
-all exponents. The same
-bounds for elements of `Lᵖ` spaces are `MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_eq`
-(for elements representing one function) and
-`MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_le` (for a pointwise geometric mean). Both
-pass from extended `Lᵖ` norms to norms of `Lᵖ` elements by
-`MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_eLpNorm_le`. Since the exponent `1 - θ` is
-positive for `θ < 1`, smallness in `L^{p₀}` and boundedness in `L^{p₁}` give smallness in `Lᵖ`;
-this is how compactness into `L^{p₀}` passes to the intermediate exponents.
+({forward}`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`). This is the case
+$`g = g_0 = g_1` of Hölder's inequality for a pointwise geometric mean: if
+$`\|g\| \le \|g_0\|^{1 - \theta} \|g_1\|^{\theta}` almost everywhere, then
+$`\|g\|_p \le \|g_0\|_{p_0}^{1 - \theta} \|g_1\|_{p_1}^{\theta}`
+({forward}`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le`, and
+{forward}`MeasureTheory.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le` with a constant
+factor), for all exponents. The same bounds for elements of $`L^p` spaces are
+{forward}`MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_eq` (for elements representing one
+function) and {forward}`MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_le` (for a pointwise
+geometric mean). Both pass from extended $`L^p` norms to norms of $`L^p` elements by
+{forward}`MeasureTheory.Lp.norm_le_norm_rpow_mul_norm_rpow_of_eLpNorm_le`. Since the exponent
+$`1 - \theta` is positive for $`\theta < 1`, smallness in $`L^{p_0}` and boundedness in $`L^{p_1}`
+give smallness in $`L^p`; this is how compactness into $`L^{p_0}` passes to the intermediate
+exponents.
 
-A cruder bound needs no interpolation parameter: `‖f‖_p ≤ max (‖f‖_{p₀}, ‖f‖_{p₁})`
-(`MeasureTheory.eLpNorm_le_max_of_le_of_le`), from logarithmic convexity since
-`‖f‖_{p₀} ^ (1 - θ) ‖f‖_{p₁} ^ θ` is at most the maximum.
+A cruder bound needs no interpolation parameter: $`\|f\|_p \le \max (\|f\|_{p_0}, \|f\|_{p_1})`
+({forward}`MeasureTheory.eLpNorm_le_max_of_le_of_le`), from logarithmic convexity since
+$`\|f\|_{p_0}^{1 - \theta} \|f\|_{p_1}^{\theta}` is at most the maximum.
 
-Dually, `Lᵖ ⊆ L^{p₀} + L^{p₁}` for `0 < p₀ ≤ p ≤ p₁`: every `f ∈ Lᵖ` is almost everywhere a sum
-`g + h` with `‖g‖_{p₀} ≤ ‖f‖_p` and `‖h‖_{p₁} ≤ ‖f‖_p`
-(`MeasureTheory.MemLp.exists_add_ae_eq_of_le_of_le`, and
-`MeasureTheory.Lp.exists_add_ae_eq_of_le_of_le` for elements of `Lᵖ`, or
-`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc` for `p` between `p₀` and `p₁` in either order).
-The part of `f` where `‖f‖` exceeds `‖f‖_p` and the part where it does not are such a pair
-(`MeasureTheory.eLpNorm_indicator_eLpNorm_lt_enorm_le`,
-`MeasureTheory.eLpNorm_indicator_enorm_le_eLpNorm_le`). Together the two inclusions make `Lᵖ` an
-intermediate space of the couple `(L^{p₀}, L^{p₁})`. For a split at an arbitrary height `h`,
-`∫_{‖f‖ > h} ‖f‖ ^ s` and `∫_{‖f‖ ≤ h} ‖f‖ ^ s` are bounded by `h ^ (s - r) ∫ ‖f‖ ^ r` for
-`s ≤ r` and `s ≥ r` respectively (`MeasureTheory.setLIntegral_lt_enorm_rpow_le`,
-`MeasureTheory.setLIntegral_enorm_le_rpow_le`), and the part of `f` on a null-measurable set `S` has
-`Lˢ` norm `(∫_S ‖f‖ ^ s) ^ (1 / s)` (`MeasureTheory.eLpNorm_indicator_eq_setLIntegral_rpow`), so it
-lies in `Lˢ` when that integral is finite
-(`MeasureTheory.memLp_indicator_of_setLIntegral_rpow_ne_top`).
+Dually, $`L^p \subseteq L^{p_0} + L^{p_1}` for $`0 < p_0 \le p \le p_1`: every $`f \in L^p` is
+almost everywhere a sum $`g + h` with $`\|g\|_{p_0} \le \|f\|_p` and $`\|h\|_{p_1} \le \|f\|_p`
+({forward}`MeasureTheory.MemLp.exists_add_ae_eq_of_le_of_le`, and
+{forward}`MeasureTheory.Lp.exists_add_ae_eq_of_le_of_le` for elements of $`L^p`, or
+{forward}`MeasureTheory.Lp.exists_add_ae_eq_of_mem_uIcc` for $`p` between $`p_0` and $`p_1` in
+either order). The part of $`f` where $`\|f\|` exceeds $`\|f\|_p` and the part where it does not are
+such a pair ({forward}`MeasureTheory.eLpNorm_indicator_eLpNorm_lt_enorm_le`,
+{forward}`MeasureTheory.eLpNorm_indicator_enorm_le_eLpNorm_le`). Together the two inclusions make
+$`L^p` an intermediate space of the couple $`(L^{p_0}, L^{p_1})`. For a split at an arbitrary height
+$`h`, $`\int_{\|f\| > h} \|f\|^s` and $`\int_{\|f\| \le h} \|f\|^s` are bounded by
+$`h^{s - r} \int \|f\|^r` for $`s \le r` and $`s \ge r` respectively
+({forward}`MeasureTheory.setLIntegral_lt_enorm_rpow_le`,
+{forward}`MeasureTheory.setLIntegral_enorm_le_rpow_le`), and the part of $`f` on a null-measurable
+set $`S` has $`L^s` norm $`(\int_S \|f\|^s)^{1 / s}`
+({forward}`MeasureTheory.eLpNorm_indicator_eq_setLIntegral_rpow`), so it lies in $`L^s` when that
+integral is finite ({forward}`MeasureTheory.memLp_indicator_of_setLIntegral_rpow_ne_top`).
 
 ## References
 
-* G. B. Folland, *Real Analysis*, 2nd ed., Proposition 6.10.
+* G. B. Folland, _Real Analysis_, 2nd ed., Proposition 6.10.
 -/
 
 public section
@@ -75,8 +81,8 @@ namespace MeasureTheory
 variable {α ε : Type*} {mα : MeasurableSpace α} {μ : Measure α} [TopologicalSpace ε]
   [ContinuousENorm ε]
 
-/-- A function in `L^{p₀}` and in `L^{p₁}` is in `Lᵖ` for every `p₀ ≤ p ≤ p₁`, provided
-`p₀ ≠ 0`. -/
+/-- A function in $`L^{p_0}` and in $`L^{p_1}` is in $`L^p` for every $`p_0 \le p \le p_1`, provided
+$`p_0 \ne 0`. -/
 theorem MemLp.of_le_of_le {f : α → ε} {p₀ p p₁ : ℝ≥0∞} (hf₀ : MemLp f p₀ μ)
     (hf₁ : MemLp f p₁ μ) (hp₀ : p₀ ≠ 0) (h₀ : p₀ ≤ p) (h₁ : p ≤ p₁) : MemLp f p μ := by
   rcases eq_or_ne p ∞ with rfl | hp
@@ -121,8 +127,8 @@ section Split
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- For `p₀ ≤ p`, the part of `f` where `‖f‖` exceeds `‖f‖_p` has `L^{p₀}` norm at most
-`‖f‖_p`. For `p = ∞` this part vanishes almost everywhere. -/
+/-- For $`p_0 \le p`, the part of {lean}`f` where $`\|f\|` exceeds $`\|f\|_p` has $`L^{p_0}` norm at
+most $`\|f\|_p`. For $`p = \infty` this part vanishes almost everywhere. -/
 theorem eLpNorm_indicator_eLpNorm_lt_enorm_le {f : α → E} {p₀ p : ℝ≥0∞}
     (hf : AEStronglyMeasurable f μ) (h₀ : p₀ ≤ p) :
     eLpNorm ({x | eLpNorm f p μ < ‖f x‖ₑ}.indicator f) p₀ μ ≤ eLpNorm f p μ := by
@@ -158,8 +164,8 @@ theorem eLpNorm_indicator_eLpNorm_lt_enorm_le {f : α → E} {p₀ p : ℝ≥0�
   · rw [Set.indicator_of_notMem hx, eNorm_zero, ENNReal.zero_rpow_of_pos hp₀]
     exact zero_le
 
-/-- For `p ≤ p₁`, the part of `f` where `‖f‖` is at most `‖f‖_p` has `L^{p₁}` norm at most
-`‖f‖_p`. -/
+/-- For $`p \le p_1`, the part of {lean}`f` where $`\|f\|` is at most $`\|f\|_p` has $`L^{p_1}` norm
+at most $`\|f\|_p`. -/
 theorem eLpNorm_indicator_enorm_le_eLpNorm_le {f : α → E} {p p₁ : ℝ≥0∞}
     (hf : AEStronglyMeasurable f μ) (h₁ : p ≤ p₁) :
     eLpNorm ({x | ‖f x‖ₑ ≤ eLpNorm f p μ}.indicator f) p₁ μ ≤ eLpNorm f p μ := by
@@ -191,8 +197,8 @@ theorem eLpNorm_indicator_enorm_le_eLpNorm_le {f : α → E} {p p₁ : ℝ≥0�
   rw [← toReal_eNorm]
   exact ENNReal.toReal_mono ht (hst x)
 
-/-- Above a height `h`, the power `‖f‖ ^ s` with `0 < s ≤ r` is at most `h ^ (s - r) ‖f‖ ^ r`, so
-`∫_{‖f‖ > h} ‖f‖ ^ s ≤ h ^ (s - r) ∫ ‖f‖ ^ r`. -/
+/-- Above a height {lean}`h`, the power $`\|f\|^s` with $`0 < s \le r` is at most
+$`h^{s - r} \|f\|^r`, so $`\int_{\|f\| > h} \|f\|^s \le h^{s - r} \int \|f\|^r`. -/
 theorem setLIntegral_lt_enorm_rpow_le {f : α → E} (hf : AEStronglyMeasurable f μ) {s r : ℝ}
     (hs : 0 < s) (hsr : s ≤ r) (h : ℝ≥0∞) :
     ∫⁻ x in {x | h < ‖f x‖ₑ}, ‖f x‖ₑ ^ s ∂μ ≤ h ^ (s - r) * ∫⁻ x, ‖f x‖ₑ ^ r ∂μ := by
@@ -202,8 +208,8 @@ theorem setLIntegral_lt_enorm_rpow_le {f : α → E} (hf : AEStronglyMeasurable 
   exact ENNReal.rpow_le_rpow_sub_mul_rpow hs eNorm_ne_top
     (ENNReal.rpow_le_rpow_of_nonpos (le_of_lt hx) (sub_nonpos.2 hsr))
 
-/-- Up to a height `h`, the power `‖f‖ ^ s` with `r ≤ s` is at most `h ^ (s - r) ‖f‖ ^ r`, so
-`∫_{‖f‖ ≤ h} ‖f‖ ^ s ≤ h ^ (s - r) ∫ ‖f‖ ^ r`. -/
+/-- Up to a height {lean}`h`, the power $`\|f\|^s` with $`r \le s` is at most $`h^{s - r} \|f\|^r`,
+so $`\int_{\|f\| \le h} \|f\|^s \le h^{s - r} \int \|f\|^r`. -/
 theorem setLIntegral_enorm_le_rpow_le {f : α → E} (hf : AEStronglyMeasurable f μ) {s r : ℝ}
     (hs : 0 < s) (hrs : r ≤ s) (h : ℝ≥0∞) :
     ∫⁻ x in {x | ‖f x‖ₑ ≤ h}, ‖f x‖ₑ ^ s ∂μ ≤ h ^ (s - r) * ∫⁻ x, ‖f x‖ₑ ^ r ∂μ := by
@@ -213,24 +219,25 @@ theorem setLIntegral_enorm_le_rpow_le {f : α → E} (hf : AEStronglyMeasurable 
   exact ENNReal.rpow_le_rpow_sub_mul_rpow hs eNorm_ne_top
     (ENNReal.rpow_le_rpow hx (sub_nonneg.2 hrs))
 
-/-- The part of `f` on a null-measurable set `S` has `Lˢ` norm `(∫_S ‖f‖ ^ s) ^ (1 / s)` for
-`0 < s < ∞`. -/
+/-- The part of {lean}`f` on a null-measurable set {lean}`S` has $`L^s` norm
+$`(\int_S \|f\|^s)^{1 / s}` for $`0 < s < \infty`. -/
 theorem eLpNorm_indicator_eq_setLIntegral_rpow {f : α → E} (hf : AEStronglyMeasurable f μ)
     {s : ℝ≥0∞} (hs0 : s ≠ 0) (hs : s ≠ ∞) {S : Set α} (hS : NullMeasurableSet S μ) :
     eLpNorm (S.indicator f) s μ = (∫⁻ x in S, ‖f x‖ₑ ^ s.toReal ∂μ) ^ (1 / s.toReal) := by
   rw [eLpNorm_indicator_eq_eLpNorm_restrict hS,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal hs0 hs hf.restrict]
 
-/-- The part of `f` on a null-measurable set `S` lies in `Lˢ` for `0 < s < ∞` when `∫_S ‖f‖ ^ s` is
-finite. -/
+/-- The part of {lean}`f` on a null-measurable set {lean}`S` lies in $`L^s` for $`0 < s < \infty`
+when $`\int_S \|f\|^s` is finite. -/
 theorem memLp_indicator_of_setLIntegral_rpow_ne_top {f : α → E} (hf : AEStronglyMeasurable f μ)
     {s : ℝ≥0∞} (hs0 : s ≠ 0) (hs : s ≠ ∞) {S : Set α} (hS : NullMeasurableSet S μ)
     (hfin : ∫⁻ x in S, ‖f x‖ₑ ^ s.toReal ∂μ ≠ ∞) : MemLp (S.indicator f) s μ := by
   rw [memLp_iff_eLpNorm_of_ne_zero hs0, eLpNorm_indicator_eq_setLIntegral_rpow hf hs0 hs hS]
   exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hfin
 
-/-- A function in `Lᵖ` is the sum of a function in `L^{p₀}` and a function in `L^{p₁}` for every
-`0 < p₀ ≤ p ≤ p₁`, each of norm at most `‖f‖_p`. This is the inclusion `Lᵖ ⊆ L^{p₀} + L^{p₁}`. -/
+/-- A function in $`L^p` is the sum of a function in $`L^{p_0}` and a function in $`L^{p_1}` for
+every $`0 < p_0 \le p \le p_1`, each of norm at most $`\|f\|_p`. This is the inclusion
+$`L^p \subseteq L^{p_0} + L^{p_1}`. -/
 theorem MemLp.exists_add_ae_eq_of_le_of_le {f : α → E} {p₀ p p₁ : ℝ≥0∞} (hf : MemLp f p μ)
     (hp₀ : p₀ ≠ 0) (h₀ : p₀ ≤ p) (h₁ : p ≤ p₁) :
     ∃ g h : α → E, MemLp g p₀ μ ∧ eLpNorm g p₀ μ ≤ eLpNorm f p μ ∧
@@ -247,8 +254,8 @@ theorem MemLp.exists_add_ae_eq_of_le_of_le {f : α → E} {p₀ p p₁ : ℝ≥0
   · simp [hx, not_le.2 hx]
   · simp [hx, not_lt.1 hx]
 
-/-- An element of `Lᵖ` is the sum of an element of `L^{p₀}` and an element of `L^{p₁}` for every
-`0 < p₀ ≤ p ≤ p₁`, each of norm at most `‖f‖_p`. -/
+/-- An element of $`L^p` is the sum of an element of $`L^{p_0}` and an element of $`L^{p_1}` for
+every $`0 < p_0 \le p \le p_1`, each of norm at most $`\|f\|_p`. -/
 theorem Lp.exists_add_ae_eq_of_le_of_le {p₀ p p₁ : ℝ≥0∞} (f : Lp E p μ) (hp₀ : p₀ ≠ 0)
     (h₀ : p₀ ≤ p) (h₁ : p ≤ p₁) :
     ∃ (g : Lp E p₀ μ) (h : Lp E p₁ μ), ⇑g + ⇑h =ᵐ[μ] f ∧ ‖g‖ ≤ ‖f‖ ∧ ‖h‖ ≤ ‖f‖ := by
@@ -262,8 +269,9 @@ theorem Lp.exists_add_ae_eq_of_le_of_le {p₀ p p₁ : ℝ≥0∞} (f : Lp E p �
   · rw [Lp.norm_toLp, Lp.norm_def]
     exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) hhf
 
-/-- An element of `Lᵖ` is the sum of an element of `L^{p₀}` and an element of `L^{p₁}` whenever
-`p` lies between nonzero `p₀` and `p₁`, in either order, each of norm at most `‖f‖_p`. -/
+/-- An element of $`L^p` is the sum of an element of $`L^{p_0}` and an element of $`L^{p_1}`
+whenever {lean}`p` lies between nonzero {lean}`p₀` and {lean}`p₁`, in either order, each of norm at
+most $`\|f\|_p`. -/
 theorem Lp.exists_add_ae_eq_of_mem_uIcc {p₀ p p₁ : ℝ≥0∞} (f : Lp E p μ) (hp₀ : p₀ ≠ 0)
     (hp₁ : p₁ ≠ 0) (hp : p ∈ Set.uIcc p₀ p₁) :
     ∃ (g : Lp E p₀ μ) (h : Lp E p₁ μ), ⇑g + ⇑h =ᵐ[μ] f ∧ ‖g‖ ≤ ‖f‖ ∧ ‖h‖ ≤ ‖f‖ := by
@@ -274,9 +282,9 @@ theorem Lp.exists_add_ae_eq_of_mem_uIcc {p₀ p p₁ : ℝ≥0∞} (f : Lp E p �
 
 end Split
 
-/-- **Hölder's inequality for a pointwise geometric mean.** If `0 ≤ θ ≤ 1`,
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `‖g‖ ≤ ‖g₀‖ ^ (1 - θ) ‖g₁‖ ^ θ` almost everywhere, then
-`‖g‖_p ≤ ‖g₀‖_{p₀} ^ (1 - θ) ‖g₁‖_{p₁} ^ θ`. -/
+/-- *Hölder's inequality for a pointwise geometric mean.* If $`0 \le \theta \le 1`,
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`\|g\| \le \|g_0\|^{1 - \theta} \|g_1\|^{\theta}`
+almost everywhere, then $`\|g\|_p \le \|g_0\|_{p_0}^{1 - \theta} \|g_1\|_{p_1}^{\theta}`. -/
 theorem eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le {ε₀ ε₁ : Type*} [TopologicalSpace ε₀]
     [ContinuousENorm ε₀] [TopologicalSpace ε₁] [ContinuousENorm ε₁] {g : α → ε} {g₀ : α → ε₀}
     {g₁ : α → ε₁} {p₀ p₁ p : ℝ≥0∞} {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
@@ -315,10 +323,12 @@ theorem eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le {ε₀ ε₁ : Type*} 
     _ = eLpNorm g₀ p₀ μ ^ (1 - θ) * eLpNorm g₁ p₁ μ ^ θ := by
         rw [eLpNorm_eNorm_rpow g₀ hg₀ ha, eLpNorm_eNorm_rpow g₁ hg₁ hθ₀, hr₀, hr₁]
 
-/-- **Hölder's inequality for a pointwise geometric mean, with a constant.** If `0 ≤ θ ≤ 1`,
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `‖g‖ ≤ C ‖g₀‖ ^ (1 - θ) ‖g₁‖ ^ θ` almost everywhere, then
-`‖g‖_p ≤ C ‖g₀‖_{p₀} ^ (1 - θ) ‖g₁‖_{p₁} ^ θ`. With `p₀ = ∞` and `p₁ = 2` this is the step from an
-interpolation inequality in space to a parabolic interpolation inequality. -/
+/-- *Hölder's inequality for a pointwise geometric mean, with a constant.* If $`0 \le \theta \le 1`,
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`\|g\| \le C \|g_0\|^{1 - \theta} \|g_1\|^{\theta}` almost everywhere, then
+$`\|g\|_p \le C \|g_0\|_{p_0}^{1 - \theta} \|g_1\|_{p_1}^{\theta}`. With $`p_0 = \infty` and
+$`p_1 = 2` this is the step from an interpolation inequality in space to a parabolic interpolation
+inequality. -/
 theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le {ε₀ ε₁ : Type*}
     [TopologicalSpace ε₀] [ContinuousENorm ε₀] [TopologicalSpace ε₁] [ContinuousENorm ε₁]
     {g : α → ε} {g₀ : α → ε₀} {g₁ : α → ε₁} {p₀ p₁ p : ℝ≥0∞} {θ : ℝ}
@@ -343,8 +353,9 @@ theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le {ε₀ ε₁ : Typ
   · exact hθ.1
   · exact eLpNorm_le_mul_eLpNorm_of_ae_le_mul' hC₁ (.of_forall fun x ↦ (eNorm_eq_self _).le) _
 
-/-- **Logarithmic convexity of the `Lᵖ` norms.** If `0 ≤ θ ≤ 1` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, then `‖f‖_p ≤ ‖f‖_{p₀} ^ (1 - θ) ‖f‖_{p₁} ^ θ`. -/
+/-- *Logarithmic convexity of the $`L^p` norms.* If $`0 \le \theta \le 1` and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, then
+$`\|f\|_p \le \|f\|_{p_0}^{1 - \theta} \|f\|_{p_1}^{\theta}`. -/
 theorem eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow {f : α → ε} {p₀ p₁ p : ℝ≥0∞} {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) :
@@ -365,9 +376,9 @@ theorem eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow {f : α → ε} {p₀ p₁ p : 
     (ae_of_all _ fun x ↦ ?_)
   rw [← ENNReal.rpow_add_of_nonneg _ _ (sub_nonneg.2 hθ.2) hθ.1, sub_add_cancel, ENNReal.rpow_one]
 
-/-- The `Lᵖ` norm at an intermediate exponent `p₀ ≤ p ≤ p₁`, with `p₀ ≠ 0`, is at most the
-larger of the `L^{p₀}` and `L^{p₁}` norms: `‖f‖_p ≤ max (‖f‖_{p₀}, ‖f‖_{p₁})`. This is the
-quantitative form of `MeasureTheory.MemLp.of_le_of_le`. -/
+/-- The $`L^p` norm at an intermediate exponent $`p_0 \le p \le p_1`, with $`p_0 \ne 0`, is at most
+the larger of the $`L^{p_0}` and $`L^{p_1}` norms: $`\|f\|_p \le \max (\|f\|_{p_0}, \|f\|_{p_1})`.
+This is the quantitative form of {name}`MeasureTheory.MemLp.of_le_of_le`. -/
 theorem eLpNorm_le_max_of_le_of_le {f : α → ε} {p₀ p p₁ : ℝ≥0∞} (hp₀ : p₀ ≠ 0) (h₀ : p₀ ≤ p)
     (h₁ : p ≤ p₁) : eLpNorm f p μ ≤ max (eLpNorm f p₀ μ) (eLpNorm f p₁ μ) := by
   rcases h₀.eq_or_lt with rfl | h₀'
@@ -404,8 +415,9 @@ theorem eLpNorm_le_max_of_le_of_le {f : α → ε} {p₀ p p₁ : ℝ≥0∞} (h
         rw [← ENNReal.rpow_add_of_nonneg _ _ (sub_nonneg.2 hθ.2) hθ.1, sub_add_cancel,
           ENNReal.rpow_one]
 
-/-- A bound `‖f‖_p ≤ ‖f₀‖_{p₀} ^ (1 - θ) ‖f₁‖_{p₁} ^ θ` on the extended `Lᵖ` norms of elements
-`f ∈ Lᵖ`, `f₀ ∈ L^{p₀}` and `f₁ ∈ L^{p₁}`, for `0 ≤ θ ≤ 1`, is the same bound on their norms. -/
+/-- A bound $`\|f\|_p \le \|f_0\|_{p_0}^{1 - \theta} \|f_1\|_{p_1}^{\theta}` on the extended $`L^p`
+norms of elements $`f \in L^p`, $`f_0 \in L^{p_0}` and $`f_1 \in L^{p_1}`, for
+$`0 \le \theta \le 1`, is the same bound on their norms. -/
 theorem Lp.norm_le_norm_rpow_mul_norm_rpow_of_eLpNorm_le {E E₀ E₁ : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup E₀] [NormedAddCommGroup E₁] {p₀ p₁ p : ℝ≥0∞} {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1) {f : Lp E p μ} {f₀ : Lp E₀ p₀ μ} {f₁ : Lp E₁ p₁ μ}
@@ -417,9 +429,10 @@ theorem Lp.norm_le_norm_rpow_mul_norm_rpow_of_eLpNorm_le {E E₀ E₁ : Type*} [
     (ENNReal.rpow_ne_top_of_nonneg (sub_nonneg.2 hθ.2) (Lp.eLpNorm_ne_top f₀))
     (ENNReal.rpow_ne_top_of_nonneg hθ.1 (Lp.eLpNorm_ne_top f₁))) h
 
-/-- **Logarithmic convexity of the `Lᵖ` norms**, for elements `f ∈ Lᵖ`, `f₀ ∈ L^{p₀}` and
-`f₁ ∈ L^{p₁}` representing the same function: if `0 ≤ θ ≤ 1` and
-`1 / p = (1 - θ) / p₀ + θ / p₁`, then `‖f‖ ≤ ‖f₀‖ ^ (1 - θ) ‖f₁‖ ^ θ`. -/
+/-- *Logarithmic convexity of the $`L^p` norms*, for elements $`f \in L^p`, $`f_0 \in L^{p_0}` and
+$`f_1 \in L^{p_1}` representing the same function: if $`0 \le \theta \le 1` and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, then
+$`\|f\| \le \|f_0\|^{1 - \theta} \|f_1\|^{\theta}`. -/
 theorem Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_eq {E : Type*} [NormedAddCommGroup E]
     {p₀ p₁ p : ℝ≥0∞} {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (hp : p⁻¹ = ENNReal.ofReal (1 - θ) * p₀⁻¹ + ENNReal.ofReal θ * p₁⁻¹) {f : Lp E p μ}
@@ -430,9 +443,10 @@ theorem Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_eq {E : Type*} [NormedAddCommGr
     exact eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow hθ hp
   exact Lp.norm_le_norm_rpow_mul_norm_rpow_of_eLpNorm_le hθ key
 
-/-- **Hölder's inequality for a pointwise geometric mean**, for elements `g ∈ Lᵖ`, `g₀ ∈ L^{p₀}`
-and `g₁ ∈ L^{p₁}`: if `0 ≤ θ ≤ 1`, `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`‖g‖ ≤ ‖g₀‖ ^ (1 - θ) ‖g₁‖ ^ θ` almost everywhere, then `‖g‖ ≤ ‖g₀‖ ^ (1 - θ) ‖g₁‖ ^ θ`. -/
+/-- *Hölder's inequality for a pointwise geometric mean*, for elements $`g \in L^p`,
+$`g_0 \in L^{p_0}` and $`g_1 \in L^{p_1}`: if $`0 \le \theta \le 1`,
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1` and $`\|g\| \le \|g_0\|^{1 - \theta} \|g_1\|^{\theta}`
+almost everywhere, then $`\|g\| \le \|g_0\|^{1 - \theta} \|g_1\|^{\theta}`. -/
 theorem Lp.norm_le_norm_rpow_mul_norm_rpow_of_ae_le {E E₀ E₁ : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup E₀] [NormedAddCommGroup E₁] {p₀ p₁ p : ℝ≥0∞} {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1)

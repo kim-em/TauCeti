@@ -8,38 +8,47 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's inequalities for finite families in mixed norms
 
-For a finite family of functions `fᵢ : α → ℝ≥0∞` and exponents `t, p`, compare the `Lᵖ` norm of
-the pointwise `ℓᵗ` norm `(∑ᵢ fᵢ ^ t) ^ (1 / t)` with the `ℓᵗ` norm of the `Lᵖ` norms `‖fᵢ‖ₚ`.
-Minkowski's inequality gives one comparison on each side of the diagonal `t = p`:
+For a finite family of functions $`f_i : \alpha \to \mathbb{R}\ge0\infty` and exponents $`t, p`,
+compare the $`L^p` norm of the pointwise $`\mathcal{l}^t` norm $`\left(\sum_i f_i^t\right)^{1 / t}`
+with the $`\mathcal{l}^t` norm of the $`L^p` norms $`\|f_i\|_p`. Minkowski's inequality gives one
+comparison on each side of the diagonal $`t = p`:
 
-* for `t ≤ p`, `‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ ≤ (∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t)`, by the triangle inequality in
-  `L^{p / t}` applied to the functions `fᵢ ^ t`;
-* for `p ≤ t < ∞`, `(∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t) ≤ ‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ`, by Minkowski's integral
-  inequality for finite sums in `ℓ^{t / p}`, applied to the functions `fᵢ ^ p`.
+* for $`t \le p`,
+  $`\left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p \le \left(\sum_i \|f_i\|_p^t\right)^{1 / t}`,
+  by the triangle inequality in $`L^{p / t}` applied to the functions $`f_i^t`;
+* for $`p \le t < \infty`,
+  $`\left(\sum_i \|f_i\|_p^t\right)^{1 / t} \le \left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p`,
+  by Minkowski's integral inequality for finite sums in $`\mathcal{l}^{t / p}`, applied to the
+  functions $`f_i^p`.
 
 Minkowski's integral inequality for a finite family,
-`(∑ᵢ (∫⁻ fᵢ) ^ p) ^ (1 / p) ≤ ∫⁻ (∑ᵢ fᵢ ^ p) ^ (1 / p)` for `1 ≤ p`, is the special case of
-`TauCeti.lintegral_Lp_lintegral_le` in which one of the two measures is the counting measure on a
-finite set, and is proved directly by Hölder's inequality, which needs no σ-finiteness of the
-measure `μ` (`TauCeti.sum_Lp_lintegral_le`).
+$`\left(\sum_i \left(\int^{-} f_i\right)^p\right)^{1 / p} \le \int^{-} \left(\sum_i f_i^p\right)^{1 / p}`
+for $`1 \le p`, is the special case of {name}`TauCeti.lintegral_Lp_lintegral_le` in which one of the
+two measures is the counting measure on a finite set, and is proved directly by Hölder's inequality,
+which needs no σ-finiteness of the measure $`\mu` ({name}`TauCeti.sum_Lp_lintegral_le`).
 
-These inequalities transfer bounds between a Banach space `X` and the Bochner space `Lᵖ(X)` whose
+These inequalities transfer bounds between a Banach space $`X` and the Bochner space $`L^p(X)` whose
 norm is computed fibrewise, for instance for martingale type and cotype.
 
 ## Main results
 
-* `TauCeti.eLpNorm_rpow_sum_rpow_le`: `‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ ≤ (∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t)` for
-  `0 < t` and `t ≤ p`.
-* `TauCeti.rpow_sum_eLpNorm_rpow_le`: `(∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t) ≤ ‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ` for
-  `0 < t` and `p ≤ t`.
+* {forward}`TauCeti.eLpNorm_rpow_sum_rpow_le`:
+  $`\left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p \le \left(\sum_i \|f_i\|_p^t\right)^{1 / t}`
+  for $`0 < t` and $`t \le p`.
+* {forward}`TauCeti.rpow_sum_eLpNorm_rpow_le`:
+  $`\left(\sum_i \|f_i\|_p^t\right)^{1 / t} \le \left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p`
+  for $`0 < t` and $`p \le t`.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.19.
 -/
 
@@ -52,9 +61,11 @@ namespace TauCeti
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- **Minkowski's inequality in `Lᵖ(ℓᵗ)` below the diagonal.** For `0 < t` with `t ≤ p`, the `Lᵖ`
-norm of the pointwise `ℓᵗ` norm of finitely many functions is at most the `ℓᵗ` norm of their `Lᵖ`
-norms: `‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ ≤ (∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t)`. -/
+/-- *Minkowski's inequality in $`L^p(\mathcal{l}^t)` below the diagonal.* For $`0 < t` with
+$`t \le p`, the $`L^p` norm of the pointwise $`\mathcal{l}^t` norm of finitely many functions is at
+most the $`\mathcal{l}^t` norm of their $`L^p` norms:
+$`\left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p \le \left(\sum_i \|f_i\|_p^t\right)^{1 / t}`.
+-/
 theorem eLpNorm_rpow_sum_rpow_le (s : Finset ι) {f : ι → α → ℝ≥0∞}
     (hf : ∀ i ∈ s, AEMeasurable (f i) μ) {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞}
     (htp : ENNReal.ofReal t ≤ p) :
@@ -87,9 +98,11 @@ theorem eLpNorm_rpow_sum_rpow_le (s : Finset ι) {f : ι → α → ℝ≥0∞}
         rw [← ENNReal.rpow_mul, mul_one_div_cancel ht.ne', ENNReal.rpow_one]
     _ ≤ _ := by gcongr
 
-/-- **Minkowski's inequality in `Lᵖ(ℓᵗ)` above the diagonal.** For `p ≤ t < ∞`, the `ℓᵗ` norm of
-the `Lᵖ` norms of finitely many functions is at most the `Lᵖ` norm of their pointwise `ℓᵗ` norm:
-`(∑ᵢ ‖fᵢ‖ₚ ^ t) ^ (1 / t) ≤ ‖(∑ᵢ fᵢ ^ t) ^ (1 / t)‖ₚ`. The measure need not be σ-finite. -/
+/-- *Minkowski's inequality in $`L^p(\mathcal{l}^t)` above the diagonal.* For $`p \le t < \infty`,
+the $`\mathcal{l}^t` norm of the $`L^p` norms of finitely many functions is at most the $`L^p` norm
+of their pointwise $`\mathcal{l}^t` norm:
+$`\left(\sum_i \|f_i\|_p^t\right)^{1 / t} \le \left\|\left(\sum_i f_i^t\right)^{1 / t}\right\|_p`.
+The measure need not be σ-finite. -/
 theorem rpow_sum_eLpNorm_rpow_le (s : Finset ι) {f : ι → α → ℝ≥0∞}
     (hf : ∀ i ∈ s, AEMeasurable (f i) μ) {t : ℝ} (ht : 0 < t) {p : ℝ≥0∞}
     (hpt : p ≤ ENNReal.ofReal t) :

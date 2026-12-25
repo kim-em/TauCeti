@@ -8,20 +8,22 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
+set_option doc.verso true
+
 /-!
 # Radon–Nikodym derivatives in Lᵖ
 
-If `ν ≤ μ` and `μ` is finite, the density of `ν` with respect to `μ` times any fixed vector
-belongs to every `Lᵖ(μ)`. In particular, it can be paired with an `L²` function to integrate
-against `ν`.
+If $`\nu \le \mu` and $`\mu` is finite, the density of $`\nu` with respect to $`\mu` times any fixed
+vector belongs to every $`L^p(\mu)`. In particular, it can be paired with an $`L^2` function to
+integrate against $`\nu`.
 -/
 
 public section
 
 namespace MeasureTheory.Measure
 
-/-- If `ν ≤ μ` with `μ` finite, the real Radon–Nikodym derivative of `ν` with respect to `μ`
-times any fixed vector belongs to `Lᵖ(μ)`. -/
+/-- If $`\nu \le \mu` with {lean}`μ` finite, the real Radon–Nikodym derivative of {lean}`ν` with
+respect to {lean}`μ` times any fixed vector belongs to $`L^p(\mu)`. -/
 theorem memLp_toReal_rnDeriv_smul_const {X E : Type*} [MeasurableSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (ν : Measure X) {μ : Measure X}
     [IsFiniteMeasure μ] (hν : ν ≤ μ) (p : ENNReal) (c : E) :

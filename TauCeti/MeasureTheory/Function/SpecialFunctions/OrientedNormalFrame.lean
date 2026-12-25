@@ -10,16 +10,20 @@ public import TauCeti.Analysis.InnerProductSpace.Orientation
 import TauCeti.Analysis.InnerProductSpace.BasisSpan
 import TauCeti.MeasureTheory.Function.SpecialFunctions.FrameSign
 
+set_option doc.verso true
+
 /-!
 # Measurable oriented frames perpendicular to a normal
 
 A measurable normal field determines a measurable orthonormal tangent frame and integer signs
-`θ = ±1` such that `θ * vol(v, τ) = ⟪v, ν⟫` wherever the normal has norm one. This includes an
-empty tangent frame in dimension one. On a reduced boundary, the identity turns Gauss–Green
-normal flux into the signed frame-current integrand.
+$`\theta = \pm1` such that $`\theta \cdot \operatorname{vol}(v, \tau) = \langle v, \nu \rangle`
+wherever the normal has norm one. This includes an empty tangent frame in dimension one. On a
+reduced boundary, the identity turns Gauss–Green normal flux into the signed frame-current
+integrand.
 
-The unsigned frame is selected in `TauCeti.MeasureTheory.Function.SpecialFunctions.NormalFrame`.
-The signs use `TauCeti.frameSign` relative to a fixed positively oriented orthonormal basis.
+The unsigned frame is selected in
+{module}`TauCeti.MeasureTheory.Function.SpecialFunctions.NormalFrame`. The signs use
+{name}`TauCeti.frameSign` relative to a fixed positively oriented orthonormal basis.
 -/
 
 public section

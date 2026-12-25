@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly measurable functions on a quotient
 
-A quotient `Quotient s` of a measurable space carries the quotient σ-algebra, for which a function
-on the quotient is measurable exactly when its composite with the quotient map is (Mathlib's
-`measurable_from_quotient`). The same holds for strong measurability, with values in a
-pseudo-metrizable space.
+A quotient {forward_lean}`Quotient s` of a measurable space carries the quotient σ-algebra, for
+which a function on the quotient is measurable exactly when its composite with the quotient map is
+(Mathlib's {name}`measurable_from_quotient`). The same holds for strong measurability, with values
+in a pseudo-metrizable space.
 
 ## Main results
 
-* `stronglyMeasurable_from_quotient`: a function on a quotient is strongly measurable exactly when
-  its composite with the quotient map is.
+* {forward}`stronglyMeasurable_from_quotient`: a function on a quotient is strongly measurable
+  exactly when its composite with the quotient map is.
 -/
 
 public section

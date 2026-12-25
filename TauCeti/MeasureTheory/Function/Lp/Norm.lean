@@ -25,146 +25,174 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm inequalities in `Lᵖ` spaces
+# Norm inequalities in $`L^p` spaces
 
-This file contains norm estimates for `Lᵖ` functions derived from almost-everywhere pointwise
+This file contains norm estimates for $`L^p` functions derived from almost-everywhere pointwise
 bounds.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.normLp`: the pointwise norm `x ↦ ‖f x‖` bundled as an element of `Lp ℝ p μ`;
-  for `1 ≤ p` it is `1`-Lipschitz (`MeasureTheory.Lp.lipschitzWith_normLp`).
-* `MeasureTheory.Lp.norm_le_add_of_ae_norm_le`: an `Lᵖ` norm bound from pointwise domination by a
-  two-term linear combination; `MeasureTheory.Lp.norm_le_add_add_of_ae_norm_le` and
-  `MeasureTheory.Lp.norm_le_add_add_add_of_ae_norm_le` are the three- and four-term forms.
-* `MeasureTheory.Lp.ofReal_norm_add_mul_norm` and `MeasureTheory.memLp_of_eLpNorm_add_mul_ne_top`:
-  the cost `‖g‖ + t ‖h‖` of a pair of `Lᵖ` functions in terms of `eLpNorm`, and a pair of
-  functions of finite cost `‖f₀‖_{p₀} + t ‖f₁‖_{p₁}`, `t > 0`, lies in `L^{p₀} × L^{p₁}`.
-* `MeasureTheory.MemLp.monotoneOn_setIntegral_ball_inter_norm_sq`: for `g ∈ L²(U)`, the `L²` mass
-  of `g` on `ball z t ∩ H` is nondecreasing in the radius while the ball stays inside `U`.
-* `MeasureTheory.L1.norm_eq_integral_of_nonneg`: the norm of a nonnegative real `L¹` function is
-  its integral.
-* `MeasureTheory.MemLp.eLpNorm_le_mul_of_ae_le_majorant_of_integral_nonpos`: an a.e. power
+* {forward}`MeasureTheory.Lp.normLp`: the pointwise norm $`x \mapsto \|f x\|` bundled as an element
+  of {forward_lean (ns := MeasureTheory.Lp)}`Lp ℝ p μ`; for $`1 \le p` it is $`1`-Lipschitz
+  ({forward}`MeasureTheory.Lp.lipschitzWith_normLp`).
+* {forward}`MeasureTheory.Lp.norm_le_add_of_ae_norm_le`: an $`L^p` norm bound from pointwise
+  domination by a two-term linear combination;
+  {forward}`MeasureTheory.Lp.norm_le_add_add_of_ae_norm_le` and
+  {forward}`MeasureTheory.Lp.norm_le_add_add_add_of_ae_norm_le` are the three- and four-term forms.
+* {forward}`MeasureTheory.Lp.ofReal_norm_add_mul_norm` and
+  {forward}`MeasureTheory.memLp_of_eLpNorm_add_mul_ne_top`: the cost $`\|g\| + t \|h\|` of a pair of
+  $`L^p` functions in terms of {name}`MeasureTheory.eLpNorm`, and a pair of functions of finite cost
+  $`\|f_0\|_{p_0} + t \|f_1\|_{p_1}`, $`t > 0`, lies in $`L^{p_0} \times L^{p_1}`.
+* {forward}`MeasureTheory.MemLp.monotoneOn_setIntegral_ball_inter_norm_sq`: for $`g \in L^2(U)`, the
+  $`L^2` mass of $`g` on $`\operatorname{ball}(z, t) \cap H` is nondecreasing in the radius while
+  the ball stays inside $`U`.
+* {forward}`MeasureTheory.L1.norm_eq_integral_of_nonneg`: the norm of a nonnegative real $`L^1`
+  function is its integral.
+* {forward}`MeasureTheory.MemLp.eLpNorm_le_mul_of_ae_le_majorant_of_integral_nonpos`: an a.e. power
   majorant with nonpositive integral bounds the finite-exponent seminorm of an a.e. strongly
-  measurable `g` by that of `f ∈ Lᵖ`.
-* `MeasureTheory.Lp.integral_norm_rpow_eq_norm_rpow`: for `0 < p < ∞`, the integral of the `p`-th
-  power of the pointwise norm of an `Lᵖ` function is the `p`-th power of its `Lᵖ` norm.
-* `MeasureTheory.Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall`: a two-point bound
-  `‖a + b‖ ^ p + δ ‖a - b‖ ^ p ≤ C (‖a‖ ^ p + ‖b‖ ^ p)` holds for all `f g : Lp E p μ`.
-* `MeasureTheory.Lp.integral_norm_sq_eq_norm_sq`: the integral of the squared pointwise
-  norm of an `L²` function is its squared `L²` norm.
-* `MeasureTheory.Lp.norm_sq_eq_integral_of_ae_eq`: the same for any function almost everywhere
-  equal to the class.
-* `MeasureTheory.Lp.eNorm_rpow_eq_lintegral` and `MeasureTheory.Lp.eNorm_rpow_two_eq_lintegral`:
-  the same identities for the extended norm and the lower integral of an `Lᵖ` function.
-* `MeasureTheory.Lp.eLpNorm_rpow_eq_lintegral_lintegral`: for an `Lᵖ`-valued function `g`, the
-  `p`-th power of its `Lᵖ` seminorm is the iterated lower integral of `‖g x y‖ₑ ^ p`.
-* `MeasureTheory.Lp.integral_norm_mul_norm_le`: Cauchy–Schwarz, `∫ ‖f‖ ‖g‖ ≤ ‖f‖₂ ‖g‖₂` for
-  `L²` functions.
-* `MeasureTheory.MemLp.norm_toLp_sq`: the same for the class of a square-integrable function.
-* `MeasureTheory.integral_norm_sq_eq_toReal_eLpNorm_sq`: the integral of the squared pointwise
-  norm of any a.e. strongly measurable function is its squared `L²` seminorm, as a real number.
-* `MeasureTheory.integral_norm_sq_eq_toReal_lintegral_enorm` and
-  `MeasureTheory.integral_sq_eq_toReal_lintegral_enorm`: the integral of `‖f‖²` (and `f²` for
-  real-valued `f`) is the real part of `∫⁻ ‖f‖ₑ²` for any a.e. strongly measurable function;
-  `MeasureTheory.MemLp.ofReal_integral_norm_sq_eq_lintegral_enorm`: for `f ∈ L²` the two
-  integrals agree, `ENNReal.ofReal (∫ ‖f‖²) = ∫⁻ ‖f‖ₑ²`.
-* `MeasureTheory.MemLp.eLpNorm_two_eq_ofReal_sqrt_integral`: the `L²` seminorm of a
+  measurable $`g` by that of $`f \in L^p`.
+* {forward}`MeasureTheory.Lp.integral_norm_rpow_eq_norm_rpow`: for $`0 < p < \infty`, the integral
+  of the $`p`-th power of the pointwise norm of an $`L^p` function is the $`p`-th power of its
+  $`L^p` norm.
+* {forward}`MeasureTheory.Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall`: a two-point
+  bound $`\|a + b\|^p + \delta \|a - b\|^p \le C (\|a\|^p + \|b\|^p)` holds for all
+  $`f, g \in L^p(E, \mu)`.
+* {forward}`MeasureTheory.Lp.integral_norm_sq_eq_norm_sq`: the integral of the squared pointwise
+  norm of an $`L^2` function is its squared $`L^2` norm.
+* {forward}`MeasureTheory.Lp.norm_sq_eq_integral_of_ae_eq`: the same for any function almost
+  everywhere equal to the class.
+* {forward}`MeasureTheory.Lp.eNorm_rpow_eq_lintegral` and
+  {forward}`MeasureTheory.Lp.eNorm_rpow_two_eq_lintegral`: the same identities for the extended norm
+  and the lower integral of an $`L^p` function.
+* {forward}`MeasureTheory.Lp.eLpNorm_rpow_eq_lintegral_lintegral`: for an $`L^p`-valued function
+  $`g`, the $`p`-th power of its $`L^p` seminorm is the iterated lower integral of
+  $`\|g(x)(y)\|_e^p`.
+* {forward}`MeasureTheory.Lp.integral_norm_mul_norm_le`: Cauchy–Schwarz,
+  $`\int \|f\| \|g\| \le \|f\|_2 \|g\|_2` for $`L^2` functions.
+* {forward}`MeasureTheory.MemLp.norm_toLp_sq`: the same for the class of a square-integrable
+  function.
+* {forward}`MeasureTheory.integral_norm_sq_eq_toReal_eLpNorm_sq`: the integral of the squared
+  pointwise norm of any a.e. strongly measurable function is its squared $`L^2` seminorm, as a real
+  number.
+* {forward}`MeasureTheory.integral_norm_sq_eq_toReal_lintegral_enorm` and
+  {forward}`MeasureTheory.integral_sq_eq_toReal_lintegral_enorm`: the integral of $`\|f\|^2` (and
+  $`f^2` for real-valued $`f`) is the real part of $`\int^- \|f\|_e^2` for any a.e. strongly
+  measurable function; {forward}`MeasureTheory.MemLp.ofReal_integral_norm_sq_eq_lintegral_enorm`:
+  for $`f \in L^2` the two integrals agree,
+  $`\operatorname{ENNReal.ofReal}(\int \|f\|^2) = \int^- \|f\|_e^2`.
+* {forward}`MeasureTheory.MemLp.eLpNorm_two_eq_ofReal_sqrt_integral`: the $`L^2` seminorm of a
   square-integrable function is the square root of the integral of its squared norm.
-* `MeasureTheory.MemLp.eLpNorm_two_le_ofReal_mul_sqrt`: `∫ ‖g‖² ≤ M² c` with `0 ≤ M` bounds
-  the `L²` seminorm of `g` by `M √c`.
-* `MeasureTheory.tendsto_integral_norm_sq_of_tendsto_eLpNorm_sub`: L² convergence implies
+* {forward}`MeasureTheory.MemLp.eLpNorm_two_le_ofReal_mul_sqrt`: $`\int \|g\|^2 \le M^2 c` with
+  $`0 \le M` bounds the $`L^2` seminorm of $`g` by $`M \sqrt{c}`.
+* {forward}`MeasureTheory.tendsto_integral_norm_sq_of_tendsto_eLpNorm_sub`: L² convergence implies
   convergence of the integral of the squared norm.
-* `MeasureTheory.integral_norm_sq_le_three_mul`: `∫ ‖f₁ + f₂ + f₃‖² ≤ 3 (∫ ‖f₁‖² + ∫ ‖f₂‖² +
-  ∫ ‖f₃‖²)` for `f₁, f₂, f₃ ∈ L²`.
-* `MeasureTheory.integral_norm_sq_le_sq_mul_of_norm_le`: `‖f‖ ≤ c ‖g‖` almost everywhere gives
-  `∫ ‖f‖² ≤ c² ∫ ‖g‖²`, and `MeasureTheory.memLp_clm_apply_and_integral_norm_sq_le` is its instance
-  for operators bounded by `c` applied to `f`.
-* `LipschitzWith.tendsto_integral_norm_sub_sq`: if `∫ ‖f i - g‖² → 0` with eventually integrable
-  integrands, then the Bochner integrals `∫ ‖T (f i) - T g‖²` tend to `0` for Lipschitz `T`.
-* `MeasureTheory.Lp.dist_le_of_ae_dist_le_top`: an almost everywhere bound of the pointwise
-  distance of two `L∞` classes bounds their `L∞` distance; conversely, their `L∞` distance bounds
-  the pointwise distance almost everywhere (`MeasureTheory.Lp.ae_dist_le_dist_top`).
-* `ContinuousLinearMap.ae_dist_le_opNorm_top`: a bounded operator `T` into `L∞` satisfies
-  `dist (T a x) (T b x) ≤ ‖T‖ * dist a b` for almost every `x`.
-* `MeasureTheory.lpNorm_congr_ae`: the `Lᵖ` norm of a function depends only on its almost
+* {forward}`MeasureTheory.integral_norm_sq_le_three_mul`:
+  $`\int \|f_1 + f_2 + f_3\|^2 \le 3 (\int \|f_1\|^2 + \int \|f_2\|^2 + \int \|f_3\|^2)` for
+  $`f_1, f_2, f_3 \in L^2`.
+* {forward}`MeasureTheory.integral_norm_sq_le_sq_mul_of_norm_le`: $`\|f\| \le c \|g\|` almost
+  everywhere gives $`\int \|f\|^2 \le c^2 \int \|g\|^2`, and
+  {forward}`MeasureTheory.memLp_clm_apply_and_integral_norm_sq_le` is its instance for operators
+  bounded by $`c` applied to $`f`.
+* {forward}`LipschitzWith.tendsto_integral_norm_sub_sq`: if $`\int \|f(i) - g\|^2 \to 0` with
+  eventually integrable integrands, then the Bochner integrals $`\int \|T(f(i)) - T(g)\|^2` tend to
+  $`0` for Lipschitz $`T`.
+* {forward}`MeasureTheory.Lp.dist_le_of_ae_dist_le_top`: an almost everywhere bound of the pointwise
+  distance of two $`L^\infty` classes bounds their $`L^\infty` distance; conversely, their
+  $`L^\infty` distance bounds the pointwise distance almost everywhere
+  ({forward}`MeasureTheory.Lp.ae_dist_le_dist_top`).
+* {forward}`ContinuousLinearMap.ae_dist_le_opNorm_top`: a bounded operator $`T` into $`L^\infty`
+  satisfies $`\operatorname{dist}(T(a)(x), T(b)(x)) \le \|T\| \cdot \operatorname{dist}(a, b)` for
+  almost every $`x`.
+* {forward}`MeasureTheory.lpNorm_congr_ae`: the $`L^p` norm of a function depends only on its almost
   everywhere class.
-* `MeasureTheory.Lp.norm_eq_lpNorm_of_ae_eq`: the norm of an element of `Lᵖ(ν)` is the `Lᵖ` norm of
-  any representative.
-* `MeasureTheory.Lp.memLp_of_restrict_coe_opens_top` and
-  `MeasureTheory.Lp.norm_eq_lpNorm_of_restrict_coe_opens_top`: an element of `Lᵖ` over the whole
-  space, written as the top open set, is an `Lᵖ` function for the measure itself, with the same
-  norm.
-* `MeasureTheory.eLpNorm_restrict_coe_opens_top` and
-  `MeasureTheory.integral_restrict_coe_opens_top`: the `eLpNorm` and the integral of a function for
-  the restriction of a measure to the top open set are those for the measure itself.
-* `MeasureTheory.lpNorm_le_norm_of_ae_eq_of_le`: for `ν ≤ ν'`, the `Lᵖ(ν)` norm of a
-  representative of an element of `Lᵖ(ν')` is at most its norm.
-* `MeasureTheory.Lp.ae_norm_le_norm_top`: an `L∞` function is bounded almost everywhere by its
-  norm, for any measure.
-* `MeasureTheory.Lp.norm_toLp_memLp_top_const_le`: the `L∞` class of a constant `c` has norm at
-  most `‖c‖`.
-* `MeasureTheory.Lp.norm_le_norm_top_of_ae_eq_of_continuousAt`: when the measure is positive on
-  open sets, a representative of an `L∞` class is bounded by its norm at every point where it is
-  continuous.
-* `MeasureTheory.Lp.ae_eq_max_min_norm_top`: a representative of a real `L∞` class agrees almost
-  everywhere with its truncation to `[-‖f‖, ‖f‖]`.
-* `MeasureTheory.Lp.measure_lt_norm_ne_zero`: every level strictly below the `L∞` norm is
-  exceeded on a set of nonzero measure.
-* `MeasureTheory.Lp.exists_measurableSet_mul_norm_lt_norm_apply_measure_lt_top`: on a σ-finite
-  measure space, every nonnegative level strictly below the `L∞` norm of an operator-valued
-  function is witnessed at a single vector on a measurable set of positive finite measure.
-* `MeasureTheory.Lp.integral_norm_le_mul_norm`: on a finite measure space, the `L¹` norm of an
-  `Lᵖ` function, `1 ≤ p`, is at most `μ(univ)^{1 - 1/p}` times its `Lᵖ` norm.
-* `MeasureTheory.MemLp.integral_norm_le_mul_eLpNorm`: the same bound for a function in `Lᵖ`.
-* `MeasureTheory.Lp.norm_integral_le_of_ae_norm_le_mul`: the resulting bound on the integral of a
-  function dominated pointwise by a multiple of the norm of an `Lᵖ` function.
-* `MeasureTheory.Lp.setIntegral_norm_sq_le_norm_sq`: so its integral over a subset of the set it
-  lives on is at most its squared `L²` norm.
-* `MeasureTheory.MemLp.norm_toLp_le_of_ae_bound`: on a finite measure space, a function in `Lᵖ`
-  bounded almost everywhere in norm by `C ≥ 0` has `Lᵖ` norm at most
-  `measureUnivNNReal μ ^ p.toReal⁻¹ * C`.
-* `MeasureTheory.MemLp.norm_toLp_le_of_eLpNorm_le`: an `eLpNorm` bound `‖g‖_q ≤ B ‖u‖_p` against
-  a representative `u` of `v ∈ Lᵖ` is the norm bound `‖g‖ ≤ B ‖v‖`, with `g` read in `L^q`.
-* `MeasureTheory.memLp_and_toReal_eLpNorm_le_of_eLpNorm_le_mul`: a bound `‖g‖_p ≤ K ‖f‖_p` with
-  `‖f‖_p ≤ N` puts `g` in `Lᵖ`, with `‖g‖_p ≤ K N` as a real number.
-* `TauCeti.Lp.isBounded_range_of_ae_bound` and `TauCeti.isBounded_range_toLp_of_ae_bound`: on a
-  finite measure space, a family in `Lᵖ` (`1 ≤ p`) with a uniform almost-everywhere pointwise norm
-  bound has bounded range.
-* `MeasureTheory.setIntegral_norm_indicator_pow`: `∫_t ‖1_s g‖ᵖ = ∫_{t ∩ s} ‖g‖ᵖ` for a
-  measurable set `s` and `p ≠ 0`.
-* `MeasureTheory.MemLp.norm_toLp_le_measureReal_rpow_mul`: on a set `s` of finite measure, a
-  function bounded by `M` has `Lᵖ(s)` norm at most `μ(s)^{1/p} M`, `1 ≤ p < ∞`.
-* `MeasureTheory.Lp.norm_le_of_ae_eq_of_forall_norm_le`: an `Lᵖ` class, `p = ∞` included, bounded by
-  `M ≥ 0` and vanishing off a set `s` of finite measure has norm at most `μ(s)^{1/p} M`.
-* `MeasureTheory.memLp_and_eLpNorm_le_of_norm_le_add`: a function vanishing off a measurable set
-  `s` and dominated there by `c₁ ‖g₁‖ + c₂ ‖g₂‖` with `g₁, g₂ ∈ Lʳ(s)` lies in `Lʳ`, with the
-  matching norm bound.
-* `MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`: classes in `Lᵖ` on finitely many
-  sets with a common representative glue to a class on any set they cover, with norm at most the
-  sum of their norms.
-* `MeasureTheory.Lp.norm_le_mul_norm_of_ae_eq_smul`: multiplying an `Lᵖ` class by a function
-  bounded by `C` multiplies its norm by at most `C`.
-* `MeasureTheory.eLpNorm_smul_const`: the `Lᵖ` seminorm of `t ↦ f t • x`, for a scalar function `f`
-  and a fixed vector `x`, is `‖f‖_p ‖x‖`.
-* `MeasureTheory.Lp.eLpNorm_smul_add_le` and `MeasureTheory.Lp.eLpNorm_smul_neg`: for any weight
-  `w`, the weighted seminorm `‖w g‖_p` of `g ∈ Lᵖ` is subadditive for `1 ≤ p` and invariant under
-  negation.
-* `MeasureTheory.Lp.eLpNorm_smul_const_smul` and `MeasureTheory.Lp.eLpNorm_smul_sum_nsmul_le`:
-  the weighted seminorm scales by `‖a‖` under `g ↦ a g`, and for `1 ≤ p` it is at most
-  `∑ᵢ Cᵢ ‖w gᵢ‖_p` on a finite sum `∑ᵢ Cᵢ gᵢ` with multiplicities `Cᵢ ∈ ℕ`.
-* `MeasureTheory.MemLp.eLpNorm_rpow_toReal_eq_enorm_integral`: for `0 < q < ∞`, the `q`-th power of
-  the `L^q` norm of `f` is the norm of the integral of `‖f‖ ^ q`.
-* `MeasureTheory.integral_norm_rpow_le_toReal_rpow_of_eLpNorm_le`: for `0 < p`, `‖f‖_p ≤ B < ∞`
-  gives `∫ ‖f‖ ^ p ≤ B ^ p`.
-* `MeasureTheory.memLp_of_ae_tendsto_of_eLpNorm_le`: an almost everywhere limit of functions
-  bounded in `Lᵖ` is in `Lᵖ`.
-* `MeasureTheory.memLp_top_inv_of_ae_le_norm` and
-  `MeasureTheory.memLp_top_inv_sub_of_ae_le_norm_sub`: an almost-everywhere strongly measurable
-  function into a normed division ring bounded away from zero (or from a scalar `z`) almost
-  everywhere has essentially bounded reciprocal (`MemLp · ∞ μ`).
+* {forward}`MeasureTheory.Lp.norm_eq_lpNorm_of_ae_eq`: the norm of an element of $`L^p(\nu)` is the
+  $`L^p` norm of any representative.
+* {forward}`MeasureTheory.Lp.memLp_of_restrict_coe_opens_top` and
+  {forward}`MeasureTheory.Lp.norm_eq_lpNorm_of_restrict_coe_opens_top`: an element of $`L^p` over
+  the whole space, written as the top open set, is an $`L^p` function for the measure itself, with
+  the same norm.
+* {forward}`MeasureTheory.eLpNorm_restrict_coe_opens_top` and
+  {forward}`MeasureTheory.integral_restrict_coe_opens_top`: the {name}`MeasureTheory.eLpNorm` and
+  the integral of a function for the restriction of a measure to the top open set are those for the
+  measure itself.
+* {forward}`MeasureTheory.lpNorm_le_norm_of_ae_eq_of_le`: for $`\nu \le \nu'`, the $`L^p(\nu)` norm
+  of a representative of an element of $`L^p(\nu')` is at most its norm.
+* {forward}`MeasureTheory.Lp.ae_norm_le_norm_top`: an $`L^\infty` function is bounded almost
+  everywhere by its norm, for any measure.
+* {forward}`MeasureTheory.Lp.norm_toLp_memLp_top_const_le`: the $`L^\infty` class of a constant $`c`
+  has norm at most $`\|c\|`.
+* {forward}`MeasureTheory.Lp.norm_le_norm_top_of_ae_eq_of_continuousAt`: when the measure is
+  positive on open sets, a representative of an $`L^\infty` class is bounded by its norm at every
+  point where it is continuous.
+* {forward}`MeasureTheory.Lp.ae_eq_max_min_norm_top`: a representative of a real $`L^\infty` class
+  agrees almost everywhere with its truncation to $`[-\|f\|, \|f\|]`.
+* {forward}`MeasureTheory.Lp.measure_lt_norm_ne_zero`: every level strictly below the $`L^\infty`
+  norm is exceeded on a set of nonzero measure.
+* {forward}`MeasureTheory.Lp.exists_measurableSet_mul_norm_lt_norm_apply_measure_lt_top`: on a
+  σ-finite measure space, every nonnegative level strictly below the $`L^\infty` norm of an
+  operator-valued function is witnessed at a single vector on a measurable set of positive finite
+  measure.
+* {forward}`MeasureTheory.Lp.integral_norm_le_mul_norm`: on a finite measure space, the $`L^1` norm
+  of an $`L^p` function, $`1 \le p`, is at most $`\mu(\operatorname{univ})^{1 - 1/p}` times its
+  $`L^p` norm.
+* {forward}`MeasureTheory.MemLp.integral_norm_le_mul_eLpNorm`: the same bound for a function in
+  $`L^p`.
+* {forward}`MeasureTheory.Lp.norm_integral_le_of_ae_norm_le_mul`: the resulting bound on the
+  integral of a function dominated pointwise by a multiple of the norm of an $`L^p` function.
+* {forward}`MeasureTheory.Lp.setIntegral_norm_sq_le_norm_sq`: so its integral over a subset of the
+  set it lives on is at most its squared $`L^2` norm.
+* {forward}`MeasureTheory.MemLp.norm_toLp_le_of_ae_bound`: on a finite measure space, a function in
+  $`L^p` bounded almost everywhere in norm by $`C \ge 0` has $`L^p` norm at most
+  $`\operatorname{measureUnivNNReal}(\mu)^{1/p} \cdot C`.
+* {forward}`MeasureTheory.MemLp.norm_toLp_le_of_eLpNorm_le`: an {name}`MeasureTheory.eLpNorm` bound
+  $`\|g\|_q \le B \|u\|_p` against a representative $`u` of $`v \in L^p` is the norm bound
+  $`\|g\| \le B \|v\|`, with $`g` read in $`L^q`.
+* {forward}`MeasureTheory.memLp_and_toReal_eLpNorm_le_of_eLpNorm_le_mul`: a bound
+  $`\|g\|_p \le K \|f\|_p` with $`\|f\|_p \le N` puts $`g` in $`L^p`, with $`\|g\|_p \le K N` as a
+  real number.
+* {forward}`TauCeti.Lp.isBounded_range_of_ae_bound` and
+  {forward}`TauCeti.isBounded_range_toLp_of_ae_bound`: on a finite measure space, a family in $`L^p`
+  ($`1 \le p`) with a uniform almost-everywhere pointwise norm bound has bounded range.
+* {forward}`MeasureTheory.setIntegral_norm_indicator_pow`:
+  $`\int_t \|1_s g\|^p = \int_{t \cap s} \|g\|^p` for a measurable set $`s` and $`p \ne 0`.
+* {forward}`MeasureTheory.MemLp.norm_toLp_le_measureReal_rpow_mul`: on a set $`s` of finite measure,
+  a function bounded by $`M` has $`L^p(s)` norm at most $`\mu(s)^{1/p} M`, $`1 \le p < \infty`.
+* {forward}`MeasureTheory.Lp.norm_le_of_ae_eq_of_forall_norm_le`: an $`L^p` class, $`p = \infty`
+  included, bounded by $`M \ge 0` and vanishing off a set $`s` of finite measure has norm at most
+  $`\mu(s)^{1/p} M`.
+* {forward}`MeasureTheory.memLp_and_eLpNorm_le_of_norm_le_add`: a function vanishing off a
+  measurable set $`s` and dominated there by $`c_1 \|g_1\| + c_2 \|g_2\|` with
+  $`g_1, g_2 \in L^r(s)` lies in $`L^r`, with the matching norm bound.
+* {forward}`MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`: classes in $`L^p` on
+  finitely many sets with a common representative glue to a class on any set they cover, with norm
+  at most the sum of their norms.
+* {forward}`MeasureTheory.Lp.norm_le_mul_norm_of_ae_eq_smul`: multiplying an $`L^p` class by a
+  function bounded by $`C` multiplies its norm by at most $`C`.
+* {forward}`MeasureTheory.eLpNorm_smul_const`: the $`L^p` seminorm of $`t \mapsto f t \cdot x`, for
+  a scalar function $`f` and a fixed vector $`x`, is $`\|f\|_p \|x\|`.
+* {forward}`MeasureTheory.Lp.eLpNorm_smul_add_le` and {forward}`MeasureTheory.Lp.eLpNorm_smul_neg`:
+  for any weight $`w`, the weighted seminorm $`\|w g\|_p` of $`g \in L^p` is subadditive for
+  $`1 \le p` and invariant under negation.
+* {forward}`MeasureTheory.Lp.eLpNorm_smul_const_smul` and
+  {forward}`MeasureTheory.Lp.eLpNorm_smul_sum_nsmul_le`: the weighted seminorm scales by $`\|a\|`
+  under $`g \mapsto a g`, and for $`1 \le p` it is at most $`\sum_i C_i \|w g_i\|_p` on a finite sum
+  $`\sum_i C_i g_i` with multiplicities $`C_i \in \mathbb{N}`.
+* {forward}`MeasureTheory.MemLp.eLpNorm_rpow_toReal_eq_enorm_integral`: for $`0 < q < \infty`, the
+  $`q`-th power of the $`L^q` norm of $`f` is the norm of the integral of $`\|f\|^q`.
+* {forward}`MeasureTheory.integral_norm_rpow_le_toReal_rpow_of_eLpNorm_le`: for $`0 < p`,
+  $`\|f\|_p \le B < \infty` gives $`\int \|f\|^p \le B^p`.
+* {forward}`MeasureTheory.memLp_of_ae_tendsto_of_eLpNorm_le`: an almost everywhere limit of
+  functions bounded in $`L^p` is in $`L^p`.
+* {forward}`MeasureTheory.memLp_top_inv_of_ae_le_norm` and
+  {forward}`MeasureTheory.memLp_top_inv_sub_of_ae_le_norm_sub`: an almost-everywhere strongly
+  measurable function into a normed division ring bounded away from zero (or from a scalar $`z`)
+  almost everywhere has essentially bounded reciprocal
+  ($`\operatorname{MemLp}(\cdot, \infty, \mu)`).
 -/
 
 public section
@@ -175,16 +203,16 @@ open scoped ENNReal
 
 variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
 
-/-- Pointwise norm `x ↦ ‖f x‖` bundled as an element of `Lp ℝ p μ`. -/
+/-- Pointwise norm $`x \mapsto \|f x\|` bundled as an element of {lean}`Lp ℝ p μ`. -/
 noncomputable def normLp [NormedAddCommGroup E] (f : Lp E p μ) : Lp ℝ p μ :=
   (Lp.memLp f).norm.toLp fun x ↦ ‖f x‖
 
-/-- `Lp.normLp f` equals `x ↦ ‖f x‖` almost everywhere. -/
+/-- {lean}`Lp.normLp f` equals $`x \mapsto \|f x\|` almost everywhere. -/
 theorem coeFn_normLp [NormedAddCommGroup E] (f : Lp E p μ) :
     normLp f =ᵐ[μ] fun x ↦ ‖f x‖ :=
   (Lp.memLp f).norm.coeFn_toLp
 
-/-- `Lp.normLp f` is nonnegative in `Lp ℝ p μ`. -/
+/-- {lean}`Lp.normLp f` is nonnegative in {lean}`Lp ℝ p μ`. -/
 @[simp]
 theorem normLp_nonneg [NormedAddCommGroup E] (f : Lp E p μ) : 0 ≤ normLp f := by
   rw [← Lp.coeFn_nonneg]
@@ -192,19 +220,19 @@ theorem normLp_nonneg [NormedAddCommGroup E] (f : Lp E p μ) : 0 ≤ normLp f :=
   rw [Pi.zero_apply, hx]
   exact norm_nonneg _
 
-/-- Taking `Lp.normLp` preserves the `Lᵖ` norm. -/
+/-- Taking {name}`Lp.normLp` preserves the $`L^p` norm. -/
 @[simp]
 theorem norm_normLp [NormedAddCommGroup E] (f : Lp E p μ) : ‖normLp f‖ = ‖f‖ := by
   rw [normLp, Lp.norm_toLp, eLpNorm_norm _ (Lp.aestronglyMeasurable f), ← Lp.norm_def]
 
-/-- On `Lp ℝ p μ`, `Lp.normLp` agrees with the lattice absolute value `|f|`. -/
+/-- On {lean}`Lp ℝ p μ`, {name}`Lp.normLp` agrees with the lattice absolute value $`|f|`. -/
 @[simp]
 theorem normLp_real_eq_abs (f : Lp ℝ p μ) : normLp f = |f| := by
   refine Lp.ext ?_
   filter_upwards [coeFn_normLp f, Lp.coeFn_abs f] with x h₁ h₂
   rw [h₁, h₂, Real.norm_eq_abs]
 
-/-- `Lp.normLp` sends `0` to `0`. -/
+/-- {name}`Lp.normLp` sends $`0` to $`0`. -/
 @[simp]
 theorem normLp_zero [NormedAddCommGroup E] : normLp (0 : Lp E p μ) = 0 := by
   refine Lp.ext ?_
@@ -213,7 +241,7 @@ theorem normLp_zero [NormedAddCommGroup E] : normLp (0 : Lp E p μ) = 0 := by
   rw [h₁, h₂, h₃]
   simp
 
-/-- `Lp.normLp f` vanishes if and only if `f` vanishes. -/
+/-- {lean}`Lp.normLp f` vanishes if and only if {lean}`f` vanishes. -/
 @[simp]
 theorem normLp_eq_zero [NormedAddCommGroup E] (f : Lp E p μ) : normLp f = 0 ↔ f = 0 := by
   refine ⟨fun h ↦ Lp.ext ?_, fun h ↦ h ▸ normLp_zero⟩
@@ -222,7 +250,7 @@ theorem normLp_eq_zero [NormedAddCommGroup E] (f : Lp E p μ) : normLp f = 0 ↔
   rw [h₄, Pi.zero_apply]
   exact norm_eq_zero.mp (by rw [← h₁, h₂, h₃, Pi.zero_apply])
 
-/-- `Lp.normLp` is invariant under negation. -/
+/-- {name}`Lp.normLp` is invariant under negation. -/
 @[simp]
 theorem normLp_neg [NormedAddCommGroup E] (f : Lp E p μ) : normLp (-f) = normLp f := by
   refine Lp.ext ?_
@@ -230,7 +258,7 @@ theorem normLp_neg [NormedAddCommGroup E] (f : Lp E p μ) : normLp (-f) = normLp
   rw [h₁, h₂, h₃]
   simp
 
-/-- `Lp.normLp` is subadditive: `‖(f + g)(x)‖ ≤ ‖f x‖ + ‖g x‖` almost everywhere. -/
+/-- {name}`Lp.normLp` is subadditive: $`\|(f + g)(x)\| \le \|f x\| + \|g x\|` almost everywhere. -/
 theorem normLp_add_le [NormedAddCommGroup E] (f g : Lp E p μ) :
     normLp (f + g) ≤ normLp f + normLp g := by
   rw [← Lp.coeFn_le]
@@ -239,13 +267,13 @@ theorem normLp_add_le [NormedAddCommGroup E] (f g : Lp E p μ) :
   rw [h₁, h₅, Pi.add_apply, h₂, h₃, h₄, Pi.add_apply]
   exact norm_add_le _ _
 
-/-- `Lp.normLp` of a finite sum is at most the sum of the `Lp.normLp`. -/
+/-- {name}`Lp.normLp` of a finite sum is at most the sum of the {name}`Lp.normLp`. -/
 theorem normLp_sum_le [NormedAddCommGroup E] {ι : Type*} (s : Finset ι) (f : ι → Lp E p μ) :
     normLp (∑ i ∈ s, f i) ≤ ∑ i ∈ s, normLp (f i) :=
   Finset.le_sum_of_subadditive (M := Lp E p μ) (N := Lp ℝ p μ) normLp normLp_zero.le
     normLp_add_le s f
 
-/-- `Lp.normLp` is invariant under the pointwise `star` involution. -/
+/-- {name}`Lp.normLp` is invariant under the pointwise {name}`star` involution. -/
 @[simp]
 theorem normLp_star [NormedAddCommGroup E] [StarAddMonoid E] [NormedStarGroup E]
     (f : Lp E p μ) : normLp (star f) = normLp f := by
@@ -253,7 +281,7 @@ theorem normLp_star [NormedAddCommGroup E] [StarAddMonoid E] [NormedStarGroup E]
   filter_upwards [coeFn_normLp (star f), Lp.coeFn_star f, coeFn_normLp f] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- Taking `Lp.normLp` after `Lp.ofRealLI` gives `|f|`. -/
+/-- Taking {name}`Lp.normLp` after {name}`Lp.ofRealLI` gives $`|f|`. -/
 @[simp]
 theorem normLp_ofRealLI {𝕜 : Type*} [RCLike 𝕜] [Fact (1 ≤ p)] (f : Lp ℝ p μ) :
     normLp (ofRealLI 𝕜 p μ f) = |f| := by
@@ -262,13 +290,14 @@ theorem normLp_ofRealLI {𝕜 : Type*} [RCLike 𝕜] [Fact (1 ≤ p)] (f : Lp �
     Lp.coeFn_abs f] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- `Lp.ofRealLI` of `Lp.normLp f` is almost everywhere `x ↦ (‖f x‖ : 𝕜)`. -/
+/-- {name}`Lp.ofRealLI` of {lean}`Lp.normLp f` is almost everywhere
+$`x \mapsto (\|f x\| : \mathbb{k})`. -/
 theorem coeFn_ofRealLI_normLp {𝕜 : Type*} [RCLike 𝕜] [Fact (1 ≤ p)] [NormedAddCommGroup E]
     (f : Lp E p μ) : ofRealLI 𝕜 p μ (normLp f) =ᵐ[μ] fun x ↦ (‖f x‖ : 𝕜) := by
   filter_upwards [coeFn_ofRealLI (𝕜 := 𝕜) (normLp f), coeFn_normLp f] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- `Lp.normLp` pulls scalar multiplication out as multiplication by `‖c‖`. -/
+/-- {name}`Lp.normLp` pulls scalar multiplication out as multiplication by $`\|c\|`. -/
 @[simp]
 theorem normLp_smul {𝕜 : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
     [NormSMulClass 𝕜 E] (c : 𝕜) (f : Lp E p μ) :
@@ -278,8 +307,8 @@ theorem normLp_smul {𝕜 : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Mod
     Lp.coeFn_smul ‖c‖ (normLp f), coeFn_normLp f] with x h₁ h₂ h₃ h₄
   simp [h₁, h₂, h₃, h₄, norm_smul]
 
-/-- `Lp.normLp` is the composition with the `1`-Lipschitz map `‖·‖`
-(`LipschitzWith.compLp`). -/
+/-- {name}`Lp.normLp` is the composition with the $`1`-Lipschitz map $`\|\cdot\|`
+({name}`LipschitzWith.compLp`). -/
 theorem normLp_eq_compLp [NormedAddCommGroup E] (f : Lp E p μ) :
     normLp f = (lipschitzWith_one_norm (E := E)).compLp _root_.norm_zero f := by
   refine Lp.ext ?_
@@ -287,25 +316,25 @@ theorem normLp_eq_compLp [NormedAddCommGroup E] (f : Lp E p μ) :
     with x h₁ h₂
   rw [h₁, h₂, Function.comp_apply]
 
-/-- `Lp.normLp` is `1`-Lipschitz: `‖‖f‖ - ‖g‖‖_p ≤ ‖f - g‖_p`. -/
+/-- {name}`Lp.normLp` is $`1`-Lipschitz: $`\|\|f\| - \|g\|\|_p \le \|f - g\|_p`. -/
 theorem lipschitzWith_normLp [NormedAddCommGroup E] [Fact (1 ≤ p)] :
     LipschitzWith 1 (normLp : Lp E p μ → Lp ℝ p μ) := by
   rw [funext normLp_eq_compLp]
   exact lipschitzWith_one_norm.lipschitzWith_compLp _root_.norm_zero
 
-/-- `Lp.normLp` is continuous. -/
+/-- {name}`Lp.normLp` is continuous. -/
 theorem continuous_normLp [NormedAddCommGroup E] [Fact (1 ≤ p)] :
     Continuous (normLp : Lp E p μ → Lp ℝ p μ) :=
   lipschitzWith_normLp.continuous
 
-/-- `Lp.normLp` of `hf.toLp f` is `hf.norm.toLp (fun x ↦ ‖f x‖)`. -/
+/-- {name}`Lp.normLp` of {lean}`hf.toLp f` is {lean}`hf.norm.toLp (fun x ↦ ‖f x‖)`. -/
 theorem normLp_toLp [NormedAddCommGroup E] {f : α → E} (hf : MemLp f p μ) :
     normLp (hf.toLp f) = hf.norm.toLp fun x ↦ ‖f x‖ := by
   refine Lp.ext ?_
   filter_upwards [coeFn_normLp (hf.toLp f), hf.norm.coeFn_toLp, hf.coeFn_toLp] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]
 
-/-- `Lp.normLp` of `hf.toL1 f` is `hf.norm.toL1 (fun x ↦ ‖f x‖)`. -/
+/-- {name}`Lp.normLp` of {lean}`hf.toL1 f` is {lean}`hf.norm.toL1 (fun x ↦ ‖f x‖)`. -/
 theorem normLp_toL1 [NormedAddCommGroup E] {f : α → E} (hf : Integrable f μ) :
     normLp (hf.toL1 f) = hf.norm.toL1 fun x ↦ ‖f x‖ :=
   normLp_toLp (memLp_one_iff_integrable.2 hf)
@@ -317,7 +346,7 @@ namespace TauCeti
 open MeasureTheory
 open scoped ENNReal NNReal
 
-/-- On a finite measure space, a family in `Lᵖ` (`1 ≤ p`) with a uniform almost-everywhere
+/-- On a finite measure space, a family in $`L^p` ($`1 \le p`) with a uniform almost-everywhere
 pointwise norm bound has bounded range. -/
 theorem Lp.isBounded_range_of_ae_bound {ι : Sort*} {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} [IsFiniteMeasure μ] {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -327,8 +356,8 @@ theorem Lp.isBounded_range_of_ae_bound {ι : Sort*} {α E : Type*} [MeasurableSp
     Set.forall_mem_range.2 fun i ↦ Lp.norm_le_of_ae_bound (le_max_right C 0)
       ((hfC i).mono fun _ hx ↦ hx.trans (le_max_left C 0))⟩
 
-/-- On a finite measure space, a family of `Lᵖ` functions (`1 ≤ p`) with a uniform
-almost-everywhere pointwise norm bound defines a bounded subset of `Lᵖ`. -/
+/-- On a finite measure space, a family of $`L^p` functions ($`1 \le p`) with a uniform
+almost-everywhere pointwise norm bound defines a bounded subset of $`L^p`. -/
 theorem isBounded_range_toLp_of_ae_bound {ι : Sort*} {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} [IsFiniteMeasure μ] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {f : ι → α → E} (hf : ∀ i, MemLp (f i) p μ) {C : ℝ} (hfC : ∀ i, ∀ᵐ x ∂μ, ‖f i x‖ ≤ C) :
@@ -343,8 +372,8 @@ namespace MeasureTheory
 open Filter
 open scoped ENNReal NNReal Topology
 
-/-- The norm of an `Lᵖ` function dominated pointwise by a three-term combination of three other
-`Lᵖ` functions obeys the same bound in norm. -/
+/-- The norm of an $`L^p` function dominated pointwise by a three-term combination of three other
+$`L^p` functions obeys the same bound in norm. -/
 theorem Lp.norm_le_add_add_of_ae_norm_le {alpha E F G H : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedAddCommGroup H]
     {m : Measure alpha} {q : ℝ≥0∞} [Fact (1 ≤ q)] {f : Lp E q m} {g : Lp F q m} {h : Lp G q m}
@@ -367,8 +396,8 @@ theorem Lp.norm_le_add_add_of_ae_norm_le {alpha E F G H : Type*} [MeasurableSpac
         simp only [norm_smul, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb,
           Real.norm_of_nonneg hc, Lp.norm_normLp]
 
-/-- The norm of an `Lᵖ` function dominated pointwise by a four-term combination of four other
-`Lᵖ` functions obeys the same bound in norm. -/
+/-- The norm of an $`L^p` function dominated pointwise by a four-term combination of four other
+$`L^p` functions obeys the same bound in norm. -/
 theorem Lp.norm_le_add_add_add_of_ae_norm_le {alpha E F G H I : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedAddCommGroup H]
     [NormedAddCommGroup I] {m : Measure alpha} {q : ℝ≥0∞} [Fact (1 ≤ q)] {f : Lp E q m}
@@ -390,8 +419,8 @@ theorem Lp.norm_le_add_add_add_of_ae_norm_le {alpha E F G H I : Type*} [Measurab
     simp only [norm_smul, Real.norm_of_nonneg hc, Real.norm_of_nonneg hd, Lp.norm_normLp]
   linarith
 
-/-- The norm of an `Lᵖ` function dominated pointwise by a two-term combination of two other
-`Lᵖ` functions obeys the same bound in norm. -/
+/-- The norm of an $`L^p` function dominated pointwise by a two-term combination of two other
+$`L^p` functions obeys the same bound in norm. -/
 theorem Lp.norm_le_add_of_ae_norm_le {alpha F G H : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedAddCommGroup H] {m : Measure alpha}
     {q : ℝ≥0∞} [Fact (1 ≤ q)] {f : Lp F q m} {g : Lp G q m} {h : Lp H q m} {a b : ℝ}
@@ -401,28 +430,28 @@ theorem Lp.norm_le_add_of_ae_norm_le {alpha F G H : Type*} [MeasurableSpace alph
   simpa using Lp.norm_le_add_add_of_ae_norm_le ha hb le_rfl (k := (0 : Lp ℝ q m))
     (hle.mono fun z hz ↦ by simpa using hz)
 
-/-- The `Lᵖ` norm of a function depends only on its almost everywhere class. -/
+/-- The $`L^p` norm of a function depends only on its almost everywhere class. -/
 theorem lpNorm_congr_ae {alpha F : Type*} [MeasurableSpace alpha] [NormedAddCommGroup F]
     {ν : Measure alpha} {p : ℝ≥0∞} {f g : alpha → F} (h : f =ᵐ[ν] g) :
     lpNorm f p ν = lpNorm g p ν := by
   rw [← toReal_eLpNorm, ← toReal_eLpNorm, eLpNorm_congr_ae h]
 
-/-- The norm of an element of `Lᵖ(ν)` is the `Lᵖ` norm of any of its representatives. -/
+/-- The norm of an element of $`L^p(\nu)` is the $`L^p` norm of any of its representatives. -/
 theorem Lp.norm_eq_lpNorm_of_ae_eq {alpha F : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] {ν : Measure alpha} {p : ℝ≥0∞} {f : Lp F p ν} {g : alpha → F}
     (h : f =ᵐ[ν] g) : ‖f‖ = lpNorm g p ν := by
   rw [← lpNorm_congr_ae h, Lp.norm_def, toReal_eLpNorm]
 
-/-- An element of `Lᵖ` over the whole space, written as the top open set, is an `Lᵖ` function for
-the measure itself. -/
+/-- An element of $`L^p` over the whole space, written as the top open set, is an $`L^p` function
+for the measure itself. -/
 theorem Lp.memLp_of_restrict_coe_opens_top {alpha F : Type*} [MeasurableSpace alpha]
     [TopologicalSpace alpha] [NormedAddCommGroup F] {ν : Measure alpha} {p : ℝ≥0∞}
     (f : Lp F p (ν.restrict ((⊤ : TopologicalSpace.Opens alpha) : Set alpha))) :
     MemLp f p ν :=
   (congrArg (fun μ => MemLp f p μ) (Measure.restrict_coe_opens_top ν)).mp (Lp.memLp f)
 
-/-- The norm of an element of `Lᵖ` over the whole space, written as the top open set, is its `Lᵖ`
-norm for the measure itself. -/
+/-- The norm of an element of $`L^p` over the whole space, written as the top open set, is its
+$`L^p` norm for the measure itself. -/
 theorem Lp.norm_eq_lpNorm_of_restrict_coe_opens_top {alpha F : Type*} [MeasurableSpace alpha]
     [TopologicalSpace alpha] [NormedAddCommGroup F] {ν : Measure alpha} {p : ℝ≥0∞}
     (f : Lp F p (ν.restrict ((⊤ : TopologicalSpace.Opens alpha) : Set alpha))) :
@@ -430,10 +459,10 @@ theorem Lp.norm_eq_lpNorm_of_restrict_coe_opens_top {alpha F : Type*} [Measurabl
   (Lp.norm_eq_lpNorm_of_ae_eq EventuallyEq.rfl).trans
     (congrArg (lpNorm f p) (Measure.restrict_coe_opens_top ν))
 
-/-- The `eLpNorm` of a function for the restriction of a measure to the whole space, written as the
-top open set, is its `eLpNorm` for the measure itself. Unlike a rewrite with
-`Measure.restrict_coe_opens_top`, rewriting with this changes the measure only in the `eLpNorm`,
-not in the types of `Lᵖ` classes that the function mentions. -/
+/-- The {name}`eLpNorm` of a function for the restriction of a measure to the whole space, written
+as the top open set, is its {name}`eLpNorm` for the measure itself. Unlike a rewrite with
+{name}`Measure.restrict_coe_opens_top`, rewriting with this changes the measure only in the
+{name}`eLpNorm`, not in the types of $`L^p` classes that the function mentions. -/
 theorem eLpNorm_restrict_coe_opens_top {alpha F : Type*} [MeasurableSpace alpha]
     [TopologicalSpace alpha] [NormedAddCommGroup F] (ν : Measure alpha) {f : alpha → F}
     {p : ℝ≥0∞} :
@@ -441,8 +470,8 @@ theorem eLpNorm_restrict_coe_opens_top {alpha F : Type*} [MeasurableSpace alpha]
   rw [Measure.restrict_coe_opens_top]
 
 /-- The integral of a function for the restriction of a measure to the whole space, written as the
-top open set, is its integral for the measure itself. As for `eLpNorm_restrict_coe_opens_top`,
-rewriting with this does not change the measure in the types of `Lᵖ` classes that the integrand
+top open set, is its integral for the measure itself. As for {name}`eLpNorm_restrict_coe_opens_top`,
+rewriting with this does not change the measure in the types of $`L^p` classes that the integrand
 mentions. -/
 theorem integral_restrict_coe_opens_top {alpha G : Type*} [MeasurableSpace alpha]
     [TopologicalSpace alpha] [NormedAddCommGroup G] [NormedSpace ℝ G] (ν : Measure alpha)
@@ -450,21 +479,21 @@ theorem integral_restrict_coe_opens_top {alpha G : Type*} [MeasurableSpace alpha
     ∫ x, f x ∂ν.restrict ((⊤ : TopologicalSpace.Opens alpha) : Set alpha) = ∫ x, f x ∂ν := by
   rw [Measure.restrict_coe_opens_top]
 
-/-- The `Lᵖ(ν)` norm of a function agreeing `ν`-almost everywhere with an element of `Lᵖ(ν')`, for
-`ν ≤ ν'`, is at most the norm of that element. -/
+/-- The $`L^p(\nu)` norm of a function agreeing {lean}`ν`-almost everywhere with an element of
+$`L^p(\nu')`, for $`\nu \le \nu'`, is at most the norm of that element. -/
 theorem lpNorm_le_norm_of_ae_eq_of_le {alpha F : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] {ν ν' : Measure alpha} {p : ℝ≥0∞} {f : alpha → F} {g : Lp F p ν'}
     (hν : ν ≤ ν') (h : f =ᵐ[ν] g) : lpNorm f p ν ≤ ‖g‖ := by
   rw [lpNorm_congr_ae h, ← toReal_eLpNorm, Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hν)
 
-/-- An `L∞` function is bounded almost everywhere by its norm. The converse bound is
-`MeasureTheory.Lp.norm_le_of_ae_bound_top`. -/
+/-- An $`L^\infty` function is bounded almost everywhere by its norm. The converse bound is
+{name}`MeasureTheory.Lp.norm_le_of_ae_bound_top`. -/
 theorem Lp.ae_norm_le_norm_top {alpha F : Type*} [MeasurableSpace alpha] [NormedAddCommGroup F]
     {m : Measure alpha} (f : Lp F ∞ m) : ∀ᵐ x ∂m, ‖f x‖ ≤ ‖f‖ := by
   simpa [Lp.norm_def, toReal_eLpNorm] using ae_le_lpNorm_exponent_top (Lp.memLp f)
 
-/-- If the measure is positive on nonempty open sets, a representative of an `L∞` class is
+/-- If the measure is positive on nonempty open sets, a representative of an $`L^\infty` class is
 bounded by its norm at every point where it is continuous. -/
 theorem Lp.norm_le_norm_top_of_ae_eq_of_continuousAt {alpha F : Type*} [TopologicalSpace alpha]
     [MeasurableSpace alpha] [NormedAddCommGroup F] {m : Measure alpha} [m.IsOpenPosMeasure]
@@ -478,7 +507,8 @@ theorem Lp.norm_le_norm_top_of_ae_eq_of_continuousAt {alpha F : Type*} [Topologi
   exact (m.measure_pos_of_mem_nhds (hg.norm.eventually (lt_mem_nhds h))).ne'
     (measure_eq_zero_iff_ae_notMem.2 hae)
 
-/-- The `L∞` class of the constant function `c` has norm at most `‖c‖`, whatever the measure. -/
+/-- The $`L^\infty` class of the constant function {lean}`c` has norm at most $`\|c\|`, whatever the
+measure. -/
 theorem Lp.norm_toLp_memLp_top_const_le {alpha F : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] {m : Measure alpha} (c : F) :
     ‖(memLp_top_const (μ := m) c).toLp _‖ ≤ ‖c‖ := by
@@ -486,7 +516,7 @@ theorem Lp.norm_toLp_memLp_top_const_le {alpha F : Type*} [MeasurableSpace alpha
   filter_upwards [(memLp_top_const (μ := m) c).coeFn_toLp] with x hx
   rw [hx]
 
-/-- The `L∞` distance of two classes is at most any almost everywhere bound of the pointwise
+/-- The $`L^\infty` distance of two classes is at most any almost everywhere bound of the pointwise
 distance. -/
 theorem Lp.dist_le_of_ae_dist_le_top {alpha F : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] {m : Measure alpha} {f g : Lp F ∞ m} {δ : ℝ} (hδ : 0 ≤ δ)
@@ -496,23 +526,24 @@ theorem Lp.dist_le_of_ae_dist_le_top {alpha F : Type*} [MeasurableSpace alpha]
   filter_upwards [Lp.coeFn_sub f g, h] with x hx h
   rwa [hx, Pi.sub_apply, ← _root_.dist_eq_norm]
 
-/-- Almost everywhere, the pointwise distance of two `L∞` classes is at most their `L∞` distance.
-The converse bound is `MeasureTheory.Lp.dist_le_of_ae_dist_le_top`. -/
+/-- Almost everywhere, the pointwise distance of two $`L^\infty` classes is at most their
+$`L^\infty` distance. The converse bound is {name}`MeasureTheory.Lp.dist_le_of_ae_dist_le_top`. -/
 theorem Lp.ae_dist_le_dist_top {alpha F : Type*} [MeasurableSpace alpha] [NormedAddCommGroup F]
     {m : Measure alpha} (f g : Lp F ∞ m) : ∀ᵐ x ∂m, dist (f x) (g x) ≤ dist f g := by
   filter_upwards [Lp.coeFn_sub f g, Lp.ae_norm_le_norm_top (f - g)] with x hx h
   rwa [hx, Pi.sub_apply, ← _root_.dist_eq_norm, ← _root_.dist_eq_norm] at h
 
-/-- A bounded operator `T` into `L∞` moves values, almost everywhere, by at most
-`‖T‖ * dist a b`: the almost everywhere form of `ContinuousLinearMap.dist_le_opNorm`. -/
+/-- A bounded operator {lean}`T` into $`L^\infty` moves values, almost everywhere, by at most
+{lean}`‖T‖ * dist a b`: the almost everywhere form of {name}`ContinuousLinearMap.dist_le_opNorm`. -/
 theorem _root_.ContinuousLinearMap.ae_dist_le_opNorm_top {alpha 𝕜 E F : Type*}
     [MeasurableSpace alpha] {m : Measure alpha} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     (T : F →L[𝕜] Lp E ∞ m) (a b : F) : ∀ᵐ x ∂m, dist (T a x) (T b x) ≤ ‖T‖ * dist a b :=
   (Lp.ae_dist_le_dist_top (T a) (T b)).mono fun _ h => h.trans (T.dist_le_opNorm a b)
 
-/-- A representative `g` of a real `L∞` class `f` agrees almost everywhere with its truncation to
-`[-‖f‖, ‖f‖]`. The truncation is bounded everywhere by `‖f‖` (`TauCeti.abs_max_min_le`). -/
+/-- A representative {lean}`g` of a real $`L^\infty` class {lean}`f` agrees almost everywhere with
+its truncation to $`[-\|f\|, \|f\|]`. The truncation is bounded everywhere by $`\|f\|`
+({name (scope := "TauCeti.Algebra.Order.Group.MinMax")}`TauCeti.abs_max_min_le`). -/
 theorem Lp.ae_eq_max_min_norm_top {alpha : Type*} [MeasurableSpace alpha] {m : Measure alpha}
     {f : Lp ℝ ∞ m} {g : alpha → ℝ} (hg : f =ᵐ[m] g) :
     g =ᵐ[m] fun x => max (-‖f‖) (min ‖f‖ (g x)) := by
@@ -520,8 +551,8 @@ theorem Lp.ae_eq_max_min_norm_top {alpha : Type*} [MeasurableSpace alpha] {m : M
   rw [h, Real.norm_eq_abs, abs_le] at hx
   rw [min_eq_right hx.2, max_eq_right hx.1]
 
-/-- Every nonnegative level strictly below the `L∞` norm of `f` is exceeded by `‖f‖` on a set
-of nonzero measure. -/
+/-- Every nonnegative level strictly below the $`L^\infty` norm of {lean}`f` is exceeded by $`\|f\|`
+on a set of nonzero measure. -/
 theorem Lp.measure_lt_norm_ne_zero {alpha F : Type*} [MeasurableSpace alpha]
     [NormedAddCommGroup F] {m : Measure alpha} {f : Lp F ∞ m} {c : ℝ} (hc_nonneg : 0 ≤ c)
     (hc : c < ‖f‖) : m {x | c < ‖f x‖} ≠ 0 := by
@@ -530,14 +561,14 @@ theorem Lp.measure_lt_norm_ne_zero {alpha F : Type*} [MeasurableSpace alpha]
     (measure_eq_zero_iff_ae_notMem.mp hms).mono fun x hx ↦ le_of_not_gt hx
   exact (not_lt_of_ge (Lp.norm_le_of_ae_bound_top hc_nonneg hae)) hc
 
-/-- The norm of a nonnegative real `L¹` function is its integral. -/
+/-- The norm of a nonnegative real $`L^1` function is its integral. -/
 theorem L1.norm_eq_integral_of_nonneg {alpha : Type*} [MeasurableSpace alpha] {m : Measure alpha}
     {f : Lp ℝ 1 m} (hf : 0 ≤ f) : ‖f‖ = ∫ x, f x ∂m := by
   rw [L1.norm_eq_integral_norm]
   exact integral_congr_ae (((Lp.coeFn_nonneg f).2 hf).mono fun x hx => Real.norm_of_nonneg hx)
 
-/-- For `0 < p < ∞`, the integral of the `p`-th power of the pointwise norm of an `Lᵖ` function
-is the `p`-th power of its `Lᵖ` norm. -/
+/-- For $`0 < p < \infty`, the integral of the {lean}`p`-th power of the pointwise norm of an $`L^p`
+function is the {lean}`p`-th power of its $`L^p` norm. -/
 theorem Lp.integral_norm_rpow_eq_norm_rpow {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (f : Lp F p m) :
@@ -548,9 +579,9 @@ theorem Lp.integral_norm_rpow_eq_norm_rpow {alpha F : Type*} [MeasurableSpace al
     lpNorm_eq_integral_norm_rpow_toReal hp0 hp (Lp.aestronglyMeasurable f),
     ← Real.rpow_mul h_nonneg, inv_mul_cancel₀ (ENNReal.toReal_pos hp0 hp).ne', Real.rpow_one]
 
-/-- **Integrating a two-point bound.** If
-`‖a + b‖ ^ p + δ * ‖a - b‖ ^ p ≤ C * (‖a‖ ^ p + ‖b‖ ^ p)` for all `a b : F`, then the same bound
-holds for all `f g : Lp F p m`. -/
+/-- *Integrating a two-point bound.* If
+$`\|a + b\|^p + \delta \cdot \|a - b\|^p \le C \cdot (\|a\|^p + \|b\|^p)` for all $`a, b \in F`,
+then the same bound holds for all {lean}`f` and {lean}`g` in {lean}`Lp F p m`. -/
 theorem Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall {alpha F : Type*}
     [MeasurableSpace alpha] {m : Measure alpha} [NormedAddCommGroup F] {p : ℝ≥0∞} {δ C : ℝ}
     (hC : ∀ a b : F, ‖a + b‖ ^ p.toReal + δ * ‖a - b‖ ^ p.toReal ≤
@@ -573,14 +604,14 @@ theorem Lp.norm_add_rpow_add_mul_norm_sub_rpow_le_mul_of_forall {alpha F : Type*
   filter_upwards [Lp.coeFn_add f g, Lp.coeFn_sub f g] with x hadd hsub
   simpa only [hadd, hsub, Pi.add_apply, Pi.sub_apply] using hC (f x) (g x)
 
-/-- The integral of the squared pointwise norm of an `L²` function is its squared `L²` norm. -/
+/-- The integral of the squared pointwise norm of an $`L^2` function is its squared $`L^2` norm. -/
 theorem Lp.integral_norm_sq_eq_norm_sq {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] (f : Lp F 2 m) :
     ∫ x, ‖f x‖ ^ 2 ∂m = ‖f‖ ^ 2 := by
   simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using
     Lp.integral_norm_rpow_eq_norm_rpow (by norm_num) (by norm_num) f
 
-/-- The squared `L²` norm of a class is the integral of the squared norm of any function almost
+/-- The squared $`L^2` norm of a class is the integral of the squared norm of any function almost
 everywhere equal to it. -/
 theorem Lp.norm_sq_eq_integral_of_ae_eq {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {f : Lp F 2 m} {g : alpha → F} (h : f =ᵐ[m] g) :
@@ -588,17 +619,17 @@ theorem Lp.norm_sq_eq_integral_of_ae_eq {alpha F : Type*} [MeasurableSpace alpha
   rw [← Lp.integral_norm_sq_eq_norm_sq]
   exact integral_congr_ae (h.mono fun x hx ↦ by simp only [hx])
 
-/-- For `0 < p < ∞`, the `p`-th power of the extended norm of an `Lᵖ` function is the lower
-integral of the `p`-th power of its pointwise extended norm. -/
+/-- For $`0 < p < \infty`, the {lean}`p`-th power of the extended norm of an $`L^p` function is the
+lower integral of the {lean}`p`-th power of its pointwise extended norm. -/
 theorem Lp.eNorm_rpow_eq_lintegral {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (f : Lp F p m) :
     ‖f‖ₑ ^ p.toReal = ∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂m := by
   rw [Lp.eNorm_def, lintegral_rpow_enorm_eq_eLpNorm_rpow hp0 hp (Lp.aestronglyMeasurable f)]
 
-/-- For `1 ≤ p < ∞`, the `p`-th power of the `Lᵖ` seminorm of an almost everywhere strongly
-measurable function `g` with values in `Lᵖ(β; F)` is the iterated lower integral of the `p`-th
-power of the pointwise extended norm of the representatives. -/
+/-- For $`1 \le p < \infty`, the {lean}`p`-th power of the $`L^p` seminorm of an almost everywhere
+strongly measurable function {lean}`g` with values in $`L^p(\beta; F)` is the iterated lower
+integral of the {lean}`p`-th power of the pointwise extended norm of the representatives. -/
 theorem Lp.eLpNorm_rpow_eq_lintegral_lintegral {alpha beta F : Type*} [MeasurableSpace alpha]
     [MeasurableSpace beta] {ν : Measure alpha} {m : Measure beta} [NormedAddCommGroup F]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {g : alpha → Lp F p m}
@@ -608,7 +639,7 @@ theorem Lp.eLpNorm_rpow_eq_lintegral_lintegral {alpha beta F : Type*} [Measurabl
   rw [← lintegral_rpow_enorm_eq_eLpNorm_rpow hp0 hp hg]
   exact lintegral_congr fun x ↦ Lp.eNorm_rpow_eq_lintegral hp0 hp (g x)
 
-/-- The squared extended norm of an `L²` function is the lower integral of its squared pointwise
+/-- The squared extended norm of an $`L^2` function is the lower integral of its squared pointwise
 extended norm. -/
 theorem Lp.eNorm_rpow_two_eq_lintegral {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] (f : Lp F 2 m) :
@@ -616,8 +647,8 @@ theorem Lp.eNorm_rpow_two_eq_lintegral {alpha F : Type*} [MeasurableSpace alpha]
   simpa only [ENNReal.toReal_ofNat] using
     Lp.eNorm_rpow_eq_lintegral two_ne_zero ENNReal.ofNat_ne_top f
 
-/-- **Cauchy–Schwarz for `L²` functions.** For `f, g ∈ L²`, possibly with different codomains,
-`∫ ‖f‖ ‖g‖ ≤ ‖f‖₂ ‖g‖₂`. -/
+/-- *Cauchy–Schwarz for $`L^2` functions.* For $`f, g \in L^2`, possibly with different codomains,
+$`\int \|f\| \|g\| \le \|f\|_2 \|g\|_2`. -/
 theorem Lp.integral_norm_mul_norm_le {alpha E F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup E] [NormedAddCommGroup F] (f : Lp E 2 m)
     (g : Lp F 2 m) :
@@ -630,7 +661,7 @@ theorem Lp.integral_norm_mul_norm_le {alpha E F : Type*} [MeasurableSpace alpha]
     Real.sqrt_sq_eq_abs, abs_norm] using
     integral_mul_norm_le_Lp_mul_Lq Real.HolderConjugate.two_two hf hg
 
-/-- The `L²` seminorm of a square-integrable function is the square root of the integral of its
+/-- The $`L^2` seminorm of a square-integrable function is the square root of the integral of its
 squared pointwise norm. -/
 theorem MemLp.eLpNorm_two_eq_ofReal_sqrt_integral {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {f : alpha → F} (hf : MemLp f 2 m) :
@@ -638,8 +669,8 @@ theorem MemLp.eLpNorm_two_eq_ofReal_sqrt_integral {alpha F : Type*} [MeasurableS
   rw [hf.eLpNorm_eq_integral_rpow_norm two_ne_zero ENNReal.ofNat_ne_top]
   simp only [ENNReal.toReal_ofNat, Real.rpow_two, Real.sqrt_eq_rpow, one_div]
 
-/-- If `∫ ‖g‖² ≤ M² c` with `0 ≤ M`, then the `L²` seminorm of a square-integrable `g` is at most
-`M √c`. -/
+/-- If $`\int \|g\|^2 \le M^2 c` with $`0 \le M`, then the $`L^2` seminorm of a square-integrable
+{lean}`g` is at most $`M \sqrt{c}`. -/
 theorem MemLp.eLpNorm_two_le_ofReal_mul_sqrt {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {g : alpha → F} (hg : MemLp g 2 m) {M c : ℝ}
     (hM : 0 ≤ M) (hle : ∫ x, ‖g x‖ ^ 2 ∂m ≤ M ^ 2 * c) :
@@ -647,7 +678,7 @@ theorem MemLp.eLpNorm_two_le_ofReal_mul_sqrt {alpha F : Type*} [MeasurableSpace 
   rw [hg.eLpNorm_two_eq_ofReal_sqrt_integral, ← Real.sqrt_sq hM, ← Real.sqrt_mul (sq_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hle)
 
-/-- The squared `L²` norm of the class of a square-integrable function is the integral of its
+/-- The squared $`L^2` norm of the class of a square-integrable function is the integral of its
 squared pointwise norm. -/
 theorem MemLp.norm_toLp_sq {alpha F : Type*} [MeasurableSpace alpha] {m : Measure alpha}
     [NormedAddCommGroup F] {f : alpha → F} (hf : MemLp f 2 m) :
@@ -657,7 +688,7 @@ theorem MemLp.norm_toLp_sq {alpha F : Type*} [MeasurableSpace alpha] {m : Measur
   filter_upwards [hf.coeFn_toLp] with x hx
   rw [hx]
 
-/-- The inner product of an `L²` zero extension with itself is the integral of the squared
+/-- The inner product of an $`L^2` zero extension with itself is the integral of the squared
 norm over the original measurable set. -/
 theorem MemLp.inner_toLp_indicator_self {X 𝕜 F : Type*} [MeasurableSpace X] [RCLike 𝕜]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] {μ : Measure X} {s : Set X}
@@ -675,7 +706,7 @@ theorem MemLp.inner_toLp_indicator_self {X 𝕜 F : Type*} [MeasurableSpace X] [
 
 
 /-- The integral of the squared pointwise norm of an a.e. strongly measurable function is the
-square of the real part of its `L²` seminorm. Both sides vanish when the function is not square
+square of the real part of its $`L^2` seminorm. Both sides vanish when the function is not square
 integrable. -/
 theorem integral_norm_sq_eq_toReal_eLpNorm_sq {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [SeminormedAddGroup F] {f : alpha → F} (hf : AEStronglyMeasurable f m) :
@@ -723,8 +754,8 @@ theorem tendsto_integral_norm_sq_of_tendsto_eLpNorm_sub {α F ι : Type*}
     simpa only [Lp.edist_toLp_toLp] using ht
   simpa only [MemLp.norm_toLp_sq] using hLp.norm.pow 2
 
-/-- If `f = f₁ + f₂ + f₃` almost everywhere with `f₁, f₂, f₃ ∈ L²`, then
-`∫ ‖f‖² ≤ 3 (∫ ‖f₁‖² + ∫ ‖f₂‖² + ∫ ‖f₃‖²)`. -/
+/-- If $`f = f_1 + f_2 + f_3` almost everywhere with $`f_1, f_2, f_3 \in L^2`, then
+$`\int \|f\|^2 \le 3 (\int \|f_1\|^2 + \int \|f_2\|^2 + \int \|f_3\|^2)`. -/
 theorem integral_norm_sq_le_three_mul {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {f f₁ f₂ f₃ : α → E} (h₁ : MemLp f₁ 2 μ) (h₂ : MemLp f₂ 2 μ)
     (h₃ : MemLp f₃ 2 μ) (hf : ∀ᵐ x ∂μ, f x = f₁ x + f₂ x + f₃ x) :
@@ -743,7 +774,8 @@ theorem integral_norm_sq_le_three_mul {α E : Type*} [MeasurableSpace α] {μ : 
   filter_upwards [hf] with x hx
   simpa only [hx] using TauCeti.norm_add_add_sq_le_three_mul (f₁ x) (f₂ x) (f₃ x)
 
-/-- If `‖f‖ ≤ c ‖g‖` almost everywhere with `f, g ∈ L²`, then `∫ ‖f‖² ≤ c² ∫ ‖g‖²`. -/
+/-- If $`\|f\| \le c \|g\|` almost everywhere with $`f, g \in L^2`, then
+$`\int \|f\|^2 \le c^2 \int \|g\|^2`. -/
 theorem integral_norm_sq_le_sq_mul_of_norm_le {α E F : Type*} [MeasurableSpace α]
     {μ : Measure α} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : α → F}
     {c : ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (hle : ∀ᵐ x ∂μ, ‖f x‖ ≤ c * ‖g x‖) :
@@ -755,8 +787,8 @@ theorem integral_norm_sq_le_sq_mul_of_norm_le {α E F : Type*} [MeasurableSpace 
   rw [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hx 2
 
-/-- Applying continuous linear maps `B x` with `‖B x‖ ≤ c` almost everywhere to `f ∈ L²` gives
-`x ↦ B x (f x) ∈ L²`, with `∫ ‖B x (f x)‖² ≤ c² ∫ ‖f‖²`. -/
+/-- Applying continuous linear maps $`B(x)` with $`\|B x\| \le c` almost everywhere to $`f \in L^2`
+gives $`x \mapsto B(x)(f(x)) \in L^2`, with $`\int \|B(x)(f(x))\|^2 \le c^2 \int \|f\|^2`. -/
 theorem memLp_clm_apply_and_integral_norm_sq_le {α 𝕜 E F : Type*} [MeasurableSpace α]
     {μ : Measure α} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {B : α → E →L[𝕜] F} {f : α → E} {c : ℝ}
@@ -770,17 +802,18 @@ theorem memLp_clm_apply_and_integral_norm_sq_le {α 𝕜 E F : Type*} [Measurabl
       |>.comp_aestronglyMeasurable (hB.prodMk hf.aestronglyMeasurable)) hle
   exact ⟨hm, integral_norm_sq_le_sq_mul_of_norm_le hm hf hle⟩
 
-/-- **Lipschitz maps and mean-square integrals.** If `T` is Lipschitz, `‖f i - g‖²` is
-eventually integrable and `∫ ‖f i - g‖² → 0` along `l`, then the Bochner integrals
-`∫ ‖T (f i) - T g‖²` tend to `0`.
+/-- *Lipschitz maps and mean-square integrals.* If {lean}`T` is Lipschitz, $`\|f(i) - g\|^2` is
+eventually integrable and $`\int \|f(i) - g\|^2 \to 0` along {lean}`l`, then the Bochner integrals
+$`\int \|T(f(i)) - T(g)\|^2` tend to $`0`.
 
-The transformed integrands are not asserted to be integrable. Wherever `‖f i - g‖²` is
-integrable they are dominated by `K² ‖f i - g‖²`, so they are eventually integrable as soon as they
-are a.e. strongly measurable (for instance when every `f i` and `g` is). Only then does the
-conclusion say that `T ∘ f i - T ∘ g` tends to `0` in mean square, that is
-`eLpNorm (T ∘ f i - T ∘ g) 2 μ → 0`; a non-integrable integrand gives the junk value `0` instead.
-Even then this is not convergence in the space `L²`: `T ∘ f i` and `T ∘ g` need not be square
-integrable, for instance when `T` is a nonzero constant and `μ` is infinite. -/
+The transformed integrands are not asserted to be integrable. Wherever $`\|f(i) - g\|^2` is
+integrable they are dominated by $`K^2 \|f(i) - g\|^2`, so they are eventually integrable as soon as
+they are a.e. strongly measurable (for instance when every $`f(i)` and {lean}`g` is). Only then does
+the conclusion say that $`T \circ f i - T \circ g` tends to $`0` in mean square, that is
+$`\operatorname{eLpNorm}(T \circ f(i) - T \circ g, 2, \mu) \to 0`; a non-integrable integrand gives
+the junk value $`0` instead. Even then this is not convergence in the space $`L^2`: $`T \circ f i`
+and $`T \circ g` need not be square integrable, for instance when {lean}`T` is a nonzero constant
+and {lean}`μ` is infinite. -/
 theorem _root_.LipschitzWith.tendsto_integral_norm_sub_sq {α ι E F : Type*} [MeasurableSpace α]
     {μ : Measure α} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] {K : ℝ≥0} {T : E → F}
     (hT : LipschitzWith K T) {l : Filter ι} {f : ι → α → E} {g : α → E}
@@ -796,8 +829,8 @@ theorem _root_.LipschitzWith.tendsto_integral_norm_sub_sq {α ι E F : Type*} [M
   simp only [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hT.norm_sub_le _ _) 2
 
-/-- On a finite measure space, the `L¹` norm of an `Lᵖ` function, `1 ≤ p`, is at most
-`μ(univ)^{1 - 1/p}` times its `Lᵖ` norm. -/
+/-- On a finite measure space, the $`L^1` norm of an $`L^p` function, $`1 \le p`, is at most
+$`\mu(\operatorname{univ})^{1 - 1/p}` times its $`L^p` norm. -/
 theorem Lp.integral_norm_le_mul_norm {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [IsFiniteMeasure m] [NormedAddCommGroup F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (f : Lp F p m) :
@@ -812,9 +845,9 @@ theorem Lp.integral_norm_le_mul_norm {alpha F : Type*} [MeasurableSpace alpha]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top (Lp.eLpNorm_ne_top f)
     (ENNReal.rpow_ne_top_of_nonneg hexp (measure_ne_top m _))) h
 
-/-- On a finite measure space, the `L¹` norm of a function in `Lᵖ`, `1 ≤ p`, is at most
-`μ(univ)^{1 - 1/p}` times its `Lᵖ` norm. This is `MeasureTheory.Lp.integral_norm_le_mul_norm`
-for a representative. -/
+/-- On a finite measure space, the $`L^1` norm of a function in $`L^p`, $`1 \le p`, is at most
+$`\mu(\operatorname{univ})^{1 - 1/p}` times its $`L^p` norm. This is
+{name}`MeasureTheory.Lp.integral_norm_le_mul_norm` for a representative. -/
 theorem MemLp.integral_norm_le_mul_eLpNorm {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [IsFiniteMeasure m] [NormedAddCommGroup F] {p : ℝ≥0∞} (hp : 1 ≤ p)
     {f : alpha → F} (hf : MemLp f p m) :
@@ -823,8 +856,9 @@ theorem MemLp.integral_norm_le_mul_eLpNorm {alpha F : Type*} [MeasurableSpace al
   have h := Lp.integral_norm_le_mul_norm (hf.toLp f)
   rwa [integral_congr_ae (hf.coeFn_toLp.mono fun x hx => by rw [hx]), Lp.norm_toLp] at h
 
-/-- On a finite measure space, a function dominated pointwise by `K ‖f‖` for an `Lᵖ` function
-`f`, `1 ≤ p`, has norm of its integral at most `K μ(univ)^{1 - 1/p} ‖f‖`. -/
+/-- On a finite measure space, a function dominated pointwise by $`K \|f\|` for an $`L^p` function
+{lean}`f`, $`1 \le p`, has norm of its integral at most
+$`K \mu(\operatorname{univ})^{1 - 1/p} \|f\|`. -/
 theorem Lp.norm_integral_le_of_ae_norm_le_mul {alpha F G : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [IsFiniteMeasure m] [NormedAddCommGroup F] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : Lp F p m) {g : alpha → G} {K : ℝ}
@@ -850,8 +884,8 @@ theorem Lp.norm_integral_le_of_ae_norm_le_mul {alpha F G : Type*} [MeasurableSpa
     rw [hf0, mul_zero, integral_eq_zero_of_ae hg0]
     simp
 
-/-- For an `L²` function `f` on `t`, the integral of `‖f‖²` over a subset `s ⊆ t` is at most the
-squared `L²` norm of `f`. -/
+/-- For an $`L^2` function {lean}`f` on {lean}`t`, the integral of $`\|f\|^2` over a subset
+$`s \subseteq t` is at most the squared $`L^2` norm of {lean}`f`. -/
 theorem Lp.setIntegral_norm_sq_le_norm_sq {alpha F : Type*} [MeasurableSpace alpha]
     {m : Measure alpha} [NormedAddCommGroup F] {s t : Set alpha} (f : Lp F 2 (m.restrict t))
     (hst : s ⊆ t) : ∫ x in s, ‖f x‖ ^ 2 ∂m ≤ ‖f‖ ^ 2 := by
@@ -859,15 +893,16 @@ theorem Lp.setIntegral_norm_sq_le_norm_sq {alpha F : Type*} [MeasurableSpace alp
   exact setIntegral_mono_set ((Lp.memLp f).integrable_norm_pow two_ne_zero)
     (ae_of_all _ fun _ => by positivity) hst.eventuallySubset
 
-/-- On a finite measure space, a function in `Lᵖ` bounded almost everywhere in norm by `C ≥ 0` has
-`Lᵖ` norm at most `measureUnivNNReal μ ^ p.toReal⁻¹ * C`. -/
+/-- On a finite measure space, a function in $`L^p` bounded almost everywhere in norm by $`C \ge 0`
+has $`L^p` norm at most {lean}`measureUnivNNReal μ ^ p.toReal⁻¹ * C`. -/
 theorem MemLp.norm_toLp_le_of_ae_bound {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
     {μ : Measure α} [IsFiniteMeasure μ] {p : ℝ≥0∞} {f : α → E} (hf : MemLp f p μ) {C : ℝ}
     (hC : 0 ≤ C) (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
     ‖hf.toLp f‖ ≤ measureUnivNNReal μ ^ p.toReal⁻¹ * C :=
   Lp.norm_le_of_ae_bound hC (hf.coeFn_toLp.mp (hfC.mono fun _ hx hxy ↦ hxy ▸ hx))
 
-/-- The cost `‖g‖ + t ‖h‖` of a pair of `Lᵖ` functions, `t ≥ 0`, in terms of `eLpNorm`. -/
+/-- The cost $`\|g\| + t \|h\|` of a pair of $`L^p` functions, $`t \ge 0`, in terms of
+{name}`eLpNorm`. -/
 theorem Lp.ofReal_norm_add_mul_norm {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {p q : ℝ≥0∞} (g : Lp E p μ) (h : Lp E q μ) {t : ℝ} (ht : 0 ≤ t) :
     ENNReal.ofReal (‖g‖ + t * ‖h‖) = eLpNorm g p μ + ENNReal.ofReal t * eLpNorm h q μ := by
@@ -875,8 +910,8 @@ theorem Lp.ofReal_norm_add_mul_norm {α E : Type*} [MeasurableSpace α] {μ : Me
     (mul_nonneg ht ENNReal.toReal_nonneg), ENNReal.ofReal_mul ht,
     ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top g), ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top h)]
 
-/-- A splitting of finite cost `‖f₀‖_{p₀} + t ‖f₁‖_{p₁}`, with `t > 0` and nonzero exponents, is a
-pair of `L^{p₀}` and `L^{p₁}` functions. -/
+/-- A splitting of finite cost $`\|f_0\|_{p_0} + t \|f_1\|_{p_1}`, with $`t > 0` and nonzero
+exponents, is a pair of $`L^{p_0}` and $`L^{p_1}` functions. -/
 theorem memLp_of_eLpNorm_add_mul_ne_top {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {p₀ p₁ : ℝ≥0∞} {f₀ f₁ : α → E} {t : ℝ} (hp₀ : p₀ ≠ 0) (hp₁ : p₁ ≠ 0)
     (ht : 0 < t) (hfin : eLpNorm f₀ p₀ μ + ENNReal.ofReal t * eLpNorm f₁ p₁ μ ≠ ∞) :
@@ -886,8 +921,8 @@ theorem memLp_of_eLpNorm_add_mul_ne_top {α E : Type*} [MeasurableSpace α] {μ 
     (memLp_iff_eLpNorm_of_ne_zero hp₁).2 (lt_top_iff_ne_top.2 fun htop => hfin₁ ?_)⟩
   rw [htop, ENNReal.mul_top (by simpa using ht)]
 
-/-- An `eLpNorm` bound `‖g‖_q ≤ B ‖u‖_p`, with `u` a representative of `v ∈ Lᵖ`, is the norm
-bound `‖g‖ ≤ B ‖v‖` with `g` read in `L^q`. -/
+/-- An {name}`eLpNorm` bound $`\|g\|_q \le B \|u\|_p`, with {lean}`u` a representative of
+$`v \in L^p`, is the norm bound $`\|g\| \le B \|v\|` with {lean}`g` read in $`L^q`. -/
 theorem MemLp.norm_toLp_le_of_eLpNorm_le {α β E F : Type*} [MeasurableSpace α]
     [MeasurableSpace β] [NormedAddCommGroup E] [NormedAddCommGroup F] {μ : Measure α}
     {ν : Measure β} {p q : ℝ≥0∞} {g : β → F} (hg : MemLp g q ν) {u : α → E} {v : Lp E p μ}
@@ -898,8 +933,8 @@ theorem MemLp.norm_toLp_le_of_eLpNorm_le {α β E F : Type*} [MeasurableSpace α
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top
     ((eLpNorm_congr_ae hv).trans_ne (Lp.eLpNorm_ne_top v))) h
 
-/-- A bound `‖g‖_p ≤ K ‖f‖_p` with `‖f‖_p ≤ N` puts `g` in `Lᵖ` for `p ≠ 0`, with `‖g‖_p ≤ K N`
-as a real number. -/
+/-- A bound $`\|g\|_p \le K \|f\|_p` with $`\|f\|_p \le N` puts {lean}`g` in $`L^p` for $`p \ne 0`,
+with $`\|g\|_p \le K N` as a real number. -/
 theorem memLp_and_toReal_eLpNorm_le_of_eLpNorm_le_mul {α ε ε' : Type*} [MeasurableSpace α]
     [TopologicalSpace ε] [ENorm ε] [TopologicalSpace ε'] [ENorm ε'] {μ : Measure α} {p : ℝ≥0∞}
     [NeZero p] {g : α → ε} {f : α → ε'} {K : ℝ≥0} {N : ℝ} (hN : 0 ≤ N)
@@ -911,7 +946,7 @@ theorem memLp_and_toReal_eLpNorm_le_of_eLpNorm_le_mul {α ε ε' : Type*} [Measu
   exact ⟨(memLp_iff_eLpNorm_of_ne_zero (NeZero.ne p)).2 (h.trans_lt ENNReal.ofReal_lt_top),
     ENNReal.toReal_le_of_le_ofReal (by positivity) h⟩
 
-/-- An almost everywhere limit of functions bounded by `C < ∞` in `Lᵖ` is in `Lᵖ`. -/
+/-- An almost everywhere limit of functions bounded by $`C < \infty` in $`L^p` is in $`L^p`. -/
 theorem memLp_of_ae_tendsto_of_eLpNorm_le {α ι V : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup V] {u : Filter ι} [u.NeBot] [u.IsCountablyGenerated] {p : ℝ≥0∞}
     {f : ι → α → V} {g : α → V} {C : ℝ≥0∞} (hp : p ≠ 0) (hC : C ≠ ∞)
@@ -927,8 +962,9 @@ section Restrict
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F] {g : X → F}
   {s t : Set X}
 
-/-- For a function `g` in `L²(U)` and `ball z R ⊆ U`, the `L²` mass `∫_{B(z, t) ∩ H} ‖g‖²` is
-nondecreasing in the radius `t ≤ R`, for any set `H`. -/
+/-- For a function {lean}`g` in $`L^2(U)` and $`\operatorname{ball}(z, R) \subseteq U`, the $`L^2`
+mass $`\int_{B(z, t) \cap H} \|g\|^2` is nondecreasing in the radius $`t \le R`, for any set
+{lean}`H`. -/
 theorem MemLp.monotoneOn_setIntegral_ball_inter_norm_sq [PseudoMetricSpace X] {U H : Set X}
     {z : X} {R : ℝ} (hg : MemLp g 2 (μ.restrict U)) (hball : Metric.ball z R ⊆ U) :
     MonotoneOn (fun t => ∫ x in Metric.ball z t ∩ H, ‖g x‖ ^ 2 ∂μ) (Set.Iic R) :=
@@ -938,8 +974,8 @@ theorem MemLp.monotoneOn_setIntegral_ball_inter_norm_sq [PseudoMetricSpace X] {U
     (ae_of_all _ fun _ => by positivity)
     (Set.inter_subset_inter_left _ (Metric.ball_subset_ball hst)).eventuallySubset
 
-/-- The integral over `t` of a positive power of the norm of `1_s g` is the integral of the
-same power of `‖g‖` over `t ∩ s`. -/
+/-- The integral over {lean}`t` of a positive power of the norm of $`1_s g` is the integral of the
+same power of $`\|g\|` over $`t \cap s`. -/
 theorem setIntegral_norm_indicator_pow (hs : MeasurableSet s) (g : X → F) {p : ℕ} (hp : p ≠ 0) :
     ∫ x in t, ‖s.indicator g x‖ ^ p ∂μ = ∫ x in t ∩ s, ‖g x‖ ^ p ∂μ := by
   rw [← setIntegral_indicator hs]
@@ -947,9 +983,9 @@ theorem setIntegral_norm_indicator_pow (hs : MeasurableSet s) (g : X → F) {p :
   ext x
   by_cases hx : x ∈ s <;> simp [hx, hp]
 
-/-- On a set `s` of finite measure, a function in `Lᵖ(s)`, `1 ≤ p < ∞`, bounded almost
-everywhere on `s` by `M` has `Lᵖ(s)` norm at most `μ(s)^{1/p} M`. Unlike
-`MeasureTheory.Lp.norm_le_of_ae_bound`, no sign condition on `M` is needed. -/
+/-- On a set {lean}`s` of finite measure, a function in $`L^p(s)`, $`1 \le p < \infty`, bounded
+almost everywhere on {lean}`s` by {lean}`M` has $`L^p(s)` norm at most $`\mu(s)^{1/p} M`. Unlike
+{name}`MeasureTheory.Lp.norm_le_of_ae_bound`, no sign condition on {lean}`M` is needed. -/
 theorem MemLp.norm_toLp_le_measureReal_rpow_mul {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     (hs : μ s ≠ ⊤) (hg : MemLp g p (μ.restrict s)) {M : ℝ}
     (hgM : ∀ᵐ x ∂μ.restrict s, ‖g x‖ ≤ M) :
@@ -967,12 +1003,12 @@ theorem MemLp.norm_toLp_le_measureReal_rpow_mul {p : ℝ≥0∞} [Fact (1 ≤ p)
     have h := hg.norm_toLp_le_of_ae_bound ((norm_nonneg _).trans hx) hgM
     rwa [← measureReal_restrict_apply_univ]
 
-/-- **An `Lᵖ` bound from a uniform bound on a set of finite measure.** An `Lᵖ(μ)` class, for any
-exponent `p`, `∞` included, represented by a function bounded by `M ≥ 0` and vanishing off a set
-`s` of finite measure has norm at most `μ(s)^{1/p} M`. This is the analogue on the whole space of
-`MeasureTheory.MemLp.norm_toLp_le_measureReal_rpow_mul`, which bounds classes in `Lᵖ(s)` for
-`p < ∞` only and needs no sign condition on `M`; for `p = ∞` that sign condition cannot be dropped
-when `μ s = 0`. -/
+/-- *An $`L^p` bound from a uniform bound on a set of finite measure.* An $`L^p(\mu)` class, for any
+exponent {lean}`p`, $`\infty` included, represented by a function bounded by $`M \ge 0` and
+vanishing off a set {lean}`s` of finite measure has norm at most $`\mu(s)^{1/p} M`. This is the
+analogue on the whole space of {name}`MeasureTheory.MemLp.norm_toLp_le_measureReal_rpow_mul`, which
+bounds classes in $`L^p(s)` for $`p < \infty` only and needs no sign condition on {lean}`M`; for
+$`p = \infty` that sign condition cannot be dropped when {lean}`μ s = 0`. -/
 theorem Lp.norm_le_of_ae_eq_of_forall_norm_le {p : ℝ≥0∞} (hs : μ s ≠ ∞)
     {f : Lp F p μ} (hfg : f =ᵐ[μ] g) {M : ℝ} (hM : 0 ≤ M) (hgM : ∀ x, ‖g x‖ ≤ M)
     (hgs : ∀ x ∉ s, g x = 0) :
@@ -990,9 +1026,10 @@ theorem Lp.norm_le_of_ae_eq_of_forall_norm_le {p : ℝ≥0∞} (hs : μ s ≠ �
     _ = μ.real s ^ p.toReal⁻¹ * M := by
         rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ENNReal.toReal_ofReal hM, measureReal_def]
 
-/-- **Gluing `Lᵖ` classes along a finite cover.** For `1 ≤ p`, let finitely many sets `u i` cover
-`s`. If each `f i ∈ Lᵖ(u i)` agrees almost everywhere on `u i` with one function `g`, then some
-class in `Lᵖ(s)` agrees almost everywhere on `s` with `g` and has norm at most `∑ᵢ ‖f i‖`. -/
+/-- *Gluing $`L^p` classes along a finite cover.* For $`1 \le p`, let finitely many sets $`u(i)`
+cover {lean}`s`. If each $`f i \in L^p(u i)` agrees almost everywhere on $`u(i)` with one function
+{lean}`g`, then some class in $`L^p(s)` agrees almost everywhere on {lean}`s` with {lean}`g` and has
+norm at most $`\sum_i \|f(i)\|`. -/
 theorem Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion {ι : Type*} [Fintype ι] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {u : ι → Set X} (hs : s ⊆ ⋃ i, u i) (f : ∀ i, Lp F p (μ.restrict (u i)))
     (hf : ∀ i, f i =ᵐ[μ.restrict (u i)] g) :
@@ -1008,9 +1045,10 @@ theorem Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion {ι : Type*} [Fintype ι] {
   exact ENNReal.toReal_mono (ENNReal.sum_ne_top.2 fun i _ => (hg i).eLpNorm_ne_top)
     (eLpNorm_restrict_le_sum_of_subset_iUnion g Fact.out hs)
 
-/-- An `Lʳ` bound for a function vanishing off a measurable set `s`: if `‖f‖ ≤ c₁ ‖g₁‖ + c₂ ‖g₂‖`
-on `s` with `c₁, c₂ ≥ 0` and `g₁, g₂ ∈ Lʳ(s)`, then `f ∈ Lʳ` with
-`‖f‖_r ≤ c₁ ‖g₁‖_{r,s} + c₂ ‖g₂‖_{r,s}`. -/
+/-- An $`L^r` bound for a function vanishing off a measurable set {lean}`s`: if
+$`\|f\| \le c_1 \|g_1\| + c_2 \|g_2\|` on {lean}`s` with $`c_1, c_2 \ge 0` and
+$`g_1, g_2 \in L^r(s)`, then $`f \in L^r` with $`\|f\|_r \le c_1 \|g_1\|_{r,s} + c_2 \|g_2\|_{r,s}`.
+-/
 theorem memLp_and_eLpNorm_le_of_norm_le_add {G₁ G₂ : Type*} [NormedAddCommGroup G₁]
     [NormedAddCommGroup G₂] (hs : MeasurableSet s) {r : ℝ≥0∞} (hr : 1 ≤ r) {f : X → F}
     {g₁ : X → G₁} {g₂ : X → G₂} {c₁ c₂ : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂)
@@ -1043,8 +1081,8 @@ section Smul
 
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [NormedAddCommGroup F]
 
-/-- **Multiplication by a bounded function.** If `‖ψ‖ ≤ C` almost everywhere and `v = ψ • u`
-almost everywhere for `u, v ∈ Lᵖ`, then `‖v‖ ≤ C ‖u‖`. -/
+/-- *Multiplication by a bounded function.* If $`\|\psi\| \le C` almost everywhere and
+$`v = \psi \cdot u` almost everywhere for $`u, v \in L^p`, then $`\|v\| \le C \|u\|`. -/
 theorem Lp.norm_le_mul_norm_of_ae_eq_smul {𝕜 : Type*} [SeminormedAddGroup 𝕜] [SMulZeroClass 𝕜 F]
     [IsBoundedSMul 𝕜 F] {p : ℝ≥0∞} {ψ : X → 𝕜} {C : ℝ} (hC : ∀ᵐ x ∂μ, ‖ψ x‖ ≤ C)
     {u v : Lp F p μ} (hv : v =ᵐ[μ] fun x ↦ ψ x • u x) :
@@ -1054,8 +1092,8 @@ theorem Lp.norm_le_mul_norm_of_ae_eq_smul {𝕜 : Type*} [SeminormedAddGroup �
   rw [hx]
   exact (norm_smul_le _ _).trans (mul_le_mul_of_nonneg_right hCx (norm_nonneg _))
 
-/-- The `Lᵖ` seminorm of `t ↦ f t • x`, for a scalar function `f` and a fixed vector `x`, is the
-`Lᵖ` seminorm of `f` times `‖x‖`. -/
+/-- The $`L^p` seminorm of $`t \mapsto f t \cdot x`, for a scalar function {lean}`f` and a fixed
+vector {lean}`x`, is the $`L^p` seminorm of {lean}`f` times $`\|x\|`. -/
 theorem eLpNorm_smul_const {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedSpace 𝕜 F] (f : X → 𝕜) (x : F) (p : ℝ≥0∞) (μ : Measure X) :
     eLpNorm (fun t ↦ f t • x) p μ = eLpNorm f p μ * ‖x‖ₑ := by
@@ -1066,8 +1104,9 @@ theorem eLpNorm_smul_const {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Comple
   · rw [eLpNorm_of_not_aestronglyMeasurable hf, eLpNorm_of_not_aestronglyMeasurable
       (mt (aestronglyMeasurable_smul_const_iff hx).1 hf), ENNReal.top_mul (eNorm_ne_zero.2 hx)]
 
-/-- **Weighted seminorms are subadditive on `Lᵖ`.** For any weight `w` and `1 ≤ p`, the classes
-`g, h ∈ Lᵖ` satisfy `‖w (g + h)‖_p ≤ ‖w g‖_p + ‖w h‖_p`, where either side may be infinite. -/
+/-- *Weighted seminorms are subadditive on $`L^p`.* For any weight {lean}`w` and $`1 \le p`, the
+classes $`g, h \in L^p` satisfy $`\|w (g + h)\|_p \le \|w g\|_p + \|w h\|_p`, where either side may
+be infinite. -/
 theorem Lp.eLpNorm_smul_add_le {R : Type*} [Monoid R] [DistribMulAction R F] {p : ℝ≥0∞}
     (hp : 1 ≤ p) (w : X → R) (g h : Lp F p μ) :
     eLpNorm (fun x ↦ w x • (g + h) x) p μ ≤
@@ -1075,16 +1114,16 @@ theorem Lp.eLpNorm_smul_add_le {R : Type*} [Monoid R] [DistribMulAction R F] {p 
   rw [eLpNorm_congr_ae ((Lp.coeFn_add g h).mono fun x hx ↦ by rw [hx, Pi.add_apply, smul_add])]
   exact eLpNorm_add_le hp
 
-/-- **Weighted seminorms are invariant under negation on `Lᵖ`.** For any weight `w`, the class
-`g ∈ Lᵖ` satisfies `‖w (-g)‖_p = ‖w g‖_p`. -/
+/-- *Weighted seminorms are invariant under negation on $`L^p`.* For any weight {lean}`w`, the class
+$`g \in L^p` satisfies $`\|w (-g)\|_p = \|w g\|_p`. -/
 theorem Lp.eLpNorm_smul_neg {R : Type*} [Monoid R] [DistribMulAction R F] {p : ℝ≥0∞}
     (w : X → R) (g : Lp F p μ) :
     eLpNorm (fun x ↦ w x • (-g) x) p μ = eLpNorm (fun x ↦ w x • g x) p μ := by
   rw [eLpNorm_congr_ae ((Lp.coeFn_neg g).mono fun x hx ↦ by rw [hx, Pi.neg_apply, smul_neg])]
   exact eLpNorm_neg (fun x ↦ w x • g x) p μ
 
-/-- **Weighted seminorms of scalar multiples on `Lᵖ`.** For any weight `w` and scalar `a`, the
-class `g ∈ Lᵖ` satisfies `‖w (a g)‖_p = ‖a‖ ‖w g‖_p`. -/
+/-- *Weighted seminorms of scalar multiples on $`L^p`.* For any weight {lean}`w` and scalar
+{lean}`a`, the class $`g \in L^p` satisfies $`\|w (a g)\|_p = \|a\| \|w g\|_p`. -/
 theorem Lp.eLpNorm_smul_const_smul {R 𝕜 : Type*} [Monoid R] [DistribMulAction R F]
     [NormedDivisionRing 𝕜] [Module 𝕜 F] [NormSMulClass 𝕜 F] [SMulCommClass R 𝕜 F] {p : ℝ≥0∞}
     (w : X → R) (a : 𝕜) (g : Lp F p μ) :
@@ -1092,9 +1131,9 @@ theorem Lp.eLpNorm_smul_const_smul {R 𝕜 : Type*} [Monoid R] [DistribMulAction
   rw [eLpNorm_congr_ae (g := a • fun x ↦ w x • g x) ((Lp.coeFn_smul a g).mono fun x hx ↦ by
     rw [hx, Pi.smul_apply, Pi.smul_apply, smul_comm]), eLpNorm_const_smul]
 
-/-- **Weighted seminorms of finite sums on `Lᵖ`.** For any weight `w` and `1 ≤ p`, the classes
-`gᵢ ∈ Lᵖ` and multiplicities `Cᵢ ∈ ℕ` satisfy `‖w (∑ᵢ Cᵢ gᵢ)‖_p ≤ ∑ᵢ Cᵢ ‖w gᵢ‖_p`, where either
-side may be infinite. -/
+/-- *Weighted seminorms of finite sums on $`L^p`.* For any weight {lean}`w` and $`1 \le p`, the
+classes $`g_i \in L^p` and multiplicities $`C_i \in \mathbb{N}` satisfy
+$`\|w (\sum_i C_i g_i)\|_p \le \sum_i C_i \|w g_i\|_p`, where either side may be infinite. -/
 theorem Lp.eLpNorm_smul_sum_nsmul_le {R ι : Type*} [Monoid R] [DistribMulAction R F]
     {p : ℝ≥0∞} (hp : 1 ≤ p) (w : X → R) (s : Finset ι) (C : ι → ℕ) (g : ι → Lp F p μ) :
     eLpNorm (fun x ↦ w x • (∑ i ∈ s, C i • g i) x) p μ ≤
@@ -1115,8 +1154,8 @@ section IntegralRpow
 
 variable {α 𝕜 : Type*} {mα : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜]
 
-/-- For `0 < q < ∞`, the `q`-th power of the `L^q` norm of `f` is the norm of the integral of
-`‖f‖ ^ q`. -/
+/-- For $`0 < q < \infty`, the {lean}`q`-th power of the $`L^q` norm of {lean}`f` is the norm of the
+integral of $`\|f\|^q`. -/
 theorem MemLp.eLpNorm_rpow_toReal_eq_enorm_integral {V : Type*} [NormedAddCommGroup V]
     {f : α → V} {q : ℝ≥0∞} (hf : MemLp f q μ) (hq0 : q ≠ 0) (hq : q ≠ ∞) :
     eLpNorm f q μ ^ q.toReal = ‖∫ x, ((‖f x‖ ^ q.toReal : ℝ) : 𝕜) ∂μ‖ₑ := by
@@ -1127,7 +1166,7 @@ theorem MemLp.eLpNorm_rpow_toReal_eq_enorm_integral {V : Type*} [NormedAddCommGr
     (Real.rpow_nonneg hI _) hr.le, Real.rpow_inv_rpow hI hr.ne', integral_ofReal, ← ofReal_norm,
     RCLike.norm_ofReal, abs_of_nonneg hI]
 
-/-- For `0 < p`, a function with `‖f‖_p ≤ B < ∞` has `∫ ‖f‖ ^ p ≤ B ^ p`. -/
+/-- For $`0 < p`, a function with $`\|f\|_p \le B < \infty` has $`\int \|f\|^p \le B^p`. -/
 theorem integral_norm_rpow_le_toReal_rpow_of_eLpNorm_le {V : Type*} [NormedAddCommGroup V]
     {f : α → V} {p : ℝ} (hp : 0 < p) {B : ℝ≥0∞} (hB : B ≠ ∞)
     (hfB : eLpNorm f (ENNReal.ofReal p) μ ≤ B) : ∫ x, ‖f x‖ ^ p ∂μ ≤ B.toReal ^ p := by
@@ -1139,11 +1178,12 @@ theorem integral_norm_rpow_le_toReal_rpow_of_eLpNorm_le {V : Type*} [NormedAddCo
   calc ∫ x, ‖f x‖ ^ p ∂μ = ((∫ x, ‖f x‖ ^ p ∂μ) ^ p⁻¹) ^ p := (Real.rpow_inv_rpow hI hp.ne').symm
     _ ≤ B.toReal ^ p := Real.rpow_le_rpow (by positivity) hfB hp.le
 
-/-- An integrable majorant of the difference of the `p`th powers of two norms, with
-nonpositive integral, yields the corresponding `Lᵖ` bound when the majorization holds
-almost everywhere, `f` belongs to `Lᵖ`, and `g` is a.e. strongly measurable. The exponent
-is finite; zero is allowed, where the seminorm vanishes. The moment comparison is extracted
-from `TauCeti.ZigzagConcave.eLpNorm_paleyWalshProcess_le`. -/
+/-- An integrable majorant of the difference of the {lean}`p`th powers of two norms, with
+nonpositive integral, yields the corresponding $`L^p` bound when the majorization holds almost
+everywhere, {lean}`f` belongs to $`L^p`, and {lean}`g` is a.e. strongly measurable. The exponent is
+finite; zero is allowed, where the seminorm vanishes. The moment comparison is extracted from
+{name (scope := "TauCeti.Probability.Martingale.Burkholder.PaleyWalsh")}`TauCeti.ZigzagConcave.eLpNorm_paleyWalshProcess_le`.
+-/
 theorem MemLp.eLpNorm_le_mul_of_ae_le_majorant_of_integral_nonpos
     {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
     {f : α → E} {g : α → F} {p : ℝ≥0∞}
@@ -1183,8 +1223,9 @@ section OperatorNorm
 variable {α 𝕜 E F : Type*} [MeasurableSpace α] {μ : Measure α} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- On a σ-finite measure space, every nonnegative `c < ‖A‖` is witnessed by a single vector
-`u : E` and a measurable set `t` with `0 < μ t < ∞` on which `c * ‖u‖ < ‖A x u‖`. -/
+/-- On a σ-finite measure space, every nonnegative $`c < \|A\|` is witnessed by a single vector
+$`u : E` and a measurable set $`t` with $`0 < \mu t < \infty` on which
+$`c \cdot \|u\| < \|A(x)(u)\|`. -/
 theorem Lp.exists_measurableSet_mul_norm_lt_norm_apply_measure_lt_top [SigmaFinite μ]
     (A : Lp (E →L[𝕜] F) ∞ μ) {c : ℝ} (hc_nonneg : 0 ≤ c) (hc_lt : c < ‖A‖) :
     ∃ (u : E) (t : Set α), MeasurableSet t ∧ (∀ x ∈ t, c * ‖u‖ < ‖A x u‖) ∧ 0 < μ t ∧ μ t < ∞ := by
@@ -1221,9 +1262,10 @@ section Inv
 
 variable {α 𝕜 : Type*} [MeasurableSpace α] [NormedDivisionRing 𝕜] {μ : Measure α}
 
-/-- If an almost-everywhere strongly measurable function `f : α → 𝕜` into a normed division ring
-satisfies `ε ≤ ‖f x‖` almost everywhere for some `ε > 0`, then its pointwise inverse `x ↦ (f x)⁻¹`
-is essentially bounded (`MemLp · ∞ μ`). -/
+/-- If an almost-everywhere strongly measurable function $`f : \alpha \to \mathbb{k}` into a normed
+division ring satisfies $`\varepsilon \le \|f x\|` almost everywhere for some $`\varepsilon > 0`,
+then its pointwise inverse $`x \mapsto (f x)^{-1}` is essentially bounded
+($`\operatorname{MemLp}(\cdot, \infty, \mu)`). -/
 theorem memLp_top_inv_of_ae_le_norm {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) {ε : ℝ}
     (hε : 0 < ε) (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x‖) :
     MemLp (fun x ↦ (f x)⁻¹) ∞ μ := by
@@ -1232,9 +1274,10 @@ theorem memLp_top_inv_of_ae_le_norm {f : α → 𝕜} (hf : AEStronglyMeasurable
   rw [norm_inv]
   exact inv_anti₀ hε hx
 
-/-- If an almost-everywhere strongly measurable function `f : α → 𝕜` into a normed division ring
-satisfies `ε ≤ ‖f x - z‖` almost everywhere for some `ε > 0`, then `x ↦ (z - f x)⁻¹` is
-essentially bounded (`MemLp · ∞ μ`). -/
+/-- If an almost-everywhere strongly measurable function $`f : \alpha \to \mathbb{k}` into a normed
+division ring satisfies $`\varepsilon \le \|f x - z\|` almost everywhere for some
+$`\varepsilon > 0`, then $`x \mapsto (z - f x)^{-1}` is essentially bounded
+($`\operatorname{MemLp}(\cdot, \infty, \mu)`). -/
 theorem memLp_top_inv_sub_of_ae_le_norm_sub {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) {z : 𝕜}
     {ε : ℝ} (hε : 0 < ε) (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x - z‖) :
     MemLp (fun x ↦ (z - f x)⁻¹) ∞ μ :=

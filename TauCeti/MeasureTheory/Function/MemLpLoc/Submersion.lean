@@ -9,23 +9,29 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import TauCeti.MeasureTheory.Function.MemLpLoc
 import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.MeasureTheory.Function.MemLpLoc.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `Lᵖ` classes under submersions
+# Local $`L^p` classes under submersions
 
-Let `E₀` and `E` be finite-dimensional real normed spaces with additive Haar measures, `Ω ⊆ E`, and
-`θ : E₀ → E` a `C¹` map on an open set `Ω₀ ⊆ E₀` with surjective derivative at every point of
-`Ω₀` and `θ(Ω₀) ⊆ Ω`. Precomposition with `θ` maps the local `Lᵖ` class of `Ω` into that of `Ω₀`
-(`TauCeti.MemLpLoc.comp_contDiffOn_of_surjective_fderiv`). A submersion need not be injective or
-proper, and `E₀` and `E` may have different dimensions.
+Let $`E_0` and $`E` be finite-dimensional real normed spaces with additive Haar measures,
+$`\Omega \subseteq E`, and $`\theta : E_0 \to E` a $`C^1` map on an open set
+$`\Omega_0 \subseteq E_0` with surjective derivative at every point of $`\Omega_0` and
+$`\theta(\Omega_0) \subseteq \Omega`. Precomposition with $`\theta` maps the local $`L^p` class of
+$`\Omega` into that of $`\Omega_0`
+({forward}`TauCeti.MemLpLoc.comp_contDiffOn_of_surjective_fderiv`). A submersion need not be
+injective or proper, and $`E_0` and $`E` may have different dimensions.
 
-The proof first treats a surjective linear map `A` (`TauCeti.MemLpLoc.comp_surjective`): it is
-the first coordinate of the linear equivalence `ContinuousLinearMap.linearCoord`, so the claim
-follows from the first projection (`TauCeti.MemLpLoc.comp_fst`) and a linear change of variables
-(`ContinuousLinearEquiv.memLpLoc_comp_right_iff`). Near each point a submersion is `A ∘ Ψ` for a
-`C¹` map `Ψ` with invertible derivative (`ContDiffOn.exists_straightening_of_surjective_fderiv`),
-which is a change of variables (`TauCeti.MemLpLoc.comp_contDiffOn_diffeo`), and membership is local
-(`TauCeti.memLpLoc_iff_locally`).
+The proof first treats a surjective linear map $`A` ({forward}`TauCeti.MemLpLoc.comp_surjective`):
+it is the first coordinate of the linear equivalence {name}`ContinuousLinearMap.linearCoord`, so the
+claim follows from the first projection ({name}`TauCeti.MemLpLoc.comp_fst`) and a linear change of
+variables ({name}`ContinuousLinearEquiv.memLpLoc_comp_right_iff`). Near each point a submersion is
+$`A \circ \Psi` for a $`C^1` map $`\Psi` with invertible derivative
+({name}`ContDiffOn.exists_straightening_of_surjective_fderiv`), which is a change of variables
+({name}`TauCeti.MemLpLoc.comp_contDiffOn_diffeo`), and membership is local
+({name}`TauCeti.memLpLoc_iff_locally`).
 -/
 
 public section
@@ -41,8 +47,9 @@ variable {E₀ E F : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [Fi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] {p : ℝ≥0∞} {u : E → F}
 
-/-- **Local `Lᵖ` pullback along a surjective linear map.** If `u` is locally `Lᵖ` on `Ω` and
-`A : E₀ → E` is a surjective linear map, then `u ∘ A` is locally `Lᵖ` on `A⁻¹ Ω`. -/
+/-- *Local $`L^p` pullback along a surjective linear map.* If {lean}`u` is locally $`L^p` on
+{lean}`Ω` and $`A : E_0 \to E` is a surjective linear map, then $`u \circ A` is locally $`L^p` on
+$`A^{-1} \Omega`. -/
 theorem MemLpLoc.comp_surjective {Ω : Set E} (hu : MemLpLoc p Ω u μ) {A : E₀ →L[ℝ] E}
     (hA : Function.Surjective A) : MemLpLoc p (A ⁻¹' Ω) (u ∘ A) μ₀ := by
   have hp := hu.comp_fst (ν := (Measure.addHaar : Measure (A : E₀ →ₗ[ℝ] E).ker))
@@ -54,9 +61,10 @@ theorem MemLpLoc.comp_surjective {Ω : Set E} (hu : MemLpLoc p Ω u μ) {A : E�
   · ext x
     simp
 
-/-- **Local `Lᵖ` pullback by a `C¹` submersion.** If `u` is locally `Lᵖ` on `Ω` and `θ` is `C¹` on
-an open set `Ω₀`, with surjective derivative at every point of `Ω₀`, and maps `Ω₀` into `Ω`, then
-`u ∘ θ` is locally `Lᵖ` on `Ω₀`. -/
+/-- *Local $`L^p` pullback by a $`C^1` submersion.* If {lean}`u` is locally $`L^p` on {lean}`Ω` and
+{lean}`θ` is $`C^1` on an open set {lean}`Ω₀`, with surjective derivative at every point of
+{lean}`Ω₀`, and maps {lean}`Ω₀` into {lean}`Ω`, then $`u \circ \theta` is locally $`L^p` on
+{lean}`Ω₀`. -/
 theorem MemLpLoc.comp_contDiffOn_of_surjective_fderiv {Ω : Set E} {Ω₀ : Opens E₀} {θ : E₀ → E}
     (hu : MemLpLoc p Ω u μ) (hθ : ContDiffOn ℝ 1 θ Ω₀)
     (hsurj : ∀ x ∈ (Ω₀ : Set E₀), Function.Surjective (fderiv ℝ θ x)) (hmaps : MapsTo θ Ω₀ Ω) :

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 
+set_option doc.verso true
+
 /-!
 # Measurability of Gram–Schmidt orthogonalization
 
@@ -17,8 +19,8 @@ linearly dependent families. Unlike continuity, measurability needs no independe
 hypothesis: scalar inversion is Borel measurable even at zero. This permits measurable
 orthogonal projections onto spans of families whose rank varies.
 
-The constructions are Mathlib's `InnerProductSpace.gramSchmidt` and
-`InnerProductSpace.gramSchmidtNormed`, with their existing zero-vector convention.
+The constructions are Mathlib's {name}`InnerProductSpace.gramSchmidt` and
+{name}`InnerProductSpace.gramSchmidtNormed`, with their existing zero-vector convention.
 -/
 
 public section

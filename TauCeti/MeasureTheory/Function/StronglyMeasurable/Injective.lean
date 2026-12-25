@@ -9,12 +9,14 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Recovering strong measurability through injective operators
 
 A continuous injection from a Polish space into a metrizable space detects strong
 measurability and almost everywhere strong measurability. The inverse need not be continuous:
-Mathlib's Lusin–Souslin theorem `Continuous.measurableEmbedding` supplies its measurability.
+Mathlib's Lusin–Souslin theorem {name}`Continuous.measurableEmbedding` supplies its measurability.
 
 For a continuous linear operator, it suffices that the operator be injective on a complete
 separable supporting subspace. The subspace need contain the function's values only almost
@@ -24,7 +26,7 @@ complete.
 
 ## References
 
-* Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces*, Volume I,
+* Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces_, Volume I,
   Example 1.1.26, pp. 11–12.
 -/
 
@@ -60,7 +62,7 @@ variable {α 𝕜 X Y : Type*} [MeasurableSpace α] [NontriviallyNormedField �
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   {μ : Measure α} {f : α → X}
 
-/-- An operator injective on a complete separable subspace containing the range of `f`
+/-- An operator injective on a complete separable subspace containing the range of {lean}`f`
 detects strong measurability. Completeness is required only of the supporting subspace. -/
 theorem stronglyMeasurable_comp_iff_of_injOn (T : X →L[𝕜] Y) (E : Submodule 𝕜 X)
     [CompleteSpace E] [SeparableSpace E] (hinj : Set.InjOn T E)
@@ -73,7 +75,7 @@ theorem stronglyMeasurable_comp_iff_of_injOn (T : X →L[𝕜] Y) (E : Submodule
     ((T.comp E.subtypeL).continuous.stronglyMeasurable_comp_iff_of_injective hT).1 h
   exact continuous_subtypeVal.comp_stronglyMeasurable hg
 
-/-- An operator injective on a complete separable subspace containing the values of `f`
+/-- An operator injective on a complete separable subspace containing the values of {lean}`f`
 almost everywhere detects a.e. strong measurability. -/
 theorem aestronglyMeasurable_comp_iff_of_injOn (T : X →L[𝕜] Y) (E : Submodule 𝕜 X)
     [CompleteSpace E] [SeparableSpace E] (hinj : Set.InjOn T E)
@@ -107,7 +109,7 @@ theorem finStronglyMeasurable_comp_iff_of_injOn (T : X →L[𝕜] Y) (E : Submod
   simp only [finStronglyMeasurable_iff_stronglyMeasurable_and_exists_set_sigmaFinite,
     T.stronglyMeasurable_comp_iff_of_injOn E hinj hf, Function.comp_apply, hzero]
 
-/-- An operator injective on a complete separable subspace containing the values of `f`
+/-- An operator injective on a complete separable subspace containing the values of {lean}`f`
 almost everywhere detects a.e. finite strong measurability for arbitrary measures. -/
 theorem aefinStronglyMeasurable_comp_iff_of_injOn (T : X →L[𝕜] Y) (E : Submodule 𝕜 X)
     [CompleteSpace E] [SeparableSpace E] (hinj : Set.InjOn T E)

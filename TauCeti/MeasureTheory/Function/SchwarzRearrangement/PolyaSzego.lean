@@ -22,85 +22,95 @@ import TauCeti.Analysis.Normed.Group.Lipschitz
 import TauCeti.MeasureTheory.Function.Coarea.Critical
 import TauCeti.MeasureTheory.Function.Monotone
 import TauCeti.MeasureTheory.Integral.ReciprocalWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pólya–Szegő inequality for Lipschitz functions
 
-Let `h` be a real Lipschitz function on a finite-dimensional real inner product space `E` equipped
-with an additive Haar measure `μ`, and let `h*` be the real Schwarz rearrangement of its positive
-part. For every convex `Φ` on `[0, ∞)` with `Φ 0 ≤ 0`,
+Let $`h` be a real Lipschitz function on a finite-dimensional real inner product space $`E` equipped
+with an additive Haar measure $`\mu`, and let $`h^*` be the real Schwarz rearrangement of its
+positive part. For every convex $`\Phi` on $`[0, \infty)` with $`\Phi 0 \le 0`,
 
-`∫⁻ x, ENNReal.ofReal (Φ ‖fderiv ℝ h* x‖) ∂μ ≤ ∫⁻ x, ENNReal.ofReal (Φ ‖fderiv ℝ h x‖) ∂μ`
+$`\int^{-} \operatorname{ofReal}(\Phi(\|\operatorname{fderiv}(\mathbb{R}, h^*)(x)\|))\, d\mu \le \int^{-} \operatorname{ofReal}(\Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|))\, d\mu`
 
-(`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`), with no sign,
-decay, monotonicity, or positive-dimension restrictions, as extended nonnegative integrals of the
-positive part of `Φ`. Gradients are the totalized Fréchet derivatives, which agree almost everywhere
-with the Rademacher gradients of these Lipschitz functions. The case `Φ(s) = s` is the `L¹`
-comparison of gradients (`LipschitzWith.lintegral_enorm_fderiv_toReal_schwarzRearrangement_le`).
-When `Φ` is also nondecreasing with `Φ 0 = 0`, integrability of `x ↦ Φ ‖fderiv ℝ h x‖` under `μ`
-transfers to `h*` (`LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement`) with the
+({forward}`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`), with no
+sign, decay, monotonicity, or positive-dimension restrictions, as extended nonnegative integrals of
+the positive part of $`\Phi`. Gradients are the totalized Fréchet derivatives, which agree almost
+everywhere with the Rademacher gradients of these Lipschitz functions. The case $`\Phi(s) = s` is
+the $`L^1` comparison of gradients
+({forward}`LipschitzWith.lintegral_enorm_fderiv_toReal_schwarzRearrangement_le`). When $`\Phi` is
+also nondecreasing with $`\Phi 0 = 0`, integrability of
+$`x \mapsto \Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|)` under $`\mu` transfers to $`h^*`
+({forward}`LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement`) with the
 corresponding Bochner integral bound
-(`LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_le`), yielding signed variants
-for `‖u ·‖` and `Lᵖ` specializations for `1 ≤ p`.
+({forward}`LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_le`), yielding signed
+variants for $`\|u \cdot\|` and $`L^p` specializations for $`1 \le p`.
 
 ## Strategy
 
-For Lebesgue `volume` in positive dimension when positive superlevel sets `{h > t}` have finite
-volume, the coarea formula writes `∫ Φ(‖∇g‖)` as the integral over the levels `t` of the level
-contributions `F_g(t) = ∫_{{g = t} ∩ {∇g ≠ 0}} Φ(‖∇g‖) ‖∇g‖⁻¹ dHⁿ⁻¹`
-(`ConvexOn.lintegral_ofReal_comp_norm_fderiv_eq_lintegral_setLIntegral`). We compare `F_{h*}(t)`
-with `F_h(t)` at almost every level `t > 0`, using the following inputs.
+For Lebesgue {name (full := MeasureTheory.MeasureSpace.volume)}`volume` in positive dimension when
+positive superlevel sets $`\{h > t\}` have finite volume, the coarea formula writes
+$`\int \Phi(\|\nabla g\|)` as the integral over the levels $`t` of the level contributions
+$`F_g(t) = \int_{\{g = t\} \cap \{\nabla g \ne 0\}} \Phi(\|\nabla g\|)\, \|\nabla g\|^{-1}\, dH^{n-1}`
+({name}`ConvexOn.lintegral_ofReal_comp_norm_fderiv_eq_lintegral_setLIntegral`). We compare
+$`F_{h^*}(t)` with $`F_h(t)` at almost every level $`t > 0`, using the following inputs.
 
-* **Volume.** The level integrals `m_g(t) = ∫_{{g = t} ∩ {∇g ≠ 0}} ‖∇g‖⁻¹ dHⁿ⁻¹` satisfy
-  `m_h(t) ≤ -μ'(t) = m_{h*}(t)`, where `μ(t) = |{h > t}|` is the common distribution function.
-* **Area.** The regular part of the level surface of `h*` has at most the area of that of `h`:
+* *Volume.* The level integrals
+  $`m_g(t) = \int_{\{g = t\} \cap \{\nabla g \ne 0\}} \|\nabla g\|^{-1}\, dH^{n-1}` satisfy
+  $`m_h(t) \le -\mu'(t) = m_{h^*}(t)`, where $`\mu(t) = |\{h > t\}|` is the common distribution
+  function.
+* *Area.* The regular part of the level surface of $`h^*` has at most the area of that of $`h`:
   the level surfaces carry the perimeters of the superlevel sets, the rearranged superlevel set is
-  the ball of the same volume, and the critical part of almost every level surface of `h` is
+  the ball of the same volume, and the critical part of almost every level surface of $`h` is
   Hausdorff-null. The sharp isoperimetric inequality then compares the two perimeters.
-* **Radial structure.** The gradient norm of the radially nonincreasing function `h*` is constant
-  on the regular part of each level set (`TauCeti.norm_fderiv_eq_of_antitone_norm`).
+* *Radial structure.* The gradient norm of the radially nonincreasing function $`h^*` is constant
+  on the regular part of each level set ({name}`TauCeti.norm_fderiv_eq_of_antitone_norm`).
 
-Write `P_g(t)` for the area of the regular part of the level surface of `g`. A tangent line to
-the positive part of `Φ` at the constant gradient norm `c` of `h*` on its level `t` has slope
-`k ≥ 0` and intercept `-d ≤ 0` (`ConvexOn.setLIntegral_ofReal_mul_inv_le`). It lies below that
-positive part, so `F_h(t) + d m_h(t) ≥ k P_h(t)`, with equality
-`F_{h*}(t) + d m_{h*}(t) = k P_{h*}(t)` for `h*`. The volume and area comparisons then give
-`F_{h*}(t) ≤ F_h(t)`.
+Write $`P_g(t)` for the area of the regular part of the level surface of $`g`. A tangent line to the
+positive part of $`\Phi` at the constant gradient norm $`c` of $`h^*` on its level $`t` has slope
+$`k \ge 0` and intercept $`-d \le 0` ({name}`ConvexOn.setLIntegral_ofReal_mul_inv_le`). It lies
+below that positive part, so $`F_h(t) + d m_h(t) \ge k P_h(t)`, with equality
+$`F_{h^*}(t) + d m_{h^*}(t) = k P_{h^*}(t)` for $`h^*`. The volume and area comparisons then give
+$`F_{h^*}(t) \le F_h(t)`.
 
 Subtracting the infimum of nonnegative levels of finite superlevel volume removes any decay
-assumption on `h`, truncating `Φ` at zero (`ConvexOn.monotoneOn_max_const`) handles non-monotone
-convex integrands during that shift, and Haar uniqueness (`Measure.isAddLeftInvariant_eq_smul`)
-transfers the inequality from `volume` to any additive Haar measure `μ`.
+assumption on $`h`, truncating $`\Phi` at zero ({name}`ConvexOn.monotoneOn_max_const`) handles
+non-monotone convex integrands during that shift, and Haar uniqueness
+({name (full := MeasureTheory.Measure.isAddLeftInvariant_eq_smul)}`Measure.isAddLeftInvariant_eq_smul`)
+transfers the inequality from {name (full := MeasureTheory.MeasureSpace.volume)}`volume` to any
+additive Haar measure $`\mu`.
 
 ## Main declarations
 
-* `LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`: extended
-  convex-integrand Pólya–Szegő inequality for arbitrary Lipschitz functions and additive Haar
-  measures.
-* `LipschitzWith.lintegral_enorm_fderiv_toReal_schwarzRearrangement_le`: extended `L¹` gradient
-  comparison under rearrangement.
-* `LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement` and
-  `LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_le`: Bochner integrability
-  and integral comparison for convex nondecreasing `Φ` with `Φ 0 = 0`.
-* `LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le`,
-  `LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement_norm`, and
-  `LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le`: signed variants
-  for `‖u ·‖` in extended, integrability, and Bochner-integral form.
-* `LipschitzWith.lintegral_norm_fderiv_toReal_schwarzRearrangement_rpow_le`,
-  `LipschitzWith.integrable_norm_fderiv_toReal_schwarzRearrangement_rpow`,
-  `LipschitzWith.integral_norm_fderiv_toReal_schwarzRearrangement_rpow_le`,
-  `LipschitzWith.lintegral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le`,
-  `LipschitzWith.integrable_norm_fderiv_toReal_schwarzRearrangement_norm_rpow`, and
-  `LipschitzWith.integral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le`: `Lᵖ` (`1 ≤ p`)
-  specializations for both the positive part and `‖u ·‖`.
+* {forward}`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`:
+  extended convex-integrand Pólya–Szegő inequality for arbitrary Lipschitz functions and additive
+  Haar measures.
+* {forward}`LipschitzWith.lintegral_enorm_fderiv_toReal_schwarzRearrangement_le`: extended $`L^1`
+  gradient comparison under rearrangement.
+* {forward}`LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement` and
+  {forward}`LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_le`: Bochner
+  integrability and integral comparison for convex nondecreasing $`\Phi` with $`\Phi 0 = 0`.
+* {forward}`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le`,
+  {forward}`LipschitzWith.integrable_comp_norm_fderiv_toReal_schwarzRearrangement_norm`, and
+  {forward}`LipschitzWith.integral_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le`: signed
+  variants for $`\|u \cdot\|` in extended, integrability, and Bochner-integral form.
+* {forward}`LipschitzWith.lintegral_norm_fderiv_toReal_schwarzRearrangement_rpow_le`,
+  {forward}`LipschitzWith.integrable_norm_fderiv_toReal_schwarzRearrangement_rpow`,
+  {forward}`LipschitzWith.integral_norm_fderiv_toReal_schwarzRearrangement_rpow_le`,
+  {forward}`LipschitzWith.lintegral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le`,
+  {forward}`LipschitzWith.integrable_norm_fderiv_toReal_schwarzRearrangement_norm_rpow`, and
+  {forward}`LipschitzWith.integral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le`: $`L^p`
+  ($`1 \le p`) specializations for both the positive part and $`\|u \cdot\|`.
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen, *The Pólya–Szegő inequality for smoothing
-  rearrangements*, J. Funct. Anal. **287** (2024), Theorem 5.8.
-* J. E. Brothers, W. P. Ziemer, *Minimal rearrangements of Sobolev functions*, J. Reine Angew.
-  Math. **384** (1988), 153–179.
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., AMS, 2001, Theorem 7.17 and Lemma 7.17.
+  rearrangements*, J. Funct. Anal. *287* (2024), Theorem 5.8.
+* J. E. Brothers, W. P. Ziemer, _Minimal rearrangements of Sobolev functions_, J. Reine Angew.
+  Math. *384* (1988), 153–179.
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., AMS, 2001, Theorem 7.17 and Lemma 7.17.
 -/
 
 public section
@@ -112,10 +122,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The area comparison.** For a Lipschitz `h` whose positive superlevel sets have finite volume
-and its real Schwarz rearrangement `h*`, at almost every level `t > 0` the regular part
-`{h* = t} ∩ {∇h* ≠ 0}` of the level surface of `h*` has at most the area `Hⁿ⁻¹` of the regular part
-of the level surface of `h`. -/
+/-- *The area comparison.* For a Lipschitz {lean}`h` whose positive superlevel sets have finite
+volume and its real Schwarz rearrangement $`h^*`, at almost every level $`t > 0` the regular part
+$`\{h^* = t\} \cap \{\nabla h^* \ne 0\}` of the level surface of $`h^*` has at most the area
+$`H^{n-1}` of the regular part of the level surface of {lean}`h`. -/
 private theorem ae_euclideanHausdorffMeasure_regularLevel_le [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] [Nontrivial E] {K : ℝ≥0} {h : E → ℝ}
     (hh : LipschitzWith K h) (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞) :
@@ -159,10 +169,11 @@ private theorem ae_euclideanHausdorffMeasure_regularLevel_le [FiniteDimensional 
       · exact Or.inl ⟨hx0, hx⟩
     _ = _ := by rw [hcrit, add_zero]
 
-/-- **The level comparison.** For a Lipschitz `h` whose positive superlevel sets have finite volume
-and its real Schwarz rearrangement `h*`, at almost every level `t > 0` the contribution
-`∫_{{h* = t} ∩ {∇h* ≠ 0}} Φ(‖∇h*‖) ‖∇h*‖⁻¹ dHⁿ⁻¹` of that level to `∫ Φ(‖∇h*‖)` is at most the
-corresponding contribution for `h`. -/
+/-- *The level comparison.* For a Lipschitz {lean}`h` whose positive superlevel sets have finite
+volume and its real Schwarz rearrangement $`h^*`, at almost every level $`t > 0` the contribution
+$`\int_{\{h^* = t\} \cap \{\nabla h^* \ne 0\}} \Phi(\|\nabla h^*\|)\, \|\nabla h^*\|^{-1}\, dH^{n-1}`
+of that level to $`\int \Phi(\|\nabla h^*\|)` is at most the corresponding contribution for
+{lean}`h`. -/
 private theorem ae_setLIntegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E] {K : ℝ≥0}
     {h : E → ℝ} (hh : LipschitzWith K h) (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞)
@@ -204,8 +215,8 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {K : ℝ≥0} {h : E → ℝ}
 
-/-- Core Lebesgue-`volume` Pólya–Szegő inequality on a nontrivial space when positive superlevel
-sets `{h > t}` have finite volume. -/
+/-- Core Lebesgue-{name}`volume` Pólya–Szegő inequality on a nontrivial space when positive
+superlevel sets $`\{h > t\}` have finite volume. -/
 private theorem lintegral_ofReal_comp_norm_fderiv_volume_le_of_ne_top [Nontrivial E]
     (hh : LipschitzWith K h) (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0) :
@@ -225,21 +236,22 @@ private theorem lintegral_ofReal_comp_norm_fderiv_volume_le_of_ne_top [Nontrivia
     simp [hempty]
   · exact ht htpos
 
-/-- Nonnegative levels at which the strict superlevel set of `h` has finite Lebesgue volume. -/
+/-- Nonnegative levels at which the strict superlevel set of {lean}`h` has finite Lebesgue volume.
+-/
 private def finiteVolumeLevels (h : E → ℝ) : Set ℝ :=
   {s : ℝ | 0 ≤ s ∧ volume {x | s < h x} ≠ ∞}
 
-/-- `finiteVolumeLevels h` is bounded below by `0`. -/
+/-- {lean}`finiteVolumeLevels h` is bounded below by $`0`. -/
 private theorem bddBelow_finiteVolumeLevels (h : E → ℝ) : BddBelow (finiteVolumeLevels h) :=
   ⟨0, fun _ hs ↦ hs.1⟩
 
-/-- The infimum of `finiteVolumeLevels h` is nonnegative. -/
+/-- The infimum of {lean}`finiteVolumeLevels h` is nonnegative. -/
 private theorem sInf_finiteVolumeLevels_nonneg (h : E → ℝ) :
     0 ≤ sInf (finiteVolumeLevels h) :=
   Real.sInf_nonneg fun _ hs ↦ hs.1
 
-/-- Shifting `h` at `c = sInf (finiteVolumeLevels h)` commutes with extended Schwarz rearrangement
-up to `+ ENNReal.ofReal c`. -/
+/-- Shifting {lean}`h` at $`c = \operatorname{sInf}(\operatorname{finiteVolumeLevels}(h))` commutes
+with extended Schwarz rearrangement up to an added {name}`ENNReal.ofReal` $`c`. -/
 private theorem schwarzRearrangement_ofReal_eq_add_sInf [Nontrivial E] (h : E → ℝ) (x : E) :
     schwarzRearrangement volume (fun y ↦ ENNReal.ofReal (h y)) x =
       schwarzRearrangement volume
@@ -271,9 +283,10 @@ private theorem schwarzRearrangement_ofReal_eq_add_sInf [Nontrivial E] (h : E �
       have hcs : c ≤ t.toReal := (ENNReal.ofReal_le_iff_le_toReal ht_fin).1 hct
       grind
 
-/-- Removing the finite-superlevel-measure hypothesis for convex nondecreasing `Φ` with `Φ 0 = 0`
-by shifting `h` at `sInf (finiteVolumeLevels h)` (or noting `(h⁺)* = ∞`, so `((h⁺)*).toReal = 0`,
-when `finiteVolumeLevels h` is empty). -/
+/-- Removing the finite-superlevel-measure hypothesis for convex nondecreasing {lean}`Φ` with
+{lean}`Φ 0 = 0` by shifting {lean}`h` at {lean}`sInf (finiteVolumeLevels h)` (or noting
+$`(h^+)^* = \infty`, so $`\operatorname{toReal}((h^+)^*) = 0`, when {lean}`finiteVolumeLevels h` is
+empty). -/
 private theorem lintegral_ofReal_comp_norm_fderiv_volume_le_of_monotoneOn [Nontrivial E]
     (hh : LipschitzWith K h) {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ)
     (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0) :
@@ -314,7 +327,7 @@ private theorem lintegral_ofReal_comp_norm_fderiv_volume_le_of_monotoneOn [Nontr
     refine (norm_indicator_le_norm_self _ x).trans_eq ?_
     rw [fderiv_sub_const]
 
-/-- Lebesgue-`volume` form of the Lipschitz convex-integrand Pólya–Szegő inequality without
+/-- Lebesgue-{name}`volume` form of the Lipschitz convex-integrand Pólya–Szegő inequality without
 superlevel-finiteness or monotonicity hypotheses. -/
 private theorem lintegral_ofReal_comp_norm_fderiv_volume_le (hh : LipschitzWith K h)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0) :
@@ -335,14 +348,15 @@ private theorem lintegral_ofReal_comp_norm_fderiv_volume_le (hh : LipschitzWith 
   simp_rw [hΨ_ofReal]
   exact lintegral_ofReal_comp_norm_fderiv_volume_le_of_monotoneOn hh hΨ_conv hΨ_mono hΨ0
 
-/-- **The Pólya–Szegő inequality for Lipschitz functions.** For any additive Haar measure `μ` on
-`E`, any `K`-Lipschitz function `h : E → ℝ`, and any `Φ : ℝ → ℝ` convex on `[0, ∞)` with `Φ 0 ≤ 0`,
-the real Schwarz rearrangement `h*` of the positive part of `h` satisfies
+/-- *The Pólya–Szegő inequality for Lipschitz functions.* For any additive Haar measure {lean}`μ` on
+{lean}`E`, any {lean}`K`-Lipschitz function $`h : E \to \mathbb{R}`, and any
+$`\Phi : \mathbb{R} \to \mathbb{R}` convex on $`[0, \infty)` with {lean}`Φ 0 ≤ 0`, the real Schwarz
+rearrangement $`h^*` of the positive part of {lean}`h` satisfies
 
-`∫⁻ x, ENNReal.ofReal (Φ ‖fderiv ℝ h* x‖) ∂μ ≤ ∫⁻ x, ENNReal.ofReal (Φ ‖fderiv ℝ h x‖) ∂μ`,
+$`\int^{-} \operatorname{ofReal}(\Phi(\|\operatorname{fderiv}(\mathbb{R}, h^*)(x)\|))\, d\mu \le \int^{-} \operatorname{ofReal}(\Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|))\, d\mu`,
 
-where both sides are extended integrals of the positive part of `Φ`, finite or infinite, and the
-gradients are the totalized Fréchet derivatives. -/
+where both sides are extended integrals of the positive part of {lean}`Φ`, finite or infinite, and
+the gradients are the totalized Fréchet derivatives. -/
 theorem lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le
     (μ : Measure E) [μ.IsAddHaarMeasure] (hh : LipschitzWith K h)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦ0 : Φ 0 ≤ 0) :
@@ -361,9 +375,11 @@ theorem lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le
   rw [lintegral_smul_measure, lintegral_smul_measure]
   exact mul_le_mul_right (lintegral_ofReal_comp_norm_fderiv_volume_le hh hΦ hΦ0) _
 
-/-- **`L¹` comparison of gradients under rearrangement.** For any additive Haar measure `μ` on `E`
-and any `K`-Lipschitz function `h : E → ℝ`, the real Schwarz rearrangement `h*` of the positive part
-of `h` satisfies `∫⁻ x, ‖fderiv ℝ h* x‖ₑ ∂μ ≤ ∫⁻ x, ‖fderiv ℝ h x‖ₑ ∂μ`. -/
+/-- *$`L^1` comparison of gradients under rearrangement.* For any additive Haar measure {lean}`μ` on
+{lean}`E` and any {lean}`K`-Lipschitz function $`h : E \to \mathbb{R}`, the real Schwarz
+rearrangement $`h^*` of the positive part of {lean}`h` satisfies
+$`\int^{-} \|\operatorname{fderiv}(\mathbb{R}, h^*)(x)\|_e\, d\mu \le \int^{-} \|\operatorname{fderiv}(\mathbb{R}, h)(x)\|_e\, d\mu`.
+-/
 theorem lintegral_enorm_fderiv_toReal_schwarzRearrangement_le
     (μ : Measure E) [μ.IsAddHaarMeasure] (hh : LipschitzWith K h) :
     ∫⁻ x, ‖fderiv ℝ (fun z ↦ (schwarzRearrangement μ
@@ -373,18 +389,20 @@ theorem lintegral_enorm_fderiv_toReal_schwarzRearrangement_le
       (convexOn_id (convex_Ici 0)) le_rfl
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- Nonnegativity of `Φ ‖fderiv ℝ w x‖` for nondecreasing `Φ` on `[0, ∞)` with `Φ 0 = 0`. -/
+/-- Nonnegativity of {lean}`fun x ↦ Φ ‖fderiv ℝ w x‖` for nondecreasing {lean}`Φ` on $`[0, \infty)`
+with {lean}`Φ 0 = 0`. -/
 private theorem ae_comp_norm_fderiv_nonneg {μ : Measure E} {Φ : ℝ → ℝ}
     (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0) (w : E → ℝ) :
     0 ≤ᵐ[μ] fun x ↦ Φ ‖fderiv ℝ w x‖ :=
   ae_of_all _ fun _ ↦ by
     simpa [hΦ0] using hΦm (mem_Ici.2 le_rfl) (norm_nonneg _) (norm_nonneg _)
 
-/-- **Integrability in the Lipschitz convex-integrand Pólya–Szegő inequality.** For any additive
-Haar measure `μ`, if `h` is `K`-Lipschitz and `Φ` is convex and nondecreasing on `[0, ∞)` with
-`Φ 0 = 0`, integrability of `x ↦ Φ ‖fderiv ℝ h x‖` under `μ` implies integrability of
-`x ↦ Φ ‖fderiv ℝ h* x‖` under `μ`, where `h*` is the real Schwarz rearrangement of the positive part
-of `h`. -/
+/-- *Integrability in the Lipschitz convex-integrand Pólya–Szegő inequality.* For any additive Haar
+measure {lean}`μ`, if {lean}`h` is {lean}`K`-Lipschitz and {lean}`Φ` is convex and nondecreasing on
+$`[0, \infty)` with {lean}`Φ 0 = 0`, integrability of
+$`x \mapsto \Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|)` under {lean}`μ` implies integrability
+of $`x \mapsto \Phi(\|\operatorname{fderiv}(\mathbb{R}, h^*)(x)\|)` under {lean}`μ`, where $`h^*` is
+the real Schwarz rearrangement of the positive part of {lean}`h`. -/
 theorem integrable_comp_norm_fderiv_toReal_schwarzRearrangement
     {μ : Measure E} [μ.IsAddHaarMeasure] (hh : LipschitzWith K h)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0)
@@ -397,10 +415,13 @@ theorem integrable_comp_norm_fderiv_toReal_schwarzRearrangement
     ne_top_of_le_ne_top hint.lintegral_lt_top.ne
       (hh.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le μ hΦ hΦ0.le)
 
-/-- **Bochner-integral Pólya–Szegő inequality for Lipschitz functions.** For any additive Haar
-measure `μ`, `K`-Lipschitz `h`, and convex nondecreasing `Φ` on `[0, ∞)` with `Φ 0 = 0`, if
-`x ↦ Φ ‖fderiv ℝ h x‖` is `μ`-integrable and `h*` denotes the real Schwarz rearrangement of the
-positive part of `h`, then `∫ x, Φ ‖fderiv ℝ h* x‖ ∂μ ≤ ∫ x, Φ ‖fderiv ℝ h x‖ ∂μ`. -/
+/-- *Bochner-integral Pólya–Szegő inequality for Lipschitz functions.* For any additive Haar measure
+{lean}`μ`, {lean}`K`-Lipschitz {lean}`h`, and convex nondecreasing {lean}`Φ` on $`[0, \infty)` with
+{lean}`Φ 0 = 0`, if $`x \mapsto \Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|)` is
+{lean}`μ`-integrable and $`h^*` denotes the real Schwarz rearrangement of the positive part of
+{lean}`h`, then
+$`\int \Phi(\|\operatorname{fderiv}(\mathbb{R}, h^*)(x)\|)\, d\mu \le \int \Phi(\|\operatorname{fderiv}(\mathbb{R}, h)(x)\|)\, d\mu`.
+-/
 theorem integral_comp_norm_fderiv_toReal_schwarzRearrangement_le
     {μ : Measure E} [μ.IsAddHaarMeasure] (hh : LipschitzWith K h)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0)
@@ -416,7 +437,7 @@ theorem integral_comp_norm_fderiv_toReal_schwarzRearrangement_le
   exact ENNReal.toReal_mono hint.lintegral_lt_top.ne
     (hh.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le μ hΦ hΦ0.le)
 
-/-- **Signed convex-integrand Pólya–Szegő inequality for Lipschitz functions.** -/
+/-- *Signed convex-integrand Pólya–Szegő inequality for Lipschitz functions.* -/
 theorem lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le
     (μ : Measure E) [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 ≤ 0) :
@@ -431,7 +452,7 @@ theorem lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le
   simpa only [NNReal.coe_one, one_mul, Function.comp_def] using
     lipschitzWith_one_norm.norm_fderiv_comp_le hx
 
-/-- Integrability of `Φ ‖D(|u|*)‖` when `Φ ‖Du‖` is integrable. -/
+/-- Integrability of $`\Phi(\|D(|u|^*)\|)` when $`\Phi(\|Du\|)` is integrable. -/
 theorem integrable_comp_norm_fderiv_toReal_schwarzRearrangement_norm
     {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0)
@@ -444,7 +465,7 @@ theorem integrable_comp_norm_fderiv_toReal_schwarzRearrangement_norm
     ne_top_of_le_ne_top hint.lintegral_lt_top.ne
       (hu.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le μ hΦ hΦm hΦ0.le)
 
-/-- **Signed Bochner-integral Pólya–Szegő inequality** for `‖u ·‖`. -/
+/-- *Signed Bochner-integral Pólya–Szegő inequality* for $`\|u \cdot\|`. -/
 theorem integral_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le
     {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {Φ : ℝ → ℝ} (hΦ : ConvexOn ℝ (Ici 0) Φ) (hΦm : MonotoneOn Φ (Ici 0)) (hΦ0 : Φ 0 = 0)
@@ -460,7 +481,8 @@ theorem integral_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le
   exact ENNReal.toReal_mono hint.lintegral_lt_top.ne
     (hu.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_norm_le μ hΦ hΦm hΦ0.le)
 
-/-- **`Lᵖ` gradient Pólya–Szegő inequality (`1 ≤ p`, `lintegral` form)** for the positive part. -/
+/-- *$`L^p` gradient Pólya–Szegő inequality ($`1 \le p`, {name}`lintegral` form)* for the positive
+part. -/
 theorem lintegral_norm_fderiv_toReal_schwarzRearrangement_rpow_le
     (μ : Measure E) [μ.IsAddHaarMeasure] (hh : LipschitzWith K h) {p : ℝ} (hp : 1 ≤ p) :
     ∫⁻ x, ENNReal.ofReal (‖fderiv ℝ
@@ -469,7 +491,7 @@ theorem lintegral_norm_fderiv_toReal_schwarzRearrangement_rpow_le
   hh.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le μ (convexOn_rpow hp)
     (Real.zero_rpow (zero_lt_one.trans_le hp).ne').le
 
-/-- Integrability of `‖Dh*‖ ^ p` (`1 ≤ p`) when `‖Dh‖ ^ p` is integrable. -/
+/-- Integrability of $`\|Dh^*\|^p` ($`1 \le p`) when $`\|Dh\|^p` is integrable. -/
 theorem integrable_norm_fderiv_toReal_schwarzRearrangement_rpow
     {μ : Measure E} [μ.IsAddHaarMeasure] (hh : LipschitzWith K h) {p : ℝ} (hp : 1 ≤ p)
     (hint : Integrable (fun x ↦ ‖fderiv ℝ h x‖ ^ p) μ) :
@@ -479,7 +501,7 @@ theorem integrable_norm_fderiv_toReal_schwarzRearrangement_rpow
     (Real.monotoneOn_rpow_Ici_of_exponent_nonneg (zero_le_one.trans hp))
     (Real.zero_rpow (zero_lt_one.trans_le hp).ne') hint
 
-/-- **`Lᵖ` gradient Pólya–Szegő inequality (`1 ≤ p`, Bochner-integral form)** for the positive
+/-- *$`L^p` gradient Pólya–Szegő inequality ($`1 \le p`, Bochner-integral form)* for the positive
 part. -/
 theorem integral_norm_fderiv_toReal_schwarzRearrangement_rpow_le
     {μ : Measure E} [μ.IsAddHaarMeasure] (hh : LipschitzWith K h) {p : ℝ} (hp : 1 ≤ p)
@@ -491,7 +513,7 @@ theorem integral_norm_fderiv_toReal_schwarzRearrangement_rpow_le
     (Real.monotoneOn_rpow_Ici_of_exponent_nonneg (zero_le_one.trans hp))
     (Real.zero_rpow (zero_lt_one.trans_le hp).ne') hint
 
-/-- **Signed `Lᵖ` gradient Pólya–Szegő inequality (`1 ≤ p`, `lintegral` form)**. -/
+/-- *Signed $`L^p` gradient Pólya–Szegő inequality ($`1 \le p`, {name}`lintegral` form)*. -/
 theorem lintegral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le
     (μ : Measure E) [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {p : ℝ} (hp : 1 ≤ p) :
@@ -502,7 +524,7 @@ theorem lintegral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le
     (Real.monotoneOn_rpow_Ici_of_exponent_nonneg (zero_le_one.trans hp))
     (Real.zero_rpow (zero_lt_one.trans_le hp).ne').le
 
-/-- Integrability of `‖D(|u|*)‖ ^ p` (`1 ≤ p`) when `‖Du‖ ^ p` is integrable. -/
+/-- Integrability of $`\|D(|u|\cdot)\|^p` ($`1 \le p`) when $`\|Du\|^p` is integrable. -/
 theorem integrable_norm_fderiv_toReal_schwarzRearrangement_norm_rpow
     {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {p : ℝ} (hp : 1 ≤ p) (hint : Integrable (fun x ↦ ‖fderiv ℝ u x‖ ^ p) μ) :
@@ -512,7 +534,7 @@ theorem integrable_norm_fderiv_toReal_schwarzRearrangement_norm_rpow
     (Real.monotoneOn_rpow_Ici_of_exponent_nonneg (zero_le_one.trans hp))
     (Real.zero_rpow (zero_lt_one.trans_le hp).ne') hint
 
-/-- **Signed `Lᵖ` gradient Pólya–Szegő inequality (`1 ≤ p`, Bochner-integral form)**. -/
+/-- *Signed $`L^p` gradient Pólya–Szegő inequality ($`1 \le p`, Bochner-integral form)*. -/
 theorem integral_norm_fderiv_toReal_schwarzRearrangement_norm_rpow_le
     {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → ℝ} (hu : LipschitzWith K u)
     {p : ℝ} (hp : 1 ≤ p) (hint : Integrable (fun x ↦ ‖fderiv ℝ u x‖ ^ p) μ) :

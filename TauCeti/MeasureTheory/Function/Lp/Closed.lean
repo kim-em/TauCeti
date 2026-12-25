@@ -7,16 +7,19 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed sets of `Lᵖ` classes defined by pointwise relations
+# Closed sets of $`L^p` classes defined by pointwise relations
 
-For a predicate `P` on the underlying space, the `Lᵖ` classes vanishing almost everywhere on the
-set where `P` holds form a closed subset of `Lᵖ` (`TauCeti.isClosed_setOf_ae_imp_eq_zero`). For a
-jointly continuous map `B`, the triples of classes `(f, g, h)` with `h = B (f, g)` almost
-everywhere form a closed subset of `Lᵖ × L^q × L^r` (`TauCeti.isClosed_setOf_ae_eq_apply_apply`).
-Both rest on the fact that convergence in `Lᵖ` implies almost everywhere convergence along a
-subsequence.
+For a predicate $`P` on the underlying space, the $`L^p` classes vanishing almost everywhere on the
+set where $`P` holds form a closed subset of $`L^p`
+({forward}`TauCeti.isClosed_setOf_ae_imp_eq_zero`). For a jointly continuous map $`B`, the triples
+of classes $`(f, g, h)` with $`h = B(f, g)` almost everywhere form a closed subset of
+$`L^p \times L^q \times L^r` ({forward}`TauCeti.isClosed_setOf_ae_eq_apply_apply`). Both rest on the
+fact that convergence in $`L^p` implies almost everywhere convergence along a subsequence.
 -/
 
 public section
@@ -26,8 +29,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The `Lᵖ` classes vanishing almost everywhere on the set where `P` holds form a closed set:
-convergence in `Lᵖ` gives almost everywhere convergence along a subsequence. -/
+/-- The $`L^p` classes vanishing almost everywhere on the set where {lean}`P` holds form a closed
+set: convergence in $`L^p` gives almost everywhere convergence along a subsequence. -/
 theorem isClosed_setOf_ae_imp_eq_zero {X G : Type*} [MeasurableSpace X]
     [NormedAddCommGroup G] {ν : Measure X} (p : ℝ≥0∞) [Fact (1 ≤ p)] (P : X → Prop) :
     IsClosed {f : Lp G p ν | ∀ᵐ y ∂ν, P y → f y = 0} := by
@@ -37,8 +40,8 @@ theorem isClosed_setOf_ae_imp_eq_zero {X G : Type*} [MeasurableSpace X]
   filter_upwards [hae, hall] with y hy hm hP
   exact tendsto_nhds_unique hy (tendsto_const_nhds.congr fun m ↦ (hm m hP).symm)
 
-/-- For a jointly continuous map `B : F₁ → F₂ → F₃`, the triples `(f, g, h)` of `Lᵖ`, `L^q` and
-`L^r` classes with `h = B (f, g)` almost everywhere form a closed set. -/
+/-- For a jointly continuous map $`B : F_1 \to F_2 \to F_3`, the triples $`(f, g, h)` of $`L^p`,
+$`L^q` and $`L^r` classes with $`h = B(f, g)` almost everywhere form a closed set. -/
 theorem isClosed_setOf_ae_eq_apply_apply {X F₁ F₂ F₃ : Type*} [MeasurableSpace X]
     [NormedAddCommGroup F₁] [NormedAddCommGroup F₂] [NormedAddCommGroup F₃] {ν : Measure X}
     (p q r : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)] {B : F₁ → F₂ → F₃}

@@ -15,60 +15,102 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operator-valued `L∞` multiplication operators on `Lᵖ`
+# Operator-valued $`L^\infty` multiplication operators on $`L^p`
 
-An essentially bounded operator-valued function `A : Lp (E →L[𝕜] F) ∞ μ` acts on `Lp E p μ`
-(`1 ≤ p ≤ ∞`) by `x ↦ A x (f x)`. This file bundles that action as
-`MeasureTheory.Lp.operatorMultiplication p : Lp (E →L[𝕜] F) ∞ μ →L[𝕜] Lp E p μ →L[𝕜] Lp F p μ`
-via `(ContinuousLinearMap.id 𝕜 (E →L[𝕜] F)).holderL μ ∞ p p`, proving:
-* `1`, `algebraMap`, and `A * B` laws (`operatorMultiplication_one`,
-  `operatorMultiplication_algebraMap`, `operatorMultiplication_comp_operatorMultiplication`);
+An essentially bounded operator-valued function $`A`, an element of $`L^\infty(\mu)` with values in
+continuous $`\Bbbk`-linear maps from $`E` to $`F` acts on $`L^p(\mu; E)` ($`1 \le p \le \infty`) by
+$`x \mapsto A(x)(f(x))`. This file bundles that action as
+{forward}`MeasureTheory.Lp.operatorMultiplication`, the map
+$`L^\infty(\mu; E \to_{L[\Bbbk]} F) \to_{L[\Bbbk]} (L^p(\mu; E) \to_{L[\Bbbk]} L^p(\mu; F))` for
+the exponent $`p`, via {name}`ContinuousLinearMap.holderL` applied to the identity of
+$`E \to_{L[\Bbbk]} F` with exponents $`\infty, p, p`, proving:
+* $`1`, {name}`algebraMap`, and $`A \cdot B` laws
+  ({forward (full := MeasureTheory.Lp.operatorMultiplication_one)}`operatorMultiplication_one`,
+  {forward (full := MeasureTheory.Lp.operatorMultiplication_algebraMap)}`operatorMultiplication_algebraMap`,
+  {forward (full := MeasureTheory.Lp.operatorMultiplication_comp_operatorMultiplication)}`operatorMultiplication_comp_operatorMultiplication`);
 * multiplication by a field of maps with essentially bounded pointwise inverses is invertible
-  (`isInvertible_operatorMultiplication_of_comp_eq_id`), and multiplication by a field of maps
-  injective almost everywhere has zero kernel (`ker_operatorMultiplication_eq_bot`);
-* the `L²` adjoint `adjoint_operatorMultiplication` and `operatorMultiplicationStarAlgHom`;
-* more generally, for a continuous bilinear map `B : E →L[ℝ] F →L[ℝ] G` into real Hilbert
-  spaces, the `L²` adjoint of Hölder multiplication `f ↦ B(b, f)` by `b ∈ L^∞(μ; E)` is Hölder
-  multiplication by the pointwise adjoints `B(b x, ·)†`, that is by `adjointRealCLM ∘L B`
-  (`ContinuousLinearMap.adjoint_holderL_apply`);
-* the symmetry `⟪A f, ι ∘ g⟫ = ⟪ι ∘ f, A g⟫` on `L²` for an `ι`-symmetric symbol `A`
-  (`inner_operatorMultiplication_compLpL`, and `inner_compLpL_compLpL` for a constant one), and
-  the skew-adjointness `⟪J ∘ f, g⟫ = -⟪f, J ∘ g⟫` for a skew-adjoint `J`
-  (`inner_compLpL_eq_neg_inner_compLpL`);
-* the `L²` adjoint of postcomposition by a bounded operator `L` between Hilbert spaces is
-  postcomposition by `L†` (`ContinuousLinearMap.adjoint_compLpL`);
-* `‖operatorMultiplication p A‖ = ‖A‖` and `isometry_operatorMultiplication` for `[SigmaFinite μ]`.
+  ({forward (full := MeasureTheory.Lp.isInvertible_operatorMultiplication_of_comp_eq_id)}`isInvertible_operatorMultiplication_of_comp_eq_id`),
+  and multiplication by a field of maps injective almost everywhere has zero kernel
+  ({forward (full := MeasureTheory.Lp.ker_operatorMultiplication_eq_bot)}`ker_operatorMultiplication_eq_bot`);
+* the $`L^2` adjoint
+  {forward (full := MeasureTheory.Lp.adjoint_operatorMultiplication)}`adjoint_operatorMultiplication`
+  and
+  {forward (full := MeasureTheory.Lp.operatorMultiplicationStarAlgHom)}`operatorMultiplicationStarAlgHom`;
+* more generally, for a continuous bilinear map
+  $`B : E \to_{L[\mathbb{R}]} F \to_{L[\mathbb{R}]} G` into real Hilbert spaces,
+  the $`L^2` adjoint of Hölder multiplication $`f \mapsto B(b, f)` by $`b \in L^\infty(\mu; E)` is
+  Hölder multiplication by the pointwise adjoints $`B(b(x), \cdot)^\dagger`, that is by
+  {name}`ContinuousLinearMap.adjointRealCLM` composed with $`B`
+  ({forward}`ContinuousLinearMap.adjoint_holderL_apply`);
+* the symmetry $`\langle A f, \iota \circ g \rangle = \langle \iota \circ f, A g \rangle` on $`L^2`
+  for an $`\iota`-symmetric symbol $`A`
+  ({forward (full := MeasureTheory.Lp.inner_operatorMultiplication_compLpL)}`inner_operatorMultiplication_compLpL`,
+  and {forward (full := MeasureTheory.Lp.inner_compLpL_compLpL)}`inner_compLpL_compLpL` for a
+  constant one), and the skew-adjointness
+  $`\langle J \circ f, g \rangle = -\langle f, J \circ g \rangle` for a skew-adjoint $`J`
+  ({forward (full := MeasureTheory.Lp.inner_compLpL_eq_neg_inner_compLpL)}`inner_compLpL_eq_neg_inner_compLpL`);
+* the $`L^2` adjoint of postcomposition by a bounded operator $`L` between Hilbert spaces is
+  postcomposition by $`L^\dagger` ({forward}`ContinuousLinearMap.adjoint_compLpL`);
+* $`\|\operatorname{operatorMultiplication}(p, A)\| = \|A\|` and
+  {forward (full := MeasureTheory.Lp.isometry_operatorMultiplication)}`isometry_operatorMultiplication`
+  for {forward_lean (ns := MeasureTheory.Lp)}`[SigmaFinite μ]`.
 
-Multiplication by the indicator of a measurable set `s` is the operator
-`MeasureTheory.Lp.indicatorMultiplication 𝕜 p hs` on `Lp E p μ`, built from
-`TauCeti.linftyIndicator μ 𝕜 s hs` in scalar `L∞` (`indicatorMultiplication_apply`). It acts as
-`f ↦ 1_s f` almost everywhere (`indicatorMultiplication_ae`, `indicatorMultiplication_eq_iff`,
-`indicatorMultiplication_eq_self_of_ae_notMem`), agrees with restricting to `s` and extending
-by zero (`TauCeti.extendByZeroRestrict_LpToLpRestrictCLM`), is the identity for `univ`,
-zero for `∅` and composes by intersection (`indicatorMultiplication_comp_indicatorMultiplication`),
-cut-offs to a set and its complement add up to the identity (`indicatorMultiplication_add_compl`),
-so their norms bound the norm (`norm_le_norm_indicatorMultiplication_add_compl`),
-it splits as `1_{s ∪ t} f = 1_s f + 1_{t \ s} f`
-(`indicatorMultiplication_add_indicatorMultiplication_diff`), it restricts constant indicator
-classes (`indicatorMultiplication_indicatorConstLp`), it is a contraction
-(`norm_indicatorMultiplication_le`), so restricting an operator to a smaller set does not increase
-its norm (`norm_comp_indicatorMultiplication_mono_ae`), two distinct such operators are at
-operator-norm distance exactly `1` (`TauCeti.norm_indicatorMultiplication_sub_eq_one`), the `Lʳ`
-seminorm of `1_s f` is that
-of `f` on `s` (`eLpNorm_indicatorMultiplication`), the `p`-th powers of the `Lᵖ` norms add over
-almost disjoint sets for `p < ∞` (`norm_indicatorMultiplication_add_rpow_of_aedisjoint`), cutoffs
-along shrinking sets with empty intersection tend to zero (`tendsto_norm_indicatorMultiplication`)
+Multiplication by the indicator of a measurable set $`s` is the operator
+{forward}`MeasureTheory.Lp.indicatorMultiplication` for the field 𝕜, the exponent $`p` and the
+measurability proof hs on $`L^p(\mu; E)`, built from {name}`TauCeti.linftyIndicator` for the measure
+μ, the field 𝕜 and the measurable set s with proof hs in scalar $`L^\infty`
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_apply)}`indicatorMultiplication_apply`).
+It acts as $`f \mapsto 1_s f` almost everywhere
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_ae)}`indicatorMultiplication_ae`,
+{forward (full := MeasureTheory.Lp.indicatorMultiplication_eq_iff)}`indicatorMultiplication_eq_iff`,
+{forward (full := MeasureTheory.Lp.indicatorMultiplication_eq_self_of_ae_notMem)}`indicatorMultiplication_eq_self_of_ae_notMem`),
+agrees with restricting to $`s` and extending by zero
+({forward}`TauCeti.extendByZeroRestrict_LpToLpRestrictCLM`), is the identity for {name}`Set.univ`,
+zero for $`\emptyset` and composes by intersection
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_comp_indicatorMultiplication)}`indicatorMultiplication_comp_indicatorMultiplication`),
+cut-offs to a set and its complement add up to the identity
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_add_compl)}`indicatorMultiplication_add_compl`),
+so their norms bound the norm
+({forward (full := MeasureTheory.Lp.norm_le_norm_indicatorMultiplication_add_compl)}`norm_le_norm_indicatorMultiplication_add_compl`),
+it splits as $`1_{s \cup t} f = 1_s f + 1_{t \setminus s} f`
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_add_indicatorMultiplication_diff)}`indicatorMultiplication_add_indicatorMultiplication_diff`),
+it restricts constant indicator classes
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_indicatorConstLp)}`indicatorMultiplication_indicatorConstLp`),
+it is a contraction
+({forward (full := MeasureTheory.Lp.norm_indicatorMultiplication_le)}`norm_indicatorMultiplication_le`),
+so restricting an operator to a smaller set does not increase its norm
+({forward (full := MeasureTheory.Lp.norm_comp_indicatorMultiplication_mono_ae)}`norm_comp_indicatorMultiplication_mono_ae`),
+two distinct such operators are at operator-norm distance exactly $`1`
+({forward}`TauCeti.norm_indicatorMultiplication_sub_eq_one`), the $`L^r` seminorm of $`1_s f` is
+that of $`f` on $`s`
+({forward (full := MeasureTheory.Lp.eLpNorm_indicatorMultiplication)}`eLpNorm_indicatorMultiplication`),
+the $`p`-th powers of the $`L^p` norms add over almost disjoint sets for $`p < \infty`
+({forward (full := MeasureTheory.Lp.norm_indicatorMultiplication_add_rpow_of_aedisjoint)}`norm_indicatorMultiplication_add_rpow_of_aedisjoint`),
+cutoffs along shrinking sets with empty intersection tend to zero
+({forward (full := MeasureTheory.Lp.tendsto_norm_indicatorMultiplication)}`tendsto_norm_indicatorMultiplication`)
 and cutoffs to their complements converge to the identity
-(`tendsto_indicatorMultiplication_compl`), cutoffs along `spanningSets μ` on a `σ`-finite space
-converge strongly to the identity (`tendsto_indicatorMultiplication_spanningSets`),
-almost-everywhere equal sets induce equal operators (`indicatorMultiplication_congr`) and
-conversely on finite-measure sets (`ae_eq_of_indicatorMultiplication_eq`,
-`indicatorMultiplication_inj`), and it is self-adjoint on `L²`
-(`inner_indicatorMultiplication_left`, `adjoint_indicatorMultiplication`).
+({forward (full := MeasureTheory.Lp.tendsto_indicatorMultiplication_compl)}`tendsto_indicatorMultiplication_compl`),
+cutoffs along $`\operatorname{spanningSets}(\mu)` on a $`\sigma`-finite space converge strongly to
+the identity
+({forward (full := MeasureTheory.Lp.tendsto_indicatorMultiplication_spanningSets)}`tendsto_indicatorMultiplication_spanningSets`),
+almost-everywhere equal sets induce equal operators
+({forward (full := MeasureTheory.Lp.indicatorMultiplication_congr)}`indicatorMultiplication_congr`)
+and conversely on finite-measure sets
+({forward (full := MeasureTheory.Lp.ae_eq_of_indicatorMultiplication_eq)}`ae_eq_of_indicatorMultiplication_eq`,
+{forward (full := MeasureTheory.Lp.indicatorMultiplication_inj)}`indicatorMultiplication_inj`), and
+it is self-adjoint on $`L^2`
+({forward (full := MeasureTheory.Lp.inner_indicatorMultiplication_left)}`inner_indicatorMultiplication_left`,
+{forward (full := MeasureTheory.Lp.adjoint_indicatorMultiplication)}`adjoint_indicatorMultiplication`).
 
-Compare `MeasureTheory.Lp.multiplicationOperator` and `BoundedContinuousFunction.mulLp`.
+Compare
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic")}`MeasureTheory.Lp.multiplicationOperator`
+and
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Operator.Multiplication")}`BoundedContinuousFunction.mulLp`.
 -/
 
 public noncomputable section
@@ -87,34 +129,37 @@ variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (p) in
-/-- Continuous bilinear map sending `(A, f)` to pointwise application `x ↦ A x (f x)`. -/
+/-- Continuous bilinear map sending $`(A, f)` to pointwise application $`x \mapsto A(x)(f(x))`. -/
 def operatorMultiplication : Lp (E →L[𝕜] F) ∞ μ →L[𝕜] Lp E p μ →L[𝕜] Lp F p μ :=
   (ContinuousLinearMap.id 𝕜 (E →L[𝕜] F)).holderL μ ∞ p p
 
-/-- `operatorMultiplication` acts by pointwise operator application almost everywhere. -/
+/-- {name}`operatorMultiplication` acts by pointwise operator application almost everywhere. -/
 theorem operatorMultiplication_ae (A : Lp (E →L[𝕜] F) ∞ μ) (f : Lp E p μ) :
     operatorMultiplication p A f =ᵐ[μ] fun x ↦ A x (f x) := by
   simpa only [operatorMultiplication, holderL_apply_apply, id_apply] using
     (ContinuousLinearMap.id 𝕜 (E →L[𝕜] F)).coeFn_holder (r := p) A f
 
-/-- `operatorMultiplication` is characterized by its almost-everywhere pointwise action. -/
+/-- {name}`operatorMultiplication` is characterized by its almost-everywhere pointwise action. -/
 theorem operatorMultiplication_eq_iff {A : Lp (E →L[𝕜] F) ∞ μ} {f : Lp E p μ} {g : Lp F p μ} :
     operatorMultiplication p A f = g ↔ (fun x ↦ A x (f x)) =ᵐ[μ] g :=
   ⟨fun h ↦ h ▸ (operatorMultiplication_ae A f).symm,
     fun h ↦ Lp.ext ((operatorMultiplication_ae A f).trans h)⟩
 
-/-- The operator norm of `operatorMultiplication p A` is at most the `L∞` norm of `A`. -/
+/-- The operator norm of {lean}`operatorMultiplication p A` is at most the $`L^\infty` norm of
+{lean}`A`.
+-/
 theorem norm_operatorMultiplication_le (A : Lp (E →L[𝕜] F) ∞ μ) :
     ‖operatorMultiplication p A‖ ≤ ‖A‖ := by
   simpa only [operatorMultiplication, one_mul] using le_of_opNorm_le _
     ((norm_holderL_le (ContinuousLinearMap.id 𝕜 (E →L[𝕜] F))).trans norm_id_le) A
 
-/-- Applying `operatorMultiplication p A` changes the `Lᵖ` norm by at most `‖A‖`. -/
+/-- Applying {lean}`operatorMultiplication p A` changes the $`L^p` norm by at most $`\|A\|`. -/
 theorem norm_operatorMultiplication_apply_le (A : Lp (E →L[𝕜] F) ∞ μ) (f : Lp E p μ) :
     ‖operatorMultiplication p A f‖ ≤ ‖A‖ * ‖f‖ :=
   (operatorMultiplication p A).le_of_opNorm_le (norm_operatorMultiplication_le A) f
 
-/-- `operatorMultiplication` commutes with heterogeneous `Lp` scalar multiplication on the right. -/
+/-- {name}`operatorMultiplication` commutes with heterogeneous {name}`Lp` scalar multiplication on
+the right. -/
 theorem operatorMultiplication_lpSMul_right {q r : ℝ≥0∞} [Fact (1 ≤ r)] [HolderTriple q p r]
     (a : Lp 𝕜 q μ) (A : Lp (E →L[𝕜] F) ∞ μ) (f : Lp E p μ) :
     operatorMultiplication r A (a • f : Lp E r μ) =
@@ -124,7 +169,8 @@ theorem operatorMultiplication_lpSMul_right {q r : ℝ≥0∞} [Fact (1 ≤ r)] 
     operatorMultiplication_ae (p := p) A f] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, Pi.smul_apply', Pi.smul_apply', map_smul, h₄]
 
-/-- Multiplying the operator symbol on the left by an `L∞` scalar function scales the output. -/
+/-- Multiplying the operator symbol on the left by an $`L^\infty` scalar function scales the output.
+-/
 theorem operatorMultiplication_lpSMul_left (a : Lp 𝕜 ∞ μ) (A : Lp (E →L[𝕜] F) ∞ μ) (f : Lp E p μ) :
     operatorMultiplication p (a • A : Lp (E →L[𝕜] F) ∞ μ) f =
       (a • operatorMultiplication p A f : Lp F p μ) := Lp.ext <| by
@@ -133,30 +179,34 @@ theorem operatorMultiplication_lpSMul_left (a : Lp 𝕜 ∞ μ) (A : Lp (E →L[
     operatorMultiplication_ae A f] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, Pi.smul_apply', Pi.smul_apply', smul_apply, h₄]
 
-/-- A symbol equal almost everywhere to a constant `T : E →L[𝕜] F` acts as `T.compLpL`. -/
+/-- A symbol equal almost everywhere to a constant {lean}`T : E →L[𝕜] F` acts as
+{name}`ContinuousLinearMap.compLpL` of $`T`. -/
 theorem operatorMultiplication_of_ae_eq_const {A : Lp (E →L[𝕜] F) ∞ μ} {T : E →L[𝕜] F}
     (hA : A =ᵐ[μ] fun _ ↦ T) : operatorMultiplication p A = T.compLpL p μ := by
   ext1 f; rw [operatorMultiplication_eq_iff]
   filter_upwards [hA, T.coeFn_compLpL f] with x hx hT; rw [hx, hT]
 
-/-- On a finite measure space, a constant continuous linear map `T` in `L∞` acts as `T.compLpL`. -/
+/-- On a finite measure space, a constant continuous linear map {lean}`T` in $`L^\infty` acts as
+{name}`ContinuousLinearMap.compLpL` of $`T`. -/
 @[simp] theorem operatorMultiplication_const [IsFiniteMeasure μ] (T : E →L[𝕜] F) :
     operatorMultiplication p (Lp.const ∞ μ T) = T.compLpL p μ :=
   operatorMultiplication_of_ae_eq_const (Lp.coeFn_const ∞ μ T)
 
-/-- The identity symbol `1 : Lp (E →L[𝕜] E) ∞ μ` acts as the identity operator on `Lp E p μ`. -/
+/-- The identity symbol {lean}`1 : Lp (E →L[𝕜] E) ∞ μ` acts as the identity operator on
+{lean}`Lp E p μ`. -/
 @[simp] theorem operatorMultiplication_one :
     operatorMultiplication p (1 : Lp (E →L[𝕜] E) ∞ μ) = ContinuousLinearMap.id 𝕜 (Lp E p μ) := by
   ext1 f; rw [operatorMultiplication_eq_iff, id_apply]
   filter_upwards [Lp.coeFn_one (E := E →L[𝕜] E) (μ := μ)] with x hx; simp [hx]
 
-/-- Scalar multiples of the identity symbol via `algebraMap` act by scalar multiplication. -/
+/-- Scalar multiples of the identity symbol via {name}`algebraMap` act by scalar multiplication. -/
 @[simp] theorem operatorMultiplication_algebraMap (c : 𝕜) :
     operatorMultiplication p (algebraMap 𝕜 (Lp (E →L[𝕜] E) ∞ μ) c) =
       c • ContinuousLinearMap.id 𝕜 (Lp E p μ) := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, operatorMultiplication_one]
 
-/-- Heterogeneous composition of operator-valued `L∞` multipliers via `compL.holderL`. -/
+/-- Heterogeneous composition of operator-valued $`L^\infty` multipliers via
+{name}`ContinuousLinearMap.holderL` of {name}`ContinuousLinearMap.compL`. -/
 theorem operatorMultiplication_comp_eq_operatorMultiplication_compL_holderL
     (A : Lp (F →L[𝕜] G) ∞ μ) (B : Lp (E →L[𝕜] F) ∞ μ) :
     operatorMultiplication p A ∘L operatorMultiplication p B =
@@ -167,20 +217,24 @@ theorem operatorMultiplication_comp_eq_operatorMultiplication_compL_holderL
     with x hAB hA hB
   rw [holderL_apply_apply, hAB, compL_apply, comp_apply, hA, hB]
 
-/-- For endomorphism-valued `L∞` symbols, `compL.holderL` agrees with the ring product `A * B`. -/
+/-- For endomorphism-valued $`L^\infty` symbols, {name}`ContinuousLinearMap.holderL` of
+{name}`ContinuousLinearMap.compL` agrees with the ring product $`A \cdot B`.
+-/
 theorem compL_holderL_eq_mul (A B : Lp (E →L[𝕜] E) ∞ μ) :
     (compL 𝕜 E E E).holderL μ ∞ ∞ ∞ A B = A * B := Lp.ext <| by
   filter_upwards [(compL 𝕜 E E E).coeFn_holder (r := ∞) A B, Lp.coeFn_mul A B] with x h₁ h₂
   rw [holderL_apply_apply, h₁, h₂, compL_apply, Pi.mul_apply, mul_def]
 
-/-- Composing endomorphism-valued `L∞` multipliers multiplies their symbols in the same order. -/
+/-- Composing endomorphism-valued $`L^\infty` multipliers multiplies their symbols in the same
+order. -/
 theorem operatorMultiplication_comp_operatorMultiplication (A B : Lp (E →L[𝕜] E) ∞ μ) :
     operatorMultiplication p A ∘L operatorMultiplication p B =
       operatorMultiplication p (A * B) := by
   rw [operatorMultiplication_comp_eq_operatorMultiplication_compL_holderL, compL_holderL_eq_mul]
 
-/-- Multiplication by an essentially bounded field `G` of maps, followed by multiplication by an
-essentially bounded field `G'` with `G' x ∘ G x = id` almost everywhere, is the identity. -/
+/-- Multiplication by an essentially bounded field {lean}`G` of maps, followed by multiplication by
+an essentially bounded field {lean}`G'` with $`G' x \circ G x = id` almost everywhere, is the
+identity. -/
 theorem operatorMultiplication_comp_operatorMultiplication_eq_id_of_comp_eq_id {G : α → E →L[𝕜] F}
     {G' : α → F →L[𝕜] E} (hG : MemLp G ∞ μ) (hG' : MemLp G' ∞ μ)
     (h : ∀ᵐ x ∂μ, G' x ∘L G x = ContinuousLinearMap.id 𝕜 E) :
@@ -192,8 +246,8 @@ theorem operatorMultiplication_comp_operatorMultiplication_eq_id_of_comp_eq_id {
     with x h₁ h₂ h₃ h₄ h₅
   rw [comp_apply, h₁, h₂, h₃, h₄, ← comp_apply, h₅, id_apply, id_apply]
 
-/-- Multiplication by an essentially bounded field `A` of maps that are injective almost everywhere
-has zero kernel on `Lᵖ`. -/
+/-- Multiplication by an essentially bounded field {lean}`A` of maps that are injective almost
+everywhere has zero kernel on $`L^p`. -/
 theorem ker_operatorMultiplication_eq_bot {A : Lp (E →L[𝕜] F) ∞ μ}
     (hA : ∀ᵐ x ∂μ, Function.Injective (A x)) :
     (operatorMultiplication p A).ker = ⊥ := by
@@ -203,8 +257,8 @@ theorem ker_operatorMultiplication_eq_bot {A : Lp (E →L[𝕜] F) ∞ μ}
   rw [h₃]
   exact h₂ (by rw [h₁, h₄, Pi.zero_apply, Pi.zero_apply, map_zero])
 
-/-- Multiplication by an essentially bounded field `G` of maps whose pointwise inverses `G'` are
-essentially bounded is invertible on `Lᵖ`. -/
+/-- Multiplication by an essentially bounded field {lean}`G` of maps whose pointwise inverses
+{lean}`G'` are essentially bounded is invertible on $`L^p`. -/
 theorem isInvertible_operatorMultiplication_of_comp_eq_id {G : α → E →L[𝕜] F}
     {G' : α → F →L[𝕜] E} (hG : MemLp G ∞ μ) (hG' : MemLp G' ∞ μ)
     (hG'G : ∀ᵐ x ∂μ, G' x ∘L G x = ContinuousLinearMap.id 𝕜 E)
@@ -213,7 +267,7 @@ theorem isInvertible_operatorMultiplication_of_comp_eq_id {G : α → E →L[�
   .of_inverse (operatorMultiplication_comp_operatorMultiplication_eq_id_of_comp_eq_id hG' hG hGG')
     (operatorMultiplication_comp_operatorMultiplication_eq_id_of_comp_eq_id hG hG' hG'G)
 
-/-- On a σ-finite space, `‖operatorMultiplication p A‖ = ‖A‖` (`1 ≤ p ≤ ∞`). -/
+/-- On a σ-finite space, {lean}`‖operatorMultiplication p A‖ = ‖A‖` ($`1 \le p \le \infty`). -/
 @[simp] theorem norm_operatorMultiplication [SigmaFinite μ] (A : Lp (E →L[𝕜] F) ∞ μ) :
     ‖operatorMultiplication p A‖ = ‖A‖ := by
   apply le_antisymm (norm_operatorMultiplication_le A); by_contra! hlt
@@ -244,7 +298,8 @@ theorem isInvertible_operatorMultiplication_of_comp_eq_id {G : α → E →L[�
   exact (not_le_of_gt (by linarith [hc_def, hlt] : ‖operatorMultiplication p A‖ < c))
     (le_of_mul_le_mul_right (hfg ▸ (Lp.norm_le_norm_of_ae_le hpoint).trans (le_opNorm _ _)) hf_pos)
 
-/-- On a σ-finite measure space, `operatorMultiplication p` is an isometry. -/
+/-- On a σ-finite measure space, {name}`MeasureTheory.Lp.operatorMultiplication` with exponent $`p`
+is an isometry. -/
 theorem isometry_operatorMultiplication [SigmaFinite μ] :
     Isometry (operatorMultiplication p : Lp (E →L[𝕜] F) ∞ μ →L[𝕜] Lp E p μ →L[𝕜] Lp F p μ) :=
   AddMonoidHomClass.isometry_of_norm _ norm_operatorMultiplication
@@ -257,24 +312,24 @@ variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {s : Set α}
 
 variable (𝕜 p) in
-/-- Multiplication by the indicator of a measurable set `s`, as a bounded operator on `Lp E p μ`:
-the Hölder product with `TauCeti.linftyIndicator μ 𝕜 s hs`. -/
+/-- Multiplication by the indicator of a measurable set {lean}`s`, as a bounded operator on
+{lean}`Lp E p μ`: the Hölder product with {lean}`TauCeti.linftyIndicator μ 𝕜 s hs`. -/
 def indicatorMultiplication (hs : MeasurableSet s) : Lp E p μ →L[𝕜] Lp E p μ :=
   (ContinuousLinearMap.lsmul 𝕜 𝕜).holderL μ ∞ p p (TauCeti.linftyIndicator μ 𝕜 s hs)
 
-/-- Applying `indicatorMultiplication` is heterogeneous `Lp` scalar multiplication by
-`TauCeti.linftyIndicator μ 𝕜 s hs`. -/
+/-- Applying {name}`indicatorMultiplication` is heterogeneous {name}`Lp` scalar multiplication by
+{lean}`TauCeti.linftyIndicator μ 𝕜 s hs`. -/
 theorem indicatorMultiplication_apply (hs : MeasurableSet s) (f : Lp E p μ) :
     indicatorMultiplication 𝕜 p hs f = TauCeti.linftyIndicator μ 𝕜 s hs • f := by
   rw [indicatorMultiplication, holderL_apply_apply, ContinuousLinearMap.holder_lsmul_eq_smul]
 
-/-- `indicatorMultiplication` multiplies by the indicator of `s` almost everywhere. -/
+/-- {name}`indicatorMultiplication` multiplies by the indicator of {lean}`s` almost everywhere. -/
 theorem indicatorMultiplication_ae (hs : MeasurableSet s) (f : Lp E p μ) :
     indicatorMultiplication 𝕜 p hs f =ᵐ[μ] s.indicator f := by
   rw [indicatorMultiplication_apply]
   exact TauCeti.coeFn_linftyIndicator_smul hs f
 
-/-- `indicatorMultiplication` is characterized by its almost-everywhere pointwise action. -/
+/-- {name}`indicatorMultiplication` is characterized by its almost-everywhere pointwise action. -/
 theorem indicatorMultiplication_eq_iff {hs : MeasurableSet s} {f g : Lp E p μ} :
     indicatorMultiplication 𝕜 p hs f = g ↔ s.indicator f =ᵐ[μ] g :=
   ⟨fun h ↦ h ▸ (indicatorMultiplication_ae hs f).symm,
@@ -287,7 +342,8 @@ theorem indicatorMultiplication_congr {t : Set α} (hs : MeasurableSet s)
       indicatorMultiplication (E := E) (μ := μ) 𝕜 p ht := by
   rw [indicatorMultiplication, indicatorMultiplication, (TauCeti.linftyIndicator_inj hs ht).mpr h]
 
-/-- Multiplying an `Lᵖ` constant indicator of `t` by the indicator of `s` intersects the sets. -/
+/-- Multiplying an $`L^p` constant indicator of {lean}`t` by the indicator of {lean}`s` intersects
+the sets. -/
 theorem indicatorMultiplication_indicatorConstLp {t : Set α} (hs : MeasurableSet s)
     (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (v : E) :
     indicatorMultiplication 𝕜 p hs (indicatorConstLp p ht hμt v) =
@@ -296,7 +352,7 @@ theorem indicatorMultiplication_indicatorConstLp {t : Set α} (hs : MeasurableSe
   rw [indicatorMultiplication_apply]
   exact TauCeti.linftyIndicator_smul_indicatorConstLp hs ht hμt v
 
-/-- Multiplying an `Lᵖ` constant indicator of `s` by the indicator of `s` fixes it. -/
+/-- Multiplying an $`L^p` constant indicator of {lean}`s` by the indicator of {lean}`s` fixes it. -/
 @[simp] theorem indicatorMultiplication_indicatorConstLp_self (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (v : E) :
     indicatorMultiplication 𝕜 p hs (indicatorConstLp p hs hμs v) = indicatorConstLp p hs hμs v := by
@@ -304,8 +360,8 @@ theorem indicatorMultiplication_indicatorConstLp {t : Set α} (hs : MeasurableSe
   simp
 
 /-- If two finite-measure measurable sets induce the same indicator multiplication operator on
-`Lp E p μ` (for a nontrivial space `E`), then the two sets agree almost everywhere (with no
-`SigmaFinite` hypothesis on `μ`). -/
+{lean}`Lp E p μ` (for a nontrivial space {lean}`E`), then the two sets agree almost everywhere (with
+no {name}`SigmaFinite` hypothesis on {lean}`μ`). -/
 theorem ae_eq_of_indicatorMultiplication_eq [Nontrivial E] {t : Set α}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : MeasurableSet t) (hμt : μ t ≠ ∞)
     (h : indicatorMultiplication (E := E) (μ := μ) 𝕜 p hs =
@@ -327,14 +383,15 @@ theorem ae_eq_of_indicatorMultiplication_eq [Nontrivial E] {t : Set α}
   exact h1.symm.trans h2
 
 /-- Two finite-measure measurable sets induce the same indicator multiplication operator on
-`Lp E p μ` (for a nontrivial space `E`) if and only if they agree almost everywhere. -/
+{lean}`Lp E p μ` (for a nontrivial space {lean}`E`) if and only if they agree almost everywhere. -/
 theorem indicatorMultiplication_inj [Nontrivial E] {t : Set α}
     (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (ht : MeasurableSet t) (hμt : μ t ≠ ∞) :
     indicatorMultiplication (E := E) (μ := μ) 𝕜 p hs =
       indicatorMultiplication (E := E) (μ := μ) 𝕜 p ht ↔ s =ᵐ[μ] t :=
   ⟨ae_eq_of_indicatorMultiplication_eq hs hμs ht hμt, indicatorMultiplication_congr hs ht⟩
 
-/-- If `f` vanishes almost everywhere outside `s`, then `indicatorMultiplication 𝕜 p hs f = f`. -/
+/-- If {lean}`f` vanishes almost everywhere outside {lean}`s`, then
+{lean}`indicatorMultiplication 𝕜 p hs f = f`. -/
 theorem indicatorMultiplication_eq_self_of_ae_notMem (hs : MeasurableSet s) {f : Lp E p μ}
     (hf : ∀ᵐ x ∂μ, x ∉ s → f x = 0) :
     indicatorMultiplication 𝕜 p hs f = f := by
@@ -344,9 +401,10 @@ theorem indicatorMultiplication_eq_self_of_ae_notMem (hs : MeasurableSet s) {f :
   · rw [Set.indicator_of_mem hxs]
   · rw [Set.indicator_of_notMem hxs, hfx hxs]
 
-/-- Restricting an `Lᵖ` class to a measurable set `s` and extending back by zero to the whole
-space via `TauCeti.extendByZeroRestrict` equals
-`MeasureTheory.Lp.indicatorMultiplication 𝕜 p hs`. -/
+/-- Restricting an $`L^p` class to a measurable set {lean}`s` and extending back by zero to the
+whole space via {name}`TauCeti.extendByZeroRestrict` equals
+{forward}`MeasureTheory.Lp.indicatorMultiplication` for the field 𝕜, the exponent $`p` and the
+measurability proof hs. -/
 theorem _root_.TauCeti.extendByZeroRestrict_LpToLpRestrictCLM {s : Set α}
     (hs : MeasurableSet s) (f : Lp E p μ) :
     TauCeti.extendByZeroRestrict 𝕜 μ hs.nullMeasurableSet (LpToLpRestrictCLM α E 𝕜 μ p s f) =
@@ -359,7 +417,7 @@ theorem _root_.TauCeti.extendByZeroRestrict_LpToLpRestrictCLM {s : Set α}
   · simp [hxs, hxR hxs]
   · simp [hxs]
 
-/-- Commuting with `indicatorMultiplication` commutes its action on `Lp` functions. -/
+/-- Commuting with {name}`indicatorMultiplication` commutes its action on {name}`Lp` functions. -/
 theorem _root_.Commute.indicatorMultiplication_apply {T : Lp E p μ →L[𝕜] Lp E p μ}
     {hs : MeasurableSet s} (h : Commute T (indicatorMultiplication 𝕜 p hs)) (f : Lp E p μ) :
     T (indicatorMultiplication 𝕜 p hs f) = indicatorMultiplication 𝕜 p hs (T f) := by
@@ -387,8 +445,8 @@ theorem indicatorMultiplication_comp_indicatorMultiplication {t : Set α} (hs : 
   rw [hst, ← Set.indicator_indicator]
   by_cases hxs : x ∈ s <;> simp [hxs, hx]
 
-/-- Every `f` splits on `s ∪ t` as the sum of its parts `1_s f` in `s` and `1_{t \ s} f` in
-`t \ s`. -/
+/-- Every {lean}`f` splits on $`s \cup t` as the sum of its parts $`1_s f` in {lean}`s` and
+$`1_{t \setminus s} f` in {lean}`t \ s`. -/
 theorem indicatorMultiplication_add_indicatorMultiplication_diff {t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) (f : Lp E p μ) :
     indicatorMultiplication 𝕜 p hs f + indicatorMultiplication 𝕜 p (ht.diff hs) f =
@@ -401,33 +459,34 @@ theorem indicatorMultiplication_add_indicatorMultiplication_diff {t : Set α}
   rw [h, Pi.add_apply, h₀, h₁, h₂]
   by_cases hx : x ∈ s <;> by_cases hxt : x ∈ t <;> simp [hx, hxt]
 
-/-- The cut-offs of an `Lᵖ` class to a measurable set and to its complement add up to the class. -/
+/-- The cut-offs of an $`L^p` class to a measurable set and to its complement add up to the class.
+-/
 theorem indicatorMultiplication_add_compl (hs : MeasurableSet s) (f : Lp E p μ) :
     indicatorMultiplication 𝕜 p hs f + indicatorMultiplication 𝕜 p hs.compl f = f := by
   simpa [Set.compl_eq_univ_sdiff] using
     indicatorMultiplication_add_indicatorMultiplication_diff (𝕜 := 𝕜) hs .univ f
 
-/-- The `Lᵖ` norm of a class is at most the sum of the norms of its cut-offs to a measurable set
+/-- The $`L^p` norm of a class is at most the sum of the norms of its cut-offs to a measurable set
 and to its complement. -/
 theorem norm_le_norm_indicatorMultiplication_add_compl (hs : MeasurableSet s) (f : Lp E p μ) :
     ‖f‖ ≤ ‖indicatorMultiplication 𝕜 p hs f‖ + ‖indicatorMultiplication 𝕜 p hs.compl f‖ :=
   (congrArg norm (indicatorMultiplication_add_compl hs f).symm).trans_le (norm_add_le _ _)
 
-/-- Applying `indicatorMultiplication` does not increase the `Lᵖ` norm. -/
+/-- Applying {name}`indicatorMultiplication` does not increase the $`L^p` norm. -/
 theorem norm_indicatorMultiplication_apply_le (hs : MeasurableSet s) (f : Lp E p μ) :
     ‖indicatorMultiplication 𝕜 p hs f‖ ≤ ‖f‖ :=
   Lp.norm_le_norm_of_ae_le <| by
     filter_upwards [indicatorMultiplication_ae (𝕜 := 𝕜) hs f] with x hx
     rw [hx]; exact norm_indicator_le_norm_self _ _
 
-/-- `indicatorMultiplication` is a contraction: its operator norm is at most `1`. -/
+/-- {name}`indicatorMultiplication` is a contraction: its operator norm is at most $`1`. -/
 theorem norm_indicatorMultiplication_le (hs : MeasurableSet s) :
     ‖(indicatorMultiplication 𝕜 p hs : Lp E p μ →L[𝕜] Lp E p μ)‖ ≤ 1 :=
   opNorm_le_bound _ zero_le_one fun f ↦ by
     simpa only [one_mul] using norm_indicatorMultiplication_apply_le hs f
 
-/-- Two distinct indicator multiplication operators are at operator-norm distance exactly `1`.
-Their difference multiplies by `1_s - 1_t`, which takes values in `{-1, 0, 1}`. -/
+/-- Two distinct indicator multiplication operators are at operator-norm distance exactly $`1`.
+Their difference multiplies by $`1_s - 1_t`, which takes values in $`\{-1, 0, 1\}`. -/
 theorem _root_.TauCeti.norm_indicatorMultiplication_sub_eq_one {t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t)
     (h : indicatorMultiplication (E := E) (μ := μ) 𝕜 p hs ≠ indicatorMultiplication 𝕜 p ht) :
@@ -456,8 +515,8 @@ theorem _root_.TauCeti.norm_indicatorMultiplication_sub_eq_one {t : Set α}
     refine le_of_mul_le_mul_right ?_ hg
     simpa only [one_mul, hQg] using le_opNorm Q (Q f)
 
-/-- Restricting an operator on `Lᵖ` to the functions supported in a smaller set does not increase
-its norm: `‖T ∘ 1_s‖ ≤ ‖T ∘ 1_t‖` if `s ⊆ t` up to a null set. -/
+/-- Restricting an operator on $`L^p` to the functions supported in a smaller set does not increase
+its norm: $`\|T \circ 1_s\| \le \|T \circ 1_t\|` if $`s \subseteq t` up to a null set. -/
 theorem norm_comp_indicatorMultiplication_mono_ae {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] {t : Set α} (hs : MeasurableSet s) (ht : MeasurableSet t)
     (hst : s ≤ᵐ[μ] t) (T : Lp E p μ →L[𝕜] F) :
@@ -471,15 +530,16 @@ theorem norm_comp_indicatorMultiplication_mono_ae {F : Type*} [SeminormedAddComm
   exact (opNorm_comp_le _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) (norm_indicatorMultiplication_le hs))
 
-/-- The `Lʳ` seminorm of `1_s f` is the `Lʳ` seminorm of `f` on `s`, for every exponent `r`. -/
+/-- The $`L^r` seminorm of $`1_s f` is the $`L^r` seminorm of {lean}`f` on {lean}`s`, for every
+exponent {lean}`r`. -/
 @[simp] theorem eLpNorm_indicatorMultiplication (hs : MeasurableSet s) (f : Lp E p μ) (r : ℝ≥0∞) :
     eLpNorm (indicatorMultiplication 𝕜 p hs f) r μ = eLpNorm f r (μ.restrict s) := by
   rw [eLpNorm_congr_ae (indicatorMultiplication_ae hs f),
     eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
 
-/-- For `p < ∞` and measurable sets `s` and `t` that are disjoint up to a null set, the `p`-th power
-of the `Lᵖ` norm of `1_s f + 1_t g` is the sum of those of `1_s f` and `1_t g`: `Lᵖ(s ∪ t)` is the
-`ℓᵖ` sum of `Lᵖ(s)` and `Lᵖ(t)`. -/
+/-- For $`p < \infty` and measurable sets {lean}`s` and {lean}`t` that are disjoint up to a null
+set, the {lean}`p`-th power of the $`L^p` norm of $`1_s f + 1_t g` is the sum of those of $`1_s f`
+and $`1_t g`: $`L^p(s \cup t)` is the $`\mathcal{l}^p` sum of $`L^p(s)` and $`L^p(t)`. -/
 theorem norm_indicatorMultiplication_add_rpow_of_aedisjoint (hp : p ≠ ∞) {t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) (hst : AEDisjoint μ s t) (f g : Lp E p μ) :
     ‖indicatorMultiplication 𝕜 p hs f + indicatorMultiplication 𝕜 p ht g‖ ^ p.toReal =
@@ -492,9 +552,9 @@ theorem norm_indicatorMultiplication_add_rpow_of_aedisjoint (hp : p ≠ ∞) {t 
     exact Set.mem_of_indicator_ne_zero (hg ▸ hx : t.indicator g x ≠ 0)
 
 open Filter Topology in
-/-- **Cut-offs to shrinking sets.** Cutting an `Lᵖ` class, `p < ∞`, off to the sets of a decreasing
-family with empty intersection gives classes whose norms tend to zero: the `p`-th powers of the
-norms are the measures of the sets for the finite measure `‖f‖ᵖ μ`. -/
+/-- *Cut-offs to shrinking sets.* Cutting an $`L^p` class, $`p < \infty`, off to the sets of a
+decreasing family with empty intersection gives classes whose norms tend to zero: the {lean}`p`-th
+powers of the norms are the measures of the sets for the finite measure $`\|f\|^p \mu`. -/
 theorem tendsto_norm_indicatorMultiplication {ι : Type*} [Preorder ι]
     [IsCountablyGenerated (atTop : Filter ι)] (hp : p ≠ ∞) {s : ι → Set α}
     (hs : ∀ i, MeasurableSet (s i)) (hanti : Antitone s) (hempty : ⋂ i, s i = ∅)
@@ -526,10 +586,10 @@ theorem tendsto_norm_indicatorMultiplication {ι : Type*} [Preorder ι]
   simpa [Function.comp_def] using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h'
 
 open Filter Topology in
-/-- **Cut-offs to growing sets.** Cutting an `Lᵖ` class `f`, `p < ∞`, off to the complements of
-a decreasing family of measurable sets with empty intersection gives classes converging to `f`:
-the differences are the cut-offs of `f` to the sets themselves
-(`tendsto_norm_indicatorMultiplication`). -/
+/-- *Cut-offs to growing sets.* Cutting an $`L^p` class {lean}`f`, $`p < \infty`, off to the
+complements of a decreasing family of measurable sets with empty intersection gives classes
+converging to {lean}`f`: the differences are the cut-offs of {lean}`f` to the sets themselves
+({name}`tendsto_norm_indicatorMultiplication`). -/
 theorem tendsto_indicatorMultiplication_compl {ι : Type*} [Preorder ι]
     [IsCountablyGenerated (atTop : Filter ι)] (hp : p ≠ ∞) {s : ι → Set α}
     (hs : ∀ i, MeasurableSet (s i)) (hanti : Antitone s) (hempty : ⋂ i, s i = ∅)
@@ -541,8 +601,8 @@ theorem tendsto_indicatorMultiplication_compl {ι : Type*} [Preorder ι]
     norm_neg]
 
 open Filter Topology in
-/-- On a sigma-finite measure space and for `p < ∞`, the indicator multiplications along
-`spanningSets μ` converge strongly to the identity on `Lp E p μ`. -/
+/-- On a sigma-finite measure space and for $`p < \infty`, the indicator multiplications along
+{lean}`spanningSets μ` converge strongly to the identity on {lean}`Lp E p μ`. -/
 theorem tendsto_indicatorMultiplication_spanningSets [SigmaFinite μ] (hp : p ≠ ∞)
     (f : Lp E p μ) :
     Tendsto (fun n ↦ indicatorMultiplication 𝕜 p (measurableSet_spanningSets μ n) f)
@@ -566,7 +626,7 @@ section InnerProductSpace
 
 variable [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {s : Set α}
 
-/-- Multiplication by an indicator is symmetric on `L²`. -/
+/-- Multiplication by an indicator is symmetric on $`L^2`. -/
 theorem inner_indicatorMultiplication_left (hs : MeasurableSet s) (f g : Lp E 2 μ) :
     ⟪indicatorMultiplication 𝕜 2 hs f, g⟫_𝕜 = ⟪f, indicatorMultiplication 𝕜 2 hs g⟫_𝕜 := by
   rw [L2.inner_def, L2.inner_def]
@@ -575,8 +635,9 @@ theorem inner_indicatorMultiplication_left (hs : MeasurableSet s) (f g : Lp E 2 
     indicatorMultiplication_ae (𝕜 := 𝕜) hs g] with x hf hg
   by_cases hx : x ∈ s <;> simp [hf, hg, hx]
 
-/-- Postcomposition by a skew-adjoint operator `J` (`⟪J u, v⟫ = -⟪u, J v⟫`) is skew-adjoint on
-`L²`: `⟪J ∘ f, g⟫ = -⟪f, J ∘ g⟫`. -/
+/-- Postcomposition by a skew-adjoint operator {lean}`J`
+($`\langle J u, v \rangle = -\langle u, J v \rangle`) is skew-adjoint on $`L^2`:
+$`\langle J \circ f, g \rangle = -\langle f, J \circ g \rangle`. -/
 theorem inner_compLpL_eq_neg_inner_compLpL {J : E →L[𝕜] E}
     (hJ : ∀ u v : E, ⟪J u, v⟫_𝕜 = -⟪u, J v⟫_𝕜) (f g : Lp E 2 μ) :
     ⟪J.compLpL 2 μ f, g⟫_𝕜 = -⟪f, J.compLpL 2 μ g⟫_𝕜 := by
@@ -592,9 +653,10 @@ section Symmetric
 variable [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
   [InnerProductSpace 𝕜 F] {ι : E →L[𝕜] F}
 
-/-- If `A x` is `ι`-symmetric (`⟪A x u, ι v⟫ = ⟪ι u, A x v⟫`) for almost every `x`, multiplication
-by `A` is symmetric for the pairing of `A f` with `ι ∘ g` in `L²`:
-`⟪A f, ι ∘ g⟫ = ⟪ι ∘ f, A g⟫`. -/
+/-- If $`A(x)` is {lean}`ι`-symmetric
+($`\langle A(x) u, \iota v \rangle = \langle \iota u, A(x) v \rangle`) for almost every $`x`,
+multiplication by {lean}`A` is symmetric for the pairing of $`A f` with $`\iota \circ g` in $`L^2`:
+$`\langle A f, \iota \circ g \rangle = \langle \iota \circ f, A g \rangle`. -/
 theorem inner_operatorMultiplication_compLpL {A : Lp (E →L[𝕜] F) ∞ μ}
     (hA : ∀ᵐ x ∂μ, ∀ u v : E, ⟪A x u, ι v⟫_𝕜 = ⟪ι u, A x v⟫_𝕜) (f g : Lp E 2 μ) :
     ⟪operatorMultiplication 2 A f, ι.compLpL 2 μ g⟫_𝕜 =
@@ -605,8 +667,10 @@ theorem inner_operatorMultiplication_compLpL {A : Lp (E →L[𝕜] F) ∞ μ}
     ι.coeFn_compLpL f, ι.coeFn_compLpL g, hA] with x hf hg hιf hιg hx
   rw [hf, hg, hιf, hιg, hx]
 
-/-- For an `ι`-symmetric `B` (`⟪B u, ι v⟫ = ⟪ι u, B v⟫`), postcomposition by `B` is symmetric for
-the pairing of `B ∘ f` with `ι ∘ g` in `L²`: `⟪B ∘ f, ι ∘ g⟫ = ⟪ι ∘ f, B ∘ g⟫`. -/
+/-- For an {lean}`ι`-symmetric {lean}`B`
+($`\langle B u, \iota v \rangle = \langle \iota u, B v \rangle`), postcomposition by {lean}`B` is
+symmetric for the pairing of $`B \circ f` with $`\iota \circ g` in $`L^2`:
+$`\langle B \circ f, \iota \circ g \rangle = \langle \iota \circ f, B \circ g \rangle`. -/
 theorem inner_compLpL_compLpL {B : E →L[𝕜] F} (hB : ∀ u v : E, ⟪B u, ι v⟫_𝕜 = ⟪ι u, B v⟫_𝕜)
     (f g : Lp E 2 μ) :
     ⟪B.compLpL 2 μ f, ι.compLpL 2 μ g⟫_𝕜 = ⟪ι.compLpL 2 μ f, B.compLpL 2 μ g⟫_𝕜 := by
@@ -620,7 +684,9 @@ section Hilbert
 
 variable [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
-/-- On Hilbert-valued `L²`, `(operatorMultiplication 2 A)† = operatorMultiplication 2 (star A)`. -/
+/-- On Hilbert-valued $`L^2`,
+{lean}`adjoint (operatorMultiplication 2 A) = operatorMultiplication 2 (star A)`.
+-/
 @[simp] theorem adjoint_operatorMultiplication (A : Lp (E →L[𝕜] E) ∞ μ) :
     adjoint (operatorMultiplication 2 A) = operatorMultiplication 2 (star A) := by
   refine ((eq_adjoint_iff _ _).2 fun f g ↦ ?_).symm
@@ -629,19 +695,19 @@ variable [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Comple
     operatorMultiplication_ae (p := 2) A g, Lp.coeFn_star A] with x hf hg hA
   simp [hf, hg, hA, star_eq_adjoint, adjoint_inner_left]
 
-/-- Multiplication by an indicator is self-adjoint on Hilbert-valued `L²`. -/
+/-- Multiplication by an indicator is self-adjoint on Hilbert-valued $`L^2`. -/
 @[simp] theorem adjoint_indicatorMultiplication {s : Set α} (hs : MeasurableSet s) :
     adjoint (indicatorMultiplication 𝕜 2 hs : Lp E 2 μ →L[𝕜] Lp E 2 μ) =
       indicatorMultiplication 𝕜 2 hs :=
   ((eq_adjoint_iff _ _).2 (inner_indicatorMultiplication_left hs)).symm
 
-/-- Multiplication by an indicator is a self-adjoint operator on Hilbert-valued `L²`. -/
+/-- Multiplication by an indicator is a self-adjoint operator on Hilbert-valued $`L^2`. -/
 theorem isSelfAdjoint_indicatorMultiplication {s : Set α} (hs : MeasurableSet s) :
     IsSelfAdjoint (indicatorMultiplication 𝕜 2 hs : Lp E 2 μ →L[𝕜] Lp E 2 μ) :=
   adjoint_indicatorMultiplication hs
 
 variable (𝕜 E μ) in
-/-- Pointwise operator multiplication on `L²(μ, E)` as a unital ⋆-algebra homomorphism. -/
+/-- Pointwise operator multiplication on $`L^2(\mu, E)` as a unital ⋆-algebra homomorphism. -/
 def operatorMultiplicationStarAlgHom :
     Lp (E →L[𝕜] E) ∞ μ →⋆ₐ[𝕜] (Lp E 2 μ →L[𝕜] Lp E 2 μ) where
   toFun A := operatorMultiplication 2 A
@@ -654,7 +720,8 @@ def operatorMultiplicationStarAlgHom :
       ContinuousLinearMap.one_def]
   map_star' _ := by rw [star_eq_adjoint, adjoint_operatorMultiplication]
 
-/-- Evaluation of `operatorMultiplicationStarAlgHom` produces `operatorMultiplication 2`. -/
+/-- Evaluation of {name}`operatorMultiplicationStarAlgHom` produces
+{name}`MeasureTheory.Lp.operatorMultiplication` with exponent $`2`. -/
 @[simp] theorem operatorMultiplicationStarAlgHom_apply (A : Lp (E →L[𝕜] E) ∞ μ) :
     operatorMultiplicationStarAlgHom 𝕜 E μ A = operatorMultiplication 2 A := (rfl)
 
@@ -670,10 +737,10 @@ variable {α E F G : Type*} {mα : MeasurableSpace α} {μ : Measure α} [Normed
   [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [CompleteSpace G]
 
-/-- **The adjoint of a Hölder multiplication operator.** For a continuous bilinear map
-`B : E →L[ℝ] F →L[ℝ] G` into real Hilbert spaces and `b ∈ L^∞(μ; E)`, the Hilbert space adjoint
-of multiplication `f ↦ B(b, f)` from `L²(μ; F)` to `L²(μ; G)` is multiplication by the pointwise
-adjoints `B(b x, ·)†`. -/
+/-- *The adjoint of a Hölder multiplication operator.* For a continuous bilinear map
+{lean}`B : E →L[ℝ] F →L[ℝ] G` into real Hilbert spaces and $`b \in L^\infty(\mu; E)`, the Hilbert
+space adjoint of multiplication $`f \mapsto B(b, f)` from $`L^2(\mu; F)` to $`L^2(\mu; G)` is
+multiplication by the pointwise adjoints $`B(b(x), \cdot)^\dagger`. -/
 @[simp] theorem adjoint_holderL_apply (B : E →L[ℝ] F →L[ℝ] G) (b : Lp E ∞ μ) (h : Lp G 2 μ) :
     adjoint (B.holderL μ ∞ 2 2 b) h = (adjointRealCLM ∘L B).holderL μ ∞ 2 2 b h := by
   refine ext_inner_right ℝ fun f ↦ ?_
@@ -693,9 +760,9 @@ variable {α 𝕜 E F : Type*} {mα : MeasurableSpace α} {μ : Measure α} [RCL
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedAddCommGroup F]
   [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **The adjoint of a postcomposition operator.** For a bounded operator `L : E →L[𝕜] F`
-between Hilbert spaces, the Hilbert space adjoint of postcomposition `f ↦ L ∘ f` from `L²(μ; E)`
-to `L²(μ; F)` is postcomposition by the adjoint `L†`. -/
+/-- *The adjoint of a postcomposition operator.* For a bounded operator {lean}`L : E →L[𝕜] F`
+between Hilbert spaces, the Hilbert space adjoint of postcomposition $`f \mapsto L \circ f` from
+$`L^2(\mu; E)` to $`L^2(\mu; F)` is postcomposition by the adjoint $`L^\dagger`. -/
 @[simp] theorem adjoint_compLpL (L : E →L[𝕜] F) :
     adjoint (L.compLpL 2 μ) = (adjoint L).compLpL 2 μ := by
   refine ((eq_adjoint_iff _ _).2 fun f g ↦ ?_).symm

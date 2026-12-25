@@ -10,24 +10,27 @@ public import TauCeti.MeasureTheory.Function.Lp.Linfty.Sigma
 import TauCeti.LinearAlgebra.LinearIndependent.Sequence
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+
 /-!
 # Infinite dimensionality on a σ-finite support
 
-The support-restricted space `TauCeti.linftySigma` is infinite-dimensional exactly when native
-`L∞` on some measurable σ-finite restriction is infinite-dimensional. Thus arguments detecting
-infinite dimensionality by disjoint measurable sets can first work on a σ-finite measure, even
-when the original measure is arbitrary.
+The support-restricted space {name}`TauCeti.linftySigma` is infinite-dimensional exactly when native
+$`L^\infty` on some measurable σ-finite restriction is infinite-dimensional. Thus arguments
+detecting infinite dimensionality by disjoint measurable sets can first work on a σ-finite measure,
+even when the original measure is arbitrary.
 
-A countable linearly independent family has a common σ-finite support. Restriction preserves
-its linear independence because extension by zero recovers every member. In the other direction,
-extension by zero embeds the native space of any σ-finite restriction into `linftySigma`.
-Both directions use the restriction and extension maps of `Lp/ExtendByZero` and the support
-characterization `TauCeti.mem_linftySigma_iff_exists_sigmaFinite`. The independent sequence comes
-from a Hamel basis, so the scalar field need not be nontrivially normed.
+A countable linearly independent family has a common σ-finite support. Restriction preserves its
+linear independence because extension by zero recovers every member. In the other direction,
+extension by zero embeds the native space of any σ-finite restriction into
+{name}`TauCeti.linftySigma`. Both directions use the restriction and extension maps of
+{module}`TauCeti.MeasureTheory.Function.Lp.ExtendByZero` and the support characterization
+{name}`TauCeti.mem_linftySigma_iff_exists_sigmaFinite`. The independent sequence comes from a Hamel
+basis, so the scalar field need not be nontrivially normed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   §2.4 (disjoint indicators in infinite-dimensional Lebesgue spaces), with the σ-finite-support
   convention of Definition 1.2.15.
 -/
@@ -42,7 +45,7 @@ namespace TauCeti
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {μ : Measure α}
 
-/-- Infinite dimensionality of the support-restricted `L∞` space is witnessed on a single
+/-- Infinite dimensionality of the support-restricted $`L^\infty` space is witnessed on a single
 measurable σ-finite support. The fibre need not be complete or finite-dimensional, and the
 scalar field may carry the trivial norm. -/
 theorem not_finiteDimensional_linftySigma_iff_exists_sigmaFinite_restrict :

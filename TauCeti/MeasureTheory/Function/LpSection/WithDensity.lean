@@ -8,27 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Changing the density of `L²` sections by a smooth weight
+# Changing the density of $`L^2` sections by a smooth weight
 
-Let `E` be a smooth complex vector bundle with Hermitian fibres over a compact manifold, let `μ` be
-a finite measure on the base, and let `g` be a nowhere vanishing complex smooth function, that is
-a unit of the ring of complex smooth functions. For the measure `ν = |g|² μ`, multiplication by
-`g` is a unitary
+Let $`E` be a smooth complex vector bundle with Hermitian fibres over a compact manifold, let $`\mu`
+be a finite measure on the base, and let $`g` be a nowhere vanishing complex smooth function, that
+is a unit of the ring of complex smooth functions. For the measure $`\nu = |g|^2 \mu`,
+multiplication by $`g` is a unitary
 
-`L²(E, ν) ≃ L²(E, μ)`, `u ↦ g u`
+$`L^2(E, \nu) \simeq L^2(E, \mu)`, $`u \mapsto g u`
 
-(`TauCeti.LpSection.smulWithDensityEquiv`), since `∫ ‖g u‖² dμ = ∫ ‖u‖² |g|² dμ = ∫ ‖u‖² dν`. It is
-built from its action on smooth sections (`TauCeti.LpSection.smulWithDensityEquiv_toLp`), which are
-dense in both spaces, and its inverse is multiplication by `g⁻¹`
-(`TauCeti.LpSection.smulWithDensityEquiv_symm_toLp`).
+({forward}`TauCeti.LpSection.smulWithDensityEquiv`), since
+$`\int \|g u\|^2 \, d\mu = \int \|u\|^2 |g|^2 \, d\mu = \int \|u\|^2 \, d\nu`. It is built from its
+action on smooth sections ({forward}`TauCeti.LpSection.smulWithDensityEquiv_toLp`), which are dense
+in both spaces, and its inverse is multiplication by $`g^{-1}`
+({forward}`TauCeti.LpSection.smulWithDensityEquiv_symm_toLp`).
 
-Any two measures with smooth positive densities differ by a smooth positive weight `w`
-(`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`), and `g = √w` then identifies their
-`L²` spaces of sections isometrically. This is how an operator that is self-adjoint for one density
-is compared with operators on the `L²` space of another. For scalar functions, with an arbitrary
-almost everywhere positive weight, the same isometry is `TauCeti.weightL2Isometry`.
+Any two measures with smooth positive densities differ by a smooth positive weight $`w`
+({name (scope := "TauCeti.Geometry.Manifold.Measure.SmoothDensity")}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`),
+and $`g = \sqrt{w}` then identifies their $`L^2` spaces of sections isometrically. This is how an
+operator that is self-adjoint for one density is compared with operators on the $`L^2` space of
+another. For scalar functions, with an arbitrary almost everywhere positive weight, the same
+isometry is
+{name (scope := "TauCeti.MeasureTheory.Function.WeightL2Isometry")}`TauCeti.weightL2Isometry`.
 -/
 
 public section
@@ -51,8 +57,8 @@ variable {EB HB B F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Finit
 
 omit [FiniteDimensional ℝ EB] [IsManifold I ∞ B] [FiniteDimensional ℂ F]
   [ContMDiffVectorBundle ∞ F E I] in
-/-- Multiplication by a smooth function `g` takes `L²` norms for `|g|² μ` to `L²` norms for `μ` on
-smooth sections: `‖g u‖_{L²(μ)} = ‖u‖_{L²(|g|² μ)}`. -/
+/-- Multiplication by a smooth function {lean}`g` takes $`L^2` norms for $`|g|^2 \mu` to $`L^2`
+norms for {lean}`μ` on smooth sections: $`\|g u\|_{L^2(\mu)} = \|u\|_{L^2(|g|^2 \mu)}`. -/
 private theorem norm_toLp_smul (g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯)
     (hν : ν = μ.withDensity fun x ↦ ENNReal.ofReal (‖g x‖ ^ 2)) (u : Cₛ^∞⟮I; F, E⟯) :
     ‖ContMDiffSection.toLp 2 μ (g • u)‖ = ‖ContMDiffSection.toLp 2 ν u‖ := by
@@ -71,11 +77,12 @@ private theorem norm_toLp_smul (g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯)
   rw [ContMDiffSection.smul_apply_of_normedAlgebra, norm_smul,
     ENNReal.toReal_ofReal (by positivity), smul_eq_mul, mul_pow]
 
-/-- **Multiplication by a smooth weight as a unitary.** For a unit `g` of the ring of complex
-smooth functions on a compact manifold and the measure `ν = |g|² μ`, multiplication by `g` is a
-linear isometric equivalence `L²(E, ν) ≃ L²(E, μ)` of the `L²` spaces of sections of a Hermitian
-bundle `E`. On smooth sections it is `u ↦ g u` (`TauCeti.LpSection.smulWithDensityEquiv_toLp`), and
-its inverse is multiplication by `g⁻¹` (`TauCeti.LpSection.smulWithDensityEquiv_symm_toLp`). -/
+/-- *Multiplication by a smooth weight as a unitary.* For a unit {lean}`g` of the ring of complex
+smooth functions on a compact manifold and the measure $`\nu = |g|^2 \mu`, multiplication by
+{lean}`g` is a linear isometric equivalence $`L^2(E, \nu) \simeq L^2(E, \mu)` of the $`L^2` spaces
+of sections of a Hermitian bundle {lean}`E`. On smooth sections it is $`u \mapsto g u`
+({forward}`TauCeti.LpSection.smulWithDensityEquiv_toLp`), and its inverse is multiplication by
+$`g^{-1}` ({forward}`TauCeti.LpSection.smulWithDensityEquiv_symm_toLp`). -/
 def smulWithDensityEquiv (g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯ˣ)
     (hν : ν = μ.withDensity fun x ↦ ENNReal.ofReal (‖(g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯) x‖ ^ 2)) :
     LpSection ℂ F E 2 ν ≃ₗᵢ[ℂ] LpSection ℂ F E 2 μ :=
@@ -88,16 +95,16 @@ def smulWithDensityEquiv (g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯ˣ)
 variable (g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯ˣ)
   (hν : ν = μ.withDensity fun x ↦ ENNReal.ofReal (‖(g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯) x‖ ^ 2))
 
-/-- On the class of a smooth section `u`, `TauCeti.LpSection.smulWithDensityEquiv` is the class of
-`g u`. -/
+/-- On the class of a smooth section {lean}`u`, {name}`TauCeti.LpSection.smulWithDensityEquiv` is
+the class of {lean}`(g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯) • u`. -/
 @[simp]
 theorem smulWithDensityEquiv_toLp (u : Cₛ^∞⟮I; F, E⟯) :
     smulWithDensityEquiv g hν (ContMDiffSection.toLp 2 ν u) =
       ContMDiffSection.toLp 2 μ ((g : C^∞⟮I, B; 𝓘(ℝ, ℂ), ℂ⟯) • u) :=
   LinearEquiv.extendOfIsometry_eq (DistribMulAction.toLinearEquiv ℂ _ g) _ _ _ _ _ u
 
-/-- The inverse of `TauCeti.LpSection.smulWithDensityEquiv` is multiplication by `g⁻¹`: on the
-class of a smooth section `u`, it is the class of `g⁻¹ u`. -/
+/-- The inverse of {name}`TauCeti.LpSection.smulWithDensityEquiv` is multiplication by $`g^{-1}`: on
+the class of a smooth section {lean}`u`, it is the class of $`g^{-1} u`. -/
 @[simp]
 theorem smulWithDensityEquiv_symm_toLp (u : Cₛ^∞⟮I; F, E⟯) :
     (smulWithDensityEquiv g hν).symm (ContMDiffSection.toLp 2 μ u) =

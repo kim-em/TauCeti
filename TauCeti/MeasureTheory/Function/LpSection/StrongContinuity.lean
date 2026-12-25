@@ -8,57 +8,64 @@ module
 public import TauCeti.MeasureTheory.Function.LpSection.BundleMap
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 import TauCeti.Topology.VectorBundle.Riemannian.Hermitian.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong continuity of transport along continuous families of bundle maps
 
-Let `E → M` and `E' → N` be vector bundles with continuous fibre norms, and let
-`A g y : E (ψ g y) →ₗᵢ[𝕜] E' y` be a family of isometric bundle maps, depending on a parameter `g`
-in a topological space `G`, each covering a measure-preserving map `ψ g : (N, ν) → (M, μ)`.
-Transport along `A g` is a linear isometry `U g : Lᵖ(E, μ) → Lᵖ(E', ν)`,
-`(U g s)(y) = A g y (s (ψ g y))` (`TauCeti.LpSection.compBundleMapₗᵢ`). This file proves that it
-depends continuously on `g` in the strong operator topology, for `p < ∞`, when the family varies
-continuously: `(f, g) ↦ U g f` is jointly continuous
-(`TauCeti.LpSection.continuous_compBundleMapₗᵢ`), so in particular every orbit `g ↦ U g f` is
-continuous (`TauCeti.LpSection.continuous_compBundleMapₗᵢ_apply`).
+Let $`E \to M` and $`E' \to N` be vector bundles with continuous fibre norms, and let $`A(g, y)`, a
+$`\Bbbk`-linear isometry from $`E(\psi(g, y))` to $`E'(y)`, be a family of isometric bundle maps,
+depending on a parameter $`g` in a topological space $`G`, each covering a measure-preserving map
+$`\psi g : (N, \nu) \to (M, \mu)`. Transport along $`A(g)` is a linear isometry
+$`U g : L^p(E, \mu) \to L^p(E', \nu)`, $`(U(g)(s))(y) = A(g, y)(s(\psi(g, y)))`
+({name}`TauCeti.LpSection.compBundleMapₗᵢ`). This file proves that it depends continuously on $`g`
+in the strong operator topology, for $`p < \infty`, when the family varies continuously:
+$`(f, g) \mapsto U g f` is jointly continuous
+({forward}`TauCeti.LpSection.continuous_compBundleMapₗᵢ`), so in particular every orbit
+$`g \mapsto U g f` is continuous ({forward}`TauCeti.LpSection.continuous_compBundleMapₗᵢ_apply`).
 
-The base `M` is a finite-dimensional manifold and `E` a smooth bundle, so that compactly supported
-smooth sections are dense in `Lᵖ(E, μ)` (`TauCeti.LpSection.denseRange_ofCompactlySupported`). The
-base `N` is compact and `ν` finite. The continuity of the family is asked in the form in which it is
-used and in which a continuous group action supplies it: transporting a continuous section `s` of
-`E` gives a continuous family of vectors `(g, y) ↦ A g y (s (ψ g y)) ∈ E' y`.
+The base $`M` is a finite-dimensional manifold and $`E` a smooth bundle, so that compactly supported
+smooth sections are dense in $`L^p(E, \mu)`
+({name}`TauCeti.LpSection.denseRange_ofCompactlySupported`). The base $`N` is compact and $`\nu`
+finite. The continuity of the family is asked in the form in which it is used and in which a
+continuous group action supplies it: transporting a continuous section $`s` of $`E` gives a
+continuous family of vectors $`(g, y) \mapsto A(g, y)(s(\psi(g, y))) \in E'(y)`.
 
-For a topological group `G` acting continuously on a smooth bundle over a compact manifold,
-preserving a finite measure and a continuous Hermitian metric, the operators `U g` are the
-unitaries of the `L²`-section action, and this is its strong continuity. The restriction `p < ∞`
-is needed: for the translations of the circle `ℝ / ℤ` acting on the trivial line, the indicator
-function of an arc moves at constant distance `1` in `L^∞` under every nonzero translation small
-enough.
+For a topological group $`G` acting continuously on a smooth bundle over a compact manifold,
+preserving a finite measure and a continuous Hermitian metric, the operators $`U(g)` are the
+unitaries of the $`L^2`-section action, and this is its strong continuity. The restriction
+$`p < \infty` is needed: for the translations of the circle $`\mathbb{R} / \mathbb{Z}` acting on the
+trivial line, the indicator function of an arc moves at constant distance $`1` in $`L^{\infty}`
+under every nonzero translation small enough.
 
 ## The argument
 
-Each `U g` is an isometry, so the maps `f ↦ U g f` are uniformly Lipschitz, and joint continuity
-follows from continuity of the orbits `g ↦ U g s` of a dense set of `s`
-(`continuous_prod_of_dense_continuous_lipschitzWith`), the compactly supported smooth sections.
-This is the argument of Mathlib's `MeasureTheory.Lp.compMeasurePreserving_continuous` for
-composition of functions with measure-preserving maps, whose dense set is the simple functions.
-For a compactly supported smooth `s`, the transports `(g, y) ↦ A g y (s (ψ g y))` form a jointly
-continuous family of sections over the compact `N`, and the classes of such a family are continuous
-in `Lᵖ` (`TauCeti.LpSection.continuous_of_ae_eq`): it converges uniformly in the fibre norm
-(`Continuous.eventually_forall_norm_sub_lt`), and a uniform bound gives an `Lᵖ` bound since `ν` is
-finite (`TauCeti.LpSection.norm_le_of_ae_bound`).
+Each $`U(g)` is an isometry, so the maps $`f \mapsto U g f` are uniformly Lipschitz, and joint
+continuity follows from continuity of the orbits $`g \mapsto U g s` of a dense set of $`s`
+({name}`continuous_prod_of_dense_continuous_lipschitzWith`), the compactly supported smooth
+sections. This is the argument of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving")}`MeasureTheory.Lp.compMeasurePreserving_continuous`
+for composition of functions with measure-preserving maps, whose dense set is the simple functions.
+For a compactly supported smooth $`s`, the transports $`(g, y) \mapsto A(g, y)(s(\psi(g, y)))` form
+a jointly continuous family of sections over the compact $`N`, and the classes of such a family are
+continuous in $`L^p` ({forward}`TauCeti.LpSection.continuous_of_ae_eq`): it converges uniformly in
+the fibre norm ({name}`Continuous.eventually_forall_norm_sub_lt`), and a uniform bound gives an
+$`L^p` bound since $`\nu` is finite ({name}`TauCeti.LpSection.norm_le_of_ae_bound`).
 
 ## Main results
 
-* `TauCeti.LpSection.continuous_of_ae_eq`: the classes of a jointly continuous family of sections
-  over a compact base form a continuous family in `Lᵖ`.
-* `TauCeti.LpSection.continuous_compBundleMapₗᵢ`: joint continuity of `(f, g) ↦ U g f`.
-* `TauCeti.LpSection.continuous_compBundleMapₗᵢ_apply`: strong continuity, `g ↦ U g f` is
-  continuous for every `f`.
+* {forward}`TauCeti.LpSection.continuous_of_ae_eq`: the classes of a jointly continuous family of
+  sections over a compact base form a continuous family in $`L^p`.
+* {forward}`TauCeti.LpSection.continuous_compBundleMapₗᵢ`: joint continuity of
+  $`(f, g) \mapsto U g f`.
+* {forward}`TauCeti.LpSection.continuous_compBundleMapₗᵢ_apply`: strong continuity,
+  $`g \mapsto U g f` is continuous for every $`f`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §2
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §2
   and §6 (the action of a compact group on the sections of an equivariant bundle).
 -/
 
@@ -79,9 +86,10 @@ variable {𝕜 B F : Type*} [RCLike 𝕜] [TopologicalSpace B] [CompactSpace B] 
   [∀ x, NormedSpace 𝕜 (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E] [ContinuousFiberNorm F E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure B} [IsFiniteMeasure μ] {G : Type*} [TopologicalSpace G]
 
-/-- **The classes of a jointly continuous family of sections are continuous in `Lᵖ`.** Over a
-compact base with a finite measure, if `(g, x) ↦ f g x` is jointly continuous as a map into the
-total space and `u g` is the class of `f g` in `Lᵖ(E, μ)`, then `g ↦ u g` is continuous. -/
+/-- *The classes of a jointly continuous family of sections are continuous in $`L^p`.* Over a
+compact base with a finite measure, if $`(g, x) \mapsto f g x` is jointly continuous as a map into
+the total space and $`u(g)` is the class of $`f(g)` in $`L^p(E, \mu)`, then $`g \mapsto u g` is
+continuous. -/
 theorem continuous_of_ae_eq {f : G → ∀ x, E x}
     (hf : Continuous fun q : G × B ↦ TotalSpace.mk' F q.2 (f q.1 q.2))
     {u : G → LpSection 𝕜 F E p μ} (hu : ∀ g, ∀ᵐ x ∂μ, u g x = f g x) : Continuous u := by
@@ -124,12 +132,14 @@ variable {𝕜 M N F F' EM HM : Type*} [RCLike 𝕜]
 
 variable (I) in
 include I hψ in
-/-- **Joint continuity of transport along a continuous family of bundle maps.** Let
-`A g y : E (ψ g y) →ₗᵢ[𝕜] E' y` be isometric bundle maps continuous in charts, covering
-measure-preserving maps `ψ g` from `(N, ν)` to `(M, μ)`, for `g` in a topological space `G`, with
-`N` compact and `ν` finite. If transporting any continuous section `s` of `E` gives a continuous
-family of vectors `(g, y) ↦ A g y (s (ψ g y))`, then for `p < ∞` the transport
-`(f, g) ↦ (y ↦ A g y (f (ψ g y)))` is jointly continuous from `Lᵖ(E, μ) × G` to `Lᵖ(E', ν)`. -/
+/-- *Joint continuity of transport along a continuous family of bundle maps.* Let $`A(g, y)`, a
+$`\Bbbk`-linear isometry from $`E(\psi(g, y))` to $`E'(y)`, be isometric bundle maps continuous in
+charts, covering measure-preserving maps $`\psi g` from $`(N, \nu)` to $`(M, \mu)`, for $`g` in a
+topological space {lean}`G`, with {lean}`N` compact and {lean}`ν` finite. If transporting any
+continuous section $`s` of {lean}`E` gives a continuous family of vectors
+$`(g, y) \mapsto A(g, y)(s(\psi(g, y)))`, then for $`p < \infty` the transport
+$`(f, g) \mapsto (y \mapsto A(g, y)(f(\psi(g, y))))` is jointly continuous from
+$`L^p(E, \mu) \times G` to $`L^p(E', \nu)`. -/
 theorem continuous_compBundleMapₗᵢ (hp : p ≠ ⊤)
     (hcont : ∀ s : ∀ x, E x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) →
       Continuous fun q : G × N ↦ TotalSpace.mk' F' q.2 (A q.1 q.2 (s (ψ q.1 q.2)))) :
@@ -152,11 +162,11 @@ theorem continuous_compBundleMapₗᵢ (hp : p ≠ ⊤)
 
 variable (I) in
 include I hψ in
-/-- **Strong continuity of transport along a continuous family of bundle maps.** Under the
-hypotheses of `TauCeti.LpSection.continuous_compBundleMapₗᵢ`, for `p < ∞` the transport of every
-`f ∈ Lᵖ(E, μ)` along `A g` depends continuously on `g`. For a topological group acting
-continuously on a smooth bundle over a compact manifold, preserving a finite measure and a
-Hermitian metric, this is the strong continuity of the induced unitary action on `L²` sections. -/
+/-- *Strong continuity of transport along a continuous family of bundle maps.* Under the hypotheses
+of {name}`TauCeti.LpSection.continuous_compBundleMapₗᵢ`, for $`p < \infty` the transport of every
+$`f \in L^p(E, \mu)` along $`A(g)` depends continuously on $`g`. For a topological group acting
+continuously on a smooth bundle over a compact manifold, preserving a finite measure and a Hermitian
+metric, this is the strong continuity of the induced unitary action on $`L^2` sections. -/
 theorem continuous_compBundleMapₗᵢ_apply (hp : p ≠ ⊤)
     (hcont : ∀ s : ∀ x, E x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) →
       Continuous fun q : G × N ↦ TotalSpace.mk' F' q.2 (A q.1 q.2 (s (ψ q.1 q.2))))

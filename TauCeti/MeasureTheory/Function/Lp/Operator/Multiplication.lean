@@ -15,31 +15,39 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.MeasureTheory.Function.Lp.LocallyCompact
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by bounded operator fields on `Lᵖ`
+# Multiplication by bounded operator fields on $`L^p`
 
-Let `X` be a topological space with a Borel measure `μ` that is inner regular with respect to
-compact sets on sets of finite measure, for instance the Haar measure `MeasureTheory.Measure.haar`
-of a locally compact group. A uniformly bounded operator field acts on `Lᵖ` by
-`MeasureTheory.Lp.strongOperatorMultiplication` when each fixed-vector evaluation is continuous.
-In particular, a bounded continuous function `F : X →ᵇ (E →L[𝕜] E')` acts on
-`Lᵖ(X, E)`, for `1 ≤ p < ∞`, by pointwise application, `f ↦ (x ↦ F x (f x))`. This file bundles
-that action as `BoundedContinuousFunction.mulLp F μ p hp`, a bounded operator of norm at most
-`‖F‖`. When `p = 2` and `E = E' = H` is a Hilbert space, `F ↦ F.mulLp μ 2 _` is a unital
-⋆-homomorphism `BoundedContinuousFunction.mulL2StarAlgHom` from `X →ᵇ (H →L[𝕜] H)` to the bounded
-operators on `L²(X, H)`. A symbol with unitary values gives a unitary operator
-(`BoundedContinuousFunction.mulLp_mem_unitary`). These operators carry the coefficient
-representation of the regular covariant representation of a C⋆-dynamical system on `L²(G, H)`.
+Let $`X` be a topological space with a Borel measure $`\mu` that is inner regular with respect to
+compact sets on sets of finite measure, for instance the Haar measure
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.Basic")}`MeasureTheory.Measure.haar` of a
+locally compact group. A uniformly bounded operator field acts on $`L^p` by
+{forward}`MeasureTheory.Lp.strongOperatorMultiplication` when each fixed-vector evaluation is
+continuous. In particular, a bounded continuous function $`F` from $`X` to the continuous
+$`\Bbbk`-linear maps from $`E` to $`E'` acts on $`L^p(X, E)`, for $`1 \le p < \infty`, by pointwise
+application, $`f \mapsto (x \mapsto F(x)(f(x)))`. This file bundles that action as
+{forward}`BoundedContinuousFunction.mulLp` (applied to F, μ, p and hp), a bounded operator of norm
+at most $`\|F\|`. When $`p = 2` and $`E = E' = H` is a Hilbert space, the map sending $`F` to
+{forward}`BoundedContinuousFunction.mulLp` applied to $`F`, μ and $`2` is a unital ⋆-homomorphism
+{forward}`BoundedContinuousFunction.mulL2StarAlgHom` from the bounded continuous functions from
+$`X` to the continuous $`\Bbbk`-linear maps on $`H` to the bounded operators on $`L^2(X, H)`.
+A symbol with unitary values gives a unitary operator
+({forward}`BoundedContinuousFunction.mulLp_mem_unitary`). These operators carry the coefficient
+representation of the regular covariant representation of a C⋆-dynamical system on $`L^2(G, H)`.
 
-The symbol is not regarded as an element of `L∞`: on a locally compact group that is not
+The symbol is not regarded as an element of $`L^\infty`: on a locally compact group that is not
 σ-compact, a Haar measure is not σ-finite, and a continuous operator-valued function need not be
-a.e. strongly measurable. Mathlib's Hölder multiplication `ContinuousLinearMap.holderL` therefore
-does not apply. Each `f ∈ Lᵖ` with `p < ∞` vanishes outside a σ-finite set, however, and there
-inner regularity makes `x ↦ F x (f x)` a.e. strongly measurable,
-`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_apply_continuous`.
-This is why `p = ∞` is excluded. For scalar symbols in `L∞`,
-see `MeasureTheory.Lp.multiplicationOperator`.
+a.e. strongly measurable. Mathlib's Hölder multiplication
+{name (scope := "Mathlib.MeasureTheory.Function.Holder")}`ContinuousLinearMap.holderL` therefore
+does not apply. Each $`f \in L^p` with $`p < \infty` vanishes outside a σ-finite set, however, and
+there inner regularity makes $`x \mapsto F(x)(f(x))` a.e. strongly measurable,
+{name}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_apply_continuous`. This is why
+$`p = \infty` is excluded. For scalar symbols in $`L^\infty`, see
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic")}`MeasureTheory.Lp.multiplicationOperator`.
 -/
 
 public section
@@ -56,8 +64,8 @@ variable {X 𝕜 E E' : Type*} [TopologicalSpace X] [MeasurableSpace X] [R1Space
   [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   (μ : Measure X) [μ.InnerRegularCompactLTTop] {p : ℝ≥0∞}
 
-/-- A uniformly bounded, strongly continuous operator field acts pointwise on `Lᵖ`,
-for `p < ∞`. Strong continuity requires continuity after evaluation at each vector. -/
+/-- A uniformly bounded, strongly continuous operator field acts pointwise on $`L^p`,
+for $`p < \infty`. Strong continuity requires continuity after evaluation at each vector. -/
 theorem memLp_apply_of_continuous_apply (F : X → E →L[𝕜] E')
     (hF : ∀ v, Continuous fun x ↦ F x v)
     {C : ℝ} (hC : ∀ x, ‖F x‖ ≤ C) (hp : p ≠ ∞) (f : Lp E p μ) :
@@ -78,7 +86,7 @@ private theorem norm_toLp_strongOperatorMultiplication_le (F : X → E →L[𝕜
 
 variable [Fact (1 ≤ p)] in
 /-- Pointwise multiplication by a uniformly bounded, strongly continuous operator field,
-as a bounded linear map on `Lᵖ` for `1 ≤ p < ∞`. -/
+as a bounded linear map on $`L^p` for $`1 \le p < \infty`. -/
 def strongOperatorMultiplication (hp : p ≠ ∞) (F : X → E →L[𝕜] E')
     (hF : ∀ v, Continuous fun x ↦ F x v)
     (hB : ∃ C : ℝ, ∀ x, ‖F x‖ ≤ C) : Lp E p μ →L[𝕜] Lp E' p μ :=
@@ -123,7 +131,7 @@ section Algebra
 
 variable [Fact (1 ≤ p)] (hp : p ≠ ∞)
 
-/-- The zero operator field acts as zero on `Lᵖ`. -/
+/-- The zero operator field acts as zero on $`L^p`. -/
 @[simp]
 theorem strongOperatorMultiplication_zero (h₀ : ∀ v, Continuous fun x ↦ (0 : X → E →L[𝕜] E') x v)
     (hC : ∃ C : ℝ, ∀ x, ‖(0 : X → E →L[𝕜] E') x‖ ≤ C) :
@@ -136,7 +144,7 @@ theorem strongOperatorMultiplication_zero (h₀ : ∀ v, Continuous fun x ↦ (0
   rw [h₁, h₂]
   simp
 
-/-- The constant identity field acts as the identity on `Lᵖ`. -/
+/-- The constant identity field acts as the identity on $`L^p`. -/
 @[simp]
 theorem strongOperatorMultiplication_one (h₁ : ∀ v, Continuous fun x ↦ (1 : X → E →L[𝕜] E) x v)
     (hC : ∃ C : ℝ, ∀ x, ‖(1 : X → E →L[𝕜] E) x‖ ≤ C) :
@@ -205,7 +213,7 @@ variable {𝕜 H H' : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
   [NormedAddCommGroup H'] [InnerProductSpace 𝕜 H'] [CompleteSpace H']
 
-/-- If the pointwise adjoint field is strongly continuous, it acts on `L²` by the adjoint of the
+/-- If the pointwise adjoint field is strongly continuous, it acts on $`L^2` by the adjoint of the
 original multiplication operator. -/
 theorem adjoint_strongOperatorMultiplication (F : X → H →L[𝕜] H')
     (hF : ∀ v, Continuous fun x ↦ F x v)
@@ -228,7 +236,7 @@ theorem adjoint_strongOperatorMultiplication (F : X → H →L[𝕜] H')
 end Hilbert
 
 /-- Pointwise multiplication by a uniformly bounded family acts strongly continuously on
-`Lᵖ` when the symbol is jointly continuous after evaluation at each fixed vector. The parameter
+$`L^p` when the symbol is jointly continuous after evaluation at each fixed vector. The parameter
 space can be arbitrary, so this also applies to nets in groups without a countability axiom. -/
 theorem continuous_strongOperatorMultiplication_apply {Z : Type*} [TopologicalSpace Z]
     [WeaklyLocallyCompactSpace X] [IsFiniteMeasureOnCompacts μ] [NormedSpace ℝ E]
@@ -287,7 +295,7 @@ section Unitary
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   [CompleteSpace H]
 
-/-- A strongly continuous field of unitary operators acts unitarily on `L²`. -/
+/-- A strongly continuous field of unitary operators acts unitarily on $`L^2`. -/
 theorem strongOperatorMultiplication_mem_unitary (F : X → H →L[𝕜] H)
     (hF : ∀ v, Continuous fun x ↦ F x v)
     (hB : ∃ C : ℝ, ∀ x, ‖F x‖ ≤ C) (hU : ∀ x, F x ∈ unitary (H →L[𝕜] H)) :
@@ -342,8 +350,9 @@ section Lp
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
 
 variable (μ p) in
-/-- Pointwise application of a bounded continuous operator-valued function `F`, as a bounded
-operator `f ↦ (x ↦ F x (f x))` from `Lᵖ(X, E)` to `Lᵖ(X, E')` for `1 ≤ p < ∞`. -/
+/-- Pointwise application of a bounded continuous operator-valued function {lean}`F`, as a bounded
+operator $`f \mapsto (x \mapsto F(x)(f(x)))` from $`L^p(X, E)` to $`L^p(X, E')` for
+$`1 \le p < \infty`. -/
 def mulLp (F : X →ᵇ (E →L[𝕜] E')) : Lp E p μ →L[𝕜] Lp E' p μ :=
   Lp.strongOperatorMultiplication μ hp F
     (fun v ↦ F.continuous.clm_apply (continuous_const (y := v)))
@@ -358,8 +367,8 @@ theorem coeFn_mulLp (F : X →ᵇ (E →L[𝕜] E')) (f : Lp E p μ) :
 
 variable {hp}
 
-/-- Multiplication operators are determined by their pointwise action: an `Lᵖ` class equal almost
-everywhere to `x ↦ F x (f x)` is `F.mulLp μ p hp f`. -/
+/-- Multiplication operators are determined by their pointwise action: an $`L^p` class equal almost
+everywhere to $`x \mapsto F(x)(f(x))` is {lean}`F.mulLp μ p hp f`. -/
 theorem mulLp_eq_iff {F : X →ᵇ (E →L[𝕜] E')} {f : Lp E p μ} {g : Lp E' p μ} :
     F.mulLp μ p hp f = g ↔ (fun x ↦ F x (f x)) =ᵐ[μ] g :=
   ⟨fun h ↦ h ▸ (F.coeFn_mulLp hp f).symm, fun h ↦ Lp.ext ((F.coeFn_mulLp hp f).trans h)⟩
@@ -405,7 +414,8 @@ section Hilbert
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- The adjoint of multiplication by `F` is multiplication by the pointwise adjoint `star F`. -/
+/-- The adjoint of multiplication by {lean}`F` is multiplication by the pointwise adjoint
+{lean}`star F`. -/
 @[simp]
 theorem adjoint_mulLp (F : X →ᵇ (H →L[𝕜] H)) :
     ContinuousLinearMap.adjoint (F.mulLp μ 2 ENNReal.ofNat_ne_top) =
@@ -420,8 +430,8 @@ theorem adjoint_mulLp (F : X →ᵇ (H →L[𝕜] H)) :
       ⟨‖F‖, F.norm_coe_le_norm⟩ hF'
 
 variable (μ) in
-/-- Multiplication of `L²(X, H)` by bounded continuous operator-valued functions, as a unital
-⋆-homomorphism into the bounded operators on `L²(X, H)`. -/
+/-- Multiplication of $`L^2(X, H)` by bounded continuous operator-valued functions, as a unital
+⋆-homomorphism into the bounded operators on $`L^2(X, H)`. -/
 def mulL2StarAlgHom : (X →ᵇ (H →L[𝕜] H)) →⋆ₐ[𝕜] (Lp H 2 μ →L[𝕜] Lp H 2 μ) where
   toFun F := F.mulLp μ 2 ENNReal.ofNat_ne_top
   map_one' := mulLp_one
@@ -439,7 +449,7 @@ theorem mulL2StarAlgHom_apply (F : X →ᵇ (H →L[𝕜] H)) :
   (rfl)
 
 /-- Multiplication by a bounded continuous function with unitary values is a unitary operator on
-`L²(X, H)`, so `Unitary.linearIsometryEquiv` makes it a linear isometry equivalence. -/
+$`L^2(X, H)`, so {name}`Unitary.linearIsometryEquiv` makes it a linear isometry equivalence. -/
 theorem mulLp_mem_unitary {F : X →ᵇ (H →L[𝕜] H)} (hF : ∀ x, F x ∈ unitary (H →L[𝕜] H)) :
     F.mulLp μ 2 ENNReal.ofNat_ne_top ∈ unitary (Lp H 2 μ →L[𝕜] Lp H 2 μ) :=
   Lp.strongOperatorMultiplication_mem_unitary μ F

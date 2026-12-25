@@ -18,66 +18,74 @@ import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's inequality for mixed norms and the interchange of Bochner spaces
 
-For a function `F` of two variables and exponents `p ≤ q`, **Minkowski's inequality for mixed
-norms** says that taking the `Lᵖ` norm in the first variable before the `L^q` norm in the second
+For a function $`F` of two variables and exponents $`p \le q`, *Minkowski's inequality for mixed
+norms* says that taking the $`L^p` norm in the first variable before the $`L^q` norm in the second
 gives at most the norm taken in the opposite order:
 
-`‖t ↦ ‖F (·, t)‖_{Lᵖ(μ)}‖_{L^q(ν)} ≤ ‖s ↦ ‖F (s, ·)‖_{L^q(ν)}‖_{Lᵖ(μ)}`.
+$`\|t \mapsto \|F (\cdot, t)\|_{L^p(\mu)}\|_{L^q(\nu)} \le \|s \mapsto \|F (s, \cdot)\|_{L^q(\nu)}\|_{L^p(\mu)}`.
 
-For s-finite measures this is `TauCeti.eLpNorm_eLpNorm_swap_le`. For `q < ∞` it is a consequence of
-Minkowski's integral inequality `TauCeti.lintegral_Lp_lintegral_le` applied to `‖F‖ ^ p` with
-exponent `q / p`; for `q = ∞` every section `F (x, ·)` is bounded almost everywhere by its essential
-supremum. For arbitrary measures and `q < ∞` it holds for strongly measurable functions supported
-in a product of two sets on which the measures are s-finite
-(`TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`).
+For s-finite measures this is {forward}`TauCeti.eLpNorm_eLpNorm_swap_le`. For $`q < \infty` it is a
+consequence of Minkowski's integral inequality {name}`TauCeti.lintegral_Lp_lintegral_le` applied to
+$`\|F\|^p` with exponent $`q / p`; for $`q = \infty` every section $`F (x, \cdot)` is bounded almost
+everywhere by its essential supremum. For arbitrary measures and $`q < \infty` it holds for strongly
+measurable functions supported in a product of two sets on which the measures are s-finite
+({forward}`TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`).
 
-Applied to finite sums of rectangle tensors, this inequality gives, for `1 ≤ p ≤ q < ∞`, arbitrary
-measure spaces `(S, μ)`, `(T, ν)` and a Banach space `X`, the continuous linear contraction
+Applied to finite sums of rectangle tensors, this inequality gives, for $`1 \le p \le q < \infty`,
+arbitrary measure spaces $`(S, \mu)`, $`(T, \nu)` and a Banach space $`X`, the continuous linear
+contraction
 
-`TauCeti.minkowskiContraction 𝕜 X μ ν p q : Lᵖ(μ; L^q(ν; X)) →L[𝕜] L^q(ν; Lᵖ(μ; X))`
+{forward}`TauCeti.minkowskiContraction` $`\colon L^p(\mu; L^q(\nu; X)) \to L^q(\nu; L^p(\mu; X))`
 
-interchanging the two variables: for measurable sets `A ⊆ S` and `B ⊆ T` of finite measure and
-`x : X` it sends the rectangle tensor `𝟙_A (𝟙_B x)` to `𝟙_B (𝟙_A x)`
-(`TauCeti.minkowskiContraction_indicatorConstLp`). The rectangle tensors span a dense subspace
-(`TauCeti.dense_span_indicatorConstLp_indicatorConstLp`), so two continuous linear maps agreeing
-on them are equal (`TauCeti.continuousLinearMap_ext_indicatorConstLp_indicatorConstLp`); in
-particular the contraction is the unique continuous linear map with this rectangle formula, and it
-commutes with bounded linear maps of `X` (`TauCeti.minkowskiContraction_comp_compLpL`). For `p = q`
-the two interchanges are mutually inverse, which gives the linear isometric equivalence
-`TauCeti.lpLpComm 𝕜 X μ ν p : Lᵖ(μ; Lᵖ(ν; X)) ≃ₗᵢ[𝕜] Lᵖ(ν; Lᵖ(μ; X))`.
+interchanging the two variables: for measurable sets $`A \subseteq S` and $`B \subseteq T` of finite
+measure and $`x : X` it sends the rectangle tensor $`𝟙_A (𝟙_B x)` to $`𝟙_B (𝟙_A x)`
+({forward}`TauCeti.minkowskiContraction_indicatorConstLp`). The rectangle tensors span a dense
+subspace ({forward}`TauCeti.dense_span_indicatorConstLp_indicatorConstLp`), so two continuous linear
+maps agreeing on them are equal
+({forward}`TauCeti.continuousLinearMap_ext_indicatorConstLp_indicatorConstLp`); in particular the
+contraction is the unique continuous linear map with this rectangle formula, and it commutes with
+bounded linear maps of $`X` ({forward}`TauCeti.minkowskiContraction_comp_compLpL`). For $`p = q` the
+two interchanges are mutually inverse, which gives the $`𝕜`-linear isometric equivalence
+{forward}`TauCeti.lpLpComm` $`\colon L^p(\mu; L^p(\nu; X)) \simeq L^p(\nu; L^p(\mu; X))`.
 
-When `X` is also a real normed space, integrating the rectangle tensor `𝟙_{A'} (𝟙_{B'} x)` over
-measurable sets `A` and then `B` gives `μ(A' ∩ A) ν(B' ∩ B) x`
-(`TauCeti.setIntegral_setIntegral_indicatorConstLp_indicatorConstLp`). Hence the contraction
-preserves iterated integrals over rectangles `A × B` whose sides `A` and `B` are measurable and of
-finite measure (`TauCeti.setIntegral_setIntegral_minkowskiContraction`). An element of a
-Banach-valued Bochner space `Lʳ` with `1 ≤ r < ∞` is determined by its integrals over measurable
-sets of finite measure (`MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero`). Applied once
-in each variable, this shows that for `1 ≤ p ≤ q < ∞` the contraction is injective when `𝕜` is a
-normed `ℝ`-algebra, such as `ℝ`, `ℂ` or any `RCLike` field
-(`TauCeti.minkowskiContraction_injective`).
+When $`X` is also a real normed space, integrating the rectangle tensor $`𝟙_{A'} (𝟙_{B'} x)` over
+measurable sets $`A` and then $`B` gives $`\mu(A' \cap A) \nu(B' \cap B) x`
+({forward}`TauCeti.setIntegral_setIntegral_indicatorConstLp_indicatorConstLp`). Hence the
+contraction preserves iterated integrals over rectangles $`A \times B` whose sides $`A` and $`B` are
+measurable and of finite measure ({forward}`TauCeti.setIntegral_setIntegral_minkowskiContraction`).
+An element of a Banach-valued Bochner space $`L^r` with $`1 \le r < \infty` is determined by its
+integrals over measurable sets of finite measure
+({name}`MeasureTheory.Lp.ae_eq_zero_of_forall_setIntegral_eq_zero`). Applied once in each variable,
+this shows that for $`1 \le p \le q < \infty` the contraction is injective when $`\mathbb{k}` is a
+normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}`, $`\mathbb{C}` or any {name}`RCLike` field
+({forward}`TauCeti.minkowskiContraction_injective`).
 
 No σ-finiteness is assumed: a finite sum of rectangle tensors is supported in a product of two
 sets of finite measure, where the mixed-norm inequality applies.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_eLpNorm_swap_le`: Minkowski's inequality for mixed norms.
-* `TauCeti.minkowskiContraction`: the interchange `Lᵖ(μ; L^q(ν; X)) → L^q(ν; Lᵖ(μ; X))`.
-* `TauCeti.minkowskiContraction_indicatorConstLp`: its value on rectangle tensors.
-* `TauCeti.minkowskiContraction_toSpanSingleton_compLp`: its value on scalar elementary tensors.
-* `TauCeti.norm_minkowskiContraction_le`: it is a contraction.
-* `TauCeti.setIntegral_setIntegral_minkowskiContraction`: it preserves rectangle integrals.
-* `TauCeti.minkowskiContraction_injective`: it is injective.
-* `TauCeti.lpLpComm`: the isometric interchange for equal exponents.
+* {forward}`TauCeti.eLpNorm_eLpNorm_swap_le`: Minkowski's inequality for mixed norms.
+* {forward}`TauCeti.minkowskiContraction`: the interchange
+  $`L^p(\mu; L^q(\nu; X)) \to L^q(\nu; L^p(\mu; X))`.
+* {forward}`TauCeti.minkowskiContraction_indicatorConstLp`: its value on rectangle tensors.
+* {forward}`TauCeti.minkowskiContraction_toSpanSingleton_compLp`: its value on scalar elementary
+  tensors.
+* {forward}`TauCeti.norm_minkowskiContraction_le`: it is a contraction.
+* {forward}`TauCeti.setIntegral_setIntegral_minkowskiContraction`: it preserves rectangle integrals.
+* {forward}`TauCeti.minkowskiContraction_injective`: it is injective.
+* {forward}`TauCeti.lpLpComm`: the isometric interchange for equal exponents.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Proposition 1.2.22 and Corollary 1.2.23.
 -/
 
@@ -143,8 +151,8 @@ private theorem eLpNorm_eLpNorm_swap_le_of_stronglyMeasurable [ContinuousENorm �
   exact ENNReal.rpow_le_rpow key (by positivity)
 
 /-- Minkowski's inequality for mixed norms of a strongly measurable function, with outer exponent
-`∞`: each section `F (x, ·)` is bounded almost everywhere by its essential supremum `g x`, so for
-almost every `y` the section `F (·, y)` is dominated by `g`. -/
+$`\infty`: each section $`F (x, \cdot)` is bounded almost everywhere by its essential supremum
+$`g(x)`, so for almost every $`y` the section $`F (\cdot, y)` is dominated by $`g`. -/
 private theorem eLpNorm_eLpNorm_top_swap_le_of_stronglyMeasurable [ContinuousENorm ε] [SFinite μ]
     [SFinite ν] {F : α × β → ε} (hF : StronglyMeasurable F) :
     eLpNorm (fun y ↦ eLpNorm (fun x ↦ F (x, y)) p μ) ∞ ν ≤
@@ -168,10 +176,10 @@ private theorem eLpNorm_eLpNorm_top_swap_le_of_stronglyMeasurable [ContinuousENo
   exact eLpNorm_mono_eNorm_ae (hF.comp_measurable measurable_prodMk_right).aestronglyMeasurable
     (hy.mono fun x hx ↦ hx.trans_eq (eNorm_eq_self _).symm)
 
-/-- **Minkowski's inequality for mixed norms.** For `p ≤ q ≤ ∞` and an almost everywhere
-strongly measurable function `F` on a product of s-finite measure spaces, the `L^q(ν)` norm of the
-`Lᵖ(μ)` norms of the sections `F (·, y)` is at most the `Lᵖ(μ)` norm of the `L^q(ν)` norms of the
-sections `F (x, ·)`. -/
+/-- *Minkowski's inequality for mixed norms.* For $`p \le q \le \infty` and an almost everywhere
+strongly measurable function {lean}`F` on a product of s-finite measure spaces, the $`L^q(\nu)` norm
+of the $`L^p(\mu)` norms of the sections $`F (\cdot, y)` is at most the $`L^p(\mu)` norm of the
+$`L^q(\nu)` norms of the sections $`F (x, \cdot)`. -/
 theorem eLpNorm_eLpNorm_swap_le [ContinuousENorm ε] [SFinite μ] [SFinite ν] {F : α × β → ε}
     (hF : AEStronglyMeasurable F (μ.prod ν)) (hpq : p ≤ q) :
     eLpNorm (fun y ↦ eLpNorm (fun x ↦ F (x, y)) p μ) q ν ≤
@@ -194,9 +202,9 @@ theorem eLpNorm_eLpNorm_swap_le [ContinuousENorm ε] [SFinite μ] [SFinite ν] {
     _ = eLpNorm (fun x ↦ eLpNorm (fun y ↦ F (x, y)) q ν) p μ :=
         eLpNorm_congr_ae (hx.mono fun x hx ↦ (eLpNorm_congr_ae hx).symm)
 
-/-- **Minkowski's inequality for mixed norms**, for arbitrary measures: it holds for a strongly
-measurable function supported in a product `A ×ˢ B` of sets on which `μ` and `ν` restrict to
-s-finite measures, for instance sets of finite measure. -/
+/-- *Minkowski's inequality for mixed norms*, for arbitrary measures: it holds for a strongly
+measurable function supported in a product {lean}`A ×ˢ B` of sets on which {lean}`μ` and {lean}`ν`
+restrict to s-finite measures, for instance sets of finite measure. -/
 theorem eLpNorm_eLpNorm_swap_le_of_support_subset [ENormedAddMonoid ε] {F : α × β → ε}
     (hF : StronglyMeasurable F)
     {A : Set α} {B : Set β} [SFinite (μ.restrict A)] [SFinite (ν.restrict B)]
@@ -238,7 +246,7 @@ variable {S T 𝕜 X : Type*} [MeasurableSpace S] [MeasurableSpace T] {μ : Meas
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 omit [Fact (1 ≤ p)] in
-/-- A finite linear combination of rectangle tensors `𝟙_{A i} (𝟙_{B i} (x i))` is represented,
+/-- A finite linear combination of rectangle tensors $`𝟙_{A i} (𝟙_{B i} (x i))` is represented,
 in almost every first variable, by the corresponding linear combination of functions on the
 product. -/
 private theorem ae_ae_linearCombination_indicatorConstLp {ι : Type*} {A : ι → Set S}
@@ -299,8 +307,8 @@ private theorem eNorm_linearCombination_indicatorConstLp {ι : Type*} {A : ι �
     exact eLpNorm_congr_ae hs
   rw [Lp.eNorm_def, ← eLpNorm_eNorm _ (Lp.aestronglyMeasurable Φ), eLpNorm_congr_ae h]
 
-/-- A finite linear combination of functions `𝟙_{A i ×ˢ B i} (x i)` is strongly measurable and is
-supported in a product of two sets of finite measure. -/
+/-- A finite linear combination of functions $`𝟙_{A(i) \times B(i)}(x(i))` is strongly measurable
+and is supported in a product of two sets of finite measure. -/
 private theorem exists_support_linearCombination_indicator_subset {ι : Type*} {A : ι → Set S}
     {B : ι → Set T} (x : ι → X) (hA : ∀ i, MeasurableSet (A i)) (hμA : ∀ i, μ (A i) ≠ ∞)
     (hB : ∀ i, MeasurableSet (B i)) (hνB : ∀ i, ν (B i) ≠ ∞) (c : ι →₀ 𝕜) :
@@ -371,18 +379,19 @@ private structure Rectangle (μ : Measure S) (ν : Measure T) (X : Type*) where
   hB : MeasurableSet B
   hνB : ν B ≠ ∞
 
-/-- The rectangle tensor `𝟙_A (𝟙_B x)` in `Lᵖ(μ; L^q(ν; X))`. -/
+/-- The rectangle tensor $`𝟙_A (𝟙_B x)` in $`L^p(\mu; L^q(\nu; X))`. -/
 private def rectangleLeft (p q : ℝ≥0∞) [Fact (1 ≤ q)] (r : Rectangle μ ν X) :
     Lp (Lp X q ν) p μ :=
   indicatorConstLp p r.hA r.hμA (indicatorConstLp q r.hB r.hνB r.x)
 
-/-- The interchanged rectangle tensor `𝟙_B (𝟙_A x)` in `L^q(ν; Lᵖ(μ; X))`. -/
+/-- The interchanged rectangle tensor $`𝟙_B (𝟙_A x)` in $`L^q(\nu; L^p(\mu; X))`. -/
 private def rectangleRight (p q : ℝ≥0∞) [Fact (1 ≤ p)] (r : Rectangle μ ν X) :
     Lp (Lp X p μ) q ν :=
   indicatorConstLp q r.hB r.hνB (indicatorConstLp p r.hA r.hμA r.x)
 
-/-- For finite exponents the rectangle tensors `𝟙_A (𝟙_B x)`, for measurable sets `A ⊆ S` and
-`B ⊆ T` of finite measure and `x : X`, span a dense subspace of `Lᵖ(μ; L^q(ν; X))`. -/
+/-- For finite exponents the rectangle tensors $`𝟙_A (𝟙_B x)`, for measurable sets $`A \subseteq S`
+and $`B \subseteq T` of finite measure and $`x : X`, span a dense subspace of
+$`L^p(\mu; L^q(\nu; X))`. -/
 theorem dense_span_indicatorConstLp_indicatorConstLp (hp : p ≠ ∞) (hq : q ≠ ∞) :
     Dense (Submodule.span 𝕜 {Φ : Lp (Lp X q ν) p μ | ∃ (A : Set S) (B : Set T)
       (hA : MeasurableSet A) (hB : MeasurableSet B) (hμA : μ A ≠ ∞) (hνB : ν B ≠ ∞) (x : X),
@@ -409,8 +418,8 @@ theorem dense_span_indicatorConstLp_indicatorConstLp (hp : p ≠ ∞) (hq : q �
   · simpa only [preimage, indicatorConstLpL_apply, SetLike.mem_coe] using
       hK.preimage (indicatorConstLpL 𝕜 p hA hμA.ne : Lp X q ν →L[𝕜] _).continuous
 
-/-- Two continuous linear maps out of `Lᵖ(μ; L^q(ν; X))`, `p, q < ∞`, that agree on all rectangle
-tensors `𝟙_A (𝟙_B x)` are equal. -/
+/-- Two continuous linear maps out of $`L^p(\mu; L^q(\nu; X))`, $`p, q < \infty`, that agree on all
+rectangle tensors $`𝟙_A (𝟙_B x)` are equal. -/
 theorem continuousLinearMap_ext_indicatorConstLp_indicatorConstLp {F : Type*}
     [TopologicalSpace F] [AddCommMonoid F] [Module 𝕜 F] [T2Space F] (hp : p ≠ ∞) (hq : q ≠ ∞)
     {f g : Lp (Lp X q ν) p μ →L[𝕜] F}
@@ -442,16 +451,16 @@ private theorem norm_linearCombination_rectangleRight_le (hpq : p ≤ q) (hq : q
 variable [CompleteSpace X]
 
 variable (𝕜 X μ ν p q) in
-/-- **Minkowski's contraction.** For `1 ≤ p ≤ q < ∞` and arbitrary measure spaces, the continuous
-linear map `Lᵖ(μ; L^q(ν; X)) → L^q(ν; Lᵖ(μ; X))` interchanging the two variables: it sends each
-rectangle tensor `𝟙_A (𝟙_B x)` to `𝟙_B (𝟙_A x)` (`TauCeti.minkowskiContraction_indicatorConstLp`)
-and has norm at most one (`TauCeti.norm_minkowskiContraction_le`). For other exponents its value
-is unspecified. -/
+/-- *Minkowski's contraction.* For $`1 \le p \le q < \infty` and arbitrary measure spaces, the
+continuous linear map $`L^p(\mu; L^q(\nu; X)) \to L^q(\nu; L^p(\mu; X))` interchanging the two
+variables: it sends each rectangle tensor $`𝟙_A (𝟙_B x)` to $`𝟙_B (𝟙_A x)`
+({forward}`TauCeti.minkowskiContraction_indicatorConstLp`) and has norm at most one
+({forward}`TauCeti.norm_minkowskiContraction_le`). For other exponents its value is unspecified. -/
 def minkowskiContraction : Lp (Lp X q ν) p μ →L[𝕜] Lp (Lp X p μ) q ν :=
   (Finsupp.linearCombination 𝕜 (rectangleRight (μ := μ) (ν := ν) (X := X) p q)).extendOfNorm
     (Finsupp.linearCombination 𝕜 (rectangleLeft p q))
 
-/-- Minkowski's contraction sends the rectangle tensor `𝟙_A (𝟙_B x)` to `𝟙_B (𝟙_A x)`. -/
+/-- Minkowski's contraction sends the rectangle tensor $`𝟙_A (𝟙_B x)` to $`𝟙_B (𝟙_A x)`. -/
 @[simp]
 theorem minkowskiContraction_indicatorConstLp (hpq : p ≤ q) (hq : q ≠ ∞) {A : Set S} {B : Set T}
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hμA : μ A ≠ ∞) (hνB : ν B ≠ ∞) (x : X) :
@@ -487,7 +496,7 @@ theorem norm_minkowskiContraction_le (hpq : p ≤ q) (hq : q ≠ ∞) :
     (denseRange_linearCombination_rectangleLeft (𝕜 := 𝕜) (ne_top_of_le_ne_top hq hpq) hq)
     zero_le_one (norm_linearCombination_rectangleRight_le hpq hq)
 
-/-- Minkowski's contraction commutes with a bounded linear map `L : X →L[𝕜] Y` applied to the
+/-- Minkowski's contraction commutes with a bounded linear map {lean}`L : X →L[𝕜] Y` applied to the
 values. -/
 theorem minkowskiContraction_comp_compLpL {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
     [CompleteSpace Y] (hpq : p ≤ q) (hq : q ≠ ∞) (L : X →L[𝕜] Y) :
@@ -506,7 +515,8 @@ theorem minkowskiContraction_comp_minkowskiContraction (hp : p ≠ ∞) :
   simp [minkowskiContraction_indicatorConstLp le_rfl hp]
 
 /-- Minkowski's contraction interchanges the factors of a scalar elementary tensor: it sends the
-class of `s ↦ φ(s) x` in `Lᵖ(μ; L^q(ν))` to the class of `t ↦ x(t) φ` in `L^q(ν; Lᵖ(μ))`. -/
+class of $`s \mapsto \varphi(s) x` in $`L^p(\mu; L^q(\nu))` to the class of
+$`t \mapsto x(t) \varphi` in $`L^q(\nu; L^p(\mu))`. -/
 @[simp]
 theorem minkowskiContraction_toSpanSingleton_compLp [CompleteSpace 𝕜] (hpq : p ≤ q)
     (hq : q ≠ ∞) (φ : Lp 𝕜 p μ) (x : Lp 𝕜 q ν) :
@@ -542,8 +552,8 @@ section RectangleIntegrals
 variable [NormedSpace ℝ X]
 
 omit [Fact (1 ≤ p)] in
-/-- The iterated integral of the rectangle tensor `𝟙_{A'} (𝟙_{B'} x) ∈ Lᵖ(μ; L^q(ν; X))` over
-measurable sets `A` and `B` is `μ(A' ∩ A) ν(B' ∩ B) x`. -/
+/-- The iterated integral of the rectangle tensor $`𝟙_{A'} (𝟙_{B'} x) \in L^p(\mu; L^q(\nu; X))`
+over measurable sets {lean}`A` and {lean}`B` is $`\mu(A' \cap A) \nu(B' \cap B) x`. -/
 theorem setIntegral_setIntegral_indicatorConstLp_indicatorConstLp
     {A A' : Set S} {B B' : Set T} (hA : MeasurableSet A) (hB : MeasurableSet B)
     (hA' : MeasurableSet A') (hB' : MeasurableSet B') (hμA' : μ A' ≠ ∞) (hνB' : ν B' ≠ ∞)
@@ -553,11 +563,11 @@ theorem setIntegral_setIntegral_indicatorConstLp_indicatorConstLp
   rw [setIntegral_indicatorConstLp hA, ← indicatorConstLp_smul, setIntegral_indicatorConstLp hB]
   exact smul_comm _ _ _
 
-/-- **Minkowski's contraction preserves rectangle integrals.** Let `1 ≤ p ≤ q < ∞` and let the
-Banach space `X` also carry a real normed-space structure, so that the Bochner integrals below are
-defined. For measurable sets `A ⊆ S` and `B ⊆ T` of finite measure, integrating
-`Φ ∈ Lᵖ(μ; L^q(ν; X))` over `A` and the result over `B` gives the same vector as integrating its
-interchange over `B` and the result over `A`. -/
+/-- *Minkowski's contraction preserves rectangle integrals.* Let $`1 \le p \le q < \infty` and let
+the Banach space {lean}`X` also carry a real normed-space structure, so that the Bochner integrals
+below are defined. For measurable sets $`A \subseteq S` and $`B \subseteq T` of finite measure,
+integrating $`\Phi \in L^p(\mu; L^q(\nu; X))` over {lean}`A` and the result over {lean}`B` gives the
+same vector as integrating its interchange over {lean}`B` and the result over {lean}`A`. -/
 theorem setIntegral_setIntegral_minkowskiContraction (hpq : p ≤ q) (hq : q ≠ ∞)
     (Φ : Lp (Lp X q ν) p μ) {A : Set S} {B : Set T} (hA : MeasurableSet A) (hB : MeasurableSet B)
     (hμA : μ A ≠ ∞) (hνB : ν B ≠ ∞) :
@@ -587,9 +597,9 @@ theorem setIntegral_setIntegral_minkowskiContraction (hpq : p ≤ q) (hq : q ≠
 
 end RectangleIntegrals
 
-/-- **Minkowski's contraction is injective.** For `1 ≤ p ≤ q < ∞`, arbitrary measure spaces and
-a Banach space `X` over a normed `ℝ`-algebra such as `ℝ` or `ℂ`, the interchange
-`Lᵖ(μ; L^q(ν; X)) → L^q(ν; Lᵖ(μ; X))` is injective. -/
+/-- *Minkowski's contraction is injective.* For $`1 \le p \le q < \infty`, arbitrary measure spaces
+and a Banach space {lean}`X` over a normed $`\mathbb{R}`-algebra such as $`\mathbb{R}` or
+$`\mathbb{C}`, the interchange $`L^p(\mu; L^q(\nu; X)) \to L^q(\nu; L^p(\mu; X))` is injective. -/
 theorem minkowskiContraction_injective [NormedAlgebra ℝ 𝕜] (hpq : p ≤ q) (hq : q ≠ ∞) :
     Function.Injective (minkowskiContraction 𝕜 X μ ν p q) := by
   let : NormedSpace ℝ X := NormedSpace.restrictScalars ℝ 𝕜 X
@@ -607,10 +617,10 @@ theorem minkowskiContraction_injective [NormedAlgebra ℝ 𝕜] (hpq : p ≤ q) 
     (fun _ _ hμA ↦ integrableOn_Lp_of_measure_ne_top _ Fact.out hμA.ne) hA
 
 variable (𝕜 X μ ν p) in
-/-- For a finite exponent `p ≥ 1` and arbitrary measure spaces, interchanging the variables is a
-linear isometric equivalence `Lᵖ(μ; Lᵖ(ν; X)) ≃ₗᵢ[𝕜] Lᵖ(ν; Lᵖ(μ; X))`. It is Minkowski's
-contraction (`TauCeti.lpLpComm_apply`), with inverse the interchange in the other order
-(`TauCeti.lpLpComm_symm`). -/
+/-- For a finite exponent $`p \ge 1` and arbitrary measure spaces, interchanging the variables is a
+linear isometric equivalence over $`\mathbb{k}` between $`L^p(\mu; L^p(\nu; X))` and
+$`L^p(\nu; L^p(\mu; X))`. It is Minkowski's contraction ({forward}`TauCeti.lpLpComm_apply`), with
+inverse the interchange in the other order ({forward}`TauCeti.lpLpComm_symm`). -/
 def lpLpComm (hp : p ≠ ∞) : Lp (Lp X p ν) p μ ≃ₗᵢ[𝕜] Lp (Lp X p μ) p ν where
   toLinearEquiv := LinearEquiv.ofLinearMap (minkowskiContraction 𝕜 X μ ν p p).toLinearMap
     (minkowskiContraction 𝕜 X ν μ p p).toLinearMap

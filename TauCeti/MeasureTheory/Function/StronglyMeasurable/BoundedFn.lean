@@ -11,56 +11,63 @@ public import TauCeti.Analysis.Normed.Lp.Infty
 import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Algebra.Order.Floor.Digits
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strong measurability of coordinatewise suprema in `ℓ^∞`
+# Strong measurability of coordinatewise suprema in $`\mathcal{l}^{\infty}`
 
-The space `TauCeti.BoundedFn ι = ℓ^∞(ι)` is not separable when `ι` is infinite, so a pointwise
-supremum of strongly measurable `ℓ^∞(ι)`-valued functions taken coordinate by coordinate need not
-be strongly measurable, even if each function takes only finitely many values
-(`TauCeti.BoundedFn.exists_not_aestronglyMeasurable_iSupAbs_Iic`). This file shows that it is, up
-to a null set, when on almost every path the values form a totally bounded set.
-Every finite subfamily gives a strongly measurable coordinatewise supremum, because that
-supremum is a Lipschitz function of finitely many values; total boundedness makes these finite
-suprema converge in norm (`TauCeti.BoundedFn.tendsto_iSupAbs_finset_of_totallyBounded`).
+The space $`\operatorname{BoundedFn}(\iota) = \mathcal{l}^{\infty}(\iota)` is not separable when
+$`\iota` is infinite, so a pointwise supremum of strongly measurable
+$`\mathcal{l}^{\infty}(\iota)`-valued functions taken coordinate by coordinate need not be strongly
+measurable, even if each function takes only finitely many values
+({forward}`TauCeti.BoundedFn.exists_not_aestronglyMeasurable_iSupAbs_Iic`). This file shows that it
+is, up to a null set, when on almost every path the values form a totally bounded set. Every finite
+subfamily gives a strongly measurable coordinatewise supremum, because that supremum is a Lipschitz
+function of finitely many values; total boundedness makes these finite suprema converge in norm
+({name}`TauCeti.BoundedFn.tendsto_iSupAbs_finset_of_totallyBounded`).
 
 For a process indexed by the integers this applies to the coordinatewise running maximum
-`ω ↦ (i ↦ sup_{j ≤ n} |f j ω i|)` whenever the past of almost every path converges in `ℓ^∞(ι)`.
-The norm of this running maximum is the scalar running maximum `sup_{j ≤ n} ‖f j ω‖`
-(`TauCeti.BoundedFn.norm_iSupAbs`), so its `Lᵖ` seminorm is that of the scalar maximal function
-(`TauCeti.BoundedFn.eLpNorm_iSupAbs_eq_of_totallyBounded`), and Doob-type bounds for the scalar
-maximal function bound it in the Bochner spaces `Lᵖ(Ω; ℓ^∞(ι))`.
+$`\omega \mapsto (i \mapsto \sup_{j \le n} |f j \omega i|)` whenever the past of almost every path
+converges in $`\mathcal{l}^{\infty}(\iota)`. The norm of this running maximum is the scalar running
+maximum $`\sup_{j \le n} \|f j \omega\|` ({name}`TauCeti.BoundedFn.norm_iSupAbs`), so its $`L^p`
+seminorm is that of the scalar maximal function
+({forward}`TauCeti.BoundedFn.eLpNorm_iSupAbs_eq_of_totallyBounded`), and Doob-type bounds for the
+scalar maximal function bound it in the Bochner spaces $`L^p(\Omega; \mathcal{l}^{\infty}(\iota))`.
 
-Without such a hypothesis on the past the running maximum can fail to be strongly measurable. On
-the unit interval, let `f j ω` be the indicator in `ℓ^∞(ℕ)` of a code for the dyadic interval of
-generation `-j` containing `ω`. Each `f j` is strongly measurable with finitely many values and
-norm `1`, but the running maximum at `ω` records every dyadic interval of large generation
-containing `ω`. Distinct points therefore have running maxima at distance `1`, and a map sending a
-set of positive measure of an atomless space to pairwise separated values is not strongly
-measurable (`TauCeti.not_aestronglyMeasurable_restrict_of_pairwise_le_dist`).
+Without such a hypothesis on the past the running maximum can fail to be strongly measurable. On the
+unit interval, let $`f j \omega` be the indicator in $`\mathcal{l}^{\infty}(\mathbb{N})` of a code
+for the dyadic interval of generation $`-j` containing $`\omega`. Each $`f(j)` is strongly
+measurable with finitely many values and norm $`1`, but the running maximum at $`\omega` records
+every dyadic interval of large generation containing $`\omega`. Distinct points therefore have
+running maxima at distance $`1`, and a map sending a set of positive measure of an atomless space to
+pairwise separated values is not strongly measurable
+({name}`TauCeti.not_aestronglyMeasurable_restrict_of_pairwise_le_dist`).
 
-Countably many coordinates suffice to compute the norms of a countable family of almost
-everywhere strongly measurable `ℓ^∞(ι)`-valued functions almost everywhere
-(`TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`), because each of them almost surely takes
-values in a separable set. This reduces estimates for such families to countably many scalar
+Countably many coordinates suffice to compute the norms of a countable family of almost everywhere
+strongly measurable $`\mathcal{l}^{\infty}(\iota)`-valued functions almost everywhere
+({forward}`TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`), because each of them almost surely
+takes values in a separable set. This reduces estimates for such families to countably many scalar
 coordinates.
 
 ## Main results
 
-* `TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`: for a countable family of almost
+* {forward}`TauCeti.BoundedFn.exists_countable_ae_eNorm_eq_iSup`: for a countable family of almost
   everywhere strongly measurable functions, a countable set of coordinates computes all the
   extended norms almost everywhere.
-* `TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`: for a countable family of
-  almost everywhere strongly measurable functions with almost surely totally bounded values, the
-  coordinatewise supremum of absolute values is almost everywhere strongly measurable.
-* `TauCeti.BoundedFn.eLpNorm_iSupAbs_eq_of_totallyBounded`: for such a family the `Lᵖ` seminorm
-  of the coordinatewise supremum is that of the scalar supremum of the norms, so the former lies
-  in the Bochner space `Lᵖ(Ω; ℓ^∞(ι))` exactly when the latter lies in `Lᵖ(Ω)`.
-* `TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_Iic_of_tendsto_atBot`: the coordinatewise
-  running maximum of an integer-indexed process whose paths converge at `-∞` is almost everywhere
-  strongly measurable.
-* `TauCeti.BoundedFn.exists_not_aestronglyMeasurable_iSupAbs_Iic`: on an unbounded past this
-  fails without such a hypothesis, even for finitely-valued levels of norm `1`.
+* {forward}`TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`: for a countable
+  family of almost everywhere strongly measurable functions with almost surely totally bounded
+  values, the coordinatewise supremum of absolute values is almost everywhere strongly measurable.
+* {forward}`TauCeti.BoundedFn.eLpNorm_iSupAbs_eq_of_totallyBounded`: for such a family the $`L^p`
+  seminorm of the coordinatewise supremum is that of the scalar supremum of the norms, so the former
+  lies in the Bochner space $`L^p(\Omega; \mathcal{l}^{\infty}(\iota))` exactly when the latter lies
+  in $`L^p(\Omega)`.
+* {forward}`TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_Iic_of_tendsto_atBot`: the coordinatewise
+  running maximum of an integer-indexed process whose paths converge at $`-\infty` is almost
+  everywhere strongly measurable.
+* {forward}`TauCeti.BoundedFn.exists_not_aestronglyMeasurable_iSupAbs_Iic`: on an unbounded past
+  this fails without such a hypothesis, even for finitely-valued levels of norm $`1`.
 
 ## References
 
@@ -77,10 +84,11 @@ namespace TauCeti.BoundedFn
 
 variable {Ω ι κ : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
-/-- **Countably many coordinates norm a countable family almost everywhere.** For a countable
-family of almost everywhere strongly measurable functions with values in `ℓ^∞(ι)`, there is a
-countable set `ι₀` of coordinates such that, almost everywhere, the extended norm of every member
-of the family is the supremum of the extended norms of its coordinates in `ι₀`. -/
+/-- *Countably many coordinates norm a countable family almost everywhere.* For a countable family
+of almost everywhere strongly measurable functions with values in $`\mathcal{l}^{\infty}(\iota)`,
+there is a countable set $`\iota_0` of coordinates such that, almost everywhere, the extended norm
+of every member of the family is the supremum of the extended norms of its coordinates in
+$`\iota_0`. -/
 theorem exists_countable_ae_eNorm_eq_iSup [Countable κ] {x : κ → Ω → BoundedFn ι}
     (hx : ∀ k, AEStronglyMeasurable (x k) μ) :
     ∃ ι₀ : Set ι, ι₀.Countable ∧ ∀ᵐ ω ∂μ, ∀ k, ‖x k ω‖ₑ = ⨆ i : ι₀, ‖x k ω i‖ₑ := by
@@ -91,10 +99,11 @@ theorem exists_countable_ae_eNorm_eq_iSup [Countable κ] {x : κ → Ω → Boun
   filter_upwards [ae_all_iff.2 hxS] with ω hω k
   exact hnorm _ (mem_iUnion.2 ⟨k, hω k⟩)
 
-/-- **Coordinatewise suprema of totally bounded families are strongly measurable.** Let `x` be a
-countable family of almost everywhere strongly measurable functions with values in `ℓ^∞(ι)`.
-If almost every path `k ↦ x k ω` has totally bounded range, then the coordinatewise supremum
-`ω ↦ (i ↦ ⨆ k, |x k ω i|)` is almost everywhere strongly measurable. -/
+/-- *Coordinatewise suprema of totally bounded families are strongly measurable.* Let {lean}`x` be a
+countable family of almost everywhere strongly measurable functions with values in
+$`\mathcal{l}^{\infty}(\iota)`. If almost every path $`k \mapsto x k \omega` has totally bounded
+range, then the coordinatewise supremum {lean}`fun ω (i : ι) ↦ ⨆ k, |x k ω i|` is almost everywhere
+strongly measurable. -/
 theorem aestronglyMeasurable_iSupAbs_of_totallyBounded [Countable κ]
     {x : κ → Ω → BoundedFn ι} (hx : ∀ k, AEStronglyMeasurable (x k) μ)
     (htb : ∀ᵐ ω ∂μ, TotallyBounded (range fun k ↦ x k ω)) :
@@ -112,10 +121,10 @@ theorem aestronglyMeasurable_iSupAbs_of_totallyBounded [Countable κ]
       (continuous_single k).comp_aestronglyMeasurable (hx k)
   exact lipschitzWith_iSupAbs.continuous.comp_aestronglyMeasurable hpi
 
-/-- The `Lᵖ` seminorm of the coordinatewise supremum of absolute values of a countable family
-with almost surely totally bounded values is that of the scalar supremum of the norms. Hence the
-coordinatewise supremum lies in the Bochner space `Lᵖ(Ω; ℓ^∞(ι))` exactly when the scalar
-supremum `ω ↦ ⨆ k, ‖x k ω‖` lies in `Lᵖ(Ω)`. -/
+/-- The $`L^p` seminorm of the coordinatewise supremum of absolute values of a countable family with
+almost surely totally bounded values is that of the scalar supremum of the norms. Hence the
+coordinatewise supremum lies in the Bochner space $`L^p(\Omega; \mathcal{l}^{\infty}(\iota))`
+exactly when the scalar supremum {lean}`fun ω ↦ ⨆ k, ‖x k ω‖` lies in $`L^p(\Omega)`. -/
 theorem eLpNorm_iSupAbs_eq_of_totallyBounded [Countable κ] {x : κ → Ω → BoundedFn ι}
     (hx : ∀ k, AEStronglyMeasurable (x k) μ)
     (htb : ∀ᵐ ω ∂μ, TotallyBounded (range fun k ↦ x k ω)) (p : ℝ≥0∞) :
@@ -126,12 +135,12 @@ theorem eLpNorm_iSupAbs_eq_of_totallyBounded [Countable κ] {x : κ → Ω → B
   rw [norm_iSupAbs (bddAbove_range_norm_of_totallyBounded hω),
     Real.norm_of_nonneg (Real.iSup_nonneg fun k ↦ norm_nonneg _)]
 
-/-- **Coordinatewise running maxima with a backward limit are strongly measurable.** Let `f` be
+/-- *Coordinatewise running maxima with a backward limit are strongly measurable.* Let {lean}`f` be
 an integer-indexed process of almost everywhere strongly measurable functions with values in
-`ℓ^∞(ι)`, and suppose almost every path converges as the time tends to `-∞`. Then for every `n`
-the coordinatewise running maximum `ω ↦ (i ↦ ⨆ j ≤ n, |f j ω i|)` is almost everywhere strongly
-measurable. This covers in particular processes started at a finite time, extended to earlier
-times as constants. -/
+$`\mathcal{l}^{\infty}(\iota)`, and suppose almost every path converges as the time tends to
+$`-\infty`. Then for every {lean}`n` the coordinatewise running maximum
+{lean}`fun ω (i : ι) ↦ ⨆ j ≤ n, |f j ω i|` is almost everywhere strongly measurable. This covers in
+particular processes started at a finite time, extended to earlier times as constants. -/
 theorem aestronglyMeasurable_iSupAbs_Iic_of_tendsto_atBot {f : ℤ → Ω → BoundedFn ι}
     (hf : ∀ j, AEStronglyMeasurable (f j) μ)
     (hlim : ∀ᵐ ω ∂μ, ∃ b, Tendsto (fun j ↦ f j ω) atBot (𝓝 b)) (n : ℤ) :
@@ -160,17 +169,18 @@ section Counterexample
 
 /-! ### An unbounded past can destroy strong measurability -/
 
-/-- The code in `ℕ` of the dyadic interval of generation `k` containing `ω`: the pair of `k` and
-the integer part of `2 ^ k * ω`. -/
+/-- The code in $`\mathbb{N}` of the dyadic interval of generation {lean}`k` containing {lean}`ω`:
+the pair of {lean}`k` and the integer part of $`2^k \cdot \omega`. -/
 private noncomputable def dyadicCode (k : ℕ) (ω : unitInterval) : ℕ :=
   Nat.pair k ⌊(2 : ℝ) ^ k * ω⌋₊
 
-/-- The indicator, in `ℓ^∞(ℕ)`, of the code of the dyadic interval of generation `(-j).toNat`
-containing `ω`. -/
+/-- The indicator, in $`\mathcal{l}^{\infty}(\mathbb{N})`, of the code of the dyadic interval of
+generation {lean}`(-j).toNat` containing {lean}`ω`. -/
 private noncomputable def dyadicSpike (j : ℤ) (ω : unitInterval) : BoundedFn ℕ :=
   lp.single ∞ (dyadicCode (-j).toNat ω) 1
 
-/-- The dyadic spike at time `j` is a function of the integer part of `2 ^ (-j).toNat * ω`. -/
+/-- The dyadic spike at time {lean}`j` is a function of the integer part of
+{forward_lean}`2 ^ (-j).toNat * ω`. -/
 private theorem dyadicSpike_eq_comp (j : ℤ) :
     dyadicSpike j = (fun m : ℕ ↦ (lp.single ∞ (Nat.pair (-j).toNat m) 1 : BoundedFn ℕ)) ∘
       fun ω : unitInterval ↦ ⌊(2 : ℝ) ^ (-j).toNat * ω⌋₊ :=
@@ -184,7 +194,7 @@ private theorem bddAbove_range_norm_dyadicSpike {κ : Type*} (e : κ → ℤ) (�
   ⟨1, by rintro _ ⟨k, rfl⟩; exact (norm_dyadicSpike _ _).le⟩
 
 /-- The coordinatewise running maxima of the dyadic spikes at two distinct points are at distance
-at least `1`. -/
+at least $`1`. -/
 private theorem one_le_dist_iSupAbs_dyadicSpike (n : ℤ) {ω ω' : unitInterval} (h : ω ≠ ω') :
     1 ≤ dist (iSupAbs fun j : Iic n ↦ dyadicSpike j ω)
       (iSupAbs fun j : Iic n ↦ dyadicSpike j ω') := by
@@ -213,21 +223,25 @@ private theorem one_le_dist_iSupAbs_dyadicSpike (n : ℤ) {ω ω' : unitInterval
   linarith [le_abs_self (G (dyadicCode k ω) - G' (dyadicCode k ω)),
     lp.infty_abs_apply_sub_le_norm G G' (dyadicCode k ω)]
 
-/-- **Coordinatewise running maxima over an unbounded past need not be strongly measurable.**
-There is an integer-indexed process `f` on the unit interval with values in `ℓ^∞(ℕ)` such that
+/-- *Coordinatewise running maxima over an unbounded past need not be strongly measurable.* There is
+an integer-indexed process $`f` on the unit interval with values in
+$`\mathcal{l}^{\infty}(\mathbb{N})` such that
 
-* every `f j` is strongly measurable and takes only finitely many values,
-* every `f j ω` has norm `1`, so the scalar running maximum `⨆ j ≤ n, ‖f j ω‖` is identically `1`,
+* every $`f(j)` is strongly measurable and takes only finitely many values,
+* every $`f j \omega` has norm $`1`, so the scalar running maximum
+  $`\sup_{j \le n} \|f(j, \omega)\|` is identically $`1`,
 
-and yet, for every time `n`, the coordinatewise running maximum
-`ω ↦ iSupAbs fun j : Iic n ↦ f j ω`, whose coordinates are `⨆ j ≤ n, |f j ω i|`
-(`TauCeti.BoundedFn.iSupAbs_apply`), is not almost everywhere strongly measurable. Hence no almost
-everywhere strongly measurable function has these coordinates almost everywhere.
+and yet, for every time $`n`, the coordinatewise running maximum
+$`\omega \mapsto \operatorname{iSupAbs}(j \mapsto f(j, \omega))_{j \in \operatorname{Iic}(n)}`,
+whose coordinates are $`\sup_{j \le n} |f(j, \omega, i)|` ({name}`TauCeti.BoundedFn.iSupAbs_apply`),
+is not almost everywhere strongly measurable. Hence no almost everywhere strongly measurable
+function has these coordinates almost everywhere.
 
-Here `f j ω` is the indicator of the code of the dyadic interval of generation `-j` containing `ω`,
-so the running maximum at `ω` records all the dyadic intervals of large generation containing `ω`,
-and distinct points have running maxima at distance `1`. No path has a totally bounded past, so
-this does not contradict `TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`. -/
+Here $`f j \omega` is the indicator of the code of the dyadic interval of generation $`-j`
+containing $`\omega`, so the running maximum at $`\omega` records all the dyadic intervals of large
+generation containing $`\omega`, and distinct points have running maxima at distance $`1`. No path
+has a totally bounded past, so this does not contradict
+{name}`TauCeti.BoundedFn.aestronglyMeasurable_iSupAbs_of_totallyBounded`. -/
 theorem exists_not_aestronglyMeasurable_iSupAbs_Iic :
     ∃ f : ℤ → unitInterval → BoundedFn ℕ, (∀ j, StronglyMeasurable (f j)) ∧
       (∀ j, (range (f j)).Finite) ∧ (∀ j ω, ‖f j ω‖ = 1) ∧

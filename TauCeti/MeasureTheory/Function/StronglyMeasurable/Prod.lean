@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 public import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Strong measurability on products
 

@@ -14,63 +14,72 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Function.Lorentz
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic layers of an `Lᵖ` function
+# Dyadic layers of an $`L^p` function
 
-Let `g ∈ Lᵖ(X, μ; E)` with `1 ≤ p < ∞`, and let `f* = μ.decreasingRearrangement ‖g‖ₑ` be the
-decreasing rearrangement of its modulus. The levels `f*(2ᵏ)`, `k ∈ ℤ`, decrease with `k`: at most
-measure `2ᵏ` of `X` lies above the height `f*(2ᵏ)`. Cutting `g` at these heights decomposes it into
-**dyadic layers**
+Let $`g \in L^p(X, \mu; E)` with $`1 \le p < \infty`, and let $`f^*` =
+{name}`MeasureTheory.Measure.decreasingRearrangement` of $`\|g\|_e` with respect to $`\mu` be the
+decreasing rearrangement of its modulus. The levels $`f\cdot(2^k)`, $`k \in \mathbb{Z}`, decrease
+with $`k`: at most measure $`2^k` of $`X` lies above the height $`f\cdot(2^k)`. Cutting $`g` at
+these heights decomposes it into *dyadic layers*
 
-`g = ∑ₖ gₖ`,  `gₖ = R_{f*(2ᵏ)} g - R_{f*(2ᵏ⁺¹)} g`,
+$`g = \sum_k g_k`,  $`g_k = R_{f\cdot(2^k)} g - R_{f\cdot(2^{k+1})} g`,
 
-where `R_r g` is the radial retraction of `g` at height `r`, which truncates the modulus of `g` at
-`r` without changing its direction (`MeasureTheory.Lp.radialRetraction`). The layer `gₖ` is the
-part of `g` between the heights `f*(2ᵏ⁺¹)` and `f*(2ᵏ)`, so
+where $`R_r g` is the radial retraction of $`g` at height $`r`, which truncates the modulus of $`g`
+at $`r` without changing its direction ({forward}`MeasureTheory.Lp.radialRetraction`). The layer
+$`g_k` is the part of $`g` between the heights $`f\cdot(2^{k+1})` and $`f\cdot(2^k)`, so
 
-* it is bounded by `f*(2ᵏ)` (`MeasureTheory.Lp.enorm_dyadicLayer_le`);
-* it vanishes where `‖g‖ ≤ f*(2ᵏ⁺¹)`, a set whose complement has measure at most `2ᵏ⁺¹`, so
-  `‖gₖ‖_s ≤ 2^{(k+1)/s} f*(2ᵏ)` for every exponent `s` (`MeasureTheory.Lp.eLpNorm_dyadicLayer_le`);
+* it is bounded by $`f\cdot(2^k)` ({forward}`MeasureTheory.Lp.enorm_dyadicLayer_le`);
+* it vanishes where $`\|g\| \le f\cdot(2^{k+1})`, a set whose complement has measure at most
+  $`2^{k+1}`, so $`\|g_k\|_s \le 2^{(k+1)/s} f^*(2^k)` for every exponent $`s`
+  ({forward}`MeasureTheory.Lp.eLpNorm_dyadicLayer_le`);
 * the layers between two indices telescope to a difference of two retractions
-  (`MeasureTheory.Lp.sum_range_dyadicLayer`), and the partial sums converge to `g` in `Lᵖ`
-  (`MeasureTheory.Lp.tendsto_sum_range_dyadicLayer`).
+  ({forward}`MeasureTheory.Lp.sum_range_dyadicLayer`), and the partial sums converge to $`g` in
+  $`L^p` ({forward}`MeasureTheory.Lp.tendsto_sum_range_dyadicLayer`).
 
-The size of the layers is measured by the Lorentz gauge: for `0 < q ≤ 2`,
+The size of the layers is measured by the Lorentz gauge: for $`0 < q \le 2`,
 
-`∑ₖ (2^{k/q} f*(2ᵏ))² ≤ 2^{2/q} (log 2)⁻¹ ‖g‖_q²`
+$`\sum_k (2^{k/q} f^*(2^k))^2 \le 2^{2/q} (\log 2)^{-1} \|g\|_q^2`
 
-(`TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`), the dyadic form of the embedding of `L^q`
-into the Lorentz class `L^{q,2}`. So the layers form an atomic decomposition of `g`: atoms of height
-`f*(2ᵏ)` supported on sets of measure `2ᵏ⁺¹`, with square summable normalized heights. The endpoint
-Strichartz estimate (`TauCeti.Analysis.PDE.Strichartz.Endpoint`) applies it at each time to a
-function of space and time.
+({name}`TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`), the dyadic form of the embedding of
+$`L^q` into the Lorentz class $`L^{q,2}`. So the layers form an atomic decomposition of $`g`: atoms
+of height $`f\cdot(2^k)` supported on sets of measure $`2^{k+1}`, with square summable normalized
+heights. The endpoint Strichartz estimate
+({module -checked}`TauCeti.Analysis.PDE.Strichartz.Endpoint`) applies it at each time to a function
+of space and time.
 
 For that application the layers must depend measurably on the function they decompose. The
-distribution function `g ↦ μ {c < ‖g‖ₑ}`, and hence `g ↦ f*(s)`, is lower semicontinuous on `Lᵖ`
-(`MeasureTheory.Lp.lowerSemicontinuous_measure_setOf_lt_enorm`,
-`MeasureTheory.Lp.lowerSemicontinuous_decreasingRearrangement_enorm`), and the radial retraction is
-a continuous function of the function at a fixed height; writing the retraction at height `r > 0`
-as the rescaled retraction at height `1` makes it measurable in a measurable height. So for an
-almost everywhere strongly measurable family `F : β → Lᵖ`, the levels `b ↦ f*_{F b}(s)` are almost
-everywhere measurable and the layers `b ↦ (F b)ₖ` are almost everywhere strongly measurable
-(`MeasureTheory.AEStronglyMeasurable.dyadicLayer`).
+distribution function $`g \mapsto \mu\{c < \|g\|_e\}`, and hence $`g \mapsto f\cdot(s)`, is lower
+semicontinuous on $`L^p` ({forward}`MeasureTheory.Lp.lowerSemicontinuous_measure_setOf_lt_enorm`,
+{forward}`MeasureTheory.Lp.lowerSemicontinuous_decreasingRearrangement_enorm`), and the radial
+retraction is a continuous function of the function at a fixed height; writing the retraction at
+height $`r > 0` as the rescaled retraction at height $`1` makes it measurable in a measurable
+height. So for an almost everywhere strongly measurable family $`F : \beta \to L^p`, the levels
+$`b \mapsto f^*_{F(b)}(s)` are almost everywhere measurable and the layers $`b \mapsto (F b)_k` are
+almost everywhere strongly measurable ({forward}`MeasureTheory.AEStronglyMeasurable.dyadicLayer`).
 
 ## Main declarations
 
-* `MeasureTheory.Lp.radialRetraction`: the radial retraction of an `Lᵖ` function at a height.
-* `MeasureTheory.Lp.dyadicLayer`: the `k`-th dyadic layer of an `Lᵖ` function.
-* `MeasureTheory.Lp.enorm_dyadicLayer_le`, `MeasureTheory.Lp.dyadicLayer_eq_zero_of_enorm_le`,
-  `MeasureTheory.Lp.eLpNorm_dyadicLayer_le`: size and support of a layer.
-* `MeasureTheory.Lp.tendsto_sum_range_dyadicLayer`: the layers sum to the function, with partial
-  sums of norm at most its norm (`MeasureTheory.Lp.norm_sum_range_dyadicLayer_le`).
-* `MeasureTheory.AEStronglyMeasurable.dyadicLayer`, `MeasureTheory.Integrable.dyadicLayer`:
-  measurability and integrability of the layers of a family.
+* {forward}`MeasureTheory.Lp.radialRetraction`: the radial retraction of an $`L^p` function at a
+  height.
+* {forward}`MeasureTheory.Lp.dyadicLayer`: the $`k`-th dyadic layer of an $`L^p` function.
+* {forward}`MeasureTheory.Lp.enorm_dyadicLayer_le`,
+  {forward}`MeasureTheory.Lp.dyadicLayer_eq_zero_of_enorm_le`,
+  {forward}`MeasureTheory.Lp.eLpNorm_dyadicLayer_le`: size and support of a layer.
+* {forward}`MeasureTheory.Lp.tendsto_sum_range_dyadicLayer`: the layers sum to the function, with
+  partial sums of norm at most its norm ({forward}`MeasureTheory.Lp.norm_sum_range_dyadicLayer_le`).
+* {forward}`MeasureTheory.AEStronglyMeasurable.dyadicLayer`,
+  {forward}`MeasureTheory.Integrable.dyadicLayer`: measurability and integrability of the layers of
+  a family.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., GTM 249, Springer, 2014, §1.4.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., GTM 249, Springer, 2014, §1.4.
 -/
 
 public noncomputable section
@@ -87,9 +96,9 @@ namespace Lp
 
 /-! ### Lower semicontinuity of the distribution function -/
 
-/-- The distribution function `g ↦ μ {c < ‖g‖ₑ}` is lower semicontinuous on `Lᵖ`: a sequence
-converging in `Lᵖ` has a subsequence converging almost everywhere, along which the superlevel sets
-of the limit are eventually covered. -/
+/-- The distribution function $`g \mapsto \mu\{c < \|g\|_e\}` is lower semicontinuous on $`L^p`: a
+sequence converging in $`L^p` has a subsequence converging almost everywhere, along which the
+superlevel sets of the limit are eventually covered. -/
 theorem lowerSemicontinuous_measure_setOf_lt_enorm [Fact (1 ≤ p)] (c : ℝ≥0∞) :
     LowerSemicontinuous fun g : Lp E p μ ↦ μ {x | c < ‖g x‖ₑ} := by
   rw [lowerSemicontinuous_iff_isClosed_preimage]
@@ -108,14 +117,15 @@ theorem lowerSemicontinuous_measure_setOf_lt_enorm [Fact (1 ≤ p)] (c : ℝ≥0
     _ = ⨆ N, μ (A N) := hA.measure_iUnion
     _ ≤ y := iSup_le fun N ↦ (measure_mono (iInter₂_subset N le_rfl)).trans (hu (ns N))
 
-/-- The decreasing rearrangement `g ↦ f*(s)` of the modulus is lower semicontinuous on `Lᵖ`. -/
+/-- The decreasing rearrangement $`g \mapsto f\cdot(s)` of the modulus is lower semicontinuous on
+$`L^p`. -/
 theorem lowerSemicontinuous_decreasingRearrangement_enorm [Fact (1 ≤ p)] (s : ℝ) :
     LowerSemicontinuous fun g : Lp E p μ ↦ μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) s :=
   fun g _ hc ↦ (lowerSemicontinuous_measure_setOf_lt_enorm _ g _
     (μ.lt_decreasingRearrangement_iff.1 hc)).mono fun _ h ↦ μ.lt_decreasingRearrangement_iff.2 h
 
-/-- For an almost everywhere strongly measurable family `F : β → Lᵖ`, the decreasing
-rearrangements `b ↦ f*_{F b}(s)` of the moduli are almost everywhere measurable. -/
+/-- For an almost everywhere strongly measurable family $`F : \beta \to L^p`, the decreasing
+rearrangements $`b \mapsto f^*_{F(b)}(s)` of the moduli are almost everywhere measurable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.aemeasurable_decreasingRearrangement_enorm
     [Fact (1 ≤ p)] {β : Type*} [MeasurableSpace β] {ν : Measure β} {F : β → Lp E p μ}
     (hF : AEStronglyMeasurable F ν) (s : ℝ) :
@@ -126,7 +136,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.aemeasurable_decreasingRearran
 
 /-! ### The dyadic levels -/
 
-/-- The levels `f*(2ᵏ)` decrease with `k`. -/
+/-- The levels $`f\cdot(2^k)` decrease with {lean}`k`. -/
 private theorem toNNReal_decreasingRearrangement_zpow_le (hp0 : p ≠ 0) (g : Lp E p μ) {k l : ℤ}
     (hkl : k ≤ l) :
     (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ l)).toNNReal ≤
@@ -135,20 +145,20 @@ private theorem toNNReal_decreasingRearrangement_zpow_le (hp0 : p ≠ 0) (g : Lp
     ((Lp.memLp g).decreasingRearrangement_lt_top hp0 (zpow_pos two_pos k)).ne
     (μ.antitone_decreasingRearrangement _ (zpow_le_zpow_right₀ one_le_two hkl))
 
-/-- The level `f*(2ᵏ⁺¹)` is at most `f*(2ᵏ)`, as real numbers. -/
+/-- The level $`f\cdot(2^{k+1})` is at most $`f\cdot(2^k)`, as real numbers. -/
 private theorem coe_toNNReal_decreasingRearrangement_succ_le (hp0 : p ≠ 0) (g : Lp E p μ)
     (k : ℤ) :
     ((μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (k + 1))).toNNReal : ℝ) ≤
       (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ k)).toNNReal :=
   NNReal.coe_le_coe.2 (toNNReal_decreasingRearrangement_zpow_le hp0 g (Int.le_add_one le_rfl))
 
-/-! ### The radial retraction of an `Lᵖ` function -/
+/-! ### The radial retraction of an $`L^p` function -/
 
 variable [NormedSpace ℝ E]
 
-/-- The **radial retraction** of `g ∈ Lᵖ` at height `r`: the function
-`x ↦ min 1 (r / ‖g x‖) • g x`, which truncates the modulus of `g` at `r` and keeps its
-direction. -/
+/-- The *radial retraction* of $`g \in L^p` at height {lean}`r`: the function
+$`x \mapsto \min 1 (r / \|g x\|) \cdot g x`, which truncates the modulus of {lean}`g` at {lean}`r`
+and keeps its direction. -/
 def radialRetraction (r : ℝ≥0) (g : Lp E p μ) : Lp E p μ :=
   (TauCeti.lipschitzWith_radialRetraction (E := E) r.coe_nonneg).compLp
     (TauCeti.radialRetraction_of_norm_eq_zero (_root_.norm_zero (E := E))) g
@@ -157,8 +167,8 @@ theorem coeFn_radialRetraction (r : ℝ≥0) (g : Lp E p μ) :
     radialRetraction r g =ᵐ[μ] fun x ↦ TauCeti.radialRetraction r (g x) :=
   LipschitzWith.coeFn_compLp _ _ _
 
-/-- A difference of two radial retractions of `g` is, almost everywhere, the pointwise difference
-of the radial retractions of the values of `g`. -/
+/-- A difference of two radial retractions of {lean}`g` is, almost everywhere, the pointwise
+difference of the radial retractions of the values of {lean}`g`. -/
 theorem coeFn_radialRetraction_sub (a b : ℝ≥0) (g : Lp E p μ) :
     radialRetraction a g - radialRetraction b g =ᵐ[μ]
       fun x ↦ TauCeti.radialRetraction a (g x) - TauCeti.radialRetraction b (g x) := by
@@ -166,14 +176,14 @@ theorem coeFn_radialRetraction_sub (a b : ℝ≥0) (g : Lp E p μ) :
     coeFn_radialRetraction a g, coeFn_radialRetraction b g] with x h h1 h2
   rw [h, Pi.sub_apply, h1, h2]
 
-/-- At a fixed height, the radial retraction is a continuous function on `Lᵖ`. -/
+/-- At a fixed height, the radial retraction is a continuous function on $`L^p`. -/
 theorem continuous_radialRetraction [Fact (1 ≤ p)] (r : ℝ≥0) :
     Continuous (radialRetraction (μ := μ) (E := E) (p := p) r) :=
   (TauCeti.lipschitzWith_radialRetraction (E := E) r.coe_nonneg).continuous_compLp
     (TauCeti.radialRetraction_of_norm_eq_zero (_root_.norm_zero (E := E)))
 
-/-- The radial retraction at height `r` is the retraction at height `1` conjugated by the dilation
-by `r`. -/
+/-- The radial retraction at height {lean}`r` is the retraction at height $`1` conjugated by the
+dilation by {lean}`r`. -/
 theorem radialRetraction_eq_smul (r : ℝ≥0) (g : Lp E p μ) :
     radialRetraction r g = (r : ℝ) • radialRetraction 1 ((r : ℝ)⁻¹ • g : Lp E p μ) := by
   refine Lp.ext_iff.2 ?_
@@ -184,9 +194,9 @@ theorem radialRetraction_eq_smul (r : ℝ≥0) (g : Lp E p μ) :
   rw [h1, h2, Pi.smul_apply, h3, h4, Pi.smul_apply, NNReal.coe_one]
   exact TauCeti.radialRetraction_eq_smul_radialRetraction_one r.coe_nonneg _
 
-/-- For an almost everywhere measurable height `r` and an almost everywhere strongly measurable
-family `F : β → Lᵖ`, the radial retractions `b ↦ R_{r b} (F b)` form an almost everywhere strongly
-measurable family. -/
+/-- For an almost everywhere measurable height {lean}`r` and an almost everywhere strongly
+measurable family $`F : \beta \to L^p`, the radial retractions $`b \mapsto R_{r b} (F b)` form an
+almost everywhere strongly measurable family. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.lpRadialRetraction [Fact (1 ≤ p)] {β : Type*}
     [MeasurableSpace β] {ν : Measure β} {r : β → ℝ≥0} {F : β → Lp E p μ}
     (hr : AEMeasurable r ν) (hF : AEStronglyMeasurable F ν) :
@@ -200,9 +210,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.lpRadialRetraction [Fact (1 �
 
 /-! ### Dyadic layers -/
 
-/-- The **`k`-th dyadic layer** of `g ∈ Lᵖ`: the part of `g` between the heights `f*(2ᵏ⁺¹)` and
-`f*(2ᵏ)`, where `f*` is the decreasing rearrangement of `‖g‖ₑ`. It is the difference of the radial
-retractions of `g` at these two heights. -/
+/-- The *{lean}`k`-th dyadic layer* of $`g \in L^p`: the part of {lean}`g` between the heights
+$`f\cdot(2^{k+1})` and $`f\cdot(2^k)`, where $`f^*` is the decreasing rearrangement of {lean}`‖g‖ₑ`.
+It is the difference of the radial retractions of {lean}`g` at these two heights. -/
 def dyadicLayer (k : ℤ) (g : Lp E p μ) : Lp E p μ :=
   radialRetraction (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ k)).toNNReal g -
     radialRetraction (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (k + 1))).toNNReal g
@@ -213,8 +223,8 @@ theorem dyadicLayer_def (k : ℤ) (g : Lp E p μ) :
       radialRetraction (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (k + 1))).toNNReal
         g := (rfl)
 
-/-- The `k`-th dyadic layers of an almost everywhere strongly measurable family `F : β → Lᵖ`
-form an almost everywhere strongly measurable family. -/
+/-- The {lean}`k`-th dyadic layers of an almost everywhere strongly measurable family
+$`F : \beta \to L^p` form an almost everywhere strongly measurable family. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.dyadicLayer [Fact (1 ≤ p)] {β : Type*}
     [MeasurableSpace β] {ν : Measure β} {F : β → Lp E p μ} (hF : AEStronglyMeasurable F ν)
     (k : ℤ) : AEStronglyMeasurable (fun b ↦ dyadicLayer k (F b)) ν :=
@@ -231,7 +241,7 @@ theorem coeFn_dyadicLayer (k : ℤ) (g : Lp E p μ) :
           (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (k + 1))).toNNReal (g x) :=
   coeFn_radialRetraction_sub _ _ g
 
-/-- The `k`-th dyadic layer of `g` is bounded by both `‖g‖` and `f*(2ᵏ)`. -/
+/-- The {lean}`k`-th dyadic layer of {lean}`g` is bounded by both $`\|g\|` and $`f\cdot(2^k)`. -/
 theorem norm_dyadicLayer_le_min (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
     ∀ᵐ x ∂μ, ‖dyadicLayer k g x‖ ≤
       min ‖g x‖ (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ k)).toNNReal := by
@@ -240,7 +250,7 @@ theorem norm_dyadicLayer_le_min (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
   exact TauCeti.norm_radialRetraction_sub_radialRetraction_le (NNReal.coe_nonneg _)
     (coe_toNNReal_decreasingRearrangement_succ_le hp0 g k) (g x)
 
-/-- The `k`-th dyadic layer of `g` is bounded by `f*(2ᵏ)`. -/
+/-- The {lean}`k`-th dyadic layer of {lean}`g` is bounded by $`f\cdot(2^k)`. -/
 theorem enorm_dyadicLayer_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
     ∀ᵐ x ∂μ, ‖dyadicLayer k g x‖ₑ ≤ μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ k) := by
   filter_upwards [norm_dyadicLayer_le_min hp0 k g] with x hx
@@ -249,13 +259,14 @@ theorem enorm_dyadicLayer_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
   rw [ENNReal.ofReal_coe_nnreal]
   exact ENNReal.coe_toNNReal_le_self
 
-/-- The `k`-th dyadic layer of `g` is bounded by `‖g‖`. -/
+/-- The {lean}`k`-th dyadic layer of {lean}`g` is bounded by $`\|g\|`. -/
 theorem enorm_dyadicLayer_le_enorm (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
     ∀ᵐ x ∂μ, ‖dyadicLayer k g x‖ₑ ≤ ‖g x‖ₑ := by
   filter_upwards [norm_dyadicLayer_le_min hp0 k g] with x hx
   exact eNorm_le_iff_norm_le.2 (hx.trans (min_le_left _ _))
 
-/-- The `k`-th dyadic layers of an integrable family `F : β → Lᵖ` form an integrable family. -/
+/-- The {lean}`k`-th dyadic layers of an integrable family $`F : \beta \to L^p` form an integrable
+family. -/
 theorem _root_.MeasureTheory.Integrable.dyadicLayer [Fact (1 ≤ p)] {β : Type*}
     [MeasurableSpace β] {ν : Measure β} {F : β → Lp E p μ} (hF : Integrable F ν) (k : ℤ) :
     Integrable (fun b ↦ dyadicLayer k (F b)) ν :=
@@ -263,7 +274,7 @@ theorem _root_.MeasureTheory.Integrable.dyadicLayer [Fact (1 ≤ p)] {β : Type*
     Lp.norm_le_norm_of_ae_le ((enorm_dyadicLayer_le_enorm
       (zero_lt_one.trans_le Fact.out).ne' k (F b)).mono fun _ hx ↦ eNorm_le_iff_norm_le.1 hx))
 
-/-- The `k`-th dyadic layer of `g` vanishes where `‖g‖ₑ ≤ f*(2ᵏ⁺¹)`. -/
+/-- The {lean}`k`-th dyadic layer of {lean}`g` vanishes where $`\|g\|_e \le f^*(2^{k+1})`. -/
 theorem dyadicLayer_eq_zero_of_enorm_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) :
     ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (k + 1)) →
       dyadicLayer k g x = 0 := by
@@ -276,9 +287,9 @@ theorem dyadicLayer_eq_zero_of_enorm_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ
   rw [hx, TauCeti.radialRetraction_of_norm_le h, TauCeti.radialRetraction_of_norm_le
     (h.trans (coe_toNNReal_decreasingRearrangement_succ_le hp0 g k)), sub_self]
 
-/-- **The size of a dyadic layer.** For every exponent `s`, the `k`-th dyadic layer of `g` has
-`‖gₖ‖_s ≤ (2ᵏ⁺¹) ^ (1 / s) f*(2ᵏ)`: it is bounded by `f*(2ᵏ)` and supported in the set
-`{f*(2ᵏ⁺¹) < ‖g‖}`, of measure at most `2ᵏ⁺¹`. -/
+/-- *The size of a dyadic layer.* For every exponent {lean}`s`, the {lean}`k`-th dyadic layer of
+{lean}`g` has $`\|g_k\|_s \le (2^{k+1})^{1/s} f^*(2^k)`: it is bounded by $`f\cdot(2^k)` and
+supported in the set $`\{f^*(2^{k+1}) < \|g\|\}`, of measure at most $`2^{k+1}`. -/
 theorem eLpNorm_dyadicLayer_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) (s : ℝ≥0∞) :
     eLpNorm (dyadicLayer k g) s μ ≤
       ENNReal.ofReal ((2 : ℝ) ^ (k + 1)) ^ s.toReal⁻¹ *
@@ -303,8 +314,8 @@ theorem eLpNorm_dyadicLayer_le (hp0 : p ≠ 0) (k : ℤ) (g : Lp E p μ) (s : �
     gcongr
     exact μ.measure_setOf_decreasingRearrangement_lt_le _ _
 
-/-- The dyadic layers of `g` with indices `-N ≤ k < N` add up to the difference of the radial
-retractions of `g` at the heights `f*(2⁻ᴺ)` and `f*(2ᴺ)`. -/
+/-- The dyadic layers of {lean}`g` with indices $`-N \le k < N` add up to the difference of the
+radial retractions of {lean}`g` at the heights $`f^*(2^{-N})` and $`f^*(2^N)`. -/
 theorem sum_range_dyadicLayer (N : ℕ) (g : Lp E p μ) :
     ∑ i ∈ Finset.range (2 * N), dyadicLayer ((i : ℤ) - N) g =
       radialRetraction (μ.decreasingRearrangement (fun x ↦ ‖g x‖ₑ) ((2 : ℝ) ^ (-(N : ℤ)))).toNNReal
@@ -318,7 +329,7 @@ theorem sum_range_dyadicLayer (N : ℕ) (g : Lp E p μ) :
   push_cast
   ring_nf
 
-/-- The partial sums of the dyadic layers of `g` have norm at most `‖g‖`. -/
+/-- The partial sums of the dyadic layers of {lean}`g` have norm at most $`\|g\|`. -/
 theorem norm_sum_range_dyadicLayer_le (hp0 : p ≠ 0) (N : ℕ) (g : Lp E p μ) :
     ‖∑ i ∈ Finset.range (2 * N), dyadicLayer ((i : ℤ) - N) g‖ ≤ ‖g‖ := by
   rw [sum_range_dyadicLayer]
@@ -329,7 +340,8 @@ theorem norm_sum_range_dyadicLayer_le (hp0 : p ≠ 0) (N : ℕ) (g : Lp E p μ) 
     (NNReal.coe_le_coe.2 (toNNReal_decreasingRearrangement_zpow_le hp0 g
       (by omega : -(N : ℤ) ≤ N))) (g x)).trans (min_le_left _ _)
 
-/-- A difference of two radial retractions of `v`, minus `v`, has norm at most `3 ‖v‖`. -/
+/-- A difference of two radial retractions of {lean}`v`, minus {lean}`v`, has norm at most
+$`3 \|v\|`. -/
 private theorem norm_radialRetraction_sub_radialRetraction_sub_le (a b : ℝ≥0) (v : E) :
     ‖TauCeti.radialRetraction a v - TauCeti.radialRetraction b v - v‖ ≤ 3 * ‖v‖ := by
   have h1 := TauCeti.norm_radialRetraction (NNReal.coe_nonneg a) v
@@ -343,8 +355,8 @@ private theorem norm_radialRetraction_sub_radialRetraction_sub_le (a b : ℝ≥0
         gcongr <;> exact min_le_left _ _
     _ = 3 * ‖v‖ := by ring
 
-/-- If the upper heights `hi N` converge to a limit at least `‖v‖` and the lower heights `lo N`
-converge to `0`, then `R_{hi N} v - R_{lo N} v → v`. -/
+/-- If the upper heights $`\operatorname{hi}(N)` converge to a limit at least $`\|v\|` and the lower
+heights $`\operatorname{lo}(N)` converge to $`0`, then $`R_{hi N} v - R_{lo N} v \to v`. -/
 private theorem tendsto_radialRetraction_sub_radialRetraction (v : E) {hi : ℕ → ℝ≥0∞}
     {L : ℝ≥0∞} (hfin : ∀ N, hi N ≠ ∞) (hhi : Tendsto hi atTop (𝓝 L)) (hle : ‖v‖ₑ ≤ L)
     {lo : ℕ → ℝ≥0} (hlo : Tendsto (fun N ↦ (lo N : ℝ)) atTop (𝓝 0)) :
@@ -369,7 +381,7 @@ private theorem tendsto_radialRetraction_sub_radialRetraction (v : E) {hi : ℕ 
     simpa using h
   simpa using hupper.sub hlower
 
-/-- **The dyadic layers of an `Lᵖ` function sum to it**, `1 ≤ p < ∞`. -/
+/-- *The dyadic layers of an $`L^p` function sum to it*, $`1 \le p < \infty`. -/
 theorem tendsto_sum_range_dyadicLayer [Fact (1 ≤ p)] (hp : p ≠ ∞) (g : Lp E p μ) :
     Tendsto (fun N : ℕ ↦ ∑ i ∈ Finset.range (2 * N), dyadicLayer ((i : ℤ) - N) g) atTop
       (𝓝 g) := by

@@ -9,23 +9,26 @@ public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Convergence
 public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Multiplier
 import TauCeti.MeasureTheory.Function.Lp.HaarBasis.PaleyWalsh
 
+set_option doc.verso true
+
 /-!
 # UMD characterized by the unconditional Haar decomposition
 
 For a real or complex Banach fibre and a finite exponent at least one, the Haar
 projections on the unit interval form an unconditional decomposition exactly when the
 UMD cube constant is finite. When this holds, the norm of the bilinear multiplier map
-from bounded scalar coefficients to operators on Bochner `Lᵖ` is exactly that constant.
+from bounded scalar coefficients to operators on Bochner $`L^p` is exactly that constant.
 The mean component is included, and multipliers may vary within a generation.
 
-The operators are the existing `ProjectionFamily.Unconditional.multiplier`; no new
-summation construction is needed. The connection to finite Haar polynomials uses the
-coefficient identities, while the converse from unconditional convergence uses uniform
-boundedness of the finite projections.
+The operators are the existing
+{name (full := TauCeti.ProjectionFamily.Unconditional.multiplier)}`ProjectionFamily.Unconditional.multiplier`;
+no new summation construction is needed. The connection to finite Haar polynomials uses the
+coefficient identities, while the converse from unconditional convergence uses uniform boundedness
+of the finite projections.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§4.1–4.2, pp. 273–290.
 -/
 
@@ -89,7 +92,7 @@ theorem _root_.TauCeti.UMD.cubeBound_iff_haarProjectionFamily_phase_bound (hp : 
       eLpNorm_congr_ae hfrep] using he
 
 /-- A Banach fibre has finite UMD cube constant exactly when its Haar projections on
-the unit interval form an unconditional decomposition of Bochner `Lᵖ`. -/
+the unit interval form an unconditional decomposition of Bochner $`L^p`. -/
 theorem _root_.TauCeti.UMD.beta_ne_top_iff_haarProjectionFamily_unconditional (hp : p ≠ ∞) :
     UMD.beta 𝕜 E p ≠ ∞ ↔ (haarProjectionFamily 𝕜 E p).Unconditional := by
   constructor

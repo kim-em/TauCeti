@@ -7,27 +7,35 @@ module
 
 public import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bilinear maps with `L∞` coefficients on `Lᵖ` spaces
+# Bilinear maps with $`L^\infty` coefficients on $`L^p` spaces
 
-An essentially bounded field of continuous bilinear maps acts on an `Lᵖ` function and an `Lᵠ`
-function, for Hölder conjugate exponents `p` and `q`, by pointwise evaluation and integration.
+An essentially bounded field of continuous bilinear maps acts on an $`L^p` function and an $`L^q`
+function, for Hölder conjugate exponents $`p` and $`q`, by pointwise evaluation and integration.
 The integrated bilinear map depends continuously and linearly on the coefficient field.
-The construction uses Mathlib's Hölder multiplication and `Lᵖ` pairing. The motivating case
+The construction uses Mathlib's Hölder multiplication and $`L^p` pairing. The motivating case
 is a field of bilinear forms acting on two square-integrable functions.
 
-The integrability of the pointwise action, for functions rather than `Lᵖ` classes, is
-`MeasureTheory.MemLp.integrable_bilinear_apply` in `TauCeti.MeasureTheory.Function.Holder`.
+The integrability of the pointwise action, for functions rather than $`L^p` classes, is
+{name}`MeasureTheory.MemLp.integrable_bilinear_apply` in
+{module}`TauCeti.MeasureTheory.Function.Holder`.
 
 ## Main declarations
 
-* `TauCeti.lpBilinearMap`: the continuous linear map from `L∞` fields to integrated bilinear maps.
-* `TauCeti.lpBilinearMap_apply`: its integral characterization.
-* `TauCeti.norm_lpBilinearMap_le`: the operator norm bound `‖lpBilinearMap μ B‖ ≤ ‖B‖`.
-* `TauCeti.mul_norm_sq_le_lpBilinearMap`: a pointwise coercivity bound integrates on `L²`.
-* `MeasureTheory.MemLp.smul_mul`: an essentially bounded function `V` gives the essentially
-  bounded field `z ↦ V z • (s, t) ↦ s t` of bilinear forms on `ℝ`.
+* {forward}`TauCeti.lpBilinearMap`: the continuous linear map from $`L^\infty` fields to integrated
+  bilinear maps.
+* {forward}`TauCeti.lpBilinearMap_apply`: its integral characterization.
+* {forward}`TauCeti.norm_lpBilinearMap_le`: the operator norm bound
+  $`\|\operatorname{lpBilinearMap}(\mu, B)\| \le \|B\|`.
+* {forward}`TauCeti.mul_norm_sq_le_lpBilinearMap`: a pointwise coercivity bound integrates on
+  $`L^2`.
+* {forward}`MeasureTheory.MemLp.smul_mul`: an essentially bounded function $`V` gives the
+  essentially bounded field $`z \mapsto V z \cdot (s, t) \mapsto s t` of bilinear forms on
+  $`\mathbb{R}`.
 -/
 
 public section
@@ -44,15 +52,16 @@ variable [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace ℝ G] [SMulCo
   [CompleteSpace G]
 variable {p q : ℝ≥0∞} [HolderConjugate p q] [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The continuous linear map sending an `L∞` field of bilinear maps to its integrated
-continuous bilinear map on `Lᵖ × Lᵠ`, for Hölder conjugate exponents `p` and `q`. -/
+/-- The continuous linear map sending an $`L^\infty` field of bilinear maps to its integrated
+continuous bilinear map on $`L^p \times L^q`, for Hölder conjugate exponents {lean}`p` and
+{lean}`q`. -/
 noncomputable def lpBilinearMap (μ : Measure X) :
     Lp (E →L[𝕜] F →L[𝕜] G) ⊤ μ →L[𝕜] Lp E p μ →L[𝕜] Lp F q μ →L[𝕜] G :=
   (ContinuousLinearMap.compL 𝕜 (Lp E p μ) (Lp (F →L[𝕜] G) p μ) (Lp F q μ →L[𝕜] G)
     ((ContinuousLinearMap.id 𝕜 (F →L[𝕜] G)).lpPairing μ p q)).comp
       ((ContinuousLinearMap.id 𝕜 (E →L[𝕜] F →L[𝕜] G)).holderL μ ⊤ p p)
 
-/-- The bilinear map with `L∞` coefficients is the integral of its pointwise action. -/
+/-- The bilinear map with $`L^\infty` coefficients is the integral of its pointwise action. -/
 @[simp]
 theorem lpBilinearMap_apply (μ : Measure X) (B : Lp (E →L[𝕜] F →L[𝕜] G) ⊤ μ) (U : Lp E p μ)
     (V : Lp F q μ) : lpBilinearMap μ B U V = ∫ x, B x (U x) (V x) ∂μ := by
@@ -92,7 +101,7 @@ namespace TauCeti
 open MeasureTheory
 
 /-- A uniform pointwise lower bound for an essentially bounded bilinear field gives the same
-diagonal lower bound for its integrated form on `L²`. -/
+diagonal lower bound for its integrated form on $`L^2`. -/
 theorem mul_norm_sq_le_lpBilinearMap {X E : Type*} [MeasurableSpace X] {μ : Measure X}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (B : Lp (E →L[ℝ] E →L[ℝ] ℝ) ⊤ μ) {c : ℝ}
@@ -108,9 +117,9 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- An essentially bounded function `V` gives the essentially bounded field
-`z ↦ V z • (s, t) ↦ s t` of bilinear forms on `ℝ`, the coefficient field of the bilinear form
-`(u, v) ↦ ∫ V u v`. -/
+/-- An essentially bounded function {lean}`V` gives the essentially bounded field
+$`z \mapsto V z \cdot (s, t) \mapsto s t` of bilinear forms on $`\mathbb{R}`, the coefficient field
+of the bilinear form $`(u, v) \mapsto \int V u v`. -/
 theorem MemLp.smul_mul {X : Type*} [MeasurableSpace X] {μ : Measure X} {V : X → ℝ}
     (hV : MemLp V ⊤ μ) : MemLp (fun z ↦ V z • ContinuousLinearMap.mul ℝ ℝ) ⊤ μ := by
   -- The source and target of the composed map are named explicitly: unification does not

@@ -11,47 +11,54 @@ public import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 import Mathlib.Probability.Distributions.Geometric
 import TauCeti.Data.Set.Pairwise
 import TauCeti.MeasureTheory.Function.Lp.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sequence spaces inside `Lᵖ` along disjoint sets
+# Sequence spaces inside $`L^p` along disjoint sets
 
-Let `s i` be pairwise disjoint measurable sets of finite positive measure. For `1 ≤ q < ∞`,
-spreading the `i`-th coordinate of a sequence evenly over `s i` embeds the sequence space
-`ℓ^q(ι; E)` isometrically into `L^q(μ; E)`: the sequence `x` goes to
-`∑' i, μ(s i) ^ (-1 / q) • 1_(s i) x i`. On finite sums this is the norm formula
-`TauCeti.norm_sum_indicatorConstLp` for indicator classes of disjoint sets, and the series
-converges because its partial sums are Cauchy exactly when the `q`-th powers of the coordinate
+Let $`s(i)` be pairwise disjoint measurable sets of finite positive measure. For
+$`1 \le q < \infty`, spreading the $`i`-th coordinate of a sequence evenly over $`s(i)` embeds the
+sequence space $`\ell^q(\iota; E)` isometrically into $`L^q(\mu; E)`: the sequence $`x` goes to
+$`\sum_i \mu(s(i))^{-1/q} \cdot 1_{s(i)} x(i)`. On finite sums this is the norm formula
+{name}`TauCeti.norm_sum_indicatorConstLp` for indicator classes of disjoint sets, and the series
+converges because its partial sums are Cauchy exactly when the $`q`-th powers of the coordinate
 norms are summable.
 
-An atomless standard Borel probability space, such as the unit interval with Lebesgue measure,
-has a sequence of disjoint sets of positive measure, so its `L^q` space contains an isometric copy
-of `ℓ^q(ι; E)` for every countable index type `ι`. Together with the identity of `L^q`, this
-gives the classical isometric embeddings of `L^q(0, 1)` and `ℓ^q` into `L^q(0, 1)`.
+An atomless standard Borel probability space, such as the unit interval with Lebesgue measure, has a
+sequence of disjoint sets of positive measure, so its $`L^q` space contains an isometric copy of
+$`\ell^q(\iota; E)` for every countable index type $`\iota`. Together with the identity of $`L^q`,
+this gives the classical isometric embeddings of $`L^q(0, 1)` and $`\mathcal{l}^q` into
+$`L^q(0, 1)`.
 
-More generally, for `r < ∞` the scalar space `Lʳ(μ)` is infinite-dimensional exactly when `μ`
-carries a sequence of pairwise disjoint measurable sets of finite positive measure. Their
+More generally, for $`r < \infty` the scalar space $`L^r(\mu)` is infinite-dimensional exactly when
+$`\mu` carries a sequence of pairwise disjoint measurable sets of finite positive measure. Their
 indicators are linearly independent. Conversely, starting from the whole space, remove one set of
-finite positive measure at a time from a measurable set `u` off which the vanishing classes still
-form an infinite-dimensional space. A nonzero such class supplies a set `a ⊆ u` of finite positive
-measure. If the classes living on `a` form a finite-dimensional space, remove `a`. Otherwise `a`
-is not an atom, since the classes living on a finite atom are multiples of its indicator, so `a`
-splits into two parts of positive measure, and one of them is removed while the classes living on
-the other still form an infinite-dimensional space. So every infinite-dimensional `L^q`,
-`1 ≤ q < ∞`, contains an isometric copy of `ℓ^q(ι; E)`, which is how sequence-space
-counterexamples transfer to such spaces, for instance for the Fourier type of an
-infinite-dimensional `L^q` fibre.
+finite positive measure at a time from a measurable set $`u` off which the vanishing classes still
+form an infinite-dimensional space. A nonzero such class supplies a set $`a \subseteq u` of finite
+positive measure. If the classes living on $`a` form a finite-dimensional space, remove $`a`.
+Otherwise $`a` is not an atom, since the classes living on a finite atom are multiples of its
+indicator, so $`a` splits into two parts of positive measure, and one of them is removed while the
+classes living on the other still form an infinite-dimensional space. So every infinite-dimensional
+$`L^q`, $`1 \le q < \infty`, contains an isometric copy of $`\ell^q(\iota; E)`, which is how
+sequence-space counterexamples transfer to such spaces, for instance for the Fourier type of an
+infinite-dimensional $`L^q` fibre.
 
 ## Main definitions and results
 
-* `TauCeti.disjointIndicatorₗᵢ`: the isometry `ℓ^q(ι; E) → L^q(μ; E)` attached to the sets
-  `s i`, with `TauCeti.hasSum_disjointIndicatorₗᵢ` and `TauCeti.disjointIndicatorₗᵢ_single`.
-* `TauCeti.exists_linearIsometry_lp_Lp_of_nullSingleton`: on an atomless standard Borel
-  probability space, `ℓ^q(ι; E)` embeds isometrically into `L^q(μ; E)` for countable `ι`.
-* `TauCeti.not_finiteDimensional_Lp_iff_exists_pairwise_disjoint`: for `r < ∞`, `Lʳ(μ)` is
-  infinite-dimensional if and only if `μ` carries a sequence of pairwise disjoint measurable sets
-  of finite positive measure.
-* `TauCeti.exists_linearIsometry_lp_Lp_of_not_finiteDimensional`: if `L^q(μ)`, `1 ≤ q < ∞`, is
-  infinite-dimensional, `ℓ^q(ι; E)` embeds isometrically into `L^q(μ; E)` for countable `ι`.
+* {forward}`TauCeti.disjointIndicatorₗᵢ`: the isometry $`\ell^q(\iota; E) \to L^q(\mu; E)` attached
+  to the sets $`s(i)`, with {forward}`TauCeti.hasSum_disjointIndicatorₗᵢ` and
+  {forward}`TauCeti.disjointIndicatorₗᵢ_single`.
+* {forward}`TauCeti.exists_linearIsometry_lp_Lp_of_nullSingleton`: on an atomless standard Borel
+  probability space, $`\ell^q(\iota; E)` embeds isometrically into $`L^q(\mu; E)` for countable
+  $`\iota`.
+* {forward}`TauCeti.not_finiteDimensional_Lp_iff_exists_pairwise_disjoint`: for $`r < \infty`,
+  $`L^r(\mu)` is infinite-dimensional if and only if $`\mu` carries a sequence of pairwise disjoint
+  measurable sets of finite positive measure.
+* {forward}`TauCeti.exists_linearIsometry_lp_Lp_of_not_finiteDimensional`: if $`L^q(\mu)`,
+  $`1 \le q < \infty`, is infinite-dimensional, $`\ell^q(\iota; E)` embeds isometrically into
+  $`L^q(\mu; E)` for countable $`\iota`.
 -/
 
 public section
@@ -66,8 +73,8 @@ variable {α 𝕜 ι E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedFi
   [NormedSpace 𝕜 E] {q : ℝ≥0∞} {s : ι → Set α}
 
 /-- On sets of finite positive measure, the normalized indicator classes
-`μ(s i) ^ (-1 / q) • 1_(s i) x i` of pairwise disjoint sets have `L^q` norm
-`(∑ i ∈ t, ‖x i‖ ^ q) ^ (1 / q)` on every finite sum. -/
+$`\mu(s i)^{-1 / q} \cdot 1_{s i} x i` of pairwise disjoint sets have $`L^q` norm
+$`\left(\sum_{i \in t} \|x(i)\|^q\right)^{1/q}` on every finite sum. -/
 private theorem norm_sum_indicatorConstLp_normalized (hq₀ : q ≠ 0) (hq : q ≠ ∞)
     (hs : ∀ i, MeasurableSet (s i)) (hμs : ∀ i, μ (s i) ≠ ∞) (hμs₀ : ∀ i, μ (s i) ≠ 0)
     (hd : Pairwise (Function.onFun Disjoint s)) (t : Finset ι) (x : ι → E) :
@@ -84,8 +91,9 @@ private theorem norm_sum_indicatorConstLp_normalized (hq₀ : q ≠ 0) (hq : q �
     PiLp.norm_eq_sum hq', ← Finset.sum_coe_sort t]
   simp [smul_smul, (hpos _).ne']
 
-/-- The normalized indicator classes `μ(s i) ^ (-1 / q) • 1_(s i) f i` of an `ℓ^q` sequence `f`
-along pairwise disjoint sets of finite positive measure are summable in `L^q`. -/
+/-- The normalized indicator classes $`\mu(s i)^{-1 / q} \cdot 1_{s i} f i` of an $`\mathcal{l}^q`
+sequence {lean}`f` along pairwise disjoint sets of finite positive measure are summable in $`L^q`.
+-/
 private theorem summable_indicatorConstLp_normalized [Fact (1 ≤ q)] [CompleteSpace E]
     (hq : q ≠ ∞) (hs : ∀ i, MeasurableSet (s i)) (hμs : ∀ i, μ (s i) ≠ ∞)
     (hμs₀ : ∀ i, μ (s i) ≠ 0) (hd : Pairwise (Function.onFun Disjoint s))
@@ -108,9 +116,9 @@ private theorem summable_indicatorConstLp_normalized [Fact (1 ≤ q)] [CompleteS
     _ = ε := by rw [one_div, Real.rpow_rpow_inv hε.le hq'.ne']
 
 variable (𝕜) in
-/-- **Sequence spaces along disjoint sets.** For `1 ≤ q < ∞` and pairwise disjoint measurable
-sets `s i` of finite positive measure, `x ↦ ∑' i, μ(s i) ^ (-1 / q) • 1_(s i) x i` is a linear
-isometry from `ℓ^q(ι; E)` into `L^q(μ; E)`. -/
+/-- *Sequence spaces along disjoint sets.* For $`1 \le q < \infty` and pairwise disjoint measurable
+sets $`s(i)` of finite positive measure, $`x \mapsto \sum_i \mu(s(i))^{-1/q} \cdot 1_{s(i)} x(i)` is
+a linear isometry from $`\ell^q(\iota; E)` into $`L^q(\mu; E)`. -/
 noncomputable def disjointIndicatorₗᵢ [Fact (1 ≤ q)] [CompleteSpace E] (hq : q ≠ ∞)
     (hs : ∀ i, MeasurableSet (s i)) (hμs : ∀ i, μ (s i) ≠ ∞) (hμs₀ : ∀ i, μ (s i) ≠ 0)
     (hd : Pairwise (Function.onFun Disjoint s)) :
@@ -140,23 +148,25 @@ section DisjointIndicator
 variable [Fact (1 ≤ q)] [CompleteSpace E] (hq : q ≠ ∞) (hs : ∀ i, MeasurableSet (s i))
   (hμs : ∀ i, μ (s i) ≠ ∞) (hμs₀ : ∀ i, μ (s i) ≠ 0) (hd : Pairwise (Function.onFun Disjoint s))
 
-/-- `TauCeti.disjointIndicatorₗᵢ` evaluates to the series of the normalized indicator classes. -/
+/-- {name}`TauCeti.disjointIndicatorₗᵢ` evaluates to the series of the normalized indicator classes.
+-/
 theorem disjointIndicatorₗᵢ_apply (f : lp (fun _ : ι ↦ E) q) :
     disjointIndicatorₗᵢ 𝕜 hq hs hμs hμs₀ hd f =
       ∑' i, indicatorConstLp q (hs i) (hμs i)
         (algebraMap ℝ 𝕜 (μ.real (s i) ^ q.toReal⁻¹)⁻¹ • f i : E) :=
   (rfl)
 
-/-- The normalized indicator classes of an `ℓ^q` sequence sum unconditionally to its image under
-`TauCeti.disjointIndicatorₗᵢ`. -/
+/-- The normalized indicator classes of an $`\mathcal{l}^q` sequence sum unconditionally to its
+image under {name}`TauCeti.disjointIndicatorₗᵢ`. -/
 theorem hasSum_disjointIndicatorₗᵢ (f : lp (fun _ : ι ↦ E) q) :
     HasSum (fun i ↦ indicatorConstLp q (hs i) (hμs i)
         (algebraMap ℝ 𝕜 (μ.real (s i) ^ q.toReal⁻¹)⁻¹ • f i : E))
       (disjointIndicatorₗᵢ 𝕜 hq hs hμs hμs₀ hd f) :=
   (summable_indicatorConstLp_normalized (𝕜 := 𝕜) hq hs hμs hμs₀ hd f).hasSum
 
-/-- `TauCeti.disjointIndicatorₗᵢ` sends the sequence `lp.single q i x` to the indicator class of
-`s i` with the value `μ(s i) ^ (-1 / q) • x`. -/
+/-- {name}`TauCeti.disjointIndicatorₗᵢ` sends the sequence
+{lean}`lp.single (E := fun _ : ι ↦ E) q i x` to the indicator class of {lean}`s i` with
+the value $`\mu(s i)^{-1 / q} \cdot x`. -/
 @[simp]
 theorem disjointIndicatorₗᵢ_single [DecidableEq ι] (i : ι) (x : E) :
     disjointIndicatorₗᵢ 𝕜 hq hs hμs hμs₀ hd (lp.single q i x) =
@@ -167,9 +177,10 @@ theorem disjointIndicatorₗᵢ_single [DecidableEq ι] (i : ι) (x : E) :
 end DisjointIndicator
 
 variable (𝕜 E ι) in
-/-- **Sequence spaces in `L^q` of an atomless space.** On an atomless standard Borel probability
-space, for instance the unit interval with Lebesgue measure, and for `1 ≤ q < ∞`, the sequence
-space `ℓ^q(ι; E)` over a countable index type embeds isometrically into `L^q(μ; E)`. -/
+/-- *Sequence spaces in $`L^q` of an atomless space.* On an atomless standard Borel probability
+space, for instance the unit interval with Lebesgue measure, and for $`1 \le q < \infty`, the
+sequence space $`\ell^q(\iota; E)` over a countable index type embeds isometrically into
+$`L^q(\mu; E)`. -/
 theorem exists_linearIsometry_lp_Lp_of_nullSingleton [StandardBorelSpace α]
     [IsProbabilityMeasure μ] [NullSingletonClass μ] [Countable ι] [Fact (1 ≤ q)]
     [CompleteSpace E] (hq : q ≠ ∞) :
@@ -195,9 +206,9 @@ section InfiniteDimensional
 
 omit [NormedAlgebra ℝ 𝕜]
 
-/-- One step of the construction: inside a measurable set `u` off which the vanishing scalar `Lʳ`
-classes form an infinite-dimensional space, there is a set of finite positive measure whose
-removal from `u` keeps that space infinite-dimensional. -/
+/-- One step of the construction: inside a measurable set {lean}`u` off which the vanishing scalar
+$`L^r` classes form an infinite-dimensional space, there is a set of finite positive measure whose
+removal from {lean}`u` keeps that space infinite-dimensional. -/
 private theorem exists_subset_not_finiteDimensional_vanishingOn_compl_diff {r : ℝ≥0∞}
     (hr : r ≠ ∞) {u : Set α} (hu : MeasurableSet u)
     (h : ¬ FiniteDimensional 𝕜 (Lp.vanishingOn 𝕜 𝕜 r μ uᶜ)) :
@@ -245,7 +256,7 @@ private theorem exists_subset_not_finiteDimensional_vanishingOn_compl_diff {r : 
     rw [measure_sdiff hba hb.nullMeasurableSet hbtop]
     exact (tsub_pos_of_lt hblt).ne'
 
-/-- An infinite-dimensional scalar `Lʳ`, `r < ∞`, gives a sequence of pairwise disjoint
+/-- An infinite-dimensional scalar $`L^r`, $`r < \infty`, gives a sequence of pairwise disjoint
 measurable sets of finite positive measure: they are removed one at a time from a measurable set
 off which the vanishing classes still form an infinite-dimensional space. -/
 private theorem exists_pairwise_disjoint_of_not_finiteDimensional {r : ℝ≥0∞}
@@ -264,9 +275,9 @@ private theorem exists_pairwise_disjoint_of_not_finiteDimensional {r : ℝ≥0�
       ⟨s, hsu, ⟨hs, hs₀, hstop⟩, hu.diff hs, hsV⟩
   exact ⟨s, fun n ↦ (hs n).1, fun n ↦ (hs n).2.1, fun n ↦ (hs n).2.2, hd⟩
 
-/-- **Infinite-dimensional `Lʳ` spaces.** For `r < ∞`, the scalar space `Lʳ(μ)` is
-infinite-dimensional exactly when `μ` carries a sequence of pairwise disjoint measurable sets of
-finite positive measure. -/
+/-- *Infinite-dimensional $`L^r` spaces.* For $`r < \infty`, the scalar space $`L^r(\mu)` is
+infinite-dimensional exactly when {lean}`μ` carries a sequence of pairwise disjoint measurable sets
+of finite positive measure. -/
 theorem not_finiteDimensional_Lp_iff_exists_pairwise_disjoint {r : ℝ≥0∞} (hr : r ≠ ∞) :
     ¬ FiniteDimensional 𝕜 (Lp 𝕜 r μ) ↔ ∃ s : ℕ → Set α, (∀ n, MeasurableSet (s n)) ∧
       (∀ n, μ (s n) ≠ 0) ∧ (∀ n, μ (s n) ≠ ∞) ∧ Pairwise (Function.onFun Disjoint s) :=
@@ -276,10 +287,10 @@ theorem not_finiteDimensional_Lp_iff_exists_pairwise_disjoint {r : ℝ≥0∞} (
 end InfiniteDimensional
 
 variable (E ι) in
-/-- **Sequence spaces in an infinite-dimensional `L^q`.** For `1 ≤ q < ∞`, if the scalar space
-`L^q(μ)` is infinite-dimensional, then for every countable index type `ι` the sequence space
-`ℓ^q(ι; E)` embeds isometrically into `L^q(μ; E)`, along normalized indicators of pairwise
-disjoint sets of finite positive measure. -/
+/-- *Sequence spaces in an infinite-dimensional $`L^q`.* For $`1 \le q < \infty`, if the scalar
+space $`L^q(\mu)` is infinite-dimensional, then for every countable index type {lean}`ι` the
+sequence space $`\ell^q(\iota; E)` embeds isometrically into $`L^q(\mu; E)`, along normalized
+indicators of pairwise disjoint sets of finite positive measure. -/
 theorem exists_linearIsometry_lp_Lp_of_not_finiteDimensional [Countable ι] [Fact (1 ≤ q)]
     [CompleteSpace E] (hq : q ≠ ∞) (h : ¬ FiniteDimensional 𝕜 (Lp 𝕜 q μ)) :
     Nonempty (lp (fun _ : ι ↦ E) q →ₗᵢ[𝕜] Lp E q μ) := by

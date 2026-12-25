@@ -10,23 +10,27 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.Dynamics.Ergodic.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusin's theorem
 
 A measurable map from a weakly regular measure space into a second-countable topological space is
-continuous off a set of arbitrarily small measure: for every null measurable set `s` of finite
-measure and every `ε > 0` there is a closed set `F ⊆ s` with `μ (s \ F) < ε` on which the map is
-continuous. This is **Lusin's theorem**. Its usual formulation with a compact set is the closed
-one followed by inner regularity by compact sets, and its usual hypothesis, a finite Borel measure
-on a Polish or metrizable space, is one of the regimes in which measures are weakly regular
-(Mathlib's `MeasureTheory.Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure`);
-for such a measure the whole space is an admissible `s`, and `μ (Set.univ \ F)` is `μ Fᶜ`.
-The admissible sets `s` are those measurable for the completion of `μ`, as in the classical
-statement: for Lebesgue measure on `ℝⁿ`, whose measurable space is the Borel σ-algebra, they are
-the Lebesgue measurable sets.
+continuous off a set of arbitrarily small measure: for every null measurable set $`s` of finite
+measure and every $`\varepsilon > 0` there is a closed set $`F \subseteq s` with
+$`\mu(s \setminus F) < \varepsilon` on which the map is continuous. This is *Lusin's theorem*. Its
+usual formulation with a compact set is the closed one followed by inner regularity by compact sets,
+and its usual hypothesis, a finite Borel measure on a Polish or metrizable space, is one of the
+regimes in which measures are weakly regular (Mathlib's
+{name}`MeasureTheory.Measure.WeaklyRegular.of_pseudoMetrizableSpace_of_isFiniteMeasure`); for such a
+measure the whole space is an admissible $`s`, and $`\mu(\operatorname{univ} \setminus F)` is
+$`\mu F^c`. The admissible sets $`s` are those measurable for the completion of $`\mu`, as in the
+classical statement: for Lebesgue measure on $`\mathbb{R}^n`, whose measurable space is the Borel
+σ-algebra, they are the Lebesgue measurable sets.
 
-The proof first replaces `s` by a measurable subset almost everywhere equal to it. It approximates
+The proof first replaces $`s` by a measurable subset almost everywhere equal to it. It approximates
 that subset itself, the part of it mapped into each member of a countable basis of the target, and
 the part of it mapped into its complement, from inside by closed sets, and intersects the
 resulting unions; on the intersection every basic preimage is relatively open. For an
@@ -35,46 +39,47 @@ the map differs from a measurable one. A strongly measurable map has separable r
 second countable in a pseudometrizable target, so the theorem applies to it through its range.
 
 For the compact versions, the graph measure concentrates on points of the form
-`(x, f x)`. The first projection from a compact set of such points onto its image is
-a quotient map. The second projection gives continuity of `f` on that image.
+$`(x, f(x))`. The first projection from a compact set of such points onto its image is
+a quotient map. The second projection gives continuity of $`f` on that image.
 
 The theorem is the bridge from measurability to topology in arguments about weak convergence of
-measures: it lets a Borel map be treated as a continuous one on a closed set carrying almost all
-of the mass, so that the portmanteau theorem, which only sees closed and open sets, applies to
-sets defined through the map. The almost-everywhere measurable version is included because the
-maps produced by `ProbabilityTheory.HasLaw` are only almost-everywhere measurable.
+measures: it lets a Borel map be treated as a continuous one on a closed set carrying almost all of
+the mass, so that the portmanteau theorem, which only sees closed and open sets, applies to sets
+defined through the map. The almost-everywhere measurable version is included because the maps
+produced by {name (scope := "Mathlib.Probability.HasLaw")}`ProbabilityTheory.HasLaw` are only
+almost-everywhere measurable.
 
 ## Main statements
 
-* `AEMeasurable.exists_isCompact_measure_sdiff_lt_continuousOn` — compact approximation on a
-  finite-measure set under inner regularity of the graph measure. The target must have a
+* {forward}`AEMeasurable.exists_isCompact_measure_sdiff_lt_continuousOn` — compact approximation on
+  a finite-measure set under inner regularity of the graph measure. The target must have a
   measurable diagonal. It needs no topological countability or separation hypothesis.
-* `Measurable.exists_isClosed_measure_sdiff_lt_continuousOn` — **Lusin's theorem**: a measurable
-  map into a second-countable space is continuous on a closed subset of any null measurable set
-  `s` of finite measure whose complement in `s` has measure less than any prescribed `ε > 0`;
-* `AEMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` — the same for an
+* {forward}`Measurable.exists_isClosed_measure_sdiff_lt_continuousOn` — *Lusin's theorem*: a
+  measurable map into a second-countable space is continuous on a closed subset of any null
+  measurable set $`s` of finite measure whose complement in $`s` has measure less than any
+  prescribed $`\varepsilon > 0`;
+* {forward}`AEMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` — the same for an
   almost-everywhere measurable map;
-* `MeasureTheory.StronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` and
-  `MeasureTheory.AEStronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` — the same for
-  a strongly measurable, respectively almost-everywhere strongly measurable, map into a
-  pseudometrizable space, with no measurable structure and no countability assumption on the
-  target;
-* `TauCeti.exists_isClosed_measure_sdiff_lt_continuousOn_of_ae_eq` — Lusin's conclusion transfers
-  to an almost-everywhere equal map and from the measurable subsets of a null measurable set to the
-  set itself, which reduces each almost-everywhere version to its everywhere counterpart and each
-  version to measurable sets;
-* `LowerSemicontinuous.aemeasurable_comp_of_forall_exists_measurableSet_continuousOn` — a lower
-  semicontinuous function, with values in a second-countable linear order, of a map that is
+* {forward}`MeasureTheory.StronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` and
+  {forward}`MeasureTheory.AEStronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn` — the
+  same for a strongly measurable, respectively almost-everywhere strongly measurable, map into a
+  pseudometrizable space, with no measurable structure and no countability assumption on the target;
+* {forward}`TauCeti.exists_isClosed_measure_sdiff_lt_continuousOn_of_ae_eq` — Lusin's conclusion
+  transfers to an almost-everywhere equal map and from the measurable subsets of a null measurable
+  set to the set itself, which reduces each almost-everywhere version to its everywhere counterpart
+  and each version to measurable sets;
+* {forward}`LowerSemicontinuous.aemeasurable_comp_of_forall_exists_measurableSet_continuousOn` — a
+  lower semicontinuous function, with values in a second-countable linear order, of a map that is
   continuous on measurable sets with arbitrarily small complement mass is almost-everywhere
   measurable.
-* `AEMeasurable.exists_isCompact_measure_compl_lt_continuousOn` gives a compact subset of
+* {forward}`AEMeasurable.exists_isCompact_measure_compl_lt_continuousOn` gives a compact subset of
   a conull set with small complement. The target need not have a countable basis.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, third edition, McGraw-Hill 1987, Theorem 2.24, the
+* W. Rudin, _Real and Complex Analysis_, third edition, McGraw-Hill 1987, Theorem 2.24, the
   classical statement for locally compact Hausdorff spaces.
-* D. H. Fremlin, *Measure Theory*, Volume 4, Torres Fremlin 2003, §418, Lusin's theorem for
+* D. H. Fremlin, _Measure Theory_, Volume 4, Torres Fremlin 2003, §418, Lusin's theorem for
   measurable functions into second-countable spaces from the inner regularity of the measure.
 -/
 
@@ -86,10 +91,10 @@ open scoped ENNReal
 namespace TauCeti
 
 /-- Lusin's conclusion passes to a map almost everywhere equal to one for which it holds on every
-measurable subset of `s`: shrink `s` to a measurable subset that misses the set where the two
-maps differ and is almost everywhere equal to `s`. With `f = g`, this passes Lusin's conclusion
-from the measurable subsets of a null measurable set `s` to `s` itself. No topological or
-measurable assumption on the target is needed. -/
+measurable subset of {lean}`s`: shrink {lean}`s` to a measurable subset that misses the set where
+the two maps differ and is almost everywhere equal to {lean}`s`. With $`f = g`, this passes Lusin's
+conclusion from the measurable subsets of a null measurable set {lean}`s` to {lean}`s` itself. No
+topological or measurable assumption on the target is needed. -/
 theorem exists_isClosed_measure_sdiff_lt_continuousOn_of_ae_eq {X Y : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [TopologicalSpace Y] {μ : Measure X} {f g : X → Y}
     {s : Set X} {ε : ℝ≥0∞} (hfg : f =ᵐ[μ] g) (hs : NullMeasurableSet s μ)
@@ -112,9 +117,10 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurable
   [TopologicalSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
   {μ : Measure X} [μ.WeaklyRegular] {f : X → Y} {s : Set X} {ε : ℝ≥0∞}
 
-/-- **Lusin's theorem.** A measurable map `f` from a weakly regular measure space into a
-second-countable topological space is continuous on a closed set `F ⊆ s` with `μ (s \ F) < ε`,
-for every null measurable set `s` of finite measure and every `ε > 0`. -/
+/-- *Lusin's theorem.* A measurable map {lean}`f` from a weakly regular measure space into a
+second-countable topological space is continuous on a closed set $`F \subseteq s` with
+$`\mu(s \setminus F) < \varepsilon`, for every null measurable set {lean}`s` of finite measure and
+every $`\varepsilon > 0`. -/
 theorem _root_.Measurable.exists_isClosed_measure_sdiff_lt_continuousOn (hf : Measurable f)
     (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (hε : ε ≠ 0) :
     ∃ F ⊆ s, IsClosed F ∧ μ (s \ F) < ε ∧ ContinuousOn f F := by
@@ -161,9 +167,9 @@ theorem _root_.Measurable.exists_isClosed_measure_sdiff_lt_continuousOn (hf : Me
     · exact (hFsub ⟨U, hU⟩ hxF).2
     · exact absurd hxG' hxG
 
-/-- **Lusin's theorem** for an almost-everywhere measurable map: it is continuous on a closed set
-`F ⊆ s` with `μ (s \ F) < ε`, for every null measurable set `s` of finite measure and every
-`ε > 0`. -/
+/-- *Lusin's theorem* for an almost-everywhere measurable map: it is continuous on a closed set
+$`F \subseteq s` with $`\mu(s \setminus F) < \varepsilon`, for every null measurable set {lean}`s`
+of finite measure and every $`\varepsilon > 0`. -/
 theorem _root_.AEMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn (hf : AEMeasurable f μ)
     (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (hε : ε ≠ 0) :
     ∃ F ⊆ s, IsClosed F ∧ μ (s \ F) < ε ∧ ContinuousOn f F :=
@@ -179,10 +185,10 @@ countability assumption on the target. -/
 
 variable {Z : Type*} [TopologicalSpace Z] [TopologicalSpace.PseudoMetrizableSpace Z] {g : X → Z}
 
-/-- **Lusin's theorem** for a strongly measurable map into a pseudometrizable space: it is
-continuous on a closed set `F ⊆ s` with `μ (s \ F) < ε`, for every null measurable set `s` of
-finite measure and every `ε > 0`. The target needs no measurable structure and need not be second
-countable. -/
+/-- *Lusin's theorem* for a strongly measurable map into a pseudometrizable space: it is continuous
+on a closed set $`F \subseteq s` with $`\mu(s \setminus F) < \varepsilon`, for every null measurable
+set {lean}`s` of finite measure and every $`\varepsilon > 0`. The target needs no measurable
+structure and need not be second countable. -/
 theorem _root_.MeasureTheory.StronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn
     (hg : StronglyMeasurable g) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (hε : ε ≠ 0) :
     ∃ F ⊆ s, IsClosed F ∧ μ (s \ F) < ε ∧ ContinuousOn g F := by
@@ -193,9 +199,9 @@ theorem _root_.MeasureTheory.StronglyMeasurable.exists_isClosed_measure_sdiff_lt
       |>.exists_isClosed_measure_sdiff_lt_continuousOn hs hμs hε
   exact ⟨F, hFs, hF, hFμ, continuous_subtypeVal.comp_continuousOn hFg⟩
 
-/-- **Lusin's theorem** for an almost-everywhere strongly measurable map into a pseudometrizable
-space: it is continuous on a closed set `F ⊆ s` with `μ (s \ F) < ε`, for every null measurable set
-`s` of finite measure and every `ε > 0`. -/
+/-- *Lusin's theorem* for an almost-everywhere strongly measurable map into a pseudometrizable
+space: it is continuous on a closed set $`F \subseteq s` with $`\mu(s \setminus F) < \varepsilon`,
+for every null measurable set {lean}`s` of finite measure and every $`\varepsilon > 0`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.exists_isClosed_measure_sdiff_lt_continuousOn
     (hg : AEStronglyMeasurable g μ) (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) (hε : ε ≠ 0) :
     ∃ F ⊆ s, IsClosed F ∧ μ (s \ F) < ε ∧ ContinuousOn g F :=

@@ -7,14 +7,19 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace.Prod
 import TauCeti.MeasureTheory.Function.Lp.Iterated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lʳ` seminorms of tensor products on `L²` products
+# $`L^r` seminorms of tensor products on $`L^2` products
 
-For finite-dimensional real inner product spaces `U` and `V`, the volume on `WithLp 2 (U × V)` is
-the image of the product of the volumes. This file computes the `Lʳ` seminorm of a tensor product
-`(x, y) ↦ g x • f y` on `WithLp 2 (U × V)` as `‖g‖_r ‖f‖_r` (`TauCeti.eLpNorm_withLp_prod_smul`),
-from the corresponding identity `TauCeti.eLpNorm_prod_smul` for product measures.
+For finite-dimensional real inner product spaces $`U` and $`V`, the volume on
+{forward_lean}`WithLp 2 (U × V)` is the image of the product of the volumes. This file computes the
+$`L^r` seminorm of a tensor product $`(x, y) \mapsto g x \cdot f y` on
+{forward_lean}`WithLp 2 (U × V)` as $`\|g\|_r \|f\|_r`
+({forward}`TauCeti.eLpNorm_withLp_prod_smul`), from the corresponding identity
+{name}`TauCeti.eLpNorm_prod_smul` for product measures.
 -/
 
 public section
@@ -28,8 +33,8 @@ variable {U V 𝕜 ε : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] 
   [TopologicalSpace 𝕜] [TopologicalSpace ε] [SMul 𝕜 ε] [ContinuousSMul 𝕜 ε]
   {g : U → 𝕜} {f : V → ε}
 
-/-- **The `Lʳ` seminorm of a tensor product on `WithLp 2 (U × V)`.** The `Lʳ` seminorm of
-`(x, y) ↦ g x • f y` is `‖g‖_r ‖f‖_r`, for every exponent `r`. -/
+/-- *The $`L^r` seminorm of a tensor product on {lean}`WithLp 2 (U × V)`.* The $`L^r` seminorm of
+$`(x, y) \mapsto g x \cdot f y` is $`\|g\|_r \|f\|_r`, for every exponent {lean}`r`. -/
 theorem TauCeti.eLpNorm_withLp_prod_smul [ContinuousENorm 𝕜] [ContinuousENorm ε]
     [ENormSMulClass 𝕜 ε] (hg : AEStronglyMeasurable g volume)
     (hf : AEStronglyMeasurable f volume) (r : ℝ≥0∞) :

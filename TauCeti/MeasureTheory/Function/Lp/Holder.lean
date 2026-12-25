@@ -9,34 +9,40 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of Hölder bilinear products
 
-Continuous bilinear maps send convergent pairs of `Lp` classes at Hölder exponents to convergent
-products. On finite-measure subsets, this gives convergence in the `L¹` distance of arbitrary
-almost-everywhere representatives. For functions, if `fᵢ → f` in `Lᵖ` and `gᵢ → g` in `L^q`, then
-`B (fᵢ x) (gᵢ x) → B (f x) (g x)` in `L^r` for `1/r = 1/p + 1/q`
-(`ContinuousLinearMap.tendsto_eLpNorm_bilin_sub`), for every exponent and with no measurability
-assumption on `fᵢ` and `gᵢ`.
+Continuous bilinear maps send convergent pairs of {name}`MeasureTheory.Lp` classes at Hölder
+exponents to convergent products. On finite-measure subsets, this gives convergence in the $`L^1`
+distance of arbitrary almost-everywhere representatives. For functions, if $`f_i \to f` in $`L^p`
+and $`g_i \to g` in $`L^q`, then $`B(f_i(x), g_i(x)) \to B(f(x), g(x))` in $`L^r` for
+$`1/r = 1/p + 1/q` ({forward}`ContinuousLinearMap.tendsto_eLpNorm_bilin_sub`), for every exponent
+and with no measurability assumption on $`f_i` and $`g_i`.
 
-Hölder multiplication also preserves compactness. If `V : X → L^q` is a compact operator and
-`ι : X → L^s` is a bounded operator with the same values, then for `a ∈ L^p` with `p < ∞` and
-`1/p + 1/s = 1/q` the operator `u ↦ B(a, ι u) : X → L^q` is compact, although `ι` itself need not
-be. For a simple function `a`, which lies in `L^∞`, the operator factors through `V`. Simple
-functions are dense in `L^p`, the operator depends continuously on `a`, and compact operators form
-a closed set. For a bounded coefficient `α ∈ L^∞` the composite `u ↦ (V u) α` is compact directly,
-since Hölder multiplication `L^∞ × L^q → L^q` is bounded.
+Hölder multiplication also preserves compactness. If $`V : X \to L^q` is a compact operator and
+$`\iota : X \to L^s` is a bounded operator with the same values, then for $`a \in L^p` with
+$`p < \infty` and $`1/p + 1/s = 1/q` the operator $`u \mapsto B(a, \iota u) : X \to L^q` is compact,
+although $`\iota` itself need not be. For a simple function $`a`, which lies in $`L^{\infty}`, the
+operator factors through $`V`. Simple functions are dense in $`L^p`, the operator depends
+continuously on $`a`, and compact operators form a closed set. For a bounded coefficient
+$`\alpha \in L^{\infty}` the composite $`u \mapsto (V u) \alpha` is compact directly, since Hölder
+multiplication $`L^{\infty} \times L^q \to L^q` is bounded.
 
-Pointwise application `f ↦ (x ↦ Φ x (f x))` of an `L^∞` function `Φ` of operators `E →L F` is
-Hölder multiplication `L^∞ × L^p → L^p`. Where `Ψ Φ = 1` almost everywhere it is undone by
-application of `Ψ` (`ContinuousLinearMap.holder_holder_of_comp_eq_id`), so for a two-sided
-pointwise inverse it is a continuous linear equivalence `MeasureTheory.Lp.pointwiseApplyEquiv`
-from `L^p(E)` to `L^p(F)`. The `L^∞` classes of pointwise inverse functions are again pointwise
-inverse almost everywhere (`MeasureTheory.Lp.ae_comp_eq_id_of_ae_eq`). Multiplication and scalar
-multiplication via `ContinuousLinearMap.mul` and `ContinuousLinearMap.lsmul` coincide with
-heterogeneous `Lp` scalar multiplication
-(`ContinuousLinearMap.holder_mul_eq_smul`, `ContinuousLinearMap.holder_lsmul_eq_smul`).
+Pointwise application $`f \mapsto (x \mapsto \Phi(x, f(x)))` of an $`L^{\infty}` function $`\Phi` of
+operators $`E \to L F` is Hölder multiplication $`L^{\infty} \times L^p \to L^p`. Where
+$`\Psi \Phi = 1` almost everywhere it is undone by application of $`\Psi`
+({forward}`ContinuousLinearMap.holder_holder_of_comp_eq_id`), so for a two-sided pointwise inverse
+it is a continuous linear equivalence {forward}`MeasureTheory.Lp.pointwiseApplyEquiv` from $`L^p(E)`
+to $`L^p(F)`. The $`L^{\infty}` classes of pointwise inverse functions are again pointwise inverse
+almost everywhere ({forward}`MeasureTheory.Lp.ae_comp_eq_id_of_ae_eq`). Multiplication and scalar
+multiplication via {name}`ContinuousLinearMap.mul` and {name}`ContinuousLinearMap.lsmul` coincide
+with heterogeneous {name}`MeasureTheory.Lp` scalar multiplication
+({forward}`ContinuousLinearMap.holder_mul_eq_smul`,
+{forward}`ContinuousLinearMap.holder_lsmul_eq_smul`).
 -/
 
 public section
@@ -59,9 +65,9 @@ theorem holderL_ae_eq_of_measure_le {E F G H : Type*} [MeasurableSpace E]
   filter_upwards [(B.coeFn_holder (r := r) a c).filter_mono (ae_mono hν), ha, hc] with x h₁ h₂ h₃
   exact h₁.trans (congrArg₂ (fun u v => B u v) h₂ h₃)
 
-/-- **Hölder products of convergent functions converge.** Let `B` be a continuous bilinear map and
-let `1/r = 1/p + 1/q`. If `fᵢ → f` in `Lᵖ` and `gᵢ → g` in `L^q`, with `f ∈ Lᵖ` and `g ∈ L^q`, then
-`B (fᵢ x) (gᵢ x) → B (f x) (g x)` in `L^r`. -/
+/-- *Hölder products of convergent functions converge.* Let {lean}`B` be a continuous bilinear map
+and let $`1/r = 1/p + 1/q`. If $`f_i \to f` in $`L^p` and $`g_i \to g` in $`L^q`, with $`f \in L^p`
+and $`g \in L^q`, then $`B(f_i(x), g_i(x)) \to B(f(x), g(x))` in $`L^r`. -/
 theorem tendsto_eLpNorm_bilin_sub {α ι 𝕜 E F G : Type*} [MeasurableSpace α] {μ : Measure α}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {p q r : ℝ≥0∞}
@@ -104,13 +110,13 @@ theorem tendsto_eLpNorm_bilin_sub {α ι 𝕜 E F G : Type*} [MeasurableSpace α
       (eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm B hfi hg₀.aestronglyMeasurable)
       (eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm B hf₀.aestronglyMeasurable hgi)) _))) _)
 
-/-- **Hölder multiplication preserves compactness.** Let `V : X → L^q` be a compact operator and
-`ι : X → L^s` a bounded operator with the same values. For `a ∈ L^p` with `p < ∞` and
-`1/p + 1/s = 1/q`, the operator `u ↦ B(a, ι u) : X → L^q` is compact.
+/-- *Hölder multiplication preserves compactness.* Let $`V : X \to L^q` be a compact operator and
+$`\iota : X \to L^s` a bounded operator with the same values. For $`a \in L^p` with $`p < \infty`
+and $`1/p + 1/s = 1/q`, the operator $`u \mapsto B(a, \iota u) : X \to L^q` is compact.
 
-The operator `ι` need only be bounded, not compact: in the application to Sobolev spaces it is a
-subcritical Sobolev embedding (Morrey's embedding into `L^∞` when `q = p`), while `V` is the
-Rellich--Kondrachov embedding. -/
+The operator {lean}`ι` need only be bounded, not compact: in the application to Sobolev spaces it is
+a subcritical Sobolev embedding (Morrey's embedding into $`L^{\infty}` when $`q = p`), while
+{lean}`V` is the Rellich--Kondrachov embedding. -/
 theorem isCompactOperator_holderL_comp_of_ae_eq {α 𝕜 X E F G : Type*} [MeasurableSpace α]
     {μ : Measure α} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -142,8 +148,8 @@ theorem isCompactOperator_holderL_comp_of_ae_eq {α 𝕜 X E F G : Type*} [Measu
   rw [hfac]
   exact hV.clm_comp (B.holderL μ ∞ q q g)
 
-/-- Pointwise application of an `L^∞` function `Ψ` of operators undoes pointwise application of
-`Φ` on `L^p` where `Ψ Φ = 1` almost everywhere. -/
+/-- Pointwise application of an $`L^{\infty}` function {lean}`Ψ` of operators undoes pointwise
+application of {lean}`Φ` on $`L^p` where $`\Psi \Phi = 1` almost everywhere. -/
 theorem holder_holder_of_comp_eq_id {α 𝕜 E F : Type*} [MeasurableSpace α] {μ : Measure α}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {p : ℝ≥0∞} {Φ : Lp (E →L[𝕜] F) ∞ μ} {Ψ : Lp (F →L[𝕜] E) ∞ μ}
@@ -157,8 +163,8 @@ theorem holder_holder_of_comp_eq_id {α 𝕜 E F : Type*} [MeasurableSpace α] {
   rw [h₁, h₂]
   simpa using congrArg (fun T : E →L[𝕜] E ↦ T (f x)) hx
 
-/-- Hölder multiplication via `ContinuousLinearMap.mul 𝕜 R` coincides with heterogeneous `Lp`
-scalar multiplication. -/
+/-- Hölder multiplication via {lean}`ContinuousLinearMap.mul 𝕜 R` coincides with heterogeneous
+{name}`Lp` scalar multiplication. -/
 theorem holder_mul_eq_smul {α 𝕜 R : Type*} [MeasurableSpace α] {μ : Measure α}
     [NontriviallyNormedField 𝕜] [NormedRing R] [NormedAlgebra 𝕜 R]
     {p q r : ℝ≥0∞} [ENNReal.HolderTriple p q r] (a : Lp R p μ) (f : Lp R q μ) :
@@ -168,8 +174,8 @@ theorem holder_mul_eq_smul {α 𝕜 R : Type*} [MeasurableSpace α] {μ : Measur
     Lp.coeFn_lpSMul (r := r) a f] with x hx hy
   rw [hx, ContinuousLinearMap.mul_apply', hy, Pi.smul_apply', smul_eq_mul]
 
-/-- Hölder multiplication via `ContinuousLinearMap.lsmul 𝕜 R` coincides with heterogeneous `Lp`
-scalar multiplication. -/
+/-- Hölder multiplication via {lean}`(ContinuousLinearMap.lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)` coincides
+with heterogeneous {name}`Lp` scalar multiplication. -/
 theorem holder_lsmul_eq_smul {α 𝕜 R E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NontriviallyNormedField 𝕜] [NormedRing R] [NormedAlgebra 𝕜 R]
     [NormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
@@ -189,8 +195,8 @@ variable {α 𝕜 E F : Type*} [MeasurableSpace α] {μ : Measure α} [Nontrivia
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {Φ : Lp (E →L[𝕜] F) ∞ μ} {Ψ : Lp (F →L[𝕜] E) ∞ μ}
 
-/-- The `L^∞` classes `Φ` and `Ψ` of functions `f` and `g` of operators with `g f = 1` almost
-everywhere satisfy `Ψ Φ = 1` almost everywhere. -/
+/-- The $`L^{\infty}` classes {lean}`Φ` and {lean}`Ψ` of functions {lean}`f` and {lean}`g` of
+operators with $`g f = 1` almost everywhere satisfy $`\Psi \Phi = 1` almost everywhere. -/
 theorem ae_comp_eq_id_of_ae_eq {f : α → E →L[𝕜] F} {g : α → F →L[𝕜] E} (hΦ : Φ =ᵐ[μ] f)
     (hΨ : Ψ =ᵐ[μ] g) (hgf : ∀ᵐ x ∂μ, g x ∘L f x = ContinuousLinearMap.id 𝕜 E) :
     ∀ᵐ x ∂μ, Ψ x ∘L Φ x = ContinuousLinearMap.id 𝕜 E := by
@@ -198,9 +204,10 @@ theorem ae_comp_eq_id_of_ae_eq {f : α → E →L[𝕜] F} {g : α → F →L[�
   rwa [hΦx, hΨx]
 
 variable (p) in
-/-- **Pointwise application of an invertible `L^∞` function of operators** `Φ x : E →L F` as an
-equivalence `L^p(E) ≃ L^p(F)`, `f ↦ (x ↦ Φ x (f x))`, with inverse the pointwise application of
-the pointwise inverse `Ψ`. -/
+/-- *Pointwise application of an invertible $`L^{\infty}` function of operators*
+$`\Phi x : E \to L F` as an equivalence $`L^p(E) \simeq L^p(F)`,
+$`f \mapsto (x \mapsto \Phi(x, f(x)))`, with inverse the pointwise application of the pointwise
+inverse {lean}`Ψ`. -/
 noncomputable def pointwiseApplyEquiv
     (hΨΦ : ∀ᵐ x ∂μ, Ψ x ∘L Φ x = ContinuousLinearMap.id 𝕜 E)
     (hΦΨ : ∀ᵐ x ∂μ, Φ x ∘L Ψ x = ContinuousLinearMap.id 𝕜 F) : Lp E p μ ≃L[𝕜] Lp F p μ :=
@@ -210,21 +217,22 @@ noncomputable def pointwiseApplyEquiv
     (ContinuousLinearMap.ext (ContinuousLinearMap.holder_holder_of_comp_eq_id hΦΨ))
     (ContinuousLinearMap.ext (ContinuousLinearMap.holder_holder_of_comp_eq_id hΨΦ))
 
-/-- The equivalence `pointwiseApplyEquiv` is pointwise application of `Φ`. -/
+/-- The equivalence {name}`pointwiseApplyEquiv` is pointwise application of {lean}`Φ`. -/
 @[simp]
 theorem pointwiseApplyEquiv_apply (hΨΦ : ∀ᵐ x ∂μ, Ψ x ∘L Φ x = ContinuousLinearMap.id 𝕜 E)
     (hΦΨ : ∀ᵐ x ∂μ, Φ x ∘L Ψ x = ContinuousLinearMap.id 𝕜 F) (f : Lp E p μ) :
     pointwiseApplyEquiv p hΨΦ hΦΨ f = (ContinuousLinearMap.id 𝕜 (E →L[𝕜] F)).holder p Φ f :=
   (rfl)
 
-/-- As a continuous linear map, `pointwiseApplyEquiv` is Hölder multiplication by `Φ`. -/
+/-- As a continuous linear map, {name}`pointwiseApplyEquiv` is Hölder multiplication by {lean}`Φ`.
+-/
 theorem coe_pointwiseApplyEquiv (hΨΦ : ∀ᵐ x ∂μ, Ψ x ∘L Φ x = ContinuousLinearMap.id 𝕜 E)
     (hΦΨ : ∀ᵐ x ∂μ, Φ x ∘L Ψ x = ContinuousLinearMap.id 𝕜 F) :
     (pointwiseApplyEquiv p hΨΦ hΦΨ : Lp E p μ →L[𝕜] Lp F p μ) =
       (ContinuousLinearMap.id 𝕜 (E →L[𝕜] F)).holderL μ ∞ p p Φ :=
   (rfl)
 
-/-- The inverse of `pointwiseApplyEquiv` is pointwise application of `Ψ`. -/
+/-- The inverse of {name}`pointwiseApplyEquiv` is pointwise application of {lean}`Ψ`. -/
 @[simp]
 theorem pointwiseApplyEquiv_symm_apply
     (hΨΦ : ∀ᵐ x ∂μ, Ψ x ∘L Φ x = ContinuousLinearMap.id 𝕜 E)
@@ -237,8 +245,8 @@ end MeasureTheory.Lp
 
 namespace TauCeti
 
-/-- Hölder bilinear products of convergent `Lp` classes converge in `L¹` on finite-measure sets,
-with the limits and approximants stated for arbitrary almost-everywhere representatives. -/
+/-- Hölder bilinear products of convergent {name}`Lp` classes converge in $`L^1` on finite-measure
+sets, with the limits and approximants stated for arbitrary almost-everywhere representatives. -/
 theorem tendsto_setLIntegral_enorm_bilin_sub {E F G H ι : Type*} [MeasurableSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] {μ : Measure E} {p q r : ENNReal}
@@ -262,9 +270,9 @@ end TauCeti
 
 namespace IsCompactOperator
 
-/-- **Compact multiplication by a bounded coefficient.** For a compact operator `V : X → L^q(ν)`
-and `α ∈ L^∞(ν, G)`, the operator `u ↦ (V u) α : X → L^q(ν, G)` is compact: it is Hölder
-multiplication `L^∞ × L^q → L^q` composed with `V`. -/
+/-- *Compact multiplication by a bounded coefficient.* For a compact operator $`V : X \to L^q(\nu)`
+and $`\alpha \in L^{\infty}(\nu, G)`, the operator $`u \mapsto (V u) \alpha : X \to L^q(\nu, G)` is
+compact: it is Hölder multiplication $`L^{\infty} \times L^q \to L^q` composed with {lean}`V`. -/
 theorem exists_isCompactOperator_smul_of_memLp_top {𝕜 X Y G : Type*}
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup X] [NormedSpace 𝕜 X] [MeasurableSpace Y]
     {ν : Measure Y} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {q : ℝ≥0∞} [Fact (1 ≤ q)]

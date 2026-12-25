@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Superlevel sets and small values of `Lᵖ` functions
+# Superlevel sets and small values of $`L^p` functions
 
-For `f ∈ Lᵖ` with `0 < p < ∞`, valued in a normed lattice such as `ℝ`, every superlevel set
-`{ε < f}` with `ε > 0` has finite measure (`MeasureTheory.MemLp.measure_gt_lt_top`). This is
-the non-quantitative Markov inequality `MeasureTheory.MemLp.meas_ge_lt_top'` stated for the
-superlevel sets of `f` itself, as Mathlib's `MeasureTheory.Integrable.measure_gt_lt_top` does
-for `p = 1`.
+For $`f \in L^p` with $`0 < p < \infty`, valued in a normed lattice such as $`\mathbb{R}`, every
+superlevel set $`\{\varepsilon < f\}` with $`\varepsilon > 0` has finite measure
+({forward}`MeasureTheory.MemLp.measure_gt_lt_top`). This is the non-quantitative Markov inequality
+{name}`MeasureTheory.MemLp.meas_ge_lt_top'` stated for the superlevel sets of $`f` itself, as
+Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.L1Space.Integrable")}`MeasureTheory.Integrable.measure_gt_lt_top`
+does for $`p = 1`.
 
-If `f ∈ Lᵖ` with `0 < p < ∞` takes values in a seminormed additive group and `s` has infinite
-measure, then for every `ε > 0` there is an `x ∈ s` with `‖f x‖ < ε`. The set need not be
-measurable (`MeasureTheory.MemLp.exists_mem_norm_lt_of_measure_eq_top`).
+If $`f \in L^p` with $`0 < p < \infty` takes values in a seminormed additive group and $`s` has
+infinite measure, then for every $`\varepsilon > 0` there is an $`x \in s` with
+$`\|f x\| < \varepsilon`. The set need not be measurable
+({forward}`MeasureTheory.MemLp.exists_mem_norm_lt_of_measure_eq_top`).
 -/
 
 public section
@@ -27,8 +33,8 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-/-- If `f ∈ Lᵖ` with `0 < p < ∞`, then for any `ε > 0` the set `{x | ε < f x}` has finite
-measure. -/
+/-- If $`f \in L^p` with $`0 < p < \infty`, then for any $`\varepsilon > 0` the set
+{lean}`{x | ε < f x}` has finite measure. -/
 theorem MemLp.measure_gt_lt_top {α β : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
     [NormedAddCommGroup β] [Lattice β] [HasSolidNorm β] [AddLeftMono β] {f : α → β}
     (hf : MemLp f p μ) (hp_ne_zero : p ≠ 0) (hp_ne_top : p ≠ ∞) {ε : β} (hε : 0 < ε) :
@@ -37,7 +43,7 @@ theorem MemLp.measure_gt_lt_top {α β : Type*} [MeasurableSpace α] {μ : Measu
       norm_le_norm_of_abs_le_abs <| (abs_of_nonneg hε.le).symm ▸ hx.le.trans (le_abs_self (f x)))
     (hf.meas_ge_lt_top' hp_ne_zero hp_ne_top (ε := ‖ε‖₊) (by simpa using hε.ne'))
 
-/-- On a set of infinite measure, an `Lᵖ` function with finite positive exponent takes values
+/-- On a set of infinite measure, an $`L^p` function with finite positive exponent takes values
 of arbitrarily small norm. The set need not be measurable. -/
 theorem MemLp.exists_mem_norm_lt_of_measure_eq_top {α E : Type*} [MeasurableSpace α]
     [SeminormedAddGroup E] {μ : Measure α} {f : α → E} {p : ℝ≥0∞} (hf : MemLp f p μ)

@@ -26,101 +26,110 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Scheffe
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` translation estimate
+# The $`L^p` translation estimate
 
-This file develops continuous translation of `Lᵖ` functions on a space with continuous addition
+This file develops continuous translation of $`L^p` functions on a space with continuous addition
 carrying a right-invariant measure, translation equivalences on additive groups, and the
-quantitative translation estimate for `C¹` functions on a real normed space:
+quantitative translation estimate for $`C^1` functions on a real normed space:
 
-`‖u(· + h) - u‖_p ≤ ‖h‖ ‖Du‖_p`.
+$`\|u(\cdot + h) - u\|_p \le \|h\| \|Du\|_p`.
 
-Translation of `Lᵖ` classes is a linear isometric equivalence, it is an action of the additive
-group, and for `1 ≤ p < ∞` it is strongly continuous. The translation increments of any `Lᵖ`
-function tend to zero for every `p < ∞`, including the quasi-normed range `p < 1`, by density of
-simple functions. The translation estimate is the quantitative form of this continuity
-for a `C¹` function, and needs no integrability of the function itself.
+Translation of $`L^p` classes is a linear isometric equivalence, it is an action of the additive
+group, and for $`1 \le p < \infty` it is strongly continuous. The translation increments of any
+$`L^p` function tend to zero for every $`p < \infty`, including the quasi-normed range $`p < 1`, by
+density of simple functions. The translation estimate is the quantitative form of this continuity
+for a $`C^1` function, and needs no integrability of the function itself.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.continuous_compMeasurePreserving_add_right`: strong continuity of translation
-  of `Lᵖ` classes for `p < ∞`.
-* `MeasureTheory.Measure.translateLp`: translation by a group element as a linear
-  isometric equivalence of `Lᵖ`.
-* `MeasureTheory.Measure.coeFn_translateLp`, `MeasureTheory.MemLp.coeFn_translateLp_toLp`:
-  translation is almost everywhere precomposition by addition.
-* `MeasureTheory.Measure.coeFn_translateLp_ae_eq`: translates of almost everywhere equal
+* {forward}`MeasureTheory.Lp.continuous_compMeasurePreserving_add_right`: strong continuity of
+  translation of $`L^p` classes for $`p < \infty`.
+* {forward}`MeasureTheory.Measure.translateLp`: translation by a group element as a linear
+  isometric equivalence of $`L^p`.
+* {forward}`MeasureTheory.Measure.coeFn_translateLp`,
+  {forward}`MeasureTheory.MemLp.coeFn_translateLp_toLp`: translation is almost everywhere
+  precomposition by addition.
+* {forward}`MeasureTheory.Measure.coeFn_translateLp_ae_eq`: translates of almost everywhere equal
   functions are almost everywhere equal, also between different exponents.
-* `MeasureTheory.MemLp.restrict_Ici_indicator_comp_sub`: the translate
-  `u ↦ f(u - t₀) 1_{u ≥ t₀}`, for `t₀ ≥ 0`, of a function in `Lᵖ` on `[0, ∞)` is again in `Lᵖ` on
-  `[0, ∞)`.
-* `ContinuousLinearMap.compLpL_translateLp`: translation commutes with postcomposition by a
+* {forward}`MeasureTheory.MemLp.restrict_Ici_indicator_comp_sub`: the translate
+  $`u \mapsto f(u - t_0) 1_{u \ge t_0}`, for $`t_0 \ge 0`, of a function in $`L^p` on $`[0, \infty)`
+  is again in $`L^p` on $`[0, \infty)`.
+* {forward}`ContinuousLinearMap.compLpL_translateLp`: translation commutes with postcomposition by a
   continuous linear map.
-* `MeasureTheory.Measure.translateLp_zero`, `MeasureTheory.Measure.translateLp_symm`,
-  `MeasureTheory.Measure.translateLp_add`: translation is an action of the additive group.
-* `MeasureTheory.Measure.integral_translateLp`: change of variables in a pairing with a translated
-  `Lᵖ` class.
-* `MeasureTheory.Measure.continuous_translateLp`: strong continuity of `translateLp` for `p < ∞`.
-* `TauCeti.integrable_smul_translateLp`: for `p < ∞`, the translates of an `Lᵖ` function weighted
-  by an integrable kernel form a Bochner-integrable `Lᵖ`-valued function.
-* `MeasureTheory.Measure.tendsto_translateLp_of_tendsto`: translates of convergent `Lᵖ` classes
-  by vanishing translations converge to the same limit.
-* `MeasureTheory.Measure.enorm_translateLp_sub`: identifies the norm of an `Lᵖ` translation
-  increment with its pointwise `eLpNorm`.
-* `MeasureTheory.Measure.setLIntegral_eNorm_translateLp_sub_ne_top`,
-  `MeasureTheory.Measure.lintegral_eNorm_mul_eLpNorm_sub_le`,
-  `MeasureTheory.Measure.toReal_setLIntegral_eNorm_translateLp_sub`: integrals of the translation
-  increments over a set: they are finite over a set of finite measure, they bound the increments
-  integrated against a bounded kernel supported in the set, and over a ball they are a multiple of
-  the average increment.
-* `MeasureTheory.MemLp.comp_add_right_restrict_of_mapsTo`: translation preserves `Lᵖ` on a smaller
-  domain whose translate stays in the original domain.
-* `MeasureTheory.AEStronglyMeasurable.comp_add_right_restrict_of_mapsTo`,
-  `Filter.EventuallyEq.comp_add_right_restrict_of_mapsTo`: the same for almost everywhere strong
-  measurability and almost everywhere equality.
-* `MeasureTheory.tendsto_measure_preimage_add_right_symmDiff_nhds_zero`: a set of finite measure
-  moves continuously in measure under translation.
-* `MeasureTheory.tendsto_eLpNorm_indicator_const_comp_add_sub`: translation increments of the
-  indicator of a set of finite measure tend to zero, for every `p < ∞`.
-* `MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub`: translation increments of an `Lᵖ` function
-  tend to zero, for every `p < ∞`.
-* `MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_restrict_closedBall`: translates escaping to
-  infinity tend to zero in `Lᵖ` on every ball, for `p < ∞`.
-* `MeasureTheory.MemLp.ae_eq_zero_of_tendsto_eLpNorm_comp_add_sub`: translates of a nonzero `Lᵖ`
-  function escaping to infinity have no `Lᵖ` limit, for `0 < p < ∞`.
-* `MeasureTheory.Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub`: dominated
-  convergence in `L¹` with translates `k (· - c i)` of one integrable function as moving bounds,
-  for translations `c i` converging to `b`, when `k` is continuous at `x - b` for almost every
-  `x`.
-* `MeasureTheory.eLpNorm_comp_add_right`, `MeasureTheory.eLpNorm_comp_sub_right`: translation
-  invariance of the `Lᵖ` seminorm.
-* `MeasureTheory.Measure.eLpNorm_translateLp`: translation of an `Lᵖ` class preserves its
-  `Lᵠ` seminorm for every exponent `q`.
-* `MeasureTheory.eLpNorm_comp_add_sub_le_two_mul`: a translation increment is at most twice the
-  function.
-* `TauCeti.eLpNorm_sum_comp_add_le`: a sum of translates `∑_{i ∈ s} g(· + v i)` has `Lᵖ` seminorm
-  at most `N ^ (1/p - 1)₊ #s ‖g‖_p`, where `N` is the number of distinct shifts.
-* `ContDiff.setLIntegral_enorm_comp_add_sub_rpow_le`,
-  `ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply`: the local translation estimate,
-  bounding the increment on a set `K` by the directional derivative on a set containing the
-  segments `[x, x + h]`, `x ∈ K`.
-* `ContDiff.lintegral_enorm_comp_add_sub_rpow_le`,
-  `ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`: the global translation estimate.
-* `ContDiff.tendsto_eLpNorm_comp_add_sub`: continuity of translation in `Lᵖ` for a `C¹` function
-  with `Lᵖ` derivative.
-* `ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv`: the second-order
+* {forward}`MeasureTheory.Measure.translateLp_zero`,
+  {forward}`MeasureTheory.Measure.translateLp_symm`,
+  {forward}`MeasureTheory.Measure.translateLp_add`: translation is an action of the additive group.
+* {forward}`MeasureTheory.Measure.integral_translateLp`: change of variables in a pairing with a
+  translated $`L^p` class.
+* {forward}`MeasureTheory.Measure.continuous_translateLp`: strong continuity of
+  {forward (full := MeasureTheory.Measure.translateLp)}`translateLp` for $`p < \infty`.
+* {forward}`TauCeti.integrable_smul_translateLp`: for $`p < \infty`, the translates of an $`L^p`
+  function weighted by an integrable kernel form a Bochner-integrable $`L^p`-valued function.
+* {forward}`MeasureTheory.Measure.tendsto_translateLp_of_tendsto`: translates of convergent $`L^p`
+  classes by vanishing translations converge to the same limit.
+* {forward}`MeasureTheory.Measure.enorm_translateLp_sub`: identifies the norm of an $`L^p`
+  translation increment with its pointwise {name}`MeasureTheory.eLpNorm`.
+* {forward}`MeasureTheory.Measure.setLIntegral_eNorm_translateLp_sub_ne_top`,
+  {forward}`MeasureTheory.Measure.lintegral_eNorm_mul_eLpNorm_sub_le`,
+  {forward}`MeasureTheory.Measure.toReal_setLIntegral_eNorm_translateLp_sub`: integrals of the
+  translation increments over a set: they are finite over a set of finite measure, they bound the
+  increments integrated against a bounded kernel supported in the set, and over a ball they are a
+  multiple of the average increment.
+* {forward}`MeasureTheory.MemLp.comp_add_right_restrict_of_mapsTo`: translation preserves $`L^p` on
+  a smaller domain whose translate stays in the original domain.
+* {forward}`MeasureTheory.AEStronglyMeasurable.comp_add_right_restrict_of_mapsTo`,
+  {forward}`Filter.EventuallyEq.comp_add_right_restrict_of_mapsTo`: the same for almost everywhere
+  strong measurability and almost everywhere equality.
+* {forward}`MeasureTheory.tendsto_measure_preimage_add_right_symmDiff_nhds_zero`: a set of finite
+  measure moves continuously in measure under translation.
+* {forward}`MeasureTheory.tendsto_eLpNorm_indicator_const_comp_add_sub`: translation increments of
+  the indicator of a set of finite measure tend to zero, for every $`p < \infty`.
+* {forward}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub`: translation increments of an $`L^p`
+  function tend to zero, for every $`p < \infty`.
+* {forward}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_restrict_closedBall`: translates escaping
+  to infinity tend to zero in $`L^p` on every ball, for $`p < \infty`.
+* {forward}`MeasureTheory.MemLp.ae_eq_zero_of_tendsto_eLpNorm_comp_add_sub`: translates of a nonzero
+  $`L^p` function escaping to infinity have no $`L^p` limit, for $`0 < p < \infty`.
+* {forward}`MeasureTheory.Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub`: dominated
+  convergence in $`L^1` with translates $`k(\cdot - c(i))` of one integrable function as moving
+  bounds, for translations $`c(i)` converging to $`b`, when $`k` is continuous at $`x - b` for
+  almost every $`x`.
+* {forward}`MeasureTheory.eLpNorm_comp_add_right`, {forward}`MeasureTheory.eLpNorm_comp_sub_right`:
+  translation invariance of the $`L^p` seminorm.
+* {forward}`MeasureTheory.Measure.eLpNorm_translateLp`: translation of an $`L^p` class preserves its
+  $`L^q` seminorm for every exponent $`q`.
+* {forward}`MeasureTheory.eLpNorm_comp_add_sub_le_two_mul`: a translation increment is at most twice
+  the function.
+* {forward}`TauCeti.eLpNorm_sum_comp_add_le`: a sum of translates $`\sum_{i \in s} g(\cdot + v i)`
+  has $`L^p` seminorm at most $`N^{(1/p - 1)_+} \#s \|g\|_p`, where $`N` is the number of distinct
+  shifts.
+* {forward}`ContDiff.setLIntegral_enorm_comp_add_sub_rpow_le`,
+  {forward}`ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply`: the local translation estimate,
+  bounding the increment on a set $`K` by the directional derivative on a set containing the
+  segments $`[x, x + h]`, $`x \in K`.
+* {forward}`ContDiff.lintegral_enorm_comp_add_sub_rpow_le`,
+  {forward}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`: the global translation estimate.
+* {forward}`ContDiff.tendsto_eLpNorm_comp_add_sub`: continuity of translation in $`L^p` for a $`C^1`
+  function with $`L^p` derivative.
+* {forward}`ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv`: the second-order
   translation estimate, bounding a mixed second difference by the second derivative.
-* `HasCompactSupport.tendsto_eLpNorm_inv_smul_comp_add_smul_sub_sub_fderiv`: difference quotients
-  of a compactly supported `C¹` function converge in `Lᵖ` to its directional derivative.
-* `LipschitzWith.eLpNorm_comp_add_sub_le`, `LipschitzWith.eLpNorm_inv_smul_comp_add_smul_sub_le`:
-  the translation increments and difference quotients of a Lipschitz function are bounded in every
-  `Lᵖ` by the measure of its support.
+* {forward}`HasCompactSupport.tendsto_eLpNorm_inv_smul_comp_add_smul_sub_sub_fderiv`: difference
+  quotients of a compactly supported $`C^1` function converge in $`L^p` to its directional
+  derivative.
+* {forward}`LipschitzWith.eLpNorm_comp_add_sub_le`,
+  {forward}`LipschitzWith.eLpNorm_inv_smul_comp_add_smul_sub_le`: the translation increments and
+  difference quotients of a Lipschitz function are bounded in every $`L^p` by the measure of its
+  support.
 
 ## References
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
-Proposition 9.3; L. C. Evans, *Partial Differential Equations*, Chapter 5.
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
+Proposition 9.3; L. C. Evans, _Partial Differential Equations_, Chapter 5.
 -/
 
 public section
@@ -138,8 +147,8 @@ variable {E F : Type*} [Add E] [MeasurableSpace E] [TopologicalSpace E] [Continu
   [BorelSpace E] [R1Space E] [NormedAddCommGroup F] {mu : Measure E} [mu.IsAddRightInvariant]
   [mu.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure mu] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Translation of a fixed `Lᵖ` class depends continuously on the translation parameter when
-`p < ∞`. -/
+/-- Translation of a fixed $`L^p` class depends continuously on the translation parameter when
+$`p < \infty`. -/
 theorem continuous_compMeasurePreserving_add_right (hp : p ≠ ∞) (f : Lp F p mu) :
     Continuous fun h : E ↦ compMeasurePreserving (· + h) (measurePreserving_add_right mu h) f := by
   let T : E → C(E, E) := fun h ↦ ⟨(· + h), by fun_prop⟩
@@ -159,15 +168,15 @@ variable {E F : Type*} [AddGroup E] [MeasurableSpace E] [MeasurableAdd E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E} [mu.IsAddRightInvariant]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Translation by `h` on `Lᵖ`, as a linear isometric equivalence: almost everywhere it sends `f`
-to `f (· + h)`, and its inverse is translation by `-h`. -/
+/-- Translation by {lean}`h` on $`L^p`, as a linear isometric equivalence: almost everywhere it
+sends $`f` to $`f (\cdot + h)`, and its inverse is translation by $`-h`. -/
 def translateLp (mu : Measure E) [mu.IsAddRightInvariant] (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (h : E) : Lp F p mu ≃ₗᵢ[ℝ] Lp F p mu :=
   Lp.compMeasurePreservingₗᵢEquiv ℝ (measurePreserving_add_right mu h)
     (measurePreserving_add_right mu (-h))
     (Filter.EventuallyEq.of_eq (funext fun x ↦ by simp))
 
-/-- Translation by `h` is almost everywhere precomposition by addition of `h`. -/
+/-- Translation by {lean}`h` is almost everywhere precomposition by addition of {lean}`h`. -/
 theorem coeFn_translateLp (h : E) (f : Lp F p mu) :
     ⇑(translateLp mu p h f) =ᵐ[mu] ⇑f ∘ (· + h) := by
   rw [translateLp]
@@ -202,7 +211,7 @@ theorem translateLp_smul {R : Type*} [NormedRing R] [Module R F] [IsBoundedSMul 
     translateLp mu p h (c • f) = c • translateLp mu p h f := by
   simp only [translateLp, Lp.compMeasurePreservingₗᵢEquiv_apply, Lp.compMeasurePreserving_smul]
 
-/-- Translating by `h₁ + h₂` is translating by `h₂` and then by `h₁`, so these
+/-- Translating by $`h_1 + h_2` is translating by {lean}`h₂` and then by {lean}`h₁`, so these
 equivalences give a left action even when addition is not commutative. -/
 theorem translateLp_add (h₁ h₂ : E) :
     translateLp (F := F) mu p (h₁ + h₂) = (translateLp mu p h₂).trans (translateLp mu p h₁) := by
@@ -215,30 +224,30 @@ theorem translateLp_add (h₁ h₂ : E) :
   rw [hx, LinearIsometryEquiv.trans_apply, hy, hz]
   exact congrArg _ (add_assoc _ _ _).symm
 
-/-- Translation by zero is the identity on `Lᵖ`. -/
+/-- Translation by zero is the identity on $`L^p`. -/
 @[simp]
 theorem translateLp_zero (f : Lp F p mu) : translateLp mu p 0 f = f := by
   apply Lp.ext
   filter_upwards [coeFn_translateLp (mu := mu) 0 f] with x hx
   simpa only [Function.comp_apply, add_zero] using hx
 
-/-- The inverse of translation by `h` is translation by `-h`. -/
+/-- The inverse of translation by {lean}`h` is translation by $`-h`. -/
 @[simp]
 theorem translateLp_symm (h : E) :
     (translateLp (F := F) mu p h).symm = translateLp mu p (-h) :=
   LinearIsometryEquiv.ext fun f => (LinearIsometryEquiv.symm_apply_eq _).2 <| by
     rw [← LinearIsometryEquiv.trans_apply, ← translateLp_add, add_neg_cancel, translateLp_zero]
 
-/-- Translation of a fixed `Lᵖ` class depends continuously on the translation parameter when
-`p < ∞`. -/
+/-- Translation of a fixed $`L^p` class depends continuously on the translation parameter when
+$`p < \infty`. -/
 theorem continuous_translateLp [TopologicalSpace E] [ContinuousAdd E] [BorelSpace E] [R1Space E]
     [mu.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure mu] (hp : p ≠ ∞) (f : Lp F p mu) :
     Continuous fun h : E ↦ translateLp mu p h f := by
   simpa only [translateLp, Lp.compMeasurePreservingₗᵢEquiv_apply] using
     Lp.continuous_compMeasurePreserving_add_right hp f
 
-/-- Translations by vectors tending to zero of `Lᵖ` classes converging to `g` converge to `g`,
-when `p < ∞`. -/
+/-- Translations by vectors tending to zero of $`L^p` classes converging to {lean}`g` converge to
+{lean}`g`, when $`p < \infty`. -/
 theorem tendsto_translateLp_of_tendsto [TopologicalSpace E] [ContinuousAdd E] [BorelSpace E]
     [R1Space E] [mu.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure mu] (hp : p ≠ ∞)
     {I : Type*} {l : Filter I} {h : I → E} (hh : Filter.Tendsto h l (nhds 0))
@@ -255,7 +264,7 @@ theorem tendsto_translateLp_of_tendsto [TopologicalSpace E] [ContinuousAdd E] [B
       (fun i ↦ measurePreserving_add_right mu (h i)) (measurePreserving_add_right mu 0) hp
   rwa [translateLp_zero] at key
 
-/-- The `Lᵖ` extended norm of a translation increment is its pointwise `eLpNorm`. -/
+/-- The $`L^p` extended norm of a translation increment is its pointwise {name}`eLpNorm`. -/
 theorem enorm_translateLp_sub (h : E) (f : Lp F p mu) :
     ‖translateLp mu p h f - f‖ₑ = eLpNorm (fun x ↦ f (x + h) - f x) p mu := by
   have hae : ⇑(translateLp mu p h f - f) =ᵐ[mu] fun x ↦ f (x + h) - f x := by
@@ -265,16 +274,16 @@ theorem enorm_translateLp_sub (h : E) (f : Lp F p mu) :
     rfl
   rw [Lp.eNorm_def, eLpNorm_congr_ae hae]
 
-/-- The integral of the translation increments `‖f(· + h) - f‖ₚ` of `f ∈ Lᵖ` over a set of finite
-measure is finite. -/
+/-- The integral of the translation increments $`\|f(\cdot + h) - f\|_p` of $`f \in L^p` over a set
+of finite measure is finite. -/
 theorem setLIntegral_eNorm_translateLp_sub_ne_top {s : Set E} (hs : mu s ≠ ∞) (f : Lp F p mu) :
     ∫⁻ h in s, ‖translateLp mu p h f - f‖ₑ ∂mu ≠ ∞ := by
   refine (setLIntegral_lt_top_of_le_nnreal hs ⟨2 * ‖f‖₊, fun h _ ↦ ?_⟩).ne
   refine eNorm_sub_le.trans_eq ?_
   rw [LinearIsometryEquiv.eNorm_map, ENNReal.coe_mul, ENNReal.coe_ofNat, two_mul, eNorm_eq_nnNorm]
 
-/-- A kernel `k` supported in a measurable set `s` and bounded by `c` integrates the translation
-increments of `f ∈ Lᵖ` to at most `c ∫_s ‖f(· + h) - f‖ₚ dh`. -/
+/-- A kernel {lean}`k` supported in a measurable set {lean}`s` and bounded by {lean}`c` integrates
+the translation increments of $`f \in L^p` to at most $`c \int_s \|f(\cdot + h) - f\|_p \, dh`. -/
 theorem lintegral_eNorm_mul_eLpNorm_sub_le {G : Type*} [NormedAddCommGroup G] {k : E → G}
     {s : Set E} (hs : MeasurableSet s) (hks : Function.support k ⊆ s) {c : ℝ}
     (hkc : ∀ y, ‖k y‖ ≤ c) (f : Lp F p mu) :
@@ -290,9 +299,9 @@ theorem lintegral_eNorm_mul_eLpNorm_sub_le {G : Type*} [NormedAddCommGroup G] {k
   · rw [indicator_of_notMem hy, Function.notMem_support.1 fun h ↦ hy (hks h), eNorm_zero,
       zero_mul]
 
-/-- **Change of variables for a translated `Lᵖ` class**: pairing the translate of `f` by `h` with
-a weight `g` is pairing `f` with the weight translated by `-h`,
-`∫ g x (f (x + h)) = ∫ g (x - h) (f x)`. -/
+/-- *Change of variables for a translated $`L^p` class*: pairing the translate of {lean}`f` by
+{lean}`h` with a weight {lean}`g` is pairing {lean}`f` with the weight translated by $`-h`,
+$`\int g(x, f(x + h)) = \int g(x - h, f(x))`. -/
 theorem integral_translateLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (g : E → F → G) (h : E) (f : Lp F p mu) :
     ∫ x, g x (translateLp mu p h f x) ∂mu = ∫ x, g (x - h) (f x) ∂mu := by
@@ -305,8 +314,10 @@ theorem integral_translateLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ
 
 end LpTranslation
 
-/-- The integral of the translation increments `‖f(· + h) - f‖ₚ` of `f ∈ Lᵖ` over the ball
-`B(0, t)` is `μ(B(0, t)) = t ^ d μ(B(0, 1))` times their average, where `d` is the dimension. -/
+/-- The integral of the translation increments $`\|f(\cdot + h) - f\|_p` of $`f \in L^p` over the
+ball $`B(0, t)` is $`\mu(B(0, t)) = t^d \mu(B(0, 1))` times their average, where $`d` is the
+dimension.
+-/
 theorem toReal_setLIntegral_eNorm_translateLp_sub {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E} [mu.IsAddHaarMeasure] {p : ℝ≥0∞}
@@ -324,7 +335,8 @@ end Measure
 
 namespace MemLp
 
-/-- The translate of the `Lᵖ` class of `f` by `h` is almost everywhere `f (· + h)`. -/
+/-- The translate of the $`L^p` class of {lean}`f` by {lean}`h` is almost everywhere
+$`f (\cdot + h)`. -/
 theorem coeFn_translateLp_toLp {E F : Type*} [AddGroup E] [MeasurableSpace E]
     [MeasurableAdd E] [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E}
     [mu.IsAddRightInvariant] {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : E → F} (hf : MemLp f p mu) (h : E) :
@@ -337,9 +349,9 @@ section
 variable {E F : Type*} [AddGroup E] [MeasurableSpace E] [MeasurableAdd E] {mu : Measure E}
   [mu.IsAddRightInvariant] {p : ℝ≥0∞}
 
-/-- An `Lᵖ` function remains `Lᵖ` after translation on any set whose translate lies in the
+/-- An $`L^p` function remains $`L^p` after translation on any set whose translate lies in the
 original domain. This is the restricted-domain counterpart of precomposition by
-`MeasureTheory.Measure.translateLp`. -/
+{name}`MeasureTheory.Measure.translateLp`. -/
 theorem comp_add_right_restrict_of_mapsTo [TopologicalSpace F] [ContinuousENorm F]
     {Omega V : Set E} {h : E} {f : E → F}
     (hf : MemLp f p (mu.restrict Omega)) (hVO : MapsTo (· + h) V Omega) :
@@ -358,9 +370,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.comp_add_right_restrict_of_map
     (measurableEmbedding_addRight h) Omega)).mono_measure
     (Measure.restrict_mono_set mu hVO.subset_preimage)
 
-/-- Almost everywhere equality survives translation on any set whose translate lies in the
-original domain: if `f = g` almost everywhere on `Ω` and `V + h ⊆ Ω`, then `f (· + h) = g (· + h)`
-almost everywhere on `V`. -/
+/-- Almost everywhere equality survives translation on any set whose translate lies in the original
+domain: if $`f = g` almost everywhere on $`\Omega` and $`V + h \subseteq \Omega`, then
+$`f (\cdot + h) = g (\cdot + h)` almost everywhere on {lean}`V`. -/
 theorem _root_.Filter.EventuallyEq.comp_add_right_restrict_of_mapsTo {Omega V : Set E} {h : E}
     {f g : E → F} (hfg : f =ᵐ[mu.restrict Omega] g) (hVO : MapsTo (· + h) V Omega) :
     (fun x => f (x + h)) =ᵐ[mu.restrict V] fun x => g (x + h) :=
@@ -370,8 +382,8 @@ theorem _root_.Filter.EventuallyEq.comp_add_right_restrict_of_mapsTo {Omega V : 
 
 end
 
-/-- If `f` is in `Lᵖ` on `[0, ∞)` and `t₀ ≥ 0`, then so is its translate
-`u ↦ f(u - t₀) 1_{u ≥ t₀}`. -/
+/-- If {lean}`f` is in $`L^p` on $`[0, \infty)` and $`t_0 \ge 0`, then so is its translate
+$`u \mapsto f(u - t_0) 1_{u \ge t_0}`. -/
 theorem restrict_Ici_indicator_comp_sub {F : Type*} [NormedAddCommGroup F] {p : ℝ≥0∞}
     {f : ℝ → F} (hf : MemLp f p (volume.restrict (Ici 0))) {t₀ : ℝ} (ht₀ : 0 ≤ t₀) :
     MemLp ((Ici t₀).indicator fun u ↦ f (u - t₀)) p (volume.restrict (Ici 0)) := by
@@ -391,7 +403,7 @@ variable {E F : Type*} [AddZeroClass E] [MeasurableSpace E] {mu : Measure E}
   [mu.IsAddRightInvariant] {p : ℝ≥0∞}
 
 /-- A set of finite measure moves continuously in measure under translation: the measure of the
-symmetric difference of `s` and its translate by `h` tends to zero as `h → 0`. -/
+symmetric difference of {lean}`s` and its translate by $`h` tends to zero as $`h \to 0`. -/
 theorem _root_.MeasureTheory.tendsto_measure_preimage_add_right_symmDiff_nhds_zero
     [TopologicalSpace E] [ContinuousAdd E] [BorelSpace E] [R1Space E]
     [mu.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure mu] {s : Set E}
@@ -405,8 +417,8 @@ theorem _root_.MeasureTheory.tendsto_measure_preimage_add_right_symmDiff_nhds_ze
     (Filter.Eventually.of_forall fun h ↦ measurePreserving_add_right mu h)
     (measurePreserving_add_right mu 0) hs hμs
 
-/-- Translation increments of the indicator of a set of finite measure tend to zero in `Lᵖ` as the
-translation tends to zero, for every `p < ∞`: the increment is supported on the symmetric
+/-- Translation increments of the indicator of a set of finite measure tend to zero in $`L^p` as the
+translation tends to zero, for every $`p < \infty`: the increment is supported on the symmetric
 difference of the set and its translate. -/
 theorem _root_.MeasureTheory.tendsto_eLpNorm_indicator_const_comp_add_sub [TopologicalSpace E]
     [ContinuousAdd E] [BorelSpace E] [R1Space E] [mu.InnerRegularCompactLTTop]
@@ -434,8 +446,8 @@ theorem _root_.MeasureTheory.tendsto_eLpNorm_indicator_const_comp_add_sub [Topol
   by_cases h₁ : x + h ∈ s <;> by_cases h₂ : x ∈ s <;>
     simp [Set.indicator, Set.mem_symmDiff, h₁, h₂]
 
-/-- Translation increments of an `Lᵖ` function tend to zero as the translation tends to zero,
-for every `p < ∞`, including the quasi-normed range `p < 1`. -/
+/-- Translation increments of an $`L^p` function tend to zero as the translation tends to zero,
+for every $`p < \infty`, including the quasi-normed range $`p < 1`. -/
 theorem tendsto_eLpNorm_comp_add_sub [TopologicalSpace E] [ContinuousAdd E] [BorelSpace E]
     [R1Space E] [mu.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure mu] [NormedAddCommGroup F]
     {u : E → F} (hu : MemLp u p mu) (hp' : p ≠ ∞) :
@@ -477,8 +489,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMeasurab
   [MeasurableAdd E] {mu : Measure E} [mu.IsAddRightInvariant] [NormedAddCommGroup F]
   {p : ℝ≥0∞} {ι : Type*} {l : Filter ι} {f : E → F} {h : ι → E}
 
-/-- **Translates escaping to infinity vanish locally.** If `‖h i‖ → ∞` and `f ∈ Lᵖ` with
-`p < ∞`, the `Lᵖ` seminorm of the translate `f (· + h i)` over a fixed ball tends to zero. -/
+/-- *Translates escaping to infinity vanish locally.* If $`\|h i\| \to \infty` and $`f \in L^p` with
+$`p < \infty`, the $`L^p` seminorm of the translate $`f(\cdot + h(i))` over a fixed ball tends to
+zero.
+-/
 theorem tendsto_eLpNorm_comp_add_restrict_closedBall [l.IsCountablyGenerated] (hf : MemLp f p mu)
     (hp : p ≠ ∞) (hh : Filter.Tendsto (fun i ↦ ‖h i‖) l Filter.atTop) (R : ℝ) :
     Filter.Tendsto (fun i ↦ eLpNorm (fun x ↦ f (x + h i)) p (mu.restrict (Metric.closedBall 0 R)))
@@ -514,9 +528,9 @@ theorem tendsto_eLpNorm_comp_add_restrict_closedBall [l.IsCountablyGenerated] (h
   simpa only [sub_zero, eLpNorm_indicator_eq_eLpNorm_restrict
     measurableSet_closedBall.nullMeasurableSet] using H
 
-/-- **Translates escaping to infinity have no `Lᵖ` limit.** If `‖h i‖ → ∞`, `0 < p < ∞` and the
-translates `f (· + h i)` of `f ∈ Lᵖ` converge in `Lᵖ` to some `g`, then `f = 0` almost
-everywhere. -/
+/-- *Translates escaping to infinity have no $`L^p` limit.* If $`\|h i\| \to \infty`,
+$`0 < p < \infty` and the translates $`f(\cdot + h(i))` of $`f \in L^p` converge in $`L^p` to some
+{lean}`g`, then $`f = 0` almost everywhere. -/
 theorem ae_eq_zero_of_tendsto_eLpNorm_comp_add_sub [l.NeBot] [l.IsCountablyGenerated] {g : E → F}
     (hf : MemLp f p mu) (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hh : Filter.Tendsto (fun i ↦ ‖h i‖) l Filter.atTop)
@@ -546,8 +560,8 @@ end Escape
 
 end MemLp
 
-/-- The `Lᵖ` seminorm is invariant under translation for a right-invariant measure:
-`‖f (· + h)‖_p = ‖f‖_p`, for every function `f` and every exponent `p`. -/
+/-- The $`L^p` seminorm is invariant under translation for a right-invariant measure:
+$`\|f (\cdot + h)\|_p = \|f\|_p`, for every function {lean}`f` and every exponent {lean}`p`. -/
 theorem eLpNorm_comp_add_right {E ε : Type*} [AddGroup E] [MeasurableSpace E] [MeasurableAdd E]
     {mu : Measure E} [mu.IsAddRightInvariant] [TopologicalSpace ε] [ContinuousENorm ε]
     {p : ℝ≥0∞} (f : E → ε) (h : E) :
@@ -556,16 +570,16 @@ theorem eLpNorm_comp_add_right {E ε : Type*} [AddGroup E] [MeasurableSpace E] [
   rw [(measurePreserving_add_right mu h).map_eq] at hmap
   exact hmap.symm
 
-/-- The `Lᵖ` seminorm is invariant under translation for a right-invariant measure:
-`‖f (· - h)‖_p = ‖f‖_p`, for every function `f` and every exponent `p`. -/
+/-- The $`L^p` seminorm is invariant under translation for a right-invariant measure:
+$`\|f (\cdot - h)\|_p = \|f\|_p`, for every function {lean}`f` and every exponent {lean}`p`. -/
 theorem eLpNorm_comp_sub_right {E ε : Type*} [AddGroup E] [MeasurableSpace E] [MeasurableAdd E]
     {mu : Measure E} [mu.IsAddRightInvariant] [TopologicalSpace ε] [ContinuousENorm ε]
     {p : ℝ≥0∞} (f : E → ε) (h : E) :
     eLpNorm (fun x ↦ f (x - h)) p mu = eLpNorm f p mu := by
   simpa only [sub_eq_add_neg] using eLpNorm_comp_add_right f (-h)
 
-/-- Translation of an `Lᵖ` class preserves its `Lᵠ` seminorm for every exponent `q`:
-`‖f (· + h)‖_q = ‖f‖_q`. -/
+/-- Translation of an $`L^p` class preserves its $`L^q` seminorm for every exponent {lean}`q`:
+$`\|f (\cdot + h)\|_q = \|f\|_q`. -/
 @[simp]
 theorem Measure.eLpNorm_translateLp {E F : Type*} [AddGroup E] [MeasurableSpace E]
     [MeasurableAdd E] [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E}
@@ -573,8 +587,8 @@ theorem Measure.eLpNorm_translateLp {E F : Type*} [AddGroup E] [MeasurableSpace 
     eLpNorm (mu.translateLp p h f) q mu = eLpNorm f q mu := by
   rw [eLpNorm_congr_ae (coeFn_translateLp h f), Function.comp_def, eLpNorm_comp_add_right]
 
-/-- A translation increment is at most twice the function: `‖u(· + h) - u‖_p ≤ 2 ‖u‖_p` for
-`1 ≤ p` and a right-invariant measure. -/
+/-- A translation increment is at most twice the function: $`\|u(\cdot + h) - u\|_p \le 2 \|u\|_p`
+for $`1 \le p` and a right-invariant measure. -/
 theorem eLpNorm_comp_add_sub_le_two_mul {E F : Type*} [Add E] [MeasurableSpace E]
     [MeasurableAdd E] {mu : Measure E} [mu.IsAddRightInvariant] [NormedAddCommGroup F]
     {p : ℝ≥0∞} {u : E → F} (hu : AEStronglyMeasurable u mu) (hp : 1 ≤ p) (h : E) :
@@ -585,9 +599,10 @@ theorem eLpNorm_comp_add_sub_le_two_mul {E F : Type*} [Add E] [MeasurableSpace E
       ≤ eLpNorm (fun x => u (x + h)) p mu + eLpNorm u p mu := eLpNorm_sub_le hp
     _ = 2 * eLpNorm u p mu := by rw [htr, two_mul]
 
-/-- The translation increments of a `K`-Lipschitz function are controlled by the measure of its
-support: `‖f (· + h) - f‖_p ≤ (2 μ(tsupport f))^(1/p) K ‖h‖` for a right-invariant measure and
-every exponent `p`. The increment vanishes off `tsupport f ∪ (tsupport f - h)`. -/
+/-- The translation increments of a {lean}`K`-Lipschitz function are controlled by the measure of
+its support: $`\|f(\cdot + h) - f\|_p \le (2 \mu(\operatorname{tsupport}(f)))^{1/p} K \|h\|` for a
+right-invariant measure and every exponent {lean}`p`. The increment vanishes off
+$`\operatorname{tsupport}(f) \cup (\operatorname{tsupport}(f) - h)`. -/
 theorem _root_.LipschitzWith.eLpNorm_comp_add_sub_le {E F : Type*} [NormedAddCommGroup E]
     [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] {mu : Measure E}
     [mu.IsAddRightInvariant] [NormedAddCommGroup F] {K : ℝ≥0} {f : E → F}
@@ -607,9 +622,10 @@ theorem _root_.LipschitzWith.eLpNorm_comp_add_sub_le {E F : Type*} [NormedAddCom
         ≤ mu (tsupport f) + mu ((· + h) ⁻¹' tsupport f) := measure_union_le _ _
       _ = 2 * mu (tsupport f) := by rw [measure_preimage_add_right, two_mul]
 
-/-- The difference quotients of a `K`-Lipschitz function in a direction `v` are bounded in every
-`Lᵖ` by the measure of its support: for `t ≠ 0`,
-`‖t⁻¹ • (f (· + t • v) - f)‖_p ≤ (2 μ(tsupport f))^(1/p) K ‖v‖`, for a right-invariant measure. -/
+/-- The difference quotients of a {lean}`K`-Lipschitz function in a direction {lean}`v` are bounded
+in every $`L^p` by the measure of its support: for $`t \ne 0`,
+$`\|t^{-1} \cdot (f(\cdot + t \cdot v) - f)\|_p \le (2 \mu(\operatorname{tsupport}(f)))^{1/p} K \|v\|`,
+for a right-invariant measure. -/
 theorem _root_.LipschitzWith.eLpNorm_inv_smul_comp_add_smul_sub_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [SecondCountableTopology E] [MeasurableSpace E]
     [BorelSpace E] {mu : Measure E} [mu.IsAddRightInvariant] [NormedAddCommGroup F]
@@ -628,7 +644,7 @@ theorem _root_.LipschitzWith.eLpNorm_inv_smul_comp_add_smul_sub_le {E F : Type*}
         congr 2
         field_simp
 
-/-- Translation is continuous in the `L¹` distance from a fixed translate. -/
+/-- Translation is continuous in the $`L^1` distance from a fixed translate. -/
 theorem Integrable.continuous_integral_norm_translate_sub
     {G E : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
     [MeasurableSpace G] [BorelSpace G]
@@ -650,7 +666,7 @@ theorem Integrable.continuous_integral_norm_translate_sub
       (((Lp.coeFn_sub (f c) (f b)).trans ((hae c).sub (hae b))).fun_comp (fun x : E ↦ ‖x‖))
   exact ((hf.sub continuous_const).norm).congr heq
 
-/-- Convergent shifts of an integrable function converge in `L¹`. -/
+/-- Convergent shifts of an integrable function converge in $`L^1`. -/
 theorem Integrable.tendsto_integral_norm_translate_sub
     {G E α : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
     [MeasurableSpace G] [BorelSpace G]
@@ -663,17 +679,17 @@ theorem Integrable.tendsto_integral_norm_translate_sub
     (hk.continuous_integral_norm_translate_sub b).continuousAt.tendsto.comp hc
 
 open Filter Topology in
-/-- **Dominated convergence with translated bounds.** Let `k` be integrable for a right-invariant
-measure `μ` and let `c i → b` along a countably generated filter. Suppose that
-`‖f i x‖ ≤ k (x - c i)` and `‖g x‖ ≤ k (x - b)` for almost every `x ∈ s`, that `f i → g` almost
-everywhere on `s`, and that `k` is continuous at `x - b` for almost every `x ∈ s`. Then `f i → g`
-in `L¹(s)`.
+/-- *Dominated convergence with translated bounds.* Let {lean}`k` be integrable for a
+right-invariant measure {lean}`μ` and let $`c i \to b` along a countably generated filter. Suppose
+that $`\|f i x\| \le k (x - c i)` and $`\|g x\| \le k (x - b)` for almost every $`x \in s`, that
+$`f i \to g` almost everywhere on {lean}`s`, and that {lean}`k` is continuous at $`x - b` for almost
+every $`x \in s`. Then $`f i \to g` in $`L^1(s)`.
 
-The bounds move with `i`, so dominated convergence does not apply directly; but the translates
-`k (· - c i)` converge to `k (· - b)` both in `L¹` and almost everywhere on `s`, which is enough
-(`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`). A typical `k` is a
-locally integrable kernel with a singularity at `0`, cut off outside a large ball, and `f i` a
-kernel with its pole at `c i`. -/
+The bounds move with $`i`, so dominated convergence does not apply directly; but the translates
+$`k(\cdot - c(i))` converge to $`k (\cdot - b)` both in $`L^1` and almost everywhere on {lean}`s`,
+which is enough ({name}`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`). A
+typical {lean}`k` is a locally integrable kernel with a singularity at $`0`, cut off outside a large
+ball, and $`f(i)` a kernel with its pole at $`c(i)`. -/
 theorem Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub
     {G E ι : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
     [MeasurableSpace G] [BorelSpace G] [NormedAddCommGroup E] {μ : Measure G}
@@ -710,10 +726,10 @@ theorem Integrable.tendsto_setIntegral_norm_sub_of_norm_le_comp_sub
   · simp_rw [integral_add (hkt _) (hkt b)]
     exact hint.add_const _
 
-/-- For `p < ∞`, weighting the translates `f(· - y)` of an `Lᵖ` function by an integrable kernel
-gives a Bochner-integrable `Lᵖ`-valued function of `y`. The kernel may take values in any normed
-field acting on `F`, for instance `ℝ` or `ℂ`. The integrating measure may differ from the
-translation-invariant measure defining the `Lᵖ` space. -/
+/-- For $`p < \infty`, weighting the translates $`f(\cdot - y)` of an $`L^p` function by an
+integrable kernel gives a Bochner-integrable $`L^p`-valued function of $`y`. The kernel may take
+values in any normed field acting on {lean}`F`, for instance $`\mathbb{R}` or $`\mathbb{C}`. The
+integrating measure may differ from the translation-invariant measure defining the $`L^p` space. -/
 theorem _root_.TauCeti.integrable_smul_translateLp {G F 𝕜 : Type*} [AddGroup G]
     [TopologicalSpace G] [ContinuousAdd G] [ContinuousNeg G] [R1Space G]
     [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] [NormedAddCommGroup F]
@@ -730,11 +746,11 @@ end MeasureTheory
 namespace TauCeti
 
 open Finset in
-/-- **A sum of translates** is controlled by its number of terms and its number of distinct shifts:
-`‖∑_{i ∈ s} g(· + v i)‖_p ≤ N ^ (1/p - 1)₊ #s ‖g‖_p` with `N = #(s.image v)`, for a
-translation-invariant measure. Translates with equal shifts add up without loss, and the
-`ρ`-triangle inequality, `ρ = min 1 p`, over the `N` distinct shifts costs the factor
-`N ^ (1/p - 1)₊`, which is `1` for `1 ≤ p`. -/
+/-- *A sum of translates* is controlled by its number of terms and its number of distinct shifts:
+$`\|\sum_{i \in s} g(\cdot + v(i))\|_p \le N^{(1/p - 1)_+} \#s \|g\|_p` with $`N` =
+{lean}`#(s.image v)`, for a translation-invariant measure. Translates with equal shifts add up
+without loss, and the $`\rho`-triangle inequality, $`\rho = \min 1 p`, over the $`N` distinct shifts
+costs the factor $`N^{1/p - 1}_+`, which is $`1` for $`1 \le p`. -/
 theorem eLpNorm_sum_comp_add_le {G F : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd G]
     [NormedAddCommGroup F] {μ : Measure G} [μ.IsAddRightInvariant] {p : ℝ≥0∞} [DecidableEq G]
     {ι : Type*} (g : G → F) (s : Finset ι) (v : ι → G) :
@@ -780,9 +796,9 @@ section Calculus
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F}
 
-/-- **The powered segment estimate in the direction of the increment.** For a `C¹` function and
-`r ≥ 1`, the `r`-th power of `‖u(x + h) - u(x)‖` is bounded by the integral along `[x, x + h]`
-of the `r`-th power of the directional derivative `Du · h`. -/
+/-- *The powered segment estimate in the direction of the increment.* For a $`C^1` function and
+$`r \ge 1`, the {lean}`r`-th power of $`\|u(x + h) - u(x)\|` is bounded by the integral along
+$`[x, x + h]` of the {lean}`r`-th power of the directional derivative $`Du \cdot h`. -/
 theorem ContDiff.enorm_sub_rpow_le_lintegral_fderiv_apply (hu : ContDiff ℝ 1 u)
     {r : ℝ} (hr : 1 ≤ r) (x h : E) :
     ‖u (x + h) - u x‖ₑ ^ r ≤ ∫⁻ t in Icc (0 : ℝ) 1, ‖fderiv ℝ u (x + t • h) h‖ₑ ^ r := by
@@ -808,12 +824,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E} [SFinite mu] [mu.IsAddRightInvariant]
   {u : E → F}
 
-/-- **The local translation estimate in `∫⁻` form**: for a `C¹` function and `1 ≤ r`, if every
-segment `[x, x + h]` starting in `K` lies in the measurable set `T`, then
+/-- *The local translation estimate in {kw (of := MeasureTheory.«term∫⁻_In_,_∂_»)}`∫⁻` form*:
+for a $`C^1` function and $`1 \le r`, if every segment $`[x, x + h]` starting in {lean}`K` lies
+in the measurable set {lean}`T`, then
 
-`∫_K ‖u(x + h) - u(x)‖ ^ r dx ≤ ∫_T ‖Du(x) h‖ ^ r dx`.
+$`\int_K \|u(x + h) - u(x)\|^r \, dx \le \int_T \|Du(x) h\|^r \, dx`.
 
-Only the directional derivative `Du · h` enters, and only on `T`. -/
+Only the directional derivative $`Du \cdot h` enters, and only on {lean}`T`. -/
 theorem ContDiff.setLIntegral_enorm_comp_add_sub_rpow_le (hu : ContDiff ℝ 1 u) {r : ℝ}
     (hr : 1 ≤ r) (h : E) {K T : Set E} (hT : MeasurableSet T)
     (hKT : ∀ x ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, x + t • h ∈ T) :
@@ -840,8 +857,9 @@ theorem ContDiff.setLIntegral_enorm_comp_add_sub_rpow_le (hu : ContDiff ℝ 1 u)
           Real.volume_Icc, lintegral_indicator hT]
         simp
 
-/-- **The translation estimate in `∫⁻` form**: for a `C¹` function and `1 ≤ r`,
-`∫ ‖u(x + h) - u(x)‖ ^ r dx ≤ ‖h‖ ^ r ∫ ‖Du‖ ^ r`. -/
+/-- *The translation estimate in {kw (of := MeasureTheory.«term∫⁻_,_∂_»)}`∫⁻` form*: for a
+$`C^1` function and $`1 \le r`,
+$`\int \|u(x + h) - u(x)\|^r \, dx \le \|h\|^r \int \|Du\|^r`. -/
 theorem ContDiff.lintegral_enorm_comp_add_sub_rpow_le (hu : ContDiff ℝ 1 u) {r : ℝ} (hr : 1 ≤ r)
     (h : E) :
     ∫⁻ x, ‖u (x + h) - u x‖ₑ ^ r ∂mu ≤ ‖h‖ₑ ^ r * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ r ∂mu := by
@@ -858,14 +876,14 @@ theorem ContDiff.lintegral_enorm_comp_add_sub_rpow_le (hu : ContDiff ℝ 1 u) {r
         simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hr0]
         rw [lintegral_mul_const' _ _ (by finiteness), mul_comm]
 
-/-- **The local `Lᵖ` translation estimate**: for a `C¹` function and `1 ≤ p ≤ ∞`, if every
-segment `[x, x + h]` starting in `K` lies in the measurable set `T`, then
+/-- *The local $`L^p` translation estimate*: for a $`C^1` function and $`1 \le p \le \infty`, if
+every segment $`[x, x + h]` starting in {lean}`K` lies in the measurable set {lean}`T`, then
 
-`‖u(· + h) - u‖_{Lᵖ(K)} ≤ ‖Du · h‖_{Lᵖ(T)}`.
+$`\|u(\cdot + h) - u\|_{L^p(K)} \le \|Du \cdot h\|_{L^p(T)}`.
 
-Unlike `ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, the right-hand side sees only the
-derivative in the direction `h`, and only on `T`: this is the form in which translation increments
-of a function defined on a domain are controlled away from the boundary. -/
+Unlike {forward}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, the right-hand side sees only
+the derivative in the direction {lean}`h`, and only on {lean}`T`: this is the form in which
+translation increments of a function defined on a domain are controlled away from the boundary. -/
 theorem ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply [SecondCountableTopology E]
     (hu : ContDiff ℝ 1 u) {p : ℝ≥0∞} (hp : 1 ≤ p) (h : E) {K T : Set E}
     (hT : MeasurableSet T) (hKT : ∀ x ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, x + t • h ∈ T) :
@@ -916,14 +934,14 @@ theorem ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply [SecondCountableTo
     exact ENNReal.rpow_le_rpow (hu.setLIntegral_enorm_comp_add_sub_rpow_le hr h hT hKT)
       (by positivity)
 
-/-- **The `Lᵖ` translation estimate**: a `C¹` function moves in `Lᵖ` at most linearly in the
-translation, at the rate given by the `Lᵖ` seminorm of its derivative,
+/-- *The $`L^p` translation estimate*: a $`C^1` function moves in $`L^p` at most linearly in the
+translation, at the rate given by the $`L^p` seminorm of its derivative,
 
-`‖u(· + h) - u‖_p ≤ ‖h‖ ‖Du‖_p`, `1 ≤ p ≤ ∞`.
+$`\|u(\cdot + h) - u\|_p \le \|h\| \|Du\|_p`, $`1 \le p \le \infty`.
 
-No support, integrability or boundedness hypothesis is needed. For `h ≠ 0`, if `Du` is not in
-`Lᵖ` the right-hand side is `∞` and the bound carries no information; at `h = 0` both sides are
-`0`. -/
+No support, integrability or boundedness hypothesis is needed. For $`h \ne 0`, if $`Du` is not in
+$`L^p` the right-hand side is $`\infty` and the bound carries no information; at $`h = 0` both sides
+are $`0`. -/
 theorem ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv [SecondCountableTopology E]
     (hu : ContDiff ℝ 1 u) {p : ℝ≥0∞} (hp : 1 ≤ p) (h : E) :
     eLpNorm (fun x => u (x + h) - u x) p mu ≤ ‖h‖ₑ * eLpNorm (fderiv ℝ u) p mu := by
@@ -935,27 +953,28 @@ theorem ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv [SecondCountableTopo
     _ ≤ ‖h‖ₑ * eLpNorm (fderiv ℝ u) p mu :=
         TauCeti.eLpNorm_fderiv_apply_le (hu.continuous_fderiv one_ne_zero).aestronglyMeasurable h p
 
-/-- **Continuity of translation in `Lᵖ`** for a `C¹` function with `Lᵖ` derivative: the `Lᵖ`
-distance between `u` and its translate tends to `0`. This is the qualitative corollary of
-`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, which gives the linear modulus.
+/-- *Continuity of translation in $`L^p`* for a $`C^1` function with $`L^p` derivative: the $`L^p`
+distance between {lean}`u` and its translate tends to $`0`. This is the qualitative corollary of
+{name}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, which gives the linear modulus.
 
-When `p < ∞` and `u` is itself in `Lᵖ`, this follows from
-`MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub` without a derivative assumption. Here `u` need
-not belong to `Lᵖ`, and `p = ∞` is allowed: an essentially bounded derivative gives a linear
-modulus of translation continuity even though arbitrary `L∞` functions need not translate
-continuously. -/
+When $`p < \infty` and {lean}`u` is itself in $`L^p`, this follows from
+{name}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub` without a derivative assumption. Here
+{lean}`u` need not belong to $`L^p`, and $`p = \infty` is allowed: an essentially bounded derivative
+gives a linear modulus of translation continuity even though arbitrary $`L^\infty` functions need
+not translate continuously. -/
 theorem ContDiff.tendsto_eLpNorm_comp_add_sub [SecondCountableTopology E] (hu : ContDiff ℝ 1 u)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hfin : eLpNorm (fderiv ℝ u) p mu ≠ ∞) :
     Filter.Tendsto (fun h : E => eLpNorm (fun x => u (x + h) - u x) p mu) (nhds 0) (nhds 0) :=
   TauCeti.tendsto_nhds_zero_of_le_enorm_mul hfin <| .of_forall fun h =>
     hu.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv hp h
 
-/-- **The second-order translation estimate**: the mixed second difference of a `C²` function is
+/-- *The second-order translation estimate*: the mixed second difference of a $`C^2` function is
 controlled by its second derivative,
 
-`‖u(· + h + k) - u(· + h) - (u(· + k) - u)‖_p ≤ ‖h‖ ‖k‖ ‖D²u‖_p`, `1 ≤ p ≤ ∞`.
+$`\|u(\cdot + h + k) - u(\cdot + h) - (u(\cdot + k) - u)\|_p \le \|h\| \|k\| \|D^2u\|_p`,
+$`1 \le p \le \infty`.
 
-As for `ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, no support, integrability or
+As for {name}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, no support, integrability or
 boundedness hypothesis is needed. -/
 theorem ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv
     [SecondCountableTopology E] (hu : ContDiff ℝ 2 u) {p : ℝ≥0∞} (hp : 1 ≤ p)
@@ -980,14 +999,14 @@ theorem ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv
     _ = ‖h‖ₑ * ‖k‖ₑ * eLpNorm (fderiv ℝ (fderiv ℝ u)) p mu := (mul_assoc _ _ _).symm
 
 omit [SFinite mu] [mu.IsAddRightInvariant] in
-/-- **Difference quotients of a compactly supported `C¹` function converge in `Lᵖ`** to its
-directional derivative: for a compactly supported `C¹` function `u`, every direction `v` and
-every exponent `p`,
+/-- *Difference quotients of a compactly supported $`C^1` function converge in $`L^p`* to its
+directional derivative: for a compactly supported $`C^1` function {lean}`u`, every direction
+{lean}`v` and every exponent {lean}`p`,
 
-`‖t⁻¹ (u(· + t v) - u) - Du · v‖_p → 0` as `t → 0`.
+$`\|t^{-1} (u(\cdot + t v) - u) - Du \cdot v\|_p \to 0` as $`t \to 0`.
 
-The derivative of `u` is uniformly continuous, so the error tends to zero uniformly, and for
-`|t| ≤ 1` it vanishes off a fixed compact set. -/
+The derivative of {lean}`u` is uniformly continuous, so the error tends to zero uniformly, and for
+$`|t| \le 1` it vanishes off a fixed compact set. -/
 theorem HasCompactSupport.tendsto_eLpNorm_inv_smul_comp_add_smul_sub_sub_fderiv [ProperSpace E]
     [IsFiniteMeasureOnCompacts mu] (hu : HasCompactSupport u) (hu' : ContDiff ℝ 1 u) (v : E)
     {p : ℝ≥0∞} :

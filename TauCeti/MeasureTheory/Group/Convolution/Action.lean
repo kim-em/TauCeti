@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Group.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution under a pair of monoid actions
 
-`MeasureTheory.Measure.map_mconv_smul_prod_of_ae_smul_eq` computes a joint orbit law when
+{forward}`MeasureTheory.Measure.map_mconv_smul_prod_of_ae_smul_eq` computes a joint orbit law when
 the second measure almost everywhere fixes one point, using Mathlib's product-measure map.
 -/
 
@@ -18,8 +21,9 @@ public section
 
 namespace MeasureTheory.Measure
 
-/-- If `η` almost everywhere fixes `x`, the joint orbit law of `(x, y)` under `μ ∗ₘ η` can
-be computed by pushing the `η` variable to the orbit of `y` before applying the `μ` variable. -/
+/-- If {lean}`η` almost everywhere fixes {lean}`x`, the joint orbit law of $`(x, y)` under
+{lean}`μ ∗ₘ η` can be computed by pushing the {lean}`η` variable to the orbit of {lean}`y` before
+applying the {lean}`μ` variable. -/
 theorem map_mconv_smul_prod_of_ae_smul_eq {M X Y : Type*} [Monoid M] [MulAction M X]
     [MulAction M Y] [MeasurableSpace M] [MeasurableSpace X] [MeasurableSpace Y]
     [MeasurableMul₂ M] (μ : Measure M) {η : Measure M} [SFinite η] {x : X} {y : Y}

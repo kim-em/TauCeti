@@ -7,18 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.Order.PartialSups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong measurability of running suprema
 
-The running supremum `partialSups f n = f₀ ⊔ ⋯ ⊔ fₙ` of (a.e.) strongly measurable functions with
-values in a topological semilattice with continuous supremum is (a.e.) strongly measurable. This is
-the strong-measurability analogue of `Finset.measurable_range_sup'`.
+The running supremum $`\operatorname{partialSups}(f, n) = f_0 \sqcup \cdots \sqcup f_n` of (a.e.)
+strongly measurable functions with values in a topological semilattice with continuous supremum is
+(a.e.) strongly measurable. This is the strong-measurability analogue of
+{name}`Finset.measurable_range_sup'`.
 
 ## Main results
 
-* `TauCeti.stronglyMeasurable_partialSups`: running suprema of strongly measurable functions.
-* `TauCeti.aestronglyMeasurable_partialSups`: running suprema of a.e. strongly measurable
+* {forward}`TauCeti.stronglyMeasurable_partialSups`: running suprema of strongly measurable
+  functions.
+* {forward}`TauCeti.aestronglyMeasurable_partialSups`: running suprema of a.e. strongly measurable
   functions.
 -/
 

@@ -7,35 +7,42 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of Hilbert–Schmidt operators multiplied by bounded functions
 
-Let `μ` and `ν` be measures on `α` and `β`, with `ν` s-finite, and scalars `𝕜 = ℝ` or `ℂ`. For
-essentially bounded `f ∈ L^∞(μ)` and `g ∈ L^∞(ν)`, write `D_f` for the multiplication operator
-`MeasureTheory.Lp.multiplicationOperator f` on `L²(μ)`. For a kernel `K ∈ L²(μ ⊗ ν)`, the kernel
+Let $`\mu` and $`\nu` be measures on $`\alpha` and $`\beta`, with $`\nu` s-finite, and scalars
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. For essentially bounded $`f \in L^{\infty}(\mu)` and
+$`g \in L^{\infty}(\nu)`, write $`D_f` for the multiplication operator
+{name}`MeasureTheory.Lp.multiplicationOperator` applied to $`f` on $`L^2(\mu)`. For a kernel
+$`K \in L^2(\mu \otimes \nu)`, the kernel
 
-`(f ⊗ g · K) (x, y) = f x * K (x, y) * g y`
+$`(f \otimes g \cdot K)(x, y) = f(x) \cdot K(x, y) \cdot g(y)`
 
-is again square integrable, and its integral operator is `D_f T_K D_g`. For σ-finite measures
-this computes the kernel of `D_f A D_g` for a Hilbert–Schmidt operator `A`:
-`k_{D_f A D_g} (x, y) = f x * k_A (x, y) * g y` for almost every `(x, y)`.
+is again square integrable, and its integral operator is $`D_f T_K D_g`. For σ-finite measures
+this computes the kernel of $`D_f A D_g` for a Hilbert–Schmidt operator $`A`:
+$`k_{D_f A D_g}(x, y) = f(x) \, k_A(x, y) \, g(y)` for almost every $`(x, y)`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.coeFn_multiplicationOperator_prodMul`,
-  `MeasureTheory.Lp.norm_multiplicationOperator_prodMul_apply_le`: the function
-  `(x, y) ↦ f x * K (x, y) * g y` in `Lᵖ(μ ⊗ ν)`, written as `D_{f ⊗ g} K` with
-  `f ⊗ g = MeasureTheory.Lp.prodMul f g`.
-* `MeasureTheory.Lp.swapKernel_multiplicationOperator`: flipping the kernel `M · K` gives
-  `Mᵗ · Kᵗ`, where `Mᵗ (y, x) = M (x, y)`.
-* `TauCeti.integralOperatorL2_multiplicationOperator_prodMul`: `T_{f ⊗ g · K} = D_f T_K D_g`.
-* `TauCeti.SchattenClass.kernel_eq_multiplicationOperator_prodMul`,
-  `TauCeti.SchattenClass.kernel_ae_eq_mul_mul`: the kernel of `D_f A D_g`.
+* {forward}`MeasureTheory.Lp.coeFn_multiplicationOperator_prodMul`,
+  {forward}`MeasureTheory.Lp.norm_multiplicationOperator_prodMul_apply_le`: the function
+  $`(x, y) \mapsto f(x) \, K(x, y) \, g(y)` in $`L^p(\mu \otimes \nu)`, written as
+  $`D_{f \otimes g} K` with $`f \otimes g` given by {name}`MeasureTheory.Lp.prodMul` applied to $`f`
+  and $`g`.
+* {forward}`MeasureTheory.Lp.swapKernel_multiplicationOperator`: flipping the kernel $`M \cdot K`
+  gives $`M^t \cdot K^t`, where $`M^t (y, x) = M (x, y)`.
+* {forward}`TauCeti.integralOperatorL2_multiplicationOperator_prodMul`:
+  $`T_{f \otimes g \cdot K} = D_f T_K D_g`.
+* {forward}`TauCeti.SchattenClass.kernel_eq_multiplicationOperator_prodMul`,
+  {forward}`TauCeti.SchattenClass.kernel_ae_eq_mul_mul`: the kernel of $`D_f A D_g`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §VI.6.
 -/
 
@@ -55,8 +62,8 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Multiplying `K ∈ Lᵖ(μ ⊗ ν)` by `f ⊗ g` gives almost everywhere
-`(x, y) ↦ f x * K (x, y) * g y`. -/
+/-- Multiplying $`K \in L^p(\mu \otimes \nu)` by $`f \otimes g` gives almost everywhere
+$`(x, y) \mapsto f(x) \, K(x, y) \, g(y)`. -/
 theorem coeFn_multiplicationOperator_prodMul (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 ∞ ν)
     (K : Lp 𝕜 p (μ.prod ν)) :
     multiplicationOperator (prodMul f g) K =ᵐ[μ.prod ν] fun z ↦ f z.1 * K z * g z.2 := by
@@ -64,7 +71,7 @@ theorem coeFn_multiplicationOperator_prodMul (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 �
   rw [hz, hfg, smul_eq_mul]
   ring
 
-/-- `‖f ⊗ g · K‖_p ≤ ‖f‖_∞ ‖g‖_∞ ‖K‖_p`. -/
+/-- $`\|f \otimes g \cdot K\|_p \le \|f\|_{\infty} \|g\|_{\infty} \|K\|_p`. -/
 theorem norm_multiplicationOperator_prodMul_apply_le (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 ∞ ν)
     (K : Lp 𝕜 p (μ.prod ν)) :
     ‖multiplicationOperator (prodMul f g) K‖ ≤ ‖f‖ * ‖g‖ * ‖K‖ :=
@@ -77,8 +84,8 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Flipping a product kernel**: the flip of `M · K` is `Mᵗ · Kᵗ`, where
-`Mᵗ (y, x) = M (x, y)`. -/
+/-- *Flipping a product kernel*: the flip of $`M \cdot K` is $`M^t \cdot K^t`, where
+$`M^t (y, x) = M (x, y)`. -/
 @[simp]
 theorem swapKernel_multiplicationOperator [SFinite μ] [SFinite ν] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (M : Lp 𝕜 ∞ (μ.prod ν)) (K : Lp 𝕜 p (μ.prod ν)) :
@@ -95,8 +102,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Multiplication kernels.** For `f ∈ L^∞(μ)`, `g ∈ L^∞(ν)` and `K ∈ L²(μ ⊗ ν)`, the integral
-operator of `(x, y) ↦ f x * K (x, y) * g y` is `D_f T_K D_g`. -/
+/-- *Multiplication kernels.* For $`f \in L^{\infty}(\mu)`, $`g \in L^{\infty}(\nu)` and
+$`K \in L^2(\mu \otimes \nu)`, the integral operator of $`(x, y) \mapsto f(x) \, K(x, y) \, g(y)` is
+$`D_f T_K D_g`. -/
 @[simp]
 theorem integralOperatorL2_multiplicationOperator_prodMul [SFinite ν] (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 ∞ ν)
     (K : Lp 𝕜 2 (μ.prod ν)) :
@@ -118,8 +126,8 @@ namespace SchattenClass
 
 variable [SigmaFinite μ] [SigmaFinite ν]
 
-/-- **The kernel of `D_f A D_g`.** If `C = D_f A D_g` for a Hilbert–Schmidt operator
-`A ∈ S₂(L²(ν), L²(μ))`, then `k_C = f ⊗ g · k_A`. -/
+/-- *The kernel of $`D_f A D_g`.* If $`C = D_f A D_g` for a Hilbert–Schmidt operator
+$`A \in S_2(L^2(\nu), L^2(\mu))`, then $`k_C = f \otimes g \cdot k_A`. -/
 theorem kernel_eq_multiplicationOperator_prodMul (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 ∞ ν)
     (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) {C : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)}
     (h : C.toContinuousLinearMap =
@@ -128,8 +136,8 @@ theorem kernel_eq_multiplicationOperator_prodMul (f : Lp 𝕜 ∞ μ) (g : Lp �
   rw [kernel_eq_iff, integralOperatorL2_multiplicationOperator_prodMul, integralOperatorL2_kernel,
     h]
 
-/-- **The kernel of `D_f A D_g`**, pointwise: if `C = D_f A D_g`, then
-`k_C (x, y) = f x * k_A (x, y) * g y` for almost every `(x, y)`. -/
+/-- *The kernel of $`D_f A D_g`*, pointwise: if $`C = D_f A D_g`, then
+$`k_C(x, y) = f(x) \cdot k_A(x, y) \cdot g(y)` for almost every $`(x, y)`. -/
 theorem kernel_ae_eq_mul_mul (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 ∞ ν)
     (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) {C : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)}
     (h : C.toContinuousLinearMap =

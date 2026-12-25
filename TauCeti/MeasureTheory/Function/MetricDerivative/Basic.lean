@@ -13,89 +13,101 @@ public import TauCeti.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric derivative of a curve
 
-For a curve `γ : ℝ → X` in an extended pseudometric space, the *metric derivative* at `t` is
-`|γ'|(t) = limsup_{s → t, s ≠ t} edist (γ s) (γ t) / |s - t|`, the metric replacement for the norm
-of the velocity of a curve in a seminormed space (`HasDerivAt.metricDerivative_eq`). It is the speed
-that the action `∫ |γ'|(t)ᵖ dt` of a curve integrates, and so the basic object behind absolutely
+For a curve $`\gamma : \mathbb{R} \to X` in an extended pseudometric space, the _metric derivative_
+at $`t` is
+$`|\gamma'|(t) = \limsup_{s \to t,\, s \ne t} \operatorname{edist}(\gamma(s), \gamma(t)) / |s - t|`,
+the metric replacement for the norm of the velocity of a curve in a seminormed space
+({forward}`HasDerivAt.metricDerivative_eq`). It is the speed that the action
+$`\int |\gamma'|(t)^p \, dt` of a curve integrates, and so the basic object behind absolutely
 continuous curves in metric spaces, dynamic transport plans and metric gradient flows.
 
-The main result is the *fundamental theorem for absolutely continuous metric-valued curves*
-(Ambrosio–Gigli–Savaré, Theorem 1.1.2). For a curve `γ` that is absolutely continuous on `[a, b]`
-in Mathlib's sense, `AbsolutelyContinuousOnInterval γ a b`:
+The main result is the _fundamental theorem for absolutely continuous metric-valued curves_
+(Ambrosio–Gigli–Savaré, Theorem 1.1.2). For a curve $`\gamma` that is absolutely continuous on
+$`[a, b]` in Mathlib's sense ({name}`AbsolutelyContinuousOnInterval`):
 
-* the difference quotients `edist (γ s) (γ t) / edist s t` converge, so the `limsup` defining the
-  metric derivative is a genuine limit, at almost every `t ∈ [a, b]`;
-* the metric derivative has finite integral over `[a, b]`, and
-  `edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, |γ'|(r)` for all `s, u ∈ [a, b]`;
-* it is the smallest such density: any almost everywhere measurable `m` with finite integral over
-  `[a, b]` satisfying the same bound dominates the metric derivative almost everywhere on `[a, b]`.
+* the difference quotients
+  $`\operatorname{edist}(\gamma(s), \gamma(t)) / \operatorname{edist}(s, t)` converge, so the
+  $`\limsup` defining the metric derivative is a genuine limit, at almost every $`t \in [a, b]`;
+* the metric derivative has finite integral over $`[a, b]`, and
+  $`\operatorname{edist}(\gamma(s), \gamma(u)) \le \int_{\min(s, u)}^{\max(s, u)} |\gamma'|(r) \, dr`
+  for all $`s, u \in [a, b]`;
+* it is the smallest such density: any almost everywhere measurable $`m` with finite integral over
+  $`[a, b]` satisfying the same bound dominates the metric derivative almost everywhere on
+  $`[a, b]`.
 
 Conversely a curve admitting such an integrable density is absolutely continuous, so absolute
 continuity of a metric-valued curve is exactly the existence of an integrable density bounding its
 distances, which is the definition used by Ambrosio–Gigli–Savaré
-(`absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral`).
+({forward (full := TauCeti.absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral)}`absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral`).
 
-The proof of the fundamental theorem follows Ambrosio–Gigli–Savaré. The image of `[a, b]` is
-compact, hence separable, so it has a countable dense subset `c`. Each distance profile
-`r ↦ dist (γ r) x` with `x ∈ c` is a real absolutely continuous function, hence the integral of its
-derivative, and the supremum `m` of the absolute values of these derivatives bounds
-`edist (γ s) (γ u)` by `∫⁻ r in Ι s u, m r`. Every difference quotient of `γ` dominates those of
-the profiles, so `m` is a lower bound for the `liminf`, while the Lebesgue differentiation theorem
-makes `m` an upper bound for the `limsup`. Finiteness of `∫⁻ m` comes from the variation function
-of `γ`, a monotone real function whose increments dominate the distances along `γ`, so that its
-integrable derivative bounds the metric derivative almost everywhere.
+The proof of the fundamental theorem follows Ambrosio–Gigli–Savaré. The image of $`[a, b]` is
+compact, hence separable, so it has a countable dense subset $`c`. Each distance profile
+$`r \mapsto \operatorname{dist}(\gamma(r), x)` with $`x \in c` is a real absolutely continuous
+function, hence the integral of its derivative, and the supremum $`m` of the absolute values of
+these derivatives bounds $`\operatorname{edist}(\gamma(s), \gamma(u))` by
+$`\int_{\min(s, u)}^{\max(s, u)} m(r) \, dr`. Every difference quotient of $`\gamma` dominates
+those of the profiles, so $`m` is a lower bound for the $`\liminf`, while the Lebesgue
+differentiation theorem makes $`m` an upper bound for the $`\limsup`. Finiteness of $`\int m`
+comes from the variation function of $`\gamma`, a monotone real
+function whose increments dominate the distances along $`\gamma`, so that its integrable derivative
+bounds the metric derivative almost everywhere.
 
-For continuous curves the `limsup` defining the metric derivative can be taken along rational
+For continuous curves the $`\limsup` defining the metric derivative can be taken along rational
 increments, which makes the metric derivative jointly measurable in the time and in the parameter
 of a measurable family of continuous curves, and absolute continuity can be tested on rational
-times. On the space `C([a, b], X)` of continuous paths with its Borel structure, the space on which
+times. On the space $`C([a, b], X)` of continuous paths with its Borel structure, the space on which
 dynamic transport plans live, this gives the measurability of the metric derivative and of the
 set of absolutely continuous paths, which the action functional of a dynamic plan integrates.
 
 ## Main definitions
 
-* `TauCeti.metricDerivative γ t`: the metric derivative of `γ` at `t`, as an extended nonnegative
-  real.
+* {forward}`TauCeti.metricDerivative`: the metric derivative of $`\gamma` at $`t`, as an extended
+  nonnegative real.
 
 ## Main results
 
-* `HasDerivAt.tendsto_edist_div` and `HasDerivAt.metricDerivative_eq`: on a seminormed space the
-  difference quotients converge to the norm of the derivative, which is the metric derivative.
-* `TauCeti.continuousAt_of_metricDerivative_ne_top`: a curve is continuous wherever its metric
-  derivative is finite.
-* `LipschitzWith.metricDerivative_le`, `LipschitzOnWith.metricDerivative_le` and
-  `LipschitzWith.metricDerivative_comp_le`: Lipschitz bounds on a curve, globally or near a time,
-  and under Lipschitz post-composition.
-* `Isometry.metricDerivative_comp`: post-composition with an isometry preserves the metric
+* {forward}`HasDerivAt.tendsto_edist_div` and {forward}`HasDerivAt.metricDerivative_eq`: on a
+  seminormed space the difference quotients converge to the norm of the derivative, which is the
+  metric derivative.
+* {forward}`TauCeti.continuousAt_of_metricDerivative_ne_top`: a curve is continuous wherever its
+  metric derivative is finite.
+* {forward}`LipschitzWith.metricDerivative_le`, {forward}`LipschitzOnWith.metricDerivative_le` and
+  {forward}`LipschitzWith.metricDerivative_comp_le`: Lipschitz bounds on a curve, globally or near a
+  time, and under Lipschitz post-composition.
+* {forward}`Isometry.metricDerivative_comp`: post-composition with an isometry preserves the metric
   derivative.
-* `BoundedVariationOn.ae_metricDerivative_le_enorm_deriv_variationOnFromTo`: for a curve of bounded
-  variation, the metric derivative is almost everywhere at most the derivative of the variation.
-* `BoundedVariationOn.ae_metricDerivative_eq_enorm_deriv`: in a finite-dimensional real normed
-  space, the metric derivative of a curve of bounded variation is almost everywhere the norm of its
-  derivative.
-* `TauCeti.ae_metricDerivative_le`: minimality of the metric derivative among the integrable
-  densities bounding the distances along a curve.
-* `AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative`,
-  `AbsolutelyContinuousOnInterval.lintegral_metricDerivative_lt_top` and
-  `AbsolutelyContinuousOnInterval.edist_le_lintegral_metricDerivative`: the fundamental theorem
-  for absolutely continuous curves.
-* `TauCeti.absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral`: absolute continuity as
-  the existence of an integrable density bounding the distances along a curve.
-* `TauCeti.measurable_metricDerivative` and `Continuous.measurable_metricDerivative`: joint
-  measurability of the metric derivative in a measurable family of continuous curves, and
-  measurability for a single continuous curve.
-* `TauCeti.absolutelyContinuousOnInterval_iff_forall_rat_edist_le_lintegral` and
-  `TauCeti.measurableSet_absolutelyContinuousOnInterval`: absolute continuity of a continuous curve
-  tested on rational times, and the measurability of the absolutely continuous members of a
-  measurable family of continuous curves.
-* `TauCeti.measurable_metricDerivative_IccExtend` and
-  `TauCeti.measurableSet_absolutelyContinuousOnInterval_IccExtend`: the same statements on the
-  path space `C([a, b], X)`, with `TauCeti.measurable_metricDerivative_IccExtend_apply` for the
-  speed at a fixed time.
+* {forward}`BoundedVariationOn.ae_metricDerivative_le_enorm_deriv_variationOnFromTo`: for a curve of
+  bounded variation, the metric derivative is almost everywhere at most the derivative of the
+  variation.
+* {forward}`BoundedVariationOn.ae_metricDerivative_eq_enorm_deriv`: in a finite-dimensional real
+  normed space, the metric derivative of a curve of bounded variation is almost everywhere the norm
+  of its derivative.
+* {forward}`TauCeti.ae_metricDerivative_le`: minimality of the metric derivative among the
+  integrable densities bounding the distances along a curve.
+* {forward}`AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative`,
+  {forward}`AbsolutelyContinuousOnInterval.lintegral_metricDerivative_lt_top` and
+  {forward}`AbsolutelyContinuousOnInterval.edist_le_lintegral_metricDerivative`: the fundamental
+  theorem for absolutely continuous curves.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral`: absolute
+  continuity as the existence of an integrable density bounding the distances along a curve.
+* {forward}`TauCeti.measurable_metricDerivative` and
+  {forward}`Continuous.measurable_metricDerivative`: joint measurability of the metric derivative in
+  a measurable family of continuous curves, and measurability for a single continuous curve.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_iff_forall_rat_edist_le_lintegral` and
+  {forward}`TauCeti.measurableSet_absolutelyContinuousOnInterval`: absolute continuity of a
+  continuous curve tested on rational times, and the measurability of the absolutely continuous
+  members of a measurable family of continuous curves.
+* {forward}`TauCeti.measurable_metricDerivative_IccExtend` and
+  {forward}`TauCeti.measurableSet_absolutelyContinuousOnInterval_IccExtend`: the same statements on
+  the path space $`C([a, b], X)`, with
+  {forward}`TauCeti.measurable_metricDerivative_IccExtend_apply` for the speed at a fixed time.
 
 ## References
 
@@ -116,11 +128,11 @@ section PseudoEMetricSpace
 
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] {γ : ℝ → X} {t : ℝ}
 
-/-- The *metric derivative* of a curve `γ : ℝ → X` at `t`, the upper limit of the difference
-quotients `edist (γ s) (γ t) / edist s t` as `s → t` with `s ≠ t`. For an absolutely continuous
-curve these quotients converge at almost every time
-(`AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative`); taking the upper limit makes the
-metric derivative defined at every time. -/
+/-- The _metric derivative_ of a curve $`\gamma : \mathbb{R} \to X` at {lean}`t`, the upper limit of
+the difference quotients $`\operatorname{edist}(\gamma(s), \gamma(t)) / \operatorname{edist}(s, t)`
+as $`s \to t` with $`s \ne t`. For an absolutely continuous curve these quotients converge at almost
+every time ({forward}`AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative`); taking the upper
+limit makes the metric derivative defined at every time. -/
 def metricDerivative (γ : ℝ → X) (t : ℝ) : ℝ≥0∞ :=
   limsup (fun s ↦ edist (γ s) (γ t) / edist s t) (𝓝[≠] t)
 
@@ -129,13 +141,14 @@ theorem metricDerivative_def (γ : ℝ → X) (t : ℝ) :
     metricDerivative γ t = limsup (fun s ↦ edist (γ s) (γ t) / edist s t) (𝓝[≠] t) :=
   (rfl)
 
-/-- If the difference quotients of `γ` at `t` converge, their limit is the metric derivative. -/
+/-- If the difference quotients of {lean}`γ` at {lean}`t` converge, their limit is the metric
+derivative. -/
 theorem metricDerivative_eq_of_tendsto {l : ℝ≥0∞}
     (h : Tendsto (fun s ↦ edist (γ s) (γ t) / edist s t) (𝓝[≠] t) (𝓝 l)) :
     metricDerivative γ t = l :=
   (metricDerivative_def γ t).trans h.limsup_eq
 
-/-- A curve with finite metric derivative at `t` is continuous at `t`. -/
+/-- A curve with finite metric derivative at {lean}`t` is continuous at {lean}`t`. -/
 theorem continuousAt_of_metricDerivative_ne_top (h : metricDerivative γ t ≠ ∞) :
     ContinuousAt γ t := by
   obtain ⟨C, hC, hCtop⟩ := exists_between (lt_top_iff_ne_top.2 h)
@@ -150,8 +163,8 @@ theorem continuousAt_of_metricDerivative_ne_top (h : metricDerivative γ t ≠ �
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ ↦ bot_le) hbound
 
-/-- The metric derivative at `t` of a curve that is `K`-Lipschitz on a neighbourhood of `t` is at
-most `K`. -/
+/-- The metric derivative at {lean}`t` of a curve that is {lean}`K`-Lipschitz on a neighbourhood of
+{lean}`t` is at most {lean}`K`. -/
 theorem _root_.LipschitzOnWith.metricDerivative_le {K : ℝ≥0} {s : Set ℝ}
     (hγ : LipschitzOnWith K γ s) (hs : s ∈ 𝓝 t) : metricDerivative γ t ≤ K := by
   rw [metricDerivative_def]
@@ -159,13 +172,13 @@ theorem _root_.LipschitzOnWith.metricDerivative_le {K : ℝ≥0} {s : Set ℝ}
   filter_upwards [nhdsWithin_le_nhds hs] with r hr
   exact ENNReal.div_le_of_le_mul (hγ hr (mem_of_mem_nhds hs))
 
-/-- The metric derivative of a `K`-Lipschitz curve is at most `K` everywhere. -/
+/-- The metric derivative of a {lean}`K`-Lipschitz curve is at most {lean}`K` everywhere. -/
 theorem _root_.LipschitzWith.metricDerivative_le {K : ℝ≥0} (hγ : LipschitzWith K γ) (t : ℝ) :
     metricDerivative γ t ≤ K :=
   hγ.lipschitzOnWith.metricDerivative_le univ_mem
 
-/-- Post-composing a curve with a `K`-Lipschitz map multiplies its metric derivative by at most
-`K`. -/
+/-- Post-composing a curve with a {lean}`K`-Lipschitz map multiplies its metric derivative by at
+most {lean}`K`. -/
 theorem _root_.LipschitzWith.metricDerivative_comp_le {f : X → Y} {K : ℝ≥0}
     (hf : LipschitzWith K f) (γ : ℝ → X) (t : ℝ) :
     metricDerivative (f ∘ γ) t ≤ K * metricDerivative γ t := by
@@ -180,9 +193,10 @@ theorem _root_.Isometry.metricDerivative_comp {f : X → Y} (hf : Isometry f) (�
     (t : ℝ) : metricDerivative (f ∘ γ) t = metricDerivative γ t := by
   simp only [metricDerivative_def, Function.comp_apply, hf.edist_eq]
 
-/-- **Minimality of the metric derivative.** If `m` has finite integral over `[a, b]` and bounds
-the distances along `γ` by `edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r` for all `s, u ∈ [a, b]`, then
-the metric derivative of `γ` is at most `m` almost everywhere on `[a, b]`. -/
+/-- *Minimality of the metric derivative.* If {lean}`m` has finite integral over $`[a, b]` and
+bounds the distances along {lean}`γ` by {lean}`∀ s u, edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r` for
+all $`s, u \in [a, b]`, then the metric derivative of {lean}`γ` is at most {lean}`m` almost
+everywhere on $`[a, b]`. -/
 theorem ae_metricDerivative_le {m : ℝ → ℝ≥0∞} {a b : ℝ}
     (hm : AEMeasurable m (volume.restrict (Ι a b))) (hfin : ∫⁻ r in Ι a b, m r ≠ ∞)
     (h : ∀ s ∈ uIcc a b, ∀ u ∈ uIcc a b, edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r) :
@@ -197,8 +211,9 @@ theorem ae_metricDerivative_le {m : ℝ → ℝ≥0∞} {a b : ℝ}
 
 end PseudoEMetricSpace
 
-/-- The difference quotients `edist (γ s) (γ t) / edist s t` of a curve in a seminormed space
-converge to the norm of its derivative. -/
+/-- The difference quotients
+$`\operatorname{edist}(\gamma(s), \gamma(t)) / \operatorname{edist}(s, t)` of a curve in a
+seminormed space converge to the norm of its derivative. -/
 theorem _root_.HasDerivAt.tendsto_edist_div {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {γ : ℝ → E} {v : E} {t : ℝ} (h : HasDerivAt γ v t) :
     Tendsto (fun s ↦ edist (γ s) (γ t) / edist s t) (𝓝[≠] t) (𝓝 ‖v‖ₑ) := by
@@ -217,8 +232,9 @@ section BoundedVariation
 
 variable {X : Type*} [PseudoEMetricSpace X] {γ : ℝ → X} {a b : ℝ}
 
-/-- At almost every time of `[a, b]`, the metric derivative of a curve of bounded variation on
-`[a, b]` is at most the derivative of its variation function `variationOnFromTo γ (uIcc a b) a`. -/
+/-- At almost every time of $`[a, b]`, the metric derivative of a curve of bounded variation on
+$`[a, b]` is at most the derivative of its variation function
+{lean}`variationOnFromTo γ (uIcc a b) a`. -/
 theorem _root_.BoundedVariationOn.ae_metricDerivative_le_enorm_deriv_variationOnFromTo
     (hγ : BoundedVariationOn γ (uIcc a b)) :
     ∀ᵐ t, t ∈ uIcc a b →
@@ -255,9 +271,9 @@ section FiniteDimensional
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {γ : ℝ → F} {a b : ℝ}
 
-/-- **The metric speed of a curve of bounded variation.** In a finite-dimensional real normed
-space, the metric derivative of a curve of bounded variation on `[a, b]` is the norm of its
-derivative at almost every time of `[a, b]`. -/
+/-- *The metric speed of a curve of bounded variation.* In a finite-dimensional real normed
+space, the metric derivative of a curve of bounded variation on $`[a, b]` is the norm of its
+derivative at almost every time of $`[a, b]`. -/
 theorem _root_.BoundedVariationOn.ae_metricDerivative_eq_enorm_deriv
     (hγ : BoundedVariationOn γ (uIcc a b)) :
     ∀ᵐ t, t ∈ uIcc a b → metricDerivative γ t = ‖deriv γ t‖ₑ := by
@@ -270,9 +286,10 @@ section AbsolutelyContinuous
 
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {a b : ℝ}
 
-/-- The supremum, over the points `x` of a set `c`, of the absolute derivatives of the distance
-profiles `r ↦ dist (γ r) x`. For a countable set `c` dense in the image of an absolutely continuous
-curve, this is a measurable representative of the metric derivative. -/
+/-- The supremum, over the points $`x` of a set {lean}`c`, of the absolute derivatives of the
+distance profiles $`r \mapsto \operatorname{dist}(\gamma(r), x)`. For a countable set {lean}`c`
+dense in the image of an absolutely continuous curve, this is a measurable representative of the
+metric derivative. -/
 private noncomputable def profileSpeed (γ : ℝ → X) (c : Set X) (r : ℝ) : ℝ≥0∞ :=
   ⨆ x : c, ‖deriv (fun r ↦ dist (γ r) x) r‖ₑ
 
@@ -280,9 +297,10 @@ private lemma measurable_profileSpeed (c : Set X) [Countable c] :
     Measurable (profileSpeed γ c) :=
   Measurable.iSup fun _ ↦ (measurable_deriv _).eNorm
 
-/-- If `c` is dense in the image of `[a, b]`, the distances along `γ` are bounded by the integrals
-of `profileSpeed γ c`. Each distance profile is the integral of its derivative, and the profile of
-a point of `c` close to `γ s` recovers `edist (γ s) (γ u)` up to a small error. -/
+/-- If {lean}`c` is dense in the image of $`[a, b]`, the distances along {lean}`γ` are bounded by
+the integrals of {lean}`profileSpeed γ c`. Each distance profile is the integral of its derivative,
+and the profile of a point of {lean}`c` close to {lean}`γ s` recovers {lean}`edist (γ s) (γ u)` up
+to a small error. -/
 private lemma edist_le_lintegral_profileSpeed (hγ : AbsolutelyContinuousOnInterval γ a b)
     {c : Set X} (hγc : γ '' uIcc a b ⊆ closure c) {s u : ℝ} (hs : s ∈ uIcc a b)
     (hu : u ∈ uIcc a b) :
@@ -308,8 +326,9 @@ private lemma edist_le_lintegral_profileSpeed (hγ : AbsolutelyContinuousOnInter
     _ ≤ (∫⁻ r in Ι s u, profileSpeed γ c r) + (ε / 2 + ε / 2) := by gcongr
     _ = (∫⁻ r in Ι s u, profileSpeed γ c r) + ε := by rw [ENNReal.add_halves]
 
-/-- For countable `c`, at almost every time of `[a, b]` every distance profile is differentiable, so
-`profileSpeed γ c` is at most the lower limit of the difference quotients of `γ`. -/
+/-- For countable {lean}`c`, at almost every time of $`[a, b]` every distance profile is
+differentiable, so {lean}`profileSpeed γ c` is at most the lower limit of the difference quotients
+of {lean}`γ`. -/
 private lemma ae_profileSpeed_le_liminf (hγ : AbsolutelyContinuousOnInterval γ a b) (c : Set X)
     [Countable c] :
     ∀ᵐ t, t ∈ uIcc a b →
@@ -324,7 +343,8 @@ private lemma ae_profileSpeed_le_liminf (hγ : AbsolutelyContinuousOnInterval γ
   simpa using (LipschitzWith.dist_left (x : X)).edist_le_mul (γ s) (γ t)
 
 /-- The fundamental theorem for an absolutely continuous curve, with the metric derivative replaced
-by the measurable density `profileSpeed γ c` for a countable set `c` dense in the image of `[a, b]`.
+by the measurable density $`\operatorname{profileSpeed}(\gamma, c)` for a countable set $`c` dense
+in the image of $`[a, b]`.
 -/
 private lemma exists_density (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∃ m : ℝ → ℝ≥0∞, Measurable m ∧ ∫⁻ r in Ι a b, m r ≠ ∞ ∧
@@ -358,8 +378,8 @@ private lemma exists_density (hγ : AbsolutelyContinuousOnInterval γ a b) :
   rw [metricDerivative_def] at hup
   exact tendsto_of_le_liminf_of_limsup_le (hlow htab) (hup htab)
 
-/-- The fundamental theorem for an absolutely continuous curve, stated for a measurable density `m`
-which agrees with the metric derivative almost everywhere on `[a, b]`. -/
+/-- The fundamental theorem for an absolutely continuous curve, stated for a measurable density $`m`
+which agrees with the metric derivative almost everywhere on $`[a, b]`. -/
 private lemma exists_ae_eq_metricDerivative (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∃ m : ℝ → ℝ≥0∞, Measurable m ∧ ∫⁻ r in Ι a b, m r ≠ ∞ ∧
       (∀ s ∈ uIcc a b, ∀ u ∈ uIcc a b, edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r) ∧
@@ -368,9 +388,10 @@ private lemma exists_ae_eq_metricDerivative (hγ : AbsolutelyContinuousOnInterva
   refine ⟨m, hm, hfin, hdist, ?_⟩
   filter_upwards [htendsto] with t ht htab using metricDerivative_eq_of_tendsto (ht htab)
 
-/-- **Fundamental theorem for absolutely continuous curves**, existence of the metric derivative:
-for an absolutely continuous curve `γ` on `[a, b]`, at almost every `t ∈ [a, b]` the difference
-quotients `edist (γ s) (γ t) / edist s t` converge to the metric derivative as `s → t`. -/
+/-- *Fundamental theorem for absolutely continuous curves*, existence of the metric derivative: for
+an absolutely continuous curve {lean}`γ` on $`[a, b]`, at almost every $`t \in [a, b]` the
+difference quotients $`\operatorname{edist}(\gamma(s), \gamma(t)) / \operatorname{edist}(s, t)`
+converge to the metric derivative as $`s \to t`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∀ᵐ t, t ∈ uIcc a b → Tendsto (fun s ↦ edist (γ s) (γ t) / edist s t) (𝓝[≠] t)
@@ -380,8 +401,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.ae_tendsto_metricDerivative
   rw [metricDerivative_eq_of_tendsto (ht htab)]
   exact ht htab
 
-/-- The metric derivative of an absolutely continuous curve on `[a, b]` is almost everywhere
-measurable on `[a, b]`. -/
+/-- The metric derivative of an absolutely continuous curve on $`[a, b]` is almost everywhere
+measurable on $`[a, b]`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.aemeasurable_metricDerivative
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
     AEMeasurable (metricDerivative γ) (volume.restrict (Ι a b)) := by
@@ -389,8 +410,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.aemeasurable_metricDerivative
   refine hm.aemeasurable.congr ((ae_restrict_iff' measurableSet_uIoc).2 ?_)
   filter_upwards [heq] with t ht htab using (ht (uIoc_subset_uIcc htab)).symm
 
-/-- **Fundamental theorem for absolutely continuous curves**, integrability: the metric derivative
-of an absolutely continuous curve on `[a, b]` has finite integral over `[a, b]`. -/
+/-- *Fundamental theorem for absolutely continuous curves*, integrability: the metric derivative
+of an absolutely continuous curve on $`[a, b]` has finite integral over $`[a, b]`. -/
 theorem _root_.AbsolutelyContinuousOnInterval.lintegral_metricDerivative_lt_top
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∫⁻ r in Ι a b, metricDerivative γ r < ∞ := by
@@ -399,8 +420,8 @@ theorem _root_.AbsolutelyContinuousOnInterval.lintegral_metricDerivative_lt_top
   · exact hfin
   · filter_upwards [heq] with t ht htab using ht (uIoc_subset_uIcc htab)
 
-/-- **Fundamental theorem for absolutely continuous curves**, the distance bound: along an
-absolutely continuous curve on `[a, b]`, the distance between two times of `[a, b]` is at most the
+/-- *Fundamental theorem for absolutely continuous curves*, the distance bound: along an
+absolutely continuous curve on $`[a, b]`, the distance between two times of $`[a, b]` is at most the
 integral of the metric derivative between them. -/
 theorem _root_.AbsolutelyContinuousOnInterval.edist_le_lintegral_metricDerivative
     (hγ : AbsolutelyContinuousOnInterval γ a b) {s u : ℝ} (hs : s ∈ uIcc a b)
@@ -417,8 +438,8 @@ section Converse
 
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {a b : ℝ}
 
-/-- A curve whose distances on `[a, b]` are bounded by the integrals of a density `m` with finite
-integral over `[a, b]` is absolutely continuous on `[a, b]`. -/
+/-- A curve whose distances on $`[a, b]` are bounded by the integrals of a density {lean}`m` with
+finite integral over $`[a, b]` is absolutely continuous on $`[a, b]`. -/
 theorem absolutelyContinuousOnInterval_of_edist_le_lintegral {m : ℝ → ℝ≥0∞}
     (hfin : ∫⁻ r in Ι a b, m r ≠ ∞)
     (h : ∀ s ∈ uIcc a b, ∀ u ∈ uIcc a b, edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r) :
@@ -445,11 +466,12 @@ theorem absolutelyContinuousOnInterval_of_edist_le_lintegral {m : ℝ → ℝ≥
   rw [Measure.restrict_restrict_of_subset (hsub i hi), ← edist_dist]
   exact h _ (hmem i hi).1 _ (hmem i hi).2
 
-/-- **Absolute continuity of a metric-valued curve** is the existence of an integrable density
-bounding its distances: `γ` is absolutely continuous on `[a, b]` exactly when some `m` with finite
-integral over `[a, b]` bounds `edist (γ s) (γ u)` by `∫⁻ r in Ι s u, m r` for all `s, u ∈ [a, b]`.
-The metric derivative is such an `m`, and by `TauCeti.ae_metricDerivative_le` it is almost
-everywhere below every almost everywhere measurable one. -/
+/-- *Absolute continuity of a metric-valued curve* is the existence of an integrable density
+bounding its distances: {lean}`γ` is absolutely continuous on $`[a, b]` exactly when some $`m` with
+finite integral over $`[a, b]` bounds $`\operatorname{edist}(\gamma(s), \gamma(u))` by
+$`\int_{\min(s, u)}^{\max(s, u)} m(r) \, dr` for all $`s, u \in [a, b]`. The metric derivative is
+such an $`m`, and by {name}`TauCeti.ae_metricDerivative_le` it is almost everywhere below every
+almost everywhere measurable one. -/
 theorem absolutelyContinuousOnInterval_iff_exists_edist_le_lintegral :
     AbsolutelyContinuousOnInterval γ a b ↔ ∃ m : ℝ → ℝ≥0∞, ∫⁻ r in Ι a b, m r ≠ ∞ ∧
       ∀ s ∈ uIcc a b, ∀ u ∈ uIcc a b, edist (γ s) (γ u) ≤ ∫⁻ r in Ι s u, m r :=
@@ -465,8 +487,9 @@ variable {X : Type*} [PseudoEMetricSpace X] {γ : ℝ → X} {α : Type*} [Measu
   {F : α → ℝ → X}
 
 /-- For a continuous curve, the upper limit defining the metric derivative can be taken along
-rational increments: `|γ'|(t)` is the infimum over `n` of the supremum of the difference quotients
-`edist (γ (t + r)) (γ t) / |r|` over the rationals `0 < |r| < 1 / (n + 1)`. -/
+rational increments: $`|\gamma'|(t)` is the infimum over $`n` of the supremum of the difference
+quotients $`\operatorname{edist}(\gamma(t + r), \gamma(t)) / |r|` over the rationals
+$`0 < |r| < 1 / (n + 1)`. -/
 theorem metricDerivative_eq_iInf_iSup_rat (hγ : Continuous γ) (t : ℝ) :
     metricDerivative γ t = ⨅ n : ℕ, ⨆ r ∈ {r : ℚ | r ≠ 0 ∧ |(r : ℝ)| < 1 / (n + 1)},
       edist (γ (t + r)) (γ t) / ‖(r : ℝ)‖ₑ := by
@@ -502,9 +525,9 @@ theorem metricDerivative_eq_iInf_iSup_rat (hγ : Continuous γ) (t : ℝ) :
       exact hr.2
     · simpa using hr.1
 
-/-- **Joint measurability of the metric derivative** of a measurable family of continuous curves:
-if each curve `F x` is continuous and the distances `edist (F x s) (F x u)` depend measurably on
-`x`, then `(x, t) ↦ |(F x)'|(t)` is measurable. -/
+/-- *Joint measurability of the metric derivative* of a measurable family of continuous curves: if
+each curve $`F(x)` is continuous and the distances $`\operatorname{edist}(F(x, s), F(x, u))` depend
+measurably on $`x`, then $`(x, t) \mapsto |(F x)'|(t)` is measurable. -/
 theorem measurable_metricDerivative (hF : ∀ x, Continuous (F x))
     (hm : ∀ s u, Measurable fun x ↦ edist (F x s) (F x u)) :
     Measurable fun q : α × ℝ ↦ metricDerivative (F q.1) q.2 := by
@@ -528,8 +551,8 @@ theorem _root_.Continuous.measurable_metricDerivative (hγ : Continuous γ) :
     fun _ _ ↦ measurable_const
   exact h.comp (f := fun t : ℝ ↦ ((), t)) measurable_prodMk_left
 
-/-- On the space `C([a, b], X)` of continuous paths with its Borel structure, the metric
-derivative `(γ, t) ↦ |γ'|(t)` of the path extended by constants outside `[a, b]` is jointly
+/-- On the space $`C([a, b], X)` of continuous paths with its Borel structure, the metric derivative
+$`(\gamma, t) \mapsto |\gamma'|(t)` of the path extended by constants outside $`[a, b]` is jointly
 measurable. -/
 theorem measurable_metricDerivative_IccExtend {a b : ℝ} (hab : a ≤ b) :
     Measurable fun q : C(Icc a b, X) × ℝ ↦ metricDerivative (IccExtend hab q.1) q.2 :=
@@ -538,8 +561,9 @@ theorem measurable_metricDerivative_IccExtend {a b : ℝ} (hab : a ≤ b) :
       simp only [IccExtend_apply]
       exact ((continuous_eval_const _).edist (continuous_eval_const _)).measurable
 
-/-- On the space `C([a, b], X)` of continuous paths, the metric derivative `γ ↦ |γ'|(t)` at a
-fixed time of the path extended by constants outside `[a, b]` is measurable. -/
+/-- On the space $`C([a, b], X)` of continuous paths, the metric derivative
+$`\gamma \mapsto |\gamma'|(t)` at a fixed time of the path extended by constants outside $`[a, b]`
+is measurable. -/
 theorem measurable_metricDerivative_IccExtend_apply {a b : ℝ} (hab : a ≤ b) (t : ℝ) :
     Measurable fun γ : C(Icc a b, X) ↦ metricDerivative (IccExtend hab γ) t :=
   (measurable_metricDerivative_IccExtend hab).of_uncurry_right
@@ -551,10 +575,10 @@ section MeasurableSet
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {a b : ℝ} {α : Type*}
   [MeasurableSpace α] {F : α → ℝ → X}
 
-/-- **Absolute continuity on rational times.** A curve continuous on `[a, b]` is absolutely
-continuous there exactly when its metric derivative has finite integral over `[a, b]` and bounds
-the distances between the rational times of `[a, b]`:
-`edist (γ q) (γ r) ≤ ∫⁻ x in Ι q r, |γ'|(x)`. -/
+/-- *Absolute continuity on rational times.* A curve continuous on $`[a, b]` is absolutely
+continuous there exactly when its metric derivative has finite integral over $`[a, b]` and bounds
+the distances between the rational times of $`[a, b]`:
+$`\operatorname{edist}(\gamma(q), \gamma(r)) \le \int_{\min(q, r)}^{\max(q, r)} |\gamma'|(x) \, dx`. -/
 theorem absolutelyContinuousOnInterval_iff_forall_rat_edist_le_lintegral
     (hγ : ContinuousOn γ (uIcc a b)) :
     AbsolutelyContinuousOnInterval γ a b ↔ ∫⁻ r in Ι a b, metricDerivative γ r ≠ ∞ ∧
@@ -599,9 +623,10 @@ theorem absolutelyContinuousOnInterval_iff_forall_rat_edist_le_lintegral
   · rw [edist_comm, uIoc_comm]
     exact key u hu s hs hus
 
-/-- **Measurability of absolute continuity** in a measurable family of continuous curves: if each
-curve `F x` is continuous and the distances `edist (F x s) (F x u)` depend measurably on `x`, then
-the parameters `x` for which `F x` is absolutely continuous on `[a, b]` form a measurable set. -/
+/-- *Measurability of absolute continuity* in a measurable family of continuous curves: if each
+curve $`F(x)` is continuous and the distances $`\operatorname{edist}(F(x, s), F(x, u))` depend
+measurably on $`x`, then the parameters $`x` for which $`F(x)` is absolutely continuous on $`[a, b]`
+form a measurable set. -/
 theorem measurableSet_absolutelyContinuousOnInterval (hF : ∀ x, Continuous (F x))
     (hm : ∀ s u, Measurable fun x ↦ edist (F x s) (F x u)) (a b : ℝ) :
     MeasurableSet {x | AbsolutelyContinuousOnInterval (F x) a b} := by
@@ -618,8 +643,8 @@ theorem measurableSet_absolutelyContinuousOnInterval (hF : ∀ x, Continuous (F 
     · simp [hr]
   · simp [hq]
 
-/-- On the space `C([a, b], X)` of continuous paths with its Borel structure, the paths whose
-extension by constants outside `[a, b]` is absolutely continuous on `[s, u]` form a measurable
+/-- On the space $`C([a, b], X)` of continuous paths with its Borel structure, the paths whose
+extension by constants outside $`[a, b]` is absolutely continuous on $`[s, u]` form a measurable
 set. -/
 theorem measurableSet_absolutelyContinuousOnInterval_IccExtend (hab : a ≤ b) (s u : ℝ) :
     MeasurableSet {γ : C(Icc a b, X) | AbsolutelyContinuousOnInterval (IccExtend hab γ) s u} :=

@@ -8,19 +8,24 @@ module
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Embedding
 public import TauCeti.MeasureTheory.Function.Lp.Curry
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher sums in Bochner spaces
 
-For `1 ≤ p < ∞`, the Rademacher `p`-th moment of a finite family `g` in `Lᵖ(μ; E)` can be computed
-pointwise: by Fubini's identity `TauCeti.lintegral_ofReal_rademacherMoment_rpow`, its `p`-th power
-is the integral of the `p`-th powers of the Rademacher `p`-th moments of the values `g i ω`.
+For $`1 \le p < \infty`, the Rademacher $`p`-th moment of a finite family $`g` in $`L^p(\mu; E)` can
+be computed pointwise: by Fubini's identity
+{forward}`TauCeti.lintegral_ofReal_rademacherMoment_rpow`, its $`p`-th power is the integral of the
+$`p`-th powers of the Rademacher $`p`-th moments of the values $`g i \omega`.
 
-A finite family `d i` of Bochner `Lᵖ` functions with norms bounded below by `θ > 0`
-gives a linear embedding of the real finite supremum space into `Lᵖ` on the product
-with an independent uniform sign cube. The map is represented by
-`(ε, ω) ↦ ∑ i, ε i • (a i • d i ω)`. Its operator norm is the Rademacher moment of
-the family in `Lᵖ`, and its inverse on its range has norm at most `θ⁻¹`.
+A finite family $`d(i)` of Bochner $`L^p` functions with norms bounded below by $`\theta > 0` gives
+a linear embedding of the real finite supremum space into $`L^p` on the product with an independent
+uniform sign cube. The map is represented by
+$`(\varepsilon, \omega) \mapsto \sum_i \varepsilon(i) \cdot (a(i) \cdot d(i, \omega))`. Its operator
+norm is the Rademacher moment of the family in $`L^p`, and its inverse on its range has norm at most
+$`\theta^{-1}`.
 
 These are the randomized embeddings used with bounded martingales whose jumps
 have a uniform lower norm bound in the reflexivity argument for randomized
@@ -28,7 +33,7 @@ martingale inequalities.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, proof of Theorem 4.3.3, pp. 306–307, and the authors' errata, p. 307.
 -/
 
@@ -47,17 +52,18 @@ variable {ι α E : Type*} [Fintype ι] [DecidableEq ι] {m : MeasurableSpace α
   [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [Fact (1 ≤ p)] in
-/-- The `p`-th powers of the pointwise Rademacher `p`-th moments of a finite family in `Lᵖ(μ; E)`
-form an almost everywhere measurable function. -/
+/-- The {lean}`p`-th powers of the pointwise Rademacher {lean}`p`-th moments of a finite family in
+$`L^p(\mu; E)` form an almost everywhere measurable function. -/
 theorem aemeasurable_ofReal_rademacherMoment_rpow (g : ι → Lp E p μ) :
     AEMeasurable (fun ω ↦ ENNReal.ofReal (rademacherMoment p.toReal fun i ↦ g i ω) ^ p.toReal)
       μ := by
   simp_rw [ofReal_rademacherMoment_rpow _ ENNReal.toReal_nonneg]
   fun_prop
 
-/-- Fubini's identity for Rademacher moments in `Lᵖ`, `1 ≤ p < ∞`: the `p`-th power of the
-Rademacher `p`-th moment of a finite family `g` in `Lᵖ(μ; E)` is the integral of the `p`-th powers
-of the Rademacher `p`-th moments of the pointwise values `g i ω`. -/
+/-- Fubini's identity for Rademacher moments in $`L^p`, $`1 \le p < \infty`: the {lean}`p`-th power
+of the Rademacher {lean}`p`-th moment of a finite family {lean}`g` in $`L^p(\mu; E)` is the integral
+of the {lean}`p`-th powers of the Rademacher {lean}`p`-th moments of the pointwise values
+$`g i \omega`. -/
 theorem lintegral_ofReal_rademacherMoment_rpow (hp : p ≠ ∞) (g : ι → Lp E p μ) :
     ∫⁻ ω, ENNReal.ofReal (rademacherMoment p.toReal fun i ↦ g i ω) ^ p.toReal ∂μ =
       ENNReal.ofReal (rademacherMoment p.toReal g) ^ p.toReal := by
@@ -89,7 +95,7 @@ variable {ι Ω E : Type*} [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Randomizing a finite family of `Lᵖ` functions bounded below in norm embeds the
+/-- Randomizing a finite family of $`L^p` functions bounded below in norm embeds the
 finite real supremum space into the product Bochner space. The exact operator norm
 and inverse bound are retained by Fubini's isometry. The section formula holds for
 almost every sign vector and almost every point of the original space. -/

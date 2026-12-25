@@ -9,38 +9,41 @@ public import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 public import TauCeti.MeasureTheory.Function.Lp.Submodule
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner duality with a norming subspace of the dual
 
-If a linear subspace `Y` of `X⋆` norms `X`, its Bochner space `L^q(μ; Y)` norms
-`Lᵖ(μ; X)` for conjugate exponents. This holds for arbitrary measures when `p < ∞`,
-and for all conjugate exponents on a σ-finite measure space. Closedness of `Y` is
+If a linear subspace $`Y` of $`X^\star` norms $`X`, its Bochner space $`L^q(\mu; Y)` norms
+$`L^p(\mu; X)` for conjugate exponents. This holds for arbitrary measures when $`p < \infty`,
+and for all conjugate exponents on a σ-finite measure space. Closedness of $`Y` is
 not needed for the norming statement.
 
-We use `Y.lp q μ`, the ambient `L^q` classes with values in `Y` almost everywhere,
-which is already isometrically identified with `L^q(μ; Y)` by `Submodule.lpEquiv`.
-The pairing is the restriction of `TauCeti.bochnerDualMap` along its subtype inclusion.
-On σ-finite measures its isometry follows by composing
-`TauCeti.isometry_bochnerDualMap` with `isometry_subtypeVal`. When `Y` is closed,
-`Submodule.isClosed_lp` makes this a complete domain, so its image is closed as well.
-The results here establish that this restricted image is norming.
-Equivalently, flipping the restricted pairing embeds `Lᵖ(μ; X)` isometrically into
-the dual of `Y.lp q μ` (`TauCeti.norm_flip_bochnerDualMap_comp_subtypeL`).
+We use $`\operatorname{lp}(Y, q, \mu)`, the ambient $`L^q` classes with values in $`Y` almost
+everywhere, which is already isometrically identified with $`L^q(\mu; Y)` by
+{name}`Submodule.lpEquiv`. The pairing is the restriction of {name}`TauCeti.bochnerDualMap` along
+its subtype inclusion. On σ-finite measures its isometry follows by composing
+{name}`TauCeti.isometry_bochnerDualMap` with {name}`isometry_subtypeVal`. When $`Y` is closed,
+{name}`Submodule.isClosed_lp` makes this a complete domain, so its image is closed as well. The
+results here establish that this restricted image is norming. Equivalently, flipping the restricted
+pairing embeds $`L^p(\mu; X)` isometrically into the dual of $`\operatorname{lp}(Y, q, \mu)`
+({forward}`TauCeti.norm_flip_bochnerDualMap_comp_subtypeL`).
 
 On an arbitrary measure space the same holds at the support-restricted infinity endpoint:
-`L¹(μ; Y)` norms `L∞_σ(μ; X) = TauCeti.linftySigma 𝕜 X μ`, and the `Y`-valued classes of
-`L∞_σ(μ; X⋆)` norm `L¹(μ; X)`. Flipping the restricted pairings again gives isometric
-embeddings into the corresponding duals. The endpoint statements follow MatyMal (Tau Ceti PR
-[#55120](https://github.com/TauCetiProject/TauCeti/pull/55120)).
+$`L^1(\mu; Y)` norms $`L^\infty_\sigma(\mu; X) = \operatorname{linftySigma}(\Bbbk, X, \mu)`, and the
+$`Y`-valued classes of $`L^\infty_\sigma(\mu; X^\star)` norm $`L^1(\mu; X)`. Flipping the restricted
+pairings again gives isometric embeddings into the corresponding duals. The endpoint statements
+follow MatyMal (Tau Ceti PR [#55120](https://github.com/TauCetiProject/TauCeti/pull/55120)).
 
 The norm bounds are reduced to the existing simple-function norming theorems,
 which allow tests from a prescribed norming subspace. Thus no separability or
-completeness of `X`, or separability of `Y`, is required.
+completeness of $`X`, or separability of $`Y`, is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, Proposition 1.3.1 and Corollary 1.3.2.
 -/
 
@@ -56,8 +59,8 @@ variable {𝕜 S X : Type*} [RCLike 𝕜] [MeasurableSpace S] {μ : Measure S}
   [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
   {Y : Submodule 𝕜 (StrongDual 𝕜 X)}
 
-/-- A bound on the pairing of `f` with the class of an `L^q` function `g` is a bound on the
-integral pairing of `f` with `g`. -/
+/-- A bound on the pairing of {lean}`f` with the class of an $`L^q` function {lean}`g` is a bound on
+the integral pairing of {lean}`f` with {lean}`g`. -/
 private theorem enorm_integral_apply_le_of_pairing_bound (f : Lp X p μ)
     {g : S → StrongDual 𝕜 X} (hg : MemLp g q μ) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ‖bochnerDualMap 𝕜 X μ p q (hg.toLp g) f‖ ≤ C * ‖hg.toLp g‖) :
@@ -79,9 +82,9 @@ private theorem enorm_integral_apply_le_of_submodule_pairing_bound (f : Lp X p �
   exact enorm_integral_apply_le_of_pairing_bound f hgm hC
     (hbound ⟨hgm.toLp g, (Y.toLp_mem_lp_iff hgm).2 (ae_of_all _ hgY)⟩)
 
-/-- A norming linear subspace of `X⋆` gives a norming Bochner subspace at every finite
-exponent `p`, for an arbitrary measure. The tests are the ambient `L^q` classes taking
-values in the subspace almost everywhere; equivalently they are `L^q(μ; Y)`. -/
+/-- A norming linear subspace of $`X^\star` gives a norming Bochner subspace at every finite
+exponent {lean}`p`, for an arbitrary measure. The tests are the ambient $`L^q` classes taking
+values in the subspace almost everywhere; equivalently they are $`L^q(\mu; Y)`. -/
 theorem norm_le_of_submodule_dual_pairing_bound_of_ne_top
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖)
     (hp : p ≠ ∞) (f : Lp X p μ) {C : ℝ} (hC : 0 ≤ C)
@@ -93,8 +96,8 @@ theorem norm_le_of_submodule_dual_pairing_bound_of_ne_top
   rw [Lp.norm_def]
   exact ENNReal.toReal_le_of_le_ofReal hC hnorm
 
-/-- On a σ-finite measure space a norming linear subspace of `X⋆` gives a norming
-Bochner subspace for every conjugate pair, including `p = ∞`. -/
+/-- On a σ-finite measure space a norming linear subspace of $`X^\star` gives a norming
+Bochner subspace for every conjugate pair, including $`p = \infty`. -/
 theorem norm_le_of_submodule_dual_pairing_bound [SigmaFinite μ]
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖)
     (f : Lp X p μ) {C : ℝ} (hC : 0 ≤ C)
@@ -106,8 +109,8 @@ theorem norm_le_of_submodule_dual_pairing_bound [SigmaFinite μ]
   rw [Lp.norm_def]
   exact ENNReal.toReal_le_of_le_ofReal hC hnorm
 
-/-- Restricting the Bochner pairing to any subspace `T` of `L^q(μ; X⋆)` and flipping it gives a
-contraction from `Lᵖ(μ; X)` into the dual of `T`. -/
+/-- Restricting the Bochner pairing to any subspace {lean}`T` of $`L^q(\mu; X^\star)` and flipping
+it gives a contraction from $`L^p(\mu; X)` into the dual of {lean}`T`. -/
 private theorem norm_flip_bochnerDualMap_comp_subtypeL_le
     (T : Submodule 𝕜 (Lp (StrongDual 𝕜 X) q μ)) (f : Lp X p μ) :
     ‖((bochnerDualMap 𝕜 X μ p q).comp T.subtypeL).flip f‖ ≤ ‖f‖ := by
@@ -121,8 +124,8 @@ private theorem norm_flip_bochnerDualMap_comp_subtypeL_le
       mul_le_mul_of_nonneg_right (norm_bochnerDualMap_apply_le _) (norm_nonneg f)
     _ = ‖f‖ * ‖g‖ := by rw [Submodule.norm_coe, mul_comm]
 
-/-- The pairing of `f` with an element of a subspace `T` of `L^q(μ; X⋆)` is bounded by the norm
-of the flipped restricted pairing at `f`. -/
+/-- The pairing of {lean}`f` with an element of a subspace {lean}`T` of $`L^q(\mu; X^\star)` is
+bounded by the norm of the flipped restricted pairing at {lean}`f`. -/
 private theorem norm_bochnerDualMap_apply_le_norm_flip_comp_subtypeL
     (T : Submodule 𝕜 (Lp (StrongDual 𝕜 X) q μ)) (f : Lp X p μ) (g : T) :
     ‖bochnerDualMap 𝕜 X μ p q (g : Lp (StrongDual 𝕜 X) q μ) f‖ ≤
@@ -131,9 +134,9 @@ private theorem norm_bochnerDualMap_apply_le_norm_flip_comp_subtypeL
     Submodule.subtypeL_apply] using
       (((bochnerDualMap 𝕜 X μ p q).comp T.subtypeL).flip f).le_opNorm g
 
-/-- Restricting the Bochner pairing to a norming subspace of the dual gives an isometric
-embedding of `Lᵖ(μ; X)` into the dual of that subspace's `L^q` space. At `p = ∞` the measure
-is assumed σ-finite; for finite `p` it is arbitrary. -/
+/-- Restricting the Bochner pairing to a norming subspace of the dual gives an isometric embedding
+of $`L^p(\mu; X)` into the dual of that subspace's $`L^q` space. At $`p = \infty` the measure is
+assumed σ-finite; for finite {lean}`p` it is arbitrary. -/
 @[simp]
 theorem norm_flip_bochnerDualMap_comp_subtypeL
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖)
@@ -149,15 +152,19 @@ section LinftySigma
 
 /-! ### The support-restricted infinity endpoint
 
-On an arbitrary measure space, `L¹(μ; Y)` need not norm the whole native space `L∞(μ; X)`, but
-it norms the support-restricted space `L∞_σ(μ; X) = TauCeti.linftySigma 𝕜 X μ`. Dually, the
-`Y`-valued classes of `L∞_σ(μ; X⋆)`, that is `Y.lp ∞ μ ⊓ linftySigma 𝕜 X⋆ μ`, norm `L¹(μ; X)`.
+On an arbitrary measure space, $`L^1(\mu; Y)` need not norm the whole native space
+$`L^\infty(\mu; X)`, but it norms the support-restricted space $`L^\infty_\sigma(\mu; X)`, that is
+{name}`TauCeti.linftySigma` of $`\Bbbk`, $`X` and $`\mu`. Dually, the $`Y`-valued classes of
+$`L^\infty_\sigma(\mu; X^\star)`, that is
+$`\operatorname{lp}(Y, \infty, \mu) \sqcap \operatorname{linftySigma}(\Bbbk, X^\star, \mu)`, norm
+$`L^1(\mu; X)`.
 -/
 
-/-- **`L¹(μ; Y)` norms the support-restricted infinity space.** On an arbitrary measure space,
-let `Y` be a linear subspace of `X⋆` that norms `X`. For `f` in
-`L∞_σ(μ; X) = TauCeti.linftySigma 𝕜 X μ` and a constant `C ≥ 0`, if `‖∫ g s (f s) dμ‖ ≤ C ‖g‖₁`
-for every `g ∈ L¹(μ; X⋆)` with values in `Y`, then `‖f‖_∞ ≤ C`. -/
+/-- *$`L^1(\mu; Y)` norms the support-restricted infinity space.* On an arbitrary measure space, let
+{lean}`Y` be a linear subspace of $`X^\star` that norms {lean}`X`. For {lean}`f` in
+$`L^\infty_\sigma(\mu; X) = \operatorname{linftySigma}(\Bbbk, X, \mu)` and a constant $`C \ge 0`, if
+$`\left\|\int g(s)(f(s))\,d\mu\right\| \le C \|g\|_1` for every $`g \in L^1(\mu; X^\star)` with
+values in {lean}`Y`, then $`\|f\|_{\infty} \le C`. -/
 theorem norm_le_of_submodule_dual_pairing_bound_linftySigma
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖)
     (f : linftySigma 𝕜 X μ) {C : ℝ} (hC : 0 ≤ C)
@@ -169,10 +176,11 @@ theorem norm_le_of_submodule_dual_pairing_bound_linftySigma
   rw [← Submodule.norm_coe, Lp.norm_def]
   exact ENNReal.toReal_le_of_le_ofReal hC hnorm
 
-/-- **The `Y`-valued part of `L∞_σ(μ; X⋆)` norms `L¹(μ; X)`.** On an arbitrary measure space,
-let `Y` be a linear subspace of `X⋆` that norms `X`. For `f ∈ L¹(μ; X)` and a constant `C ≥ 0`,
-if `‖∫ g s (f s) dμ‖ ≤ C ‖g‖_∞` for every `g` in `L∞_σ(μ; X⋆)` with values in `Y`, then
-`‖f‖₁ ≤ C`. -/
+/-- *The {lean}`Y`-valued part of $`L^\infty_\sigma(\mu; X^\star)` norms $`L^1(\mu; X)`.* On an
+arbitrary measure space, let {lean}`Y` be a linear subspace of $`X^\star` that norms {lean}`X`. For
+$`f \in L^1(\mu; X)` and a constant $`C \ge 0`, if
+$`\left\|\int g(s)(f(s))\,d\mu\right\| \le C \|g\|_\infty` for every $`g` in
+$`L^\infty_\sigma(\mu; X^\star)` with values in {lean}`Y`, then $`\|f\|_1 \le C`. -/
 theorem norm_le_of_linftySigma_submodule_pairing_bound
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖)
     (f : Lp X 1 μ) {C : ℝ} (hC : 0 ≤ C)
@@ -190,9 +198,9 @@ theorem norm_le_of_linftySigma_submodule_pairing_bound
       (mem_linftySigma_iff_of_ae_eq hgm.coeFn_toLp).2 hg.aefinStronglyMeasurable⟩
   exact enorm_integral_apply_le_of_pairing_bound f hgm hC (hbound ⟨_, hmem⟩)
 
-/-- Restricting the Bochner pairing `L¹(μ; X⋆) → (L∞(μ; X))⋆` to a norming subspace `Y` of the
-dual and flipping it embeds `L∞_σ(μ; X)` isometrically into the dual of `L¹(μ; Y)`, on an
-arbitrary measure space. -/
+/-- Restricting the Bochner pairing $`L^1(\mu; X^\star) \to (L^\infty(\mu; X))^\star` to a norming
+subspace {lean}`Y` of the dual and flipping it embeds $`L^\infty_\sigma(\mu; X)` isometrically into
+the dual of $`L^1(\mu; Y)`, on an arbitrary measure space. -/
 @[simp]
 theorem norm_flip_bochnerDualMap_comp_subtypeL_linftySigma
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) (f : linftySigma 𝕜 X μ) :
@@ -202,9 +210,10 @@ theorem norm_flip_bochnerDualMap_comp_subtypeL_linftySigma
   exact norm_le_of_submodule_dual_pairing_bound_linftySigma hY f (by positivity)
     (norm_bochnerDualMap_apply_le_norm_flip_comp_subtypeL (Y.lp 1 μ) _)
 
-/-- Restricting the Bochner pairing `L∞(μ; X⋆) → (L¹(μ; X))⋆` to the `Y`-valued part of
-`L∞_σ(μ; X⋆)`, for a norming subspace `Y` of the dual, and flipping it embeds `L¹(μ; X)`
-isometrically into the dual of that part, on an arbitrary measure space. -/
+/-- Restricting the Bochner pairing $`L^\infty(\mu; X^\star) \to (L^1(\mu; X))^\star` to the
+{lean}`Y`-valued part of $`L^\infty_\sigma(\mu; X^\star)`, for a norming subspace {lean}`Y` of the
+dual, and flipping it embeds $`L^1(\mu; X)` isometrically into the dual of that part, on an
+arbitrary measure space. -/
 @[simp]
 theorem norm_flip_bochnerDualMap_comp_subtypeL_inf_linftySigma
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) (f : Lp X 1 μ) :

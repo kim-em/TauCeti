@@ -10,34 +10,38 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.InnerProductSpace.InnerLimit
 import TauCeti.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly continuous representatives of bounded Hilbert-space-valued functions
 
-Let `H` be a separable real Hilbert space and `u : ℝ → H` a function that is essentially bounded by
-`C` on an interval `(a, b)`. Suppose that, for every `d` in a dense subset `D` of `H`, the scalar
-function `t ↦ ⟪u t, d⟫` agrees almost everywhere on `(a, b)` with a function continuous on
-`[a, b]`. Then `u` agrees almost everywhere on `(a, b)` with a function `w` that is weakly
-continuous on `[a, b]`, in the sense that `t ↦ ⟪w t, g⟫` is continuous on `[a, b]` for every
-`g ∈ H`, and that is bounded by `C` everywhere on `[a, b]`
-(`TauCeti.exists_ae_eq_forall_continuousOn_inner`).
+Let $`H` be a separable real Hilbert space and $`u : \mathbb{R} \to H` a function that is
+essentially bounded by $`C` on an interval $`(a, b)`. Suppose that, for every $`d` in a dense subset
+$`D` of $`H`, the scalar function $`t \mapsto \langle u(t), d \rangle` agrees almost everywhere on
+$`(a, b)` with a function continuous on $`[a, b]`. Then $`u` agrees almost everywhere on $`(a, b)`
+with a function $`w` that is weakly continuous on $`[a, b]`, in the sense that
+$`t \mapsto \langle w(t), g \rangle` is continuous on $`[a, b]` for every $`g \in H`, and that is
+bounded by $`C` everywhere on $`[a, b]` ({forward}`TauCeti.exists_ae_eq_forall_continuousOn_inner`).
 
-This is how weak solutions of evolution equations, such as the weak solutions of the
-Navier–Stokes equations, acquire a representative that is weakly continuous in time: the equation
-controls the time derivative of `⟪u t, d⟫` only for smooth test vectors `d`, while the energy
-bounds `u` in `H`.
+This is how weak solutions of evolution equations, such as the weak solutions of the Navier–Stokes
+equations, acquire a representative that is weakly continuous in time: the equation controls the
+time derivative of $`\langle u(t), d \rangle` only for smooth test vectors $`d`, while the energy
+bounds $`u` in $`H`.
 
 ## The argument
 
-Choose a countable dense subset `D'` of `D`, continuous representatives `G d` for `d ∈ D'`, and the
-set `S ⊆ (a, b)` of full measure on which `‖u t‖ ≤ C` and `⟪u t, d⟫ = G d t` for all `d ∈ D'`.
-Since `S` is dense in `[a, b]`, for `t ∈ [a, b]` and `g ∈ H` the values `⟪u s, g⟫` converge as
-`s → t` within `S`: they are uniformly close to the continuous functions `G d` with `d ∈ D'` close
-to `g`. So `u s` has a weak limit `w t` (`TauCeti.exists_norm_le_forall_tendsto_inner`).
+Choose a countable dense subset $`D'` of $`D`, continuous representatives $`G(d)` for $`d \in D'`,
+and the set $`S \subseteq (a, b)` of full measure on which $`\|u t\| \le C` and
+$`\langle u(t), d \rangle = G(d)(t)` for all $`d \in D'`. Since $`S` is dense in $`[a, b]`, for
+$`t \in [a, b]` and $`g \in H` the values $`\langle u(s), g \rangle` converge as $`s \to t` within
+$`S`: they are uniformly close to the continuous functions $`G(d)` with $`d \in D'` close to $`g`.
+So $`u(s)` has a weak limit $`w(t)` ({name}`TauCeti.exists_norm_le_forall_tendsto_inner`).
 
 ## References
 
-* R. Temam, *Navier–Stokes Equations: Theory and Numerical Analysis*, AMS Chelsea, 2001,
+* R. Temam, _Navier–Stokes Equations: Theory and Numerical Analysis_, AMS Chelsea, 2001,
   Chapter III, Lemma 1.4 (a related statement on weak continuity).
 -/
 
@@ -51,11 +55,12 @@ namespace TauCeti
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [SeparableSpace H]
 
-/-- **Weakly continuous representatives.** Let `H` be a separable real Hilbert space and let
-`u : ℝ → H` be bounded by `C` almost everywhere on `(a, b)`. If, for every `d` in a dense subset
-`D` of `H`, the function `t ↦ ⟪u t, d⟫` agrees almost everywhere on `(a, b)` with a function
-continuous on `[a, b]`, then `u` agrees almost everywhere on `(a, b)` with a function `w`, bounded
-by `C` on `[a, b]`, for which `t ↦ ⟪w t, g⟫` is continuous on `[a, b]` for every `g ∈ H`. -/
+/-- *Weakly continuous representatives.* Let {lean}`H` be a separable real Hilbert space and let
+$`u : \mathbb{R} \to H` be bounded by {lean}`C` almost everywhere on $`(a, b)`. If, for every $`d`
+in a dense subset {lean}`D` of {lean}`H`, the function $`t \mapsto \langle u(t), d \rangle` agrees
+almost everywhere on $`(a, b)` with a function continuous on $`[a, b]`, then {lean}`u` agrees almost
+everywhere on $`(a, b)` with a function $`w`, bounded by {lean}`C` on $`[a, b]`, for which
+$`t \mapsto \langle w(t), g \rangle` is continuous on $`[a, b]` for every $`g \in H`. -/
 theorem exists_ae_eq_forall_continuousOn_inner {u : ℝ → H} {a b C : ℝ}
     (hab : a < b) {D : Set H} (hD : Dense D) (hC : ∀ᵐ t ∂volume.restrict (Ioo a b), ‖u t‖ ≤ C)
     (hG : ∀ d ∈ D, ∃ G : ℝ → ℝ, ContinuousOn G (Icc a b) ∧

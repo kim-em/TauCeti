@@ -7,23 +7,28 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.CompLp
 public import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rigid motions on `L^p` of an additive Haar measure
+# Rigid motions on $`L^p` of an additive Haar measure
 
-An affine isometry self-equivalence `g` of a finite-dimensional real normed space `F` preserves
-every additive Haar measure `μ` on `F` (`AffineIsometryEquiv.measurePreserving_addHaar`). Together
-with a linear isometry equivalence `R` of the values it therefore acts on `L^p(μ; E)` by the linear
-isometry equivalence `MeasureTheory.Lp.rigidMotionₗᵢ μ p R g`, sending the class of `f` to the class
-of `z ↦ R (f (g z))`.
+An affine isometry self-equivalence $`g` of a finite-dimensional real normed space $`F` preserves
+every additive Haar measure $`\mu` on $`F` ({name}`AffineIsometryEquiv.measurePreserving_addHaar`).
+Together with a linear isometry equivalence $`R` of the values it therefore acts on $`L^p(\mu; E)`
+by the linear isometry equivalence {forward_lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ p R g`,
+sending the class of $`f` to the class of $`z \mapsto R(f(g(z)))`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.rigidMotionₗᵢ`: the motion `f ↦ R ∘ f ∘ g` on `L^p(μ; E)`.
-* `MeasureTheory.Lp.coeFn_rigidMotionₗᵢ`: it is almost everywhere `z ↦ R (f (g z))`.
-* `MeasureTheory.Lp.rigidMotionₗᵢ_refl`, `MeasureTheory.Lp.rigidMotionₗᵢ_trans_rigidMotionₗᵢ`,
-  `MeasureTheory.Lp.rigidMotionₗᵢ_symm`: it is trivial at the identity, composes as the motions
-  do, and has as inverse the motion by the inverse isometries.
+* {forward}`MeasureTheory.Lp.rigidMotionₗᵢ`: the motion $`f \mapsto R \circ f \circ g` on
+  $`L^p(\mu; E)`.
+* {forward}`MeasureTheory.Lp.coeFn_rigidMotionₗᵢ`: it is almost everywhere $`z \mapsto R(f(g(z)))`.
+* {forward}`MeasureTheory.Lp.rigidMotionₗᵢ_refl`,
+  {forward}`MeasureTheory.Lp.rigidMotionₗᵢ_trans_rigidMotionₗᵢ`,
+  {forward}`MeasureTheory.Lp.rigidMotionₗᵢ_symm`: it is trivial at the identity, composes as the
+  motions do, and has as inverse the motion by the inverse isometries.
 -/
 
 public section
@@ -41,9 +46,9 @@ variable {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   [MeasurableSpace F] [BorelSpace F] [NormedAddCommGroup E] [NormedSpace ℝ E]
   (μ : Measure F) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- **The rigid motion `f ↦ R ∘ f ∘ g` on `L^p`.** Precomposition with an affine isometry
-self-equivalence `g`, which preserves the additive Haar measure `μ`, followed by the pointwise
-isometry `R` of the values (`coeFn_rigidMotionₗᵢ`). -/
+/-- *The rigid motion $`f \mapsto R \circ f \circ g` on $`L^p`.* Precomposition with an affine
+isometry self-equivalence {lean}`g`, which preserves the additive Haar measure {lean}`μ`, followed
+by the pointwise isometry {lean}`R` of the values ({forward}`coeFn_rigidMotionₗᵢ`). -/
 noncomputable def rigidMotionₗᵢ (R : E ≃ₗᵢ[ℝ] E) (g : F ≃ᵃⁱ[ℝ] F) :
     Lp E p μ ≃ₗᵢ[ℝ] Lp E p μ :=
   (compMeasurePreservingₗᵢEquiv ℝ (g.measurePreserving_addHaar μ)
@@ -51,7 +56,7 @@ noncomputable def rigidMotionₗᵢ (R : E ≃ₗᵢ[ℝ] E) (g : F ≃ᵃⁱ[�
 
 variable {μ p}
 
-/-- The rigid motion `f ↦ R ∘ f ∘ g` is almost everywhere `z ↦ R (f (g z))`. -/
+/-- The rigid motion $`f \mapsto R \circ f \circ g` is almost everywhere $`z \mapsto R(f(g(z)))`. -/
 theorem coeFn_rigidMotionₗᵢ (R : E ≃ₗᵢ[ℝ] E) (g : F ≃ᵃⁱ[ℝ] F) (f : Lp E p μ) :
     ⇑(rigidMotionₗᵢ μ p R g f) =ᵐ[μ] fun z ↦ R (f (g z)) := by
   filter_upwards [R.coeFn_compLpₗᵢ (compMeasurePreservingₗᵢEquiv ℝ
@@ -68,7 +73,8 @@ theorem rigidMotionₗᵢ_refl :
   rw [rigidMotionₗᵢ, LinearIsometryEquiv.compLpₗᵢ_refl, LinearIsometryEquiv.trans_refl,
     compMeasurePreservingₗᵢEquiv_eq_refl ℝ _ _ _ (.of_eq AffineIsometryEquiv.coe_refl)]
 
-/-- Moving by `R'` and `g'` and then by `R` and `g` is moving by `R'.trans R` and `g.trans g'`. -/
+/-- Moving by {lean}`R'` and {lean}`g'` and then by {lean}`R` and {lean}`g` is moving by
+{lean}`R'.trans R` and {lean}`g.trans g'`. -/
 theorem rigidMotionₗᵢ_trans_rigidMotionₗᵢ (R R' : E ≃ₗᵢ[ℝ] E) (g g' : F ≃ᵃⁱ[ℝ] F) :
     (rigidMotionₗᵢ μ p R' g').trans (rigidMotionₗᵢ μ p R g) =
       rigidMotionₗᵢ μ p (R'.trans R) (g.trans g') := by
@@ -82,7 +88,8 @@ theorem rigidMotionₗᵢ_trans_rigidMotionₗᵢ (R R' : E ≃ₗᵢ[ℝ] E) (g
       (comp_symm_ae_eq_id μ (g.trans g')) (.of_eq (AffineIsometryEquiv.coe_trans g g')),
     ← LinearIsometryEquiv.compLpₗᵢ_trans]
 
-/-- The inverse of the rigid motion by `R` and `g` is the rigid motion by their inverses. -/
+/-- The inverse of the rigid motion by {lean}`R` and {lean}`g` is the rigid motion by their
+inverses. -/
 @[simp]
 theorem rigidMotionₗᵢ_symm (R : E ≃ₗᵢ[ℝ] E) (g : F ≃ᵃⁱ[ℝ] F) :
     (rigidMotionₗᵢ μ p R g).symm = rigidMotionₗᵢ μ p R.symm g.symm := by

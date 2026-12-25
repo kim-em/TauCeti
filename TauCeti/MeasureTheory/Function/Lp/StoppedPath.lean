@@ -9,29 +9,34 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Positivity
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stopped paths in `L∞`
+# Stopped paths in $`L^\infty`
 
-A path `f : ℝ → E` in a normed group, stopped at time `t`, is the path `s ↦ f (min s t)`. For any
-measure `μ` on `ℝ`, this file studies the classes `F t` of the stopped paths in `L∞(μ, E)` as
-functions of the stopping time `t`. Since stopping changes the path uniformly in `s`, the
-statements hold in the `L∞` distance (the limit statements for paths on any nonempty linear
-order):
+A path $`f : \mathbb{R} \to E` in a normed group, stopped at time $`t`, is the path
+$`s \mapsto f(\min(s, t))`. For any measure $`\mu` on $`\mathbb{R}`, this file studies the classes
+$`F(t)` of the stopped paths in $`L^\infty(\mu, E)` as functions of the stopping time $`t`. Since
+stopping changes the path uniformly in $`s`, the statements hold in the $`L^\infty` distance (the
+limit statements for paths on any nonempty linear order):
 
-* if `f` is continuous, then `F` is continuous;
-* if `f` tends to `b` at `-∞`, then `F t` tends to the constant class `b` as `t → -∞`;
-* if `f` tends to a limit at `∞`, then `F t` tends to the class of `f` as `t → ∞`.
+* if $`f` is continuous, then $`F` is continuous;
+* if $`f` tends to $`b` at $`-\infty`, then $`F(t)` tends to the constant class $`b` as
+  $`t \to -\infty`;
+* if $`f` tends to a limit at $`\infty`, then $`F(t)` tends to the class of $`f` as $`t \to \infty`.
 
-These are the deformations used to show that an index which is locally constant in an `L∞`
+These are the deformations used to show that an index which is locally constant in an $`L^\infty`
 coefficient does not change along a path of admissible coefficients.
 
 ## Main results
 
-* `TauCeti.continuous_of_ae_eq_comp_min`: the stopped paths of a continuous path depend
-  continuously on the stopping time in `L∞`.
-* `TauCeti.tendsto_atBot_of_ae_eq_comp_min` and `TauCeti.tendsto_atTop_of_ae_eq_comp_min`: the
-  limits of the stopped paths as the stopping time tends to `-∞` and to `∞`.
+* {forward}`TauCeti.continuous_of_ae_eq_comp_min`: the stopped paths of a continuous path depend
+  continuously on the stopping time in $`L^\infty`.
+* {forward}`TauCeti.tendsto_atBot_of_ae_eq_comp_min` and
+  {forward}`TauCeti.tendsto_atTop_of_ae_eq_comp_min`: the limits of the stopped paths as the
+  stopping time tends to $`-\infty` and to $`\infty`.
 -/
 
 public section
@@ -47,8 +52,8 @@ section Real
 
 variable {μ : Measure ℝ} {f : ℝ → E} {F : ℝ → Lp E ∞ μ}
 
-/-- If `F t` is the class in `L∞` of the continuous path `f` stopped at time `t`, then `F` is
-continuous. -/
+/-- If $`F(t)` is the class in $`L^\infty` of the continuous path {lean}`f` stopped at time $`t`,
+then {lean}`F` is continuous. -/
 theorem continuous_of_ae_eq_comp_min (hf : Continuous f)
     (hF : ∀ t, F t =ᵐ[μ] fun s ↦ f (min s t)) : Continuous F := by
   refine Metric.continuous_iff.2 fun t ε hε ↦ ?_
@@ -79,8 +84,9 @@ section LinearOrder
 variable {α : Type*} [MeasurableSpace α] [LinearOrder α] [Nonempty α] {μ : Measure α} {f : α → E}
   {F : α → Lp E ∞ μ}
 
-/-- If `F t` is the class in `L∞` of the path `f` stopped at time `t`, and `f` tends to `b` at
-`-∞`, then `F t` tends to the constant class `b` as `t → -∞`. -/
+/-- If $`F(t)` is the class in $`L^\infty` of the path {lean}`f` stopped at time $`t`, and {lean}`f`
+tends to {lean}`b` at $`-\infty`, then $`F(t)` tends to the constant class {lean}`b` as
+$`t \to -\infty`. -/
 theorem tendsto_atBot_of_ae_eq_comp_min {b : E} (hf : Tendsto f atBot (𝓝 b))
     (hF : ∀ t, F t =ᵐ[μ] fun s ↦ f (min s t)) {G : Lp E ∞ μ} (hG : G =ᵐ[μ] fun _ ↦ b) :
     Tendsto F atBot (𝓝 G) := by
@@ -92,8 +98,8 @@ theorem tendsto_atBot_of_ae_eq_comp_min {b : E} (hf : Tendsto f atBot (𝓝 b))
   rw [h, h']
   exact (hN _ ((min_le_right s t).trans ht)).le
 
-/-- If `F t` is the class in `L∞` of the path `f` stopped at time `t`, and `f` has a limit at
-`∞`, then `F t` tends to the class of `f` as `t → ∞`. -/
+/-- If $`F(t)` is the class in $`L^\infty` of the path {lean}`f` stopped at time $`t`, and {lean}`f`
+has a limit at $`\infty`, then $`F(t)` tends to the class of {lean}`f` as $`t \to \infty`. -/
 theorem tendsto_atTop_of_ae_eq_comp_min {b : E} (hf : Tendsto f atTop (𝓝 b))
     (hF : ∀ t, F t =ᵐ[μ] fun s ↦ f (min s t)) {G : Lp E ∞ μ} (hG : G =ᵐ[μ] f) :
     Tendsto F atTop (𝓝 G) := by

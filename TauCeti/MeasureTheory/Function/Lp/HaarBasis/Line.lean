@@ -13,49 +13,60 @@ import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Tactic.Module
 import TauCeti.MeasureTheory.Function.Lp.CellAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar approximation on shifted dyadic grids of the line
 
-A grid of the line is given by offsets `b : ℤ → ℝ`: the interval `j` of generation `k` is
-`[b k + j 2⁻ᵏ, b k + (j + 1) 2⁻ᵏ)`. The grids are nested (`IsDyadicOffset b`) when every point
-`b k + j 2⁻ᵏ` of generation `k` is a point of generation `k + 1`; then each interval of
-generation `k` is the union of two intervals of generation `k + 1`, its halves. The cancellative
-Haar projection `gridPiece b (k, j) f` of a Banach-valued `f` is `v` on the left half and `-v` on
-the right half of the interval, `v` being the difference of the integrals of `f` over the halves
-divided by the length.
+A grid of the line is given by offsets $`b : \mathbb{Z} \to \mathbb{R}`: the interval $`j` of
+generation $`k` is $`[b k + j 2^{-k}, b k + (j + 1) 2^{-k})`. The grids are nested
+({forward_lean (ns := TauCeti.IsDyadicOffset)}`IsDyadicOffset b`) when every point $`b k + j 2^{-k}`
+of generation $`k` is a point of generation $`k + 1`; then each interval of generation $`k` is the
+union of two intervals of generation $`k + 1`, its halves. The cancellative Haar projection
+{forward (full := TauCeti.gridPiece)}`gridPiece` applied to $`b`, $`(k, j)` and $`f` of a
+Banach-valued $`f` is $`v` on the left half and $`-v` on the right half of the interval, $`v` being
+the difference of the integrals of $`f` over the halves divided by the length.
 
-This file proves that for `1 < p` finitely many of these projections approximate every `f` in
-`Lᵖ(ℝ; E)`. On its interval the projection is the difference `A_{k+1} f - A_k f` of the averages
-`A_k f` of `f` over the intervals of successive generations (`dyadicGridAvg`), so the projections on
-the intervals of generations `K, …, N - 1` inside a union `U` of intervals of generation `K` sum
-to `1_U (A_N f - A_K f)`. The averages are contractions of `Lᵖ`, being the cell averaging
-operator over the disjoint intervals (`TauCeti.eNorm_cellAverageLp_le`); `A_N g → g` for
-continuous `g` with compact support, and the root average `A_K g` has `Lᵖ` norm at most
-`2ᴷ ‖g‖₁ |U|^(1/p)`, which tends to `0` as the intervals of generation `K` grow, because `p > 1`.
+This file proves that for $`1 < p` finitely many of these projections approximate every $`f` in
+$`L^p(\mathbb{R}; E)`. On its interval the projection is the difference $`A_{k+1} f - A_k f` of the
+averages $`A_k f` of $`f` over the intervals of successive generations
+({forward (full := TauCeti.dyadicGridAvg)}`dyadicGridAvg`), so the projections on the intervals of
+generations $`K, \ldots, N - 1` inside a union $`U` of intervals of generation $`K` sum to
+$`1_U (A_N f - A_K f)`. The averages are contractions of $`L^p`, being the cell averaging operator
+over the disjoint intervals ({name}`TauCeti.eNorm_cellAverageLp_le`); $`A_N g \to g` for continuous
+$`g` with compact support, and the root average $`A_K g` has $`L^p` norm at most
+$`2^K \|g\|_1 |U|^{1/p}`, which tends to $`0` as the intervals of generation $`K` grow, because
+$`p > 1`.
 
 ## Main definitions
 
-* `TauCeti.haarPiece a l f`: the cancellative Haar projection of `f` on `[a, a + l)`.
-* `TauCeti.gridPiece b (k, j) f`: the cancellative Haar projection on the interval `j` of
-  generation `k` of the grid with offsets `b`.
-* `TauCeti.IsDyadicOffset b`: the grids with offsets `b` are nested.
-* `TauCeti.dyadicGridPoint b k i`, `TauCeti.dyadicGridCell b k j`, `TauCeti.dyadicGridIndex b k x`:
-  the point `i` and the interval `j` of generation `k`, and the index of the interval of
-  generation `k` containing `x`.
-* `TauCeti.dyadicGridAvg b k f`: the average of `f` over the intervals of generation `k`.
-* `TauCeti.dyadicGridPieces b K M lo hi`: the indices of the intervals of the generations
-  `K, …, K + M - 1` between the points `lo` and `hi` of generation `K`.
+* {forward}`TauCeti.haarPiece` applied to $`a`, $`l` and $`f`: the cancellative Haar projection of
+  $`f` on $`[a, a + l)`.
+* {forward}`TauCeti.gridPiece` applied to $`b`, $`(k, j)` and $`f`: the cancellative Haar projection
+  on the interval $`j` of generation $`k` of the grid with offsets $`b`.
+* {forward_lean}`TauCeti.IsDyadicOffset b`: the grids with offsets $`b` are nested.
+* {forward_lean}`TauCeti.dyadicGridPoint b k i`, {forward_lean}`TauCeti.dyadicGridCell b k j`,
+  {forward_lean}`TauCeti.dyadicGridIndex b k x`: the point $`i` and the interval $`j` of generation
+  $`k`, and the index of the interval of generation $`k` containing $`x`.
+* {forward}`TauCeti.dyadicGridAvg` applied to $`b`, $`k` and $`f`: the average of $`f` over the
+  intervals of generation $`k`.
+* {forward}`TauCeti.dyadicGridPieces` applied to $`b`, $`K`, $`M`, $`lo` and $`hi`: the indices of
+  the intervals of the generations $`K, \ldots, K + M - 1` between the points $`\mathrm{lo}` and
+  $`\mathrm{hi}` of generation $`K`.
 
 ## Main results
 
-* `TauCeti.IsDyadicOffset.gridPiece_eq`: the cancellative projection is the difference of the
-  averages over two successive generations on its interval.
-* `TauCeti.IsDyadicOffset.sum_gridPiece_eq`: telescoping from a root generation to a fine one.
-* `TauCeti.eLpNorm_indicator_dyadicGridAvg_le`: the averages do not increase `Lᵖ` norms.
-* `TauCeti.eLpNorm_indicator_dyadicGridAvg_le_integral_norm`: the bound on the root average.
-* `TauCeti.haar_approximation`: for `1 < p`, finitely many cancellative projections approximate
-  every `f` in `Lᵖ(ℝ; E)`.
+* {forward}`TauCeti.IsDyadicOffset.gridPiece_eq`: the cancellative projection is the difference of
+  the averages over two successive generations on its interval.
+* {forward}`TauCeti.IsDyadicOffset.sum_gridPiece_eq`: telescoping from a root generation to a fine
+  one.
+* {forward}`TauCeti.eLpNorm_indicator_dyadicGridAvg_le`: the averages do not increase $`L^p` norms.
+* {forward}`TauCeti.eLpNorm_indicator_dyadicGridAvg_le_integral_norm`: the bound on the root
+  average.
+* {forward}`TauCeti.haar_approximation`: for $`1 < p`, finitely many cancellative projections
+  approximate every $`f` in $`L^p(\mathbb{R}; E)`.
 
 ## References
 
@@ -75,15 +86,15 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The cancellative Haar projection of `f` on the interval `[a, a + l)`: the vector
-`v = l⁻¹ (∫_{[a, a + l/2)} f - ∫_{[a + l/2, a + l)} f)` on the left half, `-v` on the right half,
-and `0` elsewhere. -/
+/-- The cancellative Haar projection of {lean}`f` on the interval $`[a, a + l)`: the vector
+$`v = l^{-1} (\int_{[a, a + l/2)} f - \int_{[a + l/2, a + l)} f)` on the left half, $`-v` on the
+right half, and $`0` elsewhere. -/
 def haarPiece (a l : ℝ) (f : ℝ → E) (x : ℝ) : E :=
   let mid := a + l / 2
   let v := l⁻¹ • ((∫ t in Ico a mid, f t) - ∫ t in Ico mid (a + l), f t)
   if x ∈ Ico a mid then v else if x ∈ Ico mid (a + l) then -v else 0
 
-/-- The cancellative Haar projection on `[a, a + l)` unfolded. -/
+/-- The cancellative Haar projection on $`[a, a + l)` unfolded. -/
 theorem haarPiece_def (a l : ℝ) (f : ℝ → E) (x : ℝ) :
     haarPiece a l f x =
       if x ∈ Ico a (a + l / 2) then
@@ -93,7 +104,7 @@ theorem haarPiece_def (a l : ℝ) (f : ℝ → E) (x : ℝ) :
       else 0 :=
   (rfl)
 
-/-- The cancellative Haar projection on `[a, a + l)` vanishes outside `[a, a + l)`. -/
+/-- The cancellative Haar projection on $`[a, a + l)` vanishes outside $`[a, a + l)`. -/
 theorem haarPiece_of_notMem {a l x : ℝ} (hx : x ∉ Ico a (a + l)) (f : ℝ → E) :
     haarPiece a l f x = 0 := by
   rw [mem_Ico, not_and_or, not_le, not_lt] at hx
@@ -102,106 +113,113 @@ theorem haarPiece_of_notMem {a l x : ℝ} (hx : x ∉ Ico a (a + l)) (f : ℝ �
     rintro ⟨h1, h2⟩
     rcases hx with hx | hx <;> linarith
 
-/-- The point `i` of generation `k` of the grid with offsets `b`: `b k + i 2⁻ᵏ`. -/
+/-- The point {lean}`i` of generation {lean}`k` of the grid with offsets {lean}`b`:
+$`b k + i 2^{-k}`. -/
 def dyadicGridPoint (b : ℤ → ℝ) (k i : ℤ) : ℝ :=
   b k + i * (2 : ℝ) ^ (-k)
 
-/-- The point `i` of generation `k` is `b k + i 2⁻ᵏ`. -/
+/-- The point {lean}`i` of generation {lean}`k` is $`b k + i 2^{-k}`. -/
 theorem dyadicGridPoint_def (b : ℤ → ℝ) (k i : ℤ) :
     dyadicGridPoint b k i = b k + i * (2 : ℝ) ^ (-k) :=
   (rfl)
 
-/-- Successive points of generation `k` are at distance `2⁻ᵏ`. -/
+/-- Successive points of generation {lean}`k` are at distance $`2^{-k}`. -/
 theorem dyadicGridPoint_add_one (b : ℤ → ℝ) (k i : ℤ) :
     dyadicGridPoint b k (i + 1) = dyadicGridPoint b k i + (2 : ℝ) ^ (-k) := by
   simp only [dyadicGridPoint_def, Int.cast_add, Int.cast_one]
   ring
 
-/-- The cancellative Haar projection on the interval `j` of generation `k` of the grid with
-offsets `b`: the interval `[b k + j 2⁻ᵏ, b k + (j + 1) 2⁻ᵏ)`. -/
+/-- The cancellative Haar projection on the interval $`j` of generation $`k` of the grid with
+offsets {lean}`b`: the interval $`[b k + j 2^{-k}, b k + (j + 1) 2^{-k})`. -/
 def gridPiece (b : ℤ → ℝ) (i : ℤ × ℤ) (f : ℝ → E) : ℝ → E :=
   let l := (2 : ℝ) ^ (-i.1)
   haarPiece (b i.1 + (i.2 : ℝ) * l) l f
 
-/-- The cancellative projection on the interval `j` of generation `k` is the Haar projection on
-the interval of length `2⁻ᵏ` starting at the point `j` of generation `k`. -/
+/-- The cancellative projection on the interval $`j` of generation $`k` is the Haar projection on
+the interval of length $`2^{-k}` starting at the point $`j` of generation $`k`. -/
 theorem gridPiece_def (b : ℤ → ℝ) (i : ℤ × ℤ) (f : ℝ → E) :
     gridPiece b i f = haarPiece (dyadicGridPoint b i.1 i.2) ((2 : ℝ) ^ (-i.1)) f :=
   (rfl)
 
-/-- The offsets `b` define nested grids: each point `b k + j 2⁻ᵏ` of generation `k` is a point of
-generation `k + 1`. -/
+/-- The offsets {lean}`b` define nested grids: each point $`b k + j 2^{-k}` of generation $`k` is a
+point of generation $`k + 1`. -/
 def IsDyadicOffset (b : ℤ → ℝ) : Prop :=
   ∀ k, ∃ z : ℤ, b k = b (k + 1) + (z : ℝ) * (2 : ℝ) ^ (-(k + 1))
 
-/-- The grids with offsets `b` are nested exactly when each offset `b k` is a point of generation
-`k + 1`. -/
+/-- The grids with offsets {lean}`b` are nested exactly when each offset $`b(k)` is a point of
+generation $`k + 1`. -/
 theorem isDyadicOffset_iff (b : ℤ → ℝ) :
     IsDyadicOffset b ↔ ∀ k, ∃ z : ℤ, b k = b (k + 1) + (z : ℝ) * (2 : ℝ) ^ (-(k + 1)) :=
   Iff.rfl
 
-/-- Constant offsets define nested grids; `c = 0` gives the standard dyadic grid. -/
+/-- Constant offsets define nested grids; $`c = 0` gives the standard dyadic grid. -/
 theorem isDyadicOffset_const (c : ℝ) : IsDyadicOffset fun _ ↦ c :=
   fun _ ↦ ⟨0, by simp⟩
 
-/-- Passing to the next generation halves the length: `2⁻ᵏ = 2 · 2⁻⁽ᵏ⁺¹⁾`. -/
+/-- Passing to the next generation halves the length: $`2^{-k} = 2 \cdot 2^{-(k+1)}`. -/
 private theorem two_zpow_neg_eq_two_mul (k : ℤ) :
     (2 : ℝ) ^ (-k) = 2 * (2 : ℝ) ^ (-(k + 1)) := by
   rw [← zpow_one_add₀ two_ne_zero]
   congr 1
   ring
 
-/-- The interval `j` of generation `k` of the grid with offsets `b`. -/
+/-- The interval {lean}`j` of generation {lean}`k` of the grid with offsets {lean}`b`. -/
 def dyadicGridCell (b : ℤ → ℝ) (k j : ℤ) : Set ℝ :=
   Ico (dyadicGridPoint b k j) (dyadicGridPoint b k (j + 1))
 
-/-- The interval `j` of generation `k` lies between the points `j` and `j + 1`. -/
+/-- The interval {lean}`j` of generation {lean}`k` lies between the points {lean}`j` and $`j + 1`.
+-/
 theorem dyadicGridCell_def (b : ℤ → ℝ) (k j : ℤ) :
     dyadicGridCell b k j = Ico (dyadicGridPoint b k j) (dyadicGridPoint b k (j + 1)) :=
   (rfl)
 
-/-- The interval `j` of generation `k` starts at the point `j` and has length `2⁻ᵏ`. -/
+/-- The interval {lean}`j` of generation {lean}`k` starts at the point {lean}`j` and has length
+$`2^{-k}`. -/
 theorem dyadicGridCell_eq_Ico (b : ℤ → ℝ) (k j : ℤ) :
     dyadicGridCell b k j =
       Ico (dyadicGridPoint b k j) (dyadicGridPoint b k j + (2 : ℝ) ^ (-k)) := by
   rw [dyadicGridCell_def, dyadicGridPoint_add_one]
 
-/-- `x` lies in the interval `j` of generation `k` exactly when it lies between the points `j` and
-`j + 1`. -/
+/-- {lean}`x` lies in the interval {lean}`j` of generation {lean}`k` exactly when it lies between
+the points {lean}`j` and $`j + 1`. -/
 @[simp]
 theorem mem_dyadicGridCell {b : ℤ → ℝ} {k j : ℤ} {x : ℝ} :
     x ∈ dyadicGridCell b k j ↔ dyadicGridPoint b k j ≤ x ∧ x < dyadicGridPoint b k (j + 1) := by
   rw [dyadicGridCell_def, mem_Ico]
 
-/-- The cancellative projection on the interval `j` of generation `k` vanishes outside that
-interval. -/
+/-- The cancellative projection on the interval {lean}`j` of generation {lean}`k` vanishes outside
+that interval. -/
 theorem gridPiece_of_notMem {b : ℤ → ℝ} {k j : ℤ} {x : ℝ} (hx : x ∉ dyadicGridCell b k j)
     (f : ℝ → E) : gridPiece b (k, j) f x = 0 := by
   rw [dyadicGridCell_eq_Ico] at hx
   rw [gridPiece_def, haarPiece_of_notMem hx]
 
-/-- The index of the interval of generation `k` containing `x`. -/
+/-- The index of the interval of generation {lean}`k` containing {lean}`x`. -/
 def dyadicGridIndex (b : ℤ → ℝ) (k : ℤ) (x : ℝ) : ℤ :=
   ⌊(x - b k) * (2 : ℝ) ^ k⌋
 
-/-- The index of the interval of generation `k` containing `x` is `⌊(x - b k) 2ᵏ⌋`. -/
+/-- The index of the interval of generation {lean}`k` containing {lean}`x` is
+$`\lfloor(x - b k) 2^k\rfloor`. -/
 theorem dyadicGridIndex_def (b : ℤ → ℝ) (k : ℤ) (x : ℝ) :
     dyadicGridIndex b k x = ⌊(x - b k) * (2 : ℝ) ^ k⌋ :=
   (rfl)
 
-/-- The index of `x` is at least `i` exactly when `x` is not left of the point `i`. -/
+/-- The index of {lean}`x` is at least {lean}`i` exactly when {lean}`x` is not left of the point
+{lean}`i`. -/
 theorem le_dyadicGridIndex_iff {b : ℤ → ℝ} {k i : ℤ} {x : ℝ} :
     i ≤ dyadicGridIndex b k x ↔ dyadicGridPoint b k i ≤ x := by
   have h2 : (0 : ℝ) < (2 : ℝ) ^ k := zpow_pos two_pos k
   rw [dyadicGridIndex_def, dyadicGridPoint_def, Int.le_floor, zpow_neg, ← div_eq_mul_inv,
     ← le_sub_iff_add_le', div_le_iff₀ h2]
 
-/-- The index of `x` is less than `i` exactly when `x` lies left of the point `i`. -/
+/-- The index of {lean}`x` is less than {lean}`i` exactly when {lean}`x` lies left of the point
+{lean}`i`. -/
 theorem dyadicGridIndex_lt_iff {b : ℤ → ℝ} {k i : ℤ} {x : ℝ} :
     dyadicGridIndex b k x < i ↔ x < dyadicGridPoint b k i := by
   rw [← not_le, le_dyadicGridIndex_iff, not_le]
 
-/-- `x` lies in the interval `j` of generation `k` exactly when `j` is its index. -/
+/-- {lean}`x` lies in the interval {lean}`j` of generation {lean}`k` exactly when {lean}`j` is its
+index. -/
 @[simp]
 theorem dyadicGridIndex_eq_iff {b : ℤ → ℝ} {k j : ℤ} {x : ℝ} :
     dyadicGridIndex b k x = j ↔ x ∈ dyadicGridCell b k j := by
@@ -214,25 +232,26 @@ theorem pairwise_disjoint_dyadicGridCell (b : ℤ → ℝ) (k : ℤ) :
   fun _ _ hij ↦ disjoint_left.mpr fun _ hi hj ↦
     hij ((dyadicGridIndex_eq_iff.mpr hi).symm.trans (dyadicGridIndex_eq_iff.mpr hj))
 
-/-- The point of generation `k` at the index of `x` is not right of `x`. -/
+/-- The point of generation {lean}`k` at the index of {lean}`x` is not right of {lean}`x`. -/
 @[simp]
 theorem dyadicGridPoint_dyadicGridIndex_le (b : ℤ → ℝ) (k : ℤ) (x : ℝ) :
     dyadicGridPoint b k (dyadicGridIndex b k x) ≤ x :=
   le_dyadicGridIndex_iff.mp le_rfl
 
-/-- The point of generation `k` after the index of `x` is right of `x`. -/
+/-- The point of generation {lean}`k` after the index of {lean}`x` is right of {lean}`x`. -/
 @[simp]
 theorem lt_dyadicGridPoint_dyadicGridIndex_add_one (b : ℤ → ℝ) (k : ℤ) (x : ℝ) :
     x < dyadicGridPoint b k (dyadicGridIndex b k x + 1) :=
   dyadicGridIndex_lt_iff.mp (Int.lt_succ _)
 
-/-- `x` lies in the interval of generation `k` of its index. This is not a `simp` lemma: `simp`
-proves it from `mem_dyadicGridCell` and the two bounds above. -/
+/-- {lean}`x` lies in the interval of generation {lean}`k` of its index. This is not a
+{tactic}`simp` lemma: {tactic}`simp` proves it from {name}`mem_dyadicGridCell` and the two bounds
+above. -/
 theorem mem_dyadicGridCell_dyadicGridIndex (b : ℤ → ℝ) (k : ℤ) (x : ℝ) :
     x ∈ dyadicGridCell b k (dyadicGridIndex b k x) :=
   dyadicGridIndex_eq_iff.mp rfl
 
-/-- The index of the point `i` of generation `k` is `i`. -/
+/-- The index of the point {lean}`i` of generation {lean}`k` is {lean}`i`. -/
 @[simp]
 theorem dyadicGridIndex_dyadicGridPoint (b : ℤ → ℝ) (k i : ℤ) :
     dyadicGridIndex b k (dyadicGridPoint b k i) = i := by
@@ -245,7 +264,8 @@ theorem measurableSet_dyadicGridCell (b : ℤ → ℝ) (k j : ℤ) :
     MeasurableSet (dyadicGridCell b k j) :=
   measurableSet_Ico
 
-/-- The union of the intervals `lo ≤ j < hi` of generation `k` has length `(hi - lo) 2⁻ᵏ`. -/
+/-- The union of the intervals $`lo \le j < hi` of generation {lean}`k` has length
+$`(hi - lo) 2^{-k}`. -/
 theorem volume_Ico_dyadicGridPoint (b : ℤ → ℝ) (k lo hi : ℤ) :
     volume (Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi)) =
       ENNReal.ofReal ((hi - lo) * (2 : ℝ) ^ (-k)) := by
@@ -253,40 +273,42 @@ theorem volume_Ico_dyadicGridPoint (b : ℤ → ℝ) (k lo hi : ℤ) :
   congr 1
   ring
 
-/-- An interval of generation `k` has length `2⁻ᵏ`. -/
+/-- An interval of generation {lean}`k` has length $`2^{-k}`. -/
 @[simp]
 theorem volume_dyadicGridCell (b : ℤ → ℝ) (k j : ℤ) :
     volume (dyadicGridCell b k j) = ENNReal.ofReal ((2 : ℝ) ^ (-k)) := by
   rw [dyadicGridCell_eq_Ico, Real.volume_Ico, add_sub_cancel_left]
 
-/-- The real measure of an interval of generation `k` is `2⁻ᵏ`. -/
+/-- The real measure of an interval of generation {lean}`k` is $`2^{-k}`. -/
 @[simp]
 theorem measureReal_dyadicGridCell (b : ℤ → ℝ) (k j : ℤ) :
     volume.real (dyadicGridCell b k j) = (2 : ℝ) ^ (-k) := by
   rw [measureReal_def, volume_dyadicGridCell, ENNReal.toReal_ofReal (zpow_pos two_pos _).le]
 
-/-- The average of `f` over the interval `j` of generation `k` is `2ᵏ` times its integral. -/
+/-- The average of {lean}`f` over the interval {lean}`j` of generation {lean}`k` is $`2^k` times its
+integral. -/
 theorem setAverage_dyadicGridCell (b : ℤ → ℝ) (k j : ℤ) (f : ℝ → E) :
     ⨍ t in dyadicGridCell b k j, f t = (2 : ℝ) ^ k • ∫ t in dyadicGridCell b k j, f t := by
   rw [setAverage_eq, measureReal_dyadicGridCell, zpow_neg, inv_inv]
 
-/-- The average of `f` over the interval of generation `k` containing `x`. -/
+/-- The average of {lean}`f` over the interval of generation {lean}`k` containing {lean}`x`. -/
 def dyadicGridAvg (b : ℤ → ℝ) (k : ℤ) (f : ℝ → E) (x : ℝ) : E :=
   ⨍ t in dyadicGridCell b k (dyadicGridIndex b k x), f t
 
-/-- The average over generation `k` at `x` is the average over the interval of `x`. -/
+/-- The average over generation {lean}`k` at {lean}`x` is the average over the interval of
+{lean}`x`. -/
 theorem dyadicGridAvg_def (b : ℤ → ℝ) (k : ℤ) (f : ℝ → E) (x : ℝ) :
     dyadicGridAvg b k f x = ⨍ t in dyadicGridCell b k (dyadicGridIndex b k x), f t :=
   (rfl)
 
-/-- On the interval `j` of generation `k`, the average over generation `k` is the average over that
-interval. -/
+/-- On the interval {lean}`j` of generation {lean}`k`, the average over generation {lean}`k` is the
+average over that interval. -/
 theorem dyadicGridAvg_of_mem {b : ℤ → ℝ} {k j : ℤ} {f : ℝ → E} {x : ℝ}
     (hx : x ∈ dyadicGridCell b k j) :
     dyadicGridAvg b k f x = ⨍ t in dyadicGridCell b k j, f t := by
   rw [dyadicGridAvg_def, dyadicGridIndex_eq_iff.mpr hx]
 
-/-- A point of generation `k` of a nested grid is a point of every later generation. -/
+/-- A point of generation {lean}`k` of a nested grid is a point of every later generation. -/
 theorem IsDyadicOffset.exists_dyadicGridPoint_eq {b : ℤ → ℝ} (hb : IsDyadicOffset b) {k k' : ℤ}
     (hk : k ≤ k') (i : ℤ) : ∃ i' : ℤ, dyadicGridPoint b k i = dyadicGridPoint b k' i' := by
   obtain ⟨n, rfl⟩ := Int.le.dest hk
@@ -301,15 +323,16 @@ theorem IsDyadicOffset.exists_dyadicGridPoint_eq {b : ℤ → ℝ} (hb : IsDyadi
     push_cast
     ring
 
-/-- The grids with offsets `b` are nested exactly when every point of each generation is a point of
-the next one. -/
+/-- The grids with offsets {lean}`b` are nested exactly when every point of each generation is a
+point of the next one. -/
 theorem isDyadicOffset_iff_exists_dyadicGridPoint_eq {b : ℤ → ℝ} :
     IsDyadicOffset b ↔
       ∀ k i, ∃ i' : ℤ, dyadicGridPoint b k i = dyadicGridPoint b (k + 1) i' :=
   ⟨fun hb k i ↦ hb.exists_dyadicGridPoint_eq (by omega) i, fun h k ↦ by
     simpa [dyadicGridPoint_def] using h k 0⟩
 
-/-- The two halves of the interval `j` of generation `k` are intervals of generation `k + 1`. -/
+/-- The two halves of the interval {lean}`j` of generation {lean}`k` are intervals of generation
+$`k + 1`. -/
 theorem IsDyadicOffset.dyadicGridCell_halves {b : ℤ → ℝ} (hb : IsDyadicOffset b) (k j : ℤ) :
     ∃ c : ℤ, dyadicGridCell b (k + 1) c =
         Ico (dyadicGridPoint b k j) (dyadicGridPoint b k j + (2 : ℝ) ^ (-k) / 2) ∧
@@ -323,7 +346,7 @@ theorem IsDyadicOffset.dyadicGridCell_halves {b : ℤ → ℝ} (hb : IsDyadicOff
     push_cast
     congr 1 <;> ring
 
-/-- **The cancellative projection is a difference of successive averages** on its interval. -/
+/-- *The cancellative projection is a difference of successive averages* on its interval. -/
 theorem IsDyadicOffset.gridPiece_eq {b : ℤ → ℝ} (hb : IsDyadicOffset b) (k j : ℤ) {f : ℝ → E}
     (hf : IntegrableOn f (dyadicGridCell b k j)) :
     gridPiece b (k, j) f =
@@ -360,7 +383,7 @@ theorem IsDyadicOffset.gridPiece_eq {b : ℤ → ℝ} (hb : IsDyadicOffset b) (k
     rw [ite_eq_right hxL, ite_eq_left hxR, hk1 (hR ▸ hxR), hR]
     module
 
-/-- A point of generation `K` of a nested grid is the point of its own index in every later
+/-- A point of generation {lean}`K` of a nested grid is the point of its own index in every later
 generation. -/
 theorem IsDyadicOffset.dyadicGridPoint_dyadicGridIndex {b : ℤ → ℝ} (hb : IsDyadicOffset b)
     {K k : ℤ} (hk : K ≤ k) (i : ℤ) :
@@ -368,8 +391,8 @@ theorem IsDyadicOffset.dyadicGridPoint_dyadicGridIndex {b : ℤ → ℝ} (hb : I
   obtain ⟨i', hi'⟩ := hb.exists_dyadicGridPoint_eq hk i
   rw [hi', dyadicGridIndex_dyadicGridPoint]
 
-/-- Summing a function over the indicators of the intervals `lo ≤ j < hi` of generation `k`
-gives its indicator on their union `[b k + lo 2⁻ᵏ, b k + hi 2⁻ᵏ)`. -/
+/-- Summing a function over the indicators of the intervals $`lo \le j < hi` of generation {lean}`k`
+gives its indicator on their union $`[b k + lo 2^{-k}, b k + hi 2^{-k})`. -/
 theorem sum_indicator_dyadicGridCell {M : Type*} [AddCommMonoid M] (b : ℤ → ℝ) (k lo hi : ℤ)
     (F : ℝ → M) (x : ℝ) :
     ∑ j ∈ Finset.Ico lo hi, (dyadicGridCell b k j).indicator F x =
@@ -392,15 +415,16 @@ theorem _root_.MeasureTheory.LocallyIntegrable.integrableOn_dyadicGridCell {f : 
     IntegrableOn f (dyadicGridCell b k j) :=
   (hf.integrableOn_isCompact isCompact_Icc).mono_set Ico_subset_Icc_self
 
-/-- The indices `(k, j)` of the intervals of the generations `K ≤ k < K + M` inside
-`[b K + lo 2⁻ᴷ, b K + hi 2⁻ᴷ)`, for a nested grid. -/
+/-- The indices $`(k, j)` of the intervals of the generations $`K \le k < K + M` inside
+$`[b K + lo 2^{-K}, b K + hi 2^{-K})`, for a nested grid. -/
 def dyadicGridPieces (b : ℤ → ℝ) (K : ℤ) (M : ℕ) (lo hi : ℤ) : Finset (ℤ × ℤ) :=
   (Finset.range M).biUnion fun m : ℕ ↦
     (Finset.Ico (dyadicGridIndex b (K + m) (dyadicGridPoint b K lo))
       (dyadicGridIndex b (K + m) (dyadicGridPoint b K hi))).image (Prod.mk (K + m))
 
-/-- The pair `(k, j)` belongs to `dyadicGridPieces b K M lo hi` exactly when `K ≤ k < K + M` and
-`j` lies between the indices in generation `k` of the points `lo` and `hi` of generation `K`. -/
+/-- The pair $`(k, j)` belongs to {lean}`dyadicGridPieces b K M lo hi` exactly when
+$`K \le k < K + M` and $`j` lies between the indices in generation $`k` of the points {lean}`lo` and
+{lean}`hi` of generation {lean}`K`. -/
 @[simp]
 theorem mem_dyadicGridPieces {b : ℤ → ℝ} {K : ℤ} {M : ℕ} {lo hi : ℤ} {i : ℤ × ℤ} :
     i ∈ dyadicGridPieces b K M lo hi ↔ (K ≤ i.1 ∧ i.1 < K + M) ∧
@@ -416,8 +440,8 @@ theorem mem_dyadicGridPieces {b : ℤ → ℝ} {K : ℤ} {M : ℕ} {lo hi : ℤ}
     obtain ⟨m, rfl⟩ := Int.le.dest hk.1
     exact ⟨m, by omega, j, hj, rfl, rfl⟩
 
-/-- A sum over `dyadicGridPieces b K M lo hi` is an iterated sum over the generations and over the
-intervals of each generation. -/
+/-- A sum over {lean}`dyadicGridPieces b K M lo hi` is an iterated sum over the generations and over
+the intervals of each generation. -/
 theorem sum_dyadicGridPieces {A : Type*} [AddCommMonoid A] (b : ℤ → ℝ) (K : ℤ) (M : ℕ)
     (lo hi : ℤ) (F : ℤ × ℤ → A) :
     ∑ i ∈ dyadicGridPieces b K M lo hi, F i =
@@ -432,9 +456,10 @@ theorem sum_dyadicGridPieces {A : Type*} [AddCommMonoid A] (b : ℤ → ℝ) (K 
     have := (Prod.mk.inj h).1
     omega
 
-/-- **Telescoping**: the cancellative projections on the intervals of generations
-`K, …, K + M - 1` inside `U = [b K + lo 2⁻ᴷ, b K + hi 2⁻ᴷ)` sum to `1_U (A_{K+M} f - A_K f)`, the
-difference of the averages over generations `K + M` and `K`. -/
+/-- *Telescoping*: the cancellative projections on the intervals of generations
+$`K, \ldots, K + M - 1` inside $`U = [b K + lo 2^{-K}, b K + hi 2^{-K})` sum to
+$`1_U (A_{K+M} f - A_K f)`, the difference of the averages over generations $`K + M` and {lean}`K`.
+-/
 theorem IsDyadicOffset.sum_gridPiece_eq {b : ℤ → ℝ} (hb : IsDyadicOffset b) (K : ℤ) (M : ℕ)
     (lo hi : ℤ) {f : ℝ → E} (hf : LocallyIntegrable f volume) (x : ℝ) :
     ∑ i ∈ dyadicGridPieces b K M lo hi, gridPiece b i f x =
@@ -453,8 +478,8 @@ theorem IsDyadicOffset.sum_gridPiece_eq {b : ℤ → ℝ} (hb : IsDyadicOffset b
     Finset.sum_range_sub (fun m : ℕ ↦ U.indicator (dyadicGridAvg b (K + m) f) x),
     indicator_sub', Pi.sub_apply, Nat.cast_zero, add_zero]
 
-/-- On a union of intervals of generation `k`, the average over generation `k` is a finite sum of
-constants on the intervals. -/
+/-- On a union of intervals of generation {lean}`k`, the average over generation {lean}`k` is a
+finite sum of constants on the intervals. -/
 theorem indicator_dyadicGridAvg_eq_sum (b : ℤ → ℝ) (k lo hi : ℤ) (h : ℝ → E) :
     (Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi)).indicator (dyadicGridAvg b k h) =
       fun x ↦ ∑ j ∈ Finset.Ico lo hi,
@@ -464,8 +489,8 @@ theorem indicator_dyadicGridAvg_eq_sum (b : ℤ → ℝ) (k lo hi : ℤ) (h : �
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   exact congrFun (indicator_congr fun y hy ↦ dyadicGridAvg_of_mem hy) x
 
-/-- The average over the intervals of generation `k` inside `[b k + lo 2⁻ᵏ, b k + hi 2⁻ᵏ)` is
-strongly measurable. -/
+/-- The average over the intervals of generation {lean}`k` inside
+$`[b k + lo 2^{-k}, b k + hi 2^{-k})` is strongly measurable. -/
 theorem stronglyMeasurable_indicator_dyadicGridAvg (b : ℤ → ℝ) (k lo hi : ℤ) (h : ℝ → E) :
     StronglyMeasurable
       ((Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi)).indicator
@@ -474,8 +499,8 @@ theorem stronglyMeasurable_indicator_dyadicGridAvg (b : ℤ → ℝ) (k lo hi : 
   exact Finset.stronglyMeasurable_fun_sum _ fun j _ ↦
     stronglyMeasurable_const.indicator (measurableSet_dyadicGridCell b k j)
 
-/-- **Contractivity of the averages**: on a union of intervals of generation `k`, the average over
-generation `k` does not increase the `Lᵖ` norm, `1 ≤ p ≤ ∞`. -/
+/-- *Contractivity of the averages*: on a union of intervals of generation {lean}`k`, the average
+over generation {lean}`k` does not increase the $`L^p` norm, $`1 \le p \le \infty`. -/
 theorem eLpNorm_indicator_dyadicGridAvg_le (b : ℤ → ℝ) (k lo hi : ℤ) (h : ℝ → E) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
     eLpNorm ((Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi)).indicator
@@ -507,8 +532,8 @@ theorem eLpNorm_indicator_dyadicGridAvg_le (b : ℤ → ℝ) (k lo hi : ℤ) (h 
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [average_congr (ae_restrict_of_ae hh'.coeFn_toLp)]
 
-/-- If `g` varies by at most `η` on the interval of generation `k` containing `x`, then `g x` is
-within `η` of its average there. -/
+/-- If {lean}`g` varies by at most {lean}`η` on the interval of generation {lean}`k` containing
+{lean}`x`, then {lean}`g x` is within {lean}`η` of its average there. -/
 theorem norm_sub_dyadicGridAvg_le [CompleteSpace E] {b : ℤ → ℝ} {k : ℤ} {g : ℝ → E} {x η : ℝ}
     (hg : IntegrableOn g (dyadicGridCell b k (dyadicGridIndex b k x)))
     (hη : ∀ t ∈ dyadicGridCell b k (dyadicGridIndex b k x), ‖g x - g t‖ ≤ η) :
@@ -526,10 +551,10 @@ theorem norm_sub_dyadicGridAvg_le [CompleteSpace E] {b : ℤ → ℝ} {k : ℤ} 
       exact hη t ht) hg
   rwa [Metric.mem_closedBall', dist_eq_norm, ← dyadicGridAvg_def] at hmem
 
-/-- **The root average bound**: on the union `U` of intervals of generation `k` inside
-`[b k + lo 2⁻ᵏ, b k + hi 2⁻ᵏ)`, the average of an integrable `g` over generation `k` has `Lᵖ`
-norm at most `2ᵏ ‖g‖₁ |U|^(1/p)`. For `p ≤ 0` the exponent `ENNReal.ofReal p` is `0` and the norm
-vanishes. -/
+/-- *The root average bound*: on the union $`U` of intervals of generation {lean}`k` inside
+$`[b k + lo 2^{-k}, b k + hi 2^{-k})`, the average of an integrable {lean}`g` over generation
+{lean}`k` has $`L^p` norm at most $`2^k \|g\|_1 |U|^{1/p}`. For $`p \le 0` the exponent
+{lean}`ENNReal.ofReal p` is $`0` and the norm vanishes. -/
 theorem eLpNorm_indicator_dyadicGridAvg_le_integral_norm (b : ℤ → ℝ) (k lo hi : ℤ) {g : ℝ → E}
     (hg : Integrable g volume) (p : ℝ) :
     eLpNorm ((Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi)).indicator
@@ -554,7 +579,7 @@ theorem eLpNorm_indicator_dyadicGridAvg_le_integral_norm (b : ℤ → ℝ) (k lo
         (setIntegral_le_integral hg.norm (ae_of_all _ fun _ ↦ norm_nonneg _))
   simpa only [sub_zero, ENNReal.toReal_ofReal hp.le] using h
 
-/-- The average over generation `k` of a difference of locally integrable functions is the
+/-- The average over generation {lean}`k` of a difference of locally integrable functions is the
 difference of the averages. -/
 theorem dyadicGridAvg_sub {f g : ℝ → E} (hf : LocallyIntegrable f volume)
     (hg : LocallyIntegrable g volume) (b : ℤ → ℝ) (k : ℤ) :
@@ -564,10 +589,11 @@ theorem dyadicGridAvg_sub {f g : ℝ → E} (hf : LocallyIntegrable f volume)
   rw [integral_sub (hf.integrableOn_dyadicGridCell b _ _) (hg.integrableOn_dyadicGridCell b _ _),
     smul_sub]
 
-/-- **Approximation at a fine generation**: if `g` vanishes outside the union `U` of intervals of
-generation `k` inside `[b k + lo 2⁻ᵏ, b k + hi 2⁻ᵏ)` and varies by at most `η` on each interval of
-generation `k`, then `g` is within `η |U|^(1/p)` of its average over generation `k` in `Lᵖ`. For
-`p ≤ 0` the exponent `ENNReal.ofReal p` is `0` and the norm vanishes. -/
+/-- *Approximation at a fine generation*: if {lean}`g` vanishes outside the union $`U` of intervals
+of generation {lean}`k` inside $`[b k + lo 2^{-k}, b k + hi 2^{-k})` and varies by at most {lean}`η`
+on each interval of generation {lean}`k`, then {lean}`g` is within $`\eta |U|^{1/p}` of its average
+over generation {lean}`k` in $`L^p`. For $`p \le 0` the exponent {lean}`ENNReal.ofReal p` is $`0`
+and the norm vanishes. -/
 theorem eLpNorm_sub_indicator_dyadicGridAvg_le [CompleteSpace E] (b : ℤ → ℝ) (k lo hi : ℤ) (p : ℝ)
     {g : ℝ → E} (hg : Integrable g volume)
     (hgU : ∀ x ∉ Ico (dyadicGridPoint b k lo) (dyadicGridPoint b k hi), g x = 0)
@@ -594,10 +620,11 @@ theorem eLpNorm_sub_indicator_dyadicGridAvg_le [CompleteSpace E] (b : ℤ → �
         (hη x)
   rwa [ENNReal.toReal_ofReal hp.le] at h
 
-/-- **The approximation estimate**: for `g` vanishing outside `U = [b K + lo 2⁻ᴷ, b K + hi 2⁻ᴷ)`
-and varying by at most `η` on each interval of generation `K + M`, the cancellative projections of
-`f` on the intervals of generations `K, …, K + M - 1` inside `U` approximate `f` within
-`3 ‖f - g‖ₚ + η |U|^(1/p) + 2ᴷ ‖g‖₁ |U|^(1/p)`. -/
+/-- *The approximation estimate*: for {lean}`g` vanishing outside
+$`U = [b K + lo 2^{-K}, b K + hi 2^{-K})` and varying by at most {lean}`η` on each interval of
+generation $`K + M`, the cancellative projections of {lean}`f` on the intervals of generations
+$`K, \ldots, K + M - 1` inside $`U` approximate {lean}`f` within
+$`3 \|f - g\|_p + \eta |U|^{1/p} + 2^K \|g\|_1 |U|^{1/p}`. -/
 theorem IsDyadicOffset.eLpNorm_sub_sum_gridPiece_le [CompleteSpace E] {b : ℤ → ℝ}
     (hb : IsDyadicOffset b) (K : ℤ) (M : ℕ) (lo hi : ℤ) {p : ℝ} (hp : 1 ≤ p) (f : ℝ → E)
     {g : ℝ → E} (hg : Integrable g volume)
@@ -661,7 +688,7 @@ theorem IsDyadicOffset.eLpNorm_sub_sum_gridPiece_le [CompleteSpace E] {b : ℤ �
       exact (eLpNorm_add_le hP).trans (add_le_add le_rfl e2)
     _ = _ := by ring
 
-/-- Two points of the same interval of generation `k` are at distance less than `2⁻ᵏ`. -/
+/-- Two points of the same interval of generation {lean}`k` are at distance less than $`2^{-k}`. -/
 theorem dist_lt_of_mem_dyadicGridCell {b : ℤ → ℝ} {k j : ℤ} {x t : ℝ}
     (hx : x ∈ dyadicGridCell b k j) (ht : t ∈ dyadicGridCell b k j) :
     dist x t < (2 : ℝ) ^ (-k) := by
@@ -669,8 +696,8 @@ theorem dist_lt_of_mem_dyadicGridCell {b : ℤ → ℝ} {k j : ℤ} {x t : ℝ}
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith [hx.1, hx.2, ht.1, ht.2]
 
-/-- If `2R ≤ 2⁻ᴷ`, the two intervals of generation `K` starting with the one containing `-R` cover
-`[-R, R]`. -/
+/-- If $`2R \le 2^{-K}`, the two intervals of generation {lean}`K` starting with the one containing
+$`-R` cover $`[-R, R]`. -/
 theorem mem_Ico_dyadicGridPoint_of_abs_le {b : ℤ → ℝ} {K : ℤ} {R x : ℝ}
     (hR : 2 * R ≤ (2 : ℝ) ^ (-K)) (hx : |x| ≤ R) :
     x ∈ Ico (dyadicGridPoint b K (dyadicGridIndex b K (-R)))
@@ -682,15 +709,17 @@ theorem mem_Ico_dyadicGridPoint_of_abs_le {b : ℤ → ℝ} {K : ℤ} {R x : ℝ
   constructor <;> linarith [h.1, h.2]
 
 /-- The size of the root average in the approximation theorem:
-`2⁻ⁿ (2 · 2ⁿ)ʳ = 2ʳ (2^(r - 1))ⁿ`, which tends to `0` as `n → ∞` when `r < 1`. -/
+$`2^{-n} (2 \cdot 2^n)^r = 2^r (2^{r - 1})^n`, which tends to $`0` as $`n \to \infty` when $`r < 1`.
+-/
 private theorem two_zpow_neg_mul_two_mul_rpow (n : ℕ) (r : ℝ) :
     (2 : ℝ) ^ (-(n : ℤ)) * (2 * 2 ^ n) ^ r = (2 : ℝ) ^ r * ((2 : ℝ) ^ (r - 1)) ^ n := by
   rw [Real.mul_rpow zero_le_two (by positivity), ← Real.rpow_pow_comm zero_le_two,
     Real.rpow_sub_one two_ne_zero, div_pow, zpow_neg, zpow_natCast]
   ring
 
-/-- The choice of the root generation `-n` in the approximation theorem: for `1 < p` some
-intervals of length `2ⁿ ≥ 2R` make the root average term `2⁻ⁿ G (2 · 2ⁿ)^(1/p)` smaller than `δ`. -/
+/-- The choice of the root generation $`-n` in the approximation theorem: for $`1 < p` some
+intervals of length $`2^n \ge 2R` make the root average term $`2^{-n} G (2 \cdot 2^n)^{1/p}` smaller
+than {lean}`δ`. -/
 private theorem exists_two_mul_le_pow_and_root_lt {p : ℝ} (hp : 1 < p) (R G : ℝ) {δ : ℝ}
     (hδ : 0 < δ) :
     ∃ n : ℕ, 2 * R ≤ 2 ^ n ∧ (2 : ℝ) ^ (-(n : ℤ)) * G * (2 * 2 ^ n) ^ (1 / p) < δ := by
@@ -705,8 +734,9 @@ private theorem exists_two_mul_le_pow_and_root_lt {p : ℝ} (hp : 1 < p) (R G : 
   exact hn2
 
 omit [NormedSpace ℝ E] in
-/-- If `g` changes by less than `η` between points at distance less than `ρ` and `2⁻ᵏ ≤ ρ`, then
-`g` varies by at most `η` on each interval of generation `k`. -/
+/-- If {lean}`g` changes by less than {lean}`η` between points at distance less than {lean}`ρ` and
+$`2^{-k} \le \rho`, then {lean}`g` varies by at most {lean}`η` on each interval of generation
+{lean}`k`. -/
 theorem norm_sub_le_of_mem_dyadicGridCell {g : ℝ → E} {ρ η : ℝ}
     (hg : ∀ ⦃x t : ℝ⦄, dist x t < ρ → dist (g x) (g t) < η) (b : ℤ → ℝ) {k : ℤ}
     (hk : (2 : ℝ) ^ (-k) ≤ ρ) (x : ℝ) :
@@ -714,9 +744,9 @@ theorem norm_sub_le_of_mem_dyadicGridCell {g : ℝ → E} {ρ η : ℝ}
   fun t ht ↦ (dist_eq_norm (g x) (g t) ▸ hg ((dist_lt_of_mem_dyadicGridCell
     (mem_dyadicGridCell_dyadicGridIndex b k x) ht).trans_le hk)).le
 
-/-- **Haar approximation on a dyadic grid of the line**: for `1 < p` and `f` in `Lᵖ(ℝ; E)`,
-finitely many cancellative Haar projections of `f` on the nested grid with offsets `b`
-approximate `f` in `Lᵖ` within any `ε > 0`. -/
+/-- *Haar approximation on a dyadic grid of the line*: for $`1 < p` and {lean}`f` in
+$`L^p(\mathbb{R}; E)`, finitely many cancellative Haar projections of {lean}`f` on the nested grid
+with offsets {lean}`b` approximate {lean}`f` in $`L^p` within any $`\varepsilon > 0`. -/
 theorem haar_approximation [CompleteSpace E] (b : ℤ → ℝ) (hb : IsDyadicOffset b) {p : ℝ}
     (hp : 1 < p) (f : ℝ → E) (hf : MemLp f (ENNReal.ofReal p) volume) (ε : ℝ≥0) (hε : 0 < ε) :
     ∃ s : Finset (ℤ × ℤ),

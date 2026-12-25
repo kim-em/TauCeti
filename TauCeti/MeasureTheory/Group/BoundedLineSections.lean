@@ -11,32 +11,36 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Group.LocalFieldScaling
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets with bounded line sections over a local field are null
 
-Let `K` be a nonarchimedean local field and `ι` a finite type. A measurable set `Z ⊆ ι → K`
-meeting every line `t ↦ x + t • v` of a fixed direction `v` in at most `D` points is null for
-every translation-invariant measure on `ι → K` that is finite on compact sets, in particular for
-Haar measure. This applies to the zero locus of a polynomial function whose restrictions to the
-lines of some direction are nonzero polynomials of bounded degree in one variable. It is a
-nonarchimedean counterpart of Mathlib's
-`MeasureTheory.Measure.addHaar_eq_zero_of_disjoint_translates` for real vector spaces.
+Let $`K` be a nonarchimedean local field and $`\iota` a finite type. A measurable set
+$`Z \subseteq \iota \to K` meeting every line $`t \mapsto x + t \cdot v` of a fixed direction $`v`
+in at most $`D` points is null for every translation-invariant measure on $`\iota \to K` that is
+finite on compact sets, in particular for Haar measure. This applies to the zero locus of a
+polynomial function whose restrictions to the lines of some direction are nonzero polynomials of
+bounded degree in one variable. It is a nonarchimedean counterpart of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar")}`MeasureTheory.Measure.addHaar_eq_zero_of_disjoint_translates`
+for real vector spaces.
 
-The argument needs no product structure on the measure, hence no comparison with a product of
-Haar measures on `K` and no second countability of `K`. The scaled integer boxes
-`TauCeti.scaledIntegerBox ι ϖ k = {x | ϖ ^ k • x ∈ 𝒪[K] ^ ι}`, for a uniformizer `ϖ`, are
-compact subgroups exhausting `ι → K`, and inside each of them the translates of `Z` by the
-infinitely many vectors `t • v`, `t ∈ 𝒪[K]` (after rescaling `v` into the box), cover each point
-at most `D` times. This is
-`MeasureTheory.Measure.measure_inter_addSubgroup_eq_zero_of_encard_le`.
+The argument needs no product structure on the measure, hence no comparison with a product of Haar
+measures on $`K` and no second countability of $`K`. The scaled integer boxes
+$`\operatorname{scaledIntegerBox}(\iota, \varpi, k) = \{x \mid \varpi^k \cdot x \in \mathcal{O}[K]^\iota\}`,
+for a uniformizer $`\varpi`, are compact subgroups exhausting $`\iota \to K`, and inside each of
+them the translates of $`Z` by the infinitely many vectors $`t \cdot v`, $`t \in \mathcal{O}[K]`
+(after rescaling $`v` into the box), cover each point at most $`D` times. This is
+{name}`MeasureTheory.Measure.measure_inter_addSubgroup_eq_zero_of_encard_le`.
 
 ## Main results
 
-* `MeasureTheory.Measure.measure_eq_zero_of_encard_setOf_add_smul_mem_le`: a measurable set
-  meeting every line of direction `v` in at most `D` points is null.
-* `MeasureTheory.Measure.measure_setOf_apply_eq_zero`: every coordinate hyperplane
-  `{a | a j = 0}` in `ι → K` is null.
+* {forward}`MeasureTheory.Measure.measure_eq_zero_of_encard_setOf_add_smul_mem_le`: a measurable set
+  meeting every line of direction $`v` in at most $`D` points is null.
+* {forward}`MeasureTheory.Measure.measure_setOf_apply_eq_zero`: every coordinate hyperplane
+  $`\{a \mid a(j) = 0\}` in $`\iota \to K` is null.
 -/
 
 public section
@@ -50,10 +54,10 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {ι : Type*} [Finite ι] [MeasurableSpace (ι → K)]
   [BorelSpace (ι → K)]
 
-/-- **Sets with bounded line sections are null.** Let `Z ⊆ ι → K` be measurable, and suppose that
-for some direction `v` and bound `D`, every line `t ↦ x + t • v` meets `Z` in at most `D` points.
-Then `Z` is null for every translation-invariant measure on `ι → K` that is finite on compact
-sets. -/
+/-- *Sets with bounded line sections are null.* Let $`Z \subseteq \iota \to K` be measurable, and
+suppose that for some direction {lean}`v` and bound {lean}`D`, every line $`t \mapsto x + t \cdot v`
+meets {lean}`Z` in at most {lean}`D` points. Then {lean}`Z` is null for every translation-invariant
+measure on $`\iota \to K` that is finite on compact sets. -/
 theorem measure_eq_zero_of_encard_setOf_add_smul_mem_le (μ : Measure (ι → K))
     [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] {Z : Set (ι → K)} (hZ : MeasurableSet Z)
     (v : ι → K) {D : ℕ} (hD : ∀ x, {t : K | x + t • v ∈ Z}.encard ≤ D) : μ Z = 0 := by
@@ -78,8 +82,8 @@ theorem measure_eq_zero_of_encard_setOf_add_smul_mem_le (μ : Measure (ι → K)
     · intro s _ t _ hst
       simpa [pow_ne_zero k₀ hϖ0] using hst
 
-/-- Any locally finite left-invariant measure on `ι → K` (`[Finite ι]`) assigns measure zero to
-every coordinate hyperplane `{a | a j = 0}`. -/
+/-- Any locally finite left-invariant measure on $`\iota \to K` ({lean}`[Finite ι]`) assigns measure
+zero to every coordinate hyperplane $`\{a \mid a(j) = 0\}`. -/
 -- Not `@[grind =]`: `j` only appears inside the `setOf` predicate, so `grind` rejects the pattern.
 @[simp]
 theorem measure_setOf_apply_eq_zero (μ : Measure (ι → K)) [μ.IsAddLeftInvariant]

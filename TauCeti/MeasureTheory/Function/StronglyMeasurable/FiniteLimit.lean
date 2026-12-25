@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Almost everywhere limits with finite-measure simple approximants
 

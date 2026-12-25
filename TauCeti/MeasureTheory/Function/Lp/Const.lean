@@ -11,68 +11,76 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Function.LpSeminorm.Cauchy
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The deviation of an `Lᵖ` function from a constant
+# The deviation of an $`L^p` function from a constant
 
-On a finite measure space the `Lᵖ` seminorm of `fun x => f x - a`, for a constant `a`, is the
-`Lᵖ` distance from `f` to the constant class `MeasureTheory.Lp.const`.  The identity holds for
-every exponent `p`.  It is the bridge between the seminorm form of an estimate on the deviation
-from a constant and its norm form; for `1 ≤ p`, where `Lᵖ` is a normed group, both sides of the
-norm form are continuous functions of the `Lᵖ` class and so pass to limits.
+On a finite measure space the $`L^p` seminorm of $`x \mapsto f(x) - a`, for a constant $`a`, is the
+$`L^p` distance from $`f` to the constant class {name}`MeasureTheory.Lp.const`. The identity holds
+for every exponent $`p`. It is the bridge between the seminorm form of an estimate on the deviation
+from a constant and its norm form; for $`1 \le p`, where $`L^p` is a normed group, both sides of the
+norm form are continuous functions of the $`L^p` class and so pass to limits.
 
-Fatou's lemma bounds the deviation from a constant along an exhaustion: the `Lᵖ` seminorm of
-`f - b` on `Ω` is at most the `liminf` of the seminorms of `f - aₙ` on measurable sets `Vₙ ↑ Ω`,
-when `aₙ → b`.
+Fatou's lemma bounds the deviation from a constant along an exhaustion: the $`L^p` seminorm of
+$`f - b` on $`\Omega` is at most the $`\liminf` of the seminorms of $`f - a_n` on measurable sets
+$`V_n \uparrow \Omega`, when $`a_n \to b`.
 
-Over a Dirac measure `Measure.dirac x₀`, every element of `Lp E p (Measure.dirac x₀)` equals a
-constant class `Lp.const p (Measure.dirac x₀) c`, with no singleton-measurability assumption on
+Over a Dirac measure $`\operatorname{dirac}(x_0)`, every element of
+$`\operatorname{Lp}(E, p, \operatorname{dirac}(x_0))` equals the constant class
+{name}`MeasureTheory.Lp.const` of some $`c \in E`, with no singleton-measurability assumption on
 the domain.
 
-A function vanishing almost everywhere on a part `S ⊆ B` with `μ(B) ≤ 2 μ(S)` is controlled by its
-deviation from any constant `c`: `‖f‖_{Lᵖ(B)} ≤ 3 ‖f - c‖_{Lᵖ(B)}` for `1 ≤ p`. On `S` the constant
-is the deviation itself, which bounds `‖c‖_{Lᵖ(S)}`, and the measure condition bounds
-`‖c‖_{Lᵖ(B)}` by `2 ‖c‖_{Lᵖ(S)}`. This turns a Poincaré inequality for the deviation from the mean
-into one for the function itself, for functions vanishing on a fixed proportion of a ball, as
-Sobolev functions with zero boundary values on a flat boundary portion do on the lower half-ball.
+A function vanishing almost everywhere on a part $`S \subseteq B` with $`\mu(B) \le 2 \mu(S)` is
+controlled by its deviation from any constant $`c`: $`\|f\|_{L^p(B)} \le 3 \|f - c\|_{L^p(B)}` for
+$`1 \le p`. On $`S` the constant is the deviation itself, which bounds $`\|c\|_{L^p(S)}`, and the
+measure condition bounds $`\|c\|_{L^p(B)}` by $`2 \|c\|_{L^p(S)}`. This turns a Poincaré inequality
+for the deviation from the mean into one for the function itself, for functions vanishing on a fixed
+proportion of a ball, as Sobolev functions with zero boundary values on a flat boundary portion do
+on the lower half-ball.
 
 On a nonzero measure space, constant functions whose values are uniformly separated have no
-subsequence converging in `Lᵖ`, `p ≠ 0`, since their `Lᵖ` distances are bounded below.
+subsequence converging in $`L^p`, $`p \ne 0`, since their $`L^p` distances are bounded below.
 
-It also records that the constant class `t / (1 - t)` has `Lᵖ` norm tending to infinity as
-`t → 1⁻`, for every finite nonzero measure. This is the check that the family of real
-Cauchy–Riemann operators `\bar∂ + t / (1 - t)` has unbounded zeroth-order term, so it does not
-extend continuously to `t = 1`.
+It also records that the constant class $`t / (1 - t)` has $`L^p` norm tending to infinity as
+$`t \to 1^-`, for every finite nonzero measure. This is the check that the family of real
+Cauchy–Riemann operators $`\bar\partial + t / (1 - t)` has unbounded zeroth-order term, so it does
+not extend continuously to $`t = 1`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.coeFn_sub_const`: subtracting a constant class `Lp.const p μ c` agrees almost
-  everywhere with subtracting `c` pointwise.
-* `MeasureTheory.Lp.coeFn_add_smul_const`: adding a multiple `c • Lp.const p μ a` of a constant
-  class agrees almost everywhere with adding `c • a` pointwise.
-* `MeasureTheory.Lp.coeFn_add_smul_const_of_ae_eq`: the same for a representative `g` of `f`,
-  so that `f + c • Lp.const p μ a` is represented by `g + c • a`.
-* `MeasureTheory.Lp.norm_const_two_sq`: the squared `L²` norm of a constant class.
-* `MeasureTheory.Lp.const_smul`: the constant class of `c • d` is `c` times the constant class
-  of `d`.
-* `MeasureTheory.Lp.compMeasurePreserving_const`: composition with a measure-preserving map fixes
-  the constant classes.
-* `TauCeti.eLpNorm_sub_const_eq_enorm`: the deviation from a constant as a distance in `Lᵖ`.
-* `TauCeti.eLpNorm_sub_const_restrict_le_liminf`: Fatou along an exhaustion for the deviation from
-  a constant.
-* `MeasureTheory.Lp.exists_eq_const_dirac`: over a Dirac measure, every `Lᵖ` class is a constant
-  class `Lp.const`.
-* `MeasureTheory.Lp.eLpNorm_dirac_eq_eNorm`: over a Dirac measure all the `Lᵖ` seminorms of an
-  `L^q` class agree with its norm.
-* `MeasureTheory.Lp.norm_const_of_isProbabilityMeasure`,
-  `MeasureTheory.Lp.eNorm_const_of_isProbabilityMeasure`: over a probability measure the constant
-  class `c` has norm `‖c‖`.
-* `TauCeti.eLpNorm_restrict_le_three_mul_eLpNorm_sub_const_of_ae_eq_zero`: a function vanishing
-  on a part carrying half the measure is controlled by its deviation from any constant.
-* `TauCeti.not_exists_tendsto_eLpNorm_const_sub`: uniformly separated constants have no
-  subsequence converging in `Lᵖ`.
-* `MeasureTheory.Measure.tendsto_norm_lpConst_div_one_sub`: the constant class `t / (1 - t)` is
-  unbounded in `Lᵖ` as `t → 1⁻`.
+* {forward}`MeasureTheory.Lp.coeFn_sub_const`: subtracting the constant class
+  {name}`MeasureTheory.Lp.const` of $`c` agrees almost everywhere with subtracting $`c` pointwise.
+* {forward}`MeasureTheory.Lp.coeFn_add_smul_const`: adding $`c` times the constant class
+  {name}`MeasureTheory.Lp.const` of $`a` agrees almost everywhere with adding $`c \cdot a`
+  pointwise.
+* {forward}`MeasureTheory.Lp.coeFn_add_smul_const_of_ae_eq`: the same for a representative $`g` of
+  $`f`, so that $`f` plus $`c` times the constant class of $`a` is represented by
+  $`g + c \cdot a`.
+* {forward}`MeasureTheory.Lp.norm_const_two_sq`: the squared $`L^2` norm of a constant class.
+* {forward}`MeasureTheory.Lp.const_smul`: the constant class of $`c \cdot d` is $`c` times the
+  constant class of $`d`.
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_const`: composition with a measure-preserving map
+  fixes the constant classes.
+* {forward}`TauCeti.eLpNorm_sub_const_eq_enorm`: the deviation from a constant as a distance in
+  $`L^p`.
+* {forward}`TauCeti.eLpNorm_sub_const_restrict_le_liminf`: Fatou along an exhaustion for the
+  deviation from a constant.
+* {forward}`MeasureTheory.Lp.exists_eq_const_dirac`: over a Dirac measure, every $`L^p` class is a
+  constant class {name (full := MeasureTheory.Lp.const)}`Lp.const`.
+* {forward}`MeasureTheory.Lp.eLpNorm_dirac_eq_eNorm`: over a Dirac measure all the $`L^p` seminorms
+  of an $`L^q` class agree with its norm.
+* {forward}`MeasureTheory.Lp.norm_const_of_isProbabilityMeasure`,
+  {forward}`MeasureTheory.Lp.eNorm_const_of_isProbabilityMeasure`: over a probability measure the
+  constant class $`c` has norm $`\|c\|`.
+* {forward}`TauCeti.eLpNorm_restrict_le_three_mul_eLpNorm_sub_const_of_ae_eq_zero`: a function
+  vanishing on a part carrying half the measure is controlled by its deviation from any constant.
+* {forward}`TauCeti.not_exists_tendsto_eLpNorm_const_sub`: uniformly separated constants have no
+  subsequence converging in $`L^p`.
+* {forward}`MeasureTheory.Measure.tendsto_norm_lpConst_div_one_sub`: the constant class
+  $`t / (1 - t)` is unbounded in $`L^p` as $`t \to 1^-`.
 -/
 
 public section
@@ -84,15 +92,15 @@ open scoped ENNReal
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] {μ : Measure α}
   [IsFiniteMeasure μ] {p : ℝ≥0∞}
 
-/-- On a finite measure space, subtracting a constant element `Lp.const p μ c` agrees almost
-everywhere with subtracting `c` pointwise. -/
+/-- On a finite measure space, subtracting a constant element {lean}`Lp.const p μ c` agrees almost
+everywhere with subtracting {lean}`c` pointwise. -/
 theorem coeFn_sub_const (f : Lp F p μ) (c : F) :
     ⇑(f - Lp.const p μ c) =ᵐ[μ] fun x ↦ f x - c := by
   filter_upwards [Lp.coeFn_sub f (Lp.const p μ c), Lp.coeFn_const p μ c] with x hx hc
   rw [hx, Pi.sub_apply, hc, Function.const_apply]
 
-/-- On a finite measure space, adding a scalar multiple `c • Lp.const p μ a` of a constant element
-agrees almost everywhere with adding `c • a` pointwise. -/
+/-- On a finite measure space, adding a scalar multiple {lean}`c • Lp.const p μ a` of a constant
+element agrees almost everywhere with adding $`c \cdot a` pointwise. -/
 theorem coeFn_add_smul_const {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
     (f : Lp F p μ) (c : 𝕜) (a : F) :
     ⇑(f + c • Lp.const p μ a) =ᵐ[μ] fun x ↦ f x + c • a := by
@@ -100,20 +108,20 @@ theorem coeFn_add_smul_const {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F] [I
     Lp.coeFn_const p μ a] with x h₁ h₂ h₃
   rw [h₁, Pi.add_apply, h₂, Pi.smul_apply, h₃, Function.const_apply]
 
-/-- On a finite measure space, if `f` is represented by `g`, then `f + c • Lp.const p μ a` is
-represented by `g + c • a`. -/
+/-- On a finite measure space, if {lean}`f` is represented by {lean}`g`, then
+{lean}`f + c • Lp.const p μ a` is represented by $`g + c \cdot a`. -/
 theorem coeFn_add_smul_const_of_ae_eq {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
     {f : Lp F p μ} {g : α → F} (hf : f =ᵐ[μ] g) (c : 𝕜) (a : F) :
     ⇑(f + c • Lp.const p μ a) =ᵐ[μ] fun x ↦ g x + c • a :=
   (coeFn_add_smul_const f c a).trans <| hf.mono fun _ h ↦ by simp only [h]
 
-/-- On a finite measure space, the squared `L²` norm of the constant class `c` is
-`‖c‖ ^ 2 * μ.real univ`. -/
+/-- On a finite measure space, the squared $`L^2` norm of the constant class {lean}`c` is
+{lean}`‖c‖ ^ 2 * μ.real Set.univ`. -/
 theorem norm_const_two_sq (c : F) : ‖Lp.const 2 μ c‖ ^ 2 = ‖c‖ ^ 2 * μ.real Set.univ := by
   rw [Lp.norm_const' _ _ _ two_ne_zero ENNReal.ofNat_ne_top, mul_pow, ENNReal.toReal_ofNat,
     ← Real.sqrt_eq_rpow, Real.sq_sqrt measureReal_nonneg]
 
-/-- The constant class of `c • d` is `c • Lp.const p μ d`. -/
+/-- The constant class of $`c \cdot d` is {lean}`c • Lp.const p μ d`. -/
 theorem const_smul {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F] (c : 𝕜) (d : F) :
     Lp.const p μ (c • d) = c • Lp.const p μ d :=
   (Lp.constₗ p μ 𝕜).map_smul c d
@@ -136,16 +144,17 @@ open scoped ENNReal Topology
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] {μ : Measure α}
   [IsFiniteMeasure μ] {p : ℝ≥0∞}
 
-/-- **The deviation from a constant, as a distance in `Lᵖ`.**  The `Lᵖ` seminorm of
-`fun x => f x - a` is the distance from `f` to the constant class `a`. -/
+/-- *The deviation from a constant, as a distance in $`L^p`.*  The $`L^p` seminorm of
+{lean}`fun x => f x - a` is the distance from {lean}`f` to the constant class {lean}`a`. -/
 theorem eLpNorm_sub_const_eq_enorm (a : F) (f : Lp F p μ) :
     eLpNorm (fun x => f x - a) p μ = ‖f - Lp.const p μ a‖ₑ := by
   rw [Lp.eNorm_def]
   exact eLpNorm_congr_ae (Lp.coeFn_sub_const f a).symm
 
 omit [IsFiniteMeasure μ] in
-/-- The `Lᵖ` seminorm of `f - b` on `Ω` is at most the `liminf` of the `Lᵖ` seminorms of `f - aₙ`
-on an exhaustion `Vₙ ↑ Ω` by measurable sets, when `aₙ → b` (Fatou). -/
+/-- The $`L^p` seminorm of $`f - b` on {lean}`Ω` is at most the {name}`liminf` of the $`L^p`
+seminorms of $`f - a_n` on an exhaustion $`V_n \uparrow \Omega` by measurable sets, when
+$`a_n \to b` (Fatou). -/
 theorem eLpNorm_sub_const_restrict_le_liminf {Ω : Set α} {f : α → F}
     (hf : AEStronglyMeasurable f (μ.restrict Ω))
     {V : ℕ → Set α} (hV : ∀ n, MeasurableSet (V n))
@@ -183,9 +192,9 @@ theorem eLpNorm_sub_const_restrict_le_liminf {Ω : Set α} {f : α → F}
   simp only [hgdef, eLpNorm_indicator_eq_eLpNorm_restrict (hV _).nullMeasurableSet]
 
 omit [IsFiniteMeasure μ] in
-/-- **A function vanishing on a large part is controlled by its deviation from a constant.** Let
-`1 ≤ p`, let `S ⊆ B` with `μ(B) ≤ 2 μ(S)`, and let `f = 0` almost everywhere on `S`. Then for every
-constant `c`, `‖f‖_{Lᵖ(B)} ≤ 3 ‖f - c‖_{Lᵖ(B)}`. -/
+/-- *A function vanishing on a large part is controlled by its deviation from a constant.* Let
+$`1 \le p`, let $`S \subseteq B` with $`\mu(B) \le 2 \mu(S)`, and let $`f = 0` almost everywhere on
+{lean}`S`. Then for every constant {lean}`c`, $`\|f\|_{L^p(B)} \le 3 \|f - c\|_{L^p(B)}`. -/
 theorem eLpNorm_restrict_le_three_mul_eLpNorm_sub_const_of_ae_eq_zero (hp : 1 ≤ p) {B S : Set α}
     (hSB : S ⊆ B) (hμ : μ B ≤ 2 * μ S) {f : α → F} (hf0 : ∀ᵐ x ∂μ.restrict S, f x = 0) (c : F) :
     eLpNorm f p (μ.restrict B) ≤ 3 * eLpNorm (fun x ↦ f x - c) p (μ.restrict B) := by
@@ -232,8 +241,9 @@ theorem eLpNorm_restrict_le_three_mul_eLpNorm_sub_const_of_ae_eq_zero (hp : 1 �
     _ = 3 * eLpNorm (fun x ↦ f x - c) p (μ.restrict B) := by ring
 
 omit [IsFiniteMeasure μ] in
-/-- If the points `x n` are pairwise at distance at least `δ > 0`, no subsequence of the constant
-functions `t ↦ x n` converges in `Lᵖ(μ)`, for any nonzero measure `μ` and `p ≠ 0`. -/
+/-- If the points $`x(n)` are pairwise at distance at least $`\delta > 0`, no subsequence of the
+constant functions $`t \mapsto x n` converges in $`L^p(\mu)`, for any nonzero measure {lean}`μ` and
+$`p \ne 0`. -/
 theorem not_exists_tendsto_eLpNorm_const_sub [NeZero μ] (hp : p ≠ 0) {δ : ℝ} (hδ : 0 < δ)
     {x : ℕ → F} (hx : Pairwise fun m n ↦ δ ≤ ‖x m - x n‖) :
     ¬ ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ g : α → F,
@@ -260,10 +270,11 @@ namespace MeasureTheory.Measure
 open Filter Set Topology
 open scoped ENNReal
 
-/-- **Check: the family `\bar∂ + t / (1 - t)` is not continuous at `t = 1`.** For a finite nonzero
-measure `μ` and `p ≠ 0`, the `L^p(μ)` norm of the constant zeroth-order term `t / (1 - t)` tends
-to infinity as `t → 1⁻`; applied to Lebesgue measure on the unit disc, the multiplication
-operators have unbounded norm, so the deformation invariance of the index does not apply. -/
+/-- *Check: the family $`\bar\partial + t / (1 - t)` is not continuous at $`t = 1`.* For a finite
+nonzero measure {lean}`μ` and $`p \ne 0`, the $`L^p(\mu)` norm of the constant zeroth-order term
+$`t / (1 - t)` tends to infinity as $`t \to 1^-`; applied to Lebesgue measure on the unit disc, the
+multiplication operators have unbounded norm, so the deformation invariance of the index does not
+apply. -/
 theorem tendsto_norm_lpConst_div_one_sub {α : Type*} [MeasurableSpace α] (μ : Measure α)
     [IsFiniteMeasure μ] [NeZero μ] {p : ℝ≥0∞} (hp : p ≠ 0) :
     Tendsto (fun t : ℝ ↦ ‖Lp.const p μ (((t / (1 - t) : ℝ)) : ℂ)‖) (𝓝[<] 1) atTop := by
@@ -279,9 +290,10 @@ namespace MeasureTheory.Lp
 
 open scoped ENNReal
 
-/-- Over a Dirac measure `Measure.dirac x₀`, every element of `Lp E p (Measure.dirac x₀)` equals a
-constant class `Lp.const p (Measure.dirac x₀) c` (with no singleton-measurability assumption on
-`α`). -/
+/-- Over a Dirac measure {lean}`Measure.dirac x₀`, every element of
+{lean}`Lp E p (Measure.dirac x₀)` equals the constant class
+{lean}`Lp.const (E := E) p (Measure.dirac x₀)` of some $`c` (with no singleton-measurability
+assumption on {lean}`α`). -/
 theorem exists_eq_const_dirac {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
     {p : ℝ≥0∞} {x₀ : α} (a : Lp E p (Measure.dirac x₀)) :
     ∃ c : E, a = Lp.const p (Measure.dirac x₀) c := by
@@ -289,22 +301,23 @@ theorem exists_eq_const_dirac {α E : Type*} [MeasurableSpace α] [NormedAddComm
   exact ⟨a x₀, Lp.ext <| (ae_eq_dirac' (Lp.stronglyMeasurable a).measurable).trans
     (Lp.coeFn_const p (Measure.dirac x₀) (a x₀)).symm⟩
 
-/-- Over a Dirac measure, every `Lᵖ` seminorm of an element of `L^q`, `p, q ≠ 0`, is its norm:
+/-- Over a Dirac measure, every $`L^p` seminorm of an element of $`L^q`, $`p, q \ne 0`, is its norm:
 both are the norm of its value at the atom. -/
 theorem eLpNorm_dirac_eq_eNorm {α E : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
     [NormedAddCommGroup E] {p q : ℝ≥0∞} {x₀ : α} (g : Lp E q (Measure.dirac x₀)) (hp : p ≠ 0)
     (hq : q ≠ 0) : eLpNorm g p (Measure.dirac x₀) = ‖g‖ₑ := by
   rw [Lp.eNorm_def, eLpNorm_dirac _ _ hp, eLpNorm_dirac _ _ hq]
 
-/-- Over a probability measure, the constant class `c` in `Lᵖ`, `p ≠ 0`, has norm `‖c‖`. -/
+/-- Over a probability measure, the constant class {lean}`c` in $`L^p`, $`p \ne 0`, has norm
+$`\|c\|`. -/
 @[simp]
 theorem norm_const_of_isProbabilityMeasure {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} [IsProbabilityMeasure μ] {p : ℝ≥0∞} (hp : p ≠ 0)
     (c : E) : ‖Lp.const p μ c‖ = ‖c‖ := by
   simp [Lp.norm_const _ _ _ hp]
 
-/-- Over a probability measure, the constant class `c` in `Lᵖ`, `p ≠ 0`, has extended norm
-`‖c‖ₑ`. -/
+/-- Over a probability measure, the constant class {lean}`c` in $`L^p`, $`p \ne 0`, has extended
+norm {lean}`‖c‖ₑ`. -/
 @[simp]
 theorem eNorm_const_of_isProbabilityMeasure {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] {μ : Measure α} [IsProbabilityMeasure μ] {p : ℝ≥0∞} (hp : p ≠ 0)

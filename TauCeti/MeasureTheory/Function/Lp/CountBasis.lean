@@ -11,29 +11,35 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The point-mass Hilbert basis and Parseval identities on counting-measure `L²`
+# The point-mass Hilbert basis and Parseval identities on counting-measure $`L^2`
 
-Counting-measure `L²(α)` supplies the Hilbert space of discrete harmonic analysis and group von
-Neumann algebras `L(Γ)`, where Fourier expansions, convolution formulas, and trace calculations
-rely on the point-mass orthonormal basis and unconditional Parseval sums without countability
-hypotheses.
+Counting-measure $`L^2(\alpha)` supplies the Hilbert space of discrete harmonic analysis and group
+von Neumann algebras $`L(\Gamma)`, where Fourier expansions, convolution formulas, and trace
+calculations rely on the point-mass orthonormal basis and unconditional Parseval sums without
+countability hypotheses.
 
-When singletons are measurable (`[MeasurableSingletonClass α]`), the unit singleton indicators form
-a Hilbert basis `MeasureTheory.L2.countHilbertBasis 𝕜 α` whose coordinates are pointwise values
-(`MeasureTheory.L2.inner_countHilbertBasis_left`, `MeasureTheory.L2.countHilbertBasis_repr_apply`,
-`MeasureTheory.L2.hasSum_countHilbertBasis`). It is nonzero for nonempty `α`
-(`MeasureTheory.L2.instNontrivialLpCount`) and finite-dimensional of dimension `#α` for finite `α`
-(`MeasureTheory.L2.instFiniteDimensionalLpCount`, `MeasureTheory.L2.finrank_Lp_count`).
+When singletons are measurable ({name}`MeasurableSingletonClass` α), the unit singleton indicators
+form a Hilbert basis {forward}`MeasureTheory.L2.countHilbertBasis` 𝕜 α whose coordinates are
+pointwise values ({forward}`MeasureTheory.L2.inner_countHilbertBasis_left`,
+{forward}`MeasureTheory.L2.countHilbertBasis_repr_apply`,
+{forward}`MeasureTheory.L2.hasSum_countHilbertBasis`). It is nonzero for nonempty $`\alpha`
+({forward}`MeasureTheory.L2.instNontrivialLpCount`) and finite-dimensional of dimension $`\#\alpha`
+for finite $`\alpha` ({forward}`MeasureTheory.L2.instFiniteDimensionalLpCount`,
+{forward}`MeasureTheory.L2.finrank_Lp_count`).
 
-On any measurable space `α` (without measurable singletons), every vector-valued
-`f : Lp E 2 (Measure.count : Measure α)` satisfies the unconditional norm-square and polarized
-Parseval identities
-(`MeasureTheory.L2.hasSum_norm_sq_apply`, `MeasureTheory.L2.norm_sq_eq_tsum_apply`,
-`MeasureTheory.L2.hasSum_inner_apply`, `MeasureTheory.L2.hasSum_conj_mul_apply`). On every
-finite set, the squared norms of the values of two such functions differ in `ℓ¹` by at most their
-distance times the sum of their norms (`MeasureTheory.L2.sum_abs_norm_sq_sub_norm_sq_le`).
+On any measurable space $`\alpha` (without measurable singletons), every vector-valued $`f` in
+{name}`MeasureTheory.Lp` $`E` $`2` for {name}`MeasureTheory.Measure.count` on $`\alpha` satisfies
+the unconditional norm-square and polarized Parseval identities
+({forward}`MeasureTheory.L2.hasSum_norm_sq_apply`,
+{forward}`MeasureTheory.L2.norm_sq_eq_tsum_apply`, {forward}`MeasureTheory.L2.hasSum_inner_apply`,
+{forward}`MeasureTheory.L2.hasSum_conj_mul_apply`). On every finite set, the squared norms of the
+values of two such functions differ in $`\mathcal{l}^1` by at most their distance times the sum of
+their norms ({forward}`MeasureTheory.L2.sum_abs_norm_sq_sub_norm_sq_le`).
 -/
 
 public section
@@ -46,7 +52,7 @@ section Basis
 
 variable {𝕜 α : Type*} [RCLike 𝕜] [MeasurableSpace α] [MeasurableSingletonClass α]
 
-/-- The singleton indicators of value `1` are orthonormal in counting-measure `L²`. -/
+/-- The singleton indicators of value $`1` are orthonormal in counting-measure $`L^2`. -/
 theorem orthonormal_indicatorConstLp_singleton :
     Orthonormal 𝕜 fun a : α =>
       (indicatorConstLp 2 (measurableSet_singleton a) (by simp) 1 :
@@ -77,28 +83,31 @@ private theorem orthogonal_span_indicatorConstLp_singleton_eq_bot :
   rw [hc, inner_smul_left, h1, mul_zero]
 
 variable (𝕜 α) in
-/-- **The point-mass Hilbert basis** of `Lp 𝕜 2 (Measure.count : Measure α)`, sending `a : α` to
-the indicator class of `{a}` with value `1`. No countability of `α` is needed. -/
+/-- *The point-mass Hilbert basis* of {lean}`Lp 𝕜 2 (Measure.count : Measure α)`, sending
+$`a : \alpha` to the indicator class of $`\{a\}` with value $`1`. No countability of {lean}`α` is
+needed. -/
 noncomputable def countHilbertBasis :
     HilbertBasis α 𝕜 (Lp 𝕜 2 (Measure.count : Measure α)) :=
   HilbertBasis.mkOfOrthogonalEqBot orthonormal_indicatorConstLp_singleton
     orthogonal_span_indicatorConstLp_singleton_eq_bot
 
-/-- Coercion of `countHilbertBasis 𝕜 α` to the family of unit singleton indicators in `L²`. -/
+/-- Coercion of {lean}`countHilbertBasis 𝕜 α` to the family of unit singleton indicators in $`L^2`.
+-/
 theorem coe_countHilbertBasis :
     ⇑(countHilbertBasis 𝕜 α) = fun a : α =>
       indicatorConstLp 2 (measurableSet_singleton a)
         (by simp : (Measure.count : Measure α) {a} ≠ ∞) (1 : 𝕜) :=
   HilbertBasis.coe_mkOfOrthogonalEqBot _ _
 
-/-- The `a`-th basis vector of `countHilbertBasis 𝕜 α` is `indicatorConstLp 2 {a} 1`. -/
+/-- The {lean}`a`-th basis vector of {lean}`countHilbertBasis 𝕜 α` is {name}`indicatorConstLp` $`2`
+$`\{a\}` $`1`. -/
 theorem countHilbertBasis_apply (a : α) :
     countHilbertBasis 𝕜 α a =
       indicatorConstLp 2 (measurableSet_singleton a)
         (by simp : (Measure.count : Measure α) {a} ≠ ∞) (1 : 𝕜) :=
   congrFun coe_countHilbertBasis a
 
-/-- Representative function of the `a`-th point-mass basis vector on `α`. -/
+/-- Representative function of the {lean}`a`-th point-mass basis vector on {lean}`α`. -/
 @[simp]
 theorem coeFn_countHilbertBasis (a : α) :
     (countHilbertBasis 𝕜 α a : α → 𝕜) = ({a} : Set α).indicator 1 :=
@@ -112,41 +121,46 @@ theorem coeFn_countHilbertBasis (a : α) :
 theorem norm_countHilbertBasis (a : α) : ‖countHilbertBasis 𝕜 α a‖ = 1 :=
   (countHilbertBasis 𝕜 α).orthonormal.1 a
 
-/-- Pairing on the left with the `a`-th point mass evaluates an `L²` function at `a`. -/
+/-- Pairing on the left with the {lean}`a`-th point mass evaluates an $`L^2` function at {lean}`a`.
+-/
 @[simp]
 theorem inner_countHilbertBasis_left (f : Lp 𝕜 2 (Measure.count : Measure α)) (a : α) :
     ⟪countHilbertBasis 𝕜 α a, f⟫_𝕜 = f a := by
   rw [countHilbertBasis_apply, L2.inner_indicatorConstLp_eq_setIntegral_inner, integral_singleton]
   simp
 
-/-- Pairing on the right with the `a`-th point mass gives the conjugate value at `a`. -/
+/-- Pairing on the right with the {lean}`a`-th point mass gives the conjugate value at {lean}`a`. -/
 @[simp]
 theorem inner_countHilbertBasis_right (f : Lp 𝕜 2 (Measure.count : Measure α)) (a : α) :
     ⟪f, countHilbertBasis 𝕜 α a⟫_𝕜 = conj (f a) := by
   rw [← inner_conj_symm, inner_countHilbertBasis_left]
 
-/-- The `a`-th Hilbert-basis coordinate of `f ∈ L²(count)` is its pointwise value `f a`. -/
+/-- The {lean}`a`-th Hilbert-basis coordinate of $`f \in L^2(\operatorname{count})` is its pointwise
+value {lean}`f a`.
+-/
 @[simp]
 theorem countHilbertBasis_repr_apply (f : Lp 𝕜 2 (Measure.count : Measure α)) (a : α) :
     (countHilbertBasis 𝕜 α).repr f a = f a := by
   rw [HilbertBasis.repr_apply_apply, inner_countHilbertBasis_left]
 
-/-- Every `f ∈ L²(count)` is the unconditional `L²`-sum of its values against point masses. -/
+/-- Every $`f \in L^2(\operatorname{count})` is the unconditional $`L^2`-sum of its values against
+point masses. -/
 theorem hasSum_countHilbertBasis (f : Lp 𝕜 2 (Measure.count : Measure α)) :
     HasSum (fun a : α => f a • countHilbertBasis 𝕜 α a) f := by
   simpa only [countHilbertBasis_repr_apply] using (countHilbertBasis 𝕜 α).hasSum_repr f
 
-/-- Counting-measure `L²` on a nonempty type is nonzero. -/
+/-- Counting-measure $`L^2` on a nonempty type is nonzero. -/
 instance instNontrivialLpCount [Nonempty α] : Nontrivial (Lp 𝕜 2 (Measure.count : Measure α)) :=
   nontrivial_of_ne _ 0 ((countHilbertBasis 𝕜 α).orthonormal.ne_zero (Classical.arbitrary α))
 
-/-- Counting-measure `L²` on a finite type is finite-dimensional. -/
+/-- Counting-measure $`L^2` on a finite type is finite-dimensional. -/
 instance instFiniteDimensionalLpCount [Finite α] :
     FiniteDimensional 𝕜 (Lp 𝕜 2 (Measure.count : Measure α)) :=
   have := Fintype.ofFinite α
   Module.Finite.of_basis (countHilbertBasis 𝕜 α).toOrthonormalBasis.toBasis
 
-/-- Counting-measure `L²` on a finite type `α` has dimension the cardinality of `α`. -/
+/-- Counting-measure $`L^2` on a finite type {lean}`α` has dimension the cardinality of {lean}`α`.
+-/
 theorem finrank_Lp_count [Fintype α] :
     Module.finrank 𝕜 (Lp 𝕜 2 (Measure.count : Measure α)) = Fintype.card α :=
   Module.finrank_eq_card_basis (countHilbertBasis 𝕜 α).toOrthonormalBasis.toBasis
@@ -157,27 +171,27 @@ section NormSq
 
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
 
-/-- **Parseval's norm identity** (`HasSum` form) on counting-measure `L²`, with no countability or
-measurable-singleton assumption. -/
+/-- *Parseval's norm identity* ({name}`HasSum` form) on counting-measure $`L^2`, with no
+countability or measurable-singleton assumption. -/
 theorem hasSum_norm_sq_apply (f : Lp E 2 (Measure.count : Measure α)) :
     HasSum (fun a : α => ‖f a‖ ^ 2) (‖f‖ ^ 2) := by
   rw [← Lp.integral_norm_sq_eq_norm_sq]
   exact hasSum_integral_count
     ((memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable f)).mp (Lp.memLp f))
 
-/-- The squared norms of the values of any counting-measure `L²` function are summable. -/
+/-- The squared norms of the values of any counting-measure $`L^2` function are summable. -/
 theorem summable_norm_sq_apply (f : Lp E 2 (Measure.count : Measure α)) :
     Summable fun a : α => ‖f a‖ ^ 2 :=
   (hasSum_norm_sq_apply f).summable
 
-/-- **Parseval's norm identity** (`tsum` form) on counting-measure `L²`, with no countability or
-measurable-singleton assumption. -/
+/-- *Parseval's norm identity* ({name}`tsum` form) on counting-measure $`L^2`, with no countability
+or measurable-singleton assumption. -/
 theorem norm_sq_eq_tsum_apply (f : Lp E 2 (Measure.count : Measure α)) :
     ‖f‖ ^ 2 = ∑' a : α, ‖f a‖ ^ 2 :=
   (hasSum_norm_sq_apply f).tsum_eq.symm
 
-/-- On any finite set, the squared norms of the values of two counting-measure `L²` functions
-differ in `ℓ¹` by at most the distance of the functions times the sum of their norms. -/
+/-- On any finite set, the squared norms of the values of two counting-measure $`L^2` functions
+differ in $`\mathcal{l}^1` by at most the distance of the functions times the sum of their norms. -/
 theorem sum_abs_norm_sq_sub_norm_sq_le (u v : Lp E 2 (Measure.count : Measure α))
     (s : Finset α) :
     ∑ a ∈ s, |‖u a‖ ^ 2 - ‖v a‖ ^ 2| ≤ ‖u - v‖ * (‖u‖ + ‖v‖) := by
@@ -205,23 +219,24 @@ section Polarized
 variable {𝕜 α E : Type*} [RCLike 𝕜] [MeasurableSpace α] [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E]
 
-/-- **Polarized Parseval identity** (`HasSum` form) for vector-valued counting-measure `L²`. -/
+/-- *Polarized Parseval identity* ({name}`HasSum` form) for vector-valued counting-measure $`L^2`.
+-/
 theorem hasSum_inner_apply (f g : Lp E 2 (Measure.count : Measure α)) :
     HasSum (fun a : α => ⟪f a, g a⟫_𝕜) ⟪f, g⟫_𝕜 := by
   rw [L2.inner_def]
   exact hasSum_integral_count (L2.integrable_inner f g)
 
-/-- **Polarized Parseval identity** (`tsum` form) for vector-valued counting-measure `L²`. -/
+/-- *Polarized Parseval identity* ({name}`tsum` form) for vector-valued counting-measure $`L^2`. -/
 theorem tsum_inner_apply (f g : Lp E 2 (Measure.count : Measure α)) :
     ∑' a : α, ⟪f a, g a⟫_𝕜 = ⟪f, g⟫_𝕜 :=
   (hasSum_inner_apply f g).tsum_eq
 
-/-- **Polarized Parseval identity** (`HasSum` form) on scalar counting-measure `L²`. -/
+/-- *Polarized Parseval identity* ({name}`HasSum` form) on scalar counting-measure $`L^2`. -/
 theorem hasSum_conj_mul_apply (f g : Lp 𝕜 2 (Measure.count : Measure α)) :
     HasSum (fun a : α => conj (f a) * g a) ⟪f, g⟫_𝕜 :=
   (hasSum_inner_apply f g).congr_fun fun a => by rw [RCLike.inner_apply, mul_comm]
 
-/-- **Polarized Parseval identity** (`tsum` form) on scalar counting-measure `L²`. -/
+/-- *Polarized Parseval identity* ({name}`tsum` form) on scalar counting-measure $`L^2`. -/
 theorem tsum_conj_mul_apply (f g : Lp 𝕜 2 (Measure.count : Measure α)) :
     ∑' a : α, conj (f a) * g a = ⟪f, g⟫_𝕜 :=
   (hasSum_conj_mul_apply f g).tsum_eq

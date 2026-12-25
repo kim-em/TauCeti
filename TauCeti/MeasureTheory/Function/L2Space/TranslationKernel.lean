@@ -42,8 +42,8 @@ compactly supported functions when the coefficient representation is faithful.
 
 ## Main statements
 
-* {forward}`TauCeti.apply_one_eq_zero_of_forall_integral_integral_inner_eq_zero`: if every translation
-  kernel pairing of $`K` on $`L^2(G, H)` vanishes, then $`K(s, 1) = 0` for every $`s`.
+* {forward}`TauCeti.apply_one_eq_zero_of_forall_integral_integral_inner_eq_zero`: if every
+  translation kernel pairing of $`K` on $`L^2(G, H)` vanishes, then $`K(s, 1) = 0` for every $`s`.
 
 ## References
 

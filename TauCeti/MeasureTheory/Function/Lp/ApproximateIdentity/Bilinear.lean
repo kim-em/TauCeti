@@ -8,23 +8,27 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear pairings with local mollifications
 
-Let `t ⊆ s` be subsets of a finite-dimensional real normed space with an additive Haar measure,
-with `s` null-measurable and `t` measurable of finite measure. Let `c ∈ L^q(s)` with `q < ∞`,
-extend `c` by zero outside `s`, and mollify it with normalized bumps `ρᵢ` whose supports shrink to
-`0`. For a continuous bilinear map `B` and `a ∈ Lᵖ(s)` with `1 / p + 1 / q = 1`, the pairings
-`B (a x) ((ρᵢ ⋆ c) x)` converge to `B (a x) (c x)` in `L¹(t)`: this is
-`TauCeti.tendsto_setLIntegral_enorm_bilin_sub` applied to the `L^q` approximate identity
-`TauCeti.tendsto_normedBumpLp`.
+Let $`t \subseteq s` be subsets of a finite-dimensional real normed space with an additive Haar
+measure, with $`s` null-measurable and $`t` measurable of finite measure. Let $`c \in L^q(s)` with
+$`q < \infty`, extend $`c` by zero outside $`s`, and mollify it with normalized bumps $`\rho_i`
+whose supports shrink to $`0`. For a continuous bilinear map $`B` and $`a \in L^p(s)` with
+$`1 / p + 1 / q = 1`, the pairings $`B(a(x), (\rho_i \star c)(x))` converge to $`B(a(x), c(x))` in
+$`L^1(t)`: this is {name}`TauCeti.tendsto_setLIntegral_enorm_bilin_sub` applied to the $`L^q`
+approximate identity {name}`TauCeti.tendsto_normedBumpLp`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_setLIntegral_enorm_bilin_normed_convolution_indicator_sub`: the convergence.
-* `ContinuousLinearMap.aemeasurable_enorm_bilin_normed_convolution_indicator_sub`: the integrands
-  are almost-everywhere measurable with respect to `mu.restrict t`.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_bilin_normed_convolution_indicator_sub`: the
+  convergence.
+* {forward}`ContinuousLinearMap.aemeasurable_enorm_bilin_normed_convolution_indicator_sub`: the
+  integrands are almost-everywhere measurable with respect to $`\mu|_t`.
 -/
 
 public section
@@ -41,11 +45,11 @@ variable {E F G K : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpa
 
 namespace TauCeti
 
-/-- **Bilinear pairings with local mollifications converge in `L¹`.** Let `t ⊆ s`, with `s`
-null-measurable and `t` measurable of finite measure, let `a ∈ Lᵖ(s)` and `c ∈ L^q(s)` with
-`1 / p + 1 / q = 1` and `q < ∞`, and let `ρᵢ` be normalized bumps whose supports shrink to `0`. Then
-`B (a x) ((ρᵢ ⋆ c) x) → B (a x) (c x)` in `L¹(t)`, where `c` is extended by zero outside `s` before
-it is mollified. -/
+/-- *Bilinear pairings with local mollifications converge in $`L^1`.* Let $`t \subseteq s`, with
+{lean}`s` null-measurable and {lean}`t` measurable of finite measure, let $`a \in L^p(s)` and
+$`c \in L^q(s)` with $`1 / p + 1 / q = 1` and $`q < \infty`, and let $`\rho_i` be normalized bumps
+whose supports shrink to $`0`. Then $`B(a(x), (\rho_i \star c)(x)) \to B(a(x), c(x))` in $`L^1(t)`,
+where {lean}`c` is extended by zero outside {lean}`s` before it is mollified. -/
 theorem tendsto_setLIntegral_enorm_bilin_normed_convolution_indicator_sub [CompleteSpace G]
     [ENNReal.HolderTriple p q 1] (hq : q ≠ ∞) (B : F →L[ℝ] G →L[ℝ] K)
     (hs : NullMeasurableSet s mu) (ht : MeasurableSet t) (htfin : mu t < ∞) (hts : t ⊆ s)
@@ -69,10 +73,11 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- The integrands in `TauCeti.tendsto_setLIntegral_enorm_bilin_normed_convolution_indicator_sub`
-are almost-everywhere measurable with respect to `mu.restrict t`, for `t ⊆ s` with `s`
-null-measurable, `a` almost-everywhere strongly measurable with respect to `mu.restrict t`,
-`c ∈ L^q(s)` with `1 ≤ q`, and any normalized bump. -/
+/-- The integrands in
+{name}`TauCeti.tendsto_setLIntegral_enorm_bilin_normed_convolution_indicator_sub` are
+almost-everywhere measurable with respect to {lean}`mu.restrict t`, for $`t \subseteq s` with
+{lean}`s` null-measurable, {lean}`a` almost-everywhere strongly measurable with respect to
+{lean}`mu.restrict t`, $`c \in L^q(s)` with $`1 \le q`, and any normalized bump. -/
 theorem aemeasurable_enorm_bilin_normed_convolution_indicator_sub [Fact (1 ≤ q)]
     (B : F →L[ℝ] G →L[ℝ] K) (hs : NullMeasurableSet s mu) (hts : t ⊆ s) {a : E → F} {c : E → G}
     (ha : AEStronglyMeasurable a (mu.restrict t)) (hc : MemLp c q (mu.restrict s))

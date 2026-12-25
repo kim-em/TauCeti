@@ -9,32 +9,44 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Realizing compactly supported continuous functions in `Lᵖ`
+# Realizing compactly supported continuous functions in $`L^p`
 
-Every compactly supported continuous function `f : C_c(X, E)` belongs to `ℒp(X, μ; E)` whenever the
-measure `μ` is finite on compact sets (`IsFiniteMeasureOnCompacts μ`) and open sets are measurable
-(`OpensMeasurableSpace X`). This file packages the resulting canonical linear map
-`CompactlySupportedContinuousMap.toLp p μ 𝕜 : C_c(X, E) →ₗ[𝕜] Lp E p μ`, together with its
-almost-everywhere representative, `Lᵖ` norm formula, and injectivity under `μ.IsOpenPosMeasure`.
+Every compactly supported continuous function $`f : C_c(X, E)` belongs to
+$`\mathcal{L}^p(X, \mu; E)` whenever the measure $`\mu` is finite on compact sets
+({name (full := MeasureTheory.IsFiniteMeasureOnCompacts)}`IsFiniteMeasureOnCompacts`) and open
+sets are measurable ({name}`OpensMeasurableSpace` on $`X`). This file packages the resulting
+canonical $`\Bbbk`-linear map {forward}`CompactlySupportedContinuousMap.toLp`,
+$`\operatorname{toLp}(p, \mu, \Bbbk) : C_c(X, E) \to \operatorname{Lp}(E, p, \mu)`, together with
+its almost-everywhere representative, $`L^p` norm formula, and injectivity when $`\mu` is
+{name (full := MeasureTheory.Measure.IsOpenPosMeasure)}`IsOpenPosMeasure`.
 
-None of these basic constructions require local compactness, `R₁` separation, regularity, or
-Urysohn's lemma; density of the range in `Lp E p μ` for `p < ∞` on locally compact `R₁` spaces is
-proved separately in `TauCeti.MeasureTheory.Function.Lp.LocallyCompact`.
+None of these basic constructions require local compactness, $`R_1` separation, regularity, or
+Urysohn's lemma; density of the range in $`\operatorname{Lp}(E, p, \mu)` for $`p < \infty` on
+locally compact $`R_1` spaces is proved separately in
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.LocallyCompact`.
 
 ## Main definitions
 
-* `CompactlySupportedContinuousMap.toLp`: realize a compactly supported continuous function in
-  `C_c(X, E)` as an `Lᵖ` class.
+* {forward}`CompactlySupportedContinuousMap.toLp`: realize a compactly supported continuous function
+  in $`C_c(X, E)` as an $`L^p` class.
 
 ## Main results
 
-* `CompactlySupportedContinuousMap.memLp`: every `f : C_c(X, E)` belongs to `MemLp f p μ`.
-* `CompactlySupportedContinuousMap.coeFn_toLp`: `toLp p μ 𝕜 f` is represented a.e. by `f`.
-* `CompactlySupportedContinuousMap.norm_toLp`: `‖toLp p μ 𝕜 f‖ = ENNReal.toReal (eLpNorm f p μ)`.
-* `CompactlySupportedContinuousMap.toLp_injective` and `CompactlySupportedContinuousMap.toLp_inj`:
-  `toLp` is injective when `μ` gives positive measure to every nonempty open set.
+* {forward}`CompactlySupportedContinuousMap.memLp`: every $`f : C_c(X, E)` belongs to
+  $`\operatorname{MemLp}(f, p, \mu)`.
+* {forward}`CompactlySupportedContinuousMap.coeFn_toLp`: $`\operatorname{toLp}(p, \mu, \Bbbk, f)` is
+  represented a.e. by $`f`.
+* {forward}`CompactlySupportedContinuousMap.norm_toLp`:
+  $`\|\operatorname{toLp}(p, \mu, \Bbbk, f)\| = \operatorname{ENNReal.toReal}(\operatorname{eLpNorm}(f, p, \mu))`.
+* {forward}`CompactlySupportedContinuousMap.toLp_injective` and
+  {forward}`CompactlySupportedContinuousMap.toLp_inj`:
+  {forward (full := CompactlySupportedContinuousMap.toLp)}`toLp` is injective when $`\mu` gives
+  positive measure to every nonempty open set.
 -/
 
 public section
@@ -48,13 +60,13 @@ namespace CompactlySupportedContinuousMap
 
 variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [NormedAddCommGroup E]
 
-/-- Every compactly supported continuous function belongs to `ℒp` for a measure that is finite on
-compact sets. -/
+/-- Every compactly supported continuous function belongs to $`\mathcal{L}^p` for a measure that is
+finite on compact sets. -/
 theorem memLp [OpensMeasurableSpace X] (f : C_c(X, E)) (p : ℝ≥0∞) (μ : Measure X)
     [IsFiniteMeasureOnCompacts μ] : MemLp f p μ :=
   f.continuous.memLp_of_hasCompactSupport f.hasCompactSupport
 
-/-- Realize a compactly supported continuous function as an `Lᵖ` class. -/
+/-- Realize a compactly supported continuous function as an $`L^p` class. -/
 def toLp [OpensMeasurableSpace X] (p : ℝ≥0∞) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
     (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] :
     C_c(X, E) →ₗ[𝕜] Lp E p μ where
@@ -64,21 +76,22 @@ def toLp [OpensMeasurableSpace X] (p : ℝ≥0∞) (μ : Measure X) [IsFiniteMea
   map_smul' c f := by
     simpa only [coe_smul, RingHom.id_apply] using MemLp.toLp_const_smul c (f.memLp p μ)
 
-/-- `toLp p μ 𝕜 f` is the `Lᵖ` class `(f.memLp p μ).toLp f`. -/
+/-- {lean}`toLp p μ 𝕜 f` is the $`L^p` class {lean}`(f.memLp p μ).toLp f`. -/
 theorem toLp_apply [OpensMeasurableSpace X] {p : ℝ≥0∞} {μ : Measure X}
     [IsFiniteMeasureOnCompacts μ] (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     (f : C_c(X, E)) :
     toLp p μ 𝕜 f = (f.memLp p μ).toLp f :=
   (rfl)
 
-/-- The `Lᵖ` class of a compactly supported continuous function is represented by that function. -/
+/-- The $`L^p` class of a compactly supported continuous function is represented by that function.
+-/
 theorem coeFn_toLp [OpensMeasurableSpace X] {p : ℝ≥0∞} {μ : Measure X}
     [IsFiniteMeasureOnCompacts μ] (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
     (f : C_c(X, E)) :
     toLp p μ 𝕜 f =ᵐ[μ] f :=
   (f.memLp p μ).coeFn_toLp
 
-/-- The `Lᵖ` norm of `toLp p μ 𝕜 f` is the `ℒp` seminorm of `f`. -/
+/-- The $`L^p` norm of {lean}`toLp p μ 𝕜 f` is the $`\mathcal{L}^p` seminorm of {lean}`f`. -/
 @[simp]
 theorem norm_toLp [OpensMeasurableSpace X] {p : ℝ≥0∞} {μ : Measure X}
     [IsFiniteMeasureOnCompacts μ] (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
@@ -86,7 +99,8 @@ theorem norm_toLp [OpensMeasurableSpace X] {p : ℝ≥0∞} {μ : Measure X}
     ‖toLp p μ 𝕜 f‖ = ENNReal.toReal (eLpNorm f p μ) :=
   Lp.norm_toLp f (f.memLp p μ)
 
-/-- For a measure giving positive mass to nonempty open sets, `toLp` is injective on `C_c(X, E)`. -/
+/-- For a measure giving positive mass to nonempty open sets, {name}`toLp` is injective on
+$`C_c(X, E)`. -/
 theorem toLp_injective [OpensMeasurableSpace X] (p : ℝ≥0∞) (μ : Measure X)
     [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure] (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E]
     [IsBoundedSMul 𝕜 E] :

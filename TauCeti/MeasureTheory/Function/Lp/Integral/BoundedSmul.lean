@@ -9,22 +9,26 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of `Lᵖ` functions against bounded multipliers on finite-measure sets
+# Integrals of $`L^p` functions against bounded multipliers on finite-measure sets
 
-If `h ∈ Lᵖ`, `1 ≤ p`, vanishes a.e. off a set `W` of finite measure and `k` is a scalar
-multiplier a.e. bounded by `B` on `W`, then `k • h` is integrable and, by Hölder's
-inequality on `W`,
+If $`h \in L^p`, $`1 \le p`, vanishes a.e. off a set $`W` of finite measure and $`k` is a scalar
+multiplier a.e. bounded by $`B` on $`W`, then $`k \cdot h` is integrable and, by Hölder's
+inequality on $`W`,
 
-`‖∫ k • h‖ ≤ B μ(W) ^ (1 - 1/p) ‖h‖_p`
+$`\left\|\int k \cdot h\right\| \le B \mu(W)^{1 - 1/p} \|h\|_p`
 
-(`TauCeti.integrable_smul_and_norm_integral_smul_le`). This is the estimate that makes
-`h ↦ ∫ k • h` continuous on `Lᵖ` functions supported in `W`, used to pass to the limit in kernel
-integrals `∫ K(x - y) h(y) dy` for `x` away from the support of `h`
-(`TauCeti.tendsto_integral_smul_of_tendsto_eLpNorm_sub`). The same Hölder bound holds for an
-operator-valued kernel `A` with `‖A y‖ ≤ M` on `W`, in lower Lebesgue integral form:
-`∫⁻ ‖A y (h y)‖ ≤ M μ(W) ^ (1 - 1/p) ‖h‖_p` (`TauCeti.lintegral_enorm_apply_le_mul_eLpNorm`).
+({forward}`TauCeti.integrable_smul_and_norm_integral_smul_le`). This is the estimate that makes
+$`h \mapsto \int k \cdot h` continuous on $`L^p` functions supported in $`W`, used to pass to the
+limit in kernel integrals $`\int K(x - y) h(y)\, dy` for $`x` away from the support of $`h`
+({forward}`TauCeti.tendsto_integral_smul_of_tendsto_eLpNorm_sub`). The same Hölder bound holds for
+an operator-valued kernel $`A` with $`\|A y\| \le M` on $`W`, in lower Lebesgue integral form:
+$`\int^{-} \|A(y)(h(y))\| \le M \mu(W)^{1 - 1/p} \|h\|_p`
+({forward}`TauCeti.lintegral_enorm_apply_le_mul_eLpNorm`).
 -/
 
 public section
@@ -37,9 +41,10 @@ open scoped ENNReal Topology
 variable {α F : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- If `k` is a.e. bounded by `B` on a set `W` of finite measure, and `h ∈ Lᵖ`, `1 ≤ p`,
-vanishes a.e. off `W`, then `k • h` is integrable and, by Hölder's inequality on `W`,
-`‖∫ k • h‖ ≤ B μ(W) ^ (1 - 1/p) ‖h‖_p`. -/
+/-- If {lean}`k` is a.e. bounded by {lean}`B` on a set {lean}`W` of finite measure, and
+$`h \in L^p`, $`1 \le p`, vanishes a.e. off {lean}`W`, then $`k \cdot h` is integrable and, by
+Hölder's inequality on {lean}`W`, $`\left\|\int k \cdot h\right\| \le B \mu(W)^{1 - 1/p} \|h\|_p`.
+-/
 theorem integrable_smul_and_norm_integral_smul_le {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F]
     [IsBoundedSMul 𝕜 F] {k : α → 𝕜} {W : Set α} (hμW : μ W ≠ ∞)
     {B : ℝ} (hB : 0 ≤ B) (hk : AEStronglyMeasurable k (μ.restrict W))
@@ -73,10 +78,10 @@ theorem integrable_smul_and_norm_integral_smul_le {𝕜 : Type*} [NormedRing �
         exact Measure.restrict_le_self
     _ = _ := mul_comm _ _
 
-/-- **Continuity of kernel integrals in `Lᵖ`.** Let `k` be a.e. bounded by `B` on a set `W` of
-finite measure, and let `φ i` and `f` be in `Lᵖ`, `1 ≤ p`, and vanish a.e. off `W` (for `φ i`,
-membership in `Lᵖ` and vanishing hold eventually along `l`). If `φ i → f` in `Lᵖ`, then
-`∫ k • φ i → ∫ k • f`. -/
+/-- *Continuity of kernel integrals in $`L^p`.* Let {lean}`k` be a.e. bounded by {lean}`B` on a set
+{lean}`W` of finite measure, and let $`\varphi i` and {lean}`f` be in $`L^p`, $`1 \le p`, and vanish
+a.e. off {lean}`W` (for $`\varphi i`, membership in $`L^p` and vanishing hold eventually along
+{lean}`l`). If $`\varphi i \to f` in $`L^p`, then $`\int k \cdot \varphi i \to \int k \cdot f`. -/
 theorem tendsto_integral_smul_of_tendsto_eLpNorm_sub {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F]
     [IsBoundedSMul 𝕜 F] {ι : Type*} {l : Filter ι} {k : α → 𝕜} {W : Set α} (hμW : μ W ≠ ∞)
     {B : ℝ} (hB : 0 ≤ B) (hk : AEStronglyMeasurable k (μ.restrict W))
@@ -102,9 +107,10 @@ theorem tendsto_integral_smul_of_tendsto_eLpNorm_sub {𝕜 : Type*} [NormedRing 
   simp_rw [← smul_sub]
   exact hle
 
-/-- If the operators `A y` satisfy `‖A y‖ ≤ M` for a.e. `y ∈ W` and `h` vanishes a.e. off `W`,
-then for `1 ≤ p`, by Hölder's inequality on `W`,
-`∫⁻ ‖A y (h y)‖ ≤ M μ(W) ^ (1 - 1/p) ‖h‖_p`. The bound is finite when `μ W` and `‖h‖_p` are. -/
+/-- If the operators $`A y` satisfy $`\|A y\| \le M` for a.e. $`y \in W` and {lean}`h` vanishes a.e.
+off {lean}`W`, then for $`1 \le p`, by Hölder's inequality on {lean}`W`,
+$`\int^{-} \|A(y)(h(y))\| \le M \mu(W)^{1 - 1/p} \|h\|_p`. The bound is finite when {lean}`μ W` and
+$`\|h\|_p` are. -/
 theorem lintegral_enorm_apply_le_mul_eLpNorm {𝕜 E G : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
     {A : α → E →L[𝕜] G} {W : Set α} {M : ℝ} (hM : ∀ᵐ y ∂μ, y ∈ W → ‖A y‖ ≤ M)

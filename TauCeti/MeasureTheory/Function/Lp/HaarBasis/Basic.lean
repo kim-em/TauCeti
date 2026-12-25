@@ -8,50 +8,61 @@ module
 public import Mathlib.Analysis.Normed.Module.Bases
 public import TauCeti.MeasureTheory.Constructions.UnitInterval.Dyadic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Haar basis of `Lᵖ([0, 1])`
+# The Haar basis of $`L^p([0, 1])`
 
-The Haar system on the unit interval `I` consists of the constant function `h₀ = 1` and, for
-`n ≥ 1`, the function `hₙ` equal to `1` on the left half and `-1` on the right half of the dyadic
-cell numbered `n` in breadth-first order, and to `0` elsewhere. Writing `n = 2 ^ k + i` with
-`i < 2 ^ k`, this is the cell `[i / 2 ^ k, (i + 1) / 2 ^ k)` of level `k`, and its halves are the
-cells numbered `2 * n` and `2 * n + 1` (see `TauCeti.unitInterval.dyadicCell`). So the functions
-are ordered by increasing dyadic level, and from left to right within a level.
+The Haar system on the unit interval $`I` consists of the constant function $`h_0 = 1` and, for
+$`n \ge 1`, the function $`h_n` equal to $`1` on the left half and $`-1` on the right half of the
+dyadic cell numbered $`n` in breadth-first order, and to $`0` elsewhere. Writing $`n = 2^k + i` with
+$`i < 2^k`, this is the cell $`[i / 2^k, (i + 1) / 2^k)` of level $`k`, and its halves are the cells
+numbered $`2 \cdot n` and $`2 \cdot n + 1` (see {name}`TauCeti.unitInterval.dyadicCell`). So the
+functions are ordered by increasing dyadic level, and from left to right within a level.
 
-For `1 ≤ p < ∞` and `𝕜` equal to `ℝ` or `ℂ` (`[RCLike 𝕜]`), the Haar system is a Schauder basis
-of `Lᵖ(I; 𝕜)`. Its initial projections are the dyadic averaging projections `dyadicProj 𝕜 p N`:
-for `0 < N` this is conditional expectation with respect to `dyadicFiltration N`, the σ-algebra
-whose atoms are the `N` dyadic cells numbered `N, …, 2 * N - 1`, so it replaces a function on each
-atom by its average there. These projections are contractions, compose by
-`dyadicProj 𝕜 p n ∘ dyadicProj 𝕜 p m = dyadicProj 𝕜 p (min n m)`, and converge strongly to the
-identity by the martingale convergence theorem. The basis is assembled from them by Mathlib's
-`SchauderBasis.RankOneDecomposition`: `dyadicProj 𝕜 p N` has rank `N`, and `hₙ` spans the range of
-`dyadicProj 𝕜 p (n + 1) - dyadicProj 𝕜 p n`.
+For $`1 \le p < \infty` and $`\mathbb{k}` equal to $`\mathbb{R}` or $`\mathbb{C}`
+({forward_lean}`[RCLike 𝕜]`), the Haar system is a Schauder basis of $`L^p(I; \mathbb{k})`. Its
+initial projections are the dyadic averaging projections
+$`\operatorname{dyadicProj}(\mathbb{k}, p, N)`: for $`0 < N` this is conditional expectation with
+respect to {forward_lean (ns := TauCeti.unitInterval)}`dyadicFiltration N`, the σ-algebra whose
+atoms are the $`N` dyadic cells numbered $`N, \ldots, 2 \cdot N - 1`, so it replaces a function on
+each atom by its average there. These projections are contractions, compose by
+$`\operatorname{dyadicProj}(\mathbb{k}, p, n) \circ \operatorname{dyadicProj}(\mathbb{k}, p, m) = \operatorname{dyadicProj}(\mathbb{k}, p, \min(n, m))`,
+and converge strongly to the identity by the martingale convergence theorem. The basis is assembled
+from them by Mathlib's {name}`SchauderBasis.RankOneDecomposition`:
+$`\operatorname{dyadicProj}(\mathbb{k}, p, N)` has rank $`N`, and $`h_n` spans the range of
+$`\operatorname{dyadicProj}(\mathbb{k}, p, n + 1) - \operatorname{dyadicProj}(\mathbb{k}, p, n)`.
 
 ## Main definitions
 
-* `TauCeti.unitInterval.haarFun n`: the `n`-th Haar function.
-* `TauCeti.unitInterval.dyadicProj 𝕜 p N`: the rank-`N` dyadic averaging projection on `Lᵖ(I; 𝕜)`.
-* `TauCeti.unitInterval.haarBasis 𝕜 p hp`: the Haar basis of `Lᵖ(I; 𝕜)`, `1 ≤ p < ∞`.
+* {forward_lean}`TauCeti.unitInterval.haarFun n`: the $`n`-th Haar function.
+* {forward}`TauCeti.unitInterval.dyadicProj` applied to 𝕜, p and N: the rank-$`N` dyadic averaging
+  projection on $`L^p(I; \mathbb{k})`.
+* {forward}`TauCeti.unitInterval.haarBasis` applied to 𝕜, p and hp: the Haar basis of
+  $`L^p(I; \mathbb{k})`, $`1 \le p < \infty`.
 
 ## Main results
 
-* `TauCeti.unitInterval.haarFun_eq_of_mem_dyadicCell`: for `k < N`, `hₖ` is constant on the dyadic
-  cell numbered `N`.
-* `TauCeti.unitInterval.integral_haarFun_mul_of_ne`: distinct Haar functions are orthogonal on `I`.
-* `TauCeti.unitInterval.condExp_haarFun`: `hₙ` has conditional expectation zero given
-  `dyadicFiltration n`, for `0 < n`.
-* `TauCeti.unitInterval.dyadicProj_eq_sum`: the projections average over the dyadic atoms.
-* `TauCeti.unitInterval.dyadicProj_dyadicProj`: the composition law of the projections.
-* `TauCeti.unitInterval.tendsto_dyadicProj`: the projections converge strongly to the identity.
-* `TauCeti.unitInterval.finrank_range_dyadicProj`: `dyadicProj 𝕜 p N` has rank `N`.
-* `TauCeti.unitInterval.haarBasis_proj`: the initial projections of the Haar basis are the dyadic
-  averaging projections.
+* {forward}`TauCeti.unitInterval.haarFun_eq_of_mem_dyadicCell`: for $`k < N`, $`h_k` is constant on
+  the dyadic cell numbered $`N`.
+* {forward}`TauCeti.unitInterval.integral_haarFun_mul_of_ne`: distinct Haar functions are orthogonal
+  on $`I`.
+* {forward}`TauCeti.unitInterval.condExp_haarFun`: $`h_n` has conditional expectation zero given
+  {forward_lean (ns := TauCeti.unitInterval)}`dyadicFiltration n`, for $`0 < n`.
+* {forward}`TauCeti.unitInterval.dyadicProj_eq_sum`: the projections average over the dyadic atoms.
+* {forward}`TauCeti.unitInterval.dyadicProj_dyadicProj`: the composition law of the projections.
+* {forward}`TauCeti.unitInterval.tendsto_dyadicProj`: the projections converge strongly to the
+  identity.
+* {forward}`TauCeti.unitInterval.finrank_range_dyadicProj`:
+  $`\operatorname{dyadicProj}(\mathbb{k}, p, N)` has rank $`N`.
+* {forward}`TauCeti.unitInterval.haarBasis_proj`: the initial projections of the Haar basis are the
+  dyadic averaging projections.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, 2nd ed., Graduate Texts in
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, 2nd ed., Graduate Texts in
   Mathematics 233, Springer (2016), §6.1.
 -/
 
@@ -67,43 +78,43 @@ namespace TauCeti.unitInterval
 
 /-! ### The Haar functions -/
 
-/-- The `n`-th Haar function on the unit interval: `1` for `n = 0`, and for `n ≥ 1` the function
-equal to `1` on the dyadic cell numbered `2 * n` and to `-1` on the cell numbered `2 * n + 1`, the
-two halves of the cell numbered `n`, and to `0` elsewhere. -/
+/-- The {lean}`n`-th Haar function on the unit interval: $`1` for $`n = 0`, and for $`n \ge 1` the
+function equal to $`1` on the dyadic cell numbered $`2 \cdot n` and to $`-1` on the cell numbered
+$`2 \cdot n + 1`, the two halves of the cell numbered {lean}`n`, and to $`0` elsewhere. -/
 def haarFun (n : ℕ) (x : I) : ℝ :=
   if n = 0 then 1 else (dyadicCell (2 * n)).indicator 1 x - (dyadicCell (2 * n + 1)).indicator 1 x
 
-/-- The zeroth Haar function is the constant function `1`. -/
+/-- The zeroth Haar function is the constant function $`1`. -/
 @[simp]
 theorem haarFun_zero : haarFun 0 = 1 :=
   funext fun _ => ite_eq_left rfl
 
-/-- For `n ≠ 0`, `haarFun n` is the difference of the indicators of the two halves of
-`dyadicCell n`. -/
+/-- For $`n \ne 0`, {lean}`haarFun n` is the difference of the indicators of the two halves of
+{lean}`dyadicCell n`. -/
 theorem haarFun_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
     haarFun n = (dyadicCell (2 * n)).indicator 1 - (dyadicCell (2 * n + 1)).indicator 1 :=
   funext fun _ => ite_eq_right hn
 
-/-- For `0 < n`, the Haar function `hₙ` vanishes outside the dyadic cell numbered `n`. -/
+/-- For $`0 < n`, the Haar function $`h_n` vanishes outside the dyadic cell numbered {lean}`n`. -/
 theorem haarFun_eq_zero {n : ℕ} (hn : 0 < n) {x : I} (hx : x ∉ dyadicCell n) : haarFun n x = 0 := by
   have h0 : x ∉ dyadicCell (2 * n) := fun h =>
     hx (by simpa using mem_dyadicCell_div_two (by omega) h)
   have h1 : x ∉ dyadicCell (2 * n + 1) := mt (mem_dyadicCell_of_mem_two_mul_add hn one_lt_two) hx
   simp [haarFun_of_ne_zero hn.ne', h0, h1]
 
-/-- For `0 < n`, the Haar function `hₙ` is `1` on the dyadic cell numbered `2 * n`. -/
+/-- For $`0 < n`, the Haar function $`h_n` is $`1` on the dyadic cell numbered $`2 \cdot n`. -/
 theorem haarFun_eq_one {n : ℕ} (hn : 0 < n) {x : I} (hx : x ∈ dyadicCell (2 * n)) :
     haarFun n x = 1 := by
   have h1 : x ∉ dyadicCell (2 * n + 1) := Set.disjoint_left.1 disjoint_dyadicCell_two_mul hx
   simp [haarFun_of_ne_zero hn.ne', hx, h1]
 
-/-- For `0 < n`, the Haar function `hₙ` is `-1` on the dyadic cell numbered `2 * n + 1`. -/
+/-- For $`0 < n`, the Haar function $`h_n` is $`-1` on the dyadic cell numbered $`2 \cdot n + 1`. -/
 theorem haarFun_eq_neg_one {n : ℕ} (hn : 0 < n) {x : I} (hx : x ∈ dyadicCell (2 * n + 1)) :
     haarFun n x = -1 := by
   have h0 : x ∉ dyadicCell (2 * n) := Set.disjoint_right.1 disjoint_dyadicCell_two_mul hx
   simp [haarFun_of_ne_zero hn.ne', hx, h0]
 
-/-- The Haar functions take values in `{-1, 0, 1}`. -/
+/-- The Haar functions take values in $`\{-1, 0, 1\}`. -/
 theorem norm_haarFun_le (n : ℕ) (x : I) : ‖haarFun n x‖ ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
@@ -111,7 +122,7 @@ theorem norm_haarFun_le (n : ℕ) (x : I) : ‖haarFun n x‖ ≤ 1 := by
     simp only [Set.indicator, Pi.one_apply]
     split_ifs <;> norm_num
 
-/-- For `k < N`, the Haar function `hₖ` is constant on the dyadic cell numbered `N`. -/
+/-- For $`k < N`, the Haar function $`h_k` is constant on the dyadic cell numbered {lean}`N`. -/
 theorem haarFun_eq_of_mem_dyadicCell {k N : ℕ} (hk : k < N) {x y : I}
     (hx : x ∈ dyadicCell N) (hy : y ∈ dyadicCell N) :
     haarFun k x = haarFun k y := by
@@ -131,7 +142,7 @@ theorem haarFun_eq_of_mem_dyadicCell {k N : ℕ} (hk : k < N) {x y : I}
   exact congrArg₂ _ (if_congr (hmem (2 * k) (by omega)) rfl rfl)
     (if_congr (hmem (2 * k + 1) (by omega)) rfl rfl)
 
-/-- The Haar function `hₙ` is measurable for the dyadic filtration at step `n + 1`. -/
+/-- The Haar function $`h_n` is measurable for the dyadic filtration at step $`n + 1`. -/
 theorem measurable_haarFun_dyadicFiltration (n : ℕ) :
     Measurable[dyadicFiltration (n + 1)] (haarFun n) := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -146,19 +157,20 @@ theorem measurable_haarFun_dyadicFiltration (n : ℕ) :
 theorem measurable_haarFun (n : ℕ) : Measurable (haarFun n) :=
   (measurable_haarFun_dyadicFiltration n).mono (dyadicFiltration.le _) le_rfl
 
-/-- The Haar functions lie in every `Lᵖ(I)`. -/
+/-- The Haar functions lie in every $`L^p(I)`. -/
 theorem memLp_haarFun (p : ℝ≥0∞) (n : ℕ) : MemLp (haarFun n) p :=
   MemLp.of_bound (measurable_haarFun n).aestronglyMeasurable 1
     (ae_of_all _ (norm_haarFun_le n))
 
-/-- Viewed as a `𝕜`-valued function, each Haar function lies in every `Lᵖ(I; 𝕜)`. -/
+/-- Viewed as a {lean}`𝕜`-valued function, each Haar function lies in every $`L^p(I; \mathbb{k})`.
+-/
 theorem memLp_ofReal_haarFun (𝕜 : Type*) [RCLike 𝕜] (p : ℝ≥0∞) (n : ℕ) :
     MemLp (fun x => (haarFun n x : 𝕜)) p :=
   MemLp.of_bound
     (RCLike.continuous_ofReal.measurable.comp (measurable_haarFun n)).aestronglyMeasurable
     1 (ae_of_all _ fun x => by simpa using norm_haarFun_le n x)
 
-/-- For `0 < n`, the Haar function `hₙ` has integral zero. -/
+/-- For $`0 < n`, the Haar function $`h_n` has integral zero. -/
 theorem integral_haarFun {n : ℕ} (hn : 0 < n) : ∫ x, haarFun n x = 0 := by
   have hint (m : ℕ) : Integrable ((dyadicCell m).indicator (1 : I → ℝ)) :=
     (integrable_const (1 : ℝ)).indicator (measurableSet_dyadicCell m)
@@ -203,9 +215,9 @@ theorem integral_haarFun_mul_self {n : ℕ} (hn : 0 < n) :
     · simp [haarFun_eq_zero hn hx, hx]
   rw [hfun, integral_indicator_one (measurableSet_dyadicCell n)]
 
-/-- **The Haar functions are martingale differences.** For `0 < n`, the Haar function `hₙ` has
-conditional expectation zero given the dyadic filtration at step `n`: it is supported in the atom
-numbered `n` of that σ-algebra, with integral zero there. -/
+/-- *The Haar functions are martingale differences.* For $`0 < n`, the Haar function $`h_n` has
+conditional expectation zero given the dyadic filtration at step {lean}`n`: it is supported in the
+atom numbered {lean}`n` of that σ-algebra, with integral zero there. -/
 theorem condExp_haarFun {n : ℕ} (hn : 0 < n) :
     volume[haarFun n | dyadicFiltration n] =ᵐ[volume] 0 := by
   have hmem : n ∈ Set.Ico n (2 * n) := ⟨le_rfl, by omega⟩
@@ -230,8 +242,8 @@ theorem setIntegral_haarFun_eq_zero {n k : ℕ} (hn : 0 < n) (hkn : k ≤ n)
     ((memLp_haarFun 1 n).integrable le_rfl) (dyadicFiltration.mono hkn A hA)]
   exact (integral_congr_ae (ae_restrict_of_ae (condExp_haarFun hn))).trans (integral_zero _ _)
 
-/-- Viewed as a `𝕜`-valued function, `hₙ` (`0 < n`) has conditional expectation zero given
-`dyadicFiltration n`. -/
+/-- Viewed as a {lean}`𝕜`-valued function, $`h_n` ($`0 < n`) has conditional expectation zero given
+{lean}`dyadicFiltration n`. -/
 theorem condExp_ofReal_haarFun (𝕜 : Type*) [RCLike 𝕜] {n : ℕ} (hn : 0 < n) :
     volume[fun x => (haarFun n x : 𝕜) | dyadicFiltration n] =ᵐ[volume] 0 := by
   refine ((RCLike.ofRealCLM (K := 𝕜)).comp_condExp_comm
@@ -243,35 +255,35 @@ theorem condExp_ofReal_haarFun (𝕜 : Type*) [RCLike 𝕜] {n : ℕ} (hn : 0 < 
 
 variable (𝕜 : Type*) [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The dyadic averaging projection of rank `N` on `Lᵖ(I; 𝕜)`: `0` for `N = 0`, and for `0 < N`
-conditional expectation with respect to `dyadicFiltration N`, which averages a function over each
-of the `N` dyadic cells numbered `N, …, 2 * N - 1`. These are the initial projections of the Haar
-basis (`haarBasis_proj`). -/
+/-- The dyadic averaging projection of rank {lean}`N` on $`L^p(I; \mathbb{k})`: $`0` for $`N = 0`,
+and for $`0 < N` conditional expectation with respect to {lean}`dyadicFiltration N`, which averages
+a function over each of the {lean}`N` dyadic cells numbered $`N, \ldots, 2 \cdot N - 1`. These are
+the initial projections of the Haar basis ({forward}`haarBasis_proj`). -/
 def dyadicProj (N : ℕ) : Lp 𝕜 p (volume : Measure I) →L[𝕜] Lp 𝕜 p (volume : Measure I) :=
   if N = 0 then 0 else condExpLp 𝕜 (dyadicFiltration N) p volume
 
-/-- The dyadic averaging projection of rank `0` is `0`. -/
+/-- The dyadic averaging projection of rank $`0` is $`0`. -/
 @[simp]
 theorem dyadicProj_zero : dyadicProj 𝕜 p 0 = 0 :=
   ite_eq_left rfl
 
-/-- For `N ≠ 0`, `dyadicProj 𝕜 p N` is conditional expectation on `Lᵖ` given
-`dyadicFiltration N`. -/
+/-- For $`N \ne 0`, {lean}`dyadicProj 𝕜 p N` is conditional expectation on $`L^p` given
+{lean}`dyadicFiltration N`. -/
 theorem dyadicProj_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     dyadicProj 𝕜 p N = condExpLp 𝕜 (dyadicFiltration N) p volume :=
   ite_eq_right hN
 
 variable {𝕜 p}
 
-/-- For `N ≠ 0`, `dyadicProj 𝕜 p N f` agrees a.e. with the conditional expectation of `f` given
-`dyadicFiltration N`. -/
+/-- For $`N \ne 0`, {lean}`dyadicProj 𝕜 p N f` agrees a.e. with the conditional expectation of
+{lean}`f` given {lean}`dyadicFiltration N`. -/
 theorem dyadicProj_ae_eq {N : ℕ} (hN : N ≠ 0) (f : Lp 𝕜 p (volume : Measure I)) :
     dyadicProj 𝕜 p N f =ᵐ[volume] volume[f | dyadicFiltration N] := by
   rw [dyadicProj_of_ne_zero 𝕜 p hN]
   exact condExpLp_ae_eq f
 
-/-- For `N ≠ 0`, the dyadic averaging projection of `f` is a.e. the conditional expectation of any
-a.e. representative `g` of `f`. -/
+/-- For $`N \ne 0`, the dyadic averaging projection of {lean}`f` is a.e. the conditional expectation
+of any a.e. representative {lean}`g` of {lean}`f`. -/
 theorem dyadicProj_ae_eq_of_ae_eq {N : ℕ} (hN : N ≠ 0) {f : Lp 𝕜 p (volume : Measure I)}
     {g : I → 𝕜} (hfg : f =ᵐ[volume] g) :
     dyadicProj 𝕜 p N f =ᵐ[volume] volume[g | dyadicFiltration N] :=
@@ -286,7 +298,7 @@ theorem norm_dyadicProj_le (N : ℕ) : ‖dyadicProj 𝕜 p N‖ ≤ 1 := by
     exact norm_condExpLp_le 𝕜 _ p volume
 
 variable (𝕜 p) in
-/-- **The composition law of the dyadic averaging projections.** -/
+/-- *The composition law of the dyadic averaging projections.* -/
 @[simp]
 theorem dyadicProj_dyadicProj (n m : ℕ) (f : Lp 𝕜 p (volume : Measure I)) :
     dyadicProj 𝕜 p n (dyadicProj 𝕜 p m f) = dyadicProj 𝕜 p (min n m) f := by
@@ -315,8 +327,8 @@ theorem dyadicProj_comp_dyadicProj (n m : ℕ) :
     dyadicProj 𝕜 p n ∘L dyadicProj 𝕜 p m = dyadicProj 𝕜 p (min n m) :=
   ContinuousLinearMap.ext (dyadicProj_dyadicProj 𝕜 p n m)
 
-/-- **The dyadic averaging projections converge strongly to the identity** on `Lᵖ(I; 𝕜)`,
-`1 ≤ p < ∞`. -/
+/-- *The dyadic averaging projections converge strongly to the identity* on $`L^p(I; \mathbb{k})`,
+$`1 \le p < \infty`. -/
 theorem tendsto_dyadicProj (hp : p ≠ ∞) (f : Lp 𝕜 p (volume : Measure I)) :
     Tendsto (fun N => dyadicProj 𝕜 p N f) atTop (𝓝 f) := by
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']
@@ -324,7 +336,7 @@ theorem tendsto_dyadicProj (hp : p ≠ ∞) (f : Lp 𝕜 p (volume : Measure I))
   filter_upwards [eventually_ne_atTop 0] with N hN
   exact eLpNorm_congr_ae ((dyadicProj_ae_eq hN f).symm.sub EventuallyEq.rfl)
 
-/-- The Haar function `hₙ` is fixed by the dyadic averaging projection of rank `n + 1`. -/
+/-- The Haar function $`h_n` is fixed by the dyadic averaging projection of rank $`n + 1`. -/
 private theorem dyadicProj_succ_haarFun (n : ℕ) :
     dyadicProj 𝕜 p (n + 1) ((memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜))) =
       (memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜)) := by
@@ -337,7 +349,7 @@ private theorem dyadicProj_succ_haarFun (n : ℕ) :
     ((memLp_ofReal_haarFun 𝕜 1 n).integrable le_rfl)]
   exact (memLp_ofReal_haarFun 𝕜 p n).coeFn_toLp.symm
 
-/-- The Haar function `hₙ` is annihilated by the dyadic averaging projection of rank `n`. -/
+/-- The Haar function $`h_n` is annihilated by the dyadic averaging projection of rank {lean}`n`. -/
 private theorem dyadicProj_haarFun_self (n : ℕ) :
     dyadicProj 𝕜 p n ((memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜))) = 0 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -345,8 +357,8 @@ private theorem dyadicProj_haarFun_self (n : ℕ) :
   exact Lp.ext (((dyadicProj_ae_eq_of_ae_eq hn.ne' (memLp_ofReal_haarFun 𝕜 p n).coeFn_toLp).trans
     (condExp_ofReal_haarFun 𝕜 hn)).trans (Lp.coeFn_zero 𝕜 p (volume : Measure I)).symm)
 
-/-- The Haar function `hₙ` is fixed by the dyadic averaging projections of rank above `n`, and
-annihilated by the others. -/
+/-- The Haar function $`h_n` is fixed by the dyadic averaging projections of rank above {lean}`n`,
+and annihilated by the others. -/
 private theorem dyadicProj_haarFun (N n : ℕ) :
     dyadicProj 𝕜 p N ((memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜))) =
       if n < N then (memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜)) else 0 := by
@@ -387,9 +399,9 @@ private theorem linearIndependent_haarFun_toLp (N : ℕ) :
   rw [ite_eq_left (by omega), ite_eq_right (by omega), sub_zero] at h
   exact (smul_eq_zero.1 h).resolve_right (haarFun_toLp_ne_zero i)
 
-/-- **The dyadic averaging projections average over the atoms.** For `0 < N`, the projection
-`dyadicProj 𝕜 p N f` is the step function equal on each dyadic cell numbered `N, …, 2 * N - 1` to
-the average of `f` over that cell. -/
+/-- *The dyadic averaging projections average over the atoms.* For $`0 < N`, the projection
+{lean}`dyadicProj 𝕜 p N f` is the step function equal on each dyadic cell numbered
+$`N, \ldots, 2 \cdot N - 1` to the average of {lean}`f` over that cell. -/
 theorem dyadicProj_eq_sum {N : ℕ} (hN : 0 < N) (f : Lp 𝕜 p (volume : Measure I)) :
     dyadicProj 𝕜 p N f = ∑ n ∈ Finset.Ico N (2 * N), (⨍ y in dyadicCell n, f y) •
       indicatorConstLp p (measurableSet_dyadicCell n) (measure_ne_top _ _) (1 : 𝕜) := by
@@ -412,9 +424,9 @@ theorem dyadicProj_eq_sum {N : ℕ} (hN : 0 < N) (f : Lp 𝕜 p (volume : Measur
       hnx ((dyadicAtom_eq_iff (Finset.mem_Ico.1 hn)).2 hc).symm, smul_zero]
 
 variable (𝕜 p) in
-/-- The dyadic averaging projection of rank `N` has rank `N`: its range lies in the span of the
-indicators of the `N` atoms of `dyadicFiltration N`, and contains the `N` linearly independent
-Haar functions `h₀, …, h_{N-1}`. -/
+/-- The dyadic averaging projection of rank {lean}`N` has rank {lean}`N`: its range lies in the span
+of the indicators of the {lean}`N` atoms of {lean}`dyadicFiltration N`, and contains the {lean}`N`
+linearly independent Haar functions $`h_0, \ldots, h_{N-1}`. -/
 theorem finrank_range_dyadicProj (N : ℕ) :
     Module.finrank 𝕜 (dyadicProj 𝕜 p N).toLinearMap.range = N := by
   classical
@@ -441,9 +453,10 @@ theorem finrank_range_dyadicProj (N : ℕ) :
 /-! ### The Haar basis -/
 
 variable (𝕜 p) in
-/-- **The Haar basis of `Lᵖ([0, 1]; 𝕜)`**, `1 ≤ p < ∞`: the Haar functions `haarFun n`, in their
-breadth-first order, form a Schauder basis of `Lᵖ(I; 𝕜)` whose initial projections are the dyadic
-averaging projections (`haarBasis_proj`). -/
+/-- *The Haar basis of $`L^p([0, 1]; \mathbb{k})`*, $`1 \le p < \infty`: the Haar functions
+{forward_lean}`haarFun n`, in their breadth-first order, form a Schauder basis of
+$`L^p(I; \mathbb{k})` whose initial projections are the dyadic averaging projections
+({forward}`haarBasis_proj`). -/
 def haarBasis (hp : p ≠ ∞) : SchauderBasis 𝕜 (Lp 𝕜 p (volume : Measure I)) :=
   SchauderBasis.RankOneDecomposition.basis
     { P := dyadicProj 𝕜 p
@@ -457,13 +470,13 @@ def haarBasis (hp : p ≠ ∞) : SchauderBasis 𝕜 (Lp 𝕜 p (volume : Measure
           dyadicProj_succ_haarFun, dyadicProj_haarFun_self, sub_zero]⟩
       e_ne_zero := haarFun_toLp_ne_zero }
 
-/-- The `n`-th vector of `haarBasis` is the `Lᵖ` class of `haarFun n`. -/
+/-- The {lean}`n`-th vector of {name}`haarBasis` is the $`L^p` class of {lean}`haarFun n`. -/
 @[simp]
 theorem haarBasis_apply (hp : p ≠ ∞) (n : ℕ) :
     haarBasis 𝕜 p hp n = (memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜)) :=
   congrFun (SchauderBasis.RankOneDecomposition.basis_coe _) n
 
-/-- The `n`-th vector of the Haar basis is a.e. the Haar function `hₙ`. -/
+/-- The {lean}`n`-th vector of the Haar basis is a.e. the Haar function $`h_n`. -/
 theorem coeFn_haarBasis (hp : p ≠ ∞) (n : ℕ) :
     haarBasis 𝕜 p hp n =ᵐ[volume] fun x => (haarFun n x : 𝕜) :=
   (memLp_ofReal_haarFun 𝕜 p n).coeFn_toLp

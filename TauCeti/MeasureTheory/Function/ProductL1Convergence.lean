@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.ProdSubProd
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L¹` convergence of a finite product
+# $`L^1` convergence of a finite product
 
-If finitely many families of unit-ball-valued functions each converge in `L¹`, then their pointwise
-product converges in `L¹` to the product of the limits:
+If finitely many families of unit-ball-valued functions each converge in $`L^1`, then their
+pointwise product converges in $`L^1` to the product of the limits:
 
-```text
+```
 ∫ ‖∏ i ∈ s, F i j ω - ∏ i ∈ s, g i ω‖ ∂μ → 0.
 ```
 
-The whole content is the pointwise telescoping bound `norm_prod_sub_prod_le_sum_norm_sub`, which
-turns the integrand into a finite sum of the individual discrepancies; integrating and summing then
-gives the result with no Hölder or dominated-convergence machinery.
+The whole content is the pointwise telescoping bound
+{name (full := TauCeti.norm_prod_sub_prod_le_sum_norm_sub)}`norm_prod_sub_prod_le_sum_norm_sub`,
+which turns the integrand into a finite sum of the individual discrepancies; integrating and summing
+then gives the result with no Hölder or dominated-convergence machinery.
 
-The unit-ball hypotheses are what make the constant `1`: for indicator observables both a block
-average and its conditional expectation lie in `[0, 1]`, which is the motivating case. In the `L²`
-route to de Finetti's theorem (`TauCeti.Probability.DeFinetti.ViaL2.WindowProduct`) this is the step
-from "each window average converges in `L¹`" to "the product of finitely many window averages
-converges in `L¹`", which the disjoint-window block factorization consumes.
+The unit-ball hypotheses are what make the constant $`1`: for indicator observables both a block
+average and its conditional expectation lie in $`[0, 1]`, which is the motivating case. In the
+$`L^2` route to de Finetti's theorem
+({module -checked}`TauCeti.Probability.DeFinetti.ViaL2.WindowProduct`) this is the step from "each
+window average converges in $`L^1`" to "the product of finitely many window averages converges in
+$`L^1`", which the disjoint-window block factorization consumes.
 
-Everything is stated for an arbitrary `Finset ι` of factors, an arbitrary filter on the
-approximating index, and an arbitrary seminormed commutative ring of values, with a.e. bounds and
-`AEStronglyMeasurable` hypotheses, since that is all the integral sees. Nothing here mentions a
-process, a σ-algebra or exchangeability.
+Everything is stated for an arbitrary {forward_lean}`Finset ι` of factors, an arbitrary filter on
+the approximating index, and an arbitrary seminormed commutative ring of values, with a.e. bounds
+and {name}`MeasureTheory.AEStronglyMeasurable` hypotheses, since that is all the integral sees.
+Nothing here mentions a process, a σ-algebra or exchangeability.
 -/
 
 public section
@@ -46,9 +51,10 @@ namespace MeasureTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- **A finite product of unit-ball families converges in `L¹`.** If each of finitely many families
-`F i ·` converges to `g i` in `L¹`, and every value lies almost everywhere in the closed unit ball,
-then the product `∏ i ∈ s, F i j` converges to `∏ i ∈ s, g i` in `L¹`. -/
+/-- *A finite product of unit-ball families converges in $`L^1`.* If each of finitely many families
+$`F i \cdot` converges to $`g(i)` in $`L^1`, and every value lies almost everywhere in the closed
+unit ball, then the product {lean}`fun j => ∏ i ∈ s, F i j` converges to {lean}`∏ i ∈ s, g i` in
+$`L^1`. -/
 theorem tendsto_integral_norm_prod_sub_prod {ι ι' R : Type*} [SeminormedCommRing R]
     {l : Filter ι'} {μ : Measure Ω} [IsFiniteMeasure μ] {s : Finset ι}
     {F : ι → ι' → Ω → R} {g : ι → Ω → R}

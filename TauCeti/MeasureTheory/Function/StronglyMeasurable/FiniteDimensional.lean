@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong measurability of operator-valued functions on a finite-dimensional space
 
-A function `T : α → E →L[𝕜] F` is almost everywhere strongly measurable for the operator norm
-exactly when each orbit `a ↦ T a v` is, provided `E` is finite-dimensional
-(`TauCeti.aestronglyMeasurable_clm_apply_iff`). One direction holds in general, since evaluation
-at `v` is a continuous linear map `ContinuousLinearMap.apply`. For the other,
-`T a = ∑ i, (b.coord i).smulRight (T a (b i))` for a basis `b` of `E`, a finite sum of continuous
-linear images of the orbits `a ↦ T a (b i)`.
+A function $`T`, sending each point of $`\alpha` to a continuous $`\Bbbk`-linear map from $`E` to
+$`F`, is almost everywhere strongly measurable for the operator norm exactly when each orbit
+$`a \mapsto T a v` is, provided $`E` is finite-dimensional
+({forward}`TauCeti.aestronglyMeasurable_clm_apply_iff`). One direction holds in general, since
+evaluation at $`v` is a continuous linear map {name}`ContinuousLinearMap.apply`. For the other,
+$`T(a) = \sum_i \operatorname{smulRight}(\operatorname{coord}_b(i), T(a)(b(i)))` for a basis $`b` of
+$`E`, a finite sum of continuous linear images of the orbits $`a \mapsto T(a)(b(i))`.
 
-In infinite dimension the orbit condition is weaker in general: the strong operator topology and
-the norm topology then give different notions of measurability. Measurability of the orbits is
-what is checkable for time-dependent operators, for instance `t ↦ A t v w` for the energy forms of
-a parabolic equation; this file upgrades it to the operator norm once the operators are restricted
-to a finite-dimensional subspace.
+In infinite dimension the orbit condition is weaker in general: the strong operator topology and the
+norm topology then give different notions of measurability. Measurability of the orbits is what is
+checkable for time-dependent operators, for instance $`t \mapsto A t v w` for the energy forms of a
+parabolic equation; this file upgrades it to the operator norm once the operators are restricted to
+a finite-dimensional subspace.
 -/
 
 public section
@@ -36,7 +40,7 @@ variable {α 𝕜 E F : Type*} {_ : MeasurableSpace α} {μ : Measure α} [Nontr
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- On a finite-dimensional space, an operator-valued function is almost everywhere strongly
-measurable for the operator norm exactly when each of its orbits `a ↦ T a v` is. -/
+measurable for the operator norm exactly when each of its orbits $`a \mapsto T a v` is. -/
 theorem aestronglyMeasurable_clm_apply_iff {T : α → E →L[𝕜] F} :
     AEStronglyMeasurable T μ ↔ ∀ v, AEStronglyMeasurable (fun a ↦ T a v) μ := by
   refine ⟨fun h v ↦ (ContinuousLinearMap.apply 𝕜 F v).continuous.comp_aestronglyMeasurable h,

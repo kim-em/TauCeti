@@ -8,24 +8,30 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of Carathéodory compositions
 
-Let `g : α → X → G` be a *Carathéodory function*: `t ↦ g t x` is almost everywhere strongly
-measurable for each `x` and `x ↦ g t x` is continuous for almost every `t`. Then `t ↦ g t (u t)` is
-almost everywhere strongly measurable for every almost everywhere strongly measurable `u : α → X`
-(`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`); in fact continuity of `g t`
-at the point `u t` suffices. When `G` is second countable, for instance for a real-valued `g`,
-measurability of each section `t ↦ g t x` already implies the measurability hypothesis.
+Let $`g : \alpha \to X \to G` be a _Carathéodory function_: $`t \mapsto g t x` is almost everywhere
+strongly measurable for each $`x` and $`x \mapsto g t x` is continuous for almost every $`t`. Then
+$`t \mapsto g(t, u(t))` is almost everywhere strongly measurable for every almost everywhere
+strongly measurable $`u : \alpha \to X`
+({forward}`MeasureTheory.AEStronglyMeasurable.apply_of_forall_of_continuousAt`); in fact continuity
+of $`g(t)` at the point $`u(t)` suffices. When $`G` is second countable, for instance for a
+real-valued $`g`, measurability of each section $`t \mapsto g t x` already implies the measurability
+hypothesis.
 
-No separability or metrizability is asked of `X`: `u` is approximated by simple functions `s`, on
-whose finitely many fibres `t ↦ g t (s t)` is one of the sections `t ↦ g t x`. This
-is what weak measurability of a time-dependent operator `A(t) : V →L[ℝ] V*` in parabolic problems
-needs: `t ↦ A(t) u(t) φ(t)` is measurable as soon as `t ↦ A(t) u v` is for all fixed `u, v`, for
-an arbitrary Hilbert space `V`. Mathlib's
-`stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable` proves joint measurability
-instead, which needs a second-countable metrizable parameter space.
+No separability or metrizability is asked of $`X`: $`u` is approximated by simple functions $`s`, on
+whose finitely many fibres $`t \mapsto g(t, s(t))` is one of the sections $`t \mapsto g t x`. This
+is what weak measurability of a time-dependent operator $`A(t)`, a continuous $`\mathbb{R}`-linear
+map from $`V` to $`V^*`, in parabolic problems needs: $`t \mapsto A(t) u(t) \varphi(t)` is
+measurable as soon as $`t \mapsto A(t) u v` is for all fixed $`u, v`, for an arbitrary Hilbert space
+$`V`. Mathlib's
+{name (full := MeasureTheory.stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable)}`stronglyMeasurable_uncurry_of_continuous_of_stronglyMeasurable`
+proves joint measurability instead, which needs a second-countable metrizable parameter space.
 
 The pointwise version and the finite-support versions allow the same evaluation without
 separability assumptions on the parameter space. The finite-support versions assume that the
@@ -33,7 +39,7 @@ evaluated family preserves zero and allow an arbitrary measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, Proposition 1.1.28.
 -/
 
@@ -48,7 +54,7 @@ namespace MeasureTheory
 variable {α X G : Type*} [MeasurableSpace α] {μ : Measure α} [TopologicalSpace X]
   [TopologicalSpace G] [TopologicalSpace.PseudoMetrizableSpace G]
 
-/-- **Pointwise Carathéodory composition.** Strongly measurable sections evaluated at a
+/-- *Pointwise Carathéodory composition.* Strongly measurable sections evaluated at a
 strongly measurable argument are strongly measurable if each section in the argument variable
 is continuous at the evaluation point. -/
 theorem StronglyMeasurable.apply_of_forall_of_continuousAt {u : α → X}
@@ -70,9 +76,10 @@ theorem StronglyMeasurable.apply_of_forall_of_continuousAt {u : α → X}
   exact stronglyMeasurable_of_tendsto atTop (fun n ↦ hs (hu.approx n))
     (tendsto_pi_nhds.2 fun t ↦ (hg_cont t).tendsto.comp (hu.tendsto_approx t))
 
-/-- **Carathéodory composition.** If `t ↦ g t x` is almost everywhere strongly measurable for every
-`x` and `g t` is continuous at `u t` for almost every `t`, then `t ↦ g t (u t)` is almost everywhere
-strongly measurable for every almost everywhere strongly measurable `u`. -/
+/-- *Carathéodory composition.* If $`t \mapsto g t x` is almost everywhere strongly measurable for
+every $`x` and $`g(t)` is continuous at $`u(t)` for almost every $`t`, then $`t \mapsto g(t, u(t))`
+is almost everywhere strongly measurable for every almost everywhere strongly measurable {lean}`u`.
+-/
 theorem AEStronglyMeasurable.apply_of_forall_of_continuousAt {u : α → X}
     (hu : AEStronglyMeasurable u μ) {g : α → X → G}
     (hg : ∀ x, AEStronglyMeasurable (fun t => g t x) μ)

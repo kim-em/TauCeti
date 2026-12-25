@@ -9,19 +9,21 @@ public import TauCeti.Analysis.Polynomial.AtInfinity
 public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+
 /-!
 # Polynomial moments over finite measures
 
 Over a finite measure, a polynomial over a normed ring with multiplicative norm, of natural degree
-`d`, has the same `L^q` membership condition as the `d`-th power of every almost everywhere
-strongly measurable argument, for every exponent `q`.
+$`d`, has the same $`L^q` membership condition as the $`d`-th power of every almost everywhere
+strongly measurable argument, for every exponent $`q`.
 The zero polynomial is included: its natural degree is zero, and both the zero function and
-the constant one belong to `L^q` over a finite measure. The ring may be trivial.
+the constant one belong to $`L^q` over a finite measure. The ring may be trivial.
 The pointwise comparison is the existing global polynomial growth bound.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, second edition, Chapter 13 (spectral integrals).
+* W. Rudin, _Functional Analysis_, second edition, Chapter 13 (spectral integrals).
 -/
 
 public noncomputable section
@@ -31,8 +33,8 @@ namespace MeasureTheory
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {R : Type*} [NormedRing R] [NormMulClass R] {q : ENNReal}
 
-/-- A polynomial of degree at most `n` preserves `L^q` membership on the `n`-th moment class.
-No nontrivial-ring, nonzero-polynomial, or positive-degree hypothesis is needed. -/
+/-- A polynomial of degree at most {lean}`n` preserves $`L^q` membership on the {lean}`n`-th moment
+class. No nontrivial-ring, nonzero-polynomial, or positive-degree hypothesis is needed. -/
 theorem MemLp.polynomial_eval_of_degree_le {f : X → R} {n : ℕ}
     (hfn : MemLp (fun x ↦ f x ^ n) q μ) (hf : AEStronglyMeasurable f μ)
     (p : Polynomial R) (hp : p.degree ≤ (n : WithBot ℕ)) :
@@ -49,8 +51,8 @@ theorem MemLp.polynomial_eval_of_degree_le {f : X → R} {n : ℕ}
   exact .of_forall fun x ↦ by simpa only [Polynomial.eval_X_pow] using hC (f x)
 
 /-- Over a finite measure, evaluating a polynomial at an almost everywhere strongly measurable
-function belongs to `L^q` exactly when its highest natural moment does, including `q = 0` and `∞`.
-The zero polynomial and the trivial ring are included. -/
+function belongs to $`L^q` exactly when its highest natural moment does, including $`q = 0` and
+$`\infty`. The zero polynomial and the trivial ring are included. -/
 theorem AEStronglyMeasurable.memLp_polynomial_eval_iff_pow_natDegree {f : X → R}
     (hf : AEStronglyMeasurable f μ) (p : Polynomial R) :
     MemLp (fun x ↦ p.eval (f x)) q μ ↔ MemLp (fun x ↦ f x ^ p.natDegree) q μ := by

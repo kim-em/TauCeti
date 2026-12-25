@@ -12,6 +12,8 @@ import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Martingale
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.PhaseContraction
 
+set_option doc.verso true
+
 /-!
 # UMD bounds for Banach-valued Haar sums
 
@@ -24,13 +26,13 @@ any Bochner Lᵖ function; no mean-zero assumption is needed.
 The ordered Haar partial sums are dyadic conditional expectations. Their scalar
 martingale transforms multiply one Haar component at a time, including the initial
 expectation. The general-filtration estimate
-`TauCeti.UMD.CubeBound.eLpNorm_scalarTransform_le_of_martingaleOnCover` therefore retains
+{name}`TauCeti.UMD.CubeBound.eLpNorm_scalarTransform_le_of_martingaleOnCover` therefore retains
 the cube constant. Finite phase contraction gives arbitrary coefficients in the closed
 scalar unit disk.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 

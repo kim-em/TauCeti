@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Pow.PowSign
 public import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms of Thorin's analytic family
+# $`L^p` seminorms of Thorin's analytic family
 
-For a simple function `u` with values in a complex normed space, the member
-`u.map (TauCeti.powSign w) = sgn(u) |u| ^ w` of Thorin's analytic family through `u` has pointwise
-norm at most `|u| ^ re w`. If `u` lies in the unit ball of `Lˢ`, it therefore lies in the unit
-ball of `Lᵗ` for `1 / t = re w / s` (`MeasureTheory.SimpleFunc.eLpNorm_map_powSign_le_one`). This
-is the boundary estimate of the analytic family in the Riesz–Thorin theorem.
+For a simple function $`u` with values in a complex normed space, the member
+$`u_w = \operatorname{sgn}(u) |u|^w` of Thorin's analytic family through $`u` has pointwise norm at
+most $`|u|^{\operatorname{re} w}`. If $`u` lies in the unit ball of $`L^s`, it therefore lies in the
+unit ball of $`L^t` for $`1 / t = \operatorname{re} w / s`
+({forward}`MeasureTheory.SimpleFunc.eLpNorm_map_powSign_le_one`). This is the boundary estimate of
+the analytic family in the Riesz–Thorin theorem.
 -/
 
 public section
@@ -27,8 +31,10 @@ namespace MeasureTheory.SimpleFunc
 variable {α E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {mα : MeasurableSpace α}
   {μ : Measure α}
 
-/-- The member `u_w = sgn(u) |u| ^ w` of the analytic family through `u` has `Lᵗ` norm at most
-one, where `1 / t = re w / s`, whenever `u` has `Lˢ` norm at most one. -/
+/-- The member $`u_w = \operatorname{sgn}(u) |u|^w` of the analytic family through {lean}`u` has
+$`L^t` norm at most one, where $`1 / t = \operatorname{re} w / s`, whenever {lean}`u` has $`L^s`
+norm at most one.
+-/
 theorem eLpNorm_map_powSign_le_one (u : SimpleFunc α E) {s t : ℝ≥0∞} {w : ℂ} (hw : 0 ≤ w.re)
     (ht : t⁻¹ = ENNReal.ofReal w.re * s⁻¹) (hu : eLpNorm u s μ ≤ 1) :
     eLpNorm (u.map (TauCeti.powSign w)) t μ ≤ 1 :=

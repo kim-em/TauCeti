@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Function.SchwarzRearrangement.Lipschitz
 public import TauCeti.MeasureTheory.Function.Coarea.DistributionFunction
 public import TauCeti.Analysis.Calculus.Sard.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical values of Schwarz rearrangements
@@ -18,26 +21,26 @@ contains neither zero-gradient points nor nondifferentiability points. This is t
 critical-value input to the reciprocal-gradient coarea formula for the distribution function of a
 rearrangement.
 
-Consequently, if the superlevel sets `{h > t}` have finite volume for `t > 0`, then at almost
-every level `t > 0` the reciprocal-gradient level integral of the rearrangement `h*` is exactly
-minus the derivative of the distribution function `μ_h(t) = |{h > t}|` of `h`:
+Consequently, if the superlevel sets $`\{h > t\}` have finite volume for $`t > 0`, then at almost
+every level $`t > 0` the reciprocal-gradient level integral of the rearrangement $`h^*` is exactly
+minus the derivative of the distribution function $`\mu_h(t) = |\{h > t\}|` of $`h`:
 
-`∫_{{h* = t} ∩ {Dh* ≠ 0}} ‖Dh*‖⁻¹ dHⁿ⁻¹ = -μ_h'(t)`
+$$`\int_{\{h^* = t\} \cap \{Dh^* \ne 0\}} \|Dh^*\|^{-1} \, d\mathcal{H}^{n-1} = -\mu_h'(t)`
 
-(`LipschitzWith.ae_setLIntegral_inv_enorm_fderiv_toReal_schwarzRearrangement_eq_ofReal_neg_deriv`).
-For `h` itself only the inequality `≤` holds in general
-(`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`). The Pólya–Szegő
+({forward}`LipschitzWith.ae_setLIntegral_inv_enorm_fderiv_toReal_schwarzRearrangement_eq_ofReal_neg_deriv`).
+For $`h` itself only the inequality $`\le` holds in general
+({name}`MeasureTheory.ae_setLIntegral_inv_enorm_fderiv_le_ofReal_neg_deriv`). The Pólya–Szegő
 inequality for Lipschitz functions compares the two statements level by level.
 
-The representative is the canonical `schwarzRearrangement` followed by `ENNReal.toReal`.
-For integrable inputs the extended rearrangement is finite almost everywhere, by
-`MeasureTheory.Integrable.ae_schwarzRearrangement_ofReal_ne_top`. The critical-value assertion
-itself needs no integrability hypothesis and retains the same totalization conventions as
-`TauCeti.lipschitzWith_toReal_schwarzRearrangement`.
+The representative is the canonical {name}`TauCeti.schwarzRearrangement` followed by
+{name}`ENNReal.toReal`. For integrable inputs the extended rearrangement is finite almost
+everywhere, by {name}`MeasureTheory.Integrable.ae_schwarzRearrangement_ofReal_ne_top`. The
+critical-value assertion itself needs no integrability hypothesis and retains the same totalization
+conventions as {name}`TauCeti.lipschitzWith_toReal_schwarzRearrangement`.
 
 ## References
 
-* Bianchi–Gardner–Gronchi–Kiderlen, *The Pólya–Szegő inequality for smoothing rearrangements*,
+* Bianchi–Gardner–Gronchi–Kiderlen, _The Pólya–Szegő inequality for smoothing rearrangements_,
   arXiv:2206.09833, proof of Theorem 5.8.
 -/
 
@@ -66,12 +69,12 @@ theorem volume_image_setOf_fderiv_toReal_schwarzRearrangement_eq_zero
   intro x y hxy
   exact congrArg ENNReal.toReal (TauCeti.schwarzRearrangement_eq_of_norm_eq μ _ hxy)
 
-/-- **Level integrals of a rearranged Lipschitz function.** Let `h` be Lipschitz with superlevel
-sets `{h > t}` of finite volume for `t > 0`, and let `h*` be the real Schwarz rearrangement of its
-positive part. At almost every `t > 0`, the reciprocal-gradient level integral of `h*` equals minus
-the derivative of the distribution function `μ_h(t) = |{h > t}|` of `h`:
+/-- *Level integrals of a rearranged Lipschitz function.* Let {lean}`h` be Lipschitz with superlevel
+sets $`\{h > t\}` of finite volume for $`t > 0`, and let $`h^*` be the real Schwarz rearrangement of
+its positive part. At almost every $`t > 0`, the reciprocal-gradient level integral of $`h^*` equals
+minus the derivative of the distribution function $`\mu_h(t) = |\{h > t\}|` of {lean}`h`:
 
-`∫_{{h* = t} ∩ {Dh* ≠ 0}} ‖Dh*‖⁻¹ dHⁿ⁻¹ = -μ_h'(t)`. -/
+$$`\int_{\{h^* = t\} \cap \{Dh^* \ne 0\}} \|Dh^*\|^{-1} \, d\mathcal{H}^{n-1} = -\mu_h'(t)`. -/
 theorem ae_setLIntegral_inv_enorm_fderiv_toReal_schwarzRearrangement_eq_ofReal_neg_deriv
     (hh : LipschitzWith K h) (hfin : ∀ t, 0 < t → volume {x | t < h x} ≠ ∞) :
     ∀ᵐ t, 0 < t →

@@ -12,56 +12,67 @@ public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import TauCeti.MeasureTheory.Function.Lp.One
 public import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded continuous functions in `L∞`
+# Bounded continuous functions in $`L^\infty`
 
 Every bounded continuous function is essentially bounded, for any measure. Mathlib's
-`BoundedContinuousFunction.toLp` sends bounded continuous functions to `Lp E p μ` only for a
-finite measure; for `p = ∞` no finiteness is needed, and `BoundedContinuousFunction.toLpTop`
-is the corresponding continuous linear map `(α →ᵇ E) →L[𝕜] Lp E ∞ μ`, of norm at most one.
+{name}`BoundedContinuousFunction.toLp` sends bounded continuous functions to $`L^p(\mu, E)` only for
+a finite measure; for $`p = \infty` no finiteness is needed, and
+{forward}`BoundedContinuousFunction.toLpTop` is the corresponding continuous linear map from bounded
+continuous functions $`\alpha \to E` to $`L^\infty(\mu, E)`, $`\Bbbk`-linear and continuous, of norm
+at most one.
 
-When `μ` is positive on nonempty open sets, the essential supremum of a continuous function is
-its supremum, so `toLpTop` preserves norms and is injective. For real-valued functions it is
-monotone, an order embedding when `μ` is positive on open sets, and sends the constant
-function one to the constant class `1`. This is the comparison between
-supremum and essential-supremum norms used, for instance, to compare means on bounded
-uniformly continuous functions on a locally compact group with means on Haar `L∞`.
+When $`\mu` is positive on nonempty open sets, the essential supremum of a continuous function is
+its supremum, so {forward (full := BoundedContinuousFunction.toLpTop)}`toLpTop` preserves norms and
+is injective. For real-valued functions it is monotone, an order embedding when $`\mu` is positive
+on open sets, and sends the constant function one to the constant class $`1`. This is the comparison
+between supremum and essential-supremum norms used, for instance, to compare means on bounded
+uniformly continuous functions on a locally compact group with means on Haar $`L^\infty`.
 
-On a discrete space `toLpTop` is onto for every measure: truncate a representative off its
-almost-everywhere bound. If `μ` also charges every point, the only null set is empty, so
-`toLpTop` is isometric and identifies bounded functions with `L∞` as normed spaces and, for
-real values, as ordered spaces. For instance, `L∞` of a counting measure, or of a Haar measure
-on a discrete group, consists of all bounded functions.
+On a discrete space {forward (full := BoundedContinuousFunction.toLpTop)}`toLpTop` is onto for every
+measure: truncate a representative off its almost-everywhere bound. If $`\mu` also charges every
+point, the only null set is empty, so {forward (full := BoundedContinuousFunction.toLpTop)}`toLpTop`
+is isometric and identifies bounded functions with $`L^\infty` as normed spaces and, for real
+values, as ordered spaces. For instance, $`L^\infty` of a counting measure, or of a Haar measure on
+a discrete group, consists of all bounded functions.
 
-Composing `toLpTop` with Hölder's product `L∞ × Lᵖ → Lᵖ` makes multiplication of `Lᵖ` by bounded
-continuous scalar functions a bounded bilinear map, again for every measure
-(`BoundedContinuousFunction.mulLpL`).
+Composing {forward (full := BoundedContinuousFunction.toLpTop)}`toLpTop` with Hölder's product
+$`L^\infty \times L^p \to L^p` makes multiplication of $`L^p` by bounded continuous scalar functions
+a bounded bilinear map, again for every measure ({forward}`BoundedContinuousFunction.mulLpL`).
 
 ## Main definitions
 
-* `BoundedContinuousFunction.toLpTop μ 𝕜`: the class of a bounded continuous function in
-  `Lp E ∞ μ`, as a continuous linear map.
-* `BoundedContinuousFunction.toLpTopLinearIsometryEquiv μ 𝕜`: on a discrete space, for a
-  measure charging every point, `toLpTop` as a linear isometry equivalence.
-* `BoundedContinuousFunction.mulLpL μ p`: multiplication `(F, f) ↦ F • f` of `Lᵖ(μ, E)` by bounded
-  continuous scalar functions, as a continuous bilinear map.
+* {forward}`BoundedContinuousFunction.toLpTop` (with arguments μ and 𝕜): the class of a bounded
+  continuous function in $`L^\infty(\mu, E)`, as a continuous linear map.
+* {forward}`BoundedContinuousFunction.toLpTopLinearIsometryEquiv` (with arguments μ and 𝕜): on a
+  discrete space, for a measure charging every point,
+  {forward (full := BoundedContinuousFunction.toLpTop)}`toLpTop` as a linear isometry equivalence.
+* {forward}`BoundedContinuousFunction.mulLpL` (with arguments μ and p): multiplication
+  $`(F, f) \mapsto F \cdot f` of $`L^p(\mu, E)` by bounded continuous scalar functions, as a
+  continuous bilinear map.
 
 ## Main results
 
-* `BoundedContinuousFunction.coeFn_toLpTop`: the class of `f` is almost everywhere `f`.
-* `BoundedContinuousFunction.toLp_top_eq_toLpTop`: for a finite measure it agrees with
-  `BoundedContinuousFunction.toLp`.
-* `BoundedContinuousFunction.norm_toLpTop_le`: `‖[f]‖ ≤ ‖f‖` for every measure.
-* `BoundedContinuousFunction.norm_toLpTop`: `‖[f]‖ = ‖f‖` when `μ` is positive on open sets.
-* `BoundedContinuousFunction.toLpTop_le_toLpTop_iff`: for such `μ`, the map is an order
+* {forward}`BoundedContinuousFunction.coeFn_toLpTop`: the class of $`f` is almost everywhere $`f`.
+* {forward}`BoundedContinuousFunction.toLp_top_eq_toLpTop`: for a finite measure it agrees with
+  {name}`BoundedContinuousFunction.toLp`.
+* {forward}`BoundedContinuousFunction.norm_toLpTop_le`: $`\|[f]\| \le \|f\|` for every measure.
+* {forward}`BoundedContinuousFunction.norm_toLpTop`: $`\|[f]\| = \|f\|` when $`\mu` is positive on
+  open sets.
+* {forward}`BoundedContinuousFunction.toLpTop_le_toLpTop_iff`: for such $`\mu`, the map is an order
   embedding on real-valued functions.
-* `BoundedContinuousFunction.toLpTop_surjective`: on a discrete space, every class in `L∞` is the
-  class of a bounded function.
-* `BoundedContinuousFunction.toLpTop_one`: the constant function one goes to the constant one.
-* `BoundedContinuousFunction.coeFn_mulLpL`: `mulLpL μ p F f` is almost everywhere `F • f`.
-* `ContinuousMap.norm_toLp_top`: on a compact finite-measure space whose measure is positive on
-  open sets, `‖ContinuousMap.toLp ∞ μ 𝕜 f‖ = ‖f‖`.
+* {forward}`BoundedContinuousFunction.toLpTop_surjective`: on a discrete space, every class in
+  $`L^\infty` is the class of a bounded function.
+* {forward}`BoundedContinuousFunction.toLpTop_one`: the constant function one goes to the constant
+  one.
+* {forward}`BoundedContinuousFunction.coeFn_mulLpL`: {forward}`BoundedContinuousFunction.mulLpL`
+  applied to μ, p, F and f is almost everywhere $`F \cdot f`.
+* {forward}`ContinuousMap.norm_toLp_top`: on a compact finite-measure space whose measure is
+  positive on open sets, $`\|\operatorname{toLp}(\infty, \mu, \Bbbk, f)\| = \|f\|`.
 -/
 
 public section
@@ -76,7 +87,7 @@ namespace BoundedContinuousFunction
 variable {α E : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α]
   [NormedAddCommGroup E] [SecondCountableTopologyEither α E] (μ : Measure α)
 
-/-- The almost-everywhere class of a bounded continuous function lies in `L∞`, whatever the
+/-- The almost-everywhere class of a bounded continuous function lies in $`L^\infty`, whatever the
 measure. -/
 theorem mem_Lp_top (f : α →ᵇ E) : f.toContinuousMap.toAEEqFun μ ∈ Lp E ∞ μ := by
   rw [Lp.mem_Lp_iff_memLp]
@@ -90,8 +101,8 @@ private theorem norm_toAEEqFun_le (f : α →ᵇ E) :
 
 variable (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- The class in `L∞` of a bounded continuous function, as a continuous linear map. Unlike
-`BoundedContinuousFunction.toLp`, no finiteness of the measure is required. -/
+/-- The class in $`L^\infty` of a bounded continuous function, as a continuous linear map. Unlike
+{name}`BoundedContinuousFunction.toLp`, no finiteness of the measure is required. -/
 def toLpTop : (α →ᵇ E) →L[𝕜] Lp E ∞ μ :=
   LinearMap.mkContinuous
     (LinearMap.codRestrict (Lp.LpSubmodule 𝕜 E ∞ μ)
@@ -101,12 +112,12 @@ def toLpTop : (α →ᵇ E) →L[𝕜] Lp E ∞ μ :=
 
 variable {𝕜}
 
-/-- The class of `f` in `L∞` is almost everywhere equal to `f`. -/
+/-- The class of {lean}`f` in $`L^\infty` is almost everywhere equal to {lean}`f`. -/
 theorem coeFn_toLpTop (f : α →ᵇ E) : toLpTop μ 𝕜 f =ᵐ[μ] f :=
   f.toContinuousMap.coeFn_toAEEqFun μ
 
-/-- For a finite measure, `toLpTop` is Mathlib's `BoundedContinuousFunction.toLp` with
-exponent `∞`. -/
+/-- For a finite measure, {name}`toLpTop` is Mathlib's {name}`BoundedContinuousFunction.toLp` with
+exponent $`\infty`. -/
 theorem toLp_top_eq_toLpTop [IsFiniteMeasure μ] :
     (toLp ∞ μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E ∞ μ) = toLpTop μ 𝕜 :=
   ContinuousLinearMap.ext fun f => Lp.ext ((coeFn_toLp ∞ μ 𝕜 f).trans (coeFn_toLpTop μ f).symm)
@@ -115,23 +126,23 @@ theorem toLp_top_eq_toLpTop [IsFiniteMeasure μ] :
 theorem norm_toLpTop_le (f : α →ᵇ E) : ‖toLpTop μ 𝕜 f‖ ≤ ‖f‖ :=
   norm_toAEEqFun_le μ f
 
-/-- The constant function one goes to the constant class one in `L∞`. -/
+/-- The constant function one goes to the constant class one in $`L^\infty`. -/
 @[simp]
 theorem toLpTop_one [One E] : toLpTop μ 𝕜 (1 : α →ᵇ E) = 1 :=
   Lp.ext ((coeFn_toLpTop μ 1).trans Lp.coeFn_one.symm)
 
 variable [μ.IsOpenPosMeasure]
 
-/-- If `μ` is positive on nonempty open sets, the essential supremum norm of a bounded continuous
-function is its supremum norm. -/
+/-- If {lean}`μ` is positive on nonempty open sets, the essential supremum norm of a bounded
+continuous function is its supremum norm. -/
 @[simp]
 theorem norm_toLpTop (f : α →ᵇ E) : ‖toLpTop μ 𝕜 f‖ = ‖f‖ := by
   exact (norm_toLpTop_le μ f).antisymm ((norm_le (norm_nonneg _)).2
     fun _ ↦ Lp.norm_le_norm_top_of_ae_eq_of_continuousAt (coeFn_toLpTop μ f)
       f.continuous.continuousAt)
 
-/-- If `μ` is positive on nonempty open sets, a bounded continuous function is determined by its
-class in `L∞`. -/
+/-- If {lean}`μ` is positive on nonempty open sets, a bounded continuous function is determined by
+its class in $`L^\infty`. -/
 theorem toLpTop_injective : Function.Injective (toLpTop μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E ∞ μ) :=
   fun f g h => by
     rw [← sub_eq_zero, ← norm_eq_zero, ← norm_toLpTop μ (𝕜 := 𝕜), map_sub, h, sub_self,
@@ -142,7 +153,7 @@ section Discrete
 variable [DiscreteTopology α]
 
 omit [μ.IsOpenPosMeasure] in
-/-- On a discrete space, every class in `L∞` is the class of a bounded function. -/
+/-- On a discrete space, every class in $`L^\infty` is the class of a bounded function. -/
 theorem toLpTop_surjective :
     Function.Surjective (toLpTop μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E ∞ μ) := by
   intro φ
@@ -157,8 +168,8 @@ theorem toLpTop_surjective :
   simp [hx]
 
 variable (𝕜) in
-/-- On a discrete space, if `μ` charges every point, taking classes identifies bounded functions
-with `L∞`, isometrically. -/
+/-- On a discrete space, if {lean}`μ` charges every point, taking classes identifies bounded
+functions with $`L^\infty`, isometrically. -/
 def toLpTopLinearIsometryEquiv : (α →ᵇ E) ≃ₗᵢ[𝕜] Lp E ∞ μ :=
   LinearIsometryEquiv.ofSurjective ⟨(toLpTop μ 𝕜).toLinearMap, norm_toLpTop μ⟩
     (toLpTop_surjective μ)
@@ -173,7 +184,7 @@ theorem toLpTop_toLpTopLinearIsometryEquiv_symm (φ : Lp E ∞ μ) :
     toLpTop μ 𝕜 ((toLpTopLinearIsometryEquiv μ 𝕜).symm φ) = φ :=
   (toLpTopLinearIsometryEquiv μ 𝕜).apply_symm_apply φ
 
-/-- The bounded function representing a class in `L∞` is its coercion to a function. -/
+/-- The bounded function representing a class in $`L^\infty` is its coercion to a function. -/
 @[simp]
 theorem coe_toLpTopLinearIsometryEquiv_symm (φ : Lp E ∞ μ) :
     ⇑((toLpTopLinearIsometryEquiv μ 𝕜).symm φ) = ⇑φ := by
@@ -193,19 +204,19 @@ end BoundedContinuousFunction
 
 namespace BoundedContinuousFunction
 
-/-! ### Multiplication of `Lᵖ` by bounded continuous functions -/
+/-! ### Multiplication of $`L^p` by bounded continuous functions -/
 
 variable {α 𝕜 E : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α]
   [NontriviallyNormedField 𝕜] [SecondCountableTopologyEither α 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] (μ : Measure α) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- Multiplication of `Lᵖ(μ, E)` by bounded continuous scalar functions, as a continuous bilinear
-map: Hölder's product `L∞ × Lᵖ → Lᵖ` (`ContinuousLinearMap.holderL`) applied to the class of the
-multiplier in `L∞`. No finiteness of the measure is needed. -/
+/-- Multiplication of $`L^p(\mu, E)` by bounded continuous scalar functions, as a continuous
+bilinear map: Hölder's product $`L^\infty \times L^p \to L^p` ({name}`ContinuousLinearMap.holderL`)
+applied to the class of the multiplier in $`L^\infty`. No finiteness of the measure is needed. -/
 def mulLpL : (α →ᵇ 𝕜) →L[𝕜] Lp E p μ →L[𝕜] Lp E p μ :=
   ((ContinuousLinearMap.lsmul 𝕜 𝕜).holderL μ ∞ p p).comp (toLpTop μ 𝕜)
 
-/-- `mulLpL μ p F f` is almost everywhere the pointwise product `F • f`. -/
+/-- {lean}`mulLpL μ p F f` is almost everywhere the pointwise product $`F \cdot f`. -/
 theorem coeFn_mulLpL (F : α →ᵇ 𝕜) (f : Lp E p μ) :
     mulLpL μ p F f =ᵐ[μ] fun x ↦ F x • f x := by
   filter_upwards [(ContinuousLinearMap.lsmul 𝕜 𝕜).coeFn_holder (r := p) (toLpTop μ 𝕜 F) f,
@@ -222,14 +233,14 @@ namespace BoundedContinuousFunction
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α]
   (μ : Measure α)
 
-/-- The class in `L∞` of a pointwise smaller bounded continuous function is smaller. -/
+/-- The class in $`L^\infty` of a pointwise smaller bounded continuous function is smaller. -/
 theorem toLpTop_mono {f g : α →ᵇ ℝ} (h : f ≤ g) : toLpTop μ ℝ f ≤ toLpTop μ ℝ g := by
   rw [← Lp.coeFn_le]
   filter_upwards [coeFn_toLpTop μ (𝕜 := ℝ) f, coeFn_toLpTop μ (𝕜 := ℝ) g] with x hf hg
   exact hf ▸ hg ▸ h x
 
-/-- If `μ` is positive on nonempty open sets, comparing classes in `L∞` compares bounded
-continuous functions pointwise. -/
+/-- If {lean}`μ` is positive on nonempty open sets, comparing classes in $`L^\infty` compares
+bounded continuous functions pointwise. -/
 @[simp]
 theorem toLpTop_le_toLpTop_iff [μ.IsOpenPosMeasure] {f g : α →ᵇ ℝ} :
     toLpTop μ ℝ f ≤ toLpTop μ ℝ g ↔ f ≤ g := by
@@ -241,8 +252,8 @@ theorem toLpTop_le_toLpTop_iff [μ.IsOpenPosMeasure] {f g : α →ᵇ ℝ} :
     exact hf ▸ hg ▸ hfg
   exact Set.eq_univ_iff_forall.1 (hclosed.ae_eq_univ_iff_eq.1 (ae_eq_univ.2 hae)) x
 
-/-- On a discrete space, if `μ` charges every point, the inverse identification of `L∞` with
-bounded functions preserves and reflects the order. -/
+/-- On a discrete space, if {lean}`μ` charges every point, the inverse identification of $`L^\infty`
+with bounded functions preserves and reflects the order. -/
 @[simp]
 theorem toLpTopLinearIsometryEquiv_symm_le_symm_iff [DiscreteTopology α] [μ.IsOpenPosMeasure]
     {φ ψ : Lp ℝ ∞ μ} :
@@ -250,7 +261,7 @@ theorem toLpTopLinearIsometryEquiv_symm_le_symm_iff [DiscreteTopology α] [μ.Is
   rw [← toLpTop_le_toLpTop_iff μ, toLpTop_toLpTopLinearIsometryEquiv_symm,
     toLpTop_toLpTopLinearIsometryEquiv_symm]
 
-/-- On a discrete space, if `μ` charges every point, the constant class one in `L∞` is
+/-- On a discrete space, if {lean}`μ` charges every point, the constant class one in $`L^\infty` is
 represented by the constant function one. -/
 @[simp]
 theorem toLpTopLinearIsometryEquiv_symm_one [DiscreteTopology α] [μ.IsOpenPosMeasure] :
@@ -265,15 +276,15 @@ variable {α E 𝕜 : Type*} [TopologicalSpace α] [CompactSpace α] [Measurable
   [NormedAddCommGroup E] [SecondCountableTopologyEither α E] (μ : Measure α) [IsFiniteMeasure μ]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- On a compact finite-measure space, the `L∞` norm of a continuous function is at most its
+/-- On a compact finite-measure space, the $`L^\infty` norm of a continuous function is at most its
 supremum norm. -/
 theorem norm_toLp_top_le (f : C(α, E)) : ‖toLp ∞ μ 𝕜 f‖ ≤ ‖f‖ := by
   rw [toLp_def, BoundedContinuousFunction.toLp_top_eq_toLpTop,
     ← (linearIsometryBoundedOfCompact α E 𝕜).norm_map f]
   exact BoundedContinuousFunction.norm_toLpTop_le μ _
 
-/-- On a compact finite-measure space whose measure is positive on nonempty open sets, the `L∞`
-norm of a continuous function equals its supremum norm. -/
+/-- On a compact finite-measure space whose measure is positive on nonempty open sets, the
+$`L^\infty` norm of a continuous function equals its supremum norm. -/
 @[simp] theorem norm_toLp_top [μ.IsOpenPosMeasure] (f : C(α, E)) : ‖toLp ∞ μ 𝕜 f‖ = ‖f‖ := by
   rw [toLp_def, BoundedContinuousFunction.toLp_top_eq_toLpTop,
     BoundedContinuousFunction.norm_toLpTop, LinearIsometryEquiv.norm_map]

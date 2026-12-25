@@ -8,18 +8,23 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pointwise Hilbert–Schmidt norm of an `Lᵖ` operator field
+# The pointwise Hilbert–Schmidt norm of an $`L^p` operator field
 
 On a finite-dimensional source the Hilbert–Schmidt norm is continuous for the operator norm and
-bounded by a multiple of it. Hence the pointwise Hilbert–Schmidt norm of an operator field in
-`Lᵖ` is in `Lᵖ`. For `p = 2`, `MeasureTheory.MemLp.integrable_sq` then gives the integrability of
-`x ↦ ‖U x‖_HS²`.
+bounded by a multiple of it. Hence the pointwise Hilbert–Schmidt norm of an operator field in $`L^p`
+is in $`L^p`. For $`p = 2`,
+{name (scope := "Mathlib.MeasureTheory.Function.L2Space")}`MeasureTheory.MemLp.integrable_sq` then
+gives the integrability of $`x \mapsto \|U(x)\|_{HS}^2`.
 
 ## Main statements
 
-* `MeasureTheory.MemLp.hilbertSchmidtNorm`: if `U ∈ Lᵖ`, then `x ↦ ‖U x‖_HS` is in `Lᵖ`.
+* {forward}`MeasureTheory.MemLp.hilbertSchmidtNorm`: if $`U \in L^p`, then
+  $`x \mapsto \|U(x)\|_{HS}` is in $`L^p`.
 -/
 
 public section
@@ -32,8 +37,8 @@ variable {α 𝕜 V W : Type*} [MeasurableSpace α] {μ : Measure α} [RCLike �
   [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W]
   {p : ℝ≥0∞} {U : α → V →L[𝕜] W}
 
-/-- If an operator field with finite-dimensional source is in `Lᵖ` for the operator norm, then its
-pointwise Hilbert–Schmidt norm is in `Lᵖ`. -/
+/-- If an operator field with finite-dimensional source is in $`L^p` for the operator norm, then its
+pointwise Hilbert–Schmidt norm is in $`L^p`. -/
 theorem MemLp.hilbertSchmidtNorm (hU : MemLp U p μ) :
     letI := FiniteDimensional.completeSpace 𝕜 V
     MemLp (fun x ↦ (U x).hilbertSchmidtNorm) p μ := by

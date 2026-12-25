@@ -11,44 +11,49 @@ import Mathlib.Topology.MetricSpace.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Measure.SeparableMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of Bochner spaces
 
-A measure `μ` is separable (`MeasureTheory.IsSeparable μ`) when a countable family of measurable
-sets approximates every measurable set of finite measure, in the measure of the symmetric
-difference. For `1 ≤ p < ∞`, Mathlib shows that `Lᵖ(μ; E)` is second countable when `μ` and `E`
-are separable (`MeasureTheory.Lp.SecondCountableTopology`). This file proves the converse: a
-nonzero Bochner space `Lᵖ(μ; E)` with `1 ≤ p < ∞` is separable exactly when `E` and `μ` are
-separable.
+A measure $`\mu` is separable ({name}`MeasureTheory.IsSeparable` μ) when a countable family of
+measurable sets approximates every measurable set of finite measure, in the measure of the symmetric
+difference. For $`1 \le p < \infty`, Mathlib shows that $`L^p(\mu; E)` is second countable when
+$`\mu` and $`E` are separable ({name}`MeasureTheory.Lp.SecondCountableTopology`). This file proves
+the converse: a nonzero Bochner space $`L^p(\mu; E)` with $`1 \le p < \infty` is separable exactly
+when $`E` and $`\mu` are separable.
 
-Both necessary conditions come from indicator classes. For a measurable set `s` of finite positive
-measure, `c ↦ [𝟙_s c]` multiplies distances by `μ(s) ^ (1 / p)`
-(`TauCeti.dist_indicatorConstLp_eq_dist_mul`), so it embeds `E` into `Lᵖ(μ; E)`; for `p = ∞` and
-`μ ≠ 0` the constant classes `c ↦ [c]` embed `E` isometrically, whatever the measure of the
-measurable sets. For a fixed `x ≠ 0`, finite `p` and measurable sets `s`, `t` of finite measure,
-the distance between `[𝟙_s x]` and `[𝟙_t x]` is `‖x‖ μ(s ∆ t) ^ (1 / p)`; for `p = ∞` it is `0`
-when `s ∆ t` is null and `‖x‖` otherwise. Either way, closeness of these classes forces `μ(s ∆ t)`
-to be small (`TauCeti.exists_measure_symmDiff_lt_of_dist_indicatorConstLp_lt`), so a countable
-dense subset of them yields a countable dense subset of the measurable sets of finite measure with
-the pseudo-distance `μ(s ∆ t)`, that is, separability of `μ`
-(`TauCeti.isSeparable_iff_separableSpace_measuredSets_measure_ne_top`). These two arguments work
-for every `1 ≤ p ≤ ∞`.
+Both necessary conditions come from indicator classes. For a measurable set $`s` of finite positive
+measure, $`c \mapsto [𝟙_s c]` multiplies distances by $`\mu(s)^{1 / p}`
+({name}`TauCeti.dist_indicatorConstLp_eq_dist_mul`), so it embeds $`E` into $`L^p(\mu; E)`; for
+$`p = \infty` and $`\mu \ne 0` the constant classes $`c \mapsto [c]` embed $`E` isometrically,
+whatever the measure of the measurable sets. For a fixed $`x \ne 0`, finite $`p` and measurable sets
+$`s`, $`t` of finite measure, the distance between $`[𝟙_s x]` and $`[𝟙_t x]` is
+$`\|x\| \, \mu(s \mathbin{\Delta} t)^{1 / p}`; for $`p = \infty` it is $`0` when
+$`s \mathbin{\Delta} t` is null and $`\|x\|` otherwise. Either way, closeness of these classes
+forces $`\mu(s \mathbin{\Delta} t)` to be small
+({name}`TauCeti.exists_measure_symmDiff_lt_of_dist_indicatorConstLp_lt`), so a countable dense
+subset of them yields a countable dense subset of the measurable sets of finite measure with the
+pseudo-distance $`\mu(s \mathbin{\Delta} t)`, that is, separability of $`\mu`
+({name}`TauCeti.isSeparable_iff_separableSpace_measuredSets_measure_ne_top`). These two arguments
+work for every $`1 \le p \le \infty`.
 
-The approach follows Mathlib's `MeasureTheory.completeSpace_of_completeSpace_Lp`, and the scalar
-space `Lᵖ(μ; ℝ)` is nonzero as soon as `Lᵖ(μ; E)` is, by Mathlib's
-`MeasureTheory.nontrivial_Lp_real_of_nontrivial_Lp`. The nontriviality criterion
-`TauCeti.nontrivial_Lp_iff`, which locates the set of finite positive measure for finite `p`, is in
-`TauCeti.MeasureTheory.Function.Lp.Basic`.
+The approach follows Mathlib's {name}`MeasureTheory.completeSpace_of_completeSpace_Lp`, and the
+scalar space $`L^p(\mu; \mathbb{R})` is nonzero as soon as $`L^p(\mu; E)` is, by Mathlib's
+{name}`MeasureTheory.nontrivial_Lp_real_of_nontrivial_Lp`. The nontriviality criterion
+{name}`TauCeti.nontrivial_Lp_iff`, which locates the set of finite positive measure for finite $`p`,
+is in {module}`TauCeti.MeasureTheory.Function.Lp.Basic`.
 
 ## Main results
 
-* `TauCeti.separableSpace_of_separableSpace_Lp`: if `Lᵖ(μ; E)` is separable and `Lᵖ(μ; ℝ)` is
-  nonzero, then `E` is separable.
-* `TauCeti.isSeparable_of_separableSpace_Lp`: if `Lᵖ(μ; E)` is separable and `E` is nonzero, then
-  `μ` is separable.
-* `TauCeti.separableSpace_Lp_iff`: for `1 ≤ p < ∞` and nonzero `Lᵖ(μ; E)`, separability of
-  `Lᵖ(μ; E)` is equivalent to separability of `E` and of `μ`.
+* {forward}`TauCeti.separableSpace_of_separableSpace_Lp`: if $`L^p(\mu; E)` is separable and
+  $`L^p(\mu; \mathbb{R})` is nonzero, then $`E` is separable.
+* {forward}`TauCeti.isSeparable_of_separableSpace_Lp`: if $`L^p(\mu; E)` is separable and $`E` is
+  nonzero, then $`\mu` is separable.
+* {forward}`TauCeti.separableSpace_Lp_iff`: for $`1 \le p < \infty` and nonzero $`L^p(\mu; E)`,
+  separability of $`L^p(\mu; E)` is equivalent to separability of $`E` and of $`\mu`.
 
 ## References
 
@@ -66,8 +71,8 @@ namespace TauCeti
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞} [NormedAddCommGroup E]
 
 variable (μ p) in
-/-- For `1 ≤ p ≤ ∞`, separability of a Bochner space `Lᵖ(μ; E)` forces separability of `E`, as
-soon as the scalar space `Lᵖ(μ; ℝ)` is nonzero. -/
+/-- For $`1 \le p \le \infty`, separability of a Bochner space $`L^p(\mu; E)` forces separability of
+{lean}`E`, as soon as the scalar space $`L^p(\mu; \mathbb{R})` is nonzero. -/
 theorem separableSpace_of_separableSpace_Lp [Fact (1 ≤ p)] [SeparableSpace (Lp E p μ)]
     [Nontrivial (Lp ℝ p μ)] : SeparableSpace E := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
@@ -91,8 +96,8 @@ theorem separableSpace_of_separableSpace_Lp [Fact (1 ≤ p)] [SeparableSpace (Lp
     rw [dist_indicatorConstLp_eq_dist_mul hp0 hs hμs hμs0, Real.coe_toNNReal _ hC.le, mul_comm]
 
 variable (E p) in
-/-- For `1 ≤ p ≤ ∞`, separability of a Bochner space `Lᵖ(μ; E)` with nonzero `E` forces
-separability of the measure `μ`. -/
+/-- For $`1 \le p \le \infty`, separability of a Bochner space $`L^p(\mu; E)` with nonzero {lean}`E`
+forces separability of the measure {lean}`μ`. -/
 theorem isSeparable_of_separableSpace_Lp [Fact (1 ≤ p)] [Nontrivial E]
     [SeparableSpace (Lp E p μ)] : IsSeparable μ := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
@@ -112,8 +117,9 @@ theorem isSeparable_of_separableSpace_Lp [Fact (1 ≤ p)] [Nontrivial E]
   obtain ⟨t, htU, rfl⟩ := hdD
   exact ⟨t, htU, hδε _ _ _ _ hd⟩
 
-/-- **Separability of Bochner spaces.** For `1 ≤ p < ∞`, a nonzero Bochner space `Lᵖ(μ; E)` is
-separable exactly when `E` is separable and the measure `μ` is separable. -/
+/-- *Separability of Bochner spaces.* For $`1 \le p < \infty`, a nonzero Bochner space
+$`L^p(\mu; E)` is separable exactly when {lean}`E` is separable and the measure {lean}`μ` is
+separable. -/
 theorem separableSpace_Lp_iff [Fact (1 ≤ p)] (hp : p ≠ ∞) [Nontrivial (Lp E p μ)] :
     SeparableSpace (Lp E p μ) ↔ SeparableSpace E ∧ IsSeparable μ := by
   have := ((nontrivial_Lp_iff (E := E) (μ := μ) hp).1 inferInstance).1

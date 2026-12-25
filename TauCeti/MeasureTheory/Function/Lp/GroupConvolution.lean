@@ -15,83 +15,98 @@ import TauCeti.MeasureTheory.Function.Lp.Order
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Group.Convolution.Support
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution by `L¹` on `Lᵖ` of a locally compact group
+# Convolution by $`L^1` on $`L^p` of a locally compact group
 
-Let `μ` be a left-invariant measure on a topological group `G` which is locally finite and inner
+Let $`\mu` be a left-invariant measure on a topological group $`G` which is locally finite and inner
 regular for compact sets, for instance a regular left Haar measure on a locally compact group. An
-integrable kernel `h` with values in a normed field `𝕜`, such as `ℝ` or `ℂ`, acts on the
-`𝕜`-normed space `Lᵖ(G, μ; E)`, for `1 ≤ p < ∞`, by left convolution
+integrable kernel $`h` with values in a normed field $`\mathbb{k}`, such as $`\mathbb{R}` or
+$`\mathbb{C}`, acts on the $`\mathbb{k}`-normed space $`L^p(G, \mu; E)`, for $`1 \le p < \infty`, by
+left convolution
 
-```text
+```
 h ⋆ f = ∫ y, h(y) • L_y f dμ(y),        (L_y f)(x) = f (y⁻¹ * x),
 ```
 
-an `Lᵖ`-valued Bochner integral of left translates of `f`. This is the operator form of the
-classical convolution `(h ⋆ f)(x) = ∫ y, h(y) • f(y⁻¹ * x) dμ(y)`; the two agree almost
-everywhere for compactly supported continuous `h` and `f`, by Fubini's theorem for compactly
-supported continuous integrands, which needs no σ-finiteness. The group need not be abelian,
-and neither σ-finiteness of `μ` nor second countability of `G` is assumed. The integrand is
-almost everywhere strongly measurable because `y ↦ L_y f` is continuous
-(`MeasureTheory.Lp.continuous_leftTranslation_apply`), and an integrable `h` lives on a
-σ-finite set (`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
+an $`L^p`-valued Bochner integral of left translates of $`f`. This is the operator form of the
+classical convolution $`(h \star f)(x) = \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`; the two
+agree almost everywhere for compactly supported continuous $`h` and $`f`, by Fubini's theorem for
+compactly supported continuous integrands, which needs no σ-finiteness. The group need not be
+abelian, and neither σ-finiteness of $`\mu` nor second countability of $`G` is assumed. The
+integrand is almost everywhere strongly measurable because $`y \mapsto L_y f` is continuous
+({name}`MeasureTheory.Lp.continuous_leftTranslation_apply`), and an integrable $`h` lives on a
+σ-finite set ({name}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
 
-Since the definition never evaluates `h ⋆ f` at a point, its algebraic properties need no Fubini
-theorem. Left translation passes through the integral, and a left translation of the variable
-`y` turns `L_g (h ⋆ f)` into `(L_g h) ⋆ f`, while on a locally compact group with a regular Haar
-measure right translation passes directly to the second factor, `R_g (h ⋆ f) = h ⋆ (R_g f)`.
-Applied to the operator `u ↦ u ⋆ f`, which is continuous and linear in `u`, left equivariance
-gives associativity. The positive cone of real `Lᵖ` is closed, so convolution of nonnegative
-functions is nonnegative. Integration over `G` is a continuous linear functional on `L¹` invariant
-under left translation, so integrals multiply. In particular, convolution preserves nonnegative
-`L¹` functions of integral one.
+Since the definition never evaluates $`h \star f` at a point, its algebraic properties need no
+Fubini theorem. Left translation passes through the integral, and a left translation of the variable
+$`y` turns $`L_g(h \star f)` into $`L_g(h) \star f`, while on a locally compact group with a regular
+Haar measure right translation passes directly to the second factor,
+$`R_g(h \star f) = h \star R_g(f)`. Applied to the operator $`u \mapsto u \star f`, which is
+continuous and linear in $`u`, left equivariance gives associativity. The positive cone of real
+$`L^p` is closed, so convolution of nonnegative functions is nonnegative. Integration over $`G` is a
+continuous linear functional on $`L^1` invariant under left translation, so integrals multiply. In
+particular, convolution preserves nonnegative $`L^1` functions of integral one.
 
 On a locally compact group with a regular Haar measure, the modular inversion
-`(J f)(x) = c(x) • f x⁻¹` of `L¹`, where `c` is the modular character, reverses convolution:
-`J (h ⋆ k) = J k ⋆ J h`. The identity is checked against set integrals for compactly supported
-continuous `h` and `k`, and extended to all of `L¹` by density and continuity
-(`MeasureTheory.Lp.dense_setOf_continuous_hasCompactSupport`).
+$`(J f)(x) = c(x) \cdot f x^{-1}` of $`L^1`, where $`c` is the modular character, reverses
+convolution: $`J(h \star k) = J(k) \star J(h)`. The identity is checked against set integrals for
+compactly supported continuous $`h` and $`k`, and extended to all of $`L^1` by density and
+continuity ({name}`MeasureTheory.Lp.dense_setOf_continuous_hasCompactSupport`).
 
-The integrated form `ContRepresentation.integratedOperatorL1` is the corresponding construction
-for an arbitrary strongly continuous representation in place of left translation; it is stated
-for an additive, not necessarily commutative, monoid and reaches multiplicative groups only
-through `Additive G`, whereas this file works with the multiplicative group `G` directly. Similarly,
-`TauCeti.convolutionLp` is the additive version of this construction on a finite-dimensional real
-vector space with an additive Haar measure.
+The integrated form
+{name (scope := "TauCeti.RepresentationTheory.Continuous.Integrated.Basic")}`ContRepresentation.integratedOperatorL1`
+is the corresponding construction for an arbitrary strongly continuous representation in place of
+left translation; it is stated for an additive, not necessarily commutative, monoid and reaches
+multiplicative groups only through {forward_lean}`Additive G`, whereas this file works with the
+multiplicative group $`G` directly. Similarly,
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Convolution.Basic")}`TauCeti.convolutionLp` is
+the additive version of this construction on a finite-dimensional real vector space with an additive
+Haar measure.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.convolutionL μ p hp`: the `𝕜`-bilinear map `(h, f) ↦ h ⋆ f` from
-  `L¹(G, μ; 𝕜)` and `Lᵖ(G, μ; E)` to `Lᵖ(G, μ; E)`, of norm at most one.
+* {forward}`MeasureTheory.Lp.convolutionL` (for $`\mu`, $`p` and a proof of $`p \ne \infty`): the
+  $`\mathbb{k}`-bilinear map $`(h, f) \mapsto h \star f` from $`L^1(G, \mu; \mathbb{k})` and
+  $`L^p(G, \mu; E)` to $`L^p(G, \mu; E)`, of norm at most one.
 
 ## Main results
 
-* `MeasureTheory.Lp.convolutionL_apply`: the defining `Lᵖ`-valued Bochner integral.
-* `MeasureTheory.Lp.integrable_smul_leftTranslation`: its integrand is integrable.
-* `MeasureTheory.Lp.norm_convolutionL_apply_le`: Young's inequality `‖h ⋆ f‖_p ≤ ‖h‖₁ ‖f‖_p`.
-* `MeasureTheory.Lp.leftTranslation_convolutionL`: `L_g (h ⋆ f) = (L_g h) ⋆ f`.
-* `MeasureTheory.Lp.rightTranslation_convolutionL`: `R_g (h ⋆ f) = h ⋆ (R_g f)`.
-* `MeasureTheory.Lp.convolutionL_assoc`: associativity, `(h ⋆ k) ⋆ f = h ⋆ (k ⋆ f)`.
-* `MeasureTheory.Lp.convolutionL_nonneg`: `h ⋆ f ≥ 0` when `h ≥ 0` and `f ≥ 0`.
-* `MeasureTheory.Lp.integral_convolutionL`: `∫ (h ⋆ f) = (∫ h) • ∫ f`.
-* `MeasureTheory.Lp.convolutionL_toL1_ae_eq`: for compactly supported continuous `h` and `f`, the
-  convolution `h ⋆ f` is represented by `x ↦ ∫ y, h y • f (y⁻¹ * x) dμ`.
-* `MeasureTheory.Lp.convolutionL_ofRealCLM_compLp_left`: convolving on the left with a real `L¹`
-  kernel coerced into an `RCLike` field agrees with convolving with the real kernel directly.
-* `MeasureTheory.Lp.modularInversion_convolutionL`: the modular inversion reverses convolution,
-  `J (h ⋆ k) = J k ⋆ J h`.
-* `MeasureTheory.Lp.convolutionL_eq_integral_smul_rightTranslation_inv`: on `L¹`,
-  `h ⋆ k = ∫ z, k z • R_(z⁻¹) h ∂μ` over any `RCLike` scalar field.
-* `MeasureTheory.Lp.convolutionL_ofRealCLM_compLp_right_eq_integral_smul_rightTranslation_inv`:
-  for `h ∈ L¹(G, μ; 𝕜)` (`[RCLike 𝕜]`) and `k ∈ L¹(G, μ; ℝ)`, right convolution with `k` is the
-  Bochner integral `∫ z, k z • R_(z⁻¹) h ∂μ` of weighted right translates.
+* {forward}`MeasureTheory.Lp.convolutionL_apply`: the defining $`L^p`-valued Bochner integral.
+* {forward}`MeasureTheory.Lp.integrable_smul_leftTranslation`: its integrand is integrable.
+* {forward}`MeasureTheory.Lp.norm_convolutionL_apply_le`: Young's inequality
+  $`\|h \star f\|_p \le \|h\|_1 \|f\|_p`.
+* {forward}`MeasureTheory.Lp.leftTranslation_convolutionL`: $`L_g(h \star f) = L_g(h) \star f`.
+* {forward}`MeasureTheory.Lp.rightTranslation_convolutionL`: $`R_g(h \star f) = h \star R_g(f)`.
+* {forward}`MeasureTheory.Lp.convolutionL_assoc`: associativity,
+  $`(h \star k) \star f = h \star (k \star f)`.
+* {forward}`MeasureTheory.Lp.convolutionL_nonneg`: $`h \star f \ge 0` when $`h \ge 0` and
+  $`f \ge 0`.
+* {forward}`MeasureTheory.Lp.integral_convolutionL`:
+  $`\int (h \star f) = \left(\int h\right) \cdot \int f`.
+* {forward}`MeasureTheory.Lp.convolutionL_toL1_ae_eq`: for compactly supported continuous $`h` and
+  $`f`, the convolution $`h \star f` is represented by
+  $`x \mapsto \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`.
+* {forward}`MeasureTheory.Lp.convolutionL_ofRealCLM_compLp_left`: convolving on the left with a real
+  $`L^1` kernel coerced into an {name}`RCLike` field agrees with convolving with the real kernel
+  directly.
+* {forward}`MeasureTheory.Lp.modularInversion_convolutionL`: the modular inversion reverses
+  convolution, $`J(h \star k) = J(k) \star J(h)`.
+* {forward}`MeasureTheory.Lp.convolutionL_eq_integral_smul_rightTranslation_inv`: on $`L^1`,
+  $`h \star k = \int k(z) \cdot R_{z^{-1}}(h) \, d\mu(z)` over any {name}`RCLike` scalar field.
+* {forward}`MeasureTheory.Lp.convolutionL_ofRealCLM_compLp_right_eq_integral_smul_rightTranslation_inv`:
+  for $`h \in L^1(G, \mu; \mathbb{k})` ({forward_lean}`[RCLike 𝕜]`) and
+  $`k \in L^1(G, \mu; \mathbb{R})`, right convolution with $`k` is the Bochner integral
+  $`\int k(z) \cdot R_{z^{-1}}(h) \, d\mu(z)` of weighted right translates.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §2.5
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §2.5
   and §3.2.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, proof of Theorem G.3.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, proof of Theorem G.3.1.
 -/
 
 public section
@@ -118,9 +133,9 @@ section NontriviallyNormedField
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
 omit [NormedSpace ℝ E] [SMulCommClass ℝ 𝕜 E] in
-/-- The integrand `y ↦ h(y) • L_y f` of a convolution is integrable. Together with
-`convolutionL_apply`, this lets continuous linear maps pass through the integral defining
-`h ⋆ f`. -/
+/-- The integrand $`y \mapsto h(y) \cdot L_y f` of a convolution is integrable. Together with
+{forward}`convolutionL_apply`, this lets continuous linear maps pass through the integral defining
+$`h \star f`. -/
 theorem integrable_smul_leftTranslation (hp : p ≠ ∞) {h : G → 𝕜} (hh : Integrable h μ)
     (f : Lp E p μ) : Integrable (fun y ↦ h y • leftTranslation μ p 𝕜 y f) μ :=
   hh.smul_bdd_of_continuous ‖f‖ (continuous_leftTranslation_apply hp f) (.of_forall fun _ ↦
@@ -136,9 +151,11 @@ private theorem norm_integral_smul_leftTranslation_le (h : Lp 𝕜 1 μ) (f : Lp
   rw [norm_smul, LinearIsometryEquiv.norm_map]
 
 variable (μ p) in
-/-- **Convolution** on a group `G` by an integrable kernel, as the bilinear map
-`L¹(G, μ; 𝕜) →L Lᵖ(G, μ; E) →L Lᵖ(G, μ; E)` sending `(h, f)` to the `Lᵖ`-valued Bochner
-integral `h ⋆ f = ∫ y, h(y) • L_y f dμ(y)` of the left translates `(L_y f)(x) = f (y⁻¹ * x)`. -/
+/-- *Convolution* on a group {lean}`G` by an integrable kernel, as the bilinear map from
+$`L^1(G, \mu; \mathbb{k})` to continuous linear maps from $`L^p(G, \mu; E)` to $`L^p(G, \mu; E)`
+sending $`(h, f)` to the $`L^p`-valued Bochner integral
+$`h \star f = \int h(y) \cdot L_y(f) \, d\mu(y)` of the left translates
+$`(L_y(f))(x) = f(y^{-1} \cdot x)`. -/
 def convolutionL (hp : p ≠ ∞) : Lp 𝕜 1 μ →L[𝕜] Lp E p μ →L[𝕜] Lp E p μ :=
   LinearMap.mkContinuous₂
     (LinearMap.mk₂ 𝕜 (fun (h : Lp 𝕜 1 μ) (f : Lp E p μ) ↦
@@ -165,13 +182,13 @@ def convolutionL (hp : p ≠ ∞) : Lp 𝕜 1 μ →L[𝕜] Lp E p μ →L[𝕜]
 
 variable {hp : p ≠ ∞}
 
-/-- The convolution `h ⋆ f` is the `Lᵖ`-valued integral of the left translates of `f` weighted
-by `h`. -/
+/-- The convolution $`h \star f` is the $`L^p`-valued integral of the left translates of {lean}`f`
+weighted by {lean}`h`. -/
 theorem convolutionL_apply (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     convolutionL μ p hp h f = ∫ y, h y • leftTranslation μ p 𝕜 y f ∂μ :=
   (rfl)
 
-/-- The convolution of the `L¹` class of an integrable function `h` with `f`. -/
+/-- The convolution of the $`L^1` class of an integrable function {lean}`h` with {lean}`f`. -/
 theorem convolutionL_toL1 {h : G → 𝕜} (hh : Integrable h μ) (f : Lp E p μ) :
     convolutionL μ p hp (hh.toL1 h) f = ∫ y, h y • leftTranslation μ p 𝕜 y f ∂μ := by
   rw [convolutionL_apply]
@@ -179,7 +196,7 @@ theorem convolutionL_toL1 {h : G → 𝕜} (hh : Integrable h μ) (f : Lp E p μ
   filter_upwards [hh.coeFn_toL1] with y hy
   rw [hy]
 
-/-- **Young's inequality** for an `L¹` kernel: `‖h ⋆ f‖_p ≤ ‖h‖₁ ‖f‖_p`. -/
+/-- *Young's inequality* for an $`L^1` kernel: $`\|h \star f\|_p \le \|h\|_1 \|f\|_p`. -/
 theorem norm_convolutionL_apply_le (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     ‖convolutionL μ p hp h f‖ ≤ ‖h‖ * ‖f‖ :=
   norm_integral_smul_leftTranslation_le h f
@@ -189,7 +206,7 @@ theorem norm_convolutionL_le : ‖convolutionL (𝕜 := 𝕜) (E := E) μ p hp�
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun h f ↦ by
     simpa using norm_convolutionL_apply_le h f
 
-/-- Convolution commutes with left translation: `L_g (h ⋆ f) = (L_g h) ⋆ f`. -/
+/-- Convolution commutes with left translation: $`L_g(h \star f) = L_g(h) \star f`. -/
 theorem leftTranslation_convolutionL (g : G) (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     leftTranslation μ p 𝕜 g (convolutionL μ p hp h f) =
       convolutionL μ p hp (leftTranslation μ 1 𝕜 g h) f := by
@@ -214,8 +231,8 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] {hp : p ≠ ∞}
 
-/-- **Associativity of convolution**: `(h ⋆ k) ⋆ f = h ⋆ (k ⋆ f)` for `L¹` kernels `h` and
-`k`. -/
+/-- *Associativity of convolution*: $`(h \star k) \star f = h \star (k \star f)` for $`L^1` kernels
+{lean}`h` and {lean}`k`. -/
 theorem convolutionL_assoc [CompleteSpace E] (h k : Lp 𝕜 1 μ) (f : Lp E p μ) :
     convolutionL μ p hp (convolutionL μ 1 ENNReal.one_ne_top h k) f =
       convolutionL μ p hp h (convolutionL μ p hp k f) := by
@@ -234,7 +251,8 @@ theorem convolutionL_nonneg {h : Lp ℝ 1 μ} {f : Lp ℝ p μ} (hh : 0 ≤ h) (
   filter_upwards [(coeFn_nonneg h).2 hh] with y hy
   exact smul_nonneg hy (by simpa using leftTranslation_mono y hf)
 
-/-- The integral of a convolution is the product of the integrals: `∫ (h ⋆ f) = (∫ h) • ∫ f`. -/
+/-- The integral of a convolution is the product of the integrals:
+$`\int (h \star f) = \left(\int h\right) \cdot \int f`. -/
 theorem integral_convolutionL (h : Lp 𝕜 1 μ) (f : Lp E 1 μ) :
     ∫ x, convolutionL μ 1 ENNReal.one_ne_top h f x ∂μ = (∫ x, h x ∂μ) • ∫ x, f x ∂μ := by
   by_cases hE : CompleteSpace E
@@ -246,8 +264,9 @@ theorem integral_convolutionL (h : Lp 𝕜 1 μ) (f : Lp E 1 μ) :
   simp_rw [← L1.integral_eq, L1.integral_smul, L1.integral_eq_integral, integral_leftTranslation,
     integral_smul_const]
 
-/-- For compactly supported continuous `h` and `f`, the convolution `h ⋆ f` is represented almost
-everywhere by the pointwise convolution `x ↦ ∫ y, h y • f (y⁻¹ * x) dμ`. -/
+/-- For compactly supported continuous {lean}`h` and {lean}`f`, the convolution $`h \star f` is
+represented almost everywhere by the pointwise convolution
+$`x \mapsto \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`. -/
 theorem convolutionL_toL1_ae_eq [CompleteSpace E] {h : G → 𝕜} {f : G → E} (hhc : Continuous h)
     (hhs : HasCompactSupport h) (hfc : Continuous f) (hfs : HasCompactSupport f) :
     convolutionL μ 1 ENNReal.one_ne_top ((hhc.integrable_of_hasCompactSupport hhs).toL1 h)
@@ -282,8 +301,8 @@ theorem convolutionL_toL1_ae_eq [CompleteSpace E] {h : G → 𝕜} {f : G → E}
   exact integral_integral_swap_of_hasCompactSupport (f := fun y x => F x y)
     (hFc.comp continuous_swap) (hFs.comp_homeomorph (Homeomorph.prodComm G G))
 
-/-- Convolving on the left with a real `L¹` kernel coerced into an `RCLike` scalar field `𝕜` agrees
-with convolving with the real kernel directly. -/
+/-- Convolving on the left with a real $`L^1` kernel coerced into an {name}`RCLike` scalar field
+{lean}`𝕜` agrees with convolving with the real kernel directly. -/
 theorem convolutionL_ofRealCLM_compLp_left [IsScalarTower ℝ 𝕜 E] (k : Lp ℝ 1 μ) (u : Lp E p μ) :
     convolutionL μ p hp ((RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).compLp k) u =
       convolutionL μ p hp k u := by
@@ -334,8 +353,8 @@ private theorem modularInversion_convolutionL_toL1 {h k : G → 𝕜} (hhc : Con
   simp only [mul_inv_rev, inv_inv, inv_mul_cancel_right, smul_eq_mul]
   rw [smul_mul_smul_comm, modularCharacter_mul_inv_cancel_right, mul_comm (k _)]
 
-/-- **The modular inversion reverses convolution**: `J (h ⋆ k) = J k ⋆ J h` for `h, k ∈ L¹`,
-where `(J f)(x) = c(x) • f x⁻¹` and `c` is the modular character. -/
+/-- *The modular inversion reverses convolution*: $`J(h \star k) = J(k) \star J(h)` for
+$`h, k \in L^1`, where $`(J f)(x) = c(x) \cdot f x^{-1}` and $`c` is the modular character. -/
 theorem modularInversion_convolutionL (h k : Lp 𝕜 1 μ) :
     modularInversion μ 1 𝕜 (convolutionL μ 1 ENNReal.one_ne_top h k) =
       convolutionL μ 1 ENNReal.one_ne_top (modularInversion μ 1 𝕜 k)
@@ -359,9 +378,9 @@ theorem modularInversion_convolutionL (h k : Lp 𝕜 1 μ) :
     Lp.ext (hv.trans (hgc.integrable_of_hasCompactSupport (μ := μ) hgs).coeFn_toL1.symm)
   exact modularInversion_convolutionL_toL1 hfc hfs hgc hgs
 
-/-- **Convolution as an average of right translates** over an `RCLike` scalar field: for
-`h, k ∈ L¹(G, μ; 𝕜)`, `h ⋆ k = ∫ z, k z • R_(z⁻¹) h ∂μ`, where `(R_(z⁻¹) h)(x) = c(z) • h(x * z⁻¹)`
-and `c` is the modular character. -/
+/-- *Convolution as an average of right translates* over an {name}`RCLike` scalar field: for
+$`h, k \in L^1(G, \mu; \mathbb{k})`, $`h \star k = \int k(z) \cdot R_{z^{-1}}(h) \, d\mu(z)`, where
+$`(R_{z^{-1}}(h))(x) = c(z) \cdot h(x \cdot z^{-1})` and $`c` is the modular character. -/
 theorem convolutionL_eq_integral_smul_rightTranslation_inv (h k : Lp 𝕜 1 μ) :
     convolutionL μ 1 ENNReal.one_ne_top h k = ∫ z, k z • rightTranslation μ 1 𝕜 z⁻¹ h ∂μ := by
   calc convolutionL μ 1 ENNReal.one_ne_top h k
@@ -386,9 +405,10 @@ theorem convolutionL_eq_integral_smul_rightTranslation_inv (h k : Lp 𝕜 1 μ) 
         rw [hz]
         simp [-map_inv, smul_smul, modularCharacter_mul_inv]
 
-/-- **Right convolution as a Bochner integral of right translates.** For `h ∈ L¹(G, μ; 𝕜)` over an
-`RCLike` field `𝕜` and a real kernel `k ∈ L¹(G, μ; ℝ)`, convolving `h` on the right with `k` equals
-`∫ z, k z • R_(z⁻¹) h ∂μ`. -/
+/-- *Right convolution as a Bochner integral of right translates.* For
+$`h \in L^1(G, \mu; \mathbb{k})` over an {name}`RCLike` field {lean}`𝕜` and a real kernel
+$`k \in L^1(G, \mu; \mathbb{R})`, convolving {lean}`h` on the right with {lean}`k` equals
+$`\int k(z) \cdot R_{z^{-1}}(h) \, d\mu(z)`. -/
 theorem convolutionL_ofRealCLM_compLp_right_eq_integral_smul_rightTranslation_inv
     (h : Lp 𝕜 1 μ) (k : Lp ℝ 1 μ) :
     convolutionL μ 1 ENNReal.one_ne_top h ((RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).compLp k) =
@@ -408,7 +428,7 @@ variable {G E 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G
   [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
 /-- Convolution commutes with right translation on the second factor:
-`R_g (h ⋆ f) = h ⋆ (R_g f)`. -/
+$`R_g(h \star f) = h \star R_g(f)`. -/
 theorem rightTranslation_convolutionL (g : G) (h : Lp 𝕜 1 μ) (f : Lp E p μ) :
     rightTranslation μ p 𝕜 g (convolutionL μ p hp h f) =
       convolutionL μ p hp h (rightTranslation μ p 𝕜 g f) := by

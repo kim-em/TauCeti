@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strongly measurable maps into `ℓ^∞` that are uniformly continuous along a totally bounded set
+# Strongly measurable maps into $`\mathcal{l}^{\infty}` that are uniformly continuous along a
+totally bounded set
 
-The space `ℓ^∞(ι; W)` is not separable for infinite `ι`, so a map `g : α → ℓ^∞(ι; W)` whose
-coordinates `x ↦ g x i` are all strongly measurable need not be strongly measurable itself. This
-file gives a sufficient condition: the coordinates of each `g x` depend uniformly continuously on a
-parameter `τ i` ranging over a totally bounded set, with a modulus that may depend on `x` but not
-on `i` (`TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt`).
+The space $`\ell^\infty(\iota; W)` is not separable for infinite $`\iota`, so a map
+$`g : \alpha \to \ell^\infty(\iota; W)` whose coordinates $`x \mapsto g x i` are all strongly
+measurable need not be strongly measurable itself. This file gives a sufficient condition: the
+coordinates of each $`g(x)` depend uniformly continuously on a parameter $`\tau i` ranging over a
+totally bounded set, with a modulus that may depend on $`x` but not on $`i`
+({forward}`TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt`).
 
-The proof replaces each `i` by an index `j` whose parameter `τ j` lies in a fixed finite
-`1 / (n + 1)`-net of the parameters. The resulting maps factor through the finite-dimensional
-product of finitely many coordinates, hence are strongly measurable, and they converge to `g`
-pointwise in the `ℓ^∞` norm.
+The proof replaces each $`i` by an index $`j` whose parameter $`\tau j` lies in a fixed finite
+$`1 / (n + 1)`-net of the parameters. The resulting maps factor through the finite-dimensional
+product of finitely many coordinates, hence are strongly measurable, and they converge to $`g`
+pointwise in the $`\mathcal{l}^{\infty}` norm.
 
-The typical parameter is a finite tuple of real numbers, as for the coordinatewise maximal
-functions of a simple `ℓ^∞`-valued function, whose `i`-th coordinate is a `1`-Lipschitz function
-of the tuple of `i`-th coordinates of the finitely many values of the simple function.
+The typical parameter is a finite tuple of real numbers, as for the coordinatewise maximal functions
+of a simple $`\mathcal{l}^{\infty}`-valued function, whose $`i`-th coordinate is a $`1`-Lipschitz
+function of the tuple of $`i`-th coordinates of the finitely many values of the simple function.
 -/
 
 public section
@@ -36,10 +41,12 @@ open scoped ENNReal Topology
 
 variable {α V W ι : Type*} [MeasurableSpace α] [PseudoMetricSpace V] [NormedAddCommGroup W]
 
-/-- A map `g : α → ℓ^∞(ι; W)` with strongly measurable coordinates is strongly measurable if, for
-each `x`, the coordinates `g x i` depend uniformly continuously on a parameter `τ i` ranging over a
-totally bounded set: for every `ε > 0` there is `δ > 0` such that `‖g x i - g x j‖ < ε` whenever
-`dist (τ i) (τ j) < δ`. The modulus may depend on `x` but not on `i` and `j`. -/
+/-- A map $`g : \alpha \to \ell^\infty(\iota; W)` with strongly measurable coordinates is strongly
+measurable if, for each $`x`, the coordinates $`g(x)(i)` depend uniformly continuously on a
+parameter $`\tau i` ranging over a totally bounded set: for every $`\varepsilon > 0` there is
+$`\delta > 0` such that $`\|g x i - g x j\| < \varepsilon` whenever
+$`\operatorname{dist}(\tau(i), \tau(j)) < \delta`. The modulus may depend on $`x` but not on $`i`
+and $`j`. -/
 theorem stronglyMeasurable_lp_infty_of_forall_dist_lt {g : α → lp (fun _ : ι ↦ W) ∞}
     (hg : ∀ i, StronglyMeasurable fun x ↦ g x i) {τ : ι → V} (hτ : TotallyBounded (range τ))
     (hunif : ∀ x, ∀ ε > 0, ∃ δ > 0, ∀ i j, dist (τ i) (τ j) < δ → dist (g x i) (g x j) < ε) :

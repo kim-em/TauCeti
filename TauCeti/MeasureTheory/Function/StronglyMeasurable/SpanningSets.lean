@@ -7,12 +7,14 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+
 /-!
 # Truncating a function to spanning sets
 
-On a σ-finite measure space, multiplying a function `f` by the indicator of
-`spanningSets μ N ∩ {x | ‖f x‖ ≤ N}` gives a sequence converging to `f` pointwise, and the sets are
-measurable when `f` is strongly measurable.
+On a σ-finite measure space, multiplying a function $`f` by the indicator of
+$`\operatorname{spanningSets}(\mu, N) \cap \{x \mid \|f(x)\| \le N\}` gives a sequence converging to
+$`f` pointwise, and the sets are measurable when $`f` is strongly measurable.
 -/
 
 public section
@@ -23,8 +25,9 @@ namespace MeasureTheory
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- Every point eventually lies in `spanningSets μ N ∩ {x | ‖f x‖ ≤ N}`, so the indicator
-functions of these sets multiplied into `f` converge to `f` pointwise. -/
+/-- Every point eventually lies in
+$`\operatorname{spanningSets}(\mu, N) \cap \{x \mid \|f(x)\| \le N\}`, so the indicator functions of
+these sets multiplied into {lean}`f` converge to {lean}`f` pointwise. -/
 theorem tendsto_indicator_spanningSets_inter_norm_le [SigmaFinite μ] {V : Type*}
     [NormedAddCommGroup V] (f : α → V) (x : α) :
     Filter.Tendsto (fun N : ℕ => (spanningSets μ N ∩ {y | ‖f y‖ ≤ N}).indicator f x)
@@ -36,7 +39,8 @@ theorem tendsto_indicator_spanningSets_inter_norm_le [SigmaFinite μ] {V : Type*
   filter_upwards [h1, h2] with N hN1 hN2
   exact (Set.indicator_of_mem (show x ∈ spanningSets μ N ∩ {y | ‖f y‖ ≤ N} from ⟨hN1, hN2⟩) f).symm
 
-/-- The set where `f` is bounded by `N` and which lies in the `N`-th spanning set is measurable. -/
+/-- The set where {lean}`f` is bounded by {lean}`N` and which lies in the {lean}`N`-th spanning set
+is measurable. -/
 theorem measurableSet_spanningSets_inter_norm_le [SigmaFinite μ] {V : Type*}
     [NormedAddCommGroup V] {f : α → V} (hf : StronglyMeasurable f) (N : ℕ) :
     MeasurableSet (spanningSets μ N ∩ {x | ‖f x‖ ≤ N}) :=

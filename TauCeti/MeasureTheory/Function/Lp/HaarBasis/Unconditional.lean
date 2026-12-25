@@ -14,53 +14,59 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unconditionality of the Haar basis of `Lᵖ([0, 1])`
+# Unconditionality of the Haar basis of $`L^p([0, 1])`
 
-For `1 < p < ∞` and `𝕜` equal to `ℝ` or `ℂ` (`[RCLike 𝕜]`), the Haar basis `haarBasis 𝕜 p hp` of
-`Lᵖ(I; 𝕜)` is an unconditional Schauder basis, bundled as
-`TauCeti.unitInterval.haarUnconditionalBasis 𝕜 p hp1 hp`. It shares the basis vectors, coordinate
-functionals, and finite coordinate projections of `haarBasis 𝕜 p hp`, with initial projections
-equal to `dyadicProj 𝕜 p N`.
+For $`1 < p < \infty` and $`\mathbb{k}` equal to $`\mathbb{R}` or $`\mathbb{C}`
+({forward_lean}`[RCLike 𝕜]`), the Haar basis $`\operatorname{haarBasis}(\mathbb{k}, p, hp)` of
+$`L^p(I; \mathbb{k})` is an unconditional Schauder basis, bundled as
+{forward}`TauCeti.unitInterval.haarUnconditionalBasis` applied to 𝕜, p, hp1 and hp. It shares the
+basis vectors, coordinate functionals, and finite coordinate projections of
+$`\operatorname{haarBasis}(\mathbb{k}, p, hp)`, with initial projections equal to
+$`\operatorname{dyadicProj}(\mathbb{k}, p, N)`.
 
-Over `ℝ`, Burkholder's martingale-transform bound gives the constant
-`max p.toReal (p.toReal / (p.toReal - 1)) - 1` for finite signed Haar sums and finite signed
-coordinate multipliers, and hence `max p.toReal (p.toReal / (p.toReal - 1)) / 2` for finite
-coordinate projections and the unconditional basis constant `nnNormProjBound`. Over `[RCLike 𝕜]`,
-the signed bounds carry an additional factor of `2`, giving
-`max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2` for finite coordinate projections and
-`nnNormProjBound`. At `p = 2`, finite Haar sums satisfy Parseval's identity, unimodular Haar
-multipliers are `L²` isometries, and `nnNormProjBound` equals `1`.
+Over $`\mathbb{R}`, Burkholder's martingale-transform bound gives the constant
+$`\max\left(p, \frac{p}{p - 1}\right) - 1` for finite signed Haar sums and finite signed coordinate
+multipliers, and hence $`\frac{\max\left(p, \frac{p}{p - 1}\right)}{2}` for finite coordinate
+projections and the unconditional basis constant {name}`UnconditionalSchauderBasis.nnNormProjBound`.
+Over {forward_lean}`[RCLike 𝕜]`, the signed bounds carry an additional factor of $`2`, giving
+$`\max\left(p, \frac{p}{p - 1}\right) - \frac{1}{2}` for finite coordinate projections and
+{name}`UnconditionalSchauderBasis.nnNormProjBound`. At $`p = 2`, finite Haar sums satisfy Parseval's
+identity, unimodular Haar multipliers are $`L^2` isometries, and
+{name}`UnconditionalSchauderBasis.nnNormProjBound` equals $`1`.
 
 ## Main definitions
 
-* `TauCeti.unitInterval.haarUnconditionalBasis 𝕜 p hp1 hp`: the Haar system as an
-  `UnconditionalSchauderBasis` of `Lᵖ(I; 𝕜)` for `1 < p < ∞`.
+* {forward}`TauCeti.unitInterval.haarUnconditionalBasis` applied to 𝕜, p, hp1 and hp: the Haar
+  system as an {name}`UnconditionalSchauderBasis` of $`L^p(I; \mathbb{k})` for $`1 < p < \infty`.
 
 ## Main results
 
-* `TauCeti.unitInterval.integral_burkholderPhi_haarFun_nonneg`: nonnegativity of the integrated
-  Burkholder function on signed Haar partial sums for `2 ≤ p`.
-* `TauCeti.unitInterval.norm_sq_sum_haarBasis_two`,
-  `TauCeti.unitInterval.norm_sum_unimodular_haarBasis_two`: Parseval's identity and `L²` isometry
-  of unimodular Haar multipliers.
-* `TauCeti.unitInterval.norm_sum_signed_haarBasis_real_le`: real `Lᵖ` sign-transform bound
-  `max p.toReal (p.toReal / (p.toReal - 1)) - 1` on signed Haar sums for `1 < p < ∞`.
-* `TauCeti.unitInterval.norm_sum_signed_haarBasis_le`: `Lᵖ(I; 𝕜)` sign-transform bound on signed
-  Haar sums for `1 < p < ∞`.
-* `TauCeti.unitInterval.hasSum_haarBasis`: unconditional convergence of the Haar expansion in
-  `Lᵖ(I; 𝕜)` for `1 < p < ∞`.
-* `TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_real_le`,
-  `TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_le`,
-  `TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_two`: unconditional basis constant
-  bounds over `ℝ` and `𝕜`, and the exact value `1` at `p = 2`.
+* {forward}`TauCeti.unitInterval.integral_burkholderPhi_haarFun_nonneg`: nonnegativity of the
+  integrated Burkholder function on signed Haar partial sums for $`2 \le p`.
+* {forward}`TauCeti.unitInterval.norm_sq_sum_haarBasis_two`,
+  {forward}`TauCeti.unitInterval.norm_sum_unimodular_haarBasis_two`: Parseval's identity and $`L^2`
+  isometry of unimodular Haar multipliers.
+* {forward}`TauCeti.unitInterval.norm_sum_signed_haarBasis_real_le`: real $`L^p` sign-transform
+  bound $`\max\left(p, \frac{p}{p - 1}\right) - 1` on signed Haar sums for $`1 < p < \infty`.
+* {forward}`TauCeti.unitInterval.norm_sum_signed_haarBasis_le`: $`L^p(I; \mathbb{k})` sign-transform
+  bound on signed Haar sums for $`1 < p < \infty`.
+* {forward}`TauCeti.unitInterval.hasSum_haarBasis`: unconditional convergence of the Haar expansion
+  in $`L^p(I; \mathbb{k})` for $`1 < p < \infty`.
+* {forward}`TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_real_le`,
+  {forward}`TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_le`,
+  {forward}`TauCeti.unitInterval.nnNormProjBound_haarUnconditionalBasis_two`: unconditional basis
+  constant bounds over $`\mathbb{R}` and $`\mathbb{k}`, and the exact value $`1` at $`p = 2`.
 
 ## References
 
-* D. L. Burkholder, *Boundary value problems and sharp inequalities for martingale transforms*,
-  Ann. Probab. **12** (1984), 647–702.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, 2nd ed., Graduate Texts in
+* D. L. Burkholder, _Boundary value problems and sharp inequalities for martingale transforms_,
+  Ann. Probab. *12* (1984), 647–702.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, 2nd ed., Graduate Texts in
   Mathematics 233, Springer (2016), §6.1.
 -/
 
@@ -75,7 +81,8 @@ namespace TauCeti.unitInterval
 
 /-! ### Finite Haar sums and integrability -/
 
-/-- Pointwise partial sum `∑_{k < N} c_k h_k(x)` of the Haar functions with real coefficients. -/
+/-- Pointwise partial sum $`\sum_{k < N} c_k h_k(x)` of the Haar functions with real coefficients.
+-/
 private def haarSum (c : ℕ → ℝ) (N : ℕ) (x : I) : ℝ :=
   ∑ k ∈ Finset.range N, c k * haarFun k x
 
@@ -152,7 +159,7 @@ private theorem integrable_rpow_abs_haarSum {p : ℝ} (hp : 0 ≤ p) (c : ℕ �
   exact Real.rpow_le_rpow (abs_nonneg _)
     (by simpa [Real.norm_eq_abs] using norm_haarSum_le c N x) hp
 
-/-! ### The Bellman step for `2 ≤ p < ∞` -/
+/-! ### The Bellman step for $`2 \le p < \infty` -/
 
 private theorem setIntegral_dyadicCell_two_mul_burkholderPhi (p : ℝ) (c d : ℕ → ℝ) {N : ℕ}
     (hN : 0 < N) {x₀ : I} (hx₀ : x₀ ∈ dyadicCell N) :
@@ -196,8 +203,8 @@ private theorem setIntegral_dyadicCell_two_mul_add_one_burkholderPhi (p : ℝ) (
             volume_dyadicCell_two_mul_add hN one_lt_two, ENNReal.toReal_div, ENNReal.toReal_ofNat,
             ← measureReal_def]
 
-/-- For `0 < N`, `2 ≤ p`, and `|ε N| = 1`, the integral of `Φ_p(|F_N|, |G_N|)` is nondecreasing
-from step `N` to step `N + 1`. -/
+/-- For $`0 < N`, $`2 \le p`, and {lean}`|ε N| = 1`, the integral of $`\Phi_p(|F_N|, |G_N|)` is
+nondecreasing from step {lean}`N` to step $`N + 1`. -/
 private theorem integral_burkholderPhi_haarSum_le_succ {p : ℝ} (hp : 2 ≤ p)
     (c ε : ℕ → ℝ) {N : ℕ} (hN : 0 < N) (hεN : |ε N| = 1) :
     ∫ x, burkholderPhi p |haarSum c N x| |haarSum (fun k => ε k * c k) N x| ≤
@@ -235,8 +242,8 @@ private theorem integral_burkholderPhi_haarSum_le_succ {p : ℝ} (hp : 2 ≤ p)
   dsimp only [d] at hmid ⊢
   linarith
 
-/-- For `2 ≤ p` and signs `|ε k| = 1`, Burkholder's function `Φ_p` has nonnegative integral along
-every partial sum of the Haar system and its signed transform. -/
+/-- For $`2 \le p` and signs $`|\varepsilon k| = 1`, Burkholder's function $`\Phi_p` has nonnegative
+integral along every partial sum of the Haar system and its signed transform. -/
 theorem integral_burkholderPhi_haarFun_nonneg {p : ℝ} (hp : 2 ≤ p)
     (c : ℕ → ℝ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1) (N : ℕ) :
     0 ≤ ∫ x, burkholderPhi p
@@ -257,8 +264,8 @@ theorem integral_burkholderPhi_haarFun_nonneg {p : ℝ} (hp : 2 ≤ p)
         (mul_nonneg (by linarith) (abs_nonneg _))
     · exact ih.trans (integral_burkholderPhi_haarSum_le_succ hp c ε hN (hε N))
 
-/-- For `2 ≤ p` and signs `|ε k| = 1`, the `p`-th moment of a signed Haar partial sum is at most
-`(p - 1) ^ p` times the `p`-th moment of the unsigned partial sum. -/
+/-- For $`2 \le p` and signs $`|\varepsilon k| = 1`, the {lean}`p`-th moment of a signed Haar
+partial sum is at most $`(p - 1)^p` times the {lean}`p`-th moment of the unsigned partial sum. -/
 theorem integral_rpow_abs_haarFun_signed_le {p : ℝ} (hp : 2 ≤ p)
     (c : ℕ → ℝ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1) (N : ℕ) :
     ∫ x, |∑ k ∈ Finset.range N, (ε k * c k) * haarFun k x| ^ p ≤
@@ -298,7 +305,7 @@ private theorem coeFn_sum_haarBasis {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞
   rw [hsum, Finset.sum_apply]
   exact Finset.sum_congr rfl fun k hk_mem => hk ⟨k, Finset.mem_range.1 hk_mem⟩
 
-/-- **`Lᵖ` sign-transform bound for the real Haar basis (`2 ≤ p < ∞`).** -/
+/-- *$`L^p` sign-transform bound for the real Haar basis ($`2 \le p < \infty`).* -/
 theorem norm_sum_signed_haarBasis_real_le_of_two_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp2 : 2 ≤ p) (hp : p ≠ ∞) (c : ℕ → ℝ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1) (N : ℕ) :
     ‖∑ k ∈ Finset.range N, (ε k * c k) • haarBasis ℝ p hp k‖ ≤
@@ -323,9 +330,9 @@ theorem norm_sum_signed_haarBasis_real_le_of_two_le {p : ℝ≥0∞} [Fact (1 �
   rw [Real.mul_rpow (by linarith) (norm_nonneg f), hg_rpow, hf_rpow]
   exact integral_rpow_abs_haarFun_signed_le hr2 c hε N
 
-/-! ### `L²` orthogonality and unimodular multipliers -/
+/-! ### $`L^2` orthogonality and unimodular multipliers -/
 
-/-- **Parseval's identity for finite Haar sums in `L²([0, 1]; 𝕜)`.** -/
+/-- *Parseval's identity for finite Haar sums in $`L^2([0, 1]; \mathbb{k})`.* -/
 theorem norm_sq_sum_haarBasis_two (𝕜 : Type*) [RCLike 𝕜] (c : ℕ → 𝕜) (A : Finset ℕ) :
     ‖∑ k ∈ A, c k • haarBasis 𝕜 2 ENNReal.ofNat_ne_top k‖ ^ 2 =
       ∑ k ∈ A, ‖c k‖ ^ 2 * ∫ x, haarFun k x ^ 2 := by
@@ -356,8 +363,8 @@ theorem norm_sq_sum_haarBasis_two (𝕜 : Type*) [RCLike 𝕜] (c : ℕ → 𝕜
   filter_upwards [coeFn_haarBasis (𝕜 := 𝕜) (p := 2) ENNReal.ofNat_ne_top k] with x hx
   rw [hx, RCLike.norm_ofReal, sq_abs]
 
-/-- Unimodular Haar multipliers (`‖u k‖ = 1` for `k ∈ A`, in particular real signs `±1`) are
-`L²` isometries. -/
+/-- Unimodular Haar multipliers ($`\|u k\| = 1` for $`k \in A`, in particular real signs $`\pm1`)
+are $`L^2` isometries. -/
 theorem norm_sum_unimodular_haarBasis_two (𝕜 : Type*) [RCLike 𝕜]
     (c : ℕ → 𝕜) {u : ℕ → 𝕜} (A : Finset ℕ) (hu : ∀ k ∈ A, ‖u k‖ = 1) :
     ‖∑ k ∈ A, (u k * c k) • haarBasis 𝕜 2 ENNReal.ofNat_ne_top k‖ =
@@ -367,7 +374,7 @@ theorem norm_sum_unimodular_haarBasis_two (𝕜 : Type*) [RCLike 𝕜]
   refine Finset.sum_congr rfl fun k hk => ?_
   rw [norm_mul, hu k hk, one_mul]
 
-/-! ### Hölder duality for `1 < p ≤ 2` -/
+/-! ### Hölder duality for $`1 < p \le 2` -/
 
 private theorem integral_haarFun_mul_dyadicProj {q : ℝ≥0∞} [Fact (1 ≤ q)] {k N : ℕ}
     (hk : k < N) (g : Lp ℝ q (volume : Measure I)) :
@@ -390,7 +397,7 @@ private theorem integral_haarFun_mul_dyadicProj {q : ℝ≥0∞} [Fact (1 ≤ q)
           rw [hx]
 
 /-- Orthogonality of distinct Haar functions makes signed Haar partial sums self-transpose with
-respect to the integral pairing on `I`. -/
+respect to the integral pairing on $`I`. -/
 private theorem integral_haarSum_signed_mul (c d ε : ℕ → ℝ) (N : ℕ) :
     ∫ x, haarSum (fun k => ε k * c k) N x * haarSum d N x =
       ∫ x, haarSum c N x * haarSum (fun k => ε k * d k) N x := by
@@ -469,7 +476,7 @@ private theorem toDual_sum_signed_haarBasis {p q : ℝ≥0∞} [Fact (1 ≤ p)] 
             coeFn_sum_haarBasis hq (fun k => ε k * d k) N] with x hfx hgx
           simp only [haarSum, hfx, hgx, RCLike.ofReal_real_eq_id, id_eq]
 
-/-- **`Lᵖ` sign-transform bound for the real Haar basis (`1 < p ≤ 2`).** -/
+/-- *$`L^p` sign-transform bound for the real Haar basis ($`1 < p \le 2`).* -/
 theorem norm_sum_signed_haarBasis_real_le_of_le_two {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp2 : p ≤ 2) (hp : p ≠ ∞) (c : ℕ → ℝ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1)
     (N : ℕ) :
@@ -524,8 +531,10 @@ theorem norm_sum_signed_haarBasis_real_le_of_le_two {p : ℝ≥0∞} [Fact (1 �
     _ ≤ ‖f‖ * ((s - 1) * ‖g‖) := mul_le_mul_of_nonneg_left hgNε_norm (norm_nonneg f)
     _ = (s - 1) * ‖f‖ * ‖g‖ := by ring
 
-/-- **`Lᵖ` sign-transform bound for the real Haar basis (`1 < p < ∞`).** For `1 < p < ∞` and
-signs `|ε k| = 1`, `‖∑_{k < N} ε_k c_k h_k‖_p ≤ (max p (p / (p - 1)) - 1) ‖∑_{k < N} c_k h_k‖_p`. -/
+/-- *$`L^p` sign-transform bound for the real Haar basis ($`1 < p < \infty`).* For $`1 < p < \infty`
+and signs $`|\varepsilon k| = 1`,
+$`\|\sum_{k < N} \varepsilon_k c_k h_k\|_p \le (\max p (p / (p - 1)) - 1) \|\sum_{k < N} c_k h_k\|_p`.
+-/
 theorem norm_sum_signed_haarBasis_real_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (c : ℕ → ℝ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1) (N : ℕ) :
     ‖∑ k ∈ Finset.range N, (ε k * c k) • haarBasis ℝ p hp k‖ ≤
@@ -550,7 +559,7 @@ private theorem one_le_haarRealBound {p : ℝ≥0∞} (hp1 : 1 < p) (hp : p ≠ 
     have : 2 ≤ max p.toReal (p.toReal / (p.toReal - 1)) := hq2.trans (le_max_right _ _)
     linarith
 
-/-! ### Extension to `RCLike` scalars and unconditional basis of `Lᵖ([0, 1]; 𝕜)` -/
+/-! ### Extension to {name}`RCLike` scalars and unconditional basis of $`L^p([0, 1]; \mathbb{k})` -/
 
 private theorem compLpL_sum_haarBasis {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) (L : 𝕜 →L[ℝ] ℝ) (a : ℕ → 𝕜) (N : ℕ) :
@@ -564,9 +573,11 @@ private theorem compLpL_sum_haarBasis {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0�
   rw [mul_comm, ← Algebra.smul_def, L.map_smul, RCLike.ofReal_real_eq_id, id_eq, smul_eq_mul,
     mul_comm]
 
-/-- **Sign-transform bound for the Haar basis of `Lᵖ([0, 1]; 𝕜)` (`1 < p < ∞`).** For `1 < p < ∞`
-and signs `|ε k| = 1`, signed Haar partial sums in `Lᵖ(I; 𝕜)` satisfy
-`‖∑_{k < N} ε_k c_k h_k‖_p ≤ 2 * (max p (p / (p - 1)) - 1) * ‖∑_{k < N} c_k h_k‖_p`. -/
+/-- *Sign-transform bound for the Haar basis of $`L^p([0, 1]; \mathbb{k})` ($`1 < p < \infty`).* For
+$`1 < p < \infty` and signs $`|\varepsilon k| = 1`, signed Haar partial sums in
+$`L^p(I; \mathbb{k})` satisfy
+$`\left\|\sum_{k < N} \varepsilon_k c_k h_k\right\|_p \le 2 \cdot \left(\max\left(p, \frac{p}{p - 1}\right) - 1\right) \cdot \left\|\sum_{k < N} c_k h_k\right\|_p`.
+-/
 theorem norm_sum_signed_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (c : ℕ → 𝕜) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1) (N : ℕ) :
     ‖∑ k ∈ Finset.range N, ((ε k : 𝕜) * c k) • haarBasis 𝕜 p hp k‖ ≤
@@ -611,8 +622,8 @@ theorem norm_sum_signed_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0�
         (compLpL_sum_haarBasis hp (RCLike.imCLM (K := 𝕜)) c N ▸ him_le) hC0)
   linarith
 
-/-- Every finite signed coordinate multiplier of the real Haar basis on `Lᵖ(I)` (`1 < p < ∞`) has
-norm at most `max p.toReal (p.toReal / (p.toReal - 1)) - 1`. -/
+/-- Every finite signed coordinate multiplier of the real Haar basis on $`L^p(I)`
+($`1 < p < \infty`) has norm at most {lean}`max p.toReal (p.toReal / (p.toReal - 1)) - 1`. -/
 theorem norm_sum_signed_coord_haarBasis_real_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (A : Finset ℕ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1)
     (f : Lp ℝ p (volume : Measure I)) :
@@ -633,8 +644,8 @@ theorem norm_sum_signed_coord_haarBasis_real_le {p : ℝ≥0∞} [Fact (1 ≤ p)
           gcongr
           simpa using (dyadicProj ℝ p N).le_of_opNorm_le (norm_dyadicProj_le ℝ p N) g
 
-/-- Every finite coordinate projection of the real Haar basis on `Lᵖ(I)` (`1 < p < ∞`) has operator
-norm at most `max p.toReal (p.toReal / (p.toReal - 1)) / 2`. -/
+/-- Every finite coordinate projection of the real Haar basis on $`L^p(I)` ($`1 < p < \infty`) has
+operator norm at most {lean}`max p.toReal (p.toReal / (p.toReal - 1)) / 2`. -/
 theorem norm_proj_haarBasis_real_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (A : Finset ℕ) :
     ‖GeneralSchauderBasis.proj (haarBasis ℝ p hp) A‖ ≤
@@ -647,8 +658,8 @@ theorem norm_proj_haarBasis_real_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (fun N => by rw [← SchauderBasis.proj, haarBasis_proj]; exact norm_dyadicProj_le ℝ p N) A
   linarith
 
-/-- Every finite signed coordinate multiplier of the Haar basis on `Lᵖ(I; 𝕜)` (`1 < p < ∞`) has
-norm at most `2 * (max p.toReal (p.toReal / (p.toReal - 1)) - 1)`. -/
+/-- Every finite signed coordinate multiplier of the Haar basis on $`L^p(I; \mathbb{k})`
+($`1 < p < \infty`) has norm at most {lean}`2 * (max p.toReal (p.toReal / (p.toReal - 1)) - 1)`. -/
 theorem norm_sum_signed_coord_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (A : Finset ℕ) {ε : ℕ → ℝ} (hε : ∀ k, |ε k| = 1)
     (f : Lp 𝕜 p (volume : Measure I)) :
@@ -669,8 +680,9 @@ theorem norm_sum_signed_coord_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ
           gcongr
           simpa using (dyadicProj 𝕜 p N).le_of_opNorm_le (norm_dyadicProj_le 𝕜 p N) g
 
-/-- Every finite coordinate projection of the Haar basis on `Lᵖ(I; 𝕜)` (`1 < p < ∞`) has operator
-norm at most `max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2`. -/
+/-- Every finite coordinate projection of the Haar basis on $`L^p(I; \mathbb{k})`
+($`1 < p < \infty`) has operator norm at most
+{lean}`max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2`. -/
 theorem norm_proj_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (A : Finset ℕ) :
     ‖GeneralSchauderBasis.proj (haarBasis 𝕜 p hp) A‖ ≤
@@ -683,7 +695,8 @@ theorem norm_proj_haarBasis_le {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fa
     (fun N => by rw [← SchauderBasis.proj, haarBasis_proj]; exact norm_dyadicProj_le 𝕜 p N) A
   linarith
 
-/-- **Unconditional convergence of the Haar expansion in `Lᵖ([0, 1]; 𝕜)`**, `1 < p < ∞`. -/
+/-- *Unconditional convergence of the Haar expansion in $`L^p([0, 1]; \mathbb{k})`*,
+$`1 < p < \infty`. -/
 theorem hasSum_haarBasis {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp1 : 1 < p) (hp : p ≠ ∞) (f : Lp 𝕜 p (volume : Measure I)) :
     HasSum (fun n => (haarBasis 𝕜 p hp).coord n f • haarBasis 𝕜 p hp n) f :=
@@ -691,53 +704,56 @@ theorem hasSum_haarBasis {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 
 
 variable (𝕜 : Type*) [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- **The unconditional Haar basis of `Lᵖ([0, 1]; 𝕜)`**, `1 < p < ∞`: the Haar system
-`haarBasis 𝕜 p hp` bundled as an `UnconditionalSchauderBasis`. -/
+/-- *The unconditional Haar basis of $`L^p([0, 1]; \mathbb{k})`*, $`1 < p < \infty`: the Haar system
+{lean}`haarBasis 𝕜 p hp` bundled as an {name}`UnconditionalSchauderBasis`. -/
 def haarUnconditionalBasis (hp1 : 1 < p) (hp : p ≠ ∞) :
     UnconditionalSchauderBasis ℕ 𝕜 (Lp 𝕜 p (volume : Measure I)) :=
   (haarBasis 𝕜 p hp).toUnconditionalSchauderBasis (hasSum_haarBasis hp1 hp)
 
 variable {𝕜 p}
 
-/-- Forgetting unconditionality of `haarUnconditionalBasis` recovers `haarBasis`. -/
+/-- Forgetting unconditionality of {name}`haarUnconditionalBasis` recovers {name}`haarBasis`. -/
 @[simp]
 theorem toSchauderBasis_haarUnconditionalBasis (hp1 : 1 < p) (hp : p ≠ ∞) :
     (haarUnconditionalBasis 𝕜 p hp1 hp).toSchauderBasis = haarBasis 𝕜 p hp := by
   simp [haarUnconditionalBasis]
 
-/-- The `n`-th vector of `haarUnconditionalBasis` is the `Lᵖ` class of `haarFun n`. -/
+/-- The {lean}`n`-th vector of {name}`haarUnconditionalBasis` is the $`L^p` class of
+{lean}`haarFun n`. -/
 @[simp]
 theorem haarUnconditionalBasis_apply (hp1 : 1 < p) (hp : p ≠ ∞) (n : ℕ) :
     haarUnconditionalBasis 𝕜 p hp1 hp n =
       (memLp_ofReal_haarFun 𝕜 p n).toLp (fun x => (haarFun n x : 𝕜)) := by
   simp [haarUnconditionalBasis]
 
-/-- The `n`-th vector of `haarUnconditionalBasis` is a.e. the Haar function `hₙ`. -/
+/-- The {lean}`n`-th vector of {name}`haarUnconditionalBasis` is a.e. the Haar function $`h_n`. -/
 theorem coeFn_haarUnconditionalBasis (hp1 : 1 < p) (hp : p ≠ ∞) (n : ℕ) :
     haarUnconditionalBasis 𝕜 p hp1 hp n =ᵐ[volume] fun x => (haarFun n x : 𝕜) := by
   simpa [haarUnconditionalBasis] using coeFn_haarBasis (𝕜 := 𝕜) (p := p) hp n
 
-/-- The coordinate functionals of `haarUnconditionalBasis` agree with those of `haarBasis`. -/
+/-- The coordinate functionals of {name}`haarUnconditionalBasis` agree with those of
+{name}`haarBasis`. -/
 @[simp]
 theorem haarUnconditionalBasis_coord (hp1 : 1 < p) (hp : p ≠ ∞) :
     (haarUnconditionalBasis 𝕜 p hp1 hp).coord = (haarBasis 𝕜 p hp).coord := by
   simp [haarUnconditionalBasis]
 
-/-- The finite coordinate projections of `haarUnconditionalBasis` agree with those of
-`haarBasis`. -/
+/-- The finite coordinate projections of {name}`haarUnconditionalBasis` agree with those of
+{name}`haarBasis`. -/
 theorem haarUnconditionalBasis_proj (hp1 : 1 < p) (hp : p ≠ ∞) (A : Finset ℕ) :
     (haarUnconditionalBasis 𝕜 p hp1 hp).proj A =
       GeneralSchauderBasis.proj (haarBasis 𝕜 p hp) A := by
   simp [haarUnconditionalBasis]
 
-/-- The projection of `haarUnconditionalBasis` onto `Finset.range N` is `dyadicProj 𝕜 p N`. -/
+/-- The projection of {name}`haarUnconditionalBasis` onto {lean}`Finset.range N` is
+{lean}`dyadicProj 𝕜 p N`. -/
 @[simp]
 theorem haarUnconditionalBasis_proj_range (hp1 : 1 < p) (hp : p ≠ ∞) (N : ℕ) :
     (haarUnconditionalBasis 𝕜 p hp1 hp).proj (Finset.range N) = dyadicProj 𝕜 p N := by
   rw [haarUnconditionalBasis_proj, ← SchauderBasis.proj, haarBasis_proj]
 
-/-- The unconditional basis constant of the real Haar basis of `Lᵖ([0, 1])` (`1 < p < ∞`) is at
-most `max p.toReal (p.toReal / (p.toReal - 1)) / 2`. -/
+/-- The unconditional basis constant of the real Haar basis of $`L^p([0, 1])` ($`1 < p < \infty`) is
+at most {lean}`max p.toReal (p.toReal / (p.toReal - 1)) / 2`. -/
 theorem nnNormProjBound_haarUnconditionalBasis_real_le (hp1 : 1 < p) (hp : p ≠ ∞) :
     ((haarUnconditionalBasis ℝ p hp1 hp).nnNormProjBound : ℝ) ≤
       max p.toReal (p.toReal / (p.toReal - 1)) / 2 := by
@@ -745,8 +761,8 @@ theorem nnNormProjBound_haarUnconditionalBasis_real_le (hp1 : 1 < p) (hp : p ≠
   rw [haarUnconditionalBasis_proj]
   exact norm_proj_haarBasis_real_le hp1 hp A
 
-/-- The unconditional basis constant of the Haar basis of `Lᵖ([0, 1]; 𝕜)` (`1 < p < ∞`) is at most
-`max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2`. -/
+/-- The unconditional basis constant of the Haar basis of $`L^p([0, 1]; \mathbb{k})`
+($`1 < p < \infty`) is at most {lean}`max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2`. -/
 theorem nnNormProjBound_haarUnconditionalBasis_le (hp1 : 1 < p) (hp : p ≠ ∞) :
     ((haarUnconditionalBasis 𝕜 p hp1 hp).nnNormProjBound : ℝ) ≤
       max p.toReal (p.toReal / (p.toReal - 1)) - 1 / 2 := by
@@ -754,8 +770,8 @@ theorem nnNormProjBound_haarUnconditionalBasis_le (hp1 : 1 < p) (hp : p ≠ ∞)
   rw [haarUnconditionalBasis_proj]
   exact norm_proj_haarBasis_le hp1 hp A
 
-/-- On `L²([0, 1]; 𝕜)`, the unconditional Haar basis is suppression-`1` unconditional: its
-unconditional basis constant is `1`. -/
+/-- On $`L^2([0, 1]; \mathbb{k})`, the unconditional Haar basis is suppression-$`1` unconditional:
+its unconditional basis constant is $`1`. -/
 @[simp]
 theorem nnNormProjBound_haarUnconditionalBasis_two :
     (haarUnconditionalBasis 𝕜 2 ENNReal.one_lt_two ENNReal.ofNat_ne_top).nnNormProjBound = 1 := by

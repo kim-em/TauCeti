@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import TauCeti.Order.MinCoord
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of the largest coordinate
@@ -17,10 +20,10 @@ For a finite product of measures on vectors, consider the largest coordinate of 
 the vectors indexed by a finset. The factors may differ. The coordinates take values in a
 linearly ordered additive commutative monoid with monotone addition.
 
-* `Finset.integrable_maxCoord_sum` gives integrability for finite measures when the components
-  of each selected vector are integrable and take values in a normed additive group with
+* {forward}`Finset.integrable_maxCoord_sum` gives integrability for finite measures when the
+  components of each selected vector are integrable and take values in a normed additive group with
   solid norm.
-* `Finset.ae_maxCoord_sum_le_sum` shows that if each selected vector has an almost sure
+* {forward}`Finset.ae_maxCoord_sum_le_sum` shows that if each selected vector has an almost sure
   upper bound on all its coordinates, the largest coordinate of the sum is almost surely
   at most the sum of these bounds. The measures need not be finite.
 -/

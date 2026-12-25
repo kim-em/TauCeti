@@ -9,55 +9,67 @@ public import TauCeti.MeasureTheory.Function.Lp.Operator.SchurMultiplier.Norm
 public import TauCeti.MeasureTheory.Function.Lp.Precomposition
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completely bounded norm of a Schur multiplier
 
-Let `μ` and `ν` be σ-finite measures on `α` and `β`, with scalars `𝕜 = ℝ` or `ℂ`. For s-finite
-measures `ρ` on `γ` and `σ` on `δ`, such as counting measure on `Fin m` or on `ℕ`, the
-**amplified symbol** of `M ∈ L^∞(μ ⊗ ν)` is
+Let $`\mu` and $`\nu` be σ-finite measures on $`\alpha` and $`\beta`, with scalars
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. For s-finite measures $`\rho` on $`\gamma` and
+$`\sigma` on $`\delta`, such as counting measure on {forward_lean}`Fin m` or on $`\mathbb{N}`, the
+*amplified symbol* of $`M \in L^{\infty}(\mu \otimes \nu)` is
 
-`M_{ρ,σ}((x, i), (y, j)) = M(x, y)`,
+$`M_{\rho,\sigma}((x, i), (y, j)) = M(x, y)`,
 
-a class in `L^∞((μ ⊗ ρ) ⊗ (ν ⊗ σ))` (`TauCeti.amplifySymbol`). Since `(x, i, y, j) ↦ (x, y)`
-pushes `(μ ⊗ ρ) ⊗ (ν ⊗ σ)` forward to `ρ(γ) σ(δ) • (μ ⊗ ν)`
-(`MeasureTheory.Measure.map_prodMap_fst_fst`), possibly with `ρ(γ) σ(δ) = ∞`, the class of
-`M_{ρ,σ}` depends only on the class of `M`, and `M ↦ M_{ρ,σ}` is a unital algebra homomorphism
-which preserves the essential supremum when `ρ ≠ 0` and `σ ≠ 0` (`TauCeti.norm_amplifySymbol`).
+a class in $`L^{\infty}((\mu \otimes \rho) \otimes (\nu \otimes \sigma))`
+({forward}`TauCeti.amplifySymbol`). Since $`(x, i, y, j) \mapsto (x, y)` pushes
+$`(\mu \otimes \rho) \otimes (\nu \otimes \sigma)` forward to
+$`\rho(\gamma) \sigma(\delta) \cdot (\mu \otimes \nu)`
+({name}`MeasureTheory.Measure.map_prodMap_fst_fst`), possibly with
+$`\rho(\gamma) \sigma(\delta) = \infty`, the class of $`M_{\rho,\sigma}` depends only on the class
+of $`M`, and $`M \mapsto M_{\rho,\sigma}` is a unital algebra homomorphism which preserves the
+essential supremum when $`\rho \ne 0` and $`\sigma \ne 0` ({forward}`TauCeti.norm_amplifySymbol`).
 
-For `m : ℕ` and counting measure on `Fin m` this is the symbol `M_m(x, i, y, j) = M(x, y)` on
-`Ω × Fin m`. Identifying `L²(μ ⊗ count)` with the Hilbert sum of `m` copies of `L²(μ)`, an
-operator becomes an `m × m` block matrix of operators, and `S_{M_m}` applies `S_M` to every block;
-that identification is not made in this file. For `1 ≤ p ≤ ∞` the **completely bounded `S_p`
-norm** of the Schur multiplier is
+For $`m : \mathbb{N}` and counting measure on {forward_lean}`Fin m` this is the symbol
+$`M_m(x, i, y, j) = M(x, y)` on {forward_lean}`Ω × Fin m`. Identifying
+$`L^2(\mu \otimes \operatorname{count})` with the Hilbert sum of $`m` copies of $`L^2(\mu)`, an
+operator becomes an $`m \times m` block matrix of operators, and $`S_{M_m}` applies $`S_M` to every
+block; that identification is not made in this file. For $`1 \le p \le \infty` the *completely
+bounded $`S_p` norm* of the Schur multiplier is
 
-`‖S_M‖_{cb,p} = sup_m ‖S_{M_m}‖_p ∈ [0, ∞]`
+$`\|S_M\|_{cb,p} = \sup_m \|S_{M_m}\|_p \in [0, \infty]`
 
-(`TauCeti.schurMultiplierCbNorm`), with `‖S_{M_m}‖_p` the `S_p` norm `TauCeti.schurMultiplierNorm`
-on `S_p(L²(ν ⊗ count), L²(μ ⊗ count))`; the level `m = 0` is the zero space and contributes `0`.
-As a function of the class of `M`, it is unchanged when `M` is changed on a null set.
+({forward}`TauCeti.schurMultiplierCbNorm`), with $`\|S_{M_m}\|_p` the $`S_p` norm
+{name}`TauCeti.schurMultiplierNorm` on
+$`S_p(L^2(\nu \otimes \operatorname{count}), L^2(\mu \otimes \operatorname{count}))`; the level
+$`m = 0` is the zero space and contributes $`0`. As a function of the class of $`M`, it is unchanged
+when $`M` is changed on a null set.
 
-* `‖S_{M_m}(A)‖_p ≤ ‖S_M‖_{cb,p} ‖A‖_p` for `A` of finite `p`-gauge at every level
-  (`TauCeti.schattenGauge_schurMultiplierOperator_amplifySymbol_le`), and
-  `‖S_M‖_{cb,p} ≤ c` exactly when `‖S_{M_m}‖_p ≤ c` for every `m`
-  (`TauCeti.schurMultiplierCbNorm_le_iff`).
-* `M ↦ ‖S_M‖_{cb,p}` is a norm with values in `[0, ∞]` (`TauCeti.schurMultiplierCbNorm_zero`,
-  `TauCeti.schurMultiplierCbNorm_smul`, `TauCeti.schurMultiplierCbNorm_add_le`,
-  `TauCeti.schurMultiplierCbNorm_eq_zero_iff`), and
-  `‖S_{MN}‖_{cb,p} ≤ ‖S_M‖_{cb,p} ‖S_N‖_{cb,p}` in `[0, ∞]` with no exception
-  (`TauCeti.schurMultiplierCbNorm_mul_le`).
-* At `p = 2` the completely bounded norm is the essential supremum of the symbol,
-  `‖S_M‖_{cb,2} = ‖M‖_∞` (`TauCeti.schurMultiplierCbNorm_two`), as is the norm
-  (`TauCeti.schurMultiplierNorm_two`): at every level `m ≥ 1`, `‖S_{M_m}‖₂ = ‖M_m‖_∞ = ‖M‖_∞`.
-* When `L²(μ) ≠ 0` and `L²(ν) ≠ 0`, the constant symbol `c` has `‖S_c‖_{cb,p} = |c|`
-  (`TauCeti.schurMultiplierCbNorm_smul_one`); in particular `‖S_1‖_{cb,p} = 1`
-  (`TauCeti.schurMultiplierCbNorm_one`).
+* $`\|S_{M_m}(A)\|_p \le \|S_M\|_{cb,p} \|A\|_p` for $`A` of finite $`p`-gauge at every level
+  ({forward}`TauCeti.schattenGauge_schurMultiplierOperator_amplifySymbol_le`), and
+  $`\|S_M\|_{cb,p} \le c` exactly when $`\|S_{M_m}\|_p \le c` for every $`m`
+  ({forward}`TauCeti.schurMultiplierCbNorm_le_iff`).
+* $`M \mapsto \|S_M\|_{cb,p}` is a norm with values in $`[0, \infty]`
+  ({forward}`TauCeti.schurMultiplierCbNorm_zero`, {forward}`TauCeti.schurMultiplierCbNorm_smul`,
+  {forward}`TauCeti.schurMultiplierCbNorm_add_le`,
+  {forward}`TauCeti.schurMultiplierCbNorm_eq_zero_iff`), and
+  $`\|S_{MN}\|_{cb,p} \le \|S_M\|_{cb,p} \|S_N\|_{cb,p}` in $`[0, \infty]` with no exception
+  ({forward}`TauCeti.schurMultiplierCbNorm_mul_le`).
+* At $`p = 2` the completely bounded norm is the essential supremum of the symbol,
+  $`\|S_M\|_{cb,2} = \|M\|_{\infty}` ({forward}`TauCeti.schurMultiplierCbNorm_two`), as is the norm
+  ({name}`TauCeti.schurMultiplierNorm_two`): at every level $`m \ge 1`,
+  $`\|S_{M_m}\|_2 = \|M_m\|_{\infty} = \|M\|_{\infty}`.
+* When $`L^2(\mu) \ne 0` and $`L^2(\nu) \ne 0`, the constant symbol $`c` has $`\|S_c\|_{cb,p} = |c|`
+  ({forward}`TauCeti.schurMultiplierCbNorm_smul_one`); in particular $`\|S_1\|_{cb,p} = 1`
+  ({forward}`TauCeti.schurMultiplierCbNorm_one`).
 
 ## References
 
 * V. Lafforgue and M. de la Salle, *Noncommutative Lp-spaces without the completely bounded
-  approximation property*, Duke Math. J. **160** (2011), 71–116, Lemma 1.5, for the completely
-  bounded norm of a Schur multiplier through amplified symbols, and its value on `S₂`.
+  approximation property*, Duke Math. J. *160* (2011), 71–116, Lemma 1.5, for the completely
+  bounded norm of a Schur multiplier through amplified symbols, and its value on $`S_2`.
 -/
 
 public section
@@ -78,9 +90,11 @@ section Amplify
 
 variable [SFinite ν] (ρ : Measure γ) (σ : Measure δ) [SFinite ρ] [SFinite σ]
 
-/-- The **amplified symbol** `M_{ρ,σ}((x, i), (y, j)) = M(x, y)` of `M ∈ L^∞(μ ⊗ ν)`, for s-finite
-measures `ρ` and `σ`, as a unital algebra homomorphism
-`L^∞(μ ⊗ ν) → L^∞((μ ⊗ ρ) ⊗ (ν ⊗ σ))` (`TauCeti.coeFn_amplifySymbol`). -/
+/-- The *amplified symbol* $`M_{\rho,\sigma}((x, i), (y, j)) = M(x, y)` of
+$`M \in L^{\infty}(\mu \otimes \nu)`, for s-finite measures {lean}`ρ` and {lean}`σ`, as a unital
+algebra homomorphism
+$`L^{\infty}(\mu \otimes \nu) \to L^{\infty}((\mu \otimes \rho) \otimes (\nu \otimes \sigma))`
+({forward}`TauCeti.coeFn_amplifySymbol`). -/
 def amplifySymbol :
     Lp 𝕜 ∞ (μ.prod ν) →ₐ[𝕜] Lp 𝕜 ∞ ((μ.prod ρ).prod (ν.prod σ)) :=
   AlgHom.ofLinearMap
@@ -106,8 +120,8 @@ private theorem amplifySymbol_apply (M : Lp 𝕜 ∞ (μ.prod ν)) :
       (Measure.quasiMeasurePreserving_prodMap_fst_fst μ ν ρ σ) M :=
   (rfl)
 
-/-- **The defining property of the amplified symbol.**
-`M_{ρ,σ}((x, i), (y, j)) = M(x, y)` almost everywhere. -/
+/-- *The defining property of the amplified symbol.*
+$`M_{\rho,\sigma}((x, i), (y, j)) = M(x, y)` almost everywhere. -/
 theorem coeFn_amplifySymbol (M : Lp 𝕜 ∞ (μ.prod ν)) :
     amplifySymbol ρ σ M =ᵐ[(μ.prod ρ).prod (ν.prod σ)] fun q ↦ M (q.1.1, q.2.1) := by
   rw [amplifySymbol_apply]
@@ -118,8 +132,8 @@ theorem norm_amplifySymbol_le (M : Lp 𝕜 ∞ (μ.prod ν)) : ‖amplifySymbol 
   rw [amplifySymbol_apply]
   exact Lp.norm_compQuasiMeasurePreservingTop_le _ M
 
-/-- **The amplified symbol has the same essential supremum**, `‖M_{ρ,σ}‖_∞ = ‖M‖_∞`, when
-`ρ ≠ 0` and `σ ≠ 0`. -/
+/-- *The amplified symbol has the same essential supremum*,
+$`\|M_{\rho,\sigma}\|_{\infty} = \|M\|_{\infty}`, when $`\rho \ne 0` and $`\sigma \ne 0`. -/
 @[simp]
 theorem norm_amplifySymbol [NeZero ρ] [NeZero σ] (M : Lp 𝕜 ∞ (μ.prod ν)) :
     ‖amplifySymbol ρ σ M‖ = ‖M‖ := by
@@ -139,9 +153,10 @@ end Amplify
 
 variable [SigmaFinite μ] [SigmaFinite ν] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **completely bounded `S_p` norm** `‖S_M‖_{cb,p} ∈ [0, ∞]` of the Schur multiplier with
-symbol `M`: the supremum over `m` of the `S_p` norms of the Schur multipliers of the amplified
-symbols `M_m((x, i), (y, j)) = M(x, y)` on `Ω × Fin m`, with counting measure on `Fin m`. -/
+/-- The *completely bounded $`S_p` norm* $`\|S_M\|_{cb,p} \in [0, \infty]` of the Schur multiplier
+with symbol {lean}`M`: the supremum over $`m` of the $`S_p` norms of the Schur multipliers of the
+amplified symbols $`M_m((x, i), (y, j)) = M(x, y)` on {forward_lean}`Ω × Fin m`, with counting
+measure on {forward_lean}`Fin m`. -/
 def schurMultiplierCbNorm (M : Lp 𝕜 ∞ (μ.prod ν)) : ℝ≥0∞ :=
   ⨆ m : ℕ, schurMultiplierNorm p
     (amplifySymbol (Measure.count : Measure (Fin m)) (Measure.count : Measure (Fin m)) M)
@@ -153,7 +168,7 @@ theorem schurMultiplierCbNorm_def (M : Lp 𝕜 ∞ (μ.prod ν)) :
 
 variable {p}
 
-/-- Every level is bounded by the completely bounded norm: `‖S_{M_m}‖_p ≤ ‖S_M‖_{cb,p}`. -/
+/-- Every level is bounded by the completely bounded norm: $`\|S_{M_m}\|_p \le \|S_M\|_{cb,p}`. -/
 theorem schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm (M : Lp 𝕜 ∞ (μ.prod ν))
     (m : ℕ) :
     schurMultiplierNorm p
@@ -162,14 +177,14 @@ theorem schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm (M : Lp 𝕜 
   le_iSup (fun m : ℕ ↦ schurMultiplierNorm p
     (amplifySymbol (Measure.count : Measure (Fin m)) (Measure.count : Measure (Fin m)) M)) m
 
-/-- `‖S_M‖_{cb,p} ≤ c` exactly when `‖S_{M_m}‖_p ≤ c` at every level `m`. -/
+/-- $`\|S_M\|_{cb,p} \le c` exactly when $`\|S_{M_m}\|_p \le c` at every level $`m`. -/
 theorem schurMultiplierCbNorm_le_iff {M : Lp 𝕜 ∞ (μ.prod ν)} {c : ℝ≥0∞} :
     schurMultiplierCbNorm p M ≤ c ↔ ∀ m : ℕ, schurMultiplierNorm p
       (amplifySymbol (Measure.count : Measure (Fin m)) (Measure.count : Measure (Fin m)) M) ≤ c :=
   iSup_le_iff
 
-/-- **The defining bound.** At every level `m`, `‖S_{M_m}(A)‖_p ≤ ‖S_M‖_{cb,p} ‖A‖_p` for `A` of
-finite `p`-gauge. -/
+/-- *The defining bound.* At every level {lean}`m`, $`\|S_{M_m}(A)\|_p \le \|S_M\|_{cb,p} \|A\|_p`
+for {lean}`A` of finite {lean}`p`-gauge. -/
 theorem schattenGauge_schurMultiplierOperator_amplifySymbol_le (M : Lp 𝕜 ∞ (μ.prod ν)) {m : ℕ}
     {A : SchattenClass 𝕜 2 (Lp 𝕜 2 (ν.prod (Measure.count : Measure (Fin m))))
       (Lp 𝕜 2 (μ.prod (Measure.count : Measure (Fin m))))}
@@ -202,8 +217,8 @@ theorem schurMultiplierCbNorm_add_le (M N : Lp 𝕜 ∞ (μ.prod ν)) :
       (schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm M m)
       (schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm N m)
 
-/-- **Definiteness.** `‖S_M‖_{cb,p} = 0` only for `M = 0`: already the level `m = 1` vanishes only
-for `M = 0`, since amplification preserves the essential supremum. -/
+/-- *Definiteness.* $`\|S_M\|_{cb,p} = 0` only for $`M = 0`: already the level $`m = 1` vanishes
+only for $`M = 0`, since amplification preserves the essential supremum. -/
 @[simp]
 theorem schurMultiplierCbNorm_eq_zero_iff {M : Lp 𝕜 ∞ (μ.prod ν)} :
     schurMultiplierCbNorm p M = 0 ↔ M = 0 := by
@@ -213,8 +228,8 @@ theorem schurMultiplierCbNorm_eq_zero_iff {M : Lp 𝕜 ∞ (μ.prod ν)} :
   rw [schurMultiplierNorm_eq_zero_iff, ← norm_eq_zero, norm_amplifySymbol, norm_eq_zero] at h₁
   exact h₁
 
-/-- **Products of symbols.** `‖S_{MN}‖_{cb,p} ≤ ‖S_M‖_{cb,p} ‖S_N‖_{cb,p}`, read in `[0, ∞]` with
-no exception. -/
+/-- *Products of symbols.* $`\|S_{MN}\|_{cb,p} \le \|S_M\|_{cb,p} \|S_N\|_{cb,p}`, read in
+$`[0, \infty]` with no exception. -/
 theorem schurMultiplierCbNorm_mul_le (M N : Lp 𝕜 ∞ (μ.prod ν)) :
     schurMultiplierCbNorm p (M * N) ≤ schurMultiplierCbNorm p M * schurMultiplierCbNorm p N :=
   schurMultiplierCbNorm_le_iff.2 fun m ↦ by
@@ -223,8 +238,8 @@ theorem schurMultiplierCbNorm_mul_le (M N : Lp 𝕜 ∞ (μ.prod ν)) :
       (schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm M m)
       (schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm N m)
 
-/-- **The Hilbert–Schmidt endpoint.** `‖S_M‖_{cb,2} = ‖M‖_∞`: at every level `m ≥ 1`,
-`‖S_{M_m}‖₂ = ‖M_m‖_∞ = ‖M‖_∞`. -/
+/-- *The Hilbert–Schmidt endpoint.* $`\|S_M\|_{cb,2} = \|M\|_{\infty}`: at every level $`m \ge 1`,
+$`\|S_{M_m}\|_2 = \|M_m\|_{\infty} = \|M\|_{\infty}`. -/
 @[simp]
 theorem schurMultiplierCbNorm_two (M : Lp 𝕜 ∞ (μ.prod ν)) :
     schurMultiplierCbNorm 2 M = ‖M‖ₑ := by
@@ -233,7 +248,8 @@ theorem schurMultiplierCbNorm_two (M : Lp 𝕜 ∞ (μ.prod ν)) :
     exact ENNReal.ofReal_le_ofReal (norm_amplifySymbol_le _ _ M)
   · simpa using schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm (p := 2) M 1
 
-/-- **The identity multiplier.** When `L²(μ) ≠ 0` and `L²(ν) ≠ 0`, `‖S_1‖_{cb,p} = 1`. -/
+/-- *The identity multiplier.* When $`L^2(\mu) \ne 0` and $`L^2(\nu) \ne 0`, $`\|S_1\|_{cb,p} = 1`.
+-/
 @[simp]
 theorem schurMultiplierCbNorm_one [Nontrivial (Lp 𝕜 2 μ)] [Nontrivial (Lp 𝕜 2 ν)] :
     schurMultiplierCbNorm p (1 : Lp 𝕜 ∞ (μ.prod ν)) = 1 := by
@@ -251,8 +267,8 @@ theorem schurMultiplierCbNorm_one [Nontrivial (Lp 𝕜 2 μ)] [Nontrivial (Lp �
     simpa using schurMultiplierNorm_amplifySymbol_le_schurMultiplierCbNorm (p := p)
       (1 : Lp 𝕜 ∞ (μ.prod ν)) 1
 
-/-- **The constant symbol.** When `L²(μ) ≠ 0` and `L²(ν) ≠ 0`, the Schur multiplier with the
-constant symbol `c` has `‖S_c‖_{cb,p} = |c|`. -/
+/-- *The constant symbol.* When $`L^2(\mu) \ne 0` and $`L^2(\nu) \ne 0`, the Schur multiplier with
+the constant symbol {lean}`c` has $`\|S_c\|_{cb,p} = |c|`. -/
 theorem schurMultiplierCbNorm_smul_one [Nontrivial (Lp 𝕜 2 μ)] [Nontrivial (Lp 𝕜 2 ν)] (c : 𝕜) :
     schurMultiplierCbNorm p (c • (1 : Lp 𝕜 ∞ (μ.prod ν))) = ‖c‖ₑ := by
   rw [schurMultiplierCbNorm_smul, schurMultiplierCbNorm_one, mul_one]

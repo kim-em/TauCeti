@@ -9,50 +9,55 @@ public import TauCeti.MeasureTheory.Function.Lp.MaximalMultiplication.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Norm
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Resolvent and essential-range spectrum of maximal multiplication operators on `Lᵖ`
+# Resolvent and essential-range spectrum of maximal multiplication operators on $`L^p`
 
-This file characterizes the resolvent set, resolvent operator, and spectrum of the maximal
-unbounded multiplication operator `MeasureTheory.Lp.maximalMultiplication p μ f` on `Lp E p μ`
-for `1 ≤ p ≤ ∞`.
+This file characterizes the resolvent set, resolvent operator, and spectrum of the maximal unbounded
+multiplication operator $`\operatorname{maximalMultiplication}(p, \mu, f)` on
+$`\operatorname{Lp}(E, p, \mu)` for $`1 \le p \le \infty`.
 
-When `f : α → 𝕜` is almost-everywhere strongly measurable and satisfies `ε ≤ ‖f x - z‖` almost
-everywhere for some `ε > 0`, bounded multiplication by the essentially bounded reciprocal
-`(z - f)⁻¹` is the resolvent at `z`. Conversely, on a sigma-finite measure space with nontrivial
-fiber `E`, membership of `z` in the resolvent set forces `f` to be almost-everywhere strongly
-measurable and bounded away from `z` almost everywhere, identifying the spectrum with the
-measure-theoretic essential range of `f`.
+When $`f : \alpha \to \mathbb{k}` is almost-everywhere strongly measurable and satisfies
+$`\varepsilon \le \|f x - z\|` almost everywhere for some $`\varepsilon > 0`, bounded multiplication
+by the essentially bounded reciprocal $`(z - f)^{-1}` is the resolvent at $`z`. Conversely, on a
+sigma-finite measure space with nontrivial fiber $`E`, membership of $`z` in the resolvent set
+forces $`f` to be almost-everywhere strongly measurable and bounded away from $`z` almost
+everywhere, identifying the spectrum with the measure-theoretic essential range of $`f`.
 
 ## Main results
 
-* `MeasureTheory.Lp.isResolventAt_maximalMultiplication_of_ae_le_norm_sub` and
-  `MeasureTheory.Lp.resolvent_maximalMultiplication_eq_multiplicationOperator_of_ae_le_norm_sub`:
-  if `f` is almost-everywhere strongly measurable and `ε ≤ ‖f x - z‖` almost everywhere with
-  `ε > 0`, then bounded multiplication by `(z - f)⁻¹` is the resolvent of
-  `maximalMultiplication p μ f` at `z`.
-* `MeasureTheory.Lp.resolvent_maximalMultiplication_ae`: at any `z` in the resolvent set, the
-  resolvent acts almost everywhere as pointwise scalar multiplication by `(z - f)⁻¹`.
-* `MeasureTheory.Lp.norm_resolvent_maximalMultiplication_le`: over a nontrivially normed field,
-  the operator norm of the resolvent at `z` is at most `ε⁻¹` when `ε ≤ ‖f x - z‖` almost
-  everywhere.
-* `MeasureTheory.Lp.aestronglyMeasurable_of_mem_continuousResolventSet_maximalMultiplication`: on a
-  sigma-finite measure space with nontrivial fiber, nonempty resolvent set implies `f` is
+* {forward}`MeasureTheory.Lp.isResolventAt_maximalMultiplication_of_ae_le_norm_sub` and
+  {forward}`MeasureTheory.Lp.resolvent_maximalMultiplication_eq_multiplicationOperator_of_ae_le_norm_sub`:
+  if $`f` is almost-everywhere strongly measurable and $`\varepsilon \le \|f x - z\|` almost
+  everywhere with $`\varepsilon > 0`, then bounded multiplication by $`(z - f)^{-1}` is the
+  resolvent of $`\operatorname{maximalMultiplication}(p, \mu, f)` at $`z`.
+* {forward}`MeasureTheory.Lp.resolvent_maximalMultiplication_ae`: at any $`z` in the resolvent set,
+  the resolvent acts almost everywhere as pointwise scalar multiplication by $`(z - f)^{-1}`.
+* {forward}`MeasureTheory.Lp.norm_resolvent_maximalMultiplication_le`: over a nontrivially normed
+  field, the operator norm of the resolvent at $`z` is at most $`\varepsilon^{-1}` when
+  $`\varepsilon \le \|f x - z\|` almost everywhere.
+* {forward}`MeasureTheory.Lp.aestronglyMeasurable_of_mem_continuousResolventSet_maximalMultiplication`:
+  on a sigma-finite measure space with nontrivial fiber, nonempty resolvent set implies $`f` is
   almost-everywhere strongly measurable.
-* `MeasureTheory.Lp.mem_continuousResolventSet_maximalMultiplication_iff` and
-  `MeasureTheory.Lp.spectrum_maximalMultiplication`: on a sigma-finite space with nontrivial
-  fiber and `1 ≤ p ≤ ∞`, for an almost-everywhere strongly measurable symbol `f`, the spectrum of
-  `maximalMultiplication p μ f` is the measure-theoretic essential range
-  `{z : 𝕜 | ∀ ε > 0, μ {x | ‖f x - z‖ < ε} ≠ 0}`.
-* `MeasureTheory.Lp.isResolventAt_maximalMultiplication` and
-  `MeasureTheory.Lp.resolvent_maximalMultiplication_eq_multiplicationOperator`: on a sigma-finite
-  space with nontrivial fiber, at any `z` in the resolvent set, `(z - f)⁻¹` is essentially bounded
-  and the resolvent at `z` is `multiplicationOperator` of `(z - f)⁻¹`.
+* {forward}`MeasureTheory.Lp.mem_continuousResolventSet_maximalMultiplication_iff` and
+  {forward}`MeasureTheory.Lp.spectrum_maximalMultiplication`: on a sigma-finite space with
+  nontrivial fiber and $`1 \le p \le \infty`, for an almost-everywhere strongly measurable symbol
+  $`f`, the spectrum of $`\operatorname{maximalMultiplication}(p, \mu, f)` is the measure-theoretic
+  essential range
+  $`\{z \in \Bbbk \mid \forall \varepsilon > 0, \mu(\{x \mid \|f(x) - z\| < \varepsilon\}) \ne 0\}`.
+* {forward}`MeasureTheory.Lp.isResolventAt_maximalMultiplication` and
+  {forward}`MeasureTheory.Lp.resolvent_maximalMultiplication_eq_multiplicationOperator`: on a
+  sigma-finite space with nontrivial fiber, at any $`z` in the resolvent set, $`(z - f)^{-1}` is
+  essentially bounded and the resolvent at $`z` is {name}`MeasureTheory.Lp.multiplicationOperator`
+  of $`(z - f)^{-1}`.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Section 3.1 and Theorem 3.18.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Section 3.1 and Theorem 3.18.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   Section VIII.3, Example 1.
 -/
 
@@ -70,9 +75,10 @@ section Resolvent
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- When an almost-everywhere strongly measurable symbol `f` satisfies `ε ≤ ‖f x - z‖` almost
-everywhere for some `ε > 0`, bounded multiplication by `(z - f)⁻¹` is the resolvent of
-`maximalMultiplication p μ f` at `z`. -/
+/-- When an almost-everywhere strongly measurable symbol {lean}`f` satisfies
+$`\varepsilon \le \|f x - z\|` almost everywhere for some $`\varepsilon > 0`, bounded multiplication
+by $`(z - f)^{-1}` is the resolvent of $`\operatorname{maximalMultiplication}(p, \mu, f)` at
+{lean}`z`. -/
 theorem isResolventAt_maximalMultiplication_of_ae_le_norm_sub {f : α → 𝕜}
     (hf : AEStronglyMeasurable f μ) {z : 𝕜} {ε : ℝ} (hε : 0 < ε)
     (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x - z‖) :
@@ -104,17 +110,19 @@ theorem isResolventAt_maximalMultiplication_of_ae_le_norm_sub {f : α → 𝕜}
         = ((z - f x)⁻¹ * (z - f x)) • u₀ x := by rw [← sub_smul, smul_smul]
       _ = u₀ x := by rw [inv_mul_cancel₀ hne, one_smul]
 
-/-- When an almost-everywhere strongly measurable symbol `f` satisfies `ε ≤ ‖f x - z‖` almost
-everywhere for some `ε > 0`, `z` belongs to the resolvent set of `maximalMultiplication p μ f`. -/
+/-- When an almost-everywhere strongly measurable symbol {lean}`f` satisfies
+$`\varepsilon \le \|f x - z\|` almost everywhere for some $`\varepsilon > 0`, {lean}`z` belongs to
+the resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)`. -/
 theorem mem_continuousResolventSet_maximalMultiplication_of_ae_le_norm_sub {f : α → 𝕜}
     (hf : AEStronglyMeasurable f μ) {z : 𝕜} {ε : ℝ} (hε : 0 < ε)
     (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x - z‖) :
     z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet :=
   (isResolventAt_maximalMultiplication_of_ae_le_norm_sub hf hε hbound).mem_continuousResolventSet
 
-/-- When an almost-everywhere strongly measurable symbol `f` satisfies `ε ≤ ‖f x - z‖` almost
-everywhere for some `ε > 0`, the resolvent of `maximalMultiplication p μ f` at `z` equals
-`multiplicationOperator` of the `L∞` reciprocal `(z - f)⁻¹`. -/
+/-- When an almost-everywhere strongly measurable symbol {lean}`f` satisfies
+$`\varepsilon \le \|f x - z\|` almost everywhere for some $`\varepsilon > 0`, the resolvent of
+$`\operatorname{maximalMultiplication}(p, \mu, f)` at {lean}`z` equals
+{name}`multiplicationOperator` of the $`L^\infty` reciprocal $`(z - f)^{-1}`. -/
 theorem resolvent_maximalMultiplication_eq_multiplicationOperator_of_ae_le_norm_sub {f : α → 𝕜}
     (hf : AEStronglyMeasurable f μ) {z : 𝕜} {ε : ℝ} (hε : 0 < ε)
     (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x - z‖) :
@@ -124,8 +132,8 @@ theorem resolvent_maximalMultiplication_eq_multiplicationOperator_of_ae_le_norm_
   LinearPMap.resolvent_eq_of_isResolventAt
     (isResolventAt_maximalMultiplication_of_ae_le_norm_sub hf hε hbound)
 
-/-- At any `z` in the resolvent set of `maximalMultiplication p μ f`, the resolvent acts almost
-everywhere as pointwise scalar multiplication by `(z - f)⁻¹`. -/
+/-- At any {lean}`z` in the resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)`, the
+resolvent acts almost everywhere as pointwise scalar multiplication by $`(z - f)^{-1}`. -/
 theorem resolvent_maximalMultiplication_ae {f : α → 𝕜} {z : 𝕜}
     (hz : z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet) (y : Lp E p μ) :
     (maximalMultiplication (E := E) p μ f).resolvent z y =ᵐ[μ]
@@ -206,9 +214,9 @@ section NontrivialFieldResolvent
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- When an almost-everywhere strongly measurable symbol `f` satisfies `ε ≤ ‖f x - z‖` almost
-everywhere for some `ε > 0` over a nontrivially normed field, the operator norm of the resolvent at
-`z` is at most `ε⁻¹`. -/
+/-- When an almost-everywhere strongly measurable symbol {lean}`f` satisfies
+$`\varepsilon \le \|f x - z\|` almost everywhere for some $`\varepsilon > 0` over a nontrivially
+normed field, the operator norm of the resolvent at {lean}`z` is at most $`\varepsilon^{-1}`. -/
 theorem norm_resolvent_maximalMultiplication_le {f : α → 𝕜} (hf : AEStronglyMeasurable f μ)
     {z : 𝕜} {ε : ℝ} (hε : 0 < ε) (hbound : ∀ᵐ x ∂μ, ε ≤ ‖f x - z‖) :
     ‖(maximalMultiplication (E := E) p μ f).resolvent z‖ ≤ ε⁻¹ := by
@@ -268,9 +276,10 @@ section Spectrum
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, if `maximalMultiplication p μ f` has
-nonempty resolvent set (`z ∈ continuousResolventSet`), then the symbol `f` is automatically
-almost-everywhere strongly measurable. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, if
+$`\operatorname{maximalMultiplication}(p, \mu, f)` has nonempty resolvent set
+({lean}`z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet`), then the symbol
+{lean}`f` is automatically almost-everywhere strongly measurable. -/
 theorem aestronglyMeasurable_of_mem_continuousResolventSet_maximalMultiplication
     [SigmaFinite μ] [Nontrivial E] {f : α → 𝕜} {z : 𝕜}
     (hz : z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet) :
@@ -303,9 +312,10 @@ theorem aestronglyMeasurable_of_mem_continuousResolventSet_maximalMultiplication
   have hfg : (fun x ↦ z - (g x)⁻¹) = f := funext fun x ↦ by simp [g]
   exact hfg ▸ aestronglyMeasurable_const.sub hg.inv₀
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, `z` belongs to the resolvent set of
-`maximalMultiplication p μ f` for an almost-everywhere strongly measurable symbol `f` if and only
-if `{x | ‖f x - z‖ < ε}` is `μ`-null for some `ε > 0`. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, {lean}`z` belongs to the
+resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)` for an almost-everywhere
+strongly measurable symbol {lean}`f` if and only if $`\{x \mid \|f(x) - z\| < \varepsilon\}` is
+{lean}`μ`-null for some $`\varepsilon > 0`. -/
 theorem mem_continuousResolventSet_maximalMultiplication_iff [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) (z : 𝕜) :
     z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet ↔
@@ -332,9 +342,9 @@ theorem mem_continuousResolventSet_maximalMultiplication_iff [SigmaFinite μ] [N
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hμ] with x hx
     exact not_lt.1 hx
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, whenever `z` belongs to the
-resolvent set of `maximalMultiplication p μ f`, the reciprocal `x ↦ (z - f x)⁻¹` is essentially
-bounded (`MemLp · ∞ μ`). -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, whenever {lean}`z` belongs to
+the resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)`, the reciprocal
+$`x \mapsto (z - f x)^{-1}` is essentially bounded ({lean}`MemLp (fun x ↦ (z - f x)⁻¹) ∞ μ`). -/
 theorem memLp_top_inv_sub_of_mem_continuousResolventSet_maximalMultiplication [SigmaFinite μ]
     [Nontrivial E] {f : α → 𝕜} {z : 𝕜}
     (hz : z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet) :
@@ -345,9 +355,9 @@ theorem memLp_top_inv_sub_of_mem_continuousResolventSet_maximalMultiplication [S
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 hμ] with x hx
   exact not_lt.1 hx
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, whenever `z` belongs to the
-resolvent set of `maximalMultiplication p μ f`, bounded multiplication by the `L∞` reciprocal
-`(z - f)⁻¹` is the resolvent at `z`. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, whenever {lean}`z` belongs to
+the resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)`, bounded multiplication by
+the $`L^\infty` reciprocal $`(z - f)^{-1}` is the resolvent at {lean}`z`. -/
 theorem isResolventAt_maximalMultiplication [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} {z : 𝕜} (hz : z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet) :
     LinearPMap.IsResolventAt (maximalMultiplication (E := E) p μ f) z
@@ -360,9 +370,9 @@ theorem isResolventAt_maximalMultiplication [SigmaFinite μ] [Nontrivial E]
     (measure_eq_zero_iff_ae_notMem.1 hμ).mono fun _ hx ↦ not_lt.1 hx
   exact isResolventAt_maximalMultiplication_of_ae_le_norm_sub hf hε hbound
 
-/-- On a sigma-finite measure space with nontrivial fiber `E`, whenever `z` belongs to the
-resolvent set of `maximalMultiplication p μ f`, the resolvent at `z` equals `multiplicationOperator`
-of the `L∞` reciprocal `(z - f)⁻¹`. -/
+/-- On a sigma-finite measure space with nontrivial fiber {lean}`E`, whenever {lean}`z` belongs to
+the resolvent set of $`\operatorname{maximalMultiplication}(p, \mu, f)`, the resolvent at {lean}`z`
+equals {name}`multiplicationOperator` of the $`L^\infty` reciprocal $`(z - f)^{-1}`. -/
 theorem resolvent_maximalMultiplication_eq_multiplicationOperator [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} {z : 𝕜} (hz : z ∈ (maximalMultiplication (E := E) p μ f).continuousResolventSet) :
     (maximalMultiplication (E := E) p μ f).resolvent z =
@@ -371,10 +381,11 @@ theorem resolvent_maximalMultiplication_eq_multiplicationOperator [SigmaFinite �
           (fun x ↦ (z - f x)⁻¹)) :=
   LinearPMap.resolvent_eq_of_isResolventAt (isResolventAt_maximalMultiplication hz)
 
-/-- **Essential-range spectrum of a maximal multiplication operator.** On a sigma-finite measure
-space with nontrivial fiber `E`, for every `1 ≤ p ≤ ∞` and almost-everywhere strongly measurable
-symbol `f : α → 𝕜`, the spectrum of `maximalMultiplication p μ f` is the measure-theoretic
-essential range `{z : 𝕜 | ∀ ε > 0, μ {x | ‖f x - z‖ < ε} ≠ 0}`. -/
+/-- *Essential-range spectrum of a maximal multiplication operator.* On a sigma-finite measure space
+with nontrivial fiber {lean}`E`, for every $`1 \le p \le \infty` and almost-everywhere strongly
+measurable symbol $`f : \alpha \to \mathbb{k}`, the spectrum of
+$`\operatorname{maximalMultiplication}(p, \mu, f)` is the measure-theoretic essential range
+{lean}`{z : 𝕜 | ∀ ε > 0, μ {x | ‖f x - z‖ < ε} ≠ 0}`. -/
 theorem spectrum_maximalMultiplication [SigmaFinite μ] [Nontrivial E]
     {f : α → 𝕜} (hf : AEStronglyMeasurable f μ) :
     (maximalMultiplication (E := E) p μ f).spectrum =

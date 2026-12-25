@@ -7,19 +7,22 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong measurability and finite-support approximation
 
-A continuous function from a space with the Borel `σ`-algebra to a pseudo-metrizable space is
+A continuous function from a space with the Borel $`\sigma`-algebra to a pseudo-metrizable space is
 strongly measurable as soon as its range lies in a compact set, or its domain is σ-compact, since
 the range is then separable. No countability assumption on the domain is needed.
 
-Strong measurability also descends along a surjective local homeomorphism out of a Lindelöf
-space: a function on its codomain is strongly measurable exactly when its composite with the local
-homeomorphism is. Extending an `mΩ`-strongly measurable function by zero outside a set `T` gives
-an `mProd`-strongly measurable function on `ι × Ω` whenever `T ×ˢ A` is `mProd`-measurable for all
-`mΩ`-measurable `A`.
+Strong measurability also descends along a surjective local homeomorphism out of a Lindelöf space: a
+function on its codomain is strongly measurable exactly when its composite with the local
+homeomorphism is. Extending an $`m_\Omega`-strongly measurable function by zero outside a set $`T`
+gives an $`m_{\operatorname{Prod}}`-strongly measurable function on $`\iota \times \Omega` whenever
+{forward_lean}`T ×ˢ A` is $`m_{\operatorname{Prod}}`-measurable for all $`m_\Omega`-measurable $`A`.
 
 Finite-support approximation transfers between strongly measurable functions whenever
 convergence of the constant zero sequence to the first implies convergence to the second. A
@@ -27,19 +30,20 @@ function that is strongly measurable for a σ-algebra with finitely many sets ha
 
 ## Main results
 
-* `Continuous.stronglyMeasurable_of_range_subset_isCompact`: a continuous function whose range
-  lies in a compact set is strongly measurable.
-* `Continuous.stronglyMeasurable_of_sigmaCompactSpace`: a continuous function out of a σ-compact
-  space is strongly measurable.
-* `IsLocalHomeomorph.stronglyMeasurable_comp_iff`: `g ∘ f` is strongly measurable exactly when
-  `g` is, for a surjective local homeomorphism `f` out of a Lindelöf space.
-* `MeasureTheory.StronglyMeasurable.indicator_prod`: extending an `mΩ`-strongly measurable
-  function by zero outside a set `T` preserves strong measurability on `ι × Ω` when measurable
-  rectangles `T ×ˢ A` are `mProd`-measurable.
-* `MeasureTheory.FinStronglyMeasurable.of_tendsto_const_zero`: transfer finite-support
+* {forward}`Continuous.stronglyMeasurable_of_range_subset_isCompact`: a continuous function whose
+  range lies in a compact set is strongly measurable.
+* {forward}`Continuous.stronglyMeasurable_of_sigmaCompactSpace`: a continuous function out of a
+  σ-compact space is strongly measurable.
+* {forward}`IsLocalHomeomorph.stronglyMeasurable_comp_iff`: $`g \circ f` is strongly measurable
+  exactly when $`g` is, for a surjective local homeomorphism $`f` out of a Lindelöf space.
+* {forward}`MeasureTheory.StronglyMeasurable.indicator_prod`: extending an $`m_\Omega`-strongly
+  measurable function by zero outside a set $`T` preserves strong measurability on
+  $`\iota \times \Omega` when measurable rectangles {forward_lean}`T ×ˢ A` are
+  $`m_{\operatorname{Prod}}`-measurable.
+* {forward}`MeasureTheory.FinStronglyMeasurable.of_tendsto_const_zero`: transfer finite-support
   approximation using convergence of constant zero sequences.
-* `MeasureTheory.StronglyMeasurable.finite_range_of_finite_measurableSet`: a function that is
-  strongly measurable for a finite σ-algebra has finite range.
+* {forward}`MeasureTheory.StronglyMeasurable.finite_range_of_finite_measurableSet`: a function that
+  is strongly measurable for a finite σ-algebra has finite range.
 -/
 
 public section
@@ -70,8 +74,8 @@ theorem Continuous.stronglyMeasurable_of_sigmaCompactSpace {X Z : Type*}
   rw [← hcover]
   exact .iUnion fun k ↦ (hK k).isSeparable
 
-/-- For a surjective local homeomorphism `f` out of a Lindelöf space, a map `g` out of the
-codomain of `f` is strongly measurable exactly when `g ∘ f` is. -/
+/-- For a surjective local homeomorphism {lean}`f` out of a Lindelöf space, a map {lean}`g` out of
+the codomain of {lean}`f` is strongly measurable exactly when $`g \circ f` is. -/
 theorem IsLocalHomeomorph.stronglyMeasurable_comp_iff {α β γ : Type*} [TopologicalSpace α]
     [MeasurableSpace α] [BorelSpace α] [LindelofSpace α] [TopologicalSpace β]
     [MeasurableSpace β] [BorelSpace β] [TopologicalSpace γ] [PseudoMetrizableSpace γ]
@@ -81,9 +85,9 @@ theorem IsLocalHomeomorph.stronglyMeasurable_comp_iff {α β γ : Type*} [Topolo
   simp only [stronglyMeasurable_iff_measurable_separable, hf.measurable_comp_iff hsurj,
     hsurj.range_comp]
 
-/-- Extending an `mΩ`-strongly measurable function `a` by zero outside a set `T` yields an
-`mProd`-strongly measurable function on `ι × Ω`, provided every `mΩ`-measurable rectangle `T ×ˢ A`
-is `mProd`-measurable. -/
+/-- Extending an {lean}`mΩ`-strongly measurable function {lean}`a` by zero outside a set {lean}`T`
+yields an {lean}`mProd`-strongly measurable function on $`\iota \times \Omega`, provided every
+{lean}`mΩ`-measurable rectangle {forward_lean}`T ×ˢ A` is {lean}`mProd`-measurable. -/
 theorem MeasureTheory.StronglyMeasurable.indicator_prod
     {ι Ω E : Type*} {mΩ : MeasurableSpace Ω} {mProd : MeasurableSpace (ι × Ω)}
     [TopologicalSpace E] [Zero E] {a : Ω → E} (ha : StronglyMeasurable[mΩ] a)

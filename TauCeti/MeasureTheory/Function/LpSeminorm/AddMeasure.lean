@@ -8,69 +8,82 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.MeanInequalitiesPow
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monotonicity and subadditivity of `eLpNorm` in the measure
+# Monotonicity and subadditivity of {name (full := MeasureTheory.eLpNorm)}`eLpNorm` in the measure
 
-For `1 ≤ p`, the `Lᵖ` seminorm is subadditive in the measure:
-`eLpNorm f p (μ + ν) ≤ eLpNorm f p μ + eLpNorm f p ν`
-(`MeasureTheory.eLpNorm_add_measure_le`). For `p < ∞` this is the inequality
-`(a + b) ^ (1 / p) ≤ a ^ (1 / p) + b ^ (1 / p)`, and for `p = ∞` the essential supremum for
-`μ + ν` is the maximum of the two essential suprema. Mathlib has the equality for `p = 1`
-(`MeasureTheory.eLpNorm_one_add_measure`); for `p < 1` the inequality fails.
+For $`1 \le p`, the $`L^p` seminorm is subadditive in the measure:
+$`\operatorname{eLpNorm}(f, p, \mu + \nu) \le \operatorname{eLpNorm}(f, p, \mu) + \operatorname{eLpNorm}(f, p, \nu)`
+({forward}`MeasureTheory.eLpNorm_add_measure_le`). For $`p < \infty` this is the inequality
+$`(a + b)^{1 / p} \le a^{1 / p} + b^{1 / p}`, and for $`p = \infty` the essential supremum for
+$`\mu + \nu` is the maximum of the two essential suprema. Mathlib has the equality for $`p = 1`
+({name}`MeasureTheory.eLpNorm_one_add_measure`); for $`p < 1` the inequality fails.
 
 Restricting to a finite union of sets gives the form used to pass from local estimates to an
 estimate on a set covered by finitely many pieces
-(`MeasureTheory.eLpNorm_restrict_biUnion_finset_le`):
-`eLpNorm f p (μ.restrict (⋃ i ∈ t, s i)) ≤ ∑ i ∈ t, eLpNorm f p (μ.restrict (s i))`.
+({forward}`MeasureTheory.eLpNorm_restrict_biUnion_finset_le`):
+$`\operatorname{eLpNorm}(f, p, \mu|_{\bigcup_{i \in t} s(i)}) \le \sum_{i \in t} \operatorname{eLpNorm}(f, p, \mu|_{s(i)})`.
 No measurability of the sets is needed. The same bound holds on any set covered by finitely many
-pieces (`MeasureTheory.eLpNorm_restrict_le_sum_of_subset_iUnion`), so a function in `Lᵖ` on each
-piece is in `Lᵖ` on the covered set (`MeasureTheory.MemLp.restrict_of_subset_iUnion`). By
-compactness, a function in `Lᵖ` on a neighbourhood within a compact set of each of its points is
-in `Lᵖ` on the compact set (`IsCompact.memLp_restrict_of_forall_nhdsWithin`), and local estimates
-`lpNorm f p (μ.restrict (s ∩ V)) ≤ C * N` near each point of a compact set containing `s` glue to
-one estimate on `s` (`IsCompact.exists_forall_lpNorm_restrict_le_mul`), and likewise for `eLpNorm`
-(`IsCompact.exists_forall_eLpNorm_restrict_le_mul`).
-For a function in `Lᵖ` on each piece, the same subadditivity holds for the real-valued norm
-`lpNorm` (`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`).
-On a countable union of sets the `L^∞` seminorm is the supremum of the `L^∞` seminorms on the
-pieces (`MeasureTheory.eLpNorm_exponent_top_restrict_iUnion`).
+pieces ({forward}`MeasureTheory.eLpNorm_restrict_le_sum_of_subset_iUnion`), so a function in $`L^p`
+on each piece is in $`L^p` on the covered set
+({forward}`MeasureTheory.MemLp.restrict_of_subset_iUnion`). By compactness, a function in $`L^p` on
+a neighbourhood within a compact set of each of its points is in $`L^p` on the compact set
+({forward}`IsCompact.memLp_restrict_of_forall_nhdsWithin`), and local estimates
+$`\operatorname{lpNorm}(f, p, \mu|_{s \cap V}) \le C \cdot N` near each point of a compact set
+containing $`s` glue to one estimate on $`s`
+({forward}`IsCompact.exists_forall_lpNorm_restrict_le_mul`), and likewise for
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm`
+({forward}`IsCompact.exists_forall_eLpNorm_restrict_le_mul`). For a function in $`L^p` on each
+piece, the same subadditivity holds for the real-valued norm
+{name (full := MeasureTheory.lpNorm)}`lpNorm`
+({forward}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`). On a countable union of sets
+the $`L^{\infty}` seminorm is the supremum of the $`L^{\infty}` seminorms on the pieces
+({forward}`MeasureTheory.eLpNorm_exponent_top_restrict_iUnion`).
 
 Comparisons between two functions on each summand also pass to a countable sum of measures
-(`MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`). Unlike subadditivity, this keeps the
-constant unchanged and works at every exponent, including `∞`; it therefore glues estimates
-on disjoint measurable pieces without a loss depending on the number of pieces.
+({forward}`MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`). Unlike subadditivity, this keeps
+the constant unchanged and works at every exponent, including $`\infty`; it therefore glues
+estimates on disjoint measurable pieces without a loss depending on the number of pieces.
 
-For the real-valued norm `lpNorm`, monotonicity in the measure needs `f ∈ Lᵖ(μ)`, since
-`lpNorm` is `0` off `Lᵖ` (`MeasureTheory.lpNorm_mono_measure`). In particular, on the subsets of
-a set on which `f ∈ Lᵖ`, it is monotone in the subset (`MeasureTheory.lpNorm_restrict_mono_set`),
-and if `ψ = 1` on `t`, the `Lᵖ` norm of `f` on `t` is at most that of `ψ • f`
-(`MeasureTheory.lpNorm_restrict_le_lpNorm_smul`).
+For the real-valued norm {name (full := MeasureTheory.lpNorm)}`lpNorm`, monotonicity in the measure
+needs $`f \in L^p(\mu)`, since {name (full := MeasureTheory.lpNorm)}`lpNorm` is $`0` off $`L^p`
+({forward}`MeasureTheory.lpNorm_mono_measure`). In particular, on the subsets of a set on which
+$`f \in L^p`, it is monotone in the subset ({forward}`MeasureTheory.lpNorm_restrict_mono_set`), and
+if $`\psi = 1` on $`t`, the $`L^p` norm of $`f` on $`t` is at most that of $`\psi \cdot f`
+({forward}`MeasureTheory.lpNorm_restrict_le_lpNorm_smul`).
 
 ## Main declarations
 
-* `MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`: scaled comparisons pass to a countable
-  sum of measures, with no loss in the constant.
-* `MeasureTheory.lpNorm_mono_measure`: monotonicity of `lpNorm` in the measure.
-* `MeasureTheory.lpNorm_restrict_mono_set`: monotonicity of `lpNorm` in the set.
-* `MeasureTheory.lpNorm_restrict_le_lpNorm_smul`: comparing `lpNorm` across a cutoff.
-* `MeasureTheory.eLpNorm_add_measure_le`: subadditivity in the measure.
-* `MeasureTheory.eLpNorm_add_measure_rpow_le`: the `p`-th power of the `Lᵖ` seminorm is
-  subadditive in the measure, at every `p : ℝ≥0∞` (a pseudometrizable codomain with an extended
-  norm suffices).
-* `MeasureTheory.eLpNorm_restrict_biUnion_finset_le`: subadditivity over a finite union.
-* `MeasureTheory.eLpNorm_restrict_le_sum_of_subset_iUnion`: subadditivity over a finite cover.
-* `MeasureTheory.eLpNorm_exponent_top_restrict_iUnion`: the `L^∞` seminorm over a countable union.
-* `MeasureTheory.MemLp.restrict_of_subset_iUnion`: `Lᵖ` on each piece of a finite cover gives
-  `Lᵖ` on the covered set.
-* `MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`: subadditivity of `lpNorm` over a
-  finite cover.
-* `IsCompact.memLp_restrict_of_forall_nhdsWithin`: `Lᵖ` on a neighbourhood within a compact set
-  of each of its points gives `Lᵖ` on the compact set.
-* `IsCompact.exists_forall_lpNorm_restrict_le_mul`: local `Lᵖ` estimates near each point of a
-  compact set glue to one estimate on any subset.
-* `IsCompact.exists_forall_eLpNorm_restrict_le_mul`: the same for `eLpNorm`, without `Lᵖ`
-  membership.
+* {forward}`MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`: scaled comparisons pass to a
+  countable sum of measures, with no loss in the constant.
+* {forward}`MeasureTheory.lpNorm_mono_measure`: monotonicity of
+  {name (full := MeasureTheory.lpNorm)}`lpNorm` in the measure.
+* {forward}`MeasureTheory.lpNorm_restrict_mono_set`: monotonicity of
+  {name (full := MeasureTheory.lpNorm)}`lpNorm` in the set.
+* {forward}`MeasureTheory.lpNorm_restrict_le_lpNorm_smul`: comparing
+  {name (full := MeasureTheory.lpNorm)}`lpNorm` across a cutoff.
+* {forward}`MeasureTheory.eLpNorm_add_measure_le`: subadditivity in the measure.
+* {forward}`MeasureTheory.eLpNorm_add_measure_rpow_le`: the $`p`-th power of the $`L^p` seminorm is
+  subadditive in the measure, at every $`p : \mathbb{R}\ge0\infty` (a pseudometrizable codomain with
+  an extended norm suffices).
+* {forward}`MeasureTheory.eLpNorm_restrict_biUnion_finset_le`: subadditivity over a finite union.
+* {forward}`MeasureTheory.eLpNorm_restrict_le_sum_of_subset_iUnion`: subadditivity over a finite
+  cover.
+* {forward}`MeasureTheory.eLpNorm_exponent_top_restrict_iUnion`: the $`L^{\infty}` seminorm over a
+  countable union.
+* {forward}`MeasureTheory.MemLp.restrict_of_subset_iUnion`: $`L^p` on each piece of a finite cover
+  gives $`L^p` on the covered set.
+* {forward}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`: subadditivity of
+  {name (full := MeasureTheory.lpNorm)}`lpNorm` over a finite cover.
+* {forward}`IsCompact.memLp_restrict_of_forall_nhdsWithin`: $`L^p` on a neighbourhood within a
+  compact set of each of its points gives $`L^p` on the compact set.
+* {forward}`IsCompact.exists_forall_lpNorm_restrict_le_mul`: local $`L^p` estimates near each point
+  of a compact set glue to one estimate on any subset.
+* {forward}`IsCompact.exists_forall_eLpNorm_restrict_le_mul`: the same for
+  {name (full := MeasureTheory.eLpNorm)}`eLpNorm`, without $`L^p` membership.
 -/
 
 public section
@@ -79,8 +92,8 @@ open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 
-/-- Scaled comparisons of `Lᵖ` seminorms on each summand pass to a countable sum of measures,
-for every exponent, including `0` and `∞`. The functions may have different codomains with
+/-- Scaled comparisons of $`L^p` seminorms on each summand pass to a countable sum of measures,
+for every exponent, including $`0` and $`\infty`. The functions may have different codomains with
 extended norms, and no measurability assumptions are needed. -/
 theorem eLpNorm_sum_measure_le_mul_of_forall_le {α ι E F : Type*} [MeasurableSpace α]
     [Countable ι] [TopologicalSpace E] [ENorm E]
@@ -122,10 +135,10 @@ theorem eLpNorm_sum_measure_le_mul_of_forall_le {α ι E F : Type*} [MeasurableS
       ← ENNReal.mul_rpow_of_nonneg _ _ hr.le]
     exact ENNReal.rpow_le_rpow (h i) hr.le
 
-/-- The `p`-th power of the `Lᵖ` seminorm is subadditive under adding measures. For `p = 0` or
-`p = ∞`, `p.toReal = 0` and the bound reduces to `1 ≤ 1 + 1`. No measurability is assumed: if the
-function is not almost everywhere strongly measurable for one of the measures, its seminorm there
-is `∞`. The codomain needs a pseudometrizable topology and an extended norm. -/
+/-- The {lean}`p`-th power of the $`L^p` seminorm is subadditive under adding measures. For $`p = 0`
+or $`p = \infty`, {lean}`p.toReal = 0` and the bound reduces to $`1 \le 1 + 1`. No measurability is
+assumed: if the function is not almost everywhere strongly measurable for one of the measures, its
+seminorm there is $`\infty`. The codomain needs a pseudometrizable topology and an extended norm. -/
 theorem eLpNorm_add_measure_rpow_le {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε]
     [ENorm ε] [TopologicalSpace.PseudoMetrizableSpace ε] {p : ℝ≥0∞} (f : α → ε)
     (μ ν : Measure α) :
@@ -148,22 +161,24 @@ theorem eLpNorm_add_measure_rpow_le {α ε : Type*} [MeasurableSpace α] [Topolo
 variable {α ε : Type*} {m : MeasurableSpace α} [TopologicalSpace ε] [ContinuousENorm ε]
   [TopologicalSpace.PseudoMetrizableSpace ε] {p : ℝ≥0∞} {μ ν : Measure α}
 
-/-- **Monotonicity of `lpNorm` in the measure.** If `f ∈ Lᵖ(μ)` and `ν ≤ μ`, then
-`lpNorm f p ν ≤ lpNorm f p μ`. -/
+/-- *Monotonicity of {name}`lpNorm` in the measure.* If $`f \in L^p(\mu)` and $`\nu \le \mu`, then
+{lean}`lpNorm f p ν ≤ lpNorm f p μ`. -/
 theorem lpNorm_mono_measure {E : Type*} [NormedAddCommGroup E] {f : α → E} (hf : MemLp f p μ)
     (hνμ : ν ≤ μ) :
     lpNorm f p ν ≤ lpNorm f p μ :=
   ENNReal.toReal_mono hf.eLpNorm_ne_top (eLpNorm_mono_measure f hνμ)
 
-/-- **Monotonicity of `lpNorm` in the set.** If `f ∈ Lᵖ(μ|_Ω)` and `s ⊆ t ⊆ Ω`, then the `Lᵖ`
-norm of `f` on `s` is at most its `Lᵖ` norm on `t`. -/
+/-- *Monotonicity of {name}`lpNorm` in the set.* If $`f \in L^p(\mu|_{\Omega})` and
+$`s \subseteq t \subseteq \Omega`, then the $`L^p` norm of {lean}`f` on {lean}`s` is at most its
+$`L^p` norm on {lean}`t`. -/
 theorem lpNorm_restrict_mono_set {E : Type*} [NormedAddCommGroup E] {f : α → E} {s t Ω : Set α}
     (hf : MemLp f p (μ.restrict Ω)) (htΩ : t ⊆ Ω) (hst : s ⊆ t) :
     lpNorm f p (μ.restrict s) ≤ lpNorm f p (μ.restrict t) :=
   lpNorm_mono_measure (hf.mono_measure (μ.restrict_mono_set htΩ)) (μ.restrict_mono_set hst)
 
-/-- **Comparing `lpNorm` across a cutoff.** If `ψ = 1` on a measurable set `t` and
-`ψ • f ∈ Lᵖ(μ)`, then the `Lᵖ` norm of `f` on `t` is at most that of `ψ • f`. -/
+/-- *Comparing {name}`lpNorm` across a cutoff.* If $`\psi = 1` on a measurable set {lean}`t` and
+$`\psi \cdot f \in L^p(\mu)`, then the $`L^p` norm of {lean}`f` on {lean}`t` is at most that of
+$`\psi \cdot f`. -/
 theorem lpNorm_restrict_le_lpNorm_smul {R E : Type*} [Monoid R] [NormedAddCommGroup E]
     [MulAction R E] {t : Set α} (ht : MeasurableSet t) {ψ : α → R} (hψ : ∀ x ∈ t, ψ x = 1)
     {f : α → E} (hf : MemLp (fun x => ψ x • f x) p μ) :
@@ -174,8 +189,8 @@ theorem lpNorm_restrict_le_lpNorm_smul {R E : Type*} [Monoid R] [NormedAddCommGr
   exact ENNReal.toReal_mono hf.eLpNorm_ne_top ((eLpNorm_congr_ae h).trans_le
     (eLpNorm_mono_measure _ Measure.restrict_le_self))
 
-/-- **Subadditivity of `eLpNorm` in the measure.** For `1 ≤ p`,
-`eLpNorm f p (μ + ν) ≤ eLpNorm f p μ + eLpNorm f p ν`. -/
+/-- *Subadditivity of {name}`eLpNorm` in the measure.* For $`1 \le p`,
+{lean}`eLpNorm f p (μ + ν) ≤ eLpNorm f p μ + eLpNorm f p ν`. -/
 theorem eLpNorm_add_measure_le (f : α → ε) (hp : 1 ≤ p) :
     eLpNorm f p (μ + ν) ≤ eLpNorm f p μ + eLpNorm f p ν := by
   by_cases hadd : AEStronglyMeasurable f (μ + ν)
@@ -197,9 +212,9 @@ theorem eLpNorm_add_measure_le (f : α → ε) (hp : 1 ≤ p) :
       simp [eLpNorm_of_not_aestronglyMeasurable, hadd, hfν]
     · simp [eLpNorm_of_not_aestronglyMeasurable, hadd, hfμ]
 
-/-- **Subadditivity of `eLpNorm` over a finite union.** For `1 ≤ p`, the `Lᵖ` seminorm of `f`
-on a finite union of sets is at most the sum of its `Lᵖ` seminorms on the pieces. The sets need
-not be measurable or disjoint. -/
+/-- *Subadditivity of {name}`eLpNorm` over a finite union.* For $`1 \le p`, the $`L^p` seminorm of
+{lean}`f` on a finite union of sets is at most the sum of its $`L^p` seminorms on the pieces. The
+sets need not be measurable or disjoint. -/
 theorem eLpNorm_restrict_biUnion_finset_le {ι : Type*} (f : α → ε) (hp : 1 ≤ p) (t : Finset ι)
     (s : ι → Set α) :
     eLpNorm f p (μ.restrict (⋃ i ∈ t, s i)) ≤ ∑ i ∈ t, eLpNorm f p (μ.restrict (s i)) := by
@@ -215,8 +230,9 @@ theorem eLpNorm_restrict_biUnion_finset_le {ι : Type*} (f : α → ε) (hp : 1 
           eLpNorm_add_measure_le f hp
       _ ≤ _ := by gcongr
 
-/-- **Subadditivity of `eLpNorm` over a finite cover.** For `1 ≤ p`, the `Lᵖ` seminorm of `f`
-on a set covered by finitely many sets is at most the sum of its `Lᵖ` seminorms on the pieces. -/
+/-- *Subadditivity of {name}`eLpNorm` over a finite cover.* For $`1 \le p`, the $`L^p` seminorm of
+{lean}`f` on a set covered by finitely many sets is at most the sum of its $`L^p` seminorms on the
+pieces. -/
 theorem eLpNorm_restrict_le_sum_of_subset_iUnion {ι : Type*} [Fintype ι] (f : α → ε)
     (hp : 1 ≤ p) {s : Set α} {t : ι → Set α} (hs : s ⊆ ⋃ i, t i) :
     eLpNorm f p (μ.restrict s) ≤ ∑ i, eLpNorm f p (μ.restrict (t i)) := by
@@ -224,8 +240,9 @@ theorem eLpNorm_restrict_le_sum_of_subset_iUnion {ι : Type*} [Fintype ι] (f : 
   simpa only [Finset.mem_univ, Set.iUnion_true] using
     eLpNorm_restrict_biUnion_finset_le (μ := μ) f hp Finset.univ t
 
-/-- **The `L^∞` seminorm over a countable union.** The `L^∞` seminorm of `f` on a countable union
-of sets is the supremum of its `L^∞` seminorms on the pieces. The sets need not be measurable. -/
+/-- *The $`L^{\infty}` seminorm over a countable union.* The $`L^{\infty}` seminorm of {lean}`f` on
+a countable union of sets is the supremum of its $`L^{\infty}` seminorms on the pieces. The sets
+need not be measurable. -/
 theorem eLpNorm_exponent_top_restrict_iUnion {ι : Type*} [Countable ι] (f : α → ε)
     (s : ι → Set α) :
     eLpNorm f ∞ (μ.restrict (⋃ i, s i)) = ⨆ i, eLpNorm f ∞ (μ.restrict (s i)) := by
@@ -241,9 +258,9 @@ theorem eLpNorm_exponent_top_restrict_iUnion {ι : Type*} [Countable ι] (f : α
     rw [eLpNorm_of_not_aestronglyMeasurable hf]
     exact le_iSup_of_le i (eLpNorm_of_not_aestronglyMeasurable hi).ge
 
-/-- **Subadditivity of `lpNorm` over a finite cover.** For `1 ≤ p`, the `Lᵖ` norm of `f` on a set
-covered by the sets `s i`, `i ∈ t`, is at most the sum of its `Lᵖ` norms on the pieces, provided
-`f` is in `Lᵖ` on each piece. -/
+/-- *Subadditivity of {name}`lpNorm` over a finite cover.* For $`1 \le p`, the $`L^p` norm of
+{lean}`f` on a set covered by the sets $`s(i)`, $`i \in t`, is at most the sum of its $`L^p` norms
+on the pieces, provided {lean}`f` is in $`L^p` on each piece. -/
 theorem lpNorm_restrict_le_sum_of_subset_biUnion {E ι : Type*} [NormedAddCommGroup E]
     {f : α → E} (hp : 1 ≤ p) {u : Set α} {t : Finset ι} {s : ι → Set α}
     (hu : u ⊆ ⋃ i ∈ t, s i) (hf : ∀ i ∈ t, MemLp f p (μ.restrict (s i))) :
@@ -255,7 +272,7 @@ theorem lpNorm_restrict_le_sum_of_subset_biUnion {E ι : Type*} [NormedAddCommGr
             (eLpNorm_restrict_biUnion_finset_le f hp t s))
     _ = ∑ i ∈ t, lpNorm f p (μ.restrict (s i)) := ENNReal.toReal_sum hfin
 
-/-- A function in `Lᵖ` on each of finitely many sets is in `Lᵖ` on every set they cover. -/
+/-- A function in $`L^p` on each of finitely many sets is in $`L^p` on every set they cover. -/
 theorem MemLp.restrict_of_subset_iUnion {ι : Type*} [Finite ι] {f : α → ε} {s : Set α}
     {t : ι → Set α} (hs : s ⊆ ⋃ i, t i) (hf : ∀ i, MemLp f p (μ.restrict (t i))) :
     MemLp f p (μ.restrict s) := by
@@ -282,8 +299,9 @@ theorem MemLp.restrict_of_subset_iUnion {ι : Type*} [Finite ι] {f : α → ε}
     (hint (hf i).aestronglyMeasurable).1 (hf i).eLpNorm_lt_top
 
 
-/-- **`Lᵖ` membership on a compact set from neighbourhoods within it.** If every point of a compact
-set `K` has a neighbourhood within `K` on which `f` is in `Lᵖ`, then `f` is in `Lᵖ` on `K`. -/
+/-- *$`L^p` membership on a compact set from neighbourhoods within it.* If every point of a compact
+set {lean}`K` has a neighbourhood within {lean}`K` on which {lean}`f` is in $`L^p`, then {lean}`f`
+is in $`L^p` on {lean}`K`. -/
 theorem _root_.IsCompact.memLp_restrict_of_forall_nhdsWithin [TopologicalSpace α] {f : α → ε}
     {K : Set α} (hK : IsCompact K)
     (h : ∀ x ∈ K, ∃ t ∈ 𝓝[K] x, MemLp f p (μ.restrict t)) :
@@ -293,12 +311,14 @@ theorem _root_.IsCompact.memLp_restrict_of_forall_nhdsWithin [TopologicalSpace �
     (fun s t hs ht => MemLp.restrict_of_subset_iUnion (t := fun b => cond b s t)
       Set.union_eq_iUnion.subset (Bool.forall_bool.2 ⟨ht, hs⟩)) h
 
-/-- **Gluing local `Lᵖ` estimates over a compact set.** Let `1 ≤ p` and let `s` be contained in a
-compact set `K`. Suppose that every point `x ∈ K` has a neighbourhood `V` and a constant `C` such
-that `lpNorm (f i) p (μ.restrict (s ∩ V)) ≤ C * N i` for every index `i` satisfying `P i`. If
-`f i` is in `Lᵖ` on `s` whenever `P i` holds, then a single constant bounds the `Lᵖ` norms on all
-of `s`: finitely many of the neighbourhoods cover `K`, and the norm on `s` is at most the sum of
-those on the pieces (`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`). -/
+/-- *Gluing local $`L^p` estimates over a compact set.* Let $`1 \le p` and let {lean}`s` be
+contained in a compact set {lean}`K`. Suppose that every point $`x \in K` has a neighbourhood $`V`
+and a constant $`C` such that
+{lean}`∀ (V : Set α) (C : ℝ) (i : ι), lpNorm (f i) p (μ.restrict (s ∩ V)) ≤ C * N i` for every index
+$`i` satisfying $`P(i)`. If $`f(i)` is in $`L^p` on {lean}`s` whenever $`P(i)` holds, then a single
+constant bounds the $`L^p` norms on all of {lean}`s`: finitely many of the neighbourhoods cover
+{lean}`K`, and the norm on {lean}`s` is at most the sum of those on the pieces
+({name}`MeasureTheory.lpNorm_restrict_le_sum_of_subset_biUnion`). -/
 theorem _root_.IsCompact.exists_forall_lpNorm_restrict_le_mul [TopologicalSpace α] {E ι : Type*}
     [NormedAddCommGroup E] {K s : Set α} (hK : IsCompact K) (hsK : s ⊆ K) (hp : 1 ≤ p)
     {P : ι → Prop} {f : ι → α → E} {N : ι → ℝ} (hf : ∀ i, P i → MemLp (f i) p (μ.restrict s))
@@ -317,13 +337,15 @@ theorem _root_.IsCompact.exists_forall_lpNorm_restrict_le_mul [TopologicalSpace 
     _ ≤ ∑ x ∈ t, C x * N i := Finset.sum_le_sum fun x hxt => hC x (htK x hxt) i hi
     _ = (∑ x ∈ t, C x) * N i := (Finset.sum_mul _ _ _).symm
 
-/-- **Gluing local `eLpNorm` estimates over a compact set.** Let `1 ≤ p` and let `s` be contained
-in a compact set `K`. Suppose that every point `x ∈ K` has a neighbourhood `V` and a constant
-`C : ℝ≥0` such that `eLpNorm (f i) p (μ.restrict (s ∩ V)) ≤ C * N i` for every index `i`
-satisfying `P i`. Then a single constant bounds the `Lᵖ` seminorms on all of `s`: finitely many of
-the neighbourhoods cover `K`, and the seminorm on `s` is at most the sum of those on the pieces
-(`MeasureTheory.eLpNorm_restrict_biUnion_finset_le`). Unlike
-`IsCompact.exists_forall_lpNorm_restrict_le_mul`, no `Lᵖ` membership on `s` is assumed. -/
+/-- *Gluing local {name}`eLpNorm` estimates over a compact set.* Let $`1 \le p` and let {lean}`s` be
+contained in a compact set {lean}`K`. Suppose that every point $`x \in K` has a neighbourhood $`V`
+and a constant $`C : \mathbb{R}\ge0` such that
+{lean}`∀ (V : Set α) (C : ℝ≥0) (i : ι), eLpNorm (f i) p (μ.restrict (s ∩ V)) ≤ C * N i` for every
+index $`i` satisfying $`P(i)`. Then a single constant bounds the $`L^p` seminorms on all of
+{lean}`s`: finitely many of the neighbourhoods cover {lean}`K`, and the seminorm on {lean}`s` is at
+most the sum of those on the pieces ({name}`MeasureTheory.eLpNorm_restrict_biUnion_finset_le`).
+Unlike {name}`IsCompact.exists_forall_lpNorm_restrict_le_mul`, no $`L^p` membership on {lean}`s` is
+assumed. -/
 theorem _root_.IsCompact.exists_forall_eLpNorm_restrict_le_mul [TopologicalSpace α] {ι : Type*}
     {K s : Set α} (hK : IsCompact K) (hsK : s ⊆ K) (hp : 1 ≤ p) {P : ι → Prop} {f : ι → α → ε}
     {N : ι → ℝ≥0∞}

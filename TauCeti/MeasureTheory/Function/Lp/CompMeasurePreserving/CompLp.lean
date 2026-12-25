@@ -7,29 +7,32 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Measure-preserving pullbacks commute with pointwise linear maps on `L^p`
+# Measure-preserving pullbacks commute with pointwise linear maps on $`L^p`
 
-Precomposition by a measure-preserving map, `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv`, moves
-the points of the domain, and pointwise composition with a linear isometry equivalence of the
-values, `LinearIsometryEquiv.compLpₗᵢ`, rotates the values. The two operations commute, so a
-rigid motion of the domain together with a rotation of the values acts on `L^p` by either
-composite. More generally, precomposition `MeasureTheory.Lp.compMeasurePreserving` commutes with
-pointwise composition `ContinuousLinearMap.compLp` with any continuous semilinear map of the
-values; for instance it commutes with taking real and imaginary parts of complex functions.
+Precomposition by a measure-preserving map, {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv`,
+moves the points of the domain, and pointwise composition with a linear isometry equivalence of the
+values, {name}`LinearIsometryEquiv.compLpₗᵢ`, rotates the values. The two operations commute, so a
+rigid motion of the domain together with a rotation of the values acts on $`L^p` by either
+composite. More generally, precomposition {name}`MeasureTheory.Lp.compMeasurePreserving` commutes
+with pointwise composition {name}`ContinuousLinearMap.compLp` with any continuous semilinear map of
+the values; for instance it commutes with taking real and imaginary parts of complex functions.
 
 These lemmas have their own file because the first needs both
-`TauCeti.MeasureTheory.Function.Lp.LinearIsometry` and
-`TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv`, neither of which imports the
-other.
+{module}`TauCeti.MeasureTheory.Function.Lp.LinearIsometry` and
+{module}`TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv`, neither of which imports
+the other.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_trans_compLpₗᵢ`: precomposition commutes
+* {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_trans_compLpₗᵢ`: precomposition commutes
   with the pointwise isometry of the values.
-* `ContinuousLinearMap.compLp_compMeasurePreserving`: precomposition commutes with a pointwise
-  continuous semilinear map of the values.
+* {forward}`ContinuousLinearMap.compLp_compMeasurePreserving`: precomposition commutes with a
+  pointwise continuous semilinear map of the values.
 -/
 
 public section
@@ -71,7 +74,7 @@ variable {α β E F 𝕜 𝕜' : Type*} [MeasurableSpace α] [MeasurableSpace β
   {σ : 𝕜 →+* 𝕜'} [RingHomIsometric σ] {f : α → β}
 
 /-- Precomposition by a measure-preserving map commutes with pointwise composition with a
-continuous semilinear map of the values: `L ∘ (u ∘ f) = (L ∘ u) ∘ f` in `L^p`. -/
+continuous semilinear map of the values: $`L \circ (u \circ f) = (L \circ u) \circ f` in $`L^p`. -/
 theorem compLp_compMeasurePreserving (L : E →SL[σ] F) (hf : MeasurePreserving f μ μb)
     (u : Lp E p μb) :
     L.compLp (Lp.compMeasurePreserving f hf u) = Lp.compMeasurePreserving f hf (L.compLp u) := by

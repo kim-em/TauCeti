@@ -16,62 +16,74 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral pairings of `Lᵖ` functions
+# Integral pairings of $`L^p` functions
 
-This file proves Hölder's inequality for the integral pairings `∫ u v` and `∫ ⟪u, v⟫`, the
-convergence of these pairings when one factor converges in `Lᵖ` or in a mixed norm, and the
-pairing functional `f ↦ ∫ ⟪G, f⟫` of `G ∈ L^q` on `L^{q'}`. It also gives elements that attain
-the norm in such a pairing: exact norming of `L¹(μ)` by `L∞(μ)`, and the extremal function of an
-`Lᵖ` function. The converse duality bounds, which bound a norm by testing against functions, are
-in `TauCeti.MeasureTheory.Function.Lp.Duality.Norming` and
-`TauCeti.MeasureTheory.Function.Lp.Duality.L2`.
+This file proves Hölder's inequality for the integral pairings $`\int u v` and
+$`\int \langle u, v \rangle`, the convergence of these pairings when one factor converges in $`L^p`
+or in a mixed norm, and the pairing functional $`f \mapsto \int \langle G, f \rangle` of
+$`G \in L^q` on $`L^{q'}`. It also gives elements that attain the norm in such a pairing: exact
+norming of $`L^1(\mu)` by $`L^\infty(\mu)`, and the extremal function of an $`L^p` function. The
+converse duality bounds, which bound a norm by testing against functions, are in
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.Duality.Norming` and
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.Duality.L2`.
 
-For `1 ≤ p < ∞` and `u ∈ Lᵖ(μ)` with values in an inner product space, the extremal function
-`|u| ^ (p - 2) u` of `L^{p'}`, read with the convention `0 ^ s = 0` for `s ≠ 0` so that it vanishes
-where `u` does, gives an explicit element of the duality set `J(u) = {f | f u = ‖u‖², ‖f‖ = ‖u‖}`:
-the functional `v ↦ ‖u‖_p ^ (2 - p) ∫ ⟪|u| ^ (p - 2) u, v⟫ dμ`. For `1 < p < ∞` it is the only
-element of `J(u)`; for `p = 1` the duality set is in general larger. This is the element through
-which dissipativity of concrete operators on `Lᵖ` is verified: an operator `A` is dissipative
-when `∫ ⟪|u| ^ (p - 2) u, A u⟫ ≤ 0` on its domain.
+For $`1 \le p < \infty` and $`u \in L^p(\mu)` with values in an inner product space, the extremal
+function $`|u|^{p - 2} u` of $`L^{p'}`, read with the convention $`0^s = 0` for $`s \ne 0` so that
+it vanishes where $`u` does, gives an explicit element of the duality set
+$`J(u) = \{f \mid f(u) = \|u\|^2, \|f\| = \|u\|\}`: the functional
+$`v \mapsto \|u\|_p^{2 - p} \int \langle |u|^{p - 2} u, v \rangle \, d\mu`. For $`1 < p < \infty` it
+is the only element of $`J(u)`; for $`p = 1` the duality set is in general larger. This is the
+element through which dissipativity of concrete operators on $`L^p` is verified: an operator $`A` is
+dissipative when $`\int \langle |u|^{p - 2} u, A u \rangle \le 0` on its domain.
 
-The integral Hölder bounds apply to arbitrary functions, using the convention that `eLpNorm`
-is `∞` outside the almost everywhere strongly measurable functions.
+The integral Hölder bounds apply to arbitrary functions, using the convention that
+{name}`MeasureTheory.eLpNorm` is $`\infty` outside the almost everywhere strongly measurable
+functions.
 
 ## Main declarations
 
-* `TauCeti.enorm_integral_mul_le`: Hölder's inequality `‖∫ u v‖ ≤ ‖u‖_p ‖v‖_q` for an integral.
-* `MeasureTheory.Lp.exists_norm_le_one_integral_mul_eq`,
-  `MeasureTheory.Lp.exists_ae_sum_norm_sq_le_one_sum_integral_mul_eq`: exact norming of elements
-  and finite `ℓ²(L¹)` families in `L¹(μ)` by `L∞(μ)` test functions on any measure space.
-* `TauCeti.enorm_integral_inner_le`: Hölder's inequality `‖∫ ⟪u, v⟫‖ ≤ ‖u‖_p ‖v‖_q`.
-* `TauCeti.enorm_integral_inner_comm`: `‖∫ ⟪u, v⟫‖ = ‖∫ ⟪v, u⟫‖`.
-* `TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`: an `L²` pairing `∫ ⟪f, g⟫` with
-  `‖f‖₂² ≤ A ‖g‖₂` absorbed into `ν ‖g‖₂²`, as in parabolic energy estimates.
-* `TauCeti.tendsto_integral_inner_of_tendsto_eLpNorm_sub`: if `Gᵢ → F` in `Lᵖ` then
-  `∫ ⟪Gᵢ, g⟫ → ∫ ⟪F, g⟫` for every `g ∈ L^q`.
-* `TauCeti.aestronglyMeasurable_integral_inner_of_tendsto_eLpNorm_sub`: the pairing
-  `b ↦ ∫ ⟪χ, U(b)⟫` of an almost everywhere limit `U(b)` in `Lˢ` of a family `uᵢ(b)` is almost
-  everywhere strongly measurable when those of the `uᵢ` are.
-* `TauCeti.tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub`: the same for
-  families converging in a mixed norm `L^q_b Lˢ_x` and almost everywhere in `b`, tested against
-  `θ(b) χ(x)`.
-* `TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`: the same for
-  `L²`-valued families, with the pairings written as `L²` inner products.
-* `MeasureTheory.MemLp.innerLpCLM`: integration against `G ∈ L^q`, `f ↦ ∫ ⟪G, f⟫`, as a
-  continuous linear functional on `L^{q'}` of norm at most `‖G‖_q`.
-* `MeasureTheory.Lp.exists_norm_le_rpow_and_ae_eq_rpow_sub_two_smul`: the extremal function
-  `|u| ^ (p - 2) u` of `u ∈ Lᵖ` as an element of `L^{p'}` of norm at most `‖u‖_p ^ (p - 1)`.
-* `MeasureTheory.Lp.exists_mem_dualitySet_apply_eq_integral`: integration against
-  `‖u‖_p ^ (2 - p) |u| ^ (p - 2) u` lies in the duality set of `u ∈ Lᵖ`.
+* {forward}`TauCeti.enorm_integral_mul_le`: Hölder's inequality
+  $`\left\|\int u v\right\| \le \|u\|_p \|v\|_q` for an integral.
+* {forward}`MeasureTheory.Lp.exists_norm_le_one_integral_mul_eq`,
+  {forward}`MeasureTheory.Lp.exists_ae_sum_norm_sq_le_one_sum_integral_mul_eq`: exact norming of
+  elements and finite $`\mathcal{l}^2(L^1)` families in $`L^1(\mu)` by $`L^\infty(\mu)` test
+  functions on any measure space.
+* {forward}`TauCeti.enorm_integral_inner_le`: Hölder's inequality
+  $`\left\|\int \langle u, v \rangle\right\| \le \|u\|_p \|v\|_q`.
+* {forward}`TauCeti.enorm_integral_inner_comm`:
+  $`\left\|\int \langle u, v \rangle\right\| = \left\|\int \langle v, u \rangle\right\|`.
+* {forward}`TauCeti.two_mul_abs_integral_inner_le_of_sq_le_mul`: an $`L^2` pairing
+  $`\int \langle f, g \rangle` with $`\|f\|_2^2 \le A \|g\|_2` absorbed into $`\nu \|g\|_2^2`, as in
+  parabolic energy estimates.
+* {forward}`TauCeti.tendsto_integral_inner_of_tendsto_eLpNorm_sub`: if $`G_i \to F` in $`L^p` then
+  $`\int \langle G_i, g \rangle \to \int \langle F, g \rangle` for every $`g \in L^q`.
+* {forward}`TauCeti.aestronglyMeasurable_integral_inner_of_tendsto_eLpNorm_sub`: the pairing
+  $`b \mapsto \int \langle \chi, U(b) \rangle` of an almost everywhere limit $`U(b)` in $`L^s` of a
+  family $`u_i(b)` is almost everywhere strongly measurable when those of the $`u_i` are.
+* {forward}`TauCeti.tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub`: the same
+  for families converging in a mixed norm $`L^q_b L^s_x` and almost everywhere in $`b`, tested
+  against $`\theta(b) \chi(x)`.
+* {forward}`TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`: the same for
+  $`L^2`-valued families, with the pairings written as $`L^2` inner products.
+* {forward}`MeasureTheory.MemLp.innerLpCLM`: integration against $`G \in L^q`,
+  $`f \mapsto \int \langle G, f \rangle`, as a continuous linear functional on $`L^{q'}` of norm at
+  most $`\|G\|_q`.
+* {forward}`MeasureTheory.Lp.exists_norm_le_rpow_and_ae_eq_rpow_sub_two_smul`: the extremal function
+  $`|u|^{p - 2} u` of $`u \in L^p` as an element of $`L^{p'}` of norm at most $`\|u\|_p^{p - 1}`.
+* {forward}`MeasureTheory.Lp.exists_mem_dualitySet_apply_eq_integral`: integration against
+  $`\|u\|_p^{2 - p} |u|^{p - 2} u` lies in the duality set of $`u \in L^p`.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
-  Example II.3.26 (the duality set of an `Lᵖ` function).
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
-  Chapter 7, §7.3 (the duality map of `Lᵖ`).
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
+  Example II.3.26 (the duality set of an $`L^p` function).
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
+  Chapter 7, §7.3 (the duality map of $`L^p`).
 -/
 
 public section
@@ -84,15 +96,17 @@ namespace TauCeti
 variable {α E F : Type*} {mα : MeasurableSpace α} {μ : Measure α}
   [NormedAddCommGroup E] [NormedAddCommGroup F]
 
-/-- **Hölder's inequality** for the integral of a product: `‖∫ u v‖ ≤ ‖u‖_p ‖v‖_q` for Hölder
-conjugate exponents `p` and `q`. -/
+/-- *Hölder's inequality* for the integral of a product:
+$`\left\|\int u v\right\| \le \|u\|_p \|v\|_q` for Hölder conjugate exponents {lean}`p` and
+{lean}`q`. -/
 theorem enorm_integral_mul_le {𝕜 : Type*} [NonUnitalNormedRing 𝕜] [NormedSpace ℝ 𝕜]
     {p q : ℝ≥0∞} [p.HolderConjugate q] {u v : α → 𝕜} :
     ‖∫ x, u x * v x ∂μ‖ₑ ≤ eLpNorm u p μ * eLpNorm v q μ := by
   simpa only [smul_eq_mul] using enorm_integral_smul_le (μ := μ) (p := p) (a := u) (f := v)
 
-/-- **Hölder's inequality** for the integral of an inner product: `‖∫ ⟪u, v⟫‖ ≤ ‖u‖_p ‖v‖_q` for
-Hölder conjugate exponents `p` and `q`. -/
+/-- *Hölder's inequality* for the integral of an inner product:
+$`\left\|\int \langle u, v \rangle\right\| \le \|u\|_p \|v\|_q` for Hölder conjugate exponents
+{lean}`p` and {lean}`q`. -/
 theorem enorm_integral_inner_le {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] {p q : ℝ≥0∞} [p.HolderConjugate q] {u v : α → H} :
     ‖∫ x, ⟪u x, v x⟫_𝕜 ∂μ‖ₑ ≤ eLpNorm u p μ * eLpNorm v q μ := by
@@ -103,22 +117,23 @@ theorem enorm_integral_inner_le {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGro
           continuous_inner (ae_of_all _ fun x => by simpa using norm_inner_le_norm (u x) (v x))
           zero_lt_one
 
-/-- Swapping the arguments of the pairing `∫ ⟪u, v⟫` conjugates it, so its norm is unchanged. -/
+/-- Swapping the arguments of the pairing $`\int \langle u, v \rangle` conjugates it, so its norm is
+unchanged. -/
 theorem enorm_integral_inner_comm {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] (u v : α → H) :
     ‖∫ x, ⟪u x, v x⟫_𝕜 ∂μ‖ₑ = ‖∫ x, ⟪v x, u x⟫_𝕜 ∂μ‖ₑ := by
   rw [← RCLike.eNorm_conj, ← integral_conj]
   simp_rw [inner_conj_symm]
 
-/-- **Absorbing an `L²` pairing into the dissipation.** Let `f, g ∈ L²(μ)` satisfy
-`‖f‖₂² ≤ A ‖g‖₂`. For every `ν > 0`,
+/-- *Absorbing an $`L^2` pairing into the dissipation.* Let $`f, g \in L^2(\mu)` satisfy
+$`\|f\|_2^2 \le A \|g\|_2`. For every $`\nu > 0`,
 
-`2 |∫ ⟪f, g⟫| ≤ ν ‖g‖₂² + 2 A² ν⁻³`.
+$`2 \left|\int \langle f, g \rangle\right| \le \nu \|g\|_2^2 + 2 A^2 \nu^{-3}`.
 
-This is the Cauchy–Schwarz inequality in `L²` followed by Young's inequality, applied twice. For
-the convective term `f = (b · ∇) u` and the Laplacian `g = Δu`, it is the step of the `H¹` energy
-estimate of the Navier–Stokes equations that absorbs the nonlinear term into the dissipation; the
-dimension enters only through the bound `A`. -/
+This is the Cauchy–Schwarz inequality in $`L^2` followed by Young's inequality, applied twice. For
+the convective term $`f = (b \cdot \nabla) u` and the Laplacian $`g = \Delta u`, it is the step of
+the $`H^1` energy estimate of the Navier–Stokes equations that absorbs the nonlinear term into the
+dissipation; the dimension enters only through the bound {lean}`A`. -/
 theorem two_mul_abs_integral_inner_le_of_sq_le_mul {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {f g : α → G} {ν A : ℝ}
     (hν : 0 < ν) (hf : eLpNorm f 2 μ ≠ ∞) (hg : eLpNorm g 2 μ ≠ ∞)
@@ -144,8 +159,9 @@ theorem two_mul_abs_integral_inner_le_of_sq_le_mul {G : Type*} [NormedAddCommGro
     div_nonneg (sq_nonneg (ν ^ 2 * d - 2 * A)) (by positivity : (0 : ℝ) ≤ 2 * ν ^ 3)]
 
 open Filter Topology in
-/-- **Continuity of the pairing `∫ ⟪u, v⟫` in `Lᵖ`.** If `Gᵢ → F` in `Lᵖ`, then
-`∫ ⟪Gᵢ, g⟫ → ∫ ⟪F, g⟫` for every `g ∈ L^q`, `q` the Hölder conjugate exponent. -/
+/-- *Continuity of the pairing $`\int \langle u, v \rangle` in $`L^p`.* If $`G_i \to F` in $`L^p`,
+then $`\int \langle G_i, g \rangle \to \int \langle F, g \rangle` for every $`g \in L^q`, {lean}`q`
+the Hölder conjugate exponent. -/
 theorem tendsto_integral_inner_of_tendsto_eLpNorm_sub {𝕜 H β : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {p q : ℝ≥0∞} [p.HolderConjugate q]
     {l : Filter β} {F g : α → H} {G : β → α → H} (hF : MemLp F p μ) (hG : ∀ i, MemLp (G i) p μ)
@@ -160,8 +176,8 @@ theorem tendsto_integral_inner_of_tendsto_eLpNorm_sub {𝕜 H β : Type*} [RCLik
   simp_rw [← inner_sub_left]
   exact enorm_integral_inner_le (u := G i - F)
 
-/-- Hölder's inequality for the difference of the pairings with `χ` of `U(b)` and of `uᵢ(b)`, at
-almost every `b`. -/
+/-- Hölder's inequality for the difference of the pairings with {lean}`χ` of $`U(b)` and of
+$`u_i(b)`, at almost every $`b`. -/
 private theorem ae_forall_enorm_integral_inner_sub_integral_inner_le {𝕜 H β ι : Type*}
     [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {mβ : MeasurableSpace β}
     {ρ : Measure β} {r s : ℝ≥0∞} [r.HolderConjugate s] {χ : α → H} {U : β → α → H}
@@ -175,12 +191,13 @@ private theorem ae_forall_enorm_integral_inner_sub_integral_inner_le {𝕜 H β 
   exact enorm_integral_inner_le (u := χ) (v := U b - u i b)
 
 open Filter Topology in
-/-- **Pairings with a fixed function are measurable at almost everywhere limits in `Lˢ`.** Let
-`uᵢ, U : β → α → H` be families of functions such that, along a countably generated filter,
-`uᵢ(b) → U(b)` in `Lˢ(μ)` for `ρ`-almost every `b`, where `U(b) ∈ Lˢ(μ)` for almost every `b`.
-For `χ ∈ L^r(μ)`, `r` and `s` Hölder conjugate, if the pairings `b ↦ ∫ ⟪χ, uᵢ(b)⟫ dμ` exist and
-are almost everywhere strongly measurable, then so is `b ↦ ∫ ⟪χ, U(b)⟫ dμ`, their almost
-everywhere limit. -/
+/-- *Pairings with a fixed function are measurable at almost everywhere limits in $`L^s`.* Let
+$`u_i, U : \beta \to \alpha \to H` be families of functions such that, along a countably generated
+filter, $`u_i(b) \to U(b)` in $`L^s(\mu)` for {lean}`ρ`-almost every $`b`, where
+$`U(b) \in L^s(\mu)` for almost every $`b`. For $`\chi \in L^r(\mu)`, {lean}`r` and {lean}`s` Hölder
+conjugate, if the pairings $`b \mapsto \int \langle \chi, u_i(b) \rangle \, d\mu` exist and are
+almost everywhere strongly measurable, then so is
+$`b \mapsto \int \langle \chi, U(b) \rangle \, d\mu`, their almost everywhere limit. -/
 theorem aestronglyMeasurable_integral_inner_of_tendsto_eLpNorm_sub {𝕜 H β ι : Type*} [RCLike 𝕜]
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {mβ : MeasurableSpace β} {ρ : Measure β}
     {r s : ℝ≥0∞} [r.HolderConjugate s] {l : Filter ι} [l.IsCountablyGenerated] [l.NeBot]
@@ -200,13 +217,15 @@ theorem aestronglyMeasurable_integral_inner_of_tendsto_eLpNorm_sub {𝕜 H β ι
   exact hb i
 
 open Filter Topology in
-/-- **Continuity of the pairings `∫ θ(b) ∫ ⟪χ, u(b)⟫` in mixed norm.** Let `uᵢ, U : β → α → H` be
-families of functions such that, along a countably generated filter, `uᵢ(b) → U(b)` in `Lˢ(μ)` for
-`ρ`-almost every `b` and `uᵢ → U` in the mixed norm `L^q_b Lˢ_x`, where `U(b) ∈ Lˢ(μ)` for almost
-every `b`. For `θ ∈ Lᵖ(ρ)` and `χ ∈ L^r(μ)`, with `p, q` and `r, s` Hölder conjugate, the
-pairings `∫ θ(b) ∫ ⟪χ, uᵢ(b)⟫ dμ dρ` then converge to `∫ θ(b) ∫ ⟪χ, U(b)⟫ dμ dρ`. The functions
-`uᵢ(b)` need not lie in `Lˢ(μ)`: their pairings with `χ` are only assumed to exist, to be
-measurable in `b`, and to be integrable against `θ`. -/
+/-- *Continuity of the pairings $`\int \theta(b) \int \langle \chi, u(b) \rangle` in mixed norm.*
+Let $`u_i, U : \beta \to \alpha \to H` be families of functions such that, along a countably
+generated filter, $`u_i(b) \to U(b)` in $`L^s(\mu)` for {lean}`ρ`-almost every $`b` and $`u_i \to U`
+in the mixed norm $`L^q_b L^s_x`, where $`U(b) \in L^s(\mu)` for almost every $`b`. For
+$`\theta \in L^p(\rho)` and $`\chi \in L^r(\mu)`, with $`p, q` and $`r, s` Hölder conjugate, the
+pairings $`\int \theta(b) \int \langle \chi, u_i(b) \rangle \, d\mu \, d\rho` then converge to
+$`\int \theta(b) \int \langle \chi, U(b) \rangle \, d\mu \, d\rho`. The functions $`u_i(b)` need not
+lie in $`L^s(\mu)`: their pairings with {lean}`χ` are only assumed to exist, to be measurable in
+$`b`, and to be integrable against {lean}`θ`. -/
 theorem tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub {𝕜 H β ι : Type*}
     [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {mβ : MeasurableSpace β}
     {ρ : Measure β} {p q r s : ℝ≥0∞} [p.HolderConjugate q] [r.HolderConjugate s] {l : Filter ι}
@@ -252,13 +271,15 @@ theorem tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub {𝕜
   exact enorm_integral_mul_le.trans (by gcongr; exact hmix i)
 
 open Filter Topology in
-/-- **Pairings of `L²`-valued families pass to mixed-norm limits.** Let `vᵢ : β → L²(μ)`, indexed
-along a countably generated filter, converge to `U : β → Lʳ(μ)` in `Lʳ(μ)` at `ρ`-almost every
-`b` and in the mixed norm `L^q_b Lʳ_x`, for some `1 ≤ q, r ≤ ∞`. Then for every class
-`χ' ∈ L²(μ)` with a representative `χ ∈ L^{r'}(μ)` and every `ϑ ∈ L^{q'}(ρ)` with each
-`b ↦ ϑ(b) ⟪χ', vᵢ(b)⟫` integrable,
+/-- *Pairings of $`L^2`-valued families pass to mixed-norm limits.* Let $`v_i : \beta \to L^2(\mu)`,
+indexed along a countably generated filter, converge to $`U : \beta \to L^r(\mu)` in $`L^r(\mu)` at
+{lean}`ρ`-almost every $`b` and in the mixed norm $`L^q_b L^r_x`, for some $`1 \le q, r \le \infty`.
+Then for every class $`\chi' \in L^2(\mu)` with a representative $`\chi \in L^{r'}(\mu)` and every
+$`\vartheta \in L^{q'}(\rho)` with each $`b \mapsto \vartheta(b) \langle \chi', v_i(b) \rangle`
+integrable,
 
-`∫ ϑ(b) ⟪χ', vᵢ(b)⟫ dρ → ∫ ϑ(b) ∫ ⟪χ(x), U(b)(x)⟫ dμ dρ`. -/
+$`\int \vartheta(b) \langle \chi', v_i(b) \rangle \, d\rho \to \int \vartheta(b) \int \langle \chi(x), U(b)(x) \rangle \, d\mu \, d\rho`.
+-/
 theorem tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub {𝕜 H β ι : Type*}
     [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {mβ : MeasurableSpace β}
     {ρ : Measure β} {l : Filter ι} [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)]
@@ -298,10 +319,11 @@ open TauCeti
 namespace MemLp
 
 variable (𝕜) in
-/-- Integration against a fixed `G ∈ L^q`, `f ↦ ∫ ⟪G, f⟫`, as a continuous linear functional on
-the conjugate space `L^{q'}`: Mathlib's pairing `ContinuousLinearMap.lpPairing` of `L^{q'}` with
-the field `x ↦ ⟪G x, ·⟫` of functionals. Its norm is at most `‖G‖_q`
-(`MemLp.norm_innerLpCLM_le`). -/
+/-- Integration against a fixed $`G \in L^q`, $`f \mapsto \int \langle G, f \rangle`, as a
+continuous linear functional on the conjugate space $`L^{q'}`: Mathlib's pairing
+{name}`ContinuousLinearMap.lpPairing` of $`L^{q'}` with the field
+$`x \mapsto \langle G(x), \cdot \rangle` of functionals. Its norm is at most $`\|G\|_q`
+({forward}`MemLp.norm_innerLpCLM_le`). -/
 noncomputable def innerLpCLM {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {q q' : ℝ≥0∞} [Fact (1 ≤ q')] [hqq : q.HolderConjugate q'] {G : α → H} (hG : MemLp G q μ) :
     Lp H q' μ →L[𝕜] 𝕜 :=
@@ -310,7 +332,7 @@ noncomputable def innerLpCLM {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
     ((hG.of_le ((innerSL 𝕜).continuous.comp_aestronglyMeasurable hG.aestronglyMeasurable)
       (ae_of_all _ fun x => (innerSL_apply_norm 𝕜 (G x)).le)).toLp _)
 
-/-- The pairing functional of `G` sends `f` to `∫ ⟪G, f⟫`. -/
+/-- The pairing functional of {lean}`G` sends {lean}`f` to {lean}`∫ x, ⟪G x, f x⟫_𝕜 ∂μ`. -/
 @[simp]
 theorem innerLpCLM_apply {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {q q' : ℝ≥0∞} [Fact (1 ≤ q')] [q.HolderConjugate q'] {G : α → H} (hG : MemLp G q μ)
@@ -320,7 +342,8 @@ theorem innerLpCLM_apply {H : Type*} [NormedAddCommGroup H] [InnerProductSpace �
   filter_upwards [MemLp.coeFn_toLp (f := fun x => innerSL 𝕜 (G x)) (p := q) (μ := μ) _] with x hx
   rw [ContinuousLinearMap.id_apply, hx, innerSL_apply_apply]
 
-/-- **Hölder's inequality** for the pairing functional: `‖f ↦ ∫ ⟪G, f⟫‖ ≤ ‖G‖_q`. -/
+/-- *Hölder's inequality* for the pairing functional:
+$`\left\|f \mapsto \int \langle G, f \rangle\right\| \le \|G\|_q`. -/
 theorem norm_innerLpCLM_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     {q q' : ℝ≥0∞} [Fact (1 ≤ q')] [q.HolderConjugate q'] {G : α → H} (hG : MemLp G q μ) :
     ‖hG.innerLpCLM 𝕜 (q' := q')‖ ≤ (eLpNorm G q μ).toReal := by
@@ -339,8 +362,8 @@ variable {α 𝕜 : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {μ : Measur
 
 section NormingByLinfty
 
-/-- Every `v : Lp 𝕜 1 μ` on any measure space is normed by some `u : Lp 𝕜 ∞ μ` of norm at most `1`:
-`∫ x, v x * u x ∂μ = ‖v‖`. -/
+/-- Every {lean}`v : Lp 𝕜 1 μ` on any measure space is normed by some $`u \in L^\infty(\mu)` of norm
+at most $`1`: $`\int v(x) u(x) \, d\mu = \|v\|`. -/
 theorem exists_norm_le_one_integral_mul_eq (v : Lp 𝕜 1 μ) :
     ∃ u : Lp 𝕜 ∞ μ, ‖u‖ ≤ 1 ∧ ∫ x, v x * u x ∂μ = ((‖v‖ : ℝ) : 𝕜) := by
   have hv_ae := (Lp.aestronglyMeasurable v).ae_eq_mk
@@ -379,9 +402,10 @@ theorem exists_norm_le_one_integral_mul_eq (v : Lp 𝕜 1 μ) :
             field_simp [RCLike.ofReal_ne_zero.2 hn0]
     rw [integral_congr_ae hvu, integral_ofReal, L1.norm_eq_integral_norm]
 
-/-- Every finite family `y : ι → Lp 𝕜 1 μ` on any measure space is normed in `ℓ²(L¹)` by a family
-`g : ι → Lp 𝕜 ∞ μ` with `∑ i, ‖g i x‖ ^ 2 ≤ 1` almost everywhere:
-`∑ i, ∫ x, y i x * g i x ∂μ = ‖WithLp.toLp 2 y‖`. -/
+/-- Every finite family {lean}`y : ι → Lp 𝕜 1 μ` on any measure space is normed in
+$`\mathcal{l}^2(L^1)` by a family $`g : \iota \to L^\infty(\mu)` with $`\sum_i \|g(i, x)\|^2 \le 1`
+almost everywhere:
+$`\sum_i \int y(i, x) \, g(i, x) \, d\mu = \|y\|_{\ell^2(L^1)}`. -/
 theorem exists_ae_sum_norm_sq_le_one_sum_integral_mul_eq {ι : Type*} [Fintype ι]
     (y : ι → Lp 𝕜 1 μ) :
     ∃ g : ι → Lp 𝕜 ∞ μ, (∀ᵐ x ∂μ, ∑ i, ‖g i x‖ ^ 2 ≤ 1) ∧
@@ -439,9 +463,10 @@ open TauCeti
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {p : ℝ≥0∞}
 
 variable (𝕜) in
-/-- **The extremal function of an `Lᵖ` function.** For `1 ≤ p < ∞`, `q` Hölder conjugate to `p`
-and `u ∈ Lᵖ(μ)`, the function `|u| ^ (p - 2) u`, which vanishes where `u` does, is an element `Φ`
-of `L^q` with `‖Φ‖ ≤ ‖u‖ ^ (p - 1)` and `⟪u, Φ⟫ = |u| ^ p` almost everywhere. -/
+/-- *The extremal function of an $`L^p` function.* For $`1 \le p < \infty`, {lean}`q` Hölder
+conjugate to {lean}`p` and $`u \in L^p(\mu)`, the function $`|u|^{p - 2} u`, which vanishes where
+{lean}`u` does, is an element $`\Phi` of $`L^q` with $`\|\Phi\| \le \|u\|^{p - 1}` and
+$`\langle u, \Phi \rangle = |u|^p` almost everywhere. -/
 theorem exists_norm_le_rpow_and_ae_eq_rpow_sub_two_smul {q : ℝ≥0∞} [hpq : p.HolderConjugate q]
     (hp : p ≠ ∞) (u : Lp H p μ) :
     ∃ Φ : Lp H q μ, ‖Φ‖ ≤ ‖u‖ ^ (p.toReal - 1) ∧
@@ -459,9 +484,11 @@ theorem exists_norm_le_rpow_and_ae_eq_rpow_sub_two_smul {q : ℝ≥0∞} [hpq : 
     exact inner_ofReal_rpow_sub_two_smul (by linarith) (u x)
 
 variable (𝕜) in
-/-- **An element of the duality set of an `Lᵖ` function.** For `1 ≤ p < ∞` and `u ∈ Lᵖ(μ)`, some
-element `f` of the duality set of `u` is the functional
-`v ↦ ‖u‖ ^ (2 - p) ∫ ⟪|u| ^ (p - 2) u, v⟫ dμ`, where `|u| ^ (p - 2) u` vanishes where `u` does. -/
+/-- *An element of the duality set of an $`L^p` function.* For $`1 \le p < \infty` and
+$`u \in L^p(\mu)`, some element $`f` of the duality set of {lean}`u` is the functional
+$`v \mapsto \|u\|^{2 - p} \int \langle |u|^{p - 2} u, v \rangle \, d\mu`, where $`|u|^{p - 2} u`
+vanishes where {lean}`u` does.
+-/
 theorem exists_mem_dualitySet_apply_eq_integral [Fact (1 ≤ p)] (hp : p ≠ ∞) (u : Lp H p μ) :
     ∃ f ∈ dualitySet 𝕜 u, ∀ v : Lp H p μ, f v = ((‖u‖ ^ (2 - p.toReal) : ℝ) : 𝕜) *
       ∫ x, ⟪((‖u x‖ ^ (p.toReal - 2) : ℝ) : 𝕜) • u x, v x⟫_𝕜 ∂μ := by

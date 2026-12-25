@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential supremum along absolutely continuous measures
 
-Let `ν ≪ μ`. A function essentially bounded for `μ` is essentially bounded for `ν`, with no larger
-essential supremum (`MeasureTheory.eLpNorm_top_mono_ac`, `MeasureTheory.MemLp.mono_ac_top`). At the
-exponent `∞`, an `Lᵖ` seminorm only sees a measure through its null sets.
+Let $`\nu \ll \mu`. A function essentially bounded for $`\mu` is essentially bounded for $`\nu`,
+with no larger essential supremum ({forward}`MeasureTheory.eLpNorm_top_mono_ac`,
+{forward}`MeasureTheory.MemLp.mono_ac_top`). At the exponent $`\infty`, an $`L^p` seminorm only sees
+a measure through its null sets.
 -/
 
 public section
@@ -31,7 +35,8 @@ theorem eLpNorm_top_mono_ac (f : α → E) (h : ν ≪ μ) : eLpNorm f ∞ ν �
     exact eLpNormEssSup_mono_measure f h
   · simp [eLpNorm_of_not_aestronglyMeasurable hf]
 
-/-- An essentially bounded function for `μ` is essentially bounded for every `ν ≪ μ`. -/
+/-- An essentially bounded function for {lean}`μ` is essentially bounded for every $`\nu \ll \mu`.
+-/
 theorem MemLp.mono_ac_top {f : α → E} (hf : MemLp f ∞ μ) (h : ν ≪ μ) : MemLp f ∞ ν :=
   (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 <|
     (eLpNorm_top_mono_ac f h).trans_lt hf.eLpNorm_lt_top

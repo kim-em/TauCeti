@@ -8,22 +8,27 @@ module
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trace against a bounded coefficient field in `Lᵖ`
+# The trace against a bounded coefficient field in $`L^p`
 
-Let `V` be a finite-dimensional inner product space. For an `Lᵖ` field `G` of endomorphisms of
-`V` vanishing off a set `K`, and an almost everywhere strongly measurable coefficient field `A`
-with `‖A x‖ ≤ Λ` on `K`, the trace `tr (A ∘ G)` lies in `Lᵖ` with norm at most
-`dim V * Λ * ‖G‖_{Lᵖ}` (`TauCeti.exists_lp_traceCLM_comp_le`). This applies the pointwise bound
-`‖tr T‖ ≤ dim V * ‖T‖` (`ContinuousLinearMap.norm_traceCLM_le`).
+Let $`V` be a finite-dimensional inner product space. For an $`L^p` field $`G` of endomorphisms of
+$`V` vanishing off a set $`K`, and an almost everywhere strongly measurable coefficient field $`A`
+with $`\|A x\| \le \Lambda` on $`K`, the trace $`tr (A \circ G)` lies in $`L^p` with norm at most
+$`\dim V \cdot \Lambda \cdot \|G\|_{L^p}` ({forward}`TauCeti.exists_lp_traceCLM_comp_le`). This
+applies the pointwise bound $`\|tr T\| \le \dim V \cdot \|T\|`
+({name}`ContinuousLinearMap.norm_traceCLM_le`).
 
 This is how the lower-order terms produced by localizing a non-divergence-form equation
-`tr (A ∘ D²u) = f` with a cutoff are controlled in `Lᵖ`.
+$`tr (A \circ D^2u) = f` with a cutoff are controlled in $`L^p`.
 
-For a bounded measurable `A`, the map `G ↦ tr (A ∘ G)` is moreover a bounded operator
-`Lᵖ(V →L V) → Lᵖ` (`TauCeti.exists_continuousLinearMap_traceCLM_comp`), the principal part of a
-non-divergence-form operator acting on the `Lᵖ` field of Hessians of `W^{2,p}` functions.
+For a bounded measurable $`A`, the map $`G \mapsto tr (A \circ G)` is moreover a bounded operator
+$`L^p(V \to L V) \to L^p` ({forward}`TauCeti.exists_continuousLinearMap_traceCLM_comp`), the
+principal part of a non-divergence-form operator acting on the $`L^p` field of Hessians of
+$`W^{2,p}` functions.
 -/
 
 public section
@@ -36,10 +41,11 @@ open scoped ENNReal
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- **The trace against a bounded coefficient field is bounded in `Lᵖ`.** Let `G` be an `Lᵖ` field
-of endomorphisms of `V` vanishing off a set `K`, and let `A` be an almost everywhere strongly
-measurable field of endomorphisms with `‖A x‖ ≤ Λ` almost everywhere on `K`. Then `tr (A ∘ G)`
-lies in `Lᵖ`, with norm at most `dim V * Λ * ‖G‖`. -/
+/-- *The trace against a bounded coefficient field is bounded in $`L^p`.* Let {lean}`G` be an $`L^p`
+field of endomorphisms of {lean}`V` vanishing off a set {lean}`K`, and let {lean}`A` be an almost
+everywhere strongly measurable field of endomorphisms with $`\|A x\| \le \Lambda` almost everywhere
+on {lean}`K`. Then $`tr (A \circ G)` lies in $`L^p`, with norm at most
+$`\dim V \cdot \Lambda \cdot \|G\|`. -/
 theorem exists_lp_traceCLM_comp_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {p : ℝ≥0∞} {K : Set α} {A : α → V →L[𝕜] V} {Λ : ℝ}
     (hA : AEStronglyMeasurable A μ) (hAΛ : ∀ᵐ x ∂μ, x ∈ K → ‖A x‖ ≤ Λ) (G : Lp (V →L[𝕜] V) p μ)
@@ -64,9 +70,10 @@ theorem exists_lp_traceCLM_comp_le {α : Type*} [MeasurableSpace α] {μ : Measu
   exact ⟨hmem.toLp _, hmem.coeFn_toLp, Lp.norm_le_mul_norm_of_ae_le_mul
     (by filter_upwards [hmem.coeFn_toLp, hle] with x h1 h2; rwa [h1])⟩
 
-/-- **The trace against a bounded coefficient field is a bounded operator on `Lᵖ`.** For an almost
-everywhere strongly measurable field `A` of endomorphisms of `V` with `‖A x‖ ≤ Λ` almost everywhere,
-`G ↦ tr (A ∘ G)` is a continuous linear map from `Lᵖ` fields of endomorphisms of `V` to `Lᵖ`. -/
+/-- *The trace against a bounded coefficient field is a bounded operator on $`L^p`.* For an almost
+everywhere strongly measurable field {lean}`A` of endomorphisms of {lean}`V` with
+$`\|A x\| \le \Lambda` almost everywhere, $`G \mapsto tr (A \circ G)` is a continuous linear map
+from $`L^p` fields of endomorphisms of {lean}`V` to $`L^p`. -/
 theorem exists_continuousLinearMap_traceCLM_comp {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)] {A : α → V →L[𝕜] V} {Λ : ℝ}
     (hA : AEStronglyMeasurable A μ) (hAΛ : ∀ᵐ x ∂μ, ‖A x‖ ≤ Λ) :

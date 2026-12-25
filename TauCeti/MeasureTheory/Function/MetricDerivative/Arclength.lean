@@ -11,35 +11,41 @@ public import TauCeti.MeasureTheory.Function.MetricDerivative.Variation
 public import TauCeti.Topology.MetricSpace.Arclength.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousSubstitution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric speed, the derivative and the arclength factorization
 
-Let `V` be a finite-dimensional real normed space and let `γ : ℝ → V` be absolutely continuous
-on `[a, b]`. Its metric derivative is `‖γ'‖ₑ` almost everywhere on `[a, b]`, as for any curve of
-bounded variation (`BoundedVariationOn.ae_metricDerivative_eq_enorm_deriv`). Write
-`s(t) = variationOnFromTo γ (Icc a b) a t` for its cumulative arclength and
-`c = naturalParameterization γ (Icc a b) a` for its unit-speed reparametrization, so that
-`γ = c ∘ s` on `[a, b]` (`LocallyBoundedVariationOn.naturalParameterization_variationOnFromTo`).
+Let $`V` be a finite-dimensional real normed space and let $`\gamma : \mathbb{R} \to V` be
+absolutely continuous on $`[a, b]`. Its metric derivative is $`\|\gamma'\|_e` almost everywhere on
+$`[a, b]`, as for any curve of bounded variation
+({name}`BoundedVariationOn.ae_metricDerivative_eq_enorm_deriv`). Write $`s(t) =`
+{name}`variationOnFromTo` $`(\gamma, [a, b], a, t)` for its cumulative arclength and $`c =`
+{name}`naturalParameterization` $`(\gamma, [a, b], a)` for its unit-speed reparametrization, so that
+$`\gamma = c \circ s` on $`[a, b]`
+({name}`LocallyBoundedVariationOn.naturalParameterization_variationOnFromTo`).
 
-* `s'(t) = ‖γ'(t)‖` at almost every `t ∈ [a, b]`
-  (`AbsolutelyContinuousOnInterval.ae_deriv_variationOnFromTo_eq_norm_deriv`): the inequality
-  `s' ≥ ‖γ'‖` holds pointwise almost everywhere, and both sides integrate to the length of `γ`.
-* For almost every `t ∈ [a, b]` with `γ'(t) ≠ 0`, `c` is differentiable at `s(t)` with
-  `‖c'(s(t))‖ = 1` and `γ'(t) = ‖γ'(t)‖ c'(s(t))`
-  (`AbsolutelyContinuousOnInterval.ae_deriv_eq_norm_smul_deriv_naturalParameterization`). The
-  chain rule for the monotone change of parameter `s` gives `γ' = s' · c' ∘ s` almost
-  everywhere, and the times `t` with `s'(t) > 0` at which `s(t)` is a bad point of `c` form a null
-  set, because the image under `s` of `s'(t) dt` on `[a, b]` is Lebesgue measure on the length
-  interval.
-* `γ(t) − γ(a) = ∫_0^{s(t)} c'` for every `t ∈ [a, b]`
-  (`AbsolutelyContinuousOnInterval.sub_eq_integral_deriv_naturalParameterization`).
+* $`s'(t) = \|\gamma'(t)\|` at almost every $`t \in [a, b]`
+  ({forward}`AbsolutelyContinuousOnInterval.ae_deriv_variationOnFromTo_eq_norm_deriv`): the
+  inequality $`s' \ge \|\gamma'\|` holds pointwise almost everywhere, and both sides integrate to
+  the length of $`\gamma`.
+* For almost every $`t \in [a, b]` with $`\gamma'(t) \ne 0`, $`c` is differentiable at $`s(t)` with
+  $`\|c'(s(t))\| = 1` and $`\gamma'(t) = \|\gamma'(t)\| c'(s(t))`
+  ({forward}`AbsolutelyContinuousOnInterval.ae_deriv_eq_norm_smul_deriv_naturalParameterization`).
+  The chain rule for the monotone change of parameter $`s` gives $`\gamma' = s' \cdot c' \circ s`
+  almost everywhere, and the times $`t` with $`s'(t) > 0` at which $`s(t)` is a bad point of $`c`
+  form a null set, because the image under $`s` of $`s'(t)\, dt` on $`[a, b]` is Lebesgue measure on
+  the length interval.
+* $`\gamma(t) - \gamma(a) = \int_0^{s(t)} c'` for every $`t \in [a, b]`
+  ({forward}`AbsolutelyContinuousOnInterval.sub_eq_integral_deriv_naturalParameterization`).
 
-No inverse of `s` is used: `s` is constant where `γ` pauses.
+No inverse of $`s` is used: $`s` is constant where $`\gamma` pauses.
 
 ## References
 
-* L. Ambrosio, N. Gigli, G. Savaré, *Gradient Flows*, second edition, §1.1 (metric derivative
+* L. Ambrosio, N. Gigli, G. Savaré, _Gradient Flows_, second edition, §1.1 (metric derivative
   and arclength reparametrization).
 -/
 
@@ -53,9 +59,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- **The derivative of the arclength.** For a curve absolutely continuous on `[a, b]`, the
-cumulative arclength `s(t) = variationOnFromTo γ (Icc a b) a t` has derivative `‖γ'(t)‖` at almost
-every `t ∈ [a, b]`. -/
+/-- *The derivative of the arclength.* For a curve absolutely continuous on $`[a, b]`, the
+cumulative arclength $`s(t) =` {name}`variationOnFromTo` $`(\gamma, [a, b], a, t)` has derivative
+$`\|\gamma'(t)\|` at almost every $`t \in [a, b]`. -/
 theorem ae_deriv_variationOnFromTo_eq_norm_deriv (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∀ᵐ t, t ∈ Icc a b → deriv (variationOnFromTo γ (Icc a b) a) t = ‖deriv γ t‖ := by
   rcases lt_or_ge b a with hba | hab
@@ -95,10 +101,10 @@ theorem ae_deriv_variationOnFromTo_eq_norm_deriv (hγ : AbsolutelyContinuousOnIn
   filter_upwards [(ae_restrict_iff' measurableSet_Ioc).1 hzero, volume.ae_ne a] with t ht hta hmem
   exact sub_eq_zero.1 (ht ⟨lt_of_le_of_ne hmem.1 (Ne.symm hta), hmem.2⟩)
 
-/-- **The arclength factorization of the derivative.** Let `γ` be absolutely continuous on
-`[a, b]`, with cumulative arclength `s` and natural parameterization `c`. At almost every
-`t ∈ [a, b]` with `γ'(t) ≠ 0`, `c` is differentiable at `s(t)`, `‖c'(s(t))‖ = 1` and
-`γ'(t) = ‖γ'(t)‖ c'(s(t))`. -/
+/-- *The arclength factorization of the derivative.* Let {lean}`γ` be absolutely continuous on
+$`[a, b]`, with cumulative arclength $`s` and natural parameterization $`c`. At almost every
+$`t \in [a, b]` with $`\gamma'(t) \ne 0`, $`c` is differentiable at $`s(t)`, $`\|c'(s(t))\| = 1` and
+$`\gamma'(t) = \|\gamma'(t)\| c'(s(t))`. -/
 theorem ae_deriv_eq_norm_smul_deriv_naturalParameterization
     (hγ : AbsolutelyContinuousOnInterval γ a b) :
     ∀ᵐ t, t ∈ Icc a b → deriv γ t ≠ 0 →
@@ -146,9 +152,9 @@ theorem ae_deriv_eq_norm_smul_deriv_naturalParameterization
   simp only [N, mem_ofPred_eq, not_not] at hgood
   exact ⟨hgood.1, hgood.2, hderiv.trans (by rw [hst hmem])⟩
 
-/-- **The fundamental theorem of calculus for the arclength factorization.** For a curve `γ`
-absolutely continuous on `[a, b]`, with cumulative arclength `s` and natural parameterization `c`,
-`γ(t) − γ(a) = ∫_0^{s(t)} c'` for every `t ∈ [a, b]`. -/
+/-- *The fundamental theorem of calculus for the arclength factorization.* For a curve {lean}`γ`
+absolutely continuous on $`[a, b]`, with cumulative arclength $`s` and natural parameterization
+$`c`, $`\gamma(t) - \gamma(a) = \int_0^{s(t)} c'` for every $`t \in [a, b]`. -/
 theorem sub_eq_integral_deriv_naturalParameterization
     (hγ : AbsolutelyContinuousOnInterval γ a b) {t : ℝ} (ht : t ∈ Icc a b) :
     γ t - γ a = ∫ u in 0..variationOnFromTo γ (Icc a b) a t,

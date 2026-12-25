@@ -9,79 +9,89 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
 public import TauCeti.MeasureTheory.Function.Lp.LeftTranslation
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.InnerRegular
 public import TauCeti.MeasureTheory.Group.ModularCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Right translation on `Lᵖ` of a locally compact group
+# Right translation on $`L^p` of a locally compact group
 
-Let `μ` be a regular left Haar measure on a locally compact group `G`, and write
-`c = MeasureTheory.Measure.modularCharacter`, so that `∫ f (x * g) dμ = c(g) ∫ f dμ`. Right
-translation `x ↦ x * g` scales `‖·‖_p ^ p` by `c(g)`, so the weighted right translation
+Let $`\mu` be a regular left Haar measure on a locally compact group $`G`, and write $`c` =
+{name}`MeasureTheory.Measure.modularCharacter`, so that
+$`\int f(x \cdot g)\, d\mu = c(g) \int f\, d\mu`. Right translation $`x \mapsto x \cdot g` scales
+$`\|\cdot\|_p^p` by $`c(g)`, so the weighted right translation
 
-```text
+```
 (R_g f)(x) = c(g⁻¹)^(1/p) • f (x * g),        R_g R_h = R_(g * h),
 ```
 
-is an isometry of `Lᵖ`, with the convention `1/∞ = 0`. On `L¹` it is `f ↦ c(g⁻¹) • f (· * g)`.
-Unlike left translation, it is not given by a measure-preserving map unless `G` is unimodular.
+is an isometry of $`L^p`, with the convention $`1/\infty = 0`. On $`L^1` it is
+$`f \mapsto c(g^{-1}) \cdot f(\,\cdot\, g)`. Unlike left translation, it is not given by a
+measure-preserving map unless $`G` is unimodular.
 
-We obtain it by conjugating left translation with the *modular inversion*
+We obtain it by conjugating left translation with the _modular inversion_
 
-```text
+```
 (J f)(x) = c(x)^(1/p) • f x⁻¹,
 ```
 
-which is an isometric involution of `Lᵖ` by the inversion formula `μ.inv = μ.withDensity c`.
-Indeed `J L_g J = R_g`, so right translation inherits from left translation the group law and,
-for `p < ∞`, strong continuity: each orbit `g ↦ R_g f` is continuous. By left invariance and
-the inversion formula, the convolution `(h ⋆ k)(x) = ∫ y, h y * k (y⁻¹ * x) dμ` of `L¹`
-functions is `∫ z, k z * c(z) * h (x * z⁻¹) dμ`, an average of the right translates
-`R_(z⁻¹) h` of `h` weighted by `k`. Strong continuity of right translation on `L¹` is therefore
-the input for showing that convolution on the right with kernels concentrated near the
-identity approximates `h`.
+which is an isometric involution of $`L^p` by the inversion formula
+$`\operatorname{inv}(\mu) = \operatorname{withDensity}(\mu, c)`. Indeed $`J L_g J = R_g`, so right
+translation inherits from left translation the group law and, for $`p < \infty`, strong continuity:
+each orbit $`g \mapsto R_g f` is continuous. By left invariance and the inversion formula, the
+convolution $`(h \star k)(x) = \int h(y)\, k(y^{-1} x)\, d\mu(y)` of $`L^1` functions is
+$`\int k(z)\, c(z)\, h(x z^{-1})\, d\mu(z)`, an average of the right translates $`R_{z^{-1}} h` of
+$`h` weighted by $`k`. Strong continuity of right translation on $`L^1` is therefore the input for
+showing that convolution on the right with kernels concentrated near the identity approximates $`h`.
 
-No σ-finiteness of `μ` and no countability of `G` is assumed.
+No σ-finiteness of $`\mu` and no countability of $`G` is assumed.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.modularInversion μ p 𝕜`: the isometric involution
-  `f ↦ (x ↦ c(x)^(1/p) • f x⁻¹)` of `Lp E p μ`.
-* `MeasureTheory.Lp.rightTranslation μ p 𝕜`: right translation `g ↦ R_g` on `Lp E p μ`, as a
-  group homomorphism to linear isometry equivalences.
+* {forward}`MeasureTheory.Lp.modularInversion` μ p 𝕜: the isometric involution
+  $`f \mapsto (x \mapsto c(x)^{1/p} \cdot f x^{-1})` of {name}`MeasureTheory.Lp` E p μ.
+* {forward}`MeasureTheory.Lp.rightTranslation` μ p 𝕜: right translation $`g \mapsto R_g` on
+  {name}`MeasureTheory.Lp` E p μ, as a group homomorphism to linear isometry equivalences.
 
 ## Main results
 
-* `TauCeti.eLpNorm_modularCharacter_rpow_smul_comp_inv`: the weighted inversion preserves
-  the `Lᵖ` seminorm.
-* `MeasureTheory.Lp.coeFn_modularInversion`, `MeasureTheory.Lp.coeFn_rightTranslation`: the
-  pointwise formulas, almost everywhere.
-* `MeasureTheory.Lp.modularInversion_modularInversion`: the modular inversion is an involution.
-* `MeasureTheory.Lp.modularInversion_star`: the modular inversion commutes with pointwise `star`.
-* `MeasureTheory.Lp.leftTranslation_rightTranslation`: left and right translations commute.
-* `MeasureTheory.Lp.modularInversion_le_modularInversion_iff`,
-  `MeasureTheory.Lp.rightTranslation_le_rightTranslation_iff`: the modular inversion and right
-  translation are order automorphisms of real `Lᵖ`.
-* `MeasureTheory.Lp.integral_modularInversion`, `MeasureTheory.Lp.integral_rightTranslation`: on
-  `L¹` they preserve the integral.
-* `MeasureTheory.Lp.modularInversion_star`, `MeasureTheory.Lp.rightTranslation_star`: modular
-  inversion and right translation commute with pointwise `star`.
-* `MeasureTheory.Lp.modularInversion_ofRealCLM_compLp`: modular inversion commutes with coercing
-  a real `Lᵖ` function into an `RCLike` field.
-* `MeasureTheory.Lp.modularInversion_toL1`: on `L¹`, the modular inversion of a compactly
-  supported continuous function is the class of `x ↦ c(x) • f x⁻¹`.
-* `MeasureTheory.Lp.continuous_rightTranslation_apply`: right translation is strongly continuous
-  for `p < ∞`, so `R_(g⁻¹) f → f` as `g → 1` (`MeasureTheory.Lp.tendsto_rightTranslation_inv`).
-* `MeasureTheory.Lp.integrable_smul_rightTranslation_inv`: for `1 ≤ p < ∞`, the weighted orbit
-  `z ↦ k z • R_(z⁻¹) h` of `h ∈ Lᵖ` is integrable for an integrable scalar weight `k`.
-* `MeasureTheory.eLpNorm_comp_mul_right_of_regular`: the unweighted right translate satisfies
-  `‖f (· * g)‖_p = c(g)^(1/p) ‖f‖_p`.
-* `MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_right_sub_of_regular`: `‖f (· * g) - f‖_p → 0`
-  as `g → 1`, for `1 ≤ p < ∞`.
+* {forward}`TauCeti.eLpNorm_modularCharacter_rpow_smul_comp_inv`: the weighted inversion preserves
+  the $`L^p` seminorm.
+* {forward}`MeasureTheory.Lp.coeFn_modularInversion`,
+  {forward}`MeasureTheory.Lp.coeFn_rightTranslation`: the pointwise formulas, almost everywhere.
+* {forward}`MeasureTheory.Lp.modularInversion_modularInversion`: the modular inversion is an
+  involution.
+* {forward}`MeasureTheory.Lp.modularInversion_star`: the modular inversion commutes with pointwise
+  {name}`star`.
+* {forward}`MeasureTheory.Lp.leftTranslation_rightTranslation`: left and right translations commute.
+* {forward}`MeasureTheory.Lp.modularInversion_le_modularInversion_iff`,
+  {forward}`MeasureTheory.Lp.rightTranslation_le_rightTranslation_iff`: the modular inversion and
+  right translation are order automorphisms of real $`L^p`.
+* {forward}`MeasureTheory.Lp.integral_modularInversion`,
+  {forward}`MeasureTheory.Lp.integral_rightTranslation`: on $`L^1` they preserve the integral.
+* {forward}`MeasureTheory.Lp.modularInversion_star`,
+  {forward}`MeasureTheory.Lp.rightTranslation_star`: modular inversion and right translation commute
+  with pointwise {name}`star`.
+* {forward}`MeasureTheory.Lp.modularInversion_ofRealCLM_compLp`: modular inversion commutes with
+  coercing a real $`L^p` function into an {name}`RCLike` field.
+* {forward}`MeasureTheory.Lp.modularInversion_toL1`: on $`L^1`, the modular inversion of a compactly
+  supported continuous function is the class of $`x \mapsto c(x) \cdot f x^{-1}`.
+* {forward}`MeasureTheory.Lp.continuous_rightTranslation_apply`: right translation is strongly
+  continuous for $`p < \infty`, so $`R_{g^{-1}} f \to f` as $`g \to 1`
+  ({forward}`MeasureTheory.Lp.tendsto_rightTranslation_inv`).
+* {forward}`MeasureTheory.Lp.integrable_smul_rightTranslation_inv`: for $`1 \le p < \infty`, the
+  weighted orbit $`z \mapsto k z \cdot R_{z^{-1}} h` of $`h \in L^p` is integrable for an integrable
+  scalar weight $`k`.
+* {forward}`MeasureTheory.eLpNorm_comp_mul_right_of_regular`: the unweighted right translate
+  satisfies $`\|f(\,\cdot\, g)\|_p = c(g)^{1/p} \|f\|_p`.
+* {forward}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_right_sub_of_regular`:
+  $`\|f(\,\cdot\, g) - f\|_p \to 0` as $`g \to 1`, for $`1 \le p < \infty`.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, §§2.4–2.5, for the modular function
-  and the continuity of translations in `Lᵖ`.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix A.3.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, §§2.4–2.5, for the modular function
+  and the continuity of translations in $`L^p`.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix A.3.
 -/
 
 public section
@@ -97,8 +107,8 @@ variable {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace MeasureTheory
 
-/-- The weighted inversion `x ↦ c(x)^r • f x⁻¹` of an almost everywhere strongly measurable
-function is almost everywhere strongly measurable. -/
+/-- The weighted inversion $`x \mapsto c(x)^r \cdot f x^{-1}` of an almost everywhere strongly
+measurable function is almost everywhere strongly measurable. -/
 theorem AEStronglyMeasurable.modularCharacter_rpow_smul_comp_inv {f : G → E}
     (hf : AEStronglyMeasurable f μ) (r : ℝ) :
     AEStronglyMeasurable (fun x => (modularCharacter x : ℝ) ^ r • f x⁻¹) μ :=
@@ -108,22 +118,23 @@ theorem AEStronglyMeasurable.modularCharacter_rpow_smul_comp_inv {f : G → E}
 end MeasureTheory
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- The weighted inversion `x ↦ c(x) • f x⁻¹` of a continuous function is continuous. -/
+/-- The weighted inversion $`x \mapsto c(x) \cdot f x^{-1}` of a continuous function is continuous.
+-/
 theorem Continuous.modularCharacter_smul_comp_inv {f : G → E} (hf : Continuous f) :
     Continuous fun x => (modularCharacter x : ℝ) • f x⁻¹ :=
   (NNReal.continuous_coe.comp continuous_modularCharacter).smul (hf.comp continuous_inv)
 
 omit [MeasurableSpace G] [BorelSpace G] in
-/-- The weighted inversion `x ↦ c(x) • f x⁻¹` of a compactly supported function is compactly
-supported. -/
+/-- The weighted inversion $`x \mapsto c(x) \cdot f x^{-1}` of a compactly supported function is
+compactly supported. -/
 theorem HasCompactSupport.modularCharacter_smul_comp_inv {f : G → E}
     (hf : HasCompactSupport f) : HasCompactSupport fun x => (modularCharacter x : ℝ) • f x⁻¹ :=
   (hf.comp_homeomorph (Homeomorph.inv G)).smul_left (f := fun x => (modularCharacter x : ℝ))
 
 namespace TauCeti
 
-/-- The weighted inversion `x ↦ c(x)^(1/p) • f x⁻¹` preserves the `Lᵖ` seminorm of an almost
-everywhere strongly measurable function, for a regular Haar measure. -/
+/-- The weighted inversion $`x \mapsto c(x)^{1/p} \cdot f x^{-1}` preserves the $`L^p` seminorm of
+an almost everywhere strongly measurable function, for a regular Haar measure. -/
 theorem eLpNorm_modularCharacter_rpow_smul_comp_inv {f : G → E}
     (hf : AEStronglyMeasurable f μ) :
     eLpNorm (fun x => (modularCharacter x : ℝ) ^ p.toReal⁻¹ • f x⁻¹) p μ = eLpNorm f p μ := by
@@ -161,8 +172,8 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- The weighted inversion `x ↦ c(x)^(1/p) • f x⁻¹` of an `Lᵖ` function is in `Lᵖ`, for a regular
-Haar measure and a nonzero exponent. -/
+/-- The weighted inversion $`x \mapsto c(x)^{1/p} \cdot f x^{-1}` of an $`L^p` function is in
+$`L^p`, for a regular Haar measure and a nonzero exponent. -/
 theorem MemLp.modularCharacter_rpow_smul_comp_inv {f : G → E} (hp : p ≠ 0) (hf : MemLp f p μ) :
     MemLp (fun x => (modularCharacter x : ℝ) ^ p.toReal⁻¹ • f x⁻¹) p μ :=
   (memLp_iff_eLpNorm_of_ne_zero hp).2 <|
@@ -210,9 +221,9 @@ private theorem modularInversionₗ_involutive :
       with x h h'
     rw [h, h', inv_inv, smul_smul, modularCharacter_rpow_mul_inv, one_smul]
 
-/-- The **modular inversion** `(J f)(x) = c(x)^(1/p) • f x⁻¹` on `Lp E p μ` for a regular Haar
-measure `μ`, where `c` is the modular character and `1/∞ = 0`. It is a linear isometric
-involution. -/
+/-- The *modular inversion* $`(J f)(x) = c(x)^{1/p} \cdot f x^{-1}` on {lean}`Lp E p μ` for a
+regular Haar measure {lean}`μ`, where $`c` is the modular character and $`1/\infty = 0`. It is a
+linear isometric involution. -/
 def modularInversion : Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ where
   toLinearEquiv := .ofInvolutive (modularInversionₗ μ p 𝕜) (modularInversionₗ_involutive μ p 𝕜)
   norm_map' f := by
@@ -222,7 +233,8 @@ def modularInversion : Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ where
 
 variable {μ p 𝕜}
 
-/-- The modular inversion `J f` is almost everywhere the function `x ↦ c(x)^(1/p) • f x⁻¹`. -/
+/-- The modular inversion $`J f` is almost everywhere the function
+$`x \mapsto c(x)^{1/p} \cdot f x^{-1}`. -/
 theorem coeFn_modularInversion (f : Lp E p μ) :
     modularInversion μ p 𝕜 f =ᵐ[μ] fun x => (modularCharacter x : ℝ) ^ p.toReal⁻¹ • f x⁻¹ :=
   coeFn_modularInversionₗ μ p 𝕜 f
@@ -249,10 +261,10 @@ theorem modularInversion_mul_self :
 
 variable (μ p 𝕜)
 
-/-- Right translation `g ↦ R_g` on `Lp E p μ` for a regular Haar measure `μ`, where
-`(R_g f)(x) = c(g⁻¹)^(1/p) • f (x * g)`, `c` is the modular character and `1/∞ = 0`, as a group
-homomorphism to linear isometry equivalences. It is the conjugate `J L_g J` of left translation
-by the modular inversion `J`. -/
+/-- Right translation $`g \mapsto R_g` on {lean}`Lp E p μ` for a regular Haar measure {lean}`μ`,
+where $`(R_g f)(x) = c(g^{-1})^{1/p} \cdot f(x \cdot g)`, $`c` is the modular character and
+$`1/\infty = 0`, as a group homomorphism to linear isometry equivalences. It is the conjugate
+$`J L_g J` of left translation by the modular inversion $`J`. -/
 def rightTranslation : G →* (Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ) :=
   (MulAut.conj (modularInversion μ p 𝕜)).toMonoidHom.comp (leftTranslation μ p 𝕜)
 
@@ -264,8 +276,8 @@ theorem rightTranslation_apply (g : G) (f : Lp E p μ) :
       modularInversion μ p 𝕜 (leftTranslation μ p 𝕜 g (modularInversion μ p 𝕜 f)) := by
   simp [rightTranslation, MulAut.conj_apply]
 
-/-- The right translate `R_g f` is almost everywhere the function
-`x ↦ c(g⁻¹)^(1/p) • f (x * g)`. -/
+/-- The right translate $`R_g f` is almost everywhere the function
+$`x \mapsto c(g^{-1})^{1/p} \cdot f(x \cdot g)`. -/
 theorem coeFn_rightTranslation (g : G) (f : Lp E p μ) :
     rightTranslation μ p 𝕜 g f =ᵐ[μ]
       fun x => (modularCharacter g⁻¹ : ℝ) ^ p.toReal⁻¹ • f (x * g) := by
@@ -282,7 +294,7 @@ theorem coeFn_rightTranslation (g : G) (f : Lp E p μ) :
   rw [map_mul, NNReal.coe_mul, Real.mul_rpow (by positivity) (by positivity), mul_left_comm,
     modularCharacter_rpow_mul_inv, mul_one]
 
-/-- The inverse of right translation by `g` is right translation by `g⁻¹`. -/
+/-- The inverse of right translation by {lean}`g` is right translation by $`g^{-1}`. -/
 @[simp]
 theorem rightTranslation_symm (g : G) :
     (rightTranslation μ p 𝕜 g).symm = rightTranslation μ p 𝕜 (E := E) g⁻¹ := by
@@ -301,7 +313,7 @@ theorem leftTranslation_rightTranslation (g h : G) (f : Lp E p μ) :
         (coeFn_leftTranslation (𝕜 := 𝕜) h f)] with x h₁ h₂ h₃ h₄
     rw [h₁, h₂, h₃, h₄, mul_assoc]
 
-/-- Right translation is monotone on real `Lᵖ`. -/
+/-- Right translation is monotone on real $`L^p`. -/
 theorem rightTranslation_mono (g : G) {f f' : Lp ℝ p μ} (h : f ≤ f') :
     rightTranslation μ p ℝ g f ≤ rightTranslation μ p ℝ g f' := by
   rw [← coeFn_le] at h ⊢
@@ -310,14 +322,14 @@ theorem rightTranslation_mono (g : G) {f f' : Lp ℝ p μ} (h : f ≤ f') :
   rw [hx, hx']
   exact smul_le_smul_of_nonneg_left hle (by positivity)
 
-/-- Right translation is an order automorphism of real `Lᵖ`. -/
+/-- Right translation is an order automorphism of real $`L^p`. -/
 @[simp]
 theorem rightTranslation_le_rightTranslation_iff {g : G} {f f' : Lp ℝ p μ} :
     rightTranslation μ p ℝ g f ≤ rightTranslation μ p ℝ g f' ↔ f ≤ f' := by
   refine ⟨fun h => ?_, rightTranslation_mono g⟩
   simpa [← rightTranslation_symm] using rightTranslation_mono (μ := μ) g⁻¹ h
 
-/-- The modular inversion is monotone on real `Lᵖ`. -/
+/-- The modular inversion is monotone on real $`L^p`. -/
 theorem modularInversion_mono {f f' : Lp ℝ p μ} (h : f ≤ f') :
     modularInversion μ p ℝ f ≤ modularInversion μ p ℝ f' := by
   rw [← coeFn_le] at h ⊢
@@ -326,13 +338,14 @@ theorem modularInversion_mono {f f' : Lp ℝ p μ} (h : f ≤ f') :
   rw [hx, hx']
   exact smul_le_smul_of_nonneg_left hle (by positivity)
 
-/-- The modular inversion is an order automorphism of real `Lᵖ`. -/
+/-- The modular inversion is an order automorphism of real $`L^p`. -/
 @[simp]
 theorem modularInversion_le_modularInversion_iff {f f' : Lp ℝ p μ} :
     modularInversion μ p ℝ f ≤ modularInversion μ p ℝ f' ↔ f ≤ f' :=
   ⟨fun h => by simpa using modularInversion_mono h, modularInversion_mono⟩
 
-/-- The modular inversion on `L¹` preserves the integral: `∫ x, c(x) • f x⁻¹ dμ = ∫ f dμ`. -/
+/-- The modular inversion on $`L^1` preserves the integral:
+$`\int c(x) \cdot f(x^{-1})\, d\mu(x) = \int f\, d\mu`. -/
 @[simp]
 theorem integral_modularInversion (f : Lp E 1 μ) :
     ∫ x, modularInversion μ 1 𝕜 f x ∂μ = ∫ x, f x ∂μ := by
@@ -342,8 +355,8 @@ theorem integral_modularInversion (f : Lp E 1 μ) :
   simp only [inv_inv, smul_smul, modularCharacter_mul_inv, one_smul] at h
   simpa using h
 
-/-- The modular inversion of the `L¹` class of a compactly supported continuous function `f` is the
-class of `x ↦ c(x) • f x⁻¹`. -/
+/-- The modular inversion of the $`L^1` class of a compactly supported continuous function {lean}`f`
+is the class of $`x \mapsto c(x) \cdot f x^{-1}`. -/
 theorem modularInversion_toL1 {f : G → E} (hfc : Continuous f) (hfs : HasCompactSupport f) :
     modularInversion μ 1 𝕜 ((hfc.integrable_of_hasCompactSupport (μ := μ) hfs).toL1 f) =
       (hfc.modularCharacter_smul_comp_inv.integrable_of_hasCompactSupport
@@ -358,9 +371,9 @@ theorem modularInversion_toL1 {f : G → E} (hfc : Continuous f) (hfs : HasCompa
   rw [h₁, h₃, h₂]
   simp
 
-/-- Right translation on `L¹` preserves the integral: the weight `c(g⁻¹)` of
-`(R_g f)(x) = c(g⁻¹) • f (x * g)` compensates the factor `c(g)` by which right translation scales
-the integral. -/
+/-- Right translation on $`L^1` preserves the integral: the weight $`c(g^{-1})` of
+$`(R_g(f))(x) = c(g^{-1}) \cdot f(x \cdot g)` compensates the factor $`c(g)` by which right
+translation scales the integral. -/
 @[simp]
 theorem integral_rightTranslation (g : G) (f : Lp E 1 μ) :
     ∫ x, rightTranslation μ 1 𝕜 g f x ∂μ = ∫ x, f x ∂μ := by
@@ -368,8 +381,8 @@ theorem integral_rightTranslation (g : G) (f : Lp E 1 μ) :
   rw [integral_congr_ae (coeFn_rightTranslation g f)]
   simp [integral_smul, integral_mul_right_eq_modularCharacter_smul_of_regular, smul_smul, hc]
 
-/-- **Right translation is strongly continuous** on `Lᵖ` for `p < ∞`: every orbit map
-`g ↦ R_g f` is continuous. -/
+/-- *Right translation is strongly continuous* on $`L^p` for $`p < \infty`: every orbit map
+$`g \mapsto R_g f` is continuous. -/
 theorem continuous_rightTranslation_apply (hp : p ≠ ∞) (f : Lp E p μ) :
     Continuous fun g : G => rightTranslation μ p 𝕜 g f := by
   have : Fact (p ≠ ∞) := ⟨hp⟩
@@ -378,22 +391,23 @@ theorem continuous_rightTranslation_apply (hp : p ≠ ∞) (f : Lp E p μ) :
     ((DomMulAct.continuous_mk.comp continuous_inv).smul continuous_const)
 
 open Topology in
-/-- The right translates `R_(g⁻¹) f` tend to `f` in `Lᵖ` as `g → 1`, for `p < ∞`. -/
+/-- The right translates $`R_{g^{-1}} f` tend to {lean}`f` in $`L^p` as $`g \to 1`, for
+$`p < \infty`. -/
 theorem tendsto_rightTranslation_inv (hp : p ≠ ∞) (f : Lp E p μ) :
     Tendsto (fun g : G => rightTranslation μ p 𝕜 g⁻¹ f) (𝓝 1) (𝓝 f) := by
   simpa only [Function.comp_def, inv_one, map_one, LinearIsometryEquiv.coe_one, id_eq]
     using ((continuous_rightTranslation_apply (𝕜 := 𝕜) hp f).comp continuous_inv).tendsto 1
 
-/-- For an integrable scalar weight `k : G → 𝕜` and `h ∈ Lᵖ(G, μ; E)` (`1 ≤ p < ∞`), the weighted
-right-translate orbit `z ↦ k z • R_(z⁻¹) h` is `μ`-integrable; on `L¹(G, μ; 𝕜)` its integral is
-the convolution `h ⋆ k`. -/
+/-- For an integrable scalar weight $`k : G \to \mathbb{k}` and $`h \in L^p(G, \mu; E)`
+($`1 \le p < \infty`), the weighted right-translate orbit $`z \mapsto k z \cdot R_{z^{-1}} h` is
+{lean}`μ`-integrable; on $`L^1(G, \mu; \Bbbk)` its integral is the convolution $`h \star k`. -/
 theorem integrable_smul_rightTranslation_inv (hp : p ≠ ∞) {k : G → 𝕜} (hk : Integrable k μ)
     (h : Lp E p μ) :
     Integrable (fun z => k z • rightTranslation μ p 𝕜 z⁻¹ h) μ :=
   hk.smul_bdd_of_continuous ‖h‖ ((continuous_rightTranslation_apply (𝕜 := 𝕜) hp h).comp
     continuous_inv) (.of_forall fun _ => (LinearIsometryEquiv.norm_map _ _).le)
 
-/-- Modular inversion commutes with pointwise `star` on `Lᵖ`. -/
+/-- Modular inversion commutes with pointwise {name}`star` on $`L^p`. -/
 theorem modularInversion_star [StarAddMonoid E] [NormedStarGroup E] [StarModule ℝ E]
     (f : Lp E p μ) :
     modularInversion μ p 𝕜 (star f) = star (modularInversion μ p 𝕜 f) := by
@@ -404,7 +418,7 @@ theorem modularInversion_star [StarAddMonoid E] [NormedStarGroup E] [StarModule 
     coeFn_modularInversion (𝕜 := 𝕜) f] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, Pi.star_apply, h₃, Pi.star_apply, h₄, star_smul, star_trivial (_ : ℝ)]
 
-/-- Right translation commutes with pointwise `star` on `Lᵖ`. -/
+/-- Right translation commutes with pointwise {name}`star` on $`L^p`. -/
 theorem rightTranslation_star [StarAddMonoid E] [NormedStarGroup E] [StarModule ℝ E]
     (g : G) (f : Lp E p μ) :
     rightTranslation μ p 𝕜 g (star f) = star (rightTranslation μ p 𝕜 g f) := by
@@ -415,7 +429,8 @@ end Lp
 
 namespace Lp
 
-/-- Modular inversion commutes with coercing a real `Lᵖ` function into an `RCLike` field `𝕜`. -/
+/-- Modular inversion commutes with coercing a real $`L^p` function into an {name}`RCLike` field
+{lean}`𝕜`. -/
 theorem modularInversion_ofRealCLM_compLp {𝕜 : Type*} [RCLike 𝕜] [Fact (1 ≤ p)]
     (k : Lp ℝ p μ) :
     modularInversion μ p 𝕜 ((RCLike.ofRealCLM : ℝ →L[ℝ] 𝕜).compLp k) =
@@ -430,8 +445,8 @@ theorem modularInversion_ofRealCLM_compLp {𝕜 : Type*} [RCLike 𝕜] [Fact (1 
 end Lp
 
 omit [NormedSpace ℝ E] in
-/-- The unweighted right translate `f (· * g)` has `Lᵖ` seminorm `c(g)^(1/p) ‖f‖_p`, where `c` is
-the modular character, for every function and every exponent. -/
+/-- The unweighted right translate $`f(\cdot \cdot g)` has $`L^p` seminorm $`c(g)^{1/p} \|f\|_p`,
+where $`c` is the modular character, for every function and every exponent. -/
 @[simp]
 theorem eLpNorm_comp_mul_right_of_regular (f : G → E) (g : G) (p : ℝ≥0∞) :
     eLpNorm (fun x => f (x * g)) p μ =
@@ -444,8 +459,8 @@ theorem eLpNorm_comp_mul_right_of_regular (f : G → E) (g : G) (p : ℝ≥0∞)
   exact h.symm
 
 omit [NormedSpace ℝ E] in
-/-- If right translation by `g` rescales `μ` by at most a finite scalar `c`, then the unweighted
-right translate of an `Lᵖ` function is in `Lᵖ`. -/
+/-- If right translation by {lean}`g` rescales {lean}`μ` by at most a finite scalar {lean}`c`, then
+the unweighted right translate of an $`L^p` function is in $`L^p`. -/
 theorem MemLp.comp_mul_right_of_map_le {G E : Type*} [Mul G] [MeasurableSpace G]
     [MeasurableMul G] [NormedAddCommGroup E] {μ : Measure G} {p : ℝ≥0∞} {f : G → E}
     (hf : MemLp f p μ) {g : G} {c : ℝ≥0} (hμ : μ.map (· * g) ≤ (c : ℝ≥0∞) • μ) :
@@ -454,23 +469,24 @@ theorem MemLp.comp_mul_right_of_map_le {G E : Type*} [Mul G] [MeasurableSpace G]
     (measurable_mul_const g).aemeasurable
 
 omit [NormedSpace ℝ E] in
-/-- The unweighted right translate of an `Lᵖ` function is in `Lᵖ`. -/
+/-- The unweighted right translate of an $`L^p` function is in $`L^p`. -/
 theorem MemLp.comp_mul_right_of_regular {f : G → E} (hf : MemLp f p μ) (g : G) :
     MemLp (fun x => f (x * g)) p μ :=
   hf.comp_mul_right_of_map_le (map_right_mul_eq_modularCharacter_smul_of_regular μ g).le
 
 omit [NormedSpace ℝ E] in
-/-- A function is in `Lᵖ` exactly when its unweighted right translate is. -/
+/-- A function is in $`L^p` exactly when its unweighted right translate is. -/
 theorem memLp_comp_mul_right_iff_of_regular {f : G → E} (g : G) :
     MemLp (fun x => f (x * g)) p μ ↔ MemLp f p μ :=
   ⟨fun h => by simpa [mul_assoc] using h.comp_mul_right_of_regular g⁻¹,
     fun h => h.comp_mul_right_of_regular g⟩
 
 open Topology in
-/-- The unweighted right translates of an `Lᵖ` function converge to it in `Lᵖ` for
-`1 ≤ p < ∞`: `‖f (· * g) - f‖_p → 0` as `g → 1`. This is the counterpart for a regular left
-Haar measure of `MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub` in
-`TauCeti/MeasureTheory/Function/Lp/Translation.lean`. -/
+/-- The unweighted right translates of an $`L^p` function converge to it in $`L^p` for
+$`1 \le p < \infty`: $`\|f(\,\cdot\, g) - f\|_p \to 0` as $`g \to 1`. This is the counterpart for a
+regular left Haar measure of
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Translation")}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_add_sub`
+in {module -checked}`TauCeti.MeasureTheory.Function.Lp.Translation`. -/
 theorem MemLp.tendsto_eLpNorm_comp_mul_right_sub_of_regular {f : G → E} (hf : MemLp f p μ)
     (hp₁ : 1 ≤ p) (hp : p ≠ ∞) :
     Tendsto (fun g => eLpNorm (fun x => f (x * g) - f x) p μ) (𝓝 1) (𝓝 0) := by

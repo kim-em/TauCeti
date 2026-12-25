@@ -11,35 +11,42 @@ public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.MeasureTheory.Function.LpSeminorm.AeEq
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subsequences converging in `Lᵖ` on compact subsets
+# Subsequences converging in $`L^p` on compact subsets
 
-Let `Ω` be an open subset of a second-countable locally compact Hausdorff space. If a sequence of
-functions is relatively compact in `Lᵖ(K)` for every compact `K ⊆ Ω`, then a single subsequence
-converges in `Lᵖ(K)` for every such `K`, to the restrictions of one function `v`
-(`TauCeti.exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure`). This is the diagonal
-argument which turns compactness on each compact subset into sequential compactness in
-`Lᵖ_loc(Ω)`, as used by compactness theorems for Sobolev and bounded variation functions.
+Let $`\Omega` be an open subset of a second-countable locally compact Hausdorff space. If a sequence
+of functions is relatively compact in $`L^p(K)` for every compact $`K \subseteq \Omega`, then a
+single subsequence converges in $`L^p(K)` for every such $`K`, to the restrictions of one function
+$`v` ({forward}`TauCeti.exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure`). This is the
+diagonal argument which turns compactness on each compact subset into sequential compactness in
+$`L^p_{\mathrm{loc}}(\Omega)`, as used by compactness theorems for Sobolev and bounded variation
+functions.
 
-The subsequence is extracted at once from the countable product of the spaces `Lᵖ(L m)` over a
-compact exhaustion `L` of `Ω`, a product which is first countable, so that its compact subsets
-are sequentially compact. The limits on the sets `L m` agree almost everywhere where they
+The subsequence is extracted at once from the countable product of the spaces $`L^p(L m)` over a
+compact exhaustion $`L` of $`\Omega`, a product which is first countable, so that its compact
+subsets are sequentially compact. The limits on the sets $`L(m)` agree almost everywhere where they
 overlap, and are glued along the exhaustion
-(`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`).
+({name}`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`).
 
 ## Main results
 
-* `TauCeti.exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure`: a sequence relatively compact
-  in `Lᵖ(K)` for every compact `K ⊆ Ω` has a subsequence converging in `Lᵖ_loc(Ω)`.
-* `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`: the same for
-  `p = 1`, with the convergence written as set integrals and a locally integrable limit.
-* `TauCeti.exists_subseq_ae_tendsto_of_tendsto_setLIntegral_enorm_sub`: in a σ-compact space, a
-  sequence converging in `L¹_loc` has an almost everywhere convergent subsequence.
-* `TauCeti.ae_norm_le_of_tendsto_setLIntegral_enorm_sub`: an almost everywhere bound on the norms
-  passes to a limit in `L¹_loc`.
-* `TauCeti.tendsto_setAverage_of_tendsto_setLIntegral_enorm_sub`: convergence in `L¹_loc` gives
-  convergence of the averages over every set contained in a compact subset of the domain.
+* {forward}`TauCeti.exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure`: a sequence relatively
+  compact in $`L^p(K)` for every compact $`K \subseteq \Omega` has a subsequence converging in
+  $`L^p_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure`: the same for
+  $`p = 1`, with the convergence written as set integrals and a locally integrable limit.
+* {forward}`TauCeti.exists_subseq_ae_tendsto_of_tendsto_setLIntegral_enorm_sub`: in a σ-compact
+  space, a sequence converging in $`L^1_{\mathrm{loc}}` has an almost everywhere convergent
+  subsequence.
+* {forward}`TauCeti.ae_norm_le_of_tendsto_setLIntegral_enorm_sub`: an almost everywhere bound on the
+  norms passes to a limit in $`L^1_{\mathrm{loc}}`.
+* {forward}`TauCeti.tendsto_setAverage_of_tendsto_setLIntegral_enorm_sub`: convergence in
+  $`L^1_{\mathrm{loc}}` gives convergence of the averages over every set contained in a compact
+  subset of the domain.
 -/
 
 public section
@@ -55,10 +62,11 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {F : Type*} [Topologic
   [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X] [OpensMeasurableSpace X]
   [NormedAddCommGroup F] {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Set X} {u : ℕ → X → F}
 
-/-- **Sequential compactness in `Lᵖ_loc`.** Let `Ω` be open, and let `u n` be a sequence of
-functions in `Lᵖ(K)` for every compact `K ⊆ Ω` whose classes form a relatively compact subset of
-`Lᵖ(K)` for every such `K`. Then there are a function `v`, in `Lᵖ(K)` for every compact `K ⊆ Ω`,
-and a subsequence `u ∘ φ` converging to `v` in `Lᵖ(K)` for every compact `K ⊆ Ω`. -/
+/-- *Sequential compactness in $`L^p_{\mathrm{loc}}`.* Let {lean}`Ω` be open, and let $`u(n)` be a
+sequence of functions in $`L^p(K)` for every compact $`K \subseteq \Omega` whose classes form a
+relatively compact subset of $`L^p(K)` for every such $`K`. Then there are a function $`v`, in
+$`L^p(K)` for every compact $`K \subseteq \Omega`, and a subsequence $`u \circ \varphi` converging
+to $`v` in $`L^p(K)` for every compact $`K \subseteq \Omega`. -/
 theorem exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure (hΩ : IsOpen Ω)
     (hu : ∀ n K, IsCompact K → K ⊆ Ω → MemLp (u n) p (μ.restrict K))
     (hcpt : ∀ K, IsCompact K → K ⊆ Ω →
@@ -106,10 +114,11 @@ theorem exists_subseq_tendsto_eLpNorm_sub_of_isCompact_closure (hΩ : IsOpen Ω)
       _ = eLpNorm (u (φ j) - ⇑(a m)) p (μ.restrict (L m)) :=
           eLpNorm_congr_ae (EventuallyEq.rfl.sub (hva m))
 
-/-- **Sequential compactness in `L¹_loc`, with set integrals.** Let `Ω` be open, and let `u n` be
-a sequence of functions integrable on every compact `K ⊆ Ω` whose classes form a relatively
-compact subset of `L¹(K)` for every such `K`. Then there are a function `v`, locally integrable on
-`Ω`, and a subsequence `u ∘ φ` with `∫_K ‖u (φ j) - v‖ → 0` for every compact `K ⊆ Ω`. -/
+/-- *Sequential compactness in $`L^1_{\mathrm{loc}}`, with set integrals.* Let {lean}`Ω` be open,
+and let $`u(n)` be a sequence of functions integrable on every compact $`K \subseteq \Omega` whose
+classes form a relatively compact subset of $`L^1(K)` for every such $`K`. Then there are a function
+$`v`, locally integrable on {lean}`Ω`, and a subsequence $`u \circ \varphi` with
+$`\int_K \|u(\varphi(j)) - v\| \to 0` for every compact $`K \subseteq \Omega`. -/
 theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure (hΩ : IsOpen Ω)
     (hu : ∀ n K, IsCompact K → K ⊆ Ω → IntegrableOn (u n) K μ)
     (hcpt : ∀ K, IsCompact K → K ⊆ Ω →
@@ -127,9 +136,9 @@ theorem exists_subseq_tendsto_setLIntegral_enorm_sub_of_isCompact_closure (hΩ :
   simp only [Pi.sub_apply]
 
 omit [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X] [OpensMeasurableSpace X] in
-/-- **Convergence in `L¹_loc` gives an almost everywhere convergent subsequence.** In a σ-compact
-space, if `∫_K ‖u n - v‖ → 0` for every compact `K`, then a subsequence of `u n` converges to `v`
-almost everywhere. -/
+/-- *Convergence in $`L^1_{\mathrm{loc}}` gives an almost everywhere convergent subsequence.* In a
+σ-compact space, if $`\int_K \|u n - v\| \to 0` for every compact $`K`, then a subsequence of
+$`u(n)` converges to {lean}`v` almost everywhere. -/
 theorem exists_subseq_ae_tendsto_of_tendsto_setLIntegral_enorm_sub [SigmaCompactSpace X]
     {v : X → F} (hu : ∀ n, AEStronglyMeasurable (u n) μ) (hv : AEStronglyMeasurable v μ)
     (hlim : ∀ K, IsCompact K → Tendsto (fun n => ∫⁻ x in K, ‖u n x - v x‖ₑ ∂μ) atTop (𝓝 0)) :
@@ -165,9 +174,9 @@ theorem exists_subseq_ae_tendsto_of_tendsto_setLIntegral_enorm_sub [SigmaCompact
   rwa [iUnion_compactCovering, Measure.restrict_univ] at h
 
 omit [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X] [OpensMeasurableSpace X] in
-/-- **An almost everywhere bound passes to limits in `L¹_loc`.** In a σ-compact space, if
-`‖u n x‖ ≤ Λ` almost everywhere for every `n` and `∫_K ‖u n - v‖ → 0` for every compact `K`, then
-`‖v x‖ ≤ Λ` almost everywhere. -/
+/-- *An almost everywhere bound passes to limits in $`L^1_{\mathrm{loc}}`.* In a σ-compact space, if
+$`\|u n x\| \le \Lambda` almost everywhere for every $`n` and $`\int_K \|u n - v\| \to 0` for every
+compact $`K`, then $`\|v x\| \le \Lambda` almost everywhere. -/
 theorem ae_norm_le_of_tendsto_setLIntegral_enorm_sub [SigmaCompactSpace X] {v : X → F}
     (hu : ∀ n, AEStronglyMeasurable (u n) μ) (hv : AEStronglyMeasurable v μ) {Λ : ℝ}
     (hΛ : ∀ n, ∀ᵐ x ∂μ, ‖u n x‖ ≤ Λ)
@@ -177,9 +186,10 @@ theorem ae_norm_le_of_tendsto_setLIntegral_enorm_sub [SigmaCompactSpace X] {v : 
   filter_upwards [hφ, ae_all_iff.2 fun j => hΛ (φ j)] with x hx hxΛ
   exact le_of_tendsto' hx.norm hxΛ
 
-/-- **Averages converge under convergence in `L¹_loc`.** If `f i → g` in `L¹_loc(U)`, that is,
-`∫⁻ x in K, ‖f i x - g x‖ₑ ∂μ → 0` for every compact `K ⊆ U`, then the averages of `f i` over any
-set `s` contained in a compact subset of `U` converge to the average of `g` over `s`. -/
+/-- *Averages converge under convergence in $`L^1_{\mathrm{loc}}`.* If $`f i \to g` in
+$`L^1_{\mathrm{loc}}(U)`, that is, $`\int^{-}_{x \in K} \|f(i, x) - g(x)\|_e \, \partial\mu \to 0`
+for every compact $`K \subseteq U`, then the averages of $`f(i)` over any set {lean}`s` contained in
+a compact subset of {lean}`U` converge to the average of {lean}`g` over {lean}`s`. -/
 theorem tendsto_setAverage_of_tendsto_setLIntegral_enorm_sub {Y E : Type*} [TopologicalSpace Y]
     [MeasurableSpace Y] {ν : Measure Y} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
     {l : Filter ι} {f : ι → Y → E} {g : Y → E} {U K s : Set Y}

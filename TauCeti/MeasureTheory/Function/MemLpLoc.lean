@@ -19,59 +19,63 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `Lᵖ` classes
+# Local $`L^p` classes
 
-`TauCeti.MemLpLoc p U f μ` says that `f` lies in `Lᵖ(μ)` on every compact subset of `U`. It is the
-order-zero local class underlying local Sobolev classes: no integrability at infinity or near the
-boundary of `U` is asserted, only on compact sets inside `U`. When `U` is not open, those compact
-sets may reach its boundary, as for half-discs in the plane. The measure is an auto-parameter
-defaulting to `volume`, as for `MeasureTheory.MemLp`. Strong measurability is part of membership,
-since `MeasureTheory.MemLp` includes it, so for a Banach-valued `f` the class is the Bochner one.
+{forward_lean}`TauCeti.MemLpLoc p U f μ` says that $`f` lies in $`L^p(\mu)` on every compact
+subset of $`U`. It is the order-zero local class underlying local Sobolev classes: no integrability
+at infinity or near the boundary of $`U` is asserted, only on compact sets inside $`U`. When $`U` is
+not open, those compact sets may reach its boundary, as for half-discs in the plane. The measure is
+an auto-parameter defaulting to {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, as for
+{name}`MeasureTheory.MemLp`. Strong measurability is part of membership, since
+{name}`MeasureTheory.MemLp` includes it, so for a Banach-valued $`f` the class is the Bochner one.
 
-This file supplies the basic API for every source with a measure: restriction to smaller sets,
-a.e. strong measurability on locally closed sets, almost-everywhere and setwise
-congruence, linearity, finite-basis coordinate testing (`Module.Basis.memLpLoc_iff`),
-continuous-linear composition, multiplication by continuous
-factors (with extension by zero for factors supported in `U`, and global `Lᵖ` membership for
-compactly supported ones), composition of local `Lᵖ` operator families with continuous ones,
-Hölder's inequality on compact sets (`TauCeti.MemLpLoc.clm_apply`), decreasing the integrability
-exponent, and comparison with local integrability. A locally `Lᵖ` function vanishing off a compact
-subset of `U` is globally `Lᵖ`. Continuous functions, open half-space indicators
-(`StrongDual.memLpLoc_indicator_pos`), and more generally a.e.-strongly measurable functions
-bounded near every point of `U`, are locally `Lᵖ` for every exponent, as is the extension by zero
-of a function bounded near every point of `U` on a measurable subset
-(`TauCeti.memLpLoc_indicator_of_forall_eventually_norm_le`). On a regular space
-the class is local and satisfies the sheaf condition on open covers (`TauCeti.memLpLoc_iff_locally`,
-`TauCeti.memLpLoc_iff_forall_inter`, `TauCeti.memLpLoc_iSup_iff`). On an open set,
+This file supplies the basic API for every source with a measure: restriction to smaller sets, a.e.
+strong measurability on locally closed sets, almost-everywhere and setwise congruence, linearity,
+finite-basis coordinate testing ({forward}`Module.Basis.memLpLoc_iff`), continuous-linear
+composition, multiplication by continuous factors (with extension by zero for factors supported in
+$`U`, and global $`L^p` membership for compactly supported ones), composition of local $`L^p`
+operator families with continuous ones, Hölder's inequality on compact sets
+({forward}`TauCeti.MemLpLoc.clm_apply`), decreasing the integrability exponent, and comparison with
+local integrability. A locally $`L^p` function vanishing off a compact subset of $`U` is globally
+$`L^p`. Continuous functions, open half-space indicators
+({forward}`StrongDual.memLpLoc_indicator_pos`), and more generally a.e.-strongly measurable
+functions bounded near every point of $`U`, are locally $`L^p` for every exponent, as is the
+extension by zero of a function bounded near every point of $`U` on a measurable subset
+({forward}`TauCeti.memLpLoc_indicator_of_forall_eventually_norm_le`). On a regular space the class
+is local and satisfies the sheaf condition on open covers ({forward}`TauCeti.memLpLoc_iff_locally`,
+{forward}`TauCeti.memLpLoc_iff_forall_inter`, {forward}`TauCeti.memLpLoc_iSup_iff`). On an open set,
 membership is detected on the open subsets with compact closure inside it, and on a ball of a proper
-metric space on the smaller concentric balls (`TauCeti.memLpLoc_ball_iff`); with `1 ≤ p` a locally
-`Lᵖ` function agrees almost everywhere with its precise representative.
+metric space on the smaller concentric balls ({forward}`TauCeti.memLpLoc_ball_iff`); with $`1 \le p`
+a locally $`L^p` function agrees almost everywhere with its precise representative.
 
-Membership for `μ` passes to every measure bounded by a finite multiple of `μ`
-(`TauCeti.MemLpLoc.of_measure_le_smul`, `TauCeti.memLpLoc_smul_measure_iff`), and it does not
-change when `μ` is restricted to `U` (`TauCeti.memLpLoc_restrict_iff`) or reweighted by a density
-continuous and positive on `U` (`TauCeti.memLpLoc_withDensity_iff`): such a density is bounded
-above and below by positive constants on each compact subset of `U`. Two additive Haar
-measures on a locally compact group
-are proportional on every compact set, so the class does not depend on the choice of Haar
-measure (`TauCeti.memLpLoc_iff_of_isAddHaarMeasure`). Compact sets correspond under a
-homeomorphism, which carries the class for `μ` to the class for the image measure
-(`Homeomorph.memLpLoc_comp_iff`). More generally, a partial homeomorphism `e` carries the class of
-its source for `μ` to the class of its target for the image measure `(μ.restrict e.source).map e`
-(`PartialHomeomorph.memLpLoc_source_iff`); its target need not be open, as for charts of
-manifolds with boundary. Almost everywhere measurability on the source transports in the same
-way when the source and target are measurable
-(`PartialHomeomorph.aemeasurable_restrict_source_iff`). Since the image of an additive Haar
+Membership for $`\mu` passes to every measure bounded by a finite multiple of $`\mu`
+({forward}`TauCeti.MemLpLoc.of_measure_le_smul`, {forward}`TauCeti.memLpLoc_smul_measure_iff`), and
+it does not change when $`\mu` is restricted to $`U` ({forward}`TauCeti.memLpLoc_restrict_iff`) or
+reweighted by a density continuous and positive on $`U`
+({forward}`TauCeti.memLpLoc_withDensity_iff`): such a density is bounded above and below by positive
+constants on each compact subset of $`U`. Two additive Haar measures on a locally compact group are
+proportional on every compact set, so the class does not depend on the choice of Haar measure
+({forward}`TauCeti.memLpLoc_iff_of_isAddHaarMeasure`). Compact sets correspond under a
+homeomorphism, which carries the class for $`\mu` to the class for the image measure
+({forward}`Homeomorph.memLpLoc_comp_iff`). More generally, a partial homeomorphism $`e` carries the
+class of its source for $`\mu` to the class of its target for the image measure
+$`e_*(\mu|_{\operatorname{source}(e)})` ({forward}`PartialHomeomorph.memLpLoc_source_iff`); its
+target need not be open, as for charts of manifolds with boundary. Almost everywhere measurability
+on the source transports in the same way when the source and target are measurable
+({forward}`PartialHomeomorph.aemeasurable_restrict_source_iff`). Since the image of an additive Haar
 measure under a continuous linear equivalence is an additive Haar measure, a continuous linear
-equivalence `E ≃L[ℝ] E₁` onto a finite-dimensional space carries the class of `E₁` to that of
-`E` for any choice of Haar measures (`ContinuousLinearEquiv.memLpLoc_comp_right_iff`). Thus the
-class on a finite-dimensional space needs no inner product or preferred basis.
+equivalence from $`E` to $`E_1` onto a finite-dimensional space carries the class of $`E_1` to that
+of $`E` for any choice of Haar measures ({forward}`ContinuousLinearEquiv.memLpLoc_comp_right_iff`).
+Thus the class on a finite-dimensional space needs no inner product or preferred basis.
 
-Local `Lᵖ` membership on `V` pulls back along the first projection to `V × Y` for a product with
-a measure finite on compact sets (`TauCeti.MemLpLoc.comp_fst`); the case `p = 1` is
-`MeasureTheory.LocallyIntegrableOn.comp_fst`.
+Local $`L^p` membership on $`V` pulls back along the first projection to $`V \times Y` for a product
+with a measure finite on compact sets ({forward}`TauCeti.MemLpLoc.comp_fst`); the case $`p = 1` is
+{name}`MeasureTheory.LocallyIntegrableOn.comp_fst`.
 -/
 
 public noncomputable section
@@ -87,22 +91,22 @@ variable {X F G : Type*} [TopologicalSpace X] [MeasurableSpace X]
   [NormedAddCommGroup F] [NormedAddCommGroup G]
   {μ ν : Measure X} {p q : ℝ≥0∞} {U V : Set X} {f g : X → F}
 
-/-- A function is locally `Lᵖ` on `U` when it belongs to `Lᵖ` on every compact subset of `U`.
-When `U` is not open, those compact subsets may reach its boundary. -/
+/-- A function is locally $`L^p` on {lean}`U` when it belongs to $`L^p` on every compact subset of
+{lean}`U`. When {lean}`U` is not open, those compact subsets may reach its boundary. -/
 def MemLpLoc (p : ℝ≥0∞) (U : Set X) (f : X → F) (μ : Measure X := by volume_tac) : Prop :=
   ∀ K : Set X, K ⊆ U → IsCompact K → MemLp f p (μ.restrict K)
 
-/-- Local `Lᵖ` membership is characterized by `Lᵖ` membership on every compact subset. -/
+/-- Local $`L^p` membership is characterized by $`L^p` membership on every compact subset. -/
 theorem memLpLoc_iff : MemLpLoc p U f μ ↔
     ∀ K : Set X, K ⊆ U → IsCompact K → MemLp f p (μ.restrict K) := Iff.rfl
 
-/-- Local `Lᵖ` membership restricts to any smaller set. -/
+/-- Local $`L^p` membership restricts to any smaller set. -/
 theorem MemLpLoc.mono_set (hf : MemLpLoc p U f μ) (hVU : V ⊆ U) : MemLpLoc p V f μ :=
   fun K hK hc => hf K (hK.trans hVU) hc
 
 /-- On a locally closed subset of a locally compact second-countable space (in particular on every
-open or closed subset), local `Lᵖ` membership implies almost-everywhere strong measurability on the
-subset, for every exponent `p : ℝ≥0∞`. -/
+open or closed subset), local $`L^p` membership implies almost-everywhere strong measurability on
+the subset, for every exponent $`p : \mathbb{R}\ge0\infty`. -/
 theorem MemLpLoc.aestronglyMeasurable_restrict [LocallyCompactSpace X] [SecondCountableTopology X]
     (hf : MemLpLoc p U f μ) (hU : IsLocallyClosed U) :
     AEStronglyMeasurable f (μ.restrict U) := by
@@ -125,78 +129,80 @@ theorem MemLpLoc.aestronglyMeasurable_restrict [LocallyCompactSpace X] [SecondCo
     ((hKc x.val).inter_right hZ)).aestronglyMeasurable.mono_measure
     (Measure.restrict_mono hsub le_rfl)
 
-/-- Local `Lᵖ` membership on `U` gives `Lᵖ` membership on every set whose closure is compact and
-contained in `U`. -/
+/-- Local $`L^p` membership on {lean}`U` gives $`L^p` membership on every set whose closure is
+compact and contained in {lean}`U`. -/
 theorem MemLpLoc.memLp_restrict_of_isCompact_closure (hf : MemLpLoc p U f μ) {W : Set X}
     (hWc : IsCompact (closure W)) (hWU : closure W ⊆ U) : MemLp f p (μ.restrict W) :=
   (hf _ hWU hWc).mono_measure (Measure.restrict_mono subset_closure le_rfl)
 
-/-- A function that is `Lᵖ` on `U` is locally `Lᵖ` there. -/
+/-- A function that is $`L^p` on {lean}`U` is locally $`L^p` there. -/
 theorem _root_.MeasureTheory.MemLp.memLpLoc (hf : MemLp f p (μ.restrict U)) :
     MemLpLoc p U f μ :=
   fun _ hK _ => hf.mono_measure (Measure.restrict_mono hK le_rfl)
 
-/-- A function that is `Lᵖ` on a set `W` is locally `Lᵖ` on every set `U` contained in `W` up to a
-null set, including on compact subsets of `U` that leave `W`. -/
+/-- A function that is $`L^p` on a set {lean}`W` is locally $`L^p` on every set {lean}`U` contained
+in {lean}`W` up to a null set, including on compact subsets of {lean}`U` that leave {lean}`W`. -/
 theorem _root_.MeasureTheory.MemLp.memLpLoc_of_ae_le {W : Set X}
     (hf : MemLp f p (μ.restrict W)) (hUW : U ≤ᵐ[μ] W) : MemLpLoc p U f μ :=
   memLpLoc_iff.2 fun _ hK _ => hf.mono_measure
     (Measure.restrict_mono_ae ((Filter.EventuallySubset.of_subset hK).trans hUW))
 
-/-- Domination almost everywhere on `U` by a locally `Lᵖ` function preserves local `Lᵖ`
-membership, for a function almost everywhere strongly measurable on `U`. -/
+/-- Domination almost everywhere on {lean}`U` by a locally $`L^p` function preserves local $`L^p`
+membership, for a function almost everywhere strongly measurable on {lean}`U`. -/
 theorem MemLpLoc.of_le (hg : MemLpLoc p U g μ) {h : X → G}
     (hh : AEStronglyMeasurable h (μ.restrict U)) (hhg : ∀ᵐ x ∂μ.restrict U, ‖h x‖ ≤ ‖g x‖) :
     MemLpLoc p U h μ := fun K hK hc =>
   (hg K hK hc).of_le (hh.mono_measure (Measure.restrict_mono hK le_rfl))
     (ae_mono (Measure.restrict_mono hK le_rfl) hhg)
 
-/-- Almost-everywhere equality on `U` preserves local `Lᵖ` membership. -/
+/-- Almost-everywhere equality on {lean}`U` preserves local $`L^p` membership. -/
 theorem MemLpLoc.congr_ae (hf : MemLpLoc p U f μ)
     (hfg : f =ᵐ[μ.restrict U] g) : MemLpLoc p U g μ := by
   intro K hK hc
   exact (hf K hK hc).ae_eq (ae_mono (Measure.restrict_mono_set μ hK) hfg)
 
-/-- Local `Lᵖ` membership for `μ` gives it for every measure `ν ≤ c • μ` with `c` finite. -/
+/-- Local $`L^p` membership for {lean}`μ` gives it for every measure $`\nu \le c \cdot \mu` with
+{lean}`c` finite. -/
 theorem MemLpLoc.of_measure_le_smul {c : ℝ≥0∞} (hc : c ≠ ∞) (hνμ : ν ≤ c • μ)
     (hf : MemLpLoc p U f μ) : MemLpLoc p U f ν := fun K hK hKc =>
   (hf K hK hKc).of_measure_le_smul hc <| by
     simpa only [Measure.restrict_smul] using Measure.restrict_mono subset_rfl hνμ
 
-/-- Local `Lᵖ` membership passes to a smaller measure. -/
+/-- Local $`L^p` membership passes to a smaller measure. -/
 theorem MemLpLoc.mono_measure (hνμ : ν ≤ μ) (hf : MemLpLoc p U f μ) : MemLpLoc p U f ν :=
   hf.of_measure_le_smul ENNReal.one_ne_top (by rwa [one_smul])
 
-/-- Multiplying the measure by a finite nonzero constant preserves and reflects `MemLpLoc`. -/
+/-- Multiplying the measure by a finite nonzero constant preserves and reflects {name}`MemLpLoc`. -/
 theorem memLpLoc_smul_measure_iff {c : ℝ≥0∞} (hc₀ : c ≠ 0) (hc : c ≠ ∞) :
     MemLpLoc p U f (c • μ) ↔ MemLpLoc p U f μ :=
   ⟨MemLpLoc.of_measure_le_smul (ENNReal.inv_ne_top.2 hc₀) <| by
       rw [smul_smul, ENNReal.inv_mul_cancel hc₀ hc, one_smul],
     MemLpLoc.of_measure_le_smul hc le_rfl⟩
 
-/-- Restricting the measure to `U` does not change the local `Lᵖ` class of `U`. -/
+/-- Restricting the measure to {lean}`U` does not change the local $`L^p` class of {lean}`U`. -/
 @[simp]
 theorem memLpLoc_restrict_iff : MemLpLoc p U f (μ.restrict U) ↔ MemLpLoc p U f μ := by
   simp only [memLpLoc_iff]
   exact forall₂_congr fun _ hKU ↦ by rw [Measure.restrict_restrict_of_subset hKU]
 
-/-- The zero function belongs to every local `Lᵖ` class. -/
+/-- The zero function belongs to every local $`L^p` class. -/
 @[simp]
 theorem memLpLoc_zero : MemLpLoc p U (0 : X → F) μ := fun _ _ _ => MemLp.zero
 
-/-- Local `Lᵖ` membership is closed under addition. -/
+/-- Local $`L^p` membership is closed under addition. -/
 theorem MemLpLoc.add (hf : MemLpLoc p U f μ) (hg : MemLpLoc p U g μ) :
     MemLpLoc p U (f + g) μ := fun K hK hc => (hf K hK hc).add (hg K hK hc)
 
-/-- Local `Lᵖ` membership is closed under negation. -/
+/-- Local $`L^p` membership is closed under negation. -/
 theorem MemLpLoc.neg (hf : MemLpLoc p U f μ) : MemLpLoc p U (-f) μ :=
   fun K hK hc => (hf K hK hc).neg
 
-/-- Local `Lᵖ` membership is closed under subtraction. -/
+/-- Local $`L^p` membership is closed under subtraction. -/
 theorem MemLpLoc.sub (hf : MemLpLoc p U f μ) (hg : MemLpLoc p U g μ) :
     MemLpLoc p U (f - g) μ := fun K hK hc => (hf K hK hc).sub (hg K hK hc)
 
-/-- A finite sum of locally `Lᵖ` functions is locally `Lᵖ`, without a completeness assumption. -/
+/-- A finite sum of locally $`L^p` functions is locally $`L^p`, without a completeness assumption.
+-/
 theorem MemLpLoc.sum {ι : Type*} (s : Finset ι) {f : ι → X → F}
     (hf : ∀ i ∈ s, MemLpLoc p U (f i) μ) : MemLpLoc p U (fun z => ∑ i ∈ s, f i z) μ := by
   classical
@@ -214,9 +220,9 @@ theorem MemLpLoc.mono_exponent [IsFiniteMeasureOnCompacts μ] (hf : MemLpLoc p U
   have : IsFiniteMeasure (μ.restrict K) := ⟨by simpa using hc.measure_lt_top⟩
   exact (hf K hK hc).mono_exponent hqp
 
-/-- On a locally compact regular space, local `Lᵖ` membership on an open set `Ω` is detected on
-the open subsets `W` whose closure is compact and contained in `Ω`: an `Lᵖ` function on `W`
-agreeing with `f` there suffices. -/
+/-- On a locally compact regular space, local $`L^p` membership on an open set {lean}`Ω` is detected
+on the open subsets $`W` whose closure is compact and contained in {lean}`Ω`: an $`L^p` function on
+$`W` agreeing with {lean}`f` there suffices. -/
 theorem memLpLoc_of_forall_opens [LocallyCompactSpace X] [RegularSpace X] {Ω : Opens X}
     (h : ∀ W : Opens X, IsCompact (closure (W : Set X)) → closure (W : Set X) ⊆ Ω →
       ∃ g : X → F, MemLp g p (μ.restrict (W : Set X)) ∧ g =ᵐ[μ.restrict W] f) :
@@ -230,19 +236,19 @@ section Measurable
 
 variable [OpensMeasurableSpace X] [T2Space X]
 
-/-- Restricting to a subset preserves local `Lᵖ` membership of any function agreeing with the
+/-- Restricting to a subset preserves local $`L^p` membership of any function agreeing with the
 original one on that subset. -/
 theorem MemLpLoc.congr_mono (hf : MemLpLoc p U f μ) (hgf : Set.EqOn g f V) (hVU : V ⊆ U) :
     MemLpLoc p V g μ := fun K hK hc => (hf K (hK.trans hVU) hc).ae_eq <| by
   filter_upwards [ae_restrict_mem hc.measurableSet] with z hz using (hgf (hK hz)).symm
 
-/-- Local `Lᵖ` membership on `U` depends only on the values of the function on `U`. -/
+/-- Local $`L^p` membership on {lean}`U` depends only on the values of the function on {lean}`U`. -/
 theorem MemLpLoc.congr (hf : MemLpLoc p U f μ) (hgf : Set.EqOn g f U) :
     MemLpLoc p U g μ :=
   hf.congr_mono hgf subset_rfl
 
-/-- A locally `Lᵖ` function on `U` that vanishes off a compact set `T ⊆ U` is `Lᵖ` on the whole
-space. -/
+/-- A locally $`L^p` function on {lean}`U` that vanishes off a compact set $`T \subseteq U` is
+$`L^p` on the whole space. -/
 theorem MemLpLoc.memLp_of_forall_notMem_eq_zero (hf : MemLpLoc p U f μ) {T : Set X}
     (hT : IsCompact T) (hTU : T ⊆ U) (h0 : ∀ z ∉ T, f z = 0) : MemLp f p μ := by
   have : T.indicator f = f :=
@@ -250,26 +256,27 @@ theorem MemLpLoc.memLp_of_forall_notMem_eq_zero (hf : MemLpLoc p U f μ) {T : Se
   rw [← this, memLp_indicator_iff_restrict hT.measurableSet.nullMeasurableSet]
   exact hf T hTU hT
 
-/-- A function continuous on `U` is locally `Lᵖ` there, with no global bound required. -/
+/-- A function continuous on {lean}`U` is locally $`L^p` there, with no global bound required. -/
 theorem _root_.ContinuousOn.memLpLoc [IsFiniteMeasureOnCompacts μ] (hf : ContinuousOn f U) :
     MemLpLoc p U f μ :=
   fun _K hK hc => (hf.mono hK).memLp_restrict_of_subset_isCompact
     hc hc.measurableSet subset_rfl p
 
-/-- A continuous function is locally `Lᵖ` on every subset, with no global bound required. -/
+/-- A continuous function is locally $`L^p` on every subset, with no global bound required. -/
 theorem _root_.Continuous.memLpLoc [IsFiniteMeasureOnCompacts μ] (hf : Continuous f) :
     MemLpLoc p U f μ :=
   hf.continuousOn.memLpLoc
 
-/-- Every constant function is locally `Lᵖ` for all exponents, including infinity. -/
+/-- Every constant function is locally $`L^p` for all exponents, including infinity. -/
 @[simp]
 theorem memLpLoc_const [IsFiniteMeasureOnCompacts μ] (c : F) :
     MemLpLoc p U (fun _ => c) μ :=
   continuousOn_const.memLpLoc
 
 open scoped Topology in
-/-- An a.e.-strongly measurable function on `U` that is bounded near every point of `U` is locally
-`Lᵖ` on `U` for every exponent, including infinity: it is bounded on each compact subset. -/
+/-- An a.e.-strongly measurable function on {lean}`U` that is bounded near every point of {lean}`U`
+is locally $`L^p` on {lean}`U` for every exponent, including infinity: it is bounded on each compact
+subset. -/
 theorem memLpLoc_of_forall_eventually_norm_le [IsFiniteMeasureOnCompacts μ]
     (hf : AEStronglyMeasurable f (μ.restrict U)) (hb : ∀ z ∈ U, ∃ M, ∀ᶠ w in 𝓝 z, ‖f w‖ ≤ M) :
     MemLpLoc p U f μ := by
@@ -288,8 +295,9 @@ theorem memLpLoc_of_forall_eventually_norm_le [IsFiniteMeasureOnCompacts μ]
     (ae_restrict_of_forall_mem hK.measurableSet hM)
 
 open scoped Topology in
-/-- A function a.e.-strongly measurable on a measurable subset `V` of `U`, and bounded on `V` near
-every point of `U`, is locally `Lᵖ` on `U` for every exponent once extended by zero off `V`. -/
+/-- A function a.e.-strongly measurable on a measurable subset {lean}`V` of {lean}`U`, and bounded
+on {lean}`V` near every point of {lean}`U`, is locally $`L^p` on {lean}`U` for every exponent once
+extended by zero off {lean}`V`. -/
 theorem memLpLoc_indicator_of_forall_eventually_norm_le [IsFiniteMeasureOnCompacts μ]
     (hV : MeasurableSet V) (hVU : V ⊆ U) (hf : AEStronglyMeasurable f (μ.restrict V))
     (hb : ∀ z ∈ U, ∃ M, ∀ᶠ w in 𝓝[U] z, w ∈ V → ‖f w‖ ≤ M) :
@@ -304,9 +312,9 @@ theorem memLpLoc_indicator_of_forall_eventually_norm_le [IsFiniteMeasureOnCompac
     exact (hw (hVU hwV) hwV).trans (le_max_left _ _)
   · simp [Set.indicator_of_notMem hwV]
 
-/-- **Positive continuous densities.** Reweighting `μ` by a density that is continuous and
-positive on `U` does not change the local `Lᵖ` class of `U`. No bound on the density, or on its
-inverse, is needed on the whole of `U`. -/
+/-- *Positive continuous densities.* Reweighting {lean}`μ` by a density that is continuous and
+positive on {lean}`U` does not change the local $`L^p` class of {lean}`U`. No bound on the density,
+or on its inverse, is needed on the whole of {lean}`U`. -/
 theorem memLpLoc_withDensity_iff {w : X → ℝ} (hw : ContinuousOn w U)
     (hpos : ∀ x ∈ U, 0 < w x) :
     MemLpLoc p U f (μ.withDensity fun x ↦ ENNReal.ofReal (w x)) ↔ MemLpLoc p U f μ := by
@@ -335,7 +343,7 @@ theorem memLpLoc_withDensity_iff {w : X → ℝ} (hw : ContinuousOn w U)
 
 end Measurable
 
-/-- A locally `Lᵖ` function on a locally closed set is locally integrable when `1 ≤ p`.
+/-- A locally $`L^p` function on a locally closed set is locally integrable when $`1 \le p`.
 This supplies the local integrability hypothesis used by the weak-derivative API. -/
 theorem MemLpLoc.locallyIntegrableOn [LocallyCompactSpace X] [IsFiniteMeasureOnCompacts μ]
     (hf : MemLpLoc p U f μ) (hp : 1 ≤ p) (hU : IsLocallyClosed U) :
@@ -343,7 +351,7 @@ theorem MemLpLoc.locallyIntegrableOn [LocallyCompactSpace X] [IsFiniteMeasureOnC
   (locallyIntegrableOn_iff hU).2 fun K hK hc =>
     memLp_one_iff_integrable.1 ((hf.mono_exponent hp) K hK hc)
 
-/-- On a locally closed set, local `L¹` membership is exactly local integrability. -/
+/-- On a locally closed set, local $`L^1` membership is exactly local integrability. -/
 theorem memLpLoc_one_iff_locallyIntegrableOn [LocallyCompactSpace X]
     [IsFiniteMeasureOnCompacts μ] (hU : IsLocallyClosed U) :
     MemLpLoc 1 U f μ ↔ LocallyIntegrableOn f U μ :=
@@ -352,16 +360,16 @@ theorem memLpLoc_one_iff_locallyIntegrableOn [LocallyCompactSpace X]
 
 variable [NormedSpace ℝ F] [NormedSpace ℝ G]
 
-/-- Real scalar multiplication preserves local `Lᵖ` membership. -/
+/-- Real scalar multiplication preserves local $`L^p` membership. -/
 theorem MemLpLoc.const_smul (hf : MemLpLoc p U f μ) (c : ℝ) : MemLpLoc p U (c • f) μ :=
   fun K hK hc => (hf K hK hc).const_smul c
 
-/-- A continuous linear map on the codomain preserves local `Lᵖ` membership. -/
+/-- A continuous linear map on the codomain preserves local $`L^p` membership. -/
 theorem MemLpLoc.clm_comp (hf : MemLpLoc p U f μ) (A : F →L[ℝ] G) :
     MemLpLoc p U (fun z => A (f z)) μ :=
   fun K hK hc => A.comp_memLp' (hf K hK hc)
 
-/-- A continuous linear change of codomain preserves and reflects local `Lᵖ` membership. -/
+/-- A continuous linear change of codomain preserves and reflects local $`L^p` membership. -/
 @[simp]
 theorem _root_.ContinuousLinearEquiv.comp_memLpLoc_iff (e : F ≃L[ℝ] G) :
     MemLpLoc p U (fun z => e (f z)) μ ↔ MemLpLoc p U f μ := by
@@ -371,8 +379,8 @@ theorem _root_.ContinuousLinearEquiv.comp_memLpLoc_iff (e : F ≃L[ℝ] G) :
       h.clm_comp e.symm.toContinuousLinearMap
   · exact fun h => h.clm_comp e.toContinuousLinearMap
 
-/-- Pairing two locally `Lᵖ` fields of continuous linear maps into their product map preserves
-local `Lᵖ` membership. -/
+/-- Pairing two locally $`L^p` fields of continuous linear maps into their product map preserves
+local $`L^p` membership. -/
 theorem MemLpLoc.clm_prod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {A : X → E →L[ℝ] F} {B : X → E →L[ℝ] G} (hA : MemLpLoc p U A μ) (hB : MemLpLoc p U B μ) :
     MemLpLoc p U (fun z => (A z).prod (B z)) μ := by
@@ -383,25 +391,25 @@ theorem MemLpLoc.clm_prod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   funext z
   ext v <;> simp
 
-/-- **Hölder's inequality on compact subsets**, for a Hölder triple `1/r = 1/p + 1/q`: a locally
-`Lᵖ` field of continuous linear maps applied to a locally `L^q` field is locally `Lʳ`. With `p = ∞`
-this covers locally bounded coefficient fields. -/
+/-- *Hölder's inequality on compact subsets*, for a Hölder triple $`1/r = 1/p + 1/q`: a locally
+$`L^p` field of continuous linear maps applied to a locally $`L^q` field is locally $`L^r`. With
+$`p = \infty` this covers locally bounded coefficient fields. -/
 theorem MemLpLoc.clm_apply {A : X → F →L[ℝ] G} {w : X → F} {r : ℝ≥0∞}
     [ENNReal.HolderTriple p q r] (hA : MemLpLoc p U A μ) (hw : MemLpLoc q U w μ) :
     MemLpLoc r U (fun z => A z (w z)) μ :=
   fun K hK hc => (ContinuousLinearMap.id ℝ (F →L[ℝ] G)).memLp_of_bilin r (hA K hK hc) (hw K hK hc)
 
-/-- **Hölder's inequality on compact subsets** with exponent one: a locally `Lᵖ` field of
-continuous linear maps applied to a locally `L^q` field is locally `L¹` when `1/p + 1/q ≤ 1`. -/
+/-- *Hölder's inequality on compact subsets* with exponent one: a locally $`L^p` field of continuous
+linear maps applied to a locally $`L^q` field is locally $`L^1` when $`1/p + 1/q \le 1`. -/
 theorem MemLpLoc.memLpLoc_one_clm_apply [IsFiniteMeasureOnCompacts μ] {A : X → F →L[ℝ] G}
     {w : X → F} (hA : MemLpLoc p U A μ) (hw : MemLpLoc q U w μ) (hpq : p⁻¹ + q⁻¹ ≤ 1) :
     MemLpLoc 1 U (fun z => A z (w z)) μ := by
   have : ENNReal.HolderTriple p q (p⁻¹ + q⁻¹)⁻¹ := ⟨(inv_inv _).symm⟩
   exact (hA.clm_apply hw).mono_exponent (ENNReal.one_le_inv.2 hpq)
 
-/-- **Hölder's inequality on compact subsets**: a locally `Lᵖ` field of continuous linear maps
-applied to a locally `L^q` field is locally integrable on a locally closed set when
-`1/p + 1/q ≤ 1`. -/
+/-- *Hölder's inequality on compact subsets*: a locally $`L^p` field of continuous linear maps
+applied to a locally $`L^q` field is locally integrable on a locally closed set when
+$`1/p + 1/q \le 1`. -/
 theorem MemLpLoc.locallyIntegrableOn_clm_apply [LocallyCompactSpace X]
     [IsFiniteMeasureOnCompacts μ] {A : X → F →L[ℝ] G} {w : X → F}
     (hA : MemLpLoc p U A μ) (hw : MemLpLoc q U w μ) (hpq : p⁻¹ + q⁻¹ ≤ 1)
@@ -412,16 +420,18 @@ section Continuous
 
 variable [OpensMeasurableSpace X] [T2Space X]
 
-/-- Composing a locally `Lᵖ` operator family on the left with one continuous on `U` preserves
-local `Lᵖ` membership, since the continuous factor is bounded on every compact subset of `U`. -/
+/-- Composing a locally $`L^p` operator family on the left with one continuous on {lean}`U`
+preserves local $`L^p` membership, since the continuous factor is bounded on every compact subset of
+{lean}`U`. -/
 theorem MemLpLoc.continuousOn_clm_comp {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {A : X → G →L[ℝ] H} {B : X → F →L[ℝ] G} (hB : MemLpLoc p U B μ) (hA : ContinuousOn A U) :
     MemLpLoc p U (fun z => A z ∘L B z) μ :=
   memLpLoc_iff.2 fun K hKU hK => (memLpLoc_iff.1 hB K hKU hK).clm_comp_of_continuousOn
     (hA.mono hKU) hK hK.measurableSet subset_rfl
 
-/-- Composing a locally `Lᵖ` operator family on the right with one continuous on `U` preserves
-local `Lᵖ` membership, since the continuous factor is bounded on every compact subset of `U`. -/
+/-- Composing a locally $`L^p` operator family on the right with one continuous on {lean}`U`
+preserves local $`L^p` membership, since the continuous factor is bounded on every compact subset of
+{lean}`U`. -/
 theorem MemLpLoc.clm_comp_continuousOn {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {B : X → G →L[ℝ] H} {E : X → F →L[ℝ] G} (hB : MemLpLoc p U B μ) (hE : ContinuousOn E U) :
     MemLpLoc p U (fun z => B z ∘L E z) μ :=
@@ -429,9 +439,9 @@ theorem MemLpLoc.clm_comp_continuousOn {H : Type*} [NormedAddCommGroup H] [Norme
     (memLpLoc_iff.1 hB K hKU hK)
     ((hE.mono hKU).memLp_top_restrict_of_subset_isCompact hK hK.measurableSet subset_rfl)
 
-/-- A continuous compactly supported factor whose support meets the closed set `T` inside `S`
-makes a function in `MemLpLoc 1 S` integrable on `T`, even though `T` may be unbounded or leave
-`S`. -/
+/-- A continuous compactly supported factor whose support meets the closed set {lean}`T` inside
+{lean}`S` makes a function in {name}`MemLpLoc` with exponent $`1` on {lean}`S` integrable on
+{lean}`T`, even though {lean}`T` may be unbounded or leave {lean}`S`. -/
 theorem MemLpLoc.integrableOn_smul {S T : Set X} {h : X → F} (hh : MemLpLoc 1 S h μ)
     {χ : X → ℝ} (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hT : IsClosed T)
     (hχS : tsupport χ ∩ T ⊆ S) : IntegrableOn (fun z => χ z • h z) T μ := by
@@ -444,15 +454,15 @@ theorem MemLpLoc.integrableOn_smul {S T : Set X} {h : X → F} (hh : MemLpLoc 1 
 
 variable [IsFiniteMeasureOnCompacts μ]
 
-/-- A factor continuous on `U` preserves local `Lᵖ` membership on `U`, since it is bounded on
-every compact subset of `U`. -/
+/-- A factor continuous on {lean}`U` preserves local $`L^p` membership on {lean}`U`, since it is
+bounded on every compact subset of {lean}`U`. -/
 theorem MemLpLoc.continuousOn_smul {χ : X → ℝ} (hf : MemLpLoc p U f μ)
     (hχ : ContinuousOn χ U) : MemLpLoc p U (fun z => χ z • f z) μ :=
   memLpLoc_iff.2 fun K hK hc =>
     (memLpLoc_iff.1 (hχ.memLpLoc (p := ⊤) (μ := μ)) K hK hc).smul (memLpLoc_iff.1 hf K hK hc)
 
-/-- A locally `Lᵖ` field of continuous linear maps applied to a map continuous on `U` is locally
-`Lᵖ` on `U`, since the map is bounded on every compact subset of `U`. -/
+/-- A locally $`L^p` field of continuous linear maps applied to a map continuous on {lean}`U` is
+locally $`L^p` on {lean}`U`, since the map is bounded on every compact subset of {lean}`U`. -/
 theorem MemLpLoc.clm_apply_continuousOn {A : X → F →L[ℝ] G} (hA : MemLpLoc p U A μ)
     (hf : ContinuousOn f U) : MemLpLoc p U (fun z => A z (f z)) μ :=
   memLpLoc_iff.2 fun K hK hc =>
@@ -461,9 +471,9 @@ theorem MemLpLoc.clm_apply_continuousOn {A : X → F →L[ℝ] G} (hA : MemLpLoc
       isBoundedBilinearMap_apply.continuous
       (.of_forall fun z => by simpa using (A z).le_opNNNorm (f z))
 
-/-- A continuous factor supported in `U` extends a local `Lᵖ` function on `U` by zero to a local
-`Lᵖ` function on the whole space: on a compact set `K` the product only sees
-`K ∩ tsupport χ`, a compact subset of `U`. -/
+/-- A continuous factor supported in {lean}`U` extends a local $`L^p` function on {lean}`U` by zero
+to a local $`L^p` function on the whole space: on a compact set {lean}`K` the product only sees
+{lean}`K ∩ tsupport χ`, a compact subset of {lean}`U`. -/
 theorem MemLpLoc.continuous_smul_of_tsupport_subset {χ : X → ℝ} (hf : MemLpLoc p U f μ)
     (hχ : Continuous χ) (hsupp : tsupport χ ⊆ U) :
     MemLpLoc p Set.univ (fun z => χ z • f z) μ := by
@@ -477,8 +487,8 @@ theorem MemLpLoc.continuous_smul_of_tsupport_subset {χ : X → ℝ} (hf : MemLp
     Measure.restrict_restrict hcl.measurableSet]
   exact memLpLoc_iff.1 hT _ (Set.inter_subset_left.trans hsupp) (hK.inter_left hcl)
 
-/-- A continuous compactly supported factor supported in `U` turns a locally `Lᵖ` function on `U`
-into a function in `Lᵖ` of the whole space. -/
+/-- A continuous compactly supported factor supported in {lean}`U` turns a locally $`L^p` function
+on {lean}`U` into a function in $`L^p` of the whole space. -/
 theorem MemLpLoc.memLp_smul_of_hasCompactSupport {χ : X → ℝ} (hf : MemLpLoc p U f μ)
     (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hsupp : tsupport χ ⊆ U) :
     MemLp (fun z => χ z • f z) p μ := by
@@ -503,8 +513,8 @@ variable {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   {μ : Measure X} [IsUnifLocDoublingMeasure μ] [IsLocallyFiniteMeasure μ]
   {p : ℝ≥0∞} {f : X → F}
 
-/-- A locally `Lᵖ` function on an open set `Ω`, with `1 ≤ p`, agrees almost everywhere on `Ω` with
-its precise representative. -/
+/-- A locally $`L^p` function on an open set {lean}`Ω`, with $`1 \le p`, agrees almost everywhere on
+{lean}`Ω` with its precise representative. -/
 theorem MemLpLoc.ae_eq_preciseRepresentative {Ω : Opens X} (hp : 1 ≤ p)
     (hu : MemLpLoc p Ω f μ) : f =ᵐ[μ.restrict Ω] preciseRepresentative μ f :=
   ae_eq_restrict_preciseRepresentative Ω.isOpen
@@ -517,8 +527,8 @@ section Ball
 variable {X F : Type*} [MetricSpace X] [ProperSpace X] [MeasurableSpace X]
   [NormedAddCommGroup F] {μ : Measure X} {p : ℝ≥0∞} {f : X → F}
 
-/-- On a proper metric space, local `Lᵖ` membership on a ball `ball c r` is `Lᵖ` membership on
-every smaller concentric ball `ball c R`, `R < r`. -/
+/-- On a proper metric space, local $`L^p` membership on a ball $`\operatorname{ball}(c, r)` is
+$`L^p` membership on every smaller concentric ball $`\operatorname{ball}(c, R)`, $`R < r`. -/
 theorem memLpLoc_ball_iff {c : X} {r : ℝ} :
     MemLpLoc p (Metric.ball c r) f μ ↔ ∀ R < r, MemLp f p (μ.restrict (Metric.ball c R)) := by
   refine ⟨fun hf R hR => hf.memLp_restrict_of_isCompact_closure Metric.isCompact_closure_ball
@@ -535,8 +545,8 @@ variable {G F : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup 
   [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
   [NormedAddCommGroup F] {p : ℝ≥0∞} {U : Set G} {f : G → F}
 
-/-- **Independence of the Haar measure.** Two additive Haar measures on a locally compact group
-are proportional on every compact set, so they define the same local `Lᵖ` classes. -/
+/-- *Independence of the Haar measure.* Two additive Haar measures on a locally compact group
+are proportional on every compact set, so they define the same local $`L^p` classes. -/
 theorem memLpLoc_iff_of_isAddHaarMeasure (μ ν : Measure G) [μ.IsAddHaarMeasure]
     [ν.IsAddHaarMeasure] : MemLpLoc p U f μ ↔ MemLpLoc p U f ν := by
   have key : ∀ (μ ν : Measure G) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure],
@@ -556,8 +566,8 @@ open scoped Topology
 variable {X F : Type*} [TopologicalSpace X] [RegularSpace X] [MeasurableSpace X]
   [NormedAddCommGroup F] {μ : Measure X} {p : ℝ≥0∞} {U : Set X} {f : X → F}
 
-/-- Local `Lᵖ` membership is a local property: it holds on `U` exactly when every point of `U`
-has a neighbourhood within `U` on which it holds. -/
+/-- Local $`L^p` membership is a local property: it holds on {lean}`U` exactly when every point of
+{lean}`U` has a neighbourhood within {lean}`U` on which it holds. -/
 theorem memLpLoc_iff_locally :
     MemLpLoc p U f μ ↔ ∀ x ∈ U, ∃ V ∈ 𝓝[U] x, MemLpLoc p V f μ := by
   refine ⟨fun hf _ _ => ⟨U, self_mem_nhdsWithin, hf⟩,
@@ -570,7 +580,8 @@ theorem memLpLoc_iff_locally :
     memLpLoc_iff.1 hfV _ (fun z hz => hOV ⟨hCO hz.2, hKU hz.1⟩)
       (hK.inter_right hCc)⟩
 
-/-- Local `Lᵖ` membership on `U` can be checked on the traces `U ∩ O i` of an open cover. -/
+/-- Local $`L^p` membership on {lean}`U` can be checked on the traces $`U \cap O i` of an open
+cover. -/
 theorem memLpLoc_iff_forall_inter {ι : Type*} (O : ι → Opens X) (hU : U ⊆ ⋃ i, (O i : Set X)) :
     MemLpLoc p U f μ ↔ ∀ i, MemLpLoc p (U ∩ O i) f μ := by
   refine ⟨fun hf i => hf.mono_set Set.inter_subset_left, fun h => memLpLoc_iff_locally.2 ?_⟩
@@ -578,7 +589,7 @@ theorem memLpLoc_iff_forall_inter {ι : Type*} (O : ι → Opens X) (hU : U ⊆ 
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hU hx)
   exact ⟨U ∩ O i, inter_mem_nhdsWithin U ((O i).isOpen.mem_nhds hi), h i⟩
 
-/-- Local `Lᵖ` membership on the union of open sets is membership on each of them. -/
+/-- Local $`L^p` membership on the union of open sets is membership on each of them. -/
 theorem memLpLoc_iSup_iff {ι : Type*} (V : ι → Opens X) :
     MemLpLoc p (⨆ i, V i : Opens X) f μ ↔ ∀ i, MemLpLoc p (V i) f μ := by
   rw [memLpLoc_iff_forall_inter V (by simp)]
@@ -594,7 +605,7 @@ variable {X Y G : Type*} [MeasurableSpace X] [TopologicalSpace X] [MeasurableSpa
   [TopologicalSpace Y] [NormedAddCommGroup G]
   {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν] [IsFiniteMeasureOnCompacts ν]
 
-/-- Local `Lᵖ` membership on `V` pulls back along the first projection to `V × Y`. -/
+/-- Local $`L^p` membership on {lean}`V` pulls back along the first projection to $`V \times Y`. -/
 theorem MemLpLoc.comp_fst {p : ℝ≥0∞} {f : X → G} {V : Set X} (hf : MemLpLoc p V f μ) :
     MemLpLoc p (Prod.fst ⁻¹' V) (fun x : X × Y ↦ f x.1) (μ.prod ν) := by
   refine memLpLoc_iff.2 fun k hkV hk ↦ ?_
@@ -628,9 +639,9 @@ open Set
 
 variable {s : Set X}
 
-/-- The image of `μ` restricted to a measurable subset `s` of the source of a partial homeomorphism
-`e`, with measurable image, is concentrated on `e '' s`, where `e.symm` is continuous; so `e.symm`
-is almost everywhere measurable for it. -/
+/-- The image of {lean}`μ` restricted to a measurable subset {lean}`s` of the source of a partial
+homeomorphism {lean}`e`, with measurable image, is concentrated on $`e '' s`, where {lean}`e.symm`
+is continuous; so {lean}`e.symm` is almost everywhere measurable for it. -/
 theorem PartialHomeomorph.aemeasurable_symm_map_restrict (e : PartialHomeomorph X Y)
     (hs : MeasurableSet s) (hse : s ⊆ e.source) (hes : MeasurableSet (e '' s)) :
     AEMeasurable e.symm ((μ.restrict s).map e) := by
@@ -641,8 +652,9 @@ theorem PartialHomeomorph.aemeasurable_symm_map_restrict (e : PartialHomeomorph 
     hes (μ := (μ.restrict s).map e)
   rwa [Measure.restrict_eq_self_of_ae_mem hconc] at this
 
-/-- Pushing `μ` restricted to a measurable subset `s` of the source of a partial homeomorphism `e`,
-with measurable image, forward by `e` and back by `e.symm` recovers `μ.restrict s`. -/
+/-- Pushing {lean}`μ` restricted to a measurable subset {lean}`s` of the source of a partial
+homeomorphism {lean}`e`, with measurable image, forward by {lean}`e` and back by {lean}`e.symm`
+recovers {lean}`μ.restrict s`. -/
 theorem PartialHomeomorph.map_symm_map_restrict (e : PartialHomeomorph X Y)
     (hs : MeasurableSet s) (hse : s ⊆ e.source) (hes : MeasurableSet (e '' s)) :
     ((μ.restrict s).map e).map e.symm = μ.restrict s := by
@@ -651,9 +663,9 @@ theorem PartialHomeomorph.map_symm_map_restrict (e : PartialHomeomorph X Y)
   rw [AEMeasurable.map_map_of_aemeasurable (e.aemeasurable_symm_map_restrict hs hse hes)
     ((e.continuousOn.mono hse).aemeasurable hs), Measure.map_congr hleft, Measure.map_id]
 
-/-- **Transport by a partial homeomorphism.** A partial homeomorphism `e` with measurable source and
-target carries almost everywhere measurability on its source for `μ` to almost everywhere
-measurability of `f ∘ e.symm` for the image measure `(μ.restrict e.source).map e`. -/
+/-- *Transport by a partial homeomorphism.* A partial homeomorphism {lean}`e` with measurable source
+and target carries almost everywhere measurability on its source for {lean}`μ` to almost everywhere
+measurability of {lean}`f ∘ e.symm` for the image measure {lean}`(μ.restrict e.source).map e`. -/
 theorem PartialHomeomorph.aemeasurable_restrict_source_iff {β : Type*} [MeasurableSpace β]
     {f : X → β} (e : PartialHomeomorph X Y) (hs : MeasurableSet e.source)
     (ht : MeasurableSet e.target) :
@@ -669,8 +681,9 @@ theorem PartialHomeomorph.aemeasurable_restrict_source_iff {β : Type*} [Measura
 
 variable [T2Space X] [T2Space Y] {f : X → F}
 
-/-- On a compact subset `K` of the source of a partial homeomorphism `e`, `f` is `Lᵖ` exactly when
-`f ∘ e.symm` is `Lᵖ` for the image of `μ` restricted to `K`. -/
+/-- On a compact subset {lean}`K` of the source of a partial homeomorphism {lean}`e`, {lean}`f` is
+$`L^p` exactly when {lean}`f ∘ e.symm` is $`L^p` for the image of {lean}`μ` restricted to {lean}`K`.
+-/
 theorem PartialHomeomorph.memLp_restrict_iff_map (e : PartialHomeomorph X Y) {K : Set X}
     (hK : IsCompact K) (hKs : K ⊆ e.source) :
     MemLp f p (μ.restrict K) ↔ MemLp (f ∘ e.symm) p ((μ.restrict K).map e) := by
@@ -688,9 +701,9 @@ theorem PartialHomeomorph.memLp_restrict_iff_map (e : PartialHomeomorph X Y) {K 
     filter_upwards [ae_restrict_mem hKm] with x hx
     simp only [Function.comp_apply, e.left_inv (hKs hx)]
 
-/-- **Transport by a partial homeomorphism.** A partial homeomorphism `e` with measurable source
-carries the local `Lᵖ` class of its source for `μ` to the local `Lᵖ` class of its target for the
-image measure `(μ.restrict e.source).map e`. -/
+/-- *Transport by a partial homeomorphism.* A partial homeomorphism {lean}`e` with measurable source
+carries the local $`L^p` class of its source for {lean}`μ` to the local $`L^p` class of its target
+for the image measure {lean}`(μ.restrict e.source).map e`. -/
 theorem PartialHomeomorph.memLpLoc_source_iff (e : PartialHomeomorph X Y)
     (hs : MeasurableSet e.source) :
     MemLpLoc p e.source f μ ↔
@@ -722,10 +735,10 @@ end PartialHomeomorph
 
 variable {U : Set Y} {f : Y → F}
 
-/-- **Transport by a homeomorphism.** Precomposing with a homeomorphism `e` carries the local
-`Lᵖ` class of the image measure `μ.map e` on `U` to the local `Lᵖ` class of `μ` on `e ⁻¹' U`:
-compact sets correspond under `e`, and `Lᵖ` membership transfers along the measurable
-equivalence `e`. -/
+/-- *Transport by a homeomorphism.* Precomposing with a homeomorphism {lean}`e` carries the local
+$`L^p` class of the image measure {lean}`μ.map e` on {lean}`U` to the local $`L^p` class of
+{lean}`μ` on {lean}`e ⁻¹' U`: compact sets correspond under {lean}`e`, and $`L^p` membership
+transfers along the measurable equivalence {lean}`e`. -/
 theorem Homeomorph.memLpLoc_comp_iff (e : X ≃ₜ Y) :
     MemLpLoc p (e ⁻¹' U) (f ∘ e) μ ↔ MemLpLoc p U f (μ.map e) := by
   have hmem (K : Set Y) :
@@ -744,9 +757,9 @@ variable {E E₁ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurable
   [BorelSpace E] [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
   [MeasurableSpace E₁] [BorelSpace E₁] {U : Set E₁} {f : E₁ → F}
 
-/-- **Linear changes of variables.** A continuous linear equivalence `e : E ≃L[ℝ] E₁` onto a
-finite-dimensional real normed space carries the local `Lᵖ` class of `U` in `E₁` to that of
-`e ⁻¹' U` in `E`, for any additive Haar measures on the two spaces. -/
+/-- *Linear changes of variables.* A continuous linear equivalence {lean}`e : E ≃L[ℝ] E₁` onto a
+finite-dimensional real normed space carries the local $`L^p` class of {lean}`U` in {lean}`E₁` to
+that of {lean}`e ⁻¹' U` in {lean}`E`, for any additive Haar measures on the two spaces. -/
 theorem ContinuousLinearEquiv.memLpLoc_comp_right_iff (e : E ≃L[ℝ] E₁) (μ : Measure E)
     [μ.IsAddHaarMeasure] (ν : Measure E₁) [ν.IsAddHaarMeasure] :
     MemLpLoc p (e ⁻¹' U) (f ∘ e) μ ↔ MemLpLoc p U f ν := by
@@ -759,7 +772,7 @@ section Coordinates
 
 open TauCeti
 
-/-- Local `Lᵖ` membership on any measured topological space can be tested in any finite basis of
+/-- Local $`L^p` membership on any measured topological space can be tested in any finite basis of
 the codomain. No completeness of the codomain is needed. -/
 theorem Module.Basis.memLpLoc_iff {X F ι : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [Finite ι] {μ : Measure X} {p : ℝ≥0∞} {U : Set X}
@@ -784,8 +797,9 @@ section HalfSpace
 
 open TauCeti
 
-/-- The indicator of an open half-space `{x : E | 0 < ℓ x}` belongs to `MemLpLoc p U` on every
-subset `U` and for every exponent `p : ℝ≥0∞`. -/
+/-- The indicator of an open half-space {lean}`{x : E | 0 < ℓ x}` belongs to
+{lean}`MemLpLoc (F := ℝ) (μ := μ) p U` on every subset {lean}`U` and for every exponent
+$`p : \mathbb{R}\ge0\infty`. -/
 theorem StrongDual.memLpLoc_indicator_pos {E : Type*} [TopologicalSpace E] [AddCommMonoid E]
     [Module ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {μ : Measure E} [IsFiniteMeasureOnCompacts μ]

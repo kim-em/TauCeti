@@ -11,29 +11,32 @@ import TauCeti.Basic.Real.ConjExponents
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Biorthogonal tests and linear independence in `Lᵖ`
+# Biorthogonal tests and linear independence in $`L^p`
 
-`TauCeti.BiorthogonalAt` records scalar coordinates in `Lᵖ` together with tests at the
-conjugate exponent, and the moment identities `∫ aᵢ conj(bⱼ) = δᵢⱼ` needed for coefficient
-duality.
+{forward}`TauCeti.BiorthogonalAt` records scalar coordinates in $`L^p` together with tests at the
+conjugate exponent, and the moment identities $`\int a_i \overline{b_j} = \delta_{ij}` needed for
+coefficient duality.
 
-On a σ-finite measure space, a finite family of `Lᵖ` classes admits essentially bounded
-biorthogonal tests exactly when it is linearly independent. Coordinates with biorthogonal tests,
-for any measure and any index set, are linearly independent in `Lᵖ`
-(`TauCeti.BiorthogonalAt.linearIndependent`). Conversely, on a σ-finite measure space, finitely
-many linearly independent `Lᵖ` classes admit essentially bounded tests
-(`TauCeti.linearIndependent_iff_exists_bounded_biorthogonalAt`). Pairing with a coordinate is
-a linear functional on the functions lying in every `Lq`, and these functionals are linearly
+On a σ-finite measure space, a finite family of $`L^p` classes admits essentially bounded
+biorthogonal tests exactly when it is linearly independent. Coordinates with biorthogonal tests, for
+any measure and any index set, are linearly independent in $`L^p`
+({forward}`TauCeti.BiorthogonalAt.linearIndependent`). Conversely, on a σ-finite measure space,
+finitely many linearly independent $`L^p` classes admit essentially bounded tests
+({forward}`TauCeti.linearIndependent_iff_exists_bounded_biorthogonalAt`). Pairing with a coordinate
+is a linear functional on the functions lying in every $`L^q`, and these functionals are linearly
 independent: a vanishing combination of them gives a linear combination of the coordinates whose
-integral over every set of finite measure vanishes, so the combination is zero. Hence the
-pairings take every prescribed value (`LinearIndependent.pi_surjective`). No probabilistic
+integral over every set of finite measure vanishes, so the combination is zero. Hence the pairings
+take every prescribed value ({name}`LinearIndependent.pi_surjective`). No probabilistic
 independence, centering, or common distribution of the coordinates is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.4 and its proof, pp. 29–33. The characterization of
   linear independence extends the biorthogonal tests constructed in that proof.
 -/
@@ -59,7 +62,7 @@ structure BiorthogonalAt (a b : ι → Ω → 𝕜) (p : ℝ≥0∞) (μ : Measu
   /-- Each test annihilates the other coordinates. -/
   integral_mul_conj_of_ne : ∀ ⦃i j⦄, i ≠ j → (∫ ω, a i ω * conj (b j ω) ∂μ) = 0
 
-/-- The pairing of coordinate `i` with test `j` is the Kronecker delta. -/
+/-- The pairing of coordinate {lean}`i` with test {lean}`j` is the Kronecker delta. -/
 theorem BiorthogonalAt.integral_mul_conj {a b : ι → Ω → 𝕜} {p : ℝ≥0∞} {μ : Measure Ω}
     (h : BiorthogonalAt a b p μ) [DecidableEq ι] (i j : ι) :
     (∫ ω, a i ω * conj (b j ω) ∂μ) = if i = j then 1 else 0 := by
@@ -70,8 +73,8 @@ theorem BiorthogonalAt.integral_mul_conj {a b : ι → Ω → 𝕜} {p : ℝ≥0
 
 variable {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Coordinates admitting biorthogonal tests are linearly independent in `Lᵖ`: pairing with the
-`j`-th test recovers the `j`-th coefficient of every finite linear combination. The index set
+/-- Coordinates admitting biorthogonal tests are linearly independent in $`L^p`: pairing with the
+$`j`-th test recovers the $`j`-th coefficient of every finite linear combination. The index set
 may be infinite, and the measure is arbitrary. -/
 theorem BiorthogonalAt.linearIndependent {a b : ι → Ω → 𝕜} (h : BiorthogonalAt a b p μ) :
     LinearIndependent 𝕜 fun i ↦ (h.memLp_left i).toLp (a i) := by
@@ -85,7 +88,7 @@ theorem BiorthogonalAt.linearIndependent {a b : ι → Ω → 𝕜} (h : Biortho
   rw [Pi.single_apply, eq_comm (a := j), ← h.integral_mul_conj i j]
   simp [Φ, P, ContinuousLinearMap.lpPairing_mul_toLp_toLp_eq_integral, RCLike.star_def]
 
-/-- A linear combination of linearly independent `Lᵖ` coordinates whose products with the
+/-- A linear combination of linearly independent $`L^p` coordinates whose products with the
 indicator of every set of finite measure integrate to zero has zero coefficients. -/
 private theorem eq_zero_of_forall_sum_mul_integral_mul_indicator_eq_zero [Fintype ι]
     [SigmaFinite μ] {a : ι → Ω → 𝕜} (ha : ∀ i, MemLp (a i) p μ)
@@ -104,7 +107,7 @@ private theorem eq_zero_of_forall_sum_mul_integral_mul_indicator_eq_zero [Fintyp
   refine congrArg _ (integral_congr_ae ((ha i).coeFn_toLp.mono fun ω hω ↦ ?_))
   by_cases hωs : ω ∈ s <;> simp [hω, hωs]
 
-/-- On a σ-finite measure space, a finite family of linearly independent `Lᵖ` classes admits
+/-- On a σ-finite measure space, a finite family of linearly independent $`L^p` classes admits
 essentially bounded biorthogonal tests at the conjugate exponent. -/
 theorem exists_bounded_biorthogonalAt_of_linearIndependent [Finite ι] [SigmaFinite μ]
     {a : ι → Ω → 𝕜} (ha : ∀ i, MemLp (a i) p μ)
@@ -140,7 +143,7 @@ theorem exists_bounded_biorthogonalAt_of_linearIndependent [Finite ι] [SigmaFin
   · simpa [l] using congrFun (hh i) i
   · simpa [l, Pi.single_apply, hij] using congrFun (hh j) i
 
-/-- On a σ-finite measure space, a finite family of `Lᵖ` classes is linearly independent exactly
+/-- On a σ-finite measure space, a finite family of $`L^p` classes is linearly independent exactly
 when it admits essentially bounded biorthogonal tests at the conjugate exponent. -/
 theorem linearIndependent_iff_exists_bounded_biorthogonalAt [Finite ι] [SigmaFinite μ]
     {a : ι → Ω → 𝕜} (ha : ∀ i, MemLp (a i) p μ) :

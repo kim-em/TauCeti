@@ -13,57 +13,65 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series in mixed norms
 
-Let `gᵢ : β → Lᵖ(α, μ)`, `i ∈ ι`, be countably many almost everywhere strongly measurable families
-of `Lᵖ` functions, and let `1 ≤ q` and `1 ≤ r`. If their mixed norms are summable,
+Let $`g_i : \beta \to L^p(\alpha, \mu)`, $`i \in \iota`, be countably many almost everywhere
+strongly measurable families of $`L^p` functions, and let $`1 \le q` and $`1 \le r`. If their mixed
+norms are summable,
 
-`∑ᵢ ‖gᵢ‖_{L^q_b L^r_x} < ∞`, where `‖gᵢ‖_{L^q_b L^r_x} = ‖b ↦ ‖gᵢ(b)‖_{L^r(μ)}‖_{L^q(ρ)}`,
+$`\sum_i \|g_i\|_{L^q_b L^r_x} < \infty`, where
+$`\|g_i\|_{L^q_b L^r_x} = \|b \mapsto \|g_i(b)\|_{L^r(\mu)}\|_{L^q(\rho)}`,
 
-then the series `∑ᵢ gᵢ` converges, although its terms need not lie in `L^r` at every `b` and the
-series need not converge in `Lᵖ`: there is `U : β → L^r(α, μ)` such that
+then the series $`\sum_i g_i` converges, although its terms need not lie in $`L^r` at every $`b` and
+the series need not converge in $`L^p`: there is $`U : \beta \to L^r(\alpha, \mu)` such that
 
-* for almost every `b`, the partial sums `∑_{i ∈ s} gᵢ(b)` converge to `U(b)` in `L^r(μ)` along the
-  finite sets `s` of indices;
-* the partial sums converge to `U` in the mixed norm `L^q_b L^r_x`;
-* `‖U‖_{L^q_b L^r_x} ≤ ∑ᵢ ‖gᵢ‖_{L^q_b L^r_x}`
+* for almost every $`b`, the partial sums $`\sum_{i \in s} g_i(b)` converge to $`U(b)` in
+  $`L^r(\mu)` along the finite sets $`s` of indices;
+* the partial sums converge to $`U` in the mixed norm $`L^q_b L^r_x`;
+* $`\|U\|_{L^q_b L^r_x} \le \sum_i \|g_i\|_{L^q_b L^r_x}`
 
-(`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`). This is how a solution
-of an evolution equation is assembled from frequency-localized pieces `gⱼ(t) = T(t) fⱼ` once each
-piece is controlled in a mixed norm: the data `∑ⱼ fⱼ` may lie only in a completed space of
-distributions, with no meaning of `T(t)` on it, while the series of the pieces converges.
+({forward}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`). This is how a
+solution of an evolution equation is assembled from frequency-localized pieces $`g_j(t) = T(t) f_j`
+once each piece is controlled in a mixed norm: the data $`\sum_j f_j` may lie only in a completed
+space of distributions, with no meaning of $`T(t)` on it, while the series of the pieces converges.
 
-Minkowski's inequality for series (`eLpNorm_tsum_le`) bounds the mixed norm of
-`b ↦ ∑ᵢ ‖gᵢ(b)‖_{L^r}` by `∑ᵢ ‖gᵢ‖_{L^q_b L^r_x}`, so `∑ᵢ ‖gᵢ(b)‖_{L^r}` is finite for almost every
-`b`; at such `b` the series converges absolutely in the Banach space `L^r(μ)`, with tails
-`‖U(b) - ∑_{i ∈ s} gᵢ(b)‖_{L^r} ≤ ∑_{i ∉ s} ‖gᵢ(b)‖_{L^r}`
-(`MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`). Minkowski's inequality again bounds the
-mixed norm of the tails by `∑_{i ∉ s} ‖gᵢ‖_{L^q_b L^r_x}`, which tends to zero.
+Minkowski's inequality for series ({name (full := MeasureTheory.eLpNorm_tsum_le)}`eLpNorm_tsum_le`)
+bounds the mixed norm of $`b \mapsto \sum_i \|g_i(b)\|_{L^r}` by $`\sum_i \|g_i\|_{L^q_b L^r_x}`, so
+$`\sum_i \|g_i(b)\|_{L^r}` is finite for almost every $`b`; at such $`b` the series converges
+absolutely in the Banach space $`L^r(\mu)`, with tails
+$`\|U(b) - \sum_{i \in s} g_i(b)\|_{L^r} \le \sum_{i \notin s} \|g_i(b)\|_{L^r}`
+({name}`MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`). Minkowski's inequality again bounds
+the mixed norm of the tails by $`\sum_{i \notin s} \|g_i\|_{L^q_b L^r_x}`, which tends to zero.
 
 A square-function estimate controls the partial sums of a series without making the mixed norms of
-its terms summable. If `‖∑_{i ∈ t} gᵢ‖_{L^q_b L^r_x} ≤ τ s` for the finite sets `t` disjoint from
-`s`, with `τ s → 0` as `s` grows, the partial sums are Cauchy in mixed norm, and they converge in
-mixed norm to some `U` with `‖U - ∑_{i ∈ s} gᵢ‖_{L^q_b L^r_x} ≤ τ s`
-(`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`). Along an increasing sequence of
-finite sets on which `τ ≤ 2^{-k}` the increments have summable mixed norms, so the first part gives
-the limit, and Fatou's lemma in `b` the bounds. The typical `τ s` is `K (∑_{i ∉ s} aᵢ²)^{1/2}`
-for a square-summable family `aᵢ`
-(`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`).
+its terms summable. If $`\|\sum_{i \in t} g_i\|_{L^q_b L^r_x} \le \tau s` for the finite sets $`t`
+disjoint from $`s`, with $`\tau s \to 0` as $`s` grows, the partial sums are Cauchy in mixed norm,
+and they converge in mixed norm to some $`U` with
+$`\|U - \sum_{i \in s} g_i\|_{L^q_b L^r_x} \le \tau s`
+({forward}`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`). Along an increasing
+sequence of finite sets on which $`\tau \le 2^{-k}` the increments have summable mixed norms, so the
+first part gives the limit, and Fatou's lemma in $`b` the bounds. The typical $`\tau s` is
+$`K (\sum_{i \notin s} a_i^2)^{1/2}` for a square-summable family $`a_i`
+({forward}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`).
 
 ## Main declarations
 
-* `MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`: a series of families
-  with summable mixed norms converges almost everywhere in the parameter and in mixed norm.
-* `MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`: a series whose partial sums are
-  Cauchy in mixed norm converges in mixed norm, and its sum is determined by the tail bounds.
-* `MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`: the same when the
-  partial sums are controlled by a square sum.
+* {forward}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`: a series of
+  families with summable mixed norms converges almost everywhere in the parameter and in mixed norm.
+* {forward}`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`: a series whose partial
+  sums are Cauchy in mixed norm converges in mixed norm, and its sum is determined by the tail
+  bounds.
+* {forward}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`: the same when
+  the partial sums are controlled by a square sum.
 
 ## References
 
-* A. Benedek and R. Panzone, *The space `Lᴾ`, with mixed norm*, Duke Math. J. 28 (1961), 301–324.
+* A. Benedek and R. Panzone, _The space $`L^P`, with mixed norm_, Duke Math. J. 28 (1961), 301–324.
 -/
 
 public section
@@ -78,9 +86,9 @@ variable {α ι F : Type*} {mα : MeasurableSpace α} {μ : Measure α} [NormedA
 
 variable [Fact (1 ≤ p)] {β : Type*} {mβ : MeasurableSpace β} {ρ : Measure β} {q : ℝ≥0∞}
 
-/-- For families with summable mixed norms, `∑ᵢ ‖gᵢ(b)‖_{L^r}` is finite for almost every `b`, and
-at such `b` the series `∑ᵢ gᵢ(b)` has a sum `U(b)` in `L^r` as in
-`MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`. -/
+/-- For families with summable mixed norms, $`\sum_i \|g_i(b)\|_{L^r}` is finite for almost every
+$`b`, and at such $`b` the series $`\sum_i g_i(b)` has a sum $`U(b)` in $`L^r` as in
+{name}`MeasureTheory.exists_eLpNorm_sub_sum_le_tsum_compl`. -/
 private theorem exists_ae_tsum_lt_top_and_eLpNorm_sub_sum_le [CompleteSpace F] [Countable ι]
     (hq : 1 ≤ q) {g : ι → β → Lp F p μ} (hg : ∀ i, AEStronglyMeasurable (g i) ρ)
     (hsum : ∑' i, eLpNorm (fun b ↦ eLpNorm (g i b) r μ) q ρ ≠ ∞) :
@@ -109,11 +117,13 @@ private theorem exists_ae_tsum_lt_top_and_eLpNorm_sub_sum_le [CompleteSpace F] [
   choose U hU using hex
   exact ⟨U, by filter_upwards [hfin] with b hb using ⟨hb, hU b hb.ne⟩⟩
 
-/-- **Series with summable mixed norms.** Let `1 ≤ q`, let `1 ≤ r`, and let `gᵢ : β → Lᵖ(μ)`,
-`i ∈ ι`, be countably many almost everywhere strongly measurable families whose mixed norms
-`‖gᵢ‖_{L^q_b L^r_x} = ‖b ↦ ‖gᵢ(b)‖_{L^r(μ)}‖_{L^q(ρ)}` are summable. Then there is
-`U : β → L^r(μ)` such that the partial sums `∑_{i ∈ s} gᵢ` converge to `U` in `L^r(μ)` at almost
-every `b`, and in the mixed norm `L^q_b L^r_x`, and `‖U‖_{L^q_b L^r_x} ≤ ∑ᵢ ‖gᵢ‖_{L^q_b L^r_x}`. -/
+/-- *Series with summable mixed norms.* Let $`1 \le q`, let $`1 \le r`, and let
+$`g_i : \beta \to L^p(\mu)`, $`i \in \iota`, be countably many almost everywhere strongly measurable
+families whose mixed norms
+$`\|g_i\|_{L^q_b L^r_x} = \|b \mapsto \|g_i(b)\|_{L^r(\mu)}\|_{L^q(\rho)}` are summable. Then there
+is $`U : \beta \to L^r(\mu)` such that the partial sums $`\sum_{i \in s} g_i` converge to $`U` in
+$`L^r(\mu)` at almost every $`b`, and in the mixed norm $`L^q_b L^r_x`, and
+$`\|U\|_{L^q_b L^r_x} \le \sum_i \|g_i\|_{L^q_b L^r_x}`. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top [CompleteSpace F] [Countable ι]
     (hq : 1 ≤ q) {g : ι → β → Lp F p μ} (hg : ∀ i, AEStronglyMeasurable (g i) ρ)
     (hsum : ∑' i, eLpNorm (fun b ↦ eLpNorm (g i b) r μ) q ρ ≠ ∞) :
@@ -160,9 +170,9 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top [CompleteSpace F] 
       Subtype.val_injective fun i ↦ eLpNorm (fun b ↦ eLpNorm (g i b) r μ) q ρ))
     simp only [hzero]
 
-/-- Under the hypotheses of `MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`, along
-some increasing sequence of finite sets `S k` tending to the whole type, the partial sums
-`∑_{i ∈ S k} gᵢ(b)` converge in `L^r(μ)` at almost every `b`. -/
+/-- Under the hypotheses of {forward}`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint`,
+along some increasing sequence of finite sets $`S(k)` tending to the whole type, the partial sums
+$`\sum_{i \in S k} g_i(b)` converge in $`L^r(\mu)` at almost every $`b`. -/
 private theorem exists_ae_tendsto_eLpNorm_sub_sum_of_disjoint [CompleteSpace F] [Countable ι]
     (hq : 1 ≤ q) {g : ι → β → Lp F p μ} (hg : ∀ i, AEStronglyMeasurable (g i) ρ)
     {τ : Finset ι → ℝ≥0∞} (hτ : Tendsto τ atTop (𝓝 0)) (hτ₀ : τ ∅ ≠ ∞)
@@ -215,10 +225,11 @@ private theorem exists_ae_tendsto_eLpNorm_sub_sum_of_disjoint [CompleteSpace F] 
     congrArg (fun z : Lp F p μ ↦ eLpNorm (⇑(U b) - ⇑z) r μ) (hpartial k b)
 
 omit [Fact (1 ≤ r)] in
-/-- If `U` is the almost everywhere limit of the partial sums `∑_{i ∈ S k} gᵢ` along a sequence of
-finite sets tending to the whole type, and `τ s` bounds the mixed norms of the partial sums over
-the sets disjoint from `s`, then `‖U - ∑_{i ∈ s₀} gᵢ‖_{L^q_b L^r_x} ≤ τ s₀` for every finite `s₀`,
-by Fatou's lemma. -/
+/-- If {lean}`U` is the almost everywhere limit of the partial sums $`\sum_{i \in S k} g_i` along a
+sequence of finite sets tending to the whole type, and $`\tau s` bounds the mixed norms of the
+partial sums over the sets disjoint from $`s`, then
+$`\|U - \sum_{i \in s_0} g_i\|_{L^q_b L^r_x} \le \tau s_0` for every finite {lean}`s₀`, by Fatou's
+lemma. -/
 private theorem eLpNorm_eLpNorm_sub_sum_le_of_disjoint {g : ι → β → Lp F p μ}
     (hg : ∀ i, AEStronglyMeasurable (g i) ρ) {τ : Finset ι → ℝ≥0∞}
     (hdisj : ∀ t s : Finset ι, Disjoint t s →
@@ -240,9 +251,10 @@ private theorem eLpNorm_eLpNorm_sub_sum_le_of_disjoint {g : ι → β → Lp F p
   filter_upwards [Lp.coeFn_add (∑ i ∈ S k \ s₀, g i b) (∑ i ∈ s₀, g i b)] with a ha
   simp only [Pi.sub_apply, ha, Pi.add_apply, add_sub_cancel_right]
 
-/-- If `U` is the almost everywhere limit of the partial sums `∑_{i ∈ S k} gᵢ` along a sequence of
-finite sets, and both `‖U - ∑_{i ∈ s₀} gᵢ‖_{L^q_b L^r_x}` and `‖w - ∑_{i ∈ s₀} gᵢ‖_{L^q_b L^r_x}`
-are bounded by `τ s₀ → 0`, then `U(b) = w(b)` for almost every `b`. -/
+/-- If {lean}`U` is the almost everywhere limit of the partial sums $`\sum_{i \in S k} g_i` along a
+sequence of finite sets, and both $`\|U - \sum_{i \in s_0} g_i\|_{L^q_b L^r_x}` and
+$`\|w - \sum_{i \in s_0} g_i\|_{L^q_b L^r_x}` are bounded by $`\tau s_0 \to 0`, then $`U(b) = w(b)`
+for almost every $`b`. -/
 private theorem ae_ae_eq_of_eLpNorm_eLpNorm_sub_sum_le (hq : 1 ≤ q) {g : ι → β → Lp F p μ}
     (hg : ∀ i, AEStronglyMeasurable (g i) ρ) {τ : Finset ι → ℝ≥0∞} (hτ : Tendsto τ atTop (𝓝 0))
     {S : ℕ → Finset ι} {U : β → Lp F r μ}
@@ -285,19 +297,21 @@ private theorem ae_ae_eq_of_eLpNorm_eLpNorm_sub_sum_le (hq : 1 ≤ q) {g : ι �
   filter_upwards [(eLpNorm_eq_zero_iff (zero_lt_one.trans_le Fact.out).ne').1 hb] with a ha
   exact sub_eq_zero.1 ha
 
-/-- **Series whose partial sums are Cauchy in mixed norm.** Let `1 ≤ q`, let `1 ≤ r`, and let
-`gᵢ : β → Lᵖ(μ)`, `i ∈ ι`, be countably many almost everywhere strongly measurable families. Let `τ`
-be a function of the finite sets of indices, tending to `0` along them with `τ ∅ < ∞`, that bounds
-the mixed norms of the partial sums over the finite sets `t` disjoint from `s`:
+/-- *Series whose partial sums are Cauchy in mixed norm.* Let $`1 \le q`, let $`1 \le r`, and let
+$`g_i : \beta \to L^p(\mu)`, $`i \in \iota`, be countably many almost everywhere strongly measurable
+families. Let {lean}`τ` be a function of the finite sets of indices, tending to $`0` along them with
+$`\tau \emptyset < \infty`, that bounds the mixed norms of the partial sums over the finite sets
+$`t` disjoint from $`s`:
 
-`‖∑_{i ∈ t} gᵢ‖_{L^q_b L^r_x} ≤ τ s`.
+$`\|\sum_{i \in t} g_i\|_{L^q_b L^r_x} \le \tau s`.
 
-Then there is `U : β → L^r(μ)` with `‖U - ∑_{i ∈ s} gᵢ‖_{L^q_b L^r_x} ≤ τ s` for every finite set
-`s`, so that the partial sums converge to `U` in the mixed norm `L^q_b L^r_x`. Moreover
-`U(b) = w(b)` for almost every `b`, for every almost everywhere strongly measurable
-`w : β → Lᵖ(μ)` with the same bounds `‖w - ∑_{i ∈ s} gᵢ‖_{L^q_b L^r_x} ≤ τ s`. Unlike in
-`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`, the mixed norms of the terms
-need not be summable. -/
+Then there is $`U : \beta \to L^r(\mu)` with $`\|U - \sum_{i \in s} g_i\|_{L^q_b L^r_x} \le \tau s`
+for every finite set $`s`, so that the partial sums converge to $`U` in the mixed norm
+$`L^q_b L^r_x`. Moreover $`U(b) = w(b)` for almost every $`b`, for every almost everywhere strongly
+measurable $`w : \beta \to L^p(\mu)` with the same bounds
+$`\|w - \sum_{i \in s} g_i\|_{L^q_b L^r_x} \le \tau s`. Unlike in
+{name}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`, the mixed norms of the
+terms need not be summable. -/
 theorem exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint [CompleteSpace F] [Countable ι]
     (hq : 1 ≤ q) {g : ι → β → Lp F p μ} (hg : ∀ i, AEStronglyMeasurable (g i) ρ)
     {τ : Finset ι → ℝ≥0∞} (hτ : Tendsto τ atTop (𝓝 0)) (hτ₀ : τ ∅ ≠ ∞)
@@ -314,18 +328,20 @@ theorem exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint [CompleteSpace F] [Countab
   have hfin := eLpNorm_eLpNorm_sub_sum_le_of_disjoint hg hdisj hS hU
   exact ⟨U, hfin, fun w hw hwτ ↦ ae_ae_eq_of_eLpNorm_eLpNorm_sub_sum_le hq hg hτ hU hfin hw hwτ⟩
 
-/-- **Series controlled by a square sum.** Let `1 ≤ q`, let `1 ≤ r`, let `gᵢ : β → Lᵖ(μ)`,
-`i ∈ ι`, be countably many almost everywhere strongly measurable families, and let `aᵢ ∈ [0, ∞]`
-be square-summable. Suppose that the partial sums over finite sets `t` of indices satisfy
+/-- *Series controlled by a square sum.* Let $`1 \le q`, let $`1 \le r`, let
+$`g_i : \beta \to L^p(\mu)`, $`i \in \iota`, be countably many almost everywhere strongly measurable
+families, and let $`a_i \in [0, \infty]` be square-summable. Suppose that the partial sums over
+finite sets $`t` of indices satisfy
 
-`‖∑_{i ∈ t} gᵢ‖_{L^q_b L^r_x} ≤ K (∑_{i ∈ t} aᵢ²)^{1/2}`
+$`\|\sum_{i \in t} g_i\|_{L^q_b L^r_x} \le K (\sum_{i \in t} a_i^2)^{1/2}`
 
-with `K < ∞`. Then the partial sums `∑_{i ∈ s} gᵢ` converge in the mixed norm `L^q_b L^r_x`, along
-the finite sets `s`, to some `U : β → L^r(μ)`, with `‖U‖_{L^q_b L^r_x} ≤ K (∑ᵢ aᵢ²)^{1/2}`. Moreover
-`U(b) = w(b)` for almost every `b`, for every almost everywhere strongly measurable
-`w : β → Lᵖ(μ)` whose differences with the partial sums obey the tail bounds
-`‖w - ∑_{i ∈ s} gᵢ‖_{L^q_b L^r_x} ≤ K (∑_{i ∉ s} aᵢ²)^{1/2}`. This is the form in which a
-square-function estimate for frequency-localized pieces makes their series converge. -/
+with $`K < \infty`. Then the partial sums $`\sum_{i \in s} g_i` converge in the mixed norm
+$`L^q_b L^r_x`, along the finite sets $`s`, to some $`U : \beta \to L^r(\mu)`, with
+$`\|U\|_{L^q_b L^r_x} \le K (\sum_i a_i^2)^{1/2}`. Moreover $`U(b) = w(b)` for almost every $`b`,
+for every almost everywhere strongly measurable $`w : \beta \to L^p(\mu)` whose differences with the
+partial sums obey the tail bounds
+$`\|w - \sum_{i \in s} g_i\|_{L^q_b L^r_x} \le K (\sum_{i \notin s} a_i^2)^{1/2}`. This is the form
+in which a square-function estimate for frequency-localized pieces makes their series converge. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow [CompleteSpace F]
     [Countable ι] (hq : 1 ≤ q) {g : ι → β → Lp F p μ} (hg : ∀ i, AEStronglyMeasurable (g i) ρ)
     {K : ℝ≥0∞} (hK : K ≠ ∞) {a : ι → ℝ≥0∞} (ha : ∑' i, a i ^ 2 ≠ ∞)

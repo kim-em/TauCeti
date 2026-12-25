@@ -8,18 +8,22 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous representatives of `Lᵖ` classes pass to limits
+# Continuous representatives of $`L^p` classes pass to limits
 
-Let `ι : W → Lp E p μ` and `T : W → X →ᵇ F` be continuous maps, and `e : S → W` a map with dense
-range. If, for every `ξ : S`, the class `ι (e ξ)`, read through a continuous map `π : E → F`,
-agrees almost everywhere with the bounded continuous function `T (e ξ)` along `φ : α → X`, then the
-same holds for every point of `W` (`TauCeti.ae_comp_eq_of_denseRange`).
+Let $`\iota : W \to \operatorname{Lp}(E, p, \mu)` and $`T`, from $`W` to the bounded continuous
+functions from $`X` to $`F`, be continuous maps, and $`e : S \to W` a map with dense range. If, for
+every $`\xi : S`, the class $`\iota(e(\xi))`, read through a continuous map $`\pi : E \to F`, agrees
+almost everywhere with the bounded continuous function $`T(e(\xi))` along $`\varphi : \alpha \to X`,
+then the same holds for every point of $`W` ({forward}`TauCeti.ae_comp_eq_of_denseRange`).
 
-Indeed every point `x` of `W` is the limit of a sequence `e (ξ n)`. Convergence in `Lᵖ` gives a
-subsequence along which the representatives of `ι (e (ξ n))` converge almost everywhere to those
-of `ι x`, while `T (e (ξ n))` converges uniformly, hence pointwise, to `T x`.
+Indeed every point $`x` of $`W` is the limit of a sequence $`e(\xi(n))`. Convergence in $`L^p` gives
+a subsequence along which the representatives of $`\iota(e(\xi(n)))` converge almost everywhere to
+those of $`\iota x`, while $`T(e(\xi(n)))` converges uniformly, hence pointwise, to $`T(x)`.
 
 This is how a Sobolev embedding into bounded continuous functions, defined by extension from a
 dense subspace of smooth sections, is shown to be the continuous representative of the value of
@@ -33,10 +37,10 @@ open scoped ENNReal BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- **Continuous representatives pass to limits in `Lᵖ`.** Let `ι : W → Lp E p μ` and
-`T : W → X →ᵇ F` be continuous, and `e : S → W` have dense range. If, for every `ξ : S`, the class
-`ι (e ξ)` read through the continuous map `π` agrees almost everywhere with `T (e ξ)` along `φ`,
-then so does `ι x` with `T x`, for every `x : W`. -/
+/-- *Continuous representatives pass to limits in $`L^p`.* Let {lean}`ι : W → Lp E p μ` and
+{lean}`T : W → X →ᵇ F` be continuous, and $`e : S \to W` have dense range. If, for every $`\xi : S`,
+the class $`\iota(e(\xi))` read through the continuous map {lean}`π` agrees almost everywhere with
+$`T(e(\xi))` along {lean}`φ`, then so does {lean}`ι x` with {lean}`T x`, for every $`x : W`. -/
 theorem ae_comp_eq_of_denseRange {α S W X E F : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] [MetricSpace F] [TopologicalSpace W] [FrechetUrysohnSpace W]
     [TopologicalSpace X] {p : ℝ≥0∞} [Fact (1 ≤ p)] {e : S → W} (he : DenseRange e)

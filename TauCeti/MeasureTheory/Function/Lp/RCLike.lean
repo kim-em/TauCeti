@@ -10,31 +10,44 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Basic
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real and imaginary parts in `Lp` over an `RCLike` field
+# Real and imaginary parts in {name (full := MeasureTheory.Lp)}`Lp` over an {name}`RCLike` field
 
-Every `f : Lp 𝕜 p μ` over a real or complex field `𝕜` decomposes into its real and imaginary parts
-in `Lp ℝ p μ` via `RCLike.reCLM.compLp`, `RCLike.imCLM.compLp`, and `RCLike.ofRealCLM.compLp`
-(`MeasureTheory.Lp.ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM`), and the parts of
-`c • f` are computed by `MeasureTheory.Lp.reCLM_compLp_smul` and
-`MeasureTheory.Lp.imCLM_compLp_smul`. The maps
-`RCLike.reCLM.compLp` and `RCLike.imCLM.compLp` are norm-nonincreasing and
-`RCLike.ofRealCLM.compLp` is isometric. Consequently, any `𝕜`-linear map
-`T : Lp 𝕜 p μ → Lp 𝕜 q ν` (`1 ≤ q`) that intertwines an operator `T₀ : Lp ℝ p μ → Lp ℝ q ν` of
-norm at most `C` along `RCLike.ofRealCLM.compLp` satisfies `‖T f‖ ≤ 2 * C * ‖f‖`
-(`TauCeti.norm_apply_le_two_mul_of_compLp_ofRealCLM`).
+Every $`f` in {forward_lean (ns := MeasureTheory)}`Lp 𝕜 p μ` over a real or complex field
+$`\mathbb{k}` decomposes into its real and imaginary parts in
+{forward_lean (ns := MeasureTheory.Lp)}`Lp ℝ p μ` via {name}`ContinuousLinearMap.compLp` of
+{name}`RCLike.reCLM`, {name}`ContinuousLinearMap.compLp` of {name}`RCLike.imCLM`, and
+{name}`ContinuousLinearMap.compLp` of {name}`RCLike.ofRealCLM`
+({forward}`MeasureTheory.Lp.ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM`), and the
+parts of $`c \cdot f` are computed by {forward}`MeasureTheory.Lp.reCLM_compLp_smul` and
+{forward}`MeasureTheory.Lp.imCLM_compLp_smul`. The maps {name}`ContinuousLinearMap.compLp` of
+{name}`RCLike.reCLM` and {name}`ContinuousLinearMap.compLp` of {name}`RCLike.imCLM` are
+norm-nonincreasing and {name}`ContinuousLinearMap.compLp` of {name}`RCLike.ofRealCLM` is isometric.
+Consequently, any $`\mathbb{k}`-linear map
+$`T : \operatorname{Lp}(\mathbb{k}, p, \mu) \to \operatorname{Lp}(\mathbb{k}, q, \nu)` ($`1 \le q`)
+that intertwines an operator
+$`T_0 : \operatorname{Lp}(\mathbb{R}, p, \mu) \to \operatorname{Lp}(\mathbb{R}, q, \nu)` of norm at
+most $`C` along {name}`ContinuousLinearMap.compLp` of {name}`RCLike.ofRealCLM` satisfies
+$`\|T(f)\| \le 2 \cdot C \cdot \|f\|`
+({forward}`TauCeti.norm_apply_le_two_mul_of_compLp_ofRealCLM`).
 
-In `L²` the cast preserves inner products, `⟪f, g⟫_𝕜 = ⟪f, g⟫_ℝ` for real `f` and `g`
-(`MeasureTheory.Lp.inner_ofRealCLM_compLp`), and the real and imaginary parts of the inner product
-of a cast real `f` with `w : L² 𝕜` are the inner products of `f` with the real and imaginary parts
-of `w` (`MeasureTheory.Lp.re_inner_ofRealCLM_compLp`, `MeasureTheory.Lp.im_inner_ofRealCLM_compLp`).
-Over `ℂ`, the real part of the inner product of `f + i g` and `f' + i g'` is `⟪f, f'⟫ + ⟪g, g'⟫`
-(`MeasureTheory.Lp.re_inner_ofRealCLM_compLp_add_I_smul`).
+In $`L^2` the cast preserves inner products,
+$`\langle f, g \rangle_{\mathbb{k}} = \langle f, g \rangle_{\mathbb{R}}` for real $`f` and $`g`
+({forward}`MeasureTheory.Lp.inner_ofRealCLM_compLp`), and the real and imaginary parts of the inner
+product of a cast real $`f` with $`w : L^2 \mathbb{k}` are the inner products of $`f` with the real
+and imaginary parts of $`w` ({forward}`MeasureTheory.Lp.re_inner_ofRealCLM_compLp`,
+{forward}`MeasureTheory.Lp.im_inner_ofRealCLM_compLp`). Over $`\mathbb{C}`, the real part of the
+inner product of $`f + i g` and $`f' + i g'` is $`\langle f, f' \rangle + \langle g, g' \rangle`
+({forward}`MeasureTheory.Lp.re_inner_ofRealCLM_compLp_add_I_smul`).
 
-Over `ℂ`, `MeasureTheory.Lp.ofRealCLM` is the inclusion `Lp.ofRealLI ℂ p μ` of real functions,
-real-linear for the real structure `NormedSpace.complexToReal` of the complex normed space
-`Lp ℂ p μ`.
+Over $`\mathbb{C}`, {forward}`MeasureTheory.Lp.ofRealCLM` is the inclusion
+{forward_lean (ns := MeasureTheory.Lp)}`Lp.ofRealLI ℂ p μ` of real functions, real-linear for the
+real structure {name}`NormedSpace.complexToReal` of the complex normed space
+{forward_lean (ns := MeasureTheory.Lp)}`Lp ℂ p μ`.
 -/
 
 public section
@@ -47,8 +60,8 @@ namespace MeasureTheory.Lp
 
 variable {α 𝕜 : Type*} {_ : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜] {p : ℝ≥0∞}
 
-/-- Real and imaginary part decomposition in `Lp 𝕜 p μ`: casting the real and imaginary parts of
-`f` back from `Lp ℝ p μ` recovers `f`. -/
+/-- Real and imaginary part decomposition in {lean}`Lp 𝕜 p μ`: casting the real and imaginary parts
+of {lean}`f` back from {lean}`Lp ℝ p μ` recovers {lean}`f`. -/
 theorem ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM (f : Lp 𝕜 p μ) :
     (RCLike.ofRealCLM (K := 𝕜)).compLp ((RCLike.reCLM (K := 𝕜)).compLp f) +
       (RCLike.I : 𝕜) •
@@ -67,8 +80,8 @@ theorem ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM (f : Lp 𝕜 p 
   simp only [RCLike.ofRealCLM_apply, RCLike.reCLM_apply, RCLike.imCLM_apply]
   rw [mul_comm, RCLike.re_add_im]
 
-/-- The real part of `c • f` in `Lp 𝕜 p μ` is `re c` times the real part of `f` minus `im c` times
-its imaginary part. -/
+/-- The real part of $`c \cdot f` in {lean}`Lp 𝕜 p μ` is {lean}`RCLike.re c` times the real part of
+{lean}`f` minus $`\operatorname{im} c` times its imaginary part. -/
 theorem reCLM_compLp_smul (c : 𝕜) (f : Lp 𝕜 p μ) :
     (RCLike.reCLM (K := 𝕜)).compLp (c • f) =
       RCLike.re c • (RCLike.reCLM (K := 𝕜)).compLp f -
@@ -84,8 +97,8 @@ theorem reCLM_compLp_smul (c : 𝕜) (f : Lp 𝕜 p μ) :
   simp only [*, Pi.sub_apply, Pi.smul_apply]
   simp [RCLike.mul_re]
 
-/-- The imaginary part of `c • f` in `Lp 𝕜 p μ` is `re c` times the imaginary part of `f` plus
-`im c` times its real part. -/
+/-- The imaginary part of $`c \cdot f` in {lean}`Lp 𝕜 p μ` is {lean}`RCLike.re c` times the
+imaginary part of {lean}`f` plus $`\operatorname{im} c` times its real part. -/
 theorem imCLM_compLp_smul (c : 𝕜) (f : Lp 𝕜 p μ) :
     (RCLike.imCLM (K := 𝕜)).compLp (c • f) =
       RCLike.re c • (RCLike.imCLM (K := 𝕜)).compLp f +
@@ -101,11 +114,11 @@ theorem imCLM_compLp_smul (c : 𝕜) (f : Lp 𝕜 p μ) :
   simp only [*, Pi.add_apply, Pi.smul_apply]
   simp [RCLike.mul_im]
 
-/-- Taking the real part in `Lp 𝕜 p μ` does not increase the norm. -/
+/-- Taking the real part in {lean}`Lp 𝕜 p μ` does not increase the norm. -/
 theorem norm_reCLM_compLp_le (f : Lp 𝕜 p μ) : ‖(RCLike.reCLM (K := 𝕜)).compLp f‖ ≤ ‖f‖ := by
   simpa using (RCLike.reCLM (K := 𝕜)).norm_compLp_le f
 
-/-- Taking the imaginary part in `Lp 𝕜 p μ` does not increase the norm. -/
+/-- Taking the imaginary part in {lean}`Lp 𝕜 p μ` does not increase the norm. -/
 theorem norm_imCLM_compLp_le (f : Lp 𝕜 p μ) : ‖(RCLike.imCLM (K := 𝕜)).compLp f‖ ≤ ‖f‖ := by
   have him : ‖(RCLike.imCLM : StrongDual ℝ 𝕜)‖ ≤ 1 :=
     (RCLike.imCLM (K := 𝕜)).opNorm_le_bound zero_le_one fun z ↦ by
@@ -113,7 +126,8 @@ theorem norm_imCLM_compLp_le (f : Lp 𝕜 p μ) : ‖(RCLike.imCLM (K := 𝕜)).
   have hf0 : 0 ≤ ‖f‖ := by rw [Lp.norm_def]; exact ENNReal.toReal_nonneg
   exact ((RCLike.imCLM (K := 𝕜)).norm_compLp_le f).trans (mul_le_of_le_one_left hf0 him)
 
-/-- Embedding `Lp ℝ p μ` into `Lp 𝕜 p μ` via `RCLike.ofRealCLM` preserves the norm. -/
+/-- Embedding {lean}`Lp ℝ p μ` into {lean}`Lp 𝕜 p μ` via {name}`RCLike.ofRealCLM` preserves the
+norm. -/
 @[simp]
 theorem norm_ofRealCLM_compLp (g : Lp ℝ p μ) : ‖(RCLike.ofRealCLM (K := 𝕜)).compLp g‖ = ‖g‖ := by
   rw [Lp.norm_def, Lp.norm_def]
@@ -122,7 +136,7 @@ theorem norm_ofRealCLM_compLp (g : Lp ℝ p μ) : ‖(RCLike.ofRealCLM (K := �
   filter_upwards [(RCLike.ofRealCLM (K := 𝕜)).coeFn_compLp g] with x hx
   simp [hx]
 
-/-- Casting real functions into `L² 𝕜` preserves their inner product. -/
+/-- Casting real functions into $`L^2 \mathbb{k}` preserves their inner product. -/
 @[simp]
 theorem inner_ofRealCLM_compLp (f g : Lp ℝ 2 μ) :
     ⟪(RCLike.ofRealCLM (K := 𝕜)).compLp f, (RCLike.ofRealCLM (K := 𝕜)).compLp g⟫_𝕜 =
@@ -133,8 +147,8 @@ theorem inner_ofRealCLM_compLp (f g : Lp ℝ 2 μ) :
     (RCLike.ofRealCLM (K := 𝕜)).coeFn_compLp g] with x hf hg
   simp [hf, hg, mul_comm]
 
-/-- The real part of the inner product in `L² 𝕜` of a cast real function `f` with `w` is the inner
-product in `L² ℝ` of `f` with the real part of `w`. -/
+/-- The real part of the inner product in $`L^2 \mathbb{k}` of a cast real function {lean}`f` with
+{lean}`w` is the inner product in $`L^2 \mathbb{R}` of {lean}`f` with the real part of {lean}`w`. -/
 theorem re_inner_ofRealCLM_compLp (f : Lp ℝ 2 μ) (w : Lp 𝕜 2 μ) :
     RCLike.re ⟪(RCLike.ofRealCLM (K := 𝕜)).compLp f, w⟫_𝕜 =
       ⟪f, (RCLike.reCLM (K := 𝕜)).compLp w⟫_ℝ := by
@@ -144,8 +158,9 @@ theorem re_inner_ofRealCLM_compLp (f : Lp ℝ 2 μ) (w : Lp 𝕜 2 μ) :
     (RCLike.reCLM (K := 𝕜)).coeFn_compLp w] with x hf hw
   simp [hf, hw, mul_comm]
 
-/-- The imaginary part of the inner product in `L² 𝕜` of a cast real function `f` with `w` is the
-inner product in `L² ℝ` of `f` with the imaginary part of `w`. -/
+/-- The imaginary part of the inner product in $`L^2 \mathbb{k}` of a cast real function {lean}`f`
+with {lean}`w` is the inner product in $`L^2 \mathbb{R}` of {lean}`f` with the imaginary part of
+{lean}`w`. -/
 theorem im_inner_ofRealCLM_compLp (f : Lp ℝ 2 μ) (w : Lp 𝕜 2 μ) :
     RCLike.im ⟪(RCLike.ofRealCLM (K := 𝕜)).compLp f, w⟫_𝕜 =
       ⟪f, (RCLike.imCLM (K := 𝕜)).compLp w⟫_ℝ := by
@@ -155,8 +170,8 @@ theorem im_inner_ofRealCLM_compLp (f : Lp ℝ 2 μ) (w : Lp 𝕜 2 μ) :
     (RCLike.imCLM (K := 𝕜)).coeFn_compLp w] with x hf hw
   simp [hf, hw, mul_comm]
 
-/-- The real part of the inner product in complex `L²` of `f + i g` and `f' + i g'`, for real
-`f, g, f', g'`, is `⟪f, f'⟫ + ⟪g, g'⟫`. -/
+/-- The real part of the inner product in complex $`L^2` of $`f + i g` and $`f' + i g'`, for real
+$`f, g, f', g'`, is $`\langle f, f' \rangle + \langle g, g' \rangle`. -/
 theorem re_inner_ofRealCLM_compLp_add_I_smul (f g f' g' : Lp ℝ 2 μ) :
     RCLike.re ⟪(RCLike.ofRealCLM (K := ℂ)).compLp f +
         Complex.I • (RCLike.ofRealCLM (K := ℂ)).compLp g,
@@ -170,18 +185,18 @@ theorem re_inner_ofRealCLM_compLp_add_I_smul (f g f' g' : Lp ℝ 2 μ) :
 section Complex
 
 variable (p) in
-/-- The inclusion `Lp.ofRealLI ℂ p μ : Lp ℝ p μ → Lp ℂ p μ` of real functions as a continuous
-real-linear map, for the real structure of the complex normed space `Lp ℂ p μ` regarded as a real
-one (`NormedSpace.complexToReal`). Instance search finds instead the structure of `Lp` of the real
-normed space `ℂ`, for which `Lp.ofRealLI` is stated; the two are equal but not reducibly so.
-Constructions taking real-linear maps into a complex normed space, such as complex interpolation of
-real couples, use `NormedSpace.complexToReal`. -/
+/-- The inclusion {lean}`Lp.ofRealLI ℂ p μ : Lp ℝ p μ → Lp ℂ p μ` of real functions as a continuous
+real-linear map, for the real structure of the complex normed space {lean}`Lp ℂ p μ` regarded as a
+real one ({name}`NormedSpace.complexToReal`). Instance search finds instead the structure of
+{name}`Lp` of the real normed space $`\mathbb{C}`, for which {name}`Lp.ofRealLI` is stated; the two
+are equal but not reducibly so. Constructions taking real-linear maps into a complex normed space,
+such as complex interpolation of real couples, use {name}`NormedSpace.complexToReal`. -/
 def ofRealCLM (μ : Measure α) [Fact (1 ≤ p)] :
     letI : Module ℝ (Lp ℂ p μ) := NormedSpace.complexToReal.toModule
     Lp ℝ p μ →L[ℝ] Lp ℂ p μ :=
   (ofRealLI ℂ p μ).toContinuousLinearMap
 
-/-- `Lp.ofRealCLM` is `Lp.ofRealLI ℂ` on functions. -/
+/-- {name}`Lp.ofRealCLM` is {lean}`Lp.ofRealLI ℂ` on functions. -/
 @[simp]
 theorem ofRealCLM_apply [Fact (1 ≤ p)] (f : Lp ℝ p μ) : ofRealCLM p μ f = ofRealLI ℂ p μ f :=
   (rfl)
@@ -194,8 +209,11 @@ namespace TauCeti
 
 open MeasureTheory
 
-/-- If a `𝕜`-linear map `T : Lp 𝕜 p μ → Lp 𝕜 q ν` (`1 ≤ q`) intertwines `T₀ : Lp ℝ p μ → Lp ℝ q ν`
-along `RCLike.ofRealCLM.compLp` and `‖T₀ g‖ ≤ C * ‖g‖` (`0 ≤ C`), then `‖T f‖ ≤ 2 * C * ‖f‖`. -/
+/-- If a {lean}`𝕜`-linear map
+$`T : \operatorname{Lp}(\mathbb{k}, p, \mu) \to \operatorname{Lp}(\mathbb{k}, q, \nu)` ($`1 \le q`)
+intertwines $`T_0 : \operatorname{Lp}(\mathbb{R}, p, \mu) \to \operatorname{Lp}(\mathbb{R}, q, \nu)`
+along {name}`ContinuousLinearMap.compLp` of {name}`RCLike.ofRealCLM` and
+{lean}`∀ g, ‖T₀ g‖ ≤ C * ‖g‖` ($`0 \le C`), then {lean}`‖T f‖ ≤ 2 * C * ‖f‖`. -/
 theorem norm_apply_le_two_mul_of_compLp_ofRealCLM
     {α β 𝕜 : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
     {μ : Measure α} {ν : Measure β} [RCLike 𝕜] {p q : ℝ≥0∞} [Fact (1 ≤ q)]

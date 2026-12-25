@@ -14,89 +14,100 @@ public import TauCeti.MeasureTheory.Measure.AddContent.Completion
 public import TauCeti.MeasureTheory.SetAlgebra
 import TauCeti.Algebra.Order.Group.MinMax
 import TauCeti.MeasureTheory.Measure.AddContent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functionals on `L∞` and finitely additive set functions on measurable sets
+# Functionals on $`L^\infty` and finitely additive set functions on measurable sets
 
-Let `μ` be a measure on a measurable space `α`. Evaluating a linear functional `M` on `L∞(α, μ)`
-at the classes `[1_s]` of indicator functions of measurable sets gives a finitely additive real
-set function `s ↦ M [1_s]` on the measurable sets (`LinearMap.toAddContentLpTop`). It vanishes on
-`μ`-null sets, since their indicators vanish in `L∞`, and it is nonnegative when `M` is positive.
+Let $`\mu` be a measure on a measurable space $`\alpha`. Evaluating a linear functional $`M` on
+$`L^\infty(\alpha, \mu)` at the classes $`[1_s]` of indicator functions of measurable sets gives a
+finitely additive real set function $`s \mapsto M [1_s]` on the measurable sets
+({forward}`LinearMap.toAddContentLpTop`). It vanishes on $`\mu`-null sets, since their indicators
+vanish in $`L^\infty`, and it is nonnegative when $`M` is positive.
 
-Conversely, every nonnegative real content `ν` on the measurable sets that vanishes on `μ`-null
-sets arises in this way from exactly one positive linear functional on `L∞(α, μ)`
-(`PositiveLinearMap.ofAddContentLpTop`). A real simple function `f` is integrated by the finite
-sum `∑ c, c * ν {x | f x = c}` (`MeasureTheory.AddContent.integralSimple`). Null annihilation
-makes this sum depend only on the class of `f` in `L∞`, and bounds it by `ν univ` times the
-essential supremum of `|f|`. Simple functions are uniformly dense among essentially bounded
-functions (`MeasureTheory.SimpleFunc.denseRange_toLpTop`), so the integral extends uniquely by
-continuity, and the extension is positive because its norm is at most its value `ν univ` at the
-constant one. The values of a content on nonmeasurable sets
-play no role: the inverse laws hold on measurable sets.
+Conversely, every nonnegative real content $`\nu` on the measurable sets that vanishes on
+$`\mu`-null sets arises in this way from exactly one positive linear functional on
+$`L^\infty(\alpha, \mu)` ({forward}`PositiveLinearMap.ofAddContentLpTop`). A real simple function
+$`f` is integrated by the finite sum $`\sum_c c \cdot \nu(\{x \mid f(x) = c\})`
+({name}`MeasureTheory.AddContent.integralSimple`). Null annihilation makes this sum depend only on
+the class of $`f` in $`L^\infty`, and bounds it by $`\nu(\operatorname{univ})` times the essential
+supremum of $`|f|`. Simple functions are uniformly dense among essentially bounded functions
+({name}`MeasureTheory.SimpleFunc.denseRange_toLpTop`), so the integral extends uniquely by
+continuity, and the extension is positive because its norm is at most its value
+$`\nu(\operatorname{univ})` at the constant one. The values of a content on nonmeasurable sets play
+no role: the inverse laws hold on measurable sets.
 
-For a left-invariant measure on a group, left translation of a class in `L∞` translates the
-indicators, and a positive functional is invariant under left translation exactly when its
-content is invariant under translation of measurable sets
-(`PositiveLinearMap.forall_apply_leftTranslation_eq_iff`). Thus left-invariant means on Haar
-`L∞` are the same as left-invariant finitely additive probabilities on the Borel sets vanishing on
-Haar-null sets
-(`MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`, with
-`ℝ≥0∞`-valued probabilities as in the discrete `TauCeti.amenable_iff_exists_invariantContent`).
+For a left-invariant measure on a group, left translation of a class in $`L^\infty` translates the
+indicators, and a positive functional is invariant under left translation exactly when its content
+is invariant under translation of measurable sets
+({forward}`PositiveLinearMap.forall_apply_leftTranslation_eq_iff`). Thus left-invariant means on
+Haar $`L^\infty` are the same as left-invariant finitely additive probabilities on the Borel sets
+vanishing on Haar-null sets
+({forward}`MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`, with
+$`\mathbb{R}\ge0\infty`-valued probabilities as in the discrete
+{name (scope := "TauCeti.GroupTheory.Amenable.Content")}`TauCeti.amenable_iff_exists_invariantContent`).
 
-A content on the measurable sets vanishing on `μ`-null sets extends uniquely to the
-`μ`-null-measurable sets (`MeasureTheory.AddContent.completion`). So positive functionals on
-`L∞(α, μ)` correspond equally to nonnegative contents on the measurable sets of the completion of
-`μ` vanishing on null sets (`PositiveLinearMap.addContentLpTopCompletionEquiv`), and invariance
-under left translation again matches invariance of the content.
+A content on the measurable sets vanishing on $`\mu`-null sets extends uniquely to the
+$`\mu`-null-measurable sets ({name}`MeasureTheory.AddContent.completion`). So positive functionals
+on $`L^\infty(\alpha, \mu)` correspond equally to nonnegative contents on the measurable sets of the
+completion of $`\mu` vanishing on null sets
+({forward}`PositiveLinearMap.addContentLpTopCompletionEquiv`), and invariance under left translation
+again matches invariance of the content.
 
 The construction follows the discrete case in
-`TauCeti/Topology/ContinuousMap/Bounded/AddContent.lean`, and shares its finite sums
-`MeasureTheory.AddContent.integralSimple`; the extension is `LinearMap.extendOfNorm`. The classes
-`TauCeti.linftyIndicator μ ℝ s hs` of indicators and `MeasureTheory.SimpleFunc.toLpTop μ 𝕜` of
-simple functions in `L∞` come from `TauCeti/MeasureTheory/Function/Lp/Indicator.lean` and
-`TauCeti/MeasureTheory/Function/SimpleFunc/Dense.lean`.
+{module -checked}`TauCeti.Topology.ContinuousMap.Bounded.AddContent`, and shares its finite sums
+{name}`MeasureTheory.AddContent.integralSimple`; the extension is {name}`LinearMap.extendOfNorm`.
+The classes {name}`TauCeti.linftyIndicator` μ ℝ s hs of indicators and
+{name}`MeasureTheory.SimpleFunc.toLpTop` μ 𝕜 of simple functions in $`L^\infty` come from
+{module}`TauCeti.MeasureTheory.Function.Lp.Indicator` and
+{module}`TauCeti.MeasureTheory.Function.SimpleFunc.Dense`.
 
 ## Main definitions
 
-* `LinearMap.toAddContentLpTop`: the content `s ↦ M [1_s]` of a linear functional on `L∞`.
-* `PositiveLinearMap.ofAddContentLpTop`: integration against a nonnegative content vanishing on
-  null sets, as a positive linear functional on `L∞`.
-* `PositiveLinearMap.addContentLpTopEquiv`: the two constructions as an equivalence onto the
-  contents that also vanish on nonmeasurable sets.
-* `PositiveLinearMap.addContentLpTopCompletionEquiv`: the same correspondence with contents on
-  the null-measurable sets.
+* {forward}`LinearMap.toAddContentLpTop`: the content $`s \mapsto M [1_s]` of a linear functional on
+  $`L^\infty`.
+* {forward}`PositiveLinearMap.ofAddContentLpTop`: integration against a nonnegative content
+  vanishing on null sets, as a positive linear functional on $`L^\infty`.
+* {forward}`PositiveLinearMap.addContentLpTopEquiv`: the two constructions as an equivalence onto
+  the contents that also vanish on nonmeasurable sets.
+* {forward}`PositiveLinearMap.addContentLpTopCompletionEquiv`: the same correspondence with contents
+  on the null-measurable sets.
 
 ## Main results
 
-* `PositiveLinearMap.ofAddContentLpTop_linftyIndicator` and
-  `PositiveLinearMap.ofAddContentLpTop_toAddContentLpTop`: the two constructions are inverse.
-* `PositiveLinearMap.ofAddContentLpTop_congr`: contents agreeing on measurable sets give the same
-  functional.
-* `PositiveLinearMap.le_iff_addContentLpTopEquiv_le`: `addContentLpTopEquiv` matches the order of
-  functionals on the nonnegative cone with the pointwise order of contents.
-* `PositiveLinearMap.addContentLpTopEquiv_add_apply` and
-  `PositiveLinearMap.addContentLpTopCompletionEquiv_add_apply`: both correspondences send sums of
-  functionals to pointwise sums of contents.
-* `PositiveLinearMap.addContentLpTopCompletionEquiv_apply`: the completed content of a
+* {forward}`PositiveLinearMap.ofAddContentLpTop_linftyIndicator` and
+  {forward}`PositiveLinearMap.ofAddContentLpTop_toAddContentLpTop`: the two constructions are
+  inverse.
+* {forward}`PositiveLinearMap.ofAddContentLpTop_congr`: contents agreeing on measurable sets give
+  the same functional.
+* {forward}`PositiveLinearMap.le_iff_addContentLpTopEquiv_le`:
+  {forward (full := PositiveLinearMap.addContentLpTopEquiv)}`addContentLpTopEquiv` matches the order
+  of functionals on the nonnegative cone with the pointwise order of contents.
+* {forward}`PositiveLinearMap.addContentLpTopEquiv_add_apply` and
+  {forward}`PositiveLinearMap.addContentLpTopCompletionEquiv_add_apply`: both correspondences send
+  sums of functionals to pointwise sums of contents.
+* {forward}`PositiveLinearMap.addContentLpTopCompletionEquiv_apply`: the completed content of a
   null-measurable set is the value of the functional on its indicator class.
-* `PositiveLinearMap.forall_apply_leftTranslation_eq_iff`: invariance of a functional under left
-  translation is invariance of its content.
-* `MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`: `L∞` of
-  a left-invariant measure carries a left-invariant positive functional taking the value one at
-  one exactly when the measurable sets carry a left-invariant finitely additive probability
-  vanishing on null sets.
+* {forward}`PositiveLinearMap.forall_apply_leftTranslation_eq_iff`: invariance of a functional under
+  left translation is invariance of its content.
+* {forward}`MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`:
+  $`L^\infty` of a left-invariant measure carries a left-invariant positive functional taking the
+  value one at one exactly when the measurable sets carry a left-invariant finitely additive
+  probability vanishing on null sets.
 
-* `PositiveLinearMap.forall_apply_leftTranslation_eq_iff` and
-  `PositiveLinearMap.forall_apply_leftTranslation_eq_iff_completion`: invariance of a functional
-  under left translation is invariance of its content, on the measurable or on the
+* {forward}`PositiveLinearMap.forall_apply_leftTranslation_eq_iff` and
+  {forward}`PositiveLinearMap.forall_apply_leftTranslation_eq_iff_completion`: invariance of a
+  functional under left translation is invariance of its content, on the measurable or on the
   null-measurable sets.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G, Theorem G.3.1, for
-  the correspondence between means on `L∞` and finitely additive probabilities.
-* N. Dunford, J. T. Schwartz, *Linear Operators, Part I*, §IV.8, Theorem 16, for the dual of
-  `L∞` as the space of bounded finitely additive set functions vanishing on null sets.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G, Theorem G.3.1, for
+  the correspondence between means on $`L^\infty` and finitely additive probabilities.
+* N. Dunford, J. T. Schwartz, _Linear Operators, Part I_, §IV.8, Theorem 16, for the dual of
+  $`L^\infty` as the space of bounded finitely additive set functions vanishing on null sets.
 -/
 
 public section
@@ -113,8 +124,8 @@ open MeasureTheory TauCeti
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 open Classical in
-/-- The real content `s ↦ m [1_s]` of a linear functional `m` on `L∞(μ)`, on the measurable sets.
-Its value at a nonmeasurable set is zero. -/
+/-- The real content $`s \mapsto m [1_s]` of a linear functional {lean}`m` on $`L^\infty(\mu)`, on
+the measurable sets. Its value at a nonmeasurable set is zero. -/
 def toAddContentLpTop (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) : AddContent ℝ {s : Set α | MeasurableSet s} :=
   isSetRing_measurableSet.addContent_of_union
     (fun s => if hs : MeasurableSet s then m (linftyIndicator μ ℝ s hs) else 0)
@@ -123,31 +134,32 @@ def toAddContentLpTop (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) : AddContent ℝ {s : 
       simp only [dite_eq_left (hs.union ht), dite_eq_left hs, dite_eq_left ht,
         linftyIndicator_union hs ht hst, map_add]
 
-/-- On a measurable set `s`, the content of `m` is its value at the indicator of `s`. -/
+/-- On a measurable set {lean}`s`, the content of {lean}`m` is its value at the indicator of
+{lean}`s`. -/
 @[simp 900] -- Prefer normalization at the whole space to expanding the content.
 theorem toAddContentLpTop_apply (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) {s : Set α} (hs : MeasurableSet s) :
     m.toAddContentLpTop s = m (linftyIndicator μ ℝ s hs) := by
   unfold toAddContentLpTop
   exact dite_eq_left hs
 
-/-- The content of a functional on `L∞` is zero at nonmeasurable sets, by convention. -/
+/-- The content of a functional on $`L^\infty` is zero at nonmeasurable sets, by convention. -/
 theorem toAddContentLpTop_of_not_measurableSet (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) {s : Set α}
     (hs : ¬MeasurableSet s) : m.toAddContentLpTop s = 0 := by
   unfold toAddContentLpTop
   exact dite_eq_right hs
 
-/-- The total mass of the content of `m` is its value at the constant one. -/
+/-- The total mass of the content of {lean}`m` is its value at the constant one. -/
 @[simp]
 theorem toAddContentLpTop_univ (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) : m.toAddContentLpTop univ = m 1 := by
   rw [toAddContentLpTop_apply m MeasurableSet.univ, linftyIndicator_univ]
 
-/-- The content of a functional on `L∞(μ)` vanishes on `μ`-null sets. -/
+/-- The content of a functional on $`L^\infty(\mu)` vanishes on {lean}`μ`-null sets. -/
 theorem toAddContentLpTop_of_measure_eq_zero (m : Lp ℝ ∞ μ →ₗ[ℝ] ℝ) {s : Set α}
     (hs : MeasurableSet s) (h : μ s = 0) : m.toAddContentLpTop s = 0 := by
   rw [toAddContentLpTop_apply m hs, linftyIndicator_of_measure_eq_zero hs h, map_zero]
 
-/-- Composing a functional on `L∞` of a left-invariant measure with left translation by `g`
-translates its content by `g`. -/
+/-- Composing a functional on $`L^\infty` of a left-invariant measure with left translation by
+{lean}`g` translates its content by {lean}`g`. -/
 theorem toAddContentLpTop_comp_leftTranslation {G : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul G] {ν : Measure G} [ν.IsMulLeftInvariant] (m : Lp ℝ ∞ ν →ₗ[ℝ] ℝ) (g : G)
     {s : Set G} (hs : MeasurableSet s) :
@@ -176,16 +188,17 @@ section ofAddContent
 
 /-! ### Integration against a nonnegative content
 
-A nonnegative real content `ν` on the measurable sets is integrated first on simple functions,
-by `∑ c, c * ν {x | f x = c}` (`AddContent.integralSimple`), and then on all of `L∞` by uniform
-approximation. Null annihilation makes the finite sums depend only on the `L∞` class. -/
+A nonnegative real content $`\nu` on the measurable sets is integrated first on simple functions, by
+$`\sum_c c \cdot \nu(\{x \mid f(x) = c\})` ({name}`AddContent.integralSimple`), and then on all of
+$`L^\infty` by uniform approximation. Null annihilation makes the finite sums depend only on the
+$`L^\infty` class. -/
 
 variable (ν : AddContent ℝ {s : Set α | MeasurableSet s})
 
 variable (μ) in
-/-- The integral of essentially bounded functions against `ν`, extending
-`AddContent.integralSimple` by continuity. It is meaningful when `ν` is nonnegative and vanishes
-on `μ`-null sets. -/
+/-- The integral of essentially bounded functions against {lean}`ν`, extending
+{name}`AddContent.integralSimple` by continuity. It is meaningful when {lean}`ν` is nonnegative and
+vanishes on {lean}`μ`-null sets. -/
 private def integral : Lp ℝ ∞ μ →L[ℝ] ℝ :=
   (ν.integralSimple isSetRing_measurableSet fun _ hs => hs).extendOfNorm (SimpleFunc.toLpTop μ ℝ)
 
@@ -234,13 +247,14 @@ private theorem integral_nonneg {φ : Lp ℝ ∞ μ} (hφ : 0 ≤ φ) : 0 ≤ in
   exact norm_integral_apply_le hν₀ hνμ ψ
 
 variable (ν) in
-/-- Integration against a nonnegative real content `ν` on the measurable sets which vanishes on
-`μ`-null sets, as a positive linear functional on `L∞(μ)`. It takes the value `ν s` at the class
-of the indicator of a measurable set `s`. -/
+/-- Integration against a nonnegative real content {lean}`ν` on the measurable sets which vanishes
+on {lean}`μ`-null sets, as a positive linear functional on $`L^\infty(\mu)`. It takes the value
+$`\nu s` at the class of the indicator of a measurable set $`s`. -/
 def ofAddContentLpTop : Lp ℝ ∞ μ →ₚ[ℝ] ℝ :=
   mk₀ (integral μ ν).toLinearMap fun _ hφ => integral_nonneg hν₀ hνμ hφ
 
-/-- The functional associated to a content takes the value `ν s` at the indicator of `s`. -/
+/-- The functional associated to a content takes the value {lean}`ν s` at the indicator of
+{lean}`s`. -/
 @[simp]
 theorem ofAddContentLpTop_linftyIndicator {s : Set α} (hs : MeasurableSet s) :
     ofAddContentLpTop ν hν₀ hνμ (linftyIndicator μ ℝ s hs) = ν s :=
@@ -251,7 +265,7 @@ theorem ofAddContentLpTop_linftyIndicator {s : Set α} (hs : MeasurableSet s) :
 theorem ofAddContentLpTop_one : ofAddContentLpTop ν hν₀ hνμ 1 = ν univ := by
   simpa using ofAddContentLpTop_linftyIndicator hν₀ hνμ MeasurableSet.univ
 
-/-- The content of the functional associated to `ν` is `ν`, on measurable sets. -/
+/-- The content of the functional associated to {lean}`ν` is {lean}`ν`, on measurable sets. -/
 @[simp]
 theorem toAddContentLpTop_ofAddContentLpTop_apply {s : Set α} (hs : MeasurableSet s) :
     (ofAddContentLpTop ν hν₀ hνμ).toLinearMap.toAddContentLpTop s = ν s :=
@@ -259,7 +273,7 @@ theorem toAddContentLpTop_ofAddContentLpTop_apply {s : Set α} (hs : MeasurableS
 
 end ofAddContent
 
-/-- A positive functional on `L∞(μ)` is the integral against its content. -/
+/-- A positive functional on $`L^\infty(\mu)` is the integral against its content. -/
 @[simp]
 theorem ofAddContentLpTop_toAddContentLpTop (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) :
     ofAddContentLpTop M.toLinearMap.toAddContentLpTop (fun s _ => M.toAddContentLpTop_nonneg s)
@@ -267,8 +281,8 @@ theorem ofAddContentLpTop_toAddContentLpTop (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) 
   ext_linftyIndicator fun s hs => by
     rw [ofAddContentLpTop_linftyIndicator, LinearMap.toAddContentLpTop_apply _ hs, coe_toLinearMap]
 
-/-- Contents agreeing on measurable sets give the same functional on `L∞`: values of a content on
-nonmeasurable sets play no role. -/
+/-- Contents agreeing on measurable sets give the same functional on $`L^\infty`: values of a
+content on nonmeasurable sets play no role. -/
 theorem ofAddContentLpTop_congr {ν ν' : AddContent ℝ {s : Set α | MeasurableSet s}}
     (hν₀ : ∀ s, MeasurableSet s → 0 ≤ ν s) (hνμ : ∀ s, MeasurableSet s → μ s = 0 → ν s = 0)
     (hν₀' : ∀ s, MeasurableSet s → 0 ≤ ν' s) (hνμ' : ∀ s, MeasurableSet s → μ s = 0 → ν' s = 0)
@@ -278,10 +292,10 @@ theorem ofAddContentLpTop_congr {ν ν' : AddContent ℝ {s : Set α | Measurabl
     rw [ofAddContentLpTop_linftyIndicator, ofAddContentLpTop_linftyIndicator, h s hs]
 
 variable (μ) in
-/-- Positive linear functionals on `L∞(μ)` correspond to nonnegative real contents on the
-measurable sets that vanish on `μ`-null sets and, by the convention of
-`LinearMap.toAddContentLpTop`, on nonmeasurable sets. The forward map evaluates at indicators;
-the inverse is `PositiveLinearMap.ofAddContentLpTop`. -/
+/-- Positive linear functionals on $`L^\infty(\mu)` correspond to nonnegative real contents on the
+measurable sets that vanish on {lean}`μ`-null sets and, by the convention of
+{name}`LinearMap.toAddContentLpTop`, on nonmeasurable sets. The forward map evaluates at indicators;
+the inverse is {name}`PositiveLinearMap.ofAddContentLpTop`. -/
 def addContentLpTopEquiv :
     (Lp ℝ ∞ μ →ₚ[ℝ] ℝ) ≃ {ν : AddContent ℝ {s : Set α | MeasurableSet s} //
       (∀ s, 0 ≤ ν s) ∧ (∀ s, MeasurableSet s → μ s = 0 → ν s = 0) ∧
@@ -297,14 +311,16 @@ def addContentLpTopEquiv :
     · exact toAddContentLpTop_ofAddContentLpTop_apply _ _ hs
     · rw [LinearMap.toAddContentLpTop_of_not_measurableSet _ hs, ν.property.2.2 s hs]
 
-/-- The content of `M` under `addContentLpTopEquiv` is `M.toLinearMap.toAddContentLpTop`. -/
+/-- The content of {lean}`M` under {name}`addContentLpTopEquiv` is
+{lean}`M.toLinearMap.toAddContentLpTop`. -/
 @[simp]
 theorem coe_addContentLpTopEquiv_apply (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) :
     (addContentLpTopEquiv μ M : AddContent ℝ {s : Set α | MeasurableSet s}) =
       M.toLinearMap.toAddContentLpTop :=
   (rfl)
 
-/-- The content of a sum of positive functionals on `L∞(μ)` is their pointwise content sum. -/
+/-- The content of a sum of positive functionals on $`L^\infty(\mu)` is their pointwise content sum.
+-/
 @[simp↓] -- Distribute before rewriting the underlying content.
 theorem addContentLpTopEquiv_add_apply (M N : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) (s : Set α) :
     (addContentLpTopEquiv μ (M + N)).val s =
@@ -315,7 +331,7 @@ theorem addContentLpTopEquiv_add_apply (M N : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) (s 
   · simp only [coe_addContentLpTopEquiv_apply,
       LinearMap.toAddContentLpTop_of_not_measurableSet _ hs, add_zero]
 
-/-- The functional of a content under `addContentLpTopEquiv` is `ofAddContentLpTop`. -/
+/-- The functional of a content under {name}`addContentLpTopEquiv` is {name}`ofAddContentLpTop`. -/
 @[simp]
 theorem addContentLpTopEquiv_symm_apply
     (ν : {ν : AddContent ℝ {s : Set α | MeasurableSet s} //
@@ -325,8 +341,8 @@ theorem addContentLpTopEquiv_symm_apply
         (fun s _ => ν.property.1 s) ν.property.2.1 :=
   (rfl)
 
-/-- `addContentLpTopEquiv` is an order isomorphism: one positive functional lies below another
-on the nonnegative cone of `L∞(μ)` exactly when its content lies below the other content on
+/-- {name}`addContentLpTopEquiv` is an order isomorphism: one positive functional lies below another
+on the nonnegative cone of $`L^\infty(\mu)` exactly when its content lies below the other content on
 every set. -/
 theorem le_iff_addContentLpTopEquiv_le (M M' : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) :
     (∀ φ : Lp ℝ ∞ μ, 0 ≤ φ → M φ ≤ M' φ) ↔
@@ -358,16 +374,16 @@ theorem le_iff_addContentLpTopEquiv_le (M M' : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) :
 
 /-! ### Contents on the null-measurable sets
 
-A content on the measurable sets vanishing on `μ`-null sets extends uniquely to the
-`μ`-null-measurable sets (`MeasureTheory.AddContent.completion`), so the correspondence holds
-equally for the measurable sets of the completion of `μ`. -/
+A content on the measurable sets vanishing on $`\mu`-null sets extends uniquely to the
+$`\mu`-null-measurable sets ({name}`MeasureTheory.AddContent.completion`), so the correspondence
+holds equally for the measurable sets of the completion of $`\mu`. -/
 
 variable (μ) in
-/-- Positive linear functionals on `L∞(μ)` correspond to nonnegative real contents on the
-`μ`-null-measurable sets that vanish on `μ`-null sets and, by convention, on sets that are not
-null-measurable. The forward map extends the content `LinearMap.toAddContentLpTop` of a functional
-to the null-measurable sets; the inverse integrates against the restriction of a content to the
-measurable sets. -/
+/-- Positive linear functionals on $`L^\infty(\mu)` correspond to nonnegative real contents on the
+{lean}`μ`-null-measurable sets that vanish on {lean}`μ`-null sets and, by convention, on sets that
+are not null-measurable. The forward map extends the content {name}`LinearMap.toAddContentLpTop` of
+a functional to the null-measurable sets; the inverse integrates against the restriction of a
+content to the measurable sets. -/
 def addContentLpTopCompletionEquiv :
     (Lp ℝ ∞ μ →ₚ[ℝ] ℝ) ≃ {ν : AddContent ℝ {s : Set α | NullMeasurableSet s μ} //
       (∀ s, 0 ≤ ν s) ∧ (∀ s, μ s = 0 → ν s = 0) ∧ ∀ s, ¬NullMeasurableSet s μ → ν s = 0} where
@@ -383,7 +399,7 @@ def addContentLpTopCompletionEquiv :
     rw [toAddContentLpTop_ofAddContentLpTop_apply _ _ hu, AddContent.map_apply, preimage_id])
     ν.property.2.2
 
-/-- The content of `M` under `addContentLpTopCompletionEquiv` extends its content on the
+/-- The content of {lean}`M` under {name}`addContentLpTopCompletionEquiv` extends its content on the
 measurable sets. -/
 @[simp]
 theorem coe_addContentLpTopCompletionEquiv_apply (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) :
@@ -392,8 +408,8 @@ theorem coe_addContentLpTopCompletionEquiv_apply (M : Lp ℝ ∞ μ →ₚ[ℝ] 
         (fun _ hs h => M.toLinearMap.toAddContentLpTop_of_measure_eq_zero hs h) :=
   (rfl)
 
-/-- If `φ` represents the indicator of `s` in `L∞(μ)`, the completed content of `s` is `M φ`.
-The existence of this class implies that `s` is null-measurable. -/
+/-- If {lean}`φ` represents the indicator of {lean}`s` in $`L^\infty(\mu)`, the completed content of
+{lean}`s` is {lean}`M φ`. The existence of this class implies that {lean}`s` is null-measurable. -/
 theorem addContentLpTopCompletionEquiv_apply_of_ae_eq_indicator (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ)
     {s : Set α} {φ : Lp ℝ ∞ μ} (hφ : φ =ᵐ[μ] s.indicator (1 : α → ℝ)) :
     (addContentLpTopCompletionEquiv μ M).val s = M φ := by
@@ -408,7 +424,7 @@ theorem addContentLpTopCompletionEquiv_apply_of_ae_eq_indicator (M : Lp ℝ ∞ 
     AddContent.completion_apply_of_nullMeasurableSet _ hs, LinearMap.toAddContentLpTop_apply _ ht,
     coe_toLinearMap, hclass]
 
-/-- On a null-measurable set, the completed content of `M` is its value on the class of the
+/-- On a null-measurable set, the completed content of {lean}`M` is its value on the class of the
 set's indicator function. -/
 -- Not a simp lemma: expanding to `MemLp.toLp` would obscure the simpler evaluation rules on
 -- measurable sets and on null sets.
@@ -419,7 +435,7 @@ theorem addContentLpTopCompletionEquiv_apply (M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ)
   exact M.addContentLpTopCompletionEquiv_apply_of_ae_eq_indicator
     ((memLp_top_const (1 : ℝ)).indicator hs).coeFn_toLp
 
-/-- The completed content of a sum of positive functionals on `L∞(μ)` is their pointwise
+/-- The completed content of a sum of positive functionals on $`L^\infty(\mu)` is their pointwise
 completed content sum. -/
 @[simp↓] -- Distribute before rewriting the underlying content.
 theorem addContentLpTopCompletionEquiv_add_apply (M N : Lp ℝ ∞ μ →ₚ[ℝ] ℝ) (s : Set α) :
@@ -431,7 +447,7 @@ theorem addContentLpTopCompletionEquiv_add_apply (M N : Lp ℝ ∞ μ →ₚ[ℝ
   · simp only [coe_addContentLpTopCompletionEquiv_apply,
       AddContent.completion_of_not_nullMeasurableSet _ hs, add_zero]
 
-/-- The functional of a content under `addContentLpTopCompletionEquiv` integrates against its
+/-- The functional of a content under {name}`addContentLpTopCompletionEquiv` integrates against its
 restriction to the measurable sets. -/
 @[simp]
 theorem addContentLpTopCompletionEquiv_symm_apply
@@ -447,8 +463,8 @@ section Group
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] {ν : Measure G}
   [ν.IsMulLeftInvariant]
 
-/-- A positive functional on `L∞` of a left-invariant measure is invariant under left translation
-exactly when its content is invariant under left translation of measurable sets. -/
+/-- A positive functional on $`L^\infty` of a left-invariant measure is invariant under left
+translation exactly when its content is invariant under left translation of measurable sets. -/
 theorem forall_apply_leftTranslation_eq_iff (M : Lp ℝ ∞ ν →ₚ[ℝ] ℝ) :
     (∀ (g : G) φ, M (Lp.leftTranslation ν ∞ ℝ g φ) = M φ) ↔
       ∀ (g : G) s, MeasurableSet s →
@@ -467,8 +483,9 @@ theorem forall_apply_leftTranslation_eq_iff (M : Lp ℝ ∞ ν →ₚ[ℝ] ℝ) 
           LinearMap.toAddContentLpTop_comp_leftTranslation _ g hs, h g s hs]
     exact fun φ => LinearMap.congr_fun this φ
 
-/-- A positive functional on `L∞` of a left-invariant measure is invariant under left translation
-exactly when its content on the null-measurable sets is invariant under left translation. -/
+/-- A positive functional on $`L^\infty` of a left-invariant measure is invariant under left
+translation exactly when its content on the null-measurable sets is invariant under left
+translation. -/
 theorem forall_apply_leftTranslation_eq_iff_completion (M : Lp ℝ ∞ ν →ₚ[ℝ] ℝ) :
     (∀ (g : G) φ, M (Lp.leftTranslation ν ∞ ℝ g φ) = M φ) ↔
       ∀ (g : G) s, (addContentLpTopCompletionEquiv ν M).val (g • s) =
@@ -485,11 +502,11 @@ namespace MeasureTheory
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] {μ : Measure G}
   [μ.IsMulLeftInvariant]
 
-/-- **Invariant means on `L∞` and invariant finitely additive probabilities.** For a
-left-invariant measure `μ` on a group, `L∞(μ)` carries a positive linear functional taking the
-value one at one and invariant under left translation exactly when the measurable sets carry a
-finitely additive probability which vanishes on `μ`-null sets and is invariant under left
-translation. -/
+/-- *Invariant means on $`L^\infty` and invariant finitely additive probabilities.* For a
+left-invariant measure {lean}`μ` on a group, $`L^\infty(\mu)` carries a positive linear functional
+taking the value one at one and invariant under left translation exactly when the measurable sets
+carry a finitely additive probability which vanishes on {lean}`μ`-null sets and is invariant under
+left translation. -/
 theorem exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent :
     (∃ M : Lp ℝ ∞ μ →ₚ[ℝ] ℝ, M 1 = 1 ∧
       ∀ g φ, M (Lp.leftTranslation μ ∞ ℝ g φ) = M φ) ↔

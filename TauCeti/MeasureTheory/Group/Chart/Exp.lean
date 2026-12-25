@@ -10,12 +10,16 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Normed.Algebra.Exponential.Lipschitz
 import TauCeti.Analysis.Normed.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Right translations in exponential coordinates
 
-Exponential coordinates through a monoid homomorphism satisfy `ControlsTranslations`
-on some neighborhood of zero. This supplies the translation estimate for
-`mulEquivHaarChar_eq_abs_det` in an exponential chart.
+Exponential coordinates through a monoid homomorphism satisfy
+{name}`MeasureTheory.ControlsTranslations` on some neighborhood of zero. This supplies the
+translation estimate for
+{name (scope := "TauCeti.MeasureTheory.Group.Chart.Determinant")}`MeasureTheory.mulEquivHaarChar_eq_abs_det`
+in an exponential chart.
 -/
 
 public section

@@ -9,10 +9,12 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 public import TauCeti.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 
+set_option doc.verso true
+
 /-!
 # Convolution by finite complex measures on Bochner Lᵖ
 
-For `1 ≤ p < ∞`, a finite complex measure acts on complex Banach-valued Lᵖ by averaging
+For $`1 \le p < \infty`, a finite complex measure acts on complex Banach-valued Lᵖ by averaging
 translations. Its operator norm is at most its total variation. Almost every spatial point
 has a translate integrable against the variation measure, and the pointwise vector-measure
 integral represents the resulting Lᵖ class. In particular this formula is independent of the
@@ -20,7 +22,7 @@ representative of the input, even when the measure has atoms or is singular.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -38,7 +40,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [NormedSpace ℂ F] [CompleteSpace F] in
 /-- Translates of an Lᵖ class are integrable against the total variation of every finite
-complex measure, for finite `p`. -/
+complex measure, for finite {lean}`p`. -/
 theorem integrable_translateLp [NormedSpace ℝ F] (η : ComplexMeasure E) (hp : p ≠ ∞)
     (f : Lp F p μ) :
     η.Integrable (fun y ↦ μ.translateLp p (-y) f) := by
@@ -55,8 +57,8 @@ private theorem norm_integral_polar_translateLp_le (η : ComplexMeasure E)
     rw [norm_smul, LinearIsometryEquiv.norm_map, hy, one_mul]
   · simp [mul_comm]
 
-/-- Convolution by a finite complex measure on Bochner Lᵖ, for `1 ≤ p < ∞`.
-It is the integral of `f(· - y)` against the complex measure. -/
+/-- Convolution by a finite complex measure on Bochner Lᵖ, for $`1 \le p < \infty`.
+It is the integral of $`f(\cdot - y)` against the complex measure. -/
 def convolutionLp (η : ComplexMeasure E) (μ : Measure E) [μ.IsAddHaarMeasure]
     (hp : p ≠ ∞) : Lp F p μ →L[ℂ] Lp F p μ :=
   LinearMap.mkContinuous
@@ -124,7 +126,7 @@ theorem convolutionLp_smul (η : ComplexMeasure E) (hp : p ≠ ∞) (c : ℂ) :
 
 omit [NormedSpace ℂ F] [CompleteSpace F] in
 /-- An arbitrary Lᵖ representative has translates integrable against a finite complex
-measure at almost every spatial point, for finite `p`. -/
+measure at almost every spatial point, for finite {lean}`p`. -/
 theorem ae_integrable_comp_sub [NormedSpace ℝ F] (η : ComplexMeasure E) (hp : p ≠ ∞) {f : E → F}
     (hf : MemLp f p μ) : ∀ᵐ x ∂μ, η.Integrable (fun y ↦ f (x - y)) := by
   apply (η.integrable_translateLp hp (hf.toLp f)).ae_integrable_of_ae_eq_Lp
@@ -136,7 +138,7 @@ theorem ae_integrable_comp_sub [NormedSpace ℝ F] (η : ComplexMeasure E) (hp :
     simpa only [sub_eq_add_neg] using hf.coeFn_translateLp_toLp (-y)
 
 /-- The pointwise integral against a finite complex measure represents its convolution
-operator on every Lᵖ input, for finite `p`. -/
+operator on every Lᵖ input, for finite {lean}`p`. -/
 theorem coeFn_convolutionLp_toLp (η : ComplexMeasure E) (hp : p ≠ ∞) {f : E → F}
     (hf : MemLp f p μ) :
     (η.convolutionLp μ hp (hf.toLp f) : E → F) =ᵐ[μ]

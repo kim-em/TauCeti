@@ -9,13 +9,15 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 
+set_option doc.verso true
+
 /-!
 # One-sided moving averages in Lᵖ
 
 The backward difference quotient of a primitive is a convolution with a dilate of the
-indicator of `(0, 1]`. The approximate identity theorem
-`TauCeti.tendsto_eLpNorm_convolution_comp_inv_smul_sub` thus gives convergence in `Lᵖ`
-without requiring the primitive itself to belong to `Lᵖ`.
+indicator of $`(0, 1]`. The approximate identity theorem
+{name}`TauCeti.tendsto_eLpNorm_convolution_comp_inv_smul_sub` thus gives convergence in $`L^p`
+without requiring the primitive itself to belong to $`L^p`.
 -/
 
 public section
@@ -25,8 +27,8 @@ open scoped ENNReal Convolution
 
 namespace MeasureTheory
 
-/-- Averages over `[x - t, x]` tend in `Lᵖ` to the original function as `t ↓ 0`, for
-`1 ≤ p < ∞`. -/
+/-- Averages over $`[x - t, x]` tend in $`L^p` to the original function as $`t \downarrow 0`, for
+$`1 \le p < \infty`. -/
 theorem MemLp.tendsto_eLpNorm_inv_smul_intervalIntegral_sub {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : ℝ → E} (hf : MemLp f p volume) (hp : p ≠ ∞) :

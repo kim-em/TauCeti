@@ -7,48 +7,53 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.HilbertSchmidt
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral operators of functions
 
-A bounded operator `T : L²(ν) → L²(μ)` is the *integral operator of a function*
-`k : α × β → 𝕜` (`TauCeti.IsKernelOperatorL2 T k`) when `(T g)(x) = ∫ k(x, y) g(y) dν(y)` for
-`μ`-almost every `x` and every `g ∈ L²(ν)`. The integral is a Bochner integral, which is `0`
-wherever the integrand is not integrable; the predicate is meant for square-integrable `k`, for
-which the integrand is integrable for almost every `x` (`TauCeti.ae_integrable_kernel_mul`).
-The suffix `L2`, as in `TauCeti.integralOperatorL2`, distinguishes this predicate on `L²` from
-integral operators on other function spaces, such as spaces of continuous functions.
+A bounded operator $`T : L^2(\nu) \to L^2(\mu)` is the _integral operator of a function_
+$`k : \alpha \times \beta \to \mathbb{k}` ({forward}`TauCeti.IsKernelOperatorL2` applied to $`T` and
+$`k`) when $`(T g)(x) = \int k(x, y) g(y) \, d\nu(y)` for $`\mu`-almost every $`x` and every
+$`g \in L^2(\nu)`. The integral is a Bochner integral, which is $`0` wherever the integrand is not
+integrable; the predicate is meant for square-integrable $`k`, for which the integrand is integrable
+for almost every $`x` ({name}`TauCeti.ae_integrable_kernel_mul`). The suffix $`L_2`, as in
+{name}`TauCeti.integralOperatorL2`, distinguishes this predicate on $`L^2` from integral operators
+on other function spaces, such as spaces of continuous functions.
 
-For `k ∈ L²(μ ⊗ ν)` the predicate holds exactly for `T = T_k`, the operator
-`TauCeti.integralOperatorL2 μ ν k`, by the integral formula and the uniqueness of the operator
-with given values.
+For $`k \in L^2(\mu \otimes \nu)` the predicate holds exactly for $`T = T_k`, the operator
+{name}`TauCeti.integralOperatorL2` applied to $`\mu`, $`\nu` and $`k`, by the integral formula and
+the uniqueness of the operator with given values.
 
 ## Main declarations
 
-* `TauCeti.IsKernelOperatorL2 T k`: `T` is the integral operator of `k`.
-* `TauCeti.isKernelOperatorL2_zero`, `TauCeti.IsKernelOperatorL2.smul`,
-  `TauCeti.IsKernelOperatorL2.neg`, `TauCeti.IsKernelOperatorL2.add`: the predicate is compatible
-  with the linear operations, the last for square-integrable functions.
-* `TauCeti.IsKernelOperatorL2.congr_kernel`: the predicate depends on `k` only up to
-  `μ ⊗ ν`-null sets.
-* `TauCeti.IsKernelOperatorL2.unique`: an operator is determined by a function of which it is the
-  integral operator.
-* `TauCeti.isKernelOperatorL2_iff_of_memLp`: for square-integrable `k`, `T` is the integral
-  operator of `k` exactly when `T = T_k`.
-* `TauCeti.IsKernelOperatorL2.ae_eq_of_memLp`: a square-integrable function of which `T` is the
-  integral operator is unique up to null sets.
-* `TauCeti.isKernelOperatorL2_zero_indicator_diagonal`: when `ν` vanishes on singletons the
-  indicator of the diagonal is null, so a definition accepting it as the kernel of the identity
+* {forward}`TauCeti.IsKernelOperatorL2` applied to $`T` and $`k`: $`T` is the integral operator of
+  $`k`.
+* {forward}`TauCeti.isKernelOperatorL2_zero`, {forward}`TauCeti.IsKernelOperatorL2.smul`,
+  {forward}`TauCeti.IsKernelOperatorL2.neg`, {forward}`TauCeti.IsKernelOperatorL2.add`: the
+  predicate is compatible with the linear operations, the last for square-integrable functions.
+* {forward}`TauCeti.IsKernelOperatorL2.congr_kernel`: the predicate depends on $`k` only up to
+  $`\mu \otimes \nu`-null sets.
+* {forward}`TauCeti.IsKernelOperatorL2.unique`: an operator is determined by a function of which it
+  is the integral operator.
+* {forward}`TauCeti.isKernelOperatorL2_iff_of_memLp`: for square-integrable $`k`, $`T` is the
+  integral operator of $`k` exactly when $`T = T_k`.
+* {forward}`TauCeti.IsKernelOperatorL2.ae_eq_of_memLp`: a square-integrable function of which $`T`
+  is the integral operator is unique up to null sets.
+* {forward}`TauCeti.isKernelOperatorL2_zero_indicator_diagonal`: when $`\nu` vanishes on singletons
+  the indicator of the diagonal is null, so a definition accepting it as the kernel of the identity
   would produce the zero operator.
 
 The identification of these operators with the Hilbert–Schmidt operators is in
-`TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.HilbertSchmidt`.
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.HilbertSchmidt`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Theorem VI.23.
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2nd ed., AMS, 2014, §6.3.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2nd ed., AMS, 2014, §6.3.
 -/
 
 public section
@@ -63,9 +68,10 @@ namespace TauCeti
 variable {α β 𝕜 : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {ν : Measure β}
 
-/-- A bounded operator `T : L²(ν) → L²(μ)` is the **integral operator of the function** `k` when
-`(T g)(x) = ∫ k(x, y) g(y) dν(y)` for `μ`-almost every `x` and every `g ∈ L²(ν)`. The integral is
-a Bochner integral, so the predicate is meant for square-integrable `k`. -/
+/-- A bounded operator $`T : L^2(\nu) \to L^2(\mu)` is the *integral operator of the function*
+{lean}`k` when $`(T g)(x) = \int k(x, y) g(y) \, d\nu(y)` for {lean}`μ`-almost every $`x` and every
+$`g \in L^2(\nu)`. The integral is a Bochner integral, so the predicate is meant for
+square-integrable {lean}`k`. -/
 def IsKernelOperatorL2 (T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (k : α × β → 𝕜) : Prop :=
   ∀ g : Lp 𝕜 2 ν, T g =ᵐ[μ] fun x ↦ ∫ y, k (x, y) * g y ∂ν
 
@@ -73,7 +79,7 @@ theorem isKernelOperatorL2_def {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : �
     IsKernelOperatorL2 T k ↔ ∀ g : Lp 𝕜 2 ν, T g =ᵐ[μ] fun x ↦ ∫ y, k (x, y) * g y ∂ν :=
   Iff.rfl
 
-/-- **Uniqueness of the operator.** Two integral operators of the same function are equal. -/
+/-- *Uniqueness of the operator.* Two integral operators of the same function are equal. -/
 theorem IsKernelOperatorL2.unique {T S : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : α × β → 𝕜}
     (hT : IsKernelOperatorL2 T k) (hS : IsKernelOperatorL2 S k) : T = S :=
   ContinuousLinearMap.ext fun g ↦ Lp.ext ((hT g).trans (hS g).symm)
@@ -86,7 +92,8 @@ theorem isKernelOperatorL2_zero : IsKernelOperatorL2 (0 : Lp 𝕜 2 ν →L[𝕜
   rw [zero_apply, hx]
   simp
 
-/-- `c • T` is the integral operator of `c • k` when `T` is the integral operator of `k`. -/
+/-- $`c \cdot T` is the integral operator of $`c \cdot k` when {lean}`T` is the integral operator of
+{lean}`k`. -/
 theorem IsKernelOperatorL2.smul {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : α × β → 𝕜} (c : 𝕜)
     (h : IsKernelOperatorL2 T k) : IsKernelOperatorL2 (c • T) (c • k) := by
   intro g
@@ -95,7 +102,7 @@ theorem IsKernelOperatorL2.smul {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : 
   rw [hx, Pi.smul_apply, hx', smul_eq_mul, ← integral_const_mul]
   simp [mul_assoc]
 
-/-- `-T` is the integral operator of `-k` when `T` is the integral operator of `k`. -/
+/-- $`-T` is the integral operator of $`-k` when {lean}`T` is the integral operator of {lean}`k`. -/
 theorem IsKernelOperatorL2.neg {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : α × β → 𝕜}
     (h : IsKernelOperatorL2 T k) : IsKernelOperatorL2 (-T) (-k) := by
   rw [← neg_one_smul 𝕜 T, ← neg_one_smul 𝕜 k]
@@ -105,7 +112,8 @@ section SFinite
 
 variable [SFinite ν]
 
-/-- Being an integral operator of `k` depends on `k` only up to `μ ⊗ ν`-null sets. -/
+/-- Being an integral operator of {lean}`k` depends on {lean}`k` only up to $`\mu \otimes \nu`-null
+sets. -/
 theorem IsKernelOperatorL2.congr_kernel {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k k' : α × β → 𝕜}
     (h : IsKernelOperatorL2 T k) (hkk' : k =ᵐ[μ.prod ν] k') : IsKernelOperatorL2 T k' := by
   intro g
@@ -119,31 +127,32 @@ theorem isKernelOperatorL2_congr_kernel {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 �
     (hkk' : k =ᵐ[μ.prod ν] k') : IsKernelOperatorL2 T k ↔ IsKernelOperatorL2 T k' :=
   ⟨fun h ↦ h.congr_kernel hkk', fun h ↦ h.congr_kernel hkk'.symm⟩
 
-/-- `T_K` is the integral operator of `K`: the integral formula. -/
+/-- $`T_K` is the integral operator of {lean}`K`: the integral formula. -/
 theorem isKernelOperatorL2_integralOperatorL2 (K : Lp 𝕜 2 (μ.prod ν)) :
     IsKernelOperatorL2 (integralOperatorL2 μ ν K) K :=
   coeFn_integralOperatorL2 K
 
-/-- For a kernel `K ∈ L²(μ ⊗ ν)`, `T` is the integral operator of `K` exactly when `T = T_K`. -/
+/-- For a kernel $`K \in L^2(\mu \otimes \nu)`, {lean}`T` is the integral operator of {lean}`K`
+exactly when $`T = T_K`. -/
 theorem isKernelOperatorL2_iff_eq_integralOperatorL2 {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ}
     {K : Lp 𝕜 2 (μ.prod ν)} : IsKernelOperatorL2 T K ↔ T = integralOperatorL2 μ ν K :=
   ⟨fun h ↦ h.unique (isKernelOperatorL2_integralOperatorL2 K),
     fun h ↦ h ▸ isKernelOperatorL2_integralOperatorL2 K⟩
 
-/-- For a square-integrable function `k`, `T` is the integral operator of `k` exactly when it is
-the integral operator `T_k` of the class of `k`. -/
+/-- For a square-integrable function {lean}`k`, {lean}`T` is the integral operator of {lean}`k`
+exactly when it is the integral operator $`T_k` of the class of {lean}`k`. -/
 theorem isKernelOperatorL2_iff_of_memLp {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : α × β → 𝕜}
     (hk : MemLp k 2 (μ.prod ν)) : IsKernelOperatorL2 T k ↔ T = integralOperatorL2 μ ν (hk.toLp k) :=
   (isKernelOperatorL2_congr_kernel hk.coeFn_toLp.symm).trans
     isKernelOperatorL2_iff_eq_integralOperatorL2
 
-/-- A square-integrable function has an integral operator, `T_k`. -/
+/-- A square-integrable function has an integral operator, $`T_k`. -/
 theorem isKernelOperatorL2_integralOperatorL2_toLp {k : α × β → 𝕜} (hk : MemLp k 2 (μ.prod ν)) :
     IsKernelOperatorL2 (integralOperatorL2 μ ν (hk.toLp k)) k :=
   (isKernelOperatorL2_iff_of_memLp hk).2 rfl
 
-/-- `T + S` is the integral operator of `k + k'` when `T` and `S` are the integral operators of
-the square-integrable functions `k` and `k'`. -/
+/-- $`T + S` is the integral operator of $`k + k'` when {lean}`T` and {lean}`S` are the integral
+operators of the square-integrable functions {lean}`k` and {lean}`k'`. -/
 theorem IsKernelOperatorL2.add {T S : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k k' : α × β → 𝕜}
     (hT : IsKernelOperatorL2 T k) (hS : IsKernelOperatorL2 S k') (hk : MemLp k 2 (μ.prod ν))
     (hk' : MemLp k' 2 (μ.prod ν)) : IsKernelOperatorL2 (T + S) (k + k') := by
@@ -157,8 +166,8 @@ section SigmaFinite
 
 variable [SigmaFinite μ] [SigmaFinite ν]
 
-/-- **Uniqueness of the kernel.** Two square-integrable functions with the same integral
-operator agree `μ ⊗ ν`-almost everywhere. -/
+/-- *Uniqueness of the kernel.* Two square-integrable functions with the same integral
+operator agree $`\mu \otimes \nu`-almost everywhere. -/
 theorem IsKernelOperatorL2.ae_eq_of_memLp {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k k' : α × β → 𝕜}
     (h : IsKernelOperatorL2 T k) (h' : IsKernelOperatorL2 T k') (hk : MemLp k 2 (μ.prod ν))
     (hk' : MemLp k' 2 (μ.prod ν)) : k =ᵐ[μ.prod ν] k' := by
@@ -169,10 +178,10 @@ theorem IsKernelOperatorL2.ae_eq_of_memLp {T : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2
 
 end SigmaFinite
 
-/-- **The indicator of the diagonal has zero integral operator.** When `ν` vanishes on
+/-- *The indicator of the diagonal has zero integral operator.* When {lean}`ν` vanishes on
 singletons, the indicator of the diagonal vanishes almost everywhere, so the zero operator is its
-integral operator. Consequently, by `IsKernelOperatorL2.unique`, the diagonal indicator is not a
-kernel of the identity of `L²(ν)` unless `L²(ν) = 0`. -/
+integral operator. Consequently, by {name}`IsKernelOperatorL2.unique`, the diagonal indicator is not
+a kernel of the identity of $`L^2(\nu)` unless $`L^2(\nu) = 0`. -/
 theorem isKernelOperatorL2_zero_indicator_diagonal [MeasurableEq α] {ν : Measure α} [SFinite ν]
     [NullSingletonClass ν] :
     IsKernelOperatorL2 (0 : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) ((Set.diagonal α).indicator 1) := by

@@ -9,42 +9,48 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds for an operator on `L²` from bounds for its adjoint
+# $`L^p` bounds for an operator on $`L^2` from bounds for its adjoint
 
-Let `T : L²(μ; E) → L²(ν; F)` be a bounded operator between `L²` spaces of Hilbert space valued
-functions, and let `T†` be its Hilbert space adjoint. If `T†` is bounded from `L^{q'}` to
-`L^{p'}` on `L²`, that is `‖T† g‖_{p'} ≤ C ‖g‖_{q'}` for every `g ∈ L²`, then `T` is bounded from
-`Lᵖ` to `L^q` on `L²` with the same constant, where `p, p'` and `q, q'` are pairs of Hölder
-conjugate exponents and the target measure is σ-finite.
+Let $`T : L^2(\mu; E) \to L^2(\nu; F)` be a bounded operator between $`L^2` spaces of Hilbert space
+valued functions, and let $`T^\dagger` be its Hilbert space adjoint. If $`T^\dagger` is bounded from
+$`L^{q'}` to $`L^{p'}` on $`L^2`, that is $`\|T^\dagger g\|_{p'} \le C \|g\|_{q'}` for every
+$`g \in L^2`, then $`T` is bounded from $`L^p` to $`L^q` on $`L^2` with the same constant, where
+$`p, p'` and $`q, q'` are pairs of Hölder conjugate exponents and the target measure is σ-finite.
 
-This is the duality argument that transfers a bound in one range of exponents to the dual
-range: for instance the Calderón–Zygmund bound for `1 < p < 2` gives the bound for `2 < p < ∞`.
-Neither `‖T f‖_q` nor `‖f‖_p` is assumed finite, so when `C < ∞` the theorem in particular shows
-that `T` maps `L² ∩ Lᵖ` into `L^q`: the pairing of `T f` is only tested against bounded functions
-of finite-measure support (`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`).
+This is the duality argument that transfers a bound in one range of exponents to the dual range: for
+instance the Calderón–Zygmund bound for $`1 < p < 2` gives the bound for $`2 < p < \infty`. Neither
+$`\|T f\|_q` nor $`\|f\|_p` is assumed finite, so when $`C < \infty` the theorem in particular shows
+that $`T` maps $`L^2 \cap L^p` into $`L^q`: the pairing of $`T f` is only tested against bounded
+functions of finite-measure support
+({name (full := MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le)}`AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`).
 
-The same argument transfers weighted bounds. For real weights `u` on the source and `w` on the
-target, a bound `‖u⁻¹ T† g‖_{p'} ≤ C ‖w⁻¹ g‖_{q'}` for the adjoint gives
-`‖w T f‖_q ≤ C ‖u f‖_p` for the operator. The weights need not be bounded: the pairing of `w T f`
-is computed through the bounded truncations `wₙ = w / (1 + |w| / (n + 1))`, which converge to
-`w` with `|wₙ| ≤ |w|`. For exponential weights `u = w = exp (c ρ)` this turns an estimate showing
-that `T†` preserves decay at rate `-c` into one showing that `T` preserves decay at rate `c`.
+The same argument transfers weighted bounds. For real weights $`u` on the source and $`w` on the
+target, a bound $`\|u^{-1} T^\dagger g\|_{p'} \le C \|w^{-1} g\|_{q'}` for the adjoint gives
+$`\|w T f\|_q \le C \|u f\|_p` for the operator. The weights need not be bounded: the pairing of
+$`w T f` is computed through the bounded truncations $`w_n = w / (1 + |w| / (n + 1))`, which
+converge to $`w` with $`|w_n| \le |w|`. For exponential weights $`u = w = \exp(c(\rho))` this turns
+an estimate showing that $`T^\dagger` preserves decay at rate $`-c` into one showing that $`T`
+preserves decay at rate $`c`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le`: a weighted `L^{q'} → L^{p'}`
-  bound for the adjoint gives the dual weighted `Lᵖ → L^q` bound for the operator.
-* `ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`: the unweighted case.
-* `ContinuousLinearMap.eLpNorm_exp_mul_smul_adjoint_apply_le_of_aestronglyMeasurable`: on `L²`,
-  an operator that preserves decay at rate `-c` in the weight `exp(c φ)` has an adjoint that
-  preserves decay at rate `c`.
+* {forward}`ContinuousLinearMap.eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le`: a weighted
+  $`L^{q'} \to L^{p'}` bound for the adjoint gives the dual weighted $`L^p \to L^q` bound for the
+  operator.
+* {forward}`ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`: the unweighted case.
+* {forward}`ContinuousLinearMap.eLpNorm_exp_mul_smul_adjoint_apply_le_of_aestronglyMeasurable`: on
+  $`L^2`, an operator that preserves decay at rate $`-c` in the weight $`\exp(c \varphi)` has an
+  adjoint that preserves decay at rate $`c`.
 
 ## References
 
-* E. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §2.4.
-* L. Grafakos, *Classical Fourier Analysis*, Section 5.3.
+* E. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §2.4.
+* L. Grafakos, _Classical Fourier Analysis_, Section 5.3.
 -/
 
 public section
@@ -58,9 +64,9 @@ variable {α β 𝕜 E F : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ 
   {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- The weighted duality bound for a bounded weight `V` on the target with `|w⁻¹ V| ≤ 1`: the
-pairing of `V T f` with a bounded function `g` of finite-measure support is the pairing of
-`u f` with `u⁻¹ T† (V g)`, and `V g` is an element of `L²`. -/
+/-- The weighted duality bound for a bounded weight {lean}`V` on the target with
+$`|w^{-1} V| \le 1`: the pairing of $`V T f` with a bounded function $`g` of finite-measure support
+is the pairing of $`u f` with $`u^{-1} T^\dagger (V g)`, and $`V g` is an element of $`L^2`. -/
 private theorem eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le_of_le [SigmaFinite ν]
     (T : Lp E 2 μ →L[𝕜] Lp F 2 ν) {p p' q q' : ℝ≥0∞} [p.HolderConjugate p'] [q.HolderConjugate q']
     {u : α → ℝ} {w V : β → ℝ} (hu : ∀ᵐ x ∂μ, u x ≠ 0) (hw : AEStronglyMeasurable w ν)
@@ -102,11 +108,12 @@ private theorem eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le_of_le [SigmaFinite ν
         exact mul_le_of_le_one_left (norm_nonneg _) (hVw y)
     _ = C * eLpNorm (fun x ↦ (u x : 𝕜) • f x) p μ * eLpNorm g q' ν := by ring
 
-/-- **Weighted duality for operators on `L²`.** Let `T : L²(μ; E) → L²(ν; F)` be a bounded operator
-on a σ-finite target, let `p, p'` and `q, q'` be Hölder conjugate, and let `u` and `w`
-be real weights on the source and the target, with `u` nonzero almost everywhere and `w` almost
-everywhere strongly measurable. If the adjoint satisfies `‖u⁻¹ T† g‖_{p'} ≤ C ‖w⁻¹ g‖_{q'}` for
-every `g ∈ L²`, then `‖w T f‖_q ≤ C ‖u f‖_p` for every `f ∈ L²`.
+/-- *Weighted duality for operators on $`L^2`.* Let $`T : L^2(\mu; E) \to L^2(\nu; F)` be a bounded
+operator on a σ-finite target, let $`p, p'` and $`q, q'` be Hölder conjugate, and let {lean}`u` and
+{lean}`w` be real weights on the source and the target, with {lean}`u` nonzero almost everywhere and
+{lean}`w` almost everywhere strongly measurable. If the adjoint satisfies
+$`\|u^{-1} T^\dagger g\|_{p'} \le C \|w^{-1} g\|_{q'}` for every $`g \in L^2`, then
+$`\|w T f\|_q \le C \|u f\|_p` for every $`f \in L^2`.
 
 Neither side of the conclusion is assumed finite, and the weights need not be bounded. -/
 theorem eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le [SigmaFinite ν] (T : Lp E 2 μ →L[𝕜] Lp F 2 ν)
@@ -143,10 +150,10 @@ theorem eLpNorm_smul_le_of_eLpNorm_smul_adjoint_le [SigmaFinite ν] (T : Lp E 2 
     ((RCLike.continuous_ofReal.comp_aestronglyMeasurable hw).smul (Lp.aestronglyMeasurable (T f)))
     (ae_of_all _ fun y ↦ ((RCLike.continuous_ofReal.tendsto _).comp (hlim y)).smul_const _)
 
-/-- **Duality for operators on `L²`.** Let `T : L²(μ; E) → L²(ν; F)` be a bounded operator on a
-σ-finite target, let `p, p'` and `q, q'` be Hölder conjugate, and suppose the
-adjoint satisfies `‖T† g‖_{p'} ≤ C ‖g‖_{q'}` for every `g ∈ L²`. Then
-`‖T f‖_q ≤ C ‖f‖_p` for every `f ∈ L²`. -/
+/-- *Duality for operators on $`L^2`.* Let $`T : L^2(\mu; E) \to L^2(\nu; F)` be a bounded operator
+on a σ-finite target, let $`p, p'` and $`q, q'` be Hölder conjugate, and suppose the adjoint
+satisfies $`\|T^\dagger g\|_{p'} \le C \|g\|_{q'}` for every $`g \in L^2`. Then
+$`\|T f\|_q \le C \|f\|_p` for every $`f \in L^2`. -/
 theorem eLpNorm_le_of_eLpNorm_adjoint_le [SigmaFinite ν] (T : Lp E 2 μ →L[𝕜] Lp F 2 ν)
     {p p' q q' : ℝ≥0∞} [p.HolderConjugate p'] [q.HolderConjugate q'] {C : ℝ≥0∞}
     (hT : ∀ g : Lp F 2 ν, eLpNorm (adjoint T g) p' μ ≤ C * eLpNorm g q' ν) (f : Lp E 2 μ) :
@@ -161,10 +168,11 @@ namespace ContinuousLinearMap
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [SigmaFinite μ]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **Exponential weights pass to the adjoint.** Let `φ` be an almost everywhere strongly
-measurable real function and let `T` be a bounded operator on `L²(μ; F)` with
-`‖exp(-c φ) T f‖₂ ≤ C ‖exp(-c φ) f‖₂` for every `f`. Then its Hilbert space adjoint satisfies
-`‖exp(c φ) T† g‖₂ ≤ C ‖exp(c φ) g‖₂` for every `g`, where either side may be infinite. -/
+/-- *Exponential weights pass to the adjoint.* Let {lean}`φ` be an almost everywhere strongly
+measurable real function and let {lean}`T` be a bounded operator on $`L^2(\mu; F)` with
+$`\|\exp(-c \varphi) T f\|_2 \le C \|\exp(-c \varphi) f\|_2` for every $`f`. Then its Hilbert space
+adjoint satisfies $`\|\exp(c \varphi) T^\dagger g\|_2 \le C \|\exp(c \varphi) g\|_2` for every
+{lean}`g`, where either side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_adjoint_apply_le_of_aestronglyMeasurable {φ : X → ℝ}
     (hφ : AEStronglyMeasurable φ μ) {c : ℝ} {C : ℝ≥0∞} (T : Lp F 2 μ →L[ℝ] Lp F 2 μ)
     (hT : ∀ f, eLpNorm (fun z ↦ Real.exp (-c * φ z) • T f z) 2 μ ≤

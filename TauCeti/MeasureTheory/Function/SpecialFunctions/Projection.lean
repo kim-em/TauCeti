@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Function.SpecialFunctions.GramSchmidt
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable projections onto finite-dimensional ranges
@@ -22,7 +25,7 @@ basis of each varying range is needed. These projections encode measurable plane
 for example the ranges of derivatives of rectifiable parametrizations.
 
 The projection onto a subspace chosen measurably from a countable family, applied to a
-measurable point, is measurable (`Submodule.measurable_starProjection_comp`).
+measurable point, is measurable ({forward}`Submodule.measurable_starProjection_comp`).
 -/
 
 public section

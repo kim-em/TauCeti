@@ -10,48 +10,52 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convergence to zero of `Lᵖ` seminorms from pointwise smallness
+# Convergence to zero of $`L^p` seminorms from pointwise smallness
 
-If a family `f i` is eventually bounded almost everywhere by `δ ‖b‖ₑ` for every `δ > 0`, where `b`
-has finite `Lᵖ` seminorm, then `eLpNorm (f i) p μ → 0`
-(`TauCeti.tendsto_eLpNorm_zero_of_eventually_le_mul`). Taking `b = 1` on a finite measure space,
-a family that eventually becomes uniformly small almost everywhere tends to `0` in every `Lᵖ`
-(`TauCeti.tendsto_eLpNorm_zero_of_eventually_ae_le`). This is how uniform convergence on a set of
-finite measure, or uniform convergence of a coefficient multiplying a fixed `Lᵖ` function, is
-turned into convergence in `Lᵖ`. No lower bound on `p` is needed.
-Conversely, a family tending to `0` in `L^∞` is eventually small almost everywhere
-(`TauCeti.eventually_ae_norm_le_of_tendsto_eLpNorm_top`).
+If a family $`f(i)` is eventually bounded almost everywhere by $`\delta \|b\|_e` for every
+$`\delta > 0`, where $`b` has finite $`L^p` seminorm, then
+$`\operatorname{eLpNorm}(f(i), p, \mu) \to 0`
+({forward}`TauCeti.tendsto_eLpNorm_zero_of_eventually_le_mul`). Taking $`b = 1` on a finite measure
+space, a family that eventually becomes uniformly small almost everywhere tends to $`0` in every
+$`L^p` ({forward}`TauCeti.tendsto_eLpNorm_zero_of_eventually_ae_le`). This is how uniform
+convergence on a set of finite measure, or uniform convergence of a coefficient multiplying a fixed
+$`L^p` function, is turned into convergence in $`L^p`. No lower bound on $`p` is needed. Conversely,
+a family tending to $`0` in $`L^{\infty}` is eventually small almost everywhere
+({forward}`TauCeti.eventually_ae_norm_le_of_tendsto_eLpNorm_top`).
 
-In particular, uniform convergence on a measurable set `K` is convergence in `L^∞` of the
-restricted measure (`TauCeti.tendsto_eLpNorm_top_sub_of_tendstoUniformlyOn`).
+In particular, uniform convergence on a measurable set $`K` is convergence in $`L^{\infty}` of the
+restricted measure ({forward}`TauCeti.tendsto_eLpNorm_top_sub_of_tendstoUniformlyOn`).
 
-The case `p = ∞` needs no finiteness of the measure. A family of fields `M ν`, depending on a
-parameter `ν` in a topological space `X`, which is jointly continuous at every point of `{ν₀} × K`
-for a compact set `K` and, for `ν` near `ν₀`, agrees with `M ν₀` off `K`, converges uniformly on
-`K` as `ν → ν₀`
-(`IsCompact.tendstoUniformlyOn_of_continuousAt`), so `M ν → M ν₀` in `L^∞`
-(`TauCeti.tendsto_eLpNorm_top_sub_of_continuousAt_of_eq`). This is how a family of coefficient
-fields that is only modified on a compact part of a noncompact domain is seen to depend continuously
-on its parameter in `L^∞`. More generally it suffices that `M ν` becomes uniformly close to `M ν₀`
-off `K` as `ν → ν₀` within a set of parameters
-(`TauCeti.tendsto_eLpNorm_top_sub_of_continuousAt_of_norm_sub_le`), as for coefficient fields that
-also move on the noncompact part of the domain, but uniformly, and the compact set may even depend
-on how close `M ν` is required to be to `M ν₀`
-(`TauCeti.tendsto_eLpNorm_top_sub_of_forall_exists_isCompact`).
+The case $`p = \infty` needs no finiteness of the measure. A family of fields $`M \nu`, depending on
+a parameter $`\nu` in a topological space $`X`, which is jointly continuous at every point of
+$`\{\nu_0\} \times K` for a compact set $`K` and, for $`\nu` near $`\nu_0`, agrees with $`M \nu_0`
+off $`K`, converges uniformly on $`K` as $`\nu \to \nu_0`
+({name}`IsCompact.tendstoUniformlyOn_of_continuousAt`), so $`M \nu \to M \nu_0` in $`L^{\infty}`
+({forward}`TauCeti.tendsto_eLpNorm_top_sub_of_continuousAt_of_eq`). This is how a family of
+coefficient fields that is only modified on a compact part of a noncompact domain is seen to depend
+continuously on its parameter in $`L^{\infty}`. More generally it suffices that $`M \nu` becomes
+uniformly close to $`M \nu_0` off $`K` as $`\nu \to \nu_0` within a set of parameters
+({forward}`TauCeti.tendsto_eLpNorm_top_sub_of_continuousAt_of_norm_sub_le`), as for coefficient
+fields that also move on the noncompact part of the domain, but uniformly, and the compact set may
+even depend on how close $`M \nu` is required to be to $`M \nu_0`
+({forward}`TauCeti.tendsto_eLpNorm_top_sub_of_forall_exists_isCompact`).
 
-A function whose norm tends to `+∞` at a point of the closure of an open set `D` is not
-essentially bounded on `D` for a measure that charges every nonempty open set
-(`TauCeti.not_memLp_top_of_tendsto_norm_nhdsWithin_atTop`). In particular, a function whose norm
-tends to `+∞` at a non-isolated point is not essentially bounded on any neighbourhood of it
-(`TauCeti.not_memLp_top_of_tendsto_norm_nhdsNE_atTop`).
+A function whose norm tends to $`+\infty` at a point of the closure of an open set $`D` is not
+essentially bounded on $`D` for a measure that charges every nonempty open set
+({forward}`TauCeti.not_memLp_top_of_tendsto_norm_nhdsWithin_atTop`). In particular, a function whose
+norm tends to $`+\infty` at a non-isolated point is not essentially bounded on any neighbourhood of
+it ({forward}`TauCeti.not_memLp_top_of_tendsto_norm_nhdsNE_atTop`).
 
-Finally, if eventually along `l` the `Lᵖ` seminorms of `f i` are at most `C g i` for every
-`1 ≤ p ≤ ∞`, with one constant `C` and `g i ≥ 0`, then eventually every `f i` lies in each such
-`Lᵖ`, with real `Lᵖ` norm at most `C' g i` for a constant `C'`
-(`TauCeti.exists_eventually_memLp_and_toReal_eLpNorm_le`). This is how an error estimate in
-`Lᵖ` that decays along a parameter, such as the pre-gluing error of Floer cylinders, is put in the
+Finally, if eventually along $`l` the $`L^p` seminorms of $`f(i)` are at most $`C g(i)` for every
+$`1 \le p \le \infty`, with one constant $`C` and $`g i \ge 0`, then eventually every $`f(i)` lies
+in each such $`L^p`, with real $`L^p` norm at most $`C' g(i)` for a constant $`C'`
+({forward}`TauCeti.exists_eventually_memLp_and_toReal_eLpNorm_le`). This is how an error estimate in
+$`L^p` that decays along a parameter, such as the pre-gluing error of Floer cylinders, is put in the
 form that a Newton iteration in a Sobolev space consumes.
 -/
 
@@ -66,8 +70,8 @@ variable {α ι ε ε' : Type*} [MeasurableSpace α] {μ : Measure α} [Topologi
   [ContinuousENorm ε] [TopologicalSpace ε'] [ContinuousENorm ε'] {p : ℝ≥0∞} {l : Filter ι}
   {f : ι → α → ε}
 
-/-- If `f i` is eventually bounded by `δ ‖b‖ₑ` for every `δ > 0`, and `b` has finite `Lᵖ` norm, then
-the `Lᵖ` norm of `f i` tends to `0`. -/
+/-- If $`f(i)` is eventually bounded by $`\delta \|b\|_e` for every $`\delta > 0`, and {lean}`b` has
+finite $`L^p` norm, then the $`L^p` norm of $`f(i)` tends to $`0`. -/
 theorem tendsto_eLpNorm_zero_of_eventually_le_mul {b : α → ε'} (hb : eLpNorm b p μ ≠ ∞)
     (hf : ∀ᶠ i in l, AEStronglyMeasurable (f i) μ)
     (h : ∀ δ : ℝ≥0, 0 < δ → ∀ᶠ i in l, ∀ᵐ x ∂μ, ‖f i x‖ₑ ≤ δ * ‖b x‖ₑ) :
@@ -77,8 +81,8 @@ theorem tendsto_eLpNorm_zero_of_eventually_le_mul {b : α → ε'} (hb : eLpNorm
   filter_upwards [hf, h δ hδ] with i hfi hi
   exact (eLpNorm_le_mul_eLpNorm_of_ae_le_mul' hfi hi p).trans hδε.le
 
-/-- On a finite measure space, if for every `δ > 0` eventually `‖f i‖ₑ ≤ δ` almost everywhere, then
-the `Lᵖ` norm of `f i` tends to `0`. -/
+/-- On a finite measure space, if for every $`\delta > 0` eventually $`\|f(i)\|_e \le \delta` almost
+everywhere, then the $`L^p` norm of $`f(i)` tends to $`0`. -/
 theorem tendsto_eLpNorm_zero_of_eventually_ae_le [IsFiniteMeasure μ]
     (hf : ∀ᶠ i in l, AEStronglyMeasurable (f i) μ)
     (h : ∀ δ : ℝ≥0, 0 < δ → ∀ᶠ i in l, ∀ᵐ x ∂μ, ‖f i x‖ₑ ≤ δ) :
@@ -89,10 +93,11 @@ theorem tendsto_eLpNorm_zero_of_eventually_ae_le [IsFiniteMeasure μ]
   filter_upwards [hi] with x hx
   simpa using hx
 
-/-- **Convergence to zero in `L^∞` gives eventual smallness almost everywhere.** If
-`eLpNorm (f i) ∞ μ → 0`, then for every `δ > 0`, eventually `‖f i x‖ ≤ δ` for almost every `x`.
-This is the converse of `TauCeti.tendsto_eLpNorm_zero_of_eventually_ae_le` for `p = ∞`, where no
-finiteness of the measure is needed. -/
+/-- *Convergence to zero in $`L^{\infty}` gives eventual smallness almost everywhere.* If
+$`\operatorname{eLpNorm}(f(i), \infty, \mu) \to 0`, then for every $`\delta > 0`, eventually
+$`\|f i x\| \le \delta` for almost every $`x`. This is the converse of
+{name}`TauCeti.tendsto_eLpNorm_zero_of_eventually_ae_le` for $`p = \infty`, where no finiteness of
+the measure is needed. -/
 theorem eventually_ae_norm_le_of_tendsto_eLpNorm_top {G : Type*} [NormedAddCommGroup G]
     {f : ι → α → G} (hf : Tendsto (fun i ↦ eLpNorm (f i) ∞ μ) l (𝓝 0)) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ i in l, ∀ᵐ x ∂μ, ‖f i x‖ ≤ δ := by
@@ -101,7 +106,7 @@ theorem eventually_ae_norm_le_of_tendsto_eLpNorm_top {G : Type*} [NormedAddCommG
   rw [← ENNReal.ofReal_le_ofReal_iff hδ.le, ofReal_norm]
   exact hx.trans (eLpNormEssSup_le_eLpNorm_top.trans hi.le)
 
-/-- Uniform convergence on a measurable set `K` gives convergence in `L^∞(μ|_K)`. -/
+/-- Uniform convergence on a measurable set {lean}`K` gives convergence in $`L^{\infty}(\mu|_K)`. -/
 theorem tendsto_eLpNorm_top_sub_of_tendstoUniformlyOn {G : Type*} [NormedAddCommGroup G]
     {f : ι → α → G} {f₀ : α → G} {K : Set α} (hK : MeasurableSet K)
     (hf : ∀ᶠ j in l, AEStronglyMeasurable (f j) (μ.restrict K))
@@ -114,14 +119,15 @@ theorem tendsto_eLpNorm_top_sub_of_tendstoUniformlyOn {G : Type*} [NormedAddComm
   rw [eNorm_one, mul_one, Pi.sub_apply, ← eDist_eq_eNorm_sub, edist_comm]
   exact (edist_lt_coe.2 (hj x hx)).le
 
-/-- **`L^∞` continuity of a family, uniformly close off compact sets.** Let `M ν` be fields on a
-measurable set `S`, depending on a parameter `ν` in a topological space `X`, and suppose that for
-`ν` near `ν₀` within a set `s` of parameters the field `M ν` is almost everywhere strongly
-measurable on `S`. If for every `ε > 0` there is a compact set `K` at every point of `{ν₀} × K` of
-which the family is jointly continuous in `(ν, z)`, and off which `M ν` is eventually within `ε` of
-`M ν₀` at the points of `S`, then `M ν → M ν₀` in `L^∞(S)` as `ν → ν₀` within `s`. The compact set
-may grow as `ε` shrinks, as for fields on a domain with an end along which the family converges
-uniformly only far out. -/
+/-- *$`L^{\infty}` continuity of a family, uniformly close off compact sets.* Let $`M \nu` be fields
+on a measurable set {lean}`S`, depending on a parameter $`\nu` in a topological space {lean}`X`, and
+suppose that for $`\nu` near {lean}`ν₀` within a set {lean}`s` of parameters the field $`M \nu` is
+almost everywhere strongly measurable on {lean}`S`. If for every $`\varepsilon > 0` there is a
+compact set $`K` at every point of $`\{\nu_0\} \times K` of which the family is jointly continuous
+in $`(\nu, z)`, and off which $`M \nu` is eventually within $`\varepsilon` of {lean}`M ν₀` at the
+points of {lean}`S`, then $`M \nu \to M \nu_0` in $`L^{\infty}(S)` as $`\nu \to \nu_0` within
+{lean}`s`. The compact set may grow as $`\varepsilon` shrinks, as for fields on a domain with an end
+along which the family converges uniformly only far out. -/
 theorem tendsto_eLpNorm_top_sub_of_forall_exists_isCompact {X α E : Type*}
     [TopologicalSpace X] [TopologicalSpace α] [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {M : X → α → E} {S : Set α} (hS : MeasurableSet S)
@@ -146,12 +152,14 @@ theorem tendsto_eLpNorm_top_sub_of_forall_exists_isCompact {X α E : Type*}
     rw [← NNReal.coe_le_coe, coe_nnDist, dist_eq_norm]
     exact hνK z hz hzK
 
-/-- **`L^∞` continuity of a family, uniformly close off a compact set.** Let `M ν` be fields on a
-measurable set `S`, depending on a parameter `ν` in a topological space `X`, which are jointly
-continuous in `(ν, z)` at every point of `{ν₀} × K` for a compact set `K`. Suppose that for `ν`
-near `ν₀` within a set `s` of parameters the field `M ν` is almost everywhere strongly measurable on
-`S`, and that for every `ε > 0` it is eventually within `ε` of `M ν₀` at the points of `S` outside
-`K`. Then `M ν → M ν₀` in `L^∞(S)` as `ν → ν₀` within `s`. -/
+/-- *$`L^{\infty}` continuity of a family, uniformly close off a compact set.* Let $`M \nu` be
+fields on a measurable set {lean}`S`, depending on a parameter $`\nu` in a topological space
+{lean}`X`, which are jointly continuous in $`(\nu, z)` at every point of $`\{\nu_0\} \times K` for a
+compact set {lean}`K`. Suppose that for $`\nu` near {lean}`ν₀` within a set {lean}`s` of parameters
+the field $`M \nu` is almost everywhere strongly measurable on {lean}`S`, and that for every
+$`\varepsilon > 0` it is eventually within $`\varepsilon` of {lean}`M ν₀` at the points of {lean}`S`
+outside {lean}`K`. Then $`M \nu \to M \nu_0` in $`L^{\infty}(S)` as $`\nu \to \nu_0` within
+{lean}`s`. -/
 theorem tendsto_eLpNorm_top_sub_of_continuousAt_of_norm_sub_le {X α E : Type*}
     [TopologicalSpace X] [TopologicalSpace α] [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {M : X → α → E} {S K : Set α} (hS : MeasurableSet S) (hK : IsCompact K)
@@ -163,11 +171,12 @@ theorem tendsto_eLpNorm_top_sub_of_continuousAt_of_norm_sub_le {X α E : Type*}
   tendsto_eLpNorm_top_sub_of_forall_exists_isCompact hS h₀ hmeas fun ε hε =>
     ⟨K, hK, hM, hout ε hε⟩
 
-/-- **`L^∞` continuity of a family modified on a compact set.** Let `M ν` be fields on a
-measurable set `S`, depending on a parameter `ν` in a topological space `X`, which are jointly
-continuous in `(ν, z)` at every point of `{ν₀} × K` for a compact set `K`. Suppose that for `ν`
-near `ν₀` the field `M ν` is almost everywhere strongly measurable on `S` and agrees with `M ν₀` at
-the points of `S` outside `K`. Then `M ν → M ν₀` in `L^∞(S)` as `ν → ν₀`. -/
+/-- *$`L^{\infty}` continuity of a family modified on a compact set.* Let $`M \nu` be fields on a
+measurable set {lean}`S`, depending on a parameter $`\nu` in a topological space {lean}`X`, which
+are jointly continuous in $`(\nu, z)` at every point of $`\{\nu_0\} \times K` for a compact set
+{lean}`K`. Suppose that for $`\nu` near {lean}`ν₀` the field $`M \nu` is almost everywhere strongly
+measurable on {lean}`S` and agrees with {lean}`M ν₀` at the points of {lean}`S` outside {lean}`K`.
+Then $`M \nu \to M \nu_0` in $`L^{\infty}(S)` as $`\nu \to \nu_0`. -/
 theorem tendsto_eLpNorm_top_sub_of_continuousAt_of_eq {X α E : Type*} [TopologicalSpace X]
     [TopologicalSpace α] [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E]
     {M : X → α → E} {S K : Set α} (hS : MeasurableSet S) (hK : IsCompact K)
@@ -180,8 +189,8 @@ theorem tendsto_eLpNorm_top_sub_of_continuousAt_of_eq {X α E : Type*} [Topologi
     fun ε hε =>
       heq.mono fun ν hν z hz hzK => by rw [hν z hz hzK, sub_self, norm_zero]; exact hε.le
 
-/-- A function whose norm tends to `+∞` at a point of the closure of an open set `D` is not
-essentially bounded on `D`, for a measure positive on nonempty open sets. -/
+/-- A function whose norm tends to $`+\infty` at a point of the closure of an open set {lean}`D` is
+not essentially bounded on {lean}`D`, for a measure positive on nonempty open sets. -/
 theorem not_memLp_top_of_tendsto_norm_nhdsWithin_atTop {X E : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [μ.IsOpenPosMeasure]
     [NormedAddCommGroup E] {D : Set X} (hD : IsOpen D) {b : X} (hb : b ∈ closure D) {f : X → E}
@@ -205,8 +214,8 @@ theorem not_memLp_top_of_tendsto_norm_nhdsWithin_atTop {X E : Type*} [Topologica
   rw [toReal_eNorm] at hreal
   exact (not_lt_of_ge hreal) (hsub hz)
 
-/-- A function whose norm tends to `+∞` at a non-isolated point `b` is not essentially bounded on
-any neighbourhood of `b`, for a measure positive on nonempty open sets. -/
+/-- A function whose norm tends to $`+\infty` at a non-isolated point {lean}`b` is not essentially
+bounded on any neighbourhood of {lean}`b`, for a measure positive on nonempty open sets. -/
 theorem not_memLp_top_of_tendsto_norm_nhdsNE_atTop {X E : Type*} [TopologicalSpace X]
     [T1Space X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X}
     [μ.IsOpenPosMeasure] [NormedAddCommGroup E] {b : X} [(𝓝[≠] b).NeBot] {s : Set X}
@@ -222,9 +231,10 @@ theorem not_memLp_top_of_tendsto_norm_nhdsNE_atTop {X E : Type*} [TopologicalSpa
     (mem_closure_iff_nhdsWithin_neBot.2 (hD ▸ inferInstance)) (hD ▸ hf) ?_
   exact h.mono_measure (Measure.restrict_mono (Set.sdiff_subset.trans interior_subset) le_rfl)
 
-/-- If, eventually along `l`, the `Lᵖ` seminorms of `f i` are at most `C g i` for every
-`1 ≤ p ≤ ∞`, with the same constant `C` and with `g i ≥ 0`, then eventually every `f i` lies in
-each such `Lᵖ`, with real `Lᵖ` norm at most `C' g i` for some constant `C'`. -/
+/-- If, eventually along {lean}`l`, the $`L^p` seminorms of $`f(i)` are at most $`C g(i)` for every
+$`1 \le p \le \infty`, with the same constant {lean}`C` and with $`g i \ge 0`, then eventually every
+$`f(i)` lies in each such $`L^p`, with real $`L^p` norm at most $`C' g(i)` for some constant $`C'`.
+-/
 theorem exists_eventually_memLp_and_toReal_eLpNorm_le {g : ι → ℝ} {C : ℝ}
     (hf : ∀ᶠ i in l, ∀ p : ℝ≥0∞, 1 ≤ p → eLpNorm (f i) p μ ≤ ENNReal.ofReal (C * g i))
     (hg : ∀ᶠ i in l, 0 ≤ g i) :

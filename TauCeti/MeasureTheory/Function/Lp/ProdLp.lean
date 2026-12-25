@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` functions with values in an `ℓ^q` product
+# $`L^p` functions with values in an $`\mathcal{l}^q` product
 
-For `1 ≤ p` and `1 ≤ q`, a function with values in the product `WithLp q (E × F)` lies in `Lᵖ`
-exactly when its two components do. `MeasureTheory.Lp.withLpProdEquiv` packages this as a
-continuous linear equivalence
+For $`1 \le p` and $`1 \le q`, a function with values in the product
+{forward_lean}`WithLp q (E × F)` lies in $`L^p` exactly when its two components do.
+{forward}`MeasureTheory.Lp.withLpProdEquiv` packages this as a continuous linear equivalence
 
-`Lp (WithLp q (E × F)) p μ ≃L[𝕜] Lp E p μ × Lp F p μ`,
+$$`\operatorname{Lp}(\operatorname{WithLp}_q(E \times F), p, \mu) \simeq_{L[\Bbbk]} \operatorname{Lp}(E, p, \mu) \times \operatorname{Lp}(F, p, \mu)`,
 
-which sends `f` to its components `s ↦ (f s).fst` and `s ↦ (f s).snd`, and a pair `(g, h)` back to
-`s ↦ (g s, h s)` (`MeasureTheory.Lp.coeFn_withLpProdEquiv_symm`). It is the binary counterpart of
-the isometry `MeasureTheory.Lp.piLpEquiv` for finite `PiLp` products; here the exponents `p` and `q`
-may differ, and the equivalence is only continuous. It splits operators on `L²` paths in a direct
-sum `WithLp 2 (H₁ × H₂)` of Hilbert spaces into their two blocks.
+which sends $`f` to its components $`s \mapsto \operatorname{fst}(f(s))` and
+$`s \mapsto \operatorname{snd}(f(s))`, and a pair $`(g, h)` back to $`s \mapsto (g s, h s)`
+({forward}`MeasureTheory.Lp.coeFn_withLpProdEquiv_symm`). It is the binary counterpart of the
+isometry {name (scope := "TauCeti.MeasureTheory.Function.Lp.PiLp")}`MeasureTheory.Lp.piLpEquiv` for
+finite {name (scope := "Mathlib.Analysis.Normed.Lp.PiLp")}`PiLp` products; here the exponents
+$`p` and $`q` may differ, and the equivalence is only continuous. It splits operators on $`L^2`
+paths in a direct sum {forward_lean}`WithLp 2 (H₁ × H₂)` of Hilbert spaces into their two blocks.
 -/
 
 public section
@@ -37,8 +42,8 @@ variable {α 𝕜 E F : Type*} {m : MeasurableSpace α} {p q : ℝ≥0∞} [Fact
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable (𝕜 q μ) in
-/-- The map `(g, h) ↦ (s ↦ (g s, h s))` from `Lp E p μ × Lp F p μ` to `Lp (WithLp q (E × F)) p μ`,
-the inverse of `MeasureTheory.Lp.withLpProdEquiv`. -/
+/-- The map $`(g, h) \mapsto (s \mapsto (g s, h s))` from {lean}`Lp E p μ × Lp F p μ` to
+{lean}`Lp (WithLp q (E × F)) p μ`, the inverse of {forward}`MeasureTheory.Lp.withLpProdEquiv`. -/
 private def withLpProdMk : Lp E p μ × Lp F p μ →L[𝕜] Lp (WithLp q (E × F)) p μ :=
   ((((WithLp.prodContinuousLinearEquiv q 𝕜 E F).symm : E × F →L[𝕜] WithLp q (E × F)).comp
       (ContinuousLinearMap.inl 𝕜 E F)).compLpL p μ).coprod
@@ -61,8 +66,9 @@ private theorem coeFn_withLpProdMk (g : Lp E p μ × Lp F p μ) :
   simp [WithLp.ext_iff]
 
 variable (𝕜 q μ) in
-/-- **`Lᵖ` functions into an `ℓ^q` product are pairs of `Lᵖ` functions.** The continuous linear
-equivalence sending `f` to its two components `s ↦ (f s).fst` and `s ↦ (f s).snd`. -/
+/-- *$`L^p` functions into an $`\mathcal{l}^q` product are pairs of $`L^p` functions.* The
+continuous linear equivalence sending $`f` to its two components
+$`s \mapsto \operatorname{fst}(f(s))` and $`s \mapsto \operatorname{snd}(f(s))`. -/
 def withLpProdEquiv : Lp (WithLp q (E × F)) p μ ≃L[𝕜] Lp E p μ × Lp F p μ :=
   .ofContinuousLinearMap
     (((WithLp.fstL q 𝕜 E F).compLpL p μ).prod ((WithLp.sndL q 𝕜 E F).compLpL p μ))
@@ -100,31 +106,33 @@ theorem withLpProdEquiv_symm_apply (g : Lp E p μ × Lp F p μ) :
           (ContinuousLinearMap.inr 𝕜 E F)).compLpL p μ g.2 :=
   (rfl)
 
-/-- The first component of `MeasureTheory.Lp.withLpProdEquiv f` is `f` followed by the first
-projection. -/
+/-- The first component of {forward_lean}`MeasureTheory.Lp.withLpProdEquiv f` is {lean}`f` followed
+by the first projection. -/
 @[simp]
 theorem withLpProdEquiv_apply_fst (f : Lp (WithLp q (E × F)) p μ) :
     (withLpProdEquiv 𝕜 q μ f).1 = (WithLp.fstL q 𝕜 E F).compLpL p μ f :=
   (rfl)
 
-/-- The second component of `MeasureTheory.Lp.withLpProdEquiv f` is `f` followed by the second
-projection. -/
+/-- The second component of {forward_lean}`MeasureTheory.Lp.withLpProdEquiv f` is {lean}`f` followed
+by the second projection. -/
 @[simp]
 theorem withLpProdEquiv_apply_snd (f : Lp (WithLp q (E × F)) p μ) :
     (withLpProdEquiv 𝕜 q μ f).2 = (WithLp.sndL q 𝕜 E F).compLpL p μ f :=
   (rfl)
 
-/-- The first component of `MeasureTheory.Lp.withLpProdEquiv` is `s ↦ (f s).fst`. -/
+/-- The first component of {name}`MeasureTheory.Lp.withLpProdEquiv` is
+$`s \mapsto \operatorname{fst}(f(s))`. -/
 theorem coeFn_withLpProdEquiv_fst (f : Lp (WithLp q (E × F)) p μ) :
     (withLpProdEquiv 𝕜 q μ f).1 =ᵐ[μ] fun s ↦ (f s).fst :=
   ContinuousLinearMap.coeFn_compLpL (WithLp.fstL q 𝕜 E F) f
 
-/-- The second component of `MeasureTheory.Lp.withLpProdEquiv` is `s ↦ (f s).snd`. -/
+/-- The second component of {name}`MeasureTheory.Lp.withLpProdEquiv` is
+$`s \mapsto \operatorname{snd}(f(s))`. -/
 theorem coeFn_withLpProdEquiv_snd (f : Lp (WithLp q (E × F)) p μ) :
     (withLpProdEquiv 𝕜 q μ f).2 =ᵐ[μ] fun s ↦ (f s).snd :=
   ContinuousLinearMap.coeFn_compLpL (WithLp.sndL q 𝕜 E F) f
 
-/-- The inverse of `MeasureTheory.Lp.withLpProdEquiv` pairs the two functions pointwise. -/
+/-- The inverse of {name}`MeasureTheory.Lp.withLpProdEquiv` pairs the two functions pointwise. -/
 theorem coeFn_withLpProdEquiv_symm (g : Lp E p μ × Lp F p μ) :
     (withLpProdEquiv 𝕜 q μ).symm g =ᵐ[μ] fun s ↦ WithLp.toLp q (g.1 s, g.2 s) := by
   exact coeFn_withLpProdMk 𝕜 q g

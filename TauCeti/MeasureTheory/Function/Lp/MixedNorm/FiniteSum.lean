@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Finite-sum estimates in mixed norms and Bochner spaces
 
@@ -26,7 +28,7 @@ exponent. No completeness assumption on the fibre is needed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Propositions 7.1.4–7.1.5, pp. 57–58.
 -/
 
@@ -106,8 +108,8 @@ theorem exists_sigmaFinite_restrict_mixedNorm_eq [Fact (1 ≤ r)] {ξ : ι → �
   · simp_rw [hcoord]
     exact eLpNorm_eNorm _ .of_discrete
 
-/-- A finite type estimate at sequence exponent `p` passes to Bochner `Lʳ` at
-sequence exponent `min p r`, with the same constant, when `r` is at most the
+/-- A finite type estimate at sequence exponent {lean}`p` passes to Bochner $`L^r` at
+sequence exponent {lean}`min p r`, with the same constant, when {lean}`r` is at most the
 random moment. The spatial measure is arbitrary, and infinite random moments
 are allowed. -/
 theorem eLpNorm_sum_smul_lp_le_of_type_bound [SFinite P] [Fact (1 ≤ p)] [Fact (1 ≤ r)]
@@ -126,9 +128,9 @@ theorem eLpNorm_sum_smul_lp_le_of_type_bound [SFinite P] [Fact (1 ≤ p)] [Fact 
     (fun i ↦ (Lp.aestronglyMeasurable (f i)).mono_measure Measure.restrict_le_self)
     (min_le_right p r) hrs
 
-/-- A finite cotype estimate at sequence exponent `q` passes to Bochner `Lʳ` at
-sequence exponent `max q r`, with the same constant, when the random moment is
-at most `r`. The spatial measure is arbitrary, and `q` may be infinity. -/
+/-- A finite cotype estimate at sequence exponent {lean}`q` passes to Bochner $`L^r` at
+sequence exponent {lean}`max q r`, with the same constant, when the random moment is
+at most {lean}`r`. The spatial measure is arbitrary, and {lean}`q` may be infinity. -/
 theorem eLpNorm_lp_le_of_cotype_bound [SFinite P] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
     {ξ : ι → Ω → 𝕜} (hξ : ∀ i, AEStronglyMeasurable (ξ i) P)
     (h : ∀ x : ι → E, eLpNorm x q Measure.count ≤

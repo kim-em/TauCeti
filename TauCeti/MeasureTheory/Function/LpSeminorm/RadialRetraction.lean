@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction.Measurable
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+
 /-!
 # Radial retraction at a random radius
 

@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.MeasurableSpace.Graph
 public import TauCeti.MeasureTheory.MeasurableSpace.Projection
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Measurable images and Lusin's property (N)
 
@@ -25,7 +27,7 @@ images of null subsets to be Lebesgue measurable. This gives a characterization 
 
 ## References
 
-* E. Hewitt and K. Stromberg, *Real and Abstract Analysis*, Exercise (18.39)(b).
+* E. Hewitt and K. Stromberg, _Real and Abstract Analysis_, Exercise (18.39)(b).
 -/
 
 public section
@@ -54,7 +56,7 @@ theorem HasLusinN.nullMeasurableSet_image [StandardBorelSpace α] [MeasurableEq 
 variable {f : α → ℝ}
 
 /-- A real-valued map has property (N) for Lebesgue measure on the target if the image
-of each null subset of `s` is Lebesgue measurable. No regularity of `f` is required. -/
+of each null subset of {lean}`s` is Lebesgue measurable. No regularity of {lean}`f` is required. -/
 theorem hasLusinN_of_nullMeasurableSet_image
     (h : ∀ t ⊆ s, μ t = 0 → NullMeasurableSet (f '' t)) : HasLusinN f s μ := by
   refine hasLusinN_def.mpr fun t ht h0 ↦ ?_
@@ -62,8 +64,8 @@ theorem hasLusinN_of_nullMeasurableSet_image
   obtain ⟨u, hu, hnu⟩ := exists_subset_image_iff.mp (exists_subset_not_nullMeasurableSet hpos)
   exact hnu (h u (hu.trans ht) (measure_mono_null hu h0))
 
-/-- A real-valued function continuous on a subset `s` of a standard Borel space with
-measurable open sets maps all null-measurable subsets of `s` to Lebesgue measurable sets
+/-- A real-valued function continuous on a subset {lean}`s` of a standard Borel space with
+measurable open sets maps all null-measurable subsets of {lean}`s` to Lebesgue measurable sets
 exactly when it has property (N) there for Lebesgue measure on the target. -/
 theorem _root_.ContinuousOn.nullMeasurableSet_image_iff_hasLusinN [TopologicalSpace α]
     [OpensMeasurableSpace α] [StandardBorelSpace α] (hf : ContinuousOn f s)

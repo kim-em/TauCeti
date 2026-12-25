@@ -11,34 +11,37 @@ public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import TauCeti.MeasureTheory.Function.Lp.AeMem
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner spaces with values in a submodule
 
-For a target submodule `S`, `Submodule.lp` is the submodule of ambient `Lᵖ` classes whose
-values belong to `S` almost everywhere. `Submodule.lpEquiv` identifies it linearly and
-isometrically with `Lp S p μ`. Neither this identification nor its representative formulas
-requires `S` to be closed. When `S` is closed, so is `S.lp p μ`; when `S` is complete,
-its Bochner subspace is complete.
+For a target submodule $`S`, {forward}`Submodule.lp` is the submodule of ambient $`L^p` classes
+whose values belong to $`S` almost everywhere. {forward}`Submodule.lpEquiv` identifies it linearly
+and isometrically with $`L^p(\mu; S)`. Neither this identification nor its representative formulas
+requires $`S` to be closed. When $`S` is closed, so is $`\operatorname{lp}(S, p, \mu)`; when $`S` is
+complete, its Bochner subspace is complete.
 
 This allows integration and approximation in a closed target subspace to use its native
 Bochner space, while retaining the ambient representatives and norm.
 
-For a closed subspace `S`, a class lies in `S.lp p μ` exactly when it vanishes in
-`Lᵖ(μ; E ⧸ S)` (`Submodule.mkQL_compLp_eq_zero_iff`). Simple classes lift almost isometrically
-from `Lᵖ(μ; E ⧸ S)` (`Submodule.exists_sub_mem_lp_norm_le`): a simple class `f` differs by an
-element of `S.lp p μ` from a class whose norm is at most `1 + ε` times the norm of the image of
-`f` in `Lᵖ(μ; E ⧸ S)`.
+For a closed subspace $`S`, a class lies in $`\operatorname{lp}(S, p, \mu)` exactly when it vanishes
+in $`L^p(\mu; E / S)` ({forward}`Submodule.mkQL_compLp_eq_zero_iff`). Simple classes lift almost
+isometrically from $`L^p(\mu; E / S)` ({forward}`Submodule.exists_sub_mem_lp_norm_le`): a simple
+class $`f` differs by an element of $`\operatorname{lp}(S, p, \mu)` from a class whose norm is at
+most $`1 + \varepsilon` times the norm of the image of $`f` in $`L^p(\mu; E / S)`.
 
 ## Implementation notes
 
-The construction uses `LinearIsometry.compLpₗᵢ` for the subtype inclusion and Mathlib's
-`LinearIsometry.equivRange`. The quotient lift is built value by value on the finitely many
+The construction uses {name}`LinearIsometry.compLpₗᵢ` for the subtype inclusion and Mathlib's
+{name}`LinearIsometry.equivRange`. The quotient lift is built value by value on the finitely many
 values of a simple function.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 1.2 (Bochner spaces with values in a subspace) and Section 2.1
   (almost isometric lifts of simple functions to a quotient).
 -/
@@ -56,13 +59,13 @@ variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   (S : Submodule 𝕜 E) (p : ℝ≥0∞) [Fact (1 ≤ p)] (μ : Measure α)
 
-/-- The ambient `Lᵖ` classes with values almost everywhere in a target submodule. -/
+/-- The ambient $`L^p` classes with values almost everywhere in a target submodule. -/
 def lp : Submodule 𝕜 (Lp E p μ) :=
   (S.subtypeₗᵢ.compLpₗᵢ p μ).toLinearMap.range
 
 variable {p μ}
 
-/-- Membership in the target submodule of `Lᵖ` is exactly a.e. membership of the values. -/
+/-- Membership in the target submodule of $`L^p` is exactly a.e. membership of the values. -/
 @[simp]
 theorem mem_lp_iff (f : Lp E p μ) :
     f ∈ S.lp p μ ↔ ∀ᵐ x ∂μ, f x ∈ S := by
@@ -88,7 +91,7 @@ theorem mem_lp_iff (f : Lp E p μ) :
       with x hx₁ hx₂ hx₃
     exact hx₁.trans ((congrArg Subtype.val hx₂).trans hx₃)
 
-/-- The class of an `Lᵖ` function lies in the target submodule exactly when the function takes
+/-- The class of an $`L^p` function lies in the target submodule exactly when the function takes
 values in the submodule almost everywhere. -/
 @[simp high]
 theorem toLp_mem_lp_iff {f : α → E} (hf : MemLp f p μ) :
@@ -114,13 +117,13 @@ def lpEquiv : Lp S p μ ≃ₗᵢ[𝕜] S.lp p μ :=
 
 variable {p μ}
 
-/-- The ambient class of `lpEquiv` is postcomposition with the subtype inclusion. -/
+/-- The ambient class of {name}`lpEquiv` is postcomposition with the subtype inclusion. -/
 @[simp]
 theorem coe_lpEquiv_apply (f : Lp S p μ) :
     (S.lpEquiv p μ f : Lp E p μ) = S.subtypeₗᵢ.compLpₗᵢ p μ f :=
   (rfl)
 
-/-- Representatives of `lpEquiv` agree a.e. with inclusion of the subspace-valued
+/-- Representatives of {name}`lpEquiv` agree a.e. with inclusion of the subspace-valued
 representative. -/
 theorem coeFn_lpEquiv (f : Lp S p μ) :
     ((S.lpEquiv p μ f : Lp E p μ) : α → E) =ᵐ[μ] fun x ↦ (f x : E) := by
@@ -134,7 +137,7 @@ theorem coeFn_lpEquiv_symm (f : S.lp p μ) :
   rw [LinearIsometryEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- A complete target subspace gives a complete subspace of ambient `Lᵖ`. -/
+/-- A complete target subspace gives a complete subspace of ambient $`L^p`. -/
 instance completeSpace_lp [CompleteSpace S] : CompleteSpace (S.lp p μ) :=
   (S.lpEquiv p μ).symm.toIsometryEquiv.completeSpace
 
@@ -144,17 +147,18 @@ variable {α 𝕜 E : Type*} [MeasurableSpace α] [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
   (S : Submodule 𝕜 E) [IsClosed (S : Set E)]
 
-/-- A class in `Lᵖ(μ; E)` vanishes modulo a closed subspace `S` exactly when its values belong to
-`S` almost everywhere. -/
+/-- A class in $`L^p(\mu; E)` vanishes modulo a closed subspace {lean}`S` exactly when its values
+belong to {lean}`S` almost everywhere. -/
 theorem mkQL_compLp_eq_zero_iff (f : Lp E p μ) : S.mkQL.compLp f = 0 ↔ f ∈ S.lp p μ := by
   rw [mem_lp_iff, Lp.eq_zero_iff_ae_eq_zero]
   refine Filter.eventually_congr ?_
   filter_upwards [S.mkQL.coeFn_compLp f] with x hx
   rw [hx, Pi.zero_apply, mkQL_apply, mkQ_apply, Quotient.mk_eq_zero]
 
-/-- **Almost isometric lifts from a quotient.** For a closed subspace `S`, every simple class `f`
-in `Lᵖ(μ; E)` differs by a class with values in `S` from a class whose norm is at most `1 + ε`
-times the norm of `f` modulo `S`, that is, of its image in `Lᵖ(μ; E ⧸ S)`. -/
+/-- *Almost isometric lifts from a quotient.* For a closed subspace {lean}`S`, every simple class
+{lean}`f` in $`L^p(\mu; E)` differs by a class with values in {lean}`S` from a class whose norm is
+at most $`1 + \varepsilon` times the norm of {lean}`f` modulo {lean}`S`, that is, of its image in
+$`L^p(\mu; E / S)`. -/
 theorem exists_sub_mem_lp_norm_le (f : Lp.simpleFunc E p μ) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : Lp E p μ, (f : Lp E p μ) - g ∈ S.lp p μ ∧
       ‖g‖ ≤ (1 + ε) * ‖S.mkQL.compLp (f : Lp E p μ)‖ := by

@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.MetricSpace.Arclength.Basic
 
+set_option doc.verso true
+
 /-!
 # Absolute continuity, Lusin's property (N) and the Banach–Zarecki theorem
 
@@ -28,8 +30,8 @@ in the Jacobian bound for the image measure.
 
 ## References
 
-* E. Hewitt and K. Stromberg, *Real and Abstract Analysis*, (18.24)–(18.25).
-* J. J. Benedetto and W. Czaja, *Integration and Modern Analysis*, Theorem 4.6.2.
+* E. Hewitt and K. Stromberg, _Real and Abstract Analysis_, (18.24)–(18.25).
+* J. J. Benedetto and W. Czaja, _Integration and Modern Analysis_, Theorem 4.6.2.
 -/
 
 public section
@@ -94,7 +96,7 @@ theorem _root_.AbsolutelyContinuousOnInterval.hasLusinN
   rw [← hb.image_variationOnFromTo_add_sub_Icc hc]
   exact mapsTo_image _ _
 
-/-- **Banach–Zarecki theorem.** A real function is absolutely continuous on a compact
+/-- *Banach–Zarecki theorem.* A real function is absolutely continuous on a compact
 interval exactly when it is continuous, of bounded variation and has Lusin's property (N)
 there, in either orientation. -/
 theorem absolutelyContinuousOnInterval_iff_hasLusinN :

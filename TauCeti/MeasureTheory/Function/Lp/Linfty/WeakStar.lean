@@ -7,37 +7,45 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.Dual
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak-* limits of bounded sequences in `L∞`
+# Weak-\* limits of bounded sequences in $`L^\infty`
 
-A sequence of real functions `uₖ` with values in a fixed interval `[a, b]` need not have an almost
-everywhere convergent subsequence (think of `sin (k x)` on `[0, 2π]`), but it has a weak-*
+A sequence of real functions $`u_k` with values in a fixed interval $`[a, b]` need not have an
+almost everywhere convergent subsequence (think of $`\sin(k x)` on $`[0, 2\pi]`), but it has a
+weak-\*
 convergent one. This file records that compactness in the form used to pass zero-order
 coefficients of differential equations to a limit.
 
-* **Weak-* limits keep interval bounds** (`MeasureTheory.ae_mem_Icc_of_tendsto_setIntegral`): if
-  `∫ₛ uᵢ → ∫ₛ v` on every set of finite measure and eventually `uᵢ ∈ [a, b]` almost everywhere,
-  then `v ∈ [a, b]` almost everywhere.
-* **Weak-* times strong convergence**
-  (`MeasureTheory.tendsto_integral_mul_of_tendsto_integral_mul_of_tendsto_eLpNorm`): if
-  `|uᵢ| ≤ C` eventually, `∫ uᵢ g → ∫ v g` and `gᵢ → g` in `L¹`, then `∫ uᵢ gᵢ → ∫ v g`.
-* **Compactness** (`MeasureTheory.exists_subseq_tendsto_integral_mul_of_ae_mem_Icc`): on a
-  separable σ-finite measure space, a sequence of functions with values almost everywhere in
-  `[a, b]` has a subsequence `u ∘ φ` and a limit `v` with values almost everywhere in `[a, b]`
-  such that `∫ u (φ k) gₖ → ∫ v g` whenever `gₖ → g` in `L¹`.
+* *Weak-\* limits keep interval bounds*
+  ({forward}`MeasureTheory.ae_mem_Icc_of_tendsto_setIntegral`): if
+  $`\int_s u_i \to \int_s v` on every set of finite measure and eventually $`u_i \in [a, b]`
+  almost everywhere, then $`v \in [a, b]` almost everywhere.
+* *Weak-\* times strong convergence*
+  ({forward}`MeasureTheory.tendsto_integral_mul_of_tendsto_integral_mul_of_tendsto_eLpNorm`): if
+  $`|u_i| \le C` eventually, $`\int u_i g \to \int v g` and $`g_i \to g` in $`L^1`, then
+  $`\int u_i g_i \to \int v g`.
+* *Compactness* ({forward}`MeasureTheory.exists_subseq_tendsto_integral_mul_of_ae_mem_Icc`): on
+  a separable σ-finite measure space, a sequence of functions with values almost everywhere in
+  $`[a, b]` has a subsequence $`u \circ \varphi` and a limit $`v` with values almost everywhere in
+  $`[a, b]` such that $`\int u_{\varphi(k)} g_k \to \int v g` whenever $`g_k \to g` in $`L^1`.
 
-The compactness is the sequential Banach–Alaoglu theorem in `L∞ = (L¹)⋆`
-(`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`).
+The compactness is the sequential Banach–Alaoglu theorem in $`L^\infty = (L^1)^\star`
+({name}`MeasureTheory.Lp.exists_strictMono_tendsto_integral_mul_of_eLpNorm_le`).
 
-For a differential operator `L u = tr (A ∘ D²u) + c u` the zero-order coefficients `cₖ` of a
-sequence of problems are only bounded, so they are passed to the limit in this weak-* sense, while
-the solutions `uₖ` converge strongly in `Lᵖ` by a compact embedding. Testing against `ψ ∈ Lᵖ'`,
-`cₖ uₖ ψ` then converges to `c u ψ` in the sense of integrals, because `uₖ ψ → u ψ` in `L¹`.
+For a differential operator $`L u = \operatorname{tr}(A \circ D^2 u) + c u` the zero-order
+coefficients $`c_k` of a
+sequence of problems are only bounded, so they are passed to the limit in this weak-\* sense, while
+the solutions $`u_k` converge strongly in $`L^p` by a compact embedding. Testing against
+$`\psi \in L^{p'}`, $`c_k u_k \psi` then converges to $`c u \psi` in the sense of integrals,
+because $`u_k \psi \to u \psi` in $`L^1`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Corollary 3.30 and Proposition 3.13 (iv).
 -/
 
@@ -50,8 +58,9 @@ namespace MeasureTheory
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- **Weak-* limits keep interval bounds.** If `∫ₛ uᵢ → ∫ₛ v` on every set `s` of finite measure
-and eventually the functions `uᵢ` are almost everywhere in `[a, b]`, then so is `v`. -/
+/-- *Weak-\* limits keep interval bounds.* If $`\int_s u_i \to \int_s v` on every set $`s` of
+finite measure and eventually the functions $`u_i` are almost everywhere in $`[a, b]`, then so
+is $`v`. -/
 theorem ae_mem_Icc_of_tendsto_setIntegral [SigmaFinite μ] {ι : Type*} {l : Filter ι} [l.NeBot]
     {u : ι → α → ℝ} {v : α → ℝ} {a b : ℝ}
     (hu : ∀ᶠ i in l, AEStronglyMeasurable (u i) μ ∧ ∀ᵐ x ∂μ, u i x ∈ Icc a b)
@@ -92,10 +101,11 @@ theorem ae_mem_Icc_of_tendsto_setIntegral [SigmaFinite μ] {ι : Type*} {l : Fil
   filter_upwards [ha, hb] with x hxa hxb
   exact ⟨sub_nonneg.1 hxa, sub_nonneg.1 hxb⟩
 
-/-- **Weak-* times strong convergence.** If the functions `uᵢ` are eventually bounded by `C`
-almost everywhere and `∫ uᵢ g → ∫ v g` for one integrable `g`, then `∫ uᵢ gᵢ → ∫ v g` for every
-family `gᵢ → g` in `L¹`. For a fixed multiplier this is
-`MeasureTheory.tendsto_integral_mul_of_tendsto_eLpNorm`. -/
+/-- *Weak-\* times strong convergence.* If the functions $`u_i` are eventually bounded by $`C`
+almost everywhere and $`\int u_i g \to \int v g` for one integrable $`g`, then
+$`\int u_i g_i \to \int v g` for every family $`g_i \to g` in $`L^1`. For a fixed multiplier
+this is
+{name (scope := "TauCeti.MeasureTheory.Integral.Bochner.Lp")}`MeasureTheory.tendsto_integral_mul_of_tendsto_eLpNorm`. -/
 theorem tendsto_integral_mul_of_tendsto_integral_mul_of_tendsto_eLpNorm {ι : Type*}
     {l : Filter ι} {u : ι → α → ℝ} {v : α → ℝ} {C : ℝ}
     (hu : ∀ᶠ i in l, AEStronglyMeasurable (u i) μ ∧ ∀ᵐ x ∂μ, |u i x| ≤ C)
@@ -131,10 +141,11 @@ theorem tendsto_integral_mul_of_tendsto_integral_mul_of_tendsto_eLpNorm {ι : Ty
   simp only [Pi.sub_apply]
   ring
 
-/-- **Weak-* compactness of bounded sequences.** On a separable σ-finite measure space, let the
-functions `uₖ` take values almost everywhere in `[a, b]`. There are a subsequence `u ∘ φ` and a
-function `v` with values almost everywhere in `[a, b]` such that `∫ u (φ k) gₖ → ∫ v g` for every
-sequence `gₖ → g` in `L¹`. In particular `∫ u (φ k) g → ∫ v g` for every integrable `g`. -/
+/-- *Weak-\* compactness of bounded sequences.* On a separable σ-finite measure space, let the
+functions $`u_k` take values almost everywhere in $`[a, b]`. There are a subsequence
+$`u \circ \varphi` and a function $`v` with values almost everywhere in $`[a, b]` such that
+$`\int u_{\varphi(k)} g_k \to \int v g` for every sequence $`g_k \to g` in $`L^1`. In particular
+$`\int u_{\varphi(k)} g \to \int v g` for every integrable $`g`. -/
 theorem exists_subseq_tendsto_integral_mul_of_ae_mem_Icc [SigmaFinite μ] [IsSeparable μ]
     {u : ℕ → α → ℝ} (hu : ∀ k, AEStronglyMeasurable (u k) μ) {a b : ℝ}
     (hab : ∀ k, ∀ᵐ x ∂μ, u k x ∈ Icc a b) :

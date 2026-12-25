@@ -11,68 +11,90 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Indicator
 public import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Function.Lp.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L∞` as a normed algebra and a C⋆-algebra
+# $`L^\infty` as a normed algebra and a C⋆-algebra
 
-For a normed ring `R`, the space `L∞(μ, R) = Lp R ∞ μ` of essentially bounded classes is a normed
-ring under pointwise multiplication, on an arbitrary measure space. The product is Mathlib's
-Hölder product `f • g` at the exponents `∞, ∞, ∞`, and the unit is the class of the constant
-function one. It is commutative when `R` is, a normed algebra over `𝕜` when `R` is, and a star
-ring with the pointwise involution when `R` is a normed star ring. When `R` is a C⋆-ring, so is
-`L∞(μ, R)`: the essential supremum of `‖f‖ ^ 2` is the square of the essential supremum of `‖f‖`.
+For a normed ring $`R`, the space $`L^\infty(\mu, R) = \operatorname{Lp}(R, \infty, \mu)` of
+essentially bounded classes is a normed ring under pointwise multiplication, on an arbitrary measure
+space. The product is Mathlib's Hölder product $`f \cdot g` at the exponents
+$`\infty, \infty, \infty`, and the unit is the class of the constant function one. It is commutative
+when $`R` is, a normed algebra over $`\mathbb{k}` when $`R` is, and a star ring with the pointwise
+involution when $`R` is a normed star ring. When $`R` is a C⋆-ring, so is $`L^\infty(\mu, R)`: the
+essential supremum of $`\|f\|^2` is the square of the essential supremum of $`\|f\|`.
 
-Consequently `L∞(μ, A)` is a (commutative) C⋆-algebra whenever `A` is. In particular
-`Lp ℂ ∞ μ` is a commutative C⋆-algebra, so Mathlib's Gelfand duality
-`gelfandStarTransform (Lp ℂ ∞ μ)` identifies it isometrically, as a C⋆-algebra, with the
-continuous functions on its character space. When `μ ≠ 0`, `L∞(μ, R)` is nontrivial if `R` is,
-and its unit has norm one if that of `R` does. Over a Dirac measure `Measure.dirac x₀`, every
-element of `Lp 𝕜 ∞ (Measure.dirac x₀)` is a scalar in the image of `algebraMap`. Over counting
-measure on a finite measurable-singleton space `α`, `MeasureTheory.Lp.countStarAlgEquiv`
-identifies `α → R` with `Lp R ∞ Measure.count`.
+Consequently $`L^\infty(\mu, A)` is a (commutative) C⋆-algebra whenever $`A` is. In particular
+$`\operatorname{Lp}(\mathbb{C}, \infty, \mu)` is a commutative C⋆-algebra, so Mathlib's Gelfand
+duality {name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandDuality")}`gelfandStarTransform`,
+applied to $`\operatorname{Lp}(\mathbb{C}, \infty, \mu)`, identifies it isometrically, as a
+C⋆-algebra, with the continuous functions on its character space. When $`\mu \ne 0`,
+$`L^\infty(\mu, R)` is nontrivial if $`R` is, and its unit has norm one if that of $`R` does. Over
+a Dirac measure $`\delta_{x_0}`, every element of $`\operatorname{Lp}(\mathbb{k}, \infty,
+\delta_{x_0})` is a scalar in the image of {name}`algebraMap`. Over counting measure on a finite
+measurable-singleton space $`\alpha`, {forward}`MeasureTheory.Lp.countStarAlgEquiv` identifies
+$`\alpha \to R` with $`\operatorname{Lp}(R, \infty, \operatorname{count})`.
 
-The unit indicator of any measurable set `s`, represented in `L∞(μ, R)` by
-`TauCeti.linftyIndicator μ R s hs`, is an idempotent (and a star projection when `R` is a normed
-star ring), with multiplication corresponding to intersection of sets. Over a normed ring `R`
-without zero divisors, these measurable-set indicators exhaust all idempotents of `Lp R ∞ μ`.
+The unit indicator of any measurable set $`s`, represented in $`L^\infty(\mu, R)` by
+{name}`TauCeti.linftyIndicator` (applied to $`\mu`, $`R`, $`s` and the measurability proof), is
+an idempotent (and a star projection when $`R` is a normed star ring), with multiplication
+corresponding to intersection of sets. Over a normed ring $`R` without zero divisors, these
+measurable-set indicators exhaust all idempotents of $`\operatorname{Lp}(R, \infty, \mu)`.
 
-The file also records how `ofRealLI`, `reCLM`, and `imCLM` interact with `L∞` multiplication and
-scalars, defines the pointwise square root `MeasureTheory.Lp.sqrtLp` on `Lp ℝ ∞ μ` to characterize
-nonnegative classes as squares (`MeasureTheory.Lp.nonneg_iff_exists_mul_self`), and defines the
-finite square function `MeasureTheory.Lp.squareFunction` of a tuple in `Lp E ∞ μ`.
+The file also records how {forward_lean (ns := MeasureTheory.Lp)}`ofRealLI`,
+{forward_lean (ns := MeasureTheory.Lp)}`reCLM`, and {forward_lean (ns := MeasureTheory.Lp)}`imCLM`
+interact with $`L^\infty` multiplication and scalars, defines the pointwise square root
+{forward}`MeasureTheory.Lp.sqrtLp` on $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)` to characterize
+nonnegative classes as squares ({forward}`MeasureTheory.Lp.nonneg_iff_exists_mul_self`), and defines
+the finite square function {forward}`MeasureTheory.Lp.squareFunction` of a tuple in
+$`\operatorname{Lp}(E, \infty, \mu)`.
 
-The instances follow Mathlib's corresponding instances on the space `lp B ∞` of bounded families
-(`lp.inftyNormedRing`, `lp.inftyNormedAlgebra`, `lp.inftyStarRing`, `lp.inftyCStarRing`), with
-almost everywhere equalities in place of pointwise ones.
+The instances follow Mathlib's corresponding instances on the space $`lp B \infty` of bounded
+families ({name (scope := "Mathlib.Analysis.Normed.Lp.lpSpace")}`lp.inftyNormedRing`,
+{name (scope := "Mathlib.Analysis.Normed.Lp.lpSpace")}`lp.inftyNormedAlgebra`,
+{name (scope := "Mathlib.Analysis.Normed.Lp.lpSpace")}`lp.inftyStarRing`,
+{name (scope := "Mathlib.Analysis.Normed.Lp.lpSpace")}`lp.inftyCStarRing`), with almost everywhere
+equalities in place of pointwise ones.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.smul_eq_mul`: the product is the Hölder product at exponents `∞, ∞, ∞`.
-* `MeasureTheory.Lp.coeFn_mul`: the product is pointwise almost everywhere.
-* `MeasureTheory.Lp.sum_mul_eq_of_ae_eq`: an almost everywhere identity `∑ₖ aₖ aⱼ = aⱼ` of
-  representatives gives the same identity in `Lp R ∞ μ`.
-* `MeasureTheory.Lp.smul_star_ae_eq_mul_star`: the Hölder product `g • star g` of a class
-  almost everywhere equal to `f` is almost everywhere `f * star f`.
-* `MeasureTheory.Lp.coeFn_algebraMap`: scalars act as almost everywhere constant classes.
-* `MeasureTheory.Lp.exists_eq_algebraMap_dirac`: over a Dirac measure, every element of `L∞` is
-  a scalar in the image of `algebraMap`.
-* `MeasureTheory.Lp.countStarAlgEquiv`: over counting measure on a finite measurable-singleton
-  space, `α → R` is star-isomorphic to `Lp R ∞ Measure.count`.
-* `TauCeti.linftyIndicator_mul_linftyIndicator`, `TauCeti.isStarProjection_linftyIndicator`:
-  algebraic and star properties of measurable-set indicators in `L∞`.
-* `MeasureTheory.Lp.exists_measurableSet_eq_linftyIndicator_of_isIdempotentElem`: over a normed
-  ring without zero divisors, every idempotent in `Lp R ∞ μ` is the unit indicator of a measurable
-  set.
-* `MeasureTheory.Lp.lpSMul_mul_assoc` and `MeasureTheory.Lp.mul_lpSMul_comm`: heterogeneous `L∞`
-  scalar multiplication associates and commutes with multiplication in `Lp R ∞ μ`.
-* The instances `NormedRing`, `NormedCommRing`, `NormedAlgebra`, `StarRing`, `CStarRing`,
-  `CStarAlgebra` and `CommCStarAlgebra` on `Lp R ∞ μ`.
-* `MeasureTheory.Lp.reCLM_mul`, `MeasureTheory.Lp.imCLM_mul`, `MeasureTheory.Lp.normLp_mul_self_eq`:
-  real/imaginary parts and squared pointwise norm of products in `Lp 𝕜 ∞ μ`.
-* `MeasureTheory.MemLp.sqrt_top`, `MeasureTheory.Lp.sqrtLp`,
-  `MeasureTheory.Lp.nonneg_iff_exists_mul_self`: pointwise square roots and square characterization
-  of nonnegative classes in `Lp ℝ ∞ μ`.
-* `MeasureTheory.Lp.squareFunction`: bundled finite square function in `Lp ℝ ∞ μ`.
+* {forward}`MeasureTheory.Lp.smul_eq_mul`: the product is the Hölder product at exponents
+  $`\infty, \infty, \infty`.
+* {forward}`MeasureTheory.Lp.coeFn_mul`: the product is pointwise almost everywhere.
+* {forward}`MeasureTheory.Lp.sum_mul_eq_of_ae_eq`: an almost everywhere identity
+  $`\sum_k a_k a_j = a_j` of representatives gives the same identity in
+  $`\operatorname{Lp}(R, \infty, \mu)`.
+* {forward}`MeasureTheory.Lp.smul_star_ae_eq_mul_star`: the Hölder product
+  $`g \cdot \operatorname{star}(g)` of a class almost everywhere equal to $`f` is almost everywhere
+  $`f \cdot \operatorname{star}(f)`.
+* {forward}`MeasureTheory.Lp.coeFn_algebraMap`: scalars act as almost everywhere constant classes.
+* {forward}`MeasureTheory.Lp.exists_eq_algebraMap_dirac`: over a Dirac measure, every element of
+  $`L^\infty` is a scalar in the image of {name}`algebraMap`.
+* {forward}`MeasureTheory.Lp.countStarAlgEquiv`: over counting measure on a finite
+  measurable-singleton space, $`\alpha \to R` is star-isomorphic to
+  $`\operatorname{Lp}(R, \infty, \operatorname{count})`.
+* {forward}`TauCeti.linftyIndicator_mul_linftyIndicator`,
+  {forward}`TauCeti.isStarProjection_linftyIndicator`: algebraic and star properties of
+  measurable-set indicators in $`L^\infty`.
+* {forward}`MeasureTheory.Lp.exists_measurableSet_eq_linftyIndicator_of_isIdempotentElem`: over a
+  normed ring without zero divisors, every idempotent in $`\operatorname{Lp}(R, \infty, \mu)` is the
+  unit indicator of a measurable set.
+* {forward}`MeasureTheory.Lp.lpSMul_mul_assoc` and {forward}`MeasureTheory.Lp.mul_lpSMul_comm`:
+  heterogeneous $`L^\infty` scalar multiplication associates and commutes with multiplication in
+  $`\operatorname{Lp}(R, \infty, \mu)`.
+* The instances {name}`NormedRing`, {name}`NormedCommRing`, {name}`NormedAlgebra`, {name}`StarRing`,
+  {name}`CStarRing`, {name}`CStarAlgebra` and {name}`CommCStarAlgebra` on
+  $`\operatorname{Lp}(R, \infty, \mu)`.
+* {forward}`MeasureTheory.Lp.reCLM_mul`, {forward}`MeasureTheory.Lp.imCLM_mul`,
+  {forward}`MeasureTheory.Lp.normLp_mul_self_eq`: real/imaginary parts and squared pointwise norm of
+  products in $`\operatorname{Lp}(\mathbb{k}, \infty, \mu)`.
+* {forward}`MeasureTheory.MemLp.sqrt_top`, {forward}`MeasureTheory.Lp.sqrtLp`,
+  {forward}`MeasureTheory.Lp.nonneg_iff_exists_mul_self`: pointwise square roots and square
+  characterization of nonnegative classes in $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)`.
+* {forward}`MeasureTheory.Lp.squareFunction`: bundled finite square function in
+  $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)`.
 -/
 
 public section
@@ -89,12 +111,13 @@ section NormedRing
 
 variable [NormedRing R]
 
-/-- Pointwise multiplication on `L∞(μ, R)`, given by the Hölder product at exponents
-`∞, ∞, ∞`. -/
+/-- Pointwise multiplication on $`L^\infty(\mu, R)`, given by the Hölder product at exponents
+$`\infty, \infty, \infty`. -/
 instance inftyMul : Mul (Lp R ∞ μ) where
   mul f g := f • g
 
-/-- The product on `L∞` is Mathlib's Hölder product at exponents `∞, ∞, ∞`. -/
+/-- The product on $`L^\infty` is Mathlib's Hölder product at exponents $`\infty, \infty, \infty`.
+-/
 @[simp]
 protected theorem smul_eq_mul (f g : Lp R ∞ μ) : f • g = f * g :=
   rfl
@@ -141,8 +164,9 @@ instance inftyNontrivial [Nontrivial R] [NeZero μ] : Nontrivial (Lp R ∞ μ) :
     rw [h, norm_zero, eq_comm, norm_eq_zero] at h₁
     exact one_ne_zero h₁
 
-/-- If the classes `mₖ ∈ L^∞` are almost everywhere the functions `aₖ`, and
-`∑_{k ∈ s} aₖ aⱼ = aⱼ` almost everywhere, then `∑_{k ∈ s} mₖ mⱼ = mⱼ` in `L^∞`. -/
+/-- If the classes $`m_k \in L^{\infty}` are almost everywhere the functions $`a_k`, and
+$`\sum_{k \in s} a_k a_j = a_j` almost everywhere, then $`\sum_{k \in s} m_k m_j = m_j` in
+$`L^{\infty}`. -/
 theorem sum_mul_eq_of_ae_eq {ι : Type*} {m : ι → Lp R ∞ μ} {a : ι → α → R}
     (hm : ∀ k, m k =ᵐ[μ] a k) {s : Finset ι} {j : ι}
     (h : ∀ᵐ x ∂μ, ∑ k ∈ s, a k x * a j x = a j x) :
@@ -161,15 +185,16 @@ section LpSMul
 
 variable [NormedRing 𝕜] [NormedRing R] [MulActionWithZero 𝕜 R] [IsBoundedSMul 𝕜 R]
 
-/-- Heterogeneous `L∞` scalar multiplication associates with multiplication in `Lp R ∞ μ`. -/
+/-- Heterogeneous $`L^\infty` scalar multiplication associates with multiplication in
+{lean}`Lp R ∞ μ`. -/
 theorem lpSMul_mul_assoc [IsScalarTower 𝕜 R R] (a : Lp 𝕜 ∞ μ) (f g : Lp R ∞ μ) :
     (a • f : Lp R ∞ μ) * g = (a • (f * g) : Lp R ∞ μ) := Lp.ext <| by
   filter_upwards [coeFn_mul (a • f : Lp R ∞ μ) g, coeFn_lpSMul (r := ∞) a f,
     coeFn_lpSMul (r := ∞) a (f * g), coeFn_mul f g] with x h₁ h₂ h₃ h₄
   simp [h₁, h₂, h₃, h₄, smul_mul_assoc]
 
-/-- Multiplication in `Lp R ∞ μ` commutes with heterogeneous `L∞` scalar multiplication on the
-right factor. -/
+/-- Multiplication in {lean}`Lp R ∞ μ` commutes with heterogeneous $`L^\infty` scalar multiplication
+on the right factor. -/
 theorem mul_lpSMul_comm [SMulCommClass 𝕜 R R] (a : Lp 𝕜 ∞ μ) (f g : Lp R ∞ μ) :
     f * (a • g : Lp R ∞ μ) = (a • (f * g) : Lp R ∞ μ) := Lp.ext <| by
   filter_upwards [coeFn_mul f (a • g : Lp R ∞ μ), coeFn_lpSMul (r := ∞) a g,
@@ -207,8 +232,9 @@ instance inftyNormedAlgebra : NormedAlgebra 𝕜 (Lp R ∞ μ) where
 
 end NormedAlgebra
 
-/-- Over a Dirac measure `Measure.dirac x₀`, every element of `Lp 𝕜 ∞ (Measure.dirac x₀)` equals
-a scalar in the image of `algebraMap` (with no singleton-measurability assumption on `α`). -/
+/-- Over a Dirac measure {lean}`Measure.dirac x₀`, every element of
+{lean}`Lp 𝕜 ∞ (Measure.dirac x₀)` equals a scalar in the image of {name}`algebraMap` (with no
+singleton-measurability assumption on {lean}`α`). -/
 theorem exists_eq_algebraMap_dirac [NormedField 𝕜] {x₀ : α} (a : Lp 𝕜 ∞ (Measure.dirac x₀)) :
     ∃ c : 𝕜, a = algebraMap 𝕜 (Lp 𝕜 ∞ (Measure.dirac x₀)) c :=
   (exists_eq_const_dirac a).imp fun c hc ↦ by
@@ -226,14 +252,15 @@ instance inftyStarRing : StarRing (Lp R ∞ μ) where
       coeFn_star f, coeFn_star g] with x h₁ h₂ h₃ h₄ h₅
     simp [h₁, h₂, h₃, h₄, h₅]
 
-/-- If `g ∈ L∞(μ, R)` is almost everywhere `f`, then the Hölder product `g • star g` is almost
-everywhere the pointwise product `f * star f`. -/
+/-- If $`g \in L^\infty(\mu, R)` is almost everywhere {lean}`f`, then the Hölder product
+{lean}`g • star g` is almost everywhere the pointwise product {lean}`f * star f`. -/
 theorem smul_star_ae_eq_mul_star {f : α → R} {g : Lp R ∞ μ} (hg : g =ᵐ[μ] f) :
     (g • star g : Lp R ∞ μ) =ᵐ[μ] fun x ↦ f x * star (f x) := by
   filter_upwards [coeFn_lpSMul (r := ∞) g (star g), coeFn_star g, hg] with x h₁ h₂ h₃
   rw [h₁, Pi.smul_apply', h₂, Pi.star_apply, h₃, smul_eq_mul]
 
-/-- `L∞(μ, R)` satisfies the C⋆-identity `‖star f * f‖ = ‖f‖ * ‖f‖` when `R` does. -/
+/-- $`L^\infty(\mu, R)` satisfies the C⋆-identity {lean}`∀ f : Lp R ∞ μ, ‖star f * f‖ = ‖f‖ * ‖f‖`
+when {lean}`R` does. -/
 instance inftyCStarRing [CStarRing R] : CStarRing (Lp R ∞ μ) where
   norm_mul_self_le f := by
     have h : eLpNorm (⇑(star f * f)) ∞ μ = eLpNorm f ∞ μ ^ (2 : ℝ) := by
@@ -254,8 +281,8 @@ instance inftyCommCStarAlgebra [CommCStarAlgebra R] : CommCStarAlgebra (Lp R ∞
 
 section Count
 
-/-- Over a finite measurable-singleton space `α`, pointwise evaluation identifies `α → R` with
-`Lp R ∞ (Measure.count : Measure α)` as a unital ⋆-algebra. -/
+/-- Over a finite measurable-singleton space {lean}`α`, pointwise evaluation identifies
+$`\alpha \to R` with {lean}`Lp R ∞ (Measure.count : Measure α)` as a unital ⋆-algebra. -/
 def countStarAlgEquiv (α 𝕜 R : Type*) [MeasurableSpace α] [Finite α]
     [MeasurableSingletonClass α] [NormedField 𝕜] [NormedRing R] [StarRing R]
     [NormedStarGroup R] [NormedAlgebra 𝕜 R] :
@@ -291,7 +318,8 @@ end Count
 
 section Idempotent
 
-/-- Multiplying measurable-set unit indicators in `Lp R ∞ μ` intersects the underlying sets. -/
+/-- Multiplying measurable-set unit indicators in {lean}`Lp R ∞ μ` intersects the underlying sets.
+-/
 @[simp]
 theorem _root_.TauCeti.linftyIndicator_mul_linftyIndicator [NormedRing R] {s t : Set α}
     (hs : MeasurableSet s) (ht : MeasurableSet t) :
@@ -305,13 +333,13 @@ theorem _root_.TauCeti.linftyIndicator_mul_linftyIndicator [NormedRing R] {s t :
   rw [hmul, Pi.mul_apply, hsx, htx, hst]
   by_cases hxs : x ∈ s <;> by_cases hxt : x ∈ t <;> simp [hxs, hxt]
 
-/-- The unit indicator of a measurable set is an idempotent in `Lp R ∞ μ`. -/
+/-- The unit indicator of a measurable set is an idempotent in {lean}`Lp R ∞ μ`. -/
 theorem _root_.TauCeti.isIdempotentElem_linftyIndicator [NormedRing R] {s : Set α}
     (hs : MeasurableSet s) :
     IsIdempotentElem (TauCeti.linftyIndicator μ R s hs) := by
   simp [IsIdempotentElem]
 
-/-- Measurable-set unit indicators in `Lp R ∞ μ` are self-adjoint. -/
+/-- Measurable-set unit indicators in {lean}`Lp R ∞ μ` are self-adjoint. -/
 @[simp]
 theorem _root_.TauCeti.star_linftyIndicator [NormedRing R] [StarRing R] [NormedStarGroup R]
     {s : Set α} (hs : MeasurableSet s) :
@@ -322,14 +350,14 @@ theorem _root_.TauCeti.star_linftyIndicator [NormedRing R] [StarRing R] [NormedS
   rw [hstar, Pi.star_apply, hx]
   by_cases hxs : x ∈ s <;> simp [hxs]
 
-/-- The unit indicator of a measurable set is a star projection in `Lp R ∞ μ`. -/
+/-- The unit indicator of a measurable set is a star projection in {lean}`Lp R ∞ μ`. -/
 theorem _root_.TauCeti.isStarProjection_linftyIndicator [NormedRing R] [StarRing R]
     [NormedStarGroup R] {s : Set α} (hs : MeasurableSet s) :
     IsStarProjection (TauCeti.linftyIndicator μ R s hs) :=
   ⟨TauCeti.isIdempotentElem_linftyIndicator hs, TauCeti.star_linftyIndicator hs⟩
 
-/-- Over a normed ring without zero divisors, every idempotent in `Lp R ∞ μ` is the unit indicator
-of a measurable set, for an arbitrary measure `μ`. -/
+/-- Over a normed ring without zero divisors, every idempotent in {lean}`Lp R ∞ μ` is the unit
+indicator of a measurable set, for an arbitrary measure {lean}`μ`. -/
 theorem exists_measurableSet_eq_linftyIndicator_of_isIdempotentElem [NormedRing R]
     [NoZeroDivisors R] {p : Lp R ∞ μ} (hp : IsIdempotentElem p) :
     ∃ (s : Set α) (hs : MeasurableSet s), p = TauCeti.linftyIndicator μ R s hs := by
@@ -355,7 +383,7 @@ section SelfAdjoint
 
 variable [RCLike 𝕜]
 
-/-- `Lp.ofRealLI` preserves the multiplicative identity in `L∞`. -/
+/-- {name}`Lp.ofRealLI` preserves the multiplicative identity in $`L^\infty`. -/
 @[simp]
 theorem ofRealLI_one : ofRealLI 𝕜 ∞ μ 1 = 1 := by
   refine Lp.ext ?_
@@ -363,7 +391,7 @@ theorem ofRealLI_one : ofRealLI 𝕜 ∞ μ 1 = 1 := by
     coeFn_one (E := 𝕜) (μ := μ)] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- `Lp.ofRealLI` preserves pointwise multiplication in `L∞`. -/
+/-- {name}`Lp.ofRealLI` preserves pointwise multiplication in $`L^\infty`. -/
 @[simp]
 theorem ofRealLI_mul (f g : Lp ℝ ∞ μ) :
     ofRealLI 𝕜 ∞ μ (f * g) = ofRealLI 𝕜 ∞ μ f * ofRealLI 𝕜 ∞ μ g := by
@@ -373,17 +401,18 @@ theorem ofRealLI_mul (f g : Lp ℝ ∞ μ) :
     coeFn_ofRealLI (𝕜 := 𝕜) f, coeFn_ofRealLI (𝕜 := 𝕜) g] with x h₁ h₂ h₃ h₄ h₅
   simp [h₁, h₂, h₃, h₄, h₅]
 
-/-- `Lp.reCLM` preserves the multiplicative identity in `L∞`. -/
+/-- {name}`Lp.reCLM` preserves the multiplicative identity in $`L^\infty`. -/
 @[simp]
 theorem reCLM_one : reCLM 𝕜 ∞ μ 1 = 1 := by
   rw [← ofRealLI_one (𝕜 := 𝕜) (μ := μ), reCLM_ofRealLI]
 
-/-- `Lp.imCLM` vanishes on the multiplicative identity in `L∞`. -/
+/-- {name}`Lp.imCLM` vanishes on the multiplicative identity in $`L^\infty`. -/
 @[simp]
 theorem imCLM_one : imCLM 𝕜 ∞ μ 1 = 0 := by
   rw [← ofRealLI_one (𝕜 := 𝕜) (μ := μ), imCLM_ofRealLI]
 
-/-- `Lp.reCLM` maps scalar classes `algebraMap 𝕜 (Lp 𝕜 ∞ μ) c` to `RCLike.re c • 1`. -/
+/-- {name}`Lp.reCLM` maps scalar classes {lean}`algebraMap 𝕜 (Lp 𝕜 ∞ μ) c` to
+{lean}`RCLike.re c • (1 : Lp ℝ ∞ μ)`. -/
 @[simp]
 theorem reCLM_algebraMap (c : 𝕜) :
     reCLM 𝕜 ∞ μ (algebraMap 𝕜 (Lp 𝕜 ∞ μ) c) = RCLike.re c • 1 := by
@@ -393,7 +422,8 @@ theorem reCLM_algebraMap (c : 𝕜) :
     coeFn_one (E := ℝ) (μ := μ)] with x h₁ h₂ h₃ h₄
   simp [h₁, h₂, h₃, h₄]
 
-/-- `Lp.imCLM` maps scalar classes `algebraMap 𝕜 (Lp 𝕜 ∞ μ) c` to `RCLike.im c • 1`. -/
+/-- {name}`Lp.imCLM` maps scalar classes {lean}`algebraMap 𝕜 (Lp 𝕜 ∞ μ) c` to
+{lean}`RCLike.im c • (1 : Lp ℝ ∞ μ)`. -/
 @[simp]
 theorem imCLM_algebraMap (c : 𝕜) :
     imCLM 𝕜 ∞ μ (algebraMap 𝕜 (Lp 𝕜 ∞ μ) c) = RCLike.im c • 1 := by
@@ -403,7 +433,7 @@ theorem imCLM_algebraMap (c : 𝕜) :
     coeFn_one (E := ℝ) (μ := μ)] with x h₁ h₂ h₃ h₄
   simp [h₁, h₂, h₃, h₄]
 
-/-- Real part of a product in `Lp 𝕜 ∞ μ`. -/
+/-- Real part of a product in {lean}`Lp 𝕜 ∞ μ`. -/
 theorem reCLM_mul (f g : Lp 𝕜 ∞ μ) :
     reCLM 𝕜 ∞ μ (f * g) =
       reCLM 𝕜 ∞ μ f * reCLM 𝕜 ∞ μ g - imCLM 𝕜 ∞ μ f * imCLM 𝕜 ∞ μ g := by
@@ -416,7 +446,7 @@ theorem reCLM_mul (f g : Lp 𝕜 ∞ μ) :
   rw [hsub]
   simp [h₁, h₂, hm₁, hm₂, hr₁, hr₂, hi₁, hi₂, RCLike.mul_re]
 
-/-- Imaginary part of a product in `Lp 𝕜 ∞ μ`. -/
+/-- Imaginary part of a product in {lean}`Lp 𝕜 ∞ μ`. -/
 theorem imCLM_mul (f g : Lp 𝕜 ∞ μ) :
     imCLM 𝕜 ∞ μ (f * g) =
       reCLM 𝕜 ∞ μ f * imCLM 𝕜 ∞ μ g + imCLM 𝕜 ∞ μ f * reCLM 𝕜 ∞ μ g := by
@@ -429,7 +459,8 @@ theorem imCLM_mul (f g : Lp 𝕜 ∞ μ) :
   rw [hadd]
   simp [h₁, h₂, hm₁, hm₂, hr₁, hr₂, hi₁, hi₂, RCLike.mul_im]
 
-/-- In `Lp 𝕜 ∞ μ`, `normLp f * normLp f` equals `(reCLM f) ^ 2 + (imCLM f) ^ 2`. -/
+/-- In {lean}`Lp 𝕜 ∞ μ`, {lean}`normLp f * normLp f` equals
+{lean}`reCLM 𝕜 ∞ μ f ^ 2 + imCLM 𝕜 ∞ μ f ^ 2`. -/
 theorem normLp_mul_self_eq (f : Lp 𝕜 ∞ μ) :
     normLp f * normLp f =
       reCLM 𝕜 ∞ μ f * reCLM 𝕜 ∞ μ f + imCLM 𝕜 ∞ μ f * imCLM 𝕜 ∞ μ f := by
@@ -441,14 +472,15 @@ theorem normLp_mul_self_eq (f : Lp 𝕜 ∞ μ) :
   rw [ha]
   simp [hn₁, hn₂, hr₁, hr₂, hi₁, hi₂, RCLike.mul_self_norm, RCLike.normSq_apply]
 
-/-- The inverse of `selfAdjointLinearIsometryEquiv` preserves `1` on `L∞`. -/
+/-- The inverse of {name}`selfAdjointLinearIsometryEquiv` preserves $`1` on $`L^\infty`. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_symm_one :
     (selfAdjointLinearIsometryEquiv 𝕜 ∞ μ).symm 1 = 1 := by
   apply Subtype.ext
   rw [coe_selfAdjointLinearIsometryEquiv_symm_apply, ofRealLI_one, selfAdjoint.val_one]
 
-/-- The inverse of `selfAdjointLinearIsometryEquiv` preserves multiplication on `L∞`. -/
+/-- The inverse of {name}`selfAdjointLinearIsometryEquiv` preserves multiplication on $`L^\infty`.
+-/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_symm_mul (f g : Lp ℝ ∞ μ) :
     (selfAdjointLinearIsometryEquiv 𝕜 ∞ μ).symm (f * g) =
@@ -459,14 +491,14 @@ theorem selfAdjointLinearIsometryEquiv_symm_mul (f g : Lp ℝ ∞ μ) :
     coe_selfAdjointLinearIsometryEquiv_symm_apply,
     coe_selfAdjointLinearIsometryEquiv_symm_apply]
 
-/-- `selfAdjointLinearIsometryEquiv` preserves `1` on `L∞`. -/
+/-- {name}`selfAdjointLinearIsometryEquiv` preserves $`1` on $`L^\infty`. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_one :
     selfAdjointLinearIsometryEquiv 𝕜 ∞ μ 1 = 1 := by
   rw [← selfAdjointLinearIsometryEquiv_symm_one (𝕜 := 𝕜) (μ := μ),
     LinearIsometryEquiv.apply_symm_apply]
 
-/-- `selfAdjointLinearIsometryEquiv` preserves multiplication on `L∞`. -/
+/-- {name}`selfAdjointLinearIsometryEquiv` preserves multiplication on $`L^\infty`. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_mul (f g : selfAdjoint (Lp 𝕜 ∞ μ)) :
     selfAdjointLinearIsometryEquiv 𝕜 ∞ μ (f * g) =
@@ -488,29 +520,29 @@ theorem _root_.MeasureTheory.MemLp.sqrt_top {f : α → ℝ} (hf : MemLp f ∞ �
   rw [Real.norm_of_nonneg (Real.sqrt_nonneg _)]
   exact Real.sqrt_le_sqrt ((le_abs_self _).trans (by rwa [Real.norm_eq_abs] at hx))
 
-/-- Pointwise square root `x ↦ √(f x)` on `Lp ℝ ∞ μ`. -/
+/-- Pointwise square root $`x \mapsto \sqrt{f x}` on {lean}`Lp ℝ ∞ μ`. -/
 def sqrtLp (f : Lp ℝ ∞ μ) : Lp ℝ ∞ μ :=
   (Lp.memLp f).sqrt_top.toLp fun x ↦ √(f x)
 
-/-- `Lp.sqrtLp f` equals `x ↦ √(f x)` almost everywhere. -/
+/-- {lean}`Lp.sqrtLp f` equals $`x \mapsto \sqrt{f x}` almost everywhere. -/
 theorem coeFn_sqrtLp (f : Lp ℝ ∞ μ) : sqrtLp f =ᵐ[μ] fun x ↦ √(f x) :=
   (Lp.memLp f).sqrt_top.coeFn_toLp
 
-/-- `Lp.sqrtLp` sends `0` to `0`. -/
+/-- {name}`Lp.sqrtLp` sends $`0` to $`0`. -/
 @[simp]
 theorem sqrtLp_zero : sqrtLp (0 : Lp ℝ ∞ μ) = 0 := by
   refine Lp.ext ?_
   filter_upwards [coeFn_sqrtLp (0 : Lp ℝ ∞ μ), Lp.coeFn_zero ℝ ∞ μ] with x h₁ h₂
   rw [h₁, h₂, Pi.zero_apply, Real.sqrt_zero]
 
-/-- `Lp.sqrtLp` sends `1` to `1`. -/
+/-- {name}`Lp.sqrtLp` sends $`1` to $`1`. -/
 @[simp]
 theorem sqrtLp_one : sqrtLp (1 : Lp ℝ ∞ μ) = 1 := by
   refine Lp.ext ?_
   filter_upwards [coeFn_sqrtLp (1 : Lp ℝ ∞ μ), coeFn_one (E := ℝ) (μ := μ)] with x h₁ h₂
   simp [h₁, h₂]
 
-/-- `Lp.sqrtLp f` is nonnegative. -/
+/-- {lean}`Lp.sqrtLp f` is nonnegative. -/
 @[simp]
 theorem sqrtLp_nonneg (f : Lp ℝ ∞ μ) : 0 ≤ sqrtLp f := by
   rw [← Lp.coeFn_nonneg]
@@ -518,7 +550,7 @@ theorem sqrtLp_nonneg (f : Lp ℝ ∞ μ) : 0 ≤ sqrtLp f := by
   rw [Pi.zero_apply, hx]
   exact Real.sqrt_nonneg _
 
-/-- Squaring `Lp.sqrtLp f` recovers a nonnegative `f : Lp ℝ ∞ μ`. -/
+/-- Squaring {lean}`Lp.sqrtLp f` recovers a nonnegative {lean}`f : Lp ℝ ∞ μ`. -/
 @[simp]
 theorem mul_self_sqrtLp {f : Lp ℝ ∞ μ} (hf : 0 ≤ f) : sqrtLp f * sqrtLp f = f := by
   refine Lp.ext ?_
@@ -526,14 +558,14 @@ theorem mul_self_sqrtLp {f : Lp ℝ ∞ μ} (hf : 0 ≤ f) : sqrtLp f * sqrtLp f
     (Lp.coeFn_nonneg f).2 hf] with x h₁ h₂ h₃
   rw [h₁, Pi.mul_apply, h₂, Real.mul_self_sqrt h₃]
 
-/-- Taking `Lp.sqrtLp` of a square `f * f` gives `|f|`. -/
+/-- Taking {name}`Lp.sqrtLp` of a square $`f \cdot f` gives $`|f|`. -/
 @[simp]
 theorem sqrtLp_mul_self_eq_abs (f : Lp ℝ ∞ μ) : sqrtLp (f * f) = |f| := by
   refine Lp.ext ?_
   filter_upwards [coeFn_sqrtLp (f * f), coeFn_mul f f, Lp.coeFn_abs f] with x h₁ h₂ h₃
   rw [h₁, h₂, Pi.mul_apply, Real.sqrt_mul_self_eq_abs, h₃]
 
-/-- A class in `Lp ℝ ∞ μ` is nonnegative if and only if it is a square. -/
+/-- A class in {lean}`Lp ℝ ∞ μ` is nonnegative if and only if it is a square. -/
 theorem nonneg_iff_exists_mul_self {f : Lp ℝ ∞ μ} :
     0 ≤ f ↔ ∃ r : Lp ℝ ∞ μ, f = r * r := by
   refine ⟨fun hf ↦ ⟨sqrtLp f, (mul_self_sqrtLp hf).symm⟩, ?_⟩
@@ -545,28 +577,28 @@ theorem nonneg_iff_exists_mul_self {f : Lp ℝ ∞ μ} :
 
 variable {E ι : Type*} [NormedAddCommGroup E] [Fintype ι]
 
-/-- The finite square function `x ↦ √(∑ i, ‖g i x‖ ^ 2)` of a family `g : ι → Lp E ∞ μ`, bundled
-in `Lp ℝ ∞ μ`. -/
+/-- The finite square function {lean}`fun x ↦ √(∑ i, ‖g i x‖ ^ 2)` of a family
+{lean}`g : ι → Lp E ∞ μ`, bundled in {lean}`Lp ℝ ∞ μ`. -/
 def squareFunction (g : ι → Lp E ∞ μ) : Lp ℝ ∞ μ :=
   sqrtLp (∑ i, normLp (g i) * normLp (g i))
 
-/-- Defining formula for `Lp.squareFunction` in terms of `sqrtLp` and `normLp`. -/
+/-- Defining formula for {name}`Lp.squareFunction` in terms of {name}`sqrtLp` and {name}`normLp`. -/
 theorem squareFunction_def (g : ι → Lp E ∞ μ) :
     squareFunction g = sqrtLp (∑ i, normLp (g i) * normLp (g i)) :=
   (rfl)
 
-/-- `Lp.squareFunction` vanishes on the zero family. -/
+/-- {name}`Lp.squareFunction` vanishes on the zero family. -/
 @[simp]
 theorem squareFunction_zero : squareFunction (0 : ι → Lp E ∞ μ) = 0 := by
   rw [squareFunction_def]
   simp
 
-/-- `Lp.squareFunction g` is nonnegative. -/
+/-- {lean}`Lp.squareFunction g` is nonnegative. -/
 @[simp]
 theorem squareFunction_nonneg (g : ι → Lp E ∞ μ) : 0 ≤ squareFunction g :=
   sqrtLp_nonneg _
 
-/-- `Lp.squareFunction g` equals `x ↦ √(∑ i, ‖g i x‖ ^ 2)` almost everywhere. -/
+/-- {lean}`Lp.squareFunction g` equals {lean}`fun x ↦ √(∑ i, ‖g i x‖ ^ 2)` almost everywhere. -/
 theorem coeFn_squareFunction (g : ι → Lp E ∞ μ) :
     squareFunction g =ᵐ[μ] fun x ↦ √(∑ i, ‖g i x‖ ^ 2) := by
   have hsum : (∑ i, normLp (g i) * normLp (g i) : Lp ℝ ∞ μ) =ᵐ[μ]

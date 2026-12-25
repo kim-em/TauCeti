@@ -11,46 +11,59 @@ public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Function.Lp.LeftTranslation
 public import TauCeti.MeasureTheory.Function.Lp.RightTranslation
 public import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scaling the measure on `Lᵖ` and comparing regular Haar measures
+# Scaling the measure on $`L^p` and comparing regular Haar measures
 
-For a positive scalar `c : ℝ≥0`, the measures `c • μ` and `μ` have the same null sets and
-`‖f‖_{Lᵖ(c • μ)} = c^(1/p) ‖f‖_{Lᵖ(μ)}` (`MeasureTheory.lpNorm_smul_measure_of_ne_zero`), with the
-convention `1 / ∞ = 0`. Rescaling representatives by `c^(1/p)` therefore identifies
-`Lp E p (c • μ)` linear-isometrically with `Lp E p μ` (`MeasureTheory.Lp.smulMeasureₗᵢ`). At
-`p = 1`, the map multiplies functions by `c` and preserves Bochner integrals:
-`∫ (smulMeasureₗᵢ f) ∂μ = ∫ f ∂(c • μ)`. On a group with a left-invariant measure, it also commutes
-with left translation (`MeasureTheory.Lp.smulMeasureₗᵢ_leftTranslation`).
+For a positive scalar $`c : \mathbb{R}\ge0`, the measures $`c \cdot \mu` and $`\mu` have the same
+null sets and $`\|f\|_{L^p(c \cdot \mu)} = c^{1/p} \|f\|_{L^p(\mu)}`
+({name}`MeasureTheory.lpNorm_smul_measure_of_ne_zero`), with the convention $`1 / \infty = 0`.
+Rescaling representatives by $`c^{1/p}` therefore identifies $`L^p(E, c \cdot \mu)`
+linear-isometrically with $`L^p(E, \mu)` ({forward}`MeasureTheory.Lp.smulMeasureₗᵢ`). At $`p = 1`,
+the map multiplies functions by $`c` and preserves Bochner integrals:
+$`\int \operatorname{smulMeasure}_{li}(f) \, d\mu = \int f \, d(c \cdot \mu)`. On a group with a
+left-invariant measure, it also commutes with left translation
+({forward}`MeasureTheory.Lp.smulMeasureₗᵢ_leftTranslation`).
 
-On a locally compact group `G`, any two regular left Haar measures `μ` and `ν` satisfy
-`μ = haarScalarFactor μ ν • ν` (`MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_regular`),
-without assuming second countability or σ-compactness of `G`. Composing `TauCeti.castLpₗᵢ` with
-`MeasureTheory.Lp.smulMeasureₗᵢ` gives a canonical isometric identification
-`MeasureTheory.Lp.haarMeasureCongrₗᵢ : Lp E p μ ≃ₗᵢ[𝕜] Lp E p ν` compatible with reflexivity,
-symmetry, composition, pointwise `star`, left and right translations, modular inversion, and
-(at `p = 1`) Haar integration.
+On a locally compact group $`G`, any two regular left Haar measures $`\mu` and $`\nu` satisfy
+$`\mu = \operatorname{haarScalarFactor}(\mu, \nu) \cdot \nu`
+({name}`MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_regular`), without assuming second
+countability or σ-compactness of $`G`. Composing {name}`TauCeti.castLpₗᵢ` with
+{forward}`MeasureTheory.Lp.smulMeasureₗᵢ` gives a canonical isometric identification
+{forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ` :
+{forward_lean (ns := MeasureTheory)}`Lp E p μ ≃ₗᵢ[𝕜] Lp E p ν` compatible with reflexivity,
+symmetry, composition, pointwise {name}`star`, left and right translations, modular inversion, and
+(at $`p = 1`) Haar integration.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.smulMeasureₗᵢ`: the `𝕜`-linear isometric equivalence
-  `Lp E p (c • μ) ≃ₗᵢ[𝕜] Lp E p μ` sending `f` to `c^(1/p) • f` for `c ≠ 0`.
-* `MeasureTheory.Lp.haarMeasureCongrₗᵢ`: the canonical `𝕜`-linear isometric equivalence
-  `Lp E p μ ≃ₗᵢ[𝕜] Lp E p ν` between `Lᵖ` spaces of regular left Haar measures `μ` and `ν`.
+* {forward}`MeasureTheory.Lp.smulMeasureₗᵢ`: the $`\mathbb{k}`-linear isometric equivalence
+  from $`L^p(E, c \cdot \mu)` to $`L^p(E, \mu)` sending $`f` to $`c^{1/p} \cdot f` for $`c \ne 0`.
+* {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ`: the canonical $`\mathbb{k}`-linear isometric
+  equivalence from $`L^p(E, \mu)` to $`L^p(E, \nu)` between $`L^p` spaces of regular left Haar
+  measures $`\mu` and $`\nu`.
 
 ## Main results
 
-* `MeasureTheory.memLp_smul_measure_nnreal_iff`: `MemLp f p (c • μ) ↔ MemLp f p μ` for `c ≠ 0`.
-* `MeasureTheory.Lp.coeFn_smulMeasureₗᵢ`, `MeasureTheory.Lp.integral_smulMeasureₗᵢ`,
-  `MeasureTheory.Lp.star_smulMeasureₗᵢ`, `MeasureTheory.Lp.smulMeasureₗᵢ_leftTranslation`:
-  almost-everywhere formula, integral preservation at `p = 1`, and compatibility with pointwise
-  `star` and left translation.
-* `MeasureTheory.Lp.coeFn_haarMeasureCongrₗᵢ`, `MeasureTheory.Lp.haarMeasureCongrₗᵢ_trans`,
-  `MeasureTheory.Lp.haarMeasureCongrₗᵢ_symm`, `MeasureTheory.Lp.integral_haarMeasureCongrₗᵢ`,
-  `MeasureTheory.Lp.haarMeasureCongrₗᵢ_leftTranslation`,
-  `MeasureTheory.Lp.haarMeasureCongrₗᵢ_modularInversion`,
-  `MeasureTheory.Lp.haarMeasureCongrₗᵢ_rightTranslation`: functoriality, integral preservation,
-  and equivariance with translations and modular inversion when changing regular Haar normalization.
+* {forward}`MeasureTheory.memLp_smul_measure_nnreal_iff`:
+  $`f \in L^p(c \cdot \mu) \iff f \in L^p(\mu)` for $`c \ne 0`.
+* {forward}`MeasureTheory.Lp.coeFn_smulMeasureₗᵢ`,
+  {forward}`MeasureTheory.Lp.integral_smulMeasureₗᵢ`,
+  {forward}`MeasureTheory.Lp.star_smulMeasureₗᵢ`,
+  {forward}`MeasureTheory.Lp.smulMeasureₗᵢ_leftTranslation`: almost-everywhere formula, integral
+  preservation at $`p = 1`, and compatibility with pointwise {name}`star` and left translation.
+* {forward}`MeasureTheory.Lp.coeFn_haarMeasureCongrₗᵢ`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_trans`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_symm`,
+  {forward}`MeasureTheory.Lp.integral_haarMeasureCongrₗᵢ`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_leftTranslation`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_modularInversion`,
+  {forward}`MeasureTheory.Lp.haarMeasureCongrₗᵢ_rightTranslation`: functoriality, integral
+  preservation, and equivariance with translations and modular inversion when changing regular Haar
+  normalization.
 -/
 
 public section
@@ -65,7 +78,7 @@ section SMulMeasure
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
 
-/-- Scaling a measure by a nonzero `c : ℝ≥0` does not change `Lᵖ` membership. -/
+/-- Scaling a measure by a nonzero $`c : \mathbb{R}\ge0` does not change $`L^p` membership. -/
 theorem memLp_smul_measure_nnreal_iff {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {c : ℝ≥0} (hc : c ≠ 0) {f : α → ε} :
     MemLp f p (c • μ) ↔ MemLp f p μ :=
@@ -78,7 +91,8 @@ variable {E 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
 variable (μ p 𝕜) in
-/-- Auxiliary `𝕜`-linear map rescaling `Lp E p (c • μ)` to `Lp E p μ` by `(c : ℝ) ^ p.toReal⁻¹`. -/
+/-- Auxiliary {lean}`𝕜`-linear map rescaling {lean}`Lp E p (c • μ)` to {lean}`Lp E p μ` by
+{lean}`(c : ℝ) ^ p.toReal⁻¹`. -/
 private def smulMeasureₗ {c : ℝ≥0} (hc : c ≠ 0) : Lp E p (c • μ) →ₗ[𝕜] Lp E p μ where
   toFun f := (c : ℝ) ^ p.toReal⁻¹ • ((memLp_smul_measure_nnreal_iff hc).1 (Lp.memLp f)).toLp f
   map_add' f g := by
@@ -114,9 +128,9 @@ private theorem coeFn_smulMeasureₗ {c : ℝ≥0} (hc : c ≠ 0) (f : Lp E p (c
 variable [Fact (1 ≤ p)]
 
 variable (μ p 𝕜) in
-/-- **Measure-scaling linear isometry on `Lᵖ`.** For `c : ℝ≥0` with `c ≠ 0`, multiplying
-representatives by `(c : ℝ) ^ p.toReal⁻¹` (with `1 / ∞ = 0`) is a `𝕜`-linear isometric equivalence
-`Lp E p (c • μ) ≃ₗᵢ[𝕜] Lp E p μ`. -/
+/-- *Measure-scaling linear isometry on $`L^p`.* For $`c : \mathbb{R}\ge0` with $`c \ne 0`,
+multiplying representatives by {lean}`(c : ℝ) ^ p.toReal⁻¹` (with $`1 / \infty = 0`) is a
+{lean}`𝕜`-linear isometric equivalence {lean}`Lp E p (c • μ) ≃ₗᵢ[𝕜] Lp E p μ`. -/
 def smulMeasureₗᵢ {c : ℝ≥0} (hc : c ≠ 0) : Lp E p (c • μ) ≃ₗᵢ[𝕜] Lp E p μ where
   toLinearEquiv :=
     { smulMeasureₗ μ p 𝕜 hc with
@@ -152,12 +166,12 @@ def smulMeasureₗᵢ {c : ℝ≥0} (hc : c ≠ 0) : Lp E p (c • μ) ≃ₗᵢ
     rw [eLpNorm_smul_measure_of_ne_zero' hc g p μ, ENNReal.smul_def, smul_eq_mul,
       ENNReal.toReal_mul, ENNReal.coe_toReal, NNReal.coe_rpow]
 
-/-- Almost-everywhere formula for `Lp.smulMeasureₗᵢ`. -/
+/-- Almost-everywhere formula for {name}`Lp.smulMeasureₗᵢ`. -/
 theorem coeFn_smulMeasureₗᵢ {c : ℝ≥0} (hc : c ≠ 0) (f : Lp E p (c • μ)) :
     smulMeasureₗᵢ μ p 𝕜 hc f =ᵐ[μ] fun x ↦ (c : ℝ) ^ p.toReal⁻¹ • f x :=
   coeFn_smulMeasureₗ hc f
 
-/-- Almost-everywhere formula for `(Lp.smulMeasureₗᵢ).symm`. -/
+/-- Almost-everywhere formula for {name}`LinearIsometryEquiv.symm` of {name}`Lp.smulMeasureₗᵢ`. -/
 theorem coeFn_smulMeasureₗᵢ_symm {c : ℝ≥0} (hc : c ≠ 0) (g : Lp E p μ) :
     (smulMeasureₗᵢ μ p 𝕜 hc).symm g =ᵐ[c • μ] fun x ↦ (c⁻¹ : ℝ) ^ p.toReal⁻¹ • g x := by
   filter_upwards [Lp.coeFn_smul ((c : ℝ)⁻¹ ^ p.toReal⁻¹)
@@ -165,20 +179,20 @@ theorem coeFn_smulMeasureₗᵢ_symm {c : ℝ≥0} (hc : c ≠ 0) (g : Lp E p μ
     ((Lp.memLp g).smul_measure_nnreal (c := c)).coeFn_toLp] with x h₁ h₂
   exact h₁.trans (by rw [Pi.smul_apply, h₂])
 
-/-- At `p = 1`, `Lp.smulMeasureₗᵢ` multiplies representatives by `(c : ℝ)`. -/
+/-- At $`p = 1`, {name}`Lp.smulMeasureₗᵢ` multiplies representatives by $`(c : \mathbb{R})`. -/
 theorem coeFn_smulMeasureₗᵢ_one {c : ℝ≥0} (hc : c ≠ 0) (f : Lp E 1 (c • μ)) :
     smulMeasureₗᵢ μ 1 𝕜 hc f =ᵐ[μ] fun x ↦ (c : ℝ) • f x := by
   simpa using coeFn_smulMeasureₗᵢ (p := 1) (𝕜 := 𝕜) hc f
 
-/-- At `p = 1`, `Lp.smulMeasureₗᵢ` preserves Bochner integrals:
-`∫ (smulMeasureₗᵢ f) ∂μ = ∫ f ∂(c • μ)`. -/
+/-- At $`p = 1`, {name}`Lp.smulMeasureₗᵢ` preserves Bochner integrals:
+$`\int \operatorname{smulMeasure}_{li}(f) \, d\mu = \int f \, d(c \cdot \mu)`. -/
 @[simp]
 theorem integral_smulMeasureₗᵢ {c : ℝ≥0} (hc : c ≠ 0) (f : Lp E 1 (c • μ)) :
     ∫ x, smulMeasureₗᵢ μ 1 𝕜 hc f x ∂μ = ∫ x, f x ∂(c • μ) := by
   rw [integral_congr_ae (coeFn_smulMeasureₗᵢ_one (𝕜 := 𝕜) hc f), integral_smul,
     integral_smul_nnreal_measure, NNReal.smul_def]
 
-/-- `Lp.smulMeasureₗᵢ` commutes with pointwise `star`. -/
+/-- {name}`Lp.smulMeasureₗᵢ` commutes with pointwise {name}`star`. -/
 theorem star_smulMeasureₗᵢ [StarAddMonoid E] [NormedStarGroup E] [StarModule ℝ E]
     {c : ℝ≥0} (hc : c ≠ 0) (f : Lp E p (c • μ)) :
     star (smulMeasureₗᵢ μ p 𝕜 hc f) = smulMeasureₗᵢ μ p 𝕜 hc (star f) := by
@@ -201,7 +215,7 @@ variable {G E 𝕜 : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] {μ 
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SMulCommClass ℝ 𝕜 E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- `Lp.smulMeasureₗᵢ` commutes with left translation on `Lᵖ`. -/
+/-- {name}`Lp.smulMeasureₗᵢ` commutes with left translation on $`L^p`. -/
 theorem smulMeasureₗᵢ_leftTranslation {c : ℝ≥0} (hc : c ≠ 0) (g : G) (f : Lp E p (c • μ)) :
     smulMeasureₗᵢ μ p 𝕜 hc (leftTranslation (c • μ) p 𝕜 g f) =
       leftTranslation μ p 𝕜 g (smulMeasureₗᵢ μ p 𝕜 hc f) := by
@@ -217,7 +231,7 @@ end LeftTranslation
 
 end Lp
 
-/-! ### Comparing regular left Haar measures on `Lᵖ` -/
+/-! ### Comparing regular left Haar measures on $`L^p` -/
 
 namespace Lp
 
@@ -231,22 +245,22 @@ variable {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
 variable (μ ν p 𝕜) in
-/-- **Canonical `Lᵖ` isometric equivalence between regular left Haar normalizations**, rescaling
-representatives by `(haarScalarFactor μ ν : ℝ) ^ p.toReal⁻¹`. -/
+/-- *Canonical $`L^p` isometric equivalence between regular left Haar normalizations*, rescaling
+representatives by {lean}`(Measure.haarScalarFactor μ ν : ℝ) ^ p.toReal⁻¹`. -/
 def haarMeasureCongrₗᵢ : Lp E p μ ≃ₗᵢ[𝕜] Lp E p ν :=
   (TauCeti.castLpₗᵢ (Measure.isMulLeftInvariant_eq_smul_of_regular μ ν)).trans
     (smulMeasureₗᵢ ν p 𝕜 (Measure.haarScalarFactor_pos_of_isHaarMeasure μ ν).ne')
 
-/-- Explicit decomposition of `Lp.haarMeasureCongrₗᵢ` into `TauCeti.castLpₗᵢ` followed by
-`Lp.smulMeasureₗᵢ`. -/
+/-- Explicit decomposition of {name}`Lp.haarMeasureCongrₗᵢ` into {name}`TauCeti.castLpₗᵢ` followed
+by {name}`Lp.smulMeasureₗᵢ`. -/
 theorem haarMeasureCongrₗᵢ_def :
     haarMeasureCongrₗᵢ (E := E) μ ν p 𝕜 =
       (TauCeti.castLpₗᵢ (Measure.isMulLeftInvariant_eq_smul_of_regular μ ν)).trans
         (smulMeasureₗᵢ ν p 𝕜 (Measure.haarScalarFactor_pos_of_isHaarMeasure μ ν).ne') :=
   (rfl)
 
-/-- Almost-everywhere formula for `Lp.haarMeasureCongrₗᵢ`: it rescales representatives by
-`(haarScalarFactor μ ν : ℝ) ^ p.toReal⁻¹`. -/
+/-- Almost-everywhere formula for {name}`Lp.haarMeasureCongrₗᵢ`: it rescales representatives by
+{lean}`(Measure.haarScalarFactor μ ν : ℝ) ^ p.toReal⁻¹`. -/
 theorem coeFn_haarMeasureCongrₗᵢ (f : Lp E p μ) :
     haarMeasureCongrₗᵢ μ ν p 𝕜 f =ᵐ[ν]
       fun x ↦ (Measure.haarScalarFactor μ ν : ℝ) ^ p.toReal⁻¹ • f x := by
@@ -256,12 +270,13 @@ theorem coeFn_haarMeasureCongrₗᵢ (f : Lp E p μ) :
     with x hx
   rw [haarMeasureCongrₗᵢ, LinearIsometryEquiv.trans_apply, hx, TauCeti.coeFn_castLpₗᵢ]
 
-/-- At `p = 1`, `Lp.haarMeasureCongrₗᵢ` multiplies representatives by `haarScalarFactor μ ν`. -/
+/-- At $`p = 1`, {name}`Lp.haarMeasureCongrₗᵢ` multiplies representatives by
+$`\operatorname{haarScalarFactor}(\mu, \nu)`. -/
 theorem coeFn_haarMeasureCongrₗᵢ_one (f : Lp E 1 μ) :
     haarMeasureCongrₗᵢ μ ν 1 𝕜 f =ᵐ[ν] fun x ↦ (Measure.haarScalarFactor μ ν : ℝ) • f x := by
   simpa using coeFn_haarMeasureCongrₗᵢ (μ := μ) (ν := ν) (p := 1) (𝕜 := 𝕜) f
 
-/-- Comparing a regular left Haar measure with itself is the identity on `Lᵖ`. -/
+/-- Comparing a regular left Haar measure with itself is the identity on $`L^p`. -/
 @[simp]
 theorem haarMeasureCongrₗᵢ_refl :
     haarMeasureCongrₗᵢ μ μ p 𝕜 = LinearIsometryEquiv.refl 𝕜 (Lp E p μ) := by
@@ -270,7 +285,7 @@ theorem haarMeasureCongrₗᵢ_refl :
   filter_upwards [coeFn_haarMeasureCongrₗᵢ (μ := μ) (ν := μ) (p := p) (𝕜 := 𝕜) f] with x hx
   simp [hx]
 
-/-- `Lp.haarMeasureCongrₗᵢ` composes functorially across three regular Haar measures. -/
+/-- {name}`Lp.haarMeasureCongrₗᵢ` composes functorially across three regular Haar measures. -/
 theorem haarMeasureCongrₗᵢ_trans (ρ : Measure G) [ρ.IsHaarMeasure] [ρ.Regular] :
     (haarMeasureCongrₗᵢ μ ν p 𝕜).trans (haarMeasureCongrₗᵢ ν ρ p 𝕜) =
       haarMeasureCongrₗᵢ (E := E) μ ρ p 𝕜 := by
@@ -287,7 +302,8 @@ theorem haarMeasureCongrₗᵢ_trans (ρ : Measure G) [ρ.IsHaarMeasure] [ρ.Reg
     ← Real.mul_rpow (by positivity) (by positivity), mul_comm, ← NNReal.coe_mul,
     ← Measure.haarScalarFactor_eq_mul μ ν ρ]
 
-/-- The inverse of `Lp.haarMeasureCongrₗᵢ μ ν` is `Lp.haarMeasureCongrₗᵢ ν μ`. -/
+/-- The inverse of {lean}`Lp.haarMeasureCongrₗᵢ (E := E) μ ν p 𝕜` is
+{lean}`Lp.haarMeasureCongrₗᵢ (E := E) ν μ p 𝕜`. -/
 @[simp]
 theorem haarMeasureCongrₗᵢ_symm :
     (haarMeasureCongrₗᵢ μ ν p 𝕜).symm = haarMeasureCongrₗᵢ (E := E) ν μ p 𝕜 := by
@@ -296,8 +312,8 @@ theorem haarMeasureCongrₗᵢ_symm :
     haarMeasureCongrₗᵢ_trans, haarMeasureCongrₗᵢ_refl]
   rfl
 
-/-- At `p = 1`, `Lp.haarMeasureCongrₗᵢ` preserves Haar integrals:
-`∫ (haarMeasureCongrₗᵢ μ ν f) ∂ν = ∫ f ∂μ`. -/
+/-- At $`p = 1`, {name}`Lp.haarMeasureCongrₗᵢ` preserves Haar integrals:
+$`\int \operatorname{haarMeasureCongr}_{li}(\mu, \nu, f) \, d\nu = \int f \, d\mu`. -/
 @[simp]
 theorem integral_haarMeasureCongrₗᵢ (f : Lp E 1 μ) :
     ∫ x, haarMeasureCongrₗᵢ μ ν 1 𝕜 f x ∂ν = ∫ x, f x ∂μ := by
@@ -308,7 +324,7 @@ theorem integral_haarMeasureCongrₗᵢ (f : Lp E 1 μ) :
   simp_rw [hcast]
   rw [← heq]
 
-/-- `Lp.haarMeasureCongrₗᵢ` commutes with pointwise `star`. -/
+/-- {name}`Lp.haarMeasureCongrₗᵢ` commutes with pointwise {name}`star`. -/
 theorem star_haarMeasureCongrₗᵢ [StarAddMonoid E] [NormedStarGroup E] [StarModule ℝ E]
     (f : Lp E p μ) :
     star (haarMeasureCongrₗᵢ μ ν p 𝕜 f) = haarMeasureCongrₗᵢ μ ν p 𝕜 (star f) := by
@@ -322,14 +338,14 @@ theorem star_haarMeasureCongrₗᵢ [StarAddMonoid E] [NormedStarGroup E] [StarM
     hνμ.ae_eq (Lp.coeFn_star f)] with x h₁ h₂ h₃ h₄
   rw [h₁, Pi.star_apply, h₂, star_smul, star_trivial, h₃, h₄, Pi.star_apply]
 
-/-- `Lp.haarMeasureCongrₗᵢ` commutes with left translation on `Lᵖ`. -/
+/-- {name}`Lp.haarMeasureCongrₗᵢ` commutes with left translation on $`L^p`. -/
 theorem haarMeasureCongrₗᵢ_leftTranslation (g : G) (f : Lp E p μ) :
     haarMeasureCongrₗᵢ μ ν p 𝕜 (leftTranslation μ p 𝕜 g f) =
       leftTranslation ν p 𝕜 g (haarMeasureCongrₗᵢ μ ν p 𝕜 f) := by
   simp only [haarMeasureCongrₗᵢ_def, LinearIsometryEquiv.trans_apply, castLpₗᵢ_leftTranslation,
     smulMeasureₗᵢ_leftTranslation]
 
-/-- `Lp.haarMeasureCongrₗᵢ` commutes with `Lp.modularInversion`. -/
+/-- {name}`Lp.haarMeasureCongrₗᵢ` commutes with {name}`Lp.modularInversion`. -/
 theorem haarMeasureCongrₗᵢ_modularInversion (f : Lp E p μ) :
     haarMeasureCongrₗᵢ μ ν p 𝕜 (modularInversion μ p 𝕜 f) =
       modularInversion ν p 𝕜 (haarMeasureCongrₗᵢ μ ν p 𝕜 f) := by
@@ -345,7 +361,7 @@ theorem haarMeasureCongrₗᵢ_modularInversion (f : Lp E p μ) :
       (coeFn_haarMeasureCongrₗᵢ (μ := μ) (ν := ν) (p := p) (𝕜 := 𝕜) f)] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄, smul_comm]
 
-/-- `Lp.haarMeasureCongrₗᵢ` commutes with right translation on `Lᵖ`. -/
+/-- {name}`Lp.haarMeasureCongrₗᵢ` commutes with right translation on $`L^p`. -/
 theorem haarMeasureCongrₗᵢ_rightTranslation (g : G) (f : Lp E p μ) :
     haarMeasureCongrₗᵢ μ ν p 𝕜 (rightTranslation μ p 𝕜 g f) =
       rightTranslation ν p 𝕜 g (haarMeasureCongrₗᵢ μ ν p 𝕜 f) := by

@@ -9,41 +9,49 @@ public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.L2
 public import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.Analysis.InnerProductSpace.L2.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transpose of an operator between `L²` spaces
+# The transpose of an operator between $`L^2` spaces
 
-Let `J` be complex conjugation `f ↦ conj f` on `L²(μ)`, the conjugate-linear isometric involution
-`starL 𝕜`. For a bounded operator `A : L²(ν) → L²(μ)` the transpose
-`Aᵀ = J A† J : L²(μ) → L²(ν)` is the adjoint of `A` for the bilinear pairing `∫ f g`:
-`∫ (Aᵀ f) g dν = ∫ f (A g) dμ`. Unlike the Hilbert adjoint it is linear, not conjugate linear.
+Let $`J` be complex conjugation $`f \mapsto \operatorname{conj}(f)` on $`L^2(\mu)`, the
+conjugate-linear isometric involution $`\operatorname{starL}(\mathbb{k})`. For a bounded operator
+$`A : L^2(\nu) \to L^2(\mu)` the transpose $`A^T = J A^\dagger J : L^2(\mu) \to L^2(\nu)` is the
+adjoint of $`A` for the bilinear pairing $`\int f g`:
+$`\int (A^T f) g \, d\nu = \int f (A g) \, d\mu`. Unlike the Hilbert adjoint it is linear, not
+conjugate linear.
 
 ## Main declarations
 
-* `ContinuousLinearMap.l2Transpose`: the transpose `Aᵀ = J A† J`, written as a composition with
-  the conjugate-linear isometry `J = starₗᵢ` in `ContinuousLinearMap.l2Transpose_eq_comp_starₗᵢ`.
-* `ContinuousLinearMap.inner_star_l2Transpose`, `ContinuousLinearMap.integral_l2Transpose_mul`:
-  the bilinear pairing identity `∫ (Aᵀ f) g dν = ∫ f (A g) dμ`, and
-  `ContinuousLinearMap.l2Transpose_eq_iff` characterizing `Aᵀ` by it.
-* `ContinuousLinearMap.l2Transposeₗᵢ`: `A ↦ Aᵀ` as a linear isometric equivalence, whose inverse
-  is the transpose in the other direction (`ContinuousLinearMap.l2Transposeₗᵢ_symm_apply`), so
-  `‖Aᵀ‖ = ‖A‖` (`ContinuousLinearMap.norm_l2Transpose`) and `(Aᵀ)ᵀ = A`
-  (`ContinuousLinearMap.l2Transpose_l2Transpose`).
-* `ContinuousLinearMap.l2Transpose_comp`, `ContinuousLinearMap.l2Transpose_id`,
-  `ContinuousLinearMap.l2Transpose_adjoint`: `(A B)ᵀ = Bᵀ Aᵀ`, `1ᵀ = 1` and `(A†)ᵀ = (Aᵀ)†`, with
-  `ContinuousLinearMap.l2Transpose_mul` and `ContinuousLinearMap.l2Transpose_one` for operators
-  on one space.
-* `MeasureTheory.Lp.l2Transpose_multiplicationOperator`: a multiplication operator is its own
-  transpose, `D_fᵀ = D_f`, while its adjoint is `D_{conj f}`.
-* `TauCeti.l2Transpose_integralOperatorL2`: the transpose of the integral operator of
-  `K ∈ L²(μ ⊗ ν)` is the integral operator of the flipped kernel
-  `MeasureTheory.Lp.swapKernel K`, `(y, x) ↦ K (x, y)`.
+* {forward}`ContinuousLinearMap.l2Transpose`: the transpose $`A^T = J A^\dagger J`, written as a
+  composition with the conjugate-linear isometry {forward_lean}`J = starₗᵢ` in
+  {forward}`ContinuousLinearMap.l2Transpose_eq_comp_starₗᵢ`.
+* {forward}`ContinuousLinearMap.inner_star_l2Transpose`,
+  {forward}`ContinuousLinearMap.integral_l2Transpose_mul`: the bilinear pairing identity
+  $`\int (A^T f) g \, d\nu = \int f (A g) \, d\mu`, and
+  {forward}`ContinuousLinearMap.l2Transpose_eq_iff` characterizing $`A^T` by it.
+* {forward}`ContinuousLinearMap.l2Transposeₗᵢ`: $`A \mapsto A^T` as a linear isometric equivalence,
+  whose inverse is the transpose in the other direction
+  ({forward}`ContinuousLinearMap.l2Transposeₗᵢ_symm_apply`), so $`\|A^T\| = \|A\|`
+  ({forward}`ContinuousLinearMap.norm_l2Transpose`) and $`(A^T)^T = A`
+  ({forward}`ContinuousLinearMap.l2Transpose_l2Transpose`).
+* {forward}`ContinuousLinearMap.l2Transpose_comp`, {forward}`ContinuousLinearMap.l2Transpose_id`,
+  {forward}`ContinuousLinearMap.l2Transpose_adjoint`: $`(A B)^T = B^T A^T`, $`1^T = 1` and
+  $`(A^\dagger)^T = (A^T)^\dagger`, with {forward}`ContinuousLinearMap.l2Transpose_mul` and
+  {forward}`ContinuousLinearMap.l2Transpose_one` for operators on one space.
+* {forward}`MeasureTheory.Lp.l2Transpose_multiplicationOperator`: a multiplication operator is its
+  own transpose, $`D_f^T = D_f`, while its adjoint is $`D_{\operatorname{conj}(f)}`.
+* {forward}`TauCeti.l2Transpose_integralOperatorL2`: the transpose of the integral operator of
+  $`K \in L^2(\mu \otimes \nu)` is the integral operator of the flipped kernel
+  {name}`MeasureTheory.Lp.swapKernel` of $`K`, $`(y, x) \mapsto K (x, y)`.
 
 ## References
 
 * V. Lafforgue and M. de la Salle, *Noncommutative Lp-spaces without the completely bounded
-  approximation property*, Duke Math. J. **160** (2011), 71–116, for the transpose through the
-  bilinear pairing and the flip of `S₂` kernels (§1, Remark 1.3).
+  approximation property*, Duke Math. J. *160* (2011), 71–116, for the transpose through the
+  bilinear pairing and the flip of $`S_2` kernels (§1, Remark 1.3).
 -/
 
 public section
@@ -60,21 +68,21 @@ namespace ContinuousLinearMap
 
 /-! ### The transpose -/
 
-/-- **The transpose** `Aᵀ = J A† J` of a bounded operator `A : L²(ν) → L²(μ)`, where `J` is
-pointwise complex conjugation. It is the adjoint of `A` for the bilinear pairing `∫ f g`
-(`ContinuousLinearMap.integral_l2Transpose_mul`). -/
+/-- *The transpose* $`A^T = J A^\dagger J` of a bounded operator $`A : L^2(\nu) \to L^2(\mu)`, where
+$`J` is pointwise complex conjugation. It is the adjoint of {lean}`A` for the bilinear pairing
+$`\int f g` ({forward}`ContinuousLinearMap.integral_l2Transpose_mul`). -/
 def l2Transpose (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 ν :=
   (starL 𝕜 : Lp 𝕜 2 ν ≃L⋆[𝕜] Lp 𝕜 2 ν).toContinuousLinearMap.comp
     ((ContinuousLinearMap.adjoint A).comp
       (starL 𝕜 : Lp 𝕜 2 μ ≃L⋆[𝕜] Lp 𝕜 2 μ).toContinuousLinearMap)
 
-/-- The transpose applied to `f` is `J (A† (J f))`. -/
+/-- The transpose applied to {lean}`f` is $`J(A^\dagger(J(f)))`. -/
 theorem l2Transpose_apply (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (f : Lp 𝕜 2 μ) :
     l2Transpose A f = star (ContinuousLinearMap.adjoint A (star f)) :=
   (rfl)
 
 /-- The transpose is the adjoint sandwiched between the conjugate-linear isometries
-`J = starₗᵢ`. -/
+{forward_lean}`J = starₗᵢ`. -/
 theorem l2Transpose_eq_comp_starₗᵢ (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose A =
       (starₗᵢ 𝕜 : Lp 𝕜 2 ν ≃ₗᵢ⋆[𝕜] Lp 𝕜 2 ν).toLinearIsometry.toContinuousLinearMap.comp
@@ -82,13 +90,13 @@ theorem l2Transpose_eq_comp_starₗᵢ (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ
           (starₗᵢ 𝕜 : Lp 𝕜 2 μ ≃ₗᵢ⋆[𝕜] Lp 𝕜 2 μ).toLinearIsometry.toContinuousLinearMap) :=
   ContinuousLinearMap.ext fun f ↦ by simp [l2Transpose_apply]
 
-/-- **The bilinear pairing identity**, in inner-product form:
-`⟪J (Aᵀ f), g⟫ = ⟪J f, A g⟫`. -/
+/-- *The bilinear pairing identity*, in inner-product form:
+$`\langle J(A^T f), g \rangle = \langle J f, A g \rangle`. -/
 theorem inner_star_l2Transpose (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (f : Lp 𝕜 2 μ) (g : Lp 𝕜 2 ν) :
     ⟪star (l2Transpose A f), g⟫_𝕜 = ⟪star f, A g⟫_𝕜 := by
   rw [l2Transpose_apply, star_star, ContinuousLinearMap.adjoint_inner_left]
 
-/-- **The bilinear pairing identity** `∫ (Aᵀ f) g dν = ∫ f (A g) dμ`. -/
+/-- *The bilinear pairing identity* $`\int (A^T f) g \, d\nu = \int f (A g) \, d\mu`. -/
 theorem integral_l2Transpose_mul (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (f : Lp 𝕜 2 μ)
     (g : Lp 𝕜 2 ν) : ∫ y, l2Transpose A f y * g y ∂ν = ∫ x, f x * A g x ∂μ := by
   rw [← Lp.inner_star_eq_integral_mul, ← Lp.inner_star_eq_integral_mul, inner_star_l2Transpose]
@@ -101,7 +109,7 @@ theorem l2Transpose_eq_iff {A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {B : Lp �
   rw [inner_star_l2Transpose, h]
 
 /-- The transpose as a linear map. Its algebra and norm lemmas are proved through
-`ContinuousLinearMap.l2Transposeₗᵢ`. -/
+{forward}`ContinuousLinearMap.l2Transposeₗᵢ`. -/
 private def l2Transposeₗ : (Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) →ₗ[𝕜] (Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 ν) where
   toFun := l2Transpose
   map_add' A B := ContinuousLinearMap.ext fun f ↦ by
@@ -110,7 +118,7 @@ private def l2Transposeₗ : (Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) →ₗ[𝕜]
     simp only [l2Transpose_apply, smul_apply, star_smul, RCLike.star_def, RCLike.conj_conj,
       RingHom.id_apply, ContinuousLinearMap.adjoint.map_smulₛₗ]
 
-/-- The transpose is an involution: `(Aᵀ)ᵀ = A`. -/
+/-- The transpose is an involution: $`(A^T)^T = A`. -/
 @[simp]
 theorem l2Transpose_l2Transpose (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose (l2Transpose A) = A :=
@@ -124,8 +132,8 @@ private theorem norm_l2Transpose_le (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
   rw [l2Transpose_apply, norm_star, ← norm_star f, ← ContinuousLinearMap.adjoint.norm_map A]
   exact (ContinuousLinearMap.adjoint A).le_opNorm _
 
-/-- **The transpose is a linear isometric equivalence** `A ↦ Aᵀ`, with inverse the transpose in
-the other direction. -/
+/-- *The transpose is a linear isometric equivalence* $`A \mapsto A^T`, with inverse the transpose
+in the other direction. -/
 def l2Transposeₗᵢ : (Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) ≃ₗᵢ[𝕜] (Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 ν) where
   toLinearMap := l2Transposeₗ
   invFun := l2Transpose
@@ -143,13 +151,14 @@ def l2Transposeₗᵢ : (Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) ≃ₗᵢ[𝕜] (
 theorem l2Transposeₗᵢ_apply (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) : l2Transposeₗᵢ A = l2Transpose A :=
   (rfl)
 
-/-- The inverse of `ContinuousLinearMap.l2Transposeₗᵢ` is the transpose in the other direction. -/
+/-- The inverse of {name}`ContinuousLinearMap.l2Transposeₗᵢ` is the transpose in the other
+direction. -/
 @[simp]
 theorem l2Transposeₗᵢ_symm_apply (B : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 ν) :
     l2Transposeₗᵢ.symm B = l2Transpose B :=
   (rfl)
 
-/-- The transpose preserves the operator norm: `‖Aᵀ‖ = ‖A‖`. -/
+/-- The transpose preserves the operator norm: $`\|A^T\| = \|A\|`. -/
 @[simp]
 theorem norm_l2Transpose (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) : ‖l2Transpose A‖ = ‖A‖ :=
   l2Transposeₗᵢ.norm_map A
@@ -172,7 +181,7 @@ theorem l2Transpose_sub (A B : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose (A - B) = l2Transpose A - l2Transpose B :=
   map_sub l2Transposeₗᵢ A B
 
-/-- The transpose is linear, not conjugate linear: `(c • A)ᵀ = c • Aᵀ`. -/
+/-- The transpose is linear, not conjugate linear: $`(c \cdot A)^T = c \cdot A^T`. -/
 @[simp]
 theorem l2Transpose_smul (c : 𝕜) (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose (c • A) = c • l2Transpose A :=
@@ -183,7 +192,7 @@ theorem l2Transpose_smul (c : 𝕜) (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
 theorem l2Transpose_zero : l2Transpose (0 : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) = 0 :=
   map_zero l2Transposeₗᵢ
 
-/-- The transpose reverses composition: `(A B)ᵀ = Bᵀ Aᵀ`. -/
+/-- The transpose reverses composition: $`(A B)^T = B^T A^T`. -/
 @[simp]
 theorem l2Transpose_comp (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (B : Lp 𝕜 2 ρ →L[𝕜] Lp 𝕜 2 ν) :
     l2Transpose (A.comp B) = (l2Transpose B).comp (l2Transpose A) :=
@@ -199,7 +208,8 @@ theorem l2Transpose_id :
     simp only [l2Transpose_apply, ContinuousLinearMap.adjoint_id, ContinuousLinearMap.id_apply,
       star_star]
 
-/-- The transpose reverses multiplication of operators on one space: `(A * B)ᵀ = Bᵀ * Aᵀ`. -/
+/-- The transpose reverses multiplication of operators on one space:
+$`(A \cdot B)^T = B^T \cdot A^T`. -/
 @[simp]
 theorem l2Transpose_mul (A B : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose (A * B) = l2Transpose B * l2Transpose A :=
@@ -210,7 +220,7 @@ theorem l2Transpose_mul (A B : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) :
 theorem l2Transpose_one : l2Transpose (1 : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) = 1 :=
   l2Transpose_id
 
-/-- The adjoint of the transpose is `J A J`. -/
+/-- The adjoint of the transpose is $`J A J`. -/
 theorem adjoint_l2Transpose_apply (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (g : Lp 𝕜 2 ν) :
     ContinuousLinearMap.adjoint (l2Transpose A) g = star (A (star g)) := by
   refine ext_inner_right 𝕜 fun f ↦ ?_
@@ -218,7 +228,7 @@ theorem adjoint_l2Transpose_apply (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) (g 
     star_star, ContinuousLinearMap.adjoint_inner_left, ← Lp.inner_star_star (A (star g)),
     star_star]
 
-/-- The transpose commutes with the adjoint: `(A†)ᵀ = (Aᵀ)†`. -/
+/-- The transpose commutes with the adjoint: $`(A^\dagger)^T = (A^T)^\dagger`. -/
 theorem l2Transpose_adjoint (A : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ) :
     l2Transpose (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.adjoint (l2Transpose A) :=
   ContinuousLinearMap.ext fun g ↦ by
@@ -230,8 +240,8 @@ end ContinuousLinearMap
 
 namespace MeasureTheory.Lp
 
-/-- **A multiplication operator is its own transpose**, `D_aᵀ = D_a`, while its adjoint is
-`D_{star a}` (`MeasureTheory.Lp.adjoint_multiplicationOperator`). -/
+/-- *A multiplication operator is its own transpose*, $`D_a^T = D_a`, while its adjoint is
+$`D_{\operatorname{star}(a)}` ({name}`MeasureTheory.Lp.adjoint_multiplicationOperator`). -/
 @[simp]
 theorem l2Transpose_multiplicationOperator (a : Lp 𝕜 ∞ μ) :
     (multiplicationOperator (E := 𝕜) (p := 2) a).l2Transpose = multiplicationOperator a :=
@@ -247,8 +257,9 @@ namespace TauCeti
 
 variable [SFinite μ] [SFinite ν]
 
-/-- **The kernel of the transpose.** The transpose of the integral operator of
-`K ∈ L²(μ ⊗ ν)` is the integral operator of the flipped kernel `(y, x) ↦ K (x, y)`. -/
+/-- *The kernel of the transpose.* The transpose of the integral operator of
+$`K \in L^2(\mu \otimes \nu)` is the integral operator of the flipped kernel
+$`(y, x) \mapsto K (x, y)`. -/
 @[simp]
 theorem l2Transpose_integralOperatorL2 (K : Lp 𝕜 2 (μ.prod ν)) :
     (integralOperatorL2 μ ν K).l2Transpose = integralOperatorL2 ν μ (swapKernel K) := by

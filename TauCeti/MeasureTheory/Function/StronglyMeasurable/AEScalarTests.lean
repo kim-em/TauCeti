@@ -18,6 +18,9 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.Completion
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.ContinuousOn
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere Pettis measurability
@@ -28,24 +31,25 @@ continuous linear functionals suffices. Each scalar test may have its own except
 set. The full-dual criterion requires no completeness of the target or supporting subspace.
 
 Scalar tests also detect a.e. equality: two functions agree a.e. if a separating family of
-functionals does not distinguish them a.e. (`TauCeti.ae_eq_of_separating_tests`). In a separable
-inner product space, the inner products with constant vectors are such a family
-(`TauCeti.ae_eq_of_forall_inner`). They also detect a.e. norm bounds: over `ℝ` or `ℂ`, an a.e.
-strongly measurable function is bounded a.e. by `b` once the real parts of all its scalar tests
-of norm at most one are (`MeasureTheory.AEStronglyMeasurable.ae_norm_le_of_forall_ae_abs_re_le`).
+functionals does not distinguish them a.e. ({forward}`TauCeti.ae_eq_of_separating_tests`). In a
+separable inner product space, the inner products with constant vectors are such a family
+({forward}`TauCeti.ae_eq_of_forall_inner`). They also detect a.e. norm bounds: over $`\mathbb{R}` or
+$`\mathbb{C}`, an a.e. strongly measurable function is bounded a.e. by $`b` once the real parts of
+all its scalar tests of norm at most one are
+({forward}`MeasureTheory.AEStronglyMeasurable.ae_norm_le_of_forall_ae_abs_re_le`).
 
 The proofs apply the pointwise Pettis criteria to the null-measurable σ-algebra and then
-use Mathlib's `aestronglyMeasurable_iff_nullMeasurable_separable` to return to the original
+use Mathlib's {name}`aestronglyMeasurable_iff_nullMeasurable_separable` to return to the original
 measure space.
 
-The criteria persist for a σ-algebra `m` other than the ambient σ-algebra of the measure, for
-instance a sub-σ-algebra: `AEStronglyMeasurable[m]` asks for an `m`-strongly measurable version,
-while the exceptional null sets are ambient null sets
-(`TauCeti.aestronglyMeasurable_iff_aestronglyMeasurable_separating_tests` and
-`TauCeti.aestronglyMeasurable_iff_aestronglyMeasurable_scalar_tests`). The null-measurable route
-is unavailable there, since ambient null sets need not belong to `m`. Instead, countably many
-tests embed the complete separable supporting subspace into a countable power of the scalar
-field, and Mathlib's Lusin–Souslin theorem `Continuous.measurableEmbedding` inverts this embedding
+The criteria persist for a σ-algebra $`m` other than the ambient σ-algebra of the measure, for
+instance a sub-σ-algebra: {name}`MeasureTheory.AEStronglyMeasurable` with respect to $`m` asks for
+an $`m`-strongly measurable version, while the exceptional null sets are ambient null sets
+({forward}`TauCeti.aestronglyMeasurable_iff_aestronglyMeasurable_separating_tests` and
+{forward}`TauCeti.aestronglyMeasurable_iff_aestronglyMeasurable_scalar_tests`). The null-measurable
+route is unavailable there, since ambient null sets need not belong to $`m`. Instead, countably many
+tests embed the complete separable supporting subspace into a countable power of the scalar field,
+and Mathlib's Lusin–Souslin theorem {name}`Continuous.measurableEmbedding` inverts this embedding
 measurably. Completeness of the supporting subspace is used here, also in the full-dual form.
 
 The same tests characterize a.e. finite strong measurability, which asks for approximation by
@@ -53,12 +57,12 @@ simple functions supported on sets of finite measure, for arbitrary measures: es
 separability and a.e. finite strong measurability of the scalar evaluations suffice. The
 support condition is detected by countably many tests. If every test from a family separating a
 separable supporting subspace vanishes a.e. off a measurable set on which the measure is
-σ-finite, so does the function (`TauCeti.exists_set_sigmaFinite_of_separating_tests`). No
+σ-finite, so does the function ({forward}`TauCeti.exists_set_sigmaFinite_of_separating_tests`). No
 measurability is needed for this support statement.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, §1.1.b, Theorem 1.1.20 and Corollaries 1.1.21–1.1.25.
 -/
 
@@ -89,11 +93,11 @@ theorem ae_eq_of_separating_tests {E : Submodule 𝕜 X} [SeparableSpace E]
   rw [map_sub, sub_eq_zero]
   exact heq ⟨x', hx'⟩
 
-/-- **Common σ-finite support from separating tests.** Suppose `f` is essentially valued in a
-separable linear subspace `E`, and every scalar evaluation from a family separating the points
-of `E` vanishes a.e. off some measurable set on which `μ` is σ-finite. Then `f` itself vanishes
-a.e. off a single measurable set on which `μ` is σ-finite. No measurability of `f` or of its
-scalar evaluations is assumed, and `μ` is arbitrary. -/
+/-- *Common σ-finite support from separating tests.* Suppose {lean}`f` is essentially valued in a
+separable linear subspace {lean}`E`, and every scalar evaluation from a family separating the points
+of {lean}`E` vanishes a.e. off some measurable set on which {lean}`μ` is σ-finite. Then {lean}`f`
+itself vanishes a.e. off a single measurable set on which {lean}`μ` is σ-finite. No measurability of
+{lean}`f` or of its scalar evaluations is assumed, and {lean}`μ` is arbitrary. -/
 theorem exists_set_sigmaFinite_of_separating_tests {E : Submodule 𝕜 X} [SeparableSpace E]
     {Y : Set (StrongDual 𝕜 X)} (hsep : ∀ x ∈ E, (∀ x' ∈ Y, x' x = 0) → x = 0)
     {f : S → X} (hf : ∀ᵐ s ∂μ, f s ∈ E)
@@ -113,7 +117,7 @@ end CountableTests
 
 /-- Two functions with values in a separable inner product space agree a.e. if their inner
 products with every constant vector agree a.e. This is the form of Mathlib's
-`MeasureTheory.ae_eq_zero_of_forall_inner` for two functions. -/
+{name}`MeasureTheory.ae_eq_zero_of_forall_inner` for two functions. -/
 theorem ae_eq_of_forall_inner {𝕜 H S : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [SecondCountableTopology H] [MeasurableSpace S] {μ : Measure S}
     {f g : S → H} (h : ∀ v : H, (fun s ↦ inner 𝕜 v (f s)) =ᵐ[μ] fun s ↦ inner 𝕜 v (g s)) :
@@ -127,7 +131,7 @@ section Separating
 variable {𝕜 X S : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [MeasurableSpace S] {μ : Measure S}
 
-/-- **A.e. Pettis measurability with separating tests.** A function essentially valued in a
+/-- *A.e. Pettis measurability with separating tests.* A function essentially valued in a
 complete separable subspace is a.e. strongly measurable exactly when each scalar evaluation
 from a family separating that subspace is a.e. measurable. No separability of the scalar field
 is assumed. -/
@@ -171,7 +175,7 @@ section FiniteSeparating
 variable {𝕜 X S : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [MeasurableSpace S] {μ : Measure S}
 
-/-- **A.e. finite Pettis measurability with separating tests.** A function essentially valued
+/-- *A.e. finite Pettis measurability with separating tests.* A function essentially valued
 in a complete separable subspace is a.e. finitely strongly measurable exactly when each scalar
 evaluation from a family separating that subspace is. The measure is arbitrary, and no
 measurable structure on the scalar field is involved. -/
@@ -196,7 +200,7 @@ section RCLike
 variable {𝕜 X S : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [MeasurableSpace S] {μ : Measure S}
 
-/-- **A.e. Pettis measurability.** A function is a.e. strongly measurable exactly when it
+/-- *A.e. Pettis measurability.* A function is a.e. strongly measurable exactly when it
 is essentially valued in a closed separable linear subspace and all continuous linear
 scalar evaluations are a.e. measurable. The exceptional null set may depend on the test. -/
 theorem aestronglyMeasurable_iff_scalar_tests {f : S → X} :
@@ -231,7 +235,7 @@ theorem aestronglyMeasurable_iff_scalar_tests {f : S → X} :
   exact ((MeasureTheory.stronglyMeasurable_nullMeasurableSpace_iff hg.isSeparable_range).1
     hg).congr hfg.symm
 
-/-- **A.e. finite Pettis measurability.** For an arbitrary measure, a function is a.e. finitely
+/-- *A.e. finite Pettis measurability.* For an arbitrary measure, a function is a.e. finitely
 strongly measurable exactly when it is essentially valued in a closed separable linear subspace
 and all continuous linear scalar evaluations are a.e. finitely strongly measurable. -/
 theorem aefinStronglyMeasurable_iff_scalar_tests {f : S → X} :
@@ -262,11 +266,11 @@ section Separating
 variable {𝕜 X S : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {m m₀ : MeasurableSpace S} {μ : Measure[m₀] S}
 
-/-- **A.e. Pettis measurability for an arbitrary σ-algebra, with separating tests.** Let `f` be
-essentially valued in a complete separable subspace `E`, and let `Y` separate the points of `E`.
-Then `f` agrees a.e. with an `m`-strongly measurable function exactly when each scalar evaluation
-from `Y` does. The σ-algebra `m` need not be related to the ambient σ-algebra of `μ`, and the
-exceptional null set may depend on the test. -/
+/-- *A.e. Pettis measurability for an arbitrary σ-algebra, with separating tests.* Let {lean}`f` be
+essentially valued in a complete separable subspace {lean}`E`, and let {lean}`Y` separate the points
+of {lean}`E`. Then {lean}`f` agrees a.e. with an {lean}`m`-strongly measurable function exactly when
+each scalar evaluation from {lean}`Y` does. The σ-algebra {lean}`m` need not be related to the
+ambient σ-algebra of {lean}`μ`, and the exceptional null set may depend on the test. -/
 theorem aestronglyMeasurable_iff_aestronglyMeasurable_separating_tests
     {E : Submodule 𝕜 X} [CompleteSpace E] [SeparableSpace E]
     {Y : Set (StrongDual 𝕜 X)} (hsep : ∀ x ∈ E, (∀ x' ∈ Y, x' x = 0) → x = 0)
@@ -317,11 +321,11 @@ section RCLike
 variable {𝕜 X S : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
   {m m₀ : MeasurableSpace S} {μ : Measure[m₀] S}
 
-/-- **A.e. Pettis measurability for an arbitrary σ-algebra.** A function into a Banach space
-agrees a.e. with an `m`-strongly measurable function exactly when it is essentially valued in a
-closed separable linear subspace and every continuous linear scalar evaluation agrees a.e. with
-an `m`-strongly measurable function. The σ-algebra `m` need not be related to the ambient
-σ-algebra of `μ`, and the exceptional null set may depend on the test. -/
+/-- *A.e. Pettis measurability for an arbitrary σ-algebra.* A function into a Banach space agrees
+a.e. with an {lean}`m`-strongly measurable function exactly when it is essentially valued in a
+closed separable linear subspace and every continuous linear scalar evaluation agrees a.e. with an
+{lean}`m`-strongly measurable function. The σ-algebra {lean}`m` need not be related to the ambient
+σ-algebra of {lean}`μ`, and the exceptional null set may depend on the test. -/
 theorem aestronglyMeasurable_iff_aestronglyMeasurable_scalar_tests {f : S → X} :
     AEStronglyMeasurable[m] f μ ↔
       (∃ E : Submodule 𝕜 X, IsClosed (E : Set X) ∧ IsSeparable (E : Set X) ∧
@@ -352,11 +356,11 @@ namespace MeasureTheory.AEStronglyMeasurable
 variable {𝕜 X S : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [MeasurableSpace S] {μ : Measure S}
 
-/-- **Scalar tests detect a.e. norm bounds.** If `g` is a.e. strongly measurable and the real
-part of every scalar test `l ∘ g` with `‖l‖ ≤ 1` is bounded by `b` almost everywhere, then so is
-`‖g‖`. The exceptional null set may depend on the test: since `g` is essentially separably
-valued, countably many real functionals recover its norm, and each is the real part of a
-`𝕜`-linear functional of the same norm. -/
+/-- *Scalar tests detect a.e. norm bounds.* If {lean}`g` is a.e. strongly measurable and the real
+part of every scalar test $`l \circ g` with $`\|l\| \le 1` is bounded by {lean}`b` almost
+everywhere, then so is $`\|g\|`. The exceptional null set may depend on the test: since {lean}`g` is
+essentially separably valued, countably many real functionals recover its norm, and each is the real
+part of a {lean}`𝕜`-linear functional of the same norm. -/
 theorem ae_norm_le_of_forall_ae_abs_re_le {g : S → X} {b : S → ℝ}
     (hg : AEStronglyMeasurable g μ)
     (h : ∀ l : StrongDual 𝕜 X, ‖l‖ ≤ 1 → ∀ᵐ t ∂μ, |RCLike.re (l (g t))| ≤ b t) :

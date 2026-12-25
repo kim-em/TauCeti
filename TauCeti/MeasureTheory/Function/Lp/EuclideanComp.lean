@@ -18,23 +18,26 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.MeasureTheory.Function.Lp.FiniteFamily
 import TauCeti.MeasureTheory.Function.Lp.PiLp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions of finitely many real `Lᵖ` functions
+# Functions of finitely many real $`L^p` functions
 
-Finitely many real functions `F₁, …, Fₙ` on a measure space form the random vector
-`F = (F₁, …, Fₙ)` in `EuclideanSpace ℝ ι`. This file collects the integrability estimates for
-`φ(F)` and for `∑ᵢ ∂ᵢφ(F) Dᵢ`, the expressions in a chain rule, when `φ` has a bounded derivative
-or is Lipschitz.
+Finitely many real functions $`F_1, \ldots, F_n` on a measure space form the random vector
+$`F = (F_1, \ldots, F_n)` in {forward_lean}`EuclideanSpace ℝ ι`. This file collects the
+integrability estimates for $`\varphi(F)` and for $`\sum_i \partial_i \varphi(F) D_i`, the
+expressions in a chain rule, when $`\varphi` has a bounded derivative or is Lipschitz.
 
 ## Main results
 
-* `TauCeti.memLp_comp_toLp_of_norm_fderiv_le`: on a finite measure space, `φ(F) ∈ Lᵖ` when each
-  `Fᵢ ∈ Lᵖ` and `φ` has a bounded derivative.
-* `LipschitzWith.eLpNorm_comp_toLp_sub_le`: a `K`-Lipschitz `φ` moves `F` in `Lᵖ` by at most
-  `K ∑ᵢ ‖F'ᵢ - Fᵢ‖_p`.
-* `TauCeti.memLp_sum_fderiv_smul`: `∑ᵢ ∂ᵢφ(F) Dᵢ ∈ Lᵖ` when each `Dᵢ ∈ Lᵖ` and `φ` has a bounded
-  derivative.
+* {forward}`TauCeti.memLp_comp_toLp_of_norm_fderiv_le`: on a finite measure space,
+  $`\varphi(F) \in L^p` when each $`F_i \in L^p` and $`\varphi` has a bounded derivative.
+* {forward}`LipschitzWith.eLpNorm_comp_toLp_sub_le`: a $`K`-Lipschitz $`\varphi` moves $`F` in
+  $`L^p` by at most $`K \sum_i \|F'_i - F_i\|_p`.
+* {forward}`TauCeti.memLp_sum_fderiv_smul`: $`\sum_i \partial_i \varphi(F) D_i \in L^p` when each
+  $`D_i \in L^p` and $`\varphi` has a bounded derivative.
 -/
 
 public section
@@ -48,8 +51,8 @@ variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
 variable [Fintype ι]
 
-/-- On a finite measure space, a function `φ` with bounded derivative of finitely many functions
-in `Lᵖ` lies in `Lᵖ`. -/
+/-- On a finite measure space, a function {lean}`φ` with bounded derivative of finitely many
+functions in $`L^p` lies in $`L^p`. -/
 theorem memLp_comp_toLp_of_norm_fderiv_le [IsFiniteMeasure μ] {p : ℝ≥0∞} {F : ι → α → ℝ}
     (hF : ∀ i, MemLp (F i) p μ) {φ : EuclideanSpace ℝ ι → ℝ} (hφ : Differentiable ℝ φ) {C : ℝ}
     (hC : ∀ v, ‖fderiv ℝ φ v‖ ≤ C) :
@@ -57,8 +60,8 @@ theorem memLp_comp_toLp_of_norm_fderiv_le [IsFiniteMeasure μ] {p : ℝ≥0∞} 
   (lipschitzWith_of_norm_fderiv_le hφ hC).comp_memLp_of_isFiniteMeasure
     (u := fun x ↦ (WithLp.toLp 2 fun i ↦ F i x : EuclideanSpace ℝ ι)) (memLp_piLp_iff.2 hF)
 
-/-- A `K`-Lipschitz function `φ` of finitely many real functions moves them in `Lᵖ`, `1 ≤ p`, by
-at most `K ∑ᵢ ‖F'ᵢ - Fᵢ‖_p`. -/
+/-- A {lean}`K`-Lipschitz function {lean}`φ` of finitely many real functions moves them in $`L^p`,
+$`1 \le p`, by at most $`K \sum_i \|F'_i - F_i\|_p`. -/
 theorem _root_.LipschitzWith.eLpNorm_comp_toLp_sub_le {φ : EuclideanSpace ℝ ι → ℝ} {K : ℝ≥0}
     (hφ : LipschitzWith K φ) {p : ℝ≥0∞} (hp : 1 ≤ p) {F F' : ι → α → ℝ}
     (hF : ∀ i, AEStronglyMeasurable (F i) μ) (hF' : ∀ i, AEStronglyMeasurable (F' i) μ) :
@@ -75,8 +78,9 @@ theorem _root_.LipschitzWith.eLpNorm_comp_toLp_sub_le {φ : EuclideanSpace ℝ �
   · rw [ENNReal.ofReal_coe_nnreal]
     exact mul_le_mul_right (eLpNorm_sum_norm_le Finset.univ fun i _ ↦ (hF' i).sub (hF i)) _
 
-/-- For a function `φ` with bounded derivative, almost everywhere strongly measurable `Fᵢ` and
-`Dᵢ ∈ Lᵖ` with values in a real normed space, the combination `∑ᵢ ∂ᵢφ(F) Dᵢ` lies in `Lᵖ`. -/
+/-- For a function {lean}`φ` with bounded derivative, almost everywhere strongly measurable $`F_i`
+and $`D_i \in L^p` with values in a real normed space, the combination
+$`\sum_i \partial_i \varphi(F) D_i` lies in $`L^p`. -/
 theorem memLp_sum_fderiv_smul [DecidableEq ι] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {p : ℝ≥0∞} {F : ι → α → ℝ} (hF : ∀ i, AEStronglyMeasurable (F i) μ)
     {D : ι → α → E} (hD : ∀ i, MemLp (D i) p μ) {φ : EuclideanSpace ℝ ι → ℝ} {C : ℝ}

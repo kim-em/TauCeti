@@ -9,33 +9,37 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rapid decay from square integrability of every order
 
-Let `μ` be an additive Haar measure on a finite-dimensional real normed space `E`, and let
-`F : E → G` be Lipschitz with a polynomially growing constant:
-`‖F η - F ζ‖ ≤ A (1 + ‖η‖) ^ k ‖η - ζ‖` for `‖η - ζ‖ ≤ 1`. If the weighted functions
-`(1 + ‖η‖ ^ 2) ^ (s / 2) F η` are square integrable with respect to `μ` on a set `Γ` for every
-real `s`, then `F` decays rapidly on every set `Γ'` whose conic balls `closedBall η (c ‖η‖)`,
-`c > 0`, lie in `Γ`.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real normed space $`E`, and let
+$`F : E \to G` be Lipschitz with a polynomially growing constant:
+$`\|F \eta - F \zeta\| \le A (1 + \|\eta\|)^k \|\eta - \zeta\|` for $`\|\eta - \zeta\| \le 1`. If
+the weighted functions $`(1 + \|\eta\|^2)^{s / 2} F \eta` are square integrable with respect to
+$`\mu` on a set $`\Gamma` for every real $`s`, then $`F` decays rapidly on every set $`\Gamma'`
+whose conic balls $`\operatorname{closedBall}(\eta, c \|\eta\|)`, $`c > 0`, lie in $`\Gamma`.
 
-On the closed ball of radius `δ = (1 + ‖η‖) ^ (-M)` about `η` the value `F η` is within
-`A (1 + ‖η‖) ^ (k - M)` of `F`, and averaging `‖F‖ ^ 2` over that ball, which lies in `Γ` for
-`η ∈ Γ'` far from the origin, bounds `‖F η‖ ^ 2` by `δ ^ (-n) (1 + ‖η‖) ^ (-2 s)` times the
-weighted `L²` norm of order `s`, plus `A² (1 + ‖η‖) ^ (2 (k - M))`, where `n` is the dimension.
-For `M` and then `s` large both terms are `O((1 + ‖η‖) ^ (-2 N))`. Applied to a localized Fourier
-transform, this turns microlocal `H^s` regularity for every `s` into microlocal smoothness.
+On the closed ball of radius $`\delta = (1 + \|\eta\|)^{-M}` about $`\eta` the value $`F \eta` is
+within $`A (1 + \|\eta\|)^{k - M}` of $`F`, and averaging $`\|F\|^2` over that ball, which lies in
+$`\Gamma` for $`\eta \in \Gamma'` far from the origin, bounds $`\|F \eta\|^2` by
+$`\delta^{-n} (1 + \|\eta\|)^{-2 s}` times the weighted $`L^2` norm of order $`s`, plus
+$`A^2 (1 + \|\eta\|)^{2 (k - M)}`, where $`n` is the dimension. For $`M` and then $`s` large both
+terms are $`O((1 + \|\eta\|)^{-2 N})`. Applied to a localized Fourier transform, this turns
+microlocal $`H^s` regularity for every $`s` into microlocal smoothness.
 
 ## Main results
 
-* `TauCeti.exists_one_add_norm_pow_mul_norm_le_of_forall_memLp`: a function that is Lipschitz with
-  polynomially growing constant and whose weighted squares are integrable on `Γ` for every weight
-  decays rapidly on `Γ'`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_le_of_forall_memLp`: a function that is
+  Lipschitz with polynomially growing constant and whose weighted squares are integrable on
+  $`\Gamma` for every weight decays rapidly on $`\Gamma'`.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
   §11.1.
 -/
 
@@ -49,9 +53,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {G : Type*} [NormedAddCommGroup G]
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The pointwise step: within distance `δ ≤ 1` of a frequency `η` with `‖η‖ ≥ 1`, the value
-`F η` is within `b = |A| (1 + ‖η‖) ^ k δ` of `F ζ`, and the weight `(1 + ‖ζ‖ ^ 2) ^ σ` is at least
-`((1 + ‖η‖) ^ 2 / 8) ^ σ`. -/
+/-- The pointwise step: within distance $`\delta \le 1` of a frequency {lean}`η` with
+$`\|\eta\| \ge 1`, the value {lean}`F η` is within $`b = |A| (1 + \|\eta\|)^k \delta` of
+{lean}`F ζ`, and the weight $`(1 + \|\zeta\|^2)^{\sigma}` is at least
+$`((1 + \|\eta\|)^2 / 8)^{\sigma}`. -/
 private theorem sq_norm_le_of_norm_sub_le {F : E → G} {A : ℝ} {k : ℕ}
     (hLip : ∀ η ζ, ‖η - ζ‖ ≤ 1 → ‖F η - F ζ‖ ≤ A * (1 + ‖η‖) ^ k * ‖η - ζ‖) {η ζ : E}
     (hη : 1 ≤ ‖η‖) {δ : ℝ} (hδ : δ ≤ 1) (hd : ‖η - ζ‖ ≤ δ) (σ : ℕ) :
@@ -85,8 +90,9 @@ private theorem sq_norm_le_of_norm_sub_le {F : E → G} {A : ℝ} {k : ℕ}
     _ = _ := by ring
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The averaging step: a pointwise bound `a ≤ e g ζ + c` on a set `B ⊆ Γ` of finite measure,
-with `g ≥ 0` integrable on `Γ` and `e ≥ 0`, gives `μ(B) a ≤ e ∫_Γ g dμ + μ(B) c`. -/
+/-- The averaging step: a pointwise bound $`a \le e g \zeta + c` on a set $`B \subseteq \Gamma` of
+finite measure, with $`g \ge 0` integrable on {lean}`Γ` and $`e \ge 0`, gives
+$`\mu(B) a \le e \int_\Gamma g \, d\mu + \mu(B) c`. -/
 private theorem measureReal_mul_le_mul_setIntegral_add {g : E → ℝ} {Γ B : Set E}
     (hB : MeasurableSet B) (hBfin : μ B ≠ ⊤) (hBΓ : B ⊆ Γ)
     (hg : Integrable g (μ.restrict Γ)) (hg0 : ∀ ζ, 0 ≤ g ζ) {a c e : ℝ} (he : 0 ≤ e)
@@ -101,10 +107,10 @@ private theorem measureReal_mul_le_mul_setIntegral_add {g : E → ℝ} {Γ B : S
   exact hle.trans (add_le_add (mul_le_mul_of_nonneg_left
     (setIntegral_mono_set hg (.of_forall hg0) (ae_of_all _ hBΓ)) he) le_rfl)
 
-/-- The estimate at a frequency `η` far from the origin: averaging the pointwise step over the
-ball of radius `(1 + ‖η‖) ^ (-(N + k))` about `η`, which lies in `Γ`, bounds
-`((1 + ‖η‖) ^ N ‖F η‖) ^ 2` by the weighted `L²` norm of order `4 σ` of `F` on `Γ`, where
-`σ = d (N + k) + N` and `d` is the dimension. -/
+/-- The estimate at a frequency {lean}`η` far from the origin: averaging the pointwise step over the
+ball of radius $`(1 + \|\eta\|)^{-(N + k)}` about {lean}`η`, which lies in {lean}`Γ`, bounds
+$`((1 + \|\eta\|)^N \|F \eta\|)^2` by the weighted $`L^2` norm of order $`4 \sigma` of {lean}`F` on
+{lean}`Γ`, where $`\sigma = d (N + k) + N` and $`d` is the dimension. -/
 private theorem sq_one_add_norm_pow_mul_norm_le [μ.IsAddHaarMeasure] {F : E → G} {A : ℝ}
     {k : ℕ}
     (hLip : ∀ η ζ, ‖η - ζ‖ ≤ 1 → ‖F η - F ζ‖ ≤ A * (1 + ‖η‖) ^ k * ‖η - ζ‖) {Γ : Set E}
@@ -162,11 +168,13 @@ private theorem sq_one_add_norm_pow_mul_norm_le [μ.IsAddHaarMeasure] {F : E →
       exact key₁
     _ = 2 * I * 8 ^ (2 * σ) / v + 2 * A ^ 2 := by ring
 
-/-- **Rapid decay from square integrability of every order.** Let `F` be Lipschitz with a
-polynomially growing constant, `‖F η - F ζ‖ ≤ A (1 + ‖η‖) ^ k ‖η - ζ‖` for `‖η - ζ‖ ≤ 1`, and let
-`⟨η⟩ ^ s F η` be square integrable with respect to an additive Haar measure `μ` on a set `Γ` for
-every real `s`, where `⟨η⟩ ^ s = (1 + ‖η‖ ^ 2) ^ (s / 2)`. If for some `c > 0` the closed ball of
-radius `c ‖η‖` about every point `η` of `Γ'` lies in `Γ`, then `F` decays rapidly on `Γ'`. -/
+/-- *Rapid decay from square integrability of every order.* Let {lean}`F` be Lipschitz with a
+polynomially growing constant, $`\|F \eta - F \zeta\| \le A (1 + \|\eta\|)^k \|\eta - \zeta\|` for
+$`\|\eta - \zeta\| \le 1`, and let $`\langle\eta\rangle^s F \eta` be square integrable with respect
+to an additive Haar measure {lean}`μ` on a set {lean}`Γ` for every real $`s`, where
+$`\langle\eta\rangle^s = (1 + \|\eta\|^2)^{s / 2}`. If for some $`c > 0` the closed ball of radius
+$`c \|\eta\|` about every point $`\eta` of {lean}`Γ'` lies in {lean}`Γ`, then {lean}`F` decays
+rapidly on {lean}`Γ'`. -/
 theorem exists_one_add_norm_pow_mul_norm_le_of_forall_memLp [μ.IsAddHaarMeasure]
     [NormedSpace ℝ G] {F : E → G} {A : ℝ} {k : ℕ}
     (hLip : ∀ η ζ, ‖η - ζ‖ ≤ 1 → ‖F η - F ζ‖ ≤ A * (1 + ‖η‖) ^ k * ‖η - ζ‖)

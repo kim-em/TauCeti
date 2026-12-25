@@ -12,40 +12,48 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Atom
 import TauCeti.MeasureTheory.Function.Lp.Linfty.Approximation
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual norm of a finite coefficient space
 
-Let `a i`, `i ∈ ι`, be finitely many scalar functions in `Lᵖ(μ)`, `1 ≤ p ≤ ∞`, on a finite
-measure space. A tuple `x : ι → X` of vectors in a normed space has the coefficient norm
-`TauCeti.jointSumNorm a p μ x = ‖∑ i, a i • x i‖_{Lᵖ(μ; X)}`. A tuple `f : ι → X⋆` of functionals
-acts on such tuples by `x ↦ ∑ i, f i (x i)`, and `TauCeti.jointDualNorm a p μ f` is the norm of
-this action. We identify it with a quotient norm of `L^{p'}(μ; X⋆)`.
+Let $`a(i)`, $`i \in \iota`, be finitely many scalar functions in $`L^p(\mu)`,
+$`1 \le p \le \infty`, on a finite measure space. A tuple $`x : \iota \to X` of vectors in a normed
+space has the coefficient norm
+$`\operatorname{jointSumNorm}(a, p, \mu, x) = \left\|\sum_i a(i) \cdot x(i)\right\|_{L^p(\mu; X)}`.
+A tuple $`f : \iota \to X^\star` of functionals acts on such tuples by
+$`x \mapsto \sum_i f(i)(x(i))`, and $`\operatorname{jointDualNorm}(a, p, \mu, f)` is the norm of
+this action. We identify it with a quotient norm of $`L^{p'}(\mu; X^\star)`.
 
-A function `F ∈ L^{p'}(μ; X⋆)` *represents* `f` if `∫ a i • F dμ = f i` for every `i`. Then
-`∑ i, f i (x i)` is the integral pairing of `F` with `∑ i, a i • x i`
-(`TauCeti.sum_integral_smul_apply`), so Hölder's inequality bounds the dual norm by the norm of
-any representative (`TauCeti.jointDualNorm_le_eLpNorm`). If the coordinates admit biorthogonal tests
-`b j ∈ L^{p'}(μ)` (`TauCeti.BiorthogonalAt`), then `∑ j, conj (b j) • f j` represents `f`
-(`TauCeti.BiorthogonalAt.integral_smul_sum_conj_smul`), and the dual norm is the infimum of the
-norms of all representatives (`TauCeti.BiorthogonalAt.jointDualNorm_eq_iInf`). No completeness of
-`X` and no Radon–Nikodým property of `X⋆` is needed, and the endpoints `p = 1` and `p = ∞` are
-included.
+A function $`F \in L^{p'}(\mu; X^\star)` _represents_ $`f` if $`\int a(i) \cdot F \, d\mu = f(i)`
+for every $`i`. Then $`\sum_i f(i)(x(i))` is the integral pairing of $`F` with
+$`\sum_i a(i) \cdot x(i)` ({forward}`TauCeti.sum_integral_smul_apply`), so Hölder's inequality
+bounds the dual norm by the norm of any representative
+({forward}`TauCeti.jointDualNorm_le_eLpNorm`). If the coordinates admit biorthogonal tests
+$`b j \in L^{p'}(\mu)` ({name}`TauCeti.BiorthogonalAt`), then
+$`\sum_j \operatorname{conj}(b(j)) \cdot f(j)` represents $`f`
+({forward}`TauCeti.BiorthogonalAt.integral_smul_sum_conj_smul`), and the dual norm is the infimum of
+the norms of all representatives ({forward}`TauCeti.BiorthogonalAt.jointDualNorm_eq_iInf`). No
+completeness of $`X` and no Radon–Nikodým property of $`X^\star` is needed, and the endpoints
+$`p = 1` and $`p = \infty` are included.
 
 ## Implementation notes
 
 For the infimum formula, extend the coefficient functional from the coefficient sums to all of
-`Lᵖ(μ; X)` by Hahn–Banach, with the same norm `D`. Approximate the coordinates within `δ` in `Lᵖ`
-by a simple function `s`, also for `p = ∞`
-(`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_properSpace`). On the functions of `s`
-the extension is the integral pairing with a density `G` constant on the fibres of `s`, with
-`‖G‖_{p'} ≤ D` (`ContinuousLinearMap.exists_density_comp_of_finite`). The moments of `G` differ
-from `f` by at most `2Dδ`, and adding `∑ j, conj (b j) • (f j - ∫ a j • G)` corrects them at the
-cost of `2Dδ ∑ j ‖b j‖_{p'}`. Letting `δ` tend to zero gives the infimum formula.
+$`L^p(\mu; X)` by Hahn–Banach, with the same norm $`D`. Approximate the coordinates within $`\delta`
+in $`L^p` by a simple function $`s`, also for $`p = \infty`
+({name}`MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_properSpace`). On the functions of
+$`s` the extension is the integral pairing with a density $`G` constant on the fibres of $`s`, with
+$`\|G\|_{p'} \le D` ({name}`ContinuousLinearMap.exists_density_comp_of_finite`). The moments of $`G`
+differ from $`f` by at most $`2D\delta`, and adding
+$`\sum_j \operatorname{conj}(b(j)) \cdot \left(f(j) - \int a(j) \cdot G\right)` corrects them at the
+cost of $`2D\delta \sum_j \|b(j)\|_{p'}`. Letting $`\delta` tend to zero gives the infimum formula.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.4 and its proof, pp. 29–33.
 -/
 
@@ -61,25 +69,26 @@ variable {Ω ι 𝕜 X : Type*} [MeasurableSpace Ω] [RCLike 𝕜] [NormedAddCom
 
 section Definitions
 
-/-- The extended `Lᵖ` norm `‖∑ i, a i • x i‖_{Lᵖ(μ; X)}` of the random sum with scalar coordinates
-`a i` and deterministic vector coefficients `x i`. -/
+/-- The extended $`L^p` norm $`\left\|\sum_i a(i) \cdot x(i)\right\|_{L^p(\mu; X)}` of the random
+sum with scalar coordinates $`a(i)` and deterministic vector coefficients $`x(i)`. -/
 def jointSumNorm (a : ι → Ω → 𝕜) (p : ℝ≥0∞) (μ : Measure Ω) (x : ι → X) : ℝ≥0∞ :=
   eLpNorm (fun ω ↦ ∑ i, a i ω • x i) p μ
 
-/-- The norm of the coefficient functional `x ↦ ∑ i, f i (x i)` with respect to
-`TauCeti.jointSumNorm a p μ`: the supremum of its modulus over the closed unit ball. -/
+/-- The norm of the coefficient functional {lean}`fun (x : ι → X) ↦ ∑ i, f i (x i)` with respect to
+$`\operatorname{jointSumNorm}(a, p, \mu)`: the supremum of its modulus over the closed unit ball. -/
 def jointDualNorm (a : ι → Ω → 𝕜) (p : ℝ≥0∞) (μ : Measure Ω) (f : ι → StrongDual 𝕜 X) :
     ℝ≥0∞ :=
   ⨆ (x : ι → X) (_ : jointSumNorm a p μ x ≤ 1), ‖∑ i, f i (x i)‖ₑ
 
 variable {a : ι → Ω → 𝕜} {f : ι → StrongDual 𝕜 X}
 
-/-- The joint sum norm unfolded: the `Lᵖ` norm of the coefficient sum. -/
+/-- The joint sum norm unfolded: the $`L^p` norm of the coefficient sum. -/
 theorem jointSumNorm_def (x : ι → X) :
     jointSumNorm a p μ x = eLpNorm (fun ω ↦ ∑ i, a i ω • x i) p μ :=
   (rfl)
 
-/-- A coefficient sum `∑ i, a i • x i` with coordinates `a i ∈ Lᵖ(μ)` lies in `Lᵖ(μ; X)`. -/
+/-- A coefficient sum $`\sum_i a(i) \cdot x(i)` with coordinates $`a i \in L^p(\mu)` lies in
+$`L^p(\mu; X)`. -/
 theorem memLp_sum_smul_const (ha : ∀ i, MemLp (a i) p μ) (x : ι → X) :
     MemLp (fun ω ↦ ∑ i, a i ω • x i) p μ :=
   memLp_finsetSum _ fun i _ ↦ (ha i).smul (memLp_top_const (x i))
@@ -89,8 +98,8 @@ theorem enorm_sum_apply_le_jointDualNorm {x : ι → X} (hx : jointSumNorm a p �
     ‖∑ i, f i (x i)‖ₑ ≤ jointDualNorm a p μ f :=
   le_iSup₂ (f := fun x (_ : jointSumNorm a p μ x ≤ 1) ↦ ‖∑ i, f i (x i)‖ₑ) x hx
 
-/-- The dual norm is at most `C` exactly when the coefficient functional is bounded by `C` on the
-closed unit ball. -/
+/-- The dual norm is at most {lean}`C` exactly when the coefficient functional is bounded by
+{lean}`C` on the closed unit ball. -/
 theorem jointDualNorm_le_iff {C : ℝ≥0∞} :
     jointDualNorm a p μ f ≤ C ↔ ∀ x, jointSumNorm a p μ x ≤ 1 → ‖∑ i, f i (x i)‖ₑ ≤ C :=
   iSup₂_le_iff
@@ -101,8 +110,8 @@ section Representatives
 
 variable {a : ι → Ω → 𝕜} [Fact (1 ≤ p)]
 
-/-- The coefficient functional evaluated on a tuple through the moments of `F` is the integral
-pairing of `F` with the corresponding random sum. -/
+/-- The coefficient functional evaluated on a tuple through the moments of {lean}`F` is the integral
+pairing of {lean}`F` with the corresponding random sum. -/
 theorem sum_integral_smul_apply (ha : ∀ i, MemLp (a i) p μ) {F : Ω → StrongDual 𝕜 X}
     (hF : MemLp F p.conjExponent μ) (x : ι → X) :
     ∑ i, (∫ ω, a i ω • F ω ∂μ) (x i) = ∫ ω, F ω (∑ i, a i ω • x i) ∂μ := by
@@ -113,9 +122,9 @@ theorem sum_integral_smul_apply (ha : ∀ i, MemLp (a i) p μ) {F : Ω → Stron
     simp only [smul_apply, smul_eq_mul]
   · exact (ContinuousLinearMap.apply 𝕜 𝕜 (x i)).integrable_comp ((ha i).integrable_smul hF)
 
-/-- **The dual norm is at most the norm of any representative.** If the moments
-`∫ a i • F dμ` of `F ∈ L^{p'}(μ; X⋆)` are `f i`, then the coefficient functional `f` has norm at
-most `‖F‖_{p'}`, by Hölder's inequality. -/
+/-- *The dual norm is at most the norm of any representative.* If the moments
+$`\int a(i) \cdot F \, d\mu` of $`F \in L^{p'}(\mu; X^\star)` are $`f(i)`, then the coefficient
+functional {lean}`f` has norm at most $`\|F\|_{p'}`, by Hölder's inequality. -/
 theorem jointDualNorm_le_eLpNorm (ha : ∀ i, MemLp (a i) p μ) {F : Ω → StrongDual 𝕜 X}
     (hF : MemLp F p.conjExponent μ) {f : ι → StrongDual 𝕜 X}
     (hFf : ∀ i, ∫ ω, a i ω • F ω ∂μ = f i) :
@@ -130,8 +139,8 @@ theorem jointDualNorm_le_eLpNorm (ha : ∀ i, MemLp (a i) p μ) {F : Ω → Stro
         enorm_integral_clm_apply_le
     _ ≤ eLpNorm F p.conjExponent μ := mul_le_of_le_one_right' hx
 
-/-- **The canonical representative.** For biorthogonal tests `b`, the function
-`∑ j, conj (b j) • f j` has moments `f`. -/
+/-- *The canonical representative.* For biorthogonal tests {lean}`b`, the function
+$`\sum_j \operatorname{conj}(b(j)) \cdot f(j)` has moments {lean}`f`. -/
 theorem BiorthogonalAt.integral_smul_sum_conj_smul {b : ι → Ω → 𝕜}
     (hab : BiorthogonalAt a b p μ) (f : ι → StrongDual 𝕜 X) (i : ι) :
     ∫ ω, a i ω • ∑ j, conj (b j ω) • f j ∂μ = f i := by
@@ -145,7 +154,8 @@ theorem BiorthogonalAt.integral_smul_sum_conj_smul {b : ι → Ω → 𝕜}
   simp
 
 omit [Fact (1 ≤ p)] in
-/-- The canonical representative `∑ j, conj (b j) • g j` lies in `L^{p'}(μ; X⋆)`. -/
+/-- The canonical representative $`\sum_j \operatorname{conj}(b(j)) \cdot g(j)` lies in
+$`L^{p'}(\mu; X^\star)`. -/
 theorem BiorthogonalAt.memLp_sum_conj_smul {b : ι → Ω → 𝕜} (hab : BiorthogonalAt a b p μ)
     (g : ι → StrongDual 𝕜 X) : MemLp (fun ω ↦ ∑ j, conj (b j ω) • g j) p.conjExponent μ :=
   memLp_finsetSum (ε' := StrongDual 𝕜 X) Finset.univ fun j _ ↦
@@ -157,8 +167,8 @@ section Synthesis
 
 variable {a : ι → Ω → 𝕜}
 
-/-- The synthesis map of the coordinates: the coefficient sums `x ↦ ∑ i, a i • x i` as a linear
-map into `Lᵖ(μ; X)`. -/
+/-- The synthesis map of the coordinates: the coefficient sums $`x \mapsto \sum_i a(i) \cdot x(i)`
+as a linear map into $`L^p(\mu; X)`. -/
 def synthesisLp (ha : ∀ i, MemLp (a i) p μ) : (ι → X) →ₗ[𝕜] Lp X p μ where
   toFun x := (memLp_sum_smul_const ha x).toLp
   map_add' x y := by
@@ -173,7 +183,7 @@ theorem coeFn_synthesisLp (ha : ∀ i, MemLp (a i) p μ) (x : ι → X) :
     synthesisLp ha x =ᵐ[μ] fun ω ↦ ∑ i, a i ω • x i :=
   (memLp_sum_smul_const ha x).coeFn_toLp
 
-/-- The `Lᵖ` norm of a coefficient sum is its joint sum norm. -/
+/-- The $`L^p` norm of a coefficient sum is its joint sum norm. -/
 @[simp]
 theorem enorm_synthesisLp (ha : ∀ i, MemLp (a i) p μ) (x : ι → X) :
     ‖synthesisLp ha x‖ₑ = jointSumNorm a p μ x := by
@@ -185,15 +195,15 @@ section Quotient
 
 variable [Fact (1 ≤ p)] {a : ι → Ω → 𝕜}
 
-/-- The conjugate exponent of `p ≥ 1` is at least one. -/
+/-- The conjugate exponent of $`p \ge 1` is at least one. -/
 private local instance : Fact (1 ≤ p.conjExponent) := ⟨ENNReal.HolderConjugate.one_le _ p⟩
 
-/-- The conjugate exponent of `p ≥ 1` is Hölder conjugate to `p`. -/
+/-- The conjugate exponent of $`p \ge 1` is Hölder conjugate to {lean}`p`. -/
 private local instance : p.conjExponent.HolderConjugate p :=
   (inferInstance : p.HolderConjugate _).symm
 
-/-- **Hahn–Banach extension of the coefficient functional.** If the dual norm `D` is finite, some
-functional on `Lᵖ(μ; X)` of norm at most `D` sends `a i • x` to `f i x`. -/
+/-- *Hahn–Banach extension of the coefficient functional.* If the dual norm $`D` is finite, some
+functional on $`L^p(\mu; X)` of norm at most $`D` sends $`a i \cdot x` to $`f(i)(x)`. -/
 private theorem BiorthogonalAt.exists_extension {b : ι → Ω → 𝕜} (hab : BiorthogonalAt a b p μ)
     (f : ι → StrongDual 𝕜 X) (hD : jointDualNorm a p μ f ≠ ∞) :
     ∃ Φ : StrongDual 𝕜 (Lp X p μ), ‖Φ‖ₑ ≤ jointDualNorm a p μ f ∧
@@ -234,9 +244,9 @@ private theorem BiorthogonalAt.exists_extension {b : ι → Ω → 𝕜} (hab : 
 variable [IsFiniteMeasure μ]
 
 omit [Fintype ι] in
-/-- **An approximate density.** For every `δ > 0`, a functional `Φ` on `Lᵖ(μ; X)` has a
-density `G` with `‖G‖_{p'} ≤ ‖Φ‖` whose pairings with `a i • x` are within `2 ‖Φ‖ δ ‖x‖` of
-`Φ (a i • x)`. -/
+/-- *An approximate density.* For every $`\delta > 0`, a functional {lean}`Φ` on $`L^p(\mu; X)` has
+a density $`G` with $`\|G\|_{p'} \le \|\Phi\|` whose pairings with $`a i \cdot x` are within
+$`2 \|\Phi\| \delta \|x\|` of $`\Phi(a(i) \cdot x)`. -/
 private theorem exists_approximate_density [Finite ι] (ha : ∀ i, MemLp (a i) p μ)
     (Φ : StrongDual 𝕜 (Lp X p μ)) {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
     ∃ G : Ω → StrongDual 𝕜 X, MemLp G p.conjExponent μ ∧
@@ -287,9 +297,9 @@ private theorem exists_approximate_density [Finite ι] (ha : ∀ i, MemLp (a i) 
         · exact enorm_integral_clm_apply_le.trans (mul_le_mul' hc hdn)
     _ = 2 * ‖Φ‖ₑ * δ * ‖x‖ₑ := by ring
 
-/-- **Approximate representatives.** If the coordinates have biorthogonal tests and the dual
-norm `D` is finite, then for every `δ > 0` some representative of `f` has norm at most
-`D + δ (2 D ∑ j ‖b j‖_{p'})`. -/
+/-- *Approximate representatives.* If the coordinates have biorthogonal tests and the dual
+norm $`D` is finite, then for every $`\delta > 0` some representative of {lean}`f` has norm at most
+$`D + \delta \left(2 D \sum_j \|b(j)\|_{p'}\right)`. -/
 private theorem BiorthogonalAt.exists_representative_le {b : ι → Ω → 𝕜}
     (hab : BiorthogonalAt a b p μ) (f : ι → StrongDual 𝕜 X) (hD : jointDualNorm a p μ f ≠ ∞)
     {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
@@ -333,11 +343,12 @@ private theorem BiorthogonalAt.exists_representative_le {b : ι → Ω → 𝕜}
           ∑ j, eLpNorm (b j) p.conjExponent μ) := by
         gcongr
 
-/-- **The dual norm of a finite coefficient space is a quotient norm.** If the coordinates
-`a i ∈ Lᵖ(μ)`, `1 ≤ p ≤ ∞`, on a finite measure space have biorthogonal tests
-`b j ∈ L^{p'}(μ)`, then the norm of the coefficient functional `x ↦ ∑ i, f i (x i)` with respect to
-`‖∑ i, a i • x i‖_p` is the infimum of `‖F‖_{p'}` over all `F ∈ L^{p'}(μ; X⋆)` with moments
-`∫ a i • F dμ = f i`. -/
+/-- *The dual norm of a finite coefficient space is a quotient norm.* If the coordinates
+$`a i \in L^p(\mu)`, $`1 \le p \le \infty`, on a finite measure space have biorthogonal tests
+$`b j \in L^{p'}(\mu)`, then the norm of the coefficient functional
+{lean}`fun (x : ι → X) ↦ ∑ i, f i (x i)` with respect to $`\left\|\sum_i a(i) \cdot x(i)\right\|_p`
+is the infimum of $`\|F\|_{p'}` over all $`F \in L^{p'}(\mu; X^\star)` with moments
+$`\int a(i) \cdot F \, d\mu = f(i)`. -/
 theorem BiorthogonalAt.jointDualNorm_eq_iInf {b : ι → Ω → 𝕜} (hab : BiorthogonalAt a b p μ)
     (f : ι → StrongDual 𝕜 X) :
     jointDualNorm a p μ f = ⨅ (F : Ω → StrongDual 𝕜 X) (_ : MemLp F p.conjExponent μ)

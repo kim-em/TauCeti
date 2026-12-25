@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` sections of a complex vector bundle as a real space
+# $`L^p` sections of a complex vector bundle as a real space
 
-Let `E → B` be a complex vector bundle, regarded also as a real vector bundle. A section is
+Let $`E \to B` be a complex vector bundle, regarded also as a real vector bundle. A section is
 a.e.-strongly measurable for the complex structure exactly when it is for the real one
-(`TauCeti.aestronglyMeasurableSection_real_iff`): the coordinates of a section in a trivialization
-are the same map for both structures. So the complex space `Lᵖ(E, μ)` and the real space
-`Lᵖ(E, μ)` of the underlying real bundle have the same elements, and the identity of
+({forward}`TauCeti.aestronglyMeasurableSection_real_iff`): the coordinates of a section in a
+trivialization are the same map for both structures. So the complex space $`L^p(E, \mu)` and the
+real space $`L^p(E, \mu)` of the underlying real bundle have the same elements, and the identity of
 representatives is a real-linear isometric equivalence between them
-(`TauCeti.LpSection.complexToReal`).
+({forward}`TauCeti.LpSection.complexToReal`).
 
-For `p = 2` and Hermitian fibres, give the underlying real bundle the real parts of the Hermitian
-inner products (`InnerProductSpace.rclikeToReal`). The real `L²` inner product is then the real part
-of the complex one (`TauCeti.LpSection.inner_complexToReal`). This is how operators on a Hermitian
-bundle defined over the reals, such as the operators of real quadratic forms on its sections, are
-compared with complex-linear operators on the same sections.
+For $`p = 2` and Hermitian fibres, give the underlying real bundle the real parts of the Hermitian
+inner products ({name}`InnerProductSpace.rclikeToReal`). The real $`L^2` inner product is then the
+real part of the complex one ({forward}`TauCeti.LpSection.inner_complexToReal`). This is how
+operators on a Hermitian bundle defined over the reals, such as the operators of real quadratic
+forms on its sections, are compared with complex-linear operators on the same sections.
 
 ## Main definitions
 
-* `TauCeti.LpSection.complexToReal`: the real-linear isometric equivalence between the complex and
-  the real `Lᵖ` spaces of sections of a complex vector bundle.
+* {forward}`TauCeti.LpSection.complexToReal`: the real-linear isometric equivalence between the
+  complex and the real $`L^p` spaces of sections of a complex vector bundle.
 
 ## Main results
 
-* `TauCeti.LpSection.coeFn_complexToReal`, `TauCeti.LpSection.coeFn_complexToReal_symm`,
-  `TauCeti.LpSection.complexToReal_mk`, `TauCeti.LpSection.complexToReal_symm_mk`,
-  `TauCeti.LpSection.complexToReal_ofCompactlySupported`: the equivalence does not change
+* {forward}`TauCeti.LpSection.coeFn_complexToReal`,
+  {forward}`TauCeti.LpSection.coeFn_complexToReal_symm`,
+  {forward}`TauCeti.LpSection.complexToReal_mk`, {forward}`TauCeti.LpSection.complexToReal_symm_mk`,
+  {forward}`TauCeti.LpSection.complexToReal_ofCompactlySupported`: the equivalence does not change
   representatives, and so identifies the complex and the real classes of a compactly supported
   smooth section.
-* `TauCeti.LpSection.inner_complexToReal`: `⟪f, g⟫_ℝ = re ⟪f, g⟫_ℂ` in `L²`.
+* {forward}`TauCeti.LpSection.inner_complexToReal`:
+  $`\langle f, g\rangle_{\mathbb{R}} = \operatorname{re} \langle f, g\rangle_{\mathbb{C}}` in
+  $`L^2`.
 -/
 
 public section
@@ -73,7 +79,7 @@ namespace LpSection
 variable [OpensMeasurableSpace B] [SecondCountableTopology B] [ContinuousFiberNorm F E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The real class of the representative of a complex `Lᵖ` section. -/
+/-- The real class of the representative of a complex $`L^p` section. -/
 private def toRealAux (f : LpSection ℂ F E p μ) : LpSection ℝ F E p μ :=
   mk (f : ∀ x, E x) (aestronglyMeasurableSection_real_iff.2 f.aestronglyMeasurableSection)
     f.memLp_norm
@@ -82,7 +88,7 @@ omit [Fact (1 ≤ p)] in
 private theorem coeFn_toRealAux (f : LpSection ℂ F E p μ) : ∀ᵐ x ∂μ, toRealAux f x = f x :=
   coeFn_mk _ _
 
-/-- The complex class of the representative of a real `Lᵖ` section. -/
+/-- The complex class of the representative of a real $`L^p` section. -/
 private def toComplexAux (f : LpSection ℝ F E p μ) : LpSection ℂ F E p μ :=
   mk (f : ∀ x, E x) (aestronglyMeasurableSection_real_iff.1 f.aestronglyMeasurableSection)
     f.memLp_norm
@@ -92,8 +98,8 @@ private theorem coeFn_toComplexAux (f : LpSection ℝ F E p μ) :
     ∀ᵐ x ∂μ, toComplexAux f x = f x :=
   coeFn_mk _ _
 
-/-- The complex space `Lᵖ(E, μ)` of a complex vector bundle and the real space `Lᵖ(E, μ)` of its
-underlying real bundle have the same elements: the identity of representatives is a real-linear
+/-- The complex space $`L^p(E, \mu)` of a complex vector bundle and the real space $`L^p(E, \mu)` of
+its underlying real bundle have the same elements: the identity of representatives is a real-linear
 isometric equivalence between them. -/
 def complexToReal : LpSection ℂ F E p μ ≃ₗᵢ[ℝ] LpSection ℝ F E p μ where
   toFun := toRealAux
@@ -118,17 +124,20 @@ def complexToReal : LpSection ℂ F E p μ ≃ₗᵢ[ℝ] LpSection ℝ F E p μ
     exact congrArg ENNReal.toReal
       (eLpNorm_congr_ae ((coeFn_toRealAux f).mono fun x hx ↦ congrArg norm hx))
 
-/-- The real `Lᵖ` section `complexToReal f` is represented by the representative of `f`. -/
+/-- The real $`L^p` section {lean}`complexToReal f` is represented by the representative of
+{lean}`f`. -/
 theorem coeFn_complexToReal (f : LpSection ℂ F E p μ) :
     ∀ᵐ x ∂μ, complexToReal f x = f x :=
   coeFn_toRealAux f
 
-/-- The complex `Lᵖ` section `complexToReal.symm f` is represented by the representative of `f`. -/
+/-- The complex $`L^p` section {lean}`complexToReal.symm f` is represented by the representative of
+{lean}`f`. -/
 theorem coeFn_complexToReal_symm (f : LpSection ℝ F E p μ) :
     ∀ᵐ x ∂μ, complexToReal.symm f x = f x :=
   coeFn_toComplexAux f
 
-/-- `complexToReal` sends the complex class `mk s` to the real class `mk s`. -/
+/-- {name}`complexToReal` sends the complex class {name}`mk` $`s` to the real class {name}`mk` $`s`.
+-/
 @[simp]
 theorem complexToReal_mk {s : ∀ x, E x} (hs : AEStronglyMeasurableSection ℂ F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
@@ -139,14 +148,15 @@ theorem complexToReal_mk {s : ∀ x, E x} (hs : AEStronglyMeasurableSection ℂ 
       with x h₁ h₂ h₃
     rw [h₁, h₂, h₃]
 
-/-- `complexToReal.symm` sends the real class `mk s` to the complex class `mk s`. -/
+/-- {name}`LinearIsometryEquiv.symm` of {name}`complexToReal` sends the real class {name}`mk` $`s`
+to the complex class {name}`mk` $`s`. -/
 @[simp]
 theorem complexToReal_symm_mk {s : ∀ x, E x} (hs : AEStronglyMeasurableSection ℝ F μ s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
     complexToReal.symm (mk s hs hsp) = mk s (aestronglyMeasurableSection_real_iff.1 hs) hsp := by
   rw [LinearIsometryEquiv.symm_apply_eq, complexToReal_mk]
 
-/-- The real class of a compactly supported `C^n` section is the image of its complex class. -/
+/-- The real class of a compactly supported $`C^n` section is the image of its complex class. -/
 @[simp]
 theorem complexToReal_ofCompactlySupported {EB HB : Type*} [NormedAddCommGroup EB]
     [NormedSpace ℝ EB] [TopologicalSpace HB] {I : ModelWithCorners ℝ EB HB} [ChartedSpace HB B]
@@ -166,8 +176,10 @@ variable [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℂ (E x)] 
 
 namespace LpSection
 
-/-- **The real `L²` inner product is the real part of the complex one.** For the real parts of the
-Hermitian inner products on the fibres, `⟪f, g⟫_ℝ = re ⟪f, g⟫_ℂ` in `L²(E, μ)`. -/
+/-- *The real $`L^2` inner product is the real part of the complex one.* For the real parts of the
+Hermitian inner products on the fibres,
+$`\langle f, g\rangle_{\mathbb{R}} = \operatorname{re} \langle f, g\rangle_{\mathbb{C}}` in
+$`L^2(E, \mu)`. -/
 theorem inner_complexToReal (f g : LpSection ℂ F E 2 μ) :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
     ⟪complexToReal f, complexToReal g⟫_ℝ = RCLike.re ⟪f, g⟫_ℂ := by

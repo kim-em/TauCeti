@@ -8,23 +8,28 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar multiplication and `Lᵖ` seminorms
+# Scalar multiplication and $`L^p` seminorms
 
-Constant scalar multiplication factors out of the `Lᵖ` seminorm by its extended norm,
-also for extended-seminormed additive monoids (`MeasureTheory.eLpNorm_const_smul'`).
-In particular, dividing a function by a positive real number `c` divides its `Lᵖ` seminorm by `c`
-(`MeasureTheory.eLpNorm_inv_smul_of_pos`), and its real `Lᵖ` norm by `c`
-(`MeasureTheory.toReal_eLpNorm_inv_smul`).
+Constant scalar multiplication factors out of the $`L^p` seminorm by its extended norm, also for
+extended-seminormed additive monoids ({forward}`MeasureTheory.eLpNorm_const_smul'`). In particular,
+dividing a function by a positive real number $`c` divides its $`L^p` seminorm by $`c`
+({forward}`MeasureTheory.eLpNorm_inv_smul_of_pos`), and its real $`L^p` norm by $`c`
+({forward}`MeasureTheory.toReal_eLpNorm_inv_smul`).
 
-For a scalar function `f` and a nonzero vector `c`, the function `x ↦ f x • c` lies in `Lᵖ(μ)`
-exactly when `f` does (`MeasureTheory.memLp_smul_const_iff`). This is the `Lᵖ` analogue of
-Mathlib's `MeasureTheory.integrable_smul_const`. It shows, for instance, that a path equal to
-`f • c` with `f` outside `Lᵖ` can only be in `Lᵖ` when `c = 0`.
+For a scalar function $`f` and a nonzero vector $`c`, the function $`x \mapsto f x \cdot c` lies in
+$`L^p(\mu)` exactly when $`f` does ({forward}`MeasureTheory.memLp_smul_const_iff`). This is the
+$`L^p` analogue of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.L1Space.Integrable")}`MeasureTheory.integrable_smul_const`.
+It shows, for instance, that a path equal to $`f \cdot c` with $`f` outside $`L^p` can only be in
+$`L^p` when $`c = 0`.
 
-A finite multiple `x ↦ c * f x` of an `[0, ∞]`-valued function `f` of finite `Lᵖ` seminorm has
-finite `Lᵖ` seminorm (`MeasureTheory.eLpNorm_const_mul_lt_top`).
+A finite multiple $`x \mapsto c \cdot f(x)` of an $`[0, \infty]`-valued function $`f` of finite
+$`L^p` seminorm has finite $`L^p` seminorm ({forward}`MeasureTheory.eLpNorm_const_mul_lt_top`).
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace MeasureTheory
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
 
-/-- A constant scalar factors out of the `Lᵖ` seminorm by its extended norm, including
+/-- A constant scalar factors out of the $`L^p` seminorm by its extended norm, including
 for extended-seminormed additive monoids and at every extended exponent. This extends
-Mathlib's `MeasureTheory.eLpNorm_const_smul` beyond normed spaces. -/
+Mathlib's {name}`MeasureTheory.eLpNorm_const_smul` beyond normed spaces. -/
 theorem eLpNorm_const_smul' {𝕜 E : Type*} [NormedDivisionRing 𝕜]
     [TopologicalSpace E] [ESeminormedAddMonoid E] [MulActionWithZero 𝕜 E]
     [ENormSMulClass 𝕜 E] [ContinuousConstSMul 𝕜 E]
@@ -49,7 +54,8 @@ theorem eLpNorm_const_smul' {𝕜 E : Type*} [NormedDivisionRing 𝕜]
   simpa [eNorm_inv, hc, ENNReal.div_eq_inv_mul]
     using (eLpNorm_const_smul_le' (c := c⁻¹) (f := c • f) (p := p) (μ := μ))
 
-/-- Dividing a function by a positive real number `c` divides its `Lᵖ` seminorm by `c`. -/
+/-- Dividing a function by a positive real number {lean}`c` divides its $`L^p` seminorm by
+{lean}`c`. -/
 theorem eLpNorm_inv_smul_of_pos {E : Type*} [TopologicalSpace E] [ESeminormedAddMonoid E]
     [MulActionWithZero ℝ E] [ENormSMulClass ℝ E] [ContinuousConstSMul ℝ E] {c : ℝ} (hc : 0 < c)
     (f : α → E) (p : ℝ≥0∞) (μ : Measure α) :
@@ -57,7 +63,7 @@ theorem eLpNorm_inv_smul_of_pos {E : Type*} [TopologicalSpace E] [ESeminormedAdd
   rw [eLpNorm_const_smul', Real.eNorm_of_nonneg (inv_nonneg.2 hc.le),
     ENNReal.ofReal_inv_of_pos hc, div_eq_mul_inv, mul_comm]
 
-/-- Dividing a function by a real `λ > 0` divides its real `Lᵖ` norm by `λ`. -/
+/-- Dividing a function by a real $`\lambda > 0` divides its real $`L^p` norm by $`\lambda`. -/
 theorem toReal_eLpNorm_inv_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : α → E} {lam : ℝ} (hlam : 0 < lam) :
     (eLpNorm (lam⁻¹ • f) p μ).toReal = (eLpNorm f p μ).toReal / lam := by
@@ -68,8 +74,10 @@ theorem toReal_eLpNorm_inv_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **A scalar function times a nonzero vector is in `Lᵖ` exactly when the function is.** This is
-the `Lᵖ` analogue of `MeasureTheory.integrable_smul_const`. -/
+/-- *A scalar function times a nonzero vector is in $`L^p` exactly when the function is.* This is
+the $`L^p` analogue of
+{name (scope := "Mathlib.MeasureTheory.Function.L1Space.Integrable")}`MeasureTheory.integrable_smul_const`.
+-/
 theorem memLp_smul_const_iff {f : α → 𝕜} {c : E} (hc : c ≠ 0) :
     MemLp (fun x ↦ f x • c) p μ ↔ MemLp f p μ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -80,8 +88,8 @@ theorem memLp_smul_const_iff {f : α → 𝕜} {c : E} (hc : c ≠ 0) :
   · refine h.of_le_mul (c := ‖c‖) (h.aestronglyMeasurable.smul_const c) (.of_forall fun x ↦ ?_)
     rw [norm_smul, mul_comm]
 
-/-- A finite multiple of an `[0, ∞]`-valued function of finite `Lᵖ` seminorm has finite `Lᵖ`
-seminorm. -/
+/-- A finite multiple of an $`[0, \infty]`-valued function of finite $`L^p` seminorm has finite
+$`L^p` seminorm. -/
 theorem eLpNorm_const_mul_lt_top {f : α → ℝ≥0∞} (hf : eLpNorm f p μ < ∞) {c : ℝ≥0∞}
     (hc : c ≠ ∞) : eLpNorm (fun x ↦ c * f x) p μ < ∞ :=
   (eLpNorm_const_mul_ennreal (aestronglyMeasurable_of_eLpNorm_lt_top hf)).trans_lt

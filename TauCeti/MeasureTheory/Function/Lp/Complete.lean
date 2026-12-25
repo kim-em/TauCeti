@@ -9,53 +9,59 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` limits of metric-valued chains and sequences with a vanishing Cauchy modulus
+# $`L^p` limits of metric-valued chains and sequences with a vanishing Cauchy modulus
 
-Mathlib's completeness theorem for the `Lᵖ` seminorm, `MeasureTheory.Lp.cauchy_complete_eLpNorm`,
-requires a normed group target, `MemLp` terms, and a *summable* Cauchy modulus. Optimal-transport
-gluing and compactness arguments instead produce sequences into a complete metric or extended metric
-space `Z` with no linear structure and no global separability assumption, where only differences or
-consecutive jumps have controlled `Lᵖ` seminorm.
+Mathlib's completeness theorem for the $`L^p` seminorm,
+{name}`MeasureTheory.Lp.cauchy_complete_eLpNorm`, requires a normed group target,
+{name}`MeasureTheory.MemLp` terms, and a _summable_ Cauchy modulus. Optimal-transport gluing and
+compactness arguments instead produce sequences into a complete metric or extended metric space $`Z`
+with no linear structure and no global separability assumption, where only differences or
+consecutive jumps have controlled $`L^p` seminorm.
 
-This file provides `Lᵖ` completeness in that setting for every measure `μ`; the chain results need
-`1 ≤ p ≤ ∞`, the vanishing-modulus results hold for every exponent `p`:
+This file provides $`L^p` completeness in that setting for every measure $`\mu`; the chain results
+need $`1 \le p \le \infty`, the vanishing-modulus results hold for every exponent $`p`:
 
-1. `TauCeti.ae_tsum_lt_top_of_eLpNorm_le` shows that a countable family of `[0, ∞]`-valued
-   functions with `Lᵖ` seminorms bounded by a summable family `b` has an almost everywhere finite
-   pointwise sum. For `0 < p ≤ 1`, `TauCeti.ae_tsum_lt_top_of_eLpNorm_le_of_le_one` replaces the
-   summability of `b` by that of `b i ^ p`, using subadditivity of `t ↦ t ^ p`, and
-   `TauCeti.ae_tsum_lt_top_of_eLpNorm_le_pow` covers geometric bounds at every `p ≠ 0`.
-2. `TauCeti.exists_eLpNorm_edist_le_tsum` applies this to consecutive jumps: a sequence of almost
-   everywhere strongly measurable functions into a complete pseudo-extended-metric space whose
-   consecutive `Lᵖ` jumps are bounded by a summable sequence `b` converges almost everywhere to a
-   strongly measurable limit `g`, with tail bound
-   `eLpNorm (fun x ↦ edist (f n x) (g x)) p μ ≤ ∑' k, b (n + k)` for every `n`, passing finite
-   partial-sum bounds to the limit via `TauCeti.eLpNorm_ennreal_le_of_ae_tendsto`.
-3. `TauCeti.exists_tendsto_eLpNorm_edist_of_tendsto_bound` and its seminormed-group specialization
-   `TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound` deduce `Lᵖ` convergence under a
-   merely vanishing Cauchy modulus `B N → 0`, with the rate `B N` past index `N`, by extracting a
-   subsequence with geometrically small jumps and passing the `Lᵖ` Cauchy bound to the
-   almost-everywhere limit.
-4. `TauCeti.ae_tendsto_of_tsum_eLpNorm_sub_ne_top` turns summable `Lᵖ` distances to a function
-   into almost-everywhere convergence to it, for every `1 ≤ p`.
-5. `TauCeti.ae_eq_zero_of_tendsto_of_eLpNorm_le` identifies an almost-everywhere limit of
-   functions whose `Lᵖ` seminorms tend to zero with `0`.
+1. {forward}`TauCeti.ae_tsum_lt_top_of_eLpNorm_le` shows that a countable family of
+   $`[0, \infty]`-valued functions with $`L^p` seminorms bounded by a summable family $`b` has an
+   almost everywhere finite pointwise sum. For $`0 < p \le 1`,
+   {forward}`TauCeti.ae_tsum_lt_top_of_eLpNorm_le_of_le_one` replaces the summability of $`b` by
+   that of $`b i^p`, using subadditivity of $`t \mapsto t^p`, and
+   {forward}`TauCeti.ae_tsum_lt_top_of_eLpNorm_le_pow` covers geometric bounds at every $`p \ne 0`.
+2. {forward}`TauCeti.exists_eLpNorm_edist_le_tsum` applies this to consecutive jumps: a sequence of
+   almost everywhere strongly measurable functions into a complete pseudo-extended-metric space
+   whose consecutive $`L^p` jumps are bounded by a summable sequence $`b` converges almost
+   everywhere to a strongly measurable limit $`g`, with tail bound
+   $`\operatorname{eLpNorm}(x \mapsto \operatorname{edist}(f(n, x), g(x)), p, \mu) \le \sum_{k} b(n + k)`
+   for every $`n`, passing finite partial-sum bounds to the limit via
+   {name}`TauCeti.eLpNorm_ennreal_le_of_ae_tendsto`.
+3. {forward}`TauCeti.exists_tendsto_eLpNorm_edist_of_tendsto_bound` and its seminormed-group
+   specialization {forward}`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound` deduce $`L^p`
+   convergence under a merely vanishing Cauchy modulus $`B N \to 0`, with the rate $`B(N)` past
+   index $`N`, by extracting a subsequence with geometrically small jumps and passing the $`L^p`
+   Cauchy bound to the almost-everywhere limit.
+4. {forward}`TauCeti.ae_tendsto_of_tsum_eLpNorm_sub_ne_top` turns summable $`L^p` distances to a
+   function into almost-everywhere convergence to it, for every $`1 \le p`.
+5. {forward}`TauCeti.ae_eq_zero_of_tendsto_of_eLpNorm_le` identifies an almost-everywhere limit of
+   functions whose $`L^p` seminorms tend to zero with $`0`.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_edist_le_tsum` — a chain of `Z`-valued functions with summable
-  consecutive `Lᵖ` jumps converges almost everywhere and in `Lᵖ`, with the tail bound.
-* `TauCeti.exists_tendsto_eLpNorm_edist_of_tendsto_bound` — a `Z`-valued sequence with an `Lᵖ`
-  Cauchy modulus tending to zero converges in `Lᵖ` to a strongly measurable function, within the
-  modulus.
-* `TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound` — the seminormed-group specialization
-  for `eLpNorm (f n - g) p μ`.
-* `TauCeti.ae_tendsto_of_tsum_eLpNorm_sub_ne_top` — summable `Lᵖ` distances to `g` give
-  almost-everywhere convergence to `g`.
-* `TauCeti.ae_eq_zero_of_tendsto_of_eLpNorm_le` — Fatou's lemma for `Lᵖ` approximation: an
-  almost-everywhere limit of `Lᵖ`-null sequences vanishes almost everywhere.
+* {forward}`TauCeti.exists_eLpNorm_edist_le_tsum` — a chain of $`Z`-valued functions with summable
+  consecutive $`L^p` jumps converges almost everywhere and in $`L^p`, with the tail bound.
+* {forward}`TauCeti.exists_tendsto_eLpNorm_edist_of_tendsto_bound` — a $`Z`-valued sequence with an
+  $`L^p` Cauchy modulus tending to zero converges in $`L^p` to a strongly measurable function,
+  within the modulus.
+* {forward}`TauCeti.exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound` — the seminormed-group
+  specialization for $`\operatorname{eLpNorm}(f(n) - g, p, \mu)`.
+* {forward}`TauCeti.ae_tendsto_of_tsum_eLpNorm_sub_ne_top` — summable $`L^p` distances to $`g` give
+  almost-everywhere convergence to $`g`.
+* {forward}`TauCeti.ae_eq_zero_of_tendsto_of_eLpNorm_le` — Fatou's lemma for $`L^p` approximation:
+  an almost-everywhere limit of $`L^p`-null sequences vanishes almost everywhere.
 -/
 
 public section
@@ -68,10 +74,11 @@ namespace TauCeti
 
 variable {α Z E : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
 
-/-- **Almost-everywhere summability from summable `Lᵖ` bounds.** For `1 ≤ p` (including `p = ∞`),
-if the `Lᵖ` seminorms of a countable family of `[0, ∞]`-valued functions are bounded by a summable
-family `b`, then the pointwise sum of the family is finite almost everywhere. No measurability of
-the functions is needed: the finite `Lᵖ` bounds make each of them a.e. strongly measurable. -/
+/-- *Almost-everywhere summability from summable $`L^p` bounds.* For $`1 \le p` (including
+$`p = \infty`), if the $`L^p` seminorms of a countable family of $`[0, \infty]`-valued functions are
+bounded by a summable family {lean}`b`, then the pointwise sum of the family is finite almost
+everywhere. No measurability of the functions is needed: the finite $`L^p` bounds make each of them
+a.e. strongly measurable. -/
 theorem ae_tsum_lt_top_of_eLpNorm_le (hp : 1 ≤ p) {ι : Type*} [Countable ι]
     {d : ι → α → ℝ≥0∞} {b : ι → ℝ≥0∞} (hb : ∑' i, b i ≠ ∞) (hd : ∀ i, eLpNorm (d i) p μ ≤ b i) :
     ∀ᵐ x ∂μ, ∑' i, d i x < ∞ := by
@@ -81,11 +88,12 @@ theorem ae_tsum_lt_top_of_eLpNorm_le (hp : 1 ≤ p) {ι : Type*} [Countable ι]
   exact ae_lt_top_of_eLpNorm_ne_top (zero_lt_one.trans_le hp).ne'
     (ne_top_of_le_ne_top hb ((eLpNorm_tsum_le hmeas hp).trans (tsum_le_tsum hd)))
 
-/-- **Almost-everywhere summability from `Lᵖ` bounds for `0 < p ≤ 1`.** For `0 < p ≤ 1`, if the
-`Lᵖ` seminorms of a countable family of `[0, ∞]`-valued functions are bounded by a family `b` whose
-`p`-th powers are summable, then the pointwise sum of the family is finite almost everywhere. For
-`p < 1`, summability of `b` itself, as in `TauCeti.ae_tsum_lt_top_of_eLpNorm_le`, is not enough. No
-measurability of the functions is needed. -/
+/-- *Almost-everywhere summability from $`L^p` bounds for $`0 < p \le 1`.* For $`0 < p \le 1`, if
+the $`L^p` seminorms of a countable family of $`[0, \infty]`-valued functions are bounded by a
+family {lean}`b` whose {lean}`p`-th powers are summable, then the pointwise sum of the family is
+finite almost everywhere. For $`p < 1`, summability of {lean}`b` itself, as in
+{name}`TauCeti.ae_tsum_lt_top_of_eLpNorm_le`, is not enough. No measurability of the functions is
+needed. -/
 theorem ae_tsum_lt_top_of_eLpNorm_le_of_le_one (hp0 : p ≠ 0) (hp1 : p ≤ 1) {ι : Type*}
     [Countable ι] {d : ι → α → ℝ≥0∞} {b : ι → ℝ≥0∞} (hb : ∑' i, b i ^ p.toReal ≠ ∞)
     (hd : ∀ i, eLpNorm (d i) p μ ≤ b i) :
@@ -109,10 +117,10 @@ theorem ae_tsum_lt_top_of_eLpNorm_le_of_le_one (hp0 : p ≠ 0) (hp1 : p ≤ 1) {
   rw [ENNReal.le_rpow_inv_iff hq]
   exact (ENNReal.rpow_sum_le_sum_rpow _ _ hq hq1).trans (sum_le_tsum s)
 
-/-- **Almost-everywhere summability from geometric `Lᵖ` bounds.** For every exponent `p ≠ 0`
-(including `p = ∞`) and every `r < 1`, if the `Lᵖ` seminorm of the `n`-th term of a sequence of
-`[0, ∞]`-valued functions is at most `r ^ n`, then the pointwise sum of the sequence is finite
-almost everywhere. -/
+/-- *Almost-everywhere summability from geometric $`L^p` bounds.* For every exponent $`p \ne 0`
+(including $`p = \infty`) and every $`r < 1`, if the $`L^p` seminorm of the $`n`-th term of a
+sequence of $`[0, \infty]`-valued functions is at most $`r^n`, then the pointwise sum of the
+sequence is finite almost everywhere. -/
 theorem ae_tsum_lt_top_of_eLpNorm_le_pow (hp0 : p ≠ 0) {d : ℕ → α → ℝ≥0∞} {r : ℝ≥0∞}
     (hr : r < 1) (hd : ∀ n, eLpNorm (d n) p μ ≤ r ^ n) :
     ∀ᵐ x ∂μ, ∑' n, d n x < ∞ := by
@@ -128,11 +136,13 @@ section PseudoEMetricSpace
 
 variable [PseudoEMetricSpace Z]
 
-/-- **Metric-valued `Lᵖ` chain completeness.** For `1 ≤ p` (including `p = ∞`) and a complete
-pseudo-extended-metric target `Z` (with no global separability assumption), if consecutive `Lᵖ`
-discrepancies of a sequence `f` of a.e. strongly measurable functions are bounded by a summable
-sequence `b`, then `f` converges almost everywhere to a strongly measurable limit `g` satisfying
-the tail bound `eLpNorm (fun x ↦ edist (f n x) (g x)) p μ ≤ ∑' k, b (n + k)` for every `n`. -/
+/-- *Metric-valued $`L^p` chain completeness.* For $`1 \le p` (including $`p = \infty`) and a
+complete pseudo-extended-metric target {lean}`Z` (with no global separability assumption), if
+consecutive $`L^p` discrepancies of a sequence {lean}`f` of a.e. strongly measurable functions are
+bounded by a summable sequence {lean}`b`, then {lean}`f` converges almost everywhere to a strongly
+measurable limit $`g` satisfying the tail bound
+$`\operatorname{eLpNorm}(x \mapsto \operatorname{edist}(f(n, x), g(x)), p, \mu) \le \sum_{k} b(n + k)`
+for every $`n`. -/
 theorem exists_eLpNorm_edist_le_tsum [CompleteSpace Z] (hp : 1 ≤ p) {f : ℕ → α → Z}
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) {b : ℕ → ℝ≥0∞} (hb : ∑' n, b n ≠ ∞)
     (hjump : ∀ n, eLpNorm (fun x ↦ edist (f n x) (f (n + 1) x)) p μ ≤ b n) :
@@ -160,11 +170,11 @@ theorem exists_eLpNorm_edist_le_tsum [CompleteSpace Z] (hp : 1 ≤ p) {f : ℕ �
       _ ≤ ∑ k ∈ Finset.range N, b (n + k) := Finset.sum_le_sum fun k _ ↦ hjump (n + k)
       _ ≤ ∑' k, b (n + k) := sum_le_tsum _
 
-/-- **Completeness of metric `Lᵖ` discrepancies under a vanishing Cauchy modulus.** For every
-exponent `p` and a complete pseudo-extended-metric target `Z`, a sequence of functions infinitely
-many of which are a.e. strongly measurable, whose terms of index at least `N` have `Lᵖ` discrepancy
-at most `B N`, where `B N → 0`, converges in `Lᵖ` to a strongly measurable function `g`, and every
-term of index at least `N` lies within `B N` of `g` in `Lᵖ`. -/
+/-- *Completeness of metric $`L^p` discrepancies under a vanishing Cauchy modulus.* For every
+exponent {lean}`p` and a complete pseudo-extended-metric target {lean}`Z`, a sequence of functions
+infinitely many of which are a.e. strongly measurable, whose terms of index at least $`N` have
+$`L^p` discrepancy at most $`B(N)`, where $`B N \to 0`, converges in $`L^p` to a strongly measurable
+function $`g`, and every term of index at least $`N` lies within $`B(N)` of $`g` in $`L^p`. -/
 theorem exists_tendsto_eLpNorm_edist_of_tendsto_bound [CompleteSpace Z] {f : ℕ → α → Z}
     (hf : ∃ᶠ n in atTop, AEStronglyMeasurable (f n) μ) {B : ℕ → ℝ≥0∞}
     (hB : Tendsto B atTop (𝓝 0))
@@ -219,15 +229,15 @@ theorem exists_tendsto_eLpNorm_edist_of_tendsto_bound [CompleteSpace Z] {f : ℕ
 
 end PseudoEMetricSpace
 
-/-- **Completeness of the `Lᵖ` seminorm under a vanishing Cauchy modulus.** For every exponent
-`p`, a sequence of functions into a complete seminormed additive group that is a topological group
-(for instance any complete seminormed commutative group), infinitely many of which are a.e.
-strongly measurable, whose terms of index at least `N` are within `B N` of each other in `Lᵖ`, where
-`B N → 0`, converges in `Lᵖ` to a strongly measurable function `g`, and every term of index at least
-`N` lies within `B N` of `g` in `Lᵖ`.
+/-- *Completeness of the $`L^p` seminorm under a vanishing Cauchy modulus.* For every exponent
+{lean}`p`, a sequence of functions into a complete seminormed additive group that is a topological
+group (for instance any complete seminormed commutative group), infinitely many of which are a.e.
+strongly measurable, whose terms of index at least $`N` are within $`B(N)` of each other in $`L^p`,
+where $`B N \to 0`, converges in $`L^p` to a strongly measurable function $`g`, and every term of
+index at least $`N` lies within $`B(N)` of $`g` in $`L^p`.
 
-Unlike `MeasureTheory.Lp.cauchy_complete_eLpNorm`, the modulus need not be summable and the terms
-need not lie in `Lᵖ`. -/
+Unlike {name}`MeasureTheory.Lp.cauchy_complete_eLpNorm`, the modulus need not be summable and the
+terms need not lie in $`L^p`. -/
 theorem exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound [SeminormedAddGroup E]
     [IsTopologicalAddGroup E] [CompleteSpace E] {f : ℕ → α → E}
     (hf : ∃ᶠ n in atTop, AEStronglyMeasurable (f n) μ) {B : ℕ → ℝ≥0∞}
@@ -260,10 +270,10 @@ theorem exists_tendsto_eLpNorm_of_tendsto_eLpNorm_bound [SeminormedAddGroup E]
   exact ⟨-h, hh.neg, hbound', tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hB
     (fun _ ↦ zero_le) fun n ↦ hbound' n n le_rfl⟩
 
-/-- **Almost-everywhere convergence from summable `Lᵖ` distances.** For `1 ≤ p` (including
-`p = ∞`), if the `Lᵖ` distances from `f n` to `g` are summable, then `f n → g` almost everywhere.
-This is the step of the Riesz–Fischer theorem that turns `Lᵖ` convergence at a summable rate into
-pointwise convergence without passing to a subsequence. -/
+/-- *Almost-everywhere convergence from summable $`L^p` distances.* For $`1 \le p` (including
+$`p = \infty`), if the $`L^p` distances from $`f(n)` to {lean}`g` are summable, then $`f n \to g`
+almost everywhere. This is the step of the Riesz–Fischer theorem that turns $`L^p` convergence at a
+summable rate into pointwise convergence without passing to a subsequence. -/
 theorem ae_tendsto_of_tsum_eLpNorm_sub_ne_top [SeminormedAddCommGroup E] (hp : 1 ≤ p)
     {f : ℕ → α → E} {g : α → E} (hf : ∀ n, AEStronglyMeasurable (f n) μ)
     (hg : AEStronglyMeasurable g μ) (h : ∑' n, eLpNorm (f n - g) p μ ≠ ∞) :
@@ -273,10 +283,10 @@ theorem ae_tendsto_of_tsum_eLpNorm_sub_ne_top [SeminormedAddCommGroup E] (hp : 1
   rw [tendsto_iff_edist_tendsto_0]
   simpa only [eDist_eq_eNorm_sub] using ENNReal.tendsto_atTop_zero_of_tsum_ne_top hx.ne
 
-/-- **Fatou's lemma for `Lᵖ` approximation.** For `p ≠ 0`, if `g n → g₀` almost everywhere and the
-`Lᵖ` seminorms of `g n` are bounded by a sequence tending to `0`, then `g₀ = 0` almost everywhere.
-No measurability is assumed: the bounds are eventually finite, which makes the tail of the sequence,
-and hence its limit, a.e. strongly measurable. -/
+/-- *Fatou's lemma for $`L^p` approximation.* For $`p \ne 0`, if $`g n \to g_0` almost everywhere
+and the $`L^p` seminorms of $`g(n)` are bounded by a sequence tending to $`0`, then $`g_0 = 0`
+almost everywhere. No measurability is assumed: the bounds are eventually finite, which makes the
+tail of the sequence, and hence its limit, a.e. strongly measurable. -/
 theorem ae_eq_zero_of_tendsto_of_eLpNorm_le [NormedAddGroup E] {g : ℕ → α → E} {g₀ : α → E}
     {c : ℕ → ℝ≥0∞} (hp : p ≠ 0) (hlim : ∀ᵐ x ∂μ, Tendsto (fun n ↦ g n x) atTop (𝓝 (g₀ x)))
     (hgc : ∀ n, eLpNorm (g n) p μ ≤ c n) (hc : Tendsto c atTop (𝓝 0)) :

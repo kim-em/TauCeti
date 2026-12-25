@@ -7,34 +7,37 @@ module
 
 public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 public import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local convergence of mollifications after zero extension
 
-For a subset `t ⊆ s` of a null-measurable set `s` in a finite-dimensional real normed space,
-extend an `Lᵖ(s)` function by zero to the ambient space,
-average it against a normalized smooth bump, and restrict the result to `t`. As the radius
-shrinks, this converges in `Lᵖ(t)` to the original function restricted to `t` whenever
-`1 ≤ p < ∞`. The result applies to every Banach-valued field, including all weak derivative
-fields of a Sobolev function, and requires no regularity of the boundary of `s`.
+For a subset $`t \subseteq s` of a null-measurable set $`s` in a finite-dimensional real normed
+space, extend an $`L^p(s)` function by zero to the ambient space, average it against a normalized
+smooth bump, and restrict the result to $`t`. As the radius shrinks, this converges in $`L^p(t)` to
+the original function restricted to $`t` whenever $`1 \le p < \infty`. The result applies to every
+Banach-valued field, including all weak derivative fields of a Sobolev function, and requires no
+regularity of the boundary of $`s`.
 
 This is the local form of the strong approximate-identity theorem. It does not assert that
 the zero extension is weakly differentiable across the boundary.
 
-The zero-extension convolution is also identified almost everywhere with the abstract `Lᵖ`
-average.  Thus the same mollification can be used through its norm-convergent `Lᵖ` class or
+The zero-extension convolution is also identified almost everywhere with the abstract $`L^p`
+average.  Thus the same mollification can be used through its norm-convergent $`L^p` class or
 through its smooth pointwise representative.
 
 ## Main declarations
 
-* `TauCeti.normedBumpLp_extendByZero_ae_eq_convolution`: the abstract mollification of a zero
-  extension has the classical convolution as a representative.
-* `TauCeti.tendsto_normedBumpLp_extendByZero_restrict`: zero-extension mollifications converge
-  locally in `Lᵖ`.
+* {forward}`TauCeti.normedBumpLp_extendByZero_ae_eq_convolution`: the abstract mollification of a
+  zero extension has the classical convolution as a representative.
+* {forward}`TauCeti.tendsto_normedBumpLp_extendByZero_restrict`: zero-extension mollifications
+  converge locally in $`L^p`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1.
 -/
 
 public section
@@ -57,7 +60,7 @@ local instance : (mu.restrict (univ : Set E)).IsAddHaarMeasure := by
 
 omit [CompleteSpace F] in
 /-- Mollifying a zero extension is represented almost everywhere by convolving the pointwise
-zero extension with the normalized bump.  This identifies the abstract `Lᵖ` average used for
+zero extension with the normalized bump.  This identifies the abstract $`L^p` average used for
 norm convergence with the classical smooth convolution used for differentiation. -/
 theorem normedBumpLp_extendByZero_ae_eq_convolution (hp : p ≠ ∞)
     (phi : ContDiffBump (0 : E)) (hs : NullMeasurableSet s mu)
@@ -77,8 +80,8 @@ theorem normedBumpLp_extendByZero_ae_eq_convolution (hp : p ≠ ∞)
   rw [← hext]
   simpa only [f₀] using normedBumpLp_ae_eq_convolution hp phi hf₀
 
-/-- Zero-extend an `Lᵖ(s)` field, mollify it, and restrict to `t ⊆ s`. For `p < ∞`, this
-converges in `Lᵖ(t)` to the original field restricted to `t`. -/
+/-- Zero-extend an $`L^p(s)` field, mollify it, and restrict to $`t \subseteq s`. For $`p < \infty`,
+this converges in $`L^p(t)` to the original field restricted to {lean}`t`. -/
 theorem tendsto_normedBumpLp_extendByZero_restrict (hp : p ≠ ∞)
     (hs : NullMeasurableSet s mu) (hts : t ⊆ s)
     {I : Type*} {l : Filter I} {phi : I → ContDiffBump (0 : E)}

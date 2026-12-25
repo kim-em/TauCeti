@@ -14,80 +14,95 @@ import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fubini's theorem for Bochner spaces
 
-For a finite exponent `1 ≤ p < ∞`, an arbitrary measure `μ` on `α` and a σ-finite measure `ν` on
-`β`, a function of two variables in `Lᵖ(μ ⊗ ν; E)` is the same thing as a function of the first
-variable with values in `Lᵖ(ν; E)`:
+For a finite exponent $`1 \le p < \infty`, an arbitrary measure $`\mu` on $`\alpha` and a σ-finite
+measure $`\nu` on $`\beta`, a function of two variables in $`L^p(\mu \otimes \nu; E)` is the same
+thing as a function of the first variable with values in $`L^p(\nu; E)`:
 
-`Lᵖ(μ ⊗ ν; E) ≃ Lᵖ(μ; Lᵖ(ν; E))`, `F ↦ (s ↦ [F (s, ·)])`.
+$`L^p(\mu \otimes \nu; E) \simeq L^p(\mu; L^p(\nu; E))`, $`F \mapsto (s \mapsto [F (s, \cdot)])`.
 
-The map sends `F` to the class of its sections. It is a linear isometry, onto when `E` is
-complete, and it sends the class of the indicator of a rectangle `A ×ˢ B` with value `x` to the
-class of the indicator of `A` with value the class of the indicator of `B` with value `x`.
+The map sends $`F` to the class of its sections. It is a linear isometry, onto when $`E` is
+complete, and it sends the class of the indicator of a rectangle {forward_lean}`A ×ˢ B` with value
+$`x` to the class of the indicator of $`A` with value the class of the indicator of $`B` with value
+$`x`.
 
-The section of a function `f : α × β → E` at `s` is recorded as an element of `Lᵖ(ν; E)` by
-`MeasureTheory.curryLp p ν f s`, with the junk value `0` when the section is not in `Lᵖ(ν; E)`.
-The essential point is that `s ↦ curryLp p ν f s` is almost everywhere strongly measurable as an
-`Lᵖ(ν; E)`-valued function as soon as `f ∈ Lᵖ(μ ⊗ ν; E)`
-(`MeasureTheory.MemLp.aestronglyMeasurable_curryLp`); its norm is then the iterated norm of `f`,
-which is the norm of `f` by Tonelli's theorem (`TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm`).
+The section of a function $`f : \alpha \times \beta \to E` at $`s` is recorded as an element of
+$`L^p(\nu; E)` by $`\operatorname{curryLp}(p, \nu, f, s)`, with the junk value $`0` when the section
+is not in $`L^p(\nu; E)`. The essential point is that
+$`s \mapsto \operatorname{curryLp}(p, \nu, f, s)` is almost everywhere strongly measurable as an
+$`L^p(\nu; E)`-valued function as soon as $`f \in L^p(\mu \otimes \nu; E)`
+({forward}`MeasureTheory.MemLp.aestronglyMeasurable_curryLp`); its norm is then the iterated norm of
+$`f`, which is the norm of $`f` by Tonelli's theorem
+({name}`TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm`).
 
-The measurability is proved first for indicators of measurable sets. On a set `S` of finite
-`ν`-measure, the sets `A ⊆ α × β` for which `s ↦ [𝟙_{A_s ∩ S} x]` is strongly measurable contain
-the measurable rectangles and are closed under complements and countable disjoint unions, so they
-are all measurable sets by the π-λ theorem. An exhaustion of `β` by such sets `S` removes the
-truncation. The general case follows by approximation in `Lᵖ(μ ⊗ ν; E)`: convergence in
-`Lᵖ(μ ⊗ ν; E)` is convergence of the section classes in `Lᵖ(μ; Lᵖ(ν; E))`, hence almost
-everywhere along a subsequence.
+The measurability is proved first for indicators of measurable sets. On a set $`S` of finite
+$`\nu`-measure, the sets $`A \subseteq \alpha \times \beta` for which
+$`s \mapsto [𝟙_{A_s \cap S} x]` is strongly measurable contain the measurable rectangles and are
+closed under complements and countable disjoint unions, so they are all measurable sets by the π-λ
+theorem. An exhaustion of $`\beta` by such sets $`S` removes the truncation. The general case
+follows by approximation in $`L^p(\mu \otimes \nu; E)`: convergence in $`L^p(\mu \otimes \nu; E)` is
+convergence of the section classes in $`L^p(\mu; L^p(\nu; E))`, hence almost everywhere along a
+subsequence.
 
-Surjectivity follows from density of simple functions in `Lᵖ(μ; Lᵖ(ν; E))`: the image of the
-isometry is closed when `E` is complete, and it contains the classes `𝟙_A c` with
-`c ∈ Lᵖ(ν; E)`, namely the images of `(s, t) ↦ 𝟙_A(s) c(t)`.
+Surjectivity follows from density of simple functions in $`L^p(\mu; L^p(\nu; E))`: the image of the
+isometry is closed when $`E` is complete, and it contains the classes $`𝟙_A c` with
+$`c \in L^p(\nu; E)`, namely the images of $`(s, t) \mapsto 𝟙_A(s) c(t)`.
 
 The isometry and its inverse are determined by their rectangle formulas. The rectangle tensors
-`𝟙_A (𝟙_B x)`, for measurable sets `A` and `B` of finite measure, span a dense subspace of
-`Lᵖ(μ; Lᵖ(ν; E))` (`TauCeti.dense_span_indicatorConstLp_indicatorConstLp`). Pulling this back
-along the isometry shows that the indicator classes of the rectangles `A ×ˢ B` span a dense
-subspace of `Lᵖ(μ ⊗ ν; E)`, for arbitrary `μ` and any normed space `E`. So each map is the unique
-continuous linear map with its rectangle formula.
+$`𝟙_A (𝟙_B x)`, for measurable sets $`A` and $`B` of finite measure, span a dense subspace of
+$`L^p(\mu; L^p(\nu; E))` ({name}`TauCeti.dense_span_indicatorConstLp_indicatorConstLp`). Pulling
+this back along the isometry shows that the indicator classes of the rectangles
+{forward_lean}`A ×ˢ B` span a dense subspace of $`L^p(\mu \otimes \nu; E)`, for arbitrary $`\mu` and
+any normed space $`E`. So each map is the unique continuous linear map with its rectangle formula.
 
 ## Main definitions and results
 
-* `MeasureTheory.curryLp p ν f s`: the class in `Lᵖ(ν; E)` of the section `f (s, ·)`.
-* `MeasureTheory.curryLp_indicator`, `MeasureTheory.curryLp_indicator_prod_univ`: the section
-  classes of the indicator `𝟙_A c` of a set with finite sections, and of `(s, t) ↦ 𝟙_A(s) g(t)`.
-* `MeasureTheory.MemLp.aestronglyMeasurable_curryLp`, `MeasureTheory.MemLp.memLp_curryLp`,
-  `MeasureTheory.MemLp.eLpNorm_curryLp`: for `f ∈ Lᵖ(μ ⊗ ν; E)` the section classes form an
-  element of `Lᵖ(μ; Lᵖ(ν; E))` with the same norm.
-* `MeasureTheory.Lp.curryₗᵢ`: the linear isometry `Lᵖ(μ ⊗ ν; E) → Lᵖ(μ; Lᵖ(ν; E))`, with the
-  section formula `MeasureTheory.Lp.ae_ae_curryₗᵢ_apply` and the rectangle formula
-  `MeasureTheory.Lp.curryₗᵢ_indicatorConstLp_prod`.
-* `MeasureTheory.Lp.curryₗᵢ_prodMul_ae_eq`: `Lp.curryₗᵢ` sends the pointwise product
-  `(x, y) ↦ F x * G y` of `Lᵖ` functions with values in a normed ring to `x ↦ F x • G`.
-* `MeasureTheory.Lp.curryEquiv`: for complete `E`, the linear isometric equivalence
-  `Lᵖ(μ ⊗ ν; E) ≃ Lᵖ(μ; Lᵖ(ν; E))`, with the section formula for its inverse
-  `MeasureTheory.Lp.ae_ae_curryEquiv_symm_apply` and the rectangle formula for its inverse
-  `MeasureTheory.Lp.curryEquiv_symm_indicatorConstLp`.
-* `MeasureTheory.Lp.dense_span_indicatorConstLp_prod`,
-  `MeasureTheory.Lp.continuousLinearMap_ext_indicatorConstLp_prod`: the indicator classes of
-  rectangles with measurable sides of finite measure span a dense subspace of `Lᵖ(μ ⊗ ν; E)`, so
-  continuous linear maps agreeing on them are equal.
-* `MeasureTheory.Lp.eq_curryₗᵢ_of_indicatorConstLp_prod`,
-  `MeasureTheory.Lp.eq_curryEquiv_symm_of_indicatorConstLp_indicatorConstLp`: uniqueness of
-  `Lp.curryₗᵢ` and of the inverse of `Lp.curryEquiv` as continuous linear maps with the
+* $`\operatorname{curryLp}(p, \nu, f, s)`: the class in $`L^p(\nu; E)` of the section
+  $`f (s, \cdot)`.
+* {forward}`MeasureTheory.curryLp_indicator`, {forward}`MeasureTheory.curryLp_indicator_prod_univ`:
+  the section classes of the indicator $`𝟙_A c` of a set with finite sections, and of
+  $`(s, t) \mapsto 𝟙_A(s) g(t)`.
+* {forward}`MeasureTheory.MemLp.aestronglyMeasurable_curryLp`,
+  {forward}`MeasureTheory.MemLp.memLp_curryLp`, {forward}`MeasureTheory.MemLp.eLpNorm_curryLp`: for
+  $`f \in L^p(\mu \otimes \nu; E)` the section classes form an element of $`L^p(\mu; L^p(\nu; E))`
+  with the same norm.
+* {forward}`MeasureTheory.Lp.curryₗᵢ`: the linear isometry
+  $`L^p(\mu \otimes \nu; E) \to L^p(\mu; L^p(\nu; E))`, with the section formula
+  {forward}`MeasureTheory.Lp.ae_ae_curryₗᵢ_apply` and the rectangle formula
+  {forward}`MeasureTheory.Lp.curryₗᵢ_indicatorConstLp_prod`.
+* {forward}`MeasureTheory.Lp.curryₗᵢ_prodMul_ae_eq`:
+  {forward (full := MeasureTheory.Lp.curryₗᵢ)}`Lp.curryₗᵢ` sends the pointwise product
+  $`(x, y) \mapsto F(x) G(y)` of $`L^p` functions with values in a normed ring to
+  $`x \mapsto F x \cdot G`.
+* {forward}`MeasureTheory.Lp.curryEquiv`: for complete $`E`, the linear isometric equivalence
+  $`L^p(\mu \otimes \nu; E) \simeq L^p(\mu; L^p(\nu; E))`, with the section formula for its inverse
+  {forward}`MeasureTheory.Lp.ae_ae_curryEquiv_symm_apply` and the rectangle formula for its inverse
+  {forward}`MeasureTheory.Lp.curryEquiv_symm_indicatorConstLp`.
+* {forward}`MeasureTheory.Lp.dense_span_indicatorConstLp_prod`,
+  {forward}`MeasureTheory.Lp.continuousLinearMap_ext_indicatorConstLp_prod`: the indicator classes
+  of rectangles with measurable sides of finite measure span a dense subspace of
+  $`L^p(\mu \otimes \nu; E)`, so continuous linear maps agreeing on them are equal.
+* {forward}`MeasureTheory.Lp.eq_curryₗᵢ_of_indicatorConstLp_prod`,
+  {forward}`MeasureTheory.Lp.eq_curryEquiv_symm_of_indicatorConstLp_indicatorConstLp`: uniqueness of
+  {forward (full := MeasureTheory.Lp.curryₗᵢ)}`Lp.curryₗᵢ` and of the inverse of
+  {forward (full := MeasureTheory.Lp.curryEquiv)}`Lp.curryEquiv` as continuous linear maps with the
   rectangle formula.
-* `MeasureTheory.MemLp.exists_memLp_prod_ae_ae_eq`: a function in `Lᵖ(μ; Lᵖ(ν; E))` with values
-  represented by functions `g x` comes from a function in `Lᵖ(μ ⊗ ν; E)` with sections `g x`.
-* `MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_prod_ae_ae_eq`: an a.e. strongly
-  measurable family of `Lᵖ` functions over an s-finite measure has a jointly strongly measurable
-  representative, even without integrability in the parameter.
+* {forward}`MeasureTheory.MemLp.exists_memLp_prod_ae_ae_eq`: a function in $`L^p(\mu; L^p(\nu; E))`
+  with values represented by functions $`g(x)` comes from a function in $`L^p(\mu \otimes \nu; E)`
+  with sections $`g(x)`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_prod_ae_ae_eq`: an a.e.
+  strongly measurable family of $`L^p` functions over an s-finite measure has a jointly strongly
+  measurable representative, even without integrability in the parameter.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Proposition 1.2.24.
 -/
 
@@ -106,29 +121,29 @@ variable {α β E : Type*} [MeasurableSpace β] {ν : Measure β} [NormedAddComm
 
 section Basic
 
-/-- The class in `Lᵖ(ν; E)` of the section `y ↦ f (x, y)` of a function `f : α × β → E`, or `0`
-when this section is not in `Lᵖ(ν; E)`. -/
+/-- The class in $`L^p(\nu; E)` of the section $`y \mapsto f (x, y)` of a function
+$`f : \alpha \times \beta \to E`, or $`0` when this section is not in $`L^p(\nu; E)`. -/
 def curryLp (p : ℝ≥0∞) (ν : Measure β) (f : α × β → E) (x : α) : Lp E p ν :=
   open Classical in
   if h : MemLp (fun y ↦ f (x, y)) p ν then h.toLp _ else 0
 
-/-- A section in `Lᵖ(ν; E)` is sent to its class. -/
+/-- A section in $`L^p(\nu; E)` is sent to its class. -/
 theorem curryLp_of_memLp {f : α × β → E} {x : α} (h : MemLp (fun y ↦ f (x, y)) p ν) :
     curryLp p ν f x = h.toLp _ := by
   simp [curryLp, h]
 
-/-- A section outside `Lᵖ(ν; E)` is sent to `0`. -/
+/-- A section outside $`L^p(\nu; E)` is sent to $`0`. -/
 theorem curryLp_of_not_memLp {f : α × β → E} {x : α} (h : ¬MemLp (fun y ↦ f (x, y)) p ν) :
     curryLp p ν f x = 0 := by
   simp [curryLp, h]
 
-/-- A section in `Lᵖ(ν; E)` is represented by its class. -/
+/-- A section in $`L^p(\nu; E)` is represented by its class. -/
 theorem coeFn_curryLp {f : α × β → E} {x : α} (h : MemLp (fun y ↦ f (x, y)) p ν) :
     curryLp p ν f x =ᵐ[ν] fun y ↦ f (x, y) := by
   rw [curryLp_of_memLp h]
   exact h.coeFn_toLp
 
-/-- The class of a section only depends on the section up to `ν`-null sets. -/
+/-- The class of a section only depends on the section up to {lean}`ν`-null sets. -/
 theorem curryLp_congr {f g : α × β → E} {x : α}
     (h : (fun y ↦ f (x, y)) =ᵐ[ν] fun y ↦ g (x, y)) : curryLp p ν f x = curryLp p ν g x := by
   by_cases hf : MemLp (fun y ↦ f (x, y)) p ν
@@ -136,7 +151,7 @@ theorem curryLp_congr {f g : α × β → E} {x : α}
     exact MemLp.toLp_congr _ _ h
   · rw [curryLp_of_not_memLp hf, curryLp_of_not_memLp fun hg ↦ hf (hg.ae_eq h.symm)]
 
-/-- The sections of the zero function have class `0`. -/
+/-- The sections of the zero function have class $`0`. -/
 @[simp]
 theorem curryLp_zero : curryLp p ν (0 : α × β → E) = 0 := by
   ext1 x
@@ -144,7 +159,7 @@ theorem curryLp_zero : curryLp p ν (0 : α × β → E) = 0 := by
   exact MemLp.toLp_zero _
 
 /-- The class of the section of a sum is the sum of the classes when both sections are in
-`Lᵖ(ν; E)`. -/
+$`L^p(\nu; E)`. -/
 theorem curryLp_add {f g : α × β → E} {x : α} (hf : MemLp (fun y ↦ f (x, y)) p ν)
     (hg : MemLp (fun y ↦ g (x, y)) p ν) :
     curryLp p ν (f + g) x = curryLp p ν f x + curryLp p ν g x := by
@@ -152,7 +167,7 @@ theorem curryLp_add {f g : α × β → E} {x : α} (hf : MemLp (fun y ↦ f (x,
   exact MemLp.toLp_congr _ _ (.of_forall fun _ ↦ Pi.add_apply _ _ _)
 
 /-- The class of the section of a difference is the difference of the classes when both sections
-are in `Lᵖ(ν; E)`. -/
+are in $`L^p(\nu; E)`. -/
 theorem curryLp_sub {f g : α × β → E} {x : α} (hf : MemLp (fun y ↦ f (x, y)) p ν)
     (hg : MemLp (fun y ↦ g (x, y)) p ν) :
     curryLp p ν (f - g) x = curryLp p ν f x - curryLp p ν g x := by
@@ -168,25 +183,27 @@ theorem curryLp_neg (f : α × β → E) (x : α) : curryLp p ν (-f) x = -curry
     exact fun h ↦ hf (memLp_neg_iff.1 h)
 
 /-- The class of the section of a scalar multiple is the scalar multiple of the class when the
-section is in `Lᵖ(ν; E)`. -/
+section is in $`L^p(\nu; E)`. -/
 theorem curryLp_const_smul {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (c : 𝕜)
     {f : α × β → E} {x : α} (hf : MemLp (fun y ↦ f (x, y)) p ν) :
     curryLp p ν (c • f) x = c • curryLp p ν f x := by
   rw [curryLp_of_memLp (hf.const_smul c), curryLp_of_memLp hf, ← MemLp.toLp_const_smul]
   exact MemLp.toLp_congr _ _ (.of_forall fun _ ↦ Pi.smul_apply _ _ _)
 
-/-- The norm of the class of a section in `Lᵖ(ν; E)` is the `Lᵖ(ν)` seminorm of the section. -/
+/-- The norm of the class of a section in $`L^p(\nu; E)` is the $`L^p(\nu)` seminorm of the section.
+-/
 theorem eNorm_curryLp {f : α × β → E} {x : α} (h : MemLp (fun y ↦ f (x, y)) p ν) :
     ‖curryLp p ν f x‖ₑ = eLpNorm (fun y ↦ f (x, y)) p ν := by
   rw [curryLp_of_memLp h, Lp.eNorm_toLp]
 
 omit [MeasurableSpace β] in
-/-- The section at `x` of the indicator of `A ⊆ α × β` is the indicator of the section of `A`. -/
+/-- The section at {lean}`x` of the indicator of $`A \subseteq \alpha \times \beta` is the indicator
+of the section of {lean}`A`. -/
 private theorem indicator_section (A : Set (α × β)) (c : E) (x : α) :
     (fun y ↦ A.indicator (fun _ ↦ c) (x, y)) = (Prod.mk x ⁻¹' A).indicator fun _ ↦ c :=
   funext fun _ ↦ (indicator_comp_right (Prod.mk x)).symm
 
-/-- The section classes of `(x, y) ↦ 𝟙_s(x) g(y)` are `𝟙_s g`. -/
+/-- The section classes of $`(x, y) \mapsto 𝟙_s(x) g(y)` are $`𝟙_s g`. -/
 @[simp]
 theorem curryLp_indicator_prod_univ {s : Set α} (g : Lp E p ν) :
     curryLp p ν ((s ×ˢ univ).indicator fun z ↦ g z.2) = s.indicator fun _ ↦ g := by
@@ -201,8 +218,8 @@ theorem curryLp_indicator_prod_univ {s : Set α} (g : Lp E p ν) :
 
 variable [MeasurableSpace α] {μ : Measure α}
 
-/-- Functions that agree almost everywhere for `μ ⊗ ν` have almost everywhere equal section
-classes. -/
+/-- Functions that agree almost everywhere for $`\mu \otimes \nu` have almost everywhere equal
+section classes. -/
 theorem curryLp_congr_ae [SFinite ν] {f g : α × β → E} (h : f =ᵐ[μ.prod ν] g) :
     curryLp p ν f =ᵐ[μ] curryLp p ν g := by
   filter_upwards [Measure.ae_ae_of_ae_prod h] with x hx using curryLp_congr hx
@@ -213,10 +230,11 @@ section Measurability
 
 variable [MeasurableSpace α]
 
-/-- For a measurable set `A ⊆ α × β` and a measurable set `S ⊆ β` of finite measure, the class in
-`Lᵖ(ν; E)` of the indicator of the truncated section `A_x ∩ S` depends strongly measurably on `x`.
-The sets `A` with this property contain the measurable rectangles and are closed under
-complements and countable disjoint unions. -/
+/-- For a measurable set $`A \subseteq \alpha \times \beta` and a measurable set
+$`S \subseteq \beta` of finite measure, the class in $`L^p(\nu; E)` of the indicator of the
+truncated section $`A_x \cap S` depends strongly measurably on $`x`. The sets {lean}`A` with this
+property contain the measurable rectangles and are closed under complements and countable disjoint
+unions. -/
 private theorem stronglyMeasurable_indicatorConstLp_inter [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {S : Set β} (hS : MeasurableSet S) (hνS : ν S ≠ ∞) (c : E) :
     ∀ (A : Set (α × β)) (hA : MeasurableSet A), StronglyMeasurable fun x : α ↦
@@ -280,9 +298,9 @@ theorem curryLp_indicator {A : Set (α × β)} (hA : MeasurableSet A) (c : E) {x
   rw [indicator_section]
   exact indicatorConstLp_coeFn.symm
 
-/-- For a σ-finite `ν` and a measurable set `A ⊆ α × β`, the section classes of the indicator
-`𝟙_A c` form a strongly measurable function. Truncating the sections to the sets of an exhaustion
-of `β` by sets of finite measure reduces this to the finite case. -/
+/-- For a σ-finite {lean}`ν` and a measurable set $`A \subseteq \alpha \times \beta`, the section
+classes of the indicator $`𝟙_A c` form a strongly measurable function. Truncating the sections to
+the sets of an exhaustion of {lean}`β` by sets of finite measure reduces this to the finite case. -/
 private theorem stronglyMeasurable_curryLp_indicator [Fact (1 ≤ p)] (hp : p ≠ ∞) [SigmaFinite ν]
     {A : Set (α × β)} (hA : MeasurableSet A) (c : E) :
     StronglyMeasurable (curryLp p ν (A.indicator fun _ ↦ c)) := by
@@ -313,8 +331,8 @@ private theorem stronglyMeasurable_curryLp_indicator [Fact (1 ≤ p)] (hp : p �
 
 variable {μ : Measure α}
 
-/-- The `Lᵖ(ν)` distance of the section classes of two functions in `Lᵖ(μ ⊗ ν; E)` is, at almost
-every point, the `Lᵖ(ν)` seminorm of the section of their difference. -/
+/-- The $`L^p(\nu)` distance of the section classes of two functions in $`L^p(\mu \otimes \nu; E)`
+is, at almost every point, the $`L^p(\nu)` seminorm of the section of their difference. -/
 private theorem ae_dist_curryLp [Fact (1 ≤ p)] [SFinite ν] {f g : α × β → E}
     (hf : MemLp f p (μ.prod ν)) (hg : MemLp g p (μ.prod ν)) :
     ∀ᵐ x ∂μ, dist (curryLp p ν f x) (curryLp p ν g x) =
@@ -322,9 +340,10 @@ private theorem ae_dist_curryLp [Fact (1 ≤ p)] [SFinite ν] {f g : α × β �
   filter_upwards [hf.ae_memLp_prod_right, hg.ae_memLp_prod_right] with x hfx hgx
   rw [dist_eq_norm, ← curryLp_sub hfx hgx, ← toReal_eNorm, eNorm_curryLp (hfx.sub hgx)]
 
-/-- The functions in `Lᵖ(μ ⊗ ν; E)` whose section classes are almost everywhere strongly
-measurable form a closed set: convergence in `Lᵖ(μ ⊗ ν; E)` is convergence in `μ`-measure of
-the section classes, by Tonelli's theorem, hence almost everywhere along a subsequence. -/
+/-- The functions in $`L^p(\mu \otimes \nu; E)` whose section classes are almost everywhere strongly
+measurable form a closed set: convergence in $`L^p(\mu \otimes \nu; E)` is convergence in
+{lean}`μ`-measure of the section classes, by Tonelli's theorem, hence almost everywhere along a
+subsequence. -/
 private theorem isClosed_setOf_aestronglyMeasurable_curryLp [Fact (1 ≤ p)] [SFinite ν] :
     IsClosed {F : Lp E p (μ.prod ν) | AEStronglyMeasurable (curryLp p ν ⇑F) μ} := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le Fact.out).ne'
@@ -351,9 +370,9 @@ private theorem isClosed_setOf_aestronglyMeasurable_curryLp [Fact (1 ≤ p)] [SF
   simp only [hdist]
   exact hx
 
-/-- **Measurability of the section map.** For `f ∈ Lᵖ(μ ⊗ ν; E)` with `p` finite and `ν`
-σ-finite, the section classes `x ↦ [f (x, ·)]` form an almost everywhere strongly measurable
-`Lᵖ(ν; E)`-valued function. -/
+/-- *Measurability of the section map.* For $`f \in L^p(\mu \otimes \nu; E)` with {lean}`p` finite
+and {lean}`ν` σ-finite, the section classes $`x \mapsto [f (x, \cdot)]` form an almost everywhere
+strongly measurable $`L^p(\nu; E)`-valued function. -/
 theorem MemLp.aestronglyMeasurable_curryLp [Fact (1 ≤ p)] (hp : p ≠ ∞) [SigmaFinite ν]
     {f : α × β → E} (hf : MemLp f p (μ.prod ν)) :
     AEStronglyMeasurable (curryLp p ν f) μ := by
@@ -365,9 +384,9 @@ theorem MemLp.aestronglyMeasurable_curryLp [Fact (1 ≤ p)] (hp : p ≠ ∞) [Si
   filter_upwards [hf.ae_memLp_prod_right, hg.ae_memLp_prod_right] with x hfx hgx
   exact (curryLp_add hfx hgx).symm
 
-/-- **Iterated norm of the section map.** For `f ∈ Lᵖ(μ ⊗ ν; E)`, the `Lᵖ(μ)` seminorm of the
-section classes `x ↦ [f (x, ·)]` is the `Lᵖ(μ ⊗ ν)` seminorm of `f`, provided the section
-classes are almost everywhere strongly measurable. -/
+/-- *Iterated norm of the section map.* For $`f \in L^p(\mu \otimes \nu; E)`, the $`L^p(\mu)`
+seminorm of the section classes $`x \mapsto [f (x, \cdot)]` is the $`L^p(\mu \otimes \nu)` seminorm
+of {lean}`f`, provided the section classes are almost everywhere strongly measurable. -/
 theorem MemLp.eLpNorm_curryLp [Fact (1 ≤ p)] [SFinite ν] {f : α × β → E} (hf : MemLp f p (μ.prod ν))
     (hmeas : AEStronglyMeasurable (curryLp p ν f) μ) :
     eLpNorm (curryLp p ν f) p μ = eLpNorm f p (μ.prod ν) := by
@@ -376,8 +395,8 @@ theorem MemLp.eLpNorm_curryLp [Fact (1 ≤ p)] [SFinite ν] {f : α × β → E}
   filter_upwards [hf.ae_memLp_prod_right] with x hx
   rw [eNorm_curryLp hx, eNorm_eq_self]
 
-/-- For `f ∈ Lᵖ(μ ⊗ ν; E)` with `p` finite and `ν` σ-finite, the section classes form an element
-of `Lᵖ(μ; Lᵖ(ν; E))`. -/
+/-- For $`f \in L^p(\mu \otimes \nu; E)` with {lean}`p` finite and {lean}`ν` σ-finite, the section
+classes form an element of $`L^p(\mu; L^p(\nu; E))`. -/
 theorem MemLp.memLp_curryLp [Fact (1 ≤ p)] (hp : p ≠ ∞) [SigmaFinite ν] {f : α × β → E}
     (hf : MemLp f p (μ.prod ν)) : MemLp (curryLp p ν f) p μ := by
   rw [memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne',
@@ -395,9 +414,10 @@ variable (𝕜 : Type*) {α β : Type*} (E : Type*) [MeasurableSpace α] [Measur
   (ν : Measure β)
   {p : ℝ≥0∞} [Fact (1 ≤ p)] [SigmaFinite ν]
 
-/-- **Fubini's theorem for Bochner spaces**, isometric part: for a finite exponent `p` and a
-σ-finite `ν`, sending `F ∈ Lᵖ(μ ⊗ ν; E)` to the classes of its sections `x ↦ [F (x, ·)]` is a
-linear isometry `Lᵖ(μ ⊗ ν; E) → Lᵖ(μ; Lᵖ(ν; E))`. -/
+/-- *Fubini's theorem for Bochner spaces*, isometric part: for a finite exponent {lean}`p` and a
+σ-finite {lean}`ν`, sending $`F \in L^p(\mu \otimes \nu; E)` to the classes of its sections
+$`x \mapsto [F (x, \cdot)]` is a linear isometry
+$`L^p(\mu \otimes \nu; E) \to L^p(\mu; L^p(\nu; E))`. -/
 def curryₗᵢ (hp : p ≠ ∞) : Lp E p (μ.prod ν) →ₗᵢ[𝕜] Lp (Lp E p ν) p μ where
   toFun F := ((Lp.memLp F).memLp_curryLp hp).toLp _
   map_add' F G := by
@@ -418,22 +438,23 @@ def curryₗᵢ (hp : p ≠ ∞) : Lp E p (μ.prod ν) →ₗᵢ[𝕜] Lp (Lp E 
 
 variable {E μ ν}
 
-/-- The image of `F` under `Lp.curryₗᵢ` is represented by the classes of the sections of `F`. -/
+/-- The image of {lean}`F` under {name}`Lp.curryₗᵢ` is represented by the classes of the sections of
+{lean}`F`. -/
 theorem coeFn_curryₗᵢ (hp : p ≠ ∞) (F : Lp E p (μ.prod ν)) :
     curryₗᵢ 𝕜 E μ ν hp F =ᵐ[μ] curryLp p ν F :=
   MemLp.coeFn_toLp ((Lp.memLp F).memLp_curryLp hp)
 
-/-- **Section formula.** For almost every `x`, the value of `Lp.curryₗᵢ F` at `x` is represented
-by the section `y ↦ F (x, y)`. -/
+/-- *Section formula.* For almost every $`x`, the value of {forward_lean}`Lp.curryₗᵢ F` at $`x` is
+represented by the section $`y \mapsto F (x, y)`. -/
 theorem ae_ae_curryₗᵢ_apply (hp : p ≠ ∞) (F : Lp E p (μ.prod ν)) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, curryₗᵢ 𝕜 E μ ν hp F x y = F (x, y) := by
   filter_upwards [coeFn_curryₗᵢ 𝕜 hp F, (Lp.memLp F).ae_memLp_prod_right] with x hx hFx
   rw [hx]
   exact coeFn_curryLp hFx
 
-/-- **Rectangle formula.** `Lp.curryₗᵢ` sends the class of the indicator of a rectangle `s ×ˢ t`
-with value `c` to the class of the indicator of `s` whose value is the class of the indicator of
-`t` with value `c`. -/
+/-- *Rectangle formula.* {name}`Lp.curryₗᵢ` sends the class of the indicator of a rectangle
+{lean}`s ×ˢ t` with value {lean}`c` to the class of the indicator of {lean}`s` whose value is the
+class of the indicator of {lean}`t` with value {lean}`c`. -/
 @[simp]
 theorem curryₗᵢ_indicatorConstLp_prod (hp : p ≠ ∞) {s : Set α} {t : Set β} (hs : MeasurableSet s)
     (ht : MeasurableSet t) (hμs : μ s ≠ ∞) (hνt : ν t ≠ ∞) (c : E) :
@@ -455,8 +476,8 @@ theorem curryₗᵢ_indicatorConstLp_prod (hp : p ≠ ∞) {s : Set α} {t : Set
       TauCeti.indicatorConstLp_eq_zero_iff]
     exact .inl (by rw [hsec, measure_empty])
 
-/-- Every indicator class `𝟙_s g` with `g ∈ Lᵖ(ν; E)` is in the image of `Lp.curryₗᵢ`: it is the
-image of the class of `(x, y) ↦ 𝟙_s(x) g(y)`. -/
+/-- Every indicator class $`𝟙_s g` with $`g \in L^p(\nu; E)` is in the image of {name}`Lp.curryₗᵢ`:
+it is the image of the class of $`(x, y) \mapsto 𝟙_s(x) g(y)`. -/
 private theorem indicatorConstLp_mem_range_curryₗᵢ (hp : p ≠ ∞) {s : Set α} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (g : Lp E p ν) :
     indicatorConstLp p hs hμs g ∈ range (curryₗᵢ 𝕜 E μ ν hp) := by
@@ -480,7 +501,7 @@ private theorem indicatorConstLp_mem_range_curryₗᵢ (hp : p ≠ ∞) {s : Set
     indicatorConstLp_coeFn (p := p) (hs := hs) (hμs := hμs) (c := g)] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃, curryLp_indicator_prod_univ]
 
-/-- `Lp.curryₗᵢ` is onto when `E` is complete. -/
+/-- {name}`Lp.curryₗᵢ` is onto when {lean}`E` is complete. -/
 theorem curryₗᵢ_surjective [CompleteSpace E] (hp : p ≠ ∞) :
     Function.Surjective (curryₗᵢ 𝕜 E μ ν hp) := by
   intro G
@@ -494,33 +515,34 @@ theorem curryₗᵢ_surjective [CompleteSpace E] (hp : p ≠ ∞) :
     exact ⟨F + G, by rw [map_add, hF, hG]⟩
 
 variable (E μ ν) in
-/-- **Fubini's theorem for Bochner spaces.** For a finite exponent `1 ≤ p < ∞`, a σ-finite `ν`
-and a complete `E`, sending `F ∈ Lᵖ(μ ⊗ ν; E)` to the classes of its sections
-`x ↦ [F (x, ·)]` is a linear isometric equivalence `Lᵖ(μ ⊗ ν; E) ≃ Lᵖ(μ; Lᵖ(ν; E))`. -/
+/-- *Fubini's theorem for Bochner spaces.* For a finite exponent $`1 \le p < \infty`, a σ-finite
+{lean}`ν` and a complete {lean}`E`, sending $`F \in L^p(\mu \otimes \nu; E)` to the classes of its
+sections $`x \mapsto [F (x, \cdot)]` is a linear isometric equivalence
+$`L^p(\mu \otimes \nu; E) \simeq L^p(\mu; L^p(\nu; E))`. -/
 def curryEquiv [CompleteSpace E] (hp : p ≠ ∞) : Lp E p (μ.prod ν) ≃ₗᵢ[𝕜] Lp (Lp E p ν) p μ :=
   LinearIsometryEquiv.ofSurjective (curryₗᵢ 𝕜 E μ ν hp) (curryₗᵢ_surjective 𝕜 hp)
 
-/-- `Lp.curryEquiv` acts as `Lp.curryₗᵢ`. -/
+/-- {name}`Lp.curryEquiv` acts as {name}`Lp.curryₗᵢ`. -/
 @[simp]
 theorem curryEquiv_apply [CompleteSpace E] (hp : p ≠ ∞) (F : Lp E p (μ.prod ν)) :
     curryEquiv 𝕜 E μ ν hp F = curryₗᵢ 𝕜 E μ ν hp F :=
   congrFun (LinearIsometryEquiv.coe_ofSurjective _ _) F
 
-/-- The inverse of `Lp.curryEquiv` undoes `Lp.curryₗᵢ`. -/
+/-- The inverse of {name}`Lp.curryEquiv` undoes {name}`Lp.curryₗᵢ`. -/
 @[simp]
 theorem curryEquiv_symm_curryₗᵢ [CompleteSpace E] (hp : p ≠ ∞) (F : Lp E p (μ.prod ν)) :
     (curryEquiv 𝕜 E μ ν hp).symm (curryₗᵢ 𝕜 E μ ν hp F) = F := by
   rw [← curryEquiv_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- `Lp.curryₗᵢ` undoes the inverse of `Lp.curryEquiv`. -/
+/-- {name}`Lp.curryₗᵢ` undoes the inverse of {name}`Lp.curryEquiv`. -/
 @[simp]
 theorem curryₗᵢ_curryEquiv_symm [CompleteSpace E] (hp : p ≠ ∞) (G : Lp (Lp E p ν) p μ) :
     curryₗᵢ 𝕜 E μ ν hp ((curryEquiv 𝕜 E μ ν hp).symm G) = G := by
   rw [← curryEquiv_apply, LinearIsometryEquiv.apply_symm_apply]
 
-/-- **Rectangle formula for the inverse.** The inverse of `Lp.curryEquiv` sends the class of the
-indicator of `s` whose value is the class of the indicator of `t` with value `c` to the class of
-the indicator of the rectangle `s ×ˢ t` with value `c`. -/
+/-- *Rectangle formula for the inverse.* The inverse of {name}`Lp.curryEquiv` sends the class of the
+indicator of {lean}`s` whose value is the class of the indicator of {lean}`t` with value {lean}`c`
+to the class of the indicator of the rectangle {lean}`s ×ˢ t` with value {lean}`c`. -/
 @[simp]
 theorem curryEquiv_symm_indicatorConstLp [CompleteSpace E] (hp : p ≠ ∞) {s : Set α} {t : Set β}
     (hs : MeasurableSet s) (ht : MeasurableSet t) (hμs : μ s ≠ ∞) (hνt : ν t ≠ ∞) (c : E) :
@@ -529,8 +551,8 @@ theorem curryEquiv_symm_indicatorConstLp [CompleteSpace E] (hp : p ≠ ∞) {s :
         (Measure.prod_prod_ne_top hμs hνt) c := by
   rw [← curryₗᵢ_indicatorConstLp_prod 𝕜 hp hs ht hμs hνt, curryEquiv_symm_curryₗᵢ]
 
-/-- **Section formula for the inverse.** For `G ∈ Lᵖ(μ; Lᵖ(ν; E))`, for almost every `x` the
-value `G x` is represented by the section `y ↦ (Lp.curryEquiv).symm G (x, y)`. -/
+/-- *Section formula for the inverse.* For $`G \in L^p(\mu; L^p(\nu; E))`, for almost every $`x` the
+value $`G(x)` is represented by the section $`y \mapsto \operatorname{curryEquiv}^{-1}(G)(x, y)`. -/
 theorem ae_ae_curryEquiv_symm_apply [CompleteSpace E] (hp : p ≠ ∞) (G : Lp (Lp E p ν) p μ) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, G x y = (curryEquiv 𝕜 E μ ν hp).symm G (x, y) := by
   have h := ae_ae_curryₗᵢ_apply 𝕜 hp ((curryEquiv 𝕜 E μ ν hp).symm G)
@@ -542,9 +564,10 @@ variable {𝕜 α β E : Type*} [MeasurableSpace α] [MeasurableSpace β] [Nontr
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {μ : Measure α} {ν : Measure β} {p : ℝ≥0∞}
   [Fact (1 ≤ p)] [SigmaFinite ν]
 
-/-- For a finite exponent `p`, an arbitrary `μ` and a σ-finite `ν`, the indicator classes
-`𝟙_{s ×ˢ t} c` of rectangles whose sides `s` and `t` are measurable sets of finite measure span a
-dense subspace of `Lᵖ(μ ⊗ ν; E)`. Completeness of `E` is not needed. -/
+/-- For a finite exponent {lean}`p`, an arbitrary {lean}`μ` and a σ-finite {lean}`ν`, the indicator
+classes $`𝟙_{s \times t} c` of rectangles whose sides $`s` and {lean}`t` are measurable sets of
+finite measure span a dense subspace of $`L^p(\mu \otimes \nu; E)`. Completeness of {lean}`E` is not
+needed. -/
 theorem dense_span_indicatorConstLp_prod (hp : p ≠ ∞) :
     Dense (Submodule.span 𝕜 {F : Lp E p (μ.prod ν) | ∃ (s : Set α) (t : Set β)
       (hs : MeasurableSet s) (ht : MeasurableSet t) (hμs : μ s ≠ ∞) (hνt : ν t ≠ ∞) (c : E),
@@ -563,9 +586,9 @@ theorem dense_span_indicatorConstLp_prod (hp : p ≠ ∞) :
   exact ⟨_, Submodule.subset_span ⟨s, t, hs, ht, hμs, hνt, c, rfl⟩,
     curryₗᵢ_indicatorConstLp_prod 𝕜 hp hs ht hμs hνt c⟩
 
-/-- Two continuous linear maps out of `Lᵖ(μ ⊗ ν; E)`, with `p` finite and `ν` σ-finite, that agree
-on the indicator classes `𝟙_{s ×ˢ t} c` of all rectangles whose sides are measurable sets of finite
-measure are equal. -/
+/-- Two continuous linear maps out of $`L^p(\mu \otimes \nu; E)`, with {lean}`p` finite and
+{lean}`ν` σ-finite, that agree on the indicator classes $`𝟙_{s \times t} c` of all rectangles whose
+sides are measurable sets of finite measure are equal. -/
 theorem continuousLinearMap_ext_indicatorConstLp_prod {F : Type*} [TopologicalSpace F]
     [AddCommMonoid F] [Module 𝕜 F] [T2Space F] (hp : p ≠ ∞)
     {f g : Lp E p (μ.prod ν) →L[𝕜] F}
@@ -580,9 +603,10 @@ theorem continuousLinearMap_ext_indicatorConstLp_prod {F : Type*} [TopologicalSp
     rintro _ ⟨s, t, hs, ht, hμs, hνt, c, rfl⟩
     exact h s t hs ht hμs hνt c
 
-/-- **Uniqueness in Fubini's theorem for Bochner spaces.** `Lp.curryₗᵢ` is the only continuous
-linear map `Lᵖ(μ ⊗ ν; E) → Lᵖ(μ; Lᵖ(ν; E))` sending the indicator class `𝟙_{s ×ˢ t} c` of every
-rectangle with measurable sides of finite measure to the class `𝟙_s (𝟙_t c)`. -/
+/-- *Uniqueness in Fubini's theorem for Bochner spaces.* {name}`Lp.curryₗᵢ` is the only continuous
+linear map $`L^p(\mu \otimes \nu; E) \to L^p(\mu; L^p(\nu; E))` sending the indicator class
+$`𝟙_{s \times t} c` of every rectangle with measurable sides of finite measure to the class
+$`𝟙_s (𝟙_t c)`. -/
 theorem eq_curryₗᵢ_of_indicatorConstLp_prod (hp : p ≠ ∞)
     {L : Lp E p (μ.prod ν) →L[𝕜] Lp (Lp E p ν) p μ}
     (h : ∀ (s : Set α) (t : Set β) (hs : MeasurableSet s) (ht : MeasurableSet t)
@@ -595,11 +619,11 @@ theorem eq_curryₗᵢ_of_indicatorConstLp_prod (hp : p ≠ ∞)
     rw [h, LinearIsometry.coe_toContinuousLinearMap,
       curryₗᵢ_indicatorConstLp_prod 𝕜 hp hs ht hμs hνt c]
 
-/-- **Uniqueness in Fubini's theorem for Bochner spaces**, inverse form. For complete `E`, the
-inverse of `Lp.curryEquiv` is the only continuous linear map `Lᵖ(μ; Lᵖ(ν; E)) → Lᵖ(μ ⊗ ν; E)`
-sending every rectangle tensor `𝟙_s (𝟙_t c)`, with `s` and `t` measurable sets of finite measure,
-to the indicator class `𝟙_{s ×ˢ t} c`: it is the continuous linear extension of this rectangle
-formula. -/
+/-- *Uniqueness in Fubini's theorem for Bochner spaces*, inverse form. For complete {lean}`E`, the
+inverse of {name}`Lp.curryEquiv` is the only continuous linear map
+$`L^p(\mu; L^p(\nu; E)) \to L^p(\mu \otimes \nu; E)` sending every rectangle tensor $`𝟙_s (𝟙_t c)`,
+with $`s` and $`t` measurable sets of finite measure, to the indicator class $`𝟙_{s \times t} c`: it
+is the continuous linear extension of this rectangle formula. -/
 theorem eq_curryEquiv_symm_of_indicatorConstLp_indicatorConstLp [CompleteSpace E] (hp : p ≠ ∞)
     {L : Lp (Lp E p ν) p μ →L[𝕜] Lp E p (μ.prod ν)}
     (h : ∀ (s : Set α) (t : Set β) (hs : MeasurableSet s) (ht : MeasurableSet t)
@@ -619,8 +643,9 @@ section ProdMul
 variable {𝕜 α β : Type*} [NormedRing 𝕜] [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure α} {ν : Measure β} {p : ℝ≥0∞} [Fact (1 ≤ p)] [SigmaFinite ν]
 
-/-- **Product formula.** `Lp.curryₗᵢ` sends the pointwise product `(x, y) ↦ F x * G y` of
-`F ∈ Lᵖ(μ)` and `G ∈ Lᵖ(ν)` (`MeasureTheory.Lp.prodMul`) to the function `x ↦ F x • G`. -/
+/-- *Product formula.* {name}`Lp.curryₗᵢ` sends the pointwise product $`(x, y) \mapsto F(x) G(y)` of
+$`F \in L^p(\mu)` and $`G \in L^p(\nu)` ({name}`MeasureTheory.Lp.prodMul`) to the function
+$`x \mapsto F x \cdot G`. -/
 theorem curryₗᵢ_prodMul_ae_eq (hp : p ≠ ∞) (F : Lp 𝕜 p μ) (G : Lp 𝕜 p ν) :
     curryₗᵢ 𝕜 𝕜 μ ν hp (prodMul F G) =ᵐ[μ] fun x ↦ F x • G := by
   filter_upwards [ae_ae_curryₗᵢ_apply 𝕜 hp (prodMul F G),
@@ -633,11 +658,12 @@ end ProdMul
 
 end Lp
 
-/-- **A function of two variables from an `Lᵖ(ν; E)`-valued function.** Let `1 ≤ p < ∞`, let `ν` be
-σ-finite and `E` complete, and let `G ∈ Lᵖ(μ; Lᵖ(ν; E))`. Suppose that `G x` is the class of `g x`
-for almost every `x`. Then some `f ∈ Lᵖ(μ ⊗ ν; E)` has sections `f (x, ·) = g x` for almost every
-`x`, and its norm is the iterated norm of `g`. Nothing is assumed about the measurability of `g` as
-a function of two variables; for `g x = G x` this says that `G` is represented by `f`. -/
+/-- *A function of two variables from an $`L^p(\nu; E)`-valued function.* Let $`1 \le p < \infty`,
+let {lean}`ν` be σ-finite and {lean}`E` complete, and let $`G \in L^p(\mu; L^p(\nu; E))`. Suppose
+that $`G(x)` is the class of $`g(x)` for almost every $`x`. Then some
+$`f \in L^p(\mu \otimes \nu; E)` has sections $`f (x, \cdot) = g x` for almost every $`x`, and its
+norm is the iterated norm of {lean}`g`. Nothing is assumed about the measurability of {lean}`g` as a
+function of two variables; for $`g(x) = G(x)` this says that {lean}`G` is represented by $`f`. -/
 theorem MemLp.exists_memLp_prod_ae_ae_eq {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {μ : Measure α} {ν : Measure β}
     [SigmaFinite ν] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {G : α → Lp E p ν}
@@ -655,8 +681,8 @@ theorem MemLp.exists_memLp_prod_ae_ae_eq {α β E : Type*} [MeasurableSpace α] 
   rw [TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm (Lp.aestronglyMeasurable F),
     eLpNorm_congr_ae (hF.mono fun x hx ↦ eLpNorm_congr_ae hx)]
 
-/-- A family of `Lᵖ` functions that is a.e. strongly measurable in the parameter has a
-jointly strongly measurable representative for `1 ≤ p < ∞`. No bound on the norms of the
+/-- A family of $`L^p` functions that is a.e. strongly measurable in the parameter has a
+jointly strongly measurable representative for $`1 \le p < \infty`. No bound on the norms of the
 sections is required. -/
 theorem AEStronglyMeasurable.exists_stronglyMeasurable_prod_ae_ae_eq
     {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup E]

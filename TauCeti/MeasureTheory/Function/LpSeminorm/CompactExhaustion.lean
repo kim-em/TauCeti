@@ -9,15 +9,18 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 public import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` seminorm on an open set from its compact subsets
+# The $`L^p` seminorm on an open set from its compact subsets
 
-In a locally compact, second countable space, an open set `U` is the increasing union of a compact
-exhaustion. For a finite exponent `p` the `Lᵖ` seminorm over `U` is therefore controlled by its
-values over the compact subsets of `U`: a bound that holds on every compact `K ⊆ U` holds on `U`
-(`MeasureTheory.eLpNorm_restrict_le_of_forall_isCompact`). Local estimates, which naturally come
-with a compact set, give global ones in this way.
+In a locally compact, second countable space, an open set $`U` is the increasing union of a compact
+exhaustion. For a finite exponent $`p` the $`L^p` seminorm over $`U` is therefore controlled by its
+values over the compact subsets of $`U`: a bound that holds on every compact $`K \subseteq U` holds
+on $`U` ({forward}`MeasureTheory.eLpNorm_restrict_le_of_forall_isCompact`). Local estimates, which
+naturally come with a compact set, give global ones in this way.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace MeasureTheory
 variable {α ε : Type*} [TopologicalSpace α] [MeasurableSpace α] [LocallyCompactSpace α]
   [SecondCountableTopology α] [TopologicalSpace ε] [ContinuousENorm ε] {μ : Measure α}
 
-/-- **The `Lᵖ` seminorm on an open set is controlled by its compact subsets.** For a finite
-exponent `p`, if the `Lᵖ` seminorm of `f` over every compact subset of an open set `U` is at
-most `C`, then so is its `Lᵖ` seminorm over `U`. -/
+/-- *The $`L^p` seminorm on an open set is controlled by its compact subsets.* For a finite exponent
+{lean}`p`, if the $`L^p` seminorm of {lean}`f` over every compact subset of an open set {lean}`U` is
+at most {lean}`C`, then so is its $`L^p` seminorm over {lean}`U`. -/
 theorem eLpNorm_restrict_le_of_forall_isCompact {U : Set α} (hU : IsOpen U) {f : α → ε}
     {p : ℝ≥0∞} (hp : p ≠ ∞) (hf : AEStronglyMeasurable f (μ.restrict U))
     {C : ℝ≥0∞} (h : ∀ K ⊆ U, IsCompact K → eLpNorm f p (μ.restrict K) ≤ C) :

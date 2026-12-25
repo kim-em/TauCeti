@@ -13,52 +13,58 @@ import TauCeti.Analysis.Calculus.BumpFunction.LipschitzCutoff
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small mean oscillation below a radius extends to every scale near a ball
 
-Let `E` be a real finite-dimensional normed space of dimension `d`, with an additive Haar measure
-`μ`, and let `β : E → F` be a locally integrable field with values in a real normed space.
-Suppose that on every ball `B(c, r)` of radius at most `r₀` some constant `P`, satisfying a
-property `Q c r`, approximates `β` with mean deviation `⨍_{B(c, r)} ‖β - P‖ dμ ≤ δ`. For a ball
-`B(x₀, R)` with `4R ≤ r₀`, this file produces a continuous cutoff `ψ ∈ [0, 1]` equal to one on
-`B(x₀, R)` and a constant `P₀` satisfying `Q x₀ (4R)` such that the field `ψ β + (1 - ψ) P₀`,
-which agrees with `β` on `B(x₀, R)`, has mean deviation at most `4 · 8^d δ` on every ball
-`B(c, r)`, of any radius, from a convex combination `t P + (1 - t) P₀`, where `P` is `P₀` or
-satisfies `Q c r` (`TauCeti.exists_forall_setAverage_norm_cutoff_sub_le`, which asks `E` to be a
-nontrivial inner product space for the cutoff). This is how fields of vanishing mean oscillation,
-which are close to constants only on small balls, meet estimates that ask for small mean
-oscillation at every scale.
+Let $`E` be a real finite-dimensional normed space of dimension $`d`, with an additive Haar measure
+$`\mu`, and let $`\beta : E \to F` be a locally integrable field with values in a real normed space.
+Suppose that on every ball $`B(c, r)` of radius at most $`r_0` some constant $`P`, satisfying a
+property $`Q(c, r)`, approximates $`\beta` with mean deviation
+$`-\!\!\!\!\!\!\int_{B(c, r)} \|\beta - P\| \, d\mu \le \delta`. For a ball $`B(x_0, R)` with
+$`4R \le r_0`, this file produces a continuous cutoff $`\psi \in [0, 1]` equal to one on
+$`B(x_0, R)` and a constant $`P_0` satisfying $`Q x_0 (4R)` such that the field
+$`\psi \beta + (1 - \psi) P_0`, which agrees with $`\beta` on $`B(x_0, R)`, has mean deviation at
+most $`4 \cdot 8^d \delta` on every ball $`B(c, r)`, of any radius, from a convex combination
+$`t P + (1 - t) P_0`, where $`P` is $`P_0` or satisfies $`Q(c, r)`
+({forward}`TauCeti.exists_forall_setAverage_norm_cutoff_sub_le`, which asks $`E` to be a nontrivial
+inner product space for the cutoff). This is how fields of vanishing mean oscillation, which are
+close to constants only on small balls, meet estimates that ask for small mean oscillation at every
+scale.
 
-The key step bounds the drift of the approximating constants along the dyadic balls
-`B(c, 2ᵏ r)`: consecutive constants differ by `O(δ)`
-(`TauCeti.norm_sub_le_of_forall_setAverage_le`), so a constant of a small ball `B(c, r)` near
-`x₀` is within `O(log(R / r) δ)` of `P₀`, and `(r / R) log(R / r)` is bounded
-(`TauCeti.exists_setAverage_le_and_div_mul_norm_sub_le`).
+The key step bounds the drift of the approximating constants along the dyadic balls $`B(c, 2^k r)`:
+consecutive constants differ by $`O(\delta)`
+({forward}`TauCeti.norm_sub_le_of_forall_setAverage_le`), so a constant of a small ball $`B(c, r)`
+near $`x_0` is within $`O(\log(R / r) \delta)` of $`P_0`, and $`(r / R) \log(R / r)` is bounded
+({forward}`TauCeti.exists_setAverage_le_and_div_mul_norm_sub_le`).
 
-The proof takes `ψ` vanishing outside `B(x₀, 2R)` and `2 / R`-Lipschitz, and `P₀` the constant of
-`B(x₀, 4R)`.
+The proof takes $`\psi` vanishing outside $`B(x_0, 2R)` and $`2 / R`-Lipschitz, and $`P_0` the
+constant of $`B(x_0, 4R)`.
 
-* On a ball `B` of radius `r ≥ R`, the field stays close to `P₀`: the deviation `ψ ‖β - P₀‖`
-  lives on `B(x₀, 2R)`, and its integral is at most `δ |B(x₀, 4R)| ≤ 4^d δ |B|`.
-* On a ball `B = B(c, r)` with `r < R` far from `x₀`, the field is `P₀`.
-* On a ball `B = B(c, r)` with `r < R` near `x₀`, compare the field with
-  `ψ(c) P + (1 - ψ(c)) P₀`, where `P` is a constant of `B`. The error is at most
-  `δ + (2 r / R) ‖P - P₀‖`, which the drift bound makes `O(δ)`.
+* On a ball $`B` of radius $`r \ge R`, the field stays close to $`P_0`: the deviation
+  $`\psi \|\beta - P_0\|` lives on $`B(x_0, 2R)`, and its integral is at most
+  $`\delta |B(x_0, 4R)| \le 4^d \delta |B|`.
+* On a ball $`B = B(c, r)` with $`r < R` far from $`x_0`, the field is $`P_0`.
+* On a ball $`B = B(c, r)` with $`r < R` near $`x_0`, compare the field with
+  $`\psi(c) P + (1 - \psi(c)) P_0`, where $`P` is a constant of $`B`. The error is at most
+  $`\delta + (2 r / R) \|P - P_0\|`, which the drift bound makes $`O(\delta)`.
 
 ## Main declarations
 
-* `TauCeti.norm_sub_le_of_forall_setAverage_le`: the drift of approximating constants along
+* {forward}`TauCeti.norm_sub_le_of_forall_setAverage_le`: the drift of approximating constants along
   concentric dyadic balls.
-* `TauCeti.exists_setAverage_le_and_div_mul_norm_sub_le`: the drift from a large ball to a small
-  ball near its centre, weighted by the ratio of the radii.
-* `TauCeti.exists_forall_setAverage_norm_cutoff_sub_le`: the cutoff extension of a field of small
-  mean oscillation below a radius to a field of small mean oscillation at every scale.
+* {forward}`TauCeti.exists_setAverage_le_and_div_mul_norm_sub_le`: the drift from a large ball to a
+  small ball near its centre, weighted by the ratio of the radii.
+* {forward}`TauCeti.exists_forall_setAverage_norm_cutoff_sub_le`: the cutoff extension of a field of
+  small mean oscillation below a radius to a field of small mean oscillation at every scale.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
-  Differential Equations **32** (2007), 453–475.
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
+  Differential Equations *32* (2007), 453–475.
 -/
 
 public section
@@ -76,7 +82,7 @@ section NormedSpace
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [BorelSpace E] in
-/-- A locally integrable field `β` stays within integrable distance of any constant on every
+/-- A locally integrable field {lean}`β` stays within integrable distance of any constant on every
 ball. -/
 private theorem integrableOn_norm_sub {β : E → F}
     (hβ : LocallyIntegrable β μ) (P : F) (c : E) (r : ℝ) :
@@ -85,8 +91,8 @@ private theorem integrableOn_norm_sub {β : E → F}
     (integrableOn_const measure_ball_lt_top.ne)).norm
 
 omit [BorelSpace E] in
-/-- A locally integrable field `β`, multiplied by a measurable weight `w` bounded by one, stays
-within integrable distance of any constant on every ball. -/
+/-- A locally integrable field {lean}`β`, multiplied by a measurable weight {lean}`w` bounded by
+one, stays within integrable distance of any constant on every ball. -/
 private theorem integrableOn_mul_norm_sub {β : E → F}
     (hβ : LocallyIntegrable β μ)
     {w : E → ℝ} (hw : AEStronglyMeasurable w μ)
@@ -98,9 +104,10 @@ private theorem integrableOn_mul_norm_sub {β : E → F}
       rw [Real.norm_eq_abs, abs_mul, abs_norm]
       exact mul_le_of_le_one_left (norm_nonneg _) (hw1 x))
 
-/-- **Drift of approximating constants along concentric balls.** If on each ball `B(c, 2ᵏ r)`,
-`k ≤ m`, the constant `P k` approximates `β` with mean deviation at most `δ`, then `P 0` and `P m`
-differ by at most `m (1 + 2^d) δ`, where `d` is the dimension of `E`. -/
+/-- *Drift of approximating constants along concentric balls.* If on each ball $`B(c, 2^k r)`,
+$`k \le m`, the constant $`P(k)` approximates {lean}`β` with mean deviation at most {lean}`δ`, then
+{lean}`P 0` and {lean}`P m` differ by at most $`m (1 + 2^d) \delta`, where $`d` is the dimension of
+{lean}`E`. -/
 theorem norm_sub_le_of_forall_setAverage_le {β : E → F}
     (hβ : LocallyIntegrable β μ)
     {c : E} {r δ : ℝ} (hr : 0 < r) {P : ℕ → F} :
@@ -126,10 +133,10 @@ theorem norm_sub_le_of_forall_setAverage_le {β : E → F}
             (mul_le_mul_of_nonneg_left (hP (m + 1) le_rfl) (by positivity)))
       _ = ((m + 1 : ℕ) : ℝ) * ((1 + 2 ^ finrank ℝ E) * δ) := by push_cast; ring
 
-/-- **The cutoff field on a large ball.** Let `ψ ∈ [0, 1]` vanish outside `B(x₀, 2R)`, and let the
-constant `P₀` approximate `β` on `B(x₀, 4R)` with mean deviation at most `δ`. On every ball of
-radius `r ≥ R`, the field `ψ β + (1 - ψ) P₀` then deviates from `P₀` on average by at most
-`4^d δ`. -/
+/-- *The cutoff field on a large ball.* Let $`\psi \in [0, 1]` vanish outside $`B(x_0, 2R)`, and let
+the constant {lean}`P₀` approximate {lean}`β` on $`B(x_0, 4R)` with mean deviation at most
+{lean}`δ`. On every ball of radius $`r \ge R`, the field $`\psi \beta + (1 - \psi) P_0` then
+deviates from {lean}`P₀` on average by at most $`4^d \delta`. -/
 private theorem setAverage_norm_cutoff_sub_le_of_le [NormedSpace ℝ F]
     {β : E → F} (hβ : LocallyIntegrable β μ)
     {ψ : E → ℝ} (hψm : Continuous ψ) (hψ : ∀ x, ψ x ∈ Icc 0 1)
@@ -179,10 +186,10 @@ private theorem setAverage_norm_cutoff_sub_le_of_le [NormedSpace ℝ F]
         rw [div_le_iff₀ hr]
         linarith
 
-/-- **The cutoff field on a small ball.** Let `ψ ∈ [0, 1]` be `K`-Lipschitz, and let the constant
-`P` approximate `β` on `B(c, r)` with mean deviation at most `δ`. Then on `B(c, r)` the field
-`ψ β + (1 - ψ) P₀` deviates on average from the constant `ψ(c) P + (1 - ψ(c)) P₀` by at most
-`δ + K r ‖P - P₀‖`. -/
+/-- *The cutoff field on a small ball.* Let $`\psi \in [0, 1]` be {lean}`K`-Lipschitz, and let the
+constant {lean}`P` approximate {lean}`β` on $`B(c, r)` with mean deviation at most {lean}`δ`. Then
+on $`B(c, r)` the field $`\psi \beta + (1 - \psi) P_0` deviates on average from the constant
+$`\psi(c) P + (1 - \psi(c)) P_0` by at most $`\delta + K r \|P - P_0\|`. -/
 private theorem setAverage_norm_cutoff_sub_le [NormedSpace ℝ F]
     {β : E → F} (hβ : LocallyIntegrable β μ)
     {ψ : E → ℝ} (hψ : ∀ x, ψ x ∈ Icc 0 1)
@@ -226,7 +233,7 @@ private theorem setAverage_norm_cutoff_sub_le [NormedSpace ℝ F]
     _ ≤ _ := by gcongr
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- **The cutoff field on a ball where the cutoff vanishes** is the constant `P₀`. -/
+/-- *The cutoff field on a ball where the cutoff vanishes* is the constant {lean}`P₀`. -/
 private theorem setAverage_norm_cutoff_sub_eq_zero [NormedSpace ℝ F]
     {β : E → F} {ψ : E → ℝ}
     {c : E} {r : ℝ} (hψ0 : ∀ x ∈ ball c r, ψ x = 0) (P₀ : F) :
@@ -235,12 +242,12 @@ private theorem setAverage_norm_cutoff_sub_eq_zero [NormedSpace ℝ F]
     fun x hx => by simp [hψ0 x hx]]
   simp
 
-/-- **Approximating constants on small balls near the centre.** Let the constants satisfying a
-property `Q c r` approximate `β` on every ball `B(c, r)` of radius at most `r₀` with mean deviation
-at most `δ`, and let `P₀` approximate `β` on `B(x₀, 4R)`, `R ≤ r₀`. Then every ball `B(c, r)` with
-`r ≤ R` and `c ∈ B(x₀, 3R)` has such a constant `P` with
-`‖P - P₀‖ ≤ (R / r) (2 + 2^d + 8^d) δ`: the approximating constants drift at most
-logarithmically in `R / r` along the dyadic balls `B(c, 2ᵏ r)`. -/
+/-- *Approximating constants on small balls near the centre.* Let the constants satisfying a
+property {lean}`Q c r` approximate {lean}`β` on every ball $`B(c, r)` of radius at most {lean}`r₀`
+with mean deviation at most {lean}`δ`, and let {lean}`P₀` approximate {lean}`β` on $`B(x_0, 4R)`,
+$`R \le r_0`. Then every ball $`B(c, r)` with $`r \le R` and $`c \in B(x_0, 3R)` has such a constant
+$`P` with $`\|P - P_0\| \le (R / r) (2 + 2^d + 8^d) \delta`: the approximating constants drift at
+most logarithmically in $`R / r` along the dyadic balls $`B(c, 2^k r)`. -/
 theorem exists_setAverage_le_and_div_mul_norm_sub_le
     {β : E → F} (hβ : LocallyIntegrable β μ)
     {Q : E → ℝ → F → Prop} {δ r₀ : ℝ}
@@ -297,10 +304,11 @@ theorem exists_setAverage_le_and_div_mul_norm_sub_le
     _ ≤ 1 * ((1 + 2 ^ finrank ℝ E) * δ) + 1 * ((1 + 8 ^ finrank ℝ E) * δ) := by gcongr
     _ = (2 + 2 ^ finrank ℝ E + 8 ^ finrank ℝ E) * δ := by ring
 
-/-- **The cutoff field on a small ball near the centre.** Under the hypotheses of
-`exists_setAverage_le_and_div_mul_norm_sub_le`, for a `K`-Lipschitz cutoff `ψ ∈ [0, 1]` with
-`K R ≤ 2` the field `ψ β + (1 - ψ) P₀` has mean deviation at most `4 · 8^d δ` on `B(c, r)`
-from the constant `ψ(c) P + (1 - ψ(c)) P₀`, for some `P` satisfying `Q c r`. -/
+/-- *The cutoff field on a small ball near the centre.* Under the hypotheses of
+{name}`exists_setAverage_le_and_div_mul_norm_sub_le`, for a {lean}`K`-Lipschitz cutoff
+$`\psi \in [0, 1]` with $`K R \le 2` the field $`\psi \beta + (1 - \psi) P_0` has mean deviation at
+most $`4 \cdot 8^d \delta` on $`B(c, r)` from the constant $`\psi(c) P + (1 - \psi(c)) P_0`, for
+some $`P` satisfying {lean}`Q c r`. -/
 private theorem exists_setAverage_norm_cutoff_sub_le [Nontrivial E] [NormedSpace ℝ F]
     {β : E → F} (hβ : LocallyIntegrable β μ)
     {Q : E → ℝ → F → Prop} {δ r₀ : ℝ}
@@ -336,15 +344,15 @@ section InnerProductSpace
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Small mean oscillation below a radius extends to every scale near a ball.** Let `β` be a
-locally integrable field on a nontrivial finite-dimensional real inner product space `E` of
-dimension `d`, with an additive Haar measure `μ`, such that on every ball `B(c, r)` of radius at
-most `r₀` some constant satisfying a property `Q c r` has mean deviation at most `δ` from `β`
-with respect to `μ`. Then for every ball `B(x₀, R)` with `4R ≤ r₀` there are a continuous cutoff
-`ψ ∈ [0, 1]` equal to one on `B(x₀, R)` and a constant `P₀` satisfying `Q x₀ (4R)` such that on
-every ball `B(c, r)`, of any radius, the field `ψ β + (1 - ψ) P₀` has mean deviation at most
-`4 · 8^d δ` from a convex combination `t P + (1 - t) P₀`, where `P` is `P₀` or satisfies
-`Q c r`. -/
+/-- *Small mean oscillation below a radius extends to every scale near a ball.* Let {lean}`β` be a
+locally integrable field on a nontrivial finite-dimensional real inner product space {lean}`E` of
+dimension $`d`, with an additive Haar measure {lean}`μ`, such that on every ball $`B(c, r)` of
+radius at most {lean}`r₀` some constant satisfying a property $`Q(c, r)` has mean deviation at most
+{lean}`δ` from {lean}`β` with respect to {lean}`μ`. Then for every ball $`B(x_0, R)` with
+$`4R \le r_0` there are a continuous cutoff $`\psi \in [0, 1]` equal to one on $`B(x_0, R)` and a
+constant $`P_0` satisfying $`Q x_0 (4R)` such that on every ball $`B(c, r)`, of any radius, the
+field $`\psi \beta + (1 - \psi) P_0` has mean deviation at most $`4 \cdot 8^d \delta` from a convex
+combination $`t P + (1 - t) P_0`, where $`P` is $`P_0` or satisfies $`Q(c, r)`. -/
 theorem exists_forall_setAverage_norm_cutoff_sub_le [Nontrivial E] [NormedSpace ℝ F]
     {β : E → F} (hβ : LocallyIntegrable β μ)
     {Q : E → ℝ → F → Prop} {δ r₀ R : ℝ}

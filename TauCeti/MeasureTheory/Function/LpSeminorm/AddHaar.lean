@@ -9,28 +9,34 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms of different exponents are not comparable for a Haar measure
+# $`L^p` seminorms of different exponents are not comparable for a Haar measure
 
-On a finite measure space the `Lᵖ` seminorms decrease in strength as `p` decreases:
-`‖f‖_p ≤ c ‖f‖_q` for `p ≤ q` (`MeasureTheory.exists_eLpNorm_le_mul_eLpNorm_of_le`). For an
-additive Haar measure `μ` on a nontrivial finite-dimensional real normed space, for instance
-Lebesgue measure on `ℝᵈ`, `d ≥ 1`, there is no comparison in either direction: for exponents
-`p ≠ r` with `r ≠ 0`, no inequality `‖f‖_r ≤ C ‖f‖_p` holds for all `f` in any `L^q(μ)`
-(`MeasureTheory.Measure.not_exists_eLpNorm_le_mul_eLpNorm`).
+On a finite measure space the $`L^p` seminorms decrease in strength as $`p` decreases:
+$`\|f\|_p \le c \|f\|_q` for $`p \le q`
+({name (scope := "TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp")}`MeasureTheory.exists_eLpNorm_le_mul_eLpNorm_of_le`).
+For an additive Haar measure $`\mu` on a nontrivial finite-dimensional real normed space, for
+instance Lebesgue measure on $`\mathbb{R}^d`, $`d \ge 1`, there is no comparison in either
+direction: for exponents $`p \ne r` with $`r \ne 0`, no inequality $`\|f\|_r \le C \|f\|_p` holds
+for all $`f` in any $`L^q(\mu)`
+({forward}`MeasureTheory.Measure.not_exists_eLpNorm_le_mul_eLpNorm`).
 
 The witnesses are the indicators of balls
-(`MeasureTheory.Measure.exists_mul_eLpNorm_indicator_ball_lt`). A ball `B` of measure `m` has
-`‖1_B‖_p = m^{1/p}`, so the ratio `‖1_B‖_r / ‖1_B‖_p = m^{1/r - 1/p}` is unbounded as `m` tends to
-`0` or to `∞`, whichever makes the exponent negative. Since `μ (B(0, ε)) = εᵈ μ (B(0, 1))` with
-`d ≥ 1`, every value `m > 0` is the measure of a ball, and the ball of measure
-`m = (C + 1) ^ (1 / (1/r - 1/p))` has `m^{1/r} = (C + 1) m^{1/p}`.
+({forward}`MeasureTheory.Measure.exists_mul_eLpNorm_indicator_ball_lt`). A ball $`B` of measure $`m`
+has $`\|1_B\|_p = m^{1/p}`, so the ratio $`\|1_B\|_r / \|1_B\|_p = m^{1/r - 1/p}` is unbounded as
+$`m` tends to $`0` or to $`\infty`, whichever makes the exponent negative. Since
+$`\mu (B(0, \varepsilon)) = \varepsilon^d \mu (B(0, 1))` with $`d \ge 1`, every value $`m > 0` is
+the measure of a ball, and the ball of measure $`m = (C + 1)^{1 / (1/r - 1/p)}` has
+$`m^{1/r} = (C + 1) m^{1/p}`.
 
-The class `Lᵖ(μ)` itself does not depend on which additive Haar measure `μ` is used
-(`MeasureTheory.MemLp.of_isAddHaarMeasure`, `MeasureTheory.memLp_iff_of_isAddHaarMeasure`): on a
-second countable locally compact group two of them differ by a finite factor
-(`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`).
+The class $`L^p(\mu)` itself does not depend on which additive Haar measure $`\mu` is used
+({forward}`MeasureTheory.MemLp.of_isAddHaarMeasure`,
+{forward}`MeasureTheory.memLp_iff_of_isAddHaarMeasure`): on a second countable locally compact group
+two of them differ by a finite factor ({name}`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`).
 -/
 
 public section
@@ -44,15 +50,15 @@ variable {G ε : Type*} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup
   [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
   [TopologicalSpace ε] [ENorm ε] {p : ℝ≥0∞} {f : G → ε}
 
-/-- **`Lᵖ` membership does not depend on the choice of Haar measure.** On a second countable
-locally compact group, a function in `Lᵖ` for one additive Haar measure is in `Lᵖ` for every other,
+/-- *$`L^p` membership does not depend on the choice of Haar measure.* On a second countable locally
+compact group, a function in $`L^p` for one additive Haar measure is in $`L^p` for every other,
 since the two differ by a finite factor. -/
 theorem MemLp.of_isAddHaarMeasure {μ : Measure G} [μ.IsAddHaarMeasure] (ν : Measure G)
     [ν.IsAddHaarMeasure] (hf : MemLp f p μ) : MemLp f p ν := by
   rw [Measure.isAddLeftInvariant_eq_smul ν μ]
   exact hf.smul_measure_nnreal
 
-/-- On a second countable locally compact group, all additive Haar measures define the same `Lᵖ`
+/-- On a second countable locally compact group, all additive Haar measures define the same $`L^p`
 class. -/
 theorem memLp_iff_of_isAddHaarMeasure (μ ν : Measure G) [μ.IsAddHaarMeasure]
     [ν.IsAddHaarMeasure] : MemLp f p μ ↔ MemLp f p ν :=
@@ -66,10 +72,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E] (μ : Measure E) [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F]
 
-/-- **Indicators of balls separate two `Lᵖ` norms.** Let `μ` be an additive Haar measure on a
-nontrivial finite-dimensional real normed space and let `p ≠ r` be exponents with `r ≠ 0`. For
-every constant `C` and every `c ≠ 0` there is a ball `B` centred at `0` with
-`C ‖c 1_B‖_p < ‖c 1_B‖_r`. -/
+/-- *Indicators of balls separate two $`L^p` norms.* Let {lean}`μ` be an additive Haar measure on a
+nontrivial finite-dimensional real normed space and let $`p \ne r` be exponents with $`r \ne 0`. For
+every constant {lean}`C` and every $`c \ne 0` there is a ball $`B` centred at $`0` with
+$`C \|c 1_B\|_p < \|c 1_B\|_r`. -/
 theorem exists_mul_eLpNorm_indicator_ball_lt {p r : ℝ≥0∞} (hr : r ≠ 0) (hpr : p ≠ r) (C : ℝ≥0)
     {c : F} (hc : c ≠ 0) :
     ∃ ε > 0, C * eLpNorm ((ball (0 : E) ε).indicator fun _ ↦ c) p μ <
@@ -115,9 +121,10 @@ theorem exists_mul_eLpNorm_indicator_ball_lt {p r : ℝ≥0∞} (hr : r ≠ 0) (
     ENNReal.ofReal_mul (by positivity), hC₁, mul_left_comm ‖c‖ₑ]
   exact ENNReal.mul_lt_mul_left hK₀ hK (ENNReal.lt_add_right ENNReal.coe_ne_top one_ne_zero)
 
-/-- **No two `Lᵖ` norms are comparable for a Haar measure.** Let `μ` be an additive Haar measure on
-a nontrivial finite-dimensional real normed space, let `p ≠ r` be exponents with `r ≠ 0` and let
-`q` be any exponent. There is no constant `C` with `‖f‖_r ≤ C ‖f‖_p` for every `f ∈ L^q(μ)`. -/
+/-- *No two $`L^p` norms are comparable for a Haar measure.* Let {lean}`μ` be an additive Haar
+measure on a nontrivial finite-dimensional real normed space, let $`p \ne r` be exponents with
+$`r \ne 0` and let {lean}`q` be any exponent. There is no constant $`C` with
+$`\|f\|_r \le C \|f\|_p` for every $`f \in L^q(\mu)`. -/
 theorem not_exists_eLpNorm_le_mul_eLpNorm [Nontrivial F] (q : ℝ≥0∞) {p r : ℝ≥0∞} (hr : r ≠ 0)
     (hpr : p ≠ r) :
     ¬ ∃ C : ℝ≥0, ∀ f : Lp F q μ, eLpNorm f r μ ≤ C * eLpNorm f p μ := by

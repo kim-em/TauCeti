@@ -12,22 +12,28 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite families of operators into sequence-valued `Lᵖ`
+# Finite families of operators into sequence-valued $`L^p`
 
-For a finite set `s` of indices and continuous linear maps `Tⱼ : E → Lᵖ(μ, Fⱼ)`,
-`MeasureTheory.Lp.lpPi q s T` is the operator `f ↦ (Tⱼ f)_{j ∈ s}` into `Lᵖ(μ, ℓ^q(F))`, placing
-`Tⱼ f` in coordinate `j` and `0` in the coordinates outside `s`
-(`MeasureTheory.Lp.lpPi_apply`). Almost everywhere it is
-`x ↦ ∑_{j ∈ s} lp.single q j (Tⱼ f x)` (`MeasureTheory.Lp.coeFn_lpPi`). Evaluating coordinate
-`j` gives `Tⱼ` for `j ∈ s` and `0` otherwise (`MeasureTheory.Lp.evalCLM_compLpL_comp_lpPi`);
-applied to `f`, this is `MeasureTheory.Lp.evalCLM_compLp_lpPi` and
-`MeasureTheory.Lp.evalCLM_compLp_lpPi_of_notMem`. For `p = q = 2` between Hilbert spaces, the
-adjoint of `lpPi 2 s T` is `(gⱼ) ↦ ∑_{j ∈ s} Tⱼ† gⱼ` (`MeasureTheory.Lp.adjoint_lpPi`).
+For a finite set $`s` of indices and continuous linear maps $`T_j : E \to L^p(\mu, F_j)`,
+{forward}`MeasureTheory.Lp.lpPi` applied to $`q`, $`s` and $`T` is the operator
+$`f \mapsto (T_j f)_{j \in s}` into $`L^p(\mu, \mathcal{l}^q(F))`, placing $`T_j f` in coordinate
+$`j` and $`0` in the coordinates outside $`s` ({forward}`MeasureTheory.Lp.lpPi_apply`). Almost
+everywhere it is $`x \mapsto \sum_{j \in s} \operatorname{single}_q(j, T_j f(x))`
+({forward}`MeasureTheory.Lp.coeFn_lpPi`). Evaluating coordinate $`j` gives $`T_j` for $`j \in s` and
+$`0` otherwise ({forward}`MeasureTheory.Lp.evalCLM_compLpL_comp_lpPi`); applied to $`f`, this is
+{forward}`MeasureTheory.Lp.evalCLM_compLp_lpPi` and
+{forward}`MeasureTheory.Lp.evalCLM_compLp_lpPi_of_notMem`. For $`p = q = 2` between Hilbert spaces,
+the adjoint of {forward}`MeasureTheory.Lp.lpPi` applied to $`2`, $`s` and $`T` is
+$`(g_j) \mapsto \sum_{j \in s} T_j^\dagger g_j` ({forward}`MeasureTheory.Lp.adjoint_lpPi`).
 
-A typical use is a vector-valued square function: with `q = 2` and blocks `Tⱼ`, the norm of
-`lpPi 2 s T f` at `x` is `(∑_{j ∈ s} ‖Tⱼ f x‖²)^{1/2}` for `μ`-almost every `x`.
+A typical use is a vector-valued square function: with $`q = 2` and blocks $`T_j`, the norm of
+{forward}`MeasureTheory.Lp.lpPi` applied to $`2`, $`s`, $`T` and $`f` at $`x` is
+$`\left(\sum_{j \in s} \|T_j f(x)\|^2\right)^{1/2}` for $`\mu`-almost every $`x`.
 -/
 public section
 
@@ -41,18 +47,19 @@ variable {α 𝕜 ι E : Type*} {F : ι → Type*} {m : MeasurableSpace α} {μ 
 
 variable (q : ℝ≥0∞) [Fact (1 ≤ q)]
 
-/-- The operator `f ↦ (Tⱼ f)_{j ∈ s}` from `E` to `Lᵖ(μ, ℓ^q(F))` built from operators
-`Tⱼ : E → Lᵖ(μ, Fⱼ)`; the coordinates outside `s` vanish. -/
+/-- The operator $`f \mapsto (T_j f)_{j \in s}` from {lean}`E` to $`L^p(\mu, \mathcal{l}^q(F))`
+built from operators $`T_j : E \to L^p(\mu, F_j)`; the coordinates outside {lean}`s` vanish. -/
 noncomputable def lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) p μ) :
     E →L[𝕜] Lp (lp F q) p μ :=
   ∑ j ∈ s, (lp.singleContinuousLinearMap 𝕜 F q j).compLpL p μ ∘L T j
 
-/-- `lpPi q s T f` is the sum over `j ∈ s` of `Tⱼ f` placed in coordinate `j`. -/
+/-- {lean}`lpPi q s T f` is the sum over $`j \in s` of $`T_j f` placed in coordinate $`j`. -/
 theorem lpPi_apply (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) p μ) (f : E) :
     lpPi q s T f = ∑ j ∈ s, (lp.singleContinuousLinearMap 𝕜 F q j).compLpL p μ (T j f) := by
   simp [lpPi]
 
-/-- Almost everywhere, `lpPi q s T f` is `x ↦ ∑_{j ∈ s} lp.single q j (Tⱼ f x)`. -/
+/-- Almost everywhere, {lean}`lpPi q s T f` is
+$`x \mapsto \sum_{j \in s} \operatorname{single}_q(j, T_j f(x))`. -/
 theorem coeFn_lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) p μ) (f : E) :
     lpPi q s T f =ᵐ[μ] fun x ↦ ∑ j ∈ s, lp.single q j (T j f x) := by
   have hj : ∀ j ∈ s, ∀ᵐ x ∂μ,
@@ -65,7 +72,7 @@ theorem coeFn_lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) p μ) (f : 
   rw [lpPi_apply, hx]
   exact Finset.sum_congr rfl hjx
 
-/-- Coordinate `j` of `lpPi q s T` is `Tⱼ` if `j ∈ s` and zero otherwise. -/
+/-- Coordinate {lean}`j` of {lean}`lpPi q s T` is $`T_j` if $`j \in s` and zero otherwise. -/
 @[simp]
 theorem evalCLM_compLpL_comp_lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) p μ) (j : ι) :
     (lp.evalCLM 𝕜 F q j).compLpL p μ ∘L lpPi q s T = if j ∈ s then T j else 0 := by
@@ -82,7 +89,7 @@ theorem evalCLM_compLpL_comp_lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F
       rintro rfl
       exact hj hi
 
-/-- Coordinate `j ∈ s` of `lpPi q s T f` is `Tⱼ f`. -/
+/-- Coordinate $`j \in s` of {lean}`lpPi q s T f` is $`T_j f`. -/
 @[simp]
 theorem evalCLM_compLp_lpPi {s : Finset ι} (T : ∀ j, E →L[𝕜] Lp (F j) p μ) {j : ι}
     (hj : j ∈ s) (f : E) :
@@ -91,7 +98,7 @@ theorem evalCLM_compLp_lpPi {s : Finset ι} (T : ∀ j, E →L[𝕜] Lp (F j) p 
   rw [evalCLM_compLpL_comp_lpPi]
   simp [hj]
 
-/-- Coordinate `j ∉ s` of `lpPi q s T f` is zero. -/
+/-- Coordinate $`j \notin s` of {lean}`lpPi q s T f` is zero. -/
 @[simp]
 theorem evalCLM_compLp_lpPi_of_notMem {s : Finset ι} (T : ∀ j, E →L[𝕜] Lp (F j) p μ) {j : ι}
     (hj : j ∉ s) (f : E) :
@@ -111,7 +118,7 @@ variable {α 𝕜 ι E : Type*} {F : ι → Type*} {m : MeasurableSpace α} {μ 
   [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace 𝕜 (F i)] [∀ i, CompleteSpace (F i)]
   [DecidableEq ι]
 
-/-- The adjoint of `lpPi 2 s T` is `(gⱼ) ↦ ∑_{j ∈ s} Tⱼ† gⱼ`. -/
+/-- The adjoint of {lean}`lpPi 2 s T` is $`(g_j) \mapsto \sum_{j \in s} T_j^\dagger g_j`. -/
 theorem adjoint_lpPi (s : Finset ι) (T : ∀ j, E →L[𝕜] Lp (F j) 2 μ) :
     ContinuousLinearMap.adjoint (lpPi 2 s T) =
       ∑ j ∈ s, ContinuousLinearMap.adjoint (T j) ∘L (lp.evalCLM 𝕜 F 2 j).compLpL 2 μ := by

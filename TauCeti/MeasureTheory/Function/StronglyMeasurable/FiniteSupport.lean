@@ -8,6 +8,9 @@ module
 public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost everywhere finite strong measurability and sigma-finite support
@@ -18,42 +21,42 @@ separates the topological condition from the support condition, allowing each to
 independently under maps of the target.
 
 The pointwise criterion is Mathlib's
-`finStronglyMeasurable_iff_stronglyMeasurable_and_exists_set_sigmaFinite`.
+{name (full := MeasureTheory.finStronglyMeasurable_iff_stronglyMeasurable_and_exists_set_sigmaFinite)}`finStronglyMeasurable_iff_stronglyMeasurable_and_exists_set_sigmaFinite`.
 
 Almost everywhere finite strong measurability implies almost everywhere strong measurability
-(`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable`), and the converse holds for a
-σ-finite measure (`MeasureTheory.AEStronglyMeasurable.aefinStronglyMeasurable`).
+({forward}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable`), and the converse holds for
+a σ-finite measure ({forward}`MeasureTheory.AEStronglyMeasurable.aefinStronglyMeasurable`).
 
 Finite strong measurability is preserved by restricting a function to a measurable set and
-extending it by zero (`MeasureTheory.FinStronglyMeasurable.indicator`).
+extending it by zero ({forward}`MeasureTheory.FinStronglyMeasurable.indicator`).
 
-Both notions pass to smaller measures (`MeasureTheory.FinStronglyMeasurable.mono_measure`,
-`MeasureTheory.AEFinStronglyMeasurable.mono_measure`), in particular to restrictions: the same
-approximating simple functions work, and their supports keep finite measure.
-Finite strong measurability for a trimmed measure also passes to a finer sub-σ-algebra
-(`MeasureTheory.FinStronglyMeasurable.trim_mono`), and it is preserved by composition with a
-measure-preserving map (`MeasureTheory.FinStronglyMeasurable.comp_measurePreserving`).
+Both notions pass to smaller measures ({forward}`MeasureTheory.FinStronglyMeasurable.mono_measure`,
+{forward}`MeasureTheory.AEFinStronglyMeasurable.mono_measure`), in particular to restrictions: the
+same approximating simple functions work, and their supports keep finite measure. Finite strong
+measurability for a trimmed measure also passes to a finer sub-σ-algebra
+({forward}`MeasureTheory.FinStronglyMeasurable.trim_mono`), and it is preserved by composition with
+a measure-preserving map ({forward}`MeasureTheory.FinStronglyMeasurable.comp_measurePreserving`).
 
 Consequently an almost everywhere finitely strongly measurable function vanishes almost everywhere
 on a purely infinite measurable set, one all of whose measurable subsets have measure zero or
 infinity:
-`MeasureTheory.AEFinStronglyMeasurable.ae_eq_zero_restrict_of_forall_measure_eq_zero_or_top`.
-For the σ-algebra of a partition into the fibres of a map `cell`, every fibre of infinite measure is
-such a set, so a function finitely strongly measurable for the trimmed measure vanishes almost
-everywhere on it (`TauCeti.ae_eq_zero_restrict_fiber_of_measure_eq_top`). Conversely, for a
-countable partition, a function constant on each fibre that vanishes on the fibres of infinite
-measure is finitely strongly measurable for the trimmed measure
-(`TauCeti.finStronglyMeasurable_comp_of_forall_measure_fiber_eq_top`).
+{forward}`MeasureTheory.AEFinStronglyMeasurable.ae_eq_zero_restrict_of_forall_measure_eq_zero_or_top`.
+For the σ-algebra of a partition into the fibres of a map $`\operatorname{cell}`, every fibre of
+infinite measure is such a set, so a function finitely strongly measurable for the trimmed measure
+vanishes almost everywhere on it ({forward}`TauCeti.ae_eq_zero_restrict_fiber_of_measure_eq_top`).
+Conversely, for a countable partition, a function constant on each fibre that vanishes on the fibres
+of infinite measure is finitely strongly measurable for the trimmed measure
+({forward}`TauCeti.finStronglyMeasurable_comp_of_forall_measure_fiber_eq_top`).
 
 An almost everywhere strongly measurable function dominated in norm by an almost everywhere
 finitely strongly measurable one is again almost everywhere finitely strongly measurable
-(`MeasureTheory.AEFinStronglyMeasurable.mono`).
+({forward}`MeasureTheory.AEFinStronglyMeasurable.mono`).
 
 Covering the spanning sets of the σ-finite part of a measure space shows that an a.e. finitely
-strongly measurable function, such as a function in `Lᵖ` with `0 < p < ∞`, lives on countably
-many sets of any family that covers every set of finite measure, up to a null set, by countably
-many of its members
-(`MeasureTheory.AEFinStronglyMeasurable.exists_countable_ae_mem_biUnion_of_ne_zero`).
+strongly measurable function, such as a function in $`L^p` with $`0 < p < \infty`, lives on
+countably many sets of any family that covers every set of finite measure, up to a null set, by
+countably many of its members
+({forward}`MeasureTheory.AEFinStronglyMeasurable.exists_countable_ae_mem_biUnion_of_ne_zero`).
 -/
 
 public section
@@ -129,9 +132,9 @@ theorem AEFinStronglyMeasurable.restrict (hf : AEFinStronglyMeasurable f μ) (s 
   hf.mono_measure Measure.restrict_le_self
 
 
-/-- **An a.e. finitely strongly measurable function lives on countably many sets of a cover.** If
-every set of finite measure is covered, up to a null set, by countably many of the sets `Aᵢ`, then
-so is the set where an a.e. finitely strongly measurable function `f` does not vanish. -/
+/-- *An a.e. finitely strongly measurable function lives on countably many sets of a cover.* If
+every set of finite measure is covered, up to a null set, by countably many of the sets $`A_i`, then
+so is the set where an a.e. finitely strongly measurable function {lean}`f` does not vanish. -/
 theorem AEFinStronglyMeasurable.exists_countable_ae_mem_biUnion_of_ne_zero {ι : Type*}
     [T2Space β] (hf : AEFinStronglyMeasurable f μ)
     {A : ι → Set α} (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -203,7 +206,7 @@ theorem ae_eq_zero_restrict_of_forall_measure_eq_zero_or_top
   filter_upwards [hft, measure_eq_zero_iff_ae_notMem.1 h0] with x hxt hx hxS
   exact hxt fun hxt' ↦ hx ⟨hxS, hxt'⟩
 
-/-- **Domination.** An almost everywhere strongly measurable function dominated in norm by an
+/-- *Domination.* An almost everywhere strongly measurable function dominated in norm by an
 almost everywhere finitely strongly measurable function is almost everywhere finitely strongly
 measurable: it vanishes almost everywhere wherever the dominating function does. -/
 theorem mono {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : X → E}
@@ -222,7 +225,7 @@ namespace TauCeti
 variable {α ι β : Type*} {m0 : MeasurableSpace α} {μ : Measure α} {cell : α → ι}
   [TopologicalSpace β] [Zero β]
 
-/-- For the σ-algebra of a partition into the fibres of `cell`, a function that is finitely
+/-- For the σ-algebra of a partition into the fibres of {lean}`cell`, a function that is finitely
 strongly measurable for the trimmed measure vanishes almost everywhere on every fibre of infinite
 measure: such a fibre is an atom of the σ-algebra. -/
 theorem ae_eq_zero_restrict_fiber_of_measure_eq_top [T2Space β]
@@ -245,9 +248,9 @@ theorem ae_eq_zero_restrict_fiber_of_measure_eq_top [T2Space β]
   rw [restrict_trim hm μ hA] at h0
   exact ae_eq_of_ae_eq_trim h0
 
-/-- For the σ-algebra of a countable partition into the fibres of `cell`, a function constant on
-each fibre is finitely strongly measurable for the trimmed measure if it vanishes on the fibres of
-infinite measure. -/
+/-- For the σ-algebra of a countable partition into the fibres of {lean}`cell`, a function constant
+on each fibre is finitely strongly measurable for the trimmed measure if it vanishes on the fibres
+of infinite measure. -/
 theorem finStronglyMeasurable_comp_of_forall_measure_fiber_eq_top [Countable ι]
     (hm : MeasurableSpace.comap cell ⊤ ≤ m0) {F : ι → β}
     (hF : ∀ i, μ (cell ⁻¹' {i}) = ∞ → F i = 0) :

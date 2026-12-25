@@ -8,35 +8,43 @@ module
 public import Mathlib.Analysis.Convolution
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Analysis.Convolution.Young
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's inequality as a continuous bilinear map
 
-Let `μ` be an s-finite measure, invariant under translation and negation, on a measurable
-commutative additive group `G`, such as an additive Haar measure on a finite-dimensional real
-normed space. Let `1 ≤ r, p ≤ ∞` and `1/r + 1/p = 1 + 1/q`. For a continuous bilinear map
-`L : X →L[𝕜] Y →L[𝕜] Z`, a kernel `k ∈ Lʳ(μ; X)` and `f ∈ Lᵖ(μ; Y)`, the integrand
-`t ↦ L (k t) (f (x - t))` of the convolution is integrable for almost every `x`, and the
-convolution lies in `L^q(μ; Z)`. This file bundles `(k, f) ↦ k ⋆[L] f` as a continuous bilinear
-map `Lʳ × Lᵖ → L^q` with norm at most `‖L‖`.
+Let $`\mu` be an s-finite measure, invariant under translation and negation, on a measurable
+commutative additive group $`G`, such as an additive Haar measure on a finite-dimensional real
+normed space. Let $`1 \le r, p \le \infty` and $`1/r + 1/p = 1 + 1/q`. For a continuous
+$`\Bbbk`-bilinear map $`L : X \to Y \to Z`, a kernel $`k \in L^r(\mu; X)` and
+$`f \in L^p(\mu; Y)`, the integrand $`t \mapsto L(k(t), f(x - t))` of the convolution is
+integrable for almost every $`x`, and the convolution lies in $`L^q(\mu; Z)`. This file bundles
+$`(k, f) \mapsto k \star_L f` as a continuous bilinear map $`L^r \times L^p \to L^q` with norm at
+most $`\|L\|`.
 
-For `r = 1` and scalar multiplication this is `MeasureTheory.Lp.addConvolutionL`, which needs less
-invariance. Exponents `r > 1` give the off-diagonal smoothing operators `Lᵖ → L^q`, `p < q`, and
-bilinearity makes such an operator depend continuously on its kernel in `Lʳ`.
+For $`r = 1` and scalar multiplication this is
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Convolution.Basic")}`MeasureTheory.Lp.addConvolutionL`,
+which needs less invariance. Exponents $`r > 1` give the off-diagonal smoothing operators
+$`L^p \to L^q`, $`p < q`, and bilinearity makes such an operator depend continuously on its kernel
+in $`L^r`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.convolutionLpL`: convolution as a continuous bilinear map `Lʳ × Lᵖ → L^q`.
-* `ContinuousLinearMap.coeFn_convolutionLpL`: it is represented by the pointwise convolution.
-* `ContinuousLinearMap.norm_convolutionLpL_apply_apply_le`: Young's inequality
-  `‖k ⋆[L] f‖_q ≤ ‖L‖ ‖k‖_r ‖f‖_p`.
-* `MeasureTheory.MemLp.convolutionLpL`: convolution with a fixed operator-valued kernel in `Lʳ`,
-  as an operator `Lᵖ → L^q`. Its norm, and the distance between two such operators, are bounded by
-  `Lʳ` norms (`MeasureTheory.MemLp.norm_convolutionLpL_le`,
-  `MeasureTheory.MemLp.norm_convolutionLpL_sub_le`).
-* `MeasureTheory.Lp.convolutionL1Top`: convolution with an essentially bounded scalar kernel, as
-  an operator `L¹ → L^∞` of norm at most the `L^∞` norm of the kernel
-  (`MeasureTheory.Lp.norm_convolutionL1Top_le`).
+* {forward}`ContinuousLinearMap.convolutionLpL`: convolution as a continuous bilinear map
+  $`L^r \times L^p \to L^q`.
+* {forward}`ContinuousLinearMap.coeFn_convolutionLpL`: it is represented by the pointwise
+  convolution.
+* {forward}`ContinuousLinearMap.norm_convolutionLpL_apply_apply_le`: Young's inequality
+  $`\|k \star_L f\|_q \le \|L\| \|k\|_r \|f\|_p`.
+* {forward}`MeasureTheory.MemLp.convolutionLpL`: convolution with a fixed operator-valued kernel in
+  $`L^r`, as an operator $`L^p \to L^q`. Its norm, and the distance between two such operators, are
+  bounded by $`L^r` norms ({forward}`MeasureTheory.MemLp.norm_convolutionLpL_le`,
+  {forward}`MeasureTheory.MemLp.norm_convolutionLpL_sub_le`).
+* {forward}`MeasureTheory.Lp.convolutionL1Top`: convolution with an essentially bounded scalar
+  kernel, as an operator $`L^1 \to L^{\infty}` of norm at most the $`L^{\infty}` norm of the kernel
+  ({forward}`MeasureTheory.Lp.norm_convolutionL1Top_le`).
 -/
 
 public section
@@ -54,7 +62,7 @@ namespace ContinuousLinearMap
 
 variable [NormedSpace ℝ Z] [Fact (1 ≤ r)] [Fact (1 ≤ p)]
 
-/-- The class in `L^q` of the convolution of `k ∈ Lʳ` and `f ∈ Lᵖ`. -/
+/-- The class in $`L^q` of the convolution of $`k \in L^r` and $`f \in L^p`. -/
 private noncomputable def convolutionToLp (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) (k : Lp X r μ)
     (f : Lp Y p μ) : Lp Z q μ :=
   ((Lp.memLp k).memLp_convolution L (Lp.memLp f) Fact.out Fact.out h).toLp _
@@ -106,10 +114,11 @@ private theorem convolutionToLp_smul_right (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) (c
 variable [Fact (1 ≤ q)]
 
 variable (μ) in
-/-- **Convolution along a bilinear map as a continuous bilinear map `Lʳ × Lᵖ → L^q`**, for
-`1/r + 1/p = 1 + 1/q`. It sends the classes of `k` and `f` to the class of
-`x ↦ ∫ t, L (k t) (f (x - t)) ∂μ` (`ContinuousLinearMap.coeFn_convolutionLpL`). As for the Bochner
-integral, the convolution vanishes unless `Z` is complete. -/
+/-- *Convolution along a bilinear map as a continuous bilinear map $`L^r \times L^p \to L^q`*, for
+$`1/r + 1/p = 1 + 1/q`. It sends the classes of $`k` and $`f` to the class of
+$`x \mapsto \int L(k(t), f(x - t)) \, d\mu(t)`
+({forward}`ContinuousLinearMap.coeFn_convolutionLpL`). As for the Bochner integral, the convolution
+vanishes unless {lean}`Z` is complete. -/
 noncomputable def convolutionLpL (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) :
     Lp X r μ →L[𝕜] Lp Y p μ →L[𝕜] Lp Z q μ :=
   LinearMap.mkContinuous₂
@@ -118,13 +127,14 @@ noncomputable def convolutionLpL (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) :
       (convolutionToLp_smul_right L h))
     ‖L‖ (norm_convolutionToLp_le L h)
 
-/-- The convolution of the classes `k` and `f` is represented almost everywhere by
-`x ↦ ∫ t, L (k t) (f (x - t)) ∂μ`. -/
+/-- The convolution of the classes {lean}`k` and {lean}`f` is represented almost everywhere by
+$`x \mapsto \int L(k(t), f(x - t)) \, d\mu(t)`. -/
 theorem coeFn_convolutionLpL (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) (k : Lp X r μ) (f : Lp Y p μ) :
     L.convolutionLpL μ h k f =ᵐ[μ] (k : G → X) ⋆[L, μ] (f : G → Y) :=
   MemLp.coeFn_toLp ((Lp.memLp k).memLp_convolution L (Lp.memLp f) Fact.out Fact.out h)
 
-/-- **Young's inequality**: `‖k ⋆[L] f‖_q ≤ ‖L‖ ‖k‖_r ‖f‖_p` for `1/r + 1/p = 1 + 1/q`. -/
+/-- *Young's inequality*: $`\|k \star_L f\|_q \le \|L\| \|k\|_r \|f\|_p` for $`1/r + 1/p = 1 + 1/q`.
+-/
 theorem norm_convolutionLpL_apply_apply_le (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) (k : Lp X r μ)
     (f : Lp Y p μ) : ‖L.convolutionLpL μ h k f‖ ≤ ‖L‖ * ‖k‖ * ‖f‖ :=
   norm_convolutionToLp_le L h k f
@@ -136,9 +146,10 @@ namespace MeasureTheory.MemLp
 variable [NormedSpace ℝ Z] [SMulCommClass ℝ 𝕜 Z] [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   {k k' : G → Y →L[𝕜] Z}
 
-/-- **Convolution with an operator-valued kernel.** For `k ∈ Lʳ` with values in `Y →L[𝕜] Z` and
-`1/r + 1/p = 1 + 1/q`, this is the operator `Lᵖ → L^q` that sends the class of `f` to the class of
-`x ↦ ∫ t, k t (f (x - t)) ∂μ` (`MeasureTheory.MemLp.coeFn_convolutionLpL`). -/
+/-- *Convolution with an operator-valued kernel.* For $`k \in L^r` with values in {lean}`Y →L[𝕜] Z`
+and $`1/r + 1/p = 1 + 1/q`, this is the operator $`L^p \to L^q` that sends the class of $`f` to the
+class of $`x \mapsto \int k(t)(f(x - t)) \, d\mu(t)`
+({forward}`MeasureTheory.MemLp.coeFn_convolutionLpL`). -/
 noncomputable def convolutionLpL (hk : MemLp k r μ) (hr : 1 ≤ r) (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) :
     Lp Y p μ →L[𝕜] Lp Z q μ :=
   have : Fact (1 ≤ r) := ⟨hr⟩
@@ -153,8 +164,8 @@ theorem coeFn_convolutionLpL (hk : MemLp k r μ) (hr : 1 ≤ r) (h : r⁻¹ + p�
   rw [← convolution_congr _ hk.coeFn_toLp .rfl]
   exact ContinuousLinearMap.coeFn_convolutionLpL _ h _ f
 
-/-- **Young's inequality for the difference of two operators.** The distance between the
-convolution operators of two kernels is at most the `Lʳ` distance of the kernels. -/
+/-- *Young's inequality for the difference of two operators.* The distance between the
+convolution operators of two kernels is at most the $`L^r` distance of the kernels. -/
 theorem norm_convolutionLpL_sub_le (hk : MemLp k r μ) (hk' : MemLp k' r μ) (hr : 1 ≤ r)
     (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) :
     ‖hk.convolutionLpL hr h - hk'.convolutionLpL hr h‖ ≤ (eLpNorm (k - k') r μ).toReal := by
@@ -166,8 +177,8 @@ theorem norm_convolutionLpL_sub_le (hk : MemLp k r μ) (hk' : MemLp k' r μ) (hr
   gcongr
   exact mul_le_of_le_one_left ENNReal.toReal_nonneg ContinuousLinearMap.norm_id_le
 
-/-- **Young's inequality.** The norm of convolution with an operator-valued kernel, as an operator
-`Lᵖ → L^q`, is at most the `Lʳ` norm of the kernel. -/
+/-- *Young's inequality.* The norm of convolution with an operator-valued kernel, as an operator
+$`L^p \to L^q`, is at most the $`L^r` norm of the kernel. -/
 theorem norm_convolutionLpL_le (hk : MemLp k r μ) (hr : 1 ≤ r) (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) :
     ‖hk.convolutionLpL hr h‖ ≤ (eLpNorm k r μ).toReal := by
   have : Fact (1 ≤ r) := ⟨hr⟩
@@ -184,25 +195,27 @@ namespace MeasureTheory.Lp
 variable [NormedSpace ℝ Y] [SMulCommClass ℝ 𝕜 Y]
 
 variable (Y) in
-/-- **Convolution with an essentially bounded scalar kernel** as an operator `L¹ → L^∞`. For
-`k ∈ L^∞(μ; 𝕜)` it sends the class of `f` to the class of `x ↦ ∫ y, k (x - y) • f y ∂μ`
-(`MeasureTheory.Lp.coeFn_convolutionL1Top`), and its norm is at most `‖k‖_∞`
-(`MeasureTheory.Lp.norm_convolutionL1Top_le`). It is `ContinuousLinearMap.convolutionLpL` for
-scalar multiplication and the exponents `r = ∞`, `p = 1`, `q = ∞`. -/
+/-- *Convolution with an essentially bounded scalar kernel* as an operator $`L^1 \to L^{\infty}`.
+For $`k \in L^{\infty}(\mu; \Bbbk)` it sends the class of $`f` to the class of
+$`x \mapsto \int k(x - y) \cdot f(y) \, d\mu(y)`
+({forward}`MeasureTheory.Lp.coeFn_convolutionL1Top`), and its norm is at most $`\|k\|_{\infty}`
+({forward}`MeasureTheory.Lp.norm_convolutionL1Top_le`). It is
+{name}`ContinuousLinearMap.convolutionLpL` for scalar multiplication and the exponents
+$`r = \infty`, $`p = 1`, $`q = \infty`. -/
 noncomputable def convolutionL1Top (k : Lp 𝕜 ∞ μ) : Lp Y 1 μ →L[𝕜] Lp Y ∞ μ :=
   (ContinuousLinearMap.lsmul 𝕜 𝕜 (E := Y)).convolutionLpL μ
     (by simp : (∞⁻¹ + 1⁻¹ : ℝ≥0∞) = 1 + ∞⁻¹) k
 
-/-- Convolution with an essentially bounded kernel `k`, represented by `g`, sends `f` to
-`x ↦ ∫ y, g (x - y) • f y ∂μ` almost everywhere. -/
+/-- Convolution with an essentially bounded kernel {lean}`k`, represented by {lean}`g`, sends
+{lean}`f` to {lean}`fun x ↦ ∫ y, g (x - y) • f y ∂μ` almost everywhere. -/
 theorem coeFn_convolutionL1Top {k : Lp 𝕜 ∞ μ} {g : G → 𝕜} (hkg : k =ᵐ[μ] g) (f : Lp Y 1 μ) :
     convolutionL1Top Y k f =ᵐ[μ] fun x ↦ ∫ y, g (x - y) • f y ∂μ := by
   refine (ContinuousLinearMap.coeFn_convolutionLpL _ _ _ f).trans (.of_forall fun x ↦ ?_)
   rw [convolution_congr _ hkg .rfl, convolution_eq_swap]
   simp only [ContinuousLinearMap.lsmul_apply]
 
-/-- **Young's inequality for `L¹ → L^∞`.** Convolution with an essentially bounded kernel `k` has
-norm at most `‖k‖_∞`. -/
+/-- *Young's inequality for $`L^1 \to L^{\infty}`.* Convolution with an essentially bounded kernel
+{lean}`k` has norm at most $`\|k\|_{\infty}`. -/
 theorem norm_convolutionL1Top_le (k : Lp 𝕜 ∞ μ) : ‖convolutionL1Top Y k‖ ≤ ‖k‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun f ↦
     (ContinuousLinearMap.norm_convolutionLpL_apply_apply_le _ _ _ f).trans <|

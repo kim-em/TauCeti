@@ -9,40 +9,48 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Series dominated pointwise by an `Lᵖ` function
+# Series dominated pointwise by an $`L^p` function
 
-Let `fᵢ`, for `i` in a countable index type, be almost everywhere strongly measurable functions
-with values in a normed group `E`, and let `G ∈ Lᵖ(μ)` be real-valued with
-`∑_{i ∈ s} ‖fᵢ(x)‖ ≤ G(x)` for every finite set `s` and almost every `x`. Such a series need not
-converge in the norm of `Lᵖ`: for `p = ∞`, indicators of disjoint sets of positive measure times
-unit vectors give partial sums at distance one from the sum. It nevertheless behaves well in
-every weaker sense:
+Let $`f_i`, for $`i` in a countable index type, be almost everywhere strongly measurable functions
+with values in a normed group $`E`, and let $`G \in L^p(\mu)` be real-valued with
+$`\sum_{i \in s} \|f_i(x)\| \le G(x)` for every finite set $`s` and almost every $`x`. Such a series
+need not converge in the norm of $`L^p`: for $`p = \infty`, indicators of disjoint sets of positive
+measure times unit vectors give partial sums at distance one from the sum. It nevertheless behaves
+well in every weaker sense:
 
-* it converges absolutely at almost every point, when `E` is complete;
-* any almost everywhere sum `F` satisfies `‖F(x)‖ ≤ G(x)`, so `F ∈ Lᵖ` with `‖F‖ₚ ≤ ‖G‖ₚ`;
-* for finite `p` the partial sums converge to `F` in `Lᵖ`, by dominated convergence;
-* for every measurable field `φ` of continuous linear maps with `‖φ‖ G` integrable, the series of
-  integrals `∑ᵢ ∫ φ(x) (fᵢ(x)) dμ` has sum `∫ φ(x) (F(x)) dμ`. For `p = ∞` this applies to
-  every `φ ∈ L¹(μ; E*)`, which is convergence of the partial sums in the weak-star sense. This
-  needs no `Lᵖ` theory, and is `MeasureTheory.hasSum_integral_apply_of_ae_hasSum` in
-  `TauCeti.MeasureTheory.Integral.DominatedConvergence`.
+* it converges absolutely at almost every point, when $`E` is complete;
+* any almost everywhere sum $`F` satisfies $`\|F(x)\| \le G(x)`, so $`F \in L^p` with
+  $`\|F\|_p \le \|G\|_p`;
+* for finite $`p` the partial sums converge to $`F` in $`L^p`, by dominated convergence;
+* for every measurable field $`\varphi` of continuous linear maps with $`\|\varphi\| G` integrable,
+  the series of integrals $`\sum_i \int \varphi(x)(f_i(x)) \, d\mu` has sum
+  $`\int \varphi(x)(F(x)) \, d\mu`. For $`p = \infty` this applies to every
+  $`\varphi \in L^1(\mu; E^*)`, which is convergence of the partial sums in the weak-star sense.
+  This needs no $`L^p` theory, and is {name}`MeasureTheory.hasSum_integral_apply_of_ae_hasSum` in
+  {module}`TauCeti.MeasureTheory.Integral.DominatedConvergence`.
 
-The main application is to series `∑ᵢ gᵢ ⊗ vᵢ` with scalar coefficients `gᵢ` satisfying
-`∑ᵢ ‖gᵢ‖ ≤ G` and bounded vectors `‖vᵢ‖ ≤ C`. Such series arise when a positive operator on
-scalar `L∞` is applied termwise to a countably valued vector function.
+The main application is to series $`\sum_i g_i \otimes v_i` with scalar coefficients $`g_i`
+satisfying $`\sum_i \|g_i\| \le G` and bounded vectors $`\|v_i\| \le C`. Such series arise when a
+positive operator on scalar $`L^\infty` is applied termwise to a countably valued vector function.
 
 ## Main declarations
 
-* `MeasureTheory.ae_hasSum_tsum_of_forall_sum_norm_le`: almost everywhere absolute convergence.
-* `MeasureTheory.ae_norm_le_of_ae_hasSum`: the pointwise bound `‖F(x)‖ ≤ G(x)`.
-* `MeasureTheory.eLpNorm_le_of_ae_hasSum`: the bound `‖F‖ₚ ≤ ‖G‖ₚ`.
-* `MeasureTheory.memLp_of_ae_hasSum`: the sum lies in `Lᵖ`.
-* `MeasureTheory.tendsto_eLpNorm_sum_sub_of_ae_hasSum`: convergence in `Lᵖ` for `p ≠ ∞`.
-* `MeasureTheory.Lp.exists_ae_hasSum_of_forall_sum_norm_le`: existence of the sum in `Lᵖ`.
-* `MeasureTheory.Lp.exists_ae_hasSum_smul_of_forall_sum_norm_le`: the series `∑ᵢ gᵢ ⊗ vᵢ`, with
-  `‖F‖ₚ ≤ C ‖G‖ₚ`.
+* {forward}`MeasureTheory.ae_hasSum_tsum_of_forall_sum_norm_le`: almost everywhere absolute
+  convergence.
+* {forward}`MeasureTheory.ae_norm_le_of_ae_hasSum`: the pointwise bound $`\|F(x)\| \le G(x)`.
+* {forward}`MeasureTheory.eLpNorm_le_of_ae_hasSum`: the bound $`\|F\|_p \le \|G\|_p`.
+* {forward}`MeasureTheory.memLp_of_ae_hasSum`: the sum lies in $`L^p`.
+* {forward}`MeasureTheory.tendsto_eLpNorm_sum_sub_of_ae_hasSum`: convergence in $`L^p` for
+  $`p \ne \infty`.
+* {forward}`MeasureTheory.Lp.exists_ae_hasSum_of_forall_sum_norm_le`: existence of the sum in
+  $`L^p`.
+* {forward}`MeasureTheory.Lp.exists_ae_hasSum_smul_of_forall_sum_norm_le`: the series
+  $`\sum_i g_i \otimes v_i`, with $`\|F\|_p \le C \|G\|_p`.
 -/
 
 public section
@@ -55,16 +63,16 @@ namespace MeasureTheory
 variable {α ι E : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   {p : ℝ≥0∞} {f : ι → α → E} {G : α → ℝ} {F : α → E}
 
-/-- If the finite partial sums of `‖fᵢ(x)‖` are bounded by `G(x)` and `∑ᵢ fᵢ(x) = F(x)`, then
-`‖F(x)‖ ≤ G(x)`, at almost every point. -/
+/-- If the finite partial sums of $`\|f_i(x)\|` are bounded by $`G(x)` and $`\sum_i f_i(x) = F(x)`,
+then $`\|F(x)\| \le G(x)`, at almost every point. -/
 theorem ae_norm_le_of_ae_hasSum (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x)
     (hF : ∀ᵐ x ∂μ, HasSum (fun i => f i x) (F x)) : ∀ᵐ x ∂μ, ‖F x‖ ≤ G x := by
   filter_upwards [hfG, hF] with x hx hFx
   exact le_of_tendsto' hFx.norm fun s => (norm_sum_le _ _).trans (hx s)
 
-/-- **Dominated series converge absolutely almost everywhere.** If the finite partial sums of
-`‖fᵢ(x)‖` are bounded by `G(x)` at almost every point, with values in a complete space, then
-`∑ᵢ fᵢ(x)` converges to `∑' i, fᵢ(x)` at almost every point. -/
+/-- *Dominated series converge absolutely almost everywhere.* If the finite partial sums of
+$`\|f_i(x)\|` are bounded by $`G(x)` at almost every point, with values in a complete space, then
+$`\sum_i f_i(x)` converges to $`\sum'_i f_i(x)` at almost every point. -/
 theorem ae_hasSum_tsum_of_forall_sum_norm_le [CompleteSpace E]
     (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x) :
     ∀ᵐ x ∂μ, HasSum (fun i => f i x) (∑' i, f i x) := by
@@ -72,23 +80,24 @@ theorem ae_hasSum_tsum_of_forall_sum_norm_le [CompleteSpace E]
   exact ((summable_of_sum_le (fun i => norm_nonneg _) hx).of_norm).hasSum
 
 /-- The almost everywhere sum of a countable family of almost everywhere strongly measurable
-functions whose partial sums of norms are bounded by `G` has `Lᵖ` seminorm at most that of `G`. -/
+functions whose partial sums of norms are bounded by {lean}`G` has $`L^p` seminorm at most that of
+{lean}`G`. -/
 theorem eLpNorm_le_of_ae_hasSum [Countable ι] (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x)
     (hF : ∀ᵐ x ∂μ, HasSum (fun i => f i x) (F x)) : eLpNorm F p μ ≤ eLpNorm G p μ :=
   eLpNorm_mono_ae_real (aestronglyMeasurable_of_ae_hasSum hf hF) (ae_norm_le_of_ae_hasSum hfG hF)
 
-/-- **Dominated series in `Lᵖ`.** The almost everywhere sum of a countable family of almost
-everywhere strongly measurable functions whose partial sums of norms are bounded by `G ∈ Lᵖ`
-lies in `Lᵖ`. -/
+/-- *Dominated series in $`L^p`.* The almost everywhere sum of a countable family of almost
+everywhere strongly measurable functions whose partial sums of norms are bounded by $`G \in L^p`
+lies in $`L^p`. -/
 theorem memLp_of_ae_hasSum [Countable ι] (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     (hG : MemLp G p μ) (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x)
     (hF : ∀ᵐ x ∂μ, HasSum (fun i => f i x) (F x)) : MemLp F p μ :=
   hG.mono' (aestronglyMeasurable_of_ae_hasSum hf hF) (ae_norm_le_of_ae_hasSum hfG hF)
 
-/-- **Dominated series converge in `Lᵖ` for finite `p`.** If the partial sums of norms of a
-countable family are bounded by `G ∈ Lᵖ` with `p ≠ ∞`, its finite partial sums converge in `Lᵖ`
-to its almost everywhere sum. -/
+/-- *Dominated series converge in $`L^p` for finite {lean}`p`.* If the partial sums of norms of a
+countable family are bounded by $`G \in L^p` with $`p \ne \infty`, its finite partial sums converge
+in $`L^p` to its almost everywhere sum. -/
 theorem tendsto_eLpNorm_sum_sub_of_ae_hasSum [Countable ι] (hp : p ≠ ∞)
     (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hG : MemLp G p μ)
     (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x)
@@ -107,10 +116,10 @@ theorem tendsto_eLpNorm_sum_sub_of_ae_hasSum [Countable ι] (hp : p ≠ ∞)
 
 namespace Lp
 
-/-- **The sum of a dominated series in `Lᵖ`.** If the partial sums of norms of a countable family
-of almost everywhere strongly measurable functions with values in a Banach space are bounded by
-`G ∈ Lᵖ`, the series converges absolutely almost everywhere to an element of `Lᵖ` whose norm is
-at most `‖G‖ₚ`. -/
+/-- *The sum of a dominated series in $`L^p`.* If the partial sums of norms of a countable family of
+almost everywhere strongly measurable functions with values in a Banach space are bounded by
+$`G \in L^p`, the series converges absolutely almost everywhere to an element of $`L^p` whose norm
+is at most $`\|G\|_p`. -/
 theorem exists_ae_hasSum_of_forall_sum_norm_le [CompleteSpace E] [Countable ι]
     (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hG : MemLp G p μ)
     (hfG : ∀ᵐ x ∂μ, ∀ s : Finset ι, ∑ i ∈ s, ‖f i x‖ ≤ G x) :
@@ -124,10 +133,10 @@ theorem exists_ae_hasSum_of_forall_sum_norm_le [CompleteSpace E] [Countable ι]
   · rw [norm_toLp]
     exact ENNReal.toReal_mono hG.eLpNorm_ne_top (eLpNorm_le_of_ae_hasSum hf hfG hF)
 
-/-- **Series of scalar multiples of bounded vectors.** Let `gᵢ` be almost everywhere strongly
-measurable scalar functions whose partial sums of absolute values are bounded by `G ∈ Lᵖ`, and let
-`‖vᵢ‖ ≤ C` in a Banach space. Then `∑ᵢ gᵢ(x) vᵢ` converges absolutely almost everywhere to an
-element of `Lᵖ` of norm at most `C ‖G‖ₚ`. -/
+/-- *Series of scalar multiples of bounded vectors.* Let $`g_i` be almost everywhere strongly
+measurable scalar functions whose partial sums of absolute values are bounded by $`G \in L^p`, and
+let $`\|v_i\| \le C` in a Banach space. Then $`\sum_i g_i(x) v_i` converges absolutely almost
+everywhere to an element of $`L^p` of norm at most $`C \|G\|_p`. -/
 theorem exists_ae_hasSum_smul_of_forall_sum_norm_le {𝕜 : Type*} [NormedField 𝕜]
     [NormedSpace 𝕜 E] [CompleteSpace E] [Countable ι] {g : ι → α → 𝕜}
     (hg : ∀ i, AEStronglyMeasurable (g i) μ) (hG : MemLp G p μ)

@@ -9,56 +9,64 @@ public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import TauCeti.MeasureTheory.Function.Lp.Norm
 public import TauCeti.MeasureTheory.Function.Lp.One
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation by simple functions
 
-Mathlib's `MeasureTheory.SimpleFunc.approxOn f hf s y₀ h₀` is a sequence of simple functions with
-values in `s` converging pointwise to a measurable function `f` whose values lie in the closure of
-the separable set `s` (`MeasureTheory.SimpleFunc.tendsto_approxOn`). When `s` is totally bounded
-the convergence is uniform: finitely many points of the dense sequence underlying `approxOn`
-already form an `ε`-net of `closure s`, and from then on every approximant is within `ε` of `f`.
+Mathlib's {name}`MeasureTheory.SimpleFunc.approxOn`, written
+$`\operatorname{approxOn}(f, hf, s, y_0, h_0)`, is a sequence of simple functions with values in
+$`s` converging pointwise to a measurable function $`f` whose values lie in the closure of
+the separable set $`s` ({name}`MeasureTheory.SimpleFunc.tendsto_approxOn`). When $`s` is totally
+bounded the convergence is uniform: finitely many points of the dense sequence underlying
+{name}`MeasureTheory.SimpleFunc.approxOn` already form an $`\varepsilon`-net of
+$`\operatorname{closure}(s)`, and from then on every approximant is within $`\varepsilon` of $`f`.
 
-Thus a measurable function with totally bounded range, such as a bounded measurable function into
-a finite-dimensional normed space, is a uniform limit of measurable finite-range functions whose
-values stay in any prescribed totally bounded set containing its range. This is the
-approximation behind integration of bounded measurable functions against projection-valued
-measures, where uniform rather than pointwise control is needed. It also shows that simple
-functions are dense in `L∞` with values in a proper normed group, such as a finite-dimensional
-normed space, for any measure: an essentially bounded function has a bounded measurable
-representative.
+Thus a measurable function with totally bounded range, such as a bounded measurable function into a
+finite-dimensional normed space, is a uniform limit of measurable finite-range functions whose
+values stay in any prescribed totally bounded set containing its range. This is the approximation
+behind integration of bounded measurable functions against projection-valued measures, where uniform
+rather than pointwise control is needed. It also shows that simple functions are dense in
+$`L^\infty` with values in a proper normed group, such as a finite-dimensional normed space, for any
+measure: an essentially bounded function has a bounded measurable representative.
 
 ## Main statements
 
-* `MeasureTheory.SimpleFunc.tendstoUniformlyOn_nearestPt` — nearest-point projections onto the
-  initial segments of a sequence converge uniformly to the identity on every totally bounded set
+* {forward}`MeasureTheory.SimpleFunc.tendstoUniformlyOn_nearestPt` — nearest-point projections onto
+  the initial segments of a sequence converge uniformly to the identity on every totally bounded set
   in the closure of the sequence.
-* `MeasureTheory.SimpleFunc.tendstoUniformly_approxOn` — for totally bounded `s`, the simple
-  approximants `approxOn f hf s y₀ h₀ n` converge to `f` uniformly.
-* `MeasureTheory.SimpleFunc.toLpTop μ 𝕜`, `MeasureTheory.SimpleFunc.toLpTop_one`: the class in
-  `L∞(μ)` of a simple function as a linear map, sending the constant simple function `1` to `1`.
-* `MeasureTheory.SimpleFunc.denseRange_toLpTop` — simple functions are dense in `L∞` with values
-  in a proper normed group.
-* `MeasureTheory.SimpleFunc.memLp_of_support_subset` — a simple function supported in a set of
-  finite measure lies in every `Lᵖ`.
-* `MeasureTheory.SimpleFunc.integrable_toLp` — the class in `Lᵖ`, `p < ∞`, of a simple
-  function is integrable.
-* `MeasureTheory.SimpleFunc.eLpNorm_eq_top_of_not_memLp` — a simple function outside `Lᵖ` for one
-  exponent `p` has infinite `L^q` norm for every `0 < q < ∞`.
-* `MeasureTheory.Lp.simpleFunc.memLp_toSimpleFunc_of_ne_top` — a simple function of `Lᵖ`,
-  `p < ∞`, lies in every `Lʳ`.
-* `MeasureTheory.Lp.simpleFunc.memLp_of_ne_top` — the same statement for the function itself.
-* `MeasureTheory.Lp.dense_setOf_memLp` — for `1 ≤ p < ∞`, the functions of `Lᵖ` that also lie in
-  `Lʳ` are dense in `Lᵖ`.
-* `MeasureTheory.Lp.continuousLinearMap_ext_of_memLp` — two continuous semilinear maps out of
-  `Lᵖ`, `1 ≤ p < ∞`, that agree on `Lᵖ ∩ Lʳ` are equal.
-* `MeasureTheory.SimpleFunc.eNorm_approxOn_zero_le` — the simple approximants based at `0` of a
-  measurable function `φ` into a seminormed group are bounded in norm by `2 ‖φ‖`.
-* `MeasureTheory.SimpleFunc.tendsto_eLpNorm_approxOn_range` — for `p < ∞`, the `Lᵖ` norms of the
-  simple approximants of a measurable function converge to its `Lᵖ` norm, finite or not.
-* `MeasureTheory.MemLp.exists_simpleFunc_tendsto_eLpNorm_sub_and_eLpNorm` — a function in `Lʳ`,
-  `r < ∞`, is the limit in `Lʳ` of simple functions whose `Lᵖ` norms converge to its own for every
-  exponent `p`.
+* {forward}`MeasureTheory.SimpleFunc.tendstoUniformly_approxOn` — for totally bounded $`s`, the
+  simple approximants $`\operatorname{approxOn}(f, hf, s, y_0, h_0, n)` converge to $`f` uniformly.
+* {forward}`MeasureTheory.SimpleFunc.toLpTop` μ 𝕜, {forward}`MeasureTheory.SimpleFunc.toLpTop_one`:
+  the class in $`L^\infty(\mu)` of a simple function as a linear map, sending the constant simple
+  function $`1` to $`1`.
+* {forward}`MeasureTheory.SimpleFunc.denseRange_toLpTop` — simple functions are dense in $`L^\infty`
+  with values in a proper normed group.
+* {forward}`MeasureTheory.SimpleFunc.memLp_of_support_subset` — a simple function supported in a set
+  of finite measure lies in every $`L^p`.
+* {forward}`MeasureTheory.SimpleFunc.integrable_toLp` — the class in $`L^p`, $`p < \infty`, of a
+  simple function is integrable.
+* {forward}`MeasureTheory.SimpleFunc.eLpNorm_eq_top_of_not_memLp` — a simple function outside $`L^p`
+  for one exponent $`p` has infinite $`L^q` norm for every $`0 < q < \infty`.
+* {forward}`MeasureTheory.Lp.simpleFunc.memLp_toSimpleFunc_of_ne_top` — a simple function of $`L^p`,
+  $`p < \infty`, lies in every $`L^r`.
+* {forward}`MeasureTheory.Lp.simpleFunc.memLp_of_ne_top` — the same statement for the function
+  itself.
+* {forward}`MeasureTheory.Lp.dense_setOf_memLp` — for $`1 \le p < \infty`, the functions of $`L^p`
+  that also lie in $`L^r` are dense in $`L^p`.
+* {forward}`MeasureTheory.Lp.continuousLinearMap_ext_of_memLp` — two continuous semilinear maps out
+  of $`L^p`, $`1 \le p < \infty`, that agree on $`L^p \cap L^r` are equal.
+* {forward}`MeasureTheory.SimpleFunc.eNorm_approxOn_zero_le` — the simple approximants based at $`0`
+  of a measurable function $`\varphi` into a seminormed group are bounded in norm by
+  $`2 \|\varphi\|`.
+* {forward}`MeasureTheory.SimpleFunc.tendsto_eLpNorm_approxOn_range` — for $`p < \infty`, the $`L^p`
+  norms of the simple approximants of a measurable function converge to its $`L^p` norm, finite or
+  not.
+* {forward}`MeasureTheory.MemLp.exists_simpleFunc_tendsto_eLpNorm_sub_and_eLpNorm` — a function in
+  $`L^r`, $`r < \infty`, is the limit in $`L^r` of simple functions whose $`L^p` norms converge to
+  its own for every exponent $`p`.
 -/
 
 public section
@@ -70,8 +78,9 @@ namespace MeasureTheory.SimpleFunc
 
 variable {α β : Type*} [MeasurableSpace α] [PseudoEMetricSpace α] [OpensMeasurableSpace α]
 
-/-- The nearest-point projections `nearestPt e N` onto `{e 0, …, e N}` converge to the identity
-uniformly on every totally bounded set contained in the closure of the range of `e`. -/
+/-- The nearest-point projections $`\operatorname{nearestPt}(e, N)` onto $`\{e(0), \ldots, e(N)\}`
+converge to the identity uniformly on every totally bounded set contained in the closure of the
+range of {lean}`e`. -/
 theorem tendstoUniformlyOn_nearestPt {e : ℕ → α} {S : Set α} (hS : TotallyBounded S)
     (hSe : S ⊆ closure (range e)) :
     TendstoUniformlyOn (fun N ↦ ⇑(nearestPt e N)) id atTop S := by
@@ -99,8 +108,9 @@ theorem tendstoUniformlyOn_nearestPt {e : ℕ → α} {S : Set α} (hS : Totally
 
 variable [MeasurableSpace β]
 
-/-- If `s` is totally bounded, the simple approximants `approxOn f hf s y₀ h₀ n` of a measurable
-function `f` with values in the closure of `s` converge to `f` uniformly. -/
+/-- If {lean}`s` is totally bounded, the simple approximants
+$`\operatorname{approxOn}(f, hf, s, y_0, h_0, n)` of a measurable function {lean}`f` with values in
+the closure of {lean}`s` converge to {lean}`f` uniformly. -/
 theorem tendstoUniformly_approxOn {f : β → α} (hf : Measurable f) {s : Set α} {y₀ : α}
     (h₀ : y₀ ∈ s) [SeparableSpace s] (hs : TotallyBounded s) (hfs : ∀ x, f x ∈ closure s) :
     TendstoUniformly (fun n ↦ ⇑(approxOn f hf s y₀ h₀ n)) f atTop := by
@@ -125,19 +135,19 @@ namespace SimpleFunc
 variable {𝕜 E : Type*} [NormedAddCommGroup E] [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
 variable (μ 𝕜) in
-/-- The class in `L∞(μ)` of a simple function, as a linear map. This is Mathlib's
-`MeasureTheory.SimpleFunc.toLp` at exponent `∞`, where every simple function is essentially
-bounded whatever the measure. -/
+/-- The class in $`L^\infty(\mu)` of a simple function, as a linear map. This is Mathlib's
+{name}`MeasureTheory.SimpleFunc.toLp` at exponent $`\infty`, where every simple function is
+essentially bounded whatever the measure. -/
 noncomputable def toLpTop : SimpleFunc α E →ₗ[𝕜] Lp E ∞ μ where
   toFun f := (f.memLp_top μ).toLp f
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The class of a simple function in `L∞` is almost everywhere the function. -/
+/-- The class of a simple function in $`L^\infty` is almost everywhere the function. -/
 theorem coeFn_toLpTop (f : SimpleFunc α E) : toLpTop μ 𝕜 f =ᵐ[μ] f :=
   MemLp.coeFn_toLp (f.memLp_top μ)
 
-/-- The class in `L∞` of the constant simple function `1` is `1`. -/
+/-- The class in $`L^\infty` of the constant simple function $`1` is $`1`. -/
 @[simp]
 theorem toLpTop_one {𝕜 E : Type*} [NormedAddCommGroup E] [One E]
     [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] :
@@ -147,7 +157,7 @@ theorem toLpTop_one {𝕜 E : Type*} [NormedAddCommGroup E] [One E]
       Lp.coeFn_one (E := E) (μ := μ)] with x h₁ h₂
     rw [h₁, FunLike.coe_one, h₂]
 
-/-- Simple functions are dense in `L∞` with values in a proper normed group, such as a
+/-- Simple functions are dense in $`L^\infty` with values in a proper normed group, such as a
 finite-dimensional normed space, for any measure: an essentially bounded function has a bounded
 measurable representative, which is a uniform limit of simple functions. -/
 theorem denseRange_toLpTop [ProperSpace E] :
@@ -183,21 +193,21 @@ theorem denseRange_toLpTop [ProperSpace E] :
   rw [hsub, Pi.sub_apply, hx, hφx, ← dist_eq_norm, dist_comm]
   exact (hN n hn x).le
 
-/-- A simple function supported in a set of finite measure lies in `Lᵖ` for every exponent. -/
+/-- A simple function supported in a set of finite measure lies in $`L^p` for every exponent. -/
 theorem memLp_of_support_subset {p : ℝ≥0∞} {f : SimpleFunc α E} {T : Set α}
     (hfT : Function.support f ⊆ T) (hμT : μ T ≠ ∞) : MemLp f p μ :=
   memLp_of_finite_measure_preimage p fun w hw ↦ by
     have hwT : f ⁻¹' {w} ⊆ T := fun x hx ↦ hfT fun h ↦ hw ((mem_singleton_iff.1 hx).symm.trans h)
     exact (measure_mono hwT).trans_lt hμT.lt_top
 
-/-- The class in `Lᵖ`, `p < ∞`, of a simple function is integrable: a simple function in `Lᵖ`
-has support of finite measure. -/
+/-- The class in $`L^p`, $`p < \infty`, of a simple function is integrable: a simple function in
+$`L^p` has support of finite measure. -/
 theorem integrable_toLp {p : ℝ≥0∞} {f : SimpleFunc α E} (hp : p ≠ ∞)
     (hf : MemLp f p μ) : Integrable (hf.toLp f) μ :=
   ((memLp_iff_integrable hp).1 hf).congr hf.coeFn_toLp.symm
 
-/-- A simple function outside `Lᵖ` for one exponent `p` has infinite `L^q` norm for every
-`0 < q < ∞`. -/
+/-- A simple function outside $`L^p` for one exponent {lean}`p` has infinite $`L^q` norm for every
+$`0 < q < \infty`. -/
 theorem eLpNorm_eq_top_of_not_memLp {p q : ℝ≥0∞} {f : SimpleFunc α E} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) (hf : ¬MemLp f p μ) : eLpNorm f q μ = ∞ := by
   by_contra h
@@ -209,29 +219,29 @@ theorem eLpNorm_eq_top_of_not_memLp {p q : ℝ≥0∞} {f : SimpleFunc α E} (hq
 
 end SimpleFunc
 
-/-- A simple function of `Lᵖ`, `p < ∞`, has support of finite measure, so it lies in every
-`Lʳ`. -/
+/-- A simple function of $`L^p`, $`p < \infty`, has support of finite measure, so it lies in every
+$`L^r`. -/
 theorem Lp.simpleFunc.memLp_toSimpleFunc_of_ne_top {E : Type*} [NormedAddCommGroup E]
     {p : ℝ≥0∞} (hp : p ≠ ∞) (r : ℝ≥0∞) (f : Lp.simpleFunc E p μ) :
     MemLp (Lp.simpleFunc.toSimpleFunc f) r μ :=
   SimpleFunc.memLp_of_finite_measure_preimage r <|
     SimpleFunc.measure_preimage_lt_top_of_memLp hp _ (Lp.simpleFunc.memLp f)
 
-/-- A simple function of `Lᵖ`, `p < ∞`, lies in every `Lʳ` as a function. -/
+/-- A simple function of $`L^p`, $`p < \infty`, lies in every $`L^r` as a function. -/
 theorem Lp.simpleFunc.memLp_of_ne_top {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞}
     (hp : p ≠ ∞) (r : ℝ≥0∞) (f : Lp.simpleFunc E p μ) :
     MemLp (f : α → E) r μ :=
   (memLp_toSimpleFunc_of_ne_top hp r f).ae_eq (toSimpleFunc_eq_toFun f)
 
-/-- For `1 ≤ p < ∞`, the functions of `Lᵖ` that also lie in `Lʳ` are dense in `Lᵖ`: they contain
-the simple functions. -/
+/-- For $`1 \le p < \infty`, the functions of $`L^p` that also lie in $`L^r` are dense in $`L^p`:
+they contain the simple functions. -/
 theorem Lp.dense_setOf_memLp {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) (r : ℝ≥0∞) : Dense {f : Lp E p μ | MemLp f r μ} :=
   (Lp.simpleFunc.denseRange hp).mono <| range_subset_iff.2 <|
     Lp.simpleFunc.memLp_of_ne_top hp r
 
-/-- Two continuous semilinear maps out of `Lᵖ`, `1 ≤ p < ∞`, that agree on `Lᵖ ∩ Lʳ` are
-equal, because the simple functions of `Lᵖ` lie in `Lʳ` and are dense in `Lᵖ`. -/
+/-- Two continuous semilinear maps out of $`L^p`, $`1 \le p < \infty`, that agree on $`L^p \cap L^r`
+are equal, because the simple functions of $`L^p` lie in $`L^r` and are dense in $`L^p`. -/
 theorem Lp.continuousLinearMap_ext_of_memLp {𝕜 R E G : Type*} [NormedRing 𝕜] [Semiring R]
     {σ : 𝕜 →+* R} [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [AddCommMonoid G]
     [Module R G] [TopologicalSpace G] [T2Space G] {p r : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
@@ -245,18 +255,19 @@ open scoped Topology
 
 variable {E : Type*} {p r : ℝ≥0∞}
 
-/-- The simple approximants of `φ` based at `0` are bounded in norm by `2 ‖φ‖`. This is Mathlib's
-`MeasureTheory.SimpleFunc.norm_approxOn_zero_le` in a seminormed group. -/
+/-- The simple approximants of {lean}`φ` based at $`0` are bounded in norm by $`2 \|\varphi\|`. This
+is Mathlib's {name}`MeasureTheory.SimpleFunc.norm_approxOn_zero_le` in a seminormed group. -/
 theorem SimpleFunc.eNorm_approxOn_zero_le [SeminormedAddGroup E] [MeasurableSpace E]
     [OpensMeasurableSpace E] {φ : α → E} (hφ : Measurable φ) {s : Set E} (h₀ : (0 : E) ∈ s)
     [SeparableSpace s] (x : α) (n : ℕ) :
     ‖SimpleFunc.approxOn φ hφ s 0 h₀ n x‖ₑ ≤ 2 * ‖φ x‖ₑ := by
   simpa [two_mul, eNorm_eq_nnNorm] using SimpleFunc.edist_approxOn_y0_le hφ h₀ x n
 
-/-- For measurable `φ` and `p < ∞`, the `Lᵖ` norms of the simple approximants of `φ` converge to
-that of `φ`, which may be infinite. In the limit they are at least `‖φ‖_p` by Fatou's lemma. For
-`φ ∈ Lᵖ` and `p ≠ 0` they are at most `‖φ‖_p` by dominated convergence: the approximants converge
-to `φ` pointwise and are bounded in norm by `2 ‖φ‖`. -/
+/-- For measurable {lean}`φ` and $`p < \infty`, the $`L^p` norms of the simple approximants of
+{lean}`φ` converge to that of {lean}`φ`, which may be infinite. In the limit they are at least
+$`\|\varphi\|_p` by Fatou's lemma. For $`\varphi \in L^p` and $`p \ne 0` they are at most
+$`\|\varphi\|_p` by dominated convergence: the approximants converge to {lean}`φ` pointwise and are
+bounded in norm by $`2 \|\varphi\|`. -/
 theorem SimpleFunc.tendsto_eLpNorm_approxOn_range [SeminormedAddGroup E] [MeasurableSpace E]
     [OpensMeasurableSpace E] {φ : α → E} (hφ : Measurable φ)
     [SeparableSpace (range φ ∪ {0} : Set E)] (hp : p ≠ ∞) :
@@ -295,13 +306,14 @@ theorem SimpleFunc.tendsto_eLpNorm_approxOn_range [SeminormedAddGroup E] [Measur
   exact (h.ennrpow_const (1 / p.toReal)).congr fun n ↦
     (eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp (hgm n)).symm
 
-/-- A function `f ∈ Lʳ`, `r < ∞`, is the limit in `Lʳ` of simple functions `gₙ ∈ Lʳ` whose `Lᵖ`
-norms converge to that of `f` for every exponent `p` at once; this includes `p = ∞` and
-`‖f‖_p = ∞`. The `gₙ` are the simple approximants of a strongly measurable representative `φ` of
-`f` with `‖φ‖ ≤ ‖f‖_∞` everywhere. Their norms converge for `p < ∞` by
-`MeasureTheory.SimpleFunc.tendsto_eLpNorm_approxOn_range`. For `p = ∞` they are at least
-`‖f‖_∞` in the limit by Fatou's lemma, and at most `‖f‖_∞` because every value of `gₙ` is a value
-of `φ` or `0`. -/
+/-- A function $`f \in L^r`, $`r < \infty`, is the limit in $`L^r` of simple functions
+$`g_n \in L^r` whose $`L^p` norms converge to that of {lean}`f` for every exponent $`p` at once;
+this includes $`p = \infty` and $`\|f\|_p = \infty`. The $`g_n` are the simple approximants of a
+strongly measurable representative $`\varphi` of {lean}`f` with $`\|\varphi\| \le \|f\|_{\infty}`
+everywhere. Their norms converge for $`p < \infty` by
+{name}`MeasureTheory.SimpleFunc.tendsto_eLpNorm_approxOn_range`. For $`p = \infty` they are at least
+$`\|f\|_{\infty}` in the limit by Fatou's lemma, and at most $`\|f\|_{\infty}` because every value
+of $`g_n` is a value of $`\varphi` or $`0`. -/
 theorem MemLp.exists_simpleFunc_tendsto_eLpNorm_sub_and_eLpNorm [SeminormedAddCommGroup E]
     {f : α → E} (hf : MemLp f r μ) (hr : r ≠ ∞) :
     ∃ g : ℕ → SimpleFunc α E, (∀ n, MemLp (g n) r μ) ∧

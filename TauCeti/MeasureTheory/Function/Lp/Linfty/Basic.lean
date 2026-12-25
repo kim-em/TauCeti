@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L^∞` representatives of essentially bounded classes
+# $`L^{\infty}` representatives of essentially bounded classes
 
-An `Lᵖ` class whose values are bounded almost everywhere by `M ≥ 0` is almost everywhere equal to
-an element of `L^∞` of norm at most `M` (`TauCeti.exists_ae_eq_norm_le`). This is how bounds
-obtained pointwise, for instance from a Sobolev embedding, are fed to estimates stated for `L^∞`
-factors.
+An $`L^p` class whose values are bounded almost everywhere by $`M \ge 0` is almost everywhere equal
+to an element of $`L^{\infty}` of norm at most $`M` ({forward}`TauCeti.exists_ae_eq_norm_le`). This
+is how bounds obtained pointwise, for instance from a Sobolev embedding, are fed to estimates stated
+for $`L^{\infty}` factors.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace TauCeti
 open MeasureTheory
 open scoped ENNReal
 
-/-- An `Lᵖ` function bounded almost everywhere by `M ≥ 0` is almost everywhere equal to an `L^∞`
-function of norm at most `M`. -/
+/-- An $`L^p` function bounded almost everywhere by $`M \ge 0` is almost everywhere equal to an
+$`L^{\infty}` function of norm at most {lean}`M`. -/
 theorem exists_ae_eq_norm_le {α F : Type*} [MeasurableSpace α] {μ : Measure α} {p : ℝ≥0∞}
     [NormedAddCommGroup F] {w : Lp F p μ} {M : ℝ} (hM : 0 ≤ M) (hw : ∀ᵐ x ∂μ, ‖w x‖ ≤ M) :
     ∃ g : Lp F ∞ μ, w =ᵐ[μ] g ∧ ‖g‖ ≤ M := by

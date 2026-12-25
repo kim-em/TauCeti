@@ -11,30 +11,37 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Measurable logarithms on `(0, 1]`
+# Measurable logarithms on $`(0, 1]`
 
-A measurable function `f` on `(0, 1]` with `f (x * y) = f x + f y` for all `x, y ∈ (0, 1]` is a
-multiple of the natural logarithm there.
+A measurable function $`f` on $`(0, 1]` with $`f(x \cdot y) = f(x) + f(y)` for all
+$`x, y \in (0, 1]` is a multiple of the natural logarithm there.
 
-* `TauCeti.exists_addMonoidHom_eq_of_map_add_Ici`: a function `g : ℝ → M` to an additive
-  commutative group that is additive on `[0, ∞)` agrees there with an additive map `ℝ →+ M`.
-* `TauCeti.apply_eq_smul_of_map_add_Ici`: a function `g : ℝ → E` to a real normed space that is
-  measurable on `[0, ∞)` and additive there satisfies `g x = x • g 1` for `x ≥ 0`.
-* `TauCeti.exists_eq_log_smul_of_map_mul_Ioc`: a function `f : ℝ → E` that is measurable on
-  `(0, 1]` and satisfies `f (x * y) = f x + f y` there is `x ↦ Real.log x • c` on `(0, 1]`.
-* `TauCeti.exists_eq_mul_log_of_map_mul_Ioc`: the real-valued form, `f x = c * Real.log x`.
+* {forward}`TauCeti.exists_addMonoidHom_eq_of_map_add_Ici`: a function $`g : \mathbb{R} \to M` to an
+  additive commutative group that is additive on $`[0, \infty)` agrees there with an additive map
+  from $`\mathbb{R}` to $`M`.
+* {forward}`TauCeti.apply_eq_smul_of_map_add_Ici`: a function $`g : \mathbb{R} \to E` to a real
+  normed space that is measurable on $`[0, \infty)` and additive there satisfies
+  $`g x = x \cdot g 1` for $`x \ge 0`.
+* {forward}`TauCeti.exists_eq_log_smul_of_map_mul_Ioc`: a function $`f : \mathbb{R} \to E` that is
+  measurable on $`(0, 1]` and satisfies $`f(x \cdot y) = f(x) + f(y)` there is
+  $`x \mapsto \log(x) \cdot c` on $`(0, 1]`.
+* {forward}`TauCeti.exists_eq_mul_log_of_map_mul_Ioc`: the real-valued form,
+  $`f(x) = c \cdot \log(x)`.
 
-The first statement extends `g` to an additive map `G` on `ℝ` with
-`G x = g (max x 0) - g (max (-x) 0)`. The second statement shows that this map is measurable,
-so it is continuous by `MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable` and
-`ℝ`-linear by `map_real_smul`. The third statement applies the second one to
-`u ↦ f (Real.exp (-u))`.
+The first statement extends $`g` to an additive map $`G` on $`\mathbb{R}` with
+$`G(x) = g(\max(x, 0)) - g(\max(-x, 0))`. The second statement shows that this map is measurable,
+so it is continuous by {name}`MeasureTheory.Measure.AddMonoidHom.continuous_of_measurable` and
+$`\mathbb{R}`-linear by {name}`map_real_smul`. The third statement applies the second one to
+$`u \mapsto f(\exp(-u))`.
 
 ## References
 
-* Tom Leinster, *Entropy and Diversity: The Axiomatic Approach*, Cambridge University Press, 2021;
+* Tom Leinster, _Entropy and Diversity: The Axiomatic Approach_, Cambridge University Press, 2021;
   arXiv:2012.02113v4, Corollaries 1.1.13 and 1.1.14. https://arxiv.org/abs/2012.02113v4
 -/
 
@@ -44,9 +51,9 @@ open Set
 
 namespace TauCeti
 
-/-- If `g : ℝ → M` satisfies `g (x + y) = g x + g y` for all `x, y ≥ 0`, then the odd extension
-`x ↦ g (max x 0) - g (max (-x) 0)` of `g` is an additive map `ℝ →+ M` that agrees with `g` on
-`[0, ∞)`. -/
+/-- If $`g : \mathbb{R} \to M` satisfies $`g(x + y) = g(x) + g(y)` for all $`x, y \ge 0`, then the
+odd extension {lean}`fun x : ℝ => g (max x 0) - g (max (-x) 0)` of {lean}`g` is an additive map
+{lean}`ℝ →+ M` that agrees with {lean}`g` on $`[0, \infty)`. -/
 theorem exists_addMonoidHom_eq_of_map_add_Ici {M : Type*} [AddCommGroup M] {g : ℝ → M}
     (hadd : ∀ x ∈ Ici (0 : ℝ), ∀ y ∈ Ici (0 : ℝ), g (x + y) = g x + g y) :
     ∃ G : ℝ →+ M, (∀ x, G x = g (max x 0) - g (max (-x) 0)) ∧ ∀ x ∈ Ici (0 : ℝ), G x = g x := by
@@ -77,9 +84,9 @@ theorem exists_addMonoidHom_eq_of_map_add_Ici {M : Type*} [AddCommGroup M] {g : 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E]
 
-/-- Let `g : ℝ → E` take values in a real normed space with a measurable space structure that
-contains the open sets. If the restriction of `g` to `[0, ∞)` is measurable and
-`g (x + y) = g x + g y` for all `x, y ≥ 0`, then `g x = x • g 1` for all `x ≥ 0`. -/
+/-- Let $`g : \mathbb{R} \to E` take values in a real normed space with a measurable space structure
+that contains the open sets. If the restriction of {lean}`g` to $`[0, \infty)` is measurable and
+$`g(x + y) = g(x) + g(y)` for all $`x, y \ge 0`, then {lean}`g x = x • g 1` for all $`x \ge 0`. -/
 theorem apply_eq_smul_of_map_add_Ici {g : ℝ → E}
     (hg : Measurable ((Ici (0 : ℝ)).domRestrict g))
     (hadd : ∀ x ∈ Ici (0 : ℝ), ∀ y ∈ Ici (0 : ℝ), g (x + y) = g x + g y) :
@@ -110,10 +117,10 @@ theorem apply_eq_smul_of_map_add_Ici {g : ℝ → E}
   rw [smul_eq_mul, mul_one] at hsmul
   rw [← hGg x hx, ← hGg 1 zero_le_one, hsmul]
 
-/-- Let `f : ℝ → E` take values in a real normed space with a measurable space structure that
-contains the open sets. If the restriction of `f` to `(0, 1]` is measurable and
-`f (x * y) = f x + f y` for all `x, y ∈ (0, 1]`, then there is `c : E` with
-`f x = Real.log x • c` for all `x ∈ (0, 1]`. -/
+/-- Let $`f : \mathbb{R} \to E` take values in a real normed space with a measurable space structure
+that contains the open sets. If the restriction of {lean}`f` to $`(0, 1]` is measurable and
+$`f(x \cdot y) = f(x) + f(y)` for all $`x, y \in (0, 1]`, then there is $`c : E` with
+$`f(x) = \log(x) \cdot c` for all $`x \in (0, 1]`. -/
 theorem exists_eq_log_smul_of_map_mul_Ioc {f : ℝ → E}
     (hf : Measurable ((Ioc (0 : ℝ) 1).domRestrict f))
     (hmul : ∀ x ∈ Ioc (0 : ℝ) 1, ∀ y ∈ Ioc (0 : ℝ) 1, f (x * y) = f x + f y) :
@@ -131,9 +138,9 @@ theorem exists_eq_log_smul_of_map_mul_Ioc {f : ℝ → E}
   simp only [neg_neg, Real.exp_log hx.1] at h
   rw [h, neg_smul, smul_neg]
 
-/-- If the restriction of `f : ℝ → ℝ` to `(0, 1]` is measurable and `f (x * y) = f x + f y` for
-all `x, y ∈ (0, 1]`, then there is a real `c` with `f x = c * Real.log x` for all
-`x ∈ (0, 1]`. -/
+/-- If the restriction of $`f : \mathbb{R} \to \mathbb{R}` to $`(0, 1]` is measurable and
+$`f(x \cdot y) = f(x) + f(y)` for all $`x, y \in (0, 1]`, then there is a real $`c` with
+$`f(x) = c \cdot \log(x)` for all $`x \in (0, 1]`. -/
 theorem exists_eq_mul_log_of_map_mul_Ioc {f : ℝ → ℝ}
     (hf : Measurable ((Ioc (0 : ℝ) 1).domRestrict f))
     (hmul : ∀ x ∈ Ioc (0 : ℝ) 1, ∀ y ∈ Ioc (0 : ℝ) 1, f (x * y) = f x + f y) :

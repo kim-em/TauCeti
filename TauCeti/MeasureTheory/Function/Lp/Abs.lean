@@ -12,9 +12,9 @@ set_option doc.verso true
 /-!
 # Absolute values of affine perturbations in $`L^p`
 
-The map $`t \mapsto |1 + t g|` has first-order expansion `1 + t g` in every finite
+The map $`t \mapsto |1 + t g|` has first-order expansion $`1 + t g` in every finite
 $`L^p` seminorm when $`g \in L^p`. Pointwise the absolute value disappears for small $`t`, and the
-normalized remainder is dominated by `2 |g|`, so dominated convergence applies. This permits
+normalized remainder is dominated by $`2 |g|`, so dominated convergence applies. This permits
 squaring an affine perturbation to obtain a nonnegative density without changing its score.
 -/
 

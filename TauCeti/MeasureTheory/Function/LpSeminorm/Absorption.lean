@@ -10,30 +10,36 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecificLimits.Absorption
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absorption between concentric balls for `Lᵖ` norms
+# Absorption between concentric balls for $`L^p` norms
 
-Let `2 < p`, `0 < θ < 1`, and let `q` be the exponent with `1/q = θ/2 + (1 - θ)/p`, so that
-`‖g‖_{L^q} ≤ ‖g‖_{L²}^θ ‖g‖_{Lᵖ}^(1-θ)`, and let `δ = θ (1/2 - 1/p)`. Let `μ` be an additive Haar
-measure on a finite-dimensional real normed space `E`. If `g ∈ Lᵖ(B_R)` satisfies, for all
-`R/2 ≤ s < t ≤ R`, the step estimate
+Let $`2 < p`, $`0 < \theta < 1`, and let $`q` be the exponent with
+$`1/q = \theta/2 + (1 - \theta)/p`, so that
+$`\|g\|_{L^q} \le \|g\|_{L^2}^{\theta} \|g\|_{L^p}^{1-\theta}`, and let
+$`\delta = \theta (1/2 - 1/p)`. Let $`\mu` be an additive Haar measure on a finite-dimensional real
+normed space $`E`. If $`g \in L^p(B_R)` satisfies, for all $`R/2 \le s < t \le R`, the step estimate
 
-`‖g‖_{Lᵖ(B_s)} ≤ Cs ((1 + t/(t - s)) Γ + t/(t - s) |B_t|^(-δ) ‖g‖_{L^q(B_t)})`
+$`\|g\|_{L^p(B_s)} \le \mathit{Cs}\left((1 + t/(t - s))\Gamma + t/(t - s)\, |B_t|^{-\delta} \|g\|_{L^q(B_t)}\right)`
 
-with a finite `Γ`, then `‖g‖_{Lᵖ(B_{R/2})} ≤ C (Γ + |B_R|^(1/p - 1/2) ‖g‖_{L²(B_R)})`, with `C`
-depending only on the dimension of `E`, `θ` and `Cs`
-(`TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`).
+with a finite $`\Gamma`, then
+$`\|g\|_{L^p(B_{R/2})} \le C\left(\Gamma + |B_R|^{1/p - 1/2} \|g\|_{L^2(B_R)}\right)`, with $`C`
+depending only on the dimension of $`E`, $`\theta` and $`\mathit{Cs}`
+({forward}`TauCeti.exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le`).
 
-Interpolating the `L^q` norm between the `L²` and `Lᵖ` norms turns the step estimate into
-`f(s) ≤ Cs ((1 + t/(t - s)) Γ + t/(t - s) ε X^θ f(t)^(1-θ))` for `f(σ) = ‖g‖_{Lᵖ(B_σ)}`, which the
-absorption lemma `TauCeti.exists_le_mul_add_rpow_mul_of_le` (Giaquinta, Lemma V.3.1) bounds at
-`σ = R/2`. This is how a localized `W^{1,p}` estimate, whose cutoff costs `t/(t - s)` and whose
-lower-order term carries the gain from `q` to `p`, becomes an estimate on the half ball.
+Interpolating the $`L^q` norm between the $`L^2` and $`L^p` norms turns the step estimate into
+$`f(s) \le \mathit{Cs}\left((1 + t/(t - s))\Gamma + t/(t - s)\, \varepsilon X^{\theta} f(t)^{1-\theta}\right)`
+for $`f(\sigma) = \|g\|_{L^p(B_{\sigma})}`, which the absorption lemma
+{name}`TauCeti.exists_le_mul_add_rpow_mul_of_le` (Giaquinta, Lemma V.3.1) bounds at $`\sigma = R/2`.
+This is how a localized $`W^{1,p}` estimate, whose cutoff costs $`t/(t - s)` and whose lower-order
+term carries the gain from $`q` to $`p`, becomes an estimate on the half ball.
 
 ## References
 
-* M. Giaquinta, *Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems*,
+* M. Giaquinta, _Multiple Integrals in the Calculus of Variations and Nonlinear Elliptic Systems_,
   Princeton University Press, 1983, Chapter V, Lemma 3.1 (the absorption lemma).
 -/
 
@@ -48,8 +54,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [NormedAddCommGroup F]
 
 omit [BorelSpace E] in
-/-- The step between concentric balls in real numbers, after interpolating the `L^q` norm of the
-gradient between its `L²` and `Lᵖ` norms and comparing `|B_t|` with `|B_{R/2}|`. -/
+/-- The step between concentric balls in real numbers, after interpolating the $`L^q` norm of the
+gradient between its $`L^2` and $`L^p` norms and comparing $`|B_t|` with $`|B_{R/2}|`. -/
 private theorem step_toReal {p q : ℝ≥0∞} {θ δ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1)
     (hqinv : q⁻¹ = ENNReal.ofReal θ * 2⁻¹ + ENNReal.ofReal (1 - θ) * p⁻¹) (hδ0 : 0 ≤ δ)
     {g : E → F} {Γ : ℝ≥0∞} {x₀ : E} {R s t : ℝ} {Cs : ℝ≥0}
@@ -104,8 +110,9 @@ private theorem step_toReal {p q : ℝ≥0∞} {θ δ : ℝ} (hθ0 : 0 < θ) (h�
     ENNReal.toReal_add ENNReal.one_ne_top ENNReal.ofReal_ne_top, ENNReal.toReal_rpow,
     ENNReal.toReal_ofReal hτ, ENNReal.toReal_one, ENNReal.coe_toReal]
 
-/-- Returning from real numbers to `ℝ≥0∞`: a bound `A.toReal ≤ C (Γ.toReal + m.toReal^e X.toReal)`
-for finite `A`, `Γ`, `X` and finite positive `m` gives `A ≤ C (Γ + m^e X)`. -/
+/-- Returning from real numbers to $`\mathbb{R}\ge0\infty`: a bound
+{lean}`A.toReal ≤ C * (Γ.toReal + m.toReal ^ e * X.toReal)` for finite {lean}`A`, {lean}`Γ`,
+{lean}`X` and finite positive {lean}`m` gives {lean}`A ≤ C.toNNReal * (Γ + m ^ e * X)`. -/
 private theorem le_mul_add_rpow_mul_of_toReal_le {A Γ X m : ℝ≥0∞} {C e : ℝ} (hC : 0 ≤ C)
     (hA : A ≠ ⊤) (hΓ : Γ ≠ ⊤) (hX : X ≠ ⊤) (hm0 : m ≠ 0) (hm : m ≠ ⊤)
     (h : A.toReal ≤ C * (Γ.toReal + m.toReal ^ e * X.toReal)) :
@@ -118,8 +125,9 @@ private theorem le_mul_add_rpow_mul_of_toReal_le {A Γ X m : ℝ≥0∞} {C e : 
     (ENNReal.rpow_ne_top_of_ne_zero hm0 hm) hX), ENNReal.toReal_rpow, ENNReal.coe_toReal,
     Real.coe_toNNReal C hC]
 
-/-- The constant of the absorption between concentric balls: with `δ = θ (1/2 - 1/p)`,
-`C₁ (Γ + (|B_{R/2}|^(-δ))^(1/θ) X) ≤ C₁ 2^d (Γ + |B_R|^(1/p - 1/2) X)`, `d` the dimension. -/
+/-- The constant of the absorption between concentric balls: with $`\delta = \theta (1/2 - 1/p)`,
+$`C_1 (\Gamma + (|B_{R/2}|^{-\delta})^{1/\theta} X) \le C_1 2^d (\Gamma + |B_R|^{1/p - 1/2} X)`,
+$`d` the dimension. -/
 private theorem mul_add_rpow_inv_mul_le {p : ℝ≥0∞} {θ C₁ Γ X : ℝ} (hθ0 : 0 < θ)
     (hC₁ : 0 ≤ C₁) (hΓ : 0 ≤ Γ) (hX : 0 ≤ X)
     {x₀ : E} {R : ℝ} (hR : 0 < R) :
@@ -148,17 +156,20 @@ private theorem mul_add_rpow_inv_mul_le {p : ℝ≥0∞} {θ C₁ Γ X : ℝ} (h
     _ = _ := by ring
 
 variable (μ) in
-/-- **Absorption between concentric balls.** Let `μ` be an additive Haar measure on a
-finite-dimensional real normed space, let `2 < p`, `0 < θ < 1` and let `q` be the exponent with
-`1/q = θ/2 + (1 - θ)/p`, so that `‖g‖_{L^q} ≤ ‖g‖_{L²}^θ ‖g‖_{Lᵖ}^(1-θ)`, and let
-`δ = θ (1/2 - 1/p)`. If `g ∈ Lᵖ(B_R)` satisfies, for all `R/2 ≤ s < t ≤ R`, the step estimate
+/-- *Absorption between concentric balls.* Let {lean}`μ` be an additive Haar measure on a
+finite-dimensional real normed space, let $`2 < p`, $`0 < \theta < 1` and let {lean}`q` be the
+exponent with $`1/q = \theta/2 + (1 - \theta)/p`, so that
+$`\|g\|_{L^q} \le \|g\|_{L^2}^{\theta} \|g\|_{L^p}^{1-\theta}`, and let
+$`\delta = \theta (1/2 - 1/p)`. If $`g \in L^p(B_R)` satisfies, for all $`R/2 \le s < t \le R`, the
+step estimate
 
-`‖g‖_{Lᵖ(B_s)} ≤ Cs ((1 + t/(t - s)) Γ + t/(t - s) |B_t|^(-δ) ‖g‖_{L^q(B_t)})`
+$`\|g\|_{L^p(B_s)} \le \mathit{Cs}\left((1 + t/(t - s))\Gamma + t/(t - s)\, |B_t|^{-\delta} \|g\|_{L^q(B_t)}\right)`
 
-with a finite `Γ`, then `‖g‖_{Lᵖ(B_{R/2})} ≤ C (Γ + |B_R|^(1/p - 1/2) ‖g‖_{L²(B_R)})`, with `C`
-depending only on the dimension, `θ` and `Cs`. This is how a localized `W^{1,p}` estimate, whose
-cutoff costs `t/(t - s)` and whose lower-order term carries the gain from `q` to `p`, becomes an
-estimate on the half ball. -/
+with a finite $`\Gamma`, then
+$`\|g\|_{L^p(B_{R/2})} \le C\left(\Gamma + |B_R|^{1/p - 1/2} \|g\|_{L^2(B_R)}\right)`, with $`C`
+depending only on the dimension, {lean}`θ` and {lean}`Cs`. This is how a localized $`W^{1,p}`
+estimate, whose cutoff costs $`t/(t - s)` and whose lower-order term carries the gain from {lean}`q`
+to {lean}`p`, becomes an estimate on the half ball. -/
 theorem exists_eLpNorm_ball_half_le_of_forall_eLpNorm_ball_le {p q : ℝ≥0∞} (hp : 2 < p) {θ : ℝ}
     (hθ0 : 0 < θ) (hθ1 : θ < 1)
     (hqinv : q⁻¹ = ENNReal.ofReal θ * 2⁻¹ + ENNReal.ofReal (1 - θ) * p⁻¹) (Cs : ℝ≥0) :

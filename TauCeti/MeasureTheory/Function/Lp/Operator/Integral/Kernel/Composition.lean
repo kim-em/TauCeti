@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a composition of Hilbert–Schmidt operators
 
-Let `μ`, `ν` and `ρ` be σ-finite measures on `α`, `β` and `γ`, with scalars `𝕜 = ℝ` or `ℂ`.
-For `A ∈ S₂(L²(ν), L²(μ))` and `B ∈ S₂(L²(ρ), L²(ν))`, the kernel of the product `A B` is the
-composed kernel `TauCeti.compKernel` of their kernels: for almost every `(x, z)`,
+Let $`\mu`, $`\nu` and $`\rho` be σ-finite measures on $`\alpha`, $`\beta` and $`\gamma`, with
+scalars $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. For $`A \in S_2(L^2(\nu), L^2(\mu))` and
+$`B \in S_2(L^2(\rho), L^2(\nu))`, the kernel of the product $`A B` is the composed kernel
+{name}`TauCeti.compKernel` of their kernels: for almost every $`(x, z)`,
 
-`k_{AB} (x, z) = ∫ k_A (x, y) k_B (y, z) dν(y)`,
+$`k_{AB}(x, z) = \int k_A(x, y) \, k_B(y, z) \, d\nu(y)`,
 
 where the right-hand side is a Bochner integral. This follows from the operator identity
-`T_{K₁ ∘ K₂} = T_{K₁} T_{K₂}` (`TauCeti.integralOperatorL2_compKernel`).
+$`T_{K_1 \circ K_2} = T_{K_1} T_{K_2}` ({name}`TauCeti.integralOperatorL2_compKernel`).
 
 ## Main declarations
 
-* `TauCeti.SchattenClass.kernel_eq_compKernel`, `TauCeti.SchattenClass.kernel_ae_eq_integral`:
-  the kernel of a product of Hilbert–Schmidt operators.
+* {forward}`TauCeti.SchattenClass.kernel_eq_compKernel`,
+  {forward}`TauCeti.SchattenClass.kernel_ae_eq_integral`: the kernel of a product of Hilbert–Schmidt
+  operators.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §VI.6.
 -/
 
@@ -48,8 +53,9 @@ namespace SchattenClass
 
 variable [SigmaFinite μ] [SigmaFinite ν] [SigmaFinite ρ]
 
-/-- **The kernel of a product of Hilbert–Schmidt operators.** If `C = A B` for
-`A ∈ S₂(L²(ν), L²(μ))` and `B ∈ S₂(L²(ρ), L²(ν))`, then `k_C = k_A ∘ k_B`. -/
+/-- *The kernel of a product of Hilbert–Schmidt operators.* If $`C = A B` for
+$`A \in S_2(L^2(\nu), L^2(\mu))` and $`B \in S_2(L^2(\rho), L^2(\nu))`, then $`k_C = k_A \circ k_B`.
+-/
 theorem kernel_eq_compKernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ))
     (B : SchattenClass 𝕜 2 (Lp 𝕜 2 ρ) (Lp 𝕜 2 ν)) {C : SchattenClass 𝕜 2 (Lp 𝕜 2 ρ) (Lp 𝕜 2 μ)}
     (h : C.toContinuousLinearMap = A.toContinuousLinearMap ∘L B.toContinuousLinearMap) :
@@ -57,8 +63,8 @@ theorem kernel_eq_compKernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2
   rw [kernel_eq_iff, integralOperatorL2_compKernel, integralOperatorL2_kernel,
     integralOperatorL2_kernel, h]
 
-/-- **The kernel of a product of Hilbert–Schmidt operators**, pointwise: if `C = A B`, then
-`k_C (x, z) = ∫ k_A (x, y) k_B (y, z) dν(y)` for almost every `(x, z)`. -/
+/-- *The kernel of a product of Hilbert–Schmidt operators*, pointwise: if $`C = A B`, then
+$`k_C(x, z) = \int k_A(x, y) \, k_B(y, z) \, d\nu(y)` for almost every $`(x, z)`. -/
 theorem kernel_ae_eq_integral (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ))
     (B : SchattenClass 𝕜 2 (Lp 𝕜 2 ρ) (Lp 𝕜 2 ν)) {C : SchattenClass 𝕜 2 (Lp 𝕜 2 ρ) (Lp 𝕜 2 μ)}
     (h : C.toContinuousLinearMap = A.toContinuousLinearMap ∘L B.toContinuousLinearMap) :

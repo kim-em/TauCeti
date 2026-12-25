@@ -10,43 +10,63 @@ public import Mathlib.Topology.ContinuousMap.Ordered
 public import TauCeti.Analysis.CStarAlgebra.Hom
 public import TauCeti.Analysis.RCLike.ContinuousMap
 public import TauCeti.MeasureTheory.Function.Lp.Linfty.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real and `RCLike` Gelfand representation of `L∞`
+# Real and {name}`RCLike` Gelfand representation of $`L^\infty`
 
-On an arbitrary measure space `(α, μ)`, `Lp ℂ ∞ μ` is a commutative C⋆-algebra, so Mathlib's
-`gelfandStarTransform (Lp ℂ ∞ μ)` identifies it star-algebraically and isometrically with
-`C(characterSpace ℂ (Lp ℂ ∞ μ), ℂ)`. Restricting this C⋆-isomorphism to self-adjoint elements and
-identifying `selfAdjoint (Lp ℂ ∞ μ)` with `Lp ℝ ∞ μ` and `selfAdjoint C(K_μ, ℂ)` with `C(K_μ, ℝ)`
-produces the real Gelfand representation
-`MeasureTheory.Lp.realGelfandTransform μ : Lp ℝ ∞ μ ≃ₗᵢ[ℝ] C(characterSpace ℂ (Lp ℂ ∞ μ), ℝ)`.
-When `μ = 0` the character space is empty and both sides are subsingletons; when `μ ≠ 0` the
+On an arbitrary measure space $`(\alpha, \mu)`, $`\operatorname{Lp}(\mathbb{C}, \infty, \mu)` is a
+commutative C⋆-algebra, so Mathlib's {name}`gelfandStarTransform`, applied to it, identifies it
+star-algebraically and isometrically with
+$`C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{C})`.
+Restricting this C⋆-isomorphism to self-adjoint elements and identifying
+$`\operatorname{selfAdjoint}(\operatorname{Lp}(\mathbb{C}, \infty, \mu))` with
+$`\operatorname{Lp}(\mathbb{R}, \infty, \mu)` and
+$`\operatorname{selfAdjoint}(C(K_{\mu}, \mathbb{C}))` with $`C(K_{\mu}, \mathbb{R})` produces the
+real Gelfand representation {forward}`MeasureTheory.Lp.realGelfandTransform`, a real-linear
+isometric equivalence
+$`\operatorname{Lp}(\mathbb{R}, \infty, \mu) \simeq C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{R})`.
+When
+$`\mu = 0` the character space is empty and both sides are subsingletons; when $`\mu \ne 0` the
 character space is nonempty and compact Hausdorff.
 
-Because nonnegative classes in both `Lp ℝ ∞ μ` and `C(K_μ, ℝ)` are exactly the squares, the real
-Gelfand transform is an order and lattice isomorphism (`MeasureTheory.Lp.realGelfandOrderIso`): it
-preserves `0 ≤ ·`, `⊔`, `⊓`, absolute values `|f|`, and pointwise square roots of nonnegative
-classes (`MeasureTheory.Lp.realGelfandTransform_sqrtLp_apply`).
+Because nonnegative classes in both $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)` and
+$`C(K_{\mu}, \mathbb{R})` are exactly the squares, the real Gelfand transform is an order and
+lattice isomorphism ({forward}`MeasureTheory.Lp.realGelfandOrderIso`): it preserves $`0 \le \cdot`,
+$`\sqcup`, $`\sqcap`, absolute values $`|f|`, and pointwise square roots of nonnegative classes
+({forward}`MeasureTheory.Lp.realGelfandTransform_sqrtLp_apply`).
 
-Recombining real and imaginary parts yields a unified `𝕜`-star-algebraic and `𝕜`-linear isometric
-equivalence (`MeasureTheory.Lp.gelfandStarAlgEquiv`,
-`MeasureTheory.Lp.gelfandLinearIsometryEquiv`) between `Lp 𝕜 ∞ μ` and
-`C(characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)` for every `RCLike` scalar field `𝕜`, agreeing with
-`realGelfandTransform` over `ℝ` and `gelfandStarTransform` over `ℂ`. Under this correspondence, the
-real Gelfand transform of the pointwise norm `normLp f` is the pointwise norm of the Gelfand
-transform, and the real Gelfand transform of a finite square function `√(∑ i, ‖g i ·‖ ^ 2)` is the
-pointwise square function `√(∑ i, ‖Φ (g i) ·‖ ^ 2)` on the character space.
+Recombining real and imaginary parts yields a unified $`\mathbb{k}`-star-algebraic and
+$`\mathbb{k}`-linear isometric equivalence ({forward}`MeasureTheory.Lp.gelfandStarAlgEquiv`,
+{forward}`MeasureTheory.Lp.gelfandLinearIsometryEquiv`) between
+$`\operatorname{Lp}(\mathbb{k}, \infty, \mu)` and
+$`C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{k})`
+for every {name}`RCLike` scalar field $`\mathbb{k}`, agreeing with
+{forward (full := MeasureTheory.Lp.realGelfandTransform)}`realGelfandTransform` over $`\mathbb{R}`
+and {name}`gelfandStarTransform` over $`\mathbb{C}`. Under this correspondence, the real Gelfand
+transform of the pointwise norm $`\operatorname{normLp}(f)` is the pointwise norm of the Gelfand
+transform, and the real Gelfand transform of a finite square function
+$`\sqrt{\sum_i \|g(i)(\cdot)\|^2}` is the pointwise square function
+$`\sqrt{\sum_i \|\Phi(g(i))(\cdot)\|^2}` on the character space.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.realGelfandTransform`: `Lp ℝ ∞ μ ≃ₗᵢ[ℝ] C(characterSpace ℂ (Lp ℂ ∞ μ), ℝ)`.
-* `MeasureTheory.Lp.realGelfandOrderIso`: `Lp ℝ ∞ μ ≃o C(characterSpace ℂ (Lp ℂ ∞ μ), ℝ)`.
-* `MeasureTheory.Lp.realGelfandTransform_abs`: preservation of `|f|`.
-* `MeasureTheory.Lp.gelfandStarAlgEquiv`, `MeasureTheory.Lp.gelfandLinearIsometryEquiv`:
-  unified Gelfand representation over any `RCLike` scalar field `𝕜`.
-* `MeasureTheory.Lp.realGelfandTransform_squareFunction_apply` and
-  `MeasureTheory.Lp.sum_norm_gelfandLinearIsometryEquiv_sq_le`: comparison of finite square
-  functions between `Lp 𝕜 ∞ μ` and `C(characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)`.
+* {forward}`MeasureTheory.Lp.realGelfandTransform`: a real-linear isometric equivalence from
+  $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)` to
+  $`C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{R})`.
+* {forward}`MeasureTheory.Lp.realGelfandOrderIso`: an order isomorphism from
+  $`\operatorname{Lp}(\mathbb{R}, \infty, \mu)` to
+  $`C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{R})`.
+* {forward}`MeasureTheory.Lp.realGelfandTransform_abs`: preservation of $`|f|`.
+* {forward}`MeasureTheory.Lp.gelfandStarAlgEquiv`,
+  {forward}`MeasureTheory.Lp.gelfandLinearIsometryEquiv`: unified Gelfand representation over any
+  {name}`RCLike` scalar field $`\mathbb{k}`.
+* {forward}`MeasureTheory.Lp.realGelfandTransform_squareFunction_apply` and
+  {forward}`MeasureTheory.Lp.sum_norm_gelfandLinearIsometryEquiv_sq_le`: comparison of finite square
+  functions between $`\operatorname{Lp}(\mathbb{k}, \infty, \mu)` and
+  $`C(\operatorname{characterSpace}(\mathbb{C}, \operatorname{Lp}(\mathbb{C}, \infty, \mu)), \mathbb{k})`.
 -/
 
 public section
@@ -61,8 +81,10 @@ section RealGelfand
 
 variable {α : Type*} {m : MeasurableSpace α} (μ : Measure α)
 
-/-- The **real Gelfand representation** of `L∞(μ)`: an `ℝ`-linear isometric equivalence between
-`Lp ℝ ∞ μ` and the real-valued continuous functions on `characterSpace ℂ (Lp ℂ ∞ μ)`. -/
+/-- The *real Gelfand representation* of $`L^\infty(\mu)`: an $`\mathbb{R}`-linear isometric
+equivalence between {lean}`Lp ℝ ∞ μ` and the real-valued continuous functions on
+{lean}`WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)`.
+-/
 def realGelfandTransform :
     Lp ℝ ∞ μ ≃ₗᵢ[ℝ] C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), ℝ) :=
   (selfAdjointLinearIsometryEquiv ℂ ∞ μ).symm.trans <|
@@ -71,7 +93,8 @@ def realGelfandTransform :
 
 variable {μ}
 
-/-- Unfolding `realGelfandTransform` as the composite of the three self-adjoint equivalences. -/
+/-- Unfolding {name}`realGelfandTransform` as the composite of the three self-adjoint equivalences.
+-/
 theorem realGelfandTransform_apply (f : Lp ℝ ∞ μ) :
     realGelfandTransform μ f =
       ContinuousMap.selfAdjointLinearIsometryEquiv (WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) ℂ
@@ -79,7 +102,7 @@ theorem realGelfandTransform_apply (f : Lp ℝ ∞ μ) :
           ((selfAdjointLinearIsometryEquiv ℂ ∞ μ).symm f)) :=
   (rfl)
 
-/-- Unfolding `(realGelfandTransform μ).symm` as the composite of the inverse equivalences. -/
+/-- Unfolding {lean}`(realGelfandTransform μ).symm` as the composite of the inverse equivalences. -/
 theorem realGelfandTransform_symm_apply
     (f : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), ℝ)) :
     (realGelfandTransform μ).symm f =
@@ -89,20 +112,20 @@ theorem realGelfandTransform_symm_apply
             (WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) ℂ).symm f)) :=
   (rfl)
 
-/-- Lifting `realGelfandTransform μ f` to complex-valued continuous functions gives the complex
-Gelfand transform of `ofRealLI ℂ ∞ μ f`. -/
+/-- Lifting {lean}`realGelfandTransform μ f` to complex-valued continuous functions gives the
+complex Gelfand transform of {lean}`ofRealLI ℂ ∞ μ f`. -/
 theorem realToRCLike_realGelfandTransform (f : Lp ℝ ∞ μ) :
     (realGelfandTransform μ f).realToRCLike ℂ =
       gelfandStarTransform (Lp ℂ ∞ μ) (ofRealLI ℂ ∞ μ f) := by
   simp [realGelfandTransform_apply]
 
-/-- `realGelfandTransform` preserves the multiplicative identity `1`. -/
+/-- {name}`realGelfandTransform` preserves the multiplicative identity $`1`. -/
 @[simp]
 theorem realGelfandTransform_one : realGelfandTransform μ 1 = 1 := by
   rw [realGelfandTransform_apply]
   simp
 
-/-- `realGelfandTransform` preserves pointwise multiplication. -/
+/-- {name}`realGelfandTransform` preserves pointwise multiplication. -/
 @[simp]
 theorem realGelfandTransform_mul (f g : Lp ℝ ∞ μ) :
     realGelfandTransform μ (f * g) = realGelfandTransform μ f * realGelfandTransform μ g := by
@@ -110,13 +133,13 @@ theorem realGelfandTransform_mul (f g : Lp ℝ ∞ μ) :
     StarAlgEquiv.selfAdjointLinearIsometryEquiv_mul,
     ContinuousMap.selfAdjointLinearIsometryEquiv_mul]
 
-/-- The inverse of `realGelfandTransform` preserves `1`. -/
+/-- The inverse of {name}`realGelfandTransform` preserves $`1`. -/
 @[simp]
 theorem realGelfandTransform_symm_one : (realGelfandTransform μ).symm 1 = 1 := by
   rw [realGelfandTransform_symm_apply]
   simp
 
-/-- The inverse of `realGelfandTransform` preserves multiplication. -/
+/-- The inverse of {name}`realGelfandTransform` preserves multiplication. -/
 @[simp]
 theorem realGelfandTransform_symm_mul
     (f g : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), ℝ)) :
@@ -128,7 +151,7 @@ theorem realGelfandTransform_symm_mul
     StarAlgEquiv.selfAdjointLinearIsometryEquiv_mul,
     selfAdjointLinearIsometryEquiv_mul]
 
-/-- `realGelfandTransform` reflects and preserves nonnegativity. -/
+/-- {name}`realGelfandTransform` reflects and preserves nonnegativity. -/
 @[simp]
 theorem realGelfandTransform_nonneg_iff {f : Lp ℝ ∞ μ} :
     0 ≤ realGelfandTransform μ f ↔ 0 ≤ f := by
@@ -144,7 +167,7 @@ theorem realGelfandTransform_nonneg_iff {f : Lp ℝ ∞ μ} :
     rw [realGelfandTransform_mul]
     exact fun y ↦ mul_self_nonneg (realGelfandTransform μ r y)
 
-/-- `realGelfandTransform` is order-preserving and order-reflecting. -/
+/-- {name}`realGelfandTransform` is order-preserving and order-reflecting. -/
 @[simp]
 theorem realGelfandTransform_le_iff {f g : Lp ℝ ∞ μ} :
     realGelfandTransform μ f ≤ realGelfandTransform μ g ↔ f ≤ g := by
@@ -154,37 +177,38 @@ theorem realGelfandTransform_le_iff {f g : Lp ℝ ∞ μ} :
   rw [← sub_nonneg, ← hsub, realGelfandTransform_nonneg_iff, sub_nonneg]
 
 variable (μ) in
-/-- `realGelfandTransform` bundled as an order isomorphism. -/
+/-- {name}`realGelfandTransform` bundled as an order isomorphism. -/
 def realGelfandOrderIso :
     Lp ℝ ∞ μ ≃o C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), ℝ) where
   toEquiv := (realGelfandTransform μ).toEquiv
   map_rel_iff' := realGelfandTransform_le_iff
 
-/-- Applying `realGelfandOrderIso` agrees with `realGelfandTransform`. -/
+/-- Applying {name}`realGelfandOrderIso` agrees with {name}`realGelfandTransform`. -/
 @[simp]
 theorem coe_realGelfandOrderIso :
     ⇑(realGelfandOrderIso μ) = ⇑(realGelfandTransform μ) :=
   (rfl)
 
-/-- Applying `(realGelfandOrderIso μ).symm` agrees with `(realGelfandTransform μ).symm`. -/
+/-- Applying {lean}`(realGelfandOrderIso μ).symm` agrees with {lean}`(realGelfandTransform μ).symm`.
+-/
 @[simp]
 theorem coe_realGelfandOrderIso_symm :
     ⇑(realGelfandOrderIso μ).symm = ⇑(realGelfandTransform μ).symm :=
   (rfl)
 
-/-- `realGelfandTransform` preserves binary suprema. -/
+/-- {name}`realGelfandTransform` preserves binary suprema. -/
 @[simp]
 theorem realGelfandTransform_sup (f g : Lp ℝ ∞ μ) :
     realGelfandTransform μ (f ⊔ g) = realGelfandTransform μ f ⊔ realGelfandTransform μ g :=
   (realGelfandOrderIso μ).map_sup f g
 
-/-- `realGelfandTransform` preserves binary infima. -/
+/-- {name}`realGelfandTransform` preserves binary infima. -/
 @[simp]
 theorem realGelfandTransform_inf (f g : Lp ℝ ∞ μ) :
     realGelfandTransform μ (f ⊓ g) = realGelfandTransform μ f ⊓ realGelfandTransform μ g :=
   (realGelfandOrderIso μ).map_inf f g
 
-/-- `realGelfandTransform` preserves absolute values `|f|`. -/
+/-- {name}`realGelfandTransform` preserves absolute values $`|f|`. -/
 @[simp]
 theorem realGelfandTransform_abs (f : Lp ℝ ∞ μ) :
     realGelfandTransform μ |f| = |realGelfandTransform μ f| := by
@@ -192,8 +216,8 @@ theorem realGelfandTransform_abs (f : Lp ℝ ∞ μ) :
     map_neg (realGelfandTransform μ).toLinearEquiv f
   rw [abs, abs, realGelfandTransform_sup, hneg]
 
-/-- On a nonnegative `f : Lp ℝ ∞ μ`, `realGelfandTransform` commutes with pointwise square roots at
-each character `y`. -/
+/-- On a nonnegative {lean}`f : Lp ℝ ∞ μ`, {name}`realGelfandTransform` commutes with pointwise
+square roots at each character {lean}`y`. -/
 @[simp]
 theorem realGelfandTransform_sqrtLp_apply {f : Lp ℝ ∞ μ} (hf : 0 ≤ f)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
@@ -211,13 +235,13 @@ section RCLikeGelfand
 
 variable {α : Type*} {m : MeasurableSpace α} (𝕜 : Type*) [RCLike 𝕜] (μ : Measure α)
 
-/-- Auxiliary map assembling the `RCLike` Gelfand transform from real and imaginary parts. -/
+/-- Auxiliary map assembling the {name}`RCLike` Gelfand transform from real and imaginary parts. -/
 private def gelfandAux (f : Lp 𝕜 ∞ μ) :
     C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜) :=
   (realGelfandTransform μ (reCLM 𝕜 ∞ μ f)).realToRCLike 𝕜 +
     (RCLike.I : 𝕜) • (realGelfandTransform μ (imCLM 𝕜 ∞ μ f)).realToRCLike 𝕜
 
-/-- Auxiliary inverse map reassembling an `Lp 𝕜 ∞ μ` class from real and imaginary parts. -/
+/-- Auxiliary inverse map reassembling an {lean}`Lp 𝕜 ∞ μ` class from real and imaginary parts. -/
 private def gelfandInvAux (h : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)) : Lp 𝕜 ∞ μ :=
   ofRealLI 𝕜 ∞ μ ((realGelfandTransform μ).symm h.rclikeToReal) +
     (RCLike.I : 𝕜) • ofRealLI 𝕜 ∞ μ ((realGelfandTransform μ).symm
@@ -226,13 +250,13 @@ private def gelfandInvAux (h : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), �
 
 variable {𝕜 μ}
 
-/-- Real part of `gelfandAux` at a character `y`. -/
+/-- Real part of {name}`gelfandAux` at a character {lean}`y`. -/
 private theorem re_gelfandAux_apply (f : Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     RCLike.re (gelfandAux 𝕜 μ f y) = realGelfandTransform μ (reCLM 𝕜 ∞ μ f) y := by
   simp [gelfandAux]
 
-/-- Imaginary part of `gelfandAux` at a character `y`. -/
+/-- Imaginary part of {name}`gelfandAux` at a character {lean}`y`. -/
 private theorem im_gelfandAux_apply (f : Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     RCLike.im (gelfandAux 𝕜 μ f y) = realGelfandTransform μ (imCLM 𝕜 ∞ μ f) y := by
@@ -241,7 +265,7 @@ private theorem im_gelfandAux_apply (f : Lp 𝕜 ∞ μ)
       (realGelfandTransform μ).map_zero, zero_apply]
   · simp [gelfandAux, RCLike.mul_im, hI]
 
-/-- `gelfandInvAux` is a left inverse to `gelfandAux`. -/
+/-- {name}`gelfandInvAux` is a left inverse to {name}`gelfandAux`. -/
 private theorem gelfandAux_left_inv (f : Lp 𝕜 ∞ μ) :
     gelfandInvAux 𝕜 μ (gelfandAux 𝕜 μ f) = f := by
   simp only [gelfandInvAux]
@@ -254,7 +278,7 @@ private theorem gelfandAux_left_inv (f : Lp 𝕜 ∞ μ) :
   rw [hre, him, LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.symm_apply_apply,
     ofRealLI_reCLM_add_I_smul_imCLM]
 
-/-- `gelfandInvAux` is a right inverse to `gelfandAux`. -/
+/-- {name}`gelfandInvAux` is a right inverse to {name}`gelfandAux`. -/
 private theorem gelfandAux_right_inv (h : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)) :
     gelfandAux 𝕜 μ (gelfandInvAux 𝕜 μ h) = h := by
   ext y
@@ -266,7 +290,7 @@ private theorem gelfandAux_right_inv (h : C(WeakDual.characterSpace ℂ (Lp ℂ 
         (realGelfandTransform μ).map_zero, zero_apply, RCLike.im_eq_zero hI]
     · simp [gelfandInvAux, imCLM_I_smul_ofRealLI hI]
 
-/-- `gelfandAux` preserves addition. -/
+/-- {name}`gelfandAux` preserves addition. -/
 private theorem gelfandAux_add (f g : Lp 𝕜 ∞ μ) :
     gelfandAux 𝕜 μ (f + g) = gelfandAux 𝕜 μ f + gelfandAux 𝕜 μ g := by
   ext y
@@ -274,7 +298,7 @@ private theorem gelfandAux_add (f g : Lp 𝕜 ∞ μ) :
     smul_apply, ContinuousMap.realToRCLike_apply, smul_eq_mul]
   ring
 
-/-- `gelfandAux` preserves multiplication. -/
+/-- {name}`gelfandAux` preserves multiplication. -/
 private theorem gelfandAux_mul (f g : Lp 𝕜 ∞ μ) :
     gelfandAux 𝕜 μ (f * g) = gelfandAux 𝕜 μ f * gelfandAux 𝕜 μ g := by
   ext y
@@ -288,7 +312,7 @@ private theorem gelfandAux_mul (f g : Lp 𝕜 ∞ μ) :
   · simp [re_gelfandAux_apply, im_gelfandAux_apply, imCLM_mul, (realGelfandTransform μ).map_add,
       RCLike.mul_im]
 
-/-- `gelfandAux` commutes with `algebraMap`. -/
+/-- {name}`gelfandAux` commutes with {name}`algebraMap`. -/
 private theorem gelfandAux_algebraMap (c : 𝕜) :
     gelfandAux 𝕜 μ (algebraMap 𝕜 (Lp 𝕜 ∞ μ) c) =
       algebraMap 𝕜 C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜) c := by
@@ -297,12 +321,12 @@ private theorem gelfandAux_algebraMap (c : 𝕜) :
   · simp [re_gelfandAux_apply, (realGelfandTransform μ).map_smul]
   · simp [im_gelfandAux_apply, (realGelfandTransform μ).map_smul]
 
-/-- `gelfandAux` is `𝕜`-linear. -/
+/-- {name}`gelfandAux` is {lean}`𝕜`-linear. -/
 private theorem gelfandAux_smul (c : 𝕜) (f : Lp 𝕜 ∞ μ) :
     gelfandAux 𝕜 μ (c • f) = c • gelfandAux 𝕜 μ f := by
   rw [Algebra.smul_def, gelfandAux_mul, gelfandAux_algebraMap, ← Algebra.smul_def]
 
-/-- `gelfandAux` commutes with `star`. -/
+/-- {name}`gelfandAux` commutes with {name}`star`. -/
 private theorem gelfandAux_star (f : Lp 𝕜 ∞ μ) :
     gelfandAux 𝕜 μ (star f) = star (gelfandAux 𝕜 μ f) := by
   ext y
@@ -314,8 +338,9 @@ private theorem gelfandAux_star (f : Lp 𝕜 ∞ μ) :
     simp [im_gelfandAux_apply, hneg]
 
 variable (𝕜 μ) in
-/-- Unified **Gelfand star-algebra isomorphism**
-`Lp 𝕜 ∞ μ ≃⋆ₐ[𝕜] C(characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)` for any `RCLike` scalar field `𝕜`. -/
+/-- Unified *Gelfand star-algebra isomorphism*
+{lean}`Lp 𝕜 ∞ μ ≃⋆ₐ[𝕜] C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)` for any {name}`RCLike` scalar
+field {lean}`𝕜`. -/
 def gelfandStarAlgEquiv :
     Lp 𝕜 ∞ μ ≃⋆ₐ[𝕜] C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜) where
   toFun := gelfandAux 𝕜 μ
@@ -327,14 +352,14 @@ def gelfandStarAlgEquiv :
   map_smul' := gelfandAux_smul
   map_star' := gelfandAux_star
 
-/-- Characteristic decomposition of `gelfandStarAlgEquiv` into real and imaginary parts. -/
+/-- Characteristic decomposition of {name}`gelfandStarAlgEquiv` into real and imaginary parts. -/
 theorem gelfandStarAlgEquiv_apply (f : Lp 𝕜 ∞ μ) :
     gelfandStarAlgEquiv 𝕜 μ f =
       (realGelfandTransform μ (reCLM 𝕜 ∞ μ f)).realToRCLike 𝕜 +
         (RCLike.I : 𝕜) • (realGelfandTransform μ (imCLM 𝕜 ∞ μ f)).realToRCLike 𝕜 :=
   (rfl)
 
-/-- Characteristic decomposition of `(gelfandStarAlgEquiv 𝕜 μ).symm`. -/
+/-- Characteristic decomposition of {lean}`(gelfandStarAlgEquiv 𝕜 μ).symm`. -/
 theorem gelfandStarAlgEquiv_symm_apply
     (h : C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)) :
     (gelfandStarAlgEquiv 𝕜 μ).symm h =
@@ -344,22 +369,22 @@ theorem gelfandStarAlgEquiv_symm_apply
             (WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) h)) :=
   (rfl)
 
-/-- Real part of `gelfandStarAlgEquiv 𝕜 μ f` at a character `y`. -/
+/-- Real part of {lean}`gelfandStarAlgEquiv 𝕜 μ f` at a character {lean}`y`. -/
 @[simp]
 theorem re_gelfandStarAlgEquiv_apply (f : Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     RCLike.re (gelfandStarAlgEquiv 𝕜 μ f y) = realGelfandTransform μ (reCLM 𝕜 ∞ μ f) y :=
   re_gelfandAux_apply f y
 
-/-- Imaginary part of `gelfandStarAlgEquiv 𝕜 μ f` at a character `y`. -/
+/-- Imaginary part of {lean}`gelfandStarAlgEquiv 𝕜 μ f` at a character {lean}`y`. -/
 @[simp]
 theorem im_gelfandStarAlgEquiv_apply (f : Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     RCLike.im (gelfandStarAlgEquiv 𝕜 μ f y) = realGelfandTransform μ (imCLM 𝕜 ∞ μ f) y :=
   im_gelfandAux_apply f y
 
-/-- `gelfandStarAlgEquiv` sends embedded real `L∞` classes `ofRealLI 𝕜 ∞ μ f` to
-`(realGelfandTransform μ f).realToRCLike 𝕜`. -/
+/-- {name}`gelfandStarAlgEquiv` sends embedded real $`L^\infty` classes {lean}`ofRealLI 𝕜 ∞ μ f` to
+{lean}`(realGelfandTransform μ f).realToRCLike 𝕜`. -/
 @[simp]
 theorem gelfandStarAlgEquiv_ofRealLI (f : Lp ℝ ∞ μ) :
     gelfandStarAlgEquiv 𝕜 μ (ofRealLI 𝕜 ∞ μ f) =
@@ -367,8 +392,8 @@ theorem gelfandStarAlgEquiv_ofRealLI (f : Lp ℝ ∞ μ) :
   ext y
   simp [gelfandStarAlgEquiv_apply, (realGelfandTransform μ).map_zero]
 
-/-- The real Gelfand transform of `normLp f` is the pointwise norm of
-`gelfandStarAlgEquiv 𝕜 μ f`. -/
+/-- The real Gelfand transform of {lean}`normLp f` is the pointwise norm of
+{lean}`gelfandStarAlgEquiv 𝕜 μ f`. -/
 theorem realGelfandTransform_normLp_apply (f : Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     realGelfandTransform μ (normLp f) y = ‖gelfandStarAlgEquiv 𝕜 μ f y‖ := by
@@ -380,7 +405,8 @@ theorem realGelfandTransform_normLp_apply (f : Lp 𝕜 ∞ μ)
       (realGelfandTransform μ).map_add, RCLike.mul_self_norm, RCLike.normSq_apply]
   rw [← Real.sqrt_mul_self h0, hsq, Real.sqrt_mul_self (norm_nonneg _)]
 
-/-- `gelfandStarAlgEquiv` preserves the `L∞` / uniform norm over any `RCLike` scalar field `𝕜`. -/
+/-- {name}`gelfandStarAlgEquiv` preserves the $`L^\infty` / uniform norm over any {name}`RCLike`
+scalar field {lean}`𝕜`. -/
 @[simp]
 theorem norm_gelfandStarAlgEquiv (f : Lp 𝕜 ∞ μ) :
     ‖gelfandStarAlgEquiv 𝕜 μ f‖ = ‖f‖ := by
@@ -401,40 +427,43 @@ theorem norm_gelfandStarAlgEquiv (f : Lp 𝕜 ∞ μ) :
   rw [hnorm, LinearIsometryEquiv.norm_map, norm_normLp]
 
 variable (𝕜 μ) in
-/-- Unified **Gelfand `𝕜`-linear isometric equivalence**
-`Lp 𝕜 ∞ μ ≃ₗᵢ[𝕜] C(characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)` for any `RCLike` scalar field `𝕜`. -/
+/-- Unified *Gelfand {lean}`𝕜`-linear isometric equivalence*
+{lean}`Lp 𝕜 ∞ μ ≃ₗᵢ[𝕜] C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜)` for any {name}`RCLike` scalar
+field {lean}`𝕜`.
+-/
 def gelfandLinearIsometryEquiv :
     Lp 𝕜 ∞ μ ≃ₗᵢ[𝕜] C(WeakDual.characterSpace ℂ (Lp ℂ ∞ μ), 𝕜) where
   toLinearEquiv := (gelfandStarAlgEquiv 𝕜 μ).toAlgEquiv.toLinearEquiv
   norm_map' := norm_gelfandStarAlgEquiv
 
-/-- Applying `gelfandLinearIsometryEquiv` agrees with `gelfandStarAlgEquiv`. -/
+/-- Applying {name}`gelfandLinearIsometryEquiv` agrees with {name}`gelfandStarAlgEquiv`. -/
 @[simp]
 theorem coe_gelfandLinearIsometryEquiv :
     ⇑(gelfandLinearIsometryEquiv 𝕜 μ) = ⇑(gelfandStarAlgEquiv 𝕜 μ) :=
   (rfl)
 
-/-- Applying `(gelfandLinearIsometryEquiv 𝕜 μ).symm` agrees with
-`(gelfandStarAlgEquiv 𝕜 μ).symm`. -/
+/-- Applying {lean}`(gelfandLinearIsometryEquiv 𝕜 μ).symm` agrees with
+{lean}`(gelfandStarAlgEquiv 𝕜 μ).symm`. -/
 @[simp]
 theorem coe_gelfandLinearIsometryEquiv_symm :
     ⇑(gelfandLinearIsometryEquiv 𝕜 μ).symm = ⇑(gelfandStarAlgEquiv 𝕜 μ).symm :=
   (rfl)
 
-/-- Evaluating `gelfandLinearIsometryEquiv` agrees with `gelfandStarAlgEquiv`. -/
+/-- Evaluating {name}`gelfandLinearIsometryEquiv` agrees with {name}`gelfandStarAlgEquiv`. -/
 theorem gelfandLinearIsometryEquiv_apply (f : Lp 𝕜 ∞ μ) :
     gelfandLinearIsometryEquiv 𝕜 μ f = gelfandStarAlgEquiv 𝕜 μ f :=
   (rfl)
 
-/-- Over `ℝ`, applying `gelfandStarAlgEquiv ℝ μ` agrees with `realGelfandTransform μ`. -/
+/-- Over $`\mathbb{R}`, applying {lean}`gelfandStarAlgEquiv ℝ μ` agrees with
+{lean}`realGelfandTransform μ`. -/
 @[simp]
 theorem coe_gelfandStarAlgEquiv_real :
     ⇑(gelfandStarAlgEquiv ℝ μ) = ⇑(realGelfandTransform μ) := by
   ext f y
   simp [gelfandStarAlgEquiv_apply, (realGelfandTransform μ).map_zero]
 
-/-- Over `ℝ`, applying `(gelfandStarAlgEquiv ℝ μ).symm` agrees with
-`(realGelfandTransform μ).symm`. -/
+/-- Over $`\mathbb{R}`, applying {lean}`(gelfandStarAlgEquiv ℝ μ).symm` agrees with
+{lean}`(realGelfandTransform μ).symm`. -/
 @[simp]
 theorem coe_gelfandStarAlgEquiv_real_symm :
     ⇑(gelfandStarAlgEquiv ℝ μ).symm = ⇑(realGelfandTransform μ).symm :=
@@ -442,14 +471,15 @@ theorem coe_gelfandStarAlgEquiv_real_symm :
     rw [LinearIsometryEquiv.apply_symm_apply, ← coe_gelfandStarAlgEquiv_real,
       StarAlgEquiv.apply_symm_apply]
 
-/-- Over `ℝ`, `gelfandLinearIsometryEquiv ℝ μ` is `realGelfandTransform μ`. -/
+/-- Over $`\mathbb{R}`, {lean}`gelfandLinearIsometryEquiv ℝ μ` is {lean}`realGelfandTransform μ`. -/
 @[simp]
 theorem gelfandLinearIsometryEquiv_real :
     gelfandLinearIsometryEquiv ℝ μ = realGelfandTransform μ := by
   ext f y
   simp
 
-/-- Over `ℂ`, `gelfandStarAlgEquiv ℂ μ` is Mathlib's `gelfandStarTransform (Lp ℂ ∞ μ)`. -/
+/-- Over $`\mathbb{C}`, {lean}`gelfandStarAlgEquiv ℂ μ` is Mathlib's
+{lean}`gelfandStarTransform (Lp ℂ ∞ μ)`. -/
 @[simp]
 theorem gelfandStarAlgEquiv_complex :
     gelfandStarAlgEquiv ℂ μ = gelfandStarTransform (Lp ℂ ∞ μ) := by
@@ -459,8 +489,8 @@ theorem gelfandStarAlgEquiv_complex :
   rw [map_add, map_smul, ← realToRCLike_realGelfandTransform,
     ← realToRCLike_realGelfandTransform]
 
-/-- Over `ℂ`, `gelfandLinearIsometryEquiv ℂ μ` is
-`(gelfandStarTransform (Lp ℂ ∞ μ)).toLinearIsometryEquiv`. -/
+/-- Over $`\mathbb{C}`, {lean}`gelfandLinearIsometryEquiv ℂ μ` is
+{lean}`(gelfandStarTransform (Lp ℂ ∞ μ)).toLinearIsometryEquiv`. -/
 @[simp]
 theorem gelfandLinearIsometryEquiv_complex :
     gelfandLinearIsometryEquiv ℂ μ =
@@ -474,8 +504,9 @@ section SquareFunction
 
 variable {α 𝕜 ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [RCLike 𝕜] [Fintype ι]
 
-/-- Under `realGelfandTransform`, the square function of `g : ι → Lp 𝕜 ∞ μ` becomes the pointwise
-square function of `i ↦ gelfandLinearIsometryEquiv 𝕜 μ (g i)` on the character space. -/
+/-- Under {name}`realGelfandTransform`, the square function of {lean}`g : ι → Lp 𝕜 ∞ μ` becomes the
+pointwise square function of {lean}`fun i ↦ gelfandLinearIsometryEquiv 𝕜 μ (g i)` on the character
+space. -/
 theorem realGelfandTransform_squareFunction_apply (g : ι → Lp 𝕜 ∞ μ)
     (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     realGelfandTransform μ (squareFunction g) y =
@@ -492,8 +523,8 @@ theorem realGelfandTransform_squareFunction_apply (g : ι → Lp 𝕜 ∞ μ)
   rw [realGelfandTransform_mul, mul_apply, realGelfandTransform_normLp_apply,
     gelfandLinearIsometryEquiv_apply, sq]
 
-/-- Almost everywhere upper bounds on `∑ i, ‖g i x‖ ^ 2` transfer through
-`gelfandLinearIsometryEquiv` to every point of the character space. -/
+/-- Almost everywhere upper bounds on $`\sum_i \|g(i, x)\|^2` transfer through
+{name}`gelfandLinearIsometryEquiv` to every point of the character space. -/
 theorem sum_norm_gelfandLinearIsometryEquiv_sq_le {g : ι → Lp 𝕜 ∞ μ} {C : ℝ}
     (hg : ∀ᵐ x ∂μ, ∑ i, ‖g i x‖ ^ 2 ≤ C) (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     ∑ i, ‖gelfandLinearIsometryEquiv 𝕜 μ (g i) y‖ ^ 2 ≤ C := by
@@ -515,8 +546,8 @@ theorem sum_norm_gelfandLinearIsometryEquiv_sq_le {g : ι → Lp 𝕜 ∞ μ} {C
     have h10 : (1 : Lp ℂ ∞ μ) = 0 := Lp.ext (hfalse.mono fun _ ↦ False.elim)
     exact False.elim (one_ne_zero (α := ℂ) (by rw [← map_one y, h10, map_zero]))
 
-/-- If `∑ i, ‖g i x‖ ^ 2 ≤ 1` almost everywhere, then the Gelfand transforms of `g i` have square
-function bounded by `1` everywhere on `characterSpace ℂ (Lp ℂ ∞ μ)`. -/
+/-- If $`\sum_i \|g(i, x)\|^2 \le 1` almost everywhere, then the Gelfand transforms of $`g(i)` have
+square function bounded by $`1` everywhere on {lean}`WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)`. -/
 theorem sum_norm_gelfandLinearIsometryEquiv_sq_le_one {g : ι → Lp 𝕜 ∞ μ}
     (hg : ∀ᵐ x ∂μ, ∑ i, ‖g i x‖ ^ 2 ≤ 1) (y : WeakDual.characterSpace ℂ (Lp ℂ ∞ μ)) :
     ∑ i, ‖gelfandLinearIsometryEquiv 𝕜 μ (g i) y‖ ^ 2 ≤ 1 :=

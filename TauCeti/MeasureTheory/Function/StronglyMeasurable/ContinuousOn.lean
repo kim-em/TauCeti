@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Strong measurability and continuous maps on supporting subsets
 
@@ -25,7 +27,7 @@ embeddings and its sigma-finite-support characterization of finite strong measur
 
 ## References
 
-* Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces*, Volume I, §1.1,
+* Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces_, Volume I, §1.1,
   continuous composition on supporting subsets (with the correction to p. 7 in the errata).
 -/
 

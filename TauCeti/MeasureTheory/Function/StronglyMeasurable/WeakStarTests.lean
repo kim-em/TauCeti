@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Function.StronglyMeasurable.ScalarTests
 public import TauCeti.Analysis.LocallyConvex.WeakDual.Separating
 import Mathlib.Analysis.RCLike.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Weak-star dense scalar tests and the norm-Borel σ-algebra
 
@@ -24,7 +26,7 @@ weak-star double-annihilator theorem.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, §1.1.a, Theorem 1.1.6 and Corollary 1.1.10.
 -/
 

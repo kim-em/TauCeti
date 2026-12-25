@@ -15,46 +15,54 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Multiplier
 import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous functions and the `L^∞` seminorm
+# Continuous functions and the $`L^{\infty}` seminorm
 
-A function continuous on a compact set `K` is bounded there, so it lies in `L^∞(μ.restrict s)` for
-every measurable `s ⊆ K` (`ContinuousOn.memLp_top_restrict_of_subset_isCompact`). Allowing `s ⊊ K`
-covers the usual case of an open interval `(a, b)` inside the compact interval `[a, b]`. This is the
-continuous counterpart of Mathlib's `MonotoneOn.memLp_top`, and the restricted-measure counterpart
-of `Continuous.memLp_top_of_hasCompactSupport`.
+A function continuous on a compact set $`K` is bounded there, so it lies in $`L^{\infty}(\mu|_s)`
+for every measurable $`s \subseteq K`
+({forward}`ContinuousOn.memLp_top_restrict_of_subset_isCompact`). Allowing $`s \subsetneq K` covers
+the usual case of an open interval $`(a, b)` inside the compact interval $`[a, b]`. This is the
+continuous counterpart of Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Function.LocallyIntegrable")}`MonotoneOn.memLp_top`, and the
+restricted-measure counterpart of {name}`Continuous.memLp_top_of_hasCompactSupport`.
 
-Without compactness, a function continuous on a measurable set `s` and bounded there lies in
-`L^∞(μ.restrict s)` (`ContinuousOn.memLp_top_restrict_of_bound`). Multiplication by such a function
-`φ`, with `‖φ‖ ≤ C` on `s`, scales the `Lᵖ(s)` seminorm by at most `C`
-(`ContinuousOn.eLpNorm_smul_restrict_le_of_norm_le`, the restricted form of
-`MeasureTheory.eLpNorm_smul_le_of_ae_norm_le`).
+Without compactness, a function continuous on a measurable set $`s` and bounded there lies in
+$`L^{\infty}(\mu|_s)` ({forward}`ContinuousOn.memLp_top_restrict_of_bound`). Multiplication by such
+a function $`\varphi`, with $`\|\varphi\| \le C` on $`s`, scales the $`L^p(s)` seminorm by at most
+$`C` ({forward}`ContinuousOn.eLpNorm_smul_restrict_le_of_norm_le`, the restricted form of
+{name}`MeasureTheory.eLpNorm_smul_le_of_ae_norm_le`).
 
-The same bound controls a pointwise composition `x ↦ A x ∘L B x` of operator families with `A`
-continuous on `K`: `A ∘L B` lies in `Lᵖ(s)` whenever `B` does
-(`MeasureTheory.MemLp.clm_comp_of_continuousOn`, Hölder's inequality
-`ContinuousLinearMap.memLp_of_bilin` for `ContinuousLinearMap.compL` with exponents `(∞, p, p)`).
+The same bound controls a pointwise composition $`x \mapsto A(x) \circ B(x)` of operator families
+with $`A` continuous on $`K`: $`A \circ B` lies in $`L^p(s)` whenever $`B` does
+({forward}`MeasureTheory.MemLp.clm_comp_of_continuousOn`, Hölder's inequality
+{name}`ContinuousLinearMap.memLp_of_bilin` for {name}`ContinuousLinearMap.compL` with exponents
+$`(\infty, p, p)`).
 
 On a compact space with a measure that is finite on compact sets, every continuous function lies in
-every `Lᵖ`, so for a finite exponent `p ≠ 0` its `Lᵖ` seminorm is the integral
-`(∫ ‖f‖ ^ p dμ) ^ (1 / p)` (`Continuous.eLpNorm_eq_integral_rpow_norm`). Along continuous functions
-`gᵢ` with `∑ᵢ gᵢ² = 1`, Minkowski's inequality in `L^{P/2}` then gives `‖u‖²_P ≤ ∑ᵢ ‖gᵢ u‖²_P`
-for every continuous real `u` and `P ≥ 2`
-(`TauCeti.integral_abs_rpow_rpow_le_sum_of_sum_sq_eq_one`). On `ℝ`, a continuous function with
-limits at `±∞` is bounded, so it lies in `L^∞` for every measure
-(`Continuous.memLp_top_of_tendsto`).
+every $`L^p`, so for a finite exponent $`p \ne 0` its $`L^p` seminorm is the integral
+$`\left(\int \|f\|^p \, d\mu\right)^{1/p}` ({forward}`Continuous.eLpNorm_eq_integral_rpow_norm`).
+Along continuous functions $`g_i` with $`\sum_i g_i^2 = 1`, Minkowski's inequality in $`L^{P/2}`
+then gives $`\|u\|_P^2 \le \sum_i \|g_i u\|_P^2` for every continuous real $`u` and $`P \ge 2`
+({forward}`TauCeti.integral_abs_rpow_rpow_le_sum_of_sum_sq_eq_one`). On $`\mathbb{R}`, a continuous
+function with limits at $`\pm\infty` is bounded, so it lies in $`L^{\infty}` for every measure
+({forward}`Continuous.memLp_top_of_tendsto`).
 
 In the other direction, for a measure that charges every nonempty open set
-(`MeasureTheory.Measure.IsOpenPosMeasure`), the `L^∞` seminorm bounds the value of `f` at every
-point where `f` is continuous (`ContinuousAt.eNorm_le_eLpNorm_top`). More generally, for such a
-measure, `‖f x‖ₑ ≤ ‖f‖_{L^∞(μ.restrict s)}` whenever `f` is continuous at `x` within a set `s` and
-`x` lies in the closure of the interior of `s`, for instance at a boundary point of a closed
-half-disc (`ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict_of_mem_closure_interior`); its case
-of a neighbourhood `s` of `x` is `ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict`, and the
-statement for `ContinuousAt` is its case `s = univ`. In particular, on a nonempty open interval
-`(a, b) ⊆ ℝ`, the real-valued `L^∞` norm of the identity function equals `max |a| |b|`
-(`MeasureTheory.Measure.lpNorm_id_exponent_top_restrict_Ioo`).
+({name}`MeasureTheory.Measure.IsOpenPosMeasure`), the $`L^{\infty}` seminorm bounds the value of
+$`f` at every point where $`f` is continuous ({forward}`ContinuousAt.eNorm_le_eLpNorm_top`). More
+generally, for such a measure, $`\|f(x)\|_e \le \|f\|_{L^{\infty}(\mu|_s)}` whenever $`f` is
+continuous at $`x` within a set $`s` and $`x` lies in the closure of the interior of $`s`, for
+instance at a boundary point of a closed half-disc
+({forward}`ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict_of_mem_closure_interior`); its case of a
+neighbourhood $`s` of $`x` is {forward}`ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict`, and the
+statement for {name}`ContinuousAt` is its case {forward_lean}`s = Set.univ`. In particular, on a
+nonempty open interval $`(a, b) \subseteq \mathbb{R}`, the real-valued $`L^{\infty}` norm of the
+identity function equals $`\max |a| |b|`
+({forward}`MeasureTheory.Measure.lpNorm_id_exponent_top_restrict_Ioo`).
 -/
 
 public section
@@ -65,8 +73,8 @@ open scoped ENNReal NNReal
 variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [SeminormedAddGroup E]
 
-/-- A function continuous on a compact set `K` is essentially bounded on every measurable
-`s ⊆ K`. -/
+/-- A function continuous on a compact set {lean}`K` is essentially bounded on every measurable
+$`s \subseteq K`. -/
 theorem ContinuousOn.memLp_top_restrict_of_subset_isCompact {f : X → E} {K s : Set X}
     {μ : Measure X}
     (hf : ContinuousOn f K) (hK : IsCompact K) (hs : MeasurableSet s) (hsK : s ⊆ K) :
@@ -75,16 +83,17 @@ theorem ContinuousOn.memLp_top_restrict_of_subset_isCompact {f : X → E} {K s :
   refine memLp_top_of_bound_eNorm (hf.aestronglyMeasurable_of_subset_isCompact hK hs hsK) C ?_
   filter_upwards [ae_restrict_mem hs] with x hx using eNorm_le_coe.2 <| hC ⟨x, hsK hx, rfl⟩
 
-/-- A function continuous and bounded on a measurable set `s` is essentially bounded on `s`. -/
+/-- A function continuous and bounded on a measurable set {lean}`s` is essentially bounded on
+{lean}`s`. -/
 theorem ContinuousOn.memLp_top_restrict_of_bound [SecondCountableTopologyEither X E] {f : X → E}
     {s : Set X} {μ : Measure X} (hf : ContinuousOn f s) (hs : MeasurableSet s) (C : ℝ)
     (hC : ∀ x ∈ s, ‖f x‖ ≤ C) : MemLp f ∞ (μ.restrict s) :=
   memLp_top_of_bound_eNorm (hf.aestronglyMeasurable hs) C.toNNReal <| (ae_restrict_iff' hs).2 <|
     .of_forall fun x hx ↦ (ofReal_norm (f x)).symm.trans_le (ENNReal.ofReal_le_ofReal (hC x hx))
 
-/-- **Multiplication by a bounded continuous factor on `Lᵖ(s)`.** Multiplying by a factor `φ`
-continuous on a measurable set `s` with `‖φ‖ ≤ C` on `s` scales the `Lᵖ(s)` seminorm by at
-most `C`. -/
+/-- *Multiplication by a bounded continuous factor on $`L^p(s)`.* Multiplying by a factor {lean}`φ`
+continuous on a measurable set {lean}`s` with $`\|\varphi\| \le C` on {lean}`s` scales the $`L^p(s)`
+seminorm by at most {lean}`C`. -/
 theorem ContinuousOn.eLpNorm_smul_restrict_le_of_norm_le {𝕜 F : Type*} [SeminormedAddGroup 𝕜]
     [SecondCountableTopologyEither X 𝕜] [SeminormedAddGroup F] [SMulZeroClass 𝕜 F]
     [IsBoundedSMul 𝕜 F] {φ : X → 𝕜} {s : Set X} (hφ : ContinuousOn φ s) (hs : MeasurableSet s)
@@ -94,9 +103,9 @@ theorem ContinuousOn.eLpNorm_smul_restrict_le_of_norm_le {𝕜 F : Type*} [Semin
   eLpNorm_smul_le_of_ae_norm_le (hφ.aestronglyMeasurable hs) ((ae_restrict_mem hs).mono hC) f p
 
 omit [OpensMeasurableSpace X] in
-/-- **The essential supremum on a set dominates a value up to its boundary.** If `x` lies in the
-closure of the interior of `s`, `f` is continuous at `x` within `s`, and the measure charges every
-nonempty open set, then `‖f x‖ₑ ≤ ‖f‖_{L^∞(μ.restrict s)}`. -/
+/-- *The essential supremum on a set dominates a value up to its boundary.* If {lean}`x` lies in the
+closure of the interior of {lean}`s`, {lean}`f` is continuous at {lean}`x` within {lean}`s`, and the
+measure charges every nonempty open set, then $`\|f(x)\|_e \le \|f\|_{L^{\infty}(\mu|_s)}`. -/
 theorem ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict_of_mem_closure_interior
     {μ : Measure X} [μ.IsOpenPosMeasure] {f : X → E} {s : Set X} {x : X}
     (hf : ContinuousWithinAt f s x) (hx : x ∈ closure (interior s)) :
@@ -123,9 +132,10 @@ theorem ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict_of_mem_closure_interior
     _ = 0 := h0
 
 omit [OpensMeasurableSpace X] in
-/-- **The essential supremum on a neighbourhood dominates a value at a point of continuity.** If
-`s` is a neighbourhood of `x`, `f` is continuous at `x` within `s`, and the measure charges every
-nonempty open set, then `‖f x‖ₑ ≤ ‖f‖_{L^∞(μ.restrict s)}`. -/
+/-- *The essential supremum on a neighbourhood dominates a value at a point of continuity.* If
+{lean}`s` is a neighbourhood of {lean}`x`, {lean}`f` is continuous at {lean}`x` within {lean}`s`,
+and the measure charges every nonempty open set, then $`\|f(x)\|_e \le \|f\|_{L^{\infty}(\mu|_s)}`.
+-/
 theorem ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict {μ : Measure X} [μ.IsOpenPosMeasure]
     {f : X → E} {s : Set X} {x : X} (hf : ContinuousWithinAt f s x) (hs : s ∈ nhds x) :
     ‖f x‖ₑ ≤ eLpNorm f ∞ (μ.restrict s) :=
@@ -133,8 +143,9 @@ theorem ContinuousWithinAt.eNorm_le_eLpNorm_top_restrict {μ : Measure X} [μ.Is
     (subset_closure (mem_interior_iff_mem_nhds.2 hs))
 
 omit [OpensMeasurableSpace X] in
-/-- **The essential supremum dominates a value at a point of continuity.** If `f` is continuous
-at `x` and the measure charges every nonempty open set, then `‖f x‖ₑ ≤ ‖f‖_{L^∞}`. -/
+/-- *The essential supremum dominates a value at a point of continuity.* If {lean}`f` is continuous
+at {lean}`x` and the measure charges every nonempty open set, then
+$`\|f(x)\|_e \le \|f\|_{L^{\infty}}`. -/
 theorem ContinuousAt.eNorm_le_eLpNorm_top {μ : Measure X} [μ.IsOpenPosMeasure] {f : X → E}
     {x : X} (hf : ContinuousAt f x) : ‖f x‖ₑ ≤ eLpNorm f ∞ μ := by
   simpa using hf.continuousWithinAt.eNorm_le_eLpNorm_top_restrict_of_mem_closure_interior (μ := μ)
@@ -146,8 +157,9 @@ variable {𝕜 F G H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
   {A : X → G →L[𝕜] H} {B : X → F →L[𝕜] G} {K s : Set X} {μ : Measure X}
 
-/-- **Composing an `Lᵖ` operator family with a continuous one.** If `A` is continuous on a compact
-set `K` and `B` is in `Lᵖ` on a measurable `s ⊆ K`, then so is `A ∘L B`. -/
+/-- *Composing an $`L^p` operator family with a continuous one.* If {lean}`A` is continuous on a
+compact set {lean}`K` and {lean}`B` is in $`L^p` on a measurable $`s \subseteq K`, then so is
+$`A \circ B`. -/
 theorem MeasureTheory.MemLp.clm_comp_of_continuousOn {p : ℝ≥0∞} (hB : MemLp B p (μ.restrict s))
     (hA : ContinuousOn A K) (hK : IsCompact K) (hs : MeasurableSet s) (hsK : s ⊆ K) :
     MemLp (fun x => (A x).comp (B x)) p (μ.restrict s) :=
@@ -156,25 +168,27 @@ theorem MeasureTheory.MemLp.clm_comp_of_continuousOn {p : ℝ≥0∞} (hB : MemL
 
 end CLMComp
 
-/-- The `Lᵖ` seminorm of a continuous function on a compact space, for a finite exponent `p ≠ 0`
-and a measure finite on compact sets, as an integral: `‖f‖_{Lᵖ} = (∫ ‖f‖ ^ p dμ) ^ (1 / p)`. -/
+/-- The $`L^p` seminorm of a continuous function on a compact space, for a finite exponent
+$`p \ne 0` and a measure finite on compact sets, as an integral:
+$`\|f\|_{L^p} = \left(\int \|f\|^p \, d\mu\right)^{1/p}`. -/
 theorem Continuous.eLpNorm_eq_integral_rpow_norm {F : Type*} [NormedAddCommGroup F]
     [CompactSpace X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] {f : X → F} (hf : Continuous f)
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hpt : p ≠ ∞) :
     eLpNorm f p μ = ENNReal.ofReal ((∫ x, ‖f x‖ ^ p.toReal ∂μ) ^ p.toReal⁻¹) :=
   (hf.memLp_of_hasCompactSupport (.of_compactSpace f)).eLpNorm_eq_integral_rpow_norm hp0 hpt
 
-/-- A continuous function `ℝ → F` with limits at `±∞` is essentially bounded for every measure. -/
+/-- A continuous function $`\mathbb{R} \to F` with limits at $`\pm\infty` is essentially bounded for
+every measure. -/
 theorem Continuous.memLp_top_of_tendsto {F : Type*} [NormedAddCommGroup F] {f : ℝ → F}
     {a b : F} (hf : Continuous f) (hbot : Filter.Tendsto f Filter.atBot (nhds a))
     (htop : Filter.Tendsto f Filter.atTop (nhds b)) (μ : Measure ℝ) : MemLp f ∞ μ :=
   have ⟨M, hM⟩ := TauCeti.exists_forall_norm_le_of_tendsto hf hbot htop
   memLp_top_of_bound hf.aestronglyMeasurable M (.of_forall hM)
 
-/-- **Minkowski's inequality along a partition of unity by squares.** On a compact space with a
-measure finite on compact sets, if continuous functions `gᵢ` satisfy `∑ᵢ gᵢ² = 1` and `P ≥ 2`,
-then `‖u‖²_P ≤ ∑ᵢ ‖gᵢ u‖²_P` for every continuous `u`, by the triangle inequality for
-`u² = ∑ᵢ (gᵢ u)²` in `L^{P/2}`. -/
+/-- *Minkowski's inequality along a partition of unity by squares.* On a compact space with a
+measure finite on compact sets, if continuous functions $`g_i` satisfy $`\sum_i g_i^2 = 1` and
+$`P \ge 2`, then $`\|u\|_P^2 \le \sum_i \|g_i u\|_P^2` for every continuous {lean}`u`, by the
+triangle inequality for $`u^2 = \sum_i (g_i u)^2` in $`L^{P/2}`. -/
 theorem TauCeti.integral_abs_rpow_rpow_le_sum_of_sum_sq_eq_one [CompactSpace X] {μ : Measure X}
     [IsFiniteMeasureOnCompacts μ] {ι : Type*} [Fintype ι] {P : ℝ} (hP : 2 ≤ P) {g : ι → X → ℝ}
     (hg : ∀ i, Continuous (g i)) (hsum : ∀ x, ∑ i, g i x ^ 2 = 1) {u : X → ℝ}
@@ -205,8 +219,8 @@ theorem TauCeti.integral_abs_rpow_rpow_le_sum_of_sum_sq_eq_one [CompactSpace X] 
   rw [← hsplit, hnorm u hu, ← ENNReal.ofReal_sum_of_nonneg fun i _ ↦ by positivity] at h
   exact (ENNReal.ofReal_le_ofReal_iff (Finset.sum_nonneg fun i _ ↦ by positivity)).1 h
 
-/-- For an open-positive measure `μ` on `ℝ` and a nonempty open interval `(a, b)`, the real-valued
-`L^∞` norm of the identity function is `max |a| |b|`. -/
+/-- For an open-positive measure {lean}`μ` on $`\mathbb{R}` and a nonempty open interval $`(a, b)`,
+the real-valued $`L^{\infty}` norm of the identity function is $`\max |a| |b|`. -/
 @[simp]
 theorem MeasureTheory.Measure.lpNorm_id_exponent_top_restrict_Ioo (μ : Measure ℝ)
     [μ.IsOpenPosMeasure] {a b : ℝ} (hab : a < b) :

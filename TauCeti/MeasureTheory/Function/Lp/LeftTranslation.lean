@@ -11,54 +11,63 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Left translation on `Lᵖ` of a group
+# Left translation on $`L^p` of a group
 
-Let `μ` be a left-invariant measure on a group `G`. Left translation of functions,
+Let $`\mu` be a left-invariant measure on a group $`G`. Left translation of functions,
 
-```text
+```
 (L_g f)(x) = f (g⁻¹ * x),        L_g L_h = L_(g * h),
 ```
 
-preserves `Lᵖ` classes and norms, so it gives a group homomorphism
-`MeasureTheory.Lp.leftTranslation μ p 𝕜 : G →* (Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ)`. It is the
-action of `DomMulAct.mk g⁻¹` from Mathlib's `DomMulAct` action on `Lp`, reindexed so that it is
-a left action of `G` itself. For `p < ∞` and a locally finite measure that is inner regular for
-compact sets, such as a regular Haar measure, Mathlib's continuity of that action makes left
-translation strongly continuous.
+preserves $`L^p` classes and norms, so it gives {forward}`MeasureTheory.Lp.leftTranslation`
+$`\mu\ p\ \Bbbk`, a group homomorphism from $`G` to the $`\Bbbk`-linear isometry equivalences
+of $`\operatorname{Lp}(E, p, \mu)`. It is the action of {name}`DomMulAct.mk` $`g^{-1}` from
+Mathlib's {name}`DomMulAct` action on {name}`MeasureTheory.Lp`, reindexed so that it is a left
+action of $`G` itself. For $`p < \infty` and a locally finite measure that is
+inner regular for compact sets, such as a regular Haar measure, Mathlib's continuity of that action
+makes left translation strongly continuous.
 
 For real-valued functions, left translation is an order automorphism, preserves integrals and
-fixes the constant class one of `L∞`. The class of the left translate of a bounded continuous
-function is the left translate of its class, so `BoundedContinuousFunction.toLpTop` is
+fixes the constant class one of $`L^\infty`. The class of the left translate of a bounded continuous
+function is the left translate of its class, so {name}`BoundedContinuousFunction.toLpTop` is
 equivariant. These are the translation-invariance properties needed to compare invariant means
-on bounded uniformly continuous functions with invariant means on `L∞` of a Haar measure.
+on bounded uniformly continuous functions with invariant means on $`L^\infty` of a Haar measure.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.leftTranslation μ p 𝕜`: left translation `g ↦ L_g` on `Lp E p μ`, as a group
-  homomorphism to linear isometry equivalences.
+* {forward}`MeasureTheory.Lp.leftTranslation` $`\mu\ p\ \Bbbk`: left translation $`g \mapsto L_g`
+  on $`\operatorname{Lp}(E, p, \mu)`, as a group homomorphism to linear isometry equivalences.
 
 ## Main results
 
-* `MeasureTheory.Lp.coeFn_leftTranslation`: `L_g f` is almost everywhere `x ↦ f (g⁻¹ * x)`.
-* `MeasureTheory.Lp.leftTranslation_le_leftTranslation_iff`: left translation is an order
-  automorphism of real `Lᵖ`.
-* `MeasureTheory.Lp.leftTranslation_one`: it fixes the constant class one in `L∞`.
-* `MeasureTheory.Lp.leftTranslation_linftyIndicator`: it takes the indicator class of `s` in
-  `L∞` to that of `g • s`.
-* `MeasureTheory.Lp.integral_leftTranslation`: left translation preserves integrals.
-* `MeasureTheory.Lp.leftTranslation_star`: left translation commutes with pointwise `star`.
-* `MeasureTheory.Lp.castLpₗᵢ_leftTranslation`: transporting along an equality of measures commutes
-  with left translation.
-* `MeasureTheory.Lp.continuous_leftTranslation_apply`: for `p < ∞`, `g ↦ L_g f` is continuous.
-* `MeasureTheory.Lp.tendsto_leftTranslation_apply_nhds_one`: for `p < ∞`, `L_g f → f` as `g → 1`.
-* `MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_left_sub`: for `1 ≤ p < ∞`, the left translation
-  increments `‖f (g * ·) - f‖_p` of an `Lᵖ` function tend to `0` as `g → 1`.
-* `MeasureTheory.Integrable.tendsto_integral_norm_comp_inv_mul_sub`: the case `p = 1`, as
-  `∫ ‖f (g⁻¹ * ·) - f‖ → 0` as `g → 1` for an integrable function.
-* `MeasureTheory.Lp.leftTranslation_toLpTop`: the class in `L∞` of a bounded continuous
-  function commutes with left translation.
+* {forward}`MeasureTheory.Lp.coeFn_leftTranslation`: $`L_g f` is almost everywhere
+  $`x \mapsto f(g^{-1} x)`.
+* {forward}`MeasureTheory.Lp.leftTranslation_le_leftTranslation_iff`: left translation is an order
+  automorphism of real $`L^p`.
+* {forward}`MeasureTheory.Lp.leftTranslation_one`: it fixes the constant class one in $`L^\infty`.
+* {forward}`MeasureTheory.Lp.leftTranslation_linftyIndicator`: it takes the indicator class of $`s`
+  in $`L^\infty` to that of $`g \cdot s`.
+* {forward}`MeasureTheory.Lp.integral_leftTranslation`: left translation preserves integrals.
+* {forward}`MeasureTheory.Lp.leftTranslation_star`: left translation commutes with pointwise
+  {name}`star`.
+* {forward}`MeasureTheory.Lp.castLpₗᵢ_leftTranslation`: transporting along an equality of measures
+  commutes with left translation.
+* {forward}`MeasureTheory.Lp.continuous_leftTranslation_apply`: for $`p < \infty`,
+  $`g \mapsto L_g f` is continuous.
+* {forward}`MeasureTheory.Lp.tendsto_leftTranslation_apply_nhds_one`: for $`p < \infty`,
+  $`L_g f \to f` as $`g \to 1`.
+* {forward}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_left_sub`: for $`1 \le p < \infty`, the
+  left translation increments $`\|f(g\,\cdot) - f\|_p` of an $`L^p` function tend to $`0` as
+  $`g \to 1`.
+* {forward}`MeasureTheory.Integrable.tendsto_integral_norm_comp_inv_mul_sub`: the case $`p = 1`, as
+  $`\int \|f(g^{-1}\,\cdot) - f\| \to 0` as $`g \to 1` for an integrable function.
+* {forward}`MeasureTheory.Lp.leftTranslation_toLpTop`: the class in $`L^\infty` of a bounded
+  continuous function commutes with left translation.
 -/
 
 public section
@@ -74,8 +83,9 @@ variable {G E : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] (μ : Mea
   [μ.IsMulLeftInvariant] [NormedAddCommGroup E] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- Left translation `g ↦ L_g` on `Lp E p μ` for a left-invariant measure `μ`, where
-`(L_g f)(x) = f (g⁻¹ * x)`, as a group homomorphism to linear isometry equivalences. -/
+/-- Left translation $`g \mapsto L_g` on {lean}`Lp E p μ` for a left-invariant measure {lean}`μ`,
+where $`(L_g(f))(x) = f(g^{-1} \cdot x)`, as a group homomorphism to linear isometry equivalences.
+-/
 def leftTranslation : G →* (Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ) where
   toFun g :=
     { toLinearEquiv := DistribMulAction.toLinearEquiv 𝕜 (Lp E p μ) (DomMulAct.mk g⁻¹)
@@ -91,24 +101,24 @@ def leftTranslation : G →* (Lp E p μ ≃ₗᵢ[𝕜] Lp E p μ) where
 
 variable {μ p 𝕜}
 
-/-- Left translation by `g` is the `DomMulAct` action of `g⁻¹`. -/
+/-- Left translation by {lean}`g` is the {name}`DomMulAct` action of $`g^{-1}`. -/
 theorem leftTranslation_apply (g : G) (f : Lp E p μ) :
     leftTranslation μ p 𝕜 g f = DomMulAct.mk g⁻¹ • f :=
   (rfl)
 
-/-- The left translate `L_g f` is almost everywhere the function `x ↦ f (g⁻¹ * x)`. -/
+/-- The left translate $`L_g f` is almost everywhere the function $`x \mapsto f(g^{-1} x)`. -/
 theorem coeFn_leftTranslation (g : G) (f : Lp E p μ) :
     leftTranslation μ p 𝕜 g f =ᵐ[μ] fun x => f (g⁻¹ * x) := by
   rw [leftTranslation_apply]
   exact DomMulAct.smul_Lp_ae_eq _ f
 
-/-- The inverse of left translation by `g` is left translation by `g⁻¹`. -/
+/-- The inverse of left translation by {lean}`g` is left translation by $`g^{-1}`. -/
 @[simp]
 theorem leftTranslation_symm (g : G) :
     (leftTranslation μ p 𝕜 g).symm = leftTranslation μ p 𝕜 (E := E) g⁻¹ := by
   rw [map_inv, LinearIsometryEquiv.inv_def]
 
-/-- Left translation is monotone on real `Lᵖ`. -/
+/-- Left translation is monotone on real $`L^p`. -/
 theorem leftTranslation_mono (g : G) {f f' : Lp ℝ p μ} (h : f ≤ f') :
     leftTranslation μ p ℝ g f ≤ leftTranslation μ p ℝ g f' := by
   rw [← coeFn_le] at h ⊢
@@ -116,14 +126,14 @@ theorem leftTranslation_mono (g : G) {f f' : Lp ℝ p μ} (h : f ≤ f') :
     (measurePreserving_mul_left μ g⁻¹).quasiMeasurePreserving.ae h] with x hx hx' hle
   exact hx ▸ hx' ▸ hle
 
-/-- Left translation is an order automorphism of real `Lᵖ`. -/
+/-- Left translation is an order automorphism of real $`L^p`. -/
 @[simp]
 theorem leftTranslation_le_leftTranslation_iff {g : G} {f f' : Lp ℝ p μ} :
     leftTranslation μ p ℝ g f ≤ leftTranslation μ p ℝ g f' ↔ f ≤ f' := by
   refine ⟨fun h => ?_, leftTranslation_mono g⟩
   simpa [← leftTranslation_symm] using leftTranslation_mono (μ := μ) g⁻¹ h
 
-/-- Left translation fixes the constant class one of `L∞`. -/
+/-- Left translation fixes the constant class one of $`L^\infty`. -/
 @[simp]
 theorem leftTranslation_one (g : G) : leftTranslation μ ∞ ℝ g (1 : Lp ℝ ∞ μ) = 1 := by
   refine ext ?_
@@ -132,13 +142,14 @@ theorem leftTranslation_one (g : G) : leftTranslation μ ∞ ℝ g (1 : Lp ℝ �
     with x hx h1 h1'
   rw [hx, h1, h1', Pi.one_apply, Pi.one_apply]
 
-/-- Left translation preserves the integral of an `Lᵖ` class, since `μ` is left invariant. -/
+/-- Left translation preserves the integral of an $`L^p` class, since {lean}`μ` is left invariant.
+-/
 @[simp]
 theorem integral_leftTranslation [NormedSpace ℝ E] (g : G) (f : Lp E p μ) :
     ∫ x, leftTranslation μ p 𝕜 g f x ∂μ = ∫ x, f x ∂μ := by
   rw [integral_congr_ae (coeFn_leftTranslation g f), integral_mul_left_eq_self]
 
-/-- Left translation commutes with pointwise `star` on `Lᵖ`. -/
+/-- Left translation commutes with pointwise {name}`star` on $`L^p`. -/
 theorem leftTranslation_star [StarAddMonoid E] [NormedStarGroup E] (g : G) (f : Lp E p μ) :
     leftTranslation μ p 𝕜 g (star f) = star (leftTranslation μ p 𝕜 g f) := by
   refine Lp.ext ?_
@@ -148,7 +159,7 @@ theorem leftTranslation_star [StarAddMonoid E] [NormedStarGroup E] (g : G) (f : 
     coeFn_leftTranslation (𝕜 := 𝕜) g f] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, Pi.star_apply, h₃, Pi.star_apply, h₄]
 
-/-- Transporting along an equality of measures commutes with left translation on `Lᵖ`. -/
+/-- Transporting along an equality of measures commutes with left translation on $`L^p`. -/
 theorem castLpₗᵢ_leftTranslation {ν : Measure G} [ν.IsMulLeftInvariant] (heq : μ = ν) (g : G)
     (f : Lp E p μ) :
     TauCeti.castLpₗᵢ (𝕜 := 𝕜) heq (leftTranslation μ p 𝕜 g f) =
@@ -156,8 +167,8 @@ theorem castLpₗᵢ_leftTranslation {ν : Measure G} [ν.IsMulLeftInvariant] (h
   subst heq
   simp
 
-/-- The class in `L∞` of the left translate `x ↦ f (g⁻¹ * x)` of a bounded continuous function
-is the left translate of its class. -/
+/-- The class in $`L^\infty` of the left translate $`x \mapsto f(g^{-1} x)` of a bounded continuous
+function is the left translate of its class. -/
 theorem leftTranslation_toLpTop [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]
     [SecondCountableTopologyEither G E] (g : G) (f : G →ᵇ E) :
     leftTranslation μ ∞ 𝕜 g (BoundedContinuousFunction.toLpTop μ 𝕜 f) =
@@ -170,9 +181,9 @@ theorem leftTranslation_toLpTop [TopologicalSpace G] [IsTopologicalGroup G] [Bor
       (BoundedContinuousFunction.coeFn_toLpTop μ (𝕜 := 𝕜) f)] with x hx hc hf
   simp [hx, hc, hf]
 
-/-- For `p < ∞`, left translation on `Lᵖ` is strongly continuous: `g ↦ L_g f` is continuous for
-every `f`, when `μ` is locally finite and inner regular for compact sets, as a regular Haar
-measure is. -/
+/-- For $`p < \infty`, left translation on $`L^p` is strongly continuous: $`g \mapsto L_g f` is
+continuous for every {lean}`f`, when {lean}`μ` is locally finite and inner regular for compact sets,
+as a regular Haar measure is. -/
 theorem continuous_leftTranslation_apply [TopologicalSpace G] [IsTopologicalGroup G]
     [BorelSpace G] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop] (hp : p ≠ ∞)
     (f : Lp E p μ) : Continuous fun g ↦ leftTranslation μ p 𝕜 g f := by
@@ -181,7 +192,7 @@ theorem continuous_leftTranslation_apply [TopologicalSpace G] [IsTopologicalGrou
   exact (DomMulAct.continuous_mk.comp continuous_inv).smul continuous_const
 
 open Topology in
-/-- For `p < ∞`, the left translates `L_g f` tend to `f` in `Lᵖ` as `g → 1`. -/
+/-- For $`p < \infty`, the left translates $`L_g f` tend to {lean}`f` in $`L^p` as $`g \to 1`. -/
 theorem tendsto_leftTranslation_apply_nhds_one [TopologicalSpace G] [IsTopologicalGroup G]
     [BorelSpace G] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop] (hp : p ≠ ∞)
     (f : Lp E p μ) : Tendsto (fun g : G => leftTranslation μ p 𝕜 g f) (𝓝 1) (𝓝 f) := by
@@ -189,10 +200,12 @@ theorem tendsto_leftTranslation_apply_nhds_one [TopologicalSpace G] [IsTopologic
     using (continuous_leftTranslation_apply (𝕜 := 𝕜) hp f).tendsto 1
 
 open Topology in
-/-- The left translates of an `Lᵖ` function converge to it in `Lᵖ` for `1 ≤ p < ∞`:
-`‖f (g * ·) - f‖_p → 0` as `g → 1`, for a left-invariant measure that is locally finite and inner
-regular for compact sets, such as a regular left Haar measure. The counterpart for right
-translates is `MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_right_sub_of_regular`. -/
+/-- The left translates of an $`L^p` function converge to it in $`L^p` for $`1 \le p < \infty`:
+$`\|f(g\,\cdot) - f\|_p \to 0` as $`g \to 1`, for a left-invariant measure that is locally finite
+and inner regular for compact sets, such as a regular left Haar measure. The counterpart for right
+translates is
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.RightTranslation")}`MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_right_sub_of_regular`.
+-/
 theorem _root_.MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_left_sub [TopologicalSpace G]
     [IsTopologicalGroup G] [BorelSpace G] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
     {f : G → E} (hf : MemLp f p μ) (hp : p ≠ ∞) :
@@ -212,9 +225,9 @@ theorem _root_.MeasureTheory.MemLp.tendsto_eLpNorm_comp_mul_left_sub [Topologica
   rw [h₁, inv_inv, h₂]
 
 open Topology in
-/-- **Continuity of left translation in `L¹`**: the left translates of an integrable function
-converge to it, `∫ ‖f (g⁻¹ * ·) - f‖ → 0` as `g → 1`, for a left-invariant measure that is
-locally finite and inner regular for compact sets, such as a regular left Haar measure. -/
+/-- *Continuity of left translation in $`L^1`*: the left translates of an integrable function
+converge to it, $`\int \|f(g^{-1}\,\cdot) - f\| \to 0` as $`g \to 1`, for a left-invariant measure
+that is locally finite and inner regular for compact sets, such as a regular left Haar measure. -/
 theorem _root_.MeasureTheory.Integrable.tendsto_integral_norm_comp_inv_mul_sub
     [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [IsLocallyFiniteMeasure μ]
     [μ.InnerRegularCompactLTTop] {f : G → E} (hf : Integrable f μ) :
@@ -238,7 +251,8 @@ namespace MeasureTheory.Lp
 open TauCeti
 open scoped Pointwise
 
-/-- Left translation by `g` of the indicator of `s` in `L∞` is the indicator of `g • s`. -/
+/-- Left translation by {lean}`g` of the indicator of {lean}`s` in $`L^\infty` is the indicator of
+$`g \cdot s`. -/
 @[simp]
 theorem leftTranslation_linftyIndicator {G E 𝕜 : Type*} [Group G]
     [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulLeftInvariant]

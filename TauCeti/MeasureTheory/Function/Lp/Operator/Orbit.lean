@@ -9,23 +9,25 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # Operator fields with Lᵖ orbits
 
-If every orbit of a field `A : S → X →L[𝕜] Y` belongs to `Lᵖ`, the map sending
-`x` to the class of `s ↦ A s x` is automatically bounded when `X` and `Y` are
-Banach spaces and `1 ≤ p`. No measurability into the operator-norm topology or
-common pointwise bound on `A` is required. The closed graph theorem applies
-because Lᵖ convergence admits an almost everywhere convergent subsequence.
-The proof uses `LinearMap.continuous_of_seq_closed_graph` and
-`MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae`.
+If every orbit of a field $`A`, a map from $`S` to the continuous $`\Bbbk`-linear maps from $`X` to
+$`Y` belongs to $`L^p`, the map sending $`x` to the class of $`s \mapsto A s x` is automatically
+bounded when $`X` and $`Y` are Banach spaces and $`1 \le p`. No measurability into the operator-norm
+topology or common pointwise bound on $`A` is required. The closed graph theorem applies because Lᵖ
+convergence admits an almost everywhere convergent subsequence. The proof uses
+{name}`LinearMap.continuous_of_seq_closed_graph` and
+{name}`MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae`.
 
 The map is characterized by its almost everywhere orbit formula, commutes with
 bounded maps in either space, and has the expected bound under an Lᵖ majorant.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, for orbitwise measurable operator fields.
 -/
 

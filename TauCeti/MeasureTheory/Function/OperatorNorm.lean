@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Operator.Norming
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Measurability of the norm of an operator field
 
@@ -18,12 +20,12 @@ or almost everywhere strongly measurable orbits using their measurable norms.
 Neither statement requires strong measurability of the field in the operator-norm topology.
 
 The common sequence of unit-ball tests is supplied by
-`ContinuousLinearMap.exists_seq_norming`; Mathlib's `Measurable.isLUB` and
-`AEMeasurable.isLUB` then recover measurability of the norm.
+{name}`ContinuousLinearMap.exists_seq_norming`; Mathlib's {name}`Measurable.isLUB` and
+{name}`AEMeasurable.isLUB` then recover measurability of the norm.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, Proposition 1.1.28.
 -/
 

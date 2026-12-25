@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.UMD
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Projection
 
+set_option doc.verso true
+
 /-!
 # Unconditional Banach-valued Haar expansions
 
@@ -18,7 +20,7 @@ finite approximations.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2.
 -/
 
@@ -34,7 +36,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
 
 /-- A UMD cube bound controls every finite Haar projection sum, including the mean component,
-in Bochner `Lᵖ`, for finite `p ≥ 1`. -/
+in Bochner $`L^p`, for finite $`p \ge 1`. -/
 theorem _root_.TauCeti.UMD.CubeBound.norm_haarProjectionFamily_partialSum_le
     (hC : UMD.CubeBound 𝕜 E p C) (hp : p ≠ ∞)
     (f : Lp E p (volume : Measure I)) (s : Finset ℕ) :
@@ -47,7 +49,7 @@ theorem _root_.TauCeti.UMD.CubeBound.norm_haarProjectionFamily_partialSum_le
     ENNReal.toReal_mono (by finiteness) hb
 
 /-- A UMD cube bound gives unconditional convergence of the entire Bochner Haar expansion,
-including its mean, at every finite exponent `p ≥ 1`. -/
+including its mean, at every finite exponent $`p \ge 1`. -/
 theorem _root_.TauCeti.UMD.CubeBound.hasSum_haarProjection
     (hC : UMD.CubeBound 𝕜 E p C) (hp : p ≠ ∞)
     (f : Lp E p (volume : Measure I)) :
@@ -62,7 +64,7 @@ theorem _root_.TauCeti.UMD.CubeBound.hasSum_haarProjection
     fun g ↦ hC.norm_haarProjectionFamily_partialSum_le hp g s
 
 /-- A UMD cube bound makes the entire Bochner Haar projection family unconditional,
-including its mean, at every finite exponent `p ≥ 1`. -/
+including its mean, at every finite exponent $`p \ge 1`. -/
 theorem _root_.TauCeti.UMD.CubeBound.haarProjectionFamily_unconditional
     (hC : UMD.CubeBound 𝕜 E p C) (hp : p ≠ ∞) :
     (haarProjectionFamily 𝕜 E p).Unconditional := by

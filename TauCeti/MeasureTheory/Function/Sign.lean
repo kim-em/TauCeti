@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
+set_option doc.verso true
+
 /-!
 # Measurability of the real sign function
 

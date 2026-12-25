@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.BigOperators.Finset.NormalizeWeights
 public import Mathlib.MeasureTheory.Group.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of weight normalization
 
-`TauCeti.measurable_normalizeWeights` proves that `TauCeti.normalizeWeights`
+{forward}`TauCeti.measurable_normalizeWeights` proves that {name}`TauCeti.normalizeWeights`
 is measurable on finite weight vectors over a measurable division semiring, including at zero total.
 -/
 

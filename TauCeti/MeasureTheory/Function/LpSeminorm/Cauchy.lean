@@ -7,14 +7,18 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convergence in `Lᵖ` gives the `Lᵖ` Cauchy property
+# Convergence in $`L^p` gives the $`L^p` Cauchy property
 
-If `f j → g` in `Lᵖ(μ)` along a filter `l`, then `‖f i - f j‖_{Lᵖ(μ)} → 0` as `(i, j)` tends to
-`l ×ˢ l` (`MeasureTheory.tendsto_eLpNorm_sub_prod_of_tendsto_eLpNorm_sub`). This holds for every
-exponent `p` and without measurability assumptions, through the quasi-triangle inequality
-`MeasureTheory.eLpNorm_sub_le'`.
+If $`f j \to g` in $`L^p(\mu)` along a filter $`l`, then $`\|f i - f j\|_{L^p(\mu)} \to 0` as
+$`(i, j)` tends to {forward_lean}`l ×ˢ l`
+({forward}`MeasureTheory.tendsto_eLpNorm_sub_prod_of_tendsto_eLpNorm_sub`). This holds for every
+exponent $`p` and without measurability assumptions, through the quasi-triangle inequality
+{name}`MeasureTheory.eLpNorm_sub_le'`.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace MeasureTheory
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {F : Type*} [NormedAddCommGroup F]
   {p : ℝ≥0∞}
 
-/-- **Convergence in `Lᵖ` gives the `Lᵖ` Cauchy property.** If `f j → g` in `Lᵖ(μ)` along `l`,
-then `‖f i - f j‖_{Lᵖ(μ)} → 0` as `(i, j)` tends to `l ×ˢ l`. -/
+/-- *Convergence in $`L^p` gives the $`L^p` Cauchy property.* If $`f j \to g` in $`L^p(\mu)` along
+{lean}`l`, then $`\|f i - f j\|_{L^p(\mu)} \to 0` as $`(i, j)` tends to {lean}`l ×ˢ l`. -/
 theorem tendsto_eLpNorm_sub_prod_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
     {f : ι → X → F} {g : X → F} (h : Tendsto (fun j => eLpNorm (f j - g) p μ) l (𝓝 0)) :
     Tendsto (fun ij : ι × ι => eLpNorm (f ij.1 - f ij.2) p μ) (l ×ˢ l) (𝓝 0) := by

@@ -17,6 +17,8 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Dual
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak and strong limits of `Lᵖ` functions agree
 
@@ -43,13 +45,13 @@ then `∫_S B (Mₙ t) (vₙ t) → ∫_S B (M₀ t) (v₀ t)` for every set `S`
 (`ContinuousLinearMap.tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace`). This
 is how equations with variable coefficients, such as `tr (Aₙ ∘ D²uₙ) = fₙ`, pass to weak limits.
 
-Coefficients that are merely bounded need not converge almost everywhere, only weak-* in `L^∞`.
-On a σ-finite measure space, for `1 ≤ p < ∞`, if `cₙ → c₀` weak-* in `L^∞` boundedly and
+Coefficients that are merely bounded need not converge almost everywhere, only weak-\* in `L^∞`.
+On a σ-finite measure space, for `1 ≤ p < ∞`, if `cₙ → c₀` weak-\* in `L^∞` boundedly and
 `vₙ → v₀` in `Lᵖ`, then `cₙ vₙ → c₀ v₀` weakly in `Lᵖ`
 (`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_mul`): a functional on `Lᵖ` is integration against
 some `ψ` in the conjugate space, and `vₙ ψ → v₀ ψ` in `L¹` by Hölder's inequality. This passes
 zero-order terms `cₙ uₙ` to the limit when a compact embedding makes `uₙ` converge in `Lᵖ`. For
-fields `cₙ` with values in a real inner product space `E`, converging weak-* against `L¹(μ; E)`,
+fields `cₙ` with values in a real inner product space `E`, converging weak-\* against `L¹(μ; E)`,
 and `vₙ → v₀` in `Lᵖ(μ; E)`, the same argument gives `⟪cₙ, vₙ⟫ → ⟪c₀, v₀⟫` weakly in `Lᵖ`
 (`MeasureTheory.Lp.tendsto_toWeakSpace_of_ae_eq_inner`), which passes first-order terms
 `⟪bₙ, ∇uₙ⟫` to the limit.
@@ -67,8 +69,9 @@ open MeasureTheory
 variable {α 𝕜 X Y : Type*} {_ : MeasurableSpace α} {ν : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- **Weak and strong limits agree.** If `u n → v` weakly in `Lᵖ(ν; X)` and the functions
-`t ↦ A (u n t)` converge in `Lᵖ(ν; Y)` to some `g`, then they converge to `t ↦ A (v t)`. -/
+/-- *Weak and strong limits agree.* If $`u n \to v` weakly in $`L^p(\nu; X)` and the functions
+$`t \mapsto A(u(n, t))` converge in $`L^p(\nu; Y)` to some {lean}`g`, then they converge to
+{lean}`fun t ↦ A (v t)`. -/
 theorem tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace (A : X →L[𝕜] Y) {ι : Type*}
     {l : Filter ι} [l.NeBot] {u : ι → α → X} (hu : ∀ n, MemLp (u n) p ν) {v : α → X}
     (hv : MemLp v p ν)
@@ -104,9 +107,9 @@ theorem tendsto_eLpNorm_comp_sub_of_tendsto_toWeakSpace (A : X →L[𝕜] Y) {ι
   filter_upwards [hL (hv.toLp v), hv.coeFn_toLp, hgm.coeFn_toLp] with t h₁ h₂ h₃
   rw [← h₃, ← heq, h₁, h₂]
 
-/-- **Weak convergence passes through bounded bilinear pairings.** If `gₙ → g` weakly in
-`L²(ν; X)`, then `∫_S B (gₙ t) (h t) → ∫_S B (g t) (h t)` for every bounded bilinear form `B`,
-every `h ∈ L²(ν; Y)` and every set `S`. -/
+/-- *Weak convergence passes through bounded bilinear pairings.* If $`g_n \to g` weakly in
+$`L^2(\nu; X)`, then $`\int_S B(g_n(t), h(t)) \to \int_S B(g(t), h(t))` for every bounded bilinear
+form {lean}`B`, every $`h \in L^2(\nu; Y)` and every set {lean}`S`. -/
 theorem tendsto_setIntegral_apply_apply_of_tendsto_toWeakSpace (B : X →L[𝕜] Y →L[𝕜] 𝕜)
     {ι : Type*} {l : Filter ι} {g : ι → α → X} (hg : ∀ n, MemLp (g n) 2 ν) {g₀ : α → X}
     (hg₀ : MemLp g₀ 2 ν)
@@ -128,8 +131,8 @@ theorem tendsto_setIntegral_apply_apply_of_tendsto_toWeakSpace (B : X →L[𝕜]
     (((B.lpPairing (ν.restrict S) 2 2).flip (LpToLpRestrictCLM α Y 𝕜 ν 2 S (hh.toLp h))).comp
       (LpToLpRestrictCLM α X 𝕜 ν 2 S))
 
-/-- The error term: for `Mₙ → M₀` almost everywhere with `‖Mₙ‖ ≤ C`, and `vₙ` bounded in `Lᵖ`,
-`∫_S B (Mₙ t - M₀ t) (vₙ t) → 0`. -/
+/-- The error term: for $`M_n \to M_0` almost everywhere with $`\|M_n\| \le C`, and $`v_n` bounded
+in $`L^p`, $`\int_S B(M_n(t) - M_0(t), v_n(t)) \to 0`. -/
 private theorem tendsto_setIntegral_apply_sub_apply_of_ae_tendsto (B : X →L[𝕜] Y →L[𝕜] 𝕜)
     (hp : 1 < p) {M : ℕ → α → X} {M₀ : α → X} {C : ℝ}
     (hM : ∀ n, AEStronglyMeasurable (M n) ν) (hMC : ∀ n, ∀ᵐ t ∂ν, ‖M n t‖ ≤ C)
@@ -153,14 +156,15 @@ private theorem tendsto_setIntegral_apply_sub_apply_of_ae_tendsto (B : X →L[�
     (Lp.aestronglyMeasurable (v n)).restrict)]
   exact norm_integral_le_lintegral_norm _ |>.trans_eq (by simp only [ofReal_norm])
 
-/-- **Weak convergence against coefficients converging almost everywhere.** Let `1 < p`, let `B`
-be a bounded bilinear form, and let `S` have finite measure. If `Mₙ → M₀` almost everywhere with
-`‖Mₙ‖ ≤ C`, and `vₙ → v₀` weakly in `Lᵖ(ν; Y)`, then `∫_S B (Mₙ t) (vₙ t) → ∫_S B (M₀ t) (v₀ t)`.
+/-- *Weak convergence against coefficients converging almost everywhere.* Let $`1 < p`, let
+{lean}`B` be a bounded bilinear form, and let {lean}`S` have finite measure. If $`M_n \to M_0`
+almost everywhere with $`\|M_n\| \le C`, and $`v_n \to v_0` weakly in $`L^p(\nu; Y)`, then
+$`\int_S B(M_n(t), v_n(t)) \to \int_S B(M_0(t), v_0(t))`.
 
 Neither convergence alone would do: this is a product of a strongly and a weakly converging
-sequence. The error `B (Mₙ - M₀) vₙ` tends to `0` in `L¹(S)`
-(`ContinuousLinearMap.tendsto_eLpNorm_apply_sub_apply_of_ae_tendsto`), since the `vₙ` are bounded
-in `Lᵖ`, and `∫_S B (M₀ t) (vₙ t)` is a bounded linear functional of `vₙ`. -/
+sequence. The error $`B (M_n - M_0) v_n` tends to $`0` in $`L^1(S)`
+({name}`ContinuousLinearMap.tendsto_eLpNorm_apply_sub_apply_of_ae_tendsto`), since the $`v_n` are
+bounded in $`L^p`, and $`\int_S B(M_0(t), v_n(t))` is a bounded linear functional of $`v_n`. -/
 theorem tendsto_setIntegral_apply_apply_of_ae_tendsto_of_tendsto_toWeakSpace
     (B : X →L[𝕜] Y →L[𝕜] 𝕜) (hp : 1 < p) {M : ℕ → α → X} {M₀ : α → X} {C : ℝ}
     (hM : ∀ n, AEStronglyMeasurable (M n) ν) (hMC : ∀ n, ∀ᵐ t ∂ν, ‖M n t‖ ≤ C)
@@ -213,7 +217,7 @@ open scoped NNReal
 variable {α : Type*} {_ : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 open scoped InnerProductSpace in
-/-- **Weak-* convergence against strong convergence, for vector fields.** On a σ-finite measure
+/-- *Weak-\* convergence against strong convergence, for vector fields.* On a σ-finite measure
 space, let `1 ≤ p < ∞`, let `E` be a real inner product space, let `‖cₙ‖_∞ ≤ C` with
 `∫ ⟪cₙ, Ψ⟫ → ∫ ⟪c₀, Ψ⟫` for every `Ψ ∈ L¹(μ; E)`, and let `vₙ → v₀` in `Lᵖ(μ; E)`. Then
 `⟪cₙ, vₙ⟫ → ⟪c₀, v₀⟫` weakly in `Lᵖ`, for any `Lᵖ` classes `wₙ`, `w₀` of the inner products. The
@@ -259,7 +263,7 @@ theorem tendsto_toWeakSpace_of_ae_eq_inner [SigmaFinite μ] (hp_top : p ≠ ∞)
   simpa only [hrep _ (hw _), hrep _ hw₀] using
     Lp.tendsto_integral_inner_of_tendsto (p := ∞) (q := 1) hc hlim hconv
 
-/-- **Weak-* convergence against strong convergence, in `Lᵖ`.** On a σ-finite measure space, let
+/-- *Weak-\* convergence against strong convergence, in `Lᵖ`.* On a σ-finite measure space, let
 `1 ≤ p < ∞`, let `‖cₙ‖_∞ ≤ C` with `∫ cₙ ψ → ∫ c₀ ψ` for every `ψ ∈ L¹`, and let `vₙ → v₀` in
 `Lᵖ`. Then `cₙ vₙ → c₀ v₀` weakly in `Lᵖ`, for any `Lᵖ` classes `wₙ`, `w₀` of the products. -/
 theorem tendsto_toWeakSpace_of_ae_eq_mul [SigmaFinite μ] (hp_top : p ≠ ∞) {ι : Type*}

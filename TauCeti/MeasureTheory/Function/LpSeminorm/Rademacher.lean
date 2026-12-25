@@ -14,25 +14,29 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.DisjointSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
 
+set_option doc.verso true
+
 /-!
 # Randomized Lᵖ seminorms of finite families
 
-`rademacherELpNorm d p μ` is the Lᵖ seminorm of the sum of the functions `d i` after
-independent fair real signs have been inserted. It is defined by first taking the Lᵖ
+{forward_lean (ns := TauCeti)}`rademacherELpNorm d p μ` is the Lᵖ seminorm of the sum of the
+functions $`d(i)` after independent fair real signs have been inserted.
+It is defined by first taking the Lᵖ
 seminorm on the original space and then on the finite sign cube. For a.e. strongly measurable
 summands and an s-finite original measure, this is exactly the seminorm on the product measure.
 
-Fixed sign changes preserve this quantity, and so does multiplying each summand, pulled back
-to the product with the sign cube, by its own coordinate sign. Uniform upper bounds on the
-signed sums, and, for `p ≠ 0`, uniform lower bounds in multiplied form, pass to the randomized
-seminorm. These facts compare deterministic and randomized martingale transform tests without
-changing their one-sided constants. Extending a family by zero along any finite coordinate
-embedding preserves the randomized seminorm. In a real seminormed space (`[NormedSpace ℝ E]`),
-restricting to any embedded subfamily decreases it for `1 ≤ p`.
+Fixed sign changes preserve this quantity, and so does multiplying each summand, pulled back to the
+product with the sign cube, by its own coordinate sign. Uniform upper bounds on the signed sums,
+and, for $`p \ne 0`, uniform lower bounds in multiplied form, pass to the randomized seminorm. These
+facts compare deterministic and randomized martingale transform tests without changing their
+one-sided constants. Extending a family by zero along any finite coordinate embedding preserves the
+randomized seminorm. In a real seminormed space (an instance of {name}`NormedSpace` over
+$`\mathbb{R}` on $`E`), restricting to any embedded subfamily decreases it for $`1 \le p`.
 
-The sign-cube construction extends `TauCeti.rademacherMoment` to function families and
-extended seminorms. Fixed-sign invariance follows the reindexing argument of
-`TauCeti.expect_sum_units_smul_units_smul`.
+The sign-cube construction extends
+{name (scope := "TauCeti.Analysis.Normed.Module.RademacherSum.Moment")}`TauCeti.rademacherMoment` to
+function families and extended seminorms. Fixed-sign invariance follows the reindexing argument of
+{name (scope := "TauCeti.Analysis.Normed.Module.RademacherSum.Signs")}`TauCeti.expect_sum_units_smul_units_smul`.
 
 ## References
 
@@ -104,7 +108,7 @@ theorem rademacherELpNorm_of_unique [Unique ι]
     simp only [h]
     simp [eLpNorm_const, hp]
 
-/-- Randomization satisfies the triangle inequality for `1 ≤ p`. -/
+/-- Randomization satisfies the triangle inequality for $`1 \le p`. -/
 theorem rademacherELpNorm_add_le (d' : ι → Ω → E) (hp : 1 ≤ p) :
     rademacherELpNorm (d + d') p μ ≤
       rademacherELpNorm d p μ + rademacherELpNorm d' p μ := by
@@ -281,7 +285,7 @@ theorem rademacherELpNorm_fin_cons_zero {n : ℕ} (d : Fin n → Ω → E) :
   rw [← hext, rademacherELpNorm_extend_zero]
 
 /-- In a real seminormed space, restricting a finite family along a coordinate embedding
-decreases its randomized seminorm for `1 ≤ p`, without any integrability or finiteness
+decreases its randomized seminorm for $`1 \le p`, without any integrability or finiteness
 assumption on the underlying measure. -/
 theorem rademacherELpNorm_comp_embedding_le {κ F : Type*} [Fintype κ]
     [SeminormedAddCommGroup F] [NormedSpace ℝ F]
@@ -313,7 +317,7 @@ theorem rademacherELpNorm_comp_embedding_le {κ F : Type*} [Fintype κ]
     (by norm_num)).mp hle
 
 /-- In a real seminormed space, suppressing the first member of a finite family decreases
-its randomized seminorm for `1 ≤ p`, without any integrability or finiteness assumption
+its randomized seminorm for $`1 \le p`, without any integrability or finiteness assumption
 on the underlying measure. -/
 theorem rademacherELpNorm_le_fin_cons {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     {n : ℕ} (d : Fin n → Ω → F) (x : Ω → F) (hp : 1 ≤ p) :
@@ -331,7 +335,7 @@ theorem rademacherELpNorm_le {K : ℝ≥0∞}
     StronglyMeasurable.of_discrete.aestronglyMeasurable
     (Filter.Eventually.of_forall fun ε ↦ by simpa using h ε)
 
-/-- The randomized seminorm is at most the sum of the individual seminorms for `1 ≤ p`. -/
+/-- The randomized seminorm is at most the sum of the individual seminorms for $`1 \le p`. -/
 theorem rademacherELpNorm_le_sum {F : Type*} [SeminormedAddCommGroup F]
     (d : ι → Ω → F) (p : ℝ≥0∞) (μ : Measure Ω) (hp : 1 ≤ p) :
     rademacherELpNorm d p μ ≤ ∑ i, eLpNorm (d i) p μ := by
@@ -364,7 +368,7 @@ theorem le_mul_rademacherELpNorm {K C : ℝ≥0∞} (hp : p ≠ 0)
           (Filter.Eventually.of_forall fun ε ↦ by simpa using h ε)
 
 /-- On any class of finite families closed under real signs, a uniform sign bound gives
-both randomized comparisons with the same constant, provided `p ≠ 0`. -/
+both randomized comparisons with the same constant, provided $`p \ne 0`. -/
 theorem rademacherELpNorm_bounds_of_sign_bound {S : Set (ι → Ω → E)} (hp : p ≠ 0)
     (hS : ∀ d ∈ S, ∀ ε : ι → ℤˣ, (fun i ω ↦ ε i • d i ω) ∈ S) {C : ℝ≥0∞}
     (h : ∀ d ∈ S, ∀ ε : ι → ℤˣ,

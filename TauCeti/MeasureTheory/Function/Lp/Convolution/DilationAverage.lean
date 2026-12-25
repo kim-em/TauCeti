@@ -9,24 +9,26 @@ public import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
 
+set_option doc.verso true
+
 /-!
 # Averages of dilated convolution kernels
 
-For an integrable scalar kernel `k` on a finite-dimensional real space, write
-`k_r(y) = r⁻ᵈ k(r⁻¹ • y)`. For `1 ≤ p < ∞`, the convolutions `k_r ⋆ f` depend
-continuously on the positive scale in Bochner `Lᵖ`. They are Bochner integrable against
-every finite measure on positive scales, with norm bounded by the mass of that measure
-times `‖k‖₁ ‖f‖ₚ`. Their classical pointwise representatives are also integrable in the
-scale at almost every spatial point, and pointwise averaging represents the `Lᵖ` integral.
+For an integrable scalar kernel $`k` on a finite-dimensional real space, write
+$`k_r(y) = r^{-d} k(r^{-1} \cdot y)`. For $`1 \le p < \infty`, the convolutions $`k_r \star f`
+depend continuously on the positive scale in Bochner $`L^p`. They are Bochner integrable against
+every finite measure on positive scales, with norm bounded by the mass of that measure times
+$`\|k\|_1 \|f\|_p`. Their classical pointwise representatives are also integrable in the scale at
+almost every spatial point, and pointwise averaging represents the $`L^p` integral.
 
 In particular this justifies averaging Haar correlations and their convolutions against
-an arbitrary probability measure on the dilation interval `[1, 2)`. No absolute continuity
+an arbitrary probability measure on the dilation interval $`[1, 2)`. No absolute continuity
 of the scale measure, support or regularity of the kernel, or UMD assumption on the fibre
 is needed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -45,7 +47,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- Moving the translations in an integrable weighted average continuously in scale gives
-a continuous `Lᵖ` curve, including at scale zero. -/
+a continuous $`L^p` curve, including at scale zero. -/
 theorem continuous_integral_smul_translateLp_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 F] (hp : p ≠ ∞) {k : E → 𝕜}
     (hk : Integrable k μ) (f : Lp F p μ) :
@@ -64,7 +66,7 @@ theorem continuous_integral_smul_translateLp_smul {𝕜 : Type*} [NontriviallyNo
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
 
 /-- Convolution with the mass-preserving dilates of an integrable real or complex kernel
-is strongly continuous on positive scales, for finite `p`. -/
+is strongly continuous on positive scales, for finite {lean}`p`. -/
 theorem continuousOn_addConvolutionL_comp_inv_smul (hp : p ≠ ∞) {k : E → 𝕜}
     (hk : Integrable k μ) (f : Lp F p μ) :
     ContinuousOn (fun r : ℝ ↦ Lp.addConvolutionL μ p
@@ -85,8 +87,8 @@ variable {E F 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsScalarTower ℝ 𝕜 F] {μ : Measure E} [μ.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : E → 𝕜} {ν : Measure ℝ}
 
-/-- A finite measure on positive scales integrates the dilated convolutions in `Lᵖ`, for
-`1 ≤ p < ∞`. This includes arbitrary probabilities on `[1, 2)`. -/
+/-- A finite measure on positive scales integrates the dilated convolutions in $`L^p`, for
+$`1 \le p < \infty`. This includes arbitrary probabilities on $`[1, 2)`. -/
 theorem integrable_addConvolutionL_comp_inv_smul [IsFiniteMeasure ν] (hk : Integrable k μ)
     (hp : p ≠ ∞) (hν : ∀ᵐ r ∂ν, 0 < r) (f : Lp F p μ) :
     Integrable (fun r : ℝ ↦ Lp.addConvolutionL μ p
@@ -101,7 +103,7 @@ theorem integrable_addConvolutionL_comp_inv_smul [IsFiniteMeasure ν] (hk : Inte
 
 omit [IsScalarTower ℝ 𝕜 F] in
 /-- Joint measurability of classical convolutions with dilated kernels against a measure
-on positive scales. Neither the kernel nor the `Lᵖ` representative needs pointwise
+on positive scales. Neither the kernel nor the $`L^p` representative needs pointwise
 measurability: almost-everywhere strong measurability suffices. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.convolution_inv_pow_finrank_smul_comp_inv_smul
     (hk : AEStronglyMeasurable k μ)
@@ -146,7 +148,7 @@ theorem ae_integrable_convolution_inv_pow_finrank_smul_comp_inv_smul (hk : Integ
 variable [CompleteSpace F]
 
 /-- Averaging the classical dilated convolutions pointwise represents their Bochner
-`Lᵖ` integral, for any finite measure on positive scales. -/
+$`L^p` integral, for any finite measure on positive scales. -/
 theorem coeFn_integral_addConvolutionL_comp_inv_smul (hk : Integrable k μ) (hp : p ≠ ∞)
     (hν : ∀ᵐ r ∂ν, 0 < r) {f : E → F} (hf : MemLp f p μ) :
     ⇑(∫ r : ℝ, Lp.addConvolutionL μ p
@@ -161,9 +163,9 @@ theorem coeFn_integral_addConvolutionL_comp_inv_smul (hk : Integrable k μ) (hp 
   exact ae_of_all _ fun r ↦ Lp.coeFn_addConvolutionL_toL1_toLp
     (hk.inv_pow_finrank_smul_comp_inv_smul r) hf
 
-/-- Averaging dilated convolutions preserves `Lᵖ`. Its bound is the mass of the finite
-scale measure times the `L¹` norm of the kernel and the `Lᵖ` norm of the input. In particular
-averaging against any probability on `[1, 2)` costs no additional factor. -/
+/-- Averaging dilated convolutions preserves $`L^p`. Its bound is the mass of the finite
+scale measure times the $`L^1` norm of the kernel and the $`L^p` norm of the input. In particular
+averaging against any probability on $`[1, 2)` costs no additional factor. -/
 theorem memLp_and_eLpNorm_integral_convolution_inv_pow_finrank_smul_comp_inv_smul_le
     (hk : Integrable k μ) (hp : p ≠ ∞) (hν : ∀ᵐ r ∂ν, 0 < r) {f : E → F} (hf : MemLp f p μ) :
     MemLp (fun x ↦ ∫ r : ℝ,

@@ -8,57 +8,62 @@ module
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dense spans of indicator classes in Bochner `Lᵖ` spaces
+# Dense spans of indicator classes in Bochner $`L^p` spaces
 
-Let `1 ≤ p < ∞` and let `E` be a normed space. Simple functions are dense in the Bochner space
-`Lᵖ(μ; E)`, so the indicator classes `𝟙_s c`, for measurable sets `s` of finite measure and
-constants `c ∈ E`, span a dense subspace. This file shows that much smaller families of indicator
-classes already have dense span, in the form needed to identify continuous linear maps out of
-`Lᵖ(μ; E)` by their values on such classes and to approximate Bochner functions by finite sums.
+Let $`1 \le p < \infty` and let $`E` be a normed space. Simple functions are dense in the Bochner
+space $`L^p(\mu; E)`, so the indicator classes $`𝟙_s c`, for measurable sets $`s` of finite measure
+and constants $`c \in E`, span a dense subspace. This file shows that much smaller families of
+indicator classes already have dense span, in the form needed to identify continuous linear maps out
+of $`L^p(\mu; E)` by their values on such classes and to approximate Bochner functions by finite
+sums.
 
-* The constants may be restricted to any set `D ⊆ E` whose span is dense in `E`
-  (`MeasureTheory.Lp.eq_top_of_forall_indicatorConstLp_mem`): a closed subspace of `Lᵖ(μ; E)`
-  containing `𝟙_s c` for all such `s` and all `c ∈ D` is the whole space.
-* The sets may be restricted to a measure-dense family `𝒜`, one whose members approximate every
-  measurable set of finite measure in measure of the symmetric difference
-  (`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`). By
-  Mathlib's `MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite` and
-  `MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite`, every algebra of
-  sets generating the σ-algebra is measure-dense when the measure is finite, or when the algebra
+* The constants may be restricted to any set $`D \subseteq E` whose span is dense in $`E`
+  ({forward}`MeasureTheory.Lp.eq_top_of_forall_indicatorConstLp_mem`): a closed subspace of
+  $`L^p(\mu; E)` containing $`𝟙_s c` for all such $`s` and all $`c \in D` is the whole space.
+* The sets may be restricted to a measure-dense family $`\mathcal{A}`, one whose members approximate
+  every measurable set of finite measure in measure of the symmetric difference
+  ({forward}`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`).
+  By Mathlib's {name}`MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite` and
+  {name}`MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite`, every algebra
+  of sets generating the σ-algebra is measure-dense when the measure is finite, or when the algebra
   contains a countable cover of the space by sets of finite measure.
-* The sets may be restricted to a π-system `𝒞` generating the σ-algebra and containing a
+* The sets may be restricted to a π-system $`\mathcal{C}` generating the σ-algebra and containing a
   countable cover of the space by sets of finite measure
-  (`IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top`); only the members of `𝒞` of
-  finite measure are used.
+  ({forward}`IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top`); only the members of
+  $`\mathcal{C}` of finite measure are used.
 * On the real line, for a locally finite measure, the indicator classes of the bounded intervals
-  `(a, b]` span a dense subspace, since they form a π-system generating the Borel sets
-  (`MeasureTheory.Lp.topologicalClosure_span_indicatorConstLp_Ioc_eq_top`).
-* The elementary tensors `s ↦ φ(s) x`, for scalar `φ ∈ Lᵖ(μ)` and `x ∈ E`, span a dense subspace
-  (`MeasureTheory.Lp.topologicalClosure_span_compLp_toSpanSingleton_eq_top`).
-* For `1 ≤ p < ∞`, postcomposition by a continuous semilinear map with dense range preserves
-  dense range on `Lᵖ` (`ContinuousLinearMap.denseRange_compLpL`); the images of simple functions
-  with support of finite measure are then already dense
-  (`ContinuousLinearMap.dense_compLp_simpleFunc`).
+  $`(a, b]` span a dense subspace, since they form a π-system generating the Borel sets
+  ({forward}`MeasureTheory.Lp.topologicalClosure_span_indicatorConstLp_Ioc_eq_top`).
+* The elementary tensors $`s \mapsto \varphi(s) x`, for scalar $`\varphi \in L^p(\mu)` and
+  $`x \in E`, span a dense subspace
+  ({forward}`MeasureTheory.Lp.topologicalClosure_span_compLp_toSpanSingleton_eq_top`).
+* For $`1 \le p < \infty`, postcomposition by a continuous semilinear map with dense range preserves
+  dense range on $`L^p` ({forward}`ContinuousLinearMap.denseRange_compLpL`); the images of simple
+  functions with support of finite measure are then already dense
+  ({forward}`ContinuousLinearMap.dense_compLp_simpleFunc`).
 
 Restricting the constants to a set of dense span lets the results be iterated: for instance, when
-also `1 ≤ q < ∞`, the classes `𝟙_A (𝟙_B x)` of rectangle tensors, with `A` and `B` measurable sets
-of finite measure and `x ∈ E`, span a dense subspace of `Lᵖ(μ; L^q(ν; E))`, taking for `D` the
-indicator classes `𝟙_B x` in `L^q(ν; E)`. The restriction `q < ∞` is needed: for `q = ∞` these
-indicator classes need not have dense span in `L^∞(ν; E)`.
+also $`1 \le q < \infty`, the classes $`𝟙_A (𝟙_B x)` of rectangle tensors, with $`A` and $`B`
+measurable sets of finite measure and $`x \in E`, span a dense subspace of $`L^p(\mu; L^q(\nu; E))`,
+taking for $`D` the indicator classes $`𝟙_B x` in $`L^q(\nu; E)`. The restriction $`q < \infty` is
+needed: for $`q = \infty` these indicator classes need not have dense span in $`L^\infty(\nu; E)`.
 
 ## Implementation notes
 
-The π-system statement is proved by a Dynkin system argument: inside a fixed member `B` of the
-cover, the measurable sets `t` for which `𝟙_{t ∩ B} c` lies in the closed span are closed under
-relative complements and countable disjoint unions, the latter because `Lᵖ` norms of indicators of
-the tails of a disjoint union of finite measure tend to zero for `p < ∞`
-(`TauCeti.indicatorConstLp_iUnion_mem`).
+The π-system statement is proved by a Dynkin system argument: inside a fixed member $`B` of the
+cover, the measurable sets $`t` for which $`𝟙_{t \cap B} c` lies in the closed span are closed under
+relative complements and countable disjoint unions, the latter because $`L^p` norms of indicators of
+the tails of a disjoint union of finite measure tend to zero for $`p < \infty`
+({name}`TauCeti.indicatorConstLp_iUnion_mem`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Lemma 1.2.19.
 -/
 
@@ -77,7 +82,7 @@ section IndicatorMem
 variable {V : Set (Lp E p μ)} {c : E}
 
 omit [Fact (1 ≤ p)] in
-/-- Membership of an indicator class in a set of `Lᵖ` classes depends only on the underlying set,
+/-- Membership of an indicator class in a set of $`L^p` classes depends only on the underlying set,
 not on the proofs of its measurability and finiteness of measure. -/
 private theorem indicatorConstLp_mem_of_eq {s t : Set α} (hst : s = t) {hs : MeasurableSet s}
     {ht : MeasurableSet t} {hμs : μ s ≠ ∞} {hμt : μ t ≠ ∞}
@@ -85,10 +90,10 @@ private theorem indicatorConstLp_mem_of_eq {s t : Set α} (hst : s = t) {hs : Me
   subst hst
   exact h
 
-/-- **Dynkin step.** Let `𝒞` be a π-system generating the σ-algebra and let `B ∈ 𝒞` have finite
-measure. If a closed additive subgroup of `Lᵖ`, `p < ∞`, contains the indicator classes of the
-members of `𝒞` of finite measure, it contains the indicator class of `t ∩ B` for every measurable
-set `t`. -/
+/-- *Dynkin step.* Let {lean}`𝒞` be a π-system generating the σ-algebra and let $`B \in \mathcal{C}`
+have finite measure. If a closed additive subgroup of $`L^p`, $`p < \infty`, contains the indicator
+classes of the members of {lean}`𝒞` of finite measure, it contains the indicator class of
+$`t \cap B` for every measurable set {lean}`t`. -/
 private theorem indicatorConstLp_inter_mem {V : AddSubgroup (Lp E p μ)}
     (hV : IsClosed (V : Set (Lp E p μ))) (hp : p ≠ ∞) {𝒞 : Set (Set α)} (h𝒞 : IsPiSystem 𝒞)
     (hgen : m = MeasurableSpace.generateFrom 𝒞) {c : E}
@@ -130,9 +135,9 @@ section Module
 
 variable [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- Let `1 ≤ p < ∞` and let `D ⊆ E` have dense span. A closed submodule of `Lᵖ(μ; E)` containing
-the indicator classes `𝟙_s c` of all measurable sets `s` of finite measure and all `c ∈ D` is the
-whole space. -/
+/-- Let $`1 \le p < \infty` and let $`D \subseteq E` have dense span. A closed submodule of
+$`L^p(\mu; E)` containing the indicator classes $`𝟙_s c` of all measurable sets $`s` of finite
+measure and all $`c \in D` is the whole space. -/
 theorem Lp.eq_top_of_forall_indicatorConstLp_mem (hp : p ≠ ∞) {D : Set E}
     (hD : (Submodule.span 𝕜 D).topologicalClosure = ⊤) {V : Submodule 𝕜 (Lp E p μ)}
     (hV : IsClosed (V : Set (Lp E p μ)))
@@ -158,9 +163,9 @@ theorem Lp.eq_top_of_forall_indicatorConstLp_mem (hp : p ≠ ∞) {D : Set E}
   | add _ _ _ hf hg => exact V.add_mem hf hg
   | isClosed => exact hV
 
-/-- Let `1 ≤ p < ∞`, let `𝒜` be a measure-dense family of sets and let `D ⊆ E` have dense span.
-The indicator classes `𝟙_s c`, for `s ∈ 𝒜` of finite measure and `c ∈ D`, span a dense subspace
-of `Lᵖ(μ; E)`. -/
+/-- Let $`1 \le p < \infty`, let {lean}`𝒜` be a measure-dense family of sets and let
+$`D \subseteq E` have dense span. The indicator classes $`𝟙_s c`, for $`s \in \mathcal{A}` of finite
+measure and $`c \in D`, span a dense subspace of $`L^p(\mu; E)`. -/
 theorem Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top
     {𝒜 : Set (Set α)} (h𝒜 : μ.MeasureDense 𝒜) (hp : p ≠ ∞) {D : Set E}
     (hD : (Submodule.span 𝕜 D).topologicalClosure = ⊤) :
@@ -174,10 +179,10 @@ theorem Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top
   rintro _ ⟨t, ht, hμt, rfl⟩
   exact Submodule.subset_span ⟨t, ht, h𝒜.measurable t ht, hμt, c, hc, rfl⟩
 
-/-- Let `1 ≤ p < ∞`, let `𝒞` be a π-system generating the σ-algebra and containing a countable
-cover of the space by sets of finite measure, and let `D ⊆ E` have dense span. The indicator
-classes `𝟙_s c`, for `s ∈ 𝒞` of finite measure and `c ∈ D`, span a dense subspace of
-`Lᵖ(μ; E)`. -/
+/-- Let $`1 \le p < \infty`, let {lean}`𝒞` be a π-system generating the σ-algebra and containing a
+countable cover of the space by sets of finite measure, and let $`D \subseteq E` have dense span.
+The indicator classes $`𝟙_s c`, for $`s \in \mathcal{C}` of finite measure and $`c \in D`, span a
+dense subspace of $`L^p(\mu; E)`. -/
 theorem _root_.IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top {𝒞 : Set (Set α)}
     (h𝒞 : IsPiSystem 𝒞) (hgen : m = MeasurableSpace.generateFrom 𝒞)
     (S : μ.FiniteSpanningSetsIn 𝒞) (hp : p ≠ ∞) {D : Set E}
@@ -208,8 +213,9 @@ theorem _root_.IsPiSystem.topologicalClosure_span_indicatorConstLp_eq_top {𝒞 
       (S.finite n).ne (hm n) _
   exact indicatorConstLp_mem_of_eq ht'.symm key
 
-/-- Let `1 ≤ p < ∞` and let `ν` be a locally finite measure on `ℝ`. The indicator classes
-`𝟙_(a, b] c` of bounded intervals, with `c ∈ E`, span a dense subspace of `Lᵖ(ν; E)`. -/
+/-- Let $`1 \le p < \infty` and let {lean}`ν` be a locally finite measure on $`\mathbb{R}`. The
+indicator classes $`𝟙_{a, b]}` of bounded intervals, with $`c \in E`, span a dense subspace of
+$`L^p(\nu; E)`. -/
 theorem Lp.topologicalClosure_span_indicatorConstLp_Ioc_eq_top {ν : Measure ℝ}
     [IsLocallyFiniteMeasure ν] (hp : p ≠ ∞) :
     (Submodule.span 𝕜 {f : Lp E p ν | ∃ (a b : ℝ) (c : E),
@@ -234,9 +240,9 @@ theorem Lp.topologicalClosure_span_indicatorConstLp_Ioc_eq_top {ν : Measure ℝ
 
 end Module
 
-/-- Let `1 ≤ p < ∞`. The elementary tensors `s ↦ φ(s) x`, for scalar `φ ∈ Lᵖ(μ)` and `x ∈ E`,
-span a dense subspace of the Bochner space `Lᵖ(μ; E)`. Here `s ↦ φ(s) x` is the composition of
-`φ` with `c ↦ c • x`. -/
+/-- Let $`1 \le p < \infty`. The elementary tensors $`s \mapsto \varphi(s) x`, for scalar
+$`\varphi \in L^p(\mu)` and $`x \in E`, span a dense subspace of the Bochner space $`L^p(\mu; E)`.
+Here $`s \mapsto \varphi(s) x` is the composition of $`\varphi` with $`c \mapsto c \cdot x`. -/
 theorem Lp.topologicalClosure_span_compLp_toSpanSingleton_eq_top [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 E] (hp : p ≠ ∞) :
     (Submodule.span 𝕜 {f : Lp E p μ | ∃ (φ : Lp 𝕜 p μ) (x : E),
@@ -261,7 +267,7 @@ variable {α 𝕜 𝕜' E F : Type*} [MeasurableSpace α] {μ : Measure α}
   [RingHomIsometric σ] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- Postcomposition by a continuous semilinear map with dense range has dense range on Bochner
-`Lᵖ` spaces at every finite exponent `1 ≤ p < ∞`, over an arbitrary measure. -/
+$`L^p` spaces at every finite exponent $`1 \le p < \infty`, over an arbitrary measure. -/
 theorem denseRange_compLpL (L : E →SL[σ] F) (hL : DenseRange L) (hp : p ≠ ∞) :
     DenseRange (L.compLpL p μ) := by
   intro f
@@ -275,9 +281,9 @@ theorem denseRange_compLpL (L : E →SL[σ] F) (hL : DenseRange L) (hp : p ≠ �
     rintro _ ⟨g₁, rfl⟩ _ ⟨g₂, rfl⟩
     exact ⟨g₁ + g₂, map_add _ _ _⟩
 
-/-- For a continuous semilinear map `L : E → F` with dense range and `1 ≤ p < ∞`, the images
-under postcomposition by `L` of the `E`-valued simple functions with support of finite measure
-are dense in the Bochner space `Lᵖ(μ; F)`, over an arbitrary measure. -/
+/-- For a continuous semilinear map $`L : E \to F` with dense range and $`1 \le p < \infty`, the
+images under postcomposition by {lean}`L` of the {lean}`E`-valued simple functions with support of
+finite measure are dense in the Bochner space $`L^p(\mu; F)`, over an arbitrary measure. -/
 theorem dense_compLp_simpleFunc (L : E →SL[σ] F) (hL : DenseRange L) (hp : p ≠ ∞) :
     Dense {f : Lp F p μ | ∃ (u : SimpleFunc α E) (hu : MemLp u p μ),
       μ (support u) < ∞ ∧ L.compLp (hu.toLp u) = f} := by

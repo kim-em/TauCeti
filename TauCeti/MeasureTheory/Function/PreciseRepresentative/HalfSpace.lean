@@ -12,22 +12,25 @@ public import TauCeti.MeasureTheory.Function.PreciseRepresentative
 import TauCeti.Analysis.InnerProductSpace.HyperplaneReflection
 import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The precise representative up to the boundary of a half-space
 
-Let `H = {y | c < ⟪y, ν⟫}` be an open half-space of a finite-dimensional real inner product space
-with an additive Haar measure `μ`. A function `f` defined on `H` has, for the restricted measure
-`μ.restrict H`, a precise representative at every point of the closed half-space, since `H` fills
-at least half of every closed ball centred there. If `f` agrees almost everywhere on `B ∩ H`, for a
-ball `B` centred on the boundary hyperplane, with a function `g` continuous on the closed half-ball
-`B ∩ {y | c ≤ ⟪y, ν⟫}`, then this precise representative is `g` at every point of that closed
-half-ball, boundary points included.
+Let $`H = \{y \mid c < \langle y, \nu \rangle\}` be an open half-space of a finite-dimensional real
+inner product space with an additive Haar measure $`\mu`. A function $`f` defined on $`H` has, for
+the restricted measure $`\mu|_H`, a precise representative at every point of the closed half-space,
+since $`H` fills at least half of every closed ball centred there. If $`f` agrees almost everywhere
+on $`B \cap H`, for a ball $`B` centred on the boundary hyperplane, with a function $`g` continuous
+on the closed half-ball $`B \cap \{y \mid c \le \langle y, \nu \rangle\}`, then this precise
+representative is $`g` at every point of that closed half-ball, boundary points included.
 
 ## Main declarations
 
-* `TauCeti.MeasureTheory.preciseRepresentative_restrict_setOf_lt_inner_eq_of_continuousOn`: the
-  precise representative of `f` for `μ.restrict H` is `g` on the closed half-ball.
+* {forward}`TauCeti.MeasureTheory.preciseRepresentative_restrict_setOf_lt_inner_eq_of_continuousOn`:
+  the precise representative of $`f` for $`\mu|_H` is $`g` on the closed half-ball.
 -/
 
 public section
@@ -44,14 +47,15 @@ open _root_.MeasureTheory
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The precise representative of a function continuous up to a flat boundary.** Let `μ` be an
-additive Haar measure and `H = {y | c < ⟪y, ν⟫}` an open half-space. If `f` is locally integrable
-on `H` and agrees almost everywhere on `B(y₀, ρ) ∩ H`, where `y₀` lies on the boundary hyperplane,
-with a function `g` continuous on the closed half-ball `B(y₀, ρ) ∩ {c ≤ ⟪y, ν⟫}`, then at each
-point of that closed half-ball the precise representative of `f` for `μ.restrict H` is the value
-of `g`. Composed with the fold across the boundary hyperplane, `g` is continuous on the whole
-ball and agrees with `f` on `H`, and `H` fills at least half of every closed ball centred in the
-closed half-space. -/
+/-- *The precise representative of a function continuous up to a flat boundary.* Let {lean}`μ` be an
+additive Haar measure and $`H = \{y \mid c < \langle y, \nu \rangle\}` an open half-space. If
+{lean}`f` is locally integrable on $`H` and agrees almost everywhere on $`B(y_0, \rho) \cap H`,
+where {lean}`y₀` lies on the boundary hyperplane, with a function {lean}`g` continuous on the closed
+half-ball $`B(y_0, \rho) \cap \{c \le \langle y, \nu \rangle\}`, then at each point of that closed
+half-ball the precise representative of {lean}`f` for $`\mu|_H` is the value of {lean}`g`. Composed
+with the fold across the boundary hyperplane, {lean}`g` is continuous on the whole ball and agrees
+with {lean}`f` on $`H`, and $`H` fills at least half of every closed ball centred in the closed
+half-space. -/
 theorem preciseRepresentative_restrict_setOf_lt_inner_eq_of_continuousOn (μ : Measure E)
     [μ.IsAddHaarMeasure] {ν : E} {c : ℝ} (hν : ν ≠ 0) {y₀ : E} (hy₀ : ⟪y₀, ν⟫ = c) {ρ : ℝ}
     {f g : E → F} (hf : LocallyIntegrable f (μ.restrict {y | c < ⟪y, ν⟫}))

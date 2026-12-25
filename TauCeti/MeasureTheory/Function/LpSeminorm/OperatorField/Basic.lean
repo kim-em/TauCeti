@@ -13,34 +13,39 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `eLpNorm` of an operator field through measurable unit vector fields
+# The {name}`MeasureTheory.eLpNorm` of an operator field through measurable unit vector fields
 
-Over a densely normed field, the extended seminorm `eLpNorm G r μ` of an almost everywhere
-strongly measurable operator field `G : S → E →L[𝕜] F` is the supremum of the extended
-seminorms `eLpNorm (fun s ↦ G s (x s)) r μ` over strongly measurable, countably valued fields
-`x` of vectors of norm at most one
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_eLpNorm_apply_le`).
+Over a densely normed field, the extended seminorm $`\operatorname{eLpNorm}(G, r, \mu)` of an almost
+everywhere strongly measurable operator field $`G`, sending each point of $`S` to a continuous
+$`\Bbbk`-linear map from $`E` to $`F`, is the supremum of the extended seminorms
+$`\operatorname{eLpNorm}(s \mapsto G(s)(x(s)), r, \mu)` over strongly measurable, countably valued
+fields $`x` of vectors of norm at most one
+({forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_eLpNorm_apply_le`).
 
-Taking `F` to be the scalar field, this tests a strongly measurable family of functionals
-against measurable unit vector fields. When the canonical embedding of a normed space into its
-bidual is isometric, in particular over `ℝ` or `ℂ`, it also tests a vector-valued function
-against measurable fields of functionals. Dually, over `ℝ` or `ℂ` the norm of a vector-valued
-function `k` is read, up to any factor `c < 1`, by a strongly measurable field of functionals of
-norm at most one, and pairing with this field is a linear map to scalar functions that does not
-increase any extended seminorm `eLpNorm · r μ`
-(`MeasureTheory.AEEqFun.exists_linearMap_eLpNorm_le`).
-These are the pointwise test functions used to compute the norm of the integral pairing between
-Bochner spaces `Lᵖ(μ; X)` and `L^q(μ; X⋆)`.
+Taking $`F` to be the scalar field, this tests a strongly measurable family of functionals against
+measurable unit vector fields. When the canonical embedding of a normed space into its bidual is
+isometric, in particular over $`\mathbb{R}` or $`\mathbb{C}`, it also tests a vector-valued function
+against measurable fields of functionals. Dually, over $`\mathbb{R}` or $`\mathbb{C}` the norm of a
+vector-valued function $`k` is read, up to any factor $`c < 1`, by a strongly measurable field of
+functionals of norm at most one, and pairing with this field is a linear map to scalar functions
+that does not increase any extended seminorm $`\operatorname{eLpNorm}(\cdot, r, \mu)`
+({forward}`MeasureTheory.AEEqFun.exists_linearMap_eLpNorm_le`). These are the pointwise test
+functions used to compute the norm of the integral pairing between Bochner spaces $`L^p(\mu; X)` and
+$`L^q(\mu; X^\star)`.
 
-On an inner product space it is enough to test against the vectors of an orthonormal basis, up to
-a sum: for `1 ≤ p`, `eLpNorm G p μ ≤ ∑ i, eLpNorm (fun s ↦ G s (b i)) p μ`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_sum_eLpNorm_apply`).
+On an inner product space it is enough to test against the vectors of an orthonormal basis, up to a
+sum: for $`1 \le p`,
+$`\operatorname{eLpNorm}(G, p, \mu) \le \sum_i \operatorname{eLpNorm}(s \mapsto G(s)(b(i)), p, \mu)`
+({forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_sum_eLpNorm_apply`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Proposition 1.3.1.
 -/
 
@@ -55,10 +60,10 @@ variable {S 𝕜 E F : Type*} [MeasurableSpace S] {μ : Measure S}
   [DenselyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Norming an operator field by measurable unit vector fields.** If the extended seminorm
-`eLpNorm (fun s ↦ G s (x s)) r μ` is at most `C` for every strongly measurable, countably valued
-`x : S → E` with `‖x s‖ ≤ 1`, then `eLpNorm G r μ ≤ C` for the almost everywhere strongly
-measurable operator field `G`. -/
+/-- *Norming an operator field by measurable unit vector fields.* If the extended seminorm
+$`\operatorname{eLpNorm}(s \mapsto G(s)(x(s)), r, \mu)` is at most {lean}`C` for every strongly
+measurable, countably valued $`x : S \to E` with $`\|x s\| \le 1`, then {lean}`eLpNorm G r μ ≤ C`
+for the almost everywhere strongly measurable operator field {lean}`G`. -/
 theorem AEStronglyMeasurable.eLpNorm_le_of_forall_eLpNorm_apply_le {G : S → E →L[𝕜] F}
     (hG : AEStronglyMeasurable G μ) {r C : ℝ≥0∞}
     (hC : ∀ x : S → E, StronglyMeasurable x → (range x).Countable → (∀ s, ‖x s‖ ≤ 1) →
@@ -80,9 +85,9 @@ section OrthonormalBasis
 variable {𝕜 E F ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [Fintype ι]
 
-/-- For `1 ≤ p`, the `Lᵖ` seminorm of an almost everywhere strongly measurable field `G` of linear
-maps on an inner product space is at most the sum of the `Lᵖ` seminorms of its values on the
-vectors of an orthonormal basis `b`. -/
+/-- For $`1 \le p`, the $`L^p` seminorm of an almost everywhere strongly measurable field {lean}`G`
+of linear maps on an inner product space is at most the sum of the $`L^p` seminorms of its values on
+the vectors of an orthonormal basis {lean}`b`. -/
 theorem AEStronglyMeasurable.eLpNorm_le_sum_eLpNorm_apply {G : S → E →L[𝕜] F}
     (hG : AEStronglyMeasurable G μ) (b : OrthonormalBasis ι 𝕜 E) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm G p μ ≤ ∑ i, eLpNorm (fun s ↦ G s (b i)) p μ :=
@@ -96,9 +101,9 @@ theorem AEStronglyMeasurable.eLpNorm_le_sum_eLpNorm_apply {G : S → E →L[𝕜
 
 end OrthonormalBasis
 
-/-- Up to a factor `c < 1`, the norm of a vector-valued function `k` is read by a strongly
+/-- Up to a factor $`c < 1`, the norm of a vector-valued function {lean}`k` is read by a strongly
 measurable field of functionals of norm at most one, and pairing with this field is a linear map to
-scalar functions that does not increase any `Lʳ` norm. -/
+scalar functions that does not increase any $`L^r` norm. -/
 theorem AEEqFun.exists_linearMap_eLpNorm_le (𝕜 : Type*) {Y : Type*} [RCLike 𝕜]
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] (k : S →ₘ[μ] Y) {c : ℝ} (hc : c < 1) :
     ∃ Γ : (S →ₘ[μ] Y) →ₗ[𝕜] (S →ₘ[μ] 𝕜), (∀ g r, eLpNorm (Γ g) r μ ≤ eLpNorm g r μ) ∧

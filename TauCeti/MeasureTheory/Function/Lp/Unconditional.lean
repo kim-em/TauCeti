@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Normed.Module.BoundedCoefficients
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Dominated random multipliers of unconditionally convergent series
 
-If `∑ i, v i` converges unconditionally in a real or complex Banach space, and scalar
-functions `a i` are dominated in absolute value by a common `Lᵖ` function, then
-`∑ i, a i • v i` converges unconditionally in Bochner `Lᵖ`, for `1 ≤ p ≤ ∞`.
-Here multiplication by a fixed vector uses Mathlib's rank-one operator and `compLp`.
+If $`\sum_i v_i` converges unconditionally in a real or complex Banach space, and scalar functions
+$`a_i` are dominated in absolute value by a common $`L^p` function, then $`\sum_i a_i \cdot v_i`
+converges unconditionally in Bochner $`L^p`, for $`1 \le p \le \infty`. Here multiplication by a
+fixed vector uses Mathlib's rank-one operator and {name}`ContinuousLinearMap.compLp`.
 
 The finite-tail estimate is uniform over all scalar coefficients under the same majorant.
 Consequently no independence of the multipliers, countability of the index set, or
@@ -24,7 +26,7 @@ probability space and to the randomized series of an unconditional projection de
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 277–280.
 -/
 
@@ -40,7 +42,7 @@ namespace Finset
 variable {ι Ω 𝕜 E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {p : ℝ≥0∞}
   [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A bound on every deterministic subsum and a common `Lᵖ` majorant bound a finite sum of
+/-- A bound on every deterministic subsum and a common $`L^p` majorant bound a finite sum of
 random scalar multiples. -/
 theorem norm_sum_compLp_toSpanSingleton_le (s : Finset ι) (v : ι → E) (a : ι → Lp 𝕜 p μ)
     (G : Lp ℝ p μ) {C : ℝ} (hC : ∀ t ⊆ s, ‖∑ i ∈ t, v i‖ ≤ C)
@@ -54,7 +56,7 @@ theorem norm_sum_compLp_toSpanSingleton_le (s : Finset ι) (v : ι → E) (a : �
 
 end Finset
 
-/-- Uniform domination of scalar functions by an `Lᵖ` function preserves Cauchy finite
+/-- Uniform domination of scalar functions by an $`L^p` function preserves Cauchy finite
 partial sums when the scalars multiply a deterministic vector family. -/
 theorem CauchySeq.finset_sum_compLp_toSpanSingleton_of_dominated
     {ι Ω 𝕜 E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {p : ℝ≥0∞}
@@ -79,8 +81,8 @@ theorem CauchySeq.finset_sum_compLp_toSpanSingleton_of_dominated
       exact (div_lt_one (by positivity)).2 (lt_add_one _)
     _ = ε := mul_one ε
 
-/-- Dominated random scalar multipliers preserve unconditional convergence in Bochner `Lᵖ`.
-This includes `p = ∞` and arbitrary index and measure spaces. -/
+/-- Dominated random scalar multipliers preserve unconditional convergence in Bochner $`L^p`.
+This includes $`p = \infty` and arbitrary index and measure spaces. -/
 theorem Summable.compLp_toSpanSingleton_of_dominated
     {ι Ω 𝕜 E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {p : ℝ≥0∞}
     [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] [Fact (1 ≤ p)]

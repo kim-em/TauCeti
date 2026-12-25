@@ -14,44 +14,63 @@ public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.Algebra.GroupAction.Prod
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant measures of a scalar multiplication
 
-General facts about `SMulInvariantMeasure`, Mathlib's class of measures invariant under a scalar
-multiplication, that do not concern ergodicity: the restriction of an invariant measure to a
-measurable set that is invariant up to null sets is again invariant
-(`SMulInvariantMeasure.restrict`), and so is the conditioned measure
-(`SMulInvariantMeasure.cond`); for a measure-preserving action, invariance up to null sets
-passes to every set almost everywhere equal to an almost invariant one
-(`preimage_smul_ae_eq_self_of_ae_eq`); for a transitive isometric action all balls of one radius
-have the same invariant measure (`measure_ball_eq_measure_ball`), and on a finite measure space with
-measurable singletons every atom has a finite orbit (`finite_orbit_of_measure_singleton_ne_zero`).
+General facts about {forward_lean (ns := MeasureTheory.Measure.prod)}`SMulInvariantMeasure`,
+Mathlib's class of measures invariant under a scalar multiplication, that do not concern ergodicity:
+the restriction of an invariant measure to a measurable set that is invariant up to null sets is
+again invariant
+({forward (full := MeasureTheory.SMulInvariantMeasure.restrict)}`SMulInvariantMeasure.restrict`),
+and so is the conditioned measure
+({forward (full := MeasureTheory.SMulInvariantMeasure.cond)}`SMulInvariantMeasure.cond`); for a
+measure-preserving action, invariance up to null sets passes to every set almost everywhere equal to
+an almost invariant one
+({forward (full := MeasureTheory.preimage_smul_ae_eq_self_of_ae_eq)}`preimage_smul_ae_eq_self_of_ae_eq`);
+for a transitive isometric action all balls of one radius have the same invariant measure
+({forward (full := MeasureTheory.measure_ball_eq_measure_ball)}`measure_ball_eq_measure_ball`), and
+on a finite measure space with measurable singletons every atom has a finite orbit
+({forward (full := MeasureTheory.finite_orbit_of_measure_singleton_ne_zero)}`finite_orbit_of_measure_singleton_ne_zero`).
 Continuous scalar maps that preserve the measure also preserve its support
-(`Measure.orbit_subset_support`). If a subgroup orbit contains the support, each larger
-subgroup of symmetries acts transitively on it (`Measure.orbit_eq_support_of_support_subset_orbit`
-and `Measure.ae_orbit_eq_support_of_support_subset_orbit`).
+({forward (full := MeasureTheory.Measure.orbit_subset_support)}`Measure.orbit_subset_support`). If a
+subgroup orbit contains the support, each larger subgroup of symmetries acts transitively on it
+({forward (full := MeasureTheory.Measure.orbit_eq_support_of_support_subset_orbit)}`Measure.orbit_eq_support_of_support_subset_orbit`
+and
+{forward (full := MeasureTheory.Measure.ae_orbit_eq_support_of_support_subset_orbit)}`Measure.ae_orbit_eq_support_of_support_subset_orbit`).
 For a countable group, pushing forward a measure without atoms to the orbit space gives a measure
-without atoms (`nullSingletonClass_map_quotientMk`). The product of two s-finite invariant
-measures is invariant under the diagonal action (`Measure.prod.instSMulInvariantMeasure`), the
-coordinatewise action of `G × H` on `X × Y` preserves `μ ⊗ ν` when `G` preserves `μ` and `H`
-preserves `ν` (`TauCeti.IndependentProd.measurePreserving_smul`), the diagonal action on a
-product of jointly measurable actions is jointly measurable (`Prod.instMeasurableSMul₂Diagonal`),
-and a scalar action of a countable measurable space with measurable singletons is jointly
-measurable whenever each fixed scalar acts measurably (`measurableSMul₂_of_countable`).
+without atoms
+({forward (full := MeasureTheory.nullSingletonClass_map_quotientMk)}`nullSingletonClass_map_quotientMk`).
+The product of two s-finite invariant measures is invariant under the diagonal action
+({forward (full := MeasureTheory.Measure.prod.instSMulInvariantMeasure)}`Measure.prod.instSMulInvariantMeasure`),
+the coordinatewise action of $`G \times H` on $`X \times Y` preserves $`\mu \otimes \nu` when $`G`
+preserves $`\mu` and $`H` preserves $`\nu`
+({forward}`TauCeti.IndependentProd.measurePreserving_smul`), the diagonal action on a product of
+jointly measurable actions is jointly measurable ({forward}`Prod.instMeasurableSMul₂Diagonal`), and
+a scalar action of a countable measurable space with measurable singletons is jointly measurable
+whenever each fixed scalar acts measurably
+({forward (full := MeasureTheory.measurableSMul₂_of_countable)}`measurableSMul₂_of_countable`).
 
-For a monoid `G` carrying a right-invariant probability measure `μ`, such as normalized Haar
-measure on a compact group, the law `μ.map (· • x)` of the orbit map at `x` is the same for all
-points of an orbit (`map_smul_const_smul`), so for a transitive action it does not depend on the
-point at all (`map_smul_const_eq_of_isPretransitive`). For a transitive action every
-s-finite invariant measure `ν` equals `ν univ • μ.map (· • x)`
-(`eq_measure_univ_smul_map_smul_const`), so any invariant probability measure equals this law.
-This identifies, for instance, the uniform law on a sphere, which is invariant under rotations,
-with the law of a Haar-random rotation of a fixed unit vector.
+For a monoid $`G` carrying a right-invariant probability measure $`\mu`, such as normalized Haar
+measure on a compact group, the law $`\operatorname{map}(\cdot \bullet x, \mu)` of the orbit map at
+$`x` is the same for all points of an orbit
+({forward (full := MeasureTheory.map_smul_const_smul)}`map_smul_const_smul`), so for a transitive
+action it does not depend on the point at all
+({forward (full := MeasureTheory.map_smul_const_eq_of_isPretransitive)}`map_smul_const_eq_of_isPretransitive`).
+For a transitive action every s-finite invariant measure $`\nu` equals
+$`\nu(\operatorname{univ}) \bullet \operatorname{map}(\cdot \bullet x, \mu)`
+({forward (full := MeasureTheory.eq_measure_univ_smul_map_smul_const)}`eq_measure_univ_smul_map_smul_const`),
+so any invariant probability measure equals this law. This identifies, for instance, the uniform law
+on a sphere, which is invariant under rotations, with the law of a Haar-random rotation of a fixed
+unit vector.
 
-A measurable function on `X` invariant under a group `G` factors through the orbit space
-`MulAction.orbitRel.Quotient G X`, with its quotient σ-algebra, by a measurable function
-(`exists_measurable_quotient_mk_eq`).
+A measurable function on $`X` invariant under a group $`G` factors through the orbit space
+{name}`MulAction.orbitRel.Quotient` of $`G` acting on $`X`, with its quotient σ-algebra, by a
+measurable function
+({forward (full := MeasureTheory.exists_measurable_quotient_mk_eq)}`exists_measurable_quotient_mk_eq`).
 -/
 
 public section
@@ -92,7 +111,7 @@ theorem SMulInvariantMeasure.cond [SMulInvariantMeasure G X μ] {u : Set X} (hum
   infer_instance
 
 /-- For a measure-preserving action, a set almost everywhere equal to a set that is invariant up to
-null sets under `g • ·` is also invariant up to null sets under `g • ·`. -/
+null sets under $`g \cdot \cdot` is also invariant up to null sets under $`g \cdot \cdot`. -/
 theorem preimage_smul_ae_eq_self_of_ae_eq [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
     {s t : Set X} (hts : t =ᵐ[μ] s) {g : G} (hs : (g • ·) ⁻¹' s =ᵐ[μ] s) :
     (g • ·) ⁻¹' t =ᵐ[μ] t :=
@@ -118,8 +137,8 @@ end Ball
 
 section Orbit
 
-/-- If every `g • ·` preserves a finite measure on a space with measurable singletons, any point of
-nonzero singleton measure has a finite orbit. -/
+/-- If every $`g \cdot \cdot` preserves a finite measure on a space with measurable singletons, any
+point of nonzero singleton measure has a finite orbit. -/
 theorem finite_orbit_of_measure_singleton_ne_zero {G α : Type*} [SMul G α]
     {_ : MeasurableSpace α} [MeasurableSingletonClass α] {μ : Measure α} [IsFiniteMeasure μ]
     [SMulInvariantMeasure G α μ] {x : α} (hx : μ {x} ≠ 0) :
@@ -133,11 +152,11 @@ theorem finite_orbit_of_measure_singleton_ne_zero {G α : Type*} [SMul G α]
   rw [← SMulInvariantMeasure.measure_preimage_smul g (measurableSet_singleton (g • x))]
   exact measure_mono (by simp)
 
-/-- **Points of the orbit space of a countable action are null.** If `G` is countable and `μ`
-vanishes on points of a space with measurable singletons, then the pushforward of `μ` to the orbit
-space of `G` vanishes on every point: the preimage of a point is an orbit, a countable set. This
-applies to restrictions `μ.restrict s` to a fundamental domain, so a quotient measure has no atoms,
-for instance at the elliptic points of a Fuchsian quotient. -/
+/-- *Points of the orbit space of a countable action are null.* If {lean}`G` is countable and
+{lean}`μ` vanishes on points of a space with measurable singletons, then the pushforward of
+{lean}`μ` to the orbit space of {lean}`G` vanishes on every point: the preimage of a point is an
+orbit, a countable set. This applies to restrictions $`\mu|_s` to a fundamental domain, so a
+quotient measure has no atoms, for instance at the elliptic points of a Fuchsian quotient. -/
 instance nullSingletonClass_map_quotientMk {G α : Type*} [Group G] [MulAction G α] [Countable G]
     [MeasurableSpace α] [MeasurableSingletonClass α] {μ : Measure α} [NullSingletonClass μ] :
     NullSingletonClass (μ.map (Quotient.mk (MulAction.orbitRel G α))) where
@@ -153,8 +172,9 @@ instance nullSingletonClass_map_quotientMk {G α : Type*} [Group G] [MulAction G
         (measurableSet_quotient.mpr (hpre ▸ hc.measurableSet)), hpre]
       exact hc.measure_zero μ
 
-/-- A measurable function on `X` invariant under a group `H` is `F' ∘ π` for a measurable `F'` on
-the orbit space `π : X → H \ X`, the orbit space carrying the quotient σ-algebra. -/
+/-- A measurable function on {lean}`X` invariant under a group {lean}`H` is $`F' \circ \pi` for a
+measurable $`F'` on the orbit space $`\pi : X \to H \backslash X`, the orbit space carrying the
+quotient σ-algebra. -/
 theorem exists_measurable_quotient_mk_eq {H X Y : Type*} [Group H] [MulAction H X]
     [MeasurableSpace X] [MeasurableSpace Y] {F : X → Y} (hF : Measurable F)
     (hF_inv : ∀ (h : H) (x : X), F (h • x) = F x) :
@@ -209,26 +229,26 @@ section OrbitLaw
 variable {G X : Type*} [Monoid G] [MulAction G X] [MeasurableSpace G] [MeasurableSpace X]
   [MeasurableMul G] [MeasurableSMul G X] (μ : Measure G) [μ.IsMulRightInvariant]
 
-/-- Under a right-invariant measure on `G`, the law of the orbit map does not change when the base
-point is moved within its orbit. -/
+/-- Under a right-invariant measure on {lean}`G`, the law of the orbit map does not change when the
+base point is moved within its orbit. -/
 theorem map_smul_const_smul (g : G) (x : X) : μ.map (· • g • x) = μ.map (· • x) := by
   have h : (fun h : G ↦ h • g • x) = (· • x) ∘ (· * g) := funext fun h ↦ (mul_smul h g x).symm
   rw [h, ← Measure.map_map (measurable_smul_const x) (measurable_mul_const g),
     map_mul_right_eq_self]
 
-/-- Under a right-invariant measure on `G` and a transitive action, the law of the orbit map is
-independent of the base point. -/
+/-- Under a right-invariant measure on {lean}`G` and a transitive action, the law of the orbit map
+is independent of the base point. -/
 theorem map_smul_const_eq_of_isPretransitive [MulAction.IsPretransitive G X] (x y : X) :
     μ.map (· • x) = μ.map (· • y) := by
   obtain ⟨g, rfl⟩ := MulAction.exists_smul_eq G x y
   exact (map_smul_const_smul μ g x).symm
 
 omit [MeasurableSMul G X] in
-/-- **Uniqueness of invariant measures on a homogeneous space.** If `μ` is a right-invariant
-probability measure on a monoid acting transitively on `X`, then every s-finite invariant measure on
-`X` is its total mass times the law `μ.map (· • x)` of the orbit map at any point `x`. In
-particular `X` carries at most one invariant probability measure, and if one exists it equals this
-law. -/
+/-- *Uniqueness of invariant measures on a homogeneous space.* If {lean}`μ` is a right-invariant
+probability measure on a monoid acting transitively on {lean}`X`, then every s-finite invariant
+measure on {lean}`X` is its total mass times the law {lean}`μ.map (· • x)` of the orbit map at any
+point {lean}`x`. In particular {lean}`X` carries at most one invariant probability measure, and if
+one exists it equals this law. -/
 theorem eq_measure_univ_smul_map_smul_const [MeasurableSMul₂ G X] [IsProbabilityMeasure μ]
     [MulAction.IsPretransitive G X] (ν : Measure X) [SFinite ν] [SMulInvariantMeasure G X ν]
     (x : X) : ν = ν univ • μ.map (· • x) := by
@@ -282,8 +302,9 @@ instance _root_.Prod.instMeasurableSMul₂Diagonal {M X Y : Type*} [MeasurableSp
 end Prod
 
 open scoped TauCeti.IndependentProd in
-/-- **The product action preserves the product measure.** If `G` preserves `μ` and `H` preserves
-`ν`, the coordinatewise action of `G × H` on `X × Y` preserves `μ ⊗ ν`. -/
+/-- *The product action preserves the product measure.* If {lean}`G` preserves {lean}`μ` and
+{lean}`H` preserves {lean}`ν`, the coordinatewise action of $`G \times H` on $`X \times Y` preserves
+$`\mu \otimes \nu`. -/
 theorem _root_.TauCeti.IndependentProd.measurePreserving_smul {G H X Y : Type*} [SMul G X]
     [SMul H Y] [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} [SFinite μ]
     [SFinite ν] (hμ : ∀ g : G, MeasurePreserving (g • ·) μ μ)

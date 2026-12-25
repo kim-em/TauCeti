@@ -9,16 +9,19 @@ public import Mathlib.MeasureTheory.Function.SimpleFunc
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded dyadic approximations of the square
 
-For `|x| < 2ᵏ`, `TauCeti.dyadicSquareApprox k` rounds `|x|` down on the mesh `2⁻ᵏ`
-and squares the result, taking values in `[0, 2^(2k))`. It vanishes when `|x| ≥ 2ᵏ`.
-These finite Borel simple functions increase pointwise to the square. The expanding cutoff
-is essential: a fixed value window would not approximate an unbounded random variable.
+For $`|x| < 2^k`, {forward_lean}`TauCeti.dyadicSquareApprox k` rounds $`|x|` down on the mesh
+$`2^{-k}` and squares the result, taking values in $`[0, 2^{2k})`. It vanishes when $`|x| \ge 2^k`.
+These finite Borel simple functions increase pointwise to the square. The expanding cutoff is
+essential: a fixed value window would not approximate an unbounded random variable.
 
-Whenever the square belongs to Lᵖ for finite `p`, the approximations converge in Lᵖ.
+Whenever the square belongs to Lᵖ for finite $`p`, the approximations converge in Lᵖ.
 In particular, an L⁴ random variable gives L² convergence and explicit bounded simple
 heights for elementary stochastic integrands with squared random heights.
 -/
@@ -32,10 +35,10 @@ open scoped Topology ENNReal
 
 namespace TauCeti
 
-/-- The dyadic square approximation with mesh `2⁻ᵏ` and absolute-value cutoff `2ᵏ`.
-It assigns `((j : ℝ) / 2 ^ k) ^ 2` when `|x| ∈ [j / 2^k, (j + 1) / 2^k)`
-for `j < 2^(2*k)`, and zero when `|x| ≥ 2^k`. The half-open endpoint convention
-applies to the magnitude `|x|`, not to the signed input `x`. -/
+/-- The dyadic square approximation with mesh $`2^{-k}` and absolute-value cutoff $`2^k`.
+It assigns $`((j : \mathbb{R}) / 2^k)^2` when $`|x| \in [j / 2^k, (j + 1) / 2^k)`
+for $`j < 2^{2\cdot k}`, and zero when $`|x| \ge 2^k`. The half-open endpoint convention
+applies to the magnitude $`|x|`, not to the signed input $`x`. -/
 def dyadicSquareApprox (k : ℕ) : SimpleFunc ℝ ℝ :=
   ∑ j ∈ Finset.range (2 ^ (2 * k)),
     (SimpleFunc.const ℝ (((j : ℝ) / 2 ^ k) ^ 2)).restrict
@@ -70,7 +73,7 @@ private theorem mem_dyadicCell_iff (k j : ℕ) (x : ℝ) :
   simp only [mem_Ico, div_le_iff₀ (by positivity : (0 : ℝ) < 2 ^ k),
     lt_div_iff₀ (by positivity : (0 : ℝ) < 2 ^ k)]
 
-/-- Below the cutoff the approximation is the square of the lower dyadic rounding of `|x|`. -/
+/-- Below the cutoff the approximation is the square of the lower dyadic rounding of $`|x|`. -/
 @[grind =]
 theorem dyadicSquareApprox_of_abs_lt {k : ℕ} {x : ℝ} (hx : |x| < 2 ^ k) :
     dyadicSquareApprox k x = ((⌊|x| * 2 ^ k⌋₊ : ℝ) / 2 ^ k) ^ 2 := by
@@ -120,7 +123,8 @@ theorem dyadicSquareApprox_le_sq (k : ℕ) (x : ℝ) : dyadicSquareApprox k x �
   · rw [dyadicSquareApprox_of_le_abs (le_of_not_gt hx)]
     positivity
 
-/-- For each `x`, the approximation `dyadicSquareApprox k x` is monotone in `k`. -/
+/-- For each {lean}`x`, the approximation {forward_lean}`dyadicSquareApprox k x` is monotone in
+$`k`. -/
 theorem monotone_dyadicSquareApprox (x : ℝ) : Monotone (fun k ↦ dyadicSquareApprox k x) := by
   apply monotone_nat_of_le_succ
   intro k

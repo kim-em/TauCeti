@@ -10,49 +10,58 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integral operators with operator-valued kernels on `Lᵖ`
+# Integral operators with operator-valued kernels on $`L^p`
 
-Let `K : α → β → (F →L[𝕜] G)` be an a.e. strongly measurable kernel on `μ.prod ν` whose
-operator-norm row integrals `∫⁻ y, ‖K x y‖ₑ ∂ν` are at most `A` for almost every `x` and whose
-column integrals `∫⁻ x, ‖K x y‖ₑ ∂μ` are at most `B` for almost every `y`. Then for every
-`1 ≤ p ≤ ∞` the integral operator
+Let $`K : \alpha \to \beta \to (F \to G)`, with values continuous $`\Bbbk`-linear maps from $`F` to
+$`G`, be an a.e. strongly measurable kernel on $`\mu \times \nu` whose operator-norm row integrals
+$`\int^{-} \|K(x, y)\|_e \, d\nu(y)` are at most $`A` for almost every $`x` and whose column
+integrals $`\int^{-} \|K(x, y)\|_e \, d\mu(x)` are at most $`B` for almost every $`y`. Then for
+every $`1 \le p \le \infty` the integral operator
 
-`u ↦ (x ↦ ∫ y, K x y (u y) ∂ν)`
+$`u \mapsto \left(x \mapsto \int K(x, y)(u(y)) \, d\nu(y)\right)`
 
-is a bounded operator `TauCeti.integralOperatorLp K p hK hA hB : Lp F p ν →L[𝕜] Lp G p μ` of
-norm at most `A ^ (1 - 1/p) * B ^ (1/p)`, hence at most `max A B`. For `p = ∞` the exponent
-`1/p` is `0`, so the bound is `A`.
+is a bounded operator {forward}`TauCeti.integralOperatorLp`, a continuous $`\Bbbk`-linear map from
+$`L^p(\nu; F)` to $`L^p(\mu; G)`, of norm at most $`A^{1 - 1/p} \cdot B^{1/p}`, hence at most
+$`\max(A, B)`. For $`p = \infty` the exponent
+$`1/p` is $`0`, so the bound is $`A`.
 
-This is the vector-valued form of Schur's test: it follows from the scalar `Lᵖ` estimate
-`TauCeti.eLpNorm_lintegral_mul_le` applied to the norm kernel `‖K x y‖ₑ` and the input `‖u y‖ₑ`,
-together with `‖∫ y, K x y (u y) ∂ν‖ₑ ≤ ∫⁻ y, ‖K x y‖ₑ * ‖u y‖ₑ ∂ν`; for `p = ∞` only the row
-bound is used. Typical applications are Littlewood–Paley block estimates, where the
-kernels of the localized operators between dyadic blocks have uniform `L¹` bounds in each
-variable, and matrix-valued kernels acting on sections of a trivial finite-rank bundle.
+This is the vector-valued form of Schur's test: it follows from the scalar $`L^p` estimate
+{name}`TauCeti.eLpNorm_lintegral_mul_le` applied to the norm kernel $`\|K(x, y)\|_e` and the input
+$`\|u(y)\|_e`, together with
+$`\left\|\int K(x, y)(u(y)) \, d\nu(y)\right\|_e \le \int^{-} \|K(x, y)\|_e \cdot \|u(y)\|_e \, d\nu(y)`;
+for $`p = \infty` only the row bound is used. Typical applications are Littlewood–Paley block
+estimates, where the kernels of the localized operators between dyadic blocks have uniform $`L^1`
+bounds in each variable, and matrix-valued kernels acting on sections of a trivial finite-rank
+bundle.
 
 ## Main declarations
 
-* `TauCeti.ae_integrable_apply_of_memLp`: for `u ∈ Lᵖ` the integrand `y ↦ K x y (u y)` is
-  integrable for almost every `x`.
-* `TauCeti.eLpNorm_integral_apply_le`: the `Lᵖ` bound for the integral operator on functions.
-* `TauCeti.integralOperatorLpOfBound`: the integral operator as a bounded operator
-  `Lᵖ(ν; F) → L^q(μ; G)`, built from integrability, membership and norm estimates supplied by the
-  caller, with `TauCeti.coeFn_integralOperatorLpOfBound` and
-  `TauCeti.norm_integralOperatorLpOfBound_le`.
-* `TauCeti.integralOperatorLp`: the integral operator as a bounded operator on `Lᵖ`.
-* `TauCeti.norm_integralOperatorLp_le`, `TauCeti.norm_integralOperatorLp_le_max`: its norm
-  bounds.
-* `TauCeti.integralOperatorLp_sub`: the integral operator of `K₁ - K₂` is the difference of the
-  integral operators of `K₁` and `K₂`.
-* `TauCeti.lintegral_enorm_row_le_of_le_indicator`,
-  `TauCeti.lintegral_enorm_column_le_of_le_indicator`: the row and column bounds `c * ν t` and
-  `c * μ s` for a kernel bounded by `c` on `s ×ˢ t` and zero outside it.
+* {forward}`TauCeti.ae_integrable_apply_of_memLp`: for $`u \in L^p` the integrand
+  $`y \mapsto K(x, y)(u(y))` is integrable for almost every $`x`.
+* {forward}`TauCeti.eLpNorm_integral_apply_le`: the $`L^p` bound for the integral operator on
+  functions.
+* {forward}`TauCeti.integralOperatorLpOfBound`: the integral operator as a bounded operator
+  $`L^p(\nu; F) \to L^q(\mu; G)`, built from integrability, membership and norm estimates supplied
+  by the caller, with {forward}`TauCeti.coeFn_integralOperatorLpOfBound` and
+  {forward}`TauCeti.norm_integralOperatorLpOfBound_le`.
+* {forward}`TauCeti.integralOperatorLp`: the integral operator as a bounded operator on $`L^p`.
+* {forward}`TauCeti.norm_integralOperatorLp_le`, {forward}`TauCeti.norm_integralOperatorLp_le_max`:
+  its norm bounds.
+* {forward}`TauCeti.integralOperatorLp_sub`: the integral operator of $`K_1 - K_2` is the difference
+  of the integral operators of $`K_1` and $`K_2`.
+* {forward}`TauCeti.lintegral_enorm_row_le_of_le_indicator`,
+  {forward}`TauCeti.lintegral_enorm_column_le_of_le_indicator`: the row and column bounds
+  $`c \cdot \nu(t)` and $`c \cdot \mu(s)` for a kernel bounded by $`c` on {forward_lean}`s ×ˢ t` and
+  zero outside it.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.18.
 -/
 
@@ -71,9 +80,9 @@ variable {α β 𝕜 F G : Type*} [MeasurableSpace α] [MeasurableSpace β]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {K : α → β → F →L[𝕜] G} {u : β → F} {p : ℝ≥0∞}
 
-/-- The `Lᵖ` bound for the dominating function `x ↦ ∫⁻ y, ‖K x y‖ₑ * ‖u y‖ₑ ∂ν`, from which both
-the integrability and the norm bound of the integral operator follow: Schur's test
-`TauCeti.eLpNorm_lintegral_mul_le` for the norm kernel `‖K x y‖ₑ`. -/
+/-- The $`L^p` bound for the dominating function {lean}`fun x ↦ ∫⁻ y, ‖K x y‖ₑ * ‖u y‖ₑ ∂ν`, from
+which both the integrability and the norm bound of the integral operator follow: Schur's test
+{name}`TauCeti.eLpNorm_lintegral_mul_le` for the norm kernel $`\|K(x, y)\|_e`. -/
 private theorem eLpNorm_lintegral_enorm_mul_le
     (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν)) (hu : AEStronglyMeasurable u ν)
     (hp : 1 ≤ p) {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A)
@@ -83,8 +92,8 @@ private theorem eLpNorm_lintegral_enorm_mul_le
   (eLpNorm_lintegral_mul_le (k := fun x y ↦ ‖K x y‖ₑ) hK.eNorm hu.eNorm hp hA hB).trans_eq
     (by rw [eLpNorm_eNorm _ hu])
 
-/-- For `u ∈ Lᵖ(ν)` the dominating function `x ↦ ∫⁻ y, ‖K x y‖ₑ * ‖u y‖ₑ ∂ν` is finite almost
-everywhere. -/
+/-- For $`u \in L^p(\nu)` the dominating function {lean}`fun x ↦ ∫⁻ y, ‖K x y‖ₑ * ‖u y‖ₑ ∂ν` is
+finite almost everywhere. -/
 private theorem ae_lintegral_enorm_mul_lt_top
     (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν)) (hu : MemLp u p ν) (hp : 1 ≤ p)
     {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A)
@@ -94,8 +103,9 @@ private theorem ae_lintegral_enorm_mul_lt_top
     memLp_lintegral_mul (k := fun x y ↦ ‖K x y‖ₑ) hK.eNorm hu.eNorm hp hA hB
   simpa only [eNorm_eq_self] using hfin.ae_enorm_lt_top (zero_lt_one.trans_le hp).ne'
 
-/-- For `u ∈ Lᵖ(ν)`, `1 ≤ p ≤ ∞`, and a kernel whose operator-norm row and column integrals are
-bounded, the integrand `y ↦ K x y (u y)` is integrable for almost every `x`. -/
+/-- For $`u \in L^p(\nu)`, $`1 \le p \le \infty`, and a kernel whose operator-norm row and column
+integrals are bounded, the integrand $`y \mapsto K(x, y)(u(y))` is integrable for almost every $`x`.
+-/
 theorem ae_integrable_apply_of_memLp (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     (hu : MemLp u p ν) (hp : 1 ≤ p) {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A)
     (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
@@ -106,7 +116,8 @@ theorem ae_integrable_apply_of_memLp (hK : AEStronglyMeasurable (uncurry K) (μ.
   exact ⟨hx', (lintegral_mono fun y ↦ (K x y).le_opENorm (u y)).trans_lt hx⟩
 
 omit [MeasurableSpace α] [SFinite ν] in
-/-- A kernel bounded by `c` on `s ×ˢ t` and zero outside it has row integrals at most `c * ν t`. -/
+/-- A kernel bounded by {lean}`c` on {lean}`s ×ˢ t` and zero outside it has row integrals at most
+{lean}`c * ν t`. -/
 theorem lintegral_enorm_row_le_of_le_indicator {s : Set α} {t : Set β} (ht : MeasurableSet t)
     {c : ℝ≥0∞} (hK : ∀ x y, ‖K x y‖ₑ ≤ s.indicator (fun _ ↦ t.indicator (fun _ ↦ c) y) x)
     (x : α) : ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ c * ν t := by
@@ -116,8 +127,8 @@ theorem lintegral_enorm_row_le_of_le_indicator {s : Set α} {t : Set β} (ht : M
     _ = c * ν t := lintegral_indicator_const ht c
 
 omit [MeasurableSpace β] [SFinite μ] in
-/-- A kernel bounded by `c` on `s ×ˢ t` and zero outside it has column integrals at most
-`c * μ s`. -/
+/-- A kernel bounded by {lean}`c` on {lean}`s ×ˢ t` and zero outside it has column integrals at most
+{lean}`c * μ s`. -/
 theorem lintegral_enorm_column_le_of_le_indicator {s : Set α} {t : Set β} (hs : MeasurableSet s)
     {c : ℝ≥0∞} (hK : ∀ x y, ‖K x y‖ₑ ≤ s.indicator (fun _ ↦ t.indicator (fun _ ↦ c) y) x)
     (y : β) : ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ c * μ s := by
@@ -129,7 +140,7 @@ theorem lintegral_enorm_column_le_of_le_indicator {s : Set α} {t : Set β} (hs 
 variable [NormedSpace ℝ G]
 
 omit [SFinite μ] in
-/-- The integral operator with kernel `K` is a.e. strongly measurable on a.e. strongly
+/-- The integral operator with kernel {lean}`K` is a.e. strongly measurable on a.e. strongly
 measurable inputs. -/
 theorem aestronglyMeasurable_integral_apply (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     (hu : AEStronglyMeasurable u ν) :
@@ -137,9 +148,11 @@ theorem aestronglyMeasurable_integral_apply (hK : AEStronglyMeasurable (uncurry 
   (isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable₂ hK
     hu.comp_snd).integral_prod_right'
 
-/-- **Schur's test** for an operator-valued kernel: if the operator-norm row integrals of `K` are
-a.e. at most `A` and its column integrals are a.e. at most `B`, then for `1 ≤ p ≤ ∞`,
-`‖x ↦ ∫ y, K x y (u y) ∂ν‖_p ≤ A ^ (1 - 1/p) * B ^ (1/p) * ‖u‖_p`. -/
+/-- *Schur's test* for an operator-valued kernel: if the operator-norm row integrals of {lean}`K`
+are a.e. at most {lean}`A` and its column integrals are a.e. at most {lean}`B`, then for
+$`1 \le p \le \infty`,
+$`\left\|x \mapsto \int K(x, y)(u(y)) \, d\nu(y)\right\|_p \le A^{1 - 1/p} \cdot B^{1/p} \cdot \|u\|_p`.
+-/
 theorem eLpNorm_integral_apply_le (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     (hu : AEStronglyMeasurable u ν) (hp : 1 ≤ p) {A B : ℝ≥0∞}
     (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
@@ -150,8 +163,8 @@ theorem eLpNorm_integral_apply_le (hK : AEStronglyMeasurable (uncurry K) (μ.pro
         (lintegral_mono fun y ↦ (K x y).le_opENorm (u y)).trans_eq (eNorm_eq_self _).symm).trans
     (eLpNorm_lintegral_enorm_mul_le hK hu hp hA hB)
 
-/-- The integral operator with kernel `K` maps `Lᵖ(ν)` to `Lᵖ(μ)` when the operator-norm row
-and column integrals of `K` are bounded. -/
+/-- The integral operator with kernel {lean}`K` maps $`L^p(\nu)` to $`L^p(\mu)` when the
+operator-norm row and column integrals of {lean}`K` are bounded. -/
 theorem memLp_integral_apply (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν))
     (hu : MemLp u p ν) (hp : 1 ≤ p) {A B : ℝ≥0} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A)
     (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
@@ -169,11 +182,11 @@ omit [SFinite μ] [SFinite ν]
 
 variable (K) (p) (q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The integral operator `u ↦ (x ↦ ∫ y, K x y (u y) ∂ν)` as a bounded operator from
-`Lᵖ(ν; F)` to `L^q(μ; G)`, from estimates supplied by the caller: for every `u ∈ Lᵖ(ν)` the
-integrand is integrable for almost every `x`, the output is in `L^q(μ)`, and its `L^q` norm is at
-most `C * ‖u‖_p`. Schur's test (`TauCeti.integralOperatorLp`) and square-integrable kernels supply
-such estimates. -/
+/-- The integral operator $`u \mapsto \left(x \mapsto \int K(x, y)(u(y)) \, d\nu(y)\right)` as a
+bounded operator from $`L^p(\nu; F)` to $`L^q(\mu; G)`, from estimates supplied by the caller: for
+every $`u \in L^p(\nu)` the integrand is integrable for almost every $`x`, the output is in
+$`L^q(\mu)`, and its $`L^q` norm is at most $`C \cdot \|u\|_p`. Schur's test
+({forward}`TauCeti.integralOperatorLp`) and square-integrable kernels supply such estimates. -/
 def integralOperatorLpOfBound
     (hint : ∀ u : Lp F p ν, ∀ᵐ x ∂μ, Integrable (fun y ↦ K x y (u y)) ν)
     (hmem : ∀ u : Lp F p ν, MemLp (fun x ↦ ∫ y, K x y (u y) ∂ν) q μ) (C : ℝ≥0)
@@ -207,31 +220,33 @@ variable {K p q} {hint : ∀ u : Lp F p ν, ∀ᵐ x ∂μ, Integrable (fun y �
   {hmem : ∀ u : Lp F p ν, MemLp (fun x ↦ ∫ y, K x y (u y) ∂ν) q μ} {C : ℝ≥0}
   {hle : ∀ u : Lp F p ν, eLpNorm (fun x ↦ ∫ y, K x y (u y) ∂ν) q μ ≤ C * eLpNorm u p ν}
 
-/-- `TauCeti.integralOperatorLpOfBound` acts by `x ↦ ∫ y, K x y (u y) ∂ν` almost everywhere. -/
+/-- {name}`TauCeti.integralOperatorLpOfBound` acts by {lean}`fun x ↦ ∫ y, K x y (u y) ∂ν` almost
+everywhere.
+-/
 theorem coeFn_integralOperatorLpOfBound (u : Lp F p ν) :
     integralOperatorLpOfBound K p q hint hmem C hle u =ᵐ[μ] fun x ↦ ∫ y, K x y (u y) ∂ν :=
   MemLp.coeFn_toLp (hmem u)
 
-/-- An `L^q` class equal almost everywhere to `x ↦ ∫ y, K x y (u y) ∂ν` is the image of `u`
-under `TauCeti.integralOperatorLpOfBound`. -/
+/-- An $`L^q` class equal almost everywhere to {lean}`fun x ↦ ∫ y, K x y (u y) ∂ν` is the image of
+{lean}`u` under {name}`TauCeti.integralOperatorLpOfBound`. -/
 theorem integralOperatorLpOfBound_eq_iff {u : Lp F p ν} {v : Lp G q μ} :
     integralOperatorLpOfBound K p q hint hmem C hle u = v ↔
       (fun x ↦ ∫ y, K x y (u y) ∂ν) =ᵐ[μ] v :=
   ⟨fun h ↦ h ▸ (coeFn_integralOperatorLpOfBound u).symm,
     fun h ↦ Lp.ext ((coeFn_integralOperatorLpOfBound u).trans h)⟩
 
-/-- `TauCeti.integralOperatorLpOfBound` has norm at most the supplied constant `C`. -/
+/-- {name}`TauCeti.integralOperatorLpOfBound` has norm at most the supplied constant {lean}`C`. -/
 theorem norm_integralOperatorLpOfBound_le :
     ‖integralOperatorLpOfBound K p q hint hmem C hle‖ ≤ C :=
   LinearMap.mkContinuous_norm_le _ (NNReal.coe_nonneg _) _
 
 end integralOperatorLpOfBound
 
-/-- The integral operator `u ↦ (x ↦ ∫ y, K x y (u y) ∂ν)` with an a.e. strongly measurable kernel
-`K : α → β → (F →L[𝕜] G)`, as a bounded operator from `Lᵖ(ν; F)` to `Lᵖ(μ; G)` for
-`1 ≤ p ≤ ∞`, when the operator-norm row integrals of `K` are a.e. at most `A` and its column
-integrals are a.e. at most `B`. Its norm is at most `A ^ (1 - 1/p) * B ^ (1/p)`
-(`TauCeti.norm_integralOperatorLp_le`). -/
+/-- The integral operator $`u \mapsto \left(x \mapsto \int K(x, y)(u(y)) \, d\nu(y)\right)` with an
+a.e. strongly measurable kernel {lean}`K : α → β → (F →L[𝕜] G)`, as a bounded operator from
+$`L^p(\nu; F)` to $`L^p(\mu; G)` for $`1 \le p \le \infty`, when the operator-norm row integrals of
+{lean}`K` are a.e. at most {lean}`A` and its column integrals are a.e. at most {lean}`B`. Its norm
+is at most $`A^{1 - 1/p} \cdot B^{1/p}` ({forward}`TauCeti.norm_integralOperatorLp_le`). -/
 def integralOperatorLp (K : α → β → F →L[𝕜] G) (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (hK : AEStronglyMeasurable (uncurry K) (μ.prod ν)) {A B : ℝ≥0}
     (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
@@ -248,13 +263,13 @@ section integralOperatorLp
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {hK : AEStronglyMeasurable (uncurry K) (μ.prod ν)}
   {A B : ℝ≥0} {hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A} {hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B}
 
-/-- The integral operator acts by `x ↦ ∫ y, K x y (u y) ∂ν` almost everywhere. -/
+/-- The integral operator acts by {lean}`fun x ↦ ∫ y, K x y (u y) ∂ν` almost everywhere. -/
 theorem coeFn_integralOperatorLp (u : Lp F p ν) :
     integralOperatorLp K p hK hA hB u =ᵐ[μ] fun x ↦ ∫ y, K x y (u y) ∂ν :=
   coeFn_integralOperatorLpOfBound u
 
-/-- An `Lᵖ` class equal almost everywhere to `x ↦ ∫ y, K x y (u y) ∂ν` is the image of `u` under
-the integral operator. -/
+/-- An $`L^p` class equal almost everywhere to {lean}`fun x ↦ ∫ y, K x y (u y) ∂ν` is the image of
+{lean}`u` under the integral operator. -/
 theorem integralOperatorLp_eq_iff {u : Lp F p ν} {v : Lp G p μ} :
     integralOperatorLp K p hK hA hB u = v ↔ (fun x ↦ ∫ y, K x y (u y) ∂ν) =ᵐ[μ] v :=
   integralOperatorLpOfBound_eq_iff
@@ -272,15 +287,15 @@ theorem integralOperatorLp_eq_zero (h : K = 0) : integralOperatorLp K p hK hA hB
   rw [zero_apply, hx]
   simp [h]
 
-/-- **Schur's test** on `Lᵖ`: the integral operator has norm at most `A ^ (1 - 1/p) * B ^ (1/p)`,
-where `A` bounds the row integrals and `B` the column integrals of `‖K‖`. For `p = ∞` the bound
-is `A`. -/
+/-- *Schur's test* on $`L^p`: the integral operator has norm at most $`A^{1 - 1/p} \cdot B^{1/p}`,
+where {lean}`A` bounds the row integrals and {lean}`B` the column integrals of $`\|K\|`. For
+$`p = \infty` the bound is {lean}`A`. -/
 theorem norm_integralOperatorLp_le :
     ‖integralOperatorLp K p hK hA hB‖ ≤ ((A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ : ℝ≥0) : ℝ) :=
   norm_integralOperatorLpOfBound_le
 
-/-- The integral operator has norm at most the larger of the bounds on the row and column
-integrals of `‖K‖`. In particular, a common bound `A` on both gives norm at most `A`. -/
+/-- The integral operator has norm at most the larger of the bounds on the row and column integrals
+of $`\|K\|`. In particular, a common bound {lean}`A` on both gives norm at most {lean}`A`. -/
 theorem norm_integralOperatorLp_le_max : ‖integralOperatorLp K p hK hA hB‖ ≤ max A B := by
   refine norm_integralOperatorLp_le.trans ?_
   have h₀ : 0 ≤ 1 - p.toReal⁻¹ := by

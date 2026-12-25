@@ -10,13 +10,15 @@ import Mathlib.Topology.Algebra.Field
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Affine
 
+set_option doc.verso true
+
 /-!
 # Affine reparameterization of metric curves
 
 An affine change of time multiplies the metric derivative by the absolute value of its slope.
 This pointwise chain rule uses the upper-limit definition of speed, so it requires neither
 differentiability nor absolute continuity of the curve. For nonzero slope, the integral of the
-`p`-th power of speed scales by the absolute slope to the power `p - 1`.
+$`p`-th power of speed scales by the absolute slope to the power $`p - 1`.
 
 ## References
 
@@ -59,8 +61,8 @@ theorem metricDerivative_comp_mul_add (γ : ℝ → X) (c d t : ℝ) :
   simp only [Function.comp_def, affineHomeomorph_apply]
   exact congrArg (fun f : ℝ → ℝ≥0∞ ↦ limsup f (𝓝[≠] t)) (funext hq)
 
-/-- An invertible affine change of time scales the integral of the `p`-th power of speed
-by `|c| ^ (p - 1)`. This holds for every real exponent, without measurability or finiteness
+/-- An invertible affine change of time scales the integral of the {lean}`p`-th power of speed
+by $`|c|^{p - 1}`. This holds for every real exponent, without measurability or finiteness
 assumptions on the curve. -/
 theorem setLIntegral_metricDerivative_comp_mul_add_rpow (p : ℝ) (γ : ℝ → X)
     {c : ℝ} (hc : c ≠ 0) (d a b : ℝ) :

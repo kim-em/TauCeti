@@ -9,31 +9,36 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A constant bounded almost everywhere by a function in `Lᵖ`
+# A constant bounded almost everywhere by a function in $`L^p`
 
-Throughout this file, let `p ≠ 0`. If a real number `t` satisfies `t ≤ ‖u y‖` for almost every `y`
-with respect to a nonzero measure `μ` and `u` has finite `Lᵖ(μ)` seminorm, then taking `Lᵖ(μ)`
-seminorms of both sides gives `t ≤ μ(X)^{-1/p} ‖u‖_{Lᵖ(μ)}`
-(`MeasureTheory.le_toReal_eLpNorm_div_of_ae_le`).
+Throughout this file, let $`p \ne 0`. If a real number $`t` satisfies $`t \le \|u y\|` for almost
+every $`y` with respect to a nonzero measure $`\mu` and $`u` has finite $`L^p(\mu)` seminorm, then
+taking $`L^p(\mu)` seminorms of both sides gives $`t \le \mu(X)^{-1/p} \|u\|_{L^p(\mu)}`
+({forward}`MeasureTheory.le_toReal_eLpNorm_div_of_ae_le`).
 
-Under a probability measure the factor `μ(X)^{1/p}` is `1`, so a constant `c` has `Lᵖ(μ)`
-seminorm `‖c‖` (`MeasureTheory.eLpNorm_const_of_isProbabilityMeasure`).
+Under a probability measure the factor $`\mu(X)^{1/p}` is $`1`, so a constant $`c` has $`L^p(\mu)`
+seminorm $`\|c\|` ({forward}`MeasureTheory.eLpNorm_const_of_isProbabilityMeasure`).
 
-Applied to `‖c‖ - A`, this is the averaging step that turns an almost-everywhere oscillation bound
-`dist c (u y) ≤ A` with respect to a nonzero measure `μ` into a bound on `‖c‖`: if `u` has finite
-`Lᵖ(μ)` seminorm, then `‖c‖ ≤ A + ‖u‖_{Lᵖ(μ)} / μ(X)^{1/p}`
-(`MeasureTheory.norm_le_add_toReal_eLpNorm_div_of_ae_dist_le`).
+Applied to $`\|c\| - A`, this is the averaging step that turns an almost-everywhere oscillation
+bound $`\operatorname{dist}(c, u(y)) \le A` with respect to a nonzero measure $`\mu` into a bound on
+$`\|c\|`: if $`u` has finite $`L^p(\mu)` seminorm, then
+$`\|c\| \le A + \|u\|_{L^p(\mu)} / \mu(X)^{1/p}`
+({forward}`MeasureTheory.norm_le_add_toReal_eLpNorm_div_of_ae_dist_le`).
 
-Restricting to a singleton `{y}`, on which `u` is the constant `u y`, gives the pointwise bound
-`‖u y‖ μ({y})^{1/p} ≤ ‖u‖_{Lᵖ(μ)}` for `p ≠ 0, ∞`
-(`MeasureTheory.enorm_mul_measure_singleton_rpow_le_eLpNorm`). It controls the values of `u` at
-the atoms of `μ`, such as the points of a finite discrete space.
+Restricting to a singleton $`\{y\}`, on which $`u` is the constant $`u(y)`, gives the pointwise
+bound $`\|u(y)\| \, \mu(\{y\})^{1/p} \le \|u\|_{L^p(\mu)}` for $`p \ne 0, \infty`
+({forward}`MeasureTheory.enorm_mul_measure_singleton_rpow_le_eLpNorm`). It controls the values of
+$`u` at the atoms of $`\mu`, such as the points of a finite discrete space.
 
-For a planar disc `B(x, r) ⊆ ℂ` of radius `r > 0`, whose area `π r²` is at least `r²`, if `u` has
-finite `Lᵖ(B(x, r))` seminorm and `t ≤ ‖u y‖` almost everywhere on `B(x, r)`, then
-`t ≤ r^{-2/p} ‖u‖_{Lᵖ(B(x, r))}` (`Complex.le_rpow_neg_mul_toReal_eLpNorm_restrict_ball_of_ae_le`).
+For a planar disc $`B(x, r) \subseteq \mathbb{C}` of radius $`r > 0`, whose area $`\pi r^2` is at
+least $`r^2`, if $`u` has finite $`L^p(B(x, r))` seminorm and $`t \le \|u y\|` almost everywhere on
+$`B(x, r)`, then $`t \le r^{-2/p} \|u\|_{L^p(B(x, r))}`
+({forward}`Complex.le_rpow_neg_mul_toReal_eLpNorm_restrict_ball_of_ae_le`).
 -/
 
 public section
@@ -45,16 +50,16 @@ namespace MeasureTheory
 
 variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [SeminormedAddCommGroup F] {p : ℝ≥0∞}
 
-/-- **A constant under a probability measure.** For `p ≠ 0`, a constant function has `Lᵖ(μ)`
-seminorm equal to the norm of its value when `μ` is a probability measure. -/
+/-- *A constant under a probability measure.* For $`p \ne 0`, a constant function has $`L^p(\mu)`
+seminorm equal to the norm of its value when {lean}`μ` is a probability measure. -/
 @[simp]
 theorem eLpNorm_const_of_isProbabilityMeasure {E : Type*} [TopologicalSpace E] [ENorm E]
     [IsProbabilityMeasure μ] (c : E) (hp : p ≠ 0) : eLpNorm (fun _ : X ↦ c) p μ = ‖c‖ₑ := by
   rw [eLpNorm_const c hp (IsProbabilityMeasure.ne_zero μ), measure_univ, ENNReal.one_rpow, mul_one]
 
-/-- **A constant bounded by `‖u‖` almost everywhere.** Let `p ≠ 0`, let `μ` be a nonzero
-measure and let `u` have finite `Lᵖ(μ)` seminorm. If `t ≤ ‖u y‖` for almost every `y`, then
-`t ≤ ‖u‖_{Lᵖ(μ)} / μ(X)^{1/p}`. -/
+/-- *A constant bounded by $`\|u\|` almost everywhere.* Let $`p \ne 0`, let {lean}`μ` be a nonzero
+measure and let {lean}`u` have finite $`L^p(\mu)` seminorm. If $`t \le \|u y\|` for almost every
+$`y`, then $`t \le \|u\|_{L^p(\mu)} / \mu(X)^{1/p}`. -/
 theorem le_toReal_eLpNorm_div_of_ae_le (hp : p ≠ 0) (h0 : μ ≠ 0)
     {u : X → F} (hu : eLpNorm u p μ ≠ ∞) {t : ℝ} (h : ∀ᵐ y ∂μ, t ≤ ‖u y‖) :
     t ≤ (eLpNorm u p μ).toReal / (μ Set.univ).toReal ^ (1 / p.toReal) := by
@@ -77,9 +82,10 @@ theorem le_toReal_eLpNorm_div_of_ae_le (hp : p ≠ 0) (h0 : μ ≠ 0)
   rw [ENNReal.toReal_rpow, le_div_iff₀ hpos]
   exact hreal
 
-/-- **Norm bound from an almost-everywhere oscillation bound.** Let `p ≠ 0`, let `μ` be a nonzero
-measure, and let `u` have finite `Lᵖ(μ)` seminorm. If `dist c (u y) ≤ A` for almost every `y`,
-then `‖c‖ ≤ A + ‖u‖_{Lᵖ(μ)} / μ(X)^{1/p}`. -/
+/-- *Norm bound from an almost-everywhere oscillation bound.* Let $`p \ne 0`, let {lean}`μ` be a
+nonzero measure, and let {lean}`u` have finite $`L^p(\mu)` seminorm. If
+$`\operatorname{dist}(c, u(y)) \le A` for almost every $`y`, then
+$`\|c\| \le A + \|u\|_{L^p(\mu)} / \mu(X)^{1/p}`. -/
 theorem norm_le_add_toReal_eLpNorm_div_of_ae_dist_le (hp : p ≠ 0) (h0 : μ ≠ 0)
     {u : X → F} (hu : eLpNorm u p μ ≠ ∞) {c : F} {A : ℝ} (h : ∀ᵐ y ∂μ, dist c (u y) ≤ A) :
     ‖c‖ ≤ A + (eLpNorm u p μ).toReal / (μ Set.univ).toReal ^ (1 / p.toReal) := by
@@ -89,8 +95,9 @@ theorem norm_le_add_toReal_eLpNorm_div_of_ae_dist_le (hp : p ≠ 0) (h0 : μ ≠
       linarith [norm_sub_norm_le c (u y)]
   linarith [le_toReal_eLpNorm_div_of_ae_le hp h0 hu hbound]
 
-/-- **The value at a point is bounded by the `Lᵖ` seminorm.** For `p ≠ 0, ∞` and a point `y` of a
-space with measurable singletons, `‖u y‖ μ({y})^{1/p} ≤ ‖u‖_{Lᵖ(μ)}`. -/
+/-- *The value at a point is bounded by the $`L^p` seminorm.* For $`p \ne 0, \infty` and a point
+{lean}`y` of a space with measurable singletons,
+$`\|u(y)\| \, \mu(\{y\})^{1/p} \le \|u\|_{L^p(\mu)}`. -/
 theorem enorm_mul_measure_singleton_rpow_le_eLpNorm [MeasurableSingletonClass X] (hp : p ≠ 0)
     (hp_top : p ≠ ∞) (u : X → F) (y : X) :
     ‖u y‖ₑ * μ {y} ^ (1 / p.toReal) ≤ eLpNorm u p μ :=
@@ -107,9 +114,9 @@ namespace Complex
 
 open MeasureTheory
 
-/-- **Averaging over a planar disc.** If `p ≠ 0`, `u` has finite `Lᵖ(B(x, r))` seminorm and
-`t ≤ ‖u y‖` for almost every `y ∈ B(x, r)`, then `t ≤ r^{-2/p} ‖u‖_{Lᵖ(B(x, r))}`, as the
-area of `B(x, r)` is at least `r ^ 2`. -/
+/-- *Averaging over a planar disc.* If $`p \ne 0`, {lean}`u` has finite $`L^p(B(x, r))` seminorm and
+$`t \le \|u y\|` for almost every $`y \in B(x, r)`, then $`t \le r^{-2/p} \|u\|_{L^p(B(x, r))}`, as
+the area of $`B(x, r)` is at least $`r^2`. -/
 theorem le_rpow_neg_mul_toReal_eLpNorm_restrict_ball_of_ae_le {F : Type*} [SeminormedAddCommGroup F]
     {p : ℝ≥0∞} (hp : p ≠ 0) {u : ℂ → F} {x : ℂ} {r t : ℝ} (hr : 0 < r)
     (hu : eLpNorm u p (volume.restrict (ball x r)) ≠ ∞)

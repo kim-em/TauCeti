@@ -10,13 +10,15 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.Algebra.Module.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
 
+set_option doc.verso true
+
 /-!
 # Deleting a summand by reflection
 
-If a measure-preserving map fixes `f` and negates `g` almost everywhere, averaging `f + g`
-with its composition by that map recovers `f`. The triangle inequality therefore gives
-`eLpNorm f p μ ≤ eLpNorm (f + g) p μ` for every `1 ≤ p`, including infinity.
-This applies to deleting an independent symmetric component from a Gaussian sum.
+If a measure-preserving map fixes $`f` and negates $`g` almost everywhere, averaging $`f + g` with
+its composition by that map recovers $`f`. The triangle inequality therefore gives
+$`\operatorname{eLpNorm}(f, p, \mu) \le \operatorname{eLpNorm}(f + g, p, \mu)` for every $`1 \le p`,
+including infinity. This applies to deleting an independent symmetric component from a Gaussian sum.
 -/
 
 public section
@@ -27,7 +29,7 @@ open scoped ENNReal
 namespace TauCeti
 
 /-- Deleting a summand that changes sign under a measure-preserving symmetry cannot increase
-an `Lᵖ` seminorm, for `1 ≤ p`, if the retained summand is fixed by that symmetry almost
+an $`L^p` seminorm, for $`1 \le p`, if the retained summand is fixed by that symmetry almost
 everywhere. Neither summand needs to be measurable. -/
 theorem eLpNorm_le_eLpNorm_add_of_measurePreserving {α E : Type*} [MeasurableSpace α]
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure α} {p : ℝ≥0∞}

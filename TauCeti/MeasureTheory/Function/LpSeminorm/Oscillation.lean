@@ -11,36 +11,40 @@ public import TauCeti.Analysis.Normed.Group.Basic
 public import TauCeti.Topology.Connected.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` oscillation on a preconnected space from local oscillation
+# $`L^p` oscillation on a preconnected space from local oscillation
 
-Let `μ` be a finite measure on a preconnected space `X` that charges every nonempty open set, and
-let `V i`, `i ∈ t`, be finitely many open sets covering `X`. Suppose a function `f` deviates little
-from some constant on each `V i`: `‖f - a i‖_{Lᵖ(V i)} ≤ C i * G`. Then `f` deviates little from a
-single constant on all of `X`: `‖f - c‖_{Lᵖ(X)} ≤ K * G`, where the constant `K` depends only on
-the cover, the measure, `p` and the local constants `C i`, and not on `f`, the local constants
-`a i` or the bound `G` (`TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`).
+Let $`\mu` be a finite measure on a preconnected space $`X` that charges every nonempty open set,
+and let $`V(i)`, $`i \in t`, be finitely many open sets covering $`X`. Suppose a function $`f`
+deviates little from some constant on each $`V(i)`: $`\|f - a(i)\|_{L^p(V(i))} \le C(i) \cdot G`.
+Then $`f` deviates little from a single constant on all of $`X`:
+$`\|f - c\|_{L^p(X)} \le K \cdot G`, where the constant $`K` depends only on the cover, the measure,
+$`p` and the local constants $`C(i)`, and not on $`f`, the local constants $`a(i)` or the bound $`G`
+({forward}`TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`).
 
 This is the chaining step that turns a local Poincaré inequality into a global one on a connected
 domain or a closed connected manifold. On the overlap of two pieces both local constants
-approximate `f`, so they differ by at most a fixed multiple of `G`, because the overlap is a
+approximate $`f`, so they differ by at most a fixed multiple of $`G`, because the overlap is a
 nonempty open set and so has positive measure. Connectedness joins every piece to a fixed one by
 a chain of overlapping pieces, and there are finitely many pieces.
 
-Connectedness cannot be dropped: on a disjoint union of two open sets the function equal to `0`
-on one and `1` on the other is constant on each piece but not close to any single constant.
+Connectedness cannot be dropped: on a disjoint union of two open sets the function equal to $`0`
+on one and $`1` on the other is constant on each piece but not close to any single constant.
 
 ## Main results
 
-* `TauCeti.enorm_sub_le_div_of_eLpNorm_restrict_sub_le`: two constants approximating `f` in `Lᵖ`
-  on overlapping sets are close.
-* `TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`: local `Lᵖ` closeness to constants on a
-  finite open cover of a preconnected space gives global closeness to one constant.
+* {forward}`TauCeti.enorm_sub_le_div_of_eLpNorm_restrict_sub_le`: two constants approximating $`f`
+  in $`L^p` on overlapping sets are close.
+* {forward}`TauCeti.exists_eLpNorm_sub_const_le_of_isOpen_cover`: local $`L^p` closeness to
+  constants on a finite open cover of a preconnected space gives global closeness to one constant.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), §7.8.
 -/
 
@@ -55,9 +59,9 @@ variable {X F : Type*} [TopologicalSpace X] [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup F] {p : ℝ≥0∞}
 
 omit [TopologicalSpace X] in
-/-- **Constants approximating `f` on overlapping sets are close.** If `‖f - a‖_{Lᵖ(U)} ≤ A` and
-`‖f - b‖_{Lᵖ(W)} ≤ B`, and the overlap `U ∩ W` has positive finite measure, then
-`‖b - a‖ ≤ (A + B) / μ (U ∩ W) ^ (1 / p)`. -/
+/-- *Constants approximating {lean}`f` on overlapping sets are close.* If
+$`\|f - a\|_{L^p(U)} \le A` and $`\|f - b\|_{L^p(W)} \le B`, and the overlap $`U \cap W` has
+positive finite measure, then $`\|b - a\| \le (A + B) / \mu (U \cap W)^{1 / p}`. -/
 theorem enorm_sub_le_div_of_eLpNorm_restrict_sub_le (hp : 1 ≤ p) {U W : Set X}
     (h0 : μ (U ∩ W) ≠ 0) (htop : μ (U ∩ W) ≠ ∞) {f : X → F} {a b : F} {A B : ℝ≥0∞}
     (ha : eLpNorm (fun x ↦ f x - a) p (μ.restrict U) ≤ A)
@@ -86,7 +90,8 @@ theorem enorm_sub_le_div_of_eLpNorm_restrict_sub_le (hp : 1 ≤ p) {U W : Set X}
         · exact (eLpNorm_mono_measure _ (Measure.restrict_mono inter_subset_right le_rfl)).trans hb
 
 omit [TopologicalSpace X] in
-/-- **Moving the constant.** `‖f - a‖_{Lᵖ(U)} ≤ ‖f - b‖_{Lᵖ(U)} + ‖b - a‖ * μ U ^ (1 / p)`. -/
+/-- *Moving the constant.*
+$`\|f - a\|_{L^p(U)} \le \|f - b\|_{L^p(U)} + \|b - a\| \cdot \mu(U)^{1 / p}`. -/
 theorem eLpNorm_restrict_sub_le_add_enorm_mul (hp : 1 ≤ p) {U : Set X} {f : X → F} {a b : F} :
     eLpNorm (fun x ↦ f x - a) p (μ.restrict U) ≤
       eLpNorm (fun x ↦ f x - b) p (μ.restrict U) + ‖b - a‖ₑ * μ U ^ (1 / p.toReal) := by
@@ -105,11 +110,13 @@ theorem eLpNorm_restrict_sub_le_add_enorm_mul (hp : 1 ≤ p) {U : Set X} {f : X 
           eLpNorm (fun _ ↦ b - a) p (μ.restrict U) := eLpNorm_add_le hp
     _ = _ := by rw [hconst]
 
-/-- **Local `Lᵖ` closeness to constants on a connected cover gives global closeness.** Let `μ` be
-a finite measure on a preconnected space, positive on nonempty open sets, and let `V i`, `i ∈ t`,
-be finitely many open sets covering the space. For constants `C i` there is a constant `K` such
-that whenever `‖f - a i‖_{Lᵖ(V i)} ≤ C i * G` for every `i ∈ t`, some constant `c` satisfies
-`‖f - c‖_{Lᵖ} ≤ K * G`. The constant `K` does not depend on `f`, `a` or `G`. -/
+/-- *Local $`L^p` closeness to constants on a connected cover gives global closeness.* Let {lean}`μ`
+be a finite measure on a preconnected space, positive on nonempty open sets, and let $`V(i)`,
+$`i \in t`, be finitely many open sets covering the space. For constants $`C(i)` there is a constant
+$`K` such that whenever $`\|f - a(i)\|_{L^p(V(i))} \le C(i) \cdot G` for every $`i \in t`, some
+constant $`c` satisfies $`\|f - c\|_{L^p} \le K \cdot G`. The constant $`K` does not depend on $`f`,
+$`a` or $`G`.
+-/
 theorem exists_eLpNorm_sub_const_le_of_isOpen_cover [PreconnectedSpace X] [IsFiniteMeasure μ]
     [μ.IsOpenPosMeasure] (hp : 1 ≤ p) {ι : Type*} (t : Finset ι) {V : ι → Set X}
     (hV : ∀ i ∈ t, IsOpen (V i)) (hcover : ∀ x, ∃ i ∈ t, x ∈ V i) (C : ι → ℝ≥0) :

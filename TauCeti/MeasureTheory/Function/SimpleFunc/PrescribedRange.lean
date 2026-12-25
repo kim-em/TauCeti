@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
 
+set_option doc.verso true
+
 /-!
 # Simple function approximation from a dense range
 
 A simple function of finite measure support can be approximated in every Bochner seminorm by
 postcomposing simple functions with a prescribed dense-range map. The preimages can be chosen to
-vanish off the original support, so the same approximation works in both `L¹` and `Lᵖ`.
+vanish off the original support, so the same approximation works in both $`L^1` and $`L^p`.
 -/
 
 public section
@@ -25,7 +27,7 @@ namespace MeasureTheory.SimpleFunc
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- A simple function of finite measure support can be approximated in all `Lᵖ` seminorms at once
+/-- A simple function of finite measure support can be approximated in all $`L^p` seminorms at once
 by mapping simple functions through a zero-preserving map with dense range. The approximants
 before applying the map are supported within the support of the original function. -/
 theorem exists_seq_map_tendsto_eLpNorm_sub {E F : Type*} [Zero E]

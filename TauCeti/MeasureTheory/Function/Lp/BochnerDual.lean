@@ -13,65 +13,73 @@ public import TauCeti.MeasureTheory.Function.Lp.Linfty.Sigma
 import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral pairing between Bochner spaces
 
-For Hölder conjugate exponents `1 ≤ p, q ≤ ∞` and a normed space `X`, the integral pairing
-`⟨f, g⟩ = ∫ g s (f s) dμ` of `f ∈ Lᵖ(μ; X)` with `g ∈ L^q(μ; X⋆)` gives the canonical contraction
+For Hölder conjugate exponents $`1 \le p, q \le \infty` and a normed space $`X`, the integral
+pairing $`\langle f, g\rangle = \int g(s)(f(s))\, d\mu` of $`f \in L^p(\mu; X)` with
+$`g \in L^q(\mu; X^\star)` gives the canonical contraction
 
-`TauCeti.bochnerDualMap 𝕜 X μ p q : L^q(μ; X⋆) →L[𝕜] (Lᵖ(μ; X))⋆`,
+{name}`TauCeti.bochnerDualMap` (with explicit arguments $`\mathbb{k}, X, \mu, p, q`), a continuous
+$`\mathbb{k}`-linear map $`L^q(\mu; X^\star) \to (L^p(\mu; X))^\star`,
 
-defined with its evaluation and naturality lemmas in `TauCeti.MeasureTheory.Function.Holder`.
-This file computes norms through this pairing, for `𝕜 = ℝ` or `ℂ`.
+defined with its evaluation and naturality lemmas in
+{module}`TauCeti.MeasureTheory.Function.Holder`. This file computes norms through this pairing, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`.
 
-* `TauCeti.norm_bochnerDualMap_of_ne_top` and `TauCeti.norm_bochnerDualMap`: the map is an
-  isometry when `q < ∞`, on an arbitrary measure space, and for all conjugate exponents on a
-  σ-finite measure space. In particular its range is closed.
-* `TauCeti.norm_bochnerDualMap_of_ne_one_or_sigmaFinite` and
-  `TauCeti.isometry_bochnerDualMap_of_ne_one_or_sigmaFinite`: both cases at once, under the
-  hypothesis `p ≠ 1 ∨ SigmaFinite μ`.
-* `TauCeti.norm_bochnerDualMap_one`, `TauCeti.isometry_bochnerDualMap_one` and
-  `TauCeti.isClosed_range_bochnerDualMap_one`: at `p = 1`, `q = ∞`, the map is isometric, with
-  closed range, on the whole native space `L∞(μ; X⋆)` when `μ` is semifinite: every measurable
-  set of nonzero measure contains a measurable subset of finite nonzero measure.
-* `TauCeti.norm_bochnerDualMap_linftySigma`,
-  `TauCeti.isometry_bochnerDualMap_comp_subtypeL_linftySigma` and
-  `TauCeti.isClosed_range_bochnerDualMap_comp_subtypeL_linftySigma`: at `p = 1`, `q = ∞`, the map
-  is isometric, with closed range, on an arbitrary measure space when restricted to the
-  support-restricted space `TauCeti.linftySigma`.
-* `TauCeti.norm_le_of_dual_pairing_bound_of_ne_top`,
-  `TauCeti.norm_le_of_dual_pairing_bound_of_semifinite` and `TauCeti.norm_le_of_dual_pairing_bound`:
-  conversely, the functions in `L^q(μ; X⋆)` norm `Lᵖ(μ; X)`, when `p < ∞` on an arbitrary measure
-  space and for all conjugate exponents on a semifinite, in particular on a σ-finite, measure
-  space.
-* `TauCeti.norm_le_of_dual_pairing_bound_linftySigma` and
-  `TauCeti.norm_le_of_linftySigma_pairing_bound`: on an arbitrary measure space, `L¹(μ; X⋆)`
-  norms `TauCeti.linftySigma 𝕜 X μ`, and `TauCeti.linftySigma 𝕜 X⋆ μ` norms `L¹(μ; X)`.
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_simpleFunc_le`:
-  on a σ-finite measure space the integrable simple functions with values in `X` norm
-  `L^q(μ; X⋆)`, for all conjugate exponents, also for functions not known to lie in `L^q`.
-* `TauCeti.bochnerDualMap_inclusionInDoubleDual_compLp_apply`: pairing `g` with `f` is pairing
-  the bidual image of `f` with `g`.
+* {forward}`TauCeti.norm_bochnerDualMap_of_ne_top` and {forward}`TauCeti.norm_bochnerDualMap`: the
+  map is an isometry when $`q < \infty`, on an arbitrary measure space, and for all conjugate
+  exponents on a σ-finite measure space. In particular its range is closed.
+* {forward}`TauCeti.norm_bochnerDualMap_of_ne_one_or_sigmaFinite` and
+  {forward}`TauCeti.isometry_bochnerDualMap_of_ne_one_or_sigmaFinite`: both cases at once, under the
+  hypothesis {forward_lean (ns := MeasureTheory.AEStronglyMeasurable)}`p ≠ 1 ∨ SigmaFinite μ`.
+* {forward}`TauCeti.norm_bochnerDualMap_one`, {forward}`TauCeti.isometry_bochnerDualMap_one` and
+  {forward}`TauCeti.isClosed_range_bochnerDualMap_one`: at $`p = 1`, $`q = \infty`, the map is
+  isometric, with closed range, on the whole native space $`L^\infty(\mu; X^\star)` when $`\mu` is
+  semifinite: every measurable set of nonzero measure contains a measurable subset of finite nonzero
+  measure.
+* {forward}`TauCeti.norm_bochnerDualMap_linftySigma`,
+  {forward}`TauCeti.isometry_bochnerDualMap_comp_subtypeL_linftySigma` and
+  {forward}`TauCeti.isClosed_range_bochnerDualMap_comp_subtypeL_linftySigma`: at $`p = 1`,
+  $`q = \infty`, the map is isometric, with closed range, on an arbitrary measure space when
+  restricted to the support-restricted space {name}`TauCeti.linftySigma`.
+* {forward}`TauCeti.norm_le_of_dual_pairing_bound_of_ne_top`,
+  {forward}`TauCeti.norm_le_of_dual_pairing_bound_of_semifinite` and
+  {forward}`TauCeti.norm_le_of_dual_pairing_bound`: conversely, the functions in
+  $`L^q(\mu; X^\star)` norm $`L^p(\mu; X)`, when $`p < \infty` on an arbitrary measure space and for
+  all conjugate exponents on a semifinite, in particular on a σ-finite, measure space.
+* {forward}`TauCeti.norm_le_of_dual_pairing_bound_linftySigma` and
+  {forward}`TauCeti.norm_le_of_linftySigma_pairing_bound`: on an arbitrary measure space,
+  $`L^1(\mu; X^\star)` norms {name}`TauCeti.linftySigma` 𝕜 X μ, and {name}`TauCeti.linftySigma` 𝕜 X⋆
+  μ norms $`L^1(\mu; X)`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_simpleFunc_le`:
+  on a σ-finite measure space the integrable simple functions with values in $`X` norm
+  $`L^q(\mu; X^\star)`, for all conjugate exponents, also for functions not known to lie in $`L^q`.
+* {forward}`TauCeti.bochnerDualMap_inclusionInDoubleDual_compLp_apply`: pairing $`g` with $`f` is
+  pairing the bidual image of $`f` with $`g`.
 
 ## Implementation notes
 
-The isometry theorems reduce to the scalar norming theorems for `Lᵖ(μ)` against simple test
-functions, such as `MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`. The strongly
-measurable almost norming vectors of
-`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_almost_norming` turn `g` into the
-scalar function `s ↦ g s (x s)`, whose `L^q` norm is almost that of `g` and is normed by the scalar
-test functions `φ` through the vector test functions `φ • x`. The norming statements are the
-isometry theorems for `X⋆` with the exponents exchanged, applied to the image of `f` in
-`Lᵖ(μ; X⋆⋆)` under the isometric embedding into the bidual
-(`TauCeti.bochnerDualMap_inclusionInDoubleDual_compLp_apply`). To test `f ∈ L¹(μ; X)` against
-`TauCeti.linftySigma`, a test function in `L∞(μ; X⋆)` is cut down, by
-`MeasureTheory.Lp.indicatorMultiplication`, to a measurable set on which `μ` is σ-finite and off
-which `f` vanishes.
+The isometry theorems reduce to the scalar norming theorems for $`L^p(\mu)` against simple test
+functions, such as {name}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`. The
+strongly measurable almost norming vectors of
+{name}`MeasureTheory.AEStronglyMeasurable.exists_stronglyMeasurable_almost_norming` turn $`g` into
+the scalar function $`s \mapsto g(s)(x(s))`, whose $`L^q` norm is almost that of $`g` and is normed
+by the scalar test functions $`\varphi` through the vector test functions $`\varphi \cdot x`. The
+norming statements are the isometry theorems for $`X^\star` with the exponents exchanged, applied to
+the image of $`f` in $`L^p(\mu; X^{\star\star})` under the isometric embedding into the bidual
+({forward}`TauCeti.bochnerDualMap_inclusionInDoubleDual_compLp_apply`). To test $`f \in L^1(\mu; X)`
+against {name}`TauCeti.linftySigma`, a test function in $`L^\infty(\mu; X^\star)` is cut down, by
+{name}`MeasureTheory.Lp.indicatorMultiplication`, to a measurable set on which $`\mu` is σ-finite
+and off which $`f` vanishes.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Proposition 1.3.1.
 -/
 
@@ -89,9 +97,10 @@ variable {𝕜 S X : Type*} [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [q.HolderConjugate p]
 
-/-- Pairing `g ∈ L^q(μ; X⋆)` with `f ∈ Lᵖ(μ; X)` is pairing the image of `f` in `Lᵖ(μ; X⋆⋆)`
-under the embedding into the bidual with `g`. (The named arguments of `compLp` only help the
-elaborator to unify the instances on the bidual.) -/
+/-- Pairing $`g \in L^q(\mu; X^\star)` with $`f \in L^p(\mu; X)` is pairing the image of {lean}`f`
+in $`L^p(\mu; X^{\star\star})` under the embedding into the bidual with {lean}`g`. (The named
+arguments of {name}`ContinuousLinearMap.compLp` only help the elaborator to unify the instances on
+the bidual.) -/
 theorem bochnerDualMap_inclusionInDoubleDual_compLp_apply (f : Lp X p μ)
     (g : Lp (StrongDual 𝕜 X) q μ) :
     bochnerDualMap 𝕜 (StrongDual 𝕜 X) μ q p (ContinuousLinearMap.compLp (𝕜' := 𝕜)
@@ -111,16 +120,16 @@ variable {𝕜 S X : Type*} [RCLike 𝕜] [MeasurableSpace S] {μ : Measure S}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [q.HolderConjugate p]
 
-/-- The scalar norming principle for `h ∈ L^r(μ)` against simple test functions in the conjugate
-`L^{r'}(μ)`, in the form supplied by
-`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le` and its variants. -/
+/-- The scalar norming principle for $`h \in L^r(\mu)` against simple test functions in the
+conjugate $`L^{r'}(\mu)`, in the form supplied by
+{name}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le` and its variants. -/
 private def ScalarNorming (μ : Measure S) (r r' : ℝ≥0∞) (h : S → 𝕜) : Prop :=
   ∀ C : ℝ≥0∞, (∀ φ : SimpleFunc S 𝕜, MemLp φ r' μ → ‖∫ s, h s * φ s ∂μ‖ₑ ≤ C * eLpNorm φ r' μ) →
     eLpNorm h r μ ≤ C
 
-/-- The core of the isometry theorems for `bochnerDualMap`: if the scalar norming principle for
-`L^q(μ)` holds for scalar functions dominated by `‖g‖`, then the functional
-`f ↦ ∫ g s (f s) dμ` has norm `‖g‖_q`. -/
+/-- The core of the isometry theorems for {name}`bochnerDualMap`: if the scalar norming principle
+for $`L^q(\mu)` holds for scalar functions dominated by $`\|g\|`, then the functional
+$`f \mapsto \int g(s)(f(s))\, d\mu` has norm $`\|g\|_q`. -/
 private theorem norm_bochnerDualMap_of_scalarNorming (g : Lp (StrongDual 𝕜 X) q μ)
     (hnorm : ∀ h : S → 𝕜, MemLp h q μ → (∀ᵐ s ∂μ, ‖h s‖ ≤ ‖g s‖) → ScalarNorming μ q p h) :
     ‖bochnerDualMap 𝕜 X μ p q g‖ = ‖g‖ := by
@@ -150,40 +159,42 @@ private theorem norm_bochnerDualMap_of_scalarNorming (g : Lp (StrongDual 𝕜 X)
     _ ≤ ‖Λ‖ₑ * ‖hf.toLp fun s ↦ φ s • x s‖ₑ := Λ.le_opENorm _
     _ ≤ ‖Λ‖ₑ * eLpNorm φ p μ := by rw [Lp.eNorm_toLp hf]; gcongr; exact eLpNorm_mono hm hφx
 
-/-- **The Bochner integral pairing is an isometry for `q < ∞`.** On an arbitrary measure space, for
-Hölder conjugate exponents `p` and `q` with `q < ∞`, the functional `f ↦ ∫ g s (f s) dμ` on
-`Lᵖ(μ; X)` has norm `‖g‖_q` for every `g ∈ L^q(μ; X⋆)`. -/
+/-- *The Bochner integral pairing is an isometry for $`q < \infty`.* On an arbitrary measure space,
+for Hölder conjugate exponents {lean}`p` and {lean}`q` with $`q < \infty`, the functional
+$`f \mapsto \int g(s)(f(s))\, d\mu` on $`L^p(\mu; X)` has norm $`\|g\|_q` for every
+$`g \in L^q(\mu; X^\star)`. -/
 @[simp]
 theorem norm_bochnerDualMap_of_ne_top (hq : q ≠ ∞) (g : Lp (StrongDual 𝕜 X) q μ) :
     ‖bochnerDualMap 𝕜 X μ p q g‖ = ‖g‖ :=
   norm_bochnerDualMap_of_scalarNorming g fun _ hh _ _ htest ↦
     hh.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top hq htest
 
-/-- **The Bochner integral pairing is an isometry.** On a σ-finite measure space, for all Hölder
-conjugate exponents `p` and `q`, the functional `f ↦ ∫ g s (f s) dμ` on `Lᵖ(μ; X)` has norm
-`‖g‖_q` for every `g ∈ L^q(μ; X⋆)`. -/
+/-- *The Bochner integral pairing is an isometry.* On a σ-finite measure space, for all Hölder
+conjugate exponents {lean}`p` and {lean}`q`, the functional $`f \mapsto \int g(s)(f(s))\, d\mu` on
+$`L^p(\mu; X)` has norm $`\|g\|_q` for every $`g \in L^q(\mu; X^\star)`. -/
 @[simp]
 theorem norm_bochnerDualMap [SigmaFinite μ] (g : Lp (StrongDual 𝕜 X) q μ) :
     ‖bochnerDualMap 𝕜 X μ p q g‖ = ‖g‖ :=
   norm_bochnerDualMap_of_scalarNorming g fun _ hh _ _ htest ↦
     hh.eLpNorm_le_of_forall_enorm_integral_mul_le htest
 
-/-- **The Bochner integral pairing is an isometry if `p ≠ 1` or `μ` is σ-finite.** This combines
-`TauCeti.norm_bochnerDualMap_of_ne_top` (for `p ≠ 1`, that is, `q < ∞`) and
-`TauCeti.norm_bochnerDualMap`. -/
+/-- *The Bochner integral pairing is an isometry if $`p \ne 1` or {lean}`μ` is σ-finite.* This
+combines {name}`TauCeti.norm_bochnerDualMap_of_ne_top` (for $`p \ne 1`, that is, $`q < \infty`) and
+{name}`TauCeti.norm_bochnerDualMap`. -/
 theorem norm_bochnerDualMap_of_ne_one_or_sigmaFinite (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (g : Lp (StrongDual 𝕜 X) q μ) : ‖bochnerDualMap 𝕜 X μ p q g‖ = ‖g‖ := by
   rcases hμ with hp1 | _
   · exact norm_bochnerDualMap_of_ne_top ((ENNReal.HolderConjugate.ne_top_iff_ne_one q p).2 hp1) g
   · exact norm_bochnerDualMap g
 
-/-- **The integral pairing on the support-restricted infinity space.** On an arbitrary measure
-space, the functional `f ↦ ∫ g s (f s) dμ` on `L¹(μ; X)` has norm `‖g‖_∞` for every `g` in the
-support-restricted space `L∞_σ(μ; X⋆) = TauCeti.linftySigma 𝕜 X⋆ μ`. For the whole native space
-`L∞(μ; X⋆)` this fails when `X⋆` is nontrivial and `μ` has a measurable set `t` of infinite
-measure with no measurable subset of finite positive measure: every integrable function vanishes
-almost everywhere on `t`, so the class of `1_t x'` for a nonzero constant `x' ∈ X⋆` is a nonzero
-element of the kernel. -/
+/-- *The integral pairing on the support-restricted infinity space.* On an arbitrary measure space,
+the functional $`f \mapsto \int g(s)(f(s))\, d\mu` on $`L^1(\mu; X)` has norm $`\|g\|_{\infty}` for
+every {lean}`g` in the support-restricted space $`L^\infty_\sigma(\mu; X^\star)` =
+{name}`TauCeti.linftySigma` 𝕜 X⋆ μ. For the whole native space $`L^\infty(\mu; X^\star)` this fails
+when $`X^\star` is nontrivial and {lean}`μ` has a measurable set $`t` of infinite measure with no
+measurable subset of finite positive measure: every integrable function vanishes almost everywhere
+on $`t`, so the class of $`1_t x'` for a nonzero constant $`x' \in X^\star` is a nonzero element of
+the kernel. -/
 @[simp]
 theorem norm_bochnerDualMap_linftySigma (g : linftySigma 𝕜 (StrongDual 𝕜 X) μ) :
     ‖bochnerDualMap 𝕜 X μ 1 ∞ (g : Lp (StrongDual 𝕜 X) ∞ μ)‖ = ‖g‖ := by
@@ -196,14 +207,14 @@ theorem norm_bochnerDualMap_linftySigma (g : linftySigma 𝕜 (StrongDual 𝕜 X
   filter_upwards [ae_restrict_of_ae hle, hvan] with s h1 h2
   simpa [h2] using h1
 
-/-- **The integral pairing at `p = 1` on a semifinite measure space.** Let `μ` be semifinite, in
-the sense that every measurable set of nonzero measure contains a measurable subset of finite
-nonzero measure. Then the functional `f ↦ ∫ g s (f s) dμ` on `L¹(μ; X)` has norm `‖g‖_∞` for every
-`g` in the whole native space `L∞(μ; X⋆)`.
+/-- *The integral pairing at $`p = 1` on a semifinite measure space.* Let {lean}`μ` be semifinite,
+in the sense that every measurable set of nonzero measure contains a measurable subset of finite
+nonzero measure. Then the functional $`f \mapsto \int g(s)(f(s))\, d\mu` on $`L^1(\mu; X)` has norm
+$`\|g\|_{\infty}` for every {lean}`g` in the whole native space $`L^\infty(\mu; X^\star)`.
 
-Semifiniteness is what is needed here: if a measurable set `t` of infinite measure has no
-measurable subset of finite positive measure, the class of `1_t x'` for a nonzero `x' ∈ X⋆` pairs
-to zero with all of `L¹(μ; X)`. -/
+Semifiniteness is what is needed here: if a measurable set $`t` of infinite measure has no
+measurable subset of finite positive measure, the class of $`1_t x'` for a nonzero $`x' \in X^\star`
+pairs to zero with all of $`L^1(\mu; X)`. -/
 theorem norm_bochnerDualMap_one
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞)
     (g : Lp (StrongDual 𝕜 X) ∞ μ) :
@@ -211,7 +222,7 @@ theorem norm_bochnerDualMap_one
   norm_bochnerDualMap_of_scalarNorming g fun _ hh _ _ htest ↦
     hh.aestronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_semifinite hμ htest
 
-/-- On an arbitrary measure space, the integral pairing is an isometry for `q < ∞`. -/
+/-- On an arbitrary measure space, the integral pairing is an isometry for $`q < \infty`. -/
 theorem isometry_bochnerDualMap_of_ne_top (hq : q ≠ ∞) :
     Isometry (bochnerDualMap 𝕜 X μ p q) :=
   AddMonoidHomClass.isometry_of_norm _ (norm_bochnerDualMap_of_ne_top hq)
@@ -220,27 +231,28 @@ theorem isometry_bochnerDualMap_of_ne_top (hq : q ≠ ∞) :
 theorem isometry_bochnerDualMap [SigmaFinite μ] : Isometry (bochnerDualMap 𝕜 X μ p q) :=
   AddMonoidHomClass.isometry_of_norm _ norm_bochnerDualMap
 
-/-- If `p ≠ 1` or `μ` is σ-finite, the integral pairing is an isometry. -/
+/-- If $`p \ne 1` or {lean}`μ` is σ-finite, the integral pairing is an isometry. -/
 theorem isometry_bochnerDualMap_of_ne_one_or_sigmaFinite (hμ : p ≠ 1 ∨ SigmaFinite μ) :
     Isometry (bochnerDualMap 𝕜 X μ p q) :=
   AddMonoidHomClass.isometry_of_norm _ (norm_bochnerDualMap_of_ne_one_or_sigmaFinite hμ)
 
-/-- On a semifinite measure space, the integral pairing `L∞(μ; X⋆) → (L¹(μ; X))⋆` is an
-isometry. -/
+/-- On a semifinite measure space, the integral pairing
+$`L^\infty(\mu; X^\star) \to (L^1(\mu; X))^\star` is an isometry. -/
 theorem isometry_bochnerDualMap_one
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞) :
     Isometry (bochnerDualMap 𝕜 X μ 1 ∞) :=
   AddMonoidHomClass.isometry_of_norm _ (norm_bochnerDualMap_one hμ)
 
-/-- On an arbitrary measure space, the integral pairing `L∞(μ; X⋆) → (L¹(μ; X))⋆` restricted to
-the support-restricted space `TauCeti.linftySigma 𝕜 X⋆ μ` is an isometry. -/
+/-- On an arbitrary measure space, the integral pairing
+$`L^\infty(\mu; X^\star) \to (L^1(\mu; X))^\star` restricted to the support-restricted space
+{name}`TauCeti.linftySigma` 𝕜 X⋆ μ is an isometry. -/
 theorem isometry_bochnerDualMap_comp_subtypeL_linftySigma :
     Isometry ((bochnerDualMap 𝕜 X μ 1 ∞).comp (linftySigma 𝕜 (StrongDual 𝕜 X) μ).subtypeL) :=
   AddMonoidHomClass.isometry_of_norm _ fun g ↦ by
     rw [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
     exact norm_bochnerDualMap_linftySigma g
 
-/-- On an arbitrary measure space, the integral pairing has closed range for `q < ∞`. -/
+/-- On an arbitrary measure space, the integral pairing has closed range for $`q < \infty`. -/
 theorem isClosed_range_bochnerDualMap_of_ne_top (hq : q ≠ ∞) :
     IsClosed (Set.range (bochnerDualMap 𝕜 X μ p q)) :=
   (isometry_bochnerDualMap_of_ne_top hq).isClosedEmbedding.isClosed_range
@@ -250,23 +262,24 @@ theorem isClosed_range_bochnerDualMap [SigmaFinite μ] :
     IsClosed (Set.range (bochnerDualMap 𝕜 X μ p q)) :=
   isometry_bochnerDualMap.isClosedEmbedding.isClosed_range
 
-/-- On a semifinite measure space, the integral pairing `L∞(μ; X⋆) → (L¹(μ; X))⋆` has closed
-range. -/
+/-- On a semifinite measure space, the integral pairing
+$`L^\infty(\mu; X^\star) \to (L^1(\mu; X))^\star` has closed range. -/
 theorem isClosed_range_bochnerDualMap_one
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞) :
     IsClosed (Set.range (bochnerDualMap 𝕜 X μ 1 ∞)) :=
   (isometry_bochnerDualMap_one hμ).isClosedEmbedding.isClosed_range
 
-/-- On an arbitrary measure space, the integral pairing `L∞(μ; X⋆) → (L¹(μ; X))⋆` restricted to
-the support-restricted space `TauCeti.linftySigma 𝕜 X⋆ μ` has closed range. -/
+/-- On an arbitrary measure space, the integral pairing
+$`L^\infty(\mu; X^\star) \to (L^1(\mu; X))^\star` restricted to the support-restricted space
+{name}`TauCeti.linftySigma` 𝕜 X⋆ μ has closed range. -/
 theorem isClosed_range_bochnerDualMap_comp_subtypeL_linftySigma :
     IsClosed (Set.range
       ((bochnerDualMap 𝕜 X μ 1 ∞).comp (linftySigma 𝕜 (StrongDual 𝕜 X) μ).subtypeL)) :=
   isometry_bochnerDualMap_comp_subtypeL_linftySigma.isClosedEmbedding.isClosed_range
 
-/-- The core of the norming theorems: if the integral pairing for `X⋆` with the exponents
-exchanged is isometric at the image of `f ∈ Lᵖ(μ; X)` in `Lᵖ(μ; X⋆⋆)`, then a bound on the
-pairings of `f` with the `g ∈ L^q(μ; X⋆)` bounds `‖f‖_p`. -/
+/-- The core of the norming theorems: if the integral pairing for $`X^\star` with the exponents
+exchanged is isometric at the image of $`f \in L^p(\mu; X)` in $`L^p(\mu; X^{\star\star})`, then a
+bound on the pairings of {lean}`f` with the $`g \in L^q(\mu; X^\star)` bounds $`\|f\|_p`. -/
 private theorem norm_le_of_dual_pairing_bound_of_norm_eq (f : Lp X p μ) {C : ℝ} (hC : 0 ≤ C)
     (hnorm : ‖bochnerDualMap 𝕜 (StrongDual 𝕜 X) μ q p (ContinuousLinearMap.compLp (𝕜' := 𝕜)
         (F := StrongDual 𝕜 (StrongDual 𝕜 X)) (NormedSpace.inclusionInDoubleDual 𝕜 X) f)‖ =
@@ -284,29 +297,32 @@ private theorem norm_le_of_dual_pairing_bound_of_norm_eq (f : Lp X p μ) {C : �
   exact ContinuousLinearMap.opNorm_le_bound _ hC fun g ↦ by
     simpa only [bochnerDualMap_inclusionInDoubleDual_compLp_apply] using hbound g
 
-/-- **`L^q(μ; X⋆)` norms `Lᵖ(μ; X)` for `p < ∞`.** On an arbitrary measure space, for Hölder
-conjugate exponents `p` and `q` with `p < ∞` and a constant `C ≥ 0`, if
-`‖∫ g s (f s) dμ‖ ≤ C ‖g‖_q` for every `g ∈ L^q(μ; X⋆)`, then `‖f‖_p ≤ C`. -/
+/-- *$`L^q(\mu; X^\star)` norms $`L^p(\mu; X)` for $`p < \infty`.* On an arbitrary measure space,
+for Hölder conjugate exponents {lean}`p` and {lean}`q` with $`p < \infty` and a constant $`C \ge 0`,
+if $`\left\|\int g(s)(f(s))\, d\mu\right\| \le C \|g\|_q` for every $`g \in L^q(\mu; X^\star)`, then
+$`\|f\|_p \le C`. -/
 theorem norm_le_of_dual_pairing_bound_of_ne_top (hp : p ≠ ∞) (f : Lp X p μ) {C : ℝ}
     (hC : 0 ≤ C)
     (hbound : ∀ g : Lp (StrongDual 𝕜 X) q μ, ‖bochnerDualMap 𝕜 X μ p q g f‖ ≤ C * ‖g‖) :
     ‖f‖ ≤ C :=
   norm_le_of_dual_pairing_bound_of_norm_eq f hC (norm_bochnerDualMap_of_ne_top hp _) hbound
 
-/-- **`L^q(μ; X⋆)` norms `Lᵖ(μ; X)`.** On a σ-finite measure space, for all Hölder conjugate
-exponents `p` and `q` and a constant `C ≥ 0`, if `‖∫ g s (f s) dμ‖ ≤ C ‖g‖_q` for every
-`g ∈ L^q(μ; X⋆)`, then `‖f‖_p ≤ C`. -/
+/-- *$`L^q(\mu; X^\star)` norms $`L^p(\mu; X)`.* On a σ-finite measure space, for all Hölder
+conjugate exponents {lean}`p` and {lean}`q` and a constant $`C \ge 0`, if
+$`\left\|\int g(s)(f(s))\, d\mu\right\| \le C \|g\|_q` for every $`g \in L^q(\mu; X^\star)`, then
+$`\|f\|_p \le C`. -/
 theorem norm_le_of_dual_pairing_bound [SigmaFinite μ] (f : Lp X p μ) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ g : Lp (StrongDual 𝕜 X) q μ, ‖bochnerDualMap 𝕜 X μ p q g f‖ ≤ C * ‖g‖) :
     ‖f‖ ≤ C :=
   norm_le_of_dual_pairing_bound_of_norm_eq f hC (norm_bochnerDualMap _) hbound
 
-/-- **`L^q(μ; X⋆)` norms `Lᵖ(μ; X)` on a semifinite measure space.** Let `μ` be semifinite, in
-the sense that every measurable set of nonzero measure contains a measurable subset of finite
-nonzero measure. For all Hölder conjugate exponents `p` and `q` and a constant `C ≥ 0`, if
-`‖∫ g s (f s) dμ‖ ≤ C ‖g‖_q` for every `g ∈ L^q(μ; X⋆)`, then `‖f‖_p ≤ C`. For `p < ∞` this holds
-on every measure space (`TauCeti.norm_le_of_dual_pairing_bound_of_ne_top`); semifiniteness is used
-at `p = ∞`, where `L¹(μ; X⋆)` norms the whole native space `L∞(μ; X)`. -/
+/-- *$`L^q(\mu; X^\star)` norms $`L^p(\mu; X)` on a semifinite measure space.* Let {lean}`μ` be
+semifinite, in the sense that every measurable set of nonzero measure contains a measurable subset
+of finite nonzero measure. For all Hölder conjugate exponents {lean}`p` and {lean}`q` and a constant
+$`C \ge 0`, if $`\left\|\int g(s)(f(s))\, d\mu\right\| \le C \|g\|_q` for every
+$`g \in L^q(\mu; X^\star)`, then $`\|f\|_p \le C`. For $`p < \infty` this holds on every measure
+space ({name}`TauCeti.norm_le_of_dual_pairing_bound_of_ne_top`); semifiniteness is used at
+$`p = \infty`, where $`L^1(\mu; X^\star)` norms the whole native space $`L^\infty(\mu; X)`. -/
 theorem norm_le_of_dual_pairing_bound_of_semifinite
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞)
     (f : Lp X p μ) {C : ℝ} (hC : 0 ≤ C)
@@ -317,9 +333,10 @@ theorem norm_le_of_dual_pairing_bound_of_semifinite
     exact norm_le_of_dual_pairing_bound_of_norm_eq f hC (norm_bochnerDualMap_one hμ _) hbound
   · exact norm_le_of_dual_pairing_bound_of_ne_top hp f hC hbound
 
-/-- **`L¹(μ; X⋆)` norms the support-restricted infinity space.** On an arbitrary measure space,
-for `f` in `L∞_σ(μ; X) = TauCeti.linftySigma 𝕜 X μ` and a constant `C ≥ 0`, if
-`‖∫ g s (f s) dμ‖ ≤ C ‖g‖₁` for every `g ∈ L¹(μ; X⋆)`, then `‖f‖_∞ ≤ C`. -/
+/-- *$`L^1(\mu; X^\star)` norms the support-restricted infinity space.* On an arbitrary measure
+space, for {lean}`f` in $`L^\infty_\sigma(\mu; X)` = {name}`TauCeti.linftySigma` 𝕜 X μ and a
+constant $`C \ge 0`, if $`\left\|\int g(s)(f(s))\, d\mu\right\| \le C \|g\|_1` for every
+$`g \in L^1(\mu; X^\star)`, then $`\|f\|_{\infty} \le C`. -/
 theorem norm_le_of_dual_pairing_bound_linftySigma (f : linftySigma 𝕜 X μ) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ g : Lp (StrongDual 𝕜 X) 1 μ,
       ‖bochnerDualMap 𝕜 X μ ∞ 1 g (f : Lp X ∞ μ)‖ ≤ C * ‖g‖) :
@@ -330,9 +347,10 @@ theorem norm_le_of_dual_pairing_bound_linftySigma (f : linftySigma 𝕜 X μ) {C
       ⟨_, ContinuousLinearMap.compLp_mem_linftySigma _ f.property⟩).trans
         (Submodule.norm_coe _).symm) hbound
 
-/-- **The support-restricted infinity space norms `L¹(μ; X)`.** On an arbitrary measure space,
-for `f ∈ L¹(μ; X)` and a constant `C ≥ 0`, if `‖∫ g s (f s) dμ‖ ≤ C ‖g‖_∞` for every `g` in
-`L∞_σ(μ; X⋆) = TauCeti.linftySigma 𝕜 X⋆ μ`, then `‖f‖₁ ≤ C`. -/
+/-- *The support-restricted infinity space norms $`L^1(\mu; X)`.* On an arbitrary measure space, for
+$`f \in L^1(\mu; X)` and a constant $`C \ge 0`, if
+$`\left\|\int g(s)(f(s))\, d\mu\right\| \le C \|g\|_{\infty}` for every $`g` in
+$`L^\infty_\sigma(\mu; X^\star)` = {name}`TauCeti.linftySigma` 𝕜 X⋆ μ, then $`\|f\|_1 \le C`. -/
 theorem norm_le_of_linftySigma_pairing_bound (f : Lp X 1 μ) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ g : linftySigma 𝕜 (StrongDual 𝕜 X) μ,
       ‖bochnerDualMap 𝕜 X μ 1 ∞ (g : Lp (StrongDual 𝕜 X) ∞ μ) f‖ ≤ C * ‖g‖) :
@@ -366,9 +384,9 @@ theorem norm_le_of_linftySigma_pairing_bound (f : Lp X 1 μ) {C : ℝ} (hC : 0 �
         rw [← Submodule.norm_coe, Submodule.coe_mk]
         exact mul_le_mul_of_nonneg_left (Lp.norm_indicatorMultiplication_apply_le ht g) hC
 
-/-- On an arbitrary measure space, the support-restricted space `TauCeti.linftySigma 𝕜 X⋆ μ`
-separates the points of `L¹(μ; X)`: the flip of the restricted integral pairing, from `L¹(μ; X)`
-to the dual of the support-restricted space, is injective. -/
+/-- On an arbitrary measure space, the support-restricted space {name}`TauCeti.linftySigma` 𝕜 X⋆ μ
+separates the points of $`L^1(\mu; X)`: the flip of the restricted integral pairing, from
+$`L^1(\mu; X)` to the dual of the support-restricted space, is injective. -/
 theorem injective_flip_bochnerDualMap_comp_subtypeL_linftySigma :
     Function.Injective
       ((bochnerDualMap 𝕜 X μ 1 ∞).comp (linftySigma 𝕜 (StrongDual 𝕜 X) μ).subtypeL).flip := by
@@ -388,10 +406,11 @@ namespace MeasureTheory
 variable {𝕜 S X : Type*} [RCLike 𝕜] [MeasurableSpace S] {μ : Measure S}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p q : ℝ≥0∞}
 
-/-- **Simple functions with values in `X` norm `L^q(μ; X⋆)`.** On a σ-finite measure space, let
-`p` and `q` be Hölder conjugate. If an almost everywhere strongly measurable `h : S → X⋆`
-satisfies `‖∫ h s (g s) dμ‖ ≤ C ‖g‖_p` for every integrable simple function `g : S → X`, then
-`‖h‖_q ≤ C`. The function `h` is not assumed to lie in `L^q`. -/
+/-- *Simple functions with values in {lean}`X` norm $`L^q(\mu; X^\star)`.* On a σ-finite measure
+space, let {lean}`p` and {lean}`q` be Hölder conjugate. If an almost everywhere strongly measurable
+$`h : S \to X^\star` satisfies $`\left\|\int h(s)(g(s))\, d\mu\right\| \le C \|g\|_p` for every
+integrable simple function $`g : S \to X`, then $`\|h\|_q \le C`. The function {lean}`h` is not
+assumed to lie in $`L^q`. -/
 theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_simpleFunc_le
     [SigmaFinite μ] [q.HolderConjugate p] {h : S → StrongDual 𝕜 X}
     (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}

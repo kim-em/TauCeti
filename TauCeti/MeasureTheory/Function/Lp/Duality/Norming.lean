@@ -19,96 +19,103 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.SpanningSets
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norming `Lᵖ` functions by test functions
+# Norming $`L^p` functions by test functions
 
-For Hölder conjugate exponents `1 / q + 1 / q' = 1`, the `L^q` norm of a function `h` is the
-supremum of the pairings `|∫ h g|` over simple functions `g` of `L^{q'}` norm at most one. This
-file proves the half of that duality which is used to bound a norm: if
-`‖∫ h g‖ ≤ C ‖g‖_{q'}` for every simple `g ∈ L^{q'}`, then `‖h‖_q ≤ C`.
+For Hölder conjugate exponents $`1 / q + 1 / q' = 1`, the $`L^q` norm of a function $`h` is the
+supremum of the pairings $`|\int h g|` over simple functions $`g` of $`L^{q'}` norm at most one.
+This file proves the half of that duality which is used to bound a norm: if
+$`\|\int h g\| \le C \|g\|_{q'}` for every simple $`g \in L^{q'}`, then $`\|h\|_q \le C`.
 
-For `q < ∞` this holds for every `h ∈ L^q`, on any measure space. The test function is the
-extremal one `conj g * |g| ^ (q - 2)` of a simple approximation `g` of `h`; the scalar statement
-is the case `H = 𝕜` of the inner product version below, applied to `conj h`. For `q = ∞` it
-needs the measure to be semifinite, for instance σ-finite: every measurable set of nonzero measure
-must contain one of finite nonzero measure (on a measure with an atom of infinite measure every
-integrable `g` vanishes on the atom). It then reduces to the case `q = 1` on a set of finite
-positive measure where `‖h‖` is close to its essential supremum.
+For $`q < \infty` this holds for every $`h \in L^q`, on any measure space. The test function is the
+extremal one $`\operatorname{conj}(g) \cdot |g|^{q - 2}` of a simple approximation $`g` of $`h`; the
+scalar statement is the case $`H = \mathbb{k}` of the inner product version below, applied to
+$`\operatorname{conj}(h)`. For $`q = \infty` it needs the measure to be semifinite, for instance
+σ-finite: every measurable set of nonzero measure must contain one of finite nonzero measure (on a
+measure with an atom of infinite measure every integrable $`g` vanishes on the atom). It then
+reduces to the case $`q = 1` on a set of finite positive measure where $`\|h\|` is close to its
+essential supremum.
 
-Testing against simple functions only, rather than against all of `L^{q'}`, is what makes the
-statement usable when the pairings can only be computed on simple functions, as in the
-Riesz–Thorin theorem. Together with Hölder's inequality, the duality bound shows that the
-integral pairing `g ↦ (f ↦ ∫ g f dμ)` is a linear isometry from `L^q(μ)` to the continuous dual
-of `L^q'(μ)` on a σ-finite measure space.
+Testing against simple functions only, rather than against all of $`L^{q'}`, is what makes the
+statement usable when the pairings can only be computed on simple functions, as in the Riesz–Thorin
+theorem. Together with Hölder's inequality, the duality bound shows that the integral pairing
+$`g \mapsto (f \mapsto \int g f \, d\mu)` is a linear isometry from $`L^q(\mu)` to the continuous
+dual of $`L^{q'}(\mu)` on a σ-finite measure space.
 
-For functions with values in an inner product space, paired by `∫ ⟪h, g⟫`, the file proves the
-duality bound for `q < ∞` against integrable simple test functions, as needed for the complex
-interpolation spaces of the Lebesgue couple, where the pairings can only be computed on those:
-first for `h ∈ L^q`, then, on a σ-finite measure space, for every almost everywhere strongly
-measurable `h`, by applying the first version to the truncations of `h` to the sets where it is
-bounded inside a spanning set. As a corollary, on a σ-finite measure space and for every
-`1 ≤ q ≤ ∞`, the same bound holds for almost everywhere strongly measurable `h` against bounded
-test functions that vanish off a set of finite measure, again without assuming `h ∈ L^q` in
-advance; the case `q = ∞` tests `‖h‖` through `g • (h / ‖h‖)`. This is the form needed to prove
-that an operator defined on `L²` maps `L² ∩ Lᵖ` into `L^q` by duality.
+For functions with values in an inner product space, paired by $`\int \langle h, g \rangle`, the
+file proves the duality bound for $`q < \infty` against integrable simple test functions, as needed
+for the complex interpolation spaces of the Lebesgue couple, where the pairings can only be computed
+on those: first for $`h \in L^q`, then, on a σ-finite measure space, for every almost everywhere
+strongly measurable $`h`, by applying the first version to the truncations of $`h` to the sets where
+it is bounded inside a spanning set. As a corollary, on a σ-finite measure space and for every
+$`1 \le q \le \infty`, the same bound holds for almost everywhere strongly measurable $`h` against
+bounded test functions that vanish off a set of finite measure, again without assuming $`h \in L^q`
+in advance; the case $`q = \infty` tests $`\|h\|` through $`g \cdot (h / \|h\|)`. This is the form
+needed to prove that an operator defined on $`L^2` maps $`L^2 \cap L^p` into $`L^q` by duality.
 
-For functions `h` with values in a normed space `X`, paired with `X⋆`-valued test functions by
-`∫ g x (h x)`, the same duality bound holds against simple test functions with values in any
-linear subspace `Y ⊆ X⋆` that norms `X`: for `h ∈ L^q` with `q < ∞` on any measure space, and for
-almost everywhere strongly measurable `h` and every `1 ≤ q ≤ ∞` on a σ-finite one. For `q < ∞`,
-a simple approximation `φ` of `h` is tested against functionals of `Y` that almost norm its
-finitely many values, which reduces the bound to the scalar case; for `q = ∞` the case `q = 1` is
-applied on the sets where `h` is bounded. On an arbitrary measure space the bound holds for every
-`q` when `h` is almost everywhere finitely strongly measurable, by restricting to a set off which
-`h` vanishes and on which the measure is σ-finite. With `Y = X⋆` this says that the integral
-pairing of `L^{q'}(μ; X⋆)` with `L^q(μ; X)` is norming. The arbitrary-measure statement follows
+For functions $`h` with values in a normed space $`X`, paired with $`X^{\star}`-valued test
+functions by $`\int g(x)(h(x))`, the same duality bound holds against simple test functions with
+values in any linear subspace $`Y \subseteq X^{\star}` that norms $`X`: for $`h \in L^q` with
+$`q < \infty` on any measure space, and for almost everywhere strongly measurable $`h` and every
+$`1 \le q \le \infty` on a σ-finite one. For $`q < \infty`, a simple approximation $`\varphi` of
+$`h` is tested against functionals of $`Y` that almost norm its finitely many values, which reduces
+the bound to the scalar case; for $`q = \infty` the case $`q = 1` is applied on the sets where $`h`
+is bounded. On an arbitrary measure space the bound holds for every $`q` when $`h` is almost
+everywhere finitely strongly measurable, by restricting to a set off which $`h` vanishes and on
+which the measure is σ-finite. With $`Y = X^{\star}` this says that the integral pairing of
+$`L^{q'}(\mu; X^{\star})` with $`L^q(\mu; X)` is norming. The arbitrary-measure statement follows
 MatyMal (Tau Ceti PR [#55120](https://github.com/TauCetiProject/TauCeti/pull/55120)).
 
 ## Main declarations
 
-* `MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top`: the duality bound
-  for `q < ∞`.
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_semifinite`
-  and `MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le`: the
-  duality bound for `q = ∞` on a semifinite and on a σ-finite measure space, without assuming
-  `h ∈ L^∞` in advance.
-* `MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`: the duality bound for every
-  `1 ≤ q ≤ ∞` on a σ-finite measure space.
-* `MeasureTheory.Lp.enorm_integral_mul_le_of_apply_eq`: a continuous linear functional on
-  `L^q'` that is integration against `h` satisfies the hypothesis of these duality bounds.
-* `MeasureTheory.Lp.toDual`: on a σ-finite measure space, the integral pairing is a linear
-  isometry `L^q(μ) → L^q'(μ)*`.
-* `MeasureTheory.Lp.toDual_indicatorConstLp`: the value of the pairing at an indicator function.
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_inner_le`,
-  `MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`: the duality
-  bound for `q = ∞` and for every `1 ≤ q ≤ ∞`, on a σ-finite measure space, for inner product
-  space valued functions, against bounded test functions of finite-measure support, without
-  assuming `h ∈ L^q`.
-* `AEMeasurable.eLpNorm_le_of_forall_lintegral_mul_le`: on a σ-finite measure space, an almost
-  everywhere measurable `ℝ≥0∞`-valued `U` with `∫⁻ U f ≤ K ‖f‖_p` for every `f` of finite `L^p`
-  norm has `‖U‖_{p'} ≤ K`.
-* `MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top`,
-  `MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_simpleFunc_le`:
-  the duality bound for `q < ∞` for inner product space valued functions, against integrable
-  simple test functions, for `h ∈ L^q` and, on a σ-finite measure space, without assuming
-  `h ∈ L^q`.
-* `MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`,
-  `MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_apply_le`,
-  `MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le`,
-  `MeasureTheory.AEFinStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le`: the duality
-  bound for functions with values in a normed space `X`, against simple test functions with values
-  in a norming subspace of `X⋆`, for `h ∈ L^q` with `q < ∞` on any measure space, on a σ-finite
-  measure space for `q = ∞` and for every `1 ≤ q ≤ ∞` without assuming `h ∈ L^q`, and for every
-  `1 ≤ q ≤ ∞` on any measure space when `h` is almost everywhere finitely strongly measurable.
-* `MeasureTheory.MemLp.exists_simpleFunc_lt_enorm_integral_apply_of_lt_eLpNorm`: on any measure
-  space, the `Y`-valued integrable simple functions of essential norm at most one norm
-  `L¹(μ; X)`.
+* {forward}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top`: the duality
+  bound for $`q < \infty`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_semifinite`
+  and {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le`:
+  the duality bound for $`q = \infty` on a semifinite and on a σ-finite measure space, without
+  assuming $`h \in L^{\infty}` in advance.
+* {forward}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`: the duality bound for
+  every $`1 \le q \le \infty` on a σ-finite measure space.
+* {forward}`MeasureTheory.Lp.enorm_integral_mul_le_of_apply_eq`: a continuous linear functional on
+  $`L^{q'}` that is integration against $`h` satisfies the hypothesis of these duality bounds.
+* {forward}`MeasureTheory.Lp.toDual`: on a σ-finite measure space, the integral pairing is a linear
+  isometry $`L^q(\mu) \to L^{q'}(\mu)^*`.
+* {forward}`MeasureTheory.Lp.toDual_indicatorConstLp`: the value of the pairing at an indicator
+  function.
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_inner_le`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`: the
+  duality bound for $`q = \infty` and for every $`1 \le q \le \infty`, on a σ-finite measure space,
+  for inner product space valued functions, against bounded test functions of finite-measure
+  support, without assuming $`h \in L^q`.
+* {forward}`AEMeasurable.eLpNorm_le_of_forall_lintegral_mul_le`: on a σ-finite measure space, an
+  almost everywhere measurable $`\mathbb{R}\ge0\infty`-valued $`U` with
+  $`\int^{-} U f \le K \|f\|_p` for every $`f` of finite $`L^p` norm has $`\|U\|_{p'} \le K`.
+* {forward}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_simpleFunc_le`:
+  the duality bound for $`q < \infty` for inner product space valued functions, against integrable
+  simple test functions, for $`h \in L^q` and, on a σ-finite measure space, without assuming
+  $`h \in L^q`.
+* {forward}`MeasureTheory.MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_apply_le`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le`,
+  {forward}`MeasureTheory.AEFinStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le`: the
+  duality bound for functions with values in a normed space $`X`, against simple test functions with
+  values in a norming subspace of $`X^{\star}`, for $`h \in L^q` with $`q < \infty` on any measure
+  space, on a σ-finite measure space for $`q = \infty` and for every $`1 \le q \le \infty` without
+  assuming $`h \in L^q`, and for every $`1 \le q \le \infty` on any measure space when $`h` is
+  almost everywhere finitely strongly measurable.
+* {forward}`MeasureTheory.MemLp.exists_simpleFunc_lt_enorm_integral_apply_of_lt_eLpNorm`: on any
+  measure space, the $`Y`-valued integrable simple functions of essential norm at most one norm
+  $`L^1(\mu; X)`.
 
 ## References
 
-* G. B. Folland, *Real Analysis*, second edition, Theorem 6.14.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* G. B. Folland, _Real Analysis_, second edition, Theorem 6.14.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Proposition 1.3.1 (the norming property of the duality pairing of Bochner spaces).
 -/
 
@@ -123,8 +130,9 @@ variable {α 𝕜 : Type*} {mα : MeasurableSpace α} {μ : Measure α} [RCLike 
 
 open TauCeti
 
-/-- The extremal test function of a simple function `φ ∈ L^q`, `q < ∞`: the integrable simple
-function `g = |φ| ^ (q - 2) φ`, with `⟪φ, g⟫ = |φ| ^ q` and `‖g‖_{q'} ≤ ‖φ‖_q ^ (q - 1)`. -/
+/-- The extremal test function of a simple function $`\varphi \in L^q`, $`q < \infty`: the
+integrable simple function $`g = |\varphi|^{q - 2} \varphi`, with
+$`\langle \varphi, g \rangle = |\varphi|^q` and $`\|g\|_{q'} \le \|\varphi\|_q^{q - 1}`. -/
 private theorem exists_simpleFunc_inner_eq_rpow {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] {q q' : ℝ≥0∞} [hqq : q.HolderConjugate q'] (hq : q ≠ ∞)
     {φ : SimpleFunc α H} (hφ : MemLp φ q μ) :
@@ -143,9 +151,10 @@ private theorem exists_simpleFunc_inner_eq_rpow {H : Type*} [NormedAddCommGroup 
   · exact ((SimpleFunc.memLp_iff_finMeasSupp hq).1 hφ).map (by simp)
   · simpa [g] using inner_ofReal_rpow_sub_two_smul (𝕜 := 𝕜) (by linarith : q.toReal ≠ 0) (φ x)
 
-/-- **Norming by simple functions, inner product version, `q < ∞`.** Let `q < ∞` and `q'` be
-Hölder conjugate. If `h ∈ L^q` with values in an inner product space satisfies
-`‖∫ ⟪h, g⟫‖ ≤ C ‖g‖_{q'}` for every integrable simple function `g`, then `‖h‖_q ≤ C`. -/
+/-- *Norming by simple functions, inner product version, $`q < \infty`.* Let $`q < \infty` and
+{lean}`q'` be Hölder conjugate. If $`h \in L^q` with values in an inner product space satisfies
+$`\|\int \langle h, g \rangle\| \le C \|g\|_{q'}` for every integrable simple function $`g`, then
+$`\|h\|_q \le C`. -/
 theorem MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {q q' : ℝ≥0∞} [hqq : q.HolderConjugate q']
     {h : α → H} (hh : MemLp h q μ) (hq : q ≠ ∞) {C : ℝ≥0∞}
@@ -187,14 +196,15 @@ theorem MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top {H : Type*}
     _ ≤ ε / 2 + (C + ε / 2) := by gcongr
     _ = C + ε := by rw [add_comm, add_assoc, ENNReal.add_halves]
 
-/-- **Norming by simple functions, inner product version.** On a σ-finite measure space, let
-`q < ∞` and `q'` be Hölder conjugate. If an almost everywhere strongly measurable `h` with values
-in an inner product space satisfies `‖∫ ⟪h, g⟫‖ ≤ C ‖g‖_{q'}` for every integrable simple function
-`g`, then `‖h‖_q ≤ C`.
+/-- *Norming by simple functions, inner product version.* On a σ-finite measure space, let
+$`q < \infty` and {lean}`q'` be Hölder conjugate. If an almost everywhere strongly measurable
+{lean}`h` with values in an inner product space satisfies
+$`\|\int \langle h, g \rangle\| \le C \|g\|_{q'}` for every integrable simple function $`g`, then
+$`\|h\|_q \le C`.
 
-Unlike `MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top`, `h` is not assumed to lie
-in `L^q`: the bound is first proved for the truncations of `h` to the sets where it is bounded
-inside a spanning set of the measure, which lie in `L^q`. -/
+Unlike {name}`MemLp.eLpNorm_le_of_forall_enorm_integral_inner_le_of_ne_top`, {lean}`h` is not
+assumed to lie in $`L^q`: the bound is first proved for the truncations of {lean}`h` to the sets
+where it is bounded inside a spanning set of the measure, which lie in $`L^q`. -/
 theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_simpleFunc_le {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [SigmaFinite μ] {q q' : ℝ≥0∞}
     [hqq : q.HolderConjugate q'] (hq : q ≠ ∞) {h : α → H} (hh : AEStronglyMeasurable h μ)
@@ -233,9 +243,9 @@ theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_simpleFun
         gcongr
         exact eLpNorm_indicator_le _ hS.nullMeasurableSet
 
-/-- **Norming by simple functions, `q < ∞`.** Let `q < ∞` and `q'` be Hölder conjugate. If
-`h ∈ L^q` satisfies `‖∫ h g‖ ≤ C ‖g‖_{q'}` for every simple function `g ∈ L^{q'}`, then
-`‖h‖_q ≤ C`. -/
+/-- *Norming by simple functions, $`q < \infty`.* Let $`q < \infty` and {lean}`q'` be Hölder
+conjugate. If $`h \in L^q` satisfies $`\|\int h g\| \le C \|g\|_{q'}` for every simple function
+$`g \in L^{q'}`, then $`\|h\|_q \le C`. -/
 theorem MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top {q q' : ℝ≥0∞}
     [q.HolderConjugate q'] {h : α → 𝕜} (hh : MemLp h q μ) (hq : q ≠ ∞) {C : ℝ≥0∞}
     (hC : ∀ g : SimpleFunc α 𝕜, MemLp g q' μ → ‖∫ x, h x * g x ∂μ‖ₑ ≤ C * eLpNorm g q' μ) :
@@ -247,9 +257,10 @@ theorem MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top {q q' : ℝ�
   simpa [RCLike.inner_apply', mul_comm] using
     hC g (SimpleFunc.memLp_of_finite_measure_preimage _ (SimpleFunc.integrable_iff.1 hg))
 
-/-- The finite-measure step of the `q = ∞` norming lemmas: if `h` is normed against simple
-functions in `L¹` with the constant `C`, then for a measurable set `F` of finite measure with
-`1_F h ∈ L¹`, testing `1_F h` against simple functions in `L∞` gives `‖1_F h‖₁ ≤ C μ(F)`. -/
+/-- The finite-measure step of the $`q = \infty` norming lemmas: if {lean}`h` is normed against
+simple functions in $`L^1` with the constant {lean}`C`, then for a measurable set {lean}`F` of
+finite measure with $`1_F h \in L^1`, testing $`1_F h` against simple functions in $`L^{\infty}`
+gives $`\|1_F h\|_1 \le C \mu(F)`. -/
 private theorem eLpNorm_indicator_le_mul_measure_of_forall_enorm_integral_mul_le {h : α → 𝕜}
     {F : Set α} (hFm : MeasurableSet F) (hFtop : μ F < ∞) (hk : MemLp (F.indicator h) 1 μ)
     {C : ℝ≥0∞}
@@ -275,15 +286,15 @@ private theorem eLpNorm_indicator_le_mul_measure_of_forall_enorm_integral_mul_le
     _ ≤ C * (μ F * eLpNorm g ∞ μ) := by gcongr
     _ = C * μ F * eLpNorm g ∞ μ := (mul_assoc _ _ _).symm
 
-/-- **Norming by simple functions, `q = ∞`, on a semifinite measure space.** Let `μ` be
-semifinite, in the sense that every measurable set of nonzero measure contains a measurable
-subset of finite nonzero measure, and let `h` be almost everywhere strongly measurable. If `h`
-satisfies `‖∫ h g‖ ≤ C ‖g‖₁` for every simple function `g ∈ L¹`, then `‖h‖_∞ ≤ C`. In particular
-`h ∈ L^∞` as soon as `C < ∞`.
+/-- *Norming by simple functions, $`q = \infty`, on a semifinite measure space.* Let {lean}`μ` be
+semifinite, in the sense that every measurable set of nonzero measure contains a measurable subset
+of finite nonzero measure, and let {lean}`h` be almost everywhere strongly measurable. If {lean}`h`
+satisfies $`\|\int h g\| \le C \|g\|_1` for every simple function $`g \in L^1`, then
+$`\|h\|_{\infty} \le C`. In particular $`h \in L^{\infty}` as soon as $`C < \infty`.
 
-Some hypothesis on `μ` is needed: if `μ` takes only the values `0` and `∞`, then every simple
-function in `L¹` vanishes almost everywhere, so the hypothesis on `h` holds with `C = 0` for every
-`h`. -/
+Some hypothesis on {lean}`μ` is needed: if {lean}`μ` takes only the values $`0` and $`\infty`, then
+every simple function in $`L^1` vanishes almost everywhere, so the hypothesis on {lean}`h` holds
+with $`C = 0` for every {lean}`h`. -/
 theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_semifinite
     (hμ : ∀ s, MeasurableSet s → μ s ≠ 0 → ∃ t ⊆ s, MeasurableSet t ∧ μ t ≠ 0 ∧ μ t < ∞)
     {h : α → 𝕜} (hmeas : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -332,10 +343,10 @@ theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_s
     exact (hFE hxF).1.le
   exact ((ENNReal.mul_le_mul_iff_left hF0 hFtop.ne).1 (hlow.trans hkC)).not_gt hCt
 
-/-- **Norming by simple functions, `q = ∞`.** On a σ-finite measure space, let `h` be almost
-everywhere strongly measurable. If `h` satisfies
-`‖∫ h g‖ ≤ C ‖g‖₁` for every simple function `g ∈ L¹`, then `‖h‖_∞ ≤ C`. In particular `h ∈ L^∞`
-as soon as `C < ∞`. -/
+/-- *Norming by simple functions, $`q = \infty`.* On a σ-finite measure space, let {lean}`h` be
+almost everywhere strongly measurable. If {lean}`h` satisfies $`\|\int h g\| \le C \|g\|_1` for
+every simple function $`g \in L^1`, then $`\|h\|_{\infty} \le C`. In particular $`h \in L^{\infty}`
+as soon as $`C < \infty`. -/
 theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le [SigmaFinite μ]
     {h : α → 𝕜} (hmeas : AEStronglyMeasurable h μ)
     {C : ℝ≥0∞}
@@ -346,11 +357,12 @@ theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le [Sig
     Measure.exists_subset_measure_lt_top hs (pos_iff_ne_zero.2 hs0)
   exact ⟨t, hts, ht, ht0.ne', htop⟩
 
-/-- **Norming by simple functions, `q = ∞`, on a σ-finite support.** On an arbitrary measure
-space, let `h` be almost everywhere strongly measurable and vanish almost everywhere off a
-measurable set `t` on which `μ` is σ-finite. If `h` satisfies `‖∫ h g‖ₑ ≤ C * eLpNorm g 1 μ` for
-every simple function `g ∈ L¹` and some `C : ℝ≥0∞`, then the extended essential supremum
-`eLpNorm h ∞ μ` is at most `C`. -/
+/-- *Norming by simple functions, $`q = \infty`, on a σ-finite support.* On an arbitrary measure
+space, let {lean}`h` be almost everywhere strongly measurable and vanish almost everywhere off a
+measurable set {lean}`t` on which {lean}`μ` is σ-finite. If {lean}`h` satisfies
+$`\|\int h g\|_e \le C \cdot \operatorname{eLpNorm}(g, 1, \mu)` for every simple function
+$`g \in L^1` and some $`C : \mathbb{R}\ge0\infty`, then the extended essential supremum
+{lean}`eLpNorm h ∞ μ` is at most {lean}`C`. -/
 theorem
     AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le_of_restrict_compl_ae_eq_zero
     {t : Set α} (ht : MeasurableSet t) [SigmaFinite (μ.restrict t)] {h : α → 𝕜}
@@ -370,10 +382,11 @@ theorem
         rw [SimpleFunc.coe_restrict _ ht,
           eLpNorm_indicator_eq_eLpNorm_restrict ht.nullMeasurableSet]
 
-/-- **Norming by bounded functions of finite-measure support, `q = ∞`.** On a σ-finite measure
-space, if an almost everywhere strongly measurable `h` with values in an inner product space
-satisfies `‖∫ ⟪h, g⟫‖ ≤ C ‖g‖₁` for every bounded `g` vanishing off a set of finite measure, then
-`‖h‖_∞ ≤ C`. Test `‖h‖` against simple functions `g ∈ L¹` through `g • (h / ‖h‖)`. -/
+/-- *Norming by bounded functions of finite-measure support, $`q = \infty`.* On a σ-finite measure
+space, if an almost everywhere strongly measurable {lean}`h` with values in an inner product space
+satisfies $`\|\int \langle h, g \rangle\| \le C \|g\|_1` for every bounded $`g` vanishing off a set
+of finite measure, then $`\|h\|_{\infty} \le C`. Test $`\|h\|` against simple functions $`g \in L^1`
+through $`g \cdot (h / \|h\|)`. -/
 theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_inner_le
     [SigmaFinite μ] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {h : α → H}
     (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -410,15 +423,15 @@ theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_inner_le
           ((g.memLp_top μ).of_le hg₁m (ae_of_all _ hg₁))
     _ ≤ C * eLpNorm g 1 μ := by gcongr; exact eLpNorm_mono hg₁m hg₁
 
-/-- **Norming by bounded functions of finite-measure support.** On a σ-finite measure space, let
-`q` and `q'` be Hölder conjugate. If an almost everywhere strongly measurable `h` with values in
-an inner product space satisfies `‖∫ ⟪h, g⟫‖ ≤ C ‖g‖_{q'}` for every bounded `g` vanishing off a
-set of finite measure, then `‖h‖_q ≤ C`.
+/-- *Norming by bounded functions of finite-measure support.* On a σ-finite measure space, let
+{lean}`q` and {lean}`q'` be Hölder conjugate. If an almost everywhere strongly measurable {lean}`h`
+with values in an inner product space satisfies $`\|\int \langle h, g \rangle\| \le C \|g\|_{q'}`
+for every bounded $`g` vanishing off a set of finite measure, then $`\|h\|_q \le C`.
 
-Unlike `MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`, `h` is not assumed to lie in `L^q`:
-when `C < ∞`, membership in `L^q` follows from the conclusion. The test functions lie in every
-`Lˢ`, so the hypothesis only involves pairings that are defined, for instance, for every
-`h ∈ L²`. -/
+Unlike {forward}`MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le`, {lean}`h` is not assumed to lie
+in $`L^q`: when $`C < \infty`, membership in $`L^q` follows from the conclusion. The test functions
+lie in every $`L^s`, so the hypothesis only involves pairings that are defined, for instance, for
+every $`h \in L^2`. -/
 theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [SigmaFinite μ] {q q' : ℝ≥0∞}
     [q.HolderConjugate q'] {h : α → H} (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -433,9 +446,9 @@ theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le {H : T
         (SimpleFunc.finMeasSupp_iff_support.1 (SimpleFunc.integrable_iff_finMeasSupp.1 hg)).ne
         (fun _ => Function.notMem_support.1) (g.memLp_top μ)
 
-/-- **Norming by simple functions.** On a σ-finite measure space, let `q` and `q'` be Hölder
-conjugate. If `h ∈ L^q` satisfies `‖∫ h g‖ ≤ C ‖g‖_{q'}` for every simple function
-`g ∈ L^{q'}`, then `‖h‖_q ≤ C`. -/
+/-- *Norming by simple functions.* On a σ-finite measure space, let {lean}`q` and {lean}`q'` be
+Hölder conjugate. If $`h \in L^q` satisfies $`\|\int h g\| \le C \|g\|_{q'}` for every simple
+function $`g \in L^{q'}`, then $`\|h\|_q \le C`. -/
 theorem MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le [SigmaFinite μ] {q q' : ℝ≥0∞}
     [q.HolderConjugate q'] {h : α → 𝕜} (hh : MemLp h q μ) {C : ℝ≥0∞}
     (hC : ∀ g : SimpleFunc α 𝕜, MemLp g q' μ → ‖∫ x, h x * g x ∂μ‖ₑ ≤ C * eLpNorm g q' μ) :
@@ -445,8 +458,8 @@ theorem MemLp.eLpNorm_le_of_forall_enorm_integral_mul_le [SigmaFinite μ] {q q' 
     exact hh.aestronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_mul_le hC
   · exact hh.eLpNorm_le_of_forall_enorm_integral_mul_le_of_ne_top hq hC
 
-/-- If `∫ U f ≤ K ‖f‖_p` for every `f` of finite `L^p` norm, with `K < ∞`, then `U < ∞` almost
-everywhere. -/
+/-- If $`\int U f \le K \|f\|_p` for every $`f` of finite $`L^p` norm, with $`K < \infty`, then
+$`U < \infty` almost everywhere. -/
 private theorem ae_lt_top_of_forall_lintegral_mul_le [SigmaFinite μ] {p : ℝ≥0∞}
     {U : α → ℝ≥0∞} (hU : AEMeasurable U μ) {K : ℝ≥0∞} (hK : K ≠ ∞)
     (h : ∀ f : α → ℝ≥0∞, AEMeasurable f μ → eLpNorm f p μ ≠ ∞ →
@@ -463,10 +476,10 @@ private theorem ae_lt_top_of_forall_lintegral_mul_le [SigmaFinite μ] {p : ℝ�
   rw [hUE, lintegral_indicator hE] at hE1
   exact ne_top_of_le_ne_top (ENNReal.mul_ne_top hK h1) hE1
 
-/-- **Norming of a nonnegative function.** On a σ-finite measure space, let `p` and `p'` be
-Hölder conjugate. If an almost everywhere measurable `U : α → ℝ≥0∞` satisfies
-`∫ U f ≤ K ‖f‖_p` for every almost everywhere measurable `f : α → ℝ≥0∞` with `‖f‖_p < ∞`, then
-`‖U‖_{p'} ≤ K`. -/
+/-- *Norming of a nonnegative function.* On a σ-finite measure space, let {lean}`p` and {lean}`p'`
+be Hölder conjugate. If an almost everywhere measurable $`U : \alpha \to \mathbb{R}\ge0\infty`
+satisfies $`\int U f \le K \|f\|_p` for every almost everywhere measurable
+$`f : \alpha \to \mathbb{R}\ge0\infty` with $`\|f\|_p < \infty`, then $`\|U\|_{p'} \le K`. -/
 theorem _root_.AEMeasurable.eLpNorm_le_of_forall_lintegral_mul_le [SigmaFinite μ]
     {p p' : ℝ≥0∞} [hpp : p.HolderConjugate p'] {U : α → ℝ≥0∞} (hU : AEMeasurable U μ)
     {K : ℝ≥0∞}
@@ -501,21 +514,22 @@ section NormingSubspace
 
 /-! ### Norming by simple functions with values in a norming subspace of the dual
 
-Let `Y` be a linear subspace of `X⋆` that norms `X`, that is, `‖x‖` is the supremum of `‖y x‖`
-over the `y ∈ Y` with `‖y‖ ≤ 1`. Then the simple functions with values in `Y`, paired with
-`h : α → X` by `∫ g x (h x) dμ`, already norm `h` in `L^q`: for `h ∈ L^q` with `q < ∞` on any
-measure space, for every `q` and almost everywhere strongly measurable `h` on a σ-finite one, and
-for every `q` on any measure space when `h` is almost everywhere finitely strongly measurable.
-The case `Y = X⋆` says that the integral pairing of `L^{q'}(μ; X⋆)` with `L^q(μ; X)` is
-norming. -/
+Let $`Y` be a linear subspace of $`X^{\star}` that norms $`X`, that is, $`\|x\|` is the supremum of
+$`\|y x\|` over the $`y \in Y` with $`\|y\| \le 1`. Then the simple functions with values in $`Y`,
+paired with $`h : \alpha \to X` by $`\int g(x)(h(x)) \, d\mu`, already norm $`h` in $`L^q`: for
+$`h \in L^q` with $`q < \infty` on any measure space, for every $`q` and almost everywhere strongly
+measurable $`h` on a σ-finite one, and for every $`q` on any measure space when $`h` is almost
+everywhere finitely strongly measurable. The case $`Y = X^{\star}` says that the integral pairing of
+$`L^{q'}(\mu; X^{\star})` with $`L^q(\mu; X)` is norming. -/
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] {Y : Submodule 𝕜 (StrongDual 𝕜 X)}
 
-/-- Let `φ` be a simple function vanishing off a set of finite measure, and let `ψ` send each
-value of `φ` to a functional in `Y` of norm at most one, with `ψ 0 = 0`. Under the hypothesis of
-the norming theorems, the scalar function `x ↦ ψ (φ x) (h x)` has `L^q` norm at most `C`: pairing
-it with a scalar simple function `g` is pairing `h` with the `Y`-valued simple function
-`x ↦ g x • ψ (φ x)`. -/
+/-- Let {lean}`φ` be a simple function vanishing off a set of finite measure, and let {lean}`ψ` send
+each value of {lean}`φ` to a functional in {lean}`Y` of norm at most one, with {lean}`ψ 0 = 0`.
+Under the hypothesis of the norming theorems, the scalar function
+$`x \mapsto \psi(\varphi(x))(h(x))` has $`L^q` norm at most {lean}`C`: pairing it with a scalar
+simple function $`g` is pairing {lean}`h` with the {lean}`Y`-valued simple function
+$`x \mapsto g(x) \cdot \psi(\varphi(x))`. -/
 private theorem eLpNorm_apply_comp_le {q q' : ℝ≥0∞} [q.HolderConjugate q'] {h : α → X}
     (hh : MemLp h q μ) (hq : q ≠ ∞) {C : ℝ≥0∞}
     (hC : ∀ g : SimpleFunc α (StrongDual 𝕜 X), (∀ x, g x ∈ Y) → Integrable g μ →
@@ -548,9 +562,10 @@ private theorem eLpNorm_apply_comp_le {q q' : ℝ≥0∞} [q.HolderConjugate q']
     _ ≤ C * eLpNorm G q' μ := hC G (fun x ↦ hG x ▸ Y.smul_mem _ (hψY _)) hGint
     _ ≤ C * eLpNorm g q' μ := by gcongr; exact eLpNorm_mono G.aestronglyMeasurable hGg
 
-/-- The main step of `MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`: a simple
-function `φ ∈ L^q` satisfies `‖φ‖_q ≤ C + ‖h - φ‖_q`. Test `h` against functionals `ψ (φ x) ∈ Y`
-with `a ‖φ x‖ ≤ ‖ψ (φ x) (φ x)‖` for `a < 1`, and let `a` tend to one. -/
+/-- The main step of {forward}`MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`: a
+simple function $`\varphi \in L^q` satisfies $`\|\varphi\|_q \le C + \|h - \varphi\|_q`. Test
+{lean}`h` against functionals $`\psi(\varphi(x)) \in Y` with
+$`a \|\varphi x\| \le \|\psi (\varphi x) (\varphi x)\|` for $`a < 1`, and let $`a` tend to one. -/
 private theorem eLpNorm_simpleFunc_le_add_eLpNorm_sub
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {q q' : ℝ≥0∞}
     [hqq : q.HolderConjugate q'] {h : α → X} (hh : MemLp h q μ) (hq : q ≠ ∞) {C : ℝ≥0∞}
@@ -596,10 +611,11 @@ private theorem eLpNorm_simpleFunc_le_add_eLpNorm_sub
         rw [eLpNorm_norm _ hkm, eLpNorm_norm _ hsub]
     _ ≤ C + eLpNorm (h - ⇑φ) q μ := by gcongr
 
-/-- **Norming by simple functions with values in a norming subspace, `q < ∞`.** Let `Y` be a
-linear subspace of `X⋆` that norms `X`, and let `q < ∞` and `q'` be Hölder conjugate. If
-`h ∈ L^q(μ; X)` satisfies `‖∫ g x (h x) dμ‖ ≤ C ‖g‖_{q'}` for every integrable simple function
-`g` with values in `Y`, then `‖h‖_q ≤ C`. This holds on any measure space. -/
+/-- *Norming by simple functions with values in a norming subspace, $`q < \infty`.* Let {lean}`Y` be
+a linear subspace of $`X^{\star}` that norms {lean}`X`, and let $`q < \infty` and {lean}`q'` be
+Hölder conjugate. If $`h \in L^q(\mu; X)` satisfies $`\|\int g(x)(h(x)) \, d\mu\| \le C \|g\|_{q'}`
+for every integrable simple function $`g` with values in {lean}`Y`, then $`\|h\|_q \le C`. This
+holds on any measure space. -/
 theorem MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {q q' : ℝ≥0∞}
     [hqq : q.HolderConjugate q'] {h : α → X} (hh : MemLp h q μ) (hq : q ≠ ∞) {C : ℝ≥0∞}
@@ -618,10 +634,10 @@ theorem MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top
         exact key.trans (by gcongr)
     _ = C + ε := by rw [add_comm, add_assoc, ENNReal.add_halves]
 
-/-- **Norming `L¹` by simple functions of essential norm at most one.** Let `Y` be a linear
-subspace of `X⋆` that norms `X`. On any measure space, for `h ∈ L¹(μ; X)` and every
-`r < ‖h‖₁` there is an integrable simple function `g` with values in `Y` and `‖g‖_∞ ≤ 1` such
-that `r < ‖∫ g x (h x) dμ‖`. -/
+/-- *Norming $`L^1` by simple functions of essential norm at most one.* Let {lean}`Y` be a linear
+subspace of $`X^{\star}` that norms {lean}`X`. On any measure space, for $`h \in L^1(\mu; X)` and
+every $`r < \|h\|_1` there is an integrable simple function $`g` with values in {lean}`Y` and
+$`\|g\|_{\infty} \le 1` such that $`r < \|\int g(x)(h(x)) \, d\mu\|`. -/
 theorem MemLp.exists_simpleFunc_lt_enorm_integral_apply_of_lt_eLpNorm
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {h : α → X} (hh : MemLp h 1 μ)
     {r : ℝ≥0∞} (hr : r < eLpNorm h 1 μ) :
@@ -658,8 +674,8 @@ theorem MemLp.exists_simpleFunc_lt_enorm_integral_apply_of_lt_eLpNorm
     _ ≤ a * r := by gcongr
     _ = r * a := mul_comm _ _
 
-/-- Testing `h` against a `Y`-valued simple function `g` on a measurable set `S` is testing `h`
-against `1_S g` on the whole space. -/
+/-- Testing {lean}`h` against a {lean}`Y`-valued simple function {lean}`g` on a measurable set
+{lean}`S` is testing {lean}`h` against $`1_S g` on the whole space. -/
 private theorem enorm_setIntegral_apply_le {r : ℝ≥0∞} {h : α → X} {C : ℝ≥0∞}
     (hC : ∀ g : SimpleFunc α (StrongDual 𝕜 X), (∀ x, g x ∈ Y) → Integrable g μ →
       ‖∫ x, g x (h x) ∂μ‖ₑ ≤ C * eLpNorm g r μ)
@@ -680,8 +696,8 @@ private theorem enorm_setIntegral_apply_le {r : ℝ≥0∞} {h : α → X} {C : 
         · simp [hxS]
     _ = C * eLpNorm (S.indicator g) r μ := by rw [g.coe_restrict hS]
 
-/-- Testing the truncation `1_S h'` of a representative `h'` of `h` against a `Y`-valued simple
-function `g` is testing `h` against `1_S g`. -/
+/-- Testing the truncation $`1_S h'` of a representative $`h'` of {lean}`h` against a
+{lean}`Y`-valued simple function {lean}`g` is testing {lean}`h` against $`1_S g`. -/
 private theorem enorm_integral_apply_indicator_le {r : ℝ≥0∞} {h : α → X}
     (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
     (hC : ∀ g : SimpleFunc α (StrongDual 𝕜 X), (∀ x, g x ∈ Y) → Integrable g μ →
@@ -697,10 +713,11 @@ private theorem enorm_integral_apply_indicator_le {r : ℝ≥0∞} {h : α → X
         by_cases hxS : x ∈ S <;> simp [hxS, hx]
     _ ≤ C * eLpNorm (S.indicator g) r μ := enorm_setIntegral_apply_le hC hS hgY hg.integrableOn
 
-/-- **Norming by simple functions with values in a norming subspace, `q = ∞`.** On a σ-finite
-measure space, let `Y` be a linear subspace of `X⋆` that norms `X`. If an almost everywhere
-strongly measurable `h` satisfies `‖∫ g x (h x) dμ‖ ≤ C ‖g‖₁` for every integrable simple function
-`g` with values in `Y`, then `‖h‖_∞ ≤ C`. In particular `h ∈ L^∞(μ; X)` as soon as `C < ∞`. -/
+/-- *Norming by simple functions with values in a norming subspace, $`q = \infty`.* On a σ-finite
+measure space, let {lean}`Y` be a linear subspace of $`X^{\star}` that norms {lean}`X`. If an almost
+everywhere strongly measurable {lean}`h` satisfies $`\|\int g(x)(h(x)) \, d\mu\| \le C \|g\|_1` for
+every integrable simple function $`g` with values in {lean}`Y`, then $`\|h\|_{\infty} \le C`. In
+particular $`h \in L^{\infty}(\mu; X)` as soon as $`C < \infty`. -/
 theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_apply_le [SigmaFinite μ]
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {h : α → X}
     (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -741,15 +758,15 @@ theorem AEStronglyMeasurable.eLpNorm_top_le_of_forall_enorm_integral_apply_le [S
         gcongr
         exact Set.inter_subset_left
 
-/-- **Norming by simple functions with values in a norming subspace.** On a σ-finite measure
-space, let `Y` be a linear subspace of `X⋆` that norms `X`, and let `q` and `q'` be Hölder
-conjugate. If an almost everywhere strongly measurable `h` satisfies
-`‖∫ g x (h x) dμ‖ ≤ C ‖g‖_{q'}` for every integrable simple function `g` with values in `Y`, then
-`‖h‖_q ≤ C`.
+/-- *Norming by simple functions with values in a norming subspace.* On a σ-finite measure space,
+let {lean}`Y` be a linear subspace of $`X^{\star}` that norms {lean}`X`, and let {lean}`q` and
+{lean}`q'` be Hölder conjugate. If an almost everywhere strongly measurable {lean}`h` satisfies
+$`\|\int g(x)(h(x)) \, d\mu\| \le C \|g\|_{q'}` for every integrable simple function $`g` with
+values in {lean}`Y`, then $`\|h\|_q \le C`.
 
-Unlike `MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`, `h` is not assumed to lie
-in `L^q`: for `q < ∞` the bound is first proved for the truncations of `h` to the sets where it is
-bounded inside a spanning set of the measure. -/
+Unlike {name}`MemLp.eLpNorm_le_of_forall_enorm_integral_apply_le_of_ne_top`, {lean}`h` is not
+assumed to lie in $`L^q`: for $`q < \infty` the bound is first proved for the truncations of
+{lean}`h` to the sets where it is bounded inside a spanning set of the measure. -/
 theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le [SigmaFinite μ]
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {q q' : ℝ≥0∞}
     [hqq : q.HolderConjugate q'] {h : α → X} (hh : AEStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -779,16 +796,17 @@ theorem AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le [Sigma
     fun g hgY hg ↦ (enorm_integral_apply_indicator_le hh hC hS hgY hg).trans
       (by gcongr; exact eLpNorm_indicator_le (⇑g) hS.nullMeasurableSet)
 
-/-- **Norming by simple functions with values in a norming subspace, arbitrary measure.** Let `Y`
-be a linear subspace of `X⋆` that norms `X`, and let `q` and `q'` be Hölder conjugate. If an
-almost everywhere finitely strongly measurable `h` satisfies `‖∫ g x (h x) dμ‖ ≤ C ‖g‖_{q'}` for
-every integrable simple function `g` with values in `Y`, then `‖h‖_q ≤ C`, on an arbitrary
-measure space. The function `h` is not assumed to lie in `L^q`.
+/-- *Norming by simple functions with values in a norming subspace, arbitrary measure.* Let
+{lean}`Y` be a linear subspace of $`X^{\star}` that norms {lean}`X`, and let {lean}`q` and
+{lean}`q'` be Hölder conjugate. If an almost everywhere finitely strongly measurable {lean}`h`
+satisfies $`\|\int g(x)(h(x)) \, d\mu\| \le C \|g\|_{q'}` for every integrable simple function $`g`
+with values in {lean}`Y`, then $`\|h\|_q \le C`, on an arbitrary measure space. The function
+{lean}`h` is not assumed to lie in $`L^q`.
 
-Finite strong measurability cannot be weakened to strong measurability: if `μ` gives infinite
+Finite strong measurability cannot be weakened to strong measurability: if {lean}`μ` gives infinite
 measure to a measurable set with no measurable subset of finite positive measure, every integrable
 function vanishes almost everywhere on it, so the indicator of that set times a nonzero vector
-pairs to zero with every test function although its `L^q` norm is positive. -/
+pairs to zero with every test function although its $`L^q` norm is positive. -/
 theorem AEFinStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le
     (hY : ∀ x : X, ∀ r < ‖x‖, ∃ y ∈ Y, ‖y‖ ≤ 1 ∧ r < ‖y x‖) {q q' : ℝ≥0∞}
     [q.HolderConjugate q'] {h : α → X} (hh : AEFinStronglyMeasurable h μ) {C : ℝ≥0∞}
@@ -810,8 +828,10 @@ theorem AEFinStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_apply_le
 
 end NormingSubspace
 
-/-- If a continuous linear functional `Λ` on `L^q'(μ)` is integration against `h` at the class of
-`σ`, then `‖∫ h σ‖ ≤ ‖Λ‖ ‖σ‖_q'`. This is the hypothesis of the norming lemmas above. -/
+/-- If a continuous linear functional {lean}`Λ` on $`L^{q'}(\mu)` is integration against {lean}`h`
+at the class of {lean}`σ`, then $`\|\int h \sigma\| \le \|\Lambda\| \|\sigma\|_{q'}`. This is the
+hypothesis of the norming lemmas above.
+-/
 theorem Lp.enorm_integral_mul_le_of_apply_eq {q' : ℝ≥0∞} [Fact (1 ≤ q')]
     (Λ : StrongDual 𝕜 (Lp 𝕜 q' μ)) {h σ : α → 𝕜} (hσ : MemLp σ q' μ)
     (hΛ : Λ (hσ.toLp σ) = ∫ x, h x * hσ.toLp σ x ∂μ) :
@@ -834,9 +854,10 @@ section toDual
 variable {q q' : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ q')] [q.HolderConjugate q']
 
 variable (𝕜 μ q q') in
-/-- On a σ-finite measure space, for Hölder conjugate exponents `q` and `q'`, the integral pairing
-`g ↦ (f ↦ ∫ g f dμ)` is a linear isometry from `L^q(μ)` to the continuous dual of `L^q'(μ)`:
-integration against `g` is a continuous linear functional on `L^q'(μ)` of norm `‖g‖_q`. -/
+/-- On a σ-finite measure space, for Hölder conjugate exponents {lean}`q` and {lean}`q'`, the
+integral pairing $`g \mapsto (f \mapsto \int g f \, d\mu)` is a linear isometry from $`L^q(\mu)` to
+the continuous dual of $`L^{q'}(\mu)`: integration against $`g` is a continuous linear functional on
+$`L^{q'}(\mu)` of norm $`\|g\|_q`. -/
 noncomputable def toDual [SigmaFinite μ] : Lp 𝕜 q μ →ₗᵢ[𝕜] StrongDual 𝕜 (Lp 𝕜 q' μ) where
   toLinearMap := ((ContinuousLinearMap.mul 𝕜 𝕜).lpPairing μ q q' :
     Lp 𝕜 q μ →ₗ[𝕜] StrongDual 𝕜 (Lp 𝕜 q' μ))
@@ -860,8 +881,8 @@ theorem toDual_apply [SigmaFinite μ] (g : Lp 𝕜 q μ) (f : Lp 𝕜 q' μ) :
   rw [toDual, LinearIsometry.coe_mk, ContinuousLinearMap.coe_coe,
     ContinuousLinearMap.lpPairing_mul_eq_integral]
 
-/-- Pairing `g ∈ L^q(μ)` with the indicator function of a set `s` of finite measure, scaled by
-`c`, gives `c` times the integral of `g` over `s`. -/
+/-- Pairing $`g \in L^q(\mu)` with the indicator function of a set {lean}`s` of finite measure,
+scaled by {lean}`c`, gives {lean}`c` times the integral of {lean}`g` over {lean}`s`. -/
 -- High priority, so that `simp` uses this lemma before unfolding the pairing by `toDual_apply`.
 @[simp high]
 theorem toDual_indicatorConstLp [SigmaFinite μ] (g : Lp 𝕜 q μ) {s : Set α}

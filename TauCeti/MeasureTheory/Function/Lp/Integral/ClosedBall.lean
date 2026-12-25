@@ -15,14 +15,19 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Normed.Module.OpenDiameter
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed-ball cutoff integral bounds for `Lᵖ` functions
+# Closed-ball cutoff integral bounds for $`L^p` functions
 
-Bounds `‖∫ y in Ω, g y ∂μ‖` on a bounded open set `Ω ⊆ E` against `f ∈ Lᵖ(Ω; F)` (`1 ≤ p ≤ ∞`) in
-terms of `Metric.diam Ω` and the chunkiness parameter `γ` when `g` is supported in `closedBall x₀ ρ`
-with `Metric.diam Ω ≤ γ * ρ` (`MeasureTheory.Lp.norm_setIntegral_le_of_support_subset_closedBall`),
-feeding uniform Sobolev averaged-Taylor bounds.
+Bounds $`\left\| \int_{\Omega} g(y) \, d\mu(y) \right\|` on a bounded open set $`\Omega \subseteq E`
+against $`f \in L^p(\Omega; F)` ($`1 \le p \le \infty`) in terms of $`\operatorname{diam}(\Omega)`
+and the chunkiness parameter $`\gamma` when $`g` is supported in
+$`\operatorname{closedBall}(x_0, \rho)` with $`\operatorname{diam}(\Omega) \le \gamma \rho`
+({forward}`MeasureTheory.Lp.norm_setIntegral_le_of_support_subset_closedBall`), feeding uniform
+Sobolev averaged-Taylor bounds.
 -/
 
 public section
@@ -36,7 +41,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace ℝ
   [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {Ω : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Closed-ball cutoff integral bound on `Lᵖ(Ω)`.** -/
+/-- *Closed-ball cutoff integral bound on $`L^p(\Omega)`.* -/
 theorem norm_setIntegral_le_of_support_subset_closedBall
     {F G : Type*} [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (hΩ_bdd : Bornology.IsBounded (Ω : Set E)) (f : Lp F p (μ.restrict Ω))

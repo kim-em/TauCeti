@@ -11,53 +11,60 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds from a pointwise bound by two functions
+# $`L^p` bounds from a pointwise bound by two functions
 
-If `‖f‖ ≤ A ‖g‖ + B ‖h‖` almost everywhere, then for `1 ≤ p` the Minkowski inequality gives
-`‖f‖_{Lᵖ} ≤ A ‖g‖_{Lᵖ} + B ‖h‖_{Lᵖ}` (`TauCeti.eLpNorm_le_mul_add_mul_of_ae_norm_le`). This is the
-`Lᵖ` step of a product rule estimate such as `‖ψ Du + Dψ ⊗ u‖_{Lᵖ}`, where only the pointwise
-bound depends on the product. For `0 ≤ c`, scaling the norm of `f` by `c` scales its `Lᵖ` norm:
-`‖c |f|‖_{Lᵖ} = c ‖f‖_{Lᵖ}` (`TauCeti.eLpNorm_const_mul_norm`), so for `0 ≤ R, c` the Minkowski
-inequality gives `‖R |f| + c |g|‖_{Lᵖ} ≤ R ‖f‖_{Lᵖ} + c ‖g‖_{Lᵖ}`
-(`TauCeti.eLpNorm_mul_norm_add_mul_norm_le`).
+If $`\|f\| \le A \|g\| + B \|h\|` almost everywhere, then for $`1 \le p` the Minkowski inequality
+gives $`\|f\|_{L^p} \le A \|g\|_{L^p} + B \|h\|_{L^p}`
+({forward}`TauCeti.eLpNorm_le_mul_add_mul_of_ae_norm_le`). This is the $`L^p` step of a product rule
+estimate such as $`\|\psi Du + D\psi \otimes u\|_{L^p}`, where only the pointwise bound depends on
+the product. For $`0 \le c`, scaling the norm of $`f` by $`c` scales its $`L^p` norm:
+$`\|c |f|\|_{L^p} = c \|f\|_{L^p}` ({forward}`TauCeti.eLpNorm_const_mul_norm`), so for $`0 \le R, c`
+the Minkowski inequality gives $`\|R |f| + c |g|\|_{L^p} \le R \|f\|_{L^p} + c \|g\|_{L^p}`
+({forward}`TauCeti.eLpNorm_mul_norm_add_mul_norm_le`).
 
-If `f` differs from `g` by at most `M` on a measurable set `s` and `‖g‖_{Lᵖ(s)} ≤ B`, the same
-inequality gives `‖f‖_{Lᵖ(s)} ≤ μ(s)^(1/p) M + B` (`TauCeti.eLpNorm_restrict_le_of_norm_sub_le`).
-This bounds a function in `Lᵖ` when it equals an `Lᵖ`-bounded function up to bounded
-zeroth-order terms.
+If $`f` differs from $`g` by at most $`M` on a measurable set $`s` and $`\|g\|_{L^p(s)} \le B`, the
+same inequality gives $`\|f\|_{L^p(s)} \le \mu(s)^{1/p} M + B`
+({forward}`TauCeti.eLpNorm_restrict_le_of_norm_sub_le`). This bounds a function in $`L^p` when it
+equals an $`L^p`-bounded function up to bounded zeroth-order terms.
 
-Finally, for `1 ≤ c`, a perturbation `h` with `‖h‖_{Lᵖ} ≤ c R ‖f‖_{Lᵖ}` is absorbed into the
-constant of a bound `C (‖g + h‖_{Lᵖ} + R⁻¹ U)`, which becomes at most
-`c C (‖g‖_{Lᵖ} + R ‖f‖_{Lᵖ} + R⁻¹ U)` (`TauCeti.mul_eLpNorm_add_le_of_eLpNorm_le`).
+Finally, for $`1 \le c`, a perturbation $`h` with $`\|h\|_{L^p} \le c R \|f\|_{L^p}` is absorbed
+into the constant of a bound $`C (\|g + h\|_{L^p} + R^{-1} U)`, which becomes at most
+$`c C (\|g\|_{L^p} + R \|f\|_{L^p} + R^{-1} U)`
+({forward}`TauCeti.mul_eLpNorm_add_le_of_eLpNorm_le`).
 
-For every exponent `p`, including the quasi-normed range `0 < p < 1`, the `Lᵖ` seminorm is a
-`ρ`-norm with `ρ = min 1 p`: `‖f + g‖_{Lᵖ} ^ ρ ≤ ‖f‖_{Lᵖ} ^ ρ + ‖g‖_{Lᵖ} ^ ρ`
-(`TauCeti.eLpNorm_add_rpow_min_le`), and the same holds for finite sums when `p ≠ 0`
-(`TauCeti.eLpNorm_sum_rpow_min_le`). Unlike the quasi-triangle inequality with the constant
-`ENNReal.LpAddConst p`, this bound does not deteriorate when it is iterated over many summands.
-That constant is at least `1` (`ENNReal.one_le_LpAddConst`).
+For every exponent $`p`, including the quasi-normed range $`0 < p < 1`, the $`L^p` seminorm is a
+$`\rho`-norm with $`\rho = \min 1 p`:
+$`\|f + g\|_{L^p}^\rho \le \|f\|_{L^p}^\rho + \|g\|_{L^p}^\rho`
+({forward}`TauCeti.eLpNorm_add_rpow_min_le`), and the same holds for finite sums when $`p \ne 0`
+({forward}`TauCeti.eLpNorm_sum_rpow_min_le`). Unlike the quasi-triangle inequality with the constant
+{forward_lean}`ENNReal.LpAddConst p`, this bound does not deteriorate when it is iterated over many
+summands. That constant is at least $`1` ({forward}`ENNReal.one_le_LpAddConst`).
 
-For every exponent `p`, the `Lᵖ` distance to a fixed function is continuous along `Lᵖ`
-convergence: if `‖U - Xᵢ‖_{Lᵖ} → 0`, then `‖Xᵢ - Y‖_{Lᵖ} → ‖U - Y‖_{Lᵖ}` in `[0, ∞]`, for every
-`Y` (`TauCeti.tendsto_eLpNorm_sub_of_tendsto_eLpNorm_sub`); for `p < 1` the squeeze runs on the
-`ρ`-th powers. Neither side needs to be finite and no
-measurability is assumed, so this applies to functions that lie in no common `Lᵖ` space.
-An `Lᵖ` limit of a.e. strongly measurable functions is a.e. strongly measurable
-(`TauCeti.aestronglyMeasurable_of_tendsto_eLpNorm_sub`).
+For every exponent $`p`, the $`L^p` distance to a fixed function is continuous along $`L^p`
+convergence: if $`\|U - X_i\|_{L^p} \to 0`, then $`\|X_i - Y\|_{L^p} \to \|U - Y\|_{L^p}` in
+$`[0, \infty]`, for every $`Y` ({forward}`TauCeti.tendsto_eLpNorm_sub_of_tendsto_eLpNorm_sub`); for
+$`p < 1` the squeeze runs on the $`\rho`-th powers. Neither side needs to be finite and no
+measurability is assumed, so this applies to functions that lie in no common $`L^p` space. An $`L^p`
+limit of a.e. strongly measurable functions is a.e. strongly measurable
+({forward}`TauCeti.aestronglyMeasurable_of_tendsto_eLpNorm_sub`).
 
-Distances measured by the sum of an `Lᵖ` and an `L^q` seminorm, for `1 ≤ p` and `1 ≤ q`, satisfy
-the triangle inequality: `‖a - c‖_{Lᵖ} + ‖f - h‖_{L^q}` is at most the sum of the corresponding
-distances through `(b, g)` (`TauCeti.eLpNorm_sub_add_eLpNorm_sub_le`).
+Distances measured by the sum of an $`L^p` and an $`L^q` seminorm, for $`1 \le p` and $`1 \le q`,
+satisfy the triangle inequality: $`\|a - c\|_{L^p} + \|f - h\|_{L^q}` is at most the sum of the
+corresponding distances through $`(b, g)` ({forward}`TauCeti.eLpNorm_sub_add_eLpNorm_sub_le`).
 
-Equal summands add up without loss: `‖n • f‖_{Lᵖ} ≤ n ‖f‖_{Lᵖ}` for every normed group of values
-(`TauCeti.eLpNorm_nsmul_le`).
+Equal summands add up without loss: $`\|n \cdot f\|_{L^p} \le n \|f\|_{L^p}` for every normed group
+of values ({forward}`TauCeti.eLpNorm_nsmul_le`).
 
-For every exponent `p`, adding a function in `Lᵖ` does not change membership in `Lᵖ`: if `g` is in
-`Lᵖ`, then `f + g` and `f - g` are in `Lᵖ` exactly when `f` is
-(`MeasureTheory.memLp_add_iff_memLp_left`, `MeasureTheory.memLp_sub_iff_memLp_left`), and
-symmetrically `g + f` is in `Lᵖ` exactly when `f` is (`MeasureTheory.memLp_add_iff_memLp_right`).
+For every exponent $`p`, adding a function in $`L^p` does not change membership in $`L^p`: if $`g`
+is in $`L^p`, then $`f + g` and $`f - g` are in $`L^p` exactly when $`f` is
+({forward}`MeasureTheory.memLp_add_iff_memLp_left`,
+{forward}`MeasureTheory.memLp_sub_iff_memLp_left`), and symmetrically $`g + f` is in $`L^p` exactly
+when $`f` is ({forward}`MeasureTheory.memLp_add_iff_memLp_right`).
 -/
 
 public section
@@ -67,7 +74,8 @@ open scoped ENNReal NNReal
 
 namespace ENNReal
 
-/-- The constant `LpAddConst p` of the quasi-triangle inequality in `Lᵖ` is at least `1`. -/
+/-- The constant {lean}`LpAddConst p` of the quasi-triangle inequality in $`L^p` is at least $`1`.
+-/
 theorem one_le_LpAddConst (p : ℝ≥0∞) : 1 ≤ LpAddConst p := by
   rw [LpAddConst]
   split_ifs with h
@@ -84,8 +92,9 @@ namespace TauCeti
 variable {α E F G : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E]
   [NormedAddCommGroup F] [NormedAddCommGroup G] {p : ℝ≥0∞}
 
-/-- Transfer a seminorm estimate between two pairs of approximating functions. Errors `δ`
-in the input and `η` in the output enlarge the bound by `C * δ + η`, for `1 ≤ p`. -/
+/-- Transfer a seminorm estimate between two pairs of approximating functions. Errors {lean}`δ` in
+the input and {lean}`η` in the output enlarge the bound by $`C \cdot \delta + \eta`, for $`1 \le p`.
+-/
 theorem eLpNorm_le_mul_add_of_approx (hp : 1 ≤ p) {f g : α → E} {u v : α → F}
     {C δ η : ℝ≥0∞} (huv : eLpNorm (u - v) p μ ≤ δ)
     (hfg : eLpNorm (f - g) p μ ≤ η) (hg : eLpNorm g p μ ≤ C * eLpNorm v p μ) :
@@ -100,8 +109,8 @@ theorem eLpNorm_le_mul_add_of_approx (hp : 1 ≤ p) {f g : α → E} {u v : α �
       add_le_add le_rfl (mul_le_mul' le_rfl (hv.trans (add_le_add le_rfl huv)))
     _ = _ := by ring
 
-/-- If `‖f‖ ≤ A ‖g‖ + B ‖h‖` almost everywhere, then for `1 ≤ p`,
-`‖f‖_{Lᵖ} ≤ A ‖g‖_{Lᵖ} + B ‖h‖_{Lᵖ}`. -/
+/-- If $`\|f\| \le A \|g\| + B \|h\|` almost everywhere, then for $`1 \le p`,
+$`\|f\|_{L^p} \le A \|g\|_{L^p} + B \|h\|_{L^p}`. -/
 theorem eLpNorm_le_mul_add_mul_of_ae_norm_le (hp : 1 ≤ p) {f : α → E} {g : α → F} {h : α → G}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
     (hh : AEStronglyMeasurable h μ) {A B : ℝ≥0}
@@ -115,16 +124,16 @@ theorem eLpNorm_le_mul_add_mul_of_ae_norm_le (hp : 1 ≤ p) {f : α → E} {g : 
         rw [eLpNorm_const_smul, eLpNorm_const_smul, eLpNorm_norm _ hg, eLpNorm_norm _ hh]
         simp
 
-/-- **Scaling the norm of a function.** For `0 ≤ c`, the `Lᵖ` norm of `x ↦ c ‖f x‖` is
-`c ‖f‖_{Lᵖ}`. -/
+/-- *Scaling the norm of a function.* For $`0 \le c`, the $`L^p` norm of $`x \mapsto c \|f x\|` is
+$`c \|f\|_{L^p}`. -/
 theorem eLpNorm_const_mul_norm {c : ℝ} (hc : 0 ≤ c) {f : α → E}
     (hf : AEStronglyMeasurable f μ) :
     eLpNorm (fun x ↦ c * ‖f x‖) p μ = ENNReal.ofReal c * eLpNorm f p μ := by
   have hcf : (fun x ↦ c * ‖f x‖) = c • fun x ↦ ‖f x‖ := funext fun _ ↦ (smul_eq_mul _ _).symm
   rw [hcf, eLpNorm_const_smul, eLpNorm_norm f hf, Real.eNorm_of_nonneg hc]
 
-/-- For `1 ≤ p` and `0 ≤ R, c`, the `Lᵖ` norm of `x ↦ R ‖f x‖ + c ‖g x‖` is at most
-`R ‖f‖_{Lᵖ} + c ‖g‖_{Lᵖ}`. -/
+/-- For $`1 \le p` and $`0 \le R, c`, the $`L^p` norm of $`x \mapsto R \|f x\| + c \|g x\|` is at
+most $`R \|f\|_{L^p} + c \|g\|_{L^p}`. -/
 theorem eLpNorm_mul_norm_add_mul_norm_le (hp : 1 ≤ p) {R c : ℝ} (hR : 0 ≤ R) (hc : 0 ≤ c)
     {f : α → E} {g : α → F} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     eLpNorm (fun x ↦ R * ‖f x‖ + c * ‖g x‖) p μ ≤
@@ -132,8 +141,9 @@ theorem eLpNorm_mul_norm_add_mul_norm_le (hp : 1 ≤ p) {R c : ℝ} (hR : 0 ≤ 
   refine (eLpNorm_add_le hp).trans_eq ?_
   rw [eLpNorm_const_mul_norm hR hf, eLpNorm_const_mul_norm hc hg]
 
-/-- **`Lᵖ` bounds up to a bounded error.** Let `1 ≤ p` and let `s` be measurable. If
-`‖f - g‖ ≤ M` on `s` and `‖g‖_{Lᵖ(s)} ≤ B`, then `‖f‖_{Lᵖ(s)} ≤ μ(s)^(1/p) M + B`. -/
+/-- *$`L^p` bounds up to a bounded error.* Let $`1 \le p` and let {lean}`s` be measurable. If
+$`\|f - g\| \le M` on {lean}`s` and $`\|g\|_{L^p(s)} \le B`, then
+$`\|f\|_{L^p(s)} \le \mu(s)^{1/p} M + B`. -/
 theorem eLpNorm_restrict_le_of_norm_sub_le (hp : 1 ≤ p) {s : Set α} (hs : MeasurableSet s)
     {f g : α → E} (hf : AEStronglyMeasurable f (μ.restrict s)) {M : ℝ} {B : ℝ≥0}
     (hM : ∀ x ∈ s, ‖f x - g x‖ ≤ M) (hB : eLpNorm g p (μ.restrict s) ≤ B) :
@@ -149,8 +159,9 @@ theorem eLpNorm_restrict_le_of_norm_sub_le (hp : 1 ≤ p) {s : Set α} (hs : Mea
         (Eventually.of_forall hM))).trans_eq ?_) hB
       rw [Measure.restrict_apply_univ]
 
-/-- **Absorbing a bounded perturbation into the constant.** Let `1 ≤ p` and `1 ≤ c`. If
-`‖h‖_{Lᵖ} ≤ c R ‖f‖_{Lᵖ}`, then `C (‖g + h‖_{Lᵖ} + R⁻¹ U) ≤ c C (‖g‖_{Lᵖ} + R ‖f‖_{Lᵖ} + R⁻¹ U)`. -/
+/-- *Absorbing a bounded perturbation into the constant.* Let $`1 \le p` and $`1 \le c`. If
+$`\|h\|_{L^p} \le c R \|f\|_{L^p}`, then
+$`C (\|g + h\|_{L^p} + R^{-1} U) \le c C (\|g\|_{L^p} + R \|f\|_{L^p} + R^{-1} U)`. -/
 theorem mul_eLpNorm_add_le_of_eLpNorm_le (hp1 : 1 ≤ p) {R : ℝ} (C c : ℝ≥0) (hc1 : 1 ≤ c)
     {g h : α → E} {f : α → F} {U : ℝ≥0∞}
     (hh : eLpNorm h p μ ≤ ENNReal.ofReal (c * R) * eLpNorm f p μ) :
@@ -171,10 +182,10 @@ theorem mul_eLpNorm_add_le_of_eLpNorm_le (hp1 : 1 ≤ p) {R : ℝ} (C c : ℝ≥
         rw [ENNReal.coe_mul]
         ring
 
-/-- **The `ρ`-triangle inequality** for the `Lᵖ` seminorm, `ρ = min 1 p`: for every exponent `p`,
-`‖f + g‖_{Lᵖ} ^ ρ ≤ ‖f‖_{Lᵖ} ^ ρ + ‖g‖_{Lᵖ} ^ ρ`. For `1 ≤ p` this is Minkowski's inequality, and
-for `p < 1`, where the `Lᵖ` seminorm is only a quasi-seminorm, it is the integrated form of
-`(a + b) ^ p ≤ a ^ p + b ^ p`. -/
+/-- *The $`\rho`-triangle inequality* for the $`L^p` seminorm, $`\rho = \min 1 p`: for every
+exponent {lean}`p`, $`\|f + g\|_{L^p}^\rho \le \|f\|_{L^p}^\rho + \|g\|_{L^p}^\rho`. For $`1 \le p`
+this is Minkowski's inequality, and for $`p < 1`, where the $`L^p` seminorm is only a
+quasi-seminorm, it is the integrated form of $`(a + b)^p \le a^p + b^p`. -/
 theorem eLpNorm_add_rpow_min_le (f g : α → E) :
     eLpNorm (f + g) p μ ^ (min 1 p).toReal ≤
       eLpNorm f p μ ^ (min 1 p).toReal + eLpNorm g p μ ^ (min 1 p).toReal := by
@@ -203,8 +214,8 @@ theorem eLpNorm_add_rpow_min_le (f g : α → E) :
     · simp [eLpNorm_of_not_aestronglyMeasurable hg, ENNReal.top_rpow_of_pos hr]
   · simp [eLpNorm_of_not_aestronglyMeasurable hf, ENNReal.top_rpow_of_pos hr]
 
-/-- **The `ρ`-triangle inequality for finite sums**, `ρ = min 1 p`: for `p ≠ 0`,
-`‖∑ i ∈ s, f i‖_{Lᵖ} ^ ρ ≤ ∑ i ∈ s, ‖f i‖_{Lᵖ} ^ ρ`. -/
+/-- *The $`\rho`-triangle inequality for finite sums*, $`\rho = \min 1 p`: for $`p \ne 0`,
+$`\left\|\sum_{i \in s} f(i)\right\|_{L^p}^\rho \le \sum_{i \in s} \|f(i)\|_{L^p}^\rho`. -/
 theorem eLpNorm_sum_rpow_min_le (hp : p ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → α → E) :
     eLpNorm (∑ i ∈ s, f i) p μ ^ (min 1 p).toReal ≤
       ∑ i ∈ s, eLpNorm (f i) p μ ^ (min 1 p).toReal := by
@@ -215,8 +226,8 @@ theorem eLpNorm_sum_rpow_min_le (hp : p ≠ 0) {ι : Type*} (s : Finset ι) (f :
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact (eLpNorm_add_rpow_min_le _ _).trans (add_le_add_right ih _)
 
-/-- A limit in `Lᵖ` of a.e. strongly measurable functions is a.e. strongly measurable,
-for every exponent `p`, along any nontrivial filter. -/
+/-- A limit in $`L^p` of a.e. strongly measurable functions is a.e. strongly measurable,
+for every exponent {lean}`p`, along any nontrivial filter. -/
 theorem aestronglyMeasurable_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι} [l.NeBot]
     {X : ι → α → E} {u : α → E} (hX : ∀ i, AEStronglyMeasurable (X i) μ)
     (h : Tendsto (fun i ↦ eLpNorm (X i - u) p μ) l (𝓝 0)) :
@@ -225,8 +236,8 @@ theorem aestronglyMeasurable_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
   simpa only [sub_sub_cancel] using
     (hX i).sub (aestronglyMeasurable_of_eLpNorm_lt_top hi)
 
-/-- **Continuity of the `Lᵖ` distance.** If `‖U - Xᵢ‖_{Lᵖ} → 0`, then
-`‖Xᵢ - Y‖_{Lᵖ} → ‖U - Y‖_{Lᵖ}` in `[0, ∞]`, for every exponent `p`. -/
+/-- *Continuity of the $`L^p` distance.* If $`\|U - X_i\|_{L^p} \to 0`, then
+$`\|X_i - Y\|_{L^p} \to \|U - Y\|_{L^p}` in $`[0, \infty]`, for every exponent {lean}`p`. -/
 theorem tendsto_eLpNorm_sub_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
     {X : ι → α → E} {U Y : α → E} (h : Tendsto (fun i ↦ eLpNorm (U - X i) p μ) l (𝓝 0)) :
     Tendsto (fun i ↦ eLpNorm (X i - Y) p μ) l (𝓝 (eLpNorm (U - Y) p μ)) := by
@@ -267,9 +278,9 @@ theorem tendsto_eLpNorm_sub_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι}
   simpa [Function.comp_def, ENNReal.rpow_rpow_inv hρ.ne'] using
     ((ENNReal.continuous_rpow_const (y := ρ⁻¹)).tendsto _).comp key
 
-/-- **The triangle inequality for a sum of two seminorm distances.** For `1 ≤ p` and `1 ≤ q`,
-the distance `‖a - c‖_{Lᵖ} + ‖f - h‖_{L^q}` between the pairs `(a, f)` and `(c, h)` is at most the
-sum of the distances from `(a, f)` to `(b, g)` and from `(b, g)` to `(c, h)`. -/
+/-- *The triangle inequality for a sum of two seminorm distances.* For $`1 \le p` and $`1 \le q`,
+the distance $`\|a - c\|_{L^p} + \|f - h\|_{L^q}` between the pairs $`(a, f)` and $`(c, h)` is at
+most the sum of the distances from $`(a, f)` to $`(b, g)` and from $`(b, g)` to $`(c, h)`. -/
 theorem eLpNorm_sub_add_eLpNorm_sub_le {q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q) (a b c : α → E)
     (f g h : α → F) :
     eLpNorm (a - c) p μ + eLpNorm (f - h) q μ ≤
@@ -278,8 +289,8 @@ theorem eLpNorm_sub_add_eLpNorm_sub_le {q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 �
   rw [add_add_add_comm, ← sub_add_sub_cancel a b c, ← sub_add_sub_cancel f g h]
   exact add_le_add (eLpNorm_add_le hp) (eLpNorm_add_le hq)
 
-/-- A multiple `n • f` has `Lᵖ` seminorm at most `n ‖f‖_{Lᵖ}`, for every exponent `p` and every
-normed group of values. -/
+/-- A multiple $`n \cdot f` has $`L^p` seminorm at most $`n \|f\|_{L^p}`, for every exponent
+{lean}`p` and every normed group of values. -/
 theorem eLpNorm_nsmul_le (n : ℕ) (f : α → E) : eLpNorm (n • f) p μ ≤ n * eLpNorm f p μ := by
   by_cases hf : AEStronglyMeasurable f μ
   · refine (eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul (c := n) (hf.const_smul n)
@@ -297,46 +308,50 @@ namespace MeasureTheory
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E] {p : ℝ≥0∞}
   {f g : α → E}
 
-/-- If `g` is in `Lᵖ`, then `f + g` is in `Lᵖ` exactly when `f` is, for every exponent `p`.
-See `memLp_add_iff_memLp_left'` for the pointwise form `fun x ↦ f x + g x`. -/
+/-- If {lean}`g` is in $`L^p`, then $`f + g` is in $`L^p` exactly when {lean}`f` is, for every
+exponent {lean}`p`. See {forward}`memLp_add_iff_memLp_left'` for the pointwise form
+{lean}`fun x ↦ f x + g x`. -/
 theorem memLp_add_iff_memLp_left (hg : MemLp g p μ) : MemLp (f + g) p μ ↔ MemLp f p μ :=
   ⟨fun h ↦ by simpa using h.sub hg, fun hf ↦ hf.add hg⟩
 
-/-- If `g` is in `Lᵖ`, then `fun x ↦ f x + g x` is in `Lᵖ` exactly when `f` is.
-See `memLp_add_iff_memLp_left` for the form `f + g`. -/
+/-- If {lean}`g` is in $`L^p`, then {lean}`fun x ↦ f x + g x` is in $`L^p` exactly when {lean}`f`
+is. See {name}`memLp_add_iff_memLp_left` for the form $`f + g`. -/
 theorem memLp_add_iff_memLp_left' (hg : MemLp g p μ) :
     MemLp (fun x ↦ f x + g x) p μ ↔ MemLp f p μ :=
   memLp_add_iff_memLp_left hg
 
-/-- If `g` is in `Lᵖ`, then `g + f` is in `Lᵖ` exactly when `f` is, for every exponent `p`.
-See `memLp_add_iff_memLp_right'` for the pointwise form `fun x ↦ g x + f x`. -/
+/-- If {lean}`g` is in $`L^p`, then $`g + f` is in $`L^p` exactly when {lean}`f` is, for every
+exponent {lean}`p`. See {forward}`memLp_add_iff_memLp_right'` for the pointwise form
+{lean}`fun x ↦ g x + f x`. -/
 theorem memLp_add_iff_memLp_right (hg : MemLp g p μ) : MemLp (g + f) p μ ↔ MemLp f p μ := by
   rw [add_comm, memLp_add_iff_memLp_left hg]
 
-/-- If `g` is in `Lᵖ`, then `fun x ↦ g x + f x` is in `Lᵖ` exactly when `f` is.
-See `memLp_add_iff_memLp_right` for the form `g + f`. -/
+/-- If {lean}`g` is in $`L^p`, then {lean}`fun x ↦ g x + f x` is in $`L^p` exactly when {lean}`f`
+is. See {name}`memLp_add_iff_memLp_right` for the form $`g + f`. -/
 theorem memLp_add_iff_memLp_right' (hg : MemLp g p μ) :
     MemLp (fun x ↦ g x + f x) p μ ↔ MemLp f p μ :=
   memLp_add_iff_memLp_right hg
 
-/-- If `g` is in `Lᵖ`, then `f - g` is in `Lᵖ` exactly when `f` is, for every exponent `p`.
-See `memLp_sub_iff_memLp_left'` for the pointwise form `fun x ↦ f x - g x`. -/
+/-- If {lean}`g` is in $`L^p`, then $`f - g` is in $`L^p` exactly when {lean}`f` is, for every
+exponent {lean}`p`. See {forward}`memLp_sub_iff_memLp_left'` for the pointwise form
+{lean}`fun x ↦ f x - g x`. -/
 theorem memLp_sub_iff_memLp_left (hg : MemLp g p μ) : MemLp (f - g) p μ ↔ MemLp f p μ := by
   rw [sub_eq_add_neg, memLp_add_iff_memLp_left hg.neg]
 
-/-- If `g` is in `Lᵖ`, then `fun x ↦ f x - g x` is in `Lᵖ` exactly when `f` is.
-See `memLp_sub_iff_memLp_left` for the form `f - g`. -/
+/-- If {lean}`g` is in $`L^p`, then {lean}`fun x ↦ f x - g x` is in $`L^p` exactly when {lean}`f`
+is. See {name}`memLp_sub_iff_memLp_left` for the form $`f - g`. -/
 theorem memLp_sub_iff_memLp_left' (hg : MemLp g p μ) :
     MemLp (fun x ↦ f x - g x) p μ ↔ MemLp f p μ :=
   memLp_sub_iff_memLp_left hg
 
-/-- If `g` is in `Lᵖ`, then `g - f` is in `Lᵖ` exactly when `f` is, for every exponent `p`.
-See `memLp_sub_iff_memLp_right'` for the pointwise form `fun x ↦ g x - f x`. -/
+/-- If {lean}`g` is in $`L^p`, then $`g - f` is in $`L^p` exactly when {lean}`f` is, for every
+exponent {lean}`p`. See {forward}`memLp_sub_iff_memLp_right'` for the pointwise form
+{lean}`fun x ↦ g x - f x`. -/
 theorem memLp_sub_iff_memLp_right (hg : MemLp g p μ) : MemLp (g - f) p μ ↔ MemLp f p μ := by
   rw [sub_eq_add_neg, memLp_add_iff_memLp_right hg, memLp_neg_iff]
 
-/-- If `g` is in `Lᵖ`, then `fun x ↦ g x - f x` is in `Lᵖ` exactly when `f` is.
-See `memLp_sub_iff_memLp_right` for the form `g - f`. -/
+/-- If {lean}`g` is in $`L^p`, then {lean}`fun x ↦ g x - f x` is in $`L^p` exactly when {lean}`f`
+is. See {name}`memLp_sub_iff_memLp_right` for the form $`g - f`. -/
 theorem memLp_sub_iff_memLp_right' (hg : MemLp g p μ) :
     MemLp (fun x ↦ g x - f x) p μ ↔ MemLp f p μ :=
   memLp_sub_iff_memLp_right hg

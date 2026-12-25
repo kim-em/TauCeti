@@ -9,20 +9,24 @@ public import TauCeti.Analysis.InnerProductSpace.Complexification
 public import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution commutes with the complexification of real `Lᵖ` fields
+# Convolution commutes with the complexification of real $`L^p` fields
 
-Let `X` be a real inner product space and `μ` a measure. The complexification `f ↦ f + 0 i` of
-real fields, postcomposition with `WithLp.complexificationOfRealₗᵢ X`, is the linear isometry
-`(WithLp.complexificationOfRealₗᵢ X).compLpₗᵢ p μ` from `Lᵖ(μ; X)` to `Lᵖ(μ; X_ℂ)`. It lets real
-fields be measured by norms defined for complex ones, such as Mathlib's Bessel-potential norms or
-Plancherel's theorem.
+Let $`X` be a real inner product space and $`\mu` a measure. The complexification
+$`f \mapsto f + 0 i` of real fields, postcomposition with {name}`WithLp.complexificationOfRealₗᵢ` at
+$`X`, is the linear isometry {name}`LinearIsometry.compLpₗᵢ` of
+{name}`WithLp.complexificationOfRealₗᵢ` at $`X`, $`p` and $`\mu` (μ) from $`L^p(\mu; X)` to
+$`L^p(\mu; X_{\mathbb{C}})`. It lets real fields be measured by norms defined for complex ones, such
+as Mathlib's Bessel-potential norms or Plancherel's theorem.
 
 ## Main declarations
 
-* `TauCeti.compLpₗᵢ_complexificationOfRealₗᵢ_convolutionLp`: the complexification commutes with
-  convolution with a real kernel.
+* {forward}`TauCeti.compLpₗᵢ_complexificationOfRealₗᵢ_convolutionLp`: the complexification commutes
+  with convolution with a real kernel.
 -/
 
 public section
@@ -36,7 +40,7 @@ open scoped ENNReal
 
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 
-/-- The complexification of real `Lᵖ` fields commutes with convolution with a real kernel. -/
+/-- The complexification of real $`L^p` fields commutes with convolution with a real kernel. -/
 theorem compLpₗᵢ_complexificationOfRealₗᵢ_convolutionLp {E : Type*} [MeasurableSpace E]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E}
     [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)] [CompleteSpace X] (hp : p ≠ ∞) (k : E → ℝ)

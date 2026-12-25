@@ -10,29 +10,33 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` bounds from a geometric tail recursion
+# $`L^p` bounds from a geometric tail recursion
 
-Let `f` take values in `[0, ∞]`. Suppose that raising the level by a fixed step `a > 0` multiplies
-the measure of the superlevel set by at most `η`:
+Let $`f` take values in $`[0, \infty]`. Suppose that raising the level by a fixed step $`a > 0`
+multiplies the measure of the superlevel set by at most $`\eta`:
 
-`μ {t + a < f} ≤ η μ {t < f}` for every `t > 0`.
+$`\mu\{t + a < f\} \le \eta \, \mu\{t < f\}` for every $`t > 0`.
 
-Iterating, `μ {j a < f} ≤ ηʲ μ {0 < f}` for every natural number `j`
-(`TauCeti.measure_natCast_mul_lt_le_pow_mul`). Since `f ≤ a ∑ⱼ 1_{j a < f}`
-(`ENNReal.le_tsum_ite_natCast_mul_lt`), Minkowski's inequality for series gives, for `1 ≤ p`,
+Iterating, $`\mu\{j a < f\} \le \eta^j \, \mu\{0 < f\}` for every natural number $`j`
+({forward}`TauCeti.measure_natCast_mul_lt_le_pow_mul`). Since $`f \le a \sum_j 1_{\{j a < f\}}`
+({name}`ENNReal.le_tsum_ite_natCast_mul_lt`), Minkowski's inequality for series gives, for
+$`1 \le p`,
 
-`‖f‖_p ≤ a (1 - η^(1/p))⁻¹ μ {0 < f}^(1/p)`
+$`\|f\|_p \le a (1 - \eta^{1/p})^{-1} \mu\{0 < f\}^{1/p}`
 
-(`TauCeti.eLpNorm_le_of_measure_lt_add_le`). All quantities are extended nonnegative numbers, so
-the bound needs no assumption `η < 1`: for `η ≥ 1` the right side is infinite unless `f`
-vanishes almost everywhere. Measurability of `f` is needed only because Mathlib's `Lᵖ` seminorm is
-infinite on functions that are not almost everywhere strongly measurable.
+({forward}`TauCeti.eLpNorm_le_of_measure_lt_add_le`). All quantities are extended nonnegative
+numbers, so the bound needs no assumption $`\eta < 1`: for $`\eta \ge 1` the right side is infinite
+unless $`f` vanishes almost everywhere. Measurability of $`f` is needed only because Mathlib's
+$`L^p` seminorm is infinite on functions that are not almost everywhere strongly measurable.
 
 This is the step that turns the recursive decay of the distribution function produced by a
 stopping argument into a moment bound, as in the John–Nirenberg inequality for adapted sequences
-(T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+(T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
 pp. 187–191).
 -/
 
@@ -45,8 +49,9 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ≥0∞} {a : ℝ≥0} {η : ℝ≥0∞}
 
-/-- If each step of size `a` in the level multiplies the measure of the superlevel set by at
-most `η`, then the superlevel set at `j a` has measure at most `ηʲ` times that of the support. -/
+/-- If each step of size {lean}`a` in the level multiplies the measure of the superlevel set by at
+most {lean}`η`, then the superlevel set at $`j a` has measure at most $`\eta^j` times that of the
+support. -/
 theorem measure_natCast_mul_lt_le_pow_mul
     (h : ∀ t : ℝ≥0∞, 0 < t → μ {x | t + a < f x} ≤ η * μ {x | t < f x}) (j : ℕ) :
     μ {x | (j : ℝ≥0∞) * a < f x} ≤ η ^ j * μ {x | 0 < f x} := by
@@ -83,10 +88,10 @@ theorem measure_natCast_mul_lt_le_pow_mul
   exact le_of_tendsto' (tendsto_measure_iUnion_atTop hS) fun n ↦
     hstep _ (ENNReal.inv_pos.2 (by finiteness))
 
-/-- **`Lᵖ` bound from a geometric tail recursion.** Let `f` take values in `[0, ∞]`, and suppose
-that `μ {t + a < f} ≤ η μ {t < f}` for every `t > 0`, where `a > 0`. Then for `1 ≤ p`,
-`‖f‖_p ≤ a (1 - η^(1/p))⁻¹ μ {0 < f}^(1/p)`. The right side is infinite for `p = ∞`, and for
-`η ≥ 1` unless `μ {0 < f} = 0`. -/
+/-- *$`L^p` bound from a geometric tail recursion.* Let {lean}`f` take values in $`[0, \infty]`, and
+suppose that $`\mu\{t + a < f\} \le \eta \, \mu\{t < f\}` for every $`t > 0`, where $`a > 0`. Then
+for $`1 \le p`, $`\|f\|_p \le a (1 - \eta^{1/p})^{-1} \mu\{0 < f\}^{1/p}`. The right side is
+infinite for $`p = \infty`, and for $`\eta \ge 1` unless $`\mu\{0 < f\} = 0`. -/
 theorem eLpNorm_le_of_measure_lt_add_le (hf : AEMeasurable f μ) (ha : 0 < a)
     (h : ∀ t : ℝ≥0∞, 0 < t → μ {x | t + a < f x} ≤ η * μ {x | t < f x})
     {p : ℝ≥0∞} (hp : 1 ≤ p) :

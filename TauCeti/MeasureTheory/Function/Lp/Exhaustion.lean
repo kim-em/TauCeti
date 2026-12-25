@@ -11,28 +11,31 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact pieces and exhaustions in `Lᵖ`
+# Compact pieces and exhaustions in $`L^p`
 
-Weak formulations of partial differential equations pair a function of `Lᵖ` with a bounded,
+Weak formulations of partial differential equations pair a function of $`L^p` with a bounded,
 compactly supported test function, and a priori estimates on the whole space are obtained by
 cutting a function off to larger and larger balls. This file collects the measure-theoretic steps
-these arguments share, for `1 ≤ p < ∞` where needed.
+these arguments share, for $`1 \le p < \infty` where needed.
 
-* A measurable function vanishing off a compact set `K` and bounded on `K` by a multiple of `‖g‖`
-  for some `g ∈ Lᵖ`, `1 ≤ p`, is integrable
-  (`MeasureTheory.MemLp.integrable_of_norm_le_mul_of_isCompact`).
-* If `F k` differs from `F₀` only on a compact set, and there by at most `M ‖g k‖` with
-  `g k → 0` in `Lᵖ` along a filter, then `∫ F k → ∫ F₀`
-  (`TauCeti.tendsto_integral_of_norm_sub_le_of_isCompact`). This passes an integral identity
-  against a test function to an `Lᵖ` limit.
-* If functions `Φ k` converge to `g` almost everywhere along a countably generated filter and
-  `‖Φ k‖_{Lᵖ} ≤ Y + ε k` with `ε k → 0`, then `‖g‖_{Lᵖ} ≤ Y`, by Fatou's lemma
-  (`TauCeti.eLpNorm_le_of_ae_tendsto_of_eLpNorm_le_add`). This turns estimates for the cutoffs
-  of a function into an estimate for the function.
-* For `g ∈ Lᵖ`, `p < ∞`, the restrictions of `g` to the closed balls `B(x₀, k)` converge to `g`
-  in `Lᵖ` (`TauCeti.tendsto_eLpNorm_indicator_closedBall_sub`).
+* A measurable function vanishing off a compact set $`K` and bounded on $`K` by a multiple of
+  $`\|g\|` for some $`g \in L^p`, $`1 \le p`, is integrable
+  ({forward}`MeasureTheory.MemLp.integrable_of_norm_le_mul_of_isCompact`).
+* If $`F k` differs from $`F_0` only on a compact set, and there by at most $`M \|g k\|` with
+  $`g k \to 0` in $`L^p` along a filter, then $`\int F k \to \int F_0`
+  ({forward}`TauCeti.tendsto_integral_of_norm_sub_le_of_isCompact`). This passes an integral
+  identity against a test function to an $`L^p` limit.
+* If functions $`\Phi k` converge to $`g` almost everywhere along a countably generated filter and
+  $`\|\Phi k\|_{L^p} \le Y + \varepsilon k` with $`\varepsilon k \to 0`, then $`\|g\|_{L^p} \le Y`,
+  by Fatou's lemma ({forward}`TauCeti.eLpNorm_le_of_ae_tendsto_of_eLpNorm_le_add`). This turns
+  estimates for the cutoffs of a function into an estimate for the function.
+* For $`g \in L^p`, $`p < \infty`, the restrictions of $`g` to the closed balls $`B(x_0, k)`
+  converge to $`g` in $`L^p` ({forward}`TauCeti.tendsto_eLpNorm_indicator_closedBall_sub`).
 -/
 
 public section
@@ -46,8 +49,8 @@ variable {X F G : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurab
   [T2Space X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] [NormedAddCommGroup F]
   [NormedAddCommGroup G] {p : ℝ≥0∞}
 
-/-- A measurable function vanishing off a compact set `K` and bounded on `K` by a multiple of
-`‖g‖` for some `g ∈ Lᵖ`, `1 ≤ p`, is integrable. -/
+/-- A measurable function vanishing off a compact set {lean}`K` and bounded on {lean}`K` by a
+multiple of $`\|g\|` for some $`g \in L^p`, $`1 \le p`, is integrable. -/
 theorem integrable_of_norm_le_mul_of_isCompact {g : X → F} (hg : MemLp g p μ) (hp : 1 ≤ p)
     {K : Set X} (hK : IsCompact K) {h : X → G} (hh : AEStronglyMeasurable h μ) {M : ℝ}
     (hb : ∀ x ∈ K, ‖h x‖ ≤ M * ‖g x‖) (h0 : ∀ x ∉ K, h x = 0) : Integrable h μ := by
@@ -72,9 +75,9 @@ variable {ι X V G : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasu
   [T2Space X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] [NormedAddCommGroup V]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Passing an integral to an `Lᵖ` limit on a compact set.** If `F k` differs from `F₀` only on a
-compact set `K`, and there by at most `M ‖g k‖`, and `g k → 0` in `Lᵖ` along a filter `l`,
-`1 ≤ p`, then `∫ F k → ∫ F₀` along `l`. -/
+/-- *Passing an integral to an $`L^p` limit on a compact set.* If $`F k` differs from {lean}`F₀`
+only on a compact set {lean}`K`, and there by at most $`M \|g k\|`, and $`g k \to 0` in $`L^p` along
+a filter {lean}`l`, $`1 \le p`, then $`\int F k \to \int F_0` along {lean}`l`. -/
 theorem tendsto_integral_of_norm_sub_le_of_isCompact {l : Filter ι} {F : ι → X → G}
     {F₀ : X → G} (hF : ∀ k, Integrable (F k) μ) (hF₀ : AEStronglyMeasurable F₀ μ)
     {g : ι → X → V} (hg : ∀ k, AEStronglyMeasurable (g k) μ) {K : Set X} (hK : IsCompact K)
@@ -121,9 +124,10 @@ section Exhaustion
 
 variable {ι α F : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup F] {p : ℝ≥0∞}
 
-/-- **An `Lᵖ` bound through approximants.** If functions `Φ k` converge to `g` almost everywhere
-along a countably generated filter `u ≠ ⊥` and `‖Φ k‖_{Lᵖ} ≤ Y + ε k` with `ε k → 0` along `u`,
-then `‖g‖_{Lᵖ} ≤ Y`, by Fatou's lemma. -/
+/-- *An $`L^p` bound through approximants.* If functions $`\Phi k` converge to {lean}`g` almost
+everywhere along a countably generated filter $`u \ne \bot` and
+$`\|\Phi k\|_{L^p} \le Y + \varepsilon k` with $`\varepsilon k \to 0` along {lean}`u`, then
+$`\|g\|_{L^p} \le Y`, by Fatou's lemma. -/
 theorem eLpNorm_le_of_ae_tendsto_of_eLpNorm_le_add {u : Filter ι} [NeBot u]
     [IsCountablyGenerated u] {g : α → F} (hg : AEStronglyMeasurable g μ) {Φ : ι → α → F}
     (hΦm : ∀ k, AEStronglyMeasurable (Φ k) μ) (hΦ : ∀ᵐ x ∂μ, Tendsto (fun k => Φ k x) u (𝓝 (g x)))
@@ -134,8 +138,8 @@ theorem eLpNorm_le_of_ae_tendsto_of_eLpNorm_le_add {u : Filter ι} [NeBot u]
   filter_upwards [hε.eventually (Iic_mem_nhds (ENNReal.coe_pos.2 hη))] with k hk
   exact (hb k).trans (add_le_add_right hk _)
 
-/-- **Cutting off to balls converges in `Lᵖ`.** For `g ∈ Lᵖ`, `p < ∞`, the restrictions of `g`
-to the closed balls `B(x₀, k)` converge to `g` in `Lᵖ`. -/
+/-- *Cutting off to balls converges in $`L^p`.* For $`g \in L^p`, $`p < \infty`, the restrictions of
+{lean}`g` to the closed balls $`B(x_0, k)` converge to {lean}`g` in $`L^p`. -/
 theorem tendsto_eLpNorm_indicator_closedBall_sub [PseudoMetricSpace α] [OpensMeasurableSpace α]
     (hp : p ≠ ⊤) {g : α → F} (hg : MemLp g p μ) (x₀ : α) :
     Tendsto (fun k : ℕ => eLpNorm ((closedBall x₀ k).indicator g - g) p μ) atTop (𝓝 0) := by

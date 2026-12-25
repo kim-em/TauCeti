@@ -7,25 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Banach's fixed point theorem in `L∞` through pointwise estimates
+# Banach's fixed point theorem in $`L^\infty` through pointwise estimates
 
-Let `V` assign to each `z ∈ L∞(μ)` an essentially bounded function `V z`. If, for some `K < 1`,
-`‖V z₁ - V z₂‖ ≤ K ‖z₁ - z₂‖` almost everywhere for all `z₁, z₂`, then `V` induces a contraction of
-the complete space `L∞(μ)`, and its fixed point is a class `z` with `V z = z` almost everywhere and
-`‖z‖ ≤ M / (1 - K)` whenever `‖V 0‖ ≤ M` almost everywhere
-(`MeasureTheory.Lp.exists_ae_eq_and_norm_le_of_ae_norm_sub_le`).
+Let $`V` assign to each $`z \in L^\infty(\mu)` an essentially bounded function $`V(z)`. If, for some
+$`K < 1`, $`\|V z_1 - V z_2\| \le K \|z_1 - z_2\|` almost everywhere for all $`z_1, z_2`, then $`V`
+induces a contraction of the complete space $`L^\infty(\mu)`, and its fixed point is a class $`z`
+with $`V(z) = z` almost everywhere and $`\|z\| \le M / (1 - K)` whenever $`\|V 0\| \le M` almost
+everywhere ({forward}`MeasureTheory.Lp.exists_ae_eq_and_norm_le_of_ae_norm_sub_le`).
 
-The hypotheses and the conclusion are pointwise almost everywhere statements, so the theorem
-applies to maps given by a construction on functions, such as a solution operator whose values
-are only determined almost everywhere. This is the form in which a linear equation with a small
-zeroth-order perturbation `c z` is solved: the perturbation is moved to the right-hand side, and the
-solution operator of the unperturbed equation, applied to the datum minus `c z`, is a contraction
-when the perturbation is small.
+The hypotheses and the conclusion are pointwise almost everywhere statements, so the theorem applies
+to maps given by a construction on functions, such as a solution operator whose values are only
+determined almost everywhere. This is the form in which a linear equation with a small zeroth-order
+perturbation $`c z` is solved: the perturbation is moved to the right-hand side, and the solution
+operator of the unperturbed equation, applied to the datum minus $`c z`, is a contraction when the
+perturbation is small.
 
-The translation between the norm of `L∞(μ)` and almost everywhere bounds is
-`MeasureTheory.Lp.ae_norm_le_norm_top` and Mathlib's `MeasureTheory.Lp.norm_le_of_ae_bound_top`.
+The translation between the norm of $`L^\infty(\mu)` and almost everywhere bounds is
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.Norm")}`MeasureTheory.Lp.ae_norm_le_norm_top` and
+Mathlib's {name}`MeasureTheory.Lp.norm_le_of_ae_bound_top`.
 -/
 
 public section
@@ -36,10 +40,11 @@ namespace MeasureTheory.Lp
 
 variable {α E : Type*} [MeasurableSpace α] {μ : Measure α} [NormedAddCommGroup E]
 
-/-- **Banach's fixed point theorem in `L∞`, through pointwise estimates.** Let `V` assign to each
-`z ∈ L∞(μ)` an essentially bounded function `V z`, such that for some `K < 1`, almost everywhere
-`‖V z₁ - V z₂‖ ≤ K ‖z₁ - z₂‖`, and let `‖V 0‖ ≤ M` almost everywhere. Then some `z ∈ L∞(μ)`
-satisfies `V z = z` almost everywhere, with `‖z‖ ≤ M / (1 - K)`. -/
+/-- *Banach's fixed point theorem in $`L^\infty`, through pointwise estimates.* Let {lean}`V` assign
+to each $`z \in L^\infty(\mu)` an essentially bounded function $`V(z)`, such that for some $`K < 1`,
+almost everywhere $`\|V z_1 - V z_2\| \le K \|z_1 - z_2\|`, and let $`\|V 0\| \le M` almost
+everywhere. Then some $`z \in L^\infty(\mu)` satisfies $`V(z) = z` almost everywhere, with
+$`\|z\| \le M / (1 - K)`. -/
 theorem exists_ae_eq_and_norm_le_of_ae_norm_sub_le [CompleteSpace E] {V : Lp E ∞ μ → α → E}
     {K : ℝ≥0} (hK : K < 1) {M : ℝ} (hM : 0 ≤ M) (hV : ∀ z, MemLp (V z) ∞ μ)
     (hlip : ∀ z₁ z₂, ∀ᵐ x ∂μ, ‖V z₁ x - V z₂ x‖ ≤ K * ‖z₁ - z₂‖)

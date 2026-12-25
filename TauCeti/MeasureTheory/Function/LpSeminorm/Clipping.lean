@@ -9,28 +9,31 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Algebra.Order.Group.MinMax
 public import TauCeti.Algebra.Order.Field.Clipping
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds and convergence for clipping
 
-`MeasureTheory.MemLp.max_min` shows that clipping a real `Lᵖ` function to `[-M, M]`, for
-`0 ≤ M`, preserves `Lᵖ` membership for any measure. For `M > 0`,
-`MeasureTheory.Integrable.integral_sq_sub_max_min_le` bounds the integrated squared clipping
-error by the fourth moment divided by `16 M²`, using the pointwise inequality from
-`TauCeti.Algebra.Order.Field.Clipping`. This controls the `L²` error of clipping Gaussian
+{forward}`MeasureTheory.MemLp.max_min` shows that clipping a real $`L^p` function to $`[-M, M]`, for
+$`0 \le M`, preserves $`L^p` membership for any measure. For $`M > 0`,
+{forward}`MeasureTheory.Integrable.integral_sq_sub_max_min_le` bounds the integrated squared
+clipping error by the fourth moment divided by $`16 M^2`, using the pointwise inequality from
+{module}`TauCeti.Algebra.Order.Field.Clipping`. This controls the $`L^2` error of clipping Gaussian
 linear observables in the truncation proof of Grothendieck's inequality.
 
-`MeasureTheory.AEStronglyMeasurable.memLp_top_max_min` shows essential boundedness (`L^∞`
-membership) of an a.e. strongly measurable real function after clipping.
-`TauCeti.tendsto_eLpNorm_max_min_smul_sub` gives finite-exponent `Lᵖ` convergence of the scalar
-products with the clipped multipliers to `b • f` whenever `b • f` lies in `Lᵖ`, without any
-topology on the domain.
+{forward}`MeasureTheory.AEStronglyMeasurable.memLp_top_max_min` shows essential boundedness
+($`L^{\infty}` membership) of an a.e. strongly measurable real function after clipping.
+{forward}`TauCeti.tendsto_eLpNorm_max_min_smul_sub` gives finite-exponent $`L^p` convergence of the
+scalar products with the clipped multipliers to $`b \cdot f` whenever $`b \cdot f` lies in $`L^p`,
+without any topology on the domain.
 
-The expression `max (-M) (min M x)` is the real-valued form of `Set.projIcc`.
+The expression {forward_lean}`max (-M) (min M x)` is the real-valued form of {name}`Set.projIcc`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §8.1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §8.1.
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace MeasureTheory
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
 
-/-- Clipping a real `Lᵖ` function to a symmetric interval preserves `Lᵖ` membership,
+/-- Clipping a real $`L^p` function to a symmetric interval preserves $`L^p` membership,
 without a finiteness assumption on the measure. -/
 theorem MemLp.max_min {p : ℝ≥0∞} (hf : MemLp f p μ) {M : ℝ} (hM : 0 ≤ M) :
     MemLp (fun x ↦ max (-M) (min M (f x))) p μ := by
@@ -58,7 +61,7 @@ theorem AEStronglyMeasurable.memLp_top_max_min (hf : AEStronglyMeasurable f μ) 
   refine memLp_top_of_bound (hcont.comp_aestronglyMeasurable hf) |M| ?_
   exact Filter.Eventually.of_forall fun x ↦ TauCeti.abs_max_min_le M (f x)
 
-/-- The squared `L²` clipping error is bounded by the fourth moment divided by `16 M²`. -/
+/-- The squared $`L^2` clipping error is bounded by the fourth moment divided by $`16 M^2`. -/
 theorem Integrable.integral_sq_sub_max_min_le
     (hf₄ : Integrable (fun x ↦ f x ^ 4) μ) {M : ℝ} (hM : 0 < M) :
     (∫ x, (f x - max (-M) (min M (f x))) ^ 2 ∂μ) ≤
@@ -75,9 +78,9 @@ namespace TauCeti
 open Filter
 open scoped Topology
 
-/-- Scalar products with the clipped multipliers converge to `b • f` in every finite-exponent
-`Lᵖ` space whenever `b • f` lies there. No topology on the domain or integrability of the
-multiplier alone is required, nor is measurability of `f` separately. -/
+/-- Scalar products with the clipped multipliers converge to $`b \cdot f` in every finite-exponent
+$`L^p` space whenever $`b \cdot f` lies there. No topology on the domain or integrability of the
+multiplier alone is required, nor is measurability of {lean}`f` separately. -/
 theorem tendsto_eLpNorm_max_min_smul_sub {X F : Type*} [MeasurableSpace X] {μ : Measure X}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {b : X → ℝ} {f : X → F} {p : ℝ≥0∞}
     (hp : p ≠ ∞) (hb : AEStronglyMeasurable b μ)

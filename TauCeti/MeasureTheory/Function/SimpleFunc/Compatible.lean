@@ -10,45 +10,49 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.CountablyValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common simple approximation of compatible pairs of functions
 
-Let `i₀ : X → Z` and `i₁ : Y → Z` be maps preserving zero, for instance the embeddings of the two
-spaces of a compatible couple of Banach spaces into a common ambient space. Let `f₀ ∈ L^{p₀}(X)`
-with `1 ≤ p₀ < ∞`, and let `f₁ : α → Y` be almost everywhere strongly measurable with
-`i₀ ∘ f₀ = i₁ ∘ f₁` almost everywhere, so that the pair `(f₀, f₁)` takes its values in the
-intersection of the fibres. This file approximates `f₀` and `f₁` by the *same* simple functions
-with values in that intersection:
+Let $`i_0 : X \to Z` and $`i_1 : Y \to Z` be maps preserving zero, for instance the embeddings of
+the two spaces of a compatible couple of Banach spaces into a common ambient space. Let
+$`f_0 \in L^{p_0}(X)` with $`1 \le p_0 < \infty`, and let $`f_1 : \alpha \to Y` be almost everywhere
+strongly measurable with $`i_0 \circ f_0 = i_1 \circ f_1` almost everywhere, so that the pair
+$`(f_0, f_1)` takes its values in the intersection of the fibres. This file approximates $`f_0` and
+$`f_1` by the _same_ simple functions with values in that intersection:
 
-`MeasureTheory.MemLp.exists_compatible_simpleFunc_tendsto_eLpNorm_sub` gives simple functions
-`uₙ : α → X` and `vₙ : α → Y` with `i₀ ∘ uₙ = i₁ ∘ vₙ` everywhere and supports of finite measure,
-such that `uₙ → f₀` in `L^{p₀}` while `‖vₙ - f₁‖_{p₁} ≤ ‖f₁‖_{p₁} + 1/n`. Here the exponent
-`1 ≤ p₁ ≤ ∞` is fixed in advance: for each such `p₁` there exist such sequences, which may depend
-on `p₁`.
+{forward}`MeasureTheory.MemLp.exists_compatible_simpleFunc_tendsto_eLpNorm_sub` gives simple
+functions $`u_n : \alpha \to X` and $`v_n : \alpha \to Y` with $`i_0 \circ u_n = i_1 \circ v_n`
+everywhere and supports of finite measure, such that $`u_n \to f_0` in $`L^{p_0}` while
+$`\|v_n - f_1\|_{p_1} \le \|f_1\|_{p_1} + 1/n`. Here the exponent $`1 \le p_1 \le \infty` is fixed
+in advance: for each such $`p_1` there exist such sequences, which may depend on $`p_1`.
 
-At an infinite exponent `p₁` the second error need not tend to zero, since simple functions are not
-dense in Banach-valued `L∞`. When `‖f₁‖_{p₁} < ∞`, that is when `f₁ ∈ L^{p₁}`, the bound shows
-that the second error stays bounded, and this is what interpolation needs: an error that tends to
-zero in the first endpoint norm and stays bounded in the second tends to zero in every norm
-dominated by a geometric mean `‖g‖_{p₀}^{1-θ} ‖g‖_{p₁}^θ` of the two, `0 < θ < 1`, such as the
-`L^{p_θ}` norm by Hölder's inequality. This is the density step for identifying the interpolation
-spaces of a couple of Bochner spaces `L^{p₀}(X₀)` and `L^{p₁}(X₁)` with Bochner spaces of
-interpolated fibres.
+At an infinite exponent $`p_1` the second error need not tend to zero, since simple functions are
+not dense in Banach-valued $`L^\infty`. When $`\|f_1\|_{p_1} < \infty`, that is when
+$`f_1 \in L^{p_1}`, the bound shows that the second error stays bounded, and this is what
+interpolation needs: an error that tends to zero in the first endpoint norm and stays bounded in the
+second tends to zero in every norm dominated by a geometric mean
+$`\|g\|_{p_0}^{1-\theta} \|g\|_{p_1}^{\theta}` of the two, $`0 < \theta < 1`, such as the
+$`L^{p_{\theta}}` norm by Hölder's inequality. This is the density step for identifying the
+interpolation spaces of a couple of Bochner spaces $`L^{p_0}(X_0)` and $`L^{p_1}(X_1)` with Bochner
+spaces of interpolated fibres.
 
 ## Implementation notes
 
-The approximants live on the sets `{‖f₀‖ ≥ 1/n}`, which have finite measure by Chebyshev's
-inequality. On each of them the pair `(f₀, f₁)` is approximated uniformly outside a small set by a
-simple function with values in the set `{(x, y) | i₀ x = i₁ y}`
-(`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`), which is then
-cut down to the set where the uniform bound holds. Absolute continuity of the `L^{p₀}` norm of
-`f₀` makes the discarded part small in `L^{p₀}`, and there the error in the second coordinate is
-just `‖f₁‖`.
+The approximants live on the sets $`\{\|f_0\| \ge 1/n\}`, which have finite measure by Chebyshev's
+inequality. On each of them the pair $`(f_0, f_1)` is approximated uniformly outside a small set by
+a simple function with values in the set $`\{(x, y) \mid i_0(x) = i_1(y)\}`
+({name}`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`), which is
+then cut down to the set where the uniform bound holds. Absolute continuity of the $`L^{p_0}` norm
+of $`f_0` makes the discarded part small in $`L^{p_0}`, and there the error in the second coordinate
+is just $`\|f_1\|`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Section 2.2 (interpolation of Bochner spaces).
 -/
 
@@ -64,9 +68,9 @@ variable {α X Y Z F₀ F₁ : Type*} [MeasurableSpace α] {μ : Measure α}
   [FunLike F₀ X Z] [ZeroHomClass F₀ X Z] [FunLike F₁ Y Z] [ZeroHomClass F₁ Y Z]
   {i₀ : F₀} {i₁ : F₁}
 
-/-- One approximation step on a set `B` of finite measure: compatible simple functions `u` and
-`v`, vanishing outside a measurable `C ⊆ B` with `μ (B \ C) < δ`, are `ε`-close to `g₀` and `g₁`
-on `C`. -/
+/-- One approximation step on a set {lean}`B` of finite measure: compatible simple functions $`u`
+and $`v`, vanishing outside a measurable $`C \subseteq B` with $`\mu(B \setminus C) < \delta`, are
+{lean}`ε`-close to {lean}`g₀` and {lean}`g₁` on $`C`. -/
 private lemma exists_compatible_simpleFunc_step {g₀ : α → X} {g₁ : α → Y}
     (hg₀ : StronglyMeasurable g₀) (hg₁ : StronglyMeasurable g₁)
     (hc : ∀ᵐ x ∂μ, i₀ (g₀ x) = i₁ (g₁ x)) {B : Set α} (hB : MeasurableSet B) (hμB : μ B ≠ ∞)
@@ -103,9 +107,9 @@ private lemma exists_compatible_simpleFunc_step {g₀ : α → X} {g₁ : α →
 
 variable {p₀ p₁ : ℝ≥0∞}
 
-/-- The approximation at level `n`: compatible simple functions vanishing outside the set
-`{‖g₀‖ ≥ 1/n}`, whose errors are at most the `L^{p₀}` norm of `g₀` outside that set plus `2/n`,
-respectively the `L^{p₁}` norm of `g₁` plus `1/n`. -/
+/-- The approximation at level {lean}`n`: compatible simple functions vanishing outside the set
+$`\{\|g_0\| \ge 1/n\}`, whose errors are at most the $`L^{p_0}` norm of {lean}`g₀` outside that set
+plus $`2/n`, respectively the $`L^{p_1}` norm of {lean}`g₁` plus $`1/n`. -/
 private lemma exists_compatible_simpleFunc_level {g₀ : α → X} {g₁ : α → Y}
     (hg₀ : StronglyMeasurable g₀) (hg₁ : StronglyMeasurable g₁) (hg₀p : MemLp g₀ p₀ μ)
     (hp₀ : 1 ≤ p₀) (hp₀' : p₀ ≠ ∞) (hp₁ : 1 ≤ p₁) (hc : ∀ᵐ x ∂μ, i₀ (g₀ x) = i₁ (g₁ x))
@@ -162,12 +166,13 @@ private lemma exists_compatible_simpleFunc_level {g₀ : α → X} {g₁ : α �
 
 variable {f₀ : α → X} {f₁ : α → Y}
 
-/-- **Common simple approximation of a compatible pair.** Let `i₀ : X → Z` and `i₁ : Y → Z`
-preserve zero, let `f₀ ∈ L^{p₀}` with `1 ≤ p₀ < ∞`, and let `f₁` be almost everywhere strongly
-measurable with `i₀ ∘ f₀ = i₁ ∘ f₁` almost everywhere. Then for each fixed `1 ≤ p₁ ≤ ∞` there
-are simple functions `uₙ` and `vₙ` with `i₀ ∘ uₙ = i₁ ∘ vₙ` everywhere and supports of finite
-measure, such that `uₙ → f₀` in `L^{p₀}` and `‖vₙ - f₁‖_{p₁} ≤ ‖f₁‖_{p₁} + 1/n`; in particular
-the errors `vₙ - f₁` are bounded in `L^{p₁}` when `f₁ ∈ L^{p₁}`. -/
+/-- *Common simple approximation of a compatible pair.* Let $`i_0 : X \to Z` and $`i_1 : Y \to Z`
+preserve zero, let $`f_0 \in L^{p_0}` with $`1 \le p_0 < \infty`, and let {lean}`f₁` be almost
+everywhere strongly measurable with $`i_0 \circ f_0 = i_1 \circ f_1` almost everywhere. Then for
+each fixed $`1 \le p_1 \le \infty` there are simple functions $`u_n` and $`v_n` with
+$`i_0 \circ u_n = i_1 \circ v_n` everywhere and supports of finite measure, such that $`u_n \to f_0`
+in $`L^{p_0}` and $`\|v_n - f_1\|_{p_1} \le \|f_1\|_{p_1} + 1/n`; in particular the errors
+$`v_n - f_1` are bounded in $`L^{p_1}` when $`f_1 \in L^{p_1}`. -/
 theorem MemLp.exists_compatible_simpleFunc_tendsto_eLpNorm_sub (hf₀ : MemLp f₀ p₀ μ)
     (hp₀ : 1 ≤ p₀) (hp₀' : p₀ ≠ ∞) (hp₁ : 1 ≤ p₁) (hf₁ : AEStronglyMeasurable f₁ μ)
     (hc : ∀ᵐ x ∂μ, i₀ (f₀ x) = i₁ (f₁ x)) :

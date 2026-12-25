@@ -8,21 +8,24 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Basic
 public import TauCeti.Analysis.Normed.Module.BoundedCoefficients
 
+set_option doc.verso true
+
 /-!
 # Phase bounds and contraction of finite random sums
 
-For a finite family of `Lᵖ` functions, a common bound for all deterministic scalar phase
+For a finite family of $`L^p` functions, a common bound for all deterministic scalar phase
 combinations also bounds combinations with coefficients in the closed scalar unit disk.
-The constant is unchanged, over either real or complex scalars, for `1 ≤ p ≤ ∞`.
+The constant is unchanged, over either real or complex scalars, for $`1 \le p \le \infty`.
 No independence of the functions is required.
 
 This applies the finite phase contraction estimate
-`TauCeti.norm_sum_smul_le_of_forall_norm_eq_one` in `Lᵖ`. In particular it permits suppression
-of arbitrary differences in a martingale transform without changing a phase-transform bound.
+{name}`TauCeti.norm_sum_smul_le_of_forall_norm_eq_one` in $`L^p`. In particular it permits
+suppression of arbitrary differences in a martingale transform without changing a phase-transform
+bound.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.1, pp. 273–275, and §4.2, pp. 281–285.
 -/
 
@@ -35,8 +38,8 @@ namespace MeasureTheory
 variable {Ω ι 𝕂 E : Type*} [MeasurableSpace Ω] [RCLike 𝕂]
   [NormedAddCommGroup E] [NormedSpace 𝕂 E] {μ : Measure Ω} {p : ℝ≥0∞}
 
-/-- A common `Lᵖ` bound for all deterministic phase combinations over a finite set also
-bounds every combination with coefficient norms at most `t` by `t` times that bound.
+/-- A common $`L^p` bound for all deterministic phase combinations over a finite set also
+bounds every combination with coefficient norms at most {lean}`t` by {lean}`t` times that bound.
 The functions may be dependent, and the bound may be infinite. -/
 theorem eLpNorm_sum_const_smul_le_of_forall_norm_eq_one (hp : 1 ≤ p)
     {s : Finset ι} {f : ι → Ω → E} (hf : ∀ i ∈ s, MemLp (f i) p μ) {C : ℝ≥0∞}

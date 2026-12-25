@@ -12,79 +12,87 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.MeasureTheory.Measure.TightNormed
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fréchet--Kolmogorov compactness criterion in `Lᵖ`
+# The Fréchet--Kolmogorov compactness criterion in $`L^p`
 
-The **Fréchet--Kolmogorov** (or Kolmogorov--Riesz) theorem is the `Lᵖ` analogue of
-Arzelà--Ascoli: it identifies the sets of `Lᵖ` functions that are relatively compact. This file
-proves its sufficiency direction, for `1 ≤ p < ∞` and functions on a proper normed additive group
-`E` carrying an additive Haar measure, with values in a finite-dimensional real normed space. A
-family `S` of `Lᵖ` functions is totally bounded as soon as
+The *Fréchet--Kolmogorov* (or Kolmogorov--Riesz) theorem is the $`L^p` analogue of Arzelà--Ascoli:
+it identifies the sets of $`L^p` functions that are relatively compact. This file proves its
+sufficiency direction, for $`1 \le p < \infty` and functions on a proper normed additive group $`E`
+carrying an additive Haar measure, with values in a finite-dimensional real normed space. A family
+$`S` of $`L^p` functions is totally bounded as soon as
 
-* it is **bounded** in `Lᵖ`;
-* its **translation increments are uniformly small**: for every `ε > 0` there is a `δ > 0` with
-  `‖f(· + h) - f‖_p ≤ ε` for every `f ∈ S` and every `‖h‖ < δ`;
-* it is **uniformly tight** in the sense of `MeasureTheory.UnifTight`.
+* it is *bounded* in $`L^p`;
+* its *translation increments are uniformly small*: for every $`\varepsilon > 0` there is a
+  $`\delta > 0` with $`\|f(\cdot + h) - f\|_p \le \varepsilon` for every $`f \in S` and every
+  $`\|h\| < \delta`;
+* it is *uniformly tight* in the sense of {name}`MeasureTheory.UnifTight`.
 
-Neither of the last two hypotheses can be dropped. On `ℝ`, the concentrating family
-`n ^ (1/p) 1_{[0, 1/n]}` is bounded and tight but has translation increments of size of order one
-at every scale, and the escaping family `f(· - n)` of translates of a single nonzero `f` is
+Neither of the last two hypotheses can be dropped. On $`\mathbb{R}`, the concentrating family
+$`n^{1/p} 1_{[0, 1/n]}` is bounded and tight but has translation increments of size of order one
+at every scale, and the escaping family $`f(\cdot - n)` of translates of a single nonzero $`f` is
 bounded and has a translation-invariant modulus but is not tight; neither is totally bounded. The
-`Lᵖ` bound is carried explicitly, as in the classical statements.
+$`L^p` bound is carried explicitly, as in the classical statements.
 
 The tightness hypothesis is automatic for a family vanishing almost everywhere off a fixed bounded
 set, which is the form
-`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl` records. This is the form
-that Rellich--Kondrachov for `W^{1,p}_0(Ω)` consumes: extending by zero makes a function vanish off
-`Ω`, and its translation increments are controlled by `‖h‖ ‖∇u‖_p` through
-`TauCeti.W1p.eLpNorm_value_comp_add_sub_value_le_mul_enorm_gradient`. The corresponding theorem for
-`W^{1,p}(Ω)` additionally needs an extension operator and boundary regularity. For `C¹`
-functions the translation increments are controlled in the same way by the `Lᵖ` norm of the
-derivative (`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`), so `C¹` functions vanishing
-off a fixed bounded set with uniformly bounded values and derivatives in `Lᵖ` form a totally
-bounded family (`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`). In particular, if a
-cutoff `χ` vanishing off a bounded set has `‖χ u‖_p` and `‖D(χ u)‖_p` controlled by a gauge `J u`
-for every `C¹` function `u`, the cut-offs of the `u` with `J u ≤ 1` are totally bounded
-(`TauCeti.totallyBounded_setOf_ae_eq_smul`); this is the interior step of Rellich's theorem.
+{forward}`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl` records. This is
+the form that Rellich--Kondrachov for $`W^{1,p}_0(\Omega)` consumes: extending by zero makes a
+function vanish off $`\Omega`, and its translation increments are controlled by
+$`\|h\| \|\nabla u\|_p` through
+{name (scope := "TauCeti.Analysis.Sobolev.Translation")}`TauCeti.W1p.eLpNorm_value_comp_add_sub_value_le_mul_enorm_gradient`.
+The corresponding theorem for $`W^{1,p}(\Omega)` additionally needs an extension operator and
+boundary regularity. For $`C^1` functions the translation increments are controlled in the same way
+by the $`L^p` norm of the derivative ({name}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`),
+so $`C^1` functions vanishing off a fixed bounded set with uniformly bounded values and derivatives
+in $`L^p` form a totally bounded family
+({forward}`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`). In particular, if a cutoff
+$`\chi` vanishing off a bounded set has $`\|\chi u\|_p` and $`\|D(\chi u)\|_p` controlled by a gauge
+$`J u` for every $`C^1` function $`u`, the cut-offs of the $`u` with $`J u \le 1` are totally
+bounded ({forward}`TauCeti.totallyBounded_setOf_ae_eq_smul`); this is the interior step of Rellich's
+theorem.
 
 ## The proof
 
-The two halves of the argument are already available. Smoothing is done by the **ball average**
-`TauCeti.ballAverage`, whose four estimates are in
-`TauCeti/MeasureTheory/Function/Lp/BallAverage.lean`: at a fixed scale `r` the ball averages of
-the family are uniformly bounded (`TauCeti.enorm_ballAverage_le`), uniformly equicontinuous
-(`TauCeti.enorm_ballAverage_add_sub_ballAverage_le`, packaged for a family as
-`TauCeti.uniformEquicontinuous_ballAverage`) and, once `r` is smaller than the translation modulus
-of the family at `ε`, uniformly within `ε` of the family itself
-(`TauCeti.eLpNorm_ballAverage_sub_le`). The finite uniform approximation of that smoothed
-family is supplied by `EquicontinuousOn.exists_finite_approx_of_isCompact` on a large compact
-closed ball `K`.
+The two halves of the argument are already available. Smoothing is done by the *ball average*
+{name}`TauCeti.ballAverage`, whose four estimates are in
+{module}`TauCeti.MeasureTheory.Function.Lp.BallAverage`: at a fixed scale $`r` the ball averages of
+the family are uniformly bounded ({name}`TauCeti.enorm_ballAverage_le`), uniformly equicontinuous
+({name}`TauCeti.enorm_ballAverage_add_sub_ballAverage_le`, packaged for a family as
+{name}`TauCeti.uniformEquicontinuous_ballAverage`) and, once $`r` is smaller than the translation
+modulus of the family at $`\varepsilon`, uniformly within $`\varepsilon` of the family itself
+({name}`TauCeti.eLpNorm_ballAverage_sub_le`). The finite uniform approximation of that smoothed
+family is supplied by {name}`EquicontinuousOn.exists_finite_approx_of_isCompact` on a large compact
+closed ball $`K`.
 
-Putting the two together, `‖f - f'‖_p` for `f'` the chosen approximant is split as the `Lᵖ`
-seminorm over `K` plus the one over its complement. Off `K` tightness bounds each of `f` and `f'`
-separately; on `K` the difference is compared with the difference of the two ball averages, which
-is uniformly at most `η` there, and `μ K ^ (1/p) η` is made small by the choice of `η`.
+Putting the two together, $`\|f - f'\|_p` for $`f'` the chosen approximant is split as the $`L^p`
+seminorm over $`K` plus the one over its complement. Off $`K` tightness bounds each of $`f` and
+$`f'` separately; on $`K` the difference is compared with the difference of the two ball averages,
+which is uniformly at most $`\eta` there, and $`\mu K^{1/p} \eta` is made small by the choice of
+$`\eta`.
 
 ## Main declarations
 
-* `TauCeti.totallyBounded_of_comp_add_sub_of_unifTight`,
-  `TauCeti.isCompact_closure_of_comp_add_sub_of_unifTight`: the Fréchet--Kolmogorov criterion, in
-  totally bounded and in relatively compact form.
-* `TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`,
-  `TauCeti.isCompact_closure_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`: the criterion for a
-  family vanishing almost everywhere off a fixed bounded set, in totally bounded and in relatively
-  compact form.
-* `TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`: the criterion for a family of `C¹`
-  functions vanishing off a fixed bounded set, with `Lᵖ` bounds on the functions and their
+* {forward}`TauCeti.totallyBounded_of_comp_add_sub_of_unifTight`,
+  {forward}`TauCeti.isCompact_closure_of_comp_add_sub_of_unifTight`: the Fréchet--Kolmogorov
+  criterion, in totally bounded and in relatively compact form.
+* {forward}`TauCeti.totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`,
+  {forward}`TauCeti.isCompact_closure_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl`: the
+  criterion for a family vanishing almost everywhere off a fixed bounded set, in totally bounded and
+  in relatively compact form.
+* {forward}`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`: the criterion for a family of
+  $`C^1` functions vanishing off a fixed bounded set, with $`L^p` bounds on the functions and their
   derivatives, whose translation increments are controlled by
-  `ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`.
+  {name}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`.
 
 ## References
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
 Theorem 4.26 and Corollary 4.27; H. Hanche-Olsen, H. Holden,
-*The Kolmogorov--Riesz compactness theorem*, Expo. Math. 28 (2010).
+_The Kolmogorov--Riesz compactness theorem_, Expo. Math. 28 (2010).
 -/
 
 public section
@@ -101,9 +109,9 @@ section LpApproximation
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
   {mu : Measure α} {p : ℝ≥0∞}
 
-/-- The comparison estimate used internally below: `f` and `f'` are approximated in `Lᵖ` by
-`A` and `A'`, the approximants are uniformly close on `K`, and the original functions have small
-`Lᵖ` tails off `K`. -/
+/-- The comparison estimate used internally below: {lean}`f` and {lean}`f'` are approximated in
+$`L^p` by {lean}`A` and {lean}`A'`, the approximants are uniformly close on {lean}`K`, and the
+original functions have small $`L^p` tails off {lean}`K`. -/
 private theorem eLpNorm_sub_le_of_approx_of_dist_bdd_on {K : Set α}
     (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hK : MeasurableSet K) {f f' A A' : α → F} {η : ℝ}
@@ -145,8 +153,8 @@ private theorem eLpNorm_sub_le_of_approx_of_dist_bdd_on {K : Set α}
           (eLpNorm (Kᶜ.indicator f) p mu + eLpNorm (Kᶜ.indicator f') p mu) :=
       add_le_add hnear htail_sub
 
-/-- A small tail off `s`, a small approximation error, and a uniformly bounded approximant give a
-small tail off `K` when `s \ K` has sufficiently small measure. -/
+/-- A small tail off {lean}`s`, a small approximation error, and a uniformly bounded approximant
+give a small tail off {lean}`K` when {lean}`s \ K` has sufficiently small measure. -/
 private theorem eLpNorm_indicator_compl_le_of_approx_of_bound
     (hp : 1 ≤ p) (hp' : p ≠ ∞) {K s : Set α} (hK : MeasurableSet K)
     (hs : MeasurableSet s) {f A : α → F} (hf : AEStronglyMeasurable f mu)
@@ -201,10 +209,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   {mu : Measure E} [mu.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [Fact (1 ≤ p)] in
-/-- The tail radius in the Fréchet--Kolmogorov argument: if the family has uniformly small
-smoothing error `hsmooth` at scale `r`, uniformly bounded ball averages `hgB`, and a set `s` of
-finite measure carrying all but `ε₁` of each member, then outside a large enough closed ball
-every member has `Lᵖ` tail at most `ε₁ + ε₁ + ε₁`. -/
+/-- The tail radius in the Fréchet--Kolmogorov argument: if the family has uniformly small smoothing
+error {lean}`hsmooth` at scale {lean}`r`, uniformly bounded ball averages {lean}`hgB`, and a set
+{lean}`s` of finite measure carrying all but {lean}`ε₁` of each member, then outside a large enough
+closed ball every member has $`L^p` tail at most $`\varepsilon_1 + \varepsilon_1 + \varepsilon_1`.
+-/
 private theorem exists_closedBall_tail_le (hp : 1 ≤ p) (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)} {r : ℝ} {ε₁ B : ℝ≥0∞} (hε₁ : 0 < ε₁) (hB : B ≠ ∞)
     {s : Set E} (hmeasS : MeasurableSet s) (hmuS : mu s < ∞)
@@ -237,8 +246,9 @@ private theorem exists_closedBall_tail_le (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (htailS ⟨f, hf⟩) (hsmooth f hf) (hgB ⟨f, hf⟩) hR.le
 
 omit [Fact (1 ≤ p)] in
-/-- The final comparison in the Fréchet--Kolmogorov argument: two functions whose ball averages
-are `η`-close on `K`, with small smoothing errors and small tails off `K`, are `ε`-close in `Lᵖ`. -/
+/-- The final comparison in the Fréchet--Kolmogorov argument: two functions whose ball averages are
+{lean}`η`-close on {lean}`K`, with small smoothing errors and small tails off {lean}`K`, are
+{lean}`ε`-close in $`L^p`. -/
 private theorem dist_lt_of_ballAverage_close_on (hp : 1 ≤ p) (hp' : p ≠ ∞) {K : Set E}
     (hK : MeasurableSet K) {r ε η : ℝ} (hε : 0 < ε) (hη : 0 ≤ η)
     {f f' : Lp F p mu}
@@ -275,14 +285,15 @@ private theorem dist_lt_of_ballAverage_close_on (hp : 1 ≤ p) (hp' : p ≠ ∞)
   rw [ENNReal.toReal_ofReal (by linarith)] at this
   linarith
 
-/-- **The Fréchet--Kolmogorov compactness criterion.** For `1 ≤ p < ∞`, a family `S` of `Lᵖ`
-functions is totally bounded as soon as it is bounded in `Lᵖ`, its translation increments are
-uniformly small in `Lᵖ`, and it is uniformly tight in the sense of `MeasureTheory.UnifTight`.
+/-- *The Fréchet--Kolmogorov compactness criterion.* For $`1 \le p < \infty`, a family {lean}`S` of
+$`L^p` functions is totally bounded as soon as it is bounded in $`L^p`, its translation increments
+are uniformly small in $`L^p`, and it is uniformly tight in the sense of
+{name}`MeasureTheory.UnifTight`.
 
-Dropping either of the last two hypotheses breaks the conclusion: on `ℝ` the concentrating family
-`n ^ (1/p) 1_{[0, 1/n]}` satisfies all but the smallness of translations, and the escaping family
-`f(· - n)` of translates of a single nonzero `f` satisfies all but tightness, and neither is
-totally bounded. -/
+Dropping either of the last two hypotheses breaks the conclusion: on $`\mathbb{R}` the concentrating
+family $`n^{1/p} 1_{[0, 1/n]}` satisfies all but the smallness of translations, and the escaping
+family $`f(\cdot - n)` of translates of a single nonzero $`f` satisfies all but tightness, and
+neither is totally bounded. -/
 theorem totallyBounded_of_comp_add_sub_of_unifTight (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)} {M : ℝ≥0∞} (hM : M ≠ ∞) (hbdd : ∀ f ∈ S, eLpNorm f p mu ≤ M)
     (htrans : ∀ ε : ℝ≥0∞, 0 < ε → ∃ δ > 0, ∀ f ∈ S, ∀ h : E, ‖h‖ < δ →
@@ -343,10 +354,10 @@ theorem totallyBounded_of_comp_add_sub_of_unifTight (hp' : p ≠ ∞)
     (hsmooth f hf) (hsmooth _ j.property) (hRS f hf) (hRS _ j.property) hWη fun x hx ↦
         (hmid x hx).le
 
-/-- **Relative compactness in `Lᵖ` under the Fréchet--Kolmogorov hypotheses**: the closure of an
-`Lᵖ`-bounded, uniformly tight family whose translation increments are uniformly small in `Lᵖ` is
+/-- *Relative compactness in $`L^p` under the Fréchet--Kolmogorov hypotheses*: the closure of an
+$`L^p`-bounded, uniformly tight family whose translation increments are uniformly small in $`L^p` is
 compact. This is the relative-compactness form of
-`TauCeti.totallyBounded_of_comp_add_sub_of_unifTight`. -/
+{name}`TauCeti.totallyBounded_of_comp_add_sub_of_unifTight`. -/
 theorem isCompact_closure_of_comp_add_sub_of_unifTight (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)} {M : ℝ≥0∞} (hM : M ≠ ∞) (hbdd : ∀ f ∈ S, eLpNorm f p mu ≤ M)
     (htrans : ∀ ε : ℝ≥0∞, 0 < ε → ∃ δ > 0, ∀ f ∈ S, ∀ h : E, ‖h‖ < δ →
@@ -356,10 +367,10 @@ theorem isCompact_closure_of_comp_add_sub_of_unifTight (hp' : p ≠ ∞)
   ((totallyBounded_of_comp_add_sub_of_unifTight hp' hM hbdd htrans
     htight).closure).isCompact_of_isClosed isClosed_closure
 
-/-- **The Fréchet--Kolmogorov criterion for a family vanishing almost everywhere off a fixed bounded
-set**, the form that Rellich--Kondrachov for `W^{1,p}_0(Ω)` consumes. For such functions the
-tightness hypothesis is automatic, so an `Lᵖ`-bounded family whose translation increments are
-uniformly small in `Lᵖ` is totally bounded. -/
+/-- *The Fréchet--Kolmogorov criterion for a family vanishing almost everywhere off a fixed bounded
+set*, the form that Rellich--Kondrachov for $`W^{1,p}_0(\Omega)` consumes. For such functions the
+tightness hypothesis is automatic, so an $`L^p`-bounded family whose translation increments are
+uniformly small in $`L^p` is totally bounded. -/
 theorem totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)}
     {s : Set E} (hs : Bornology.IsBounded s) (hsupp : ∀ f ∈ S, ∀ᵐ x ∂mu, x ∉ s → f x = 0)
@@ -379,8 +390,8 @@ theorem totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl (hp' : p
   rw [eLpNorm_congr_ae h0, eLpNorm_zero]
   exact zero_le
 
-/-- **Relative compactness in `Lᵖ` of a family vanishing almost everywhere off a fixed bounded
-set** whose translation increments are uniformly small: the closure of such an `Lᵖ`-bounded
+/-- *Relative compactness in $`L^p` of a family vanishing almost everywhere off a fixed bounded
+set* whose translation increments are uniformly small: the closure of such an $`L^p`-bounded
 family is compact. This is the shape in which a compact embedding theorem is stated. -/
 theorem isCompact_closure_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)}
@@ -392,11 +403,11 @@ theorem isCompact_closure_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl (hp' 
   ((totallyBounded_of_comp_add_sub_of_isBounded_of_ae_eq_zero_compl hp' hs hsupp hM hbdd
     htrans).closure).isCompact_of_isClosed isClosed_closure
 
-/-- **The Fréchet--Kolmogorov criterion for `C¹` functions.** A family of `Lᵖ` functions, each
-almost everywhere equal to a `C¹` function vanishing off a fixed bounded set `s`, with the `Lᵖ`
-norms of the function and of its derivative at most `M`, is totally bounded. By the translation
-estimate `ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, its translation increments are at
-most `‖h‖ M`. -/
+/-- *The Fréchet--Kolmogorov criterion for $`C^1` functions.* A family of $`L^p` functions, each
+almost everywhere equal to a $`C^1` function vanishing off a fixed bounded set {lean}`s`, with the
+$`L^p` norms of the function and of its derivative at most {lean}`M`, is totally bounded. By the
+translation estimate {name}`ContDiff.eLpNorm_comp_add_sub_le_mul_eLpNorm_fderiv`, its translation
+increments are at most $`\|h\| M`. -/
 theorem totallyBounded_of_contDiff_of_eLpNorm_fderiv_le [NormedSpace ℝ E] (hp' : p ≠ ∞)
     {S : Set (Lp F p mu)} {s : Set E} (hs : Bornology.IsBounded s) {M : ℝ≥0∞} (hM : M ≠ ∞)
     (hS : ∀ f ∈ S, ∃ u : E → F, ContDiff ℝ 1 u ∧ (∀ x ∉ s, u x = 0) ∧ eLpNorm u p mu ≤ M ∧
@@ -431,11 +442,12 @@ theorem totallyBounded_of_contDiff_of_eLpNorm_fderiv_le [NormedSpace ℝ E] (hp'
             _ = r := div_mul_cancel₀ _ (by positivity)
       _ ≤ ε := hrε.le
 
-/-- **The Fréchet--Kolmogorov criterion for cut-off `C¹` functions.** Let `χ` vanish off a bounded
-set `s`, and let `J` be a gauge on functions such that, for every `C¹` function `u`, the product
-`χ u` is `C¹` with `Lᵖ` norm at most `J u` and derivative of `Lᵖ` norm at most `A J u`. Then the
-cut-offs `χ u` of the `C¹` functions `u` with `J u ≤ 1` form a totally bounded family. This is the
-interior step of Rellich's theorem, with `J u` the `W^{1,p}` norm of `u` on a domain. -/
+/-- *The Fréchet--Kolmogorov criterion for cut-off $`C^1` functions.* Let {lean}`χ` vanish off a
+bounded set {lean}`s`, and let {lean}`J` be a gauge on functions such that, for every $`C^1`
+function $`u`, the product $`\chi u` is $`C^1` with $`L^p` norm at most $`J u` and derivative of
+$`L^p` norm at most $`A J u`. Then the cut-offs $`\chi u` of the $`C^1` functions $`u` with
+$`J u \le 1` form a totally bounded family. This is the interior step of Rellich's theorem, with
+$`J u` the $`W^{1,p}` norm of $`u` on a domain. -/
 theorem totallyBounded_setOf_ae_eq_smul [NormedSpace ℝ E] (hp' : p ≠ ∞) {s : Set E}
     (hs : Bornology.IsBounded s) {χ : E → ℝ} (hχs : ∀ x, χ x ≠ 0 → x ∈ s)
     {J : (E → F) → ℝ≥0∞} {A : ℝ≥0∞} (hA : A ≠ ∞)

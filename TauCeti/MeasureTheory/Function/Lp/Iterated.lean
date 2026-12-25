@@ -13,43 +13,52 @@ import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquaredNorm
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated `Lᵖ` seminorms on a product measure
+# Iterated $`L^p` seminorms on a product measure
 
-For a function `f` on `α × β` and an exponent `p : ℝ≥0∞`, taking the `Lᵖ(ν)` seminorm of each
-section `y ↦ f (x, y)` gives a function of `x`. This file shows that this function is
-almost-everywhere strongly measurable as soon as `f` is, and that its `Lᵖ(μ)` seminorm is the
-`Lᵖ(μ ⊗ ν)` seminorm of `f`. For `0 < p < ∞` this is Tonelli's theorem applied to `‖f‖ₑ ^ p`; at
-`p = ∞` it says that the essential supremum over the product is the iterated essential supremum.
-Only the second measure needs to be s-finite.
+For a function $`f` on $`\alpha \times \beta` and an exponent $`p : \mathbb{R}\ge0\infty`, taking
+the $`L^p(\nu)` seminorm of each section $`y \mapsto f (x, y)` gives a function of $`x`. This file
+shows that this function is almost-everywhere strongly measurable as soon as $`f` is, and that its
+$`L^p(\mu)` seminorm is the $`L^p(\mu \otimes \nu)` seminorm of $`f`. For $`0 < p < \infty` this is
+Tonelli's theorem applied to $`\|f\|_e^p`; at $`p = \infty` it says that the essential supremum over
+the product is the iterated essential supremum. Only the second measure needs to be s-finite.
 
 ## Main statements
 
-* `Measurable.eLpNorm_prod_right` and `MeasureTheory.AEStronglyMeasurable.eLpNorm_prod_right` —
-  the section seminorms `x ↦ ‖f (x, ·)‖_{Lᵖ(ν)}` form a measurable, respectively
-  almost-everywhere strongly measurable, function;
-* `TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm` — the `Lᵖ(μ ⊗ ν)` seminorm of `f` is the `Lᵖ(μ)`
-  seminorm of its section seminorms.
-* `MeasureTheory.AEStronglyMeasurable.eLpNorm_prod_left` and
-  `TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm_left` — the same with the roles of the factors
-  exchanged, for s-finite `μ` and `ν`.
-* `TauCeti.lintegral_lintegral_enorm_sq_eq_eLpNorm_prod_sq` — the squared `L²(μ ⊗ ν)` seminorm
-  is the iterated integral of the squared extended norm, integrating over `μ` first.
-* `TauCeti.tendsto_measure_le_lintegral_enorm_sq_of_tendsto_eLpNorm` — convergence to zero in
-  `L²(μ ⊗ ν)` makes the section square energies over `μ` converge to zero in `ν`-measure.
-* `TauCeti.eLpNorm_integral_sub_integral_le_eLpNorm_prod` — Fubini `L¹` bound comparing
-  a difference of pathwise integrals with the `L¹(μ ⊗ ν)` seminorm.
-* `TauCeti.tendsto_eLpNorm_integral_norm_sq_sub` — `L²(μ ⊗ ν)` convergence implies `L¹(ν)`
-  convergence of section square integrals.
-* `TauCeti.eLpNorm_prod_smul` — the `Lᵖ(μ ⊗ ν)` seminorm of `(x, y) ↦ f x • g y` is the product
-  of the `Lᵖ(μ)` seminorm of `f` and the `Lᵖ(ν)` seminorm of `g`.
-* `TauCeti.eLpNorm_eLpNorm_sum_smul_le` — a scalar matrix between finite `Lᵖ` spaces keeps its
-  bound on the mixed seminorms `Lᵖ(Lᵖ(μ))` of the weighted norms `t ↦ w t ‖v i t‖`.
-* `MeasureTheory.MemLp.ae_memLp_prod_right` — for `f ∈ Lᵖ(μ ⊗ ν)`, almost every section is in
-  `Lᵖ(ν)`.
-* `MeasureTheory.AEStronglyMeasurable.ae_memLp_top_of_ae_bound` — sections of an a.e. strongly
-  measurable function on `μ ⊗ ν` that are bounded `ν`-almost everywhere lie in `L∞(ν)`.
+* {forward}`Measurable.eLpNorm_prod_right` and
+  {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_prod_right` — the section seminorms
+  $`x \mapsto \|f (x, \cdot)\|_{L^p(\nu)}` form a measurable, respectively almost-everywhere
+  strongly measurable, function;
+* {forward}`TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm` — the $`L^p(\mu \otimes \nu)` seminorm of $`f`
+  is the $`L^p(\mu)` seminorm of its section seminorms.
+* {forward}`MeasureTheory.AEStronglyMeasurable.eLpNorm_prod_left` and
+  {forward}`TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm_left` — the same with the roles of the factors
+  exchanged, for s-finite $`\mu` and $`\nu`.
+* {forward}`TauCeti.lintegral_lintegral_enorm_sq_eq_eLpNorm_prod_sq` — the squared
+  $`L^2(\mu \otimes \nu)` seminorm is the iterated integral of the squared extended norm,
+  integrating over $`\mu` first.
+* {forward}`TauCeti.tendsto_measure_le_lintegral_enorm_sq_of_tendsto_eLpNorm` — convergence to zero
+  in $`L^2(\mu \otimes \nu)` makes the section square energies over $`\mu` converge to zero in
+  $`\nu`-measure.
+* {forward}`TauCeti.eLpNorm_integral_sub_integral_le_eLpNorm_prod` — Fubini $`L^1` bound comparing
+  a difference of pathwise integrals with the $`L^1(\mu \otimes \nu)` seminorm.
+* {forward}`TauCeti.tendsto_eLpNorm_integral_norm_sq_sub` — $`L^2(\mu \otimes \nu)` convergence
+  implies $`L^1(\nu)` convergence of section square integrals.
+* {forward}`TauCeti.eLpNorm_prod_smul` — the $`L^p(\mu \otimes \nu)` seminorm of
+  $`(x, y) \mapsto f x \cdot g y` is the product of the $`L^p(\mu)` seminorm of $`f` and the
+  $`L^p(\nu)` seminorm of $`g`.
+* {forward}`TauCeti.eLpNorm_eLpNorm_sum_smul_le` — a scalar matrix between finite $`L^p` spaces
+  keeps its bound on the mixed seminorms $`L^p(L^p(\mu))` of the weighted norms
+  $`t \mapsto w t \|v i t\|`.
+* {forward}`MeasureTheory.MemLp.ae_memLp_prod_right` — for $`f \in L^p(\mu \otimes \nu)`, almost
+  every section is in $`L^p(\nu)`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.ae_memLp_top_of_ae_bound` — sections of an a.e.
+  strongly measurable function on $`\mu \otimes \nu` that are bounded $`\nu`-almost everywhere lie
+  in $`L^\infty(\nu)`.
 -/
 
 public section
@@ -69,8 +78,8 @@ The unconditional formulation below is adapted from Harald Husum and Claude Opus
 generalization audit, commit f0e7fac60832894e7feb09497ff5c956dcc7f7f4.
 -/
 
-/-- The `L^∞` seminorm only sees the null sets of the measure, so it does not change when an
-s-finite measure is replaced by the equivalent finite measure `Measure.toFinite`. -/
+/-- The $`L^{\infty}` seminorm only sees the null sets of the measure, so it does not change when an
+s-finite measure is replaced by the equivalent finite measure {name}`Measure.toFinite`. -/
 @[simp]
 theorem eLpNorm_exponent_top_toFinite [ENorm ε] [SFinite ν] (g : β → ε) :
     eLpNorm g ∞ ν.toFinite = eLpNorm g ∞ ν := by
@@ -85,8 +94,9 @@ end TauCeti
 
 variable [ContinuousENorm ε]
 
-/-- For a measurable `g : α × β → ℝ≥0∞` and an s-finite `ν`, the section seminorms
-`x ↦ ‖g (x, ·)‖_{Lᵖ(ν)}` form a measurable function, for every exponent including `p = ∞`. -/
+/-- For a measurable $`g : \alpha \times \beta \to \mathbb{R}\ge0\infty` and an s-finite {lean}`ν`,
+the section seminorms $`x \mapsto \|g (x, \cdot)\|_{L^p(\nu)}` form a measurable function, for every
+exponent including $`p = \infty`. -/
 theorem Measurable.eLpNorm_prod_right [SFinite ν] {g : α × β → ℝ≥0∞} (hg : Measurable g) :
     Measurable fun x ↦ eLpNorm (fun y ↦ g (x, y)) p ν := by
   have hsec (x : α) : Measurable fun y ↦ g (x, y) := hg.comp measurable_prodMk_left
@@ -118,9 +128,9 @@ theorem Measurable.eLpNorm_prod_right [SFinite ν] {g : α × β → ℝ≥0∞}
 
 namespace MeasureTheory
 
-/-- For an almost-everywhere strongly measurable `f` on `μ ⊗ ν`, the section seminorms
-`x ↦ ‖f (x, ·)‖_{Lᵖ(ν)}` form an almost-everywhere strongly measurable function, for every
-exponent including `p = ∞`. -/
+/-- For an almost-everywhere strongly measurable {lean}`f` on $`\mu \otimes \nu`, the section
+seminorms $`x \mapsto \|f (x, \cdot)\|_{L^p(\nu)}` form an almost-everywhere strongly measurable
+function, for every exponent including $`p = \infty`. -/
 theorem AEStronglyMeasurable.eLpNorm_prod_right [SFinite ν] {f : α × β → ε}
     (hf : AEStronglyMeasurable f (μ.prod ν)) :
     AEStronglyMeasurable (fun x ↦ eLpNorm (fun y ↦ f (x, y)) p ν) μ := by
@@ -130,9 +140,9 @@ theorem AEStronglyMeasurable.eLpNorm_prod_right [SFinite ν] {f : α × β → �
   rw [← eLpNorm_eNorm _ hx]
   exact (eLpNorm_congr_ae hxg).symm
 
-/-- For an almost-everywhere strongly measurable `f` on `μ ⊗ ν`, the section seminorms
-`y ↦ ‖f (·, y)‖_{Lᵖ(μ)}` form an almost-everywhere strongly measurable function, for every
-exponent including `p = ∞`. -/
+/-- For an almost-everywhere strongly measurable {lean}`f` on $`\mu \otimes \nu`, the section
+seminorms $`y \mapsto \|f (\cdot, y)\|_{L^p(\mu)}` form an almost-everywhere strongly measurable
+function, for every exponent including $`p = \infty`. -/
 theorem AEStronglyMeasurable.eLpNorm_prod_left [SFinite μ] [SFinite ν] {f : α × β → ε}
     (hf : AEStronglyMeasurable f (μ.prod ν)) :
     AEStronglyMeasurable (fun y ↦ eLpNorm (fun x ↦ f (x, y)) p μ) ν :=
@@ -142,9 +152,9 @@ end MeasureTheory
 
 namespace TauCeti
 
-/-- The `L^∞` case of `TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm`, for a measurable
-`ℝ≥0∞`-valued function: the essential supremum over the product is the iterated essential
-supremum. -/
+/-- The $`L^{\infty}` case of {forward}`TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm`, for a measurable
+$`\mathbb{R}\ge0\infty`-valued function: the essential supremum over the product is the iterated
+essential supremum. -/
 private theorem eLpNorm_top_prod_eq_of_measurable [SFinite ν] {g : α × β → ℝ≥0∞}
     (hg : Measurable g) :
     eLpNorm g ∞ (μ.prod ν) = eLpNorm (fun x ↦ eLpNorm (fun y ↦ g (x, y)) ∞ ν) ∞ μ := by
@@ -167,10 +177,10 @@ private theorem eLpNorm_top_prod_eq_of_measurable [SFinite ν] {g : α × β →
     rw [eNorm_eq_self, eLpNorm_exponent_top (hsec x)]
     exact eLpNormEssSup_le_of_ae_eNorm_bound hx
 
-/-- **Iterated `Lᵖ` seminorms.** The `Lᵖ(μ ⊗ ν)` seminorm of an almost-everywhere strongly
-measurable function is the `Lᵖ(μ)` seminorm of its section seminorms `x ↦ ‖f (x, ·)‖_{Lᵖ(ν)}`.
-This holds for every exponent, including `p = ∞`, where it identifies the essential supremum
-over the product with the iterated essential supremum. -/
+/-- *Iterated $`L^p` seminorms.* The $`L^p(\mu \otimes \nu)` seminorm of an almost-everywhere
+strongly measurable function is the $`L^p(\mu)` seminorm of its section seminorms
+$`x \mapsto \|f (x, \cdot)\|_{L^p(\nu)}`. This holds for every exponent, including $`p = \infty`,
+where it identifies the essential supremum over the product with the iterated essential supremum. -/
 theorem eLpNorm_prod_eq_eLpNorm_eLpNorm [SFinite ν] {f : α × β → ε}
     (hf : AEStronglyMeasurable f (μ.prod ν)) :
     eLpNorm f p (μ.prod ν) = eLpNorm (fun x ↦ eLpNorm (fun y ↦ f (x, y)) p ν) p μ := by
@@ -204,17 +214,17 @@ theorem eLpNorm_prod_eq_eLpNorm_eLpNorm [SFinite ν] {f : α × β → ε}
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp (hsec x)]
   simp only [eNorm_eq_self, one_div, ENNReal.rpow_inv_rpow hr]
 
-/-- **Iterated `Lᵖ` seminorms, integrating over the first factor first.** The `Lᵖ(μ ⊗ ν)`
-seminorm of an almost-everywhere strongly measurable function is the `Lᵖ(ν)` seminorm of its
-section seminorms `y ↦ ‖f (·, y)‖_{Lᵖ(μ)}`. -/
+/-- *Iterated $`L^p` seminorms, integrating over the first factor first.* The
+$`L^p(\mu \otimes \nu)` seminorm of an almost-everywhere strongly measurable function is the
+$`L^p(\nu)` seminorm of its section seminorms $`y \mapsto \|f (\cdot, y)\|_{L^p(\mu)}`. -/
 theorem eLpNorm_prod_eq_eLpNorm_eLpNorm_left [SFinite μ] [SFinite ν] {f : α × β → ε}
     (hf : AEStronglyMeasurable f (μ.prod ν)) :
     eLpNorm f p (μ.prod ν) = eLpNorm (fun y ↦ eLpNorm (fun x ↦ f (x, y)) p μ) p ν :=
   (eLpNorm_comp_measurePreserving hf Measure.measurePreserving_swap).symm.trans
     (eLpNorm_prod_eq_eLpNorm_eLpNorm hf.prod_swap)
 
-/-- For `p ≤ q`, the product `Lᵖ` seminorm is bounded by the mixed `Lᵠ(μ; Lᵖ(ν))` seminorm
-of any family representing the sections, times the cost of lowering the outer exponent. -/
+/-- For $`p \le q`, the product $`L^p` seminorm is bounded by the mixed $`L^q(\mu; L^p(\nu))`
+seminorm of any family representing the sections, times the cost of lowering the outer exponent. -/
 theorem eLpNorm_prod_le_of_ae_eq [SFinite ν] {q : ℝ≥0∞} (hpq : p ≤ q)
     {f : α × β → ε} {u : α → β → ε} (hf : AEStronglyMeasurable f (μ.prod ν))
     (hfu : ∀ᵐ x ∂μ, (fun y ↦ f (x, y)) =ᵐ[ν] u x) :
@@ -224,8 +234,8 @@ theorem eLpNorm_prod_le_of_ae_eq [SFinite ν] {q : ℝ≥0∞} (hpq : p ≤ q)
     ← eLpNorm_congr_ae (hfu.mono fun _ h ↦ eLpNorm_congr_ae h)]
   exact eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpq hf.eLpNorm_prod_right
 
-/-- For `p ≤ q`, the mixed `Lᵖ(μ; Lᵠ(ν))` norm is bounded by the product `Lᵠ` seminorm of
-a joint representative times the cost of lowering the outer exponent. -/
+/-- For $`p \le q`, the mixed $`L^p(\mu; L^q(\nu))` norm is bounded by the product $`L^q` seminorm
+of a joint representative times the cost of lowering the outer exponent. -/
 theorem eNorm_le_of_ae_eq_prod [SFinite ν] {E : Type*} [NormedAddCommGroup E]
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) {Φ : Lp (Lp E q ν) p μ}
     {f : α × β → E} (hf : AEStronglyMeasurable f (μ.prod ν))
@@ -237,16 +247,17 @@ theorem eNorm_le_of_ae_eq_prod [SFinite ν] {E : Type*} [NormedAddCommGroup E]
   rw [← eLpNorm_eNorm _ (Lp.aestronglyMeasurable Φ)]
   exact eLpNorm_congr_ae (hΦ.mono fun x hx ↦ (Lp.eNorm_def _).trans (eLpNorm_congr_ae hx))
 
-/-- The squared `L²(μ ⊗ ν)` seminorm of an a.e. strongly measurable function is its iterated
-square energy, integrating over the first factor `μ` first. -/
+/-- The squared $`L^2(\mu \otimes \nu)` seminorm of an a.e. strongly measurable function is its
+iterated square energy, integrating over the first factor {lean}`μ` first. -/
 theorem lintegral_lintegral_enorm_sq_eq_eLpNorm_prod_sq [SFinite μ] [SFinite ν]
     {f : α × β → ε} (hf : AEStronglyMeasurable f (μ.prod ν)) :
     ∫⁻ y, ∫⁻ x, ‖f (x, y)‖ₑ ^ 2 ∂μ ∂ν = eLpNorm f 2 (μ.prod ν) ^ 2 := by
   rw [eLpNorm_two_sq_eq_lintegral hf, lintegral_prod_symm _ (hf.eNorm.pow_const 2)]
 
-/-- **Markov's inequality for section energies.** If `f k → 0` in `L²(μ ⊗ ν)`, then the section
-square energies `y ↦ ∫⁻ x, ‖f k (x, y)‖ₑ ^ 2 ∂μ` converge to zero in `ν`-measure: for each
-`δ > 0`, the `ν`-measure of the set where the energy is at least `δ` tends to zero. -/
+/-- *Markov's inequality for section energies.* If $`f k \to 0` in $`L^2(\mu \otimes \nu)`, then the
+section square energies $`y \mapsto \int^{-} \|f(k)(x, y)\|_e^2 \, d\mu(x)` converge to zero in
+{lean}`ν`-measure: for each $`\delta > 0`, the {lean}`ν`-measure of the set where the energy is at
+least {lean}`δ` tends to zero. -/
 theorem tendsto_measure_le_lintegral_enorm_sq_of_tendsto_eLpNorm [SFinite μ] [SFinite ν]
     {ι : Type*} {l : Filter ι} {f : ι → α × β → ε}
     (hf : ∀ k, AEStronglyMeasurable (f k) (μ.prod ν))
@@ -267,10 +278,10 @@ theorem tendsto_measure_le_lintegral_enorm_sq_of_tendsto_eLpNorm [SFinite μ] [S
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ ↦ bot_le)
     hbound
 
-/-- **Fubini's `L¹` estimate for a difference of section integrals.** When almost every
-`μ`-section of `f` and `g` is integrable, the `L¹(ν)` seminorm of
-`y ↦ (∫ x, f x y ∂μ) - ∫ x, g x y ∂μ` is at most the `L¹(μ ⊗ ν)` seminorm of
-`(x, y) ↦ f x y - g x y`. -/
+/-- *Fubini's $`L^1` estimate for a difference of section integrals.* When almost every
+{lean}`μ`-section of {lean}`f` and {lean}`g` is integrable, the $`L^1(\nu)` seminorm of
+{lean}`fun y ↦ (∫ x, f x y ∂μ) - ∫ x, g x y ∂μ` is at most the $`L^1(\mu \otimes \nu)` seminorm of
+$`(x, y) \mapsto f x y - g x y`. -/
 theorem eLpNorm_integral_sub_integral_le_eLpNorm_prod [SFinite μ] [SFinite ν] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : α → β → E}
     (hf : ∀ᵐ y ∂ν, Integrable (fun x ↦ f x y) μ)
@@ -288,8 +299,9 @@ theorem eLpNorm_integral_sub_integral_le_eLpNorm_prod [SFinite μ] [SFinite ν] 
   refine lintegral_congr_ae (hprod.prodMk_left.mono fun x hx ↦ ?_)
   exact eLpNorm_one_eq_lintegral_eNorm hx
 
-/-- If `K k → f` in `L²(μ ⊗ ν)` over s-finite measures `μ` and `ν`, then the section square
-integrals `y ↦ ∫ x, ‖K k x y‖ ^ 2 ∂μ` converge to `y ↦ ∫ x, ‖f x y‖ ^ 2 ∂μ` in `L¹(ν)`. -/
+/-- If $`K k \to f` in $`L^2(\mu \otimes \nu)` over s-finite measures {lean}`μ` and {lean}`ν`, then
+the section square integrals $`y \mapsto \int \|K(k)(x, y)\|^2 \, d\mu(x)` converge to
+{lean}`fun y ↦ ∫ x, ‖f x y‖ ^ 2 ∂μ` in $`L^1(\nu)`. -/
 theorem tendsto_eLpNorm_integral_norm_sq_sub [SFinite μ] [SFinite ν] {E ι : Type*}
     [NormedAddCommGroup E] {l : Filter ι} {K : ι → α → β → E} {f : α → β → E}
     (hf : MemLp (Function.uncurry f) 2 (μ.prod ν))
@@ -312,10 +324,10 @@ theorem tendsto_eLpNorm_integral_norm_sq_sub [SFinite μ] [SFinite ν] {E ι : T
     hk.prod_left_ae hf_sq.prod_left_ae
     (hk.aestronglyMeasurable.sub hf_sq.aestronglyMeasurable)
 
-/-- **The `Lᵖ` seminorm of a tensor product.** The `Lᵖ(μ ⊗ ν)` seminorm of `(x, y) ↦ f x • g y`
-is the product of the `Lᵖ(μ)` seminorm of `f` and the `Lᵖ(ν)` seminorm of `g`, for every
-exponent, including `p = ∞`. The scalar action need only be continuous and satisfy
-`‖c • v‖ₑ = ‖c‖ₑ * ‖v‖ₑ`. -/
+/-- *The $`L^p` seminorm of a tensor product.* The $`L^p(\mu \otimes \nu)` seminorm of
+$`(x, y) \mapsto f x \cdot g y` is the product of the $`L^p(\mu)` seminorm of {lean}`f` and the
+$`L^p(\nu)` seminorm of {lean}`g`, for every exponent, including $`p = \infty`. The scalar action
+need only be continuous and satisfy {lean}`∀ (c : 𝕜) (v : ε), ‖c • v‖ₑ = ‖c‖ₑ * ‖v‖ₑ`. -/
 theorem eLpNorm_prod_smul [SFinite ν] {𝕜 : Type*} [TopologicalSpace 𝕜] [ContinuousENorm 𝕜]
     [SMul 𝕜 ε] [ContinuousSMul 𝕜 ε] [ENormSMulClass 𝕜 ε]
     {f : α → 𝕜} {g : β → ε} (hf : AEStronglyMeasurable f μ)
@@ -331,14 +343,16 @@ theorem eLpNorm_prod_smul [SFinite ν] {𝕜 : Type*} [TopologicalSpace 𝕜] [C
   simp_rw [hsec, mul_comm _ (eLpNorm g p ν)]
   rw [eLpNorm_const_mul_ennreal hf.eNorm.aestronglyMeasurable, eLpNorm_eNorm _ hf, mul_comm]
 
-/-- **Scalar matrices on mixed `Lᵖ` norms.** Let `k : κ → ι → 𝕜` be a matrix on finite discrete
-spaces that maps `Lᵖ(ρ; X)` to `Lᵖ(σ; X)` with constant `C`, acting by `x ↦ (∑ i, k j i • x i)ⱼ`.
-Then it maps functions `v i` of a further variable `t` with the same constant for the mixed
-seminorms that take the `Lᵖ(μ)` seminorm in `t` of the weighted norms `w t ‖·‖` and then the
-`Lᵖ(σ)`, respectively `Lᵖ(ρ)`, seminorm: the `Lᵖ(σ; Lᵖ(μ))` seminorm of
-`(j, t) ↦ w t ‖∑ i, k j i • v i t‖` is at most `C` times the `Lᵖ(ρ; Lᵖ(μ))` seminorm of
-`(i, t) ↦ w t ‖v i t‖`, for every a.e.-measurable weight `w`. Both mixed seminorms are `Lᵖ`
-seminorms on a product, in which the order of integration can be exchanged. -/
+/-- *Scalar matrices on mixed $`L^p` norms.* Let $`k : \kappa \to \iota \to \mathbb{k}` be a matrix
+on finite discrete spaces that maps $`L^p(\rho; X)` to $`L^p(\sigma; X)` with constant {lean}`C`,
+acting by $`x \mapsto \left(\sum_i k(j, i) \cdot x(i)\right)_j`. Then it maps functions $`v(i)` of a
+further variable $`t` with the same constant for the mixed seminorms that take the $`L^p(\mu)`
+seminorm in $`t` of the weighted norms $`w t \|\cdot\|` and then the $`L^p(\sigma)`, respectively
+$`L^p(\rho)`, seminorm: the $`L^p(\sigma; L^p(\mu))` seminorm of
+$`(j, t) \mapsto w(t) \left\|\sum_i k(j, i) \cdot v(i, t)\right\|` is at most {lean}`C` times the
+$`L^p(\rho; L^p(\mu))` seminorm of $`(i, t) \mapsto w t \|v i t\|`, for every a.e.-measurable weight
+{lean}`w`. Both mixed seminorms are $`L^p` seminorms on a product, in which the order of integration
+can be exchanged. -/
 theorem eLpNorm_eLpNorm_sum_smul_le [SFinite μ] {ι κ 𝕜 X : Type*} [Fintype ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] [Finite κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
     {ρ : Measure ι} {σ : Measure κ} [SFinite ρ] [SFinite σ] [NormedField 𝕜]
@@ -380,7 +394,8 @@ theorem eLpNorm_eLpNorm_sum_smul_le [SFinite μ] {ι κ 𝕜 X : Type*} [Fintype
 
 end TauCeti
 
-/-- If `f ∈ Lᵖ(μ ⊗ ν)` then almost every section `y ↦ f (x, y)` is in `Lᵖ(ν)`. -/
+/-- If $`f \in L^p(\mu \otimes \nu)` then almost every section $`y \mapsto f (x, y)` is in
+$`L^p(\nu)`. -/
 theorem MeasureTheory.MemLp.ae_memLp_prod_right [SFinite ν] {f : α × β → ε}
     (hf : MemLp f p (μ.prod ν)) : ∀ᵐ x ∂μ, MemLp (fun y ↦ f (x, y)) p ν := by
   rcases eq_or_ne p 0 with rfl | hp0
@@ -404,8 +419,9 @@ theorem MeasureTheory.MemLp.ae_memLp_prod_right [SFinite ν] {f : α × β → �
   filter_upwards [TauCeti.ae_lt_top_of_eLpNorm_ne_top hp0 h.ne] with x hx
   exact (memLp_iff_eLpNorm_of_ne_zero hp0).2 hx
 
-/-- If `f` is a.e. strongly measurable on `μ ⊗ ν` and, for `μ`-almost every `x`, the section
-`f x` is bounded by `B` `ν`-almost everywhere, then almost every section lies in `L∞(ν)`. -/
+/-- If {lean}`f` is a.e. strongly measurable on $`\mu \otimes \nu` and, for {lean}`μ`-almost every
+$`x`, the section $`f(x)` is bounded by {lean}`B` {lean}`ν`-almost everywhere, then almost every
+section lies in $`L^\infty(\nu)`. -/
 theorem MeasureTheory.AEStronglyMeasurable.ae_memLp_top_of_ae_bound [SFinite ν] {E : Type*}
     [NormedAddCommGroup E] {f : α → β → E} {B : ℝ}
     (hf : AEStronglyMeasurable (Function.uncurry f) (μ.prod ν))

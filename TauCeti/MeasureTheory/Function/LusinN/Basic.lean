@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusin's property (N)
@@ -14,11 +17,11 @@ A map has property (N) on a set if it sends every null subset to a null set.
 The source and target measures can differ. Neither the map nor the set needs to be measurable.
 
 If a map has a left inverse with property (N) on a set containing its image, almost-everywhere
-properties pull back along the map (`TauCeti.HasLusinN.ae_comp_of_leftInvOn`).
+properties pull back along the map ({forward}`TauCeti.HasLusinN.ae_comp_of_leftInvOn`).
 
 ## References
 
-* E. Hewitt and K. Stromberg, *Real and Abstract Analysis*, (18.24), for the real line.
+* E. Hewitt and K. Stromberg, _Real and Abstract Analysis_, (18.24), for the real line.
 -/
 
 public section
@@ -30,7 +33,8 @@ namespace TauCeti
 variable {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
   {μ : Measure α} {ν : Measure β} {ρ : Measure γ} {f : α → β} {s t : Set α}
 
-/-- Lusin's property (N) on `s`. The image of every `μ`-null subset of `s` is `ν`-null. -/
+/-- Lusin's property (N) on {lean}`s`. The image of every {lean}`μ`-null subset of {lean}`s` is
+{lean}`ν`-null. -/
 def HasLusinN (f : α → β) (s : Set α) (μ : Measure α := by volume_tac)
     (ν : Measure β := by volume_tac) : Prop :=
   ∀ t ⊆ s, μ t = 0 → ν (f '' t) = 0
@@ -59,15 +63,15 @@ theorem HasLusinN.iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
   exact measure_iUnion_null fun i ↦
     hs i _ inter_subset_right (measure_mono_null inter_subset_left h0)
 
-/-- If `f` maps `s` into `t` and has property (N) on `s`, and `g` has property (N) on `t`,
-then `g ∘ f` has property (N) on `s`. -/
+/-- If {lean}`f` maps {lean}`s` into {lean}`t` and has property (N) on {lean}`s`, and {lean}`g` has
+property (N) on {lean}`t`, then $`g \circ f` has property (N) on {lean}`s`. -/
 theorem HasLusinN.comp {g : β → γ} {t : Set β} (hg : HasLusinN g t ν ρ)
     (hf : HasLusinN f s μ ν) (h : MapsTo f s t) : HasLusinN (g ∘ f) s μ ρ := by
   intro u hu h0
   rw [image_comp]
   exact hg _ (h.mono_left hu).image_subset (hf _ hu h0)
 
-/-- Changing a function outside `s` preserves property (N) on `s`. -/
+/-- Changing a function outside {lean}`s` preserves property (N) on {lean}`s`. -/
 theorem HasLusinN.congr {g : α → β} (hf : HasLusinN f s μ ν) (h : EqOn f g s) :
     HasLusinN g s μ ν := by
   intro u hu h0
@@ -80,9 +84,10 @@ theorem HasLusinN.image_ae_eq_image_of_subset (hf : HasLusinN f s μ ν) (ht : t
   (image_mono ht).eventuallySubset.antisymm <| ae_subset.mpr <|
     measure_mono_null (subset_image_sdiff f s t) (hf _ sdiff_subset (ae_eq_set.mp he).2)
 
-/-- Suppose `g` has Lusin's property (N) on `t` from `ν` to `μ`. If `f` maps `s` into `t` and
-`g` is a left inverse of `f` on `s`, then a property holding at `ν`-almost every point of `t`
-holds at `f x` for `μ`-almost every `x ∈ s`. -/
+/-- Suppose {lean}`g` has Lusin's property (N) on {lean}`t` from {lean}`ν` to {lean}`μ`. If
+{lean}`f` maps {lean}`s` into {lean}`t` and {lean}`g` is a left inverse of {lean}`f` on {lean}`s`,
+then a property holding at {lean}`ν`-almost every point of {lean}`t` holds at $`f(x)` for
+{lean}`μ`-almost every $`x \in s`. -/
 theorem HasLusinN.ae_comp_of_leftInvOn {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} {s : Set X} {t : Set Y} {f : X → Y} {g : Y → X}
     {P : Y → Prop} (hg : HasLusinN g t ν μ) (hmaps : MapsTo f s t)

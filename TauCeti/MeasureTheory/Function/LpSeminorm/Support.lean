@@ -9,37 +9,46 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` norms of functions supported in a set
+# $`L^p` norms of functions supported in a set
 
-A function bounded by `C` and vanishing almost everywhere outside a set `s` has
-`eLpNorm f p μ ≤ μ s ^ (1/p) C` (`MeasureTheory.eLpNorm_le_of_ae_bound_of_ae_compl_eq_zero`).
-This sharpens Mathlib's `MeasureTheory.eLpNorm_le_of_ae_bound`, which has the measure of the
-whole space in place of `μ s`, and is the usual way to bound the `Lᵖ` norm of a compactly
-supported function. It is derived from the bound `eLpNorm f p μ ≤ C μ s ^ (1/p)` for a bound
-`C : ℝ≥0∞` on the extended norm (`MeasureTheory.eLpNorm_le_of_ae_eNorm_bound_of_ae_compl_eq_zero`),
-which sharpens `MeasureTheory.eLpNorm_le_of_ae_eNorm_bound` in the same way. The same bound for
-the real-valued norm `MeasureTheory.lpNorm`, when `μ s` is finite, is
-`MeasureTheory.lpNorm_le_of_ae_bound_of_ae_compl_eq_zero`, and for the norm of the class in
-`Lᵖ(μ)` it is `MeasureTheory.MemLp.norm_toLp_le_of_ae_compl_eq_zero`.
+A function bounded by $`C` and vanishing almost everywhere outside a set $`s` has
+$`\operatorname{eLpNorm}(f, p, \mu) \le \mu(s)^{1/p} C`
+({forward}`MeasureTheory.eLpNorm_le_of_ae_bound_of_ae_compl_eq_zero`). This sharpens Mathlib's
+{name}`MeasureTheory.eLpNorm_le_of_ae_bound`, which has the measure of the whole space in place of
+$`\mu s`, and is the usual way to bound the $`L^p` norm of a compactly supported function. It is
+derived from the bound $`\operatorname{eLpNorm}(f, p, \mu) \le C(\mu, s)^{1/p}` for a bound
+$`C : \mathbb{R}\ge0\infty` on the extended norm
+({forward}`MeasureTheory.eLpNorm_le_of_ae_eNorm_bound_of_ae_compl_eq_zero`), which sharpens
+{name}`MeasureTheory.eLpNorm_le_of_ae_eNorm_bound` in the same way. The same bound for the
+real-valued norm {name}`MeasureTheory.lpNorm`, when $`\mu s` is finite, is
+{forward}`MeasureTheory.lpNorm_le_of_ae_bound_of_ae_compl_eq_zero`, and for the norm of the class in
+$`L^p(\mu)` it is {forward}`MeasureTheory.MemLp.norm_toLp_le_of_ae_compl_eq_zero`.
 
-A function vanishing almost everywhere outside a set `s` has the same `Lᵖ` norm for `μ` and for
-`μ.restrict s` (`MeasureTheory.eLpNorm_restrict_eq_of_ae_compl_eq_zero`), the almost-everywhere
-version of Mathlib's `MeasureTheory.eLpNorm_restrict_eq_of_support_subset`. For classes in `Lᵖ`
-this says that restricting an element of `Lᵖ(μ|t)` vanishing off `s ⊆ t` to `Lᵖ(μ|s)` preserves
-its norm (`MeasureTheory.Lp.norm_eq_norm_of_ae_eq_restrict`). Applying Mathlib's
-`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ` to `μ.restrict s` gives Hölder's comparison
-`eLpNorm f p μ ≤ eLpNorm f q μ μ(s)^(1/p - 1/q)`, `p ≤ q`, for such a function
-(`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_of_ae_compl_eq_zero`).
+A function vanishing almost everywhere outside a set $`s` has the same $`L^p` norm for $`\mu` and
+for $`\mu` restricted to $`s` ({name}`MeasureTheory.Measure.restrict`)
+({forward}`MeasureTheory.eLpNorm_restrict_eq_of_ae_compl_eq_zero`), the almost-everywhere version of
+Mathlib's {name}`MeasureTheory.eLpNorm_restrict_eq_of_support_subset`. For classes in $`L^p` this
+says that restricting an element of $`L^p(\mu|t)` vanishing off $`s \subseteq t` to $`L^p(\mu|s)`
+preserves its norm ({forward}`MeasureTheory.Lp.norm_eq_norm_of_ae_eq_restrict`). Applying Mathlib's
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ` to $`\mu|_s` gives Hölder's
+comparison
+$`\operatorname{eLpNorm}(f, p, \mu) \le \operatorname{eLpNorm}(f, q, \mu)\, \mu(s)^{1/p - 1/q}`,
+$`p \le q`, for such a function
+({forward}`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_of_ae_compl_eq_zero`).
 
-For `0 < p < ∞` the `p`-th power of the `Lᵖ` seminorm is additive on functions whose supports are
-almost everywhere disjoint (`MeasureTheory.AEDisjoint.eLpNorm_add_rpow`), also over a finite
-family with pairwise almost everywhere disjoint supports
-(`MeasureTheory.eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint`), and likewise for the norms
-of classes in `Lᵖ` (`MeasureTheory.Lp.norm_add_rpow_of_aedisjoint`). For `p = 1` this says that
-the `L¹` seminorm itself is additive on them (`MeasureTheory.AEDisjoint.eLpNorm_one_add`), in
-particular on functions with disjoint supports (`Disjoint.eLpNorm_one_add`).
+For $`0 < p < \infty` the $`p`-th power of the $`L^p` seminorm is additive on functions whose
+supports are almost everywhere disjoint ({forward}`MeasureTheory.AEDisjoint.eLpNorm_add_rpow`), also
+over a finite family with pairwise almost everywhere disjoint supports
+({forward}`MeasureTheory.eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint`), and likewise for the norms
+of classes in $`L^p` ({forward}`MeasureTheory.Lp.norm_add_rpow_of_aedisjoint`). For $`p = 1` this
+says that the $`L^1` seminorm itself is additive on them
+({forward}`MeasureTheory.AEDisjoint.eLpNorm_one_add`), in particular on functions with disjoint
+supports ({forward}`Disjoint.eLpNorm_one_add`).
 -/
 
 public section
@@ -50,8 +59,8 @@ namespace MeasureTheory
 
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] {μ : Measure α}
 
-/-- A function vanishing almost everywhere outside a set `s` has the same `Lᵖ` seminorm for `μ` and
-for `μ.restrict s`. Neither `f` nor `s` needs to be measurable. -/
+/-- A function vanishing almost everywhere outside a set {lean}`s` has the same $`L^p` seminorm for
+{lean}`μ` and for {lean}`μ.restrict s`. Neither {lean}`f` nor {lean}`s` needs to be measurable. -/
 theorem eLpNorm_restrict_eq_of_ae_compl_eq_zero {ε : Type*} [TopologicalSpace ε]
     [ESeminormedAddMonoid ε] {f : α → ε} {s : Set α} {p : ℝ≥0∞}
     (hf : ∀ᵐ x ∂μ, x ∉ s → f x = 0) :
@@ -80,8 +89,9 @@ theorem eLpNorm_restrict_eq_of_ae_compl_eq_zero {ε : Type*} [TopologicalSpace �
     rw [eLpNorm_of_not_aestronglyMeasurable hfm, eLpNorm_of_not_aestronglyMeasurable
       fun h ↦ hfm (h.of_restrict_of_ae_compl_eq aestronglyMeasurable_const hf)]
 
-/-- **Hölder's comparison of `Lᵖ` seminorms on a set.** For `p ≤ q`, a function vanishing almost
-everywhere outside a set `s` has `eLpNorm f p μ ≤ eLpNorm f q μ μ(s)^(1/p - 1/q)`. -/
+/-- *Hölder's comparison of $`L^p` seminorms on a set.* For $`p \le q`, a function vanishing almost
+everywhere outside a set {lean}`s` has
+$`\operatorname{eLpNorm}(f, p, \mu) \le \operatorname{eLpNorm}(f, q, \mu)\, \mu(s)^{1/p - 1/q}`. -/
 theorem eLpNorm_le_eLpNorm_mul_rpow_measure_of_ae_compl_eq_zero {ε : Type*} [TopologicalSpace ε]
     [ESeminormedAddMonoid ε] {f : α → ε} {s : Set α} {p q : ℝ≥0∞} (hpq : p ≤ q)
     (hf : AEStronglyMeasurable f μ) (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) :
@@ -90,8 +100,8 @@ theorem eLpNorm_le_eLpNorm_mul_rpow_measure_of_ae_compl_eq_zero {ε : Type*} [To
     ← eLpNorm_restrict_eq_of_ae_compl_eq_zero (p := q) hfs, ← Measure.restrict_apply_univ]
   exact eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpq hf.restrict
 
-/-- A function bounded by `C` almost everywhere in extended norm and vanishing almost everywhere
-outside a set `s` has `Lᵖ` seminorm at most `C μ(s)^(1/p)`. -/
+/-- A function bounded by {lean}`C` almost everywhere in extended norm and vanishing almost
+everywhere outside a set {lean}`s` has $`L^p` seminorm at most $`C \mu(s)^{1/p}`. -/
 theorem eLpNorm_le_of_ae_eNorm_bound_of_ae_compl_eq_zero {ε : Type*} [TopologicalSpace ε]
     [ESeminormedAddMonoid ε] {f : α → ε} {s : Set α} {C : ℝ≥0∞} {p : ℝ≥0∞}
     (hf : AEStronglyMeasurable f μ) (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0)
@@ -100,8 +110,8 @@ theorem eLpNorm_le_of_ae_eNorm_bound_of_ae_compl_eq_zero {ε : Type*} [Topologic
   rw [← eLpNorm_restrict_eq_of_ae_compl_eq_zero hfs, ← Measure.restrict_apply_univ, ← smul_eq_mul]
   exact eLpNorm_le_of_ae_eNorm_bound hf.restrict (ae_restrict_of_ae hfC)
 
-/-- A function bounded by `C` almost everywhere and vanishing almost everywhere outside a set `s`
-has `Lᵖ` seminorm at most `μ(s)^(1/p) C`. -/
+/-- A function bounded by {lean}`C` almost everywhere and vanishing almost everywhere outside a set
+{lean}`s` has $`L^p` seminorm at most $`\mu(s)^{1/p} C`. -/
 theorem eLpNorm_le_of_ae_bound_of_ae_compl_eq_zero {E : Type*} [SeminormedAddGroup E] {f : α → E}
     {s : Set α} {C : ℝ} {p : ℝ≥0∞} (hf : AEStronglyMeasurable f μ)
     (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
@@ -111,9 +121,10 @@ theorem eLpNorm_le_of_ae_bound_of_ae_compl_eq_zero {E : Type*} [SeminormedAddGro
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hx
 
-/-- A function bounded by `C ≥ 0` almost everywhere and vanishing almost everywhere outside a set
-`s` of finite measure has real `Lᵖ` norm at most `μ(s)^(1/p) C`. No measurability is needed, since
-`lpNorm` vanishes on functions that are not almost everywhere strongly measurable. -/
+/-- A function bounded by $`C \ge 0` almost everywhere and vanishing almost everywhere outside a set
+{lean}`s` of finite measure has real $`L^p` norm at most $`\mu(s)^{1/p} C`. No measurability is
+needed, since {name}`lpNorm` vanishes on functions that are not almost everywhere strongly
+measurable. -/
 theorem lpNorm_le_of_ae_bound_of_ae_compl_eq_zero {f : α → F} {s : Set α} {C : ℝ} {p : ℝ≥0∞}
     (hs : μ s ≠ ⊤) (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) (hC : 0 ≤ C) (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
     lpNorm f p μ ≤ (μ s ^ p.toReal⁻¹).toReal * C := by
@@ -125,8 +136,8 @@ theorem lpNorm_le_of_ae_bound_of_ae_compl_eq_zero {f : α → F} {s : Set α} {C
   · rw [lpNorm, eLpNorm_of_not_aestronglyMeasurable hf, ENNReal.toReal_top]
     positivity
 
-/-- The `Lᵖ(μ)` class of a function vanishing almost everywhere outside a set `s` of finite
-measure and bounded by `C` almost everywhere has norm at most `μ(s)^(1/p) C`. -/
+/-- The $`L^p(\mu)` class of a function vanishing almost everywhere outside a set {lean}`s` of
+finite measure and bounded by {lean}`C` almost everywhere has norm at most $`\mu(s)^{1/p} C`. -/
 theorem MemLp.norm_toLp_le_of_ae_compl_eq_zero {f : α → F} {p : ℝ≥0∞} (hf : MemLp f p μ)
     {s : Set α} (hs : μ s ≠ ⊤) (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) {C : ℝ} (hC : 0 ≤ C)
     (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
@@ -134,16 +145,18 @@ theorem MemLp.norm_toLp_le_of_ae_compl_eq_zero {f : α → F} {p : ℝ≥0∞} (
   rw [Lp.norm_toLp]
   exact lpNorm_le_of_ae_bound_of_ae_compl_eq_zero hs hfs hC hfC
 
-/-- Let `s ⊆ t`. If `f ∈ Lᵖ(μ|t)` vanishes almost everywhere off `s`, then every `g ∈ Lᵖ(μ|s)`
-agreeing with `f` almost everywhere on `s` has the same norm as `f`. -/
+/-- Let $`s \subseteq t`. If $`f \in L^p(\mu|t)` vanishes almost everywhere off {lean}`s`, then
+every $`g \in L^p(\mu|s)` agreeing with {lean}`f` almost everywhere on {lean}`s` has the same norm
+as {lean}`f`. -/
 theorem Lp.norm_eq_norm_of_ae_eq_restrict {s t : Set α} {p : ℝ≥0∞} (hst : s ⊆ t)
     {f : Lp F p (μ.restrict t)} {g : Lp F p (μ.restrict s)} (hgf : g =ᵐ[μ.restrict s] f)
     (hf : ∀ᵐ x ∂μ.restrict t, x ∉ s → f x = 0) : ‖g‖ = ‖f‖ := by
   rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_ae hgf, ← Measure.restrict_restrict_of_subset hst,
     eLpNorm_restrict_eq_of_ae_compl_eq_zero hf]
 
-/-- The `p`-th power of the `Lᵖ` seminorm, `0 < p < ∞`, is additive on functions whose supports
-are almost everywhere disjoint, provided `f` is almost everywhere strongly measurable. -/
+/-- The {lean}`p`-th power of the $`L^p` seminorm, $`0 < p < \infty`, is additive on functions whose
+supports are almost everywhere disjoint, provided {lean}`f` is almost everywhere strongly
+measurable. -/
 theorem AEDisjoint.eLpNorm_add_rpow {E : Type*} [SeminormedAddCommGroup E] {f g : α → E}
     {p : ℝ≥0∞} (h : AEDisjoint μ (Function.support f) (Function.support g)) (hp0 : p ≠ 0)
     (hp : p ≠ ∞) (hf : AEStronglyMeasurable f μ) :
@@ -166,9 +179,9 @@ theorem AEDisjoint.eLpNorm_add_rpow {E : Type*} [SeminormedAddCommGroup E] {f g 
   · simp [Function.notMem_support.1 fun hgx ↦ hx ⟨Function.mem_support.2 hfx, hgx⟩,
       ENNReal.zero_rpow_of_pos hP]
 
-/-- The `p`-th power of the `Lᵖ` seminorm, `0 < p < ∞`, is additive over a finite family of
-almost everywhere strongly measurable functions whose supports are pairwise almost everywhere
-disjoint. -/
+/-- The {lean}`p`-th power of the $`L^p` seminorm, $`0 < p < \infty`, is additive over a finite
+family of almost everywhere strongly measurable functions whose supports are pairwise almost
+everywhere disjoint. -/
 theorem eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint {E ι : Type*} [SeminormedAddCommGroup E]
     {s : Finset ι} {f : ι → α → E}
     (hs : (s : Set ι).Pairwise fun i j ↦
@@ -192,14 +205,14 @@ theorem eLpNorm_finsetSum_rpow_of_pairwise_aedisjoint {E ι : Type*} [Seminormed
       hdisj.eLpNorm_add_rpow hp0 hp (hf a (Finset.mem_insert_self a s)),
       ih hs.1 fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
-/-- The `L¹` seminorm is additive on functions whose supports are almost everywhere disjoint. -/
+/-- The $`L^1` seminorm is additive on functions whose supports are almost everywhere disjoint. -/
 theorem AEDisjoint.eLpNorm_one_add {E : Type*} [SeminormedAddCommGroup E] {f g : α → E}
     (h : AEDisjoint μ (Function.support f) (Function.support g)) (hf : AEStronglyMeasurable f μ) :
     eLpNorm (f + g) 1 μ = eLpNorm f 1 μ + eLpNorm g 1 μ := by
   simpa using h.eLpNorm_add_rpow one_ne_zero ENNReal.one_ne_top hf
 
-/-- For `0 < p < ∞`, the `p`-th powers of the `Lᵖ` norms add over two classes whose supports
-intersect in a null set. -/
+/-- For $`0 < p < \infty`, the {lean}`p`-th powers of the $`L^p` norms add over two classes whose
+supports intersect in a null set. -/
 theorem Lp.norm_add_rpow_of_aedisjoint {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) {f g : Lp F p μ}
     (hfg : AEDisjoint μ (Function.support f) (Function.support g)) :
     ‖f + g‖ ^ p.toReal = ‖f‖ ^ p.toReal + ‖g‖ ^ p.toReal := by
@@ -209,7 +222,7 @@ theorem Lp.norm_add_rpow_of_aedisjoint {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p 
     (ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg (Lp.eLpNorm_ne_top f))
     (ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg (Lp.eLpNorm_ne_top g))
 
-/-- The `L¹` seminorm is additive on functions with disjoint supports. -/
+/-- The $`L^1` seminorm is additive on functions with disjoint supports. -/
 theorem _root_.Disjoint.eLpNorm_one_add {E : Type*} [SeminormedAddCommGroup E] {f g : α → E}
     (h : Disjoint (Function.support f) (Function.support g)) (hf : AEStronglyMeasurable f μ) :
     eLpNorm (f + g) 1 μ = eLpNorm f 1 μ + eLpNorm g 1 μ :=

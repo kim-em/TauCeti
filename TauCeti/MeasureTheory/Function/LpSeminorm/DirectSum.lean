@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+
 /-!
 # Lᵖ seminorms of finite families with values in an ℓᵖ direct sum
 
@@ -21,7 +23,7 @@ atom masses, including null atoms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.2, pp. 291–294, on matching-exponent stability of martingale transform bounds.
 -/
 

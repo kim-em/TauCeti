@@ -9,30 +9,36 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Complex
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complexification of real operators between `ℝⁿ`-valued Lebesgue spaces
+# Complexification of real operators between $`\mathbb{R}^n`-valued Lebesgue spaces
 
-A bounded real-linear operator `S : Lᵃ(μ; ℝⁿ) → Lᵇ(ν; ℝᵐ)` extends to the complex-linear operator
-`S_ℂ (f + i g) = S f + i S g` from `Lᵃ(μ; ℂⁿ)` to `Lᵇ(ν; ℂᵐ)`
-(`ContinuousLinearMap.complexifyLp`), with real and imaginary parts taken componentwise by
-`EuclideanSpace.reCLM` and `EuclideanSpace.imCLM`. This lets results about complex operators, such
-as the Riesz–Thorin theorem, be applied to real ones.
+A bounded real-linear operator $`S : L^a(\mu; \mathbb{R}^n) \to L^b(\nu; \mathbb{R}^m)` extends to
+the complex-linear operator $`S_{\mathbb{C}}(f + i g) = S(f) + i S(g)` from
+$`L^a(\mu; \mathbb{C}^n)` to $`L^b(\nu; \mathbb{C}^m)`
+({forward}`ContinuousLinearMap.complexifyLp`), with real and imaginary parts taken componentwise by
+{name}`EuclideanSpace.reCLM` and {name}`EuclideanSpace.imCLM`. This lets results about complex
+operators, such as the Riesz–Thorin theorem, be applied to real ones.
 
-* On real functions the extension is `S` itself
-  (`ContinuousLinearMap.complexifyLp_ofRealCLM_compLp`), its real and imaginary parts are `S`
-  applied to those of its argument (`ContinuousLinearMap.reCLM_compLp_complexifyLp`,
-  `ContinuousLinearMap.imCLM_compLp_complexifyLp`), and extensions of operators that agree on
-  common elements agree on common elements (`ContinuousLinearMap.complexifyLp_ae_eq`). These are
-  stated in simp normal form, with `compLp` rather than `compLpL`; together with
-  `EuclideanSpace.reCLM_comp_ofRealCLM` and `EuclideanSpace.imCLM_comp_ofRealCLM`, `simp` reads off
-  the real and imaginary parts of a real function read as a complex one.
-* The extension has norm at most `2 ‖S‖` (`ContinuousLinearMap.norm_complexifyLp_apply_le`). On
-  `L²` it has norm at most `‖S‖` (`ContinuousLinearMap.norm_complexifyLp_apply_le_of_two`), since
-  `‖f + i g‖₂² = ‖f‖₂² + ‖g‖₂²` for real `f, g`.
+* On real functions the extension is $`S` itself
+  ({forward}`ContinuousLinearMap.complexifyLp_ofRealCLM_compLp`), its real and imaginary parts are
+  $`S` applied to those of its argument ({forward}`ContinuousLinearMap.reCLM_compLp_complexifyLp`,
+  {forward}`ContinuousLinearMap.imCLM_compLp_complexifyLp`), and extensions of operators that agree
+  on common elements agree on common elements ({forward}`ContinuousLinearMap.complexifyLp_ae_eq`).
+  These are stated in simp normal form, with {name (full := ContinuousLinearMap.compLp)}`compLp`
+  rather than {forward_lean (ns := ContinuousLinearMap)}`compLpL`; together with
+  {name}`EuclideanSpace.reCLM_comp_ofRealCLM` and {name}`EuclideanSpace.imCLM_comp_ofRealCLM`,
+  {tactic}`simp` reads off the real and imaginary parts of a real function read as a complex one.
+* The extension has norm at most $`2 \|S\|`
+  ({forward}`ContinuousLinearMap.norm_complexifyLp_apply_le`). On $`L^2` it has norm at most
+  $`\|S\|` ({forward}`ContinuousLinearMap.norm_complexifyLp_apply_le_of_two`), since
+  $`\|f + i g\|_2^2 = \|f\|_2^2 + \|g\|_2^2` for real $`f, g`.
 
-Reading a real function as a complex one preserves every `Lᵖ` norm
-(`TauCeti.eLpNorm_ofRealCLM_comp`).
+Reading a real function as a complex one preserves every $`L^p` norm
+({forward}`TauCeti.eLpNorm_ofRealCLM_comp`).
 -/
 
 public section
@@ -46,7 +52,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 namespace TauCeti
 
-/-- Reading a real `ℝⁿ`-valued function as a complex one preserves its `Lᵖ` norm. -/
+/-- Reading a real $`\mathbb{R}^n`-valued function as a complex one preserves its $`L^p` norm. -/
 theorem eLpNorm_ofRealCLM_comp {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {g : α → EuclideanSpace ℝ ι} (hg : AEStronglyMeasurable g μ) (p : ℝ≥0∞) :
     eLpNorm (fun x => ofRealCLM (g x)) p μ = eLpNorm g p μ :=
@@ -62,7 +68,8 @@ section Complexify
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {μ : Measure α}
   {ν : Measure β} {a b : ℝ≥0∞} [Fact (1 ≤ a)] [Fact (1 ≤ b)]
 
-/-- The real part of `c • F` is `Re c • Re F - Im c • Im F`. -/
+/-- The real part of $`c \cdot F` is
+$`\operatorname{Re} c \cdot \operatorname{Re} F - \operatorname{Im} c \cdot \operatorname{Im} F`. -/
 theorem reCLM_compLpL_smul (c : ℂ) (F : Lp (EuclideanSpace ℂ ι) a μ) :
     reCLM.compLpL a μ (c • F) =
       c.re • reCLM.compLpL a μ F - c.im • imCLM.compLpL a μ F := by
@@ -73,7 +80,8 @@ theorem reCLM_compLpL_smul (c : ℂ) (F : Lp (EuclideanSpace ℂ ι) a μ) :
     reCLM.coeFn_compLpL F, imCLM.coeFn_compLpL F] with x h₁ h₂ h₃ h₄ h₅ h₆ h₇
   simp only [h₁, h₂, h₃, h₄, h₅, h₆, h₇, Pi.sub_apply, Pi.smul_apply, reCLM_smul]
 
-/-- The imaginary part of `c • F` is `Im c • Re F + Re c • Im F`. -/
+/-- The imaginary part of $`c \cdot F` is
+$`\operatorname{Im} c \cdot \operatorname{Re} F + \operatorname{Re} c \cdot \operatorname{Im} F`. -/
 theorem imCLM_compLpL_smul (c : ℂ) (F : Lp (EuclideanSpace ℂ ι) a μ) :
     imCLM.compLpL a μ (c • F) =
       c.im • reCLM.compLpL a μ F + c.re • imCLM.compLpL a μ F := by
@@ -84,7 +92,7 @@ theorem imCLM_compLpL_smul (c : ℂ) (F : Lp (EuclideanSpace ℂ ι) a μ) :
     reCLM.coeFn_compLpL F, imCLM.coeFn_compLpL F] with x h₁ h₂ h₃ h₄ h₅ h₆ h₇
   simp only [h₁, h₂, h₃, h₄, h₅, h₆, h₇, Pi.add_apply, Pi.smul_apply, imCLM_smul]
 
-/-- A complex function in `Lᵃ` is its real part plus `i` times its imaginary part. -/
+/-- A complex function in $`L^a` is its real part plus $`i` times its imaginary part. -/
 theorem ofRealCLM_compLpL_reCLM_add_I_smul (F : Lp (EuclideanSpace ℂ ι) a μ) :
     ofRealCLM.compLpL a μ (reCLM.compLpL a μ F) +
       Complex.I • ofRealCLM.compLpL a μ (imCLM.compLpL a μ F) = F := by
@@ -96,8 +104,8 @@ theorem ofRealCLM_compLpL_reCLM_add_I_smul (F : Lp (EuclideanSpace ℂ ι) a μ)
     reCLM.coeFn_compLpL F, imCLM.coeFn_compLpL F] with x h₁ h₂ h₃ h₄ h₅ h₆
   rw [h₁, Pi.add_apply, h₂, Pi.smul_apply, h₃, h₄, h₅, h₆, ofRealCLM_reCLM_add_I_smul]
 
-/-- The complex-linear extension `S_ℂ (f + i g) = S f + i S g` of a real operator between
-Lebesgue spaces of `ℝⁿ`- and `ℝᵐ`-valued functions. -/
+/-- The complex-linear extension $`S_{\mathbb{C}}(f + i g) = S(f) + i S(g)` of a real operator
+between Lebesgue spaces of $`\mathbb{R}^n`- and $`\mathbb{R}^m`-valued functions. -/
 def complexifyLp (S : Lp (EuclideanSpace ℝ ι) a μ →L[ℝ] Lp (EuclideanSpace ℝ κ) b ν) :
     Lp (EuclideanSpace ℂ ι) a μ →L[ℂ] Lp (EuclideanSpace ℂ κ) b ν where
   toFun F := ofRealCLM.compLpL b ν (S (reCLM.compLpL a μ F)) +
@@ -114,7 +122,7 @@ def complexifyLp (S : Lp (EuclideanSpace ℝ ι) a μ →L[ℝ] Lp (EuclideanSpa
     · linear_combination (-(c.im : ℂ)) * Complex.I_sq
   cont := by fun_prop
 
-/-- The complexification sends `F` to `S (Re F) + i S (Im F)`. -/
+/-- The complexification sends {lean}`F` to $`S(\operatorname{Re} F) + i S(\operatorname{Im} F)`. -/
 theorem complexifyLp_apply
     (S : Lp (EuclideanSpace ℝ ι) a μ →L[ℝ] Lp (EuclideanSpace ℝ κ) b ν)
     (F : Lp (EuclideanSpace ℂ ι) a μ) :
@@ -122,7 +130,7 @@ theorem complexifyLp_apply
       Complex.I • ofRealCLM.compLpL b ν (S (imCLM.compLpL a μ F)) :=
   (rfl)
 
-/-- The complexification has norm at most `2 ‖S‖`. -/
+/-- The complexification has norm at most $`2 \|S\|`. -/
 theorem norm_complexifyLp_apply_le
     (S : Lp (EuclideanSpace ℝ ι) a μ →L[ℝ] Lp (EuclideanSpace ℝ κ) b ν)
     (F : Lp (EuclideanSpace ℂ ι) a μ) : ‖S.complexifyLp F‖ ≤ 2 * ‖S‖ * ‖F‖ := by
@@ -195,13 +203,13 @@ theorem complexifyLp_ae_eq {a' b' : ℝ≥0∞} [Fact (1 ≤ a')] [Fact (1 ≤ b
 
 end Complexify
 
-/-! ### The complexification on `L²` -/
+/-! ## The complexification on $`L^2` -/
 
 section Two
 
 variable {β : Type*} {mβ : MeasurableSpace β} {ν : Measure β}
 
-/-- For real `A, B ∈ L²`, `‖A + i B‖₂² = ‖A‖₂² + ‖B‖₂²`. -/
+/-- For real $`A, B \in L^2`, $`\|A + i B\|_2^2 = \|A\|_2^2 + \|B\|_2^2`. -/
 private theorem norm_ofRealCLM_compLpL_add_I_smul_sq (A B : Lp (EuclideanSpace ℝ κ) 2 ν) :
     ‖ofRealCLM.compLpL 2 ν A + Complex.I • ofRealCLM.compLpL 2 ν B‖ ^ 2 =
       ‖A‖ ^ 2 + ‖B‖ ^ 2 := by
@@ -217,7 +225,7 @@ private theorem norm_ofRealCLM_compLpL_add_I_smul_sq (A B : Lp (EuclideanSpace �
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- On `L²` the complexification has the norm bound of the operator itself. -/
+/-- On $`L^2` the complexification has the norm bound of the operator itself. -/
 theorem norm_complexifyLp_apply_le_of_two
     (S : Lp (EuclideanSpace ℝ ι) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ κ) 2 ν)
     (F : Lp (EuclideanSpace ℂ ι) 2 μ) : ‖S.complexifyLp F‖ ≤ ‖S‖ * ‖F‖ := by

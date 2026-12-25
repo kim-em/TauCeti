@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.UnifTight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform tightness under almost everywhere domination
 
-* `MeasureTheory.UnifTight.ae_mono`: uniform tightness passes to families which are dominated
-  almost everywhere in norm by a uniformly tight family, possibly with values in another normed
-  group.
-* `MeasureTheory.tendsto_eLpNorm_comp_sub_comp_of_tendsto`: for a finite exponent, composing
-  with a continuous map `P : β → γ` satisfying `‖P x‖ ≤ ‖x‖` preserves `Lᵖ` convergence. The map
-  need not be uniformly continuous or Lipschitz; by Vitali's convergence theorem, continuity
-  together with the norm bound suffices.
+* {forward}`MeasureTheory.UnifTight.ae_mono`: uniform tightness passes to families which are
+  dominated almost everywhere in norm by a uniformly tight family, possibly with values in another
+  normed group.
+* {forward}`MeasureTheory.tendsto_eLpNorm_comp_sub_comp_of_tendsto`: for a finite exponent,
+  composing with a continuous map $`P : \beta \to \gamma` satisfying $`\|P x\| \le \|x\|` preserves
+  $`L^p` convergence. The map need not be uniformly continuous or Lipschitz; by Vitali's convergence
+  theorem, continuity together with the norm bound suffices.
 -/
 
 public section
@@ -41,9 +44,9 @@ protected theorem UnifTight.ae_mono {α β γ ι : Type*} {m : MeasurableSpace �
   · simp only [Set.indicator_of_notMem hxs, eNorm_zero, le_refl]
 
 open Filter Topology in
-/-- **Continuous maps of norm at most the identity preserve `Lᵖ` convergence.** Let
-`1 ≤ p < ∞` and let `P : β → γ` be continuous with `‖P x‖ ≤ ‖x‖`. If `f n → g` in `Lᵖ`, then
-`P ∘ f n → P ∘ g` in `Lᵖ`. -/
+/-- *Continuous maps of norm at most the identity preserve $`L^p` convergence.* Let
+$`1 \le p < \infty` and let $`P : \beta \to \gamma` be continuous with $`\|P x\| \le \|x\|`. If
+$`f n \to g` in $`L^p`, then $`P \circ f n \to P \circ g` in $`L^p`. -/
 theorem tendsto_eLpNorm_comp_sub_comp_of_tendsto {α β γ : Type*} {m : MeasurableSpace α}
     [NormedAddCommGroup β] [NormedAddCommGroup γ] {μ : Measure α} {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hp' : p ≠ ∞) {P : β → γ} (hP : Continuous P) (hPb : ∀ x, ‖P x‖ ≤ ‖x‖) {f : ℕ → α → β}

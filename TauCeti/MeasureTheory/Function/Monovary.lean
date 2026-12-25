@@ -10,14 +10,16 @@ public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
 
+set_option doc.verso true
+
 /-!
 # Almost everywhere monovarying sample sums
 
 Two real observables whose sums vary together almost everywhere, for independent samples of
-infinitely many sizes, are almost everywhere affinely related. The almost everywhere comparison
-is transferred to a pointwise comparison on the support of the joint law of the two observables
-(`MeasureTheory.Measure.monovaryOn_support_map`). There the functional equation for monovarying
-sample sums applies without choosing simultaneous representatives at every sample size.
+infinitely many sizes, are almost everywhere affinely related. The almost everywhere comparison is
+transferred to a pointwise comparison on the support of the joint law of the two observables
+({name}`MeasureTheory.Measure.monovaryOn_support_map`). There the functional equation for
+monovarying sample sums applies without choosing simultaneous representatives at every sample size.
 -/
 
 public section
@@ -28,9 +30,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {f g : X → ℝ}
 
-/-- Almost everywhere monovariance of the sums of two real observables over samples of size `n`
-gives pointwise monovariance of the sums of the two coordinates over samples of size `n` from the
-support of their joint law. -/
+/-- Almost everywhere monovariance of the sums of two real observables over samples of size
+{lean}`n` gives pointwise monovariance of the sums of the two coordinates over samples of size
+{lean}`n` from the support of their joint law. -/
 theorem monovary_sum_support_map [IsFiniteMeasure μ] (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) {n : ℕ} (h : ∀ᵐ x ∂Measure.pi (fun _ : Fin n ↦ μ),
       ∀ᵐ y ∂Measure.pi (fun _ : Fin n ↦ μ),

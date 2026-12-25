@@ -18,70 +18,77 @@ import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner spaces over atoms
 
-Let `A` be an atom of a measure `μ` (`MeasureTheory.Measure.IsAtom`): a measurable set of positive
-measure whose measurable subsets have measure `0` or `μ A`. This file describes functions and
-functionals on the Bochner space `Lᵖ(μ; X)` on and over atoms.
+Let $`A` be an atom of a measure $`\mu` ({name}`MeasureTheory.Measure.IsAtom`): a measurable set of
+positive measure whose measurable subsets have measure $`0` or $`\mu A`. This file describes
+functions and functionals on the Bochner space $`L^p(\mu; X)` on and over atoms.
 
-If `μ A < ∞`, every a.e. strongly measurable function is a.e. constant on `A`
-(`MeasureTheory.AEStronglyMeasurable.exists_ae_eq_const_restrict_of_atom`), so the part of
-`Lᵖ(μ; X)` living on `A` is a copy of `X`: its classes are the indicator classes of constants
-(`MeasureTheory.Measure.IsAtom.exists_eq_indicatorConstLp`), and for scalar classes they form a
-finite-dimensional space (`MeasureTheory.Measure.IsAtom.finiteDimensional_vanishingOn_compl`).
-A continuous linear map `T` on
-`Lᵖ(μ; X)` therefore acts on functions supported on `A` through the single map `x ↦ T (1_A x)`,
-whose norm is at most
-`‖T‖ μ(A) ^ (1 / p)` (`ContinuousLinearMap.norm_comp_indicatorConstLpL_le`). In integral form,
-`T (1_A f) = ∫_A μ(A)⁻¹ T (1_A f(s)) dμ(s)`
-(`ContinuousLinearMap.apply_toLp_indicator_eq_setIntegral_of_atom`): for a functional `Φ`,
-the density of `Φ` on `A` is the functional `x ↦ μ(A)⁻¹ Φ (1_A x)`. If instead `μ A = ∞`, an `Lᵖ`
-function with `p < ∞` vanishes almost everywhere on `A`
-(`MeasureTheory.MemLp.ae_eq_zero_restrict_of_measure_eq_top_of_isAtom`).
+If $`\mu A < \infty`, every a.e. strongly measurable function is a.e. constant on $`A`
+({name}`MeasureTheory.AEStronglyMeasurable.exists_ae_eq_const_restrict_of_atom`), so the part of
+$`L^p(\mu; X)` living on $`A` is a copy of $`X`: its classes are the indicator classes of constants
+({forward}`MeasureTheory.Measure.IsAtom.exists_eq_indicatorConstLp`), and for scalar classes they
+form a finite-dimensional space
+({forward}`MeasureTheory.Measure.IsAtom.finiteDimensional_vanishingOn_compl`). A continuous linear
+map $`T` on $`L^p(\mu; X)` therefore acts on functions supported on $`A` through the single map
+$`x \mapsto T (1_A x)`, whose norm is at most $`\|T\| \mu(A)^{1 / p}`
+({name}`ContinuousLinearMap.norm_comp_indicatorConstLpL_le`). In integral form,
+$`T (1_A f) = \int_A \mu(A)^{-1} T (1_A f(s)) \, d\mu(s)`
+({forward}`ContinuousLinearMap.apply_toLp_indicator_eq_setIntegral_of_atom`): for a functional
+$`\Phi`, the density of $`\Phi` on $`A` is the functional $`x \mapsto \mu(A)^{-1} \Phi (1_A x)`. If
+instead $`\mu A = \infty`, an $`L^p` function with $`p < \infty` vanishes almost everywhere on $`A`
+({forward}`MeasureTheory.MemLp.ae_eq_zero_restrict_of_measure_eq_top_of_isAtom`).
 
-If almost every point lies in one of countably many pairwise disjoint finite-measure atoms `Aᵢ`
-and `p < ∞`, then `f ∈ Lᵖ(μ; X)` is the sum of its cut-offs to the atoms
-(`MeasureTheory.MemLp.hasSum_toLp_indicator`), so `T f` is the sum over `i` of these integrals over
-`Aᵢ` (`ContinuousLinearMap.hasSum_setIntegral_of_atoms`). For a functional `Φ` and Hölder
-conjugate exponents `p` and `q`, the local densities `x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)` assemble into one
-`X*`-valued density `g ∈ L^q(μ; X*)`: over finitely many atoms the integral pairing with the
-partial density is the functional `f ↦ Φ (1_{⋃ Aᵢ} f)`, so the partial densities have `L^q` norm at
-most `‖Φ‖`, and so does their pointwise limit `g`. Atoms of infinite measure contribute nothing.
-The family of atoms may be uncountable, as long as every set of finite measure is covered, up to a
-null set, by countably many of them. This holds whenever the atoms cover `S` and generate its
-σ-algebra (`TauCeti.exists_countable_subset_biUnion_of_le_generateFrom`). Then each
-`f ∈ Lᵖ(μ; X)` lives on countably many atoms, and only countably many densities `cᵢ` are nonzero:
-for `p ≠ 1` because the `L^q` bound controls `∑ᵢ ‖cᵢ‖ ^ q μ(Aᵢ)`, and for σ-finite `μ` because
-there are only countably many disjoint atoms. Hence, for every normed space `X`, with no
-Radon–Nikodým condition on `X*`, the integral pairing
-`TauCeti.bochnerDualMap 𝕜 X μ p q : L^q(μ; X*) → Lᵖ(μ; X)*` is onto for `1 < p < ∞` on any such
-atomic measure space, and for `p = 1` if `μ` is moreover σ-finite. Since it is isometric, it is a
-linear isometric equivalence. This is the Bochner-space counterpart of the constant-fibre case of
-the duality `ℓᵖ(I; X)* ≃ ℓ^q(I; X*)` given by `lp.strongDualEquiv`.
+If almost every point lies in one of countably many pairwise disjoint finite-measure atoms $`A_i`
+and $`p < \infty`, then $`f \in L^p(\mu; X)` is the sum of its cut-offs to the atoms
+({name}`MeasureTheory.MemLp.hasSum_toLp_indicator`), so $`T f` is the sum over $`i` of these
+integrals over $`A_i` ({forward}`ContinuousLinearMap.hasSum_setIntegral_of_atoms`). For a functional
+$`\Phi` and Hölder conjugate exponents $`p` and $`q`, the local densities
+$`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)` assemble into one $`X^*`-valued density
+$`g \in L^q(\mu; X^*)`: over finitely many atoms the integral pairing with the partial density is
+the functional $`f \mapsto \Phi (1_{\bigcup A_i} f)`, so the partial densities have $`L^q` norm at
+most $`\|\Phi\|`, and so does their pointwise limit $`g`. Atoms of infinite measure contribute
+nothing. The family of atoms may be uncountable, as long as every set of finite measure is covered,
+up to a null set, by countably many of them. This holds whenever the atoms cover $`S` and generate
+its σ-algebra ({name}`TauCeti.exists_countable_subset_biUnion_of_le_generateFrom`). Then each
+$`f \in L^p(\mu; X)` lives on countably many atoms, and only countably many densities $`c_i` are
+nonzero: for $`p \ne 1` because the $`L^q` bound controls $`\sum_i \|c_i\|^q \mu(A_i)`, and for
+σ-finite $`\mu` because there are only countably many disjoint atoms. Hence, for every normed space
+$`X`, with no Radon–Nikodým condition on $`X^*`, the integral pairing
+$`\operatorname{bochnerDualMap}(\Bbbk, X, \mu, p, q) \colon L^q(\mu; X^*) \to L^p(\mu; X)^*` is onto
+for $`1 < p < \infty` on any such atomic measure space, and for $`p = 1` if $`\mu` is moreover
+σ-finite. Since it is isometric, it is a linear isometric equivalence. This is the Bochner-space
+counterpart of the constant-fibre case of the duality $`\ell^p(I; X)^* \simeq \ell^q(I; X^*)` given
+by {name (scope := "TauCeti.Analysis.Normed.Lp.Dual.Family")}`lp.strongDualEquiv`.
 
 The same local densities represent a functional on the functions that factor through a measurable
-map `t` into a finite discrete space, over a finite measure, even though the fibres of `t` need not
-be atoms of `μ`: such functions are constant on each fibre. Testing against simple functions of
-`t` bounds the `L^q` norm of the assembled density by `‖Φ‖`
-(`ContinuousLinearMap.exists_density_comp_of_finite`). This is the finite-algebra step in the
-duality of finite coefficient spaces.
+map $`t` into a finite discrete space, over a finite measure, even though the fibres of $`t` need
+not be atoms of $`\mu`: such functions are constant on each fibre. Testing against simple functions
+of $`t` bounds the $`L^q` norm of the assembled density by $`\|\Phi\|`
+({forward}`ContinuousLinearMap.exists_density_comp_of_finite`). This is the finite-algebra step in
+the duality of finite coefficient spaces.
 
 ## Main results
 
-* `TauCeti.exists_bochnerDualMap_eq_of_atoms`: every functional on `Lᵖ(μ; X)` is the integral
-  pairing with a density equal on each finite-measure atom `Aᵢ` to `x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)`.
-* `TauCeti.bochnerDualMap_surjective_of_atoms`: the integral pairing is onto.
-* `TauCeti.bochnerDualEquivOfAtoms`: the linear isometric equivalence `L^q(μ; X*) ≃ₗᵢ Lᵖ(μ; X)*`,
-  with the density formula `TauCeti.bochnerDualEquivOfAtoms_symm_ae_eq` for its inverse.
+* {forward}`TauCeti.exists_bochnerDualMap_eq_of_atoms`: every functional on $`L^p(\mu; X)` is the
+  integral pairing with a density equal on each finite-measure atom $`A_i` to
+  $`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)`.
+* {forward}`TauCeti.bochnerDualMap_surjective_of_atoms`: the integral pairing is onto.
+* {forward}`TauCeti.bochnerDualEquivOfAtoms`: the linear isometric equivalence
+  between $`L^q(\mu; X^*)` and $`L^p(\mu; X)^*`, with the density formula
+  {forward}`TauCeti.bochnerDualEquivOfAtoms_symm_ae_eq` for its inverse.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I, Springer,
   2016, Proposition 1.3.3 and the discussion of atomic measure spaces preceding it.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, errata to *Analysis in Banach Spaces*, Vol. I,
-  <https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf>, entry for p. 39, which corrects an
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, errata to _Analysis in Banach Spaces_, Vol. I,
+  {url}`https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf`, entry for p. 39, which corrects an
   inequality in the proof there.
 -/
 
@@ -96,8 +103,8 @@ variable {𝕜 S X : Type*} [MeasurableSpace S] {μ : Measure S} [NormedAddCommG
 
 namespace MeasureTheory.MemLp
 
-/-- **Infinite atoms carry no `Lᵖ` functions for finite `p`.** A function in `Lᵖ`, `p < ∞`,
-vanishes almost everywhere on an atom of infinite measure. -/
+/-- *Infinite atoms carry no $`L^p` functions for finite {lean}`p`.* A function in $`L^p`,
+$`p < \infty`, vanishes almost everywhere on an atom of infinite measure. -/
 theorem ae_eq_zero_restrict_of_measure_eq_top_of_isAtom {f : S → X} (hf : MemLp f p μ)
     (hp : p ≠ ∞) {A : Set S} (hAinf : μ A = ∞) (hAatom : μ.IsAtom A) :
     f =ᵐ[μ.restrict A] 0 :=
@@ -109,8 +116,9 @@ end MeasureTheory.MemLp
 
 namespace MeasureTheory.Measure.IsAtom
 
-/-- **`Lᵖ` classes living on a finite atom are indicator classes.** An `Lᵖ` class that vanishes
-almost everywhere off an atom `A` of finite measure is the indicator class of a constant on `A`. -/
+/-- *$`L^p` classes living on a finite atom are indicator classes.* An $`L^p` class that vanishes
+almost everywhere off an atom {lean}`A` of finite measure is the indicator class of a constant on
+{lean}`A`. -/
 theorem exists_eq_indicatorConstLp {A : Set S} (hA : μ.IsAtom A) (hfin : μ A ≠ ∞)
     {f : Lp X p μ} (hf : ∀ᵐ x ∂μ, x ∉ A → f x = 0) :
     ∃ c : X, f = indicatorConstLp p hA.measurableSet hfin c := by
@@ -126,8 +134,9 @@ theorem exists_eq_indicatorConstLp {A : Set S} (hA : μ.IsAtom A) (hfin : μ A �
   · rw [indicator_of_mem hxA]
   · rw [indicator_of_notMem hxA, hfx hxA]
 
-/-- **Scalar `Lᵖ` classes living on a finite atom form a finite-dimensional space.** The scalar
-`Lᵖ` classes vanishing off an atom `A` of finite measure are the multiples of its indicator. -/
+/-- *Scalar $`L^p` classes living on a finite atom form a finite-dimensional space.* The scalar
+$`L^p` classes vanishing off an atom {lean}`A` of finite measure are the multiples of its indicator.
+-/
 theorem finiteDimensional_vanishingOn_compl [NormedField 𝕜] {A : Set S}
     (hA : μ.IsAtom A) (hfin : μ A ≠ ∞) : FiniteDimensional 𝕜 (Lp.vanishingOn 𝕜 𝕜 p μ Aᶜ) :=
   Submodule.finiteDimensional_of_le
@@ -142,9 +151,10 @@ namespace ContinuousLinearMap
 variable {Y : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 X] [NormedAddCommGroup Y]
   [NormedSpace 𝕜 Y] [NormedSpace ℝ Y] [CompleteSpace Y]
 
-/-- **A continuous linear map on `Lᵖ` over a finite atom.** On a finite-measure atom `A`, a
-continuous linear map `T` on `Lᵖ(μ; X)` acts on the cut-off `1_A f` of `f ∈ Lᵖ(μ; X)` by
-integrating the density `μ(A)⁻¹ T (1_A ·)` against `f` over `A`. -/
+/-- *A continuous linear map on $`L^p` over a finite atom.* On a finite-measure atom {lean}`A`, a
+continuous linear map {lean}`T` on $`L^p(\mu; X)` acts on the cut-off $`1_A f` of
+$`f \in L^p(\mu; X)` by integrating the density $`\mu(A)^{-1} T (1_A \cdot)` against {lean}`f` over
+{lean}`A`. -/
 theorem apply_toLp_indicator_eq_setIntegral_of_atom [Fact (1 ≤ p)] (T : Lp X p μ →L[𝕜] Y)
     {f : S → X} (hf : MemLp f p μ) {A : Set S} (hAfin : μ A ≠ ∞) (hAatom : μ.IsAtom A) :
     T ((hf.indicator hAatom.measurableSet.nullMeasurableSet).toLp (A.indicator f)) =
@@ -157,10 +167,10 @@ theorem apply_toLp_indicator_eq_setIntegral_of_atom [Fact (1 ≤ p)] (T : Lp X p
     integral_congr_ae (hc.mono fun x hx ↦ by rw [hx]),
     setIntegral_const, smul_inv_smul₀ hA, comp_apply, TauCeti.indicatorConstLpL_apply]
 
-/-- **A continuous linear map on `Lᵖ` of a purely atomic measure**, `1 ≤ p < ∞`. If almost every
-point lies in one of countably many pairwise disjoint finite-measure atoms `Aᵢ`, the value of a
-continuous linear map `T` at `f ∈ Lᵖ(μ; X)` is the sum over the atoms of the integrals over `Aᵢ` of
-the densities `μ(Aᵢ)⁻¹ T (1_{Aᵢ} ·)` against `f`. -/
+/-- *A continuous linear map on $`L^p` of a purely atomic measure*, $`1 \le p < \infty`. If almost
+every point lies in one of countably many pairwise disjoint finite-measure atoms $`A_i`, the value
+of a continuous linear map {lean}`T` at $`f \in L^p(\mu; X)` is the sum over the atoms of the
+integrals over $`A_i` of the densities $`\mu(A_i)^{-1} T (1_{A_i} \cdot)` against {lean}`f`. -/
 theorem hasSum_setIntegral_of_atoms [Fact (1 ≤ p)] (hp : p ≠ ∞) (T : Lp X p μ →L[𝕜] Y)
     {ι : Type*} [Countable ι] {A : ι → Set S} (hA : ∀ i, μ.IsAtom (A i))
     (hAfin : ∀ i, μ (A i) ≠ ∞) (hd : Pairwise (Disjoint on A)) (hcov : ∀ᵐ x ∂μ, x ∈ ⋃ i, A i)
@@ -180,8 +190,9 @@ namespace TauCeti
 variable [RCLike 𝕜] [NormedSpace 𝕜 X] {q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [q.HolderConjugate p] {ι : Type*} {A : ι → Set S}
 
-/-- The density of a functional `Φ` on `Lᵖ(μ; X)` on the atom `Aᵢ`: the functional
-`x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)` if `μ(Aᵢ) < ∞`, and `0` on an atom of infinite measure. -/
+/-- The density of a functional {lean}`Φ` on $`L^p(\mu; X)` on the atom $`A_i`: the functional
+$`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)` if $`\mu(A_i) < \infty`, and $`0` on an atom of infinite
+measure. -/
 private noncomputable def atomDensity (hA : ∀ i, μ.IsAtom (A i))
     (Φ : StrongDual 𝕜 (Lp X p μ)) (i : ι) : StrongDual 𝕜 X :=
   if h : μ (A i) = ∞ then 0 else
@@ -194,8 +205,8 @@ private theorem memLp_indicator_atomDensity (hA : ∀ i, μ.IsAtom (A i))
   memLp_indicator_const q (hA i).measurableSet.nullMeasurableSet _ <|
     (em (μ (A i) = ∞)).imp (fun hi ↦ by simp [atomDensity, hi]) id
 
-/-- Integrating `f ∈ Lᵖ(μ; X)` against the density of `Φ` over the atom `Aᵢ` gives
-`Φ (1_{Aᵢ} f)`. On an atom of infinite measure both sides vanish. -/
+/-- Integrating $`f \in L^p(\mu; X)` against the density of {lean}`Φ` over the atom $`A_i` gives
+$`\Phi (1_{A_i} f)`. On an atom of infinite measure both sides vanish. -/
 private theorem setIntegral_atomDensity (hp : p ≠ ∞) (hA : ∀ i, μ.IsAtom (A i))
     (Φ : StrongDual 𝕜 (Lp X p μ)) (f : Lp X p μ) (i : ι) :
     ∫ x in A i, atomDensity hA Φ i (f x) ∂μ =
@@ -211,10 +222,10 @@ private theorem setIntegral_atomDensity (hp : p ≠ ∞) (hA : ∀ i, μ.IsAtom 
   · rw [Φ.apply_toLp_indicator_eq_setIntegral_of_atom (Lp.memLp f) hi (hA i)]
     simp [atomDensity, hi]
 
-/-- **Finitely many atoms.** For finitely many pairwise disjoint atoms `Aᵢ`, `i ∈ F`, and a
-functional `Φ` on `Lᵖ(μ; X)`, `1 ≤ p < ∞`, the function equal on each `Aᵢ` to the density of `Φ`
-on `Aᵢ` and vanishing elsewhere has `L^q` norm at most `‖Φ‖`, provided that `p ≠ 1` or `μ` is
-σ-finite. -/
+/-- *Finitely many atoms.* For finitely many pairwise disjoint atoms $`A_i`, $`i \in F`, and a
+functional {lean}`Φ` on $`L^p(\mu; X)`, $`1 \le p < \infty`, the function equal on each $`A_i` to
+the density of {lean}`Φ` on $`A_i` and vanishing elsewhere has $`L^q` norm at most $`\|\Phi\|`,
+provided that $`p \ne 1` or {lean}`μ` is σ-finite. -/
 private theorem eLpNorm_sum_indicator_le (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A)) (Φ : StrongDual 𝕜 (Lp X p μ))
     (F : Finset ι) :
@@ -254,11 +265,11 @@ private theorem eLpNorm_sum_indicator_le (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ Sig
   exact ENNReal.ofReal_le_ofReal hle
 
 include q in
-/-- **Only countably many atoms carry a nonzero density.** For a functional `Φ` on `Lᵖ(μ; X)`,
-`1 ≤ p < ∞`, the density of `Φ` vanishes on all but countably many of the pairwise disjoint atoms
-`Aᵢ`, provided that `p ≠ 1` or `μ` is σ-finite. For `p ≠ 1` the weights `‖cᵢ‖ ^ q μ(Aᵢ)` of the
-densities `cᵢ` have all finite sums at most `‖Φ‖ ^ q`; for σ-finite `μ` there are only countably
-many disjoint atoms. -/
+/-- *Only countably many atoms carry a nonzero density.* For a functional {lean}`Φ` on
+$`L^p(\mu; X)`, $`1 \le p < \infty`, the density of {lean}`Φ` vanishes on all but countably many of
+the pairwise disjoint atoms $`A_i`, provided that $`p \ne 1` or {lean}`μ` is σ-finite. For
+$`p \ne 1` the weights $`\|c_i\|^q \mu(A_i)` of the densities $`c_i` have all finite sums at most
+$`\|\Phi\|^q`; for σ-finite {lean}`μ` there are only countably many disjoint atoms. -/
 private theorem countable_atomDensity_ne_zero (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A)) (Φ : StrongDual 𝕜 (Lp X p μ)) :
     {i | atomDensity hA Φ i ≠ 0}.Countable := by
@@ -286,11 +297,12 @@ private theorem countable_atomDensity_ne_zero (hp : p ≠ ∞) (hμ : p ≠ 1 �
   · exact (countable_meas_pos_of_disjoint_iUnion (fun i ↦ (hA i).measurableSet) hd).mono
       fun i _ ↦ pos_iff_ne_zero.2 (hA i).measure_ne_zero
 
-/-- **A density equal to the atomwise densities represents `Φ`.** If every set of finite measure
-is covered, up to a null set, by countably many of the pairwise disjoint atoms `Aᵢ`, and
-`g ∈ L^q(μ; X*)` equals on each atom `Aᵢ` the density of a functional `Φ` on `Lᵖ(μ; X)`,
-`1 ≤ p < ∞`, then the integral pairing with `g` is `Φ`: a function `f ∈ Lᵖ(μ; X)` lives on
-countably many atoms `Aᵢ`, so `Φ f` is the sum over those `i` of `Φ (1_{Aᵢ} f) = ∫_{Aᵢ} g f`. -/
+/-- *A density equal to the atomwise densities represents {lean}`Φ`.* If every set of finite measure
+is covered, up to a null set, by countably many of the pairwise disjoint atoms $`A_i`, and
+$`g \in L^q(\mu; X^*)` equals on each atom $`A_i` the density of a functional {lean}`Φ` on
+$`L^p(\mu; X)`, $`1 \le p < \infty`, then the integral pairing with {lean}`g` is {lean}`Φ`: a
+function $`f \in L^p(\mu; X)` lives on countably many atoms $`A_i`, so $`\Phi f` is the sum over
+those $`i` of $`\Phi (1_{A_i} f) = \int_{A_i} g f`. -/
 private theorem bochnerDualMap_toLp_eq_of_eq_atomDensity (hp : p ≠ ∞) (hA : ∀ i, μ.IsAtom (A i))
     (hd : Pairwise (Disjoint on A))
     (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -315,24 +327,25 @@ private theorem bochnerDualMap_toLp_eq_of_eq_atomDensity (hp : p ≠ ∞) (hA : 
   exact (setIntegral_congr_fun (hA i).measurableSet fun x hx ↦ by rw [hg_eq i x hx]).trans
     (setIntegral_atomDensity hp hA Φ f i)
 
-/-- **The dual of a Bochner space of an atomic measure**, `1 ≤ p < ∞`. Let `Aᵢ` be pairwise
-disjoint atoms such that every set of finite measure is covered, up to a null set, by countably
-many of them, and let `p ≠ 1` or `μ` be σ-finite. Every continuous linear functional `Φ` on
-`Lᵖ(μ; X)` is the integral pairing `f ↦ ∫ ⟨f, g⟩ dμ` with some `g ∈ L^q(μ; X*)`,
-`1 / p + 1 / q = 1`, equal on each finite-measure atom `Aᵢ` to the functional
-`x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)`. Atoms of infinite measure carry no nonzero `Lᵖ` functions
-(`MeasureTheory.MemLp.ae_eq_zero_restrict_of_measure_eq_top_of_isAtom`), and there `g` may be
-taken to vanish. No condition on `X` is needed: the density on an atom is a single functional.
-Since the pairing is isometric (`TauCeti.norm_bochnerDualMap_of_ne_one_or_sigmaFinite`),
-`‖g‖ = ‖Φ‖`.
+/-- *The dual of a Bochner space of an atomic measure*, $`1 \le p < \infty`. Let $`A_i` be pairwise
+disjoint atoms such that every set of finite measure is covered, up to a null set, by countably many
+of them, and let $`p \ne 1` or {lean}`μ` be σ-finite. Every continuous linear functional {lean}`Φ`
+on $`L^p(\mu; X)` is the integral pairing $`f \mapsto \int \langle f, g \rangle \, d\mu` with some
+$`g \in L^q(\mu; X^*)`, $`1 / p + 1 / q = 1`, equal on each finite-measure atom $`A_i` to the
+functional $`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)`. Atoms of infinite measure carry no nonzero
+$`L^p` functions ({name}`MeasureTheory.MemLp.ae_eq_zero_restrict_of_measure_eq_top_of_isAtom`), and
+there $`g` may be taken to vanish. No condition on {lean}`X` is needed: the density on an atom is a
+single functional. Since the pairing is isometric
+({name}`TauCeti.norm_bochnerDualMap_of_ne_one_or_sigmaFinite`), $`\|g\| = \|\Phi\|`.
 
-The covering hypothesis `hcov` holds for a countable family covering almost every point (take all
-indices), and for any family, countable or not, that covers `S` and generates its σ-algebra
-(`TauCeti.exists_countable_subset_biUnion_of_le_generateFrom`). It cannot be
-weakened to covering almost every point by uncountably many atoms: on `[0, 1] × {0, 1}` with
+The covering hypothesis {lean}`hcov` holds for a countable family covering almost every point (take
+all indices), and for any family, countable or not, that covers {lean}`S` and generates its
+σ-algebra ({name}`TauCeti.exists_countable_subset_biUnion_of_le_generateFrom`). It cannot be
+weakened to covering almost every point by uncountably many atoms: on $`[0, 1] \times \{0, 1\}` with
 Lebesgue measure on the first copy and counting measure on the second, the pairs
-`{(t, 0), (t, 1)}` are disjoint atoms covering the space, but `Lᵖ` contains the diffuse functions
-on the first copy. -/
+$`\{(t, 0), (t, 1)\}` are disjoint atoms covering the space, but $`L^p` contains the diffuse
+functions on the first copy.
+-/
 theorem exists_bochnerDualMap_eq_of_atoms (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A))
     (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -374,10 +387,12 @@ theorem exists_bochnerDualMap_eq_of_atoms (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ Si
   rw [hx, hg_eq i x hxA]
   simp [c, atomDensity, hi]
 
-/-- **The integral pairing of an atomic measure is onto.** Let `Aᵢ` be pairwise disjoint atoms such
+/-- *The integral pairing of an atomic measure is onto.* Let $`A_i` be pairwise disjoint atoms such
 that every set of finite measure is covered, up to a null set, by countably many of them, let
-`1 ≤ p < ∞`, and let `p ≠ 1` or `μ` be σ-finite. Then every continuous linear functional on
-`Lᵖ(μ; X)` is the integral pairing with some `g ∈ L^q(μ; X*)`, `1 / p + 1 / q = 1`. -/
+$`1 \le p < \infty`, and let $`p \ne 1` or {lean}`μ` be σ-finite. Then every continuous linear
+functional on $`L^p(\mu; X)` is the integral pairing with some $`g \in L^q(\mu; X^*)`,
+$`1 / p + 1 / q = 1`.
+-/
 theorem bochnerDualMap_surjective_of_atoms (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A))
     (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -386,12 +401,14 @@ theorem bochnerDualMap_surjective_of_atoms (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ S
   (exists_bochnerDualMap_eq_of_atoms hp hμ hA hd hcov Φ).imp fun _ ↦ And.right
 
 variable (𝕜 X p q) in
-/-- **Duality of Bochner spaces of an atomic measure.** Let `Aᵢ` be pairwise disjoint atoms such
+/-- *Duality of Bochner spaces of an atomic measure.* Let $`A_i` be pairwise disjoint atoms such
 that every set of finite measure is covered, up to a null set, by countably many of them, let
-`1 ≤ p < ∞` and `1 < q ≤ ∞` be Hölder conjugate, and let `p ≠ 1` or `μ` be σ-finite. Then the
-integral pairing is a linear isometric equivalence `L^q(μ; X*) ≃ₗᵢ (Lᵖ(μ; X))*`. Its inverse sends
-`Φ` to the density equal on each finite-measure atom `Aᵢ` to `x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)`
-(`TauCeti.bochnerDualEquivOfAtoms_symm_ae_eq`). -/
+$`1 \le p < \infty` and $`1 < q \le \infty` be Hölder conjugate, and let $`p \ne 1` or {lean}`μ` be
+σ-finite. Then the integral pairing is a linear isometric equivalence from $`L^q(\mu; X^*)` to
+$`(L^p(\mu; X))^*`. Its inverse sends $`\Phi` to the density equal on each finite-measure atom
+$`A_i` to $`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)`
+({forward}`TauCeti.bochnerDualEquivOfAtoms_symm_ae_eq`).
+-/
 noncomputable def bochnerDualEquivOfAtoms (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A))
     (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -409,8 +426,8 @@ theorem bochnerDualEquivOfAtoms_apply (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaF
     bochnerDualEquivOfAtoms 𝕜 X p q hp hμ hA hd hcov g = bochnerDualMap 𝕜 X μ p q g :=
   (rfl)
 
-/-- The density representing a functional `Φ` on the Bochner space of an atomic measure is, on
-each finite-measure atom `Aᵢ`, the functional `x ↦ μ(Aᵢ)⁻¹ Φ (1_{Aᵢ} x)`. -/
+/-- The density representing a functional {lean}`Φ` on the Bochner space of an atomic measure is, on
+each finite-measure atom $`A_i`, the functional $`x \mapsto \mu(A_i)^{-1} \Phi (1_{A_i} x)`. -/
 theorem bochnerDualEquivOfAtoms_symm_ae_eq (hp : p ≠ ∞) (hμ : p ≠ 1 ∨ SigmaFinite μ)
     (hA : ∀ i, μ.IsAtom (A i)) (hd : Pairwise (Disjoint on A))
     (hcov : ∀ s, MeasurableSet s → μ s ≠ ∞ → ∃ J : Set ι, J.Countable ∧
@@ -428,10 +445,10 @@ namespace ContinuousLinearMap
 variable [RCLike 𝕜] [NormedSpace 𝕜 X] {q : ℝ≥0∞} [Fact (1 ≤ p)] [q.HolderConjugate p]
   {K : Type*} [Finite K] [MeasurableSpace K] [DiscreteMeasurableSpace K] [IsFiniteMeasure μ]
 
-/-- **Densities on the fibres of a finite partition.** Let `t` be a measurable map from a finite
-measure space into a finite discrete space. A functional `Φ` on `Lᵖ(μ; X)` acts on the functions
-that factor through `t` as the integral pairing with a density `c ∘ t` of `L^q` norm at most
-`‖Φ‖`, `1 / p + 1 / q = 1`. -/
+/-- *Densities on the fibres of a finite partition.* Let {lean}`t` be a measurable map from a finite
+measure space into a finite discrete space. A functional {lean}`Φ` on $`L^p(\mu; X)` acts on the
+functions that factor through {lean}`t` as the integral pairing with a density $`c \circ t` of
+$`L^q` norm at most $`\|\Phi\|`, $`1 / p + 1 / q = 1`. -/
 theorem exists_density_comp_of_finite (Φ : StrongDual 𝕜 (Lp X p μ)) {t : S → K}
     (ht : Measurable t) :
     ∃ c : K → StrongDual 𝕜 X,

@@ -8,39 +8,44 @@ module
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.MeasureTheory.Function.Lp.Precomposition
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant functions on a quotient covering
 
-Let a countable group `G` act on a Lindelöf Borel space `M`, and let `q : M → N` be a quotient
-covering map for this action (`IsQuotientCoveringMap q G`), such as the orbit projection of a free
-action of a finite group by homeomorphisms. Let `μ` be a measure on `M` for which every
-translation `x ↦ g • x` is quasi-measure-preserving. A function `f` on `M` is almost everywhere
-`G`-invariant, `f (g • x) = f x` for almost every `x` and each `g`, exactly when it agrees almost
-everywhere with `u ∘ q` for a strongly measurable function `u` on `N`.
+Let a countable group $`G` act on a Lindelöf Borel space $`M`, and let $`q : M \to N` be a quotient
+covering map for this action ({name}`IsQuotientCoveringMap` for $`q` and $`G`), such as the orbit
+projection of a free action of a finite group by homeomorphisms. Let $`\mu` be a measure on $`M` for
+which every translation $`x \mapsto g \cdot x` is quasi-measure-preserving. A function $`f` on $`M`
+is almost everywhere $`G`-invariant, $`f (g \cdot x) = f x` for almost every $`x` and each $`g`,
+exactly when it agrees almost everywhere with $`u \circ q` for a strongly measurable function $`u`
+on $`N`.
 
-One direction is immediate, since `q (g • x) = q x`. Conversely, `q` has a measurable section `s`
-(`IsLocalHomeomorph.exists_measurable_rightInverse`); the point `s (q x)` lies in the orbit of
-`x`, so `u = f ∘ s` works once `f` is replaced by a strongly measurable representative.
+One direction is immediate, since $`q (g \cdot x) = q x`. Conversely, $`q` has a measurable section
+$`s` ({name}`IsLocalHomeomorph.exists_measurable_rightInverse`); the point $`s(q(x))` lies in the
+orbit of $`x`, so $`u = f \circ s` works once $`f` is replaced by a strongly measurable
+representative.
 
-If moreover `μ.map q = C • ν` with `0 < C < ∞`, then the normalized pullback
-`Lᵖ(ν) → Lᵖ(μ)`, `u ↦ C ^ (-1/p) • u ∘ q`, is a linear isometry
-(`MeasureTheory.Lp.normalizedCompOfMapEqSmul`), and its range is exactly the subspace of
-`G`-invariant elements of `Lᵖ(μ)`. For a closed Riemannian manifold `M` and a free isometric action,
-`C = |G|` and `ν` is the Riemannian volume of the quotient; for `p = 2` the normalized pullback is
-then a unitary map from `L²(M / G)` onto the `G`-invariant subspace of `L²(M)`.
+If moreover $`\operatorname{map}(q, \mu) = C \cdot \nu` with $`0 < C < \infty`, then the normalized
+pullback $`L^p(\nu) \to L^p(\mu)`, $`u \mapsto C^{-1/p} \cdot u \circ q`, is a linear isometry
+({name}`MeasureTheory.Lp.normalizedCompOfMapEqSmul`), and its range is exactly the subspace of
+$`G`-invariant elements of $`L^p(\mu)`. For a closed Riemannian manifold $`M` and a free isometric
+action, $`C = |G|` and $`\nu` is the Riemannian volume of the quotient; for $`p = 2` the normalized
+pullback is then a unitary map from $`L^2(M / G)` onto the $`G`-invariant subspace of $`L^2(M)`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.exists_stronglyMeasurable_ae_eq_comp_iff`: a function is almost everywhere
-  invariant exactly when it factors almost everywhere through `q`.
-* `IsQuotientCoveringMap.mem_range_normalizedCompOfMapEqSmul_iff`: the range of the normalized
-  pullback on `Lᵖ` is the subspace of invariant elements.
+* {forward}`IsQuotientCoveringMap.exists_stronglyMeasurable_ae_eq_comp_iff`: a function is almost
+  everywhere invariant exactly when it factors almost everywhere through $`q`.
+* {forward}`IsQuotientCoveringMap.mem_range_normalizedCompOfMapEqSmul_iff`: the range of the
+  normalized pullback on $`L^p` is the subspace of invariant elements.
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Lemma 16, p. 159.
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Lemma 16, p. 159.
 -/
 
 public section
@@ -53,9 +58,10 @@ namespace IsQuotientCoveringMap
 variable {M N E G : Type*} [TopologicalSpace M] [MeasurableSpace M] [TopologicalSpace N]
   [MeasurableSpace N] [Group G] [MulAction G M] {q : M → N} {μ : Measure M}
 
-/-- **Invariant functions factor through a quotient covering.** If every translation by `G` is
-quasi-measure-preserving for `μ`, then a function on `M` is almost everywhere `G`-invariant exactly
-when it agrees almost everywhere with `u ∘ q` for a strongly measurable `u`. -/
+/-- *Invariant functions factor through a quotient covering.* If every translation by {lean}`G` is
+quasi-measure-preserving for {lean}`μ`, then a function on {lean}`M` is almost everywhere
+{lean}`G`-invariant exactly when it agrees almost everywhere with $`u \circ q` for a strongly
+measurable $`u`. -/
 theorem exists_stronglyMeasurable_ae_eq_comp_iff [BorelSpace M] [LindelofSpace M]
     [BorelSpace N] [Countable G] [TopologicalSpace E] (hq : IsQuotientCoveringMap q G)
     (hG : ∀ g : G, QuasiMeasurePreserving (g • ·) μ μ) {f : M → E}
@@ -79,9 +85,10 @@ theorem exists_stronglyMeasurable_ae_eq_comp_iff [BorelSpace M] [LindelofSpace M
   obtain ⟨g, hg⟩ := hq.apply_eq_iff_mem_orbit.1 (hqs (q x))
   simp only [Function.comp_apply, ← hg, hinvx, hx]
 
-/-- **The normalized pullback onto invariants.** Let `μ.map q = C • ν` with `0 < C < ∞`, and let
-every translation by `G` be quasi-measure-preserving for `μ`. Then `h ∈ Lᵖ(μ)` lies in the range of
-the normalized pullback `u ↦ C ^ (-1/p) • u ∘ q` from `Lᵖ(ν)` exactly when it is `G`-invariant. -/
+/-- *The normalized pullback onto invariants.* Let {lean}`μ.map q = C • ν` with $`0 < C < \infty`,
+and let every translation by {lean}`G` be quasi-measure-preserving for {lean}`μ`. Then
+$`h \in L^p(\mu)` lies in the range of the normalized pullback $`u \mapsto C^{-1/p} \cdot u \circ q`
+from $`L^p(\nu)` exactly when it is {lean}`G`-invariant. -/
 theorem mem_range_normalizedCompOfMapEqSmul_iff [BorelSpace M] [LindelofSpace M]
     [BorelSpace N] [Countable G] {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {ν : Measure N}

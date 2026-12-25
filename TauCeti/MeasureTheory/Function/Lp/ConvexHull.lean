@@ -12,26 +12,31 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.InnerProductSpace.Projection.Minimal
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Forward convex combinations in `L²` converging in norm and almost everywhere
+# Forward convex combinations in $`L^2` converging in norm and almost everywhere
 
 Every norm-bounded sequence in a Hilbert space admits finite tail convex combinations converging in
-norm (`TauCeti.exists_tendsto_sum_smul_of_isBounded_range`). Applying this to `L²(μ)` (or to the
-`ℓ²` product `L²(μ) × L²(ν)` of two `L²` spaces) and passing to an almost everywhere convergent
-subsequence via convergence in measure produces finite tail convex combinations with common weights
-that converge both in `L²` norm and almost everywhere. This is the Hilbert-space (`p = 2`) form of
-Komlós-type forward-convex-combination compactness, used to pass to pointwise limits while
-preserving convex constraints such as upper-envelope inequalities and integral bounds.
+norm ({name}`TauCeti.exists_tendsto_sum_smul_of_isBounded_range`). Applying this to $`L^2(\mu)` (or
+to the $`\mathcal{l}^2` product $`L^2(\mu) \times L^2(\nu)` of two $`L^2` spaces) and passing to an
+almost everywhere convergent subsequence via convergence in measure produces finite tail convex
+combinations with common weights that converge both in $`L^2` norm and almost everywhere. This is
+the Hilbert-space ($`p = 2`) form of Komlós-type forward-convex-combination compactness, used to
+pass to pointwise limits while preserving convex constraints such as upper-envelope inequalities and
+integral bounds.
 
 ## Main results
 
-* `TauCeti.exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range`: given norm-bounded
-  sequences `u : ℕ → α → E` in `L²(μ)` and `v : ℕ → β → F` in `L²(ν)` taking values in complete real
-  inner product spaces, there exist common finite tail convex combinations converging simultaneously
-  in `L²(μ)`, in `L²(ν)`, `μ`-almost everywhere, and `ν`-almost everywhere.
-* `TauCeti.exists_tendsto_sum_smul_toLp_and_ae_of_isBounded_range`: single-space specialization for
-  a norm-bounded sequence `u : ℕ → α → E` in `L²(μ)`.
+* {forward}`TauCeti.exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range`: given norm-bounded
+  sequences $`u : \mathbb{N} \to \alpha \to E` in $`L^2(\mu)` and $`v : \mathbb{N} \to \beta \to F`
+  in $`L^2(\nu)` taking values in complete real inner product spaces, there exist common finite tail
+  convex combinations converging simultaneously in $`L^2(\mu)`, in $`L^2(\nu)`, $`\mu`-almost
+  everywhere, and $`\nu`-almost everywhere.
+* {forward}`TauCeti.exists_tendsto_sum_smul_toLp_and_ae_of_isBounded_range`: single-space
+  specialization for a norm-bounded sequence $`u : \mathbb{N} \to \alpha \to E` in $`L^2(\mu)`.
 -/
 
 public section
@@ -48,12 +53,15 @@ variable {α β E F : Type*} [MeasurableSpace α] [MeasurableSpace β]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- **Joint `L²` and almost-everywhere forward convex combinations.** Given sequences
-`u : ℕ → α → E` in `L²(μ)` and `v : ℕ → β → F` in `L²(ν)` with bounded `L²` norms (for complete real
-inner product spaces `E` and `F`), there exist limits `p₁ : Lp E 2 μ` and `p₂ : Lp F 2 ν`, finite
-index sets `s : ℕ → Finset ℕ`, and weights `w : ℕ → ℕ → ℝ` with `∀ i ∈ s n, 0 ≤ w n i` and
-`∑ i ∈ s n, w n i = 1` such that the common tail convex combinations converge simultaneously in
-`L²(μ)`, in `L²(ν)`, `μ`-almost everywhere, and `ν`-almost everywhere. -/
+/-- *Joint $`L^2` and almost-everywhere forward convex combinations.* Given sequences
+$`u : \mathbb{N} \to \alpha \to E` in $`L^2(\mu)` and $`v : \mathbb{N} \to \beta \to F` in
+$`L^2(\nu)` with bounded $`L^2` norms (for complete real inner product spaces {lean}`E` and
+{lean}`F`), there exist limits $`p_1` of type {lean}`Lp E 2 μ` and $`p_2` of type {lean}`Lp F 2 ν`,
+finite index sets $`s` of type {lean}`ℕ → Finset ℕ`, and weights
+$`w : \mathbb{N} \to \mathbb{N} \to \mathbb{R}` with $`\forall i \in s(n),\ 0 \le w(n, i)` and
+$`\sum_{i \in s(n)} w(n, i) = 1` such that the common tail convex combinations converge
+simultaneously in $`L^2(\mu)`, in $`L^2(\nu)`, {lean}`μ`-almost everywhere, and {lean}`ν`-almost
+everywhere. -/
 theorem exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range
     {u : ℕ → α → E} {v : ℕ → β → F}
     (hu : ∀ n, MemLp (u n) 2 μ) (hv : ∀ n, MemLp (v n) 2 ν)
@@ -123,11 +131,12 @@ theorem exists_tendsto_sum_smul_toLp_and_ae_prod_of_isBounded_range
   · rw [Finset.sum_map]
     simp only [v₀, ψ, Function.comp_apply, w, addLeftEmbedding_apply, Nat.add_sub_cancel_left, hn]
 
-/-- **Forward convex combinations converging in `L²` and almost everywhere.** Every sequence
-`u : ℕ → α → E` in `L²(μ)` with bounded `L²` norms (where `E` is a complete real inner product
-space) admits a limit `p : Lp E 2 μ`, finite index sets `s : ℕ → Finset ℕ`, and weights
-`w : ℕ → ℕ → ℝ` with `∀ i ∈ s n, 0 ≤ w n i` and `∑ i ∈ s n, w n i = 1` such that the tail convex
-combinations converge to `p` both in `L²(μ)` and `μ`-almost everywhere. -/
+/-- *Forward convex combinations converging in $`L^2` and almost everywhere.* Every sequence
+$`u : \mathbb{N} \to \alpha \to E` in $`L^2(\mu)` with bounded $`L^2` norms (where {lean}`E` is a
+complete real inner product space) admits a limit $`p` of type {lean}`Lp E 2 μ`, finite index sets
+$`s` of type {lean}`ℕ → Finset ℕ`, and weights $`w : \mathbb{N} \to \mathbb{N} \to \mathbb{R}` with
+$`\forall i \in s(n),\ 0 \le w(n, i)` and $`\sum_{i \in s(n)} w(n, i) = 1` such that the tail convex
+combinations converge to $`p` both in $`L^2(\mu)` and {lean}`μ`-almost everywhere. -/
 theorem exists_tendsto_sum_smul_toLp_and_ae_of_isBounded_range
     {u : ℕ → α → E} (hu : ∀ n, MemLp (u n) 2 μ)
     (hu_bdd : Bornology.IsBounded (range fun n ↦ (hu n).toLp (u n))) :

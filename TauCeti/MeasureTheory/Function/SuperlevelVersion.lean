@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable versions from measurable versions of the superlevel sets
 
-Let `μ` be a measure and `m` a σ-algebra on the same type, typically a sub-σ-algebra. If every
-superlevel set `{x | q < f x}` of a function `f : α → ℝ≥0∞` at a rational height `q`
-agrees `μ`-almost everywhere with an `m`-measurable set, then `f` agrees `μ`-almost everywhere
-with an `m`-measurable function
-(`TauCeti.MeasureTheory.exists_measurable_ae_eq_of_forall_superlevel`): the supremum over `q` of
-`q` times the indicators of those sets. No measurability of `f` is assumed.
+Let $`\mu` be a measure and $`m` a σ-algebra on the same type, typically a sub-σ-algebra. If every
+superlevel set $`\{x \mid q < f(x)\}` of a function $`f : \alpha \to \mathbb{R}\ge0\infty` at a
+rational height $`q` agrees $`\mu`-almost everywhere with an $`m`-measurable set, then $`f` agrees
+$`\mu`-almost everywhere with an $`m`-measurable function
+({forward}`TauCeti.MeasureTheory.exists_measurable_ae_eq_of_forall_superlevel`): the supremum over
+$`q` of $`q` times the indicators of those sets. No measurability of $`f` is assumed.
 
-Taking for `m` the infimum of a family of σ-algebras gives a single version that is measurable for
+Taking for $`m` the infimum of a family of σ-algebras gives a single version that is measurable for
 every member of the family; this is how invariant densities of invariant Gibbs measures are made
 measurable for every exterior σ-algebra at once.
 -/
@@ -34,10 +37,10 @@ namespace MeasureTheory
 
 variable {α : Type*} {m m₀ : MeasurableSpace α} {μ : Measure[m₀] α} {f : α → ℝ≥0∞}
 
-/-- **A function whose superlevel sets have measurable versions has a measurable version.** If
-for every rational `q` the superlevel set `{x | q < f x}` agrees `μ`-almost everywhere
-with an `m`-measurable set, then `f` agrees `μ`-almost everywhere with an `m`-measurable
-function. -/
+/-- *A function whose superlevel sets have measurable versions has a measurable version.* If for
+every rational $`q` the superlevel set $`\{x \mid q < f(x)\}` agrees {lean}`μ`-almost everywhere
+with an {lean}`m`-measurable set, then {lean}`f` agrees {lean}`μ`-almost everywhere with an
+{lean}`m`-measurable function. -/
 theorem exists_measurable_ae_eq_of_forall_superlevel
     (h : ∀ q : ℚ, ∃ T : Set α, MeasurableSet[m] T ∧ T =ᵐ[μ] {x | ENNReal.ofReal q < f x}) :
     ∃ g : α → ℝ≥0∞, Measurable[m] g ∧ g =ᵐ[μ] f := by

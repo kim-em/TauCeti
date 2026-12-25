@@ -10,45 +10,52 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Measure.WithDensity.Trim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lʳ` seminorms of the pieces of a function
+# $`L^r` seminorms of the pieces of a function
 
-Let `J₁, …, J_N` be pairwise disjoint measurable sets and `1 ≤ r ≤ ∞`. The restrictions `1_{Jᵢ} g`
-of a function `g` have `Lʳ` seminorms whose `ℓʳ` sum is at most `‖g‖_r`, so by Hölder's inequality
-in `ℝᴺ` their plain sum satisfies
+Let $`J_1, \ldots, J_N` be pairwise disjoint measurable sets and $`1 \le r \le \infty`. The
+restrictions $`1_{J_i} g` of a function $`g` have $`L^r` seminorms whose $`\mathcal{l}^r` sum is at
+most $`\|g\|_r`, so by Hölder's inequality in $`\mathbb{R}^N` their plain sum satisfies
 
-`∑ᵢ ‖1_{Jᵢ} g‖_r ≤ N^{1 - 1/r} ‖g‖_r`
+$`\sum_i \|1_{J_i} g\|_r \le N^{1 - 1/r} \|g\|_r`
 
-(`TauCeti.sum_eLpNorm_indicator_le`). For `r = 1` this is additivity of the integral over disjoint
-sets, and for `r = ∞` it is the bound of each piece by `‖g‖_∞`. Such sums arise when a function is
-cut into many pieces of comparable size, as in the dyadic decompositions behind the Christ–Kiselev
-lemma.
+({forward}`TauCeti.sum_eLpNorm_indicator_le`). For $`r = 1` this is additivity of the integral over
+disjoint sets, and for $`r = \infty` it is the bound of each piece by $`\|g\|_{\infty}`. Such sums
+arise when a function is cut into many pieces of comparable size, as in the dyadic decompositions
+behind the Christ–Kiselev lemma.
 
-A function `f` in `Lᵖ(t ∩ s)` extends by zero off a measurable set `s` to a function in `Lᵖ(t)`
-(`TauCeti.memLp_indicator_of_memLp_restrict_inter`), and its `Lᵖ(t)` seminorm is the `Lᵖ(s ∩ t)`
-seminorm of `f` (`TauCeti.eLpNorm_indicator_restrict_eq_eLpNorm_restrict_inter`). A function
-vanishing off `s` has the same `Lᵖ` seminorm as its indicator of `s`
-(`TauCeti.eLpNorm_eq_eLpNorm_indicator_of_forall_notMem`). If `w` vanishes off a measurable set
-`C` and is `ε`-close to `g` on `C`, then `‖w - g‖_p ≤ ε μ(C)^{1/p} + ‖1_{Cᶜ} g‖_p`
-(`TauCeti.eLpNorm_sub_le_of_forall_mem`): the error splits into a uniform error on `C` and the
-part of `g` that `w` does not see. In the other direction, a function with `K ≤ ‖f‖` almost
-everywhere on a measurable set `s` of positive measure has `K μ(s)^{1/p} ≤ ‖f‖_p`, also for
-`p = ∞` (`TauCeti.mul_rpow_le_eLpNorm_of_ae_le`).
+A function $`f` in $`L^p(t \cap s)` extends by zero off a measurable set $`s` to a function in
+$`L^p(t)` ({forward}`TauCeti.memLp_indicator_of_memLp_restrict_inter`), and its $`L^p(t)` seminorm
+is the $`L^p(s \cap t)` seminorm of $`f`
+({forward}`TauCeti.eLpNorm_indicator_restrict_eq_eLpNorm_restrict_inter`). A function vanishing off
+$`s` has the same $`L^p` seminorm as its indicator of $`s`
+({forward}`TauCeti.eLpNorm_eq_eLpNorm_indicator_of_forall_notMem`). If $`w` vanishes off a
+measurable set $`C` and is $`\varepsilon`-close to $`g` on $`C`, then
+$`\|w - g\|_p \le \varepsilon \mu(C)^{1/p} + \|1_{C^c} g\|_p`
+({forward}`TauCeti.eLpNorm_sub_le_of_forall_mem`): the error splits into a uniform error on $`C` and
+the part of $`g` that $`w` does not see. In the other direction, a function with $`K \le \|f\|`
+almost everywhere on a measurable set $`s` of positive measure has $`K \mu(s)^{1/p} \le \|f\|_p`,
+also for $`p = \infty` ({forward}`TauCeti.mul_rpow_le_eLpNorm_of_ae_le`).
 
-Conversely, a bound `M` on the `Lᵖ` seminorms of the restrictions `1_{A k} f` to an exhausting
-sequence of measurable sets bounds `‖f‖_p` (`TauCeti.eLpNorm_le_of_forall_eLpNorm_indicator_le`).
+Conversely, a bound $`M` on the $`L^p` seminorms of the restrictions $`1_{A k} f` to an exhausting
+sequence of measurable sets bounds $`\|f\|_p`
+({forward}`TauCeti.eLpNorm_le_of_forall_eLpNorm_indicator_le`).
 
-If `μ` is σ-finite on a sub-σ-algebra `m`, a function in `Lᵖ`, `p < ∞`, has arbitrarily small
-`Lᵖ` seminorm off some `m`-measurable set of finite measure
-(`MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim`). This is the
-`m`-measurable form of Mathlib's `MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt`. One
+If $`\mu` is σ-finite on a sub-σ-algebra $`m`, a function in $`L^p`, $`p < \infty`, has arbitrarily
+small $`L^p` seminorm off some $`m`-measurable set of finite measure
+({forward}`MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim`). This is the
+$`m`-measurable form of Mathlib's {name}`MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt`. One
 such set serves finitely many functions at once
-(`MeasureTheory.exists_forall_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim`).
+({forward}`MeasureTheory.exists_forall_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim`).
 
-For `1 ≤ p`, a product `v • a` approximated by `1_s ψ • b` has error at most the part of `v • a`
-on `sᶜ`, the multiplier error `ψ • a - v • a`, and `‖1_s ψ‖_∞` times the error `a - b` on `s`
-(`TauCeti.eLpNorm_smul_sub_indicator_smul_le`).
+For $`1 \le p`, a product $`v \cdot a` approximated by $`1_s \psi \cdot b` has error at most the
+part of $`v \cdot a` on $`s^c`, the multiplier error $`\psi \cdot a - v \cdot a`, and
+$`\|1_s \psi\|_{\infty}` times the error $`a - b` on $`s`
+({forward}`TauCeti.eLpNorm_smul_sub_indicator_smul_le`).
 -/
 
 public section
@@ -58,9 +65,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Hölder's inequality for disjoint pieces.** For `1 ≤ r`, the `Lʳ` seminorms of the restrictions
-of `g` to the members of a finite family of `N` pairwise disjoint measurable sets add up to at most
-`N^{1 - 1/r} ‖g‖_r`. -/
+/-- *Hölder's inequality for disjoint pieces.* For $`1 \le r`, the $`L^r` seminorms of the
+restrictions of {lean}`g` to the members of a finite family of $`N` pairwise disjoint measurable
+sets add up to at most $`N^{1 - 1/r} \|g\|_r`. -/
 theorem sum_eLpNorm_indicator_le {α ι F : Type*} [MeasurableSpace α] [TopologicalSpace F]
     [ESeminormedAddMonoid F]
     {μ : Measure α} {r : ℝ≥0∞} (hr : 1 ≤ r) (s : Finset ι) {J : ι → Set α}
@@ -109,7 +116,8 @@ theorem sum_eLpNorm_indicator_le {α ι F : Type*} [MeasurableSpace α] [Topolog
         congr 2
         field_simp
 
-/-- A function in `Lᵖ(t ∩ s)`, extended by zero off the measurable set `s`, lies in `Lᵖ(t)`. -/
+/-- A function in $`L^p(t \cap s)`, extended by zero off the measurable set {lean}`s`, lies in
+$`L^p(t)`. -/
 theorem memLp_indicator_of_memLp_restrict_inter {α ε : Type*} [MeasurableSpace α]
     [TopologicalSpace ε] [ESeminormedAddMonoid ε] {μ : Measure α} {p : ℝ≥0∞} {s t : Set α}
     {f : α → ε} (hs : MeasurableSet s) (hf : MemLp f p (μ.restrict (t ∩ s))) :
@@ -117,23 +125,25 @@ theorem memLp_indicator_of_memLp_restrict_inter {α ε : Type*} [MeasurableSpace
   rwa [memLp_indicator_iff_restrict hs.nullMeasurableSet, Measure.restrict_restrict hs,
     Set.inter_comm]
 
-/-- The `Lᵖ(t)` seminorm of `f` extended by zero off the measurable set `s` is the `Lᵖ(s ∩ t)`
-seminorm of `f`. -/
+/-- The $`L^p(t)` seminorm of {lean}`f` extended by zero off the measurable set {lean}`s` is the
+$`L^p(s \cap t)` seminorm of {lean}`f`. -/
 theorem eLpNorm_indicator_restrict_eq_eLpNorm_restrict_inter {α ε : Type*} [MeasurableSpace α]
     [TopologicalSpace ε] [ESeminormedAddMonoid ε] {μ : Measure α} {s : Set α}
     (hs : MeasurableSet s) (t : Set α) (f : α → ε) (p : ℝ≥0∞) :
     eLpNorm (s.indicator f) p (μ.restrict t) = eLpNorm f p (μ.restrict (s ∩ t)) := by
   rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet, Measure.restrict_restrict hs]
 
-/-- A function vanishing off `s` has the same `Lᵖ` seminorm as its indicator of `s`. -/
+/-- A function vanishing off {lean}`s` has the same $`L^p` seminorm as its indicator of {lean}`s`.
+-/
 theorem eLpNorm_eq_eLpNorm_indicator_of_forall_notMem {α ε : Type*} [MeasurableSpace α]
     [TopologicalSpace ε] [Zero ε] [ENorm ε] {μ : Measure α} {f : α → ε} {s : Set α}
     (h : ∀ x ∉ s, f x = 0) (p : ℝ≥0∞) : eLpNorm f p μ = eLpNorm (s.indicator f) p μ := by
   rw [Set.indicator_eq_self.2 (Function.support_subset_iff'.2 h)]
 
-/-- **A lower bound on a set bounds the `Lᵖ` seminorm from below.** If `K ≤ ‖f x‖ₑ` for almost
-every `x` in a measurable set `s` with `μ s ≠ 0`, then `K μ(s)^{1/p} ≤ ‖f‖_p` for every `p ≠ 0`,
-including `p = ∞`, where the factor `μ(s)^{1/p}` is `1`. -/
+/-- *A lower bound on a set bounds the $`L^p` seminorm from below.* If {lean}`∀ x, K ≤ ‖f x‖ₑ` for
+almost every $`x` in a measurable set {lean}`s` with {lean}`μ s ≠ 0`, then
+$`K \mu(s)^{1/p} \le \|f\|_p` for every $`p \ne 0`, including $`p = \infty`, where the factor
+$`\mu(s)^{1/p}` is $`1`. -/
 theorem mul_rpow_le_eLpNorm_of_ae_le {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε]
     [ENorm ε] {μ : Measure α} {p : ℝ≥0∞} (hp : p ≠ 0) {s : Set α} (hs : MeasurableSet s)
     (hμs : μ s ≠ 0) {K : ℝ≥0∞} {f : α → ε} (hf : ∀ᵐ x ∂μ, x ∈ s → K ≤ ‖f x‖ₑ) :
@@ -147,9 +157,9 @@ theorem mul_rpow_le_eLpNorm_of_ae_le {α ε : Type*} [MeasurableSpace α] [Topol
         · simpa [Set.indicator_of_mem hxs] using hx hxs
         · simp [Set.indicator_of_notMem hxs]
 
-/-- If `w` vanishes outside a measurable set `C` and is `ε`-close to `g` on `C`, then the `Lᵖ`
-error `‖w - g‖_p` is at most the norm `ε μ(C)^{1/p}` of the uniform error on `C` plus the `Lᵖ`
-seminorm of `g` outside `C`. -/
+/-- If {lean}`w` vanishes outside a measurable set {lean}`C` and is {lean}`ε`-close to {lean}`g` on
+{lean}`C`, then the $`L^p` error $`\|w - g\|_p` is at most the norm $`\varepsilon \mu(C)^{1/p}` of
+the uniform error on {lean}`C` plus the $`L^p` seminorm of {lean}`g` outside {lean}`C`. -/
 theorem eLpNorm_sub_le_of_forall_mem {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
     {μ : Measure α} {p : ℝ≥0∞} {w g : α → E} {C : Set α} (hC : MeasurableSet C)
     (hw : AEStronglyMeasurable w μ) (hg : AEStronglyMeasurable g μ) (hp : 1 ≤ p) {ε : NNReal}
@@ -170,9 +180,9 @@ theorem eLpNorm_sub_le_of_forall_mem {α E : Type*} [MeasurableSpace α] [Normed
   refine (eLpNorm_sub_le hp).trans (add_le_add_left (hunif.trans ?_) _)
   simpa using eLpNorm_indicator_const_le (ε : ℝ) p hC.nullMeasurableSet
 
-/-- **Exhaustion.** If the restrictions of `f` to measurable sets `A k` have `Lᵖ` seminorm at
-most `M`, and almost every point where `f` does not vanish lies in `A k` for all large `k`, then
-`‖f‖_p ≤ M`. -/
+/-- *Exhaustion.* If the restrictions of {lean}`f` to measurable sets $`A(k)` have $`L^p` seminorm
+at most {lean}`M`, and almost every point where {lean}`f` does not vanish lies in $`A(k)` for all
+large $`k`, then $`\|f\|_p \le M`. -/
 theorem eLpNorm_le_of_forall_eLpNorm_indicator_le {α E : Type*} [MeasurableSpace α]
     [SeminormedAddGroup E] {μ : Measure α} {p : ℝ≥0∞} {f : α → E}
     (hf : AEStronglyMeasurable f μ) {A : ℕ → Set α} (hA : ∀ k, MeasurableSet (A k)) {M : ℝ≥0∞}
@@ -190,11 +200,12 @@ theorem eLpNorm_le_of_forall_eLpNorm_indicator_le {α E : Type*} [MeasurableSpac
 
 end TauCeti
 
-/-- If `μ` is σ-finite on a sub-σ-algebra `m`, a function in `Lᵖ`, `p < ∞`, has arbitrarily small
-`Lᵖ` seminorm off some `m`-measurable set of finite measure.
+/-- If {lean}`μ` is σ-finite on a sub-σ-algebra {lean}`m`, a function in $`L^p`, $`p < \infty`, has
+arbitrarily small $`L^p` seminorm off some {lean}`m`-measurable set of finite measure.
 
-This is the `m`-measurable form of Mathlib's
-`MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt`, and its proof is adapted from that one. -/
+This is the {lean}`m`-measurable form of Mathlib's
+{name}`MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt`, and its proof is adapted from that
+one. -/
 theorem MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim {α E : Type*}
     {m m0 : MeasurableSpace α} [TopologicalSpace E] [ESeminormedAddMonoid E] {μ : Measure α}
     (hm : m ≤ m0) [SigmaFinite (μ.trim hm)] {p : ℝ≥0∞} (hp_top : p ≠ ∞) {f : α → E}
@@ -213,8 +224,9 @@ theorem MeasureTheory.MemLp.exists_eLpNorm_indicator_compl_lt_of_sigmaFinite_tri
     eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp_top hf.aestronglyMeasurable.restrict, one_div,
     ENNReal.rpow_inv_lt_iff (ENNReal.toReal_pos hp₀ hp_top)]
 
-/-- If `μ` is σ-finite on a sub-σ-algebra `m`, finitely many functions in `Lᵖ`, `p < ∞`, have
-arbitrarily small `Lᵖ` seminorms off one common `m`-measurable set of finite measure. -/
+/-- If {lean}`μ` is σ-finite on a sub-σ-algebra {lean}`m`, finitely many functions in $`L^p`,
+$`p < \infty`, have arbitrarily small $`L^p` seminorms off one common {lean}`m`-measurable set of
+finite measure. -/
 theorem MeasureTheory.exists_forall_eLpNorm_indicator_compl_lt_of_sigmaFinite_trim
     {α ι E : Type*} {m m0 : MeasurableSpace α} [TopologicalSpace E] [ESeminormedAddMonoid E]
     {μ : Measure α}
@@ -231,9 +243,10 @@ theorem MeasureTheory.exists_forall_eLpNorm_indicator_compl_lt_of_sigmaFinite_tr
   rw [← Set.inter_eq_left.2 hsub, ← Set.indicator_indicator]
   exact (eLpNorm_indicator_le _ (hm _ hS).compl.nullMeasurableSet).trans_lt (htε i hi)
 
-/-- **Error of a multiplied function.** For `1 ≤ p`, the error of approximating `v • a` by
-`1_s ψ • b` is at most the `Lᵖ` seminorm of `v • a` on `sᶜ`, extended by zero on `s`, plus the
-multiplier error `ψ • a - v • a`, plus `‖1_s ψ‖_∞` times the `Lᵖ` seminorm of `a - b` on `s`. -/
+/-- *Error of a multiplied function.* For $`1 \le p`, the error of approximating $`v \cdot a` by
+$`1_s \psi \cdot b` is at most the $`L^p` seminorm of $`v \cdot a` on $`s^c`, extended by zero on
+{lean}`s`, plus the multiplier error $`\psi \cdot a - v \cdot a`, plus $`\|1_s \psi\|_{\infty}`
+times the $`L^p` seminorm of $`a - b` on {lean}`s`. -/
 theorem TauCeti.eLpNorm_smul_sub_indicator_smul_le {α 𝕜 E : Type*} [MeasurableSpace α]
     [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] {μ : Measure α}
     {s : Set α} (hs : NullMeasurableSet s μ) {p : ℝ≥0∞} (hp : 1 ≤ p) {v ψ : α → 𝕜} {a b : α → E}

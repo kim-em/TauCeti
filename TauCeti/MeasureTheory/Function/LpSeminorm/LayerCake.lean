@@ -9,14 +9,16 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 
+set_option doc.verso true
+
 /-!
 # An integral bound by superlevel-set norms
 
-Integral Minkowski applied to the layer-cake representation bounds the `Lᵖ` seminorm of a
-function by the integral of the `Lᵖ` seminorms of its superlevel indicators. This form is
+Integral Minkowski applied to the layer-cake representation bounds the $`L^p` seminorm of a
+function by the integral of the $`L^p` seminorms of its superlevel indicators. This form is
 useful when geometric inequalities control the measures of superlevel sets. Both sides
 are extended nonnegative numbers, so no integrability or finite-norm hypothesis is needed.
-The integral comparison is `TauCeti.lintegral_Lp_lintegral_le`.
+The integral comparison is {name}`TauCeti.lintegral_Lp_lintegral_le`.
 -/
 
 public noncomputable section
@@ -29,7 +31,7 @@ namespace TauCeti
 variable {α F : Type*} [MeasurableSpace α] {μ : Measure α} [SFinite μ]
   [NormedAddCommGroup F] {f : α → F}
 
-/-- The `Lᵖ` seminorm is bounded by the integral of the `p`th roots of the measures of
+/-- The $`L^p` seminorm is bounded by the integral of the {lean}`p`th roots of the measures of
 norm-superlevel sets. This is integral Minkowski for the layer-cake representation,
 valid also when either side is infinite. -/
 theorem eLpNorm_le_lintegral_measure_norm_gt (hf : AEStronglyMeasurable f μ)

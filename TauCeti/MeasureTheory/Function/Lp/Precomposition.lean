@@ -8,52 +8,60 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 public import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Precomposition on `Lᵖ` by a map with dominated pushforward
+# Precomposition on $`L^p` by a map with dominated pushforward
 
-Let `f : α → β` be almost everywhere measurable for `μ` and suppose that it pushes `μ` forward to
-at most `C • ν` for a finite constant `C`. Then precomposition `g ↦ g ∘ f` is well defined on
-almost-everywhere classes and is a bounded linear operator `Lᵖ(ν) → Lᵖ(μ)` of norm at most
-`C ^ (1/p)` (`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`). This generalizes Mathlib's
-`MeasureTheory.Lp.compMeasurePreserving`, the case `μ.map f = ν`, to maps such as
-diffeomorphisms or maps defined only on a measurable domain, which change measures only up to a
-bounded density. When `μ.map f = C • ν` with `0 < C < ∞`, such as a finite covering map
-multiplying volume by its degree, the norm is multiplied by exactly `C ^ (1/p)`, so
-`g ↦ C ^ (-1/p) • g ∘ f` is a linear isometry.
+Let $`f : \alpha \to \beta` be almost everywhere measurable for $`\mu` and suppose that it pushes
+$`\mu` forward to at most $`C \cdot \nu` for a finite constant $`C`. Then precomposition
+$`g \mapsto g \circ f` is well defined on almost-everywhere classes and is a bounded linear operator
+$`L^p(\nu) \to L^p(\mu)` of norm at most $`C^{1/p}`
+({name}`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`). This generalizes Mathlib's
+{name}`MeasureTheory.Lp.compMeasurePreserving`, the case $`\operatorname{map}(f, \mu) = \nu`, to
+maps such as diffeomorphisms or maps defined only on a measurable domain, which change measures only
+up to a bounded density. When $`\operatorname{map}(f, \mu) = C \cdot \nu` with $`0 < C < \infty`,
+such as a finite covering map multiplying volume by its degree, the norm is multiplied by exactly
+$`C^{1/p}`, so $`g \mapsto C^{-1/p} \cdot g \circ f` is a linear isometry.
 
-When `f` and `g : β → α` are mutually inverse and both have dominated pushforward, the two
-precompositions are mutually inverse, giving a continuous linear equivalence
-`Lᵖ(ν) ≃L Lᵖ(μ)`.
+When $`f` and $`g : \beta \to \alpha` are mutually inverse and both have dominated pushforward, the
+two precompositions are mutually inverse, giving a continuous linear equivalence
+$`L^p(\nu) \simeq L L^p(\mu)`.
 
-On `L^∞` no bound on the density is needed: precomposition with any quasi-measure-preserving `f`
-is a continuous linear map `L^∞(ν) → L^∞(μ)` of norm at most `1`, and it preserves the essential
-supremum when `μ.map f = C • ν` with `C ≠ 0`, also for `C = ∞`.
+On $`L^{\infty}` no bound on the density is needed: precomposition with any quasi-measure-preserving
+$`f` is a continuous linear map $`L^{\infty}(\nu) \to L^{\infty}(\mu)` of norm at most $`1`, and it
+preserves the essential supremum when $`\operatorname{map}(f, \mu) = C \cdot \nu` with $`C \ne 0`,
+also for $`C = \infty`.
 
 ## Main declarations
 
-* `MeasureTheory.AEEqFun.compQuasiMeasurePreserving_mem_Lp`: precomposition with a map of
-  dominated pushforward preserves membership in `Lᵖ`.
-* `MeasureTheory.Lp.compOfMapLeSmul`: precomposition with `f`, as a continuous linear map
-  `Lp E p ν →L[𝕜] Lp E p μ`.
-* `MeasureTheory.Lp.coeFn_compOfMapLeSmul` and `MeasureTheory.Lp.norm_compOfMapLeSmul_le`: it is
-  `g ↦ g ∘ f` almost everywhere, with norm at most `C ^ (1/p)`.
-* `MeasureTheory.Lp.norm_compOfMapLeSmul`: when `μ.map f = C • ν`, the norm is multiplied by
-  exactly `C ^ (1/p)`.
-* `MeasureTheory.Lp.mem_range_compOfMapLeSmul_iff`: in that case the range consists of the
-  classes of the functions `u ∘ f` with `u` strongly measurable.
-* `MeasureTheory.Lp.normalizedCompOfMapEqSmul`: when `μ.map f = C • ν` with `0 < C < ∞`, the
-  normalized precomposition `g ↦ C ^ (-1/p) • g ∘ f`, as a linear isometry
-  `Lp E p ν →ₗᵢ[𝕜] Lp E p μ`, with the same range
-  (`MeasureTheory.Lp.mem_range_normalizedCompOfMapEqSmul_iff`).
-* `MeasureTheory.Lp.compOfMapLeSmul_comp`: precomposition is contravariant in `f`.
-* `MeasureTheory.Lp.compEquivOfMapLeSmul`: the continuous linear equivalence attached to a pair of
-  mutually inverse maps with dominated pushforwards.
-* `MeasureTheory.AEEqFun.compQuasiMeasurePreserving_mem_Lp_top` and
-  `MeasureTheory.Lp.compQuasiMeasurePreservingTop`: precomposition with a quasi-measure-preserving
-  map on `L^∞`, with `MeasureTheory.Lp.coeFn_compQuasiMeasurePreservingTop`,
-  `MeasureTheory.Lp.norm_compQuasiMeasurePreservingTop_le` and
-  `MeasureTheory.Lp.norm_compQuasiMeasurePreservingTop`.
+* {forward}`MeasureTheory.AEEqFun.compQuasiMeasurePreserving_mem_Lp`: precomposition with a map of
+  dominated pushforward preserves membership in $`L^p`.
+* {forward}`MeasureTheory.Lp.compOfMapLeSmul`: precomposition with $`f`, as a continuous linear map
+  over $`\Bbbk` from $`L^p(\nu; E)` to $`L^p(\mu; E)`.
+* {forward}`MeasureTheory.Lp.coeFn_compOfMapLeSmul` and
+  {forward}`MeasureTheory.Lp.norm_compOfMapLeSmul_le`: it is $`g \mapsto g \circ f` almost
+  everywhere, with norm at most $`C^{1/p}`.
+* {forward}`MeasureTheory.Lp.norm_compOfMapLeSmul`: when
+  $`\operatorname{map}(f, \mu) = C \cdot \nu`, the norm is multiplied by exactly $`C^{1/p}`.
+* {forward}`MeasureTheory.Lp.mem_range_compOfMapLeSmul_iff`: in that case the range consists of the
+  classes of the functions $`u \circ f` with $`u` strongly measurable.
+* {forward}`MeasureTheory.Lp.normalizedCompOfMapEqSmul`: when
+  $`\operatorname{map}(f, \mu) = C \cdot \nu` with $`0 < C < \infty`, the normalized precomposition
+  $`g \mapsto C^{-1/p} \cdot g \circ f`, as a linear isometry over $`\Bbbk` from $`L^p(\nu; E)` to
+  $`L^p(\mu; E)`, with the same range
+  ({forward}`MeasureTheory.Lp.mem_range_normalizedCompOfMapEqSmul_iff`).
+* {forward}`MeasureTheory.Lp.compOfMapLeSmul_comp`: precomposition is contravariant in $`f`.
+* {forward}`MeasureTheory.Lp.compEquivOfMapLeSmul`: the continuous linear equivalence attached to a
+  pair of mutually inverse maps with dominated pushforwards.
+* {forward}`MeasureTheory.AEEqFun.compQuasiMeasurePreserving_mem_Lp_top` and
+  {forward}`MeasureTheory.Lp.compQuasiMeasurePreservingTop`: precomposition with a
+  quasi-measure-preserving map on $`L^{\infty}`, with
+  {forward}`MeasureTheory.Lp.coeFn_compQuasiMeasurePreservingTop`,
+  {forward}`MeasureTheory.Lp.norm_compQuasiMeasurePreservingTop_le` and
+  {forward}`MeasureTheory.Lp.norm_compQuasiMeasurePreservingTop`.
 -/
 
 public section
@@ -68,9 +76,9 @@ variable {α β γ E : Type*} [MeasurableSpace α] [MeasurableSpace β] [Measura
   {μ : Measure α} {ν : Measure β} {ρ : Measure γ} [NormedAddCommGroup E] {p : ℝ≥0∞}
   {f : α → β} {C : ℝ≥0∞}
 
-/-- Precomposition with a map whose pushforward is dominated by a finite multiple of `ν` preserves
-membership in `Lᵖ`, for every exponent `p`. This generalizes Mathlib's
-`MeasureTheory.AEEqFun.compMeasurePreserving_mem_Lp`. -/
+/-- Precomposition with a map whose pushforward is dominated by a finite multiple of {lean}`ν`
+preserves membership in $`L^p`, for every exponent {lean}`p`. This generalizes Mathlib's
+{name}`MeasureTheory.AEEqFun.compMeasurePreserving_mem_Lp`. -/
 theorem AEEqFun.compQuasiMeasurePreserving_mem_Lp {g : β →ₘ[ν] E} (hg : g ∈ Lp E p ν)
     (hf : QuasiMeasurePreserving f μ ν) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν) :
     g.compQuasiMeasurePreserving f hf ∈ Lp E p μ := by
@@ -79,8 +87,8 @@ theorem AEEqFun.compQuasiMeasurePreserving_mem_Lp {g : β →ₘ[ν] E} (hg : g 
     hf.aemeasurable).1 (hg.of_measure_le_smul hC hmap)
   exact h.ae_eq (AEEqFun.coeFn_compQuasiMeasurePreserving g hf).symm
 
-/-- Precomposition with a quasi-measure-preserving map preserves membership in `L^∞`, with no
-bound on the density of the pushforward. -/
+/-- Precomposition with a quasi-measure-preserving map preserves membership in $`L^{\infty}`, with
+no bound on the density of the pushforward. -/
 theorem AEEqFun.compQuasiMeasurePreserving_mem_Lp_top {g : β →ₘ[ν] E} (hg : g ∈ Lp E ∞ ν)
     (hf : QuasiMeasurePreserving f μ ν) : g.compQuasiMeasurePreserving f hf ∈ Lp E ∞ μ := by
   rw [Lp.mem_Lp_iff_memLp] at hg ⊢
@@ -91,8 +99,8 @@ namespace Lp
 
 variable (𝕜 : Type*) [NormedField 𝕜] [NormedSpace 𝕜 E]
 
-/-- Precomposition with a quasi-measure-preserving map `f`, as a linear map `Lᵖ(ν) → Lᵖ(μ)`, given
-that it preserves membership in `Lᵖ`. -/
+/-- Precomposition with a quasi-measure-preserving map {lean}`f`, as a linear map
+$`L^p(\nu) \to L^p(\mu)`, given that it preserves membership in $`L^p`. -/
 private def compQuasiMeasurePreservingₗ (hf : QuasiMeasurePreserving f μ ν)
     (hmem : ∀ g : Lp E p ν, (g : β →ₘ[ν] E).compQuasiMeasurePreserving f hf ∈ Lp E p μ) :
     Lp E p ν →ₗ[𝕜] Lp E p μ where
@@ -111,8 +119,8 @@ private def compQuasiMeasurePreservingₗ (hf : QuasiMeasurePreserving f μ ν)
       AEEqFun.coeFn_compQuasiMeasurePreserving (g : β →ₘ[ν] E) hf] with x hx hgx
     exact hx.trans (congr_arg (c • ·) hgx.symm)
 
-/-- Precomposition with `f`, as a linear map `Lᵖ(ν) → Lᵖ(μ)`, when `f` pushes `μ` forward to at
-most `C • ν` with `C` finite. -/
+/-- Precomposition with {lean}`f`, as a linear map $`L^p(\nu) \to L^p(\mu)`, when {lean}`f` pushes
+{lean}`μ` forward to at most $`C \cdot \nu` with {lean}`C` finite. -/
 private def compOfMapLeSmulₗ (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν) :
     Lp E p ν →ₗ[𝕜] Lp E p μ :=
   compQuasiMeasurePreservingₗ 𝕜 (.of_map_le_smul hf hmap) fun g ↦
@@ -136,9 +144,9 @@ private theorem norm_compOfMapLeSmulₗ_le (hf : AEMeasurable f μ) (hC : C ≠ 
 
 variable [Fact (1 ≤ p)]
 
-/-- **Precomposition with a map of dominated pushforward.** If `f` is almost everywhere measurable
-for `μ` and `μ.map f ≤ C • ν` with `C < ∞`, then `g ↦ g ∘ f` is a continuous linear map
-`Lᵖ(ν) → Lᵖ(μ)`. -/
+/-- *Precomposition with a map of dominated pushforward.* If {lean}`f` is almost everywhere
+measurable for {lean}`μ` and {lean}`μ.map f ≤ C • ν` with $`C < \infty`, then $`g \mapsto g \circ f`
+is a continuous linear map $`L^p(\nu) \to L^p(\mu)`. -/
 def compOfMapLeSmul (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν) :
     Lp E p ν →L[𝕜] Lp E p μ :=
   (compOfMapLeSmulₗ 𝕜 hf hC hmap).mkContinuous (C ^ (1 / p).toReal).toReal
@@ -146,8 +154,8 @@ def compOfMapLeSmul (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f �
 
 variable {𝕜}
 
-/-- The almost-everywhere class underlying the precomposition of `g` with `f` is
-`AEEqFun.compQuasiMeasurePreserving`. -/
+/-- The almost-everywhere class underlying the precomposition of {lean}`g` with {lean}`f` is
+{name}`AEEqFun.compQuasiMeasurePreserving`. -/
 @[simp]
 theorem compOfMapLeSmul_val (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν)
     (g : Lp E p ν) :
@@ -155,19 +163,19 @@ theorem compOfMapLeSmul_val (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ
       g.val.compQuasiMeasurePreserving f (.of_map_le_smul hf hmap) :=
   (rfl)
 
-/-- Precomposition with `f` is `g ↦ g ∘ f` almost everywhere. -/
+/-- Precomposition with {lean}`f` is $`g \mapsto g \circ f` almost everywhere. -/
 theorem coeFn_compOfMapLeSmul (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν)
     (g : Lp E p ν) : compOfMapLeSmul 𝕜 hf hC hmap g =ᵐ[μ] g ∘ f :=
   coeFn_compOfMapLeSmulₗ 𝕜 hf hC hmap g
 
-/-- If `μ.map f ≤ C • ν`, then precomposition with `f` has norm at most `C ^ (1/p)`. -/
+/-- If {lean}`μ.map f ≤ C • ν`, then precomposition with {lean}`f` has norm at most $`C^{1/p}`. -/
 theorem norm_compOfMapLeSmul_le (hf : AEMeasurable f μ) (hC : C ≠ ∞) (hmap : μ.map f ≤ C • ν)
     (g : Lp E p ν) :
     ‖compOfMapLeSmul 𝕜 hf hC hmap g‖ ≤ (C ^ (1 / p).toReal).toReal * ‖g‖ :=
   norm_compOfMapLeSmulₗ_le 𝕜 hf hC hmap g
 
-/-- If `μ.map f = C • ν` with `C ≠ 0`, then precomposition with `f` multiplies the norm by exactly
-`C ^ (1/p)`. -/
+/-- If {lean}`μ.map f = C • ν` with $`C \ne 0`, then precomposition with {lean}`f` multiplies the
+norm by exactly $`C^{1/p}`. -/
 theorem norm_compOfMapLeSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) (g : Lp E p ν) :
     ‖compOfMapLeSmul 𝕜 hf hC hmap.le g‖ = (C ^ (1 / p).toReal).toReal * ‖g‖ := by
@@ -175,9 +183,9 @@ theorem norm_compOfMapLeSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C 
     ← eLpNorm_map_measure (by rw [hmap]; exact (Lp.aestronglyMeasurable g).smul_measure _)
       hf, hmap, eLpNorm_smul_measure_of_ne_zero hC₀, smul_eq_mul, ENNReal.toReal_mul]
 
-/-- If `μ.map f = C • ν`, then `h ∈ Lᵖ(μ)` is the precomposition with `f` of an element of `Lᵖ(ν)`
-exactly when it agrees almost everywhere with `u ∘ f` for a strongly measurable `u`; such a `u`
-then automatically lies in `Lᵖ(ν)` when `C ≠ 0`. -/
+/-- If {lean}`μ.map f = C • ν`, then $`h \in L^p(\mu)` is the precomposition with {lean}`f` of an
+element of $`L^p(\nu)` exactly when it agrees almost everywhere with $`u \circ f` for a strongly
+measurable $`u`; such a $`u` then automatically lies in $`L^p(\nu)` when $`C \ne 0`. -/
 theorem mem_range_compOfMapLeSmul_iff (hf : AEMeasurable f μ) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) (h : Lp E p μ) :
     h ∈ Set.range (compOfMapLeSmul 𝕜 hf hC hmap.le) ↔
@@ -206,9 +214,10 @@ section Normalized
 variable [NormedAlgebra ℝ 𝕜]
 
 variable (𝕜) in
-/-- **Normalized precomposition.** If `f` is almost everywhere measurable for `μ` and
-`μ.map f = C • ν` with `0 < C < ∞`, then `g ↦ C ^ (-1/p) • g ∘ f` is a linear isometry
-`Lᵖ(ν) → Lᵖ(μ)` (`MeasureTheory.Lp.coeFn_normalizedCompOfMapEqSmul`). -/
+/-- *Normalized precomposition.* If {lean}`f` is almost everywhere measurable for {lean}`μ` and
+{lean}`μ.map f = C • ν` with $`0 < C < \infty`, then $`g \mapsto C^{-1/p} \cdot g \circ f` is a
+linear isometry $`L^p(\nu) \to L^p(\mu)`
+({forward}`MeasureTheory.Lp.coeFn_normalizedCompOfMapEqSmul`). -/
 def normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) : Lp E p ν →ₗᵢ[𝕜] Lp E p μ where
   toLinearMap :=
@@ -220,7 +229,8 @@ def normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C
       Real.norm_of_nonneg (Real.rpow_nonneg hC'.le _)]
     exact inv_mul_cancel_left₀ (Real.rpow_pos_of_pos hC' _).ne' _
 
-/-- Normalized precomposition with `f` is `g ↦ C ^ (-1/p) • g ∘ f` almost everywhere. -/
+/-- Normalized precomposition with {lean}`f` is $`g \mapsto C^{-1/p} \cdot g \circ f` almost
+everywhere. -/
 theorem coeFn_normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) (g : Lp E p ν) :
     normalizedCompOfMapEqSmul 𝕜 hf hC₀ hC hmap g =ᵐ[μ]
@@ -231,14 +241,15 @@ theorem coeFn_normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 
   rw [normalizedCompOfMapEqSmul, LinearIsometry.coe_mk, LinearMap.smul_apply,
     ContinuousLinearMap.coe_coe, hx, Pi.smul_apply, hx', Function.comp_apply]
 
-/-- Normalized precomposition with `f` is precomposition with `f` multiplied by `C ^ (-1/p)`. -/
+/-- Normalized precomposition with {lean}`f` is precomposition with {lean}`f` multiplied by
+$`C^{-1/p}`. -/
 theorem normalizedCompOfMapEqSmul_apply (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) (g : Lp E p ν) :
     normalizedCompOfMapEqSmul 𝕜 hf hC₀ hC hmap g =
       algebraMap ℝ 𝕜 (C.toReal ^ (-(1 / p).toReal)) • compOfMapLeSmul 𝕜 hf hC hmap.le g :=
   (rfl)
 
-/-- Normalized precomposition with `f` has the same range as precomposition with `f`. -/
+/-- Normalized precomposition with {lean}`f` has the same range as precomposition with {lean}`f`. -/
 theorem range_normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) :
     Set.range (normalizedCompOfMapEqSmul (E := E) (p := p) 𝕜 hf hC₀ hC hmap) =
@@ -251,9 +262,9 @@ theorem range_normalizedCompOfMapEqSmul (hf : AEMeasurable f μ) (hC₀ : C ≠ 
   simpa only [LinearMap.coe_range, LinearMap.coe_smul, ContinuousLinearMap.coe_coe, Pi.smul_def]
     using this
 
-/-- If `μ.map f = C • ν` with `0 < C < ∞`, then `h ∈ Lᵖ(μ)` lies in the range of the normalized
-precomposition with `f` exactly when it agrees almost everywhere with `u ∘ f` for a strongly
-measurable `u`. -/
+/-- If {lean}`μ.map f = C • ν` with $`0 < C < \infty`, then $`h \in L^p(\mu)` lies in the range of
+the normalized precomposition with {lean}`f` exactly when it agrees almost everywhere with
+$`u \circ f` for a strongly measurable $`u`. -/
 theorem mem_range_normalizedCompOfMapEqSmul_iff (hf : AEMeasurable f μ) (hC₀ : C ≠ 0) (hC : C ≠ ∞)
     (hmap : μ.map f = C • ν) (h : Lp E p μ) :
     h ∈ Set.range (normalizedCompOfMapEqSmul 𝕜 hf hC₀ hC hmap) ↔
@@ -262,8 +273,8 @@ theorem mem_range_normalizedCompOfMapEqSmul_iff (hf : AEMeasurable f μ) (hC₀ 
 
 end Normalized
 
-/-- Precomposition is contravariant: precomposing with `g ∘ f` is precomposing with `g`, then
-with `f`. -/
+/-- Precomposition is contravariant: precomposing with $`g \circ f` is precomposing with {lean}`g`,
+then with {lean}`f`. -/
 theorem compOfMapLeSmul_comp {g : β → γ} {D : ℝ≥0∞} (hf : AEMeasurable f μ) (hC : C ≠ ∞)
     (hmap : μ.map f ≤ C • ν) (hg : AEMeasurable g ν) (hD : D ≠ ∞) (hmapg : ν.map g ≤ D • ρ)
     {B : ℝ≥0∞} (hB : B ≠ ∞) (hmapgf : μ.map (g ∘ f) ≤ B • ρ) :
@@ -285,10 +296,11 @@ theorem compOfMapLeSmul_id (hC : C ≠ ∞) (hmap : μ.map id ≤ C • μ) :
   exact Subtype.ext <| by simp
 
 variable (𝕜) in
-/-- **Precomposition with mutually inverse maps.** If `f : α → β` and `g : β → α` are mutually
-inverse almost everywhere measurable maps whose pushforwards are dominated by finite multiples of
-`ν` and `μ` respectively, then precomposition with `f` is a continuous linear equivalence
-`Lᵖ(ν) ≃L Lᵖ(μ)`, with inverse the precomposition with `g`. -/
+/-- *Precomposition with mutually inverse maps.* If $`f : \alpha \to \beta` and
+$`g : \beta \to \alpha` are mutually inverse almost everywhere measurable maps whose pushforwards
+are dominated by finite multiples of {lean}`ν` and {lean}`μ` respectively, then precomposition with
+{lean}`f` is a continuous linear equivalence $`L^p(\nu) \simeq L L^p(\mu)`, with inverse the
+precomposition with {lean}`g`. -/
 def compEquivOfMapLeSmul {g : β → α} {D : ℝ≥0∞} (hf : AEMeasurable f μ) (hC : C ≠ ∞)
     (hmap : μ.map f ≤ C • ν) (hg : AEMeasurable g ν) (hD : D ≠ ∞) (hmapg : ν.map g ≤ D • μ)
     (hgf : Function.LeftInverse g f) (hfg : Function.RightInverse g f) :
@@ -321,13 +333,14 @@ theorem compEquivOfMapLeSmul_symm_apply (h : Lp E p μ) :
 
 end Equiv
 
-/-! ### Precomposition on `L^∞` -/
+/-! ### Precomposition on $`L^{\infty}` -/
 
 section Top
 
 variable (𝕜)
 
-/-- Precomposition with a quasi-measure-preserving map, as a linear map `L^∞(ν) → L^∞(μ)`. -/
+/-- Precomposition with a quasi-measure-preserving map, as a linear map
+$`L^{\infty}(\nu) \to L^{\infty}(\mu)`. -/
 private def compQuasiMeasurePreservingTopₗ (hf : QuasiMeasurePreserving f μ ν) :
     Lp E ∞ ν →ₗ[𝕜] Lp E ∞ μ :=
   compQuasiMeasurePreservingₗ 𝕜 hf fun g ↦
@@ -343,10 +356,11 @@ private theorem norm_compQuasiMeasurePreservingTopₗ_le (hf : QuasiMeasurePrese
     eLpNorm_exponent_top (Lp.aestronglyMeasurable g)]
   exact eLpNormEssSup_le_of_ae_eNorm_bound (hf.ae ae_le_eLpNormEssSup)
 
-/-- **Precomposition on `L^∞` with a quasi-measure-preserving map.** If `f` is
-quasi-measure-preserving from `μ` to `ν`, then `g ↦ g ∘ f` is a continuous linear map
-`L^∞(ν) → L^∞(μ)` of norm at most `1`. Unlike `MeasureTheory.Lp.compOfMapLeSmul`, this needs no
-finite bound on the density of `μ.map f` with respect to `ν`. -/
+/-- *Precomposition on $`L^{\infty}` with a quasi-measure-preserving map.* If {lean}`f` is
+quasi-measure-preserving from {lean}`μ` to {lean}`ν`, then $`g \mapsto g \circ f` is a continuous
+linear map $`L^{\infty}(\nu) \to L^{\infty}(\mu)` of norm at most $`1`. Unlike
+{name}`MeasureTheory.Lp.compOfMapLeSmul`, this needs no finite bound on the density of
+{lean}`μ.map f` with respect to {lean}`ν`. -/
 def compQuasiMeasurePreservingTop (hf : QuasiMeasurePreserving f μ ν) :
     Lp E ∞ ν →L[𝕜] Lp E ∞ μ :=
   (compQuasiMeasurePreservingTopₗ 𝕜 hf).mkContinuous 1
@@ -354,18 +368,19 @@ def compQuasiMeasurePreservingTop (hf : QuasiMeasurePreserving f μ ν) :
 
 variable {𝕜}
 
-/-- Precomposition on `L^∞` with `f` is `g ↦ g ∘ f` almost everywhere. -/
+/-- Precomposition on $`L^{\infty}` with {lean}`f` is $`g \mapsto g \circ f` almost everywhere. -/
 theorem coeFn_compQuasiMeasurePreservingTop (hf : QuasiMeasurePreserving f μ ν)
     (g : Lp E ∞ ν) : compQuasiMeasurePreservingTop 𝕜 hf g =ᵐ[μ] g ∘ f :=
   AEEqFun.coeFn_compQuasiMeasurePreserving (g : β →ₘ[ν] E) hf
 
-/-- Precomposition on `L^∞` with a quasi-measure-preserving map does not increase the norm. -/
+/-- Precomposition on $`L^{\infty}` with a quasi-measure-preserving map does not increase the norm.
+-/
 theorem norm_compQuasiMeasurePreservingTop_le (hf : QuasiMeasurePreserving f μ ν)
     (g : Lp E ∞ ν) : ‖compQuasiMeasurePreservingTop 𝕜 hf g‖ ≤ ‖g‖ :=
   (norm_compQuasiMeasurePreservingTopₗ_le 𝕜 hf g).trans_eq (one_mul _)
 
-/-- If `μ.map f = C • ν` with `C ≠ 0`, possibly `C = ∞`, then precomposition on `L^∞` with `f`
-preserves the norm. -/
+/-- If {lean}`μ.map f = C • ν` with $`C \ne 0`, possibly $`C = \infty`, then precomposition on
+$`L^{\infty}` with {lean}`f` preserves the norm. -/
 theorem norm_compQuasiMeasurePreservingTop (hf : QuasiMeasurePreserving f μ ν) (hC₀ : C ≠ 0)
     (hmap : μ.map f = C • ν) (g : Lp E ∞ ν) : ‖compQuasiMeasurePreservingTop 𝕜 hf g‖ = ‖g‖ := by
   rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_ae (coeFn_compQuasiMeasurePreservingTop hf g),

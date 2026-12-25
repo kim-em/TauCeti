@@ -13,57 +13,70 @@ import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise products of `Lᵖ` functions on a product measure
+# Pointwise products of $`L^p` functions on a product measure
 
-For every exponent `p` and every continuous operation `op` with `‖op a b‖ ≤ C * ‖a‖ * ‖b‖`, such
-as a bounded bilinear map or the multiplication of a nonunital seminormed ring, the function
-`(x, y) ↦ op (f x) (g y)` built from two `Lᵖ` functions is `Lᵖ` for the product measure. The left
-measure `μ` may be arbitrary. The statements also hold when the right measure `ν` is not
-s-finite, but only trivially: Mathlib then defines `Measure.prod μ ν` to be the zero measure, so
-`MeasureTheory.Lp.prodMul` and `MeasureTheory.Lp.prodMulL` are zero. They carry content for
-s-finite `ν`.
-`MeasureTheory.eLpNorm_op_fst_snd_le` bounds the seminorm for a.e.-strongly-measurable functions,
-and `MeasureTheory.MemLp.op_fst_snd` gives membership; `MeasureTheory.eLpNorm_mul_prod_le` and
-`MeasureTheory.MemLp.mul_prod` are the multiplicative cases. `MeasureTheory.Lp.prodMul` packages the
-product as an `Lp` vector with its almost-everywhere representative and additive and scalar laws;
-the product of two indicator classes is the indicator class of the rectangle
-(`MeasureTheory.Lp.prodMul_indicatorConstLp`), and for finite measures the product of two
-constant classes is the constant class of the product (`MeasureTheory.Lp.prodMul_const`).
-The norm of `prodMul f g` is at most the product of the factor norms, with equality for
-multiplicative norms when `ν` is s-finite (`MeasureTheory.Lp.norm_prodMul`). If `ν` is s-finite and
-there are no zero divisors, the product vanishes exactly when a factor does
-(`MeasureTheory.Lp.prodMul_eq_zero_iff`). For `1 ≤ p` and a
-nonunital normed ring that is a normed space over a nontrivially normed field `𝕜` whose scalars
-associate and commute with the multiplication (`IsScalarTower 𝕜 A A` and `SMulCommClass 𝕜 A A`;
-no unit and no `NormedAlgebra` structure is needed), `MeasureTheory.Lp.prodMulL` bundles `prodMul`
+For every exponent $`p` and every continuous operation $`\operatorname{op}` with
+$`\|\operatorname{op}(a, b)\| \le C \cdot \|a\| \cdot \|b\|`, such as a bounded bilinear map or the
+multiplication of a nonunital seminormed ring, the function
+$`(x, y) \mapsto \operatorname{op}(f(x), g(y))` built from two $`L^p` functions is $`L^p` for the
+product measure. The left measure $`\mu` may be arbitrary. The statements also hold when the right
+measure $`\nu` is not s-finite, but only trivially: Mathlib then defines $`\mu \otimes \nu` to be
+the zero measure, so {forward}`MeasureTheory.Lp.prodMul` and {forward}`MeasureTheory.Lp.prodMulL`
+are zero. They carry content for s-finite $`\nu`. {forward}`MeasureTheory.eLpNorm_op_fst_snd_le`
+bounds the seminorm for a.e.-strongly-measurable functions, and
+{forward}`MeasureTheory.MemLp.op_fst_snd` gives membership;
+{forward}`MeasureTheory.eLpNorm_mul_prod_le` and {forward}`MeasureTheory.MemLp.mul_prod` are the
+multiplicative cases. {forward}`MeasureTheory.Lp.prodMul` packages the product as an
+{name}`MeasureTheory.Lp` vector with its almost-everywhere representative and additive and scalar
+laws; the product of two indicator classes is the indicator class of the rectangle
+({forward}`MeasureTheory.Lp.prodMul_indicatorConstLp`), and for finite measures the product of two
+constant classes is the constant class of the product ({forward}`MeasureTheory.Lp.prodMul_const`).
+The norm of $`\operatorname{prodMul}(f, g)` is at most the product of the factor norms, with
+equality for multiplicative norms when $`\nu` is s-finite
+({forward}`MeasureTheory.Lp.norm_prodMul`). If $`\nu` is s-finite and there are no zero divisors,
+the product vanishes exactly when a factor does ({forward}`MeasureTheory.Lp.prodMul_eq_zero_iff`).
+For $`1 \le p` and a nonunital normed ring that is a normed space over a nontrivially normed field
+$`\mathbb{k}` whose scalars associate and commute with the multiplication ({name}`IsScalarTower`
+and {name}`SMulCommClass` for $`\mathbb{k}` acting on $`A` over $`A`; no unit and no
+{name}`NormedAlgebra` structure is needed),
+{forward}`MeasureTheory.Lp.prodMulL` bundles {forward (full := MeasureTheory.Lp.prodMul)}`prodMul`
 as a bounded bilinear map of norm at most one.
 
 When the factors commute almost everywhere, the conjugate of a product is the product of the
-conjugates (`MeasureTheory.Lp.star_prodMul_of_ae_commute` and `MeasureTheory.Lp.star_prodMul`).
-For s-finite `ν` and `ξ` and arbitrary `μ` and `η`, the product kernel
-`MeasureTheory.Lp.prodKernel K L`, the `Lᵖ` class on `(μ ⊗ ξ) ⊗ (ν ⊗ η)` represented by
-`((x, z), (y, w)) ↦ K (x, y) * L (z, w)` (`MeasureTheory.Lp.coeFn_prodKernel`), is `prodMul K L`
-regrouped by `Equiv.prodProdProdComm`; over a commutative ring a product of two product vectors is
-the product kernel of the regrouped products (`MeasureTheory.Lp.prodMul_prodMul_eq_prodKernel`). Its
-norm is at most `‖K‖ * ‖L‖` (`MeasureTheory.Lp.norm_prodKernel_le`), with equality when the norm is
-multiplicative (`MeasureTheory.Lp.norm_prodKernel`). The product kernel vanishes exactly when one
-kernel does if there are no zero divisors (`MeasureTheory.Lp.prodKernel_eq_zero_iff`). Conjugation
-acts factorwise over commutative star rings (`MeasureTheory.Lp.star_prodKernel`).
+conjugates ({forward}`MeasureTheory.Lp.star_prodMul_of_ae_commute` and
+{forward}`MeasureTheory.Lp.star_prodMul`). For s-finite $`\nu` and $`\xi` and arbitrary $`\mu` and
+$`\eta`, the product kernel $`\operatorname{prodKernel}(K, L)`, the $`L^p` class on
+$`(\mu \otimes \xi) \otimes (\nu \otimes \eta)` represented by
+$`((x, z), (y, w)) \mapsto K(x, y) \cdot L(z, w)` ({forward}`MeasureTheory.Lp.coeFn_prodKernel`), is
+$`\operatorname{prodMul}(K, L)` regrouped by {name}`Equiv.prodProdProdComm`; over a commutative ring
+a product of two product vectors is the product kernel of the regrouped products
+({forward}`MeasureTheory.Lp.prodMul_prodMul_eq_prodKernel`). Its norm is at most
+$`\|K\| \cdot \|L\|` ({forward}`MeasureTheory.Lp.norm_prodKernel_le`), with equality when the norm
+is multiplicative ({forward}`MeasureTheory.Lp.norm_prodKernel`). The product kernel vanishes exactly
+when one kernel does if there are no zero divisors
+({forward}`MeasureTheory.Lp.prodKernel_eq_zero_iff`). Conjugation acts factorwise over commutative
+star rings ({forward}`MeasureTheory.Lp.star_prodKernel`).
 
-For s-finite measures and Hölder exponents `p` and `q` with `1 / p + 1 / q = 1`,
-`MeasureTheory.Lp.integrable_mul_comp_swap` shows that `(x, y) ↦ K₁ (x, y) * K₂ (y, x)` is
-integrable for `K₁ ∈ Lᵖ(μ ⊗ ν)` and `K₂ ∈ L^q(ν ⊗ μ)`.
+For s-finite measures and Hölder exponents $`p` and $`q` with $`1 / p + 1 / q = 1`,
+{forward}`MeasureTheory.Lp.integrable_mul_comp_swap` shows that
+$`(x, y) \mapsto K_1(x, y) \cdot K_2(y, x)` is integrable for $`K_1 \in L^p(\mu \otimes \nu)` and
+$`K_2 \in L^q(\nu \otimes \mu)`.
 
 The norm need only be submultiplicative. Scalars acting on the left factor must associate with the
 multiplication, and scalars acting on the right factor must commute with it.
 
 ## References
 
-* `MeasureTheory.Lp.prodKernel`, `MeasureTheory.Lp.coeFn_prodKernel`,
-  `MeasureTheory.Lp.star_prodMul`, `MeasureTheory.Lp.prodMul_prodMul_eq_prodKernel` and
-  `MeasureTheory.Lp.norm_prodKernel` are adapted from TauCetiProject/TauCeti#50819 by sqrt-of-2.
+* {forward}`MeasureTheory.Lp.prodKernel`, {forward}`MeasureTheory.Lp.coeFn_prodKernel`,
+  {forward}`MeasureTheory.Lp.star_prodMul`,
+  {forward}`MeasureTheory.Lp.prodMul_prodMul_eq_prodKernel` and
+  {forward}`MeasureTheory.Lp.norm_prodKernel` are adapted from TauCetiProject/TauCeti#50819 by
+  sqrt-of-2.
 -/
 
 public section
@@ -80,11 +93,12 @@ section Op
 
 variable {E F G : Type*} [SeminormedAddGroup E] [SeminormedAddGroup F] [SeminormedAddGroup G]
 
-/-- The `Lᵖ` seminorm of `(x, y) ↦ op (f x) (g y)` on a product measure is at most
-`c * ‖f‖ₚ * ‖g‖ₚ` for a continuous operation `op` with `‖op a b‖ ≤ c * ‖a‖ * ‖b‖`, such as a
-bounded bilinear map (with `c = ‖B‖₊`, by `ContinuousLinearMap.le_opNorm₂`). This holds for every
-exponent and without finiteness assumptions on `μ`. When `ν` is not s-finite, `μ.prod ν` is the
-zero measure and the left side vanishes. -/
+/-- The $`L^p` seminorm of $`(x, y) \mapsto \operatorname{op}(f(x), g(y))` on a product measure is
+at most $`c \cdot \|f\|_p \cdot \|g\|_p` for a continuous operation {lean}`op` with
+{lean}`∀ a b, ‖op a b‖ ≤ c * ‖a‖ * ‖b‖`, such as a bounded bilinear map (with $`c = \|B\|_+`, by
+{name}`ContinuousLinearMap.le_opNorm₂`). This holds for every exponent and without finiteness
+assumptions on {lean}`μ`. When {lean}`ν` is not s-finite, {lean}`μ.prod ν` is the zero measure and
+the left side vanishes. -/
 theorem eLpNorm_op_fst_snd_le {op : E → F → G} (hop : Continuous op.uncurry) (c : ℝ≥0)
     (hop_norm : ∀ a b, ‖op a b‖ ≤ c * ‖a‖ * ‖b‖) {f : α → E} {g : β → F}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g ν) :
@@ -113,9 +127,10 @@ theorem eLpNorm_op_fst_snd_le {op : E → F → G} (hop : Continuous op.uncurry)
       rw [TauCeti.eLpNorm_prod_smul (hfn.const_mul _) hgn, hcf,
         eLpNorm_norm_of_seminormedAddGroup _ hg]
 
-/-- The function `(x, y) ↦ op (f x) (g y)` is `Lᵖ` for the product measure `μ ⊗ ν` when `f` is
-`Lᵖ(μ)`, `g` is `Lᵖ(ν)`, and `op` is continuous with `‖op a b‖ ≤ C * ‖a‖ * ‖b‖` for some `C`,
-such as a bounded bilinear map. This is the `Lᵖ` analogue of `Integrable.op_fst_snd`. -/
+/-- The function $`(x, y) \mapsto \operatorname{op}(f(x), g(y))` is $`L^p` for the product measure
+$`\mu \otimes \nu` when {lean}`f` is $`L^p(\mu)`, {lean}`g` is $`L^p(\nu)`, and {lean}`op` is
+continuous with $`\|\operatorname{op}(a, b)\| \le C \cdot \|a\| \cdot \|b\|` for some $`C`, such as
+a bounded bilinear map. This is the $`L^p` analogue of {name}`Integrable.op_fst_snd`. -/
 theorem MemLp.op_fst_snd {op : E → F → G} (hop : Continuous op.uncurry)
     (hop_norm : ∃ C, ∀ a b, ‖op a b‖ ≤ C * ‖a‖ * ‖b‖) {f : α → E} {g : β → F}
     (hf : MemLp f p μ) (hg : MemLp g p ν) :
@@ -163,9 +178,9 @@ end Op
 
 variable [NonUnitalSeminormedRing A]
 
-/-- The `Lᵖ` seminorm of a product on a product measure is at most the product of the factor
-seminorms, for every exponent and without finiteness assumptions on `μ`. When `ν` is not s-finite,
-`μ.prod ν` is the zero measure and the left side vanishes. -/
+/-- The $`L^p` seminorm of a product on a product measure is at most the product of the factor
+seminorms, for every exponent and without finiteness assumptions on {lean}`μ`. When {lean}`ν` is not
+s-finite, {lean}`μ.prod ν` is the zero measure and the left side vanishes. -/
 theorem eLpNorm_mul_prod_le {f : α → A} {g : β → A}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g ν) :
     eLpNorm (fun z : α × β => f z.1 * g z.2) p (μ.prod ν) ≤
@@ -173,8 +188,8 @@ theorem eLpNorm_mul_prod_le {f : α → A} {g : β → A}
   simpa using eLpNorm_op_fst_snd_le continuous_mul 1
     (fun a b => by simpa only [NNReal.coe_one, one_mul] using norm_mul_le a b) hf hg
 
-/-- The pointwise product `(x, y) ↦ f x * g y` of an `Lᵖ(μ)` and an `Lᵖ(ν)` function is `Lᵖ` for
-the product measure `μ ⊗ ν`. -/
+/-- The pointwise product {lean}`fun (x, y) => f x * g y` of an $`L^p(\mu)` and an $`L^p(\nu)`
+function is $`L^p` for the product measure $`\mu \otimes \nu`. -/
 theorem MemLp.mul_prod {f : α → A} {g : β → A}
     (hf : MemLp f p μ) (hg : MemLp g p ν) :
     MemLp (fun z : α × β => f z.1 * g z.2) p (μ.prod ν) :=
@@ -188,27 +203,29 @@ section NonUnitalNormedRing
 
 variable [NonUnitalNormedRing A]
 
-/-- The pointwise product `(x, y) ↦ F x * G y` of `F : Lᵖ(μ)` and `G : Lᵖ(ν)`, as a vector of
-`Lᵖ(μ ⊗ ν)`. When `ν` is not s-finite, `μ.prod ν` is the zero measure and this is the zero
-vector. -/
+/-- The pointwise product {lean}`fun (x, y) => F x * G y` of $`F : L^p(\mu)` and $`G : L^p(\nu)`, as
+a vector of $`L^p(\mu \otimes \nu)`. When {lean}`ν` is not s-finite, {lean}`μ.prod ν` is the zero
+measure and this is the zero vector. -/
 noncomputable def prodMul (F : Lp A p μ) (G : Lp A p ν) :
     Lp A p (μ.prod ν) :=
   ((Lp.memLp F).mul_prod (Lp.memLp G)).toLp _
 
-/-- The `Lp` representative of `prodMul F G` is the pointwise product of the representatives. -/
+/-- The {name}`Lp` representative of {lean}`prodMul F G` is the pointwise product of the
+representatives. -/
 theorem coeFn_prodMul (F : Lp A p μ) (G : Lp A p ν) :
     ⇑(prodMul F G) =ᵐ[μ.prod ν] fun z : α × β => F z.1 * G z.2 :=
   MemLp.coeFn_toLp _
 
 /-- The tensor norm is at most the product of the factor norms, for every exponent and without
-finiteness assumptions on `μ`. When `ν` is not s-finite, the left side is zero. -/
+finiteness assumptions on {lean}`μ`. When {lean}`ν` is not s-finite, the left side is zero. -/
 theorem norm_prodMul_le (F : Lp A p μ) (G : Lp A p ν) : ‖prodMul F G‖ ≤ ‖F‖ * ‖G‖ := by
   rw [Lp.norm_def, eLpNorm_congr_ae (coeFn_prodMul F G)]
   have h := ENNReal.toReal_mono (by finiteness)
     (eLpNorm_mul_prod_le (Lp.aestronglyMeasurable F) (Lp.aestronglyMeasurable G))
   simpa only [ENNReal.toReal_mul, ← Lp.norm_def] using h
 
-/-- The tensor norm factors when the coefficient norm is multiplicative and `ν` is s-finite. -/
+/-- The tensor norm factors when the coefficient norm is multiplicative and {lean}`ν` is s-finite.
+-/
 @[simp] theorem norm_prodMul [NormMulClass A] [SFinite ν] (F : Lp A p μ) (G : Lp A p ν) :
     ‖prodMul F G‖ = ‖F‖ * ‖G‖ := by
   have : ENormSMulClass A A := ⟨eNorm_mul⟩
@@ -274,8 +291,8 @@ one of its factors does. -/
         Measure.ae_ae_of_ae_prod hfg
   · rintro (rfl | rfl) <;> simp
 
-/-- The product of the indicator classes of `s` and `t` with values `c` and `d` is the indicator
-class of the rectangle `s ×ˢ t` with value `c * d`. -/
+/-- The product of the indicator classes of {lean}`s` and {lean}`t` with values {lean}`c` and
+{lean}`d` is the indicator class of the rectangle {lean}`s ×ˢ t` with value $`c \cdot d`. -/
 theorem prodMul_indicatorConstLp {s : Set α} {t : Set β} (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (ht : MeasurableSet t) (hνt : ν t ≠ ∞) (c d : A) :
     prodMul (indicatorConstLp p hs hμs c) (indicatorConstLp p ht hνt d) =
@@ -288,8 +305,8 @@ theorem prodMul_indicatorConstLp {s : Set α} {t : Set β} (hs : MeasurableSet s
   rw [hz, h₁, h₂, h₃]
   by_cases hz₁ : z.1 ∈ s <;> by_cases hz₂ : z.2 ∈ t <;> simp [Set.mem_prod, hz₁, hz₂]
 
-/-- For finite measures, the product of the constant classes `c` and `d` is the constant class
-`c * d`. -/
+/-- For finite measures, the product of the constant classes {lean}`c` and {lean}`d` is the constant
+class $`c \cdot d`. -/
 @[simp]
 theorem prodMul_const [IsFiniteMeasure μ] [IsFiniteMeasure ν] (c d : A) :
     prodMul (Lp.const p μ c) (Lp.const p ν d) = Lp.const p (μ.prod ν) (c * d) := by
@@ -333,10 +350,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 A] [IsS
   [SMulCommClass 𝕜 A A] [Fact (1 ≤ p)]
 
 variable (𝕜) in
-/-- **The tensor as a bounded bilinear map.** `prodMulL 𝕜 F G = prodMul F G`, packaged so that
-either operand can be fixed: `prodMulL 𝕜 F` fixes the left factor, `(prodMulL 𝕜).flip G` the
-right. Its operator norm is at most `1`. The measure `μ` is arbitrary; when `ν` is not s-finite,
-`μ.prod ν` is the zero measure and this map is zero. -/
+/-- *The tensor as a bounded bilinear map.*
+$`\operatorname{prodMulL}(\mathbb{k}, F, G) = \operatorname{prodMul}(F, G)`, packaged so that either
+operand can be fixed: $`\operatorname{prodMulL}(\mathbb{k}, F)` fixes the left factor,
+$`\operatorname{flip}(\operatorname{prodMulL}(\mathbb{k}))(G)` the right. Its operator norm is at
+most $`1`. The measure {lean}`μ` is arbitrary; when {lean}`ν` is not s-finite, {lean}`μ.prod ν`
+is the zero measure and this map is zero. -/
 noncomputable def prodMulL :
     Lp A p μ →L[𝕜] Lp A p ν →L[𝕜] Lp A p (μ.prod ν) :=
   LinearMap.mkContinuous₂
@@ -363,8 +382,9 @@ section Swap
 
 variable [SFinite μ] [SFinite ν] {q : ℝ≥0∞} [p.HolderTriple q 1]
 
-/-- For Hölder exponents `p` and `q` with `1 / p + 1 / q = 1`, `K₁ ∈ Lᵖ(μ ⊗ ν)` and
-`K₂ ∈ L^q(ν ⊗ μ)`, the function `(x, y) ↦ K₁ (x, y) * K₂ (y, x)` is integrable on `μ ⊗ ν`. -/
+/-- For Hölder exponents {lean}`p` and {lean}`q` with $`1 / p + 1 / q = 1`,
+$`K_1 \in L^p(\mu \otimes \nu)` and $`K_2 \in L^q(\nu \otimes \mu)`, the function
+$`(x, y) \mapsto K_1(x, y) \cdot K_2(y, x)` is integrable on $`\mu \otimes \nu`. -/
 theorem integrable_mul_comp_swap (K₁ : Lp A p (μ.prod ν)) (K₂ : Lp A q (ν.prod μ)) :
     Integrable (fun z ↦ K₁ z * K₂ z.swap) (μ.prod ν) :=
   memLp_one_iff_integrable.1 <| (Lp.memLp K₁).of_bilin (· * ·) 1
@@ -378,14 +398,14 @@ section Kernel
 variable {γ δ : Type*} {mγ : MeasurableSpace γ} {mδ : MeasurableSpace δ} {ξ : Measure γ}
   {η : Measure δ} [SFinite ν] [SFinite ξ]
 
-/-- The product kernel: the `Lᵖ` class on `(μ ⊗ ξ) ⊗ (ν ⊗ η)` represented by
-`((x, z), (y, w)) ↦ K (x, y) * L (z, w)` (`coeFn_prodKernel`), with the outputs and the inputs of
-the two kernels regrouped. -/
+/-- The product kernel: the $`L^p` class on $`(\mu \otimes \xi) \otimes (\nu \otimes \eta)`
+represented by $`((x, z), (y, w)) \mapsto K(x, y) \cdot L(z, w)` ({forward}`coeFn_prodKernel`), with
+the outputs and the inputs of the two kernels regrouped. -/
 noncomputable def prodKernel (K : Lp A p (μ.prod ν)) (L : Lp A p (ξ.prod η)) :
     Lp A p ((μ.prod ξ).prod (ν.prod η)) :=
   compMeasurePreserving _ (measurePreserving_prodProdProdComm μ ξ ν η) (prodMul K L)
 
-/-- The product kernel is `prodMul K L` regrouped by `Equiv.prodProdProdComm`. -/
+/-- The product kernel is {lean}`prodMul K L` regrouped by {name}`Equiv.prodProdProdComm`. -/
 theorem prodKernel_eq_compMeasurePreserving (K : Lp A p (μ.prod ν)) (L : Lp A p (ξ.prod η)) :
     prodKernel K L =
       compMeasurePreserving _ (measurePreserving_prodProdProdComm μ ξ ν η) (prodMul K L) :=
@@ -403,7 +423,7 @@ theorem coeFn_prodKernel (K : Lp A p (μ.prod ν)) (L : Lp A p (ξ.prod η)) :
   rw [h₁]
   simpa only [Function.comp_apply, Equiv.prodProdProdComm_apply] using h₂
 
-/-- The `Lᵖ` norm of the product kernel is at most the product of the norms of the kernels. -/
+/-- The $`L^p` norm of the product kernel is at most the product of the norms of the kernels. -/
 theorem norm_prodKernel_le (K : Lp A p (μ.prod ν)) (L : Lp A p (ξ.prod η)) :
     ‖prodKernel K L‖ ≤ ‖K‖ * ‖L‖ := by
   rw [prodKernel_eq_compMeasurePreserving, norm_compMeasurePreserving]

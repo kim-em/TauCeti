@@ -9,38 +9,43 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Data.Real.Truncation
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated moments and norm cutoffs
 
-Truncating an almost everywhere measurable real variable at any real level gives a function
-in every `Lp` space of a finite measure (`AEMeasurable.memLp_truncate_comp`).
+Truncating an almost everywhere measurable real variable at any real level gives a function in every
+{name (full := MeasureTheory.Lp)}`Lp` space of a finite measure
+({forward}`AEMeasurable.memLp_truncate_comp`).
 
-For a real square-integrable function `X` and a level `ε`, the truncated square
-`X ^ 2 𝟙{ε ≤ |X|}` is integrable (`MeasureTheory.MemLp.integrable_indicator_sq`), and on a
-probability space the second moment splits as `E[X²] ≤ ε² + E[X²; ε ≤ |X|]`
-(`MeasureTheory.MemLp.integral_sq_le_sq_add_integral_indicator`). The truncated second moment is
-the quantity in the Lindeberg condition of the central limit theorem, and the split is how that
-condition controls each individual variance. Only almost-everywhere measurability is used, through
-`Integrable.indicator₀`.
+For a real square-integrable function $`X` and a level $`\varepsilon`, the truncated square
+$`X^2 \mathbb{1}\{\varepsilon \le |X|\}` is integrable
+({forward}`MeasureTheory.MemLp.integrable_indicator_sq`), and on a probability space the second
+moment splits as $`E[X^2] \le \varepsilon^2 + E[X^2; \varepsilon \le |X|]`
+({forward}`MeasureTheory.MemLp.integral_sq_le_sq_add_integral_indicator`). The truncated second
+moment is the quantity in the Lindeberg condition of the central limit theorem, and the split is how
+that condition controls each individual variance. Only almost-everywhere measurability is used,
+through {name (full := MeasureTheory.Integrable.indicator₀)}`Integrable.indicator₀`.
 
-For functions in `Lᵖ`, with finite positive `p` and values in a seminormed group, cutting off
-values above increasing real norm levels makes the integral of the `p`-th power of the error
-norm tend to zero. This supplies bounded approximations without requiring the underlying measure
-to be finite. For `p = 2` this says that the discarded second absolute moment
-`E[‖X‖²; R < ‖X‖]` tends to zero as the cutoff `R` tends to infinity
-(`MeasureTheory.MemLp.tendsto_integral_indicator_norm_sq`). The cut-off function is bounded by
-the level itself (`TauCeti.norm_indicator_setOf_norm_le_le`), and is measurable when the original
-function is (`Measurable.indicator_setOf_norm_le`).
+For functions in $`L^p`, with finite positive $`p` and values in a seminormed group, cutting off
+values above increasing real norm levels makes the integral of the $`p`-th power of the error norm
+tend to zero. This supplies bounded approximations without requiring the underlying measure to be
+finite. For $`p = 2` this says that the discarded second absolute moment $`E[\|X\|^2; R < \|X\|]`
+tends to zero as the cutoff $`R` tends to infinity
+({forward}`MeasureTheory.MemLp.tendsto_integral_indicator_norm_sq`). The cut-off function is bounded
+by the level itself ({forward}`TauCeti.norm_indicator_setOf_norm_le_le`), and is measurable when the
+original function is ({forward}`Measurable.indicator_setOf_norm_le`).
 
 The integral of a norm cutoff also tends to the original integral for any integrable function
-(`MeasureTheory.Integrable.tendsto_integral_ite_norm_le`). For a function of integral zero with
-a finite absolute moment of order `k + 1`, the integral of its cutoff at a level `r > 0` has norm
-at most that moment divided by `r ^ k`, for an arbitrary measure
-(`MeasureTheory.MemLp.norm_integral_indicator_setOf_norm_le_le_of_integral_eq_zero`). Hence
-weights that are small compared with `r ^ k` still send it to zero, with no sign condition on
-the weights or cutoffs
-(`MeasureTheory.MemLp.tendsto_mul_norm_integral_indicator_setOf_norm_le_nhds_zero`).
+({forward}`MeasureTheory.Integrable.tendsto_integral_ite_norm_le`). For a function of integral zero
+with a finite absolute moment of order $`k + 1`, the integral of its cutoff at a level $`r > 0` has
+norm at most that moment divided by $`r^k`, for an arbitrary measure
+({forward}`MeasureTheory.MemLp.norm_integral_indicator_setOf_norm_le_le_of_integral_eq_zero`). Hence
+weights that are small compared with $`r^k` still send it to zero, with no sign condition on the
+weights or cutoffs
+({forward}`MeasureTheory.MemLp.tendsto_mul_norm_integral_indicator_setOf_norm_le_nhds_zero`).
 -/
 
 public section
@@ -50,7 +55,8 @@ open scoped ENNReal Topology NNReal
 
 namespace TauCeti
 
-/-- Keeping a function only where its norm is at most `R ≥ 0` gives values of norm at most `R`. -/
+/-- Keeping a function only where its norm is at most $`R \ge 0` gives values of norm at most
+{lean}`R`. -/
 theorem norm_indicator_setOf_norm_le_le {α E : Type*} [SeminormedAddGroup E] (f : α → E)
     {R : ℝ} (hR : 0 ≤ R) (a : α) : ‖{x | ‖f x‖ ≤ R}.indicator f a‖ ≤ R := by
   by_cases h : ‖f a‖ ≤ R <;> simp [indicator, h, hR]
@@ -61,14 +67,16 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : Ω → ℝ}
 
-/-- The truncated square `X ^ 2 𝟙{ε ≤ |X|}` of a square-integrable function is integrable. -/
+/-- The truncated square $`X^2 \mathbb{1}\{\varepsilon \le |X|\}` of a square-integrable function is
+integrable. -/
 theorem MemLp.integrable_indicator_sq (hX : MemLp X 2 P) (ε : ℝ) :
     Integrable ({ω | ε ≤ |X ω|}.indicator fun ω ↦ X ω ^ 2) P :=
   hX.integrable_sq.indicator₀
     (nullMeasurableSet_le aemeasurable_const
       (continuous_abs.measurable.comp_aemeasurable hX.aestronglyMeasurable.aemeasurable))
 
-/-- Splitting the second moment at level `ε`: `E[X²] ≤ ε² + E[X²; ε ≤ |X|]`. -/
+/-- Splitting the second moment at level {lean}`ε`:
+$`E[X^2] \le \varepsilon^2 + E[X^2; \varepsilon \le |X|]`. -/
 theorem MemLp.integral_sq_le_sq_add_integral_indicator [IsProbabilityMeasure P]
     (hX : MemLp X 2 P) (ε : ℝ) :
     ∫ ω, X ω ^ 2 ∂P ≤ ε ^ 2 + ∫ ω, ({ω | ε ≤ |X ω|}.indicator fun ω ↦ X ω ^ 2) ω ∂P := by
@@ -96,7 +104,7 @@ theorem AEStronglyMeasurable.ite_norm_le
   exact (hf.indicator₀ (hf.norm.nullMeasurableSet_le aestronglyMeasurable_const)).congr
     (Filter.Eventually.of_forall fun x ↦ Set.indicator_apply _ _ x)
 
-/-- Keeping a measurable function only where its norm is at most a real level `R` gives a
+/-- Keeping a measurable function only where its norm is at most a real level {lean}`R` gives a
 measurable function. -/
 theorem _root_.Measurable.indicator_setOf_norm_le
     {E : Type*} [SeminormedAddGroup E] [MeasurableSpace E] [OpensMeasurableSpace E] {f : Ω → E}
@@ -118,7 +126,7 @@ theorem Integrable.tendsto_integral_ite_norm_le
     filter_upwards [Filter.eventually_ge_atTop ‖f x‖] with R hR
     simp [hR]
 
-/-- Cutting off an `Lᵖ` function at a real norm level preserves `Lᵖ` membership,
+/-- Cutting off an $`L^p` function at a real norm level preserves $`L^p` membership,
 including for infinite measures and arbitrary exponents. -/
 theorem MemLp.ite_norm_le
     {E : Type*} [SeminormedAddCommGroup E] {p : ℝ≥0∞} {f : Ω → E}
@@ -127,9 +135,9 @@ theorem MemLp.ite_norm_le
   apply hf.of_le_eNorm (hf.aestronglyMeasurable.ite_norm_le R)
   exact Filter.Eventually.of_forall fun x ↦ by split_ifs <;> simp
 
-/-- Cutting off an `Lᵖ` function above increasing real norm levels gives errors whose
-`p`-th norm-power integrals tend to zero, for finite positive `p`. No finiteness assumption
-on the measure is needed. -/
+/-- Cutting off an $`L^p` function above increasing real norm levels gives errors whose {lean}`p`-th
+norm-power integrals tend to zero, for finite positive {lean}`p`. No finiteness assumption on the
+measure is needed. -/
 theorem MemLp.tendsto_lintegral_eNorm_ite_sub_rpow
     {E : Type*} [SeminormedAddCommGroup E] {p : ℝ≥0∞} {f : Ω → E}
     (hf : MemLp f p P) (hp0 : p ≠ 0) (hp : p ≠ ∞) :
@@ -155,8 +163,8 @@ theorem MemLp.tendsto_lintegral_eNorm_ite_sub_rpow
     (Filter.Eventually.of_forall fun R ↦ Filter.Eventually.of_forall (hdom R))
     hfinite.ne (Filter.Eventually.of_forall hlim)
 
-/-- The Bochner integral of the `p`-th power of the norm error from a norm cutoff
-converges to zero for finite positive `p`, on an arbitrary measure space. -/
+/-- The Bochner integral of the {lean}`p`-th power of the norm error from a norm cutoff
+converges to zero for finite positive {lean}`p`, on an arbitrary measure space. -/
 theorem MemLp.tendsto_integral_norm_ite_sub_rpow
     {E : Type*} [SeminormedAddCommGroup E] {p : ℝ≥0∞} {f : Ω → E}
     (hf : MemLp f p P) (hp0 : p ≠ 0) (hp : p ≠ ∞) :
@@ -188,7 +196,7 @@ theorem MemLp.tendsto_integral_indicator_norm_sq {E : Type*} [SeminormedAddCommG
   by_cases h : ‖X ω‖ ≤ R <;> simp [h, not_lt.mpr, not_le.mp]
 
 /-- For a centered variable, the norm of its truncated mean is bounded by the absolute
-moment of order `k+1` divided by the `k`-th power of the cutoff. The measure may be infinite.
+moment of order $`k+1` divided by the {lean}`k`-th power of the cutoff. The measure may be infinite.
 If the original variable is nonintegrable, the retained part is nonintegrable as well,
 and its Bochner integral is zero by convention. -/
 theorem MemLp.norm_integral_indicator_setOf_norm_le_le_of_integral_eq_zero
@@ -224,9 +232,9 @@ theorem MemLp.norm_integral_indicator_setOf_norm_le_le_of_integral_eq_zero
     rw [integral_undef hretained, norm_zero]
     exact div_nonneg (integral_nonneg fun _ ↦ by positivity) (pow_nonneg hr.le _)
 
-/-- The weighted truncated mean tends to zero when the weight divided by the
-cutoff to the power `k` tends to zero and the centered variable has moment `k + 1`. The cutoffs
-and weights are arbitrary real families: a nonpositive cutoff keeps only zero values. -/
+/-- The weighted truncated mean tends to zero when the weight divided by the cutoff to the power
+{lean}`k` tends to zero and the centered variable has moment $`k + 1`. The cutoffs and weights are
+arbitrary real families: a nonpositive cutoff keeps only zero values. -/
 theorem MemLp.tendsto_mul_norm_integral_indicator_setOf_norm_le_nhds_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : Ω → E}
     {k : ℕ} (hf : MemLp f (↑(k + 1 : ℕ)) P)
@@ -259,8 +267,8 @@ end MeasureTheory
 
 open MeasureTheory
 
-/-- The truncation `Real.truncate c ∘ X` of an almost everywhere measurable variable is in every
-`Lp` space of a finite measure, in particular it is integrable and square-integrable. -/
+/-- The truncation {lean}`Real.truncate c ∘ X` of an almost everywhere measurable variable is in
+every {name}`Lp` space of a finite measure, in particular it is integrable and square-integrable. -/
 theorem AEMeasurable.memLp_truncate_comp {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : AEMeasurable X μ) (c : ℝ) (p : ℝ≥0∞) :
     MemLp (fun ω ↦ Real.truncate c (X ω)) p μ := by

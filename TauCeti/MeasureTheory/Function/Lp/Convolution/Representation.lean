@@ -10,22 +10,24 @@ public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Sequential
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Topology.ContinuousMap.CocompactMap
 
+set_option doc.verso true
+
 /-!
 # Representing translation-invariant scalar L¹ operators by measures
 
-Every bounded translation-invariant scalar `L¹` operator on a finite-dimensional real normed
+Every bounded translation-invariant scalar $`L^1` operator on a finite-dimensional real normed
 space agrees, on integrable continuous functions vanishing at infinity, with convolution by a
 single finite scalar measure. The measure has regular variation at most the operator norm.
 The measure and its variation bound are chosen before the test function.
 
-Apply the operator to a contractive approximate identity, extract a common weak-* subsequence,
-and identify its pointwise convolution limit with its strong `L¹` limit. Scalars may be real or
+Apply the operator to a contractive approximate identity, extract a common weak-\* subsequence,
+and identify its pointwise convolution limit with its strong $`L^1` limit. Scalars may be real or
 complex. This gives a measure representation on a dense class without requiring point values
-of the operator on arbitrary `L¹` equivalence classes.
+of the operator on arbitrary $`L^1` equivalence classes.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -40,7 +42,7 @@ variable {E 𝕜 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [RCLike 𝕜]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- A bounded translation-invariant scalar `L¹` operator is convolution by one finite scalar
+/-- A bounded translation-invariant scalar $`L^1` operator is convolution by one finite scalar
 measure on every integrable continuous input vanishing at infinity. Its total variation is
 at most the operator norm. -/
 theorem exists_vectorMeasure_convolution_eq

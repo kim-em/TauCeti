@@ -13,25 +13,30 @@ import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partial integrals over finite product measures in `Lᵖ`
+# Partial integrals over finite product measures in $`L^p`
 
-For a function `T` on a finite product of probability spaces, integrating out every coordinate but
-the `i`-th gives the function `a ↦ ∫ y, T (Function.update y i a)`. For integrable `T` it is,
-almost everywhere, a version of the conditional expectation of `T` given the `i`-th coordinate.
-This file shows that for `1 ≤ p` it is in `Lᵖ` when `T` is, for finite factors: it is the family
-of component integrals of the mixture of the refreshed product laws, which is a finite multiple
-of the product measure (`TauCeti.map_update_prod_pi`).
+For a function $`T` on a finite product of probability spaces, integrating out every coordinate but
+the $`i`-th gives the function $`a \mapsto \int T(\operatorname{update}(y, i, a))\,dy`. For
+integrable $`T` it is, almost everywhere, a version of the conditional expectation of $`T` given
+the $`i`-th coordinate. This file shows that for $`1 \le p` it is in $`L^p` when $`T` is, for
+finite factors: it is the family of component integrals of the mixture of the refreshed product
+laws, which is a finite multiple of the product measure ({name}`TauCeti.map_update_prod_pi`).
 
 ## Main results
 
-* `TauCeti.memLp_comp_eval`: a function of one coordinate is in `Lᵖ` of a product of σ-finite
-  measures, finite off that coordinate, when it is in `Lᵖ` of that coordinate's factor.
-* `TauCeti.memLp_integral_update`: for `1 ≤ p`, the partial integral of a function in `Lᵖ`, as a
-  function of the remaining coordinate, is in `Lᵖ`; `TauCeti.memLp_integral_finCons` is the form
-  for the zeroth coordinate written with `Fin.cons`, adapted from B. Braams, `lean-CKSD`
-  (<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Asymptotics/UStatistics/Projection.lean`.
+* {forward}`TauCeti.memLp_comp_eval`: a function of one coordinate is in $`L^p` of a product of
+  σ-finite measures, finite off that coordinate, when it is in $`L^p` of that coordinate's factor.
+* {forward}`TauCeti.memLp_integral_update`: for $`1 \le p`, the partial integral of a function in
+  $`L^p`, as a function of the remaining coordinate, is in $`L^p`;
+  {forward}`TauCeti.memLp_integral_finCons` is the form for the zeroth coordinate written with
+  {name}`Fin.cons`, adapted from B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+  ({url}`https://github.com/bjbraams/lean-CKSD`), file
+  [CKSD/Asymptotics/UStatistics/Projection.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/UStatistics/Projection.lean).
 -/
 
 public section
@@ -44,9 +49,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
 
 omit [DecidableEq ι] in
-/-- A function of one coordinate, `x ↦ f (xᵢ)`, is in `Lᵖ` of a product of σ-finite measures
-whose factors other than the `i`-th are finite when `f` is in `Lᵖ` of the `i`-th factor; this is
-the `Lᵖ` form of `MeasureTheory.integrable_comp_eval`. -/
+/-- A function of one coordinate, $`x \mapsto f (x_i)`, is in $`L^p` of a product of σ-finite
+measures whose factors other than the {lean}`i`-th are finite when {lean}`f` is in $`L^p` of the
+{lean}`i`-th factor; this is the $`L^p` form of {name}`MeasureTheory.integrable_comp_eval`. -/
 theorem memLp_comp_eval (P : ∀ i, Measure (α i)) [∀ i, SigmaFinite (P i)] {i : ι}
     (hfin : ∀ j, j ≠ i → IsFiniteMeasure (P j)) {ε : Type*} [TopologicalSpace ε]
     [ContinuousENorm ε] {p : ℝ≥0∞} {f : α i → ε} (hf : MemLp f p (P i)) :
@@ -57,10 +62,10 @@ theorem memLp_comp_eval (P : ∀ i, Measure (α i)) [∀ i, SigmaFinite (P i)] {
   exact hf.smul_measure (ENNReal.prod_ne_top fun j hj ↦
     (hfin j (Finset.ne_of_mem_erase hj)).measure_univ_lt_top.ne)
 
-/-- For `1 ≤ p`, the partial integral `a ↦ ∫ y, T (update y i a)` of a function `T` in `Lᵖ` of a
-product of finite measures is in `Lᵖ` of the `i`-th factor. When every factor is a probability
-measure, so that the coordinates are independent, it is almost everywhere a version of
-`a ↦ E(T | Xᵢ = a)`. -/
+/-- For $`1 \le p`, the partial integral {lean}`fun a ↦ ∫ y, T (update y i a) ∂(Measure.pi P)` of a
+function {lean}`T` in $`L^p` of a product of finite measures is in $`L^p` of the {lean}`i`-th
+factor. When every factor is a probability measure, so that the coordinates are independent, it is
+almost everywhere a version of $`a \mapsto E(T | X_i = a)`. -/
 theorem memLp_integral_update {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (P : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure (P i)] {p : ℝ≥0∞} (hp : 1 ≤ p)
     {T : (∀ i, α i) → E} (hT : MemLp T p (Measure.pi P)) (i : ι) :
@@ -87,9 +92,10 @@ theorem memLp_integral_update {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     hTb.aestronglyMeasurable] with a ha
   exact integral_map (hga a).aemeasurable ha
 
-/-- For `1 ≤ p`, the partial integral `a ↦ ∫ w, T (Fin.cons a w)` over all coordinates but the
-zeroth of a function `T` in `Lᵖ` of a product of finite measures is in `Lᵖ` of the zeroth
-factor. -/
+/-- For $`1 \le p`, the partial integral
+{lean}`fun a ↦ ∫ w, T (Fin.cons a w) ∂(Measure.pi fun i : Fin n ↦ P i.succ)` over all coordinates
+but the zeroth of a function {lean}`T` in $`L^p` of a product of finite measures is in $`L^p` of the
+zeroth factor. -/
 theorem memLp_integral_finCons {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
     {α : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (α i)] (P : ∀ i, Measure (α i))
     [∀ i, IsFiniteMeasure (P i)] {p : ℝ≥0∞} (hp : 1 ≤ p)

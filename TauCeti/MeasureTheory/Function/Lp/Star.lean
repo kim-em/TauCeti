@@ -11,31 +11,37 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.Topology.Algebra.Module.Star
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The star operation on `Lp`
+# The star operation on {name}`MeasureTheory.Lp`
 
-Mathlib equips `Lp R p μ` with the pointwise involution `star` when `R` is a normed star group.
-This file records that this involution is additive, isometric and, over a star module,
-conjugate-linear, and that it is composition with the conjugate-linear map `starL`
-(`MeasureTheory.Lp.starL_compLp`). Thus `Lp R p μ` is a star additive monoid and a star module for
-every exponent `p`, and a normed star group for `1 ≤ p`. Over `ℂ` the involution is pointwise
-complex conjugation of classes of functions; these laws are part of the C⋆-algebra structure of
-`L∞`. The star of an indicator class is the indicator class of the starred value
-(`MeasureTheory.Lp.star_indicatorConstLp`), and likewise for a constant class
-(`MeasureTheory.Lp.star_const`).
-Over any `RCLike` field, a class almost everywhere equal to a real-valued function is fixed by
-`star` (`MeasureTheory.Lp.star_eq_self_of_ae_eq_ofReal`), and for `1 ≤ p` pointwise real part and
-scalar inclusion identify `selfAdjoint (Lp 𝕜 p μ)` `ℝ`-linearly and isometrically with `Lp ℝ p μ`
-(`MeasureTheory.Lp.selfAdjointLinearIsometryEquiv`).
-`star` (`MeasureTheory.Lp.star_eq_self_of_ae_eq_ofReal`).
+Mathlib equips $`\operatorname{Lp}(R, p, \mu)` with the pointwise involution {name}`star` when $`R`
+is a normed star group. This file records that this involution is additive, isometric and, over a
+star module, conjugate-linear, and that it is composition with the conjugate-linear map
+{name}`starL` ({forward}`MeasureTheory.Lp.starL_compLp`). Thus $`\operatorname{Lp}(R, p, \mu)` is a
+star additive monoid and a star module for every exponent $`p`, and a normed star group for
+$`1 \le p`. Over $`\mathbb{C}` the involution is pointwise complex conjugation of classes of
+functions; these laws are part of the C⋆-algebra structure of $`L^\infty`. The star of an indicator
+class is the indicator class of the starred value
+({forward}`MeasureTheory.Lp.star_indicatorConstLp`), and likewise for a constant class
+({forward}`MeasureTheory.Lp.star_const`). Over any {name}`RCLike` field, a class almost everywhere
+equal to a real-valued function is fixed by {name}`star`
+({forward}`MeasureTheory.Lp.star_eq_self_of_ae_eq_ofReal`), and for $`1 \le p` pointwise real part
+and scalar inclusion identify $`\operatorname{selfAdjoint}(\operatorname{Lp}(\mathbb{k}, p, \mu))`
+$`\mathbb{R}`-linearly and isometrically with {forward_lean (ns := MeasureTheory.Lp)}`Lp ℝ p μ`
+({forward}`MeasureTheory.Lp.selfAdjointLinearIsometryEquiv`). {name}`star`
+({forward}`MeasureTheory.Lp.star_eq_self_of_ae_eq_ofReal`).
 
-In addition, over any seminormed ring `𝕜` with a norm-preserving additive star involution, acting
-on a seminormed `𝕜`-module `E` with `‖c • x‖ = ‖c‖ * ‖x‖` (for instance a normed space over a
-normed field, or a quaternionic module), pointwise scalar multiplication by `star ∘ f` preserves
-`MemLp` membership whenever `u : α → E` is almost-everywhere strongly measurable, without requiring
-any measurability hypothesis on `f` (`MeasureTheory.memLp_star_smul_of_memLp`,
-`MeasureTheory.memLp_star_smul_iff`).
+In addition, over any seminormed ring $`\mathbb{k}` with a norm-preserving additive star involution,
+acting on a seminormed $`\mathbb{k}`-module $`E` with $`\|c \cdot x\| = \|c\| \cdot \|x\|` (for
+instance a normed space over a normed field, or a quaternionic module), pointwise scalar
+multiplication by $`\operatorname{star} \circ f` preserves {name}`MeasureTheory.MemLp` membership
+whenever $`u : \alpha \to E` is almost-everywhere strongly measurable, without requiring any
+measurability hypothesis on $`f` ({forward}`MeasureTheory.memLp_star_smul_of_memLp`,
+{forward}`MeasureTheory.memLp_star_smul_iff`).
 -/
 
 public section
@@ -69,8 +75,8 @@ instance instStarModule [NormedRing 𝕜] [Star 𝕜] [Module 𝕜 R] [IsBounded
       coeFn_star f] with x h₁ h₂ h₃ h₄
     simp only [h₁, h₂, h₃, h₄, Pi.star_apply, Pi.smul_apply, star_smul]
 
-/-- Applying the conjugate-linear map `starL` to the values of an `Lᵖ` class is the pointwise
-involution `star`. -/
+/-- Applying the conjugate-linear map {name}`starL` to the values of an $`L^p` class is the
+pointwise involution {name}`star`. -/
 @[simp]
 theorem starL_compLp [NontriviallyNormedField 𝕜] [StarRing 𝕜]
     [RingHomIsometric (starRingEnd 𝕜)] [NormedSpace 𝕜 R] [StarModule 𝕜 R] (f : Lp R p μ) :
@@ -80,7 +86,7 @@ theorem starL_compLp [NontriviallyNormedField 𝕜] [StarRing 𝕜]
     with x h₁ h₂
   simp [h₁, h₂]
 
-/-- A class almost everywhere equal to a real-valued function is real: `star f = f`. -/
+/-- A class almost everywhere equal to a real-valued function is real: {lean}`star f = f`. -/
 theorem star_eq_self_of_ae_eq_ofReal [RCLike 𝕜] {f : Lp 𝕜 p μ} {u : α → ℝ}
     (hf : f =ᵐ[μ] fun x ↦ (u x : 𝕜)) : star f = f := by
   ext
@@ -110,23 +116,23 @@ section SelfAdjoint
 variable {α 𝕜 : Type*} {m : MeasurableSpace α} [RCLike 𝕜]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- `Lp.ofRealLI` is fixed by the pointwise `star` involution. -/
+/-- {name}`Lp.ofRealLI` is fixed by the pointwise {name}`star` involution. -/
 @[simp]
 theorem star_ofRealLI (f : Lp ℝ p μ) : star (ofRealLI 𝕜 p μ f) = ofRealLI 𝕜 p μ f :=
   star_eq_self_of_ae_eq_ofReal (coeFn_ofRealLI f)
 
-/-- Every real `Lᵖ` class is self-adjoint when embedded in `Lp 𝕜 p μ`. -/
+/-- Every real $`L^p` class is self-adjoint when embedded in {lean}`Lp 𝕜 p μ`. -/
 theorem isSelfAdjoint_ofRealLI (f : Lp ℝ p μ) : IsSelfAdjoint (ofRealLI 𝕜 p μ f) :=
   star_ofRealLI f
 
-/-- Taking the real part of `star f` recovers the real part of `f`. -/
+/-- Taking the real part of {lean}`star f` recovers the real part of {lean}`f`. -/
 @[simp]
 theorem reCLM_star (f : Lp 𝕜 p μ) : reCLM 𝕜 p μ (star f) = reCLM 𝕜 p μ f := by
   refine Lp.ext ?_
   filter_upwards [coeFn_reCLM (star f), coeFn_star f, coeFn_reCLM f] with x h₁ h₂ h₃
   simp [h₁, h₂, h₃]
 
-/-- Taking the imaginary part of `star f` negates the imaginary part of `f`. -/
+/-- Taking the imaginary part of {lean}`star f` negates the imaginary part of {lean}`f`. -/
 @[simp]
 theorem imCLM_star (f : Lp 𝕜 p μ) : imCLM 𝕜 p μ (star f) = -imCLM 𝕜 p μ f := by
   refine Lp.ext ?_
@@ -135,7 +141,8 @@ theorem imCLM_star (f : Lp 𝕜 p μ) : imCLM 𝕜 p μ (star f) = -imCLM 𝕜 p
   rw [h₃, Pi.neg_apply, h₄]
   simp [h₁, h₂]
 
-/-- Every self-adjoint class in `Lp 𝕜 p μ` is the image of its real part under `Lp.ofRealLI`. -/
+/-- Every self-adjoint class in {lean}`Lp 𝕜 p μ` is the image of its real part under
+{name}`Lp.ofRealLI`. -/
 theorem ofRealLI_reCLM_of_mem_selfAdjoint (f : selfAdjoint (Lp 𝕜 p μ)) :
     ofRealLI 𝕜 p μ (reCLM 𝕜 p μ f.val) = f.val := by
   have hstar : (star f.val : Lp 𝕜 p μ) =ᵐ[μ] f.val := by rw [f.property.star_eq]
@@ -146,8 +153,8 @@ theorem ofRealLI_reCLM_of_mem_selfAdjoint (f : selfAdjoint (Lp 𝕜 p μ)) :
   exact RCLike.conj_eq_iff_re.mp ((h₃.symm.trans h₄ : star (f.val x) = f.val x))
 
 variable (𝕜 p μ) in
-/-- Pointwise real part and scalar inclusion identify `selfAdjoint (Lp 𝕜 p μ)` `ℝ`-linearly and
-isometrically with `Lp ℝ p μ`. -/
+/-- Pointwise real part and scalar inclusion identify {lean}`selfAdjoint (Lp 𝕜 p μ)`
+$`\mathbb{R}`-linearly and isometrically with {lean}`Lp ℝ p μ`. -/
 def selfAdjointLinearIsometryEquiv : selfAdjoint (Lp 𝕜 p μ) ≃ₗᵢ[ℝ] Lp ℝ p μ where
   toFun f := reCLM 𝕜 p μ f.val
   invFun f := ⟨ofRealLI 𝕜 p μ f, isSelfAdjoint_ofRealLI f⟩
@@ -160,12 +167,13 @@ def selfAdjointLinearIsometryEquiv : selfAdjoint (Lp 𝕜 p μ) ≃ₗᵢ[ℝ] L
     rw [ofRealLI_reCLM_of_mem_selfAdjoint f] at h
     exact h.symm
 
-/-- `selfAdjointLinearIsometryEquiv` applies `reCLM` to the underlying `Lᵖ` class. -/
+/-- {name}`selfAdjointLinearIsometryEquiv` applies {name}`reCLM` to the underlying $`L^p` class. -/
 theorem selfAdjointLinearIsometryEquiv_apply (f : selfAdjoint (Lp 𝕜 p μ)) :
     selfAdjointLinearIsometryEquiv 𝕜 p μ f = reCLM 𝕜 p μ f.val :=
   (rfl)
 
-/-- The inverse of `selfAdjointLinearIsometryEquiv` embeds `Lp ℝ p μ` via `ofRealLI`. -/
+/-- The inverse of {name}`selfAdjointLinearIsometryEquiv` embeds {lean}`Lp ℝ p μ` via
+{name}`ofRealLI`. -/
 @[simp]
 theorem coe_selfAdjointLinearIsometryEquiv_symm_apply (f : Lp ℝ p μ) :
     ((selfAdjointLinearIsometryEquiv 𝕜 p μ).symm f : Lp 𝕜 p μ) = ofRealLI 𝕜 p μ f :=
@@ -183,10 +191,11 @@ variable {𝕜 E : Type*} [SeminormedRing 𝕜] [StarAddMonoid 𝕜] [NormedStar
   [SeminormedAddCommGroup E] [Module 𝕜 E] [NormSMulClass 𝕜 E] {α : Type*} [MeasurableSpace α]
   {μ : Measure α}
 
-/-- Over a seminormed ring `𝕜` with a norm-preserving additive star involution, acting on a
-seminormed module `E` with `‖c • x‖ = ‖c‖ * ‖x‖`, if `u : α → E` is almost-everywhere strongly
-measurable and `t ↦ f t • u t` belongs to `MemLp · p μ`, then `t ↦ star (f t) • u t` also belongs
-to `MemLp · p μ` (with no measurability hypothesis on `f`). -/
+/-- Over a seminormed ring {lean}`𝕜` with a norm-preserving additive star involution, acting on a
+seminormed module {lean}`E` with $`\|c \cdot x\| = \|c\| \cdot \|x\|`, if $`u : \alpha \to E` is
+almost-everywhere strongly measurable and $`t \mapsto f t \cdot u t` belongs to
+{lean}`(MemLp · p μ : (α → E) → Prop)`, then {lean}`fun t ↦ star (f t) • u t` also belongs to
+{lean}`(MemLp · p μ : (α → E) → Prop)` (with no measurability hypothesis on {lean}`f`). -/
 theorem memLp_star_smul_of_memLp {p : ℝ≥0∞} {f : α → 𝕜} {u : α → E}
     (hu : AEStronglyMeasurable u μ) (hfu : MemLp (fun t ↦ f t • u t) p μ) :
     MemLp (fun t ↦ star (f t) • u t) p μ :=
@@ -194,10 +203,10 @@ theorem memLp_star_smul_of_memLp {p : ℝ≥0∞} {f : α → 𝕜} {u : α → 
     (aestronglyMeasurable_star_smul_of_aestronglyMeasurable hu hfu.aestronglyMeasurable)
     (Filter.Eventually.of_forall fun t ↦ by simp only [eNorm_eq_nnNorm, nnNorm_smul, nnNorm_star])
 
-/-- Over a seminormed ring `𝕜` with a norm-preserving additive star involution, acting on a
-seminormed module `E` with `‖c • x‖ = ‖c‖ * ‖x‖`, for an almost-everywhere strongly measurable
-vector function `u : α → E`, `t ↦ star (f t) • u t` belongs to `MemLp · p μ` if and only if
-`t ↦ f t • u t` does. -/
+/-- Over a seminormed ring {lean}`𝕜` with a norm-preserving additive star involution, acting on a
+seminormed module {lean}`E` with $`\|c \cdot x\| = \|c\| \cdot \|x\|`, for an almost-everywhere
+strongly measurable vector function $`u : \alpha \to E`, {lean}`fun t ↦ star (f t) • u t` belongs to
+{lean}`(MemLp · p μ : (α → E) → Prop)` if and only if $`t \mapsto f t \cdot u t` does. -/
 theorem memLp_star_smul_iff {p : ℝ≥0∞} {f : α → 𝕜} {u : α → E}
     (hu : AEStronglyMeasurable u μ) :
     MemLp (fun t ↦ star (f t) • u t) p μ ↔ MemLp (fun t ↦ f t • u t) p μ :=

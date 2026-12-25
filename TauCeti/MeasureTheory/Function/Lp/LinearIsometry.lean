@@ -11,43 +11,55 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Postcomposition on `Lᵖ` by linear isometries and linear isometry equivalences
+# Postcomposition on $`L^p` by linear isometries and linear isometry equivalences
 
-Mathlib defines `ContinuousLinearMap.compLpL` for postcomposing `Lp E p μ` classes with a
-continuous linear map `E →SL[σ] F`, giving a continuous linear map `Lp E p μ →SL[σ] Lp F p μ`.
-When the map is a linear isometry `f : E →ₛₗᵢ[σ] F` or a linear isometry equivalence
-`e : E ≃ₛₗᵢ[σ] F`, pointwise postcomposition preserves `eLpNorm` identically (over any normed
-rings, without requiring a nontrivially normed field) and therefore lifts to a linear isometry
-`LinearIsometry.compLpₗᵢ` or linear isometry equivalence `LinearIsometryEquiv.compLpₗᵢ` between
-`Lp E p μ` and `Lp F p μ`.
+Mathlib defines {name}`ContinuousLinearMap.compLpL` for postcomposing
+$`\operatorname{Lp}(E, p, \mu)` classes with a continuous linear map from $`E` to $`F`, semilinear
+over $`\sigma`,, giving a continuous linear map from $`\operatorname{Lp}(E, p, \mu)` to
+$`\operatorname{Lp}(F, p, \mu)`, semilinear over $`\sigma`. When the map is a linear isometry $`f`
+from $`E` to $`F`, semilinear over $`\sigma`, or a linear isometry equivalence $`e` between $`E` and
+$`F`, semilinear over $`\sigma`,, pointwise postcomposition preserves {name}`MeasureTheory.eLpNorm`
+identically (over any normed rings, without requiring a nontrivially normed field) and therefore
+lifts to a linear isometry {forward}`LinearIsometry.compLpₗᵢ` or linear isometry equivalence
+{forward}`LinearIsometryEquiv.compLpₗᵢ` between $`\operatorname{Lp}(E, p, \mu)` and
+$`\operatorname{Lp}(F, p, \mu)`.
 
-Moreover, for `1 ≤ p < ∞`, any strongly (pointwise) continuous family of linear isometries
-`f : X → (E →ₛₗᵢ[σ] F)` induces a jointly continuous map
-`(x, u) ↦ (f x).compLpₗᵢ p μ u` on `X × Lp E p μ`, proved by density of `Lᵖ` simple functions
-and uniform 1-Lipschitzness in the `Lᵖ` variable.
+Moreover, for $`1 \le p < \infty`, any strongly (pointwise) continuous family of linear isometries
+$`f`, sending each point of $`X` to a semilinear isometry from $`E` to $`F` over $`\sigma`, induces
+a jointly continuous map $`(x, u) \mapsto \operatorname{compLp}_{\ell i}(f(x), p, \mu, u)` on
+$`X \times \operatorname{Lp}(E, p, \mu)`, proved by density of $`L^p` simple functions and uniform
+1-Lipschitzness in the $`L^p` variable.
 
 ## Main definitions
 
-* `LinearIsometry.compLpₗᵢ`: postcomposition on `Lp E p μ` with a semilinear isometry
-  `f : E →ₛₗᵢ[σ] F`, bundled as `Lp E p μ →ₛₗᵢ[σ] Lp F p μ`.
-* `LinearIsometryEquiv.compLpₗᵢ`: postcomposition on `Lp E p μ` with a semilinear isometric
-  equivalence `e : E ≃ₛₗᵢ[σ] F`, bundled as `Lp E p μ ≃ₛₗᵢ[σ] Lp F p μ`.
+* {forward}`LinearIsometry.compLpₗᵢ`: postcomposition on $`\operatorname{Lp}(E, p, \mu)` with a
+  semilinear isometry $`f` from $`E` to $`F`, semilinear over $`\sigma`,, bundled as a semilinear
+  isometry over $`\sigma` from $`\operatorname{Lp}(E, p, \mu)` to $`\operatorname{Lp}(F, p, \mu)`.
+* {forward}`LinearIsometryEquiv.compLpₗᵢ`: postcomposition on $`\operatorname{Lp}(E, p, \mu)` with a
+  semilinear isometric equivalence $`e` between $`E` and $`F`, semilinear over $`\sigma`,, bundled
+  as a semilinear isometric equivalence over $`\sigma` between $`\operatorname{Lp}(E, p, \mu)` and
+  $`\operatorname{Lp}(F, p, \mu)`.
 
 ## Main results
 
-* `LinearIsometry.coeFn_compLpₗᵢ` and `LinearIsometryEquiv.coeFn_compLpₗᵢ`: almost-everywhere
-  pointwise formulas for postcomposition on `Lᵖ`.
-* `LinearIsometry.compLpₗᵢ_id`, `LinearIsometry.compLpₗᵢ_comp`,
-  `LinearIsometryEquiv.compLpₗᵢ_symm`, `LinearIsometryEquiv.compLpₗᵢ_refl`, and
-  `LinearIsometryEquiv.compLpₗᵢ_trans`: functoriality and inverse compatibility.
-* `LinearIsometry.compLpₗᵢ_indicatorConstLp` and
-  `LinearIsometryEquiv.compLpₗᵢ_indicatorConstLp`: action on indicator `Lᵖ` classes.
-* `LinearIsometry.continuous_compLpₗᵢ` and `LinearIsometryEquiv.continuous_compLpₗᵢ`: joint
-  continuity on `X × Lp E p μ` for `1 ≤ p < ∞` from pointwise continuity in `X`.
-* `ContinuousLinearMap.norm_apply_one_compLp`: evaluating an `Lᵖ` family of linear maps
-  `𝕜 →L[𝕜] E` at `1` preserves its `Lᵖ` norm.
+* {forward}`LinearIsometry.coeFn_compLpₗᵢ` and {forward}`LinearIsometryEquiv.coeFn_compLpₗᵢ`:
+  almost-everywhere pointwise formulas for postcomposition on $`L^p`.
+* {forward}`LinearIsometry.compLpₗᵢ_id`, {forward}`LinearIsometry.compLpₗᵢ_comp`,
+  {forward}`LinearIsometryEquiv.compLpₗᵢ_symm`, {forward}`LinearIsometryEquiv.compLpₗᵢ_refl`, and
+  {forward}`LinearIsometryEquiv.compLpₗᵢ_trans`: functoriality and inverse compatibility.
+* {forward}`LinearIsometry.compLpₗᵢ_indicatorConstLp` and
+  {forward}`LinearIsometryEquiv.compLpₗᵢ_indicatorConstLp`: action on indicator $`L^p` classes.
+* {forward}`LinearIsometry.continuous_compLpₗᵢ` and
+  {forward}`LinearIsometryEquiv.continuous_compLpₗᵢ`: joint continuity on
+  $`X \times \operatorname{Lp}(E, p, \mu)` for $`1 \le p < \infty` from pointwise continuity in
+  $`X`.
+* {forward}`ContinuousLinearMap.norm_apply_one_compLp`: evaluating an $`L^p` family of continuous
+  $`\Bbbk`-linear maps $`\Bbbk \to E` at $`1` preserves its $`L^p` norm.
 -/
 
 public section
@@ -66,8 +78,8 @@ variable {α 𝕜 𝕜' 𝕜'' E F G : Type*} [MeasurableSpace α]
   [NormedAddCommGroup G] [Module 𝕜'' G] [IsBoundedSMul 𝕜'' G]
   {σ : 𝕜 →+* 𝕜'} {τ : 𝕜' →+* 𝕜''} {ρ : 𝕜 →+* 𝕜''}
 
-/-- Postcomposing `Lᵖ` classes with a semilinear isometry `f : E →ₛₗᵢ[σ] F`, bundled as a
-semilinear isometry `Lp E p μ →ₛₗᵢ[σ] Lp F p μ`. -/
+/-- Postcomposing $`L^p` classes with a semilinear isometry {lean}`f : E →ₛₗᵢ[σ] F`, bundled as a
+semilinear isometry {lean}`Lp E p μ →ₛₗᵢ[σ] Lp F p μ`. -/
 def compLpₗᵢ (f : E →ₛₗᵢ[σ] F) (p : ℝ≥0∞) [Fact (1 ≤ p)] (μ : Measure α) :
     Lp E p μ →ₛₗᵢ[σ] Lp F p μ where
   toFun u := f.isometry.lipschitzWith.compLp (map_zero f) u
@@ -97,7 +109,7 @@ def compLpₗᵢ (f : E →ₛₗᵢ[σ] F) (p : ℝ≥0∞) [Fact (1 ≤ p)] (�
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure α}
 
-/-- Pointwise a.e. formula for `LinearIsometry.compLpₗᵢ`. -/
+/-- Pointwise a.e. formula for {name}`LinearIsometry.compLpₗᵢ`. -/
 theorem coeFn_compLpₗᵢ (f : E →ₛₗᵢ[σ] F) (u : Lp E p μ) :
     f.compLpₗᵢ p μ u =ᵐ[μ] fun x => f (u x) :=
   f.isometry.lipschitzWith.coeFn_compLp (map_zero f) u
@@ -118,7 +130,7 @@ theorem compLpₗᵢ_comp [RingHomCompTriple σ τ ρ] (g : F →ₛₗᵢ[τ] G
     f.coeFn_compLpₗᵢ u] with x h₁ h₂ h₃
   simp only [h₁, h₂, h₃, coe_comp, Function.comp_apply]
 
-/-- Postcomposition with a linear isometry commutes with `indicatorConstLp`. -/
+/-- Postcomposition with a linear isometry commutes with {name}`indicatorConstLp`. -/
 @[simp]
 theorem compLpₗᵢ_indicatorConstLp (f : E →ₛₗᵢ[σ] F) {s : Set α} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (c : E) :
@@ -131,8 +143,8 @@ theorem compLpₗᵢ_indicatorConstLp (f : E →ₛₗᵢ[σ] F) {s : Set α} (h
   rw [hx₁, hx₂, hx₃]
   exact (congrFun (Set.indicator_comp_of_zero (f := fun _ => c) (map_zero f)) x).symm
 
-/-- A pointwise continuous family of linear isometries acts jointly continuously on `X × Lp E p μ`
-for `1 ≤ p < ∞`. -/
+/-- A pointwise continuous family of linear isometries acts jointly continuously on
+{lean}`X × Lp E p μ` for $`1 \le p < \infty`. -/
 theorem continuous_compLpₗᵢ {X : Type*} [TopologicalSpace X] (hp : p ≠ ∞)
     {f : X → E →ₛₗᵢ[σ] F} (hf : ∀ c : E, Continuous fun x => f x c) :
     Continuous fun q : X × Lp E p μ => (f q.1).compLpₗᵢ p μ q.2 := by
@@ -168,8 +180,8 @@ variable {α 𝕜 𝕜' 𝕜'' E F G : Type*} [MeasurableSpace α]
   {τ : 𝕜' →+* 𝕜''} {τ' : 𝕜'' →+* 𝕜'} [RingHomInvPair τ τ'] [RingHomInvPair τ' τ]
   {ρ : 𝕜 →+* 𝕜''} {ρ' : 𝕜'' →+* 𝕜} [RingHomInvPair ρ ρ'] [RingHomInvPair ρ' ρ]
 
-/-- Postcomposing `Lᵖ` classes with a semilinear isometric equivalence `e : E ≃ₛₗᵢ[σ] F`, bundled
-as a semilinear isometric equivalence `Lp E p μ ≃ₛₗᵢ[σ] Lp F p μ`. -/
+/-- Postcomposing $`L^p` classes with a semilinear isometric equivalence {lean}`e : E ≃ₛₗᵢ[σ] F`,
+bundled as a semilinear isometric equivalence {lean}`Lp E p μ ≃ₛₗᵢ[σ] Lp F p μ`. -/
 def compLpₗᵢ (e : E ≃ₛₗᵢ[σ] F) (p : ℝ≥0∞) [Fact (1 ≤ p)] (μ : Measure α) :
     Lp E p μ ≃ₛₗᵢ[σ] Lp F p μ :=
   LinearIsometryEquiv.ofLinearIsometry
@@ -195,7 +207,7 @@ theorem toLinearIsometry_compLpₗᵢ (e : E ≃ₛₗᵢ[σ] F) :
     (e.compLpₗᵢ p μ).toLinearIsometry = e.toLinearIsometry.compLpₗᵢ p μ :=
   (rfl)
 
-/-- Pointwise a.e. formula for `LinearIsometryEquiv.compLpₗᵢ`. -/
+/-- Pointwise a.e. formula for {name}`LinearIsometryEquiv.compLpₗᵢ`. -/
 theorem coeFn_compLpₗᵢ (e : E ≃ₛₗᵢ[σ] F) (u : Lp E p μ) :
     e.compLpₗᵢ p μ u =ᵐ[μ] fun x => e (u x) :=
   e.toLinearIsometry.coeFn_compLpₗᵢ u
@@ -223,7 +235,7 @@ theorem compLpₗᵢ_trans [RingHomCompTriple σ τ ρ] [RingHomCompTriple τ' �
     e.coeFn_compLpₗᵢ u] with x h₁ h₂ h₃
   rw [h₁, trans_apply, trans_apply, h₂, h₃]
 
-/-- Postcomposition with a linear isometric equivalence commutes with `indicatorConstLp`. -/
+/-- Postcomposition with a linear isometric equivalence commutes with {name}`indicatorConstLp`. -/
 @[simp]
 theorem compLpₗᵢ_indicatorConstLp (e : E ≃ₛₗᵢ[σ] F) {s : Set α} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (c : E) :
@@ -231,7 +243,7 @@ theorem compLpₗᵢ_indicatorConstLp (e : E ≃ₛₗᵢ[σ] F) {s : Set α} (h
   e.toLinearIsometry.compLpₗᵢ_indicatorConstLp hs hμs c
 
 /-- A pointwise continuous family of linear isometric equivalences acts jointly continuously on
-`X × Lp E p μ` for `1 ≤ p < ∞`. -/
+{lean}`X × Lp E p μ` for $`1 \le p < \infty`. -/
 theorem continuous_compLpₗᵢ {X : Type*} [TopologicalSpace X] (hp : p ≠ ∞)
     {e : X → E ≃ₛₗᵢ[σ] F} (he : ∀ c : E, Continuous fun x => e x c) :
     Continuous fun q : X × Lp E p μ => (e q.1).compLpₗᵢ p μ q.2 :=
@@ -244,8 +256,8 @@ namespace ContinuousLinearMap
 variable {α 𝕜 E : Type*} {_ : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞}
   [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Pointwise evaluation at `1 : 𝕜` on `Lp (𝕜 →L[𝕜] E) p μ` preserves the `Lᵖ` norm, since it is
-the isometry `(toSpanSingletonLIE 𝕜 E).symm`. -/
+/-- Pointwise evaluation at $`1 : \mathbb{k}` on {lean}`Lp (𝕜 →L[𝕜] E) p μ` preserves the $`L^p`
+norm, since it is the isometry {lean}`(toSpanSingletonLIE 𝕜 E).symm`. -/
 @[simp]
 theorem norm_apply_one_compLp (f : Lp (𝕜 →L[𝕜] E) p μ) :
     ‖(ContinuousLinearMap.apply 𝕜 E (1 : 𝕜)).compLp f‖ = ‖f‖ := by

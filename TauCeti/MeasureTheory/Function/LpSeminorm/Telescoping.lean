@@ -12,26 +12,32 @@ public import Mathlib.Order.Filter.Prod
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.Order.Filter.AtTopBot.Basic
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-ended `Lᵖ` limits of telescoping sums over integer intervals
+# Two-ended $`L^p` limits of telescoping sums over integer intervals
 
-Let `x : ℤ → α → E` be a sequence of functions that converges in `Lᵖ` to `l` as the index tends
-to `-∞` and to `u` as it tends to `+∞`. Then `l` plus the partial sums
-`∑_{a < j ≤ b} (x j - x (j - 1))` of its backward differences converges to `u` in `Lᵖ` as
-`a → -∞` and `b → +∞` independently (`TauCeti.tendsto_eLpNorm_add_sum_Ioc_sub_sub_one_sub`).
+Let $`x : \mathbb{Z} \to \alpha \to E` be a sequence of functions that converges in $`L^p` to $`l`
+as the index tends to $`-\infty` and to $`u` as it tends to $`+\infty`. Then $`l` plus the partial
+sums $`\sum_{a < j \le b} (x j - x (j - 1))` of its backward differences converges to $`u` in $`L^p`
+as $`a \to -\infty` and $`b \to +\infty` independently
+({forward}`TauCeti.tendsto_eLpNorm_add_sum_Ioc_sub_sub_one_sub`).
 
-This is the norm counterpart of the pathwise statement `TauCeti.tendsto_sum_Ioc_sub_sub_one`. It
-is stated with the seminorm `eLpNorm`, so it needs no measurability of the functions and holds for
-every exponent `p`, including the quasi-normed range `0 < p < 1`, where the triangle inequality
-holds up to the constant `ENNReal.LpAddConst p`.
+This is the norm counterpart of the pathwise statement
+{name (scope := "TauCeti.Topology.Algebra.Group.Telescoping")}`TauCeti.tendsto_sum_Ioc_sub_sub_one`.
+It is stated with the seminorm {name}`MeasureTheory.eLpNorm`, so it needs no measurability of the
+functions and holds for every exponent $`p`, including the quasi-normed range $`0 < p < 1`, where
+the triangle inequality holds up to the constant {forward_lean}`ENNReal.LpAddConst p`.
 
-If the increments `x b - x a` of a sequence indexed by a linear order are within `δ` of a fixed
-`w` in `Lᵖ` whenever `a ≤ A` and `B ≤ b`, then cutting `x` off to the window `[A, B]`, that is
-subtracting `x (min k B) - x (min k A)`, leaves a sequence all of whose increments are at most
-`4 C² δ` in `Lᵖ`, where `C = ENNReal.LpAddConst p` (so `4 δ` for `1 ≤ p`)
-(`TauCeti.eLpNorm_sub_window_sub_le`). This makes the window cutoffs of a sequence whose
-increments converge in `Lᵖ` approximate it uniformly in its increments.
+If the increments $`x(b) - x(a)` of a sequence indexed by a linear order are within $`\delta` of a
+fixed $`w` in $`L^p` whenever $`a \le A` and $`B \le b`, then cutting $`x` off to the window
+$`[A, B]`, that is subtracting $`x(\min(k, B)) - x(\min(k, A))`, leaves a sequence all of whose
+increments are at most $`4 C^2 \delta` in $`L^p`, where {forward_lean}`C = ENNReal.LpAddConst p` (so
+$`4 \delta` for $`1 \le p`) ({forward}`TauCeti.eLpNorm_sub_window_sub_le`). This makes the window
+cutoffs of a sequence whose increments converge in $`L^p` approximate it uniformly in its
+increments.
 -/
 
 public section
@@ -42,9 +48,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Two-ended `Lᵖ` limit of a telescoping sum.** If `x j → l` in `Lᵖ` as `j → -∞` and
-`x j → u` in `Lᵖ` as `j → +∞`, then `l + ∑_{a < j ≤ b} (x j - x (j - 1))` converges to `u` in
-`Lᵖ` as `a → -∞` and `b → +∞` independently. -/
+/-- *Two-ended $`L^p` limit of a telescoping sum.* If $`x j \to l` in $`L^p` as $`j \to -\infty` and
+$`x j \to u` in $`L^p` as $`j \to +\infty`, then $`l + \sum_{a < j \le b} (x j - x (j - 1))`
+converges to {lean}`u` in $`L^p` as $`a \to -\infty` and $`b \to +\infty` independently. -/
 theorem tendsto_eLpNorm_add_sum_Ioc_sub_sub_one_sub {α E : Type*} {m : MeasurableSpace α}
     [NormedAddCommGroup E] {μ : Measure α} {p : ℝ≥0∞} {x : ℤ → α → E} {l u : α → E}
     (hl : Tendsto (fun j ↦ eLpNorm (x j - l) p μ) atBot (𝓝 0))
@@ -71,11 +77,12 @@ theorem tendsto_eLpNorm_add_sum_Ioc_sub_sub_one_sub {α E : Type*} {m : Measurab
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ ↦ zero_le) hbound
 
-/-- Let `x b - x a - w` be at most `δ` in `Lᵖ` whenever `a ≤ A` and `B ≤ b`. Then the difference
-between `x` and its window cutoff `x (min k B) - x (min k A)` on `[A, B]` has all its increments at
-most `4 C² δ` in `Lᵖ`, where `C = ENNReal.LpAddConst p` is the constant of the quasi-triangle
-inequality (`C = 1` for `1 ≤ p`): up to the constant `x A`, it is `x j - x A` before the window,
-`0` on it, and `x j - x B` after it. -/
+/-- Let {lean}`x b - x a - w` be at most {lean}`δ` in $`L^p` whenever $`a \le A` and $`B \le b`.
+Then the difference between {lean}`x` and its window cutoff $`x(\min(k, B)) - x(\min(k, A))` on
+$`[A, B]` has all its increments at most $`4 C^2 \delta` in $`L^p`, where
+{forward_lean}`C = ENNReal.LpAddConst p` is the constant of the quasi-triangle inequality ($`C = 1`
+for $`1 \le p`): up to the constant {lean}`x A`, it is $`x(j) - x(A)` before the window, $`0` on it,
+and $`x(j) - x(B)` after it. -/
 theorem eLpNorm_sub_window_sub_le {ι α E : Type*} [LinearOrder ι] {m : MeasurableSpace α}
     [NormedAddCommGroup E] {μ : Measure α} {p : ℝ≥0∞} {x : ι → α → E} {A B : ι} (hAB : A ≤ B)
     {w : α → E} {δ : ℝ≥0∞} (hδ : ∀ a ≤ A, ∀ b, B ≤ b → eLpNorm (x b - x a - w) p μ ≤ δ)

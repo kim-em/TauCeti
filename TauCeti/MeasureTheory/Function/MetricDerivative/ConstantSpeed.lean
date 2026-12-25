@@ -10,34 +10,37 @@ public import TauCeti.MeasureTheory.Function.MetricDerivative.Variation
 public import TauCeti.Topology.MetricSpace.Arclength.Basic
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant speed and metric derivatives
 
-Mathlib's `HasConstantSpeedOnWith` specifies the variation on every subinterval. This file
+Mathlib's {name}`HasConstantSpeedOnWith` specifies the variation on every subinterval. This file
 identifies that condition with absolute continuity and an almost everywhere constant metric
 derivative. In particular, unit-speed arclength curves have metric derivative one almost
 everywhere, and their difference quotients converge to one there. Singleton intervals and
 speed zero are included. The natural parameterization of a continuous curve of bounded
 variation is absolutely continuous on its length interval
-(`BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterization`).
+({forward}`BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterization`).
 
 For finite-dimensional real normed targets, the norm of the usual derivative equals the
 specified speed almost everywhere. No differentiability of a metric-valued curve is assumed.
 
-This gives the **constant-speed energy identity**: along a curve of constant speed on `[a, b]`,
-`(b - a) ∫ₐᵇ ‖γ'‖² = L²`, where `L` is the length of the curve
-(`HasConstantSpeedOnWith.mul_integral_norm_deriv_sq`). For an arbitrary absolutely continuous
-curve with square-integrable derivative the left side is at least `L²`
-(`AbsolutelyContinuousOnInterval.eVariationOn_toReal_sq_le_mul_integral_norm_deriv_sq`), with
-equality exactly for constant speed
-(`AbsolutelyContinuousOnInterval.mul_integral_norm_deriv_sq_eq_eVariationOn_toReal_sq_iff`).
+This gives the *constant-speed energy identity*: along a curve of constant speed on $`[a, b]`,
+$`(b - a) \int_a^b \|\gamma'\|^2 = L^2`, where $`L` is the length of the curve
+({forward}`HasConstantSpeedOnWith.mul_integral_norm_deriv_sq`). For an arbitrary absolutely
+continuous curve with square-integrable derivative the left side is at least $`L^2`
+({forward}`AbsolutelyContinuousOnInterval.eVariationOn_toReal_sq_le_mul_integral_norm_deriv_sq`),
+with equality exactly for constant speed
+({forward}`AbsolutelyContinuousOnInterval.mul_integral_norm_deriv_sq_eq_eVariationOn_toReal_sq_iff`).
 Thus, among absolutely continuous curves of a given length on a fixed interval, exactly the
-constant-speed ones have least energy, and bounds proved through energy turn into length bounds
-for them without loss.
+constant-speed ones have least energy, and bounds proved through energy turn into length bounds for
+them without loss.
 
 The main inputs are Mathlib's constant-speed predicate and the metric fundamental theorem
-and variation identity in `TauCeti.MeasureTheory.Function.MetricDerivative.Variation`.
+and variation identity in {module}`TauCeti.MeasureTheory.Function.MetricDerivative.Variation`.
 
 ## References
 
@@ -52,8 +55,8 @@ open scoped ENNReal NNReal Interval
 
 variable {X : Type*} [PseudoMetricSpace X] {γ : ℝ → X} {a b : ℝ} {l : ℝ≥0}
 
-/-- A curve of constant speed `l` on `[a, b]` has length `l |b - a|` there, in either order of
-the endpoints. -/
+/-- A curve of constant speed {lean}`l` on $`[a, b]` has length {lean}`(l * |b - a| : ℝ)` there, in
+either order of the endpoints. -/
 theorem HasConstantSpeedOnWith.eVariationOn_uIcc (hγ : HasConstantSpeedOnWith γ (uIcc a b) l) :
     eVariationOn γ (uIcc a b) = ENNReal.ofReal (l * |b - a|) := by
   simpa [uIcc, max_sub_min_eq_abs] using hγ (x := min a b) (y := max a b)
@@ -114,7 +117,7 @@ theorem hasConstantSpeedOnWith_iff_absolutelyContinuousOnInterval_metricDerivati
 
 end TauCeti
 
-/-- The natural parameterization of a continuous curve of bounded variation on `[a, b]` is
+/-- The natural parameterization of a continuous curve of bounded variation on $`[a, b]` is
 absolutely continuous on its length interval, because it has unit speed and is therefore
 1-Lipschitz there. -/
 theorem BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterization {X : Type*}
@@ -127,12 +130,13 @@ theorem BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterizatio
   exact HasConstantSpeedOnWith.lipschitzOnWith
     (has_unit_speed_naturalParameterization γ hγ.locallyBoundedVariationOn (left_mem_Icc.2 hab))
 
-/-- **The arclength factorization of an absolutely continuous curve.** For `γ` absolutely
-continuous on `[a, b]`, `a ≤ b`, the cumulative variation `θ = variationOnFromTo γ (Icc a b) a`
-runs from `θ a = 0` to the length `θ b` of `γ`, is absolutely continuous and monotone on `[a, b]`,
-and on `[a, b]` the curve is its natural parameterization composed with `θ`. The natural
-parameterization is itself absolutely continuous on the length interval
-(`BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterization`). -/
+/-- *The arclength factorization of an absolutely continuous curve.* For {lean}`γ` absolutely
+continuous on $`[a, b]`, $`a \le b`, the cumulative variation $`\theta =`
+{lean}`variationOnFromTo γ (Icc a b) a` runs from $`\theta a = 0` to the length $`\theta b` of
+{lean}`γ`, is absolutely continuous and monotone on $`[a, b]`, and on $`[a, b]` the curve is its
+natural parameterization composed with $`\theta`. The natural parameterization is itself absolutely
+continuous on the length interval
+({name}`BoundedVariationOn.absolutelyContinuousOnInterval_naturalParameterization`). -/
 theorem AbsolutelyContinuousOnInterval.arclength_factorization {X : Type*} [MetricSpace X]
     {γ : ℝ → X} (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b) :
     variationOnFromTo γ (Icc a b) a a = 0 ∧
@@ -181,7 +185,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {γ : ℝ → F}
 
 /-- The canonical derivative of a constant-speed curve is bounded by its speed almost everywhere,
-so it lies in every `Lᵖ` space on the parameter interval. -/
+so it lies in every $`L^p` space on the parameter interval. -/
 theorem HasConstantSpeedOnWith.memLp_deriv (hγ : HasConstantSpeedOnWith γ (uIcc a b) l)
     (p : ℝ≥0∞) : MemLp (deriv γ) p (volume.restrict (uIoc a b)) := by
   have : IsFiniteMeasure (volume.restrict (uIoc a b)) := Real.isFiniteMeasure_restrict_Ioc _ _
@@ -191,8 +195,8 @@ theorem HasConstantSpeedOnWith.memLp_deriv (hγ : HasConstantSpeedOnWith γ (uIc
   filter_upwards [h] with t ht hmem
   exact (ht (uIoc_subset_uIcc hmem)).2.le
 
-/-- **The constant-speed energy identity.** Along a curve of constant speed `l` on `[a, b]`, the
-`n`-th power of the speed integrates to `l ^ n (b - a)`. -/
+/-- *The constant-speed energy identity.* Along a curve of constant speed {lean}`l` on $`[a, b]`,
+the {lean}`n`-th power of the speed integrates to $`l^n (b - a)`. -/
 theorem HasConstantSpeedOnWith.integral_norm_deriv_pow
     (hγ : HasConstantSpeedOnWith γ (uIcc a b) l) (n : ℕ) :
     ∫ t in a..b, ‖deriv γ t‖ ^ n = (l : ℝ) ^ n * (b - a) := by
@@ -202,8 +206,8 @@ theorem HasConstantSpeedOnWith.integral_norm_deriv_pow
   filter_upwards [h] with t ht hmem
   rw [(ht (uIoc_subset_uIcc hmem)).2]
 
-/-- Along a curve of constant speed on `[a, b]`, the energy `∫ₐᵇ ‖γ'‖²` multiplied by the length
-`b - a` of the parameter interval is the square of the length of the curve. -/
+/-- Along a curve of constant speed on $`[a, b]`, the energy $`\int_a^b \|\gamma'\|^2` multiplied by
+the length $`b - a` of the parameter interval is the square of the length of the curve. -/
 theorem HasConstantSpeedOnWith.mul_integral_norm_deriv_sq
     (hγ : HasConstantSpeedOnWith γ (uIcc a b) l) :
     (b - a) * ∫ t in a..b, ‖deriv γ t‖ ^ 2 = (eVariationOn γ (uIcc a b)).toReal ^ 2 := by
@@ -213,8 +217,8 @@ theorem HasConstantSpeedOnWith.mul_integral_norm_deriv_sq
 
 namespace AbsolutelyContinuousOnInterval
 
-/-- The energy of an absolutely continuous curve exceeds the length bound by `b - a` times the
-`L²` deviation of the speed from its mean `(eVariationOn γ (uIcc a b)).toReal / (b - a)`. -/
+/-- The energy of an absolutely continuous curve exceeds the length bound by $`b - a` times the
+$`L^2` deviation of the speed from its mean {lean}`(eVariationOn γ (uIcc a b)).toReal / (b - a)`. -/
 private theorem mul_integral_norm_deriv_sq_sub_eVariationOn_toReal_sq
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a < b)
     (hL2 : MemLp (deriv γ) 2 (volume.restrict (uIoc a b))) :
@@ -243,9 +247,9 @@ private theorem mul_integral_norm_deriv_sq_sub_eVariationOn_toReal_sq
   field_simp
   ring
 
-/-- **Energy bounds length.** For an absolutely continuous curve on `[a, b]` with
-square-integrable derivative, the square of its length is at most `b - a` times its energy
-`∫ₐᵇ ‖γ'‖²`. Both sides are symmetric in `a` and `b`. -/
+/-- *Energy bounds length.* For an absolutely continuous curve on $`[a, b]` with
+square-integrable derivative, the square of its length is at most $`b - a` times its energy
+$`\int_a^b \|\gamma'\|^2`. Both sides are symmetric in {lean}`a` and {lean}`b`. -/
 theorem eVariationOn_toReal_sq_le_mul_integral_norm_deriv_sq
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hL2 : MemLp (deriv γ) 2 (volume.restrict (uIoc a b))) :
@@ -260,9 +264,9 @@ theorem eVariationOn_toReal_sq_le_mul_integral_norm_deriv_sq
   exact mul_nonneg (sub_pos.2 hab).le
     (intervalIntegral.integral_nonneg hab.le fun t _ ↦ sq_nonneg _)
 
-/-- **Equality of energy and length.** For an absolutely continuous curve on `[a, b]` with
-square-integrable derivative, `(b - a) ∫ₐᵇ ‖γ'‖²` equals the square of the length of the curve
-exactly when the curve has constant speed on `[a, b]`. -/
+/-- *Equality of energy and length.* For an absolutely continuous curve on $`[a, b]` with
+square-integrable derivative, $`(b - a) \int_a^b \|\gamma'\|^2` equals the square of the length of
+the curve exactly when the curve has constant speed on $`[a, b]`. -/
 theorem mul_integral_norm_deriv_sq_eq_eVariationOn_toReal_sq_iff
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hL2 : MemLp (deriv γ) 2 (volume.restrict (uIoc a b))) :

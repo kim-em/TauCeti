@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
+set_option doc.verso true
+
 /-!
 # Strong measurability from distance tests
 

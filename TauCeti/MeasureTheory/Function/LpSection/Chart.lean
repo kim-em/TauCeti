@@ -8,28 +8,34 @@ module
 public import Mathlib.Topology.VectorBundle.Constructions
 public import TauCeti.MeasureTheory.Function.LpSection.Basic
 public import TauCeti.Topology.FiberBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` sections in local coordinates
+# $`L^p` sections in local coordinates
 
-This file compares the spaces `Lᵖ(E, μ)` of sections of a vector bundle (`TauCeti.LpSection`)
-with Mathlib's spaces `MeasureTheory.Lp` of functions with values in a fixed normed space, in three
-situations.
+This file compares the spaces $`L^p(E, \mu)` of sections of a vector bundle
+({name}`TauCeti.LpSection`) with Mathlib's spaces {name}`MeasureTheory.Lp` of functions with values
+in a fixed normed space, in three situations.
 
-* For the trivial bundle `Bundle.Trivial B F` over a normed space `F`, sections are
-  functions `B → F` and `Lᵖ(Bundle.Trivial B F, μ) ≃ₗᵢ[𝕜] Lp F p μ` is the identity on
-  representatives (`TauCeti.LpSection.trivialEquiv`).
-* Over the base set of an atlas chart `e`, the Gram–Schmidt orthonormal frame of `e` (built from a
-  basis `c` of the model fibre and an orthonormal basis `b` of an inner product space `V`) gives a
-  linear isometry `Lᵖ(E, μ|_U) ≃ₗᵢ[𝕜] Lp V p μ|_U`, `U = e.baseSet`, reading sections in the frame
-  (`Bundle.Trivialization.orthonormalLpSectionEquiv`).
-* The coordinates of an arbitrary atlas chart `e` give a continuous linear equivalence
-  `Lᵖ(E, μ|_U) ≃L[𝕜] Lp F p μ|_U` on any measurable `U ⊆ e.baseSet` on which the fibre norms are
-  uniformly comparable to the norm of `F`, that is `‖e.symm x v‖ ≤ C ‖v‖` and
-  `‖v‖ ≤ C' ‖e.symm x v‖` for `x ∈ U` (`Bundle.Trivialization.lpSectionEquivOfBounds`). Such bounds
-  are not available on the whole chart in general: for the trivial line bundle over `(0, 1)` with
-  its standard metric, read in the chart whose frame at `x` is `x • 1`, the lower bound forces
-  `C' ≥ 1 / x` for every `x`.
+* For the trivial bundle {forward_lean}`Bundle.Trivial B F` over a normed space $`F`, sections are
+  functions $`B \to F`, and the linear isometry equivalence over $`\Bbbk` from
+  $`L^p(\operatorname{Bundle.Trivial}(B, F), \mu)` onto $`\operatorname{Lp}(F, p, \mu)` is the
+  identity on representatives ({forward}`TauCeti.LpSection.trivialEquiv`).
+* Over the base set of an atlas chart $`e`, the Gram–Schmidt orthonormal frame of $`e` (built from a
+  basis $`c` of the model fibre and an orthonormal basis $`b` of an inner product space $`V`) gives
+  a linear isometry over $`\Bbbk` from $`L^p(E, \mu|_U)` onto $`\operatorname{Lp}(V, p, \mu|_U)`,
+  $`U` the base set of $`e`, reading sections in the frame
+  ({forward}`Bundle.Trivialization.orthonormalLpSectionEquiv`).
+* The coordinates of an arbitrary atlas chart $`e` give a continuous linear equivalence over
+  $`\Bbbk` from $`L^p(E, \mu|_U)` onto $`\operatorname{Lp}(F, p, \mu|_U)` on any measurable $`U`
+  contained in the base set of $`e` on which the fibre norms are uniformly comparable to the norm of
+  $`F`, that is $`\|e^{-1}(x, v)\| \le C \|v\|` and $`\|v\| \le C' \|e^{-1}(x, v)\|` for $`x \in U`
+  ({forward}`Bundle.Trivialization.lpSectionEquivOfBounds`). Such bounds are not available on the
+  whole chart in general: for the trivial line bundle over $`(0, 1)` with its standard metric, read
+  in the chart whose frame at $`x` is $`x \cdot 1`, the lower bound forces $`C' \ge 1 / x` for every
+  $`x`.
 -/
 
 public section
@@ -52,8 +58,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 omit [SecondCountableTopology B] in
 variable (𝕜 F μ) in
 /-- The identity frame of the trivial bundle over a normed space is a measurable isometric frame:
-a section of `Bundle.Trivial B F` is a.e.-strongly measurable exactly when it is as a function
-`B → F`. -/
+a section of {lean}`Bundle.Trivial B F` is a.e.-strongly measurable exactly when it is as a function
+$`B \to F`. -/
 theorem isMeasurableIsometricFrame_trivial :
     IsMeasurableIsometricFrame F μ (fun x ↦ LinearIsometryEquiv.refl 𝕜 (Trivial B F x)) := by
   refine isMeasurableIsometricFrame_iff.2 fun s ↦ ⟨fun hs ↦ ?_, fun hs ↦ .of_coord fun e _ ↦ ?_⟩
@@ -69,8 +75,8 @@ theorem isMeasurableIsometricFrame_trivial :
 namespace LpSection
 
 variable (𝕜 p μ) in
-/-- The space `Lᵖ` of sections of the trivial bundle `Bundle.Trivial B F` over a normed
-space is `Lp F p μ`, by the identity on representatives. -/
+/-- The space $`L^p` of sections of the trivial bundle {lean}`Bundle.Trivial B F` over a normed
+space is {lean}`Lp F p μ`, by the identity on representatives. -/
 def trivialEquiv : LpSection 𝕜 F (Trivial B F) p μ ≃ₗᵢ[𝕜] Lp F p μ :=
   (isMeasurableIsometricFrame_trivial (𝕜 := 𝕜) (F := F) (μ := μ)).lpSectionEquiv p
 
@@ -103,8 +109,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {E : B → Type
   (b : OrthonormalBasis ι 𝕜 V)
 
 variable (p μ) in
-/-- **Unitary charts.** Over the base set `U` of an atlas chart `e`, reading sections in the
-Gram–Schmidt orthonormal frame of `e` is a linear isometry from `Lᵖ(E, μ|_U)` onto `Lp V p μ|_U`. -/
+/-- *Unitary charts.* Over the base set $`U` of an atlas chart {lean}`e`, reading sections in the
+Gram–Schmidt orthonormal frame of {lean}`e` is a linear isometry from $`L^p(E, \mu|_U)` onto
+$`\operatorname{Lp}(V, p, \mu|_U)`. -/
 def orthonormalLpSectionEquiv :
     LpSection 𝕜 F E p (μ.restrict e.baseSet) ≃ₗᵢ[𝕜] Lp V p (μ.restrict e.baseSet) :=
   (e.isMeasurableIsometricFrame_orthonormalFrameAt c b).lpSectionEquiv p
@@ -140,8 +147,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {E : B → Type
 
 omit [SecondCountableTopology B] [Fact (1 ≤ p)] [ContinuousFiberNorm F E] in
 include hU hUe hC' in
-/-- Coordinates in `e` of a measurable section with `p`-integrable fibre norm, on a set where the
-fibre norms dominate the norm of the model fibre, are `p`-integrable. -/
+/-- Coordinates in {lean}`e` of a measurable section with {lean}`p`-integrable fibre norm, on a set
+where the fibre norms dominate the norm of the model fibre, are {lean}`p`-integrable. -/
 theorem memLp_coord_of_bound {s : ∀ x, E x}
     (hs : AEStronglyMeasurableSection 𝕜 F (μ.restrict U) s)
     (hsp : MemLp (fun x ↦ ‖s x‖) p (μ.restrict U)) :
@@ -163,9 +170,10 @@ private theorem memLp_norm_symm_of_bound (g : Lp F p (μ.restrict U)) :
   simpa only [norm_norm] using hC x hx (g x)
 
 variable (𝕜 p μ) in
-/-- **Bounded charts.** On a measurable subset `U` of the base set of an atlas chart `e` on which
-the fibre norms are uniformly comparable to the norm of the model fibre `F`, reading sections in
-the coordinates of `e` is a continuous linear equivalence from `Lᵖ(E, μ|_U)` onto `Lp F p μ|_U`. -/
+/-- *Bounded charts.* On a measurable subset {lean}`U` of the base set of an atlas chart {lean}`e`
+on which the fibre norms are uniformly comparable to the norm of the model fibre {lean}`F`, reading
+sections in the coordinates of {lean}`e` is a continuous linear equivalence from $`L^p(E, \mu|_U)`
+onto $`\operatorname{Lp}(F, p, \mu|_U)`. -/
 def lpSectionEquivOfBounds :
     LpSection 𝕜 F E p (μ.restrict U) ≃L[𝕜] Lp F p (μ.restrict U) :=
   LinearEquiv.toContinuousLinearEquivOfBounds

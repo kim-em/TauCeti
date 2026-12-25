@@ -7,52 +7,59 @@ module
 
 public import TauCeti.MeasureTheory.Function.LpSection.Action
 public import TauCeti.Topology.VectorBundle.ContinuousSection.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous sections as `Lᵖ` sections
+# Continuous sections as $`L^p` sections
 
-Let `E → B` be a vector bundle over `ℝ` or `ℂ` on a compact, second-countable base, with continuous
-fibre norm, and let `μ` be a finite measure on the Borel sets of `B`. A continuous section `s` has
-bounded fibre norm, at most its sup norm `‖s‖`, so it defines a class in `Lᵖ(E, μ)` for every
-`p`. This is a continuous linear map from the Banach space `Γ(E)` of continuous sections with the
-sup norm (`TauCeti.ContinuousSection.toLpSection`), of norm at most `μ(B) ^ (1 / p)`
-(`TauCeti.ContinuousSection.norm_toLpSection_le`). It is injective when `μ` charges every nonempty
-open set (`TauCeti.ContinuousSection.toLpSection_injective`): two continuous sections which agree
+Let $`E \to B` be a vector bundle over $`\mathbb{R}` or $`\mathbb{C}` on a compact, second-countable
+base, with continuous fibre norm, and let $`\mu` be a finite measure on the Borel sets of $`B`. A
+continuous section $`s` has bounded fibre norm, at most its sup norm $`\|s\|`, so it defines a class
+in $`L^p(E, \mu)` for every $`p`. This is a continuous linear map from the Banach space $`\Gamma(E)`
+of continuous sections with the sup norm ({forward}`TauCeti.ContinuousSection.toLpSection`), of norm
+at most $`\mu(B)^{1 / p}` ({forward}`TauCeti.ContinuousSection.norm_toLpSection_le`). It is
+injective when $`\mu` charges every nonempty open set
+({forward}`TauCeti.ContinuousSection.toLpSection_injective`): two continuous sections which agree
 almost everywhere then agree everywhere. Without that hypothesis it is not: for the zero measure
-every section has class `0`.
+every section has class $`0`.
 
-For a group `G` acting on `E` by isometries of the fibres covering a measure-preserving action on
-`B` by homeomorphisms, this map intertwines the representation of `G` on continuous sections
-(`TauCeti.IsometricBundleAction.continuousSectionRepresentation`) with the one on `Lᵖ` sections
-(`TauCeti.IsometricBundleAction.lpSectionRepresentation`)
-(`TauCeti.IsometricBundleAction.toLpSection_continuousSectionRepresentation`), and so is a
+For a group $`G` acting on $`E` by isometries of the fibres covering a measure-preserving action on
+$`B` by homeomorphisms, this map intertwines the representation of $`G` on continuous sections
+({name}`TauCeti.IsometricBundleAction.continuousSectionRepresentation`) with the one on $`L^p`
+sections ({name}`TauCeti.IsometricBundleAction.lpSectionRepresentation`)
+({forward}`TauCeti.IsometricBundleAction.toLpSection_continuousSectionRepresentation`), and so is a
 continuous intertwining map between them
-(`TauCeti.IsometricBundleAction.continuousSectionToLpSection`). For `p = 2` and an invariant
-Hermitian metric, this compares the sup-norm representation on continuous sections with the unitary
-representation on `L²` sections.
+({forward}`TauCeti.IsometricBundleAction.continuousSectionToLpSection`). For $`p = 2` and an
+invariant Hermitian metric, this compares the sup-norm representation on continuous sections with
+the unitary representation on $`L^2` sections.
 
-The construction is the bundle counterpart of Mathlib's `ContinuousMap.toLp`, the class in `Lᵖ` of a
-continuous function on a compact space.
+The construction is the bundle counterpart of Mathlib's {name}`ContinuousMap.toLp`, the class in
+$`L^p` of a continuous function on a compact space.
 
 ## Main definitions
 
-* `TauCeti.ContinuousSection.toLpSection`: the class in `Lᵖ(E, μ)` of a continuous section.
-* `TauCeti.IsometricBundleAction.continuousSectionToLpSection`: the same map, as an intertwining
-  map of the continuous-section and `Lᵖ`-section representations.
+* {forward}`TauCeti.ContinuousSection.toLpSection`: the class in $`L^p(E, \mu)` of a continuous
+  section.
+* {forward}`TauCeti.IsometricBundleAction.continuousSectionToLpSection`: the same map, as an
+  intertwining map of the continuous-section and $`L^p`-section representations.
 
 ## Main results
 
-* `TauCeti.ContinuousSection.coeFn_toLpSection`: the class of `s` is represented by `s`.
-* `TauCeti.ContinuousSection.norm_toLpSection_le`: the norm bound `‖s‖_p ≤ μ(B) ^ (1 / p) ‖s‖`.
-* `TauCeti.ContinuousSection.toLpSection_injective`: injectivity for a measure positive on open
-  sets.
-* `TauCeti.IsometricBundleAction.toLpSection_continuousSectionRepresentation`: equivariance.
+* {forward}`TauCeti.ContinuousSection.coeFn_toLpSection`: the class of $`s` is represented by $`s`.
+* {forward}`TauCeti.ContinuousSection.norm_toLpSection_le`: the norm bound
+  $`\|s\|_p \le \mu(B)^{1 / p} \|s\|`.
+* {forward}`TauCeti.ContinuousSection.toLpSection_injective`: injectivity for a measure positive on
+  open sets.
+* {forward}`TauCeti.IsometricBundleAction.toLpSection_continuousSectionRepresentation`:
+  equivariance.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §6
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §6
   (the action of a compact group on the sections of an equivariant bundle).
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2.
 -/
 
 public section
@@ -73,7 +80,7 @@ variable {𝕜 B F : Type*} [RCLike 𝕜] [TopologicalSpace B] [CompactSpace B] 
 namespace ContinuousSection
 
 omit [SecondCountableTopology B] in
-/-- Over a compact base, the fibre norm of a continuous section is `p`-integrable for a finite
+/-- Over a compact base, the fibre norm of a continuous section is {lean}`p`-integrable for a finite
 measure, being bounded by the sup norm. -/
 theorem memLp_norm (s : ContinuousSection 𝕜 F E) : MemLp (fun x ↦ ‖s x‖) p μ :=
   .of_bound s.continuous.norm_bundle_of_continuousFiberNorm.aestronglyMeasurable ‖s‖
@@ -81,8 +88,8 @@ theorem memLp_norm (s : ContinuousSection 𝕜 F E) : MemLp (fun x ↦ ‖s x‖
 
 variable [Fact (1 ≤ p)]
 
-/-- **Continuous sections as `Lᵖ` sections.** Over a compact base with a finite measure `μ`, the
-class in `Lᵖ(E, μ)` of a continuous section, as a continuous linear map from the continuous
+/-- *Continuous sections as $`L^p` sections.* Over a compact base with a finite measure {lean}`μ`,
+the class in $`L^p(E, \mu)` of a continuous section, as a continuous linear map from the continuous
 sections with the sup norm. -/
 def toLpSection : ContinuousSection 𝕜 F E →L[𝕜] LpSection 𝕜 F E p μ :=
   LinearMap.mkContinuous
@@ -99,23 +106,23 @@ def toLpSection : ContinuousSection 𝕜 F E →L[𝕜] LpSection 𝕜 F E p μ 
         (s.memLp_norm p μ)] with x hx
       exact hx ▸ s.norm_apply_le x
 
-/-- The class of a continuous section `s` is the class `LpSection.mk` of `s`. -/
+/-- The class of a continuous section {lean}`s` is the class {name}`LpSection.mk` of {lean}`s`. -/
 theorem toLpSection_apply (s : ContinuousSection 𝕜 F E) :
     toLpSection p μ s = LpSection.mk (𝕜 := 𝕜) s (.of_continuous s.continuous) (s.memLp_norm p μ) :=
   (rfl)
 
-/-- The class of a continuous section `s` is represented by `s`. -/
+/-- The class of a continuous section {lean}`s` is represented by {lean}`s`. -/
 theorem coeFn_toLpSection (s : ContinuousSection 𝕜 F E) : ∀ᵐ x ∂μ, toLpSection p μ s x = s x :=
   LpSection.coeFn_mk _ _
 
-/-- The `Lᵖ` norm of a continuous section is at most `μ(B) ^ (1 / p)` times its sup norm. -/
+/-- The $`L^p` norm of a continuous section is at most $`\mu(B)^{1 / p}` times its sup norm. -/
 theorem norm_toLpSection_le (s : ContinuousSection 𝕜 F E) :
     ‖toLpSection p μ s‖ ≤ measureUnivNNReal μ ^ p.toReal⁻¹ * ‖s‖ :=
   LpSection.norm_le_of_ae_bound _ (norm_nonneg s) <|
     (coeFn_toLpSection p μ s).mono fun x hx ↦ hx ▸ s.norm_apply_le x
 
-/-- **Injectivity.** For a measure positive on nonempty open sets, two continuous sections with the
-same class in `Lᵖ(E, μ)` are equal. -/
+/-- *Injectivity.* For a measure positive on nonempty open sets, two continuous sections with the
+same class in $`L^p(E, \mu)` are equal. -/
 theorem toLpSection_injective [μ.IsOpenPosMeasure] :
     Function.Injective (toLpSection (𝕜 := 𝕜) (F := F) (E := E) p μ) := by
   refine (injective_iff_map_eq_zero _).2 fun s hs ↦ ext fun x ↦ norm_eq_zero.1 ?_
@@ -139,8 +146,9 @@ variable [FiniteDimensional 𝕜 F] {G : Type*} [Group G] [MulAction G B] [Conti
   (Φ : IsometricBundleAction 𝕜 F E G) {μ} (hμ : ∀ g : G, MeasurePreserving (g • ·) μ μ)
   [Fact (1 ≤ p)]
 
-/-- **Equivariance of the `Lᵖ` class of a continuous section.** The class in `Lᵖ(E, μ)` of a
-continuous section moved by `g` is the class of the section, moved by `g` in `Lᵖ(E, μ)`. -/
+/-- *Equivariance of the $`L^p` class of a continuous section.* The class in $`L^p(E, \mu)` of a
+continuous section moved by {lean}`g` is the class of the section, moved by {lean}`g` in
+$`L^p(E, \mu)`. -/
 theorem toLpSection_continuousSectionRepresentation (g : G) (s : ContinuousSection 𝕜 F E) :
     ContinuousSection.toLpSection p μ (Φ.continuousSectionRepresentation g s) =
       Φ.lpSectionRepresentation hμ p g (ContinuousSection.toLpSection p μ s) := by
@@ -152,9 +160,9 @@ theorem toLpSection_continuousSectionRepresentation (g : G) (s : ContinuousSecti
   rw [h₁, h₂, continuousSectionRepresentation_apply]
   exact congrArg (Φ g y) h₃.symm
 
-/-- **The `Lᵖ` realization of the continuous-section representation.** Taking classes in
-`Lᵖ(E, μ)` is a continuous intertwining map from the representation on continuous sections with the
-sup norm to the representation on `Lᵖ` sections. -/
+/-- *The $`L^p` realization of the continuous-section representation.* Taking classes in
+$`L^p(E, \mu)` is a continuous intertwining map from the representation on continuous sections with
+the sup norm to the representation on $`L^p` sections. -/
 def continuousSectionToLpSection :
     Φ.continuousSectionRepresentation →ⁱL Φ.lpSectionRepresentation hμ p where
   toContinuousLinearMap := ContinuousSection.toLpSection p μ

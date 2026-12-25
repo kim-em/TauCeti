@@ -9,27 +9,33 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.Algebra.Module.Submodule.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` sections vanishing on a set
+# $`L^p` sections vanishing on a set
 
-The sections of `Lᵖ(μ, F)` vanishing almost everywhere on a set `s` form a submodule
-`MeasureTheory.Lp.vanishingOn 𝕜 F p μ s` (`MeasureTheory.Lp.mem_vanishingOn_iff`), which shrinks
-as `s` grows (`MeasureTheory.Lp.vanishingOn_anti`), is everything for `s = ∅`
-(`MeasureTheory.Lp.vanishingOn_empty`) and turns unions into intersections
-(`MeasureTheory.Lp.vanishingOn_union`). Splitting along a null measurable set `t` decomposes it
-as `vanishingOn (s ∪ t) ⊔ vanishingOn (s ∪ tᶜ)`
-(`MeasureTheory.Lp.vanishingOn_union_sup_vanishingOn_union_compl`), so if the sections vanishing
-off `s` have infinite rank, so do those vanishing off `s \ t` or off `s ∩ t`
-(`MeasureTheory.Lp.not_finite_vanishingOn_compl_diff_or_inter`). It is the kernel of the
-cut-off to `s` (`MeasureTheory.Lp.mem_vanishingOn_iff_indicatorMultiplication_eq_zero`), and the
-cut-off to the complement of `s` lands in it
-(`MeasureTheory.Lp.indicatorMultiplication_compl_mem_vanishingOn`).
+The sections of $`L^p(\mu, F)` vanishing almost everywhere on a set $`s` form a submodule
+{forward_lean}`MeasureTheory.Lp.vanishingOn 𝕜 F p μ s`
+({forward}`MeasureTheory.Lp.mem_vanishingOn_iff`), which
+shrinks as $`s` grows ({forward}`MeasureTheory.Lp.vanishingOn_anti`), is everything for
+$`s = \emptyset` ({forward}`MeasureTheory.Lp.vanishingOn_empty`) and turns unions into intersections
+({forward}`MeasureTheory.Lp.vanishingOn_union`). Splitting along a null measurable set $`t`
+decomposes it as
+$`\operatorname{vanishingOn}(s \cup t) \sqcup \operatorname{vanishingOn}(s \cup t^c)`
+({forward}`MeasureTheory.Lp.vanishingOn_union_sup_vanishingOn_union_compl`), so if the sections
+vanishing off $`s` have infinite rank, so do those vanishing off $`s \setminus t` or off $`s \cap t`
+({forward}`MeasureTheory.Lp.not_finite_vanishingOn_compl_diff_or_inter`). It is the kernel of the
+cut-off to $`s` ({forward}`MeasureTheory.Lp.mem_vanishingOn_iff_indicatorMultiplication_eq_zero`),
+and the cut-off to the complement of $`s` lands in it
+({forward}`MeasureTheory.Lp.indicatorMultiplication_compl_mem_vanishingOn`).
 
-For a decreasing family of sets `s i`, the submodules `vanishingOn 𝕜 F p μ (s i)` increase, and a
-finitely generated submodule below their supremum lies below one of them. So if every section of a
-finitely generated space of `Lᵖ` sections vanishes on some `s i`, they all vanish on one common
-`s i` (`Submodule.FG.exists_forall_ae_eq_zero_of_antitone`). Linear gluing uses this to give
+For a decreasing family of sets $`s(i)`, the submodules
+$`\operatorname{vanishingOn}(\Bbbk, F, p, \mu, s(i))` increase, and a finitely generated submodule
+below their supremum lies below one of them. So if every section of a finitely generated space of
+$`L^p` sections vanishes on some $`s(i)`, they all vanish on one common $`s(i)`
+({forward}`Submodule.FG.exists_forall_ae_eq_zero_of_antitone`). Linear gluing uses this to give
 finite-dimensional stabilizers of Fredholm operators a common bounded support.
 -/
 
@@ -44,7 +50,8 @@ variable {𝕜 F α : Type*} [NormedRing 𝕜] [NormedAddCommGroup F] [Module �
   [MeasurableSpace α]
 
 variable (𝕜 F) in
-/-- The submodule of `Lᵖ(μ, F)` of the sections vanishing almost everywhere on a set `s`. -/
+/-- The submodule of $`L^p(\mu, F)` of the sections vanishing almost everywhere on a set {lean}`s`.
+-/
 def vanishingOn (p : ℝ≥0∞) (μ : Measure α) (s : Set α) : Submodule 𝕜 (Lp F p μ) where
   carrier := {η | ∀ᵐ x ∂μ, x ∈ s → η x = 0}
   zero_mem' := by filter_upwards [Lp.coeFn_zero F p μ] with x hx _ using hx
@@ -57,7 +64,8 @@ def vanishingOn (p : ℝ≥0∞) (μ : Measure α) (s : Set α) : Submodule 𝕜
 
 variable {p : ℝ≥0∞} {μ : Measure α}
 
-/-- A section lies in `vanishingOn 𝕜 F p μ s` when it vanishes almost everywhere on `s`. -/
+/-- A section lies in {lean}`vanishingOn 𝕜 F p μ s` when it vanishes almost everywhere on {lean}`s`.
+-/
 @[simp]
 theorem mem_vanishingOn_iff {s : Set α} {η : Lp F p μ} :
     η ∈ vanishingOn 𝕜 F p μ s ↔ ∀ᵐ x ∂μ, x ∈ s → η x = 0 :=
@@ -72,14 +80,14 @@ theorem vanishingOn_anti : Antitone (vanishingOn 𝕜 F p μ) := fun _ _ hst _ h
 theorem vanishingOn_empty : vanishingOn 𝕜 F p μ ∅ = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ mem_vanishingOn_iff.2 <| Eventually.of_forall fun _ hx ↦ hx.elim
 
-/-- A section vanishes on `s ∪ t` exactly when it vanishes on `s` and on `t`. -/
+/-- A section vanishes on $`s \cup t` exactly when it vanishes on {lean}`s` and on {lean}`t`. -/
 theorem vanishingOn_union (s t : Set α) :
     vanishingOn 𝕜 F p μ (s ∪ t) = vanishingOn 𝕜 F p μ s ⊓ vanishingOn 𝕜 F p μ t := by
   ext η
   simp only [Submodule.mem_inf, mem_vanishingOn_iff, mem_union, or_imp, eventually_and]
 
-/-- **Splitting along a null measurable set.** A section vanishing on `s` is the sum of its
-cut-offs to `tᶜ` and to `t`, which vanish on `s ∪ t` and on `s ∪ tᶜ`. -/
+/-- *Splitting along a null measurable set.* A section vanishing on {lean}`s` is the sum of its
+cut-offs to $`t^c` and to {lean}`t`, which vanish on $`s \cup t` and on $`s \cup t^c`. -/
 theorem vanishingOn_union_sup_vanishingOn_union_compl {s t : Set α} (ht : NullMeasurableSet t μ) :
     vanishingOn 𝕜 F p μ (s ∪ t) ⊔ vanishingOn 𝕜 F p μ (s ∪ tᶜ) = vanishingOn 𝕜 F p μ s := by
   refine le_antisymm (sup_le (vanishingOn_anti subset_union_left)
@@ -104,9 +112,10 @@ theorem vanishingOn_union_sup_vanishingOn_union_compl {s t : Set α} (ht : NullM
     with x hx hx₁ hx₂
   rw [hx, Pi.add_apply, hx₁, hx₂, add_comm, indicator_self_add_compl_apply]
 
-/-- **Infinite rank survives a split.** If the sections vanishing off `s` do not form a finite
-module, then for a null measurable set `t` the sections vanishing off `s \ t`, or those vanishing
-off `s ∩ t`, do not form a finite module: the first module is the sum of the other two. -/
+/-- *Infinite rank survives a split.* If the sections vanishing off {lean}`s` do not form a finite
+module, then for a null measurable set {lean}`t` the sections vanishing off {lean}`s \ t`, or those
+vanishing off $`s \cap t`, do not form a finite module: the first module is the sum of the other
+two. -/
 theorem not_finite_vanishingOn_compl_diff_or_inter {s t : Set α} (ht : NullMeasurableSet t μ)
     (h : ¬ Module.Finite 𝕜 (vanishingOn 𝕜 F p μ sᶜ)) :
     ¬ Module.Finite 𝕜 (vanishingOn 𝕜 F p μ (s \ t)ᶜ) ∨
@@ -123,8 +132,9 @@ section Indicator
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [Fact (1 ≤ p)] {s : Set α}
 
-/-- A section vanishes almost everywhere on a measurable set `s` exactly when its cut-off to `s`
-is zero: `vanishingOn 𝕜 F p μ s` is the kernel of `indicatorMultiplication 𝕜 p hs`. -/
+/-- A section vanishes almost everywhere on a measurable set {lean}`s` exactly when its cut-off to
+{lean}`s` is zero: {lean}`vanishingOn 𝕜 F p μ s` is the kernel of
+$`\operatorname{indicatorMultiplication}(\mathbb{k}, p, hs)`. -/
 theorem mem_vanishingOn_iff_indicatorMultiplication_eq_zero (hs : MeasurableSet s)
     {η : Lp F p μ} : η ∈ vanishingOn 𝕜 F p μ s ↔ indicatorMultiplication 𝕜 p hs η = 0 := by
   rw [mem_vanishingOn_iff, Lp.eq_zero_iff_ae_eq_zero]
@@ -134,8 +144,8 @@ theorem mem_vanishingOn_iff_indicatorMultiplication_eq_zero (hs : MeasurableSet 
   · filter_upwards [h, indicatorMultiplication_ae (𝕜 := 𝕜) hs η] with x hx hi hxs
     simpa [hi, hxs] using hx
 
-/-- Cutting a section off to the complement of a measurable set `s` gives a section vanishing
-on `s`. -/
+/-- Cutting a section off to the complement of a measurable set {lean}`s` gives a section vanishing
+on {lean}`s`. -/
 theorem indicatorMultiplication_compl_mem_vanishingOn (hs : MeasurableSet s) (f : Lp F p μ) :
     indicatorMultiplication 𝕜 p hs.compl f ∈ vanishingOn 𝕜 F p μ s := by
   filter_upwards [indicatorMultiplication_ae (𝕜 := 𝕜) hs.compl f] with x hx hxs
@@ -145,9 +155,9 @@ end Indicator
 
 end MeasureTheory.Lp
 
-/-- **Common vanishing set of finitely many sections.** Let `s i` be a decreasing family of sets.
-If every section of a finitely generated space `S` of `Lᵖ` sections vanishes almost everywhere on
-some `s i`, they all vanish almost everywhere on one common `s i`. -/
+/-- *Common vanishing set of finitely many sections.* Let $`s(i)` be a decreasing family of sets. If
+every section of a finitely generated space {lean}`S` of $`L^p` sections vanishes almost everywhere
+on some $`s(i)`, they all vanish almost everywhere on one common $`s(i)`. -/
 theorem Submodule.FG.exists_forall_ae_eq_zero_of_antitone {𝕜 F α ι : Type*} [NormedRing 𝕜]
     [NormedAddCommGroup F] [Module 𝕜 F] [IsBoundedSMul 𝕜 F] [MeasurableSpace α] {μ : Measure α}
     {p : ℝ≥0∞} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι] {s : ι → Set α}

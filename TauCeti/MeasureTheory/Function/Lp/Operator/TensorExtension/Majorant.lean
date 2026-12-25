@@ -13,31 +13,37 @@ import TauCeti.Algebra.Order.Group.DimensionGroup.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive majorants from `ℓ¹`-valued extensions
+# Positive majorants from $`\mathcal{l}^1`-valued extensions
 
-Let `T : Lᵖ(μ) → L^q(ν)` be a bounded operator between scalar Lebesgue spaces over `𝕜 = ℝ` or `ℂ`,
-and write `ℓ¹` for `L¹(ℕ, count)`. If `T` has a tensor extension `T_{ℓ¹}` to `ℓ¹`-valued functions,
-then it is bounded on finite `ℓ¹`-sums
-(`ContinuousLinearMap.HasTensorExtension.norm_sum_normLp_le`):
+Let $`T : L^p(\mu) \to L^q(\nu)` be a bounded operator between scalar Lebesgue spaces over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and write $`\mathcal{l}^1` for
+$`L^1(\mathbb{N}, \operatorname{count})`. If $`T` has a tensor extension $`T_{\mathcal{l}^1}` to
+$`\mathcal{l}^1`-valued functions, then it is bounded on finite $`\mathcal{l}^1`-sums
+({forward}`ContinuousLinearMap.HasTensorExtension.norm_sum_normLp_le`):
 
-`‖∑ᵢ |T φᵢ|‖_{L^q} ≤ ‖T_{ℓ¹}‖ ‖∑ᵢ |φᵢ|‖_{Lᵖ}`.
+$`\|\sum_i |T \varphi_i|\|_{L^q} \le \|T_{\ell^1}\| \, \|\sum_i |\varphi_i|\|_{L^p}`.
 
-For `1 ≤ p, q < ∞` it then has a **positive majorant**
-(`ContinuousLinearMap.HasTensorExtension.exists_positive_majorant`): a positive real operator
-`D : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` with `‖D‖ ≤ ‖T_{ℓ¹}‖` and `|T φ| ≤ D |φ|` almost everywhere for every
-`φ`. The majorant is the modulus of `T` given by the Riesz–Kantorovich formula: for `u ≥ 0`, `D u`
-is the least upper bound in `L^q` of the sums `∑ⱼ |T uⱼ|` over the finite decompositions
-`u = ∑ⱼ uⱼ` into nonnegative parts, and `D f = D f⁺ - D f⁻` in general. This least upper bound
-exists because nonempty directed families of nonnegative classes with bounded norms in `L^q`,
-`q < ∞`, have one (`MeasureTheory.Lp.exists_isLUB_mem_closure_of_directedOn`).
+For $`1 \le p, q < \infty` it then has a *positive majorant*
+({forward}`ContinuousLinearMap.HasTensorExtension.exists_positive_majorant`): a positive real
+operator $`D : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` with
+$`\|D\| \le \|T_{\mathcal{l}^1}\|` and $`|T \varphi| \le D |\varphi|` almost everywhere for every
+$`\varphi`. The majorant is the modulus of $`T` given by the Riesz–Kantorovich formula: for
+$`u \ge 0`, $`D u` is the least upper bound in $`L^q` of the sums $`\sum_j |T u_j|` over the finite
+decompositions $`u = \sum_j u_j` into nonnegative parts, and $`D f = D f^+ - D f^-` in general. This
+least upper bound exists because nonempty directed families of nonnegative classes with bounded
+norms in $`L^q`, $`q < \infty`, have one
+({name}`MeasureTheory.Lp.exists_isLUB_mem_closure_of_directedOn`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1.
-* C. D. Aliprantis and O. Burkinshaw, *Positive Operators*, Springer, 2006, Chapter 1 (the
+* C. D. Aliprantis and O. Burkinshaw, _Positive Operators_, Springer, 2006, Chapter 1 (the
   modulus of an order bounded operator and the Riesz–Kantorovich formula).
 -/
 
@@ -51,18 +57,18 @@ namespace ContinuousLinearMap
 variable {𝕜 S R : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSpace R]
   {μ : Measure S} {ν : Measure R} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-! ### The `ℓ¹` bound -/
+/-! ### The $`\mathcal{l}^1` bound -/
 
 section LpOne
 
 variable (𝕜) in
-/-- The `n`-th unit vector of `ℓ¹ = L¹(ℕ, count)`. -/
+/-- The {lean}`n`-th unit vector of $`\ell^1 = L^1(\mathbb{N}, \operatorname{count})`. -/
 private noncomputable def unitVec (n : ℕ) : Lp 𝕜 1 (Measure.count : Measure ℕ) :=
   indicatorConstLp 1 (measurableSet_singleton n)
     ((Measure.count_singleton n).trans_ne ENNReal.one_ne_top) 1
 
-/-- A finite sum of distinct unit vectors of `ℓ¹` with scalar coefficients has norm the sum of the
-moduli of the coefficients. -/
+/-- A finite sum of distinct unit vectors of $`\mathcal{l}^1` with scalar coefficients has norm the
+sum of the moduli of the coefficients. -/
 private theorem norm_sum_smul_unitVec {ι : Type*} [Fintype ι] {g : ι → ℕ}
     (hg : Function.Injective g) (c : ι → 𝕜) :
     ‖∑ i, c i • unitVec 𝕜 (g i)‖ = ∑ i, ‖c i‖ := by
@@ -71,8 +77,8 @@ private theorem norm_sum_smul_unitVec {ι : Type*} [Fintype ι] {g : ι → ℕ}
     (fun i j hij ↦ Set.disjoint_singleton.2 (hg.ne hij))]
   simp [measureReal_def]
 
-/-- Placing finitely many functions `ψᵢ` along distinct unit vectors of `ℓ¹` gives an `ℓ¹`-valued
-function with pointwise norm `∑ᵢ |ψᵢ|`. -/
+/-- Placing finitely many functions $`\psi_i` along distinct unit vectors of $`\mathcal{l}^1` gives
+an $`\mathcal{l}^1`-valued function with pointwise norm $`\sum_i |\psi_i|`. -/
 private theorem norm_sum_toSpanSingleton_compLp {ι T : Type*} [Fintype ι] [MeasurableSpace T]
     {m : Measure T} {r : ℝ≥0∞} {g : ι → ℕ} (hg : Function.Injective g)
     (ψ : ι → Lp 𝕜 r m) :
@@ -93,9 +99,10 @@ private theorem norm_sum_toSpanSingleton_compLp {ι T : Type*} [Fintype ι] [Mea
     rw [norm_sum_smul_unitVec hg, Real.norm_of_nonneg (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _)]
   exact Lp.norm_eq_norm_of_ae_eq hF
 
-/-- **The `ℓ¹` bound.** If `T : Lᵖ(μ) → L^q(ν)` has a tensor extension `T_{ℓ¹}` to
-`ℓ¹ = L¹(ℕ, count)`, then for finitely many `φᵢ ∈ Lᵖ(μ)`,
-`‖∑ᵢ |T φᵢ|‖ ≤ ‖T_{ℓ¹}‖ ‖∑ᵢ |φᵢ|‖`. -/
+/-- *The $`\mathcal{l}^1` bound.* If $`T : L^p(\mu) \to L^q(\nu)` has a tensor extension
+$`T_{\mathcal{l}^1}` to $`\ell^1 = L^1(\mathbb{N}, \operatorname{count})`, then for finitely many
+$`\varphi_i \in L^p(\mu)`, $`\|\sum_i |T \varphi_i|\| \le \|T_{\ell^1}\| \, \|\sum_i |\varphi_i|\|`.
+-/
 theorem HasTensorExtension.norm_sum_normLp_le {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
     (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ))) {ι : Type*} [Fintype ι]
     (φ : ι → Lp 𝕜 p μ) :
@@ -115,7 +122,8 @@ section Decomposition
 
 variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
 
-/-- The sums `∑ⱼ |T uⱼ|` over the finite decompositions `v = ∑ⱼ uⱼ` into nonnegative parts. -/
+/-- The sums $`\sum_j |T u_j|` over the finite decompositions $`v = \sum_j u_j` into nonnegative
+parts. -/
 private def decompositionSums (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) (v : Lp ℝ p μ) :
     Set (Lp ℝ q ν) :=
   {a | ∃ (n : ℕ) (u : Fin n → Lp ℝ p μ), (∀ j, 0 ≤ u j) ∧ ∑ j, u j = v ∧
@@ -140,7 +148,8 @@ private theorem nonneg_of_mem_decompositionSums {v : Lp ℝ p μ} {a : Lp ℝ q 
   obtain ⟨n, u, -, -, rfl⟩ := ha
   exact Finset.sum_nonneg fun j _ ↦ Lp.normLp_nonneg _
 
-/-- The `ℓ¹` bound bounds every decomposition sum of `v` by `‖T_{ℓ¹}‖ ‖v‖`. -/
+/-- The $`\mathcal{l}^1` bound bounds every decomposition sum of {lean}`v` by
+$`\|T_{\mathcal{l}^1}\| \|v\|`. -/
 private theorem norm_le_of_mem_decompositionSums
     (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ))) {v : Lp ℝ p μ}
     {a : Lp ℝ q ν} (ha : a ∈ decompositionSums T v) :
@@ -150,13 +159,13 @@ private theorem norm_le_of_mem_decompositionSums
     simp [abs_of_nonneg (hu _)]
   simpa only [hsum] using h.norm_sum_normLp_le fun j ↦ Lp.ofRealLI 𝕜 p μ (u j)
 
-/-- `|T (∑ⱼ xⱼ)| ≤ ∑ⱼ |T xⱼ|` for real classes `xⱼ`. -/
+/-- $`|T(\sum_j x_j)| \le \sum_j |T x_j|` for real classes $`x_j`. -/
 private theorem normLp_apply_sum_le {ι : Type*} (s : Finset ι) (x : ι → Lp ℝ p μ) :
     Lp.normLp (T (Lp.ofRealLI 𝕜 p μ (∑ j ∈ s, x j))) ≤
       ∑ j ∈ s, Lp.normLp (T (Lp.ofRealLI 𝕜 p μ (x j))) := by
   simpa only [map_sum] using Lp.normLp_sum_le _ _
 
-/-- Two decomposition sums of `v` are dominated by the sum along a common refinement. -/
+/-- Two decomposition sums of {lean}`v` are dominated by the sum along a common refinement. -/
 private theorem directedOn_decompositionSums (v : Lp ℝ p μ) :
     DirectedOn (· ≤ ·) (decompositionSums T v) := by
   rintro _ ⟨n, u, hu, rfl, rfl⟩ _ ⟨m, w, hw, hwv, rfl⟩
@@ -176,7 +185,7 @@ private theorem directedOn_decompositionSums (v : Lp ℝ p μ) :
     rw [← hxw k hk]
     exact normLp_apply_sum_le _ _
 
-/-- Concatenating decompositions of `u` and `w` decomposes `u + w`. -/
+/-- Concatenating decompositions of {lean}`u` and {lean}`w` decomposes $`u + w`. -/
 private theorem add_mem_decompositionSums {u w : Lp ℝ p μ} {a b : Lp ℝ q ν}
     (ha : a ∈ decompositionSums T u) (hb : b ∈ decompositionSums T w) :
     a + b ∈ decompositionSums T (u + w) := by
@@ -186,7 +195,7 @@ private theorem add_mem_decompositionSums {u w : Lp ℝ p μ} {a b : Lp ℝ q ν
     sum_mem_decompositionSums (T := T) (u := Sum.elim x y) (fun i ↦ by cases i <;> simp [*])
       (by simp [Fintype.sum_sum_type])
 
-/-- Splitting a decomposition of `u + w` along `u` and `w`. -/
+/-- Splitting a decomposition of $`u + w` along {lean}`u` and {lean}`w`. -/
 private theorem exists_le_add_of_mem_decompositionSums {u w : Lp ℝ p μ} (hu : 0 ≤ u)
     (hw : 0 ≤ w) {a : Lp ℝ q ν} (ha : a ∈ decompositionSums T (u + w)) :
     ∃ b ∈ decompositionSums T u, ∃ c ∈ decompositionSums T w, a ≤ b + c := by
@@ -204,7 +213,7 @@ private theorem exists_le_add_of_mem_decompositionSums {u w : Lp ℝ p μ} (hu :
   rw [← hyx j hj]
   simpa only [Fin.sum_univ_two] using normLp_apply_sum_le Finset.univ (y j)
 
-/-- Scaling a decomposition of `v` by `c ≥ 0` decomposes `c • v`. -/
+/-- Scaling a decomposition of {lean}`v` by $`c \ge 0` decomposes $`c \cdot v`. -/
 private theorem smul_mem_decompositionSums {v : Lp ℝ p μ} {a : Lp ℝ q ν}
     (ha : a ∈ decompositionSums T v) {c : ℝ} (hc : 0 ≤ c) :
     c • a ∈ decompositionSums T (c • v) := by
@@ -222,13 +231,14 @@ section PositiveCone
 
 variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν}
 
-/-- The supremum of the decomposition sums of `v`, when it exists, and zero otherwise. -/
+/-- The supremum of the decomposition sums of {lean}`v`, when it exists, and zero otherwise. -/
 private noncomputable def posMajorant (T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν) (v : Lp ℝ p μ) :
     Lp ℝ q ν :=
   open Classical in
   if h : ∃ g, IsLUB (decompositionSums T v) g then h.choose else 0
 
-/-- For `q < ∞` and `v ≥ 0`, the decomposition sums of `v` have a supremum in their closure. -/
+/-- For $`q < \infty` and $`v \ge 0`, the decomposition sums of {lean}`v` have a supremum in their
+closure. -/
 private theorem isLUB_posMajorant (hq : q ≠ ∞)
     (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ))) {v : Lp ℝ p μ}
     (hv : 0 ≤ v) :
@@ -307,7 +317,7 @@ private theorem posMajorant_sub_eq {a b c d : Lp ℝ p μ} (ha : 0 ≤ a) (hb : 
   rw [posMajorant_add hq h ha hd, posMajorant_add hq h hc hb] at this
   rw [sub_eq_sub_iff_add_eq_add, this]
 
-/-- `f ↦ D f⁺ - D f⁻` is positively homogeneous. -/
+/-- $`f \mapsto D f^+ - D f^-` is positively homogeneous. -/
 private theorem posMajorant_sub_smul (f : Lp ℝ p μ) {c : ℝ} (hc : 0 < c) :
     posMajorant T (c • f)⁺ - posMajorant T (c • f)⁻ =
       c • (posMajorant T f⁺ - posMajorant T f⁻) := by
@@ -326,7 +336,7 @@ section Majorant
 variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (hq : q ≠ ∞)
   (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ)))
 
-/-- `f ↦ D f⁺ - D f⁻` for the majorant `D` on the positive cone. -/
+/-- $`f \mapsto D f^+ - D f^-` for the majorant $`D` on the positive cone. -/
 private noncomputable def majorantₗ : Lp ℝ p μ →ₗ[ℝ] Lp ℝ q ν where
   toFun f := posMajorant T f⁺ - posMajorant T f⁻
   map_add' f g := by
@@ -369,7 +379,7 @@ private theorem abs_majorantₗ_le (f : Lp ℝ p μ) : |majorantₗ hq h f| ≤ 
   rw [neg_sub]
   exact (sub_le_self _ h₁).trans (le_add_of_nonneg_left h₁)
 
-/-- The positive majorant as a bounded operator `Lᵖ(μ; ℝ) → L^q(ν; ℝ)`. -/
+/-- The positive majorant as a bounded operator $`L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})`. -/
 private noncomputable def majorant : Lp ℝ p μ →L[ℝ] Lp ℝ q ν :=
   (majorantₗ hq h).mkContinuous ‖T.tensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ))‖
     fun f ↦ by
@@ -386,8 +396,8 @@ end Majorant
 
 /-! ### Domination -/
 
-/-- Multiplying `|φ|` by a simple function `σ` recombines the decomposition of `|φ|` along the
-level sets of `σ`, with the values of `σ` as coefficients. -/
+/-- Multiplying $`|\varphi|` by a simple function {lean}`σ` recombines the decomposition of
+$`|\varphi|` along the level sets of {lean}`σ`, with the values of {lean}`σ` as coefficients. -/
 private theorem exists_toLp_simpleFunc_mul_eq (σ : SimpleFunc S 𝕜) (φ : Lp 𝕜 p μ)
     (hσ : MemLp (fun s ↦ σ s * (‖φ s‖ : 𝕜)) p μ) :
     ∃ u : σ.range → Lp ℝ p μ, (∀ c, 0 ≤ u c) ∧ ∑ c, u c = Lp.normLp φ ∧
@@ -431,8 +441,8 @@ variable {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (hq : q ≠ ∞)
   (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ)))
 include hq h
 
-/-- Recombining a decomposition of `v` with coefficients of modulus at most one stays below the
-majorant of `v`. -/
+/-- Recombining a decomposition of {lean}`v` with coefficients of modulus at most one stays below
+the majorant of {lean}`v`. -/
 private theorem normLp_sum_smul_le_posMajorant {ι : Type*} [Fintype ι] {u : ι → Lp ℝ p μ}
     (hu : ∀ i, 0 ≤ u i) {v : Lp ℝ p μ} (hv : ∑ i, u i = v) {c : ι → 𝕜} (hc : ∀ i, ‖c i‖ ≤ 1) :
     Lp.normLp (T (∑ i, c i • Lp.ofRealLI 𝕜 p μ (u i))) ≤ posMajorant T v := by
@@ -443,8 +453,8 @@ private theorem normLp_sum_smul_le_posMajorant {ι : Type*} [Fintype ι] {u : ι
   rw [map_smul, Lp.normLp_smul]
   exact smul_le_of_le_one_left (Lp.normLp_nonneg _) (hc i)
 
-/-- **Domination.** `|T φ| ≤ D |φ|` for the majorant `D`, proved by approximating the phase of `φ`
-by simple functions with values in the closed unit ball. -/
+/-- *Domination.* $`|T \varphi| \le D |\varphi|` for the majorant $`D`, proved by approximating the
+phase of {lean}`φ` by simple functions with values in the closed unit ball. -/
 private theorem normLp_le_posMajorant (hp : p ≠ ∞) (φ : Lp 𝕜 p μ) :
     Lp.normLp (T φ) ≤ posMajorant T (Lp.normLp φ) := by
   -- The phase `φ / |φ|` and simple approximations `σ n` of it in the closed unit ball.
@@ -490,10 +500,11 @@ private theorem normLp_le_posMajorant (hp : p ≠ ∞) (φ : Lp 𝕜 p μ) :
 
 end Domination
 
-/-- **Positive majorants from `ℓ¹`-valued extensions.** For `1 ≤ p, q < ∞`, if
-`T : Lᵖ(μ) → L^q(ν)` has a tensor extension `T_{ℓ¹}` to `ℓ¹ = L¹(ℕ, count)`, then there is a
-positive real operator `D : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` with `‖D‖ ≤ ‖T_{ℓ¹}‖` and `|T φ| ≤ D |φ|` almost
-everywhere for every `φ ∈ Lᵖ(μ)`. -/
+/-- *Positive majorants from $`\mathcal{l}^1`-valued extensions.* For $`1 \le p, q < \infty`, if
+$`T : L^p(\mu) \to L^q(\nu)` has a tensor extension $`T_{\mathcal{l}^1}` to
+$`\ell^1 = L^1(\mathbb{N}, \operatorname{count})`, then there is a positive real operator
+$`D : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` with $`\|D\| \le \|T_{\mathcal{l}^1}\|` and
+$`|T \varphi| \le D |\varphi|` almost everywhere for every $`\varphi \in L^p(\mu)`. -/
 theorem HasTensorExtension.exists_positive_majorant (hp : p ≠ ∞) (hq : q ≠ ∞)
     {T : Lp 𝕜 p μ →L[𝕜] Lp 𝕜 q ν} (h : T.HasTensorExtension (Lp 𝕜 1 (Measure.count : Measure ℕ))) :
     ∃ D : Lp ℝ p μ →L[ℝ] Lp ℝ q ν, D.IsPositiveOnLp ∧

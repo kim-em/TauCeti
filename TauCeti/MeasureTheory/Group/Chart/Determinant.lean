@@ -11,10 +11,12 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Data.ENNReal.Pow
 import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
 
+set_option doc.verso true
+
 /-!
 # Haar factors in a linear chart
 
-Let `m` be a regular s-finite Haar measure invariant under inversion. Suppose a chart has
+Let $`m` be a regular s-finite Haar measure invariant under inversion. Suppose a chart has
 range of positive measure, is continuous near zero and controls translations there. If it
 intertwines a contracting linear map and a group automorphism, their volume
 factors agree. The inverse factor is the reciprocal determinant in the leaf
@@ -38,11 +40,11 @@ variable {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable [FiniteDimensional ℝ V] [m.IsInvInvariant]
 
 include m in
-/-- Let `m` be a regular s-finite Haar measure invariant under inversion.
-Suppose that the range of `φ` has positive measure and that `φ` is continuous
-with a uniform translation bound on a neighborhood of `0`.
-If `φ` intertwines the contracting linear map `F` with the automorphism `D`,
-the Haar factor of `D` is `|det F|`. -/
+/-- Let {lean}`m` be a regular s-finite Haar measure invariant under inversion.
+Suppose that the range of {lean}`φ` has positive measure and that {lean}`φ` is continuous
+with a uniform translation bound on a neighborhood of $`0`.
+If {lean}`φ` intertwines the contracting linear map {lean}`F` with the automorphism {lean}`D`,
+the Haar factor of {lean}`D` is $`|\det F|`. -/
 theorem mulEquivHaarChar_eq_abs_det {U : Set V}
     (hφ : ContinuousOn φ U) (ho : 0 < m (range φ))
     (he : Function.Semiconj φ F D)
@@ -92,11 +94,11 @@ theorem mulEquivHaarChar_eq_abs_det {U : Set V}
     (ENNReal.le_of_forall_pow_le_mul_pow hc' (fun n ↦ (hp n).2))
 
 include m in
-/-- Let `m` be a regular s-finite Haar measure invariant under inversion.
-Suppose that the range of `φ` has positive measure and that `φ` is continuous
-with a uniform translation bound on a neighborhood of `0`.
-If `φ` intertwines the contracting linear map `F` with the automorphism `D`,
-the Haar factor of `D.symm` is the reciprocal of `|det F|`. -/
+/-- Let {lean}`m` be a regular s-finite Haar measure invariant under inversion.
+Suppose that the range of {lean}`φ` has positive measure and that {lean}`φ` is continuous
+with a uniform translation bound on a neighborhood of $`0`.
+If {lean}`φ` intertwines the contracting linear map {lean}`F` with the automorphism {lean}`D`,
+the Haar factor of {lean}`D.symm` is the reciprocal of $`|\det F|`. -/
 theorem mulEquivHaarChar_symm_eq_inv_abs_det {U : Set V}
     (hφ : ContinuousOn φ U) (ho : 0 < m (range φ))
     (he : Function.Semiconj φ F D)

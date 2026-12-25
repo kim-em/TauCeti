@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` seminorms and Markov kernels
+# $`L^p` seminorms and Markov kernels
 
-The pointwise `Lᵖ` seminorm of a strongly measurable function against a kernel is measurable.
-Taking its `Lᵖ` seminorm against a measure gives the seminorm against the mixture measure. Both
-statements hold for every exponent `p`, including `0` and `∞`.
+The pointwise $`L^p` seminorm of a strongly measurable function against a kernel is measurable.
+Taking its $`L^p` seminorm against a measure gives the seminorm against the mixture measure. Both
+statements hold for every exponent $`p`, including $`0` and $`\infty`.
 
 ## Main statements
 
-* `TauCeti.measurable_eLpNorm_kernel`: measurability of the pointwise seminorm;
-* `TauCeti.eLpNorm_eLpNorm_kernel`: the seminorm of pointwise seminorms equals the seminorm
+* {forward}`TauCeti.measurable_eLpNorm_kernel`: measurability of the pointwise seminorm;
+* {forward}`TauCeti.eLpNorm_eLpNorm_kernel`: the seminorm of pointwise seminorms equals the seminorm
   against the mixture.
 -/
 
@@ -35,8 +38,8 @@ universe u v w
 variable {X : Type u} {Y : Type v} {ε : Type w} [MeasurableSpace X] [MeasurableSpace Y]
   [TopologicalSpace ε] [ContinuousENorm ε] {p : ℝ≥0∞}
 
-/-- The pointwise `L^p` seminorm `x ↦ ‖f‖_{L^p (κ x)}` of a strongly measurable function against
-a kernel is measurable, for every exponent `p`. -/
+/-- The pointwise $`L^p` seminorm $`x \mapsto \|f\|_{L^p(\kappa(x))}` of a strongly measurable
+function against a kernel is measurable, for every exponent {lean}`p`. -/
 theorem measurable_eLpNorm_kernel (κ : Kernel X Y) {f : Y → ε} (hf : StronglyMeasurable f) :
     Measurable fun x ↦ eLpNorm f p (κ x) := by
   simp only [← eLpNorm_eNorm f hf.aestronglyMeasurable]
@@ -56,8 +59,10 @@ theorem measurable_eLpNorm_kernel (κ : Kernel X Y) {f : Y → ε} (hf : Strongl
   simp only [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp hg.aestronglyMeasurable]
   exact ((hg.eNorm.pow_const _).lintegral_kernel).pow_const _
 
-/-- Averaging the pointwise `L^p` seminorms `x ↦ ‖f‖_{L^p (κ x)}` over `μ` in `L^p` gives the
-`L^p` seminorm of `f` against the mixture `κ ∘ₘ μ`, for every exponent `p`. -/
+/-- Averaging the pointwise $`L^p` seminorms $`x \mapsto \|f\|_{L^p(\kappa(x))}` over {lean}`μ` in
+$`L^p` gives the $`L^p` seminorm of {lean}`f` against the mixture {lean}`κ ∘ₘ μ`, for every exponent
+{lean}`p`.
+-/
 @[simp] theorem eLpNorm_eLpNorm_kernel (κ : Kernel X Y) (μ : Measure X) {f : Y → ε}
     (hf : AEStronglyMeasurable f (κ ∘ₘ μ)) :
     eLpNorm (fun x ↦ eLpNorm f p (κ x)) p μ = eLpNorm f p (κ ∘ₘ μ) := by

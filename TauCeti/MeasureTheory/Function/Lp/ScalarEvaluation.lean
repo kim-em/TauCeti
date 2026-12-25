@@ -12,44 +12,55 @@ import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.Normed.Operator.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-evaluation operator of a Banach-valued function
 
-Let `f : S → X` be a function into a normed space, and let a Banach space `Y` act on `X` by
-continuous linear functionals through `ι : Y →L[𝕜] StrongDual 𝕜 X`: for instance the dual itself
-with `ι` the identity, or, for `X` a dual space, a predual through its canonical embedding into
-the bidual. When every scalar test `s ↦ ι y (f s)` lies in `Lᵖ(μ)`, the map `y ↦ [ι y ∘ f]` is
-linear, and the closed graph theorem shows it is bounded:
-`TauCeti.scalarEvalLp f ι hf : Y →L[𝕜] Lp 𝕜 p μ`. No measurability of `f` is assumed. This
-operator is the starting point of weak (Dunford and Pettis) integration, where integrating its
-values against scalar test functions produces functionals on `Y`.
+Let $`f : S \to X` be a function into a normed space, and let a Banach space $`Y` act on $`X` by
+continuous linear functionals through a continuous $`\Bbbk`-linear map $`\iota` from $`Y` to the
+strong dual of $`X` ({name}`StrongDual` $`\Bbbk` $`X`): for instance the dual itself with $`\iota`
+the identity, or, for $`X` a dual space, a predual through its canonical embedding into the bidual.
+When every scalar test $`s \mapsto \iota(y)(f(s))` lies in $`L^p(\mu)`, the map
+$`y \mapsto [\iota y \circ f]` is linear, and the closed graph theorem shows it is bounded: the
+operator {forward}`TauCeti.scalarEvalLp`, applied to $`f`, $`\iota` and $`\mathit{hf}`, a continuous
+$`\Bbbk`-linear map from $`Y` to $`L^p(\mu)` ({name}`MeasureTheory.Lp` with scalars $`\Bbbk`,
+exponent $`p` and measure $`\mu`). No measurability of $`f` is assumed. This operator is the
+starting point of weak (Dunford and Pettis) integration, where integrating its values against scalar
+test functions produces functionals on $`Y`.
 
-The file records the value of the operator at each test through its `Lᵖ` class
-(`TauCeti.scalarEvalLp_apply_eq_iff`), its invariance under almost-everywhere equality of the
-scalar tests, its linearity in `f`, the change of tests along a bounded linear map and
-compatibility with bounded linear maps on `X` through their adjoints. For `f ∈ Lᵖ(μ; X)` its norm
-is at most `‖ι‖ ‖f‖_p` (`TauCeti.norm_scalarEvalLp_le`). Over a densely normed field, such as `ℝ`
-or `ℂ`, its norm is the supremum of the `Lᵖ` norms of the scalar tests `ι y ∘ f` over the closed
-unit ball of `Y` (`TauCeti.eNorm_scalarEvalLp`; for `p = 1`, the integrals of `|ι y ∘ f|`,
-`TauCeti.eNorm_scalarEvalLp_one`).
+The file records the value of the operator at each test through its $`L^p` class
+({forward}`TauCeti.scalarEvalLp_apply_eq_iff`), its invariance under almost-everywhere equality of
+the scalar tests, its linearity in $`f`, the change of tests along a bounded linear map and
+compatibility with bounded linear maps on $`X` through their adjoints. For $`f \in L^p(\mu; X)` its
+norm is at most $`\|\iota\| \|f\|_p` ({forward}`TauCeti.norm_scalarEvalLp_le`). Over a densely
+normed field, such as $`\mathbb{R}` or $`\mathbb{C}`, its norm is the supremum of the $`L^p` norms
+of the scalar tests $`\iota y \circ f` over the closed unit ball of $`Y`
+({forward}`TauCeti.eNorm_scalarEvalLp`; for $`p = 1`, the integrals of $`|\iota y \circ f|`,
+{forward}`TauCeti.eNorm_scalarEvalLp_one`).
 
-At `p = ∞` the scalar tests determine the essential supremum. If `f` is a.e. strongly measurable
-with values a.e. in a separable subspace `E`, and the tests in `T` of norm at most one norm `E`,
-then `‖f‖_∞ = sup ‖y ∘ f‖_∞` over these tests (`TauCeti.eLpNorm_top_eq_iSup_of_norming`); the
-proof extracts a countable norming family on `E` with `TauCeti.exists_countable_norming_subset`.
-Consequently, if `‖ι‖ ≤ 1` and the image of the unit ball of `Y` norms `E`, essential boundedness of
-every `ι y ∘ f` already forces `f ∈ L∞(μ; X)` (`TauCeti.memLp_top_of_norming`), and then
-`‖f‖_∞ = ‖scalarEvalLp f ι hf‖` (`TauCeti.norm_scalarEvalLp_top`). Over `ℝ` or `ℂ` the whole dual
-norms `X` by the Hahn–Banach theorem, which gives `TauCeti.eLpNorm_top_eq_iSup_strongDual_apply`
-and `TauCeti.memLp_top_iff_forall_strongDual_apply` for every a.e. strongly measurable `f`.
+At $`p = \infty` the scalar tests determine the essential supremum. If $`f` is a.e. strongly
+measurable with values a.e. in a separable subspace $`E`, and the tests in $`T` of norm at most one
+norm $`E`, then $`\|f\|_{\infty} = \sup \|y \circ f\|_{\infty}` over these tests
+({forward}`TauCeti.eLpNorm_top_eq_iSup_of_norming`); the proof extracts a countable norming family
+on $`E` with {name}`TauCeti.exists_countable_norming_subset`. Consequently, if $`\|\iota\| \le 1`
+and the image of the unit ball of $`Y` norms $`E`, essential boundedness of every $`\iota y \circ f`
+already forces $`f \in L^\infty(\mu; X)` ({forward}`TauCeti.memLp_top_of_norming`), and then
+$`\|f\|_\infty = \|\operatorname{scalarEvalLp}(f, \iota, \mathit{hf})\|`
+({forward}`TauCeti.norm_scalarEvalLp_top`). Over $`\mathbb{R}` or $`\mathbb{C}` the whole dual norms
+$`X` by the Hahn–Banach theorem, which gives {forward}`TauCeti.eLpNorm_top_eq_iSup_strongDual_apply`
+and {forward}`TauCeti.memLp_top_iff_forall_strongDual_apply` for every a.e. strongly measurable
+$`f`.
 
-Over `ℝ` or `ℂ` the scalar tests also separate classes: two classes in `L^q(ν; X)` whose scalar
-tests `l ∘ F` agree for every `l ∈ X*` are equal (`MeasureTheory.Lp.eq_of_forall_compLp_eq`).
+Over $`\mathbb{R}` or $`\mathbb{C}` the scalar tests also separate classes: two classes in
+$`L^q(\nu; X)` whose scalar tests $`l \circ F` agree for every $`l \in X^*` are equal
+({forward}`MeasureTheory.Lp.eq_of_forall_compLp_eq`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Proposition 1.2.17 and Lemma 1.2.18.
 -/
 
@@ -74,9 +85,10 @@ variable [CompleteSpace 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {Y Z : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z] [CompleteSpace Z]
 
-/-- The scalar-evaluation operator `y ↦ [ι y ∘ f]` from a Banach space `Y` of tests, acting on `X`
-through `ι : Y →L[𝕜] StrongDual 𝕜 X`, to `Lᵖ(μ)`, for a function `f` all of whose scalar tests lie
-in `Lᵖ(μ)`. It is a bounded operator by the closed graph theorem. -/
+/-- The scalar-evaluation operator $`y \mapsto [\iota y \circ f]` from a Banach space {lean}`Y` of
+tests, acting on {lean}`X` through {lean}`ι : Y →L[𝕜] StrongDual 𝕜 X`, to $`L^p(\mu)`, for a
+function {lean}`f` all of whose scalar tests lie in $`L^p(\mu)`. It is a bounded operator by the
+closed graph theorem. -/
 def scalarEvalLp (f : S → X) (ι : Y →L[𝕜] StrongDual 𝕜 X)
     (hf : ∀ y, MemLp (fun s ↦ ι y (f s)) p μ) : Y →L[𝕜] Lp 𝕜 p μ :=
   ContinuousLinearMap.ofSeqClosedGraph
@@ -103,29 +115,31 @@ def scalarEvalLp (f : S → X) (ι : Y →L[𝕜] StrongDual 𝕜 X)
 variable {f g : S → X} {ι : Y →L[𝕜] StrongDual 𝕜 X}
   {hf : ∀ y, MemLp (fun s ↦ ι y (f s)) p μ} {hg : ∀ y, MemLp (fun s ↦ ι y (g s)) p μ}
 
-/-- The value of the scalar-evaluation operator at `y` is the `Lᵖ` class of `s ↦ ι y (f s)`, as a
-`MemLp.toLp`. -/
+/-- The value of the scalar-evaluation operator at {lean}`y` is the $`L^p` class of
+$`s \mapsto \iota(y)(f(s))`, as a {name}`MemLp.toLp`. -/
 theorem scalarEvalLp_apply (y : Y) : scalarEvalLp f ι hf y = (hf y).toLp _ := (rfl)
 
-/-- The value of the scalar-evaluation operator at `y` is represented by `s ↦ ι y (f s)`. -/
+/-- The value of the scalar-evaluation operator at {lean}`y` is represented by
+$`s \mapsto \iota(y)(f(s))`. -/
 theorem coeFn_scalarEvalLp (y : Y) : scalarEvalLp f ι hf y =ᵐ[μ] fun s ↦ ι y (f s) :=
   (hf y).coeFn_toLp
 
-/-- An `Lᵖ` class is the value of the scalar-evaluation operator at `y` exactly when it is
-represented by `s ↦ ι y (f s)`. -/
+/-- An $`L^p` class is the value of the scalar-evaluation operator at {lean}`y` exactly when it is
+represented by $`s \mapsto \iota(y)(f(s))`. -/
 theorem scalarEvalLp_apply_eq_iff (y : Y) (u : Lp 𝕜 p μ) :
     scalarEvalLp f ι hf y = u ↔ u =ᵐ[μ] fun s ↦ ι y (f s) := by
   refine ⟨fun h ↦ h ▸ coeFn_scalarEvalLp (hf := hf) y, fun h ↦ Lp.ext ?_⟩
   exact (coeFn_scalarEvalLp y).trans h.symm
 
-/-- The norm of the value at `y` is the `Lᵖ` norm of the scalar test `s ↦ ι y (f s)`. -/
+/-- The norm of the value at {lean}`y` is the $`L^p` norm of the scalar test
+$`s \mapsto \iota(y)(f(s))`. -/
 @[simp]
 theorem norm_scalarEvalLp_apply (y : Y) :
     ‖scalarEvalLp f ι hf y‖ = (eLpNorm (fun s ↦ ι y (f s)) p μ).toReal :=
   Lp.norm_toLp _ (hf y)
 
-/-- The scalar `Lᵖ` norms of `f` are uniformly bounded on the unit ball of `Y`, by the norm of
-the scalar-evaluation operator. -/
+/-- The scalar $`L^p` norms of {lean}`f` are uniformly bounded on the unit ball of {lean}`Y`, by the
+norm of the scalar-evaluation operator. -/
 theorem eLpNorm_apply_le_norm_scalarEvalLp_mul (y : Y) :
     eLpNorm (fun s ↦ ι y (f s)) p μ ≤ ENNReal.ofReal (‖scalarEvalLp f ι hf‖ * ‖y‖) := by
   rw [← ENNReal.ofReal_toReal (hf y).eLpNorm_ne_top, ← norm_scalarEvalLp_apply (hf := hf) y]
@@ -166,8 +180,9 @@ theorem scalarEvalLp_zero (h0 : ∀ y, MemLp (fun s ↦ ι y ((0 : S → X) s)) 
     rw [hs]
     simp
 
-/-- Changing the tests along a bounded linear map `κ : Z → Y` precomposes the scalar-evaluation
-operator with `κ`. For `κ` the inclusion of a closed subspace this is restriction of the tests. -/
+/-- Changing the tests along a bounded linear map $`\kappa : Z \to Y` precomposes the
+scalar-evaluation operator with {lean}`κ`. For {lean}`κ` the inclusion of a closed subspace this is
+restriction of the tests. -/
 theorem scalarEvalLp_comp (κ : Z →L[𝕜] Y) :
     scalarEvalLp f (ι.comp κ) (fun z ↦ by simpa using hf (κ z)) =
       (scalarEvalLp f ι hf).comp κ :=
@@ -175,8 +190,8 @@ theorem scalarEvalLp_comp (κ : Z →L[𝕜] Y) :
     rw [ContinuousLinearMap.comp_apply, scalarEvalLp_apply, scalarEvalLp_apply]
     exact MemLp.toLp_congr _ _ (.of_forall fun s ↦ by simp)
 
-/-- Functoriality in the target: the scalar tests `ι' v` of `A ∘ f`, for a bounded linear map
-`A : X → W`, are the scalar tests of `f` by the adjoint images `ι' v ∘ A`. -/
+/-- Functoriality in the target: the scalar tests $`\iota' v` of $`A \circ f`, for a bounded linear
+map $`A : X \to W`, are the scalar tests of {lean}`f` by the adjoint images $`\iota' v \circ A`. -/
 theorem scalarEvalLp_comp_precomp {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     [CompleteSpace V] (A : X →L[𝕜] W) (ι' : V →L[𝕜] StrongDual 𝕜 W)
     (hAf : ∀ v, MemLp (fun s ↦ ι' v ((A ∘ f) s)) p μ) :
@@ -186,7 +201,8 @@ theorem scalarEvalLp_comp_precomp {V : Type*} [NormedAddCommGroup V] [NormedSpac
     rw [scalarEvalLp_apply, scalarEvalLp_apply]
     exact MemLp.toLp_congr _ _ (.of_forall fun s ↦ by simp)
 
-/-- For `f ∈ Lᵖ(μ; X)`, the scalar-evaluation operator has norm at most `‖ι‖ ‖f‖_p`. -/
+/-- For $`f \in L^p(\mu; X)`, the scalar-evaluation operator has norm at most $`\|\iota\| \|f\|_p`.
+-/
 theorem norm_scalarEvalLp_le (hf : MemLp f p μ) :
     ‖scalarEvalLp f ι (fun y ↦ (ι y).comp_memLp' hf)‖ ≤ ‖ι‖ * (eLpNorm f p μ).toReal := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun y ↦ ?_
@@ -202,9 +218,10 @@ end Operator
 
 section Essup
 
-/-- If `f` is a.e. strongly measurable with values almost everywhere in a separable subspace `E`,
-and the members of norm at most one of a set `T` of functionals norm `E`, then the essential
-supremum of `‖f‖` is the supremum of the essential suprema of its scalar tests from `T`. -/
+/-- If {lean}`f` is a.e. strongly measurable with values almost everywhere in a separable subspace
+{lean}`E`, and the members of norm at most one of a set {lean}`T` of functionals norm {lean}`E`,
+then the essential supremum of $`\|f\|` is the supremum of the essential suprema of its scalar tests
+from {lean}`T`. -/
 theorem eLpNorm_top_eq_iSup_of_norming {f : S → X} (hf : AEStronglyMeasurable f μ)
     {E : Submodule 𝕜 X} (hE : IsSeparable (E : Set X)) (hfE : ∀ᵐ s ∂μ, f s ∈ E)
     {T : Set (StrongDual 𝕜 X)} (hT : ∀ x ∈ E, ∀ r < ‖x‖, ∃ y ∈ T, ‖y‖ ≤ 1 ∧ r < ‖y x‖) :
@@ -245,8 +262,9 @@ theorem eLpNorm_top_eq_iSup_of_norming {f : S → X} (hf : AEStronglyMeasurable 
 variable [CompleteSpace 𝕜] {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
   {f : S → X} {ι : Y →L[𝕜] StrongDual 𝕜 X} {E : Submodule 𝕜 X}
 
-/-- The essential supremum of `‖f‖` is bounded by the norm of the scalar-evaluation operator into
-`L∞(μ)`, for tests norming a separable subspace containing almost all values of `f`. -/
+/-- The essential supremum of $`\|f\|` is bounded by the norm of the scalar-evaluation operator into
+$`L^\infty(\mu)`, for tests norming a separable subspace containing almost all values of {lean}`f`.
+-/
 private theorem eLpNorm_top_le_ofReal_norm_scalarEvalLp (hf : AEStronglyMeasurable f μ)
     (hE : IsSeparable (E : Set X)) (hfE : ∀ᵐ s ∂μ, f s ∈ E) (hι : ‖ι‖ ≤ 1)
     (hιE : ∀ x ∈ E, ∀ r < ‖x‖, ∃ y, ‖y‖ ≤ 1 ∧ r < ‖ι y x‖)
@@ -262,9 +280,10 @@ private theorem eLpNorm_top_le_ofReal_norm_scalarEvalLp (hf : AEStronglyMeasurab
   refine (eLpNorm_apply_le_norm_scalarEvalLp_mul (hf := hfι) y).trans (ENNReal.ofReal_le_ofReal ?_)
   exact mul_le_of_le_one_right (norm_nonneg _) (mem_closedBall_zero_iff.1 hy)
 
-/-- Let `f` be a.e. strongly measurable with values almost everywhere in a separable subspace `E`,
-and let `ι : Y →L[𝕜] StrongDual 𝕜 X` have norm at most one, with the images of the unit ball of `Y`
-norming `E`. If every scalar test `ι y ∘ f` is essentially bounded, then so is `f`. -/
+/-- Let {lean}`f` be a.e. strongly measurable with values almost everywhere in a separable subspace
+{lean}`E`, and let {lean}`ι : Y →L[𝕜] StrongDual 𝕜 X` have norm at most one, with the images of the
+unit ball of {lean}`Y` norming {lean}`E`. If every scalar test $`\iota y \circ f` is essentially
+bounded, then so is {lean}`f`. -/
 theorem memLp_top_of_norming (hf : AEStronglyMeasurable f μ) (hE : IsSeparable (E : Set X))
     (hfE : ∀ᵐ s ∂μ, f s ∈ E) (hι : ‖ι‖ ≤ 1)
     (hιE : ∀ x ∈ E, ∀ r < ‖x‖, ∃ y, ‖y‖ ≤ 1 ∧ r < ‖ι y x‖)
@@ -272,8 +291,8 @@ theorem memLp_top_of_norming (hf : AEStronglyMeasurable f μ) (hE : IsSeparable 
   (memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 <|
     (eLpNorm_top_le_ofReal_norm_scalarEvalLp hf hE hfE hι hιE hfι).trans_lt ENNReal.ofReal_lt_top
 
-/-- Under the hypotheses of `TauCeti.memLp_top_of_norming`, the norm of the scalar-evaluation
-operator into `L∞(μ)` is the essential supremum of `‖f‖`. -/
+/-- Under the hypotheses of {name}`TauCeti.memLp_top_of_norming`, the norm of the scalar-evaluation
+operator into $`L^\infty(\mu)` is the essential supremum of $`\|f\|`. -/
 theorem norm_scalarEvalLp_top (hf : AEStronglyMeasurable f μ) (hE : IsSeparable (E : Set X))
     (hfE : ∀ᵐ s ∂μ, f s ∈ E) (hι : ‖ι‖ ≤ 1)
     (hιE : ∀ x ∈ E, ∀ r < ‖x‖, ∃ y, ‖y‖ ≤ 1 ∧ r < ‖ι y x‖)
@@ -296,7 +315,7 @@ variable {𝕜 X Y S : Type*} [DenselyNormedField 𝕜] [CompleteSpace 𝕜]
   {f : S → X} {ι : Y →L[𝕜] StrongDual 𝕜 X} {hf : ∀ y, MemLp (fun s ↦ ι y (f s)) p μ}
 
 /-- Over a densely normed field, the norm of the scalar-evaluation operator is the supremum of the
-`Lᵖ` norms of the scalar tests `ι y ∘ f` over the closed unit ball of `Y`. -/
+$`L^p` norms of the scalar tests $`\iota y \circ f` over the closed unit ball of {lean}`Y`. -/
 theorem eNorm_scalarEvalLp :
     ‖scalarEvalLp f ι hf‖ₑ = ⨆ y : Y, ⨆ (_ : ‖y‖ ≤ 1), eLpNorm (fun s ↦ ι y (f s)) p μ := by
   set T := scalarEvalLp f ι hf
@@ -309,8 +328,8 @@ theorem eNorm_scalarEvalLp :
   simp_rw [hT, eNorm_eq_nnNorm, ← T.sSup_unitClosedBall_eq_nnNorm, ENNReal.coe_sSup hb,
     iSup_image, mem_closedBall_zero_iff]
 
-/-- Over a densely normed field, the norm of the scalar-evaluation operator into `L¹` is the
-supremum of the integrals of `|ι y ∘ f|` over the closed unit ball of `Y`. -/
+/-- Over a densely normed field, the norm of the scalar-evaluation operator into $`L^1` is the
+supremum of the integrals of $`|\iota y \circ f|` over the closed unit ball of {lean}`Y`. -/
 theorem eNorm_scalarEvalLp_one (hf : ∀ y, MemLp (fun s ↦ ι y (f s)) 1 μ) :
     ‖scalarEvalLp f ι hf‖ₑ = ⨆ y : Y, ⨆ (_ : ‖y‖ ≤ 1), ∫⁻ s, ‖ι y (f s)‖ₑ ∂μ := by
   simp_rw [eNorm_scalarEvalLp, fun y ↦ eLpNorm_one_eq_lintegral_eNorm (hf y).aestronglyMeasurable]
@@ -322,9 +341,9 @@ section RCLike
 variable {𝕜 X S : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   {mS : MeasurableSpace S} {μ : Measure S} {f : S → X}
 
-/-- Over `ℝ` or `ℂ`, the essential supremum of `‖f‖` for an a.e. strongly measurable `f` is the
-supremum of the essential suprema of its scalar tests `y ∘ f` over the closed unit ball of the
-dual. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the essential supremum of $`\|f\|` for an a.e. strongly
+measurable {lean}`f` is the supremum of the essential suprema of its scalar tests $`y \circ f` over
+the closed unit ball of the dual. -/
 theorem eLpNorm_top_eq_iSup_strongDual_apply (hf : AEStronglyMeasurable f μ) :
     eLpNorm f ∞ μ = ⨆ y : StrongDual 𝕜 X, ⨆ (_ : ‖y‖ ≤ 1), eLpNorm (fun s ↦ y (f s)) ∞ μ := by
   -- Almost all values lie in the separable span of an essential range.
@@ -336,8 +355,8 @@ theorem eLpNorm_top_eq_iSup_strongDual_apply (hf : AEStronglyMeasurable f μ) :
       exact ⟨y, mem_univ y, hy, by rwa [hyx, RCLike.norm_ofReal, abs_norm]⟩]
   simp
 
-/-- Over `ℝ` or `ℂ`, an a.e. strongly measurable function is essentially bounded exactly when all
-of its scalar tests are. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, an a.e. strongly measurable function is essentially bounded
+exactly when all of its scalar tests are. -/
 theorem memLp_top_iff_forall_strongDual_apply (hf : AEStronglyMeasurable f μ) :
     MemLp f ∞ μ ↔ ∀ y : StrongDual 𝕜 X, MemLp (fun s ↦ y (f s)) ∞ μ := by
   refine ⟨fun h y ↦ y.comp_memLp' h,
@@ -357,8 +376,8 @@ namespace MeasureTheory.Lp
 variable {𝕜 R X : Type*} [RCLike 𝕜] [MeasurableSpace R] {ν : Measure R} [NormedAddCommGroup X]
   [NormedSpace 𝕜 X] {q : ℝ≥0∞}
 
-/-- **Scalar tests separate Bochner classes.** Two classes in `L^q(ν; X)` whose scalar tests
-`l ∘ F` agree for every `l ∈ X*` are equal. -/
+/-- *Scalar tests separate Bochner classes.* Two classes in $`L^q(\nu; X)` whose scalar tests
+$`l \circ F` agree for every $`l \in X^*` are equal. -/
 theorem eq_of_forall_compLp_eq {F G : Lp X q ν}
     (h : ∀ l : StrongDual 𝕜 X, l.compLp F = l.compLp G) : F = G := by
   refine Lp.ext ?_

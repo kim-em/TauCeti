@@ -10,14 +10,16 @@ public import TauCeti.Probability.Martingale.Difference.Finite
 public import TauCeti.Probability.Process.Filtration.Comp
 public import TauCeti.Probability.Martingale.Transform.Basic
 
+set_option doc.verso true
+
 /-!
 # Haar martingale differences
 
 Finite sequences of cancellative Haar functions with Banach-valued coefficients are
 Lᵖ martingale differences at every extended exponent. More generally, sums over consecutive
 blocks are differences for the filtration sampled at the block boundaries. For singleton
-blocks, the dyadic filtration is sampled at `n + 1`, so term `i` is measurable at time
-`i + 1` and has zero integral on events measurable at time `i`.
+blocks, the dyadic filtration is sampled at $`n + 1`, so term $`i` is measurable at time
+$`i + 1` and has zero integral on events measurable at time $`i`.
 
 Scalar transforms of the ordered Haar partial-sum path multiply the individual vector
 coefficients, including the mean coefficient at index zero.
@@ -79,7 +81,7 @@ theorem lpDifferences_sum_Ico_haarFun_smul {τ : ℕ → ℕ} (hτ : Monotone τ
       zero_smul]
 
 /-- Finite cancellative Haar sums with Banach-valued coefficients form Lᵖ martingale
-differences for the dyadic filtration sampled at `n + 1`, at every extended exponent. -/
+differences for the dyadic filtration sampled at $`n + 1`, at every extended exponent. -/
 theorem lpDifferences_haarFun_smul (c : Fin N → E) (p : ℝ≥0∞) :
     LpDifferences volume (dyadicFiltration.comp (τ := fun n : ℕ ↦ n + 1)
       (monotone_id.add_const 1)) p

@@ -10,33 +10,39 @@ public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functionals on Bochner spaces live on σ-finite sets
 
-Let `1 < p < ∞`, let `μ` be an arbitrary measure and `X` a normed space over `𝕜 = ℝ` or `ℂ`.
-Every bounded linear functional `Φ` on `Lᵖ(μ; X)` is carried by a measurable set `s` on which
-`μ` is σ-finite: `Φ f = Φ (1_s f)` for every `f`
-(`TauCeti.exists_sigmaFinite_comp_indicatorMultiplication_eq`).
+Let $`1 < p < \infty`, let $`\mu` be an arbitrary measure and $`X` a normed space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. Every bounded linear functional $`\Phi` on
+$`L^p(\mu; X)` is carried by a measurable set $`s` on which $`\mu` is σ-finite:
+$`\Phi(f) = \Phi(1_s f)` for every $`f`
+({forward}`TauCeti.exists_sigmaFinite_comp_indicatorMultiplication_eq`).
 
-The set `s` is the union of σ-finite supports of a sequence `fₙ` in the unit ball with
-`‖Φ fₙ‖ → ‖Φ‖`. For `h ∈ Lᵖ(μ; X)` and `τ > 0`, the functions `fₙ` and `τ 1_{sᶜ} h` have
-disjoint supports, so the `p`-th power of the norm is additive on them, and testing `Φ` on
-suitably rotated versions of their sum gives `‖Φ fₙ‖ + τ ‖Φ (1_{sᶜ} h)‖ ≤ ‖Φ‖ (1 + τᵖ ‖h‖ᵖ)`.
-Letting `n → ∞` and then `τ → 0` shows `Φ (1_{sᶜ} h) = 0`, because `p > 1`.
+The set $`s` is the union of σ-finite supports of a sequence $`f_n` in the unit ball with
+$`\|\Phi f_n\| \to \|\Phi\|`. For $`h \in L^p(\mu; X)` and $`\tau > 0`, the functions $`f_n` and
+$`\tau 1_{s^c} h` have disjoint supports, so the $`p`-th power of the norm is additive on them, and
+testing $`\Phi` on suitably rotated versions of their sum gives
+$`\|\Phi(f_n)\| + \tau \|\Phi(1_{s^c} h)\| \le \|\Phi\| (1 + \tau^p \|h\|^p)`. Letting
+$`n \to \infty` and then $`\tau \to 0` shows $`\Phi (1_{s^c} h) = 0`, because $`p > 1`.
 
-This reduces duality of Bochner spaces on an arbitrary measure space to σ-finite restrictions of
-the measure: if the integral pairing `L^q(μ|_s; X⋆) → (Lᵖ(μ|_s; X))⋆` is onto for every
-measurable `s` with `μ|_s` σ-finite, then so is `L^q(μ; X⋆) → (Lᵖ(μ; X))⋆`
-(`TauCeti.bochnerDualMap_surjective_of_forall_sigmaFinite_restrict`); the representing density
-is extended by zero off `s`.
+This reduces duality of Bochner spaces on an arbitrary measure space to σ-finite restrictions of the
+measure: if the integral pairing $`L^q(\mu|_s; X^\star) \to (L^p(\mu|_s; X))^\star` is onto for
+every measurable $`s` with $`\mu|_s` σ-finite, then so is
+$`L^q(\mu; X^\star) \to (L^p(\mu; X))^\star`
+({forward}`TauCeti.bochnerDualMap_surjective_of_forall_sigmaFinite_restrict`); the representing
+density is extended by zero off $`s`.
 
-The hypothesis `p > 1` is needed: for counting measure on an uncountable set `I`, the functional
-`f ↦ ∑ i, f i` on `L¹ = ℓ¹(I)` is carried by no countable set.
+The hypothesis $`p > 1` is needed: for counting measure on an uncountable set $`I`, the functional
+$`f \mapsto \sum_i f(i)` on $`L^1 = \mathcal{l}^1(I)` is carried by no countable set.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Theorem 1.3.10 and Corollary 1.3.13, pp. 43–47 (duality of Bochner
   spaces).
 -/
@@ -51,8 +57,10 @@ namespace TauCeti
 variable {𝕜 S X : Type*} [RCLike 𝕜] [MeasurableSpace S] {μ : Measure S}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The key estimate: if `f` lies in the closed unit ball of `Lᵖ(μ; X)`, `h ∈ Lᵖ(μ; X)` and
-`τ ≥ 0`, then `‖Φ (1_s f)‖ + τ ‖Φ (1_{sᶜ} h)‖ ≤ ‖Φ‖ (1 + τᴾ ‖h‖ᴾ)`, where `P = p.toReal`. -/
+/-- The key estimate: if {lean}`f` lies in the closed unit ball of $`L^p(\mu; X)`,
+$`h \in L^p(\mu; X)` and $`\tau \ge 0`, then
+$`\|\Phi(1_s f)\| + \tau \|\Phi(1_{s^c} h)\| \le \|\Phi\| (1 + \tau^P \|h\|^P)`, where $`P` =
+{lean}`p.toReal`. -/
 private theorem norm_apply_add_mul_norm_apply_le (hp : p ≠ ∞) (Φ : StrongDual 𝕜 (Lp X p μ))
     {s : Set S} (hs : MeasurableSet s) {f : Lp X p μ} (hf : ‖f‖ ≤ 1) (h : Lp X p μ) {τ : ℝ}
     (hτ : 0 ≤ τ) :
@@ -92,9 +100,9 @@ private theorem norm_apply_add_mul_norm_apply_le (hp : p ≠ ∞) (Φ : StrongDu
     _ ≤ ‖Φ‖ * ‖u‖ := Φ.le_opNorm u
     _ ≤ ‖Φ‖ * c := by gcongr
 
-/-- **Functionals on `Lᵖ` live on σ-finite sets.** For `1 < p < ∞` and an arbitrary measure `μ`,
-every bounded linear functional `Φ` on `Lᵖ(μ; X)` is carried by a measurable set `s` on which `μ`
-is σ-finite: `Φ (1_s f) = Φ f` for every `f ∈ Lᵖ(μ; X)`. -/
+/-- *Functionals on $`L^p` live on σ-finite sets.* For $`1 < p < \infty` and an arbitrary measure
+{lean}`μ`, every bounded linear functional {lean}`Φ` on $`L^p(\mu; X)` is carried by a measurable
+set $`s` on which {lean}`μ` is σ-finite: $`\Phi(1_s f) = \Phi(f)` for every $`f \in L^p(\mu; X)`. -/
 theorem exists_sigmaFinite_comp_indicatorMultiplication_eq (hp1 : 1 < p) (hp : p ≠ ∞)
     (Φ : StrongDual 𝕜 (Lp X p μ)) :
     ∃ (s : Set S) (hs : MeasurableSet s), SigmaFinite (μ.restrict s) ∧
@@ -135,10 +143,11 @@ theorem exists_sigmaFinite_comp_indicatorMultiplication_eq (hp1 : 1 < p) (hp : p
   conv_rhs => rw [← Lp.indicatorMultiplication_add_compl (𝕜 := 𝕜) hs g]
   rw [map_add, hzero, add_zero]
 
-/-- **Duality of Bochner spaces reduces to σ-finite measures.** Let `1 < p < ∞` and let `q` be
-the Hölder conjugate exponent. If for every measurable set `s` on which `μ` is σ-finite every
-functional on `Lᵖ(μ|_s; X)` is integration against some `g ∈ L^q(μ|_s; X⋆)`, then every functional
-on `Lᵖ(μ; X)` is integration against some `g ∈ L^q(μ; X⋆)`. -/
+/-- *Duality of Bochner spaces reduces to σ-finite measures.* Let $`1 < p < \infty` and let
+{lean}`q` be the Hölder conjugate exponent. If for every measurable set $`s` on which {lean}`μ` is
+σ-finite every functional on $`L^p(\mu|_s; X)` is integration against some
+$`g \in L^q(\mu|_s; X^\star)`, then every functional on $`L^p(\mu; X)` is integration against some
+$`g \in L^q(\mu; X^\star)`. -/
 theorem bochnerDualMap_surjective_of_forall_sigmaFinite_restrict {q : ℝ≥0∞} [Fact (1 ≤ q)]
     [q.HolderConjugate p] (hp1 : 1 < p) (hp : p ≠ ∞)
     (h : ∀ s : Set S, MeasurableSet s → SigmaFinite (μ.restrict s) →

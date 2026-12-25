@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplying an `Lᵖ` function by an essentially bounded factor
+# Multiplying an $`L^p` function by an essentially bounded factor
 
-Let `β` be an a.e.-strongly measurable scalar function with `‖β‖ ≤ B` almost everywhere and let
-`h ∈ Lᵖ(μ)`. Then `x ↦ β x • h x` is the representative of an element of `Lᵖ(μ)` whose norm is at
-most `B` times the `Lᵖ` seminorm of `h`
-(`MeasureTheory.MemLp.exists_Lp_ae_eq_smul_and_norm_le`). The factor is a function, not a class
-in `L∞`, so this is the form used to bound products of `Lᵖ` functions with bounded coefficients
-known pointwise.
+Let $`\beta` be an a.e.-strongly measurable scalar function with $`\|\beta\| \le B` almost
+everywhere and let $`h \in L^p(\mu)`. Then $`x \mapsto \beta x \cdot h x` is the representative of
+an element of $`L^p(\mu)` whose norm is at most $`B` times the $`L^p` seminorm of $`h`
+({forward}`MeasureTheory.MemLp.exists_Lp_ae_eq_smul_and_norm_le`). The factor is a function, not a
+class in $`L^\infty`, so this is the form used to bound products of $`L^p` functions with bounded
+coefficients known pointwise.
 -/
 
 public section
@@ -27,8 +30,9 @@ namespace MeasureTheory.MemLp
 variable {α 𝕜 E : Type*} {_ : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞} [NormedRing 𝕜]
   [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 
-/-- A function essentially bounded by `B`, times a function `h ∈ Lᵖ`, is the representative of an
-element of `Lᵖ` of norm at most `B` times the `Lᵖ` seminorm of `h`. -/
+/-- A function essentially bounded by {lean}`B`, times a function $`h \in L^p`, is the
+representative of an element of $`L^p` of norm at most {lean}`B` times the $`L^p` seminorm of
+{lean}`h`. -/
 theorem exists_Lp_ae_eq_smul_and_norm_le {β : α → 𝕜} {h : α → E} {B : ℝ}
     (hβ : AEStronglyMeasurable β μ) (hB : ∀ᵐ x ∂μ, ‖β x‖ ≤ B) (hh : MemLp h p μ) :
     ∃ P : Lp E p μ, ⇑P =ᵐ[μ] (fun x => β x • h x) ∧ ‖P‖ ≤ B * (eLpNorm h p μ).toReal := by

@@ -21,62 +21,69 @@ import TauCeti.Probability.Distributions.Gaussian.LpSpan
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Product
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert-valued extensions of operators between scalar Lebesgue spaces
 
-Let `1 ≤ p, q < ∞` and let `T : Lᵖ(μ) → L^q(ν)` be a bounded operator between scalar Lebesgue
-spaces over arbitrary measure spaces. Unlike the positive operators of
-`TauCeti.MeasureTheory.Function.Lp.Operator.TensorExtension.Basic`, a general `T` need not extend to
-Bochner spaces with values in an arbitrary Banach space, but it always extends to Hilbert-valued
-functions (Marcinkiewicz and Zygmund): for every Hilbert space `H` there is a bounded operator
-`T_H : Lᵖ(μ; H) → L^q(ν; H)` with `T_H (φ ⊗ x) = (T φ) ⊗ x`, and
+Let $`1 \le p, q < \infty` and let $`T : L^p(\mu) \to L^q(\nu)` be a bounded operator between scalar
+Lebesgue spaces over arbitrary measure spaces. Unlike the positive operators of
+{module}`TauCeti.MeasureTheory.Function.Lp.Operator.TensorExtension.Basic`, a general $`T` need not
+extend to Bochner spaces with values in an arbitrary Banach space, but it always extends to
+Hilbert-valued functions (Marcinkiewicz and Zygmund): for every Hilbert space $`H` there is a
+bounded operator $`T_H : L^p(\mu; H) \to L^q(\nu; H)` with
+$`T_H (\varphi \otimes x) = (T \varphi) \otimes x`, and
 
-`‖T_H‖ ≤ max 1 (cₚ / c_q) ‖T‖`,
+$`\|T_H\| \le \max 1 (c_p / c_q) \|T\|`,
 
-where `cᵣ` is the `Lʳ` norm of a standard Gaussian: real for `𝕜 = ℝ`
-(`ContinuousLinearMap.hasTensorExtension_real`,
-`ContinuousLinearMap.norm_tensorExtension_le_real`) and circular complex for `𝕜 = ℂ`
-(`ContinuousLinearMap.hasTensorExtension_complex`,
-`ContinuousLinearMap.norm_tensorExtension_le_complex`). Closed forms of `cᵣ` are
-`TauCeti.Probability.eLpNorm_id_gaussianReal` and
-`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`. For a nonzero `H` also
-`‖T‖ ≤ ‖T_H‖`, so the two norms agree when `p ≤ q`
-(`ContinuousLinearMap.norm_tensorExtension_real`,
-`ContinuousLinearMap.norm_tensorExtension_complex`).
+where $`c_r` is the $`L^r` norm of a standard Gaussian: real for $`\mathbb{k} = \mathbb{R}`
+({forward}`ContinuousLinearMap.hasTensorExtension_real`,
+{forward}`ContinuousLinearMap.norm_tensorExtension_le_real`) and circular complex for
+$`\mathbb{k} = \mathbb{C}` ({forward}`ContinuousLinearMap.hasTensorExtension_complex`,
+{forward}`ContinuousLinearMap.norm_tensorExtension_le_complex`). Closed forms of $`c_r` are
+{name}`TauCeti.Probability.eLpNorm_id_gaussianReal` and
+{name}`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`. For a nonzero $`H` also
+$`\|T\| \le \|T_H\|`, so the two norms agree when $`p \le q`
+({forward}`ContinuousLinearMap.norm_tensorExtension_real`,
+{forward}`ContinuousLinearMap.norm_tensorExtension_complex`).
 
-The only property of the Gaussian law `γ` on `𝕜` that is used is its stability: under the
-product law of independent coordinates `z i` with law `γ`, the combination `∑ i, a i * z i` has
-the law of `√(∑ i, ‖a i‖ ^ 2) * z` for `z` with law `γ`. The general statements take any
-probability measure `γ` on an `RCLike` field with this property, and with `cᵣ = ‖id‖_{Lʳ(γ)}`:
+The only property of the Gaussian law $`\gamma` on $`\mathbb{k}` that is used is its stability:
+under the product law of independent coordinates $`z(i)` with law $`\gamma`, the combination
+$`\sum_i a(i) z(i)` has the law of $`\sqrt{\sum_i \|a(i)\|^2} \, z` for $`z` with law $`\gamma`. The
+general statements take any probability measure $`\gamma` on an {name}`RCLike` field with this
+property, and with $`c_r = \|id\|_{L^r(\gamma)}`:
 
-* `ContinuousLinearMap.eLpNorm_mul_eLpNorm_sqrt_sum_sq_le`: the square function estimate
-  `c_q ‖(∑ i, |T ψᵢ|²)^{1/2}‖_q ≤ c_{max p q} ‖T‖ ‖(∑ i, |ψᵢ|²)^{1/2}‖ₚ` for every finite family
-  `ψ` in `Lᵖ(μ)`, in `ℝ≥0∞` and without any hypothesis on the moments of `γ`.
-* `ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`,
-  `ContinuousLinearMap.norm_tensorExtension_le_of_map_sum_mul_pi` and
-  `ContinuousLinearMap.norm_tensorExtension_eq_of_map_sum_mul_pi`: the Hilbert-valued extension,
-  its norm bound, and the equality of norms for `p ≤ q`.
+* {forward}`ContinuousLinearMap.eLpNorm_mul_eLpNorm_sqrt_sum_sq_le`: the square function estimate
+  $`c_q \|(\sum_i |T \psi_i|^2)^{1/2}\|_q \le c_{\max(p, q)} \|T\| \|(\sum_i |\psi_i|^2)^{1/2}\|_p`
+  for every finite family $`\psi` in $`L^p(\mu)`, in $`\mathbb{R}\ge0\infty` and without any
+  hypothesis on the moments of $`\gamma`.
+* {forward}`ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`,
+  {forward}`ContinuousLinearMap.norm_tensorExtension_le_of_map_sum_mul_pi` and
+  {forward}`ContinuousLinearMap.norm_tensorExtension_eq_of_map_sum_mul_pi`: the Hilbert-valued
+  extension, its norm bound, and the equality of norms for $`p \le q`.
 
 ## Implementation notes
 
-Write a finite tensor as `f = ∑ i, ψᵢ ⊗ eᵢ` with an orthonormal family `e`
-(`TensorProduct.exists_orthonormal_sum_tmul_eq`), so that `‖f(s)‖ = (∑ i, |ψᵢ(s)|²)^{1/2}` and
-`T_H f = ∑ i, T ψᵢ ⊗ eᵢ`. For independent coordinates `z i` with law `γ`, stability gives
-`c_q (∑ i, |T ψᵢ(t)|²)^{1/2} = ‖∑ i, (T ψᵢ)(t) z i‖_{L^q(z)}`. Exchanging the two `L^q` norms
-(`TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`), the inner norm becomes
-`‖T (∑ i, z i ψᵢ)‖_q ≤ ‖T‖ ‖∑ i, z i ψᵢ‖ₚ`. Raise the outer exponent from `q` to `r = max p q`,
-which only increases a norm over a probability space, and exchange the `Lᵖ` and `Lʳ` norms by
-Minkowski's inequality, valid as `p ≤ r`. Stability once more turns the inner norm into
-`c_r (∑ i, |ψᵢ(s)|²)^{1/2}`. The measures `μ` and `ν` need not be σ-finite: the functions
-involved live on σ-finite sets. The extension is then the bounded extension from the dense span
-of the elementary tensors.
+Write a finite tensor as $`f = \sum_i \psi_i \otimes e_i` with an orthonormal family $`e`
+({name}`TensorProduct.exists_orthonormal_sum_tmul_eq`), so that
+$`\|f(s)\| = (\sum_i |\psi_i(s)|^2)^{1/2}` and $`T_H f = \sum_i T \psi_i \otimes e_i`. For
+independent coordinates $`z(i)` with law $`\gamma`, stability gives
+$`c_q (\sum_i |T \psi_i(t)|^2)^{1/2} = \|\sum_i (T \psi_i)(t) z(i)\|_{L^q(z)}`. Exchanging the two
+$`L^q` norms ({name}`TauCeti.eLpNorm_eLpNorm_swap_le_of_support_subset`), the inner norm becomes
+$`\|T(\sum_i z(i) \psi_i)\|_q \le \|T\| \|\sum_i z(i) \psi_i\|_p`. Raise the outer exponent from
+$`q` to $`r = \max(p, q)`, which only increases a norm over a probability space, and exchange the
+$`L^p` and $`L^r` norms by Minkowski's inequality, valid as $`p \le r`. Stability once more turns
+the inner norm into $`c_r (\sum_i |\psi_i(s)|^2)^{1/2}`. The measures $`\mu` and $`\nu` need not be
+σ-finite: the functions involved live on σ-finite sets. The extension is then the bounded extension
+from the dense span of the elementary tensors.
 
 ## References
 
-* J. Marcinkiewicz and A. Zygmund, *Quelques inégalités pour les opérations linéaires*, Fund.
+* J. Marcinkiewicz and A. Zygmund, _Quelques inégalités pour les opérations linéaires_, Fund.
   Math. 32 (1939), 115–121.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (Hilbert space-valued extensions).
 -/
 
@@ -96,8 +103,9 @@ variable {𝕜 S R ι : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSpac
   {γ : Measure 𝕜} [IsProbabilityMeasure γ]
 
 omit [IsProbabilityMeasure γ] in
-/-- Under the stability hypothesis on `γ`, the linear combination `∑ i, a i * z i` of independent
-coordinates with law `γ` has `Lʳ` norm `√(∑ i, ‖a i‖ ^ 2) * ‖id‖_{Lʳ(γ)}`. -/
+/-- Under the stability hypothesis on {lean}`γ`, the linear combination $`\sum_i a(i) z(i)` of
+independent coordinates with law {lean}`γ` has $`L^r` norm
+$`\sqrt{\sum_i \|a(i)\|^2} \, \|\operatorname{id}\|_{L^r(\gamma)}`. -/
 private theorem eLpNorm_sum_mul_pi [Fintype ι]
     (hγ : ∀ a : ι → 𝕜, (Measure.pi fun _ : ι ↦ γ).map (fun z ↦ ∑ i, a i * z i) =
       γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z) (a : ι → 𝕜) (r : ℝ≥0∞) :
@@ -109,8 +117,9 @@ private theorem eLpNorm_sum_mul_pi [Fintype ι]
   rw [h.eLpNorm_eq_enorm_mul_of_map_mul, ← eNorm_norm, RCLike.norm_ofReal, ← Real.norm_eq_abs,
     eNorm_norm]
 
-/-- The Gaussian kernel `(s, z) ↦ ∑ i, φ i s * z i` of a finite family `φ` in `Lʳ(m)`,
-`0 < r < ∞`: it is strongly measurable, and supported over a set on which `m` is σ-finite. -/
+/-- The Gaussian kernel {lean}`fun ((s, z) : X × (ι → 𝕜)) ↦ ∑ i, φ i s * z i` of a finite family
+{lean}`φ` in $`L^r(m)`, $`0 < r < \infty`: it is strongly measurable, and supported over a set on
+which {lean}`m` is σ-finite. -/
 private theorem exists_sigmaFinite_kernel {X : Type*} [MeasurableSpace X] {m : Measure X}
     {r : ℝ≥0∞} [Fintype ι] (hr : r ≠ ∞) (φ : ι → Lp 𝕜 r m) :
     ∃ A : Set X, SigmaFinite (m.restrict A) ∧
@@ -126,16 +135,16 @@ private theorem exists_sigmaFinite_kernel {X : Type*} [MeasurableSpace X] {m : M
   simp only [mem_iUnion, not_exists] at h
   exact hx (Finset.sum_eq_zero fun i _ ↦ by rw [hφA i x.1 (h i), zero_mul])
 
-/-- The sections of the Gaussian kernel of a finite family `φ` in `Lʳ(m)` represent the linear
-combinations `∑ i, z i • φ i`. -/
+/-- The sections of the Gaussian kernel of a finite family {lean}`φ` in $`L^r(m)` represent the
+linear combinations {lean}`∑ i, z i • φ i`. -/
 private theorem eLpNorm_sum_mul_eq_eNorm {X : Type*} [MeasurableSpace X] {m : Measure X}
     {r : ℝ≥0∞} [Fintype ι] (φ : ι → Lp 𝕜 r m) (z : ι → 𝕜) :
     eLpNorm (fun s ↦ ∑ i, φ i s * z i) r m = ‖∑ i, z i • φ i‖ₑ := by
   rw [Lp.eNorm_sum_smul_eq_eLpNorm]
   simp only [smul_eq_mul, mul_comm]
 
-/-- The Gaussian average in `L^q` of the linear combinations `∑ i, z i • φ i` of a finite family
-in `L^q(ν)` dominates `c_q` times the `L^q` norm of its square function. -/
+/-- The Gaussian average in $`L^q` of the linear combinations $`\sum_i z(i) \cdot \varphi(i)` of a
+finite family in $`L^q(\nu)` dominates $`c_q` times the $`L^q` norm of its square function. -/
 private theorem mul_eLpNorm_sqrt_sum_sq_le [Fintype ι]
     (hγ : ∀ a : ι → 𝕜, (Measure.pi fun _ : ι ↦ γ).map (fun z ↦ ∑ i, a i * z i) =
       γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -154,9 +163,9 @@ private theorem mul_eLpNorm_sqrt_sum_sq_le [Fintype ι]
   rwa [eLpNorm_const_mul_ennreal_of_pos (pos_iff_ne_zero.2 hq₀),
     eLpNorm_eNorm _ (Lp.aestronglyMeasurable_sqrt_sum_sq φ)] at hswap
 
-/-- For `p ≤ r < ∞`, the Gaussian average in `Lʳ` of the `Lᵖ` norms of the linear combinations
-`∑ i, z i • ψ i` of a finite family in `Lᵖ(μ)` is at most `c_r` times the `Lᵖ` norm of its square
-function. -/
+/-- For $`p \le r < \infty`, the Gaussian average in $`L^r` of the $`L^p` norms of the linear
+combinations $`\sum_i z(i) \cdot \psi(i)` of a finite family in $`L^p(\mu)` is at most $`c_r` times
+the $`L^p` norm of its square function. -/
 private theorem eLpNorm_eNorm_sum_smul_le [Fintype ι]
     (hγ : ∀ a : ι → 𝕜, (Measure.pi fun _ : ι ↦ γ).map (fun z ↦ ∑ i, a i * z i) =
       γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -173,15 +182,16 @@ private theorem eLpNorm_eNorm_sum_smul_le [Fintype ι]
   rwa [eLpNorm_const_mul_ennreal_of_pos (pos_iff_ne_zero.2 hp₀),
     eLpNorm_eNorm _ (Lp.aestronglyMeasurable_sqrt_sum_sq ψ)] at hswap
 
-/-- **The square function estimate of Marcinkiewicz and Zygmund.** Let `γ` be a probability
-measure on `𝕜` such that a linear combination `∑ i, a i * z i` of independent coordinates with
-law `γ` has the law of `√(∑ i, ‖a i‖ ^ 2) * z` for `z` with law `γ`, as for a standard real or
-circular complex Gaussian. Write `cᵣ` for the `Lʳ` norm of `γ`. Then for `1 ≤ p, q < ∞`, every
-bounded operator `T : Lᵖ(μ) → L^q(ν)` and every finite family `ψ` in `Lᵖ(μ)`,
+/-- *The square function estimate of Marcinkiewicz and Zygmund.* Let {lean}`γ` be a probability
+measure on {lean}`𝕜` such that a linear combination $`\sum_i a(i) z(i)` of independent coordinates
+with law {lean}`γ` has the law of $`\sqrt{\sum_i \|a(i)\|^2} \, z` for $`z` with law {lean}`γ`, as
+for a standard real or circular complex Gaussian. Write $`c_r` for the $`L^r` norm of {lean}`γ`.
+Then for $`1 \le p, q < \infty`, every bounded operator $`T : L^p(\mu) \to L^q(\nu)` and every
+finite family {lean}`ψ` in $`L^p(\mu)`,
 
-`c_q ‖(∑ i, |T ψᵢ|²)^{1/2}‖_q ≤ c_{max p q} ‖T‖ ‖(∑ i, |ψᵢ|²)^{1/2}‖ₚ`.
+$`c_q \|(\sum_i |T \psi_i|^2)^{1/2}\|_q \le c_{\max(p, q)} \|T\| \|(\sum_i |\psi_i|^2)^{1/2}\|_p`.
 
-The measures `μ` and `ν` are arbitrary. -/
+The measures {lean}`μ` and {lean}`ν` are arbitrary. -/
 theorem eLpNorm_mul_eLpNorm_sqrt_sum_sq_le [Fintype ι]
     (hγ : ∀ a : ι → 𝕜, (Measure.pi fun _ : ι ↦ γ).map (fun z ↦ ∑ i, a i * z i) =
       γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -216,7 +226,8 @@ variable {𝕜 S R H : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSpace
   {μ : Measure S} {ν : Measure R} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] {γ : Measure 𝕜} [IsProbabilityMeasure γ]
 
-/-- On finite tensors, the termwise action of `T` is bounded by `(c_{max p q} / c_q) ‖T‖`. -/
+/-- On finite tensors, the termwise action of {lean}`T` is bounded by $`(c_{\max p q} / c_q) \|T\|`.
+-/
 private theorem norm_tensorToLp_rTensor_le
     (hγ : ∀ (n : ℕ) (a : Fin n → 𝕜), (Measure.pi fun _ : Fin n ↦ γ).map
       (fun z ↦ ∑ i, a i * z i) = γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -250,7 +261,8 @@ private theorem norm_tensorToLp_rTensor_le
           (ENNReal.div_ne_top hr hq₀) eNorm_ne_top) hY) hX
     _ = c.toReal * ‖T‖ * Y.toReal := by rw [ENNReal.toReal_mul, ENNReal.toReal_mul, toReal_eNorm]
 
-/-- The extension of `T` to `H`-valued functions, with norm at most `(c_{max p q} / c_q) ‖T‖`. -/
+/-- The extension of {lean}`T` to {lean}`H`-valued functions, with norm at most
+$`(c_{\max p q} / c_q) \|T\|`. -/
 private theorem exists_tensorExtension_norm_le [CompleteSpace H]
     (hγ : ∀ (n : ℕ) (a : Fin n → 𝕜), (Measure.pi fun _ : Fin n ↦ γ).map
       (fun z ↦ ∑ i, a i * z i) = γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -270,11 +282,11 @@ private theorem exists_tensorExtension_norm_le [CompleteSpace H]
     LinearMap.extendOfBound_apply f _ _ hL hd (φ ⊗ₜ x)
 
 variable (H) in
-/-- **Hilbert-valued extensions.** Let `γ` be a probability measure on `𝕜` such that a linear
-combination `∑ i, a i * z i` of independent coordinates with law `γ` has the law of
-`√(∑ i, ‖a i‖ ^ 2) * z` for `z` with law `γ`, with nonzero finite `Lᵖ` and `L^q` norms. Then for
-`1 ≤ p, q < ∞` every bounded operator `T : Lᵖ(μ) → L^q(ν)` has a tensor extension to every
-Hilbert space `H`. -/
+/-- *Hilbert-valued extensions.* Let {lean}`γ` be a probability measure on {lean}`𝕜` such that a
+linear combination $`\sum_i a(i) z(i)` of independent coordinates with law {lean}`γ` has the law of
+$`\sqrt{\sum_i \|a(i)\|^2} \, z` for $`z` with law {lean}`γ`, with nonzero finite $`L^p` and $`L^q`
+norms. Then for $`1 \le p, q < \infty` every bounded operator $`T : L^p(\mu) \to L^q(\nu)` has a
+tensor extension to every Hilbert space {lean}`H`. -/
 theorem hasTensorExtension_of_map_sum_mul_pi [CompleteSpace H]
     (hγ : ∀ (n : ℕ) (a : Fin n → 𝕜), (Measure.pi fun _ : Fin n ↦ γ).map
       (fun z ↦ ∑ i, a i * z i) = γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -284,9 +296,10 @@ theorem hasTensorExtension_of_map_sum_mul_pi [CompleteSpace H]
     ((max_choice p q).elim (fun h ↦ by rwa [h]) fun h ↦ by rwa [h]) T
   .intro U hU
 
-/-- **The norm of a Hilbert-valued extension.** Under the hypotheses of
-`ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`, the extension of `T` to `H` has
-norm at most `max 1 (cₚ / c_q) ‖T‖`, where `cᵣ` is the `Lʳ` norm of `γ`. -/
+/-- *The norm of a Hilbert-valued extension.* Under the hypotheses of
+{name}`ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`, the extension of {lean}`T` to
+{lean}`H` has norm at most $`\max 1 (c_p / c_q) \|T\|`, where $`c_r` is the $`L^r` norm of
+{lean}`γ`. -/
 theorem norm_tensorExtension_le_of_map_sum_mul_pi [CompleteSpace H]
     (hγ : ∀ (n : ℕ) (a : Fin n → 𝕜), (Measure.pi fun _ : Fin n ↦ γ).map
       (fun z ↦ ∑ i, a i * z i) = γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -304,9 +317,9 @@ theorem norm_tensorExtension_le_of_map_sum_mul_pi [CompleteSpace H]
   · rw [ENNReal.div_self hq₀ hq_top, ENNReal.toReal_one]
     exact le_max_left _ _
 
-/-- **Hilbert-valued extensions are isometric for `p ≤ q`.** Under the hypotheses of
-`ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`, if `p ≤ q` and `H` is nonzero, the
-extension of `T` to `H` has norm `‖T‖`. -/
+/-- *Hilbert-valued extensions are isometric for $`p \le q`.* Under the hypotheses of
+{name}`ContinuousLinearMap.hasTensorExtension_of_map_sum_mul_pi`, if $`p \le q` and {lean}`H` is
+nonzero, the extension of {lean}`T` to {lean}`H` has norm $`\|T\|`. -/
 theorem norm_tensorExtension_eq_of_map_sum_mul_pi [CompleteSpace H] [Nontrivial H]
     (hγ : ∀ (n : ℕ) (a : Fin n → 𝕜), (Measure.pi fun _ : Fin n ↦ γ).map
       (fun z ↦ ∑ i, a i * z i) = γ.map fun z ↦ (√(∑ i, ‖a i‖ ^ 2) : 𝕜) * z)
@@ -333,8 +346,9 @@ section Real
 variable [InnerProductSpace ℝ H] [CompleteSpace H]
 
 variable (H) in
-/-- **Real Hilbert-valued extensions** (Marcinkiewicz–Zygmund). For `1 ≤ p, q < ∞`, every bounded
-operator `T : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` has a tensor extension to every real Hilbert space `H`. -/
+/-- *Real Hilbert-valued extensions* (Marcinkiewicz–Zygmund). For $`1 \le p, q < \infty`, every
+bounded operator $`T : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` has a tensor extension to
+every real Hilbert space {lean}`H`. -/
 theorem hasTensorExtension_real (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp ℝ p μ →L[ℝ] Lp ℝ q ν) :
     T.HasTensorExtension H :=
   hasTensorExtension_of_map_sum_mul_pi H (fun _ a ↦ map_sum_mul_pi_gaussianReal a)
@@ -342,10 +356,10 @@ theorem hasTensorExtension_real (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp ℝ p 
     (memLp_id_gaussianReal' p hp).eLpNorm_ne_top
     (memLp_id_gaussianReal' q hq).eLpNorm_ne_top T
 
-/-- **The norm of a real Hilbert-valued extension.** For `1 ≤ p, q < ∞`, the extension of a bounded
-operator `T : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` to a real Hilbert space `H` has norm at most
-`max 1 (cₚ / c_q) ‖T‖`, where `cᵣ` is the `Lʳ` norm of a standard real Gaussian, given by
-`TauCeti.Probability.eLpNorm_id_gaussianReal`. -/
+/-- *The norm of a real Hilbert-valued extension.* For $`1 \le p, q < \infty`, the extension of a
+bounded operator $`T : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` to a real Hilbert space
+{lean}`H` has norm at most $`\max 1 (c_p / c_q) \|T\|`, where $`c_r` is the $`L^r` norm of a
+standard real Gaussian, given by {name}`TauCeti.Probability.eLpNorm_id_gaussianReal`. -/
 theorem norm_tensorExtension_le_real (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp ℝ p μ →L[ℝ] Lp ℝ q ν) :
     ‖T.tensorExtension H‖ ≤ max 1 ((eLpNorm id p (gaussianReal 0 1)).toReal /
       (eLpNorm id q (gaussianReal 0 1)).toReal) * ‖T‖ :=
@@ -354,9 +368,9 @@ theorem norm_tensorExtension_le_real (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp �
     (memLp_id_gaussianReal' p hp).eLpNorm_ne_top
     (memLp_id_gaussianReal' q hq).eLpNorm_ne_top T
 
-/-- **Real Hilbert-valued extensions are isometric for `p ≤ q`.** For `1 ≤ p ≤ q < ∞` and a
-nonzero real Hilbert space `H`, the extension of a bounded operator `T : Lᵖ(μ; ℝ) → L^q(ν; ℝ)` to
-`H` has norm `‖T‖`. -/
+/-- *Real Hilbert-valued extensions are isometric for $`p \le q`.* For $`1 \le p \le q < \infty` and
+a nonzero real Hilbert space {lean}`H`, the extension of a bounded operator
+$`T : L^p(\mu; \mathbb{R}) \to L^q(\nu; \mathbb{R})` to {lean}`H` has norm $`\|T\|`. -/
 theorem norm_tensorExtension_real [Nontrivial H] (hq : q ≠ ∞) (hpq : p ≤ q)
     (T : Lp ℝ p μ →L[ℝ] Lp ℝ q ν) : ‖T.tensorExtension H‖ = ‖T‖ :=
   norm_tensorExtension_eq_of_map_sum_mul_pi (fun _ a ↦ map_sum_mul_pi_gaussianReal a)
@@ -370,9 +384,9 @@ section Complex
 variable [InnerProductSpace ℂ H] [CompleteSpace H]
 
 variable (H) in
-/-- **Complex Hilbert-valued extensions** (Marcinkiewicz–Zygmund). For `1 ≤ p, q < ∞`, every
-bounded operator `T : Lᵖ(μ; ℂ) → L^q(ν; ℂ)` has a tensor extension to every complex Hilbert space
-`H`. -/
+/-- *Complex Hilbert-valued extensions* (Marcinkiewicz–Zygmund). For $`1 \le p, q < \infty`, every
+bounded operator $`T : L^p(\mu; \mathbb{C}) \to L^q(\nu; \mathbb{C})` has a tensor extension to
+every complex Hilbert space {lean}`H`. -/
 theorem hasTensorExtension_complex (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp ℂ p μ →L[ℂ] Lp ℂ q ν) :
     T.HasTensorExtension H :=
   hasTensorExtension_of_map_sum_mul_pi H
@@ -381,10 +395,11 @@ theorem hasTensorExtension_complex (hp : p ≠ ∞) (hq : q ≠ ∞) (T : Lp ℂ
     (eLpNorm_id_properComplexGaussianScalar_ne_top hp)
     (eLpNorm_id_properComplexGaussianScalar_ne_top hq) T
 
-/-- **The norm of a complex Hilbert-valued extension.** For `1 ≤ p, q < ∞`, the extension of a
-bounded operator `T : Lᵖ(μ; ℂ) → L^q(ν; ℂ)` to a complex Hilbert space `H` has norm at most
-`max 1 (cₚ / c_q) ‖T‖`, where `cᵣ` is the `Lʳ` norm of a standard circular complex Gaussian, given
-by `TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`. -/
+/-- *The norm of a complex Hilbert-valued extension.* For $`1 \le p, q < \infty`, the extension of a
+bounded operator $`T : L^p(\mu; \mathbb{C}) \to L^q(\nu; \mathbb{C})` to a complex Hilbert space
+{lean}`H` has norm at most $`\max 1 (c_p / c_q) \|T\|`, where $`c_r` is the $`L^r` norm of a
+standard circular complex Gaussian, given by
+{name}`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`. -/
 theorem norm_tensorExtension_le_complex (hp : p ≠ ∞) (hq : q ≠ ∞)
     (T : Lp ℂ p μ →L[ℂ] Lp ℂ q ν) :
     ‖T.tensorExtension H‖ ≤ max 1 ((eLpNorm id p properComplexGaussianScalar).toReal /
@@ -395,9 +410,9 @@ theorem norm_tensorExtension_le_complex (hp : p ≠ ∞) (hq : q ≠ ∞)
     (eLpNorm_id_properComplexGaussianScalar_ne_top hp)
     (eLpNorm_id_properComplexGaussianScalar_ne_top hq) T
 
-/-- **Complex Hilbert-valued extensions are isometric for `p ≤ q`.** For `1 ≤ p ≤ q < ∞` and a
-nonzero complex Hilbert space `H`, the extension of a bounded operator
-`T : Lᵖ(μ; ℂ) → L^q(ν; ℂ)` to `H` has norm `‖T‖`. -/
+/-- *Complex Hilbert-valued extensions are isometric for $`p \le q`.* For $`1 \le p \le q < \infty`
+and a nonzero complex Hilbert space {lean}`H`, the extension of a bounded operator
+$`T : L^p(\mu; \mathbb{C}) \to L^q(\nu; \mathbb{C})` to {lean}`H` has norm $`\|T\|`. -/
 theorem norm_tensorExtension_complex [Nontrivial H] (hq : q ≠ ∞) (hpq : p ≤ q)
     (T : Lp ℂ p μ →L[ℂ] Lp ℂ q ν) : ‖T.tensorExtension H‖ = ‖T‖ :=
   norm_tensorExtension_eq_of_map_sum_mul_pi

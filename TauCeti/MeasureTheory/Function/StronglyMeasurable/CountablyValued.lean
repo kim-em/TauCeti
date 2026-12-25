@@ -10,44 +10,50 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform approximation by countably-valued functions
 
-A finitely-valued simple function cannot approximate uniformly a bounded function whose
-essential range is not totally bounded, so simple functions are in general not norm dense in
-Banach-valued `L∞` (they are when closed balls of the values are compact,
-`MeasureTheory.SimpleFunc.denseRange_toLpTop`). Countably many values suffice. Let `f` be almost
-everywhere finitely strongly measurable, with values almost everywhere in a nonempty set `K`, and
-let `ε > 0`. Then there are pairwise disjoint measurable sets `Aₙ` of finite measure and values
-`cₙ ∈ K` such that
+A finitely-valued simple function cannot approximate uniformly a bounded function whose essential
+range is not totally bounded, so simple functions are in general not norm dense in Banach-valued
+$`L^\infty` (they are when closed balls of the values are compact,
+{name (scope := "TauCeti.MeasureTheory.Function.SimpleFunc.Dense")}`MeasureTheory.SimpleFunc.denseRange_toLpTop`).
+Countably many values suffice. Let $`f` be almost everywhere finitely strongly measurable, with
+values almost everywhere in a nonempty set $`K`, and let $`\varepsilon > 0`. Then there are pairwise
+disjoint measurable sets $`A_n` of finite measure and values $`c_n \in K` such that
 
-`‖f(x) - ∑ₙ 𝟙_{Aₙ}(x) cₙ‖ < ε` for almost every `x`
+$`\|f(x) - \sum_n \mathbb{1}_{A_n}(x) c_n\| < \varepsilon` for almost every $`x`
 
-(`MeasureTheory.AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt`). The
-`cₙ` are taken from a countable subset of `K` that is dense in the values of `f` in `K`, and
-the pieces cut the finite-measure parts of a σ-finite support of `f` along the `ε`-balls around
-these values. Taking `K` a closed ball centred at zero bounds the approximant by its radius.
+({forward}`MeasureTheory.AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt`). The $`c_n`
+are taken from a countable subset of $`K` that is dense in the values of $`f` in $`K`, and the
+pieces cut the finite-measure parts of a σ-finite support of $`f` along the $`\varepsilon`-balls
+around these values. Taking $`K` a closed ball centred at zero bounds the approximant by its radius.
 
-On a set of finite measure, simple functions with values in `K` or zero approximate `f`
-uniformly outside sets of arbitrarily small measure
-(`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`): Mathlib's
-range-controlled approximants `SimpleFunc.approxOn` converge almost everywhere, hence in measure
-on the set. This is the substitute for simple-function density at the exponent `∞`.
+On a set of finite measure, simple functions with values in $`K` or zero approximate $`f` uniformly
+outside sets of arbitrarily small measure
+({forward}`MeasureTheory.AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt`):
+Mathlib's range-controlled approximants
+{name (full := MeasureTheory.SimpleFunc.approxOn)}`SimpleFunc.approxOn` converge almost everywhere,
+hence in measure on the set. This is the substitute for simple-function density at the exponent
+$`\infty`.
 
-A countable sum `∑ₙ 𝟙_{Aₙ} cₙ` over disjoint measurable sets of finite measure is finitely
-strongly measurable (`MeasureTheory.finStronglyMeasurable_tsum_indicator_const`).
+A countable sum $`\sum_n \mathbb{1}_{A_n} c_n` over disjoint measurable sets of finite measure is
+finitely strongly measurable ({forward}`MeasureTheory.finStronglyMeasurable_tsum_indicator_const`).
 
-A function `g` with countably many values is strongly measurable for the σ-algebra `comap g ⊤`
-of all its preimages (`MeasureTheory.stronglyMeasurable_comap_top_of_countable_range`), and this
-σ-algebra lies below every σ-algebra for which `g` is strongly measurable
-(`MeasureTheory.StronglyMeasurable.comap_top_le_of_countable_range`). Hence `e ∘ g` is strongly
-measurable whenever `g` is, for every map `e`
-(`MeasureTheory.StronglyMeasurable.comp_of_countable_range`).
+A function $`g` with countably many values is strongly measurable for the σ-algebra
+$`\operatorname{comap}(g, \top)` of all its preimages
+({forward}`MeasureTheory.stronglyMeasurable_comap_top_of_countable_range`), and this σ-algebra lies
+below every σ-algebra for which $`g` is strongly measurable
+({forward}`MeasureTheory.StronglyMeasurable.comap_top_le_of_countable_range`). Hence $`e \circ g` is
+strongly measurable whenever $`g` is, for every map $`e`
+({forward}`MeasureTheory.StronglyMeasurable.comp_of_countable_range`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Lemma 1.2.19 and Remark 1.2.20.
 -/
 
@@ -60,9 +66,9 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- A countable sum `∑ₙ 𝟙_{Aₙ} cₙ` over pairwise disjoint measurable sets of finite measure is
-finitely strongly measurable: its partial sums are simple functions of finite-measure support
-converging pointwise. -/
+/-- A countable sum $`\sum_n \mathbb{1}_{A_n} c_n` over pairwise disjoint measurable sets of finite
+measure is finitely strongly measurable: its partial sums are simple functions of finite-measure
+support converging pointwise. -/
 theorem finStronglyMeasurable_tsum_indicator_const {M : Type*} [AddCommMonoid M]
     [TopologicalSpace M] {A : ℕ → Set α}
     (hA : ∀ n, MeasurableSet (A n)) (hμA : ∀ n, μ (A n) < ∞) (hAd : Pairwise (Disjoint on A))
@@ -85,10 +91,10 @@ theorem finStronglyMeasurable_tsum_indicator_const {M : Type*} [AddCommMonoid M]
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- **Uniform approximation by countably-valued functions.** An almost everywhere finitely
-strongly measurable function `f`, with values almost everywhere in a nonempty set `K`, is
-within `ε` almost everywhere of a countable sum `∑ₙ 𝟙_{Aₙ} cₙ` over pairwise disjoint
-measurable sets `Aₙ` of finite measure, with all `cₙ ∈ K`. -/
+/-- *Uniform approximation by countably-valued functions.* An almost everywhere finitely strongly
+measurable function {lean}`f`, with values almost everywhere in a nonempty set {lean}`K`, is within
+{lean}`ε` almost everywhere of a countable sum $`\sum_n \mathbb{1}_{A_n} c_n` over pairwise disjoint
+measurable sets $`A_n` of finite measure, with all $`c_n \in K`. -/
 theorem AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt {f : α → E}
     (hf : AEFinStronglyMeasurable f μ) {K : Set E} (hK : K.Nonempty)
     (hfK : ∀ᵐ x ∂μ, f x ∈ K) {ε : ℝ} (hε : 0 < ε) :
@@ -140,10 +146,11 @@ theorem AEFinStronglyMeasurable.exists_dist_tsum_indicator_const_lt {f : α → 
       exact hx n hn
     simpa [indicator_of_notMem (hx _), hfx, hgt x hxt] using hε
 
-/-- **Local uniform approximation by simple functions.** Let `f` be almost everywhere strongly
-measurable with values almost everywhere in a set `K`, and let `B` have finite measure. For
-`ε > 0` and `δ > 0` there is a simple function `φ` of finite-measure support, with values in `K`
-or zero, such that `‖f - φ‖ < ε` on `B` outside a set of measure less than `δ`. -/
+/-- *Local uniform approximation by simple functions.* Let {lean}`f` be almost everywhere strongly
+measurable with values almost everywhere in a set {lean}`K`, and let {lean}`B` have finite measure.
+For $`\varepsilon > 0` and $`\delta > 0` there is a simple function $`\varphi` of finite-measure
+support, with values in {lean}`K` or zero, such that $`\|f - \varphi\| < \varepsilon` on {lean}`B`
+outside a set of measure less than {lean}`δ`. -/
 theorem AEStronglyMeasurable.exists_simpleFunc_measure_inter_dist_ge_lt {f : α → E}
     (hf : AEStronglyMeasurable f μ) {K : Set E} (hfK : ∀ᵐ x ∂μ, f x ∈ K)
     {B : Set α} (hB : μ B ≠ ∞) {ε : ℝ} (hε : 0 < ε) {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
@@ -195,14 +202,14 @@ section Comap
 variable {Ω F : Type*} [TopologicalSpace F] {g : Ω → F}
 
 /-- A function with countably many values is strongly measurable for the σ-algebra
-`comap g ⊤` of all its preimages. -/
+{lean}`comap g ⊤` of all its preimages. -/
 theorem stronglyMeasurable_comap_top_of_countable_range [PseudoMetrizableSpace F]
     (hg : (range g).Countable) : StronglyMeasurable[MeasurableSpace.comap g ⊤] g := by
   borelize F
   exact stronglyMeasurable_iff_measurable_separable.2
     ⟨fun S _ ↦ ⟨S, trivial, rfl⟩, hg.isSeparable⟩
 
-/-- The σ-algebra `comap g ⊤` of all preimages under a function with countably many values is
+/-- The σ-algebra {lean}`comap g ⊤` of all preimages under a function with countably many values is
 contained in every σ-algebra for which the function is strongly measurable. -/
 theorem StronglyMeasurable.comap_top_le_of_countable_range [MetrizableSpace F]
     {m : MeasurableSpace Ω} (hg : StronglyMeasurable[m] g) (hrange : (range g).Countable) :

@@ -9,34 +9,38 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.Analysis.Convex.StrictConvexSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict convexity of `Lᵖ` spaces
+# Strict convexity of $`L^p` spaces
 
-For `1 < p < ∞` and a strictly convex real normed space `E`, the space `Lᵖ(μ; E)` is strictly
-convex. The proof integrates the pointwise strict convexity of `v ↦ ‖v‖ ^ p` on `E`
-(`TauCeti.strictConvexOn_norm_rpow`): if `‖f‖ = ‖g‖ = 1` and `‖(f + g) / 2‖ = 1`, the integrand
-`(‖f‖ ^ p + ‖g‖ ^ p) / 2 - ‖(f + g) / 2‖ ^ p` is nonnegative with integral zero, so it vanishes
-almost everywhere, which forces `f = g` almost everywhere.
+For $`1 < p < \infty` and a strictly convex real normed space $`E`, the space $`L^p(\mu; E)` is
+strictly convex. The proof integrates the pointwise strict convexity of $`v \mapsto \|v\|^p` on $`E`
+({name}`TauCeti.strictConvexOn_norm_rpow`): if $`\|f\| = \|g\| = 1` and $`\|(f + g) / 2\| = 1`, the
+integrand $`(\|f\|^p + \|g\|^p) / 2 - \|(f + g) / 2\|^p` is nonnegative with integral zero, so it
+vanishes almost everywhere, which forces $`f = g` almost everywhere.
 
-Both endpoint exponents are genuinely excluded: `L¹` and `L^∞` of a measure space with two disjoint
-sets of positive finite measure contain nontrivial segments in their unit spheres.
+Both endpoint exponents are genuinely excluded: $`L^1` and $`L^{\infty}` of a measure space with two
+disjoint sets of positive finite measure contain nontrivial segments in their unit spheres.
 
 Strict convexity is what makes geodesics unique in a metric space that embeds isometrically in
-`Lᵖ`: the only geodesic segment of a strictly convex normed space is the affine one. This is how
-the one-dimensional Wasserstein space `P_p(ℝ)`, `1 < p < ∞`, is seen to be uniquely geodesic.
+$`L^p`: the only geodesic segment of a strictly convex normed space is the affine one. This is how
+the one-dimensional Wasserstein space $`P_p(\mathbb{R})`, $`1 < p < \infty`, is seen to be uniquely
+geodesic.
 
 ## Main statements
 
-* `MeasureTheory.Lp.strictConvexSpace` — `Lᵖ(μ; E)` is strictly convex for `1 < p < ∞` when `E`
-  is.
-* `MeasureTheory.eLpNorm_add_eq_add_iff` — for `1 < p < ∞`, a strictly convex `E` and
-  `f, g ∈ Lᵖ(μ; E)` nonzero, Minkowski's inequality `‖f + g‖_p ≤ ‖f‖_p + ‖g‖_p` is an equality
-  exactly when `f = c • g` almost everywhere for some `c > 0`.
+* {forward}`MeasureTheory.Lp.strictConvexSpace` — $`L^p(\mu; E)` is strictly convex for
+  $`1 < p < \infty` when $`E` is.
+* {forward}`MeasureTheory.eLpNorm_add_eq_add_iff` — for $`1 < p < \infty`, a strictly convex $`E`
+  and $`f, g \in L^p(\mu; E)` nonzero, Minkowski's inequality $`\|f + g\|_p \le \|f\|_p + \|g\|_p`
+  is an equality exactly when $`f = c \cdot g` almost everywhere for some $`c > 0`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd edition, Cambridge University
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd edition, Cambridge University
   Press, 1952, Theorem 198, p. 146, for the equality case of Minkowski's inequality.
 -/
 
@@ -52,8 +56,8 @@ variable {α E : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCom
 
 namespace Lp
 
-/-- The midpoint inequality for `v ↦ ‖v‖ ^ q`, read in `ℝ≥0∞`, as a non-strict inequality together
-with its equality case. -/
+/-- The midpoint inequality for $`v \mapsto \|v\|^q`, read in $`\mathbb{R}\ge0\infty`, as a
+non-strict inequality together with its equality case. -/
 private theorem enorm_midpoint_rpow_le {q : ℝ} (hq : 1 < q) (a b : E) :
     ‖(2⁻¹ : ℝ) • (a + b)‖ₑ ^ q ≤ 2⁻¹ * ‖a‖ₑ ^ q + 2⁻¹ * ‖b‖ₑ ^ q ∧
       (‖(2⁻¹ : ℝ) • (a + b)‖ₑ ^ q = 2⁻¹ * ‖a‖ₑ ^ q + 2⁻¹ * ‖b‖ₑ ^ q → a = b) := by
@@ -77,8 +81,8 @@ private theorem enorm_midpoint_rpow_le {q : ℝ} (hq : 1 < q) (a b : E) :
     simp only [smul_eq_mul, ← smul_add] at hlt
     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).2 hlt |>.ne h
 
-/-- **`Lᵖ` is strictly convex.** For `1 < p < ∞` and a strictly convex real normed space `E`, the
-space `Lᵖ(μ; E)` is strictly convex. -/
+/-- *$`L^p` is strictly convex.* For $`1 < p < \infty` and a strictly convex real normed space
+{lean}`E`, the space $`L^p(\mu; E)` is strictly convex. -/
 theorem strictConvexSpace [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
     StrictConvexSpace ℝ (Lp E p μ) := by
   refine StrictConvexSpace.of_norm_add_ne_two fun f g hf hg hfg h2 ↦ hfg ?_
@@ -119,9 +123,10 @@ theorem strictConvexSpace [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ∞) :
 
 end Lp
 
-/-- **Equality in Minkowski's inequality.** Let `1 < p < ∞` and let `f, g ∈ Lᵖ(μ; E)`, neither of
-them zero almost everywhere, have values in a strictly convex real normed space `E`. Then
-`‖f + g‖_p = ‖f‖_p + ‖g‖_p` exactly when `f = c • g` almost everywhere for some `c > 0`. -/
+/-- *Equality in Minkowski's inequality.* Let $`1 < p < \infty` and let $`f, g \in L^p(\mu; E)`,
+neither of them zero almost everywhere, have values in a strictly convex real normed space
+{lean}`E`. Then $`\|f + g\|_p = \|f\|_p + \|g\|_p` exactly when $`f = c \cdot g` almost everywhere
+for some $`c > 0`. -/
 theorem eLpNorm_add_eq_add_iff {f g : α → E} (hp : 1 < p) (hp_top : p ≠ ∞) (hf : MemLp f p μ)
     (hg : MemLp g p μ) (hf0 : ¬ f =ᵐ[μ] 0) (hg0 : ¬ g =ᵐ[μ] 0) :
     eLpNorm (f + g) p μ = eLpNorm f p μ + eLpNorm g p μ ↔ ∃ c : ℝ, 0 < c ∧ f =ᵐ[μ] c • g := by

@@ -12,41 +12,48 @@ import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.MeasurableSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact integral operators with continuous kernels
 
-Let `K : α → β → (F →L[𝕜] G)` be a kernel that is continuous on a product `s ×ˢ t` of compact
-subsets of metric spaces and vanishes outside it. If the target `G` is finite-dimensional, the
-integral operator `u ↦ (x ↦ ∫ y, K x y (u y) ∂ν)` of `TauCeti.integralOperatorLp` is a compact
-operator `Lᵖ(ν; F) → Lᵖ(μ; G)` for every `1 ≤ p ≤ ∞`, whenever `μ` and `ν` are finite on
-compact sets (`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`).
+Let $`K`, a function of $`x : \alpha` and $`y : \beta` whose values are continuous $`\Bbbk`-linear
+maps from $`F` to $`G`, be a kernel that is continuous on a product {forward_lean}`s ×ˢ t` of
+compact subsets of metric spaces and vanishes outside it. If the target $`G` is finite-dimensional,
+the integral operator $`u \mapsto (x \mapsto \int K(x, y)(u(y)) \, d\nu(y))` of
+{name}`TauCeti.integralOperatorLp` is a compact operator $`L^p(\nu; F) \to L^p(\mu; G)` for every
+$`1 \le p \le \infty`, whenever $`\mu` and $`\nu` are finite on compact sets
+({forward}`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`).
 
-The proof approximates `K` uniformly by kernels that are piecewise constant in the first
-variable. Cover `s` by finitely many balls of radius `δ` and make the cover disjoint, giving a
-measurable partition `s = ⋃ i, Pᵢ` with `Pᵢ ⊆ ball cᵢ δ`; replace `K x y` by `K cᵢ y` for
-`x ∈ Pᵢ`. By uniform continuity of `K` on `s ×ˢ t` the difference is at most `ε` on `s ×ˢ t`
-and zero outside it, so Schur's test bounds the difference of the operators by
-`ε * max (ν t) (μ s)` (`TauCeti.norm_integralOperatorLp_le_max`). The approximating operator
-sends `u` to `∑ i, 1_{Pᵢ} • ∫ y, K cᵢ y (u y) ∂ν`, whose range lies in the span of the indicator
-classes of the `Pᵢ` with constants in `G`, which is finite-dimensional. Compact operators form a
-closed set (`isClosed_setOfPred_isCompactOperator`), so `K` gives a compact operator.
+The proof approximates $`K` uniformly by kernels that are piecewise constant in the first variable.
+Cover $`s` by finitely many balls of radius $`\delta` and make the cover disjoint, giving a
+measurable partition $`s = \bigcup i, P_i` with $`P_i \subseteq \operatorname{ball}(c_i, \delta)`;
+replace $`K(x, y)` by $`K c_i y` for $`x \in P_i`. By uniform continuity of $`K` on
+{forward_lean}`s ×ˢ t` the difference is at most $`\varepsilon` on {forward_lean}`s ×ˢ t` and zero
+outside it, so Schur's test bounds the difference of the operators by
+$`\varepsilon \cdot \max(\nu(t), \mu(s))` ({name}`TauCeti.norm_integralOperatorLp_le_max`). The
+approximating operator sends $`u` to $`\sum_i 1_{P_i} \cdot \int K(c_i, y)(u(y)) \, d\nu(y)`, whose
+range lies in the span of the indicator classes of the $`P_i` with constants in $`G`, which is
+finite-dimensional. Compact operators form a closed set
+({name}`isClosed_setOfPred_isCompactOperator`), so $`K` gives a compact operator.
 
 Typical uses are Rellich-type compactness statements, where an operator splits into a part with
 a continuous kernel on a compact set and a remainder of small Schur norm.
 
 ## Main declarations
 
-* `TauCeti.isCompactOperator_integralOperatorLp_sum_indicator`: an integral operator whose kernel
-  is piecewise constant in the output variable on finitely many disjoint sets of finite measure
-  has finite rank, so it is compact.
-* `TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`: an integral operator whose
-  kernel is continuous on a compact product set and zero outside it, with finite-dimensional
+* {forward}`TauCeti.isCompactOperator_integralOperatorLp_sum_indicator`: an integral operator whose
+  kernel is piecewise constant in the output variable on finitely many disjoint sets of finite
+  measure has finite rank, so it is compact.
+* {forward}`TauCeti.isCompactOperator_integralOperatorLp_of_continuousOn`: an integral operator
+  whose kernel is continuous on a compact product set and zero outside it, with finite-dimensional
   values, is compact.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_,
   revised edition, Academic Press, 1980, Section VI.5 (compact operators as norm limits of
   finite-rank operators).
 -/
@@ -71,9 +78,9 @@ section FiniteRank
 variable [LocallyCompactSpace 𝕜] [FiniteDimensional 𝕜 G]
 
 /-- An integral operator whose kernel is piecewise constant in the output variable,
-`K x y = L i y` for `x ∈ P i` and `0` off `⋃ i, P i`, with pairwise disjoint sets `P i` of finite
-measure, has finite rank, so it is compact: its values are the classes of
-`∑ i, 1_{P i} • ∫ y, L i y (u y) ∂ν`. -/
+$`K(x, y) = L(i, y)` for $`x \in P i` and $`0` off {lean}`⋃ i, P i`, with pairwise disjoint sets
+$`P(i)` of finite measure, has finite rank, so it is compact: its values are the classes of
+$`\sum_i 1_{P(i)} \cdot \int L(i, y)(u(y)) \, d\nu(y)`. -/
 theorem isCompactOperator_integralOperatorLp_sum_indicator {ι : Type*} [Fintype ι]
     {P : ι → Set α} (hPm : ∀ i, MeasurableSet (P i)) (hμP : ∀ i, μ (P i) ≠ ∞)
     (hPd : Pairwise (Disjoint on P)) {L : ι → β → F →L[𝕜] G}
@@ -117,10 +124,10 @@ variable [MetricSpace α] [OpensMeasurableSpace α] [IsFiniteMeasureOnCompacts �
   [MetricSpace β] [OpensMeasurableSpace β] [SecondCountableTopology β]
   [IsFiniteMeasureOnCompacts ν] [LocallyCompactSpace 𝕜] [FiniteDimensional 𝕜 G]
 
-/-- **Integral operators with continuous kernels on compact sets are compact.** If the kernel
-`K : α → β → (F →L[𝕜] G)` is continuous on a product `s ×ˢ t` of compact sets, vanishes outside
-it, and `G` is finite-dimensional, then its integral operator on `Lᵖ` is a compact operator,
-for every `1 ≤ p ≤ ∞`. -/
+/-- *Integral operators with continuous kernels on compact sets are compact.* If the kernel
+{lean}`K : α → β → (F →L[𝕜] G)` is continuous on a product {lean}`s ×ˢ t` of compact sets, vanishes
+outside it, and {lean}`G` is finite-dimensional, then its integral operator on $`L^p` is a compact
+operator, for every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_integralOperatorLp_of_continuousOn {K : α → β → F →L[𝕜] G}
     {s : Set α} {t : Set β} (hs : IsCompact s) (ht : IsCompact t)
     (hKc : ContinuousOn (uncurry K) (s ×ˢ t)) (hK0 : ∀ x y, (x, y) ∉ s ×ˢ t → K x y = 0)

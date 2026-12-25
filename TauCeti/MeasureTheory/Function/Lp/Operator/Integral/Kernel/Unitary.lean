@@ -11,51 +11,60 @@ import TauCeti.Analysis.InnerProductSpace.RankOne.FiniteRank
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.HilbertSchmidt
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel unitary `L²(μ ⊗ ν) ≅ S₂(L²(ν), L²(μ))`
+# The kernel unitary $`L^2(\mu \otimes \nu) \cong S_2(L^2(\nu), L^2(\mu))`
 
-Let `μ` and `ν` be σ-finite measures, with scalars `𝕜 = ℝ` or `ℂ`. The integral operator
-`T_K = TauCeti.integralOperatorL2 μ ν K` of a kernel `K ∈ L²(μ ⊗ ν)` is Hilbert–Schmidt with
-`‖T_K‖₂ = ‖K‖₂` (`TauCeti.hilbertSchmidtNorm_integralOperatorL2`). This file shows that every
-Hilbert–Schmidt operator `L²(ν) → L²(μ)` arises this way, so `K ↦ T_K` is a unitary
-`L²(μ ⊗ ν) ≃ₗᵢ S₂(L²(ν), L²(μ))` onto the Schatten class at `p = 2`
-(`TauCeti.kernelUnitary`). The kernel `k_A` of `A ∈ S₂` is its inverse image
-(`TauCeti.SchattenClass.kernel`).
+Let $`\mu` and $`\nu` be σ-finite measures, with scalars $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}`. The integral operator $`T_K`, that is
+{forward_lean (ns := TauCeti)}`integralOperatorL2 μ ν K` of a kernel $`K \in L^2(\mu \otimes \nu)`
+is Hilbert–Schmidt with $`\|T_K\|_2 = \|K\|_2`
+({name}`TauCeti.hilbertSchmidtNorm_integralOperatorL2`). This file shows that every Hilbert–Schmidt
+operator $`L^2(\nu) \to L^2(\mu)` arises this way, so $`K \mapsto T_K` is a unitary
+$`L^2(\mu \otimes \nu) \simeq_{\ell i} S_2(L^2(\nu), L^2(\mu))` onto the Schatten class at $`p = 2`
+({forward}`TauCeti.kernelUnitary`). The kernel $`k_A` of $`A \in S_2` is its inverse image
+({forward}`TauCeti.SchattenClass.kernel`).
 
-The range of the isometry `K ↦ T_K` is closed, and it contains every finite-rank operator: such
-an operator is a finite sum `Σᵢ wᵢ ⊗ uᵢ*` of rank-one operators
-(`TauCeti.exists_eq_sum_rankOne_of_rank_le`), the integral operator of the kernel
-`Σᵢ wᵢ(x) conj (uᵢ(y))` (`TauCeti.integralOperatorL2_prodMul_star`).
-Finite-rank operators are dense in `S₂` (`TauCeti.SchattenClass.dense_setOf_rank_le`), so the
-range is everything. No countable basis or separability is used.
+The range of the isometry $`K \mapsto T_K` is closed, and it contains every finite-rank operator:
+such an operator is a finite sum $`\Sigma_i w_i \otimes u_i^*` of rank-one operators
+({name}`TauCeti.exists_eq_sum_rankOne_of_rank_le`), the integral operator of the kernel
+$`\sum_i w_i(x) \operatorname{conj}(u_i(y))` ({name}`TauCeti.integralOperatorL2_prodMul_star`).
+Finite-rank operators are dense in $`S_2` ({name}`TauCeti.SchattenClass.dense_setOf_rank_le`), so
+the range is everything. No countable basis or separability is used.
 
 ## Main declarations
 
-* `TauCeti.schattenGauge_two_integralOperatorL2`: `‖T_K‖₂ = ‖K‖₂` for the extended Schatten
-  `2`-gauge.
-* `TauCeti.integralOperatorL2S2`: `K ↦ T_K` as a linear isometry into `S₂(L²(ν), L²(μ))`.
-* `TauCeti.exists_integralOperatorL2_eq_of_rank_le`: finite-rank operators are integral operators
-  of square-integrable kernels.
-* `TauCeti.kernelUnitary`: the kernel unitary `L²(μ ⊗ ν) ≃ₗᵢ[𝕜] S₂(L²(ν), L²(μ))`.
-* `TauCeti.SchattenClass.kernel`, `TauCeti.SchattenClass.integralOperatorL2S2_kernel`,
-  `TauCeti.SchattenClass.kernel_integralOperatorL2S2`, `TauCeti.SchattenClass.norm_kernel`: the
-  kernel `k_A` of a Hilbert–Schmidt operator, with `T_{k_A} = A`, `k_{T_K} = K` and
-  `‖k_A‖₂ = ‖A‖₂`.
-* `TauCeti.SchattenClass.kernel_eq_iff`: `k_A` is the unique `K` with `T_K = A`.
-* `TauCeti.SchattenClass.kernel_eq_adjointKernel`: the kernel of `A†` is the conjugate transpose
-  `k_A⋆` of the kernel of `A`.
-* `TauCeti.SchattenClass.inner_kernel`: `⟪k_A, k_B⟫ = Tr (A† B)`.
-* `TauCeti.exists_integralOperatorL2_eq_iff`: a bounded operator `L²(ν) → L²(μ)` is the integral
-  operator of a square-integrable kernel exactly when its Schatten `2`-gauge is finite, and the
-  kernel is then unique (`TauCeti.integralOperatorL2_injective`).
-* `TauCeti.not_exists_integralOperatorL2_eq_id_of_not_finiteDimensional`: when `L²(μ)` is
-  infinite dimensional, its identity is the integral operator of no square-integrable kernel.
+* {forward}`TauCeti.schattenGauge_two_integralOperatorL2`: $`\|T_K\|_2 = \|K\|_2` for the extended
+  Schatten $`2`-gauge.
+* {forward}`TauCeti.integralOperatorL2S2`: $`K \mapsto T_K` as a linear isometry into
+  $`S_2(L^2(\nu), L^2(\mu))`.
+* {forward}`TauCeti.exists_integralOperatorL2_eq_of_rank_le`: finite-rank operators are integral
+  operators of square-integrable kernels.
+* {forward}`TauCeti.kernelUnitary`: the kernel unitary
+  $`L^2(\mu \otimes \nu) \simeq_{\ell i}[\mathbb{k}] S_2(L^2(\nu), L^2(\mu))`.
+* {forward}`TauCeti.SchattenClass.kernel`,
+  {forward}`TauCeti.SchattenClass.integralOperatorL2S2_kernel`,
+  {forward}`TauCeti.SchattenClass.kernel_integralOperatorL2S2`,
+  {forward}`TauCeti.SchattenClass.norm_kernel`: the kernel $`k_A` of a Hilbert–Schmidt operator,
+  with $`T_{k_A} = A`, $`k_{T_K} = K` and $`\|k_A\|_2 = \|A\|_2`.
+* {forward}`TauCeti.SchattenClass.kernel_eq_iff`: $`k_A` is the unique $`K` with $`T_K = A`.
+* {forward}`TauCeti.SchattenClass.kernel_eq_adjointKernel`: the kernel of $`A^\dagger` is the
+  conjugate transpose $`k_A^\star` of the kernel of $`A`.
+* {forward}`TauCeti.SchattenClass.inner_kernel`:
+  $`\langle k_A, k_B \rangle = \operatorname{Tr}(A^\dagger B)`.
+* {forward}`TauCeti.exists_integralOperatorL2_eq_iff`: a bounded operator $`L^2(\nu) \to L^2(\mu)`
+  is the integral operator of a square-integrable kernel exactly when its Schatten $`2`-gauge is
+  finite, and the kernel is then unique ({name}`TauCeti.integralOperatorL2_injective`).
+* {forward}`TauCeti.not_exists_integralOperatorL2_eq_id_of_not_finiteDimensional`: when $`L^2(\mu)`
+  is infinite dimensional, its identity is the integral operator of no square-integrable kernel.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2nd ed., AMS, 2014, §6.3.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2nd ed., AMS, 2014, §6.3.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Theorem VI.23.
 -/
 
@@ -71,8 +80,8 @@ namespace TauCeti
 variable {α β 𝕜 : Type*} [RCLike 𝕜] {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {ν : Measure β} [SigmaFinite μ] [SigmaFinite ν]
 
-/-- The extended Schatten `2`-gauge of `T_K` is the extended `L²` norm of its kernel:
-`‖T_K‖₂ = ‖K‖₂`. -/
+/-- The extended Schatten $`2`-gauge of $`T_K` is the extended $`L^2` norm of its kernel:
+$`\|T_K\|_2 = \|K\|_2`. -/
 @[simp]
 theorem schattenGauge_two_integralOperatorL2 (K : Lp 𝕜 2 (μ.prod ν)) :
     schattenGauge 2 (integralOperatorL2 μ ν K) = ‖K‖ₑ := by
@@ -85,8 +94,8 @@ theorem schattenGauge_two_integralOperatorL2 (K : Lp 𝕜 2 (μ.prod ν)) :
   exact h.ne
 
 variable (μ ν) in
-/-- **The kernel-to-operator map into `S₂`**, a linear isometry from `L²(μ ⊗ ν)` into the
-Schatten class `S₂(L²(ν), L²(μ))`. -/
+/-- *The kernel-to-operator map into $`S_2`*, a linear isometry from $`L^2(\mu \otimes \nu)` into
+the Schatten class $`S_2(L^2(\nu), L^2(\mu))`. -/
 def integralOperatorL2S2 : Lp 𝕜 2 (μ.prod ν) →ₗᵢ[𝕜] SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ) where
   toFun K := ⟨integralOperatorL2 μ ν K, by
     rw [OperatorGauge.mem_finiteSubmodule, schattenOperatorGauge_apply,
@@ -104,14 +113,14 @@ theorem toContinuousLinearMap_integralOperatorL2S2 (K : Lp 𝕜 2 (μ.prod ν)) 
   (rfl)
 
 omit [SigmaFinite μ] in
-/-- **Finite-rank operators are integral operators** of square-integrable kernels. -/
+/-- *Finite-rank operators are integral operators* of square-integrable kernels. -/
 theorem exists_integralOperatorL2_eq_of_rank_le {Y : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} {k : ℕ}
     (hY : Y.rank ≤ k) : ∃ K : Lp 𝕜 2 (μ.prod ν), integralOperatorL2 μ ν K = Y := by
   obtain ⟨n, w, u, rfl⟩ := exists_eq_sum_rankOne_of_rank_le hY
   exact ⟨∑ i, prodMul (w i) (star (u i)), by simp [map_sum]⟩
 
-/-- **Every Hilbert–Schmidt operator is an integral operator.** The isometry `K ↦ T_K` from
-`L²(μ ⊗ ν)` onto `S₂(L²(ν), L²(μ))` is surjective. -/
+/-- *Every Hilbert–Schmidt operator is an integral operator.* The isometry $`K \mapsto T_K` from
+$`L^2(\mu \otimes \nu)` onto $`S_2(L^2(\nu), L^2(\mu))` is surjective. -/
 theorem integralOperatorL2S2_surjective :
     Function.Surjective (integralOperatorL2S2 (𝕜 := 𝕜) μ ν) := by
   have hclosed : IsClosed (Set.range (integralOperatorL2S2 (𝕜 := 𝕜) μ ν)) :=
@@ -124,9 +133,10 @@ theorem integralOperatorL2S2_surjective :
   exact ⟨K, OperatorGauge.Carrier.ext hK⟩
 
 variable (𝕜 μ ν) in
-/-- **The kernel unitary** `K ↦ T_K : L²(μ ⊗ ν) ≃ₗᵢ S₂(L²(ν), L²(μ))`. It sends the kernel
-`(x, y) ↦ w x * conj (u y)` to the rank-one operator `w ⊗ u*`
-(`TauCeti.integralOperatorL2_prodMul_star`). -/
+/-- *The kernel unitary*
+$`K \mapsto T_K : L^2(\mu \otimes \nu) \simeq_{\ell i} S_2(L^2(\nu), L^2(\mu))`. It sends the kernel
+$`(x, y) \mapsto w(x) \operatorname{conj}(u(y))` to the rank-one operator $`w \otimes u^*`
+({name}`TauCeti.integralOperatorL2_prodMul_star`). -/
 def kernelUnitary : Lp 𝕜 2 (μ.prod ν) ≃ₗᵢ[𝕜] SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ) :=
   LinearIsometryEquiv.ofSurjective (integralOperatorL2S2 μ ν) integralOperatorL2S2_surjective
 
@@ -137,8 +147,8 @@ theorem kernelUnitary_apply (K : Lp 𝕜 2 (μ.prod ν)) :
 
 namespace SchattenClass
 
-/-- The **kernel** `k_A ∈ L²(μ ⊗ ν)` of a Hilbert–Schmidt operator `A ∈ S₂(L²(ν), L²(μ))`: the
-unique class with `T_{k_A} = A`. -/
+/-- The *kernel* $`k_A \in L^2(\mu \otimes \nu)` of a Hilbert–Schmidt operator
+$`A \in S_2(L^2(\nu), L^2(\mu))`: the unique class with $`T_{k_A} = A`. -/
 def kernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) : Lp 𝕜 2 (μ.prod ν) :=
   (kernelUnitary 𝕜 μ ν).symm A
 
@@ -147,26 +157,26 @@ theorem _root_.TauCeti.kernelUnitary_symm_apply (A : SchattenClass 𝕜 2 (Lp �
     (kernelUnitary 𝕜 μ ν).symm A = kernel A :=
   (rfl)
 
-/-- `T_{k_A} = A` in `S₂`. -/
+/-- $`T_{k_A} = A` in $`S_2`. -/
 @[simp]
 theorem integralOperatorL2S2_kernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) :
     integralOperatorL2S2 μ ν (kernel A) = A := by
   simpa using (kernelUnitary 𝕜 μ ν).apply_symm_apply A
 
-/-- `T_{k_A} = A`. -/
+/-- $`T_{k_A} = A`. -/
 @[simp]
 theorem integralOperatorL2_kernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) :
     integralOperatorL2 μ ν (kernel A) = A.toContinuousLinearMap :=
   (toContinuousLinearMap_integralOperatorL2S2 (kernel A)).symm.trans
     (congrArg OperatorGauge.Carrier.toContinuousLinearMap (integralOperatorL2S2_kernel A))
 
-/-- `k_{T_K} = K`. -/
+/-- $`k_{T_K} = K`. -/
 @[simp]
 theorem kernel_integralOperatorL2S2 (K : Lp 𝕜 2 (μ.prod ν)) :
     kernel (integralOperatorL2S2 μ ν K) = K := by
   simpa using (kernelUnitary 𝕜 μ ν).symm_apply_apply K
 
-/-- **Uniqueness of the kernel.** `k_A` is the unique class `K` with `T_K = A`. -/
+/-- *Uniqueness of the kernel.* $`k_A` is the unique class {lean}`K` with $`T_K = A`. -/
 theorem kernel_eq_iff {A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)} {K : Lp 𝕜 2 (μ.prod ν)} :
     kernel A = K ↔ integralOperatorL2 μ ν K = A.toContinuousLinearMap := by
   refine ⟨?_, fun h ↦ integralOperatorL2_injective ?_⟩
@@ -174,15 +184,17 @@ theorem kernel_eq_iff {A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)} {
     exact integralOperatorL2_kernel A
   · rw [integralOperatorL2_kernel, h]
 
-/-- **The kernel of the adjoint.** If `B = A†` as operators, the kernel of `B` is the conjugate
-transpose of the kernel of `A`: `k_B (y, x) = conj (k_A (x, y))`. -/
+/-- *The kernel of the adjoint.* If
+{lean}`B.toContinuousLinearMap = ContinuousLinearMap.adjoint A.toContinuousLinearMap` as operators,
+the kernel of {lean}`B` is the conjugate transpose of the kernel of {lean}`A`:
+$`k_B(y, x) = \operatorname{conj}(k_A(x, y))`. -/
 theorem kernel_eq_adjointKernel {A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)}
     {B : SchattenClass 𝕜 2 (Lp 𝕜 2 μ) (Lp 𝕜 2 ν)}
     (h : B.toContinuousLinearMap = ContinuousLinearMap.adjoint A.toContinuousLinearMap) :
     kernel B = adjointKernel (kernel A) := by
   rw [kernel_eq_iff, ← adjoint_integralOperatorL2, integralOperatorL2_kernel, h]
 
-/-- `‖k_A‖₂ = ‖A‖₂`. -/
+/-- $`\|k_A\|_2 = \|A\|_2`. -/
 @[simp]
 theorem norm_kernel (A : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) : ‖kernel A‖ = ‖A‖ :=
   (kernelUnitary 𝕜 μ ν).symm.norm_map A
@@ -212,7 +224,7 @@ theorem kernel_sub (A B : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) :
     kernel (A - B) = kernel A - kernel B :=
   map_sub (kernelUnitary 𝕜 μ ν).symm A B
 
-/-- **The kernel map is injective.** Hilbert–Schmidt operators with the same kernel are equal. -/
+/-- *The kernel map is injective.* Hilbert–Schmidt operators with the same kernel are equal. -/
 theorem kernel_injective :
     Function.Injective (kernel : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ) → _) :=
   (kernelUnitary 𝕜 μ ν).symm.injective
@@ -222,7 +234,8 @@ theorem kernel_inj {A B : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)} :
     kernel A = kernel B ↔ A = B :=
   kernel_injective.eq_iff
 
-/-- **The Hilbert–Schmidt pairing as a kernel pairing.** `⟪k_A, k_B⟫ = Tr (A† B)`. -/
+/-- *The Hilbert–Schmidt pairing as a kernel pairing.*
+$`\langle k_A, k_B \rangle = \operatorname{Tr}(A^\dagger B)`. -/
 theorem inner_kernel (A B : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) :
     ⟪kernel A, kernel B⟫_𝕜 =
       (ContinuousLinearMap.adjoint A.toContinuousLinearMap ∘L B.toContinuousLinearMap).trace := by
@@ -231,9 +244,10 @@ theorem inner_kernel (A B : SchattenClass 𝕜 2 (Lp 𝕜 2 ν) (Lp 𝕜 2 μ)) 
 
 end SchattenClass
 
-/-- **Integral operators of square-integrable kernels are the Hilbert–Schmidt operators.** A
-bounded operator `L²(ν) → L²(μ)` is `T_K` for some `K ∈ L²(μ ⊗ ν)` exactly when its Schatten
-`2`-gauge is finite; the kernel is then unique (`TauCeti.integralOperatorL2_injective`). -/
+/-- *Integral operators of square-integrable kernels are the Hilbert–Schmidt operators.* A bounded
+operator $`L^2(\nu) \to L^2(\mu)` is $`T_K` for some $`K \in L^2(\mu \otimes \nu)` exactly when its
+Schatten $`2`-gauge is finite; the kernel is then unique
+({name}`TauCeti.integralOperatorL2_injective`). -/
 theorem exists_integralOperatorL2_eq_iff {X : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 μ} :
     (∃ K : Lp 𝕜 2 (μ.prod ν), integralOperatorL2 μ ν K = X) ↔ schattenGauge 2 X < ∞ := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -243,8 +257,8 @@ theorem exists_integralOperatorL2_eq_iff {X : Lp 𝕜 2 ν →L[𝕜] Lp 𝕜 2 
   · exact ⟨SchattenClass.kernel ⟨X, by rwa [OperatorGauge.mem_finiteSubmodule,
       schattenOperatorGauge_apply]⟩, SchattenClass.integralOperatorL2_kernel _⟩
 
-/-- **The identity of an infinite-dimensional `L²` has no kernel.** When `L²(μ)` is infinite
-dimensional, its identity has infinite Schatten `2`-gauge, so it is the integral operator of no
+/-- *The identity of an infinite-dimensional $`L^2` has no kernel.* When $`L^2(\mu)` is infinite
+dimensional, its identity has infinite Schatten $`2`-gauge, so it is the integral operator of no
 square-integrable kernel. -/
 theorem not_exists_integralOperatorL2_eq_id_of_not_finiteDimensional
     (h : ¬FiniteDimensional 𝕜 (Lp 𝕜 2 μ)) :

@@ -8,21 +8,26 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded multipliers of `Lᵖ`-convergent sequences
+# Bounded multipliers of $`L^p`-convergent sequences
 
-For `1 ≤ q < ∞`, let scalar functions `c n`, almost everywhere bounded by a common constant,
-converge almost everywhere to `c₀`, and let `f n → f₀` in the `Lᵖ` seminorm with `f₀ ∈ Lᵖ`. Then
-`c n • f n → c₀ • f₀` in the `Lᵖ` seminorm. The error splits as `c n • (f n - f₀)`, which is
-small since the `c n` are bounded, plus `(c n - c₀) • f₀`, which tends to `0` by dominated
-convergence (`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`).
+For $`1 \le q < \infty`, let scalar functions $`c n`, almost everywhere bounded by a common
+constant, converge almost everywhere to $`c_0`, and let $`f n \to f_0` in the $`L^p` seminorm with
+$`f_0 \in L^p`. Then $`c n \cdot f n \to c_0 \cdot f_0` in the $`L^p` seminorm. The error splits as
+$`c n \cdot (f n - f_0)`, which is small since the $`c n` are bounded, plus
+$`(c n - c_0) \cdot f_0`, which tends to $`0` by dominated convergence
+({name}`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`).
 
 ## Main results
 
-* `TauCeti.tendsto_eLpNorm_smul_sub_smul_of_ae_tendsto`: `c n • f n → c₀ • f₀` in `Lᵖ`.
-* `TauCeti.tendsto_eLpNorm_sum_smul_sub_smul_of_ae_tendsto`: the same for finite sums
-  `∑ᵢ c n i • f n i`.
+* {forward}`TauCeti.tendsto_eLpNorm_smul_sub_smul_of_ae_tendsto`: $`c n \cdot f n \to c_0 \cdot f_0`
+  in $`L^p`.
+* {forward}`TauCeti.tendsto_eLpNorm_sum_smul_sub_smul_of_ae_tendsto`: the same for finite sums
+  $`\sum_i c n i \cdot f n i`.
 -/
 
 public section
@@ -35,10 +40,10 @@ open scoped ENNReal Topology
 variable {α 𝕜 F : Type*} [MeasurableSpace α] {μ : Measure α} [NormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {q : ℝ≥0∞}
 
-/-- **Bounded multipliers of an `Lᵖ`-convergent sequence.** For `1 ≤ q < ∞`, if the scalar
-functions `c n` are almost everywhere bounded by `C` and converge almost everywhere to `c₀`, and
-`f n → f₀` in the `Lᵖ` seminorm with `f₀ ∈ Lᵖ`, then `c n • f n → c₀ • f₀` in the `Lᵖ`
-seminorm. -/
+/-- *Bounded multipliers of an $`L^p`-convergent sequence.* For $`1 \le q < \infty`, if the scalar
+functions $`c n` are almost everywhere bounded by {lean}`C` and converge almost everywhere to
+{lean}`c₀`, and $`f n \to f_0` in the $`L^p` seminorm with $`f_0 \in L^p`, then
+$`c n \cdot f n \to c_0 \cdot f_0` in the $`L^p` seminorm. -/
 theorem tendsto_eLpNorm_smul_sub_smul_of_ae_tendsto (hq1 : 1 ≤ q) (hq : q ≠ ∞)
     {c : ℕ → α → 𝕜} {c₀ : α → 𝕜} (hc : ∀ n, AEStronglyMeasurable (c n) μ) {C : ℝ}
     (hcC : ∀ n, ∀ᵐ x ∂μ, ‖c n x‖ ≤ C) (hlim : ∀ᵐ x ∂μ, Tendsto (fun n ↦ c n x) atTop (𝓝 (c₀ x)))
@@ -77,10 +82,10 @@ theorem tendsto_eLpNorm_smul_sub_smul_of_ae_tendsto (hq1 : 1 ≤ q) (hq : q ≠ 
   rw [hsplit]
   exact eLpNorm_add_le hq1
 
-/-- **Finite sums with bounded multipliers.** For `1 ≤ q < ∞`, if for each `i ∈ s` the scalar
-functions `c n i` are almost everywhere bounded by `C` and converge almost everywhere to `c₀ i`,
-and `f n i → f₀ i` in the `Lᵖ` seminorm with `f₀ i ∈ Lᵖ`, then
-`∑ᵢ c n i • f n i → ∑ᵢ c₀ i • f₀ i` in the `Lᵖ` seminorm. -/
+/-- *Finite sums with bounded multipliers.* For $`1 \le q < \infty`, if for each $`i \in s` the
+scalar functions $`c n i` are almost everywhere bounded by {lean}`C` and converge almost everywhere
+to $`c_0 i`, and $`f n i \to f_0 i` in the $`L^p` seminorm with $`f_0 i \in L^p`, then
+$`\sum_i c n i \cdot f n i \to \sum_i c_0 i \cdot f_0 i` in the $`L^p` seminorm. -/
 theorem tendsto_eLpNorm_sum_smul_sub_smul_of_ae_tendsto {ι : Type*} (s : Finset ι)
     (hq1 : 1 ≤ q) (hq : q ≠ ∞) {c : ℕ → ι → α → 𝕜} {c₀ : ι → α → 𝕜}
     (hc : ∀ n, ∀ i ∈ s, AEStronglyMeasurable (c n i) μ) {C : ℝ}

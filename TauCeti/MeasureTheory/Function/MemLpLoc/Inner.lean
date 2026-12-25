@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import TauCeti.MeasureTheory.Function.MemLpLoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `Lᵖ` membership of inner products
+# Local $`L^p` membership of inner products
 
-For a real inner product space `V`, the pairing `⟪ψ, w⟫` of a field `ψ` continuous on `U` with a
-field `w` locally `Lᵖ` on `U` is locally `Lᵖ` on `U` (`TauCeti.MemLpLoc.inner_continuousOn`),
-since `ψ` is bounded on every compact subset of `U`. This is kept apart from
-`TauCeti.MeasureTheory.Function.MemLpLoc`, which does not import inner product spaces.
+For a real inner product space $`V`, the pairing $`\langle \psi, w \rangle` of a field $`\psi`
+continuous on $`U` with a field $`w` locally $`L^p` on $`U` is locally $`L^p` on $`U`
+({forward}`TauCeti.MemLpLoc.inner_continuousOn`), since $`\psi` is bounded on every compact subset
+of $`U`. This is kept apart from {module}`TauCeti.MeasureTheory.Function.MemLpLoc`, which does not
+import inner product spaces.
 -/
 
 public section
@@ -28,7 +32,8 @@ variable {X V : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurable
   [T2Space X] [NormedAddCommGroup V] [InnerProductSpace ℝ V] {μ : Measure X}
   [IsFiniteMeasureOnCompacts μ] {p : ENNReal} {U : Set X} {ψ w : X → V}
 
-/-- The pairing of a field continuous on `U` with a locally `Lᵖ` field is locally `Lᵖ` on `U`. -/
+/-- The pairing of a field continuous on {lean}`U` with a locally $`L^p` field is locally $`L^p` on
+{lean}`U`. -/
 theorem MemLpLoc.inner_continuousOn (hw : MemLpLoc p U w μ) (hψ : ContinuousOn ψ U) :
     MemLpLoc p U (fun z => ⟪ψ z, w z⟫_ℝ) μ := by
   convert (hw.clm_comp (innerSL ℝ)).clm_apply_continuousOn hψ using 2 with z

@@ -9,14 +9,16 @@ public import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Integral.PeakFunction
 
+set_option doc.verso true
+
 /-!
 # Approximating translation-invariant L¹ operators by convolution
 
-Let `T` be a bounded translation-invariant operator on scalar `L¹` over a finite-dimensional
-real normed space. For an integrable scalar kernel `k` of integral one, write
-`k_ε(x) = ε⁻ᵈ k(ε⁻¹ x)`. Convolution by `T k_ε` converges strongly to `T` as `ε → 0⁺`.
-If the integral of `‖k‖` is one, these kernels have norm at most `‖T‖`, and their norms
-converge to `‖T‖`.
+Let $`T` be a bounded translation-invariant operator on scalar $`L^1` over a finite-dimensional real
+normed space. For an integrable scalar kernel $`k` of integral one, write
+$`k_{\varepsilon}(x) = \varepsilon^{-d} k(\varepsilon^{-1} x)`. Convolution by $`T k_{\varepsilon}`
+converges strongly to $`T` as $`\varepsilon \to 0^+`. If the integral of $`\|k\|` is one, these
+kernels have norm at most $`\|T\|`, and their norms converge to $`\|T\|`.
 
 This is the approximation step in representing translation-invariant L¹ operators by finite
 measures: apply the operator to a contractive approximate identity before taking a weak-star
@@ -25,7 +27,7 @@ measure. Scalars may be real or complex.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -61,8 +63,8 @@ variable [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜] [CompleteSpace �
 
 include hT
 
-/-- For a translation-invariant scalar L¹ operator `T`, convolving with `T k` equals
-applying `T` to the convolution with `k`: `(T k) ⋆ f = T (k ⋆ f)`. -/
+/-- For a translation-invariant scalar L¹ operator {lean}`T`, convolving with {lean}`T k` equals
+applying {lean}`T` to the convolution with {lean}`k`: $`T(k) \star f = T(k \star f)`. -/
 theorem addConvolutionL_apply_eq_apply_addConvolutionL (k f : Lp 𝕜 1 μ) :
     Lp.addConvolutionL μ 1 (T k) f = T (Lp.addConvolutionL μ 1 k f) := by
   rw [Lp.addConvolutionL_comm, ← T.map_addConvolutionL hT ENNReal.one_ne_top

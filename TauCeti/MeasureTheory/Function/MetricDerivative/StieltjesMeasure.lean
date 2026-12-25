@@ -7,28 +7,31 @@ module
 
 public import TauCeti.MeasureTheory.Function.MetricDerivative.Variation
 public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes vector measures of absolutely continuous curves
 
-For an absolutely continuous curve on `[a, b]` in a complete normed group, the variation measure
-of its finite-horizon Stieltjes vector measure `BoundedVariationOn.vectorMeasureIcc` is the measure
-with density the metric derivative on `(a, b]`. In particular it is absolutely continuous with
-respect to Lebesgue measure on `[a, b]`, and so is the variation of the whole-line Stieltjes
+For an absolutely continuous curve on $`[a, b]` in a complete normed group, the variation measure of
+its finite-horizon Stieltjes vector measure {name}`BoundedVariationOn.vectorMeasureIcc` is the
+measure with density the metric derivative on $`(a, b]`. In particular it is absolutely continuous
+with respect to Lebesgue measure on $`[a, b]`, and so is the variation of the whole-line Stieltjes
 vector measure of the constant extension of the curve, which agrees with the finite-horizon one.
 This is what the Radon–Nikodým property needs in order to produce a Bochner density for the
 increments of the curve.
 
 ## Main results
 
-* `AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_eq_withDensity`: the variation
-  measure has the metric derivative as its density on `(a, b]`.
-* `LipschitzOnWith.variation_vectorMeasureIcc_le`: for a `K`-Lipschitz curve the variation
-  measure is at most `K` times Lebesgue measure on `(a, b]`.
-* `AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_absolutelyContinuous` and
-  `AbsolutelyContinuousOnInterval.variation_vectorMeasure_IccExtend_absolutelyContinuous`: the
-  variation measures of the finite-horizon and of the whole-line Stieltjes vector measure are
-  absolutely continuous with respect to Lebesgue measure on `[a, b]`.
+* {forward}`AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_eq_withDensity`: the variation
+  measure has the metric derivative as its density on $`(a, b]`.
+* {forward}`LipschitzOnWith.variation_vectorMeasureIcc_le`: for a $`K`-Lipschitz curve the variation
+  measure is at most $`K` times Lebesgue measure on $`(a, b]`.
+* {forward}`AbsolutelyContinuousOnInterval.variation_vectorMeasureIcc_absolutelyContinuous` and
+  {forward}`AbsolutelyContinuousOnInterval.variation_vectorMeasure_IccExtend_absolutelyContinuous`:
+  the variation measures of the finite-horizon and of the whole-line Stieltjes vector measure are
+  absolutely continuous with respect to Lebesgue measure on $`[a, b]`.
 -/
 
 public section
@@ -41,7 +44,7 @@ namespace AbsolutelyContinuousOnInterval
 variable {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] {γ : ℝ → E} {a b : ℝ}
 
 /-- The variation measure of the finite-horizon Stieltjes vector measure of an absolutely
-continuous curve on `[a, b]` has the metric derivative of the curve as its density on `(a, b]`. -/
+continuous curve on $`[a, b]` has the metric derivative of the curve as its density on $`(a, b]`. -/
 theorem variation_vectorMeasureIcc_eq_withDensity (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hBV : BoundedVariationOn γ (Icc a b)) (hab : a ≤ b) :
     (hBV.vectorMeasureIcc hab).variation =
@@ -73,8 +76,8 @@ theorem variation_vectorMeasureIcc_eq_withDensity (hγ : AbsolutelyContinuousOnI
     · simp [Ioc_eq_empty_of_le h]
 
 /-- The variation measure of the finite-horizon Stieltjes vector measure of an absolutely
-continuous curve on `[a, b]` is absolutely continuous with respect to Lebesgue measure on
-`[a, b]`. -/
+continuous curve on $`[a, b]` is absolutely continuous with respect to Lebesgue measure on
+$`[a, b]`. -/
 theorem variation_vectorMeasureIcc_absolutelyContinuous
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hBV : BoundedVariationOn γ (Icc a b))
     (hab : a ≤ b) : (hBV.vectorMeasureIcc hab).variation ≪ volume.restrict (Icc a b) := by
@@ -83,9 +86,9 @@ theorem variation_vectorMeasureIcc_absolutelyContinuous
     (Measure.absolutelyContinuous_of_le (Measure.restrict_mono Ioc_subset_Icc_self le_rfl))
 
 /-- The whole-line Stieltjes vector measure of the constant extension
-`IccExtend hab (γ ∘ Subtype.val)`, that is of `t ↦ γ (max a (min b t))`, of an absolutely
-continuous curve on `[a, b]` has variation absolutely continuous with respect to Lebesgue measure
-on `[a, b]`. -/
+{lean}`IccExtend hab (γ ∘ Subtype.val)`, that is of {lean}`fun t => γ (max a (min b t))`, of an
+absolutely continuous curve on $`[a, b]` has variation absolutely continuous with respect to
+Lebesgue measure on $`[a, b]`. -/
 theorem variation_vectorMeasure_IccExtend_absolutelyContinuous
     (hγ : AbsolutelyContinuousOnInterval γ a b) (hab : a ≤ b)
     (hF : BoundedVariationOn (IccExtend hab (γ ∘ Subtype.val)) univ) :
@@ -99,7 +102,7 @@ theorem variation_vectorMeasure_IccExtend_absolutelyContinuous
 end AbsolutelyContinuousOnInterval
 
 /-- The variation measure of the finite-horizon Stieltjes vector measure of a curve that is
-`K`-Lipschitz on `[a, b]` is at most `K` times Lebesgue measure on `(a, b]`. -/
+{lean}`K`-Lipschitz on $`[a, b]` is at most {lean}`K` times Lebesgue measure on $`(a, b]`. -/
 theorem LipschitzOnWith.variation_vectorMeasureIcc_le {E : Type*} [NormedAddCommGroup E]
     [CompleteSpace E] {γ : ℝ → E} {a b : ℝ} {K : ℝ≥0} (hγ : LipschitzOnWith K γ (Icc a b))
     (hBV : BoundedVariationOn γ (Icc a b)) (hab : a ≤ b) :

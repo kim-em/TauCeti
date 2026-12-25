@@ -7,68 +7,77 @@ module
 
 public import TauCeti.MeasureTheory.Function.LpSection.Chart
 public import TauCeti.Topology.VectorBundle.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transport of `Lᵖ` sections along bundle maps
+# Transport of $`L^p` sections along bundle maps
 
-Let `E → M` and `E' → N` be vector bundles, let `ψ : N → M` be a map of the bases and let
-`A y : E (ψ y) →L[𝕜] E' y` be a family of continuous linear maps, a *bundle map covering `ψ`*.
-It transports a section `s` of `E` to the section
+Let $`E \to M` and $`E' \to N` be vector bundles, let $`\psi : N \to M` be a map of the bases and
+let $`A(y) : E(\psi(y)) \to E'(y)` be a family of continuous linear maps, a _bundle map covering
+$`\psi`_. It transports a section $`s` of $`E` to the section
 
-`(A^* s)(y) = A y (s (ψ y))`
+$`(A^* s)(y) = A(y)(s(\psi(y)))`
 
-of `E'`. If `ψ` is measure preserving from `ν` to `μ` and `‖A y‖ ≤ C` for almost every `y`, with
-`C ≥ 0`, this is a bounded operator `Lᵖ(E, μ) → Lᵖ(E', ν)` of norm at most `C`, for every
-`1 ≤ p ≤ ∞`
-(`TauCeti.LpSection.compBundleMap`). When every `A y` is a linear isometry it is a linear isometry
-(`TauCeti.LpSection.compBundleMapₗᵢ`), and when `ψ` and the fibre maps are invertible, with inverse
-data covering a measure-preserving inverse map, it is a linear isometric equivalence
-(`TauCeti.LpSection.compBundleMapEquiv`), a unitary operator on `L²`.
+of $`E'`. If $`\psi` is measure preserving from $`\nu` to $`\mu` and $`\|A y\| \le C` for almost
+every $`y`, with $`C \ge 0`, this is a bounded operator $`L^p(E, \mu) \to L^p(E', \nu)` of norm at
+most $`C`, for every $`1 \le p \le \infty` ({forward}`TauCeti.LpSection.compBundleMap`). When every
+$`A(y)` is a linear isometry it is a linear isometry ({forward}`TauCeti.LpSection.compBundleMapₗᵢ`),
+and when $`\psi` and the fibre maps are invertible, with inverse data covering a measure-preserving
+inverse map, it is a linear isometric equivalence ({forward}`TauCeti.LpSection.compBundleMapEquiv`),
+a unitary operator on $`L^2`.
 
-For a unitary bundle isomorphism `Φ` covering a measure-preserving homeomorphism `φ : M → N` this
-is the unitary `L²(E, μ) → L²(E', ν)` given by `s ↦ (y ↦ Φ (s (φ⁻¹ y)))`: take `ψ = φ⁻¹` and let
-`A y` be the restriction of `Φ` to the fibre over `φ⁻¹ y`. With `E = E'` and a measure-preserving
-group action on a bundle, these operators form the induced unitary action on `L²` sections, and for
-a trivial line bundle they are the Koopman operators `f ↦ f ∘ φ⁻¹`. Mathlib's
-`MeasureTheory.Lp.compMeasurePreservingₗᵢ` is the special case of the trivial bundle with identity
-fibre maps.
+For a unitary bundle isomorphism $`\Phi` covering a measure-preserving homeomorphism
+$`\varphi : M \to N` this is the unitary $`L^2(E, \mu) \to L^2(E', \nu)` given by
+$`s \mapsto (y \mapsto \Phi(s(\varphi^{-1}(y))))`: take $`\psi = \varphi^{-1}` and let $`A(y)` be
+the restriction of $`\Phi` to the fibre over $`\varphi^{-1} y`. With $`E = E'` and a
+measure-preserving group action on a bundle, these operators form the induced unitary action on
+$`L^2` sections, and for a trivial line bundle they are the Koopman operators
+$`f \mapsto f \circ \varphi^{-1}`. Mathlib's {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ` is the
+special case of the trivial bundle with identity fibre maps.
 
 The only regularity asked of the bundle map is that it is continuous in charts
-(`TauCeti.IsContinuousBundleMap`): for every vector `v` of the model fibre and every pair of atlas
-charts, the coordinates of `A y` applied to the chart section through `v` depend continuously on
-`y`. This makes transported sections measurable
-(`TauCeti.AEStronglyMeasurableSection.comp_bundleMap`): the coordinates of `A^* s` are obtained from
-the coordinates of `s ∘ ψ` by applying a family of linear maps that is continuous in the vector and
-measurable in the base point. The map `ψ` itself need not be continuous; for measurability it is
-only required to be quasi-measure-preserving, and for the operators to be measure preserving.
+({name}`TauCeti.IsContinuousBundleMap`): for every vector $`v` of the model fibre and every pair of
+atlas charts, the coordinates of $`A(y)` applied to the chart section through $`v` depend
+continuously on $`y`. This makes transported sections measurable
+({forward}`TauCeti.AEStronglyMeasurableSection.comp_bundleMap`): the coordinates of $`A^* s` are
+obtained from the coordinates of $`s \circ \psi` by applying a family of linear maps that is
+continuous in the vector and measurable in the base point. The map $`\psi` itself need not be
+continuous; for measurability it is only required to be quasi-measure-preserving, and for the
+operators to be measure preserving.
 
 ## Main definitions
 
-* `TauCeti.LpSection.compBundleMap`: the bounded operator `Lᵖ(E, μ) → Lᵖ(E', ν)` induced by an
-  essentially bounded bundle map covering a measure-preserving map.
-* `TauCeti.LpSection.compBundleMapₗᵢ`: the linear isometry induced by a fibrewise isometric bundle
-  map.
-* `TauCeti.LpSection.compBundleMapEquiv`: the linear isometric equivalence induced by a fibrewise
-  isometric bundle map with an inverse.
+* {forward}`TauCeti.LpSection.compBundleMap`: the bounded operator $`L^p(E, \mu) \to L^p(E', \nu)`
+  induced by an essentially bounded bundle map covering a measure-preserving map.
+* {forward}`TauCeti.LpSection.compBundleMapₗᵢ`: the linear isometry induced by a fibrewise isometric
+  bundle map.
+* {forward}`TauCeti.LpSection.compBundleMapEquiv`: the linear isometric equivalence induced by a
+  fibrewise isometric bundle map with an inverse.
 
 ## Main results
 
-* `TauCeti.AEStronglyMeasurableSection.comp_bundleMap`: transported measurable sections are
+* {forward}`TauCeti.AEStronglyMeasurableSection.comp_bundleMap`: transported measurable sections are
   measurable.
-* `TauCeti.LpSection.coeFn_compBundleMap`: the operator is `s ↦ (y ↦ A y (s (ψ y)))`.
-* `TauCeti.LpSection.norm_compBundleMap_le`: its norm is at most an essential bound of `‖A y‖`.
-* `TauCeti.LpSection.compBundleMap_comp`, `TauCeti.LpSection.compBundleMap_id`: transport is
-  compatible with composition of bundle maps and is the identity for the identity bundle map;
-  `TauCeti.LpSection.compBundleMapₗᵢ_comp`, `TauCeti.LpSection.compBundleMapₗᵢ_id`,
-  `TauCeti.LpSection.compBundleMapEquiv_trans`, `TauCeti.LpSection.compBundleMapEquiv_refl` and
-  `TauCeti.LpSection.compBundleMapEquiv_symm` are the same laws for the isometries and the
+* {forward}`TauCeti.LpSection.coeFn_compBundleMap`: the operator is
+  $`s \mapsto (y \mapsto A(y)(s(\psi(y))))`.
+* {forward}`TauCeti.LpSection.norm_compBundleMap_le`: its norm is at most an essential bound of
+  $`\|A y\|`.
+* {forward}`TauCeti.LpSection.compBundleMap_comp`, {forward}`TauCeti.LpSection.compBundleMap_id`:
+  transport is compatible with composition of bundle maps and is the identity for the identity
+  bundle map; {forward}`TauCeti.LpSection.compBundleMapₗᵢ_comp`,
+  {forward}`TauCeti.LpSection.compBundleMapₗᵢ_id`,
+  {forward}`TauCeti.LpSection.compBundleMapEquiv_trans`,
+  {forward}`TauCeti.LpSection.compBundleMapEquiv_refl` and
+  {forward}`TauCeti.LpSection.compBundleMapEquiv_symm` are the same laws for the isometries and the
   isometric equivalences.
-* `TauCeti.LpSection.trivialEquiv_compBundleMapₗᵢ_id`: for trivial bundles and identity fibre
-  maps, transport is Mathlib's composition with a measure-preserving map.
+* {forward}`TauCeti.LpSection.trivialEquiv_compBundleMapₗᵢ_id`: for trivial bundles and identity
+  fibre maps, transport is Mathlib's composition with a measure-preserving map.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., §10.2.3, for the `L²` spaces
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., §10.2.3, for the $`L^2` spaces
   of sections.
 -/
 
@@ -147,8 +156,8 @@ variable [MeasurableSpace N] [MeasurableSpace P] {ν : Measure N} {ρ : Measure 
   {A : ∀ y, E (ψ y) →L[𝕜] E' y} {C : ℝ}
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
-/-- If the fibre maps have norm at most `C` almost everywhere, the transport of a section has norm
-at most `max C 0` times the norm of the section, almost everywhere. -/
+/-- If the fibre maps have norm at most {lean}`C` almost everywhere, the transport of a section has
+norm at most {lean}`max C 0` times the norm of the section, almost everywhere. -/
 private theorem ae_norm_comp_bundleMap_le (hC : ∀ᵐ y ∂ν, ‖A y‖ ≤ C) (s : ∀ x, E x) :
     ∀ᵐ y ∂ν, ‖A y (s (ψ y))‖ ≤ max C 0 * ‖s (ψ y)‖ := by
   filter_upwards [hC] with y hy
@@ -156,8 +165,9 @@ private theorem ae_norm_comp_bundleMap_le (hC : ∀ᵐ y ∂ν, ‖A y‖ ≤ C)
     (mul_le_mul_of_nonneg_right (le_max_left C 0) (norm_nonneg _))
 
 omit [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P] in
-/-- Composing an essentially bounded bundle map covering `ψ` with an essentially bounded bundle map
-covering a quasi-measure-preserving map `ψ₂` gives an essentially bounded bundle map. -/
+/-- Composing an essentially bounded bundle map covering {lean}`ψ` with an essentially bounded
+bundle map covering a quasi-measure-preserving map {lean}`ψ₂` gives an essentially bounded bundle
+map. -/
 theorem exists_ae_norm_comp_le {ψ₂ : P → N} (hψ₂ : QuasiMeasurePreserving ψ₂ ρ ν)
     {A₂ : ∀ z, E' (ψ₂ z) →L[𝕜] E'' z} (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C)
     (hA₂C : ∃ C, ∀ᵐ z ∂ρ, ‖A₂ z‖ ≤ C) :
@@ -170,14 +180,14 @@ theorem exists_ae_norm_comp_le {ψ₂ : P → N} (hψ₂ : QuasiMeasurePreservin
     (norm_nonneg _) ((norm_nonneg _).trans h₂))
 
 omit [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P] in
-/-- A bundle map of linear isometries is essentially bounded, by `1`. -/
+/-- A bundle map of linear isometries is essentially bounded, by $`1`. -/
 theorem exists_ae_norm_toContinuousLinearMap_le (A : ∀ y, E (ψ y) →ₗᵢ[𝕜] E' y) :
     ∃ C, ∀ᵐ y ∂ν, ‖(A y).toContinuousLinearMap‖ ≤ C :=
   ⟨1, ae_of_all _ fun y ↦ (A y).norm_toContinuousLinearMap_le⟩
 
 end Bounded
 
-/-! ### Transport of `Lᵖ` sections -/
+/-! ### Transport of $`L^p` sections -/
 
 section LpSection
 
@@ -190,7 +200,8 @@ variable [MeasurableSpace M] [MeasurableSpace N] [MeasurableSpace P] {μ : Measu
 
 omit [ContinuousFiberNorm F E] in
 /-- A bundle map whose fibre maps have essentially bounded norm, covering a measure-preserving map,
-transports sections with `p`-integrable fibre norm to sections with `p`-integrable fibre norm. -/
+transports sections with {lean}`p`-integrable fibre norm to sections with {lean}`p`-integrable fibre
+norm. -/
 theorem memLp_norm_comp_bundleMap (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
     (hψ : MeasurePreserving ψ ν μ) (hAC : ∀ᵐ y ∂ν, ‖A y‖ ≤ C) {s : ∀ x, E x}
     (hs : AEStronglyMeasurableSection 𝕜 F μ s) (hsp : MemLp (fun x ↦ ‖s x‖) p μ) :
@@ -203,8 +214,9 @@ theorem memLp_norm_comp_bundleMap (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
 
 namespace LpSection
 
-/-- The transport `s ↦ (y ↦ A y (s (ψ y)))` of `Lᵖ` sections along a bundle map continuous in
-charts with essentially bounded fibre maps, covering a measure-preserving map, as a linear map. -/
+/-- The transport $`s \mapsto (y \mapsto A(y)(s(\psi(y))))` of $`L^p` sections along a bundle map
+continuous in charts with essentially bounded fibre maps, covering a measure-preserving map, as a
+linear map. -/
 private def compBundleMapₗ (hψ : MeasurePreserving ψ ν μ) (A : ∀ y, E (ψ y) →L[𝕜] E' y)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) :
     LpSection 𝕜 F E p μ →ₗ[𝕜] LpSection 𝕜 F' E' p ν where
@@ -229,8 +241,8 @@ private theorem compBundleMapₗ_apply (hψ : MeasurePreserving ψ ν μ)
         f.memLp_norm) :=
   rfl
 
-/-- If the fibre maps have norm at most `C` almost everywhere, the transport of `f` has norm at most
-`max C 0` times the norm of `f`. -/
+/-- If the fibre maps have norm at most {lean}`C` almost everywhere, the transport of {lean}`f` has
+norm at most {lean}`max C 0` times the norm of {lean}`f`. -/
 private theorem norm_compBundleMapₗ_le (hψ : MeasurePreserving ψ ν μ)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C)
     (hC : ∀ᵐ y ∂ν, ‖A y‖ ≤ C) (f : LpSection 𝕜 F E p μ) :
@@ -257,9 +269,10 @@ private theorem norm_compBundleMapₗ_le (hψ : MeasurePreserving ψ ν μ)
 variable [Fact (1 ≤ p)]
 
 variable (p) in
-/-- **Transport along a bundle map.** A bundle map `A y : E (ψ y) →L[𝕜] E' y` continuous in charts,
-covering a measure-preserving map `ψ` from `ν` to `μ`, whose fibre maps have essentially bounded
-norm, induces the bounded operator `s ↦ (y ↦ A y (s (ψ y)))` from `Lᵖ(E, μ)` to `Lᵖ(E', ν)`. -/
+/-- *Transport along a bundle map.* A bundle map $`A(y) : E(\psi(y)) \to E'(y)` continuous in
+charts, covering a measure-preserving map {lean}`ψ` from {lean}`ν` to {lean}`μ`, whose fibre maps
+have essentially bounded norm, induces the bounded operator
+$`s \mapsto (y \mapsto A(y)(s(\psi(y))))` from $`L^p(E, \mu)` to $`L^p(E', \nu)`. -/
 def compBundleMap (hψ : MeasurePreserving ψ ν μ) (A : ∀ y, E (ψ y) →L[𝕜] E' y)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) :
     LpSection 𝕜 F E p μ →L[𝕜] LpSection 𝕜 F' E' p ν :=
@@ -268,7 +281,7 @@ def compBundleMap (hψ : MeasurePreserving ψ ν μ) (A : ∀ y, E (ψ y) →L[�
   (compBundleMapₗ hψ A hA hAC).mkContinuous (max hAC.choose 0) fun f ↦ by
     exact norm_compBundleMapₗ_le hψ hA hAC hAC.choose_spec f
 
-/-- The value of the transport of `f` is the class of `y ↦ A y (f (ψ y))`. -/
+/-- The value of the transport of {lean}`f` is the class of {lean}`fun y ↦ A y (f (ψ y))`. -/
 theorem compBundleMap_apply (hψ : MeasurePreserving ψ ν μ) (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
     (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) (f : LpSection 𝕜 F E p μ) :
     compBundleMap p hψ A hA hAC f = mk (fun y ↦ A y (f (ψ y)))
@@ -288,15 +301,16 @@ theorem compBundleMap_mk (hψ : MeasurePreserving ψ ν μ) (hA : IsContinuousBu
   filter_upwards [hψ.quasiMeasurePreserving.ae (coeFn_mk hs hsp)] with y hy
   rw [hy]
 
-/-- The transport of `f` agrees `ν`-almost everywhere with `y ↦ A y (f (ψ y))`. -/
+/-- The transport of {lean}`f` agrees {lean}`ν`-almost everywhere with
+{lean}`fun y ↦ A y (f (ψ y))`. -/
 theorem coeFn_compBundleMap (hψ : MeasurePreserving ψ ν μ) (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
     (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) (f : LpSection 𝕜 F E p μ) :
     ∀ᵐ y ∂ν, compBundleMap p hψ A hA hAC f y = A y (f (ψ y)) := by
   rw [compBundleMap_apply]
   exact coeFn_mk _ _
 
-/-- The norm of the transport of `f` is the `Lᵖ(ν)` norm of the fibre norm of
-`y ↦ A y (f (ψ y))`. -/
+/-- The norm of the transport of {lean}`f` is the $`L^p(\nu)` norm of the fibre norm of
+{lean}`fun y ↦ A y (f (ψ y))`. -/
 theorem norm_compBundleMap_apply (hψ : MeasurePreserving ψ ν μ)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C)
     (f : LpSection 𝕜 F E p μ) :
@@ -304,8 +318,8 @@ theorem norm_compBundleMap_apply (hψ : MeasurePreserving ψ ν μ)
   rw [compBundleMap_apply]
   exact norm_mk _ _
 
-/-- The transport along a bundle map whose fibre maps have norm at most `C` almost everywhere has
-norm at most `C`. -/
+/-- The transport along a bundle map whose fibre maps have norm at most {lean}`C` almost everywhere
+has norm at most {lean}`C`. -/
 theorem norm_compBundleMap_le (hψ : MeasurePreserving ψ ν μ)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ A) (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) (hC₀ : 0 ≤ C)
     (hC : ∀ᵐ y ∂ν, ‖A y‖ ≤ C) : ‖compBundleMap p hψ A hA hAC‖ ≤ C :=
@@ -314,10 +328,11 @@ theorem norm_compBundleMap_le (hψ : MeasurePreserving ψ ν μ)
     rw [max_eq_left hC₀] at h
     exact h
 
-/-- **Functoriality.** Transport along `A` covering `ψ` followed by transport along `A₂` covering
-`ψ₂` is transport along the composite bundle map `z ↦ A₂ z ∘ A (ψ₂ z)` covering `ψ ∘ ψ₂`. When `ψ₂`
-is continuous and `E'` has finite rank, `TauCeti.IsContinuousBundleMap.comp` supplies the continuity
-in charts of the composite. -/
+/-- *Functoriality.* Transport along {lean}`A` covering {lean}`ψ` followed by transport along
+{lean}`A₂` covering {lean}`ψ₂` is transport along the composite bundle map
+{lean}`fun z ↦ A₂ z ∘ A (ψ₂ z)` covering $`\psi \circ \psi_2`. When {lean}`ψ₂` is continuous and
+{lean}`E'` has finite rank, {name}`TauCeti.IsContinuousBundleMap.comp` supplies the continuity in
+charts of the composite. -/
 theorem compBundleMap_comp {ψ₂ : P → N} (hψ : MeasurePreserving ψ ν μ)
     (hψ₂ : MeasurePreserving ψ₂ ρ ν) (hA : IsContinuousBundleMap 𝕜 F F' ψ A)
     (hAC : ∃ C, ∀ᵐ y ∂ν, ‖A y‖ ≤ C) {A₂ : ∀ z, E' (ψ₂ z) →L[𝕜] E'' z}
@@ -350,9 +365,10 @@ theorem compBundleMap_id :
 variable {A : ∀ y, E (ψ y) →ₗᵢ[𝕜] E' y}
 
 variable (p) in
-/-- **Transport along an isometric bundle map.** A bundle map of linear isometries
-`A y : E (ψ y) →ₗᵢ[𝕜] E' y` continuous in charts, covering a measure-preserving map `ψ` from `ν` to
-`μ`, induces the linear isometry `s ↦ (y ↦ A y (s (ψ y)))` from `Lᵖ(E, μ)` to `Lᵖ(E', ν)`. -/
+/-- *Transport along an isometric bundle map.* A bundle map of linear isometries
+{lean}`fun y ↦ (A y : E (ψ y) →ₗᵢ[𝕜] E' y)` continuous in charts, covering a measure-preserving
+map {lean}`ψ` from {lean}`ν` to {lean}`μ`, induces the linear isometry
+$`s \mapsto (y \mapsto A(y)(s(\psi(y))))` from $`L^p(E, \mu)` to $`L^p(E', \nu)`. -/
 def compBundleMapₗᵢ (hψ : MeasurePreserving ψ ν μ) (A : ∀ y, E (ψ y) →ₗᵢ[𝕜] E' y)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ fun y ↦ (A y).toContinuousLinearMap) :
     LpSection 𝕜 F E p μ →ₗᵢ[𝕜] LpSection 𝕜 F' E' p ν where
@@ -376,8 +392,9 @@ theorem coeFn_compBundleMapₗᵢ (hψ : MeasurePreserving ψ ν μ)
     ∀ᵐ y ∂ν, compBundleMapₗᵢ p hψ A hA f y = A y (f (ψ y)) :=
   coeFn_compBundleMap hψ hA (exists_ae_norm_toContinuousLinearMap_le A) f
 
-/-- **Functoriality** of transport along isometric bundle maps: transport along `A` covering `ψ`
-followed by transport along `A₂` covering `ψ₂` is transport along `z ↦ A₂ z ∘ A (ψ₂ z)`. -/
+/-- *Functoriality* of transport along isometric bundle maps: transport along {lean}`A` covering
+{lean}`ψ` followed by transport along {lean}`A₂` covering {lean}`ψ₂` is transport along
+{lean}`fun z ↦ A₂ z ∘ A (ψ₂ z)`. -/
 theorem compBundleMapₗᵢ_comp {ψ₂ : P → N} (hψ : MeasurePreserving ψ ν μ)
     (hψ₂ : MeasurePreserving ψ₂ ρ ν)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ fun y ↦ (A y).toContinuousLinearMap)
@@ -400,8 +417,8 @@ theorem compBundleMapₗᵢ_id :
 
 variable {ψ' : M → N} {B : ∀ x, E' (ψ' x) →ₗᵢ[𝕜] E x}
 
-/-- Transport along `A` followed by transport along `B` is the identity when `B` undoes `A`
-fibrewise. -/
+/-- Transport along {lean}`A` followed by transport along {lean}`B` is the identity when {lean}`B`
+undoes {lean}`A` fibrewise. -/
 private theorem compBundleMapₗᵢ_compBundleMapₗᵢ (hψ : MeasurePreserving ψ ν μ)
     (hψ' : MeasurePreserving ψ' μ ν)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ fun y ↦ (A y).toContinuousLinearMap)
@@ -415,12 +432,13 @@ private theorem compBundleMapₗᵢ_compBundleMapₗᵢ (hψ : MeasurePreserving
     exact hBA f x
 
 variable (p) in
-/-- **The unitary of a bundle isomorphism.** Let `A y : E (ψ y) →ₗᵢ[𝕜] E' y` cover a
-measure-preserving map `ψ` from `ν` to `μ` and `B x : E' (ψ' x) →ₗᵢ[𝕜] E x` cover a
-measure-preserving map `ψ'` from `μ` to `ν`, both continuous in charts, such that transporting any
-section along `A` and then along `B`, or along `B` and then along `A`, gives it back. Then
-transport along `A` is a linear isometric equivalence `Lᵖ(E, μ) ≃ₗᵢ[𝕜] Lᵖ(E', ν)` with inverse
-transport along `B`; for `p = 2` it is a unitary operator. -/
+/-- *The unitary of a bundle isomorphism.* Let $`A(y) : E(\psi(y)) \to E'(y)` (linear isometries)
+cover a measure-preserving map {lean}`ψ` from {lean}`ν` to {lean}`μ` and
+$`B(x) : E'(\psi'(x)) \to E(x)` (linear isometries) cover a measure-preserving map {lean}`ψ'` from
+{lean}`μ` to {lean}`ν`, both continuous in charts, such that transporting any section along
+{lean}`A` and then along {lean}`B`, or along {lean}`B` and then along {lean}`A`, gives it back. Then
+transport along {lean}`A` is a linear isometric equivalence $`L^p(E, \mu) \to L^p(E', \nu)` with
+inverse transport along {lean}`B`; for $`p = 2` it is a unitary operator. -/
 def compBundleMapEquiv (hψ : MeasurePreserving ψ ν μ) (hψ' : MeasurePreserving ψ' μ ν)
     (A : ∀ y, E (ψ y) →ₗᵢ[𝕜] E' y) (B : ∀ x, E' (ψ' x) →ₗᵢ[𝕜] E x)
     (hA : IsContinuousBundleMap 𝕜 F F' ψ fun y ↦ (A y).toContinuousLinearMap)
@@ -458,8 +476,8 @@ theorem coeFn_compBundleMapEquiv_symm (t : LpSection 𝕜 F' E' p ν) :
     ∀ᵐ x ∂μ, (compBundleMapEquiv p hψ hψ' A B hA hB hBA hAB).symm t x = B x (t (ψ' x)) :=
   coeFn_compBundleMapₗᵢ hψ' hB t
 
-/-- The inverse of the isometric equivalence of `(A, B)` is the isometric equivalence of
-`(B, A)`. -/
+/-- The inverse of the isometric equivalence of $`(A, B)` is the isometric equivalence of
+$`(B, A)`. -/
 theorem compBundleMapEquiv_symm :
     (compBundleMapEquiv p hψ hψ' A B hA hB hBA hAB).symm =
       compBundleMapEquiv p hψ' hψ B A hB hA hAB hBA :=
@@ -474,8 +492,9 @@ theorem compBundleMapEquiv_refl :
       (fun _ _ ↦ rfl) = LinearIsometryEquiv.refl 𝕜 (LpSection 𝕜 F E p μ) :=
   LinearIsometryEquiv.ext fun f ↦ DFunLike.congr_fun compBundleMapₗᵢ_id f
 
-/-- Composing the isometric equivalences of `(A, B)` and `(A₂, B₂)` gives the isometric
-equivalence of the composite bundle isomorphism `(z ↦ A₂ z ∘ A (ψ₂ z), x ↦ B x ∘ B₂ (ψ' x))`. -/
+/-- Composing the isometric equivalences of $`(A, B)` and $`(A_2, B_2)` gives the isometric
+equivalence of the composite bundle isomorphism
+$`(z \mapsto A_2(z) \circ A(\psi_2(z)),\ x \mapsto B(x) \circ B_2(\psi'(x)))`. -/
 theorem compBundleMapEquiv_trans {ψ₂ : P → N} {ψ₂' : N → P} (hψ₂ : MeasurePreserving ψ₂ ρ ν)
     (hψ₂' : MeasurePreserving ψ₂' ν ρ) {A₂ : ∀ z, E' (ψ₂ z) →ₗᵢ[𝕜] E'' z}
     {B₂ : ∀ y, E'' (ψ₂' y) →ₗᵢ[𝕜] E' y}
@@ -499,9 +518,10 @@ theorem compBundleMapEquiv_trans {ψ₂ : P → N} {ψ₂' : N → P} (hψ₂ : 
 /-! ### Trivial bundles -/
 
 variable (p) in
-/-- For trivial bundles and identity fibre maps, transport along a measure-preserving map `ψ` is
-composition with `ψ`: under the identification `TauCeti.LpSection.trivialEquiv` of `Lᵖ` sections
-of a trivial bundle with `Lp`, it is Mathlib's `MeasureTheory.Lp.compMeasurePreservingₗᵢ`. -/
+/-- For trivial bundles and identity fibre maps, transport along a measure-preserving map {lean}`ψ`
+is composition with {lean}`ψ`: under the identification {name}`TauCeti.LpSection.trivialEquiv` of
+$`L^p` sections of a trivial bundle with {name}`Lp`, it is Mathlib's
+{name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`. -/
 theorem trivialEquiv_compBundleMapₗᵢ_id (hψ : MeasurePreserving ψ ν μ)
     (f : LpSection 𝕜 F (Trivial M F) p μ) :
     trivialEquiv 𝕜 p ν (compBundleMapₗᵢ p hψ (fun _ ↦ LinearIsometry.id)

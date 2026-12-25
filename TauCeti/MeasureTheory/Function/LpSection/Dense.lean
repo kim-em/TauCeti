@@ -12,79 +12,86 @@ import Mathlib.Topology.Metrizable.Urysohn
 import TauCeti.Geometry.Manifold.SmoothApprox.Lp
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.MeasureTheory.Function.LpSection.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of compactly supported smooth sections in `Lᵖ` sections
+# Density of compactly supported smooth sections in $`L^p` sections
 
-Let `E → B` be a smooth vector bundle over `𝕜 = ℝ` or `ℂ` with finite-dimensional model fibre
-`F` and continuous fibre norms, over a finite-dimensional, Hausdorff, second-countable real
-manifold `B`, and let `μ` be a measure on the Borel sets of `B` that is finite on compact sets. A
-compactly supported `C^n` section has continuous, compactly supported fibre norm, so it defines a
-class in `Lᵖ(E, μ)` (`TauCeti.LpSection.ofCompactlySupported`) for every `p`. This file proves
-that for `p < ∞` the classes of smooth ones are dense
-(`TauCeti.LpSection.denseRange_ofCompactlySupported`), and that the map is injective as soon as `μ`
-charges every nonempty open set (`TauCeti.LpSection.ofCompactlySupported_injective`): two
-continuous sections that agree almost everywhere then agree everywhere. Without that hypothesis
-the map has a kernel, the sections vanishing almost everywhere
-(`TauCeti.LpSection.ofCompactlySupported_eq_zero_iff`); for the zero measure every section is in
-it.
+Let $`E \to B` be a smooth vector bundle over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` with
+finite-dimensional model fibre $`F` and continuous fibre norms, over a finite-dimensional,
+Hausdorff, second-countable real manifold $`B`, and let $`\mu` be a measure on the Borel sets of
+$`B` that is finite on compact sets. A compactly supported $`C^n` section has continuous, compactly
+supported fibre norm, so it defines a class in $`L^p(E, \mu)`
+({forward}`TauCeti.LpSection.ofCompactlySupported`) for every $`p`. This file proves that for
+$`p < \infty` the classes of smooth ones are dense
+({forward}`TauCeti.LpSection.denseRange_ofCompactlySupported`), and that the map is injective as
+soon as $`\mu` charges every nonempty open set
+({forward}`TauCeti.LpSection.ofCompactlySupported_injective`): two continuous sections that agree
+almost everywhere then agree everywhere. Without that hypothesis the map has a kernel, the sections
+vanishing almost everywhere ({forward}`TauCeti.LpSection.ofCompactlySupported_eq_zero_iff`); for the
+zero measure every section is in it.
 
-When the fibres carry inner products (fibre metrics), `Lᵖ(E, μ)` is complete in finite rank
-(`TauCeti.LpSection.instCompleteSpace`), so it is then the completion of the compactly supported
-smooth sections for the `Lᵖ` norm. The restriction `p < ∞` is needed: on `ℝ` with Lebesgue
-measure, the indicator function of `[0, 1]` has `L^∞` distance at least `1 / 2` from every
-continuous function.
+When the fibres carry inner products (fibre metrics), $`L^p(E, \mu)` is complete in finite rank
+({name}`TauCeti.LpSection.instCompleteSpace`), so it is then the completion of the compactly
+supported smooth sections for the $`L^p` norm. The restriction $`p < \infty` is needed: on
+$`\mathbb{R}` with Lebesgue measure, the indicator function of $`[0, 1]` has $`L^{\infty}` distance
+at least $`1 / 2` from every continuous function.
 
 ## The approximation
 
-A section `s` in `Lᵖ(E, μ)` is first cut down to a compact set `K`: approximating the scalar
-function `x ↦ ‖s x‖` by a continuous compactly supported one (Mathlib's
-`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`, for the regular measure `μ`) bounds
-the `Lᵖ` norm of `s` off the support `K` of the approximation. Then `K` is covered by finitely
-many compact sets, each inside the base set of an atlas chart `e`, and `s` on `K` is the sum of
-its restrictions to measurable pieces of these sets. On a piece `A`, inside a compact `L` in the
-base set of `e`, the coordinates `g = 1_A (e s)` of the piece lie in `Lᵖ(μ; F)`, as fibre norms
-and the norm of `F` are uniformly comparable on compact subsets of the base set
-(`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`,
-`Bundle.Trivialization.memLp_coord_of_bound`). They are approximated in
-`Lᵖ` by a smooth `g'` with topological support in an open `V ⊇ L` whose closure is compact and
-contained in the base set (`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`).
-The section `x ↦ e.symm x (g' x)`, extended by zero off the base set, is smooth
-(`Bundle.Trivialization.contMDiff_section_symmL`) with compact support, and its distance to the
-piece is at most a constant times the distance from `g` to `g'`.
+A section $`s` in $`L^p(E, \mu)` is first cut down to a compact set $`K`: approximating the scalar
+function $`x \mapsto \|s x\|` by a continuous compactly supported one (Mathlib's
+{name}`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`, for the regular measure $`\mu`)
+bounds the $`L^p` norm of $`s` off the support $`K` of the approximation. Then $`K` is covered by
+finitely many compact sets, each inside the base set of an atlas chart $`e`, and $`s` on $`K` is the
+sum of its restrictions to measurable pieces of these sets. On a piece $`A`, inside a compact $`L`
+in the base set of $`e`, the coordinates $`g = 1_A \, e(s)` of the piece lie in $`L^p(\mu; F)`, as
+fibre norms and the norm of $`F` are uniformly comparable on compact subsets of the base set
+({name}`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`,
+{name}`Bundle.Trivialization.memLp_coord_of_bound`). They are approximated in $`L^p` by a smooth
+$`g'` with topological support in an open $`V \supseteq L` whose closure is compact and contained in
+the base set ({name}`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`). The
+section $`x \mapsto e^{-1}_x(g'(x))` (built from the inverse of $`e` at $`x`), extended by zero off
+the base set, is smooth ({name}`Bundle.Trivialization.contMDiff_section_symmL`) with compact
+support, and its distance to the piece is at most a constant times the distance from $`g` to $`g'`.
 
 ## Main declarations
 
-* `TauCeti.LpSection.ofCompactlySupported`: the classes of compactly supported `C^n` sections.
-* `TauCeti.LpSection.denseRange_ofCompactlySupported`: those of smooth sections are dense in
-  `Lᵖ(E, μ)` for `p < ∞`.
-* `TauCeti.LpSection.ofCompactlySupported_injective`: the map is injective when `μ` is positive
-  on nonempty open sets.
-* `TauCeti.LpSection.inner_ofCompactlySupported`: for `p = 2`, the inner product of two such
-  classes is the integral of the fibre inner product.
-* `ContMDiffSection.toLp`: for a complex vector bundle over a compact manifold and a finite
-  measure, the complex-linear map sending a smooth section to its class in `Lᵖ(E, μ)`, with dense
-  range for `1 ≤ p < ∞` (`ContMDiffSection.denseRange_toLp`) and, for `p = 2`, the inner product
-  `ContMDiffSection.inner_toLp`.
-* `ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq`: if `Q` is a formal adjoint
-  of an operator `P` on smooth sections of bundles with Hermitian fibres, then `P` is a formal
-  adjoint of `Q`.
-* `ContMDiffSection.integral_inner_sum_comp_comp`: an operator `∑ₖ Lₖ Tₖ Rₖ` assembled from
-  blocks has the formal adjoint `∑ₖ R'ₖ T'ₖ L'ₖ` assembled from formal adjoints of the factors.
-* `ContMDiffSection.ker_comp_add_comp_eq_inf_ker`: for formally adjoint pairs `P`, `P'` and `Q`,
-  `Q'` over a compact base, the kernel of the Laplacian `P P' + Q' Q` is `ker P' ⊓ ker Q`.
-* `ContMDiffSection.disjoint_range_ker_of_forall_integral_inner_eq`: the range of `P` meets the
-  kernel of its formal adjoint only in `0`.
-* `ContMDiffSection.forall_integral_inner_add_eq`,
-  `ContMDiffSection.comp_eq_zero_of_forall_integral_inner_eq`,
-  `ContMDiffSection.ker_add_eq_inf_ker`: for a two-periodic complex `P : Γ(E) → Γ(E')`,
-  `Q : Γ(E') → Γ(E)` with formal adjoints `P'` and `Q'`, the folded operator `P + Q'` has formal
-  adjoint `P' + Q`, the adjoints again form a complex, and the kernel of `P + Q'` is
-  `ker P ⊓ ker Q'`.
+* {forward}`TauCeti.LpSection.ofCompactlySupported`: the classes of compactly supported $`C^n`
+  sections.
+* {forward}`TauCeti.LpSection.denseRange_ofCompactlySupported`: those of smooth sections are dense
+  in $`L^p(E, \mu)` for $`p < \infty`.
+* {forward}`TauCeti.LpSection.ofCompactlySupported_injective`: the map is injective when $`\mu` is
+  positive on nonempty open sets.
+* {forward}`TauCeti.LpSection.inner_ofCompactlySupported`: for $`p = 2`, the inner product of two
+  such classes is the integral of the fibre inner product.
+* {forward}`ContMDiffSection.toLp`: for a complex vector bundle over a compact manifold and a finite
+  measure, the complex-linear map sending a smooth section to its class in $`L^p(E, \mu)`, with
+  dense range for $`1 \le p < \infty` ({forward}`ContMDiffSection.denseRange_toLp`) and, for
+  $`p = 2`, the inner product {forward}`ContMDiffSection.inner_toLp`.
+* {forward}`ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq`: if $`Q` is a formal
+  adjoint of an operator $`P` on smooth sections of bundles with Hermitian fibres, then $`P` is a
+  formal adjoint of $`Q`.
+* {forward}`ContMDiffSection.integral_inner_sum_comp_comp`: an operator $`\sum_k L_k T_k R_k`
+  assembled from blocks has the formal adjoint $`\sum_k R'_k T'_k L'_k` assembled from formal
+  adjoints of the factors.
+* {forward}`ContMDiffSection.ker_comp_add_comp_eq_inf_ker`: for formally adjoint pairs $`P`, $`P'`
+  and $`Q`, $`Q'` over a compact base, the kernel of the Laplacian $`P P' + Q' Q` is
+  $`\ker P' \sqcap \ker Q`.
+* {forward}`ContMDiffSection.disjoint_range_ker_of_forall_integral_inner_eq`: the range of $`P`
+  meets the kernel of its formal adjoint only in $`0`.
+* {forward}`ContMDiffSection.forall_integral_inner_add_eq`,
+  {forward}`ContMDiffSection.comp_eq_zero_of_forall_integral_inner_eq`,
+  {forward}`ContMDiffSection.ker_add_eq_inf_ker`: for a two-periodic complex
+  $`P : \Gamma(E) \to \Gamma(E')`, $`Q : \Gamma(E') \to \Gamma(E)` with formal adjoints $`P'` and
+  $`Q'`, the folded operator $`P + Q'` has formal adjoint $`P' + Q`, the adjoints again form a
+  complex, and the kernel of $`P + Q'` is $`\ker P \sqcap \ker Q'`.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., §10.2.3
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., §10.2.3
   (Theorem 10.2.36).
 -/
 
@@ -110,8 +117,8 @@ section Opens
 variable [OpensMeasurableSpace B]
 
 omit [SecondCountableTopology B] in
-/-- The fibre norm of a compactly supported `C^n` section is `p`-integrable for a measure that is
-finite on compact sets. -/
+/-- The fibre norm of a compactly supported $`C^n` section is {lean}`p`-integrable for a measure
+that is finite on compact sets. -/
 theorem _root_.ContMDiffSection.memLp_norm_of_mem_compactlySupported {n : ℕ∞ω}
     {s : Cₛ^n⟮I; F, E⟯}
     (hs : s ∈ ContMDiffSection.compactlySupported I F n E) :
@@ -127,8 +134,9 @@ namespace LpSection
 variable {n : ℕ∞ω}
 
 variable (𝕜 I p μ) in
-/-- The class in `Lᵖ(E, μ)` of a compactly supported `C^n` section. Its fibre norm is continuous
-with compact support, hence `p`-integrable for a measure that is finite on compact sets. -/
+/-- The class in $`L^p(E, \mu)` of a compactly supported $`C^n` section. Its fibre norm is
+continuous with compact support, hence {lean}`p`-integrable for a measure that is finite on compact
+sets. -/
 def ofCompactlySupported :
     ContMDiffSection.compactlySupported I F n E →+ LpSection 𝕜 F E p μ where
   toFun s := mk (s : ∀ x, E x) (.of_continuous s.val.contMDiff.continuous)
@@ -142,26 +150,26 @@ def ofCompactlySupported :
     exact (mk_eq_mk_iff (F := F)).2 (.of_forall fun x ↦ by
       rw [Submodule.coe_add, ContMDiffSection.coe_add, Pi.add_apply])
 
-/-- The class of a compactly supported `C^n` section is represented by the section. -/
+/-- The class of a compactly supported $`C^n` section is represented by the section. -/
 theorem coeFn_ofCompactlySupported (s : ContMDiffSection.compactlySupported I F n E) :
     ∀ᵐ x ∂μ, ofCompactlySupported 𝕜 I p μ s x = s.val x :=
   coeFn_mk _ _
 
-/-- The class of a compactly supported `C^n` section is the class `mk` of the section. -/
+/-- The class of a compactly supported $`C^n` section is the class {name}`mk` of the section. -/
 theorem ofCompactlySupported_apply (s : ContMDiffSection.compactlySupported I F n E) :
     ofCompactlySupported 𝕜 I p μ s = mk (s : ∀ x, E x)
       (.of_continuous s.val.contMDiff.continuous)
       (ContMDiffSection.memLp_norm_of_mem_compactlySupported s.property) :=
   (rfl)
 
-/-- The `Lᵖ` norm of the class of a compactly supported `C^n` section is the `Lᵖ` norm of its
+/-- The $`L^p` norm of the class of a compactly supported $`C^n` section is the $`L^p` norm of its
 fibre norm. -/
 @[simp]
 theorem norm_ofCompactlySupported (s : ContMDiffSection.compactlySupported I F n E) :
     ‖ofCompactlySupported 𝕜 I p μ s‖ = (eLpNorm (fun x ↦ ‖s.val x‖) p μ).toReal := by
   rw [ofCompactlySupported_apply, norm_mk]
 
-/-- The `L²` inner product of the classes of two compactly supported `C^n` sections is the
+/-- The $`L^2` inner product of the classes of two compactly supported $`C^n` sections is the
 integral of their fibre inner product. -/
 theorem inner_ofCompactlySupported {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
     [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace 𝕜 (E x)] [∀ x, Module ℝ (E x)]
@@ -171,7 +179,7 @@ theorem inner_ofCompactlySupported {E : B → Type*} [TopologicalSpace (TotalSpa
       ∫ x, ⟪s.val x, t.val x⟫_𝕜 ∂μ := by
   rw [ofCompactlySupported_apply, ofCompactlySupported_apply, inner_mk]
 
-/-- `ofCompactlySupported` is compatible with multiplication by real scalars. -/
+/-- {name}`ofCompactlySupported` is compatible with multiplication by real scalars. -/
 theorem ofCompactlySupported_smul [∀ x, IsScalarTower ℝ 𝕜 (E x)] (c : ℝ)
     (s : ContMDiffSection.compactlySupported I F n E) :
     ofCompactlySupported 𝕜 I p μ (c • s) = (c : 𝕜) • ofCompactlySupported 𝕜 I p μ s := by
@@ -181,7 +189,8 @@ theorem ofCompactlySupported_smul [∀ x, IsScalarTower ℝ 𝕜 (E x)] (c : ℝ
     coeFn_ofCompactlySupported (𝕜 := 𝕜) (p := p) (μ := μ) s] with x h1 h2 h3
   simp [h1, h2, h3, ← RCLike.real_smul_eq_coe_smul (K := 𝕜)]
 
-/-- The kernel of `ofCompactlySupported` consists of the sections vanishing almost everywhere. -/
+/-- The kernel of {name}`ofCompactlySupported` consists of the sections vanishing almost everywhere.
+-/
 theorem ofCompactlySupported_eq_zero_iff {s : ContMDiffSection.compactlySupported I F n E} :
     ofCompactlySupported 𝕜 I p μ s = 0 ↔ ∀ᵐ x ∂μ, s.val x = 0 := by
   rw [ext_iff]
@@ -191,8 +200,8 @@ theorem ofCompactlySupported_eq_zero_iff {s : ContMDiffSection.compactlySupporte
   · rwa [← h1, ← h0]
   · rw [h1, h0, hx]
 
-/-- **Injectivity.** For a measure positive on nonempty open sets, a compactly supported `C^n`
-section is determined by its class in `Lᵖ(E, μ)`. -/
+/-- *Injectivity.* For a measure positive on nonempty open sets, a compactly supported $`C^n`
+section is determined by its class in $`L^p(E, \mu)`. -/
 theorem ofCompactlySupported_injective [μ.IsOpenPosMeasure] :
     Function.Injective (ofCompactlySupported 𝕜 I p μ (n := n) (F := F) (E := E)) := by
   refine (injective_iff_map_eq_zero _).2 fun s hs ↦ ?_
@@ -218,8 +227,8 @@ variable [BorelSpace B] [FiniteDimensional ℝ EB] [IsManifold I ∞ B] [T2Space
 omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ F E] [IsFiniteMeasureOnCompacts μ]
   [FiniteDimensional ℝ EB] [IsManifold I ∞ B] [T2Space B] [ContMDiffVectorBundle ∞ F E I]
   [FiniteDimensional 𝕜 F] [Fact (1 ≤ p)] in
-/-- The fibre norm of the difference between the restriction to a measurable set `A` of a
-measurable section `s` and a smooth section `t` is a.e.-strongly measurable. -/
+/-- The fibre norm of the difference between the restriction to a measurable set {lean}`A` of a
+measurable section {lean}`s` and a smooth section {lean}`t` is a.e.-strongly measurable. -/
 private theorem aestronglyMeasurable_norm_piecewise_sub {s : ∀ x, E x}
     (hs : AEStronglyMeasurableSection 𝕜 F μ s) {A : Set B} [DecidablePred (· ∈ A)]
     (hA : MeasurableSet A) (t : Cₛ^∞⟮I; F, E⟯) :
@@ -227,9 +236,10 @@ private theorem aestronglyMeasurable_norm_piecewise_sub {s : ∀ x, E x}
   ((hs.piecewise hA (.zero 𝕜 F E μ)).sub
     (.of_continuous t.contMDiff.continuous)).aestronglyMeasurable_norm
 
-/-- **Approximation in a chart.** Let `A` be a measurable subset of a compact set `L` inside the
-base set of an atlas chart `e`. The restriction to `A` of a measurable section `s` with
-`p`-integrable fibre norm is approximated in `Lᵖ` by compactly supported smooth sections. -/
+/-- *Approximation in a chart.* Let {lean}`A` be a measurable subset of a compact set {lean}`L`
+inside the base set of an atlas chart {lean}`e`. The restriction to {lean}`A` of a measurable
+section {lean}`s` with {lean}`p`-integrable fibre norm is approximated in $`L^p` by compactly
+supported smooth sections. -/
 private theorem exists_eLpNorm_piecewise_sub_le (hp : p ≠ ⊤) (e : Trivialization F (π F E))
     [MemTrivializationAtlas e] {L A : Set B} (hL : IsCompact L) (hLe : L ⊆ e.baseSet)
     (hA : MeasurableSet A) [DecidablePred (· ∈ A)] (hAL : A ⊆ L) {s : ∀ x, E x}
@@ -287,9 +297,9 @@ private theorem exists_eLpNorm_piecewise_sub_le (hp : p ≠ ⊤) (e : Trivializa
         gcongr
     _ ≤ ε := by rw [mul_comm]; exact hηε.le
 
-/-- **Approximation over finitely many charts.** For compact sets `L x` inside the base sets of
-the atlas charts at the points `x`, the restriction of `s` to a measurable set covered by finitely
-many of the `L x` is approximated in `Lᵖ` by compactly supported smooth sections. -/
+/-- *Approximation over finitely many charts.* For compact sets $`L(x)` inside the base sets of the
+atlas charts at the points $`x`, the restriction of {lean}`s` to a measurable set covered by
+finitely many of the $`L(x)` is approximated in $`L^p` by compactly supported smooth sections. -/
 private theorem exists_eLpNorm_piecewise_sub_le_of_subset_biUnion (hp : p ≠ ⊤) {s : ∀ x, E x}
     (hs : AEStronglyMeasurableSection 𝕜 F μ s) (hsp : MemLp (fun x ↦ ‖s x‖) p μ)
     {L : B → Set B} (hL : ∀ x, IsCompact (L x))
@@ -330,10 +340,10 @@ private theorem exists_eLpNorm_piecewise_sub_le_of_subset_biUnion (hp : p ≠ �
 
 namespace LpSection
 
-/-- **Density of compactly supported smooth sections.** Over a finite-dimensional, Hausdorff,
+/-- *Density of compactly supported smooth sections.* Over a finite-dimensional, Hausdorff,
 second-countable manifold, with a measure on its Borel sets that is finite on compact sets, the
-classes of compactly supported smooth sections are dense in `Lᵖ(E, μ)` for `p < ∞`, when the model
-fibre is finite-dimensional and the fibre norms are continuous. -/
+classes of compactly supported smooth sections are dense in $`L^p(E, \mu)` for $`p < \infty`, when
+the model fibre is finite-dimensional and the fibre norms are continuous. -/
 theorem denseRange_ofCompactlySupported (hp : p ≠ ⊤) :
     DenseRange (ofCompactlySupported 𝕜 I p μ (n := ∞) (F := F) (E := E)) := by
   classical
@@ -384,7 +394,7 @@ end Approximation
 
 end TauCeti
 
-/-! ### Smooth sections in `Lᵖ` -/
+/-! ### Smooth sections in $`L^p` -/
 
 namespace ContMDiffSection
 
@@ -399,11 +409,13 @@ variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAdd
   [∀ x, NormedSpace ℂ (E x)] [FiberBundle F E] [VectorBundle ℝ F E] [VectorBundle ℂ F E]
   [TauCeti.ContinuousFiberNorm F E]
 
-/-- The **class in `Lᵖ`** of a smooth section `u` of a complex vector bundle `E` with continuous
-fibre norms over a compact manifold, for a finite measure `μ`: the class of `u` in `Lᵖ(E, μ)`
-(`TauCeti.LpSection`). It is represented by `u` (`ContMDiffSection.coeFn_toLp`), its norm is the
-`Lᵖ(μ)` norm of `x ↦ ‖u x‖` (`ContMDiffSection.norm_toLp`), and for `p = 2` and Hermitian fibres
-the inner product of two classes is `∫ ⟪u x, v x⟫ dμ` (`ContMDiffSection.inner_toLp`). -/
+/-- The *class in $`L^p`* of a smooth section $`u` of a complex vector bundle {lean}`E` with
+continuous fibre norms over a compact manifold, for a finite measure {lean}`μ`: the class of $`u` in
+$`L^p(E, \mu)` ({name}`TauCeti.LpSection`). It is represented by $`u`
+({forward}`ContMDiffSection.coeFn_toLp`), its norm is the $`L^p(\mu)` norm of $`x \mapsto \|u x\|`
+({forward}`ContMDiffSection.norm_toLp`), and for $`p = 2` and Hermitian fibres the inner product of
+two classes is $`\int \langle u(x), v(x) \rangle \, d\mu` ({forward}`ContMDiffSection.inner_toLp`).
+-/
 def toLp : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] TauCeti.LpSection ℂ F E p μ where
   toFun u := TauCeti.LpSection.ofCompactlySupported ℂ I p μ ⟨u, by simp⟩
   map_add' u v := map_add (TauCeti.LpSection.ofCompactlySupported ℂ I p μ) ⟨u, by simp⟩
@@ -418,23 +430,23 @@ def toLp : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] TauCeti.LpSection ℂ F E p μ wher
       with x h1 h2 h3
     simp [h1, h2, h3]
 
-/-- `ContMDiffSection.toLp` is the class `TauCeti.LpSection.ofCompactlySupported` of the section,
-which is compactly supported since the base is compact. -/
+/-- {name}`ContMDiffSection.toLp` is the class {name}`TauCeti.LpSection.ofCompactlySupported` of the
+section, which is compactly supported since the base is compact. -/
 theorem toLp_apply (u : Cₛ^∞⟮I; F, E⟯) :
     toLp p μ u = TauCeti.LpSection.ofCompactlySupported ℂ I p μ ⟨u, by simp⟩ :=
   (rfl)
 
-/-- The class in `Lᵖ` of a smooth section is represented by the section. -/
+/-- The class in $`L^p` of a smooth section is represented by the section. -/
 theorem coeFn_toLp (u : Cₛ^∞⟮I; F, E⟯) : ∀ᵐ x ∂μ, toLp p μ u x = u x :=
   TauCeti.LpSection.coeFn_ofCompactlySupported _
 
-/-- The `Lᵖ` norm of the class of a smooth section is the `Lᵖ` norm of its fibre norm. -/
+/-- The $`L^p` norm of the class of a smooth section is the $`L^p` norm of its fibre norm. -/
 @[simp]
 theorem norm_toLp (u : Cₛ^∞⟮I; F, E⟯) : ‖toLp p μ u‖ = (eLpNorm (fun x ↦ ‖u x‖) p μ).toReal :=
   TauCeti.LpSection.norm_ofCompactlySupported _
 
 /-- For a measure positive on nonempty open sets, a smooth section is determined by its class in
-`Lᵖ`. -/
+$`L^p`. -/
 theorem toLp_injective [μ.IsOpenPosMeasure] :
     Function.Injective (toLp p μ : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] _) := fun _ _ h ↦
   congrArg Subtype.val (TauCeti.LpSection.ofCompactlySupported_injective h)
@@ -442,7 +454,7 @@ theorem toLp_injective [μ.IsOpenPosMeasure] :
 variable [FiniteDimensional ℝ EB] [IsManifold I ∞ B] [FiniteDimensional ℂ F]
   [ContMDiffVectorBundle ∞ F E I]
 
-/-- The classes of smooth sections are dense in `Lᵖ(E, μ)` for `1 ≤ p < ∞`. -/
+/-- The classes of smooth sections are dense in $`L^p(E, \mu)` for $`1 \le p < \infty`. -/
 theorem denseRange_toLp [Fact (1 ≤ p)] (hp : p ≠ ⊤) :
     DenseRange (toLp p μ : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] _) :=
   (TauCeti.LpSection.denseRange_ofCompactlySupported (𝕜 := ℂ) (I := I) (p := p) (μ := μ)
@@ -454,7 +466,7 @@ variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAdd
   [∀ x, InnerProductSpace ℂ (E x)] [FiberBundle F E] [VectorBundle ℝ F E] [VectorBundle ℂ F E]
   [TauCeti.ContinuousFiberNorm F E]
 
-/-- The `L²` inner product of the classes of two smooth sections of a bundle with Hermitian fibres
+/-- The $`L^2` inner product of the classes of two smooth sections of a bundle with Hermitian fibres
 is the integral of their fibre inner product. -/
 theorem inner_toLp (u v : Cₛ^∞⟮I; F, E⟯) :
     ⟪toLp 2 μ u, toLp 2 μ v⟫_ℂ = ∫ x, ⟪u x, v x⟫_ℂ ∂μ :=
@@ -475,10 +487,13 @@ variable {EB HB B F F' : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [To
   [∀ x, NormedAddCommGroup (E' x)] [∀ x, InnerProductSpace ℂ (E' x)] [FiberBundle F' E']
   [VectorBundle ℝ F' E'] [VectorBundle ℂ F' E']
 
-/-- **Symmetry of the formal adjoint of sections.** If `Q : Γ(E') → Γ(E)` is a formal adjoint of
-`P : Γ(E) → Γ(E')` for `μ` and the Hermitian metrics, `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`, then `P` is
-a formal adjoint of `Q`: conjugating the identity swaps the two factors of each inner product.
-This is the bundle counterpart of `TauCeti.integral_inner_symm_of_forall_integral_inner_eq`. -/
+/-- *Symmetry of the formal adjoint of sections.* If $`Q : \Gamma(E') \to \Gamma(E)` is a formal
+adjoint of $`P : \Gamma(E) \to \Gamma(E')` for {lean}`μ` and the Hermitian metrics,
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`, then {lean}`P` is a
+formal adjoint of {lean}`Q`: conjugating the identity swaps the two factors of each inner product.
+This is the bundle counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.Pairing")}`TauCeti.integral_inner_symm_of_forall_integral_inner_eq`.
+-/
 theorem integral_inner_symm_of_forall_integral_inner_eq
     {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯} {Q : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯}
     (hPQ : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, Q v x⟫_ℂ ∂μ) (v u) :
@@ -508,11 +523,12 @@ variable {EB HB B : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topolog
   [∀ x, InnerProductSpace ℂ (E'' x)] [FiberBundle F'' E''] [VectorBundle ℝ F'' E'']
   [VectorBundle ℂ F'' E'']
 
-/-- **The kernel of the Laplacian of formally adjoint pairs.** For a measure positive on nonempty
-open sets, let `P : Γ(E) → Γ(E')` and `Q : Γ(E') → Γ(E'')` have formal adjoints `P'` and `Q'`
-for `μ` and the Hermitian metrics. Then a smooth section `u` of `E'` satisfies
-`(P P' + Q' Q) u = 0` exactly when `P' u = 0` and `Q u = 0`, since
-`∫ ⟪(P P' + Q' Q) u, u⟫ dμ = ∫ ‖P' u‖² dμ + ∫ ‖Q u‖² dμ`. -/
+/-- *The kernel of the Laplacian of formally adjoint pairs.* For a measure positive on nonempty open
+sets, let $`P : \Gamma(E) \to \Gamma(E')` and $`Q : \Gamma(E') \to \Gamma(E'')` have formal adjoints
+{lean}`P'` and {lean}`Q'` for {lean}`μ` and the Hermitian metrics. Then a smooth section $`u` of
+{lean}`E'` satisfies $`(P P' + Q' Q) u = 0` exactly when $`P' u = 0` and $`Q u = 0`, since
+$`\int \langle (P P' + Q' Q) u, u \rangle \, d\mu = \int \|P' u\|^2 \, d\mu + \int \|Q u\|^2 \, d\mu`.
+-/
 theorem ker_comp_add_comp_eq_inf_ker [μ.IsOpenPosMeasure] [TauCeti.ContinuousFiberNorm F E]
     [TauCeti.ContinuousFiberNorm F'' E''] {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯}
     {P' : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯} {Q : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F'', E''⟯}
@@ -538,10 +554,10 @@ theorem ker_comp_add_comp_eq_inf_ker [μ.IsOpenPosMeasure] [TauCeti.ContinuousFi
   · rw [map_zero, ← norm_eq_zero, ← pow_eq_zero_iff two_ne_zero, h'.1]
   · rw [map_zero, ← norm_eq_zero, ← pow_eq_zero_iff two_ne_zero, h'.2]
 
-/-- **The range of an operator meets the kernel of its formal adjoint trivially.** For a measure
-positive on nonempty open sets, if `P' : Γ(E') → Γ(E)` is a formal adjoint of
-`P : Γ(E) → Γ(E')`, then `P' (P u) = 0` forces `P u = 0`, since
-`∫ ‖P u‖² dμ = ∫ ⟪u, P' (P u)⟫ dμ`. -/
+/-- *The range of an operator meets the kernel of its formal adjoint trivially.* For a measure
+positive on nonempty open sets, if $`P' : \Gamma(E') \to \Gamma(E)` is a formal adjoint of
+$`P : \Gamma(E) \to \Gamma(E')`, then $`P'(P u) = 0` forces $`P u = 0`, since
+$`\int \|P u\|^2 \, d\mu = \int \langle u, P'(P u) \rangle \, d\mu`. -/
 theorem disjoint_range_ker_of_forall_integral_inner_eq [μ.IsOpenPosMeasure]
     {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯} {P' : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯}
     (hPP' : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, P' v x⟫_ℂ ∂μ) :
@@ -552,9 +568,10 @@ theorem disjoint_range_ker_of_forall_integral_inner_eq [μ.IsOpenPosMeasure]
   rw [map_zero, ← inner_self_eq_zero (𝕜 := ℂ), inner_toLp, hPP', LinearMap.mem_ker.1 hu]
   simp
 
-/-- **The formal adjoint of a folded operator.** If `P' : Γ(E') → Γ(E)` is a formal adjoint of
-`P : Γ(E) → Γ(E')` and `Q' : Γ(E) → Γ(E')` one of `Q : Γ(E') → Γ(E)`, for `μ` and the Hermitian
-metrics, then `P' + Q` is a formal adjoint of `P + Q'`. -/
+/-- *The formal adjoint of a folded operator.* If $`P' : \Gamma(E') \to \Gamma(E)` is a formal
+adjoint of $`P : \Gamma(E) \to \Gamma(E')` and $`Q' : \Gamma(E) \to \Gamma(E')` one of
+$`Q : \Gamma(E') \to \Gamma(E)`, for {lean}`μ` and the Hermitian metrics, then $`P' + Q` is a formal
+adjoint of $`P + Q'`. -/
 theorem forall_integral_inner_add_eq [TauCeti.ContinuousFiberNorm F E]
     {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯} {P' : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯}
     {Q : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯} {Q' : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯}
@@ -566,9 +583,10 @@ theorem forall_integral_inner_add_eq [TauCeti.ContinuousFiberNorm F E]
   simp only [inner_toLp]
   rw [hPP', integral_inner_symm_of_forall_integral_inner_eq hQQ']
 
-/-- **The formal adjoint of an operator assembled from blocks.** If `L'ₖ`, `T'ₖ`, `R'ₖ` are
-formal adjoints of `Lₖ : Γ(Yₖ) → Γ(E')`, `Tₖ : Γ(Xₖ) → Γ(Yₖ)` and `Rₖ : Γ(E) → Γ(Xₖ)` for `μ`
-and the Hermitian metrics, then `∑ₖ R'ₖ T'ₖ L'ₖ` is a formal adjoint of `∑ₖ Lₖ Tₖ Rₖ`. -/
+/-- *The formal adjoint of an operator assembled from blocks.* If $`L'_k`, $`T'_k`, $`R'_k` are
+formal adjoints of $`L_k : \Gamma(Y_k) \to \Gamma(E')`, $`T_k : \Gamma(X_k) \to \Gamma(Y_k)` and
+$`R_k : \Gamma(E) \to \Gamma(X_k)` for {lean}`μ` and the Hermitian metrics, then
+$`\sum_k R'_k T'_k L'_k` is a formal adjoint of $`\sum_k L_k T_k R_k`. -/
 theorem integral_inner_sum_comp_comp [TauCeti.ContinuousFiberNorm F E] {ι : Type*} [Fintype ι]
     {FX : ι → Type*} [∀ k, NormedAddCommGroup (FX k)] [∀ k, NormedSpace ℂ (FX k)]
     {X : ι → B → Type*} [∀ k, TopologicalSpace (TotalSpace (FX k) (X k))]
@@ -599,10 +617,11 @@ theorem integral_inner_sum_comp_comp [TauCeti.ContinuousFiberNorm F E] {ι : Typ
   rw [hLL', hTT', hRR']
 
 omit [TauCeti.ContinuousFiberNorm F' E'] in
-/-- **Formal adjoints of a complex form a complex.** For a measure positive on nonempty open sets,
-let `P : Γ(E) → Γ(E')` and `Q : Γ(E') → Γ(E'')` have formal adjoints `P'` and `Q'` for `μ` and
-the Hermitian metrics. If `Q ∘ P = 0`, then `P' ∘ Q' = 0`: for `w = P' (Q' u)`,
-`∫ ‖w‖² dμ = ∫ ⟪u, Q (P w)⟫ dμ = 0`. -/
+/-- *Formal adjoints of a complex form a complex.* For a measure positive on nonempty open sets, let
+$`P : \Gamma(E) \to \Gamma(E')` and $`Q : \Gamma(E') \to \Gamma(E'')` have formal adjoints
+{lean}`P'` and {lean}`Q'` for {lean}`μ` and the Hermitian metrics. If $`Q \circ P = 0`, then
+$`P' \circ Q' = 0`: for $`w = P'(Q' u)`,
+$`\int \|w\|^2 \, d\mu = \int \langle u, Q(P w) \rangle \, d\mu = 0`. -/
 theorem comp_eq_zero_of_forall_integral_inner_eq [μ.IsOpenPosMeasure]
     [TauCeti.ContinuousFiberNorm F E] {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯}
     {P' : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯} {Q : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F'', E''⟯}
@@ -618,11 +637,12 @@ theorem comp_eq_zero_of_forall_integral_inner_eq [μ.IsOpenPosMeasure]
     integral_inner_symm_of_forall_integral_inner_eq hQQ', hw]
   simp
 
-/-- **The kernel of a folded operator.** For a measure positive on nonempty open sets, let
-`P : Γ(E) → Γ(E')` and `Q : Γ(E') → Γ(E)` satisfy `Q ∘ P = 0`, and let `Q'` be a formal adjoint
-of `Q` for `μ` and the Hermitian metrics. Then the smooth solutions of `(P + Q') u = 0` are the
-sections with `P u = 0` and `Q' u = 0`: `P u = Q' (-u)` lies both in the range of `Q'` and in the
-kernel of `Q`, which meet only in `0`. -/
+/-- *The kernel of a folded operator.* For a measure positive on nonempty open sets, let
+$`P : \Gamma(E) \to \Gamma(E')` and $`Q : \Gamma(E') \to \Gamma(E)` satisfy $`Q \circ P = 0`, and
+let {lean}`Q'` be a formal adjoint of {lean}`Q` for {lean}`μ` and the Hermitian metrics. Then the
+smooth solutions of $`(P + Q') u = 0` are the sections with $`P u = 0` and $`Q' u = 0`:
+$`P u = Q'(-u)` lies both in the range of {lean}`Q'` and in the kernel of {lean}`Q`, which meet only
+in $`0`. -/
 theorem ker_add_eq_inf_ker [μ.IsOpenPosMeasure] {P : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯}
     {Q : Cₛ^∞⟮I; F', E'⟯ →ₗ[ℂ] Cₛ^∞⟮I; F, E⟯} {Q' : Cₛ^∞⟮I; F, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', E'⟯}
     (hQQ' : ∀ u v, ∫ x, ⟪Q u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, Q' v x⟫_ℂ ∂μ) (hQP : Q ∘ₗ P = 0) :

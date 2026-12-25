@@ -17,97 +17,103 @@ import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth approximate identities in `Lᵖ`
+# Smooth approximate identities in $`L^p`
 
-Let `φ` be a smooth bump function centred at the origin and normalized to have integral one.
-This file defines the corresponding averaging operator on `Lᵖ` by the Bochner integral
+Let $`\varphi` be a smooth bump function centred at the origin and normalized to have integral one.
+This file defines the corresponding averaging operator on $`L^p` by the Bochner integral
 
-`f ↦ ∫ t, φ(t) f(· - t)`
+$`f \mapsto \int \varphi(t) f(\cdot - t) \, dt`
 
-as a continuous linear map of norm at most one, and proves that these operators converge strongly
-to the identity when the outer radii of the bumps tend to zero.  The result holds for `1 ≤ p < ∞`,
-for functions with values in an arbitrary real Banach space, and for every additive Haar measure
-on a finite-dimensional real normed space.
+as a continuous linear map of norm at most one, and proves that these operators converge strongly to
+the identity when the outer radii of the bumps tend to zero. The result holds for
+$`1 \le p < \infty`, for functions with values in an arbitrary real Banach space, and for every
+additive Haar measure on a finite-dimensional real normed space.
 
-The integral is taken directly in `Lᵖ`.  This avoids choosing pointwise representatives: translation
-is continuous in `Lᵖ`, so the average is a Bochner integral of a continuous compactly supported
-`Lᵖ`-valued function.  The proof is the standard approximate-identity estimate
+The integral is taken directly in $`L^p`. This avoids choosing pointwise representatives:
+translation is continuous in $`L^p`, so the average is a Bochner integral of a continuous compactly
+supported $`L^p`-valued function. The proof is the standard approximate-identity estimate
 
-`‖∫ φ(t) (f(· - t) - f) dt‖ₚ ≤ sup_{t ∈ supp φ} ‖f(· - t) - f‖ₚ`.
+$`\left\| \int \varphi(t) (f(\cdot - t) - f) \, dt \right\|_p \le \sup_{t \in \operatorname{supp} \varphi} \| f(\cdot - t) - f \|_p`.
 
-This is the `Lᵖ` convergence input for mollification in Sobolev spaces.  Together with commutation
+This is the $`L^p` convergence input for mollification in Sobolev spaces.  Together with commutation
 of mollification and weak differentiation, it approximates both the value and every weak derivative
 by the same smooth kernel.
 
-The averaging operator is represented almost everywhere by the classical convolution with
-the normalized bump. This formula applies to every `MemLp` representative, with no global
-integrability or compact support assumption on the function.
+The averaging operator is represented almost everywhere by the classical convolution with the
+normalized bump. This formula applies to every {name}`MeasureTheory.MemLp` representative, with no
+global integrability or compact support assumption on the function.
 
-At the infinite exponent, mollifications converge against integrable test fields through
-continuous bilinear maps. This weak-star endpoint is obtained by transferring convolution
-to the test field and using its strong `L¹` convergence, not by claiming `L^∞` norm convergence.
-Local finite-`Lᵖ` convergence only requires `Lᵖ` integrability on a positive thickening of
-the set where convergence is measured.
+At the infinite exponent, mollifications converge against integrable test fields through continuous
+bilinear maps. This weak-star endpoint is obtained by transferring convolution to the test field and
+using its strong $`L^1` convergence, not by claiming $`L^{\infty}` norm convergence. Local
+finite-$`L^p` convergence only requires $`L^p` integrability on a positive thickening of the set
+where convergence is measured.
 
 ## Main declarations
 
-* `TauCeti.normedBumpLp`: averaging an `Lᵖ` function against a normalized smooth bump, as a
-  continuous linear operator on `Lᵖ`.
-* `TauCeti.normedBumpLp_apply`: the defining Bochner integral of that operator.
-* `TauCeti.normedBumpLp_eq_normedBumpAverageL`: this operator is the normalized-bump average of
-  the `Lᵖ` translation action.
-* `TauCeti.normedBumpLp_eq_convolutionLp`: this operator is convolution with the normalized bump.
-* `TauCeti.normedBumpLp_ae_eq_convolution`: its pointwise representative is the classical
+* {forward}`TauCeti.normedBumpLp`: averaging an $`L^p` function against a normalized smooth bump, as
+  a continuous linear operator on $`L^p`.
+* {forward}`TauCeti.normedBumpLp_apply`: the defining Bochner integral of that operator.
+* {forward}`TauCeti.normedBumpLp_eq_normedBumpAverageL`: this operator is the normalized-bump
+  average of the $`L^p` translation action.
+* {forward}`TauCeti.normedBumpLp_eq_convolutionLp`: this operator is convolution with the normalized
+  bump.
+* {forward}`TauCeti.normedBumpLp_ae_eq_convolution`: its pointwise representative is the classical
   convolution with the normalized bump.
-* `TauCeti.compLpL_normedBumpLp`: this operator commutes with postcomposition by a continuous
-  linear map.
-* `TauCeti.norm_normedBumpLp_le_one`: this averaging operator is an `Lᵖ` contraction.
-* `TauCeti.tendsto_normedBumpLp`: normalized bumps whose radii shrink to zero converge strongly
-  to the identity on `Lᵖ`.
-* `TauCeti.tendsto_eLpNorm_normed_convolution_sub`: the same convergence for the classical
-  convolution of a function in `Lᵖ` with these bumps.
-* `TauCeti.tendsto_eLpNorm_apply_normed_convolution_sub`: for a continuous compactly supported
-  function, the mollification error stays small in `Lᵖ` after applying a continuous field of
-  operators.
-* `ContinuousLinearMap.tendsto_integral_bilin_normed_convolution_top`: weak-star convergence
-  for bounded fields tested against integrable fields through a continuous bilinear map.
-* `TauCeti.tendsto_eLpNorm_normed_convolution_sub_restrict`: finite-`Lᵖ` convergence on a set
-  from `Lᵖ` integrability on a positive thickening.
-* `TauCeti.normed_convolution_ae_eq_indicator`: on a set `s`, mollifying by a bump of outer
-  radius at most `δ` agrees almost everywhere with mollifying the zero extension of the function
-  from the `δ`-thickening of `s`.
-* `TauCeti.eLpNorm_normed_convolution_restrict_le`: mollification is local, its `Lᵖ` norm on a set
-  is at most the `Lᵖ` norm of the function on a thickening by the outer radius.
-* `TauCeti.enorm_LpToLpRestrictCLM_normedBumpLp_le`: the same locality for `normedBumpLp`, with
-  the norms of the restrictions to `s` and to its thickening.
-* `TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub`: for functions of time with values
-  in `Lᵖ`, mollification by shrinking bumps preserves convergence in `L^q(Lᵖ(s))` on sets `s`,
-  given convergence on a thickening of `s`.
-* `TauCeti.exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub`: a function in `Lᵖ` on a measurable
-  subset of a ball, `2 ≤ p < ∞`, is the `L²` limit on that set of functions Hölder on the ball whose
-  `Lᵖ` norms are at most its own.
-* `TauCeti.tendsto_lintegral_enorm_normed_convolution_sub`: for an integrable function these
-  convolutions converge in `L¹`, written with lower Lebesgue integrals.
-* `TauCeti.tendsto_setLIntegral_enorm_normed_convolution_sub`: for a locally integrable function
-  these convolutions converge in `L¹(K)` on every compact set `K`.
-* `TauCeti.tendsto_setLIntegral_enorm_normed_convolution_indicator_sub`: mollifying the zero
-  extension of `f` from `U` converges to `f` in `L¹(V)` when `closure V` is compact and inside
-  `U`.
-* `ContinuousLinearMap.tendsto_setLIntegral_enorm_bilin_normedBump_sub`: mollifying both factors
-  of a bilinear product of `Lᵖ` and `Lᵠ` functions converges in `L¹(W)` to the product of the
-  limits.
+* {forward}`TauCeti.compLpL_normedBumpLp`: this operator commutes with postcomposition by a
+  continuous linear map.
+* {forward}`TauCeti.norm_normedBumpLp_le_one`: this averaging operator is an $`L^p` contraction.
+* {forward}`TauCeti.tendsto_normedBumpLp`: normalized bumps whose radii shrink to zero converge
+  strongly to the identity on $`L^p`.
+* {forward}`TauCeti.tendsto_eLpNorm_normed_convolution_sub`: the same convergence for the classical
+  convolution of a function in $`L^p` with these bumps.
+* {forward}`TauCeti.tendsto_eLpNorm_apply_normed_convolution_sub`: for a continuous compactly
+  supported function, the mollification error stays small in $`L^p` after applying a continuous
+  field of operators.
+* {forward}`ContinuousLinearMap.tendsto_integral_bilin_normed_convolution_top`: weak-star
+  convergence for bounded fields tested against integrable fields through a continuous bilinear map.
+* {forward}`TauCeti.tendsto_eLpNorm_normed_convolution_sub_restrict`: finite-$`L^p` convergence on a
+  set from $`L^p` integrability on a positive thickening.
+* {forward}`TauCeti.normed_convolution_ae_eq_indicator`: on a set $`s`, mollifying by a bump of
+  outer radius at most $`\delta` agrees almost everywhere with mollifying the zero extension of the
+  function from the $`\delta`-thickening of $`s`.
+* {forward}`TauCeti.eLpNorm_normed_convolution_restrict_le`: mollification is local, its $`L^p` norm
+  on a set is at most the $`L^p` norm of the function on a thickening by the outer radius.
+* {forward}`TauCeti.enorm_LpToLpRestrictCLM_normedBumpLp_le`: the same locality for
+  {forward (full := TauCeti.normedBumpLp)}`normedBumpLp`, with the norms of the restrictions to $`s`
+  and to its thickening.
+* {forward}`TauCeti.tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub`: for functions of time with
+  values in $`L^p`, mollification by shrinking bumps preserves convergence in $`L^q(L^p(s))` on sets
+  $`s`, given convergence on a thickening of $`s`.
+* {forward}`TauCeti.exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub`: a function in $`L^p` on a
+  measurable subset of a ball, $`2 \le p < \infty`, is the $`L^2` limit on that set of functions
+  Hölder on the ball whose $`L^p` norms are at most its own.
+* {forward}`TauCeti.tendsto_lintegral_enorm_normed_convolution_sub`: for an integrable function
+  these convolutions converge in $`L^1`, written with lower Lebesgue integrals.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_normed_convolution_sub`: for a locally integrable
+  function these convolutions converge in $`L^1(K)` on every compact set $`K`.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_normed_convolution_indicator_sub`: mollifying the
+  zero extension of $`f` from $`U` converges to $`f` in $`L^1(V)` when $`\operatorname{closure}(V)`
+  is compact and inside $`U`.
+* {forward}`ContinuousLinearMap.tendsto_setLIntegral_enorm_bilin_normedBump_sub`: mollifying both
+  factors of a bilinear product of $`L^p` and $`L^q` functions converges in $`L^1(W)` to the product
+  of the limits.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1; H. Brezis,
-*Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Proposition 4.21.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1; H. Brezis,
+_Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Proposition 4.21.
 
-The pointwise representative formula follows LeanPool's
-`RellichKondrachov/L2Compactness/Smoothing.lean`, especially its `smoothFun` and `smoothL2`
-constructions, and Tau Ceti's `RepresentationTheory/Compact/Convolution.lean`, especially
-`convolutionCLM_toLp_apply`.
+The pointwise representative formula follows the smoothing file of the $`L^2` compactness part
+of LeanPool's Rellich–Kondrachov development, especially its smooth-function and $`L^2`
+smoothing constructions, and Tau Ceti's
+{module -checked}`TauCeti.RepresentationTheory.Compact.Convolution`, especially
+{name (scope := "TauCeti.RepresentationTheory.Compact.Convolution")}`TauCeti.convolutionCLM_toLp_apply`.
 -/
 
 public section
@@ -123,31 +129,32 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   [FiniteDimensional ℝ E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {mu : Measure E} [mu.IsAddHaarMeasure] {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- Averaging an `Lᵖ` function against the normalized form of a smooth bump centred at zero, as a
-continuous linear operator on `Lᵖ`.
+/-- Averaging an $`L^p` function against the normalized form of a smooth bump centred at zero, as a
+continuous linear operator on $`L^p`.
 
-The average is a Bochner integral in `Lᵖ`, so it is independent of all choices of pointwise
-representative. The restriction `p < ∞` ensures that translation is strongly continuous, hence
-that the `Lᵖ`-valued integrand is integrable; that integrability is what makes the average
-additive, and the operator is a contraction by `TauCeti.norm_normedBumpLp_le_one`.
+The average is a Bochner integral in $`L^p`, so it is independent of all choices of pointwise
+representative. The restriction $`p < \infty` ensures that translation is strongly continuous, hence
+that the $`L^p`-valued integrand is integrable; that integrability is what makes the average
+additive, and the operator is a contraction by {forward}`TauCeti.norm_normedBumpLp_le_one`.
 
-Completeness of `F` is not part of the definition, exactly as for `MeasureTheory.average` and
-`convolution`: the Bochner integral is formed in whatever normed space is at hand, and it is `0`
-unless that space is complete. So this operator is the advertised average of the translates of
-its argument precisely when `F` is a Banach space, which is the setting of
-`TauCeti.tendsto_normedBumpLp`; the contraction bound holds in either case. -/
+Completeness of {lean}`F` is not part of the definition, exactly as for
+{name}`MeasureTheory.average` and {name}`convolution`: the Bochner integral is formed in whatever
+normed space is at hand, and it is $`0` unless that space is complete. So this operator is the
+advertised average of the translates of its argument precisely when {lean}`F` is a Banach space,
+which is the setting of {forward}`TauCeti.tendsto_normedBumpLp`; the contraction bound holds in
+either case. -/
 def normedBumpLp (hp : p ≠ ∞) (phi : ContDiffBump (0 : E))
     (mu : Measure E) [mu.IsAddHaarMeasure] : Lp F p mu →L[ℝ] Lp F p mu :=
   normedBumpAverageL phi mu (mu.translateLp p) (Measure.continuous_translateLp hp)
 
-/-- The defining Bochner-integral formula for `normedBumpLp`. -/
+/-- The defining Bochner-integral formula for {name}`normedBumpLp`. -/
 theorem normedBumpLp_apply (hp : p ≠ ∞) (phi : ContDiffBump (0 : E)) (f : Lp F p mu) :
     normedBumpLp hp phi mu f =
       ∫ t, phi.normed mu t • mu.translateLp p (-t) f ∂mu := by
   exact normedBumpAverageL_apply (F := Lp F p mu) phi mu (mu.translateLp p)
     (Measure.continuous_translateLp hp) f
 
-/-- `normedBumpLp` is the normalized-bump average of the `Lᵖ` translation action. -/
+/-- {name}`normedBumpLp` is the normalized-bump average of the $`L^p` translation action. -/
 theorem normedBumpLp_eq_normedBumpAverageL (hp : p ≠ ∞) (phi : ContDiffBump (0 : E)) :
     normedBumpLp (F := F) hp phi mu =
       normedBumpAverageL (F := Lp F p mu) phi mu (mu.translateLp p)
@@ -155,14 +162,14 @@ theorem normedBumpLp_eq_normedBumpAverageL (hp : p ≠ ∞) (phi : ContDiffBump 
   (rfl)
 
 /-- Averaging against a normalized bump is convolution with the normalized bump, as an operator
-on `Lᵖ`. -/
+on $`L^p`. -/
 theorem normedBumpLp_eq_convolutionLp (hp : p ≠ ∞) (phi : ContDiffBump (0 : E)) :
     normedBumpLp (F := F) hp phi mu = convolutionLp hp (phi.normed mu) mu := by
   ext1 f
   rw [normedBumpLp_apply, convolutionLp_apply hp phi.integrable_normed]
 
-/-- The `Lᵖ` approximate identity is represented almost everywhere by the usual pointwise
-convolution of any `MemLp` representative. -/
+/-- The $`L^p` approximate identity is represented almost everywhere by the usual pointwise
+convolution of any {name}`MemLp` representative. -/
 theorem normedBumpLp_ae_eq_convolution (hp : p ≠ ∞)
     (phi : ContDiffBump (0 : E)) {f : E → F} (hf : MemLp f p mu) :
     normedBumpLp hp phi mu (hf.toLp f) =ᵐ[mu] phi.normed mu ⋆[lsmul ℝ ℝ, mu] f := by
@@ -177,15 +184,15 @@ theorem compLpL_normedBumpLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ
     L.compLpL p mu (normedBumpLp hp phi mu f) = normedBumpLp hp phi mu (L.compLpL p mu f) :=
   normedBumpAverageL_comm _ _ _ _ _ _ _ L.compLpL_translateLp f
 
-/-- Averaging against a normalized nonnegative bump does not increase the `Lᵖ` norm when
-`p < ∞`. -/
+/-- Averaging against a normalized nonnegative bump does not increase the $`L^p` norm when
+$`p < \infty`. -/
 theorem norm_normedBumpLp_le_one (hp : p ≠ ∞) (phi : ContDiffBump (0 : E)) :
     ‖normedBumpLp (F := F) hp phi mu‖ ≤ 1 := by
   exact norm_normedBumpAverageL_le_one (F := Lp F p mu) phi mu (mu.translateLp p)
     (Measure.continuous_translateLp hp)
 
-/-- Convolution with a normalized smooth bump does not increase the `Lᵖ` seminorm,
-for `1 ≤ p < ∞`. -/
+/-- Convolution with a normalized smooth bump does not increase the $`L^p` seminorm,
+for $`1 \le p < \infty`. -/
 theorem eLpNorm_normed_convolution_le (hp : p ≠ ∞)
     (phi : ContDiffBump (0 : E)) {f : E → F} (hf : MemLp f p mu) :
     eLpNorm (phi.normed mu ⋆[lsmul ℝ ℝ, mu] f) p mu ≤ eLpNorm f p mu := by
@@ -201,14 +208,14 @@ theorem eLpNorm_normed_convolution_le (hp : p ≠ ∞)
         rw [Lp.eNorm_def]
         exact eLpNorm_congr_ae hf.coeFn_toLp
 
-/-- **Smooth approximate identity in `Lᵖ`.** Let `phi i` be normalized smooth bumps centred at
-zero. If their outer radii tend to zero, then averaging any `f ∈ Lᵖ` against these bumps converges
-to `f` in the `Lᵖ` norm.
+/-- *Smooth approximate identity in $`L^p`.* Let $`\operatorname{phi}(i)` be normalized smooth bumps
+centred at zero. If their outer radii tend to zero, then averaging any $`f \in L^p` against these
+bumps converges to {lean}`f` in the $`L^p` norm.
 
-The hypothesis `p < ∞` is used to obtain strong translation continuity in this general setting, and
-`F` is assumed complete so that the `Lᵖ`-valued Bochner integral defining the average is the limit
-of its approximating sums. No positivity or normalization hypotheses are exposed because they are
-already supplied by `ContDiffBump.normed`. -/
+The hypothesis $`p < \infty` is used to obtain strong translation continuity in this general
+setting, and {lean}`F` is assumed complete so that the $`L^p`-valued Bochner integral defining the
+average is the limit of its approximating sums. No positivity or normalization hypotheses are
+exposed because they are already supplied by {name}`ContDiffBump.normed`. -/
 theorem tendsto_normedBumpLp [CompleteSpace F] {I : Type*} {l : Filter I}
     (hp : p ≠ ∞) {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (nhds 0)) (f : Lp F p mu) :
@@ -218,7 +225,7 @@ theorem tendsto_normedBumpLp [CompleteSpace F] {I : Type*} {l : Filter I}
       (Measure.continuous_translateLp hp) f
 
 /-- Pairing mollifications of a bounded function with any integrable field through a
-continuous bilinear map converges in norm. This is the `L¹`–`L^∞` weak-star endpoint. -/
+continuous bilinear map converges in norm. This is the $`L^1`–$`L^{\infty}` weak-star endpoint. -/
 theorem _root_.ContinuousLinearMap.tendsto_integral_bilin_normed_convolution_top
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H] [CompleteSpace F]
@@ -267,7 +274,7 @@ theorem _root_.ContinuousLinearMap.tendsto_integral_bilin_normed_convolution_top
   simpa only [Function.comp_def, hsource, htarget] using hlim
 
 omit [Fact (1 ≤ p)] in
-/-- Pairing an `Lᵖ` mollification with any fixed conjugate-`Lᵠ` field through a continuous
+/-- Pairing an $`L^p` mollification with any fixed conjugate-$`L^q` field through a continuous
 bilinear map converges in the Banach codomain, including the infinite exponent endpoint. -/
 theorem _root_.ContinuousLinearMap.tendsto_integral_bilin_normed_convolution
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -302,7 +309,7 @@ theorem _root_.ContinuousLinearMap.tendsto_integral_bilin_normed_convolution
   simpa only [Function.comp_def, hpairphi, hpair _ _ hf.coeFn_toLp] using hlim
 
 omit [Fact (1 ≤ p)] in
-/-- Pairing an `Lᵖ` mollification with any fixed conjugate-`Lᵠ` scalar coefficient converges
+/-- Pairing an $`L^p` mollification with any fixed conjugate-$`L^q` scalar coefficient converges
 in the Banach codomain. The bump family and convergence filter are arbitrary. -/
 theorem tendsto_integral_smul_normed_convolution [CompleteSpace F] {q : ℝ≥0∞}
     [p.HolderConjugate q] {I : Type*} {l : Filter I}
@@ -313,10 +320,11 @@ theorem tendsto_integral_smul_normed_convolution [CompleteSpace F] {q : ℝ≥0�
       l (nhds (∫ x, a x • f x ∂mu)) :=
   (lsmul ℝ ℝ).tendsto_integral_bilin_normed_convolution hphi ha hf
 
-/-- **Mollification converges in `Lᵖ`.** For `f ∈ Lᵖ` with `1 ≤ p < ∞` and normalized smooth bumps
-`phi i` centred at zero whose outer radii tend to zero, the classical convolutions
-`(phi i).normed mu ⋆ f` converge to `f` in `Lᵖ`. This is `TauCeti.tendsto_normedBumpLp` read on
-functions rather than on `Lᵖ` classes. -/
+/-- *Mollification converges in $`L^p`.* For $`f \in L^p` with $`1 \le p < \infty` and normalized
+smooth bumps $`\operatorname{phi}(i)` centred at zero whose outer radii tend to zero, the classical
+convolutions $`\operatorname{normed}(\operatorname{phi}(i), \mu) \star f` converge to {lean}`f` in
+$`L^p`. This is {name}`TauCeti.tendsto_normedBumpLp` read on functions rather than on $`L^p`
+classes. -/
 theorem tendsto_eLpNorm_normed_convolution_sub [CompleteSpace F] {I : Type*} {l : Filter I}
     (hp : p ≠ ∞) {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (nhds 0)) {f : E → F} (hf : MemLp f p mu) :
@@ -328,8 +336,8 @@ theorem tendsto_eLpNorm_normed_convolution_sub [CompleteSpace F] {I : Type*} {l 
   rw [Pi.sub_apply, Pi.sub_apply, h₁, h₂]
 
 open scoped Pointwise in
-/-- The error of mollifying a continuous compactly supported `k`, after applying a continuous
-operator field `b`, tends to zero in `Lᵖ`. -/
+/-- The error of mollifying a continuous compactly supported {lean}`k`, after applying a continuous
+operator field {lean}`b`, tends to zero in $`L^p`. -/
 theorem tendsto_eLpNorm_apply_normed_convolution_sub [CompleteSpace F] {F' : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] (hp : p ≠ ∞) {b : E → F →L[ℝ] F'}
     (hb : Continuous b) {k : E → F} (hkc : HasCompactSupport k) (hk : Continuous k) {I : Type*}
@@ -366,10 +374,11 @@ theorem tendsto_eLpNorm_apply_normed_convolution_sub [CompleteSpace F] {F' : Typ
         ((phi i).tsupport_normed_convolution_subset hx')
     simp [h0, h0']
 
-/-- **Mollification converges in `L¹`.** For an integrable `f` and normalized smooth bumps
-`phi i` centred at zero whose outer radii tend to zero, `∫ ‖(phi i).normed mu ⋆ f - f‖ → 0`. This
-is the case `p = 1` of `TauCeti.tendsto_eLpNorm_normed_convolution_sub`, written with lower
-Lebesgue integrals. -/
+/-- *Mollification converges in $`L^1`.* For an integrable {lean}`f` and normalized smooth bumps
+$`\operatorname{phi}(i)` centred at zero whose outer radii tend to zero,
+$`\int \| \operatorname{normed}(\operatorname{phi}(i), \mu) \star f - f \| \to 0`. This is the case
+$`p = 1` of {name}`TauCeti.tendsto_eLpNorm_normed_convolution_sub`, written with lower Lebesgue
+integrals. -/
 theorem tendsto_lintegral_enorm_normed_convolution_sub [CompleteSpace F] {I : Type*}
     {l : Filter I} {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (nhds 0)) {f : E → F} (hf : Integrable f mu) :
@@ -382,9 +391,9 @@ theorem tendsto_lintegral_enorm_normed_convolution_sub [CompleteSpace F] {I : Ty
   simp_rw [eLpNorm_one_eq_lintegral_eNorm (hi _).aestronglyMeasurable] at h
   exact h
 
-/-- **Mollification is pointwise local.** Almost everywhere on `s`, the mollification of `f` by a
-normalized bump of outer radius at most `δ` equals the mollification of the indicator of `f` on
-the `δ`-thickening of `s`. -/
+/-- *Mollification is pointwise local.* Almost everywhere on {lean}`s`, the mollification of
+{lean}`f` by a normalized bump of outer radius at most {lean}`δ` equals the mollification of the
+indicator of {lean}`f` on the {lean}`δ`-thickening of {lean}`s`. -/
 theorem normed_convolution_ae_eq_indicator (phi : ContDiffBump (0 : E)) {s : Set E}
     {δ : ℝ} (hδ : phi.rOut ≤ δ) (f : E → F) :
     phi.normed mu ⋆[lsmul ℝ ℝ, mu] f =ᵐ[mu.restrict s]
@@ -398,9 +407,9 @@ theorem normed_convolution_ae_eq_indicator (phi : ContDiffBump (0 : E)) {s : Set
   rw [dist_eq_norm, sub_sub_cancel_left, norm_neg]
   exact hy.trans_le hδ
 
-/-- **Mollification is local.** For `1 ≤ p < ∞`, the mollification of `f` by a normalized bump of
-outer radius at most `δ` has `Lᵖ` norm on `s` at most the `Lᵖ` norm of `f` on the
-`δ`-thickening of `s`. -/
+/-- *Mollification is local.* For $`1 \le p < \infty`, the mollification of {lean}`f` by a
+normalized bump of outer radius at most {lean}`δ` has $`L^p` norm on {lean}`s` at most the $`L^p`
+norm of {lean}`f` on the {lean}`δ`-thickening of {lean}`s`. -/
 theorem eLpNorm_normed_convolution_restrict_le (hp : p ≠ ∞) (phi : ContDiffBump (0 : E))
     {s : Set E} {δ : ℝ} (hδ : phi.rOut ≤ δ) (f : E → F) :
     eLpNorm (phi.normed mu ⋆[lsmul ℝ ℝ, mu] f) p (mu.restrict s) ≤
@@ -419,8 +428,8 @@ theorem eLpNorm_normed_convolution_restrict_le (hp : p ≠ ∞) (phi : ContDiffB
     _ ≤ eLpNorm (t.indicator f) p mu := eLpNorm_normed_convolution_le hp phi hft
     _ = _ := eLpNorm_indicator_eq_eLpNorm_restrict ht.nullMeasurableSet
 
-/-- Mollifications converge in `Lᵖ(s)`, for `1 ≤ p < ∞`, if the function belongs to `Lᵖ`
-on a fixed positive thickening of `s`. Neither compactness of `s` nor global local
+/-- Mollifications converge in $`L^p(s)`, for $`1 \le p < \infty`, if the function belongs to $`L^p`
+on a fixed positive thickening of {lean}`s`. Neither compactness of {lean}`s` nor global local
 integrability is required. -/
 theorem tendsto_eLpNorm_normed_convolution_sub_restrict [CompleteSpace F] {I : Type*}
     {l : Filter I} (hp : p ≠ ∞) {phi : I → ContDiffBump (0 : E)}
@@ -450,8 +459,9 @@ theorem tendsto_eLpNorm_normed_convolution_sub_restrict [CompleteSpace F] {I : T
     rw [Pi.sub_apply, Pi.sub_apply, hconv, indicator_of_mem hxt]
   exact (eLpNorm_congr_ae heq).trans_le (eLpNorm_mono_measure _ Measure.restrict_le_self)
 
-/-- On `s`, the average of `g ∈ Lᵖ` against a normalized bump of outer radius at most `δ` has norm
-at most that of `g` on the `δ`-thickening of `s`, for `1 ≤ p < ∞`. -/
+/-- On {lean}`s`, the average of $`g \in L^p` against a normalized bump of outer radius at most
+{lean}`δ` has norm at most that of {lean}`g` on the {lean}`δ`-thickening of {lean}`s`, for
+$`1 \le p < \infty`. -/
 theorem enorm_LpToLpRestrictCLM_normedBumpLp_le (hp : p ≠ ∞) (phi : ContDiffBump (0 : E))
     {s : Set E} {δ : ℝ} (hδ : phi.rOut ≤ δ) (g : Lp F p mu) :
     ‖LpToLpRestrictCLM E F ℝ mu p s (normedBumpLp hp phi mu g)‖ₑ ≤
@@ -462,12 +472,12 @@ theorem enorm_LpToLpRestrictCLM_normedBumpLp_le (hp : p ≠ ∞) (phi : ContDiff
     eLpNorm_congr_ae (LpToLpRestrictCLM_coeFn ℝ _ g), eLpNorm_congr_ae (ae_restrict_of_ae h)]
   exact eLpNorm_normed_convolution_restrict_le hp phi hδ g
 
-/-- **Mollification preserves local convergence of functions of time.** Let `uᵢ` and `u` be
-functions on a measure space `(T, τ)` with values in `Lᵖ(E; F)`, `1 ≤ p < ∞`, with `uᵢ` almost
-everywhere strongly measurable and `u ∈ L^q(τ; Lᵖ(E; F))`, `q < ∞`. If the restrictions of `uᵢ`
-to a positive thickening of `s` converge to those of `u` in `L^q(τ; Lᵖ)`, then so do the
-restrictions to `s` of the mollifications of `uᵢ` by normalized bumps whose outer radii tend to
-zero. -/
+/-- *Mollification preserves local convergence of functions of time.* Let $`u_i` and {lean}`u` be
+functions on a measure space $`(T, \tau)` with values in $`L^p(E; F)`, $`1 \le p < \infty`, with
+$`u_i` almost everywhere strongly measurable and $`u \in L^q(\tau; L^p(E; F))`, $`q < \infty`. If
+the restrictions of $`u_i` to a positive thickening of {lean}`s` converge to those of {lean}`u` in
+$`L^q(\tau; L^p)`, then so do the restrictions to {lean}`s` of the mollifications of $`u_i` by
+normalized bumps whose outer radii tend to zero. -/
 theorem tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub [CompleteSpace F] {T ι : Type*}
     [MeasurableSpace T] {τ : Measure T} {l : Filter ι} [l.IsCountablyGenerated] (hp : p ≠ ∞)
     {q : ℝ≥0∞} (hq : q ≠ ∞) {phi : ι → ContDiffBump (0 : E)}
@@ -516,9 +526,10 @@ theorem tendsto_eLpNorm_LpToLpRestrictCLM_normedBumpLp_sub [CompleteSpace F] {T 
   simp only [Pi.add_apply, Pi.sub_apply, map_sub]
   abel
 
-/-- **Mollified data on a subset of a ball.** A function `f ∈ Lᵖ(s)`, `2 ≤ p < ∞`, on a measurable
-set `s` inside a ball, cut off outside `s` and mollified, gives functions `fₖ ∈ L²`, Hölder on the
-ball, with `‖fₖ‖_{Lᵖ} ≤ ‖f‖_{Lᵖ(s)}` and `fₖ → f` in `L²(s)`. -/
+/-- *Mollified data on a subset of a ball.* A function $`f \in L^p(s)`, $`2 \le p < \infty`, on a
+measurable set {lean}`s` inside a ball, cut off outside {lean}`s` and mollified, gives functions
+$`f_k \in L^2`, Hölder on the ball, with $`\|f_k\|_{L^p} \le \|f\|_{L^p(s)}` and $`f_k \to f` in
+$`L^2(s)`. -/
 theorem exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub [CompleteSpace F] (hp : 2 ≤ p)
     (hp_top : p ≠ ∞) {s : Set E} (hs : MeasurableSet s) {x₀ : E} {R : ℝ} (hsR : s ⊆ ball x₀ R)
     {f : E → F} (hf : MemLp f p (mu.restrict s)) :
@@ -553,9 +564,10 @@ theorem exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub [CompleteSpace F] (hp
   filter_upwards [ae_restrict_mem hs] with x hx
   simp only [Pi.sub_apply, g, φ, indicator_of_mem hx]
 
-/-- **Mollification converges in `L¹_loc`.** For a locally integrable `f` and normalized smooth
-bumps `phi i` centred at zero whose outer radii tend to zero, the classical convolutions
-`(phi i).normed mu ⋆ f` converge to `f` in `L¹(K)` for every compact set `K`. -/
+/-- *Mollification converges in $`L^1_{\mathrm{loc}}`.* For a locally integrable {lean}`f` and
+normalized smooth bumps $`\operatorname{phi}(i)` centred at zero whose outer radii tend to zero, the
+classical convolutions $`\operatorname{normed}(\operatorname{phi}(i), \mu) \star f` converge to
+{lean}`f` in $`L^1(K)` for every compact set {lean}`K`. -/
 theorem tendsto_setLIntegral_enorm_normed_convolution_sub [CompleteSpace F] {I : Type*}
     {l : Filter I} {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (nhds 0)) {f : E → F} (hf : LocallyIntegrable f mu)
@@ -568,10 +580,10 @@ theorem tendsto_setLIntegral_enorm_normed_convolution_sub [CompleteSpace F] {I :
         (Measure.restrict_mono_set mu (thickening_subset_cthickening 1 K))))
     (.of_forall fun _ ↦ zero_le) (.of_forall fun _ ↦ lintegral_eNorm_le_eLpNorm_one)
 
-/-- **Mollifying a zero extension converges on relatively compact subsets.** If the zero extension
-of `f` from `U` is locally integrable, the classical convolutions of that extension with
-normalized smooth bumps whose outer radii tend to zero converge to `f` in `L¹(V)` for every set
-`V` whose closure is compact and contained in `U`. -/
+/-- *Mollifying a zero extension converges on relatively compact subsets.* If the zero extension of
+{lean}`f` from {lean}`U` is locally integrable, the classical convolutions of that extension with
+normalized smooth bumps whose outer radii tend to zero converge to {lean}`f` in $`L^1(V)` for every
+set {lean}`V` whose closure is compact and contained in {lean}`U`. -/
 theorem tendsto_setLIntegral_enorm_normed_convolution_indicator_sub [CompleteSpace F] {I : Type*}
     {l : Filter I} {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i ↦ (phi i).rOut) l (nhds 0)) {U : Set E} {f : E → F}
@@ -592,9 +604,9 @@ open scoped Topology
 variable {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup H]
   [NormedSpace ℝ H]
 
-/-- Mollifying both factors of a product by a shrinking normalized bump converges in `L¹(W)` to
-the product of their limits, when the limits are represented on `W` by the classes of `U` and
-`V`. -/
+/-- Mollifying both factors of a product by a shrinking normalized bump converges in $`L^1(W)` to
+the product of their limits, when the limits are represented on {lean}`W` by the classes of
+{lean}`U` and {lean}`V`. -/
 theorem _root_.ContinuousLinearMap.tendsto_setLIntegral_enorm_bilin_normedBump_sub
     (B : F →L[ℝ] G →L[ℝ] H)
     {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]

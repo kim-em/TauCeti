@@ -9,25 +9,27 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 import Mathlib.Topology.Order.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability and almost-everywhere rigidity of partially monotone functions
 
 This file gives measurability criteria for partially monotone functions between linearly ordered
 spaces: functions that are monotone on an open interval and constant away from its endpoints (such
-as quantile functions), and compositions `x ↦ g (f x)` where `g` is monotone on a set containing the
-values of a measurable map `f`.
+as quantile functions), and compositions $`x \mapsto g(f(x))` where $`g` is monotone on a set
+containing the values of a measurable map $`f`.
 
 A function of a real variable, with values in an order-closed partially ordered space, that is
 monotone on an open interval and agrees almost everywhere there with a continuous function agrees
-with it everywhere on the interval
-(`MonotoneOn.eqOn_of_ae_eq`, `AntitoneOn.eqOn_of_ae_eq`): a monotone function has no removable
-discontinuities.
+with it everywhere on the interval ({forward}`MonotoneOn.eqOn_of_ae_eq`,
+{forward}`AntitoneOn.eqOn_of_ae_eq`): a monotone function has no removable discontinuities.
 
 For linearly ordered spaces with the order topology and second-countable codomain,
-`MonotoneOn.ae_continuousWithinAt` and `AntitoneOn.ae_continuousWithinAt` give almost-everywhere
-continuity within a null-measurable set for a function monotone or antitone on that set, whenever
-the measure restricted to that set has null singletons.
+{forward}`MonotoneOn.ae_continuousWithinAt` and {forward}`AntitoneOn.ae_continuousWithinAt` give
+almost-everywhere continuity within a null-measurable set for a function monotone or antitone on
+that set, whenever the measure restricted to that set has null singletons.
 -/
 
 public section
@@ -79,9 +81,9 @@ theorem MonotoneOn.measurable_of_eq_const {f : β → α} {a b : β} {c : α}
     ((toFinite _).subset inter_subset_right).measurableSet).union
     ((MeasurableSet.const _).inter (measurableSet_Iio.union measurableSet_Ioi))
 
-/-- Composing a function that is monotone on `t` with a measurable function taking values in `t`
-produces a measurable function. No measurability or order-connectedness assumption on `t` is
-needed. -/
+/-- Composing a function that is monotone on {lean}`t` with a measurable function taking values in
+{lean}`t` produces a measurable function. No measurability or order-connectedness assumption on
+{lean}`t` is needed. -/
 theorem MonotoneOn.measurable_comp {γ : Type*} [MeasurableSpace γ] {g : β → α} {t : Set β}
     (hg : MonotoneOn g t) {f : γ → β} (hf : Measurable f) (hft : ∀ x, f x ∈ t) :
     Measurable fun x ↦ g (f x) := by
@@ -97,8 +99,8 @@ section Real
 
 open MeasureTheory Filter Topology
 
-/-- The set where two functions disagree almost everywhere on `Ioo a b` contains no open
-interval inside `Ioo a b`. -/
+/-- The set where two functions disagree almost everywhere on {lean}`Ioo a b` contains no open
+interval inside {lean}`Ioo a b`. -/
 private theorem not_Ioo_subset_of_ae_eq {γ : Type*} {f g : ℝ → γ} {a b l r : ℝ}
     (h : f =ᵐ[volume.restrict (Ioo a b)] g) (hlr : l < r) (hsub : Ioo l r ⊆ Ioo a b) :
     ¬ Ioo l r ⊆ {s | ¬ (s ∈ Ioo a b ∧ f s = g s)} := by
@@ -112,7 +114,7 @@ private theorem not_Ioo_subset_of_ae_eq {γ : Type*} {f g : ℝ → γ} {a b l r
   rw [Real.volume_Ioo, ENNReal.ofReal_eq_zero, sub_nonpos] at hlr0
   exact hlr0.not_gt hlr
 
-/-- **A monotone function has no removable discontinuities.** A function of a real variable that
+/-- *A monotone function has no removable discontinuities.* A function of a real variable that
 is monotone on an open interval and agrees almost everywhere there with a function continuous on
 the interval agrees with it at every point of the interval. -/
 theorem MonotoneOn.eqOn_of_ae_eq {γ : Type*} [PartialOrder γ] [TopologicalSpace γ]
@@ -141,7 +143,7 @@ theorem MonotoneOn.eqOn_of_ae_eq {γ : Type*} [PartialOrder γ] [TopologicalSpac
   · exact hfg ▸ hf hr hs (le_of_lt hrs)
   · exact hfg ▸ hf hs hr (le_of_lt hsr)
 
-/-- **An antitone function has no removable discontinuities.** A function of a real variable that
+/-- *An antitone function has no removable discontinuities.* A function of a real variable that
 is antitone on an open interval and agrees almost everywhere there with a function continuous on
 the interval agrees with it at every point of the interval. -/
 theorem AntitoneOn.eqOn_of_ae_eq {γ : Type*} [PartialOrder γ] [TopologicalSpace γ]

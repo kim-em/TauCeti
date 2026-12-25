@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+
 /-!
 # Passing moment comparisons to limits
 
@@ -28,7 +30,7 @@ variable {Ω E ι : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
   {μ : Measure Ω} {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated]
   {f : ι → Ω → E} {g : Ω → E} {p q : ℝ≥0∞}
 
-/-- A uniform moment comparison passes to an `Lᵖ` limit, including at the
+/-- A uniform moment comparison passes to an $`L^p` limit, including at the
 supremum exponent and at positive exponents below one. -/
 theorem eLpNorm_le_mul_of_tendsto_eLpNorm_sub
     (hf : ∀ i, AEStronglyMeasurable (f i) μ) (hp : p ≠ 0) (C : ℝ≥0)
@@ -68,7 +70,7 @@ theorem tendsto_eLpNorm_sub_of_increment_le_mul
     (fun _ ↦ zero_le) hbound
 
 omit [l.IsCountablyGenerated] in
-/-- A limit in a positive moment seminorm belongs to the corresponding `Lᵖ` space if the
+/-- A limit in a positive moment seminorm belongs to the corresponding $`L^p` space if the
 approximating functions eventually belong to it. -/
 theorem memLp_of_tendsto_eLpNorm_sub
     (hp : p ≠ 0) (hf : ∀ᶠ i in l, MemLp (f i) p μ)

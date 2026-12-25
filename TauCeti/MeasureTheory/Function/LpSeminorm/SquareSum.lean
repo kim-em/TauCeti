@@ -9,28 +9,33 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's inequality for square sums
 
-For `2 ≤ p` and a countable family of functions `fᵢ` with values in `[0, ∞]`, the `Lᵖ` seminorm of
-the pointwise `ℓ²` norm is at most the `ℓ²` norm of the `Lᵖ` seminorms:
+For $`2 \le p` and a countable family of functions $`f_i` with values in $`[0, \infty]`, the $`L^p`
+seminorm of the pointwise $`\mathcal{l}^2` norm is at most the $`\mathcal{l}^2` norm of the $`L^p`
+seminorms:
 
-`‖(∑ᵢ fᵢ²)^{1/2}‖_p ≤ (∑ᵢ ‖fᵢ‖_p²)^{1/2}`
+$`\left\|\left(\sum_i f_i^2\right)^{1/2}\right\|_p \le \left(\sum_i \|f_i\|_p^2\right)^{1/2}`
 
-(`MeasureTheory.eLpNorm_tsum_sq_rpow_le`). This is Minkowski's inequality for series
-(`MeasureTheory.eLpNorm_tsum_le`) in `L^{p/2}`, applied to the squares `fᵢ²`, since
-`‖g^{1/2}‖_p = ‖g‖_{p/2}^{1/2}` (`MeasureTheory.eLpNorm_rpow_inv_two`) and
-`‖fᵢ²‖_{p/2} = ‖fᵢ‖_p²` (`MeasureTheory.eLpNorm_sq_div_two`). The restriction `2 ≤ p` is what
-makes `p/2 ≥ 1`, so that the triangle inequality holds in `L^{p/2}`. At `p = 2` the inequality is
-an equality (`MeasureTheory.eLpNorm_two_tsum_sq_rpow`): then `p/2 = 1`, and in `L¹` Tonelli's
-theorem exchanges the sum with the integral, so `‖(∑ᵢ fᵢ²)^{1/2}‖₂² = ∑ᵢ ‖fᵢ‖₂²`.
+({forward}`MeasureTheory.eLpNorm_tsum_sq_rpow_le`). This is Minkowski's inequality for series
+({name}`MeasureTheory.eLpNorm_tsum_le`) in $`L^{p/2}`, applied to the squares $`f_i^2`, since
+$`\|g^{1/2}\|_p = \|g\|_{p/2}^{1/2}` ({forward}`MeasureTheory.eLpNorm_rpow_inv_two`) and
+$`\|f_i^2\|_{p/2} = \|f_i\|_p^2` ({forward}`MeasureTheory.eLpNorm_sq_div_two`). The restriction
+$`2 \le p` is what makes $`p/2 \ge 1`, so that the triangle inequality holds in $`L^{p/2}`. At
+$`p = 2` the inequality is an equality ({forward}`MeasureTheory.eLpNorm_two_tsum_sq_rpow`): then
+$`p/2 = 1`, and in $`L^1` Tonelli's theorem exchanges the sum with the integral, so
+$`\left\|\left(\sum_i f_i^2\right)^{1/2}\right\|_2^2 = \sum_i \|f_i\|_2^2`.
 
-The inequality interchanges a square sum with an `Lᵖ` norm. It is how square function estimates,
-such as the Littlewood–Paley inequality, combine with estimates for the individual pieces.
-A constant factor comes out of such a square sum (`ENNReal.tsum_mul_sq_rpow_inv_two`, and
-`ENNReal.sum_mul_sq_rpow_inv_two` for finite sums), and the tails of a finite square sum tend to
-`0` (`ENNReal.tendsto_tsum_indicator_compl_sq_rpow`).
+The inequality interchanges a square sum with an $`L^p` norm. It is how square function estimates,
+such as the Littlewood–Paley inequality, combine with estimates for the individual pieces. A
+constant factor comes out of such a square sum ({forward}`ENNReal.tsum_mul_sq_rpow_inv_two`, and
+{forward}`ENNReal.sum_mul_sq_rpow_inv_two` for finite sums), and the tails of a finite square sum
+tend to $`0` ({forward}`ENNReal.tendsto_tsum_indicator_compl_sq_rpow`).
 -/
 
 public section
@@ -39,8 +44,8 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- A constant factor comes out of an `ℓ²` norm in `[0, ∞]`:
-`(∑ᵢ (c zᵢ)²)^{1/2} = c (∑ᵢ zᵢ²)^{1/2}`. -/
+/-- A constant factor comes out of an $`\mathcal{l}^2` norm in $`[0, \infty]`:
+$`\left(\sum_i (c z_i)^2\right)^{1/2} = c \left(\sum_i z_i^2\right)^{1/2}`. -/
 theorem tsum_mul_sq_rpow_inv_two {ι : Type*} (c : ℝ≥0∞) (z : ι → ℝ≥0∞) :
     (∑' i, (c * z i) ^ 2) ^ (2⁻¹ : ℝ) = c * (∑' i, z i ^ 2) ^ (2⁻¹ : ℝ) := by
   simp_rw [mul_pow c, ENNReal.tsum_mul_left]
@@ -48,16 +53,16 @@ theorem tsum_mul_sq_rpow_inv_two {ι : Type*} (c : ℝ≥0∞) (z : ι → ℝ�
   congr 1
   exact_mod_cast ENNReal.pow_rpow_inv_natCast two_ne_zero c
 
-/-- A constant factor comes out of a finite `ℓ²` norm in `[0, ∞]`:
-`(∑_{i ∈ s} (c zᵢ)²)^{1/2} = c (∑_{i ∈ s} zᵢ²)^{1/2}`. -/
+/-- A constant factor comes out of a finite $`\mathcal{l}^2` norm in $`[0, \infty]`:
+$`(\sum_{i \in s} (c z_i)^2)^{1/2} = c (\sum_{i \in s} z_i^2)^{1/2}`. -/
 theorem sum_mul_sq_rpow_inv_two {ι : Type*} (s : Finset ι) (c : ℝ≥0∞) (z : ι → ℝ≥0∞) :
     (∑ i ∈ s, (c * z i) ^ 2) ^ (2⁻¹ : ℝ) = c * (∑ i ∈ s, z i ^ 2) ^ (2⁻¹ : ℝ) := by
   rw [← Finset.tsum_subtype, ← Finset.tsum_subtype]
   exact tsum_mul_sq_rpow_inv_two c fun i : s ↦ z i
 
 open Filter Topology in
-/-- The tail `(∑_{i ∉ s} aᵢ²)^{1/2}` of the `ℓ²` norm of a square-summable family in `[0, ∞]` tends
-to `0` as the finite set `s` grows. -/
+/-- The tail $`(\sum_{i \notin s} a_i^2)^{1/2}` of the $`\mathcal{l}^2` norm of a square-summable
+family in $`[0, \infty]` tends to $`0` as the finite set $`s` grows. -/
 theorem tendsto_tsum_indicator_compl_sq_rpow {ι : Type*} {a : ι → ℝ≥0∞}
     (ha : ∑' i, a i ^ 2 ≠ ∞) :
     Tendsto (fun s : Finset ι ↦ (∑' i, ((s : Set ι)ᶜ).indicator a i ^ 2) ^ (2⁻¹ : ℝ)) atTop
@@ -77,23 +82,24 @@ namespace MeasureTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- The `Lᵖ` seminorm of a square root is the square root of the `L^{p/2}` seminorm. -/
+/-- The $`L^p` seminorm of a square root is the square root of the $`L^{p/2}` seminorm. -/
 theorem eLpNorm_rpow_inv_two {g : α → ℝ≥0∞} (hg : AEMeasurable g μ) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ g x ^ (2⁻¹ : ℝ)) p μ = eLpNorm g (p / 2) μ ^ (2⁻¹ : ℝ) := by
   have h := eLpNorm_eNorm_rpow g (p := p) hg.aestronglyMeasurable (by norm_num : (0 : ℝ) < 2⁻¹)
   simp only [eNorm_eq_self] at h
   rw [h, ENNReal.ofReal_inv_of_pos two_pos, ENNReal.ofReal_ofNat, ← div_eq_mul_inv]
 
-/-- The `L^{p/2}` seminorm of a square is the square of the `Lᵖ` seminorm. -/
+/-- The $`L^{p/2}` seminorm of a square is the square of the $`L^p` seminorm. -/
 theorem eLpNorm_sq_div_two {g : α → ℝ≥0∞} (hg : AEMeasurable g μ) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ g x ^ 2) (p / 2) μ = eLpNorm g p μ ^ 2 := by
   have h := eLpNorm_eNorm_rpow g (p := p / 2) hg.aestronglyMeasurable two_pos
   simp only [eNorm_eq_self, ENNReal.rpow_two] at h
   rw [h, ENNReal.ofReal_ofNat, ENNReal.div_mul_cancel (by simp) (by simp)]
 
-/-- **Minkowski's inequality for square sums.** For `2 ≤ p`, the `Lᵖ` seminorm of the pointwise
-`ℓ²` norm `(∑ᵢ fᵢ²)^{1/2}` of a countable family of almost everywhere measurable functions with
-values in `[0, ∞]` is at most the `ℓ²` norm of their `Lᵖ` seminorms. -/
+/-- *Minkowski's inequality for square sums.* For $`2 \le p`, the $`L^p` seminorm of the pointwise
+$`\mathcal{l}^2` norm $`\left(\sum_i f_i^2\right)^{1/2}` of a countable family of almost everywhere
+measurable functions with values in $`[0, \infty]` is at most the $`\mathcal{l}^2` norm of their
+$`L^p` seminorms. -/
 theorem eLpNorm_tsum_sq_rpow_le {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0∞}
     (hf : ∀ i, AEMeasurable (f i) μ) {p : ℝ≥0∞} (hp : 2 ≤ p) :
     eLpNorm (fun x ↦ (∑' i, f i x ^ 2) ^ (2⁻¹ : ℝ)) p μ ≤
@@ -107,10 +113,10 @@ theorem eLpNorm_tsum_sq_rpow_le {ι : Type*} [Countable ι] {f : ι → α → �
       ≤ ∑' i, eLpNorm (fun x ↦ f i x ^ 2) (p / 2) μ := eLpNorm_tsum_le hf2 hp2
     _ = ∑' i, eLpNorm (f i) p μ ^ 2 := by simp_rw [eLpNorm_sq_div_two (hf _)]
 
-/-- **Square sums in `L²`.** At `p = 2` Minkowski's inequality for square sums is an equality: the
-`L²` seminorm of the pointwise `ℓ²` norm `(∑ᵢ fᵢ²)^{1/2}` of a countable family of almost
-everywhere measurable functions with values in `[0, ∞]` is the `ℓ²` norm of their `L²`
-seminorms. -/
+/-- *Square sums in $`L^2`.* At $`p = 2` Minkowski's inequality for square sums is an equality: the
+$`L^2` seminorm of the pointwise $`\mathcal{l}^2` norm $`\left(\sum_i f_i^2\right)^{1/2}` of a
+countable family of almost everywhere measurable functions with values in $`[0, \infty]` is the
+$`\mathcal{l}^2` norm of their $`L^2` seminorms. -/
 theorem eLpNorm_two_tsum_sq_rpow {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0∞}
     (hf : ∀ i, AEMeasurable (f i) μ) :
     eLpNorm (fun x ↦ (∑' i, f i x ^ 2) ^ (2⁻¹ : ℝ)) 2 μ =
@@ -131,16 +137,17 @@ namespace Lp
 
 variable {E : Type*} [NormedAddCommGroup E] {ι : Type*} [Countable ι]
 
-/-- **Square functions in `L²`.** The `L²` norm of the pointwise `ℓ²` norm `(∑ᵢ ‖gᵢ‖²)^{1/2}` of a
-countable family of `L²` functions is the `ℓ²` norm `(∑ᵢ ‖gᵢ‖₂²)^{1/2}` of their `L²` norms. -/
+/-- *Square functions in $`L^2`.* The $`L^2` norm of the pointwise $`\mathcal{l}^2` norm
+$`\left(\sum_i \|g_i\|^2\right)^{1/2}` of a countable family of $`L^2` functions is the
+$`\mathcal{l}^2` norm $`\left(\sum_i \|g_i\|_2^2\right)^{1/2}` of their $`L^2` norms. -/
 theorem eLpNorm_two_tsum_eNorm_sq_rpow (g : ι → Lp E 2 μ) :
     eLpNorm (fun x ↦ (∑' i, ‖g i x‖ₑ ^ 2) ^ (2⁻¹ : ℝ)) 2 μ = (∑' i, ‖g i‖ₑ ^ 2) ^ (2⁻¹ : ℝ) := by
   rw [eLpNorm_two_tsum_sq_rpow fun i ↦ (Lp.aestronglyMeasurable (g i)).eNorm]
   simp_rw [eLpNorm_eNorm _ (Lp.aestronglyMeasurable _), Lp.eNorm_def]
 
-/-- **Square functions in `L²` with a given square sum.** If the squared `L²` norms of a countable
-family of `L²` functions sum to `a`, the pointwise `ℓ²` norm `(∑ᵢ ‖gᵢ‖²)^{1/2}` has `L²` norm
-`a^{1/2}`. -/
+/-- *Square functions in $`L^2` with a given square sum.* If the squared $`L^2` norms of a countable
+family of $`L^2` functions sum to {lean}`a`, the pointwise $`\mathcal{l}^2` norm
+$`\left(\sum_i \|g_i\|^2\right)^{1/2}` has $`L^2` norm $`a^{1/2}`. -/
 theorem eLpNorm_two_tsum_eNorm_sq_rpow_of_hasSum {g : ι → Lp E 2 μ} {a : ℝ}
     (h : HasSum (fun i ↦ ‖g i‖ ^ 2) a) :
     eLpNorm (fun x ↦ (∑' i, ‖g i x‖ₑ ^ 2) ^ (2⁻¹ : ℝ)) 2 μ = ENNReal.ofReal a ^ (2⁻¹ : ℝ) := by
@@ -148,9 +155,9 @@ theorem eLpNorm_two_tsum_eNorm_sq_rpow_of_hasSum {g : ι → Lp E 2 μ} {a : ℝ
     ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ sq_nonneg _) h.summable]
   simp_rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- **Square functions in `L²`, real form.** The square of the `L²` norm of the pointwise `ℓ²` norm
-`(∑ᵢ ‖gᵢ‖²)^{1/2}` of a countable family of `L²` functions is `∑ᵢ ‖gᵢ‖₂²`. When the sum diverges
-both sides are `0`. -/
+/-- *Square functions in $`L^2`, real form.* The square of the $`L^2` norm of the pointwise
+$`\mathcal{l}^2` norm $`\left(\sum_i \|g_i\|^2\right)^{1/2}` of a countable family of $`L^2`
+functions is $`\sum_i \|g_i\|_2^2`. When the sum diverges both sides are $`0`. -/
 theorem toReal_eLpNorm_two_tsum_eNorm_sq_rpow_sq (g : ι → Lp E 2 μ) :
     (eLpNorm (fun x ↦ (∑' i, ‖g i x‖ₑ ^ 2) ^ (2⁻¹ : ℝ)) 2 μ).toReal ^ 2 = ∑' i, ‖g i‖ ^ 2 := by
   rw [eLpNorm_two_tsum_eNorm_sq_rpow, ← ENNReal.toReal_rpow,

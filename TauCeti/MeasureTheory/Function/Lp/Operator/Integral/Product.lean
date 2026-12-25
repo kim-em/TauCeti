@@ -8,31 +8,37 @@ module
 public import TauCeti.Analysis.InnerProductSpace.L2.TensorProduct
 public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of square-integrable kernels
 
-For σ-finite measures `μ`, `ν`, `ξ`, `η` and kernels `K ∈ L²(μ ⊗ ν)` and `L ∈ L²(ξ ⊗ η)`, the
-product kernel `((x, z), (y, w)) ↦ K (x, y) * L (z, w)` lies in `L²((μ ⊗ ξ) ⊗ (ν ⊗ η))`. Its
-integral operator is the completed tensor product of the two integral operators. In particular its
-operator norm, not just its Hilbert–Schmidt norm, is the product of the operator norms of the
-factors. The product kernel itself, `MeasureTheory.Lp.prodKernel`, is defined with the other `Lᵖ`
-products.
+For σ-finite measures $`\mu`, $`\nu`, $`\xi`, $`\eta` and kernels $`K \in L^2(\mu \otimes \nu)` and
+$`L \in L^2(\xi \otimes \eta)`, the product kernel $`((x, z), (y, w)) \mapsto K(x, y) \cdot L(z, w)`
+lies in $`L^2((\mu \otimes \xi) \otimes (\nu \otimes \eta))`. Its integral operator is the completed
+tensor product of the two integral operators. In particular its operator norm, not just its
+Hilbert–Schmidt norm, is the product of the operator norms of the factors. The product kernel
+itself, {name}`MeasureTheory.Lp.prodKernel`, is defined with the other $`L^p` products.
 
 ## Main results
 
-* `TauCeti.integralOperatorL2_prodKernel`: its operator is the completed tensor product of the
-  factor operators under the `L²` product isometries.
-* `TauCeti.norm_integralOperatorL2_prodKernel`: its operator norm is the product of the factor
-  operator norms.
+* {forward}`TauCeti.integralOperatorL2_prodKernel`: its operator is the completed tensor product of
+  the factor operators under the $`L^2` product isometries.
+* {forward}`TauCeti.norm_integralOperatorL2_prodKernel`: its operator norm is the product of the
+  factor operator norms.
 
 ## Provenance
 
 This is the product estimate used for the averaged Bessel pairing in
-`New.BesselSystem.enorm_integral_pairKernel_cut_le` in
-`grh/src/New/Spanning/Bessel/OpenCellPairing.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The code is adapted from TauCetiProject/TauCeti#50819 by sqrt-of-2.
+the source's lemma on the averaged Bessel pairing kernel bound in
+[grh/src/New/Spanning/Bessel/OpenCellPairing.lean][OpenCellPairing] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The code is adapted from TauCetiProject/TauCeti#50819 by sqrt-of-2.
+
+[OpenCellPairing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/OpenCellPairing.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -60,7 +66,7 @@ private theorem inner_prodMul_integralOperatorL2_prodKernel
 
 variable [SigmaFinite μ] [SigmaFinite ν] [SigmaFinite ξ] [SigmaFinite η]
 
-/-- Under the canonical `L²` product isometries, the operator of a product kernel is the
+/-- Under the canonical $`L^2` product isometries, the operator of a product kernel is the
 completed tensor product of the two integral operators. -/
 theorem integralOperatorL2_prodKernel (K : Lp 𝕜 2 (μ.prod ν)) (L : Lp 𝕜 2 (ξ.prod η)) :
     integralOperatorL2 (μ.prod ξ) (ν.prod η) (prodKernel K L) =

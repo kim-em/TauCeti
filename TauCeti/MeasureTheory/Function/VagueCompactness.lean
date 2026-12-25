@@ -14,35 +14,40 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.Order.CompleteLattice.Basic
 import TauCeti.Order.Filter.AtTopBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vague compactness of sequences of functions bounded in `L¹` on compact sets
+# Vague compactness of sequences of functions bounded in $`L^1` on compact sets
 
-Let `μ` be a Borel measure on a locally compact, σ-compact, metrizable space, and let `f k` be a
-sequence of functions with values in a finite-dimensional real normed space `F` whose integrals
-`∫_K ‖f k‖ dμ` over every compact set `K` are bounded independently of `k`. Then a subsequence
-converges vaguely: along it, `∫ g • f k dμ` converges for every continuous compactly supported
-real function `g` (`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`).
+Let $`\mu` be a Borel measure on a locally compact, σ-compact, metrizable space, and let $`f(k)` be
+a sequence of functions with values in a finite-dimensional real normed space $`F` whose integrals
+$`\int_K \|f(k)\| \, d\mu` over every compact set $`K` are bounded independently of $`k`. Then a
+subsequence converges vaguely: along it, $`\int g \cdot f(k) \, d\mu` converges for every continuous
+compactly supported real function $`g`
+({forward}`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`).
 
 This is the signed and vector-valued form of the vague compactness of positive measures with
 uniformly bounded masses on compact sets
-(`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`). For a real function, the
-positive and negative parts of `f k` are densities of two such sequences of positive measures,
-and a subsequence of a subsequence makes both converge. A function with values in `F` has
-finitely many coordinates in a basis of `F`, each bounded in `L¹` on compact sets, and
+({name}`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`). For a real function, the
+positive and negative parts of $`f(k)` are densities of two such sequences of positive measures,
+and a subsequence of a subsequence makes both converge. A function with values in $`F` has
+finitely many coordinates in a basis of $`F`, each bounded in $`L^1` on compact sets, and
 finitely many further subsequences make all of them converge
-(`TauCeti.extraction_forall_mem_finset`).
+({name}`TauCeti.extraction_forall_mem_finset`).
 
 A typical use is the extraction of a weak limit of currents from a uniform mass bound: the
-coefficients of the currents `ζ ↦ ∫ ω k ∧ ζ` of forms `ω k` are bounded in `L¹` on compact sets,
-so along a subsequence the currents converge on all compactly supported continuous, in particular
-smooth, test forms.
+coefficients of the currents $`\zeta \mapsto \int \omega(k) \wedge \zeta` of forms $`\omega k` are
+bounded in $`L^1` on compact sets, so along a subsequence the currents converge on all compactly
+supported continuous, in particular smooth, test forms.
 
 ## Main results
 
-* `TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`: a sequence of functions
-  with values in a finite-dimensional space, bounded in `L¹` on compact sets, has a subsequence
-  along which `∫ g • f k dμ` converges for every `g : C_c(α, ℝ)`.
+* {forward}`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`: a sequence of
+  functions with values in a finite-dimensional space, bounded in $`L^1` on compact sets, has a
+  subsequence along which $`\int g \cdot f(k) \, d\mu` converges for every
+  $`g : C_c(\alpha, \mathbb{R})`.
 -/
 
 public section
@@ -52,8 +57,8 @@ open scoped ENNReal NNReal CompactlySupported
 
 namespace TauCeti
 
-/-- The measure with a density dominated by `‖f‖` gives a measurable set `K` mass at most
-`∫_K ‖f‖ dμ`. -/
+/-- The measure with a density dominated by $`\|f\|` gives a measurable set {lean}`K` mass at most
+$`\int_K \|f\| \, d\mu`. -/
 private theorem withDensity_le_lintegral {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ} {h : α → ℝ≥0} (hh : ∀ x, h x ≤ ‖f x‖₊) {K : Set α} (hK : MeasurableSet K) :
     μ.withDensity (fun x ↦ (h x : ℝ≥0∞)) K ≤ ∫⁻ x in K, ‖f x‖ₑ ∂μ := by
@@ -63,8 +68,8 @@ private theorem withDensity_le_lintegral {α : Type*} [MeasurableSpace α] {μ :
 variable {α : Type*} [MeasurableSpace α] [TopologicalSpace α] [BorelSpace α] [MetrizableSpace α]
   {μ : Measure α}
 
-/-- Measures with densities dominated by `‖f k‖`, where `f` is bounded in `L¹` on compact sets,
-have uniformly bounded masses on compact sets. -/
+/-- Measures with densities dominated by $`\|f k\|`, where {lean}`f` is bounded in $`L^1` on compact
+sets, have uniformly bounded masses on compact sets. -/
 private theorem iSup_withDensity_ne_top {f : ℕ → α → ℝ}
     (hbound : ∀ K, IsCompact K → ⨆ k, ∫⁻ x in K, ‖f k x‖ₑ ∂μ ≠ ∞) {h : ℕ → α → ℝ≥0}
     (hh : ∀ k x, h k x ≤ ‖f k x‖₊) {K : Set α} (hK : IsCompact K) :
@@ -73,7 +78,8 @@ private theorem iSup_withDensity_ne_top {f : ℕ → α → ℝ}
   exact ne_top_of_le_ne_top (hbound K hK)
     (iSup_mono fun k ↦ withDensity_le_lintegral (hh k) hK.measurableSet)
 
-/-- The real case of `TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`. -/
+/-- The real case of
+{forward}`TauCeti.exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top`. -/
 private theorem exists_subseq_tendsto_integral_mul [LocallyCompactSpace α] [SigmaCompactSpace α]
     {f : ℕ → α → ℝ}
     (hf : ∀ k, AEStronglyMeasurable (f k) μ)
@@ -118,12 +124,12 @@ private theorem exists_subseq_tendsto_integral_mul [LocallyCompactSpace α] [Sig
   refine ⟨φ₁ ∘ φ₂, hφ₁.comp hφ₂, fun g ↦ ⟨_, (((h₁ g).comp hφ₂.tendsto_atTop).sub
     (h₂ g)).congr fun k ↦ (key _ g).symm⟩⟩
 
-/-- **Vague compactness of sequences bounded in `L¹` on compact sets.** Let `μ` be a Borel
-measure on a locally compact, σ-compact, metrizable space, and let `f k` be a sequence of
+/-- *Vague compactness of sequences bounded in $`L^1` on compact sets.* Let {lean}`μ` be a Borel
+measure on a locally compact, σ-compact, metrizable space, and let $`f(k)` be a sequence of
 a.e.-strongly measurable functions with values in a finite-dimensional real normed space whose
-integrals `∫_K ‖f k‖ dμ` over each compact set `K` are bounded independently of `k`. Then there is
-a subsequence `φ` along which `∫ g • f (φ k) dμ` converges for every continuous compactly
-supported real function `g`. -/
+integrals $`\int_K \|f(k)\| \, d\mu` over each compact set $`K` are bounded independently of $`k`.
+Then there is a subsequence $`\varphi` along which $`\int g \cdot f(\varphi(k)) \, d\mu` converges
+for every continuous compactly supported real function $`g`. -/
 theorem exists_subseq_tendsto_integral_smul_of_iSup_lintegral_ne_top [LocallyCompactSpace α]
     [SigmaCompactSpace α] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] {f : ℕ → α → F}

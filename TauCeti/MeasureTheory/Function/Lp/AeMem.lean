@@ -10,24 +10,27 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Analysis.LocallyConvex.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` classes with values in a closed set
+# $`L^p` classes with values in a closed set
 
-For a closed subset `C` of the target, the `Lᵖ` classes taking values in `C` almost everywhere
-form a closed subset of `Lᵖ` (`MeasureTheory.Lp.isClosed_setOf_ae_mem`): a sequence converging in
-`Lᵖ` has a subsequence converging almost everywhere, and `C` contains the pointwise limits. For a
-closed subspace `C` this is the closed subspace of `Lᵖ` classes with values in `C`, such as the
-boundary values allowed by a boundary condition.
+For a closed subset $`C` of the target, the $`L^p` classes taking values in $`C` almost everywhere
+form a closed subset of $`L^p` ({forward}`MeasureTheory.Lp.isClosed_setOf_ae_mem`): a sequence
+converging in $`L^p` has a subsequence converging almost everywhere, and $`C` contains the pointwise
+limits. For a closed subspace $`C` this is the closed subspace of $`L^p` classes with values in
+$`C`, such as the boundary values allowed by a boundary condition.
 
-Similarly, for a convex set `C`, the `Lᵖ` classes taking values in `C` almost everywhere form a
-convex set (`MeasureTheory.Lp.convex_setOf_ae_mem`), such as the conditional action probabilities
-of randomized decision rules.
+Similarly, for a convex set $`C`, the $`L^p` classes taking values in $`C` almost everywhere form a
+convex set ({forward}`MeasureTheory.Lp.convex_setOf_ae_mem`), such as the conditional action
+probabilities of randomized decision rules.
 
-For a closed convex set `C` the two properties combine: the set of `Lᵖ` classes with values in `C`
-is closed for the weak topology, so weak limits of such classes take values in `C` as well
-(`MeasureTheory.Lp.ae_mem_of_tendsto_toWeakSpace`). With `C` a closed ball this says that an
-essential bound `‖f n x‖ ≤ M` passes to weak limits.
+For a closed convex set $`C` the two properties combine: the set of $`L^p` classes with values in
+$`C` is closed for the weak topology, so weak limits of such classes take values in $`C` as well
+({forward}`MeasureTheory.Lp.ae_mem_of_tendsto_toWeakSpace`). With $`C` a closed ball this says that
+an essential bound $`\|f n x\| \le M` passes to weak limits.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace MeasureTheory.Lp
 variable {α E : Type*} {_ : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
   {p : ℝ≥0∞}
 
-/-- The `Lᵖ` classes with values almost everywhere in a closed set `C` form a closed set. -/
+/-- The $`L^p` classes with values almost everywhere in a closed set {lean}`C` form a closed set. -/
 theorem isClosed_setOf_ae_mem [Fact (1 ≤ p)] {C : Set E} (hC : IsClosed C) :
     IsClosed {f : Lp E p μ | ∀ᵐ x ∂μ, f x ∈ C} := by
   refine IsSeqClosed.isClosed fun f g hf hfg ↦ ?_
@@ -48,7 +51,7 @@ theorem isClosed_setOf_ae_mem [Fact (1 ≤ p)] {C : Set E} (hC : IsClosed C) :
   filter_upwards [hns, ae_all_iff.2 fun i ↦ hf (ns i)] with x hx hmem
   exact hC.mem_of_tendsto hx (Eventually.of_forall hmem)
 
-/-- The `Lᵖ` classes with values almost everywhere in a convex set `C` form a convex set. -/
+/-- The $`L^p` classes with values almost everywhere in a convex set {lean}`C` form a convex set. -/
 theorem convex_setOf_ae_mem [NormedSpace ℝ E] {C : Set E} (hC : Convex ℝ C) :
     Convex ℝ {f : Lp E p μ | ∀ᵐ x ∂μ, f x ∈ C} := by
   intro f hf g hg a b ha hb hab
@@ -57,8 +60,9 @@ theorem convex_setOf_ae_mem [NormedSpace ℝ E] {C : Set E} (hC : Convex ℝ C) 
   rw [hadd, Pi.add_apply, hsmul₁, hsmul₂, Pi.smul_apply, Pi.smul_apply]
   exact hC hfx hgx ha hb hab
 
-/-- **Weak limits keep their values in a closed convex set.** If `f i → g` weakly in `Lᵖ` and the
-`f i` eventually take values almost everywhere in a closed convex set `C`, then so does `g`. -/
+/-- *Weak limits keep their values in a closed convex set.* If $`f i \to g` weakly in $`L^p` and the
+$`f_i` eventually take values almost everywhere in a closed convex set {lean}`C`, then so does
+{lean}`g`. -/
 theorem ae_mem_of_tendsto_toWeakSpace [Fact (1 ≤ p)] [NormedSpace ℝ E] {C : Set E}
     (hC : Convex ℝ C) (hC' : IsClosed C) {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → Lp E p μ}
     {g : Lp E p μ} (hf : ∀ᶠ i in l, ∀ᵐ x ∂μ, f i x ∈ C)

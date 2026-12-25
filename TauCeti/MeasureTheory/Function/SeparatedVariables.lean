@@ -8,33 +8,40 @@ module
 public import Mathlib.MeasureTheory.Integral.Average
 public import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.MeasureTheory.Function.Lp.Iterated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functions of separated variables on `ℝⁿ⁺¹ = ℝ × ℝⁿ`
+# Functions of separated variables on $`\mathbb{R}^{n+1} = \mathbb{R} \times \mathbb{R}^n`
 
-Splitting off the first coordinate, `EuclideanSpace.consEquivL ℝ n`, identifies `ℝⁿ⁺¹` with
-`ℝ × ℝⁿ` and its volume with the product of the volumes of `ℝ` and `ℝⁿ`
-(`EuclideanSpace.measurePreserving_consEquivL`). Write `y = (t, x)` accordingly. This file records
-how this identification acts on functions of one of the two variables and on products
-`g(x) • h(t)` of such functions:
+Splitting off the first coordinate, {forward_lean}`EuclideanSpace.consEquivL ℝ n`, identifies
+$`\mathbb{R}^{n+1}` with $`\mathbb{R} \times \mathbb{R}^n` and its volume with the product of the
+volumes of $`\mathbb{R}` and $`\mathbb{R}^n` ({name}`EuclideanSpace.measurePreserving_consEquivL`).
+Write $`y = (t, x)` accordingly. This file records how this identification acts on functions of one
+of the two variables and on products $`g(x) \cdot h(t)` of such functions:
 
-* `EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm`: the `Lᵖ` seminorm of `y ↦ g(x) • h(t)` is
-  the product of the `Lᵖ` seminorms of `h` on `ℝ` and of `g` on `ℝⁿ`, for every `p` and every
-  scalar action compatible with the extended norms; with its `lpNorm` and `MemLp` forms
-  `EuclideanSpace.lpNorm_smul_comp_consEquivL_symm` and
-  `MeasureTheory.MemLp.smul_comp_consEquivL_symm`, and the support statement
-  `HasCompactSupport.smul_comp_consEquivL_symm`.
-* `EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm_restrict_preimage`: the same on the cylinder
-  `{y | x ∈ S}` over a measurable `S ⊆ ℝⁿ`, with the `Lᵖ` seminorm of `g` taken on `S`; with its
-  `lpNorm` and `MemLp` forms `EuclideanSpace.lpNorm_smul_comp_consEquivL_symm_restrict_preimage`
-  and `MeasureTheory.MemLp.smul_comp_consEquivL_symm_restrict_preimage`.
-* `EuclideanSpace.setLIntegral_ball_comp_snd_consEquivL_symm_le` and
-  `EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`: for a function `G` of `x` alone,
-  the integral of `G` over a ball `B(c, s)` of `ℝⁿ⁺¹` is at most `2 s` times its integral over the
-  ball `B(x_c, s)` of `ℝⁿ`, and its average over `B(c, s)` at most `2ⁿ⁺¹` times its average over
-  `B(x_c, s)`. So functions of fewer variables inherit integrability on balls
-  (`MeasureTheory.LocallyIntegrable.integrableOn_ball_comp_snd_consEquivL_symm`) and bounds on mean
-  oscillations.
+* {forward}`EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm`: the $`L^p` seminorm of
+  $`y \mapsto g(x) \cdot h(t)` is the product of the $`L^p` seminorms of $`h` on $`\mathbb{R}` and
+  of $`g` on $`\mathbb{R}^n`, for every $`p` and every scalar action compatible with the extended
+  norms; with its {name}`MeasureTheory.lpNorm` and {name}`MeasureTheory.MemLp` forms
+  {forward}`EuclideanSpace.lpNorm_smul_comp_consEquivL_symm` and
+  {forward}`MeasureTheory.MemLp.smul_comp_consEquivL_symm`, and the support statement
+  {forward}`HasCompactSupport.smul_comp_consEquivL_symm`.
+* {forward}`EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm_restrict_preimage`: the same on the
+  cylinder $`\{y \mid x \in S\}` over a measurable $`S \subseteq \mathbb{R}^n`, with the $`L^p`
+  seminorm of $`g` taken on $`S`; with its {name}`MeasureTheory.lpNorm` and
+  {name}`MeasureTheory.MemLp` forms
+  {forward}`EuclideanSpace.lpNorm_smul_comp_consEquivL_symm_restrict_preimage` and
+  {forward}`MeasureTheory.MemLp.smul_comp_consEquivL_symm_restrict_preimage`.
+* {forward}`EuclideanSpace.setLIntegral_ball_comp_snd_consEquivL_symm_le` and
+  {forward}`EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`: for a function $`G` of
+  $`x` alone, the integral of $`G` over a ball $`B(c, s)` of $`\mathbb{R}^{n+1}` is at most $`2 s`
+  times its integral over the ball $`B(x_c, s)` of $`\mathbb{R}^n`, and its average over $`B(c, s)`
+  at most $`2^{n+1}` times its average over $`B(x_c, s)`. So functions of fewer variables inherit
+  integrability on balls
+  ({forward}`MeasureTheory.LocallyIntegrable.integrableOn_ball_comp_snd_consEquivL_symm`) and bounds
+  on mean oscillations.
 -/
 
 public section
@@ -46,8 +53,8 @@ namespace MeasureTheory
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F]
 
-/-- A function of the last `n` coordinates of `ℝⁿ⁺¹` is a.e. strongly measurable when it is on
-`ℝⁿ`. -/
+/-- A function of the last {lean}`n` coordinates of $`\mathbb{R}^{n+1}` is a.e. strongly measurable
+when it is on $`\mathbb{R}^n`. -/
 theorem AEStronglyMeasurable.comp_snd_consEquivL_symm {f : EuclideanSpace ℝ (Fin n) → F}
     (hf : AEStronglyMeasurable f volume) :
     AEStronglyMeasurable (fun y => f ((EuclideanSpace.consEquivL ℝ n).symm y).2) volume := by
@@ -61,7 +68,8 @@ theorem AEStronglyMeasurable.comp_snd_consEquivL_symm {f : EuclideanSpace ℝ (F
 
 end MeasureTheory
 
-/-- The product `y ↦ g(x) • h(t)` of two functions with compact support has compact support. -/
+/-- The product $`y \mapsto g(x) \cdot h(t)` of two functions with compact support has compact
+support. -/
 theorem HasCompactSupport.smul_comp_consEquivL_symm {n : ℕ} {𝕜 E : Type*} [Zero 𝕜] [Zero E]
     [SMulWithZero 𝕜 E] {g : EuclideanSpace ℝ (Fin n) → 𝕜} {h : ℝ → E} (hg : HasCompactSupport g)
     (hh : HasCompactSupport h) :
@@ -79,8 +87,10 @@ namespace EuclideanSpace
 
 variable {n : ℕ} {p : ℝ≥0∞}
 
-/-- **The `Lᵖ` seminorm of a function of separated variables.** On `ℝⁿ⁺¹ = ℝ × ℝⁿ`, the `Lᵖ`
-seminorm of `y ↦ g(x) • h(t)` is the product of those of `h` and `g`, for every exponent. -/
+/-- *The $`L^p` seminorm of a function of separated variables.* On
+$`\mathbb{R}^{n+1} = \mathbb{R} \times \mathbb{R}^n`, the $`L^p` seminorm of
+$`y \mapsto g(x) \cdot h(t)` is the product of those of {lean}`h` and {lean}`g`, for every exponent.
+-/
 theorem eLpNorm_smul_comp_consEquivL_symm {𝕜 ε : Type*} [TopologicalSpace 𝕜]
     [ContinuousENorm 𝕜] [TopologicalSpace ε] [ContinuousENorm ε] [SMul 𝕜 ε] [ContinuousSMul 𝕜 ε]
     [ENormSMulClass 𝕜 ε] {g : EuclideanSpace ℝ (Fin n) → 𝕜} {h : ℝ → ε}
@@ -102,7 +112,7 @@ theorem eLpNorm_smul_comp_consEquivL_symm {𝕜 ε : Type*} [TopologicalSpace �
   -- The two integrands agree pointwise: `((t, x).swap).1 = x` and `((t, x).swap).2 = t`.
   rfl
 
-/-- The `lpNorm` form of `EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm`. -/
+/-- The {name}`lpNorm` form of {name}`EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm`. -/
 theorem lpNorm_smul_comp_consEquivL_symm {𝕜 E : Type*} [NormedAddCommGroup 𝕜]
     [NormedAddCommGroup E] [SMul 𝕜 E] [ContinuousSMul 𝕜 E] [ENormSMulClass 𝕜 E]
     {g : EuclideanSpace ℝ (Fin n) → 𝕜} {h : ℝ → E}
@@ -113,8 +123,8 @@ theorem lpNorm_smul_comp_consEquivL_symm {𝕜 E : Type*} [NormedAddCommGroup �
 
 end EuclideanSpace
 
-/-- The product `y ↦ g(x) • h(t)` of an `Lᵖ` function on `ℝⁿ` and an `Lᵖ` function on `ℝ` is an
-`Lᵖ` function on `ℝⁿ⁺¹`. -/
+/-- The product $`y \mapsto g(x) \cdot h(t)` of an $`L^p` function on $`\mathbb{R}^n` and an $`L^p`
+function on $`\mathbb{R}` is an $`L^p` function on $`\mathbb{R}^{n+1}`. -/
 theorem MeasureTheory.MemLp.smul_comp_consEquivL_symm {n : ℕ} {p : ℝ≥0∞} {𝕜 ε : Type*}
     [TopologicalSpace 𝕜] [ContinuousENorm 𝕜] [TopologicalSpace ε] [ContinuousENorm ε] [SMul 𝕜 ε]
     [ContinuousSMul 𝕜 ε] [ENormSMulClass 𝕜 ε] {g : EuclideanSpace ℝ (Fin n) → 𝕜} {h : ℝ → ε}
@@ -156,8 +166,8 @@ namespace EuclideanSpace
 
 variable {n : ℕ} {p : ℝ≥0∞}
 
-/-- On the cylinder `{y | x ∈ S}` over `S ⊆ ℝⁿ`, the function `y ↦ g(x) • h(t)` is the product
-`y ↦ (1_S g)(x) • h(t)`. -/
+/-- On the cylinder $`\{y \mid x \in S\}` over $`S \subseteq \mathbb{R}^n`, the function
+$`y \mapsto g(x) \cdot h(t)` is the product $`y \mapsto (1_S g)(x) \cdot h(t)`. -/
 theorem indicator_preimage_smul_comp_consEquivL_symm {𝕜 E : Type*} [Zero 𝕜] [Zero E]
     [SMulWithZero 𝕜 E] (S : Set (EuclideanSpace ℝ (Fin n))) (g : EuclideanSpace ℝ (Fin n) → 𝕜)
     (h : ℝ → E) :
@@ -171,9 +181,10 @@ theorem indicator_preimage_smul_comp_consEquivL_symm {𝕜 E : Type*} [Zero 𝕜
   · rw [indicator_of_notMem (show y ∉ (fun y => ((consEquivL ℝ n).symm y).2) ⁻¹' S from hy),
       indicator_of_notMem hy, zero_smul]
 
-/-- **The `Lᵖ` seminorm of a function of separated variables on a cylinder.** On the cylinder
-`{y | x ∈ S}` over a measurable `S ⊆ ℝⁿ`, the `Lᵖ` seminorm of `y ↦ g(x) • h(t)` is the product of
-those of `h` on `ℝ` and of `g` on `S`. -/
+/-- *The $`L^p` seminorm of a function of separated variables on a cylinder.* On the cylinder
+$`\{y \mid x \in S\}` over a measurable $`S \subseteq \mathbb{R}^n`, the $`L^p` seminorm of
+$`y \mapsto g(x) \cdot h(t)` is the product of those of {lean}`h` on $`\mathbb{R}` and of {lean}`g`
+on {lean}`S`. -/
 theorem eLpNorm_smul_comp_consEquivL_symm_restrict_preimage {𝕜 E : Type*} [NormedAddCommGroup 𝕜]
     [NormedAddCommGroup E] [SMulWithZero 𝕜 E] [ContinuousSMul 𝕜 E] [ENormSMulClass 𝕜 E]
     {S : Set (EuclideanSpace ℝ (Fin n))} (hS : MeasurableSet S) {g : EuclideanSpace ℝ (Fin n) → 𝕜}
@@ -189,7 +200,8 @@ theorem eLpNorm_smul_comp_consEquivL_symm_restrict_preimage {𝕜 E : Type*} [No
     ← eLpNorm_indicator_eq_eLpNorm_restrict hS.nullMeasurableSet]
   exact eLpNorm_smul_comp_consEquivL_symm ((aestronglyMeasurable_indicator_iff hS).2 hg) hh
 
-/-- The `lpNorm` form of `EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm_restrict_preimage`. -/
+/-- The {name}`lpNorm` form of
+{name}`EuclideanSpace.eLpNorm_smul_comp_consEquivL_symm_restrict_preimage`. -/
 theorem lpNorm_smul_comp_consEquivL_symm_restrict_preimage {𝕜 E : Type*} [NormedAddCommGroup 𝕜]
     [NormedAddCommGroup E] [SMulWithZero 𝕜 E] [ContinuousSMul 𝕜 E] [ENormSMulClass 𝕜 E]
     {S : Set (EuclideanSpace ℝ (Fin n))} (hS : MeasurableSet S) {g : EuclideanSpace ℝ (Fin n) → 𝕜}
@@ -203,8 +215,9 @@ theorem lpNorm_smul_comp_consEquivL_symm_restrict_preimage {𝕜 E : Type*} [Nor
 
 end EuclideanSpace
 
-/-- The product `y ↦ g(x) • h(t)` of an `Lᵖ` function on a measurable `S ⊆ ℝⁿ` and an `Lᵖ`
-function on `ℝ` is an `Lᵖ` function on the cylinder `{y | x ∈ S}` of `ℝⁿ⁺¹`. -/
+/-- The product $`y \mapsto g(x) \cdot h(t)` of an $`L^p` function on a measurable
+$`S \subseteq \mathbb{R}^n` and an $`L^p` function on $`\mathbb{R}` is an $`L^p` function on the
+cylinder $`\{y \mid x \in S\}` of $`\mathbb{R}^{n+1}`. -/
 theorem MeasureTheory.MemLp.smul_comp_consEquivL_symm_restrict_preimage {n : ℕ} {p : ℝ≥0∞}
     {𝕜 E : Type*} [NormedAddCommGroup 𝕜] [NormedAddCommGroup E] [SMulWithZero 𝕜 E]
     [ContinuousSMul 𝕜 E] [ENormSMulClass 𝕜 E] {S : Set (EuclideanSpace ℝ (Fin n))}
@@ -223,9 +236,9 @@ namespace EuclideanSpace
 
 variable {n : ℕ}
 
-/-- The integral over a ball `B(c, s)` of `ℝⁿ⁺¹` of a function of the last `n` coordinates is at
-most `2 s` times its integral over the ball `B(x_c, s)` of `ℝⁿ`, `x_c` the last `n` coordinates of
-`c`. -/
+/-- The integral over a ball $`B(c, s)` of $`\mathbb{R}^{n+1}` of a function of the last {lean}`n`
+coordinates is at most $`2 s` times its integral over the ball $`B(x_c, s)` of $`\mathbb{R}^n`,
+$`x_c` the last {lean}`n` coordinates of {lean}`c`. -/
 theorem setLIntegral_ball_comp_snd_consEquivL_symm_le {G : EuclideanSpace ℝ (Fin n) → ℝ≥0∞}
     (hG : AEMeasurable G) (c : EuclideanSpace ℝ (Fin (n + 1))) (s : ℝ) :
     ∫⁻ y in ball c s, G ((consEquivL ℝ n).symm y).2 ≤
@@ -249,8 +262,8 @@ theorem setLIntegral_ball_comp_snd_consEquivL_symm_le {G : EuclideanSpace ℝ (F
         simpa only [one_mul, lintegral_const, Measure.restrict_apply_univ, Real.volume_ball]
           using this
 
-/-- A ball `B(c, s)` of `ℝⁿ⁺¹` has volume at least `s` times that of the ball `B(x_c, s / 2)` of
-`ℝⁿ`, `x_c` the last `n` coordinates of `c`. -/
+/-- A ball $`B(c, s)` of $`\mathbb{R}^{n+1}` has volume at least {lean}`s` times that of the ball
+$`B(x_c, s / 2)` of $`\mathbb{R}^n`, $`x_c` the last {lean}`n` coordinates of {lean}`c`. -/
 theorem ofReal_mul_volume_ball_le_volume_ball (c : EuclideanSpace ℝ (Fin (n + 1))) {s : ℝ}
     (hs : 0 < s) :
     ENNReal.ofReal s * volume (ball ((consEquivL ℝ n).symm c).2 (s / 2)) ≤ volume (ball c s) := by
@@ -268,7 +281,8 @@ theorem ofReal_mul_volume_ball_le_volume_ball (c : EuclideanSpace ℝ (Fin (n + 
         measure_mono (hc ▸ ball_prod_ball_subset_preimage_consEquivL_ball w hs)
     _ = volume (ball c s) := hmp.measure_preimage_emb hemb _
 
-/-- The ball `B(x, s)` of `ℝⁿ` has `2ⁿ` times the volume of the ball `B(x, s / 2)`. -/
+/-- The ball $`B(x, s)` of $`\mathbb{R}^n` has $`2^n` times the volume of the ball $`B(x, s / 2)`.
+-/
 private theorem volume_ball_eq_two_pow_mul (x : EuclideanSpace ℝ (Fin n)) (s : ℝ) :
     volume (ball x s) = 2 ^ n * volume (ball x (s / 2)) := by
   have h := Measure.addHaar_ball_mul_of_pos (volume : Measure (EuclideanSpace ℝ (Fin n))) x
@@ -277,8 +291,8 @@ private theorem volume_ball_eq_two_pow_mul (x : EuclideanSpace ℝ (Fin n)) (s :
   rw [h, Measure.addHaar_ball_center volume x, finrank_euclideanSpace_fin,
     ENNReal.ofReal_pow zero_le_two, ENNReal.ofReal_ofNat]
 
-/-- The arithmetic of `EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`:
-`2 s I / (s V) = 2ⁿ⁺¹ (I / (2ⁿ V))` for `s > 0`. -/
+/-- The arithmetic of {forward}`EuclideanSpace.setLAverage_ball_comp_snd_consEquivL_symm_le`:
+$`2 s I / (s V) = 2^{n+1} (I / (2^n V))` for $`s > 0`. -/
 private theorem ofReal_two_mul_mul_div_ofReal_mul_eq {s : ℝ} (hs : 0 < s) (I V : ℝ≥0∞) :
     ENNReal.ofReal (2 * s) * I / (ENNReal.ofReal s * V) = 2 ^ (n + 1) * (I / (2 ^ n * V)) := by
   have hs0 : ENNReal.ofReal s ≠ 0 := (ENNReal.ofReal_pos.2 hs).ne'
@@ -292,9 +306,9 @@ private theorem ofReal_two_mul_mul_div_ofReal_mul_eq {s : ℝ} (hs : 0 < s) (I V
         ENNReal.mul_div_mul_left _ _ h2n h2n']
     _ = 2 ^ (n + 1) * (I / (2 ^ n * V)) := by simp only [div_eq_mul_inv]; ring
 
-/-- The average over a ball `B(c, s)` of `ℝⁿ⁺¹` of a function of the last `n` coordinates is at
-most `2ⁿ⁺¹` times its average over the ball `B(x_c, s)` of `ℝⁿ`, `x_c` the last `n` coordinates of
-`c`. -/
+/-- The average over a ball $`B(c, s)` of $`\mathbb{R}^{n+1}` of a function of the last {lean}`n`
+coordinates is at most $`2^{n+1}` times its average over the ball $`B(x_c, s)` of $`\mathbb{R}^n`,
+$`x_c` the last {lean}`n` coordinates of {lean}`c`. -/
 theorem setLAverage_ball_comp_snd_consEquivL_symm_le {G : EuclideanSpace ℝ (Fin n) → ℝ≥0∞}
     (hG : AEMeasurable G) (c : EuclideanSpace ℝ (Fin (n + 1))) (s : ℝ) :
     ⨍⁻ y in ball c s, G ((consEquivL ℝ n).symm y).2 ≤
@@ -309,8 +323,8 @@ theorem setLAverage_ball_comp_snd_consEquivL_symm_le {G : EuclideanSpace ℝ (Fi
 
 end EuclideanSpace
 
-/-- A function of the last `n` coordinates of `ℝⁿ⁺¹` is integrable on every ball when it is locally
-integrable on `ℝⁿ`. -/
+/-- A function of the last {lean}`n` coordinates of $`\mathbb{R}^{n+1}` is integrable on every ball
+when it is locally integrable on $`\mathbb{R}^n`. -/
 theorem MeasureTheory.LocallyIntegrable.integrableOn_ball_comp_snd_consEquivL_symm {n : ℕ}
     {F : Type*} [NormedAddCommGroup F] {f : EuclideanSpace ℝ (Fin n) → F}
     (hf : LocallyIntegrable f volume) (c : EuclideanSpace ℝ (Fin (n + 1))) (s : ℝ) :

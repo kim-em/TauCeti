@@ -11,20 +11,22 @@ public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import TauCeti.Algebra.Order.Group.Pointwise.Interval
 import TauCeti.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Haar measures of the positive affine group
 
-In the coordinates `(a, b)` of `TauCeti.AxB`, the right Haar measure is the product of
-multiplicative Haar measure `da / a` on the half-line and Lebesgue measure `db`. Left translation
-by `(a, b)` dilates the second factor by `a`, so weighting the product by the reciprocal of
+In the coordinates $`(a, b)` of {name}`TauCeti.AxB`, the right Haar measure is the product of
+multiplicative Haar measure $`da / a` on the half-line and Lebesgue measure $`db`. Left translation
+by $`(a, b)` dilates the second factor by $`a`, so weighting the product by the reciprocal of
 the first coordinate gives left Haar measure. Both measures give zero mass to the region
 where the first coordinate is nonpositive.
 
-We use the convention of `MeasureTheory.Measure.modularCharacter`. Pushing the left Haar
-measure forward by right multiplication by `(a, b)` multiplies it by `a`. This factor determines
+We use the convention of {name}`MeasureTheory.Measure.modularCharacter`. Pushing the left Haar
+measure forward by right multiplication by $`(a, b)` multiplies it by $`a`. This factor determines
 the normalization of translation operators on the corresponding function spaces.
 
-See Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, vol. 1,
+See Vilenkin and Klimyk, _Representation of Lie Groups and Special Functions_, vol. 1,
 §1.2.6 (1)–(3) and Example 5.
 -/
 
@@ -49,7 +51,7 @@ def axbLeftHaar : Measure (ℝ × ℝ) :=
 theorem axbLeftHaar_def :
     axbLeftHaar = axbRightHaar.withDensity fun p ↦ ENNReal.ofReal p.1⁻¹ := (rfl)
 
-/-- The right density in the half-plane is `1 / a`. -/
+/-- The right density in the half-plane is $`1 / a`. -/
 theorem axbRightHaar_eq_withDensity :
     axbRightHaar = (volume.restrict {p : ℝ × ℝ | 0 < p.1}).withDensity
       fun p ↦ ENNReal.ofReal p.1⁻¹ := by
@@ -57,7 +59,7 @@ theorem axbRightHaar_eq_withDensity :
     Measure.restrict_prod_eq_prod_univ, ← Measure.volume_eq_prod]
   simp [Set.prod_univ, preimage]
 
-/-- The left density in the half-plane is `1 / a²`. -/
+/-- The left density in the half-plane is $`1 / a^2`. -/
 theorem axbLeftHaar_eq_withDensity :
     axbLeftHaar = (volume.restrict {p : ℝ × ℝ | 0 < p.1}).withDensity
       fun p ↦ ENNReal.ofReal (p.1 ^ 2)⁻¹ := by
@@ -72,7 +74,7 @@ instance : SigmaFinite axbLeftHaar := by rw [axbLeftHaar_def]; infer_instance
 
 variable {a : ℝ}
 
-/-- Right translation by `(a, b)` preserves right Haar measure `da db / a`. -/
+/-- Right translation by $`(a, b)` preserves right Haar measure $`da\, db / a`. -/
 theorem map_mul_right_axbRightHaar (ha : 0 < a) (b : ℝ) :
     axbRightHaar.map (fun p ↦ (p.1 * a, p.1 * b + p.2)) = axbRightHaar := by
   have h : MeasurePreserving (· * a) multHaar multHaar :=
@@ -81,7 +83,7 @@ theorem map_mul_right_axbRightHaar (ha : 0 < a) (b : ℝ) :
   exact (h.skew_product (g := fun x y ↦ x * b + y) (by unfold Function.uncurry; fun_prop)
     (ae_of_all _ fun x ↦ map_add_left_eq_self volume (x * b))).map_eq
 
-/-- Pushing right Haar measure forward by left translation scales it by `1 / a`. -/
+/-- Pushing right Haar measure forward by left translation scales it by $`1 / a`. -/
 theorem map_mul_left_axbRightHaar (ha : 0 < a) (b : ℝ) :
     axbRightHaar.map (fun p ↦ (a * p.1, a * p.2 + b)) = ENNReal.ofReal a⁻¹ • axbRightHaar := by
   have h : MeasurePreserving (a * ·) multHaar multHaar :=
@@ -91,7 +93,7 @@ theorem map_mul_left_axbRightHaar (ha : 0 < a) (b : ℝ) :
   rw [axbRightHaar_def, ← Measure.prod_smul_right]
   exact (h.prod h').map_eq
 
-/-- Both translations dilate the first coordinate by `a`, contributing the same correction
+/-- Both translations dilate the first coordinate by {lean}`a`, contributing the same correction
 to the pushforward when passing from right to left Haar measure. -/
 private theorem map_axbLeftHaar (ha : 0 < a) {f : ℝ × ℝ → ℝ × ℝ} (hf : Measurable f)
     (hfst : ∀ p, (f p).1 = a * p.1) :
@@ -104,21 +106,21 @@ private theorem map_axbLeftHaar (ha : 0 < a) {f : ℝ × ℝ → ℝ × ℝ} (hf
   simp only [Pi.smul_apply, smul_eq_mul, Function.comp_apply, hfst,
     ← ENNReal.ofReal_mul ha.le, mul_inv, mul_inv_cancel_left₀ ha.ne']
 
-/-- Left translation preserves `da db / a²`. -/
+/-- Left translation preserves $`da db / a^2`. -/
 theorem map_mul_left_axbLeftHaar (ha : 0 < a) (b : ℝ) :
     axbLeftHaar.map (fun p ↦ (a * p.1, a * p.2 + b)) = axbLeftHaar := by
   rw [map_axbLeftHaar ha (by fun_prop) (fun _ ↦ rfl), map_mul_left_axbRightHaar ha,
     withDensity_smul_measure, smul_smul, ← ENNReal.ofReal_mul ha.le, mul_inv_cancel₀ ha.ne',
     ENNReal.ofReal_one, one_smul, axbLeftHaar_def]
 
-/-- Pushing left Haar measure forward by right translation scales it by `a`. -/
+/-- Pushing left Haar measure forward by right translation scales it by {lean}`a`. -/
 theorem map_mul_right_axbLeftHaar (ha : 0 < a) (b : ℝ) :
     axbLeftHaar.map (fun p ↦ (p.1 * a, p.1 * b + p.2)) = ENNReal.ofReal a • axbLeftHaar := by
   rw [map_axbLeftHaar ha (by fun_prop) (fun p ↦ mul_comm p.1 a), map_mul_right_axbRightHaar ha,
     axbLeftHaar_def]
 
-/-- Left Haar mass of a rectangle. In particular, `[1, 2] × [0, 1]` has mass `1/2`,
-whereas its right translate by `(2, 0)` has mass `1/4`. -/
+/-- Left Haar mass of a rectangle. In particular, $`[1, 2] \times [0, 1]` has mass $`1/2`,
+whereas its right translate by $`(2, 0)` has mass $`1/4`. -/
 theorem axbLeftHaar_Icc_prod {c : ℝ} (ha : 0 < a) (hc : 0 < c) (s : Set ℝ) :
     axbLeftHaar (Icc a c ×ˢ s) = ENNReal.ofReal (a⁻¹ - c⁻¹) * volume s := by
   have h : MeasurePreserving Inv.inv multHaar multHaar := ⟨measurable_inv, map_multHaar_inv⟩
@@ -163,8 +165,8 @@ theorem map_mul_left_axbRightHaar_eq_self_iff (ha : 0 < a) (b : ℝ) :
     rw [map_mul_left_axbRightHaar one_pos]
     simp
 
-/-- Left translation preserves `da db / a²` and right translation preserves `da db / a`.
-Right translation by `(a, b)` changes the left measure whenever `a ≠ 1`. -/
+/-- Left translation preserves $`da db / a^2` and right translation preserves $`da\, db / a`.
+Right translation by $`(a, b)` changes the left measure whenever $`a \ne 1`. -/
 theorem axb_haar :
     (∀ a b : ℝ, 0 < a →
       Measure.map (fun p : ℝ × ℝ ↦ (a * p.1, a * p.2 + b)) axbLeftHaar = axbLeftHaar) ∧
@@ -182,7 +184,7 @@ instance : MeasurableSpace AxB := borel AxB
 
 instance : BorelSpace AxB := ⟨rfl⟩
 
-/-- The left Haar normalization `da db / a²` on the positive affine group. -/
+/-- The left Haar normalization $`da db / a^2` on the positive affine group. -/
 instance : MeasureSpace AxB :=
   ⟨(volume.comap coords).withDensity fun g ↦ ENNReal.ofReal (g.a ^ 2)⁻¹⟩
 
@@ -238,7 +240,7 @@ theorem coe_modularCharacter (g : AxB) : (Measure.modularCharacter g : ℝ) = g.
   rw [modularCharacter_apply, Measure.modularCharacterFun_eq_haarScalarFactor volume]
   simp [hmap, g.a_pos.le]
 
-/-- Inversion carries the left normalization to precisely `da db / a` in coordinates. -/
+/-- Inversion carries the left normalization to precisely $`da\, db / a` in coordinates. -/
 theorem map_coords_inv_volume : (volume : Measure AxB).inv.map coords = axbRightHaar := by
   have h : (fun g : AxB ↦ (Measure.modularCharacter g : ℝ≥0∞)) =
       (fun p : ℝ × ℝ ↦ ENNReal.ofReal p.1) ∘ coords := by

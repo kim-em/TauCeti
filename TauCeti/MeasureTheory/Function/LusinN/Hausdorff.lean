@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.Topology.EMetricSpace.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Lusin's property (N) for normalized Hausdorff measure
 
@@ -21,7 +23,7 @@ public section
 open MeasureTheory MeasureTheory.Measure Set TauCeti
 
 /-- A locally Lipschitz map has property (N) for normalized Hausdorff measure of
-dimension `d`, even if the ambient space is not separable. -/
+dimension {lean}`d`, even if the ambient space is not separable. -/
 theorem LocallyLipschitzOn.hasLusinN_euclideanHausdorffMeasure {X Y : Type*}
     [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
     [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {s : Set X} {f : X → Y}

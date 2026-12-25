@@ -8,25 +8,29 @@ module
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong measurability for the counting measure
 
 Only the empty set is null for the counting measure, so almost-everywhere strong measurability is
-strong measurability (`MeasureTheory.aestronglyMeasurable_count_iff`). On a discrete measurable
-space every function is measurable, so for a pseudo-metrizable codomain this is separability of the
-range (`MeasureTheory.aestronglyMeasurable_count_iff_isSeparable_range`).
+strong measurability ({forward}`MeasureTheory.aestronglyMeasurable_count_iff`). On a discrete
+measurable space every function is measurable, so for a pseudo-metrizable codomain this is
+separability of the range
+({forward}`MeasureTheory.aestronglyMeasurable_count_iff_isSeparable_range`).
 
 ## Main results
 
-* `MeasureTheory.aestronglyMeasurable_count_iff`: for the counting measure, a.e. strong
+* {forward}`MeasureTheory.aestronglyMeasurable_count_iff`: for the counting measure, a.e. strong
   measurability is strong measurability.
-* `MeasureTheory.aestronglyMeasurable_count_iff_isSeparable_range`: on a discrete measurable space
-  and for a pseudo-metrizable codomain, it is separability of the range.
+* {forward}`MeasureTheory.aestronglyMeasurable_count_iff_isSeparable_range`: on a discrete
+  measurable space and for a pseudo-metrizable codomain, it is separability of the range.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces*, Vol. I, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces_, Vol. I, Springer,
   2016, Section 1.1 (strong measurability and separable range).
 -/
 

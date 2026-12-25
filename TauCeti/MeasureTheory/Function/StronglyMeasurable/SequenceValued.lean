@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strong measurability of `ℓᵖ`-valued functions for finite `p`
+# Strong measurability of $`\mathcal{l}^p`-valued functions for finite $`p`
 
-For a countable index type and a finite exponent `1 ≤ p < ∞`, a function with values in `ℓᵖ` is
-almost everywhere strongly measurable exactly when each of its coordinates is
-(`MeasureTheory.aestronglyMeasurable_lp_iff`). Every element of `ℓᵖ` is the sum of its
-coordinates placed at their indices, so the function is the pointwise limit of its finite
+For a countable index type and a finite exponent $`1 \le p < \infty`, a function with values in
+$`\mathcal{l}^p` is almost everywhere strongly measurable exactly when each of its coordinates is
+({forward}`MeasureTheory.aestronglyMeasurable_lp_iff`). Every element of $`\mathcal{l}^p` is the sum
+of its coordinates placed at their indices, so the function is the pointwise limit of its finite
 truncations, each of which is a finite sum of almost everywhere strongly measurable functions.
 
-The finiteness of `p` matters: `ℓ^∞` is not separable, and a function with values in it whose
-coordinates are all strongly measurable need not be strongly measurable
-(see `TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt` for a sufficient condition).
+The finiteness of $`p` matters: $`\mathcal{l}^{\infty}` is not separable, and a function with values
+in it whose coordinates are all strongly measurable need not be strongly measurable (see
+{name (scope := "TauCeti.MeasureTheory.Function.StronglyMeasurable.LpInfty")}`TauCeti.stronglyMeasurable_lp_infty_of_forall_dist_lt`
+for a sufficient condition).
 -/
 
 public section
@@ -32,8 +36,9 @@ namespace MeasureTheory
 variable {α ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] {m : MeasurableSpace α}
   {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- For a countable index type and a finite exponent `1 ≤ p < ∞`, a function with values in `ℓᵖ`
-is almost everywhere strongly measurable if and only if each of its coordinates is. -/
+/-- For a countable index type and a finite exponent $`1 \le p < \infty`, a function with values in
+$`\mathcal{l}^p` is almost everywhere strongly measurable if and only if each of its coordinates is.
+-/
 theorem aestronglyMeasurable_lp_iff [Countable ι] (hp : p ≠ ∞) {v : α → lp E p} :
     AEStronglyMeasurable v μ ↔ ∀ i, AEStronglyMeasurable (fun x ↦ v x i) μ := by
   classical

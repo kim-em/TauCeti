@@ -18,49 +18,60 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominated convergence in `Lᵖ`
+# Dominated convergence in $`L^p`
 
-For a finite exponent `q`, if the functions `f n` converge to `g` almost everywhere
-and the errors `‖f n - g‖ₑ` are eventually dominated by a fixed nonnegative multiple of the
-enorm of a `MemLp` function, then `f n → g` in the `Lᵖ` seminorm. In particular, this applies
-when truncating a function by cutoffs that are eventually `1` on every bounded set.
-The dominating function's codomain only needs a topology and an extended norm.
-In `Lp`, functions dominated by the norm of their almost everywhere limit converge to it.
+For a finite exponent $`q`, if the functions $`f(n)` converge to $`g` almost everywhere and the
+errors $`\|f(n) - g\|_{e}` are eventually dominated by a fixed nonnegative multiple of the enorm of
+a {name (full := MeasureTheory.MemLp)}`MemLp` function, then $`f n \to g` in the $`L^p` seminorm. In
+particular, this applies when truncating a function by cutoffs that are eventually $`1` on every
+bounded set. The dominating function's codomain only needs a topology and an extended norm. In
+{name (full := MeasureTheory.Lp)}`Lp`, functions dominated by the norm of their almost everywhere
+limit converge to it.
 
-The file also records the reverse Fatou lemma for `Lᵖ` seminorms over sets: the `Lᵖ` seminorms of
-a function over measurable sets `s n` have limit superior at most its `Lᵖ` seminorm over
-`limsup s n`, the set of points lying in infinitely many `s n`.
-The results on `Lᵖ` seminorms over sets only need a topology and an extended norm on the codomain.
+The file also records the reverse Fatou lemma for $`L^p` seminorms over sets: the $`L^p` seminorms
+of a function over measurable sets $`s(n)` have limit superior at most its $`L^p` seminorm over
+$`\limsup(s, n)`, the set of points lying in infinitely many $`s(n)`. The results on $`L^p`
+seminorms over sets only need a topology and an extended norm on the codomain.
 
 ## Main declarations
 
-* `TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`: the convergence `eLpNorm (f n - g) q m → 0`.
-* `TauCeti.tendsto_eLpNorm_smul_sub_of_ae_tendsto_one`: uniformly bounded scalar multipliers
-  `c n` tending to `1` almost everywhere give `c n • f → f` in `Lᵖ` for `f ∈ Lᵖ`.
-* `TauCeti.ae_norm_le_of_ae_tendsto`: an almost everywhere bound passes to almost everywhere
-  limits.
-* `TauCeti.ae_norm_sub_le_of_ae_tendsto`: functions bounded by `C` almost everywhere are within
-  `C + C` of their almost everywhere limit.
-* `TauCeti.tendsto_eLpNorm_sub_of_ae_norm_le`: on a finite measure space, a uniformly essentially
-  bounded sequence that converges almost everywhere converges in every finite `Lᵖ` seminorm.
-* `ContinuousLinearMap.tendsto_eLpNorm_apply_sub_apply_of_ae_tendsto`: on a finite measure, if
-  bounded multipliers `Mₙ` converge almost everywhere to `M₀` and the `vₙ` are bounded in `Lᵖ`, then
-  `B (Mₙ - M₀) vₙ → 0` in `L^r` for `1 / r = 1 / q + 1 / p`, `q < ∞`.
-* `TauCeti.tendsto_toLp_of_ae_tendsto_of_norm_le`: if `uₙ → u` almost everywhere with
-  `‖uₙ‖ ≤ ‖u‖`, then the `Lp` classes of `uₙ` converge to any representative of `u`.
-* `TauCeti.tendsto_eLpNorm_restrict_of_ae_eventually_notMem`: for a finite exponent, the `Lᵖ`
-  norms of a function over sets that almost every point eventually leaves tend to zero.
-* `TauCeti.tendsto_eLpNorm_restrict_Ioo`: for a finite exponent, the `Lᵖ` norm of a function on
-  the unit interval `(t, t + 1)` tends to zero as `t` tends to infinity in either direction.
-* `TauCeti.tendsto_eLpNorm_restrict_closedBall`: for a finite exponent and a measure vanishing on
-  points, the `Lᵖ` norm of a function on the closed ball of radius `r` about a point tends to zero
-  with `r`.
-* `TauCeti.tendsto_eLpNorm_restrict_compl_ball`: for a finite exponent, the `Lᵖ` norm of a function
-  in `Lᵖ` outside the ball of radius `r` about a point tends to zero as `r → ∞`.
-* `TauCeti.limsup_eLpNorm_restrict_le`: `limsup ‖g‖_{Lᵖ(s n)} ≤ ‖g‖_{Lᵖ(limsup s n)}` for
-  `p < ∞` when the `s n` lie in a set `t` with `g ∈ Lᵖ(t)`.
+* {forward}`TauCeti.tendsto_eLpNorm_sub_of_ae_tendsto`: the convergence
+  $`\operatorname{eLpNorm}(f(n) - g, q, m) \to 0`.
+* {forward}`TauCeti.tendsto_eLpNorm_smul_sub_of_ae_tendsto_one`: uniformly bounded scalar
+  multipliers $`c(n)` tending to $`1` almost everywhere give $`c n \cdot f \to f` in $`L^p` for
+  $`f \in L^p`.
+* {forward}`TauCeti.ae_norm_le_of_ae_tendsto`: an almost everywhere bound passes to almost
+  everywhere limits.
+* {forward}`TauCeti.ae_norm_sub_le_of_ae_tendsto`: functions bounded by $`C` almost everywhere are
+  within $`C + C` of their almost everywhere limit.
+* {forward}`TauCeti.tendsto_eLpNorm_sub_of_ae_norm_le`: on a finite measure space, a uniformly
+  essentially bounded sequence that converges almost everywhere converges in every finite $`L^p`
+  seminorm.
+* {forward}`ContinuousLinearMap.tendsto_eLpNorm_apply_sub_apply_of_ae_tendsto`: on a finite measure,
+  if bounded multipliers $`M_n` converge almost everywhere to $`M_0` and the $`v_n` are bounded in
+  $`L^p`, then $`B (M_n - M_0) v_n \to 0` in $`L^r` for $`1 / r = 1 / q + 1 / p`, $`q < \infty`.
+* {forward}`TauCeti.tendsto_toLp_of_ae_tendsto_of_norm_le`: if $`u_n \to u` almost everywhere with
+  $`\|u_n\| \le \|u\|`, then the {name (full := MeasureTheory.Lp)}`Lp` classes of $`u_n` converge to
+  any representative of $`u`.
+* {forward}`TauCeti.tendsto_eLpNorm_restrict_of_ae_eventually_notMem`: for a finite exponent, the
+  $`L^p` norms of a function over sets that almost every point eventually leaves tend to zero.
+* {forward}`TauCeti.tendsto_eLpNorm_restrict_Ioo`: for a finite exponent, the $`L^p` norm of a
+  function on the unit interval $`(t, t + 1)` tends to zero as $`t` tends to infinity in either
+  direction.
+* {forward}`TauCeti.tendsto_eLpNorm_restrict_closedBall`: for a finite exponent and a measure
+  vanishing on points, the $`L^p` norm of a function on the closed ball of radius $`r` about a point
+  tends to zero with $`r`.
+* {forward}`TauCeti.tendsto_eLpNorm_restrict_compl_ball`: for a finite exponent, the $`L^p` norm of
+  a function in $`L^p` outside the ball of radius $`r` about a point tends to zero as
+  $`r \to \infty`.
+* {forward}`TauCeti.limsup_eLpNorm_restrict_le`:
+  $`\limsup \|g\|_{L^p(s n)} \le \|g\|_{L^p(\limsup s n)}` for $`p < \infty` when the $`s(n)` lie in
+  a set $`t` with $`g \in L^p(t)`.
 -/
 
 public section
@@ -70,14 +81,14 @@ namespace TauCeti
 open Filter MeasureTheory
 open scoped NNReal ENNReal Topology
 
-/-- **Dominated convergence in `Lᵖ`.** For a finite exponent, if `f n` converges to `g` at almost
-every point and `‖f n - g‖ₑ` is eventually dominated by a fixed nonnegative multiple of the enorm
-of a `MemLp` function, then `f n → g` in the `Lᵖ` seminorm.
-The dominating function may take values in any topological space with an extended norm.
-Both the measurability of `f n` and the domination are only needed eventually along `l`, and `g`
-is not assumed to be measurable: if `l ≠ ⊥`, it is the a.e. limit of a sequence `f (u k)` of
-a.e. strongly measurable terms, hence a.e. strongly measurable itself, while for `l = ⊥` the
-conclusion holds trivially. -/
+/-- *Dominated convergence in $`L^p`.* For a finite exponent, if $`f(n)` converges to {lean}`g` at
+almost every point and $`\|f(n) - g\|_{e}` is eventually dominated by a fixed nonnegative multiple
+of the enorm of a {name}`MemLp` function, then $`f n \to g` in the $`L^p` seminorm. The dominating
+function may take values in any topological space with an extended norm. Both the measurability of
+$`f(n)` and the domination are only needed eventually along {lean}`l`, and {lean}`g` is not assumed
+to be measurable: if $`l \ne \bot`, it is the a.e. limit of a sequence $`f(u(k))` of a.e. strongly
+measurable terms, hence a.e. strongly measurable itself, while for $`l = \bot` the conclusion holds
+trivially. -/
 theorem tendsto_eLpNorm_sub_of_ae_tendsto {α ι F G : Type*} [MeasurableSpace α]
     {m : Measure α} [SeminormedAddGroup F] [IsTopologicalAddGroup F]
     [TopologicalSpace G] [ENorm G]
@@ -115,11 +126,11 @@ theorem tendsto_eLpNorm_sub_of_ae_tendsto {α ι F G : Type*} [MeasurableSpace �
   simpa only [ENNReal.zero_rpow_of_pos (one_div_pos.2 hr)] using
     hlint.ennrpow_const (1 / q.toReal)
 
-/-- **Multipliers tending to one.** For a finite exponent `q` and `f ∈ Lᵖ`, if the scalar
-functions `c n` are eventually almost everywhere strongly measurable and almost everywhere bounded
-by a constant `C`, and `c n → 1` almost everywhere, then `c n • f → f` in the `Lᵖ` seminorm. The
-errors `‖c n • f - f‖ₑ` are dominated by `(C + 1) ‖f‖ₑ`
-(`TauCeti.eNorm_smul_sub_self_le`). -/
+/-- *Multipliers tending to one.* For a finite exponent {lean}`q` and $`f \in L^p`, if the scalar
+functions $`c(n)` are eventually almost everywhere strongly measurable and almost everywhere bounded
+by a constant {lean}`C`, and $`c n \to 1` almost everywhere, then $`c n \cdot f \to f` in the $`L^p`
+seminorm. The errors $`\|c(n) \cdot f - f\|_{e}` are dominated by $`(C + 1) \|f\|_{e}`
+({name}`TauCeti.eNorm_smul_sub_self_le`). -/
 theorem tendsto_eLpNorm_smul_sub_of_ae_tendsto_one {α ι 𝕜 F : Type*} [MeasurableSpace α]
     {m : Measure α} [NormedField 𝕜] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     {l : Filter ι} [l.IsCountablyGenerated] {q : ℝ≥0∞} (hq : q ≠ ∞) {f : α → F}
@@ -133,8 +144,8 @@ theorem tendsto_eLpNorm_smul_sub_of_ae_tendsto_one {α ι 𝕜 F : Type*} [Measu
   rw [ENNReal.coe_add, ENNReal.coe_one, ← ofReal_norm]
   exact add_le_add_left (ENNReal.ofReal_le_ofReal hx) 1
 
-/-- An almost everywhere limit of functions bounded almost everywhere by `C` is bounded almost
-everywhere by `C`. -/
+/-- An almost everywhere limit of functions bounded almost everywhere by {lean}`C` is bounded almost
+everywhere by {lean}`C`. -/
 theorem ae_norm_le_of_ae_tendsto {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [SeminormedAddGroup E] {M : ℕ → α → E} {M₀ : α → E} {C : ℝ}
     (hMC : ∀ n, ∀ᵐ x ∂μ, ‖M n x‖ ≤ C)
@@ -143,7 +154,7 @@ theorem ae_norm_le_of_ae_tendsto {α E : Type*} [MeasurableSpace α] {μ : Measu
   filter_upwards [hlim, ae_all_iff.2 hMC] with x hx hxC
   exact le_of_tendsto' hx.norm hxC
 
-/-- Functions bounded almost everywhere by `C` lie within `C + C` of their almost everywhere
+/-- Functions bounded almost everywhere by {lean}`C` lie within $`C + C` of their almost everywhere
 limit. -/
 theorem ae_norm_sub_le_of_ae_tendsto {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [SeminormedAddGroup E] {M : ℕ → α → E} {M₀ : α → E} {C : ℝ}
@@ -154,7 +165,7 @@ theorem ae_norm_sub_le_of_ae_tendsto {α E : Type*} [MeasurableSpace α] {μ : M
   exact (norm_sub_le _ _).trans (add_le_add hx hx₀)
 
 /-- On a finite measure space, a uniformly essentially bounded sequence that converges almost
-everywhere converges in every finite `Lᵖ` seminorm. -/
+everywhere converges in every finite $`L^p` seminorm. -/
 theorem tendsto_eLpNorm_sub_of_ae_norm_le {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsFiniteMeasure μ] [SeminormedAddGroup E] [IsTopologicalAddGroup E]
     {M : ℕ → α → E} {M₀ : α → E} {C : ℝ} {q : ℝ≥0∞} (hq : q ≠ ∞)
@@ -173,15 +184,16 @@ namespace ContinuousLinearMap
 open Filter MeasureTheory TauCeti
 open scoped NNReal ENNReal Topology
 
-/-- **Bounded multipliers converging almost everywhere, against `Lᵖ`-bounded sequences.** Let
-`μ` be finite, let `B` be a bounded bilinear map, and let `q`, `p`, `r` satisfy
-`1 / r = 1 / q + 1 / p` with `q` finite. If `Mₙ → M₀` almost everywhere with `‖Mₙ‖ ≤ C`, and the
-`vₙ` are bounded in `Lᵖ(μ)`, then `B (Mₙ - M₀) vₙ → 0` in `L^r(μ)`.
+/-- *Bounded multipliers converging almost everywhere, against $`L^p`-bounded sequences.* Let
+{lean}`μ` be finite, let {lean}`B` be a bounded bilinear map, and let {lean}`q`, {lean}`p`,
+{lean}`r` satisfy $`1 / r = 1 / q + 1 / p` with {lean}`q` finite. If $`M_n \to M_0` almost
+everywhere with $`\|M_n\| \le C`, and the $`v_n` are bounded in $`L^p(\mu)`, then
+$`B (M_n - M_0) v_n \to 0` in $`L^r(\mu)`.
 
-No convergence of the `vₙ` is assumed: by dominated convergence `Mₙ - M₀ → 0` in `L^q`, and
-Hölder's inequality bounds `‖B (Mₙ - M₀) vₙ‖_r` by `‖B‖ ‖Mₙ - M₀‖_q ‖vₙ‖_p`. With `r = 1`, this is
-how a product of coefficients converging almost everywhere with weakly converging functions, such
-as the second derivatives of solutions, passes to the limit. -/
+No convergence of the $`v_n` is assumed: by dominated convergence $`M_n - M_0 \to 0` in $`L^q`, and
+Hölder's inequality bounds $`\|B (M_n - M_0) v_n\|_r` by $`\|B\| \|M_n - M_0\|_q \|v_n\|_p`. With
+$`r = 1`, this is how a product of coefficients converging almost everywhere with weakly converging
+functions, such as the second derivatives of solutions, passes to the limit. -/
 theorem tendsto_eLpNorm_apply_sub_apply_of_ae_tendsto {α 𝕜 E F G : Type*} [MeasurableSpace α]
     {μ : Measure α} [IsFiniteMeasure μ] [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G]
@@ -213,9 +225,10 @@ namespace TauCeti
 open Filter MeasureTheory
 open scoped NNReal ENNReal Topology
 
-/-- **Dominated convergence in `Lp`.** For a finite exponent `p ≥ 1`, if `uₙ → u` almost
-everywhere with `‖uₙ‖ ≤ ‖u‖` almost everywhere, and `v ∈ Lp` is a representative of `u`, then the
-`Lp` classes of the `uₙ` converge to `v`. -/
+/-- *Dominated convergence in {name}`Lp`.* For a finite exponent $`p \ge 1`, if $`u_n \to u` almost
+everywhere with $`\|u_n\| \le \|u\|` almost everywhere, and {lean}`v` in
+{name (full := MeasureTheory.Lp)}`Lp` is a representative of {lean}`u`, then the {name}`Lp` classes
+of the $`u_n` converge to {lean}`v`. -/
 theorem tendsto_toLp_of_ae_tendsto_of_norm_le {α ι E : Type*} [MeasurableSpace α]
     {μ : Measure α} [NormedAddCommGroup E] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {l : Filter ι} [l.IsCountablyGenerated] {us : ι → α → E} (hus : ∀ n, MemLp (us n) p μ)
@@ -233,9 +246,10 @@ theorem tendsto_toLp_of_ae_tendsto_of_norm_le {α ι E : Type*} [MeasurableSpace
       gcongr
       exact eNorm_le_iff_norm_le.2 hx
 
-/-- For `0 < q < ∞` and `g ∈ Lᵖ(μ)`, one measurable function `h` with finite integral computes
-every restricted seminorm: `eLpNorm g q (μ.restrict s) = (∫⁻ x in s, h x ∂μ) ^ (1 / q.toReal)`
-for each null measurable set `s`. It is a measurable minorant of `‖g‖ₑ ^ q` with the same set
+/-- For $`0 < q < \infty` and $`g \in L^p(\mu)`, one measurable function $`h` with finite integral
+computes every restricted seminorm:
+{lean}`∀ (h : α → ℝ≥0∞) (s : Set α), eLpNorm g q (μ.restrict s) = (∫⁻ x in s, h x ∂μ) ^ (1 / q.toReal)`
+for each null measurable set $`s`. It is a measurable minorant of $`\|g\|_{e}^{q}` with the same set
 integrals, so no measurability or continuity of the extended norm on the codomain is needed. -/
 private theorem exists_measurable_eLpNorm_restrict_eq {α F : Type*} [MeasurableSpace α]
     {μ : Measure α} [TopologicalSpace F] [ENorm F] {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞)
@@ -250,10 +264,10 @@ private theorem exists_measurable_eLpNorm_restrict_eq {α F : Type*} [Measurable
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hq hg.aestronglyMeasurable.restrict,
     ← Measure.restrict_congr_set hs.toMeasurable_ae_eq, heq _ (measurableSet_toMeasurable _ _)]
 
-/-- For a finite exponent `q`, the `Lᵖ` seminorms of `g` over sets `s i` tend to zero along `l`
-when almost every point eventually lies outside the sets `s i`. The sets only need to be null
-measurable eventually along `l`, and `g` may take values in any topological space with an
-extended norm. -/
+/-- For a finite exponent {lean}`q`, the $`L^p` seminorms of {lean}`g` over sets $`s(i)` tend to
+zero along {lean}`l` when almost every point eventually lies outside the sets $`s(i)`. The sets only
+need to be null measurable eventually along {lean}`l`, and {lean}`g` may take values in any
+topological space with an extended norm. -/
 theorem tendsto_eLpNorm_restrict_of_ae_eventually_notMem {α ι F : Type*} [MeasurableSpace α]
     {μ : Measure α} [TopologicalSpace F] [ENorm F] {l : Filter ι} [l.IsCountablyGenerated]
     {q : ℝ≥0∞} (hq : q ≠ ∞) {g : α → F} (hg : MemLp g q μ) {s : ι → Set α}
@@ -275,8 +289,8 @@ theorem tendsto_eLpNorm_restrict_of_ae_eventually_notMem {α ι F : Type*} [Meas
   dsimp only
   rw [heq _ hi, lintegral_indicator₀ hi]
 
-/-- For a finite exponent `q`, the `Lᵖ` norm of a function on the unit interval `(t, t + 1)`
-tends to zero as `t` tends to infinity in either direction. -/
+/-- For a finite exponent {lean}`q`, the $`L^p` norm of a function on the unit interval
+$`(t, t + 1)` tends to zero as $`t` tends to infinity in either direction. -/
 theorem tendsto_eLpNorm_restrict_Ioo {F : Type*} [TopologicalSpace F] [ENorm F] {μ : Measure ℝ}
     {q : ℝ≥0∞} (hq : q ≠ ∞) {g : ℝ → F} (hg : MemLp g q μ) :
     Tendsto (fun t ↦ eLpNorm g q (μ.restrict (Set.Ioo t (t + 1)))) (cocompact ℝ) (𝓝 0) :=
@@ -287,9 +301,9 @@ theorem tendsto_eLpNorm_restrict_Ioo {F : Type*} [TopologicalSpace F] [ENorm F] 
       (isCompact_Icc (a := x - 1) (b := x)).compl_mem_cocompact
       fun t ht hx ↦ ht ⟨by linarith [hx.2], hx.1.le⟩)
 
-/-- For a finite exponent `q` and a measure vanishing on points, the `Lᵖ` norm of a function on the
-closed ball of radius `r` about a point tends to zero as `r → 0`: off the centre, a point leaves
-the ball once `r` is below its distance to the centre. -/
+/-- For a finite exponent {lean}`q` and a measure vanishing on points, the $`L^p` norm of a function
+on the closed ball of radius $`r` about a point tends to zero as $`r \to 0`: off the centre, a point
+leaves the ball once $`r` is below its distance to the centre. -/
 theorem tendsto_eLpNorm_restrict_closedBall {α F : Type*} [MetricSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] {μ : Measure α} [NullSingletonClass μ] [TopologicalSpace F]
     [ENorm F] {q : ℝ≥0∞} (hq : q ≠ ∞) {g : α → F} (hg : MemLp g q μ) (x : α) :
@@ -304,9 +318,9 @@ theorem tendsto_eLpNorm_restrict_closedBall {α F : Type*} [MetricSpace α] [Mea
   filter_upwards [gt_mem_nhds (dist_pos.2 hy)] with r hr
   exact fun h ↦ not_le.2 hr (Metric.mem_closedBall.1 h)
 
-/-- For a finite exponent `q` and a function `g` in `L^q(μ)`, the `L^q` norm of `g` outside the
-ball of radius `r` about a point tends to zero as `r → ∞`: every point lies in the ball once `r`
-exceeds its distance to the centre. -/
+/-- For a finite exponent {lean}`q` and a function {lean}`g` in $`L^q(\mu)`, the $`L^q` norm of
+{lean}`g` outside the ball of radius $`r` about a point tends to zero as $`r \to \infty`: every
+point lies in the ball once $`r` exceeds its distance to the centre. -/
 theorem tendsto_eLpNorm_restrict_compl_ball {α F : Type*} [PseudoMetricSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] {μ : Measure α} [TopologicalSpace F] [ENorm F] {q : ℝ≥0∞}
     (hq : q ≠ ∞) {g : α → F} (hg : MemLp g q μ) (x : α) :
@@ -316,9 +330,10 @@ theorem tendsto_eLpNorm_restrict_compl_ball {α F : Type*} [PseudoMetricSpace α
     (.of_forall fun y ↦ (eventually_gt_atTop (dist y x)).mono fun _ hr ↦
       Set.notMem_compl_iff.2 (Metric.mem_ball.2 hr))
 
-/-- **The reverse Fatou lemma for `Lᵖ` seminorms over sets.** Let `p < ∞`, let the sets `s n`
-be measurable and contained in `t`, and let `g ∈ Lᵖ(t)`. Then the limit superior of the `Lᵖ`
-seminorms of `g` over `s n` is at most its `Lᵖ` seminorm over `limsup s n`. -/
+/-- *The reverse Fatou lemma for $`L^p` seminorms over sets.* Let $`p < \infty`, let the sets
+$`s(n)` be measurable and contained in {lean}`t`, and let $`g \in L^p(t)`. Then the limit superior
+of the $`L^p` seminorms of {lean}`g` over $`s(n)` is at most its $`L^p` seminorm over
+$`\limsup(s, n)`. -/
 theorem limsup_eLpNorm_restrict_le {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [TopologicalSpace E] [ENorm E] {g : α → E} {p : ℝ≥0∞} (hptop : p ≠ ∞) {s : ℕ → Set α}
     {t : Set α} (hg : MemLp g p (μ.restrict t))

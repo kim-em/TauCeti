@@ -9,24 +9,27 @@ public import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging on a probability product
 
-Integrating along the probability factor maps `Lᵖ` on a product to `Lᵖ` on its first factor
-for `1 ≤ p`. The formulas for `p = 1` and `p = ∞` identify both endpoint operators with
+Integrating along the probability factor maps $`L^p` on a product to $`L^p` on its first factor
+for $`1 \le p`. The formulas for $`p = 1` and $`p = \infty` identify both endpoint operators with
 the same slice integral on their common domain.
 
 ## Main declarations
 
-* `MeasureTheory.eLpNorm_integral_prod_left_le'`: the weighted bound for a finite factor.
-* `MeasureTheory.Lp.averageProduct`: the bounded linear averaging map.
-* `MeasureTheory.Lp.coeFn_averageProduct`: its slice integral formula.
-* `MeasureTheory.Lp.opNorm_averageProduct_le`: the averaging operator is a contraction.
+* {forward}`MeasureTheory.eLpNorm_integral_prod_left_le'`: the weighted bound for a finite factor.
+* {forward}`MeasureTheory.Lp.averageProduct`: the bounded linear averaging map.
+* {forward}`MeasureTheory.Lp.coeFn_averageProduct`: its slice integral formula.
+* {forward}`MeasureTheory.Lp.opNorm_averageProduct_le`: the averaging operator is a contraction.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Lemma 6.6.
 -/
 
@@ -41,8 +44,8 @@ variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β]
   [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure α} {ν : Measure β}
   {p : ℝ≥0∞}
 
-/-- Integrating along a finite second factor bounds the `Lᵖ` seminorm by the product
-seminorm times the factor `ν Set.univ ^ (1 - p.toReal⁻¹)`. -/
+/-- Integrating along a finite second factor bounds the $`L^p` seminorm by the product
+seminorm times the factor {lean}`ν Set.univ ^ (1 - p.toReal⁻¹)`. -/
 theorem eLpNorm_integral_prod_left_le' [IsFiniteMeasure ν] (hp : 1 ≤ p) (f : α × β → E) :
     eLpNorm (fun x ↦ ∫ y, f (x, y) ∂ν) p μ ≤
       ν Set.univ ^ (1 - p.toReal⁻¹) * eLpNorm f p (μ.prod ν) := by
@@ -63,7 +66,7 @@ theorem eLpNorm_integral_prod_left_le' [IsFiniteMeasure ν] (hp : 1 ≤ p) (f : 
         ENNReal.mul_top (ENNReal.rpow_pos hmass (measure_ne_top ν Set.univ)).ne']
       exact le_top
 
-/-- Integrating along a finite second factor preserves membership in `Lᵖ` for `1 ≤ p`. -/
+/-- Integrating along a finite second factor preserves membership in $`L^p` for $`1 \le p`. -/
 theorem MemLp.integral_prod_left [IsFiniteMeasure ν] (hp : 1 ≤ p)
     {f : α × β → E} (hf : MemLp f p (μ.prod ν)) :
     MemLp (fun x ↦ ∫ y, f (x, y) ∂ν) p μ := by
@@ -77,7 +80,7 @@ theorem MemLp.integral_prod_left [IsFiniteMeasure ν] (hp : 1 ≤ p)
 
 variable [IsProbabilityMeasure ν]
 
-/-- Integrating the probability factor contracts the `Lᵖ` seminorm for `1 ≤ p`. -/
+/-- Integrating the probability factor contracts the $`L^p` seminorm for $`1 \le p`. -/
 theorem eLpNorm_integral_prod_left_le (hp : 1 ≤ p) (f : α × β → E) :
     eLpNorm (fun x ↦ ∫ y, f (x, y) ∂ν) p μ ≤ eLpNorm f p (μ.prod ν) := by
   simpa only [measure_univ, ENNReal.one_rpow, one_mul] using
@@ -93,9 +96,9 @@ private theorem norm_toLp_integral_prod_left_le (f : Lp E p (μ.prod ν)) :
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- Integrating the probability factor defines a contractive averaging map on `Lᵖ`.
+/-- Integrating the probability factor defines a contractive averaging map on $`L^p`.
 When the value space is complete, the map is a left inverse to pullback along the first
-projection (`Lp.averageProduct_compMeasurePreserving_fst`). -/
+projection ({forward}`Lp.averageProduct_compMeasurePreserving_fst`). -/
 def Lp.averageProduct : Lp E p (μ.prod ν) →L[𝕜] Lp E p μ := by
   let A (f : Lp E p (μ.prod ν)) : Lp E p μ :=
     ((Lp.memLp f).integral_prod_left Fact.out).toLp (fun x ↦ ∫ y, f (x, y) ∂ν)
@@ -131,7 +134,7 @@ theorem Lp.coeFn_averageProduct (f : Lp E p (μ.prod ν)) :
   rw [averageProduct_apply]
   exact ((Lp.memLp f).integral_prod_left Fact.out).coeFn_toLp
 
-/-- Averaging an element constructed from an `Lᵖ` function takes its slice integrals. -/
+/-- Averaging an element constructed from an $`L^p` function takes its slice integrals. -/
 @[simp] theorem Lp.averageProduct_toLp {f : α × β → E} (hf : MemLp f p (μ.prod ν)) :
     averageProduct 𝕜 (hf.toLp f) =
       (hf.integral_prod_left Fact.out).toLp (fun x ↦ ∫ y, f (x, y) ∂ν) := by

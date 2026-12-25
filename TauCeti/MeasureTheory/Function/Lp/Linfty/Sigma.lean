@@ -12,35 +12,40 @@ public import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteLimit
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support-restricted Bochner space at infinity
 
-`TauCeti.linftySigma` is the submodule of native `L∞` consisting of classes that are almost
-everywhere finitely strongly measurable. Its inherited norm is complete when the target is
-complete. The submodule is closed even for an incomplete target, and equals the whole native
-space for sigma-finite measures.
+{forward}`TauCeti.linftySigma` is the submodule of native $`L^\infty` consisting of classes that are
+almost everywhere finitely strongly measurable. Its inherited norm is complete when the target is
+complete. The submodule is closed even for an incomplete target, and equals the whole native space
+for sigma-finite measures.
 
-This distinction is necessary over arbitrary measures: finite-measure simple approximants
-cannot detect a purely infinite part of a measure, although native `L∞` can. This space is the
-natural infinity endpoint for integral representations of operators on Bochner `L¹`.
-The inclusion is the native submodule linear isometry `Submodule.subtypeₗᵢ`.
+This distinction is necessary over arbitrary measures: finite-measure simple approximants cannot
+detect a purely infinite part of a measure, although native $`L^\infty` can. This space is the
+natural infinity endpoint for integral representations of operators on Bochner $`L^1`. The inclusion
+is the native submodule linear isometry {name}`Submodule.subtypeₗᵢ`.
 
-A class lies in this space exactly when it vanishes almost everywhere off a measurable set on
-which the measure is σ-finite (`TauCeti.mem_linftySigma_iff_exists_sigmaFinite`). Restriction
-to a set (`MeasureTheory.LpToLpRestrictCLM`) and extension by zero (`TauCeti.extendByZeroLpₗᵢ`)
-preserve the space, with the native norm bounds `norm_Lp_toLp_restrict_le` and
-`LinearIsometry.norm_map`. Hence the space consists exactly of the extensions by zero of `L∞`
-classes of σ-finite restrictions of the measure
-(`TauCeti.mem_linftySigma_iff_exists_eq_extendByZeroLpₗᵢ`); this is how statements proved for
-σ-finite measures, where the space is all of native `L∞`, are localized to arbitrary measures.
-Bounded postcomposition preserves the space (`ContinuousLinearMap.compLp_mem_linftySigma`), so
-postcomposition with a continuous linear equivalence carries it onto the space for the new
-fibre (`ContinuousLinearEquiv.map_compLpL_linftySigma`).
+A class lies in this space exactly when it vanishes almost everywhere off a measurable set on which
+the measure is σ-finite ({forward}`TauCeti.mem_linftySigma_iff_exists_sigmaFinite`). Restriction to
+a set ({name}`MeasureTheory.LpToLpRestrictCLM`) and extension by zero
+({name}`TauCeti.extendByZeroLpₗᵢ`) preserve the space, with the native norm bounds
+{name (full := MeasureTheory.norm_Lp_toLp_restrict_le)}`norm_Lp_toLp_restrict_le` and
+{name}`LinearIsometry.norm_map`. Hence the space consists exactly of the extensions by zero of
+$`L^\infty` classes of σ-finite restrictions of the measure
+({forward}`TauCeti.mem_linftySigma_iff_exists_eq_extendByZeroLpₗᵢ`); this is how statements proved
+for σ-finite measures, where the space is all of native $`L^\infty`, are localized to arbitrary
+measures. Bounded postcomposition preserves the space
+({forward}`ContinuousLinearMap.compLp_mem_linftySigma`), so postcomposition with a continuous linear
+equivalence carries it onto the space for the new fibre
+({forward}`ContinuousLinearEquiv.map_compLpL_linftySigma`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Definition 1.2.15 and Remark 1.2.16 (the finite-support convention).
 -/
 
@@ -54,7 +59,8 @@ namespace TauCeti
 variable {α 𝕜 E : Type*} [MeasurableSpace α] [NormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The submodule of native `L∞` whose classes admit a.e. finite-measure simple approximation. -/
+/-- The submodule of native $`L^\infty` whose classes admit a.e. finite-measure simple
+approximation. -/
 def linftySigma (𝕜 : Type*) [NormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] (μ : Measure α) :
     Submodule 𝕜 (Lp E ∞ μ) where
@@ -70,7 +76,7 @@ variable {μ : Measure α}
 theorem mem_linftySigma_iff {f : Lp E ∞ μ} :
     f ∈ linftySigma 𝕜 E μ ↔ AEFinStronglyMeasurable f μ := Iff.rfl
 
-/-- Any a.e. representative can be used to test membership in `linftySigma`. -/
+/-- Any a.e. representative can be used to test membership in {name}`linftySigma`. -/
 theorem mem_linftySigma_iff_of_ae_eq {f : Lp E ∞ μ} {g : α → E} (hfg : f =ᵐ[μ] g) :
     f ∈ linftySigma 𝕜 E μ ↔ AEFinStronglyMeasurable g μ :=
   ⟨fun hf ↦ hf.congr hfg, fun hg ↦ hg.congr hfg.symm⟩
@@ -85,7 +91,7 @@ theorem isClosed_linftySigma : IsClosed (linftySigma 𝕜 E μ : Set (Lp E ∞ �
 instance [CompleteSpace E] : CompleteSpace (linftySigma 𝕜 E μ) :=
   isClosed_linftySigma.isComplete.completeSpace_coe
 
-/-- On a sigma-finite space, the support-restricted infinity space is all of native `L∞`. -/
+/-- On a sigma-finite space, the support-restricted infinity space is all of native $`L^\infty`. -/
 @[simp]
 theorem linftySigma_eq_top [SigmaFinite μ] : linftySigma 𝕜 E μ = ⊤ := by
   apply top_unique
@@ -113,7 +119,7 @@ theorem linftySigma_eq_bot_of_forall_measure_eq_zero
     exact (ne_of_gt hpos) (hμ s hs hfin)
   exact hz.trans (Lp.coeFn_zero E ∞ μ).symm
 
-/-- **σ-finite support.** An `L∞` class lies in the support-restricted space exactly when it
+/-- *σ-finite support.* An $`L^\infty` class lies in the support-restricted space exactly when it
 vanishes almost everywhere off a measurable set on which the measure is σ-finite. -/
 theorem mem_linftySigma_iff_exists_sigmaFinite {f : Lp E ∞ μ} :
     f ∈ linftySigma 𝕜 E μ ↔
@@ -131,13 +137,13 @@ theorem castLpₗᵢ_mem_linftySigma_iff {ν : Measure α} (h : μ = ν) {f : Lp
   subst h
   simp
 
-/-- **Restriction preserves the support-restricted infinity space.** The norm bound is the native
-`norm_Lp_toLp_restrict_le`. -/
+/-- *Restriction preserves the support-restricted infinity space.* The norm bound is the native
+{name}`norm_Lp_toLp_restrict_le`. -/
 theorem LpToLpRestrictCLM_mem_linftySigma {f : Lp E ∞ μ} (hf : f ∈ linftySigma 𝕜 E μ)
     (s : Set α) : LpToLpRestrictCLM α E 𝕜 μ ∞ s f ∈ linftySigma 𝕜 E (μ.restrict s) :=
   (hf.restrict s).congr (LpToLpRestrictCLM_coeFn 𝕜 s f).symm
 
-/-- **Extension by zero preserves the support-restricted infinity space**, and a class extended
+/-- *Extension by zero preserves the support-restricted infinity space*, and a class extended
 by zero lies in it only if the class itself does. The extension is a linear isometry. -/
 theorem extendByZeroLpₗᵢ_mem_linftySigma_iff {s t : Set α} (hs : NullMeasurableSet s μ)
     (hst : s ⊆ t) {g : Lp E ∞ (μ.restrict s)} :
@@ -161,9 +167,9 @@ theorem extendByZeroLpₗᵢ_mem_linftySigma_iff {s t : Set α} (hs : NullMeasur
       exact hxu hxs fun hxu' ↦ hxv ⟨subset_toMeasurable μ s hxs, hxu'⟩
     · exact indicator_of_notMem hxs _
 
-/-- **Localization to a σ-finite support.** The support-restricted infinity space consists exactly
-of the extensions by zero of `L∞` classes of the restrictions of the measure to measurable sets on
-which it is σ-finite. -/
+/-- *Localization to a σ-finite support.* The support-restricted infinity space consists exactly of
+the extensions by zero of $`L^\infty` classes of the restrictions of the measure to measurable sets
+on which it is σ-finite. -/
 theorem mem_linftySigma_iff_exists_eq_extendByZeroLpₗᵢ {f : Lp E ∞ μ} :
     f ∈ linftySigma 𝕜 E μ ↔ ∃ t, ∃ ht : MeasurableSet t, SigmaFinite (μ.restrict t) ∧
       ∃ g : Lp E ∞ (μ.restrict t), castLpₗᵢ (𝕜 := 𝕜) Measure.restrict_univ
@@ -179,7 +185,7 @@ theorem mem_linftySigma_iff_exists_eq_extendByZeroLpₗᵢ {f : Lp E ∞ μ} :
 end TauCeti
 
 /-- Bounded postcomposition preserves the support-restricted infinity space. The norm bound
-is the native `ContinuousLinearMap.norm_compLp_le`. -/
+is the native {name}`ContinuousLinearMap.norm_compLp_le`. -/
 theorem ContinuousLinearMap.compLp_mem_linftySigma {α 𝕜 E F : Type*} [MeasurableSpace α]
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] (L : E →L[𝕜] F) {μ : Measure α}
@@ -194,8 +200,8 @@ theorem ContinuousLinearMap.compLp_mem_linftySigma {α 𝕜 E F : Type*} [Measur
   exact ((L.coeFn_compLp' f).trans (hf.ae_eq_mk.fun_comp L)).symm
 
 /-- Postcomposition with a continuous linear equivalence preserves and reflects membership in
-the support-restricted infinity space. It is a pre-simp lemma (`simp↓`) because the simp lemma
-`ContinuousLinearEquiv.compLpL_apply` would otherwise rewrite the application first. -/
+the support-restricted infinity space. It is a pre-simp lemma ({attr}`simp↓`) because the simp lemma
+{name}`ContinuousLinearEquiv.compLpL_apply` would otherwise rewrite the application first. -/
 @[simp↓]
 theorem ContinuousLinearEquiv.compLpL_mem_linftySigma_iff {α 𝕜 E F : Type*}
     [MeasurableSpace α] [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -210,8 +216,8 @@ theorem ContinuousLinearEquiv.compLpL_mem_linftySigma_iff {α 𝕜 E F : Type*}
   · rw [ContinuousLinearEquiv.compLpL_apply, ContinuousLinearMap.compLpL_apply]
     exact (e : E →L[𝕜] F).compLp_mem_linftySigma hf
 
-/-- Postcomposition with a continuous linear equivalence `e : E ≃L[𝕜] F` carries the
-support-restricted infinity space for `E` onto the one for `F`. -/
+/-- Postcomposition with a continuous linear equivalence {lean}`e : E ≃L[𝕜] F` carries the
+support-restricted infinity space for {lean}`E` onto the one for {lean}`F`. -/
 @[simp]
 theorem ContinuousLinearEquiv.map_compLpL_linftySigma {α 𝕜 E F : Type*}
     [MeasurableSpace α] [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]

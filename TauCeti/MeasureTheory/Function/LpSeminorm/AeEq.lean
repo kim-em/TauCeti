@@ -7,13 +7,16 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Limits in `Lᵖ` for comparable measures agree almost everywhere
+# Limits in $`L^p` for comparable measures agree almost everywhere
 
-If a family `w j` converges to `f` in `Lᵖ(μ)` and to `g` in `Lᵖ(ν)` along a nontrivial filter,
-where `μ ≤ ν` and `p ≠ 0`, then `f = g` `μ`-almost everywhere
-(`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub`).
+If a family $`w(j)` converges to $`f` in $`L^p(\mu)` and to $`g` in $`L^p(\nu)` along a nontrivial
+filter, where $`\mu \le \nu` and $`p \ne 0`, then $`f = g` $`\mu`-almost everywhere
+({forward}`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub`).
 -/
 
 public section
@@ -26,8 +29,9 @@ namespace MeasureTheory
 variable {X : Type*} [MeasurableSpace X] {μ ν : Measure X} {F : Type*} [NormedAddCommGroup F]
   {p : ℝ≥0∞}
 
-/-- If `w j` converges to `f` in `Lᵖ(μ)` and to `g` in `Lᵖ(ν)` along a nontrivial filter, where
-`μ ≤ ν` and `p ≠ 0`, then `f = g` `μ`-almost everywhere. -/
+/-- If $`w(j)` converges to {lean}`f` in $`L^p(\mu)` and to {lean}`g` in $`L^p(\nu)` along a
+nontrivial filter, where $`\mu \le \nu` and $`p \ne 0`, then $`f = g` {lean}`μ`-almost everywhere.
+-/
 theorem ae_eq_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι} [l.NeBot]
     (hp : p ≠ 0) (hμν : μ ≤ ν) {w : ι → X → F} {f g : X → F}
     (hwf : Tendsto (fun j => eLpNorm (w j - f) p μ) l (𝓝 0))

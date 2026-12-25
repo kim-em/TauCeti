@@ -15,83 +15,91 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Exponent
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and set integration on finite-measure sets
 
-This file provides the continuous map from `Lᵖ` to `L¹` obtained by restricting to a
+This file provides the continuous map from $`L^p` to $`L^1` obtained by restricting to a
 finite-measure set, together with the corresponding set-integral and set-average maps. These
-constructions are useful whenever an `Lᵖ` identity is tested against integrals on finite-measure
-sets. On `L¹` the set-integral map exists for every set, without finiteness of its measure. It
-also collects facts about restricting `Lᵖ` classes and their representatives to measurable or
+constructions are useful whenever an $`L^p` identity is tested against integrals on finite-measure
+sets. On $`L^1` the set-integral map exists for every set, without finiteness of its measure. It
+also collects facts about restricting $`L^p` classes and their representatives to measurable or
 finite-measure sets.
 
 ## Main declarations
 
-* `TauCeti.tendsto_setLIntegral_enorm_sub_of_tendsto_Lp`: convergence of representatives on a
-  finite-measure set.
-* `MeasureTheory.MemLp.coeFn_toLp_indicator_restrict`: recover a function from its zero extension
-  on a measurable subset.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_sub_of_tendsto_Lp`: convergence of representatives on
+  a finite-measure set.
+* {forward}`MeasureTheory.MemLp.coeFn_toLp_indicator_restrict`: recover a function from its zero
+  extension on a measurable subset.
 
-* `Set.LpToL1RestrictCLM`: restriction from `Lᵖ` to `L¹` on a finite-measure set.
-* `Set.LpToL1RestrictCLM_coeFn`: the restricted class has the original representative almost
-  everywhere.
-* `Set.setIntegralLp`: integration on a finite-measure set as a continuous linear map on
-  `Lᵖ`.
-* `Set.setIntegralLp_apply`: the pointwise formula for this map.
-* `Set.setAverageLp`: averaging on a finite-measure set as a continuous linear map on `Lᵖ`, with
-  the formula `Set.setAverageLp_apply` and its value `Set.setAverageLp_indicatorConstLp` on
-  indicator classes.
-* `MeasureTheory.L1.setIntegralCLM`: integration on an arbitrary set as a continuous linear map on
-  `L¹`, with the pointwise formula `MeasureTheory.L1.setIntegralCLM_apply`, the contraction
-  bound `MeasureTheory.L1.norm_setIntegralCLM_le_one` and its agreement
-  `Set.setIntegralLp_one_eq_setIntegralCLM` with `Set.setIntegralLp` on finite-measure sets.
-* `MeasureTheory.Lp.integralPositiveLinearMap`: integration against a finite measure as a
-  positive linear functional on real `Lᵖ`.
-* `TauCeti.totallyBounded_restrict_of_forall_eqOn`: restricting a totally bounded family of `Lᵖ`
-  classes to a measurable set on which they agree with given functions.
-* `TauCeti.tendsto_setLIntegral_enorm_sub_of_tendsto_Lp`: convergence of representatives on a
-  finite-measure set.
-* `TauCeti.setIntegral_norm_le_toReal_eLpNorm_restrict`: on a set of measure at most one, the
-  integral of the norm is at most the `Lᵖ` norm.
-* `TauCeti.eNorm_setIntegral_le_rpow_mul_eLpNorm`: Hölder's inequality on a set `s`,
-  `‖∫_s g‖ ≤ μ(s) ^ (1 - 1 / p) ‖g‖_{Lᵖ(s)}` for `1 ≤ p`.
-* `TauCeti.eNorm_smul_setIntegral_le`: its rescaled form `‖c ∫_s g‖ ≤ ‖g‖_{Lᵖ(s)}` when
-  `μ(s) ^ (1 - 1 / p) ‖c‖ ≤ 1`.
-* `MeasureTheory.MemLp.coeFn_toLp_indicator_restrict`: recover a function from its zero extension
-  on a measurable subset.
-* `MeasureTheory.Lp.toReal_eLpNorm_restrict_mono`: the `Lᵖ` seminorm of an element of `Lᵖ(Ω)` on
-  subsets of `Ω` is monotone in the subset.
-* `MeasureTheory.Lp.toReal_eLpNorm_restrict_le_norm`: the `Lᵖ` seminorm of an element of `Lᵖ(Ω)`
-  on a subset of `Ω` is at most its norm.
-* `MeasureTheory.Lp.isClosed_setOf_ae_notMem_imp_eq_zero`: the `Lᵖ` classes vanishing off a set
-  form a closed set.
-* `MeasureTheory.LpToLpRestrictCLM_eq_zero_iff`: the restriction of an `Lᵖ` class to a set vanishes
-  exactly when the class vanishes almost everywhere on that set.
-* `MeasureTheory.Lp.restrictOfSubsetL`: the restriction `Lᵖ(μ|t) → Lᵖ(μ|s)` for `s ⊆ t`, with
-  `MeasureTheory.Lp.coeFn_restrictOfSubsetL`, the bound
-  `MeasureTheory.Lp.norm_restrictOfSubsetL_le` and its compatibility
-  `MeasureTheory.Lp.restrictOfSubsetL_LpToLpRestrictCLM` with `MeasureTheory.LpToLpRestrictCLM`.
-* `MeasureTheory.Lp.norm_le_norm_restrictOfSubsetL_add_norm_restrictOfSubsetL`: if `s, t ⊆ u`
-  cover `u`, then `‖f‖ ≤ ‖f|s‖ + ‖f|t‖` for `f ∈ Lᵖ(μ|u)`, the case of two sets of gluing `Lᵖ`
-  classes along a finite cover (`MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`). So
-  an operator into `Lᵖ(μ|u)` is dominated by its two restrictions, and is compact as soon as they
-  are (`IsCompactOperator.of_norm_le_mul_sum`).
-* `MeasureTheory.MemLp.integrableOn_of_subset` and
-  `MeasureTheory.MemLp.integrableOn_norm_sub_sq_of_subset`: a function in `Lᵖ(t)`, `1 ≤ p`, is
-  integrable on every subset of `t` of finite measure, and for `p = 2` so is its squared distance
-  to any constant.
-* `MeasureTheory.MemLp.locallyIntegrableOn` and `MeasureTheory.MemLp.integrableOn_Icc_of_Ici`:
-  for a locally finite measure, a function in `Lᵖ(t)`, `1 ≤ p`, is locally integrable on `t`, and
-  a function in `Lᵖ` on `[a, ∞)` is integrable on every `[a, b]`.
-* `MeasureTheory.MemLp.integrableOn_norm_sub_sq_of_two_le`,
-  `MeasureTheory.MemLp.integrableOn_norm_rpow_of_subset` and
-  `MeasureTheory.MemLp.integrableOn_norm_sub_rpow_of_subset`: for a function in `Lᵖ(t)`, the
-  squared distance to any constant, `2 ≤ p`, and the `q`-th powers of the norm and of the distance
-  to any constant, `0 < q ≤ p`, are integrable on every subset of `t` of finite measure.
-* `MeasureTheory.MemLp.setIntegral_norm_sq_le_eLpNorm_sq_mul_measureReal_rpow`: Hölder's
-  inequality bounding the integral of `‖g‖²` over a subset `s ⊆ t` of finite measure by
-  `‖g‖²_{L^q(t)} μ(s)^{1 - 2/q}`, `2 ≤ q`.
+* {forward}`Set.LpToL1RestrictCLM`: restriction from $`L^p` to $`L^1` on a finite-measure set.
+* {forward}`Set.LpToL1RestrictCLM_coeFn`: the restricted class has the original representative
+  almost everywhere.
+* {forward}`Set.setIntegralLp`: integration on a finite-measure set as a continuous linear map on
+  $`L^p`.
+* {forward}`Set.setIntegralLp_apply`: the pointwise formula for this map.
+* {forward}`Set.setAverageLp`: averaging on a finite-measure set as a continuous linear map on
+  $`L^p`, with the formula {forward}`Set.setAverageLp_apply` and its value
+  {forward}`Set.setAverageLp_indicatorConstLp` on indicator classes.
+* {forward}`MeasureTheory.L1.setIntegralCLM`: integration on an arbitrary set as a continuous linear
+  map on $`L^1`, with the pointwise formula {forward}`MeasureTheory.L1.setIntegralCLM_apply`, the
+  contraction bound {forward}`MeasureTheory.L1.norm_setIntegralCLM_le_one` and its agreement
+  {forward}`Set.setIntegralLp_one_eq_setIntegralCLM` with {forward}`Set.setIntegralLp` on
+  finite-measure sets.
+* {forward}`MeasureTheory.Lp.integralPositiveLinearMap`: integration against a finite measure as a
+  positive linear functional on real $`L^p`.
+* {forward}`TauCeti.totallyBounded_restrict_of_forall_eqOn`: restricting a totally bounded family of
+  $`L^p` classes to a measurable set on which they agree with given functions.
+* {forward}`TauCeti.tendsto_setLIntegral_enorm_sub_of_tendsto_Lp`: convergence of representatives on
+  a finite-measure set.
+* {forward}`TauCeti.setIntegral_norm_le_toReal_eLpNorm_restrict`: on a set of measure at most one,
+  the integral of the norm is at most the $`L^p` norm.
+* {forward}`TauCeti.eNorm_setIntegral_le_rpow_mul_eLpNorm`: Hölder's inequality on a set $`s`,
+  $`\|\int_s g\| \le \mu(s)^{1 - 1 / p} \|g\|_{L^p(s)}` for $`1 \le p`.
+* {forward}`TauCeti.eNorm_smul_setIntegral_le`: its rescaled form
+  $`\|c \int_s g\| \le \|g\|_{L^p(s)}` when $`\mu(s)^{1 - 1 / p} \|c\| \le 1`.
+* {forward}`MeasureTheory.MemLp.coeFn_toLp_indicator_restrict`: recover a function from its zero
+  extension on a measurable subset.
+* {forward}`MeasureTheory.Lp.toReal_eLpNorm_restrict_mono`: the $`L^p` seminorm of an element of
+  $`L^p(\Omega)` on subsets of $`\Omega` is monotone in the subset.
+* {forward}`MeasureTheory.Lp.toReal_eLpNorm_restrict_le_norm`: the $`L^p` seminorm of an element of
+  $`L^p(\Omega)` on a subset of $`\Omega` is at most its norm.
+* {forward}`MeasureTheory.Lp.isClosed_setOf_ae_notMem_imp_eq_zero`: the $`L^p` classes vanishing off
+  a set form a closed set.
+* {forward}`MeasureTheory.LpToLpRestrictCLM_eq_zero_iff`: the restriction of an $`L^p` class to a
+  set vanishes exactly when the class vanishes almost everywhere on that set.
+* {forward}`MeasureTheory.Lp.restrictOfSubsetL`: the restriction $`L^p(\mu|t) \to L^p(\mu|s)` for
+  $`s \subseteq t`, with {forward}`MeasureTheory.Lp.coeFn_restrictOfSubsetL`, the bound
+  {forward}`MeasureTheory.Lp.norm_restrictOfSubsetL_le` and its compatibility
+  {forward}`MeasureTheory.Lp.restrictOfSubsetL_LpToLpRestrictCLM` with
+  {name}`MeasureTheory.LpToLpRestrictCLM`.
+* {forward}`MeasureTheory.Lp.norm_le_norm_restrictOfSubsetL_add_norm_restrictOfSubsetL`: if
+  $`s, t \subseteq u` cover $`u`, then $`\|f\| \le \|f|s\| + \|f|t\|` for $`f \in L^p(\mu|u)`, the
+  case of two sets of gluing $`L^p` classes along a finite cover
+  ({name}`MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`). So an operator into
+  $`L^p(\mu|u)` is dominated by its two restrictions, and is compact as soon as they are
+  ({name (scope := "TauCeti.Analysis.Normed.Operator.Compact.Domination")}`IsCompactOperator.of_norm_le_mul_sum`).
+* {forward}`MeasureTheory.MemLp.integrableOn_of_subset` and
+  {forward}`MeasureTheory.MemLp.integrableOn_norm_sub_sq_of_subset`: a function in $`L^p(t)`,
+  $`1 \le p`, is integrable on every subset of $`t` of finite measure, and for $`p = 2` so is its
+  squared distance to any constant.
+* {forward}`MeasureTheory.MemLp.locallyIntegrableOn` and
+  {forward}`MeasureTheory.MemLp.integrableOn_Icc_of_Ici`: for a locally finite measure, a function
+  in $`L^p(t)`, $`1 \le p`, is locally integrable on $`t`, and a function in $`L^p` on
+  $`[a, \infty)` is integrable on every $`[a, b]`.
+* {forward}`MeasureTheory.MemLp.integrableOn_norm_sub_sq_of_two_le`,
+  {forward}`MeasureTheory.MemLp.integrableOn_norm_rpow_of_subset` and
+  {forward}`MeasureTheory.MemLp.integrableOn_norm_sub_rpow_of_subset`: for a function in $`L^p(t)`,
+  the squared distance to any constant, $`2 \le p`, and the $`q`-th powers of the norm and of the
+  distance to any constant, $`0 < q \le p`, are integrable on every subset of $`t` of finite
+  measure.
+* {forward}`MeasureTheory.MemLp.setIntegral_norm_sq_le_eLpNorm_sq_mul_measureReal_rpow`: Hölder's
+  inequality bounding the integral of $`\|g\|^2` over a subset $`s \subseteq t` of finite measure by
+  $`\|g\|^2_{L^q(t)} \mu(s)^{1 - 2/q}`, $`2 \le q`.
 -/
 
 public section
@@ -104,7 +112,7 @@ variable {α E : Type*} (𝕜 : Type*) [MeasurableSpace α] {ν : Measure α}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- The `L¹` integral of a class is the Bochner integral of any function almost everywhere equal
+/-- The $`L^1` integral of a class is the Bochner integral of any function almost everywhere equal
 to its representative. -/
 private theorem integralCLM'_eq_integral_of_ae_eq (f : Lp E 1 ν) {g : α → E} (hfg : f =ᵐ[ν] g) :
     integralCLM' 𝕜 f = ∫ x, g x ∂ν := by
@@ -122,14 +130,14 @@ variable {E F 𝕜 : Type*} [MeasurableSpace E]
   [NormedAddCommGroup F] [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F]
   {μ : Measure E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- Restrict an `Lᵖ` class to a finite-measure set and view it as an `L¹` class. -/
+/-- Restrict an $`L^p` class to a finite-measure set and view it as an $`L^1` class. -/
 def LpToL1RestrictCLM (s : Set E) (hμs : μ s < ∞) :
     Lp F p μ →L[𝕜] Lp F 1 (μ.restrict s) := by
   letI : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.2 hμs.ne
   exact (Lp.ofExponentLEL (ν := μ.restrict s) 𝕜 F (Fact.out : 1 ≤ p)).comp
     (LpToLpRestrictCLM E F 𝕜 μ p s)
 
-/-- The restricted `L¹` class agrees almost everywhere with the original `Lᵖ` class. -/
+/-- The restricted $`L^1` class agrees almost everywhere with the original $`L^p` class. -/
 theorem LpToL1RestrictCLM_coeFn (s : Set E) (hμs : μ s < ∞)
     (f : Lp F p μ) :
     LpToL1RestrictCLM (𝕜 := 𝕜) s hμs f =ᵐ[μ.restrict s] f := by
@@ -139,13 +147,13 @@ theorem LpToL1RestrictCLM_coeFn (s : Set E) (hμs : μ s < ∞)
 
 variable [NormedSpace ℝ F] [SMulCommClass ℝ 𝕜 F] [CompleteSpace F]
 
-/-- Integrate an `Lᵖ` class over a finite-measure set as a continuous linear map. -/
+/-- Integrate an $`L^p` class over a finite-measure set as a continuous linear map. -/
 def setIntegralLp (s : Set E) (hμs : μ s < ∞) :
     Lp F p μ →L[𝕜] F :=
   (L1.integralCLM' 𝕜 (α := E) (E := F) (μ := μ.restrict s)).comp
     (LpToL1RestrictCLM (𝕜 := 𝕜) s hμs)
 
-/-- The set integral of an `Lᵖ` class agrees with the integral of its representative. -/
+/-- The set integral of an $`L^p` class agrees with the integral of its representative. -/
 @[simp]
 theorem setIntegralLp_apply (s : Set E) (hμs : μ s < ∞)
     (f : Lp F p μ) :
@@ -153,22 +161,22 @@ theorem setIntegralLp_apply (s : Set E) (hμs : μ s < ∞)
   rw [setIntegralLp, ContinuousLinearMap.comp_apply]
   exact L1.integralCLM'_eq_integral_of_ae_eq 𝕜 _ (LpToL1RestrictCLM_coeFn s hμs f)
 
-/-- Average an `Lᵖ` class over a finite-measure set as a continuous linear map,
-`f ↦ ⨍ x in s, f x ∂μ`. -/
+/-- Average an $`L^p` class over a finite-measure set as a continuous linear map,
+{lean}`fun f : Lp F p μ ↦ ⨍ x in s, f x ∂μ`. -/
 def setAverageLp (s : Set E) (hμs : μ s < ∞) :
     Lp F p μ →L[𝕜] F :=
   haveI : SMulCommClass 𝕜 ℝ F := .symm ℝ 𝕜 F
   (μ.real s)⁻¹ • setIntegralLp s hμs
 
-/-- The set average of an `Lᵖ` class is the average of its representative. -/
+/-- The set average of an $`L^p` class is the average of its representative. -/
 @[simp]
 theorem setAverageLp_apply (s : Set E) (hμs : μ s < ∞)
     (f : Lp F p μ) :
     setAverageLp (𝕜 := 𝕜) s hμs f = ⨍ x in s, f x ∂μ := by
   rw [setAverage_eq, setAverageLp, smul_apply, setIntegralLp_apply]
 
-/-- Averaging an indicator class `𝟙_t y` over `s` multiplies `y` by the proportion
-`μ (t ∩ s) / μ s` of `s` lying in `t`. -/
+/-- Averaging an indicator class $`𝟙_t y` over {lean}`s` multiplies {lean}`y` by the proportion
+{lean}`μ (t ∩ s) / μ s` of {lean}`s` lying in {lean}`t`. -/
 theorem setAverageLp_indicatorConstLp (s : Set E) (hμs : μ s < ∞) {t : Set E}
     (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (y : F) :
     setAverageLp (𝕜 := 𝕜) s hμs (indicatorConstLp p ht hμt y) =
@@ -185,8 +193,8 @@ variable {α E : Type*} (𝕜 : Type*) [MeasurableSpace α] {μ : Measure α}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- Integration over a set `s` as a continuous linear map on `L¹(μ)`. Unlike
-`Set.setIntegralLp`, it needs no finiteness of `μ s`.
+/-- Integration over a set {lean}`s` as a continuous linear map on $`L^1(\mu)`. Unlike
+{name}`Set.setIntegralLp`, it needs no finiteness of {lean}`μ s`.
 
 This map continues [Tau Ceti PR #46825](https://github.com/TauCetiProject/TauCeti/pull/46825)
 by elorist. -/
@@ -194,20 +202,21 @@ def setIntegralCLM (s : Set α) : Lp E 1 μ →L[𝕜] E :=
   (integralCLM' 𝕜).comp (LpToLpRestrictCLM α E 𝕜 μ 1 s)
 
 variable {𝕜} in
-/-- The set integral of an `L¹` class over `s` is the set integral of its representative. -/
+/-- The set integral of an $`L^1` class over {lean}`s` is the set integral of its representative. -/
 @[simp]
 theorem setIntegralCLM_apply (s : Set α) (f : Lp E 1 μ) :
     setIntegralCLM 𝕜 s f = ∫ x in s, f x ∂μ := by
   rw [setIntegralCLM, ContinuousLinearMap.comp_apply]
   exact integralCLM'_eq_integral_of_ae_eq 𝕜 _ (LpToLpRestrictCLM_coeFn 𝕜 s f)
 
-/-- Integration over the empty set is the zero map on `L¹`. -/
+/-- Integration over the empty set is the zero map on $`L^1`. -/
 @[simp]
 theorem setIntegralCLM_empty : setIntegralCLM 𝕜 (∅ : Set α) = (0 : Lp E 1 μ →L[𝕜] E) := by
   ext f
   simp
 
-/-- Integration over the whole space is the `L¹` integral `MeasureTheory.L1.integralCLM'`. -/
+/-- Integration over the whole space is the $`L^1` integral {name}`MeasureTheory.L1.integralCLM'`.
+-/
 theorem setIntegralCLM_univ : setIntegralCLM 𝕜 (Set.univ : Set α) =
       integralCLM' (α := α) (E := E) (μ := μ) 𝕜 := by
   ext f
@@ -216,8 +225,8 @@ theorem setIntegralCLM_univ : setIntegralCLM 𝕜 (Set.univ : Set α) =
 
 variable {𝕜} in
 open scoped ENNReal in
-/-- On `L¹`, integration over a set of finite measure as provided by `Set.setIntegralLp` is
-`MeasureTheory.L1.setIntegralCLM`. -/
+/-- On $`L^1`, integration over a set of finite measure as provided by {name}`Set.setIntegralLp` is
+{name}`MeasureTheory.L1.setIntegralCLM`. -/
 @[simp]
 theorem _root_.Set.setIntegralLp_one_eq_setIntegralCLM (s : Set α) (hμs : μ s < ∞) :
     Set.setIntegralLp (F := E) (p := 1) (𝕜 := 𝕜) s hμs = setIntegralCLM 𝕜 s := by
@@ -232,7 +241,7 @@ variable {α E 𝕜 : Type*} [MeasurableSpace α] {μ : Measure α}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E]
 
-/-- Integration over a set is a contraction on `L¹`. -/
+/-- Integration over a set is a contraction on $`L^1`. -/
 theorem norm_setIntegralCLM_le_one (s : Set α) : ‖setIntegralCLM (μ := μ) (E := E) 𝕜 s‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ ?_
   rw [setIntegralCLM, ContinuousLinearMap.comp_apply, ← integral_eq', one_mul]
@@ -247,9 +256,10 @@ open scoped ENNReal
 variable {E : Type*} [MeasurableSpace E] (μ : Measure E) [IsFiniteMeasure μ] (p : ℝ≥0∞)
   [Fact (1 ≤ p)]
 
-/-- Integration against a finite measure, `φ ↦ ∫ x, φ x ∂μ`, as a positive linear functional on
-real `Lᵖ`. This is the `Lᵖ` counterpart of
-`CompactlySupportedContinuousMap.integralPositiveLinearMap`. -/
+/-- Integration against a finite measure, {lean}`fun φ : Lp ℝ p μ ↦ ∫ x, φ x ∂μ`, as a positive
+linear functional on real $`L^p`. This is the $`L^p` counterpart of
+{name (scope := "Mathlib.MeasureTheory.Integral.CompactlySupported")}`CompactlySupportedContinuousMap.integralPositiveLinearMap`.
+-/
 def integralPositiveLinearMap : Lp ℝ p μ →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀ (Set.setIntegralLp (𝕜 := ℝ) Set.univ (measure_lt_top μ _)).toLinearMap
     fun φ hφ => by
@@ -257,7 +267,7 @@ def integralPositiveLinearMap : Lp ℝ p μ →ₚ[ℝ] ℝ :=
 
 variable {μ p}
 
-/-- The functional `integralPositiveLinearMap μ p` integrates a representative. -/
+/-- The functional {lean}`integralPositiveLinearMap μ p` integrates a representative. -/
 @[simp]
 theorem integralPositiveLinearMap_apply (φ : Lp ℝ p μ) :
     integralPositiveLinearMap μ p φ = ∫ x, φ x ∂μ :=
@@ -273,8 +283,8 @@ open scoped ENNReal Topology
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
   {μ : Measure α} {p : ℝ≥0∞}
 
-/-- Restricting a totally bounded family of `Lᵖ(μ)` classes `g u` to a measurable set `K` on which
-`g u = u` gives a totally bounded family of `Lᵖ(μ|_K)` classes `u`. -/
+/-- Restricting a totally bounded family of $`L^p(\mu)` classes $`g(u)` to a measurable set
+{lean}`K` on which $`g(u) = u` gives a totally bounded family of $`L^p(\mu|_K)` classes $`u`. -/
 theorem totallyBounded_restrict_of_forall_eqOn [Fact (1 ≤ p)] {K : Set α}
     (hK : MeasurableSet K) {S : Set (α → F)} {g : (α → F) → α → F}
     (hg : ∀ u ∈ S, MemLp (g u) p μ) (hgK : ∀ u ∈ S, ∀ x ∈ K, g u x = u x)
@@ -297,7 +307,7 @@ theorem totallyBounded_restrict_of_forall_eqOn [Fact (1 ≤ p)] {K : Set α}
     ae_restrict_mem hK, hfu] with x h₁ h₂ hx h₃
   rw [h₁, h₂, h₃, hgK u hu x hx]
 
-/-- `Lᵖ` convergence gives `L¹` convergence of representatives on every finite-measure set. -/
+/-- $`L^p` convergence gives $`L^1` convergence of representatives on every finite-measure set. -/
 theorem tendsto_setLIntegral_enorm_sub_of_tendsto_Lp
     {E H ι : Type*} [MeasurableSpace E] [NormedAddCommGroup H]
     {μ : Measure E} {r : ℝ≥0∞} [Fact (1 ≤ r)] {W : Set E} (hW : μ W < ⊤)
@@ -321,8 +331,8 @@ theorem tendsto_setLIntegral_enorm_sub_of_tendsto_Lp
   filter_upwards [ae_restrict_of_ae (ha n), ha₀] with x h₁ h₂
   rw [Pi.sub_apply, h₁, h₂]
 
-/-- On a set of measure at most one, the integral of the norm is at most the `Lᵖ` norm, for
-`1 ≤ p`. -/
+/-- On a set of measure at most one, the integral of the norm is at most the $`L^p` norm, for
+$`1 \le p`. -/
 theorem setIntegral_norm_le_toReal_eLpNorm_restrict (hp : 1 ≤ p) {s : Set α} (hs : μ s ≤ 1)
     {g : α → F} (hg : MemLp g p (μ.restrict s)) :
     ∫ x in s, ‖g x‖ ∂μ ≤ (eLpNorm g p (μ.restrict s)).toReal := by
@@ -335,8 +345,8 @@ theorem setIntegral_norm_le_toReal_eLpNorm_restrict (hp : 1 ≤ p) {s : Set α} 
       (ENNReal.one_div_toReal_sub_one_div_toReal_nonneg one_ne_zero hp))
   rwa [Measure.restrict_apply_univ]
 
-/-- Hölder's inequality on a set `s` against the integral: for `1 ≤ p`,
-`‖∫_s g‖ ≤ μ(s) ^ (1 - 1 / p) ‖g‖_{Lᵖ(s)}`, with the `Lᵖ` norm taken on `s`. -/
+/-- Hölder's inequality on a set {lean}`s` against the integral: for $`1 \le p`,
+$`\|\int_s g\| \le \mu(s)^{1 - 1 / p} \|g\|_{L^p(s)}`, with the $`L^p` norm taken on {lean}`s`. -/
 theorem eNorm_setIntegral_le_rpow_mul_eLpNorm [NormedSpace ℝ F] (hp : 1 ≤ p) {s : Set α}
     {g : α → F} (hg : AEStronglyMeasurable g (μ.restrict s)) :
     ‖∫ x in s, g x ∂μ‖ₑ ≤ μ s ^ (1 - 1 / p.toReal) * eLpNorm g p (μ.restrict s) := by
@@ -348,8 +358,8 @@ theorem eNorm_setIntegral_le_rpow_mul_eLpNorm [NormedSpace ℝ F] (hp : 1 ≤ p)
     _ = _ := by
         rw [Measure.restrict_apply_univ, ENNReal.toReal_one, div_one, mul_comm]
 
-/-- **Hölder's inequality on one cell, rescaled.** If `μ(s) ^ (1 - 1 / p) ‖c‖ ≤ 1` for a set `s`
-of finite measure and `1 ≤ p`, then `‖c ∫_s g‖ ≤ ‖g‖_{Lᵖ(s)}`. -/
+/-- *Hölder's inequality on one cell, rescaled.* If $`\mu(s)^{1 - 1 / p} \|c\| \le 1` for a set
+{lean}`s` of finite measure and $`1 \le p`, then $`\|c \int_s g\| \le \|g\|_{L^p(s)}`. -/
 theorem eNorm_smul_setIntegral_le [NormedSpace ℝ F] {𝕜 : Type*} [NormedField 𝕜]
     [NormedSpace 𝕜 F] (hp : 1 ≤ p) {s : Set α} (hμs : μ s ≠ ∞) {c : 𝕜}
     (hc : μ.real s ^ (1 - p.toReal⁻¹) * ‖c‖ ≤ 1) {g : α → F}
@@ -382,14 +392,16 @@ theorem MemLp.coeFn_toLp_indicator_restrict {E F : Type*} [MeasurableSpace E]
   filter_upwards [ae_restrict_of_ae hf.coeFn_toLp, ae_restrict_mem hW] with x h₁ h₂
   rw [h₁, Set.indicator_of_mem (hWs h₂)]
 
-/-- On a subset `s ⊆ Ω`, the `Lᵖ` seminorm of an element of `Lᵖ(Ω)` is finite. -/
+/-- On a subset $`s \subseteq \Omega`, the $`L^p` seminorm of an element of $`L^p(\Omega)` is
+finite. -/
 theorem Lp.eLpNorm_restrict_ne_top {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
     {μ : Measure α} {p : ENNReal} {Ω : Set α} (g : Lp F p (μ.restrict Ω)) {s : Set α}
     (hs : s ⊆ Ω) : eLpNorm g p (μ.restrict s) ≠ ⊤ :=
   ((eLpNorm_mono_measure _ (Measure.restrict_mono hs le_rfl)).trans_lt (Lp.eLpNorm_lt_top g)).ne
 
-/-- On nested sets `s ⊆ t ⊆ Ω`, the `Lᵖ` seminorm on `s` of an element of `Lᵖ(Ω)` is at most its
-seminorm on `t`; both are finite, so the inequality holds for their real values. -/
+/-- On nested sets $`s \subseteq t \subseteq \Omega`, the $`L^p` seminorm on {lean}`s` of an element
+of $`L^p(\Omega)` is at most its seminorm on {lean}`t`; both are finite, so the inequality holds for
+their real values. -/
 theorem Lp.toReal_eLpNorm_restrict_mono {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
     {μ : Measure α} {p : ENNReal} {Ω : Set α} (g : Lp F p (μ.restrict Ω)) {s t : Set α}
     (hst : s ⊆ t) (htΩ : t ⊆ Ω) :
@@ -397,14 +409,15 @@ theorem Lp.toReal_eLpNorm_restrict_mono {α F : Type*} [MeasurableSpace α] [Nor
   ENNReal.toReal_mono (Lp.eLpNorm_restrict_ne_top g htΩ)
     (eLpNorm_mono_measure _ (Measure.restrict_mono hst le_rfl))
 
-/-- On a subset `s ⊆ Ω`, the `Lᵖ` seminorm of an element of `Lᵖ(Ω)` is at most its norm. -/
+/-- On a subset $`s \subseteq \Omega`, the $`L^p` seminorm of an element of $`L^p(\Omega)` is at
+most its norm. -/
 theorem Lp.toReal_eLpNorm_restrict_le_norm {α F : Type*} [MeasurableSpace α]
     [NormedAddCommGroup F] {μ : Measure α} {p : ENNReal} {Ω : Set α} (g : Lp F p (μ.restrict Ω))
     {s : Set α} (hs : s ⊆ Ω) : (eLpNorm g p (μ.restrict s)).toReal ≤ ‖g‖ :=
   (Lp.toReal_eLpNorm_restrict_mono g hs subset_rfl).trans_eq (Lp.norm_def g).symm
 
-/-- The `Lᵖ` classes vanishing almost everywhere off a set `s` form a closed set: convergence in
-`Lᵖ` implies almost everywhere convergence of a subsequence. -/
+/-- The $`L^p` classes vanishing almost everywhere off a set {lean}`s` form a closed set:
+convergence in $`L^p` implies almost everywhere convergence of a subsequence. -/
 theorem Lp.isClosed_setOf_ae_notMem_imp_eq_zero {α F : Type*} [MeasurableSpace α]
     {μ : Measure α} [NormedAddCommGroup F] {p : ENNReal} [Fact (1 ≤ p)] (s : Set α) :
     IsClosed {f : Lp F p μ | ∀ᵐ x ∂μ, x ∉ s → f x = 0} := by
@@ -413,8 +426,8 @@ theorem Lp.isClosed_setOf_ae_notMem_imp_eq_zero {α F : Type*} [MeasurableSpace 
   filter_upwards [hns, ae_all_iff.2 hgs] with x hx hgx hxs
   exact tendsto_nhds_unique hx (tendsto_const_nhds.congr fun i ↦ (hgx (ns i) hxs).symm)
 
-/-- The restriction of an `Lᵖ` class to a set `s` vanishes exactly when the class vanishes almost
-everywhere on `s`. -/
+/-- The restriction of an $`L^p` class to a set {lean}`s` vanishes exactly when the class vanishes
+almost everywhere on {lean}`s`. -/
 theorem LpToLpRestrictCLM_eq_zero_iff {E F 𝕜 : Type*} [MeasurableSpace E] [NormedAddCommGroup F]
     [NormedRing 𝕜] [Module 𝕜 F] [IsBoundedSMul 𝕜 F] {μ : Measure E} {p : ENNReal} [Fact (1 ≤ p)]
     (s : Set E) (f : Lp F p μ) :
@@ -428,13 +441,14 @@ open scoped ENNReal
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {s t : Set X}
 
-/-- A function in `Lᵖ` on a set remains in `Lᵖ` on every subset. -/
+/-- A function in $`L^p` on a set remains in $`L^p` on every subset. -/
 theorem MemLp.restrict_of_subset {ε : Type*} [TopologicalSpace ε] [ENorm ε]
     {g : X → ε} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) (hst : s ⊆ t) :
     MemLp g p (μ.restrict s) :=
   hg.mono_measure (Measure.restrict_mono_set μ hst)
 
-/-- A function in `Lᵖ(t)`, `1 ≤ p`, is integrable on every subset `s ⊆ t` of finite measure. -/
+/-- A function in $`L^p(t)`, $`1 \le p`, is integrable on every subset $`s \subseteq t` of finite
+measure. -/
 theorem MemLp.integrableOn_of_subset {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {g : X → ε} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) (hp : 1 ≤ p) (hst : s ⊆ t)
     (hs : μ s ≠ ⊤) :
@@ -442,23 +456,24 @@ theorem MemLp.integrableOn_of_subset {ε : Type*} [TopologicalSpace ε] [Continu
   have : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.2 hs
   exact (hg.restrict_of_subset hst).integrable hp
 
-/-- For a locally finite measure, a function in `Lᵖ(t)`, `1 ≤ p`, is locally integrable on `t`. -/
+/-- For a locally finite measure, a function in $`L^p(t)`, $`1 \le p`, is locally integrable on
+{lean}`t`. -/
 theorem MemLp.locallyIntegrableOn [TopologicalSpace X] [OpensMeasurableSpace X]
     [IsLocallyFiniteMeasure μ] {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {g : X → ε} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) (hp : 1 ≤ p) :
     LocallyIntegrableOn g t μ :=
   locallyIntegrableOn_of_locallyIntegrable_restrict (hg.locallyIntegrable hp)
 
-/-- For a locally finite measure, a function in `Lᵖ` on `[a, ∞)`, `1 ≤ p`, is integrable on every
-closed interval `[a, b]`. -/
+/-- For a locally finite measure, a function in $`L^p` on $`[a, \infty)`, $`1 \le p`, is integrable
+on every closed interval $`[a, b]`. -/
 theorem MemLp.integrableOn_Icc_of_Ici [Preorder X] [TopologicalSpace X] [CompactIccSpace X]
     [IsLocallyFiniteMeasure μ] {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {g : X → ε} {p : ℝ≥0∞} {a b : X} (hg : MemLp g p (μ.restrict (Set.Ici a))) (hp : 1 ≤ p) :
     IntegrableOn g (Set.Icc a b) μ :=
   hg.integrableOn_of_subset hp Set.Icc_subset_Ici_self measure_Icc_lt_top.ne
 
-/-- For a function `g` in `L²(t)`, the squared distance `‖g - c‖²` to a constant `c` is integrable
-on every subset `s ⊆ t` of finite measure. -/
+/-- For a function {lean}`g` in $`L^2(t)`, the squared distance $`\|g - c\|^2` to a constant
+{lean}`c` is integrable on every subset $`s \subseteq t` of finite measure. -/
 theorem MemLp.integrableOn_norm_sub_sq_of_subset {F : Type*} [SeminormedAddCommGroup F]
     {g : X → F} (hg : MemLp g 2 (μ.restrict t)) (hst : s ⊆ t) (hs : μ s ≠ ⊤) (c : F) :
     IntegrableOn (fun x ↦ ‖g x - c‖ ^ 2) s μ := by
@@ -474,8 +489,8 @@ theorem MemLp.integrableOn_norm_sub_sq_of_subset {F : Type*} [SeminormedAddCommG
   gcongr
   exact (norm_sub_le _ _).trans (le_abs_self _)
 
-/-- For a function `g` in `Lᵖ(t)`, `2 ≤ p`, the squared distance `‖g - c‖²` to a constant `c` is
-integrable on every subset `s ⊆ t` of finite measure. -/
+/-- For a function {lean}`g` in $`L^p(t)`, $`2 \le p`, the squared distance $`\|g - c\|^2` to a
+constant {lean}`c` is integrable on every subset $`s \subseteq t` of finite measure. -/
 theorem MemLp.integrableOn_norm_sub_sq_of_two_le {F : Type*} [SeminormedAddCommGroup F]
     {g : X → F} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) (hp : 2 ≤ p) (hst : s ⊆ t)
     (hs : μ s ≠ ⊤) (c : F) :
@@ -484,8 +499,8 @@ theorem MemLp.integrableOn_norm_sub_sq_of_two_le {F : Type*} [SeminormedAddCommG
   exact ((hg.mono_measure (Measure.restrict_mono hst le_rfl)).mono_exponent hp)
     |>.integrableOn_norm_sub_sq_of_subset subset_rfl hs c
 
-/-- For a function `g` in `Lᵖ(t)` and `0 < q` with `q ≤ p`, the power `‖g‖ ^ q` is integrable on
-every subset `s ⊆ t` of finite measure. -/
+/-- For a function {lean}`g` in $`L^p(t)` and $`0 < q` with $`q \le p`, the power $`\|g\|^q` is
+integrable on every subset $`s \subseteq t` of finite measure. -/
 theorem MemLp.integrableOn_norm_rpow_of_subset {F : Type*} [NormedAddCommGroup F]
     {g : X → F} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) {q : ℝ} (hq : 0 < q)
     (hqp : ENNReal.ofReal q ≤ p) (hst : s ⊆ t) (hs : μ s ≠ ⊤) :
@@ -495,8 +510,9 @@ theorem MemLp.integrableOn_norm_rpow_of_subset {F : Type*} [NormedAddCommGroup F
     |>.integrable_norm_rpow (by simp [hq]) ENNReal.ofReal_ne_top
   rwa [ENNReal.toReal_ofReal hq.le] at h
 
-/-- For a function `g` in `Lᵖ(t)` and `0 < q` with `q ≤ p`, the `q`-th power `‖g - c‖ ^ q` of the
-distance to a constant `c` is integrable on every subset `s ⊆ t` of finite measure. -/
+/-- For a function {lean}`g` in $`L^p(t)` and $`0 < q` with $`q \le p`, the {lean}`q`-th power
+$`\|g - c\|^q` of the distance to a constant {lean}`c` is integrable on every subset
+$`s \subseteq t` of finite measure. -/
 theorem MemLp.integrableOn_norm_sub_rpow_of_subset {F : Type*} [NormedAddCommGroup F]
     {g : X → F} {p : ℝ≥0∞} (hg : MemLp g p (μ.restrict t)) {q : ℝ} (hq : 0 < q)
     (hqp : ENNReal.ofReal q ≤ p) (hst : s ⊆ t) (hs : μ s ≠ ⊤) (c : F) :
@@ -505,9 +521,9 @@ theorem MemLp.integrableOn_norm_sub_rpow_of_subset {F : Type*} [NormedAddCommGro
   exact ((hg.mono_measure (Measure.restrict_mono hst le_rfl)).sub (memLp_const c))
     |>.integrableOn_norm_rpow_of_subset hq hqp subset_rfl hs
 
-/-- **Hölder's inequality for the `L²` mass on a subset.** For `2 ≤ q` and a function `g` in
-`L^q(t)`, the integral of `‖g‖²` over a subset `s ⊆ t` of finite measure is at most
-`‖g‖²_{L^q(t)} μ(s)^{1 - 2/q}`. -/
+/-- *Hölder's inequality for the $`L^2` mass on a subset.* For $`2 \le q` and a function {lean}`g`
+in $`L^q(t)`, the integral of $`\|g\|^2` over a subset $`s \subseteq t` of finite measure is at most
+$`\|g\|^2_{L^q(t)} \mu(s)^{1 - 2/q}`. -/
 theorem MemLp.setIntegral_norm_sq_le_eLpNorm_sq_mul_measureReal_rpow {F : Type*}
     [SeminormedAddGroup F] {g : X → F} {q : ℝ≥0∞} (hg : MemLp g q (μ.restrict t)) (hq : 2 ≤ q)
     (hst : s ⊆ t) (hs : μ s ≠ ⊤) :
@@ -547,23 +563,24 @@ open scoped ENNReal
 variable {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure X} {p : ℝ≥0∞} [Fact (1 ≤ p)] {s t : Set X}
 
-/-- The restriction `Lᵖ(μ|t) → Lᵖ(μ|s)` for `s ⊆ t`, as a continuous linear map: it sends the
-class of `f` on `t` to the class of `f` on `s`. -/
+/-- The restriction $`L^p(\mu|t) \to L^p(\mu|s)` for $`s \subseteq t`, as a continuous linear map:
+it sends the class of $`f` on {lean}`t` to the class of $`f` on {lean}`s`. -/
 def Lp.restrictOfSubsetL (hst : s ⊆ t) : Lp F p (μ.restrict t) →L[ℝ] Lp F p (μ.restrict s) :=
   Lp.LpToLpOfMeasureLeSMul ENNReal.one_ne_top
     ((Measure.restrict_mono_set μ hst).trans_eq (one_smul _ _).symm)
 
-/-- The restriction to `s ⊆ t` of an `Lᵖ(μ|t)` class agrees with it almost everywhere on `s`. -/
+/-- The restriction to $`s \subseteq t` of an $`L^p(\mu|t)` class agrees with it almost everywhere
+on {lean}`s`. -/
 theorem Lp.coeFn_restrictOfSubsetL (hst : s ⊆ t) (f : Lp F p (μ.restrict t)) :
     Lp.restrictOfSubsetL hst f =ᵐ[μ.restrict s] f :=
   Lp.coeFn_LpToLpOfMeasureLeSMul _ _ f
 
-/-- The restriction `Lᵖ(μ|t) → Lᵖ(μ|s)` has norm at most one. -/
+/-- The restriction $`L^p(\mu|t) \to L^p(\mu|s)` has norm at most one. -/
 theorem Lp.norm_restrictOfSubsetL_le (hst : s ⊆ t) :
     ‖(Lp.restrictOfSubsetL hst : Lp F p (μ.restrict t) →L[ℝ] Lp F p (μ.restrict s))‖ ≤ 1 :=
   (Lp.norm_LpToLpOfMeasureLeSMul_le _ _).trans (by simp)
 
-/-- Restricting to `t` and then to `s ⊆ t` is restricting to `s`. -/
+/-- Restricting to {lean}`t` and then to $`s \subseteq t` is restricting to {lean}`s`. -/
 @[simp]
 theorem Lp.restrictOfSubsetL_LpToLpRestrictCLM {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 F]
     [IsBoundedSMul 𝕜 F] (hst : s ⊆ t) (f : Lp F p μ) :
@@ -575,9 +592,9 @@ theorem Lp.restrictOfSubsetL_LpToLpRestrictCLM {𝕜 : Type*} [NormedRing 𝕜] 
     LpToLpRestrictCLM_coeFn 𝕜 s f] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]
 
-/-- **The `Lᵖ` norm over a cover by two sets.** If `s, t ⊆ u` cover `u`, the norm of
-`f ∈ Lᵖ(μ|u)` is at most the sum of the norms of its restrictions to `s` and to `t`. The sets need
-not be disjoint or measurable. -/
+/-- *The $`L^p` norm over a cover by two sets.* If $`s, t \subseteq u` cover {lean}`u`, the norm of
+$`f \in L^p(\mu|u)` is at most the sum of the norms of its restrictions to {lean}`s` and to
+{lean}`t`. The sets need not be disjoint or measurable. -/
 theorem Lp.norm_le_norm_restrictOfSubsetL_add_norm_restrictOfSubsetL {u : Set X} (hs : s ⊆ u)
     (ht : t ⊆ u) (hu : u ⊆ s ∪ t) (f : Lp F p (μ.restrict u)) :
     ‖f‖ ≤ ‖Lp.restrictOfSubsetL hs f‖ + ‖Lp.restrictOfSubsetL ht f‖ := by

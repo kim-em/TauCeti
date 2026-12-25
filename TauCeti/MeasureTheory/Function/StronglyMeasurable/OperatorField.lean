@@ -12,6 +12,9 @@ import Mathlib.Analysis.Normed.Operator.NNNorm
 import TauCeti.Analysis.Normed.Operator.Norming
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbitwise measurability of operator fields
@@ -21,49 +24,52 @@ vectors to strongly measurable vectors. The same holds almost everywhere, allowi
 exceptional set for each fixed vector. Finite strong measurability of the vector gives finite
 strong measurability of its image for arbitrary measures: linear operators preserve zero.
 
-Over a densely normed field, a strongly measurable operator field `G : S → E →L[𝕜] F` admits
-measurable almost norming vectors: for every `c < 1` there is a strongly measurable, countably
-valued `x : S → E` with `‖x s‖ ≤ 1` and `c ‖G s‖ ≤ ‖G s (x s)‖` for every `s`
-(`MeasureTheory.StronglyMeasurable.exists_stronglyMeasurable_almost_norming`). The separable
-range of `G` has a countable norming set `{vₙ}` in the unit ball
-(`TopologicalSpace.IsSeparable.exists_countable_norming`), and `x s = v_{n(s)}` for the least
-`n(s)` with `c ‖G s‖ ≤ ‖G s v_{n(s)}‖`. For a field `H` of real functionals and `p > 1`, changing
-the sign of `x s` and scaling it by `‖H s‖ ^ (p - 1)` gives a strongly measurable `w` with
-`‖w s‖ ≤ ‖H s‖ ^ (p - 1)` and `c ‖H s‖ ^ p ≤ H s (w s)`
-(`MeasureTheory.StronglyMeasurable.exists_stronglyMeasurable_almost_norming_rpow`).
+Over a densely normed field, a strongly measurable operator field $`G`, a map from $`S` to the
+continuous $`\Bbbk`-linear maps from $`E` to $`F`, admits measurable almost norming vectors: for
+every $`c < 1` there is a strongly measurable, countably valued $`x : S \to E` with $`\|x s\| \le 1`
+and $`c \|G s\| \le \|G s (x s)\|` for every $`s`
+({forward}`MeasureTheory.StronglyMeasurable.exists_stronglyMeasurable_almost_norming`). The
+separable range of $`G` has a countable norming set $`\{v_n\}` in the unit ball
+({name}`TopologicalSpace.IsSeparable.exists_countable_norming`), and $`x s = v_{n(s)}` for the least
+$`n(s)` with $`c \|G s\| \le \|G s v_{n(s)}\|`. For a field $`H` of real functionals and $`p > 1`,
+changing the sign of $`x s` and scaling it by $`\|H s\|^{p - 1}` gives a strongly measurable $`w`
+with $`\|w s\| \le \|H s\|^{p - 1}` and $`c \|H s\|^p \le H s (w s)`
+({forward}`MeasureTheory.StronglyMeasurable.exists_stronglyMeasurable_almost_norming_rpow`).
 
 For composition of operator fields, apply the evaluation lemma as
-`(hB x).clm_apply_of_forall hA` for each fixed vector `x`.
-For finite-support conclusions it suffices that the right field has finitely strongly
-measurable orbits. Neither completeness nor operator-norm measurability is needed. Addition
-and scalar multiplication of orbits use the native strong-measurability arithmetic lemmas.
+{forward}`MeasureTheory.StronglyMeasurable.clm_apply_of_forall` applied to $`hB(x)` and then to hA
+(in dot notation, the term with hB, x and hA) for each fixed vector $`x`. For finite-support
+conclusions it suffices that the right field has finitely strongly measurable orbits. Neither
+completeness nor operator-norm measurability is needed. Addition and scalar multiplication of orbits
+use the native strong-measurability arithmetic lemmas.
 
 When the whole operator field is strongly measurable for the operator norm, its application to
 a strongly measurable vector is strongly measurable
-(`MeasureTheory.StronglyMeasurable.clm_apply`).
+({forward}`MeasureTheory.StronglyMeasurable.clm_apply`).
 
 An operator field with strongly measurable orbits is bounded on a separable set of vectors by a
-measurable function: there is a
-measurable `a : S → ℕ` with `‖A s y‖ ≤ a s ‖y‖` for all `y` in the set
-(`MeasureTheory.exists_measurable_norm_apply_le_mul`), although `s ↦ ‖A s‖` need not be
-measurable. Take for `a s` the least `k` with `‖A s d‖ ≤ k ‖d‖` on a countable dense subset.
-In the same way, orbitwise bounds `‖A s x‖ ≤ c s ‖x‖` holding almost everywhere, with a null set
-depending on `x`, hold simultaneously along any almost everywhere strongly measurable vector
-(`MeasureTheory.AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall`), and so do orbitwise
+measurable function: there is a measurable $`a : S \to \mathbb{N}` with $`\|A s y\| \le a s \|y\|`
+for all $`y` in the set ({forward}`MeasureTheory.exists_measurable_norm_apply_le_mul`), although
+$`s \mapsto \|A s\|` need not be measurable. Take for $`a s` the least $`k` with
+$`\|A s d\| \le k \|d\|` on a countable dense subset. In the same way, orbitwise bounds
+$`\|A s x\| \le c s \|x\|` holding almost everywhere, with a null set depending on $`x`, hold
+simultaneously along any almost everywhere strongly measurable vector
+({forward}`MeasureTheory.AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall`), and so do orbitwise
 almost everywhere equalities of two operator fields
-(`MeasureTheory.AEStronglyMeasurable.clm_apply_ae_eq_of_forall`).
+({forward}`MeasureTheory.AEStronglyMeasurable.clm_apply_ae_eq_of_forall`).
 
-Orbitwise essential bounds `‖A s x‖ ≤ C ‖x‖`, with exceptional sets depending on `x`, hold
+Orbitwise essential bounds $`\|A s x\| \le C \|x\|`, with exceptional sets depending on $`x`, hold
 almost everywhere at every almost everywhere strongly measurable vector
-(`MeasureTheory.ae_eNorm_apply_le_mul_of_forall`): its values almost surely lie in a separable
-set, and the bound passes from a countable dense subset to its closure.
+({forward}`MeasureTheory.ae_eNorm_apply_le_mul_of_forall`): its values almost surely lie in a
+separable set, and the bound passes from a countable dense subset to its closure.
 
-`AEStronglyMeasurable.bilin_apply` evaluates an a.e. strongly measurable bilinear operator
-field on two a.e. strongly measurable vectors.
+{forward (full := MeasureTheory.AEStronglyMeasurable.bilin_apply)}`AEStronglyMeasurable.bilin_apply`
+evaluates an a.e. strongly measurable bilinear operator field on two a.e. strongly measurable
+vectors.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_,
   Volume I, §1.1, Proposition 1.1.28, and §1.3, Proposition 1.3.1.
 -/
 
@@ -142,9 +148,9 @@ variable {S 𝕜 E F : Type*} [MeasurableSpace S] {μ : Measure S}
   [DenselyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Measurable almost norming vectors.** For a strongly measurable operator field
-`G : S → E →L[𝕜] F` and `c < 1`, there is a strongly measurable, countably valued `x : S → E`
-with `‖x s‖ ≤ 1` and `c ‖G s‖ ≤ ‖G s (x s)‖` for every `s`. -/
+/-- *Measurable almost norming vectors.* For a strongly measurable operator field
+{lean}`G : S → E →L[𝕜] F` and $`c < 1`, there is a strongly measurable, countably valued
+$`x : S \to E` with $`\|x s\| \le 1` and $`c \|G s\| \le \|G s (x s)\|` for every $`s`. -/
 theorem StronglyMeasurable.exists_stronglyMeasurable_almost_norming {G : S → E →L[𝕜] F}
     (hG : StronglyMeasurable G) {c : ℝ} (hc : c < 1) :
     ∃ x : S → E, StronglyMeasurable x ∧ (range x).Countable ∧ (∀ s, ‖x s‖ ≤ 1) ∧
@@ -170,10 +176,10 @@ theorem StronglyMeasurable.exists_stronglyMeasurable_almost_norming {G : S → E
     (countable_range w).mono (by rintro _ ⟨s, rfl⟩; exact mem_range_self _),
     fun s ↦ ht1 _ (mem_range_self _), fun s ↦ Nat.find_spec (hex s)⟩
 
-/-- **Measurable almost norming vectors, almost everywhere version.** For an almost everywhere
-strongly measurable operator field `G : S → E →L[𝕜] F` and `c < 1`, there is a strongly
-measurable, countably valued `x : S → E` with `‖x s‖ ≤ 1` for every `s` and
-`c ‖G s‖ ≤ ‖G s (x s)‖` for almost every `s`. -/
+/-- *Measurable almost norming vectors, almost everywhere version.* For an almost everywhere
+strongly measurable operator field {lean}`G : S → E →L[𝕜] F` and $`c < 1`, there is a strongly
+measurable, countably valued $`x : S \to E` with $`\|x s\| \le 1` for every $`s` and
+$`c \|G s\| \le \|G s (x s)\|` for almost every $`s`. -/
 theorem AEStronglyMeasurable.exists_stronglyMeasurable_almost_norming {G : S → E →L[𝕜] F}
     (hG : AEStronglyMeasurable G μ) {c : ℝ} (hc : c < 1) :
     ∃ x : S → E, StronglyMeasurable x ∧ (range x).Countable ∧ (∀ s, ‖x s‖ ≤ 1) ∧
@@ -188,9 +194,9 @@ section NormingRpow
 
 variable {S X : Type*} [MeasurableSpace S] [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- **Measurable almost norming vectors, power scaled.** For `c < 1` and `p > 1`, a strongly
-measurable field `H` of real functionals is almost normed by a strongly measurable field `w` of
-vectors of norm at most `‖H‖ ^ (p - 1)`: `c ‖H s‖ ^ p ≤ H s (w s)` for every `s`. -/
+/-- *Measurable almost norming vectors, power scaled.* For $`c < 1` and $`p > 1`, a strongly
+measurable field {lean}`H` of real functionals is almost normed by a strongly measurable field $`w`
+of vectors of norm at most $`\|H\|^{p - 1}`: $`c \|H s\|^p \le H s (w s)` for every $`s`. -/
 theorem StronglyMeasurable.exists_stronglyMeasurable_almost_norming_rpow
     {H : S → StrongDual ℝ X} (hH : StronglyMeasurable H) {c : ℝ} (hc : c < 1) {p : ℝ}
     (hp : 1 < p) :
@@ -228,10 +234,11 @@ section Bound
 variable {S 𝕜 E F : Type*} [MeasurableSpace S] [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **A measurable bound on a separable set.** An operator field `A : S → E →L[𝕜] F` whose orbits
-`s ↦ A s x` are strongly measurable admits, on any separable set `T` of vectors, a measurable
-pointwise bound: there is a measurable `a : S → ℕ` with `‖A s y‖ ≤ a s * ‖y‖` for all `s` and all
-`y ∈ T`. The operator norm `s ↦ ‖A s‖` itself need not be measurable. -/
+/-- *A measurable bound on a separable set.* An operator field {lean}`A : S → E →L[𝕜] F` whose
+orbits $`s \mapsto A s x` are strongly measurable admits, on any separable set {lean}`T` of vectors,
+a measurable pointwise bound: there is a measurable $`a : S \to \mathbb{N}` with
+$`\|A s y\| \le a s \cdot \|y\|` for all $`s` and all $`y \in T`. The operator norm
+$`s \mapsto \|A s\|` itself need not be measurable. -/
 theorem exists_measurable_norm_apply_le_mul {A : S → E →L[𝕜] F}
     (hA : ∀ x, StronglyMeasurable (fun s ↦ A s x)) {T : Set E} (hT : IsSeparable T) :
     ∃ a : S → ℕ, Measurable a ∧ ∀ s, ∀ y ∈ T, ‖A s y‖ ≤ a s * ‖y‖ := by
@@ -247,12 +254,12 @@ theorem exists_measurable_norm_apply_le_mul {A : S → E →L[𝕜] F}
       isClosed_le (by fun_prop) (by fun_prop)
     exact closure_minimal (fun d hd ↦ Nat.find_spec (hex s) d hd) hcl (hTD hy)
 
-/-- **Orbitwise essential bounds at a measurable vector.** If every orbit of an operator field
-`A : S → E →L[𝕜] F` satisfies `‖A s x‖ ≤ C ‖x‖` almost everywhere, with an exceptional set that
-may depend on `x`, then `‖A s (u s)‖ ≤ C ‖u s‖` almost everywhere for every almost everywhere
-strongly measurable `u`. The orbitwise bounds need not give `‖A s‖ ≤ C` almost everywhere when `E`
-is not separable; here they are only used on a countable dense subset of a separable set carrying
-almost all values of `u`. -/
+/-- *Orbitwise essential bounds at a measurable vector.* If every orbit of an operator field
+{lean}`A : S → E →L[𝕜] F` satisfies $`\|A s x\| \le C \|x\|` almost everywhere, with an exceptional
+set that may depend on $`x`, then $`\|A s (u s)\| \le C \|u s\|` almost everywhere for every almost
+everywhere strongly measurable {lean}`u`. The orbitwise bounds need not give $`\|A s\| \le C` almost
+everywhere when {lean}`E` is not separable; here they are only used on a countable dense subset of a
+separable set carrying almost all values of {lean}`u`. -/
 theorem ae_eNorm_apply_le_mul_of_forall {μ : Measure S} {A : S → E →L[𝕜] F} {C : NNReal}
     (hA : ∀ x, ∀ᵐ s ∂μ, ‖A s x‖ₑ ≤ C * ‖x‖ₑ) {u : S → E} (hu : AEStronglyMeasurable u μ) :
     ∀ᵐ s ∂μ, ‖A s (u s)‖ₑ ≤ C * ‖u s‖ₑ := by
@@ -265,10 +272,10 @@ theorem ae_eNorm_apply_le_mul_of_forall {μ : Measure S} {A : S → E →L[𝕜]
 
 end Bound
 
-/-- **Orbitwise bounds along a measurable vector.** If every orbit of an operator field obeys
-`‖A s x‖ ≤ c s * ‖x‖` almost everywhere, with an exceptional null set that may depend on `x`,
-then `‖A s (u s)‖ ≤ c s * ‖u s‖` almost everywhere for every almost everywhere strongly measurable
-`u`. No measurability of `A` or `c` is needed. -/
+/-- *Orbitwise bounds along a measurable vector.* If every orbit of an operator field obeys
+$`\|A s x\| \le c s \cdot \|x\|` almost everywhere, with an exceptional null set that may depend on
+$`x`, then $`\|A s (u s)\| \le c s \cdot \|u s\|` almost everywhere for every almost everywhere
+strongly measurable {lean}`u`. No measurability of {lean}`A` or {lean}`c` is needed. -/
 theorem AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall {μ : Measure S} {u : S → E}
     (hu : AEStronglyMeasurable u μ) {A : S → E →L[𝕜] F} {c : S → ℝ}
     (hA : ∀ x, ∀ᵐ s ∂μ, ‖A s x‖ ≤ c s * ‖x‖) :
@@ -279,10 +286,10 @@ theorem AEStronglyMeasurable.ae_norm_clm_apply_le_of_forall {μ : Measure S} {u 
   have hcl : IsClosed {y : E | ‖A s y‖ ≤ c s * ‖y‖} := isClosed_le (by fun_prop) (by fun_prop)
   exact closure_minimal (fun x hx ↦ hs x hx) hcl (hTD hus)
 
-/-- **Orbitwise equality along a measurable vector.** If two operator fields have almost everywhere
+/-- *Orbitwise equality along a measurable vector.* If two operator fields have almost everywhere
 equal orbits, with an exceptional null set that may depend on the vector, then they agree almost
-everywhere along every almost everywhere strongly measurable `u`. No measurability of the fields
-is needed. -/
+everywhere along every almost everywhere strongly measurable {lean}`u`. No measurability of the
+fields is needed. -/
 theorem AEStronglyMeasurable.clm_apply_ae_eq_of_forall {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {μ : Measure S} {u : S → E} (hu : AEStronglyMeasurable u μ)
     {A B : S → E →L[𝕜] G}

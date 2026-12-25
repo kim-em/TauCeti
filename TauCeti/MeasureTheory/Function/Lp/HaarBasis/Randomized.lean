@@ -11,22 +11,24 @@ public import TauCeti.Analysis.Normed.Module.UMD.Randomized.Comparison
 import TauCeti.Analysis.Normed.Module.UMD.Randomized.Symmetrization
 import TauCeti.Analysis.Normed.Module.ProjectionFamily.LpSeries
 
+set_option doc.verso true
+
 /-!
 # Randomized Banach-valued Haar expansions
 
-Assume finite upper and lower randomized martingale bounds at an exponent 1 ≤ p < ∞.
-For a Bochner Lᵖ function on the unit interval, the independently signed Haar expansion,
-including its mean component, converges unconditionally in the Bochner
-Lᵖ space of Lᵖ-valued random variables. For input `f` and randomized sum `F`, the bounds are
-`‖F‖ ≤ B * ‖f‖` and `‖f‖ ≤ A * ‖F‖`, where `B` is the upper randomized martingale
-constant and `A` is the lower one. The two constants are retained separately.
+Assume finite upper and lower randomized martingale bounds at an exponent 1 ≤ p < ∞. For a Bochner
+Lᵖ function on the unit interval, the independently signed Haar expansion, including its mean
+component, converges unconditionally in the Bochner Lᵖ space of Lᵖ-valued random variables. For
+input $`f` and randomized sum $`F`, the bounds are $`\|F\| \le B \cdot \|f\|` and
+$`\|f\| \le A \cdot \|F\|`, where $`B` is the upper randomized martingale constant and $`A` is the
+lower one. The two constants are retained separately.
 
 Randomization uses the countable product of uniform real signs, also for complex
 fibres regarded as real spaces. No separability assumption on the Banach space is needed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.2, pp. 287–290.
 -/
 

@@ -8,32 +8,37 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate identities acting on bounded functions
 
-Translation is not continuous on `L^∞`, and an approximate identity `K_c = c⁻ⁿ K (c⁻¹ ·)` does not
-converge to the identity in the `L^∞` norm. It does converge after integration against a fixed
-integrable weight. This file proves the two statements of this kind needed to multiply limits of
-bounded functions, for instance the low-frequency truncations of two bounded functions.
+Translation is not continuous on $`L^{\infty}`, and an approximate identity
+$`K_c = c^{-n} K (c^{-1} \cdot)` does not converge to the identity in the $`L^{\infty}` norm. It
+does converge after integration against a fixed integrable weight. This file proves the two
+statements of this kind needed to multiply limits of bounded functions, for instance the
+low-frequency truncations of two bounded functions.
 
-* **Weighted continuity of translation.** If `w` is integrable and `f` is essentially bounded, then
-  `∫ |w(x)| ‖f(x + h) - f(x)‖ dx → 0` as `h → 0`
-  (`MeasureTheory.tendsto_lintegral_eNorm_mul_eNorm_comp_add_sub`). Writing
-  `w(x) (f(x + h) - f(x)) = (w(x) - w(x + h)) f(x + h) + ((w f)(x + h) - (w f)(x))` reduces this to
-  the continuity of translation in `L¹` for the integrable functions `w` and `w f`.
-* **Weighted convergence of an approximate identity.** If moreover `K` is integrable with
-  `∫ K = 1`, then the averages `∫ K(s) f(x - c s) ds`, which are the convolutions of `f` with the
-  dilates `K_c`, satisfy `∫ |w(x)| ‖∫ K(s) f(x - c s) ds - f(x)‖ dx → 0` as `c → 0`
-  (`MeasureTheory.tendsto_lintegral_eNorm_mul_eNorm_integral_smul_comp_sub_smul_sub`). The kernel
-  need not be nonnegative or compactly supported. Since `∫ K = 1`, the difference is
-  `∫ K(s) (f(x - c s) - f(x)) ds`; Tonelli's theorem bounds the weighted integral by
-  `∫ |K(s)| Φ(-c s) ds`, where `Φ(h)` is the quantity of the first statement, and dominated
-  convergence finishes the proof.
+* *Weighted continuity of translation.* If $`w` is integrable and $`f` is essentially bounded, then
+  $`\int |w(x)| \, \|f(x + h) - f(x)\| \, dx \to 0` as $`h \to 0`
+  ({forward}`MeasureTheory.tendsto_lintegral_eNorm_mul_eNorm_comp_add_sub`). Writing
+  $`w(x) (f(x + h) - f(x)) = (w(x) - w(x + h)) f(x + h) + ((w f)(x + h) - (w f)(x))` reduces this to
+  the continuity of translation in $`L^1` for the integrable functions $`w` and $`w f`.
+* *Weighted convergence of an approximate identity.* If moreover $`K` is integrable with
+  $`\int K = 1`, then the averages $`\int K(s) f(x - c s) \, ds`, which are the convolutions of $`f`
+  with the dilates $`K_c`, satisfy
+  $`\int |w(x)| \, \left\|\int K(s) f(x - c s) \, ds - f(x)\right\| \, dx \to 0` as $`c \to 0`
+  ({forward}`MeasureTheory.tendsto_lintegral_eNorm_mul_eNorm_integral_smul_comp_sub_smul_sub`). The
+  kernel need not be nonnegative or compactly supported. Since $`\int K = 1`, the difference is
+  $`\int K(s) (f(x - c s) - f(x)) \, ds`; Tonelli's theorem bounds the weighted integral by
+  $`\int |K(s)| \, \Phi(-c s) \, ds`, where $`\Phi(h)` is the quantity of the first statement, and
+  dominated convergence finishes the proof.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 1.2 (approximate identities).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 1.2 (approximate identities).
 -/
 
 public section
@@ -51,8 +56,9 @@ variable [NormedField 𝕜] [NormedSpace 𝕜 F] [AddZeroClass E] [MeasurableSpa
   [TopologicalSpace E] [ContinuousAdd E] [BorelSpace E] [R1Space E]
   {μ : Measure E} [μ.IsAddRightInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
-/-- **Weighted continuity of translation for bounded functions.** If `w` is integrable and `f` is
-essentially bounded, then `∫ |w(x)| ‖f(x + h) - f(x)‖ dx → 0` as `h → 0`. -/
+/-- *Weighted continuity of translation for bounded functions.* If {lean}`w` is integrable and
+{lean}`f` is essentially bounded, then $`\int |w(x)| \, \|f(x + h) - f(x)\| \, dx \to 0` as
+$`h \to 0`. -/
 theorem tendsto_lintegral_eNorm_mul_eNorm_comp_add_sub {w : E → 𝕜} (hw : Integrable w μ)
     {f : E → F} (hf : AEStronglyMeasurable f μ) {C : ℝ} (hC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
     Tendsto (fun h : E ↦ ∫⁻ x, ‖w x‖ₑ * ‖f (x + h) - f x‖ₑ ∂μ) (𝓝 0) (𝓝 0) := by
@@ -108,10 +114,11 @@ section ApproximateIdentity
 variable [RCLike 𝕜] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The Tonelli bound for an approximate identity.** Let `K` be integrable with `∫ K = 1`, and let
-`w₀` and `f₀` be strongly measurable with `f₀` bounded. Then the weighted distance of the average
-`∫ K(s) f₀(x - c s) ds` from `f₀` is at most `∫ |K(s)| Φ(-c s) ds`, where
-`Φ(h) = ∫ |w₀(x)| ‖f₀(x + h) - f₀(x)‖ dx`. -/
+/-- *The Tonelli bound for an approximate identity.* Let {lean}`K` be integrable with $`\int K = 1`,
+and let {lean}`w₀` and {lean}`f₀` be strongly measurable with {lean}`f₀` bounded. Then the weighted
+distance of the average $`\int K(s) f_0(x - c s) \, ds` from {lean}`f₀` is at most
+$`\int |K(s)| \, \Phi(-c s) \, ds`, where
+$`\Phi(h) = \int |w_0(x)| \, \|f_0(x + h) - f_0(x)\| \, dx`. -/
 private theorem lintegral_eNorm_mul_eNorm_integral_smul_comp_sub_smul_sub_le [CompleteSpace F]
     {K : E → 𝕜} (hK : Integrable K μ) (hK1 : ∫ s, K s ∂μ = 1) {w₀ : E → 𝕜}
     (hw₀m : StronglyMeasurable w₀) {f₀ : E → F} (hf₀m : StronglyMeasurable f₀) {C : ℝ}
@@ -155,8 +162,10 @@ private theorem lintegral_eNorm_mul_eNorm_integral_smul_comp_sub_smul_sub_le [Co
         ring
 
 omit [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] in
-/-- **Dominated convergence along the dilations.** If `K` is integrable and `Φ` is measurable,
-bounded, and tends to zero at the origin, then `∫ |K(s)| Φ(-c s) ds → 0` as `c → 0`. -/
+/-- *Dominated convergence along the dilations.* If {lean}`K` is integrable and {lean}`Φ` is
+measurable, bounded, and tends to zero at the origin, then $`\int |K(s)| \, \Phi(-c s) \, ds \to 0`
+as $`c \to 0`.
+-/
 private theorem tendsto_lintegral_eNorm_mul_comp_neg_smul {K : E → 𝕜} (hK : Integrable K μ)
     {Φ : E → ℝ≥0∞} (hΦ : Tendsto Φ (𝓝 0) (𝓝 0)) (hΦm : Measurable Φ) {B : ℝ≥0∞} (hB : B ≠ ∞)
     (hΦB : ∀ h, Φ h ≤ B) :
@@ -173,11 +182,12 @@ private theorem tendsto_lintegral_eNorm_mul_comp_neg_smul {K : E → 𝕜} (hK :
     (by fun_prop : Continuous fun c : ℝ ↦ -(c • s)).tendsto' 0 0 (by simp)
   simpa using ENNReal.Tendsto.const_mul (hΦ.comp hs) (Or.inr eNorm_ne_top)
 
-/-- **Weighted convergence of an approximate identity on bounded functions.** Let `K` be
-integrable with `∫ K = 1`, let `w` be integrable and let `f` be essentially bounded. Then the
-averages `∫ K(s) f(x - c s) ds` of `f` against the dilates of `K` satisfy
+/-- *Weighted convergence of an approximate identity on bounded functions.* Let {lean}`K` be
+integrable with $`\int K = 1`, let {lean}`w` be integrable and let {lean}`f` be essentially bounded.
+Then the averages $`\int K(s) f(x - c s) \, ds` of {lean}`f` against the dilates of {lean}`K`
+satisfy
 
-`∫ |w(x)| ‖∫ K(s) f(x - c s) ds - f(x)‖ dx → 0` as `c → 0`. -/
+$`\int |w(x)| \, \left\|\int K(s) f(x - c s) \, ds - f(x)\right\| \, dx \to 0` as $`c \to 0`. -/
 theorem tendsto_lintegral_eNorm_mul_eNorm_integral_smul_comp_sub_smul_sub [CompleteSpace F]
     {K : E → 𝕜} (hK : Integrable K μ) (hK1 : ∫ s, K s ∂μ = 1) {w : E → 𝕜} (hw : Integrable w μ)
     {f : E → F} (hf : AEStronglyMeasurable f μ) {C : ℝ} (hC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :

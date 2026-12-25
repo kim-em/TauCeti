@@ -9,26 +9,32 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.MeasureTheory.Function.Lp.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded bilinear maps from pointwise products in `Lᵖ`
+# Bounded bilinear maps from pointwise products in $`L^p`
 
-Let `X`, `Y` and `Z` be Banach spaces of functions, embedded continuously in `Lᵖ`, `L^q` and `L^r`
-by `iX`, `iY` and an injective `iZ`, as a Sobolev space is embedded in the Lebesgue space of the
-same exponent. Let `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃` be continuous bilinear. If for all `x ∈ X` and `y ∈ Y`
-some `z ∈ Z` is, almost everywhere, the pointwise product `B (iX x) (iY y)`, then this product is
-a bounded bilinear map `X × Y → Z` (`ContinuousLinearMap.bilinOfAeEq`).
+Let $`X`, $`Y` and $`Z` be Banach spaces of functions, embedded continuously in $`L^p`, $`L^q` and
+$`L^r` by $`\operatorname{iX}`, $`\operatorname{iY}` and an injective $`\operatorname{iZ}`, as a
+Sobolev space is embedded in the Lebesgue space of the same exponent. Let $`B`, a continuous
+$`\Bbbk`-linear map from $`F_1` to the continuous $`\Bbbk`-linear maps from $`F_2` to $`F_3`, be
+continuous bilinear. If for all $`x \in X` and $`y \in Y` some $`z \in Z` is, almost everywhere, the
+pointwise product $`B(\operatorname{iX}(x), \operatorname{iY}(y))`, then this product is a bounded
+bilinear map $`X \times Y \to Z` ({forward}`ContinuousLinearMap.bilinOfAeEq`).
 
 So a multiplication theorem for such spaces needs no norm estimate: it suffices that the products
-lie in `Z`. Bilinearity holds because the product `z` is determined by `iZ z`. Boundedness comes
-from the closed graph theorem, applied in each variable in turn: the triples `(f, g, h)` with
-`h = B (f, g)` almost everywhere are closed in `Lᵖ × L^q × L^r`
-(`TauCeti.isClosed_setOf_ae_eq_apply_apply`).
+lie in $`Z`. Bilinearity holds because the product $`z` is determined by $`\operatorname{iZ}(z)`.
+Boundedness comes from the closed graph theorem, applied in each variable in turn: the triples
+$`(f, g, h)` with $`h = B(f, g)` almost everywhere are closed in $`L^p \times L^q \times L^r`
+({name}`TauCeti.isClosed_setOf_ae_eq_apply_apply`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.bilinOfAeEq`: the product as a continuous bilinear map, characterized by
-  `ContinuousLinearMap.coeFn_bilinOfAeEq` and `ContinuousLinearMap.eq_bilinOfAeEq_iff`.
+* {forward}`ContinuousLinearMap.bilinOfAeEq`: the product as a continuous bilinear map,
+  characterized by {forward}`ContinuousLinearMap.coeFn_bilinOfAeEq` and
+  {forward}`ContinuousLinearMap.eq_bilinOfAeEq_iff`.
 -/
 
 public section
@@ -51,7 +57,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {α : Type*} [MeasurableS
   {h : ∀ x y, ∃ z, iZ z =ᵐ[μ] fun t ↦ B (iX x t) (iY y t)}
 
 variable (h) in
-/-- A chosen product of `x` and `y`; see `ContinuousLinearMap.bilinOfAeEq`. -/
+/-- A chosen product of {lean}`x` and {lean}`y`; see {forward}`ContinuousLinearMap.bilinOfAeEq`. -/
 private def mulAux (x : X) (y : Y) : Z :=
   (h x y).choose
 
@@ -66,7 +72,7 @@ private theorem eq_mulAux_iff {x : X} {y : Y} {z : Z} :
 
 include hiZ in
 /-- The chosen product is additive and homogeneous in each variable, since the pointwise product
-is and the product is determined by its image under `iZ`. -/
+is and the product is determined by its image under {lean}`iZ`. -/
 private theorem mulAux_smul_add_smul_left (a b : 𝕜) (x x' : X) (y : Y) :
     mulAux h (a • x + b • x') y = a • mulAux h x y + b • mulAux h x' y := by
   refine ((eq_mulAux_iff (h := h) (hiZ := hiZ)).2 ?_).symm
@@ -89,8 +95,9 @@ private theorem mulAux_smul_add_smul_right (a b : 𝕜) (x : X) (y y' : Y) :
     with t h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈
   simp only [map_add, map_smul, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, Pi.add_apply, Pi.smul_apply]
 
-/-- If `xₙ → x`, `yₙ → y` and `zₙ → z`, with `iZ zₙ = B (iX xₙ) (iY yₙ)` almost everywhere, then
-`iZ z = B (iX x) (iY y)` almost everywhere. -/
+/-- If $`x_n \to x`, $`y_n \to y` and $`z_n \to z`, with
+$`\operatorname{iZ}(z_n) = B(\operatorname{iX}(x_n), \operatorname{iY}(y_n))` almost everywhere,
+then $`\operatorname{iZ}(z) = B(\operatorname{iX}(x), \operatorname{iY}(y))` almost everywhere. -/
 private theorem ae_eq_of_tendsto {x : ℕ → X} {x₀ : X} {y : ℕ → Y} {y₀ : Y} {z : ℕ → Z} {z₀ : Z}
     (hx : Tendsto x atTop (𝓝 x₀)) (hy : Tendsto y atTop (𝓝 y₀)) (hz : Tendsto z atTop (𝓝 z₀))
     (hxyz : ∀ n, iZ (z n) =ᵐ[μ] fun t ↦ B (iX (x n) t) (iY (y n) t)) :
@@ -103,7 +110,7 @@ private theorem ae_eq_of_tendsto {x : ℕ → X} {x₀ : X} {y : ℕ → Y} {y�
 variable [CompleteSpace Y] [CompleteSpace Z]
 
 variable (hiZ h) in
-/-- Multiplication by `x`, as a continuous linear map, by the closed graph theorem. -/
+/-- Multiplication by {lean}`x`, as a continuous linear map, by the closed graph theorem. -/
 private def mulLeftL (x : X) : Y →L[𝕜] Z :=
   ContinuousLinearMap.ofSeqClosedGraph
     (g := { toFun := mulAux h x
@@ -120,11 +127,13 @@ private theorem mulLeftL_apply (x : X) (y : Y) : mulLeftL hiZ h x y = mulAux h x
 variable [CompleteSpace X]
 
 variable (B iX iY hiZ h) in
-/-- **The product as a bounded bilinear map.** Let `iX : X → Lᵖ`, `iY : Y → L^q` and an injective
-`iZ : Z → L^r` be continuous linear maps of Banach spaces, and `B` a continuous bilinear map, such
-that for all `x` and `y` some `z` has `iZ z = B (iX x) (iY y)` almost everywhere (`h`). This `z`
-is unique, and `x, y ↦ z` is a continuous bilinear map, characterized by
-`ContinuousLinearMap.coeFn_bilinOfAeEq` and `ContinuousLinearMap.eq_bilinOfAeEq_iff`. -/
+/-- *The product as a bounded bilinear map.* Let $`\operatorname{iX} : X \to L^p`, {lean}`iY` from
+$`Y` to $`L^q` and an injective {lean}`iZ` from $`Z` to $`L^r` be continuous linear maps of Banach
+spaces, and {lean}`B` a continuous bilinear map, such that for all $`x` and $`y` some $`z` has
+$`\operatorname{iZ}(z) = B(\operatorname{iX}(x), \operatorname{iY}(y))` almost everywhere
+({lean}`h`). This $`z` is unique, and $`x, y \mapsto z` is a continuous bilinear map, characterized
+by {forward}`ContinuousLinearMap.coeFn_bilinOfAeEq` and
+{forward}`ContinuousLinearMap.eq_bilinOfAeEq_iff`. -/
 def bilinOfAeEq : X →L[𝕜] Y →L[𝕜] Z :=
   ContinuousLinearMap.ofSeqClosedGraph
     (g := { toFun := mulLeftL hiZ h
@@ -143,14 +152,15 @@ private theorem bilinOfAeEq_apply_apply (x : X) (y : Y) :
   rw [bilinOfAeEq, ContinuousLinearMap.coeFn_ofSeqClosedGraph, LinearMap.coe_mk, AddHom.coe_mk,
     mulLeftL_apply]
 
-/-- The product `bilinOfAeEq B iX iY hiZ h x y` is, under `iZ`, the pointwise product. -/
+/-- The product {lean}`bilinOfAeEq B iX iY hiZ h x y` is, under {lean}`iZ`, the pointwise product.
+-/
 theorem coeFn_bilinOfAeEq (x : X) (y : Y) :
     iZ (bilinOfAeEq B iX iY hiZ h x y) =ᵐ[μ] fun t ↦ B (iX x t) (iY y t) := by
   rw [bilinOfAeEq_apply_apply]
   exact coeFn_mulAux x y
 
-/-- The product `bilinOfAeEq B iX iY hiZ h x y` is the unique `z` such that `iZ z` is the pointwise
-product of `iX x` and `iY y`. -/
+/-- The product {lean}`bilinOfAeEq B iX iY hiZ h x y` is the unique {lean}`z` such that {lean}`iZ z`
+is the pointwise product of {lean}`iX x` and {lean}`iY y`. -/
 theorem eq_bilinOfAeEq_iff {x : X} {y : Y} {z : Z} :
     z = bilinOfAeEq B iX iY hiZ h x y ↔ iZ z =ᵐ[μ] fun t ↦ B (iX x t) (iY y t) := by
   rw [bilinOfAeEq_apply_apply]

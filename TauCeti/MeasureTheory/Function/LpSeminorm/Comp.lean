@@ -15,65 +15,77 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition by a map with dominated pushforward
 
-Let `f : α → β` be almost everywhere measurable for `μ`. If `μ.map f ≤ C • ν`, then
-`eLpNorm (g ∘ f) p μ ≤ C ^ (1/p) * eLpNorm g p ν` for every `p`
-(`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`). The codomain only needs a continuous
-extended norm. For a normed vector space codomain, `C < ⊤`, and `1 ≤ p`, this estimate gives
-boundedness of precomposition from `Lᵖ(ν)` to `Lᵖ(μ)`, with norm at most `C ^ (1/p)`.
+Let $`f : \alpha \to \beta` be almost everywhere measurable for $`\mu`. If
+$`\operatorname{map}(f, \mu) \le C \cdot \nu`, then
+$`\operatorname{eLpNorm}(g \circ f, p, \mu) \le C^{1/p} \cdot \operatorname{eLpNorm}(g, p, \nu)` for
+every $`p` ({forward}`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`). The codomain only needs a
+continuous extended norm. For a normed vector space codomain, $`C < \top`, and $`1 \le p`, this
+estimate gives boundedness of precomposition from $`L^p(\nu)` to $`L^p(\mu)`, with norm at most
+$`C^{1/p}`.
 
 For a measure-preserving measurable embedding the bound is an equality, also after restricting to
-the preimage of an arbitrary set (`MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_preimage`).
+the preimage of an arbitrary set
+({forward}`MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_preimage`).
 
 The same domination pushes integrals over balls forward along a Lipschitz map:
-`∫_{B(c, s)} g ∘ Φ dμ ≤ K ∫_{B(Φ c, L s)} g dν` when `Φ` is `L`-Lipschitz and `μ.map Φ ≤ K • ν`
-(`LipschitzWith.setLIntegral_ball_comp_le_of_map_le`). If moreover the ball `B(Φ c, L s)` has
-`ν`-measure at most `D` times the `μ`-measure of `B(c, s)`, the averages satisfy
-`⨍_{B(c, s)} g ∘ Φ dμ ≤ K D ⨍_{B(Φ c, L s)} g dν`
-(`LipschitzWith.setLAverage_ball_comp_le_of_map_le`).
+$`\int_{B(c, s)} g \circ \Phi \, d\mu \le K \int_{B(\Phi c, L s)} g \, d\nu` when $`\Phi` is
+$`L`-Lipschitz and $`\operatorname{map}(\Phi, \mu) \le K \cdot \nu`
+({forward}`LipschitzWith.setLIntegral_ball_comp_le_of_map_le`). If moreover the ball
+$`B(\Phi c, L s)` has $`\nu`-measure at most $`D` times the $`\mu`-measure of $`B(c, s)`, the
+averages satisfy
+$`\mathop{{-}\!\!\!\!\!\!\int}_{B(c, s)} g \circ \Phi \, d\mu \le K D \mathop{{-}\!\!\!\!\!\!\int}_{B(\Phi c, L s)} g \, d\nu`
+({forward}`LipschitzWith.setLAverage_ball_comp_le_of_map_le`).
 
-For `p = ∞` no bound on the pushforward is needed: precomposition with a quasi-measure-preserving
-map, such as the projection `Prod.fst` from a product of σ-finite measures, preserves `L^∞`
-(`MeasureTheory.MemLp.comp_quasiMeasurePreserving_top`). For an arbitrary measure on a product, a
-bounded function of the first coordinate is still in `L^∞` (`MeasureTheory.memLp_top_comp_fst`).
-Conversely, pushing forward along `f ∈ Lᵖ(μ)` makes the identity lie in `Lᵖ(μ.map f)` on any Borel
-pseudometrizable codomain, with no separability assumption (`MeasureTheory.MemLp.id_map`).
+For $`p = \infty` no bound on the pushforward is needed: precomposition with a
+quasi-measure-preserving map, such as the projection {name}`Prod.fst` from a product of σ-finite
+measures, preserves $`L^{\infty}` ({forward}`MeasureTheory.MemLp.comp_quasiMeasurePreserving_top`).
+For an arbitrary measure on a product, a bounded function of the first coordinate is still in
+$`L^{\infty}` ({forward}`MeasureTheory.memLp_top_comp_fst`). Conversely, pushing forward along
+$`f \in L^p(\mu)` makes the identity lie in $`L^p(\operatorname{map}(f, \mu))` on any Borel
+pseudometrizable codomain, with no separability assumption ({forward}`MeasureTheory.MemLp.id_map`).
 
 ## Main declarations
 
-* `MeasureTheory.eLpNorm_comp_le_of_map_le_smul`: the `eLpNorm` bound for precomposition.
-* `LipschitzWith.setLIntegral_ball_comp_le_of_map_le`,
-  `LipschitzWith.setLAverage_ball_comp_le_of_map_le`: pushing a ball integral, respectively a ball
-  average, forward along a Lipschitz map with dominated pushforward.
-* `MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_preimage`,
-  `MeasureTheory.MeasurePreserving.memLp_comp_restrict_preimage_iff`: a measure-preserving
-  measurable embedding `f` identifies the `Lᵖ` seminorm of `g ∘ f` on `f ⁻¹' s` with that of `g`
-  on `s`.
-* `MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_le_of_mapsTo`: a measure-preserving map
-  sending `s` into a measurable set `t` satisfies `‖g ∘ f‖_{Lᵖ(s)} ≤ ‖g‖_{Lᵖ(t)}`.
-* `MeasureTheory.MemLp.comp_quasiMeasurePreserving_top`: precomposition with a
-  quasi-measure-preserving map preserves `L^∞`.
-* `MeasureTheory.memLp_top_comp_fst`: for any measure on a product, a bounded function of the
-  first coordinate is in `L^∞`.
-* `MeasureTheory.MemLp.id_map`: if `f ∈ Lᵖ(μ)` takes values in a Borel pseudometrizable space,
-  then `id ∈ Lᵖ(μ.map f)`.
-* `ContinuousLinearMap.eLpNorm_comp_le`: postcomposition with a continuous semilinear map scales
-  `eLpNorm` by at most its operator norm, with no measurability assumption.
-* `MeasureTheory.MemLp.comp_of_norm_le_mul_one_add`: over a finite measure, postcomposition with a
-  strongly measurable map of linear growth preserves `Lᵖ`.
-* `LipschitzWith.comp_memLp_of_isFiniteMeasure`: over a finite measure, postcomposition with a
-  Lipschitz map preserves `Lᵖ`.
-* `MeasureTheory.MeasurePreserving.eLpNorm_clm_comp_restrict_le_of_mapsTo`: for a
-  measure-preserving map sending `s` into a measurable set `t` and a continuous semilinear map `L`
-  of norm at most `κ`, `‖L ∘ g ∘ f‖_{Lᵖ(s)} ≤ κ ‖g‖_{Lᵖ(t)}`.
-* `Isometry.eLpNorm_comp_of_map_zero`, `LinearIsometry.eLpNorm_comp`,
-  `LinearIsometryEquiv.eLpNorm_comp`: postcomposition with an isometry fixing zero, such as a
-  linear isometry, preserves `eLpNorm`.
-* `Homeomorph.memLp_comp_restrict_of_forall_isCompact`: precomposition with a measure-preserving
-  homeomorphism preserves `Lᵖ` integrability on compact subsets.
+* {forward}`MeasureTheory.eLpNorm_comp_le_of_map_le_smul`: the {name}`MeasureTheory.eLpNorm` bound
+  for precomposition.
+* {forward}`LipschitzWith.setLIntegral_ball_comp_le_of_map_le`,
+  {forward}`LipschitzWith.setLAverage_ball_comp_le_of_map_le`: pushing a ball integral, respectively
+  a ball average, forward along a Lipschitz map with dominated pushforward.
+* {forward}`MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_preimage`,
+  {forward}`MeasureTheory.MeasurePreserving.memLp_comp_restrict_preimage_iff`: a measure-preserving
+  measurable embedding $`f` identifies the $`L^p` seminorm of $`g \circ f` on
+  {forward_lean}`f ⁻¹' s` with that of $`g` on $`s`.
+* {forward}`MeasureTheory.MeasurePreserving.eLpNorm_comp_restrict_le_of_mapsTo`: a
+  measure-preserving map sending $`s` into a measurable set $`t` satisfies
+  $`\|g \circ f\|_{L^p(s)} \le \|g\|_{L^p(t)}`.
+* {forward}`MeasureTheory.MemLp.comp_quasiMeasurePreserving_top`: precomposition with a
+  quasi-measure-preserving map preserves $`L^{\infty}`.
+* {forward}`MeasureTheory.memLp_top_comp_fst`: for any measure on a product, a bounded function of
+  the first coordinate is in $`L^{\infty}`.
+* {forward}`MeasureTheory.MemLp.id_map`: if $`f \in L^p(\mu)` takes values in a Borel
+  pseudometrizable space, then $`\operatorname{id} \in L^p(\operatorname{map}(f, \mu))`.
+* {forward}`ContinuousLinearMap.eLpNorm_comp_le`: postcomposition with a continuous semilinear map
+  scales {name}`MeasureTheory.eLpNorm` by at most its operator norm, with no measurability
+  assumption.
+* {forward}`MeasureTheory.MemLp.comp_of_norm_le_mul_one_add`: over a finite measure, postcomposition
+  with a strongly measurable map of linear growth preserves $`L^p`.
+* {forward}`LipschitzWith.comp_memLp_of_isFiniteMeasure`: over a finite measure, postcomposition
+  with a Lipschitz map preserves $`L^p`.
+* {forward}`MeasureTheory.MeasurePreserving.eLpNorm_clm_comp_restrict_le_of_mapsTo`: for a
+  measure-preserving map sending $`s` into a measurable set $`t` and a continuous semilinear map
+  $`L` of norm at most $`\kappa`, $`\|L \circ g \circ f\|_{L^p(s)} \le \kappa \|g\|_{L^p(t)}`.
+* {forward}`Isometry.eLpNorm_comp_of_map_zero`, {forward}`LinearIsometry.eLpNorm_comp`,
+  {forward}`LinearIsometryEquiv.eLpNorm_comp`: postcomposition with an isometry fixing zero, such as
+  a linear isometry, preserves {name}`MeasureTheory.eLpNorm`.
+* {forward}`Homeomorph.memLp_comp_restrict_of_forall_isCompact`: precomposition with a
+  measure-preserving homeomorphism preserves $`L^p` integrability on compact subsets.
 -/
 
 public section
@@ -85,9 +97,11 @@ namespace MeasureTheory
 variable {α β ε : Type*} [MeasurableSpace α] [MeasurableSpace β] [TopologicalSpace ε]
   [ContinuousENorm ε] {μ : Measure α} {ν : Measure β} {f : α → β} {g : β → ε}
 
-/-- **`eLpNorm` bound for precomposition.** If `f` pushes `μ` forward to at most `C • ν`, then
-`eLpNorm (g ∘ f) p μ ≤ C ^ (1/p) * eLpNorm g p ν`. No measurability assumption on `g` is
-needed: its `eLpNorm` is infinite when it is not almost everywhere strongly measurable. -/
+/-- *{name}`eLpNorm` bound for precomposition.* If {lean}`f` pushes {lean}`μ` forward to at most
+$`C \cdot \nu`, then
+$`\operatorname{eLpNorm}(g \circ f, p, \mu) \le C^{1/p} \cdot \operatorname{eLpNorm}(g, p, \nu)`. No
+measurability assumption on {lean}`g` is needed: its {name}`eLpNorm` is infinite when it is not
+almost everywhere strongly measurable. -/
 theorem eLpNorm_comp_le_of_map_le_smul {C : ℝ≥0∞} (hf : AEMeasurable f μ) (hmap : μ.map f ≤ C • ν)
     (p : ℝ≥0∞) :
     eLpNorm (g ∘ f) p μ ≤ C ^ (1 / p).toReal * eLpNorm g p ν := by
@@ -100,25 +114,26 @@ theorem eLpNorm_comp_le_of_map_le_smul {C : ℝ≥0∞} (hf : AEMeasurable f μ)
     simp [hμ]
   simp [eLpNorm_of_not_aestronglyMeasurable hg, hC]
 
-/-- **Measure-preserving change of variables on a preimage.** If `f` is a measurable embedding
-carrying `μ` to `ν`, then the `Lᵖ` seminorm of `g ∘ f` on `f ⁻¹' s` is that of `g` on `s`. Neither
-`g` nor `s` needs to be measurable. -/
+/-- *Measure-preserving change of variables on a preimage.* If {lean}`f` is a measurable embedding
+carrying {lean}`μ` to {lean}`ν`, then the $`L^p` seminorm of $`g \circ f` on {lean}`f ⁻¹' s` is that
+of {lean}`g` on {lean}`s`. Neither {lean}`g` nor {lean}`s` needs to be measurable. -/
 theorem MeasurePreserving.eLpNorm_comp_restrict_preimage (hf : MeasurePreserving f μ ν)
     (he : MeasurableEmbedding f) (g : β → ε) (p : ℝ≥0∞) (s : Set β) :
     eLpNorm (g ∘ f) p (μ.restrict (f ⁻¹' s)) = eLpNorm g p (ν.restrict s) := by
   rw [← he.eLpNorm_map_measure, (hf.restrict_preimage_emb he s).map_eq]
 
-/-- **Measure-preserving change of variables in `Lᵖ` on a preimage.** If `f` is a measurable
-embedding carrying `μ` to `ν`, then `g ∘ f` is `Lᵖ` on `f ⁻¹' s` exactly when `g` is `Lᵖ` on
-`s`. -/
+/-- *Measure-preserving change of variables in $`L^p` on a preimage.* If {lean}`f` is a measurable
+embedding carrying {lean}`μ` to {lean}`ν`, then $`g \circ f` is $`L^p` on {lean}`f ⁻¹' s` exactly
+when {lean}`g` is $`L^p` on {lean}`s`. -/
 theorem MeasurePreserving.memLp_comp_restrict_preimage_iff (hf : MeasurePreserving f μ ν)
     (he : MeasurableEmbedding f) {g : β → ε} {p : ℝ≥0∞} {s : Set β} :
     MemLp (g ∘ f) p (μ.restrict (f ⁻¹' s)) ↔ MemLp g p (ν.restrict s) := by
   rw [← he.memLp_map_measure_iff, (hf.restrict_preimage_emb he s).map_eq]
 
-/-- **Measure-preserving change of variables into a set.** If `f` carries `μ` to `ν` and maps `s`
-into a measurable set `t`, then `eLpNorm (g ∘ f) p (μ.restrict s) ≤ eLpNorm g p (ν.restrict t)`.
-No measurability assumption on `g` is needed. -/
+/-- *Measure-preserving change of variables into a set.* If {lean}`f` carries {lean}`μ` to {lean}`ν`
+and maps {lean}`s` into a measurable set {lean}`t`, then
+{lean}`eLpNorm (g ∘ f) p (μ.restrict s) ≤ eLpNorm g p (ν.restrict t)`. No measurability assumption
+on {lean}`g` is needed. -/
 theorem MeasurePreserving.eLpNorm_comp_restrict_le_of_mapsTo (hf : MeasurePreserving f μ ν)
     {s : Set α} {t : Set β} (ht : MeasurableSet t) (h : Set.MapsTo f s t) (g : β → ε)
     (p : ℝ≥0∞) :
@@ -128,8 +143,8 @@ theorem MeasurePreserving.eLpNorm_comp_restrict_le_of_mapsTo (hf : MeasurePreser
   simpa using eLpNorm_comp_le_of_map_le_smul (C := 1) hf'.measurable.aemeasurable
     (by rw [hf'.map_eq, one_smul]) p
 
-/-- **Precomposition preserves `L^∞`.** If `g ∈ L^∞(ν)` and `f` is quasi-measure-preserving
-from `μ` to `ν`, then `g ∘ f ∈ L^∞(μ)`. -/
+/-- *Precomposition preserves $`L^{\infty}`.* If $`g \in L^{\infty}(\nu)` and {lean}`f` is
+quasi-measure-preserving from {lean}`μ` to {lean}`ν`, then $`g \circ f \in L^{\infty}(\mu)`. -/
 theorem MemLp.comp_quasiMeasurePreserving_top (hg : MemLp g ∞ ν)
     (hf : QuasiMeasurePreserving f μ ν) : MemLp (g ∘ f) ∞ μ := by
   have hgm := hg.aestronglyMeasurable
@@ -138,26 +153,26 @@ theorem MemLp.comp_quasiMeasurePreserving_top (hg : MemLp g ∞ ν)
     eLpNorm_exponent_top (hgm.comp_quasiMeasurePreserving hf)]
   exact (eLpNormEssSup_le_of_ae_eNorm_bound (hf.ae ae_le_eLpNormEssSup)).trans_lt hg
 
-/-- **Bounded functions of the first coordinate are in `L^∞`.** For every measure `μ` on a
-product, if `g` is almost everywhere strongly measurable and bounded by `C` for the first
-marginal `μ.map Prod.fst`, then `(x, y) ↦ g x` lies in `L^∞(μ)`. -/
+/-- *Bounded functions of the first coordinate are in $`L^{\infty}`.* For every measure {lean}`μ` on
+a product, if {lean}`g` is almost everywhere strongly measurable and bounded by {lean}`C` for the
+first marginal {lean}`μ.map Prod.fst`, then $`(x, y) \mapsto g x` lies in $`L^{\infty}(\mu)`. -/
 theorem memLp_top_comp_fst {E : Type*} [NormedAddCommGroup E] {μ : Measure (α × β)}
     {g : α → E} (hg : AEStronglyMeasurable g (μ.map Prod.fst)) {C : ℝ}
     (hC : ∀ᵐ x ∂μ.map Prod.fst, ‖g x‖ ≤ C) : MemLp (fun z ↦ g z.1) ∞ μ :=
   memLp_top_of_bound (hg.comp_measurable measurable_fst) C
     (ae_of_ae_map measurable_fst.aemeasurable hC)
 
-/-- **Pushforward into `Lᵖ` of the law.** If `f` lies in `Lᵖ(μ)` with values in a Borel
-pseudometrizable space, then the identity lies in `Lᵖ(μ.map f)`. No separability assumption on the
-codomain is needed. -/
+/-- *Pushforward into $`L^p` of the law.* If {lean}`f` lies in $`L^p(\mu)` with values in a Borel
+pseudometrizable space, then the identity lies in $`L^p(\operatorname{map}(f, \mu))`. No
+separability assumption on the codomain is needed. -/
 theorem MemLp.id_map [TopologicalSpace.PseudoMetrizableSpace ε] [MeasurableSpace ε] [BorelSpace ε]
     {f : α → ε} {p : ℝ≥0∞} (hf : MemLp f p μ) :
     MemLp id p (μ.map f) :=
   (memLp_map_measure_iff hf.aestronglyMeasurable.aestronglyMeasurable_id_map hf.aemeasurable).mpr hf
 
-/-- **`eLpNorm` bound for postcomposition.** A continuous semilinear map of the codomain scales
-`eLpNorm` by at most its operator norm. No measurability assumption is needed: a function that
-is not almost everywhere strongly measurable has infinite `eLpNorm`. -/
+/-- *{name}`eLpNorm` bound for postcomposition.* A continuous semilinear map of the codomain scales
+{name}`eLpNorm` by at most its operator norm. No measurability assumption is needed: a function that
+is not almost everywhere strongly measurable has infinite {name}`eLpNorm`. -/
 theorem _root_.ContinuousLinearMap.eLpNorm_comp_le {𝕜 𝕜₂ E F : Type*} [NontriviallyNormedField 𝕜]
     [NontriviallyNormedField 𝕜₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] {u : α → E}
@@ -177,9 +192,9 @@ theorem _root_.ContinuousLinearMap.eLpNorm_comp_le {𝕜 𝕜₂ E F : Type*} [N
   rw [eLpNorm_of_not_aestronglyMeasurable hu, ENNReal.mul_top hA]
   exact le_top
 
-/-- **Postcomposition with a map of linear growth.** A strongly measurable map `v` that grows at
-most linearly, `‖v x‖ ≤ C (1 + ‖x‖)`, maps `Lᵖ` into `Lᵖ` over a finite measure: for
-`u ∈ Lᵖ(μ; E)`, the function `v ∘ u` lies in `Lᵖ(μ; F)`. -/
+/-- *Postcomposition with a map of linear growth.* A strongly measurable map {lean}`v` that grows at
+most linearly, $`\|v x\| \le C (1 + \|x\|)`, maps $`L^p` into $`L^p` over a finite measure: for
+$`u \in L^p(\mu; E)`, the function $`v \circ u` lies in $`L^p(\mu; F)`. -/
 theorem MemLp.comp_of_norm_le_mul_one_add {E F : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [BorelSpace E] [NormedAddCommGroup F] [IsFiniteMeasure μ] {p : ℝ≥0∞} {u : α → E} {v : E → F}
     {C : ℝ} (hu : MemLp u p μ) (hv : StronglyMeasurable v) (hvC : ∀ x, ‖v x‖ ≤ C * (1 + ‖x‖)) :
@@ -191,9 +206,10 @@ theorem MemLp.comp_of_norm_le_mul_one_add {E F : Type*} [NormedAddCommGroup E] [
   rw [Real.norm_eq_abs]
   exact (hvC (u a)).trans (le_abs_self _)
 
-/-- **Postcomposition with a Lipschitz map.** Over a finite measure, a `K`-Lipschitz map `g`
-sends `Lᵖ` into `Lᵖ`, whatever its value at `0`: for `u ∈ Lᵖ(μ; E)`, the function `g ∘ u` lies in
-`Lᵖ(μ; F)`. Mathlib's `LipschitzWith.comp_memLp` needs `g 0 = 0` instead of a finite measure. -/
+/-- *Postcomposition with a Lipschitz map.* Over a finite measure, a {lean}`K`-Lipschitz map
+{lean}`g` sends $`L^p` into $`L^p`, whatever its value at $`0`: for $`u \in L^p(\mu; E)`, the
+function $`g \circ u` lies in $`L^p(\mu; F)`. Mathlib's {name}`LipschitzWith.comp_memLp` needs
+{lean}`g 0 = 0` instead of a finite measure. -/
 theorem _root_.LipschitzWith.comp_memLp_of_isFiniteMeasure {E F : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup F] [IsFiniteMeasure μ] {p : ℝ≥0∞}
     {K : ℝ≥0} {g : E → F} (hg : LipschitzWith K g) {u : α → E} (hu : MemLp u p μ) :
@@ -206,9 +222,11 @@ theorem _root_.LipschitzWith.comp_memLp_of_isFiniteMeasure {E F : Type*}
   rw [Pi.add_apply, Real.norm_of_nonneg (by positivity)]
   linarith [norm_sub_norm_le (g (u x)) (g 0)]
 
-/-- **Weighted measure-preserving change of variables into a set.** If `f` carries `μ` to `ν` and
-maps `s` into a measurable set `t`, and `L` is a continuous semilinear map of norm at most `κ`,
-then `‖L ∘ g ∘ f‖_{Lᵖ(μ|s)} ≤ κ ‖g‖_{Lᵖ(ν|t)}`. No measurability assumption on `g` is needed. -/
+/-- *Weighted measure-preserving change of variables into a set.* If {lean}`f` carries {lean}`μ` to
+{lean}`ν` and maps {lean}`s` into a measurable set {lean}`t`, and {lean}`L` is a continuous
+semilinear map of norm at most {lean}`κ`, then
+$`\|L \circ g \circ f\|_{L^p(\mu|s)} \le \kappa \|g\|_{L^p(\nu|t)}`. No measurability assumption on
+{lean}`g` is needed. -/
 theorem MeasurePreserving.eLpNorm_clm_comp_restrict_le_of_mapsTo {𝕜 𝕜₂ E F : Type*}
     [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂}
@@ -223,8 +241,11 @@ end MeasureTheory
 
 open MeasureTheory Set
 
-/-- **Pushing a ball integral forward.** If `Φ` is `L`-Lipschitz, `L ≠ 0`, and `Φ_* μ ≤ K ν`, then
-`∫_{B(c, s)} g ∘ Φ dμ ≤ K ∫_{B(Φ c, L s)} g dν` for every measurable `g ≥ 0`. -/
+/-- *Pushing a ball integral forward.* If {lean}`Φ` is {lean}`L`-Lipschitz, $`L \ne 0`, and
+$`\Phi_* \mu \le K \nu`, then
+$`\int_{B(c, s)} g \circ \Phi \, d\mu \le K \int_{B(\Phi c, L s)} g \, d\nu` for every measurable
+$`g \ge 0`.
+-/
 theorem LipschitzWith.setLIntegral_ball_comp_le_of_map_le {X Y : Type*} [PseudoMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
     [BorelSpace Y] {μ : Measure X} {ν : Measure Y} {Φ : X → Y} {L : ℝ≥0} {K : ℝ≥0∞}
@@ -241,9 +262,10 @@ theorem LipschitzWith.setLIntegral_ball_comp_le_of_map_le {X Y : Type*} [PseudoM
     _ = K * ∫⁻ y in Metric.ball (Φ c) (L * s), g y ∂ν := by
         rw [Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul]
 
-/-- **Pushing a ball average forward.** If `Φ` is `L`-Lipschitz, `L ≠ 0`, `Φ_* μ ≤ K ν`, and
-`ν (B(Φ c, L s)) ≤ D μ (B(c, s))`, then `⨍_{B(c, s)} g ∘ Φ dμ ≤ K D ⨍_{B(Φ c, L s)} g dν` for every
-measurable `g ≥ 0`. -/
+/-- *Pushing a ball average forward.* If {lean}`Φ` is {lean}`L`-Lipschitz, $`L \ne 0`,
+$`\Phi_* \mu \le K \nu`, and $`\nu (B(\Phi c, L s)) \le D \mu (B(c, s))`, then
+$`\mathop{{-}\!\!\!\!\!\!\int}_{B(c, s)} g \circ \Phi \, d\mu \le K D \mathop{{-}\!\!\!\!\!\!\int}_{B(\Phi c, L s)} g \, d\nu`
+for every measurable $`g \ge 0`. -/
 theorem LipschitzWith.setLAverage_ball_comp_le_of_map_le {X Y : Type*} [PseudoMetricSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] [PseudoMetricSpace Y] [MeasurableSpace Y]
     [BorelSpace Y] {μ : Measure X} {ν : Measure Y} {Φ : X → Y} {L : ℝ≥0} {K : ℝ≥0∞} {D : ℝ≥0}
@@ -267,9 +289,9 @@ theorem LipschitzWith.setLAverage_ball_comp_le_of_map_le {X Y : Type*} [PseudoMe
     _ = K * D * A * ((μ (Metric.ball c s))⁻¹ * μ (Metric.ball c s)) := by ring
     _ = K * D * A := by rw [ENNReal.inv_mul_cancel h0 htop, mul_one]
 
-/-- **`eLpNorm` is invariant under postcomposition with an isometry fixing zero.** No measurability
-assumption is needed: `u` and `f ∘ u` are almost everywhere strongly measurable together, since `f`
-is an embedding. -/
+/-- *{name}`eLpNorm` is invariant under postcomposition with an isometry fixing zero.* No
+measurability assumption is needed: {lean}`u` and $`f \circ u` are almost everywhere strongly
+measurable together, since {lean}`f` is an embedding. -/
 theorem Isometry.eLpNorm_comp_of_map_zero {α F G : Type*} [MeasurableSpace α]
     [NormedAddCommGroup F] [SeminormedAddCommGroup G] {f : F → G} (hf : Isometry f)
     (hf0 : f 0 = 0) (u : α → F) (p : ℝ≥0∞) (μ : Measure α) :
@@ -285,13 +307,13 @@ variable {α R R₂ F G : Type*} [MeasurableSpace α] [Semiring R] [Semiring R�
   {σ' : R₂ →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
   [NormedAddCommGroup F] [Module R F] [SeminormedAddCommGroup G] [Module R₂ G]
 
-/-- **`eLpNorm` is invariant under postcomposition with a linear isometry.** -/
+/-- *{name}`eLpNorm` is invariant under postcomposition with a linear isometry.* -/
 @[simp]
 theorem LinearIsometry.eLpNorm_comp (L : F →ₛₗᵢ[σ] G) (u : α → F) (p : ℝ≥0∞) (μ : Measure α) :
     eLpNorm (fun x => L (u x)) p μ = eLpNorm u p μ :=
   L.isometry.eLpNorm_comp_of_map_zero L.map_zero u p μ
 
-/-- **`eLpNorm` is invariant under postcomposition with a linear isometric equivalence.** -/
+/-- *{name}`eLpNorm` is invariant under postcomposition with a linear isometric equivalence.* -/
 @[simp]
 theorem LinearIsometryEquiv.eLpNorm_comp (L : F ≃ₛₗᵢ[σ] G) (u : α → F) (p : ℝ≥0∞)
     (μ : Measure α) : eLpNorm (fun x => L (u x)) p μ = eLpNorm u p μ :=
@@ -303,9 +325,9 @@ variable {α β ε : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpa
   [TopologicalSpace β] [MeasurableSpace β] [BorelSpace β] [TopologicalSpace ε] [ContinuousENorm ε]
   {μ : Measure α} {ν : Measure β}
 
-/-- **Local `Lᵖ` integrability under a measure-preserving homeomorphism.** If `g` lies in `Lᵖ(ν)`
-on every compact subset of `U` and the homeomorphism `e` carries `μ` to `ν`, then `g ∘ e` lies in
-`Lᵖ(μ)` on every compact subset of `e⁻¹(U)`. -/
+/-- *Local $`L^p` integrability under a measure-preserving homeomorphism.* If {lean}`g` lies in
+$`L^p(\nu)` on every compact subset of {lean}`U` and the homeomorphism {lean}`e` carries {lean}`μ`
+to {lean}`ν`, then $`g \circ e` lies in $`L^p(\mu)` on every compact subset of $`e^{-1}(U)`. -/
 theorem memLp_comp_restrict_of_forall_isCompact (e : α ≃ₜ β) (he : MeasurePreserving e μ ν)
     {U : Set β} {g : β → ε} {p : ℝ≥0∞}
     (hg : ∀ K, IsCompact K → K ⊆ U → MemLp g p (ν.restrict K)) {K : Set α} (hK : IsCompact K)

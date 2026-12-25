@@ -12,55 +12,64 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` integral is bounded by the `p`-th power of the `Lᵖ` seminorm
+# The $`L^p` integral is bounded by the $`p`-th power of the $`L^p` seminorm
 
-For a finite exponent `p ≠ 0`, Mathlib's `MeasureTheory.eLpNorm_nnreal_pow_eq_lintegral` identifies
-`eLpNorm f p μ ^ p` with `∫⁻ ‖f‖ₑ ^ p ∂μ` for an almost everywhere strongly measurable `f`. Without
-measurability the seminorm is `∞` by convention, so the inequality
-`∫⁻ ‖f‖ₑ ^ p ∂μ ≤ eLpNorm f p μ ^ p` holds for every `f`
-(`TauCeti.lintegral_rpow_enorm_le_rpow_eLpNorm`). This is the form in which a bound on the `Lᵖ`
-seminorm is used to bound an integral, with no measurability side condition. For a natural
-exponent `n ≠ 0` and measurable `f` the identity reads `∫⁻ ‖f‖ₑ ^ n ∂μ = eLpNorm f n μ ^ n`
-(`TauCeti.lintegral_enorm_pow_eq_eLpNorm_pow`); for `n = 2` and `f` with values in `[0, ∞]` it
-reads `eLpNorm f 2 μ ^ 2 = ∫⁻ f ^ 2 ∂μ` (`TauCeti.eLpNorm_two_sq_eq_lintegral_sq`). For an
-almost everywhere strongly measurable `f` and `p ≠ 0, ∞` in `ℝ≥0∞`, the two sides agree
-(`MeasureTheory.lintegral_rpow_enorm_eq_eLpNorm_rpow`), so `∫⁻ ‖f‖ₑ ^ p ∂μ ≤ t ^ p` gives
-`eLpNorm f p μ ≤ t` (`MeasureTheory.eLpNorm_le_of_lintegral_rpow_le`). In particular a pointwise
-bound `‖k x‖ ^ q ≤ t ^ (q - p) ‖f x‖ ^ p` with `t = ‖f‖_p` integrates to `‖k‖_q ≤ t`
-(`MeasureTheory.eLpNorm_le_of_rpow_le_rpow_mul`). For `p ≠ 0`, dividing by a constant `c`
-divides the seminorm by `c`: `eLpNorm (‖f‖ₑ / c) p μ = eLpNorm f p μ / c`
-(`MeasureTheory.eLpNorm_enorm_div_const`).
+For a finite exponent $`p \ne 0`, Mathlib's {name}`MeasureTheory.eLpNorm_nnreal_pow_eq_lintegral`
+identifies $`\operatorname{eLpNorm}(f, p, \mu)^p` with $`\int^{-} \|f\|_e^p \, d\mu` for an almost
+everywhere strongly measurable $`f`. Without measurability the seminorm is $`\infty` by convention,
+so the inequality $`\int^{-} \|f\|_e^p \, d\mu \le \operatorname{eLpNorm}(f, p, \mu)^p` holds for
+every $`f` ({forward}`TauCeti.lintegral_rpow_enorm_le_rpow_eLpNorm`). This is the form in which a
+bound on the $`L^p` seminorm is used to bound an integral, with no measurability side condition. For
+a natural exponent $`n \ne 0` and measurable $`f` the identity reads
+$`\int^{-} \|f\|_e^n \, d\mu = \operatorname{eLpNorm}(f, n, \mu)^n`
+({forward}`TauCeti.lintegral_enorm_pow_eq_eLpNorm_pow`); for $`n = 2` and $`f` with values in
+$`[0, \infty]` it reads $`\operatorname{eLpNorm}(f, 2, \mu)^2 = \int^{-} f^2 \, d\mu`
+({forward}`TauCeti.eLpNorm_two_sq_eq_lintegral_sq`). For an almost everywhere strongly measurable
+$`f` and $`p \ne 0, \infty` in $`\mathbb{R}\ge0\infty`, the two sides agree
+({forward}`MeasureTheory.lintegral_rpow_enorm_eq_eLpNorm_rpow`), so
+$`\int^{-} \|f\|_e^p \, d\mu \le t^p` gives $`\operatorname{eLpNorm}(f, p, \mu) \le t`
+({forward}`MeasureTheory.eLpNorm_le_of_lintegral_rpow_le`). In particular a pointwise bound
+$`\|k x\|^q \le t^{q - p} \|f x\|^p` with $`t = \|f\|_p` integrates to $`\|k\|_q \le t`
+({forward}`MeasureTheory.eLpNorm_le_of_rpow_le_rpow_mul`). For $`p \ne 0`, dividing by a constant
+$`c` divides the seminorm by $`c`:
+$`\operatorname{eLpNorm}(\|f\|_e / c, p, \mu) = \operatorname{eLpNorm}(f, p, \mu) / c`
+({forward}`MeasureTheory.eLpNorm_enorm_div_const`).
 
-For finite nonzero exponents `p` and `q`, the same identification turns a comparison
-`‖f‖_q ≤ K ‖f‖_p` of seminorms into the inequality
-`∫⁻ ‖f‖ₑ ^ q ≤ K ^ q (∫⁻ ‖f‖ₑ ^ p) ^ (q / p)` between lintegrals of powers
-(`MeasureTheory.eLpNorm_le_mul_eLpNorm_iff_lintegral_rpow`).
+For finite nonzero exponents $`p` and $`q`, the same identification turns a comparison
+$`\|f\|_q \le K \|f\|_p` of seminorms into the inequality
+$`\int^{-} \|f\|_e^q \le K^q \left(\int^{-} \|f\|_e^p\right)^{q / p}` between lintegrals of powers
+({forward}`MeasureTheory.eLpNorm_le_mul_eLpNorm_iff_lintegral_rpow`).
 
-Consequently a function in `Lᵖ` for `p ≠ 0` is finite almost everywhere
-(`MeasureTheory.MemLp.ae_enorm_lt_top`), including for `p = ∞`. For a real exponent `p > 0`, a
-function in `L^{ofReal p}` has finite `p`-th power integral `∫⁻ ‖f‖ₑ ^ p ∂μ`
-(`MeasureTheory.MemLp.lintegral_enorm_rpow_ne_top`).
+Consequently a function in $`L^p` for $`p \ne 0` is finite almost everywhere
+({forward}`MeasureTheory.MemLp.ae_enorm_lt_top`), including for $`p = \infty`. For a real exponent
+$`p > 0`, a function in $`L^{\operatorname{ofReal}(p)}` has finite $`p`-th power integral
+$`\int^{-} \|f\|_e^p \, d\mu` ({forward}`MeasureTheory.MemLp.lintegral_enorm_rpow_ne_top`).
 
 For an almost everywhere strongly measurable function, square integrability is equivalent to
 finiteness of the lower integral of its squared extended norm
-(`MeasureTheory.AEStronglyMeasurable.memLp_two_iff_lintegral_enorm_sq_lt_top`). Hence adding a
-square integrable function to one that is not square integrable gives a function whose squared
-extended norm has lower integral `∞` (`MeasureTheory.lintegral_enorm_add_sq_eq_top_of_not_memLp`).
+({forward}`MeasureTheory.AEStronglyMeasurable.memLp_two_iff_lintegral_enorm_sq_lt_top`). Hence
+adding a square integrable function to one that is not square integrable gives a function whose
+squared extended norm has lower integral $`\infty`
+({forward}`MeasureTheory.lintegral_enorm_add_sq_eq_top_of_not_memLp`).
 
-The same identification gives monotone convergence for the seminorm: the `Lᵖ` seminorm of the
-supremum of an increasing sequence of functions with values in `[0, ∞]` is the supremum of their
-seminorms (`MeasureTheory.eLpNorm_iSup_eq_iSup_eLpNorm`), also for `p = ∞`. Fatou's lemma bounds
-the seminorm of an almost everywhere limit of such functions by the `liminf` of their seminorms
-(`MeasureTheory.eLpNorm_le_liminf_eLpNorm_of_ae_tendsto`), also for `p = ∞`. More generally, a
-function dominated almost everywhere by the pointwise `liminf` of such functions has seminorm at
-most the `liminf` of their seminorms (`MeasureTheory.eLpNorm_le_liminf_of_ae_le_liminf`), even
-when the sequence itself does not converge. With the triangle
-inequality the identification gives Minkowski's inequality for series: for `1 ≤ p` the `Lᵖ`
-seminorm of the sum of a countable family of functions with values in `[0, ∞]` is at most the sum
-of their seminorms (`MeasureTheory.eLpNorm_tsum_le`). In particular a step function `∑ᵢ cᵢ 1_{Aᵢ}`
-has `Lᵖ` seminorm at most `∑ᵢ cᵢ μ(Aᵢ) ^ (1 / p)` (`MeasureTheory.eLpNorm_tsum_indicator_const_le`).
+The same identification gives monotone convergence for the seminorm: the $`L^p` seminorm of the
+supremum of an increasing sequence of functions with values in $`[0, \infty]` is the supremum of
+their seminorms ({forward}`MeasureTheory.eLpNorm_iSup_eq_iSup_eLpNorm`), also for $`p = \infty`.
+Fatou's lemma bounds the seminorm of an almost everywhere limit of such functions by the $`\liminf`
+of their seminorms ({forward}`MeasureTheory.eLpNorm_le_liminf_eLpNorm_of_ae_tendsto`), also for
+$`p = \infty`. More generally, a function dominated almost everywhere by the pointwise $`\liminf` of
+such functions has seminorm at most the $`\liminf` of their seminorms
+({forward}`MeasureTheory.eLpNorm_le_liminf_of_ae_le_liminf`), even when the sequence itself does not
+converge. With the triangle inequality the identification gives Minkowski's inequality for series:
+for $`1 \le p` the $`L^p` seminorm of the sum of a countable family of functions with values in
+$`[0, \infty]` is at most the sum of their seminorms ({forward}`MeasureTheory.eLpNorm_tsum_le`). In
+particular a step function $`\sum_i c_i 1_{A_i}` has $`L^p` seminorm at most
+$`\sum_i c_i \mu(A_i)^{1 / p}` ({forward}`MeasureTheory.eLpNorm_tsum_indicator_const_le`).
 -/
 
 public section
@@ -72,8 +81,9 @@ variable {α ε : Type*} [MeasurableSpace α] {μ : Measure α} [TopologicalSpac
 
 namespace TauCeti
 
-/-- For `p ≠ 0`, the integral `∫⁻ ‖f‖ₑ ^ p ∂μ` is at most `eLpNorm f p μ ^ p`, whether or not `f` is
-almost everywhere strongly measurable. -/
+/-- For $`p \ne 0`, the integral $`\int^{-} \|f\|_e^p \, d\mu` is at most
+$`\operatorname{eLpNorm}(f, p, \mu)^p`, whether or not {lean}`f` is almost everywhere strongly
+measurable. -/
 theorem lintegral_rpow_enorm_le_rpow_eLpNorm {p : ℝ≥0} (hp : p ≠ 0) (f : α → ε) :
     ∫⁻ x, ‖f x‖ₑ ^ (p : ℝ) ∂μ ≤ eLpNorm f p μ ^ (p : ℝ) := by
   by_cases hf : AEStronglyMeasurable f μ
@@ -82,15 +92,15 @@ theorem lintegral_rpow_enorm_le_rpow_eLpNorm {p : ℝ≥0} (hp : p ≠ 0) (f : �
       ENNReal.top_rpow_of_pos (NNReal.coe_pos.2 (pos_iff_ne_zero.2 hp))]
     exact le_top
 
-/-- For `n ≠ 0`, the `n`-th power of the `Lⁿ` seminorm of an almost everywhere strongly measurable
-function is the integral of `‖f‖ₑ ^ n`. -/
+/-- For $`n \ne 0`, the {lean}`n`-th power of the $`L^n` seminorm of an almost everywhere strongly
+measurable function is the integral of $`\|f\|_e^n`. -/
 theorem lintegral_enorm_pow_eq_eLpNorm_pow {n : ℕ} (hn : n ≠ 0) {f : α → ε}
     (hf : AEStronglyMeasurable f μ) : ∫⁻ x, ‖f x‖ₑ ^ n ∂μ = eLpNorm f n μ ^ n := by
   simpa only [ENNReal.coe_natCast, NNReal.coe_natCast, ENNReal.rpow_natCast] using
     (eLpNorm_nnreal_pow_eq_lintegral (p := (n : ℝ≥0)) (Nat.cast_ne_zero.2 hn) hf).symm
 
-/-- The square of the `L²` seminorm of an almost everywhere measurable function into `[0, ∞]` is
-the integral of its square. -/
+/-- The square of the $`L^2` seminorm of an almost everywhere measurable function into
+$`[0, \infty]` is the integral of its square. -/
 theorem eLpNorm_two_sq_eq_lintegral_sq {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     eLpNorm f 2 μ ^ 2 = ∫⁻ x, f x ^ 2 ∂μ := by
   simpa using (lintegral_enorm_pow_eq_eLpNorm_pow two_ne_zero hf.aestronglyMeasurable).symm
@@ -99,7 +109,7 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- An almost everywhere strongly measurable function is in `L²` exactly when the lower
+/-- An almost everywhere strongly measurable function is in $`L^2` exactly when the lower
 integral of its squared extended norm is finite. -/
 theorem AEStronglyMeasurable.memLp_two_iff_lintegral_enorm_sq_lt_top
     {ε : Type*} [TopologicalSpace ε] [ENorm ε] {f : α → ε}
@@ -109,22 +119,23 @@ theorem AEStronglyMeasurable.memLp_two_iff_lintegral_enorm_sq_lt_top
     (by norm_num) (by norm_num) hf]
   norm_num only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
 
-/-- If an almost everywhere strongly measurable `f` is not in `L²` and `g` is, then `f + g` is not
-in `L²` either: the lower integral of its squared extended norm is `∞`. -/
+/-- If an almost everywhere strongly measurable {lean}`f` is not in $`L^2` and {lean}`g` is, then
+$`f + g` is not in $`L^2` either: the lower integral of its squared extended norm is $`\infty`. -/
 theorem lintegral_enorm_add_sq_eq_top_of_not_memLp {E : Type*} [NormedAddCommGroup E]
     {f g : α → E} (hf : AEStronglyMeasurable f μ) (hf₂ : ¬MemLp f 2 μ) (hg : MemLp g 2 μ) :
     ∫⁻ x, ‖f x + g x‖ₑ ^ 2 ∂μ = ∞ :=
   not_lt_top_iff.1 <| mt (hf.add hg.aestronglyMeasurable).memLp_two_iff_lintegral_enorm_sq_lt_top.2
     (mt (memLp_add_iff_memLp_left hg).1 hf₂)
 
-/-- For `p ≠ 0, ∞`, the integral of `‖f‖ₑ ^ p` is the `p`-th power of the `Lᵖ` seminorm of `f`. -/
+/-- For $`p \ne 0, \infty`, the integral of $`\|f\|_e^p` is the {lean}`p`-th power of the $`L^p`
+seminorm of {lean}`f`. -/
 theorem lintegral_rpow_enorm_eq_eLpNorm_rpow {f : α → ε} {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) (hf : AEStronglyMeasurable f μ) :
     ∫⁻ x, ‖f x‖ₑ ^ p.toReal ∂μ = eLpNorm f p μ ^ p.toReal := by
   rw [eLpNorm_eq_eLpNorm' hp0 hp hf,
     lintegral_rpow_eNorm_eq_rpow_eLpNorm' (ENNReal.toReal_pos hp0 hp)]
 
-/-- If `∫ ‖k‖ ^ q ≤ t ^ q` then `‖k‖_q ≤ t`. -/
+/-- If $`\int \|k\|^q \le t^q` then $`\|k\|_q \le t`. -/
 theorem eLpNorm_le_of_lintegral_rpow_le {k : α → ε} {q : ℝ≥0∞} {t : ℝ≥0∞} (hq0 : q ≠ 0)
     (hq : q ≠ ∞) (hk : AEStronglyMeasurable k μ) (h : ∫⁻ x, ‖k x‖ₑ ^ q.toReal ∂μ ≤ t ^ q.toReal) :
     eLpNorm k q μ ≤ t := by
@@ -132,14 +143,16 @@ theorem eLpNorm_le_of_lintegral_rpow_le {k : α → ε} {q : ℝ≥0∞} {t : �
   rw [← ENNReal.rpow_le_rpow_iff hq', ← lintegral_rpow_enorm_eq_eLpNorm_rpow hq0 hq hk]
   exact h
 
-/-- For `p ≠ 0`, the `Lᵖ` seminorm of `x ↦ ‖f x‖ₑ / c` is `eLpNorm f p μ / c`. -/
+/-- For $`p \ne 0`, the $`L^p` seminorm of {lean}`fun x => ‖f x‖ₑ / c` is {lean}`eLpNorm f p μ / c`.
+-/
 theorem eLpNorm_enorm_div_const {f : α → ε} {p : ℝ≥0∞} (hp : p ≠ 0)
     (hf : AEStronglyMeasurable f μ) (c : ℝ≥0∞) :
     eLpNorm (fun x => ‖f x‖ₑ / c) p μ = eLpNorm f p μ / c := by
   simp_rw [div_eq_mul_inv, mul_comm _ c⁻¹]
   rw [eLpNorm_const_mul_ennreal_of_pos (pos_iff_ne_zero.2 hp), eLpNorm_eNorm _ hf]
 
-/-- If `‖f‖_q ≤ M` for `M ≠ 0, ∞`, then `∫ M ^ (r - q) ‖f‖ ^ q ≤ M ^ r` for every real `r`. -/
+/-- If $`\|f\|_q \le M` for $`M \ne 0, \infty`, then $`\int M^{r - q} \|f\|^q \le M^r` for every
+real {lean}`r`. -/
 theorem lintegral_rpow_sub_mul_rpow_enorm_le {f : α → ε} {q M : ℝ≥0∞} (r : ℝ) (hq0 : q ≠ 0)
     (hq : q ≠ ∞) (hM0 : M ≠ 0) (hM : M ≠ ∞) (hf : AEStronglyMeasurable f μ)
     (hfM : eLpNorm f q μ ≤ M) :
@@ -150,7 +163,8 @@ theorem lintegral_rpow_sub_mul_rpow_enorm_le {f : α → ε} {q M : ℝ≥0∞} 
       ≤ M ^ (r - q.toReal) * M ^ q.toReal := by gcongr
     _ = M ^ r := by rw [← ENNReal.rpow_add _ _ hM0 hM, sub_add_cancel]
 
-/-- If `‖k x‖ ^ q ≤ t ^ (q - p) ‖f x‖ ^ p` pointwise, where `t = ‖f‖_p`, then `‖k‖_q ≤ t`. -/
+/-- If $`\|k x\|^q \le t^{q - p} \|f x\|^p` pointwise, where $`t = \|f\|_p`, then $`\|k\|_q \le t`.
+-/
 theorem eLpNorm_le_of_rpow_le_rpow_mul {f k : α → ε} {p q : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) (hq0 : q ≠ 0) (hq : q ≠ ∞) (hf : AEStronglyMeasurable f μ)
     (hk : AEStronglyMeasurable k μ) (ht0 : eLpNorm f p μ ≠ 0) (ht : eLpNorm f p μ ≠ ∞)
@@ -160,9 +174,9 @@ theorem eLpNorm_le_of_rpow_le_rpow_mul {f k : α → ε} {p q : ℝ≥0∞} (hp0
   eLpNorm_le_of_lintegral_rpow_le hq0 hq hk <| (lintegral_mono hkf).trans <|
     lintegral_rpow_sub_mul_rpow_enorm_le _ hp0 hp ht0 ht hf le_rfl
 
-/-- **Monotone convergence for the `Lᵖ` seminorm.** The `Lᵖ` seminorm of the pointwise supremum
+/-- *Monotone convergence for the $`L^p` seminorm.* The $`L^p` seminorm of the pointwise supremum
 of an almost everywhere increasing sequence of almost everywhere measurable functions with values
-in `[0, ∞]` is the supremum of their `Lᵖ` seminorms. -/
+in $`[0, \infty]` is the supremum of their $`L^p` seminorms. -/
 theorem eLpNorm_iSup_eq_iSup_eLpNorm {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) μ)
     (hmono : ∀ᵐ x ∂μ, Monotone fun n ↦ f n x) {p : ℝ≥0∞} :
     eLpNorm (fun x ↦ ⨆ n, f n x) p μ = ⨆ n, eLpNorm (f n) p μ := by
@@ -189,9 +203,9 @@ theorem eLpNorm_iSup_eq_iSup_eLpNorm {f : ℕ → α → ℝ≥0∞} (hf : ∀ n
     (hmono.mono fun x hx m n hmn ↦ ENNReal.rpow_le_rpow (hx hmn) hr.le),
     ENNReal.iSup_rpow_of_pos (by positivity)]
 
-/-- **Minkowski's inequality for series.** For `1 ≤ p`, the `Lᵖ` seminorm of the pointwise sum of
-a countable family of almost everywhere measurable functions with values in `[0, ∞]` is at most the
-sum of their `Lᵖ` seminorms. -/
+/-- *Minkowski's inequality for series.* For $`1 \le p`, the $`L^p` seminorm of the pointwise sum of
+a countable family of almost everywhere measurable functions with values in $`[0, \infty]` is at
+most the sum of their $`L^p` seminorms. -/
 theorem eLpNorm_tsum_le {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0∞}
     (hf : ∀ i, AEMeasurable (f i) μ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fun x ↦ ∑' i, f i x) p μ ≤ ∑' i, eLpNorm (f i) p μ := by
@@ -210,8 +224,8 @@ theorem eLpNorm_tsum_le {ι : Type*} [Countable ι] {f : ι → α → ℝ≥0�
   exact iSup_mono fun n ↦ by
     simpa only [Finset.sum_fn] using eLpNorm_sum_le (s := s n) (f := f) (μ := μ) hp
 
-/-- For `1 ≤ p`, the `Lᵖ` seminorm of a step function `∑ᵢ cᵢ 1_{Aᵢ}` over countably many null
-measurable sets is at most `∑ᵢ cᵢ μ(Aᵢ) ^ (1 / p)`. -/
+/-- For $`1 \le p`, the $`L^p` seminorm of a step function $`\sum_i c_i 1_{A_i}` over countably many
+null measurable sets is at most $`\sum_i c_i \mu(A_i)^{1 / p}`. -/
 theorem eLpNorm_tsum_indicator_const_le {ι : Type*} [Countable ι] {A : ι → Set α}
     (hA : ∀ i, NullMeasurableSet (A i) μ) (c : ι → ℝ≥0∞) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fun x ↦ ∑' i, (A i).indicator (fun _ ↦ c i) x) p μ ≤
@@ -220,8 +234,8 @@ theorem eLpNorm_tsum_indicator_const_le {ι : Type*} [Countable ι] {A : ι → 
     tsum_le_tsum fun i ↦ by
       simpa only [eNorm_eq_self] using eLpNorm_indicator_const_le (c i) p (hA i)
 
-/-- **Fatou's inequality with domination.** If `H ≤ liminf h n` almost everywhere, then its
-`Lᵖ` seminorm is at most `liminf ‖h n‖_p`, including at `p = ∞`. -/
+/-- *Fatou's inequality with domination.* If $`H \le \liminf h n` almost everywhere, then its
+$`L^p` seminorm is at most $`\liminf \|h n\|_p`, including at $`p = \infty`. -/
 theorem eLpNorm_le_liminf_of_ae_le_liminf {p : ℝ≥0∞} {h : ℕ → α → ℝ≥0∞} {H : α → ℝ≥0∞}
     (hh : ∀ n, AEMeasurable (h n) μ) (hH : AEMeasurable H μ)
     (hle : ∀ᵐ x ∂μ, H x ≤ liminf (fun n ↦ h n x) atTop) :
@@ -239,9 +253,10 @@ theorem eLpNorm_le_liminf_of_ae_le_liminf {p : ℝ≥0∞} {h : ℕ → α → �
   · exact le_iInf fun k ↦ le_iInf fun hbk ↦
       iInf_le_of_le k (iInf_le_of_le (hab.trans hbk) le_rfl)
 
-/-- For finite nonzero exponents `p` and `q`, the comparison `‖f‖_q ≤ K ‖f‖_p` of extended `Lᵖ`
-seminorms is the inequality `∫⁻ ‖f‖ₑ ^ q ≤ K ^ q (∫⁻ ‖f‖ₑ ^ p) ^ (q / p)` between lintegrals of
-powers. -/
+/-- For finite nonzero exponents {lean}`p` and {lean}`q`, the comparison $`\|f\|_q \le K \|f\|_p` of
+extended $`L^p` seminorms is the inequality
+$`\int^{-} \|f\|_e^q \le K^q \left(\int^{-} \|f\|_e^p\right)^{q / p}` between lintegrals of powers.
+-/
 theorem eLpNorm_le_mul_eLpNorm_iff_lintegral_rpow {f : α → ε} (hf : AEStronglyMeasurable f μ)
     {p q : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) (hq0 : q ≠ 0) (hq : q ≠ ∞) (K : ℝ≥0∞) :
     eLpNorm f q μ ≤ K * eLpNorm f p μ ↔
@@ -253,8 +268,9 @@ theorem eLpNorm_le_mul_eLpNorm_iff_lintegral_rpow {f : α → ε} (hf : AEStrong
     ENNReal.rpow_inv_le_iff hr, ENNReal.mul_rpow_of_nonneg _ _ hr.le, ← ENNReal.rpow_mul,
     inv_mul_eq_div]
 
-/-- **Fatou's lemma for the `Lᵖ` seminorm.** If functions `h n` with values in `[0, ∞]` converge
-almost everywhere to `H`, then `‖H‖_q ≤ liminf ‖h n‖_q`, for every exponent `q`. -/
+/-- *Fatou's lemma for the $`L^p` seminorm.* If functions {lean}`fun n => h n` with values in
+$`[0, \infty]` converge almost everywhere to {lean}`H`, then $`\|H\|_q \le \liminf \|h n\|_q`, for
+every exponent {lean}`q`. -/
 theorem eLpNorm_le_liminf_eLpNorm_of_ae_tendsto {q : ℝ≥0∞} {h : ℕ → α → ℝ≥0∞} {H : α → ℝ≥0∞}
     (hh : ∀ n, AEMeasurable (h n) μ) (hlim : ∀ᵐ x ∂μ, Tendsto (fun n ↦ h n x) atTop (𝓝 (H x))) :
     eLpNorm H q μ ≤ liminf (fun n ↦ eLpNorm (h n) q μ) atTop :=
@@ -265,7 +281,7 @@ end MeasureTheory
 
 namespace MeasureTheory.MemLp
 
-/-- A function in `Lᵖ` with `p ≠ 0` is finite almost everywhere. -/
+/-- A function in $`L^p` with $`p \ne 0` is finite almost everywhere. -/
 theorem ae_enorm_lt_top {f : α → ε} {p : ℝ≥0∞} (hf : MemLp f p μ) (hp : p ≠ 0) :
     ∀ᵐ x ∂μ, ‖f x‖ₑ < ∞ := by
   rcases eq_or_ne p ∞ with rfl | hp_top
@@ -275,8 +291,8 @@ theorem ae_enorm_lt_top {f : α → ε} {p : ℝ≥0∞} (hf : MemLp f p μ) (hp
   filter_upwards [ae_lt_top' (hf.aestronglyMeasurable.eNorm.pow_const _) hlt.ne] with x hx
   exact (ENNReal.rpow_lt_top_iff_of_pos (ENNReal.toReal_pos hp hp_top)).1 hx
 
-/-- For a real exponent `p > 0`, a function in `L^{ofReal p}` has finite `p`-th power integral
-`∫⁻ ‖f‖ₑ ^ p ∂μ`. -/
+/-- For a real exponent $`p > 0`, a function in $`L^{\operatorname{ofReal}(p)}` has finite
+{lean}`p`-th power integral $`\int^{-} \|f\|_e^p \, d\mu`. -/
 theorem lintegral_enorm_rpow_ne_top {f : α → ε} {p : ℝ} (hf : MemLp f (ENNReal.ofReal p) μ)
     (hp : 0 < p) : ∫⁻ x, ‖f x‖ₑ ^ p ∂μ ≠ ∞ := by
   have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (ENNReal.ofReal_pos.2 hp).ne'

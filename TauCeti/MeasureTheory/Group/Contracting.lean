@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Haar.MulEquivHaarChar
 public import Mathlib.MeasureTheory.Group.ModularCharacter
 import TauCeti.MeasureTheory.Group.ModularCharacter
 
+set_option doc.verso true
+
 /-!
 # The Haar factor of an expanding automorphism
 

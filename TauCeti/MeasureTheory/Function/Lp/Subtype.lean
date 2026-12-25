@@ -11,46 +11,54 @@ public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 public import TauCeti.MeasureTheory.Integral.ComapSubtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` spaces of subtype pullback measures and extension by zero
+# $`L^p` spaces of subtype pullback measures and extension by zero
 
-For a measurable set `s : Set α`, the subtype inclusion `(↑) : s → α` is a measurable embedding
-that pushes the pullback measure `μ.comap ((↑) : s → α)` forward to `μ.restrict s`
-(`MeasureTheory.map_comap_subtype_coe`). The `eLpNorm` and `MemLp` dictionary between the subtype
-measure `μ.comap (↑)`, the restricted measure `μ.restrict s`, and the ambient measure `μ` is in
-`TauCeti.MeasureTheory.Integral.ComapSubtype`; this file adds the `Lᵖ`-space level:
+For a measurable set {forward_lean (ns := MeasureTheory)}`(s : Set α)`, the subtype inclusion
+$`\uparrow : s \to \alpha` is a measurable embedding that pushes the pullback measure
+$`\operatorname{comap}(\uparrow, \mu)` forward to $`\mu|_s`
+({name}`map_comap_subtypeVal`).
+The {name (full := MeasureTheory.eLpNorm)}`eLpNorm` and {name (full := MeasureTheory.MemLp)}`MemLp`
+dictionary between the subtype measure $`\operatorname{comap}(\uparrow, \mu)`, the restricted
+measure $`\mu|_s`, and the ambient measure $`\mu` is in
+{module}`TauCeti.MeasureTheory.Integral.ComapSubtype`; this file adds the $`L^p`-space level:
 
-* Precomposition with `(↑) : s → α` is a surjective linear isometry
-  `MeasureTheory.Lp.comapSubtypeEquivₗᵢ : Lp E p (μ.restrict s) ≃ₗᵢ[𝕜] Lp E p (μ.comap (↑))`
-  (requiring no nonemptiness assumption on `s`).
-* Composing its inverse with `TauCeti.extendByZeroLpₗᵢ` gives the extension-by-zero linear isometry
-  `MeasureTheory.Lp.extendByZeroComapₗᵢ : Lp E p (μ.comap (↑)) →ₗᵢ[𝕜] Lp E p μ`, paired with the
-  norm-at-most-one restriction
-  `MeasureTheory.Lp.restrictComapCLM : Lp E p μ →L[𝕜] Lp E p (μ.comap (↑))`.
-  Restriction is a left inverse of extension by zero, and the range of extension by zero consists
-  precisely of those `f : Lp E p μ` with `(f : α → E) =ᵐ[μ.restrict sᶜ] 0`.
+* Precomposition with $`\uparrow : s \to \alpha` is a surjective $`\mathbb{k}`-linear isometry
+  {forward}`MeasureTheory.Lp.comapSubtypeEquivₗᵢ` from $`L^p(E, \mu|_s)` to
+  $`L^p(E, \operatorname{comap}(\uparrow, \mu))` (requiring no nonemptiness assumption on $`s`).
+* Composing its inverse with {name}`TauCeti.extendByZeroLpₗᵢ` gives the extension-by-zero linear
+  isometry {forward}`MeasureTheory.Lp.extendByZeroComapₗᵢ` from
+  $`L^p(E, \operatorname{comap}(\uparrow, \mu))` to $`L^p(E, \mu)`, paired with the
+  norm-at-most-one continuous $`\mathbb{k}`-linear restriction
+  {forward}`MeasureTheory.Lp.restrictComapCLM` from $`L^p(E, \mu)` to
+  $`L^p(E, \operatorname{comap}(\uparrow, \mu))`. Restriction is a left
+  inverse of extension by zero, and the range of extension by zero consists precisely of those
+  $`f \in L^p(E, \mu)` with $`f = 0` $`\mu|_{s^c}`-almost everywhere.
 
 ## Main definitions
 
-* `MeasureTheory.Lp.comapSubtypeEquivₗᵢ`: isometric isomorphism
-  `Lp E p (μ.restrict s) ≃ₗᵢ[𝕜] Lp E p (μ.comap ((↑) : s → α))`.
-* `MeasureTheory.Lp.extendByZeroComapₗᵢ`: extension by zero
-  `Lp E p (μ.comap ((↑) : s → α)) →ₗᵢ[𝕜] Lp E p μ` as a linear isometry.
-* `MeasureTheory.Lp.restrictComapCLM`: restriction
-  `Lp E p μ →L[𝕜] Lp E p (μ.comap ((↑) : s → α))` as a continuous linear map.
+* {forward}`MeasureTheory.Lp.comapSubtypeEquivₗᵢ`: isometric isomorphism a $`\mathbb{k}`-linear
+  isometric equivalence from $`L^p(E, \mu|_s)` to $`L^p(E, \operatorname{comap}(\uparrow, \mu))`.
+* {forward}`MeasureTheory.Lp.extendByZeroComapₗᵢ`: extension by zero
+  from $`L^p(E, \operatorname{comap}(\uparrow, \mu))` to $`L^p(E, \mu)` as a linear isometry.
+* {forward}`MeasureTheory.Lp.restrictComapCLM`: restriction
+  from $`L^p(E, \mu)` to $`L^p(E, \operatorname{comap}(\uparrow, \mu))` as a continuous linear map.
 
 ## Main statements
 
-* `MeasureTheory.Lp.restrictComapCLM_extendByZeroComapₗᵢ`,
-  `MeasureTheory.Lp.extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero`,
-  `MeasureTheory.Lp.mem_range_extendByZeroComapₗᵢ_iff`: the retraction-section relationship and
-  essential-support characterization of the range.
-* `MeasureTheory.Lp.integral_extendByZeroComapₗᵢ`,
-  `MeasureTheory.Lp.integral_restrictComapCLM_of_ae_restrict_compl_eq_zero`: extension by zero and
-  supported restriction preserve Bochner integrals.
-* `MeasureTheory.Lp.extendByZeroComapₗᵢ_le_iff`: extension by zero is an order embedding on real
-  `Lᵖ`.
+* {forward}`MeasureTheory.Lp.restrictComapCLM_extendByZeroComapₗᵢ`,
+  {forward}`MeasureTheory.Lp.extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero`,
+  {forward}`MeasureTheory.Lp.mem_range_extendByZeroComapₗᵢ_iff`: the retraction-section relationship
+  and essential-support characterization of the range.
+* {forward}`MeasureTheory.Lp.integral_extendByZeroComapₗᵢ`,
+  {forward}`MeasureTheory.Lp.integral_restrictComapCLM_of_ae_restrict_compl_eq_zero`: extension by
+  zero and supported restriction preserve Bochner integrals.
+* {forward}`MeasureTheory.Lp.extendByZeroComapₗᵢ_le_iff`: extension by zero is an order embedding on
+  real $`L^p`.
 -/
 
 public section
@@ -68,8 +76,8 @@ variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
   (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
   {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)] {s : Set α}
 
-/-- Precomposition by `(↑) : s → α` is surjective from `Lp E p (μ.restrict s)` onto
-`Lp E p (μ.comap ((↑) : s → α))`, even when `s` is empty. -/
+/-- Precomposition by {lean}`(↑) : s → α` is surjective from {lean}`Lp E p (μ.restrict s)` onto
+{lean}`Lp E p (μ.comap ((↑) : s → α))`, even when {lean}`s` is empty. -/
 private theorem surjective_compMeasurePreserving_subtype_coe (hs : MeasurableSet s) :
     Function.Surjective (compMeasurePreservingₗᵢ (E := E) (p := p) 𝕜 ((↑) : s → α)
       (measurePreserving_subtypeVal (μa := μ) hs)) := by
@@ -89,8 +97,8 @@ private theorem surjective_compMeasurePreserving_subtype_coe (hs : MeasurableSet
   exact hx1.trans (hx2.trans (congrFun hFcomp x))
 
 variable (μ) in
-/-- **Isometric isomorphism `Lᵖ(μ.restrict s) ≃ₗᵢ[𝕜] Lᵖ(μ.comap (↑))`** for a measurable set `s`,
-given by precomposing representatives with `(↑) : s → α`. -/
+/-- *Isometric isomorphism between $`L^p(\mu|_s)` and $`L^p(\operatorname{comap}(\uparrow, \mu))`*
+for a measurable set {lean}`s`, given by precomposing representatives with {lean}`(↑) : s → α`. -/
 def comapSubtypeEquivₗᵢ (hs : MeasurableSet s) :
     Lp E p (μ.restrict s) ≃ₗᵢ[𝕜] Lp E p (μ.comap ((↑) : s → α)) :=
   LinearIsometryEquiv.ofSurjective
@@ -99,20 +107,22 @@ def comapSubtypeEquivₗᵢ (hs : MeasurableSet s) :
 
 variable {𝕜}
 
-/-- `comapSubtypeEquivₗᵢ` acts as `Lp.compMeasurePreserving` along `(↑) : s → α`. -/
+/-- {name}`comapSubtypeEquivₗᵢ` acts as {name}`Lp.compMeasurePreserving` along {lean}`(↑) : s → α`.
+-/
 @[simp]
 theorem comapSubtypeEquivₗᵢ_apply (hs : MeasurableSet s) (f : Lp E p (μ.restrict s)) :
     comapSubtypeEquivₗᵢ 𝕜 μ hs f =
       compMeasurePreserving ((↑) : s → α) (measurePreserving_subtypeVal (μa := μ) hs) f := by
   rw [comapSubtypeEquivₗᵢ, LinearIsometryEquiv.coe_ofSurjective, compMeasurePreservingₗᵢ_apply]
 
-/-- `comapSubtypeEquivₗᵢ` restricts representatives to `s` almost everywhere. -/
+/-- {name}`comapSubtypeEquivₗᵢ` restricts representatives to {lean}`s` almost everywhere. -/
 theorem coeFn_comapSubtypeEquivₗᵢ (hs : MeasurableSet s) (f : Lp E p (μ.restrict s)) :
     ⇑(comapSubtypeEquivₗᵢ 𝕜 μ hs f) =ᵐ[μ.comap ((↑) : s → α)] ⇑f ∘ ((↑) : s → α) := by
   rw [comapSubtypeEquivₗᵢ_apply]
   exact coeFn_compMeasurePreserving f (measurePreserving_subtypeVal (μa := μ) hs)
 
-/-- The inverse of `comapSubtypeEquivₗᵢ` agrees with `f₀` along `(↑) : s → α` almost everywhere. -/
+/-- The inverse of {name}`comapSubtypeEquivₗᵢ` agrees with {lean}`f₀` along {lean}`(↑) : s → α`
+almost everywhere. -/
 theorem coeFn_comapSubtypeEquivₗᵢ_symm_comp_subtype (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     ⇑((comapSubtypeEquivₗᵢ 𝕜 μ hs).symm f₀) ∘ ((↑) : s → α) =ᵐ[μ.comap ((↑) : s → α)] ⇑f₀ := by
@@ -120,8 +130,8 @@ theorem coeFn_comapSubtypeEquivₗᵢ_symm_comp_subtype (hs : MeasurableSet s)
     ((comapSubtypeEquivₗᵢ 𝕜 μ hs).symm f₀)).symm.trans ?_
   rw [LinearIsometryEquiv.apply_symm_apply]
 
-/-- On `μ.restrict s`, `(comapSubtypeEquivₗᵢ 𝕜 μ hs).symm f₀` is almost everywhere the zero
-extension `Function.extend (↑) f₀ 0`. -/
+/-- On {lean}`μ.restrict s`, {lean}`(comapSubtypeEquivₗᵢ 𝕜 μ hs).symm f₀` is almost everywhere the
+zero extension {lean}`Function.extend ((↑) : s → α) (⇑f₀) 0`. -/
 theorem coeFn_comapSubtypeEquivₗᵢ_symm (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     ⇑((comapSubtypeEquivₗᵢ 𝕜 μ hs).symm f₀) =ᵐ[μ.restrict s]
@@ -131,8 +141,8 @@ theorem coeFn_comapSubtypeEquivₗᵢ_symm (hs : MeasurableSet s)
   exact hx.trans (Subtype.coe_injective.extend_apply (⇑f₀) 0 x).symm
 
 variable (𝕜 μ) in
-/-- **Extension by zero** from the subtype `Lᵖ` space `Lp E p (μ.comap ((↑) : s → α))` into the
-ambient space `Lp E p μ`, as a linear isometry. -/
+/-- *Extension by zero* from the subtype $`L^p` space {lean}`Lp E p (μ.comap ((↑) : s → α))` into
+the ambient space {lean}`Lp E p μ`, as a linear isometry. -/
 def extendByZeroComapₗᵢ (hs : MeasurableSet s) :
     Lp E p (μ.comap ((↑) : s → α)) →ₗᵢ[𝕜] Lp E p μ :=
   (TauCeti.castLpₗᵢ (𝕜 := 𝕜) (Measure.restrict_univ (μ := μ))).toLinearIsometry.comp <|
@@ -140,14 +150,15 @@ def extendByZeroComapₗᵢ (hs : MeasurableSet s) :
       (comapSubtypeEquivₗᵢ 𝕜 μ hs).symm.toLinearIsometry
 
 variable (𝕜 μ p) in
-/-- **Restriction to a measurable subtype** from `Lp E p μ` to `Lp E p (μ.comap ((↑) : s → α))`, as
-a continuous linear map of norm at most `1`. -/
+/-- *Restriction to a measurable subtype* from {lean}`Lp E p μ` to
+{lean}`Lp E p (μ.comap ((↑) : s → α))`, as a continuous linear map of norm at most $`1`. -/
 def restrictComapCLM (hs : MeasurableSet s) :
     Lp E p μ →L[𝕜] Lp E p (μ.comap ((↑) : s → α)) :=
   (comapSubtypeEquivₗᵢ 𝕜 μ hs).toLinearIsometry.toContinuousLinearMap.comp
     (LpToLpRestrictCLM α E 𝕜 μ p s)
 
-/-- `extendByZeroComapₗᵢ` is almost everywhere `Function.extend (↑) f₀ 0`. -/
+/-- {name}`extendByZeroComapₗᵢ` is almost everywhere {lean}`Function.extend ((↑) : s → α) (⇑f₀) 0`.
+-/
 theorem coeFn_extendByZeroComapₗᵢ (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     (extendByZeroComapₗᵢ 𝕜 μ hs f₀ : α → E) =ᵐ[μ] Function.extend ((↑) : s → α) (⇑f₀) 0 := by
@@ -162,7 +173,7 @@ theorem coeFn_extendByZeroComapₗᵢ (hs : MeasurableSet s)
   · exact indicator_of_mem hxs _
   · rw [indicator_of_notMem hxs, Function.extend_apply' _ _ _ (by simpa using hxs), Pi.zero_apply]
 
-/-- Along `(↑) : s → α`, `extendByZeroComapₗᵢ` recovers `f₀` almost everywhere. -/
+/-- Along {lean}`(↑) : s → α`, {name}`extendByZeroComapₗᵢ` recovers {lean}`f₀` almost everywhere. -/
 theorem coeFn_extendByZeroComapₗᵢ_comp_subtype (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     (extendByZeroComapₗᵢ 𝕜 μ hs f₀ : α → E) ∘ ((↑) : s → α) =ᵐ[μ.comap ((↑) : s → α)] ⇑f₀ := by
@@ -171,7 +182,8 @@ theorem coeFn_extendByZeroComapₗᵢ_comp_subtype (hs : MeasurableSet s)
   filter_upwards [h] with x hx
   exact hx.trans (Subtype.coe_injective.extend_apply (⇑f₀) 0 x)
 
-/-- Outside `s`, `extendByZeroComapₗᵢ` vanishes `μ.restrict sᶜ`-almost everywhere. -/
+/-- Outside {lean}`s`, {name}`extendByZeroComapₗᵢ` vanishes {lean}`μ.restrict sᶜ`-almost everywhere.
+-/
 theorem coeFn_extendByZeroComapₗᵢ_restrict_compl (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     (extendByZeroComapₗᵢ 𝕜 μ hs f₀ : α → E) =ᵐ[μ.restrict sᶜ] 0 := by
@@ -179,27 +191,28 @@ theorem coeFn_extendByZeroComapₗᵢ_restrict_compl (hs : MeasurableSet s)
   filter_upwards [coeFn_extendByZeroComapₗᵢ (𝕜 := 𝕜) hs f₀] with x hx hxs
   exact hx.trans (Function.extend_apply' _ _ _ (by simpa using hxs))
 
-/-- `extendByZeroComapₗᵢ` does not depend on the scalar ring `𝕜`. -/
+/-- {name}`extendByZeroComapₗᵢ` does not depend on the scalar ring {lean}`𝕜`. -/
 theorem extendByZeroComapₗᵢ_eq_of_scalars (𝕜' : Type*) [NormedRing 𝕜'] [Module 𝕜' E]
     [IsBoundedSMul 𝕜' E] (hs : MeasurableSet s) (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
     extendByZeroComapₗᵢ 𝕜 μ hs f₀ = extendByZeroComapₗᵢ 𝕜' μ hs f₀ :=
   Lp.ext <| (coeFn_extendByZeroComapₗᵢ (𝕜 := 𝕜) hs f₀).trans
     (coeFn_extendByZeroComapₗᵢ (𝕜 := 𝕜') hs f₀).symm
 
-/-- `restrictComapCLM` restricts representatives to `s` almost everywhere. -/
+/-- {name}`restrictComapCLM` restricts representatives to {lean}`s` almost everywhere. -/
 theorem coeFn_restrictComapCLM (hs : MeasurableSet s) (f : Lp E p μ) :
     ⇑(restrictComapCLM 𝕜 μ p hs f) =ᵐ[μ.comap ((↑) : s → α)] ⇑f ∘ ((↑) : s → α) :=
   (coeFn_comapSubtypeEquivₗᵢ (𝕜 := 𝕜) hs _).trans
     ((ae_restrict_iff_subtype hs).1 (LpToLpRestrictCLM_coeFn 𝕜 s f))
 
-/-- `restrictComapCLM` does not depend on the scalar ring `𝕜`. -/
+/-- {name}`restrictComapCLM` does not depend on the scalar ring {lean}`𝕜`. -/
 theorem restrictComapCLM_eq_of_scalars (𝕜' : Type*) [NormedRing 𝕜'] [Module 𝕜' E]
     [IsBoundedSMul 𝕜' E] (hs : MeasurableSet s) (f : Lp E p μ) :
     restrictComapCLM 𝕜 μ p hs f = restrictComapCLM 𝕜' μ p hs f :=
   Lp.ext <| (coeFn_restrictComapCLM (𝕜 := 𝕜) hs f).trans
     (coeFn_restrictComapCLM (𝕜 := 𝕜') hs f).symm
 
-/-- Restricting an extension by zero back to `s` recovers the original subtype `Lᵖ` element. -/
+/-- Restricting an extension by zero back to {lean}`s` recovers the original subtype $`L^p` element.
+-/
 @[simp]
 theorem restrictComapCLM_extendByZeroComapₗᵢ (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
@@ -207,8 +220,8 @@ theorem restrictComapCLM_extendByZeroComapₗᵢ (hs : MeasurableSet s)
   Lp.ext <| (coeFn_restrictComapCLM (𝕜 := 𝕜) hs _).trans
     (coeFn_extendByZeroComapₗᵢ_comp_subtype (𝕜 := 𝕜) hs f₀)
 
-/-- Extending the subtype restriction of `f` by zero recovers `f` whenever `f` vanishes almost
-everywhere outside `s`. -/
+/-- Extending the subtype restriction of {lean}`f` by zero recovers {lean}`f` whenever {lean}`f`
+vanishes almost everywhere outside {lean}`s`. -/
 theorem extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero (hs : MeasurableSet s)
     {f : Lp E p μ} (hf : (f : α → E) =ᵐ[μ.restrict sᶜ] 0) :
     extendByZeroComapₗᵢ 𝕜 μ hs (restrictComapCLM 𝕜 μ p hs f) = f := by
@@ -218,7 +231,8 @@ theorem extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero (h
       (coeFn_restrictComapCLM (𝕜 := 𝕜) hs f)
   · exact (coeFn_extendByZeroComapₗᵢ_restrict_compl (𝕜 := 𝕜) hs _).trans hf.symm
 
-/-- Recognizing `extendByZeroComapₗᵢ` from ambient and subtype almost-everywhere identities. -/
+/-- Recognizing {name}`extendByZeroComapₗᵢ` from ambient and subtype almost-everywhere identities.
+-/
 theorem extendByZeroComapₗᵢ_eq_of_ae_eq (hs : MeasurableSet s)
     {f₀ : Lp E p (μ.comap ((↑) : s → α))} {f : Lp E p μ}
     (hf_on : (f : α → E) ∘ ((↑) : s → α) =ᵐ[μ.comap ((↑) : s → α)] ⇑f₀)
@@ -228,8 +242,9 @@ theorem extendByZeroComapₗᵢ_eq_of_ae_eq (hs : MeasurableSet s)
     Lp.ext <| (coeFn_restrictComapCLM (𝕜 := 𝕜) hs f).trans hf_on
   rw [← hres, extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero hs hf_off]
 
-/-- **Range of extension by zero.** An ambient `Lᵖ` element `f` lies in the range of
-`extendByZeroComapₗᵢ 𝕜 μ hs` if and only if `f` vanishes `μ.restrict sᶜ`-almost everywhere. -/
+/-- *Range of extension by zero.* An ambient $`L^p` element {lean}`f` lies in the range of
+{lean}`extendByZeroComapₗᵢ (E := E) (p := p) 𝕜 μ hs` if and only if {lean}`f` vanishes
+{lean}`μ.restrict sᶜ`-almost everywhere. -/
 theorem mem_range_extendByZeroComapₗᵢ_iff (hs : MeasurableSet s) {f : Lp E p μ} :
     f ∈ Set.range (extendByZeroComapₗᵢ (E := E) (p := p) 𝕜 μ hs) ↔
       (f : α → E) =ᵐ[μ.restrict sᶜ] 0 := by
@@ -238,7 +253,7 @@ theorem mem_range_extendByZeroComapₗᵢ_iff (hs : MeasurableSet s) {f : Lp E p
   rintro ⟨f₀, rfl⟩
   exact coeFn_extendByZeroComapₗᵢ_restrict_compl hs f₀
 
-/-- `restrictComapCLM` is norm-nonincreasing. -/
+/-- {name}`restrictComapCLM` is norm-nonincreasing. -/
 theorem norm_restrictComapCLM_apply_le (hs : MeasurableSet s) (f : Lp E p μ) :
     ‖restrictComapCLM 𝕜 μ p hs f‖ ≤ ‖f‖ := by
   rw [Lp.norm_def, Lp.norm_def, eLpNorm_congr_ae (coeFn_restrictComapCLM (𝕜 := 𝕜) hs f)]
@@ -246,21 +261,22 @@ theorem norm_restrictComapCLM_apply_le (hs : MeasurableSet s) (f : Lp E p μ) :
     ((eLpNorm_comp_subtypeVal hs _ p).le.trans
       (eLpNorm_mono_measure (⇑f) Measure.restrict_le_self))
 
-/-- `restrictComapCLM` has operator norm at most `1`. -/
+/-- {name}`restrictComapCLM` has operator norm at most $`1`. -/
 theorem norm_restrictComapCLM_le {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' E]
     (hs : MeasurableSet s) :
     ‖restrictComapCLM (E := E) 𝕜' μ p hs‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
     simpa using norm_restrictComapCLM_apply_le (𝕜 := 𝕜') hs f
 
-/-- Restricting an `Lᵖ` element that vanishes almost everywhere outside `s` preserves its norm. -/
+/-- Restricting an $`L^p` element that vanishes almost everywhere outside {lean}`s` preserves its
+norm. -/
 theorem norm_restrictComapCLM_of_ae_restrict_compl_eq_zero (hs : MeasurableSet s)
     {f : Lp E p μ} (hf : (f : α → E) =ᵐ[μ.restrict sᶜ] 0) :
     ‖restrictComapCLM 𝕜 μ p hs f‖ = ‖f‖ := by
   rw [← (extendByZeroComapₗᵢ 𝕜 μ hs).norm_map,
     extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero hs hf]
 
-/-- **Extension by zero preserves Bochner integrals.** -/
+/-- *Extension by zero preserves Bochner integrals.* -/
 @[simp]
 theorem integral_extendByZeroComapₗᵢ [NormedSpace ℝ E] (hs : MeasurableSet s)
     (f₀ : Lp E p (μ.comap ((↑) : s → α))) :
@@ -269,15 +285,15 @@ theorem integral_extendByZeroComapₗᵢ [NormedSpace ℝ E] (hs : MeasurableSet
     (coeFn_extendByZeroComapₗᵢ_restrict_compl (𝕜 := 𝕜) hs f₀)]
   exact integral_congr_ae (coeFn_extendByZeroComapₗᵢ_comp_subtype (𝕜 := 𝕜) hs f₀)
 
-/-- Restricting an `Lᵖ` element that vanishes almost everywhere outside `s` preserves its Bochner
-integral. -/
+/-- Restricting an $`L^p` element that vanishes almost everywhere outside {lean}`s` preserves its
+Bochner integral. -/
 theorem integral_restrictComapCLM_of_ae_restrict_compl_eq_zero [NormedSpace ℝ E]
     (hs : MeasurableSet s) {f : Lp E p μ} (hf : (f : α → E) =ᵐ[μ.restrict sᶜ] 0) :
     ∫ x : s, restrictComapCLM 𝕜 μ p hs f x ∂(μ.comap ((↑) : s → α)) = ∫ x, f x ∂μ := by
   rw [← integral_extendByZeroComapₗᵢ (𝕜 := 𝕜) hs,
     extendByZeroComapₗᵢ_restrictComapCLM_of_ae_restrict_compl_eq_zero hs hf]
 
-/-- Extension by zero is monotone on real `Lᵖ`. -/
+/-- Extension by zero is monotone on real $`L^p`. -/
 theorem extendByZeroComapₗᵢ_mono (hs : MeasurableSet s)
     {f₀ g₀ : Lp ℝ p (μ.comap ((↑) : s → α))} (h : f₀ ≤ g₀) :
     extendByZeroComapₗᵢ ℝ μ hs f₀ ≤ extendByZeroComapₗᵢ ℝ μ hs g₀ := by
@@ -291,7 +307,7 @@ theorem extendByZeroComapₗᵢ_mono (hs : MeasurableSet s)
       coeFn_extendByZeroComapₗᵢ_restrict_compl (𝕜 := ℝ) hs g₀] with x hxf hxg
     exact hxf.trans_le hxg.symm.le
 
-/-- Extension by zero is an order embedding on real `Lᵖ`. -/
+/-- Extension by zero is an order embedding on real $`L^p`. -/
 @[simp]
 theorem extendByZeroComapₗᵢ_le_iff (hs : MeasurableSet s)
     {f₀ g₀ : Lp ℝ p (μ.comap ((↑) : s → α))} :
@@ -303,14 +319,14 @@ theorem extendByZeroComapₗᵢ_le_iff (hs : MeasurableSet s)
     coeFn_extendByZeroComapₗᵢ_comp_subtype (𝕜 := ℝ) hs g₀, hsub] with x hxf hxg hle
   exact hxf.symm.trans_le (hle.trans_eq hxg)
 
-/-- Extension by zero preserves nonnegativity in both directions on real `Lᵖ`. -/
+/-- Extension by zero preserves nonnegativity in both directions on real $`L^p`. -/
 @[simp]
 theorem extendByZeroComapₗᵢ_nonneg_iff (hs : MeasurableSet s)
     {f₀ : Lp ℝ p (μ.comap ((↑) : s → α))} :
     0 ≤ extendByZeroComapₗᵢ ℝ μ hs f₀ ↔ 0 ≤ f₀ := by
   rw [← map_zero (extendByZeroComapₗᵢ ℝ μ hs), extendByZeroComapₗᵢ_le_iff]
 
-/-- Restriction to a measurable subtype is monotone on real `Lᵖ`. -/
+/-- Restriction to a measurable subtype is monotone on real $`L^p`. -/
 theorem restrictComapCLM_mono (hs : MeasurableSet s) {f g : Lp ℝ p μ} (h : f ≤ g) :
     restrictComapCLM ℝ μ p hs f ≤ restrictComapCLM ℝ μ p hs g := by
   rw [← Lp.coeFn_le] at h ⊢
@@ -319,7 +335,7 @@ theorem restrictComapCLM_mono (hs : MeasurableSet s) {f g : Lp ℝ p μ} (h : f 
     coeFn_restrictComapCLM (𝕜 := ℝ) hs g, hsub] with x hxf hxg hle
   exact hxf.trans_le (hle.trans_eq hxg.symm)
 
-/-- Restriction to a measurable subtype preserves nonnegativity on real `Lᵖ`. -/
+/-- Restriction to a measurable subtype preserves nonnegativity on real $`L^p`. -/
 theorem restrictComapCLM_nonneg (hs : MeasurableSet s) {f : Lp ℝ p μ} (hf : 0 ≤ f) :
     0 ≤ restrictComapCLM ℝ μ p hs f := by
   simpa using restrictComapCLM_mono hs hf

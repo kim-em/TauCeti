@@ -16,40 +16,48 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Pi
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linear isometric equivalence between `Lp` of a finite `PiLp` and `PiLp` of `Lp`
+# Linear isometric equivalence between {name}`MeasureTheory.Lp` of a finite {name}`PiLp` and
+{name}`PiLp` of {name}`MeasureTheory.Lp`
 
-For finite `ι` and `1 ≤ p ≤ ∞`, a measurable function into `PiLp p E` belongs to `Lp (PiLp p E) p μ`
-iff each coordinate belongs to `Lp (E i) p μ` (`MeasureTheory.memLp_piLp_iff`), with identical norm.
-This file bundles that correspondence as `MeasureTheory.Lp.piLpEquiv`
-(`Lp (PiLp p E) p μ ≃ₗᵢ[𝕜] PiLp p (fun i ↦ Lp (E i) p μ)` over any normed ring `𝕜` acting boundedly
-on the fibres), together with `MeasureTheory.Lp.piLpSingleLI`,
-`MeasureTheory.Lp.eq_sum_piLpSingleLI`, `MeasureTheory.Lp.piLpEquiv_apply_eq_compLpL`,
-`MeasureTheory.Lp.piLpSingleLI_apply_eq_compLpL`, and `MeasureTheory.Lp.piLpEquiv_lpSMul`.
-It also bounds the norm of an `L∞` class of `PiLp 2`-valued functions by `√(card ι)` times a bound
-on its coordinates (`MeasureTheory.Lp.norm_le_sqrt_card_mul_of_ae_norm_apply_le`), and shows that a
-`PiLp`-valued function whose coordinates are essentially bounded is in `L∞`
-(`MeasureTheory.memLp_top_of_exists_ae_norm_apply_le`).
+For finite $`\iota` and $`1 \le p \le \infty`, a measurable function into {forward_lean}`PiLp p E`
+belongs to $`\operatorname{Lp}(\operatorname{PiLp}(p, E), p, \mu)` iff each coordinate belongs to
+$`\operatorname{Lp}(E(i), p, \mu)` ({name}`MeasureTheory.memLp_piLp_iff`), with identical norm. This
+file bundles that correspondence as {forward}`MeasureTheory.Lp.piLpEquiv` (a $`\mathbb{k}`-linear
+isometric equivalence between $`\operatorname{Lp}(\operatorname{PiLp}(p, E), p, \mu)` and
+$`\operatorname{PiLp}(p, i \mapsto \operatorname{Lp}(E(i), p, \mu))` over any normed ring
+$`\mathbb{k}` acting boundedly on the fibres), together with
+{forward}`MeasureTheory.Lp.piLpSingleLI`, {forward}`MeasureTheory.Lp.eq_sum_piLpSingleLI`,
+{forward}`MeasureTheory.Lp.piLpEquiv_apply_eq_compLpL`,
+{forward}`MeasureTheory.Lp.piLpSingleLI_apply_eq_compLpL`, and
+{forward}`MeasureTheory.Lp.piLpEquiv_lpSMul`. It also bounds the norm of an $`L^\infty` class of
+{lean}`PiLp 2`-valued functions by $`\sqrt{\operatorname{card} \iota}` times a bound on its
+coordinates ({forward}`MeasureTheory.Lp.norm_le_sqrt_card_mul_of_ae_norm_apply_le`), and shows that
+a {name}`PiLp`-valued function whose coordinates are essentially bounded is in $`L^\infty`
+({forward}`MeasureTheory.memLp_top_of_exists_ae_norm_apply_le`).
 
 The scalar synthesis transfer
-`MeasureTheory.eLpNorm_sum_smul_piLp_one_le_of_scalar_bound` extends a scalar `Lᵖ`
-estimate to finite scalar `ℓ¹`, with a dimension-dependent factor.
+{forward}`MeasureTheory.eLpNorm_sum_smul_piLp_one_le_of_scalar_bound` extends a scalar $`L^p`
+estimate to finite scalar $`\mathcal{l}^1`, with a dimension-dependent factor.
 
-Coordinatewise a.e. strong measurability suffices for a finite `PiLp`-valued function
-(`MeasureTheory.AEStronglyMeasurable.of_eval_piLp`), without second countability.
+Coordinatewise a.e. strong measurability suffices for a finite {name}`PiLp`-valued function
+({forward}`MeasureTheory.AEStronglyMeasurable.of_eval_piLp`), without second countability.
 
-At the level of extended seminorms, `MeasureTheory.eLpNorm_count_eLpNorm_eval_piLp` interchanges
-the finite `ℓᵖ` sum and the `Lᵖ` seminorm, including infinite values. Its weighted version
-`MeasureTheory.eLpNorm_count_eLpNorm_mul_norm_eval_piLp` applies a scalar weight to the coordinate
-norms before taking the seminorms.
-The counting-measure seminorm of a finite family is its `PiLp` norm
-(`MeasureTheory.eLpNorm_count_eq_enorm_toLp`), and it does not increase as the exponent increases,
-including `∞` (`MeasureTheory.eLpNorm_count_le_of_exponent_le`).
+At the level of extended seminorms, {forward}`MeasureTheory.eLpNorm_count_eLpNorm_eval_piLp`
+interchanges the finite $`\mathcal{l}^p` sum and the $`L^p` seminorm, including infinite values. Its
+weighted version {forward}`MeasureTheory.eLpNorm_count_eLpNorm_mul_norm_eval_piLp` applies a scalar
+weight to the coordinate norms before taking the seminorms. The counting-measure seminorm of a
+finite family is its {name}`PiLp` norm ({forward}`MeasureTheory.eLpNorm_count_eq_enorm_toLp`), and
+it does not increase as the exponent increases, including $`\infty`
+({forward}`MeasureTheory.eLpNorm_count_le_of_exponent_le`).
 
-In the other direction, `TauCeti.norm_toLp_smul_setIntegral_le` bounds the `ℓᵖ` norm of the
-rescaled set integrals `(c i ∫_{A i} f)ᵢ` over pairwise disjoint cells `A i` by `‖f‖_p`, when
-`μ(A i) ^ (1 - 1 / p) ‖c i‖ ≤ 1`.
+In the other direction, {forward}`TauCeti.norm_toLp_smul_setIntegral_le` bounds the $`\mathcal{l}^p`
+norm of the rescaled set integrals $`(c i \int_{A i} f)_i` over pairwise disjoint cells $`A i` by
+$`\|f\|_p`, when $`\mu(A i)^{1 - 1 / p} \|c i\| \le 1`.
 -/
 
 public noncomputable section
@@ -57,7 +65,7 @@ public noncomputable section
 open ENNReal
 open scoped ENNReal
 
-/-- A function into a finite `PiLp` is a.e. strongly measurable when each coordinate is.
+/-- A function into a finite {name}`PiLp` is a.e. strongly measurable when each coordinate is.
 No second countability of the coordinate spaces is required. -/
 theorem MeasureTheory.AEStronglyMeasurable.of_eval_piLp
     {α ι : Type*} [MeasurableSpace α] [Finite ι] {E : ι → Type*}
@@ -113,8 +121,8 @@ private theorem norm_toLp_eval_eq (f : Lp (PiLp p E) p μ) :
       Real.rpow_one]
 
 variable (μ) in
-/-- Coordinatewise evaluation identifies `Lp (PiLp p E) p μ` linear-isometrically with
-`PiLp p (fun i ↦ Lp (E i) p μ)` for `1 ≤ p ≤ ∞` on a finite index type `ι`. -/
+/-- Coordinatewise evaluation identifies {lean}`Lp (PiLp p E) p μ` linear-isometrically with
+{lean}`PiLp p (fun i ↦ Lp (E i) p μ)` for $`1 \le p \le \infty` on a finite index type {lean}`ι`. -/
 def piLpEquiv : Lp (PiLp p E) p μ ≃ₗᵢ[𝕜] PiLp p (fun i ↦ Lp (E i) p μ) where
   toFun f := WithLp.toLp p fun i ↦ ((Lp.memLp f).eval_piLp i).toLp
   invFun g := (memLp_toLp_coord p E fun i ↦ g i).toLp
@@ -135,23 +143,27 @@ def piLpEquiv : Lp (PiLp p E) p μ ≃ₗᵢ[𝕜] PiLp p (fun i ↦ Lp (E i) p 
   norm_map' := norm_toLp_eval_eq p E
 
 variable (μ) in
-/-- Isometric coordinate inclusion `Lp (E i) p μ →ₗᵢ[𝕜] Lp (PiLp p E) p μ` into slot `i`. -/
+/-- Isometric coordinate inclusion {lean}`Lp (E i) p μ →ₗᵢ[𝕜] Lp (PiLp p E) p μ` into slot
+{lean}`i`. -/
 def piLpSingleLI [DecidableEq ι] (i : ι) : Lp (E i) p μ →ₗᵢ[𝕜] Lp (PiLp p E) p μ :=
   (piLpEquiv p 𝕜 E μ).symm.toLinearIsometry.comp
     (PiLp.singleLI (𝕜 := 𝕜) p (fun j ↦ Lp (E j) p μ) i)
 
 variable {p 𝕜 E}
 
-/-- Each coordinate of `piLpEquiv` agrees almost everywhere with pointwise coordinate evaluation. -/
+/-- Each coordinate of {name}`piLpEquiv` agrees almost everywhere with pointwise coordinate
+evaluation. -/
 theorem coeFn_piLpEquiv_apply (f : Lp (PiLp p E) p μ) (i : ι) :
     piLpEquiv p 𝕜 E μ f i =ᵐ[μ] fun x ↦ f x i := ((Lp.memLp f).eval_piLp i).coeFn_toLp
 
-/-- The inverse of `piLpEquiv` assembles a family of `Lp` functions coordinatewise a.e. -/
+/-- The inverse of {name}`piLpEquiv` assembles a family of {name}`Lp` functions coordinatewise a.e.
+-/
 theorem coeFn_piLpEquiv_symm (g : PiLp p (fun i ↦ Lp (E i) p μ)) :
     (piLpEquiv p 𝕜 E μ).symm g =ᵐ[μ] fun x ↦ WithLp.toLp p fun i ↦ g i x :=
   (memLp_toLp_coord p E fun i ↦ g i).coeFn_toLp
 
-/-- On `PiLp.single p i h`, `(piLpEquiv p 𝕜 E μ).symm` acts pointwise by `PiLp.single` a.e. -/
+/-- On {name}`PiLp.single` applied to $`p`, $`i` and $`h`, {lean}`(piLpEquiv p 𝕜 E μ).symm` acts
+pointwise by {name}`PiLp.single` a.e. -/
 theorem coeFn_piLpEquiv_symm_single [DecidableEq ι] (i : ι) (h : Lp (E i) p μ) :
     (piLpEquiv p 𝕜 E μ).symm (PiLp.single p i h) =ᵐ[μ] fun x ↦ PiLp.single p i (h x) := by
   have hall : ∀ᵐ x ∂μ, ∀ j, (PiLp.single p i h : PiLp p fun j ↦ Lp (E j) p μ) j x =
@@ -161,28 +173,31 @@ theorem coeFn_piLpEquiv_symm_single [DecidableEq ι] (i : ι) (h : Lp (E i) p μ
   filter_upwards [coeFn_piLpEquiv_symm (𝕜 := 𝕜) (PiLp.single p i h), hall] with x hx hcoord
   exact hx.trans (PiLp.ext hcoord)
 
-/-- `piLpSingleLI` unfolds to `(piLpEquiv p 𝕜 E μ).symm` applied to `PiLp.single`. -/
+/-- {name}`piLpSingleLI` unfolds to {lean}`(piLpEquiv p 𝕜 E μ).symm` applied to {name}`PiLp.single`.
+-/
 theorem piLpSingleLI_eq_symm_single [DecidableEq ι] (i : ι) (h : Lp (E i) p μ) :
     piLpSingleLI p 𝕜 E μ i h = (piLpEquiv p 𝕜 E μ).symm (PiLp.single p i h) := by
   simp [piLpSingleLI]
 
-/-- `piLpEquiv` sends `piLpSingleLI p 𝕜 E μ i h` to `PiLp.single p i h`. -/
+/-- {name}`piLpEquiv` sends {lean}`piLpSingleLI p 𝕜 E μ i h` to
+{lean}`PiLp.single (β := fun i ↦ Lp (E i) p μ) p i h`. -/
 @[simp] theorem piLpEquiv_piLpSingleLI [DecidableEq ι] (i : ι) (h : Lp (E i) p μ) :
     piLpEquiv p 𝕜 E μ (piLpSingleLI p 𝕜 E μ i h) = PiLp.single p i h := by
   rw [piLpSingleLI_eq_symm_single, LinearIsometryEquiv.apply_symm_apply]
 
-/-- `piLpSingleLI` acts pointwise almost everywhere by `PiLp.single`. -/
+/-- {name}`piLpSingleLI` acts pointwise almost everywhere by {name}`PiLp.single`. -/
 theorem coeFn_piLpSingleLI [DecidableEq ι] (i : ι) (h : Lp (E i) p μ) :
     piLpSingleLI p 𝕜 E μ i h =ᵐ[μ] fun x ↦ PiLp.single p i (h x) :=
   piLpSingleLI_eq_symm_single (𝕜 := 𝕜) i h ▸ coeFn_piLpEquiv_symm_single (𝕜 := 𝕜) i h
 
-/-- Every `f : Lp (PiLp p E) p μ` is the finite sum of its coordinate inclusions `piLpSingleLI`. -/
+/-- Every {lean}`f : Lp (PiLp p E) p μ` is the finite sum of its coordinate inclusions
+{name}`piLpSingleLI`. -/
 theorem eq_sum_piLpSingleLI [DecidableEq ι] (f : Lp (PiLp p E) p μ) :
     f = ∑ i, piLpSingleLI p 𝕜 E μ i (piLpEquiv p 𝕜 E μ f i) :=
   (piLpEquiv p 𝕜 E μ).injective <| by simpa only [map_sum, piLpEquiv_piLpSingleLI] using
     (PiLp.univ_sum_single (piLpEquiv p 𝕜 E μ f)).symm
 
-/-- Coordinate evaluation via `piLpEquiv` commutes with `L∞` scalar multiplication. -/
+/-- Coordinate evaluation via {name}`piLpEquiv` commutes with $`L^\infty` scalar multiplication. -/
 theorem piLpEquiv_lpSMul (a : Lp 𝕜 ∞ μ) (f : Lp (PiLp p E) p μ) (i : ι) :
     piLpEquiv p 𝕜 E μ (a • f : Lp (PiLp p E) p μ) i =
       (a • piLpEquiv p 𝕜 E μ f i : Lp (E i) p μ) := Lp.ext <| by
@@ -198,14 +213,15 @@ section NontriviallyNormedField
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] {μ : Measure α}
 
-/-- Over a nontrivially normed field, coordinate evaluation is `(PiLp.proj p E i).compLpL p μ`. -/
+/-- Over a nontrivially normed field, coordinate evaluation is
+{lean}`(PiLp.proj (𝕜 := 𝕜) p E i).compLpL p μ`. -/
 theorem piLpEquiv_apply_eq_compLpL (f : Lp (PiLp p E) p μ) (i : ι) :
     piLpEquiv p 𝕜 E μ f i = (PiLp.proj (𝕜 := 𝕜) p E i).compLpL p μ f := Lp.ext <| by
   filter_upwards [coeFn_piLpEquiv_apply (𝕜 := 𝕜) f i, (PiLp.proj (𝕜 := 𝕜) p E i).coeFn_compLpL f]
     with x h₁ h₂; rw [h₁, h₂, PiLp.proj_apply]
 
-/-- Over a nontrivially normed field, `piLpSingleLI` is
-`(PiLp.singleLI p E i).toContinuousLinearMap.compLpL p μ`. -/
+/-- Over a nontrivially normed field, {name}`piLpSingleLI` is
+{lean}`(PiLp.singleLI (𝕜 := 𝕜) p E i).toContinuousLinearMap.compLpL p μ`. -/
 theorem piLpSingleLI_apply_eq_compLpL [DecidableEq ι] (i : ι) (h : Lp (E i) p μ) :
     piLpSingleLI p 𝕜 E μ i h =
       (PiLp.singleLI (𝕜 := 𝕜) p E i).toContinuousLinearMap.compLpL p μ h := Lp.ext <| by
@@ -215,8 +231,8 @@ theorem piLpSingleLI_apply_eq_compLpL [DecidableEq ι] (i : ι) (h : Lp (E i) p 
 
 end NontriviallyNormedField
 
-/-- An `L∞` class of `PiLp 2`-valued functions whose coordinates are almost everywhere bounded
-by `M ≥ 0` has norm at most `√(card ι) * M`. -/
+/-- An $`L^\infty` class of {lean}`PiLp 2`-valued functions whose coordinates are almost everywhere
+bounded by $`M \ge 0` has norm at most $`\sqrt{\operatorname{card} \iota} \cdot M`. -/
 theorem norm_le_sqrt_card_mul_of_ae_norm_apply_le {E : ι → Type*}
     [∀ i, NormedAddCommGroup (E i)] {μ : Measure α} {f : Lp (PiLp 2 E) ∞ μ} {M : ℝ}
     (hM : 0 ≤ M) (hf : ∀ᵐ x ∂μ, ∀ i, ‖f x i‖ ≤ M) :
@@ -256,8 +272,8 @@ theorem eLpNorm_count_le_of_exponent_le {ι E : Type*} [Finite ι] [MeasurableSp
   simpa only [WithLp.ofLp_toLp] using PiLp.norm_toLp_ofLp_le_of_le
     (WithLp.toLp p f) (zero_lt_one.trans_le Fact.out).ne' hpq
 
-/-- The `ℓᵖ` norm of the coordinate `Lᵖ` seminorms of a function into a finite `ℓᵖ` sum
-is its `Lᵖ` seminorm. This includes infinite seminorms and `p = ∞`. -/
+/-- The $`\mathcal{l}^p` norm of the coordinate $`L^p` seminorms of a function into a finite
+$`\mathcal{l}^p` sum is its $`L^p` seminorm. This includes infinite seminorms and $`p = \infty`. -/
 theorem eLpNorm_count_eLpNorm_eval_piLp {α ι : Type*} {E : ι → Type*} [MeasurableSpace α]
     [Fintype ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [∀ i, NormedAddCommGroup (E i)]
     {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)] (f : α → PiLp p E) :
@@ -293,7 +309,7 @@ theorem eLpNorm_count_eLpNorm_eval_piLp {α ι : Type*} {E : ι → Type*} [Meas
         simpa only [eNorm_eq_self, inhmgELpNorm_eq_eLpNorm Fact.out] using hcoord i)
     rw [hleft, hright]
 
-/-- Scalar weights on the coordinate norms commute with the finite-sum `Lᵖ` identity.
+/-- Scalar weights on the coordinate norms commute with the finite-sum $`L^p` identity.
 The weight may have either sign, and the seminorms may be infinite. -/
 theorem eLpNorm_count_eLpNorm_mul_norm_eval_piLp {α ι : Type*} {E : ι → Type*} [MeasurableSpace α]
     [Fintype ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [∀ i, NormedAddCommGroup (E i)]
@@ -314,8 +330,8 @@ theorem eLpNorm_count_eLpNorm_mul_norm_eval_piLp {α ι : Type*} {E : ι → Typ
     exact .of_forall fun x ↦ by simp only [w, PiLp.smul_apply, smul_eq_mul, Pi.mul_apply]
   simpa only [hwi, heq] using eLpNorm_count_eLpNorm_eval_piLp w (μ := μ) (ι := ι)
 
-/-- A `PiLp`-valued function on a finite index type whose coordinates are essentially bounded is
-in `L∞`. -/
+/-- A {name}`PiLp`-valued function on a finite index type whose coordinates are essentially bounded
+is in $`L^\infty`. -/
 theorem memLp_top_of_exists_ae_norm_apply_le {α ι : Type*} [MeasurableSpace α] [Fintype ι]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)] {μ : Measure α}
     {f : α → PiLp p E} (hf : AEStronglyMeasurable f μ)
@@ -331,11 +347,12 @@ open _root_.MeasureTheory
 
 variable {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F] {μ : Measure α} {p : ℝ≥0∞}
 
-/-- On pairwise disjoint measurable sets `A i` of finite measure, the set integrals `∫_{A i} f`,
-rescaled by scalars with `μ(A i) ^ (1 - 1 / p) ‖c i‖ ≤ 1`, form a family whose `ℓᵖ` norm is at
-most `‖f‖_p`, for `1 ≤ p ≤ ∞`. For `c i = μ(A i) ^ (1 / p - 1)` the coordinate on a cell of
-positive measure is the weighted average `μ(A i) ^ (1 / p) ⨍_{A i} f`; on a null cell the set
-integral, and hence the coordinate, is zero. -/
+/-- On pairwise disjoint measurable sets $`A i` of finite measure, the set integrals
+$`\int_{A i} f`, rescaled by scalars with $`\mu(A i)^{1 - 1 / p} \|c i\| \le 1`, form a family whose
+$`\mathcal{l}^p` norm is at most $`\|f\|_p`, for $`1 \le p \le \infty`. For
+$`c i = \mu(A i)^{1 / p - 1}` the coordinate on a cell of positive measure is the weighted average
+$`\mu(A i)^{1 / p} {-}\!\!\!\!\!\!\int_{A i} f`; on a null cell the set integral, and hence the
+coordinate, is zero. -/
 theorem norm_toLp_smul_setIntegral_le [NormedSpace ℝ F] {𝕜 : Type*} [NormedField 𝕜]
     [NormedSpace 𝕜 F] [Fact (1 ≤ p)] {ι : Type*} [Fintype ι] {A : ι → Set α}
     (hA : ∀ i, MeasurableSet (A i)) (hμA : ∀ i, μ (A i) ≠ ∞)
@@ -374,8 +391,8 @@ end TauCeti
 
 namespace MeasureTheory
 
-/-- A scalar synthesis bound into `Lᵖ` extends to finite scalar `ℓ¹` with a factor
-`(card κ) ^ (1 - 1 / p)`. The measure and coefficient functions are arbitrary. -/
+/-- A scalar synthesis bound into $`L^p` extends to finite scalar $`\mathcal{l}^1` with a factor
+$`(\operatorname{card} \kappa)^{1 - 1 / p}`. The measure and coefficient functions are arbitrary. -/
 theorem eLpNorm_sum_smul_piLp_one_le_of_scalar_bound
     {Ω ι κ 𝕜 : Type*} [MeasurableSpace Ω] [Fintype ι] [Fintype κ]
     [NormedField 𝕜] {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]

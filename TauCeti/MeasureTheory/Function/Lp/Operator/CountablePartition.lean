@@ -14,47 +14,52 @@ import TauCeti.Analysis.RCLike.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedSeries
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators on `L∞` and countable partitions
+# Operators on $`L^\infty` and countable partitions
 
-Let `T : L∞(μ) → L^q(ν)` be a bounded operator between scalar Lebesgue spaces, and let `(Aᵢ)` be
-a countable family of pairwise disjoint measurable sets. A bounded countably valued function
-`f = ∑ᵢ 𝟙_{Aᵢ} xᵢ` with values in a Banach space `X` has the natural candidate image
-`∑ᵢ (T 𝟙_{Aᵢ}) xᵢ`. This file proves that this series makes sense.
+Let $`T : L^\infty(\mu) \to L^q(\nu)` be a bounded operator between scalar Lebesgue spaces, and let
+$`(A_i)` be a countable family of pairwise disjoint measurable sets. A bounded countably valued
+function $`f = \sum_i 𝟙_{A_i} x_i` with values in a Banach space $`X` has the natural candidate
+image $`\sum_i (T 𝟙_{A_i}) x_i`. This file proves that this series makes sense.
 
-* Positivity alone bounds the partial sums: for every measurable `U ⊇ ⋃ᵢ Aᵢ`, almost
-  everywhere, `∑_{i ∈ s} |T 𝟙_{Aᵢ}| ≤ |T 𝟙_U|` for every finite `s`
-  (`ContinuousLinearMap.IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le`).
-* At `q = ∞` no positivity is needed: for every bounded `T : L∞(μ) → L∞(ν)`, almost everywhere
-  `∑_{i ∈ s} |T 𝟙_{Aᵢ}| ≤ ‖T‖` for every finite `s`
-  (`ContinuousLinearMap.ae_sum_norm_apply_linftyIndicator_le_opNorm`).
-* In either case, the partial sums have a common `L^q` majorant of seminorm at most `‖T‖`
-  (`ContinuousLinearMap.exists_memLp_ae_sum_norm_le`). For `‖xᵢ‖ ≤ C`, the series
-  `∑ᵢ (T 𝟙_{Aᵢ}) xᵢ` converges almost everywhere to an element of `L^q(ν; X)` of
-  norm at most `C ‖T‖` (`ContinuousLinearMap.exists_ae_hasSum_apply_linftyIndicator_smul`).
-* Positivity does not make `T` countably additive on partitions: an invariant mean on `ℓ∞(ℤ)` is
-  positive, takes `1` to `1` and vanishes on every singleton. Countable additivity holds under two
-  conditions together: `ν` is σ-finite and the functionals `f ↦ ∫_E T f dν`, for `E` of finite
-  measure, are given by integrable densities on the source, as they are when `T` has a preadjoint
-  `V : Lʳ(ν) → L¹(μ)` (`ContinuousLinearMap.exists_integrable_setIntegral_eq_of_preadjoint`); and
-  the partial sums of `|T 𝟙_{Aᵢ}|` are dominated in `L^q(ν)`. Then
-  `T (∑ᵢ cᵢ 𝟙_{Aᵢ}) = ∑ᵢ cᵢ T 𝟙_{Aᵢ}` almost everywhere for bounded coefficients `cᵢ`
-  (`ContinuousLinearMap.ae_hasSum_apply_linftyIndicator_mul`). For positive `T` this gives
-  `∑ᵢ T 𝟙_{Aᵢ} = T 𝟙_{⋃ᵢ Aᵢ}` almost everywhere
-  (`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator`, and
-  `ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint` in terms of
-  the preadjoint).
+* Positivity alone bounds the partial sums: for every measurable $`U \supseteq \bigcup_i A_i`,
+  almost everywhere, $`\sum_{i \in s} |T 𝟙_{A_i}| \le |T 𝟙_U|` for every finite $`s`
+  ({forward}`ContinuousLinearMap.IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le`).
+* At $`q = \infty` no positivity is needed: for every bounded
+  $`T : L^\infty(\mu) \to L^\infty(\nu)`, almost everywhere $`\sum_{i \in s} |T 𝟙_{A_i}| \le \|T\|`
+  for every finite $`s`
+  ({forward}`ContinuousLinearMap.ae_sum_norm_apply_linftyIndicator_le_opNorm`).
+* In either case, the partial sums have a common $`L^q` majorant of seminorm at most $`\|T\|`
+  ({forward}`ContinuousLinearMap.exists_memLp_ae_sum_norm_le`). For $`\|x_i\| \le C`, the series
+  $`\sum_i (T 𝟙_{A_i}) x_i` converges almost everywhere to an element of $`L^q(\nu; X)` of norm at
+  most $`C \|T\|` ({forward}`ContinuousLinearMap.exists_ae_hasSum_apply_linftyIndicator_smul`).
+* Positivity does not make $`T` countably additive on partitions: an invariant mean on
+  $`\ell^\infty(\mathbb{Z})` is positive, takes $`1` to $`1` and vanishes on every singleton.
+  Countable additivity holds under two conditions together: $`\nu` is σ-finite and the functionals
+  $`f \mapsto \int_E T f \, d\nu`, for $`E` of finite measure, are given by integrable densities on
+  the source, as they are when $`T` has a preadjoint $`V : L^r(\nu) \to L^1(\mu)`
+  ({forward}`ContinuousLinearMap.exists_integrable_setIntegral_eq_of_preadjoint`); and the partial
+  sums of $`|T 𝟙_{A_i}|` are dominated in $`L^q(\nu)`. Then
+  $`T(\sum_i c_i 𝟙_{A_i}) = \sum_i c_i T 𝟙_{A_i}` almost everywhere for bounded coefficients $`c_i`
+  ({forward}`ContinuousLinearMap.ae_hasSum_apply_linftyIndicator_mul`). For positive $`T` this gives
+  $`\sum_i T 𝟙_{A_i} = T 𝟙_{\bigcup_i A_i}` almost everywhere
+  ({forward}`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator`, and
+  {forward}`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint` in
+  terms of the preadjoint).
 
-These are the first steps in extending an adjoint operator from scalar `L∞` to Bochner
-`L∞(μ; X)`, where finitely valued simple functions are no longer dense and countably valued
+These are the first steps in extending an adjoint operator from scalar $`L^\infty` to Bochner
+$`L^\infty(\mu; X)`, where finitely valued simple functions are no longer dense and countably valued
 functions take their place; the extension itself is
-`TauCeti.MeasureTheory.Function.Lp.Operator.TensorExtension.Linfty`.
+{module -checked}`TauCeti.MeasureTheory.Function.Lp.Operator.TensorExtension.Linfty`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
-  Springer, 2016, Section 2.1 (Propositions 2.1.4–2.1.7, adjoint operators on `L∞`).
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
+  Springer, 2016, Section 2.1 (Propositions 2.1.4–2.1.7, adjoint operators on $`L^\infty`).
 -/
 
 public section
@@ -68,8 +73,8 @@ variable {𝕜 S R ι : Type*} [RCLike 𝕜] [MeasurableSpace S] [MeasurableSpac
   {μ : Measure S} {ν : Measure R} {q : ℝ≥0∞} [Fact (1 ≤ q)] {T : Lp 𝕜 ∞ μ →L[𝕜] Lp 𝕜 q ν}
   {A : ι → Set S}
 
-/-- Positivity gives, almost everywhere, nonnegative values `T 𝟙_{Aᵢ}` whose finite partial sums
-are bounded by `T 𝟙_U`. -/
+/-- Positivity gives, almost everywhere, nonnegative values $`T 𝟙_{A_i}` whose finite partial sums
+are bounded by $`T 𝟙_U`. -/
 private theorem IsPositiveOnLp.ae_nonneg_and_sum_le [Countable ι] (hT : T.IsPositiveOnLp)
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A)) {U : Set S}
     (hU : MeasurableSet U) (hAU : ∀ i, A i ⊆ U) :
@@ -97,9 +102,10 @@ private theorem IsPositiveOnLp.ae_nonneg_and_sum_le [Countable ι] (hT : T.IsPos
   filter_upwards [ae_all_iff.2 hnonneg, ae_all_iff.2 hsum] with t h₁ h₂
   exact ⟨h₁, h₂⟩
 
-/-- **Positive operators bound partial sums over disjoint sets.** For a positive operator
-`T : L∞(μ) → L^q(ν)`, pairwise disjoint measurable sets `Aᵢ` and a measurable `U ⊇ ⋃ᵢ Aᵢ`,
-almost everywhere `∑_{i ∈ s} |T 𝟙_{Aᵢ}| ≤ |T 𝟙_U|` for every finite set `s`. -/
+/-- *Positive operators bound partial sums over disjoint sets.* For a positive operator
+$`T : L^\infty(\mu) \to L^q(\nu)`, pairwise disjoint measurable sets $`A_i` and a measurable
+$`U \supseteq \bigcup_i A_i`, almost everywhere $`\sum_{i \in s} |T 𝟙_{A_i}| \le |T 𝟙_U|` for every
+finite set $`s`. -/
 theorem IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le [Countable ι]
     (hT : T.IsPositiveOnLp) (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A))
     {U : Set S} (hU : MeasurableSet U) (hAU : ∀ i, A i ⊆ U) :
@@ -114,9 +120,9 @@ theorem IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le [Countable ι]
     _ ≤ re (T (linftyIndicator μ 𝕜 U hU) t) := re_le_re (h₂ s)
     _ = ‖T (linftyIndicator μ 𝕜 U hU) t‖ := re_eq_norm.2 hU₀
 
-/-- **Bounded operators on `L∞` bound partial sums over disjoint sets.** For a bounded operator
-`T : L∞(μ) → L∞(ν)` and pairwise disjoint measurable sets `Aᵢ`, almost everywhere
-`∑_{i ∈ s} |T 𝟙_{Aᵢ}| ≤ ‖T‖` for every finite set `s`. -/
+/-- *Bounded operators on $`L^\infty` bound partial sums over disjoint sets.* For a bounded operator
+$`T : L^\infty(\mu) \to L^\infty(\nu)` and pairwise disjoint measurable sets $`A_i`, almost
+everywhere $`\sum_{i \in s} |T 𝟙_{A_i}| \le \|T\|` for every finite set $`s`. -/
 theorem ae_sum_norm_apply_linftyIndicator_le_opNorm [Countable ι]
     (T : Lp 𝕜 ∞ μ →L[𝕜] Lp 𝕜 ∞ ν) (hA : ∀ i, MeasurableSet (A i))
     (hd : Pairwise (Disjoint on A)) :
@@ -156,8 +162,9 @@ theorem ae_sum_norm_apply_linftyIndicator_le_opNorm [Countable ι]
   rw [← Finset.sum_coe_sort s fun i => ‖a i t‖]
   exact RCLike.sum_norm_le_of_forall_norm_sum_mul_le hD fun c hc => ht s fun i => ⟨c i, hc i⟩
 
-/-- For positive `T` or `q = ∞`, the partial sums of `|T 𝟙_{Aᵢ}|` over pairwise disjoint
-measurable sets are dominated by a real function in `L^q(ν)` with seminorm at most `‖T‖`. -/
+/-- For positive {lean}`T` or $`q = \infty`, the partial sums of $`|T 𝟙_{A_i}|` over pairwise
+disjoint measurable sets are dominated by a real function in $`L^q(\nu)` with seminorm at most
+$`\|T\|`. -/
 theorem exists_memLp_ae_sum_norm_le [Countable ι] (hT : T.IsPositiveOnLp ∨ q = ∞)
     (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A)) :
     ∃ G : R → ℝ, MemLp G q ν ∧
@@ -177,10 +184,11 @@ theorem exists_memLp_ae_sum_norm_le [Countable ι] (hT : T.IsPositiveOnLp ∨ q 
     · simp [hν]
     · simp [eLpNorm_const _ ENNReal.top_ne_zero hν]
 
-/-- **The candidate image of a countably valued function under a bounded operator.** Let
-`T : L∞(μ) → L^q(ν)` be positive or let `q = ∞`, let `Aᵢ` be pairwise disjoint measurable sets,
-and let `xᵢ` be vectors of a Banach space with `‖xᵢ‖ ≤ C`. Then `∑ᵢ (T 𝟙_{Aᵢ}) xᵢ` converges
-almost everywhere to an element of `L^q(ν; X)` of norm at most `C ‖T‖`. -/
+/-- *The candidate image of a countably valued function under a bounded operator.* Let
+$`T : L^\infty(\mu) \to L^q(\nu)` be positive or let $`q = \infty`, let $`A_i` be pairwise disjoint
+measurable sets, and let $`x_i` be vectors of a Banach space with $`\|x_i\| \le C`. Then
+$`\sum_i (T 𝟙_{A_i}) x_i` converges almost everywhere to an element of $`L^q(\nu; X)` of norm at
+most $`C \|T\|`. -/
 theorem exists_ae_hasSum_apply_linftyIndicator_smul {X : Type*}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X] [Countable ι]
     (hT : T.IsPositiveOnLp ∨ q = ∞) (hA : ∀ i, MeasurableSet (A i)) (hd : Pairwise (Disjoint on A))
@@ -193,16 +201,17 @@ theorem exists_ae_hasSum_apply_linftyIndicator_smul {X : Type*}
     (fun i => Lp.aestronglyMeasurable (T (linftyIndicator μ 𝕜 (A i) (hA i)))) hG hAG hx
   exact ⟨F, hF, hFn.trans (mul_le_mul_of_nonneg_left hGn C.coe_nonneg)⟩
 
-/-- **Countable additivity on disjoint sets, with bounded coefficients.** Let
-`T : L∞(μ) → L^q(ν)`, with `ν` σ-finite, be such that for every measurable `E` of finite
-`ν`-measure the functional `f ↦ ∫_E T f dν` is integration against some `w ∈ L¹(μ)`. Let `Aᵢ` be
-pairwise disjoint measurable sets for which the partial sums of `|T 𝟙_{Aᵢ}|` are bounded by some
-`G ∈ L^q(ν)`, and let `φ = ∑ᵢ cᵢ 𝟙_{Aᵢ}` almost everywhere with bounded coefficients `cᵢ`. Then,
-almost everywhere, `T φ = ∑ᵢ cᵢ T 𝟙_{Aᵢ}`.
+/-- *Countable additivity on disjoint sets, with bounded coefficients.* Let
+$`T : L^\infty(\mu) \to L^q(\nu)`, with {lean}`ν` σ-finite, be such that for every measurable $`E`
+of finite {lean}`ν`-measure the functional $`f \mapsto \int_E T f \, d\nu` is integration against
+some $`w \in L^1(\mu)`. Let $`A_i` be pairwise disjoint measurable sets for which the partial sums
+of $`|T 𝟙_{A_i}|` are bounded by some $`G \in L^q(\nu)`, and let $`\varphi = \sum_i c_i 𝟙_{A_i}`
+almost everywhere with bounded coefficients $`c_i`. Then, almost everywhere,
+$`T \varphi = \sum_i c_i T 𝟙_{A_i}`.
 
-The domination holds for positive `T`
-(`ContinuousLinearMap.IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le`) and at `q = ∞`
-(`ContinuousLinearMap.ae_sum_norm_apply_linftyIndicator_le_opNorm`). -/
+The domination holds for positive {lean}`T`
+({name}`ContinuousLinearMap.IsPositiveOnLp.ae_sum_norm_apply_linftyIndicator_le`) and at
+$`q = \infty` ({name}`ContinuousLinearMap.ae_sum_norm_apply_linftyIndicator_le_opNorm`). -/
 theorem ae_hasSum_apply_linftyIndicator_mul [Countable ι] [SigmaFinite ν]
     (hw : ∀ E : Set R, MeasurableSet E → ν E < ∞ → ∃ w : S → 𝕜, Integrable w μ ∧
       ∀ f : Lp 𝕜 ∞ μ, ∫ t in E, T f t ∂ν = ∫ s, f s * w s ∂μ)
@@ -260,11 +269,12 @@ theorem ae_hasSum_apply_linftyIndicator_mul [Countable ι] [SigmaFinite ν]
   simp_rw [h₃, ← hwT] at h₂
   exact h₂.unique h₁
 
-/-- **Positive operators with integrable densities are countably additive on partitions.** Let
-`T : L∞(μ) → L^q(ν)` be positive, with `ν` σ-finite, and suppose that for every measurable `E` of
-finite `ν`-measure the functional `f ↦ ∫_E T f dν` is integration against some `w ∈ L¹(μ)`; this
-holds when `T` has a preadjoint `V : Lʳ(ν) → L¹(μ)`, with `w = V 𝟙_E`. Then for pairwise disjoint
-measurable sets `Aᵢ`, almost everywhere `∑ᵢ T 𝟙_{Aᵢ} = T 𝟙_{⋃ᵢ Aᵢ}`. -/
+/-- *Positive operators with integrable densities are countably additive on partitions.* Let
+$`T : L^\infty(\mu) \to L^q(\nu)` be positive, with {lean}`ν` σ-finite, and suppose that for every
+measurable $`E` of finite {lean}`ν`-measure the functional $`f \mapsto \int_E T f \, d\nu` is
+integration against some $`w \in L^1(\mu)`; this holds when {lean}`T` has a preadjoint
+$`V : L^r(\nu) \to L^1(\mu)`, with $`w = V 𝟙_E`. Then for pairwise disjoint measurable sets $`A_i`,
+almost everywhere $`\sum_i T 𝟙_{A_i} = T 𝟙_{\bigcup_i A_i}`. -/
 theorem IsPositiveOnLp.ae_hasSum_apply_linftyIndicator [Countable ι] [SigmaFinite ν]
     (hT : T.IsPositiveOnLp)
     (hw : ∀ E : Set R, MeasurableSet E → ν E < ∞ → ∃ w : S → 𝕜, Integrable w μ ∧
@@ -286,9 +296,10 @@ theorem IsPositiveOnLp.ae_hasSum_apply_linftyIndicator [Countable ι] [SigmaFini
     (hT.ae_sum_norm_apply_linftyIndicator_le hA hd (.iUnion hA) (subset_iUnion A))
     (C := 1) (fun _ => by simp) hφ
 
-/-- **The densities of a preadjoint.** If `V : Lʳ(ν) → L¹(μ)` satisfies
-`∫ (T f) g dν = ∫ f (V g) dμ`, where `V` need not be linear, then for every measurable `E` of
-finite `ν`-measure the functional `f ↦ ∫_E T f dν` is integration against `V 𝟙_E ∈ L¹(μ)`. -/
+/-- *The densities of a preadjoint.* If $`V : L^r(\nu) \to L^1(\mu)` satisfies
+$`\int (T f) g \, d\nu = \int f (V g) \, d\mu`, where {lean}`V` need not be linear, then for every
+measurable {lean}`E` of finite {lean}`ν`-measure the functional $`f \mapsto \int_E T f \, d\nu` is
+integration against $`V 𝟙_E \in L^1(\mu)`. -/
 theorem exists_integrable_setIntegral_eq_of_preadjoint {r : ℝ≥0∞} (V : Lp 𝕜 r ν → Lp 𝕜 1 μ)
     (hV : ∀ (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 r ν), ∫ t, T f t * g t ∂ν = ∫ s, f s * V g s ∂μ)
     {E : Set R} (hE : MeasurableSet E) (hνE : ν E < ∞) :
@@ -300,10 +311,11 @@ theorem exists_integrable_setIntegral_eq_of_preadjoint {r : ℝ≥0∞} (V : Lp 
     with t ht
   simp [ht, ← Set.indicator_mul_right]
 
-/-- **Positive operators with a preadjoint are countably additive on partitions.** Let
-`T : L∞(μ) → L^q(ν)` be positive, with `ν` σ-finite, and let `V : Lʳ(ν) → L¹(μ)` satisfy
-`∫ (T f) g dν = ∫ f (V g) dμ`, where `V` need not be linear. Then for pairwise disjoint
-measurable sets `Aᵢ`, almost everywhere `∑ᵢ T 𝟙_{Aᵢ} = T 𝟙_{⋃ᵢ Aᵢ}`. -/
+/-- *Positive operators with a preadjoint are countably additive on partitions.* Let
+$`T : L^\infty(\mu) \to L^q(\nu)` be positive, with {lean}`ν` σ-finite, and let
+$`V : L^r(\nu) \to L^1(\mu)` satisfy $`\int (T f) g \, d\nu = \int f (V g) \, d\mu`, where {lean}`V`
+need not be linear. Then for pairwise disjoint measurable sets $`A_i`, almost everywhere
+$`\sum_i T 𝟙_{A_i} = T 𝟙_{\bigcup_i A_i}`. -/
 theorem IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint [Countable ι]
     [SigmaFinite ν] {r : ℝ≥0∞} (hT : T.IsPositiveOnLp) (V : Lp 𝕜 r ν → Lp 𝕜 1 μ)
     (hV : ∀ (f : Lp 𝕜 ∞ μ) (g : Lp 𝕜 r ν), ∫ t, T f t * g t ∂ν = ∫ s, f s * V g s ∂μ)

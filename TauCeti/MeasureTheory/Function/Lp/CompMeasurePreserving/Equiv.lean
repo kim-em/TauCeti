@@ -9,60 +9,72 @@ public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 
 import Mathlib.MeasureTheory.Function.FactorsThrough
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity, ranges and isometric equivalences of measure-preserving `L^p` pullbacks
+# Positivity, ranges and isometric equivalences of measure-preserving $`L^p` pullbacks
 
-Mathlib turns a measure-preserving map `f : α → β` into a linear isometry
-`MeasureTheory.Lp.compMeasurePreservingₗᵢ : Lp E p μb →ₗᵢ[𝕜] Lp E p μ`, but stops there: there is
-no constructor producing a `LinearIsometryEquiv`. Transporting structure between `L²` spaces —
+Mathlib turns a measure-preserving map $`f : \alpha \to \beta` into a $`\Bbbk`-linear isometry
+{name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ` from $`L^p(\beta, \mu_b; E)` to
+$`L^p(\alpha, \mu; E)`, but stops there: there is no constructor producing a
+{name}`LinearIsometryEquiv`. Transporting structure between $`L^2` spaces —
 a Hilbert basis, an orthonormal family, a spectral decomposition — needs the equivalence, since
-`HilbertBasis.mapₗᵢ` and its relatives consume `≃ₗᵢ` rather than `→ₗᵢ`.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.HilbertBasis.Map")}`HilbertBasis.mapₗᵢ` and its
+relatives consume linear isometry equivalences rather than linear isometries.
 
-A change of variables rarely supplies a `MeasurableEquiv`. The maps that arise in practice are
-inverse to each other only *almost everywhere*: `Real.cos ∘ Real.arccos` is the identity only on
-`[-1, 1]`, and `Real.arccos ∘ Real.cos` only on `[0, π]`. This file therefore takes a convenient
-sufficient hypothesis — a pair of measure-preserving maps that compose to the identity almost
-everywhere in one direction — and builds the isometric equivalence from it. One direction is
+A change of variables rarely supplies a {name}`MeasurableEquiv`. The maps that arise in practice are
+inverse to each other only _almost everywhere_: {lean}`Real.cos ∘ Real.arccos` is the identity only
+on $`[-1, 1]`, and {lean}`Real.arccos ∘ Real.cos` only on $`[0, \pi]`. This file therefore takes a
+convenient sufficient hypothesis — a pair of measure-preserving maps that compose to the identity
+almost everywhere in one direction — and builds the isometric equivalence from it. One direction is
 enough: both precompositions are linear isometries, hence injective, and an injective map with a
 one-sided inverse has that inverse on both sides.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.compMeasurePreserving_smul` and `MeasureTheory.Lp.star_compMeasurePreserving`:
-  precomposition commutes with scalar multiplication and with the star operation.
-* `MeasureTheory.Lp.compMeasurePreservingₗᵢ_apply` is the application lemma for Mathlib's
-  linear isometry. Mathlib's `@[simps!]` generates only `compMeasurePreservingₗᵢ_apply_coe`,
-  which unfolds one level too far to rewrite with. `MeasureTheory.Lp.coe_compMeasurePreservingₗᵢ`
-  is its unapplied form, for statements about the map itself.
-* `MeasureTheory.Lp.compMeasurePreserving_castLpₗᵢ_eq`: precomposition commutes with
-  transporting the target measure along `TauCeti.castLpₗᵢ`.
-* `MeasureTheory.Lp.compMeasurePreserving_monotone` and
-  `MeasureTheory.Lp.compMeasurePreserving_nonneg`: for ordered values, precomposition is monotone
-  and hence positive, since the order on `Lp` is almost everywhere pointwise.
-* `MeasureTheory.Lp.ae_compMeasurePreserving_eq_zero_iff`: precomposition by `f` carries the
-  almost-everywhere zero set on `S` to the one on `f⁻¹(S)`.
-* `MeasureTheory.Lp.exists_compMeasurePreservingₗᵢ_eq_of_stronglyMeasurable_comap` factors
-  a comap-measurable `Lp` function through any measure-preserving map, for complete value spaces.
-* `MeasureTheory.Lp.mem_range_compMeasurePreservingₗᵢ_iff` characterizes its range by
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_smul` and
+  {forward}`MeasureTheory.Lp.star_compMeasurePreserving`: precomposition commutes with scalar
+  multiplication and with the star operation.
+* {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢ_apply` is the application lemma for Mathlib's
+  linear isometry. Mathlib's {attr}`@[simps!]` generates only
+  {name (full := MeasureTheory.Lp.compMeasurePreservingₗᵢ_apply_coe)}`compMeasurePreservingₗᵢ_apply_coe`,
+  which unfolds one level too far to rewrite with.
+  {forward}`MeasureTheory.Lp.coe_compMeasurePreservingₗᵢ` is its unapplied form, for statements
+  about the map itself.
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_castLpₗᵢ_eq`: precomposition commutes with
+  transporting the target measure along {name}`TauCeti.castLpₗᵢ`.
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_monotone` and
+  {forward}`MeasureTheory.Lp.compMeasurePreserving_nonneg`: for ordered values, precomposition is
+  monotone and hence positive, since the order on {name}`MeasureTheory.Lp` is almost everywhere
+  pointwise.
+* {forward}`MeasureTheory.Lp.ae_compMeasurePreserving_eq_zero_iff`: precomposition by $`f` carries
+  the almost-everywhere zero set on $`S` to the one on $`f^{-1}(S)`.
+* {forward}`MeasureTheory.Lp.exists_compMeasurePreservingₗᵢ_eq_of_stronglyMeasurable_comap` factors
+  a comap-measurable {name}`MeasureTheory.Lp` function through any measure-preserving map, for
+  complete value spaces.
+* {forward}`MeasureTheory.Lp.mem_range_compMeasurePreservingₗᵢ_iff` characterizes its range by
   almost-everywhere strong measurability for the comap sigma algebra.
-* `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv` upgrades that linear isometry to a
-  `LinearIsometryEquiv` given a one-sided almost-everywhere inverse partner.
-* `MeasureTheory.Lp.coeFn_compMeasurePreservingₗᵢEquiv` and
-  `MeasureTheory.Lp.coeFn_compMeasurePreservingₗᵢEquiv_symm` identify the equivalence and its
-  inverse with precomposition by `f` and by `g` respectively.
-* `MeasureTheory.Lp.compMeasurePreserving_congr`: precomposition depends only on the almost
+* {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv` upgrades that linear isometry to a
+  {name}`LinearIsometryEquiv` given a one-sided almost-everywhere inverse partner.
+* {forward}`MeasureTheory.Lp.coeFn_compMeasurePreservingₗᵢEquiv` and
+  {forward}`MeasureTheory.Lp.coeFn_compMeasurePreservingₗᵢEquiv_symm` identify the equivalence and
+  its inverse with precomposition by $`f` and by $`g` respectively.
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_congr`: precomposition depends only on the almost
   everywhere class of the map.
-* `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_eq_refl`,
-  `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_trans` and
-  `MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_symm`: the identity, composition and inverse laws,
-  for any maps agreeing almost everywhere with the expected ones. They reduce to Mathlib's
-  `MeasureTheory.Lp.compMeasurePreserving_id` and `MeasureTheory.Lp.compMeasurePreserving_comp`
-  through `MeasureTheory.Lp.compMeasurePreserving_congr`.
-* `MeasureTheory.Lp.leftInverse_compMeasurePreserving`: precomposition by `g` is a left inverse
-  of precomposition by `f` when `f ∘ g` is almost everywhere the identity.
-* `MeasureTheory.Lp.compMeasurePreserving_toLp` identifies precomposition on the `Lp` class of a
-  continuous function with ordinary composition of continuous maps.
+* {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_eq_refl`,
+  {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_trans` and
+  {forward}`MeasureTheory.Lp.compMeasurePreservingₗᵢEquiv_symm`: the identity, composition and
+  inverse laws, for any maps agreeing almost everywhere with the expected ones. They reduce to
+  Mathlib's {name}`MeasureTheory.Lp.compMeasurePreserving_id` and
+  {name}`MeasureTheory.Lp.compMeasurePreserving_comp` through
+  {forward}`MeasureTheory.Lp.compMeasurePreserving_congr`.
+* {forward}`MeasureTheory.Lp.leftInverse_compMeasurePreserving`: precomposition by $`g` is a left
+  inverse of precomposition by $`f` when $`f \circ g` is almost everywhere the identity.
+* {forward}`MeasureTheory.Lp.compMeasurePreserving_toLp` identifies precomposition on the
+  {name}`MeasureTheory.Lp` class of a continuous function with ordinary composition of continuous
+  maps.
 -/
 
 public section
@@ -75,15 +87,17 @@ namespace Lp
 variable {α β E : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α}
   {μb : Measure β} {p : ℝ≥0∞} [NormedAddCommGroup E] {f : α → β} {g : β → α}
 
-/-- Precomposition on `Lp` by a measure-preserving map depends only on the map's almost
-everywhere class: the `Lp` form of Mathlib's `MeasureTheory.AEEqFun.compMeasurePreserving_congr`. -/
+/-- Precomposition on {name}`Lp` by a measure-preserving map depends only on the map's almost
+everywhere class: the {name}`Lp` form of Mathlib's
+{name}`MeasureTheory.AEEqFun.compMeasurePreserving_congr`. -/
 theorem compMeasurePreserving_congr {f' : α → β} (hf : MeasurePreserving f μ μb)
     (hf' : MeasurePreserving f' μ μb) (h : f =ᵐ[μ] f') :
     compMeasurePreserving (E := E) (p := p) f hf = compMeasurePreserving f' hf' :=
   AddMonoidHom.ext fun _ ↦ Subtype.ext (AEEqFun.compMeasurePreserving_congr _ hf hf'.measurable h)
 
-/-- If `f` and `g` are measure-preserving and `f ∘ g` is the identity almost everywhere, then
-precomposition by `g` is a left inverse of precomposition by `f` on `Lp`. -/
+/-- If {lean}`f` and {lean}`g` are measure-preserving and $`f \circ g` is the identity almost
+everywhere, then precomposition by {lean}`g` is a left inverse of precomposition by {lean}`f` on
+{name}`Lp`. -/
 theorem leftInverse_compMeasurePreserving (hf : MeasurePreserving f μ μb)
     (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id) :
     Function.LeftInverse (compMeasurePreserving (E := E) (p := p) g hg)
@@ -93,7 +107,7 @@ theorem leftInverse_compMeasurePreserving (hf : MeasurePreserving f μ μb)
   rw [compMeasurePreserving_val, AEEqFun.compMeasurePreserving_congr _ _ measurable_id hfg,
     AEEqFun.compMeasurePreserving_id]
 
-/-- For ordered values, precomposition by a measure-preserving map is monotone on `Lp`. -/
+/-- For ordered values, precomposition by a measure-preserving map is monotone on {name}`Lp`. -/
 theorem compMeasurePreserving_monotone [PartialOrder E] (hf : MeasurePreserving f μ μb) :
     Monotone (compMeasurePreserving (E := E) (p := p) f hf) := by
   intro g h hgh
@@ -103,14 +117,15 @@ theorem compMeasurePreserving_monotone [PartialOrder E] (hf : MeasurePreserving 
   rw [hg, hh]
   exact hx
 
-/-- For ordered values, precomposition by a measure-preserving map sends nonnegative `Lp`
+/-- For ordered values, precomposition by a measure-preserving map sends nonnegative {name}`Lp`
 classes to nonnegative ones. -/
 theorem compMeasurePreserving_nonneg [PartialOrder E] (hf : MeasurePreserving f μ μb)
     {g : Lp E p μb} (hg : 0 ≤ g) : 0 ≤ compMeasurePreserving f hf g := by
   simpa only [map_zero] using compMeasurePreserving_monotone hf hg
 
-/-- Precomposition by a measure-preserving map `f` transports zero sets: `u ∘ f` vanishes almost
-everywhere on `f⁻¹(S)` if and only if `u` vanishes almost everywhere on `S`. -/
+/-- Precomposition by a measure-preserving map {lean}`f` transports zero sets: $`u \circ f` vanishes
+almost everywhere on $`f^{-1}(S)` if and only if {lean}`u` vanishes almost everywhere on {lean}`S`.
+-/
 theorem ae_compMeasurePreserving_eq_zero_iff (hf : MeasurePreserving f μ μb) {S : Set β}
     (hS : MeasurableSet S) (u : Lp E p μb) :
     (∀ᵐ x ∂μ, f x ∈ S → compMeasurePreserving f hf u x = 0) ↔ ∀ᵐ y ∂μb, y ∈ S → u y = 0 := by
@@ -128,7 +143,7 @@ theorem ae_compMeasurePreserving_eq_zero_iff (hf : MeasurePreserving f μ μb) {
   rw [hx, Function.comp_apply]
 
 /-- Precomposition by a measure-preserving map commutes with scalar multiplication. It is only an
-additive homomorphism, so `map_smul` does not apply to it directly. -/
+additive homomorphism, so {name}`map_smul` does not apply to it directly. -/
 @[simp]
 theorem compMeasurePreserving_smul {R : Type*} [NormedRing R] [Module R E] [IsBoundedSMul R E]
     (hf : MeasurePreserving f μ μb) (c : R) (x : Lp E p μb) :
@@ -151,29 +166,29 @@ theorem star_compMeasurePreserving [StarAddMonoid E] [NormedStarGroup E]
 
 variable (𝕜 : Type*) [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [Fact (1 ≤ p)]
 
-/-- The application lemma for `MeasureTheory.Lp.compMeasurePreservingₗᵢ`.
+/-- The application lemma for {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`.
 
-Mathlib marks that definition `@[simps!]`, which generates `compMeasurePreservingₗᵢ_apply_coe`
-— an equation about the underlying `AEEqFun`, one unfolding past the point where a rewrite is
-usable. This states the map itself. -/
+Mathlib marks that definition {attr}`@[simps!]`, which generates
+{name}`compMeasurePreservingₗᵢ_apply_coe` — an equation about the underlying {name}`AEEqFun`, one
+unfolding past the point where a rewrite is usable. This states the map itself. -/
 @[simp]
 theorem compMeasurePreservingₗᵢ_apply (hf : MeasurePreserving f μ μb) (x : Lp E p μb) :
     compMeasurePreservingₗᵢ 𝕜 f hf x = compMeasurePreserving f hf x :=
   rfl
 
-/-- The map underlying `MeasureTheory.Lp.compMeasurePreservingₗᵢ` is
-`MeasureTheory.Lp.compMeasurePreserving`: the unapplied form of
-`MeasureTheory.Lp.compMeasurePreservingₗᵢ_apply`, for statements about the map itself, such as
+/-- The map underlying {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ` is
+{name}`MeasureTheory.Lp.compMeasurePreserving`: the unapplied form of
+{name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ_apply`, for statements about the map itself, such as
 its monotonicity or its fixed points. Together with Mathlib's simp lemma
-`LinearIsometry.coe_toContinuousLinearMap` it also normalizes the continuous linear map the
+{name}`LinearIsometry.coe_toContinuousLinearMap` it also normalizes the continuous linear map the
 isometry induces. -/
 @[simp]
 theorem coe_compMeasurePreservingₗᵢ (hf : MeasurePreserving f μ μb) :
     ⇑(compMeasurePreservingₗᵢ 𝕜 f hf : Lp E p μb →ₗᵢ[𝕜] Lp E p μ) = compMeasurePreserving f hf :=
   funext (compMeasurePreservingₗᵢ_apply 𝕜 hf)
 
-/-- Precomposition on `Lp` commutes with transporting the target measure along
-`TauCeti.castLpₗᵢ`. -/
+/-- Precomposition on {name}`Lp` commutes with transporting the target measure along
+{name}`TauCeti.castLpₗᵢ`. -/
 theorem compMeasurePreserving_castLpₗᵢ_eq {ν₁ ν₂ : Measure β} (h : ν₁ = ν₂) (f : α → β)
     (hf₁ : MeasurePreserving f μ ν₁) (hf₂ : MeasurePreserving f μ ν₂) (x : Lp E p ν₁) :
     compMeasurePreserving f hf₁ x =
@@ -185,7 +200,7 @@ section CompleteSpace
 
 variable [CompleteSpace E]
 
-/-- Every `Lp` function strongly measurable for the sigma algebra generated by a
+/-- Every {name}`Lp` function strongly measurable for the sigma algebra generated by a
 measure-preserving map lies in the range of its pullback. -/
 theorem exists_compMeasurePreservingₗᵢ_eq_of_stronglyMeasurable_comap
     (hf : MeasurePreserving f μ μb) {u : α → E}
@@ -203,7 +218,7 @@ theorem exists_compMeasurePreservingₗᵢ_eq_of_stronglyMeasurable_comap
     huLp.coeFn_toLp] with x h₁ h₂ h₃
   exact h₁.trans (h₂.trans ((congrFun huv x).symm.trans h₃.symm))
 
-/-- The range of a measure-preserving pullback consists exactly of the `Lp` classes with
+/-- The range of a measure-preserving pullback consists exactly of the {name}`Lp` classes with
 an almost-everywhere strongly measurable representative for the comap sigma algebra. -/
 theorem mem_range_compMeasurePreservingₗᵢ_iff (hf : MeasurePreserving f μ μb) (u : Lp E p μ) :
     u ∈ LinearMap.range (compMeasurePreservingₗᵢ 𝕜 f hf).toLinearMap ↔
@@ -224,18 +239,18 @@ theorem mem_range_compMeasurePreservingₗᵢ_iff (hf : MeasurePreserving f μ �
 
 end CompleteSpace
 
-/-- **The `L^p` isometric equivalence induced by an almost-everywhere inverse pair of
-measure-preserving maps.**
+/-- *The $`L^p` isometric equivalence induced by an almost-everywhere inverse pair of
+measure-preserving maps.*
 
-`f` and `g` are each measure-preserving and `f ∘ g` is the identity almost everywhere;
-precomposition by `f` is then an isometric isomorphism `Lp E p μb ≃ₗᵢ[𝕜] Lp E p μ`, with inverse
-precomposition by `g`.
+{lean}`f` and {lean}`g` are each measure-preserving and $`f \circ g` is the identity almost
+everywhere; precomposition by {lean}`f` is then an isometric isomorphism
+{lean}`Lp E p μb ≃ₗᵢ[𝕜] Lp E p μ`, with inverse precomposition by {lean}`g`.
 
-The symmetric hypothesis `g ∘ f =ᵐ[μ] id` is not required: precomposition by `g` is injective,
-so a one-sided inverse of it is already two-sided.
+The symmetric hypothesis {lean}`g ∘ f =ᵐ[μ] id` is not required: precomposition by {lean}`g` is
+injective, so a one-sided inverse of it is already two-sided.
 
-The almost-everywhere hypothesis is what makes this usable for a change of variables: `Real.cos`
-and `Real.arccos` satisfy it without forming a `MeasurableEquiv`. -/
+The almost-everywhere hypothesis is what makes this usable for a change of variables:
+{name}`Real.cos` and {name}`Real.arccos` satisfy it without forming a {name}`MeasurableEquiv`. -/
 noncomputable def compMeasurePreservingₗᵢEquiv (hf : MeasurePreserving f μ μb)
     (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id) : Lp E p μb ≃ₗᵢ[𝕜] Lp E p μ :=
   have h := leftInverse_compMeasurePreserving (E := E) (p := p) hf hg hfg
@@ -258,21 +273,21 @@ theorem compMeasurePreservingₗᵢEquiv_symm_apply (hf : MeasurePreserving f μ
   rw [compMeasurePreservingₗᵢEquiv, LinearIsometryEquiv.coe_ofLinearIsometry_symm]
   rfl
 
-/-- The equivalence is almost everywhere precomposition by `f`. -/
+/-- The equivalence is almost everywhere precomposition by {lean}`f`. -/
 theorem coeFn_compMeasurePreservingₗᵢEquiv (hf : MeasurePreserving f μ μb)
     (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id) (x : Lp E p μb) :
     ⇑(compMeasurePreservingₗᵢEquiv 𝕜 hf hg hfg x) =ᵐ[μ] ⇑x ∘ f := by
   rw [compMeasurePreservingₗᵢEquiv_apply]
   exact coeFn_compMeasurePreserving x hf
 
-/-- The inverse equivalence is almost everywhere precomposition by `g`. -/
+/-- The inverse equivalence is almost everywhere precomposition by {lean}`g`. -/
 theorem coeFn_compMeasurePreservingₗᵢEquiv_symm (hf : MeasurePreserving f μ μb)
     (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id) (x : Lp E p μ) :
     ⇑((compMeasurePreservingₗᵢEquiv 𝕜 hf hg hfg).symm x) =ᵐ[μb] ⇑x ∘ g := by
   rw [compMeasurePreservingₗᵢEquiv_symm_apply]
   exact coeFn_compMeasurePreserving x hg
 
-/-- Precomposition by a map that is almost everywhere the identity is the identity of `Lp`. -/
+/-- Precomposition by a map that is almost everywhere the identity is the identity of {name}`Lp`. -/
 theorem compMeasurePreservingₗᵢEquiv_eq_refl {f g : α → α} (hf : MeasurePreserving f μ μ)
     (hg : MeasurePreserving g μ μ) (hfg : f ∘ g =ᵐ[μ] id) (hid : f =ᵐ[μ] id) :
     compMeasurePreservingₗᵢEquiv (E := E) (p := p) 𝕜 hf hg hfg = .refl 𝕜 _ :=
@@ -280,8 +295,8 @@ theorem compMeasurePreservingₗᵢEquiv_eq_refl {f g : α → α} (hf : Measure
     rw [compMeasurePreservingₗᵢEquiv_apply, compMeasurePreserving_congr hf (.id μ) hid,
       compMeasurePreserving_id_apply, LinearIsometryEquiv.coe_refl, id_eq]
 
-/-- Precomposition by `f` and then by `f'` is precomposition by any map almost everywhere equal
-to `f ∘ f'`. -/
+/-- Precomposition by {lean}`f` and then by {lean}`f'` is precomposition by any map almost
+everywhere equal to $`f \circ f'`. -/
 theorem compMeasurePreservingₗᵢEquiv_trans {γ : Type*} [MeasurableSpace γ] {μc : Measure γ}
     {f' : γ → α} {g' : α → γ} {f'' : γ → β} {g'' : β → γ} (hf : MeasurePreserving f μ μb)
     (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id) (hf' : MeasurePreserving f' μc μ)
@@ -296,8 +311,8 @@ theorem compMeasurePreservingₗᵢEquiv_trans {γ : Type*} [MeasurableSpace γ]
       compMeasurePreservingₗᵢEquiv_apply, compMeasurePreservingₗᵢEquiv_apply,
       compMeasurePreserving_congr hf'' (hf.comp hf') h, compMeasurePreserving_comp_apply]
 
-/-- The inverse of precomposition by `f` is precomposition by any almost-everywhere inverse
-partner `g'` of `f` that agrees almost everywhere with `g`. -/
+/-- The inverse of precomposition by {lean}`f` is precomposition by any almost-everywhere inverse
+partner {lean}`g'` of {lean}`f` that agrees almost everywhere with {lean}`g`. -/
 theorem compMeasurePreservingₗᵢEquiv_symm {f' : α → β} {g' : β → α}
     (hf : MeasurePreserving f μ μb) (hg : MeasurePreserving g μb μ) (hfg : f ∘ g =ᵐ[μb] id)
     (hg' : MeasurePreserving g' μb μ) (hf' : MeasurePreserving f' μ μb) (hgf : g' ∘ f' =ᵐ[μ] id)
@@ -314,8 +329,8 @@ variable [TopologicalSpace α] [CompactSpace α] [BorelSpace α] [TopologicalSpa
   [CompactSpace β] [BorelSpace β] [SecondCountableTopologyEither α E]
   [SecondCountableTopologyEither β E] [IsFiniteMeasure μ] [IsFiniteMeasure μb]
 
-/-- Precomposition of the `Lp` class of a continuous function by a measure-preserving continuous
-map is the `Lp` class of the composite continuous function. -/
+/-- Precomposition of the {name}`Lp` class of a continuous function by a measure-preserving
+continuous map is the {name}`Lp` class of the composite continuous function. -/
 @[simp]
 theorem compMeasurePreserving_toLp (F : C(β, E)) (φ : C(α, β)) (hφ : MeasurePreserving φ μ μb) :
     compMeasurePreserving φ hφ (ContinuousMap.toLp p μb 𝕜 F) =

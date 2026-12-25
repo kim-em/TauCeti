@@ -8,24 +8,28 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` seminorm of a deviation from a level
+# The $`L^p` seminorm of a deviation from a level
 
-The deviation `f - m` of a real function from a level `m` is the difference of its parts
-`(f - m)⁺` above and `(m - f)⁺` below the level. For `q ≥ 1` the triangle inequality bounds its
-`L^q` seminorm by the sum of theirs. Level-set arguments estimate the two parts separately, for
-instance around a median `m`, where each of them vanishes on a set of at least half the measure.
+The deviation $`f - m` of a real function from a level $`m` is the difference of its parts
+$`(f - m)^+` above and $`(m - f)^+` below the level. For $`q \ge 1` the triangle inequality bounds
+its $`L^q` seminorm by the sum of theirs. Level-set arguments estimate the two parts separately, for
+instance around a median $`m`, where each of them vanishes on a set of at least half the measure.
 
-Scaling a real function by a constant `s ≥ 0` scales its positive part, and hence the `L^q`
-seminorm of the positive part, by `s`. This is how the right-hand side of an equation enters
+Scaling a real function by a constant $`s \ge 0` scales its positive part, and hence the $`L^q`
+seminorm of the positive part, by $`s`. This is how the right-hand side of an equation enters
 after the solution is normalised by a level.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_sub_const_le_add`: `‖f - m‖_q ≤ ‖(f - m)⁺‖_q + ‖(m - f)⁺‖_q` for `q ≥ 1`.
-* `TauCeti.eLpNorm_posPart_const_mul`: `‖(s f)⁺‖_q = s ‖f⁺‖_q` for `s ≥ 0`.
-* `TauCeti.eLpNorm_negPart_le`: `‖f⁻‖_q ≤ ‖f‖_q`.
+* {forward}`TauCeti.eLpNorm_sub_const_le_add`: $`\|f - m\|_q \le \|(f - m)^+\|_q + \|(m - f)^+\|_q`
+  for $`q \ge 1`.
+* {forward}`TauCeti.eLpNorm_posPart_const_mul`: $`\|(s f)^+\|_q = s \|f^+\|_q` for $`s \ge 0`.
+* {forward}`TauCeti.eLpNorm_negPart_le`: $`\|f^-\|_q \le \|f\|_q`.
 -/
 
 public section
@@ -35,8 +39,8 @@ namespace TauCeti
 open MeasureTheory
 open scoped ENNReal
 
-/-- The deviation of `f` from a level `m` is the difference of `(f - m)⁺` and `(m - f)⁺`, so its
-`L^q` seminorm is at most the sum of theirs for `q ≥ 1`. -/
+/-- The deviation of {lean}`f` from a level {lean}`m` is the difference of $`(f - m)^+` and
+$`(m - f)^+`, so its $`L^q` seminorm is at most the sum of theirs for $`q \ge 1`. -/
 theorem eLpNorm_sub_const_le_add {α : Type*} [MeasurableSpace α] {ν : Measure α} {f : α → ℝ}
     (m : ℝ) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     eLpNorm (fun x => f x - m) q ν ≤
@@ -52,8 +56,8 @@ theorem eLpNorm_sub_const_le_add {α : Type*} [MeasurableSpace α] {ν : Measure
   rw [heq]
   exact eLpNorm_sub_le hq
 
-/-- Scaling a real function by `s ≥ 0` scales its positive part, and hence the `L^q` seminorm of
-its positive part, by `s`. -/
+/-- Scaling a real function by $`s \ge 0` scales its positive part, and hence the $`L^q` seminorm of
+its positive part, by {lean}`s`. -/
 theorem eLpNorm_posPart_const_mul {α : Type*} [MeasurableSpace α] {ν : Measure α} {s : ℝ}
     (hs : 0 ≤ s) (f : α → ℝ) (q : ℝ≥0∞) :
     eLpNorm (fun x => (s * f x)⁺) q ν = ENNReal.ofReal s * eLpNorm (fun x => (f x)⁺) q ν := by
@@ -62,7 +66,7 @@ theorem eLpNorm_posPart_const_mul {α : Type*} [MeasurableSpace α] {ν : Measur
     simp only [Pi.smul_apply, smul_eq_mul, posPart_def, mul_max_of_nonneg _ _ hs, mul_zero]
   rw [h, eLpNorm_const_smul, Real.eNorm_eq_ofReal hs]
 
-/-- The negative part of a real function is at most its absolute value, so the `L^q` seminorm of
+/-- The negative part of a real function is at most its absolute value, so the $`L^q` seminorm of
 the negative part is at most that of the function. -/
 theorem eLpNorm_negPart_le {α : Type*} [MeasurableSpace α] {ν : Measure α} {f : α → ℝ}
     (hf : AEStronglyMeasurable f ν) (q : ℝ≥0∞) :

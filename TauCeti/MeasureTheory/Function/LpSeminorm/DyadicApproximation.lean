@@ -10,24 +10,27 @@ public import TauCeti.MeasureTheory.Measure.DyadicLevel
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.Analysis.Normed.Group.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` approximation of finite-valued functions on refined dyadic levels
+# $`L^p` approximation of finite-valued functions on refined dyadic levels
 
-On a *divisible* measure space, where every measurable set `A` contains measurable sets of every
-measure between `0` and `μ A`, a dyadic level (`TauCeti.DyadicLevel`) can be refined to a finer
-dyadic level that carries a finite-valued approximation, in `Lᵖ` for `p < ∞`, of any given
-finite-valued strongly measurable function
-(`TauCeti.DyadicLevel.exists_refinement_eLpNorm_sub_lt`). The approximant shrinks each level set
-of the function to a union of cells of the refined level, using
-`TauCeti.DyadicLevel.exists_refinement_measure_biUnion_diff_lt`.
+On a _divisible_ measure space, where every measurable set $`A` contains measurable sets of every
+measure between $`0` and $`\mu A`, a dyadic level ({name}`TauCeti.DyadicLevel`) can be refined to a
+finer dyadic level that carries a finite-valued approximation, in $`L^p` for $`p < \infty`, of any
+given finite-valued strongly measurable function
+({forward}`TauCeti.DyadicLevel.exists_refinement_eLpNorm_sub_lt`). The approximant shrinks each
+level set of the function to a union of cells of the refined level, using
+{name}`TauCeti.DyadicLevel.exists_refinement_measure_biUnion_diff_lt`.
 
 This is the basic step in approximating finite martingales on an atomless space by martingales on
 dyadic filtrations, and hence by Paley–Walsh martingales.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 3.6.
 -/
 
@@ -40,10 +43,11 @@ namespace TauCeti
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {a b : MeasurableSpace Ω}
 
-/-- **Simple approximation on a refined dyadic level.** Suppose that every set of a sub-σ-algebra
-`b` contains sets of `b` of every smaller measure. Then a dyadic level `a ≤ b` of `μ` refines to
-a dyadic level `H ≤ b` carrying, for a given finite-valued `b`-strongly measurable `f`, a
-finite-valued `H`-strongly measurable `g` with `‖f - g‖_p < ε`, for any finite exponent `p`. -/
+/-- *Simple approximation on a refined dyadic level.* Suppose that every set of a sub-σ-algebra
+{lean}`b` contains sets of {lean}`b` of every smaller measure. Then a dyadic level $`a \le b` of
+{lean}`μ` refines to a dyadic level $`H \le b` carrying, for a given finite-valued
+{lean}`b`-strongly measurable {lean}`f`, a finite-valued $`H`-strongly measurable $`g` with
+$`\|f - g\|_p < \varepsilon`, for any finite exponent {lean}`p`. -/
 theorem DyadicLevel.exists_refinement_eLpNorm_sub_lt {E : Type*} [NormedAddCommGroup E]
     (hb : b ≤ m)
     (hdiv : ∀ A, MeasurableSet[b] A → ∀ t ≤ μ A, ∃ B ⊆ A, MeasurableSet[b] B ∧ μ B = t)
