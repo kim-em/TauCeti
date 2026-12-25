@@ -9,22 +9,31 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 import Mathlib.Analysis.Convex.Combination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean sizes of a principal different
 
-The root discriminant is the weighted geometric mean of the archimedean absolute values
-of a generator of the different. In a totally complex field all the weights are two, so
-an unweighted product suffices. Both the multiplicative and logarithmic forms transfer
-uniform placewise bounds to the root discriminant, without selecting representatives of
-infinite places. The multiplicity-weighted product
-`prod_different_generator_pow_mult_eq_abs_discr` gives the absolute discriminant via
-`absNorm_differentIdeal` and `InfinitePlace.prod_eq_abs_norm`.
+The root discriminant is the weighted geometric mean of the archimedean absolute values of a
+generator of the different. In a totally complex field all the weights are two, so an unweighted
+product suffices. Both the multiplicative and logarithmic forms transfer uniform placewise bounds to
+the root discriminant, without selecting representatives of infinite places. The
+multiplicity-weighted product
+{forward (full := TauCeti.NumberField.prod_different_generator_pow_mult_eq_abs_discr)}`prod_different_generator_pow_mult_eq_abs_discr`
+gives the absolute discriminant via
+{name (full := NumberField.absNorm_differentIdeal)}`absNorm_differentIdeal` and
+{name (full := NumberField.InfinitePlace.prod_eq_abs_norm)}`InfinitePlace.prod_eq_abs_norm`.
 
 The totally complex product and the comparison up to twice the logarithmic error are used in
-`New.Parameters.prod_deltaE_eq_rootDiscr_pow` and
-`New.Parameters.abs_log_deltaE_sub_log_rootDiscr_le` of lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`).
+the source's lemma identifying the product of the deltas with a power of the root discriminant and
+[New.Parameters.abs_log_deltaE_sub_log_rootDiscr_le][grhlean-ChosenPlaces-387] of lsernau/grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-ChosenPlaces-387]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L387
 -/
 
 public section
@@ -102,8 +111,8 @@ theorem log_rootDiscr_mem_Icc_of_different_generator {δ : 𝓞 K} {a b : ℝ}
       (w := fun v : InfinitePlace K ↦ (v.mult : ℝ)) (z := fun v ↦ log (v (δ : K)))
       (fun _ _ ↦ Nat.cast_nonneg _) (hsum.symm ▸ hpos) (fun v _ ↦ h v)
 
-/-- If all logarithmic sizes of a different generator lie within `C` of a common center,
-they differ from the logarithm of the root discriminant by at most `2 * C`. -/
+/-- If all logarithmic sizes of a different generator lie within {lean}`C` of a common center,
+they differ from the logarithm of the root discriminant by at most $`2 \cdot C`. -/
 theorem abs_log_sub_log_rootDiscr_le_of_different_generator {δ : 𝓞 K} {a C : ℝ}
     (hδ : differentIdeal ℤ (𝓞 K) = Ideal.span {δ})
     (h : ∀ v : InfinitePlace K, |log (v (δ : K)) - a| ≤ C) (v : InfinitePlace K) :

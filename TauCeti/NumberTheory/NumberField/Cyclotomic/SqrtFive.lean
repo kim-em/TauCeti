@@ -11,17 +11,19 @@ import TauCeti.NumberTheory.NumberField.IntegralSqrt
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.Tactic.NormNum.IsSquare
 
-/-!
-# The quadratic subfield of the fifth cyclotomic field is `ℚ(√5)`
+set_option doc.verso true
 
-Every square root of five in a fifth cyclotomic field generates its unique quadratic
-subfield. Such a root is given explicitly by `1 + 2 * (ζ + ζ⁻¹)` for any primitive fifth
-root of unity `ζ`. Thus the intrinsic fixed-field description agrees with the familiar
-square-root presentation, independently of the chosen model of the cyclotomic field.
+/-!
+# The quadratic subfield of the fifth cyclotomic field is $`\mathbb{Q}(\sqrt{5})`
+
+Every square root of five in a fifth cyclotomic field generates its unique quadratic subfield. Such
+a root is given explicitly by $`1 + 2 \cdot (\zeta + \zeta^{-1})` for any primitive fifth root of
+unity $`\zeta`. Thus the intrinsic fixed-field description agrees with the familiar square-root
+presentation, independently of the chosen model of the cyclotomic field.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 1.
 -/
 
 public section
@@ -47,7 +49,7 @@ theorem adjoin_sqrt_five_eq_fifthCyclotomicQuadraticSubfield {x : K} (hx : x ^ 2
   simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
     Polynomial.map_C, Polynomial.natDegree_X_pow_sub_C]
 
-/-- The explicit square root `1 + 2 * (ζ + ζ⁻¹)` generates the quadratic subfield of
+/-- The explicit square root $`1 + 2 \cdot (\zeta + \zeta^{-1})` generates the quadratic subfield of
 the fifth cyclotomic field. -/
 theorem fifthCyclotomicQuadraticSubfield_eq_adjoin {ζ : K} (hζ : IsPrimitiveRoot ζ 5) :
     fifthCyclotomicQuadraticSubfield = ℚ⟮1 + 2 * (ζ + ζ⁻¹)⟯ :=

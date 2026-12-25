@@ -8,40 +8,44 @@ module
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import TauCeti.NumberTheory.NumberField.Global.Approximation.Weak
 public import TauCeti.NumberTheory.NumberField.Global.Places.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation for vectors at finite and real places
 
-Let `K` be a number field and `V` a finite-dimensional `K`-vector space. For finitely many finite
-places `v` and real places `w`, one global vector `x : V` can be chosen so that its images
-`1 ⊗ x` in the localized spaces `K_v ⊗[K] V` and `ℝ ⊗[K] V` lie in arbitrarily prescribed
-neighbourhoods of arbitrary local vectors. The real spaces are the scalar extensions along the
-embedding of the real place, exactly as in the localization of quadratic forms.
+Let $`K` be a number field and $`V` a finite-dimensional $`K`-vector space. For finitely many finite
+places $`v` and real places $`w`, one global vector $`x : V` can be chosen so that its images
+$`1 \otimes x` in the localized spaces $`K_v \otimes_{K} V` and $`\mathbb{R} \otimes_{K} V` lie in
+arbitrarily prescribed neighbourhoods of arbitrary local vectors. The real spaces are the scalar
+extensions along the embedding of the real place, exactly as in the localization of quadratic forms.
 
 The localized spaces carry no topology of their own. The results here assume only that each one
-carries its module topology (`IsModuleTopology`), which is the topology of coordinates with respect
-to any basis. The statements are therefore independent of a choice of basis, and they apply to
-`moduleTopology` as well as to the usual topology of a finite-dimensional real vector space.
+carries its module topology ({name}`IsModuleTopology`), which is the topology of coordinates with
+respect to any basis. The statements are therefore independent of a choice of basis, and they apply
+to {name}`moduleTopology` as well as to the usual topology of a finite-dimensional real vector
+space.
 
 These results are the vector form of the scalar statement
-`GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal`, Artin--Whaples weak approximation
-at finite and real places, which is the case `V = K`.
+{name (full := TauCeti.GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal)}`GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal`,
+Artin--Whaples weak approximation at finite and real places, which is the case $`V = K`.
 
 This is the form of weak approximation used to approximate vectors of a quadratic space, such as
 the coordinates of a vector in a binary summand in the proof of the Hasse--Minkowski theorem.
 
 ## Main results
 
-* `TauCeti.NumberField.denseRange_one_tmul`: `V` is dense in the corresponding product of localized
-  spaces.
-* `TauCeti.NumberField.exists_one_tmul_mem_of_mem_nhds`: one global vector lies in prescribed
-  neighbourhoods at finitely many finite and real places.
+* {forward}`TauCeti.NumberField.denseRange_one_tmul`: $`V` is dense in the corresponding product of
+  localized spaces.
+* {forward}`TauCeti.NumberField.exists_one_tmul_mem_of_mem_nhds`: one global vector lies in
+  prescribed neighbourhoods at finitely many finite and real places.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms* (1973), §66, where weak approximation of
+* O. T. O'Meara, _Introduction to Quadratic Forms_ (1973), §66, where weak approximation of
   vectors enters the proof of the Hasse--Minkowski theorem.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, for weak
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, for weak
   approximation in a number field.
 -/
 
@@ -56,8 +60,8 @@ variable {K : Type*} [Field K] [NumberField K]
 
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- **Vector weak approximation.** A finite-dimensional vector space over a number field is dense
-in the product of its scalar extensions to finitely many finite completions and to `ℝ` along
+/-- *Vector weak approximation.* A finite-dimensional vector space over a number field is dense in
+the product of its scalar extensions to finitely many finite completions and to $`\mathbb{R}` along
 finitely many real places, for the module topologies on those scalar extensions. -/
 theorem denseRange_one_tmul [FiniteDimensional K V]
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset {w : InfinitePlace K // w.IsReal})
@@ -121,7 +125,7 @@ theorem denseRange_one_tmul [FiniteDimensional K V]
     funext i
     simp [Algebra.smul_def, RingHom.algebraMap_toAlgebra]
 
-/-- **Vector weak approximation, neighbourhood form.** Given local vectors at finitely many finite
+/-- *Vector weak approximation, neighbourhood form.* Given local vectors at finitely many finite
 and real places and a neighbourhood of each, one global vector of a finite-dimensional space over
 a number field has its localization in every one of these neighbourhoods. The localized spaces
 carry their module topologies. -/

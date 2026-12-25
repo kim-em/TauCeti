@@ -16,38 +16,44 @@ import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.Cyclotomic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional number fields
 
-A number field `F` is exceptional exactly when, at every level `ν`, some automorphism of
-`F(μ_{2^ν}) / F` inverts the `2^ν`-th roots of unity, that is when `-1` lies in the image of the
-Galois group in `(ZMod (2 ^ ν))ˣ` for every `ν`: the other condition for noncyclicity, that these
-Galois groups have more than two elements, is automatic at large levels since their orders grow
-without bound. Equivalently, the intersection `F ∩ ℚ(μ_{2^∞})` inside an algebraic closure of `F`
-is totally real: an automorphism inverting the roots of unity of `F(μ_{2^ν})` acts on the
-cyclotomic field `ℚ(μ_{2^ν})` as complex conjugation, so every complex embedding is real on the
-elements of `F` that it fixes; conversely, total reality of the intersection makes the minimal
-polynomial over `F` of a primitive root of unity real under every complex embedding, so it also
+A number field $`F` is exceptional exactly when, at every level $`\nu`, some automorphism of
+$`F(\mu_{2^{\nu}}) / F` inverts the $`2^{\nu}`-th roots of unity, that is when $`-1` lies in the
+image of the Galois group in {forward_lean}`(ZMod (2 ^ ν))ˣ` for every $`\nu`: the other condition
+for noncyclicity, that these Galois groups have more than two elements, is automatic at large levels
+since their orders grow without bound. Equivalently, the intersection
+$`F \cap \mathbb{Q}(\mu_{2^{\infty}})` inside an algebraic closure of $`F` is totally real: an
+automorphism inverting the roots of unity of $`F(\mu_{2^{\nu}})` acts on the cyclotomic field
+$`\mathbb{Q}(\mu_{2^{\nu}})` as complex conjugation, so every complex embedding is real on the
+elements of $`F` that it fixes; conversely, total reality of the intersection makes the minimal
+polynomial over $`F` of a primitive root of unity real under every complex embedding, so it also
 vanishes at the inverse root.
 
-In particular a number field with a real place is exceptional, and so is every number field of
-odd discriminant, which may be totally imaginary, such as `ℚ(√-7)`. These criteria need `F` to be a
-number field: complex conjugation inverts all roots of unity of `ℂ`, but `ℝ` is not exceptional,
-since its cyclotomic Galois groups have at most two elements.
+In particular a number field with a real place is exceptional, and so is every number field of odd
+discriminant, which may be totally imaginary, such as $`\mathbb{Q}(\sqrt{-}7)`. These criteria need
+$`F` to be a number field: complex conjugation inverts all roots of unity of $`\mathbb{C}`, but
+$`\mathbb{R}` is not exceptional, since its cyclotomic Galois groups have at most two elements.
 
 ## Main results
 
-* `TauCeti.IsExceptional.iff_forall_exists_apply_eq_inv`: a number field is exceptional exactly
-  when every two-power cyclotomic extension has an automorphism inverting the roots of unity.
-* `TauCeti.IsExceptional.iff_inf_cyclotomic_isTotallyReal`: a number field is exceptional exactly
-  when its intersection with `ℚ(μ_{2^∞})` is totally real.
-* `TauCeti.IsExceptional.of_nrRealPlaces_pos`: a number field with a real place is exceptional.
-* `TauCeti.IsExceptional.of_odd_discr`: a number field of odd discriminant is exceptional.
+* {forward}`TauCeti.IsExceptional.iff_forall_exists_apply_eq_inv`: a number field is exceptional
+  exactly when every two-power cyclotomic extension has an automorphism inverting the roots of
+  unity.
+* {forward}`TauCeti.IsExceptional.iff_inf_cyclotomic_isTotallyReal`: a number field is exceptional
+  exactly when its intersection with $`\mathbb{Q}(\mu_{2^{\infty}})` is totally real.
+* {forward}`TauCeti.IsExceptional.of_nrRealPlaces_pos`: a number field with a real place is
+  exceptional.
+* {forward}`TauCeti.IsExceptional.of_odd_discr`: a number field of odd discriminant is exceptional.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), Chapter VI, §2, the remarks following
   Proposition 2.3.
 -/
@@ -62,9 +68,10 @@ namespace IsExceptional
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- **The image criterion.** A number field is exceptional exactly when, at every level `ν`, some
-automorphism of `F(μ_{2^ν}) / F` inverts the `2 ^ ν`-th roots of unity, that is when `-1` lies in
-the image of `Gal(F(μ_{2^ν}) / F)` in `(ZMod (2 ^ ν))ˣ` for every `ν`. -/
+/-- *The image criterion.* A number field is exceptional exactly when, at every level $`\nu`, some
+automorphism of $`F(\mu_{2^{\nu}}) / F` inverts the $`2^{\nu}`-th roots of unity, that is when $`-1`
+lies in the image of $`\operatorname{Gal}(F(\mu_{2^{\nu}}) / F)` in {forward_lean}`(ZMod (2 ^ ν))ˣ`
+for every $`\nu`. -/
 theorem iff_forall_exists_apply_eq_inv :
     IsExceptional F ↔ ∀ ν : ℕ, ∃ σ : Gal(CyclotomicField (2 ^ ν) F/F),
       ∀ x : CyclotomicField (2 ^ ν) F, x ^ 2 ^ ν = 1 → σ x = x⁻¹ := by
@@ -84,7 +91,7 @@ theorem iff_forall_exists_apply_eq_inv :
   have := Nat.le_of_dvd Nat.card_pos h4
   omega
 
-/-- **A number field with a real place is exceptional.** -/
+/-- *A number field with a real place is exceptional.* -/
 theorem of_nrRealPlaces_pos (h : 0 < InfinitePlace.nrRealPlaces F) : IsExceptional F := by
   obtain ⟨w, hw⟩ : ∃ w : InfinitePlace F, w.IsReal := by
     by_contra! hc
@@ -98,9 +105,9 @@ theorem of_nrRealPlaces_pos (h : 0 < InfinitePlace.nrRealPlaces F) : IsException
   exact hζ.exists_apply_eq_inv_of_star_coeff_minpoly (RingHom.id ℂ)
     (fun i ↦ RingHom.congr_fun (ComplexEmbedding.isReal_iff.1 hφ) _) _
 
-/-- **The totally real criterion.** A number field `F` is exceptional exactly when its
-intersection with `ℚ(μ_{2^∞})`, the field generated by the roots of unity of two-power order,
-is totally real, both taken inside an algebraic closure `Ω` of `F`. -/
+/-- *The totally real criterion.* A number field {lean}`F` is exceptional exactly when its
+intersection with $`\mathbb{Q}(\mu_{2^{\infty}})`, the field generated by the roots of unity of
+two-power order, is totally real, both taken inside an algebraic closure {lean}`Ω` of {lean}`F`. -/
 theorem iff_inf_cyclotomic_isTotallyReal (Ω : Type*) [Field Ω] [CharZero Ω] [Algebra F Ω]
     [IsAlgClosure F Ω] :
     IsExceptional F ↔
@@ -139,8 +146,8 @@ theorem iff_inf_cyclotomic_isTotallyReal (Ω : Type*) [Field Ω] [CharZero Ω] [
     exact hζ.exists_apply_eq_inv_of_star_coeff_minpoly φ
       (fun i ↦ h ⟨⟨_, rfl⟩, algebraMap_coeff_minpoly_mem_cyclotomicTower hζ.pow_eq_one i⟩ φ) _
 
-/-- **A number field of odd discriminant is exceptional.** For example `ℚ(√-7)`, of discriminant
-`-7`, is exceptional, although it has no real place. -/
+/-- *A number field of odd discriminant is exceptional.* For example $`\mathbb{Q}(\sqrt{-}7)`, of
+discriminant $`-7`, is exceptional, although it has no real place. -/
 theorem of_odd_discr (h : Odd (discr F)) : IsExceptional F :=
   of_irreducible_cyclotomic (ν := 3) le_rfl <|
     IsCyclotomicExtension.irreducible_cyclotomic_of_totient_le_finrank F

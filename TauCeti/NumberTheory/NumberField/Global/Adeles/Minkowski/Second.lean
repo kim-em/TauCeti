@@ -17,76 +17,90 @@ import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.MeasurePi
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's second theorem over the adeles
 
-Let `K` be a number field of degree `d = [K : ℚ]` with `f` infinite places, let `ι` be a finite
-type of cardinality `n` and `y ∈ GL_ι(𝔸_K)`. The *lattice of `y`* is `L_y = Kⁿ ∩ y_f Ôⁿ`, the
-rational vectors `ξ` with `y⁻¹ ξ` integral at every finite place; it is the frame lattice
-`Matrix.GeneralLinearGroup.frameLattice` of the finite component `y_f` of `y`. The *length*
-`ℓ_y(ξ)` (`Matrix.GeneralLinearGroup.frameLength`) is the Euclidean norm of the components of
-`y⁻¹ ξ` at all infinite places and in all coordinates together.
+Let $`K` be a number field of degree $`d = [K : \mathbb{Q}]` with $`f` infinite places, let $`\iota`
+be a finite type of cardinality $`n` and $`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`. The
+_lattice of $`y`_ is $`L_y = K^n \cap y_f \hat{O}^n`, the rational vectors $`\xi` with $`y^{-1} \xi`
+integral at every finite place; it is the frame lattice
+{name}`Matrix.GeneralLinearGroup.frameLattice` of the finite component $`y_f` of $`y`. The _length_
+$`\mathcal{l}_y(\xi)` ({forward}`Matrix.GeneralLinearGroup.frameLength`) is the Euclidean norm of
+the components of $`y^{-1} \xi` at all infinite places and in all coordinates together.
 
-Minkowski's second theorem over the adeles (the upper bound) states that `L_y` contains a basis
-`v 0, …, v (n - 1)` of `Kⁿ`, ordered by length, with
-`|det y|_𝔸 · ∏ j, ℓ_y(v j) ^ d ≤ √(f n) ^ (d n) · √|d_K| ^ n`
-(`Matrix.GeneralLinearGroup.exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le`). For a
-totally complex field, `d = 2 f` and the bound reads `(f n rd_K) ^ (f n)`, with `rd_K` the root
-discriminant. Rounding the lengths up to powers `2 ^ x j` gives a rational basis `Y ∈ GL_ι(K)` with
-`ℓ_y(Y_j) ≤ 2 ^ x j` and `|det y|_𝔸 · (2 ^ d) ^ ∑ j, x j ≤ (2 √(f n)) ^ (d n) · √|d_K| ^ n`
-(`Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`).
+Minkowski's second theorem over the adeles (the upper bound) states that $`L_y` contains a basis
+$`v 0, \ldots, v (n - 1)` of $`K^n`, ordered by length, with
+$`|\det y|_{\mathbb{A}} \cdot \prod_j \mathcal{l}_y(v(j))^d \le \sqrt{f n}^{d n} \cdot \sqrt{|d_K|}^n`
+({forward}`Matrix.GeneralLinearGroup.exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le`).
+For a totally complex field, $`d = 2 f` and the bound reads $`(f n rd_K)^{f n}`, with $`rd_K` the
+root discriminant. Rounding the lengths up to powers $`2^x j` gives a rational basis
+$`Y \in \operatorname{GL}_{\iota}(K)` with $`\mathcal{l}_y(Y_j) \le 2^x j` and
+$`|\det y|_{\mathbb{A}} \cdot (2^d)^{\sum_j x(j)} \le (2 \sqrt{f n})^{d n} \cdot \sqrt{|d_K|}^n`
+({forward}`Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`).
 
 ## Method
 
-The components at the infinite places of the vectors `y⁻¹ ξ`, `ξ ∈ L_y`, read in the mixed space,
-form a full lattice `Matrix.GeneralLinearGroup.mixedLattice y` of `(ℝ^{r₁} × ℂ^{r₂})ⁿ`. It is the
-preimage of the mixed image of `L_y` (`Submodule.mixedImage`) under the action of the infinite
-component of `y`, so it is a full lattice by
-`Matrix.GeneralLinearGroup.isZLattice_mixedImage_frameLattice`.
-Its covolume satisfies `|det y|_𝔸 · covol ≤ (2^{-r₂} √|d_K|) ^ n`: for a fundamental domain `F` of
-this lattice, every translate of `y (F × Ôⁿ)` contains at most one rational vector, and
-Blichfeldt's principle for `Kⁿ` in `𝔸ⁿ`
-(`Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`) compares the measure
-of `y (F × Ôⁿ)` with the covolume of `Kⁿ`. Minkowski's second theorem for the
-sup-norm unit ball (`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`) then
-bounds the product of the successive minima by `√|d_K| ^ n / |det y|_𝔸`, and an extraction through
-the tower `ℚ ⊆ K` (`TauCeti.exists_linearIndependent_comp_finrank_mul_prod_pow_le`) selects a
-`K`-basis among the `d n` real minima. The Euclidean length is at most `√(f n)` times the sup norm.
+The components at the infinite places of the vectors $`y^{-1} \xi`, $`\xi \in L_y`, read in the
+mixed space, form a full lattice {forward_lean}`Matrix.GeneralLinearGroup.mixedLattice y`
+of $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^n`. It is the preimage of the mixed image of $`L_y`
+({name}`Submodule.mixedImage`) under the action of the infinite component of $`y`, so it is a full
+lattice by {name}`Matrix.GeneralLinearGroup.isZLattice_mixedImage_frameLattice`. Its covolume
+satisfies $`|\det y|_{\mathbb{A}} \cdot \operatorname{covol} \le (2^{-r_2} \sqrt{|d_K|})^n`: for a
+fundamental domain $`F` of this lattice, every translate of $`y(F \times \hat{O}^n)` contains at
+most one rational vector, and Blichfeldt's principle for $`K^n` in $`\mathbb{A}^n`
+({name}`Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`) compares the
+measure of $`y(F \times \hat{O}^n)` with the covolume of $`K^n`. Minkowski's second theorem for the
+sup-norm unit ball ({name}`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`)
+then bounds the product of the successive minima by $`\sqrt{|}d_K|^n / |\det y|_{\mathbb{A}}`, and
+an extraction through the tower $`\mathbb{Q} \subseteq K`
+({name}`TauCeti.exists_linearIndependent_comp_finrank_mul_prod_pow_le`) selects a $`K`-basis among
+the $`d n` real minima. The Euclidean length is at most $`\sqrt{f n}` times the sup norm.
 
 ## Main definitions
 
-All declarations are in the namespace `Matrix.GeneralLinearGroup`.
+All declarations are in the namespace {name}`Matrix.GeneralLinearGroup`.
 
-* `frameLength`: the length `ℓ_y(ξ)`.
-* `mixedLattice`: the lattice of the components of `y⁻¹ L_y` at the
-  infinite places, in the mixed space.
+* {forward (full := Matrix.GeneralLinearGroup.frameLength)}`frameLength`: the length
+  $`\mathcal{l}_y(\xi)`.
+* {forward (full := Matrix.GeneralLinearGroup.mixedLattice)}`mixedLattice`: the lattice of the
+  components of $`y^{-1} L_y` at the infinite places, in the mixed space.
 
 ## Main results
 
-* `ideleNorm_det_mul_covolume_mixedLattice_le`: the covolume bound.
-* `ideleNorm_det_mul_prod_successiveMin_mixedLattice_le`: the product of the successive minima.
-* `exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le`: Minkowski's second theorem
-  over the adeles.
-* `exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le_rootDiscr`: its form
-  `(f n rd_K) ^ (f n)` for totally complex fields.
-* `exists_frameLength_le_two_zpow`: the dyadic form.
+* {forward (full := Matrix.GeneralLinearGroup.ideleNorm_det_mul_covolume_mixedLattice_le)}`ideleNorm_det_mul_covolume_mixedLattice_le`:
+  the covolume bound.
+* {forward (full := Matrix.GeneralLinearGroup.ideleNorm_det_mul_prod_successiveMin_mixedLattice_le)}`ideleNorm_det_mul_prod_successiveMin_mixedLattice_le`:
+  the product of the successive minima.
+* {forward (full := Matrix.GeneralLinearGroup.exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le)}`exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le`:
+  Minkowski's second theorem over the adeles.
+* {forward (full := Matrix.GeneralLinearGroup.exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le_rootDiscr)}`exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le_rootDiscr`:
+  its form $`(f n rd_K)^{f n}` for totally complex fields.
+* {forward (full := Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow)}`exists_frameLength_le_two_zpow`:
+  the dyadic form.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. 73 (1983), 11–32, Theorem 3
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. 73 (1983), 11–32, Theorem 3
   (Minkowski's second theorem over a number field).
 * The statements and the route through the lattice of infinite components and the unfolding over
-  `𝔸ⁿ / Kⁿ` follow `New.Core.frameLattice`, `New.Core.frameLength`,
-  `New.Core.minkowski_second_theorem` and `New.exists_basis_frameLength_le_two_zpow` in
-  `src/Lib/Adelic/Reduction/MinkowskiTheorems.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-  descended from https://github.com/lsernau/grh-lean), stated there for CM fields with the
-  constant `(2 f n rd_K) ^ (f n)`. Here they hold for every number field, and the constant is
-  smaller by `2 ^ (f n)`. The volume of the sup-norm unit ball of `ℝ^{r₁} × ℂ^{r₂}` enters only
-  through the lower bound `2 ^ r₁ · 2 ^ r₂`
-  (`TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall`), not
-  through its exact value `2 ^ r₁ · π ^ r₂`.
+  $`\mathbb{A}^n / K^n` follow the source's frame lattice definition, the source's frame length
+  definition, the source's Minkowski second theorem and the source's lemma on bases with dyadic
+  frame lengths in [src/Lib/Adelic/Reduction/MinkowskiTheorems.lean][MinkowskiTheorems] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+  https://github.com/lsernau/grh-lean), stated there for CM fields with the constant
+  $`(2 f n rd_K)^{f n}`. Here they hold for every number field, and the constant is smaller by
+  $`2^{f n}`. The volume of the sup-norm unit ball of $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`
+  enters only through the lower bound $`2^r_1 \cdot 2^r_2`
+  ({name}`TauCeti.NumberField.mixedEmbedding.two_pow_mul_two_pow_le_volume_real_closedBall`), not
+  through its exact value $`2^r_1 \cdot \pi^r_2`.
+
+[MinkowskiTheorems]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/MinkowskiTheorems.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -104,8 +118,8 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [Decida
 
 variable (y : GL ι 𝔸[K])
 
-/-- A rational vector `ξ` lies in `Kⁿ ∩ y_f Ôⁿ`, the frame lattice of the finite component of `y`,
-exactly when every finite component of `y⁻¹ ξ` is integral. -/
+/-- A rational vector {lean}`ξ` lies in $`K^n \cap y_f \hat{O}^n`, the frame lattice of the finite
+component of {lean}`y`, exactly when every finite component of $`y^{-1} \xi` is integral. -/
 theorem mem_frameLattice_map_snd_iff {ξ : ι → K} :
     ξ ∈ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice ↔
       ∀ i, (((↑y⁻¹ : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ)) i).2 ∈
@@ -121,16 +135,17 @@ theorem mem_frameLattice_map_snd_iff {ξ : ι → K} :
   rw [hξ, hmap, ← RingHom.map_mulVec, RingHom.coe_snd]
 
 open scoped Classical in
-/-- The action `z ↦ y_∞ z` of the infinite component of `y` on `(ℝ^{r₁} × ℂ^{r₂})ⁿ`, the mixed
-space in every coordinate, as a continuous `ℝ`-linear equivalence (`mixedMulVec_apply`,
-`mixedMulVec_symm_apply`). -/
+/-- The action $`z \mapsto y_{\infty} z` of the infinite component of {lean}`y` on
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^n`, the mixed space in every coordinate, as a
+continuous $`\mathbb{R}`-linear equivalence ({forward}`mixedMulVec_apply`,
+{forward}`mixedMulVec_symm_apply`). -/
 def mixedMulVec : (ι → mixedSpace K) ≃L[ℝ] (ι → mixedSpace K) :=
   let y' := map ((ringEquiv_mixedSpace K).toRingHom.comp (RingHom.fst K∞ 𝔸ᶠ[K])) y
   ((toLin'OfInv (M := ↑y'⁻¹) (M' := ↑y') (by rw [← coe_mul, inv_mul_cancel, coe_one])
     (by rw [← coe_mul, mul_inv_cancel, coe_one])).restrictScalars ℝ).toContinuousLinearEquiv
 
 open scoped Classical in
-/-- The matrix of the infinite components of `y`, read in the mixed space, entry by entry. -/
+/-- The matrix of the infinite components of {lean}`y`, read in the mixed space, entry by entry. -/
 private theorem coe_map_ringEquiv_mixedSpace_comp_fst :
     (↑(map ((ringEquiv_mixedSpace K).toRingHom.comp (RingHom.fst K∞ 𝔸ᶠ[K])) y) :
       Matrix ι ι (mixedSpace K)) =
@@ -138,8 +153,8 @@ private theorem coe_map_ringEquiv_mixedSpace_comp_fst :
   Matrix.ext fun i j ↦ Matrix.GeneralLinearGroup.map_apply _ i j _
 
 open scoped Classical in
-/-- `mixedMulVec y` multiplies by the matrix of the infinite components of `y`, read in the mixed
-space. -/
+/-- {lean}`mixedMulVec y` multiplies by the matrix of the infinite components of {lean}`y`, read in
+the mixed space. -/
 @[simp]
 theorem mixedMulVec_apply (z : ι → mixedSpace K) :
     mixedMulVec y z = (↑y : Matrix ι ι 𝔸[K]).map (fun a ↦ ringEquiv_mixedSpace K a.1) *ᵥ z := by
@@ -149,8 +164,8 @@ theorem mixedMulVec_apply (z : ι → mixedSpace K) :
     toLin'OfInv_apply, coe_map_ringEquiv_mixedSpace_comp_fst]
 
 open scoped Classical in
-/-- The inverse of `mixedMulVec y` multiplies by the matrix of the infinite components of `y⁻¹`,
-read in the mixed space. -/
+/-- The inverse of {lean}`mixedMulVec y` multiplies by the matrix of the infinite components of
+$`y^{-1}`, read in the mixed space. -/
 @[simp]
 theorem mixedMulVec_symm_apply (z : ι → mixedSpace K) :
     (mixedMulVec y).symm z =
@@ -161,14 +176,16 @@ theorem mixedMulVec_symm_apply (z : ι → mixedSpace K) :
     toLin'OfInv_symm_apply, ← map_inv, coe_map_ringEquiv_mixedSpace_comp_fst]
 
 open scoped Classical in
-/-- The `ℚ`-linear map `ξ ↦ (y⁻¹ ξ)_∞` from `Kⁿ` to `(ℝ^{r₁} × ℂ^{r₂})ⁿ`: the components of `y⁻¹ ξ`
-at the infinite places, read in the mixed space (`mixedCoord_apply`). -/
+/-- The $`\mathbb{Q}`-linear map $`\xi \mapsto (y^{-1} \xi)_{\infty}` from $`K^n` to
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^n`: the components of $`y^{-1} \xi` at the infinite
+places, read in the mixed space ({forward}`mixedCoord_apply`). -/
 def mixedCoord : (ι → K) →ₗ[ℚ] (ι → mixedSpace K) :=
   ((mixedMulVec y).symm.toLinearMap.restrictScalars ℚ).comp
     (LinearMap.piMap fun _ ↦ (mixedEmbedding K).toRatAlgHom.toLinearMap)
 
 open scoped Classical in
-/-- `mixedCoord y ξ` is the inverse of the action of `y_∞` applied to the mixed embedding of `ξ`. -/
+/-- {lean}`mixedCoord y ξ` is the inverse of the action of $`y_{\infty}` applied to the mixed
+embedding of {lean}`ξ`. -/
 theorem mixedCoord_eq (ξ : ι → K) :
     mixedCoord y ξ = (mixedMulVec y).symm fun i ↦ mixedEmbedding K (ξ i) := by
   rw [mixedCoord, LinearMap.comp_apply, LinearMap.coe_restrictScalars]
@@ -178,13 +195,14 @@ theorem mixedCoord_eq (ξ : ι → K) :
   simp only [Pi.map_apply, AlgHom.toLinearMap_apply, RingHom.toRatAlgHom_apply]
 
 open scoped Classical in
-/-- The action of `y_∞` carries `mixedCoord y ξ` to the mixed embedding of `ξ`. -/
+/-- The action of $`y_{\infty}` carries {lean}`mixedCoord y ξ` to the mixed embedding of {lean}`ξ`.
+-/
 theorem mixedMulVec_mixedCoord (ξ : ι → K) :
     mixedMulVec y (mixedCoord y ξ) = fun i ↦ mixedEmbedding K (ξ i) := by
   rw [mixedCoord_eq, ContinuousLinearEquiv.apply_symm_apply]
 
 open scoped Classical in
-/-- The components of `mixedCoord y ξ` are those of `y⁻¹ ξ` at the infinite places. -/
+/-- The components of {lean}`mixedCoord y ξ` are those of $`y^{-1} \xi` at the infinite places. -/
 theorem mixedCoord_apply (ξ : ι → K) (i : ι) :
     mixedCoord y ξ i =
       ringEquiv_mixedSpace K (((↑y⁻¹ : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ)) i).1 := by
@@ -200,22 +218,23 @@ theorem mixedCoord_apply (ξ : ι → K) (i : ι) :
   exact congrFun hg _
 
 open scoped Classical in
-/-- `ξ ↦ (y⁻¹ ξ)_∞` is injective on `Kⁿ`. -/
+/-- $`\xi \mapsto (y^{-1} \xi)_{\infty}` is injective on $`K^n`. -/
 theorem mixedCoord_injective : Function.Injective (mixedCoord y) := fun ξ ξ' h ↦ by
   have h' := congrArg (mixedMulVec y) h
   rw [mixedMulVec_mixedCoord, mixedMulVec_mixedCoord] at h'
   exact funext fun i ↦ (mixedEmbedding_injective K) (congrFun h' i)
 
 open scoped Classical in
-/-- The lattice of the components at the infinite places of the vectors `y⁻¹ ξ` with `ξ` in
-`Kⁿ ∩ y_f Ôⁿ`, in the mixed space (`mem_mixedLattice_iff`): the preimage of the mixed image of
-`Kⁿ ∩ y_f Ôⁿ` under the action of `y_∞`. -/
+/-- The lattice of the components at the infinite places of the vectors $`y^{-1} \xi` with $`\xi` in
+$`K^n \cap y_f \hat{O}^n`, in the mixed space ({forward}`mem_mixedLattice_iff`): the preimage of the
+mixed image of $`K^n \cap y_f \hat{O}^n` under the action of $`y_{\infty}`. -/
 def mixedLattice : Submodule ℤ (ι → mixedSpace K) :=
   ZLattice.comap ℝ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice.mixedImage
     (mixedMulVec y).toLinearMap
 
 open scoped Classical in
-/-- The points of `mixedLattice y` are the `(y⁻¹ ξ)_∞` with `ξ ∈ Kⁿ ∩ y_f Ôⁿ`. -/
+/-- The points of {lean}`mixedLattice y` are the $`(y^{-1} \xi)_{\infty}` with
+$`\xi \in K^n \cap y_f \hat{O}^n`. -/
 theorem mem_mixedLattice_iff {z : ι → mixedSpace K} :
     z ∈ mixedLattice y ↔
       ∃ ξ ∈ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice, mixedCoord y ξ = z := by
@@ -226,7 +245,8 @@ theorem mem_mixedLattice_iff {z : ι → mixedSpace K} :
   exact (mixedMulVec y).injective.eq_iff
 
 open scoped Classical in
-/-- For `ξ ∈ Kⁿ ∩ y_f Ôⁿ`, `(y⁻¹ ξ)_∞` lies in `mixedLattice y`. -/
+/-- For $`\xi \in K^n \cap y_f \hat{O}^n`, $`(y^{-1} \xi)_{\infty}` lies in {lean}`mixedLattice y`.
+-/
 theorem mixedCoord_mem_mixedLattice {ξ : ι → K}
     (hξ : ξ ∈ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice) : mixedCoord y ξ ∈ mixedLattice y :=
   (mem_mixedLattice_iff y).2 ⟨ξ, hξ, rfl⟩
@@ -243,9 +263,10 @@ instance : IsZLattice ℝ (mixedLattice y) := by
   infer_instance
 
 open scoped Classical in
-/-- Let `b` be a real basis of `(ℝ^{r₁} × ℂ^{r₂})ⁿ` whose integral span contains `mixedLattice y`.
-For every `v ∈ 𝔸ⁿ`, at most one `ξ ∈ Kⁿ` has `y⁻¹ (ξ + v)` with infinite components, read in the
-mixed space, in the fundamental domain of `b` and with integral finite components. -/
+/-- Let {lean}`b` be a real basis of $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^n` whose integral
+span contains {lean}`mixedLattice y`. For every $`v \in \mathbb{A}^n`, at most one $`\xi \in K^n`
+has $`y^{-1} (\xi + v)` with infinite components, read in the mixed space, in the fundamental domain
+of {lean}`b` and with integral finite components. -/
 private theorem encard_setOf_inv_mulVec_add_mem_fundamentalDomain_le_one {κ : Type*} [Finite κ]
     {b : Module.Basis κ ℝ (ι → mixedSpace K)}
     (hb : mixedLattice y ≤ Submodule.span ℤ (Set.range b)) (v : ι → 𝔸[K]) :
@@ -292,8 +313,10 @@ private theorem encard_setOf_inv_mulVec_add_mem_fundamentalDomain_le_one {κ : T
   exact sub_eq_zero.1 ((mixedCoord_injective y).eq_iff.1 (h0.trans (map_zero _).symm))
 
 open scoped Classical in
-/-- **The covolume of the lattice of infinite components.** For `y ∈ GL_ι(𝔸_K)`,
-`|det y|_𝔸 · covol(mixedLattice y) ≤ (2^{-r₂} √|d_K|) ^ #ι`. -/
+/-- *The covolume of the lattice of infinite components.* For
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`,
+$`|\det y|_{\mathbb{A}} \cdot \operatorname{covol}(\operatorname{mixedLattice}(y)) \le (2^{-r_2} \sqrt{|d_K|})^{\#\iota}`.
+-/
 theorem ideleNorm_det_mul_covolume_mixedLattice_le :
     ((ideleNorm (det y) : ℝ≥0) : ℝ) * ZLattice.covolume (mixedLattice y) ≤
       ((2 : ℝ)⁻¹ ^ InfinitePlace.nrComplexPlaces K * √|(discr K : ℝ)|) ^ Fintype.card ι := by
@@ -344,9 +367,10 @@ theorem ideleNorm_det_mul_covolume_mixedLattice_le :
   simp [Int.norm_eq_abs]
 
 open scoped Classical in
-/-- **Product of the successive minima of the lattice of infinite components.** For
-`y ∈ GL_ι(𝔸_K)`, the successive minima of `mixedLattice y` for the closed unit ball of the sup norm
-have product at most `√|d_K| ^ #ι / |det y|_𝔸`. -/
+/-- *Product of the successive minima of the lattice of infinite components.* For
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`, the successive minima of {lean}`mixedLattice y`
+for the closed unit ball of the sup norm have product at most
+$`\sqrt{|d_K|}^{\#\iota} / |\det y|_{\mathbb{A}}`. -/
 theorem ideleNorm_det_mul_prod_successiveMin_mixedLattice_le :
     ((ideleNorm (det y) : ℝ≥0) : ℝ) * ∏ i, ZLattice.successiveMin (mixedLattice y)
       (ConvexBody.closedBall (0 : ι → mixedSpace K) 1 zero_le_one) i ≤
@@ -393,15 +417,16 @@ theorem ideleNorm_det_mul_prod_successiveMin_mixedLattice_le :
               2⁻¹ ^ InfinitePlace.nrComplexPlaces K) ^ n * √|(discr K : ℝ)| ^ n := by ring
           _ = _ := by rw [h1, one_pow, mul_one, mul_comm]
 
-/-- The length `ℓ_y(ξ)` of a rational vector `ξ` at `y ∈ GL_ι(𝔸_K)`: the Euclidean norm of the
-components of `y⁻¹ ξ` at all infinite places and in all coordinates together
-(`frameLength_def`). -/
+/-- The length $`\mathcal{l}_y(\xi)` of a rational vector {lean}`ξ` at
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`: the Euclidean norm of the components of
+$`y^{-1} \xi` at all infinite places and in all coordinates together ({forward}`frameLength_def`).
+-/
 def frameLength (ξ : ι → K) : ℝ :=
   √(∑ i, ∑ w : InfinitePlace K,
     ‖(((↑y⁻¹ : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ)) i).1 w‖ ^ 2)
 
-/-- The length `ℓ_y(ξ)` is the square root of the sum of the squared absolute values of the
-components of `y⁻¹ ξ` at all infinite places and in all coordinates. -/
+/-- The length $`\mathcal{l}_y(\xi)` is the square root of the sum of the squared absolute values of
+the components of $`y^{-1} \xi` at all infinite places and in all coordinates. -/
 theorem frameLength_def (ξ : ι → K) :
     frameLength y ξ = √(∑ i, ∑ w : InfinitePlace K,
       ‖(((↑y⁻¹ : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ)) i).1 w‖ ^ 2) := by
@@ -412,8 +437,8 @@ theorem frameLength_nonneg (ξ : ι → K) : 0 ≤ frameLength y ξ := by
   rw [frameLength_def]
   exact Real.sqrt_nonneg _
 
-/-- Every component of `y⁻¹ ξ` at an infinite place has absolute value at most the length
-`ℓ_y(ξ)`. -/
+/-- Every component of $`y^{-1} \xi` at an infinite place has absolute value at most the length
+$`\mathcal{l}_y(\xi)`. -/
 theorem norm_apply_le_frameLength (ξ : ι → K) (i : ι) (w : InfinitePlace K) :
     ‖(((↑y⁻¹ : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ)) i).1 w‖ ≤ frameLength y ξ := by
   rw [frameLength_def]
@@ -425,14 +450,15 @@ theorem norm_apply_le_frameLength (ξ : ι → K) (i : ι) (w : InfinitePlace K)
   exact hw.trans (Finset.single_le_sum (f := fun i ↦ ∑ w : InfinitePlace K, ‖(v i).1 w‖ ^ 2)
     (fun _ _ ↦ by positivity) (Finset.mem_univ i))
 
-/-- The zero vector has length `0`. -/
+/-- The zero vector has length $`0`. -/
 @[simp]
 theorem frameLength_zero : frameLength y 0 = 0 := by
   simp [frameLength_def, Function.comp_def, ← Pi.zero_def, mulVec_zero]
 
 open scoped Classical in
-/-- The length `ℓ_y(ξ)`, a Euclidean norm, is at most `√(f n)` times the sup norm of the
-components of `y⁻¹ ξ` at the infinite places, `f` the number of infinite places and `n = #ι`. -/
+/-- The length $`\mathcal{l}_y(\xi)`, a Euclidean norm, is at most $`\sqrt{f n}` times the sup norm
+of the components of $`y^{-1} \xi` at the infinite places, $`f` the number of infinite places and
+$`n = \#\iota`. -/
 theorem frameLength_le_sqrt_mul_norm_mixedCoord (ξ : ι → K) :
     frameLength y ξ ≤
       √(Fintype.card (InfinitePlace K) * Fintype.card ι) * ‖mixedCoord y ξ‖ := by
@@ -471,10 +497,12 @@ theorem frameLength_pos {ξ : ι → K} (hξ : ξ ≠ 0) : 0 < frameLength y ξ 
   exact (pow_pos (norm_pos_iff.2 hw) 2).trans_le (Finset.single_le_sum
     (f := fun w : InfinitePlace K ↦ ‖(z i).1 w‖ ^ 2) (fun _ _ ↦ by positivity) (Finset.mem_univ w))
 
-/-- **Minkowski's second theorem over the adeles.** Let `K` be a number field of degree `d` with
-`f` infinite places and `y ∈ GL_ι(𝔸_K)`, `n = #ι`. The lattice `Kⁿ ∩ y_f Ôⁿ` contains a basis
-`v 0, …, v (n - 1)` of `Kⁿ` over `K`, ordered by length, with
-`|det y|_𝔸 · ∏ j, ℓ_y(v j) ^ d ≤ √(f n) ^ (d n) · √|d_K| ^ n`. -/
+/-- *Minkowski's second theorem over the adeles.* Let {lean}`K` be a number field of degree $`d`
+with $`f` infinite places and $`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`, $`n = \#\iota`. The
+lattice $`K^n \cap y_f \hat{O}^n` contains a basis $`v 0, \ldots, v (n - 1)` of $`K^n` over
+{lean}`K`, ordered by length, with
+$`|\det y|_{\mathbb{A}} \cdot \prod_j \mathcal{l}_y(v(j))^d \le \sqrt{f n}^{d n} \cdot \sqrt{|d_K|}^n`.
+-/
 theorem exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le :
     ∃ v : Fin (Fintype.card ι) → ι → K, LinearIndependent K v ∧
       (∀ j, v j ∈ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice) ∧
@@ -527,10 +555,12 @@ theorem exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le :
         gcongr
         exact ideleNorm_det_mul_prod_successiveMin_mixedLattice_le y
 
-/-- **Minkowski's second theorem over the adeles of a totally complex field.** Let `K` be totally
-complex with `f` infinite places and root discriminant `rd_K`, and `y ∈ GL_ι(𝔸_K)`, `n = #ι`. The
-lattice `Kⁿ ∩ y_f Ôⁿ` contains a basis `v 0, …, v (n - 1)` of `Kⁿ` over `K`, ordered by length,
-with `|det y|_𝔸 · ∏ j, ℓ_y(v j) ^ (2 f) ≤ (f n rd_K) ^ (f n)`. -/
+/-- *Minkowski's second theorem over the adeles of a totally complex field.* Let {lean}`K` be
+totally complex with $`f` infinite places and root discriminant $`rd_K`, and
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`, $`n = \#\iota`. The lattice
+$`K^n \cap y_f \hat{O}^n` contains a basis $`v 0, \ldots, v (n - 1)` of $`K^n` over {lean}`K`,
+ordered by length, with
+$`|\det y|_{\mathbb{A}} \cdot \prod_j \mathcal{l}_y(v(j))^{2 f} \le (f n \, rd_K)^{f n}`. -/
 theorem exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le_rootDiscr
     [IsTotallyComplex K] :
     ∃ v : Fin (Fintype.card ι) → ι → K, LinearIndependent K v ∧
@@ -558,10 +588,12 @@ theorem exists_linearIndependent_ideleNorm_det_mul_prod_frameLength_le_rootDiscr
   refine ⟨v, hv, hmem, hmono, hbound.trans_eq ?_⟩
   rw [mul_assoc, pow_mul, Real.sq_sqrt (by positivity), ← pow_mul, ← mul_pow]
 
-/-- **Minkowski's second theorem over the adeles, with dyadic lengths.** Let `K` be a number field
-of degree `d` with `f` infinite places and `y ∈ GL_ι(𝔸_K)`, `n = #ι`. There are `Y ∈ GL_ι(K)`,
-whose columns lie in `Kⁿ ∩ y_f Ôⁿ`, and `x ∈ ℤ^ι` such that the `j`-th column of `Y` has length at
-most `2 ^ x j` and `|det y|_𝔸 · (2 ^ d) ^ ∑ j, x j ≤ (2 √(f n)) ^ (d n) · √|d_K| ^ n`. -/
+/-- *Minkowski's second theorem over the adeles, with dyadic lengths.* Let {lean}`K` be a number
+field of degree $`d` with $`f` infinite places and $`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`,
+$`n = \#\iota`. There are $`Y \in \operatorname{GL}_{\iota}(K)`, whose columns lie in
+$`K^n \cap y_f \hat{O}^n`, and $`x \in \mathbb{Z}^{\iota}` such that the $`j`-th column of $`Y` has
+length at most $`2^x j` and
+$`|\det y|_{\mathbb{A}} \cdot (2^d)^{\sum_j x(j)} \le (2 \sqrt{f n})^{d n} \cdot \sqrt{|d_K|}^n`. -/
 theorem exists_frameLength_le_two_zpow :
     ∃ (Y : GL ι K) (x : ι → ℤ),
       (∀ j, (Y : Matrix ι ι K).col j ∈ (map (RingHom.snd K∞ 𝔸ᶠ[K]) y).frameLattice) ∧

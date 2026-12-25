@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SelfDual
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Poisson.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Translation
 
+set_option doc.verso true
+
 /-!
 # Translated adelic Poisson summation
 
@@ -30,7 +32,7 @@ variable {K : Type*} [Field K] [NumberField K]
 local notation "ιK" => algebraMap K 𝔸[K]
 
 /-- Poisson summation for a translated Schwartz–Bruhat function, with the positive phase
-corresponding to translating its argument by `a`. -/
+corresponding to translating its argument by {lean}`a`. -/
 theorem hasSum_adeleSelfDualFourier_mul_adeleAddChar {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) (a : 𝔸[K]) :
     HasSum (fun ξ : K ↦ adeleSelfDualFourier K f (ιK ξ) * (adeleAddChar K (a * ιK ξ) : ℂ))

@@ -14,6 +14,8 @@ import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
 import TauCeti.NumberTheory.NumberField.CMField.SplitIdele
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 
+set_option doc.verso true
+
 /-!
 # Residue reduction of integral norm-one ideles
 
@@ -65,7 +67,7 @@ noncomputable def normOneIntegralIdeles : Subgroup (normOneIdeles K L) :=
   (integralUnits (𝓞 L) L).comap
     ((IdeleGroup.toFiniteIdele (𝓞 L) L).comp (normOneIdeles K L).subtype)
 
-/-- Simultaneous reduction of the integral norm-one ideles at the places of `Q`. -/
+/-- Simultaneous reduction of the integral norm-one ideles at the places of {lean}`Q`. -/
 noncomputable def normOneResidueReduction (Q : Finset (HeightOneSpectrum (𝓞 L))) :
     normOneIntegralIdeles K L →*
       ((w : Q) → (IsLocalRing.ResidueField (w.val.adicCompletionIntegers L))ˣ) :=
@@ -74,13 +76,14 @@ noncomputable def normOneResidueReduction (Q : Finset (HeightOneSpectrum (𝓞 L
 
 variable {K L}
 
-/-- Membership in `normOneIntegralIdeles` only tests the finite part. -/
+/-- Membership in {name}`normOneIntegralIdeles` only tests the finite part. -/
 @[simp]
 theorem mem_normOneIntegralIdeles {x : normOneIdeles K L} :
     x ∈ normOneIntegralIdeles K L ↔
       IdeleGroup.toFiniteIdele (𝓞 L) L x.val ∈ integralUnits (𝓞 L) L := (Iff.rfl)
 
-/-- The coordinate of `normOneResidueReduction` at `w` is the local reduction at `w`. -/
+/-- The coordinate of {name}`normOneResidueReduction` at {lean}`w` is the local reduction at
+{lean}`w`. -/
 @[simp]
 theorem normOneResidueReduction_apply (Q : Finset (HeightOneSpectrum (𝓞 L)))
     (x : normOneIntegralIdeles K L) (w : Q) :

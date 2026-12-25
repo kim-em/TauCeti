@@ -10,18 +10,21 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.MulVolume
 
+set_option doc.verso true
+
 /-!
 # Archimedean rescaling of adelic Fourier integrals
 
 In complex coordinates the inverse of the standard infinite adelic character has phase
-`exp (u - conj u)`, where `u = 2π i z` at each infinite place. When the test function is
-rescaled by `a` at infinity, the Fourier variable is divided by `a` and the Lebesgue
-Jacobian is the reciprocal product of the squared absolute values of its coordinates.
-A measured second factor can carry the finite-place variables and their twist unchanged.
+$`\exp(u - \operatorname{conj}(u))`, where $`u = 2\pi i z` at each infinite place. When the test
+function is rescaled by $`a` at infinity, the Fourier variable is divided by $`a` and the Lebesgue
+Jacobian is the reciprocal product of the squared absolute values of its coordinates. A measured
+second factor can carry the finite-place variables and their twist unchanged.
 
-The normalization is that of the archimedean substitution in
-`New.Filling.sum_ratPoint_le_mul_add_integral_of_fourier_le` in
-`grh/src/New/Spanning/MainTerm/GlobalSieve.lean` of lsernau/grh-lean (`72fead1`).
+The normalization is that of the archimedean substitution in the source's lemma bounding the sum
+over rational points by a multiple plus an integral, under a Fourier bound in
+[grh/src/New/Spanning/MainTerm/GlobalSieve.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean)
+of lsernau/grh-lean (commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -35,8 +38,9 @@ variable {K : Type*} [Field K] [NumberField K]
 namespace NumberField.mixedEmbedding.mixedSpace
 
 open Classical in
-/-- On the mixed space of a totally complex field, the inverse standard infinite character is
-a product of the complex phases `exp (u - conj u)` with `u = 2π i z` in each coordinate. -/
+/-- On the mixed space of a totally complex field, the inverse standard infinite character is a
+product of the complex phases $`\exp(u - \operatorname{conj}(u))` with $`u = 2\pi i z` in each
+coordinate. -/
 theorem coe_infiniteAdeleAddChar_neg_ringEquiv_mixedSpace_symm [IsTotallyComplex K]
     (z : mixedSpace K) :
     (infiniteAdeleAddChar K (-(InfiniteAdeleRing.ringEquiv_mixedSpace K).symm z) : ℂ) =
@@ -73,7 +77,7 @@ namespace MeasureTheory.Measure
 open Classical in
 /-- Dilating the test function in the infinite variables divides the trace-pairing Fourier
 variable by the same multiplier. The Jacobian is the reciprocal product of squared complex
-norms. This change of variables leaves the second factor and its measure unchanged. If `ν` is
+norms. This change of variables leaves the second factor and its measure unchanged. If {lean}`ν` is
 not s-finite, the product measure is zero by convention. -/
 theorem integral_infiniteAdeleAddChar_mul_comp_mul_left [IsTotallyComplex K]
     {T : Type*} [MeasurableSpace T] (ν : Measure T)

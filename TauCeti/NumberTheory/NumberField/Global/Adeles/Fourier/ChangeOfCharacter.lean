@@ -7,49 +7,62 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SelfDual
 import TauCeti.NumberTheory.NumberField.Global.Adeles.PontryaginDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The self-dual measure on the adeles for characters trivial on `K`
+# The self-dual measure on the adeles for characters trivial on $`K`
 
-Let `K` be a number field with adeles `𝔸_K` and standard character `ψ`. Every continuous additive
-character of `𝔸_K` is `ψ_a = ψ (a ·)` for exactly one adele `a`
-(`existsUnique_eq_adeleAddChar_mulShift`). For an idele `a` the self-dual measure of `ψ_a` is
-`‖a‖^(1/2) • adeleSelfDualHaar K`
-(`eq_sqrt_ideleNorm_smul_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral`, in
-`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SelfDual`). This file shows that it does
-not depend on the character when `a ∈ K^×`: for `a = γ ∈ K^×` the product formula `‖γ‖ = 1` shows
-that it is `adeleSelfDualHaar K` itself. Since every nontrivial continuous character of `𝔸_K`
-trivial on `K` is `ψ_γ` for some `γ ∈ K^×`
-(`exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap`), the self-dual measure on `𝔸_K` is the same
-for all such characters
-(`eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`), and its
-Fourier transform preserves `S(𝔸_K)` and satisfies inversion.
+Let $`K` be a number field with adeles $`\mathbb{A}_K` and standard character $`\psi`. Every
+continuous additive character of $`\mathbb{A}_K` is $`\psi_a = \psi (a \cdot)` for exactly one adele
+$`a`
+({name (full := TauCeti.GlobalNumberFields.existsUnique_eq_adeleAddChar_mulShift)}`existsUnique_eq_adeleAddChar_mulShift`).
+For an idele $`a` the self-dual measure of $`\psi_a` is
+$`\|a\|^{1/2} \cdot \operatorname{adeleSelfDualHaar}(K)`
+({name (full := TauCeti.GlobalNumberFields.eq_sqrt_ideleNorm_smul_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral)}`eq_sqrt_ideleNorm_smul_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral`,
+in {module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SelfDual`). This file shows that
+it does not depend on the character when $`a \in K^\times`: for $`a = \gamma \in K^\times` the
+product formula $`\|\gamma\| = 1` shows that it is $`\operatorname{adeleSelfDualHaar}(K)` itself.
+Since every nontrivial continuous character of $`\mathbb{A}_K` trivial on $`K` is $`\psi_{\gamma}`
+for some $`\gamma \in K^\times`
+({name (full := TauCeti.GlobalNumberFields.exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap)}`exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap`),
+the self-dual measure on $`\mathbb{A}_K` is the same for all such characters
+({forward (full := TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one)}`eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`),
+and its Fourier transform preserves $`S(\mathbb{A}_K)` and satisfies inversion.
 
-The corresponding local statements are `AddChar.selfDualMeasure_mulShift_eq_sqrt_smul` at a
-finite place (the self-dual measure of `ψ_v (b ·)` is `|b|_v^(1/2)` times that of `ψ_v`) and
-`LinearMap.BilinForm.selfDualMeasure_smul` at the real places.
+The corresponding local statements are {name}`AddChar.selfDualMeasure_mulShift_eq_sqrt_smul` at a
+finite place (the self-dual measure of $`\psi_v (b \cdot)` is $`|b|_v^{1/2}` times that of
+$`\psi_v`) and
+{name (scope := "TauCeti.Analysis.Fourier.Pairing.SelfDual")}`LinearMap.BilinForm.selfDualMeasure_smul`
+at the real places.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.GlobalNumberFields`.
+All declarations are in the namespace TauCeti.GlobalNumberFields.
 
-* `fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar`,
-  `eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_mulShift_algebraMap`: for `γ ∈ K^×`
-  the self-dual measure of `ψ_γ` is `adeleSelfDualHaar K`.
-* `fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`,
-  `fourierIntegral_mem_adeleSchwartzBruhat_of_forall_algebraMap_eq_one`,
-  `eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`: for
-  every nontrivial continuous character of `𝔸_K` trivial on `K`, the transform preserves
-  `S(𝔸_K)`, Fourier inversion holds for `adeleSelfDualHaar K`, and only for it.
+* {forward (full := TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar)}`fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar`,
+  {forward (full := TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_mulShift_algebraMap)}`eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_mulShift_algebraMap`:
+  for $`\gamma \in K^\times` the self-dual measure of $`\psi_{\gamma}` is
+  $`\operatorname{adeleSelfDualHaar}(K)`.
+* {forward (full := TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one)}`fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`,
+  {forward (full := TauCeti.GlobalNumberFields.fourierIntegral_mem_adeleSchwartzBruhat_of_forall_algebraMap_eq_one)}`fourierIntegral_mem_adeleSchwartzBruhat_of_forall_algebraMap_eq_one`,
+  {forward (full := TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one)}`eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one`:
+  for every nontrivial continuous character of $`\mathbb{A}_K` trivial on $`K`, the transform
+  preserves $`S(\mathbb{A}_K)`, Fourier inversion holds for $`\operatorname{adeleSelfDualHaar}(K)`,
+  and only for it.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 * Riemann–Masullo (https://github.com/mccorvie/riemann-masullo) works with the standard character
-  only (`additiveTamagawaMeasure_selfDual` in `RiemannMasullo/AppA_AlgebraicNT/Sec3.lean`); the
-  change of character is not formalized there.
+  only (the source's lemma on the self-duality of the additive Tamagawa measure in
+  [RiemannMasullo/AppA\_AlgebraicNT/Sec3.lean][RM-Sec3]); the change of character is not
+  formalized there.
+
+[RM-Sec3]: https://github.com/mccorvie/riemann-masullo/blob/5f9cf389faf18b67c328b6dc339207579ea33a0d/RiemannMasullo/AppA_AlgebraicNT/Sec3.lean
 -/
 
 public section
@@ -62,11 +75,12 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-! ### Characters trivial on `K` -/
+/-! ### Characters trivial on $`K` -/
 
-/-- **Fourier inversion for `ψ (γ ·)`, `γ ∈ K^×`.** By the product formula the self-dual measure
-of `ψ (γ ·)` is the self-dual measure of `ψ`: the double transform for `ψ (γ ·)` and
-`adeleSelfDualHaar K` is `f (-x)` on `S(𝔸_K)`. -/
+/-- *Fourier inversion for $`\psi (\gamma \cdot)`, $`\gamma \in K^\times`.* By the product formula
+the self-dual measure of $`\psi (\gamma \cdot)` is the self-dual measure of $`\psi`: the double
+transform for $`\psi (\gamma \cdot)` and {lean}`adeleSelfDualHaar K` is {lean}`f (-x)` on
+$`S(\mathbb{A}_K)`. -/
 theorem fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar (γ : Kˣ)
     {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) (x : 𝔸[K]) :
     VectorFourier.fourierIntegral ((adeleAddChar K).mulShift (algebraMap K 𝔸[K] γ))
@@ -79,9 +93,11 @@ theorem fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar (�
   rwa [ideleNorm_unitEmbedding, Units.val_one, NNReal.sqrt_one, one_smul,
     IdeleGroup.val_unitEmbedding_apply] at h
 
-/-- **The self-dual measure of `ψ (γ ·)`, `γ ∈ K^×`, is the self-dual measure of `ψ`**: an
-additive Haar measure `μ` on `𝔸_K` is `adeleSelfDualHaar K` exactly when Fourier inversion
-`𝓕_μ (𝓕_μ f) (x) = f (-x)` for the character `ψ (γ ·)` holds on `S(𝔸_K)`. -/
+/-- *The self-dual measure of $`\psi (\gamma \cdot)`, $`\gamma \in K^\times`, is the self-dual
+measure of $`\psi`*: an additive Haar measure {lean}`μ` on $`\mathbb{A}_K` is
+{lean}`adeleSelfDualHaar K` exactly when Fourier inversion
+$`\mathcal{F}_\mu(\mathcal{F}_\mu(f))(x) = f(-x)` for the character $`\psi (\gamma \cdot)` holds on
+$`S(\mathbb{A}_K)`. -/
 theorem eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_mulShift_algebraMap
     (μ : Measure 𝔸[K]) [μ.IsAddHaarMeasure] (γ : Kˣ) :
     μ = adeleSelfDualHaar K ↔ ∀ f ∈ adeleSchwartzBruhat K, ∀ x,
@@ -94,9 +110,10 @@ theorem eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_mulShift_algebr
   rwa [ideleNorm_unitEmbedding, Units.val_one, NNReal.sqrt_one, one_smul,
     IdeleGroup.val_unitEmbedding_apply] at h
 
-/-- **Fourier inversion for every character trivial on `K`.** For a nontrivial continuous
-additive character `χ` of `𝔸_K` trivial on `K`, the double transform for `χ` and the self-dual
-measure `adeleSelfDualHaar K` is `f (-x)` on `S(𝔸_K)`. -/
+/-- *Fourier inversion for every character trivial on {lean}`K`.* For a nontrivial continuous
+additive character {lean}`χ` of $`\mathbb{A}_K` trivial on {lean}`K`, the double transform for
+{lean}`χ` and the self-dual measure {lean}`adeleSelfDualHaar K` is {lean}`f (-x)` on
+$`S(\mathbb{A}_K)`. -/
 theorem fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one
     {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ) (h1 : χ ≠ 1)
     (hK : ∀ ξ : K, χ (algebraMap K 𝔸[K] ξ) = 1) {f : 𝔸[K] → ℂ}
@@ -107,8 +124,9 @@ theorem fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one
   obtain ⟨a, ha, rfl⟩ := exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap hχ h1 hK
   exact fourierIntegral_fourierIntegral_mulShift_algebraMap_adeleSelfDualHaar (Units.mk0 a ha) hf x
 
-/-- For a nontrivial continuous additive character `χ` of `𝔸_K` trivial on `K`, the Fourier
-transform for `χ` and any additive Haar measure preserves `S(𝔸_K)`. -/
+/-- For a nontrivial continuous additive character {lean}`χ` of $`\mathbb{A}_K` trivial on
+{lean}`K`, the Fourier transform for {lean}`χ` and any additive Haar measure preserves
+$`S(\mathbb{A}_K)`. -/
 theorem fourierIntegral_mem_adeleSchwartzBruhat_of_forall_algebraMap_eq_one
     (μ : Measure 𝔸[K]) [μ.IsAddHaarMeasure] {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ)
     (h1 : χ ≠ 1) (hK : ∀ ξ : K, χ (algebraMap K 𝔸[K] ξ) = 1) {f : 𝔸[K] → ℂ}
@@ -118,10 +136,11 @@ theorem fourierIntegral_mem_adeleSchwartzBruhat_of_forall_algebraMap_eq_one
   exact fourierIntegral_mulShift_mem_adeleSchwartzBruhat μ
     (IdeleGroup.unitEmbedding (𝓞 K) K (Units.mk0 a ha)) hf
 
-/-- **The self-dual measure does not depend on the character.** For every nontrivial continuous
-additive character `χ` of `𝔸_K` trivial on `K`, an additive Haar measure `μ` on `𝔸_K` is the
-self-dual measure `adeleSelfDualHaar K` exactly when Fourier inversion
-`𝓕_μ (𝓕_μ f) (x) = f (-x)` for the character `χ` holds on `S(𝔸_K)`. -/
+/-- *The self-dual measure does not depend on the character.* For every nontrivial continuous
+additive character {lean}`χ` of $`\mathbb{A}_K` trivial on {lean}`K`, an additive Haar measure
+{lean}`μ` on $`\mathbb{A}_K` is the self-dual measure {lean}`adeleSelfDualHaar K` exactly when
+Fourier inversion $`\mathcal{F}_\mu(\mathcal{F}_\mu(f))(x) = f(-x)` for the character {lean}`χ`
+holds on $`S(\mathbb{A}_K)`. -/
 theorem eq_adeleSelfDualHaar_iff_fourierIntegral_fourierIntegral_of_forall_algebraMap_eq_one
     (μ : Measure 𝔸[K]) [μ.IsAddHaarMeasure] {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ)
     (h1 : χ ≠ 1) (hK : ∀ ξ : K, χ (algebraMap K 𝔸[K] ξ) = 1) :

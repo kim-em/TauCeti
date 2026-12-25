@@ -14,65 +14,82 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.ExpBound
 import TauCeti.NumberTheory.NumberField.FinitePlace.Ideal
 import TauCeti.NumberTheory.NumberField.Global.Places.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over frequencies
 
-Let `E` be a number field with `f` infinite places. For `ν ∈ E` let
-`𝔡(ν) = {a ∈ 𝓞 E | a ν ∈ 𝓞 E}` be its denominator ideal (`Algebra.denIdeal E ν`). This file proves
-that for every finite set `X ⊆ E`,
-`∑_{ν ∈ X} ∏_v max (1, |ν|_v) ^ (-6) · N(𝔡(ν)) ^ (-3) ≤ (64 · 38 · e ^ 4) ^ f`,
-a bound exponential in `f` only.
+Let $`E` be a number field with $`f` infinite places. For $`\nu \in E` let
+$`\mathfrak{d}(\nu) = \{a \in \mathcal{O}_E \mid a \nu \in \mathcal{O}_E\}` be its denominator
+ideal ({name}`Algebra.denIdeal`). This file proves that for every finite set $`X \subseteq E`,
+$`\sum_{\nu \in X} \prod_v \max(1, |\nu|_v)^{-6} \cdot N(\mathfrak{d}(\nu))^{-3} \le (64 \cdot 38 \cdot e^4)^f`,
+a bound exponential in $`f` only.
 
-The numbers `ν` with a given denominator `𝔟` lie in `N(𝔟)` cosets of `𝓞 E`
-(`NumberField.exists_label_fin_absNorm_of_ne_bot`). Inside one coset, two distinct numbers differ
-by a nonzero algebraic integer, which has absolute value at least `1` at some infinite place. So the
-map sending `ν` to the squares of side `1 / 2` containing its images in `ℂ` at the infinite places
-is injective on the coset. On each such square, the weight `max (1, |z|) ^ (-6)` is at most `64`
-times its value at the lower left corner, and the corner weights over all squares add up to at
-most `38`. This bounds the sum over one coset by `(64 · 38) ^ f`
-(`NumberField.sum_prod_inv_max_one_pow_six_le_of_sub_mem`). Summing `N(𝔟) · N(𝔟) ^ (-3)` over the
-denominators leaves `∑ N(𝔟) ^ (-2) ≤ ζ_E(2) ≤ exp (2 [E : ℚ]) ≤ exp (4 f)`
-(`TauCeti.sum_absNorm_rpow_neg_le_exp_two_mul_finrank`).
+The numbers $`\nu` with a given denominator $`\mathfrak{b}` lie in $`N(\mathfrak{b})` cosets of
+$`\mathcal{O}_E` ({forward}`NumberField.exists_label_fin_absNorm_of_ne_bot`). Inside one coset,
+two distinct numbers differ by a nonzero algebraic integer, which has absolute value at least $`1`
+at some infinite place. So the map sending $`\nu` to the squares of side $`1 / 2` containing its
+images in $`\mathbb{C}` at the infinite places is injective on the coset. On each such square, the
+weight $`\max(1, |z|)^{-6}` is at most $`64` times its value at the lower left corner, and the
+corner weights over all squares add up to at most $`38`. This bounds the sum over one coset by
+$`(64 \cdot 38)^f` ({forward}`NumberField.sum_prod_inv_max_one_pow_six_le_of_sub_mem`). Summing
+$`N(\mathfrak{b}) \cdot N(\mathfrak{b})^{-3}` over the denominators leaves
+$`\sum N(\mathfrak{b})^{-2} \le \zeta_E(2) \le \exp(2 [E : \mathbb{Q}]) \le \exp(4 f)`
+({name}`TauCeti.sum_absNorm_rpow_neg_le_exp_two_mul_finrank`).
 
 ## Main results
 
-* `NumberField.exists_label_fin_absNorm_of_ne_bot`: the numbers whose denominator ideal contains
-  a nonzero ideal `𝔟` fall into at most `N(𝔟)` classes modulo `𝓞 E`.
-* `NumberField.sum_prod_inv_max_one_pow_six_le_of_sub_mem`: the sum of
-  `∏_v max (1, |ν|_v) ^ (-6)` over a finite set of numbers that pairwise differ by algebraic
-  integers is at most `(64 · 38) ^ f`.
-* `NumberField.sum_prod_inv_max_one_pow_six_mul_inv_absNorm_denIdeal_pow_three_le`: the bound
-  above.
-* `sum_prod_inv_pow_mul_min_one_pow_six_mul_prod_inv_rpow_mul_inv_prod_max_one_pow_three_le`:
+* {forward}`NumberField.exists_label_fin_absNorm_of_ne_bot`: the numbers whose denominator ideal
+  contains a nonzero ideal $`\mathfrak{b}` fall into at most $`N(\mathfrak{b})` classes modulo
+  $`\mathcal{O}_E`.
+* {forward}`NumberField.sum_prod_inv_max_one_pow_six_le_of_sub_mem`: the sum of
+  $`\prod_v \max(1, |\nu|_v)^{-6}` over a finite set of numbers that pairwise differ by algebraic
+  integers is at most $`(64 \cdot 38)^f`.
+* {forward}`NumberField.sum_prod_inv_max_one_pow_six_mul_inv_absNorm_denIdeal_pow_three_le`: the
+  bound above.
+* {forward}`NumberField.sum_prod_inv_pow_mul_min_one_pow_six_mul_prod_inv_rpow_mul_inv_prod_max_one_pow_three_le`:
   the scaled bound for elements integral outside a finite set of finite places, using the product
   formula.
 
 ## Implementation notes
 
-The absolute value `|Φ_v ν|` of `ν` under a complex embedding `Φ_v` at the infinite place `v` is
-written `v ν`; it does not depend on the choice of `Φ_v`. The bound holds for every number field:
-the last step only uses `[E : ℚ] ≤ 2 f`, which the infinite places of any number field satisfy.
+The absolute value $`|\Phi_v(\nu)|` of $`\nu` under a complex embedding $`\Phi_v` at the infinite
+place $`v` is written $`v(\nu)`; it does not depend on the choice of $`\Phi_v`. The bound holds for
+every number field: the last step only uses $`[E : \mathbb{Q}] \le 2 f`, which the infinite places
+of any number field satisfy.
 
-The constant `38` is reached here by an elementary comparison rather than by a packing argument:
-the corner weight at `(a / 2, b / 2)` is at most `h a · h b`, where `h a = 1` for `|a| ≤ 2` and
-`h a = 3 / |a| ^ 3` otherwise, and the sum of `h` over any finite set of integers is at most
-`215 / 36` (Mathlib's `sum_Ioo_inv_sq_le` bounds the tail), so the corner weights add up to at
-most `(215 / 36) ^ 2 < 38`.
+The constant $`38` is reached here by an elementary comparison rather than by a packing argument:
+the corner weight at $`(a / 2, b / 2)` is at most $`h(a) \cdot h(b)`, where $`h(a) = 1` for
+$`|a| \le 2` and $`h(a) = 3 / |a|^3` otherwise, and the sum of $`h` over any finite set of integers
+is at most $`215 / 36` (Mathlib's {name}`sum_Ioo_inv_sq_le` bounds the tail), so the corner weights
+add up to at most $`(215 / 36)^2 < 38`.
 
 ## References
 
 * The statement and the route of the proof are adapted from the shorter formal proof of the Riemann
-  hypothesis for Dirichlet `L`-functions (https://github.com/lsernau/grh-lean, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), file `src/New/Spanning/MainTerm/Frequencies.lean`: declarations
-  `New.sum_height_inv_cube_le`, `New.sum_weight_filter_denominator_eq_le`,
-  `New.sum_coset_weight_le`, `New.exists_coset_label`, `New.weight_le_weight_corner`,
-  `New.squareIndex` and `New.squareCorner`. The bound
+  hypothesis for Dirichlet $`L`-functions (https://github.com/lsernau/grh-lean, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), file [src/New/Spanning/MainTerm/Frequencies.lean][Frequencies]:
+  declarations [New.sum\_height\_inv\_cube\_le][Frequencies-253],
+  [New.sum\_weight\_filter\_denominator\_eq\_le][Frequencies-231],
+  [New.sum\_coset\_weight\_le][Frequencies-198], [New.exists\_coset\_label][Frequencies-68],
+  [New.weight\_le\_weight\_corner][Frequencies-149], [New.squareIndex][Frequencies-124] and
+  [New.squareCorner][Frequencies-120]. The bound
   on the corner weights there uses a packing bound for separated points.
-* The scaled bound follows `New.Filling.sum_frequencies_le` in
-  [lsernau/grh-lean, `New/Spanning/MainTerm/GlobalSieve.lean` at `72fead1`][short-proof].
+* The scaled bound follows [New.Filling.sum\_frequencies\_le][GlobalSieve-177] in
+  [lsernau/grh-lean, New/Spanning/MainTerm/GlobalSieve.lean at 72fead1][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean
+[Frequencies]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean
+[Frequencies-253]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L253
+[Frequencies-231]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L231
+[Frequencies-198]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L198
+[Frequencies-68]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L68
+[Frequencies-149]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L149
+[Frequencies-124]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L124
+[Frequencies-120]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean#L120
+[GlobalSieve-177]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/GlobalSieve.lean#L177
 -/
 
 public section
@@ -80,37 +97,38 @@ public section
 open Finset NumberField NumberField.InfinitePlace
 open scoped NumberField
 
-/-! ### Squares of side `1 / 2` in the complex plane -/
+/-! # Squares of side $`1 / 2` in the complex plane -/
 
 namespace NumberField.FrequencySum
 
-/-- The index `(⌊2 Re z⌋, ⌊2 Im z⌋)` of the half-open square of side `1 / 2` containing `z`. -/
+/-- The index $`(\lfloor2 \operatorname{Re} z\rfloor, \lfloor2 \operatorname{Im} z\rfloor)` of the
+half-open square of side $`1 / 2` containing {lean}`z`. -/
 noncomputable def squareIndex (z : ℂ) : ℤ × ℤ := (⌊2 * z.re⌋, ⌊2 * z.im⌋)
 
-/-- The lower left corner `a / 2 + (b / 2) i` of the square with index `(a, b)`. -/
+/-- The lower left corner $`a / 2 + (b / 2) i` of the square with index $`(a, b)`. -/
 noncomputable def squareCorner (m : ℤ × ℤ) : ℂ := ⟨m.1 / 2, m.2 / 2⟩
 
-/-- The first coordinate of `squareIndex z` is `⌊2 Re z⌋`. -/
+/-- The first coordinate of {lean}`squareIndex z` is $`\lfloor2 \operatorname{Re} z\rfloor`. -/
 @[simp]
 theorem squareIndex_fst (z : ℂ) : (squareIndex z).1 = ⌊2 * z.re⌋ := by
   simp [squareIndex]
 
-/-- The second coordinate of `squareIndex z` is `⌊2 Im z⌋`. -/
+/-- The second coordinate of {lean}`squareIndex z` is $`\lfloor2 \operatorname{Im} z\rfloor`. -/
 @[simp]
 theorem squareIndex_snd (z : ℂ) : (squareIndex z).2 = ⌊2 * z.im⌋ := by
   simp [squareIndex]
 
-/-- The real part of `squareCorner (a, b)` is `a / 2`. -/
+/-- The real part of {forward_lean}`squareCorner (a, b)` is $`a / 2`. -/
 @[simp]
 theorem squareCorner_re (m : ℤ × ℤ) : (squareCorner m).re = m.1 / 2 := by
   simp [squareCorner]
 
-/-- The imaginary part of `squareCorner (a, b)` is `b / 2`. -/
+/-- The imaginary part of {forward_lean}`squareCorner (a, b)` is $`b / 2`. -/
 @[simp]
 theorem squareCorner_im (m : ℤ × ℤ) : (squareCorner m).im = m.2 / 2 := by
   simp [squareCorner]
 
-/-- Numbers in the same half-open square of side `1 / 2` are at distance less than `1`. -/
+/-- Numbers in the same half-open square of side $`1 / 2` are at distance less than $`1`. -/
 theorem norm_sub_lt_one_of_squareIndex_eq {z w : ℂ} (h : squareIndex z = squareIndex w) :
     ‖z - w‖ < 1 := by
   obtain ⟨h_re, h_im⟩ := Prod.ext_iff.1 h
@@ -126,7 +144,7 @@ theorem norm_sub_lt_one_of_squareIndex_eq {z w : ℂ} (h : squareIndex z = squar
   rw [Complex.sub_re, Complex.sub_im] at this
   linarith
 
-/-- A number is at distance less than `1` from the corner of its square. -/
+/-- A number is at distance less than $`1` from the corner of its square. -/
 theorem norm_squareCorner_squareIndex_sub_lt_one (z : ℂ) :
     ‖squareCorner (squareIndex z) - z‖ < 1 := by
   have h_floor (a : ℝ) : |(⌊2 * a⌋ : ℝ) / 2 - a| < 1 / 2 := by
@@ -142,7 +160,7 @@ theorem norm_squareCorner_squareIndex_sub_lt_one (z : ℂ) :
   rw [hre, him] at this
   linarith
 
-/-- On a square of side `1 / 2`, the weight `max (1, |z|) ^ (-6)` is at most `64` times its value
+/-- On a square of side $`1 / 2`, the weight $`\max (1, |z|)^{-6}` is at most $`64` times its value
 at the corner of the square. -/
 theorem inv_max_one_norm_pow_six_le (z : ℂ) :
     (max 1 ‖z‖)⁻¹ ^ 6 ≤ 64 * (max 1 ‖squareCorner (squareIndex z)‖)⁻¹ ^ 6 := by
@@ -155,21 +173,22 @@ theorem inv_max_one_norm_pow_six_le (z : ℂ) :
   calc (max 1 ‖z‖)⁻¹ ^ 6 = 64 * (2 * max 1 ‖z‖)⁻¹ ^ 6 := by ring
     _ ≤ _ := by gcongr
 
-/-- The one-dimensional majorant of the corner weights: `1` on `|a| ≤ 2` and `3 / |a| ^ 3`
+/-- The one-dimensional majorant of the corner weights: $`1` on $`|a| \le 2` and $`3 / |a|^3`
 beyond. -/
 private noncomputable def cornerMajorant (a : ℤ) : ℝ := if |a| ≤ 2 then 1 else 3 / |(a : ℝ)| ^ 3
 
-/-- The majorant `cornerMajorant` is nonnegative. -/
+/-- The majorant {name}`cornerMajorant` is nonnegative. -/
 private theorem cornerMajorant_nonneg (a : ℤ) : 0 ≤ cornerMajorant a := by
   unfold cornerMajorant
   split_ifs <;> positivity
 
-/-- The majorant `cornerMajorant` is even. -/
+/-- The majorant {name}`cornerMajorant` is even. -/
 private theorem cornerMajorant_neg (a : ℤ) : cornerMajorant (-a) = cornerMajorant a := by
   simp [cornerMajorant]
 
-/-- The majorant over `1, …, N - 1` adds up to at most `179 / 72`: `1 + 1 + 1 / 9` on `1, 2, 3`,
-and beyond `3`, `3 / n ^ 3 ≤ 3 / 4 · n ^ (-2)`, whose sum is bounded by `sum_Ioo_inv_sq_le`. -/
+/-- The majorant over $`1, \ldots, N - 1` adds up to at most $`179 / 72`: $`1 + 1 + 1 / 9` on
+$`1, 2, 3`, and beyond $`3`, $`3 / n^3 \le 3 / 4 \cdot n^{-2}`, whose sum is bounded by
+{name}`sum_Ioo_inv_sq_le`. -/
 private theorem sum_Ico_cornerMajorant_le (N : ℕ) :
     ∑ n ∈ Ico 1 N, cornerMajorant n ≤ 179 / 72 := by
   have h_tail (n : ℕ) (hn : n ∈ Ioo 3 (N + 4)) :
@@ -197,7 +216,7 @@ private theorem sum_Ico_cornerMajorant_le (N : ℕ) :
         exact_mod_cast sum_Ioo_inv_sq_le 3 (N + 4)
     _ = 179 / 72 := by norm_num
 
-/-- The majorant over a finite set of positive integers adds up to at most `179 / 72`. -/
+/-- The majorant over a finite set of positive integers adds up to at most $`179 / 72`. -/
 private theorem sum_cornerMajorant_le_of_pos {t : Finset ℤ} (ht : ∀ a ∈ t, 0 < a) :
     ∑ a ∈ t, cornerMajorant a ≤ 179 / 72 := by
   have h_inj : Set.InjOn Int.toNat t := fun a ha b hb h ↦ by
@@ -215,8 +234,8 @@ private theorem sum_cornerMajorant_le_of_pos {t : Finset ℤ} (ht : ∀ a ∈ t,
         omega
     _ ≤ 179 / 72 := sum_Ico_cornerMajorant_le _
 
-/-- The majorant over a finite set of integers adds up to at most `215 / 36`: `1` at `0`, and at
-most `179 / 72` on either side. -/
+/-- The majorant over a finite set of integers adds up to at most $`215 / 36`: $`1` at $`0`, and at
+most $`179 / 72` on either side. -/
 private theorem sum_cornerMajorant_le (t : Finset ℤ) :
     ∑ a ∈ t, cornerMajorant a ≤ 215 / 36 := by
   classical
@@ -236,8 +255,8 @@ private theorem sum_cornerMajorant_le (t : Finset ℤ) :
     omega
   linarith
 
-/-- Away from the origin, the corner weight at `(a / 2, b / 2)` is at most
-`64 / (a ^ 2 + b ^ 2) ^ 3`. -/
+/-- Away from the origin, the corner weight at $`(a / 2, b / 2)` is at most
+$`64 / (a^2 + b^2)^3`. -/
 private theorem inv_max_one_norm_squareCorner_pow_six_le_of_pos {a b : ℤ}
     (hab : 0 < (a : ℝ) ^ 2 + (b : ℝ) ^ 2) :
     (max 1 ‖squareCorner (a, b)‖)⁻¹ ^ 6 ≤ 64 / ((a : ℝ) ^ 2 + (b : ℝ) ^ 2) ^ 3 := by
@@ -256,7 +275,7 @@ private theorem inv_max_one_norm_squareCorner_pow_six_le_of_pos {a b : ℤ}
         field_simp
         ring
 
-/-- If `3 ≤ |c|` and `c ^ 2 ≤ x`, then `64 / x ^ 3 ≤ 3 / |c| ^ 3`. -/
+/-- If $`3 \le |c|` and $`c^2 \le x`, then $`64 / x^3 \le 3 / |c|^3`. -/
 private theorem sixty_four_div_pow_three_le {x c : ℝ} (hc : 3 ≤ |c|) (hx : c ^ 2 ≤ x) :
     64 / x ^ 3 ≤ 3 / |c| ^ 3 := by
   have h_pos : 0 < x := by nlinarith [sq_abs c]
@@ -265,7 +284,8 @@ private theorem sixty_four_div_pow_three_le {x c : ℝ} (hc : 3 ≤ |c|) (hx : c
   rw [div_le_div_iff₀ (pow_pos h_pos 3) (by positivity)]
   nlinarith
 
-/-- The corner weight at `(a / 2, b / 2)` is at most `cornerMajorant a * cornerMajorant b`. -/
+/-- The corner weight at $`(a / 2, b / 2)` is at most {name}`cornerMajorant` of $`a` times
+{name}`cornerMajorant` of $`b`. -/
 private theorem inv_max_one_norm_squareCorner_pow_six_le (m : ℤ × ℤ) :
     (max 1 ‖squareCorner m‖)⁻¹ ^ 6 ≤ cornerMajorant m.1 * cornerMajorant m.2 := by
   obtain ⟨a, b⟩ := m
@@ -298,7 +318,7 @@ private theorem inv_max_one_norm_squareCorner_pow_six_le (m : ℤ × ℤ) :
     rw [div_mul_div_comm, div_le_div_iff₀ (pow_pos h_pos 3) (by positivity)]
     nlinarith
 
-/-- Over any finite set of squares, the corner weights add up to at most `38`. -/
+/-- Over any finite set of squares, the corner weights add up to at most $`38`. -/
 theorem sum_inv_max_one_norm_squareCorner_pow_six_le (s : Finset (ℤ × ℤ)) :
     ∑ m ∈ s, (max 1 ‖squareCorner m‖)⁻¹ ^ 6 ≤ 38 := by
   calc ∑ m ∈ s, (max 1 ‖squareCorner m‖)⁻¹ ^ 6
@@ -318,7 +338,7 @@ theorem sum_inv_max_one_norm_squareCorner_pow_six_le (s : Finset (ℤ × ℤ)) :
 
 end NumberField.FrequencySum
 
-/-! ### Cosets of the ring of integers -/
+/-! # Cosets of the ring of integers -/
 
 namespace NumberField
 
@@ -326,10 +346,12 @@ open FrequencySum
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- **The numbers with a given denominator lie in `N(𝔟)` cosets of the integers.** For a nonzero
-ideal `𝔟` of `𝓞 E`, the numbers `ν` with `𝔟 ≤ 𝔡(ν)`, where `𝔡(ν) = Algebra.denIdeal E ν` is the
-ideal of the integers `a` with `a ν` integral, can be labelled by `Fin (N(𝔟))` so that numbers
-with the same label differ by an element of `𝓞 E`. -/
+/-- *The numbers with a given denominator lie in $`N(\mathfrak{b})` cosets of the integers.* For a
+nonzero ideal {lean}`𝔟` of {lean}`𝓞 E`, the numbers $`\nu` with
+$`\mathfrak{b} \le \mathfrak{d}(\nu)`, where $`\mathfrak{d}(\nu)`, given by
+{name}`Algebra.denIdeal`, is the ideal of the integers $`a` with $`a \nu` integral, can be
+labelled by $`\operatorname{Fin}(N(\mathfrak{b}))` so that numbers with the same label differ by an
+element of {lean}`𝓞 E`. -/
 theorem exists_label_fin_absNorm_of_ne_bot {𝔟 : Ideal (𝓞 E)} (h𝔟 : 𝔟 ≠ ⊥) :
     ∃ label : E → Fin (Ideal.absNorm 𝔟), ∀ ν ν' : E, 𝔟 ≤ Algebra.denIdeal E ν →
       𝔟 ≤ Algebra.denIdeal E ν' → label ν = label ν' →
@@ -373,9 +395,10 @@ theorem exists_label_fin_absNorm_of_ne_bot {𝔟 : Ideal (𝓞 E)} (h𝔟 : 𝔟
   refine ⟨t, mul_left_cancel₀ (show algebraMap (𝓞 E) E a ≠ 0 by simpa using ha_ne) ?_⟩
   rw [mul_comm, ← map_mul, ht, map_sub, hx ν hν, hx ν' hν', mul_sub]
 
-/-- **The weights over one coset of the integers.** Let `X` be a finite set of numbers of `E` any
-two of which differ by an element of `𝓞 E`. Then `∑_{ν ∈ X} ∏_v max (1, v ν) ^ (-6)` is at most
-`(64 · 38) ^ f`, where `f` is the number of infinite places `v` of `E`. -/
+/-- *The weights over one coset of the integers.* Let {lean}`X` be a finite set of numbers of
+{lean}`E` any two of which differ by an element of {lean}`𝓞 E`. Then
+$`\sum_{\nu \in X} \prod_v \max(1, v(\nu))^{-6}` is at most $`(64 \cdot 38)^f`, where $`f` is the
+number of infinite places $`v` of {lean}`E`. -/
 theorem sum_prod_inv_max_one_pow_six_le_of_sub_mem {X : Finset E}
     (hX : ∀ ν ∈ X, ∀ ν' ∈ X, ∃ t : 𝓞 E, algebraMap (𝓞 E) E t = ν - ν') :
     ∑ ν ∈ X, ∏ v : InfinitePlace E, (max 1 (v ν))⁻¹ ^ 6 ≤
@@ -414,9 +437,9 @@ theorem sum_prod_inv_max_one_pow_six_le_of_sub_mem {X : Finset E}
         exact sum_inv_max_one_norm_squareCorner_pow_six_le _
     _ = _ := by simp
 
-/-- The weights of the numbers in a finite set `X` with a given nonzero denominator ideal `𝔟` add
-up to at most `N(𝔟) · (64 · 38) ^ f`, as these numbers lie in at most `N(𝔟)` cosets of the
-integers. -/
+/-- The weights of the numbers in a finite set {lean}`X` with a given nonzero denominator ideal
+{lean}`𝔟` add up to at most $`N(\mathfrak{b}) \cdot (64 \cdot 38)^f`, as these numbers lie in at
+most $`N(\mathfrak{b})` cosets of the integers. -/
 theorem sum_filter_denIdeal_eq_prod_inv_max_one_pow_six_le (X : Finset E) {𝔟 : Ideal (𝓞 E)}
     (h𝔟 : 𝔟 ≠ ⊥) :
     ∑ ν ∈ X with Algebra.denIdeal E ν = 𝔟, ∏ v : InfinitePlace E, (max 1 (v ν))⁻¹ ^ 6 ≤
@@ -434,10 +457,11 @@ theorem sum_filter_denIdeal_eq_prod_inv_max_one_pow_six_le (X : Finset E) {𝔟 
         exact h_label ν ν' hν.2.1.ge hν'.2.1.ge (hν.2.2.trans hν'.2.2.symm)
     _ = _ := by simp
 
-/-- **Sums over frequencies.** Let `E` be a number field with `f` infinite places. For every
-finite set `X ⊆ E`,
-`∑_{ν ∈ X} ∏_v max (1, v ν) ^ (-6) · N(𝔡(ν)) ^ (-3) ≤ (64 · 38 · e ^ 4) ^ f`, where
-`𝔡(ν) = Algebra.denIdeal E ν` is the ideal of the integers `a` with `a ν` integral. -/
+/-- *Sums over frequencies.* Let {lean}`E` be a number field with $`f` infinite places. For every
+finite set $`X \subseteq E`,
+$`\sum_{\nu \in X} \prod_v \max(1, v(\nu))^{-6} \cdot N(\mathfrak{d}(\nu))^{-3} \le (64 \cdot 38 \cdot e^4)^f`,
+where $`\mathfrak{d}(\nu)`, given by {name}`Algebra.denIdeal`, is the ideal of the integers $`a`
+with $`a \nu` integral. -/
 theorem sum_prod_inv_max_one_pow_six_mul_inv_absNorm_denIdeal_pow_three_le (X : Finset E) :
     ∑ ν ∈ X, (∏ v : InfinitePlace E, (max 1 (v ν))⁻¹ ^ 6) *
         (Ideal.absNorm (Algebra.denIdeal (R := 𝓞 E) E ν) : ℝ)⁻¹ ^ 3 ≤
@@ -518,12 +542,12 @@ private theorem frequencyWeight_le [IsTotallyComplex E] {T : Finset (FinitePlace
       exact (min_le_right _ _).trans
         (mul_le_mul_of_nonneg_right (hc v) (by positivity))
 
-/-- The nonzero frequencies integral outside `T`, with inverse local norm to power `k/2`
-and archimedean decay `r^k min(1,r)^6` at `r = (‖cᵥ‖ |y|ᵥ)⁻¹`, have total weight bounded by
-`∏ᵥ xᵥ^k (b B²)^3`. The finite denominator is the product of the finite absolute values clipped
-below at `1`; integrality outside `T` makes this the absolute norm of the denominator ideal.
-Including zero has no effect, since the totalized decay factor is zero there. The required
-bound on `b ^ 3` holds in particular when `b ≥ 1000`. -/
+/-- The nonzero frequencies integral outside {lean}`T`, with inverse local norm to power $`k/2` and
+archimedean decay $`r^k \min(1,r)^6` at $`r = (\|c_v\| \, |y|_v)^{-1}`, have total weight bounded by
+$`\prod_v x_v^k (b B^2)^3`. The finite denominator is the product of the finite absolute values
+clipped below at $`1`; integrality outside {lean}`T` makes this the absolute norm of the denominator
+ideal. Including zero has no effect, since the totalized decay factor is zero there. The required
+bound on $`b^3` holds in particular when $`b \ge 1000`. -/
 theorem sum_prod_inv_pow_mul_min_one_pow_six_mul_prod_inv_rpow_mul_inv_prod_max_one_pow_three_le
     [IsTotallyComplex E] (T : Finset (FinitePlace E)) (X : Finset E)
     (k : ℕ) {c : InfinitePlace E → ℂ} {x : InfinitePlace E → ℝ} {B b : ℝ}

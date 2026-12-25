@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Derivative
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Real associates of cyclotomic derivative values
 
@@ -20,8 +22,8 @@ This lets one replace a cyclotomic generator of a relative different by a real a
 without changing its absolute value at any infinite place. For every order, such a value is
 associated to its complex conjugate.
 
-See also `New.Parameters.exists_unit_mul_relDifferentGen_real` in `grh-lean`
-(commit `72fead1`, `grh/src/New/Derivatives/Field/PrimeDecomposition.lean`).
+See also the external lemma New.Parameters.exists\_unit\_mul\_relDifferentGen\_real in grh-lean
+(commit 72fead1, grh/src/New/Derivatives/Field/PrimeDecomposition.lean).
 -/
 
 public section
@@ -30,7 +32,8 @@ open NumberField NumberField.IsCMField Polynomial
 
 namespace IsPrimitiveRoot
 
-/-- Complex conjugation sends `Φₙ′(ζ)` to `Φₙ′(ζ⁻¹)` at a root of unity `ζ` in a CM field. -/
+/-- Complex conjugation sends $`\Phi_n'(\zeta)` to $`\Phi_n'(\zeta^{-1})` at a root of unity
+{lean}`ζ` in a CM field. -/
 private theorem complexConj_aeval_derivative_cyclotomic {K : Type*} [Field K] [CharZero K]
     [IsCMField K] [Algebra.IsIntegral ℚ K] {n : ℕ} {ζ : K} (hn0 : n ≠ 0) (hζ : ζ ^ n = 1) :
     complexConj K (aeval ζ (cyclotomic n ℤ).derivative) =
@@ -38,7 +41,7 @@ private theorem complexConj_aeval_derivative_cyclotomic {K : Type*} [Field K] [C
   rw [← complexConj_eq_inv_of_pow_eq_one hn0 hζ]
   exact (aeval_algHom_apply ((complexConj K).restrictScalars ℤ) _ _).symm
 
-/-- At a primitive `n`-th root in a CM field, if `4 ∣ n`, the value of `Φₙ′` has an
+/-- At a primitive {lean}`n`-th root in a CM field, if $`4 \mid n`, the value of $`\Phi_n'` has an
 associate fixed by complex conjugation, obtained by multiplication by an integral root of
 unity. -/
 theorem exists_unit_mul_cyclotomic_derivative_real {K : Type*} [Field K] [CharZero K]
@@ -91,8 +94,8 @@ theorem exists_unit_mul_cyclotomic_derivative_real {K : Type*} [Field K] [CharZe
   simp only [one_div]
   linear_combination -i * hrecip
 
-/-- At a primitive `n`-th root `ζ` in the integers of a CM field, the value `Φₙ′(ζ)` is
-associated to its complex conjugate. -/
+/-- At a primitive {lean}`n`-th root {lean}`ζ` in the integers of a CM field, the value
+$`\Phi_n'(\zeta)` is associated to its complex conjugate. -/
 theorem associated_ringOfIntegersComplexConj_aeval_derivative_cyclotomic {K : Type*} [Field K]
     [CharZero K] [IsCMField K] [Algebra.IsIntegral ℚ K] {n : ℕ} {ζ : 𝓞 K}
     (hζ : IsPrimitiveRoot ζ n) :

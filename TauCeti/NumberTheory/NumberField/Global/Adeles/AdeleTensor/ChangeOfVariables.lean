@@ -10,12 +10,15 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Haar
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 
+set_option doc.verso true
+
 /-!
 # Change of variables on adelic vector spaces
 
-For an adelic linear automorphism of `𝔸[K] ⊗[K] V`, the multiplier on the pushforward of
-additive Haar measure is the inverse idele norm of its determinant. This is the intrinsic
-form of the matrix change of variables, e.g. for computing the Fourier transform of a dilation.
+For an adelic linear automorphism of $`\mathbb{A}[K] \otimes_{K} V`, the multiplier on the
+pushforward of additive Haar measure is the inverse idele norm of its determinant. This is the
+intrinsic form of the matrix change of variables, e.g. for computing the Fourier transform of a
+dilation.
 -/
 
 public section

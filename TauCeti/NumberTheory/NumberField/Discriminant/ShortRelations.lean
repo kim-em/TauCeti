@@ -13,67 +13,74 @@ import TauCeti.Algebra.Order.BigOperators.Fin
 import TauCeti.Analysis.Normed.Group.Int
 import TauCeti.NumberTheory.Height.Arakelov.BombieriVaaler
 import TauCeti.NumberTheory.Height.Arakelov.Subspace.Covolume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short integer equations satisfied by a tuple of a number field
 
-Let `K` be a number field of degree `n` and `κ : σ → 𝓞 K` a tuple of algebraic integers, with `σ`
-finite of cardinality `r`, all of house at most `C ≥ 1`. Suppose that every element of `K` is the
-value at `κ` of a rational polynomial of total degree at most `d`. The integer polynomials of total
-degree at most `d` vanishing at `κ` then form, in the coordinates given by their coefficients at
-the `M = (d + r choose r)` monomials of degree at most `d`, a lattice `L` of rank `ℓ = M - n`.
-Its covolume is at most `√((M (C ^ d) ^ 2) ^ n) / √|disc K|`
-(`TauCeti.NumberField.covolume_intLattice_monomialRelations_le`).
+Let $`K` be a number field of degree $`n` and $`\kappa : \sigma \to \mathcal{O} K` a tuple of
+algebraic integers, with $`\sigma` finite of cardinality $`r`, all of house at most $`C \ge 1`.
+Suppose that every element of $`K` is the value at $`\kappa` of a rational polynomial of total
+degree at most $`d`. The integer polynomials of total degree at most $`d` vanishing at $`\kappa`
+then form, in the coordinates given by their coefficients at the $`M = \binom{d + r}{r}` monomials
+of degree at most $`d`, a lattice $`L` of rank $`\mathcal{l} = M - n`. Its covolume is at most
+$`\sqrt{(M (C^d)^2)^n} / \sqrt{|\operatorname{disc} K|}`
+({name}`TauCeti.NumberField.covolume_intLattice_monomialRelations_le`).
 
 Minkowski's second theorem for the sup norm, which by Vaaler's cube-slicing inequality loses no
-constant, gives `ℓ` linearly independent vectors of `L` whose sup norms (largest absolute
-coefficients) have product at most this covolume
-(`Submodule.exists_linearIndependent_intPoints_prod_norm_le`); we order them by sup norm
-(`TauCeti.NumberField.exists_linearIndependent_intPoints_monomialRelations_prod_norm_le`). Every
-nonzero integer vector has sup norm at least `1`, so the `i`-th of them, raised to the power
-`ℓ - i`, is at most the product. Keeping the first `ℓ + 1 - n` of them, for which `ℓ - i ≥ n`,
-gives `ℓ + 1 - n` linearly independent integer polynomials of total degree at most `d` vanishing
-at `κ`, all of whose coefficients have absolute value at most `√M · C ^ d`
-(`TauCeti.NumberField.exists_linearIndependent_aeval_eq_zero_abs_coeff_le`). Integer vectors
-independent over `ℤ` stay independent over `ℂ`, and the complex span of `L` is the space of complex
-polynomials of total degree at most `d` vanishing at every conjugate of `κ`
-(`TauCeti.NumberField.span_intPoints_monomialRelations_eq_ker`), of dimension `ℓ`. So when
-`ℓ + 1 ≥ n` the relations kept span a subspace of codimension `n - 1` in it. Suppose the
-conjugate points of `κ` are well poised in degree `d`. Then this whole space of complex
-relations maps onto the joint gradients at all conjugate points; the relations kept need not,
-but since their span has codimension smaller than `n`, some `r` of them have a common Jacobian
-minor nonzero at every conjugate of `κ`
-(`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`). This gives `r` integer
-equations of total degree at most `d` with coefficients at most `√M · C ^ d`, vanishing at `κ`
-and with Jacobian determinant nonzero at `κ`
-(`TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le`): the equations
-of Couveignes' small model of `K`.
+constant, gives $`\mathcal{l}` linearly independent vectors of $`L` whose sup norms (largest
+absolute coefficients) have product at most this covolume
+({name}`Submodule.exists_linearIndependent_intPoints_prod_norm_le`); we order them by sup norm
+({forward}`TauCeti.NumberField.exists_linearIndependent_intPoints_monomialRelations_prod_norm_le`).
+Every nonzero integer vector has sup norm at least $`1`, so the $`i`-th of them, raised to the power
+$`\mathcal{l} - i`, is at most the product. Keeping the first $`\mathcal{l} + 1 - n` of them, for
+which $`\mathcal{l} - i \ge n`, gives $`\mathcal{l} + 1 - n` linearly independent integer
+polynomials of total degree at most $`d` vanishing at $`\kappa`, all of whose coefficients have
+absolute value at most $`\sqrt{M} \cdot C^d`
+({forward}`TauCeti.NumberField.exists_linearIndependent_aeval_eq_zero_abs_coeff_le`). Integer
+vectors independent over $`\mathbb{Z}` stay independent over $`\mathbb{C}`, and the complex span of
+$`L` is the space of complex polynomials of total degree at most $`d` vanishing at every conjugate
+of $`\kappa` ({name}`TauCeti.NumberField.span_intPoints_monomialRelations_eq_ker`), of dimension
+$`\mathcal{l}`. So when $`\mathcal{l} + 1 \ge n` the relations kept span a subspace of codimension
+$`n - 1` in it. Suppose the conjugate points of $`\kappa` are well poised in degree $`d`. Then this
+whole space of complex relations maps onto the joint gradients at all conjugate points; the
+relations kept need not, but since their span has codimension smaller than $`n`, some $`r` of them
+have a common Jacobian minor nonzero at every conjugate of $`\kappa`
+({name}`TauCeti.NumberField.exists_aeval_jacobian_comp_ne_zero_of_wellPoised`). This gives $`r`
+integer equations of total degree at most $`d` with coefficients at most $`\sqrt{M} \cdot C^d`,
+vanishing at $`\kappa` and with Jacobian determinant nonzero at $`\kappa`
+({forward}`TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le`): the
+equations of Couveignes' small model of $`K`.
 
 Couveignes measures the relations with the Euclidean norm of their coefficients and obtains the
-coefficient bound `ℓ ^ (ℓ / (2n)) · √M · C ^ d`; the sup-norm form of Minkowski's second theorem
-removes the factor `ℓ ^ (ℓ / (2n))`.
+coefficient bound $`\mathcal{l}^{\mathcal{l} / (2n)} \cdot \sqrt{M} \cdot C^d`; the sup-norm form of
+Minkowski's second theorem removes the factor $`\mathcal{l}^{\mathcal{l} / (2n)}`.
 
-For example, for `κ = √5` in `ℚ(√5)` and `d = 2`, `M = 3` and `ℓ = 1`, and `ℓ + 1 - n = 0`: no
-relation is kept. For `d = 3` the lattice `L` has rank `2`, and one relation is kept, with
-coefficients at most `2 · 5 ^ (3 / 2)`; `X ^ 2 - 5` is such a relation.
+For example, for $`\kappa = \sqrt{5}` in $`\mathbb{Q}(\sqrt{5})` and $`d = 2`, $`M = 3` and
+$`\mathcal{l} = 1`, and $`\mathcal{l} + 1 - n = 0`: no relation is kept. For $`d = 3` the lattice
+$`L` has rank $`2`, and one relation is kept, with coefficients at most $`2 \cdot 5^{3 / 2}`;
+$`X^2 - 5` is such a relation.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_linearIndependent_intPoints_monomialRelations_prod_norm_le`: `ℓ`
-  linearly independent integer relations of total degree at most `d`, in coefficient coordinates,
-  ordered by sup norm, with product of sup norms at most `√((M (C ^ d) ^ 2) ^ n) / √|disc K|`.
-* `TauCeti.NumberField.exists_linearIndependent_aeval_eq_zero_abs_coeff_le`: `ℓ + 1 - n`
-  linearly independent integer polynomials of total degree at most `d` vanishing at `κ`, with
-  coefficients at most `√M · C ^ d` in absolute value.
-* `TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le`: when the
-  conjugate points of `κ` are well poised in degree `d`, `r` such integer polynomials, with
-  Jacobian determinant nonzero at `κ`.
+* {forward}`TauCeti.NumberField.exists_linearIndependent_intPoints_monomialRelations_prod_norm_le`:
+  $`\mathcal{l}` linearly independent integer relations of total degree at most $`d`, in coefficient
+  coordinates, ordered by sup norm, with product of sup norms at most
+  $`\sqrt{(M (C^d)^2)^n} / \sqrt{|\operatorname{disc} K|}`.
+* {forward}`TauCeti.NumberField.exists_linearIndependent_aeval_eq_zero_abs_coeff_le`:
+  $`\mathcal{l} + 1 - n` linearly independent integer polynomials of total degree at most $`d`
+  vanishing at $`\kappa`, with coefficients at most $`\sqrt{M} \cdot C^d` in absolute value.
+* {forward}`TauCeti.NumberField.exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le`: when the
+  conjugate points of $`\kappa` are well poised in degree $`d`, $`r` such integer polynomials, with
+  Jacobian determinant nonzero at $`\kappa`.
 
 ## References
 
-* J.-M. Couveignes, *Enumerating number fields*, Ann. of Math. 192 (2020), 487–497, §3,
+* J.-M. Couveignes, _Enumerating number fields_, Ann. of Math. 192 (2020), 487–497, §3,
   pp. 494–495.
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32.
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32.
 -/
 
 public section
@@ -85,13 +92,14 @@ namespace TauCeti.NumberField
 variable {K : Type*} [Field K] [NumberField K] {σ : Type*} [Fintype σ] [DecidableEq σ]
   {κ : σ → 𝓞 K} {d : ℕ} {C : ℝ}
 
-/-- **Independent short relations.** Let `κ` be a tuple of algebraic integers of house at most
-`C ≥ 1` such that every element of `K` is the value at `κ` of a rational polynomial of total degree
-at most `d`, and let `M = (d + |σ| choose |σ|)`. Then there are `M - [K : ℚ]` linearly independent
-coefficient vectors of integer polynomials of total degree at most `d` vanishing at `κ`, with
-nondecreasing sup norms (largest absolute coefficient) whose product is at most
-`√((M (C ^ d) ^ 2) ^ [K : ℚ]) / √|disc K|`. They need not form a `ℤ`-basis of the lattice of all
-such relations. -/
+/-- *Independent short relations.* Let {lean}`κ` be a tuple of algebraic integers of house at most
+$`C \ge 1` such that every element of {lean}`K` is the value at {lean}`κ` of a rational polynomial
+of total degree at most {lean}`d`, and let $`M = \binom{d + |\sigma|}{|\sigma|}`. Then there are
+$`M - [K : \mathbb{Q}]` linearly independent coefficient vectors of integer polynomials of total
+degree at most {lean}`d` vanishing at {lean}`κ`, with nondecreasing sup norms (largest absolute
+coefficient) whose product is at most
+$`\sqrt{(M (C^d)^2)^{[K : \mathbb{Q}]}} / \sqrt{|\operatorname{disc} K|}`. They need not form a
+$`\mathbb{Z}`-basis of the lattice of all such relations. -/
 theorem exists_linearIndependent_intPoints_monomialRelations_prod_norm_le (hC : 1 ≤ C)
     (hκ : ∀ j, house (κ j : K) ≤ C)
     (h : (restrictTotalDegree σ ℚ d).map (aeval fun j ↦ (κ j : K)).toLinearMap = ⊤) :
@@ -117,11 +125,13 @@ theorem exists_linearIndependent_intPoints_monomialRelations_prod_norm_le (hC : 
     _ ≤ _ := covolume_intLattice_monomialRelations_le hC hκ h
 
 omit [DecidableEq σ] in
-/-- **Short equations for a tuple of a number field** (Couveignes). Let `κ` be a tuple of
-algebraic integers of house at most `C ≥ 1` such that every element of `K` is the value at `κ` of a
-rational polynomial of total degree at most `d`. Put `n = [K : ℚ]`, `M = (d + |σ| choose |σ|)` and
-`ℓ = M - n`. Then there are `ℓ + 1 - n` linearly independent integer polynomials of total degree at
-most `d` vanishing at `κ`, all of whose coefficients have absolute value at most `√M * C ^ d`. -/
+/-- *Short equations for a tuple of a number field* (Couveignes). Let {lean}`κ` be a tuple of
+algebraic integers of house at most $`C \ge 1` such that every element of {lean}`K` is the value at
+{lean}`κ` of a rational polynomial of total degree at most {lean}`d`. Put $`n = [K : \mathbb{Q}]`,
+$`M = \binom{d + |\sigma|}{|\sigma|}` and $`\mathcal{l} = M - n`. Then there are
+$`\mathcal{l} + 1 - n` linearly independent integer polynomials of total degree at most {lean}`d`
+vanishing at {lean}`κ`, all of whose coefficients have absolute value at most $`\sqrt{M} \cdot C^d`.
+-/
 theorem exists_linearIndependent_aeval_eq_zero_abs_coeff_le (hC : 1 ≤ C)
     (hκ : ∀ j, house (κ j : K) ≤ C)
     (h : (restrictTotalDegree σ ℚ d).map (aeval fun j ↦ (κ j : K)).toLinearMap = ⊤) :
@@ -173,14 +183,15 @@ theorem exists_linearIndependent_aeval_eq_zero_abs_coeff_le (hC : 1 ≤ C)
         abs_zero]
       exact hB
 
-/-- **Short equations with a nonzero Jacobian** (Couveignes). Let `κ` be a tuple of algebraic
-integers of house at most `C ≥ 1`, indexed by a finite type `σ`, whose conjugate points
-`(τ (κ j))_j`, `τ : K →+* ℂ`, are well poised in degree `d`: values and first partial derivatives at
-them can be prescribed by complex polynomials of total degree at most `d`. Then there are `|σ|`
-integer polynomials `E j` in the variables `σ`, of total degree at most `d` and with all
-coefficients at most `√M * C ^ d` in absolute value, where `M = (d + |σ| choose |σ|)`, which vanish
-at `κ` and whose Jacobian determinant `det (∂(E i)/∂X_j)` is nonzero at `κ`. Its image under every
-embedding `K →+* ℂ` is then nonzero too. -/
+/-- *Short equations with a nonzero Jacobian* (Couveignes). Let {lean}`κ` be a tuple of algebraic
+integers of house at most $`C \ge 1`, indexed by a finite type {lean}`σ`, whose conjugate points
+$`(\tau (\kappa j))_j`, $`\tau` in {lean}`K →+* ℂ`, are well poised in degree {lean}`d`: values and
+first partial derivatives at them can be prescribed by complex polynomials of total degree at most
+{lean}`d`. Then there are $`|\sigma|` integer polynomials $`E(j)` in the variables {lean}`σ`, of
+total degree at most {lean}`d` and with all coefficients at most $`\sqrt{M} \cdot C^d` in absolute
+value, where $`M = \binom{d + |\sigma|}{|\sigma|}`, which vanish at {lean}`κ` and whose Jacobian
+determinant $`\det (\partial(E i)/\partial X_j)` is nonzero at {lean}`κ`. Its image under every
+embedding {lean}`K →+* ℂ` is then nonzero too. -/
 theorem exists_aeval_eq_zero_aeval_jacobian_ne_zero_abs_coeff_le (hC : 1 ≤ C)
     (hκ : ∀ j, house (κ j : K) ≤ C) (h : WellPoised (fun (τ : K →+* ℂ) j ↦ τ (κ j : K)) d) :
     ∃ E : σ → MvPolynomial σ ℤ,

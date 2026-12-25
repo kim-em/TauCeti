@@ -8,45 +8,59 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AdeleTensor.Place
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.AdeleTensor.SchwartzBruhat
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Places
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fourier transform of products over the places on `V_𝔸`
+# The Fourier transform of products over the places on $`V_{\mathbb{A}}`
 
-Let `K` be a number field and `V_𝔸 = 𝔸_K ⊗[K] V` an adelic vector space with a nondegenerate
-bilinear form `B`, a basis `b` of `V` and its `B`-dual basis `c`, indexed by a finite type `ι`. For
-a Schwartz function `φ` on `K_∞^ι` and local functions `f_v : K_v^ι → ℂ` with `f_v = 1_{𝒪_v^ι}` for
-all but finitely many finite places `v`, the transform for `ψ (B_𝔸 (·, ·))` and the self-dual
-measure takes `φ ⊗ ∏ᶠ v, f_v` read in the coordinates of `c` to
-`mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v` read in the coordinates of `b`
-(`fourierIntegral_baseChange_adelePiTensor_finprod`), where `𝓕_v` is the self-dual transform on
-`K_v^ι` (`adicCompletionPiSelfDualFourier`). This combines the statement on `𝔸_K^ι`
-(`adelePiFourier_adelePiTensor_finprod`) with the comparison of the two transforms
-(`fourierIntegral_baseChange_eq_adelePiFourier`).
+Let $`K` be a number field and $`V_{\mathbb{A}} = \mathbb{A}_K \otimes_{K} V` an adelic vector space
+with a nondegenerate bilinear form $`B`, a basis $`b` of $`V` and its $`B`-dual basis $`c`, indexed
+by a finite type $`\iota`. For a Schwartz function $`\varphi` on $`K_{\infty}^{\iota}` and local
+functions $`f_v : K_v^{\iota} \to \mathbb{C}` with $`f_v = 1_{\mathcal{O}_v^{\iota}}` for all but
+finitely many finite places $`v`, the transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the
+self-dual measure takes $`\varphi \otimes \prod_{v} f_v` read in the coordinates of $`c` to
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod_{v} \mathcal{F}_v f_v` read in the
+coordinates of $`b`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_baseChange_adelePiTensor_finprod)}`fourierIntegral_baseChange_adelePiTensor_finprod`),
+where $`\mathcal{F}_v` is the self-dual transform on $`K_v^{\iota}`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adicCompletionPiSelfDualFourier`). This combines
+the statement on $`\mathbb{A}_K^{\iota}`
+({name (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_finprod)}`adelePiFourier_adelePiTensor_finprod`)
+with the comparison of the two transforms
+({name (full := TauCeti.GlobalNumberFields.fourierIntegral_baseChange_eq_adelePiFourier)}`fourierIntegral_baseChange_eq_adelePiFourier`).
 
-The same statement holds with intrinsic local factors. The component `x_v ∈ K_v ⊗[K] V` of
-`x ∈ V_𝔸` at a finite place `v` is `adeleTensorProj K V v x`, and its coordinates in `b_v` are the
-`v`-components of the coordinates of `x` in `b_𝔸` (`repr_baseChange_adeleTensorProj`, in
-`TauCeti.NumberTheory.NumberField.Global.Adeles.AdeleTensor.Place`). For
-`f_v : K_v ⊗[K] V → ℂ` equal to the indicator of the `𝒪_v`-span of `c` for all but finitely many
-`v`, the transform of `x ↦ φ (c-coordinates of x_∞) · ∏ᶠ v, f_v (x_v)` is
-`y ↦ (∏ᶠ v, |det G_b|_v^(1/2)) · mixedPiFourier K ι φ (b-coordinates of y_∞) · ∏ᶠ v, 𝓕_v f_v (y_v)`,
-with `G_b` the Gram matrix of `B` in `b` and `𝓕_v` the self-dual transform on `K_v ⊗[K] V` for
-`ψ_v (B_v (·, ·))` (`adicCompletionTensorSelfDualFourier`)
-(`fourierIntegral_baseChange_finprod_adeleTensorProj`). The local factors are compared with the
-coordinate ones by `adicCompletionTensorSelfDualFourier_comp_equivFun_symm`.
+The same statement holds with intrinsic local factors. The component $`x_v \in K_v \otimes_{K} V` of
+$`x \in V_{\mathbb{A}}` at a finite place $`v` is $`\operatorname{adeleTensorProj}(K, V, v, x)`, and
+its coordinates in $`b_v` are the $`v`-components of the coordinates of $`x` in $`b_{\mathbb{A}}`
+({name (full := TauCeti.GlobalNumberFields.repr_baseChange_adeleTensorProj)}`repr_baseChange_adeleTensorProj`,
+in {module}`TauCeti.NumberTheory.NumberField.Global.Adeles.AdeleTensor.Place`). For
+$`f_v : K_v \otimes_{K} V \to \mathbb{C}` equal to the indicator of the $`\mathcal{O}_v`-span of
+$`c` for all but finitely many $`v`, the transform of
+$`x \mapsto \varphi(c\text{-coordinates of } x_{\infty}) \cdot \prod_{v} f_v(x_v)` is
+$`y \mapsto \left(\prod_{v} |\det G_b|_v^{1/2}\right) \cdot \operatorname{mixedPiFourier}(K, \iota, \varphi)(b\text{-coordinates of } y_{\infty}) \cdot \prod_{v} \mathcal{F}_v f_v(y_v)`,
+with $`G_b` the Gram matrix of $`B` in $`b` and $`\mathcal{F}_v` the self-dual transform on
+$`K_v \otimes_{K} V` for $`\psi_v (B_v (\cdot, \cdot))`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adicCompletionTensorSelfDualFourier`)
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_baseChange_finprod_adeleTensorProj)}`fourierIntegral_baseChange_finprod_adeleTensorProj`).
+The local factors are compared with the coordinate ones by
+{name (full := TauCeti.GlobalNumberFields.adicCompletionTensorSelfDualFourier_comp_equivFun_symm)}`adicCompletionTensorSelfDualFourier_comp_equivFun_symm`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.fourierIntegral_baseChange_adelePiTensor_finprod`: the transform on
-  `V_𝔸` of a product over all places, in the coordinates of a basis and its dual basis.
-* `TauCeti.GlobalNumberFields.fourierIntegral_baseChange_finprod_adeleTensorProj`: the transform on
-  `V_𝔸` of a product over all places with local factors on `K_v ⊗[K] V`.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_baseChange_adelePiTensor_finprod`: the
+  transform on $`V_{\mathbb{A}}` of a product over all places, in the coordinates of a basis and its
+  dual basis.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_baseChange_finprod_adeleTensorProj`: the
+  transform on $`V_{\mathbb{A}}` of a product over all places with local factors on
+  $`K_v \otimes_{K} V`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -65,9 +79,10 @@ local notation "eMixed" => InfiniteAdeleRing.continuousAddEquivMixedSpace K
 
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- **Local factors at almost all places in coordinates**: if `f_v` is the indicator of the
-`𝒪_v`-span of the basis `c_v` of `K_v ⊗[K] V` for all but finitely many `v`, then `f_v` read in the
-coordinates of `c_v` is the indicator of `𝒪_v^ι` for all but finitely many `v`. -/
+/-- *Local factors at almost all places in coordinates*: if $`f_v` is the indicator of the
+$`\mathcal{O}_v`-span of the basis $`c_v` of $`K_v \otimes_{K} V` for all but finitely many $`v`,
+then $`f_v` read in the coordinates of $`c_v` is the indicator of $`\mathcal{O}_v^{\iota}` for all
+but finitely many $`v`. -/
 theorem eventually_comp_equivFun_symm_eq_indicator {κ : Type*} [Finite κ] (c : Basis κ K V)
     {f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K ⊗[K] V → ℂ}
     (hf : ∀ᶠ v in cofinite, f v = ((c.baseChange (v.adicCompletion K)).equivFun.symm ''
@@ -82,10 +97,11 @@ theorem eventually_comp_equivFun_symm_eq_indicator {κ : Type*} [Finite κ] (c :
 variable [FiniteDimensional K V] {B : LinearMap.BilinForm K V}
 
 open scoped Classical in
-/-- **The local factor at `y_v` in coordinates**: for a nondegenerate `B`, a basis `b` of `V` and
-its `B`-dual basis `c`, the self-dual transform on `K_v^ι` of `f` read in the coordinates of `c`,
-at the `v`-components of the `b_𝔸`-coordinates of `y ∈ V_𝔸`, is `|det G_b|_v^(1/2)` times the
-self-dual transform of `f` on `K_v ⊗[K] V` at `y_v`. -/
+/-- *The local factor at $`y_v` in coordinates*: for a nondegenerate {lean}`B`, a basis {lean}`b` of
+{lean}`V` and its {lean}`B`-dual basis $`c`, the self-dual transform on $`K_v^{\iota}` of {lean}`f`
+read in the coordinates of $`c`, at the {lean}`v`-components of the $`b_{\mathbb{A}}`-coordinates of
+$`y \in V_{\mathbb{A}}`, is $`|\det G_b|_v^{1/2}` times the self-dual transform of {lean}`f` on
+$`K_v \otimes_{K} V` at $`y_v`. -/
 private theorem adicCompletionPiSelfDualFourier_comp_equivFun_symm_adeleTensorProj
     (hB : B.Nondegenerate) (b : Basis ι K V) (v : HeightOneSpectrum (𝓞 K))
     [TopologicalSpace (v.adicCompletion K ⊗[K] V)]
@@ -109,10 +125,11 @@ private theorem adicCompletionPiSelfDualFourier_comp_equivFun_symm_adeleTensorPr
   field_simp [Complex.ofReal_ne_zero.2 hr]
 
 open scoped Classical in
-/-- **The intrinsic local transforms at `y_v` are almost all `1`**: for a nondegenerate `B`, a
-basis `b` of `V` with `B`-dual basis `c`, `f_v` the indicator of the `𝒪_v`-span of `c` for all but
-finitely many `v`, and `y ∈ V_𝔸`, the values `𝓕_v f_v (y_v)` of the self-dual transforms on
-`K_v ⊗[K] V` are `1` for all but finitely many `v`. -/
+/-- *The intrinsic local transforms at $`y_v` are almost all $`1`*: for a nondegenerate {lean}`B`, a
+basis {lean}`b` of {lean}`V` with {lean}`B`-dual basis $`c`, $`f_v` the indicator of the
+$`\mathcal{O}_v`-span of $`c` for all but finitely many $`v`, and $`y \in V_{\mathbb{A}}`, the
+values $`\mathcal{F}_v f_v (y_v)` of the self-dual transforms on $`K_v \otimes_{K} V` are $`1` for
+all but finitely many $`v`. -/
 theorem hasFiniteMulSupport_adicCompletionTensorSelfDualFourier_adeleTensorProj
     [∀ v : HeightOneSpectrum (𝓞 K), TopologicalSpace (v.adicCompletion K ⊗[K] V)]
     [∀ v : HeightOneSpectrum (𝓞 K),
@@ -142,12 +159,14 @@ variable [TopologicalSpace (𝔸[K] ⊗[K] V)] [IsModuleTopology 𝔸[K] (𝔸[K
   [MeasurableSpace (𝔸[K] ⊗[K] V)] [BorelSpace (𝔸[K] ⊗[K] V)]
 
 open scoped Classical in
-/-- **The transform on `V_𝔸` of a product over all places.** Let `B` be a nondegenerate bilinear
-form on `V`, `b` a basis of `V` and `c` its `B`-dual basis. For a Schwartz function `φ` on `K_∞^ι`
-and `f_v : K_v^ι → ℂ` with `f_v = 1_{𝒪_v^ι}` for all but finitely many finite places `v`, the
-transform for `ψ (B_𝔸 (·, ·))` and the self-dual measure of `φ ⊗ ∏ᶠ v, f_v` read in the coordinates
-of `c` is `mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v` read in the coordinates of `b`, where `𝓕_v` is the
-self-dual transform on `K_v^ι`. -/
+/-- *The transform on $`V_{\mathbb{A}}` of a product over all places.* Let {lean}`B` be a
+nondegenerate bilinear form on {lean}`V`, {lean}`b` a basis of {lean}`V` and $`c` its {lean}`B`-dual
+basis. For a Schwartz function {lean}`φ` on $`K_{\infty}^{\iota}` and
+$`f_v : K_v^{\iota} \to \mathbb{C}` with $`f_v = 1_{\mathcal{O}_v^{\iota}}` for all but finitely
+many finite places $`v`, the transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the self-dual
+measure of $`\varphi \otimes \prod_{v} f_v` read in the coordinates of $`c` is
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod_{v} \mathcal{F}_v f_v` read in the
+coordinates of {lean}`b`, where $`\mathcal{F}_v` is the self-dual transform on $`K_v^{\iota}`. -/
 theorem fourierIntegral_baseChange_adelePiTensor_finprod (hB : B.Nondegenerate) (b : Basis ι K V)
     (φ : 𝓢(ι → mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), (ι → v.adicCompletion K) → ℂ}
@@ -167,14 +186,16 @@ theorem fourierIntegral_baseChange_adelePiTensor_finprod (hB : B.Nondegenerate) 
   rw [comp_apply, comp_apply, LinearEquiv.apply_symm_apply]
 
 open scoped Classical in
-/-- **The transform on `V_𝔸` of a product of local factors on `K_v ⊗[K] V`.** Let `B` be a
-nondegenerate bilinear form on `V`, `b` a basis of `V`, `c` its `B`-dual basis and `G_b` the Gram
-matrix of `B` in `b`. Let `φ` be a Schwartz function on `K_∞^ι` and `f_v : K_v ⊗[K] V → ℂ` with
-`f_v` the indicator of the `𝒪_v`-span of `c` for all but finitely many finite places `v`. Then the
-transform for `ψ (B_𝔸 (·, ·))` and the self-dual measure of
-`x ↦ φ (c-coordinates of x_∞) · ∏ᶠ v, f_v (x_v)` is
-`y ↦ (∏ᶠ v, |det G_b|_v^(1/2)) · mixedPiFourier K ι φ (b-coordinates of y_∞) · ∏ᶠ v, 𝓕_v f_v (y_v)`,
-where `𝓕_v` is the self-dual transform on `K_v ⊗[K] V` for `ψ_v (B_v (·, ·))`. -/
+/-- *The transform on $`V_{\mathbb{A}}` of a product of local factors on $`K_v \otimes_{K} V`.* Let
+{lean}`B` be a nondegenerate bilinear form on {lean}`V`, {lean}`b` a basis of {lean}`V`, $`c` its
+{lean}`B`-dual basis and $`G_b` the Gram matrix of {lean}`B` in {lean}`b`. Let {lean}`φ` be a
+Schwartz function on $`K_{\infty}^{\iota}` and $`f_v : K_v \otimes_{K} V \to \mathbb{C}` with $`f_v`
+the indicator of the $`\mathcal{O}_v`-span of $`c` for all but finitely many finite places $`v`.
+Then the transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the self-dual measure of
+$`x \mapsto \varphi(c\text{-coordinates of } x_{\infty}) \cdot \prod_{v} f_v(x_v)` is
+$`y \mapsto \left(\prod_{v} |\det G_b|_v^{1/2}\right) \cdot \operatorname{mixedPiFourier}(K, \iota, \varphi)(b\text{-coordinates of } y_{\infty}) \cdot \prod_{v} \mathcal{F}_v f_v(y_v)`,
+where $`\mathcal{F}_v` is the self-dual transform on $`K_v \otimes_{K} V` for
+$`\psi_v (B_v (\cdot, \cdot))`. -/
 theorem fourierIntegral_baseChange_finprod_adeleTensorProj
     [∀ v : HeightOneSpectrum (𝓞 K), TopologicalSpace (v.adicCompletion K ⊗[K] V)]
     [∀ v : HeightOneSpectrum (𝓞 K),

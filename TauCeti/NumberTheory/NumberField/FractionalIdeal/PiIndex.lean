@@ -10,11 +10,13 @@ import TauCeti.Algebra.Module.Lattice
 import TauCeti.Algebra.Module.Submodule.Pi
 import TauCeti.GroupTheory.Index.Pi
 
+set_option doc.verso true
+
 /-!
 # Indices of products of fractional ideals
 
-The index of `Jⁿ` in `Iⁿ` for invertible fractional ideals `J ≤ I` of a number field is the
-`n`-th power of the ratio of their absolute norms. This computes a quotient of submodules of
+The index of $`J^n` in $`I^n` for invertible fractional ideals $`J \le I` of a number field is the
+$`n`-th power of the ratio of their absolute norms. This computes a quotient of submodules of
 the product of the fields, without choosing ideal bases or passing to the mixed embedding.
 -/
 
@@ -25,8 +27,8 @@ open scoped nonZeroDivisors
 
 namespace TauCeti
 
-/-- The order of `Iⁿ / Jⁿ`, for invertible fractional ideals `J ≤ I`, is the `n`-th power of
-`absNorm J / absNorm I`. -/
+/-- The order of $`I^n / J^n`, for invertible fractional ideals $`J \le I`, is the $`n`-th power of
+$`\operatorname{absNorm}(J) / \operatorname{absNorm}(I)`. -/
 theorem natCard_quotient_pi_submoduleOf {E : Type*} [Field E] [NumberField E]
     (ι : Type*) [Fintype ι] {I J : (FractionalIdeal (𝓞 E)⁰ E)ˣ}
     (hJI : (J : FractionalIdeal (𝓞 E)⁰ E) ≤ I) :

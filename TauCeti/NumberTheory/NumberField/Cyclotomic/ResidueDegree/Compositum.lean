@@ -8,22 +8,28 @@ module
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.ResidueDegree.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Residue degrees after adjoining roots of unity
 
-In a tower of number fields `K ⊆ L ⊆ L(μₘ)`, let `𝔭` be a prime of `K` away from `m`.
-If a prime of `L` above `𝔭` has residue degree `f`, the relative Frobenius after adjoining
-`μₘ` acts by the `N(𝔭)^f`-power map. Consequently the residue degree over `K` is
-`lcm(f, ordₘ(N(𝔭)))`. The step `L/K` need not be Galois or unramified.
+In a tower of number fields $`K \subseteq L \subseteq L(\mu_m)`, let $`\mathfrak{p}` be a prime of
+$`K` away from $`m`. If a prime of $`L` above $`\mathfrak{p}` has residue degree $`f`, the relative
+Frobenius after adjoining $`\mu_m` acts by the $`N(\mathfrak{p})^f`-power map. Consequently the
+residue degree over $`K` is $`\operatorname{lcm}(f, \operatorname{ord}_m(N(\mathfrak{p})))`. The
+step $`L/K` need not be Galois or unramified.
 
 For the cyclotomic extension of a quadratic field, this gives the norm of a prime over an
-inert rational prime `p` in terms of the order of `−p` modulo `m`.
+inert rational prime $`p` in terms of the order of $`-p` modulo $`m`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §§9–10.
-* The inert-prime norm normalization in `New.Parameters.q_eq_pow_lcm_of_inert`,
-  lsernau/grh-lean, `grh/src/New/Derivatives/Field/PrimeDecomposition.lean` (commit `72fead1`).
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §§9–10.
+* The inert-prime norm normalization in the source's
+  [inert-prime lemma][PrimeDecomposition-844], lsernau/grh-lean,
+  grh/src/New/Derivatives/Field/PrimeDecomposition.lean (commit 72fead1).
+
+[PrimeDecomposition-844]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L844
 -/
 
 public section
@@ -36,9 +42,9 @@ namespace Ideal
 variable {K L M : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Field M] [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
-/-- The residue degree over `K` after adjoining the `m`-th roots of unity to `L` is the least
-common multiple of the residue degree in `L/K` and the order of the base prime's norm modulo
-`m`, provided the base prime does not divide `m`. -/
+/-- The residue degree over {lean}`K` after adjoining the {lean}`m`-th roots of unity to {lean}`L`
+is the least common multiple of the residue degree in $`L/K` and the order of the base prime's norm
+modulo {lean}`m`, provided the base prime does not divide {lean}`m`. -/
 theorem inertiaDeg_eq_lcm_of_isCyclotomicExtension {m : ℕ} [IsCyclotomicExtension {m} L M]
     (Q : Ideal (𝓞 M)) [Q.IsPrime] (𝔭 : HeightOneSpectrum (𝓞 K)) [Q.LiesOver 𝔭.asIdeal]
     (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal) :
@@ -78,9 +84,9 @@ section Rational
 variable {F E : Type*} [Field F] [NumberField F] [Field E] [Algebra F E]
   {m p : ℕ} [IsCyclotomicExtension {m} F E]
 
-/-- Over a rational prime `p` coprime to `m`, the residue degree after adjoining the `m`-th
-roots of unity is the least common multiple of the degree in the original field and the
-order of `p` modulo `m`. -/
+/-- Over a rational prime {lean}`p` coprime to {lean}`m`, the residue degree after adjoining the
+{lean}`m`-th roots of unity is the least common multiple of the degree in the original field and the
+order of {lean}`p` modulo {lean}`m`. -/
 theorem inertiaDeg_eq_lcm_of_isCyclotomicExtension_rat
     (Q : Ideal (𝓞 E)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
     (hp : p.Prime) (hpm : p.Coprime m) :
@@ -96,9 +102,9 @@ theorem inertiaDeg_eq_lcm_of_isCyclotomicExtension_rat
   simpa only [inertiaDeg_ringOfIntegers_rat_eq_int, hv] using
     (Q.inertiaDeg_eq_lcm_of_isCyclotomicExtension (L := F) v hm)
 
-/-- If the prime below `Q` has residue degree two over `p`, as for an inert prime in a
-quadratic field, the norm of `Q` is `p ^ lcm(2, ordₘ(−p))` after adjoining the `m`-th roots
-of unity, for `p` coprime to `m`. -/
+/-- If the prime below {lean}`Q` has residue degree two over {lean}`p`, as for an inert prime in a
+quadratic field, the norm of {lean}`Q` is $`p^{\operatorname{lcm}(2, \operatorname{ord}_m(-p))}`
+after adjoining the {lean}`m`-th roots of unity, for {lean}`p` coprime to {lean}`m`. -/
 theorem absNorm_eq_pow_lcm_orderOf_neg_of_inertiaDeg_eq_two [NumberField E]
     (Q : Ideal (𝓞 E)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
     (hp : p.Prime) (hpm : p.Coprime m) (hf : (Q.under (𝓞 F)).inertiaDeg ℤ = 2) :

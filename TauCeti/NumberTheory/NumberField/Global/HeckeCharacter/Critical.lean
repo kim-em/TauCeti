@@ -10,17 +10,19 @@ public import TauCeti.NumberTheory.NumberField.Global.InfinityType.Admissible
 
 import TauCeti.RingTheory.FractionalIdeal.Operations
 
+set_option doc.verso true
+
 /-!
 # Critical Hecke characters
 
-An algebraic Hecke character `χ` is critical when the negative support of its **ideal**
+An algebraic Hecke character $`\chi` is critical when the negative support of its *ideal*
 exponent is a CM type. The exponent is automatically trivial on the units congruent to
 one modulo the finite conductor. This gives the precise group of units for forming
-orbit sums with the critical indices of `χ`.
+orbit sums with the critical indices of $`\chi`.
 
 We identify the CM type of a critical character, show that it is induced from the
 maximal CM subfield, and compute the character on principal ray ideals as the quotient
-of the two monomials with indices `β` and `α`. Finite-order twists preserve criticality
+of the two monomials with indices $`\beta` and $`\alpha`. Finite-order twists preserve criticality
 even though they can change the conductor.
 
 ## References
@@ -113,7 +115,7 @@ theorem IsCritical.exists_induced_eq_criticalCMType (h : χ.IsCritical) :
       ⟨_, (idealInfinityType_mem_criticalTypesFor_iff h).mpr rfl⟩
 
 /-- At a generator congruent to one modulo the conductor, the ideal character is
-`x^(β - α)` in the critical indices for `Φ`. -/
+$`x^{\beta - \alpha}` in the critical indices for {lean}`Φ`. -/
 theorem coe_idealCharacter_apply_toPrincipalIdeal_of_isCriticalFor (hχ : χ.IsAlgebraic)
     {Φ : CMType K} [Fintype Φ] [Fintype ↥(star Φ)]
     (hc : (χ.idealInfinityType hχ).IsCriticalFor Φ) (x : Kˣ)

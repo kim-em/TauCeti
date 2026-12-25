@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewHe
 public import TauCeti.NumberTheory.NumberField.Discriminant.TraceDual.Pairing
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
 
+set_option doc.verso true
+
 /-!
 # The trace dual of a Hermitian lattice
 
@@ -18,8 +20,8 @@ trace dual is the codifferent times the original lattice. This identifies the la
 first minimum controls the last minimum of the original lattice by Euclidean transference.
 
 The codifferent criterion for individual pairings is
-`LinearMap.forall_trace_apply_mem_range_iff`. The formula is also used in the short-basis argument
-of [lsernau/grh-lean, `FirstMinimumShortBases.lean`][short-proof].
+{name}`LinearMap.forall_trace_apply_mem_range_iff`. The formula is also used in the short-basis
+argument of [lsernau/grh-lean, `FirstMinimumShortBases.lean`][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
 -/
@@ -91,8 +93,8 @@ variable {K V : Type*} [Field K] [NumberField K]
   [Module ℚ V] [IsScalarTower ℚ K V] {σ : K ≃ₐ[ℚ] K} {ε : ℤˣ}
 
 /-- The integral dual for the rational trace form of a signed Hermitian pairing is its
-Hermitian dual multiplied by the inverse different. The equality is of `ℤ`-submodules of
-`V`. -/
+Hermitian dual multiplied by the inverse different. The equality is of $`\mathbb{Z}`-submodules of
+{lean}`V`. -/
 theorem dualSubmodule_traceForm_trace_eq_inv_differentIdeal_smul_dualSubmodule
     (H : SignedHermitianSpace K V σ.toRingHom ε) (L : Submodule (𝓞 K) V)
     {hσ : ∀ r : 𝓞 K, σ (algebraMap (𝓞 K) K r) ∈ (1 : Submodule (𝓞 K) K)} :

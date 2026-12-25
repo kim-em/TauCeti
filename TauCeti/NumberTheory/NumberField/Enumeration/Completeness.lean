@@ -19,49 +19,59 @@ import TauCeti.Algebra.Polynomial.Irreducible
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.NumberTheory.NumberField.Enumeration.Hunter
 import TauCeti.NumberTheory.NumberField.Index.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the Hunter candidates in prime degree
 
-For `n, D : ℕ` and `Γ : ℝ`, **Hunter's bound** is
-`hunterBound n D Γ = ⌊n / 2⌋ ^ 2 / n + Γ (D / n) ^ (1 / (n - 1))`, the right-hand side of Hunter's
-theorem `TauCeti.NumberField.hunter` for a trace in `[0, n / 2]` and `|discr K| ≤ D`. The
-**Hunter candidates** `hunterCandidates n D Γ` are the irreducible monic integer polynomials of
-degree `n` with `T₂ ≤ hunterBound n D Γ` whose discriminant is `f ^ 2 · D'` in absolute value for
-some natural numbers `f` and `D' ≤ D`. They form a finite set.
+For $`n, D : \mathbb{N}` and $`\Gamma : \mathbb{R}`, *Hunter's bound* is
+$`\operatorname{hunterBound}(n, D, \Gamma) = \lfloor n / 2\rfloor^2 / n + \Gamma (D / n)^{1 / (n - 1)}`,
+the right-hand side of Hunter's theorem {name}`TauCeti.NumberField.hunter` for a trace in
+$`[0, n / 2]` and $`|\operatorname{discr} K| \le D`. The *Hunter candidates*
+{forward_lean (ns := TauCeti.NumberField)}`hunterCandidates n D Γ` are the irreducible monic integer
+polynomials of degree $`n` with {forward_lean (ns := TauCeti.NumberField)}`T₂ ≤ hunterBound n D Γ`
+whose discriminant is $`f^2 \cdot D'` in absolute value for some natural numbers $`f` and
+$`D' \le D`. They form a finite set.
 
-The completeness theorem: if `K` is a number field whose only intermediate fields are `⊥` and `⊤`
-(for instance of prime degree), `|discr K| ≤ D`, and `Γ` is admissible in rank `[K : ℚ] - 1` (the
-hypothesis of `TauCeti.NumberField.hunter`), then some Hunter candidate is a defining polynomial
-of `K`. Hunter's element `θ` is not rational, so it generates `K`; its minimal polynomial has
-`T₂ = ∑_σ ‖σ θ‖ ^ 2`, and its discriminant is `index(θ) ^ 2 · discr K`.
+The completeness theorem: if $`K` is a number field whose only intermediate fields are $`\bot` and
+$`\top` (for instance of prime degree), $`|\operatorname{discr} K| \le D`, and $`\Gamma` is
+admissible in rank $`[K : \mathbb{Q}] - 1` (the hypothesis of {name}`TauCeti.NumberField.hunter`),
+then some Hunter candidate is a defining polynomial of $`K`. Hunter's element $`\theta` is not
+rational, so it generates $`K`; its minimal polynomial has
+$`T_2 = \sum_{\sigma} \|\sigma \theta\|^2`, and its discriminant is
+$`\operatorname{index}(\theta)^2 \cdot \operatorname{discr} K`.
 
-The definitions and the finiteness hold for all `n`, `D` and `Γ`. The bound increases with `Γ`
-for all `n` and `D`, and with `D` when `0 ≤ Γ`. The admissibility hypothesis cannot hold in
-degree one (the empty matrix is positive definite and has no nonzero integer vector), so the
-completeness theorems need no hypothesis `2 ≤ [K : ℚ]`.
+The definitions and the finiteness hold for all $`n`, $`D` and $`\Gamma`. The bound increases with
+$`\Gamma` for all $`n` and $`D`, and with $`D` when $`0 \le \Gamma`. The admissibility hypothesis
+cannot hold in degree one (the empty matrix is positive definite and has no nonzero integer vector),
+so the completeness theorems need no hypothesis $`2 \le [K : \mathbb{Q}]`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.hunterBound n D Γ`: Hunter's bound on `T₂`.
-* `TauCeti.NumberField.hunterCandidates n D Γ`: the Hunter candidate polynomials.
+* {forward_lean}`TauCeti.NumberField.hunterBound n D Γ`: Hunter's bound on $`T_2`.
+* {forward_lean}`TauCeti.NumberField.hunterCandidates n D Γ`: the Hunter candidate polynomials.
 
 ## Main statements
 
-* `TauCeti.NumberField.hunterCandidates_finite`: the Hunter candidates form a finite set.
-* `TauCeti.NumberField.hunterCandidates_eq_empty_of_neg`: there are no Hunter candidates for
-  `Γ < 0`.
-* `TauCeti.NumberField.hunterCandidates_mono`, `TauCeti.NumberField.hunterCandidates_mono_discr`:
-  the candidate sets increase with `Γ` and with `D`.
-* `TauCeti.NumberField.t2_minpoly_le_hunterBound`: Hunter's bound on `∑_σ ‖σ θ‖ ^ 2` for a
-  generator `θ` with `0 ≤ Tr θ ≤ [K : ℚ] / 2` bounds the `T₂` norm of its minimal polynomial.
-* `TauCeti.NumberField.exists_mem_hunterCandidates_of_forall_eq_bot_or_eq_top`: completeness for
-  a field without proper intermediate fields.
-* `TauCeti.NumberField.exists_mem_hunterCandidates_of_prime`: completeness in prime degree.
+* {forward}`TauCeti.NumberField.hunterCandidates_finite`: the Hunter candidates form a finite set.
+* {forward}`TauCeti.NumberField.hunterCandidates_eq_empty_of_neg`: there are no Hunter candidates
+  for $`\Gamma < 0`.
+* {forward}`TauCeti.NumberField.hunterCandidates_mono`,
+  {forward}`TauCeti.NumberField.hunterCandidates_mono_discr`: the candidate sets increase with
+  $`\Gamma` and with $`D`.
+* {forward}`TauCeti.NumberField.t2_minpoly_le_hunterBound`: Hunter's bound on
+  $`\sum_{\sigma} \|\sigma \theta\|^2` for a generator $`\theta` with
+  $`0 \le \operatorname{Tr} \theta \le [K : \mathbb{Q}] / 2` bounds the $`T_2` norm of its minimal
+  polynomial.
+* {forward}`TauCeti.NumberField.exists_mem_hunterCandidates_of_forall_eq_bot_or_eq_top`:
+  completeness for a field without proper intermediate fields.
+* {forward}`TauCeti.NumberField.exists_mem_hunterCandidates_of_prime`: completeness in prime degree.
 
 ## References
 
-* J. Martinet, *Méthodes géométriques dans la recherche des petits discriminants*, Séminaire de
+* J. Martinet, _Méthodes géométriques dans la recherche des petits discriminants_, Séminaire de
   Théorie des Nombres, Paris 1983–84, Progr. Math. 59, Birkhäuser 1985, 147–179; corrected author
   version, Corollary 2.9, p. 8.
 -/
@@ -74,32 +84,32 @@ namespace TauCeti.NumberField
 
 /-! ### Hunter's bound -/
 
-/-- **Hunter's bound** `⌊n / 2⌋ ^ 2 / n + Γ (D / n) ^ (1 / (n - 1))` on the `T₂` norm of a Hunter
-element in a number field of degree `n` and `|discr| ≤ D`. -/
+/-- *Hunter's bound* $`\lfloor n / 2\rfloor^2 / n + \Gamma (D / n)^{1 / (n - 1)}` on the $`T_2` norm
+of a Hunter element in a number field of degree {lean}`n` and $`|\operatorname{discr}| \le D`. -/
 noncomputable def hunterBound (n D : ℕ) (Γ : ℝ) : ℝ :=
   ((n / 2 : ℕ) : ℝ) ^ 2 / n + Γ * ((D : ℝ) / n) ^ (1 / ((n : ℝ) - 1))
 
-/-- The unfolding lemma of `hunterBound`. -/
+/-- The unfolding lemma of {name}`hunterBound`. -/
 theorem hunterBound_def (n D : ℕ) (Γ : ℝ) :
     hunterBound n D Γ = ((n / 2 : ℕ) : ℝ) ^ 2 / n + Γ * ((D : ℝ) / n) ^ (1 / ((n : ℝ) - 1)) :=
   (rfl)
 
-/-- In degree `0`, Hunter's bound is `0`: division by `0` and `0 ^ (-1)` are `0`. -/
+/-- In degree $`0`, Hunter's bound is $`0`: division by $`0` and $`0^{-1}` are $`0`. -/
 @[simp]
 theorem hunterBound_zero (D : ℕ) (Γ : ℝ) : hunterBound 0 D Γ = 0 := by
   simp [hunterBound_def]
 
-/-- In degree `1`, Hunter's bound is `Γ`: the exponent `1 / (1 - 1)` is `0`. -/
+/-- In degree $`1`, Hunter's bound is {lean}`Γ`: the exponent $`1 / (1 - 1)` is $`0`. -/
 @[simp]
 theorem hunterBound_one (D : ℕ) (Γ : ℝ) : hunterBound 1 D Γ = Γ := by
   simp [hunterBound_def]
 
-/-- Hunter's bound increases with `Γ`. -/
+/-- Hunter's bound increases with $`\Gamma`. -/
 theorem hunterBound_mono (n D : ℕ) : Monotone (hunterBound n D) := fun Γ Γ' h ↦ by
   rw [hunterBound_def, hunterBound_def]
   gcongr
 
-/-- For `0 ≤ Γ`, Hunter's bound increases with `D`. -/
+/-- For $`0 \le \Gamma`, Hunter's bound increases with $`D`. -/
 theorem hunterBound_mono_discr (n : ℕ) {Γ : ℝ} (hΓ : 0 ≤ Γ) :
     Monotone fun D ↦ hunterBound n D Γ := fun D D' h ↦ by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -110,9 +120,9 @@ theorem hunterBound_mono_discr (n : ℕ) {Γ : ℝ} (hΓ : 0 ≤ Γ) :
 
 /-! ### Hunter candidates -/
 
-/-- The **Hunter candidates**: the irreducible monic integer polynomials `P` of degree `n` with
-`t2 P ≤ hunterBound n D Γ` and `|disc P| = f ^ 2 · D'` for some natural numbers `f` and
-`D' ≤ D`. -/
+/-- The *Hunter candidates*: the irreducible monic integer polynomials $`P` of degree {lean}`n` with
+{forward_lean}`t2 P ≤ hunterBound n D Γ` and $`|\operatorname{disc} P| = f^2 \cdot D'` for some
+natural numbers $`f` and $`D' \le D`. -/
 def hunterCandidates (n D : ℕ) (Γ : ℝ) : Set ℤ[X] :=
   {P | P ∈ candidates n (hunterBound n D Γ) ∧ Irreducible P ∧
     ∃ f D' : ℕ, D' ≤ D ∧ |P.discr| = (f : ℤ) ^ 2 * D'}
@@ -124,22 +134,24 @@ theorem mem_hunterCandidates {n D : ℕ} {Γ : ℝ} {P : ℤ[X]} :
       ∃ f D' : ℕ, D' ≤ D ∧ |P.discr| = (f : ℤ) ^ 2 * D' :=
   Iff.rfl
 
-/-- The Hunter candidates are candidates of degree `n` and `T₂ ≤ hunterBound n D Γ`. -/
+/-- The Hunter candidates are candidates of degree {lean}`n` and
+{forward_lean}`T₂ ≤ hunterBound n D Γ`. -/
 theorem hunterCandidates_subset_candidates (n D : ℕ) (Γ : ℝ) :
     hunterCandidates n D Γ ⊆ candidates n (hunterBound n D Γ) :=
   fun _ hP ↦ (mem_hunterCandidates.mp hP).1
 
-/-- **Finiteness of the Hunter candidates**, as a subset of the finite set of candidates. -/
+/-- *Finiteness of the Hunter candidates*, as a subset of the finite set of candidates. -/
 theorem hunterCandidates_finite (n D : ℕ) (Γ : ℝ) : (hunterCandidates n D Γ).Finite :=
   (candidates_finite n _).subset (hunterCandidates_subset_candidates n D Γ)
 
-/-- The Hunter candidate sets increase with `Γ`. -/
+/-- The Hunter candidate sets increase with $`\Gamma`. -/
 theorem hunterCandidates_mono (n D : ℕ) : Monotone (hunterCandidates n D) :=
   fun _ _ h _ hP ↦ mem_hunterCandidates.mpr
     ⟨candidates_mono n (hunterBound_mono n D h) (mem_hunterCandidates.mp hP).1,
       (mem_hunterCandidates.mp hP).2⟩
 
-/-- There are no Hunter candidates for `Γ < 0`, in any degree `n` and for any `D`. -/
+/-- There are no Hunter candidates for $`\Gamma < 0`, in any degree {lean}`n` and for any {lean}`D`.
+-/
 theorem hunterCandidates_eq_empty_of_neg (n D : ℕ) {Γ : ℝ} (hΓ : Γ < 0) :
     hunterCandidates n D Γ = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun P hP ↦ ?_
@@ -167,7 +179,7 @@ theorem hunterCandidates_eq_empty_of_neg (n D : ℕ) {Γ : ℝ} (hΓ : Γ < 0) :
   rw [hdeg] at hle
   linarith
 
-/-- The Hunter candidate sets increase with `D`. -/
+/-- The Hunter candidate sets increase with $`D`. -/
 theorem hunterCandidates_mono_discr (n : ℕ) (Γ : ℝ) :
     Monotone fun D ↦ hunterCandidates n D Γ := fun D _ h P hP ↦ by
   rcases lt_or_ge Γ 0 with hΓ | hΓ
@@ -180,8 +192,8 @@ theorem hunterCandidates_mono_discr (n : ℕ) (Γ : ℝ) :
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For `|discr K| ≤ D`, the minimal polynomial of an integral primitive element `θ` of `K` is a
-Hunter candidate exactly when its `T₂` norm is at most Hunter's bound. -/
+/-- For {lean}`|discr K| ≤ D`, the minimal polynomial of an integral primitive element {lean}`θ` of
+{lean}`K` is a Hunter candidate exactly when its $`T_2` norm is at most Hunter's bound. -/
 theorem minpoly_mem_hunterCandidates_iff (θ : IntegralPrimitiveElement K) {D : ℕ}
     (hD : (discr K).natAbs ≤ D) {Γ : ℝ} :
     minpoly ℤ θ.val ∈ hunterCandidates (finrank ℚ K) D Γ ↔
@@ -193,8 +205,11 @@ theorem minpoly_mem_hunterCandidates_iff (θ : IntegralPrimitiveElement K) {D : 
     (discr K).natAbs, hD, ?_⟩
   rw [θ.discr_minpoly_eq_index_sq_mul_discr, abs_mul, abs_pow, Int.natCast_natAbs, Nat.abs_cast]
 
-/-- Let `θ` be an integral primitive element of `K` with `0 ≤ Tr θ ≤ [K : ℚ] / 2` that satisfies
-Hunter's bound on `∑_σ ‖σ θ‖ ^ 2`. Then `T₂ (minpoly ℤ θ) ≤ hunterBound [K : ℚ] |discr K| Γ`. -/
+/-- Let {lean}`θ` be an integral primitive element of {lean}`K` with
+$`0 \le \operatorname{Tr} \theta \le [K : \mathbb{Q}] / 2` that satisfies Hunter's bound on
+$`\sum_{\sigma} \|\sigma \theta\|^2`. Then
+$`T_2(\operatorname{minpoly}(\mathbb{Z}, \theta)) \le \operatorname{hunterBound}([K : \mathbb{Q}], |\operatorname{discr} K|, \Gamma)`.
+-/
 theorem t2_minpoly_le_hunterBound (θ : IntegralPrimitiveElement K) {Γ : ℝ}
     (h0 : 0 ≤ Algebra.trace ℚ K (θ.val : K))
     (h2 : Algebra.trace ℚ K (θ.val : K) ≤ (finrank ℚ K : ℚ) / 2)
@@ -219,9 +234,10 @@ theorem t2_minpoly_le_hunterBound (θ : IntegralPrimitiveElement K) {Γ : ℝ}
   gcongr
 
 variable (K) in
-/-- **Completeness of the Hunter candidates for primitive fields.** If the only intermediate fields
-of `K` are `⊥` and `⊤`, `|discr K| ≤ D`, and `Γ` is admissible in rank `[K : ℚ] - 1`, then some
-Hunter candidate in `hunterCandidates [K : ℚ] D Γ` is a defining polynomial of `K`. -/
+/-- *Completeness of the Hunter candidates for primitive fields.* If the only intermediate fields of
+{lean}`K` are $`\bot` and $`\top`, {lean}`|discr K| ≤ D`, and {lean}`Γ` is admissible in rank
+$`[K : \mathbb{Q}] - 1`, then some Hunter candidate in {lean}`hunterCandidates (finrank ℚ K) D Γ` is
+a defining polynomial of {lean}`K`. -/
 theorem exists_mem_hunterCandidates_of_forall_eq_bot_or_eq_top
     (hprim : ∀ F : IntermediateField ℚ K, F = ⊥ ∨ F = ⊤) {D : ℕ} (hD : |discr K| ≤ D) {Γ : ℝ}
     (hΓ : ∀ A : Matrix (Fin (finrank ℚ K - 1)) (Fin (finrank ℚ K - 1)) ℝ,
@@ -246,9 +262,9 @@ theorem exists_mem_hunterCandidates_of_forall_eq_bot_or_eq_top
     hsum).trans (hunterBound_mono_discr _ hΓ₀ hD')), minpoly_mem_definingPolys θ'⟩
 
 variable (K) in
-/-- **Completeness of the Hunter candidates in prime degree.** If `[K : ℚ]` is prime,
-`|discr K| ≤ D`, and `Γ` is admissible in rank `[K : ℚ] - 1`, then some Hunter candidate in
-`hunterCandidates [K : ℚ] D Γ` is a defining polynomial of `K`. -/
+/-- *Completeness of the Hunter candidates in prime degree.* If $`[K : \mathbb{Q}]` is prime,
+{lean}`|discr K| ≤ D`, and {lean}`Γ` is admissible in rank $`[K : \mathbb{Q}] - 1`, then some Hunter
+candidate in {lean}`hunterCandidates (finrank ℚ K) D Γ` is a defining polynomial of {lean}`K`. -/
 theorem exists_mem_hunterCandidates_of_prime (hp : (finrank ℚ K).Prime) {D : ℕ}
     (hD : |discr K| ≤ D) {Γ : ℝ}
     (hΓ : ∀ A : Matrix (Fin (finrank ℚ K - 1)) (Fin (finrank ℚ K - 1)) ℝ,

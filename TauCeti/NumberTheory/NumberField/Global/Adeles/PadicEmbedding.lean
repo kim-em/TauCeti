@@ -10,54 +10,62 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Embedding
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extension of a `p`-adic embedding to the finite adeles
+# The extension of a $`p`-adic embedding to the finite adeles
 
-Let `E` be a number field, `p` a prime and `σ : E →+* F` a ring homomorphism into a normed
-division ring `F` which is a normed algebra over `ℚ_[p]`, not necessarily complete. The extension
-`σ.adicCompletionExtension p : E_v →+* F` of `σ` to the completion of `E` at its prime
-`v = σ.padicPrime p`, composed with the projection of the finite adeles onto their component at
-`v`, is a continuous ring homomorphism `σ.finiteAdeleRingExtension p : 𝔸ᶠ[E] →+* F` extending `σ`,
-and by strong approximation it is the only one. Its norm is at most `1` on the integral finite
-adeles, and two finite adeles have images of equal norm exactly when their components at `v` have
-equal valuations.
+Let $`E` be a number field, $`p` a prime and $`\sigma` from $`E` to $`F` a ring homomorphism into a
+normed division ring $`F` which is a normed algebra over $`\mathbb{Q}_p`, not necessarily complete.
+The extension $`\operatorname{adicCompletionExtension}(\sigma, p)`, a ring homomorphism from $`E_v`
+to $`F`, of $`\sigma` to the completion of $`E` at its prime $`v`, given by
+{name}`RingHom.padicPrime` for $`\sigma` and $`p`, composed with the projection of the finite adeles
+onto their component at $`v`, is a continuous ring homomorphism
+$`\operatorname{finiteAdeleRingExtension}(\sigma, p)` from $`\mathbb{A}^f[E]` to $`F` extending
+$`\sigma`, and by strong approximation it is the only one. Its norm is at most $`1` on the integral
+finite adeles, and two finite adeles have images of equal norm exactly when their components at $`v`
+have equal valuations.
 
-This is how a finite idele is read at a `p`-adic embedding: the extension reads the local
-component of the idele at the prime of `σ`, and supplies the local factors used in formulas for
-the `p`-adic absolute values of the values of algebraic Hecke characters.
+This is how a finite idele is read at a $`p`-adic embedding: the extension reads the local component
+of the idele at the prime of $`\sigma`, and supplies the local factors used in formulas for the
+$`p`-adic absolute values of the values of algebraic Hecke characters.
 
 ## Main definitions
 
-* `RingHom.finiteAdeleRingExtension`: the continuous extension `𝔸ᶠ[E] →+* F` of `σ`.
+* {forward}`RingHom.finiteAdeleRingExtension`: the continuous extension from $`\mathbb{A}^f[E]` to
+  $`F` of $`\sigma`.
 
 ## Main results
 
-* `RingHom.continuous_finiteAdeleRingExtension`,
-  `RingHom.eq_finiteAdeleRingExtension_of_continuous`: the extension to the finite adeles is
-  continuous, and by strong approximation it is the only continuous ring homomorphism extending
-  `σ`.
-* `RingHom.norm_finiteAdeleRingExtension_le_one_iff`,
-  `RingHom.norm_finiteAdeleRingExtension_le_one_of_mem_integralAdeles`,
-  `RingHom.norm_finiteAdeleRingExtension_eq_iff`,
-  `RingHom.norm_finiteAdeleRingExtension_eq_one_iff`: its norm is at most `1` exactly when the
-  component at the prime of `σ` is integral, in particular on the integral finite adeles, and it
-  detects the valuation at the prime of `σ`.
-* `RingHom.map_finiteAdeleRingExtension_mem_range_iff`: an invertible matrix over the finite adeles
-  is read in invertible matrices over the closed unit ball of `F` exactly when its component at the
-  prime of `σ` is integral.
-* `RingHom.finiteAdeleRingExtension_comp_algebraMap`: for an extension `E / E'`, the extension of
-  `σ ∘ algebraMap E' E` is the extension of `σ` after the extension map of finite adeles.
-* `RingHom.finiteAdeleRingExtension_comp_ringEquiv`: for a field isomorphism `g : E' ≃+* E`, the
-  extension of `σ ∘ g` to the finite adeles is the extension of `σ` after transporting finite adeles
-  along `TauCeti.GlobalNumberFields.finiteAdeleEquiv E' E g`.
+* {forward}`RingHom.continuous_finiteAdeleRingExtension`,
+  {forward}`RingHom.eq_finiteAdeleRingExtension_of_continuous`: the extension to the finite adeles
+  is continuous, and by strong approximation it is the only continuous ring homomorphism extending
+  $`\sigma`.
+* {forward}`RingHom.norm_finiteAdeleRingExtension_le_one_iff`,
+  {forward}`RingHom.norm_finiteAdeleRingExtension_le_one_of_mem_integralAdeles`,
+  {forward}`RingHom.norm_finiteAdeleRingExtension_eq_iff`,
+  {forward}`RingHom.norm_finiteAdeleRingExtension_eq_one_iff`: its norm is at most $`1` exactly when
+  the component at the prime of $`\sigma` is integral, in particular on the integral finite adeles,
+  and it detects the valuation at the prime of $`\sigma`.
+* {forward}`RingHom.map_finiteAdeleRingExtension_mem_range_iff`: an invertible matrix over the
+  finite adeles is read in invertible matrices over the closed unit ball of $`F` exactly when its
+  component at the prime of $`\sigma` is integral.
+* {forward}`RingHom.finiteAdeleRingExtension_comp_algebraMap`: for an extension $`E / E'`, the
+  extension of $`\sigma \circ \operatorname{algebraMap}(E', E)` is the extension of $`\sigma` after
+  the extension map of finite adeles.
+* {forward}`RingHom.finiteAdeleRingExtension_comp_ringEquiv`: for a field isomorphism
+  $`g : E' \simeq_{+*} E`, the extension of $`\sigma \circ g` to the finite adeles is the extension
+  of $`\sigma` after transporting finite adeles along
+  {name}`TauCeti.GlobalNumberFields.finiteAdeleEquiv` applied to $`E'`, $`E` and $`g`.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/ClassField/Places/ValuationSubrings.lean` (declarations `New.adeleExtension`,
-  `New.norm_adeleExtension_le_one`, `New.norm_adeleExtension_eq_iff`); Apache 2.0, Copyright 2026
-  Anthropic, PBC.
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/ClassField/Places/ValuationSubrings.lean (declarations the source's adele extension, the
+  source's bound of its norm by one, the source's criterion for equal norms); Apache 2.0, Copyright
+  2026 Anthropic, PBC.
 -/
 
 public section
@@ -69,33 +77,33 @@ namespace RingHom
 variable {E : Type*} [Field E] [NumberField E] {F : Type*} [NormedDivisionRing F] (σ : E →+* F)
   (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
 
-/-- **The extension of a `p`-adic embedding to the finite adeles.** The continuous ring
-homomorphism `𝔸ᶠ[E] →+* F` extending `σ`: the extension of `σ` to the completion at the prime of
-`σ`, applied to the component of a finite adele at that prime. -/
+/-- *The extension of a {lean}`p`-adic embedding to the finite adeles.* The continuous ring
+homomorphism from $`\mathbb{A}^f[E]` to $`F` extending {lean}`σ`: the extension of {lean}`σ` to the
+completion at the prime of {lean}`σ`, applied to the component of a finite adele at that prime. -/
 noncomputable def finiteAdeleRingExtension : FiniteAdeleRing (𝓞 E) E →+* F :=
   (σ.adicCompletionExtension p).comp
     (FiniteAdeleRing.proj E (σ.padicPrime p) : FiniteAdeleRing (𝓞 E) E →+* _)
 
-/-- The extension of `σ` to the finite adeles is the extension to the completion, applied to the
-component at the prime of `σ`. -/
+/-- The extension of {lean}`σ` to the finite adeles is the extension to the completion, applied to
+the component at the prime of {lean}`σ`. -/
 @[simp]
 theorem finiteAdeleRingExtension_apply (x : FiniteAdeleRing (𝓞 E) E) :
     σ.finiteAdeleRingExtension p x = σ.adicCompletionExtension p (x (σ.padicPrime p)) := by
   simp [finiteAdeleRingExtension]
 
-/-- The extension of `σ` to the finite adeles extends `σ` on the diagonal. Not `@[simp]`: `simp`
-already proves it from `finiteAdeleRingExtension_apply`. -/
+/-- The extension of {lean}`σ` to the finite adeles extends {lean}`σ` on the diagonal. Not
+{attr}`@[simp]`: {tactic}`simp` already proves it from {name}`finiteAdeleRingExtension_apply`. -/
 theorem finiteAdeleRingExtension_algebraMap (x : E) :
     σ.finiteAdeleRingExtension p (algebraMap E (FiniteAdeleRing (𝓞 E) E) x) = σ x := by
   rw [finiteAdeleRingExtension_apply, FiniteAdeleRing.algebraMap_apply,
     adicCompletionExtension_coe]
 
-/-- The extension of `σ` to the finite adeles is continuous. -/
+/-- The extension of {lean}`σ` to the finite adeles is continuous. -/
 theorem continuous_finiteAdeleRingExtension : Continuous (σ.finiteAdeleRingExtension p) :=
   (σ.continuous_adicCompletionExtension p).comp (FiniteAdeleRing.proj E _).continuous
 
-/-- By strong approximation, the extension of `σ` to the finite adeles is the only continuous ring
-homomorphism `𝔸ᶠ[E] →+* F` extending `σ`. -/
+/-- By strong approximation, the extension of {lean}`σ` to the finite adeles is the only continuous
+ring homomorphism from $`\mathbb{A}^f[E]` to $`F` extending {lean}`σ`. -/
 theorem eq_finiteAdeleRingExtension_of_continuous {f : FiniteAdeleRing (𝓞 E) E →+* F}
     (hf : Continuous f) (hσ : ∀ x : E, f (algebraMap E (FiniteAdeleRing (𝓞 E) E) x) = σ x) :
     f = σ.finiteAdeleRingExtension p :=
@@ -103,9 +111,10 @@ theorem eq_finiteAdeleRingExtension_of_continuous {f : FiniteAdeleRing (𝓞 E) 
     (σ.continuous_finiteAdeleRingExtension p)
     (funext fun x ↦ by simp only [Function.comp_apply, hσ, finiteAdeleRingExtension_algebraMap])
 
-/-- **The adelic extension of an embedding restricted along a field embedding.** For an extension
-`E / E'` of number fields, the extension of `σ ∘ algebraMap E' E` to the finite adeles of `E'` is
-the extension of `σ` after the extension map `𝔸_{E', f} → 𝔸_{E, f}` of finite adeles. -/
+/-- *The adelic extension of an embedding restricted along a field embedding.* For an extension
+$`E / E'` of number fields, the extension of {lean}`σ ∘ algebraMap E' E` to the finite adeles of
+{lean}`E'` is the extension of {lean}`σ` after the extension map
+$`\mathbb{A}_{E', f} \to \mathbb{A}_{E, f}` of finite adeles. -/
 theorem finiteAdeleRingExtension_comp_algebraMap {E' : Type*} [Field E'] [NumberField E']
     [Algebra E' E] :
     (σ.comp (algebraMap E' E)).finiteAdeleRingExtension p =
@@ -118,9 +127,9 @@ theorem finiteAdeleRingExtension_comp_algebraMap {E' : Type*} [Field E'] [Number
   · rw [RingHom.comp_apply, finiteAdeleExtension_algebraMap, finiteAdeleRingExtension_algebraMap,
       RingHom.comp_apply]
 
-/-- **The adelic extension of an embedding precomposed with a field isomorphism.** For a ring
-isomorphism `g : E' ≃+* E`, the extension of `σ ∘ g` to the finite adeles is the extension of `σ`
-after transporting finite adeles along `g`. -/
+/-- *The adelic extension of an embedding precomposed with a field isomorphism.* For a ring
+isomorphism {lean}`g : E' ≃+* E`, the extension of $`\sigma \circ g` to the finite adeles is the
+extension of {lean}`σ` after transporting finite adeles along {lean}`g`. -/
 theorem finiteAdeleRingExtension_comp_ringEquiv {E' : Type*} [Field E'] [NumberField E']
     (g : E' ≃+* E) :
     (σ.comp (g : E' →+* E)).finiteAdeleRingExtension p =
@@ -132,20 +141,20 @@ theorem finiteAdeleRingExtension_comp_ringEquiv {E' : Type*} [Field E'] [NumberF
     ← finiteAdeleRingExtension_comp_algebraMap, RingHom.algebraMap_toAlgebra,
     RingEquiv.toRingHom_eq_coe]
 
-/-- A finite adele has image of norm at most `1` under the extension of `σ` exactly when its
-component at the prime of `σ` is integral. -/
+/-- A finite adele has image of norm at most $`1` under the extension of {lean}`σ` exactly when its
+component at the prime of {lean}`σ` is integral. -/
 theorem norm_finiteAdeleRingExtension_le_one_iff (x : FiniteAdeleRing (𝓞 E) E) :
     ‖σ.finiteAdeleRingExtension p x‖ ≤ 1 ↔
       x (σ.padicPrime p) ∈ (σ.padicPrime p).adicCompletionIntegers E := by
   rw [finiteAdeleRingExtension_apply, norm_adicCompletionExtension_le_one_iff]
 
-/-- The extension of `σ` has norm at most `1` on the integral finite adeles. -/
+/-- The extension of {lean}`σ` has norm at most $`1` on the integral finite adeles. -/
 theorem norm_finiteAdeleRingExtension_le_one_of_mem_integralAdeles {x : FiniteAdeleRing (𝓞 E) E}
     (hx : x ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) : ‖σ.finiteAdeleRingExtension p x‖ ≤ 1 :=
   (σ.norm_finiteAdeleRingExtension_le_one_iff p x).mpr (FiniteAdeleRing.mem_integralAdeles.mp hx _)
 
-/-- If `B * N` clears a finite adele and `N` is coprime to `p`, then `B` alone clears its
-image under the `p`-adic extension of `σ`. -/
+/-- If $`B \cdot N` clears a finite adele and {lean}`N` is coprime to {lean}`p`, then {lean}`B`
+alone clears its image under the {lean}`p`-adic extension of {lean}`σ`. -/
 theorem norm_natCast_mul_finiteAdeleRingExtension_le_one_of_coprime
     {x : FiniteAdeleRing (𝓞 E) E} {B N : ℕ} (hp : p.Coprime N)
     (hx : (B : FiniteAdeleRing (𝓞 E) E) * N * x ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E) :
@@ -156,8 +165,9 @@ theorem norm_natCast_mul_finiteAdeleRingExtension_le_one_of_coprime
   simpa only [map_mul, map_natCast, norm_mul, hN, mul_one] using
     σ.norm_finiteAdeleRingExtension_le_one_of_mem_integralAdeles p hx
 
-/-- If `B * N` clears an idele and its inverse and `N` is coprime to `p`, then `B ^ |k|`
-clears the image of its `k`-th power under the `p`-adic extension of `σ`. -/
+/-- If $`B \cdot N` clears an idele and its inverse and {lean}`N` is coprime to {lean}`p`, then
+$`B^{|k|}` clears the image of its {lean}`k`-th power under the {lean}`p`-adic extension of
+{lean}`σ`. -/
 theorem norm_pow_mul_finiteAdeleRingExtension_zpow_le_one
     {u : (FiniteAdeleRing (𝓞 E) E)ˣ} {B N : ℕ} (hp : p.Coprime N)
     (hu : (B : FiniteAdeleRing (𝓞 E) E) * N * ↑u ∈ FiniteAdeleRing.integralAdeles (𝓞 E) E)
@@ -174,23 +184,23 @@ theorem norm_pow_mul_finiteAdeleRingExtension_zpow_le_one
   · simpa only [Int.natAbs_neg, Int.natAbs_natCast, zpow_neg, zpow_natCast, inv_pow] using
       bound u⁻¹ n hi
 
-/-- Two finite adeles have images of equal norm under the extension of `σ` exactly when their
-components at the prime of `σ` have equal valuations. -/
+/-- Two finite adeles have images of equal norm under the extension of {lean}`σ` exactly when their
+components at the prime of {lean}`σ` have equal valuations. -/
 theorem norm_finiteAdeleRingExtension_eq_iff (x y : FiniteAdeleRing (𝓞 E) E) :
     ‖σ.finiteAdeleRingExtension p x‖ = ‖σ.finiteAdeleRingExtension p y‖ ↔
       Valued.v (x (σ.padicPrime p)) = Valued.v (y (σ.padicPrime p)) := by
   rw [finiteAdeleRingExtension_apply, finiteAdeleRingExtension_apply,
     norm_adicCompletionExtension_eq_iff]
 
-/-- A finite adele has image of norm `1` under the extension of `σ` exactly when its component at
-the prime of `σ` has valuation `1`. -/
+/-- A finite adele has image of norm $`1` under the extension of {lean}`σ` exactly when its
+component at the prime of {lean}`σ` has valuation $`1`. -/
 theorem norm_finiteAdeleRingExtension_eq_one_iff (x : FiniteAdeleRing (𝓞 E) E) :
     ‖σ.finiteAdeleRingExtension p x‖ = 1 ↔ Valued.v (x (σ.padicPrime p)) = 1 := by
   simpa using σ.norm_finiteAdeleRingExtension_eq_iff p x 1
 
-/-- An invertible matrix over the finite adeles is read under the extension of `σ` in the
-invertible matrices over the closed unit ball of `F` exactly when its component at the prime of `σ`
-is an invertible matrix over the integers of the completion. -/
+/-- An invertible matrix over the finite adeles is read under the extension of {lean}`σ` in the
+invertible matrices over the closed unit ball of {lean}`F` exactly when its component at the prime
+of {lean}`σ` is an invertible matrix over the integers of the completion. -/
 theorem map_finiteAdeleRingExtension_mem_range_iff {F : Type*} [NormedField F]
     [NormedAlgebra ℚ_[p] F] [IsUltrametricDist F] (σ : E →+* F) {ι : Type*} [Fintype ι]
     [DecidableEq ι] (g : Matrix.GeneralLinearGroup ι (FiniteAdeleRing (𝓞 E) E)) :

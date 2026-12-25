@@ -22,102 +22,121 @@ import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.EulerProduct.Bound
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.Topology.Algebra.Matrix.SpanCol
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices in the finite adeles of a number field and sums over their sublattices
 
-Let `E` be a number field, `𝔸_f` its finite adeles, `Ô` the integral ones and `κ` a finite set.
-An `Ô`-submodule `L` of `𝔸_f^κ` is a *lattice of rank `r`* if it is the `Ô`-span of the columns of
-`B = x a`, with `x` a `κ × r` matrix over `E` with independent columns and `a ∈ GL_r(𝔸_f)`
-(`NumberField.FiniteAdeleRing.IsLatticeOfRank`).
+Let $`E` be a number field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones
+and $`\kappa` a finite set. An {forward_lean}`Ô`-submodule $`L` of $`\mathbb{A}_f^{\kappa}` is a
+_lattice of rank $`r`_ if it is the {forward_lean}`Ô`-span of the columns of $`B = x a`, with $`x` a
+$`\kappa \times r` matrix over $`E` with independent columns and
+$`a \in \operatorname{GL}_r(\mathbb{A}_f)` ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank`).
 
-* **Sublattices of finite index.** An `Ô`-submodule `M` of finite index of a lattice `L` of rank
-  `r` is a lattice of rank `r` (`NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le`). In the
-  coordinates of a basis `B` of `L`, `M` is a submodule of finite index of `Ô^r`; since the ideals
-  of finite index of `Ô` are principal, it is the image of a lower triangular matrix `A` with
-  `[Ô^r : M] = ∏ᵢ [Ô : (A i i)] = [det A]` (`NumberField.FiniteAdeleRing.exists_span_col_mul_eq`),
-  so `B A` is a basis of `M`.
-* **Lattices spanned by invertible matrices.** For `w ∈ GL_n(𝔸_f)`, the `Ô`-span `w Ôⁿ` of the
-  columns of `w` is open and compact in `𝔸_fⁿ`, and every submodule of finite index of it is
-  `w a Ôⁿ` with `[det a]` the index
-  (`NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_gl`). For integral `u`,
-  `[Ôⁿ : u Ôⁿ] = [det u]` (`NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`).
-* **Sums over sublattices.** `∑_{M ⊂ L} [L : M]^(-(r+μ)) ≤ ζ_Ô(μ)^r` over the submodules of finite
-  index of a lattice of rank `r`, with `ζ_Ô(μ) = ∑_I [Ô : I]^(-μ)` over the ideals of finite index
-  (`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`). This follows from
-  `Module.submoduleZeta_pi_le` together with
-  `IsDedekindDomain.FiniteAdeleRing.isPrincipal_of_cardQuot_ne_zero`.
-* **Sums over sublattices by the count of sublattices.** The coordinates in a basis identify `L`
-  with `Ô^r` (`NumberField.FiniteAdeleRing.IsLatticeOfRank.nonempty_linearEquiv`), so
-  `∑_{M ⊂ L} [L : M]^(-s)` is the Euler product over the finite places `v` of `E` of the sums over
-  the submodules of finite index of `𝒪_v^r`
-  (`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_eq_iSup_prod`). Over the discrete
-  valuation ring `𝒪_v` there are at most `N(v)^(e r)` submodules of colength `e` in `𝒪_v^r`, which
-  bounds the Euler factors and gives `∑_{M ⊂ L} [L : M]^(-(r+μ)) ≤ ζ_Ô(μ)`
-  (`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_add_le`).
-* **Forms vanishing on a sublattice.** If `det A` and `d` are units of `𝔸_f`, at most
-  `[det A]·[d]^l` integral forms, pairwise incongruent modulo `d`, vanish modulo `d` on a
-  sublattice with basis `m A` of a direct summand of corank `l` with basis `m`
-  (`Matrix.encard_le_of_vecMul_eq_smul`,
-  `NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul`).
+* *Sublattices of finite index.* An {forward_lean}`Ô`-submodule $`M` of finite index of a lattice
+  $`L` of rank $`r` is a lattice of rank $`r`
+  ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le`). In the coordinates of a basis $`B`
+  of $`L`, $`M` is a submodule of finite index of $`\hat{O}^r`; since the ideals of finite index of
+  {forward_lean}`Ô` are principal, it is the image of a lower triangular matrix $`A` with
+  $`[\hat{O}^r : M] = \prod_i [\hat{O} : (A_{ii})] = [\det A]`
+  ({forward}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq`), so $`B A` is a basis of $`M`.
+* *Lattices spanned by invertible matrices.* For $`w \in \operatorname{GL}_n(\mathbb{A}_f)`, the
+  {forward_lean}`Ô`-span $`w \hat{O}^n` of the columns of $`w` is open and compact in
+  $`\mathbb{A}_f^n`, and every submodule of finite index of it is $`w a \hat{O}^n` with $`[\det a]`
+  the index ({forward}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_gl`). For integral
+  $`u`, $`[\hat{O}^n : u \hat{O}^n] = [\det u]`
+  ({forward}`NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`).
+* *Sums over sublattices.* $`\sum_{M \subset L} [L : M]^{-(r+\mu)} \le \zeta_{\hat{O}}(\mu)^r` over
+  the submodules of finite index of a lattice of rank $`r`, with
+  $`\zeta_{\hat{O}}(\mu) = \sum_I [\hat{O} : I]^{-\mu}` over the ideals of finite index
+  ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`). This follows from
+  {name}`Module.submoduleZeta_pi_le` together with
+  {name}`IsDedekindDomain.FiniteAdeleRing.isPrincipal_of_cardQuot_ne_zero`.
+* *Sums over sublattices by the count of sublattices.* The coordinates in a basis identify $`L` with
+  $`\hat{O}^r` ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.nonempty_linearEquiv`), so
+  $`\sum_{M \subset L} [L : M]^{-s}` is the Euler product over the finite places $`v` of $`E` of the
+  sums over the submodules of finite index of $`\mathcal{O}_v^r`
+  ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_eq_iSup_prod`). Over the
+  discrete valuation ring $`\mathcal{O}_v` there are at most $`N(v)^{e r}` submodules of colength
+  $`e` in $`\mathcal{O}_v^r`, which bounds the Euler factors and gives
+  $`\sum_{M \subset L} [L : M]^{-(r+\mu)} \le \zeta_{\hat{O}}(\mu)`
+  ({forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_add_le`).
+* *Forms vanishing on a sublattice.* If $`\det A` and $`d` are units of $`\mathbb{A}_f`, at most
+  $`[\det A]\cdot[d]^l` integral forms, pairwise incongruent modulo $`d`, vanish modulo $`d` on a
+  sublattice with basis $`m A` of a direct summand of corank $`l` with basis $`m`
+  ({name}`Matrix.encard_le_of_vecMul_eq_smul`,
+  {forward}`NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul`).
 
 The discriminant of a lattice, for a CM field, is in
-`TauCeti.NumberTheory.NumberField.CMField.AdelicLattice`.
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.AdelicLattice`.
 
 ## Main declarations
 
-* `NumberField.FiniteAdeleRing.exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot`: a
-  submodule `N` of finite index of `Ô^ι` is `A Ô^ι` for a square matrix `A` over `Ô` with
-  `[det A] = [Ô^ι : N]`.
-* `NumberField.FiniteAdeleRing.cardQuot_range_mulVecLin_eq_genIndex_det`: `[Ô^n : C Ô^n] = [det C]`
-  for a square matrix `C` over `Ô` (both sides `0` when `det C` is not a unit of `𝔸_f`).
-* `NumberField.FiniteAdeleRing.relIndex_comap_mulVecLin_eq_genIndex_det`: for integral `F`, `k`,
-  `L` with `F = k (L F)`, the index of `Ô^α` in `{y : F y ∈ Ô^ν}` is `[det (L F)]`.
-* `NumberField.FiniteAdeleRing.exists_span_col_mul_eq`: a submodule of finite index of the span of
-  the columns of `B` is spanned by the columns of `B A`, with `[det A]` its index.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank`: lattices of rank `r` in `𝔸_f^κ`.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le`: sublattices of finite index.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`: the bound on sums over
+* {forward}`NumberField.FiniteAdeleRing.exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot`: a
+  submodule $`N` of finite index of $`\hat{O}^{\iota}` is $`A \hat{O}^{\iota}` for a square matrix
+  $`A` over {forward_lean}`Ô` with $`[\det A] = [\hat{O}^{\iota} : N]`.
+* {forward}`NumberField.FiniteAdeleRing.cardQuot_range_mulVecLin_eq_genIndex_det`:
+  $`[\hat{O}^n : C \hat{O}^n] = [\det C]` for a square matrix $`C` over {forward_lean}`Ô` (both
+  sides $`0` when $`\det C` is not a unit of $`\mathbb{A}_f`).
+* {forward}`NumberField.FiniteAdeleRing.relIndex_comap_mulVecLin_eq_genIndex_det`: for integral
+  $`F`, $`k`, $`L` with $`F = k (L F)`, the index of $`\hat{O}^{\alpha}` in
+  $`\{y : F y \in \hat{O}^{\nu}\}` is $`[\det(L(F))]`.
+* {forward}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq`: a submodule of finite index of the
+  span of the columns of $`B` is spanned by the columns of $`B A`, with $`[\det A]` its index.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank`: lattices of rank $`r` in
+  $`\mathbb{A}_f^{\kappa}`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le`: sublattices of finite index.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`: the bound on sums over
   sublattices.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_add_le`: the sharper bound
-  `∑_{M ⊂ L} [L : M]^(-(r+μ)) ≤ ζ_Ô(μ)`.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.nonempty_linearEquiv`: a lattice of rank `r` is
-  isomorphic to `Ô^r`.
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_eq_iSup_prod`: the Euler product of
-  the sums over sublattices.
-* `NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_gl`: the submodules of finite index of
-  the `Ô`-span of the columns of `w ∈ GL_n(𝔸_f)` are spanned by the columns of `w a`, with
-  `[det a]` the index.
-* `NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`: `[det u] = [Ôⁿ : u Ôⁿ]` for an integral
-  `u ∈ GL_n(𝔸_f)`.
-* `NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul`: if `det A` and
-  `d` are units of `𝔸_f`, at most `[det A] [d] ^ l` integral forms, pairwise incongruent modulo
-  `d`, vanish modulo `d` on the sublattice with basis `m A` of a direct summand of corank `l` with
-  basis `m`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_add_le`: the sharper bound
+  $`\sum_{M \subset L} [L : M]^{-(r+\mu)} \le \zeta_{\hat{O}}(\mu)`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.nonempty_linearEquiv`: a lattice of rank
+  $`r` is isomorphic to $`\hat{O}^r`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_eq_iSup_prod`: the Euler
+  product of the sums over sublattices.
+* {forward}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq_of_gl`: the submodules of finite
+  index of the {forward_lean}`Ô`-span of the columns of $`w \in \operatorname{GL}_n(\mathbb{A}_f)`
+  are spanned by the columns of $`w a`, with $`[\det a]` the index.
+* {forward}`NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`:
+  $`[\det u] = [\hat{O}^n : u \hat{O}^n]` for an integral
+  $`u \in \operatorname{GL}_n(\mathbb{A}_f)`.
+* {forward}`NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul`: if
+  $`\det A` and $`d` are units of $`\mathbb{A}_f`, at most $`[\det A] [d]^l` integral forms,
+  pairwise incongruent modulo $`d`, vanish modulo $`d` on the sublattice with basis $`m A` of a
+  direct summand of corank $`l` with basis $`m`.
 
 ## References
 
-* E. Hey, *Analytische Zahlentheorie in Systemen hyperkomplexer Zahlen*, Dissertation,
+* E. Hey, _Analytische Zahlentheorie in Systemen hyperkomplexer Zahlen_, Dissertation,
   Göttingen, 1929.
 
 ## Attribution
 
-Adapted from the file `src/New/Spanning/RemainingTerms/Discriminants.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
+Adapted from the file [src/New/Spanning/RemainingTerms/Discriminants.lean][Discriminants] of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
 
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank` from `New.Filling.IsLatticeOfRank`;
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le` from (the first half of)
-  `New.Filling.IsLatticeOfRank.of_le_and_discriminant_eq_mul_index`;
-* `NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le` from
-  `New.Filling.IsLatticeOfRank.tsum_submoduleIndex_inv_pow_le`.
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank` from grh-lean's definition of lattices of
+  rank $`r`;
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.of_le` from (the first half of)
+  [New.Filling.IsLatticeOfRank.of\_le\_and\_discriminant\_eq\_mul\_index][Discriminants-531];
+* {forward}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le` from
+  grh-lean's bound on the sum of the inverse powers of the indices of sublattices.
 
-`NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul` is adapted from
-`New.Filling.encard_le_of_vecMul_mem_smul` in
-`src/New/Spanning/RemainingTerms/LatticesOfCorank.lean` of grh-lean (commit `72fead1`); there
-the basis `m` is a primitive matrix over `𝔸_f`, here its extension `U ∈ GL_κ(Ô)` is given.
+{forward}`NumberField.FiniteAdeleRing.finite_and_ncard_le_genIndex_of_vecMul_eq_smul` is adapted
+from grh-lean's bound on the number of forms vanishing on a sublattice in
+[src/New/Spanning/RemainingTerms/LatticesOfCorank.lean][LatticesOfCorank] of grh-lean (commit
+[72fead1][grhlean-72fead1]); there the basis $`m` is a primitive matrix over $`\mathbb{A}_f`, here
+its extension $`U \in \operatorname{GL}_{\kappa}(\hat{O})` is given.
 
-In grh-lean `E` is a CM field containing a primitive root of unity of order `5040`; nothing here
+In grh-lean $`E` is a CM field containing a primitive root of unity of order $`5040`; nothing here
 needs either assumption.
+
+[Discriminants]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Discriminants.lean
+[Discriminants-531]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Discriminants.lean#L531
+[LatticesOfCorank]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/LatticesOfCorank.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -131,7 +150,8 @@ namespace NumberField.FiniteAdeleRing
 
 variable {E : Type*} [Field E] [NumberField E] {κ : Type*} {r : ℕ}
 
-/-- The `Ô`-linear map `Ô^r → 𝔸_f^κ` sending `c` to `∑ⱼ cⱼ Bⱼ`, for the columns `Bⱼ` of `B`. -/
+/-- The {forward_lean}`Ô`-linear map $`\hat{O}^r \to \mathbb{A}_f^{\kappa}` sending $`c` to
+$`\sum_j c_j B_j`, for the columns $`B_j` of {lean}`B`. -/
 private abbrev colMap (B : Matrix κ (Fin r) 𝔸ᶠ[E]) :
     (Fin r → integralAdeles (𝓞 E) E) →ₗ[integralAdeles (𝓞 E) E] κ → 𝔸ᶠ[E] :=
   Fintype.linearCombination (integralAdeles (𝓞 E) E) B.col
@@ -147,7 +167,8 @@ private theorem colMap_col (B : Matrix κ (Fin r) 𝔸ᶠ[E])
   rw [Matrix.linearCombination_col_eq_mulVec, Matrix.col_mul_eq_mulVec_col, Matrix.col_map,
     Function.comp_def]
 
-/-- In the coordinates of `B`, the columns of `B A` span the image of the columns of `A`. -/
+/-- In the coordinates of {lean}`B`, the columns of $`B A` span the image of the columns of
+{lean}`A`. -/
 private theorem map_colMap_span_col (B : Matrix κ (Fin r) 𝔸ᶠ[E])
     (A : Matrix (Fin r) (Fin r) (integralAdeles (𝓞 E) E)) :
     (LinearMap.range A.mulVecLin).map (colMap B) =
@@ -157,8 +178,8 @@ private theorem map_colMap_span_col (B : Matrix κ (Fin r) 𝔸ᶠ[E])
   congr 2
   exact funext (colMap_col B A)
 
-/-- `exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot` for `Fin r`, through a lower
-triangular basis. -/
+/-- {forward}`exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot` for {lean}`Fin r`, through a
+lower triangular basis. -/
 private theorem exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot_fin
     {N : Submodule (integralAdeles (𝓞 E) E) (Fin r → integralAdeles (𝓞 E) E)}
     (hN : N.cardQuot ≠ 0) :
@@ -180,9 +201,11 @@ private theorem exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot_fin
     exact Finset.prod_congr rfl fun i _ ↦
       genIndex_eq_cardQuot (isUnit_coe_of_cardQuot_span_singleton_ne_zero (h_entry i))
 
-/-- **A basis of a submodule of finite index of `Ô^ι`.** For a finite type `ι`, an `Ô`-submodule
-`N` of finite index of `Ô^ι` is the image of a square matrix `A` over `Ô` whose determinant is a
-unit of `𝔸_f`, with `[det A] = [Ô^ι : N]`. -/
+/-- *A basis of a submodule of finite index of $`\hat{O}^{\iota}`.* For a finite type {lean}`ι`, an
+{forward_lean}`Ô`-submodule {lean}`N` of finite index of $`\hat{O}^{\iota}` is the image of a square
+matrix $`A` over {forward_lean}`Ô` whose determinant is a unit of $`\mathbb{A}_f`, with
+$`[\det A] = [\hat{O}^{\iota} : N]`.
+-/
 theorem exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot {ι : Type*} [Fintype ι]
     [DecidableEq ι] {N : Submodule (integralAdeles (𝓞 E) E) (ι → integralAdeles (𝓞 E) E)}
     (hN : N.cardQuot ≠ 0) :
@@ -207,10 +230,10 @@ theorem exists_range_mulVecLin_eq_and_genIndex_det_eq_cardQuot {ι : Type*} [Fin
       LinearEquiv.funCongrLeft_id, LinearEquiv.refl_toLinearMap, Submodule.map_id]
   · rw [h_det, hA_index, Submodule.cardQuot_map_equiv]
 
-/-- **The index of the image of a square matrix over `Ô`.** For a square matrix `C` over the
-integral finite adeles `Ô`, indexed by a finite type `n`, the index of the image `C Ô^n` in `Ô^n` is
-the generalised index of `det C`; both sides are `0` when `det C` is not a unit of the finite
-adeles. -/
+/-- *The index of the image of a square matrix over {forward_lean}`Ô`.* For a square matrix
+{lean}`C` over the integral finite adeles {forward_lean}`Ô`, indexed by a finite type {lean}`n`, the
+index of the image $`C \hat{O}^n` in $`\hat{O}^n` is the generalised index of {lean}`det C`; both
+sides are $`0` when {lean}`det C` is not a unit of the finite adeles. -/
 theorem cardQuot_range_mulVecLin_eq_genIndex_det {n : Type*} [Fintype n] [DecidableEq n]
     {C : Matrix n n (integralAdeles (𝓞 E) E)} :
     ((LinearMap.range C.mulVecLin).cardQuot : ℚ) =
@@ -239,11 +262,13 @@ theorem cardQuot_range_mulVecLin_eq_genIndex_det {n : Type*} [Fintype n] [Decida
     rw [Matrix.mul_one, ← Matrix.map_mul, ← Matrix.map_mul, ← Matrix.mul_assoc, hV, hU]
   rw [← hA_index, ← hV, Matrix.map_mul, det_mul, map_mul, genIndex_det_map_eq_one hVU, mul_one]
 
-/-- **The index of the integral vectors in the preimage of `Ô^ν`.** Let `F` and `k` be `ν × α`
-matrices and `L` an `α × ν` matrix over `𝔸_f`, all with entries in `Ô`, with `F = k (L F)` and
-`det (L F)` a unit. Then the index of the integral vectors `Ô^α` in `{y : F y ∈ Ô^ν}` is
-`[det (L F)]`: that set is `{y : (L F) y ∈ Ô^α}`, and `L F` is the image of a square matrix `C`
-over `Ô`, with `[Ô^α : C Ô^α] = [det C]`. -/
+/-- *The index of the integral vectors in the preimage of $`\hat{O}^{\nu}`.* Let {lean}`F` and
+{lean}`k` be $`\nu \times \alpha` matrices and {lean}`L` an $`\alpha \times \nu` matrix over
+$`\mathbb{A}_f`, all with entries in {forward_lean}`Ô`, with $`F = k (L F)` and $`\det(L(F))` a
+unit. Then the index of the integral vectors $`\hat{O}^{\alpha}` in $`\{y : F y \in \hat{O}^{\nu}\}`
+is $`[\det(L(F))]`: that set is $`\{y : (L F) y \in \hat{O}^{\alpha}\}`, and {lean}`L * F` is the
+image of a square matrix $`C` over {forward_lean}`Ô`, with
+$`[\hat{O}^{\alpha} : C \hat{O}^{\alpha}] = [\det C]`. -/
 theorem relIndex_comap_mulVecLin_eq_genIndex_det {ν α : Type*} [Fintype ν] [Fintype α]
     [DecidableEq α] {F k : Matrix ν α 𝔸ᶠ[E]} {L : Matrix α ν 𝔸ᶠ[E]}
     (hk : ∀ i j, k i j ∈ integralAdeles (𝓞 E) E) (hL : ∀ i j, L i j ∈ integralAdeles (𝓞 E) E)
@@ -279,9 +304,10 @@ theorem relIndex_comap_mulVecLin_eq_genIndex_det {ν α : Type*} [Fintype ν] [F
       (FaithfulSMul.algebraMap_injective (integralAdeles (𝓞 E) E) 𝔸ᶠ[E]) (hC_eq ▸ hC),
     cardQuot_range_mulVecLin_eq_genIndex_det]
 
-/-- Let `B` be a matrix over the finite adeles, and `M` an `Ô`-submodule of finite index of the
-`Ô`-span of its columns. Then `M` is spanned by the columns of `B A` for a
-square matrix `A` with invertible determinant, and `[det A]` is the index of `M`. -/
+/-- Let {lean}`B` be a matrix over the finite adeles, and {lean}`M` an {forward_lean}`Ô`-submodule
+of finite index of the {forward_lean}`Ô`-span of its columns. Then {lean}`M` is spanned by the
+columns of $`B A` for a square matrix $`A` with invertible determinant, and $`[\det A]` is the index
+of {lean}`M`. -/
 theorem exists_span_col_mul_eq {B : Matrix κ (Fin r) 𝔸ᶠ[E]}
     {M : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])}
     (hM : M ≤ Submodule.span (integralAdeles (𝓞 E) E) (Set.range B.col))
@@ -301,8 +327,8 @@ theorem exists_span_col_mul_eq {B : Matrix κ (Fin r) 𝔸ᶠ[E]}
   refine ⟨A.map (algebraMap (integralAdeles (𝓞 E) E) 𝔸ᶠ[E]), hA_unit, ?_, by rw [hA_index, h_comap]⟩
   rw [← map_colMap_span_col, hA_range, Submodule.map_comap_eq_self (range_colMap B ▸ hM)]
 
-/-- `Ô^r` maps onto the `Ô`-span of the columns of `B`, so the sums over the submodules of finite
-index of that span are at most those of `Ô^r`. -/
+/-- $`\hat{O}^r` maps onto the {forward_lean}`Ô`-span of the columns of {lean}`B`, so the sums over
+the submodules of finite index of that span are at most those of $`\hat{O}^r`. -/
 private theorem submoduleZeta_span_col_le (B : Matrix κ (Fin r) 𝔸ᶠ[E]) (s : ℕ) :
     Module.submoduleZeta (integralAdeles (𝓞 E) E)
         (Submodule.span (integralAdeles (𝓞 E) E) (Set.range B.col)) s ≤
@@ -314,9 +340,10 @@ private theorem submoduleZeta_span_col_le (B : Matrix κ (Fin r) 𝔸ᶠ[E]) (s 
     exact ⟨c, rfl⟩
   exact Module.submoduleZeta_le_of_surjective h_surj s
 
-/-- An `Ô`-submodule `L` of `𝔸_f^κ` is a **lattice of rank `r`** if it is the `Ô`-span of the
-columns of `x a`, where `x` is a `κ × r` matrix over the number field `E` with independent columns
-(of rank `r`) and `a ∈ GL_r(𝔸_f)`. -/
+/-- An {forward_lean}`Ô`-submodule {lean}`L` of $`\mathbb{A}_f^{\kappa}` is a *lattice of rank
+{lean}`r`* if it is the {forward_lean}`Ô`-span of the columns of $`x a`, where $`x` is a
+$`\kappa \times r` matrix over the number field {lean}`E` with independent columns (of rank
+{lean}`r`) and $`a \in \operatorname{GL}_r(\mathbb{A}_f)`. -/
 def IsLatticeOfRank (r : ℕ) (L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])) : Prop :=
   ∃ (x : Matrix κ (Fin r) E) (a : GL (Fin r) 𝔸ᶠ[E]), LinearIndependent E x.col ∧
     Submodule.span (integralAdeles (𝓞 E) E)
@@ -328,16 +355,18 @@ theorem isLatticeOfRank_iff {L : Submodule (integralAdeles (𝓞 E) E) (κ → �
         (Set.range (x.map (algebraMap E 𝔸ᶠ[E]) * (a : Matrix (Fin r) (Fin r) 𝔸ᶠ[E])).col) = L :=
   Iff.rfl
 
-/-- The `Ô`-span of the columns of `x a`, for `x` over `E` with independent columns and
-`a ∈ GL_r(𝔸_f)`, is a lattice of rank `r`. -/
+/-- The {forward_lean}`Ô`-span of the columns of $`x a`, for {lean}`x` over {lean}`E` with
+independent columns and $`a \in \operatorname{GL}_r(\mathbb{A}_f)`, is a lattice of rank {lean}`r`.
+-/
 theorem isLatticeOfRank_span_col {x : Matrix κ (Fin r) E} (hx : LinearIndependent E x.col)
     (a : GL (Fin r) 𝔸ᶠ[E]) :
     IsLatticeOfRank r (Submodule.span (integralAdeles (𝓞 E) E)
       (Set.range (x.map (algebraMap E 𝔸ᶠ[E]) * (a : Matrix (Fin r) (Fin r) 𝔸ᶠ[E])).col)) :=
   isLatticeOfRank_iff.2 ⟨x, a, hx, rfl⟩
 
-/-- For a submodule `M` of finite index of the `Ô`-span `L` of the columns of `x a`, there is
-`u ∈ GL_r(𝔸_f)` with `M = span(x (a u))` and `[det u] = [L : M]`. -/
+/-- For a submodule {lean}`M` of finite index of the {forward_lean}`Ô`-span $`L` of the columns of
+$`x a`, there is $`u \in \operatorname{GL}_r(\mathbb{A}_f)` with $`M = \operatorname{span}(x(a(u)))`
+and $`[\det u] = [L : M]`. -/
 theorem exists_span_col_mul_eq_of_le {x : Matrix κ (Fin r) E} {a : GL (Fin r) 𝔸ᶠ[E]}
     {M : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])}
     (hML : M ≤ Submodule.span (integralAdeles (𝓞 E) E)
@@ -357,8 +386,8 @@ theorem exists_span_col_mul_eq_of_le {x : Matrix κ (Fin r) E} {a : GL (Fin r) �
   refine ⟨u, ?_, by rw [hu, hA_index]⟩
   rw [Units.val_mul, hu, ← Matrix.mul_assoc, hA_span]
 
-/-- **Sublattices of finite index.** An `Ô`-submodule of finite index of a lattice of rank `r` is a
-lattice of rank `r`. -/
+/-- *Sublattices of finite index.* An {forward_lean}`Ô`-submodule of finite index of a lattice of
+rank {lean}`r` is a lattice of rank {lean}`r`. -/
 theorem IsLatticeOfRank.of_le {L M : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])}
     (hL : IsLatticeOfRank r L) (hML : M ≤ L)
     (h_index : M.toAddSubgroup.relIndex L.toAddSubgroup ≠ 0) : IsLatticeOfRank r M := by
@@ -366,9 +395,11 @@ theorem IsLatticeOfRank.of_le {L M : Submodule (integralAdeles (𝓞 E) E) (κ �
   obtain ⟨u, hu_span, -⟩ := exists_span_col_mul_eq_of_le hML h_index
   exact hu_span ▸ isLatticeOfRank_span_col hx (a * u)
 
-/-- **Sums over sublattices.** For a lattice `L` of rank `r` and every `μ ∈ ℕ`,
-`∑_{M ⊂ L} [L : M]^(-(r+μ)) ≤ ζ_Ô(μ)^r`, the sum running over the submodules of finite index of
-`L` and `ζ_Ô(μ) = ∑_I [Ô : I]^(-μ)` over the ideals of finite index of `Ô`. -/
+/-- *Sums over sublattices.* For a lattice {lean}`L` of rank {lean}`r` and every
+$`\mu \in \mathbb{N}`, $`\sum_{M \subset L} [L : M]^{-(r+\mu)} \le \zeta_{\hat{O}}(\mu)^r`, the sum
+running over the submodules of finite index of {lean}`L` and
+$`\zeta_{\hat{O}}(\mu) = \sum_I [\hat{O} : I]^{-\mu}` over the ideals of finite index of
+{forward_lean}`Ô`. -/
 theorem IsLatticeOfRank.submoduleZeta_le {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])}
     (hL : IsLatticeOfRank r L) (μ : ℕ) :
     Module.submoduleZeta (integralAdeles (𝓞 E) E) L (r + μ) ≤
@@ -377,11 +408,13 @@ theorem IsLatticeOfRank.submoduleZeta_le {L : Submodule (integralAdeles (𝓞 E)
   exact (submoduleZeta_span_col_le _ _).trans
     (Module.submoduleZeta_pi_le (fun I hI ↦ isPrincipal_of_cardQuot_ne_zero hI) r μ)
 
-/-- **Sums over sublattices, by the count of sublattices.** For a lattice `L` of rank `r` and
-every `μ ∈ ℕ`, `∑_{M ⊂ L} [L : M]^(-(r+μ)) ≤ ζ_Ô(μ)`, the sum running over the submodules of
-finite index of `L` and `ζ_Ô(μ) = ∑_I [Ô : I]^(-μ)` over the ideals of finite index of `Ô`. For
-`r ≥ 1` this is sharper than `NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`, as
-`ζ_Ô(μ) ≥ 1`. -/
+/-- *Sums over sublattices, by the count of sublattices.* For a lattice {lean}`L` of rank {lean}`r`
+and every $`\mu \in \mathbb{N}`, $`\sum_{M \subset L} [L : M]^{-(r+\mu)} \le \zeta_{\hat{O}}(\mu)`,
+the sum running over the submodules of finite index of {lean}`L` and
+$`\zeta_{\hat{O}}(\mu) = \sum_I [\hat{O} : I]^{-\mu}` over the ideals of finite index of
+{forward_lean}`Ô`. For $`r \ge 1` this is sharper than
+{name}`NumberField.FiniteAdeleRing.IsLatticeOfRank.submoduleZeta_le`, as
+$`\zeta_{\hat{O}}(\mu) \ge 1`. -/
 theorem IsLatticeOfRank.submoduleZeta_add_le
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L) (μ : ℕ) :
     Module.submoduleZeta (integralAdeles (𝓞 E) E) L (r + μ) ≤
@@ -391,8 +424,8 @@ theorem IsLatticeOfRank.submoduleZeta_add_le
   rw [Fintype.card_fin] at h
   exact (submoduleZeta_span_col_le _ _).trans h
 
-/-- **A lattice of rank `r` is free of rank `r`.** A lattice `L` of rank `r` in `𝔸_f^κ` is
-isomorphic to `Ô^r` as an `Ô`-module. -/
+/-- *A lattice of rank {lean}`r` is free of rank {lean}`r`.* A lattice {lean}`L` of rank {lean}`r`
+in $`\mathbb{A}_f^{\kappa}` is isomorphic to $`\hat{O}^r` as an {forward_lean}`Ô`-module. -/
 theorem IsLatticeOfRank.nonempty_linearEquiv
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L) :
     Nonempty (L ≃ₗ[integralAdeles (𝓞 E) E] (Fin r → integralAdeles (𝓞 E) E)) := by
@@ -419,11 +452,11 @@ theorem IsLatticeOfRank.nonempty_linearEquiv
       (hcT.trans (Matrix.mulVec_zero _).symm)) j
   exact ⟨((LinearEquiv.ofInjective _ h_inj).trans (LinearEquiv.ofEq _ _ (range_colMap B))).symm⟩
 
-/-- **The Euler product of the sums over sublattices.** For a lattice `L` of rank `r` in `𝔸_f^κ`
-and every `s`, `∑_{M ⊂ L} [L : M]^(-s)`, over the submodules of finite index of `L`,
-is the supremum over the finite sets `S` of finite places `v` of `E` of
-`∏_{v ∈ S} ∑_{M_v} [𝒪_v^r : M_v]^(-s)`, the inner sums running over the submodules of finite
-index of `𝒪_v^r`. -/
+/-- *The Euler product of the sums over sublattices.* For a lattice {lean}`L` of rank {lean}`r` in
+$`\mathbb{A}_f^{\kappa}` and every {lean}`s`, $`\sum_{M \subset L} [L : M]^{-s}`, over the
+submodules of finite index of {lean}`L`, is the supremum over the finite sets $`S` of finite places
+$`v` of {lean}`E` of $`\prod_{v \in S} \sum_{M_v} [\mathcal{O}_v^r : M_v]^{-s}`, the inner sums
+running over the submodules of finite index of $`\mathcal{O}_v^r`. -/
 theorem IsLatticeOfRank.submoduleZeta_eq_iSup_prod
     {L : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} (hL : IsLatticeOfRank r L) (s : ℕ) :
     Module.submoduleZeta (integralAdeles (𝓞 E) E) L s =
@@ -433,12 +466,14 @@ theorem IsLatticeOfRank.submoduleZeta_eq_iSup_prod
   obtain ⟨e⟩ := hL.nonempty_linearEquiv
   rw [Module.submoduleZeta_congr e, submoduleZeta_pi_integralAdeles_eq_iSup_prod]
 
-/-- **Few forms vanish on a sublattice.** Let `U ∈ GL_κ(Ô)`, let `e : Fin r ⊕ Fin l ≃ κ` split its
-columns, and let `A` be an `r × r` matrix over `Ô` with `det A` a unit of `𝔸_f`, so that the
-columns of `(columns of U indexed by e ∘ Sum.inl) * A` span a sublattice of index `[det A]` of a
-direct summand of corank `l`. Let `d ∈ Ô` be a unit of `𝔸_f`. If the integral forms `Y a`,
-`a ∈ B`, vanish modulo `d` on that sublattice and are pairwise incongruent modulo `d`, then `B` is
-finite with at most `[det A] [d] ^ l` elements. -/
+/-- *Few forms vanish on a sublattice.* Let $`U \in \operatorname{GL}_{\kappa}(\hat{O})`, let
+{lean}`e : Fin r ⊕ Fin l ≃ κ` split its columns, and let {lean}`A` be an $`r \times r` matrix over
+{forward_lean}`Ô` with {lean}`det A` a unit of $`\mathbb{A}_f`, so that the columns of
+$`(\text{columns of } U \text{ indexed by } e \circ \operatorname{inl}) \cdot A` span a sublattice
+of index {lean}`[det A]` of a direct summand of corank {lean}`l`. Let $`d \in \hat{O}` be a unit of
+$`\mathbb{A}_f`. If the integral forms $`Y(a)`, $`a \in B`, vanish modulo {lean}`d` on that
+sublattice and are pairwise incongruent modulo {lean}`d`, then {lean}`B` is finite with at most
+$`[\det A] [d]^l` elements. -/
 theorem finite_and_ncard_le_genIndex_of_vecMul_eq_smul [Fintype κ] [DecidableEq κ] {α : Type*}
     {l : ℕ} (e : Fin r ⊕ Fin l ≃ κ) (U : GL κ (integralAdeles (𝓞 E) E))
     {A : Matrix (Fin r) (Fin r) (integralAdeles (𝓞 E) E)}
@@ -485,9 +520,10 @@ open Matrix.GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- An `Ô`-submodule of the column span of `w ∈ GL_n(𝔸_f)` of finite index in it is spanned by the
-columns of `w a`, for some `a ∈ GL_n(𝔸_f)` with `[det a]` the index. This is
-`NumberField.FiniteAdeleRing.exists_span_col_mul_eq` with the columns indexed by `n`. -/
+/-- An {forward_lean}`Ô`-submodule of the column span of $`w \in \operatorname{GL}_n(\mathbb{A}_f)`
+of finite index in it is spanned by the columns of $`w a`, for some
+$`a \in \operatorname{GL}_n(\mathbb{A}_f)` with $`[\det a]` the index. This is
+{name}`NumberField.FiniteAdeleRing.exists_span_col_mul_eq` with the columns indexed by {lean}`n`. -/
 theorem exists_span_col_mul_eq_of_gl (w : GL n 𝔸ᶠ[E])
     {M : Submodule (integralAdeles (𝓞 E) E) (n → 𝔸ᶠ[E])}
     (hM : M ≤ Submodule.span (integralAdeles (𝓞 E) E) (Set.range (w : Matrix n n 𝔸ᶠ[E]).col))
@@ -516,8 +552,9 @@ theorem exists_span_col_mul_eq_of_gl (w : GL n 𝔸ᶠ[E])
       ((w : Matrix n n 𝔸ᶠ[E]).submatrix id e.symm * A).col)
   · rw [val_det_apply, IsUnit.unit_spec, det_submatrix_equiv_self, hA_index]
 
-/-- **The index of an integral lattice.** For `u ∈ GL_n(𝔸_f)` with integral entries, the
-generalised index of `det u` is the index `[Ôⁿ : u Ôⁿ]` of the span of the columns of `u`. -/
+/-- *The index of an integral lattice.* For $`u \in \operatorname{GL}_n(\mathbb{A}_f)` with integral
+entries, the generalised index of {lean}`det u` is the index $`[\hat{O}^n : u \hat{O}^n]` of the
+span of the columns of {lean}`u`. -/
 theorem genIndex_det_eq_relIndex {u : GL n 𝔸ᶠ[E]}
     (hu : (u : Matrix n n 𝔸ᶠ[E]) ∈ (integralAdeles (𝓞 E) E).matrix) :
     genIndex E (det u : 𝔸ᶠ[E]) = (Submodule.span (integralAdeles (𝓞 E) E)

@@ -7,47 +7,62 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.BoundedCoefficients
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler products of norm-one pullbacks under inversion
 
-Let `E` be a CM field, `χ` an automorphic character of its norm-one torus and `ψ` the Hecke
-character `x ↦ χ(x / conj x)` (`TauCeti.GlobalNumberFields.HeckeCharacter.ofNormOne`).
-Conjugation of ideles turns `x / conj x` into its inverse, so the component of `ψ` at the
-conjugate place `conj v` is the inverse of the component at `v`, read through the isomorphism
-`E_v ≃ E_{conj v}`. Consider a set `D` of finite places such that
-* `D` is stable under conjugation, and
-* `ψ` is unramified at every place of `D`.
+Let $`E` be a CM field, $`\chi` an automorphic character of its norm-one torus and $`\psi` the Hecke
+character $`x \mapsto \chi(x / \operatorname{conj}(x))`
+({name}`TauCeti.GlobalNumberFields.HeckeCharacter.ofNormOne`). Conjugation of ideles turns
+$`x / \operatorname{conj}(x)` into its inverse, so the component of $`\psi` at the conjugate place
+$`\operatorname{conj}(v)` is the inverse of the component at $`v`, read through the isomorphism
+$`E_v \simeq E_{\operatorname{conj}(v)}`. Consider a set $`D` of finite places such that
+* $`D` is stable under conjugation, and
+* $`\psi` is unramified at every place of $`D`.
 
-Then the Euler product over `D` of the pullback of `χ⁻¹`, which is `ψ⁻¹`, equals that of `ψ`:
-inversion exchanges the factors at `v` and `conj v`, which both occur. The uniformizers at which
-the components are evaluated may be chosen independently at each place, conjugate places
-included. The identity is one of `tprod` values and makes no convergence claim.
+Then the Euler product over $`D` of the pullback of $`\chi^{-1}`, which is $`\psi^{-1}`, equals that
+of $`\psi`: inversion exchanges the factors at $`v` and $`\operatorname{conj}(v)`, which both occur.
+The uniformizers at which the components are evaluated may be chosen independently at each place,
+conjugate places included. The identity is one of {name}`tprod` values and makes no convergence
+claim.
 
-In particular, for a set `S` of finite places, take `D = (S ∪ conj S)ᶜ`, so that the products are
-the partial `L`-functions omitting the factors at `S ∪ conj S`. If the tame part of `χ` is trivial
-off `S`, then `ψ` is unramified on `D`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.conductorExponent_ofNormOne_eq_zero`).
+In particular, for a set $`S` of finite places, take $`D = (S \cup \operatorname{conj}(S))^c`, so
+that the products are the partial $`L`-functions omitting the factors at
+$`S \cup \operatorname{conj}(S)`. If the tame part of $`\chi` is trivial off $`S`, then $`\psi` is
+unramified on $`D`
+({name}`TauCeti.GlobalNumberFields.HeckeCharacter.conductorExponent_ofNormOne_eq_zero`).
 
 ## Main results
 
-* `ContinuousMonoidHom.primeEulerProduct_finiteComponent_inv_ofNormOne`: the Euler product of
-  `ψ⁻¹` over a conjugation-stable set of unramified places equals that of `ψ`.
+* {forward}`ContinuousMonoidHom.primeEulerProduct_finiteComponent_inv_ofNormOne`: the Euler product
+  of $`\psi^{-1}` over a conjugation-stable set of unramified places equals that of $`\psi`.
 
-The local input is `ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv`, which rests on
-`IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion` (conjugation of a local
-idele) and `NumberField.IdeleGroup.ideleDivConj_complexConj_smul`.
+The local input is {name}`ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv`, which
+rests on
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.CM")}`IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion`
+(conjugation of a local idele) and {name}`NumberField.IdeleGroup.ideleDivConj_complexConj_smul`.
 
 ## References
 
 * A. Weil, *On a certain type of characters of the idèle-class group of an algebraic
   number-field*, Proc. Int. Symp. Algebraic Number Theory, Tokyo–Nikko (1956).
-* The symmetry `New.AutChar.HasWeight.L_inv` in `grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean`
-  of grh-lean at `72fead1` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-  Anthropic, PBC), and the local transport identity `New.star_locIdele` at the same revision,
-  which `IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion` follows.
+* The symmetry [New.AutChar.HasWeight.L\_inv][HeckeBaseChange-161] in
+  [grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean][HeckeBaseChange] of grh-lean at
+  [72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+  Anthropic, PBC), and the local transport identity [New.star\_locIdele][ArtinMap-72] at the same
+  revision, which
+  {name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.CM")}`IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion`
+  follows.
 * Adapted from TauCeti PR #49210 by @sqrt-of-2
   (https://github.com/TauCetiProject/TauCeti/pull/49210).
+
+[HeckeBaseChange]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HeckeBaseChange-161]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean#L161
+[ArtinMap-72]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Local/ArtinMap.lean#L72
 -/
 
 public section
@@ -59,11 +74,11 @@ namespace ContinuousMonoidHom
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- **Inversion symmetry of norm-one Euler products.** Let `ψ` be the pullback of a norm-one
-character `χ`, `D` a set of finite places stable under conjugation at each of which `ψ` is
-unramified, and `π v` a uniformizer of `E_v` for `v ∈ D`. Then the Euler product over `D` of
-the pullback of `χ⁻¹`, which is `ψ⁻¹` (`ContinuousMonoidHom.ofNormOne_inv`), evaluated at the `π v`,
-equals that of `ψ`. -/
+/-- *Inversion symmetry of norm-one Euler products.* Let $`\psi` be the pullback of a norm-one
+character {lean}`χ`, {lean}`D` a set of finite places stable under conjugation at each of which
+$`\psi` is unramified, and $`\pi v` a uniformizer of $`E_v` for $`v \in D`. Then the Euler product
+over {lean}`D` of the pullback of $`\chi^{-1}`, which is $`\psi^{-1}`
+({name}`ContinuousMonoidHom.ofNormOne_inv`), evaluated at the $`\pi v`, equals that of $`\psi`. -/
 theorem primeEulerProduct_finiteComponent_inv_ofNormOne
     (χ : normOneIdeles (maximalRealSubfield E) E →ₜ* ℂˣ) (hχ)
     (D : Set (HeightOneSpectrum (𝓞 E))) (hD : HeightOneSpectrum.conjPlace ⁻¹' D = D)

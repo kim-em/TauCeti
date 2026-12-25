@@ -7,36 +7,44 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Lattice
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated lattices of subspaces in the finite adeles
 
-Let `E` be a number field, `𝔸_f` its finite adeles, `Ô` the integral ones and `κ` a finite set.
-For a subspace `U ⊂ E^κ` and an adelic matrix `H`, the *saturated lattice* of `U` for `H` is the
-`Ô`-module of the points `u` of `U ⊗ 𝔸_f` (the `𝔸_f`-span of `U` in `𝔸_f^κ`) with `H u` integral
-(`NumberField.FiniteAdeleRing.saturatedLattice`). If `H` has a left inverse, it is a lattice of
-rank `dim U` in the sense of `NumberField.FiniteAdeleRing.IsLatticeOfRank`: it lies between the
-lattice spanned by the columns of `β⁻¹ X` and `b` times it, for `X` the matrix of a basis of `U`
-and suitable nonzero integers `β`, `b` of `E`.
+Let $`E` be a number field, $`\mathbb{A}_f` its finite adeles, {forward_lean}`Ô` the integral ones
+and $`\kappa` a finite set. For a subspace $`U \subset E^{\kappa}` and an adelic matrix $`H`, the
+_saturated lattice_ of $`U` for $`H` is the {forward_lean}`Ô`-module of the points $`u` of
+$`U \otimes \mathbb{A}_f` (the $`\mathbb{A}_f`-span of $`U` in $`\mathbb{A}_f^{\kappa}`) with $`H u`
+integral ({forward}`NumberField.FiniteAdeleRing.saturatedLattice`). If $`H` has a left inverse, it
+is a lattice of rank $`\dim U` in the sense of {name}`NumberField.FiniteAdeleRing.IsLatticeOfRank`:
+it lies between the lattice spanned by the columns of $`\beta^{-1} X` and $`b` times it, for $`X`
+the matrix of a basis of $`U` and suitable nonzero integers $`\beta`, $`b` of $`E`.
 
 The discriminant of a saturated lattice, for a CM field, is in
-`TauCeti.NumberTheory.NumberField.CMField.SaturatedLattice.Basic`. Not to be confused with the
-saturated lattices over a nonarchimedean field in `TauCeti.Analysis.Normed.Field.SaturatedLattice`.
+{module -checked}`TauCeti.NumberTheory.NumberField.CMField.SaturatedLattice.Basic`. Not to be
+confused with the saturated lattices over a nonarchimedean field in
+{module -checked}`TauCeti.Analysis.Normed.Field.SaturatedLattice`.
 
 ## Main declarations
 
-* `NumberField.FiniteAdeleRing.saturatedLattice`: the saturated lattice of `U` for `H`.
-* `NumberField.FiniteAdeleRing.mem_saturatedLattice`: its membership criterion.
-* `NumberField.FiniteAdeleRing.saturatedLattice_mono`: it is monotone in `U`.
-* `NumberField.FiniteAdeleRing.isLatticeOfRank_saturatedLattice`: it is a lattice of rank
-  `dim U` when `H` has a left inverse.
+* {forward}`NumberField.FiniteAdeleRing.saturatedLattice`: the saturated lattice of $`U` for $`H`.
+* {forward}`NumberField.FiniteAdeleRing.mem_saturatedLattice`: its membership criterion.
+* {forward}`NumberField.FiniteAdeleRing.saturatedLattice_mono`: it is monotone in $`U`.
+* {forward}`NumberField.FiniteAdeleRing.isLatticeOfRank_saturatedLattice`: it is a lattice of rank
+  $`\dim U` when $`H` has a left inverse.
 
 ## References
 
-* A formalization of this statement: the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`New.Filling.isLatticeOfRank_saturatedLattice` in
-  `New/Spanning/RemainingTerms/Discriminants.lean`).
+* A formalization of this statement: the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (the
+  source's counterpart of {forward}`NumberField.FiniteAdeleRing.isLatticeOfRank_saturatedLattice` in
+  [New/Spanning/RemainingTerms/Discriminants.lean][Discriminants]).
+
+[Discriminants]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/Discriminants.lean
 -/
 
 public section
@@ -52,16 +60,17 @@ variable {E : Type*} [Field E] [NumberField E]
 
 variable {κ ι : Type*} [Fintype κ]
 
-/-- The **saturated lattice** of a subspace `U ⊂ E^κ` for an adelic matrix `H`: the `Ô`-module of
-the points `u` of `U ⊗ 𝔸_f`, the `𝔸_f`-span of `U` in `𝔸_f^κ`, with `H u` integral. -/
+/-- The *saturated lattice* of a subspace $`U \subset E^{\kappa}` for an adelic matrix {lean}`H`:
+the {forward_lean}`Ô`-module of the points $`u` of $`U \otimes \mathbb{A}_f`, the
+$`\mathbb{A}_f`-span of {lean}`U` in $`\mathbb{A}_f^{\kappa}`, with $`H u` integral. -/
 def saturatedLattice (U : Submodule E (κ → E)) (H : Matrix ι κ 𝔸ᶠ[E]) :
     Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E]) :=
   (Submodule.span 𝔸ᶠ[E] ((fun (v : κ → E) k ↦ algebraMap E 𝔸ᶠ[E] (v k)) '' U)).restrictScalars _ ⊓
     (Submodule.pi Set.univ fun _ : ι ↦ (1 : Submodule (integralAdeles (𝓞 E) E) 𝔸ᶠ[E])).comap
       (H.mulVecLin.restrictScalars _)
 
-/-- A vector lies in the saturated lattice of `U` for `H` if and only if it lies in `U ⊗ 𝔸_f` and
-`H u` is integral. -/
+/-- A vector lies in the saturated lattice of {lean}`U` for {lean}`H` if and only if it lies in
+$`U \otimes \mathbb{A}_f` and $`H u` is integral. -/
 @[simp]
 theorem mem_saturatedLattice {U : Submodule E (κ → E)} {H : Matrix ι κ 𝔸ᶠ[E]} {u : κ → 𝔸ᶠ[E]} :
     u ∈ saturatedLattice U H ↔
@@ -69,8 +78,8 @@ theorem mem_saturatedLattice {U : Submodule E (κ → E)} {H : Matrix ι κ 𝔸
         ∀ i, (H *ᵥ u) i ∈ integralAdeles (𝓞 E) E := by
   simp [saturatedLattice, Submodule.mem_pi, Submodule.mem_one, Subalgebra.algebraMap_eq]
 
-/-- In coordinates given by a basis of `U`, saturation is membership in the adelic column range
-of the basis matrix together with integrality after applying `H`. -/
+/-- In coordinates given by a basis of {lean}`U`, saturation is membership in the adelic column
+range of the basis matrix together with integrality after applying {lean}`H`. -/
 theorem _root_.Module.Basis.mem_saturatedLattice_iff_mem_range_and_mulVec_apply_mem_integralAdeles
     {n : Type*} [Fintype n] {U : Submodule E (κ → E)} (b : Module.Basis n E U)
     {H : Matrix ι κ 𝔸ᶠ[E]} {u : κ → 𝔸ᶠ[E]} :
@@ -88,8 +97,8 @@ theorem col_mem_saturatedLattice_of_span_col_le {n : Type*} {U : Submodule E (κ
     (j : n) : B.col j ∈ saturatedLattice U H :=
   hB (Submodule.subset_span (Set.mem_range_self j))
 
-/-- A matrix whose columns lie in the saturated lattice for `H` has integral entries after
-left multiplication by `H`. -/
+/-- A matrix whose columns lie in the saturated lattice for {lean}`H` has integral entries after
+left multiplication by {lean}`H`. -/
 theorem mul_apply_mem_integralAdeles_of_col_mem_saturatedLattice {n : Type*}
     {U : Submodule E (κ → E)} {H : Matrix ι κ 𝔸ᶠ[E]} {B : Matrix κ n 𝔸ᶠ[E]}
     (hB : ∀ j, B.col j ∈ saturatedLattice U H) (i : ι) (j : n) :
@@ -102,8 +111,9 @@ theorem saturatedLattice_mono {U V : Submodule E (κ → E)} (hUV : U ≤ V) (H 
   mem_saturatedLattice.2 ⟨Submodule.span_mono (Set.image_mono hUV) (mem_saturatedLattice.1 hu).1,
     (mem_saturatedLattice.1 hu).2⟩
 
-/-- Let `K` be a left inverse of `H X`, and let `β` clear the denominators of `K`. If `H X c` is
-integral, then `X c` lies in the `Ô`-span of the columns of `β⁻¹ X`. -/
+/-- Let {lean}`K` be a left inverse of {lean}`H * X`, and let {lean}`β` clear the denominators of
+{lean}`K`. If {lean}`H *ᵥ (X *ᵥ c)` is integral, then {lean}`X *ᵥ c` lies in the
+{forward_lean}`Ô`-span of the columns of $`\beta^{-1} X`. -/
 private theorem mulVec_mem_span_col {r : ℕ} [Fintype ι] {X : Matrix κ (Fin r) 𝔸ᶠ[E]}
     {H : Matrix ι κ 𝔸ᶠ[E]} {K : Matrix (Fin r) ι 𝔸ᶠ[E]} (hK : K * (H * X) = 1)
     {β β' : 𝔸ᶠ[E]} (hβ' : β' * β = 1) (hβ : ∀ j i, K j i * β ∈ integralAdeles (𝓞 E) E)
@@ -124,8 +134,9 @@ private theorem mulVec_mem_span_col {r : ℕ} [Fintype ι] {X : Matrix κ (Fin r
   exact Finset.sum_congr rfl fun j _ ↦ by linear_combination X k j * c j * hβ'
 
 omit [Fintype κ] in
-/-- If `S` contains `B (b e)` for every integral vector `e`, where `b ≠ 0` is an integer of `E`,
-then `S` has finite index in the `Ô`-span of the columns of `B`. -/
+/-- If {lean}`S` contains $`B(b e)` for every integral vector $`e`, where $`b \ne 0` is an integer
+of {lean}`E`, then {lean}`S` has finite index in the {forward_lean}`Ô`-span of the columns of
+{lean}`B`. -/
 private theorem relIndex_span_col_ne_zero {r : ℕ} {B : Matrix κ (Fin r) 𝔸ᶠ[E]}
     {S : Submodule (integralAdeles (𝓞 E) E) (κ → 𝔸ᶠ[E])} {b : 𝓞 E} (hb : b ≠ 0)
     (hS : ∀ e : Fin r → integralAdeles (𝓞 E) E,
@@ -156,9 +167,9 @@ private theorem relIndex_span_col_ne_zero {r : ℕ} {B : Matrix κ (Fin r) 𝔸�
     convert hb'.isUnit.map (algebraMap E 𝔸ᶠ[E]) using 1
   exact cardQuot_span_singleton_ne_zero hunit
 
-/-- The `Ô`-module of the vectors `u = X c` in the column space of `X`, the matrix `x` over `E`
-with independent columns read over `𝔸_f`, such that `H u` is integral, is a lattice of rank `r` if
-`H` has a left inverse. -/
+/-- The {forward_lean}`Ô`-module of the vectors $`u = X c` in the column space of $`X`, the matrix
+{lean}`x` over {lean}`E` with independent columns read over $`\mathbb{A}_f`, such that $`H u` is
+integral, is a lattice of rank {lean}`r` if {lean}`H` has a left inverse. -/
 private theorem isLatticeOfRank_of_forall_mem_iff [Fintype ι] [DecidableEq κ] {r : ℕ}
     {x : Matrix κ (Fin r) E} (hx : LinearIndependent E x.col) {H : Matrix ι κ 𝔸ᶠ[E]}
     (hH : ∃ H' : Matrix κ ι 𝔸ᶠ[E], H' * H = 1)
@@ -201,8 +212,8 @@ private theorem isLatticeOfRank_of_forall_mem_iff [Fintype ι] [DecidableEq κ] 
       rw [← mul_assoc, mul_right_comm]
       exact mul_mem (hG (i, j)) (e j).property
 
-/-- **Saturated lattices are lattices.** If `H` has a left inverse, the saturated lattice of a
-subspace `U ⊂ E^κ` for `H` is a lattice of rank `dim U`. -/
+/-- *Saturated lattices are lattices.* If {lean}`H` has a left inverse, the saturated lattice of a
+subspace $`U \subset E^{\kappa}` for {lean}`H` is a lattice of rank $`\dim U`. -/
 theorem isLatticeOfRank_saturatedLattice [Fintype ι] [DecidableEq κ] {U : Submodule E (κ → E)}
     {H : Matrix ι κ 𝔸ᶠ[E]} (hH : ∃ H' : Matrix κ ι 𝔸ᶠ[E], H' * H = 1) :
     IsLatticeOfRank (Module.finrank E U) (saturatedLattice U H) := by

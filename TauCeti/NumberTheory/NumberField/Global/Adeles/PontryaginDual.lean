@@ -16,65 +16,79 @@ import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Infinite.Basic
 import TauCeti.Topology.Algebra.RestrictedProduct.PontryaginDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin self-duality of the adeles
 
-Let `K` be a number field with adele ring `𝔸 = K∞ × 𝔸ᶠ` and standard additive character
-`ψ = adeleAddChar K`, `ψ (x) = ψ_∞ (x_∞) · ψ_f (x_f)`. This file proves that `y ↦ ψ (· y)` is an
-isomorphism of topological groups from `𝔸` onto its Pontryagin dual, and likewise for the
-infinite adeles with `ψ_∞` and the finite adeles with `ψ_f`. Together with `K^⊥ = K`
-(`forall_adeleAddChar_algebraMap_mul_eq_one_iff`) this gives the self-duality of `𝔸` for every
-nontrivial continuous character trivial on `K` in place of `ψ`, since such a character is
-`ψ (a ·)` for some `a ∈ Kˣ`.
+Let $`K` be a number field with adele ring $`\mathbb{A} = K_{\infty} \times \mathbb{A}^f` and
+standard additive character $`\psi = \operatorname{adeleAddChar}(K)`,
+$`\psi (x) = \psi_{\infty} (x_{\infty}) \cdot \psi_f (x_f)`. This file proves that
+$`y \mapsto \psi (\cdot y)` is an isomorphism of topological groups from $`\mathbb{A}` onto its
+Pontryagin dual, and likewise for the infinite adeles with $`\psi_{\infty}` and the finite adeles
+with $`\psi_f`. Together with $`K^{\perp} = K`
+({name (full := TauCeti.GlobalNumberFields.forall_adeleAddChar_algebraMap_mul_eq_one_iff)}`forall_adeleAddChar_algebraMap_mul_eq_one_iff`)
+this gives the self-duality of $`\mathbb{A}` for every nontrivial continuous character trivial on
+$`K` in place of $`\psi`, since such a character is $`\psi (a \cdot)` for some $`a \in K^x`.
 
-* **Infinite adeles.** Read in the mixed space `ℝ^{r₁} × ℂ^{r₂}`, the trace pairing
-  `(x, y) ↦ -Tr_∞ (x y)` is the Euclidean pairing `mixedInnerBilin` with its second argument
-  changed by `-traceToEuclidean K` (`infiniteAdeleTrace_mul`), hence a nondegenerate real
-  bilinear form, so every continuous character of the finite-dimensional real vector space is
-  `𝐞 (-Tr_∞ (· y))` (`AddChar.pairingDual_surjective`).
-* **Finite adeles.** A continuous character `χ` of the restricted product `𝔸ᶠ = Πʳ_v [K_v, 𝒪_v]`
-  is the finite product of its restrictions `χ_v` to the factors, and `χ_v` is trivial on `𝒪_v`
-  for all but finitely many `v` (`PontryaginDual.restrictedProductMulEquiv`). By the local
-  self-duality, `χ_v = ψ_v (a_v ·)`, and `a_v ∈ 𝒪_v` whenever `χ_v` is trivial on `𝒪_v` and `v`
-  does not divide the different, since the annihilator of `𝒪_v` is the local inverse different.
-  So `a = (a_v)` is a finite adele and `χ = ψ_f (a ·)`, as `ψ_f = ∏_v ψ_v`.
-* **Topology.** The map `y ↦ ψ (· y)` is continuous, injective because `ψ` is primitive, and
-  surjective by the two previous steps; it is open by the open mapping theorem, the adeles
-  being locally compact and σ-compact (`AddChar.mulShiftContinuousMulEquiv`).
+* *Infinite adeles.* Read in the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, the trace
+  pairing $`(x, y) \mapsto -\operatorname{Tr}_{\infty} (x y)` is the Euclidean pairing
+  {name (full := TauCeti.NumberField.mixedEmbedding.mixedInnerBilin)}`mixedInnerBilin` with its
+  second argument changed by $`-\operatorname{traceToEuclidean}(K)`
+  ({name (full := TauCeti.GlobalNumberFields.infiniteAdeleTrace_mul)}`infiniteAdeleTrace_mul`),
+  hence a nondegenerate real bilinear form, so every continuous character of the finite-dimensional
+  real vector space is $`\mathbf{e} (-\operatorname{Tr}_{\infty} (\cdot y))`
+  ({name}`AddChar.pairingDual_surjective`).
+* *Finite adeles.* A continuous character $`\chi` of the restricted product
+  $`\mathbb{A}^f = \Pi^r_v [K_v, \mathcal{O}_v]` is the finite product of its restrictions $`\chi_v`
+  to the factors, and $`\chi_v` is trivial on $`\mathcal{O}_v` for all but finitely many $`v`
+  ({name}`PontryaginDual.restrictedProductMulEquiv`). By the local self-duality,
+  $`\chi_v = \psi_v (a_v \cdot)`, and $`a_v \in \mathcal{O}_v` whenever $`\chi_v` is trivial on
+  $`\mathcal{O}_v` and $`v` does not divide the different, since the annihilator of $`\mathcal{O}_v`
+  is the local inverse different. So $`a = (a_v)` is a finite adele and $`\chi = \psi_f (a \cdot)`,
+  as $`\psi_f = \prod_v \psi_v`.
+* *Topology.* The map $`y \mapsto \psi (\cdot y)` is continuous, injective because $`\psi` is
+  primitive, and surjective by the two previous steps; it is open by the open mapping theorem, the
+  adeles being locally compact and σ-compact ({name}`AddChar.mulShiftContinuousMulEquiv`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_eq_infiniteAdeleAddChar_mulShift`,
-  `TauCeti.GlobalNumberFields.exists_eq_finiteAdeleAddChar_mulShift`,
-  `TauCeti.GlobalNumberFields.existsUnique_eq_adeleAddChar_mulShift`: every continuous additive
-  character is `ψ (a ·)`, for exactly one `a` in the case of the adeles.
-* `TauCeti.GlobalNumberFields.infiniteAdeleContinuousMulEquiv`,
-  `TauCeti.GlobalNumberFields.finiteAdeleContinuousMulEquiv`,
-  `TauCeti.GlobalNumberFields.adeleContinuousMulEquiv`: Pontryagin self-duality of the infinite
-  adeles, the finite adeles and the adeles.
-* `TauCeti.GlobalNumberFields.exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap`: a nontrivial
-  continuous character of `𝔸` trivial on `K` is `ψ (a ·)` for some `a ∈ Kˣ`.
-* `TauCeti.GlobalNumberFields.isPrimitive_of_forall_algebraMap_eq_one`,
-  `TauCeti.GlobalNumberFields.exists_eq_mulShift_of_forall_algebraMap_eq_one`: such a character
-  `ψ'` is primitive, and every continuous character of `𝔸` is `ψ' (a ·)`.
-* `TauCeti.GlobalNumberFields.adeleRing_selfDual`: the self-duality of `𝔸` and `K^⊥ = K` for every
-  nontrivial continuous character of `𝔸` trivial on `K`.
+* {forward}`TauCeti.GlobalNumberFields.exists_eq_infiniteAdeleAddChar_mulShift`,
+  {forward}`TauCeti.GlobalNumberFields.exists_eq_finiteAdeleAddChar_mulShift`,
+  {forward}`TauCeti.GlobalNumberFields.existsUnique_eq_adeleAddChar_mulShift`: every continuous
+  additive character is $`\psi (a \cdot)`, for exactly one $`a` in the case of the adeles.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleContinuousMulEquiv`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleContinuousMulEquiv`,
+  {forward}`TauCeti.GlobalNumberFields.adeleContinuousMulEquiv`: Pontryagin self-duality of the
+  infinite adeles, the finite adeles and the adeles.
+* {forward}`TauCeti.GlobalNumberFields.exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap`: a
+  nontrivial continuous character of $`\mathbb{A}` trivial on $`K` is $`\psi (a \cdot)` for some
+  $`a \in K^x`.
+* {forward}`TauCeti.GlobalNumberFields.isPrimitive_of_forall_algebraMap_eq_one`,
+  {forward}`TauCeti.GlobalNumberFields.exists_eq_mulShift_of_forall_algebraMap_eq_one`: such a
+  character $`\psi'` is primitive, and every continuous character of $`\mathbb{A}` is
+  $`\psi' (a \cdot)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleRing_selfDual`: the self-duality of $`\mathbb{A}` and
+  $`K^{\perp} = K` for every nontrivial continuous character of $`\mathbb{A}` trivial on $`K`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §§3.2, 4.1.
-* A. Weil, *Basic Number Theory*, Chapter IV, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §§3.2, 4.1.
+* A. Weil, _Basic Number Theory_, Chapter IV, §2.
 
-The Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo, commit
-6dfe34ef2e) proves the Plancherel self-duality of the adelic Tamagawa measure
-(`additiveTamagawaMeasure_selfDual`) and the annihilator statement `K^⊥ = K`
-(`adeleCharacter_annihilator_diagonal`) in `RiemannMasullo/AppA_AlgebraicNT/Sec3.lean`, through
-rational coordinates and the local self-dualities of `ℝ`, `ℂ` and `ℚ_p`
-(`exists_padicPontryaginDualEquiv` there). The topological self-duality of the adeles is not
-stated there; here it is assembled from the local self-duality at every place and the duality of
-restricted products.
+The Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo, commit 6dfe34ef2e)
+proves the Plancherel self-duality of the adelic Tamagawa measure (the source's additive Tamagawa
+self-duality theorem) and the annihilator statement $`K^{\perp} = K` (the source's diagonal
+annihilator theorem) in [RiemannMasullo/AppA\_AlgebraicNT/Sec3.lean][Sec3], through rational
+coordinates and the local self-dualities of $`\mathbb{R}`, $`\mathbb{C}` and $`\mathbb{Q}_p` (the
+source's $`p`-adic Pontryagin dual equivalence lemma there). The topological self-duality of the
+adeles is not stated there; here it is assembled from the local self-duality at every place and the
+duality of restricted products.
+
+[Sec3]: https://github.com/mccorvie/riemann-masullo/blob/6dfe34ef2ef48f1f2c2cfd2274b73663a0eac07c/RiemannMasullo/AppA_AlgebraicNT/Sec3.lean
 -/
 
 public section
@@ -91,14 +105,14 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Primitivity of the infinite and finite characters -/
 
-/-- The standard character of the finite adeles is primitive: if `ψ_f (x z) = 1` for every finite
-adele `x`, then `z = 0`. -/
+/-- The standard character of the finite adeles is primitive: if $`\psi_f(x z) = 1` for every finite
+adele $`x`, then $`z = 0`. -/
 theorem isPrimitive_finiteAdeleAddChar : (finiteAdeleAddChar K).IsPrimitive := fun z hz h ↦
   hz (eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one fun ξ ↦ by
     rw [mul_comm, ← mulShift_apply, h, _root_.one_apply])
 
-/-- The standard character of the infinite adeles is primitive: if `ψ_∞ (x y) = 1` for every
-infinite adele `x`, then `y = 0`. -/
+/-- The standard character of the infinite adeles is primitive: if $`\psi_{\infty} (x y) = 1` for
+every infinite adele $`x`, then $`y = 0`. -/
 theorem isPrimitive_infiniteAdeleAddChar : (infiniteAdeleAddChar K).IsPrimitive := by
   intro y hy h
   refine isPrimitive_adeleAddChar (a := ((y, 0) : 𝔸[K])) (fun h0 ↦ hy (congrArg Prod.fst h0))
@@ -108,7 +122,7 @@ theorem isPrimitive_infiniteAdeleAddChar : (infiniteAdeleAddChar K).IsPrimitive 
 
 /-! ### The infinite adeles -/
 
-/-- **Every continuous additive character of the infinite adeles is `ψ_∞ (a ·)`.** -/
+/-- *Every continuous additive character of the infinite adeles is $`\psi_{\infty} (a \cdot)`.* -/
 theorem exists_eq_infiniteAdeleAddChar_mulShift {χ : AddChar (InfiniteAdeleRing K) Circle}
     (hχ : Continuous χ) : ∃ a, χ = (infiniteAdeleAddChar K).mulShift a := by
   set Φ := InfiniteAdeleRing.continuousAddEquivMixedSpace K
@@ -143,13 +157,13 @@ theorem exists_eq_infiniteAdeleAddChar_mulShift {χ : AddChar (InfiniteAdeleRing
 /-! ### The finite adeles -/
 
 variable (K) in
-/-- The local integers `𝒪_v`, as a subgroup of `Multiplicative K_v`. -/
+/-- The local integers $`\mathcal{O}_v`, as a subgroup of {name}`Multiplicative` $`K_v`. -/
 private abbrev integersSubgroup (v : HeightOneSpectrum (𝓞 K)) :
     Subgroup (Multiplicative (v.adicCompletion K)) :=
   AddSubgroup.toSubgroup (v.adicCompletionIntegers K).toSubring.toAddSubgroup
 
 variable (K) in
-/-- The finite adeles as the restricted product of the groups `Multiplicative K_v`. -/
+/-- The finite adeles as the restricted product of the groups {name}`Multiplicative` $`K_v`. -/
 private def ofMulRestrictedProduct :
     (Πʳ v, [Multiplicative (v.adicCompletion K), integersSubgroup K v]) →ₜ*
       Multiplicative (FiniteAdeleRing (𝓞 K) K) where
@@ -164,24 +178,25 @@ private def ofMulRestrictedProduct :
     fun _ ↦ continuous_toAdd)
 
 variable (K) in
-/-- A finite adele, as an element of the restricted product of the groups `Multiplicative K_v`. -/
+/-- A finite adele, as an element of the restricted product of the groups {name}`Multiplicative`
+$`K_v`. -/
 private def toMulRestrictedProduct (y : FiniteAdeleRing (𝓞 K) K) :
     Πʳ v, [Multiplicative (v.adicCompletion K), integersSubgroup K v] :=
   RestrictedProduct.mapAlong (fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K) _ id
     Filter.tendsto_id
     (fun _ ↦ Multiplicative.ofAdd) (.of_forall fun _ _ h ↦ h) y
 
-/-- `ofMulRestrictedProduct` undoes `toMulRestrictedProduct`. -/
+/-- {name}`ofMulRestrictedProduct` undoes {name}`toMulRestrictedProduct`. -/
 private theorem ofMulRestrictedProduct_toMulRestrictedProduct (y : FiniteAdeleRing (𝓞 K) K) :
     ofMulRestrictedProduct K (toMulRestrictedProduct K y) = .ofAdd y :=
   (rfl)
 
-/-- The `v`-component of `toMulRestrictedProduct K y` is `y v`. -/
+/-- The {lean}`v`-component of {lean}`toMulRestrictedProduct K y` is {lean}`y v`. -/
 private theorem toMulRestrictedProduct_apply (y : FiniteAdeleRing (𝓞 K) K)
     (v : HeightOneSpectrum (𝓞 K)) : toMulRestrictedProduct K y v = .ofAdd (y v) :=
   (rfl)
 
-/-- **Every continuous additive character of the finite adeles is `ψ_f (a ·)`.** -/
+/-- *Every continuous additive character of the finite adeles is $`\psi_f (a \cdot)`.* -/
 theorem exists_eq_finiteAdeleAddChar_mulShift {χ : AddChar (FiniteAdeleRing (𝓞 K) K) Circle}
     (hχ : Continuous χ) : ∃ a, χ = (finiteAdeleAddChar K).mulShift a := by
   classical
@@ -226,7 +241,7 @@ theorem exists_eq_finiteAdeleAddChar_mulShift {χ : AddChar (FiniteAdeleRing (�
 
 /-! ### The adeles -/
 
-/-- **Every continuous additive character of the adeles is `ψ (a ·)`.** -/
+/-- *Every continuous additive character of the adeles is $`\psi (a \cdot)`.* -/
 theorem exists_eq_adeleAddChar_mulShift {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ) :
     ∃ a, χ = (adeleAddChar K).mulShift a := by
   -- `𝔸[K]` is by definition the product `K∞ × 𝔸ᶠ`; `χ'` is `χ` seen on that product, so that
@@ -243,8 +258,8 @@ theorem exists_eq_adeleAddChar_mulShift {χ : AddChar 𝔸[K] Circle} (hχ : Con
   rw [← coprodEquiv.apply_symm_apply χ', coprodEquiv_apply, hb, hc, mulShift_apply,
     mulShift_apply, mulShift_apply, adeleAddChar_apply, Prod.fst_mul, Prod.snd_mul]
 
-/-- **Pontryagin duality of the adeles, as a statement about characters**: every continuous
-additive character of `𝔸` is `ψ (a ·)` for exactly one adele `a`. -/
+/-- *Pontryagin duality of the adeles, as a statement about characters*: every continuous
+additive character of $`\mathbb{A}` is $`\psi (a \cdot)` for exactly one adele $`a`. -/
 theorem existsUnique_eq_adeleAddChar_mulShift {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ) :
     ∃! a, χ = (adeleAddChar K).mulShift a := by
   obtain ⟨a, rfl⟩ := exists_eq_adeleAddChar_mulShift hχ
@@ -254,51 +269,54 @@ theorem existsUnique_eq_adeleAddChar_mulShift {χ : AddChar 𝔸[K] Circle} (hχ
 
 variable (K)
 
-/-- **Pontryagin self-duality of the infinite adeles**: `a ↦ ψ_∞ (· a)` is an isomorphism of
-topological groups from `K∞` onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of the infinite adeles*: $`a \mapsto \psi_{\infty} (\cdot a)` is an
+isomorphism of topological groups from {lean}`K∞` onto its Pontryagin dual. -/
 def infiniteAdeleContinuousMulEquiv :
     Multiplicative (InfiniteAdeleRing K) ≃ₜ*
       PontryaginDual (Multiplicative (InfiniteAdeleRing K)) :=
   mulShiftContinuousMulEquiv (infiniteAdeleAddChar K) continuous_infiniteAdeleAddChar
     isPrimitive_infiniteAdeleAddChar fun _ ↦ exists_eq_infiniteAdeleAddChar_mulShift
 
-/-- **Pontryagin self-duality of the finite adeles**: `a ↦ ψ_f (· a)` is an isomorphism of
-topological groups from `𝔸ᶠ` onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of the finite adeles*: $`a \mapsto \psi_f (\cdot a)` is an isomorphism
+of topological groups from $`\mathbb{A}^f` onto its Pontryagin dual. -/
 def finiteAdeleContinuousMulEquiv :
     Multiplicative (FiniteAdeleRing (𝓞 K) K) ≃ₜ*
       PontryaginDual (Multiplicative (FiniteAdeleRing (𝓞 K) K)) :=
   mulShiftContinuousMulEquiv (finiteAdeleAddChar K) continuous_finiteAdeleAddChar
     isPrimitive_finiteAdeleAddChar fun _ ↦ exists_eq_finiteAdeleAddChar_mulShift
 
-/-- **Pontryagin self-duality of the adeles**: `a ↦ ψ (· a)` is an isomorphism of topological
-groups from `𝔸` onto its Pontryagin dual. -/
+/-- *Pontryagin self-duality of the adeles*: $`a \mapsto \psi (\cdot a)` is an isomorphism of
+topological groups from $`\mathbb{A}` onto its Pontryagin dual. -/
 def adeleContinuousMulEquiv : Multiplicative 𝔸[K] ≃ₜ* PontryaginDual (Multiplicative 𝔸[K]) :=
   mulShiftContinuousMulEquiv (adeleAddChar K) continuous_adeleAddChar isPrimitive_adeleAddChar
     fun _ ↦ exists_eq_adeleAddChar_mulShift
 
 variable {K}
 
-/-- `infiniteAdeleContinuousMulEquiv` sends `a` to the character `x ↦ ψ_∞ (x a)`. -/
+/-- {name}`infiniteAdeleContinuousMulEquiv` sends {lean}`a` to the character
+$`x \mapsto \psi_{\infty} (x a)`. -/
 @[simp]
 theorem infiniteAdeleContinuousMulEquiv_apply_apply (a x : InfiniteAdeleRing K) :
     infiniteAdeleContinuousMulEquiv K (.ofAdd a) (.ofAdd x) = infiniteAdeleAddChar K (x * a) :=
   mulShiftContinuousMulEquiv_apply_apply ..
 
-/-- `finiteAdeleContinuousMulEquiv` sends `a` to the character `x ↦ ψ_f (x a)`. -/
+/-- {name}`finiteAdeleContinuousMulEquiv` sends {lean}`a` to the character $`x \mapsto \psi_f(x a)`.
+-/
 @[simp]
 theorem finiteAdeleContinuousMulEquiv_apply_apply (a x : FiniteAdeleRing (𝓞 K) K) :
     finiteAdeleContinuousMulEquiv K (.ofAdd a) (.ofAdd x) = finiteAdeleAddChar K (x * a) :=
   mulShiftContinuousMulEquiv_apply_apply ..
 
-/-- `adeleContinuousMulEquiv` sends `a` to the character `x ↦ ψ (x a)`. -/
+/-- {name}`adeleContinuousMulEquiv` sends {lean}`a` to the character $`x \mapsto \psi(x a)`. -/
 @[simp]
 theorem adeleContinuousMulEquiv_apply_apply (a x : 𝔸[K]) :
     adeleContinuousMulEquiv K (.ofAdd a) (.ofAdd x) = adeleAddChar K (x * a) :=
   mulShiftContinuousMulEquiv_apply_apply ..
 
-/-! ### Other characters trivial on `K` -/
+/-! ### Other characters trivial on $`K` -/
 
-/-- **A nontrivial continuous character of `𝔸` trivial on `K` is `ψ (a ·)` for some `a ∈ Kˣ`.** -/
+/-- *A nontrivial continuous character of $`\mathbb{A}` trivial on {lean}`K` is $`\psi (a \cdot)`
+for some $`a \in K^x`.* -/
 theorem exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap {ψ : AddChar 𝔸[K] Circle}
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hK : ∀ ξ : K, ψ (algebraMap K 𝔸[K] ξ) = 1) :
     ∃ a : K, a ≠ 0 ∧ ψ = (adeleAddChar K).mulShift (algebraMap K 𝔸[K] a) := by
@@ -308,9 +326,9 @@ theorem exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap {ψ : AddChar 𝔸[K]
   refine ⟨a, fun ha ↦ h1 ?_, rfl⟩
   rw [ha, map_zero, mulShift_zero]
 
-/-- **`K` is its own annihilator for every nontrivial continuous character trivial on `K`**: for
-such a character `ψ'` of `𝔸`, an adele `y` satisfies `ψ' (ξ y) = 1` for every `ξ ∈ K` exactly
-when `y ∈ K`. -/
+/-- *{lean}`K` is its own annihilator for every nontrivial continuous character trivial on
+{lean}`K`*: for such a character $`\psi'` of $`\mathbb{A}`, an adele {lean}`y` satisfies
+$`\psi'(\xi y) = 1` for every $`\xi \in K` exactly when $`y \in K`. -/
 theorem forall_algebraMap_mul_eq_one_iff_of_forall_algebraMap_eq_one {ψ : AddChar 𝔸[K] Circle}
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hK : ∀ ξ : K, ψ (algebraMap K 𝔸[K] ξ) = 1) (y : 𝔸[K]) :
     (∀ ξ : K, ψ (algebraMap K 𝔸[K] ξ * y) = 1) ↔ y ∈ Set.range (algebraMap K 𝔸[K]) := by
@@ -319,8 +337,8 @@ theorem forall_algebraMap_mul_eq_one_iff_of_forall_algebraMap_eq_one {ψ : AddCh
   rw [forall_adeleAddChar_algebraMap_mul_eq_one_iff, ← Algebra.smul_def]
   simpa using ((Algebra.linearMap K 𝔸[K]).range).smul_mem_iff (x := y) ha
 
-/-- **A nontrivial continuous character of `𝔸` trivial on `K` is primitive**: `ψ' (a ·)` is
-nontrivial for every nonzero adele `a`. -/
+/-- *A nontrivial continuous character of $`\mathbb{A}` trivial on {lean}`K` is primitive*:
+$`\psi' (a \cdot)` is nontrivial for every nonzero adele {lean}`a`. -/
 theorem isPrimitive_of_forall_algebraMap_eq_one {ψ : AddChar 𝔸[K] Circle} (hψ : Continuous ψ)
     (h1 : ψ ≠ 1) (hK : ∀ ξ : K, ψ (algebraMap K 𝔸[K] ξ) = 1) : ψ.IsPrimitive := by
   obtain ⟨a, ha, rfl⟩ := exists_ne_zero_eq_adeleAddChar_mulShift_algebraMap hψ h1 hK
@@ -329,8 +347,8 @@ theorem isPrimitive_of_forall_algebraMap_eq_one {ψ : AddChar 𝔸[K] Circle} (h
   refine isPrimitive_adeleAddChar fun h ↦ hc ?_
   exact (((isUnit_iff_ne_zero.2 ha).map (algebraMap K 𝔸[K])).mul_right_eq_zero).1 h
 
-/-- **Every continuous character of `𝔸` is `ψ' (a ·)`** for a nontrivial continuous character `ψ'`
-trivial on `K` in place of the standard character. -/
+/-- *Every continuous character of $`\mathbb{A}` is $`\psi' (a \cdot)`* for a nontrivial continuous
+character $`\psi'` trivial on {lean}`K` in place of the standard character. -/
 theorem exists_eq_mulShift_of_forall_algebraMap_eq_one {ψ : AddChar 𝔸[K] Circle}
     (hψ : Continuous ψ) (h1 : ψ ≠ 1) (hK : ∀ ξ : K, ψ (algebraMap K 𝔸[K] ξ) = 1)
     {χ : AddChar 𝔸[K] Circle} (hχ : Continuous χ) : ∃ a, χ = ψ.mulShift a := by
@@ -340,9 +358,10 @@ theorem exists_eq_mulShift_of_forall_algebraMap_eq_one {ψ : AddChar 𝔸[K] Cir
   rw [mulShift_mulShift, ← mul_assoc, ← map_mul, mul_inv_cancel₀ ha, map_one, one_mul]
 
 variable (K) in
-/-- **Self-duality of the adeles**: `𝔸_K` has a nontrivial continuous character trivial on `K`,
-namely the standard character `ψ`, and for every such character `ψ'` the map `y ↦ ψ' (· y)` is a
-homeomorphism of `𝔸_K` onto its Pontryagin dual under which the annihilator of `K` is `K`. -/
+/-- *Self-duality of the adeles*: $`\mathbb{A}_K` has a nontrivial continuous character trivial on
+{lean}`K`, namely the standard character $`\psi`, and for every such character $`\psi'` the map
+$`y \mapsto \psi' (\cdot y)` is a homeomorphism of $`\mathbb{A}_K` onto its Pontryagin dual under
+which the annihilator of {lean}`K` is {lean}`K`. -/
 theorem adeleRing_selfDual :
     (∃ ψ : PontryaginDual (Multiplicative (AdeleRing (𝓞 K) K)), ψ ≠ 1 ∧
       ∀ ξ : K, ψ (Multiplicative.ofAdd (algebraMap K (AdeleRing (𝓞 K) K) ξ)) = 1) ∧

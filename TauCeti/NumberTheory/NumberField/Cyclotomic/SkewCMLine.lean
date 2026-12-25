@@ -11,41 +11,47 @@ import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.CMField.SignPrescription
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Different
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew CM lines of prime-power cyclotomic fields
 
-Let `K` be a cyclotomic field of prime-power level `p ^ (k + 1)` with a primitive root `ζ`. For
-any `η` with `η ^ 2 = ζ ^ p ^ k`, the element `δ = (η - η⁻¹) / p ^ (k + 1)` generates the inverse
-different (`IsPrimitiveRoot.dual_one_eq_spanSingleton_sub_inv_div`). Since `η` is a root of
-unity, complex conjugation inverts it, so `δ` is purely imaginary and `(𝓞 K, δ)` is a skew CM line
-(`IsPrimitiveRoot.isSkewCMLine_one`). In `ℚ(i)`, with `ζ = η = i`, this is the line `(ℤ[i], i/2)`.
-Such an `η` is `ζ ^ (p ^ k * (p + 1) / 2)` unless `p ^ (k + 1) = 2`, in which case `K = ℚ` is not
-CM. So the ring of integers of every CM cyclotomic field of prime-power level carries a skew CM
-line (`IsCyclotomicExtension.Rat.exists_isSkewCMLine_one`). These are the initial lines in the
-proof of Feng–Galatius–Venkatesh, Proposition 4.7.
+Let $`K` be a cyclotomic field of prime-power level $`p^{k + 1}` with a primitive root $`\zeta`. For
+any $`\eta` with $`\eta^2 = \zeta^{p^k}`, the element $`\delta = (\eta - \eta^{-1}) / p^{k + 1}`
+generates the inverse different ({name}`IsPrimitiveRoot.dual_one_eq_spanSingleton_sub_inv_div`).
+Since $`\eta` is a root of unity, complex conjugation inverts it, so $`\delta` is purely imaginary
+and $`(\mathcal{O} K, \delta)` is a skew CM line ({forward}`IsPrimitiveRoot.isSkewCMLine_one`). In
+$`\mathbb{Q}(i)`, with $`\zeta = \eta = i`, this is the line $`(\mathbb{Z}[i], i/2)`. Such an
+$`\eta` is $`\zeta^{p^k \cdot (p + 1) / 2}` unless $`p^{k + 1} = 2`, in which case $`K = \mathbb{Q}`
+is not CM. So the ring of integers of every CM cyclotomic field of prime-power level carries a skew
+CM line ({forward}`IsCyclotomicExtension.Rat.exists_isSkewCMLine_one`). These are the initial lines
+in the proof of Feng–Galatius–Venkatesh, Proposition 4.7.
 
-For odd `p`, the integer `ζ - ζ⁻¹` is purely imaginary of prime norm
-(`IsPrimitiveRoot.exists_coe_eq_sub_inv_and_prime_norm`), so the prime of the maximal real
-subfield above `p` ramifies and hermitian lines of every signature exist
-(`exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`).
-Tensoring the lines `(𝓞 K, δ)` and `(L (conj L)⁻¹, δ)` with such a line `(X, t)` and with its
-inverse `(X⁻¹, t⁻¹)` gives skew CM lines of any prescribed CM type `Φ` whose ideals multiply to
-`L (conj L)⁻¹` (`IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq`). This is
-Feng–Galatius–Venkatesh, Proposition 4.7, with the hermitian line of their Lemma 4.8 replaced by
-one that need not be prime.
+For odd $`p`, the integer $`\zeta - \zeta^{-1}` is purely imaginary of prime norm
+({name}`IsPrimitiveRoot.exists_coe_eq_sub_inv_and_prime_norm`), so the prime of the maximal real
+subfield above $`p` ramifies and hermitian lines of every signature exist
+({name (full := TauCeti.NumberField.IsCMField.exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one)}`exists_sign_eq_and_spanSingleton_mul_mul_conjugateFractionalIdeal_eq_one`).
+Tensoring the lines $`(\mathcal{O} K, \delta)` and $`(L (\overline{L})^{-1}, \delta)` with such a
+line $`(X, t)` and with its inverse $`(X^{-1}, t^{-1})` gives skew CM lines of any prescribed CM
+type $`\Phi` whose ideals multiply to $`L \operatorname{conj}(L)^{-1}`
+({forward}`IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq`). This is
+Feng–Galatius–Venkatesh, Proposition 4.7, with the hermitian line of their Lemma 4.8 replaced by one
+that need not be prime.
 
 ## Main results
 
-* `IsPrimitiveRoot.isSkewCMLine_one`: `(𝓞 K, (η - η⁻¹) / p ^ (k + 1))` is a skew CM line when
-  `η ^ 2 = ζ ^ p ^ k`.
-* `IsCyclotomicExtension.Rat.exists_isSkewCMLine_one`: `𝓞 K` carries a skew CM line.
-* `IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq`: for odd `p`, two skew CM lines of
-  any prescribed CM type with ideal product `L (conj L)⁻¹`.
+* {forward}`IsPrimitiveRoot.isSkewCMLine_one`: $`(\mathcal{O} K, (\eta - \eta^{-1}) / p^{k + 1})` is
+  a skew CM line when $`\eta^2 = \zeta^{p^k}`.
+* {forward}`IsCyclotomicExtension.Rat.exists_isSkewCMLine_one`: $`\mathcal{O} K` carries a skew CM
+  line.
+* {forward}`IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq`: for odd $`p`, two skew CM
+  lines of any prescribed CM type with ideal product $`L \operatorname{conj}(L)^{-1}`.
 
 ## References
 
-* T. Feng, S. Galatius, A. Venkatesh, *The Galois action on symplectic K-theory*,
+* T. Feng, S. Galatius, A. Venkatesh, _The Galois action on symplectic K-theory_,
   Invent. Math. 230 (2022), Proposition 4.7 and its proof.
 -/
 
@@ -60,8 +66,8 @@ namespace IsPrimitiveRoot
 
 variable {p k : ℕ} [Fact p.Prime] [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] {ζ : K}
 
-/-- In a CM cyclotomic field of prime-power level `p ^ (k + 1)` with primitive root `ζ`, if
-`η ^ 2 = ζ ^ p ^ k`, then `(𝓞 K, (η - η⁻¹) / p ^ (k + 1))` is a skew CM line, whose scalar
+/-- In a CM cyclotomic field of prime-power level $`p^{k + 1}` with primitive root {lean}`ζ`, if
+$`\eta^2 = \zeta^{p^k}`, then {lean}`(𝓞 K, (η - η⁻¹) / p ^ (k + 1))` is a skew CM line, whose scalar
 generates the inverse different and is purely imaginary. -/
 theorem isSkewCMLine_one (hζ : IsPrimitiveRoot ζ (p ^ (k + 1))) {η : K}
     (hη : η ^ 2 = ζ ^ p ^ k) :
@@ -98,11 +104,12 @@ theorem IsCyclotomicExtension.Rat.exists_isSkewCMLine_one (p k : ℕ) [Fact p.Pr
   refine ⟨_, hζ.isSkewCMLine_one (η := zeta (p ^ (k + 1)) ℚ K ^ (p ^ k * (p + 1) / 2)) ?_⟩
   rw [← pow_mul, Nat.div_mul_cancel h2, mul_add_one, ← pow_succ, pow_add, hζ.pow_eq_one, one_mul]
 
-/-- **Skew CM lines of every type with prescribed ideal-class product.** Let `K` be a cyclotomic
-field of odd prime-power level. For every CM type `Φ` of `K` and every nonzero fractional ideal
-`L`, there are skew CM lines `(B₁, δ₁)` and `(B₂, δ₂)`, both of type `Φ`, with
-`B₁ B₂ = L (conj L)⁻¹`; in particular their ideal classes multiply to `[L] [conj L]⁻¹`.
-See Feng–Galatius–Venkatesh, Proposition 4.7. -/
+/-- *Skew CM lines of every type with prescribed ideal-class product.* Let {lean}`K` be a cyclotomic
+field of odd prime-power level. For every CM type {lean}`Φ` of {lean}`K` and every nonzero
+fractional ideal {lean}`L`, there are skew CM lines $`(B_1, \delta_1)` and $`(B_2, \delta_2)`, both
+of type {lean}`Φ`, with $`B_1 B_2 = L \operatorname{conj}(L)^{-1}`; in particular their ideal
+classes multiply to $`[L] [\operatorname{conj}(L)]^{-1}`. See Feng–Galatius–Venkatesh, Proposition
+4.7. -/
 theorem IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq (p k : ℕ) [Fact p.Prime]
     (hp : p ≠ 2) [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] (Φ : TauCeti.CMType K)
     {L : FractionalIdeal (𝓞 K)⁰ K} (hL : L ≠ 0) :

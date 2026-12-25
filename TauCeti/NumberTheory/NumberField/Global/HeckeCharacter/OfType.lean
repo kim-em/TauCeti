@@ -12,54 +12,75 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IdealCharacter
 import TauCeti.Analysis.SpecialFunctions.Complex.ArchimedeanCharacter
 import TauCeti.NumberTheory.NumberField.Global.Ideles.PrincipalPower
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hecke characters of type `n` on the finite ideles
+# Hecke characters of type $`n` on the finite ideles
 
-Let `K` be a number field. A character `ψ` of the finite ideles `𝔸_{K,f}ˣ` is a *Hecke character
-of type `n`* (`MonoidHom.IsHeckeOfType`), for integers `n_w` indexed by the infinite places `w` of
-`K`, if its kernel is open and `ψ(x) ∏_w (Φ_w(x) / |Φ_w(x)|) ^ n_w = 1` for every `x ∈ Kˣ`, where
-`Φ_w : K → ℂ` is an embedding inducing `w`: on the principal ideles, `ψ` is inverse to the angular
-character `∏_w (Φ_w / |Φ_w|) ^ n_w` at the infinite places.
+Let $`K` be a number field. A character $`\psi` of the finite ideles $`\mathbb{A}_{K,f}^x` is a
+*Hecke character of type $`n`* ({forward}`MonoidHom.IsHeckeOfType`), for integers $`n_w` indexed by
+the infinite places $`w` of $`K`, if its kernel is open and
+$`\psi(x) \prod_w (\Phi_w(x) / |\Phi_w(x)|)^n_w = 1` for every $`x \in K^x`, where
+$`\Phi_w : K \to \mathbb{C}` is an embedding inducing $`w`: on the principal ideles, $`\psi` is
+inverse to the angular character $`\prod_w (\Phi_w / |\Phi_w|)^n_w` at the infinite places.
 
-Such a character is unitary (`MonoidHom.IsHeckeOfType.norm_eq_one`): `|ψ|` is trivial on `Kˣ`, and
-as the kernel of `ψ` is open, some power of every finite idele has the value of `ψ` at a principal
-one. In particular its Euler coefficients have modulus one
-(`MonoidHom.IsHeckeOfType.norm_heckeCoeff`), which is the bound under which the Dirichlet series of
-its ideal character converges for `Re s > 1`.
+Such a character is unitary ({forward}`MonoidHom.IsHeckeOfType.norm_eq_one`): $`|\psi|` is trivial
+on $`K^x`, and as the kernel of $`\psi` is open, some power of every finite idele has the value of
+$`\psi` at a principal one. In particular its Euler coefficients have modulus one
+({forward}`MonoidHom.IsHeckeOfType.norm_heckeCoeff`), which is the bound under which the Dirichlet
+series of its ideal character converges for $`\operatorname{Re} s > 1`.
 
 ## Main definitions
 
-* `MonoidHom.IsHeckeOfType`: Hecke characters of type `n` on the finite ideles.
+* {forward}`MonoidHom.IsHeckeOfType`: Hecke characters of type $`n` on the finite ideles.
 
 ## Main results
 
-* `MonoidHom.IsHeckeOfType.norm_eq_one`: a Hecke character of type `n` is unitary.
-* `MonoidHom.IsHeckeOfType.norm_heckeCoeff`: its Euler coefficients have modulus one.
-* `MonoidHom.IsHeckeOfType.pow`: powers of a Hecke character of type `n` have scaled type.
-* `MonoidHom.IsHeckeOfType.toHeckeCharacter`: the corresponding unitary idele-class
-  `HeckeCharacter K`, with evaluation (`toHeckeCharacter_apply_mk`,
-  `toHeckeCharacter_apply_ofFiniteIdele`), finite part (`finitePart_toHeckeCharacter`,
-  `finiteComponent_toHeckeCharacter`), shift (`shift_toHeckeCharacter`), radial triviality
-  (`toHeckeCharacter_apply_ideleClassNormSection`), complex infinity type
-  (`complexComponent_toHeckeCharacter`, `complexAngularFrequency_toHeckeCharacter`), power
-  compatibility (`toHeckeCharacter_pow`), and nontriviality (`pow_ne_one_of_isComplex`,
-  `ne_one_of_isComplex`, `exists_toHeckeCharacter_normOne_ne_one`).
+* {forward}`MonoidHom.IsHeckeOfType.norm_eq_one`: a Hecke character of type $`n` is unitary.
+* {forward}`MonoidHom.IsHeckeOfType.norm_heckeCoeff`: its Euler coefficients have modulus one.
+* {forward}`MonoidHom.IsHeckeOfType.pow`: powers of a Hecke character of type $`n` have scaled type.
+* {forward}`MonoidHom.IsHeckeOfType.toHeckeCharacter`: the corresponding unitary idele-class
+  $`\operatorname{HeckeCharacter}(K)`, with evaluation
+  ({forward (full := MonoidHom.IsHeckeOfType.toHeckeCharacter_apply_mk)}`toHeckeCharacter_apply_mk`,
+  {forward (full := MonoidHom.IsHeckeOfType.toHeckeCharacter_apply_ofFiniteIdele)}`toHeckeCharacter_apply_ofFiniteIdele`),
+  finite part
+  ({forward (full := MonoidHom.IsHeckeOfType.finitePart_toHeckeCharacter)}`finitePart_toHeckeCharacter`,
+  {forward (full := MonoidHom.IsHeckeOfType.finiteComponent_toHeckeCharacter)}`finiteComponent_toHeckeCharacter`),
+  shift
+  ({forward (full := MonoidHom.IsHeckeOfType.shift_toHeckeCharacter)}`shift_toHeckeCharacter`),
+  radial triviality
+  ({forward (full := MonoidHom.IsHeckeOfType.toHeckeCharacter_apply_ideleClassNormSection)}`toHeckeCharacter_apply_ideleClassNormSection`),
+  complex infinity type
+  ({forward (full := MonoidHom.IsHeckeOfType.complexComponent_toHeckeCharacter)}`complexComponent_toHeckeCharacter`,
+  {forward (full := MonoidHom.IsHeckeOfType.complexAngularFrequency_toHeckeCharacter)}`complexAngularFrequency_toHeckeCharacter`),
+  power compatibility
+  ({forward (full := MonoidHom.IsHeckeOfType.toHeckeCharacter_pow)}`toHeckeCharacter_pow`), and
+  nontriviality
+  ({forward (full := MonoidHom.IsHeckeOfType.pow_ne_one_of_isComplex)}`pow_ne_one_of_isComplex`,
+  {forward (full := MonoidHom.IsHeckeOfType.ne_one_of_isComplex)}`ne_one_of_isComplex`,
+  {forward (full := MonoidHom.IsHeckeOfType.exists_toHeckeCharacter_normOne_ne_one)}`exists_toHeckeCharacter_normOne_ne_one`).
 
 ## Provenance
 
-The definition `MonoidHom.IsHeckeOfType` corresponds to `New.IsHeckeOfType` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
-`src/Lib/ClassField/HeckeL/EulerProduct.lean`. The unitarity, powers, and nontriviality of Hecke
-characters of type `n` correspond to `New.IsHeckeOfType.norm_eq_one`,
-`New.IsHeckeOfType.norm_heckeCoeff_le`, `New.IsHeckeOfType.pow`, and `New.IsHeckeOfType.ne_one` of
-grh-lean (at commit `72fead102f`), file `src/Lib/ClassField/HeckeL/ContinuationAtOne.lean`.
+The definition {forward}`MonoidHom.IsHeckeOfType` corresponds to the predicate New.IsHeckeOfType of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), file
+[src/Lib/ClassField/HeckeL/EulerProduct.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/ClassField/HeckeL/EulerProduct.lean).
+The unitarity, powers, and nontriviality of Hecke characters of type $`n` correspond to the source's
+unitarity lemma for New.IsHeckeOfType, the source's bound on the Euler coefficients of
+New.IsHeckeOfType, the source's power lemma New.IsHeckeOfType.pow, and the source's nontriviality
+lemma for New.IsHeckeOfType of grh-lean (at commit [72fead102f][grhlean-72fead1]), file
+[src/Lib/ClassField/HeckeL/ContinuationAtOne.lean][ContinuationAtOne].
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter XV.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter XV.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ContinuationAtOne]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean
 -/
 
 public section
@@ -72,25 +93,27 @@ section HeckeType
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A character `ψ` of the finite ideles of a number field `K` is a **Hecke character of type `n`**,
-for integers `n w` indexed by the infinite places `w` of `K`, when its kernel is open and
-`ψ(x) ∏_w (Φ_w(x) / |Φ_w(x)|) ^ n_w = 1` for every `x ∈ Kˣ`, where `Φ_w = w.embedding` is the
-embedding `K → ℂ` inducing `w` chosen by Mathlib. Replacing `Φ_w` by its complex conjugate replaces
-`n_w` by `-n_w`. -/
+/-- A character {lean}`ψ` of the finite ideles of a number field {lean}`K` is a *Hecke character of
+type {lean}`n`*, for integers $`n(w)` indexed by the infinite places $`w` of {lean}`K`, when its
+kernel is open and $`\psi(x) \prod_w (\Phi_w(x) / |\Phi_w(x)|)^n_w = 1` for every $`x \in K^x`,
+where $`\Phi_w`, i.e. {name}`NumberField.InfinitePlace.embedding` of $`w`, is the embedding
+$`K \to \mathbb{C}` inducing $`w` chosen by Mathlib. Replacing $`\Phi_w` by its complex conjugate
+replaces $`n_w` by $`-n_w`. -/
 structure IsHeckeOfType (ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ) (n : InfinitePlace K → ℤ) :
     Prop where
-  /-- The kernel of `ψ` is open. -/
+  /-- The kernel of {lean}`ψ` is open. -/
   isOpen_ker : IsOpen (ψ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)
-  /-- On the principal finite ideles, `ψ` inverts the angular character of type `n`. -/
+  /-- On the principal finite ideles, {lean}`ψ` inverts the angular character of type {lean}`n`. -/
   map_unitEmbedding_mul_prod_eq_one (x : Kˣ) :
     (ψ (unitEmbedding (𝓞 K) K x) : ℂ) *
       ∏ w, (w.embedding (x : K) / (‖w.embedding (x : K)‖ : ℂ)) ^ n w = 1
 
 variable {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ} {n : InfinitePlace K → ℤ}
 
-/-- **A Hecke character of type `n` is unitary**: `|ψ(x)| = 1` for every finite idele `x`. As the
-kernel of `ψ` is open, some power `x ^ N` with `N > 0` has the value of `ψ` at a principal finite
-idele `γ` (`MonoidHom.exists_pow_eq_apply_unitEmbedding_of_isOpen_ker`), where `ψ` is a product of
+/-- *A Hecke character of type {lean}`n` is unitary*: $`|\psi(x)| = 1` for every finite idele
+{lean}`x`. As the kernel of {lean}`ψ` is open, some power $`x^N` with $`N > 0` has the value of
+{lean}`ψ` at a principal finite idele $`\gamma`
+({name}`MonoidHom.exists_pow_eq_apply_unitEmbedding_of_isOpen_ker`), where {lean}`ψ` is a product of
 complex numbers of modulus one. -/
 theorem IsHeckeOfType.norm_eq_one (hψ : ψ.IsHeckeOfType n) (x : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     ‖(ψ x : ℂ)‖ = 1 := by
@@ -107,14 +130,14 @@ theorem IsHeckeOfType.norm_eq_one (hψ : ψ.IsHeckeOfType n) (x : (FiniteAdeleRi
   rw [norm_mul, hprod, mul_one, norm_one, ← he, Units.val_pow_eq_pow_val, norm_pow] at hγ
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hN.ne').mp hγ
 
-/-- The Euler coefficients of a Hecke character of type `n` have modulus one. -/
+/-- The Euler coefficients of a Hecke character of type {lean}`n` have modulus one. -/
 theorem IsHeckeOfType.norm_heckeCoeff (hψ : ψ.IsHeckeOfType n)
     (ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
     ‖ψ.heckeCoeff ϖ v‖ = 1 := by
   rw [heckeCoeff_def]
   exact hψ.norm_eq_one _
 
-/-- Powers of a Hecke character of type `n` are Hecke characters of the scaled type. -/
+/-- Powers of a Hecke character of type {lean}`n` are Hecke characters of the scaled type. -/
 theorem IsHeckeOfType.pow (hψ : ψ.IsHeckeOfType n) (k : ℕ) :
     (ψ ^ k).IsHeckeOfType (fun w ↦ (k : ℤ) * n w) where
   isOpen_ker := Subgroup.isOpen_mono (fun x hx ↦ by
@@ -133,8 +156,8 @@ open scoped NNReal
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The continuous angular character `x ↦ ι_w(x_w) / |ι_w(x_w)|` on `IdeleGroup (𝓞 K) K` at a
-single infinite place `w`. -/
+/-- The continuous angular character $`x \mapsto \iota_w(x_w) / |\iota_w(x_w)|` on
+{lean}`IdeleGroup (𝓞 K) K` at a single infinite place {lean}`w`. -/
 private noncomputable def ideleAngularFactor (w : InfinitePlace K) :
     IdeleGroup (𝓞 K) K →ₜ* ℂˣ :=
   TauCeti.complexAngularCharacter.comp
@@ -151,7 +174,8 @@ private theorem coe_ideleAngularFactor_apply (w : InfinitePlace K) (x : IdeleGro
           (w.ideleInfiniteCoord x : w.Completion)‖ := by
   simp [ideleAngularFactor, TauCeti.coe_complexAngularCharacter_apply]
 
-/-- The continuous idele-group character `x ↦ (∏_w (ι_w(x_w) / |ι_w(x_w)|) ^ n_w) · ψ(x_f)`. -/
+/-- The continuous idele-group character
+$`x \mapsto (\prod_w (\iota_w(x_w) / |\iota_w(x_w)|)^n_w) \cdot \psi(x_f)`. -/
 private noncomputable def toHeckeCharacterIdele {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) : IdeleGroup (𝓞 K) K →ₜ* ℂˣ :=
   (∏ w : InfinitePlace K, ideleAngularFactor w ^ n w) *
@@ -184,10 +208,11 @@ private theorem toHeckeCharacterIdele_unitEmbedding {ψ : (FiniteAdeleRing (𝓞
   rw [mul_comm]
   exact hψ.map_unitEmbedding_mul_prod_eq_one γ
 
-/-- **The idele-class Hecke character of a finite-idele Hecke character of type `n`.** On an idele
-`(x_∞, x_f)`, it evaluates to `ψ(x_f) ∏_w (ι_w(x_w) / |ι_w(x_w)|) ^ n_w`, which is trivial on
-principal ideles by `IsHeckeOfType.map_unitEmbedding_mul_prod_eq_one` and continuous because
-`ψ.ker` is open. -/
+/-- *The idele-class Hecke character of a finite-idele Hecke character of type {lean}`n`.* On an
+idele $`(x_{\infty}, x_f)`, it evaluates to
+$`\psi(x_f) \prod_w (\iota_w(x_w) / |\iota_w(x_w)|)^n_w`, which is trivial on principal ideles by
+{name}`IsHeckeOfType.map_unitEmbedding_mul_prod_eq_one` and continuous because {lean}`ψ.ker` is
+open. -/
 noncomputable def toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) : HeckeCharacter K :=
   ContinuousMonoidHom.liftOfIsQuotientMap
@@ -200,8 +225,8 @@ noncomputable def toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂ
           (MonoidHom.mem_ker.mp hx)
       exact toHeckeCharacterIdele_unitEmbedding hψ γ
 
-/-- Evaluating `hψ.toHeckeCharacter` on an idele representative multiplies the angular character
-at infinity by `ψ` on the finite part. -/
+/-- Evaluating {lean}`hψ.toHeckeCharacter` on an idele representative multiplies the angular
+character at infinity by {lean}`ψ` on the finite part. -/
 @[simp]
 theorem toHeckeCharacter_apply_mk {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (x : IdeleGroup (𝓞 K) K) :
@@ -219,7 +244,7 @@ theorem toHeckeCharacter_apply_mk {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂ�
       (toHeckeCharacterIdele hψ) _ x
   rw [h, toHeckeCharacterIdele_apply]
 
-/-- Evaluating `hψ.toHeckeCharacter` on a finite idele gives `ψ`. -/
+/-- Evaluating {lean}`hψ.toHeckeCharacter` on a finite idele gives {lean}`ψ`. -/
 @[simp]
 theorem toHeckeCharacter_apply_ofFiniteIdele {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (x : (FiniteAdeleRing (𝓞 K) K)ˣ) :
@@ -227,20 +252,20 @@ theorem toHeckeCharacter_apply_ofFiniteIdele {ψ : (FiniteAdeleRing (𝓞 K) K)�
   apply Units.ext
   simp [InfinitePlace.ideleInfiniteCoord_ofFiniteIdele]
 
-/-- The finite restriction of `hψ.toHeckeCharacter` is `ψ`. -/
+/-- The finite restriction of {lean}`hψ.toHeckeCharacter` is {lean}`ψ`. -/
 theorem finitePart_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (x : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     hψ.toHeckeCharacter.finitePart x = ψ x := by
   simp
 
-/-- The Euler coefficients of `hψ.toHeckeCharacter` equal `ψ.heckeCoeff`. -/
+/-- The Euler coefficients of {lean}`hψ.toHeckeCharacter` equal {lean}`ψ.heckeCoeff`. -/
 theorem finiteComponent_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n)
     (ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
     (hψ.toHeckeCharacter.finiteComponent v (ϖ v) : ℂ) = ψ.heckeCoeff ϖ v := by
   rw [← finitePart_unitsOfAdicCompletion, finitePart_toHeckeCharacter, MonoidHom.heckeCoeff_def]
 
-/-- `hψ.toHeckeCharacter` is unitary, hence has shift `0`. -/
+/-- {lean}`hψ.toHeckeCharacter` is unitary, hence has shift $`0`. -/
 @[simp]
 theorem shift_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) : hψ.toHeckeCharacter.shift = 0 := by
@@ -251,7 +276,7 @@ theorem shift_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     simpa only [InfinitePlace.coe_ideleInfiniteCoord] using (w.ideleInfiniteCoord x).ne_zero
   simp [hne]
 
-/-- `hψ.toHeckeCharacter` is trivial on every positive radial section. -/
+/-- {lean}`hψ.toHeckeCharacter` is trivial on every positive radial section. -/
 @[simp]
 theorem toHeckeCharacter_apply_ideleClassNormSection {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (w : InfinitePlace K) (t : ℝ≥0ˣ) :
@@ -268,8 +293,8 @@ theorem toHeckeCharacter_apply_ideleClassNormSection {ψ : (FiniteAdeleRing (�
       InfinitePlace.Completion.extensionEmbedding_ofReal, abs_of_pos hpos, hpos.ne']
   · simp [w'.ideleInfiniteCoord_ofCompletion_of_ne (R := 𝓞 K) hw'.symm]
 
-/-- At a complex place `w`, the complex local component of `hψ.toHeckeCharacter` is purely angular
-with frequency `n w`. -/
+/-- At a complex place {lean}`w`, the complex local component of {lean}`hψ.toHeckeCharacter` is
+purely angular with frequency {lean}`n w`. -/
 theorem complexComponent_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (w : {w : InfinitePlace K // w.IsComplex}) :
     hψ.toHeckeCharacter.complexComponent w = complexUnitsCharacter 0 (n w.val) := by
@@ -284,7 +309,8 @@ theorem complexComponent_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ �
     simp [v.ideleInfiniteCoord_ofCompletion_of_ne (R := 𝓞 K) hv]
   · simp
 
-/-- At a complex place `w`, the complex angular frequency of `hψ.toHeckeCharacter` is `n w`. -/
+/-- At a complex place {lean}`w`, the complex angular frequency of {lean}`hψ.toHeckeCharacter` is
+{lean}`n w`. -/
 @[simp]
 theorem complexAngularFrequency_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (w : {w : InfinitePlace K // w.IsComplex}) :
@@ -293,7 +319,7 @@ theorem complexAngularFrequency_toHeckeCharacter {ψ : (FiniteAdeleRing (𝓞 K)
     (hψ.complexComponent_toHeckeCharacter w)
   exact (complexUnitsCharacter_inj.mp h).2
 
-/-- `toHeckeCharacter` commutes with natural-number powers. -/
+/-- {name}`toHeckeCharacter` commutes with natural-number powers. -/
 @[simp]
 theorem toHeckeCharacter_pow {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (k : ℕ) :
@@ -302,7 +328,8 @@ theorem toHeckeCharacter_pow {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
   refine ContinuousMonoidHom.ext fun x ↦ ?_
   simp [map_pow]
 
-/-- If `n w ≠ 0` at some complex place `w`, then every positive power of `ψ` is nontrivial. -/
+/-- If {lean}`n w ≠ 0` at some complex place {lean}`w`, then every positive power of {lean}`ψ` is
+nontrivial. -/
 theorem pow_ne_one_of_isComplex {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) {w : InfinitePlace K} (hw : w.IsComplex)
     (hn : n w ≠ 0) {k : ℕ} (hk : k ≠ 0) : ψ ^ k ≠ 1 := by
@@ -315,7 +342,7 @@ theorem pow_ne_one_of_isComplex {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
   exact hψ.toHeckeCharacter.finitePart_pow_ne_one_of_complexAngularFrequency_ne_zero
     (w := ⟨w, hw⟩) (by simpa [hψ.complexAngularFrequency_toHeckeCharacter] using hn) hk hfin
 
-/-- If `n w ≠ 0` at some complex place `w`, then `ψ` is nontrivial. -/
+/-- If {lean}`n w ≠ 0` at some complex place {lean}`w`, then {lean}`ψ` is nontrivial. -/
 theorem ne_one_of_isComplex {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) {w : InfinitePlace K} (hw : w.IsComplex)
     (hn : n w ≠ 0) : ψ ≠ 1 := by
@@ -323,7 +350,7 @@ theorem ne_one_of_isComplex {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
   exact hψ.pow_ne_one_of_isComplex hw hn one_ne_zero
     (by rw [h]; exact MonoidHom.ext fun _ ↦ by simp)
 
-/-- `hψ.toHeckeCharacter` is nontrivial on `C_K¹` whenever `ψ ≠ 1`. -/
+/-- {lean}`hψ.toHeckeCharacter` is nontrivial on $`C_K^1` whenever $`\psi \ne 1`. -/
 theorem exists_toHeckeCharacter_normOne_ne_one {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (hψ₁ : ψ ≠ 1) :
     ∃ c : IdeleClassGroup.normOne K, hψ.toHeckeCharacter c ≠ 1 := by

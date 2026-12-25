@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Poisson.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Translation
 
+set_option doc.verso true
+
 /-!
 # One-sided adelic Poisson summation
 
@@ -22,7 +24,7 @@ measure, for which the adelic quotient has mass one.
 The argument uses translated Poisson summation for a nonnegative test function of integral one
 with small support. For adelic Poisson summation see Tate, *Fourier analysis in number fields and
 Hecke's zeta-functions*, §4.2. The sampling statement is the adelic case of
-`New.IsDualFamily.sum_le_of_fourier` in [lsernau/grh-lean][short-proof].
+the dual-family Fourier sampling lemma in [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean
 -/
@@ -69,7 +71,7 @@ theorem exists_mem_adeleSchwartzBruhat_nonneg_integral_eq_one_support_subset {U 
     exact hgU (Function.mem_support.mpr (right_ne_zero_of_mul hx))
 
 /-- Integrating against the periodization of a Schwartz–Bruhat test function pairs its
-Fourier samples with the Fourier samples of `F` at opposite frequencies. -/
+Fourier samples with the Fourier samples of {lean}`F` at opposite frequencies. -/
 theorem
   _root_.MeasureTheory.Integrable.integrable_and_integral_mul_tsum_eq_tsum_adeleSelfDualFourier_mul
     {F k : 𝔸[K] → ℂ} (hF : Integrable F μ) (hkS : k ∈ adeleSchwartzBruhat K) :
@@ -136,7 +138,7 @@ private theorem integrable_and_integral_mul_tsum_le_of_sum_norm_adeleSelfDualFou
       exact tsum_of_norm_bounded hD'.hasSum hle
     _ ≤ B := ((Equiv.neg K).tsum_eq _).trans_le (hD.tsum_le_of_sum_le hB)
 
-/-- **One-sided adelic Poisson summation.** A finite sum of rational samples of a nonnegative
+/-- *One-sided adelic Poisson summation.* A finite sum of rational samples of a nonnegative
 integrable function (nonnegative almost everywhere suffices) is bounded by a uniform bound for
 finite absolute sums of its Fourier transform at rational frequencies, provided the function is
 lower semicontinuous at the sample points. The transform uses the self-dual Haar measure. -/

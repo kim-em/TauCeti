@@ -9,49 +9,54 @@ public import TauCeti.Algebra.GroupWithZero.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Primary
 public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Ideal
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.RationalResidue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The supplementary laws for `i` and `-1` in quartic reciprocity
+# The supplementary laws for $`i` and $`-1` in quartic reciprocity
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`, and let `λ = a + b i` be primary. The quartic residue symbols of the units `i` and
-`-1` at the ideal `λ 𝓞 K` are
+Let $`K = \mathbb{Q}(i)`, given as a number field with {name}`IsCyclotomicExtension` for
+$`\{4\}` over $`\mathbb{Q}`, so that $`\mathcal{O} K = \mathbb{Z}[i]`, and let
+$`\lambda = a + b i` be primary. The quartic residue symbols of the units $`i` and $`-1`
+at the ideal $`\lambda \mathcal{O} K` are
 
-* `(i / λ)_4 = i ^ (-((a - 1) / 2))`, and
-* `(-1 / λ)_4 = (-1) ^ ((N(λ) - 1) / 4) = (-1) ^ ((a - 1) / 2)`.
+* $`(i / \lambda)_4 = i^{-((a - 1) / 2)}`, and
+* $`(-1 / \lambda)_4 = (-1)^{(N(\lambda) - 1) / 4} = (-1)^{(a - 1) / 2}`.
 
-In particular, for a rational integer `m ≡ 1 (mod 4)`, `(i / m)_4 = (-1) ^ ((m - 1) / 4)`, and
-`(-1 / m)_4 = 1` for every odd rational integer `m`. These are the supplementary laws that
-complement the law of biquadratic reciprocity for primary elements.
+In particular, for a rational integer $`m \equiv 1 (\operatorname{mod}(4))`,
+$`(i / m)_4 = (-1)^{(m - 1) / 4}`, and $`(-1 / m)_4 = 1` for every odd rational integer $`m`. These
+are the supplementary laws that complement the law of biquadratic reciprocity for primary elements.
 
 Both laws follow from the value of the power residue symbol of a root of unity at an ideal,
-`(ζ / λ)_4 = ζ ^ ((N λ - 1) / 4)` (`Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one`), and the
-congruences of `(N λ - 1) / 4` for primary `λ`: modulo `4` it is `-((a - 1) / 2)`
-(`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four_modEq_four`), and modulo `2` it is `(a - 1) / 2`
-(`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four`). The symbols are elements of `𝓞 K`; the laws
-are read in `K`, where the integer powers of `i` and `-1` live.
+$`(\zeta / \lambda)_4 = \zeta^{(N(\lambda) - 1) / 4}`
+({name}`Ideal.powerResidueSymbolIdeal_mk_of_pow_eq_one`), and the congruences of
+$`(N(\lambda) - 1) / 4` for primary $`\lambda`: modulo $`4` it is $`-((a - 1) / 2)`
+({name}`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four_modEq_four`), and modulo $`2` it is
+$`(a - 1) / 2` ({name}`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four`). The symbols are elements
+of $`\mathcal{O} K`; the laws are read in $`K`, where the integer powers of $`i` and $`-1` live.
 
 ## Main results
 
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_toInteger`:
-  `(i / λ)_4 = i ^ (-((a - 1) / 2))`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_neg_one`,
-  `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_neg_one`:
-  `(-1 / λ)_4 = (-1) ^ ((N(λ) - 1) / 4) = (-1) ^ ((a - 1) / 2)`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger`,
-  `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_odd`:
-  `(i / m)_4 = (-1) ^ ((m - 1) / 4)` for a rational integer `m ≡ 1 (mod 4)`, and
-  `(i / m)_4 = (-1) ^ ((m ^ 2 - 1) / 8)` for every odd rational integer `m`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_add_mul_of_dvd`:
-  `((x + y i) / n)_4 = (-1) ^ ((n ^ 2 - 1) / 8)` for an odd rational integer `n` with `n ∣ x` and
-  `gcd(y, n) = 1`.
-* `TauCeti.powerResidueSymbolIdeal_span_intCast_mk_neg_one`: `(-1 / m)_4 = 1` for an odd
-  rational integer `m`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_toInteger`:
+  $`(i / \lambda)_4 = i^{-((a - 1) / 2)}`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_neg_one`,
+  {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_neg_one`:
+  $`(-1 / \lambda)_4 = (-1)^{(N(\lambda) - 1) / 4} = (-1)^{(a - 1) / 2}`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger`,
+  {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_odd`:
+  $`(i / m)_4 = (-1)^{(m - 1) / 4}` for a rational integer $`m \equiv 1 (\operatorname{mod}(4))`,
+  and $`(i / m)_4 = (-1)^{(m^2 - 1) / 8}` for every odd rational integer $`m`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_add_mul_of_dvd`:
+  $`((x + y i) / n)_4 = (-1)^{(n^2 - 1) / 8}` for an odd rational integer $`n` with $`n \mid x` and
+  $`\gcd(y, n) = 1`.
+* {forward}`TauCeti.powerResidueSymbolIdeal_span_intCast_mk_neg_one`: $`(-1 / m)_4 = 1` for an odd
+  rational integer $`m`.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §5, Definition 5.2 and Proposition 5.7.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9.
+* N. Xu, _Reciprocity Laws_, §5, Definition 5.2 and Proposition 5.7.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9.
 -/
 
 public section
@@ -62,9 +67,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- **The supplementary law for `-1`, in terms of the norm.** If `x` is primary in `𝓞 K = ℤ[i]`,
-then `(-1 / x)_4 = (-1) ^ ((N(x) - 1) / 4)`, the symbol being taken at the ideal `x 𝓞 K` and read
-in `K` with `N = Algebra.norm ℤ`. -/
+/-- *The supplementary law for $`-1`, in terms of the norm.* If {lean}`x` is primary in
+$`\mathcal{O} K = \mathbb{Z}[i]`, then $`(-1 / x)_4 = (-1)^{(N(x) - 1) / 4}`, the symbol being taken
+at the ideal $`x \mathcal{O} K` and read in {lean}`K` with $`N =`
+{lean}`(Algebra.norm ℤ : 𝓞 K →* ℤ)`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_neg_one {x : 𝓞 K}
     (hx : IsPrimaryGaussian x) :
     ((powerResidueSymbolIdeal (span {x}) 4 (Ideal.Quotient.mk _ (-1)) : 𝓞 K) : K) =
@@ -76,8 +82,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_neg_one {x : 𝓞 K}
 
 variable {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
 
-/-- **The supplementary law for `i`.** If `λ = a + b i` is primary, then
-`(i / λ)_4 = i ^ (-((a - 1) / 2))`, the symbol being taken at the ideal `λ 𝓞 K` and read in `K`. -/
+/-- *The supplementary law for $`i`.* If $`\lambda = a + b i` is primary, then
+$`(i / \lambda)_4 = i^{-((a - 1) / 2)}`, the symbol being taken at the ideal
+$`\lambda \mathcal{O} K` and read in {lean}`K`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_toInteger
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -88,9 +95,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_toInteger
   rw [← zpow_natCast, hx.natCast_absNorm_sub_one_div_four]
   exact zpow_eq_zpow_of_modEq hζ.pow_eq_one hx.norm_sub_one_div_four_modEq_four
 
-/-- **The supplementary law for `-1`.** If `λ = a + b i` is primary, then
-`(-1 / λ)_4 = (-1) ^ ((a - 1) / 2)`, the symbol being taken at the ideal `λ 𝓞 K` and read
-in `K`. -/
+/-- *The supplementary law for $`-1`.* If $`\lambda = a + b i` is primary, then
+$`(-1 / \lambda)_4 = (-1)^{(a - 1) / 2}`, the symbol being taken at the ideal
+$`\lambda \mathcal{O} K` and read in {lean}`K`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_neg_one
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -98,8 +105,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_neg_one
   rw [hx.powerResidueSymbolIdeal_mk_neg_one]
   exact zpow_eq_zpow_of_modEq (n := 2) (by norm_num) hx.norm_sub_one_div_four
 
-/-- **The supplementary law for `i` at a rational integer.** If `m ≡ 1 (mod 4)`, then
-`(i / m)_4 = (-1) ^ ((m - 1) / 4)`, the symbol being taken at the ideal `m 𝓞 K` and read in `K`. -/
+/-- *The supplementary law for $`i` at a rational integer.* If
+$`m \equiv 1 (\operatorname{mod}(4))`, then $`(i / m)_4 = (-1)^{(m - 1) / 4}`, the symbol being
+taken at the ideal $`m \mathcal{O} K` and read in {lean}`K`. -/
 theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger
     (hζ : IsPrimitiveRoot ζ 4) {m : ℤ} (hm : m ≡ 1 [ZMOD 4]) :
     ((powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4 (Ideal.Quotient.mk _ hζ.toInteger) : 𝓞 K) :
@@ -115,9 +123,9 @@ theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger
     hζ.sq_eq_neg_one]
   simp [zpow_neg, ← inv_zpow]
 
-/-- **The supplementary law for `i` at an odd rational integer.** If `m` is odd, then
-`(i / m)_4 = (-1) ^ ((m ^ 2 - 1) / 8)`, the symbol being taken at the ideal `m 𝓞 K` and read in
-`K`. -/
+/-- *The supplementary law for $`i` at an odd rational integer.* If {lean}`m` is odd, then
+$`(i / m)_4 = (-1)^{(m^2 - 1) / 8}`, the symbol being taken at the ideal $`m \mathcal{O} K` and read
+in {lean}`K`. -/
 theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_odd
     (hζ : IsPrimitiveRoot ζ 4) {m : ℤ} (hm : Odd m) :
     ((powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4 (Ideal.Quotient.mk _ hζ.toInteger) : 𝓞 K) :
@@ -136,8 +144,8 @@ theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_toInteger
   rw [hζ.powerResidueSymbolIdeal_span_intCast_mk_toInteger hm₁, h4, h8]
   exact zpow_eq_zpow_of_modEq (n := 2) (by norm_num) (Int.modEq_iff_dvd.mpr ⟨k ^ 2, by ring⟩)
 
-/-- For an odd integer `n`, `x` divisible by `n`, and `y` coprime to `n`,
-`((x + y i) / n)_4 = (-1) ^ ((n ^ 2 - 1) / 8)`, read in `K`. -/
+/-- For an odd integer {lean}`n`, {lean}`x` divisible by {lean}`n`, and {lean}`y` coprime to
+{lean}`n`, $`((x + y i) / n)_4 = (-1)^{(n^2 - 1) / 8}`, read in {lean}`K`. -/
 theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_add_mul_of_dvd
     (hζ : IsPrimitiveRoot ζ 4) {n x y : ℤ} (hn : Odd n) (hxn : n ∣ x) (hyn : IsCoprime y n) :
     ((powerResidueSymbolIdeal (span {(n : 𝓞 K)}) 4
@@ -151,8 +159,8 @@ theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_add_mul_o
   rw [hmk, map_mul, map_mul, map_intCast, powerResidueSymbolIdeal_intCast_four hyn, one_mul]
   exact hζ.powerResidueSymbolIdeal_span_intCast_mk_toInteger_of_odd hn
 
-/-- **The supplementary law for `-1` at a rational integer.** If `m` is odd, then
-`(-1 / m)_4 = 1`, the symbol being taken at the ideal `m 𝓞 K`. -/
+/-- *The supplementary law for $`-1` at a rational integer.* If {lean}`m` is odd, then
+$`(-1 / m)_4 = 1`, the symbol being taken at the ideal $`m \mathcal{O} K`. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_neg_one {m : ℤ} (hm : Odd m) :
     powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4 (Ideal.Quotient.mk _ (-1)) = 1 := by
   -- Since `m` and `-m` generate the same ideal, we may assume `m ≡ 1 (mod 4)`.

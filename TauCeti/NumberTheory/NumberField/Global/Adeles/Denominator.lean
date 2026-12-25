@@ -8,18 +8,23 @@ module
 public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer denominators of finite adeles of a number field
 
-For a number field `K` with finite adeles `𝔸_f` and integral finite adeles `Ô`, a compact set of
-finite adeles has a common denominator `b ∈ 𝓞_K`, a nonzero element with `a b ∈ Ô` for every `a`
-in the set (`IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles_of_isCompact`).
-The index `m = [𝓞_K : b 𝓞_K]` is a positive integer lying in `b 𝓞_K`, so `m a ∈ Ô` as well
-(`NumberField.FiniteAdeleRing.exists_natCast_mul_mem_integralAdeles_of_isCompact`). A single
-finite adele and finitely many finite adeles form compact sets, so the same holds for them
-(`NumberField.FiniteAdeleRing.exists_natCast_mul_mem_integralAdeles` and
-`NumberField.FiniteAdeleRing.exists_natCast_mul_forall_mem_integralAdeles`).
+For a number field $`K` with finite adeles $`\mathbb{A}_f` and integral finite adeles
+{forward_lean}`Ô`, a compact set of finite adeles has a common denominator $`b \in \mathcal{O}_K`, a
+nonzero element with $`a b \in \hat{O}` for every $`a` in the set
+({name}`IsDedekindDomain.FiniteAdeleRing.mul_nonZeroDivisor_mem_integralAdeles_of_isCompact`). The
+index $`m = [\mathcal{O}_K : b \mathcal{O}_K]` is a positive integer lying in $`b \mathcal{O}_K`, so
+$`m a \in \hat{O}` as well
+({forward}`NumberField.FiniteAdeleRing.exists_natCast_mul_mem_integralAdeles_of_isCompact`). A
+single finite adele and finitely many finite adeles form compact sets, so the same holds for them
+({forward}`NumberField.FiniteAdeleRing.exists_natCast_mul_mem_integralAdeles` and
+{forward}`NumberField.FiniteAdeleRing.exists_natCast_mul_forall_mem_integralAdeles`).
 -/
 
 public section
@@ -31,8 +36,8 @@ open scoped NumberField.AdeleRing
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **A compact set of finite adeles has a common integer denominator**: some positive integer
-`m` makes `m a` an integral finite adele for every `a` in the set. -/
+/-- *A compact set of finite adeles has a common integer denominator*: some positive integer
+$`m` makes $`m a` an integral finite adele for every $`a` in the set. -/
 theorem exists_natCast_mul_mem_integralAdeles_of_isCompact {s : Set 𝔸ᶠ[K]} (hs : IsCompact s) :
     ∃ m : ℕ, m ≠ 0 ∧ ∀ a ∈ s, (m : 𝔸ᶠ[K]) * a ∈ integralAdeles (𝓞 K) K := by
   obtain ⟨b, hb, hab⟩ := mul_nonZeroDivisor_mem_integralAdeles_of_isCompact (R := 𝓞 K) hs

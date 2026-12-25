@@ -8,19 +8,21 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.Restriction
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compatibility
 
+set_option doc.verso true
+
 /-!
 # Rank twists at the determinant of an isotropic frame
 
-In the mixed model of a pair, let `d` be the determinant of the action on a frame of rank
-`r` in `V`, and `u` the determinant of an isometry of the other space `T` of rank `m`.
-The induced frame determinant in `Hom(T, V)` is `d^m / u^r`. The factor `υ(u)⁻ʳ` in the
-character of the pair cancels the contribution of `u` to the inverse of `υ |·|^{-s}` at
-this determinant, since the norm of `u` is one. This leaves the rank twist
-`ν_m(d) = ν(d / conj d) · υ(d)⁻ᵐ` times `|d|^{sm}`.
+In the mixed model of a pair, let $`d` be the determinant of the action on a frame of rank $`r` in
+$`V`, and $`u` the determinant of an isometry of the other space $`T` of rank $`m`. The induced
+frame determinant in $`\operatorname{Hom}(T, V)` is $`d^m / u^r`. The factor $`\upsilon(u)^{-r}` in
+the character of the pair cancels the contribution of $`u` to the inverse of
+$`\upsilon |\cdot|^{-s}` at this determinant, since the norm of $`u` is one. This leaves the rank
+twist $`\nu_m(d) = \nu(d / \overline{d}) \cdot \upsilon(d)^{-m}` times $`|d|^{sm}`.
 
-For `Hom(V, T)` the frame determinant is `(conj d)^m · u^r`. Conjugation inverts the
-rank twist when it inverts `υ^m` at `d`, and preserves the norm factor. Taking `s = 1/2`
-gives the scalars of the two zero-term transformation laws.
+For $`\operatorname{Hom}(V, T)` the frame determinant is $`\operatorname{conj}(d)^m \cdot u^r`.
+Conjugation inverts the rank twist when it inverts $`\upsilon^m` at $`d`, and preserves the norm
+factor. Taking $`s = 1/2` gives the scalars of the two zero-term transformation laws.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace TauCeti.GlobalNumberFields.HeckeCharacter
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- The rank twist times the norm factor at `d` is the product of the character factors
-for the frame on the target side. The factor from the norm-one determinant `u` cancels. -/
+/-- The rank twist times the norm factor at {lean}`d` is the product of the character factors
+for the frame on the target side. The factor from the norm-one determinant {lean}`u` cancels. -/
 theorem ofNormOneHom_mul_inv_pow_apply_mul_normPow_pow (υ : HeckeCharacter E)
     (ν : normOneAutomorphicCharacters E) (s : ℂ) (d : IdeleGroup (𝓞 E) E)
     (u : normOneIdeles (maximalRealSubfield E) E) (m r : ℕ) :
@@ -54,7 +56,7 @@ theorem ofNormOneHom_mul_inv_pow_apply_mul_normPow_pow (υ : HeckeCharacter E)
     inv_pow, mul_inv, inv_inv, mul_assoc]
 
 /-- On the source side the rank twist is inverted and the norm factor stays the same.
-It suffices that conjugation invert `υ^m` at the single idele `d`. -/
+It suffices that conjugation invert $`\upsilon^m` at the single idele {lean}`d`. -/
 theorem inv_ofNormOneHom_mul_inv_pow_apply_mul_normPow_pow (υ : HeckeCharacter E)
     (ν : normOneAutomorphicCharacters E) (s : ℂ) (d : IdeleGroup (𝓞 E) E)
     (u : normOneIdeles (maximalRealSubfield E) E) (m r : ℕ)

@@ -10,38 +10,42 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 public import TauCeti.Data.ZMod.TwoPowerCharacter
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.Cyclotomic
 import TauCeti.NumberTheory.Cyclotomic.Aut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Imaginary cyclic subextensions of prime-power cyclotomic extensions
 
-A cyclotomic extension `L/K` of a number field of prime-power level `ℓ ^ r > 2` has a totally
-complex intermediate field that is cyclic over the base and has relative index at most two
-(`exists_isTotallyComplex_isCyclic_subextension_prime_pow`).
+A cyclotomic extension $`L/K` of a number field of prime-power level $`\mathcal{l}^r > 2` has a
+totally complex intermediate field that is cyclic over the base and has relative index at most two
+({forward (full := TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_prime_pow)}`exists_isTotallyComplex_isCyclic_subextension_prime_pow`).
 
-When `(ZMod (ℓ ^ r))ˣ` is cyclic, that is, for `ℓ` odd and for `ℓ ^ r = 4`, the whole extension
-does: its Galois group embeds in `(ZMod (ℓ ^ r))ˣ` through the cyclotomic character, and it is
-totally complex because it contains a primitive root of unity of order greater than two. For the
-levels `2 ^ (n + 3)` the group `(ZMod (2 ^ (n + 3)))ˣ` is not cyclic, and the subextension
-(`exists_isTotallyComplex_isCyclic_subextension_two_pow`) is the fixed field of the kernel of a
-character of the modular unit group that detects both the unit `5` and `-1`. The former bounds
-its kernel; the latter excludes real places of its fixed field. Characters are extended using
-`TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf`, and the order of `5` is Mathlib's
-`ZMod.orderOf_five`.
+When {forward_lean}`(ZMod (ℓ ^ r))ˣ` is cyclic, that is, for $`\mathcal{l}` odd and for
+$`\mathcal{l}^r = 4`, the whole extension does: its Galois group embeds in
+{forward_lean}`(ZMod (ℓ ^ r))ˣ` through the cyclotomic character, and it is totally complex because
+it contains a primitive root of unity of order greater than two. For the levels $`2^{n + 3}` the
+group {forward_lean}`(ZMod (2 ^ (n + 3)))ˣ` is not cyclic, and the subextension
+({forward (full := TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_two_pow)}`exists_isTotallyComplex_isCyclic_subextension_two_pow`)
+is the fixed field of the kernel of a character of the modular unit group that detects both the unit
+$`5` and $`-1`. The former bounds its kernel; the latter excludes real places of its fixed field.
+Characters are extended using {name}`TauCeti.CharacterModule.exists_apply_eq_inv_addOrderOf`, and
+the order of $`5` is Mathlib's {name}`ZMod.orderOf_five`.
 
-These are the cyclic cyclotomic extensions along which a primary Brauer class of `K` is split at
+These are the cyclic cyclotomic extensions along which a primary Brauer class of $`K` is split at
 every place.
 
 ## Main results
 
-* `TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_two_pow`: the subextension at
-  the levels `2 ^ (n + 3)`.
-* `TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_prime_pow`: the subextension
-  at every prime-power level `ℓ ^ r > 2`.
+* {forward}`TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_two_pow`: the
+  subextension at the levels $`2^{n + 3}`.
+* {forward}`TauCeti.NumberField.exists_isTotallyComplex_isCyclic_subextension_prime_pow`: the
+  subextension at every prime-power level $`\mathcal{l}^r > 2`.
 
 ## Reference
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, Lemma 7.3,
-  <https://www.jmilne.org/math/CourseNotes/CFT.pdf>.
+* J. S. Milne, _Class Field Theory_, Chapter VII, Lemma 7.3,
+  {url}`https://www.jmilne.org/math/CourseNotes/CFT.pdf`.
 -/
 
 public section
@@ -56,7 +60,7 @@ namespace TauCeti.NumberField
 variable (K L : Type*) [Field K] [NumberField K] [Field L]
   [Algebra K L]
 
-/-- A `2^(n+3)`-cyclotomic extension of a number field contains a totally complex cyclic
+/-- A $`2^{n+3}`-cyclotomic extension of a number field contains a totally complex cyclic
 extension of the base whose relative index in the full extension is at most two. No
 irreducibility assumption on the cyclotomic polynomial over the base is required. -/
 theorem exists_isTotallyComplex_isCyclic_subextension_two_pow (n : ℕ)
@@ -109,9 +113,9 @@ theorem exists_isTotallyComplex_isCyclic_subextension_two_pow (n : ℕ)
       exact hχneg hzero
   exact ⟨E, hgal, hcyclic, hdegree, hcomplex⟩
 
-/-- A cyclotomic extension of a number field of prime-power level `ℓ ^ r > 2` contains a totally
-complex cyclic extension of the base whose relative index in the full extension is at most two.
-No irreducibility assumption on the cyclotomic polynomial over the base is required. -/
+/-- A cyclotomic extension of a number field of prime-power level $`\mathcal{l}^r > 2` contains a
+totally complex cyclic extension of the base whose relative index in the full extension is at most
+two. No irreducibility assumption on the cyclotomic polynomial over the base is required. -/
 theorem exists_isTotallyComplex_isCyclic_subextension_prime_pow {ℓ r : ℕ} (hℓ : ℓ.Prime)
     (hr : 2 < ℓ ^ r) [IsCyclotomicExtension {ℓ ^ r} K L] :
     ∃ E : IntermediateField K L,

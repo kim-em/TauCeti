@@ -26,8 +26,11 @@ quotient is $`\zeta`.
 
 ## References
 
-* `lsernau/grh-lean`, `New/Derivatives/Field/WeilData.lean` at `72fead1`,
-  `New.Parameters.exists_unit_prod_phi_eq_one_and_mul_star_eq`.
+* [lsernau/grh-lean](https://github.com/lsernau/grh-lean),
+  [New/Derivatives/Field/WeilData.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/WeilData.lean)
+  at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1), the source's lemma in the
+  namespace New.Parameters stating the existence of a unit whose product over phi is one and whose
+  product with its star conjugate equals the given element.
 -/
 
 public section

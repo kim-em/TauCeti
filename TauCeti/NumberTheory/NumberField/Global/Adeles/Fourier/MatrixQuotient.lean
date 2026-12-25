@@ -15,34 +15,40 @@ import Mathlib.LinearAlgebra.Matrix.Bilinear
 import TauCeti.Algebra.Group.AddChar.Quotient
 import TauCeti.Analysis.Fourier.CompactAbelian
 
+set_option doc.verso true
+
 /-!
 # Fourier coefficients on the additive quotient of adelic matrices
 
-The trace pairing gives characters of the quotient of adelic `m × n` matrices by the
-rational matrices, with rational `n × m` matrices as labels. Testing a Fourier coefficient
+The trace pairing gives characters of the quotient of adelic $`m \times n` matrices by the
+rational matrices, with rational $`n \times m` matrices as labels. Testing a Fourier coefficient
 at a given label keeps only terms indexed by that label. In a theta expansion the labels
 are square Gram matrices, so this retains all frames with the specified Gram matrix.
 
-`TauCeti.GlobalNumberFields.quotientMean_inv_mul_tsum_adeleAddChar_trace_mul` is the same
-extraction for the mean (`AddSubgroup.quotientMean`) over adelic matrices written by their
-archimedean and finite components, the form in which Fourier coefficients along the centre of a
-unipotent radical are defined (`TauCeti.IsotropicSplitting.centerCoeff`).
+{forward}`TauCeti.GlobalNumberFields.quotientMean_inv_mul_tsum_adeleAddChar_trace_mul` is the
+same extraction for the mean ({name}`AddSubgroup.quotientMean`) over adelic matrices written by
+their archimedean and finite components, the form in which the isotropic splitting construction
+downstream defines Fourier coefficients along the centre of a unipotent radical.
 
 For adelic matrices written by their archimedean and finite components,
-`eq_zero_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_zero` is
-Fourier uniqueness: a continuous function, invariant under the rational matrices, all of whose
-Fourier coefficients `mean over x of ψ(tr(R x)) F(x)` vanish, is zero. Its corollary
-`eq_smul_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_smul` says that two
-such functions whose Fourier coefficients are proportional, with a common factor `c`, satisfy
-`F₁ = c • F₂`.
+{forward}`TauCeti.GlobalNumberFields.eq_zero_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_zero`
+is Fourier uniqueness: a continuous function, invariant under the rational matrices, all of whose
+Fourier coefficients, the mean over $`x` of $`\psi(\operatorname{tr}(R x)) F(x)`, vanish, is
+zero. Its corollary
+{forward}`TauCeti.GlobalNumberFields.eq_smul_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_smul`
+says that two such functions whose Fourier coefficients are proportional, with a common factor
+$`c`, satisfy $`F_1 = c \cdot F_2`.
 
-This is the Fourier extraction in `New.Space.Splitting.centreCoeff_integral_eq_tsum` in
-[lsernau/grh-lean, `Lib/Weil/Periods/DescentVanishing.lean` at `72fead1`][short-proof].
-Fourier uniqueness is `eq_zero_of_quotMean_mul_eq_zero` in
-`src/Lib/General/Analysis/FourierTransforms.lean` of leanprover-community/riemann-hypothesis at
-revision `bc0e48a9c6` (Apache 2.0), which descends from grh-lean.
+This is the Fourier extraction in
+[New.Space.Splitting.centreCoeff\_integral\_eq\_tsum][DescentVanishing-265] in
+[lsernau/grh-lean, Lib/Weil/Periods/DescentVanishing.lean at 72fead1][short-proof].
+Fourier uniqueness is [eq\_zero\_of\_quotMean\_mul\_eq\_zero][FourierTransforms-259] in
+src/Lib/General/Analysis/FourierTransforms.lean of leanprover-community/riemann-hypothesis at
+revision bc0e48a9c6 (Apache 2.0), which descends from grh-lean.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/DescentVanishing.lean
+[DescentVanishing-265]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Periods/DescentVanishing.lean#L265
+[FourierTransforms-259]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/General/Analysis/FourierTransforms.lean#L259
 -/
 
 public section
@@ -54,8 +60,8 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K m n : Type*} [Field K] [NumberField K] [Fintype m] [Fintype n]
 
-/-- The character of the additive matrix quotient induced by `M ↦ ψ(tr(T M))`, where `T`
-has the opposite shape to `M`. -/
+/-- The character of the additive matrix quotient induced by $`M \mapsto \psi(tr(T M))`, where
+{lean}`T` has the opposite shape to $`M`. -/
 noncomputable def adeleMatrixQuotientChar (T : Matrix n m K) :
     AddChar (Matrix m n 𝔸[K] ⧸ principalMatrixSubgroup K m n) Circle :=
   let L := (traceAddMonoidHom n 𝔸[K]).comp
@@ -129,16 +135,16 @@ private theorem adeleMatrixQuotientChar_fiber {ι : Type*} (T : ι → Matrix n 
     {i | adeleMatrixQuotientChar (T i) = adeleMatrixQuotientChar B} = {i | T i = B} :=
   Set.ext fun _ ↦ adeleMatrixQuotientChar_inj
 
-/-! ### Fourier uniqueness for adelic matrices by components
+/-! # Fourier uniqueness for adelic matrices by components
 
-Here an adelic `m × n` matrix is written by its archimedean and finite components, and the
-rational matrices sit in these pairs diagonally (`principalMatrixProdSubgroup`). -/
+Here an adelic $`m \times n` matrix is written by its archimedean and finite components, and the
+rational matrices sit in these pairs diagonally ({name}`principalMatrixProdSubgroup`). -/
 
 section Prod
 
 open MeasureTheory.Measure
 
-/-- Translating by a rational matrix does not change `ψ(tr(R x))`. -/
+/-- Translating by a rational matrix does not change $`\psi(tr(R x))`. -/
 theorem adeleAddChar_matrixProdTracePairing_add_of_mem (R : Matrix n m K)
     (x : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K])
     {h : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K]}
@@ -148,13 +154,14 @@ theorem adeleAddChar_matrixProdTracePairing_add_of_mem (R : Matrix n m K)
   rw [map_add, AddChar.map_add_eq_mul,
     (mem_principalMatrixProdSubgroup_iff_forall_adeleAddChar_eq_one h).mp hh R, mul_one]
 
-/-- `x ↦ ψ(tr(R x))`, as a complex-valued function, is continuous. -/
+/-- $`x \mapsto \psi(tr(R x))`, as a complex-valued function, is continuous. -/
 @[fun_prop]
 theorem continuous_coe_adeleAddChar_matrixProdTracePairing (R : Matrix n m K) :
     Continuous fun x ↦ (adeleAddChar K (matrixProdTracePairing R x) : ℂ) :=
   continuous_subtypeVal.comp (continuous_adeleAddChar.comp (continuous_matrixProdTracePairing R))
 
-/-- `x ↦ ψ(tr(R x)) • F(x)` is invariant under the rational matrices when `F` is. -/
+/-- $`x \mapsto \psi(tr(R x)) \cdot F(x)` is invariant under the rational matrices when {lean}`F`
+is. -/
 theorem adeleAddChar_matrixProdTracePairing_smul_add_of_mem {E : Type*} [AddCommGroup E]
     [Module ℂ E] (R : Matrix n m K) {F : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K] → E}
     (hper : ∀ x, ∀ h ∈ principalMatrixProdSubgroup K m n, F (x + h) = F x) :
@@ -200,9 +207,10 @@ theorem continuous_adeleMatrixProdQuotientChar (R : Matrix n m K) :
   simp only [Function.comp_def, adeleMatrixProdQuotientChar_mk]
   exact continuous_adeleAddChar.comp (continuous_matrixProdTracePairing R)
 
-/-- **Fourier uniqueness on the quotient of adelic matrices by rational matrices.** A continuous
-function `F` of adelic `m × n` matrices, invariant under the rational matrices, all of whose
-Fourier coefficients `mean over x of ψ(tr(R x)) F(x)`, for `R ∈ M_{n×m}(K)`, vanish, is zero. -/
+/-- *Fourier uniqueness on the quotient of adelic matrices by rational matrices.* A continuous
+function {lean}`F` of adelic $`m \times n` matrices, invariant under the rational matrices, all of
+whose Fourier coefficients mean over $`x` of $`\psi(\operatorname{tr}(R x)) F(x)`, for
+$`R \in M_{n\times m}(K)`, vanish, is zero. -/
 theorem eq_zero_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {F : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K] → E} (hF : Continuous F)
@@ -232,10 +240,11 @@ theorem eq_zero_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_
   funext x
   simpa using congrFun hzero (x : _ ⧸ H)
 
-/-- **Fourier coefficients determine a function up to a scalar.** Let `F₁` and `F₂` be continuous
-functions of adelic `m × n` matrices, invariant under the rational matrices. If each Fourier
-coefficient `mean over x of ψ(tr(R x)) F₁(x)`, for `R ∈ M_{n×m}(K)`, is `c` times the
-corresponding coefficient of `F₂`, then `F₁ = c • F₂`. -/
+/-- *Fourier coefficients determine a function up to a scalar.* Let {lean}`F₁` and {lean}`F₂` be
+continuous functions of adelic $`m \times n` matrices, invariant under the rational matrices. If
+each Fourier coefficient mean over $`x` of $`\psi(\operatorname{tr}(R x)) F_1(x)`, for
+$`R \in M_{n\times m}(K)`, is {lean}`c` times the corresponding coefficient of {lean}`F₂`, then
+$`F_1 = c \cdot F_2`. -/
 theorem eq_smul_of_forall_quotientMean_adeleAddChar_matrixProdTracePairing_smul_eq_smul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
     {F₁ F₂ : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K] → E}
@@ -281,7 +290,7 @@ private theorem aestronglyMeasurable_sub_adeleMatrixQuotientChar (T B : Matrix n
 variable [μ.IsAddLeftInvariant] [IsProbabilityMeasure μ]
 
 /-- Integration of an absolutely convergent matrix character series against the inverse
-trace character of `B` selects exactly the summands with matrix label `B`. -/
+trace character of {lean}`B` selects exactly the summands with matrix label {lean}`B`. -/
 theorem integral_inv_mul_tsum_adeleMatrixQuotientChar_mul {ι : Type*}
     (T : ι → Matrix n m K) (B : Matrix n m K) (c : ι → ℂ)
     (hc : Summable fun i ↦ ‖c i‖) :
@@ -295,7 +304,7 @@ theorem integral_inv_mul_tsum_adeleMatrixQuotientChar_mul {ι : Type*}
   simpa only [smul_eq_mul] using h
 
 /-- Fourier extraction after integrating an absolutely integrable expansion. The inner integral
-is over an arbitrary measure space `X`; only the trace-character factor depends on the matrix
+is over an arbitrary measure space {lean}`X`; only the trace-character factor depends on the matrix
 variable. In a Gram-indexed expansion, the right side sums the integrated terms of the chosen
 Gram matrix. -/
 theorem integral_inv_mul_integral_tsum_adeleMatrixQuotientChar_mul {ι X : Type*}
@@ -313,11 +322,13 @@ theorem integral_inv_mul_integral_tsum_adeleMatrixQuotientChar_mul {ι X : Type*
 
 omit [MeasurableSpace (Matrix m n 𝔸[K] ⧸ principalMatrixSubgroup K m n)]
   [BorelSpace (Matrix m n 𝔸[K] ⧸ principalMatrixSubgroup K m n)] in
-/-- **Fourier extraction on the quotient of adelic matrices given by their components.** Let the
-adelic `m × n` matrices `M` be written by their archimedean and finite components `M_∞`, `M_f`,
-and let `ψ(tr(T M)) = ψ((tr(T M_∞), tr(T M_f)))` for a rational `n × m` matrix `T`. For an
-absolutely summable family `c` and rational labels `T i`, the mean over `M` modulo the rational
-matrices of `ψ(tr(B M))⁻¹ ∑ᵢ ψ(tr(Tᵢ M)) cᵢ` is the sum of the `cᵢ` with `Tᵢ = B`. -/
+/-- *Fourier extraction on the quotient of adelic matrices given by their components.* Let the
+adelic $`m \times n` matrices $`M` be written by their archimedean and finite components
+$`M_{\infty}`, $`M_f`, and let $`\psi(tr(T M)) = \psi((tr(T M_{\infty}), tr(T M_f)))` for a rational
+$`n \times m` matrix {lean}`T`. For an absolutely summable family {lean}`c` and rational labels
+$`T_i`, the mean over $`M` modulo the rational matrices of
+$`\psi(\operatorname{tr}(B M))^{-1} \sum_i \psi(\operatorname{tr}(T_i M)) c_i` is the sum of the
+$`c_i` with $`T_i = B`. -/
 theorem quotientMean_inv_mul_tsum_adeleAddChar_trace_mul {ι : Type*} (T : ι → Matrix n m K)
     (B : Matrix n m K) (c : ι → ℂ) (hc : Summable fun i ↦ ‖c i‖) :
     (principalMatrixProdSubgroup K m n).quotientMean (fun M ↦

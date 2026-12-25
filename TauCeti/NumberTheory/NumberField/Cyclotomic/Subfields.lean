@@ -11,20 +11,22 @@ import TauCeti.GroupTheory.SpecificGroups.Cyclic.Subgroups
 import Mathlib.RingTheory.ZMod.UnitsCyclic
 import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+
 /-!
 # The subfields of the fifth cyclotomic field
 
-The fifth cyclotomic field has exactly three intermediate fields over `ℚ`. The unique middle
-field has degree two and is fixed by the automorphisms whose cyclotomic exponents are `±1`.
-The calculation uses the Galois correspondence and Mathlib's isomorphism from its Galois group
-to `(ZMod 5)ˣ`.
+The fifth cyclotomic field has exactly three intermediate fields over $`\mathbb{Q}`. The unique
+middle field has degree two and is fixed by the automorphisms whose cyclotomic exponents are
+$`\pm1`. The calculation uses the Galois correspondence and Mathlib's isomorphism from its Galois
+group to {lean}`(ZMod 5)ˣ`.
 
 The middle field is specified intrinsically as a fixed field, so the result applies to every
 model of the fifth cyclotomic field.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 1.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 1.
 -/
 
 public section
@@ -50,12 +52,12 @@ private theorem card_orderTwoSubgroup : Nat.card (orderTwoSubgroup (K := K)) = 2
     Units.coe_neg_one, orderOf_neg_one, ringChar.eq (ZMod 5) 5, ite_eq_right (by norm_num)]
 
 /-- The unique quadratic intermediate field of the fifth cyclotomic field, defined as the fixed
-field of the order-two subgroup with cyclotomic exponents `±1`. -/
+field of the order-two subgroup with cyclotomic exponents $`\pm1`. -/
 noncomputable def fifthCyclotomicQuadraticSubfield : IntermediateField ℚ K :=
   fixedField (Subgroup.zpowers ((galEquivZMod 5 K).symm (-1 : (ZMod 5)ˣ)))
 
 /-- An element lies in the quadratic subfield exactly when the automorphism with cyclotomic
-exponent `-1` fixes it. -/
+exponent $`-1` fixes it. -/
 @[simp]
 theorem mem_fifthCyclotomicQuadraticSubfield_iff (x : K) :
     x ∈ fifthCyclotomicQuadraticSubfield ↔
@@ -74,7 +76,7 @@ theorem mem_fifthCyclotomicQuadraticSubfield_iff (x : K) :
     have hs := hle hσ
     simpa [MulAction.mem_stabilizer_iff] using hs
 
-/-- The middle field of a fifth cyclotomic field has degree two over `ℚ`. -/
+/-- The middle field of a fifth cyclotomic field has degree two over $`\mathbb{Q}`. -/
 @[simp]
 theorem finrank_fifthCyclotomicQuadraticSubfield :
     Module.finrank ℚ (fifthCyclotomicQuadraticSubfield (K := K)) = 2 := by
@@ -89,7 +91,7 @@ theorem finrank_fifthCyclotomicQuadraticSubfield :
   rw [hrel, htot] at htower
   omega
 
-/-- There are exactly three subfields of the fifth cyclotomic field over `ℚ`. -/
+/-- There are exactly three subfields of the fifth cyclotomic field over $`\mathbb{Q}`. -/
 @[simp]
 theorem card_intermediateField_fifthCyclotomic :
     Nat.card (IntermediateField ℚ K) = 3 := by
@@ -145,9 +147,9 @@ theorem eq_fifthCyclotomicQuadraticSubfield_of_finrank_eq_two
       Nat.totient_prime (by norm_num : Nat.Prime 5)] at hF
     omega
 
-/-- For a degree-two subfield `F` of a fifth cyclotomic field `K`, an automorphism `σ ∈ Gal(K/ℚ)`
-belongs to `F.fixingSubgroup` if and only if its coordinate under `galEquivZMod 5 K` is `1` or
-`-1`. -/
+/-- For a degree-two subfield {lean}`F` of a fifth cyclotomic field {lean}`K`, an automorphism
+$`\sigma \in \operatorname{Gal}(K/\mathbb{Q})` belongs to {lean}`F.fixingSubgroup` if and only if
+its coordinate under {lean}`galEquivZMod 5 K` is $`1` or $`-1`. -/
 theorem mem_fixingSubgroup_zeta5_iff {F : IntermediateField ℚ K}
     (hF : Module.finrank ℚ F = 2) (σ : Gal(K/ℚ)) :
     σ ∈ F.fixingSubgroup ↔ galEquivZMod 5 K σ = 1 ∨ galEquivZMod 5 K σ = -1 := by

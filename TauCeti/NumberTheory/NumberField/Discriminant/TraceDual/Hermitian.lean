@@ -8,16 +8,25 @@ module
 public import Mathlib.NumberTheory.NumberField.CMField
 public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 
+set_option doc.verso true
+
 /-!
 # Hermitian trace integrality for conjugate factors of the different
 
-If `I * conj(I)` contains the relative different, the Hermitian trace pairing
-`(x, y) ↦ Tr(x * conj(y))` on the inverse fractional ideal of `I` takes integral values.
-This applies when pairing rational period vectors with members of a Weil lattice.
+If $`I \cdot \operatorname{conj}(I)` contains the relative different, the Hermitian trace pairing
+$`(x, y) \mapsto \operatorname{Tr}(x \cdot \operatorname{conj}(y))` on the inverse fractional ideal
+of $`I` takes integral values. This applies when pairing rational period vectors with members of a
+Weil lattice.
 
-The integrality application is `New.Parameters.sum_mul_conj_mem_quadInt` in
-`New/Derivatives/Vacuum/TightFrames.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at `72fead1`. Here the trace dual is computed using Mathlib's fractional-ideal duality.
+The integrality application is
+[New.Parameters.sum_mul_conj_mem_quadInt][TightFrames-223] in
+[New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1]. Here the
+trace dual is computed using Mathlib's fractional-ideal duality.
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TightFrames-223]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean#L223
 -/
 
 public section
@@ -30,8 +39,8 @@ namespace Ideal
 variable {K E : Type*} [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E]
   [IsCMField E]
 
-/-- The Hermitian trace of two elements of the inverse fractional ideal of `I` is integral
-if the product of `I` and its conjugate contains the relative different. -/
+/-- The Hermitian trace of two elements of the inverse fractional ideal of {lean}`I` is integral
+if the product of {lean}`I` and its conjugate contains the relative different. -/
 theorem trace_mul_complexConj_mem_of_differentIdeal_le (I : Ideal (𝓞 E))
     (hI : differentIdeal (𝓞 K) (𝓞 E) ≤ I * I.map (ringOfIntegersComplexConj E).toRingHom)
     {x y : E} (hx : x ∈ (I : FractionalIdeal (𝓞 E)⁰ E)⁻¹)

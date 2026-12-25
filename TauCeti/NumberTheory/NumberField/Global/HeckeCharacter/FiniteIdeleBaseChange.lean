@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Continuity
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of algebraic Hecke characters on finite ideles
 
 Let `θ` be a character of the finite ideles of a number field `K` with open kernel and infinity
 type `n`: on principal finite ideles, `θ(a) = ∏ τ, τ(a) ^ (-n τ)`. For every extension `L / K` of
-number fields, the **base change** `θ ∘ N_{L/K}`, with `N_{L/K}` the norm from the finite ideles
+number fields, the *base change* `θ ∘ N_{L/K}`, with `N_{L/K}` the norm from the finite ideles
 of `L` to those of `K`, has open kernel, since the norm is continuous, and infinity type the base
 change of `n`, whose exponent at `τ : L → ℂ` is `n (τ|_K)`. Indeed, on a principal finite idele
 the norm of finite ideles is the norm of `L / K`, and
@@ -36,7 +38,7 @@ group, base change is `TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic.bas
 Adapted from `New.AlgHeckeChar.baseChange` in
 `grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean` of
 [grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC). See J.-P. Serre, *Abelian `ℓ`-adic representations and elliptic curves* (1968),
+Anthropic, PBC). See J.-P. Serre, _Abelian `ℓ`-adic representations and elliptic curves_ (1968),
 Chapter II.
 -/
 
@@ -49,9 +51,10 @@ namespace MonoidHom
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **Base change of algebraic Hecke characters.** If `θ` has infinity type `n`, that is
-`θ(a) = ∏ τ, τ(a) ^ (-n τ)` on principal finite ideles of `K`, then `θ ∘ N_{L/K}` has infinity
-type the base change of `n`: its exponent at `τ : L → ℂ` is `n (τ|_K)`. -/
+/-- *Base change of algebraic Hecke characters.* If {lean}`θ` has infinity type {lean}`n`, that is
+$`\theta(a) = \prod_{\tau} \tau(a)^{-n(\tau)}` on principal finite ideles of {lean}`K`, then
+$`\theta \circ N_{L/K}` has infinity type the base change of {lean}`n`: its exponent at
+$`\tau : L \to \mathbb{C}` is $`n (\tau|_K)`. -/
 theorem coe_comp_unitsMap_finiteAdeleNorm_apply_unitEmbedding
     (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ) {n : AlgebraicInfinityType K}
     (hθ : ∀ a : Kˣ, (θ (unitEmbedding (𝓞 K) K a) : ℂ) = ∏ τ : K →+* ℂ, τ (a : K) ^ (-n τ))
@@ -66,11 +69,12 @@ theorem coe_comp_unitsMap_finiteAdeleNorm_apply_unitEmbedding
     Units.coe_map, MonoidHom.coe_ofClass] using h.symm
 
 variable (L) in
-/-- **Base change of algebraic Hecke characters**, in the form used by
-`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`: if `θ` has open kernel and infinity type `n`, then
-for every extension `L / K` of number fields the character `θ ∘ N_{L/K}` of the finite ideles of
-`L` has open kernel, since the norm of finite ideles is continuous, and infinity type the base
-change of `n`. -/
+/-- *Base change of algebraic Hecke characters*, in the form used by
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Values")}`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`:
+if {lean}`θ` has open kernel and infinity type {lean}`n`, then for every extension $`L / K` of
+number fields the character $`\theta \circ N_{L/K}` of the finite ideles of {lean}`L` has open
+kernel, since the norm of finite ideles is continuous, and infinity type the base change of
+{lean}`n`. -/
 theorem isOpen_ker_comp_unitsMap_finiteAdeleNorm_and_coe_apply_unitEmbedding
     (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ)
     (hopen : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) {n : AlgebraicInfinityType K}

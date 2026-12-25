@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
 
+set_option doc.verso true
+
 /-!
 # Hecke characters on principal finite ideles
 
@@ -23,9 +25,9 @@ open scoped NumberField
 
 namespace TauCeti.GlobalNumberFields.HeckeCharacter
 
-/-- The value of a Hecke character on the finite part of the diagonal idele of `x` is the inverse
-of the product of its infinite components at `x`. This does not require `x` to be a unit of
-`𝓞 K` or to satisfy a congruence condition. -/
+/-- The value of a Hecke character on the finite part of the diagonal idele of {lean}`x` is the
+inverse of the product of its infinite components at {lean}`x`. This does not require {lean}`x` to
+be a unit of {lean}`𝓞 K` or to satisfy a congruence condition. -/
 theorem apply_ofFiniteIdele_unitEmbedding {K : Type*} [Field K] [NumberField K]
     (χ : HeckeCharacter K) (x : Kˣ) :
     χ (IdeleGroup.ofFiniteIdele (𝓞 K) K (FiniteAdeleRing.unitEmbedding (𝓞 K) K x)) =

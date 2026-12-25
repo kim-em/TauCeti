@@ -7,20 +7,26 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal exponent of an algebraic Hecke character
 
-For an algebraic Hecke character `χ`, the exponent of its monomial on principal ray
-ideals is the **negative** of the integer infinity type on the identity component.
-We extract this exponent as `χ.idealInfinityType hχ`. The characterization by agreement
+For an algebraic Hecke character $`\chi`, the exponent of its monomial on principal ray
+ideals is the *negative* of the integer infinity type on the identity component.
+We extract this exponent as
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.idealInfinityType)}`idealInfinityType`,
+which takes a proof that $`\chi` is algebraic. The characterization by agreement
 at infinity is valid even in the presence of real signs. The exponent is unchanged by
 finite-order twists and pulls back under the norm by restriction of embeddings.
 
 Over a totally imaginary field,
-`idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_idealInfinityType`
-evaluates the ideal character on every generator congruent to one modulo the finite
-conductor. This uses `idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv`
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_idealInfinityType)}`idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_idealInfinityType`
+evaluates the ideal character on every generator congruent to one modulo the finite conductor. This
+uses
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv)}`idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv`
 and the uniqueness of algebraic infinity types on the identity component.
 
 ## References

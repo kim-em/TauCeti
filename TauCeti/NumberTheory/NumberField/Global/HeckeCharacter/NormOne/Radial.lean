@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Splitting
 
+set_option doc.verso true
+
 /-!
 # Hecke characters on the norm fibres
 
@@ -18,23 +20,28 @@ nonzero angular frequency gives a nontrivial character on the norm-one group, ev
 raising the character to any positive power. This distinguishes the characters that cancel
 in norm-fibre averages from the radial characters that do not.
 
-The criteria on the norm-one subgroup are proved by splitting an idele class at an infinite
-place `w` into its norm-one part and the section at `w` of its norm
-(`coe_normOneProdEquiv_fst_mul_ideleClassNormSection`), so a character trivial on the norm-one
-subgroup is determined by its radial evaluation.
+The criteria on the norm-one subgroup are proved by splitting an idele class at an infinite place
+$`w` into its norm-one part and the section at $`w` of its norm
+({name (full := TauCeti.GlobalNumberFields.coe_normOneProdEquiv_fst_mul_ideleClassNormSection)}`coe_normOneProdEquiv_fst_mul_ideleClassNormSection`),
+so a character trivial on the norm-one subgroup is determined by its radial evaluation.
 
 ## References
 
-The norm decomposition is the one used in Tate, *Fourier analysis in number fields and
-Hecke's zeta-functions*, §4, and in `New.IsHeckeOfType.exists_analyticAt_one_eulerProd` in
-`grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean` of lsernau/grh-lean at `72fead1`.
+The norm decomposition is the one used in Tate, *Fourier analysis in number fields and Hecke's
+zeta-functions*, §4, and in the source's lemma on the analyticity at $`s = 1` of the Euler product
+of a Hecke character of given type in
+[grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 
 ## Provenance
 
-Adapted from Tau Ceti pull request #51075 by sqrt-of-2, with the radial evaluation at a
-positive real extracted to `coe_realUnitsCharacter_apply_of_pos` and
-`coe_complexUnitsCharacter_apply_of_pos_of_coe_eq_ofReal` and the splitting of an idele class
-stated in `TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Splitting`.
+Adapted from Tau Ceti pull request #51075 by sqrt-of-2, with the radial evaluation at a positive
+real extracted to
+{name (full := TauCeti.coe_realUnitsCharacter_apply_of_pos)}`coe_realUnitsCharacter_apply_of_pos`
+and
+{name (full := TauCeti.coe_complexUnitsCharacter_apply_of_pos_of_coe_eq_ofReal)}`coe_complexUnitsCharacter_apply_of_pos_of_coe_eq_ofReal`
+and the splitting of an idele class stated in
+{module}`TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Splitting`.
 -/
 
 public section

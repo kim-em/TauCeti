@@ -11,12 +11,14 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Subfield
 import Mathlib.RingTheory.Invariant.Basic
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic Frobenius cosets contain the decomposition group
 
 To read a decomposition group in a cyclotomic subfield, lift its elements to the decomposition
-group at the full level and reduce to the prime-to-`p` level. There the extension is unramified,
-so all coordinates are powers of `p`. This gives a necessary condition on decomposition-group
+group at the full level and reduce to the prime-to-$`p` level. There the extension is unramified,
+so all coordinates are powers of $`p`. This gives a necessary condition on decomposition-group
  membership that also works at ramified primes.
 -/
 

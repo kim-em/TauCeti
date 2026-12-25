@@ -12,50 +12,57 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.ClassQuotient
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compact
 import TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.ClassGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ray class groups as finite quotients of the norm-one idele class group
 
-Let `K` be a number field, `C_K` its idele class group and `C_K¹ = IdeleClassGroup.normOne K` the
-norm-one idele class group.  For a modulus `𝔪`, the ray class map
-`rayClassQuotient 𝔪 : C_K → Cl_𝔪` is surjective with kernel the open ray subgroup `U_𝔪`.
+Let $`K` be a number field, $`C_K` its idele class group and $`C_K^1 =`
+{forward}`IdeleClassGroup.normOne` $`K` the norm-one idele class group. For a modulus
+$`\mathfrak{m}`, the ray class map
+$`\operatorname{rayClassQuotient}(\mathfrak{m}) : C_K \to \operatorname{Cl}_{\mathfrak{m}}` is
+surjective with kernel the open ray subgroup $`U_{\mathfrak{m}}`.
 
-This file shows that the ray class map is already surjective on `C_K¹`: the ray subgroup contains
-the identity component of `C_K`, whose idele class norms exhaust `ℝ>0`, so `U_𝔪 · C_K¹ = C_K`.
-Hence
+This file shows that the ray class map is already surjective on $`C_K^1`: the ray subgroup contains
+the identity component of $`C_K`, whose idele class norms exhaust $`\mathbb{R}>0`, so
+$`U_{\mathfrak{m}} \cdot C_K^1 = C_K`. Hence
 
-`C_K¹ / (U_𝔪 ∩ C_K¹) ≃* Cl_𝔪`,
+$`C_K^1 / (U_{\mathfrak{m}} \cap C_K^1) \simeq_{*} \operatorname{Cl}_{\mathfrak{m}}`,
 
-and since `U_𝔪 ∩ C_K¹` is an open subgroup of the compact group `C_K¹`, it has finite index.  This
-is the adelic route to the finiteness of the ray class groups, and in particular of the ideal class
-group: at the trivial modulus, the class number of `K` is the index of `U_1 ∩ C_K¹` in `C_K¹`.
+and since $`U_{\mathfrak{m}} \cap C_K^1` is an open subgroup of the compact group $`C_K^1`, it has
+finite index. This is the adelic route to the finiteness of the ray class groups, and in particular
+of the ideal class group: at the trivial modulus, the class number of $`K` is the index of
+$`U_1 \cap C_K^1` in $`C_K^1`.
 
-The compactness of `C_K¹` (`IdeleClassGroup.isCompact_normOne`) is itself proved from the
-finiteness of the class group and Dirichlet's unit theorem, so the statements here are agreement
-results between the idelic and the ideal-theoretic descriptions, not an independent proof of
-finiteness.
+The compactness of $`C_K^1`
+({name (full := TauCeti.GlobalNumberFields.IdeleClassGroup.isCompact_normOne)}`IdeleClassGroup.isCompact_normOne`)
+is itself proved from the finiteness of the class group and Dirichlet's unit theorem, so the
+statements here are agreement results between the idelic and the ideal-theoretic descriptions, not
+an independent proof of finiteness.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.raySubgroup_sup_normOne`: every idele class is the
-  product of an element of the ray subgroup and a norm-one idele class.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.rayClassQuotient_domRestrict_normOne_surjective`:
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.raySubgroup_sup_normOne`: every idele class
+  is the product of an element of the ray subgroup and a norm-one idele class.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.rayClassQuotient_domRestrict_normOne_surjective`:
   the ray class map is surjective on the norm-one idele class group.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.isFiniteRelIndex_raySubgroup_normOne`: the ray
-  subgroup has finite index in the norm-one idele class group, by compactness.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.normOneQuotientEquivRayClassGroup`: the ray class
-  group is the quotient of the norm-one idele class group by its intersection with the ray
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.isFiniteRelIndex_raySubgroup_normOne`: the
+  ray subgroup has finite index in the norm-one idele class group, by compactness.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.normOneQuotientEquivRayClassGroup`: the ray
+  class group is the quotient of the norm-one idele class group by its intersection with the ray
   subgroup.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.relIndex_raySubgroup_normOne` and
-  `TauCeti.GlobalNumberFields.IdeleClassGroup.index_raySubgroup`: the order of the ray class group
-  is the index of the ray subgroup, in `C_K¹` and in `C_K`.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.classNumber_eq_relIndex_raySubgroup_normOne`: the
-  class number is the index of the ray subgroup of the trivial modulus in `C_K¹`.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.relIndex_raySubgroup_normOne` and
+  {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.index_raySubgroup`: the order of the ray
+  class group is the index of the ray subgroup, in $`C_K^1` and in $`C_K`.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.classNumber_eq_relIndex_raySubgroup_normOne`:
+  the class number is the index of the ray subgroup of the trivial modulus in $`C_K^1`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1, Theorem 1.6 and its proof.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1, Theorem 1.6 and its proof.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
 -/
 
 public section
@@ -75,7 +82,7 @@ private theorem _root_.IdeleClassGroup.exists_mem_raySubgroup_inv_mul_mem_normOn
   refine ⟨d, connectedComponentOfOne_le_raySubgroup 𝔪 hd, ?_⟩
   rw [mem_normOne_iff, map_mul, map_inv, hdc, inv_mul_cancel]
 
-/-- **Every idele class is a ray-subgroup element times a norm-one idele class.**  The ray
+/-- *Every idele class is a ray-subgroup element times a norm-one idele class.*  The ray
 subgroup contains the identity component of the idele class group, on which the idele class norm
 takes every positive real value. -/
 theorem raySubgroup_sup_normOne (𝔪 : Modulus K) : raySubgroup 𝔪 ⊔ normOne K = ⊤ := by
@@ -84,7 +91,7 @@ theorem raySubgroup_sup_normOne (𝔪 : Modulus K) : raySubgroup 𝔪 ⊔ normOn
   rw [← mul_inv_cancel_left d c]
   exact Subgroup.mul_mem_sup hd hdc
 
-/-- **The ray class map is surjective on the norm-one idele class group.** -/
+/-- *The ray class map is surjective on the norm-one idele class group.* -/
 theorem rayClassQuotient_domRestrict_normOne_surjective (𝔪 : Modulus K) :
     Function.Surjective ((rayClassQuotient 𝔪).domRestrict (normOne K)) := by
   intro x
@@ -94,8 +101,8 @@ theorem rayClassQuotient_domRestrict_normOne_surjective (𝔪 : Modulus K) :
   exact ⟨⟨d⁻¹ * c, hdc⟩, by rw [MonoidHom.domRestrict_apply, map_mul, map_inv, hd, inv_one,
     one_mul]⟩
 
-/-- **The ray subgroup has finite index in the norm-one idele class group**: its intersection with
-`C_K¹` is an open subgroup of the compact group `C_K¹`. -/
+/-- *The ray subgroup has finite index in the norm-one idele class group*: its intersection with
+$`C_K^1` is an open subgroup of the compact group $`C_K^1`. -/
 instance isFiniteRelIndex_raySubgroup_normOne (𝔪 : Modulus K) :
     (raySubgroup 𝔪).IsFiniteRelIndex (normOne K) := by
   rw [Subgroup.isFiniteRelIndex_iff_finiteIndex]
@@ -103,8 +110,8 @@ instance isFiniteRelIndex_raySubgroup_normOne (𝔪 : Modulus K) :
     ((isOpen_raySubgroup 𝔪).preimage continuous_subtypeVal)
   exact Subgroup.finiteIndex_of_finite_quotient
 
-/-- **The ray class group is a quotient of the norm-one idele class group**: the ray class map
-identifies `C_K¹ / (U_𝔪 ∩ C_K¹)` with the ray class group of `𝔪`. -/
+/-- *The ray class group is a quotient of the norm-one idele class group*: the ray class map
+identifies $`C_K^1 / (U_{\mathfrak{m}} \cap C_K^1)` with the ray class group of {lean}`𝔪`. -/
 noncomputable def normOneQuotientEquivRayClassGroup (𝔪 : Modulus K) :
     normOne K ⧸ (raySubgroup 𝔪).subgroupOf (normOne K) ≃* RayClassGroup 𝔪 :=
   (QuotientGroup.quotientMulEquivOfEq
@@ -112,8 +119,8 @@ noncomputable def normOneQuotientEquivRayClassGroup (𝔪 : Modulus K) :
     (QuotientGroup.quotientKerEquivOfSurjective _
       (rayClassQuotient_domRestrict_normOne_surjective 𝔪))
 
-/-- The identification of `C_K¹ / (U_𝔪 ∩ C_K¹)` with the ray class group sends the class of a
-norm-one idele class to its ray class. -/
+/-- The identification of $`C_K^1 / (U_{\mathfrak{m}} \cap C_K^1)` with the ray class group sends
+the class of a norm-one idele class to its ray class. -/
 @[simp]
 theorem normOneQuotientEquivRayClassGroup_mk (𝔪 : Modulus K) (c : normOne K) :
     normOneQuotientEquivRayClassGroup 𝔪 (c : normOne K ⧸ (raySubgroup 𝔪).subgroupOf (normOne K)) =
@@ -136,8 +143,8 @@ theorem index_raySubgroup (𝔪 : Modulus K) :
     Subgroup.relIndex_sup_left (normOne K) (raySubgroup 𝔪)]
 
 variable (K) in
-/-- **The class number is an idelic index**: it is the index in the norm-one idele class group of
-the ray subgroup of the trivial modulus, which is finite by compactness of `C_K¹`. -/
+/-- *The class number is an idelic index*: it is the index in the norm-one idele class group of
+the ray subgroup of the trivial modulus, which is finite by compactness of $`C_K^1`. -/
 theorem classNumber_eq_relIndex_raySubgroup_normOne :
     classNumber K = (raySubgroup (Modulus.one K)).relIndex (normOne K) := by
   rw [relIndex_raySubgroup_normOne, classNumber, ← Nat.card_eq_fintype_card,

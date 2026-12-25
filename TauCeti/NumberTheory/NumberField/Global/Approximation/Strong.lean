@@ -16,63 +16,68 @@ import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.RingTheory.DedekindDomain.SInteger.Localization
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong approximation away from one place
 
-Let `K` be a number field and `w` a place of `K`, finite or infinite. The diagonal copy of `K`
-is dense in the restricted product of the completions `K_v` over the places `v ≠ w`, taken with
-respect to the rings of integers `𝒪_v` at the finite places. In finite terms: given nonempty open
-sets in `K_v` at finitely many places `v ≠ w`, some `x ∈ K` lies in each of them and is integral
-at every other finite place `v ≠ w`
-(`TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`). This is the
-input from which Moret-Bailly's integral-point theorem gets its approximation step, through the
+Let $`K` be a number field and $`w` a place of $`K`, finite or infinite. The diagonal copy of $`K`
+is dense in the restricted product of the completions $`K_v` over the places $`v \ne w`, taken with
+respect to the rings of integers $`\mathcal{O}_v` at the finite places. In finite terms: given
+nonempty open sets in $`K_v` at finitely many places $`v \ne w`, some $`x \in K` lies in each of
+them and is integral at every other finite place $`v \ne w`
+({forward}`TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`). This is
+the input from which Moret-Bailly's integral-point theorem gets its approximation step, through the
 corresponding statement for torsors under finite projective modules.
 
-Some place must be omitted: for `K = ℚ`, the open interval `(1/4, 3/4)` at the real place
-together with integrality at every prime would ask for an integer in that interval. For `K = ℚ`
-and `w` the real place the statement is the density of `ℚ` in the finite adeles; for `K = ℚ` and
-`w = 2`, elements of `ℤ[1/2]` approximate any real number.
+Some place must be omitted: for $`K = \mathbb{Q}`, the open interval $`(1/4, 3/4)` at the real place
+together with integrality at every prime would ask for an integer in that interval. For
+$`K = \mathbb{Q}` and $`w` the real place the statement is the density of $`\mathbb{Q}` in the
+finite adeles; for $`K = \mathbb{Q}` and $`w = 2`, elements of $`\mathbb{Z}[1/2]` approximate any
+real number.
 
-For a set `S` of finite places containing `w` when `w` is finite, the same statement says that the
-ring of `S`-integers `S.integer K` is dense in the product of the completions `K_v` over any set
-`T` of places avoiding `w` whose finite places lie in `S`
-(`TauCeti.GlobalNumberFields.denseRange_algebraMap_integer_pi`). By `DenseRange.pi_one_tmul` this
-passes to every finite module `M` over the `S`-integers, which is dense in the product of its
-scalar extensions `K_v ⊗ M` (`TauCeti.GlobalNumberFields.denseRange_one_tmul_integer_pi`); this is
-the statement for finite projective modules used by Moret-Bailly.
+For a set $`S` of finite places containing $`w` when $`w` is finite, the same statement says that
+the ring of $`S`-integers {name}`Set.integer` of $`S` and $`K` is dense in the product of the
+completions $`K_v` over any set $`T` of places avoiding $`w` whose finite places lie in $`S`
+({forward}`TauCeti.GlobalNumberFields.denseRange_algebraMap_integer_pi`). By
+{name}`DenseRange.pi_one_tmul` this passes to every finite module $`M` over the $`S`-integers, which
+is dense in the product of its scalar extensions $`K_v \otimes M`
+({forward}`TauCeti.GlobalNumberFields.denseRange_one_tmul_integer_pi`); this is the statement for
+finite projective modules used by Moret-Bailly.
 
-The proof scales the `S`-integer approximation `NumberField.exists_forall_apply_add_le`, which
-loses a factor `A` depending only on `K` at the infinite places, by an element `β ∈ K` that is
-small at every infinite place other than `w` and at finitely many prescribed finite places, and
-integral at every finite place other than `w`
-(`TauCeti.GlobalNumberFields.exists_ne_zero_forall_norm_le_one_and_lt`).
-* If `w` is infinite, `β` is a nonzero algebraic integer, small at finitely many finite places,
-  multiplied by an algebraic integer whose size Minkowski's theorem concentrates at `w`
-  (`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`).
-* If `w` is finite, the class group is finite, so some nonzero algebraic integer `π` lies in the
-  prime of `w` and in no other prime (`IsDedekindDomain.exists_mem_submonoid_mem_asIdeal`). As
-  `π` is not a unit, `∏_u |π|_u ^ mult u > 1` over the infinite places `u`
-  (`TauCeti.GlobalNumberFields.one_lt_prod_infinitePlace_pow_mult`), so for large `m`
-  Minkowski's theorem gives a nonzero algebraic integer `a` with `|a|_u` smaller than `|π|_u ^ m`
-  by any prescribed factor, and `β` is a multiple of `a / π ^ m`.
+The proof scales the $`S`-integer approximation {name}`NumberField.exists_forall_apply_add_le`,
+which loses a factor $`A` depending only on $`K` at the infinite places, by an element
+$`\beta \in K` that is small at every infinite place other than $`w` and at finitely many prescribed
+finite places, and integral at every finite place other than $`w`
+({forward}`TauCeti.GlobalNumberFields.exists_ne_zero_forall_norm_le_one_and_lt`).
+* If $`w` is infinite, $`\beta` is a nonzero algebraic integer, small at finitely many finite
+  places, multiplied by an algebraic integer whose size Minkowski's theorem concentrates at $`w`
+  ({name}`TauCeti.NumberField.exists_ne_zero_forall_infinitePlace_mul_le`).
+* If $`w` is finite, the class group is finite, so some nonzero algebraic integer $`\pi` lies in the
+  prime of $`w` and in no other prime ({name}`IsDedekindDomain.exists_mem_submonoid_mem_asIdeal`).
+  As $`\pi` is not a unit, $`\prod_u |\pi|_u^{\operatorname{mult}(u)} > 1` over the infinite places
+  $`u` ({name}`TauCeti.GlobalNumberFields.one_lt_prod_infinitePlace_pow_mult`), so for large $`m`
+  Minkowski's theorem gives a nonzero algebraic integer $`a` with $`|a|_u` smaller than $`|\pi|_u^m`
+  by any prescribed factor, and $`\beta` is a multiple of $`a / \pi^m`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_ne_zero_forall_norm_le_one_and_lt`: a nonzero element of `K`
-  integral at every finite place other than `w` and as small as prescribed at every infinite
-  place other than `w` and at finitely many finite places other than `w`.
-* `TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`: additive
-  strong approximation away from `w`.
-* `TauCeti.GlobalNumberFields.denseRange_algebraMap_integer_pi`: the `S`-integers are dense in the
-  product of the completions at a set of places outside them which avoids `w`.
-* `TauCeti.GlobalNumberFields.denseRange_one_tmul_integer_pi`: the same for a finite module over
-  the `S`-integers and its scalar extensions.
+* {forward}`TauCeti.GlobalNumberFields.exists_ne_zero_forall_norm_le_one_and_lt`: a nonzero element
+  of $`K` integral at every finite place other than $`w` and as small as prescribed at every
+  infinite place other than $`w` and at finitely many finite places other than $`w`.
+* {forward}`TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`:
+  additive strong approximation away from $`w`.
+* {forward}`TauCeti.GlobalNumberFields.denseRange_algebraMap_integer_pi`: the $`S`-integers are
+  dense in the product of the completions at a set of places outside them which avoids $`w`.
+* {forward}`TauCeti.GlobalNumberFields.denseRange_one_tmul_integer_pi`: the same for a finite module
+  over the $`S`-integers and its scalar extensions.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §15.
-* L. Moret-Bailly, *Groupes de Picard et problèmes de Skolem II*, Ann. Sci. ÉNS 22 (1989),
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §15.
+* L. Moret-Bailly, _Groupes de Picard et problèmes de Skolem II_, Ann. Sci. ÉNS 22 (1989),
   proof of Lemme 3.8.
 -/
 
@@ -85,9 +90,9 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The case `S = ∅` of `exists_ne_zero_forall_norm_le_one_and_lt` at a finite place `v₀`: some
-nonzero `γ ∈ K` is integral at every finite place other than `v₀` and smaller than `δ` at every
-infinite place. -/
+/-- The case $`S = \emptyset` of {forward}`exists_ne_zero_forall_norm_le_one_and_lt` at a finite
+place {lean}`v₀`: some nonzero $`\gamma \in K` is integral at every finite place other than
+{lean}`v₀` and smaller than {lean}`δ` at every infinite place. -/
 private theorem exists_ne_zero_forall_apply_le_one_and_lt_of_finite
     (v₀ : HeightOneSpectrum (𝓞 K)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ γ : K, γ ≠ 0 ∧ (∀ v : HeightOneSpectrum (𝓞 K), v ≠ v₀ → FinitePlace.mk v γ ≤ 1) ∧
@@ -125,9 +130,9 @@ private theorem exists_ne_zero_forall_apply_le_one_and_lt_of_finite
   · rw [map_div₀, map_pow, div_lt_iff₀ (pow_pos (hπu u) _)]
     exact ha u
 
-/-- The case `S = ∅` of `exists_ne_zero_forall_norm_le_one_and_lt` at an infinite place `w₀`:
-some nonzero `γ ∈ K` is integral at every finite place and smaller than `δ` at every infinite
-place other than `w₀`. -/
+/-- The case $`S = \emptyset` of {forward}`exists_ne_zero_forall_norm_le_one_and_lt` at an infinite
+place {lean}`w₀`: some nonzero $`\gamma \in K` is integral at every finite place and smaller than
+{lean}`δ` at every infinite place other than {lean}`w₀`. -/
 private theorem exists_ne_zero_forall_apply_le_one_and_lt_of_infinite (w₀ : InfinitePlace K)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ γ : K, γ ≠ 0 ∧ (∀ v : HeightOneSpectrum (𝓞 K), FinitePlace.mk v γ ≤ 1) ∧
@@ -145,10 +150,11 @@ private theorem exists_ne_zero_forall_apply_le_one_and_lt_of_infinite (w₀ : In
     exact ha u hu
   nlinarith [apply_nonneg u (a : K)]
 
-/-- **Small elements away from one place.** For a place `w` of `K`, a finite set `S` of finite
-places and `ε > 0`, some nonzero `β ∈ K` is integral at every finite place other than `w`, has
-absolute value less than `ε` at every place of `S` other than `w`, and has absolute value less
-than `ε` at every infinite place other than `w`. -/
+/-- *Small elements away from one place.* For a place {lean}`w` of {lean}`K`, a finite set {lean}`S`
+of finite places and $`\varepsilon > 0`, some nonzero $`\beta \in K` is integral at every finite
+place other than {lean}`w`, has absolute value less than {lean}`ε` at every place of {lean}`S` other
+than {lean}`w`, and has absolute value less than {lean}`ε` at every infinite place other than
+{lean}`w`. -/
 theorem exists_ne_zero_forall_norm_le_one_and_lt (w : Place K)
     (S : Finset (HeightOneSpectrum (𝓞 K))) {ε : ℝ} (hε : 0 < ε) :
     ∃ β : K, β ≠ 0 ∧
@@ -190,15 +196,16 @@ theorem exists_ne_zero_forall_norm_le_one_and_lt (w : Place K)
       _ < M * (ε / M) := by gcongr; exact hγinf u hu
       _ = ε := mul_div_cancel₀ ε hM.ne'
 
-/-- **Additive strong approximation away from one place** (Cassels–Fröhlich II §15). Let `w` be a
-place of `K`, finite or infinite, `S` a finite set of finite places and `T` a finite set of
-infinite places, none of them equal to `w`. For nonempty open sets `U v ⊆ K_v` at the places of
-`S` and `V v ⊆ K_v` at the places of `T`, some `x ∈ K` lies in every `U v` and every `V v` and is
-integral at every finite place outside `S` other than `w`.
+/-- *Additive strong approximation away from one place* (Cassels–Fröhlich II §15). Let {lean}`w` be
+a place of {lean}`K`, finite or infinite, {lean}`S` a finite set of finite places and {lean}`T` a
+finite set of infinite places, none of them equal to {lean}`w`. For nonempty open sets
+$`U v \subseteq K_v` at the places of {lean}`S` and $`V v \subseteq K_v` at the places of {lean}`T`,
+some $`x \in K` lies in every $`U v` and every $`V v` and is integral at every finite place outside
+{lean}`S` other than {lean}`w`.
 
-Equivalently, `K` is dense in the restricted product of the completions `K_v`, `v ≠ w`, with
-respect to the rings of integers at the finite places. An infinite place outside `T` carries no
-condition. -/
+Equivalently, {lean}`K` is dense in the restricted product of the completions $`K_v`, $`v \ne w`,
+with respect to the rings of integers at the finite places. An infinite place outside {lean}`T`
+carries no condition. -/
 theorem exists_forall_algebraMap_mem_and_forall_norm_le_one (w : Place K)
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset (InfinitePlace K))
     (hS : ∀ v ∈ S, Sum.inl v ≠ w) (hT : ∀ v ∈ T, Sum.inr v ≠ w)
@@ -259,13 +266,13 @@ theorem exists_forall_algebraMap_mem_and_forall_norm_le_one (w : Place K)
   exact (mul_le_of_le_one_right (apply_nonneg _ _)
     (hξint _ fun h ↦ ((hS' v).1 h).elim hv hvw)).trans (hβint v hvw)
 
-/-- **Strong approximation for `S`-integers.** Let `w` be a place of `K` and `S` a set of finite
-places of `K` containing `w` if `w` is finite. Then the ring of `S`-integers is dense in the
-product of the completions `K_v` over any set `T` of places which avoids `w` and whose finite
-places lie in `S`.
+/-- *Strong approximation for {lean}`S`-integers.* Let {lean}`w` be a place of {lean}`K` and
+{lean}`S` a set of finite places of {lean}`K` containing {lean}`w` if {lean}`w` is finite. Then the
+ring of {lean}`S`-integers is dense in the product of the completions $`K_v` over any set {lean}`T`
+of places which avoids {lean}`w` and whose finite places lie in {lean}`S`.
 
-That is, `T` and the places of the `S`-integers, the finite places outside `S`, together omit
-`w`. Some place must be omitted: `ℤ` is not dense in `ℝ`. -/
+That is, {lean}`T` and the places of the {lean}`S`-integers, the finite places outside {lean}`S`,
+together omit {lean}`w`. Some place must be omitted: $`\mathbb{Z}` is not dense in $`\mathbb{R}`. -/
 theorem denseRange_algebraMap_integer_pi (w : Place K) (S : Set (HeightOneSpectrum (𝓞 K)))
     (T : Set (Place K)) (hwT : w ∉ T) (hwS : ∀ v, Sum.inl v = w → v ∈ S)
     (hTS : ∀ v, Sum.inl v ∈ T → v ∈ S) :
@@ -289,11 +296,11 @@ theorem denseRange_algebraMap_integer_pi (w : Place K) (S : Set (HeightOneSpectr
   · exact hxU p (Finset.mem_preimage.2 hp)
   · exact hxV p (Finset.mem_preimage.2 hp)
 
-/-- **Strong approximation for finite modules over `S`-integers.** Let `w` be a place of `K`, `S`
-a set of finite places of `K` containing `w` if `w` is finite, and `T` a set of places which
-avoids `w` and whose finite places lie in `S`. Then a finite module `M` over the ring of
-`S`-integers is dense in the product of its scalar extensions `K_v ⊗ M` over `v ∈ T`, each with
-its module topology. -/
+/-- *Strong approximation for finite modules over {lean}`S`-integers.* Let {lean}`w` be a place of
+{lean}`K`, {lean}`S` a set of finite places of {lean}`K` containing {lean}`w` if {lean}`w` is
+finite, and {lean}`T` a set of places which avoids {lean}`w` and whose finite places lie in
+{lean}`S`. Then a finite module {lean}`M` over the ring of {lean}`S`-integers is dense in the
+product of its scalar extensions $`K_v \otimes M` over $`v \in T`, each with its module topology. -/
 theorem denseRange_one_tmul_integer_pi (w : Place K) (S : Set (HeightOneSpectrum (𝓞 K)))
     (T : Set (Place K)) (hwT : w ∉ T) (hwS : ∀ v, Sum.inl v = w → v ∈ S)
     (hTS : ∀ v, Sum.inl v ∈ T → v ∈ S) (M : Type*) [AddCommMonoid M] [Module (S.integer K) M]

@@ -10,28 +10,34 @@ public import TauCeti.NumberTheory.NumberField.CMField.AdeleStar.GaloisAction
 public import TauCeti.NumberTheory.NumberField.CMField.FinitePlace
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Extension
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of conjugate ideles of a CM field
 
-Let `E` be a CM field with complex conjugation `conj`, acting on the ideles of `E`. At an
-infinite place `w`, the coordinate of `conj y` is the complex conjugate of the coordinate of `y`
-(`NumberField.InfinitePlace.extensionEmbedding_ideleInfiniteCoord_complexConj_smul`). At a finite
-place `w`, the coordinate of `conj x` has the valuation of the coordinate of `x` at `conj w`
-(`IsDedekindDomain.HeightOneSpectrum.valued_ideleFiniteCoord_complexConj_smul`), and the idele
-concentrated at `w` with coordinate `u` goes to the idele concentrated at `conj w` with
-transported coordinate (`IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion`).
+Let $`E` be a CM field with complex conjugation $`\operatorname{conj}`, acting on the ideles of
+$`E`. At an infinite place $`w`, the coordinate of $`\operatorname{conj}(y)` is the complex
+conjugate of the coordinate of $`y`
+({forward}`NumberField.InfinitePlace.extensionEmbedding_ideleInfiniteCoord_complexConj_smul`). At a
+finite place $`w`, the coordinate of $`\operatorname{conj}(x)` has the valuation of the coordinate
+of $`x` at $`\operatorname{conj}(w)`
+({forward}`IsDedekindDomain.HeightOneSpectrum.valued_ideleFiniteCoord_complexConj_smul`), and the
+idele concentrated at $`w` with coordinate $`u` goes to the idele concentrated at
+$`\operatorname{conj}(w)` with transported coordinate
+({forward}`IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion`).
 
-If `conj w = w`, then `w` is the only place above the place `v` of `E⁺` below it, so an idele of
-`E⁺` concentrated at `v` extends to an idele concentrated at `w`
-(`TauCeti.GlobalNumberFields.ideleExtension_ofAdicCompletion_under`).
+If $`\operatorname{conj}(w) = w`, then $`w` is the only place above the place $`v` of $`E^+` below
+it, so an idele of $`E^+` concentrated at $`v` extends to an idele concentrated at $`w`
+({forward}`TauCeti.GlobalNumberFields.ideleExtension_ofAdicCompletion_under`).
 
-Complex conjugation acts on finite ideles and on infinite adeles by `star`
-(`TauCeti.GlobalNumberFields.units_map_finiteAdeleGaloisAction_complexConj`,
-`TauCeti.GlobalNumberFields.infiniteAdeleGaloisAction_complexConj_apply`), so the ideles with one
-component `conj a` and the other `1` are the conjugates of those with component `a`
-(`TauCeti.GlobalNumberFields.ofFiniteIdele_star`,
-`TauCeti.GlobalNumberFields.ofInfiniteIdele_star`).
+Complex conjugation acts on finite ideles and on infinite adeles by {name}`star`
+({name}`TauCeti.GlobalNumberFields.units_map_finiteAdeleGaloisAction_complexConj`,
+{name}`TauCeti.GlobalNumberFields.infiniteAdeleGaloisAction_complexConj_apply`), so the ideles with
+one component $`\operatorname{conj}(a)` and the other $`1` are the conjugates of those with
+component $`a` ({forward}`TauCeti.GlobalNumberFields.ofFiniteIdele_star`,
+{forward}`TauCeti.GlobalNumberFields.ofInfiniteIdele_star`).
 -/
 
 public section
@@ -53,8 +59,8 @@ theorem _root_.NumberField.InfinitePlace.extensionEmbedding_ideleInfiniteCoord_c
   rw [infiniteAdeleGaloisAction_apply, ← infiniteAdeleConj_def, infiniteAdeleConj_apply]
   exact InfiniteAdeleRing.extensionEmbedding_star_apply _ w
 
-/-- At a finite place `w`, the coordinate of the conjugate of an idele `x` has the valuation of
-the coordinate of `x` at the conjugate place `conj w`. -/
+/-- At a finite place {lean}`w`, the coordinate of the conjugate of an idele {lean}`x` has the
+valuation of the coordinate of {lean}`x` at the conjugate place $`\operatorname{conj}(w)`. -/
 theorem _root_.IsDedekindDomain.HeightOneSpectrum.valued_ideleFiniteCoord_complexConj_smul
     (w : HeightOneSpectrum (𝓞 E)) (x : IdeleGroup (𝓞 E) E) :
     Valued.v (w.ideleFiniteCoord (complexConj E • x) : w.adicCompletion E) =
@@ -62,10 +68,12 @@ theorem _root_.IsDedekindDomain.HeightOneSpectrum.valued_ideleFiniteCoord_comple
   HeightOneSpectrum.valued_ideleFiniteCoord_smul (complexConj E)
     (fun a ↦ by simpa using w.conjPlace.valuation_conjPlace a) x
 
-/-- **Conjugating a local idele.** Complex conjugation sends the idele concentrated at a finite
-place `v` with coordinate `u` to the idele concentrated at the conjugate place `conj v`, with
-coordinate transported along the isomorphism `E_v ≃ E_{conj v}` extending conjugation. This is
-`New.star_locIdele` of lsernau/grh-lean (revision `72fead1`). -/
+/-- *Conjugating a local idele.* Complex conjugation sends the idele concentrated at a finite place
+{lean}`v` with coordinate {lean}`u` to the idele concentrated at the conjugate place
+$`\operatorname{conj}(v)`, with coordinate transported along the isomorphism
+$`E_v \simeq E_{\operatorname{conj}(v)}` extending conjugation. This is the source's lemma on
+conjugating a local idele of lsernau/grh-lean (revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)). -/
 @[simp]
 theorem _root_.IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicCompletion
     (v : HeightOneSpectrum (𝓞 E)) (u : (v.adicCompletion E)ˣ) :
@@ -76,9 +84,10 @@ theorem _root_.IsDedekindDomain.HeightOneSpectrum.complexConj_smul_ofAdicComplet
   HeightOneSpectrum.smul_ofAdicCompletion (complexConj E) v.valuation_conjPlace u
 
 open HeightOneSpectrum in
-/-- **Ideles at a place fixed by conjugation.** Let `w` be a finite place of the CM field `E` with
-`conj w = w`, over the place `v` of `E⁺`. Extended to `E`, the idele of `E⁺` with coordinate `u` at
-`v` and `1` elsewhere is the idele with coordinate `u` at `w` and `1` elsewhere. -/
+/-- *Ideles at a place fixed by conjugation.* Let {lean}`w` be a finite place of the CM field
+{lean}`E` with $`\operatorname{conj}(w) = w`, over the place $`v` of $`E^+`. Extended to {lean}`E`,
+the idele of $`E^+` with coordinate {lean}`u` at $`v` and $`1` elsewhere is the idele with
+coordinate {lean}`u` at {lean}`w` and $`1` elsewhere. -/
 theorem ideleExtension_ofAdicCompletion_under {w : HeightOneSpectrum (𝓞 E)}
     (hw : w.conjPlace = w) (u : ((w.under (𝓞 (maximalRealSubfield E))).adicCompletion
       (maximalRealSubfield E))ˣ) :
@@ -100,18 +109,18 @@ theorem ideleExtension_ofAdicCompletion_under {w : HeightOneSpectrum (𝓞 E)}
   -- the unique place above `v` is `w` by construction
   rfl
 
-/-! ### Conjugation of finite and infinite ideles -/
+/-! ## Conjugation of finite and infinite ideles -/
 
-/-- The idele with finite part `conj a` and infinite part `1` is the complex conjugate of the idele
-with finite part `a` and infinite part `1`. -/
+/-- The idele with finite part $`\operatorname{conj}(a)` and infinite part $`1` is the complex
+conjugate of the idele with finite part {lean}`a` and infinite part $`1`. -/
 @[simp]
 theorem ofFiniteIdele_star (a : (FiniteAdeleRing (𝓞 E) E)ˣ) :
     IdeleGroup.ofFiniteIdele (𝓞 E) E (star a) =
       complexConj E • IdeleGroup.ofFiniteIdele (𝓞 E) E a := by
   rw [← units_map_finiteAdeleGaloisAction_complexConj, ofFiniteIdele_map_finiteAdeleGaloisAction]
 
-/-- The idele with infinite part `conj a` and finite part `1` is the complex conjugate of the
-idele with infinite part `a` and finite part `1`. -/
+/-- The idele with infinite part $`\operatorname{conj}(a)` and finite part $`1` is the complex
+conjugate of the idele with infinite part {lean}`a` and finite part $`1`. -/
 @[simp]
 theorem ofInfiniteIdele_star (a : (InfiniteAdeleRing E)ˣ) :
     IdeleGroup.ofInfiniteIdele (𝓞 E) E (star a) =

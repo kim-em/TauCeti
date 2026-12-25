@@ -9,6 +9,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.Topology.Algebra.IsOpenUnits
 
+set_option doc.verso true
+
 /-!
 # Density of finite ideles in the idele class group
 

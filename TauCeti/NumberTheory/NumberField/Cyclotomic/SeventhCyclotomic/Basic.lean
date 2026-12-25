@@ -10,15 +10,17 @@ public import TauCeti.FieldTheory.Galois.FixedField
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+
 /-!
 # The quadratic subfield of a seventh cyclotomic field
 
 The automorphism with cyclotomic exponent three has order six. The fixed field of its square
-has degree two over `ℚ`.
+has degree two over $`\mathbb{Q}`.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
 -/
 
 public section
@@ -39,7 +41,7 @@ private instance : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 def frobeniusThreeSeven : L ≃ₐ[ℚ] L :=
   (Rat.galEquivZMod 7 L).symm (Units.mk0 (3 : ZMod 7) (by decide))
 
-/-- The exponent of `frobeniusThreeSeven` on a primitive seventh root of unity is three. -/
+/-- The exponent of {name}`frobeniusThreeSeven` on a primitive seventh root of unity is three. -/
 @[simp]
 theorem autToPow_frobeniusThreeSeven :
     ((zeta_spec 7 ℚ L).autToPow ℚ (frobeniusThreeSeven (L := L)) : ZMod 7) = 3 := by
@@ -89,7 +91,7 @@ theorem autToPow_frobeniusThreeSeven_sq :
   rw [map_pow, Units.val_pow_eq_pow_val, autToPow_frobeniusThreeSeven]
   decide
 
-/-- The field fixed by the square of the Frobenius at three has degree two over `ℚ`. -/
+/-- The field fixed by the square of the Frobenius at three has degree two over $`\mathbb{Q}`. -/
 @[simp] theorem finrank_seventhCyclotomicQuadraticSubfield :
     Module.finrank ℚ (seventhCyclotomicQuadraticSubfield (L := L)) = 2 := by
   have htower := IntermediateField.finrank_fixedField_zpowers_mul_orderOf

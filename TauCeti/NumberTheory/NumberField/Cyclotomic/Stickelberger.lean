@@ -9,40 +9,48 @@ public import TauCeti.NumberTheory.Cyclotomic.Stickelberger.Smoothing
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.ClassGroupAction
 import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.StickelbergerPhi.Smoothing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stickelberger's theorem: the integral Stickelberger ideal annihilates the class group
 
-Let `K` be the `m`-th cyclotomic field, `m ≥ 2`, and let `(ZMod m)ˣ ≃* Gal(K/ℚ)` act covariantly
-on its ideal class group by `σ_a [𝔞] = [σ_a 𝔞]` (`TauCeti.cyclotomicClassGroupAction`). An element
-`x = ∑_a n_a [a]` of the integral group ring `ℤ[(ZMod m)ˣ]` acts on an ideal class `c` by
-`c ↦ ∏_a (σ_a c) ^ n_a`. **Stickelberger's theorem** says that every element of the integral
-Stickelberger ideal `I_m = ℤ[G] θ_m ∩ ℤ[G]` (`TauCeti.stickelbergerIdeal`) acts trivially on the
-whole class group, not only on its odd part, and for every conductor `m ≥ 2`, not only for primes.
+Let $`K` be the $`m`-th cyclotomic field, $`m \ge 2`, and let
+$`\operatorname{ZMod}(m)^\times \simeq_{*} \operatorname{Gal}(K/\mathbb{Q})` act covariantly on its
+ideal class group by $`\sigma_a [\mathfrak{a}] = [\sigma_a \mathfrak{a}]`
+({name}`TauCeti.cyclotomicClassGroupAction`). An element $`x = \sum_a n_a [a]` of the integral group
+ring $`\mathbb{Z}[\operatorname{ZMod}(m)^\times]` acts on an ideal class $`c` by
+$`c \mapsto \prod_a (\sigma_a c)^{n_a}`. *Stickelberger's theorem* says that every element of the
+integral Stickelberger ideal $`I_m = \mathbb{Z}[G] \theta_m \cap \mathbb{Z}[G]`
+({name}`TauCeti.stickelbergerIdeal`) acts trivially on the whole class group, not only on its odd
+part, and for every conductor $`m \ge 2`, not only for primes.
 
-The proof combines two earlier results. The positive smoothings `s_{m,b} = (b - [b]) θ_m`, for
-`b` prime to `m`, generate `I_m` as an ideal (`TauCeti.stickelbergerIdeal_eq_span`), and each of
-them annihilates the class group, because the smoothed Gauss sum `Ψ_b(A)` generates the ideal
-`∏_σ (σ⁻¹ A) ^ ⌊b c(σ) / m⌋` (`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`). The elements of
-`ℤ[(ZMod m)ˣ]` acting trivially form an ideal, the kernel of the action of the group ring, so the
-whole of `I_m` annihilates.
+The proof combines two earlier results. The positive smoothings $`s_{m,b} = (b - [b]) \theta_m`, for
+$`b` prime to $`m`, generate $`I_m` as an ideal ({name}`TauCeti.stickelbergerIdeal_eq_span`), and
+each of them annihilates the class group, because the smoothed Gauss sum $`\Psi_b(A)` generates the
+ideal $`\prod_\sigma (\sigma^{-1} A)^{\lfloor b\, c(\sigma) / m \rfloor}`
+({name}`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`). The elements of
+$`\mathbb{Z}[\operatorname{ZMod}(m)^\times]` acting trivially form an ideal, the kernel of the
+action of the group ring, so the whole of $`I_m` annihilates.
 
-The statement is also given for the scalar extension `R ⊗[ℤ] Additive (ClassGroup (𝓞 K))` with its
-Galois action `TauCeti.cyclotomicClassAction R m K`, the module in which the `p`-adic character
-components of the class group are cut out: there `I_m` acts by zero through
-`MonoidAlgebra.lift`.
+The statement is also given for the scalar extension
+$`R \otimes_{\mathbb{Z}} \operatorname{Additive}(\operatorname{ClassGroup}(\mathcal{O}_K))` with its
+Galois action {name}`TauCeti.cyclotomicClassAction` applied to $`R`, $`m` and $`K`, the module in
+which the $`p`-adic character components of the class group are cut out: there $`I_m` acts by zero
+through {name}`MonoidAlgebra.lift`.
 
 ## Main results
 
-* `TauCeti.lift_cyclotomicClassAction_eq_zero`: every element of `I_m` acts by zero on
-  `R ⊗[ℤ] Additive (ClassGroup (𝓞 K))`.
-* `TauCeti.stickelbergerIdeal_annihilates`: **Stickelberger's theorem**. For `x = ∑_a n_a [a]` in
-  `I_m` and every ideal class `c`, `∏_a (σ_a c) ^ n_a = 1`.
+* {forward}`TauCeti.lift_cyclotomicClassAction_eq_zero`: every element of $`I_m` acts by zero on
+  $`R \otimes_{\mathbb{Z}} \operatorname{Additive}(\operatorname{ClassGroup}(\mathcal{O}_K))`.
+* {forward}`TauCeti.stickelbergerIdeal_annihilates`: *Stickelberger's theorem*. For
+  $`x = \sum_a n_a [a]` in $`I_m` and every ideal class $`c`, $`\prod_a (\sigma_a c)^{n_a} = 1`.
 
 ## References
 
-* R. Sharifi, *Iwasawa theory* (lecture notes), Theorem 4.5.6.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., §6.2, Theorem 6.10.
+* R. Sharifi, _Iwasawa theory_ (lecture notes), Theorem 4.5.6.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., §6.2, Theorem 6.10.
 -/
 
 public section
@@ -55,9 +63,9 @@ namespace TauCeti
 variable {R : Type*} [Ring R] {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
   [IsCyclotomicExtension {m} ℚ K]
 
-/-- A positive smoothing `s_{m,b}`, `b` prime to `m`, annihilates the class group: this is
-`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`, reindexed from `Gal(K/ℚ)` to `(ZMod m)ˣ` and read
-on ideal classes. -/
+/-- A positive smoothing $`s_{m,b}`, {lean}`b` prime to {lean}`m`, annihilates the class group: this
+is {name}`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`, reindexed from
+$`\operatorname{Gal}(K/\mathbb{Q})` to {lean}`(ZMod m)ˣ` and read on ideal classes. -/
 private theorem prod_cyclotomicClassGroupAction_zpow_coeff_smoothedStickelberger (hm : 2 ≤ m)
     {b : ℕ} (hb : b.Coprime m) (c : ClassGroup (𝓞 K)) :
     ∏ a : (ZMod m)ˣ,
@@ -82,9 +90,10 @@ private theorem prod_cyclotomicClassGroupAction_zpow_coeff_smoothedStickelberger
   rw [hσ]
 
 variable (R K) in
-/-- **The integral Stickelberger ideal acts by zero on the scalar-extended class group.** Let `K`
-be the `m`-th cyclotomic field, `m ≥ 2`. Every element of the integral Stickelberger ideal `I_m`
-acts by zero on `R ⊗[ℤ] Additive (ClassGroup (𝓞 K))` through the cyclotomic class action. -/
+/-- *The integral Stickelberger ideal acts by zero on the scalar-extended class group.* Let
+{lean}`K` be the {lean}`m`-th cyclotomic field, $`m \ge 2`. Every element of the integral
+Stickelberger ideal $`I_m` acts by zero on {lean}`R ⊗[ℤ] Additive (ClassGroup (𝓞 K))` through the
+cyclotomic class action. -/
 theorem lift_cyclotomicClassAction_eq_zero (hm : 2 ≤ m) {x : MonoidAlgebra ℤ (ZMod m)ˣ}
     (hx : x ∈ stickelbergerIdeal m) :
     lift ℤ _ (ZMod m)ˣ (cyclotomicClassAction R m K) x = 0 := by
@@ -100,10 +109,11 @@ theorem lift_cyclotomicClassAction_eq_zero (hm : 2 ≤ m) {x : MonoidAlgebra ℤ
     prod_cyclotomicClassGroupAction_zpow_coeff_smoothedStickelberger hm b.property, ofMul_one,
     TensorProduct.tmul_zero, LinearMap.zero_apply]
 
-/-- **Stickelberger's theorem.** Let `K` be the `m`-th cyclotomic field, `m ≥ 2`, with
-`(ZMod m)ˣ` acting on its ideal class group by `σ_a [𝔞] = [σ_a 𝔞]`. Every element
-`x = ∑_a n_a [a]` of the integral Stickelberger ideal `I_m = ℤ[G] θ_m ∩ ℤ[G]` annihilates the
-whole class group: `∏_a (σ_a c) ^ n_a = 1` for every ideal class `c`. -/
+/-- *Stickelberger's theorem.* Let {lean}`K` be the {lean}`m`-th cyclotomic field, $`m \ge 2`, with
+{lean}`(ZMod m)ˣ` acting on its ideal class group by
+$`\sigma_a [\mathfrak{a}] = [\sigma_a \mathfrak{a}]`. Every element $`x = \sum_a n_a [a]` of the
+integral Stickelberger ideal $`I_m = \mathbb{Z}[G] \theta_m \cap \mathbb{Z}[G]` annihilates the
+whole class group: $`\prod_a (\sigma_a c)^{n_a} = 1` for every ideal class {lean}`c`. -/
 theorem stickelbergerIdeal_annihilates (hm : 2 ≤ m) {x : MonoidAlgebra ℤ (ZMod m)ˣ}
     (hx : x ∈ stickelbergerIdeal m) (c : ClassGroup (𝓞 K)) :
     ∏ a : (ZMod m)ˣ, cyclotomicClassGroupAction m K a c ^ x.coeff a = 1 := by

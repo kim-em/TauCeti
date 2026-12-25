@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import TauCeti.RingTheory.AlgebraicCharacter
 public import TauCeti.NumberTheory.NumberField.Embeddings
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinity types of a number field
@@ -16,24 +19,25 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 This file defines three carriers for the archimedean parameters of characters of a number field.
 They deliberately record different kinds of data:
 
-* `ContinuousInfinityType K` has a complex modulus exponent and a parity at every real place, and
-  a complex modulus exponent and an integral angular frequency at every complex place.  These are
-  the parameters in the classification of continuous characters of `ℝˣ` and `ℂˣ`.
-* `AlgebraicInfinityType K` assigns an integer exponent to every embedding `K → ℂ`.
+* `ContinuousInfinityType K` has a complex modulus exponent and a parity at every real place, and a
+  complex modulus exponent and an integral angular frequency at every complex place. These are the
+  parameters in the classification of continuous characters of $`\mathbb{R}^x` and $`\mathbb{C}^x`.
+* `AlgebraicInfinityType K` assigns an integer exponent to every embedding $`K \to \mathbb{C}`.
 * `FiniteOrderInfinityType K` assigns only a parity to every real place.  There is no datum at a
-  complex place because a finite-order continuous character of `ℂˣ` is trivial.
+  complex place because a finite-order continuous character of $`\mathbb{C}^x` is trivial.
 
-The map `AlgebraicInfinityType.toContinuous` performs the conjugation bookkeeping at a complex
-place: exponents `a` and `b` at the chosen embedding and its conjugate give modulus exponent
-`a + b` and angular frequency `a - b`.  This map is injective.  Finite-order infinity types also
-embed in continuous infinity types, with all modulus exponents and complex angular frequencies
-zero.
+The map
+{forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.toContinuous)}`AlgebraicInfinityType.toContinuous`
+performs the conjugation bookkeeping at a complex place: exponents $`a` and $`b` at the chosen
+embedding and its conjugate give modulus exponent $`a + b` and angular frequency $`a - b`. This map
+is injective. Finite-order infinity types also embed in continuous infinity types, with all modulus
+exponents and complex angular frequencies zero.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.3.
+* A. Weil, _Basic Number Theory_, Chapter VII.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.3.
 -/
 
 public section
@@ -43,8 +47,8 @@ open NumberField
 
 namespace TauCeti.GlobalNumberFields
 
-/-- The archimedean parameters of a continuous character over `K`: a complex modulus exponent and
-a parity at every real place, and a complex modulus exponent and integral angular frequency at
+/-- The archimedean parameters of a continuous character over {lean}`K`: a complex modulus exponent
+and a parity at every real place, and a complex modulus exponent and integral angular frequency at
 every complex place. -/
 @[ext]
 structure ContinuousInfinityType (K : Type*) [Field K] where
@@ -246,7 +250,7 @@ def equivProd : ContinuousInfinityType K ≃+
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-/-- `equivProd` sends a continuous infinity type to its four families of local parameters. -/
+/-- {name}`equivProd` sends a continuous infinity type to its four families of local parameters. -/
 @[simp]
 theorem equivProd_apply (t : ContinuousInfinityType K) :
     equivProd t = ((t.realExponent, t.realParity),
@@ -266,16 +270,18 @@ theorem equivProd_symm_apply
 
 end ContinuousInfinityType
 
-/-- An algebraic infinity type over `K`: an integer exponent at every complex embedding of `K`.
+/-- An algebraic infinity type over {lean}`K`: an integer exponent at every complex embedding of
+{lean}`K`.
 
 The two embeddings belonging to one complex place are retained separately.  Their sum and
 difference become the modulus exponent and angular frequency of the associated continuous
 infinity type. -/
 abbrev AlgebraicInfinityType (K : Type*) [Field K] := (K →+* ℂ) → ℤ
 
-/-- A finite-order infinity type over `K`: a sign parity at every real place.
+/-- A finite-order infinity type over {lean}`K`: a sign parity at every real place.
 
-There is no complex-place field: every finite-order continuous character of `ℂˣ` is trivial. -/
+There is no complex-place field: every finite-order continuous character of $`\mathbb{C}^x` is
+trivial. -/
 abbrev FiniteOrderInfinityType (K : Type*) [Field K] :=
   {w : InfinitePlace K // w.IsReal} → ZMod 2
 
@@ -286,8 +292,8 @@ variable {K : Type*} [Field K]
 /-- The multiplicative monomial of an algebraic infinity type on global nonzero elements:
 `x ↦ ∏ σ, σ(x) ^ n σ`, with its nonzero value bundled as a complex unit.
 
-This is the algebraic character `TauCeti.algebraicCharacter ℚ K ℂ`, with the ring embeddings
-`K → ℂ` read as `ℚ`-algebra maps. -/
+This is the algebraic character {lean}`TauCeti.algebraicCharacter ℚ K ℂ`, with the ring embeddings
+$`K \to \mathbb{C}` read as $`\mathbb{Q}`-algebra maps. -/
 def embeddingCharacter [NumberField K] (n : AlgebraicInfinityType K) : Kˣ →* ℂˣ :=
   algebraicCharacter ℚ K ℂ (n ∘ (RingHom.equivRatAlgHom (R := K) (S := ℂ)).symm)
 
@@ -318,7 +324,7 @@ theorem coe_embeddingCharacter_apply [NumberField K] (n : AlgebraicInfinityType 
   exact Fintype.prod_equiv (RingHom.equivRatAlgHom (R := K) (S := ℂ)).symm _ _ fun _ ↦ rfl
 
 /-- Transporting an infinity type along an embedding of an algebraically closed field into
-`ℂ` identifies its embedding character with the corresponding monomial in that field. -/
+$`\mathbb{C}` identifies its embedding character with the corresponding monomial in that field. -/
 theorem coe_embeddingCharacter_comp_symm [NumberField K] {Ω : Type*}
     [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (ι : Ω →+* ℂ)
     (m : (K →+* Ω) → ℤ) (x : Kˣ) :
@@ -328,8 +334,8 @@ theorem coe_embeddingCharacter_comp_symm [NumberField K] {Ω : Type*}
   refine (Fintype.prod_equiv (ι.compLeftEquiv (K := K)) _ _ fun τ ↦ ?_).symm
   simp [map_zpow₀]
 
-/-- The values of an embedding character are algebraic over `ℚ`: they are monomials in the
-conjugates of an element of `K`. -/
+/-- The values of an embedding character are algebraic over $`\mathbb{Q}`: they are monomials in the
+conjugates of an element of {lean}`K`. -/
 theorem isAlgebraic_embeddingCharacter_apply [NumberField K] (n : AlgebraicInfinityType K)
     (x : Kˣ) : _root_.IsAlgebraic ℚ (n.embeddingCharacter x : ℂ) := by
   rw [coe_embeddingCharacter_apply]
@@ -338,8 +344,8 @@ theorem isAlgebraic_embeddingCharacter_apply [NumberField K] (n : AlgebraicInfin
 
 /-- The continuous infinity type associated to an algebraic infinity type.  At a real place the
 integer exponent gives both the modulus exponent and its parity.  At a complex place, exponents
-`a` and `b` at the chosen embedding and its conjugate give modulus exponent `a + b` and angular
-frequency `a - b`. -/
+$`a` and $`b` at the chosen embedding and its conjugate give modulus exponent $`a + b` and angular
+frequency $`a - b`. -/
 def toContinuous : AlgebraicInfinityType K →+ ContinuousInfinityType K where
   toFun n :=
     { realExponent := fun w ↦ n w.val.embedding
@@ -404,8 +410,8 @@ theorem toContinuous_injective : Function.Injective (toContinuous (K := K)) := b
   · simpa [hφ] using (key (.mk φ)).1
   · simpa [hφ] using (key (.mk φ)).2
 
-/-- An automorphism `σ` of `ℂ` carries the embedding character of `n` to that of
-`τ ↦ n (σ⁻¹ ∘ τ)`. -/
+/-- An automorphism {lean}`σ` of $`\mathbb{C}` carries the embedding character of {lean}`n` to that
+of $`\tau \mapsto n (\sigma^{-1} \circ \tau)`. -/
 @[simp]
 theorem unitsMap_comp_embeddingCharacter [NumberField K] (n : AlgebraicInfinityType K)
     (σ : ℂ ≃+* ℂ) :

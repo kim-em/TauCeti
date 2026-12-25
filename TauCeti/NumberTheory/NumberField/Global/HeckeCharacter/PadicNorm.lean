@@ -8,45 +8,54 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.PadicEmbedding
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FinitePart
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-adic absolute values of algebraic Hecke character values
+# $`p`-adic absolute values of algebraic Hecke character values
 
-Let `θ` be a character of the finite ideles of a number field `K` with open kernel whose values
-on principal finite ideles are `θ(γ) = ∏_τ τ(γ)^{-n_τ}`, and let `ι : ℂ →+* F` be a ring
-homomorphism into a normed division ring `F` which is a normed algebra over `ℚ_[p]`. Then for every
-finite idele `y`,
+Let $`\theta` be a character of the finite ideles of a number field $`K` with open kernel whose
+values on principal finite ideles are $`\theta(\gamma) = \prod_{\tau} \tau(\gamma)^{-n_{\tau}}`, and
+let $`\iota` from $`\mathbb{C}` to $`F` be a ring homomorphism into a normed division ring $`F`
+which is a normed algebra over $`\mathbb{Q}_p`. Then for every finite idele $`y`,
 
-`‖ι (θ y)‖ = ∏_τ ‖(ι ∘ τ)_𝔸 y‖ ^ (-n_τ)`,
+$`\|\iota(\theta(y))\| = \prod_{\tau} \|(\iota \circ \tau)_{\mathbb{A}}(y)\|^{-n_{\tau}}`,
 
-where `(ι ∘ τ)_𝔸 = (ι.comp τ).finiteAdeleRingExtension p` reads the component of `y` at the prime
-induced by the `p`-adic embedding `ι ∘ τ`. In particular, if `y` is a unit at every prime above
-`p`, then `ι (θ y)` has norm `1`.
+where $`(\iota \circ \tau)_{\mathbb{A}}`, which is {name}`RingHom.finiteAdeleRingExtension` applied
+to $`\iota \circ \tau` and $`p`, reads the component of $`y` at the prime induced by the $`p`-adic
+embedding $`\iota \circ \tau`. In particular, if $`y` is a unit at every prime above $`p`, then
+$`\iota(\theta(y))` has norm $`1`.
 
-The proof takes the power relation `y ^ N = γ · u` of `MonoidHom.exists_pow_eq_prod_of_isOpen_ker`,
-with `u` a unit at every finite place, whose images have norm `1`, and takes `N`-th roots of
-nonnegative reals.
+The proof takes the power relation $`y^N = \gamma \cdot u` of
+{name}`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`, with $`u` a unit at every finite place, whose
+images have norm $`1`, and takes $`N`-th roots of nonnegative reals.
 
 ## Main results
 
-* `MonoidHom.norm_map_apply_eq_prod_of_isOpen_ker`: the `p`-adic absolute value of `θ(y)`.
-* `MonoidHom.norm_map_apply_eq_one_of_isOpen_ker`: `‖ι (θ y)‖ = 1` when `y` is a unit at every
-  prime above `p`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.norm_map_finitePart_eq_one`: `‖ι (χ.finitePart y)‖ = 1`
-  for a Hecke character `χ` of algebraic infinity type when `y` is a unit above `p`.
+* {forward}`MonoidHom.norm_map_apply_eq_prod_of_isOpen_ker`: the $`p`-adic absolute value of
+  $`\theta(y)`.
+* {forward}`MonoidHom.norm_map_apply_eq_one_of_isOpen_ker`: $`\|\iota (\theta y)\| = 1` when $`y` is
+  a unit at every prime above $`p`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_map_finitePart_eq_one`:
+  $`\|\iota(\chi_f(y))\| = 1`, where $`\chi_f` is
+  {name}`TauCeti.GlobalNumberFields.HeckeCharacter.finitePart` of $`\chi`, for a Hecke character
+  $`\chi` of algebraic infinity type when $`y` is a unit above $`p`.
 
 ## Provenance
 
-The grh-lean counterparts are `New.AlgHeckeChar.norm_padic_eq_prod` and
-`New.AlgHeckeChar.norm_padic_eq_one` in grh-lean
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+The grh-lean counterparts are the source's lemma expressing the $`p`-adic norm as a product and the
+source's lemma giving $`p`-adic norm one in grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
 
 ## References
 
 * A. Weil, *On a certain type of characters of the idèle-class group of an algebraic
   number-field* (1956).
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,11 +69,13 @@ namespace MonoidHom
 variable {K : Type*} [Field K] [NumberField K] {F : Type*} [NormedDivisionRing F]
   (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
 
-/-- **`p`-adic absolute values of algebraic Hecke character values.** Let `θ` be a character of
-the finite ideles with open kernel and values `θ(γ) = ∏_τ τ(γ)^{-n_τ}` on principal finite ideles,
-and let `ι : ℂ →+* F` be a ring homomorphism into a normed division ring `F` that is a normed
-algebra over `ℚ_[p]`. Then the norm of `ι (θ y)` is the product over `τ` of the norms of the images
-of `y` under the extensions of `ι ∘ τ` to the finite adeles, to the powers `-n_τ`. -/
+/-- *{lean}`p`-adic absolute values of algebraic Hecke character values.* Let {lean}`θ` be a
+character of the finite ideles with open kernel and values
+$`\theta(\gamma) = \prod_{\tau} \tau(\gamma)^{-n_{\tau}}` on principal finite ideles, and let
+{lean}`ι : ℂ →+* F` be a ring homomorphism into a normed division ring {lean}`F` that is a normed
+algebra over $`\mathbb{Q}_p`. Then the norm of {lean}`ι (θ y)` is the product over $`\tau` of the
+norms of the images of {lean}`y` under the extensions of $`\iota \circ \tau` to the finite adeles,
+to the powers $`-n_{\tau}`. -/
 theorem norm_map_apply_eq_prod_of_isOpen_ker (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ)
     (hopen : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) {n : AlgebraicInfinityType K}
     (hθ : ∀ a : Kˣ, (θ (unitEmbedding (𝓞 K) K a) : ℂ) = ∏ τ : K →+* ℂ, τ (a : K) ^ (-n τ))
@@ -104,11 +115,12 @@ theorem norm_map_apply_eq_prod_of_isOpen_ker (θ : (FiniteAdeleRing (𝓞 K) K)�
     Finset.prod_nonneg fun τ _ ↦ zpow_nonneg (he_apply τ y ▸ norm_nonneg _) _
   exact (pow_left_inj₀ (norm_nonneg _) hnn hN.ne').mp hpow
 
-/-- **Values at ideles that are units above `p`.** Let `θ` satisfy the hypotheses of
-`norm_map_apply_eq_prod_of_isOpen_ker`: its kernel is open and its values on principal finite
-ideles are `θ(γ) = ∏_τ τ(γ)^{-n_τ}`. Let `ι : ℂ →+* F` be a ring homomorphism into a normed division
-ring `F` that is a normed algebra over `ℚ_[p]`. If the finite idele `y` is a unit at every prime
-above `p`, then `ι (θ y)` has norm `1`. -/
+/-- *Values at ideles that are units above {lean}`p`.* Let {lean}`θ` satisfy the hypotheses of
+{name}`norm_map_apply_eq_prod_of_isOpen_ker`: its kernel is open and its values on principal finite
+ideles are $`\theta(\gamma) = \prod_{\tau} \tau(\gamma)^{-n_{\tau}}`. Let {lean}`ι : ℂ →+* F` be a
+ring homomorphism into a normed division ring {lean}`F` that is a normed algebra over
+$`\mathbb{Q}_p`. If the finite idele {lean}`y` is a unit at every prime above {lean}`p`, then
+{lean}`ι (θ y)` has norm $`1`. -/
 theorem norm_map_apply_eq_one_of_isOpen_ker (θ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ)
     (hopen : IsOpen (θ.ker : Set (FiniteAdeleRing (𝓞 K) K)ˣ)) {n : AlgebraicInfinityType K}
     (hθ : ∀ a : Kˣ, (θ (unitEmbedding (𝓞 K) K a) : ℂ) = ∏ τ : K →+* ℂ, τ (a : K) ^ (-n τ))
@@ -130,9 +142,9 @@ namespace TauCeti.GlobalNumberFields.HeckeCharacter
 variable {K : Type*} [Field K] [NumberField K] {F : Type*} [NormedDivisionRing F]
   (p : ℕ) [Fact p.Prime] [NormedAlgebra ℚ_[p] F]
 
-/-- If a Hecke character `χ` has algebraic infinity type and a finite idele `y` is a unit at every
-prime above `p`, then `‖ι (χ.finitePart y)‖ = 1` for every ring homomorphism `ι : ℂ →+* F` into a
-normed `ℚ_[p]`-algebra division ring `F`. -/
+/-- If a Hecke character {lean}`χ` has algebraic infinity type and a finite idele {lean}`y` is a
+unit at every prime above {lean}`p`, then {lean}`‖ι (χ.finitePart y)‖ = 1` for every ring
+homomorphism {lean}`ι : ℂ →+* F` into a normed $`\mathbb{Q}_p`-algebra division ring {lean}`F`. -/
 theorem norm_map_finitePart_eq_one (χ : HeckeCharacter K) {n : AlgebraicInfinityType K}
     (hn : χ.infinityType = n.toContinuous) (ι : ℂ →+* F) {y : (FiniteAdeleRing (𝓞 K) K)ˣ}
     (hy : ∀ v : HeightOneSpectrum (𝓞 K), (p : 𝓞 K) ∈ v.asIdeal →

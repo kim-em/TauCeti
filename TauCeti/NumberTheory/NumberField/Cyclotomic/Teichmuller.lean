@@ -10,19 +10,23 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 import TauCeti.NumberTheory.NumberField.Ideal.RootsOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Teichmüller characters in a cyclotomic field
 
-Let `K = ℚ(ζ_{p k})` with `p` prime, `p - 1 ∣ k` and `k ≠ 0`. Its ring of integers contains the
-`(p - 1)`-th roots of unity, so at every prime `v` above `p` the reduction `𝔽_p → 𝓞 K / v` lifts to
-a multiplicative character of `𝔽_p` with values in `𝓞 K`, the Teichmüller character of `v`.
+Let $`K = \mathbb{Q}(\zeta_{p k})` with $`p` prime, $`p - 1 \mid k` and $`k \ne 0`. Its ring of
+integers contains the $`(p - 1)`-th roots of unity, so at every prime $`v` above $`p` the reduction
+$`\mathbb{F}_p \to \mathcal{O} K / v` lifts to a multiplicative character of $`\mathbb{F}_p` with
+values in $`\mathcal{O} K`, the Teichmüller character of $`v`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.exists_mulChar_mk_eq_of_isCyclotomicExtension`: at every
-  prime `v` of `𝓞 K` above `p`, some character `ω` of `𝔽_p` with values in `𝓞 K` satisfies
-  `ω x ≡ x (mod v)` for every `x`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.exists_mulChar_mk_eq_of_isCyclotomicExtension`: at
+  every prime $`v` of $`\mathcal{O} K` above $`p`, some character $`\omega` of $`\mathbb{F}_p` with
+  values in $`\mathcal{O} K` satisfies $`\omega(x) \equiv x(\operatorname{mod}(v))` for every $`x`.
 -/
 
 public section
@@ -31,9 +35,11 @@ open NumberField
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- **Teichmüller characters in a cyclotomic field.** Let `K = ℚ(ζ_{p k})` with `p - 1 ∣ k` and
-`k ≠ 0`. At every prime `v` of `𝓞 K` above `p`, some character `ω` of `𝔽_p` with values in `𝓞 K`
-lifts the reduction `𝔽_p → 𝓞 K / v`: `ω x ≡ x (mod v)` for every `x`. -/
+/-- *Teichmüller characters in a cyclotomic field.* Let $`K = \mathbb{Q}(\zeta_{p k})` with
+$`p - 1 \mid k` and $`k \ne 0`. At every prime {lean}`v` of {lean}`𝓞 K` above {lean}`p`, some
+character $`\omega` of $`\mathbb{F}_p` with values in {lean}`𝓞 K` lifts the reduction
+$`\mathbb{F}_p \to \mathcal{O} K / v`: $`\omega(x) \equiv x(\operatorname{mod}(v))` for every $`x`.
+-/
 theorem exists_mulChar_mk_eq_of_isCyclotomicExtension {p k : ℕ} [Fact p.Prime] {K : Type*}
     [Field K] [NumberField K] [IsCyclotomicExtension {p * k} ℚ K]
     (v : HeightOneSpectrum (𝓞 K)) (hk : p - 1 ∣ k) (hk₀ : k ≠ 0) (hv : (p : 𝓞 K) ∈ v.asIdeal) :

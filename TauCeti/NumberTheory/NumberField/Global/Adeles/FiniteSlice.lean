@@ -11,6 +11,8 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.StrongApproximation
 
+set_option doc.verso true
+
 /-!
 # Bounds from the finite slice of an adelic quotient
 
@@ -20,8 +22,9 @@ diagonally invariant modulus by its values on the finite slice alone. This appli
 whose rational translation law multiplies them by a phase of modulus one rather than fixing the
 values themselves.
 
-The mean-square application follows `New.Parameters.norm_dataInner_self_le` in
-[lsernau/grh-lean, IntegralVacuum.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean).
+The mean-square application follows the source's lemma bounding the norm of the data inner product
+of a vector with itself in [lsernau/grh-lean,
+IntegralVacuum.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/IntegralVacuum.lean).
 -/
 
 public section

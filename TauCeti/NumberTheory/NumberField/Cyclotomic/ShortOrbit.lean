@@ -8,28 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.RealSubfield
 import TauCeti.NumberTheory.Harmonic.Progressions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic prime weight of short signed Frobenius orbits
 
 When a cyclotomic subextension contains the real part of a large dyadic layer,
 short signed Frobenius orbits restrict the eligible primes to two sparse residue
-classes at a lower layer. Summing `log p / p` over these classes bounds the
+classes at a lower layer. Summing $`\log p / p` over these classes bounds the
 cost of discarding the short orbits in a theta-chain loss estimate. The restriction
-argument is the dyadic cyclotomic one (Washington, *Introduction to Cyclotomic Fields*,
+argument is the dyadic cyclotomic one (Washington, _Introduction to Cyclotomic Fields_,
 Chapter 3).
 
-The estimate needs only the two sign classes modulo `2 ^ (n + 2)`
-(`sum_log_div_le_of_natCast_eq_one_or_neg_one_two_pow` in
-`TauCeti.NumberTheory.Harmonic.Progressions`), so it applies to any family of discarded primes
-that are `±1` at that level.
+The estimate needs only the two sign classes modulo $`2^{n + 2}`
+({name (full := TauCeti.sum_log_div_le_of_natCast_eq_one_or_neg_one_two_pow)}`sum_log_div_le_of_natCast_eq_one_or_neg_one_two_pow`
+in {module}`TauCeti.NumberTheory.Harmonic.Progressions`), so it applies to any family of discarded
+primes that are $`\pm1` at that level.
 
-This adapts the formalization by @sqrt-of-2 in
-https://github.com/TauCetiProject/TauCeti/pull/48077: the finite estimate
-`sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin` here, the dyadic sign-power
-criterion in `TauCeti.Data.ZMod.DyadicOrder`, the restriction argument for signed Artin orders
-in `TauCeti.NumberTheory.NumberField.Cyclotomic.RealSubfield`, and the sign-class sum bounds in
-`TauCeti.NumberTheory.Harmonic.Progressions`.
+This adapts the formalization by @sqrt-of-2 in https://github.com/TauCetiProject/TauCeti/pull/48077:
+the finite estimate
+{forward (full := TauCeti.IsCyclotomicExtension.Rat.sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin)}`sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin`
+here, the dyadic sign-power criterion in {module}`TauCeti.Data.ZMod.DyadicOrder`, the restriction
+argument for signed Artin orders in
+{module}`TauCeti.NumberTheory.NumberField.Cyclotomic.RealSubfield`, and the sign-class sum bounds in
+{module}`TauCeti.NumberTheory.Harmonic.Progressions`.
 -/
 
 public section
@@ -41,10 +45,10 @@ namespace TauCeti.IsCyclotomicExtension.Rat
 variable {N : ℕ} [NeZero N] {L : Type*} [Field L] [NumberField L]
   [_root_.IsCyclotomicExtension {N} ℚ L]
 
-/-- Let `E` contain the real cyclotomic subfield of level `2 ^ (n + k + 2)`. Consider a finite
-set whose elements `p ≥ 2` are at most `X`, coprime to `N`, and have signed Artin order on `E` not
-divisible by `2 ^ (k + 1)` (for instance, short orbits of length less than `2 ^ (k + 1)`). Its
-`log p / p` sum is at most `log X * (1 + log X) / 2 ^ n`. -/
+/-- Let {lean}`E` contain the real cyclotomic subfield of level $`2^{n + k + 2}`. Consider a finite
+set whose elements $`p \ge 2` are at most {lean}`X`, coprime to {lean}`N`, and have signed Artin
+order on {lean}`E` not divisible by $`2^{k + 1}` (for instance, short orbits of length less than
+$`2^{k + 1}`). Its $`\log p / p` sum is at most $`\log X \cdot (1 + \log X) / 2^n`. -/
 theorem sum_log_div_le_of_not_two_pow_dvd_orderOf_cyclotomicArtin {n k : ℕ}
     (h : 2 ^ (n + k + 2) ∣ N) (E : IntermediateField ℚ L) (hE : realCyclotomicSubfield h ≤ E)
     {s : Finset ℕ} {X : ℝ} (hX : 1 ≤ X)

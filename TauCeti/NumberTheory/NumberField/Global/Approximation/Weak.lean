@@ -14,59 +14,63 @@ public import TauCeti.RingTheory.Valuation.Approximation
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.NumberTheory.Padics.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation at finite and infinite places
 
 This file proves Artin--Whaples weak approximation for a number field in a finite product that
-contains both nonarchimedean and archimedean completions.  The finite factors are Mathlib's
-`HeightOneSpectrum.adicCompletion`, and the infinite factors are
-`NumberField.InfinitePlace.Completion`.
+contains both nonarchimedean and archimedean completions. The finite factors are Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion)}`HeightOneSpectrum.adicCompletion`,
+and the infinite factors are {name}`NumberField.InfinitePlace.Completion`.
 
-The proof first applies Mathlib's weak approximation theorem for inequivalent real absolute
-values to the disjoint union of the chosen places.  At a finite place, the normalized discrete
-valuation is viewed as a real absolute value through `Valuation.toRealAbsoluteValue`.  Distinct
-finite places are inequivalent, distinct infinite places are inequivalent, and a finite place is
+The proof first applies Mathlib's weak approximation theorem for inequivalent real absolute values
+to the disjoint union of the chosen places. At a finite place, the normalized discrete valuation is
+viewed as a real absolute value through {name}`Valuation.toRealAbsoluteValue`. Distinct finite
+places are inequivalent, distinct infinite places are inequivalent, and a finite place is
 inequivalent to an infinite one because every algebraic integer has finite absolute value at most
-one whereas every infinite place sends `2` to `2`.
+one whereas every infinite place sends $`2` to $`2`.
 
 The resulting approximation inside the number field is then promoted to the actual completions.
 Density of the field in each individual completion supplies nearby field-valued targets, and a
 second simultaneous approximation remains inside the prescribed product neighbourhood.
 
-Two consequences for a *unit* of `K` are derived from it.  Prescribing an approximation target at
+Two consequences for a _unit_ of $`K` are derived from it.  Prescribing an approximation target at
 each of finitely many finite places and a sign at each real place is one open condition on the
-product, so one element of `Kˣ` meets all of them at once; specializing the finite targets to
+product, so one element of $`K^x` meets all of them at once; specializing the finite targets to
 elements of prescribed valuation gives independent valuations instead.  The archimedean half of the
 prescription is not redone here: the target family and the estimate that reads a sign off an
 approximation of it are
-`NumberField.exists_forall_apply_eq_one_and_embedding_of_isReal_eq` and
-`NumberField.InfinitePlace.IsReal.mul_pos_of_apply_sub_lt`, shared with the purely archimedean
-statement `NumberField.exists_ne_zero_forall_isReal_pos`.
+{name}`NumberField.exists_forall_apply_eq_one_and_embedding_of_isReal_eq` and
+{name}`NumberField.InfinitePlace.IsReal.mul_pos_of_apply_sub_lt`, shared with the purely archimedean
+statement {name}`NumberField.exists_ne_zero_forall_isReal_pos`.
 
-The conclusions use `Kˣ` to package the required nonvanishing and make `signHom` applicable.  A
-`K`-valued formulation would instead need an explicit `x ≠ 0` condition and sign predicates stated
-directly in terms of the real embeddings.
+The conclusions use $`K^x` to package the required nonvanishing and make {name}`signHom` applicable.
+A $`K`-valued formulation would instead need an explicit $`x \ne 0` condition and sign predicates
+stated directly in terms of the real embeddings.
 
 ## Main results
 
-* `GlobalNumberFields.weakApproximation_denseRange`: the diagonal image of a number field is dense
-  in every finite product of finite and infinite completions.
-* `GlobalNumberFields.exists_galois_padic_approximation`: simultaneous approximation in a Galois
-  number field at embeddings into `p`-adic algebraic closures and at infinite places.
-* `GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal`: the same with each real
-  completion read as `ℝ` through the embedding of its real place.
-* `GlobalNumberFields.exists_fieldUnit_valuation_sub_lt_and_signHom_eq`: one field unit of `K`
-  approximates
-  independently prescribed targets at finitely many finite places while realizing a prescribed
-  sign at every real place.
-* `GlobalNumberFields.exists_fieldUnit_valuation_eq_and_signHom_eq`: the same with prescribed
-  valuations in place of the approximation targets.
+* {forward (full := TauCeti.GlobalNumberFields.weakApproximation_denseRange)}`GlobalNumberFields.weakApproximation_denseRange`:
+  the diagonal image of a number field is dense in every finite product of finite and infinite
+  completions.
+* {forward (full := TauCeti.GlobalNumberFields.exists_galois_padic_approximation)}`GlobalNumberFields.exists_galois_padic_approximation`:
+  simultaneous approximation in a Galois number field at embeddings into $`p`-adic algebraic
+  closures and at infinite places.
+* {forward (full := TauCeti.GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal)}`GlobalNumberFields.denseRange_algebraMap_embedding_of_isReal`:
+  the same with each real completion read as $`\mathbb{R}` through the embedding of its real place.
+* {forward (full := TauCeti.GlobalNumberFields.exists_fieldUnit_valuation_sub_lt_and_signHom_eq)}`GlobalNumberFields.exists_fieldUnit_valuation_sub_lt_and_signHom_eq`:
+  one field unit of $`K` approximates independently prescribed targets at finitely many finite
+  places while realizing a prescribed sign at every real place.
+* {forward (full := TauCeti.GlobalNumberFields.exists_fieldUnit_valuation_eq_and_signHom_eq)}`GlobalNumberFields.exists_fieldUnit_valuation_eq_and_signHom_eq`:
+  the same with prescribed valuations in place of the approximation targets.
 
 ## References
 
 The weak approximation theorem is due to E. Artin and G. Whaples, *Axiomatic characterization of
-fields by the product formula for valuations*, Bull. Amer. Math. Soc. **51** (1945).  The mixed
+fields by the product formula for valuations*, Bull. Amer. Math. Soc. *51* (1945).  The mixed
 number-field formulation also appears in J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number
 Theory*, Chapter II.
 -/
@@ -201,13 +205,13 @@ private theorem exists_mixed_approximation
         simp only [a, mixedAbsoluteValue] at hw
         exact hw.trans_le (Finset.inf'_le ρ (Finset.mem_univ (Sum.inr w)))
 
-/-- **Artin--Whaples weak approximation at mixed places.** For finite sets `Sₑ` of finite
-places and `Sinf` of infinite places, the diagonal image of a number field `K` is dense in the
+/-- *Artin--Whaples weak approximation at mixed places.* For finite sets {lean}`Sₑ` of finite places
+and {lean}`Sinf` of infinite places, the diagonal image of a number field {lean}`K` is dense in the
 product of the corresponding finite and infinite completions.
 
 The finite factors are Mathlib's normalized adic completions and the infinite factors are its
-completions of `K` at `InfinitePlace K`; in particular, this is not merely approximation inside
-copies of `K` equipped with the place topologies. -/
+completions of {lean}`K` at {lean}`InfinitePlace K`; in particular, this is not merely approximation
+inside copies of {lean}`K` equipped with the place topologies. -/
 theorem weakApproximation_denseRange
     (Sₑ : Finset (HeightOneSpectrum (RingOfIntegers K))) (Sinf : Finset (InfinitePlace K)) :
     DenseRange fun x : K =>
@@ -278,11 +282,12 @@ theorem weakApproximation_denseRange
       AbsoluteValue.Completion.norm_coe]
     exact hxinf w
 
-/-- **Approximation at Galois `p`-adic embeddings.** Let
-`K ⊆ AlgebraicClosure ℚ_[p]` be a number field Galois over `ℚ`, let `y₀ ∈ K`, and let `L` be a
-finite set of primes other than `p`. Some `Y ∈ K` is close to `y₀`, while every embedding of
-`K` into `AlgebraicClosure ℚ_[p]` not induced by `G_{ℚ_p}`, every embedding into
-`AlgebraicClosure ℚ_[ℓ]` for `ℓ ∈ L`, and every infinite place send `Y` close to `1`. -/
+/-- *Approximation at Galois {lean}`p`-adic embeddings.* Let {lean}`K` ⊆
+{lean}`AlgebraicClosure ℚ_[p]` be a number field Galois over $`\mathbb{Q}`, let $`y_0 \in K`, and
+let {lean}`L` be a finite set of primes other than {lean}`p`. Some $`Y \in K` is close to
+{lean}`y₀`, while every embedding of {lean}`K` into {lean}`AlgebraicClosure ℚ_[p]` not induced by
+$`G_{\mathbb{Q}_p}`, every embedding into $`\operatorname{AlgebraicClosure}(\mathbb{Q}_\ell)` for
+$`\mathcal{l} \in L`, and every infinite place send $`Y` close to $`1`. -/
 theorem exists_galois_padic_approximation (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [NumberField K] [IsGalois ℚ K]
     {L : Finset ℕ} (hL : ∀ ℓ ∈ L, ℓ.Prime) (hpL : p ∉ L) (y₀ : K) {ρ : ℝ} (hρ : 0 < ρ) :
@@ -386,14 +391,15 @@ theorem exists_galois_padic_approximation (p : ℕ) [Fact p.Prime]
     push_cast at this h2
     linarith
 
-/-- **Approximation of a local element, with the `p`-adic and global conditions of
-`exists_galois_padic_approximation`.** Let `K ⊆ AlgebraicClosure ℚ_[p]` be a number field Galois
-over `ℚ`, and let `M` be a `ℚ_[p]`-subfield of the same algebraic closure contained in the
-field `ℚ_[p](K)` generated by `K`. For `y ∈ M` nonzero and `0 < ρ`, some nonzero `Y ∈ K` is
-within `ρ * ‖y‖` of `y` in `AlgebraicClosure ℚ_[p]`. Moreover `Y` is `ρ`-close to `1` at every
-embedding of `K` into `AlgebraicClosure ℚ_[p]` that is not induced by a `ℚ_[p]`-automorphism, at
-every embedding into `AlgebraicClosure ℚ_[ℓ]` for `ℓ ∈ L` (a finite set of primes other than `p`),
-and at every infinite place. -/
+/-- *Approximation of a local element, with the {lean}`p`-adic and global conditions of
+{name}`exists_galois_padic_approximation`.* Let {lean}`K` ⊆ {lean}`AlgebraicClosure ℚ_[p]` be a
+number field Galois over $`\mathbb{Q}`, and let {lean}`M` be a $`\mathbb{Q}_p`-subfield of the same
+algebraic closure contained in the field $`\mathbb{Q}_p(K)` generated by {lean}`K`. For $`y \in M`
+nonzero and $`0 < \rho`, some nonzero $`Y \in K` is within $`\rho \cdot \|y\|` of {lean}`y` in
+{lean}`AlgebraicClosure ℚ_[p]`. Moreover $`Y` is {lean}`ρ`-close to $`1` at every embedding of
+{lean}`K` into {lean}`AlgebraicClosure ℚ_[p]` that is not induced by a $`\mathbb{Q}_p`-automorphism,
+at every embedding into $`\operatorname{AlgebraicClosure}(\mathbb{Q}_\ell)` for $`\mathcal{l} \in L`
+(a finite set of primes other than {lean}`p`), and at every infinite place. -/
 theorem exists_approx_of_le_adjoin (p : ℕ) [Fact p.Prime]
     (K : IntermediateField ℚ (AlgebraicClosure ℚ_[p])) [NumberField K] [IsGalois ℚ K]
     (M : IntermediateField ℚ_[p] (AlgebraicClosure ℚ_[p]))
@@ -433,9 +439,9 @@ theorem exists_approx_of_le_adjoin (p : ℕ) [Fact p.Prime]
   have : ‖(y : AlgebraicClosure ℚ_[p])‖ < ρ' * ‖(y : AlgebraicClosure ℚ_[p])‖ := by simpa using hYy
   nlinarith [mul_le_of_le_one_left hynorm.le hρ'1]
 
-/-- **Weak approximation at finite and real places.** The diagonal image of a number field is
-dense in the product of its completions at finitely many finite places and of `ℝ` at finitely
-many real places, embedded through the real embeddings of those places. -/
+/-- *Weak approximation at finite and real places.* The diagonal image of a number field is dense in
+the product of its completions at finitely many finite places and of $`\mathbb{R}` at finitely many
+real places, embedded through the real embeddings of those places. -/
 theorem denseRange_algebraMap_embedding_of_isReal
     (S : Finset (HeightOneSpectrum (𝓞 K))) (T : Finset {w : InfinitePlace K // w.IsReal}) :
     DenseRange fun x : K =>
@@ -470,21 +476,21 @@ theorem denseRange_algebraMap_embedding_of_isReal
     exact ((Completion.extensionEmbeddingOfIsReal_coe w.val.property (WithAbs.toAbs _ x)).trans
       (by simp)).symm
 
-/-! ### Simultaneous approximation in `Kˣ`
+/-! ### Simultaneous approximation in $`K^x`
 
-The two statements below use `Kˣ` to package the required nonvanishing and make `signHom`
-applicable.  A `K`-valued version would need an explicit `x ≠ 0` condition and would state the sign
-requirements directly as predicates on the real embeddings.
+The two statements below use $`K^x` to package the required nonvanishing and make {name}`signHom`
+applicable. A $`K`-valued version would need an explicit $`x \ne 0` condition and would state the
+sign requirements directly as predicates on the real embeddings.
 -/
 
-/-- **Simultaneous approximation with prescribed signs.**  Given a finite set `S` of finite
-places, a target `a v` and a nonzero radius `γ v` at each place of `S`, and a prescribed sign at
-*every* real place, one and the same field unit of `K` approximates each finite target to within
-its own radius and has each prescribed sign.
+/-- *Simultaneous approximation with prescribed signs.* Given a finite set {lean}`S` of finite
+places, a target $`a(v)` and a nonzero radius $`\gamma v` at each place of {lean}`S`, and a
+prescribed sign at _every_ real place, one and the same field unit of {lean}`K` approximates each
+finite target to within its own radius and has each prescribed sign.
 
 The finite conditions are independent of one another and of the archimedean ones; this is the
-`Kˣ`-valued form of `weakApproximation_denseRange`, and it is what a congruence-and-positivity
-statement for a modulus is built from. -/
+$`K^x`-valued form of {name}`weakApproximation_denseRange`, and it is what a
+congruence-and-positivity statement for a modulus is built from. -/
 theorem exists_fieldUnit_valuation_sub_lt_and_signHom_eq
     {S : Finset (HeightOneSpectrum (RingOfIntegers K))}
     (a : HeightOneSpectrum (RingOfIntegers K) → K)
@@ -511,14 +517,15 @@ theorem exists_fieldUnit_valuation_sub_lt_and_signHom_eq
   · rw [signHom_apply_eq_neg_one_iff, Units.val_mk0]
     simpa using h
 
-/-- **Independent valuations at finitely many finite places, with prescribed signs.**  There is a
-field unit of `K` whose valuation at each place of a finite set `S` is the prescribed one, and whose
-sign at each real place is the prescribed one.
+/-- *Independent valuations at finitely many finite places, with prescribed signs.* There is a field
+unit of {lean}`K` whose valuation at each place of a finite set {lean}`S` is the prescribed one, and
+whose sign at each real place is the prescribed one.
 
-The valuations at the places of `S` are prescribed independently of one another and of the signs,
-and `WithZero.exp (n v)` is an arbitrary nonzero value of `v.valuation K`, so this produces a field
-unit of prescribed order at each prime of a modulus and of prescribed sign at each of its real
-places — the form in which an ideal is moved to a representative prime to that modulus. -/
+The valuations at the places of {lean}`S` are prescribed independently of one another and of the
+signs, and {name}`WithZero.exp` of $`n(v)` is an arbitrary nonzero value of
+$`\operatorname{valuation}_v` on {lean}`K`, so this produces a field unit of prescribed order at
+each prime of a modulus and of prescribed sign at each of its real places — the form in which an
+ideal is moved to a representative prime to that modulus. -/
 theorem exists_fieldUnit_valuation_eq_and_signHom_eq
     (S : Finset (HeightOneSpectrum (RingOfIntegers K)))
     (n : HeightOneSpectrum (RingOfIntegers K) → ℤ)
@@ -537,13 +544,13 @@ theorem exists_fieldUnit_valuation_eq_and_signHom_eq
   rw [Valuation.map_eq_of_sub_lt (v.valuation K) hlt, hp v]
 
 omit [NumberField K] in
-/-- **A field unit which is negative at every real place.**
+/-- *A field unit which is negative at every real place.*
 
 Being negative at a real place is exactly being a nonsquare there, so this supplies, in a single
-element of `Kˣ`, the datum `b` that a sign prescription reads off at the real places of its
-prescribed set.  Signs are not the only datum a prescription can impose on a field unit —
-`exists_fieldUnit_valuation_eq_and_signHom_eq` prescribes finite-place valuations as well — but
-they are the one datum that a single element of `Kˣ` realizes at every real place at once. -/
+element of $`K^x`, the datum $`b` that a sign prescription reads off at the real places of its
+prescribed set. Signs are not the only datum a prescription can impose on a field unit —
+{name}`exists_fieldUnit_valuation_eq_and_signHom_eq` prescribes finite-place valuations as well —
+but they are the one datum that a single element of $`K^x` realizes at every real place at once. -/
 theorem exists_fieldUnit_negative_at :
     ∃ x : Kˣ, ∀ w : {w : InfinitePlace K // w.IsReal}, embedding_of_isReal w.property (x : K) < 0 :=
   ⟨-1, fun _ => by simp⟩

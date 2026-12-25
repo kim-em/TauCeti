@@ -7,20 +7,23 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
 
+set_option doc.verso true
+
 /-!
 # A standard fundamental domain for the rational adeles
 
-The half-open real interval `[0, 1)` times the integral finite adeles meets each additive
-coset of the diagonal copy of `ℚ` exactly once. Thus every rational adele has a unique rational
+The half-open real interval $`[0, 1)` times the integral finite adeles meets each additive coset of
+the diagonal copy of $`\mathbb{Q}` exactly once. Thus every rational adele has a unique rational
 translate in this standard fundamental domain, and the translates cover the full adele ring.
 
-We use Mathlib's unique real place of `ℚ` and its completion isomorphism with `ℝ`, together with
-`FiniteAdeleRing.exists_forall_sub_algebraMap_mem_adicCompletionIntegers` for the finite part.
-The half-open endpoint convention makes the representative unique.
+We use Mathlib's unique real place of $`\mathbb{Q}` and its completion isomorphism with
+$`\mathbb{R}`, together with
+{name (full := IsDedekindDomain.FiniteAdeleRing.exists_forall_sub_algebraMap_mem_adicCompletionIntegers)}`FiniteAdeleRing.exists_forall_sub_algebraMap_mem_adicCompletionIntegers`
+for the finite part. The half-open endpoint convention makes the representative unique.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
 -/
 
 public section
@@ -30,7 +33,7 @@ open scoped NumberField.AdeleRing
 
 namespace NumberField.AdeleRing
 
-/-- The real component of a rational adele, using the unique infinite place of `ℚ`. -/
+/-- The real component of a rational adele, using the unique infinite place of $`\mathbb{Q}`. -/
 noncomputable def ratRealComponent : 𝔸[ℚ] →+* ℝ :=
   (InfinitePlace.Completion.extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).comp
     ((Pi.evalRingHom (fun w : InfinitePlace ℚ ↦ w.Completion) Rat.infinitePlace).comp
@@ -48,7 +51,7 @@ end NumberField.AdeleRing
 namespace TauCeti.GlobalNumberFields
 
 /-- The standard fundamental domain for the additive rational adele quotient: the real
-component lies in `[0, 1)` and every finite component is integral. -/
+component lies in $`[0, 1)` and every finite component is integral. -/
 noncomputable def ratFundamentalDomain : Set 𝔸[ℚ] :=
   {a | AdeleRing.ratRealComponent a ∈ Set.Ico 0 1 ∧
     ∀ v : HeightOneSpectrum (𝓞 ℚ), a.2 v ∈ v.adicCompletionIntegers ℚ}

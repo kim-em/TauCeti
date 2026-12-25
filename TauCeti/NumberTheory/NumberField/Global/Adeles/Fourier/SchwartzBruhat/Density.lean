@@ -9,48 +9,59 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBru
 import TauCeti.Analysis.Distribution.SchwartzSpace.LinearEquiv
 import TauCeti.Analysis.Distribution.SchwartzSpace.TensorDensity
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of products over the infinite places in `S(𝔸_K^ι)`
+# Density of products over the infinite places in $`S(\mathbb{A}_K^{\iota})`
 
-Let `K` be a number field and `ι` a finite type. A point of `K_∞^ι`, read in the mixed space as
-`x : ι → ℝ^{r₁} × ℂ^{r₂}`, has a component `x_w = (i ↦ (x i)_w)` in `ℝ^ι` at each real place `w`
-and in `ℂ^ι` at each complex place `w`. The products over the infinite places
+Let $`K` be a number field and $`\iota` a finite type. A point of $`K_{\infty}^{\iota}`, read in the
+mixed space as $`x : \iota \to \mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, has a component
+$`x_w = (i \mapsto (x i)_w)` in $`\mathbb{R}^{\iota}` at each real place $`w` and in
+$`\mathbb{C}^{\iota}` at each complex place $`w`. The products over the infinite places
 
-`x ↦ ∏_{w real} f_w (x_w) * ∏_{w complex} g_w (x_w)`
+$`x \mapsto \prod_{w \text{ real}} f_w(x_w) \cdot \prod_{w \text{ complex}} g_w(x_w)`
 
-of Schwartz functions `f_w` on `ℝ^ι` and `g_w` on `ℂ^ι` (`mixedPiPlaceProd`) span a dense subspace
-of `𝓢((ℝ^{r₁} × ℂ^{r₂})^ι, ℂ)` (`dense_span_mixedPiPlaceProd`).
+of Schwartz functions $`f_w` on $`\mathbb{R}^{\iota}` and $`g_w` on $`\mathbb{C}^{\iota}`
+({forward (full := TauCeti.GlobalNumberFields.mixedPiPlaceProd)}`mixedPiPlaceProd`) span a dense
+subspace of $`\mathcal{S}((\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}, \mathbb{C})`
+({forward (full := TauCeti.GlobalNumberFields.dense_span_mixedPiPlaceProd)}`dense_span_mixedPiPlaceProd`).
 
-For the inductive limit topology on `S(𝔸_K^ι)` over the finite levels, which is not constructed
-here, a linear map `T` is continuous exactly when `φ ↦ T (φ ⊗ g)` is continuous on `𝓢(K_∞^ι)` for
-each test function `g` on `𝔸_f^ι`. A linear map with this property is determined by its values on
-the tensors `φ ⊗ g` with `φ` a product over the infinite places and `g = ∏ᵢ gᵢ` a product in the
-coordinates (`adelePiSchwartzBruhat_linearMap_ext`). This is the density of the finite
-combinations of these tensors in that topology. It is enough to know `T` on the tensors over all the
-places `φ ⊗ ∏ᶠ v, f_v`, with `f_v` the indicator of a compact open box `∏ᵢ (yᵢ,v + tᵢ,v O_v)` in
-`K_v^ι` (`adelePiSchwartzBruhat_linearMap_ext_finprod`), since these span `S(𝔸_K^ι)`
-(`adelePiSchwartzBruhat_eq_span_finprod`).
+For the inductive limit topology on $`S(\mathbb{A}_K^{\iota})` over the finite levels, which is not
+constructed here, a linear map $`T` is continuous exactly when
+$`\varphi \mapsto T (\varphi \otimes g)` is continuous on $`\mathcal{S}(K_{\infty}^{\iota})` for
+each test function $`g` on $`\mathbb{A}_f^{\iota}`. A linear map with this property is determined by
+its values on the tensors $`\varphi \otimes g` with $`\varphi` a product over the infinite places
+and $`g = \prod_i g_i` a product in the coordinates
+({forward (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext)}`adelePiSchwartzBruhat_linearMap_ext`).
+This is the density of the finite combinations of these tensors in that topology. It is enough to
+know $`T` on the tensors over all the places $`\varphi \otimes \prod_v f_v`, with $`f_v` the
+indicator of a compact open box $`\prod_i (y_{i,v} + t_{i,v} O_v)` in $`K_v^{\iota}`
+({forward (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext_finprod)}`adelePiSchwartzBruhat_linearMap_ext_finprod`),
+since these span $`S(\mathbb{A}_K^{\iota})`
+({name (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_eq_span_finprod)}`adelePiSchwartzBruhat_eq_span_finprod`).
 
 ## Main declarations
 
-* `TauCeti.GlobalNumberFields.mixedPiPlaceProd`: the product over the infinite places.
-* `TauCeti.GlobalNumberFields.dense_span_mixedPiPlaceProd`: such products span a dense subspace
-  of the Schwartz space of `K_∞^ι`.
-* `TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_tensor_eq`: two linear maps on
-  `S(𝔸_K^ι)` which are continuous in the archimedean factor at a fixed finite level `g` and agree on
-  the tensors `φ ⊗ g` with `φ` a product over the infinite places agree on all tensors `φ ⊗ g`.
-* `TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext`: a linear map on `S(𝔸_K^ι)`
-  which is continuous in the archimedean factor at each finite level is determined by its values
-  on these products.
-* `TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext_finprod`: such a linear map is
-  determined by its values on the tensors `⊗_v f_v` over all the places.
+* {forward}`TauCeti.GlobalNumberFields.mixedPiPlaceProd`: the product over the infinite places.
+* {forward}`TauCeti.GlobalNumberFields.dense_span_mixedPiPlaceProd`: such products span a dense
+  subspace of the Schwartz space of $`K_{\infty}^{\iota}`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_tensor_eq`: two linear maps
+  on $`S(\mathbb{A}_K^{\iota})` which are continuous in the archimedean factor at a fixed finite
+  level $`g` and agree on the tensors $`\varphi \otimes g` with $`\varphi` a product over the
+  infinite places agree on all tensors $`\varphi \otimes g`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext`: a linear map on
+  $`S(\mathbb{A}_K^{\iota})` which is continuous in the archimedean factor at each finite level is
+  determined by its values on these products.
+* {forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_linearMap_ext_finprod`: such a linear
+  map is determined by its values on the tensors $`\bigotimes_v f_v` over all the places.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -68,7 +79,8 @@ local notation "𝔸f" => IsDedekindDomain.FiniteAdeleRing (𝓞 K) K
 
 open scoped Classical in
 variable (K ι) in
-/-- `(ℝ^{r₁} × ℂ^{r₂})^ι` regrouped by places, as `(ℝ^ι)^{r₁} × (ℂ^ι)^{r₂}`. -/
+/-- $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` regrouped by places, as
+$`(\mathbb{R}^{\iota})^{r_1} \times (\mathbb{C}^{\iota})^{r_2}`. -/
 private def mixedPiEquiv :
     (ι → mixedSpace K) ≃L[ℝ] ({w : InfinitePlace K // IsReal w} → ι → ℝ) ×
       ({w : InfinitePlace K // IsComplex w} → ι → ℂ) :=
@@ -81,9 +93,11 @@ private def mixedPiEquiv :
       right_inv _ := rfl }
 
 open scoped Classical in
-/-- The product `x ↦ ∏_{w real} f w (x_w) * ∏_{w complex} g w (x_w)` over the infinite places, a
-Schwartz function on `(ℝ^{r₁} × ℂ^{r₂})^ι`, for Schwartz functions `f w` on `ℝ^ι` at the real
-places and `g w` on `ℂ^ι` at the complex places. Here `x_w` is the function `i ↦ (x i)_w`. -/
+/-- The product
+$`x \mapsto \prod_{w \text{ real}} f(w)(x_w) \cdot \prod_{w \text{ complex}} g(w)(x_w)` over the
+infinite places, a Schwartz function on $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`, for
+Schwartz functions $`f(w)` on $`\mathbb{R}^{\iota}` at the real places and $`g(w)` on
+$`\mathbb{C}^{\iota}` at the complex places. Here $`x_w` is the function $`i \mapsto (x i)_w`. -/
 def mixedPiPlaceProd (f : {w : InfinitePlace K // IsReal w} → 𝓢(ι → ℝ, ℂ))
     (g : {w : InfinitePlace K // IsComplex w} → 𝓢(ι → ℂ, ℂ)) : 𝓢(ι → mixedSpace K, ℂ) :=
   compCLMOfContinuousLinearEquiv ℂ (mixedPiEquiv K ι) (prodSMul (piProd f) (piProd g))
@@ -98,9 +112,10 @@ theorem mixedPiPlaceProd_apply (f : {w : InfinitePlace K // IsReal w} → 𝓢(�
 
 open scoped Classical in
 variable (K ι) in
-/-- **Products over the infinite places are dense.** The products
-`x ↦ ∏_{w real} f w (x_w) * ∏_{w complex} g w (x_w)` of Schwartz functions span a dense subspace
-of the Schwartz space of `(ℝ^{r₁} × ℂ^{r₂})^ι`. -/
+/-- *Products over the infinite places are dense.* The products
+$`x \mapsto \prod_{w \text{ real}} f(w)(x_w) \cdot \prod_{w \text{ complex}} g(w)(x_w)` of Schwartz
+functions span a dense subspace of the Schwartz space of
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`. -/
 theorem dense_span_mixedPiPlaceProd :
     Dense (Submodule.span ℂ (range fun p : ({w : InfinitePlace K // IsReal w} → 𝓢(ι → ℝ, ℂ)) ×
       ({w : InfinitePlace K // IsComplex w} → 𝓢(ι → ℂ, ℂ)) ↦ mixedPiPlaceProd p.1 p.2) :
@@ -116,7 +131,8 @@ theorem dense_span_mixedPiPlaceProd :
   exact ⟨p, by simp [mixedPiPlaceProd]⟩
 
 open scoped Classical in
-/-- The tensor `φ ⊗ g` with a fixed function `g` on `𝔸_f^ι`, as a linear map of `φ`. -/
+/-- The tensor $`\varphi \otimes g` with a fixed function {lean}`g` on $`\mathbb{A}_f^{\iota}`, as a
+linear map of $`\varphi`. -/
 private def adelePiTensorLinearMap (g : (ι → 𝔸f) → ℂ) :
     𝓢(ι → mixedSpace K, ℂ) →ₗ[ℂ] (ι → 𝔸[K]) → ℂ where
   toFun φ := adelePiTensor K φ g
@@ -124,11 +140,13 @@ private def adelePiTensorLinearMap (g : (ι → 𝔸f) → ℂ) :
   map_smul' c φ := adelePiTensor_smul c φ g
 
 open scoped Classical in
-/-- **Uniqueness at a fixed finite level.** Let `T₁` and `T₂` be linear maps on `S(𝔸_K^ι)` with
-values in a Hausdorff space, and `g` a function on `𝔸_f^ι` with `φ ⊗ g ∈ S(𝔸_K^ι)` for every
-Schwartz function `φ` on `K_∞^ι`. If `φ ↦ Tⱼ (φ ⊗ g)` is continuous and `T₁` and `T₂` agree on
-`φ ⊗ g` whenever `φ` is a product `mixedPiPlaceProd f g'` over the infinite places, then they agree
-on `φ ⊗ g` for every `φ`. -/
+/-- *Uniqueness at a fixed finite level.* Let {lean}`T₁` and {lean}`T₂` be linear maps on
+$`S(\mathbb{A}_K^{\iota})` with values in a Hausdorff space, and {lean}`g` a function on
+$`\mathbb{A}_f^{\iota}` with $`\varphi \otimes g \in S(\mathbb{A}_K^{\iota})` for every Schwartz
+function {lean}`φ` on $`K_{\infty}^{\iota}`. If $`\varphi \mapsto T_j (\varphi \otimes g)` is
+continuous and {lean}`T₁` and {lean}`T₂` agree on $`\varphi \otimes g` whenever {lean}`φ` is a
+product {name}`mixedPiPlaceProd` of $`f` and $`g'` over the infinite places, then they agree on
+$`\varphi \otimes g` for every {lean}`φ`. -/
 theorem adelePiSchwartzBruhat_linearMap_tensor_eq {G : Type*} [AddCommMonoid G] [Module ℂ G]
     [TopologicalSpace G] [T2Space G] {T₁ T₂ : adelePiSchwartzBruhat K ι →ₗ[ℂ] G}
     {g : (ι → 𝔸f) → ℂ} (hg : ∀ φ, adelePiTensor K φ g ∈ adelePiSchwartzBruhat K ι)
@@ -148,11 +166,13 @@ theorem adelePiSchwartzBruhat_linearMap_tensor_eq {G : Type*} [AddCommMonoid G] 
     exact h p.1 p.2
 
 open scoped Classical in
-/-- **Uniqueness on products over the places.** Let `T₁` and `T₂` be linear maps on `S(𝔸_K^ι)`
-with values in a Hausdorff space, such that for every family `g` of locally constant compactly
-supported functions on `𝔸_f`, `φ ↦ Tⱼ (φ ⊗ ∏ᵢ gᵢ)` is continuous on the Schwartz space of
-`K_∞^ι`. If `T₁` and `T₂` agree on the tensors `φ ⊗ ∏ᵢ gᵢ` whose archimedean factor `φ` is a
-product `mixedPiPlaceProd f g'` over the infinite places, then `T₁ = T₂`. -/
+/-- *Uniqueness on products over the places.* Let {lean}`T₁` and {lean}`T₂` be linear maps on
+$`S(\mathbb{A}_K^{\iota})` with values in a Hausdorff space, such that for every family $`g` of
+locally constant compactly supported functions on $`\mathbb{A}_f`,
+$`\varphi \mapsto T_j (\varphi \otimes \prod_i g_i)` is continuous on the Schwartz space of
+$`K_{\infty}^{\iota}`. If {lean}`T₁` and {lean}`T₂` agree on the tensors
+$`\varphi \otimes \prod_i g_i` whose archimedean factor $`\varphi` is a product
+{name}`mixedPiPlaceProd` of $`f` and $`g'` over the infinite places, then $`T_1 = T_2`. -/
 theorem adelePiSchwartzBruhat_linearMap_ext {G : Type*} [AddCommMonoid G] [Module ℂ G]
     [TopologicalSpace G] [T2Space G] {T₁ T₂ : adelePiSchwartzBruhat K ι →ₗ[ℂ] G}
     (hT₁ : ∀ (g : ι → 𝔸f → ℂ) (hg : ∀ i, IsLocallyConstant (g i))
@@ -189,11 +209,13 @@ theorem adelePiSchwartzBruhat_linearMap_ext {G : Type*} [AddCommMonoid G] [Modul
 
 open scoped Classical in
 open IsDedekindDomain.FiniteAdeleRing in
-/-- **Uniqueness on tensors over the places.** Let `T₁` and `T₂` be linear maps on `S(𝔸_K^ι)`
-with values in a Hausdorff space, such that for all finite ideles `tᵢ` and finite adeles `yᵢ`,
-`φ ↦ Tⱼ (φ ⊗ ∏ᶠ v, f_v)` is continuous on the Schwartz space of `K_∞^ι`, where `f_v` is the
-indicator of the box `∏ᵢ (yᵢ,v + tᵢ,v O_v)` in `K_v^ι`. If `T₁` and `T₂` agree on these tensors
-whenever `φ` is a product `mixedPiPlaceProd f g` over the infinite places, then `T₁ = T₂`. -/
+/-- *Uniqueness on tensors over the places.* Let {lean}`T₁` and {lean}`T₂` be linear maps on
+$`S(\mathbb{A}_K^{\iota})` with values in a Hausdorff space, such that for all finite ideles $`t_i`
+and finite adeles $`y_i`, $`\varphi \mapsto T_j (\varphi \otimes \prod_v f_v)` is continuous on the
+Schwartz space of $`K_{\infty}^{\iota}`, where $`f_v` is the indicator of the box
+$`\prod_i (y_{i,v} + t_{i,v} O_v)` in $`K_v^{\iota}`. If {lean}`T₁` and {lean}`T₂` agree on these
+tensors whenever $`\varphi` is a product {name}`mixedPiPlaceProd` of $`f` and $`g` over the infinite
+places, then $`T_1 = T_2`. -/
 theorem adelePiSchwartzBruhat_linearMap_ext_finprod {G : Type*} [AddCommMonoid G] [Module ℂ G]
     [TopologicalSpace G] [T2Space G] {T₁ T₂ : adelePiSchwartzBruhat K ι →ₗ[ℂ] G}
     (hT₁ : ∀ (t : ι → (𝔸f)ˣ) (y : ι → 𝔸f), Continuous fun φ : 𝓢(ι → mixedSpace K, ℂ) ↦

@@ -9,55 +9,76 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Finite.Plac
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Pi
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Places
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adelic Fourier transform of a product over all places
 
-Let `K` be a number field with adeles `𝔸_K = K_∞ × 𝔸_f`. For a Schwartz function `φ` on the
-mixed space `K_∞ ≅ ℝ^{r₁} × ℂ^{r₂}` and local functions `f_v : K_v → ℂ` at the finite places with
-`f_v = 1_{𝒪_v}` for all but finitely many `v`, consider the function
-`φ ⊗ ∏ᶠ v, f_v : x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)` on `𝔸_K`.
+Let $`K` be a number field with adeles $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f`. For a
+Schwartz function $`\varphi` on the mixed space
+$`K_{\infty} \cong \mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` and local functions
+$`f_v : K_v \to \mathbb{C}` at the finite places with $`f_v = 1_{\mathcal{O}_v}` for all but
+finitely many $`v`, consider the function
+$`\varphi \otimes \prod'_v f_v : x \mapsto \varphi(x_{\infty}) \prod'_v f_v(x_v)` on
+$`\mathbb{A}_K`.
 
-The Fourier transform on `𝔸_K` for the standard character and the self-dual measure
-(`adeleSelfDualFourier`) of this function is `𝓕_∞ φ ⊗ ∏ᶠ v, 𝓕_v f_v`
-(`adeleSelfDualFourier_adeleTensor_finprod`), where `𝓕_∞ = mixedSchwartzFourier K` is the
-transform on `K_∞` for its self-dual measure and `𝓕_v = adicCompletionSelfDualFourier K v` is the
-transform on `K_v` for the standard character `ψ_v` and its self-dual measure. So the self-dual
-transform acts place by place, with no constant. For the normalized transform `adeleFourier`
-(measure `adeleHaar`) the finite factor carries the constant `|d_K|^(1/2)`
-(`adeleFourier_adeleTensor_finprod`). No integrability hypothesis on the `f_v` is needed.
+The Fourier transform on $`\mathbb{A}_K` for the standard character and the self-dual measure
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleSelfDualFourier`) of this function is
+$`\mathcal{F}_{\infty} \varphi \otimes \prod'_v \mathcal{F}_v f_v`
+({forward (full := TauCeti.GlobalNumberFields.adeleSelfDualFourier_adeleTensor_finprod)}`adeleSelfDualFourier_adeleTensor_finprod`),
+where $`\mathcal{F}_{\infty} = \operatorname{mixedSchwartzFourier}(K)` is the transform on
+$`K_{\infty}` for its self-dual measure and
+$`\mathcal{F}_v = \operatorname{adicCompletionSelfDualFourier}(K, v)` is the transform on $`K_v` for
+the standard character $`\psi_v` and its self-dual measure. So the self-dual transform acts place by
+place, with no constant. For the normalized transform
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleFourier` (measure
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar`) the finite factor carries the constant
+$`|d_K|^{1/2}`
+({forward (full := TauCeti.GlobalNumberFields.adeleFourier_adeleTensor_finprod)}`adeleFourier_adeleTensor_finprod`).
+No integrability hypothesis on the $`f_v` is needed.
 
-The right side is again a function of the same shape: `𝓕_v f_v = 1_{𝒪_v}` for all but finitely
-many `v` (`eventually_adicCompletionSelfDualFourier_eq_indicator`). So if moreover every `f_v` is
-locally constant with compact support, then so is every `𝓕_v f_v`, and `𝓕_∞ φ ⊗ ∏ᶠ v, 𝓕_v f_v`
-lies in `S(𝔸_K)` (`adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat`).
+The right side is again a function of the same shape: $`\mathcal{F}_v f_v = 1_{\mathcal{O}_v}` for
+all but finitely many $`v`
+({name (full := TauCeti.GlobalNumberFields.eventually_adicCompletionSelfDualFourier_eq_indicator)}`eventually_adicCompletionSelfDualFourier_eq_indicator`).
+So if moreover every $`f_v` is locally constant with compact support, then so is every
+$`\mathcal{F}_v f_v`, and $`\mathcal{F}_{\infty} \varphi \otimes \prod'_v \mathcal{F}_v f_v` lies in
+$`S(\mathbb{A}_K)`
+({forward (full := TauCeti.GlobalNumberFields.adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat)}`adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat`).
 
-The same holds on `𝔸_K^ι` for a finite type `ι`: for a Schwartz function `φ` on `K_∞^ι` and
-`f_v : K_v^ι → ℂ` with `f_v = 1_{𝒪_v^ι}` for all but finitely many `v`, the self-dual transform
-`adelePiFourier` on `𝔸_K^ι` takes `φ ⊗ ∏ᶠ v, f_v` to `mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v`
-(`adelePiFourier_adelePiTensor_finprod`), where `𝓕_v = adicCompletionPiSelfDualFourier K ι v` is
-the transform on `K_v^ι` for `ψ_v` and the dot product. The finite factor is
-`fourierIntegral_pi_finiteAdeleSelfDualHaar_finprod`. For locally constant compactly supported
-`f_v`, the right side lies in `S(𝔸_K^ι)`
-(`adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat`).
+The same holds on $`\mathbb{A}_K^{\iota}` for a finite type $`\iota`: for a Schwartz function
+$`\varphi` on $`K_{\infty}^{\iota}` and $`f_v : K_v^{\iota} \to \mathbb{C}` with
+$`f_v = 1_{\mathcal{O}_v^{\iota}}` for all but finitely many $`v`, the self-dual transform
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`adelePiFourier` on $`\mathbb{A}_K^{\iota}` takes
+$`\varphi \otimes \prod'_v f_v` to
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod'_v \mathcal{F}_v f_v`
+({forward (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_finprod)}`adelePiFourier_adelePiTensor_finprod`),
+where $`\mathcal{F}_v = \operatorname{adicCompletionPiSelfDualFourier}(K, \iota, v)` is the
+transform on $`K_v^{\iota}` for $`\psi_v` and the dot product. The finite factor is
+{name (full := TauCeti.GlobalNumberFields.fourierIntegral_pi_finiteAdeleSelfDualHaar_finprod)}`fourierIntegral_pi_finiteAdeleSelfDualHaar_finprod`.
+For locally constant compactly supported $`f_v`, the right side lies in $`S(\mathbb{A}_K^{\iota})`
+({forward (full := TauCeti.GlobalNumberFields.adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat)}`adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.adeleSelfDualFourier_adeleTensor_finprod`:
-  `𝓕_sd (φ ⊗ ∏ᶠ v, f_v) = 𝓕_∞ φ ⊗ ∏ᶠ v, 𝓕_v f_v`.
-* `TauCeti.GlobalNumberFields.adeleFourier_adeleTensor_finprod`: the same for the normalized
-  transform, with the factor `|d_K|^(1/2)`.
-* `TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_finprod`: the self-dual transform on
-  `𝔸_K^ι` of `φ ⊗ ∏ᶠ v, f_v` is `mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v`.
-* `adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat`,
-  `adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat`: for locally
-  constant compactly supported `f_v`, the right sides above lie in `S(𝔸_K)` and `S(𝔸_K^ι)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSelfDualFourier_adeleTensor_finprod`:
+  $`\mathcal{F}_{\mathrm{sd}}(\varphi \otimes \prod'_v f_v) = \mathcal{F}_{\infty} \varphi \otimes \prod'_v \mathcal{F}_v f_v`.
+* {forward}`TauCeti.GlobalNumberFields.adeleFourier_adeleTensor_finprod`: the same for the
+  normalized transform, with the factor $`|d_K|^{1/2}`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_finprod`: the self-dual
+  transform on $`\mathbb{A}_K^{\iota}` of $`\varphi \otimes \prod'_v f_v` is
+  $`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod'_v \mathcal{F}_v f_v`.
+* {forward (full := TauCeti.GlobalNumberFields.adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat)}`adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat`,
+  {forward (full := TauCeti.GlobalNumberFields.adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat)}`adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat`:
+  for locally constant compactly supported $`f_v`, the right sides above lie in $`S(\mathbb{A}_K)`
+  and $`S(\mathbb{A}_K^{\iota})`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -72,11 +93,13 @@ namespace TauCeti.GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **The normalized adelic transform of a product over all places.** Let `φ` be a Schwartz function
-on the mixed space and let `f_v : K_v → ℂ` with `f_v = 1_{𝒪_v}` for all but finitely many finite
-places `v`. The transform `adeleFourier` of `φ ⊗ ∏ᶠ v, f_v` is
-`𝓕_∞ φ ⊗ |d_K|^(1/2) ∏ᶠ v, 𝓕_v f_v`, where `𝓕_∞ = mixedSchwartzFourier K` and `𝓕_v` is the
-self-dual transform at `v`. -/
+/-- *The normalized adelic transform of a product over all places.* Let {lean}`φ` be a Schwartz
+function on the mixed space and let $`f_v : K_v \to \mathbb{C}` with $`f_v = 1_{\mathcal{O}_v}` for
+all but finitely many finite places $`v`. The transform {name}`adeleFourier` of
+$`\varphi \otimes \prod'_v f_v` is
+$`\mathcal{F}_{\infty} \varphi \otimes |d_K|^{1/2} \prod'_v \mathcal{F}_v f_v`, where
+$`\mathcal{F}_{\infty} = \operatorname{mixedSchwartzFourier}(K)` and $`\mathcal{F}_v` is the
+self-dual transform at $`v`. -/
 theorem adeleFourier_adeleTensor_finprod (φ : 𝓢(mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K → ℂ}
     (hf : ∀ᶠ v in cofinite, f v = (v.adicCompletionIntegers K : Set _).indicator 1) :
@@ -87,11 +110,13 @@ theorem adeleFourier_adeleTensor_finprod (φ : 𝓢(mixedSpace K, ℂ))
   exact congrArg _ (funext (finiteAdeleFourier_finprod hf))
 
 open scoped Classical in
-/-- **The self-dual adelic transform of a product over all places is the product of the local
-transforms.** Let `φ` be a Schwartz function on the mixed space and let `f_v : K_v → ℂ` with
-`f_v = 1_{𝒪_v}` for all but finitely many finite places `v`. The self-dual transform of
-`φ ⊗ ∏ᶠ v, f_v` is `𝓕_∞ φ ⊗ ∏ᶠ v, 𝓕_v f_v`, where `𝓕_∞ = mixedSchwartzFourier K` and `𝓕_v` is the
-self-dual transform at `v`. -/
+/-- *The self-dual adelic transform of a product over all places is the product of the local
+transforms.* Let {lean}`φ` be a Schwartz function on the mixed space and let
+$`f_v : K_v \to \mathbb{C}` with $`f_v = 1_{\mathcal{O}_v}` for all but finitely many finite places
+$`v`. The self-dual transform of $`\varphi \otimes \prod'_v f_v` is
+$`\mathcal{F}_{\infty} \varphi \otimes \prod'_v \mathcal{F}_v f_v`, where
+$`\mathcal{F}_{\infty} = \operatorname{mixedSchwartzFourier}(K)` and $`\mathcal{F}_v` is the
+self-dual transform at $`v`. -/
 theorem adeleSelfDualFourier_adeleTensor_finprod (φ : 𝓢(mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K → ℂ}
     (hf : ∀ᶠ v in cofinite, f v = (v.adicCompletionIntegers K : Set _).indicator 1) :
@@ -106,11 +131,13 @@ theorem adeleSelfDualFourier_adeleTensor_finprod (φ : 𝓢(mixedSpace K, ℂ))
   field_simp
 
 open scoped Classical in
-/-- **The transform of a restricted tensor is Schwartz–Bruhat.** If every
-`f_v : K_v → ℂ` is locally constant with compact support and `f_v = 1_{𝒪_v}` for all but finitely
-many places `v`, then for every Schwartz function `φ` on the mixed space,
-`𝓕_∞ φ ⊗ ∏ᶠ v, 𝓕_v f_v`, the self-dual transform of `φ ⊗ ∏ᶠ v, f_v`, lies in `S(𝔸_K)`. Here
-`𝓕_∞ = mixedSchwartzFourier K` and `𝓕_v` is the self-dual transform at `v`. -/
+/-- *The transform of a restricted tensor is Schwartz–Bruhat.* If every $`f_v : K_v \to \mathbb{C}`
+is locally constant with compact support and $`f_v = 1_{\mathcal{O}_v}` for all but finitely many
+places $`v`, then for every Schwartz function {lean}`φ` on the mixed space,
+$`\mathcal{F}_{\infty} \varphi \otimes \prod'_v \mathcal{F}_v f_v`, the self-dual transform of
+$`\varphi \otimes \prod'_v f_v`, lies in $`S(\mathbb{A}_K)`. Here
+$`\mathcal{F}_{\infty} = \operatorname{mixedSchwartzFourier}(K)` and $`\mathcal{F}_v` is the
+self-dual transform at $`v`. -/
 theorem adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruhat
     (φ : 𝓢(mixedSpace K, ℂ)) {f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K → ℂ}
     (hf : ∀ v, IsLocallyConstant (f v)) (hfc : ∀ v, HasCompactSupport (f v))
@@ -122,7 +149,7 @@ theorem adeleTensor_finprod_adicCompletionSelfDualFourier_mem_adeleSchwartzBruha
     (fun v ↦ hasCompactSupport_adicCompletionSelfDualFourier (hf v) (hfc v))
     (eventually_adicCompletionSelfDualFourier_eq_indicator hfO)
 
-/-! ## Products over the places on `𝔸_K^ι` -/
+/-! ## Products over the places on $`\mathbb{A}_K^{\iota}` -/
 
 section Pi
 
@@ -131,11 +158,13 @@ open Set
 variable {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- **The transform on `𝔸_K^ι` of a product over all places is the product of the local
-transforms.** Let `φ` be a Schwartz function on `K_∞^ι` and let `f_v : K_v^ι → ℂ` with
-`f_v = 1_{𝒪_v^ι}` for all but finitely many finite places `v`. The self-dual transform on `𝔸_K^ι`
-of `φ ⊗ ∏ᶠ v, f_v` is `mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v`, where `𝓕_v` is the self-dual transform
-on `K_v^ι`. -/
+/-- *The transform on $`\mathbb{A}_K^{\iota}` of a product over all places is the product of the
+local transforms.* Let {lean}`φ` be a Schwartz function on $`K_{\infty}^{\iota}` and let
+$`f_v : K_v^{\iota} \to \mathbb{C}` with $`f_v = 1_{\mathcal{O}_v^{\iota}}` for all but finitely
+many finite places $`v`. The self-dual transform on $`\mathbb{A}_K^{\iota}` of
+$`\varphi \otimes \prod'_v f_v` is
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod'_v \mathcal{F}_v f_v`, where
+$`\mathcal{F}_v` is the self-dual transform on $`K_v^{\iota}`. -/
 theorem adelePiFourier_adelePiTensor_finprod (φ : 𝓢(ι → mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), (ι → v.adicCompletion K) → ℂ}
     (hf : ∀ᶠ v in cofinite,
@@ -147,11 +176,13 @@ theorem adelePiFourier_adelePiTensor_finprod (φ : 𝓢(ι → mixedSpace K, ℂ
   exact congrArg _ (funext (fourierIntegral_pi_finiteAdeleSelfDualHaar_finprod hf))
 
 open scoped Classical in
-/-- **The transform of a restricted tensor on `𝔸_K^ι` is Schwartz–Bruhat.** If every
-`f_v : K_v^ι → ℂ` is locally constant with compact support and `f_v = 1_{𝒪_v^ι}` for all but
-finitely many places `v`, then for every Schwartz function `φ` on `K_∞^ι`,
-`mixedPiFourier K ι φ ⊗ ∏ᶠ v, 𝓕_v f_v`, the self-dual transform of `φ ⊗ ∏ᶠ v, f_v`, lies in
-`S(𝔸_K^ι)`. Here `𝓕_v` is the self-dual transform on `K_v^ι`. -/
+/-- *The transform of a restricted tensor on $`\mathbb{A}_K^{\iota}` is Schwartz–Bruhat.* If every
+$`f_v : K_v^{\iota} \to \mathbb{C}` is locally constant with compact support and
+$`f_v = 1_{\mathcal{O}_v^{\iota}}` for all but finitely many places $`v`, then for every Schwartz
+function {lean}`φ` on $`K_{\infty}^{\iota}`,
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod'_v \mathcal{F}_v f_v`, the
+self-dual transform of $`\varphi \otimes \prod'_v f_v`, lies in $`S(\mathbb{A}_K^{\iota})`. Here
+$`\mathcal{F}_v` is the self-dual transform on $`K_v^{\iota}`. -/
 theorem adelePiTensor_finprod_adicCompletionPiSelfDualFourier_mem_adelePiSchwartzBruhat
     (φ : 𝓢(ι → mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), (ι → v.adicCompletion K) → ℂ}

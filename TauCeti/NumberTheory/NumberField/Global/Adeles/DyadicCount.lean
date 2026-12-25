@@ -9,42 +9,47 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactCount
 import TauCeti.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting rational points in dyadic dilates of a compact set of adeles
 
-Let `K` be a number field of degree `d = [K : ℚ]`, and let `2_∞` be the idele equal to `2` at the
-infinite places and to `1` at the finite places (`TauCeti.GlobalNumberFields.twoInf`). For a
-compact set `B ⊆ 𝔸_K ^ n` there is a constant `C` such that for every `x ∈ ℤ ^ n` the number of
-`ξ ∈ K ^ n` with `(2_∞ ^ (-x i) * ξ i)_i ∈ B` is at most `C * 2 ^ (d * ∑ i, max (x i) 0)`. If `K`
-has `f` infinite places then `d ≤ 2 f`, with equality when `K` is totally complex, so the count is
-also at most `C * 4 ^ (f * ∑ i, max (x i) 0)`.
+Let $`K` be a number field of degree $`d = [K : \mathbb{Q}]`, and let $`2_{\infty}` be the idele
+equal to $`2` at the infinite places and to $`1` at the finite places
+({name}`TauCeti.GlobalNumberFields.twoInf`). For a compact set $`B \subseteq \mathbb{A}_K^n` there
+is a constant $`C` such that for every $`x \in \mathbb{Z}^n` the number of $`\xi \in K^n` with
+$`(2_{\infty}^{-x_i} \xi_i)_i \in B` is at most $`C \cdot 2^{d \sum_i \max(x_i, 0)}`. If $`K` has
+$`f` infinite places then $`d \le 2 f`, with equality when $`K` is totally complex, so the count is
+also at most $`C \cdot 4^{f \sum_i \max(x_i, 0)}`.
 
 The proof goes through the one-coordinate count
-`TauCeti.GlobalNumberFields.exists_encard_le_floor_mul_add_one_pow` of
-`TauCeti.NumberTheory.NumberField.Global.Adeles.CompactCount`, which bounds the elements of `K`
-with finite part in a compact set and absolute values at most `r` at the infinite places. For the
-dyadic dilates, the infinite part of `B` is bounded, so the `i`-th coordinate of a point has
-absolute values at most `R * 2 ^ x i`.
+{name}`TauCeti.GlobalNumberFields.exists_encard_le_floor_mul_add_one_pow` of
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.CompactCount`, which bounds the elements of
+$`K` with finite part in a compact set and absolute values at most $`r` at the infinite places. For
+the dyadic dilates, the infinite part of $`B` is bounded, so the $`i`-th coordinate of a point has
+absolute values at most $`R \cdot 2^{x_i}`.
 
 Counts of this shape bound the number of rational vectors in the translates of a fixed compact set
 of adelic vectors by diagonal dyadic matrices, an input to the reduction theory of adelic groups.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le`: the dyadic count
-  `C * 2 ^ (d * ∑ i, max (x i) 0)`.
-* `TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le_four_pow`: the bound
-  `C * 4 ^ (f * ∑ i, max (x i) 0)`, `f` the number of infinite places; for totally complex `K` it
-  is the previous bound.
+* {forward}`TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le`: the dyadic count
+  $`C \cdot 2^{d \sum_i \max(x_i, 0)}`.
+* {forward}`TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le_four_pow`: the
+  bound $`C \cdot 4^{f \sum_i \max(x_i, 0)}`, $`f` the number of infinite places; for totally
+  complex $`K` it is the previous bound.
 
 ## References
 
 * The statement is the third clause of the adelic Minkowski theorems in the formal proof of the
-  folder `grh` of https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/Adelic/Reduction/MinkowskiTheorems.lean` (`New.Core.encard_le_of_dyadic_box`); the
-  proof here is written independently, through common denominators and the count of algebraic
-  integers with bounded conjugates (`NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`).
+  folder grh of https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC),
+  in its file of adelic Minkowski theorems for the reduction step, as the source's lemma bounding
+  the number of elements in a dyadic box; the proof here is written independently, through common
+  denominators and the count of algebraic integers with bounded conjugates
+  ({name (scope := "TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates")}`NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`).
 -/
 
 public section
@@ -56,10 +61,11 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Rational points in dyadic dilates of a compact set of adeles.** Let `K` be a number field
-and `B` a compact set of vectors of adeles of `K`. There is a constant `C` such that for every
-`x ∈ ℤ ^ ι` the number of `ξ ∈ K ^ ι` with `(2_∞ ^ (-x i) * ξ i)_i ∈ B` is at most
-`C * 2 ^ ([K : ℚ] * ∑ i, max (x i) 0)`. -/
+/-- *Rational points in dyadic dilates of a compact set of adeles.* Let {lean}`K` be a number field
+and {lean}`B` a compact set of vectors of adeles of {lean}`K`. There is a constant $`C` such that
+for every $`x \in \mathbb{Z}^{\iota}` the number of $`\xi \in K^{\iota}` with
+$`(2_{\infty}^{-x_i} \xi_i)_i \in B` is at most $`C \cdot 2^{[K : \mathbb{Q}] \sum_i \max(x_i, 0)}`.
+-/
 theorem exists_encard_setOf_twoInf_zpow_mul_mem_le {ι : Type*} [Fintype ι]
     {B : Set (ι → 𝔸[K])} (hB : IsCompact B) :
     ∃ C : ℕ, ∀ x : ι → ℤ,
@@ -103,12 +109,13 @@ theorem exists_encard_setOf_twoInf_zpow_mul_mem_le {ι : Type*} [Fintype ι]
         ← pow_mul]
       rw [← Finset.sum_mul, mul_comm (∑ i, (x i).toNat)]
 
-/-- **Rational points in dyadic dilates of a compact set of adeles, with `4` per infinite
-place.** Let `K` be a number field with `f` infinite places and `B` a compact set of vectors of
-adeles of `K`. There is a constant `C` such that for every `x ∈ ℤ ^ ι` the number of
-`ξ ∈ K ^ ι` with `(2_∞ ^ (-x i) * ξ i)_i ∈ B` is at most `C * 4 ^ (f * ∑ i, max (x i) 0)`. This
-is the bound of `exists_encard_setOf_twoInf_zpow_mul_mem_le` weakened through `[K : ℚ] ≤ 2 f`;
-the two bounds coincide when `K` is totally complex. -/
+/-- *Rational points in dyadic dilates of a compact set of adeles, with $`4` per infinite place.*
+Let {lean}`K` be a number field with $`f` infinite places and {lean}`B` a compact set of vectors of
+adeles of {lean}`K`. There is a constant $`C` such that for every $`x \in \mathbb{Z}^{\iota}` the
+number of $`\xi \in K^{\iota}` with $`(2_{\infty}^{-x_i} \xi_i)_i \in B` is at most
+$`C \cdot 4^{f \sum_i \max(x_i, 0)}`. This is the bound of
+{name}`exists_encard_setOf_twoInf_zpow_mul_mem_le` weakened through $`[K : \mathbb{Q}] \le 2 f`; the
+two bounds coincide when {lean}`K` is totally complex. -/
 theorem exists_encard_setOf_twoInf_zpow_mul_mem_le_four_pow {ι : Type*} [Fintype ι]
     {B : Set (ι → 𝔸[K])} (hB : IsCompact B) :
     ∃ C : ℕ, ∀ x : ι → ℤ,

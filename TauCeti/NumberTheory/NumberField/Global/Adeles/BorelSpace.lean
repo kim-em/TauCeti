@@ -12,44 +12,51 @@ public import TauCeti.NumberTheory.NumberField.Countable
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.BorelSpace
 public import TauCeti.Topology.MetricSpace.Polish.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second countability and the Borel structure of adele rings
 
-Let `K` be a number field. Its infinite adele ring `K_∞ = ∏_{w | ∞} K_w` is homeomorphic to the
-finite-dimensional real mixed space, so it is second countable, and being locally compact and
-Hausdorff it is Polish. It carries its Borel σ-algebra.
+Let $`K` be a number field. Its infinite adele ring $`K_{\infty} = \prod_{w | \infty} K_w` is
+homeomorphic to the finite-dimensional real mixed space, so it is second countable, and being
+locally compact and Hausdorff it is Polish. It carries its Borel σ-algebra.
 
-Let `R` be a Dedekind domain with fraction field `K`. The adele ring
-`AdeleRing R K = K_∞ × 𝔸_{K,f}` carries the product of the Borel σ-algebras of its two factors,
-which by second countability of `K_∞` is its own Borel σ-algebra. If moreover `R` has countably
-many places and finite residue fields, such as the ring of integers of `K`
-(`NumberField.RingOfIntegers.instCountable`), the adele ring is second countable and Polish.
+Let $`R` be a Dedekind domain with fraction field $`K`. The adele ring
+$`\operatorname{AdeleRing}(R, K) = K_{\infty} \times \mathbb{A}_{K,f}` carries the product of the
+Borel σ-algebras of its two factors, which by second countability of $`K_{\infty}` is its own Borel
+σ-algebra. If moreover $`R` has countably many places and finite residue fields, such as the ring of
+integers of $`K` ({name}`NumberField.RingOfIntegers.instCountable`), the adele ring is second
+countable and Polish.
 
-For the unit groups the coordinate σ-algebra `Units.instMeasurableSpace` is the Borel σ-algebra of
-the native topology of the units, induced by `u ↦ (u, u⁻¹)`, even though for the ideles this
-topology is strictly finer than the subspace topology of the adeles (`Units.borelSpace`). With
-`Units.instPolishSpace`, `Units.instSecondCountableTopology` and Mathlib's Borel structure on
-matrices, every instance below therefore extends without further hypotheses to the ideles
-`IdeleGroup R K = (AdeleRing R K)ˣ`, the finite and infinite ideles, and the general linear
-groups `GL n` over each of the three adele rings for every finite `n`.
+For the unit groups the coordinate σ-algebra {name}`Units.instMeasurableSpace` is the Borel
+σ-algebra of the native topology of the units, induced by $`u \mapsto (u, u^{-1})`, even though for
+the ideles this topology is strictly finer than the subspace topology of the adeles
+({name}`Units.borelSpace`). With {name}`Units.instPolishSpace`,
+{name}`Units.instSecondCountableTopology` and Mathlib's Borel structure on matrices, every instance
+below therefore extends without further hypotheses to the ideles
+$`\operatorname{IdeleGroup}(R, K) = (\operatorname{AdeleRing}(R, K))^{\times}`, the finite and
+infinite ideles, and the general linear groups $`\operatorname{GL} n` over each of the three adele
+rings for every finite $`n`.
 
 ## Main results
 
-* `NumberField.InfiniteAdeleRing.instPolishSpace`, `NumberField.InfiniteAdeleRing.instBorelSpace`:
-  the infinite adele ring is a Polish Borel space. Its second countability is
-  `NumberField.InfiniteAdeleRing.instSecondCountableTopology`.
-* `NumberField.InfiniteAdeleRing.sigmaFinite_map_ringEquiv_mixedSpace_symm`: Lebesgue measure on
-  the mixed space, transported to the infinite adele ring, is σ-finite.
-* `NumberField.InfiniteAdeleRing.isAddHaarMeasure_map_ringEquiv_mixedSpace_symm`: it is moreover
-  an additive Haar measure.
-* `NumberField.AdeleRing.instPolishSpace`, `NumberField.AdeleRing.instBorelSpace`: so is the
-  adele ring, with the product σ-algebra. Its second countability is
-  `NumberField.AdeleRing.instSecondCountableTopology`.
+* {forward}`NumberField.InfiniteAdeleRing.instPolishSpace`,
+  {forward}`NumberField.InfiniteAdeleRing.instBorelSpace`: the infinite adele ring is a Polish Borel
+  space. Its second countability is
+  {name}`NumberField.InfiniteAdeleRing.instSecondCountableTopology`.
+* {forward}`NumberField.InfiniteAdeleRing.sigmaFinite_map_ringEquiv_mixedSpace_symm`: Lebesgue
+  measure on the mixed space, transported to the infinite adele ring, is σ-finite.
+* {forward}`NumberField.InfiniteAdeleRing.isAddHaarMeasure_map_ringEquiv_mixedSpace_symm`: it is
+  moreover an additive Haar measure.
+* {forward}`NumberField.AdeleRing.instPolishSpace`, {forward}`NumberField.AdeleRing.instBorelSpace`:
+  so is the adele ring, with the product σ-algebra. Its second countability is
+  {name}`NumberField.AdeleRing.instSecondCountableTopology`.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. 1,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. 1,
   2nd ed., Cambridge University Press (2023), Lemma 3.63, pp. 188–189.
 -/
 

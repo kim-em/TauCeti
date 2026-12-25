@@ -15,63 +15,69 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.QuarticReciprocity.IntCa
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.RationalResidue
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.SupplementaryLaws
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quartic supplementary laws for `1 + i`, `1 - i`, and `2`
+# The quartic supplementary laws for $`1 + i`, $`1 - i`, and $`2`
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`, and let `i` be a primitive fourth root of unity in `𝓞 K`. For every primary Gaussian
-integer `λ = a + b i`, the quartic power residue symbol of `1 + i` at `λ 𝓞 K` is
+Let $`K = \mathbb{Q}(i)`, given as a number field with
+$`\operatorname{IsCyclotomicExtension}(\{4\}, \mathbb{Q}, K)`, so that
+$`\mathcal{O} K = \mathbb{Z}[i]`, and let $`i` be a primitive fourth root of unity in
+$`\mathcal{O} K`. For every primary Gaussian integer $`\lambda = a + b i`, the quartic power residue
+symbol of $`1 + i` at $`\lambda \mathcal{O} K` is
 
-`((1 + i) / λ)₄ = i ^ ((a - b - b² - 1) / 4)`.
+$`((1 + i) / \lambda)_4 = i^{(a - b - b^2 - 1) / 4}`.
 
-In particular, for every rational integer `m ≡ 1 (mod 4)`, including negative and composite
-denominators, `((1 + i) / m)₄ = i ^ ((m - 1) / 4)`, and more generally
-`((1 + i) / m)₄ = i ^ ((m * χ₄(m) - 1) / 4)` for every odd integer `m`. Applying the law to the
-primitive root `-i` and combining with `2 = (1 + i)(1 - i)` gives the conjugate and dyadic laws
-`((1 - i) / λ)₄ = i ^ (-((a + b - b² - 1) / 4))` and `(2 / λ)₄ = i ^ (-(b / 2))`; in particular
-`(2 / (a + b i))₄ = 1` if and only if `8 ∣ b` whenever `a` is odd.
+In particular, for every rational integer $`m \equiv 1 (\operatorname{mod}(4))`, including negative
+and composite denominators, $`((1 + i) / m)_4 = i^{(m - 1) / 4}`, and more generally
+$`((1 + i) / m)_4 = i^{(m \cdot \chi_4(m) - 1) / 4}` for every odd integer $`m`. Applying the law to
+the primitive root $`-i` and combining with $`2 = (1 + i)(1 - i)` gives the conjugate and dyadic
+laws $`((1 - i) / \lambda)_4 = i^{-((a + b - b^2 - 1) / 4)}` and $`(2 / \lambda)_4 = i^{-(b / 2)}`;
+in particular $`(2 / (a + b i))_4 = 1` if and only if $`8 \mid b` whenever $`a` is odd.
 
 The proof proceeds in two stages:
 
-1. **Rational denominators**
-   (`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger`): split rational
-   primes are evaluated by pairing conjugate factors (following the cancellation argument in
-   `TauCeti.NumberTheory.NumberField.Cyclotomic.Four.RationalResidue`, where the paired
-   contribution is the symbol of `i`), inert rational primes by Frobenius in characteristic `q`,
-   and composite integers `m ≡ 1 (mod 4)` by multiplicativity.
-2. **General primary denominators**
-   (`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger`): for primary
-   `π = a + b i` with coprime coordinates and `b = 2 ^ k * b'` (`b'` odd, `k ≥ 1`), the
-   congruence `b (1 + i) ≡ b - a (mod π)` and `2 = (-i) (1 + i)²` express
-   `((1 + i) / π)₄ ^ (2 k + 1)` in terms of `(i / π)₄`, `(b' / π)₄`, and `((b - a) / π)₄`.
-   Odd-integer quartic reciprocity
-   (`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`), triviality of
-   rational symbols (`Ideal.powerResidueSymbolIdeal_intCast_four`), and the rational-denominator
-   case evaluate every factor; raising to the odd power `2 k + 1` recovers `((1 + i) / π)₄`
-   because `(2 k + 1)² ≡ 1 (mod 4)`. Arbitrary primary `λ` then factor as `m · (a₀ + b₀ i)` with
-   `m ≡ 1 (mod 4)` and `IsCoprime a₀ b₀`, combining via the multiplicativity modulo `4` of the
-   exponent (`TauCeti.IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add`).
+1. *Rational denominators*
+   ({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger`): split
+   rational primes are evaluated by pairing conjugate factors (following the cancellation argument
+   in {module}`TauCeti.NumberTheory.NumberField.Cyclotomic.Four.RationalResidue`, where the paired
+   contribution is the symbol of $`i`), inert rational primes by Frobenius in characteristic $`q`,
+   and composite integers $`m \equiv 1 (\operatorname{mod}(4))` by multiplicativity.
+2. *General primary denominators*
+   ({forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger`): for primary
+   $`\pi = a + b i` with coprime coordinates and $`b = 2^k \cdot b'` ($`b'` odd, $`k \ge 1`), the
+   congruence $`b(1 + i) \equiv b - a(\operatorname{mod}(\pi))` and $`2 = (-i) (1 + i)^2` express
+   $`((1 + i) / \pi)_4^{2 k + 1}` in terms of $`(i / \pi)_4`, $`(b' / \pi)_4`, and
+   $`((b - a) / \pi)_4`. Odd-integer quartic reciprocity
+   ({name}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`), triviality of
+   rational symbols ({name}`Ideal.powerResidueSymbolIdeal_intCast_four`), and the
+   rational-denominator case evaluate every factor; raising to the odd power $`2 k + 1` recovers
+   $`((1 + i) / \pi)_4` because $`(2 k + 1)^2 \equiv 1 (\operatorname{mod}(4))`. Arbitrary primary
+   $`\lambda` then factor as $`m \cdot (a_0 + b_0 i)` with $`m \equiv 1 (\operatorname{mod}(4))` and
+   {forward_lean (ns := TauCeti)}`IsCoprime (a₀ : ℤ) b₀`, combining via the multiplicativity modulo
+   $`4` of the exponent ({name}`TauCeti.IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add`).
 
 ## Main results
 
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger`:
-  `((1 + i) / m)₄ = i ^ ((m - 1) / 4)` for rational integers `m ≡ 1 (mod 4)`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger`:
-  `((1 + i) / (a + b i))₄ = i ^ ((a - b - b² - 1) / 4)` for every primary `a + b i`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger_of_odd`:
-  `((1 + i) / m)₄ = i ^ ((m * χ₄(m) - 1) / 4)` for every odd integer `m`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_sub_toInteger`:
-  `((1 - i) / (a + b i))₄ = i ^ (-((a + b - b² - 1) / 4))` for every primary `a + b i`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_two`:
-  `(2 / (a + b i))₄ = i ^ (-(b / 2))` for every primary `a + b i`.
-* `IsPrimitiveRoot.powerResidueSymbolIdeal_span_add_mul_mk_two_eq_one_iff`:
-  `(2 / (a + b i))₄ = 1 ↔ 8 ∣ b` for odd `a`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger`:
+  $`((1 + i) / m)_4 = i^{(m - 1) / 4}` for rational integers $`m \equiv 1 (\operatorname{mod}(4))`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger`:
+  $`((1 + i) / (a + b i))_4 = i^{(a - b - b^2 - 1) / 4}` for every primary $`a + b i`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger_of_odd`:
+  $`((1 + i) / m)_4 = i^{(m \cdot \chi_4(m) - 1) / 4}` for every odd integer $`m`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_sub_toInteger`:
+  $`((1 - i) / (a + b i))_4 = i^{-((a + b - b^2 - 1) / 4)}` for every primary $`a + b i`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_two`:
+  $`(2 / (a + b i))_4 = i^{-(b / 2)}` for every primary $`a + b i`.
+* {forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_add_mul_mk_two_eq_one_iff`:
+  $`(2 / (a + b i))_4 = 1 \leftrightarrow 8 \mid b` for odd $`a`.
 
 ## References
 
-* C. F. Gauss, *Theoria residuorum biquadraticorum, Commentatio secunda*, §§68–76.
-* N. Xu, *Reciprocity Laws*, §5, for the primary convention and the rational-denominator
+* C. F. Gauss, _Theoria residuorum biquadraticorum, Commentatio secunda_, §§68–76.
+* N. Xu, _Reciprocity Laws_, §5, for the primary convention and the rational-denominator
   quartic-symbol calculations.
 -/
 
@@ -234,9 +240,10 @@ private theorem symbol_one_add_nat_prime (hζ : IsPrimitiveRoot ζ 4) {q : ℕ}
     congr 1
     omega
 
-/-- **The rational-denominator supplement for `1 + i` at an odd integer.** For every odd integer
-`m`, including negative and composite `m`, the quartic symbol of `1 + i` at `m 𝓞 K` is
-`i ^ ((m * χ₄(m) - 1) / 4)`, where `χ₄` is the non-principal Dirichlet character modulo `4`. -/
+/-- *The rational-denominator supplement for $`1 + i` at an odd integer.* For every odd integer
+{lean}`m`, including negative and composite {lean}`m`, the quartic symbol of $`1 + i` at
+$`m \mathcal{O} K` is $`i^{(m \cdot \chi_4(m) - 1) / 4}`, where $`\chi_4` is the non-principal
+Dirichlet character modulo $`4`. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger_of_odd
     (hζ : IsPrimitiveRoot ζ 4) {m : ℤ} (hm : Odd m) :
     ((powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4
@@ -279,9 +286,10 @@ theorem powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger_of_odd
     rw [hpval', ih hmodd, ← zpow_add₀ (hζ.ne_zero (by decide))]
     exact TauCeti.zpow_eq_zpow_of_modEq hζ.pow_eq_one (rationalExponent_mul hpodd hmodd).symm
 
-/-- **The rational-denominator supplement for `1 + i`.** For every integer `m ≡ 1 (mod 4)`,
-including negative and composite `m`, the quartic symbol at `m 𝓞 K` is `i ^ ((m - 1) / 4)`.
-The same primitive fourth root is used in the numerator and in the value. -/
+/-- *The rational-denominator supplement for $`1 + i`.* For every integer
+$`m \equiv 1 (\operatorname{mod}(4))`, including negative and composite {lean}`m`, the quartic
+symbol at $`m \mathcal{O} K` is $`i^{(m - 1) / 4}`. The same primitive fourth root is used in the
+numerator and in the value. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger
     (hζ : IsPrimitiveRoot ζ 4) {m : ℤ} (hm : m ≡ 1 [ZMOD 4]) :
     ((powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4
@@ -328,9 +336,9 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
 /-! ### Primary elements with coprime coordinates -/
 
-/-- Congruence modulo `4` matching the exponent recovered from `((1 + i) / π)₄ ^ (2 k + 1)` to
-`(a - b - b² - 1) / 4` when `π = a + b i` is primary and `b = 2 ^ k * b'` with `k ≥ 1` and `b'`
-odd. -/
+/-- Congruence modulo $`4` matching the exponent recovered from $`((1 + i) / \pi)_4^{2 k + 1}` to
+$`(a - b - b^2 - 1) / 4` when $`\pi = a + b i` is primary and $`b = 2^k \cdot b'` with $`k \ge 1`
+and {lean}`b'` odd. -/
 private theorem one_add_exponent_coprime_modEq {a b b' : ℤ} {k : ℕ}
     (hπ : a ≡ 1 [ZMOD 4] ∧ b ≡ 0 [ZMOD 4] ∨ a ≡ 3 [ZMOD 4] ∧ b ≡ 2 [ZMOD 4])
     (hk : 1 ≤ k) (hb' : Odd b') (hb : b = (2 : ℤ) ^ k * b') :
@@ -383,8 +391,8 @@ private theorem one_add_exponent_coprime_modEq {a b b' : ℤ} {k : ℕ}
         ⟨(2 + (m' : ℤ) + 1) ^ 2 * s - (2 * (2 + (m' : ℤ) + 1) + 1) * (p - q) * s +
           (2 + (m' : ℤ) + 1) * c' - 4 * c' ^ 2, by ring⟩
 
-/-- For primary `π = a + b i` with `IsCoprime a b` and an odd divisor `b'` of `b`, evaluates
-`(b' / π)₄ = i ^ (2 * ((b' - 1) / 2) * ((a - 1) / 2))`. -/
+/-- For primary $`\pi = a + b i` with {lean}`IsCoprime a b` and an odd divisor {lean}`b'` of
+{lean}`b`, evaluates $`(b' / \pi)_4 = i^{2 \cdot ((b' - 1) / 2) \cdot ((a - 1) / 2)}`. -/
 private theorem symbol_odd_part_of_isCoprime {a b b' : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger))
     (hab' : IsCoprime a b') (hb'_odd : Odd b') (hdvd : b' ∣ b) :
@@ -403,8 +411,8 @@ private theorem symbol_odd_part_of_isCoprime {a b b' : ℤ}
   rw [hcong, hrat, RingOfIntegers.coe_eq_algebraMap, map_one, one_mul, ← hζ.sq_eq_neg_one,
     ← zpow_ofNat, ← zpow_mul]
 
-/-- For primary `π = a + b i` with `IsCoprime a b`, evaluates
-`((b - a) / π)₄ = i ^ ((a - b - 1) / 4 + 2 * ((b - a - 1) / 2) * ((a - 1) / 2))`. -/
+/-- For primary $`\pi = a + b i` with {lean}`IsCoprime a b`, evaluates
+$`((b - a) / \pi)_4 = i^{(a - b - 1) / 4 + 2 \cdot ((b - a - 1) / 2) \cdot ((a - 1) / 2)}`. -/
 private theorem symbol_sub_of_isCoprime {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) (hab : IsCoprime a b) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -432,8 +440,8 @@ private theorem symbol_sub_of_isCoprime {a b : ℤ}
     hζ.powerResidueSymbolIdeal_span_intCast_mk_one_add_toInteger hab_mod,
     ← hζ.sq_eq_neg_one, ← zpow_ofNat, ← zpow_mul, ← zpow_add₀ (hζ.ne_zero (by decide))]
 
-/-- For any primary element `x` of `𝓞 K = ℤ[i]`, `1 + i` is coprime to `x`, so its quartic
-residue symbol at `x 𝓞 K` is a fourth root of unity. -/
+/-- For any primary element {lean}`x` of $`\mathcal{O} K = \mathbb{Z}[i]`, $`1 + i` is coprime to
+{lean}`x`, so its quartic residue symbol at $`x \mathcal{O} K` is a fourth root of unity. -/
 private theorem symbol_one_add_pow_four_eq_one {x : 𝓞 K} (hx : IsPrimaryGaussian x) :
     (((powerResidueSymbolIdeal (span {x}) 4
         (Ideal.Quotient.mk _ (1 + hζ.toInteger)) : 𝓞 K) : K)) ^ 4 = 1 := by
@@ -447,7 +455,8 @@ private theorem symbol_one_add_pow_four_eq_one {x : 𝓞 K} (hx : IsPrimaryGauss
   exact h
 
 omit [IsCyclotomicExtension {4} ℚ K] in
-/-- Modulo `a + b i` with `b = 2 ^ k * b'`, `b - a ≡ i ^ (3 k) * b' * (1 + i) ^ (2 k + 1)`. -/
+/-- Modulo $`a + b i` with $`b = 2^k \cdot b'`,
+$`b - a \equiv i^{3 k} \cdot b' \cdot (1 + i)^{2 k + 1}`. -/
 private theorem mk_sub_eq_mk_pow_mul {a b b' : ℤ} {k : ℕ} (hb : b = (2 : ℤ) ^ k * b') :
     Ideal.Quotient.mk (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) ((b - a : ℤ) : 𝓞 K) =
       Ideal.Quotient.mk (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger})
@@ -465,8 +474,8 @@ private theorem mk_sub_eq_mk_pow_mul {a b b' : ℤ} {k : ℕ} (hb : b = (2 : ℤ
   push_cast
   linear_combination (1 + hζ.toInteger) * hb_cast + hpow
 
-/-- The supplementary law for `1 + i` at a primary Gaussian integer `a + b i` with coprime
-coordinates and `b ≠ 0`. -/
+/-- The supplementary law for $`1 + i` at a primary Gaussian integer $`a + b i` with coprime
+coordinates and $`b \ne 0`. -/
 private theorem powerResidueSymbolIdeal_mk_one_add_toInteger_of_isCoprime {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger))
     (hab : IsCoprime a b) (hb : b ≠ 0) :
@@ -518,13 +527,13 @@ private theorem powerResidueSymbolIdeal_mk_one_add_toInteger_of_isCoprime {a b :
   push_cast
   exact zpow_eq_zpow_of_modEq hζ.pow_eq_one (one_add_exponent_coprime_modEq hπ hk hb'_odd hb_eq)
 
-/-! ### The general supplementary law for `1 + i` -/
+/-! ### The general supplementary law for $`1 + i` -/
 
-/-- **The supplementary law for `1 + i` in quartic reciprocity.** If `λ = a + b i` is a primary
-element of `𝓞 K = ℤ[i]` (possibly composite), then
-`((1 + i) / λ)₄ = i ^ ((a - b - b² - 1) / 4)`,
-the symbol being taken at the ideal `λ 𝓞 K` and read in `K`. The same primitive fourth root `i`
-is used in the numerator, the coordinates of `λ`, and the value. -/
+/-- *The supplementary law for $`1 + i` in quartic reciprocity.* If $`\lambda = a + b i` is a
+primary element of $`\mathcal{O} K = \mathbb{Z}[i]` (possibly composite), then
+$`((1 + i) / \lambda)_4 = i^{(a - b - b^2 - 1) / 4}`, the symbol being taken at the ideal
+$`\lambda \mathcal{O} K` and read in {lean}`K`. The same primitive fourth root $`i` is used in the
+numerator, the coordinates of $`\lambda`, and the value. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -570,9 +579,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_add_toInteger {a b : �
     simp only [zero_mul, sub_zero, add_zero, zero_pow (by decide : 2 ≠ 0)] at hexp
     exact zpow_eq_zpow_of_modEq hζ.pow_eq_one hexp.symm
 
-/-- **The supplementary law for `1 - i`.** If `λ = a + b i` is primary in `𝓞 K = ℤ[i]`, then
-`((1 - i) / λ)_4 = i ^ (-((a + b - b ^ 2 - 1) / 4))`, the symbol being taken at `λ 𝓞 K` and read
-in `K`. -/
+/-- *The supplementary law for $`1 - i`.* If $`\lambda = a + b i` is primary in
+$`\mathcal{O} K = \mathbb{Z}[i]`, then $`((1 - i) / \lambda)_4 = i^{-((a + b - b^2 - 1) / 4)}`, the
+symbol being taken at $`\lambda \mathcal{O} K` and read in {lean}`K`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_sub_toInteger {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -593,9 +602,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_one_sub_toInteger {a b : �
   rw [h1, h2, hx'.powerResidueSymbolIdeal_mk_one_add_toInteger, hneg, inv_zpow,
     ← zpow_neg, sub_neg_eq_add, neg_sq]
 
-/-- **The supplementary law for `2` in quartic reciprocity.** If `λ = a + b i` is primary in
-`𝓞 K = ℤ[i]`, then `(2 / λ)_4 = i ^ (-(b / 2))`, the symbol being taken at `λ 𝓞 K` and read in
-`K`. -/
+/-- *The supplementary law for $`2` in quartic reciprocity.* If $`\lambda = a + b i` is primary in
+$`\mathcal{O} K = \mathbb{Z}[i]`, then $`(2 / \lambda)_4 = i^{-(b / 2)}`, the symbol being taken at
+$`\lambda \mathcal{O} K` and read in {lean}`K`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_two {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4
@@ -613,9 +622,9 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_two {a b : ℤ}
   obtain ⟨m, rfl⟩ : ∃ m, b = 2 * m := ⟨b / 2, by simp only [Int.ModEq] at hx'; omega⟩
   omega
 
-/-- **Gauss's criterion for `2` in quartic reciprocity.** For integers `a` and `b` with `a` odd,
-the quartic residue symbol `(2 / (a + b i))_4` in `𝓞 K = ℤ[i]` equals `1` if and only if
-`8 ∣ b`. -/
+/-- *Gauss's criterion for $`2` in quartic reciprocity.* For integers {lean}`a` and {lean}`b` with
+{lean}`a` odd, the quartic residue symbol $`(2 / (a + b i))_4` in $`\mathcal{O} K = \mathbb{Z}[i]`
+equals $`1` if and only if $`8 \mid b`. -/
 theorem _root_.IsPrimitiveRoot.powerResidueSymbolIdeal_span_add_mul_mk_two_eq_one_iff {ζ : K}
     (hζ : IsPrimitiveRoot ζ 4) {a b : ℤ} (ha : Odd a) :
     powerResidueSymbolIdeal (span {(a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger}) 4

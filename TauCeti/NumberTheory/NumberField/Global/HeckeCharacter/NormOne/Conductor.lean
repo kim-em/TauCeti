@@ -7,19 +7,24 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.Basic
 
+set_option doc.verso true
+
 /-!
 # Tame local components of a norm-one pullback
 
-Suppose a character of a CM norm-one torus is given on integral finite ideles, with trivial
-infinite component, by a product of residue characters. Its pullback along `x ↦ x / conj x`
-takes the quotient of the two residue evaluations on local units. The pullback is tame even
-under the weaker assumption that the character kills ideles with trivial reduction at all the
-selected places. At a selected place whose conjugate is not selected, its conductor exponent
-is one exactly when the specified residue character is nontrivial.
+Suppose a character of a CM norm-one torus is given on integral finite ideles, with trivial infinite
+component, by a product of residue characters. Its pullback along
+$`x \mapsto x / \operatorname{conj}(x)` takes the quotient of the two residue evaluations on local
+units. The pullback is tame even under the weaker assumption that the character kills ideles with
+trivial reduction at all the selected places. At a selected place whose conjugate is not selected,
+its conductor exponent is one exactly when the specified residue character is nontrivial.
 
 The pullback is the one used for characters of theta lifts in
-`New.Data.charUnramifiedAt_rankTwist_of_N_mem` in `New/UpperBound/Objects/CharactersAtLevel.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+the external lemma on unramified characters of rank twists in
+[New/UpperBound/Objects/CharactersAtLevel.lean][CharactersAtLevel] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[CharactersAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/CharactersAtLevel.lean
 -/
 
 public section
@@ -52,7 +57,7 @@ theorem finiteComponent_ofNormOne_apply_unit
   simp only [map_div, Finset.prod_div_distrib, a]
 
 /-- Suppose a norm-one character is trivial on integral finite ideles that have infinite
-component `1` and reduce to `1` at the places of `Q`. Its pullback is then trivial on all
+component $`1` and reduce to $`1` at the places of {lean}`Q`. Its pullback is then trivial on all
 principal local units, including at a conjugation-fixed place. -/
 theorem conductorExponent_ofNormOne_le_one
     (χ : normOneIdeles (maximalRealSubfield E) E →ₜ* ℂˣ) (hχ)

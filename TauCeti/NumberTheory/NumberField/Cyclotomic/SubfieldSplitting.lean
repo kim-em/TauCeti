@@ -8,10 +8,12 @@ module
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting
 import TauCeti.NumberTheory.RamificationInertia.Splitting
 
+set_option doc.verso true
+
 /-!
 # Complete splitting in subfields of cyclotomic fields
 
-A rational prime congruent to `1` modulo the cyclotomic level splits completely in
+A rational prime congruent to $`1` modulo the cyclotomic level splits completely in
 any field embedded in the cyclotomic field. This combines the cyclotomic splitting
 law with descent of complete splitting along an extension, without a Galois
 hypothesis on the subfield.
@@ -23,8 +25,9 @@ open NumberField Ideal Module
 
 namespace AlgHom
 
-/-- A rational prime congruent to `1` modulo `n` splits completely in every subfield
-of an `n`-th cyclotomic field over `ℚ`. The subfield can be given by any `ℚ`-embedding. -/
+/-- A rational prime congruent to $`1` modulo {lean}`n` splits completely in every subfield of an
+{lean}`n`-th cyclotomic field over $`\mathbb{Q}`. The subfield can be given by any
+$`\mathbb{Q}`-embedding. -/
 theorem ncard_primesOver_eq_finrank_of_modEq_one_cyclotomic
     {E F : Type*} [Field E] [Field F] [CharZero E] [CharZero F] {n p : ℕ}
     [IsCyclotomicExtension {n} ℚ F] [Fact p.Prime] (e : E →ₐ[ℚ] F) (hp : p ≡ 1 [MOD n]) :

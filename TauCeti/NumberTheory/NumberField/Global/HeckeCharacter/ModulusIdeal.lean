@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Twist
 
+set_option doc.verso true
+
 /-!
 # The integral ideal of a norm-one twist
 

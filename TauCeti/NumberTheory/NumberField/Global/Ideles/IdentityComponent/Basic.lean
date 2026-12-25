@@ -13,45 +13,48 @@ import Mathlib.Topology.Instances.Sign
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 import TauCeti.NumberTheory.NumberField.Global.Places.Connected
 import TauCeti.NumberTheory.NumberField.SignApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component of the idele group
 
-Let `K` be a number field. This file describes the identity component of the idele group `𝕀_K`
-through the components of an idele at the real places.
+Let $`K` be a number field. This file describes the identity component of the idele group
+$`\mathbb{I}_K` through the components of an idele at the real places.
 
 * Every idele concentrated at a complex place, and every idele concentrated at a real place with
   positive component, lies in the identity component: these ideles form connected sets through
-  `1`.
-* Conversely, the component at a real place is continuous and never zero on `𝕀_K`, so it is
-  positive on the identity component. On the ideles with trivial finite part, membership in the
+  $`1`.
+* Conversely, the component at a real place is continuous and never zero on $`\mathbb{I}_K`, so it
+  is positive on the identity component. On the ideles with trivial finite part, membership in the
   identity component is therefore exactly positivity at the real places.
-* Dividing an idele by an element of `Kˣ` with the same signs at the real places, which weak
+* Dividing an idele by an element of $`K^x` with the same signs at the real places, which weak
   approximation provides, makes its real components positive. So every idele is a principal
   idele, times an element of the identity component with trivial finite part, times an idele with
   trivial infinite components.
 
-The last decomposition is how statements about the idele class group `C_K` are read on the finite
+The last decomposition is how statements about the idele class group $`C_K` are read on the finite
 ideles: the identity component and the principal ideles are invisible to every continuous map from
-`C_K` to a totally disconnected group, such as a Galois group.
+$`C_K` to a totally disconnected group, such as a Galois group.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.ofCompletion_mem_connectedComponentOfOne`: every idele concentrated
-  at a complex place and every positive idele concentrated at a real place lies in the identity
-  component of the idele group.
-* `extensionEmbeddingOfIsReal_ideleInfiniteCoord_pos_of_mem_connectedComponentOfOne`:
+* {forward}`TauCeti.GlobalNumberFields.ofCompletion_mem_connectedComponentOfOne`: every idele
+  concentrated at a complex place and every positive idele concentrated at a real place lies in the
+  identity component of the idele group.
+* {forward (full := TauCeti.GlobalNumberFields.extensionEmbeddingOfIsReal_ideleInfiniteCoord_pos_of_mem_connectedComponentOfOne)}`extensionEmbeddingOfIsReal_ideleInfiniteCoord_pos_of_mem_connectedComponentOfOne`:
   an element of the identity component of the idele group is positive at every real place.
-* `TauCeti.GlobalNumberFields.mem_connectedComponentOfOne_iff_of_toFiniteIdele_eq_one`: an idele
-  with trivial finite part lies in the identity component exactly when it is positive at every
+* {forward}`TauCeti.GlobalNumberFields.mem_connectedComponentOfOne_iff_of_toFiniteIdele_eq_one`: an
+  idele with trivial finite part lies in the identity component exactly when it is positive at every
   real place.
-* `IdeleGroup.exists_mem_connectedComponentOfOne_and_unitEmbedding_mul_mul_ofFiniteIdele_eq`:
+* {forward (full := NumberField.IdeleGroup.exists_mem_connectedComponentOfOne_and_unitEmbedding_mul_mul_ofFiniteIdele_eq)}`IdeleGroup.exists_mem_connectedComponentOfOne_and_unitEmbedding_mul_mul_ofFiniteIdele_eq`:
   every idele is a principal idele, times an element of the identity component with trivial finite
   part, times an idele with trivial infinite components.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IX.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IX.
 -/
 
 public section
@@ -63,7 +66,7 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R K] [IsFraction
 
 namespace TauCeti.GlobalNumberFields
 
-/-- **The archimedean identity component of the idele group**: every idele concentrated at a
+/-- *The archimedean identity component of the idele group*: every idele concentrated at a
 complex place, and every positive idele concentrated at a real place, lies in the identity
 component of the idele group. -/
 theorem ofCompletion_mem_connectedComponentOfOne (w : InfinitePlace K) (u : w.Completionˣ)
@@ -85,10 +88,10 @@ theorem ofCompletion_mem_connectedComponentOfOne (w : InfinitePlace K) (u : w.Co
   have himg := hP.image _ (IdeleGroup.continuous_ofCompletion R K w).continuousOn
   exact himg.subset_connectedComponent ⟨1, fun _ ↦ by simp, map_one _⟩ ⟨u, hu, rfl⟩
 
-/-- **The identity component of the idele group is positive at the real places**: at a real place
-`w`, the component of an element of the identity component of `𝕀_K` is a positive real number.
-The real component is continuous and never zero on the ideles, so it has the sign it has at `1`
-on the connected identity component. -/
+/-- *The identity component of the idele group is positive at the real places*: at a real place
+{lean}`w`, the component of an element of the identity component of $`\mathbb{I}_K` is a positive
+real number. The real component is continuous and never zero on the ideles, so it has the sign it
+has at $`1` on the connected identity component. -/
 theorem extensionEmbeddingOfIsReal_ideleInfiniteCoord_pos_of_mem_connectedComponentOfOne
     {x : IdeleGroup R K} (hx : x ∈ Subgroup.connectedComponentOfOne (IdeleGroup R K))
     {w : InfinitePlace K} (hw : w.IsReal) :
@@ -103,8 +106,8 @@ theorem extensionEmbeddingOfIsReal_ideleInfiniteCoord_pos_of_mem_connectedCompon
 
 variable [NumberField K]
 
-/-- **The identity component of the idele group on ideles with trivial finite part**: an idele
-with trivial finite part lies in the identity component of `𝕀_K` exactly when its components at
+/-- *The identity component of the idele group on ideles with trivial finite part*: an idele with
+trivial finite part lies in the identity component of $`\mathbb{I}_K` exactly when its components at
 the real places are positive. -/
 theorem mem_connectedComponentOfOne_iff_of_toFiniteIdele_eq_one {x : IdeleGroup R K}
     (hf : IdeleGroup.toFiniteIdele R K x = 1) :
@@ -126,10 +129,11 @@ open TauCeti.GlobalNumberFields
 
 variable [NumberField K]
 
-/-- **Every idele is principal times identity component times finite**: every idele `y` of a
-number field `K` is `z · d · a` with `z ∈ Kˣ`, `d` in the identity component of `𝕀_K` with trivial
-finite part, and `a` an idele with trivial infinite components. The element `z` has the signs of
-`y` at the real places (`NumberField.exists_ne_zero_forall_isReal_pos`). -/
+/-- *Every idele is principal times identity component times finite*: every idele {lean}`y` of a
+number field {lean}`K` is $`z \cdot d \cdot a` with $`z \in K^x`, $`d` in the identity component of
+$`\mathbb{I}_K` with trivial finite part, and $`a` an idele with trivial infinite components. The
+element $`z` has the signs of {lean}`y` at the real places
+({name}`NumberField.exists_ne_zero_forall_isReal_pos`). -/
 theorem exists_mem_connectedComponentOfOne_and_unitEmbedding_mul_mul_ofFiniteIdele_eq
     (y : IdeleGroup R K) :
     ∃ (z : Kˣ) (d : IdeleGroup R K) (a : (FiniteAdeleRing R K)ˣ),

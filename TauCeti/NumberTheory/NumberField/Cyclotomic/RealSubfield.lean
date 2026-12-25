@@ -16,20 +16,22 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Galois
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Real cyclotomic subfields and short signed Frobenius orbits
 
-Inside a cyclotomic field of level `N`, the real subfield of level `m ∣ N` is fixed by the
-units reducing to `±1` modulo `m`. At a dyadic level `m`, the corresponding quotient of units
-is a `2`-group. Thus if an intermediate field contains the real subfield of level
-`2 ^ (n + k + 2)`, a signed Frobenius whose order on the intermediate field is not divisible by
-`2 ^ (k + 1)` forces the prime to be `±1` modulo `2 ^ (n + 2)`. When `4 ∣ m`,
-adjoining a primitive fourth root of unity to the real subfield recovers `ℚ(μ_m)`.
+Inside a cyclotomic field of level $`N`, the real subfield of level $`m \mid N` is fixed by the
+units reducing to $`\pm1` modulo $`m`. At a dyadic level $`m`, the corresponding quotient of units
+is a $`2`-group. Thus if an intermediate field contains the real subfield of level
+$`2^{n + k + 2}`, a signed Frobenius whose order on the intermediate field is not divisible by
+$`2^{k + 1}` forces the prime to be $`\pm1` modulo $`2^{n + 2}`. When $`4 \mid m`,
+adjoining a primitive fourth root of unity to the real subfield recovers $`\mathbb{Q}(\mu_m)`.
 
-The construction uses Mathlib's `IsCyclotomicExtension.Rat.galEquivZMod_restrictNormal_apply`
-and the description of the maximal real subfield by `ζ ↦ ζ⁻¹` in
-`TauCeti.IsCyclotomicExtension.Rat.toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one`.
-For the cyclotomic restriction description see Washington, *Introduction to Cyclotomic Fields*,
+The construction uses Mathlib's {name}`IsCyclotomicExtension.Rat.galEquivZMod_restrictNormal_apply`
+and the description of the maximal real subfield by $`\zeta \mapsto \zeta^{-1}` in
+{name}`TauCeti.IsCyclotomicExtension.Rat.toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one`.
+For the cyclotomic restriction description see Washington, _Introduction to Cyclotomic Fields_,
 Chapter 3.
 -/
 
@@ -42,14 +44,16 @@ namespace TauCeti.IsCyclotomicExtension.Rat
 variable {N m : ℕ} [NeZero N] {L : Type*} [Field L] [NumberField L]
   [_root_.IsCyclotomicExtension {N} ℚ L]
 
-/-- The real subfield of level `m ∣ N` inside the `N`-th cyclotomic field. Its fixing group is the
-preimage of `{±1}` under reduction of cyclotomic exponents from `N` to `m`. -/
+/-- The real subfield of level $`m \mid N` inside the {lean}`N`-th cyclotomic field. Its fixing
+group is the preimage of $`\{\pm 1\}` under reduction of cyclotomic exponents from {lean}`N` to
+{lean}`m`.
+-/
 noncomputable def realCyclotomicSubfield (h : m ∣ N) : IntermediateField ℚ L :=
   fixedField ((Subgroup.zpowers (-1 : (ZMod m)ˣ)).comap
     ((ZMod.unitsMap h).comp (galEquivZMod N L).toMonoidHom))
 
-/-- The fixing subgroup of the real subfield at level `m` is the preimage of `{±1}` under
-reduction of cyclotomic exponents from `N` to `m`. -/
+/-- The fixing subgroup of the real subfield at level {lean}`m` is the preimage of $`\{\pm 1\}`
+under reduction of cyclotomic exponents from {lean}`N` to {lean}`m`. -/
 theorem fixingSubgroup_realCyclotomicSubfield (h : m ∣ N) :
     (realCyclotomicSubfield (L := L) h).fixingSubgroup =
       (Subgroup.zpowers (-1 : (ZMod m)ˣ)).comap
@@ -57,8 +61,8 @@ theorem fixingSubgroup_realCyclotomicSubfield (h : m ∣ N) :
   have := _root_.IsCyclotomicExtension.isGalois {N} ℚ L
   rw [realCyclotomicSubfield, fixingSubgroup_fixedField]
 
-/-- An automorphism fixes the real subfield at level `m` exactly when its exponent reduces to a
-sign modulo `m`. -/
+/-- An automorphism fixes the real subfield at level {lean}`m` exactly when its exponent reduces to
+a sign modulo {lean}`m`. -/
 theorem mem_fixingSubgroup_realCyclotomicSubfield_iff (h : m ∣ N) (σ : Gal(L/ℚ)) :
     σ ∈ (realCyclotomicSubfield h).fixingSubgroup ↔
       ZMod.unitsMap h (galEquivZMod N L σ) = 1 ∨
@@ -66,8 +70,8 @@ theorem mem_fixingSubgroup_realCyclotomicSubfield_iff (h : m ∣ N) (σ : Gal(L/
   rw [fixingSubgroup_realCyclotomicSubfield]
   simp
 
-/-- The pointwise form of `mem_fixingSubgroup_realCyclotomicSubfield_iff`. This is the simp
-normal form, since `IntermediateField.mem_fixingSubgroup_iff` is a simp lemma. -/
+/-- The pointwise form of {name}`mem_fixingSubgroup_realCyclotomicSubfield_iff`. This is the simp
+normal form, since {name}`IntermediateField.mem_fixingSubgroup_iff` is a simp lemma. -/
 @[simp]
 theorem forall_eq_self_on_realCyclotomicSubfield_iff (h : m ∣ N) (σ : Gal(L/ℚ)) :
     (∀ x ∈ realCyclotomicSubfield h, σ x = x) ↔
@@ -75,8 +79,8 @@ theorem forall_eq_self_on_realCyclotomicSubfield_iff (h : m ∣ N) (σ : Gal(L/�
         ZMod.unitsMap h (galEquivZMod N L σ) = -1 := by
   rw [← IntermediateField.mem_fixingSubgroup_iff, mem_fixingSubgroup_realCyclotomicSubfield_iff]
 
-/-- An element lies in the real subfield at level `m` exactly when it is fixed by every
-automorphism whose exponent reduces to a sign modulo `m`. -/
+/-- An element lies in the real subfield at level {lean}`m` exactly when it is fixed by every
+automorphism whose exponent reduces to a sign modulo {lean}`m`. -/
 theorem mem_realCyclotomicSubfield_iff (h : m ∣ N) (x : L) :
     x ∈ realCyclotomicSubfield h ↔ ∀ σ : Gal(L/ℚ),
       (ZMod.unitsMap h (galEquivZMod N L σ) = 1 ∨
@@ -84,7 +88,7 @@ theorem mem_realCyclotomicSubfield_iff (h : m ∣ N) (x : L) :
   rw [realCyclotomicSubfield, IntermediateField.mem_fixedField_iff]
   simp
 
-/-- Containment of the real subfield at level `m` can be checked on the fixing subgroup of the
+/-- Containment of the real subfield at level {lean}`m` can be checked on the fixing subgroup of the
 larger field. -/
 theorem realCyclotomicSubfield_le_iff (h : m ∣ N) (E : IntermediateField ℚ L) :
     realCyclotomicSubfield h ≤ E ↔ ∀ σ ∈ E.fixingSubgroup,
@@ -95,8 +99,8 @@ theorem realCyclotomicSubfield_le_iff (h : m ∣ N) (E : IntermediateField ℚ L
     IsGalois.fixedField_le_iff_fixingSubgroup_le]
   simp only [IsMemLE.le_iff_mem_imp_mem, mem_fixingSubgroup_realCyclotomicSubfield_iff]
 
-/-- The real subfield of level `m` is the image of the maximal real subfield of an embedded
-`m`-th cyclotomic field. -/
+/-- The real subfield of level {lean}`m` is the image of the maximal real subfield of an embedded
+{lean}`m`-th cyclotomic field. -/
 theorem realCyclotomicSubfield_eq_map_maximalRealSubfield (h : m ∣ N)
     (F : IntermediateField ℚ L) [_root_.IsCyclotomicExtension {m} ℚ F] :
     realCyclotomicSubfield h = ((maximalRealSubfield F).toIntermediateField
@@ -125,8 +129,8 @@ theorem realCyclotomicSubfield_eq_map_maximalRealSubfield (h : m ∣ N)
       Subgroup.mem_zpowers_neg_one_iff,
       AlgEquiv.restrictNormalHom_apply_eq_restrictNormal] using hH σ
 
-/-- The real cyclotomic subfield at level `m` is generated by `ζ + ζ⁻¹` for any primitive
-`m`-th root `ζ` in the ambient field. -/
+/-- The real cyclotomic subfield at level {lean}`m` is generated by $`\zeta + \zeta^{-1}` for any
+primitive {lean}`m`-th root {lean}`ζ` in the ambient field. -/
 theorem realCyclotomicSubfield_eq_adjoin_add_inv (h : m ∣ N) {ζ : L}
     (hζ : IsPrimitiveRoot ζ m) : realCyclotomicSubfield h = ℚ⟮ζ + ζ⁻¹⟯ := by
   have : NeZero m := NeZero.of_dvd h
@@ -142,7 +146,7 @@ theorem realCyclotomicSubfield_eq_adjoin_add_inv (h : m ∣ N) {ζ : L}
   rw [heq, IntermediateField.adjoin_map, Set.image_singleton, map_add, map_inv₀]
   simp only [IsScalarTower.coe_toAlgHom', IntermediateField.algebraMap_apply, z]
 
-/-- The real subfield of level `m` lies in every `m`-th cyclotomic subfield. -/
+/-- The real subfield of level {lean}`m` lies in every {lean}`m`-th cyclotomic subfield. -/
 theorem realCyclotomicSubfield_le (h : m ∣ N) (F : IntermediateField ℚ L)
     [_root_.IsCyclotomicExtension {m} ℚ F] : realCyclotomicSubfield h ≤ F := by
   rw [realCyclotomicSubfield_eq_map_maximalRealSubfield h F]
@@ -180,8 +184,8 @@ theorem realCyclotomicSubfield_sup_adjoin_eq_adjoin {ι ζ : L} (h : m ∣ N) (h
     ← hζ.autToPow_eq_one_iff, hζ.autToPow_eq_unitsMap_galEquivZMod h]
   exact hu
 
-/-- If `E` contains the real subfield of level `m`, then every unit in the kernel of the Artin map
-of `E` reduces to a sign modulo `m`. -/
+/-- If {lean}`E` contains the real subfield of level {lean}`m`, then every unit in the kernel of the
+Artin map of {lean}`E` reduces to a sign modulo {lean}`m`. -/
 theorem ker_cyclotomicArtin_le_comap_unitsMap (h : m ∣ N) (E : IntermediateField ℚ L)
     (hE : realCyclotomicSubfield h ≤ E) :
     (E.cyclotomicArtin N).ker ≤ (Subgroup.zpowers (-1 : (ZMod m)ˣ)).comap (ZMod.unitsMap h) := by
@@ -190,10 +194,10 @@ theorem ker_cyclotomicArtin_le_comap_unitsMap (h : m ∣ N) (E : IntermediateFie
   simpa only [Subgroup.mem_comap, Subgroup.mem_zpowers_neg_one_iff, MulEquiv.coe_toMonoidHom,
     MulEquiv.apply_symm_apply] using (realCyclotomicSubfield_le_iff h E).mp hE _ ha
 
-/-- If the order of the Artin image of `-p` on `E` is not divisible by `2 ^ (k + 1)` (for
-instance, it is odd, or less than `2 ^ (k + 1)`) and `E` contains the real subfield of level
-`2 ^ (n + k + 2)`, then `p ≡ ±1` modulo `2 ^ (n + 2)`. For a prime `p` coprime to `N`, this Artin
-image is complex conjugation times arithmetic Frobenius. -/
+/-- If the order of the Artin image of $`-p` on {lean}`E` is not divisible by $`2^{k + 1}` (for
+instance, it is odd, or less than $`2^{k + 1}`) and {lean}`E` contains the real subfield of level
+$`2^{n + k + 2}`, then $`p \equiv \pm1` modulo $`2^{n + 2}`. For a prime {lean}`p` coprime to
+{lean}`N`, this Artin image is complex conjugation times arithmetic Frobenius. -/
 theorem natCast_eq_one_or_neg_one_of_not_two_pow_dvd_orderOf_cyclotomicArtin {n k p : ℕ}
     (h : 2 ^ (n + k + 2) ∣ N) (hp : p.Coprime N) (E : IntermediateField ℚ L)
     (hE : realCyclotomicSubfield h ≤ E)

@@ -15,19 +15,21 @@ import TauCeti.NumberTheory.NumberField.Ideal.IncreasingUnion
 import TauCeti.NumberTheory.RamificationInertia.Tower
 import TauCeti.RingTheory.Ideal.CountingOver
 
+set_option doc.verso true
+
 /-!
 # Prime counts in dyadic cyclotomic fields
 
-For a prime `q ≡ 3 mod 4`, the number of primes above `q` in `ℚ(μ_(2^m))` stabilizes
-at `2^(v₂(q + 1) - 1)` once `m ≥ v₂(q + 1) + 1`. The finite-level formula combines
-`ZMod.orderOf_natCast_two_pow_of_mod_four_eq_three` with the cyclotomic splitting law
-(L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 2.13).
-Contraction identifies the primes of the full tower with those at any stable layer.
+For a prime $`q \equiv 3 \bmod 4`, the number of primes above $`q` in $`\mathbb{Q}(\mu_{2^m})`
+stabilizes at $`2^{v_2(q + 1) - 1}` once $`m \ge v_2(q + 1) + 1`. The finite-level formula combines
+{name}`ZMod.orderOf_natCast_two_pow_of_mod_four_eq_three` with the cyclotomic splitting law (L. C.
+Washington, _Introduction to Cyclotomic Fields_, Theorem 2.13). Contraction identifies the primes of
+the full tower with those at any stable layer.
 
-Adjoining a number field `M` to the dyadic cyclotomic fields multiplies the number of primes
-above `q ≡ 3 mod 4` by at most `[M : ℚ]`, both at each finite layer and in the full tower; no
-disjointness between `M` and the tower is assumed. In the full tower the uniformly bounded layer
-counts also show that the set of primes is finite.
+Adjoining a number field $`M` to the dyadic cyclotomic fields multiplies the number of primes above
+$`q \equiv 3 \bmod 4` by at most $`[M : \mathbb{Q}]`, both at each finite layer and in the full
+tower; no disjointness between $`M` and the tower is assumed. In the full tower the uniformly
+bounded layer counts also show that the set of primes is finite.
 -/
 
 public section
@@ -37,8 +39,9 @@ open scoped NumberField
 
 namespace TauCeti.NumberField
 
-/-- At level `2^m`, the number of primes above `q ≡ 3 mod 4` is `2^(min (m-2) (v₂(q+1)-1))`,
-where the subtractions are in `ℕ`. The count stabilizes when `m ≥ v₂(q+1) + 1`. -/
+/-- At level $`2^m`, the number of primes above $`q \equiv 3 \bmod 4` is
+$`2^{\min (m-2) (v_2(q+1)-1)}`, where the subtractions are in $`\mathbb{N}`. The count stabilizes
+when $`m \ge v_2(q+1) + 1`. -/
 theorem ncard_primesOver_two_pow_of_mod_four_eq_three {K : Type*} [Field K] [CharZero K]
     {m q : ℕ} [IsCyclotomicExtension {2 ^ m} ℚ K] [Fact q.Prime] (hq : q % 4 = 3) :
     (primesOver (span {(q : ℤ)}) (𝓞 K)).ncard = 2 ^ min (m - 2) (multiplicity 2 (q + 1) - 1) := by
@@ -69,8 +72,8 @@ theorem ncard_primesOver_two_pow_of_mod_four_eq_three {K : Type*} [Field K] [Cha
   have hsub : m + 1 + 1 - 2 = m := by omega
   rw [hsub, ← pow_add, hexp, hcount]
 
-/-- The number of prime ideals above `q ≡ 3 mod 4` in the ring of integers of the full
-cyclotomic extension `ℚ(μ_(2^∞))` is `2^(v₂(q+1)-1)`. -/
+/-- The number of prime ideals above $`q \equiv 3 \bmod 4` in the ring of integers of the full
+cyclotomic extension $`\mathbb{Q}(\mu_{2^{\infty}})` is $`2^{v_2(q+1)-1}`. -/
 theorem ncard_primesOver_cyclotomicTower_two_of_mod_four_eq_three {L : Type*} [Field L]
     [Algebra ℚ L] [∀ n : ℕ, HasEnoughRootsOfUnity L (2 ^ n)] {q : ℕ} [Fact q.Prime]
     (hq : q % 4 = 3) :
@@ -95,9 +98,10 @@ open Module TauCeti
 
 variable {L : Type*} [Field L] [CharZero L]
 
-/-- If `F` is the `2^n`-th cyclotomic field and `q ≡ 3 mod 4`, the number of primes above `q`
-in the compositum `F ⊔ M` is at most `2^(min (n-2) (v₂(q+1)-1)) * [M : ℚ]`, where the
-subtractions are in `ℕ`. -/
+/-- If {lean}`F` is the $`2^n`-th cyclotomic field and $`q \equiv 3 \bmod 4`, the number of primes
+above {lean}`q` in the compositum $`F \sqcup M` is at most
+$`2^{\min (n-2) (v_2(q+1)-1)} \cdot [M : \mathbb{Q}]`, where the subtractions are in $`\mathbb{N}`.
+-/
 theorem ncard_primesOver_sup_le_two_pow_mul_finrank (M F : IntermediateField ℚ L)
     [FiniteDimensional ℚ M] {n q : ℕ} [IsCyclotomicExtension {2 ^ n} ℚ F] [Fact q.Prime]
     (hq : q % 4 = 3) :
@@ -123,9 +127,10 @@ theorem ncard_primesOver_sup_le_two_pow_mul_finrank (M F : IntermediateField ℚ
     TauCeti.NumberField.ncard_primesOver_two_pow_of_mod_four_eq_three (K := F) (m := n) hq
   exact hF ▸ hcount
 
-/-- In the compositum of a number field `M` and the full dyadic cyclotomic tower, the primes
-above `q ≡ 3 mod 4` form a finite set of size at most `2^(v₂(q+1)-1) * [M : ℚ]`. No
-disjointness between the field and the tower is assumed. -/
+/-- In the compositum of a number field {lean}`M` and the full dyadic cyclotomic tower, the primes
+above $`q \equiv 3 \bmod 4` form a finite set of size at most
+$`2^{v_2(q+1)-1} \cdot [M : \mathbb{Q}]`. No disjointness between the field and the tower is
+assumed. -/
 theorem finite_ncard_primesOver_cyclotomicTower_two_sup_le
     [∀ n : ℕ, HasEnoughRootsOfUnity L (2 ^ n)] (M : IntermediateField ℚ L)
     [FiniteDimensional ℚ M] {q : ℕ} [Fact q.Prime] (hq : q % 4 = 3) :

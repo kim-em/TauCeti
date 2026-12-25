@@ -16,68 +16,78 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.FiniteTateIntegral
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Haar
 import TauCeti.NumberTheory.NumberField.Global.Ideles.LocallyCompact
 import TauCeti.NumberTheory.NumberField.Global.Ideles.ThetaSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic continuation and nonvanishing of partial Hecke `L`-functions at `s = 1`
+# Analytic continuation and nonvanishing of partial Hecke $`L`-functions at $`s = 1`
 
-Let `K` be a number field and `χ` a unitary Hecke character of `K` (`χ.shift = 0`) that is
-nontrivial on the norm-one idele class subgroup `C_K¹` (equivalently, not a complex power of the
-idele class norm). For every finite set `S` of finite places and every choice of uniformizers `ϖ`,
-the partial Euler product
+Let $`K` be a number field and $`\chi` a unitary Hecke character of $`K` (its shift is zero) that is
+nontrivial on the norm-one idele class subgroup $`C_K^1` (equivalently, not a complex power of the
+idele class norm). For every finite set $`S` of finite places and every choice of uniformizers
+$`\varpi`, the partial Euler product
 
-`L^S(s, χ) = ∏_{v ∉ S} (1 - χ_v(ϖ_v) N(v) ^ (-s))⁻¹`
+$`L^S(s, \chi) = \prod_{v \notin S} (1 - \chi_v(\varpi_v) N(v)^{-s})^{-1}`
 
-admits a holomorphic continuation to a neighbourhood of `s = 1`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct`).
-Consequently its Euler coefficients have prime density `-(m : ℂ)` for some natural number `m`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.exists_hasPrimeDensity_neg_natCast`), and if `χ ^ 2`
-is also nontrivial on `C_K¹`, then the classical `3-4-1` inequality forces the continuation not to
-vanish at `s = 1` or on the half-line `[1, ∞)`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct_ne_zero`).
+admits a holomorphic continuation to a neighbourhood of $`s = 1`
+({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct`).
+Consequently its Euler coefficients have prime density $`-(m : \mathbb{C})` for some natural number
+$`m` ({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_hasPrimeDensity_neg_natCast`), and
+if $`\chi^2` is also nontrivial on $`C_K^1`, then the classical $`3-4-1` inequality forces the
+continuation not to vanish at $`s = 1` or on the half-line $`[1, \infty)`
+({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct_ne_zero`).
 
 The continuation avoids Poisson summation and follows the elementary Riemann-sum method: for a
-modulus `𝔪` whose finite congruence subgroup lies in the kernel of `χ`, take the level finite idele
-`d = (ϖ ^ 𝔪_f)⁻¹` and a small archimedean radius `r < 1` for which the archimedean tent zeta
-integral `Z_∞(χ_∞, r/3, s)` is entire and positive on the real axis. Unfolding the adelic tent
-integral over `Kˣ \ 𝔸_K^×` expresses `Z_∞(χ_∞, r/3, s) · L^{supp(𝔪)}(s, χ) · μ_f(Ô^× ∩ V)` as an
-integral of `Θ_{d, r/3}(b) χ(b) |b| ^ s`. Translating by a norm-one idele `c` with `χ(c) ≠ 1`
-cancels the main term of the theta sum up to `C |b| ^ δ (Θ_{d, r}(b) + Θ_{d, r}(b c))`, which is
-integrable for `Re s > 1 - δ`, giving holomorphy on `{s | 1 - δ < Re s}`. Dividing by the nonzero
-factors and adjusting the finitely many places between `supp(𝔪)` and `S` gives the continuation.
+modulus $`\mathfrak{m}` whose finite congruence subgroup lies in the kernel of $`\chi`, take the
+level finite idele $`d = (\varpi^{\mathfrak{m}}_f)^{-1}` and a small archimedean radius $`r < 1` for
+which the archimedean tent zeta integral $`Z_{\infty}(\chi_{\infty}, r/3, s)` is entire and positive
+on the real axis. Unfolding the adelic tent integral over $`K^\times \backslash \mathbb{A}_K^\times`
+expresses
+$`Z_{\infty}(\chi_{\infty}, r/3, s) \cdot L^{\operatorname{supp}(\mathfrak{m})}(s, \chi) \cdot \mu_f(\hat{O}^\times \cap V)`
+as an integral of $`\Theta_{d, r/3}(b) \chi(b) |b|^s`. Translating by a norm-one idele $`c` with
+$`\chi(c) \ne 1` cancels the main term of the theta sum up to
+$`C |b|^{\delta} (\Theta_{d, r}(b) + \Theta_{d, r}(b c))`, which is integrable for
+$`\operatorname{Re} s > 1 - \delta`, giving holomorphy on
+$`\{s \mid 1 - \delta < \operatorname{Re} s\}`. Dividing by the nonzero factors and adjusting the
+finitely many places between $`\operatorname{supp}(\mathfrak{m})` and $`S` gives the continuation.
 
-Specializing via `MonoidHom.IsHeckeOfType.toHeckeCharacter` yields the corresponding continuation,
-prime density, and nonvanishing results for finite-idele Hecke characters of type `n`
-(`MonoidHom.IsHeckeOfType`).
+Specializing via {name}`MonoidHom.IsHeckeOfType.toHeckeCharacter` yields the corresponding
+continuation, prime density, and nonvanishing results for finite-idele Hecke characters of type $`n`
+({name}`MonoidHom.IsHeckeOfType`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct`: analytic
-  continuation at `s = 1` of the partial Euler product of a unitary Hecke character nontrivial on
-  `C_K¹`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_hasPrimeDensity_neg_natCast`: prime density of
-  its Euler coefficients as minus a natural number.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct_ne_zero`:
-  nonvanishing at `s = 1` and on `[1, ∞)` when `χ ^ 2` is nontrivial on `C_K¹`.
-* `MonoidHom.IsHeckeOfType.exists_analyticAt_one_primeEulerProduct`,
-  `MonoidHom.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast`,
-  `MonoidHom.IsHeckeOfType.exists_analyticAt_one_primeEulerProduct_ne_zero`: analytic continuation,
-  prime density, and nonvanishing for `IsHeckeOfType`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct`:
+  analytic continuation at $`s = 1` of the partial Euler product of a unitary Hecke character
+  nontrivial on $`C_K^1`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_hasPrimeDensity_neg_natCast`: prime
+  density of its Euler coefficients as minus a natural number.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_analyticAt_one_primeEulerProduct_ne_zero`:
+  nonvanishing at $`s = 1` and on $`[1, \infty)` when $`\chi^2` is nontrivial on $`C_K^1`.
+* {forward}`MonoidHom.IsHeckeOfType.exists_analyticAt_one_primeEulerProduct`,
+  {forward}`MonoidHom.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast`,
+  {forward}`MonoidHom.IsHeckeOfType.exists_analyticAt_one_primeEulerProduct_ne_zero`: analytic
+  continuation, prime density, and nonvanishing for {name}`MonoidHom.IsHeckeOfType`.
 
 ## Provenance
 
-The continuation, density, and nonvanishing arguments correspond to
-`New.IsHeckeOfType.exists_analyticAt_one_eulerProd`,
-`New.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast`, and `New.IsHeckeOfType.eulerProd_ne_zero`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit `72fead102f` (Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/ClassField/HeckeL/ContinuationAtOne.lean`. Here the
-continuation is proved for complex `s` and for arbitrary unitary `HeckeCharacter K` nontrivial on
-`C_K¹`, then specialized to `MonoidHom.IsHeckeOfType`.
+The continuation, density, and nonvanishing arguments correspond to the source's analytic
+continuation lemma for Euler products, the source's prime density lemma, and the source's Euler
+product nonvanishing lemma of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/ClassField/HeckeL/ContinuationAtOne.lean][ContinuationAtOne]. Here the continuation is
+proved for complex $`s` and for arbitrary unitary {name}`TauCeti.GlobalNumberFields.HeckeCharacter`
+of $`K` nontrivial on $`C_K^1`, then specialized to {name}`MonoidHom.IsHeckeOfType`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter XV, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6–8.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter XV, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6–8.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ContinuationAtOne]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean
 -/
 
 public section
@@ -93,7 +103,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 local notation "𝕀" => IdeleGroup (𝓞 K) K
 
-/-- The normalized Haar measure on the finite ideles giving `Ô^×` mass one. -/
+/-- The normalized Haar measure on the finite ideles giving $`\hat{O}^\times` mass one. -/
 private abbrev finiteIdeleHaar (K : Type*) [Field K] [NumberField K] : Measure 𝔸ᶠ[K]ˣ :=
   haarMeasure (FiniteAdeleRing.integralUnitsPositiveCompacts (𝓞 K) K)
 
@@ -479,13 +489,13 @@ end AdelicIntegral
 
 section MainHecke
 
-/-- **Analytic continuation at `s = 1` of a partial Hecke `L`-function.** Let `χ` be a unitary
-Hecke character of a number field `K` (`χ.shift = 0`) that is nontrivial on the norm-one idele
-class subgroup `C_K¹` (equivalently, not a complex power of the idele class norm), `ϖ` a choice of
-uniformizers at all finite places, and `S` a finite set of finite places. Then the partial Euler
-product `L^S(s, χ) = ∏_{v ∉ S} (1 - χ_v(ϖ_v) N(v) ^ (-s))⁻¹` continues holomorphically at `s = 1`,
-agreeing with the Euler product near `1` on `{s | 1 < Re s}` and on the entire real half-line
-`(1, ∞)`. -/
+/-- *Analytic continuation at $`s = 1` of a partial Hecke $`L`-function.* Let {lean}`χ` be a unitary
+Hecke character of a number field {lean}`K` ({lean}`χ.shift = 0`) that is nontrivial on the norm-one
+idele class subgroup $`C_K^1` (equivalently, not a complex power of the idele class norm), {lean}`ϖ`
+a choice of uniformizers at all finite places, and {lean}`S` a finite set of finite places. Then the
+partial Euler product $`L^S(s, \chi) = \prod_{v \notin S} (1 - \chi_v(\varpi_v) N(v)^{-s})^{-1}`
+continues holomorphically at $`s = 1`, agreeing with the Euler product near $`1` on
+$`\{s \mid 1 < \operatorname{Re} s\}` and on the entire real half-line $`(1, \infty)`. -/
 theorem exists_analyticAt_one_primeEulerProduct
     {χ : HeckeCharacter K} (hχ₀ : χ.shift = 0)
     (hχ : ∃ c : IdeleClassGroup.normOne K, χ c ≠ 1)
@@ -519,9 +529,9 @@ private theorem norm_indicator_finiteComponent_le_one
   (norm_indicator_le_norm_self _ v).trans
     (norm_finiteComponent_eq_one_of_shift_eq_zero hχ₀ v (ϖ v)).le
 
-/-- **Prime density of Euler coefficients of a unitary Hecke character.** For a unitary Hecke
-character `χ` nontrivial on `C_K¹`, the Euler coefficients outside any finite set `S` have prime
-density `-(m : ℂ)` for some natural number `m`. -/
+/-- *Prime density of Euler coefficients of a unitary Hecke character.* For a unitary Hecke
+character {lean}`χ` nontrivial on $`C_K^1`, the Euler coefficients outside any finite set {lean}`S`
+have prime density $`-(m : \mathbb{C})` for some natural number $`m`. -/
 theorem exists_hasPrimeDensity_neg_natCast
     {χ : HeckeCharacter K} (hχ₀ : χ.shift = 0)
     (hχ : ∃ c : IdeleClassGroup.normOne K, χ c ≠ 1)
@@ -538,10 +548,10 @@ theorem exists_hasPrimeDensity_neg_natCast
   filter_upwards [eventually_mem_nhdsWithin] with s (hs : 1 < s)
   exact (hF_real s hs).symm
 
-/-- **Nonvanishing at `s = 1` of a partial Hecke `L`-function.** If `χ` is a unitary Hecke
-character whose square is nontrivial on `C_K¹`, then for every finite set `S` of finite places and
-every choice of uniformizers `ϖ`, the partial Euler product `L^S(s, χ)` continues holomorphically
-at `s = 1` and does not vanish at `s = 1` or at any real `s ≥ 1`. -/
+/-- *Nonvanishing at $`s = 1` of a partial Hecke $`L`-function.* If {lean}`χ` is a unitary Hecke
+character whose square is nontrivial on $`C_K^1`, then for every finite set {lean}`S` of finite
+places and every choice of uniformizers {lean}`ϖ`, the partial Euler product $`L^S(s, \chi)`
+continues holomorphically at $`s = 1` and does not vanish at $`s = 1` or at any real $`s \ge 1`. -/
 theorem exists_analyticAt_one_primeEulerProduct_ne_zero
     {χ : HeckeCharacter K} (hχ₀ : χ.shift = 0)
     (hχ₂ : ∃ c : IdeleClassGroup.normOne K, χ c ^ 2 ≠ 1)
@@ -585,7 +595,7 @@ end MainHecke
 
 end TauCeti.GlobalNumberFields.HeckeCharacter
 
-/-! ### Corollaries for `MonoidHom.IsHeckeOfType` -/
+/-! ### Corollaries for {name}`MonoidHom.IsHeckeOfType` -/
 
 namespace MonoidHom.IsHeckeOfType
 
@@ -593,9 +603,10 @@ open TauCeti TauCeti.GlobalNumberFields TauCeti.GlobalNumberFields.HeckeCharacte
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Analytic continuation at `s = 1` for `MonoidHom.IsHeckeOfType`.** If `ψ` is a nontrivial
-Hecke character of type `n`, then for every finite set `S` of finite places and every choice of
-uniformizers `ϖ`, the partial Euler product `L^S(s, ψ)` continues holomorphically at `s = 1`. -/
+/-- *Analytic continuation at $`s = 1` for {name}`MonoidHom.IsHeckeOfType`.* If {lean}`ψ` is a
+nontrivial Hecke character of type {lean}`n`, then for every finite set {lean}`S` of finite places
+and every choice of uniformizers {lean}`ϖ`, the partial Euler product $`L^S(s, \psi)` continues
+holomorphically at $`s = 1`. -/
 theorem exists_analyticAt_one_primeEulerProduct {ψ : 𝔸ᶠ[K]ˣ →* ℂˣ} {n : InfinitePlace K → ℤ}
     (hψ : ψ.IsHeckeOfType n) (hψ₁ : ψ ≠ 1)
     {ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ}
@@ -610,9 +621,9 @@ theorem exists_analyticAt_one_primeEulerProduct {ψ : 𝔸ᶠ[K]ˣ →* ℂˣ} {
     HeckeCharacter.exists_analyticAt_one_primeEulerProduct hψ.shift_toHeckeCharacter
       (hψ.exists_toHeckeCharacter_normOne_ne_one hψ₁) hϖ hS
 
-/-- **Prime density for `MonoidHom.IsHeckeOfType`.** If `ψ` is a nontrivial Hecke character of
-type `n`, then its Euler coefficients outside any finite set `S` have prime density `-(m : ℂ)` for
-some natural number `m`. -/
+/-- *Prime density for {name}`MonoidHom.IsHeckeOfType`.* If {lean}`ψ` is a nontrivial Hecke
+character of type {lean}`n`, then its Euler coefficients outside any finite set {lean}`S` have prime
+density $`-(m : \mathbb{C})` for some natural number $`m`. -/
 theorem exists_hasPrimeDensity_neg_natCast {ψ : 𝔸ᶠ[K]ˣ →* ℂˣ} {n : InfinitePlace K → ℤ}
     (hψ : ψ.IsHeckeOfType n) (hψ₁ : ψ ≠ 1)
     {ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ}
@@ -623,10 +634,10 @@ theorem exists_hasPrimeDensity_neg_natCast {ψ : 𝔸ᶠ[K]ˣ →* ℂˣ} {n : I
     HeckeCharacter.exists_hasPrimeDensity_neg_natCast hψ.shift_toHeckeCharacter
       (hψ.exists_toHeckeCharacter_normOne_ne_one hψ₁) hϖ hS
 
-/-- **Nonvanishing at `s = 1` for `MonoidHom.IsHeckeOfType`.** If `ψ` is a Hecke character of type
-`n` with `ψ ^ 2 ≠ 1`, then for every finite set `S` of finite places and every choice of
-uniformizers `ϖ`, the partial Euler product `L^S(s, ψ)` continues holomorphically at `s = 1` and
-does not vanish at `s = 1` or at any real `s ≥ 1`. -/
+/-- *Nonvanishing at $`s = 1` for {name}`MonoidHom.IsHeckeOfType`.* If {lean}`ψ` is a Hecke
+character of type {lean}`n` with $`\psi^2 \ne 1`, then for every finite set {lean}`S` of finite
+places and every choice of uniformizers {lean}`ϖ`, the partial Euler product $`L^S(s, \psi)`
+continues holomorphically at $`s = 1` and does not vanish at $`s = 1` or at any real $`s \ge 1`. -/
 theorem exists_analyticAt_one_primeEulerProduct_ne_zero {ψ : 𝔸ᶠ[K]ˣ →* ℂˣ}
     {n : InfinitePlace K → ℤ} (hψ : ψ.IsHeckeOfType n) (hψ₂ : ψ ^ 2 ≠ 1)
     {ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ}

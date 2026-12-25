@@ -12,30 +12,37 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Quadratic
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the Eisenstein integers
 
-Let `K = ℚ(ζ₃)`, so that `𝓞 K = ℤ[ζ]` for a primitive cube root of unity `ζ`. This file records
-elementary facts about `ℤ[ζ]` complementing Mathlib's `Cyclotomic.Three`:
+Let $`K = \mathbb{Q}(\zeta_3)`, so that $`\mathcal{O} K = \mathbb{Z}[\zeta]` for a primitive cube
+root of unity $`\zeta`. This file records elementary facts about $`\mathbb{Z}[\zeta]` complementing
+Mathlib's file on cyclotomic fields of conductor three:
 
-* `TauCeti.finrank_ringOfIntegers_three`: `𝓞 K` has rank `2` over `ℤ`;
-* `IsPrimitiveRoot.toInteger_sub_one_dvd_three`: `ζ - 1`, the prime above `3`, divides `3`;
-* `IsPrimitiveRoot.minpoly_toInteger_eq_X_sq_add_X_add_one`: the minimal polynomial of `ζ` over
-  `ℤ` is `X² + X + 1`, in any field of characteristic zero;
-* `IsPrimitiveRoot.trace_toInteger_of_three`, `IsPrimitiveRoot.norm_toInteger_of_three`: `ζ` has
-  trace `-1` and norm `1`;
-* `IsPrimitiveRoot.norm_intCast_add_intCast_mul_toInteger_of_three`: the norm of `a + b ζ` is
-  `a² - ab + b²`;
-* `TauCeti.exists_gal_apply_eq_sq_of_three`: complex conjugation, the automorphism of `𝓞 K`
-  corresponding to `-1 ∈ (ZMod 3)ˣ`, squares every cube root of unity;
-* `TauCeti.intCast_norm_eq_mul_of_three`, `TauCeti.apply_apply_eq_self_of_three`: a ring
-  endomorphism `σ` of `𝓞 K` squaring the cube roots of unity satisfies `N(x) = x σ(x)` and is an
-  involution.
+* {forward}`TauCeti.finrank_ringOfIntegers_three`: $`\mathcal{O} K` has rank $`2` over
+  $`\mathbb{Z}`;
+* {forward}`IsPrimitiveRoot.toInteger_sub_one_dvd_three`: $`\zeta - 1`, the prime above $`3`,
+  divides $`3`;
+* {forward}`IsPrimitiveRoot.minpoly_toInteger_eq_X_sq_add_X_add_one`: the minimal polynomial of
+  $`\zeta` over $`\mathbb{Z}` is $`X^2 + X + 1`, in any field of characteristic zero;
+* {forward}`IsPrimitiveRoot.trace_toInteger_of_three`,
+  {forward}`IsPrimitiveRoot.norm_toInteger_of_three`: $`\zeta` has trace $`-1` and norm $`1`;
+* {forward}`IsPrimitiveRoot.norm_intCast_add_intCast_mul_toInteger_of_three`: the norm of
+  $`a + b \zeta` is $`a^2 - ab + b^2`;
+* {forward}`TauCeti.exists_gal_apply_eq_sq_of_three`: complex conjugation, the automorphism of
+  $`\mathcal{O} K` corresponding to {lean}`(-1 : (ZMod 3)ˣ)`, squares every cube root of unity;
+* {forward}`TauCeti.intCast_norm_eq_mul_of_three`, {forward}`TauCeti.apply_apply_eq_self_of_three`:
+  a ring endomorphism $`\sigma` of $`\mathcal{O} K` squaring the cube roots of unity satisfies
+  $`N(x) = x \sigma(x)` and is an involution.
 
-That `(ζ - 1) ^ 2` divides `3` is the case `p = 3` of
-`IsPrimitiveRoot.associated_sub_one_pow_prime`, and that every unit of `ℤ[ζ]` has norm `1` is the
-case of the totally complex field `K` of `Units.norm_eq_one_of_isTotallyPositive`.
+That $`(\zeta - 1)^2` divides $`3` is the case $`p = 3` of
+{name}`IsPrimitiveRoot.associated_sub_one_pow_prime`, and that every unit of $`\mathbb{Z}[\zeta]`
+has norm $`1` is the case of the totally complex field $`K` of
+{name (scope := "TauCeti.NumberTheory.NumberField.TotallyPositive")}`Units.norm_eq_one_of_isTotallyPositive`.
 -/
 
 public section
@@ -44,7 +51,7 @@ open NumberField Polynomial
 
 namespace TauCeti
 
-/-- The ring of integers of the third cyclotomic field has rank `2` over `ℤ`. -/
+/-- The ring of integers of the third cyclotomic field has rank $`2` over $`\mathbb{Z}`. -/
 theorem finrank_ringOfIntegers_three {K : Type*} [Field K] [CharZero K]
     [IsCyclotomicExtension {3} ℚ K] : Module.finrank ℤ (𝓞 K) = 2 := by
   rw [IsCyclotomicExtension.Rat.finrank_ringOfIntegers 3 K, Nat.totient_prime Nat.prime_three]
@@ -55,21 +62,22 @@ namespace IsPrimitiveRoot
 
 variable {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- `ζ - 1`, the prime above `3`, divides `3` in `𝓞 K`: its square is associated to `3`
-(`IsPrimitiveRoot.associated_sub_one_pow_prime`). -/
+/-- $`\zeta - 1`, the prime above $`3`, divides $`3` in {lean}`𝓞 K`: its square is associated to
+$`3` ({name}`IsPrimitiveRoot.associated_sub_one_pow_prime`). -/
 theorem toInteger_sub_one_dvd_three : hζ.toInteger - 1 ∣ (3 : 𝓞 K) := by
   have hsq : (hζ.toInteger - 1) ^ 2 ∣ (3 : 𝓞 K) := by
     simpa using hζ.toInteger_isPrimitiveRoot.associated_sub_one_pow_prime.dvd
   exact (dvd_pow_self _ two_ne_zero).trans hsq
 
-/-- The minimal polynomial over `ℤ` of a primitive cube root of unity `ζ ∈ 𝓞 K` is
-`X² + X + 1`, for any field `K` of characteristic zero. -/
+/-- The minimal polynomial over $`\mathbb{Z}` of a primitive cube root of unity
+$`\zeta \in \mathcal{O} K` is $`X^2 + X + 1`, for any field {lean}`K` of characteristic zero. -/
 theorem minpoly_toInteger_eq_X_sq_add_X_add_one [CharZero K] :
     minpoly ℤ hζ.toInteger = X ^ 2 + X + 1 := by
   rw [← RingOfIntegers.minpoly_coe, coe_toInteger, ← cyclotomic_eq_minpoly hζ (by norm_num),
     cyclotomic_three]
 
-/-- The trace of `ζ` over `ℤ` is `-1`, read off from its minimal polynomial `X² + X + 1`. -/
+/-- The trace of {lean}`ζ` over $`\mathbb{Z}` is $`-1`, read off from its minimal polynomial
+$`X^2 + X + 1`. -/
 @[simp]
 theorem trace_toInteger_of_three [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     Algebra.trace ℤ (𝓞 K) hζ.toInteger = -1 := by
@@ -79,7 +87,8 @@ theorem trace_toInteger_of_three [NumberField K] [IsCyclotomicExtension {3} ℚ 
     minpoly_toInteger_eq_X_sq_add_X_add_one, nextCoeff_of_natDegree_pos (by lia), hdeg]
   simp [coeff_one]
 
-/-- The norm of `ζ` over `ℤ` is `1`, read off from its minimal polynomial `X² + X + 1`. -/
+/-- The norm of {lean}`ζ` over $`\mathbb{Z}` is $`1`, read off from its minimal polynomial
+$`X^2 + X + 1`. -/
 @[simp]
 theorem norm_toInteger_of_three [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     Algebra.norm ℤ hζ.toInteger = 1 := by
@@ -88,7 +97,7 @@ theorem norm_toInteger_of_three [NumberField K] [IsCyclotomicExtension {3} ℚ K
     Nat.totient_prime Nat.prime_three]
   simp
 
-/-- The norm of `a + b ζ` in `𝓞 K = ℤ[ζ]` is `a² - ab + b²`. -/
+/-- The norm of $`a + b \zeta` in $`\mathcal{O} K = \mathbb{Z}[\zeta]` is $`a^2 - ab + b^2`. -/
 @[simp]
 theorem norm_intCast_add_intCast_mul_toInteger_of_three [NumberField K]
     [IsCyclotomicExtension {3} ℚ K] (a b : ℤ) :
@@ -107,8 +116,8 @@ open IsCyclotomicExtension.Rat
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
-/-- Complex conjugation of `𝓞 K = ℤ[ζ]`, the automorphism corresponding to `-1 ∈ (ZMod 3)ˣ`,
-squares every cube root of unity. -/
+/-- Complex conjugation of $`\mathcal{O} K = \mathbb{Z}[\zeta]`, the automorphism corresponding to
+{lean}`(-1 : (ZMod 3)ˣ)`, squares every cube root of unity. -/
 theorem exists_gal_apply_eq_sq_of_three :
     ∃ σ : Gal(K/ℚ), galEquivZMod 3 K σ = -1 ∧
       ∀ x : 𝓞 K, x ^ 3 = 1 →
@@ -121,7 +130,8 @@ theorem exists_gal_apply_eq_sq_of_three :
 
 variable {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}
 
-/-- If `σ` squares the cube roots of unity of `𝓞 K = ℤ[ζ]`, then the norm of `x` is `x σ(x)`. -/
+/-- If {lean}`σ` squares the cube roots of unity of $`\mathcal{O} K = \mathbb{Z}[\zeta]`, then the
+norm of {lean}`x` is $`x \sigma(x)`. -/
 theorem intCast_norm_eq_mul_of_three (hσ : ∀ x : 𝓞 K, x ^ 3 = 1 → σ x = x ^ 2) (x : 𝓞 K) :
     (Algebra.norm ℤ x : 𝓞 K) = x * σ x := by
   have hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K
@@ -132,8 +142,8 @@ theorem intCast_norm_eq_mul_of_three (hσ : ∀ x : 𝓞 K, x ^ 3 = 1 → σ x =
   push_cast
   linear_combination (-(a : 𝓞 K) * b) * hω - (b : 𝓞 K) ^ 2 * hζ.toInteger_cube_eq_one
 
-/-- Any ring-homomorphism-like map `σ` of `𝓞 K = ℤ[ζ]` that squares the cube roots of unity is an
-involution. -/
+/-- Any ring-homomorphism-like map {lean}`σ` of $`\mathcal{O} K = \mathbb{Z}[\zeta]` that squares
+the cube roots of unity is an involution. -/
 theorem apply_apply_eq_self_of_three (hσ : ∀ x : 𝓞 K, x ^ 3 = 1 → σ x = x ^ 2) (x : 𝓞 K) :
     σ (σ x) = x := by
   have hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K

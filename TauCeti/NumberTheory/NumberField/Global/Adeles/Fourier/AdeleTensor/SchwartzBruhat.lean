@@ -9,88 +9,127 @@ public import TauCeti.LinearAlgebra.BilinearForm.Dual.BaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AdeleTensor.Haar
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwartz–Bruhat functions on an adelic vector space and Fourier inversion
 
-Let `K` be a number field with adele ring `𝔸` and standard character `ψ` (`adeleAddChar K`), and
-let `V` be a finite-dimensional `K`-vector space with `V_𝔸 = 𝔸 ⊗[K] V`. This file defines the
-**Schwartz–Bruhat space** `S(V_𝔸)` (`adeleTensorSchwartzBruhat K V`) as the functions on `V_𝔸`
-whose reading in the coordinates of `Module.finBasis K V` lies in `S(𝔸^n)`
-(`adelePiSchwartzBruhat`). Since `S(𝔸^n)` is stable under `𝔸`-linear isomorphisms
-(`comp_linearEquiv_mem_adelePiSchwartzBruhat`), the coordinates of any basis can be used instead
-(`mem_adeleTensorSchwartzBruhat_iff`): the space does not depend on the basis, reading functions
-in the coordinates of a basis is a linear isomorphism `S(V_𝔸) ≃ S(𝔸^ι)`
-(`adeleTensorSchwartzBruhatEquivPi`), and composing with an `𝔸`-linear isomorphism `V_𝔸 ≃ W_𝔸`
-carries `S(W_𝔸)` onto `S(V_𝔸)` (`comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff`). More
-generally `S(V_𝔸)` pulls back into `S(W_𝔸)` along every `𝔸`-linear map `W_𝔸 → V_𝔸` with an
-`𝔸`-linear left inverse (`comp_linearMap_mem_adeleTensorSchwartzBruhat`, from
-`comp_linearMap_mem_adelePiSchwartzBruhat`), for instance along the base change of an injective
-`K`-linear map `W → V` (`comp_baseChange_mem_adeleTensorSchwartzBruhat`). In particular the
-restriction of `f ∈ S(V_𝔸)` to `W_𝔸` for a subspace `W ⊆ V` lies in `S(W_𝔸)`
-(`comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`).
+Let $`K` be a number field with adele ring $`\mathbb{A}` and standard character $`\psi`
+($`\operatorname{adeleAddChar}(K)`), and let $`V` be a finite-dimensional $`K`-vector space with
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V`. This file defines the *Schwartz–Bruhat space*
+$`S(V_{\mathbb{A}})` ({forward}`TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat` of $`K` and
+$`V`) as the functions on $`V_{\mathbb{A}}` whose reading in the coordinates of the basis
+{name}`Module.finBasis` of $`V` over $`K` lies in $`S(\mathbb{A}^n)`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adelePiSchwartzBruhat`). Since $`S(\mathbb{A}^n)`
+is stable under $`\mathbb{A}`-linear isomorphisms
+({name (full := TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adelePiSchwartzBruhat)}`comp_linearEquiv_mem_adelePiSchwartzBruhat`),
+the coordinates of any basis can be used instead
+({forward (full := TauCeti.GlobalNumberFields.mem_adeleTensorSchwartzBruhat_iff)}`mem_adeleTensorSchwartzBruhat_iff`):
+the space does not depend on the basis, reading functions in the coordinates of a basis is a linear
+isomorphism $`S(V_{\mathbb{A}}) \simeq S(\mathbb{A}^{\iota})`
+({forward (full := TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhatEquivPi)}`adeleTensorSchwartzBruhatEquivPi`),
+and composing with an $`\mathbb{A}`-linear isomorphism $`V_{\mathbb{A}} \simeq W_{\mathbb{A}}`
+carries $`S(W_{\mathbb{A}})` onto $`S(V_{\mathbb{A}})`
+({forward (full := TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff)}`comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff`).
+More generally $`S(V_{\mathbb{A}})` pulls back into $`S(W_{\mathbb{A}})` along every
+$`\mathbb{A}`-linear map $`W_{\mathbb{A}} \to V_{\mathbb{A}}` with an $`\mathbb{A}`-linear left
+inverse
+({forward (full := TauCeti.GlobalNumberFields.comp_linearMap_mem_adeleTensorSchwartzBruhat)}`comp_linearMap_mem_adeleTensorSchwartzBruhat`,
+from
+{name (full := TauCeti.GlobalNumberFields.comp_linearMap_mem_adelePiSchwartzBruhat)}`comp_linearMap_mem_adelePiSchwartzBruhat`),
+for instance along the base change of an injective $`K`-linear map $`W \to V`
+({forward (full := TauCeti.GlobalNumberFields.comp_baseChange_mem_adeleTensorSchwartzBruhat)}`comp_baseChange_mem_adeleTensorSchwartzBruhat`).
+In particular the restriction of $`f \in S(V_{\mathbb{A}})` to $`W_{\mathbb{A}}` for a subspace
+$`W \subseteq V` lies in $`S(W_{\mathbb{A}})`
+({forward (full := TauCeti.GlobalNumberFields.comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat)}`comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`).
 
-For a nondegenerate bilinear form `B` on `V`, the transform for the pairing `ψ (B_𝔸 (·, ·))` and the
-self-dual measure `dx = adeleTensorSelfDualHaar K V` is Mathlib's
+For a nondegenerate bilinear form $`B` on $`V`, the transform for the pairing
+$`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the self-dual measure $`dx` =
+{name (full := TauCeti.GlobalNumberFields.adeleTensorSelfDualHaar)}`adeleTensorSelfDualHaar` of $`K`
+and $`V` is Mathlib's
 
-`f̂ (y) = VectorFourier.fourierIntegral ψ dx B_𝔸 f y = ∫ ψ (-B_𝔸 x y) f x dx`.
+$`\hat{f}(y) = \int \psi(-B_{\mathbb{A}}(x, y)) f(x) \, dx` ({name}`VectorFourier.fourierIntegral`
+applied to $`\psi`, $`dx`, $`B_{\mathbb{A}}`, $`f` and $`y`).
 
-For a basis `b` and its `B`-dual basis `c`, `B_𝔸 x y = ∑ᵢ xᵢ yᵢ` with `xᵢ` the coordinates of `x`
-in `c` and `yᵢ` those of `y` in `b`, and `dx` is the product of the self-dual measures in the
-coordinates of `c`. So `f̂` read in the coordinates of `b` is the transform `adelePiFourier` of `f`
-read in the coordinates of `c` (`fourierIntegral_baseChange_eq_adelePiFourier`). Hence `f̂` lies in
-`S(V_𝔸)` (`fourierIntegral_mem_adeleTensorSchwartzBruhat`). Every basis `c` is the `B`-dual basis of
-its `B.flip`-dual basis `b`, and `b` is the `B`-dual basis of its `B.flip`-dual basis `b'`; applying
-this twice and the inversion formula `adelePiFourier_adelePiFourier` on `S(𝔸^n)` gives
-`f̂̂ (x) = f (-τ x)` on all of `S(V_𝔸)`, where `B (τ x) y = B y x`
-(`fourierIntegral_fourierIntegral_baseChange_of_transpose`).
+For a basis $`b` and its $`B`-dual basis $`c`, $`B_{\mathbb{A}}(x, y) = \sum_i x_i y_i` with $`x_i`
+the coordinates of $`x` in $`c` and $`y_i` those of $`y` in $`b`, and $`dx` is the product of the
+self-dual measures in the coordinates of $`c`. So $`\hat{f}` read in the coordinates of $`b` is the
+transform {forward_lean (ns := TauCeti.GlobalNumberFields)}`adelePiFourier` of $`f` read in the
+coordinates of $`c`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_baseChange_eq_adelePiFourier)}`fourierIntegral_baseChange_eq_adelePiFourier`).
+Hence $`\hat{f}` lies in $`S(V_{\mathbb{A}})`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_mem_adeleTensorSchwartzBruhat)}`fourierIntegral_mem_adeleTensorSchwartzBruhat`).
+Every basis $`c` is the $`B`-dual basis of its {name}`LinearMap.flip` of $`B`-dual basis $`b`, and
+$`b` is the $`B`-dual basis of its {name}`LinearMap.flip` of $`B`-dual basis $`b'`; applying this
+twice and the inversion formula
+{name (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiFourier)}`adelePiFourier_adelePiFourier`
+on $`S(\mathbb{A}^n)` gives $`\hat{\hat{f}}(x) = f(-\tau(x))` on all of $`S(V_{\mathbb{A}})`, where
+$`B(\tau(x), y) = B(y, x)`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_baseChange_of_transpose)}`fourierIntegral_fourierIntegral_baseChange_of_transpose`).
 
-Products `x ↦ ∏ᵢ gᵢ (xᵢ)` of functions `gᵢ ∈ S(𝔸)` in the coordinates of a basis lie in `S(V_𝔸)`
-(`prod_baseChange_mem_adeleTensorSchwartzBruhat`, from `prod_mem_adelePiSchwartzBruhat`), so
-inversion holds for them (`fourierIntegral_fourierIntegral_prod_baseChange_of_transpose`).
+Products $`x \mapsto \prod_i g_i(x_i)` of functions $`g_i \in S(\mathbb{A})` in the coordinates of a
+basis lie in $`S(V_{\mathbb{A}})`
+({forward (full := TauCeti.GlobalNumberFields.prod_baseChange_mem_adeleTensorSchwartzBruhat)}`prod_baseChange_mem_adeleTensorSchwartzBruhat`,
+from
+{name (full := TauCeti.GlobalNumberFields.prod_mem_adelePiSchwartzBruhat)}`prod_mem_adelePiSchwartzBruhat`),
+so inversion holds for them
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_prod_baseChange_of_transpose)}`fourierIntegral_fourierIntegral_prod_baseChange_of_transpose`).
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat`: the Schwartz–Bruhat space `S(V_𝔸)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat`: the Schwartz–Bruhat space
+  $`S(V_{\mathbb{A}})`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.mem_adeleTensorSchwartzBruhat_iff`: membership in `S(V_𝔸)` in the
-  coordinates of any basis of `V`.
-* `TauCeti.GlobalNumberFields.prod_baseChange_mem_adeleTensorSchwartzBruhat`: for `gᵢ ∈ S(𝔸)` and
-  a basis of `V`, the product `x ↦ ∏ᵢ gᵢ (xᵢ)` in its coordinates lies in `S(V_𝔸)`.
-* `TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhatEquivPi`,
-  `TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat_eq_map`: `S(V_𝔸) ≃ S(𝔸^ι)` in the
-  coordinates of a basis of `V`, and `S(V_𝔸)` as the image of `S(𝔸^ι)`.
-* `TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff`: `S(V_𝔸)` is
-  carried to `S(W_𝔸)` by `𝔸`-linear isomorphisms `V_𝔸 ≃ W_𝔸`.
-* `TauCeti.GlobalNumberFields.comp_linearMap_mem_adeleTensorSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.comp_baseChange_mem_adeleTensorSchwartzBruhat`: `S(V_𝔸)` pulls back
-  into `S(W_𝔸)` along `𝔸`-linear split injections `W_𝔸 → V_𝔸` and along base changes of injective
-  `K`-linear maps `W → V`.
-* `TauCeti.GlobalNumberFields.comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`: restriction
-  to `W_𝔸` for a subspace `W ⊆ V` preserves the Schwartz–Bruhat class.
-* `TauCeti.GlobalNumberFields.continuous_of_mem_adeleTensorSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.integrable_of_mem_adeleTensorSchwartzBruhat`: functions in `S(V_𝔸)`
-  are continuous and integrable for the self-dual measure.
-* `TauCeti.GlobalNumberFields.integrable_comp_equivFun_symm_iff`: integrability for the self-dual
-  measure in the coordinates of any basis of `V`.
-* `TauCeti.GlobalNumberFields.fourierIntegral_baseChange_eq_adelePiFourier`: the transform in the
-  coordinates of a basis and its `B`-dual basis.
-* `TauCeti.GlobalNumberFields.fourierIntegral_mem_adeleTensorSchwartzBruhat`: the transform
-  preserves `S(V_𝔸)`.
-* `TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_baseChange_of_transpose`:
-  `f̂̂ (x) = f (-τ x)` on `S(V_𝔸)`, with the symmetric and alternating cases `..._of_isSymm` and
-  `..._of_isAlt`.
-* `TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_prod_baseChange_of_transpose`:
-  `f̂̂ (x) = f (-τ x)` for a product `f` of adelic Schwartz–Bruhat functions in the coordinates of
-  any basis, with the symmetric and alternating cases `..._of_isSymm` and `..._of_isAlt`.
+* {forward}`TauCeti.GlobalNumberFields.mem_adeleTensorSchwartzBruhat_iff`: membership in
+  $`S(V_{\mathbb{A}})` in the coordinates of any basis of $`V`.
+* {forward}`TauCeti.GlobalNumberFields.prod_baseChange_mem_adeleTensorSchwartzBruhat`: for
+  $`g_i \in S(\mathbb{A})` and a basis of $`V`, the product $`x \mapsto \prod_i g_i(x_i)` in its
+  coordinates lies in $`S(V_{\mathbb{A}})`.
+* {forward}`TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhatEquivPi`,
+  {forward}`TauCeti.GlobalNumberFields.adeleTensorSchwartzBruhat_eq_map`:
+  $`S(V_{\mathbb{A}}) \simeq S(\mathbb{A}^{\iota})` in the coordinates of a basis of $`V`, and
+  $`S(V_{\mathbb{A}})` as the image of $`S(\mathbb{A}^{\iota})`.
+* {forward}`TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff`:
+  $`S(V_{\mathbb{A}})` is carried to $`S(W_{\mathbb{A}})` by $`\mathbb{A}`-linear isomorphisms
+  $`V_{\mathbb{A}} \simeq W_{\mathbb{A}}`.
+* {forward}`TauCeti.GlobalNumberFields.comp_linearMap_mem_adeleTensorSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.comp_baseChange_mem_adeleTensorSchwartzBruhat`:
+  $`S(V_{\mathbb{A}})` pulls back into $`S(W_{\mathbb{A}})` along $`\mathbb{A}`-linear split
+  injections $`W_{\mathbb{A}} \to V_{\mathbb{A}}` and along base changes of injective $`K`-linear
+  maps $`W \to V`.
+* {forward}`TauCeti.GlobalNumberFields.comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`:
+  restriction to $`W_{\mathbb{A}}` for a subspace $`W \subseteq V` preserves the Schwartz–Bruhat
+  class.
+* {forward}`TauCeti.GlobalNumberFields.continuous_of_mem_adeleTensorSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.integrable_of_mem_adeleTensorSchwartzBruhat`: functions in
+  $`S(V_{\mathbb{A}})` are continuous and integrable for the self-dual measure.
+* {forward}`TauCeti.GlobalNumberFields.integrable_comp_equivFun_symm_iff`: integrability for the
+  self-dual measure in the coordinates of any basis of $`V`.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_baseChange_eq_adelePiFourier`: the transform
+  in the coordinates of a basis and its $`B`-dual basis.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_mem_adeleTensorSchwartzBruhat`: the transform
+  preserves $`S(V_{\mathbb{A}})`.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_baseChange_of_transpose`:
+  $`\hat{\hat{f}}(x) = f(-\tau(x))` on $`S(V_{\mathbb{A}})`, with the symmetric and alternating
+  cases {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_baseChange_of_isSymm`
+  and {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_baseChange_of_isAlt`.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_prod_baseChange_of_transpose`:
+  $`\hat{\hat{f}}(x) = f(-\tau(x))` for a product $`f` of adelic Schwartz–Bruhat functions in the
+  coordinates of any basis, with the special cases
+  {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_prod_baseChange_of_isSymm`
+  (symmetric) and
+  {forward}`TauCeti.GlobalNumberFields.fourierIntegral_fourierIntegral_prod_baseChange_of_isAlt`
+  (alternating).
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -106,15 +145,17 @@ variable {K : Type*} [Field K] [NumberField K]
   {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V] {ι : Type*} [Fintype ι]
 
 variable (K V) in
-/-- **The Schwartz–Bruhat space `S(V_𝔸)`** of `V_𝔸 = 𝔸 ⊗[K] V`: the functions whose reading in the
-coordinates of `Module.finBasis K V` lies in `S(𝔸^n)`. The coordinates of any other basis give the
-same space (`mem_adeleTensorSchwartzBruhat_iff`). -/
+/-- *The Schwartz–Bruhat space $`S(V_{\mathbb{A}})`* of
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V`: the functions whose reading in the coordinates of
+{lean}`Module.finBasis K V` lies in $`S(\mathbb{A}^n)`. The coordinates of any other basis give the
+same space ({forward}`mem_adeleTensorSchwartzBruhat_iff`). -/
 def adeleTensorSchwartzBruhat : Submodule ℂ (𝔸[K] ⊗[K] V → ℂ) :=
   (adelePiSchwartzBruhat K (Fin (finrank K V))).comap
     (LinearMap.funLeft ℂ ℂ ((Module.finBasis K V).baseChange 𝔸[K]).equivFun.symm)
 
-/-- **`S(V_𝔸)` does not depend on the basis**: `f ∈ S(V_𝔸)` exactly when `f` read in the coordinates
-of the basis `b.baseChange 𝔸[K]`, with vectors `1 ⊗ b i`, lies in `S(𝔸^ι)`. -/
+/-- *$`S(V_{\mathbb{A}})` does not depend on the basis*: $`f \in S(V_{\mathbb{A}})` exactly when
+{lean}`f` read in the coordinates of the basis {lean}`b.baseChange 𝔸[K]`, with vectors
+$`1 \otimes b i`, lies in $`S(\mathbb{A}^{\iota})`. -/
 theorem mem_adeleTensorSchwartzBruhat_iff (b : Basis ι K V) {f : 𝔸[K] ⊗[K] V → ℂ} :
     f ∈ adeleTensorSchwartzBruhat K V ↔
       f ∘ (b.baseChange 𝔸[K]).equivFun.symm ∈ adelePiSchwartzBruhat K ι := by
@@ -130,9 +171,9 @@ theorem mem_adeleTensorSchwartzBruhat_iff (b : Basis ι K V) {f : 𝔸[K] ⊗[K]
     simp only [LinearMap.funLeft_apply, comp_apply, T, LinearEquiv.symm_trans_apply,
       LinearEquiv.symm_symm, LinearEquiv.symm_apply_apply]
 
-/-- **Coordinate products are Schwartz–Bruhat**: for a basis `c` of `V` and `gᵢ ∈ S(𝔸)`, the
-function `x ↦ ∏ᵢ gᵢ (xᵢ)`, with `xᵢ` the coordinates of `x` in `c.baseChange 𝔸[K]`, lies in
-`S(V_𝔸)`. -/
+/-- *Coordinate products are Schwartz–Bruhat*: for a basis {lean}`c` of {lean}`V` and
+$`g_i \in S(\mathbb{A})`, the function $`x \mapsto \prod_i g_i(x_i)`, with $`x_i` the coordinates of
+$`x` in {lean}`c.baseChange 𝔸[K]`, lies in $`S(V_{\mathbb{A}})`. -/
 theorem prod_baseChange_mem_adeleTensorSchwartzBruhat (c : Basis ι K V) {g : ι → 𝔸[K] → ℂ}
     (hg : ∀ i, g i ∈ adeleSchwartzBruhat K) :
     (fun x ↦ ∏ i, g i ((c.baseChange 𝔸[K]).equivFun x i)) ∈ adeleTensorSchwartzBruhat K V := by
@@ -143,8 +184,9 @@ theorem prod_baseChange_mem_adeleTensorSchwartzBruhat (c : Basis ι K V) {g : ι
 
 section Coordinates
 
-/-- **`S(V_𝔸)` as a pullback in coordinates**: for a basis `b` of `V`, `S(V_𝔸)` is the preimage of
-`S(𝔸_K^ι)` under `f ↦ f ∘ (b.baseChange 𝔸).equivFun.symm`. -/
+/-- *$`S(V_{\mathbb{A}})` as a pullback in coordinates*: for a basis {lean}`b` of {lean}`V`,
+$`S(V_{\mathbb{A}})` is the preimage of $`S(\mathbb{A}_K^{\iota})` under
+{lean}`fun f : 𝔸[K] ⊗[K] V → ℂ ↦ f ∘ (b.baseChange 𝔸[K]).equivFun.symm`. -/
 private theorem adeleTensorSchwartzBruhat_eq_comap (b : Basis ι K V) :
     adeleTensorSchwartzBruhat K V = (adelePiSchwartzBruhat K ι).comap
       (LinearEquiv.funCongrLeft ℂ ℂ (b.baseChange 𝔸[K]).equivFun.symm.toEquiv : _ →ₗ[ℂ] _) :=
@@ -153,8 +195,9 @@ private theorem adeleTensorSchwartzBruhat_eq_comap (b : Basis ι K V) :
     -- `LinearMap.funLeft ℂ ℂ e f` is `f ∘ e` by definition.
     exact mem_adeleTensorSchwartzBruhat_iff b
 
-/-- A Schwartz–Bruhat function on `𝔸_K^ι` read in the coordinates of a basis `b` of `V`, that is
-composed with `(b.baseChange 𝔸).equivFun`, lies in `S(V_𝔸)`. -/
+/-- A Schwartz–Bruhat function on $`\mathbb{A}_K^{\iota}` read in the coordinates of a basis
+{lean}`b` of {lean}`V`, that is composed with {lean}`(b.baseChange 𝔸[K]).equivFun`, lies in
+$`S(V_{\mathbb{A}})`. -/
 theorem comp_baseChange_equivFun_mem_adeleTensorSchwartzBruhat (b : Basis ι K V)
     {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K ι) :
     f ∘ (b.baseChange 𝔸[K]).equivFun ∈ adeleTensorSchwartzBruhat K V := by
@@ -163,8 +206,9 @@ theorem comp_baseChange_equivFun_mem_adeleTensorSchwartzBruhat (b : Basis ι K V
   funext x
   simp only [comp_apply, LinearEquiv.apply_symm_apply]
 
-/-- **`S(V_𝔸)` in coordinates**: for a basis `b` of `V`, `S(V_𝔸)` is the image of `S(𝔸_K^ι)`
-under `f ↦ f ∘ (b.baseChange 𝔸).equivFun`. -/
+/-- *$`S(V_{\mathbb{A}})` in coordinates*: for a basis {lean}`b` of {lean}`V`, $`S(V_{\mathbb{A}})`
+is the image of $`S(\mathbb{A}_K^{\iota})` under
+{lean}`fun f : (ι → 𝔸[K]) → ℂ ↦ f ∘ (b.baseChange 𝔸[K]).equivFun`. -/
 theorem adeleTensorSchwartzBruhat_eq_map (b : Basis ι K V) :
     adeleTensorSchwartzBruhat K V = (adelePiSchwartzBruhat K ι).map
       (LinearMap.funLeft ℂ ℂ (b.baseChange 𝔸[K]).equivFun) := by
@@ -175,9 +219,10 @@ theorem adeleTensorSchwartzBruhat_eq_map (b : Basis ι K V) :
   rfl
 
 variable (V) in
-/-- **`S(V_𝔸) ≃ S(𝔸_K^ι)` in coordinates**: for a basis `b` of `V`, reading functions in the
-coordinates of `b.baseChange 𝔸`, `f ↦ f ∘ (b.baseChange 𝔸).equivFun.symm`, is a linear isomorphism
-from `S(V_𝔸)` onto `S(𝔸_K^ι)`. -/
+/-- *$`S(V_{\mathbb{A}}) \simeq S(\mathbb{A}_K^{\iota})` in coordinates*: for a basis {lean}`b` of
+{lean}`V`, reading functions in the coordinates of {lean}`b.baseChange 𝔸[K]`,
+{lean}`fun f : 𝔸[K] ⊗[K] V → ℂ ↦ f ∘ (b.baseChange 𝔸[K]).equivFun.symm`, is a linear isomorphism
+from $`S(V_{\mathbb{A}})` onto $`S(\mathbb{A}_K^{\iota})`. -/
 def adeleTensorSchwartzBruhatEquivPi (b : Basis ι K V) :
     adeleTensorSchwartzBruhat K V ≃ₗ[ℂ] adelePiSchwartzBruhat K ι :=
   (LinearEquiv.funCongrLeft ℂ ℂ (b.baseChange 𝔸[K]).equivFun.symm.toEquiv).ofSubmodules _ _ <| by
@@ -204,8 +249,9 @@ section Pullback
 
 variable {W : Type*} [AddCommGroup W] [Module K W] [FiniteDimensional K W]
 
-/-- **`S(V_𝔸)` pulls back along split injections**: for `𝔸`-linear maps `g : W_𝔸 → V_𝔸` and
-`l : V_𝔸 → W_𝔸` with `l ∘ g = id` and `f ∈ S(V_𝔸)`, `f ∘ g ∈ S(W_𝔸)`. -/
+/-- *$`S(V_{\mathbb{A}})` pulls back along split injections*: for $`\mathbb{A}`-linear maps
+$`g : W_{\mathbb{A}} \to V_{\mathbb{A}}` and $`l : V_{\mathbb{A}} \to W_{\mathbb{A}}` with
+$`l \circ g = id` and $`f \in S(V_{\mathbb{A}})`, $`f \circ g \in S(W_{\mathbb{A}})`. -/
 theorem comp_linearMap_mem_adeleTensorSchwartzBruhat
     (g : (𝔸[K] ⊗[K] W) →ₗ[𝔸[K]] (𝔸[K] ⊗[K] V)) (l : (𝔸[K] ⊗[K] V) →ₗ[𝔸[K]] (𝔸[K] ⊗[K] W))
     (hlg : LeftInverse l g) {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V) :
@@ -219,9 +265,10 @@ theorem comp_linearMap_mem_adeleTensorSchwartzBruhat
   funext x
   simp
 
-/-- **`S(V_𝔸)` is stable under `𝔸`-linear isomorphisms**: for `g : V_𝔸 ≃ W_𝔸`, `f ∘ g ∈ S(V_𝔸)`
-exactly when `f ∈ S(W_𝔸)`. In particular `S(V_𝔸)` is stable under every `𝔸`-linear automorphism
-of `V_𝔸`. -/
+/-- *$`S(V_{\mathbb{A}})` is stable under $`\mathbb{A}`-linear isomorphisms*: for
+$`g : V_{\mathbb{A}} \simeq W_{\mathbb{A}}`, $`f \circ g \in S(V_{\mathbb{A}})` exactly when
+$`f \in S(W_{\mathbb{A}})`. In particular $`S(V_{\mathbb{A}})` is stable under every
+$`\mathbb{A}`-linear automorphism of $`V_{\mathbb{A}}`. -/
 theorem comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff
     (g : (𝔸[K] ⊗[K] V) ≃ₗ[𝔸[K]] (𝔸[K] ⊗[K] W)) {f : 𝔸[K] ⊗[K] W → ℂ} :
     f ∘ g ∈ adeleTensorSchwartzBruhat K V ↔ f ∈ adeleTensorSchwartzBruhat K W := by
@@ -232,8 +279,9 @@ theorem comp_linearEquiv_mem_adeleTensorSchwartzBruhat_iff
   funext x
   simp
 
-/-- **Pullback of `S(V_𝔸)` along an injective `K`-linear map**: for `u : W → V` injective and
-`f ∈ S(V_𝔸)`, `f ∘ u_𝔸 ∈ S(W_𝔸)`, where `u_𝔸 = u.baseChange 𝔸`. -/
+/-- *Pullback of $`S(V_{\mathbb{A}})` along an injective {lean}`K`-linear map*: for $`u : W \to V`
+injective and $`f \in S(V_{\mathbb{A}})`, $`f \circ u_{\mathbb{A}} \in S(W_{\mathbb{A}})`, where
+$`u_{\mathbb{A}}` = {lean}`u.baseChange 𝔸[K]`. -/
 theorem comp_baseChange_mem_adeleTensorSchwartzBruhat {u : W →ₗ[K] V} (hu : Injective u)
     {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V) :
     f ∘ u.baseChange 𝔸[K] ∈ adeleTensorSchwartzBruhat K W := by
@@ -242,9 +290,10 @@ theorem comp_baseChange_mem_adeleTensorSchwartzBruhat {u : W →ₗ[K] V} (hu : 
 
 end Pullback
 
-/-- **Restriction to a subspace**: for a subspace `W` of `V` and `f ∈ S(V_𝔸)`, the restriction of
-`f` to `W_𝔸`, that is `f` composed with the base change `W_𝔸 → V_𝔸` of the inclusion, lies in
-`S(W_𝔸)`. -/
+/-- *Restriction to a subspace*: for a subspace {lean}`W` of {lean}`V` and
+$`f \in S(V_{\mathbb{A}})`, the restriction of {lean}`f` to $`W_{\mathbb{A}}`, that is {lean}`f`
+composed with the base change $`W_{\mathbb{A}} \to V_{\mathbb{A}}` of the inclusion, lies in
+$`S(W_{\mathbb{A}})`. -/
 theorem comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat (W : Submodule K V)
     {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V) :
     f ∘ W.subtype.baseChange 𝔸[K] ∈ adeleTensorSchwartzBruhat K W :=
@@ -252,7 +301,7 @@ theorem comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat (W : Submodule K V
 
 variable [TopologicalSpace (𝔸[K] ⊗[K] V)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] V)]
 
-/-- Schwartz–Bruhat functions on `V_𝔸` are continuous. -/
+/-- Schwartz–Bruhat functions on $`V_{\mathbb{A}}` are continuous. -/
 theorem continuous_of_mem_adeleTensorSchwartzBruhat {f : 𝔸[K] ⊗[K] V → ℂ}
     (hf : f ∈ adeleTensorSchwartzBruhat K V) : Continuous f := by
   set b := Module.finBasis K V
@@ -265,9 +314,10 @@ theorem continuous_of_mem_adeleTensorSchwartzBruhat {f : 𝔸[K] ⊗[K] V → �
 
 variable [MeasurableSpace (𝔸[K] ⊗[K] V)] [BorelSpace (𝔸[K] ⊗[K] V)] {B : LinearMap.BilinForm K V}
 
-/-- **Integrability in coordinates**: for a basis `b` of `V`, a function on `V_𝔸` is integrable for
-the self-dual measure exactly when its reading in the coordinates of `b.baseChange 𝔸[K]` is
-integrable for the product of the self-dual measures on `𝔸`. -/
+/-- *Integrability in coordinates*: for a basis {lean}`b` of {lean}`V`, a function on
+$`V_{\mathbb{A}}` is integrable for the self-dual measure exactly when its reading in the
+coordinates of {lean}`b.baseChange 𝔸[K]` is integrable for the product of the self-dual measures on
+$`\mathbb{A}`. -/
 theorem integrable_comp_equivFun_symm_iff (b : Basis ι K V) {f : 𝔸[K] ⊗[K] V → ℂ} :
     Integrable (f ∘ (b.baseChange 𝔸[K]).equivFun.symm) (Measure.pi fun _ ↦ adeleSelfDualHaar K) ↔
       Integrable f (adeleTensorSelfDualHaar K V) := by
@@ -277,16 +327,17 @@ theorem integrable_comp_equivFun_symm_iff (b : Basis ι K V) {f : 𝔸[K] ⊗[K]
   rw [← (measurePreserving_equivFunHomeomorph_baseChange b).symm.integrable_comp_emb
     (MeasurableEquiv.measurableEmbedding _), Homeomorph.toMeasurableEquiv_symm_coe, he]
 
-/-- Schwartz–Bruhat functions on `V_𝔸` are integrable for the self-dual measure. -/
+/-- Schwartz–Bruhat functions on $`V_{\mathbb{A}}` are integrable for the self-dual measure. -/
 theorem integrable_of_mem_adeleTensorSchwartzBruhat {f : 𝔸[K] ⊗[K] V → ℂ}
     (hf : f ∈ adeleTensorSchwartzBruhat K V) : Integrable f (adeleTensorSelfDualHaar K V) :=
   (integrable_comp_equivFun_symm_iff (Module.finBasis K V)).1 <|
     integrable_of_mem_adelePiSchwartzBruhat ((mem_adeleTensorSchwartzBruhat_iff _).1 hf)
 
-/-- **The transform on `V_𝔸` in coordinates**: for a basis `b` of `V` and its `B`-dual basis `c`,
-the transform of `f` for `ψ (B_𝔸 (·, ·))` and the self-dual measure, read in the coordinates of
-`b.baseChange 𝔸[K]`, is the transform `adelePiFourier` of `f` read in the coordinates of
-`c.baseChange 𝔸[K]`. No integrability hypothesis is needed. -/
+/-- *The transform on $`V_{\mathbb{A}}` in coordinates*: for a basis {lean}`b` of {lean}`V` and its
+{lean}`B`-dual basis $`c`, the transform of {lean}`f` for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))`
+and the self-dual measure, read in the coordinates of {lean}`b.baseChange 𝔸[K]`, is the transform
+{name}`adelePiFourier` of {lean}`f` read in the coordinates of
+$`\operatorname{baseChange}(c, \mathbb{A}_K)`. No integrability hypothesis is needed. -/
 theorem fourierIntegral_baseChange_eq_adelePiFourier [DecidableEq ι] (hB : B.Nondegenerate)
     (b : Basis ι K V) (f : 𝔸[K] ⊗[K] V → ℂ) (y : 𝔸[K] ⊗[K] V) :
     VectorFourier.fourierIntegral (adeleAddChar K) (adeleTensorSelfDualHaar K V)
@@ -299,8 +350,9 @@ theorem fourierIntegral_baseChange_eq_adelePiFourier [DecidableEq ι] (hB : B.No
   simp only [Homeomorph.toMeasurableEquiv_coe, TauCeti.ModuleTopology.equivFunHomeomorph_apply,
     comp_apply, LinearEquiv.symm_apply_apply, LinearMap.BilinForm.baseChange_eq_sum_dualBasis hB b]
 
-/-- **The transform preserves `S(V_𝔸)`**: for a nondegenerate `B` and `f ∈ S(V_𝔸)`, the transform
-of `f` for `ψ (B_𝔸 (·, ·))` and the self-dual measure lies in `S(V_𝔸)`. -/
+/-- *The transform preserves $`S(V_{\mathbb{A}})`*: for a nondegenerate {lean}`B` and
+$`f \in S(V_{\mathbb{A}})`, the transform of {lean}`f` for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))`
+and the self-dual measure lies in $`S(V_{\mathbb{A}})`. -/
 theorem fourierIntegral_mem_adeleTensorSchwartzBruhat (hB : B.Nondegenerate)
     {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V) :
     VectorFourier.fourierIntegral (adeleAddChar K) (adeleTensorSelfDualHaar K V)
@@ -313,9 +365,10 @@ theorem fourierIntegral_mem_adeleTensorSchwartzBruhat (hB : B.Nondegenerate)
   funext t
   rw [comp_apply, fourierIntegral_baseChange_eq_adelePiFourier hB b, LinearEquiv.apply_symm_apply]
 
-/-- **Fourier inversion on `S(V_𝔸)`**: for a nondegenerate form `B` on `V`, a `K`-linear `τ` with
-`B (τ x) y = B y x` and `f ∈ S(V_𝔸)`, the transform for `ψ (B_𝔸 (·, ·))` and the self-dual measure
-satisfies `f̂̂ (x) = f (-τ x)`. -/
+/-- *Fourier inversion on $`S(V_{\mathbb{A}})`*: for a nondegenerate form {lean}`B` on {lean}`V`, a
+{lean}`K`-linear {lean}`τ` with $`B(\tau(x), y) = B(y, x)` and $`f \in S(V_{\mathbb{A}})`, the
+transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the self-dual measure satisfies
+$`\hat{\hat{f}}(x) = f(-\tau(x))`. -/
 theorem fourierIntegral_fourierIntegral_baseChange_of_transpose (hB : B.Nondegenerate)
     {τ : V →ₗ[K] V} (hτ : ∀ x y, B (τ x) y = B y x) {f : 𝔸[K] ⊗[K] V → ℂ}
     (hf : f ∈ adeleTensorSchwartzBruhat K V) (z : 𝔸[K] ⊗[K] V) :
@@ -343,7 +396,8 @@ theorem fourierIntegral_fourierIntegral_baseChange_of_transpose (hB : B.Nondegen
     ← LinearMap.BilinForm.equivFun_baseChange_apply_of_transpose hB hτ b, hc, ← map_neg,
     LinearEquiv.symm_apply_apply]
 
-/-- **Fourier inversion on `S(V_𝔸)` for a symmetric form**: `f̂̂ (x) = f (-x)`. -/
+/-- *Fourier inversion on $`S(V_{\mathbb{A}})` for a symmetric form*: $`\hat{\hat{f}}(x) = f(-x)`.
+-/
 theorem fourierIntegral_fourierIntegral_baseChange_of_isSymm (hB : B.Nondegenerate)
     (hsymm : B.IsSymm) {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V)
     (z : 𝔸[K] ⊗[K] V) :
@@ -355,7 +409,7 @@ theorem fourierIntegral_fourierIntegral_baseChange_of_isSymm (hB : B.Nondegenera
   simpa using fourierIntegral_fourierIntegral_baseChange_of_transpose hB (τ := LinearMap.id)
     (fun x y ↦ hsymm.eq x y) hf z
 
-/-- **Fourier inversion on `S(V_𝔸)` for an alternating form**: `f̂̂ = f`. -/
+/-- *Fourier inversion on $`S(V_{\mathbb{A}})` for an alternating form*: $`\hat{\hat{f}} = f`. -/
 theorem fourierIntegral_fourierIntegral_baseChange_of_isAlt (hB : B.Nondegenerate)
     (halt : B.IsAlt) {f : 𝔸[K] ⊗[K] V → ℂ} (hf : f ∈ adeleTensorSchwartzBruhat K V)
     (z : 𝔸[K] ⊗[K] V) :
@@ -369,10 +423,11 @@ theorem fourierIntegral_fourierIntegral_baseChange_of_isAlt (hB : B.Nondegenerat
       (fun x y ↦ by rw [LinearMap.neg_apply, LinearMap.id_apply, LinearMap.map_neg₂,
         halt.neg_eq]) hf z
 
-/-- **Fourier inversion on `V_𝔸`**: for a nondegenerate form `B` on `V`, a `K`-linear `τ` with
-`B (τ x) y = B y x` and a product `f (x) = ∏ᵢ gᵢ (xᵢ)` of adelic Schwartz–Bruhat functions in the
-coordinates `xᵢ` of `x` in `c.baseChange 𝔸[K]` for a basis `c` of `V`, the transform for
-`ψ (B_𝔸 (·, ·))` and the self-dual measure satisfies `f̂̂ (x) = f (-τ x)`. -/
+/-- *Fourier inversion on $`V_{\mathbb{A}}`*: for a nondegenerate form {lean}`B` on {lean}`V`, a
+{lean}`K`-linear {lean}`τ` with $`B(\tau(x), y) = B(y, x)` and a product $`f(x) = \prod_i g_i(x_i)`
+of adelic Schwartz–Bruhat functions in the coordinates $`x_i` of $`x` in {lean}`c.baseChange 𝔸[K]`
+for a basis {lean}`c` of {lean}`V`, the transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and
+the self-dual measure satisfies $`\hat{\hat{f}}(x) = f(-\tau(x))`. -/
 theorem fourierIntegral_fourierIntegral_prod_baseChange_of_transpose
     (hB : B.Nondegenerate) {τ : V →ₗ[K] V} (hτ : ∀ x y, B (τ x) y = B y x) (c : Basis ι K V)
     {g : ι → 𝔸[K] → ℂ} (hg : ∀ i, g i ∈ adeleSchwartzBruhat K) (z : 𝔸[K] ⊗[K] V) :
@@ -384,8 +439,8 @@ theorem fourierIntegral_fourierIntegral_prod_baseChange_of_transpose
   fourierIntegral_fourierIntegral_baseChange_of_transpose hB hτ
     (prod_baseChange_mem_adeleTensorSchwartzBruhat c hg) z
 
-/-- **Fourier inversion on `V_𝔸` for a symmetric form**: `f̂̂ (x) = f (-x)` for a product `f` of
-adelic Schwartz–Bruhat functions in the coordinates of a basis. -/
+/-- *Fourier inversion on $`V_{\mathbb{A}}` for a symmetric form*: $`\hat{\hat{f}}(x) = f(-x)` for a
+product $`f` of adelic Schwartz–Bruhat functions in the coordinates of a basis. -/
 theorem fourierIntegral_fourierIntegral_prod_baseChange_of_isSymm
     (hB : B.Nondegenerate) (hsymm : B.IsSymm) (c : Basis ι K V)
     {g : ι → 𝔸[K] → ℂ} (hg : ∀ i, g i ∈ adeleSchwartzBruhat K) (z : 𝔸[K] ⊗[K] V) :
@@ -397,8 +452,8 @@ theorem fourierIntegral_fourierIntegral_prod_baseChange_of_isSymm
   simpa using fourierIntegral_fourierIntegral_prod_baseChange_of_transpose hB
     (τ := LinearMap.id) (fun x y ↦ hsymm.eq x y) c hg z
 
-/-- **Fourier inversion on `V_𝔸` for an alternating form**: `f̂̂ = f` for a product `f` of adelic
-Schwartz–Bruhat functions in the coordinates of a basis. -/
+/-- *Fourier inversion on $`V_{\mathbb{A}}` for an alternating form*: $`\hat{\hat{f}} = f` for a
+product $`f` of adelic Schwartz–Bruhat functions in the coordinates of a basis. -/
 theorem fourierIntegral_fourierIntegral_prod_baseChange_of_isAlt
     (hB : B.Nondegenerate) (halt : B.IsAlt) (c : Basis ι K V)
     {g : ι → 𝔸[K] → ℂ} (hg : ∀ i, g i ∈ adeleSchwartzBruhat K) (z : 𝔸[K] ⊗[K] V) :

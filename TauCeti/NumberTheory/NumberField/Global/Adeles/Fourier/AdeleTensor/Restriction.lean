@@ -9,53 +9,69 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.AdeleTensor
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Partial
 public import TauCeti.LinearAlgebra.Basis.BaseChange
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction to and integration along subspaces of an adelic vector space
 
-Let `K` be a number field with adele ring `𝔸` and standard character `ψ` (`adeleAddChar K`), let
-`V` be a finite-dimensional `K`-vector space with `V_𝔸 = 𝔸 ⊗[K] V`, and give `U_𝔸` the self-dual
-measure `adeleTensorSelfDualHaar K U` for every finite-dimensional `K`-vector space `U`.
+Let $`K` be a number field with adele ring $`\mathbb{A}` and standard character $`\psi`
+($`\operatorname{adeleAddChar}(K)`), let $`V` be a finite-dimensional $`K`-vector space with
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V`, and give $`U_{\mathbb{A}}` the self-dual measure
+$`\operatorname{adeleTensorSelfDualHaar}(K, U)` for every finite-dimensional $`K`-vector space $`U`.
 
-For a subspace `U` of `V` and `g ∈ S(V_𝔸)`, the integral `y ↦ ∫_(U_𝔸) g (y + z) dz` along `U_𝔸`
-depends only on the image of `y` in `(V ⧸ U)_𝔸` and is a Schwartz–Bruhat function there
-(`Submodule.exists_mem_adeleTensorSchwartzBruhat_integral_add`).
+For a subspace $`U` of $`V` and $`g \in S(V_{\mathbb{A}})`, the integral
+$`y \mapsto \int_{U_{\mathbb{A}}} g (y + z) dz` along $`U_{\mathbb{A}}` depends only on the image of
+$`y` in $`(V / U)_{\mathbb{A}}` and is a Schwartz–Bruhat function there
+({forward}`Submodule.exists_mem_adeleTensorSchwartzBruhat_integral_add`).
 
-Let `B` be a bilinear form on `V`, `W` a subspace and `W^⊥ = {y | ∀ w ∈ W, B w y = 0}`
-(`W.orthogonalBilin B`). Then `W_𝔸` is paired with `V_𝔸` by `ψ (B_𝔸 (w, y))`, and for
-`f ∈ S(V_𝔸)`, whose restriction `f|_(W_𝔸)` lies in `S(W_𝔸)`
-(`comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`), the transform of `f|_(W_𝔸)` for this
-pairing is a Schwartz–Bruhat function on `(V ⧸ W^⊥)_𝔸`
-(`Submodule.exists_mem_adeleTensorSchwartzBruhat_fourierIntegral_comp_baseChange_subtype`), since
-`y ↦ (w ↦ B w y)` embeds `V ⧸ W^⊥` in the dual of `W`. When `B` is nondegenerate this pairing
-identifies the dual of `W_𝔸` with `V_𝔸 / W^⊥_𝔸 = (V ⧸ W^⊥)_𝔸`, and the transform of `f|_(W_𝔸)` is
+Let $`B` be a bilinear form on $`V`, $`W` a subspace and
+$`W^{\perp} = \{y \mid \forall w \in W,\ B(w, y) = 0\}` ($`W^{\perp}` with respect to $`B`). Then
+$`W_{\mathbb{A}}` is paired with $`V_{\mathbb{A}}` by $`\psi (B_{\mathbb{A}} (w, y))`, and for
+$`f \in S(V_{\mathbb{A}})`, whose restriction $`f|_{W_{\mathbb{A}}}` lies in $`S(W_{\mathbb{A}})`
+({name (full := TauCeti.GlobalNumberFields.comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat)}`comp_baseChange_subtype_mem_adeleTensorSchwartzBruhat`),
+the transform of $`f|_{W_{\mathbb{A}}}` for this pairing is a Schwartz–Bruhat function on
+$`(V / W^{\perp})_{\mathbb{A}}`
+({forward}`Submodule.exists_mem_adeleTensorSchwartzBruhat_fourierIntegral_comp_baseChange_subtype`),
+since $`y \mapsto (w \mapsto B w y)` embeds $`V / W^{\perp}` in the dual of $`W`. When $`B` is
+nondegenerate this pairing identifies the dual of $`W_{\mathbb{A}}` with
+$`V_{\mathbb{A}} / W^{\perp}_{\mathbb{A}} = (V / W^{\perp})_{\mathbb{A}}`, and the transform of
+$`f|_{W_{\mathbb{A}}}` is
 
-`y ↦ ∫_(W^⊥_𝔸) f̂ (y + z) dz` (`fourierIntegral_comp_baseChange_subtype`),
+$`y \mapsto \int_{W^{\perp}_{\mathbb{A}}} \hat{f}(y + z)\,dz`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_comp_baseChange_subtype)}`fourierIntegral_comp_baseChange_subtype`),
 
-where `f̂` is the transform on `V_𝔸` for `ψ (B_𝔸 (·, ·))`.
+where $`\hat{f}` is the transform on $`V_{\mathbb{A}}` for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))`.
 
-The integral along `U_𝔸` and the restriction formula reduce to the coordinate case
-`V = K^(ι ⊕ κ)`, `W = K^ι` with the dot product (`integral_comp_sumElim_mem_adelePiSchwartzBruhat`,
-`adelePiFourier_comp_sumElim_zero`): a basis `c` of `V` extending a basis of `W`, and the basis `b`
-with `B (c i) (b j) = δᵢⱼ`, whose `κ`-vectors span `W^⊥`
-(`LinearMap.BilinForm.span_range_flip_dualBasis_inr`), put `f` and `f̂` in these coordinates
-(`fourierIntegral_baseChange_eq_adelePiFourier`, `Module.Basis.baseChange_equivFun_baseChange_mkQ`,
-`Module.Basis.baseChange_equivFun_baseChange_subtype_inl`).
+The integral along $`U_{\mathbb{A}}` and the restriction formula reduce to the coordinate case
+$`V = K^{\iota \oplus \kappa}`, $`W = K^{\iota}` with the dot product
+({name (full := TauCeti.GlobalNumberFields.integral_comp_sumElim_mem_adelePiSchwartzBruhat)}`integral_comp_sumElim_mem_adelePiSchwartzBruhat`,
+{name (full := TauCeti.GlobalNumberFields.adelePiFourier_comp_sumElim_zero)}`adelePiFourier_comp_sumElim_zero`):
+a basis $`c` of $`V` extending a basis of $`W`, and the basis $`b` with
+$`B(c(i), b(j)) = \delta_{ij}`, whose $`\kappa`-vectors span $`W^{\perp}`
+({name}`LinearMap.BilinForm.span_range_flip_dualBasis_inr`), put $`f` and $`\hat{f}` in these
+coordinates
+({name (full := TauCeti.GlobalNumberFields.fourierIntegral_baseChange_eq_adelePiFourier)}`fourierIntegral_baseChange_eq_adelePiFourier`,
+{name}`Module.Basis.baseChange_equivFun_baseChange_mkQ`,
+{name}`Module.Basis.baseChange_equivFun_baseChange_subtype_inl`).
 
 ## Main results
 
-* `Submodule.exists_mem_adeleTensorSchwartzBruhat_integral_add`: integration along `U_𝔸` maps
-  `S(V_𝔸)` to `S((V ⧸ U)_𝔸)`.
-* `fourierIntegral_comp_baseChange_subtype`: for nondegenerate `B`, the transform of `f|_(W_𝔸)` is
-  `y ↦ ∫_(W^⊥_𝔸) f̂ (y + z) dz`.
-* `Submodule.exists_mem_adeleTensorSchwartzBruhat_fourierIntegral_comp_baseChange_subtype`:
-  for any `B`, the transform of `f|_(W_𝔸)` is a Schwartz–Bruhat function on `(V ⧸ W^⊥)_𝔸`.
+* {forward}`Submodule.exists_mem_adeleTensorSchwartzBruhat_integral_add`: integration along
+  $`U_{\mathbb{A}}` maps $`S(V_{\mathbb{A}})` to $`S((V / U)_{\mathbb{A}})`.
+* {forward (full := TauCeti.GlobalNumberFields.fourierIntegral_comp_baseChange_subtype)}`fourierIntegral_comp_baseChange_subtype`:
+  for nondegenerate $`B`, the transform of $`f|_{W_{\mathbb{A}}}` is
+  $`y \mapsto \int_{W^{\perp}_{\mathbb{A}}} \hat{f}(y + z)\,dz`.
+* {forward}`Submodule.exists_mem_adeleTensorSchwartzBruhat_fourierIntegral_comp_baseChange_subtype`:
+  for any $`B`, the transform of $`f|_{W_{\mathbb{A}}}` is a Schwartz–Bruhat function on
+  $`(V / W^{\perp})_{\mathbb{A}}`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -80,9 +96,11 @@ variable [TopologicalSpace (𝔸[K] ⊗[K] U)] [IsModuleTopology 𝔸[K] (𝔸[K
   [MeasurableSpace (𝔸[K] ⊗[K] U)] [BorelSpace (𝔸[K] ⊗[K] U)] [FiniteDimensional K U]
 
 omit [FiniteDimensional K V] in
-/-- **Integration along `U_𝔸` in coordinates**: if the vectors of a basis `eU` of `U` are the
-`κ`-vectors of a basis `e` of `V`, then for `y ∈ V_𝔸` with coordinates `(a, t)` in `e`,
-`∫_(U_𝔸) g (y + z) dz = ∫ g (a, z) dz`, the integral along the second factor of `𝔸^ι × 𝔸^κ`. -/
+/-- *Integration along $`U_{\mathbb{A}}` in coordinates*: if the vectors of a basis {lean}`eU` of
+{lean}`U` are the {lean}`κ`-vectors of a basis {lean}`e` of {lean}`V`, then for
+$`y \in V_{\mathbb{A}}` with coordinates $`(a, t)` in {lean}`e`,
+$`\int_{U_{\mathbb{A}}} g(y + z)\,dz = \int g(a, z)\,dz`, the integral along the second factor of
+$`\mathbb{A}^{\iota} \times \mathbb{A}^{\kappa}`. -/
 private theorem integral_add_baseChange_subtype [Finite ι] [Fintype κ] (e : Basis (ι ⊕ κ) K V)
     (eU : Basis κ K U) (he : ∀ k, (eU k : V) = e (.inr k))
     (g : 𝔸[K] ⊗[K] V → ℂ) (y : 𝔸[K] ⊗[K] V) :
@@ -112,11 +130,13 @@ variable {B : LinearMap.BilinForm K V}
 variable [TopologicalSpace (𝔸[K] ⊗[K] V)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] V)]
   [MeasurableSpace (𝔸[K] ⊗[K] V)] [BorelSpace (𝔸[K] ⊗[K] V)]
 
-/-- **The transform of a restriction**: let `B` be a nondegenerate form on `V`, `W` a subspace
-and `W^⊥ = {y | ∀ w ∈ W, B w y = 0}` (`W.orthogonalBilin B`). For `f ∈ S(V_𝔸)` and `y ∈ V_𝔸`, the
-transform of the restriction `f|_(W_𝔸)` for the pairing `ψ (B_𝔸 (w, y))` of `W_𝔸` with `V_𝔸` and the
-self-dual measure of `W_𝔸` is `∫_(W^⊥_𝔸) f̂ (y + z) dz`, where `f̂` is the transform on `V_𝔸`
-for `ψ (B_𝔸 (·, ·))` and the self-dual measures. -/
+/-- *The transform of a restriction*: let {lean}`B` be a nondegenerate form on {lean}`V`, {lean}`W`
+a subspace and $`W^{\perp} = \{y \mid \forall w \in W,\ B(w, y) = 0\}`
+({lean}`W.orthogonalBilin B`). For $`f \in S(V_{\mathbb{A}})` and $`y \in V_{\mathbb{A}}`, the
+transform of the restriction $`f|_{W_{\mathbb{A}}}` for the pairing $`\psi (B_{\mathbb{A}} (w, y))`
+of $`W_{\mathbb{A}}` with $`V_{\mathbb{A}}` and the self-dual measure of $`W_{\mathbb{A}}` is
+$`\int_{W^{\perp}_{\mathbb{A}}} \hat{f}(y + z)\,dz`, where $`\hat{f}` is the transform on
+$`V_{\mathbb{A}}` for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the self-dual measures. -/
 theorem fourierIntegral_comp_baseChange_subtype (hB : B.Nondegenerate) (W : Submodule K V)
     [TopologicalSpace (𝔸[K] ⊗[K] W)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] W)]
     [MeasurableSpace (𝔸[K] ⊗[K] W)] [BorelSpace (𝔸[K] ⊗[K] W)]
@@ -173,9 +193,11 @@ variable {K : Type*} [Field K] [NumberField K]
 
 section Integration
 
-/-- **Integration along a subspace preserves the Schwartz–Bruhat class**: for a subspace `U` of `V`
-and `g ∈ S(V_𝔸)`, the function `y ↦ ∫_(U_𝔸) g (y + z) dz` on `V_𝔸` is `h ∘ π` for the projection
-`π : V_𝔸 → (V ⧸ U)_𝔸` and some `h ∈ S((V ⧸ U)_𝔸)`. -/
+/-- *Integration along a subspace preserves the Schwartz–Bruhat class*: for a subspace {lean}`U` of
+{lean}`V` and $`g \in S(V_{\mathbb{A}})`, the function
+$`y \mapsto \int_{U_{\mathbb{A}}} g (y + z) dz` on $`V_{\mathbb{A}}` is $`h \circ \pi` for the
+projection $`\pi : V_{\mathbb{A}} \to (V / U)_{\mathbb{A}}` and some
+$`h \in S((V / U)_{\mathbb{A}})`. -/
 theorem exists_mem_adeleTensorSchwartzBruhat_integral_add (U : Submodule K V)
     [TopologicalSpace (𝔸[K] ⊗[K] U)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] U)]
     [MeasurableSpace (𝔸[K] ⊗[K] U)] [BorelSpace (𝔸[K] ⊗[K] U)]
@@ -206,16 +228,19 @@ theorem exists_mem_adeleTensorSchwartzBruhat_integral_add (U : Submodule K V)
 
 end Integration
 
-/-! ### The transform of a restriction as a function on `(V ⧸ W^⊥)_𝔸` -/
+/-! ### The transform of a restriction as a function on $`(V / W^{\perp})_{\mathbb{A}}` -/
 
 section Quotient
 
-/-- **The transform of a restriction is Schwartz–Bruhat on `(V ⧸ W^⊥)_𝔸`**: for any bilinear form
-`B` on `V`, a subspace `W` and `f ∈ S(V_𝔸)`, the transform of `f|_(W_𝔸)` for the pairing
-`ψ (B_𝔸 (w, y))` of `W_𝔸` with `V_𝔸` and the self-dual measure of `W_𝔸` is `h ∘ π` for the
-projection `π : V_𝔸 → (V ⧸ W^⊥)_𝔸`, `W^⊥ = {y | ∀ w ∈ W, B w y = 0}`, and some
-`h ∈ S((V ⧸ W^⊥)_𝔸)`. No nondegeneracy of `B` is needed: `y ↦ (w ↦ B w y)` induces an injection
-of `V ⧸ W^⊥` into the dual of `W`, and `h` is the transform on `W_𝔸` pulled back along it. -/
+/-- *The transform of a restriction is Schwartz–Bruhat on $`(V / W^{\perp})_{\mathbb{A}}`*: for any
+bilinear form {lean}`B` on {lean}`V`, a subspace {lean}`W` and $`f \in S(V_{\mathbb{A}})`, the
+transform of $`f|_{W_{\mathbb{A}}}` for the pairing $`\psi (B_{\mathbb{A}} (w, y))` of
+$`W_{\mathbb{A}}` with $`V_{\mathbb{A}}` and the self-dual measure of $`W_{\mathbb{A}}` is
+$`h \circ \pi` for the projection $`\pi : V_{\mathbb{A}} \to (V / W^{\perp})_{\mathbb{A}}`,
+$`W^{\perp} = \{y \mid \forall w \in W,\ B(w, y) = 0\}`, and some
+$`h \in S((V / W^{\perp})_{\mathbb{A}})`. No nondegeneracy of {lean}`B` is needed:
+$`y \mapsto (w \mapsto B w y)` induces an injection of $`V / W^{\perp}` into the dual of {lean}`W`,
+and $`h` is the transform on $`W_{\mathbb{A}}` pulled back along it. -/
 theorem exists_mem_adeleTensorSchwartzBruhat_fourierIntegral_comp_baseChange_subtype
     (W : Submodule K V) (B : LinearMap.BilinForm K V)
     [TopologicalSpace (𝔸[K] ⊗[K] W)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] W)]

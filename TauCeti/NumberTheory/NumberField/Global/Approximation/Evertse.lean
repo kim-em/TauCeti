@@ -11,43 +11,46 @@ public import TauCeti.Analysis.AbsoluteValue.Evertse
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.NumberTheory.NumberField.Global.Approximation.SInteger
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evertse's lemma over a number field
 
-Let `K` be a number field, `S₀` a finite set of finite places, and `x 0, …, x (m - 1)` a basis of
-a `K`-vector space `V`. At every infinite place and every place of `S₀` let `m` linearly
-independent linear forms `L v k` on `V`, weights `ν v k > 0` and a nondecreasing sequence `μ v`
-satisfy `|L v k (x j)|_v ≤ ν v k * μ v j`. **Evertse's lemma** (`NumberField.exists_evertse`)
-corrects the basis to
+Let $`K` be a number field, $`S_0` a finite set of finite places, and $`x 0, \ldots, x (m - 1)` a
+basis of a $`K`-vector space $`V`. At every infinite place and every place of $`S_0` let $`m`
+linearly independent linear forms $`L v k` on $`V`, weights $`\nu v k > 0` and a nondecreasing
+sequence $`\mu v` satisfy $`|L v k (x j)|_v \le \nu v k \cdot \mu v j`. *Evertse's lemma*
+({forward}`NumberField.exists_evertse`) corrects the basis to
 
-`y j = x j + ∑ l < j, ξ j l • x l`, with every `ξ j l` integral outside `S₀`,
+$`y j = x j + \sum_{l < j} \xi j l \cdot x l`, with every $`\xi j l` integral outside $`S_0`,
 
-and reorders the forms at each place by a permutation `π v`, so that
+and reorders the forms at each place by a permutation $`\pi v`, so that
 
-`|L v (π v i) (y j)|_v ≤ C * ν v (π v i) * min (μ v i) (μ v j)`
+$`|L v (\pi v i) (y j)|_v \le C \cdot \nu v (\pi v i) \cdot \min (\mu v i) (\mu v j)`
 
-at the infinite places and the same bound without `C` at the places of `S₀`. The constant `C`
-depends only on `K` and `m`: it is chosen before `S₀`, the space, the forms and the basis.
-`NumberField.exists_evertse_unweighted` is the case `ν = 1`.
+at the infinite places and the same bound without $`C` at the places of $`S_0`. The constant $`C`
+depends only on $`K` and $`m`: it is chosen before $`S_0`, the space, the forms and the basis.
+{forward}`NumberField.exists_evertse_unweighted` is the case $`\nu = 1`.
 
-In the proof of Schmidt's Subspace Theorem the lemma is applied to a family realizing the
-successive minima of a parallelepiped, with weights `ν v i = Q ^ c v i` that change with the
-level `Q`; this is why the constant must be uniform. It replaces Mahler's theorem on compound
-bodies and Davenport's lemma in Schmidt's original argument. The proof is the general
-`AbsoluteValue.exists_evertse_of_approx`, fed with simultaneous approximation by `S₀`-integers,
-`NumberField.exists_forall_apply_add_le`.
+In the proof of Schmidt's Subspace Theorem the lemma is applied to a family realizing the successive
+minima of a parallelepiped, with weights $`\nu v i = Q^c v i` that change with the level $`Q`; this
+is why the constant must be uniform. It replaces Mahler's theorem on compound bodies and Davenport's
+lemma in Schmidt's original argument. The proof is the general
+{name}`AbsoluteValue.exists_evertse_of_approx`, fed with simultaneous approximation by
+$`S_0`-integers, {name}`NumberField.exists_forall_apply_add_le`.
 
 ## Main results
 
-* `NumberField.exists_evertse`: Evertse's lemma with weights.
-* `NumberField.exists_evertse_unweighted`: Evertse's lemma without weights.
+* {forward}`NumberField.exists_evertse`: Evertse's lemma with weights.
+* {forward}`NumberField.exists_evertse_unweighted`: Evertse's lemma without weights.
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compositio Math. 101
   (1996), 225–311.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Lemma 7.5.29.
 -/
 
@@ -59,14 +62,16 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Evertse's lemma** (Evertse; Bombieri–Gubler, Lemma 7.5.29). There is a constant `C`,
-depending only on `K` and `m`, with the following property. Let `S₀` be a finite set of finite
-places, `x` a basis of a `K`-vector space `V` indexed by `Fin m`, and at every infinite place and
-every place of `S₀` let the forms `L v k` be linearly independent, the weights `ν v k` positive
-and `μ v` nondecreasing, with `|L v k (x j)|_v ≤ ν v k * μ v j`. Then there are `ξ j l ∈ K`,
-integral outside `S₀`, and permutations `π v`, such that `y j = x j + ∑ l < j, ξ j l • x l`
-satisfies `|L v (π v i) (y j)|_v ≤ C * (ν v (π v i) * min (μ v i) (μ v j))` at every infinite
-place and `|L v (π v i) (y j)|_v ≤ ν v (π v i) * min (μ v i) (μ v j)` at every place of `S₀`. -/
+/-- *Evertse's lemma* (Evertse; Bombieri–Gubler, Lemma 7.5.29). There is a constant $`C`, depending
+only on {lean}`K` and {lean}`m`, with the following property. Let $`S_0` be a finite set of finite
+places, $`x` a basis of a {lean}`K`-vector space $`V` indexed by {lean}`Fin m`, and at every
+infinite place and every place of $`S_0` let the forms $`L v k` be linearly independent, the weights
+$`\nu v k` positive and $`\mu v` nondecreasing, with $`|L v k (x j)|_v \le \nu v k \cdot \mu v j`.
+Then there are $`\xi j l \in K`, integral outside $`S_0`, and permutations $`\pi v`, such that
+$`y j = x j + \sum_{l < j} \xi j l \cdot x l` satisfies
+$`|L v (\pi v i) (y j)|_v \le C \cdot (\nu v (\pi v i) \cdot \min (\mu v i) (\mu v j))` at every
+infinite place and $`|L v (\pi v i) (y j)|_v \le \nu v (\pi v i) \cdot \min (\mu v i) (\mu v j)` at
+every place of $`S_0`. -/
 theorem exists_evertse (m : ℕ) :
     ∃ C : ℝ, ∀ (V : Type*) [AddCommGroup V] [Module K V] (Sfin : Finset (FinitePlace K))
       (L : AbsoluteValue K ℝ → Fin m → Module.Dual K V) (x : Module.Basis (Fin m) K V)
@@ -136,10 +141,11 @@ theorem exists_evertse (m : ℕ) :
     rwa [hAinf] at h
   · exact hbound_na u.val (hfinT u hu) u.add_le (hAfin u).le i j
 
-/-- **Evertse's lemma without weights** (Evertse; Bombieri–Gubler, Lemma 7.5.29): the case
-`ν = 1` of `NumberField.exists_evertse`. If `|L v k (x j)|_v ≤ μ v j` with `μ v` nondecreasing,
-then the corrected basis satisfies `|L v (π v i) (y j)|_v ≤ C * min (μ v i) (μ v j)` at the
-infinite places and `|L v (π v i) (y j)|_v ≤ min (μ v i) (μ v j)` at the places of `S₀`. -/
+/-- *Evertse's lemma without weights* (Evertse; Bombieri–Gubler, Lemma 7.5.29): the case $`\nu = 1`
+of {name}`NumberField.exists_evertse`. If $`|L v k (x j)|_v \le \mu v j` with $`\mu v`
+nondecreasing, then the corrected basis satisfies
+$`|L v (\pi v i) (y j)|_v \le C \cdot \min (\mu v i) (\mu v j)` at the infinite places and
+$`|L v (\pi v i) (y j)|_v \le \min (\mu v i) (\mu v j)` at the places of $`S_0`. -/
 theorem exists_evertse_unweighted (m : ℕ) :
     ∃ C : ℝ, ∀ (V : Type*) [AddCommGroup V] [Module K V] (Sfin : Finset (FinitePlace K))
       (L : AbsoluteValue K ℝ → Fin m → Module.Dual K V) (x : Module.Basis (Fin m) K V)

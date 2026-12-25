@@ -9,51 +9,61 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.FiniteAdele
 public import TauCeti.RepresentationTheory.Pi.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite `S`-ideles as a product of semi-local factors
+# The finite $`S`-ideles as a product of semi-local factors
 
-Let `L/K` be an extension of number fields and `S` a finite set of finite places of `K`. The
-**finite `S`-ideles** of `L` are the finite ideles whose component at every finite place `w` of
-`L` not above `S` is a unit of `𝒪_w`:
+Let $`L/K` be an extension of number fields and $`S` a finite set of finite places of $`K`. The
+*finite $`S`-ideles* of $`L` are the finite ideles whose component at every finite place $`w` of
+$`L` not above $`S` is a unit of $`\mathcal{O}_w`:
 
-```text
+```
 I_{L,S}^f = ∏_{v ∈ S} ∏_{w ∣ v} L_wˣ × ∏_{v ∉ S} ∏_{w ∣ v} 𝒪_wˣ.
 ```
 
 A finite idele is determined by its semi-local components in the units of
-`K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w` (`TauCeti.finiteIdeleSemilocalHom`), and taking components is
-equivariant for the Galois action of `Aut(L/K)` on finite adeles
-(`GlobalNumberFields.finiteAdeleGaloisAction`) and on the semi-local algebras
-(`Algebra.TensorProduct.baseChangeAutHom`). Together with the assembly of a finite idele from
-semi-local units (`TauCeti.finiteIdeleOfSemilocalUnits`), these identify the finite `S`-ideles,
-as an integral representation of `Aut(L/K)`, with the product over the places of `K` of the
-semi-local unit groups `(K_v ⊗[K] L)ˣ` for `v ∈ S` and of the integral semi-local unit groups for
-`v ∉ S` (`finiteSIdelesPiIso`). This is the form in which the Tate cohomology of the `S`-ideles is
-computed one place at a time, through Shapiro's lemma for each semi-local factor.
+$`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w` ({name}`TauCeti.finiteIdeleSemilocalHom`), and
+taking components is equivariant for the Galois action of $`\operatorname{Aut}(L/K)` on finite
+adeles
+({name (full := TauCeti.GlobalNumberFields.finiteAdeleGaloisAction)}`GlobalNumberFields.finiteAdeleGaloisAction`)
+and on the semi-local algebras
+({name (full := TauCeti.Algebra.TensorProduct.baseChangeAutHom)}`Algebra.TensorProduct.baseChangeAutHom`).
+Together with the assembly of a finite idele from semi-local units
+({name}`TauCeti.finiteIdeleOfSemilocalUnits`), these identify the finite $`S`-ideles, as an integral
+representation of $`\operatorname{Aut}(L/K)`, with the product over the places of $`K` of the
+semi-local unit groups $`(K_v \otimes_{K} L)^x` for $`v \in S` and of the integral semi-local unit
+groups for $`v \notin S` ({forward (full := TauCeti.finiteSIdelesPiIso)}`finiteSIdelesPiIso`). This
+is the form in which the Tate cohomology of the $`S`-ideles is computed one place at a time, through
+Shapiro's lemma for each semi-local factor.
 
 ## Main definitions
 
-* `TauCeti.finiteSIdeles L S`: the finite `S`-ideles of `L`, as a subgroup of the finite ideles.
-* `TauCeti.finiteSIdelesRep L S`: the finite `S`-ideles, as an integral representation of
-  `Aut(L/K)`.
-* `TauCeti.finiteSIdelesPiRep L S`: the product of the semi-local factors of the finite
-  `S`-ideles.
-* `TauCeti.finiteSIdelesPiIso L S`: the isomorphism of representations between the two.
+* {forward}`TauCeti.finiteSIdeles` applied to $`L` and $`S`: the finite $`S`-ideles of $`L`, as a
+  subgroup of the finite ideles.
+* {forward}`TauCeti.finiteSIdelesRep` applied to $`L` and $`S`: the finite $`S`-ideles, as an
+  integral representation of $`\operatorname{Aut}(L/K)`.
+* {forward}`TauCeti.finiteSIdelesPiRep` applied to $`L` and $`S`: the product of the semi-local
+  factors of the finite $`S`-ideles.
+* {forward}`TauCeti.finiteSIdelesPiIso` applied to $`L` and $`S`: the isomorphism of representations
+  between the two.
 
 ## Main results
 
-* `TauCeti.finiteSIdeles_eq_sIntegralUnits`: the finite `S`-ideles are the `S`-integral finite
-  ideles of `L` (`IsDedekindDomain.FiniteAdeleRing.sIntegralUnits`) for the places above `S`.
-* `TauCeti.mem_finiteSIdeles_iff_valued_eq_one`: a finite idele is an `S`-idele exactly when its
-  components at the places not above `S` have valuation one.
-* `TauCeti.toFiniteIdele_mem_finiteSIdeles_iff`: an idele is an `S`-idele exactly when its finite
-  part is a finite `S`-idele.
+* {forward}`TauCeti.finiteSIdeles_eq_sIntegralUnits`: the finite $`S`-ideles are the $`S`-integral
+  finite ideles of $`L` ({name}`IsDedekindDomain.FiniteAdeleRing.sIntegralUnits`) for the places
+  above $`S`.
+* {forward}`TauCeti.mem_finiteSIdeles_iff_valued_eq_one`: a finite idele is an $`S`-idele exactly
+  when its components at the places not above $`S` have valuation one.
+* {forward}`TauCeti.toFiniteIdele_mem_finiteSIdeles_iff`: an idele is an $`S`-idele exactly when its
+  finite part is a finite $`S`-idele.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -71,21 +81,22 @@ universe u
 variable {K : Type u} [Field K] [NumberField K] (L : Type u) [Field L] [NumberField L]
   [Algebra K L]
 
-/-! ### The finite `S`-ideles -/
+/-! ### The finite $`S`-ideles -/
 
 section SIdeles
 
 variable (S : Finset (HeightOneSpectrum (𝒪 K)))
 
-/-- **The finite `S`-ideles.** For a finite set `S` of finite places of `K`, the finite ideles of
-`L` whose semi-local component at every finite place `v ∉ S` of `K` is integral, that is, whose
-component at every place of `L` not above `S` is a unit of `𝒪_w`. -/
+/-- *The finite {lean}`S`-ideles.* For a finite set {lean}`S` of finite places of {lean}`K`, the
+finite ideles of {lean}`L` whose semi-local component at every finite place $`v \notin S` of
+{lean}`K` is integral, that is, whose component at every place of {lean}`L` not above {lean}`S` is a
+unit of $`\mathcal{O}_w`. -/
 def finiteSIdeles : Subgroup (FiniteAdeleRing (𝒪 L) L)ˣ :=
   FiniteAdeleRing.sIntegralUnits (𝒪 L) L {w | w.under (𝒪 K) ∈ S}
 
 omit [NumberField K] in
-/-- The finite `S`-ideles of `L` are the `S'`-integral finite ideles of `L`, for `S'` the set of
-places of `L` above `S`. -/
+/-- The finite {lean}`S`-ideles of {lean}`L` are the $`S'`-integral finite ideles of {lean}`L`, for
+$`S'` the set of places of {lean}`L` above {lean}`S`. -/
 theorem finiteSIdeles_eq_sIntegralUnits :
     finiteSIdeles L S = FiniteAdeleRing.sIntegralUnits (𝒪 L) L {w | w.under (𝒪 K) ∈ S} :=
   (rfl)
@@ -93,16 +104,16 @@ theorem finiteSIdeles_eq_sIntegralUnits :
 variable {L S}
 
 omit [NumberField K] in
-/-- A finite idele is an `S`-idele exactly when its component at every place of `L` not above
-`S` has valuation one. -/
+/-- A finite idele is an {lean}`S`-idele exactly when its component at every place of {lean}`L` not
+above {lean}`S` has valuation one. -/
 theorem mem_finiteSIdeles_iff_valued_eq_one {a : (FiniteAdeleRing (𝒪 L) L)ˣ} :
     a ∈ finiteSIdeles L S ↔
       ∀ w : HeightOneSpectrum (𝒪 L), w.under (𝒪 K) ∉ S →
         Valued.v ((a : FiniteAdeleRing (𝒪 L) L) w) = 1 :=
   FiniteAdeleRing.mem_sIntegralUnits_iff
 
-/-- A finite idele is an `S`-idele exactly when its semi-local components outside `S` are
-integral. -/
+/-- A finite idele is an {lean}`S`-idele exactly when its semi-local components outside {lean}`S`
+are integral. -/
 @[simp]
 theorem mem_finiteSIdeles_iff {a : (FiniteAdeleRing (𝒪 L) L)ˣ} :
     a ∈ finiteSIdeles L S ↔
@@ -113,14 +124,14 @@ theorem mem_finiteSIdeles_iff {a : (FiniteAdeleRing (𝒪 L) L)ˣ} :
   rwa [under_eq_iff_liesOver.mpr w.property]
 
 omit [NumberField K] in
-/-- **An idele is an `S`-idele exactly when its finite part is a finite `S`-idele.** -/
+/-- *An idele is an {lean}`S`-idele exactly when its finite part is a finite {lean}`S`-idele.* -/
 theorem toFiniteIdele_mem_finiteSIdeles_iff {x : NumberField.IdeleGroup (𝒪 L) L} :
     NumberField.IdeleGroup.toFiniteIdele (𝒪 L) L x ∈ finiteSIdeles L S ↔
       x ∈ GlobalNumberFields.sIdeles L (S : Set (HeightOneSpectrum (𝒪 K))) := by
   simp only [mem_finiteSIdeles_iff_valued_eq_one, GlobalNumberFields.mem_sIdeles_iff,
     Finset.mem_coe, NumberField.IdeleGroup.coe_toFiniteIdele, coe_ideleFiniteCoord]
 
-/-- The Galois action on finite ideles preserves the finite `S`-ideles. -/
+/-- The Galois action on finite ideles preserves the finite {lean}`S`-ideles. -/
 theorem map_finiteAdeleGaloisAction_mem_finiteSIdeles (σ : L ≃ₐ[K] L)
     {a : (FiniteAdeleRing (𝒪 L) L)ˣ} (ha : a ∈ finiteSIdeles L S) :
     Units.map (GlobalNumberFields.finiteAdeleGaloisAction K L σ : _ →* _) a ∈
@@ -131,8 +142,8 @@ theorem map_finiteAdeleGaloisAction_mem_finiteSIdeles (σ : L ≃ₐ[K] L)
   exact baseChangeAutHom_mem_semilocalIntegralUnits v σ (ha v hv)
 
 variable (L S) in
-/-- The Galois action of `Aut(L/K)` on the finite `S`-ideles, through the Galois action on finite
-adeles. -/
+/-- The Galois action of $`\operatorname{Aut}(L/K)` on the finite {lean}`S`-ideles, through the
+Galois action on finite adeles. -/
 instance finiteSIdelesMulDistribMulAction :
     MulDistribMulAction (L ≃ₐ[K] L) (finiteSIdeles L S) := by
   letI : MulSemiringAction (L ≃ₐ[K] L) (FiniteAdeleRing (𝒪 L) L) :=
@@ -148,7 +159,8 @@ instance finiteSIdelesMulDistribMulAction :
       rw [Units.coe_smul, MulAction.compHom_smul_def, RingAut.smul_def]
       exact Units.coe_map _ _
 
-/-- The Galois action on a finite `S`-idele is the Galois action on the underlying finite idele. -/
+/-- The Galois action on a finite {lean}`S`-idele is the Galois action on the underlying finite
+idele. -/
 @[simp]
 theorem coe_smul_finiteSIdeles (σ : L ≃ₐ[K] L) (a : finiteSIdeles L S) :
     ((σ • a : finiteSIdeles L S) : (FiniteAdeleRing (𝒪 L) L)ˣ) =
@@ -158,19 +170,20 @@ theorem coe_smul_finiteSIdeles (σ : L ≃ₐ[K] L) (a : finiteSIdeles L S) :
 
 variable (L S)
 
-/-- The finite `S`-ideles, as an integral representation of `Aut(L/K)`. -/
+/-- The finite {lean}`S`-ideles, as an integral representation of $`\operatorname{Aut}(L/K)`. -/
 abbrev finiteSIdelesRep : Rep ℤ (L ≃ₐ[K] L) :=
   Rep.ofMulDistribMulAction (L ≃ₐ[K] L) (finiteSIdeles L S)
 
-/-- The product, over the finite places `v` of `K`, of the semi-local units `(K_v ⊗[K] L)ˣ` for
-`v ∈ S` and of the integral semi-local units `∏_{w ∣ v} 𝒪_wˣ` for `v ∉ S`, as an integral
-representation of `Aut(L/K)`. -/
+/-- The product, over the finite places $`v` of {lean}`K`, of the semi-local units
+$`(K_v \otimes_{K} L)^x` for $`v \in S` and of the integral semi-local units
+$`\prod_{w \mid v} \mathcal{O}_w^x` for $`v \notin S`, as an integral representation of
+$`\operatorname{Aut}(L/K)`. -/
 abbrev finiteSIdelesPiRep : Rep ℤ (L ≃ₐ[K] L) :=
   Rep.pi (Sum.elim (fun v : S ↦ semilocalUnitsRep L v.val)
     (fun v : {v : HeightOneSpectrum (𝒪 K) // v ∉ S} ↦ semilocalIntegralUnitsRep L v.val))
 
 variable {L S} in
-/-- The semi-local component at a place `v` of a finite `S`-idele, as a morphism of
+/-- The semi-local component at a place {lean}`v` of a finite {lean}`S`-idele, as a morphism of
 representations. -/
 private def finiteSIdelesToSemilocalUnits (v : HeightOneSpectrum (𝒪 K)) :
     finiteSIdelesRep L S ⟶ semilocalUnitsRep L v :=
@@ -180,8 +193,8 @@ private def finiteSIdelesToSemilocalUnits (v : HeightOneSpectrum (𝒪 K)) :
       (finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction v σ a.toMul.val)
 
 variable {L S} in
-/-- The semi-local component at a place `v ∉ S` of a finite `S`-idele, which is integral, as a
-morphism of representations. -/
+/-- The semi-local component at a place $`v \notin S` of a finite {lean}`S`-idele, which is
+integral, as a morphism of representations. -/
 private def finiteSIdelesToSemilocalIntegralUnits (v : HeightOneSpectrum (𝒪 K)) (hv : v ∉ S) :
     finiteSIdelesRep L S ⟶ semilocalIntegralUnitsRep L v :=
   Rep.ofHom <| LinearMap.intertwiningMap_of_isIntertwiningMap _ _
@@ -191,7 +204,7 @@ private def finiteSIdelesToSemilocalIntegralUnits (v : HeightOneSpectrum (𝒪 K
     fun σ a ↦ congrArg Additive.ofMul
       (Subtype.ext (finiteIdeleSemilocalHom_map_finiteAdeleGaloisAction v σ a.toMul.val))
 
-/-- The semi-local components of a finite `S`-idele, as a morphism to the product of the
+/-- The semi-local components of a finite {lean}`S`-idele, as a morphism to the product of the
 semi-local factors. -/
 private def finiteSIdelesPiHom : finiteSIdelesRep L S ⟶ finiteSIdelesPiRep L S :=
   Rep.piLift fun
@@ -261,14 +274,14 @@ private instance : IsIso (finiteSIdelesPiHom L S) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     ⟨finiteSIdelesPiHom_injective L S, finiteSIdelesPiHom_surjective L S⟩
 
-/-- **The finite `S`-ideles are the product of their semi-local factors.** As integral
-representations of `Aut(L/K)`,
-`I_{L,S}^f ≅ ∏_{v ∈ S} (K_v ⊗[K] L)ˣ × ∏_{v ∉ S} ∏_{w ∣ v} 𝒪_wˣ`, by taking semi-local
-components. -/
+/-- *The finite {lean}`S`-ideles are the product of their semi-local factors.* As integral
+representations of $`\operatorname{Aut}(L/K)`,
+$`I_{L,S}^f \cong \prod_{v \in S} (K_v \otimes_{K} L)^x \times \prod_{v \notin S} \prod_{w \mid v} \mathcal{O}_w^x`,
+by taking semi-local components. -/
 def finiteSIdelesPiIso : finiteSIdelesRep L S ≅ finiteSIdelesPiRep L S :=
   asIso (finiteSIdelesPiHom L S)
 
-/-- The factor of `finiteSIdelesPiIso` at a place `v ∈ S` is the semi-local component. -/
+/-- The factor of {name}`finiteSIdelesPiIso` at a place $`v \in S` is the semi-local component. -/
 @[simp]
 theorem finiteSIdelesPiIso_hom_apply_inl (a : finiteSIdeles L S) (v : S) :
     (finiteSIdelesPiIso L S).hom.hom (Additive.ofMul a) (Sum.inl v) =
@@ -276,8 +289,8 @@ theorem finiteSIdelesPiIso_hom_apply_inl (a : finiteSIdeles L S) (v : S) :
         Additive (v.val.adicCompletion K ⊗[K] L)ˣ) :=
   finiteSIdelesPiHom_apply_inl L S a v
 
-/-- The factor of `finiteSIdelesPiIso` at a place `v ∉ S` is the semi-local component, which is
-integral. -/
+/-- The factor of {name}`finiteSIdelesPiIso` at a place $`v \notin S` is the semi-local component,
+which is integral. -/
 @[simp]
 theorem finiteSIdelesPiIso_hom_apply_inr (a : finiteSIdeles L S)
     (v : {v : HeightOneSpectrum (𝒪 K) // v ∉ S}) :

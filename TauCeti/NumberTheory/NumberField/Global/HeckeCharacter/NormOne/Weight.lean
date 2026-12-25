@@ -13,43 +13,56 @@ import TauCeti.Analysis.Complex.Circle.BigOperators
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.Topology.Algebra.Group.CharacterExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the CM norm-one torus with given weight and tame part
 
-Let `E` be a CM field with CM type `Φ`, and `U` the ideles of `E` whose norm to the maximal real
-subfield is one. A character `χ : U → S¹` has *weight* `e` and *tame part* `ψ`, a family of
-characters of the residue-field units at the places of a finite set `Q`, if on every `x ∈ U` with
-integral finite part
-`χ(x) = ∏_w Φ_w(x_w)^{e(w)} · ∏_{v ∈ Q} ψ_v(x mod v)`.
+Let $`E` be a CM field with CM type $`\Phi`, and $`U` the ideles of $`E` whose norm to the maximal
+real subfield is one. A character $`\chi : U \to S^1` has _weight_ $`e` and _tame part_ $`\psi`, a
+family of characters of the residue-field units at the places of a finite set $`Q`, if on every
+$`x \in U` with integral finite part
+$`\chi(x) = \prod_w \Phi_w(x_w)^{e(w)} \cdot \prod_{v \in Q} \psi_v(x \bmod v)`.
 
-A character of weight `e` and tame part `ψ`, trivial on the rational points of `U`, exists as
-soon as the right-hand side is `1` at the integers `u` of `E` with `u ū = 1`; these are the
-rational points of `U` with integral finite part. Weights add and tame parts multiply under
-products of characters. The critical pairs of `TauCeti.CriticalPair` are stated with this
-predicate.
+A character of weight $`e` and tame part $`\psi`, trivial on the rational points of $`U`, exists as
+soon as the right-hand side is $`1` at the integers $`u` of $`E` with $`u \bar{u} = 1`; these are
+the rational points of $`U` with integral finite part. Weights add and tame parts multiply under
+products of characters. The critical pairs of
+{name (scope := "TauCeti.NumberTheory.ModularForms.ThetaLift.CriticalPair")}`TauCeti.CriticalPair`
+are stated with this predicate.
 
 ## Main definitions
 
-* `TauCeti.CMType.HasWeightTamePart`: `χ` has weight `e` and tame part `ψ`.
+* {forward}`TauCeti.CMType.HasWeightTamePart`: $`\chi` has weight $`e` and tame part $`\psi`.
 
 ## Main results
 
-* `TauCeti.CMType.hasWeightTamePart_iff`: the defining formula of `HasWeightTamePart`.
-* `TauCeti.CMType.exists_hasWeightTamePart`: existence of an automorphic character of given
+* {forward}`TauCeti.CMType.hasWeightTamePart_iff`: the defining formula of
+  {forward (full := TauCeti.CMType.HasWeightTamePart)}`HasWeightTamePart`.
+* {forward}`TauCeti.CMType.exists_hasWeightTamePart`: existence of an automorphic character of given
   weight and tame part.
-* `TauCeti.CMType.HasWeightTamePart.mul`: weights add and tame parts multiply (also `pow`, `zpow`).
+* {forward}`TauCeti.CMType.HasWeightTamePart.mul`: weights add and tame parts multiply (also
+  {forward (full := TauCeti.CMType.HasWeightTamePart.pow)}`pow`,
+  {forward (full := TauCeti.CMType.HasWeightTamePart.zpow)}`zpow`).
 
 ## References
 
-* Ported from `New.AutChar.HasWeight`, `New.AutChar.HasWeight.mul` and
-  `New.AutChar.exists_hasWeight_of_prod_eq_one` in `src/Lib/ClassField/HeckeCharacter/Basic.lean`
-  of [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
-  at `bc0e48a9c6` (Apache 2.0), which descends from lsernau/grh-lean.
-* `TauCeti.CMType.HasWeightTamePart.zpow` has the statement of `New.AutChar.HasWeight.zpow` in
-  `grh/src/Lib/ClassField/HeckeCharacter/Basic.lean` of
-  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at `72fead1`; the proof is independent.
-* A. Raghuram, *Notes on the Arithmetic of Hecke L-Functions*, arXiv:2207.03399, §4.
+* Ported from the source's weight predicate (New.AutChar.HasWeight), its multiplicativity lemma
+  (New.AutChar.HasWeight.mul) and its existence lemma for characters of given weight in
+  [src/Lib/ClassField/HeckeCharacter/Basic.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/Lib/ClassField/HeckeCharacter/Basic.lean)
+  of
+  [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+  at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from lsernau/grh-lean.
+* {forward}`TauCeti.CMType.HasWeightTamePart.zpow` has the statement of the source's power lemma
+  (New.AutChar.HasWeight.zpow) in
+  [grh/src/Lib/ClassField/HeckeCharacter/Basic.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean)
+  of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+  [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1); the proof is independent.
+* A. Raghuram, _Notes on the Arithmetic of Hecke L-Functions_, arXiv:2207.03399, §4.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,9 +78,10 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Q : Finset (Height
 local notation "U" => MonoidHom.ker
   (ContinuousMonoidHom.toMonoidHom (ideleNormMap (maximalRealSubfield E) E))
 
-/-- The character `χ` of the norm-one ideles has weight `e` and tame part `ψ` (read in the CM type
-`Φ`): on every norm-one idele `x` with integral finite part, `χ(x)` is the weight character of `e`
-at `x` times the product over `v ∈ Q` of `ψ_v(x mod v)`. -/
+/-- The character {lean}`χ` of the norm-one ideles has weight {lean}`e` and tame part {lean}`ψ`
+(read in the CM type {lean}`Φ`): on every norm-one idele $`x` with integral finite part, $`\chi(x)`
+is the weight character of {lean}`e` at $`x` times the product over $`v \in Q` of
+$`\psi_v(x \bmod v)`. -/
 def HasWeightTamePart (Φ : CMType E) (e : InfinitePlace E → ℤ)
     (ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle)
     (χ : U →ₜ* Circle) : Prop :=
@@ -78,24 +92,25 @@ def HasWeightTamePart (Φ : CMType E) (e : InfinitePlace E → ℤ)
 variable {Φ : CMType E} {e e' : InfinitePlace E → ℤ}
   {ψ ψ' : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle}
 
-/-- `χ` has weight `e` and tame part `ψ` exactly when it is given by the weight character of `e`
-times the tame characters `ψ_v` at every norm-one idele with integral finite part. -/
+/-- {lean}`χ` has weight {lean}`e` and tame part {lean}`ψ` exactly when it is given by the weight
+character of {lean}`e` times the tame characters $`\psi_v` at every norm-one idele with integral
+finite part. -/
 theorem hasWeightTamePart_iff {χ : U →ₜ* Circle} : Φ.HasWeightTamePart e ψ χ ↔
     ∀ (x : U) (hx : IdeleGroup.toFiniteIdele (𝓞 E) E x.val ∈ integralUnits (𝓞 E) E),
       χ x = Φ.normOneWeightCharacter e x *
         ∏ v : Q, ψ v (v.val.integralUnitsReduction ⟨IdeleGroup.toFiniteIdele (𝓞 E) E x.val, hx⟩) :=
   .rfl
 
-/-- A character of weight `e` and tame part `ψ` is the weight character of `e` times the tame
-characters `ψ_v` at a norm-one idele with integral finite part. -/
+/-- A character of weight {lean}`e` and tame part {lean}`ψ` is the weight character of {lean}`e`
+times the tame characters $`\psi_v` at a norm-one idele with integral finite part. -/
 theorem HasWeightTamePart.apply {χ : U →ₜ* Circle} (h : Φ.HasWeightTamePart e ψ χ) (x : U)
     (hx : IdeleGroup.toFiniteIdele (𝓞 E) E x.val ∈ integralUnits (𝓞 E) E) :
     χ x = Φ.normOneWeightCharacter e x *
       ∏ v : Q, ψ v (v.val.integralUnitsReduction ⟨IdeleGroup.toFiniteIdele (𝓞 E) E x.val, hx⟩) :=
   h x hx
 
-/-- At a norm-one idele whose finite part is integral and reduces to one at every place of `Q`,
-`χ` is the weight character of `e`. -/
+/-- At a norm-one idele whose finite part is integral and reduces to one at every place of
+{lean}`Q`, {lean}`χ` is the weight character of {lean}`e`. -/
 theorem HasWeightTamePart.apply_of_integralUnitsReduction_eq_one {χ : U →ₜ* Circle}
     (h : Φ.HasWeightTamePart e ψ χ) (x : U)
     (hx : IdeleGroup.toFiniteIdele (𝓞 E) E x.val ∈ integralUnits (𝓞 E) E)
@@ -105,7 +120,7 @@ theorem HasWeightTamePart.apply_of_integralUnitsReduction_eq_one {χ : U →ₜ*
   rw [h.apply x hx]
   simp [hred]
 
-/-- At a norm-one idele with trivial finite part, `χ` is the weight character of `e`. -/
+/-- At a norm-one idele with trivial finite part, {lean}`χ` is the weight character of {lean}`e`. -/
 theorem HasWeightTamePart.apply_of_toFiniteIdele_eq_one {χ : U →ₜ* Circle}
     (h : Φ.HasWeightTamePart e ψ χ) (x : U) (hx : IdeleGroup.toFiniteIdele (𝓞 E) E x.val = 1) :
     χ x = Φ.normOneWeightCharacter e x := by
@@ -114,13 +129,13 @@ theorem HasWeightTamePart.apply_of_toFiniteIdele_eq_one {χ : U →ₜ* Circle}
   refine h.apply_of_integralUnitsReduction_eq_one x hx' fun v ↦ ?_
   simp [show (⟨_, hx'⟩ : integralUnits (𝓞 E) E) = 1 from Subtype.ext hx]
 
-/-- The trivial character has weight `0` and trivial tame part. -/
+/-- The trivial character has weight $`0` and trivial tame part. -/
 theorem hasWeightTamePart_one : Φ.HasWeightTamePart (Q := Q) 0 1 1 := by
   intro x hx
   simp
 
-/-- The product of characters of weights `e`, `e'` and tame parts `ψ`, `ψ'` has weight `e + e'`
-and tame part `ψ ψ'`. -/
+/-- The product of characters of weights {lean}`e`, {lean}`e'` and tame parts {lean}`ψ`, {lean}`ψ'`
+has weight $`e + e'` and tame part $`\psi \psi'`. -/
 theorem HasWeightTamePart.mul {χ χ' : U →ₜ* Circle} (h : Φ.HasWeightTamePart e ψ χ)
     (h' : Φ.HasWeightTamePart e' ψ' χ') : Φ.HasWeightTamePart (e + e') (ψ * ψ') (χ * χ') := by
   intro x hx
@@ -129,8 +144,8 @@ theorem HasWeightTamePart.mul {χ χ' : U →ₜ* Circle} (h : Φ.HasWeightTameP
   simp only [Pi.mul_apply, MonoidHom.mul_apply, Finset.prod_mul_distrib]
   exact mul_mul_mul_comm _ _ _ _
 
-/-- The inverse of a character of weight `e` and tame part `ψ` has weight `-e` and tame part
-`ψ⁻¹`. -/
+/-- The inverse of a character of weight {lean}`e` and tame part {lean}`ψ` has weight $`-e` and tame
+part $`\psi^{-1}`. -/
 theorem HasWeightTamePart.inv {χ : U →ₜ* Circle} (h : Φ.HasWeightTamePart e ψ χ) :
     Φ.HasWeightTamePart (-e) ψ⁻¹ χ⁻¹ := by
   intro x hx
@@ -138,27 +153,27 @@ theorem HasWeightTamePart.inv {χ : U →ₜ* Circle} (h : Φ.HasWeightTamePart 
     inv_apply]
   simp only [Pi.inv_apply, MonoidHom.inv_apply, Finset.prod_inv_distrib, mul_inv]
 
-/-- The `n`-th power of a character of weight `e` and tame part `ψ` has weight `n • e` and tame
-part `ψ ^ n`. -/
+/-- The {lean}`n`-th power of a character of weight {lean}`e` and tame part {lean}`ψ` has weight
+$`n \cdot e` and tame part $`\psi^n`. -/
 theorem HasWeightTamePart.pow {χ : U →ₜ* Circle} (h : Φ.HasWeightTamePart e ψ χ) (n : ℕ) :
     Φ.HasWeightTamePart (n • e) (ψ ^ n) (χ ^ n) := by
   induction n with
   | zero => simpa using hasWeightTamePart_one
   | succ n ih => simpa only [succ_nsmul, pow_succ] using ih.mul h
 
-/-- The `n`-th power of a character of weight `e` and tame part `ψ`, for an integer `n`, has
-weight `n • e` and tame part `ψ ^ n`. -/
+/-- The {lean}`n`-th power of a character of weight {lean}`e` and tame part {lean}`ψ`, for an
+integer {lean}`n`, has weight $`n \cdot e` and tame part $`\psi^n`. -/
 theorem HasWeightTamePart.zpow {χ : U →ₜ* Circle} (h : Φ.HasWeightTamePart e ψ χ) (n : ℤ) :
     Φ.HasWeightTamePart (n • e) (ψ ^ n) (χ ^ n) := by
   cases n with
   | ofNat n => simpa only [Int.ofNat_eq_natCast, natCast_zsmul, zpow_natCast] using h.pow n
   | negSucc n => simpa only [negSucc_zsmul, zpow_negSucc] using (h.pow (n + 1)).inv
 
-/-- **Existence of a character of given weight and tame part.** Suppose that
-`∏_w Φ_w(u)^{e(w)} · ∏_{v ∈ Q} ψ_v(u mod v) = 1` for every integer `u` of `E` with `u ū = 1`,
-that is, for every `u ∈ Eˣ` whose principal idele has norm one and integral finite part. Then some
-continuous character of the norm-one ideles, trivial on the principal ones, has weight `e` and
-tame part `ψ`. -/
+/-- *Existence of a character of given weight and tame part.* Suppose that
+$`\prod_w \Phi_w(u)^{e(w)} \cdot \prod_{v \in Q} \psi_v(u \bmod v) = 1` for every integer $`u` of
+{lean}`E` with $`u \bar{u} = 1`, that is, for every $`u \in E^x` whose principal idele has norm one
+and integral finite part. Then some continuous character of the norm-one ideles, trivial on the
+principal ones, has weight {lean}`e` and tame part {lean}`ψ`. -/
 theorem exists_hasWeightTamePart (Φ : CMType E) (e : InfinitePlace E → ℤ)
     (ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle)
     (h : ∀ (u : Eˣ), IdeleGroup.unitEmbedding (𝓞 E) E u ∈ U →

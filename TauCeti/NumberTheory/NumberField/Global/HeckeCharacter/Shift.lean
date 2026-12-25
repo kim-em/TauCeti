@@ -15,50 +15,57 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CpowCharacter
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compact
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Invariance
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift and the unitary part of a Hecke character
 
-For a Hecke character `χ` of a number field `K`, the absolute value `|χ|` is a continuous
-homomorphism from the idele class group `C_K` to `ℝ>0`.  It is trivial on the compact norm-one
-subgroup `C_K¹`, so it factors through the idele class norm `‖·‖ : C_K → ℝ>0`, and a continuous
-endomorphism of `ℝ>0` is a real power.  Hence there is a unique **real** number `σ`, the **shift**
-of `χ`, with `|χ(c)| = ‖c‖ ^ σ` for every idele class `c`.  The shift is real by construction: a
-complex exponent `s` would only be determined up to the imaginary part, since `‖·‖ ^ (i t)` is
-unitary for every real `t`.
+For a Hecke character $`\chi` of a number field $`K`, the absolute value $`|\chi|` is a continuous
+homomorphism from the idele class group $`C_K` to $`\mathbb{R}>0`. It is trivial on the compact
+norm-one subgroup $`C_K^1`, so it factors through the idele class norm
+$`\|\cdot\| : C_K \to \mathbb{R}>0`, and a continuous endomorphism of $`\mathbb{R}>0` is a real
+power. Hence there is a unique *real* number $`\sigma`, the *shift* of $`\chi`, with
+$`|\chi(c)| = \|c\|^{\sigma}` for every idele class $`c`. The shift is real by construction: a
+complex exponent $`s` would only be determined up to the imaginary part, since $`\|\cdot\|^{i t}` is
+unitary for every real $`t`.
 
-Twisting `χ` by `‖·‖ ^ (-σ)` gives the **unitary part** of `χ`, a Hecke character with values of
-absolute value `1`, and `χ` is its unitary part times `‖·‖ ^ σ`.  Characters of finite order, in
-particular those coming from ray class characters, have shift `0`.
+Twisting $`\chi` by $`\|\cdot\|^{-\sigma}` gives the *unitary part* of $`\chi`, a Hecke character
+with values of absolute value $`1`, and $`\chi` is its unitary part times $`\|\cdot\|^{\sigma}`.
+Characters of finite order, in particular those coming from ray class characters, have shift $`0`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.normPow`: the Hecke character `c ↦ ‖c‖ ^ s` for a
-  complex exponent `s`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.shift`: the real exponent `σ` with `|χ| = ‖·‖ ^ σ`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart`: the unitary Hecke character
-  `χ · ‖·‖ ^ (-σ)`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.normPow`: the Hecke character
+  $`c \mapsto \|c\|^s` for a complex exponent $`s`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.shift`: the real exponent $`\sigma` with
+  $`|\chi| = \|\cdot\|^{\sigma}`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart`: the unitary Hecke character
+  $`\chi \cdot \|\cdot\|^{-\sigma}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.norm_apply_eq_rpow_shift`: `|χ(c)| = ‖c‖ ^ σ`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.shift_eq_of_norm_apply_eq_rpow`: the shift is the
-  only real exponent with this property.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.shift_eq_zero_iff`: the shift vanishes exactly for
-  unitary characters.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.norm_unitaryPart`: the unitary part takes values of
-  absolute value `1`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart_mul_normPow_shift`: a Hecke character is
-  its unitary part times `‖·‖ ^ σ`, and `unitaryPart_mul_normPow` shows this decomposition is
-  unique.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.shift_ofRayClassCharacter`: characters coming from
-  ray class characters have shift `0`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_apply_eq_rpow_shift`:
+  $`|\chi(c)| = \|c\|^{\sigma}`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.shift_eq_of_norm_apply_eq_rpow`: the shift is
+  the only real exponent with this property.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.shift_eq_zero_iff`: the shift vanishes exactly
+  for unitary characters.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.norm_unitaryPart`: the unitary part takes
+  values of absolute value $`1`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart_mul_normPow_shift`: a Hecke
+  character is its unitary part times $`\|\cdot\|^{\sigma}`, and
+  {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart_mul_normPow)}`unitaryPart_mul_normPow`
+  shows this decomposition is unique.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.shift_ofRayClassCharacter`: characters coming
+  from ray class characters have shift $`0`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §3.
 -/
 
 public section
@@ -73,21 +80,21 @@ variable {K : Type*} [Field K] [NumberField K]
 
 namespace HeckeCharacter
 
-/-! ### The norm characters `‖·‖ ^ s` -/
+/-! ### The norm characters $`\|\cdot\|^s` -/
 
 variable (K) in
-/-- **The norm character** `c ↦ ‖c‖ ^ s` of the idele class group, for a complex exponent `s`.
-It is unitary exactly when `s` is purely imaginary. -/
+/-- *The norm character* $`c \mapsto \|c\|^s` of the idele class group, for a complex exponent
+{lean}`s`. It is unitary exactly when {lean}`s` is purely imaginary. -/
 def normPow (s : ℂ) : HeckeCharacter K :=
   ideleClassNorm.cpowCharacter continuous_ideleClassNorm s
 
-/-- The value of the norm character `‖·‖ ^ s` at an idele class `c` is `‖c‖ ^ s`. -/
+/-- The value of the norm character $`\|\cdot\|^s` at an idele class {lean}`c` is $`\|c\|^s`. -/
 @[simp]
 theorem normPow_apply (s : ℂ) (c : IdeleClassGroup (𝓞 K) K) :
     ((normPow K s c : ℂˣ) : ℂ) = (((ideleClassNorm c : ℝ≥0) : ℝ) : ℂ) ^ s :=
   MonoidHom.coe_cpowCharacter_apply _ _ s c
 
-/-- The absolute value of `‖c‖ ^ s` is `‖c‖ ^ Re s`. -/
+/-- The absolute value of $`\|c\|^s` is $`\|c\|^{\operatorname{Re} s}`. -/
 theorem norm_normPow_apply (s : ℂ) (c : IdeleClassGroup (𝓞 K) K) :
     ‖((normPow K s c : ℂˣ) : ℂ)‖ = ((ideleClassNorm c : ℝ≥0) : ℝ) ^ s.re := by
   exact MonoidHom.norm_coe_cpowCharacter_apply _ _ s c
@@ -122,8 +129,8 @@ theorem normPow_neg (s : ℂ) : normPow K (-s) = (normPow K s)⁻¹ :=
 
 /-! ### The shift -/
 
-/-- The idele with infinite component `exp t` at every infinite place and finite component `1`;
-its idele norm is `exp t ^ [K : ℚ]`. -/
+/-- The idele with infinite component $`\exp t` at every infinite place and finite component $`1`;
+its idele norm is $`(\exp t)^{[K : \mathbb{Q}]}`. -/
 private def diagonalIdele (t : ℝ) : IdeleGroup (𝓞 K) K :=
   Units.map ((MonoidHom.inl _ _).comp
     ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm.toMonoidHom.comp
@@ -220,19 +227,19 @@ private theorem exists_norm_apply_eq_rpow (χ : HeckeCharacter K) :
   simp only [t]
   field_simp
 
-/-- **The shift of a Hecke character**: the unique real number `σ` with `|χ(c)| = ‖c‖ ^ σ` for
-every idele class `c`. -/
+/-- *The shift of a Hecke character*: the unique real number $`\sigma` with
+$`|\chi(c)| = \|c\|^{\sigma}` for every idele class $`c`. -/
 def shift (χ : HeckeCharacter K) : ℝ :=
   (exists_norm_apply_eq_rpow χ).choose
 
-/-- **The absolute value of a Hecke character is the shift-th power of the idele class norm.** -/
+/-- *The absolute value of a Hecke character is the shift-th power of the idele class norm.* -/
 @[simp]
 theorem norm_apply_eq_rpow_shift (χ : HeckeCharacter K) (c : IdeleClassGroup (𝓞 K) K) :
     ‖(χ c : ℂ)‖ = ((ideleClassNorm c : ℝ≥0) : ℝ) ^ χ.shift :=
   (exists_norm_apply_eq_rpow χ).choose_spec c
 
-/-- **Uniqueness of the shift**: if `|χ| = ‖·‖ ^ σ` for a real number `σ`, then `σ` is the shift
-of `χ`. -/
+/-- *Uniqueness of the shift*: if $`|\chi| = \|\cdot\|^{\sigma}` for a real number {lean}`σ`, then
+{lean}`σ` is the shift of {lean}`χ`. -/
 theorem shift_eq_of_norm_apply_eq_rpow {χ : HeckeCharacter K} {σ : ℝ}
     (h : ∀ c, ‖(χ c : ℂ)‖ = ((ideleClassNorm c : ℝ≥0) : ℝ) ^ σ) : χ.shift = σ := by
   obtain ⟨c, hc⟩ := ideleClassNorm_surjective (K := K) (Units.mk0 2 two_ne_zero)
@@ -240,12 +247,12 @@ theorem shift_eq_of_norm_apply_eq_rpow {χ : HeckeCharacter K} {σ : ℝ}
   have := (norm_apply_eq_rpow_shift χ c).symm.trans (h c)
   rwa [h2, Real.rpow_right_inj two_pos (by norm_num)] at this
 
-/-- The shift of the norm character `‖·‖ ^ s` is the real part of `s`. -/
+/-- The shift of the norm character $`\|\cdot\|^s` is the real part of {lean}`s`. -/
 @[simp]
 theorem shift_normPow (s : ℂ) : (normPow K s).shift = s.re :=
   shift_eq_of_norm_apply_eq_rpow (norm_normPow_apply s)
 
-/-- The trivial character has shift `0`. -/
+/-- The trivial character has shift $`0`. -/
 @[simp]
 theorem shift_one : (1 : HeckeCharacter K).shift = 0 :=
   shift_eq_of_norm_apply_eq_rpow fun c ↦ by simp
@@ -262,13 +269,13 @@ theorem shift_mul (χ ψ : HeckeCharacter K) : (χ * ψ).shift = χ.shift + ψ.s
 theorem shift_inv (χ : HeckeCharacter K) : χ⁻¹.shift = -χ.shift := by
   rw [eq_neg_iff_add_eq_zero, ← shift_mul, inv_mul_cancel, shift_one]
 
-/-- **The shift vanishes exactly for unitary Hecke characters.** -/
+/-- *The shift vanishes exactly for unitary Hecke characters.* -/
 theorem shift_eq_zero_iff (χ : HeckeCharacter K) :
     χ.shift = 0 ↔ ∀ c, ‖(χ c : ℂ)‖ = 1 := by
   refine ⟨fun h c ↦ by rw [norm_apply_eq_rpow_shift, h, Real.rpow_zero], fun h ↦ ?_⟩
   exact shift_eq_of_norm_apply_eq_rpow fun c ↦ by rw [h, Real.rpow_zero]
 
-/-- **A Hecke character of finite order has shift `0`**: its values are roots of unity. -/
+/-- *A Hecke character of finite order has shift $`0`*: its values are roots of unity. -/
 theorem shift_eq_zero_of_isOfFinOrder {χ : HeckeCharacter K} (hχ : IsOfFinOrder χ) :
     χ.shift = 0 := by
   obtain ⟨n, hn, hχn⟩ := hχ.exists_pow_eq_one
@@ -276,7 +283,7 @@ theorem shift_eq_zero_of_isOfFinOrder {χ : HeckeCharacter K} (hχ : IsOfFinOrde
   have hpow : (χ ^ n) c = χ c ^ n := pow_apply χ n c
   rw [← Units.val_pow_eq_pow_val, ← hpow, hχn, FunLike.coe_one, Pi.one_apply, Units.val_one]
 
-/-- **Hecke characters coming from ray class characters have shift `0`.** -/
+/-- *Hecke characters coming from ray class characters have shift $`0`.* -/
 @[simp]
 theorem shift_ofRayClassCharacter {𝔪 : Modulus K} (η : RayClassCharacter 𝔪) :
     (ofRayClassCharacter 𝔪 η).shift = 0 :=
@@ -284,34 +291,35 @@ theorem shift_ofRayClassCharacter {𝔪 : Modulus K} (η : RayClassCharacter �
 
 /-! ### The unitary part -/
 
-/-- **The unitary part of a Hecke character** `χ`: the twist `χ · ‖·‖ ^ (-σ)` by the inverse power
-of the idele class norm, where `σ` is the shift of `χ`.  It takes values of absolute value `1`. -/
+/-- *The unitary part of a Hecke character* {lean}`χ`: the twist $`\chi \cdot \|\cdot\|^{-\sigma}`
+by the inverse power of the idele class norm, where $`\sigma` is the shift of {lean}`χ`. It takes
+values of absolute value $`1`. -/
 def unitaryPart (χ : HeckeCharacter K) : HeckeCharacter K :=
   χ * normPow K (-χ.shift)
 
-/-- The unitary part of `χ` is `χ` times the norm character with exponent `-σ`. -/
+/-- The unitary part of {lean}`χ` is {lean}`χ` times the norm character with exponent $`-\sigma`. -/
 theorem unitaryPart_def (χ : HeckeCharacter K) :
     χ.unitaryPart = χ * normPow K (-χ.shift) :=
   (rfl)
 
-/-- The value of the unitary part of `χ` at `c` is `χ(c) · ‖c‖ ^ (-σ)`. -/
+/-- The value of the unitary part of {lean}`χ` at {lean}`c` is $`\chi(c) \cdot \|c\|^{-\sigma}`. -/
 @[simp]
 theorem unitaryPart_apply (χ : HeckeCharacter K) (c : IdeleClassGroup (𝓞 K) K) :
     ((χ.unitaryPart c : ℂˣ) : ℂ) =
       (χ c : ℂ) * (((ideleClassNorm c : ℝ≥0) : ℝ) : ℂ) ^ (-(χ.shift : ℂ)) := by
   rw [unitaryPart_def, mul_apply, Units.val_mul, normPow_apply]
 
-/-- The unitary part of a Hecke character has shift `0`. -/
+/-- The unitary part of a Hecke character has shift $`0`. -/
 @[simp]
 theorem shift_unitaryPart (χ : HeckeCharacter K) : χ.unitaryPart.shift = 0 := by
   simp [unitaryPart_def]
 
-/-- **The unitary part of a Hecke character takes values of absolute value `1`.** -/
+/-- *The unitary part of a Hecke character takes values of absolute value $`1`.* -/
 theorem norm_unitaryPart (χ : HeckeCharacter K) (c : IdeleClassGroup (𝓞 K) K) :
     ‖((χ.unitaryPart c : ℂˣ) : ℂ)‖ = 1 :=
   (shift_eq_zero_iff _).mp (shift_unitaryPart χ) c
 
-/-- **The unitary decomposition**: a Hecke character is its unitary part times the shift-th power
+/-- *The unitary decomposition*: a Hecke character is its unitary part times the shift-th power
 of the idele class norm. -/
 @[simp]
 theorem unitaryPart_mul_normPow_shift (χ : HeckeCharacter K) :
@@ -345,14 +353,14 @@ theorem unitaryPart_unitaryPart (χ : HeckeCharacter K) : χ.unitaryPart.unitary
   rw [unitaryPart_def, shift_unitaryPart, Complex.ofReal_zero, neg_zero, normPow_zero]
   exact mul_one (χ.unitaryPart)
 
-/-- **Uniqueness of the unitary decomposition**: the unitary part of `ψ · ‖·‖ ^ σ`, for a unitary
-Hecke character `ψ` and a real number `σ`, is `ψ`. -/
+/-- *Uniqueness of the unitary decomposition*: the unitary part of $`\psi \cdot \|\cdot\|^{\sigma}`,
+for a unitary Hecke character {lean}`ψ` and a real number {lean}`σ`, is {lean}`ψ`. -/
 theorem unitaryPart_mul_normPow {ψ : HeckeCharacter K} (hψ : ψ.shift = 0) (σ : ℝ) :
     (ψ * normPow K σ).unitaryPart = ψ := by
   rw [unitaryPart_def, shift_mul, shift_normPow, hψ, zero_add, Complex.ofReal_re, mul_assoc ψ,
     ← normPow_add, add_neg_cancel, normPow_zero, mul_one ψ]
 
-/-- Every real norm-power Hecke character `‖·‖ ^ σ` has trivial unitary part. -/
+/-- Every real norm-power Hecke character $`\|\cdot\|^{\sigma}` has trivial unitary part. -/
 @[simp]
 theorem unitaryPart_normPow_ofReal (σ : ℝ) : (normPow K σ).unitaryPart = 1 := by
   have h := unitaryPart_mul_normPow (K := K) (ψ := 1) shift_one σ

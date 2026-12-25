@@ -7,24 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The component of `V_𝔸` at a finite place
+# The component of $`V_{\mathbb{A}}` at a finite place
 
-Let `K` be a number field with adele ring `𝔸_K` and let `V` be a `K`-vector space. For a finite
-place `v` of `K`, the projection `𝔸_K → K_v`, `a ↦ a_v`, is a continuous `K`-algebra homomorphism
-(`NumberField.AdeleRing.proj`, in `TauCeti.NumberTheory.NumberField.Global.Adeles.Place`).
-Tensoring it with `V` gives the component map
-`V_𝔸 = 𝔸_K ⊗[K] V → K_v ⊗[K] V`, `x ↦ x_v` (`TauCeti.GlobalNumberFields.adeleTensorProj`). It
-is compatible with the `𝔸_K`-action, `(a • x)_v = a_v • x_v`, and in the coordinates of a basis `b`
-of `V` it takes the coordinates of `x` in `b_𝔸` to their `v`-components.
+Let $`K` be a number field with adele ring $`\mathbb{A}_K` and let $`V` be a $`K`-vector space. For
+a finite place $`v` of $`K`, the projection $`\mathbb{A}_K \to K_v`, $`a \mapsto a_v`, is a
+continuous $`K`-algebra homomorphism ({name}`NumberField.AdeleRing.proj`, in
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Place`). Tensoring it with $`V` gives the
+component map $`V_{\mathbb{A}} = \mathbb{A}_K \otimes_{K} V \to K_v \otimes_{K} V`, $`x \mapsto x_v`
+({forward}`TauCeti.GlobalNumberFields.adeleTensorProj`). It is compatible with the
+$`\mathbb{A}_K`-action, $`(a \cdot x)_v = a_v \cdot x_v`, and in the coordinates of a basis $`b` of
+$`V` it takes the coordinates of $`x` in $`b_{\mathbb{A}}` to their $`v`-components.
 
 ## Main definitions and results
 
-* `TauCeti.GlobalNumberFields.adeleTensorProj`: the component map `V_𝔸 → K_v ⊗[K] V`.
-* `TauCeti.GlobalNumberFields.adeleTensorProj_smul`: compatibility with the `𝔸_K`-action.
-* `TauCeti.GlobalNumberFields.repr_baseChange_adeleTensorProj`,
-  `TauCeti.GlobalNumberFields.adeleTensorProj_eq_equivFun_symm`: the component at `v` in
+* {forward}`TauCeti.GlobalNumberFields.adeleTensorProj`: the component map
+  $`V_{\mathbb{A}} \to K_v \otimes_{K} V`.
+* {forward}`TauCeti.GlobalNumberFields.adeleTensorProj_smul`: compatibility with the
+  $`\mathbb{A}_K`-action.
+* {forward}`TauCeti.GlobalNumberFields.repr_baseChange_adeleTensorProj`,
+  {forward}`TauCeti.GlobalNumberFields.adeleTensorProj_eq_equivFun_symm`: the component at $`v` in
   coordinates.
 -/
 
@@ -42,9 +48,10 @@ variable {K : Type*} [Field K] [NumberField K]
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
 variable (K V) in
-/-- **The component at a finite place** of `V_𝔸 = 𝔸_K ⊗[K] V`: the `K`-linear map
-`V_𝔸 → K_v ⊗[K] V`, `x ↦ x_v`, obtained by tensoring the projection `𝔸_K → K_v`
-(`NumberField.AdeleRing.proj`) with `V`. -/
+/-- *The component at a finite place* of $`V_{\mathbb{A}} = \mathbb{A}_K \otimes_{K} V`: the
+{lean}`K`-linear map $`V_{\mathbb{A}} \to K_v \otimes_{K} V`, $`x \mapsto x_v`, obtained by
+tensoring the projection $`\mathbb{A}_K \to K_v` ({name}`NumberField.AdeleRing.proj`) with
+{lean}`V`. -/
 def adeleTensorProj (v : HeightOneSpectrum (𝓞 K)) : 𝔸[K] ⊗[K] V →ₗ[K] v.adicCompletion K ⊗[K] V :=
   (AdeleRing.proj K v).toAlgHom.toLinearMap.rTensor V
 
@@ -53,8 +60,8 @@ theorem adeleTensorProj_tmul (v : HeightOneSpectrum (𝓞 K)) (a : 𝔸[K]) (x :
     adeleTensorProj K V v (a ⊗ₜ x) = a.2 v ⊗ₜ x := by
   simp [adeleTensorProj]
 
-/-- **The component at `v` of an `𝔸_K`-multiple**: `(a • x)_v = a_v • x_v` for `a ∈ 𝔸_K` and
-`x ∈ V_𝔸`. -/
+/-- *The component at {lean}`v` of an $`\mathbb{A}_K`-multiple*: $`(a \cdot x)_v = a_v \cdot x_v`
+for $`a \in \mathbb{A}_K` and $`x \in V_{\mathbb{A}}`. -/
 @[simp]
 theorem adeleTensorProj_smul (v : HeightOneSpectrum (𝓞 K)) (a : 𝔸[K]) (x : 𝔸[K] ⊗[K] V) :
     adeleTensorProj K V v (a • x) = a.2 v • adeleTensorProj K V v x := by
@@ -62,9 +69,9 @@ theorem adeleTensorProj_smul (v : HeightOneSpectrum (𝓞 K)) (a : 𝔸[K]) (x :
   | tmul b x => simp [TensorProduct.smul_tmul', ← AdeleRing.proj_apply]
   | add x y hx hy => simp [smul_add, hx, hy]
 
-/-- **Coordinates of the component at `v`**: for a basis `b` of `V`, the coordinates of `x_v` in
-the basis `b_v` of `K_v ⊗[K] V` are the `v`-components of the coordinates of `x` in the basis
-`b_𝔸` of `V_𝔸`. -/
+/-- *Coordinates of the component at {lean}`v`*: for a basis {lean}`b` of {lean}`V`, the coordinates
+of $`x_v` in the basis $`b_v` of $`K_v \otimes_{K} V` are the {lean}`v`-components of the
+coordinates of {lean}`x` in the basis $`b_{\mathbb{A}}` of $`V_{\mathbb{A}}`. -/
 @[simp]
 theorem repr_baseChange_adeleTensorProj {κ : Type*} (b : Basis κ K V)
     (v : HeightOneSpectrum (𝓞 K)) (x : 𝔸[K] ⊗[K] V) (i : κ) :
@@ -74,8 +81,9 @@ theorem repr_baseChange_adeleTensorProj {κ : Type*} (b : Basis κ K V)
   | tmul a x => simp [Basis.baseChange_repr_tmul, ← AdeleRing.proj_apply]
   | add x y hx hy => simp [hx, hy, ← AdeleRing.proj_apply]
 
-/-- **The component at `v` in coordinates**: for a basis `b` of `V`, `x_v` is the point of
-`K_v ⊗[K] V` whose `b_v`-coordinates are the `v`-components of the `b_𝔸`-coordinates of `x`. -/
+/-- *The component at {lean}`v` in coordinates*: for a basis {lean}`b` of {lean}`V`, $`x_v` is the
+point of $`K_v \otimes_{K} V` whose $`b_v`-coordinates are the {lean}`v`-components of the
+$`b_{\mathbb{A}}`-coordinates of {lean}`x`. -/
 theorem adeleTensorProj_eq_equivFun_symm {κ : Type*} [Finite κ] (b : Basis κ K V)
     (v : HeightOneSpectrum (𝓞 K)) (x : 𝔸[K] ⊗[K] V) :
     adeleTensorProj K V v x =

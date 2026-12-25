@@ -11,25 +11,27 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Basic
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 
+set_option doc.verso true
+
 /-!
 # Cubic residue symbols of rational integers
 
-In the third cyclotomic field, the cubic residue symbol `(n / m)₃` is `1` for coprime
-rational integers `n` and `m`, where the denominator means the ideal `m 𝓞 K`.
+In the third cyclotomic field, the cubic residue symbol $`(n / m)_3` is $`1` for coprime
+rational integers $`n` and $`m`, where the denominator means the ideal $`m \mathcal{O} K`.
 In particular this handles two distinct inert rational primes in cubic reciprocity.
 No primality or sign condition is needed: conjugation fixes both rational integers
 and their principal ideals, but squares every cube root of unity.
 
-The proof uses `Ideal.map_powerResidueSymbolIdeal` and Mathlib's cyclotomic Galois
-coordinate `IsCyclotomicExtension.Rat.galEquivZMod`, through
-`TauCeti.exists_gal_apply_eq_sq_of_three`. It applies also at denominators
-divisible by `3`, with the convention that prime factors above `3` contribute the
+The proof uses {name}`Ideal.map_powerResidueSymbolIdeal` and Mathlib's cyclotomic Galois
+coordinate {name}`IsCyclotomicExtension.Rat.galEquivZMod`, through
+{name}`TauCeti.exists_gal_apply_eq_sq_of_three`. It applies also at denominators
+divisible by $`3`, with the convention that prime factors above $`3` contribute the
 trivial character to the power residue symbol.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §4, proof of Theorem 4.6, Case 1.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3,
+* N. Xu, _Reciprocity Laws_, §4, proof of Theorem 4.6, Case 1.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3,
   proof of Theorem 3.1, first case.
 -/
 
@@ -42,9 +44,9 @@ namespace Ideal
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
   [HasEnoughRootsOfUnity (𝓞 K) 3]
 
-/-- The cubic residue symbol of coprime rational integers is trivial in the third
-cyclotomic field. In particular, `(n / q)₃ = 1` for a rational prime `q ≡ 2 (mod 3)`
-and an integer `n` prime to `q`. The denominator is the principal ideal `m 𝓞 K`. -/
+/-- The cubic residue symbol of coprime rational integers is trivial in the third cyclotomic field.
+In particular, $`(n / q)_3 = 1` for a rational prime $`q \equiv 2 (\operatorname{mod}(3))` and an
+integer {lean}`n` prime to $`q`. The denominator is the principal ideal $`m \mathcal{O} K`. -/
 @[simp]
 theorem powerResidueSymbolIdeal_intCast_three {m n : ℤ} (h : IsCoprime n m) :
     powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 3 n = 1 := by

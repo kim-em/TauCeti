@@ -9,35 +9,42 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.OpenSubgroup
 
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order Hecke characters
 
 A finite-order Hecke character is locally constant: its kernel is an open subgroup of the idele
-class group.  Every open subgroup of the idele class group contains a ray subgroup
-(`exists_raySubgroup_le_of_isOpen`), and a Hecke character trivial on `raySubgroup 𝔪` is the
-pullback of a ray class character of `𝔪` (`HeckeCharacter.mem_range_ofRayClassCharacter_iff`).
+class group. Every open subgroup of the idele class group contains a ray subgroup
+({name (full := TauCeti.GlobalNumberFields.exists_raySubgroup_le_of_isOpen)}`exists_raySubgroup_le_of_isOpen`),
+and a Hecke character trivial on $`\operatorname{raySubgroup}(\mathfrak{m})` is the pullback of a
+ray class character of $`\mathfrak{m}`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.mem_range_ofRayClassCharacter_iff)}`HeckeCharacter.mem_range_ofRayClassCharacter_iff`).
 Together with the finiteness of the ray class groups this proves that, for a Hecke character, the
 following are equivalent: it has finite order, its kernel is open, and it is the pullback of a ray
-class character of some modulus.  The finite-order Hecke characters are therefore exactly the
+class character of some modulus. The finite-order Hecke characters are therefore exactly the
 characters of the ray class groups, which is why the ray class L-functions exhaust the Hecke
 L-functions of finite-order characters.
 
 ## Main results
 
-* `HeckeCharacter.isOpen_ker_of_isFiniteOrder`: a finite-order Hecke character has open kernel.
-* `HeckeCharacter.exists_ofRayClassCharacter_eq_of_isOpen_ker`: a Hecke character with open kernel
-  is the pullback of a ray class character.
-* `HeckeCharacter.isFiniteOrder_iff_exists_rayClassCharacter`: a Hecke character has finite order
-  exactly when it is the pullback of a ray class character of some modulus.
-* `HeckeCharacter.isFiniteOrder_iff_isOpen_ker`: a Hecke character has finite order exactly when
-  its kernel is open.
-* `HeckeCharacter.rayClassCharacterAt`: the unique ray class character representing a Hecke
-  character at a specified modulus.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.isOpen_ker_of_isFiniteOrder)}`HeckeCharacter.isOpen_ker_of_isFiniteOrder`:
+  a finite-order Hecke character has open kernel.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.exists_ofRayClassCharacter_eq_of_isOpen_ker)}`HeckeCharacter.exists_ofRayClassCharacter_eq_of_isOpen_ker`:
+  a Hecke character with open kernel is the pullback of a ray class character.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.isFiniteOrder_iff_exists_rayClassCharacter)}`HeckeCharacter.isFiniteOrder_iff_exists_rayClassCharacter`:
+  a Hecke character has finite order exactly when it is the pullback of a ray class character of
+  some modulus.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.isFiniteOrder_iff_isOpen_ker)}`HeckeCharacter.isFiniteOrder_iff_isOpen_ker`:
+  a Hecke character has finite order exactly when its kernel is open.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.rayClassCharacterAt)}`HeckeCharacter.rayClassCharacterAt`:
+  the unique ray class character representing a Hecke character at a specified modulus.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1 and Chapter VII, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1 and Chapter VII, §6.
 -/
 
 public section
@@ -61,22 +68,22 @@ theorem isOpen_ker_of_isFiniteOrder {χ : HeckeCharacter K} (hχ : χ.IsFiniteOr
   simpa only [MonoidHom.coe_ker, MonoidHom.coe_ofClass] using
     (ContinuousMonoidHom.isOpen_ker_of_isOfFinOrder hχ')
 
-/-- **A Hecke character pulled back from a ray class character has open kernel.** -/
+/-- *A Hecke character pulled back from a ray class character has open kernel.* -/
 theorem isOpen_ker_ofRayClassCharacter {𝔪 : Modulus K} (η : RayClassCharacter 𝔪) :
     IsOpen (((ofRayClassCharacter 𝔪 η : HeckeCharacter K) :
       IdeleClassGroup (𝓞 K) K →* ℂˣ).ker : Set (IdeleClassGroup (𝓞 K) K)) :=
   isOpen_ker_of_isFiniteOrder (isFiniteOrder_ofRayClassCharacter η)
 
-/-- **A Hecke character with open kernel is the pullback of a ray class character** of some
-modulus `𝔪`.  Together with `isOpen_ker_ofRayClassCharacter` this identifies the Hecke characters
-with open kernel with the ray class characters of all moduli. -/
+/-- *A Hecke character with open kernel is the pullback of a ray class character* of some modulus
+$`\mathfrak{m}`. Together with {name}`isOpen_ker_ofRayClassCharacter` this identifies the Hecke
+characters with open kernel with the ray class characters of all moduli. -/
 theorem exists_ofRayClassCharacter_eq_of_isOpen_ker {χ : HeckeCharacter K}
     (hχ : IsOpen ((χ : IdeleClassGroup (𝓞 K) K →* ℂˣ).ker : Set (IdeleClassGroup (𝓞 K) K))) :
     ∃ (𝔪 : Modulus K) (η : RayClassCharacter 𝔪), ofRayClassCharacter 𝔪 η = χ := by
   obtain ⟨𝔪, h𝔪⟩ := exists_raySubgroup_le_of_isOpen _ hχ
   exact ⟨𝔪, MonoidHom.mem_range.mp (mem_range_ofRayClassCharacter_iff.mpr h𝔪)⟩
 
-/-- **Finite-order Hecke characters are exactly the ray class characters**: a Hecke character has
+/-- *Finite-order Hecke characters are exactly the ray class characters*: a Hecke character has
 finite order exactly when it is the pullback of a ray class character of some modulus. -/
 theorem isFiniteOrder_iff_exists_rayClassCharacter (χ : HeckeCharacter K) :
     χ.IsFiniteOrder ↔
@@ -85,7 +92,7 @@ theorem isFiniteOrder_iff_exists_rayClassCharacter (χ : HeckeCharacter K) :
   rintro ⟨𝔪, η, rfl⟩
   exact isFiniteOrder_ofRayClassCharacter η
 
-/-- **A Hecke character has finite order exactly when its kernel is open.** -/
+/-- *A Hecke character has finite order exactly when its kernel is open.* -/
 theorem isFiniteOrder_iff_isOpen_ker (χ : HeckeCharacter K) :
     χ.IsFiniteOrder ↔
       IsOpen ((χ : IdeleClassGroup (𝓞 K) K →* ℂˣ).ker : Set (IdeleClassGroup (𝓞 K) K)) := by
@@ -93,8 +100,8 @@ theorem isFiniteOrder_iff_isOpen_ker (χ : HeckeCharacter K) :
   obtain ⟨𝔪, η, rfl⟩ := exists_ofRayClassCharacter_eq_of_isOpen_ker h
   exact isFiniteOrder_ofRayClassCharacter η
 
-/-- The unique ray class character of `𝔪` whose pullback is `χ`, given that `χ` comes from
-`RayClassGroup 𝔪`. -/
+/-- The unique ray class character of {lean}`𝔪` whose pullback is {lean}`χ`, given that {lean}`χ`
+comes from {lean}`RayClassGroup 𝔪`. -/
 noncomputable def rayClassCharacterAt (χ : HeckeCharacter K) (𝔪 : Modulus K)
     (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) : RayClassCharacter 𝔪 :=
   hχ.choose

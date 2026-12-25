@@ -13,62 +13,72 @@ import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.RingTheory.FractionalIdeal.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite Tate integral
 
-Let `K` be a number field, `𝔸_{K,f}ˣ` its finite ideles, `Ô^× ⊂ 𝔸_{K,f}ˣ` the everywhere-integral
-units and `|x| = ∏_v |x_v|_v` the idele norm, read here as the Haar character
-`MeasureTheory.distribHaarChar` of `x` on the finite adeles. For a character `ψ` of the finite
-ideles and a set `S` of finite places, this file computes Tate's zeta integral of `ψ` at the finite
-places against a function `f` that is determined at `S`: if `f` vanishes unless `x` is integral
-outside `S` and a unit at `S`, `f(u) ψ(u) = 1_V(u)` on `Ô^×`, and `f` depends on integral ideles
-only through their components at `S`, then for `Re s > 1` and every left-invariant measure `μ` that
-is finite on compact sets,
+Let $`K` be a number field, $`\mathbb{A}_{K,f}^x` its finite ideles,
+$`\hat{O}^\times \subset \mathbb{A}_{K,f}^\times` the everywhere-integral units and
+$`|x| = \prod_v |x_v|_v` the idele norm, read here as the Haar character
+{name}`MeasureTheory.distribHaarChar` of $`x` on the finite adeles. For a character $`\psi` of the
+finite ideles and a set $`S` of finite places, this file computes Tate's zeta integral of $`\psi` at
+the finite places against a function $`f` that is determined at $`S`: if $`f` vanishes unless $`x`
+is integral outside $`S` and a unit at $`S`, $`f(u) \psi(u) = 1_V(u)` on $`\hat{O}^\times`, and $`f`
+depends on integral ideles only through their components at $`S`, then for
+$`\operatorname{Re} s > 1` and every left-invariant measure $`\mu` that is finite on compact sets,
 
-`∫ f(x) ψ(x) |x| ^ s dμ(x) = L^S(s, ψ) · μ(Ô^× ∩ V)`,
+$`\int f(x) \psi(x) |x|^s \, d\mu(x) = L^S(s, \psi) \cdot \mu(\hat{O}^\times \cap V)`,
 
-where `L^S(s, ψ) = ∏_{v ∉ S} (1 - ψ(ϖ_v) N(v) ^ (-s))⁻¹` is the partial Euler product
-`TauCeti.primeEulerProduct` of the values of `ψ` at uniformizers.
+where $`L^S(s, \psi) = \prod_{v \notin S} (1 - \psi(\varpi_v) N(v)^{-s})^{-1}` is the partial Euler
+product {name}`TauCeti.primeEulerProduct` of the values of $`\psi` at uniformizers.
 
 The computation is Tate's, at the finite places only. The fractional ideal of a finite idele
-(`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal`) has kernel `Ô^×`, so the integrand is
-supported on the integral ideles, the disjoint union over the nonzero integral ideals `𝔞` of the
-cosets `ϖ ^ 𝔞 · Ô^×` (`IsDedekindDomain.FiniteAdeleRing.uniformizerPow`). On the coset of `𝔞` the
-idele norm is `N(𝔞)⁻¹`
-(`TauCeti.GlobalNumberFields.coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm`) and
-the integrand is `ψ(ϖ ^ 𝔞) N(𝔞) ^ (-s)` times the translate of `1_V`, so by invariance of `μ` its
-integral is `ψ(ϖ ^ 𝔞) N(𝔞) ^ (-s) μ(Ô^× ∩ V)`. The map `𝔞 ↦ ψ(ϖ ^ 𝔞)` on the ideals prime to `S`,
-extended by zero, is completely multiplicative (`MonoidHom.heckeIdealCharacter`), so the sum of
-these terms is the Euler product by `TauCeti.hasSum_primeEulerProduct`.
+({name}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal`) has kernel $`\hat{O}^\times`, so the
+integrand is supported on the integral ideles, the disjoint union over the nonzero integral ideals
+$`\mathfrak{a}` of the cosets $`\varpi^{\mathfrak{a}} \cdot \hat{O}^\times`
+({name}`IsDedekindDomain.FiniteAdeleRing.uniformizerPow`). On the coset of $`\mathfrak{a}` the idele
+norm is $`N(\mathfrak{a})^{-1}`
+({name}`TauCeti.GlobalNumberFields.coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm`) and the
+integrand is $`\psi(\varpi^{\mathfrak{a}}) N(\mathfrak{a})^{-s}` times the translate of $`1_V`, so
+by invariance of $`\mu` its integral is
+$`\psi(\varpi^{\mathfrak{a}}) N(\mathfrak{a})^{-s} \mu(\hat{O}^\times \cap V)`. The map
+$`\mathfrak{a} \mapsto \psi(\varpi^{\mathfrak{a}})` on the ideals prime to $`S`, extended by zero,
+is completely multiplicative ({name}`MonoidHom.heckeIdealCharacter`), so the sum of these terms is
+the Euler product by {name}`TauCeti.hasSum_primeEulerProduct`.
 
-The Euler product converges when the Euler coefficients `ψ(ϖ_v)` (`MonoidHom.heckeCoeff`) have
-modulus at most one. This holds for the characters of interest, the *Hecke characters of type `n`*
-(`MonoidHom.IsHeckeOfType`), which are unitary (`MonoidHom.IsHeckeOfType.norm_heckeCoeff`).
+The Euler product converges when the Euler coefficients $`\psi(\varpi_v)`
+({name}`MonoidHom.heckeCoeff`) have modulus at most one. This holds for the characters of interest,
+the _Hecke characters of type $`n`_
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.OfType")}`MonoidHom.IsHeckeOfType`),
+which are unitary
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.OfType")}`MonoidHom.IsHeckeOfType.norm_heckeCoeff`).
 
 ## Main results
 
-* `MonoidHom.hasSum_heckeIdealCharacter_div_absNorm_cpow`: the Dirichlet series of the ideal
-  character is the partial Euler product `L^S(s, ψ)`.
-* `TauCeti.integrable_mul_distribHaarChar_cpow` and
-  `TauCeti.integral_mul_distribHaarChar_cpow_eq_primeEulerProduct_mul`: the finite Tate integral
-  converges and equals `L^S(s, ψ) · μ(Ô^× ∩ V)`.
+* {forward}`MonoidHom.hasSum_heckeIdealCharacter_div_absNorm_cpow`: the Dirichlet series of the
+  ideal character is the partial Euler product $`L^S(s, \psi)`.
+* {forward}`TauCeti.integrable_mul_distribHaarChar_cpow` and
+  {forward}`TauCeti.integral_mul_distribHaarChar_cpow_eq_primeEulerProduct_mul`: the finite Tate
+  integral converges and equals $`L^S(s, \psi) \cdot \mu(\hat{O}^\times \cap V)`.
 
 ## Provenance
 
 The finite Tate integral corresponds to results of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic PBC), file `src/Lib/ClassField/HeckeL/ContinuationAtOne.lean`:
-`New.IsHeckeOfType.integral_mul_finIdeleAbs_rpow_eq_eulerProd_mul` and
-`New.IsHeckeOfType.tate_integral`, and the proof follows its method, an unfolding over the fibres of
-the fractional-ideal map. Here the integral is stated for complex `s`,
-every left-invariant measure finite on compact sets, every set `S` of places and a measurable `V`,
+Apache 2.0, Copyright 2026 Anthropic PBC), file src/Lib/ClassField/HeckeL/ContinuationAtOne.lean:
+the source's theorem equating the integral against a power of the finite idele absolute value with
+an Euler product and the source's Tate integral theorem, and the proof follows its method, an
+unfolding over the fibres of the fractional-ideal map. Here the integral is stated for complex $`s`,
+every left-invariant measure finite on compact sets, every set $`S` of places and a measurable $`V`,
 under a bound on the Euler coefficients alone.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter XV, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter XV, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -86,10 +96,11 @@ section EulerProduct
 variable {K : Type*} [Field K] [NumberField K] {ψ : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ}
   {ϖ : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ} {S : Set (HeightOneSpectrum (𝓞 K))}
 
-/-- **The Dirichlet series of the ideal character is the partial Euler product.** If the Euler
-coefficients outside `S` have modulus at most one, then for `Re s > 1` the series
-`∑_𝔞 ψ(ϖ ^ 𝔞) N(𝔞) ^ (-s)` over the nonzero ideals prime to `S` sums to
-`L^S(s, ψ) = ∏_{v ∉ S} (1 - ψ(ϖ_v) N(v) ^ (-s))⁻¹`. -/
+/-- *The Dirichlet series of the ideal character is the partial Euler product.* If the Euler
+coefficients outside {lean}`S` have modulus at most one, then for $`\operatorname{Re} s > 1` the
+series $`\sum_{\mathfrak{a}} \psi(\varpi^{\mathfrak{a}}) N(\mathfrak{a})^{-s}` over the nonzero
+ideals prime to {lean}`S` sums to
+$`L^S(s, \psi) = \prod_{v \notin S} (1 - \psi(\varpi_v) N(v)^{-s})^{-1}`. -/
 theorem hasSum_heckeIdealCharacter_div_absNorm_cpow (hψ : ∀ v ∉ S, ‖ψ.heckeCoeff ϖ v‖ ≤ 1)
     {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun I : (Ideal (𝓞 K))⁰ ↦
@@ -113,8 +124,8 @@ variable {K : Type*} [Field K] [NumberField K] {μ : Measure (FiniteAdeleRing (�
   {S : Set (HeightOneSpectrum (𝓞 K))} {V : Set (FiniteAdeleRing (𝓞 K) K)ˣ}
   {f : (FiniteAdeleRing (𝓞 K) K)ˣ → ℂ} {s : ℂ}
 
-/-- A function vanishing unless `x` is a unit at `S` vanishes on the finite ideles whose fractional
-ideal is a nonzero integral ideal divisible by a prime of `S`. -/
+/-- A function vanishing unless {lean}`x` is a unit at {lean}`S` vanishes on the finite ideles whose
+fractional ideal is a nonzero integral ideal divisible by a prime of {lean}`S`. -/
 private theorem apply_eq_zero_of_not_isPrimeTo
     (hf₀ : ∀ x, f x ≠ 0 →
       (∀ v ∉ S, (x : FiniteAdeleRing (𝓞 K) K) v ∈ v.adicCompletionIntegers K) ∧
@@ -132,9 +143,9 @@ private theorem apply_eq_zero_of_not_isPrimeTo
     FractionalIdeal.count_coeIdeal_eq_zero_iff hI0] at h0
   exact h0 hdvd
 
-/-- On the finite ideles whose fractional ideal is a nonzero integral ideal `I`, the Tate integrand
-is the term of `I` in the Dirichlet series of the ideal character on the translate of `V` by
-`ϖ ^ I`, and `0` off it. -/
+/-- On the finite ideles whose fractional ideal is a nonzero integral ideal {lean}`I`, the Tate
+integrand is the term of {lean}`I` in the Dirichlet series of the ideal character on the translate
+of {lean}`V` by $`\varpi^I`, and $`0` off it. -/
 private theorem tateIntegrand_eq_indicator
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hf₀ : ∀ x, f x ≠ 0 →
@@ -191,8 +202,8 @@ private theorem tateIntegrand_eq_indicator
   · simp [apply_eq_zero_of_not_isPrimeTo hf₀ I hx hI,
       MonoidHom.heckeIdealCharacter_apply_of_not_isPrimeTo hI]
 
-/-- A finite idele where a function vanishing off the ideles integral outside `S` and units at `S`
-is nonzero has a nonzero integral ideal as its fractional ideal. -/
+/-- A finite idele where a function vanishing off the ideles integral outside {lean}`S` and units at
+{lean}`S` is nonzero has a nonzero integral ideal as its fractional ideal. -/
 private theorem exists_toFractionalIdeal_eq_mk0
     (hf₀ : ∀ x, f x ≠ 0 →
       (∀ v ∉ S, (x : FiniteAdeleRing (𝓞 K) K) v ∈ v.adicCompletionIntegers K) ∧
@@ -207,8 +218,10 @@ private theorem exists_toFractionalIdeal_eq_mk0
   refine ⟨toIntegralIdeal ⟨x, mem_integralFiniteIdeles.mpr hxint⟩, Units.ext ?_⟩
   rw [FractionalIdeal.coe_mk0, coe_toIntegralIdeal]
 
-/-- The integral, over the finite ideles with fractional ideal `J`, of a constant `e` on the
-translate of `V` by `ϖ ^ J` is `μ(Ô^× ∩ V) e`: the fibre is the coset `ϖ ^ J • Ô^×`. -/
+/-- The integral, over the finite ideles with fractional ideal {lean}`J`, of a constant {lean}`e` on
+the translate of {lean}`V` by $`\varpi^J` is $`\mu(\hat{O}^\times \cap V)\, e`: the fibre is the
+coset $`\varpi^J \cdot \hat{O}^\times`.
+-/
 private theorem setIntegral_preimage_toFractionalIdeal_indicator [μ.IsMulLeftInvariant]
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1)) (hV : MeasurableSet V)
     (J : (FractionalIdeal (𝓞 K)⁰ K)ˣ) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -220,7 +233,7 @@ private theorem setIntegral_preimage_toFractionalIdeal_indicator [μ.IsMulLeftIn
     ← Set.smul_set_inter, measure_smul, Set.inter_comm]
 
 /-- The finite Tate integral converges, and its value is the partial Euler product times
-`μ(Ô^× ∩ V)`. -/
+$`\mu(\hat{O}^\times \cap V)`. -/
 private theorem integrable_and_integral_eq [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ]
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hψ : ∀ v ∉ S, ‖ψ.heckeCoeff ϖ v‖ ≤ 1) (hV : MeasurableSet V)
@@ -281,14 +294,15 @@ private theorem integrable_and_integral_eq [μ.IsMulLeftInvariant] [IsFiniteMeas
   simp only [hint] at h
   exact h.unique (hc.mul_right _)
 
-/-- **The finite Tate integral converges.** Let `ϖ` be uniformizers of the completions, `S` a set of
-places such that the Euler coefficients `ψ(ι_v(ϖ_v))` of `ψ` have modulus at most one outside `S`,
-`V` a measurable set of finite ideles, and `f` a function on the finite ideles that vanishes unless
-`x` is integral outside `S` and a unit at `S`, satisfies `f(u) ψ(u) = 1_V(u)` on `Ô^×`, and takes
-the same value at an integral idele and at an integral unit with the same components at `S` (as it
-does when its value on integral ideles depends only on the components at `S`). Then for
-`Re s > 1` and every left-invariant measure `μ` that is finite on compact sets,
-`f(x) ψ(x) |x| ^ s` is integrable. -/
+/-- *The finite Tate integral converges.* Let {lean}`ϖ` be uniformizers of the completions,
+{lean}`S` a set of places such that the Euler coefficients $`\psi(\iota_v(\varpi_v))` of {lean}`ψ`
+have modulus at most one outside {lean}`S`, {lean}`V` a measurable set of finite ideles, and
+{lean}`f` a function on the finite ideles that vanishes unless $`x` is integral outside {lean}`S`
+and a unit at {lean}`S`, satisfies $`f(u) \psi(u) = 1_V(u)` on $`\hat{O}^\times`, and takes the same
+value at an integral idele and at an integral unit with the same components at {lean}`S` (as it does
+when its value on integral ideles depends only on the components at {lean}`S`). Then for
+$`\operatorname{Re} s > 1` and every left-invariant measure {lean}`μ` that is finite on compact
+sets, $`f(x) \psi(x) |x|^s` is integrable. -/
 theorem integrable_mul_distribHaarChar_cpow [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ]
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))
     (hψ : ∀ v ∉ S, ‖ψ.heckeCoeff ϖ v‖ ≤ 1) (hV : MeasurableSet V)
@@ -304,16 +318,18 @@ theorem integrable_mul_distribHaarChar_cpow [μ.IsMulLeftInvariant] [IsFiniteMea
       (fun x ↦ f x * ψ x * ((distribHaarChar (FiniteAdeleRing (𝓞 K) K) x : ℝ) : ℂ) ^ s) μ :=
   (integrable_and_integral_eq hϖ hψ hV hf₀ hf₁ hf₂ hs).1
 
-/-- **The finite Tate integral.** Under the hypotheses of
-`TauCeti.integrable_mul_distribHaarChar_cpow`, for `Re s > 1`,
+/-- *The finite Tate integral.* Under the hypotheses of
+{name}`TauCeti.integrable_mul_distribHaarChar_cpow`, for $`\operatorname{Re} s > 1`,
 
-`∫ f(x) ψ(x) |x| ^ s dμ(x) = L^S(s, ψ) · μ(Ô^× ∩ V)`,
+$`\int f(x) \psi(x) |x|^s \, d\mu(x) = L^S(s, \psi) \cdot \mu(\hat{O}^\times \cap V)`,
 
-where `L^S(s, ψ) = ∏_{v ∉ S} (1 - ψ(ι_v(ϖ_v)) N(v) ^ (-s))⁻¹` and `|x|` is the idele norm. For a
-Hecke character of type `n` the hypothesis on the Euler coefficients holds for every `S`
-(`MonoidHom.IsHeckeOfType.norm_heckeCoeff`). For an open `V ∋ 1` and a Haar measure `μ`, the factor
-`μ(Ô^× ∩ V)` is finite and nonzero, `Ô^× ∩ V` being a compact neighbourhood of `1` intersected with
-an open one (`TauCeti.isCompact_integralUnits`, `TauCeti.isOpen_integralUnits`). -/
+where $`L^S(s, \psi) = \prod_{v \notin S} (1 - \psi(\iota_v(\varpi_v)) N(v)^{-s})^{-1}` and $`|x|`
+is the idele norm. For a Hecke character of type $`n` the hypothesis on the Euler coefficients holds
+for every {lean}`S`
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.OfType")}`MonoidHom.IsHeckeOfType.norm_heckeCoeff`).
+For an open $`V \ni 1` and a Haar measure {lean}`μ`, the factor $`\mu(\hat{O}^\times \cap V)` is
+finite and nonzero, $`\hat{O}^\times \cap V` being a compact neighbourhood of $`1` intersected with
+an open one ({name}`TauCeti.isCompact_integralUnits`, {name}`TauCeti.isOpen_integralUnits`). -/
 theorem integral_mul_distribHaarChar_cpow_eq_primeEulerProduct_mul [μ.IsMulLeftInvariant]
     [IsFiniteMeasureOnCompacts μ]
     (hϖ : ∀ v, Valued.v (ϖ v : v.adicCompletion K) = WithZero.exp (-1))

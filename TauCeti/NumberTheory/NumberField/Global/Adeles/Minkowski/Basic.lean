@@ -11,52 +11,65 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.FundamentalDomain
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 import TauCeti.MeasureTheory.Group.GeometryOfNumbers
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's first theorem over the adeles
 
-Let `K` be a number field with `r₁` real and `r₂` complex places and discriminant `d_K`, let `ι`
-be a finite type and `y ∈ GL_ι(𝔸_K)`. Let `U ⊆ 𝔸_K` be the *box of radius `1`*
-(`TauCeti.GlobalNumberFields.adeleBox`): the adeles whose components at the infinite places have
-absolute value less than `1` and whose finite part lies in the integral finite adeles `Ô`.
-Minkowski's first theorem, in the counting form, bounds the idele norm of `det y` by the number of
-rational vectors `ξ ∈ K^ι` with `y⁻¹ ξ ∈ U^ι`:
-`|det y|_𝔸 ≤ (2 ^ (r₁ + r₂) √|d_K|) ^ #ι · #{ξ ∈ K^ι | y⁻¹ ξ ∈ U^ι}`. In particular a nonzero such
-`ξ` exists as soon as `|det y|_𝔸 > (2 ^ (r₁ + r₂) √|d_K|) ^ #ι`. For a totally complex field with
-`f = r₂` places the constant is `(2 ^ f √|d_K|) ^ #ι = (2 rd_K) ^ (f #ι)`, with
-`rd_K = |d_K| ^ (1 / [K : ℚ])` the root discriminant.
+Let $`K` be a number field with $`r_1` real and $`r_2` complex places and discriminant $`d_K`, let
+$`\iota` be a finite type and $`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`. Let
+$`U \subseteq \mathbb{A}_K` be the _box of radius $`1`_
+({name}`TauCeti.GlobalNumberFields.adeleBox`): the adeles whose components at the infinite places
+have absolute value less than $`1` and whose finite part lies in the integral finite adeles
+{forward_lean}`Ô`. Minkowski's first theorem, in the counting form, bounds the idele norm of
+$`\det y` by the number of rational vectors $`\xi \in K^{\iota}` with $`y^{-1} \xi \in U^{\iota}`:
+$`|\det y|_{\mathbb{A}} \le (2^{r_1 + r_2} \sqrt{|d_K|})^{\#\iota} \cdot \#\{\xi \in K^{\iota} \mid y^{-1} \xi \in U^{\iota}\}`.
+In particular a nonzero such $`\xi` exists as soon as
+$`|\det y|_{\mathbb{A}} > (2^{r_1 + r_2} \sqrt{|d_K|})^{\#\iota}`. For a totally complex field with
+$`f = r_2` places the constant is $`(2^{f} \sqrt{|d_K|})^{\#\iota} = (2\, rd_K)^{f \#\iota}`, with
+$`rd_K = |d_K|^{1 / [K : \mathbb{Q}]}` the root discriminant.
 
-The proof is Blichfeldt's argument. For a Haar measure `μ` on `𝔸_K^ι` and a measurable set `S`,
-some translate `S - v` contains at least `|det y| μ(S) / covol(K^ι)` points of `y⁻¹ K^ι`
-(`Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`), by Blichfeldt's
-principle with multiplicity for the fundamental domain `(F × Ô)^ι` of `K^ι`
-(`MeasureTheory.IsAddFundamentalDomain.exists_measure_le_mul_encard`) and the scaling of Haar
-measure by `y` (`MeasureTheory.Measure.addHaar_smul_adeleRing`). For `S` the power of the box of
-radius `1 / 2`, two such points differ by a point of `y⁻¹ K^ι` in the box of radius `1`. The box
-of radius `1 / 2` has volume at least `2 ^ -(r₁ + r₂) / √|d_K|` times the covolume of `K`
-(`TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain_le`), computed from Mathlib's volume
-of `NumberField.mixedEmbedding.convexBodyLT`.
+The proof is Blichfeldt's argument. For a Haar measure $`\mu` on $`\mathbb{A}_K^{\iota}` and a
+measurable set $`S`, some translate $`S - v` contains at least
+$`|\det y|\, \mu(S) / \operatorname{covol}(K^{\iota})` points of $`y^{-1} K^{\iota}`
+({forward}`Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`), by
+Blichfeldt's principle with multiplicity for the fundamental domain $`(F \times \hat{O})^{\iota}` of
+$`K^{\iota}` ({name}`MeasureTheory.IsAddFundamentalDomain.exists_measure_le_mul_encard`) and the
+scaling of Haar measure by $`y` ({name}`MeasureTheory.Measure.addHaar_smul_adeleRing`). For $`S` the
+power of the box of radius $`1 / 2`, two such points differ by a point of $`y^{-1} K^{\iota}` in the
+box of radius $`1`. The box of radius $`1 / 2` has volume at least
+$`2^{-(r_1 + r_2)} / \sqrt{|d_K|}` times the covolume of $`K`
+({forward}`TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain_le`), computed from Mathlib's
+volume of {name}`NumberField.mixedEmbedding.convexBodyLT`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.measure_adeleBox`: the measure of the box of radius `r`.
-* `Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`: Blichfeldt's
+* {forward}`TauCeti.GlobalNumberFields.measure_adeleBox`: the measure of the box of radius $`r`.
+* {forward}`Matrix.GeneralLinearGroup.exists_ideleNorm_det_mul_measure_le_mul_encard`: Blichfeldt's
   principle for the rational vectors in the adeles.
-* `Matrix.GeneralLinearGroup.ideleNorm_det_le_mul_encard`: Minkowski's first theorem as a count.
-* `Matrix.GeneralLinearGroup.exists_ne_zero_inv_mulVec_mem`: Minkowski's first theorem.
+* {forward}`Matrix.GeneralLinearGroup.ideleNorm_det_le_mul_encard`: Minkowski's first theorem as a
+  count.
+* {forward}`Matrix.GeneralLinearGroup.exists_ne_zero_inv_mulVec_mem`: Minkowski's first theorem.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. 73 (1983), 11–32.
-* H. F. Blichfeldt, *A new principle in the geometry of numbers, with some applications*,
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. 73 (1983), 11–32.
+* H. F. Blichfeldt, _A new principle in the geometry of numbers, with some applications_,
   Trans. Amer. Math. Soc. 15 (1914), 227–235.
-* The counting form and its proof by Blichfeldt's argument for the box of radius `1 / 2` follow
-  `New.minkowski_first`, `New.lintegral_encard_rat_points` and `New.exists_ne_zero_inv_mulVec_mem`
-  in `src/Lib/Adelic/Reduction/MinkowskiTheorems.lean` of [ShortProof], the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-  (Apache 2.0, Copyright 2026 Anthropic, PBC), stated there for CM fields with a constant
-  involving `π`. Here the unfolding goes through a fundamental domain rather than a quotient
-  measure, and the statement holds for every number field.
+* The counting form and its proof by Blichfeldt's argument for the box of radius $`1 / 2` follow the
+  source's statement of Minkowski's first theorem, its lemma integrating the count of rational
+  points and its lemma giving a nonzero rational vector in
+  [src/Lib/Adelic/Reduction/MinkowskiTheorems.lean][MinkowskiTheorems] of \[ShortProof\], the folder
+  grh of https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+  PBC), stated there for CM fields with a constant involving $`\pi`. Here the unfolding goes through
+  a fundamental domain rather than a quotient measure, and the statement holds for every number
+  field.
+
+[MinkowskiTheorems]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/MinkowskiTheorems.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -70,8 +83,8 @@ namespace NumberField.InfiniteAdeleRing
 
 variable {K : Type*} [Field K]
 
-/-- An infinite adele lies in the box `convexBodyLT K f` of the mixed space exactly when its
-component at every infinite place `w` has absolute value less than `f w`. -/
+/-- An infinite adele lies in the box $`\operatorname{convexBodyLT}(K, f)` of the mixed space
+exactly when its component at every infinite place $`w` has absolute value less than $`f(w)`. -/
 @[simp↓]
 theorem ringEquiv_mixedSpace_mem_convexBodyLT_iff (f : InfinitePlace K → ℝ≥0) (x : K∞) :
     ringEquiv_mixedSpace K x ∈ mixedEmbedding.convexBodyLT K f ↔ ∀ w, ‖x w‖ < f w := by
@@ -107,10 +120,11 @@ open InfiniteAdeleRing
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **The measure of the box of radius `r`.** For Lebesgue measure on the mixed space, transported
-to the infinite adeles, and any s-finite measure `μ` on the finite adeles, the adeles whose
-components at the infinite places have absolute value less than `r` and whose finite part is
-integral form a set of measure `2 ^ r₁ π ^ r₂ r ^ [K : ℚ] μ(Ô)`. -/
+/-- *The measure of the box of radius {lean}`r`.* For Lebesgue measure on the mixed space,
+transported to the infinite adeles, and any s-finite measure {lean}`μ` on the finite adeles, the
+adeles whose components at the infinite places have absolute value less than {lean}`r` and whose
+finite part is integral form a set of measure
+$`2^{r_1} \pi^{r_2} r^{[K : \mathbb{Q}]} \mu(\hat{O})`. -/
 theorem measure_adeleBox (μ : Measure 𝔸ᶠ[K]) [SFinite μ] (r : ℝ≥0) :
     ((volume.map (ringEquiv_mixedSpace K).symm).prod μ) (adeleBox K r) =
       mixedEmbedding.convexBodyLTFactor K * r ^ Module.finrank ℚ K *
@@ -130,10 +144,10 @@ theorem measure_adeleBox (μ : Measure 𝔸ᶠ[K]) [SFinite μ] (r : ℝ≥0) :
     Finset.prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq, ENNReal.coe_pow]
 
 open scoped Classical in
-/-- **The covolume of `K` against the box of radius `1 / 2`.** For Lebesgue measure on the mixed
-space, transported to the infinite adeles, and any s-finite measure on the finite adeles, the
-fundamental domain `F × Ô` of `K` has measure at most `2 ^ (r₁ + r₂) √|d_K|` times that of the box
-of radius `1 / 2`. -/
+/-- *The covolume of {lean}`K` against the box of radius $`1 / 2`.* For Lebesgue measure on the
+mixed space, transported to the infinite adeles, and any s-finite measure on the finite adeles, the
+fundamental domain {forward_lean}`F × Ô` of {lean}`K` has measure at most
+$`2^{r_1 + r_2} \sqrt{|}d_K|` times that of the box of radius $`1 / 2`. -/
 theorem measure_adeleFundamentalDomain_le (μ : Measure 𝔸ᶠ[K]) [SFinite μ] :
     ((volume.map (ringEquiv_mixedSpace K).symm).prod μ) (adeleFundamentalDomain K) ≤
       2 ^ Fintype.card (InfinitePlace K) * NNReal.sqrt ‖discr K‖₊ *
@@ -164,10 +178,12 @@ open TauCeti.GlobalNumberFields InfiniteAdeleRing
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Blichfeldt's principle for the rational vectors in the adeles.** For a Haar measure `μ` on
-`𝔸_K^ι`, `y ∈ GL_ι(𝔸_K)` and a measurable set `S` of finite measure, some translate by `v ∈ 𝔸_K^ι`
-satisfies `|det y| μ(S) ≤ μ((F × Ô)^ι) · #{ξ ∈ K^ι | y⁻¹ (ξ + v) ∈ S}`, where `(F × Ô)^ι` is the
-fundamental domain of `K^ι` of `TauCeti.GlobalNumberFields.adeleFundamentalDomain`. -/
+/-- *Blichfeldt's principle for the rational vectors in the adeles.* For a Haar measure {lean}`μ` on
+$`\mathbb{A}_K^{\iota}`, $`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)` and a measurable set
+{lean}`S` of finite measure, some translate by $`v \in \mathbb{A}_K^{\iota}` satisfies
+$`|\det y|\, \mu(S) \le \mu((F \times \hat{O})^{\iota}) \cdot \#\{\xi \in K^{\iota} \mid y^{-1} (\xi + v) \in S\}`,
+where $`(F \times \hat{O})^{\iota}` is the fundamental domain of $`K^{\iota}` of
+{name}`TauCeti.GlobalNumberFields.adeleFundamentalDomain`. -/
 theorem exists_ideleNorm_det_mul_measure_le_mul_encard (μ : Measure (ι → 𝔸[K]))
     [μ.IsAddHaarMeasure] (y : GL ι 𝔸[K]) {S : Set (ι → 𝔸[K])} (hS : MeasurableSet S)
     (hS' : μ S ≠ ∞) :
@@ -203,9 +219,9 @@ theorem exists_ideleNorm_det_mul_measure_le_mul_encard (μ : Measure (ι → �
   simpa only [Set.mem_ofPred_eq, hc, AddSubgroup.vadd_def, vadd_eq_add, t, Set.mem_preimage]
     using hg
 
-/-- Two rational vectors `ξ, ξ₀` with `y⁻¹ (ξ + v)` and `y⁻¹ (ξ₀ + v)` in the box of radius `1 / 2`
-differ by a rational vector `ξ - ξ₀` with `y⁻¹ (ξ - ξ₀)` in the box of radius `1`; so the first
-set of rational vectors is no larger than the second. -/
+/-- Two rational vectors $`\xi, \xi_0` with $`y^{-1} (\xi + v)` and $`y^{-1} (\xi_0 + v)` in the box
+of radius $`1 / 2` differ by a rational vector $`\xi - \xi_0` with $`y^{-1} (\xi - \xi_0)` in the
+box of radius $`1`; so the first set of rational vectors is no larger than the second. -/
 private lemma encard_setOf_inv_mulVec_add_mem_halfBox_le (y : GL ι 𝔸[K]) (v : ι → 𝔸[K]) :
     {ξ : ι → K | ((y⁻¹ : GL ι 𝔸[K]) : Matrix ι ι 𝔸[K]) *ᵥ (algebraMap K 𝔸[K] ∘ ξ + v) ∈
       Set.univ.pi fun _ ↦ adeleBox K 2⁻¹}.encard ≤
@@ -224,10 +240,11 @@ private lemma encard_setOf_inv_mulVec_add_mem_halfBox_le (y : GL ι 𝔸[K]) (v 
   simpa only [show (2⁻¹ : ℝ≥0) + 2⁻¹ = 1 by norm_num] using
     sub_mem_adeleBox (hξ i (Set.mem_univ i)) (hξ₀ i (Set.mem_univ i))
 
-/-- **Minkowski's first theorem over the adeles, as a count.** For `y ∈ GL_ι(𝔸_K)`, the idele
-norm `|det y|_𝔸` is at most `(2 ^ (r₁ + r₂) √|d_K|) ^ #ι` times the number of `ξ ∈ K^ι` such
-that every entry of `y⁻¹ ξ` has absolute value less than `1` at every infinite place and is
-integral at every finite place. -/
+/-- *Minkowski's first theorem over the adeles, as a count.* For
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)`, the idele norm $`|\det y|_{\mathbb{A}}` is at most
+$`(2^{r_1 + r_2} \sqrt{|d_K|})^{\#\iota}` times the number of $`\xi \in K^{\iota}` such that every
+entry of $`y^{-1} \xi` has absolute value less than $`1` at every infinite place and is integral at
+every finite place. -/
 theorem ideleNorm_det_le_mul_encard (y : GL ι 𝔸[K]) :
     ((ideleNorm (det y) : ℝ≥0) : ℝ≥0∞) ≤
       ((2 : ℝ≥0∞) ^ Fintype.card (InfinitePlace K) * NNReal.sqrt ‖discr K‖₊) ^ Fintype.card ι *
@@ -270,8 +287,9 @@ theorem ideleNorm_det_le_mul_encard (y : GL ι 𝔸[K]) :
       · exact encard_setOf_inv_mulVec_add_mem_halfBox_le y v
     _ = _ := by ring
 
-/-- **Minkowski's first theorem over the adeles.** If `|det y|_𝔸 > (2 ^ (r₁ + r₂) √|d_K|) ^ #ι`,
-there is a nonzero `ξ ∈ K^ι` such that every entry of `y⁻¹ ξ` has absolute value less than `1` at
+/-- *Minkowski's first theorem over the adeles.* If
+$`|\det y|_{\mathbb{A}} > (2^{r_1 + r_2} \sqrt{|d_K|})^{\#\iota}`, there is a nonzero
+$`\xi \in K^{\iota}` such that every entry of $`y^{-1} \xi` has absolute value less than $`1` at
 every infinite place and is integral at every finite place. -/
 theorem exists_ne_zero_inv_mulVec_mem (y : GL ι 𝔸[K])
     (h : (2 ^ Fintype.card (InfinitePlace K) * NNReal.sqrt ‖discr K‖₊) ^ Fintype.card ι <

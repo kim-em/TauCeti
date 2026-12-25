@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness of adeles
@@ -19,14 +22,14 @@ space, and the finite part is second countable when there are countably many fin
 
 ## Main results
 
-* `NumberField.AdeleRing.instLocallyCompactSpace`: the full adele ring is locally compact.
-* `NumberField.InfiniteAdeleRing.instSecondCountableTopology`,
-  `NumberField.AdeleRing.instSecondCountableTopology`: the infinite and full adele rings are second
-  countable, hence σ-compact.
+* {forward}`NumberField.AdeleRing.instLocallyCompactSpace`: the full adele ring is locally compact.
+* {forward}`NumberField.InfiniteAdeleRing.instSecondCountableTopology`,
+  {forward}`NumberField.AdeleRing.instSecondCountableTopology`: the infinite and full adele rings
+  are second countable, hence σ-compact.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
 -/
 
 public section

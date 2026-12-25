@@ -7,24 +7,28 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative norms preserve the global idele norm
 
-For an extension of number fields `L/K`, the normalized absolute value of a local norm is
+For an extension of number fields $`L/K`, the normalized absolute value of a local norm is
 that of its argument. Consequently, regrouping all the local factors by their place below
-shows `‖N_{L/K}(x)‖_K = ‖x‖_L` for every idele, and hence for every idele class.
+shows $`\|N_{L/K}(x)\|_K = \|x\|_L` for every idele, and hence for every idele class.
 
-This is distinct from extension of scalars: extension raises the global norm to `[L : K]`,
+This is distinct from extension of scalars: extension raises the global norm to $`[L : K]`,
 whereas the relative norm preserves it. Neither identity needs a Galois hypothesis.
 
-The proof uses the component formulas of `ideleNormMap`, the finite-completion norm identity
-`IsDedekindDomain.HeightOneSpectrum.norm_norm_adicCompletion`, and the archimedean identity
-`NumberField.InfinitePlace.completionNormalizedAbsValue_norm`.
+The proof uses the component formulas of
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`ideleNormMap`, the finite-completion norm identity
+{name}`IsDedekindDomain.HeightOneSpectrum.norm_norm_adicCompletion`, and the archimedean identity
+{name}`NumberField.InfinitePlace.completionNormalizedAbsValue_norm`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §8 and Chapter VI, §1.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §8 and Chapter VI, §1.
 -/
 
 public section

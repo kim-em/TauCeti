@@ -10,32 +10,37 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.DedekindZeta
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Primitive
 import TauCeti.NumberTheory.DirichletCharacter.Quadratic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dedekind zeta function of `ℚ(√-3)`
+# The Dedekind zeta function of $`\mathbb{Q}(\sqrt{-}3)`
 
-Let `K` be a third cyclotomic field over `ℚ`, that is, a copy of the Eisenstein field
-`ℚ(ω) = ℚ(√-3)`. The only nonprincipal Dirichlet character modulo `3` is the Legendre symbol
-`(· / 3)`, the quadratic character `χ₋₃` of `ℚ(√-3)`, and it is primitive since `3` is prime. So
-the cyclotomic factorization of `ζ_K` into primitive Dirichlet `L`-functions reads
+Let $`K` be a third cyclotomic field over $`\mathbb{Q}`, that is, a copy of the Eisenstein field
+$`\mathbb{Q}(\omega) = \mathbb{Q}(\sqrt{-}3)`. The only nonprincipal Dirichlet character modulo $`3`
+is the Legendre symbol $`(\cdot / 3)`, the quadratic character $`\chi_{-3}` of
+$`\mathbb{Q}(\sqrt{-}3)`, and it is primitive since $`3` is prime. So the cyclotomic factorization
+of $`\zeta_K` into primitive Dirichlet $`L`-functions reads
 
-`ζ_K(s) = ζ(s) L(s, χ₋₃)` for `Re s > 1`.
+$`\zeta_K(s) = \zeta(s) L(s, \chi_{-3})` for $`\operatorname{Re} s > 1`.
 
-At `s = 2` this gives `ζ_{ℚ(√-3)}(2) = ζ(2) L(2, χ₋₃)`, with `L(2, χ₋₃)` the constant
-`TauCeti.lchi3`. This is the value of `ζ_{ℚ(√-3)}(2)` that enters the covolume
-`|d_F|^(3/2) ζ_F(2) / (4π²)` of the Bianchi group `PSL₂(ℤ[ω])` in Humbert's formula, where it
-becomes `√3 L(2, χ₋₃) / 8`.
+At $`s = 2` this gives $`\zeta_{\mathbb{Q}(\sqrt{-}3)}(2) = \zeta(2) L(2, \chi_{-3})`, with
+$`L(2, \chi_{-3})` the constant {name}`TauCeti.lchi3`. This is the value of
+$`\zeta_{\mathbb{Q}(\sqrt{-}3)}(2)` that enters the covolume $`|d_F|^{3/2} \zeta_F(2) / (4\pi^2)` of
+the Bianchi group $`\operatorname{PSL}_2(\mathbb{Z}[\omega])` in Humbert's formula, where it becomes
+$`\sqrt{3} L(2, \chi_{-3}) / 8`.
 
 ## Main results
 
-* `TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction_quadraticChar_zmod_three`:
-  `ζ_K(s) = ζ(s) L(s, χ₋₃)` for `Re s > 1`.
-* `TauCeti.NumberField.dedekindZeta_two_eq_riemannZeta_two_mul_lchi3`:
-  `ζ_K(2) = ζ(2) L(2, χ₋₃)`.
+* {forward}`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction_quadraticChar_zmod_three`:
+  $`\zeta_K(s) = \zeta(s) L(s, \chi_{-3})` for $`\operatorname{Re} s > 1`.
+* {forward}`TauCeti.NumberField.dedekindZeta_two_eq_riemannZeta_two_mul_lchi3`:
+  $`\zeta_K(2) = \zeta(2) L(2, \chi_{-3})`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 4.3.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 4.3.
 -/
 
 public section
@@ -46,8 +51,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
-/-- **The Dedekind zeta function of `ℚ(√-3)`.** For a third cyclotomic field `K` over `ℚ` and
-`Re s > 1`, `ζ_K(s) = ζ(s) L(s, χ₋₃)`, where `χ₋₃` is the Legendre symbol `(· / 3)`. -/
+/-- *The Dedekind zeta function of $`\mathbb{Q}(\sqrt{-}3)`.* For a third cyclotomic field {lean}`K`
+over $`\mathbb{Q}` and $`\operatorname{Re} s > 1`, $`\zeta_K(s) = \zeta(s) L(s, \chi_{-3})`, where
+$`\chi_{-3}` is the Legendre symbol $`(\cdot / 3)`. -/
 theorem dedekindZeta_eq_riemannZeta_mul_LFunction_quadraticChar_zmod_three {s : ℂ}
     (hs : 1 < s.re) :
     dedekindZeta K s =
@@ -58,8 +64,9 @@ theorem dedekindZeta_eq_riemannZeta_mul_LFunction_quadraticChar_zmod_three {s : 
       (fun χ hχ ↦ (eq_one_or_eq_quadraticChar_zmod_three χ).resolve_left hχ) hs,
     (isPrimitive_of_ne_one_of_prime Nat.prime_three hne).LFunction_primitiveCharacter]
 
-/-- **`ζ_{ℚ(√-3)}(2) = ζ(2) L(2, χ₋₃)`.** For a third cyclotomic field `K` over `ℚ`, the value of
-the Dedekind zeta function at `2` is `ζ(2)` times `L(2, χ₋₃)` (`TauCeti.lchi3`). -/
+/-- *$`\zeta_{\mathbb{Q}(\sqrt{-}3)}(2) = \zeta(2) L(2, \chi_{-3})`.* For a third cyclotomic field
+{lean}`K` over $`\mathbb{Q}`, the value of the Dedekind zeta function at $`2` is $`\zeta(2)` times
+$`L(2, \chi_{-3})` ({name}`TauCeti.lchi3`). -/
 theorem dedekindZeta_two_eq_riemannZeta_two_mul_lchi3 :
     dedekindZeta K 2 = riemannZeta 2 * lchi3 := by
   rw [dedekindZeta_eq_riemannZeta_mul_LFunction_quadraticChar_zmod_three (by norm_num),

@@ -9,19 +9,22 @@ public import Mathlib.NumberTheory.NumberField.DirichletDensity
 -- Mathlib does not expose the body of `NumberField.Set.HasDirichletDensity`, nor a lemma unfolding
 -- it; `hasDirichletDensity_iff` below supplies that lemma, so no other file needs this import.
 import all Mathlib.NumberTheory.NumberField.DirichletDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided bounds for Dirichlet density
 
-For a set `S` of nonzero prime ideals of a number field, Mathlib's
-`NumberField.Set.HasDirichletDensity S δ` says that the ratio
+For a set $`S` of nonzero prime ideals of a number field, Mathlib's
+{name}`NumberField.Set.HasDirichletDensity` $`S` $`δ` says that the ratio
 
-`S.primeIdealZetaSum s / Set.univ.primeIdealZetaSum s`
+$`\operatorname{primeIdealZetaSum}_S(s) / \operatorname{primeIdealZetaSum}_{\operatorname{univ}}(s)`
 
-tends to `δ` as `s` approaches `1` from the right.  Squeeze arguments often produce the two
+tends to $`\delta` as $`s` approaches $`1` from the right.  Squeeze arguments often produce the two
 sides of this limit separately.  This file records those one-sided conclusions as
-`NumberField.Set.IsLowerDirichletDensityBound S δ` and
-`NumberField.Set.IsUpperDirichletDensityBound S δ`.
+{forward}`NumberField.Set.IsLowerDirichletDensityBound` $`S` $`δ` and
+{forward}`NumberField.Set.IsUpperDirichletDensityBound` $`S` $`δ`.
 
 The predicates use eventual epsilon inequalities, rather than assigning junk-valued lower and
 upper densities.  They are monotone in the proposed bound, and a common lower and upper bound
@@ -30,25 +33,26 @@ comparison also gives the natural interval restrictions on one-sided bounds.
 
 ## Main results
 
-* `NumberField.Set.hasDirichletDensity_iff`: Mathlib's `HasDirichletDensity`, unfolded to the
+* {forward}`NumberField.Set.hasDirichletDensity_iff`: Mathlib's
+  {name (full := NumberField.Set.HasDirichletDensity)}`HasDirichletDensity`, unfolded to the
   convergence of the defining ratio.
-* `NumberField.Set.HasDirichletDensity.isLowerDirichletDensityBound` and
-  `NumberField.Set.HasDirichletDensity.isUpperDirichletDensityBound`: a Dirichlet density is
-  both a lower and an upper bound.
-* `NumberField.Set.isLowerDirichletDensityBound_of_forall_lt` and
-  `NumberField.Set.isUpperDirichletDensityBound_of_forall_gt`: a value is a lower (upper) bound as
-  soon as every smaller (larger) value is.
-* `NumberField.Set.IsLowerDirichletDensityBound.le_of_isUpperDirichletDensityBound`:
+* {forward}`NumberField.Set.HasDirichletDensity.isLowerDirichletDensityBound` and
+  {forward}`NumberField.Set.HasDirichletDensity.isUpperDirichletDensityBound`: a Dirichlet density
+  is both a lower and an upper bound.
+* {forward}`NumberField.Set.isLowerDirichletDensityBound_of_forall_lt` and
+  {forward}`NumberField.Set.isUpperDirichletDensityBound_of_forall_gt`: a value is a lower (upper)
+  bound as soon as every smaller (larger) value is.
+* {forward}`NumberField.Set.IsLowerDirichletDensityBound.le_of_isUpperDirichletDensityBound`:
   every lower bound is at most every upper bound.
-* `NumberField.Set.hasDirichletDensity_of_upperBound_of_lowerBound`: matching one-sided bounds
-  force a Dirichlet density.
-* `NumberField.Set.hasDirichletDensity_iff_bounds`: the resulting characterization of
+* {forward}`NumberField.Set.hasDirichletDensity_of_upperBound_of_lowerBound`: matching one-sided
+  bounds force a Dirichlet density.
+* {forward}`NumberField.Set.hasDirichletDensity_iff_bounds`: the resulting characterization of
   Dirichlet density.
 
 ## References
 
-* J.-P. Serre, *Corps locaux*, Chapter VI.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
+* J.-P. Serre, _Corps locaux_, Chapter VI.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
 -/
 
 public section
@@ -60,8 +64,8 @@ namespace NumberField.Set
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Unfolds `HasDirichletDensity S δ` to the convergence, as `s → 1⁺`, of the ratio of the
-partial prime sum over `S` to the sum over all primes. -/
+/-- Unfolds {lean}`HasDirichletDensity S δ` to the convergence, as $`s \to 1^+`, of the ratio of the
+partial prime sum over {lean}`S` to the sum over all primes. -/
 theorem hasDirichletDensity_iff {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ} :
     S.HasDirichletDensity δ ↔
       Tendsto (fun s : ℝ ↦ S.primeIdealZetaSum s /
@@ -69,8 +73,9 @@ theorem hasDirichletDensity_iff {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ
         (𝓝[>] 1) (𝓝 δ) :=
   Iff.rfl
 
-/-- A real number `δ` is a lower Dirichlet-density bound for `S` if, for every positive `ε`,
-the ratio defining Dirichlet density is eventually strictly above `δ - ε` as `s → 1⁺`. -/
+/-- A real number {lean}`δ` is a lower Dirichlet-density bound for {lean}`S` if, for every positive
+$`\varepsilon`, the ratio defining Dirichlet density is eventually strictly above
+$`\delta - \varepsilon` as $`s \to 1^+`. -/
 def IsLowerDirichletDensityBound
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) : Prop :=
   ∀ ε, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,
@@ -78,8 +83,9 @@ def IsLowerDirichletDensityBound
       NumberField.Set.primeIdealZetaSum
         (Set.univ : Set (HeightOneSpectrum (𝓞 K))) s
 
-/-- A real number `δ` is an upper Dirichlet-density bound for `S` if, for every positive `ε`,
-the ratio defining Dirichlet density is eventually strictly below `δ + ε` as `s → 1⁺`. -/
+/-- A real number {lean}`δ` is an upper Dirichlet-density bound for {lean}`S` if, for every positive
+$`\varepsilon`, the ratio defining Dirichlet density is eventually strictly below
+$`\delta + \varepsilon` as $`s \to 1^+`. -/
 def IsUpperDirichletDensityBound
     (S : Set (HeightOneSpectrum (𝓞 K))) (δ : ℝ) : Prop :=
   ∀ ε, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,
@@ -153,7 +159,8 @@ theorem IsLowerDirichletDensityBound.mono {S : Set (HeightOneSpectrum (𝓞 K))}
     IsLowerDirichletDensityBound S δ' := fun ε hε ↦
   (h ε hε).mono fun _ hs ↦ by linarith
 
-/-- If every value below `δ` is a lower Dirichlet-density bound for `S`, then so is `δ`. -/
+/-- If every value below {lean}`δ` is a lower Dirichlet-density bound for {lean}`S`, then so is
+{lean}`δ`. -/
 theorem isLowerDirichletDensityBound_of_forall_lt {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
     (h : ∀ δ' < δ, IsLowerDirichletDensityBound S δ') : IsLowerDirichletDensityBound S δ :=
   isLowerDirichletDensityBound_iff.mpr fun ε hε ↦
@@ -166,7 +173,8 @@ theorem IsUpperDirichletDensityBound.mono {S : Set (HeightOneSpectrum (𝓞 K))}
     IsUpperDirichletDensityBound S δ' := fun ε hε ↦
   (h ε hε).mono fun _ hs ↦ by linarith
 
-/-- If every value above `δ` is an upper Dirichlet-density bound for `S`, then so is `δ`. -/
+/-- If every value above {lean}`δ` is an upper Dirichlet-density bound for {lean}`S`, then so is
+{lean}`δ`. -/
 theorem isUpperDirichletDensityBound_of_forall_gt {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
     (h : ∀ δ' > δ, IsUpperDirichletDensityBound S δ') : IsUpperDirichletDensityBound S δ :=
   isUpperDirichletDensityBound_iff.mpr fun ε hε ↦
@@ -196,7 +204,7 @@ theorem IsLowerDirichletDensityBound.le_of_isUpperDirichletDensityBound
   obtain ⟨s, hs_lower, hs_upper⟩ := ((hlower _ hε).and (hupper _ hε)).exists
   linarith
 
-/-- A lower Dirichlet-density bound cannot exceed `1`. -/
+/-- A lower Dirichlet-density bound cannot exceed $`1`. -/
 theorem IsLowerDirichletDensityBound.le_one
     {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ}
     (h : IsLowerDirichletDensityBound S δ) : δ ≤ 1 :=
@@ -219,8 +227,8 @@ theorem hasDirichletDensity_of_upperBound_of_lowerBound
     ⟨fun a ha ↦ (hlower _ (sub_pos.2 ha)).mono fun _ hs ↦ by linarith,
       fun b hb ↦ (hupper _ (sub_pos.2 hb)).mono fun _ hs ↦ by linarith⟩
 
-/-- A set of primes has Dirichlet density `δ` exactly when `δ` is both an upper and a lower
-Dirichlet-density bound for it. -/
+/-- A set of primes has Dirichlet density {lean}`δ` exactly when {lean}`δ` is both an upper and a
+lower Dirichlet-density bound for it. -/
 theorem hasDirichletDensity_iff_bounds
     {S : Set (HeightOneSpectrum (𝓞 K))} {δ : ℝ} :
     S.HasDirichletDensity δ ↔

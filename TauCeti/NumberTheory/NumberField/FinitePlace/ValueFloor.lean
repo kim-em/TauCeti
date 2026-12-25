@@ -8,15 +8,17 @@ module
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 public import Mathlib.Data.Int.Log
 
+set_option doc.verso true
+
 /-!
 # Rounding a bound to a finite-place value
 
-For a finite place `v` and `t > 0`, `v.floorValue t` is the largest value of `v` on
-nonzero field elements that is at most `t`. Thus a condition `v x ≤ t` can be replaced
-by `v x ≤ v.floorValue t` without changing the set it defines. The rounded bound is
-attained, and differs from `t` by a factor strictly smaller than the norm of the prime.
-These facts allow volume and covolume estimates with real bounds to account for the
-discreteness of finite-place values.
+For a finite place $`v` and $`t > 0`, $`\operatorname{floorValue}_v(t)` is the largest value of $`v`
+on nonzero field elements that is at most $`t`. Thus a condition $`v x \le t` can be replaced by
+$`v(x) \le \operatorname{floorValue}_v(t)` without changing the set it defines. The rounded bound is
+attained, and differs from $`t` by a factor strictly smaller than the norm of the prime. These facts
+allow volume and covolume estimates with real bounds to account for the discreteness of finite-place
+values.
 
 The construction uses Mathlib's integer logarithm and the surjectivity of the adic
 valuation. The mathematical setting is Bombieri–Gubler, *Heights in Diophantine

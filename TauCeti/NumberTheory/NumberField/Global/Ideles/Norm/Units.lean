@@ -10,19 +10,21 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.Subgroup
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso true
+
 /-!
 # The logarithmic unit quotient from idele classes
 
 The logarithms of the archimedean absolute values of an everywhere-integral idele are
 well defined modulo the logarithms of global units when one passes to its idele class.
 This gives a continuous additive homomorphism from the trivial ray subgroup (with its
-additive group structure) to `logSpace K / unitLattice K`.
+additive group structure) to $`\operatorname{logSpace}(K) / \operatorname{unitLattice}(K)`.
 Its restriction to norm-one classes is surjective. Consequently compactness of the norm-one
 idele class group implies compactness of the logarithmic unit quotient, the cocompactness
 part of Dirichlet's unit theorem.
 
-We use Mathlib's `NumberField.Units.dirichletUnitTheorem.logSpace` and
-`NumberField.Units.unitLattice`, with the distinguished infinite place omitted.
+We use Mathlib's {name}`NumberField.Units.dirichletUnitTheorem.logSpace` and
+{name}`NumberField.Units.unitLattice`, with the distinguished infinite place omitted.
 On everywhere-integral norm-one ideles the omitted coordinate is minus the sum of the
 others, so these coordinates describe the usual trace-zero hyperplane. Compactness of the
 norm-one idele class group in this library was itself proved using Dirichlet's theorem;
@@ -30,8 +32,8 @@ this is an agreement result, rather than an independent proof of that theorem.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1, Theorem 1.6.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1, Theorem 1.6.
 -/
 
 public section
@@ -218,7 +220,7 @@ theorem unitLogQuotient_normOne_surjective
     IdeleClassGroup.mk_mem_normOne_iff.mpr hnorm, ?_⟩
   exact (unitLogQuotient_mk x hx).trans (congrArg QuotientAddGroup.mk hlog)
 
-/-- The quotient of `logSpace K` by the unit lattice is compact: the logarithmic unit
+/-- The quotient of {lean}`logSpace K` by the unit lattice is compact: the logarithmic unit
 lattice is cocompact in Mathlib's coordinates omitting the distinguished infinite place. -/
 instance compactSpace_logSpace_quotient_unitLattice :
     CompactSpace (logSpace K ⧸ (unitLattice K).toAddSubgroup) := by

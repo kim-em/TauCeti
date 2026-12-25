@@ -9,47 +9,58 @@ public import Mathlib.NumberTheory.Multiplicity
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primary elements of `ℤ[ζ_p]`
+# Primary elements of $`\mathbb{Z}[\zeta_p]`
 
-Let `p` be an odd prime, `K = ℚ(ζ_p)` and `ζ` a primitive `p`-th root of unity, so that
-`𝓞 K = ℤ[ζ]` and `λ = ζ - 1` generates the unique prime above `p`. An element `α` of `𝓞 K` is
-*primary* if it is prime to `λ` and congruent to a rational integer modulo `λ ^ 2`. This is the
-normalisation used in the statement of the Eisenstein reciprocity law: every `α` prime to `p` has
-exactly one primary multiple `ζ ^ c * α` with `c ∈ ℤ/p`.
+Let $`p` be an odd prime, $`K = \mathbb{Q}(\zeta_p)` and $`\zeta` a primitive $`p`-th root of unity,
+so that $`\mathcal{O} K = \mathbb{Z}[\zeta]` and $`\lambda = \zeta - 1` generates the unique prime
+above $`p`. An element $`\alpha` of $`\mathcal{O} K` is _primary_ if it is prime to $`\lambda` and
+congruent to a rational integer modulo $`\lambda^2`. This is the normalisation used in the statement
+of the Eisenstein reciprocity law: every $`\alpha` prime to $`p` has exactly one primary multiple
+$`\zeta^c \cdot \alpha` with $`c \in \mathbb{Z}/p`.
 
-The predicate `TauCeti.IsEisensteinPrimary ζ α` is stated for an arbitrary element `ζ` of a
-commutative ring, where it is already closed under products (`IsEisensteinPrimary.mul`). It is not
-to be confused with `TauCeti.IsPrimaryEisenstein`, the normalisation `α ≡ 2 (mod 3)` of the
-Eisenstein integers `ℤ[ω]` used in cubic reciprocity. Its content is for `ℚ(ζ_p)`:
+The predicate {forward_lean}`TauCeti.IsEisensteinPrimary ζ α` is stated for an arbitrary element
+$`\zeta` of a commutative ring, where it is already closed under products
+({forward (full := TauCeti.IsEisensteinPrimary.mul)}`IsEisensteinPrimary.mul`). It is not to be
+confused with
+{name (scope := "TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Primary")}`TauCeti.IsPrimaryEisenstein`,
+the normalisation $`\alpha \equiv 2 (\operatorname{mod}(3))` of the Eisenstein integers
+$`\mathbb{Z}[\omega]` used in cubic reciprocity. Its content is for $`\mathbb{Q}(\zeta_p)`:
 
-* `IsPrimitiveRoot.exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul`: every `α` in
-  `𝓞 K` is congruent to `a + b λ` modulo `λ ^ 2` for some integers `a` and `b`;
-* `IsPrimitiveRoot.toInteger_sub_one_sq_dvd_intCast_add_intCast_mul_iff`: for `p` odd,
-  `λ ^ 2 ∣ m + e λ` with `m, e ∈ ℤ` if and only if `p ∣ m` and `p ∣ e`, so the coordinates `a`
-  and `b` above are unique modulo `p`;
-* `IsPrimitiveRoot.isEisensteinPrimary_intCast_iff`: a rational integer is primary exactly when
-  it is prime to `p`, with versions for natural numbers and numerals;
-* `IsPrimitiveRoot.isEisensteinPrimary_toInteger_pow_mul_iff`: if `α ≡ a + b λ (mod λ ^ 2)`, then
-  `ζ ^ c * α` is primary if and only if `p ∣ b + c a`;
-* `IsPrimitiveRoot.existsUnique_isEisensteinPrimary_toInteger_pow_mul`: for `α` prime to `λ`
-  there is exactly one `c ∈ ℤ/p` such that `ζ ^ c * α` is primary.
+* {forward}`IsPrimitiveRoot.exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul`: every
+  $`\alpha` in $`\mathcal{O} K` is congruent to $`a + b \lambda` modulo $`\lambda^2` for some
+  integers $`a` and $`b`;
+* {forward}`IsPrimitiveRoot.toInteger_sub_one_sq_dvd_intCast_add_intCast_mul_iff`: for $`p` odd,
+  $`\lambda^2 \mid m + e \lambda` with $`m, e \in \mathbb{Z}` if and only if $`p \mid m` and
+  $`p \mid e`, so the coordinates $`a` and $`b` above are unique modulo $`p`;
+* {forward}`IsPrimitiveRoot.isEisensteinPrimary_intCast_iff`: a rational integer is primary exactly
+  when it is prime to $`p`, with versions for natural numbers and numerals;
+* {forward}`IsPrimitiveRoot.isEisensteinPrimary_toInteger_pow_mul_iff`: if
+  $`\alpha \equiv a + b \lambda \pmod{\lambda^2}`, then $`\zeta^c \cdot \alpha` is primary if and
+  only if $`p \mid b + c a`;
+* {forward}`IsPrimitiveRoot.existsUnique_isEisensteinPrimary_toInteger_pow_mul`: for $`\alpha` prime
+  to $`\lambda` there is exactly one $`c \in \mathbb{Z}/p` such that $`\zeta^c \cdot \alpha` is
+  primary.
 
-The predicate does not depend on the choice of `ζ`
-(`IsPrimitiveRoot.isEisensteinPrimary_toInteger_iff`), and being prime to `λ` is the same as being
-prime to `p` (`IsPrimitiveRoot.isCoprime_toInteger_sub_one_iff_isCoprime_natCast`). Primary elements
-are closed under negation, powers and finite products, and ring homomorphisms preserve the
-normalization. Automorphisms preserve it even when the chosen root is kept fixed. A primary
-element has norm prime to `p`, and no nontrivial power `ζ ^ i`, with `i < p`, takes a primary
-element to another primary element. These facts allow primary normalization to be used in
-multiplicative identities between cyclotomic integers.
+The predicate does not depend on the choice of $`\zeta`
+({forward}`IsPrimitiveRoot.isEisensteinPrimary_toInteger_iff`), and being prime to $`\lambda` is the
+same as being prime to $`p`
+({forward}`IsPrimitiveRoot.isCoprime_toInteger_sub_one_iff_isCoprime_natCast`). Primary elements are
+closed under negation, powers and finite products, and ring homomorphisms preserve the
+normalization. Automorphisms preserve it even when the chosen root is kept fixed. A primary element
+has norm prime to $`p`, and no nontrivial power $`\zeta^i`, with $`i < p`, takes a primary element
+to another primary element. These facts allow primary normalization to be used in multiplicative
+identities between cyclotomic integers.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §4, (19)–(22).
-* N. Xu, *Reciprocity Laws*, §6, Definition 6.7 and Proposition 6.8.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 14, §2.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §4, (19)–(22).
+* N. Xu, _Reciprocity Laws_, §6, Definition 6.7 and Proposition 6.8.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 14, §2.
 -/
 
 public section
@@ -60,19 +71,19 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {ζ x y : R}
 
-/-- An element `x` of a commutative ring is *primary* with respect to `ζ` if it is coprime to
-`ζ - 1` and congruent to a rational integer modulo `(ζ - 1) ^ 2`. For a primitive `p`-th root of
-unity `ζ` in `ℤ[ζ_p]`, `p` an odd prime, this is the normalisation of elements prime to `p` used in
-the Eisenstein reciprocity law. -/
+/-- An element {lean}`x` of a commutative ring is _primary_ with respect to {lean}`ζ` if it is
+coprime to $`\zeta - 1` and congruent to a rational integer modulo $`(\zeta - 1)^2`. For a primitive
+$`p`-th root of unity {lean}`ζ` in $`\mathbb{Z}[\zeta_p]`, $`p` an odd prime, this is the
+normalisation of elements prime to $`p` used in the Eisenstein reciprocity law. -/
 def IsEisensteinPrimary (ζ x : R) : Prop :=
   IsCoprime x (ζ - 1) ∧ ∃ a : ℤ, (ζ - 1) ^ 2 ∣ x - a
 
-/-- Unfolding `IsEisensteinPrimary`. -/
+/-- Unfolding {name}`IsEisensteinPrimary`. -/
 theorem isEisensteinPrimary_iff :
     IsEisensteinPrimary ζ x ↔ IsCoprime x (ζ - 1) ∧ ∃ a : ℤ, (ζ - 1) ^ 2 ∣ x - a :=
   Iff.rfl
 
-/-- The unit `1` is primary. -/
+/-- The unit $`1` is primary. -/
 @[simp]
 theorem isEisensteinPrimary_one : IsEisensteinPrimary ζ 1 :=
   ⟨isCoprime_one_left, 1, by simp⟩
@@ -128,7 +139,7 @@ open TauCeti IsCyclotomicExtension.Rat
 
 variable {p : ℕ} {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ p)
 
-/-- Being primary does not depend on the choice of the primitive `p`-th root of unity. -/
+/-- Being primary does not depend on the choice of the primitive {lean}`p`-th root of unity. -/
 theorem isEisensteinPrimary_toInteger_iff [NeZero p] {η : K} (hη : IsPrimitiveRoot η p)
     {x : 𝓞 K} :
     IsEisensteinPrimary hζ.toInteger x ↔ IsEisensteinPrimary hη.toInteger x := by
@@ -164,9 +175,10 @@ end Galois
 
 variable [NumberField K] [IsCyclotomicExtension {p} ℚ K]
 
-/-- For any primitive `p`-th root of unity `ζ`, every element of `𝓞 K = ℤ[ζ]` is congruent to
-`a + b (ζ - 1)` modulo `(ζ - 1) ^ 2` for some integers `a` and `b`. When `p` is prime, `ζ - 1`
-generates the prime above `p`, and `a`, `b` are the first two `(ζ - 1)`-adic digits. -/
+/-- For any primitive {lean}`p`-th root of unity {lean}`ζ`, every element of
+$`\mathcal{O} K = \mathbb{Z}[\zeta]` is congruent to $`a + b (\zeta - 1)` modulo $`(\zeta - 1)^2`
+for some integers $`a` and $`b`. When {lean}`p` is prime, $`\zeta - 1` generates the prime above
+{lean}`p`, and $`a`, $`b` are the first two $`(\zeta - 1)`-adic digits. -/
 theorem exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul [NeZero p] (x : 𝓞 K) :
     ∃ a b : ℤ, (hζ.toInteger - 1) ^ 2 ∣ x - (a + b * (hζ.toInteger - 1)) := by
   have hgen : hζ.subOneIntegralPowerBasis.gen = hζ.toInteger - 1 := by
@@ -191,7 +203,8 @@ theorem exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul [NeZero p] (
 variable [hp : Fact p.Prime]
 
 omit [IsCyclotomicExtension {p} ℚ K] in
-/-- An algebraic integer primary with respect to a primitive `p`-th root has norm prime to `p`. -/
+/-- An algebraic integer primary with respect to a primitive {lean}`p`-th root has norm prime to
+{lean}`p`. -/
 theorem absNorm_span_singleton_coprime_of_isEisensteinPrimary {α : 𝓞 K}
     (hα : IsEisensteinPrimary hζ.toInteger α) :
     (Ideal.absNorm (Ideal.span {α})).Coprime p := by
@@ -200,8 +213,8 @@ theorem absNorm_span_singleton_coprime_of_isEisensteinPrimary {α : 𝓞 K}
   exact hα.1.pow_right.of_isCoprime_of_dvd_right
     (associated_zeta_sub_one_pow_prime p hζ).symm.dvd
 
-/-- For an odd prime `p`, an integer is divisible by `(ζ - 1) ^ 2` in `ℤ[ζ_p]` if and only if it
-is divisible by `p`. -/
+/-- For an odd prime {lean}`p`, an integer is divisible by $`(\zeta - 1)^2` in
+$`\mathbb{Z}[\zeta_p]` if and only if it is divisible by {lean}`p`. -/
 theorem toInteger_sub_one_sq_dvd_intCast_iff (hp2 : p ≠ 2) {n : ℤ} :
     (hζ.toInteger - 1) ^ 2 ∣ (n : 𝓞 K) ↔ (p : ℤ) ∣ n := by
   refine ⟨fun h ↦ (zeta_sub_one_dvd_intCast_iff' p hζ).1 ((dvd_pow_self _ two_ne_zero).trans h),
@@ -216,9 +229,10 @@ theorem toInteger_sub_one_sq_dvd_intCast_iff (hp2 : p ≠ 2) {n : ℤ} :
       push_cast
       exact dvd_mul_right _ _
 
-/-- For an odd prime `p` and integers `m` and `e`, `(ζ - 1) ^ 2` divides `m + e (ζ - 1)` in
-`ℤ[ζ_p]` if and only if `p` divides both `m` and `e`. In particular, the coordinates of
-`exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul` are unique modulo `p`. -/
+/-- For an odd prime {lean}`p` and integers {lean}`m` and {lean}`e`, $`(\zeta - 1)^2` divides
+$`m + e (\zeta - 1)` in $`\mathbb{Z}[\zeta_p]` if and only if {lean}`p` divides both {lean}`m` and
+{lean}`e`. In particular, the coordinates of
+{name}`exists_toInteger_sub_one_sq_dvd_sub_intCast_add_intCast_mul` are unique modulo {lean}`p`. -/
 theorem toInteger_sub_one_sq_dvd_intCast_add_intCast_mul_iff (hp2 : p ≠ 2) {m e : ℤ} :
     (hζ.toInteger - 1) ^ 2 ∣ (m : 𝓞 K) + e * (hζ.toInteger - 1) ↔ (p : ℤ) ∣ m ∧ (p : ℤ) ∣ e := by
   have hl1 : hζ.toInteger - 1 ∣ (hζ.toInteger - 1) ^ 2 := dvd_pow_self _ two_ne_zero
@@ -238,21 +252,23 @@ theorem toInteger_sub_one_sq_dvd_intCast_add_intCast_mul_iff (hp2 : p ≠ 2) {m 
     rw [sq]
     exact mul_dvd_mul_right ((zeta_sub_one_dvd_intCast_iff' p hζ).2 he) _
 
-/-- In `ℤ[ζ_p]`, an element is coprime to the prime `ζ - 1` if and only if `ζ - 1` does not
-divide it. -/
+/-- In $`\mathbb{Z}[\zeta_p]`, an element is coprime to the prime $`\zeta - 1` if and only if
+$`\zeta - 1` does not divide it. -/
 theorem isCoprime_toInteger_sub_one_iff {x : 𝓞 K} :
     IsCoprime x (hζ.toInteger - 1) ↔ ¬ hζ.toInteger - 1 ∣ x := by
   refine ⟨fun h hx ↦ hζ.zeta_sub_one_prime'.not_isUnit (h.isUnit_of_dvd' hx dvd_rfl), fun h ↦ ?_⟩
   exact (isCoprime_of_not_zeta_sub_one_dvd p hζ h).symm.of_isCoprime_of_dvd_right
     hζ.toInteger_sub_one_dvd_prime'
 
-/-- In `ℤ[ζ_p]`, an element is coprime to `ζ - 1` if and only if it is coprime to `p`. -/
+/-- In $`\mathbb{Z}[\zeta_p]`, an element is coprime to $`\zeta - 1` if and only if it is coprime to
+{lean}`p`. -/
 theorem isCoprime_toInteger_sub_one_iff_isCoprime_natCast {x : 𝓞 K} :
     IsCoprime x (hζ.toInteger - 1) ↔ IsCoprime x (p : 𝓞 K) := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.of_isCoprime_of_dvd_right hζ.toInteger_sub_one_dvd_prime'⟩
   exact (isCoprime_of_not_zeta_sub_one_dvd p hζ (hζ.isCoprime_toInteger_sub_one_iff.1 h)).symm
 
-/-- In `ℤ[ζ_p]`, a rational integer is primary if and only if it is prime to `p`. -/
+/-- In $`\mathbb{Z}[\zeta_p]`, a rational integer is primary if and only if it is prime to
+{lean}`p`. -/
 @[simp]
 theorem isEisensteinPrimary_intCast_iff {a : ℤ} :
     IsEisensteinPrimary hζ.toInteger (a : 𝓞 K) ↔ ¬ (p : ℤ) ∣ a := by
@@ -260,19 +276,21 @@ theorem isEisensteinPrimary_intCast_iff {a : ℤ} :
     zeta_sub_one_dvd_intCast_iff' p hζ]
   exact and_iff_left ⟨a, by simp⟩
 
-/-- In `ℤ[ζ_p]`, a natural number is primary if and only if it is prime to `p`. -/
+/-- In $`\mathbb{Z}[\zeta_p]`, a natural number is primary if and only if it is prime to {lean}`p`.
+-/
 @[simp]
 theorem isEisensteinPrimary_natCast_iff {n : ℕ} :
     IsEisensteinPrimary hζ.toInteger (n : 𝓞 K) ↔ ¬ p ∣ n := by
   rw [← Int.cast_natCast, hζ.isEisensteinPrimary_intCast_iff, Int.natCast_dvd_natCast]
 
-/-- In `ℤ[ζ_p]`, a numeral is primary if and only if it is prime to `p`. -/
+/-- In $`\mathbb{Z}[\zeta_p]`, a numeral is primary if and only if it is prime to {lean}`p`. -/
 @[simp]
 theorem isEisensteinPrimary_ofNat_iff {n : ℕ} [n.AtLeastTwo] :
     IsEisensteinPrimary hζ.toInteger (ofNat(n) : 𝓞 K) ↔ ¬ p ∣ ofNat(n) :=
   hζ.isEisensteinPrimary_natCast_iff
 
-/-- For an odd prime `p`, the root of unity `ζ` is not primary in `ℤ[ζ_p]`. -/
+/-- For an odd prime {lean}`p`, the root of unity {lean}`ζ` is not primary in
+$`\mathbb{Z}[\zeta_p]`. -/
 theorem not_isEisensteinPrimary_toInteger (hp2 : p ≠ 2) :
     ¬ IsEisensteinPrimary hζ.toInteger hζ.toInteger := by
   rintro ⟨-, a, ha⟩
@@ -283,15 +301,16 @@ theorem not_isEisensteinPrimary_toInteger (hp2 : p ≠ 2) :
   rw [h, hζ.toInteger_sub_one_sq_dvd_intCast_add_intCast_mul_iff hp2] at ha
   exact hp.out.one_lt.ne' (by exact_mod_cast Int.eq_one_of_dvd_one (by positivity) ha.2)
 
-/-- The prime `1 - ζ` above `p` is not primary in `ℤ[ζ_p]`. -/
+/-- The prime $`1 - \zeta` above {lean}`p` is not primary in $`\mathbb{Z}[\zeta_p]`. -/
 theorem not_isEisensteinPrimary_one_sub_toInteger :
     ¬ IsEisensteinPrimary hζ.toInteger (1 - hζ.toInteger) := by
   rintro ⟨h, -⟩
   exact hζ.isCoprime_toInteger_sub_one_iff.1 h ⟨-1, by ring⟩
 
-/-- **The primary multiples of an element of `ℤ[ζ_p]`.** Let `p` be an odd prime and `x` an
-element of `ℤ[ζ_p]` prime to `ζ - 1`, with `x ≡ a + b (ζ - 1)` modulo `(ζ - 1) ^ 2`. Then
-`ζ ^ c * x` is primary if and only if `p ∣ b + c a`. -/
+/-- *The primary multiples of an element of $`\mathbb{Z}[\zeta_p]`.* Let {lean}`p` be an odd prime
+and {lean}`x` an element of $`\mathbb{Z}[\zeta_p]` prime to $`\zeta - 1`, with
+$`x \equiv a + b (\zeta - 1)` modulo $`(\zeta - 1)^2`. Then $`\zeta^c \cdot x` is primary if and
+only if $`p \mid b + c a`. -/
 theorem isEisensteinPrimary_toInteger_pow_mul_iff (hp2 : p ≠ 2) {x : 𝓞 K}
     (hx : ¬ hζ.toInteger - 1 ∣ x) {a b : ℤ}
     (hab : (hζ.toInteger - 1) ^ 2 ∣ x - (a + b * (hζ.toInteger - 1))) (c : ℕ) :
@@ -328,9 +347,9 @@ theorem isEisensteinPrimary_toInteger_pow_mul_iff (hp2 : p ≠ 2) {x : 𝓞 K}
     push_cast
     ring
 
-/-- **The unique primary multiple by a power of `ζ`.** Let `p` be an odd prime. For every element
-`x` of `ℤ[ζ_p]` prime to `ζ - 1` there is exactly one `c ∈ ℤ/p` such that `ζ ^ c * x` is
-primary. -/
+/-- *The unique primary multiple by a power of {lean}`ζ`.* Let {lean}`p` be an odd prime. For every
+element {lean}`x` of $`\mathbb{Z}[\zeta_p]` prime to $`\zeta - 1` there is exactly one
+$`c \in \mathbb{Z}/p` such that $`\zeta^c \cdot x` is primary. -/
 theorem existsUnique_isEisensteinPrimary_toInteger_pow_mul (hp2 : p ≠ 2) {x : 𝓞 K}
     (hx : ¬ hζ.toInteger - 1 ∣ x) :
     ∃! c : ZMod p, IsEisensteinPrimary hζ.toInteger (hζ.toInteger ^ c.val * x) := by
@@ -349,7 +368,7 @@ theorem existsUnique_isEisensteinPrimary_toInteger_pow_mul (hp2 : p ≠ 2) {x : 
   field_simp
   linear_combination hc
 
-/-- For a primary integer, the only primary multiple by `ζ ^ i`, with `i < p`,
+/-- For a primary integer, the only primary multiple by $`\zeta^i`, with $`i < p`,
 is the integer itself. -/
 theorem isEisensteinPrimary_toInteger_pow_mul_iff_eq_zero (hp2 : p ≠ 2)
     {α : 𝓞 K} (hα : IsEisensteinPrimary hζ.toInteger α) {i : ℕ} (hi : i < p) :

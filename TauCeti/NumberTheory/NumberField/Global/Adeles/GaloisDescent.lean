@@ -9,43 +9,49 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.GaloisAction
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RepresentationTheory.GaloisDescent.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent for adeles
 
-For an extension of number fields `L/K`, the extension map `𝔸_K → 𝔸_L` is injective
-(`adeleExtension_injective`). When `L/K` is Galois, its image is the set of adeles of `L` fixed by
-`Gal(L/K)` (`mem_range_adeleExtension_iff`):
+For an extension of number fields $`L/K`, the extension map $`\mathbb{A}_K \to \mathbb{A}_L` is
+injective
+({forward (full := TauCeti.GlobalNumberFields.adeleExtension_injective)}`adeleExtension_injective`).
+When $`L/K` is Galois, its image is the set of adeles of $`L` fixed by $`\operatorname{Gal}(L/K)`
+({forward (full := TauCeti.GlobalNumberFields.mem_range_adeleExtension_iff)}`mem_range_adeleExtension_iff`):
 
-```text
-𝔸_K = (𝔸_L)^{Gal(L/K)}.
-```
+$$`\mathbb{A}_K = (\mathbb{A}_L)^{\operatorname{Gal}(L/K)}.`
 
-Both statements are read off the base change `𝔸_K ⊗[K] L ≃ 𝔸_L`
-(`adeleBaseChangeHom_bijective`). For injectivity, `𝔸_K → 𝔸_K ⊗[K] L` is injective because `L`
-is flat over `K`. For the image, `Gal(L/K)` acts semilinearly on `𝔸_L`, fixes the extended adeles,
-and the scalar extension `L ⊗[K] 𝔸_K → 𝔸_L` of the extension map is surjective, so its image is
-all the invariants by `TauCeti.GaloisDescent.range_eq_invariants_of_liftBaseChange_surjective`.
+Both statements are read off the base change $`\mathbb{A}_K \otimes_{K} L \simeq \mathbb{A}_L`
+({name (full := TauCeti.GlobalNumberFields.adeleBaseChangeHom_bijective)}`adeleBaseChangeHom_bijective`).
+For injectivity, $`\mathbb{A}_K \to \mathbb{A}_K \otimes_{K} L` is injective because $`L` is flat
+over $`K`. For the image, $`\operatorname{Gal}(L/K)` acts semilinearly on $`\mathbb{A}_L`, fixes the
+extended adeles, and the scalar extension $`L \otimes_{K} \mathbb{A}_K \to \mathbb{A}_L` of the
+extension map is surjective, so its image is all the invariants by
+{name}`TauCeti.GaloisDescent.range_eq_invariants_of_liftBaseChange_surjective`.
 
 These are the adelic input to Galois descent for the ideles of a separable closure, where the
 ideles of a finite Galois subextension are recovered as the fixed points of its Galois group.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_lTensor`: base change `𝔸_K ⊗[K] L ≃ 𝔸_L`
-  intertwines `id ⊗ σ` with the action of `σ ∈ Aut(L/K)` on `𝔸_L`.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_ofCommRight_map`: the same for
-  `L ⊗[K] 𝔸_K ≃ 𝔸_L` and `σ ⊗ id`.
-* `TauCeti.GlobalNumberFields.adeleExtension_injective`: the extension map of adeles is
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_lTensor`: base change
+  $`\mathbb{A}_K \otimes_{K} L \simeq \mathbb{A}_L` intertwines $`id \otimes \sigma` with the action
+  of $`\sigma \in \operatorname{Aut}(L/K)` on $`\mathbb{A}_L`.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_ofCommRight_map`: the same for
+  $`L \otimes_{K} \mathbb{A}_K \simeq \mathbb{A}_L` and $`\sigma \otimes id`.
+* {forward}`TauCeti.GlobalNumberFields.adeleExtension_injective`: the extension map of adeles is
   injective.
-* `TauCeti.GlobalNumberFields.finiteAdeleExtension_injective`: the extension map of finite adeles
-  is injective.
-* `TauCeti.GlobalNumberFields.mem_range_adeleExtension_iff`: for `L/K` Galois, an adele of `L`
-  is extended from `K` exactly when it is fixed by `Gal(L/K)`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleExtension_injective`: the extension map of finite
+  adeles is injective.
+* {forward}`TauCeti.GlobalNumberFields.mem_range_adeleExtension_iff`: for $`L/K` Galois, an adele of
+  $`L` is extended from $`K` exactly when it is fixed by $`\operatorname{Gal}(L/K)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -65,21 +71,21 @@ private local instance (priority := 50) : Algebra K (AdeleRing (𝓞 L) L) :=
 private local instance (priority := 50) : IsScalarTower K L (AdeleRing (𝓞 L) L) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- **The extension map of adeles is injective.** -/
+/-- *The extension map of adeles is injective.* -/
 theorem adeleExtension_injective : Function.Injective (adeleExtension (𝓞 K) K (𝓞 L) L) := by
   intro a b h
   refine Algebra.TensorProduct.includeLeft_injective (S := K) (algebraMap K L).injective
     (adeleBaseChangeHom_injective K L ?_)
   simp only [Algebra.TensorProduct.includeLeft_apply, adeleBaseChangeHom_tmul, h]
 
-/-- **The extension map of finite adeles is injective**: it is the finite part of the extension
+/-- *The extension map of finite adeles is injective*: it is the finite part of the extension
 map of adeles. -/
 theorem finiteAdeleExtension_injective :
     Function.Injective (IsDedekindDomain.finiteAdeleExtension (𝓞 K) K (𝓞 L) L) := fun f g h ↦
   congrArg Prod.snd (adeleExtension_injective K L (Prod.ext (by simp) (by simpa) :
     adeleExtension (𝓞 K) K (𝓞 L) L (0, f) = adeleExtension (𝓞 K) K (𝓞 L) L (0, g)))
 
-/-- The extension map of adeles as a `K`-linear map. -/
+/-- The extension map of adeles as a {lean}`K`-linear map. -/
 private def adeleExtensionLinearMap : AdeleRing (𝓞 K) K →ₗ[K] AdeleRing (𝓞 L) L where
   toFun := adeleExtension (𝓞 K) K (𝓞 L) L
   map_add' := map_add _
@@ -91,7 +97,7 @@ private theorem adeleExtensionLinearMap_apply (a : AdeleRing (𝓞 K) K) :
     adeleExtensionLinearMap K L a = adeleExtension (𝓞 K) K (𝓞 L) L a :=
   (rfl)
 
-/-- The Galois action on adeles as a `K`-linear representation. -/
+/-- The Galois action on adeles as a {lean}`K`-linear representation. -/
 private def adeleGaloisRep : Representation K (L ≃ₐ[K] L) (AdeleRing (𝓞 L) L) where
   toFun σ :=
     { toFun := adeleGaloisAction K L σ
@@ -108,8 +114,8 @@ private theorem adeleGaloisRep_apply (σ : L ≃ₐ[K] L) (a : AdeleRing (𝓞 L
     adeleGaloisRep K L σ a = adeleGaloisAction K L σ a :=
   (rfl)
 
-/-- The scalar extension `L ⊗[K] 𝔸_K → 𝔸_L` of the extension map is base change of adeles, up to
-the symmetry of the tensor product, so it is surjective. -/
+/-- The scalar extension $`L \otimes_{K} \mathbb{A}_K \to \mathbb{A}_L` of the extension map is base
+change of adeles, up to the symmetry of the tensor product, so it is surjective. -/
 private theorem surjective_liftBaseChange_adeleExtensionLinearMap :
     Function.Surjective ((adeleExtensionLinearMap K L).liftBaseChange L) := by
   intro y
@@ -121,8 +127,9 @@ private theorem surjective_liftBaseChange_adeleExtensionLinearMap :
       Algebra.smul_def, mul_comm, adeleExtensionLinearMap_apply]
   | add s t hs ht => rw [map_add, map_add, hs, ht, map_add]
 
-/-- **Base change of adeles is Galois equivariant.** For `σ ∈ Aut(L/K)` and `t ∈ 𝔸_K ⊗[K] L`, the
-image of `(id ⊗ σ) t` in `𝔸_L` is the image of `t` moved by the action of `σ` on `𝔸_L`. -/
+/-- *Base change of adeles is Galois equivariant.* For $`\sigma \in \operatorname{Aut}(L/K)` and
+$`t \in \mathbb{A}_K \otimes_{K} L`, the image of $`(id \otimes \sigma) t` in $`\mathbb{A}_L` is the
+image of {lean}`t` moved by the action of {lean}`σ` on $`\mathbb{A}_L`. -/
 theorem adeleBaseChangeAlgEquiv_lTensor (σ : L ≃ₐ[K] L) (t : AdeleRing (𝓞 K) K ⊗[K] L) :
     adeleBaseChangeAlgEquiv K L (LinearMap.lTensor _ (σ : L →ₐ[K] L).toLinearMap t) =
       adeleGaloisAction K L σ (adeleBaseChangeAlgEquiv K L t) := by
@@ -134,9 +141,10 @@ theorem adeleBaseChangeAlgEquiv_lTensor (σ : L ≃ₐ[K] L) (t : AdeleRing (�
   | add s t hs ht => rw [map_add, map_add, hs, ht, map_add, map_add]
 
 open scoped AdeleExtension in
-/-- **Base change of adeles is Galois equivariant**, with its tensor factors swapped. For
-`σ ∈ Aut(L/K)` and `y ∈ L ⊗[K] 𝔸_K`, the image of `(σ ⊗ id) y` in `𝔸_L` is the image of `y`
-moved by the action of `σ` on `𝔸_L`. -/
+/-- *Base change of adeles is Galois equivariant*, with its tensor factors swapped. For
+$`\sigma \in \operatorname{Aut}(L/K)` and $`y \in L \otimes_{K} \mathbb{A}_K`, the image of
+$`(\sigma \otimes id) y` in $`\mathbb{A}_L` is the image of {lean}`y` moved by the action of
+{lean}`σ` on $`\mathbb{A}_L`. -/
 theorem adeleBaseChangeAlgEquiv_ofCommRight_map (σ : L ≃ₐ[K] L) (y : L ⊗[K] AdeleRing (𝓞 K) K) :
     (adeleBaseChangeAlgEquiv K L).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul K L)
         (Algebra.TensorProduct.map (σ : L →ₐ[K] L) (AlgHom.id K _) y) =
@@ -150,8 +158,9 @@ theorem adeleBaseChangeAlgEquiv_ofCommRight_map (σ : L ≃ₐ[K] L) (y : L ⊗[
 
 variable [IsGalois K L]
 
-/-- **Galois descent for adeles**: for a Galois extension `L/K`, an adele of `L` is extended from
-an adele of `K` exactly when it is fixed by every element of `Gal(L/K)`. -/
+/-- *Galois descent for adeles*: for a Galois extension $`L/K`, an adele of {lean}`L` is extended
+from an adele of {lean}`K` exactly when it is fixed by every element of $`\operatorname{Gal}(L/K)`.
+-/
 theorem mem_range_adeleExtension_iff {a : AdeleRing (𝓞 L) L} :
     a ∈ (adeleExtension (𝓞 K) K (𝓞 L) L).range ↔
       ∀ σ : L ≃ₐ[K] L, adeleGaloisAction K L σ a = a := by

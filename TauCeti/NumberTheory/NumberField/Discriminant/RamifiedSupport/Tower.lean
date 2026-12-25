@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramified support in towers of number fields
 
-Ramification cannot disappear after extending the top field of a tower: if a prime of `𝓞 K`
-ramifies in `L`, then it also ramifies in every finite extension `M` of `L`. Equivalently, the
-ramified support of `L / K` is contained in that of `M / K`.
+Ramification cannot disappear after extending the top field of a tower: if a prime of
+$`\mathcal{O} K` ramifies in $`L`, then it also ramifies in every finite extension $`M` of $`L`.
+Equivalently, the ramified support of $`L / K` is contained in that of $`M / K`.
 
 The result follows from the tower formula for relative discriminants. The relative discriminant
-of `L / K` occurs to the positive power `[M : L]` as a factor of the relative discriminant of
-`M / K`, so each of its prime divisors remains a prime divisor upstairs.
+of $`L / K` occurs to the positive power $`[M : L]` as a factor of the relative discriminant of
+$`M / K`, so each of its prime divisors remains a prime divisor upstairs.
 
 ## Main result
 
-* `TauCeti.NumberField.ramifiedSupport_mono`: the ramified support is monotone in the top field
-  of a tower.
+* {forward}`TauCeti.NumberField.ramifiedSupport_mono`: the ramified support is monotone in the top
+  field of a tower.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **Ramified support is monotone in a tower.** If `K ⊆ L ⊆ M` is a tower of number
-fields, every prime of `𝓞 K` ramified in `L` is also ramified in `M`. -/
+/-- *Ramified support is monotone in a tower.* If $`K \subseteq L \subseteq M` is a tower of number
+fields, every prime of {lean}`𝓞 K` ramified in {lean}`L` is also ramified in {lean}`M`. -/
 theorem ramifiedSupport_mono {L M : Type*} [Field L] [NumberField L]
     [Field M] [NumberField M] [Algebra K L] [Algebra L M] [Algebra K M]
     [IsScalarTower K L M] :

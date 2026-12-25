@@ -10,52 +10,56 @@ public import TauCeti.NumberTheory.NumberField.Global.InfinityType.IdentityCompo
 
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.RingTheory.Norm.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of infinity types
 
-Let `L / K` be an extension of fields. A character of `K_vˣ` at an infinite place `v` of `K`
-pulls back along the local norm `N_{L_w/K_v}` to a character of `L_wˣ` at each place `w ∣ v`.
+Let $`L / K` be an extension of fields. A character of $`K_v^x` at an infinite place $`v` of $`K`
+pulls back along the local norm $`N_{L_w/K_v}` to a character of $`L_w^x` at each place $`w \mid v`.
 This file records the effect on archimedean parameters, for each of the three carriers of
 infinity types.
 
-* `ContinuousInfinityType.baseChange`: at a real place `w` over the real place `v` the parameters
-  `(s_v, ε_v)` are unchanged. At a complex place `w` over a real place `v`, the norm is
-  `z ↦ |z|²`, so the modulus exponent doubles to `2 s_v` and the angular frequency is `0`. At a
-  complex place `w` over a complex place `v`, the modulus exponent `s_v` is unchanged and the
-  angular frequency is `k_v` or `-k_v`, according as `w.embedding` or its conjugate extends
-  `v.embedding`.
-* `AlgebraicInfinityType.baseChange`: the exponent at an embedding `τ : L → ℂ` is the exponent
-  at its restriction `τ|_K`.
-* `FiniteOrderInfinityType.baseChange`: the sign at a real place of `L` is the sign at the real
-  place below it.
+* {forward (full := TauCeti.GlobalNumberFields.ContinuousInfinityType.baseChange)}`ContinuousInfinityType.baseChange`:
+  at a real place $`w` over the real place $`v` the parameters $`(s_v, \varepsilon_v)` are
+  unchanged. At a complex place $`w` over a real place $`v`, the norm is `z ↦ |z|²`, so the modulus
+  exponent doubles to $`2 s_v` and the angular frequency is $`0`. At a complex place $`w` over a
+  complex place $`v`, the modulus exponent $`s_v` is unchanged and the angular frequency is $`k_v`
+  or $`-k_v`, according as `w.embedding` or its conjugate extends `v.embedding`.
+* {forward (full := TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange)}`AlgebraicInfinityType.baseChange`:
+  the exponent at an embedding $`\tau : L \to \mathbb{C}` is the exponent at its restriction
+  $`\tau|_K`.
+* {forward (full := TauCeti.GlobalNumberFields.FiniteOrderInfinityType.baseChange)}`FiniteOrderInfinityType.baseChange`:
+  the sign at a real place of $`L` is the sign at the real place below it.
 
 The algebraic and finite-order base changes are compatible with the passage to continuous
 parameters. Hence base change preserves algebraicity on the identity component.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.ContinuousInfinityType.baseChange`,
-  `TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange`,
-  `TauCeti.GlobalNumberFields.FiniteOrderInfinityType.baseChange`: base change of infinity
-  types from `K` to `L`.
+* {forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.baseChange`,
+  {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange`,
+  {forward}`TauCeti.GlobalNumberFields.FiniteOrderInfinityType.baseChange`: base change of infinity
+  types from $`K` to $`L`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange_baseChange`: base change of
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.baseChange_baseChange`: base change of
   algebraic infinity types is transitive in a tower.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.toContinuous_baseChange`,
-  `TauCeti.GlobalNumberFields.FiniteOrderInfinityType.toContinuous_baseChange`: base change
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.toContinuous_baseChange`,
+  {forward}`TauCeti.GlobalNumberFields.FiniteOrderInfinityType.toContinuous_baseChange`: base change
   commutes with the passage to continuous parameters.
-* `TauCeti.GlobalNumberFields.ContinuousInfinityType.IsAlgebraicOnIdentityComponent.baseChange`:
+* {forward}`TauCeti.GlobalNumberFields.ContinuousInfinityType.IsAlgebraicOnIdentityComponent.baseChange`:
   base change preserves algebraicity on the identity component.
-* `TauCeti.GlobalNumberFields.AlgebraicInfinityType.embeddingCharacter_baseChange`: the
+* {forward}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.embeddingCharacter_baseChange`: the
   monomial of a base-changed algebraic infinity type is the monomial below composed with the
   relative norm.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -71,11 +75,11 @@ namespace ContinuousInfinityType
 
 variable (L) in
 open scoped Classical in
-/-- **Base change of continuous infinity types** from `K` to `L`: the archimedean parameters of
-the pullback of a character along the local norms. At a complex place `w` of `L` over a real
-place the modulus exponent doubles and the angular frequency vanishes. At a complex place over a
-complex place the angular frequency changes sign exactly when the conjugate of `w.embedding`,
-rather than `w.embedding`, extends the embedding of the place below. -/
+/-- *Base change of continuous infinity types* from {lean}`K` to {lean}`L`: the archimedean
+parameters of the pullback of a character along the local norms. At a complex place $`w` of
+{lean}`L` over a real place the modulus exponent doubles and the angular frequency vanishes. At a
+complex place over a complex place the angular frequency changes sign exactly when the conjugate of
+`w.embedding`, rather than `w.embedding`, extends the embedding of the place below. -/
 def baseChange : ContinuousInfinityType K →+ ContinuousInfinityType L where
   toFun t :=
     { realExponent := fun w ↦ t.realExponent ⟨w.val.comap (algebraMap K L), w.property.comap _⟩
@@ -136,7 +140,7 @@ theorem baseChange_complexAngularFrequency_of_isReal (t : ContinuousInfinityType
     (baseChange L t).complexAngularFrequency w = 0 := by
   simp [baseChange, h]
 
-/-- At a complex place `w` over a complex place whose embedding is extended by `w.embedding`,
+/-- At a complex place {lean}`w` over a complex place whose embedding is extended by `w.embedding`,
 the base-changed angular frequency is the angular frequency below. -/
 theorem baseChange_complexAngularFrequency_of_comp_eq (t : ContinuousInfinityType K)
     (w : {w : InfinitePlace L // w.IsComplex}) (h : (w.val.comap (algebraMap K L)).IsComplex)
@@ -144,8 +148,8 @@ theorem baseChange_complexAngularFrequency_of_comp_eq (t : ContinuousInfinityTyp
     (baseChange L t).complexAngularFrequency w = t.complexAngularFrequency ⟨_, h⟩ := by
   simp [baseChange, not_isReal_iff_isComplex.mpr h, he]
 
-/-- At a complex place `w` over a complex place whose embedding is extended by the conjugate of
-`w.embedding`, the base-changed angular frequency is the negated angular frequency below. -/
+/-- At a complex place {lean}`w` over a complex place whose embedding is extended by the conjugate
+of `w.embedding`, the base-changed angular frequency is the negated angular frequency below. -/
 theorem baseChange_complexAngularFrequency_of_conjugate_comp_eq (t : ContinuousInfinityType K)
     (w : {w : InfinitePlace L // w.IsComplex}) (h : (w.val.comap (algebraMap K L)).IsComplex)
     (he : (conjugate w.val.embedding).comp (algebraMap K L) =
@@ -163,20 +167,20 @@ end ContinuousInfinityType
 namespace AlgebraicInfinityType
 
 variable (L) in
-/-- **Base change of algebraic infinity types** from `K` to `L`: the exponent at an embedding
-`τ : L → ℂ` is the exponent at its restriction to `K`. -/
+/-- *Base change of algebraic infinity types* from {lean}`K` to {lean}`L`: the exponent at an
+embedding $`\tau : L \to \mathbb{C}` is the exponent at its restriction to {lean}`K`. -/
 def baseChange : AlgebraicInfinityType K →+ AlgebraicInfinityType L :=
   (LinearMap.funLeft ℤ ℤ fun τ : L →+* ℂ ↦ τ.comp (algebraMap K L)).toAddMonoidHom
 
-/-- The base-changed exponent at `τ` is the exponent at the restriction of `τ`. -/
+/-- The base-changed exponent at {lean}`τ` is the exponent at the restriction of {lean}`τ`. -/
 @[simp]
 theorem baseChange_apply (n : AlgebraicInfinityType K) (τ : L →+* ℂ) :
     baseChange L n τ = n (τ.comp (algebraMap K L)) :=
   (rfl)
 
-/-- **Base change is transitive**: base change along `K → L → M` in two steps is base change
-along the composite. In particular, a type of `M` pulled back from `K` is the pullback of the
-type of `L` pulled back from `K`. -/
+/-- *Base change is transitive*: base change along $`K \to L \to M` in two steps is base change
+along the composite. In particular, a type of {lean}`M` pulled back from {lean}`K` is the pullback
+of the type of {lean}`L` pulled back from {lean}`K`. -/
 @[simp]
 theorem baseChange_baseChange {M : Type*} [Field M] [Algebra L M] [Algebra K M]
     [IsScalarTower K L M] (n : AlgebraicInfinityType K) :
@@ -185,7 +189,7 @@ theorem baseChange_baseChange {M : Type*} [Field M] [Algebra L M] [Algebra K M]
   rw [baseChange_apply, baseChange_apply, baseChange_apply, RingHom.comp_assoc,
     ← IsScalarTower.algebraMap_eq]
 
-/-- **Base change commutes with the passage to continuous parameters** for algebraic infinity
+/-- *Base change commutes with the passage to continuous parameters* for algebraic infinity
 types. -/
 theorem toContinuous_baseChange (n : AlgebraicInfinityType K) :
     toContinuous (baseChange L n) = (toContinuous n).baseChange L := by
@@ -223,8 +227,9 @@ theorem toContinuous_baseChange (n : AlgebraicInfinityType K) :
       · rw [ContinuousInfinityType.baseChange_complexAngularFrequency_of_conjugate_comp_eq _ _ hv'
           h₂, toContinuous_complexAngularFrequency, h₁, h₂, neg_sub]
 
-/-- **The monomial of a norm pullback** is the monomial below composed with the relative norm:
-`∏_{τ : L → ℂ} τ(x) ^ n(τ|_K) = ∏_{σ : K → ℂ} σ(N_{L/K} x) ^ n(σ)`. -/
+/-- *The monomial of a norm pullback* is the monomial below composed with the relative norm:
+$`\prod_{\tau : L \to \mathbb{C}} \tau(x)^n(\tau|_K) = \prod_{\sigma : K \to \mathbb{C}} \sigma(N_{L/K} x)^n(\sigma)`.
+-/
 @[simp]
 theorem embeddingCharacter_baseChange [NumberField K] [NumberField L]
     (n : AlgebraicInfinityType K) :
@@ -246,8 +251,8 @@ end AlgebraicInfinityType
 namespace FiniteOrderInfinityType
 
 variable (L) in
-/-- **Base change of finite-order infinity types** from `K` to `L`: the sign at a real place of
-`L` is the sign at the real place below it. -/
+/-- *Base change of finite-order infinity types* from {lean}`K` to {lean}`L`: the sign at a real
+place of {lean}`L` is the sign at the real place below it. -/
 def baseChange : FiniteOrderInfinityType K →+ FiniteOrderInfinityType L :=
   (LinearMap.funLeft (ZMod 2) (ZMod 2) fun w : {w : InfinitePlace L // w.IsReal} ↦
     (⟨w.val.comap (algebraMap K L), w.property.comap _⟩ :
@@ -259,7 +264,7 @@ theorem baseChange_apply (ε : FiniteOrderInfinityType K) (w : {w : InfinitePlac
     baseChange L ε w = ε ⟨w.val.comap (algebraMap K L), w.property.comap _⟩ :=
   (rfl)
 
-/-- **Base change commutes with the passage to continuous parameters** for finite-order infinity
+/-- *Base change commutes with the passage to continuous parameters* for finite-order infinity
 types. -/
 theorem toContinuous_baseChange (ε : FiniteOrderInfinityType K) :
     toContinuous (baseChange L ε) = (toContinuous ε).baseChange L := by
@@ -281,7 +286,7 @@ theorem toContinuous_baseChange (ε : FiniteOrderInfinityType K) :
 
 end FiniteOrderInfinityType
 
-/-- **Base change preserves algebraicity on the identity component**: an algebraic infinity type
+/-- *Base change preserves algebraicity on the identity component*: an algebraic infinity type
 twisted by real signs base changes to the base change of the algebraic type twisted by the base
 change of the signs. -/
 theorem ContinuousInfinityType.IsAlgebraicOnIdentityComponent.baseChange

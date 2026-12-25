@@ -10,33 +10,36 @@ import Mathlib.RingTheory.Polynomial.Vieta
 import TauCeti.Algebra.Order.Chebyshev
 import TauCeti.Analysis.Normed.Ring.Multiset
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonMaclaurin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coefficient bounds from the `T₂` norm
+# Coefficient bounds from the $`T_2` norm
 
-Let `P = Xⁿ + a₁ Xⁿ⁻¹ + ⋯ + aₙ` be a monic complex polynomial of degree `n`. For `0 ≤ k ≤ n` its
-coefficient `a_k = P.coeff (n - k)` satisfies
+Let $`P = X^n + a_1 X^{n-1} + \cdots + a_n` be a monic complex polynomial of degree $`n`. For
+$`0 \le k \le n` its coefficient $`a_k = \operatorname{coeff}(P, n - k)` satisfies
 
-`‖a_k‖ ≤ binom(n, k) * (T₂(P) / n) ^ (k / 2)`,
+$`\|a_k\| \le \binom{n}{k} \left(\frac{T_2(P)}{n}\right)^{k/2}`,
 
-where `T₂(P) = ∑ ‖α‖ ^ 2` over the complex roots `α` of `P`, counted with multiplicity
-(`Polynomial.complexT2`). For `n = 0` both sides are `1`. The same bound holds for monic integer
-polynomials and their `T₂` norm `Polynomial.t2`.
+where $`T_2(P) = \sum \|\alpha\|^2` over the complex roots $`\alpha` of $`P`, counted with
+multiplicity ({name}`Polynomial.complexT2`). For $`n = 0` both sides are $`1`. The same bound holds
+for monic integer polynomials and their $`T_2` norm {name}`Polynomial.t2`.
 
-For a fixed degree `n` and an upper bound on `T₂(P)`, the bound puts each integer coefficient of a
-monic integer polynomial `P` in a finite interval. Thus only finitely many such polynomials
+For a fixed degree $`n` and an upper bound on $`T_2(P)`, the bound puts each integer coefficient of
+a monic integer polynomial $`P` in a finite interval. Thus only finitely many such polynomials
 satisfy the bound, and an enumeration can list them coefficient by coefficient.
 
 ## Main statements
 
-* `Polynomial.Monic.norm_coeff_le_choose_mul_complexT2_rpow`: the bound for a monic complex
+* {forward}`Polynomial.Monic.norm_coeff_le_choose_mul_complexT2_rpow`: the bound for a monic complex
   polynomial.
-* `Polynomial.Monic.abs_coeff_le_choose_mul_t2_rpow`: the bound for a monic integer
+* {forward}`Polynomial.Monic.abs_coeff_le_choose_mul_t2_rpow`: the bound for a monic integer
   polynomial.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 2nd ed., Cambridge 1952, Ch. II
+* G. H. Hardy, J. E. Littlewood, G. Pólya, _Inequalities_, 2nd ed., Cambridge 1952, Ch. II
   (symmetric-mean inequalities).
 -/
 
@@ -44,8 +47,10 @@ public section
 
 namespace Polynomial
 
-/-- **Coefficient bound from `T₂`.** If `P` is a monic complex polynomial of degree `n` and
-`k ≤ n`, then `‖P.coeff (n - k)‖ ≤ binom(n, k) * (complexT2 P / n) ^ (k / 2)`. -/
+/-- *Coefficient bound from $`T_2`.* If {lean}`P` is a monic complex polynomial of degree {lean}`n`
+and $`k \le n`, then
+$`\|\operatorname{coeff}(P, n - k)\| \le \binom{n}{k} \left(\frac{\operatorname{complexT2}(P)}{n}\right)^{k/2}`.
+-/
 theorem Monic.norm_coeff_le_choose_mul_complexT2_rpow {P : ℂ[X]} (hP : P.Monic) {n k : ℕ}
     (hn : P.natDegree = n) (hk : k ≤ n) :
     ‖P.coeff (n - k)‖ ≤ (n.choose k : ℝ) * (complexT2 P / n) ^ ((k : ℝ) / 2) := by
@@ -78,8 +83,9 @@ theorem Monic.norm_coeff_le_choose_mul_complexT2_rpow {P : ℂ[X]} (hP : P.Monic
     _ = (n.choose k : ℝ) * (complexT2 P / n) ^ ((k : ℝ) / 2) := by
       rw [← Real.rpow_natCast, Real.rpow_div_two_eq_sqrt (k : ℝ) hT0]
 
-/-- **Coefficient bound from `T₂` for integer polynomials.** If `P` is a monic integer
-polynomial of degree `n` and `k ≤ n`, then `|P.coeff (n - k)| ≤ binom(n, k) * (t2 P / n) ^ (k / 2)`.
+/-- *Coefficient bound from $`T_2` for integer polynomials.* If {lean}`P` is a monic integer
+polynomial of degree {lean}`n` and $`k \le n`, then
+$`|\operatorname{coeff}(P, n - k)| \le \binom{n}{k} \left(\frac{\operatorname{t2}(P)}{n}\right)^{k/2}`.
 -/
 theorem Monic.abs_coeff_le_choose_mul_t2_rpow {P : ℤ[X]} (hP : P.Monic) {n k : ℕ}
     (hn : P.natDegree = n) (hk : k ≤ n) :

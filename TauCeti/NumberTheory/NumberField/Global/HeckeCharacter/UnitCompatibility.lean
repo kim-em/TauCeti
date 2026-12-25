@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Algebraic
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteComponent
 
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.PrincipalFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit compatibility for algebraic Hecke characters
@@ -22,20 +25,24 @@ Hecke character remain unrestricted.
 On a global element the product of the infinite components is that monomial times, at each real
 place, the sign of the element to the power of the difference between the sign parity of the
 character and the parity of the exponent there
-(`coe_prod_infiniteComponent_eq_embeddingCharacter_mul_sign`). So it equals the monomial as soon
-as the element is positive at every real place where the two parities differ
-(`coe_prod_infiniteComponent_eq_embeddingCharacter_of_realParity`), in particular on totally
-positive elements.
+({forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.coe_prod_infiniteComponent_eq_embeddingCharacter_mul_sign)}`coe_prod_infiniteComponent_eq_embeddingCharacter_mul_sign`).
+So it equals the monomial as soon as the element is positive at every real place where the two
+parities differ
+({forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.coe_prod_infiniteComponent_eq_embeddingCharacter_of_realParity)}`coe_prod_infiniteComponent_eq_embeddingCharacter_of_realParity`),
+in particular on totally positive elements.
 
-The finite-idele input is `HeckeCharacter.exists_modulus_finitePart_eq_one`; the finite-index
-input is `unitsCongruenceSubgroup_finiteIndex`. The comparison at infinity uses the local character
-classification and groups the complex embeddings into the fibers of `InfinitePlace.mk`, as in
-the signed norm formula in `TauCeti.NumberTheory.NumberField.TotallyPositive`.
+The finite-idele input is
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.exists_modulus_finitePart_eq_one)}`HeckeCharacter.exists_modulus_finitePart_eq_one`;
+the finite-index input is
+{name (full := TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_finiteIndex)}`unitsCongruenceSubgroup_finiteIndex`.
+The comparison at infinity uses the local character classification and groups the complex embeddings
+into the fibers of {name (full := NumberField.InfinitePlace.mk)}`InfinitePlace.mk`, as in the signed
+norm formula in {module}`TauCeti.NumberTheory.NumberField.TotallyPositive`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §2.3 and §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §2.3 and §3.
 -/
 
 public section
@@ -49,8 +56,10 @@ namespace HeckeCharacter
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- At a real place, the component of `χ` at `x` is the monomial of an algebraic infinity type `n`
-with `χ.infinityType = n + e`, times the sign of `x` to the power of the sign twist `e` there. -/
+/-- At a real place, the component of {lean}`χ` at {lean}`x` is the monomial of an algebraic
+infinity type {lean}`n` with
+{lean}`χ.infinityType = AlgebraicInfinityType.toContinuous n + FiniteOrderInfinityType.toContinuous e`,
+times the sign of {lean}`x` to the power of the sign twist {lean}`e` there. -/
 private theorem coe_infiniteComponent_real (χ : HeckeCharacter K) (n : AlgebraicInfinityType K)
     (e : FiniteOrderInfinityType K)
     (hn : χ.infinityType = AlgebraicInfinityType.toContinuous n +
@@ -96,10 +105,10 @@ private theorem coe_infiniteComponent_complex (χ : HeckeCharacter K)
       (n (ComplexEmbedding.conjugate w.val.embedding)) (Units.map w.val.embedding.toMonoidHom x)
 
 open scoped Classical in
-/-- **The product of the infinite components** of `χ` at a global element `x` is the monomial of
-an algebraic infinity type `n` matching the character on the identity component, times, at each
-real place, the sign of `x` to the power of the difference between the sign parity of `χ` and the
-parity of `n` there. -/
+/-- *The product of the infinite components* of {lean}`χ` at a global element {lean}`x` is the
+monomial of an algebraic infinity type {lean}`n` matching the character on the identity component,
+times, at each real place, the sign of {lean}`x` to the power of the difference between the sign
+parity of {lean}`χ` and the parity of {lean}`n` there. -/
 theorem coe_prod_infiniteComponent_eq_embeddingCharacter_mul_sign (χ : HeckeCharacter K)
     (n : AlgebraicInfinityType K)
     (hn : χ.infinityType.AgreesOnIdentityComponent (AlgebraicInfinityType.toContinuous n))
@@ -153,9 +162,10 @@ theorem coe_prod_infiniteComponent_eq_embeddingCharacter_mul_sign (χ : HeckeCha
       ⟨w, InfinitePlace.not_isReal_iff_isComplex.mp hw⟩ x]
     simp only [sgn, hw, ↓reduceDIte, mul_one]
 
-/-- The product of the infinite components of `χ` at `x` is exactly the monomial of an algebraic
-infinity type `n` matching the character on the identity component, provided `x` is positive at
-every real place where the sign parity of `χ` differs from the parity of `n`. -/
+/-- The product of the infinite components of {lean}`χ` at {lean}`x` is exactly the monomial of an
+algebraic infinity type {lean}`n` matching the character on the identity component, provided
+{lean}`x` is positive at every real place where the sign parity of {lean}`χ` differs from the parity
+of {lean}`n`. -/
 theorem coe_prod_infiniteComponent_eq_embeddingCharacter_of_realParity (χ : HeckeCharacter K)
     (n : AlgebraicInfinityType K)
     (hn : χ.infinityType.AgreesOnIdentityComponent (AlgebraicInfinityType.toContinuous n))

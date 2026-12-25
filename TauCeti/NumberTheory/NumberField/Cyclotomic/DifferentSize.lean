@@ -13,27 +13,31 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.NumberTheory.NumberField.CMField.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Archimedean sizes of cyclotomic different generators
 
-In a quadratic cyclotomic compositum the absolute different can have a generator of the
-form `u · Φ′(ζ) · η`, with `u` a root of unity and `η` the quadratic different generator.
-When the level grows without introducing new prime factors, the size of this expression
-at each complex embedding is the tower factor times `√|η²|`, up to a multiplicative
-error controlled by the base cyclotomic polynomial alone.
+In a quadratic cyclotomic compositum the absolute different can have a generator of the form
+$`u \cdot \Phi'(\zeta) \cdot \eta`, with $`u` a root of unity and $`\eta` the quadratic different
+generator. When the level grows without introducing new prime factors, the size of this expression
+at each complex embedding is the tower factor times $`\sqrt{|}\eta^2|`, up to a multiplicative error
+controlled by the base cyclotomic polynomial alone.
 
-The factorization of the size follows `New.Parameters.exists_abs_log_le_and_apply_deltaE_eq`
-in `grh/src/New/Derivatives/Field/ChosenPlaces.lean` of lsernau/grh-lean (`72fead1`), using
-`TauCeti.exists_pos_norm_eval_derivative_cyclotomic_mul` for the cyclotomic factor.
+The factorization of the size follows the source's corresponding lemma in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Field/ChosenPlaces.lean)
+of lsernau/grh-lean at commit 72fead1, using
+{name}`TauCeti.exists_pos_norm_eval_derivative_cyclotomic_mul` for the cyclotomic factor.
 
-The factorization only uses the size of the correction `u`: at a complex embedding `σ`
-with `‖σ u‖ = 1` the size is `A · m · ‖σ b‖`
-(`RingHom.exists_pos_norm_apply_cyclotomic_different_eq_of_norm_eq`), and likewise at an
-infinite place `v` with `v u = 1` it is `A · m · v b`
-(`NumberField.InfinitePlace.exists_pos_apply_cyclotomic_different_generator_of_apply_eq`). In a
-CM field this is the case for a correction `u` with `u · conj u = 1`, and a square root `b` of
-`-d` has size `√d`.
+The factorization only uses the size of the correction $`u`: at a complex embedding $`\sigma` with
+$`\|\sigma u\| = 1` the size is $`A \cdot m \cdot \|\sigma b\|`
+({forward}`RingHom.exists_pos_norm_apply_cyclotomic_different_eq_of_norm_eq`), and likewise at an
+infinite place $`v` with $`v(u) = 1` it is $`A \cdot m \cdot v b`
+({forward}`NumberField.InfinitePlace.exists_pos_apply_cyclotomic_different_generator_of_apply_eq`).
+In a CM field this is the case for a correction $`u` with $`u \cdot \operatorname{conj}(u) = 1`, and
+a square root $`b` of $`-d` has size $`\sqrt{d}`.
 -/
 
 public section
@@ -42,10 +46,11 @@ open Polynomial
 
 namespace RingHom
 
-/-- At a complex embedding `σ` with `‖σ u‖ = 1`, the norm of `u · Φ′_(n*m)(ζ) · b` is
-`A · m · ‖σ b‖`. The positive factor `A` has absolute logarithm at most
-`∑ |log ‖Φ′_n(w)‖|` over the primitive `n`th roots of unity. Here every prime divisor of `m`
-divides `n`, and the image of `ζ` is primitive of order `n*m`. -/
+/-- At a complex embedding {lean}`σ` with {lean}`‖σ u‖ = 1`, the norm of
+$`u \cdot \Phi'_{n\cdot m}(\zeta) \cdot b` is $`A \cdot m \cdot \|\sigma b\|`. The positive factor
+$`A` has absolute logarithm at most $`\sum |\log \|\Phi'_n(w)\||` over the primitive {lean}`n`th
+roots of unity. Here every prime divisor of {lean}`m` divides {lean}`n`, and the image of {lean}`ζ`
+is primitive of order $`n\cdot m`. -/
 theorem exists_pos_norm_apply_cyclotomic_different_eq_of_norm_eq {E : Type*} [Ring E]
     (σ : E →+* ℂ) {n m : ℕ} {u ζ b : E} (hn : n ≠ 0)
     (hsupport : m.primeFactors ⊆ n.primeFactors) (hζ : IsPrimitiveRoot (σ ζ) (n * m))
@@ -64,10 +69,11 @@ theorem exists_pos_norm_apply_cyclotomic_different_eq_of_norm_eq {E : Type*} [Ri
     rw [← eval_map_apply, ← derivative_map, map_cyclotomic]
   simp only [map_mul, norm_mul, hu, one_mul, hmap, hder, mul_comm (m : ℝ) A]
 
-/-- At a complex embedding, the norm of `u · Φ′_(n*m)(ζ) · η`, with `u` a root of unity
-and `η² = D`, is `A · m · √|D|`. The positive factor `A` has absolute logarithm at most
-`∑ |log ‖Φ′_n(w)‖|` over the primitive `n`th roots of unity. Here every prime divisor
-of `m` divides `n`, and the image of `ζ` is primitive of order `n*m`. -/
+/-- At a complex embedding, the norm of $`u \cdot \Phi'_{n\cdot m}(\zeta) \cdot \eta`, with
+{lean}`u` a root of unity and $`\eta^2 = D`, is $`A \cdot m \cdot \sqrt{|}D|`. The positive factor
+$`A` has absolute logarithm at most $`\sum |\log \|\Phi'_n(w)\||` over the primitive {lean}`n`th
+roots of unity. Here every prime divisor of {lean}`m` divides {lean}`n`, and the image of {lean}`ζ`
+is primitive of order $`n\cdot m`. -/
 theorem exists_pos_norm_apply_cyclotomic_different_eq {E : Type*} [Ring E] (σ : E →+* ℂ)
     {n m : ℕ} {D : ℤ} {u ζ η : E} (hn : n ≠ 0) (hsupport : m.primeFactors ⊆ n.primeFactors)
     (hu : IsOfFinOrder u) (hζ : IsPrimitiveRoot (σ ζ) (n * m)) (hη : η ^ 2 = (D : E)) :
@@ -85,10 +91,10 @@ open NumberField.IsCMField
 
 namespace NumberField.InfinitePlace
 
-/-- At an infinite place `v` with `v u = 1`, the product of `u`, a cyclotomic derivative at a
-primitive root of order `n * m`, and `b` has size `A * m * v b`. If `m`
-introduces no new primes, the logarithmic size of `A` is bounded by the sum of absolute
-logarithms of the derivative sizes at level `n`. -/
+/-- At an infinite place {lean}`v` with {lean}`v u = 1`, the product of {lean}`u`, a cyclotomic
+derivative at a primitive root of order $`n \cdot m`, and {lean}`b` has size
+$`A \cdot m \cdot v(b)`. If {lean}`m` introduces no new primes, the logarithmic size of $`A` is
+bounded by the sum of absolute logarithms of the derivative sizes at level {lean}`n`. -/
 theorem exists_pos_apply_cyclotomic_different_generator_of_apply_eq {E : Type*} [Field E]
     (v : InfinitePlace E) {n m : ℕ} {ζ u b : E} (hn : n ≠ 0)
     (hprimes : m.primeFactors ⊆ n.primeFactors) (hζ : IsPrimitiveRoot ζ (n * m))
@@ -101,9 +107,9 @@ theorem exists_pos_apply_cyclotomic_different_generator_of_apply_eq {E : Type*} 
       (hζ.map_of_injective v.embedding.injective) ((v.norm_embedding_eq u).trans hu)
 
 /-- At an infinite place of a CM field, the product of a norm-one correction, a cyclotomic
-derivative at a primitive root of order `n * m`, and a square root of `-d` has size
-`A * m * √d`. If `m` introduces no new primes, the logarithmic size of `A` is bounded by
-the sum of absolute logarithms of the derivative sizes at level `n`. -/
+derivative at a primitive root of order $`n \cdot m`, and a square root of $`-d` has size
+$`A \cdot m \cdot \sqrt{d}`. If {lean}`m` introduces no new primes, the logarithmic size of $`A` is
+bounded by the sum of absolute logarithms of the derivative sizes at level {lean}`n`. -/
 theorem exists_pos_apply_cyclotomic_different_generator {E : Type*} [Field E] [CharZero E]
     [IsCMField E] [Algebra.IsIntegral ℚ E] (v : InfinitePlace E) {n m d : ℕ} {ζ u b : E}
     (hn : n ≠ 0) (hprimes : m.primeFactors ⊆ n.primeFactors)

@@ -9,10 +9,12 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic exponents on subfields
 
-Restricting the automorphism of a rational cyclotomic field with exponent `a` gives a
+Restricting the automorphism of a rational cyclotomic field with exponent $`a` gives a
 surjective map from residue units to the Galois group of each subfield. At a prime not
 dividing the level, the residue unit of the prime acts by arithmetic Frobenius on the
 subfield. This expresses cyclotomic reciprocity in residue coordinates even for subfields
@@ -31,21 +33,21 @@ variable {N : ℕ} [NeZero N] {L : Type*} [Field L] [NumberField L]
 
 variable (N) in
 /-- The Artin map in residue coordinates for a subfield of a rational cyclotomic field of
-level `N`: restrict the cyclotomic automorphism with the specified exponent. -/
+level {lean}`N`: restrict the cyclotomic automorphism with the specified exponent. -/
 noncomputable def cyclotomicArtin : (ZMod N)ˣ →* Gal(E/ℚ) := by
   have := IsCyclotomicExtension.isAbelianGalois {N} ℚ L
   exact (AlgEquiv.restrictNormalHom E).comp (galEquivZMod N L).symm.toMonoidHom
 
-/-- Acting by the Artin image of `a` on the subfield is the restriction of the cyclotomic
-power automorphism with exponent `a`. -/
+/-- Acting by the Artin image of {lean}`a` on the subfield is the restriction of the cyclotomic
+power automorphism with exponent {lean}`a`. -/
 @[simp] theorem coe_cyclotomicArtin_apply (a : (ZMod N)ˣ) (x : E) :
     ↑(E.cyclotomicArtin N a x) = (galEquivZMod N L).symm a (x : L) := by
   have := IsCyclotomicExtension.isAbelianGalois {N} ℚ L
   rw [cyclotomicArtin, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     AlgEquiv.restrictNormalHom_apply]
 
-/-- The Artin image of `a` is the restriction of the cyclotomic automorphism with exponent `a`,
-for any proof that `E` is normal. -/
+/-- The Artin image of {lean}`a` is the restriction of the cyclotomic automorphism with exponent
+{lean}`a`, for any proof that {lean}`E` is normal. -/
 theorem cyclotomicArtin_apply [Normal ℚ E] (a : (ZMod N)ˣ) :
     E.cyclotomicArtin N a = ((galEquivZMod N L).symm a).restrictNormal E :=
   AlgEquiv.ext fun x ↦ Subtype.ext <| by
@@ -67,8 +69,8 @@ theorem ker_cyclotomicArtin : (E.cyclotomicArtin N).ker =
   have := IsCyclotomicExtension.isAbelianGalois {N} ℚ L
   rw [cyclotomicArtin, ← MonoidHom.comap_ker, IntermediateField.restrictNormalHom_ker]
 
-/-- At every prime of the subfield above a rational prime `p` coprime to the level,
-the Artin image of `p mod N` acts by arithmetic Frobenius. -/
+/-- At every prime of the subfield above a rational prime {lean}`p` coprime to the level,
+the Artin image of $`p \bmod N` acts by arithmetic Frobenius. -/
 theorem isArithFrobAt_cyclotomicArtin {p : ℕ} [Fact p.Prime] (hp : p.Coprime N)
     (P : Ideal (𝓞 E)) [P.IsPrime] [P.LiesOver (Ideal.span {(p : ℤ)})] :
     IsArithFrobAt ℤ (E.cyclotomicArtin N (ZMod.unitOfCoprime p hp)) P := by

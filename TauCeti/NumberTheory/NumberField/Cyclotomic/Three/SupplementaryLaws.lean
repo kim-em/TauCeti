@@ -10,30 +10,34 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.RationalResidue
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Primary
 import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.CubicReciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein’s supplement to cubic reciprocity
 
-For a primary prime `π = a + b ω` in the Eisenstein integers, the cubic symbol of
-`1 - ω` is `ω ^ (2 * ((a + 1) / 3))`
-(`IsPrimitiveRoot.powerResidueSymbolIdeal_mk_one_sub_toInteger`). Williams' argument
-applies cubic reciprocity at `a` and `a + b`. It uses the companion formula for the
-symbol of `ω` at any primary denominator
-(`IsPrimitiveRoot.powerResidueSymbolIdeal_span_add_mul_mk_toInteger`).
+For a primary prime $`\pi = a + b \omega` in the Eisenstein integers, the cubic symbol of
+$`1 - \omega` is $`\omega^{2 \cdot ((a + 1) / 3)}`
+({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_mk_one_sub_toInteger`). Williams' argument
+applies cubic reciprocity at $`a` and $`a + b`. It uses the companion formula for the
+symbol of $`\omega` at any primary denominator
+({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_add_mul_mk_toInteger`).
 
-For a primitive cube root of unity `ω` and an integer `t ≡ 2 (mod 3)`, the cubic residue
-symbol of `1 - ω` at the principal ideal `(t)` is `ω ^ (2 * ((t + 1) / 3))`
-(`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_sub_toInteger`).
-The denominator can be negative or composite. This is the rational-denominator part of
-Eisenstein's supplement to cubic reciprocity; composite denominators also occur in Williams'
-proof for nonrational primary primes.
+For a primitive cube root of unity $`\omega` and an integer $`t \equiv 2 (\operatorname{mod}(3))`,
+the cubic residue symbol of $`1 - \omega` at the principal ideal $`(t)` is
+$`\omega^{2 \cdot ((t + 1) / 3)}`
+({forward}`IsPrimitiveRoot.powerResidueSymbolIdeal_span_intCast_mk_one_sub_toInteger`). The
+denominator can be negative or composite. This is the rational-denominator part of Eisenstein's
+supplement to cubic reciprocity; composite denominators also occur in Williams' proof for
+nonrational primary primes.
 
-The rational calculation uses `(1 - ω)² = -3ω`, the triviality of the cubic residue symbol of
-coprime rational integers, and the value of the symbol at a root of unity.
+The rational calculation uses $`(1 - \omega)^2 = -3\omega`, the triviality of the cubic residue
+symbol of coprime rational integers, and the value of the symbol at a root of unity.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3,
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3,
   Williams' proof of equation (4), pp. 66–67.
 -/
 
@@ -46,8 +50,8 @@ namespace IsPrimitiveRoot
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
   {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- For a primary Eisenstein integer `a + b ζ`, the cubic symbol of `ζ` depends only on
-`a + b` modulo nine. This includes composite denominators. -/
+/-- For a primary Eisenstein integer $`a + b \zeta`, the cubic symbol of {lean}`ζ` depends only on
+$`a + b` modulo nine. This includes composite denominators. -/
 theorem powerResidueSymbolIdeal_span_add_mul_mk_toInteger {a b : ℤ}
     (h : TauCeti.IsPrimaryEisenstein ((a : 𝓞 K) + b * hζ.toInteger)) :
     ((powerResidueSymbolIdeal (span {(a : 𝓞 K) + b * hζ.toInteger}) 3
@@ -80,9 +84,10 @@ private theorem cubic_symbol_intCast_toInteger {t : ℤ} (ht : t ≡ 2 [ZMOD 3])
     (by rw [hζ.isPrimaryEisenstein_add_mul_iff]; exact ⟨ht, .refl _⟩)
   rwa [Int.cast_zero, zero_mul, add_zero, add_zero] at h
 
-/-- **The rational-denominator supplement to cubic reciprocity.** For an integer
-`t ≡ 2 (mod 3)`, including negative and composite integers, `((1 - ζ) / t)₃` is
-`ζ ^ (2 * ((t + 1) / 3))`. The symbol is read in `K` to allow integer exponents. -/
+/-- *The rational-denominator supplement to cubic reciprocity.* For an integer
+$`t \equiv 2 (\operatorname{mod}(3))`, including negative and composite integers,
+$`((1 - \zeta) / t)_3` is $`\zeta^{2 \cdot ((t + 1) / 3)}`. The symbol is read in {lean}`K` to allow
+integer exponents. -/
 theorem powerResidueSymbolIdeal_span_intCast_mk_one_sub_toInteger {t : ℤ}
     (ht : t ≡ 2 [ZMOD 3]) :
     ((powerResidueSymbolIdeal (span {(t : 𝓞 K)}) 3
@@ -173,8 +178,8 @@ private theorem cubic_symbol_mul_one_sub {a b : ℤ} :
   rw [← map_mul, ← map_mul, he, map_sub, Ideal.Quotient.mk_singleton_self, zero_sub,
     powerResidueSymbolIdeal_neg (by decide), map_mul, map_mul]
 
-/-- **Eisenstein's supplement to cubic reciprocity.** At a primary prime `π = a + b ζ`,
-the cubic symbol of `1 - ζ` is `ζ ^ (2m)`, where `a = 3m - 1`. The same primitive cube
+/-- *Eisenstein's supplement to cubic reciprocity.* At a primary prime $`\pi = a + b \zeta`,
+the cubic symbol of $`1 - \zeta` is $`\zeta^{2m}`, where $`a = 3m - 1`. The same primitive cube
 root is used for the coordinates and the value. -/
 theorem powerResidueSymbolIdeal_mk_one_sub_toInteger {a b : ℤ}
     (hπ : IsPrimaryEisenstein ((a : 𝓞 K) + b * hζ.toInteger))

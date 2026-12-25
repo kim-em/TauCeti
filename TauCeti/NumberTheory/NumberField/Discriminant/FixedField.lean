@@ -9,35 +9,38 @@ public import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Permutation
 public import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariants
 public import TauCeti.RingTheory.DedekindDomain.Discriminant.Valuation
 
+set_option doc.verso true
+
 /-!
 # Relative discriminant coefficients from double cosets
 
-Let `L/K` be a Galois extension of number fields, `H ≤ Gal(L/K)`, and `E = Lᴴ`.
-Fix a prime `Q` of `L` over a prime `p` of `K`. The double cosets `H \ Gal(L/K) / D(Q)`
-index the primes of `E` over `p`. This file computes the coefficient of `p` in the relative
-discriminant of `E/K` entirely from the decomposition, inertia, and lower ramification groups
-at `Q` and their conjugates.
+Let $`L/K` be a Galois extension of number fields, $`H \le \operatorname{Gal}(L/K)`, and $`E = L^H`.
+Fix a prime $`Q` of $`L` over a prime $`p` of $`K`. The double cosets
+$`H \backslash \operatorname{Gal}(L/K) / D(Q)` index the primes of $`E` over $`p`. This file
+computes the coefficient of $`p` in the relative discriminant of $`E/K` entirely from the
+decomposition, inertia, and lower ramification groups at $`Q` and their conjugates.
 
-For a representative `σ`, put `Dσ = σD(Q)σ⁻¹`, `Iσ = σI(Q)σ⁻¹`, and
-`Gσ,i = σG_i(Q)σ⁻¹`. Its contribution is
+For a representative $`\sigma`, put $`D_\sigma = \sigma D(Q) \sigma^{-1}`,
+$`I_\sigma = \sigma I(Q) \sigma^{-1}`, and $`G_{\sigma,i} = \sigma G_i(Q) \sigma^{-1}`. Its
+contribution is
 
-`([Dσ : Dσ ∩ H] / [Iσ : Iσ ∩ H]) * (Σ_i (|G_i(Q)| - |Gσ,i ∩ H|) / |Iσ ∩ H|)`.
+$`\left([D_\sigma : D_\sigma \cap H] / [I_\sigma : I_\sigma \cap H]\right) \cdot \left(\sum_i (|G_i(Q)| - |G_{\sigma,i} \cap H|) / |I_\sigma \cap H|\right)`.
 
-The first quotient is the residue degree of `σQ ∩ E`; the second is its different exponent.
-Both divisions are exact and their denominators are positive. The infinite sum has only finitely
-many nonzero terms, since the lower ramification groups are eventually trivial. No unramified
-or tame hypothesis is imposed. Representatives may be chosen arbitrarily, and the formula also
-shows that each contribution depends only on its double coset.
+The first quotient is the residue degree of $`\sigma Q \cap E`; the second is its different
+exponent. Both divisions are exact and their denominators are positive. The infinite sum has only
+finitely many nonzero terms, since the lower ramification groups are eventually trivial. No
+unramified or tame hypothesis is imposed. Representatives may be chosen arbitrarily, and the formula
+also shows that each contribution depends only on its double coset.
 
 The local input is
-`IsDedekindDomain.HeightOneSpectrum.ramificationIdx_mul_multiplicity_differentIdeal_fixedField`.
-The global step combines `TauCeti.multiplicity_relDiscr` with
-`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant` to sum these local contributions.
+{name}`IsDedekindDomain.HeightOneSpectrum.ramificationIdx_mul_multiplicity_differentIdeal_fixedField`.
+The global step combines {name}`TauCeti.multiplicity_relDiscr` with
+{name}`Ideal.doubleCosetQuotientEquivPrimesOverOfIsInvariant` to sum these local contributions.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §§1–2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9 and Chapter III, §2.
+* J.-P. Serre, _Local Fields_, Chapter IV, §§1–2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9 and Chapter III, §2.
 -/
 
 public section
@@ -52,9 +55,9 @@ variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
 
 local notation "G" => L ≃ₐ[K] L
 
-/-- The residue-degree-weighted different exponent below `Q` in `Lᴴ`, expressed using only
+/-- The residue-degree-weighted different exponent below $`Q` in $`L^H`, expressed using only
 subgroup indices and ramification groups. The two natural-number divisions are exact: their
-numerators are respectively `e * f` and `e(Q / Q∩Lᴴ) * v(𝔇)`. -/
+numerators are respectively $`e \cdot f` and $`e(Q / Q \cap L^H) \cdot v(\mathfrak{D})`. -/
 theorem inertiaDeg_mul_multiplicity_differentIdeal_under_fixedField_eq
     (w : HeightOneSpectrum (𝓞 L)) (H : Subgroup G) :
     (w.asIdeal.under (𝓞 ↥(fixedField H))).inertiaDeg (𝓞 K) *
@@ -103,9 +106,10 @@ theorem inertiaDeg_mul_multiplicity_differentIdeal_under_fixedField_smul_eq
   simpa only [wσ, MulAction.stabilizer_smul_eq_stabilizer_map_conj, Ideal.inertia_smul,
     Ideal.ramificationGroup_smul, MulEquiv.toMonoidHom_eq_coe, map_conj_eq_conj_smul, hc] using h
 
-/-- **The relative discriminant coefficient of a fixed field from double cosets.** Sum the
-group-theoretic contributions over `H \ Gal(L/K) / D(Q)`, using any choice of representatives.
-The formula holds at ramified primes as well as unramified ones, including wild ramification. -/
+/-- *The relative discriminant coefficient of a fixed field from double cosets.* Sum the
+group-theoretic contributions over $`H \backslash \operatorname{Gal}(L/K) / D(Q)`, using any choice
+of representatives. The formula holds at ramified primes as well as unramified ones, including wild
+ramification. -/
 theorem multiplicity_relDiscr_fixedField_eq_sum
     (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
     [w.asIdeal.LiesOver v.asIdeal] (H : Subgroup G)

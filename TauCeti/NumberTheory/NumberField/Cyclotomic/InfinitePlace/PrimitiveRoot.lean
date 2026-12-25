@@ -8,20 +8,22 @@ module
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
 
+set_option doc.verso true
+
 /-!
 # Infinite-place counts above a cyclotomic subfield
 
 A primitive root of unity of order greater than two rules out real places. The number
 of infinite places is then half the absolute degree, so adjoining the primitive root over
-`ℚ` determines a factor of the place count even in a field that it does not generate.
+$`\mathbb{Q}` determines a factor of the place count even in a field that it does not generate.
 -/
 
 public section
 
 open NumberField NumberField.InfinitePlace
 
-/-- If `ζ` is a primitive `n`-th root of unity with `n > 2` in a number field `E`, its
-number of infinite places is `(φ(n) / 2) * [E : ℚ(ζ)]`. -/
+/-- If {lean}`ζ` is a primitive {lean}`n`-th root of unity with $`n > 2` in a number field
+{lean}`E`, its number of infinite places is $`(\varphi(n) / 2) \cdot [E : \mathbb{Q}(\zeta)]`. -/
 theorem IsPrimitiveRoot.card_infinitePlace_eq_totient_div_two_mul_finrank
     {E : Type*} [Field E] [NumberField E] {n : ℕ} {ζ : E}
     (hζ : IsPrimitiveRoot ζ n) (hn : 2 < n) :

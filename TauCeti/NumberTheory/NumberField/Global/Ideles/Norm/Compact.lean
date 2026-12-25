@@ -13,27 +13,30 @@ import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the norm-one idele class group
 
-For a number field `K`, the norm-one idele class group `C_K¹ = 𝕀_K¹ / Kˣ` is compact.  This is the
-adelic form of the two finiteness theorems of algebraic number theory: the finiteness of the ideal
-class group and Dirichlet's unit theorem.  The full idele class group is not compact, since the
-idele class norm maps it onto `ℝ>0`; `C_K¹` is the kernel of that map.
+For a number field $`K`, the norm-one idele class group $`C_K^1 = \mathbb{I}_K^1 / K^x` is compact.
+This is the adelic form of the two finiteness theorems of algebraic number theory: the finiteness of
+the ideal class group and Dirichlet's unit theorem. The full idele class group is not compact, since
+the idele class norm maps it onto $`\mathbb{R}>0`; $`C_K^1` is the kernel of that map.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.isCompact_normOne`: the norm-one idele class group
-  is a compact subset of the idele class group.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.compactSpace_normOne`: the norm-one idele class
-  group is a compact space.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.isCompact_normOne`: the norm-one idele class
+  group is a compact subset of the idele class group.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.compactSpace_normOne`: the norm-one idele
+  class group is a compact space.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1, Theorem 1.6.
-* A. Weil, *Basic Number Theory*, Chapter IV, §4.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1, Theorem 1.6.
+* A. Weil, _Basic Number Theory_, Chapter IV, §4.
 -/
 
 public section
@@ -123,7 +126,7 @@ private lemma exists_isCompact_forall_exists_mul_unitEmbedding_mem :
 
 namespace IdeleClassGroup
 
-/-- **The norm-one idele class group is compact.**  This is the adelic form of the finiteness of
+/-- *The norm-one idele class group is compact.*  This is the adelic form of the finiteness of
 the class group together with Dirichlet's unit theorem. -/
 theorem isCompact_normOne : IsCompact (normOne K : Set (IdeleClassGroup (𝓞 K) K)) := by
   classical
@@ -162,7 +165,7 @@ theorem isCompact_normOne : IsCompact (normOne K : Set (IdeleClassGroup (𝓞 K)
   rw [h]
   exact ⟨_, rfl⟩
 
-/-- **The norm-one idele class group is a compact space.** -/
+/-- *The norm-one idele class group is a compact space.* -/
 instance compactSpace_normOne : CompactSpace (normOne K) :=
   isCompact_iff_compactSpace.mp (isCompact_normOne K)
 

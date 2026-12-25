@@ -19,18 +19,21 @@ import TauCeti.NumberTheory.RamificationInertia.Tower
 import TauCeti.RingTheory.Frobenius
 import TauCeti.RingTheory.Ideal.LiesOver
 
+set_option doc.verso true
+
 /-!
 # The inert-prime congruence in a cyclotomic compositum
 
-Let `E = K(ζ)` for an imaginary quadratic field `K`, and let `p` be inert in `K` and
-prime to the cyclotomic level. For odd `n`, the `n`th power of Frobenius restricts to conjugation
-on `K` and raises `ζ` to `p ^ n`. Composing with conjugation makes it a `K`-automorphism and
+Let $`E = K(\zeta)` for an imaginary quadratic field $`K`, and let $`p` be inert in $`K` and
+prime to the cyclotomic level. For odd $`n`, the $`n`th power of Frobenius restricts to conjugation
+on $`K` and raises $`\zeta` to $`p^n`. Composing with conjugation makes it a $`K`-automorphism and
 negates its cyclotomic exponent. This identifies the signed cyclotomic automorphism used to
 compare a power of an algebraic integer with the conjugate at its partner embedding.
 
-The congruence is modulo the rational prime itself, not just one prime above it. For this
-form of the congruence, see `New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star` in
-`New/Derivatives/Field/PrimeDecomposition.lean` of lsernau/grh-lean at `72fead1`.
+The congruence is modulo the rational prime itself, not just one prime above it. For this form of
+the congruence, see the source's congruence lemma in
+[New/Derivatives/Field/PrimeDecomposition.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/Field/PrimeDecomposition.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -45,10 +48,10 @@ variable {K E : Type*} [Field K] [CharZero K] [IsCMField K] [Algebra.IsQuadratic
   {m p : ℕ} [NeZero m] [IsCyclotomicExtension {m} K E] [Fact p.Prime]
 
 open TauCeti.RamificationInertia in
-/-- If `p` is inert in `K`, then for odd `n` the conjugate of an algebraic integer followed by
-the `K`-automorphism of exponent `−p ^ n` is congruent to its `p ^ n`th power modulo the rational
-prime `p`. Inertness is expressed by the residue degree of the ideal `(p)` in `𝓞 K`.
-The existence of `σ` forces the level to be prime to `p`. -/
+/-- If {lean}`p` is inert in {lean}`K`, then for odd {lean}`n` the conjugate of an algebraic integer
+followed by the {lean}`K`-automorphism of exponent $`-p^n` is congruent to its $`p^n`th power modulo
+the rational prime {lean}`p`. Inertness is expressed by the residue degree of the ideal $`(p)` in
+{lean}`𝓞 K`. The existence of {lean}`σ` forces the level to be prime to {lean}`p`. -/
 theorem natCast_dvd_pow_sub_smul_complexConj_of_inert {ζ : E} (hζ : IsPrimitiveRoot ζ m)
     (hf : (Ideal.span {(p : 𝓞 K)}).inertiaDeg ℤ = 2) {n : ℕ} (hn : Odd n)
     (σ : E ≃ₐ[K] E) (hσ : σ ζ = (ζ ^ (p ^ n))⁻¹) (x : 𝓞 E) :

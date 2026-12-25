@@ -10,24 +10,27 @@ public import TauCeti.Analysis.Normed.Field.Powers
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
 
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers in the ideles
 
-An idele is an `n`-th power exactly when each of its local coordinates is an `n`-th power. For
-`n ≠ 0` a root of a local unit of valuation one again has valuation one, so local roots chosen at
-every place assemble to an idele. For a number field `K` and `n ≠ 0` the `n`-th powers of the local
-unit groups `K_vˣ` are open subgroups, hence closed, and the coordinates of an idele are
-continuous; so the `n`-th powers form a closed subgroup of the ideles (for `n = 0` it is the
-trivial subgroup). In the language of adelic points, the image of the `n`-th power map of `𝔾ₘ` on
-`𝔾ₘ(𝔸_K) = 𝔸_K^×` is closed.
+An idele is an $`n`-th power exactly when each of its local coordinates is an $`n`-th power. For
+$`n \ne 0` a root of a local unit of valuation one again has valuation one, so local roots chosen at
+every place assemble to an idele. For a number field $`K` and $`n \ne 0` the $`n`-th powers of the
+local unit groups $`K_v^x` are open subgroups, hence closed, and the coordinates of an idele are
+continuous; so the $`n`-th powers form a closed subgroup of the ideles (for $`n = 0` it is the
+trivial subgroup). In the language of adelic points, the image of the $`n`-th power map of
+$`\mathbb{G}_m` on $`\mathbb{G}_m(\mathbb{A}_K) = \mathbb{A}_K^\times` is closed.
 
 ## Main statements
 
-* `NumberField.IdeleGroup.mem_range_powMonoidHom_iff`: an idele is an `n`-th power if and only if
-  each of its coordinates is.
-* `NumberField.IdeleGroup.isClosed_range_powMonoidHom`: the `n`-th powers are closed in the ideles
-  of a number field.
+* {forward}`NumberField.IdeleGroup.mem_range_powMonoidHom_iff`: an idele is an $`n`-th power if and
+  only if each of its coordinates is.
+* {forward}`NumberField.IdeleGroup.isClosed_range_powMonoidHom`: the $`n`-th powers are closed in
+  the ideles of a number field.
 -/
 
 public section
@@ -41,7 +44,7 @@ section Coordinates
 variable {K : Type*} [Field K]
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R K] [IsFractionRing R K]
 
-/-- **An idele is an `n`-th power if and only if each of its coordinates is.** -/
+/-- *An idele is an {lean}`n`-th power if and only if each of its coordinates is.* -/
 theorem mem_range_powMonoidHom_iff {n : ℕ} (x : IdeleGroup R K) :
     x ∈ (powMonoidHom n : IdeleGroup R K →* IdeleGroup R K).range ↔
       (∀ w : InfinitePlace K,
@@ -83,7 +86,7 @@ end Coordinates
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The `n`-th powers are closed in the ideles of a number field.** -/
+/-- *The {lean}`n`-th powers are closed in the ideles of a number field.* -/
 theorem isClosed_range_powMonoidHom (n : ℕ) :
     IsClosed ((powMonoidHom n : IdeleGroup (𝓞 K) K →* IdeleGroup (𝓞 K) K).range :
       Set (IdeleGroup (𝓞 K) K)) := by

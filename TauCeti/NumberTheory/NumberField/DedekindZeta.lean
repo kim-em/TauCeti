@@ -15,65 +15,74 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.ThreeFourOne
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 import TauCeti.NumberTheory.LSeries.SumCoeff
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Count.Asymptotic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dedekind zeta function across the line `Re s = 1`
+# The Dedekind zeta function across the line $`\operatorname{Re} s = 1`
 
-Let `K` be a number field of degree `d = [K : ℚ]`. The number of nonzero integral ideals of `𝓞 K`
-of absolute norm at most `x` is `ρ x + O(x ^ (1 - 1 / d))`, where `ρ = dedekindZeta_residue K`:
-summing the ray class ideal counts over the classes of the trivial modulus recovers the total
-count, and every class has the same main term.
+Let $`K` be a number field of degree $`d = [K : \mathbb{Q}]`. The number of nonzero integral ideals
+of $`\mathcal{O} K` of absolute norm at most $`x` is $`\rho x + O(x^{1 - 1 / d})`, where $`\rho` is
+{name}`NumberField.dedekindZeta_residue` of $`K`: summing the ray class ideal counts over the
+classes of the trivial modulus recovers the total count, and every class has the same main term.
 
 By partial summation this power saving continues the Dedekind zeta function across the line
-`Re s = 1`, with a single simple pole there. Comparing the Dirichlet coefficients of `ζ_K` with
-`ρ` times those of the Riemann zeta function, the difference has partial sums `O(n ^ (1 - 1 / d))`,
-so its `L`-series continues holomorphically to `Re s > 1 - 1 / d`; and `ζ(s) - 1 / (s - 1)` is
-entire (Mathlib's `riemannZeta₀`). Hence `ζ_K(s) - ρ / (s - 1)` agrees on `Re s > 1` with a
-function holomorphic on `Re s > 1 - 1 / d`.
+$`\operatorname{Re} s = 1`, with a single simple pole there. Comparing the Dirichlet coefficients of
+$`\zeta_K` with $`\rho` times those of the Riemann zeta function, the difference has partial sums
+$`O(n^{1 - 1 / d})`, so its $`L`-series continues holomorphically to
+$`\operatorname{Re} s > 1 - 1 / d`; and $`\zeta(s) - 1 / (s - 1)` is entire (Mathlib's
+{name (scope := "Mathlib.NumberTheory.Harmonic.ZetaAsymp")}`riemannZeta₀`). Hence
+$`\zeta_K(s) - \rho / (s - 1)` agrees on $`\operatorname{Re} s > 1` with a function holomorphic on
+$`\operatorname{Re} s > 1 - 1 / d`.
 
-Deleting finitely many Euler factors multiplies `ζ_K` by the entire function
-`∏ 𝔭 ∈ S, (1 - N(𝔭) ^ (-s))`, so the Dedekind zeta function with the Euler factors at a finite set
-`S` of primes deleted has the same kind of continuation, with residue
-`ρ * ∏ 𝔭 ∈ S, (1 - N(𝔭) ^ (-1))` at its simple pole `s = 1`. This is the `L`-series of the trivial
-member of a family of ideal weights with bad primes `S`, such as the trivial Galois character of a
-Galois extension, whose bad primes are the ramified ones.
+Deleting finitely many Euler factors multiplies $`\zeta_K` by the entire function
+$`\prod_{\mathfrak{p} \in S} (1 - N(\mathfrak{p})^{-s})`, so the Dedekind zeta function with the
+Euler factors at a finite set $`S` of primes deleted has the same kind of continuation, with residue
+$`\rho \prod_{\mathfrak{p} \in S} (1 - N(\mathfrak{p})^{-1})` at its simple pole $`s = 1`. This is
+the $`L`-series of the trivial member of a family of ideal weights with bad primes $`S`, such as the
+trivial Galois character of a Galois extension, whose bad primes are the ramified ones.
 
-The continuation has no zeros on the line `Re s = 1`. Off the pole this is the classical `3-4-1`
-argument: the Euler product gives `1 ≤ ‖ζ_K(σ) ^ 3 ζ_K(σ + it) ^ 4 ζ_K(σ + 2it)‖` for `σ > 1`,
-which a zero at `1 + it` would contradict as `σ → 1⁺`. It is the case of the trivial weight of the
-criterion `TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries` for unitary ideal weights, whose
-pointwise square is again the trivial weight, so `ζ_K` itself supplies the continuation of the
-square's `L`-series. Consequently `(s - 1) ζ_K(s)` continues
-holomorphically to `Re s > 1 - 1 / d` without zeros on `Re s ≥ 1`, and
-`-ζ_K'(s) / ζ_K(s) - 1 / (s - 1)`, the negative logarithmic derivative of `ζ_K(s)` with its pole
-removed, extends continuously from `Re s > 1` to `Re s ≥ 1`. This is the boundary behaviour a
-Tauberian theorem needs to count prime ideals.
+The continuation has no zeros on the line $`\operatorname{Re} s = 1`. Off the pole this is the
+classical $`3-4-1` argument: the Euler product gives
+$`1 \le \|\zeta_K(\sigma)^3 \zeta_K(\sigma + it)^4 \zeta_K(\sigma + 2it)\|` for $`\sigma > 1`, which
+a zero at $`1 + it` would contradict as $`\sigma \to 1^+`. It is the case of the trivial weight of
+the criterion {name}`TauCeti.UnitaryIdealWeight.ne_zero_of_eqOn_LSeries` for unitary ideal weights,
+whose pointwise square is again the trivial weight, so $`\zeta_K` itself supplies the continuation
+of the square's $`L`-series. Consequently $`(s - 1) \zeta_K(s)` continues holomorphically to
+$`\operatorname{Re} s > 1 - 1 / d` without zeros on $`\operatorname{Re} s \ge 1`, and
+$`-\zeta_K'(s) / \zeta_K(s) - 1 / (s - 1)`, the negative logarithmic derivative of $`\zeta_K(s)`
+with its pole removed, extends continuously from $`\operatorname{Re} s > 1` to
+$`\operatorname{Re} s \ge 1`. This is the boundary behaviour a Tauberian theorem needs to count
+prime ideals.
 
 ## Main results
 
-* `TauCeti.setOf_one_le_re_subset_setOf_one_sub_one_div_finrank_lt_re`: the closed half-plane
-  `Re s ≥ 1` lies in the half-plane of continuation.
-* `TauCeti.isBigO_card_idealsLE_sub`: the number of nonzero integral ideals of norm at most `x` is
-  `ρ x + O(x ^ (1 - 1 / [K : ℚ]))`.
-* `TauCeti.exists_differentiableOn_eq_dedekindZeta_sub`: `ζ_K(s) - ρ / (s - 1)` extends
-  holomorphically from `Re s > 1` to `Re s > 1 - 1 / [K : ℚ]`.
-* `TauCeti.exists_differentiableOn_eq_LSeries_ofBadPrimes_sub`: the same for the Dedekind zeta
-  function with the Euler factors at a finite set of primes deleted, with the correspondingly
+* {forward}`TauCeti.setOf_one_le_re_subset_setOf_one_sub_one_div_finrank_lt_re`: the closed
+  half-plane $`\operatorname{Re} s \ge 1` lies in the half-plane of continuation.
+* {forward}`TauCeti.isBigO_card_idealsLE_sub`: the number of nonzero integral ideals of norm at most
+  $`x` is $`\rho x + O(x^{1 - 1 / [K : \mathbb{Q}]})`.
+* {forward}`TauCeti.exists_differentiableOn_eq_dedekindZeta_sub`: $`\zeta_K(s) - \rho / (s - 1)`
+  extends holomorphically from $`\operatorname{Re} s > 1` to
+  $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`.
+* {forward}`TauCeti.exists_differentiableOn_eq_LSeries_ofBadPrimes_sub`: the same for the Dedekind
+  zeta function with the Euler factors at a finite set of primes deleted, with the correspondingly
   corrected residue.
-* `TauCeti.ne_zero_of_eqOn_dedekindZeta`: a continuation of `ζ_K` differentiable at a point
-  `s ≠ 1` of the line `Re s = 1` does not vanish there.
-* `TauCeti.exists_continuousOn_eq_neg_deriv_dedekindZeta_div_sub`: `-ζ_K'(s) / ζ_K(s) - 1 / (s - 1)`
-  extends continuously from `Re s > 1` to `Re s ≥ 1`.
+* {forward}`TauCeti.ne_zero_of_eqOn_dedekindZeta`: a continuation of $`\zeta_K` differentiable at a
+  point $`s \ne 1` of the line $`\operatorname{Re} s = 1` does not vanish there.
+* {forward}`TauCeti.exists_continuousOn_eq_neg_deriv_dedekindZeta_div_sub`:
+  $`-\zeta_K'(s) / \zeta_K(s) - 1 / (s - 1)` extends continuously from $`\operatorname{Re} s > 1` to
+  $`\operatorname{Re} s \ge 1`.
 
 ## References
 
-* S. Lang, *Algebraic Number Theory*, Chapter VI and Chapter VIII, §3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
-* G. Tenenbaum, *Introduction to Analytic and Probabilistic Number Theory*, Chapter II.1.
-* H. Davenport, *Multiplicative Number Theory*, Chapter 4, for the `3-4-1` argument.
-* The regularization by `(s - 1) ζ_K(s)` follows Mathlib's
-  `DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`
-  (`Mathlib/NumberTheory/LSeries/DirichletContinuation.lean`).
+* S. Lang, _Algebraic Number Theory_, Chapter VI and Chapter VIII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
+* G. Tenenbaum, _Introduction to Analytic and Probabilistic Number Theory_, Chapter II.1.
+* H. Davenport, _Multiplicative Number Theory_, Chapter 4, for the $`3-4-1` argument.
+* The regularization by $`(s - 1) \zeta_K(s)` follows Mathlib's
+  {name (scope := "Mathlib.NumberTheory.LSeries.DirichletContinuation")}`DirichletCharacter.continuousOn_neg_logDeriv_LFunctionTrivChar₁`
+  ({module -checked}`Mathlib.NumberTheory.LSeries.DirichletContinuation`).
 -/
 
 public section
@@ -83,7 +92,8 @@ open scoped nonZeroDivisors Topology
 
 namespace TauCeti
 
-/-- The closed half-plane `Re s ≥ 1` lies in the half-plane of the Dedekind zeta continuation. -/
+/-- The closed half-plane $`\operatorname{Re} s \ge 1` lies in the half-plane of the Dedekind zeta
+continuation. -/
 theorem setOf_one_le_re_subset_setOf_one_sub_one_div_finrank_lt_re
     (K : Type*) [Field K] [NumberField K] :
     {s : ℂ | 1 ≤ s.re} ⊆ {s : ℂ | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} :=
@@ -104,8 +114,9 @@ private theorem card_idealsLE_eq_sum_rayClassIdealCountingFunction
     simp [mem_nonZeroDivisors_iff_ne_zero, NumberFieldArithmetic.mem_integralIdealsAway_iff]
   exact Nat.card_congr <| Equiv.subtypeEquiv (Equiv.subtypeEquivRight hmem) fun _ ↦ mem_normLE _
 
-/-- **The ideal count with a power saving.** The number of nonzero integral ideals of `𝓞 K` of
-absolute norm at most `x` is `dedekindZeta_residue K * x + O(x ^ (1 - 1 / [K : ℚ]))`. -/
+/-- *The ideal count with a power saving.* The number of nonzero integral ideals of {lean}`𝓞 K` of
+absolute norm at most $`x` is
+$`\operatorname{dedekindZeta\_residue}(K) \cdot x + O(x^{1 - 1 / [K : \mathbb{Q}]})`. -/
 theorem isBigO_card_idealsLE_sub :
     (fun x : ℝ ↦ ((idealsLE K x).card : ℝ) - dedekindZeta_residue K * x) =O[atTop]
       fun x : ℝ ↦ x ^ (1 - (Module.finrank ℚ K : ℝ)⁻¹) := by
@@ -142,10 +153,12 @@ private theorem isBigO_sum_Icc_dedekindZetaCoeff_sub :
   exact Complex.isBigO_ofReal_left.mpr
     ((isBigO_card_idealsLE_sub K).comp_tendsto tendsto_natCast_atTop_atTop)
 
-/-- **The Dedekind zeta function across `Re s = 1`.** There is a function holomorphic on the
-half-plane `Re s > 1 - 1 / [K : ℚ]` that agrees with `ζ_K(s) - ρ / (s - 1)` on `Re s > 1`, where
-`ρ = dedekindZeta_residue K`. So `ζ_K` continues meromorphically to `Re s > 1 - 1 / [K : ℚ]`, with a
-single pole, simple with residue `ρ`, at `s = 1`. -/
+/-- *The Dedekind zeta function across $`\operatorname{Re} s = 1`.* There is a function holomorphic
+on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]` that agrees with
+$`\zeta_K(s) - \rho / (s - 1)` on $`\operatorname{Re} s > 1`, where $`\rho` is
+{name}`NumberField.dedekindZeta_residue` of $`K`. So $`\zeta_K` continues meromorphically to
+$`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]`, with a single pole, simple with residue $`\rho`,
+at $`s = 1`. -/
 theorem exists_differentiableOn_eq_dedekindZeta_sub : ∃ G : ℂ → ℂ,
     DifferentiableOn ℂ G {s | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} ∧
       ∀ s : ℂ, 1 < s.re → G s = dedekindZeta K s - dedekindZeta_residue K / (s - 1) := by
@@ -154,12 +167,14 @@ theorem exists_differentiableOn_eq_dedekindZeta_sub : ∃ G : ℂ → ℂ,
     fun s hs ↦ (LSeriesSummable_dedekindZetaCoeff_iff K).mpr hs
   exact ⟨G, hG, fun s hs ↦ by rw [hGζ s hs, dedekindZeta_eq_LSeries_dedekindZetaCoeff]⟩
 
-/-- **The Dedekind zeta function with finitely many Euler factors deleted, across `Re s = 1`.**
-For a finite set `S` of primes of `𝓞 K`, there is a function holomorphic on the half-plane
-`Re s > 1 - 1 / [K : ℚ]` that agrees on `Re s > 1` with `L_S(s) - ρ_S / (s - 1)`. Here `L_S` is
-the `L`-series of the indicator of the ideals prime to `S`, that is
-`ζ_K(s) * ∏ 𝔭 ∈ S, (1 - N(𝔭) ^ (-s))`, and
-`ρ_S = dedekindZeta_residue K * ∏ 𝔭 ∈ S, (1 - N(𝔭) ^ (-1))` is its residue at `s = 1`. -/
+/-- *The Dedekind zeta function with finitely many Euler factors deleted, across
+$`\operatorname{Re} s = 1`.* For a finite set {lean}`S` of primes of {lean}`𝓞 K`, there is a
+function holomorphic on the half-plane $`\operatorname{Re} s > 1 - 1 / [K : \mathbb{Q}]` that agrees
+on $`\operatorname{Re} s > 1` with $`L_S(s) - \rho_S / (s - 1)`. Here $`L_S` is the $`L`-series of
+the indicator of the ideals prime to {lean}`S`, that is
+$`\zeta_K(s) \prod_{\mathfrak{p} \in S} (1 - N(\mathfrak{p})^{-s})`, and $`\rho_S = `
+{lean}`dedekindZeta_residue K` $`\cdot \prod_{\mathfrak{p} \in S} (1 - N(\mathfrak{p})^{-1})` is its
+residue at $`s = 1`. -/
 theorem exists_differentiableOn_eq_LSeries_ofBadPrimes_sub (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {s | 1 - 1 / (Module.finrank ℚ K : ℝ) < s.re} ∧
       ∀ s : ℂ, 1 < s.re → G s = LSeries (normCoeff K
@@ -182,10 +197,11 @@ theorem exists_differentiableOn_eq_LSeries_ofBadPrimes_sub (S : Finset (HeightOn
   ring
 
 variable {K} in
-/-- **The Dedekind zeta function has no zeros on the line `Re s = 1` away from its pole.** If `f`
-agrees with `ζ_K` on `Re s > 1` and is complex differentiable at a point `s ≠ 1` with `Re s = 1`,
-then `f s ≠ 0`. By `exists_differentiableOn_eq_dedekindZeta_sub`, such an `f` exists: the
-meromorphic continuation of `ζ_K`. -/
+/-- *The Dedekind zeta function has no zeros on the line $`\operatorname{Re} s = 1` away from its
+pole.* If {lean}`f` agrees with $`\zeta_K` on $`\operatorname{Re} s > 1` and is complex
+differentiable at a point $`s \ne 1` with $`\operatorname{Re} s = 1`, then {lean}`f s ≠ 0`. By
+{name}`exists_differentiableOn_eq_dedekindZeta_sub`, such an {lean}`f` exists: the meromorphic
+continuation of $`\zeta_K`. -/
 theorem ne_zero_of_eqOn_dedekindZeta {f : ℂ → ℂ} {s : ℂ} (hs : s.re = 1) (hs1 : s ≠ 1)
     (hf : DifferentiableAt ℂ f s) (hfζ : Set.EqOn f (dedekindZeta K) {z | 1 < z.re}) :
     f s ≠ 0 := by
@@ -211,9 +227,10 @@ theorem ne_zero_of_eqOn_dedekindZeta {f : ℂ → ℂ} {s : ℂ} (hs : s.re = 1)
   exact (1 : UnitaryIdealWeight K).ne_zero_of_eqOn_LSeries hs hf (by rwa [hζ]) hT
     (by rwa [one_pow, hζ])
 
-/-- **The regularized logarithmic derivative of the Dedekind zeta function.** The function
-`-ζ_K'(s) / ζ_K(s) - 1 / (s - 1)` extends from `Re s > 1` to a function continuous on
-`Re s ≥ 1`: the pole of `ζ_K` at `s = 1` is simple, and `ζ_K` has no zeros on `Re s ≥ 1`. -/
+/-- *The regularized logarithmic derivative of the Dedekind zeta function.* The function
+$`-\zeta_K'(s) / \zeta_K(s) - 1 / (s - 1)` extends from $`\operatorname{Re} s > 1` to a function
+continuous on $`\operatorname{Re} s \ge 1`: the pole of $`\zeta_K` at $`s = 1` is simple, and
+$`\zeta_K` has no zeros on $`\operatorname{Re} s \ge 1`. -/
 theorem exists_continuousOn_eq_neg_deriv_dedekindZeta_div_sub : ∃ G : ℂ → ℂ,
     ContinuousOn G {s | 1 ≤ s.re} ∧ ∀ s : ℂ, 1 < s.re →
       G s = -deriv (dedekindZeta K) s / dedekindZeta K s - 1 / (s - 1) := by

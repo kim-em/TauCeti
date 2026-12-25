@@ -8,31 +8,42 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 public import TauCeti.Data.Rat.EqOneOrNegOnePair
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Units of `Ô_ℚ` in the finite adeles of a number field
+# Units of $`\hat{O}_{\mathbb{Q}}` in the finite adeles of a number field
 
-Let `K` be a number field and `Ô_ℚ` the integral finite adeles of `ℚ`. The units of `Ô_ℚ` map to
-the units of `𝔸ᶠ[K]` along `ℚ ⊆ K` (`NumberField.zhatUnitsMap`). Such an image lies in the
-diagonal copy of `K` only if it is `±1`: the finite adelic trace character `ψ_f` is unchanged by
-multiplication with a unit of `Ô_ℚ`
-(`TauCeti.GlobalNumberFields.finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff`), so if the unit is
-`b ∈ K` then `Tr (b t) ∈ ℤ ↔ Tr t ∈ ℤ` for all `t ∈ K`, which forces `b = ±1`. Conversely,
-every finite idele of `ℚ`, read in `𝔸ᶠ[K]`, is such an image after multiplication by a positive
-rational number, since `𝔸_{ℚ,f}^× = ℚ_{>0} · Ô_ℚ^×`.
+Let $`K` be a number field and $`\hat{O}_{\mathbb{Q}}` the integral finite adeles of $`\mathbb{Q}`.
+The units of $`\hat{O}_{\mathbb{Q}}` map to the units of $`\mathbb{A}^f[K]` along
+$`\mathbb{Q} \subseteq K` ({name}`NumberField.zhatUnitsMap`). Such an image lies in the diagonal
+copy of $`K` only if it is $`\pm1`: the finite adelic trace character $`\psi_f` is unchanged by
+multiplication with a unit of $`\hat{O}_{\mathbb{Q}}`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff`), so if the unit
+is $`b \in K` then
+$`\operatorname{Tr}(b(t)) \in \mathbb{Z} \leftrightarrow \operatorname{Tr} t \in \mathbb{Z}` for all
+$`t \in K`, which forces $`b = \pm1`. Conversely, every finite idele of $`\mathbb{Q}`, read in
+$`\mathbb{A}^f[K]`, is such an image after multiplication by a positive rational number, since
+$`\mathbb{A}_{\mathbb{Q},f}^\times = \mathbb{Q}_{>0} \cdot \hat{O}_{\mathbb{Q}}^\times`.
 
 ## Main results
 
-* `NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`: a unit of `Ô_ℚ` that lies in
-  `K` inside `𝔸ᶠ[K]` is `±1`.
-* `NumberField.exists_pos_algebraMap_mul_finiteAdeleExtension_eq`: a finite idele of `ℚ`, read in
-  `𝔸ᶠ[K]`, times a positive rational number is the image of a unit of `Ô_ℚ`.
+* {forward}`NumberField.eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap`: a unit of
+  $`\hat{O}_{\mathbb{Q}}` that lies in $`K` inside $`\mathbb{A}^f[K]` is $`\pm1`.
+* {forward}`NumberField.exists_pos_algebraMap_mul_finiteAdeleExtension_eq`: a finite idele of
+  $`\mathbb{Q}`, read in $`\mathbb{A}^f[K]`, times a positive rational number is the image of a unit
+  of $`\hat{O}_{\mathbb{Q}}`.
 
 ## References
 
-* https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/Shimura/HeckeTower/HeckeData.lean` (the proof of `New.Variety.IsFrameFor.unique`);
-  Apache 2.0, descended from https://github.com/lsernau/grh-lean.
+* https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (the proof of the source's uniqueness lemma
+  for frames); Apache 2.0, descended from https://github.com/lsernau/grh-lean.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
 -/
 
 public section
@@ -44,9 +55,9 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Units of `Ô_ℚ` in a number field.** If a unit `ε` of the integral finite adeles of `ℚ`,
-read in `𝔸ᶠ[K]` (`NumberField.zhatUnitsMap`), is the diagonal image of `b ∈ K`, then `b = 1` or
-`b = -1`. -/
+/-- *Units of $`\hat{O}_{\mathbb{Q}}` in a number field.* If a unit {lean}`ε` of the integral finite
+adeles of $`\mathbb{Q}`, read in $`\mathbb{A}^f[K]` ({name}`NumberField.zhatUnitsMap`), is the
+diagonal image of $`b \in K`, then $`b = 1` or $`b = -1`. -/
 theorem eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap {ε : (integralAdeles ℤ ℚ)ˣ} {b : K}
     (h : (zhatUnitsMap K ε : FiniteAdeleRing (𝓞 K) K) = algebraMap K _ b) : b = 1 ∨ b = -1 := by
   set T := Algebra.trace ℚ K
@@ -96,9 +107,10 @@ theorem eq_one_or_eq_neg_one_of_zhatUnitsMap_eq_algebraMap {ε : (integralAdeles
 
 
 variable (K) in
-/-- **Finite ideles of `ℚ` in a number field.** The image in `𝔸_{K,f}` of a finite idele of `ℚ`
-becomes the image of an everywhere-integral unit `ε ∈ Ô_ℚ^×` after multiplication by a positive
-rational number. -/
+/-- *Finite ideles of $`\mathbb{Q}` in a number field.* The image in $`\mathbb{A}_{K,f}` of a finite
+idele of $`\mathbb{Q}` becomes the image of an everywhere-integral unit
+$`\varepsilon \in \hat{O}_{\mathbb{Q}}^\times` after multiplication by a positive rational number.
+-/
 theorem exists_pos_algebraMap_mul_finiteAdeleExtension_eq (a : (𝔸ᶠ[ℚ])ˣ) :
     ∃ c : ℚ, 0 < c ∧ ∃ ε : (integralAdeles ℤ ℚ)ˣ,
       algebraMap K 𝔸ᶠ[K] c * finiteAdeleExtension (𝓞 ℚ) ℚ (𝓞 K) K a = zhatUnitsMap K ε := by

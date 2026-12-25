@@ -12,32 +12,37 @@ public import TauCeti.RingTheory.Hilbert90.TameLevel
 import TauCeti.FieldTheory.Galois.PrimeDegree
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tame levels for the Galois action on integral finite adeles
 
-For a finite Galois extension `E' / E` of number fields of prime degree `p` admitting an algebraic
-integer of trace `1`, a non-identity automorphism `σ ∈ Gal(E' / E)` acts on the ring of integral
-finite adeles `Ô_{E'}` by a ring automorphism `integralAdeleEquiv E' E' σ.toRingEquiv` of order
-`p`.
+For a finite Galois extension $`E' / E` of number fields of prime degree $`p` admitting an algebraic
+integer of trace $`1`, a non-identity automorphism $`\sigma \in \operatorname{Gal}(E' / E)` acts on
+the ring of integral finite adeles $`\hat{O}_{E'}` by a ring automorphism
+$`\operatorname{integralAdeleEquiv}(E', E', \sigma)` of order $`p`.
 
-We prove that there exists a nonzero natural number `C` (the absolute norm of the principal ideal
-`(σ x - x)` for any integer `x ∈ 𝓞 E'` moved by `σ`) such that `σ` is tame on `Ô_{E'}` at every
-`σ`-fixed level `m ∈ Ô_{E'}` whose residue vanishes at every finite place `v` of `E'` dividing `C`
-whose inertia group is all of `Gal(E' / E)` (`exists_isTameAtLevel_integralAdeleEquiv`).
+We prove that there exists a nonzero natural number $`C` (the absolute norm of the principal ideal
+$`(\sigma x - x)` for any integer $`x \in \mathcal{O} E'` moved by $`\sigma`) such that $`\sigma` is
+tame on $`\hat{O}_{E'}` at every $`\sigma`-fixed level $`m \in \hat{O}_{E'}` whose residue vanishes
+at every finite place $`v` of $`E'` dividing $`C` whose inertia group is all of
+$`\operatorname{Gal}(E' / E)`
+({forward (full := TauCeti.GlobalNumberFields.exists_isTameAtLevel_integralAdeleEquiv)}`exists_isTameAtLevel_integralAdeleEquiv`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_isTameAtLevel_integralAdeleEquiv`: existence of a nonzero
-  integer `C` controlling tameness of a prime-order Galois automorphism on `Ô_{E'}`.
+* {forward}`TauCeti.GlobalNumberFields.exists_isTameAtLevel_integralAdeleEquiv`: existence of a
+  nonzero integer $`C` controlling tameness of a prime-order Galois automorphism on $`\hat{O}_{E'}`.
 
 ## Attribution
 
-Adapted from `New.exists_isTameAtLevel_intAdeleMap` in
-`src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean` of `grh-lean`
+Adapted from the source's lemma on tameness of the integral adele map in
+the source file src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
 CM-field base-change steps to arbitrary prime-degree Galois extensions of number fields admitting an
-algebraic integer of trace `1`.
+algebraic integer of trace $`1`.
 -/
 
 public section
@@ -47,10 +52,11 @@ open scoped nonZeroDivisors
 
 namespace TauCeti.GlobalNumberFields
 
-/-- For a prime-degree Galois extension `E' / E` of number fields admitting an algebraic integer of
-trace `1` and a non-identity automorphism `σ ∈ Gal(E' / E)`, there exists a nonzero integer `C`
-such that `σ` acts tamely on `Ô_{E'}` at every `σ`-fixed level `m` whose residue vanishes at every
-finite place of `E'` dividing `C` with full inertia group `Gal(E' / E)`. -/
+/-- For a prime-degree Galois extension $`E' / E` of number fields admitting an algebraic integer of
+trace $`1` and a non-identity automorphism $`\sigma \in \operatorname{Gal}(E' / E)`, there exists a
+nonzero integer $`C` such that {lean}`σ` acts tamely on $`\hat{O}_{E'}` at every {lean}`σ`-fixed
+level $`m` whose residue vanishes at every finite place of {lean}`E'` dividing $`C` with full
+inertia group $`\operatorname{Gal}(E' / E)`. -/
 theorem exists_isTameAtLevel_integralAdeleEquiv {E E' : Type*}
     [Field E] [Field E'] [NumberField E'] [Algebra E E']
     (hp : Nat.Prime (Module.finrank E E')) {σ : E' ≃ₐ[E] E'} (hσ : σ ≠ 1)

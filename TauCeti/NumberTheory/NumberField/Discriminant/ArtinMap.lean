@@ -7,35 +7,41 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basic
 public import TauCeti.NumberTheory.NumberField.Ideal.ArtinMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin map away from the ramified primes
 
-Let `L/K` be a finite abelian extension of number fields. The relative discriminant identifies a
-canonical finite set of excluded primes: outside `NumberField.ramifiedSupport K L`, every prime
-of `L` is unramified over `K`. Specializing the ideal-theoretic Artin map to this set gives the
-classical Artin map on fractional ideals prime to the relative discriminant.
+Let $`L/K` be a finite abelian extension of number fields. The relative discriminant identifies a
+canonical finite set of excluded primes: outside {forward}`NumberField.ramifiedSupport` of $`K` and
+$`L`, every prime of $`L` is unramified over $`K`. Specializing the ideal-theoretic Artin map to
+this set gives the classical Artin map on fractional ideals prime to the relative discriminant.
 
-The carrier remains `NumberFieldArithmetic.idealsAway`. In particular, this file introduces no
-second notion of ideals prime to the discriminant; it only feeds the ramified support and its
-unramifiedness theorem `NumberField.isUnramifiedAway_ramifiedSupport` into
-`NumberFieldArithmetic.artinHomAway` and names the resulting specialization.
+The carrier remains
+{name (full := TauCeti.NumberFieldArithmetic.idealsAway)}`NumberFieldArithmetic.idealsAway`. In
+particular, this file introduces no second notion of ideals prime to the discriminant; it only feeds
+the ramified support and its unramifiedness theorem
+{name (full := TauCeti.NumberField.isUnramifiedAway_ramifiedSupport)}`NumberField.isUnramifiedAway_ramifiedSupport`
+into {name (full := TauCeti.NumberFieldArithmetic.artinHomAway)}`NumberFieldArithmetic.artinHomAway`
+and names the resulting specialization.
 
 ## Main definitions
 
-* `TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport`: the Artin map on fractional
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport`: the Artin map on fractional
   ideals prime to the relative discriminant.
 
 ## Main results
 
-* `TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport_def`: this map is the generic Artin
-  map at the ramified support.
-* `TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport_apply_prime`: this map takes a prime
-  outside the ramified support to its arithmetic Frobenius.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport_def`: this map is the generic
+  Artin map at the ramified support.
+* {forward}`TauCeti.NumberFieldArithmetic.artinHomAwayRamifiedSupport_apply_prime`: this map takes a
+  prime outside the ramified support to its arithmetic Frobenius.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2 and Chapter VI, §7.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2 and Chapter VI, §7.
 -/
 
 public section
@@ -50,7 +56,7 @@ namespace NumberFieldArithmetic
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **The Artin map away from the ramified support.** For an abelian Galois extension `L/K`,
+/-- *The Artin map away from the ramified support.* For an abelian Galois extension $`L/K`,
 this is the multiplicative Artin map on fractional ideals whose multiplicity vanishes at every
 prime dividing the relative discriminant. -/
 noncomputable def artinHomAwayRamifiedSupport
@@ -59,9 +65,9 @@ noncomputable def artinHomAwayRamifiedSupport
   artinHomAway (L := L) hab (NumberField.ramifiedSupport K L)
     NumberField.isUnramifiedAway_ramifiedSupport
 
-/-- **The defining equation of the Artin map away from the ramified support.** It is the generic
-`artinHomAway` at the ramified support, so every lemma about the generic map transfers to it
-without unfolding the definition. This is not a `simp` lemma: the specialized name, not the
+/-- *The defining equation of the Artin map away from the ramified support.* It is the generic
+{name}`artinHomAway` at the ramified support, so every lemma about the generic map transfers to it
+without unfolding the definition. This is not a {tactic}`simp` lemma: the specialized name, not the
 displayed specialization, is the normal form. -/
 theorem artinHomAwayRamifiedSupport_def (hab : ∀ σ τ : L ≃ₐ[K] L, Commute σ τ) :
     artinHomAwayRamifiedSupport (L := L) hab =
@@ -72,7 +78,7 @@ theorem artinHomAwayRamifiedSupport_def (hab : ∀ σ τ : L ≃ₐ[K] L, Commut
   -- bare `rfl` would export its proof term and fail.
   (rfl)
 
-/-- **The Artin map away from the ramified support takes an unramified prime to Frobenius.** -/
+/-- *The Artin map away from the ramified support takes an unramified prime to Frobenius.* -/
 theorem artinHomAwayRamifiedSupport_apply_prime
     (hab : ∀ σ τ : L ≃ₐ[K] L, Commute σ τ)
     (I : idealsAway K (NumberField.ramifiedSupport K L))

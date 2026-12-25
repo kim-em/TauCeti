@@ -12,51 +12,63 @@ import TauCeti.FieldTheory.Minpoly.SumAlgHom
 import TauCeti.NumberTheory.NumberField.Minpoly
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import TauCeti.RingTheory.Polynomial.Vieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `T₂` norm of a polynomial and of an algebraic integer
+# The $`T_2` norm of a polynomial and of an algebraic integer
 
-The `T₂` norm of a complex polynomial `P` is the sum `∑ ‖α‖ ^ 2` of the squared absolute values
-of its complex roots, counted with multiplicity. For an integer polynomial it is computed after
-mapping the coefficients to `ℂ`. This is the size measure used to enumerate number fields: a
-monic integer polynomial of fixed degree and bounded `T₂` has bounded roots, hence bounded
-coefficients, and there are only finitely many such polynomials. Among the defining polynomials of
-a number field one chooses a canonical one minimizing `T₂` (PARI's `polredabs`), and Hunter's
-theorem bounds `T₂` of a well-chosen algebraic integer in terms of the discriminant.
+The $`T_2` norm of a complex polynomial $`P` is the sum $`\sum \|\alpha\|^2` of the squared absolute
+values of its complex roots, counted with multiplicity. For an integer polynomial it is computed
+after mapping the coefficients to $`\mathbb{C}`. This is the size measure used to enumerate number
+fields: a monic integer polynomial of fixed degree and bounded $`T_2` has bounded roots, hence
+bounded coefficients, and there are only finitely many such polynomials. Among the defining
+polynomials of a number field one chooses a canonical one minimizing $`T_2` (PARI's
+[polredabs][pari-polredabs]), and Hunter's theorem bounds $`T_2` of a well-chosen algebraic integer
+in terms of the discriminant.
 
-`T₂` is the sum of squared absolute values, not the power sum `∑ α ^ 2`: for `X ^ 2 + 1` the
-former is `2` and the latter is `-2`. The two agree exactly when every root is real; then
-`T₂ = a₁ ^ 2 - 2 a₂` for `P = Xⁿ + a₁ Xⁿ⁻¹ + a₂ Xⁿ⁻² + ⋯` (with `a_k = 0` for `k > n`).
+$`T_2` is the sum of squared absolute values, not the power sum $`\sum \alpha^2`: for $`X^2 + 1` the
+former is $`2` and the latter is $`-2`. The two agree exactly when every root is real; then
+$`T_2 = a_1^2 - 2 a_2` for $`P = X^n + a_1 X^{n-1} + a_2 X^{n-2} + \cdots` (with $`a_k = 0` for
+$`k > n`).
 
-For an algebraic integer `θ` of a number field `K`, `∑_σ ‖σ θ‖ ^ 2` over the complex embeddings
-`σ` of `K` is `[K : ℚ(θ)]` times `T₂` of the minimal polynomial of `θ`, because each root of that
-polynomial is the image of `θ` under exactly `[K : ℚ(θ)]` embeddings.
+For an algebraic integer $`\theta` of a number field $`K`, $`\sum_{\sigma} \|\sigma \theta\|^2` over
+the complex embeddings $`\sigma` of $`K` is $`[K : \mathbb{Q}(\theta)]` times $`T_2` of the minimal
+polynomial of $`\theta`, because each root of that polynomial is the image of $`\theta` under
+exactly $`[K : \mathbb{Q}(\theta)]` embeddings.
 
 ## Main definitions
 
-* `Polynomial.complexT2 P`: the `T₂` norm of `P : ℂ[X]`.
-* `Polynomial.t2 P`: the `T₂` norm of `P : ℤ[X]`, that of its image in `ℂ[X]`.
-* `TauCeti.NumberField.candidates n B`: the monic integer polynomials of degree `n` with
-  `T₂ ≤ B`.
+* {forward_lean}`Polynomial.complexT2 P`: the $`T_2` norm of $`P : \mathbb{C}[X]`.
+* {forward_lean}`Polynomial.t2 P`: the $`T_2` norm of $`P : \mathbb{Z}[X]`, that of its image in
+  $`\mathbb{C}[X]`.
+* {forward_lean}`TauCeti.NumberField.candidates n B`: the monic integer polynomials of degree $`n`
+  with $`T_2 \le B`.
 
 ## Main results
 
-* `Polynomial.complexT2_mul`, `Polynomial.complexT2_C_mul`: `T₂` is additive on products of
-  nonzero polynomials and invariant under nonzero scalars.
-* `Polynomial.complexT2_eq_of_forall_im_eq_zero`, `Polynomial.t2_eq_of_forall_im_eq_zero`: for a
-  monic polynomial with only real roots, `T₂ = a₁ ^ 2 - 2 a₂`.
-* `Polynomial.natDegree_le_complexT2`, `Polynomial.natDegree_le_t2`: if the constant coefficient
-  is at least the leading coefficient in absolute value, then `deg P ≤ T₂ (P)`.
-* `TauCeti.NumberField.candidates_finite`: there are finitely many monic integer polynomials of
-  given degree and bounded `T₂`.
-* `NumberField.RingOfIntegers.sum_norm_sq_embeddings_eq_finrank_div_mul_t2`: for `θ ∈ 𝓞 K`,
-  `∑_σ ‖σ θ‖ ^ 2 = ([K : ℚ] / deg (minpoly ℤ θ)) * T₂ (minpoly ℤ θ)`.
+* {forward}`Polynomial.complexT2_mul`, {forward}`Polynomial.complexT2_C_mul`: $`T_2` is additive on
+  products of nonzero polynomials and invariant under nonzero scalars.
+* {forward}`Polynomial.complexT2_eq_of_forall_im_eq_zero`,
+  {forward}`Polynomial.t2_eq_of_forall_im_eq_zero`: for a monic polynomial with only real roots,
+  $`T_2 = a_1^2 - 2 a_2`.
+* {forward}`Polynomial.natDegree_le_complexT2`, {forward}`Polynomial.natDegree_le_t2`: if the
+  constant coefficient is at least the leading coefficient in absolute value, then
+  $`\deg P \le T_2 (P)`.
+* {forward}`TauCeti.NumberField.candidates_finite`: there are finitely many monic integer
+  polynomials of given degree and bounded $`T_2`.
+* {forward}`NumberField.RingOfIntegers.sum_norm_sq_embeddings_eq_finrank_div_mul_t2`: for
+  $`\theta \in \mathcal{O} K`,
+  $`\sum_\sigma \|\sigma(\theta)\|^2 = \frac{[K : \mathbb{Q}]}{\deg(\operatorname{minpoly}_{\mathbb{Z}}(\theta))} \cdot T_2(\operatorname{minpoly}_{\mathbb{Z}}(\theta))`.
 
 ## References
 
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, Springer 1993, §4.4
-  (the `T₂` norm and `polredabs`).
-* The LMFDB Collaboration, knowl `nf.polredabs`.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, Springer 1993, §4.4
+  (the $`T_2` norm and [polredabs][pari-polredabs]).
+* The LMFDB Collaboration, knowl [nf.polredabs](https://www.lmfdb.org/knowledge/show/nf.polredabs).
+
+[pari-polredabs]: https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#se:polredabs
 -/
 
 public section
@@ -66,11 +78,11 @@ open scoped IntermediateField
 
 namespace Polynomial
 
-/-! ### The `T₂` norm of a complex polynomial -/
+/-! ### The $`T_2` norm of a complex polynomial -/
 
-/-- The `T₂` norm of a complex polynomial: the sum of the squared absolute values `‖α‖ ^ 2` of
-its complex roots, counted with multiplicity. By convention the zero polynomial, which has no
-roots in Mathlib's sense, has `T₂` norm `0`. -/
+/-- The $`T_2` norm of a complex polynomial: the sum of the squared absolute values $`\|\alpha\|^2`
+of its complex roots, counted with multiplicity. By convention the zero polynomial, which has no
+roots in Mathlib's sense, has $`T_2` norm $`0`. -/
 noncomputable def complexT2 (P : ℂ[X]) : ℝ :=
   (P.roots.map fun z : ℂ => ‖z‖ ^ 2).sum
 
@@ -82,13 +94,13 @@ theorem complexT2_nonneg (P : ℂ[X]) : 0 ≤ complexT2 P :=
     obtain ⟨z, -, rfl⟩ := Multiset.mem_map.mp hx
     positivity
 
-/-- The squared absolute value of each complex root is at most the `T₂` norm. -/
+/-- The squared absolute value of each complex root is at most the $`T_2` norm. -/
 theorem norm_sq_le_complexT2 {P : ℂ[X]} {z : ℂ} (hz : z ∈ P.roots) : ‖z‖ ^ 2 ≤ complexT2 P :=
   Multiset.single_le_sum (fun _ hx => by
     obtain ⟨z, -, rfl⟩ := Multiset.mem_map.mp hx
     positivity) _ (Multiset.mem_map_of_mem _ hz)
 
-/-- The `T₂` norm of a product of linear factors `∏ (X - C a)` is `∑ ‖a‖ ^ 2`. -/
+/-- The $`T_2` norm of a product of linear factors $`\prod (X - C(a))` is $`\sum \|a\|^2`. -/
 @[simp]
 theorem complexT2_multiset_prod_X_sub_C (s : Multiset ℂ) :
     complexT2 (s.map fun a => X - C a).prod = (s.map fun a : ℂ => ‖a‖ ^ 2).sum := by
@@ -114,27 +126,28 @@ theorem complexT2_zero : complexT2 0 = 0 := by
 theorem complexT2_one : complexT2 1 = 0 := by
   simp [complexT2_def]
 
-/-- `T₂` is additive on products of nonzero polynomials. -/
+/-- $`T_2` is additive on products of nonzero polynomials. -/
 theorem complexT2_mul {P Q : ℂ[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) :
     complexT2 (P * Q) = complexT2 P + complexT2 Q := by
   rw [complexT2_def, roots_mul (mul_ne_zero hP hQ), Multiset.map_add, Multiset.sum_add,
     complexT2_def, complexT2_def]
 
-/-- `T₂` is invariant under multiplication by a nonzero scalar. -/
+/-- $`T_2` is invariant under multiplication by a nonzero scalar. -/
 @[simp]
 theorem complexT2_C_mul (P : ℂ[X]) {a : ℂ} (ha : a ≠ 0) : complexT2 (C a * P) = complexT2 P := by
   rw [complexT2_def, roots_C_mul _ ha, complexT2_def]
 
-/-- `T₂` is invariant under multiplication by a nonzero scalar. -/
+/-- $`T_2` is invariant under multiplication by a nonzero scalar. -/
 @[simp]
 theorem complexT2_smul (P : ℂ[X]) {a : ℂ} (ha : a ≠ 0) : complexT2 (a • P) = complexT2 P := by
   rw [smul_eq_C_mul, complexT2_C_mul _ ha]
 
-/-- **`T₂` of a polynomial with real roots.** If `P = Xⁿ + a₁ Xⁿ⁻¹ + a₂ Xⁿ⁻² + ⋯` is monic and
-all its complex roots are real, then `T₂(P) = a₁ ^ 2 - 2 a₂`. Here `a_k = P.reverse.coeff k`,
-which is `P.coeff (n - k)` for `k ≤ n` and `0` for `k > n`, so the formula holds in every
-degree. The right side is always the power sum `∑ α ^ 2` of the roots; the reality hypothesis
-is what makes it equal to `∑ ‖α‖ ^ 2`. -/
+/-- *$`T_2` of a polynomial with real roots.* If $`P = X^n + a_1 X^{n-1} + a_2 X^{n-2} + \cdots` is
+monic and all its complex roots are real, then $`T_2(P) = a_1^2 - 2 a_2`. Here $`a_k` given by
+{lean}`P.reverse.coeff` at $`k`, which is {lean}`P.coeff` at $`n - k` for $`k \le n` and $`0` for
+$`k > n`, so the formula holds in every degree. The right side is always the power sum
+$`\sum \alpha^2` of the roots; the reality hypothesis is what makes it equal to
+$`\sum \|\alpha\|^2`. -/
 theorem complexT2_eq_of_forall_im_eq_zero {P : ℂ[X]} (hP : P.Monic)
     (hreal : ∀ z ∈ P.roots, z.im = 0) :
     (complexT2 P : ℂ) = P.reverse.coeff 1 ^ 2 - 2 * P.reverse.coeff 2 := by
@@ -150,7 +163,8 @@ theorem complexT2_eq_of_forall_im_eq_zero {P : ℂ[X]} (hP : P.Monic)
     hP.leadingCoeff]
   ring
 
-/-- **Lower bound for `T₂`.** If `‖P.leadingCoeff‖ ≤ ‖P.coeff 0‖`, then `deg P ≤ T₂ (P)`. -/
+/-- *Lower bound for $`T_2`.* If {lean}`‖P.leadingCoeff‖ ≤ ‖P.coeff 0‖`, then $`\deg P \le T_2 (P)`.
+-/
 theorem natDegree_le_complexT2 {P : ℂ[X]} (h : ‖P.leadingCoeff‖ ≤ ‖P.coeff 0‖) :
     (P.natDegree : ℝ) ≤ complexT2 P := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -182,14 +196,14 @@ theorem natDegree_le_complexT2 {P : ℂ[X]} (h : ‖P.leadingCoeff‖ ≤ ‖P.c
   rw [← splits_iff_card_roots.mp hspl]
   linarith
 
-/-! ### The `T₂` norm of an integer polynomial -/
+/-! ### The $`T_2` norm of an integer polynomial -/
 
-/-- The `T₂` norm of an integer polynomial: the sum of the squared absolute values of its complex
-roots, counted with multiplicity, i.e. `complexT2` of its image in `ℂ[X]`. -/
+/-- The $`T_2` norm of an integer polynomial: the sum of the squared absolute values of its complex
+roots, counted with multiplicity, i.e. {name}`complexT2` of its image in $`\mathbb{C}[X]`. -/
 noncomputable def t2 (P : ℤ[X]) : ℝ :=
   complexT2 (P.map (Int.castRingHom ℂ))
 
-/-- The integer `T₂` norm is the complex one after mapping the coefficients to `ℂ`. -/
+/-- The integer $`T_2` norm is the complex one after mapping the coefficients to $`\mathbb{C}`. -/
 @[simp]
 theorem complexT2_map_intCast (P : ℤ[X]) : complexT2 (P.map (Int.castRingHom ℂ)) = t2 P :=
   (rfl)
@@ -197,24 +211,25 @@ theorem complexT2_map_intCast (P : ℤ[X]) : complexT2 (P.map (Int.castRingHom �
 theorem t2_nonneg (P : ℤ[X]) : 0 ≤ t2 P :=
   complexT2_nonneg _
 
-/-- The squared absolute value of each complex root is at most the `T₂` norm. -/
+/-- The squared absolute value of each complex root is at most the $`T_2` norm. -/
 theorem norm_sq_le_t2 {P : ℤ[X]} {z : ℂ} (hz : z ∈ (P.map (Int.castRingHom ℂ)).roots) :
     ‖z‖ ^ 2 ≤ t2 P :=
   norm_sq_le_complexT2 hz
 
-/-- `T₂` is additive on products of nonzero integer polynomials. -/
+/-- $`T_2` is additive on products of nonzero integer polynomials. -/
 theorem t2_mul {P Q : ℤ[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) : t2 (P * Q) = t2 P + t2 Q := by
   rw [t2, Polynomial.map_mul, complexT2_mul ((Polynomial.map_ne_zero_iff
     (RingHom.injective_int _)).mpr hP) ((Polynomial.map_ne_zero_iff (RingHom.injective_int _)).mpr
     hQ), t2, t2]
 
-/-- `T₂` of an integer polynomial is invariant under multiplication by a nonzero integer. -/
+/-- $`T_2` of an integer polynomial is invariant under multiplication by a nonzero integer. -/
 @[simp]
 theorem t2_intCast_mul (P : ℤ[X]) {a : ℤ} (ha : a ≠ 0) : t2 ((a : ℤ[X]) * P) = t2 P := by
   rw [← C_eq_intCast, t2, Polynomial.map_mul, map_C, complexT2_C_mul _ (by simpa using ha), t2]
 
-/-- `T₂` of an integer polynomial is invariant under multiplication by a nonzero integer. Not a
-simp lemma: simp rewrites `a • P` to `(a : ℤ[X]) * P`, where `t2_intCast_mul` applies. -/
+/-- $`T_2` of an integer polynomial is invariant under multiplication by a nonzero integer. Not a
+simp lemma: simp rewrites $`a \cdot P` to $`(a : \mathbb{Z}[X]) \cdot P`, where
+{name}`t2_intCast_mul` applies. -/
 theorem t2_smul (P : ℤ[X]) {a : ℤ} (ha : a ≠ 0) : t2 (a • P) = t2 P := by
   rw [zsmul_eq_mul, t2_intCast_mul _ ha]
 
@@ -242,9 +257,10 @@ theorem t2_X : t2 X = 0 := by
   rw [← complexT2_map_intCast]
   simp
 
-/-- **`T₂` of an integer polynomial with real roots.** If `P = Xⁿ + a₁ Xⁿ⁻¹ + a₂ Xⁿ⁻² + ⋯` is a
-monic integer polynomial all of whose complex roots are real, then `T₂(P) = a₁ ^ 2 - 2 a₂`, with
-`a_k = P.reverse.coeff k` (so `a_k = 0` for `k` beyond the degree). -/
+/-- *$`T_2` of an integer polynomial with real roots.* If
+$`P = X^n + a_1 X^{n-1} + a_2 X^{n-2} + \cdots` is a monic integer polynomial all of whose complex
+roots are real, then $`T_2(P) = a_1^2 - 2 a_2`, with $`a_k` given by {lean}`P.reverse.coeff` at $`k`
+(so $`a_k = 0` for $`k` beyond the degree). -/
 theorem t2_eq_of_forall_im_eq_zero {P : ℤ[X]} (hP : P.Monic)
     (hreal : ∀ z ∈ (P.map (Int.castRingHom ℂ)).roots, z.im = 0) :
     t2 P = ((P.reverse.coeff 1 ^ 2 - 2 * P.reverse.coeff 2 : ℤ) : ℝ) := by
@@ -254,8 +270,8 @@ theorem t2_eq_of_forall_im_eq_zero {P : ℤ[X]} (hP : P.Monic)
   rw [coeff_reverse, coeff_reverse]
   exact_mod_cast h
 
-/-- **Lower bound for `T₂`.** If `|P.leadingCoeff| ≤ |P.coeff 0|`, then `deg P ≤ T₂ (P)`. This
-holds for a monic integer polynomial with nonzero constant coefficient. -/
+/-- *Lower bound for $`T_2`.* If {lean}`|P.leadingCoeff| ≤ |P.coeff 0|`, then $`\deg P \le T_2 (P)`.
+This holds for a monic integer polynomial with nonzero constant coefficient. -/
 theorem natDegree_le_t2 {P : ℤ[X]} (h : |P.leadingCoeff| ≤ |P.coeff 0|) :
     (P.natDegree : ℝ) ≤ t2 P := by
   have := natDegree_le_complexT2 (P := P.map (Int.castRingHom ℂ)) (by
@@ -268,10 +284,11 @@ end Polynomial
 
 namespace TauCeti.NumberField
 
-/-! ### Monic integer polynomials of bounded `T₂` -/
+/-! ### Monic integer polynomials of bounded $`T_2` -/
 
-/-- The candidate polynomials of degree `n` and `T₂` norm at most `B`: the monic integer
-polynomials `P` with `P.natDegree = n` and `t2 P ≤ B`. -/
+/-- The candidate polynomials of degree {lean}`n` and $`T_2` norm at most {lean}`B`: the monic
+integer polynomials $`P` with {name}`Polynomial.natDegree` of $`P` equal to {lean}`n` and
+$`t_2 P \le B`. -/
 def candidates (n : ℕ) (B : ℝ) : Set ℤ[X] :=
   {P | P.Monic ∧ P.natDegree = n ∧ t2 P ≤ B}
 
@@ -289,11 +306,11 @@ theorem disjoint_candidates {n m : ℕ} (h : n ≠ m) (B B' : ℝ) :
     Disjoint (candidates n B) (candidates m B') :=
   Set.disjoint_left.mpr fun _ hP hQ => h (hP.2.1.symm.trans hQ.2.1)
 
-/-- There are no candidates with a negative bound, since `T₂ ≥ 0`. -/
+/-- There are no candidates with a negative bound, since $`T_2 \ge 0`. -/
 theorem candidates_eq_empty_of_neg {B : ℝ} (hB : B < 0) (n : ℕ) : candidates n B = ∅ :=
   Set.eq_empty_of_forall_notMem fun P hP => (hB.trans_le (t2_nonneg P)).not_ge hP.2.2
 
-/-- The only candidate of degree `0` is the constant `1`, provided the bound is nonnegative. -/
+/-- The only candidate of degree $`0` is the constant $`1`, provided the bound is nonnegative. -/
 theorem candidates_zero {B : ℝ} (hB : 0 ≤ B) : candidates 0 B = {1} := by
   ext P
   simp only [mem_candidates, Set.mem_singleton_iff]
@@ -301,9 +318,9 @@ theorem candidates_zero {B : ℝ} (hB : 0 ≤ B) : candidates 0 B = {1} := by
   rintro rfl
   exact ⟨monic_one, natDegree_one, by rwa [t2_one]⟩
 
-/-- **Finiteness of the candidate sets.** There are only finitely many monic integer polynomials
-of a given degree and bounded `T₂` norm: each complex root has absolute value at most `√B`, which
-bounds every coefficient. -/
+/-- *Finiteness of the candidate sets.* There are only finitely many monic integer polynomials of a
+given degree and bounded $`T_2` norm: each complex root has absolute value at most $`\sqrt{B}`,
+which bounds every coefficient. -/
 theorem candidates_finite (n : ℕ) (B : ℝ) : (candidates n B).Finite := by
   set C : ℝ := max √B 1 ^ n * n.choose (n / 2)
   -- every candidate has degree at most `n` and coefficients in `[-⌈C⌉, ⌈C⌉]`
@@ -322,15 +339,16 @@ theorem candidates_finite (n : ℕ) (B : ℝ) : (candidates n B).Finite := by
 
 end TauCeti.NumberField
 
-/-! ### `T₂` of an algebraic integer -/
+/-! ### $`T_2` of an algebraic integer -/
 
 namespace NumberField.RingOfIntegers
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- For `θ ∈ 𝓞 K`, the sum of `‖σ θ‖ ^ 2` over the complex embeddings `σ` of `K` is
-`[K : ℚ(θ)]` times the `T₂` norm of the minimal polynomial of `θ` over `ℤ`: every complex root of
-that polynomial is `σ θ` for exactly `[K : ℚ(θ)]` embeddings `σ`. -/
+/-- For $`\theta \in \mathcal{O} K`, the sum of $`\|\sigma \theta\|^2` over the complex embeddings
+$`\sigma` of {lean}`K` is $`[K : \mathbb{Q}(\theta)]` times the $`T_2` norm of the minimal
+polynomial of {lean}`θ` over $`\mathbb{Z}`: every complex root of that polynomial is
+$`\sigma \theta` for exactly $`[K : \mathbb{Q}(\theta)]` embeddings $`\sigma`. -/
 theorem sum_norm_sq_embeddings_eq_finrank_mul_t2 (θ : 𝓞 K) :
     ∑ σ : K →+* ℂ, ‖σ θ‖ ^ 2 =
       finrank ℚ⟮(θ : K)⟯ K * t2 (minpoly ℤ θ) := by
@@ -340,8 +358,9 @@ theorem sum_norm_sq_embeddings_eq_finrank_mul_t2 (θ : 𝓞 K) :
     nsmul_eq_mul, ← complexT2_map_intCast, complexT2_def, minpoly_rat_coe, aroots_def,
     Polynomial.map_map, RingHom.ext_int ((algebraMap ℚ ℂ).comp _) (Int.castRingHom ℂ)]
 
-/-- For `θ ∈ 𝓞 K`, `∑_σ ‖σ θ‖ ^ 2 = ([K : ℚ] / deg (minpoly ℤ θ)) * T₂ (minpoly ℤ θ)`, the sum
-running over the complex embeddings `σ` of `K`. -/
+/-- For $`\theta \in \mathcal{O} K`,
+$`\sum_\sigma \|\sigma(\theta)\|^2 = \frac{[K : \mathbb{Q}]}{\deg(\operatorname{minpoly}_{\mathbb{Z}}(\theta))} \cdot T_2(\operatorname{minpoly}_{\mathbb{Z}}(\theta))`,
+the sum running over the complex embeddings $`\sigma` of {lean}`K`. -/
 theorem sum_norm_sq_embeddings_eq_finrank_div_mul_t2 (θ : 𝓞 K) :
     ∑ σ : K →+* ℂ, ‖σ θ‖ ^ 2 =
       (finrank ℚ K / (minpoly ℤ θ).natDegree : ℝ) * t2 (minpoly ℤ θ) := by

@@ -10,17 +10,21 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.InfinitePlace.Basic
 import TauCeti.NumberTheory.Cyclotomic.Aut
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 
+set_option doc.verso true
+
 /-!
 # Reduction of cyclotomic labels of infinite places
 
-In a tower of cyclotomic extensions with orders `m ∣ n`, restricting an infinite place to
-the intermediate field reduces its label modulo `m`, provided the reference place is also
+In a tower of cyclotomic extensions with orders $`m \mid n`, restricting an infinite place to
+the intermediate field reduces its label modulo $`m`, provided the reference place is also
 restricted. Thus congruence of labels can be read as equality of restricted places. This
-applies in particular with `m` the prime-to-`p` part of `n`.
+applies in particular with $`m` the prime-to-$`p` part of $`n`.
 
-The labels have the convention of `New.Parameters.placeMulEquiv` and `New.Parameters.placeClass`
-in `grh/src/New/Reduction/Data/FieldsAndPlaces.lean` of lsernau/grh-lean (`72fead1`): a label acts
-on the reference embedding by precomposition with the corresponding cyclotomic automorphism.
+The labels have the convention of the source's place equivalence New.Parameters.placeMulEquiv and
+the source's place class New.Parameters.placeClass in
+[grh/src/New/Reduction/Data/FieldsAndPlaces.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/FieldsAndPlaces.lean)
+of lsernau/grh-lean (commit 72fead1): a label acts on the reference embedding by precomposition with
+the corresponding cyclotomic automorphism.
 -/
 
 public section
@@ -34,8 +38,10 @@ variable {K F L : Type*} [Field K] [Field F] [Field L]
   [Subsingleton (InfinitePlace K)] {m n : ℕ}
   [IsCyclotomicExtension {m} K F] [IsCyclotomicExtension {n} K L]
 
-/-- Restricting the place of label `a` in the `n`-th cyclotomic extension gives the place of
-label `a mod m` in the `m`-th extension, relative to the restricted reference place. -/
+/-- Restricting the place of label {lean}`a` in the {lean}`n`-th cyclotomic extension gives the
+place of label $`a \bmod m` in the {lean}`m`-th extension, relative to the restricted reference
+place.
+-/
 theorem comap_equivUnitsZMod_symm_apply (w : InfinitePlace L) (hw : w.IsUnramified K)
     (hm : Irreducible (cyclotomic m K)) (hn : Irreducible (cyclotomic n K))
     (hmn : m ∣ n) (a : (ZMod n)ˣ) :

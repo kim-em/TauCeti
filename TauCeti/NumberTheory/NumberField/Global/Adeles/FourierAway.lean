@@ -10,18 +10,21 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ReadsAt
 public import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Fourier.CharacterAnnihilator
 
+set_option doc.verso true
+
 /-!
 # Fourier integration over the integers away from a finite set
 
 Scale the standard finite-adelic character by a generator of the inverse different. The
 integers away from a finite set of places are then their own annihilator in the away ring.
 Consequently, extending a test function by the indicator of these integers restricts the
-Fourier integral to frequencies integral at every place outside `S`. On that support the factor
-away from `S` contributes just the volume of its integer subring.
+Fourier integral to frequencies integral at every place outside $`S`. On that support the factor
+away from $`S` contributes just the volume of its integer subring.
 
-This is the finite-place calculation used in the proof of
-`New.Filling.sum_ratPoint_le_mul_add_integral_of_fourier_le` in lsernau/grh-lean, revision
-`72fead1`, `grh/src/New/Spanning/MainTerm/GlobalSieve.lean`.
+This is the finite-place calculation used in the proof of the source's lemma bounding the sum over
+rational points by a multiple plus an integral, given a Fourier bound in lsernau/grh-lean, revision
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1),
+[grh/src/New/Spanning/MainTerm/GlobalSieve.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/MainTerm/GlobalSieve.lean).
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace TauCeti.GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K] {S : Set (HeightOneSpectrum (𝓞 K))}
 
 /-- The standard finite-adelic character restricted to the away factor using extension by
-zero, with a multiplicative shift by the finite idele `t`. -/
+zero, with a multiplicative shift by the finite idele {lean}`t`. -/
 noncomputable def shiftedFiniteAdeleAddCharAway (hS : S.Finite)
     (t : (FiniteAdeleRing (𝓞 K) K)ˣ) : AddChar (Away (𝓞 K) K S) Circle :=
   ((finiteAdeleAddChar K).mulShift (t : FiniteAdeleRing (𝓞 K) K)).compAddMonoidHom
@@ -50,8 +53,8 @@ theorem shiftedFiniteAdeleAddCharAway_apply (hS : S.Finite)
   rw [shiftedFiniteAdeleAddCharAway, AddChar.compAddMonoidHom_apply, AddChar.mulShift_apply,
     extendByZero_apply]
 
-/-- The away character is the character `TauCeti.ReadsAt.addChar` of the restriction away from
-`S`, read through extension by zero. -/
+/-- The away character is the character {name}`TauCeti.ReadsAt.addChar` of the restriction away from
+{lean}`S`, read through extension by zero. -/
 theorem shiftedFiniteAdeleAddCharAway_eq_addChar (hS : S.Finite) (t : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     shiftedFiniteAdeleAddCharAway hS t =
       (readsAt_restrictAway hS).addChar ((finiteAdeleAddChar K).mulShift t) := by
@@ -66,7 +69,7 @@ theorem shiftedFiniteAdeleAddCharAway_eq_addChar (hS : S.Finite) (t : (FiniteAde
   exact (readsAt_restrictAway hS).continuous_addChar _
     (continuous_finiteAdeleAddChar.comp (continuous_const.mul continuous_id))
 
-/-- When the shift generates the inverse different, being integral off `S` is equivalent to
+/-- When the shift generates the inverse different, being integral off {lean}`S` is equivalent to
 annihilating the integers of the away ring under the shifted character. -/
 theorem forall_shiftedFiniteAdeleAddCharAway_mul_eq_one_iff (hS : S.Finite)
     (t : (FiniteAdeleRing (𝓞 K) K)ˣ)
@@ -114,10 +117,10 @@ theorem setIntegral_shiftedFiniteAdeleAddCharAway (hS : S.Finite)
   · simp [U, Complex.real_smul]
 
 /-- In split coordinates, the Fourier integral of a test function extended by the away
-integer indicator is zero off the integral frequencies away from `S`. At integral frequencies
+integer indicator is zero off the integral frequencies away from {lean}`S`. At integral frequencies
 it is the integral over the retained coordinates times the volume of the away integers.
 The test function can also have arbitrary additional variables, for instance the infinite
-adelic coordinates with their Fourier phase already included in `f`. -/
+adelic coordinates with their Fourier phase already included in {lean}`f`. -/
 theorem setIntegral_prod_finiteAdeleAddChar_mul (hS : S.Finite)
     (t : (FiniteAdeleRing (𝓞 K) K)ˣ)
     (ht : (toFractionalIdeal t : FractionalIdeal (𝓞 K)⁰ K) = FractionalIdeal.dual ℤ ℚ 1)

@@ -9,41 +9,46 @@ public import TauCeti.NumberTheory.NumberField.Discriminant.RamifiedSupport.Basi
 import TauCeti.NumberTheory.NumberField.LocalGlobal.Different.Wild
 import TauCeti.NumberTheory.RamificationInertia.Tower
 import Mathlib.RingTheory.RamificationInertia.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of bounded degree unramified outside a finite set
 
-Let `K` be a number field and `S` a finite set of finite places of `K`. This file proves Hermite's
-finiteness theorem (often called the Hermite–Minkowski theorem) in the form used for Galois
-cohomology unramified outside `S`: inside any field `A` containing `K`, there are only finitely
-many extensions `L / K` of degree at most `d` whose ramified places all lie in `S`. Finiteness
-theorems for Galois cohomology groups unramified outside `S`, such as the finiteness of Selmer
-groups over number fields, reduce to this statement.
+Let $`K` be a number field and $`S` a finite set of finite places of $`K`. This file proves
+Hermite's finiteness theorem (often called the Hermite–Minkowski theorem) in the form used for
+Galois cohomology unramified outside $`S`: inside any field $`A` containing $`K`, there are only
+finitely many extensions $`L / K` of degree at most $`d` whose ramified places all lie in $`S`.
+Finiteness theorems for Galois cohomology groups unramified outside $`S`, such as the finiteness of
+Selmer groups over number fields, reduce to this statement.
 
 The proof bounds the discriminant and applies Hermite's theorem
-`NumberField.finite_of_discr_bdd`. The bound comes from the different. At a prime `P` of `𝓞 L`
-with ramification index `e` over `K`, the wild bound says the different exponent is at most
-`e - 1 + v_P(e)`, and `e ≤ [L : K]`. Now `e` divides `[L : K]!`, and `v_P(𝔭) = e` for the prime
-`𝔭` of `K` below `P`. So the different divides `[L : K]! · ∏ 𝔭`, the product over the ramified
-primes `𝔭` of `K`. Taking norms,
+{name}`NumberField.finite_of_discr_bdd`. The bound comes from the different. At a prime $`P` of
+$`\mathcal{O} L` with ramification index $`e` over $`K`, the wild bound says the different exponent
+is at most $`e - 1 + v_P(e)`, and $`e \le [L : K]`. Now $`e` divides $`[L : K]!`, and
+$`v_P(\mathfrak{p}) = e` for the prime $`\mathfrak{p}` of $`K` below $`P`. So the different divides
+$`[L : K]! \cdot \prod \mathfrak{p}`, the product over the ramified primes $`\mathfrak{p}` of $`K`.
+Taking norms,
 
-  `|d_L| ∣ (N([L : K]! · ∏ 𝔭) · |d_K|) ^ [L : K]`.
+  $`|d_L| \mid (N([L : K]! \cdot \prod \mathfrak{p}) \cdot |d_K|)^{[L : K]}`.
 
-The factor `[L : K]!` is crude, but this bound depends only on `[L : K]` and the ramified primes,
+The factor $`[L : K]!` is crude, but this bound depends only on $`[L : K]` and the ramified primes,
 which is all the finiteness argument needs.
 
 ## Main results
 
-* `TauCeti.NumberField.differentIdeal_dvd_map_span_factorial_mul_prod_ramifiedSupport`: the
-  different of `L / K` divides `[L : K]!` times the product of the ramified primes of `K`.
-* `natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_discr_pow` (in
-  `TauCeti.NumberField`): the resulting divisibility of the absolute discriminant of `L`.
-* `TauCeti.NumberField.finite_of_finrank_le_of_ramifiedSupport_subset`: there are finitely many
-  extensions of `K` in `A` of degree at most `d` and ramified only at places in `S`.
+* {forward}`TauCeti.NumberField.differentIdeal_dvd_map_span_factorial_mul_prod_ramifiedSupport`: the
+  different of $`L / K` divides $`[L : K]!` times the product of the ramified primes of $`K`.
+* {forward (full := TauCeti.NumberField.natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_discr_pow)}`natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_discr_pow`
+  (in namespace TauCeti.NumberField): the resulting divisibility of the absolute discriminant of
+  $`L`.
+* {forward}`TauCeti.NumberField.finite_of_finrank_le_of_ramifiedSupport_subset`: there are finitely
+  many extensions of $`K` in $`A` of degree at most $`d` and ramified only at places in $`S`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter III, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter III, §2.
 -/
 
 public section
@@ -55,9 +60,9 @@ namespace TauCeti.NumberField
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **The different divides `[L : K]!` times the product of the ramified primes.** The different
-of `L / K` divides the extension to `𝓞 L` of `[L : K]! · ∏ 𝔭`, where `𝔭` runs over the primes of
-`𝓞 K` ramified in `L`. -/
+/-- *The different divides $`[L : K]!` times the product of the ramified primes.* The different of
+$`L / K` divides the extension to {lean}`𝓞 L` of $`[L : K]! \cdot \prod \mathfrak{p}`, where
+$`\mathfrak{p}` runs over the primes of {lean}`𝓞 K` ramified in {lean}`L`. -/
 theorem differentIdeal_dvd_map_span_factorial_mul_prod_ramifiedSupport :
     differentIdeal (𝓞 K) (𝓞 L) ∣
       (Ideal.span {((finrank K L).factorial : 𝓞 K)} *
@@ -116,9 +121,9 @@ theorem differentIdeal_dvd_map_span_factorial_mul_prod_ramifiedSupport :
       (not_dvd_differentIdeal_iff.mpr (isUnramifiedAway_ramifiedSupport v hv P))]
     exact Nat.zero_le _
 
-/-- **A bound on the discriminant from the ramified primes.** The absolute discriminant of `L`
-divides `(N([L : K]! · ∏ 𝔭) · |d_K|) ^ [L : K]`, the product over the primes `𝔭` of `K`
-ramified in `L`. -/
+/-- *A bound on the discriminant from the ramified primes.* The absolute discriminant of {lean}`L`
+divides $`(N([L : K]! \cdot \prod \mathfrak{p}) \cdot |d_K|)^{[L : K]}`, the product over the primes
+$`\mathfrak{p}` of {lean}`K` ramified in {lean}`L`. -/
 theorem natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_discr_pow :
     (discr L).natAbs ∣
       (Ideal.absNorm (Ideal.span {((finrank K L).factorial : 𝓞 K)} *
@@ -129,9 +134,10 @@ theorem natAbs_discr_dvd_absNorm_factorial_mul_prod_ramifiedSupport_mul_natAbs_d
     (differentIdeal_dvd_map_span_factorial_mul_prod_ramifiedSupport (K := K) (L := L)))
   rwa [Ideal.absNorm_algebraMap, ← IsFractionRing.finrank_eq (𝓞 K) K (𝓞 L) L] at this
 
-/-- **Hermite's theorem: finitely many extensions of bounded degree are unramified outside a finite
-set.** Inside a field `A` containing the number field `K`, only finitely many finite extensions
-`L / K` have degree at most `d` and are ramified only at places in the finite set `S`. -/
+/-- *Hermite's theorem: finitely many extensions of bounded degree are unramified outside a finite
+set.* Inside a field {lean}`A` containing the number field {lean}`K`, only finitely many finite
+extensions $`L / K` have degree at most {lean}`d` and are ramified only at places in the finite set
+{lean}`S`. -/
 theorem finite_of_finrank_le_of_ramifiedSupport_subset (A : Type*) [Field A] [Algebra K A]
     (d : ℕ) (S : Finset (HeightOneSpectrum (𝓞 K))) :
     {L : {F : IntermediateField K A // FiniteDimensional K F} |

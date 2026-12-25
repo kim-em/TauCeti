@@ -10,22 +10,31 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteCompo
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 
 import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke characters from the CM norm-one torus
 
-`HeckeCharacter.ofNormOne` pulls an automorphic character of the CM norm-one torus back to
-the idele class group along `ideleDivConj`.
-`HeckeCharacter.conductorExponent_ofNormOne_eq_zero` gives unramifiedness away from the
-tame support and its conjugate, using the imported lemma `integralUnitsReduction_star_eq_one_iff`.
-By `ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv`, the components at conjugate
-places are inverse to each other, and by `ContinuousMonoidHom.ofNormOne_inv` pulling back commutes
-with inversion.
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.ofNormOne)}`HeckeCharacter.ofNormOne`
+pulls an automorphic character of the CM norm-one torus back to the idele class group along
+{name (full := TauCeti.GlobalNumberFields.ideleDivConj)}`ideleDivConj`.
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.conductorExponent_ofNormOne_eq_zero)}`HeckeCharacter.conductorExponent_ofNormOne_eq_zero`
+gives unramifiedness away from the tame support and its conjugate, using the imported lemma
+{name (full := IsDedekindDomain.HeightOneSpectrum.integralUnitsReduction_star_eq_one_iff)}`integralUnitsReduction_star_eq_one_iff`.
+By {forward}`ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv`, the components at
+conjugate places are inverse to each other, and by {forward}`ContinuousMonoidHom.ofNormOne_inv`
+pulling back commutes with inversion.
 
-This is the character calculation used in
-`New.Data.charUnramifiedAt_rankTwist_of_N_mem` in
-`grh/src/New/UpperBound/Objects/CharactersAtLevel.lean` of grh-lean at `72fead1`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+This is the character calculation used in the source's lemma
+New.Data.charUnramifiedAt\_rankTwist\_of\_N\_mem in
+[grh/src/New/UpperBound/Objects/CharactersAtLevel.lean][CharactersAtLevel] of grh-lean at
+[72fead1][grhlean-72fead1] (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[CharactersAtLevel]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/CharactersAtLevel.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -38,7 +47,7 @@ namespace TauCeti.GlobalNumberFields.HeckeCharacter
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- Pull back a character of the CM norm-one ideles along `x ↦ x / conj x`.
+/-- Pull back a character of the CM norm-one ideles along $`x \mapsto x / \operatorname{conj}(x)`.
 Triviality on principal norm-one ideles makes this a Hecke character. -/
 def ofNormOne (χ : normOneIdeles (maximalRealSubfield E) E →ₜ* ℂˣ)
     (hχ : ∀ x : normOneIdeles (maximalRealSubfield E) E,
@@ -74,7 +83,7 @@ theorem finiteComponent_ofNormOne_apply
       χ (ideleDivConj (IdeleGroup.ofAdicCompletion (𝓞 E) E v u)) := by
   rw [finiteComponent_apply, IdeleClassGroup.ofAdicCompletion_apply, ofNormOne_apply_mk]
 
-/-- **Conjugate local components of a norm-one pullback are inverse.** Transporting a local
+/-- *Conjugate local components of a norm-one pullback are inverse.* Transporting a local
 unit to the conjugate place inverts the value of the component of the pullback, because
 division by the conjugate turns conjugation into inversion. -/
 theorem _root_.ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv
@@ -86,10 +95,10 @@ theorem _root_.ContinuousMonoidHom.finiteComponent_ofNormOne_conjPlace_eq_inv
   rw [finiteComponent_ofNormOne_apply, finiteComponent_ofNormOne_apply,
     ← v.complexConj_smul_ofAdicCompletion, IdeleGroup.ideleDivConj_complexConj_smul, map_inv]
 
-/-- Suppose the restriction of a norm-one character to integral finite ideles is trivial
-whenever its reductions at the places of `Q` are all trivial. Then its Hecke pullback is
-unramified at every place `v` for which both `v` and its conjugate are outside `Q`.
-There is no restriction on the archimedean weight. -/
+/-- Suppose the restriction of a norm-one character to integral finite ideles is trivial whenever
+its reductions at the places of {lean}`Q` are all trivial. Then its Hecke pullback is unramified at
+every place {lean}`v` for which both {lean}`v` and its conjugate are outside {lean}`Q`. There is no
+restriction on the archimedean weight. -/
 theorem conductorExponent_ofNormOne_eq_zero
     (χ : normOneIdeles (maximalRealSubfield E) E →ₜ* ℂˣ) (hχ)
     {Q : Finset (HeightOneSpectrum (𝓞 E))} {v : HeightOneSpectrum (𝓞 E)}

@@ -7,22 +7,28 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.MulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adelic matrices as adelic vectors
 
-An adelic `m × q` matrix `X = (X_∞, X_f)` over a number field `E` is read as the adelic vector
-`(i, j) ↦ X i j` indexed by `m × q`, componentwise Mathlib's `Matrix.vec` of the transpose
-(`TauCeti.adelicUncurry`). On these vectors the Kronecker product `M ⊗ N` acts as `X ↦ M X Nᵀ`.
+An adelic $`m \times q` matrix $`X = (X_{\infty}, X_f)` over a number field $`E` is read as the
+adelic vector $`(i, j) \mapsto X i j` indexed by $`m \times q`, componentwise Mathlib's
+{name}`Matrix.vec` of the transpose ({forward}`TauCeti.adelicUncurry`). On these vectors the
+Kronecker product $`M \otimes N` acts as $`X \mapsto M X N^T`.
 
 ## Main definitions
 
-* `TauCeti.adelicUncurry`: adelic matrices read as adelic vectors.
+* {forward}`TauCeti.adelicUncurry`: adelic matrices read as adelic vectors.
 
 ## Main results
 
-* `TauCeti.adelicMulVec_kronecker_adelicUncurry`: `(M ⊗ N) X = M X Nᵀ` on adelic matrices.
-* `TauCeti.adelicUncurry_mul`: the left multiplication `X ↦ M X` is `M ⊗ 1` on the vectors.
+* {forward}`TauCeti.adelicMulVec_kronecker_adelicUncurry`: $`(M \otimes N) X = M X N^T` on adelic
+  matrices.
+* {forward}`TauCeti.adelicUncurry_mul`: the left multiplication $`X \mapsto M X` is $`M \otimes 1`
+  on the vectors.
 -/
 
 public section
@@ -35,8 +41,9 @@ namespace TauCeti
 
 variable (E : Type*) [Field E] [NumberField E] (m q : Type*)
 
-/-- An adelic `m × q` matrix, by its archimedean and finite components, read as the adelic vector
-`(i, j) ↦ X i j` indexed by `m × q`: componentwise `Matrix.vec` of the transpose. -/
+/-- An adelic $`m \times q` matrix, by its archimedean and finite components, read as the adelic
+vector $`(i, j) \mapsto X i j` indexed by $`m \times q`: componentwise {name}`Matrix.vec` of the
+transpose. -/
 def adelicUncurry :
     (Matrix m q (InfiniteAdeleRing E) × Matrix m q 𝔸ᶠ[E]) ≃+
       ((m × q → InfiniteAdeleRing E) × (m × q → 𝔸ᶠ[E])) where
@@ -48,28 +55,29 @@ def adelicUncurry :
 
 variable {E m q}
 
-/-- The adelic vector of an adelic matrix `X` is `Matrix.vec` of the transpose in each component. -/
+/-- The adelic vector of an adelic matrix {lean}`X` is {name}`Matrix.vec` of the transpose in each
+component. -/
 @[simp]
 theorem adelicUncurry_apply (X : Matrix m q (InfiniteAdeleRing E) × Matrix m q 𝔸ᶠ[E]) :
     adelicUncurry E m q X = (vec X.1ᵀ, vec X.2ᵀ) :=
   (rfl)
 
-/-- The adelic matrix of an adelic vector `u` indexed by `m × q` is `i j ↦ u (i, j)` in each
-component. -/
+/-- The adelic matrix of an adelic vector {lean}`u` indexed by $`m \times q` is
+$`i j \mapsto u (i, j)` in each component. -/
 @[simp]
 theorem adelicUncurry_symm_apply (u : (m × q → InfiniteAdeleRing E) × (m × q → 𝔸ᶠ[E])) :
     (adelicUncurry E m q).symm u = (Function.curry u.1, Function.curry u.2) :=
   (rfl)
 
-/-- The adelic vector of the diagonal image of a rational matrix `ξ` is the diagonal image of the
-vector `vec ξᵀ`, that is `(i, j) ↦ ξ i j`. -/
+/-- The adelic vector of the diagonal image of a rational matrix {lean}`ξ` is the diagonal image of
+the vector {lean}`vec ξᵀ`, that is $`(i, j) \mapsto \xi i j`. -/
 theorem adelicUncurry_map (ξ : Matrix m q E) :
     adelicUncurry E m q (ξ.map (algebraMap E _), ξ.map (algebraMap E _)) =
       (algebraMap E (InfiniteAdeleRing E) ∘ vec ξᵀ, algebraMap E 𝔸ᶠ[E] ∘ vec ξᵀ) := by
   rw [adelicUncurry_apply, ← transpose_map, ← transpose_map, vec_map, vec_map]
 
-/-- **The Kronecker product on adelic matrices**: on the adelic vectors of adelic `m × q` matrices,
-the Kronecker product `M ⊗ N` acts as `X ↦ M X Nᵀ`. -/
+/-- *The Kronecker product on adelic matrices*: on the adelic vectors of adelic $`m \times q`
+matrices, the Kronecker product $`M \otimes N` acts as $`X \mapsto M X N^T`. -/
 theorem adelicMulVec_kronecker_adelicUncurry [Fintype m] [Fintype q] {m' q' : Type*}
     (M₁ : Matrix m' m (InfiniteAdeleRing E)) (N₁ : Matrix q' q (InfiniteAdeleRing E))
     (M₂ : Matrix m' m 𝔸ᶠ[E]) (N₂ : Matrix q' q 𝔸ᶠ[E])
@@ -80,8 +88,8 @@ theorem adelicMulVec_kronecker_adelicUncurry [Fintype m] [Fintype q] {m' q' : Ty
   simp only [Prod.adelicMulVec_apply, adelicUncurry_apply, kronecker_mulVec_vec, transpose_mul,
     transpose_transpose, Matrix.mul_assoc]
 
-/-- On the adelic `m × q` matrices, the left multiplication `X ↦ M X` is the Kronecker product
-`M ⊗ 1` acting on their vectors. -/
+/-- On the adelic $`m \times q` matrices, the left multiplication $`X \mapsto M X` is the Kronecker
+product $`M \otimes 1` acting on their vectors. -/
 theorem adelicUncurry_mul [Fintype m] [Fintype q] [DecidableEq q] {m' : Type*}
     (M₁ : Matrix m' m (InfiniteAdeleRing E)) (M₂ : Matrix m' m 𝔸ᶠ[E])
     (X : Matrix m q (InfiniteAdeleRing E) × Matrix m q 𝔸ᶠ[E]) :

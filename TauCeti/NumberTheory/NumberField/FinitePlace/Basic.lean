@@ -16,6 +16,9 @@ import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite places of number fields
@@ -23,64 +26,83 @@ import TauCeti.RingTheory.RootsOfUnity.Basic
 This file records general facts about the finite places of a number field.
 
 The nonzero values of a finite place are exactly the integer powers of its prime norm
-(`apply_eq_absNorm_zpow`, `exists_ne_zero_apply_eq_absNorm_zpow`), using Mathlib's
-`HeightOneSpectrum.valuation_surjective` for attainment.
+({forward (full := NumberField.FinitePlace.apply_eq_absNorm_zpow)}`apply_eq_absNorm_zpow`,
+{forward (full := NumberField.FinitePlace.exists_ne_zero_apply_eq_absNorm_zpow)}`exists_ne_zero_apply_eq_absNorm_zpow`),
+using Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.valuation_surjective)}`HeightOneSpectrum.valuation_surjective`
+for attainment.
 
-The valuation dictionary `FinitePlace.mk_apply_le_one_iff` and
-`FinitePlace.mk_apply_eq_one_iff` compares the finite-place absolute value with the adic valuation.
-These comparisons follow Ralf Stephan's `ArithmeticHeights/SUnit.lean` in
-`rwst/Subspace-Theorems` at `e443c2479e19f7665b31d8e94e2317c8ced1ca06` (Apache 2.0).
-`FinitePlace.mk_apply_le_one_iff_algebraMap_mem` reads integrality in the adic completion instead,
-and `FinitePlace.exists_apply_eq_one_forall_mul_mem_range` clears denominators of a finite
-`v`-integral tuple by a single algebraic integer of `v`-adic absolute value `1`.
+The valuation dictionary
+{forward (full := NumberField.FinitePlace.mk_apply_le_one_iff)}`FinitePlace.mk_apply_le_one_iff` and
+{forward (full := NumberField.FinitePlace.mk_apply_eq_one_iff)}`FinitePlace.mk_apply_eq_one_iff`
+compares the finite-place absolute value with the adic valuation. These comparisons follow Ralf
+Stephan's
+[ArithmeticHeights/SUnit.lean](https://github.com/rwst/Subspace-Theorems/blob/e443c2479e19f7665b31d8e94e2317c8ced1ca06/ArithmeticHeights/SUnit.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems) at commit
+[e443c2479e19f7665b31d8e94e2317c8ced1ca06](https://github.com/rwst/Subspace-Theorems/commit/e443c2479e19f7665b31d8e94e2317c8ced1ca06)
+(Apache 2.0).
+{forward (full := NumberField.FinitePlace.mk_apply_le_one_iff_algebraMap_mem)}`FinitePlace.mk_apply_le_one_iff_algebraMap_mem`
+reads integrality in the adic completion instead, and
+{forward (full := NumberField.FinitePlace.exists_apply_eq_one_forall_mul_mem_range)}`FinitePlace.exists_apply_eq_one_forall_mul_mem_range`
+clears denominators of a finite $`v`-integral tuple by a single algebraic integer of $`v`-adic
+absolute value $`1`.
 
-The file also records that a number field has infinitely many finite places: contraction
-`HeightOneSpectrum (𝓞 K) → HeightOneSpectrum ℤ` is surjective and `HeightOneSpectrum ℤ` corresponds
-to the rational primes. Recording `Infinite` instances for `HeightOneSpectrum (𝓞 K)` (for any
-characteristic-zero field `K`) and `FinitePlace K`—and hence `Nonempty`—lets local-global arguments
-pick a finite place with `Classical.arbitrary` (or `Finset.exists_notMem` outside a finite
-exceptional set) whenever an invariant that is the same at every place must be read off at one
-place.
+The file also records that a number field has infinitely many finite places: contraction from
+{name}`IsDedekindDomain.HeightOneSpectrum` of $`\mathcal{O}_K` to
+{name}`IsDedekindDomain.HeightOneSpectrum` of $`\mathbb{Z}` is surjective and
+{forward_lean (ns := IsDedekindDomain.HeightOneSpectrum)}`HeightOneSpectrum ℤ` corresponds to the
+rational primes. Recording {name}`Infinite` instances for the type
+{name}`IsDedekindDomain.HeightOneSpectrum` of $`\mathcal{O}_K` (for any characteristic-zero field
+$`K`) and the type {name}`NumberField.FinitePlace` of $`K`—and hence {name}`Nonempty`—lets
+local-global arguments pick a finite place with {name}`Classical.arbitrary` (or
+{name}`Finset.exists_notMem` outside a finite exceptional set) whenever an invariant that is the
+same at every place must be read off at one place.
 
 The residue field at a finite place has nonzero cardinality,
-`IsDedekindDomain.HeightOneSpectrum.natCard_quotient_ne_zero`, read off from Mathlib's
-`NumberField.HeightOneSpectrum.one_lt_absNorm`.
+{forward}`IsDedekindDomain.HeightOneSpectrum.natCard_quotient_ne_zero`, read off from Mathlib's
+{name}`NumberField.HeightOneSpectrum.one_lt_absNorm`.
 
-When `K` contains a primitive `n`-th root of unity, the algebra map to the completion induces
-`IsDedekindDomain.HeightOneSpectrum.adicCompletionRootsOfUnityEquiv`, identifying the `n`-th
-roots of unity of `K` with those of the completion.
+When $`K` contains a primitive $`n`-th root of unity, the algebra map to the completion induces
+{forward}`IsDedekindDomain.HeightOneSpectrum.adicCompletionRootsOfUnityEquiv`, identifying the
+$`n`-th roots of unity of $`K` with those of the completion.
 
 Two finite places are equal exactly when their absolute values are equivalent,
-`NumberField.FinitePlace.eq_iff_isEquiv`, and the absolute value of a finite place is nontrivial,
-`NumberField.FinitePlace.isNontrivial`, as Mathlib has for infinite places. For a prime `w` of a
-finite extension over a prime `v`, Mathlib's
-`equivHeightOneSpectrum_symm_apply_algebraMap` shows that on the base, the finite place of `w` is
-the `e * f`-th power of that of `v`.
+{forward}`NumberField.FinitePlace.eq_iff_isEquiv`, and the absolute value of a finite place is
+nontrivial, {forward}`NumberField.FinitePlace.isNontrivial`, as Mathlib has for infinite places. For
+a prime $`w` of a finite extension over a prime $`v`, Mathlib's
+{name (full := NumberField.FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap)}`equivHeightOneSpectrum_symm_apply_algebraMap`
+shows that on the base, the finite place of $`w` is the $`e \cdot f`-th power of that of $`v`.
 
-`NumberField.HeightOneSpectrum.log_adicAbv` reads the logarithm of the `v`-adic absolute value
-as minus the `v`-adic order times `log N(v)`, the form in which valuations enter height estimates.
+{forward}`NumberField.HeightOneSpectrum.log_adicAbv` reads the logarithm of the $`v`-adic absolute
+value as minus the $`v`-adic order times $`\log N(v)`, the form in which valuations enter height
+estimates.
 
-`NumberField.FinitePlace.finprod_comp_mk` reindexes a product over the finite places by the
-height one primes of the ring of integers, and `NumberField.FinitePlace.mk_injective` records that
-distinct primes give distinct places, so that a finite product over primes is one over places.
+{forward}`NumberField.FinitePlace.finprod_comp_mk` reindexes a product over the finite places by the
+height one primes of the ring of integers, and {forward}`NumberField.FinitePlace.mk_injective`
+records that distinct primes give distinct places, so that a finite product over primes is one over
+places.
 
-Finally, `NumberField.FinitePlace.hasFiniteMulSupport_iSup` records that the maximum of the
-finite-place absolute values of the coordinates of a nonzero finite tuple is `1` at all but
-finitely many finite places, and `NumberField.FinitePlace.hasFiniteMulSupport_max_one` and
-`NumberField.FinitePlace.hasFiniteMulSupport_min_one` record the same for the absolute value of an
-element truncated from below or above at `1`.
+Finally, {forward}`NumberField.FinitePlace.hasFiniteMulSupport_iSup` records that the maximum of the
+finite-place absolute values of the coordinates of a nonzero finite tuple is $`1` at all but
+finitely many finite places, and {forward}`NumberField.FinitePlace.hasFiniteMulSupport_max_one` and
+{forward}`NumberField.FinitePlace.hasFiniteMulSupport_min_one` record the same for the absolute
+value of an element truncated from below or above at $`1`.
 
-An algebraic integer is at most `1` at every finite place, `NumberField.FinitePlace.apply_le_one`,
-and `NumberField.FinitePlace.exists_ne_zero_forall_apply_le` produces a nonzero algebraic integer
-which is as small as prescribed at finitely many finite places. Its form
-`NumberField.FinitePlace.exists_ne_zero_forall_mul_apply_le` clears prescribed bounds `R v` at
-those places: `v d * R v ≤ 1`. When a finite place `u` lies outside that finite set,
-`NumberField.FinitePlace.exists_apply_eq_one_forall_apply_le` and
-`NumberField.FinitePlace.exists_apply_eq_one_forall_mul_apply_le` choose `d` to have `u d = 1` as
-well. These follow Ralf Stephan's `DiophantineApproximation/FinitePlaceValues.lean` in
-`rwst/Subspace-Theorems`, snapshot `c26d909dc48cf7fe` (Apache 2.0). Globally,
-`NumberField.FinitePlace.exists_ne_zero_smul_apply_le_one` scales any finite tuple over `K` by a
-nonzero scalar so that its coordinates are at most `1` at every finite place simultaneously.
+An algebraic integer is at most $`1` at every finite place,
+{forward}`NumberField.FinitePlace.apply_le_one`, and
+{forward}`NumberField.FinitePlace.exists_ne_zero_forall_apply_le` produces a nonzero algebraic
+integer which is as small as prescribed at finitely many finite places. Its form
+{forward}`NumberField.FinitePlace.exists_ne_zero_forall_mul_apply_le` clears prescribed bounds
+$`R(v)` at those places: $`v(d) \cdot R(v) \le 1`. When a finite place $`u` lies outside that finite
+set, {forward}`NumberField.FinitePlace.exists_apply_eq_one_forall_apply_le` and
+{forward}`NumberField.FinitePlace.exists_apply_eq_one_forall_mul_apply_le` choose $`d` to have
+$`u(d) = 1` as well. These follow Ralf Stephan's
+[DiophantineApproximation/FinitePlaceValues.lean](https://github.com/rwst/Subspace-Theorems/blob/c26d909dc48cf7fe/DiophantineApproximation/FinitePlaceValues.lean)
+in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+[c26d909dc48cf7fe](https://github.com/rwst/Subspace-Theorems/commit/c26d909dc48cf7fe) (Apache 2.0).
+Globally, {forward}`NumberField.FinitePlace.exists_ne_zero_smul_apply_le_one` scales any finite
+tuple over $`K` by a nonzero scalar so that its coordinates are at most $`1` at every finite place
+simultaneously.
 -/
 
 public section
@@ -106,9 +128,9 @@ end TauCeti
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The residue field at a finite place `w` of a number field is finite and nonempty: its
-cardinality `N(w)` is nonzero, as it exceeds `1`
-(`NumberField.HeightOneSpectrum.one_lt_absNorm`). -/
+/-- The residue field at a finite place {lean}`w` of a number field is finite and nonempty: its
+cardinality $`N(w)` is nonzero, as it exceeds $`1`
+({name}`NumberField.HeightOneSpectrum.one_lt_absNorm`). -/
 theorem natCard_quotient_ne_zero {K : Type*} [Field K] [NumberField K]
     (w : HeightOneSpectrum (𝓞 K)) : Nat.card (𝓞 K ⧸ w.asIdeal) ≠ 0 := by
   rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply]
@@ -117,7 +139,8 @@ theorem natCard_quotient_ne_zero {K : Type*} [Field K] [NumberField K]
 variable {K : Type*} [Field K] [NumberField K] {n : ℕ} [NeZero n] [HasEnoughRootsOfUnity K n]
   (v : HeightOneSpectrum (𝓞 K))
 
-/-- The algebra map identifies the `n`-th roots of unity of `K` with those of its completion. -/
+/-- The algebra map identifies the {lean}`n`-th roots of unity of {lean}`K` with those of its
+completion. -/
 def adicCompletionRootsOfUnityEquiv : rootsOfUnity n K ≃* rootsOfUnity n (v.adicCompletion K) :=
   rootsOfUnityEquivOfPrimitiveRoots (algebraMap K (v.adicCompletion K)).injective
     (HasEnoughRootsOfUnity.primitiveRoots_nonempty K n)
@@ -163,9 +186,9 @@ theorem apply_eq_absNorm_zpow (v : FinitePlace K) {x : K} (hx : x ≠ 0) :
     WithZeroMulInt.toNNReal_neg_apply _ ((v.maximalIdeal.valuation K).ne_zero_iff.mpr hx),
     NNReal.coe_zpow, NNReal.coe_natCast]
 
-/-- The norm of a nonzero element of the `v`-adic completion is the norm of `v` raised to the
-logarithm of its valuation. In particular a uniformizer, of valuation `exp (-1)`, has norm
-`N(v)⁻¹`. -/
+/-- The norm of a nonzero element of the {lean}`v`-adic completion is the norm of {lean}`v` raised
+to the logarithm of its valuation. In particular a uniformizer, of valuation $`\exp (-1)`, has norm
+$`N(v)^{-1}`. -/
 theorem norm_adicCompletion_eq_absNorm_zpow (v : HeightOneSpectrum (𝓞 K))
     {x : v.adicCompletion K} (hx : x ≠ 0) :
     ‖x‖ = (v.asIdeal.absNorm : ℝ) ^ WithZero.log (Valued.v x) := by
@@ -204,32 +227,33 @@ theorem mk_apply_eq_one_iff (v : HeightOneSpectrum (𝓞 K)) (x : K) :
   exact WithZeroMulInt.toNNReal_eq_one_iff _ (HeightOneSpectrum.absNorm_ne_zero v)
     (HeightOneSpectrum.one_lt_absNorm_nnreal v).ne'
 
-/-- The norm on the adic completion `K_v` of an element of `K` is its absolute value at the finite
-place `v`. -/
+/-- The norm on the adic completion $`K_v` of an element of {lean}`K` is its absolute value at the
+finite place {lean}`v`. -/
 @[simp]
 theorem norm_algebraMap_adicCompletion (v : HeightOneSpectrum (𝓞 K)) (x : K) :
     ‖algebraMap K (v.adicCompletion K) x‖ = mk v x := by
   simp [mk_apply, embedding_apply, HeightOneSpectrum.algebraMap_adicCompletion]
 
-/-- The norm on the adic completion `K_v` of an element of `K` is its `v`-adic absolute value. -/
+/-- The norm on the adic completion $`K_v` of an element of {lean}`K` is its {lean}`v`-adic absolute
+value. -/
 theorem norm_algebraMap_adicCompletion_eq_adicAbv (v : HeightOneSpectrum (𝓞 K)) (x : K) :
     ‖algebraMap K (v.adicCompletion K) x‖ = NumberField.HeightOneSpectrum.adicAbv K v x := by
   rw [norm_algebraMap_adicCompletion, mk_apply, norm_embedding]
 
-/-- An algebraic integer has absolute value `1` at a prime iff it lies outside that prime. -/
+/-- An algebraic integer has absolute value $`1` at a prime iff it lies outside that prime. -/
 theorem mk_apply_coe_eq_one_iff (v : HeightOneSpectrum (𝓞 K)) (x : 𝓞 K) :
     mk v (x : K) = 1 ↔ x ∉ v.asIdeal := by
   rw [mk_apply, RingOfIntegers.coe_eq_algebraMap, norm_eq_one_iff_notMem]
 
-/-- An algebraic integer has absolute value less than `1` at a prime iff it lies in that prime. -/
+/-- An algebraic integer has absolute value less than $`1` at a prime iff it lies in that prime. -/
 theorem mk_apply_coe_lt_one_iff (v : HeightOneSpectrum (𝓞 K)) (x : 𝓞 K) :
     mk v (x : K) < 1 ↔ x ∈ v.asIdeal := by
   rw [mk_apply, RingOfIntegers.coe_eq_algebraMap, norm_lt_one_iff_mem]
 
-/-- **Clearing denominators away from a finite place.** If every coordinate of a finite tuple
-`u : ι → K` lies in the unit ball of `v`, some `d ∈ 𝓞 K` outside `v.maximalIdeal` (so with
-`v d = 1`) clears all denominators simultaneously so that `(d : K) * u j` lies in `𝓞 K` for every
-`j`. -/
+/-- *Clearing denominators away from a finite place.* If every coordinate of a finite tuple
+$`u : \iota \to K` lies in the unit ball of {lean}`v`, some $`d \in \mathcal{O} K` outside
+{lean}`v.maximalIdeal` (so with $`v(d) = 1`) clears all denominators simultaneously so that
+$`(d : K) \cdot u(j)` lies in {lean}`𝓞 K` for every $`j`. -/
 theorem exists_apply_eq_one_forall_mul_mem_range {ι : Type*} [Finite ι] (v : FinitePlace K)
     {u : ι → K} (hu : ∀ j, v (u j) ≤ 1) :
     ∃ d : 𝓞 K, v (d : K) = 1 ∧ ∀ j, (d : K) * u j ∈ Set.range (algebraMap (𝓞 K) K) := by
@@ -258,7 +282,9 @@ theorem exists_apply_eq_one_forall_mul_mem_range {ι : Type*} [Finite ι] (v : F
       _ = ((D : 𝓞 K) : K) * u j := by rw [hD_split]; ring
 
 /-- Two finite places of a number field are equal if and only if their absolute values are
-equivalent. This is the finite counterpart of Mathlib's `InfinitePlace.eq_iff_isEquiv`. -/
+equivalent. This is the finite counterpart of Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic")}`NumberField.InfinitePlace.eq_iff_isEquiv`.
+-/
 theorem eq_iff_isEquiv {w v : FinitePlace K} : w = v ↔ w.val.IsEquiv v.val := by
   refine ⟨fun h ↦ h ▸ .rfl, fun h ↦ ?_⟩
   rw [← maximalIdeal_inj]
@@ -267,9 +293,10 @@ theorem eq_iff_isEquiv {w v : FinitePlace K} : w = v ↔ w.val.IsEquiv v.val := 
     mk_maximalIdeal, mk_maximalIdeal]
   exact h.lt_one_iff
 
-/-- The absolute value of a finite place of a number field is nontrivial: it is less than `1` at
+/-- The absolute value of a finite place of a number field is nontrivial: it is less than $`1` at
 the nonzero elements of its prime. This is the finite counterpart of Mathlib's
-`InfinitePlace.isNontrivial`. -/
+{name (scope := "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic")}`NumberField.InfinitePlace.isNontrivial`.
+-/
 theorem isNontrivial (w : FinitePlace K) : w.val.IsNontrivial := by
   obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (maximalIdeal w).ne_bot
   refine ⟨(a : K), RingOfIntegers.coe_ne_zero_iff.2 ha0, fun h ↦ ?_⟩
@@ -288,7 +315,7 @@ theorem finprod_comp_mk {M : Type*} [CommMonoid M] (f : FinitePlace K → M) :
   finprod_comp_equiv equivHeightOneSpectrum.symm
 
 /-- For a nonzero tuple over a number field, the maximum of the finite-place absolute values of
-its coordinates is `1` at all but finitely many finite places. -/
+its coordinates is $`1` at all but finitely many finite places. -/
 -- This proof adapts the private `Height.hasFiniteMulSupport_iSup_nonarchAbsVal` from Mathlib.
 theorem hasFiniteMulSupport_iSup {ι : Type*} [Finite ι] {y : ι → K} (hy : y ≠ 0) :
     (fun v : FinitePlace K ↦ ⨆ i, v (y i)).HasFiniteMulSupport := by
@@ -296,8 +323,8 @@ theorem hasFiniteMulSupport_iSup {ι : Type*} [Finite ι] {y : ι → K} (hy : y
   simp_rw [Finite.iSup_eq_iSup_subtype hy]
   exact .iSup fun i ↦ FinitePlace.hasFiniteMulSupport i.property
 
-/-- Truncating the finite places of `x` from below keeps finite multiplicative support. For
-`x = 0` the family is constantly `1`. -/
+/-- Truncating the finite places of {lean}`x` from below keeps finite multiplicative support. For
+$`x = 0` the family is constantly $`1`. -/
 theorem hasFiniteMulSupport_max_one (x : K) :
     Function.HasFiniteMulSupport fun v : FinitePlace K ↦ max (v x) 1 := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -305,18 +332,18 @@ theorem hasFiniteMulSupport_max_one (x : K) :
   · exact Function.HasFiniteMulSupport.fun_comp (FinitePlace.hasFiniteMulSupport hx)
       (g := fun t ↦ max t 1) (max_self 1)
 
-/-- Truncating the finite places of a nonzero `x` from above keeps finite multiplicative
+/-- Truncating the finite places of a nonzero {lean}`x` from above keeps finite multiplicative
 support. -/
 theorem hasFiniteMulSupport_min_one {x : K} (hx : x ≠ 0) :
     Function.HasFiniteMulSupport fun v : FinitePlace K ↦ min 1 (v x) :=
   Function.HasFiniteMulSupport.fun_comp (FinitePlace.hasFiniteMulSupport hx) (min_self 1)
 
-/-- An algebraic integer has absolute value at most `1` at every finite place. -/
+/-- An algebraic integer has absolute value at most $`1` at every finite place. -/
 theorem apply_le_one (v : FinitePlace K) (x : 𝓞 K) : v (x : K) ≤ 1 :=
   norm_embedding_eq v x ▸ norm_le_one K v.maximalIdeal x
 
-/-- Given `p w ∈ 𝔭_w` for each `w ∈ T`, some power of `∏ w ∈ T.attach, p w` has absolute value at
-most `ε v` at every `v ∈ T`. -/
+/-- Given $`p w \in \mathfrak{p}_w` for each $`w \in T`, some power of {lean}`∏ w ∈ T.attach, p w`
+has absolute value at most $`\varepsilon v` at every $`v \in T`. -/
 private theorem exists_pow_prod_forall_apply_le {T : Finset (FinitePlace K)}
     (p : {w // w ∈ T} → 𝓞 K) (hp : ∀ w, p w ∈ w.val.maximalIdeal.asIdeal)
     {ε : FinitePlace K → ℝ} (hε : ∀ v ∈ T, 0 < ε v) :
@@ -345,15 +372,16 @@ theorem exists_ne_zero_forall_apply_le (T : Finset (FinitePlace K)) {ε : Finite
     pow_ne_zero m (Finset.prod_ne_zero_iff.2 fun w _ ↦ hp0 w), hm⟩
 
 /-- Some nonzero algebraic integer clears prescribed nonnegative bounds at every place of a finite
-set of finite places: `v d * R v ≤ 1` there. -/
+set of finite places: $`v(d) \cdot R(v) \le 1` there. -/
 theorem exists_ne_zero_forall_mul_apply_le (T : Finset (FinitePlace K)) {R : FinitePlace K → ℝ}
     (hR : ∀ v ∈ T, 0 ≤ R v) : ∃ d : 𝓞 K, d ≠ 0 ∧ ∀ v ∈ T, v (d : K) * R v ≤ 1 := by
   obtain ⟨d, hd0, hd⟩ := exists_ne_zero_forall_apply_le T (ε := fun v ↦ (1 + R v)⁻¹)
     fun v hv ↦ by have := hR v hv; positivity
   exact ⟨d, hd0, fun v hv ↦ TauCeti.mul_le_one_of_le_inv_one_add (hR v hv) (hd v hv)⟩
 
-/-- Given a finite place `u` outside a finite set `T` of finite places, some algebraic integer has
-absolute value `1` at `u` and is as small as prescribed at every place of `T`. -/
+/-- Given a finite place {lean}`u` outside a finite set {lean}`T` of finite places, some algebraic
+integer has absolute value $`1` at {lean}`u` and is as small as prescribed at every place of
+{lean}`T`. -/
 theorem exists_apply_eq_one_forall_apply_le (u : FinitePlace K) {T : Finset (FinitePlace K)}
     (hu : u ∉ T) {ε : FinitePlace K → ℝ} (hε : ∀ v ∈ T, 0 < ε v) :
     ∃ d : 𝓞 K, u (d : K) = 1 ∧ ∀ v ∈ T, v (d : K) ≤ ε v := by
@@ -376,9 +404,9 @@ theorem exists_apply_eq_one_forall_apply_le (u : FinitePlace K) {T : Finset (Fin
     exact hp_notMem w
   exact ⟨(∏ w ∈ T.attach, p w) ^ m, hut, hm⟩
 
-/-- Given a finite place `u` outside a finite set `T` of finite places, some algebraic integer has
-absolute value `1` at `u` and clears prescribed nonnegative bounds `R v` at every place of `T`:
-`v d * R v ≤ 1` there. -/
+/-- Given a finite place {lean}`u` outside a finite set {lean}`T` of finite places, some algebraic
+integer has absolute value $`1` at {lean}`u` and clears prescribed nonnegative bounds $`R(v)` at
+every place of {lean}`T`: $`v(d) \cdot R(v) \le 1` there. -/
 theorem exists_apply_eq_one_forall_mul_apply_le (u : FinitePlace K) {T : Finset (FinitePlace K)}
     (hu : u ∉ T) {R : FinitePlace K → ℝ} (hR : ∀ v ∈ T, 0 ≤ R v) :
     ∃ d : 𝓞 K, u (d : K) = 1 ∧ ∀ v ∈ T, v (d : K) * R v ≤ 1 := by
@@ -387,7 +415,7 @@ theorem exists_apply_eq_one_forall_mul_apply_le (u : FinitePlace K) {T : Finset 
   exact ⟨d, hdu, fun v hv ↦ TauCeti.mul_le_one_of_le_inv_one_add (hR v hv) (hd v hv)⟩
 
 /-- Every finite tuple over a number field has a nonzero scalar multiple whose coordinates have
-absolute value at most `1` at every finite place. -/
+absolute value at most $`1` at every finite place. -/
 theorem exists_ne_zero_smul_apply_le_one {ι : Type*} [Finite ι] (x : ι → K) :
     ∃ d : K, d ≠ 0 ∧ ∀ (v : FinitePlace K) (i : ι), v ((d • x) i) ≤ 1 := by
   obtain ⟨⟨b, hb⟩, hbx⟩ :=
@@ -404,9 +432,10 @@ namespace NumberField.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The logarithm of the `v`-adic absolute value of `x` is `-ord_v(x)` times the logarithm of the
-norm of `v`, where `ord_v(x) = -WithZero.log (v.valuation K x)` is the `v`-adic order of `x`.
-Both sides vanish at `x = 0`. -/
+/-- The logarithm of the {lean}`v`-adic absolute value of {lean}`x` is $`-\operatorname{ord}_v(x)`
+times the logarithm of the norm of {lean}`v`, where $`\operatorname{ord}_v(x)`, defined as
+{lean}`-WithZero.log (v.valuation K x)`, is the {lean}`v`-adic order of {lean}`x`. Both sides vanish
+at $`x = 0`. -/
 theorem log_adicAbv (v : HeightOneSpectrum (𝓞 K)) (x : K) :
     Real.log (adicAbv K v x) =
       WithZero.log (v.valuation K x) * Real.log (Ideal.absNorm v.asIdeal) := by

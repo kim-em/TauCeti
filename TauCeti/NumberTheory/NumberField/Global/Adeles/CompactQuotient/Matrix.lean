@@ -9,14 +9,16 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.RationalMatrices
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactQuotient
 import TauCeti.Topology.Algebra.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # Compactness of the additive adelic matrix quotient
 
-The quotient of the adelic matrices by `TauCeti.GlobalNumberFields.principalMatrixSubgroup`
+The quotient of the adelic matrices by {name}`TauCeti.GlobalNumberFields.principalMatrixSubgroup`
 is compact for any row and column index types.
 So is the quotient of the adelic matrices given by their archimedean and finite components by
-`TauCeti.GlobalNumberFields.principalMatrixProdSubgroup`, the image of the compact set of
-`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`.
+{name}`TauCeti.GlobalNumberFields.principalMatrixProdSubgroup`, the image of the compact set of
+{name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`.
 -/
 
 public section
@@ -37,8 +39,9 @@ instance compactSpace_quotient_principalMatrixSubgroup (m n : Type*) :
   exact Set.mem_add.mpr ⟨M - T.map (algebraMap K 𝔸[K]), subset_closure hT,
     T.map (algebraMap K 𝔸[K]), by simp, sub_add_cancel _ _⟩
 
-/-- **The quotient of the adelic matrices by the matrices over `K` is compact**: it is the image of
-the compact set of `TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`. -/
+/-- *The quotient of the adelic matrices by the matrices over {lean}`K` is compact*: it is the image
+of the compact set of {name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_add_map_mem`.
+-/
 instance compactSpace_quotient_principalMatrixProdSubgroup (ι κ : Type*) :
     CompactSpace ((Matrix ι κ (InfiniteAdeleRing K) × Matrix ι κ 𝔸ᶠ[K]) ⧸
       principalMatrixProdSubgroup K ι κ) := by

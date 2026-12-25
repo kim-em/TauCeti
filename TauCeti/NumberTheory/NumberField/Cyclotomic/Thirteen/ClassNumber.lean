@@ -13,56 +13,67 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The thirteenth cyclotomic field has class number one
 
-Let `K = ℚ(ζ₁₃)`, with integral primitive thirteenth root of unity `θ`. This file proves that
-`𝓞 K = ℤ[θ]` is a principal ideal domain, so that `K` has class number one. The class number
-is an input to the descent along an endomorphism of norm `19` of `J₁(13)` in the Mazur–Tate proof
-that no elliptic curve over `ℚ` has a rational point of order `13`.
+Let $`K = \mathbb{Q}(\zeta_{13})`, with integral primitive thirteenth root of unity $`\theta`. This
+file proves that $`\mathcal{O} K = \mathbb{Z}[\theta]` is a principal ideal domain, so that $`K` has
+class number one. The class number is an input to the descent along an endomorphism of norm $`19` of
+$`J_1(13)` in the Mazur–Tate proof that no elliptic curve over $`\mathbb{Q}` has a rational point of
+order $`13`.
 
-The field has degree `12`, six complex places and discriminant `13 ^ 11`, so its Minkowski bound
-`(4 / π) ^ 6 · (12! / 12 ^ 12) · √(13 ^ 11) ≈ 306.4` has integral part `306`. Since `K / ℚ` is
-Galois, it suffices to find, for each rational prime `p ≤ 306`, one prime of `𝓞 K` above `p` that
-is either principal or of norm `p ^ f > 306`, where `f` is the order of `p` modulo `13`
-(`isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`).
-The primes of norm at most `306` lie above `13`, `3` (of residue degree `3`, norm `27`) and the
-split primes `53`, `79`, `131` and `157`, and each has an explicit generator:
+The field has degree $`12`, six complex places and discriminant $`13^{11}`, so its Minkowski bound
+$`(4 / \pi)^6 \cdot (12! / 12^{12}) \cdot \sqrt{13^{11}} \approx 306.4` has integral part $`306`.
+Since $`K / \mathbb{Q}` is Galois, it suffices to find, for each rational prime $`p \le 306`, one
+prime of $`\mathcal{O} K` above $`p` that is either principal or of norm $`p^f > 306`, where $`f` is
+the order of $`p` modulo $`13`
+({name (full := NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc)}`isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`).
+The primes of norm at most $`306` lie above $`13`, $`3` (of residue degree $`3`, norm $`27`) and the
+split primes $`53`, $`79`, $`131` and $`157`, and each has an explicit generator:
 
+```table
 | prime above | generator | norm |
 | --- | --- | ---: |
-| `13` | `θ - 1` | `13` |
-| `3` | `1 + θ - θ ^ 3` | `27` |
-| `53` | `1 - θ + θ ^ 3` | `53` |
-| `79` | `1 - θ - θ ^ 4` | `79` |
-| `131` | `1 - θ - θ ^ 3` | `131` |
-| `157` | `1 - θ + θ ^ 2 + θ ^ 4` | `157` |
+| $`13` | $`\theta - 1` | $`13` |
+| $`3` | $`1 + \theta - \theta^3` | $`27` |
+| $`53` | $`1 - \theta + \theta^3` | $`53` |
+| $`79` | $`1 - \theta - \theta^4` | $`79` |
+| $`131` | $`1 - \theta - \theta^3` | $`131` |
+| $`157` | $`1 - \theta + \theta^2 + \theta^4` | $`157` |
+```
 
-Above a split prime `p` the prime `(p, θ - a)`, for a root `a` of `Φ₁₃` modulo `p`, is shown to
-equal the ideal of the generator `g(θ)` by exhibiting `g(θ)` as a divisor of `p` and of `θ - a`.
-Above `3` the prime is `(3, θ ^ 3 - θ - 1)`, from the irreducible factor `X ^ 3 - X - 1` of `Φ₁₃`
-modulo `3`, and `1 + θ - θ ^ 3` divides `3`.
+Above a split prime $`p` the prime $`(p, \theta - a)`, for a root $`a` of $`\Phi_{13}` modulo $`p`,
+is shown to equal the ideal of the generator $`g(\theta)` by exhibiting $`g(\theta)` as a divisor of
+$`p` and of $`\theta - a`. Above $`3` the prime is $`(3, \theta^3 - \theta - 1)`, from the
+irreducible factor $`X^3 - X - 1` of $`\Phi_{13}` modulo $`3`, and $`1 + \theta - \theta^3` divides
+$`3`.
 
 ## Main results
 
-* `TauCeti.IsCyclotomicExtension.Rat.floor_minkowskiNormBound_thirteen`: the integral part of the
-  Minkowski bound of `ℚ(ζ₁₃)` is `306`.
-* `TauCeti.IsCyclotomicExtension.Rat.thirteen_pid`: the ring of integers of `ℚ(ζ₁₃)` is a
-  principal ideal domain.
-* `TauCeti.classNumber_cyclotomicField_thirteen`: `CyclotomicField 13 ℚ` has class number one.
+* {forward}`TauCeti.IsCyclotomicExtension.Rat.floor_minkowskiNormBound_thirteen`: the integral part
+  of the Minkowski bound of $`\mathbb{Q}(\zeta_{13})` is $`306`.
+* {forward}`TauCeti.IsCyclotomicExtension.Rat.thirteen_pid`: the ring of integers of
+  $`\mathbb{Q}(\zeta_{13})` is a principal ideal domain.
+* {forward}`TauCeti.classNumber_cyclotomicField_thirteen`: {lean}`CyclotomicField 13 ℚ` has class
+  number one.
 
 ## References
 
-* The proof follows Mathlib's `IsCyclotomicExtension.Rat.eleven_pid` and
-  `IsCyclotomicExtension.Rat.floor_minkowskiNormBound_eleven`
-  (`Mathlib/NumberTheory/NumberField/Cyclotomic/PID.lean`, by Riccardo Brasca), extended by a prime
-  of residue degree three and by four split primes.
-* J. M. Masley and H. L. Montgomery, *Cyclotomic fields with unique factorization*, J. Reine
+* The proof follows Mathlib's
+  {name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.PID")}`IsCyclotomicExtension.Rat.eleven_pid`
+  and
+  {name (scope := "Mathlib.NumberTheory.NumberField.Cyclotomic.PID")}`IsCyclotomicExtension.Rat.floor_minkowskiNormBound_eleven`
+  ({module -checked}`Mathlib.NumberTheory.NumberField.Cyclotomic.PID`, by Riccardo Brasca), extended
+  by a prime of residue degree three and by four split primes.
+* J. M. Masley and H. L. Montgomery, _Cyclotomic fields with unique factorization_, J. Reine
   Angew. Math. 286/287 (1976), 248–256.
-* B. Mazur and J. Tate, *Points of order 13 on elliptic curves*, Invent. Math. 22 (1973), 41–49,
+* B. Mazur and J. Tate, _Points of order 13 on elliptic curves_, Invent. Math. 22 (1973), 41–49,
   §4.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Chapter 11.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, 2nd ed., Chapter 11.
 -/
 
 public section
@@ -76,7 +87,7 @@ variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {13} ℚ K
 
 local instance : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 
-/-- The integral part of the Minkowski bound of `ℚ(ζ₁₃)` is `306`. -/
+/-- The integral part of the Minkowski bound of $`\mathbb{Q}(\zeta_{13})` is $`306`. -/
 theorem floor_minkowskiNormBound_thirteen : ⌊minkowskiNormBound K⌋₊ = 306 := by
   have hπ : π ∈ Set.Ioo 3.1415 3.1416 := ⟨pi_gt_d4, pi_lt_d4⟩
   rw [minkowskiNormBound, Nat.floor_eq_iff (by positivity), discr_prime 13, finrank 13,
@@ -92,8 +103,8 @@ theorem floor_minkowskiNormBound_thirteen : ⌊minkowskiNormBound K⌋₊ = 306 
           ≤ (4 / 3.1415) ^ 6 * (1925 / 35831808 * 1338716) := by gcongr; exact hπ.1.le
       _ < 307 := by norm_num
 
-/-- For every prime `p` other than `3`, `13`, `53`, `79`, `131` and `157`, the order `f` of `p`
-modulo `13` is large enough that `306 < p ^ f`. -/
+/-- For every prime {lean}`p` other than $`3`, $`13`, $`53`, $`79`, $`131` and $`157`, the order
+$`f` of {lean}`p` modulo $`13` is large enough that $`306 < p^f`. -/
 private lemma lt_pow_orderOf_thirteen {p : ℕ} (hp : p.Prime) (h3 : p ≠ 3) (h13 : p ≠ 13)
     (h53 : p ≠ 53) (h79 : p ≠ 79) (h131 : p ≠ 131) (h157 : p ≠ 157) :
     306 < p ^ orderOf (p : ZMod 13) := by
@@ -119,7 +130,8 @@ private lemma lt_pow_orderOf_thirteen {p : ℕ} (hp : p.Prime) (h3 : p ≠ 3) (h
     calc 306 < p ^ 2 := by nlinarith
       _ ≤ p ^ orderOf (p : ZMod 13) := Nat.pow_le_pow_right hp.pos (by omega)
 
-/-- The integral primitive thirteenth root of unity `θ` satisfies `1 + θ + ⋯ + θ ^ 12 = 0`. -/
+/-- The integral primitive thirteenth root of unity $`\theta` satisfies
+$`1 + \theta + \cdots + \theta^{12} = 0`. -/
 private lemma sum_pow_toInteger_thirteen :
     letI θ := (zeta_spec 13 ℚ K).toInteger
     1 + θ + θ ^ 2 + θ ^ 3 + θ ^ 4 + θ ^ 5 + θ ^ 6 + θ ^ 7 + θ ^ 8 + θ ^ 9 + θ ^ 10 + θ ^ 11 +
@@ -127,10 +139,11 @@ private lemma sum_pow_toInteger_thirteen :
   simpa [Finset.sum_range_succ] using
     (zeta_spec 13 ℚ K).toInteger_isPrimitiveRoot.geom_sum_eq_zero (by norm_num)
 
-/-- Let `θ` be the integral primitive thirteenth root of unity, `p` a prime and `a` an integer
-that is a primitive thirteenth root of unity modulo `p`. If `p ∣ g(a)` and `g(θ)` divides both
-`p` and `θ - a`, then `span {p, θ - a}` is a prime of `𝓞 K` over `p`, and it is generated by
-`g(θ)`. -/
+/-- Let $`\theta` be the integral primitive thirteenth root of unity, {lean}`p` a prime and
+{lean}`a` an integer that is a primitive thirteenth root of unity modulo {lean}`p`. If
+$`p \mid g(a)` and $`g(\theta)` divides both {lean}`p` and $`\theta - a`, then
+$`\operatorname{span}\{p, \theta - a\}` is a prime of {lean}`𝓞 K` over {lean}`p`, and it is
+generated by $`g(\theta)`. -/
 private lemma exists_mem_primesOver_isPrincipal_of_dvd {p : ℕ} [Fact p.Prime] {a : ℤ}
     (ha : IsPrimitiveRoot (a : ZMod p) 13) {g : ℤ[X]} (hga : (p : ℤ) ∣ g.eval a)
     (hgp : aeval (zeta_spec 13 ℚ K).toInteger g ∣ (p : 𝓞 K))
@@ -148,7 +161,7 @@ private lemma exists_mem_primesOver_isPrincipal_of_dvd {p : ℕ} [Fact p.Prime] 
   exact le_antisymm (span_le.mpr (Set.pair_subset (mem_span_singleton.mpr hgp)
     (mem_span_singleton.mpr hgθ))) ((span_singleton_le_iff_mem _).mpr hmem)
 
-/-- The prime `53` has a principal prime above it, generated by `1 - θ + θ ^ 3`. -/
+/-- The prime $`53` has a principal prime above it, generated by $`1 - \theta + \theta^3`. -/
 private lemma exists_mem_primesOver_isPrincipal_fiftythree :
     ∃ P ∈ primesOver (span {((53 : ℕ) : ℤ)}) (𝓞 K), Submodule.IsPrincipal P := by
   have ha : IsPrimitiveRoot ((16 : ℤ) : ZMod 53) 13 :=
@@ -166,7 +179,7 @@ private lemma exists_mem_primesOver_isPrincipal_fiftythree :
   · simp only [map_add, map_sub, map_one, map_pow, aeval_X]
     grind
 
-/-- The prime `79` has a principal prime above it, generated by `1 - θ - θ ^ 4`. -/
+/-- The prime $`79` has a principal prime above it, generated by $`1 - \theta - \theta^4`. -/
 private lemma exists_mem_primesOver_isPrincipal_seventynine :
     ∃ P ∈ primesOver (span {((79 : ℕ) : ℤ)}) (𝓞 K), Submodule.IsPrincipal P := by
   have ha : IsPrimitiveRoot ((-17 : ℤ) : ZMod 79) 13 :=
@@ -184,7 +197,7 @@ private lemma exists_mem_primesOver_isPrincipal_seventynine :
   · simp only [map_sub, map_one, map_pow, aeval_X]
     grind
 
-/-- The prime `131` has a principal prime above it, generated by `1 - θ - θ ^ 3`. -/
+/-- The prime $`131` has a principal prime above it, generated by $`1 - \theta - \theta^3`. -/
 private lemma exists_mem_primesOver_isPrincipal_onehundredthirtyone :
     ∃ P ∈ primesOver (span {((131 : ℕ) : ℤ)}) (𝓞 K), Submodule.IsPrincipal P := by
   have ha : IsPrimitiveRoot ((-51 : ℤ) : ZMod 131) 13 :=
@@ -202,7 +215,8 @@ private lemma exists_mem_primesOver_isPrincipal_onehundredthirtyone :
   · simp only [map_sub, map_one, map_pow, aeval_X]
     grind
 
-/-- The prime `157` has a principal prime above it, generated by `1 - θ + θ ^ 2 + θ ^ 4`. -/
+/-- The prime $`157` has a principal prime above it, generated by
+$`1 - \theta + \theta^2 + \theta^4`. -/
 private lemma exists_mem_primesOver_isPrincipal_onehundredfiftyseven :
     ∃ P ∈ primesOver (span {((157 : ℕ) : ℤ)}) (𝓞 K), Submodule.IsPrincipal P := by
   have ha : IsPrimitiveRoot ((75 : ℤ) : ZMod 157) 13 :=
@@ -220,8 +234,9 @@ private lemma exists_mem_primesOver_isPrincipal_onehundredfiftyseven :
   · simp only [map_add, map_sub, map_one, map_pow, aeval_X]
     grind
 
-/-- The polynomial `X ^ 3 - X - 1` is irreducible over `𝔽₃` and divides `Φ₁₃`: its roots are
-the elements of `𝔽₂₇` with `x ^ 3 = x + 1`, of norm `1` and hence of order `13`. -/
+/-- The polynomial $`X^3 - X - 1` is irreducible over $`\mathbb{F}_3` and divides $`\Phi_{13}`: its
+roots are the elements of $`\mathbb{F}_{27}` with $`x^3 = x + 1`, of norm $`1` and hence of order
+$`13`. -/
 private lemma mem_monicFactorsMod_three :
     (X ^ 3 - X - 1 : ℤ[X]).map (Int.castRingHom (ZMod 3)) ∈
       monicFactorsMod (zeta_spec 13 ℚ K).toInteger 3 := by
@@ -239,8 +254,8 @@ private lemma mem_monicFactorsMod_three :
     simp only [Finset.sum_range_succ, Finset.sum_range_zero]
     linear_combination (X ^ 5 + X ^ 6 + X ^ 9 + X ^ 10) * h3
 
-/-- The prime `3`, of residue degree `3` in `ℚ(ζ₁₃)`, has a principal prime above it, generated
-by `1 + θ - θ ^ 3`. -/
+/-- The prime $`3`, of residue degree $`3` in $`\mathbb{Q}(\zeta_{13})`, has a principal prime above
+it, generated by $`1 + \theta - \theta^3`. -/
 private lemma exists_mem_primesOver_isPrincipal_three :
     ∃ P ∈ primesOver (span {((3 : ℕ) : ℤ)}) (𝓞 K), Submodule.IsPrincipal P := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -260,7 +275,7 @@ private lemma exists_mem_primesOver_isPrincipal_three :
     (mem_span_singleton.mpr ⟨-1, by ring⟩))) ((span_singleton_le_iff_mem _).mpr ?_)
   exact mem_span_pair.mpr ⟨0, -1, by ring⟩
 
-/-- **The ring of integers of `ℚ(ζ₁₃)` is a principal ideal domain.** -/
+/-- *The ring of integers of $`\mathbb{Q}(\zeta_{13})` is a principal ideal domain.* -/
 theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
   have : IsGalois ℚ K := isGalois {13} ℚ K
   refine isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc
@@ -297,7 +312,7 @@ namespace TauCeti
 
 open NumberField
 
-/-- **The thirteenth cyclotomic field `ℚ(ζ₁₃)` has class number one.** -/
+/-- *The thirteenth cyclotomic field $`\mathbb{Q}(\zeta_{13})` has class number one.* -/
 theorem classNumber_cyclotomicField_thirteen : classNumber (CyclotomicField 13 ℚ) = 1 := by
   have : IsCyclotomicExtension {13} ℚ (CyclotomicField 13 ℚ) :=
     CyclotomicField.isCyclotomicExtension 13 ℚ

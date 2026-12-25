@@ -12,75 +12,92 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Galois
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic Frobenius on roots of unity
 
-Let `K` be a number field, `F` an extension field of `K`, `𝔭` a height-one prime of `𝓞 K`, and
-`Q` an ideal of `𝓞 F` lying over `𝔭`. An *arithmetic Frobenius* at `Q` is a `σ` with
-`σ x ≡ x ^ 𝔑𝔭 (mod Q)` for every `x : 𝓞 F` (Mathlib's `IsArithFrobAt`). This file records what
-such a `σ` does to a root of unity: if `ζ` is an `m`-th root of unity in `F` and `𝔭` does not
-divide `m`, then
+Let $`K` be a number field, $`F` an extension field of $`K`, $`\mathfrak{p}` a height-one prime of
+$`\mathcal{O} K`, and $`Q` an ideal of $`\mathcal{O} F` lying over $`\mathfrak{p}`. An _arithmetic
+Frobenius_ at $`Q` is a $`\sigma` with $`\sigma(x) \equiv x^{\mathfrak{N}\mathfrak{p}} \pmod{Q}` for
+every $`x : \mathcal{O} F` (Mathlib's {name}`IsArithFrobAt`). This file records what such a
+$`\sigma` does to a root of unity: if $`\zeta` is an $`m`-th root of unity in $`F` and
+$`\mathfrak{p}` does not divide $`m`, then
 
-`σ ζ = ζ ^ 𝔑𝔭`.
+$`\sigma \zeta = \zeta^{\mathfrak{N}}\mathfrak{p}`.
 
-Over `ℚ` this reads `ζ_m ↦ ζ_m ^ p`, so the cyclotomic character sends the Frobenius at `p` to
-`p mod m`. The exponent is `𝔑𝔭` itself and not `𝔑𝔭⁻¹`: the inverse describes the *geometric*
-Frobenius, and using it would reverse the arithmetic progression a character reads off.
+Over $`\mathbb{Q}` this reads $`\zeta_m \mapsto \zeta_m^p`, so the cyclotomic character sends the
+Frobenius at $`p` to $`p \bmod m`. The exponent is $`\mathfrak{N}\mathfrak{p}` itself and not
+$`\mathfrak{N}\mathfrak{p}^{-1}`: the inverse describes the _geometric_ Frobenius, and using it
+would reverse the arithmetic progression a character reads off.
 
-Some hypothesis relating `m` to `𝔭` is genuinely necessary rather than an artifact of the proof.
-In the intended setting `F = K(μ_m)`, taking `μ_m ⊆ K` collapses `F` to `K`, making every `σ` the
-identity; the formula would then force `𝔑𝔭 ≡ 1 (mod m)` for every prime. Here the hypothesis is
-`(m : 𝓞 K) ∉ 𝔭.asIdeal`, that is `𝔭 ∤ m`, imposed at the base prime where a caller can check
-it rather than at `Q`.
+Some hypothesis relating $`m` to $`\mathfrak{p}` is genuinely necessary rather than an artifact of
+the proof. In the intended setting $`F = K(\mu_m)`, taking $`\mu_m \subseteq K` collapses $`F` to
+$`K`, making every $`\sigma` the identity; the formula would then force
+$`\mathfrak{N}\mathfrak{p} \equiv 1 \pmod{m}` for every prime. Here the hypothesis is
+$`(m : \mathcal{O} K) \notin \mathfrak{p}` (membership in the ideal of $`\mathfrak{p}`), that is
+$`\mathfrak{p} \nmid m`, imposed at the base prime where a caller can check it rather than at $`Q`.
 
 ## Main results
 
-* `AlgHom.IsArithFrobAt.apply_eq_pow_absNorm_of_pow_eq_one`: an arithmetic Frobenius at an ideal
-  of `𝓞 F` over `𝔭` raises an `m`-th root of unity to the power `𝔑𝔭`, when `𝔭 ∤ m`.
-* `AlgHom.IsArithFrobAt.autToPow_eq_absNorm`: equivalently, the cyclotomic character
-  `IsPrimitiveRoot.autToPow` sends such a Frobenius to `𝔑𝔭 mod m`.
-* `TauCeti.NumberField.isArithFrobAt_iff_galEquivZMod_eq_unitOfCoprime`: over `ℚ`, an
-  automorphism is an arithmetic Frobenius at a prime above `p` exactly when `galEquivZMod`
-  sends it to `p mod n`.
-* `TauCeti.NumberField.galEquivZMod_arithFrobAt_eq_unitOfCoprime`: the corresponding formula
-  for Mathlib's chosen arithmetic Frobenius.
+* {forward}`AlgHom.IsArithFrobAt.apply_eq_pow_absNorm_of_pow_eq_one`: an arithmetic Frobenius at an
+  ideal of $`\mathcal{O} F` over $`\mathfrak{p}` raises an $`m`-th root of unity to the power
+  $`\mathfrak{N}\mathfrak{p}`, when $`\mathfrak{p} \nmid m`.
+* {forward}`AlgHom.IsArithFrobAt.autToPow_eq_absNorm`: equivalently, the cyclotomic character
+  {name}`IsPrimitiveRoot.autToPow` sends such a Frobenius to $`\mathfrak{N}\mathfrak{p} \bmod m`.
+* {forward}`TauCeti.NumberField.isArithFrobAt_iff_galEquivZMod_eq_unitOfCoprime`: over
+  $`\mathbb{Q}`, an automorphism is an arithmetic Frobenius at a prime above $`p` exactly when
+  {name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod` sends it to $`p \bmod n`.
+* {forward}`TauCeti.NumberField.galEquivZMod_arithFrobAt_eq_unitOfCoprime`: the corresponding
+  formula for Mathlib's chosen arithmetic Frobenius.
 
 ## Implementation notes
 
-The statement takes an element `σ` together with `IsArithFrobAt (𝓞 K) σ Q` rather than a chosen
-Frobenius. It therefore applies to every arithmetic Frobenius at `Q`, needs no finiteness of the
-residue ring `𝓞 F ⧸ Q` (which a chosen Frobenius needs in order to exist), and lets a consumer
-supply whichever representative it holds.
+The statement takes an element $`\sigma` together with
+$`\operatorname{IsArithFrobAt}(\mathcal{O} K, \sigma, Q)` rather than a chosen Frobenius. It
+therefore applies to every arithmetic Frobenius at $`Q`, needs no finiteness of the residue ring
+$`\mathcal{O} F / Q` (which a chosen Frobenius needs in order to exist), and lets a consumer supply
+whichever representative it holds.
 
-`ζ` is asked only for `ζ ^ m = 1`, not for `IsPrimitiveRoot ζ m`. Primitivity plays no part: the
-underlying `IsArithFrobAt.apply_of_pow_eq_one` is itself stated for any root of unity, and a
-caller holding `hζ : IsPrimitiveRoot ζ m` passes `hζ.pow_eq_one`. Nor is `[NeZero m]` assumed —
-`hm` already forces `m ≠ 0`, since every ideal contains `0`. Being a root of unity is also what
-makes `ζ` an algebraic integer here (`IsIntegral.of_pow`), so no cyclotomic structure is needed to
-package it into `𝓞 F`.
+$`\zeta` is asked only for $`\zeta^m = 1`, not for $`\operatorname{IsPrimitiveRoot}(\zeta, m)`.
+Primitivity plays no part: the underlying
+{name (full := AlgHom.IsArithFrobAt.apply_of_pow_eq_one)}`IsArithFrobAt.apply_of_pow_eq_one` is
+itself stated for any root of unity, and a caller holding a proof hζ of {name}`IsPrimitiveRoot` for
+$`\zeta` and $`m` passes {name}`IsPrimitiveRoot.pow_eq_one` applied to hζ. Nor is an instance
+{name}`NeZero` for $`m` assumed — the hypothesis $`\mathfrak{p} \nmid m` already forces $`m \ne 0`,
+since every ideal contains $`0`. Being a root of unity is also what makes $`\zeta` an algebraic
+integer here ({name}`IsIntegral.of_pow`), so no cyclotomic structure is needed to package it into
+$`\mathcal{O} F`.
 
-The statement uses the monoid-action `IsArithFrobAt`, whose head symbol unfolds to
-`AlgHom.IsArithFrobAt`; the theorem lives in that namespace so a caller can write
-`hσ.apply_eq_pow_absNorm_of_pow_eq_one`, matching Mathlib's own `apply_of_pow_eq_one`. Inside
-that namespace the bare name `IsArithFrobAt` would resolve to the two-argument `AlgHom` form,
-so the hypothesis names the monoid-action abbrev as `_root_.IsArithFrobAt`.
+The statement uses the monoid-action {name}`IsArithFrobAt`, whose head symbol unfolds to
+{name}`AlgHom.IsArithFrobAt`; the theorem lives in that namespace so a caller can write
+{forward}`AlgHom.IsArithFrobAt.apply_eq_pow_absNorm_of_pow_eq_one` as a dot-notation call on hσ,
+matching Mathlib's own
+{name (full := AlgHom.IsArithFrobAt.apply_of_pow_eq_one)}`apply_of_pow_eq_one`. Inside that
+namespace the bare name {name}`IsArithFrobAt` would resolve to the two-argument {name}`AlgHom` form,
+so the hypothesis names the monoid-action abbrev as {name}`_root_.IsArithFrobAt`.
 
-There is likewise no cyclotomic hypothesis on `F / K`. `IsCyclotomicExtension {m} K F` is the
-ambient setting in which the result gets used, but the proof never looks at it, so assuming it
-would leave an unused hypothesis on the statement. For the same reason `F` is not assumed to be a
-number field: only `K` has to be one, so that `𝔭` has an absolute norm. And `Q`, which in use is a
-prime above `𝔭`, is only required to lie over it: `IsArithFrobAt` reads as a congruence modulo `Q`
-for any ideal, and nothing below needs `Q` to be prime.
+There is likewise no cyclotomic hypothesis on $`F / K`. {name}`IsCyclotomicExtension` for $`\{m\}`,
+$`K` and $`F` is the ambient setting in which the result gets used, but the proof never looks at it,
+so assuming it would leave an unused hypothesis on the statement. For the same reason $`F` is not
+assumed to be a number field: only $`K` has to be one, so that $`\mathfrak{p}` has an absolute norm.
+And $`Q`, which in use is a prime above $`\mathfrak{p}`, is only required to lie over it:
+{name}`IsArithFrobAt` reads as a congruence modulo $`Q` for any ideal, and nothing below needs $`Q`
+to be prime.
 
 ## References
 
-Adapted from `cyclotomic_frobenius_acts_as_norm_power` in
-`CebotarevDensity/CyclotomicNormResidue.lean` of
+Adapted from the source's lemma that a cyclotomic Frobenius acts as a norm power in
+[CebotarevDensity/CyclotomicNormResidue.lean][CyclotomicNormResidue] of
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0,
-Birkbeck--Brasca) at commit `8575c9df1ae0a61120ab5c964c7911414254bec7`, where the result is stated
-over a source-local unramifiedness predicate and a chosen Frobenius. The mathematics is Sharifi,
-*Algebraic Number Theory*, Proposition 7.2.1 step (i), p. 142.
+Birkbeck--Brasca) at commit [8575c9df1ae0a61120ab5c964c7911414254bec7][chebotarevdensity-8575c9d],
+where the result is stated over a source-local unramifiedness predicate and a chosen Frobenius. The
+mathematics is Sharifi, _Algebraic Number Theory_, Proposition 7.2.1 step (i), p. 142.
+
+[CyclotomicNormResidue]: https://github.com/CBirkbeck/chebotarev-density/blob/8575c9df1ae0a61120ab5c964c7911414254bec7/CebotarevDensity/CyclotomicNormResidue.lean
+[chebotarevdensity-8575c9d]: https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7
 -/
 
 public section
@@ -95,8 +112,8 @@ open NumberField
 
 variable {K F : Type*} [Field K] [NumberField K] [Field F] [Algebra K F]
 
-/-- An arithmetic Frobenius raises an `m`th root of unity to the absolute norm of the contraction
-of `Q` to the base, provided `m` avoids `Q`. -/
+/-- An arithmetic Frobenius raises an {lean}`m`th root of unity to the absolute norm of the
+contraction of {lean}`Q` to the base, provided {lean}`m` avoids {lean}`Q`. -/
 theorem apply_eq_pow_absNorm_under_of_pow_eq_one {m : ℕ} {ζ : F} (hζ : ζ ^ m = 1)
     (Q : Ideal (𝓞 F)) (hm : (m : 𝓞 F) ∉ Q)
     {σ : F ≃ₐ[K] F} (hσ : _root_.IsArithFrobAt (𝓞 K) σ Q) :
@@ -118,13 +135,14 @@ theorem apply_eq_pow_absNorm_under_of_pow_eq_one {m : ℕ} {ζ : F} (hζ : ζ ^ 
   have hmap := congrArg (algebraMap (𝓞 F) F) key
   rwa [map_pow, hval, hact] at hmap
 
-/-- **An arithmetic Frobenius raises a root of unity to the norm of the prime below it.** Let `ζ`
-be an `m`-th root of unity in an extension field `F` of a number field `K`, let `𝔭` be a
-height-one prime of `𝓞 K` not dividing `m`, and let `σ` be an arithmetic Frobenius at an ideal
-`Q` of `𝓞 F` lying over `𝔭`.
-Then `σ ζ = ζ ^ 𝔑𝔭`.
+/-- *An arithmetic Frobenius raises a root of unity to the norm of the prime below it.* Let
+{lean}`ζ` be an {lean}`m`-th root of unity in an extension field {lean}`F` of a number field
+{lean}`K`, let {lean}`𝔭` be a height-one prime of {lean}`𝓞 K` not dividing {lean}`m`, and let
+{lean}`σ` be an arithmetic Frobenius at an ideal {lean}`Q` of {lean}`𝓞 F` lying over {lean}`𝔭`. Then
+$`\sigma \zeta = \zeta^{\mathfrak{N}}\mathfrak{p}`.
 
-The exponent is the absolute norm of `𝔭`, not its inverse: over `ℚ` this is `ζ_m ↦ ζ_m ^ p`. -/
+The exponent is the absolute norm of {lean}`𝔭`, not its inverse: over $`\mathbb{Q}` this is
+$`\zeta_m \mapsto \zeta_m^p`. -/
 theorem apply_eq_pow_absNorm_of_pow_eq_one {m : ℕ} {ζ : F} (hζ : ζ ^ m = 1)
     (𝔭 : HeightOneSpectrum (𝓞 K)) (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal)
     (Q : Ideal (𝓞 F)) [Q.LiesOver 𝔭.asIdeal]
@@ -134,8 +152,8 @@ theorem apply_eq_pow_absNorm_of_pow_eq_one {m : ℕ} {ζ : F} (hζ : ζ ^ m = 1)
     hm ((Ideal.mem_of_liesOver Q 𝔭.asIdeal (m : 𝓞 K)).mpr (by rwa [map_natCast]))
   simpa only [← Q.over_def 𝔭.asIdeal] using hσ.apply_eq_pow_absNorm_under_of_pow_eq_one hζ Q hmQ
 
-/-- Over `ℤ`, arithmetic Frobenius at an ideal lying over `(p)` sends an `m`th root of unity
-to its `p`th power when `p` does not divide `m`. -/
+/-- Over $`\mathbb{Z}`, arithmetic Frobenius at an ideal lying over $`(p)` sends an {lean}`m`th root
+of unity to its {lean}`p`th power when {lean}`p` does not divide {lean}`m`. -/
 theorem apply_eq_pow_of_pow_eq_one_of_liesOver_int {E : Type*} [Field E] [CharZero E]
     {m p : ℕ} {ζ : E} (hζ : ζ ^ m = 1) (hm : ¬ p ∣ m)
     (Q : Ideal (𝓞 E)) [Q.LiesOver (Ideal.span {(p : ℤ)})]
@@ -147,14 +165,15 @@ theorem apply_eq_pow_of_pow_eq_one_of_liesOver_int {E : Type*} [Field E] [CharZe
     Ideal.absNorm_span_singleton]
   simp
 
-/-- **The cyclotomic character of an arithmetic Frobenius is the norm.** Let `ζ` be a primitive
-`m`-th root of unity in an extension field `F` of a number field `K`, let `𝔭` be a height-one
-prime of `𝓞 K` not dividing `m`, and let `σ` be an arithmetic Frobenius at an ideal `Q` of `𝓞 F`
-lying over `𝔭`. Then the cyclotomic character `IsPrimitiveRoot.autToPow` sends `σ` to the residue
-of `𝔑𝔭` modulo `m`.
+/-- *The cyclotomic character of an arithmetic Frobenius is the norm.* Let {lean}`ζ` be a primitive
+{lean}`m`-th root of unity in an extension field {lean}`F` of a number field {lean}`K`, let
+{lean}`𝔭` be a height-one prime of {lean}`𝓞 K` not dividing {lean}`m`, and let {lean}`σ` be an
+arithmetic Frobenius at an ideal {lean}`Q` of {lean}`𝓞 F` lying over {lean}`𝔭`. Then the cyclotomic
+character {name}`IsPrimitiveRoot.autToPow` sends {lean}`σ` to the residue of
+$`\mathfrak{N}\mathfrak{p}` modulo {lean}`m`.
 
-This is `apply_eq_pow_absNorm_of_pow_eq_one` read through the character: over `ℚ` it says that
-the Frobenius at `p` corresponds to `p mod m`, not to its inverse. -/
+This is {name}`apply_eq_pow_absNorm_of_pow_eq_one` read through the character: over $`\mathbb{Q}` it
+says that the Frobenius at $`p` corresponds to $`p \bmod m`, not to its inverse. -/
 theorem autToPow_eq_absNorm {m : ℕ} [NeZero m] {ζ : F} (hζ : IsPrimitiveRoot ζ m)
     (𝔭 : HeightOneSpectrum (𝓞 K)) (hm : (m : 𝓞 K) ∉ 𝔭.asIdeal)
     (Q : Ideal (𝓞 F)) [Q.LiesOver 𝔭.asIdeal]
@@ -205,8 +224,9 @@ namespace IsArithFrobAt
 
 open Ideal NumberField
 
-/-- For a proper ideal over `(p)` with `p` coprime to `n`, an arithmetic Frobenius acts on
-`n`-th roots of unity by the unit `p mod n`. The roots need not generate the extension. -/
+/-- For a proper ideal over $`(p)` with {lean}`p` coprime to {lean}`n`, an arithmetic Frobenius acts
+on {lean}`n`-th roots of unity by the unit $`p \bmod n`. The roots need not generate the extension.
+-/
 theorem autToPow_eq_unitOfCoprime {F : Type*} [Field F] [CharZero F] {p : ℕ}
     {Q : Ideal (𝓞 F)} [Q.LiesOver (Ideal.span {(p : ℤ)})]
     {σ : F ≃ₐ[ℚ] F} (hσ : IsArithFrobAt ℤ σ Q) (hQ : Q ≠ ⊤)
@@ -246,12 +266,13 @@ theorem isArithFrobAt_iff_galEquivZMod_eq_absNorm
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **Cyclotomic Frobenius is the residue class of the rational prime.** In a rational
-cyclotomic extension of conductor `n`, an automorphism is an arithmetic Frobenius at a prime
-above `p`, for `p` coprime to `n`, exactly when `galEquivZMod` sends it to the unit represented
-by `p` modulo `n`.
+/-- *Cyclotomic Frobenius is the residue class of the rational prime.* In a rational cyclotomic
+extension of conductor {lean}`n`, an automorphism is an arithmetic Frobenius at a prime above
+{lean}`p`, for {lean}`p` coprime to {lean}`n`, exactly when
+{name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod` sends it to the unit
+represented by {lean}`p` modulo {lean}`n`.
 
-This is the rational-prime form of `isArithFrobAt_iff_galEquivZMod_eq_absNorm`. -/
+This is the rational-prime form of {name}`isArithFrobAt_iff_galEquivZMod_eq_absNorm`. -/
 theorem isArithFrobAt_iff_galEquivZMod_eq_unitOfCoprime
     (hp : p.Coprime n) (Q : Ideal (𝓞 F)) [Q.IsPrime]
     [Q.LiesOver (Ideal.span {(p : ℤ)})] (σ : F ≃ₐ[ℚ] F) :
@@ -273,8 +294,8 @@ theorem isArithFrobAt_iff_galEquivZMod_eq_unitOfCoprime
   intro h
   exact ((Rat.galEquivZMod n F).injective (h.trans hval.symm)).symm ▸ hτ
 
-/-- Mathlib's chosen arithmetic Frobenius at a prime above `p` in a rational cyclotomic
-extension corresponds to the unit `p mod n`. -/
+/-- Mathlib's chosen arithmetic Frobenius at a prime above {lean}`p` in a rational cyclotomic
+extension corresponds to the unit $`p \bmod n`. -/
 theorem galEquivZMod_arithFrobAt_eq_unitOfCoprime
     [IsGalois ℚ F] (hp : p.Coprime n) (Q : Ideal (𝓞 F)) [Q.IsPrime]
     [Q.LiesOver (Ideal.span {(p : ℤ)})] [Finite (𝓞 F ⧸ Q)] :

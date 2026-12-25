@@ -7,37 +7,40 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
 public import TauCeti.NumberTheory.NumberField.Global.InfinityType.IdentityComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic Hecke characters
 
-A Hecke character is **algebraic** (of Weil type `A₀`) when its archimedean parameters agree
+A Hecke character is *algebraic* (of Weil type $`A_0`) when its archimedean parameters agree
 with those of integer exponents at the complex embeddings on the identity component.  Thus signs
 at real places are deliberately ignored.  In particular every finite-order Hecke character is
 algebraic, including characters with nontrivial real signs.
 
-The unitary norm characters `c ↦ ‖c‖ ^ (it)` provide the basic separation from arbitrary
-continuous Hecke characters.  When `t ≠ 0`, their archimedean modulus exponents are nonzero and
+The unitary norm characters $`c \mapsto \|c\|^{it}` provide the basic separation from arbitrary
+continuous Hecke characters.  When $`t \ne 0`, their archimedean modulus exponents are nonzero and
 purely imaginary, so they are neither algebraic nor of finite order.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic`: Weil's type `A₀` condition.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.normCharacter`: the unitary norm character
-  `c ↦ ‖c‖ ^ (it)`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsAlgebraic`: Weil's type $`A_0` condition.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.normCharacter`: the unitary norm character
+  $`c \mapsto \|c\|^{it}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.isAlgebraic_of_isFiniteOrder`: finite-order Hecke
-  characters are algebraic.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.not_isAlgebraic_normCharacter`: a nontrivial unitary
-  norm character is not algebraic.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.not_isFiniteOrder_normCharacter`: a nontrivial
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isAlgebraic_of_isFiniteOrder`: finite-order
+  Hecke characters are algebraic.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.not_isAlgebraic_normCharacter`: a nontrivial
+  unitary norm character is not algebraic.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.not_isFiniteOrder_normCharacter`: a nontrivial
   unitary norm character does not have finite order.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -54,7 +57,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Algebraicity -/
 
-/-- A Hecke character is **algebraic** (of Weil type `A₀`) when its infinity type agrees with
+/-- A Hecke character is *algebraic* (of Weil type $`A_0`) when its infinity type agrees with
 the continuous infinity type of integer embedding exponents on the identity component.  Real sign
 parities are not constrained. -/
 def IsAlgebraic (χ : HeckeCharacter K) : Prop :=
@@ -122,7 +125,7 @@ theorem IsAlgebraic.pow {χ : HeckeCharacter K} (hχ : χ.IsAlgebraic) (m : ℕ)
   | zero => simp
   | succ m ih => simpa [pow_succ] using ih.mul hχ
 
-/-- **Every finite-order Hecke character is algebraic.** Its infinity type consists only of real
+/-- *Every finite-order Hecke character is algebraic.* Its infinity type consists only of real
 signs, hence agrees with the zero algebraic infinity type on the identity component. -/
 theorem isAlgebraic_of_isFiniteOrder {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder) :
     χ.IsAlgebraic := by
@@ -137,15 +140,15 @@ theorem isAlgebraic_ofRayClassCharacter {m : Modulus K} (e : RayClassCharacter m
 
 /-! ### A nonalgebraic unitary family -/
 
-/-- The **unitary norm character** `c ↦ ‖c‖ ^ (it)` for `t : ℝ`. -/
+/-- The *unitary norm character* $`c \mapsto \|c\|^{it}` for $`t : \mathbb{R}`. -/
 def normCharacter (K : Type*) [Field K] [NumberField K] (t : ℝ) : HeckeCharacter K :=
   normPow K (Complex.I * t)
 
-/-- The unitary norm character is the norm-power character with exponent `it`. -/
+/-- The unitary norm character is the norm-power character with exponent $`it`. -/
 theorem normCharacter_def (t : ℝ) : normCharacter K t = normPow K (Complex.I * t) :=
   (rfl)
 
-/-- The value of the unitary norm character at an idele class is `‖c‖ ^ (it)`. -/
+/-- The value of the unitary norm character at an idele class is $`\|c\|^{it}`. -/
 @[simp]
 theorem normCharacter_apply (t : ℝ)
     (c : IdeleClassGroup (NumberField.RingOfIntegers K) K) :
@@ -172,7 +175,7 @@ theorem normCharacter_neg (t : ℝ) : normCharacter K (-t) = (normCharacter K t)
   push_cast
   rw [mul_neg, normPow_neg]
 
-/-- The infinity type of `c ↦ ‖c‖ ^ (it)` has exponent `it` at real places and `2it` at
+/-- The infinity type of $`c \mapsto \|c\|^{it}` has exponent $`it` at real places and $`2it` at
 complex places, with no sign parity or angular frequency. -/
 theorem infinityType_normCharacter (t : ℝ) :
     (normCharacter K t).infinityType =
@@ -187,7 +190,7 @@ theorem infinityType_normCharacter (t : ℝ) :
 theorem shift_normCharacter (t : ℝ) : (normCharacter K t).shift = 0 := by
   simp [normCharacter_def]
 
-/-- **A nontrivial unitary norm character is not algebraic.** Its nonzero purely imaginary
+/-- *A nontrivial unitary norm character is not algebraic.* Its nonzero purely imaginary
 archimedean exponent cannot be the sum of integer embedding exponents. -/
 theorem not_isAlgebraic_normCharacter {t : ℝ} (ht : t ≠ 0) :
     ¬ (normCharacter K t).IsAlgebraic := by
@@ -213,7 +216,7 @@ theorem not_isAlgebraic_normCharacter {t : ℝ} (ht : t ≠ 0) :
       Complex.zero_im] at him
     exact ht (by linarith)
 
-/-- **A nontrivial unitary norm character does not have finite order.** -/
+/-- *A nontrivial unitary norm character does not have finite order.* -/
 theorem not_isFiniteOrder_normCharacter {t : ℝ} (ht : t ≠ 0) :
     ¬ (normCharacter K t).IsFiniteOrder := by
   rw [normCharacter_def, isFiniteOrder_normPow_iff]

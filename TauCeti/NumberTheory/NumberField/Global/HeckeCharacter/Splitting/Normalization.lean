@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Splitting.Basic
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Infinity types of norm-corrected splitting characters
 
@@ -17,7 +19,7 @@ turns its integral powers into algebraic twists. The formula below tracks the ex
 embeddings of each conjugate pair, as required for algebraic Hecke characters and their avatars.
 At finite places both correction factors are unramified, so the conductor exponents are unchanged.
 
-The normalization is the one in `New.AutChar.HasWeight.toAlgebraic` in
+The normalization is the one in the source's construction New.AutChar.HasWeight.toAlgebraic in
 [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean
@@ -65,9 +67,9 @@ theorem IsSplitting.infinityType_eq (hυ : υ.IsSplitting Φ) :
     simp
 
 open scoped Classical in
-/-- Multiplication by `υ⁻ᵏ |·|^(j−k/2)` subtracts `k` from the algebraic embedding exponents
-on the CM type and adds `j` at every embedding. For a norm-one pullback with exponents
-`e` and `−e`, these become `j + e − k` and `j − e`, respectively. -/
+/-- Multiplication by $`\upsilon^{-k} |\cdot|^{j-k/2}` subtracts {lean}`k` from the algebraic
+embedding exponents on the CM type and adds {lean}`j` at every embedding. For a norm-one pullback
+with exponents $`e` and $`-e`, these become $`j + e - k` and $`j - e`, respectively. -/
 theorem IsSplitting.infinityType_mul_zpow_mul_normPow (hυ : υ.IsSplitting Φ)
     {n : AlgebraicInfinityType E} (hχ : χ.infinityType = n.toContinuous) (j k : ℤ) :
     (χ * υ ^ (-k) * normPow E ((j : ℂ) - (k : ℂ) / 2)).infinityType =
@@ -82,8 +84,8 @@ theorem IsSplitting.infinityType_mul_zpow_mul_normPow (hυ : υ.IsSplitting Φ)
       simp [ComplexEmbedding.conjugate, hw, hc] <;> ring
 
 open scoped Classical in
-/-- The normalized splitting character `υ |·|^{-1/2}` has algebraic infinity type with exponent `0`
-on `Φ` and `-1` on the conjugate embeddings. -/
+/-- The normalized splitting character $`\upsilon |\cdot|^{-1/2}` has algebraic infinity type with
+exponent $`0` on {lean}`Φ` and $`-1` on the conjugate embeddings. -/
 theorem IsSplitting.infinityType_mul_normPow_neg_half (hυ : υ.IsSplitting Φ) :
     (υ * normPow E (-(2⁻¹ : ℂ))).infinityType =
       AlgebraicInfinityType.toContinuous (fun φ ↦ if φ ∈ Φ then 0 else -1) := by

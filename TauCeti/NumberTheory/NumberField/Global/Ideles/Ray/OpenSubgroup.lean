@@ -11,70 +11,77 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every open subgroup of the idele class group contains a ray subgroup
 
-Let `K` be a number field.  The ray subgroups `raySubgroup 𝔪`, indexed by the moduli `𝔪` of `K`,
-are open subgroups of the idele class group `C_K`.  This file proves that they are cofinal among
-all open subgroups: every open subgroup of `C_K` contains `raySubgroup 𝔪` for some modulus `𝔪`.
-Consequently the finite quotients `C_K / raySubgroup 𝔪 ≅ Cl_𝔪` see every open subgroup, which is
-what identifies the continuous finite-order characters of `C_K` with the ray class characters.
+Let $`K` be a number field. The ray subgroups $`\operatorname{raySubgroup}(\mathfrak{m})`, indexed
+by the moduli $`\mathfrak{m}` of $`K`, are open subgroups of the idele class group $`C_K`. This file
+proves that they are cofinal among all open subgroups: every open subgroup of $`C_K` contains
+$`\operatorname{raySubgroup}(\mathfrak{m})` for some modulus $`\mathfrak{m}`. Consequently the
+finite quotients
+$`C_K / \operatorname{raySubgroup}(\mathfrak{m}) \cong \operatorname{Cl}_{\mathfrak{m}}` see every
+open subgroup, which is what identifies the continuous finite-order characters of $`C_K` with the
+ray class characters.
 
-The proof works in the idele group.  An open subgroup `V` of the ideles is a neighbourhood of `1`,
-so it contains all ideles `x` with `x` and `x⁻¹` in a neighbourhood `W` of `1` in the adele ring.
-The finite part of `W` contains a basic congruence neighbourhood: integrality at every finite
-place and a congruence `x_v ≡ 1` to some level `n v` at finitely many places `v`.  The modulus `𝔪`
-with exponent `n v` at those places and every real place in its infinite part therefore has
-`ideleCongruenceSubgroup 𝔪 ≤ V`, once the archimedean components are handled: an open subgroup is
-closed, so `V` contains every connected set of ideles through `1`, hence all ideles concentrated at
-a complex place and all positive ideles concentrated at a real place.  The finite and archimedean
-components of a congruence idele are then separately in `V`.
+The proof works in the idele group. An open subgroup $`V` of the ideles is a neighbourhood of $`1`,
+so it contains all ideles $`x` with $`x` and $`x^{-1}` in a neighbourhood $`W` of $`1` in the adele
+ring. The finite part of $`W` contains a basic congruence neighbourhood: integrality at every finite
+place and a congruence $`x_v \equiv 1` to some level $`n(v)` at finitely many places $`v`. The
+modulus $`\mathfrak{m}` with exponent $`n(v)` at those places and every real place in its infinite
+part therefore has $`\operatorname{ideleCongruenceSubgroup}(\mathfrak{m}) \le V`, once the
+archimedean components are handled: an open subgroup is closed, so $`V` contains every connected set
+of ideles through $`1`, hence all ideles concentrated at a complex place and all positive ideles
+concentrated at a real place. The finite and archimedean components of a congruence idele are then
+separately in $`V`.
 
 Since the ray subgroups and the idele congruence subgroups are themselves open, a subgroup of the
 idele class group or of the idele group is open exactly when it contains one of them.
 
-As the ray subgroups of two moduli generate the ray subgroup of their greatest common divisor,
-the moduli whose ray subgroup lies in a given open subgroup `U` are exactly the multiples of a
-least one, the **conductor** of `U` (`OpenSubgroup.ideleClassConductor`). Applied to the norm
+As the ray subgroups of two moduli generate the ray subgroup of their greatest common divisor, the
+moduli whose ray subgroup lies in a given open subgroup $`U` are exactly the multiples of a least
+one, the *conductor* of $`U` ({forward}`OpenSubgroup.ideleClassConductor`). Applied to the norm
 group of an extension of number fields, it is the conductor of that extension. Its exponent at a
-finite place `v` is read off at `v` alone: it is the least `n` such that `U` contains the ideles
-concentrated at `v` with component in `U(K_v, n)`
-(`OpenSubgroup.exponent_ideleClassConductor_le_iff`).
+finite place $`v` is read off at $`v` alone: it is the least $`n` such that $`U` contains the ideles
+concentrated at $`v` with component in $`U(K_v, n)`
+({forward}`OpenSubgroup.exponent_ideleClassConductor_le_iff`).
 
 ## Main definitions
 
-* `OpenSubgroup.ideleClassConductor`: the least modulus whose ray subgroup lies in an open subgroup
-  of the idele class group.
+* {forward}`OpenSubgroup.ideleClassConductor`: the least modulus whose ray subgroup lies in an open
+  subgroup of the idele class group.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.ofCompletion_mem_of_isOpen`: an open subgroup of the idele group
-  contains every idele concentrated at a complex place and every positive idele concentrated at a
-  real place.
-* `TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_ofFiniteIdele_mem_of_mem_nhds`: every
-  neighbourhood of `1` in the idele group contains the finite parts of the ideles of some idele
-  congruence subgroup.
-* `TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_le_of_isOpen`: every open subgroup
-  of the idele group contains an idele congruence subgroup.
-* `TauCeti.GlobalNumberFields.isOpen_iff_exists_ideleCongruenceSubgroup_le`: a subgroup of the
-  idele group is open exactly when it contains an idele congruence subgroup.
-* `TauCeti.GlobalNumberFields.exists_raySubgroup_le_of_isOpen`: every open subgroup of the idele
-  class group contains a ray subgroup.
-* `TauCeti.GlobalNumberFields.isOpen_iff_exists_raySubgroup_le`: a subgroup of the idele class
-  group is open exactly when it contains a ray subgroup.
-* `OpenSubgroup.ideleClassConductor_dvd_iff`: the conductor of `U` divides `𝔪` exactly when the
-  ray subgroup of `𝔪` lies in `U`.
-* `OpenSubgroup.ideleClassConductor_inf`: the conductor of `U ⊓ V` is the least common multiple of
-  the conductors of `U` and `V`.
-* `OpenSubgroup.exponent_ideleClassConductor_le_iff`: the exponent of a finite place `v` in the
-  conductor of `U` is at most `n` exactly when `U` contains the ideles concentrated at `v` with
-  component in `U(K_v, n)`.
+* {forward}`TauCeti.GlobalNumberFields.ofCompletion_mem_of_isOpen`: an open subgroup of the idele
+  group contains every idele concentrated at a complex place and every positive idele concentrated
+  at a real place.
+* {forward}`TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_ofFiniteIdele_mem_of_mem_nhds`:
+  every neighbourhood of $`1` in the idele group contains the finite parts of the ideles of some
+  idele congruence subgroup.
+* {forward}`TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_le_of_isOpen`: every open
+  subgroup of the idele group contains an idele congruence subgroup.
+* {forward}`TauCeti.GlobalNumberFields.isOpen_iff_exists_ideleCongruenceSubgroup_le`: a subgroup of
+  the idele group is open exactly when it contains an idele congruence subgroup.
+* {forward}`TauCeti.GlobalNumberFields.exists_raySubgroup_le_of_isOpen`: every open subgroup of the
+  idele class group contains a ray subgroup.
+* {forward}`TauCeti.GlobalNumberFields.isOpen_iff_exists_raySubgroup_le`: a subgroup of the idele
+  class group is open exactly when it contains a ray subgroup.
+* {forward}`OpenSubgroup.ideleClassConductor_dvd_iff`: the conductor of $`U` divides $`\mathfrak{m}`
+  exactly when the ray subgroup of $`\mathfrak{m}` lies in $`U`.
+* {forward}`OpenSubgroup.ideleClassConductor_inf`: the conductor of $`U \sqcap V` is the least
+  common multiple of the conductors of $`U` and $`V`.
+* {forward}`OpenSubgroup.exponent_ideleClassConductor_le_iff`: the exponent of a finite place $`v`
+  in the conductor of $`U` is at most $`n` exactly when $`U` contains the ideles concentrated at
+  $`v` with component in $`U(K_v, n)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §17.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §17.
 -/
 
 public section
@@ -91,7 +98,7 @@ section
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R K] [IsFractionRing R K]
 
-/-- **An open subgroup of the idele group contains the archimedean identity component**: it
+/-- *An open subgroup of the idele group contains the archimedean identity component*: it
 contains every idele concentrated at a complex place and every positive idele concentrated at a real
 place.  Membership of an idele in an open subgroup therefore depends on its archimedean components
 only through their signs at the real places. -/
@@ -106,11 +113,11 @@ end
 
 variable [NumberField K]
 
-/-- **The finite parts of an idele congruence subgroup are small.** For every neighbourhood `N` of
-`1` in the idele group there is a modulus `𝔪` such that the finite part of every idele of
-`ideleCongruenceSubgroup 𝔪`, that is, the idele with the same finite components and trivial
-infinite components, lies in `N`.  The infinite components need separate treatment, because the
-congruence subgroup imposes no bound on them. -/
+/-- *The finite parts of an idele congruence subgroup are small.* For every neighbourhood {lean}`N`
+of $`1` in the idele group there is a modulus $`\mathfrak{m}` such that the finite part of every
+idele of $`\operatorname{ideleCongruenceSubgroup}(\mathfrak{m})`, that is, the idele with the same
+finite components and trivial infinite components, lies in {lean}`N`. The infinite components need
+separate treatment, because the congruence subgroup imposes no bound on them. -/
 theorem exists_ideleCongruenceSubgroup_ofFiniteIdele_mem_of_mem_nhds
     {N : Set (IdeleGroup (𝓞 K) K)} (hN : N ∈ 𝓝 1) :
     ∃ 𝔪 : Modulus K, ∀ x ∈ ideleCongruenceSubgroup 𝔪,
@@ -155,9 +162,10 @@ theorem exists_ideleCongruenceSubgroup_ofFiniteIdele_mem_of_mem_nhds
   rw [← map_inv, ← map_inv]
   exact (hfin x⁻¹ ((ideleCongruenceSubgroup 𝔪).inv_mem hx)).2
 
-/-- **Every open subgroup of the idele group contains an idele congruence subgroup.**  The idele
+/-- *Every open subgroup of the idele group contains an idele congruence subgroup.* The idele
 congruence subgroups are therefore cofinal among the open subgroups of the idele group; see
-`isOpen_iff_exists_ideleCongruenceSubgroup_le` for the resulting characterisation of openness. -/
+{forward}`isOpen_iff_exists_ideleCongruenceSubgroup_le` for the resulting characterisation of
+openness. -/
 theorem exists_ideleCongruenceSubgroup_le_of_isOpen (V : Subgroup (IdeleGroup (𝓞 K) K))
     (hV : IsOpen (V : Set (IdeleGroup (𝓞 K) K))) :
     ∃ 𝔪 : Modulus K, ideleCongruenceSubgroup 𝔪 ≤ V := by
@@ -176,17 +184,17 @@ theorem exists_ideleCongruenceSubgroup_le_of_isOpen (V : Subgroup (IdeleGroup (�
   exact ideleCongruenceSubgroup.extensionEmbeddingOfIsReal_pos hx (w := ⟨w, hw⟩)
     (Finset.mem_univ _)
 
-/-- **A subgroup of the idele group is open exactly when it contains an idele congruence
-subgroup.** -/
+/-- *A subgroup of the idele group is open exactly when it contains an idele congruence
+subgroup.* -/
 theorem isOpen_iff_exists_ideleCongruenceSubgroup_le (V : Subgroup (IdeleGroup (𝓞 K) K)) :
     IsOpen (V : Set (IdeleGroup (𝓞 K) K)) ↔ ∃ 𝔪 : Modulus K, ideleCongruenceSubgroup 𝔪 ≤ V :=
   ⟨exists_ideleCongruenceSubgroup_le_of_isOpen V,
     fun ⟨𝔪, h⟩ ↦ Subgroup.isOpen_mono h (isOpen_ideleCongruenceSubgroup 𝔪)⟩
 
-/-- **Every open subgroup of the idele class group contains a ray subgroup.**  The ray subgroups
-are therefore cofinal among the open subgroups of the idele class group, so that the finite
-quotients `C_K / raySubgroup 𝔪` see every open subgroup; see `isOpen_iff_exists_raySubgroup_le` for
-the resulting characterisation of openness. -/
+/-- *Every open subgroup of the idele class group contains a ray subgroup.* The ray subgroups are
+therefore cofinal among the open subgroups of the idele class group, so that the finite quotients
+$`C_K / \operatorname{raySubgroup}(\mathfrak{m})` see every open subgroup; see
+{forward}`isOpen_iff_exists_raySubgroup_le` for the resulting characterisation of openness. -/
 theorem exists_raySubgroup_le_of_isOpen (U : Subgroup (IdeleClassGroup (𝓞 K) K))
     (hU : IsOpen (U : Set (IdeleClassGroup (𝓞 K) K))) :
     ∃ 𝔪 : Modulus K, raySubgroup 𝔪 ≤ U := by
@@ -198,7 +206,7 @@ theorem exists_raySubgroup_le_of_isOpen (U : Subgroup (IdeleClassGroup (𝓞 K) 
   obtain ⟨x, hx, rfl⟩ := mem_raySubgroup_iff.mp hc
   exact h𝔪 hx
 
-/-- **A subgroup of the idele class group is open exactly when it contains a ray subgroup.** -/
+/-- *A subgroup of the idele class group is open exactly when it contains a ray subgroup.* -/
 theorem isOpen_iff_exists_raySubgroup_le (U : Subgroup (IdeleClassGroup (𝓞 K) K)) :
     IsOpen (U : Set (IdeleClassGroup (𝓞 K) K)) ↔ ∃ 𝔪 : Modulus K, raySubgroup 𝔪 ≤ U :=
   ⟨exists_raySubgroup_le_of_isOpen U, fun ⟨𝔪, h⟩ ↦ Subgroup.isOpen_mono h (isOpen_raySubgroup 𝔪)⟩
@@ -213,21 +221,21 @@ open TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The conductor of an open subgroup of the idele class group**: the least modulus whose ray
-subgroup lies in `U`. Every modulus whose ray subgroup lies in `U` is a multiple of it
-(`ideleClassConductor_dvd_iff`). -/
+/-- *The conductor of an open subgroup of the idele class group*: the least modulus whose ray
+subgroup lies in {lean}`U`. Every modulus whose ray subgroup lies in {lean}`U` is a multiple of it
+({forward}`ideleClassConductor_dvd_iff`). -/
 def ideleClassConductor (U : OpenSubgroup (IdeleClassGroup (𝓞 K) K)) : Modulus K :=
   Modulus.wellFounded_dvd_and_ne.min {𝔪 | raySubgroup 𝔪 ≤ U.toSubgroup}
     (exists_raySubgroup_le_of_isOpen U.toSubgroup U.isOpen)
 
-/-- The ray subgroup of the conductor of `U` lies in `U`. -/
+/-- The ray subgroup of the conductor of {lean}`U` lies in {lean}`U`. -/
 theorem raySubgroup_ideleClassConductor_le (U : OpenSubgroup (IdeleClassGroup (𝓞 K) K)) :
     raySubgroup U.ideleClassConductor ≤ U :=
   Modulus.wellFounded_dvd_and_ne.min_mem {𝔪 | raySubgroup 𝔪 ≤ U.toSubgroup}
     (exists_raySubgroup_le_of_isOpen U.toSubgroup U.isOpen)
 
-/-- **The universal property of the conductor**: the conductor of `U` divides `𝔪` exactly when the
-ray subgroup of `𝔪` lies in `U`. -/
+/-- *The universal property of the conductor*: the conductor of {lean}`U` divides {lean}`𝔪` exactly
+when the ray subgroup of {lean}`𝔪` lies in {lean}`U`. -/
 theorem ideleClassConductor_dvd_iff {U : OpenSubgroup (IdeleClassGroup (𝓞 K) K)}
     {𝔪 : Modulus K} : U.ideleClassConductor ∣ 𝔪 ↔ raySubgroup 𝔪 ≤ U := by
   refine ⟨fun h ↦ (raySubgroup_antitone h).trans (raySubgroup_ideleClassConductor_le U),
@@ -253,7 +261,7 @@ theorem ideleClassConductor_top :
     (⊤ : OpenSubgroup (IdeleClassGroup (𝓞 K) K)).ideleClassConductor = Modulus.one K :=
   Modulus.eq_one_of_dvd_one (ideleClassConductor_dvd_iff.mpr le_top)
 
-/-- **The conductor of an intersection is the least common multiple of the conductors.** -/
+/-- *The conductor of an intersection is the least common multiple of the conductors.* -/
 @[simp]
 theorem ideleClassConductor_inf (U V : OpenSubgroup (IdeleClassGroup (𝓞 K) K)) :
     (U ⊓ V).ideleClassConductor = U.ideleClassConductor.lcm V.ideleClassConductor :=
@@ -267,9 +275,9 @@ theorem ideleClassConductor_inf (U V : OpenSubgroup (IdeleClassGroup (𝓞 K) K)
     (Modulus.lcm_dvd (ideleClassConductor_dvd_of_le inf_le_left)
       (ideleClassConductor_dvd_of_le inf_le_right))
 
-/-- **The exponents of the conductor are local.** The exponent of a finite place `v` in the
-conductor of `U` is at most `n` exactly when `U` contains the class of every idele concentrated at
-`v` whose component lies in `U(K_v, n)`. -/
+/-- *The exponents of the conductor are local.* The exponent of a finite place {lean}`v` in the
+conductor of {lean}`U` is at most {lean}`n` exactly when {lean}`U` contains the class of every idele
+concentrated at {lean}`v` whose component lies in $`U(K_v, n)`. -/
 theorem exponent_ideleClassConductor_le_iff {U : OpenSubgroup (IdeleClassGroup (𝓞 K) K)}
     {v : HeightOneSpectrum (𝓞 K)} {n : ℕ} :
     U.ideleClassConductor.exponent v ≤ n ↔

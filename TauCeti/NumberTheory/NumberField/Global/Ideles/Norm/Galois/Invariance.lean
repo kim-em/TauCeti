@@ -9,43 +9,52 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisAction
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compatibility
 import TauCeti.NumberTheory.NumberField.Global.Ideles.GaloisDescent
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of idele norms under field automorphisms
 
-Let `L/K` be an extension of number fields and `σ ∈ Aut(L/K)`. The relative idele norm satisfies
-`N_{L/K}(σ • x) = N_{L/K}(x)` for every idele `x` of `L`. Since the relative norm preserves the
-global idele norm (`TauCeti.GlobalNumberFields.ideleNorm_ideleNormMap`), the idele norm (the
-module `|x|_𝔸 = ∏_v |x_v|_v`, with squared absolute values at complex places) is invariant as
-well: `|σ • x|_𝔸 = |x|_𝔸`. No Galois hypothesis is needed.
+Let $`L/K` be an extension of number fields and $`\sigma \in \operatorname{Aut}(L/K)`. The relative
+idele norm satisfies $`N_{L/K}(\sigma \cdot x) = N_{L/K}(x)` for every idele $`x` of $`L`. Since the
+relative norm preserves the global idele norm
+({name}`TauCeti.GlobalNumberFields.ideleNorm_ideleNormMap`), the idele norm (the module
+$`|x|_{\mathbb{A}} = \prod_v |x_v|_v`, with squared absolute values at complex places) is invariant
+as well: $`|\sigma \cdot x|_{\mathbb{A}} = |x|_{\mathbb{A}}`. No Galois hypothesis is needed.
 
-For a CM field `E`, with `σ` the complex conjugation `complexConj E ∈ Gal(E/E⁺)`, this says that
-an idele and its complex conjugate have the same module. The companion fact that an idele `a` with
-`a · conj a = 1` has module `1` needs only `ideleNorm_ideleNormMap`; it is
-`TauCeti.GlobalNumberFields.ideleNorm_eq_one_of_mul_complexConj_smul_eq_one`, beside the norm-one
-ideles of a CM field.
+For a CM field $`E`, with $`\sigma` the complex conjugation
+$`\operatorname{complexConj}(E) \in \operatorname{Gal}(E/E^+)`, this says that an idele and its
+complex conjugate have the same module. The companion fact that an idele $`a` with
+$`a \cdot \operatorname{conj}(a) = 1` has module $`1` needs only
+{name (full := TauCeti.GlobalNumberFields.ideleNorm_ideleNormMap)}`ideleNorm_ideleNormMap`; it is
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM")}`TauCeti.GlobalNumberFields.ideleNorm_eq_one_of_mul_complexConj_smul_eq_one`,
+beside the norm-one ideles of a CM field.
 
-The proof passes to the fixed field `F` of `Aut(L/K)`, over which `L` is Galois with the same
-automorphisms (Artin's theorem, `IsGalois.of_fixed_field`). Extended back to `L`, the norm
-`N_{L/F}(x)` is the product `∏_τ τ • x` of the conjugates of `x`
-(`TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap`), which replacing `x` by `σ • x` only
-permutes; and `N_{L/K} = N_{F/K} ∘ N_{L/F}` (`TauCeti.GlobalNumberFields.ideleNormMap_comp`).
+The proof passes to the fixed field $`F` of $`\operatorname{Aut}(L/K)`, over which $`L` is Galois
+with the same automorphisms (Artin's theorem, {name}`IsGalois.of_fixed_field`). Extended back to
+$`L`, the norm $`N_{L/F}(x)` is the product $`\prod_{\tau} \tau \cdot x` of the conjugates of $`x`
+({name}`TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap`), which replacing $`x` by
+$`\sigma \cdot x` only permutes; and $`N_{L/K} = N_{F/K} \circ N_{L/F}`
+({name}`TauCeti.GlobalNumberFields.ideleNormMap_comp`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.ideleNormMap_smul`: `N_{L/K}(σ • x) = N_{L/K}(x)`.
-* `TauCeti.GlobalNumberFields.ideleNorm_smul`: `|σ • x|_𝔸 = |x|_𝔸`.
+* {forward}`TauCeti.GlobalNumberFields.ideleNormMap_smul`: $`N_{L/K}(\sigma \cdot x) = N_{L/K}(x)`.
+* {forward}`TauCeti.GlobalNumberFields.ideleNorm_smul`:
+  $`|\sigma \cdot x|_{\mathbb{A}} = |x|_{\mathbb{A}}`.
 
 ## Attribution
 
-The CM case of `ideleNorm_smul` is `New.ideleAbs_star` in the file
-`src/Lib/Adelic/Adeles/IdeleModulus.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC); the proof here goes through the relative norm and
-holds for every automorphism of an extension of number fields.
+The CM case of {forward (full := TauCeti.GlobalNumberFields.ideleNorm_smul)}`ideleNorm_smul` is the
+source's lemma on the idele absolute value of a conjugate in the file
+src/Lib/Adelic/Adeles/IdeleModulus.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC); the proof here goes through the relative norm and holds for
+every automorphism of an extension of number fields.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§1–2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§1–2.
 -/
 
 public section
@@ -57,8 +66,9 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **The relative idele norm is invariant under automorphisms**: for an extension of number
-fields `L/K` and `σ ∈ Aut(L/K)`, `N_{L/K}(σ • x) = N_{L/K}(x)` for every idele `x` of `L`. -/
+/-- *The relative idele norm is invariant under automorphisms*: for an extension of number fields
+$`L/K` and $`\sigma \in \operatorname{Aut}(L/K)`, $`N_{L/K}(\sigma \cdot x) = N_{L/K}(x)` for every
+idele {lean}`x` of {lean}`L`. -/
 @[simp]
 theorem ideleNormMap_smul (σ : L ≃ₐ[K] L) (x : IdeleGroup (𝓞 L) L) :
     ideleNormMap K L (σ • x) = ideleNormMap K L x := by
@@ -84,21 +94,22 @@ theorem _root_.AlgEquiv.div_smul_mem_normOneIdeles (σ : L ≃ₐ[K] L) (x : Ide
     x / σ • x ∈ normOneIdeles K L := by
   simp [map_div]
 
-/-- The homomorphism `x ↦ x / σ(x)` from the ideles to the relative norm-one ideles. -/
+/-- The homomorphism $`x \mapsto x / \sigma(x)` from the ideles to the relative norm-one ideles. -/
 noncomputable def _root_.AlgEquiv.normOneIdeleDivSmul (σ : L ≃ₐ[K] L) :
     IdeleGroup (𝓞 L) L →* normOneIdeles K L :=
   (MonoidHom.id (IdeleGroup (𝓞 L) L) /
     MulDistribMulAction.toMonoidHom (IdeleGroup (𝓞 L) L) σ).codRestrict _
     σ.div_smul_mem_normOneIdeles
 
-/-- The underlying idele of the image of `x` is `x / σ(x)`. -/
+/-- The underlying idele of the image of {lean}`x` is $`x / \sigma(x)`. -/
 @[simp]
 theorem _root_.AlgEquiv.coe_normOneIdeleDivSmul_apply (σ : L ≃ₐ[K] L) (x : IdeleGroup (𝓞 L) L) :
     (σ.normOneIdeleDivSmul x : IdeleGroup (𝓞 L) L) = x / σ • x := (rfl)
 
-/-- **The idele norm is invariant under automorphisms**: for an extension of number fields `L/K`
-and `σ ∈ Aut(L/K)`, the idele norm of `σ • x` is that of `x`. For a CM field and complex
-conjugation, this says that an idele and its complex conjugate have the same module. -/
+/-- *The idele norm is invariant under automorphisms*: for an extension of number fields $`L/K` and
+$`\sigma \in \operatorname{Aut}(L/K)`, the idele norm of $`\sigma \cdot x` is that of {lean}`x`. For
+a CM field and complex conjugation, this says that an idele and its complex conjugate have the same
+module. -/
 @[simp]
 theorem ideleNorm_smul (σ : L ≃ₐ[K] L) (x : IdeleGroup (𝓞 L) L) :
     ideleNorm (σ • x) = ideleNorm x := by

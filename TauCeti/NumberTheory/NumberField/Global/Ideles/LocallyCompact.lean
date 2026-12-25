@@ -10,12 +10,15 @@ import Mathlib.Topology.Algebra.ProperAction.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness of ideles
 
-The idele group has the topology induced by `x ↦ (x, x⁻¹)`, so it inherits local compactness as
-the unit group of the locally compact adele ring.
+The idele group has the topology induced by $`x \mapsto (x, x^{-1})`, so it inherits local
+compactness as the unit group of the locally compact adele ring.
 
 The diagonal subgroup of principal ideles is closed and discrete. Indeed, its underlying adeles
 are exactly the units lying in the closed and discrete diagonal copy of the number field.
@@ -23,23 +26,30 @@ Consequently the idele class group is both locally compact and Hausdorff.
 
 ## Main results
 
-* `NumberField.IdeleGroup.instLocallyCompactSpace`: the idele group is locally compact.
-* `NumberField.IdeleGroup.isClosed_principalSubgroup`: the principal ideles form a closed subgroup.
-* `NumberField.IdeleGroup.discreteTopology_principalSubgroup`: the principal ideles form a discrete
+* {forward}`NumberField.IdeleGroup.instLocallyCompactSpace`: the idele group is locally compact.
+* {forward}`NumberField.IdeleGroup.isClosed_principalSubgroup`: the principal ideles form a closed
   subgroup.
-* `NumberField.IdeleClassGroup.instLocallyCompactSpace` and
-  `NumberField.IdeleClassGroup.instT3Space`: the idele class group is locally compact, Hausdorff,
-  and regular.
+* {forward}`NumberField.IdeleGroup.discreteTopology_principalSubgroup`: the principal ideles form a
+  discrete subgroup.
+* {forward}`NumberField.IdeleClassGroup.instLocallyCompactSpace` and
+  {forward}`NumberField.IdeleClassGroup.instT3Space`: the idele class group is locally compact,
+  Hausdorff, and regular.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* `NumberField.IdeleGroup.discreteTopology_principalSubgroup` is adapted from
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* {forward}`NumberField.IdeleGroup.discreteTopology_principalSubgroup` is adapted from
   https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213, a port of
-  `New.ZetaIntegral.discreteTopology_principalIdeles` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/ClassField/HeckeL/IdelicThetaSum.lean` (Apache 2.0; it descends from lsernau/grh-lean).
+  [New.ZetaIntegral.discreteTopology\_principalIdeles][IdelicThetaSum-278] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/ClassField/HeckeL/IdelicThetaSum.lean][IdelicThetaSum] (Apache 2.0; it descends from
+  lsernau/grh-lean).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[IdelicThetaSum]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean
+[IdelicThetaSum-278]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean#L278
 -/
 
 public section

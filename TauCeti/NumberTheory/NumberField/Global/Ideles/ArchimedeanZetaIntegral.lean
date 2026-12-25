@@ -11,28 +11,33 @@ import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.MeasureTheory.Integral.Tent
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # The archimedean zeta integral of a tent
 
-A small tent at `1` in the Minkowski mixed space, weighted by the infinite component
+A small tent at $`1` in the Minkowski mixed space, weighted by the infinite component
 of a Hecke character, has an entire zeta integral with positive real part on the real axis.
 This gives the nonvanishing archimedean factor that can be divided out of the adelic
-zeta integral near `s = 1`.
+zeta integral near $`s = 1`.
 
 The tent test and the application to Hecke continuation follow the argument of
-`New.IsHeckeOfType.exists_analyticAt_one_mul_eulerProd` and the preceding
-`exists_radius_tent_integral_ne_zero` in [lsernau/grh-lean, `ContinuationAtOne.lean`][source],
-using the archimedean local zeta integrals of Tate's thesis [Tate1950, §2.4–2.5]. grh-lean is
+[New.IsHeckeOfType.exists\_analyticAt\_one\_mul\_eulerProd][source-728] and the preceding
+[exists\_radius\_tent\_integral\_ne\_zero][source-488] in
+[lsernau/grh-lean, `ContinuationAtOne.lean`][source],
+using the archimedean local zeta integrals of Tate's thesis \[Tate1950, §2.4–2.5\]. grh-lean is
 Apache 2.0, Copyright 2026 Anthropic, PBC. Adapted from TauCetiProject/TauCeti#51157 by
 sqrt-of-2.
 
 ## References
 
-* [Tate1950] J. T. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis,
+* \[Tate1950\] J. T. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, thesis,
   Princeton University (1950); reprinted in J. W. S. Cassels and A. Fröhlich (eds.),
-  *Algebraic Number Theory*, Academic Press (1967), 305–347, §2.4–2.5.
+  _Algebraic Number Theory_, Academic Press (1967), 305–347, §2.4–2.5.
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean
+[source-488]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean#L488
+[source-728]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeL/ContinuationAtOne.lean#L728
 -/
 
 public section
@@ -47,8 +52,9 @@ local notation "ι∞" => fun x : (InfiniteAdeleRing K)ˣ ↦ InfiniteAdeleRing.
 
 open scoped Classical in
 /-- The archimedean zeta integral on the infinite ideles with the tent
-`max (ρ - dist (ι∞ x) 1) 0` and the weight `χ`. The Mellin variable is the complex
-exponent of the absolute algebra norm, not of the metric norm on the mixed space. -/
+$`\max(\rho - \operatorname{dist}(\iota_\infty(x), 1), 0)` and the weight {lean}`χ`. The Mellin
+variable is the complex exponent of the absolute algebra norm, not of the metric norm on the mixed
+space. -/
 noncomputable def archimedeanTentZetaIntegral (χ : (InfiniteAdeleRing K)ˣ → ℂ) (ρ : ℝ) (s : ℂ) :
     ℂ :=
   ∫ x, (max (ρ - dist (ι∞ x) 1) 0 : ℝ) * χ x * (mixedEmbedding.norm (ι∞ x) : ℂ) ^ s
@@ -72,7 +78,7 @@ theorem archimedeanTentZetaIntegral_ofReal (χ : (InfiniteAdeleRing K)ˣ → ℂ
     simp only [ofReal_cpow (mixedEmbedding.norm_nonneg (ι∞ x))]
 
 open scoped Classical in
-/-- The pullback of a sufficiently small closed ball around `1` is compact and the weight
+/-- The pullback of a sufficiently small closed ball around $`1` is compact and the weight
 has positive real part throughout it. -/
 private theorem exists_tent_ball {χ : (InfiniteAdeleRing K)ˣ → ℂ}
     (hχ : ContinuousAt χ 1) (hχ₁ : 0 < (χ 1).re) :
@@ -93,10 +99,10 @@ private theorem exists_tent_ball {χ : (InfiniteAdeleRing K)ˣ → ℂ}
   exact he.injective hyx ▸ hy
 
 open scoped Classical in
-/-- For sufficiently small widths `ρ`, the archimedean tent gives an absolutely convergent
+/-- For sufficiently small widths $`\rho`, the archimedean tent gives an absolutely convergent
 entire zeta integral. At positive widths its real part is positive at every real exponent.
-In particular, one can use two radii `r` and `r / 3` in a theta-sum comparison and divide
-by the integral for the smaller radius near `1`. -/
+In particular, one can use two radii $`r` and $`r / 3` in a theta-sum comparison and divide
+by the integral for the smaller radius near $`1`. -/
 theorem exists_radius_archimedeanTentZetaIntegral {χ : (InfiniteAdeleRing K)ˣ → ℂ}
     (hχ : Continuous χ) (hχ₁ : 0 < (χ 1).re) :
     ∃ r : ℝ, 0 < r ∧ r < 1 ∧ ∀ ρ ≤ r,

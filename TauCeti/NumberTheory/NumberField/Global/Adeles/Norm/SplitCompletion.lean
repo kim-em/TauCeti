@@ -11,39 +11,51 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Galois
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
 import TauCeti.NumberTheory.NumberField.FinitePlace.Transport
 import TauCeti.RingTheory.DedekindDomain.HeightOneSpectrumAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite adele norm of a single-place adele at a split place
 
-Let `L / K` be a Galois extension of number fields and let `u` be a finite place of `L` with
-trivial decomposition group `MulAction.stabilizer (L ≃ₐ[K] L) u.asIdeal = ⊥`.
+Let $`L / K` be a Galois extension of number fields and let $`u` be a finite place of $`L` with
+trivial decomposition group: the {name}`MulAction.stabilizer` of the prime ideal of $`u` under
+the $`K`-algebra automorphisms $`L \simeq_{K} L` is trivial,
+$`\operatorname{Stab}_{L \simeq_K L}(u.\operatorname{asIdeal}) = \bot`.
 
 Taking the finite adele norm of the single-place finite adele
-`FiniteAdeleRing.ofAdicCompletion L u y` (equal to `y` at `u` and `1` at all other places) and
-extending back to `L` yields the product of its Galois conjugates
-(`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm`). At the place `u`, the
-identity automorphism contributes `y` and every nontrivial automorphism moves `u` to a distinct
-place where the adele equals `1`, so the `u`-component is `y`
-(`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm_ofAdicCompletion_apply`).
+{name (full := IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion)}`FiniteAdeleRing.ofAdicCompletion`
+applied to $`L`, $`u` and $`y` (equal to $`y` at $`u` and $`1` at all other places) and extending
+back to $`L` yields the product of its Galois conjugates
+({name}`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm`). At the place $`u`, the
+identity automorphism contributes $`y` and every nontrivial automorphism moves $`u` to a distinct
+place where the adele equals $`1`, so the $`u`-component is $`y`
+({forward}`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm_ofAdicCompletion_apply`).
 
-The local completion bijectivity, local degree `1`, and local-integer surjectivity consequences at
+The local completion bijectivity, local degree $`1`, and local-integer surjectivity consequences at
 a place with trivial decomposition group live in
-`TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup`.
+{module -checked}`TauCeti.NumberTheory.NumberField.LocalGlobal.DecompositionGroup`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm_ofAdicCompletion_apply`:
-  extending the finite adele norm of `FiniteAdeleRing.ofAdicCompletion L u y` back to `L` recovers
-  `y` at `u` when `MulAction.stabilizer (L ≃ₐ[K] L) u.asIdeal = ⊥`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm_ofAdicCompletion_apply`:
+  extending the finite adele norm of
+  {name (full := IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion)}`FiniteAdeleRing.ofAdicCompletion`
+  applied to $`L`, $`u` and $`y` back to $`L` recovers $`y` at $`u` when the stabilizer of the prime
+  ideal of $`u` under the group of $`K`-algebra automorphisms of $`L` is trivial.
 
 ## Provenance
 
-Adapted from `New.locMap_surjective_of_comap_ne` in
-`src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), isolating the single-place adele norm evaluation via
-`FiniteAdeleRing.ofAdicCompletion` and
-`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm`.
+Adapted from the source's lemma New.locMap_surjective_of_comap_ne in
+[src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean][StepMatchingPairs] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), isolating the single-place adele norm evaluation via
+{name (full := IsDedekindDomain.FiniteAdeleRing.ofAdicCompletion)}`FiniteAdeleRing.ofAdicCompletion`
+and {name}`TauCeti.GlobalNumberFields.finiteAdeleExtension_finiteAdeleNorm`.
+
+[StepMatchingPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,9 +68,10 @@ namespace TauCeti.GlobalNumberFields
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [IsGalois K L] {u : HeightOneSpectrum (𝓞 L)}
 
-/-- **Norm of a single-place adele at a split place.** If the finite place `u` of `L` has trivial
-decomposition group in `Gal(L / K)`, then extending the finite adele norm of
-`FiniteAdeleRing.ofAdicCompletion L u y` back to `L` recovers `y` at the place `u`. -/
+/-- *Norm of a single-place adele at a split place.* If the finite place {lean}`u` of {lean}`L` has
+trivial decomposition group in $`\operatorname{Gal}(L / K)`, then extending the finite adele norm of
+{lean}`FiniteAdeleRing.ofAdicCompletion L u y` back to {lean}`L` recovers {lean}`y` at the place
+{lean}`u`. -/
 theorem finiteAdeleExtension_finiteAdeleNorm_ofAdicCompletion_apply
     (hu : MulAction.stabilizer (L ≃ₐ[K] L) u.asIdeal = ⊥)
     (y : u.adicCompletion L) :

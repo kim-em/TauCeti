@@ -7,15 +7,20 @@ module
 
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite places of large norm
 
-A number field has infinitely many finite places (the `Infinite (HeightOneSpectrum (𝓞 K))`
-instance of `FinitePlace/Basic.lean`) but only finitely many of norm at most a given bound
-(Mathlib's `Ring.HasFiniteQuotients.finite_absNorm_heightOneSpectrum_le`). So outside any finite
-set of finite places there is one of norm above any bound
-(`NumberField.HeightOneSpectrum.exists_notMem_lt_absNorm`).
+A number field has infinitely many finite places (the
+{name}`TauCeti.instInfiniteHeightOneSpectrumRingOfIntegersOfCharZero_tauCeti` instance,
+an {name}`Infinite` instance on the height-one primes of the ring of integers, of
+{module}`TauCeti.NumberTheory.NumberField.FinitePlace.Basic`) but only finitely many of norm at
+most a given bound (Mathlib's {name}`Ring.HasFiniteQuotients.finite_absNorm_heightOneSpectrum_le`).
+So outside any finite set of finite places there is one of norm above any bound
+({forward}`NumberField.HeightOneSpectrum.exists_notMem_lt_absNorm`).
 -/
 
 public section
@@ -26,8 +31,8 @@ namespace NumberField.HeightOneSpectrum
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- Outside a finite set `S` of finite places there is a finite place of absolute norm larger
-than any given bound `N`. -/
+/-- Outside a finite set {lean}`S` of finite places there is a finite place of absolute norm larger
+than any given bound {lean}`N`. -/
 theorem exists_notMem_lt_absNorm {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Finite) (N : ℕ) :
     ∃ v ∉ S, N < Ideal.absNorm v.asIdeal := by
   obtain ⟨v, hv⟩ := (hS.union

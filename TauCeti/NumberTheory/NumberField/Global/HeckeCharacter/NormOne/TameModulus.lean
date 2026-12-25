@@ -9,43 +9,58 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.Wei
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Squarefree
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the CM norm-one torus tame for a modulus
 
-For a Dedekind domain `R`, an ideal `𝔪` of `R` and characters `ψ_v` of the residue units at the
-places `v` of a finite set `Q` of places dividing `𝔪`, the product `x ↦ ∏_{v ∈ Q} ψ_v(x mod v)` is
-a character of `(R ⧸ 𝔪)ˣ`.
+For a Dedekind domain $`R`, an ideal $`\mathfrak{m}` of $`R` and characters $`\psi_v` of the residue
+units at the places $`v` of a finite set $`Q` of places dividing $`\mathfrak{m}`, the product
+$`x \mapsto \prod_{v \in Q} \psi_v(x \bmod v)` is a character of $`(R / \mathfrak{m})^x`.
 
-Let `E` be a CM field with CM type `Φ`, and `U` the ideles of `E` of norm one to the maximal real
-subfield. For an ideal `𝔪` of `𝓞_E`, a character `ν : U → S¹` is *tame for `𝔪`* with weight `d`
-and character `χ` of `(𝓞_E ⧸ 𝔪)ˣ` if `𝔪 ≠ 𝓞_E` and `ν` has weight `d` and a tame part `ψ` on the
-primes dividing `𝔪`, nontrivial at each of them, with `χ(x) = ∏_{v ∣ 𝔪} ψ_v(x mod v)`. The inverse
-of `ν` is then tame for `𝔪` with weight `-d` and character `χ⁻¹`, and multiplying `ν` by a
-character of weight `d'` with trivial tame part keeps it tame for `𝔪`, with weight `d + d'` and the
-same character `χ`.
+Let $`E` be a CM field with CM type $`\Phi`, and $`U` the ideles of $`E` of norm one to the maximal
+real subfield. For an ideal $`\mathfrak{m}` of $`\mathcal{O}_E`, a character $`\nu : U \to S^1` is
+_tame for $`\mathfrak{m}`_ with weight $`d` and character $`\chi` of
+$`(\mathcal{O}_E / \mathfrak{m})^x` if $`\mathfrak{m} \ne \mathcal{O}_E` and $`\nu` has weight $`d`
+and a tame part $`\psi` on the primes dividing $`\mathfrak{m}`, nontrivial at each of them, with
+$`\chi(x) = \prod_{v \mid \mathfrak{m}} \psi_v(x \bmod v)`. The inverse of $`\nu` is then tame for
+$`\mathfrak{m}` with weight $`-d` and character $`\chi^{-1}`, and multiplying $`\nu` by a character
+of weight $`d'` with trivial tame part keeps it tame for $`\mathfrak{m}`, with weight $`d + d'` and
+the same character $`\chi`.
 
 ## Main definitions
 
-* `TauCeti.tamePartCharacter`: the character `x ↦ ∏_{v ∈ Q} ψ_v(x mod v)` of `(R ⧸ 𝔪)ˣ`.
-* `TauCeti.CMType.IsTameFor`: `ν` is tame for `𝔪` with weight `d` and character `χ`.
+* {forward}`TauCeti.tamePartCharacter`: the character $`x \mapsto \prod_{v \in Q} \psi_v(x \bmod v)`
+  of $`(R / \mathfrak{m})^x`.
+* {forward}`TauCeti.CMType.IsTameFor`: $`\nu` is tame for $`\mathfrak{m}` with weight $`d` and
+  character $`\chi`.
 
 ## Main results
 
-* `TauCeti.CMType.isTameFor_iff`: the defining conditions of `IsTameFor`.
-* `TauCeti.CMType.HasWeightTamePart.isTameFor`: a tame part on the primes dividing `𝔪`,
-  nontrivial at each of them, makes the character tame for `𝔪`.
-* `TauCeti.CMType.HasWeightTamePart.isTameFor_prod_asIdeal`: a nontrivial tame part on a nonempty
-  finite set `S` of places makes the character tame for `∏_{v ∈ S} v`.
-* `TauCeti.CMType.IsTameFor.inv`, `TauCeti.CMType.IsTameFor.mul`: closure under inverses and under
-  products with characters of trivial tame part.
+* {forward}`TauCeti.CMType.isTameFor_iff`: the defining conditions of
+  {forward (full := TauCeti.CMType.IsTameFor)}`IsTameFor`.
+* {forward}`TauCeti.CMType.HasWeightTamePart.isTameFor`: a tame part on the primes dividing
+  $`\mathfrak{m}`, nontrivial at each of them, makes the character tame for $`\mathfrak{m}`.
+* {forward}`TauCeti.CMType.HasWeightTamePart.isTameFor_prod_asIdeal`: a nontrivial tame part on a
+  nonempty finite set $`S` of places makes the character tame for $`\prod_{v \in S} v`.
+* {forward}`TauCeti.CMType.IsTameFor.inv`, {forward}`TauCeti.CMType.IsTameFor.mul`: closure under
+  inverses and under products with characters of trivial tame part.
 
 ## References
 
-* Ported from `New.Modulus.charOfTamePart`, `New.Exchange.IsTameFor`, `New.Exchange.IsTameFor.inv`
-  and `New.Exchange.IsTameFor.mul` in `src/Lib/ClassField/HeckeCharacter/TameModulus.lean` of
+* Ported from the source's definition New.Modulus.charOfTamePart (here
+  {forward}`TauCeti.tamePartCharacter`), the source's definition New.Exchange.IsTameFor (here
+  {forward}`TauCeti.CMType.IsTameFor`), the source's lemma New.Exchange.IsTameFor.inv (here
+  {forward}`TauCeti.CMType.IsTameFor.inv`) and the source's lemma New.Exchange.IsTameFor.mul (here
+  {forward}`TauCeti.CMType.IsTameFor.mul`) in
+  [src/Lib/ClassField/HeckeCharacter/TameModulus.lean][TameModulus] of
   [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
-  at `bc0e48a9c6` (Apache 2.0), which descends from lsernau/grh-lean.
+  at [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0), which descends from lsernau/grh-lean.
+
+[TameModulus]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeCharacter/TameModulus.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -60,16 +75,17 @@ section TamePartCharacter
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- The character `x ↦ ∏_{v ∈ Q} ψ_v(x mod v)` of `(R ⧸ 𝔪)ˣ`, for characters `ψ_v` of the units of
-the residue fields of the completions at the places `v ∈ Q`, all of which divide `𝔪`. -/
+/-- The character $`x \mapsto \prod_{v \in Q} \psi_v(x \bmod v)` of $`(R / \mathfrak{m})^x`, for
+characters $`\psi_v` of the units of the residue fields of the completions at the places $`v \in Q`,
+all of which divide {lean}`𝔪`. -/
 noncomputable def tamePartCharacter {M : Type*} [CommMonoid M] (𝔪 : Ideal R)
     {Q : Finset (HeightOneSpectrum R)} (hQ : ∀ v ∈ Q, 𝔪 ≤ v.asIdeal)
     (ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers K))ˣ →* M) :
     (R ⧸ 𝔪)ˣ →* M :=
   ∏ v : Q, (ψ v).comp (Units.map (v.val.quotientResidue K (hQ v v.property)).toMonoidHom)
 
-/-- The value of `tamePartCharacter 𝔪 hQ ψ` at `x` is the product over `v ∈ Q` of `ψ_v` at the
-residue of `x` at `v`. -/
+/-- The value of {lean}`tamePartCharacter 𝔪 hQ ψ` at {lean}`x` is the product over $`v \in Q` of
+$`\psi_v` at the residue of {lean}`x` at $`v`. -/
 @[simp]
 theorem tamePartCharacter_apply {M : Type*} [CommMonoid M] (𝔪 : Ideal R)
     {Q : Finset (HeightOneSpectrum R)} (hQ : ∀ v ∈ Q, 𝔪 ≤ v.asIdeal)
@@ -88,9 +104,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {Φ : CMType E}
 local notation "U" => MonoidHom.ker
   (ContinuousMonoidHom.toMonoidHom (ideleNormMap (maximalRealSubfield E) E))
 
-/-- The character `ν` of the norm-one ideles is **tame for `𝔪`** with weight `d` and character `χ`
-of `(𝓞_E ⧸ 𝔪)ˣ`: `𝔪 ≠ 𝓞_E`, and `ν` has weight `d` and a tame part `ψ` on the set `Q` of primes
-dividing `𝔪`, with `ψ_v ≠ 1` for every `v ∈ Q`, such that `χ(x) = ∏_{v ∈ Q} ψ_v(x mod v)`. -/
+/-- The character {lean}`ν` of the norm-one ideles is *tame for {lean}`𝔪`* with weight {lean}`d` and
+character {lean}`χ` of $`(\mathcal{O}_E / \mathfrak{m})^x`: $`\mathfrak{m} \ne \mathcal{O}_E`, and
+{lean}`ν` has weight {lean}`d` and a tame part $`\psi` on the set $`Q` of primes dividing {lean}`𝔪`,
+with $`\psi_v \ne 1` for every $`v \in Q`, such that $`\chi(x) = \prod_{v \in Q} \psi_v(x \bmod v)`.
+-/
 def IsTameFor (Φ : CMType E) (𝔪 : Ideal (𝓞 E)) (ν : U →ₜ* Circle) (d : InfinitePlace E → ℤ)
     (χ : (𝓞 E ⧸ 𝔪)ˣ →* Circle) : Prop :=
   𝔪 ≠ ⊤ ∧ ∃ (Q : Finset (HeightOneSpectrum (𝓞 E))) (hQ : ∀ v, v ∈ Q ↔ 𝔪 ≤ v.asIdeal)
@@ -103,9 +121,10 @@ variable {𝔪 : Ideal (𝓞 E)}
     Circle} {d : InfinitePlace E → ℤ}
   {χ : (𝓞 E ⧸ 𝔪)ˣ →* Circle}
 
-/-- `ν` is tame for `𝔪` with weight `d` and character `χ` exactly when `𝔪 ≠ 𝓞_E` and there is a
-tame part `ψ` of `ν` of weight `d` on the set `Q` of primes dividing `𝔪`, nontrivial at each of
-them, with `χ = tamePartCharacter 𝔪 _ ψ`. -/
+/-- {lean}`ν` is tame for {lean}`𝔪` with weight {lean}`d` and character {lean}`χ` exactly when
+$`\mathfrak{m} \ne \mathcal{O}_E` and there is a tame part $`\psi` of {lean}`ν` of weight {lean}`d`
+on the set $`Q` of primes dividing {lean}`𝔪`, nontrivial at each of them, with
+$`\chi = \operatorname{tamePartCharacter}(\mathfrak{m}_{\psi})`. -/
 theorem isTameFor_iff : Φ.IsTameFor 𝔪 ν d χ ↔
     𝔪 ≠ ⊤ ∧ ∃ (Q : Finset (HeightOneSpectrum (𝓞 E))) (hQ : ∀ v, v ∈ Q ↔ 𝔪 ≤ v.asIdeal)
       (ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle),
@@ -113,18 +132,21 @@ theorem isTameFor_iff : Φ.IsTameFor 𝔪 ν d χ ↔
         χ = tamePartCharacter 𝔪 (fun v hv ↦ (hQ v).1 hv) ψ :=
   Iff.rfl
 
-/-- A character with weight `d` and a tame part `ψ` on the set `Q` of primes dividing a proper
-ideal `𝔪`, nontrivial at each of them, is tame for `𝔪` with weight `d` and the character
-`tamePartCharacter 𝔪 _ ψ` of `(𝓞_E ⧸ 𝔪)ˣ`. -/
+/-- A character with weight {lean}`d` and a tame part {lean}`ψ` on the set {lean}`Q` of primes
+dividing a proper ideal {lean}`𝔪`, nontrivial at each of them, is tame for {lean}`𝔪` with weight
+{lean}`d` and the character {lean}`tamePartCharacter 𝔪 _ ψ` of $`(\mathcal{O}_E / \mathfrak{m})^x`.
+-/
 theorem HasWeightTamePart.isTameFor {Q : Finset (HeightOneSpectrum (𝓞 E))}
     {ψ : (v : Q) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle}
     (h : Φ.HasWeightTamePart d ψ ν) (hψ : ∀ v, ψ v ≠ 1) (hQ : ∀ v, v ∈ Q ↔ 𝔪 ≤ v.asIdeal)
     (h𝔪 : 𝔪 ≠ ⊤) : Φ.IsTameFor 𝔪 ν d (tamePartCharacter 𝔪 (fun v hv ↦ (hQ v).1 hv) ψ) :=
   isTameFor_iff.2 ⟨h𝔪, Q, hQ, ψ, h, hψ, rfl⟩
 
-/-- A character with a tame part `ψ` on a nonempty finite set `S` of places, nontrivial at each of
-them, is tame for the modulus `∏_{v ∈ S} v`, with the character `x ↦ ∏_{v ∈ S} ψ_v(x mod v)`: the
-primes dividing `∏_{v ∈ S} v` are the places of `S`. -/
+/-- A character with a tame part {lean}`ψ` on a nonempty finite set {lean}`S` of places, nontrivial
+at each of them, is tame for the modulus $`\prod_{v \in S} v`, with the character
+$`x \mapsto \prod_{v \in S} \psi_v(x \bmod v)`: the primes dividing $`\prod_{v \in S} v` are the
+places of {lean}`S`.
+-/
 theorem HasWeightTamePart.isTameFor_prod_asIdeal {S : Finset (HeightOneSpectrum (𝓞 E))}
     {ψ : (v : S) → (IsLocalRing.ResidueField (v.val.adicCompletionIntegers E))ˣ →* Circle}
     (h : Φ.HasWeightTamePart d ψ ν) (hψ : ∀ v, ψ v ≠ 1) (hS : S.Nonempty) :
@@ -136,22 +158,23 @@ theorem HasWeightTamePart.isTameFor_prod_asIdeal {S : Finset (HeightOneSpectrum 
 
 namespace IsTameFor
 
-/-- If some character is tame for `𝔪`, then `𝔪 ≠ 0`. -/
+/-- If some character is tame for {lean}`𝔪`, then $`\mathfrak{m} \ne 0`. -/
 theorem ne_bot (h : Φ.IsTameFor 𝔪 ν d χ) : 𝔪 ≠ ⊥ := by
   rintro rfl
   obtain ⟨-, Q, hQ, -⟩ := isTameFor_iff.1 h
   exact Set.infinite_univ (Q.finite_toSet.subset fun v _ ↦ (hQ v).2 bot_le)
 
-/-- If `ν` is tame for `𝔪` with weight `d` and character `χ`, then `ν⁻¹` is tame for `𝔪` with
-weight `-d` and character `χ⁻¹`. -/
+/-- If {lean}`ν` is tame for {lean}`𝔪` with weight {lean}`d` and character {lean}`χ`, then
+$`\nu^{-1}` is tame for {lean}`𝔪` with weight $`-d` and character $`\chi^{-1}`. -/
 theorem inv (h : Φ.IsTameFor 𝔪 ν d χ) : Φ.IsTameFor 𝔪 ν⁻¹ (-d) χ⁻¹ := by
   obtain ⟨h𝔪, Q, hQ, ψ, hν, hψ, rfl⟩ := isTameFor_iff.1 h
   refine isTameFor_iff.2 ⟨h𝔪, Q, hQ, ψ⁻¹, hν.inv, fun v ↦ inv_ne_one.2 (hψ v), ?_⟩
   ext x
   simp
 
-/-- If `ν` is tame for `𝔪` with weight `d` and character `χ`, and `ν'` has weight `d'` and trivial
-tame part, then `ν ν'` is tame for `𝔪` with weight `d + d'` and character `χ`. -/
+/-- If {lean}`ν` is tame for {lean}`𝔪` with weight {lean}`d` and character {lean}`χ`, and {lean}`ν'`
+has weight {lean}`d'` and trivial tame part, then $`\nu \nu'` is tame for {lean}`𝔪` with weight
+$`d + d'` and character {lean}`χ`. -/
 theorem mul (h : Φ.IsTameFor 𝔪 ν d χ) {ν' : U →ₜ* Circle} {d' : InfinitePlace E → ℤ}
     (h' : Φ.HasWeightTamePart (Q := ∅) d' 1 ν') : Φ.IsTameFor 𝔪 (ν * ν') (d + d') χ := by
   obtain ⟨h𝔪, Q, hQ, ψ, hν, hψ, rfl⟩ := isTameFor_iff.1 h

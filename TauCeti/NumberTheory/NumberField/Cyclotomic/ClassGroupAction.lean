@@ -21,9 +21,10 @@ $`\operatorname{Gal}(K/\mathbb{Q})` with {forward_lean}`(ZMod m)ˣ` through
 automorphism $`\sigma_a` with $`\sigma_a \zeta = \zeta^a` on every $`m`-th root of unity $`\zeta`.
 Transporting $`\sigma_a` to the ring of integers and then to ideal classes gives the covariant
 action $`\sigma_a [\mathfrak{a}] = [\sigma_a \mathfrak{a}]` of {forward_lean}`(ZMod m)ˣ` on
-`ClassGroup (𝓞 K)`. Its scalar extension to `R ⊗[ℤ] Additive (ClassGroup (𝓞 K))`, for a ring $`R`
-such as $`\mathbb{Z}_p`, is the Galois module in which the tame character eigenspaces of the
-cyclotomic class group are cut out and on which Stickelberger elements act.
+$`\operatorname{ClassGroup}(\mathcal{O}_K)`. Its scalar extension to
+$`R \otimes_{\mathbb{Z}} \operatorname{Additive}(\operatorname{ClassGroup}(\mathcal{O}_K))`, for a
+ring $`R` such as $`\mathbb{Z}_p`, is the Galois module in which the tame character eigenspaces of
+the cyclotomic class group are cut out and on which Stickelberger elements act.
 
 The action is covariant: no inverse is inserted, so $`a` acts through $`\sigma_a` itself and not
 through $`\sigma_a^{-1}`. Both actions are bundled as monoid homomorphisms, so the identity residue
@@ -31,9 +32,13 @@ acts trivially and products of residues act by composition ({name}`map_one`, {na
 
 ## Main definitions
 
-* `TauCeti.cyclotomicClassGroupAction m K`: the action `(ZMod m)ˣ →* MulAut (ClassGroup (𝓞 K))`.
-* `TauCeti.cyclotomicClassAction R m K`: its scalar extension
-  `(ZMod m)ˣ →* Module.End R (R ⊗[ℤ] Additive (ClassGroup (𝓞 K)))`.
+* {forward}`TauCeti.cyclotomicClassGroupAction` applied to $`m` and $`K`: the action a monoid
+  homomorphism from $`(\operatorname{ZMod} m)^\times` to the group of multiplicative automorphisms
+  of $`\operatorname{ClassGroup}(\mathcal{O}_K)`.
+* {forward}`TauCeti.cyclotomicClassAction` applied to $`R`, $`m` and $`K`: its scalar extension a
+  monoid homomorphism from $`(\operatorname{ZMod} m)^\times` to the monoid of $`R`-linear
+  endomorphisms of
+  $`R \otimes_{\mathbb{Z}} \operatorname{Additive}(\operatorname{ClassGroup}(\mathcal{O}_K))`.
 
 ## Main results
 
@@ -42,7 +47,8 @@ acts trivially and products of residues act by composition ({name}`map_one`, {na
 * {forward}`TauCeti.cyclotomicClassAction_tmul`: on a pure tensor,
   $`r \otimes c \mapsto r \otimes \sigma_a c`.
 * {forward}`MonoidAlgebra.lift_cyclotomicClassAction_tmul`: through {name}`MonoidAlgebra.lift`, an
-  element $`x = \sum_a n_a [a]` of `ℤ[(ZMod m)ˣ]` sends $`r \otimes c` to `r ⊗ ∏_a (σ_a c) ^ n_a`.
+  element $`x = \sum_a n_a [a]` of $`\mathbb{Z}[(\operatorname{ZMod} m)^\times]` sends
+  $`r \otimes c` to $`r \otimes \prod_a (\sigma_a c)^{n_a}`.
 
 ## References
 
@@ -69,8 +75,8 @@ noncomputable def cyclotomicClassGroupAction : (ZMod m)ˣ →* MulAut (ClassGrou
 
 variable {m K} in
 /-- The residue {lean}`a` acts on ideal classes through the class-group isomorphism
-{name}`RingEquiv.classGroupEquiv` of the automorphism `σ_a = (galEquivZMod m K).symm a` of
-{lean}`K`. -/
+{name}`RingEquiv.classGroupEquiv` of the automorphism $`\sigma_a`, that is
+{lean}`(galEquivZMod m K).symm a`, of {lean}`K`. -/
 theorem cyclotomicClassGroupAction_apply (a : (ZMod m)ˣ) (c : ClassGroup (𝓞 K)) :
     cyclotomicClassGroupAction m K a c =
       ((galEquivZMod m K).symm a).toRingEquiv.classGroupEquiv c :=
@@ -131,7 +137,7 @@ variable {R : Type*} [Ring R] {m : ℕ} [NeZero m] {K : Type*} [Field K] [Number
 
 /-- *The group-ring action on pure tensors.* The element $`x = \sum_a n_a [a]` of
 {lean}`ℤ[(ZMod m)ˣ]` acts on {lean}`R ⊗[ℤ] Additive (ClassGroup (𝓞 K))` through the cyclotomic class
-action by sending $`r \otimes c` to `r ⊗ ∏_a (σ_a c) ^ n_a`. -/
+action by sending $`r \otimes c` to $`r \otimes \prod_a (\sigma_a c)^{n_a}`. -/
 @[simp]
 theorem lift_cyclotomicClassAction_tmul (x : MonoidAlgebra ℤ (ZMod m)ˣ) (r : R)
     (c : ClassGroup (𝓞 K)) :

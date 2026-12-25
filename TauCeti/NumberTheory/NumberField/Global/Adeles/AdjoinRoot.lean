@@ -9,35 +9,43 @@ public import TauCeti.NumberTheory.NumberField.AdjoinRoot
 public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.FiniteBaseChange
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite adeles of a field obtained by adjoining a root
 
-Let `P` be an irreducible polynomial over a number field `E`. The finite adeles of `E[X]/(P)` are
-`𝔸_f(E)[X]/(P)`, the adjoined root going to the diagonal image of the root of `P`. Hence every
-finite adele of `E[X]/(P)` is `q(root)` for a polynomial `q` over `𝔸_f(E)`, and `q(root) = 0` if
-and only if `P` divides `q`.
+Let $`P` be an irreducible polynomial over a number field $`E`. The finite adeles of $`E[X]/(P)` are
+$`\mathbb{A}_f(E)[X]/(P)`, the adjoined root going to the diagonal image of the root of $`P`. Hence
+every finite adele of $`E[X]/(P)` is $`q(\operatorname{root})` for a polynomial $`q` over
+$`\mathbb{A}_f(E)`, and $`q(\operatorname{root}) = 0` if and only if $`P` divides $`q`.
 
 ## Main definitions
 
-* `AdjoinRoot.finiteAdeleAlgEquiv`: the `𝔸_f(E)`-algebra isomorphism
-  `𝔸_f(E)[X]/(P) ≃ 𝔸_f(E[X]/(P))`, the composite of `AdjoinRoot.algebraTensorAlgEquiv` and
-  `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`.
+* {forward}`AdjoinRoot.finiteAdeleAlgEquiv`: the $`\mathbb{A}_f(E)`-algebra isomorphism
+  $`\mathbb{A}_f(E)[X]/(P) \simeq \mathbb{A}_f(E[X]/(P))`, the composite of
+  {name}`AdjoinRoot.algebraTensorAlgEquiv` and
+  {name}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`.
 
 ## Main results
 
-* `AdjoinRoot.finiteAdeleAlgEquiv_root`, `AdjoinRoot.finiteAdeleAlgEquiv_mk`: the isomorphism
-  sends the root to its diagonal image and the class of `q` to `q(root)`.
-* `AdjoinRoot.aeval_finiteAdele_map`: at the diagonal root, a polynomial over `E` takes the
-  diagonal image of its value in `E[X]/(P)`.
-* `AdjoinRoot.aeval_finiteAdele_surjective`: every finite adele of `E[X]/(P)` is `q(root)`.
-* `AdjoinRoot.aeval_finiteAdele_eq_zero_iff`: `q(root) = 0` if and only if `P` divides `q`.
+* {forward}`AdjoinRoot.finiteAdeleAlgEquiv_root`, {forward}`AdjoinRoot.finiteAdeleAlgEquiv_mk`: the
+  isomorphism sends the root to its diagonal image and the class of $`q` to
+  $`q(\operatorname{root})`.
+* {forward}`AdjoinRoot.aeval_finiteAdele_map`: at the diagonal root, a polynomial over $`E` takes
+  the diagonal image of its value in $`E[X]/(P)`.
+* {forward}`AdjoinRoot.aeval_finiteAdele_surjective`: every finite adele of $`E[X]/(P)` is
+  $`q(\operatorname{root})`.
+* {forward}`AdjoinRoot.aeval_finiteAdele_eq_zero_iff`: $`q(\operatorname{root}) = 0` if and only if
+  $`P` divides $`q`.
 
 ## Provenance
 
-The evaluation statements also occur in grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/General/NumberTheory/CMFields.lean`:
-`New.aeval_root_finAdele_surjective` and `New.aeval_root_finAdele_eq_zero_iff`.
+The evaluation statements also occur in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC), the file src/Lib/General/NumberTheory/CMFields.lean: the source's
+surjectivity lemma for evaluation at the root over the finite adeles and the source's lemma
+characterizing when evaluation at the root over the finite adeles vanishes.
 -/
 
 public section
@@ -49,8 +57,8 @@ namespace AdjoinRoot
 
 variable {E : Type*} [Field E] [NumberField E] {P : E[X]} [Fact (Irreducible P)]
 
-/-- At the diagonal image of the root, a polynomial over `E` takes in the finite adeles of
-`E[X]/(P)` the diagonal image of its value in `E[X]/(P)`. -/
+/-- At the diagonal image of the root, a polynomial over {lean}`E` takes in the finite adeles of
+$`E[X]/(P)` the diagonal image of its value in $`E[X]/(P)`. -/
 @[simp]
 theorem aeval_finiteAdele_map (q : E[X]) :
     aeval (algebraMap (AdjoinRoot P) 𝔸ᶠ[AdjoinRoot P] (root P))
@@ -63,8 +71,8 @@ theorem aeval_finiteAdele_map (q : E[X]) :
         finiteAdeleExtension_algebraMap, algebraMap_eq]
   simpa only [aeval_eq] using (Polynomial.map_aeval_eq_aeval_map h q (root P)).symm
 
-/-- The finite adeles of `E[X]/(P)` are the quotient of the polynomial ring over the
-finite adeles of `E` by the image of `P`. -/
+/-- The finite adeles of $`E[X]/(P)` are the quotient of the polynomial ring over the
+finite adeles of {lean}`E` by the image of {lean}`P`. -/
 noncomputable def finiteAdeleAlgEquiv :
     AdjoinRoot (P.map (algebraMap E 𝔸ᶠ[E])) ≃ₐ[𝔸ᶠ[E]] 𝔸ᶠ[AdjoinRoot P] :=
   (algebraTensorAlgEquiv 𝔸ᶠ[E] P).symm.trans
@@ -84,8 +92,8 @@ theorem finiteAdeleAlgEquiv_mk (q : 𝔸ᶠ[E][X]) :
       aeval (algebraMap (AdjoinRoot P) 𝔸ᶠ[AdjoinRoot P] (root P)) q := by
   rw [← aeval_eq, ← aeval_algHom_apply, finiteAdeleAlgEquiv_root]
 
-/-- Every finite adele of `E[X]/(P)` is the value at the diagonal image of the root of a
-polynomial over the finite adeles of `E`. -/
+/-- Every finite adele of $`E[X]/(P)` is the value at the diagonal image of the root of a
+polynomial over the finite adeles of {lean}`E`. -/
 theorem aeval_finiteAdele_surjective :
     Function.Surjective
       (aeval (R := 𝔸ᶠ[E]) (algebraMap (AdjoinRoot P) 𝔸ᶠ[AdjoinRoot P] (root P))) := by
@@ -93,8 +101,8 @@ theorem aeval_finiteAdele_surjective :
   obtain ⟨q, hq⟩ := mk_surjective ((finiteAdeleAlgEquiv (P := P)).symm x)
   exact ⟨q, by rw [← finiteAdeleAlgEquiv_mk, hq, AlgEquiv.apply_symm_apply]⟩
 
-/-- A polynomial over the finite adeles of `E` vanishes at the diagonal image of the root of `P` in
-the finite adeles of `E[X]/(P)` exactly when the image of `P` divides it. -/
+/-- A polynomial over the finite adeles of {lean}`E` vanishes at the diagonal image of the root of
+{lean}`P` in the finite adeles of $`E[X]/(P)` exactly when the image of {lean}`P` divides it. -/
 @[simp]
 theorem aeval_finiteAdele_eq_zero_iff (q : 𝔸ᶠ[E][X]) :
     aeval (algebraMap (AdjoinRoot P) 𝔸ᶠ[AdjoinRoot P] (root P)) q = 0 ↔

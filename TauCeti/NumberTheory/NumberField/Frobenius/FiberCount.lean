@@ -6,44 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # How many primes carry a given Frobenius element
 
-Let `L / K` be a finite Galois extension of number fields, `𝔭` an ideal of `𝓞 K` and `σ` an
-element of `Gal(L/K)`. The primes of `𝓞 L` above `𝔭` at which `σ` is an arithmetic Frobenius form
-the *fiber* of `σ`, and `Ideal.frobenius_fiber_card_eq_of_isConj` shows that conjugate elements
-have fibers of the same size. This file computes that size, at a prime where `σ` is a Frobenius
-and `L / K` is unramified:
+Let $`L / K` be a finite Galois extension of number fields, $`\mathfrak{p}` an ideal of
+$`\mathcal{O} K` and $`\sigma` an element of $`\operatorname{Gal}(L/K)`. The primes of
+$`\mathcal{O} L` above $`\mathfrak{p}` at which $`\sigma` is an arithmetic Frobenius form the
+_fiber_ of $`\sigma`, and {name}`Ideal.frobenius_fiber_card_eq_of_isConj` shows that conjugate
+elements have fibers of the same size. This file computes that size, at a prime where $`\sigma` is a
+Frobenius and $`L / K` is unramified:
 
-```text
+```
 #(fiber of σ) * orderOf σ = #Centralizer_{Gal(L/K)}(σ)
 ```
 
-The reason is that the fiber is a single orbit. `Gal(L/K)` acts transitively on the primes above
-`𝔭`, and the Frobenius at `τ • Q` is `τ σ τ⁻¹`, so the elements carrying `Q` to another member of
-the fiber are exactly those commuting with `σ`. The stabilizer of `Q` inside that centralizer is
-the decomposition group `⟨σ⟩`, whose order is `orderOf σ`, and the orbit-stabilizer theorem gives
-the count.
+The reason is that the fiber is a single orbit. $`\operatorname{Gal}(L/K)` acts transitively on the
+primes above $`\mathfrak{p}`, and the Frobenius at $`\tau \cdot Q` is $`\tau \sigma \tau^{-1}`, so
+the elements carrying $`Q` to another member of the fiber are exactly those commuting with
+$`\sigma`. The stabilizer of $`Q` inside that centralizer is the decomposition group
+$`\langle\sigma\rangle`, whose order is $`\operatorname{orderOf}(\sigma)`, and the orbit-stabilizer
+theorem gives the count.
 
-The identity is stated as a product rather than as `#Centralizer(σ) / orderOf σ` so that it says
-something without a separate divisibility: `orderOf σ` divides the centralizer's order because
-`⟨σ⟩` is a subgroup of it, and `ConjClasses.card_carrier_mul_orderOf_dvd` records the companion
-divisibility for a whole conjugacy class.
+The identity is stated as a product rather than as
+$`\#\operatorname{Centralizer}(\sigma) / \operatorname{orderOf}(\sigma)` so that it says something
+without a separate divisibility: $`\operatorname{orderOf}(\sigma)` divides the centralizer's order
+because $`\langle\sigma\rangle` is a subgroup of it, and
+{name (scope := "TauCeti.Algebra.Group.Conj")}`ConjClasses.card_carrier_mul_orderOf_dvd` records the
+companion divisibility for a whole conjugacy class.
 
 ## Main results
 
-* `Ideal.frobenius_fiber_eq_orbit_centralizer`: the fiber of `σ` above `𝔭` is the orbit of any of
-  its members under the centralizer of `σ`.
-* `Ideal.frobenius_fiber_card_mul_orderOf_eq_card_centralizer`: its size, times `orderOf σ`, is
-  the order of that centralizer.
-* `HeightOneSpectrum.frobeniusFiberEquiv`: the height-one-prime and ideal representations of the
-  fiber are equivalent.
+* {forward}`Ideal.frobenius_fiber_eq_orbit_centralizer`: the fiber of $`\sigma` above
+  $`\mathfrak{p}` is the orbit of any of its members under the centralizer of $`\sigma`.
+* {forward}`Ideal.frobenius_fiber_card_mul_orderOf_eq_card_centralizer`: its size, times
+  $`\operatorname{orderOf}(\sigma)`, is the order of that centralizer.
+* {forward (full := IsDedekindDomain.HeightOneSpectrum.frobeniusFiberEquiv)}`HeightOneSpectrum.frobeniusFiberEquiv`:
+  the height-one-prime and ideal representations of the fiber are equivalent.
 
 ## References
 
-* Sharifi, *Algebraic Number Theory*, Theorem 7.2.2 (p. 143).
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9.
+* Sharifi, _Algebraic Number Theory_, Theorem 7.2.2 (p. 143).
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9.
 -/
 
 public section
@@ -56,15 +63,16 @@ namespace Ideal
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L]
 
-/-- **The Frobenius fiber is an orbit of the centralizer.** Let `Q` be a prime of `𝓞 L` above an
-ideal `𝔭` of `𝓞 K`, unramified over `𝓞 K`, with `σ` an arithmetic Frobenius at `Q`. Then
-the primes above `𝔭` admitting `σ` as a Frobenius are exactly the translates of `Q` by elements
-commuting with `σ`.
+/-- *The Frobenius fiber is an orbit of the centralizer.* Let {lean}`Q` be a prime of {lean}`𝓞 L`
+above an ideal {lean}`𝔭` of {lean}`𝓞 K`, unramified over {lean}`𝓞 K`, with {lean}`σ` an arithmetic
+Frobenius at {lean}`Q`. Then the primes above {lean}`𝔭` admitting {lean}`σ` as a Frobenius are
+exactly the translates of {lean}`Q` by elements commuting with {lean}`σ`.
 
-The Frobenius elements at `τ • Q` are the conjugates `τ σ τ⁻¹`
-(`Ideal.isArithFrobAt_pointwise_smul_iff_eq_conj`), so an element of `Gal(L/K)` carries `Q` into
-the fiber exactly when conjugation by it fixes `σ`; the translates by such elements lie in the
-fiber by `Ideal.exists_isArithFrobAt_smul`. Transitivity of the action on the primes above `𝔭` is
+The Frobenius elements at $`\tau \cdot Q` are the conjugates $`\tau \sigma \tau^{-1}`
+({name}`Ideal.isArithFrobAt_pointwise_smul_iff_eq_conj`), so an element of
+$`\operatorname{Gal}(L/K)` carries {lean}`Q` into the fiber exactly when conjugation by it fixes
+{lean}`σ`; the translates by such elements lie in the fiber by
+{name}`Ideal.exists_isArithFrobAt_smul`. Transitivity of the action on the primes above {lean}`𝔭` is
 what makes every member of the fiber such a translate. -/
 theorem frobenius_fiber_eq_orbit_centralizer (𝔭 : Ideal (𝓞 K)) {σ : L ≃ₐ[K] L}
     (Q : Ideal (𝓞 L)) [IsGalois K L] [Q.IsPrime] [Q.LiesOver 𝔭]
@@ -87,15 +95,17 @@ theorem frobenius_fiber_eq_orbit_centralizer (𝔭 : Ideal (𝓞 K)) {σ : L ≃
       rw [mul_inv_eq_iff_eq_mul, Subgroup.mem_centralizer_singleton_iff.mp hτ]
     exact Ideal.exists_isArithFrobAt_smul hconj ⟨inferInstance, inferInstance, hσ.ne_bot, hσ⟩
 
-/-- **The size of a Frobenius fiber.** At an unramified prime `Q` above an ideal `𝔭` with
-arithmetic Frobenius `σ`, the number of primes above `𝔭` admitting `σ` as a Frobenius, times the
-order of `σ`, is the order of the centralizer of `σ` in `Gal(L/K)`.
+/-- *The size of a Frobenius fiber.* At an unramified prime {lean}`Q` above an ideal {lean}`𝔭` with
+arithmetic Frobenius {lean}`σ`, the number of primes above {lean}`𝔭` admitting {lean}`σ` as a
+Frobenius, times the order of {lean}`σ`, is the order of the centralizer of {lean}`σ` in
+$`\operatorname{Gal}(L/K)`.
 
-This is the orbit-stabilizer theorem applied to `frobenius_fiber_eq_orbit_centralizer`: the
-stabilizer of `Q` in the centralizer is the decomposition group `⟨σ⟩`, of order `orderOf σ`.
+This is the orbit-stabilizer theorem applied to {name}`frobenius_fiber_eq_orbit_centralizer`: the
+stabilizer of {lean}`Q` in the centralizer is the decomposition group $`\langle\sigma\rangle`, of
+order {lean}`orderOf σ`.
 
-Compare `Ideal.frobenius_fiber_card_eq_of_isConj`, which says fibers of conjugate elements have
-equal size without saying what that size is. -/
+Compare {name}`Ideal.frobenius_fiber_card_eq_of_isConj`, which says fibers of conjugate elements
+have equal size without saying what that size is. -/
 theorem frobenius_fiber_card_mul_orderOf_eq_card_centralizer (𝔭 : Ideal (𝓞 K))
     {σ : L ≃ₐ[K] L} (Q : Ideal (𝓞 L)) [IsGalois K L] [Q.IsPrime] [Q.LiesOver 𝔭]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] (hσ : IsArithFrobAt (𝓞 K) σ Q) :
@@ -128,7 +138,7 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L]
 
 /-- The equivalence between the height-one-prime and ideal representations of a Frobenius fiber
-above `p`, induced by `HeightOneSpectrum.asIdeal`. -/
+above {lean}`p`, induced by {name}`HeightOneSpectrum.asIdeal`. -/
 noncomputable def frobeniusFiberEquiv
     (p : HeightOneSpectrum (𝓞 K)) (sigma : L ≃ₐ[K] L) :
     {Q : HeightOneSpectrum (𝓞 L) //
@@ -199,15 +209,16 @@ theorem frobeniusFiberEquiv_symm_apply_asIdeal
     _ = Q.val := congrArg Subtype.val
       ((p.frobeniusFiberEquiv sigma).apply_symm_apply Q)
 
-/-- **The absolute Frobenius fibre, counted.** The primes of `L` over `p` at which `σ` is an
-arithmetic Frobenius form a single orbit of the centralizer of `σ`, whose stabilizer is `⟨σ⟩`, so
-there are `#Centralizer(σ) / orderOf σ` of them.
+/-- *The absolute Frobenius fibre, counted.* The primes of {lean}`L` over {lean}`p` at which
+{lean}`σ` is an arithmetic Frobenius form a single orbit of the centralizer of {lean}`σ`, whose
+stabilizer is $`\langle\sigma\rangle`, so there are
+$`\#\operatorname{Centralizer}(\sigma) / \operatorname{orderOf}(\sigma)` of them.
 
-This is `Ideal.frobenius_fiber_card_mul_orderOf_eq_card_centralizer` solved for the fibre and
-re-indexed: that theorem states the product and is indexed by ideals lying over `p.asIdeal`, while
-counting arguments over a number field index by `HeightOneSpectrum` primes contracting to `p`.
-`HeightOneSpectrum.frobeniusFiberEquiv` bridges the two indexings, and the division is exact
-because `orderOf σ` is the size of a stabilizer inside the acting group. -/
+This is {name}`Ideal.frobenius_fiber_card_mul_orderOf_eq_card_centralizer` solved for the fibre and
+re-indexed: that theorem states the product and is indexed by ideals lying over {lean}`p.asIdeal`,
+while counting arguments over a number field index by {name}`HeightOneSpectrum` primes contracting
+to {lean}`p`. {name}`HeightOneSpectrum.frobeniusFiberEquiv` bridges the two indexings, and the
+division is exact because {lean}`orderOf σ` is the size of a stabilizer inside the acting group. -/
 theorem frobenius_fiber_card_eq_card_centralizer_div_orderOf (p : HeightOneSpectrum (𝓞 K))
     {σ : L ≃ₐ[K] L} (Q : Ideal (𝓞 L)) [IsGalois K L] [Q.IsPrime] [Q.LiesOver p.asIdeal]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] (hσ : IsArithFrobAt (𝓞 K) σ Q) :

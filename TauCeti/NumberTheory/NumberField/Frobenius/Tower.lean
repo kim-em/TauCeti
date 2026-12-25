@@ -10,72 +10,85 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.NumberTheory.NumberField.Frobenius.Restriction
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.RamificationInertia.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising the base field: the tower formula for arithmetic Frobenius elements
 
-Let `K ⊆ M ⊆ L` be number fields with `L / K` and `L / M` Galois, let `Q` be a prime of `𝓞 L`
-unramified over `𝓞 K`, and write `𝔓 = Q ∩ 𝓞 M` and `𝔭 = Q ∩ 𝓞 K`. An arithmetic Frobenius
-`σ ∈ Gal(L/K)` at `Q` acts on the residue field by `x ↦ x ^ 𝔑𝔭`, while an arithmetic Frobenius
-`τ ∈ Gal(L/M)` at `Q` acts by `x ↦ x ^ 𝔑𝔓`. Since `𝔑𝔓 = 𝔑𝔭 ^ f(𝔓/𝔭)`, the two are related by
+Let $`K \subseteq M \subseteq L` be number fields with $`L / K` and $`L / M` Galois, let $`Q` be a
+prime of $`\mathcal{O} L` unramified over $`\mathcal{O} K`, and write
+$`\mathfrak{P} = Q \cap \mathcal{O} M` and $`\mathfrak{p} = Q \cap \mathcal{O} K`. An arithmetic
+Frobenius $`\sigma \in \operatorname{Gal}(L/K)` at $`Q` acts on the residue field by
+$`x \mapsto x^{\mathfrak{N}}\mathfrak{p}`, while an arithmetic Frobenius
+$`\tau \in \operatorname{Gal}(L/M)` at $`Q` acts by $`x \mapsto x^{\mathfrak{N}}\mathfrak{P}`. Since
+$`\mathfrak{N}\mathfrak{P} = \mathfrak{N}\mathfrak{p}^{f(\mathfrak{P}/\mathfrak{p})}`, the two are
+related by
 
-```text
+```
 AlgEquiv.restrictScalars K τ = σ ^ f(𝔓/𝔭).
 ```
 
-The exponent is a **power**, the residue degree of the intermediate prime over the base, and never
-an inverse. In particular `σ ^ f(𝔓/𝔭)` fixes `M` pointwise even though `M / K` need not be normal
-and `σ` itself need not preserve `M`.
+The exponent is a *power*, the residue degree of the intermediate prime over the base, and never an
+inverse. In particular $`\sigma^f(\mathfrak{P}/\mathfrak{p})` fixes $`M` pointwise even though
+$`M / K` need not be normal and $`\sigma` itself need not preserve $`M`.
 
 This is the second of the two tower laws for Frobenius elements. The first, restriction along a
-normal subextension, takes no power at all and is
-`IsArithFrobAt.restrictNormal` in `TauCeti.NumberTheory.NumberField.Frobenius.Restriction`.
+normal subextension, takes no power at all and is {name}`IsArithFrobAt.restrictNormal` in
+{module}`TauCeti.NumberTheory.NumberField.Frobenius.Restriction`.
 
 ## The two hypotheses that are not decoration
 
-The statement is *relative to one prime `Q` of `L`*. Replacing `σ` by an arbitrary conjugate — an
-arbitrary representative of the Artin class of `𝔭` — makes it false when `M / K` is not normal: a
-conjugate need not stabilize `Q`, so its `f`-th power need not fix `M` pointwise, and it is then
-the restriction of no element of `Gal(L/M)` at all.
+The statement is _relative to one prime $`Q` of $`L`_. Replacing $`\sigma` by an arbitrary conjugate
+— an arbitrary representative of the Artin class of $`\mathfrak{p}` — makes it false when $`M / K`
+is not normal: a conjugate need not stabilize $`Q`, so its $`f`-th power need not fix $`M`
+pointwise, and it is then the restriction of no element of $`\operatorname{Gal}(L/M)` at all.
 
-Unramifiedness of `Q` over `𝓞 K` is likewise essential. At a ramified prime a Frobenius lift is
-determined only modulo inertia, so there is no equality of automorphisms to prove; the statement
-would have to be made in the quotient by the inertia subgroup, or about a coset. Here
-unramifiedness enters through `Ideal.isUnramifiedAt_iff_inertia_eq_bot`: the inertia group of `Q`
-is trivial, so an element of `Gal(L/K)` is pinned down by its action on the residues modulo `Q`,
-and both `σ ^ f(𝔓/𝔭)` and `AlgEquiv.restrictScalars K τ` act by `x ↦ x ^ 𝔑𝔓`.
+Unramifiedness of $`Q` over $`\mathcal{O} K` is likewise essential. At a ramified prime a Frobenius
+lift is determined only modulo inertia, so there is no equality of automorphisms to prove; the
+statement would have to be made in the quotient by the inertia subgroup, or about a coset. Here
+unramifiedness enters through {name}`Ideal.isUnramifiedAt_iff_inertia_eq_bot`: the inertia group of
+$`Q` is trivial, so an element of $`\operatorname{Gal}(L/K)` is pinned down by its action on the
+residues modulo $`Q`, and both $`\sigma^f(\mathfrak{P}/\mathfrak{p})` and the restriction of
+scalars of $`\tau` to $`K` ({name}`AlgEquiv.restrictScalars`) act by
+$`x \mapsto x^{\mathfrak{N}}\mathfrak{P}`.
 
-The tower formula is the case `H = L` of the change of base field formula
-`NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg` in
-`TauCeti.NumberTheory.NumberField.Frobenius.Restriction`, and is derived from it.
+The tower formula is the case $`H = L` of the change of base field formula
+{name}`NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg` in
+{module}`TauCeti.NumberTheory.NumberField.Frobenius.Restriction`, and is derived from it.
 
 ## Main results
 
-* `NumberField.restrictScalars_eq_pow_inertiaDeg`: an arithmetic Frobenius of `Gal(L/M)` at `Q`
-  restricts to the `f(𝔓/𝔭)`-th power of an arithmetic Frobenius of `Gal(L/K)` at `Q`.
-* `NumberField.isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg`: that power characterizes the
-  relative Frobenius among the elements of `Gal(L/M)` after restriction to `Gal(L/K)`.
-* `NumberField.restrictScalars_arithFrobAt_eq_pow_inertiaDeg`: the same formula for Mathlib's
-  coherently chosen `arithFrobAt`, which is what the Artin symbol is built from.
-* `NumberField.exists_isArithFrobAt_pow_inertiaDeg`: the existence form of the tower formula,
-  stated for prime ideals `𝔓` and `𝔭` presented by their defining equations.
-* `NumberField.pow_inertiaDeg_apply_algebraMap`: the `f(𝔓/𝔭)`-th power of `σ` fixes `M`
-  pointwise.
-* `NumberField.restrictScalars_eq_of_inertiaDeg_eq_one`: at residue degree one the restriction
-  of the relative Frobenius is `σ` itself, with no power.
-* `NumberField.isArithFrobAt_restrictScalars_of_inertiaDeg_eq_one`: the same at residue degree
-  one, concluding that the restriction is an arithmetic Frobenius rather than assuming one.
-* `NumberField.isArithFrobAt_int_of_absNorm_eq`,
-  `NumberField.isArithFrobAt_of_isArithFrobAt_int_of_absNorm_eq`: above an ideal of absolute
-  norm `p`, a relative Frobenius is the same as a Frobenius over the ideal `(p)` of `ℤ`.
-* `NumberField.isArithFrobAt_one_of_pow_eq_one` and
-  `NumberField.isArithFrobAt_eq_one_of_pow_eq_one`: when an absolute Frobenius at `Q` has order
-  dividing `n` and the residue field of `Q ∩ 𝓞 M` has `p ^ n` elements, the relative Frobenius
-  of `Gal(L/M)` at `Q` is the identity.
+* {forward}`NumberField.restrictScalars_eq_pow_inertiaDeg`: an arithmetic Frobenius of
+  $`\operatorname{Gal}(L/M)` at $`Q` restricts to the $`f(\mathfrak{P}/\mathfrak{p})`-th power of an
+  arithmetic Frobenius of $`\operatorname{Gal}(L/K)` at $`Q`.
+* {forward}`NumberField.isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg`: that power
+  characterizes the relative Frobenius among the elements of $`\operatorname{Gal}(L/M)` after
+  restriction to $`\operatorname{Gal}(L/K)`.
+* {forward}`NumberField.restrictScalars_arithFrobAt_eq_pow_inertiaDeg`: the same formula for
+  Mathlib's coherently chosen {name}`arithFrobAt`, which is what the Artin symbol is built from.
+* {forward}`NumberField.exists_isArithFrobAt_pow_inertiaDeg`: the existence form of the tower
+  formula, stated for prime ideals $`\mathfrak{P}` and $`\mathfrak{p}` presented by their defining
+  equations.
+* {forward}`NumberField.pow_inertiaDeg_apply_algebraMap`: the $`f(\mathfrak{P}/\mathfrak{p})`-th
+  power of $`\sigma` fixes $`M` pointwise.
+* {forward}`NumberField.restrictScalars_eq_of_inertiaDeg_eq_one`: at residue degree one the
+  restriction of the relative Frobenius is $`\sigma` itself, with no power.
+* {forward}`NumberField.isArithFrobAt_restrictScalars_of_inertiaDeg_eq_one`: the same at residue
+  degree one, concluding that the restriction is an arithmetic Frobenius rather than assuming one.
+* {forward}`NumberField.isArithFrobAt_int_of_absNorm_eq`,
+  {forward}`NumberField.isArithFrobAt_of_isArithFrobAt_int_of_absNorm_eq`: above an ideal of
+  absolute norm $`p`, a relative Frobenius is the same as a Frobenius over the ideal $`(p)` of
+  $`\mathbb{Z}`.
+* {forward}`NumberField.isArithFrobAt_one_of_pow_eq_one` and
+  {forward}`NumberField.isArithFrobAt_eq_one_of_pow_eq_one`: when an absolute Frobenius at $`Q` has
+  order dividing $`n` and the residue field of $`Q \cap \mathcal{O} M` has $`p^n` elements, the
+  relative Frobenius of $`\operatorname{Gal}(L/M)` at $`Q` is the identity.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9.
 -/
 
 public section
@@ -90,13 +103,14 @@ section
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **A relative Frobenius above an ideal of norm `p` is a Frobenius over `(p)`.**
-Let `P` be an ideal of a number field `K` above `(p)` with absolute norm `p`. If `Q` lies above
-`P`, then a Frobenius at `Q` relative to `K` is also a Frobenius relative to `ℤ` after
-restricting its automorphism from `K`-linearity to `ℚ`-linearity.
+/-- *A relative Frobenius above an ideal of norm {lean}`p` is a Frobenius over $`(p)`.* Let
+{lean}`P` be an ideal of a number field {lean}`K` above $`(p)` with absolute norm {lean}`p`. If
+{lean}`Q` lies above {lean}`P`, then a Frobenius at {lean}`Q` relative to {lean}`K` is also a
+Frobenius relative to $`\mathbb{Z}` after restricting its automorphism from {lean}`K`-linearity to
+$`\mathbb{Q}`-linearity.
 
 The norm equality makes the two residue cardinalities in the definitions equal; no primality
-hypothesis on `p`, `P`, or `Q` is required. -/
+hypothesis on {lean}`p`, {lean}`P`, or {lean}`Q` is required. -/
 theorem isArithFrobAt_int_of_absNorm_eq {p : ℕ}
     (P : Ideal (𝓞 K)) [P.LiesOver (Ideal.span {(p : ℤ)})]
     (hnorm : Ideal.absNorm P = p) (Q : Ideal (𝓞 L)) [Q.LiesOver P]
@@ -112,10 +126,11 @@ theorem isArithFrobAt_int_of_absNorm_eq {p : ℕ}
     Ideal.natCard_quotient_under_of_liesOver (n := p) Q]
   simpa only [MulSemiringAction.toAlgHom_apply] using hx
 
-/-- **A Frobenius over `(p)` is a relative Frobenius above an ideal of norm `p`.** This is the
-converse of `NumberField.isArithFrobAt_int_of_absNorm_eq`: if `P` lies above `(p)` with absolute
-norm `p` and `Q` lies above `P`, then an automorphism of `L / K` that is an arithmetic Frobenius at
-`Q` relative to `ℤ`, after restricting scalars to `ℚ`, is one relative to `K`. -/
+/-- *A Frobenius over $`(p)` is a relative Frobenius above an ideal of norm {lean}`p`.* This is the
+converse of {name}`NumberField.isArithFrobAt_int_of_absNorm_eq`: if {lean}`P` lies above $`(p)` with
+absolute norm {lean}`p` and {lean}`Q` lies above {lean}`P`, then an automorphism of $`L / K` that is
+an arithmetic Frobenius at {lean}`Q` relative to $`\mathbb{Z}`, after restricting scalars to
+$`\mathbb{Q}`, is one relative to {lean}`K`. -/
 theorem isArithFrobAt_of_isArithFrobAt_int_of_absNorm_eq {p : ℕ}
     (P : Ideal (𝓞 K)) [P.LiesOver (Ideal.span {(p : ℤ)})]
     (hnorm : Ideal.absNorm P = p) (Q : Ideal (𝓞 L)) [Q.LiesOver P]
@@ -142,9 +157,10 @@ section
 variable {M : Type*} [Field M] [Algebra K M] [Algebra M L] [IsScalarTower K M L]
   {Q : Ideal (𝓞 L)} [Q.IsPrime]
 
-/-- A Galois tower `K ⊆ M ⊆ L` with an arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q` has an
-arithmetic Frobenius `τ ∈ Gal(L/M)` at `Q`. The lower fields need no number-field hypothesis:
-they inherit it from `L`. -/
+/-- A Galois tower $`K \subseteq M \subseteq L` with an arithmetic Frobenius
+$`\sigma \in \operatorname{Gal}(L/K)` at {lean}`Q` has an arithmetic Frobenius
+$`\tau \in \operatorname{Gal}(L/M)` at {lean}`Q`. The lower fields need no number-field hypothesis:
+they inherit it from {lean}`L`. -/
 private theorem exists_isArithFrobAt_tower {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     ∃ τ : L ≃ₐ[M] L, IsArithFrobAt (𝓞 M) τ Q := by
   have : IsGalois M L := IsGalois.tower_top_of_isGalois K M L
@@ -154,16 +170,19 @@ private theorem exists_isArithFrobAt_tower {σ : L ≃ₐ[K] L} (hσ : IsArithFr
   have : NumberField M := NumberField.of_tower ℚ L M
   exact exists_isArithFrobAt M Q hσ.ne_bot
 
-/-- **Raising the base field raises the Frobenius to the residue degree.** For number fields
-`K ⊆ M ⊆ L` with `L / K` and `L / M` Galois and `Q` a prime of `𝓞 L` unramified over `𝓞 K`, the
-restriction to `Gal(L/K)` of an arithmetic Frobenius `τ ∈ Gal(L/M)` at `Q` is the
-`f(𝔓/𝔭)`-th power of an arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q`, where
-`𝔓 = Q ∩ 𝓞 M` and `𝔭 = Q ∩ 𝓞 K`.
+/-- *Raising the base field raises the Frobenius to the residue degree.* For number fields
+$`K \subseteq M \subseteq L` with $`L / K` and $`L / M` Galois and {lean}`Q` a prime of {lean}`𝓞 L`
+unramified over {lean}`𝓞 K`, the restriction to $`\operatorname{Gal}(L/K)` of an arithmetic
+Frobenius $`\tau \in \operatorname{Gal}(L/M)` at {lean}`Q` is the $`f(\mathfrak{P}/\mathfrak{p})`-th
+power of an arithmetic Frobenius $`\sigma \in \operatorname{Gal}(L/K)` at {lean}`Q`, where
+$`\mathfrak{P} = Q \cap \mathcal{O} M` and $`\mathfrak{p} = Q \cap \mathcal{O} K`.
 
-The exponent is the residue degree of `𝔓` over `𝓞 K`, and it is a power: the residue field of `𝔓`
-has `𝔑𝔭 ^ f(𝔓/𝔭)` elements, so the two Frobenius elements have residue actions `x ↦ x ^ 𝔑𝔭` and
-`x ↦ x ^ 𝔑𝔭 ^ f(𝔓/𝔭)`. Both sides are read inside `Gal(L/K)`, where `τ` is placed by
-`AlgEquiv.restrictScalars`. -/
+The exponent is the residue degree of $`\mathfrak{P}` over {lean}`𝓞 K`, and it is a power: the
+residue field of $`\mathfrak{P}` has $`\mathfrak{N}\mathfrak{p}^{f(\mathfrak{P}/\mathfrak{p})}`
+elements, so the two Frobenius elements have residue actions
+$`x \mapsto x^{\mathfrak{N}}\mathfrak{p}` and
+$`x \mapsto x^{\mathfrak{N}}\mathfrak{p}^f(\mathfrak{P}/\mathfrak{p})`. Both sides are read inside
+$`\operatorname{Gal}(L/K)`, where {lean}`τ` is placed by {name}`AlgEquiv.restrictScalars`. -/
 theorem restrictScalars_eq_pow_inertiaDeg [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q)
     {τ : L ≃ₐ[M] L} (hτ : IsArithFrobAt (𝓞 M) τ Q) :
@@ -190,13 +209,14 @@ theorem restrictScalars_eq_pow_inertiaDeg [Algebra.IsUnramifiedAt (𝓞 K) Q]
   ext x
   exact (AlgEquiv.restrictNormal_commutes _ L x).symm
 
-/-- **The relative Frobenius restricts to exactly that power.** An element of `Gal(L/M)` is an
-arithmetic Frobenius at `Q` precisely when its restriction to `Gal(L/K)` is the
-`f(𝔓/𝔭)`-th power of a fixed arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q`.
+/-- *The relative Frobenius restricts to exactly that power.* An element of
+$`\operatorname{Gal}(L/M)` is an arithmetic Frobenius at {lean}`Q` precisely when its restriction to
+$`\operatorname{Gal}(L/K)` is the $`f(\mathfrak{P}/\mathfrak{p})`-th power of a fixed arithmetic
+Frobenius $`\sigma \in \operatorname{Gal}(L/K)` at {lean}`Q`.
 
-The converse direction is uniqueness rather than a second computation: a Frobenius of `Gal(L/M)`
-at `Q` exists, is carried to `σ ^ f(𝔓/𝔭)` by `restrictScalars_eq_pow_inertiaDeg`, and
-`AlgEquiv.restrictScalars` is injective. -/
+The converse direction is uniqueness rather than a second computation: a Frobenius of
+$`\operatorname{Gal}(L/M)` at {lean}`Q` exists, is carried to $`\sigma^f(\mathfrak{P}/\mathfrak{p})`
+by {name}`restrictScalars_eq_pow_inertiaDeg`, and {name}`AlgEquiv.restrictScalars` is injective. -/
 theorem isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg
     [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) (τ : L ≃ₐ[M] L) :
@@ -208,9 +228,9 @@ theorem isArithFrobAt_iff_restrictScalars_eq_pow_inertiaDeg
     (h.trans (restrictScalars_eq_pow_inertiaDeg hσ hτ₀).symm)
   exact this ▸ hτ₀
 
-/-- **The power of the Frobenius fixes the intermediate field.** Even though `M / K` need not be
-normal, and `σ` therefore need not preserve `M`, its `f(𝔓/𝔭)`-th power fixes `M` pointwise: it is
-the image of an element of `Gal(L/M)`. -/
+/-- *The power of the Frobenius fixes the intermediate field.* Even though $`M / K` need not be
+normal, and {lean}`σ` therefore need not preserve {lean}`M`, its $`f(\mathfrak{P}/\mathfrak{p})`-th
+power fixes {lean}`M` pointwise: it is the image of an element of $`\operatorname{Gal}(L/M)`. -/
 theorem pow_inertiaDeg_apply_algebraMap [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) (y : M) :
     (σ ^ (Q.under (𝓞 M)).inertiaDeg (𝓞 K)) (algebraMap M L y) = algebraMap M L y := by
@@ -218,13 +238,14 @@ theorem pow_inertiaDeg_apply_algebraMap [Algebra.IsUnramifiedAt (𝓞 K) Q]
   rw [← restrictScalars_eq_pow_inertiaDeg hσ hτ]
   exact τ.commutes y
 
-/-- **At residue degree one the restricted Frobenius does not move.** If `𝔓 = Q ∩ 𝓞 M` has
-residue degree one over `𝓞 K`, then the restriction to `Gal(L/K)` of an arithmetic Frobenius of
-`Gal(L/M)` at `Q` is the arithmetic Frobenius of `Gal(L/K)` at `Q` itself.
+/-- *At residue degree one the restricted Frobenius does not move.* If
+$`\mathfrak{P} = Q \cap \mathcal{O} M` has residue degree one over {lean}`𝓞 K`, then the restriction
+to $`\operatorname{Gal}(L/K)` of an arithmetic Frobenius of $`\operatorname{Gal}(L/M)` at {lean}`Q`
+is the arithmetic Frobenius of $`\operatorname{Gal}(L/K)` at {lean}`Q` itself.
 
-This is the case a fixed-field fibre count runs through: it contracts the primes of `M` whose
-residue degree over `K` is one, exactly so that the restriction of the relative Frobenius is the
-absolute one. -/
+This is the case a fixed-field fibre count runs through: it contracts the primes of {lean}`M` whose
+residue degree over {lean}`K` is one, exactly so that the restriction of the relative Frobenius is
+the absolute one. -/
 theorem restrictScalars_eq_of_inertiaDeg_eq_one [Algebra.IsUnramifiedAt (𝓞 K) Q]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q)
     {τ : L ≃ₐ[M] L} (hτ : IsArithFrobAt (𝓞 M) τ Q)
@@ -234,13 +255,16 @@ theorem restrictScalars_eq_of_inertiaDeg_eq_one [Algebra.IsUnramifiedAt (𝓞 K)
 
 end
 
-/-- **The tower formula, in the form the Artin symbol consumes.** For number fields `K ⊆ M ⊆ L`
-with `L / K` and `L / M` Galois, a prime `Q` of `𝓞 L` with `𝔓 = Q ∩ 𝓞 M` and `𝔭 = Q ∩ 𝓞 K`, and
-`𝔭` unramified in `L`, every arithmetic Frobenius `σ ∈ Gal(L/K)` at `Q` has `σ ^ f(𝔓/𝔭)` as the
-image in `Gal(L/K)` of an arithmetic Frobenius at `Q` in `Gal(L/M)`.
+/-- *The tower formula, in the form the Artin symbol consumes.* For number fields
+$`K \subseteq M \subseteq L` with $`L / K` and $`L / M` Galois, a prime {lean}`Q` of {lean}`𝓞 L`
+with $`\mathfrak{P} = Q \cap \mathcal{O} M` and $`\mathfrak{p} = Q \cap \mathcal{O} K`, and
+{lean}`𝔭` unramified in {lean}`L`, every arithmetic Frobenius $`\sigma \in \operatorname{Gal}(L/K)`
+at {lean}`Q` has $`\sigma^f(\mathfrak{P}/\mathfrak{p})` as the image in $`\operatorname{Gal}(L/K)`
+of an arithmetic Frobenius at {lean}`Q` in $`\operatorname{Gal}(L/M)`.
 
-The unramifiedness hypothesis is phrased for all primes above `𝔭`, matching the argument that
-`NumberField.artinSymbol` takes; only its value at `Q` is used. -/
+The unramifiedness hypothesis is phrased for all primes above {lean}`𝔭`, matching the argument that
+{name (scope := "TauCeti.NumberTheory.NumberField.ArtinSymbol")}`NumberField.artinSymbol` takes;
+only its value at {lean}`Q` is used. -/
 theorem exists_isArithFrobAt_pow_inertiaDeg (M : Type*) [Field M]
     [Algebra K M] [Algebra M L] [IsScalarTower K M L]
     (Q : Ideal (𝓞 L)) [Q.IsPrime]
@@ -264,13 +288,15 @@ variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Alge
   [IsGalois K L] {M : Type*} [Field M] [NumberField M] [Algebra K M] [Algebra M L]
   [IsScalarTower K M L]
 
-/-- **The tower formula for Mathlib's chosen Frobenius.** Mathlib's `arithFrobAt` picks a
-Frobenius coherently across the fibre above a prime of the base; at an unramified `Q` the choices
-over `𝓞 K` and over `𝓞 M` are related by the tower formula, because at such a `Q` there is
-nothing left to choose.
+/-- *The tower formula for Mathlib's chosen Frobenius.* Mathlib's {name}`arithFrobAt` picks a
+Frobenius coherently across the fibre above a prime of the base; at an unramified {lean}`Q` the
+choices over {lean}`𝓞 K` and over {lean}`𝓞 M` are related by the tower formula, because at such a
+{lean}`Q` there is nothing left to choose.
 
-This is the form the Artin symbol is built from, `NumberField.artinSymbol` being the conjugacy
-class of `arithFrobAt (𝓞 K) (L ≃ₐ[K] L)` at a prime above `𝔭`. -/
+This is the form the Artin symbol is built from,
+{name (scope := "TauCeti.NumberTheory.NumberField.ArtinSymbol")}`NumberField.artinSymbol` being the
+conjugacy class of {lean}`arithFrobAt (S := 𝓞 L) (𝓞 K) (L ≃ₐ[K] L)` at a prime above
+$`\mathfrak{p}`. -/
 theorem restrictScalars_arithFrobAt_eq_pow_inertiaDeg [IsGalois M L] (Q : Ideal (𝓞 L))
     [Q.IsPrime] [Finite (𝓞 L ⧸ Q)] [Algebra.IsUnramifiedAt (𝓞 K) Q] :
     AlgEquiv.restrictScalars K (arithFrobAt (𝓞 M) (L ≃ₐ[M] L) Q) =
@@ -286,13 +312,14 @@ variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L]
   {M : Type*} [Field M] [Algebra K M] [Algebra M L] [IsScalarTower K M L]
   {Q : Ideal (𝓞 L)} [Q.IsPrime]
 
-/-- **A relative Frobenius at residue degree one restricts to an absolute one.**  If `Q ∩ 𝓞 M`
-has residue degree one over `𝓞 K`, then the restriction to `Gal(L/K)` of an arithmetic Frobenius
-of `Gal(L/M)` at `Q` is itself an arithmetic Frobenius at `Q` over `𝓞 K`.
+/-- *A relative Frobenius at residue degree one restricts to an absolute one.* If
+$`Q \cap \mathcal{O} M` has residue degree one over {lean}`𝓞 K`, then the restriction to
+$`\operatorname{Gal}(L/K)` of an arithmetic Frobenius of $`\operatorname{Gal}(L/M)` at {lean}`Q` is
+itself an arithmetic Frobenius at {lean}`Q` over {lean}`𝓞 K`.
 
 Residue degree one says the two residue fields have the same size, and restricting scalars does
 not move the automorphism, so the two Frobenius conditions are the same condition. Neither
-`L / K` Galois nor `Q` unramified is needed: this is a statement about `Q` alone. -/
+$`L / K` Galois nor {lean}`Q` unramified is needed: this is a statement about {lean}`Q` alone. -/
 theorem isArithFrobAt_restrictScalars_of_inertiaDeg_eq_one
     {τ : L ≃ₐ[M] L} (hτ : IsArithFrobAt (𝓞 M) τ Q)
     (hf : (Q.under (𝓞 M)).inertiaDeg (𝓞 K) = 1) :
@@ -316,9 +343,10 @@ end
 
 /-! ### Trivial relative Frobenius elements
 
-A prime that is already inert enough over `ℚ` has trivial relative Frobenius: if the absolute
-Frobenius `ρ` at `Q` has `ρ ^ n = 1` and the residue field of `Q ∩ 𝓞 M` has `p ^ n` elements, then
-the residue action of the relative Frobenius, raising to the power `p ^ n`, is the identity.
+A prime that is already inert enough over $`\mathbb{Q}` has trivial relative Frobenius: if the
+absolute Frobenius $`\rho` at $`Q` has $`\rho^n = 1` and the residue field of
+$`Q \cap \mathcal{O} M` has $`p^n` elements, then the residue action of the relative Frobenius,
+raising to the power $`p^n`, is the identity.
 -/
 
 section
@@ -326,11 +354,11 @@ section
 variable {L : Type*} [Field L] [NumberField L] {M : Type*} [Field M] [Algebra M L]
   {Q : Ideal (𝓞 L)}
 
-/-- **The identity is a relative Frobenius at a prime whose base residue field absorbs the
-absolute one.** With `M ⊆ L` number fields, `Q` a prime of `𝓞 L` above the rational prime `p`, and
-`ρ ∈ Gal(L/ℚ)` an arithmetic Frobenius at `Q` over `ℤ` with `ρ ^ n = 1`, the residue field of
-`Q ∩ 𝓞 M` having `p ^ n` elements forces the relative residue action `x ↦ x ^ p ^ n` to be the
-identity. -/
+/-- *The identity is a relative Frobenius at a prime whose base residue field absorbs the absolute
+one.* With $`M \subseteq L` number fields, {lean}`Q` a prime of {lean}`𝓞 L` above the rational prime
+{lean}`p`, and $`\rho \in \operatorname{Gal}(L/\mathbb{Q})` an arithmetic Frobenius at {lean}`Q`
+over $`\mathbb{Z}` with $`\rho^n = 1`, the residue field of $`Q \cap \mathcal{O} M` having $`p^n`
+elements forces the relative residue action $`x \mapsto x^{p^n}` to be the identity. -/
 theorem isArithFrobAt_one_of_pow_eq_one {p n : ℕ} {ρ : L ≃ₐ[ℚ] L}
     [Q.LiesOver (Ideal.span {(p : ℤ)})] (hρ : IsArithFrobAt ℤ ρ Q) (hρn : ρ ^ n = 1)
     (hcard : Nat.card (𝓞 M ⧸ Q.under (𝓞 M)) = p ^ n) :
@@ -343,10 +371,10 @@ theorem isArithFrobAt_one_of_pow_eq_one {p n : ℕ} {ρ : L ≃ₐ[ℚ] L}
 
 variable [Q.IsPrime]
 
-/-- **The relative Frobenius is trivial at such a prime.** Under the hypotheses of
-`NumberField.isArithFrobAt_one_of_pow_eq_one`, and with `L / M` unramified at `Q`, every
-arithmetic Frobenius of `Gal(L/M)` at `Q` is the identity. No normality hypothesis on `L/M`
-is needed. -/
+/-- *The relative Frobenius is trivial at such a prime.* Under the hypotheses of
+{name}`NumberField.isArithFrobAt_one_of_pow_eq_one`, and with $`L / M` unramified at {lean}`Q`,
+every arithmetic Frobenius of $`\operatorname{Gal}(L/M)` at {lean}`Q` is the identity. No normality
+hypothesis on $`L/M` is needed. -/
 theorem isArithFrobAt_eq_one_of_pow_eq_one [Algebra.IsUnramifiedAt (𝓞 M) Q]
     {p n : ℕ} {ρ : L ≃ₐ[ℚ] L} [Q.LiesOver (Ideal.span {(p : ℤ)})] (hρ : IsArithFrobAt ℤ ρ Q)
     (hρn : ρ ^ n = 1) (hcard : Nat.card (𝓞 M ⧸ Q.under (𝓞 M)) = p ^ n)

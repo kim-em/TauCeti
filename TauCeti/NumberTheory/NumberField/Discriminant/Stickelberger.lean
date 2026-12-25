@@ -8,33 +8,42 @@ module
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import TauCeti.LinearAlgebra.Matrix.LeibnizPart
 public import TauCeti.RingTheory.Invariant.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of number fields are squares minus four times integers
 
-The discriminant of a number field, and more generally of any `ℚ`-basis of the field consisting of
-algebraic integers, has the form `s ^ 2 - 4 * p` with `s p : ℤ`. This refines Stickelberger's
-congruence `NumberField.discr_emod_four_eq_zero_or_one` from Mathlib by exhibiting the witnesses.
+The discriminant of a number field, and more generally of any $`\mathbb{Q}`-basis of the field
+consisting of algebraic integers, has the form $`s^2 - 4 \cdot p` with $`s p : \mathbb{Z}`. This
+refines Stickelberger's congruence
+{name (scope := "Mathlib.NumberTheory.NumberField.Discriminant.Basic")}`NumberField.discr_emod_four_eq_zero_or_one`
+from Mathlib by exhibiting the witnesses.
 
-Let `b` be a `ℚ`-basis of the number field `K` consisting of algebraic integers, and let `M` be the
-matrix of its images under the embeddings of `K` into an algebraic closure `E` of `ℚ`, so that
-`disc b = (det M) ^ 2`. Splitting the Leibniz expansion of `det M` into the sums `P` and `N` over
-the even and the odd permutations gives `disc b = (P + N) ^ 2 - 4 * (P * N)`. An automorphism of
-`E` permutes the embeddings, hence the columns of `M`, and so fixes `P + N` and `P * N`. Both are
-algebraic integers, so both are rational integers, and `disc b` is a square minus four times an
-integer. Taking `b` to be an integral basis gives the same form for `NumberField.discr K`.
+Let $`b` be a $`\mathbb{Q}`-basis of the number field $`K` consisting of algebraic integers, and let
+$`M` be the matrix of its images under the embeddings of $`K` into an algebraic closure $`E` of
+$`\mathbb{Q}`, so that $`\operatorname{disc}(b) = (\det M)^2`. Splitting the Leibniz expansion of
+$`\det M` into the sums $`P` and $`N` over the even and the odd permutations gives
+$`\operatorname{disc}(b) = (P + N)^2 - 4 \cdot (P \cdot N)`. An automorphism of $`E` permutes the
+embeddings, hence the columns of $`M`, and so fixes $`P + N` and $`P \cdot N`. Both are algebraic
+integers, so both are rational integers, and $`\operatorname{disc}(b)` is a square minus four times
+an integer. Taking $`b` to be an integral basis gives the same form for {name}`NumberField.discr` of
+$`K`.
 
 ## Main results
 
-* `Module.Basis.exists_discr_eq_sq_sub_four_mul_of_isIntegral`: the discriminant of a
-  `ℚ`-basis of algebraic integers has the form `s ^ 2 - 4 * p` with `s p : ℤ`.
-* `TauCeti.NumberField.exists_discr_eq_sq_sub_four_mul`: the same for the discriminant of `K`.
+* {forward}`Module.Basis.exists_discr_eq_sq_sub_four_mul_of_isIntegral`: the discriminant of a
+  $`\mathbb{Q}`-basis of algebraic integers has the form $`s^2 - 4 \cdot p` with
+  $`s p : \mathbb{Z}`.
+* {forward}`TauCeti.NumberField.exists_discr_eq_sq_sub_four_mul`: the same for the discriminant of
+  $`K`.
 
 ## References
 
-* L. Stickelberger, *Über eine neue Eigenschaft der Diskriminanten algebraischer Zahlkörper*,
+* L. Stickelberger, _Über eine neue Eigenschaft der Diskriminanten algebraischer Zahlkörper_,
   Verhandlungen des ersten Internationalen Mathematiker-Kongresses (1897).
-* W. Narkiewicz, *Elementary and Analytic Theory of Algebraic Numbers*, Chapter 4.
+* W. Narkiewicz, _Elementary and Analytic Theory of Algebraic Numbers_, Chapter 4.
 -/
 
 public section
@@ -46,10 +55,11 @@ namespace Module.Basis
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The discriminant of a basis of algebraic integers is a square minus four times an
-integer.** For a `ℚ`-basis `b` of a number field consisting of algebraic integers, there are
-`s p : ℤ` with `Algebra.discr ℚ b = s ^ 2 - 4 * p`; here `s` and `p` are the sum and the product of
-the even and the odd parts of the Leibniz expansion of the embedding determinant. -/
+/-- *The discriminant of a basis of algebraic integers is a square minus four times an integer.* For
+a $`\mathbb{Q}`-basis {lean}`b` of a number field consisting of algebraic integers, there are
+$`s p : \mathbb{Z}` with $`\operatorname{disc}_{\mathbb{Q}}(b) = s^2 - 4 \cdot p`; here $`s` and
+$`p` are the sum and the product of the even and the odd parts of the Leibniz expansion of the
+embedding determinant. -/
 theorem exists_discr_eq_sq_sub_four_mul_of_isIntegral {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i)) :
     ∃ s p : ℤ, Algebra.discr ℚ b = s ^ 2 - 4 * p := by
@@ -90,7 +100,7 @@ end Module.Basis
 
 namespace TauCeti.NumberField
 
-/-- **The discriminant of a number field is a square minus four times an integer.** -/
+/-- *The discriminant of a number field is a square minus four times an integer.* -/
 theorem exists_discr_eq_sq_sub_four_mul (K : Type*) [Field K] [NumberField K] :
     ∃ s p : ℤ, NumberField.discr K = s ^ 2 - 4 * p := by
   obtain ⟨s, p, h⟩ :=

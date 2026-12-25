@@ -23,54 +23,72 @@ import TauCeti.NumberTheory.LSeries.Convolution
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dedekind zeta function of a cyclotomic field
 
-Let `K` be an `n`-th cyclotomic field over `ℚ` (`n ≠ 0`). This file proves the
-Dirichlet-coefficient, local Euler-factor, convergent `Re s > 1`, and residue-at-`1` identities
-factoring the Dedekind zeta function `ζ_K` into Dirichlet `L`-functions attached to the primitive
-characters `χ.primitiveCharacter` of the characters `χ : DirichletCharacter ℂ n`:
+Let $`K` be an $`n`-th cyclotomic field over $`\mathbb{Q}` ($`n \ne 0`). This file proves the
+Dirichlet-coefficient, local Euler-factor, convergent $`\operatorname{Re} s > 1`, and
+residue-at-$`1` identities factoring the Dedekind zeta function $`\zeta_K` into Dirichlet
+$`L`-functions attached to the primitive characters
+$`\chi`.{name}`DirichletCharacter.primitiveCharacter` of the characters $`\chi` in
+{forward_lean}`DirichletCharacter ℂ n`:
 
-* **Local Euler factors** (`prod_primesOverFinset_one_sub_absNorm_cpow_neg`): at every rational
-  prime `p` (including ramified primes dividing `n`),
-  `∏ P | p, (1 - N(P) ^ (-s)) = ∏ χ, (1 - χ.primitiveCharacter p * p ^ (-s))`.
-* **Dirichlet coefficients** (`normCoeff_one_eq_prod_primitiveCharacter`,
-  `dedekindZetaCoeff_eq_prod_primitiveCharacter`): the ideal-counting arithmetic function
-  `normCoeff K 1` is the Dirichlet convolution
-  `∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·)`.
-* **Convergent factorization** (`dedekindZeta_eq_prod_LFunction_primitiveCharacter`,
-  `dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter`): on `Re s > 1`,
-  `ζ_K(s) = ∏ χ, L(s, χ.primitiveCharacter) = ζ(s) ∏_{χ ≠ 1} L(s, χ.primitiveCharacter)`.
-* **Level-`n` imprimitive comparison** (`dedekindZeta_mul_prod_eq_prod_LFunction`): multiplying
-  `ζ_K(s)` by `∏ χ, ∏ p ∈ n.primeFactors, (1 - χ.primitiveCharacter p * p ^ (-s))` recovers the
-  product `∏ χ : DirichletCharacter ℂ n, L(s, χ)` of level-`n` `L`-functions.
-* **Residue at `s = 1`** (`dedekindZeta_residue_eq_prod_LFunction_one`): the residue of `ζ_K` at
-  `1` is `∏_{χ ≠ 1} L(1, χ.primitiveCharacter)`.
+* *Local Euler factors*
+  ({forward (full := TauCeti.NumberField.prod_primesOverFinset_one_sub_absNorm_cpow_neg)}`prod_primesOverFinset_one_sub_absNorm_cpow_neg`):
+  at every rational prime $`p` (including ramified primes dividing $`n`),
+  $`\prod_{P \mid p} (1 - N(P)^{-s}) = \prod_{\chi} (1 - \operatorname{primitiveCharacter}(\chi)(p) \cdot p^{-s})`.
+* *Dirichlet coefficients*
+  ({forward (full := TauCeti.NumberField.normCoeff_one_eq_prod_primitiveCharacter)}`normCoeff_one_eq_prod_primitiveCharacter`,
+  {forward (full := TauCeti.NumberField.dedekindZetaCoeff_eq_prod_primitiveCharacter)}`dedekindZetaCoeff_eq_prod_primitiveCharacter`):
+  the ideal-counting arithmetic function $`\operatorname{normCoeff}(K, 1)` is the Dirichlet
+  convolution
+  {forward_lean}`∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·)`.
+* *Convergent factorization*
+  ({forward (full := TauCeti.NumberField.dedekindZeta_eq_prod_LFunction_primitiveCharacter)}`dedekindZeta_eq_prod_LFunction_primitiveCharacter`,
+  {forward (full := TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter)}`dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter`):
+  on $`\operatorname{Re} s > 1`,
+  $`\zeta_K(s) = \prod_{\chi} L(s, \operatorname{primitiveCharacter}(\chi)) = \zeta(s) \prod_{\chi \ne 1} L(s, \operatorname{primitiveCharacter}(\chi))`.
+* *Level-$`n` imprimitive comparison*
+  ({forward (full := TauCeti.NumberField.dedekindZeta_mul_prod_eq_prod_LFunction)}`dedekindZeta_mul_prod_eq_prod_LFunction`):
+  multiplying $`\zeta_K(s)` by
+  $`\prod_{\chi} \prod_{p \in \operatorname{primeFactors}(n)} (1 - \operatorname{primitiveCharacter}(\chi)(p) \cdot p^{-s})`
+  recovers the product $`\prod_{\chi : \operatorname{DirichletCharacter}(\mathbb{C}, n)} L(s, \chi)`
+  of level-$`n` $`L`-functions.
+* *Residue at $`s = 1`*
+  ({forward (full := TauCeti.NumberField.dedekindZeta_residue_eq_prod_LFunction_one)}`dedekindZeta_residue_eq_prod_LFunction_one`):
+  the residue of $`\zeta_K` at $`1` is
+  $`\prod_{\chi \ne 1} L(1, \operatorname{primitiveCharacter}(\chi))`.
 
 ## Main results
 
-* `TauCeti.NumberField.card_primesOverFinset_eq_totient_div_orderOf`: there are
-  `m.totient / orderOf (p : ZMod m)` primes of `𝓞 K` above `p`.
-* `TauCeti.NumberField.prod_primesOverFinset_one_sub_absNorm_cpow_neg`,
-  `TauCeti.NumberField.prod_primesOverFinset_inv_one_sub_absNorm_cpow_neg`: local Euler-factor
-  identity at every rational prime `p`.
-* `TauCeti.NumberField.normCoeff_one_eq_prod_primitiveCharacter`,
-  `TauCeti.NumberField.dedekindZetaCoeff_eq_prod_primitiveCharacter`: Dirichlet-coefficient
-  factorization of `ζ_K`.
-* `TauCeti.NumberField.dedekindZeta_eq_prod_LFunction_primitiveCharacter`,
-  `TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter`,
-  `TauCeti.NumberField.dedekindZeta_mul_prod_eq_prod_LFunction`: factorization of `dedekindZeta K s`
-  for `1 < s.re`.
-* `TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction_primitiveCharacter`: when `ψ` is
-  the only nonprincipal character modulo `n`, `ζ_K(s) = ζ(s) L(s, ψ.primitiveCharacter)` for
-  `1 < s.re`.
-* `TauCeti.NumberField.dedekindZeta_residue_eq_prod_LFunction_one`: residue of `ζ_K` at `s = 1`.
+* {forward}`TauCeti.NumberField.card_primesOverFinset_eq_totient_div_orderOf`: there are
+  $`\operatorname{totient}(m) / \operatorname{orderOf}(p : \operatorname{ZMod}(m))` primes of
+  $`\mathcal{O} K` above $`p`.
+* {forward}`TauCeti.NumberField.prod_primesOverFinset_one_sub_absNorm_cpow_neg`,
+  {forward}`TauCeti.NumberField.prod_primesOverFinset_inv_one_sub_absNorm_cpow_neg`: local
+  Euler-factor identity at every rational prime $`p`.
+* {forward}`TauCeti.NumberField.normCoeff_one_eq_prod_primitiveCharacter`,
+  {forward}`TauCeti.NumberField.dedekindZetaCoeff_eq_prod_primitiveCharacter`: Dirichlet-coefficient
+  factorization of $`\zeta_K`.
+* {forward}`TauCeti.NumberField.dedekindZeta_eq_prod_LFunction_primitiveCharacter`,
+  {forward}`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter`,
+  {forward}`TauCeti.NumberField.dedekindZeta_mul_prod_eq_prod_LFunction`: factorization of
+  $`\operatorname{dedekindZeta}(K, s)` for $`1 < \operatorname{Re} s`.
+* {forward}`TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction_primitiveCharacter`: when
+  $`\psi` is the only nonprincipal character modulo $`n`,
+  $`\zeta_K(s) = \zeta(s) L(s, \operatorname{primitiveCharacter}(\psi))` for
+  $`1 < \operatorname{Re} s`.
+* {forward}`TauCeti.NumberField.dedekindZeta_residue_eq_prod_LFunction_one`: residue of $`\zeta_K`
+  at $`s = 1`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 4.3.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, Corollary 5.11.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 4.3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, Corollary 5.11.
 -/
 
 public section
@@ -89,18 +107,20 @@ section Local
 
 variable {n p k m : ℕ} [hp : Fact p.Prime] [IsCyclotomicExtension {n} ℚ K]
 
-/-- **Cardinality of `primesOverFinset` in a cyclotomic field.** If `n = p ^ k * m` with `¬ p ∣ m`,
-the number of primes of `𝓞 K` above `p` is `m.totient / orderOf (p : ZMod m)`. -/
+/-- *Cardinality of {name}`primesOverFinset` in a cyclotomic field.* If $`n = p^k \cdot m` with
+$`\neg p \mid m`, the number of primes of {lean}`𝓞 K` above {lean}`p` is
+{lean}`m.totient / orderOf (p : ZMod m)`. -/
 theorem card_primesOverFinset_eq_totient_div_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     (primesOverFinset (span {(p : ℤ)}) (𝓞 K)).card = m.totient / orderOf (p : ZMod m) := by
   rw [← Set.ncard_coe_finset, coe_primesOverFinset (span_singleton_natCast_ne_bot hp.out.ne_zero),
     ← ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul (K := K) hn hm,
     Nat.mul_div_cancel _ (ZMod.orderOf_natCast_pos_of_not_dvd hp.out hm)]
 
-/-- **Local polynomial Euler-factor identity at a rational prime.** In an `n`-th cyclotomic field
-over `ℚ` (`n ≠ 0`), at any rational prime `p` and any `s : ℂ`, the product of `1 - N(P) ^ (-s)` over
-the primes `P` of `𝓞 K` above `p` equals the product of `1 - χ.primitiveCharacter p * p ^ (-s)` over
-all Dirichlet characters `χ` modulo `n`. -/
+/-- *Local polynomial Euler-factor identity at a rational prime.* In an {lean}`n`-th cyclotomic
+field over $`\mathbb{Q}` ($`n \ne 0`), at any rational prime {lean}`p` and any $`s : \mathbb{C}`,
+the product of $`1 - N(P)^{-s}` over the primes $`P` of {lean}`𝓞 K` above {lean}`p` equals the
+product of $`1 - \operatorname{primitiveCharacter}(\chi)(p) \cdot p^{-s}` over all Dirichlet
+characters $`\chi` modulo {lean}`n`. -/
 theorem prod_primesOverFinset_one_sub_absNorm_cpow_neg [NeZero n] (s : ℂ) :
     ∏ P ∈ primesOverFinset (span {(p : ℤ)}) (𝓞 K), (1 - (absNorm P : ℂ) ^ (-s)) =
       ∏ χ : DirichletCharacter ℂ n, (1 - χ.primitiveCharacter p * (p : ℂ) ^ (-s)) := by
@@ -116,8 +136,8 @@ theorem prod_primesOverFinset_one_sub_absNorm_cpow_neg [NeZero n] (s : ℂ) :
     ← Complex.natCast_cpow_natCast_mul p (orderOf (p : ZMod m)) (-s),
     Complex.cpow_nat_mul (p : ℂ) (orderOf (p : ZMod m)) (-s)]
 
-/-- **Local Euler-factor identity at a rational prime.** Inverted form of
-`prod_primesOverFinset_one_sub_absNorm_cpow_neg`. -/
+/-- *Local Euler-factor identity at a rational prime.* Inverted form of
+{name}`prod_primesOverFinset_one_sub_absNorm_cpow_neg`. -/
 theorem prod_primesOverFinset_inv_one_sub_absNorm_cpow_neg [NeZero n] (s : ℂ) :
     ∏ P ∈ primesOverFinset (span {(p : ℤ)}) (𝓞 K), (1 - (absNorm P : ℂ) ^ (-s))⁻¹ =
       ∏ χ : DirichletCharacter ℂ n, (1 - χ.primitiveCharacter p * (p : ℂ) ^ (-s))⁻¹ := by
@@ -126,16 +146,17 @@ theorem prod_primesOverFinset_inv_one_sub_absNorm_cpow_neg [NeZero n] (s : ℂ) 
 
 end Local
 
-/-! ### Global Dirichlet-coefficient, `L`-series, and residue factorizations -/
+/-! ### Global Dirichlet-coefficient, $`L`-series, and residue factorizations -/
 
 section Global
 
 variable {n : ℕ} [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
-/-- **Dirichlet-coefficient factorization of `ζ_K` for a cyclotomic field.** In an `n`-th cyclotomic
-field over `ℚ` (`n ≠ 0`), the ideal-counting arithmetic function `normCoeff K 1` equals the
-Dirichlet convolution of `toArithmeticFunction (χ.primitiveCharacter ·)` over all characters
-`χ : DirichletCharacter ℂ n`. -/
+/-- *Dirichlet-coefficient factorization of $`\zeta_K` for a cyclotomic field.* In an {lean}`n`-th
+cyclotomic field over $`\mathbb{Q}` ($`n \ne 0`), the ideal-counting arithmetic function
+{lean}`normCoeff K 1` equals the Dirichlet convolution of
+$`\operatorname{toArithmeticFunction}(\operatorname{primitiveCharacter}(\chi))` over all characters
+$`\chi` in {forward_lean}`DirichletCharacter ℂ n`. -/
 theorem normCoeff_one_eq_prod_primitiveCharacter :
     normCoeff K 1 =
       ∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·) := by
@@ -165,18 +186,20 @@ theorem normCoeff_one_eq_prod_primitiveCharacter :
       (R := ℂ) (N := n) hp
   exact inv_unique ((mul_comm _ _).trans h1) ((mul_comm _ _).trans h2)
 
-/-- **Ideal-counting coefficients of `ζ_K` for a cyclotomic field.** For every `k ≠ 0`, the number
-`dedekindZetaCoeff K k` of integral ideals of `𝓞 K` of norm `k` equals the `k`-th coefficient of
-`∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·)`. -/
+/-- *Ideal-counting coefficients of $`\zeta_K` for a cyclotomic field.* For every $`k \ne 0`, the
+number {lean}`dedekindZetaCoeff K k` of integral ideals of {lean}`𝓞 K` of norm {lean}`k` equals the
+{lean}`k`-th coefficient of
+{lean}`∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·)`. -/
 theorem dedekindZetaCoeff_eq_prod_primitiveCharacter {k : ℕ} (hk : k ≠ 0) :
     (dedekindZetaCoeff K k : ℂ) =
       (∏ χ : DirichletCharacter ℂ n, toArithmeticFunction (χ.primitiveCharacter ·)) k := by
   have h := congr($(normCoeff_one_eq_prod_primitiveCharacter (K := K) (n := n)) k)
   simpa [normCoeff_one_apply, hk] using h
 
-/-- **Factorization of `ζ_K` on `Re s > 1` into primitive Dirichlet `L`-functions.** For an `n`-th
-cyclotomic field `K` over `ℚ` (`n ≠ 0`) and `1 < s.re`,
-`dedekindZeta K s = ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s`. -/
+/-- *Factorization of $`\zeta_K` on $`\operatorname{Re} s > 1` into primitive Dirichlet
+$`L`-functions.* For an {lean}`n`-th cyclotomic field {lean}`K` over $`\mathbb{Q}` ($`n \ne 0`) and
+{lean}`1 < s.re`,
+{lean}`dedekindZeta K s = ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s`. -/
 theorem dedekindZeta_eq_prod_LFunction_primitiveCharacter {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
       ∏ χ : DirichletCharacter ℂ n, χ.primitiveCharacter.LFunction s := by
@@ -185,9 +208,10 @@ theorem dedekindZeta_eq_prod_LFunction_primitiveCharacter {s : ℂ} (hs : 1 < s.
     (fun χ _ ↦ χ.primitiveCharacter.LSeriesHasSum_toArithmeticFunction hs)).LSeries_eq
 
 open scoped Classical in
-/-- **Factorization of `ζ_K` on `Re s > 1` with `riemannZeta` separated.** For an `n`-th cyclotomic
-field `K` over `ℚ` (`n ≠ 0`) and `1 < s.re`,
-`dedekindZeta K s = riemannZeta s * ∏ χ ≠ 1, χ.primitiveCharacter.LFunction s`. -/
+/-- *Factorization of $`\zeta_K` on $`\operatorname{Re} s > 1` with {name}`riemannZeta` separated.*
+For an {lean}`n`-th cyclotomic field {lean}`K` over $`\mathbb{Q}` ($`n \ne 0`) and {lean}`1 < s.re`,
+{lean}`dedekindZeta K s = riemannZeta s * ∏ χ : DirichletCharacter ℂ n with χ ≠ 1, χ.primitiveCharacter.LFunction s`.
+-/
 theorem dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
       riemannZeta s *
@@ -195,10 +219,11 @@ theorem dedekindZeta_eq_riemannZeta_mul_prod_LFunction_primitiveCharacter {s : �
   rw [dedekindZeta_eq_prod_LFunction_primitiveCharacter (n := n) hs,
     DirichletCharacter.prod_LFunction_primitiveCharacter_eq_riemannZeta_mul]
 
-/-- **Factorization of `ζ_K` when there is a single nonprincipal character.** If `ψ` is the only
-nonprincipal Dirichlet character modulo `n` (as for `n = 3, 4, 6`, where `φ(n) = 2` and `K` is
-an imaginary quadratic field), then on `Re s > 1`,
-`dedekindZeta K s = riemannZeta s * ψ.primitiveCharacter.LFunction s`. -/
+/-- *Factorization of $`\zeta_K` when there is a single nonprincipal character.* If {lean}`ψ` is the
+only nonprincipal Dirichlet character modulo {lean}`n` (as for $`n = 3, 4, 6`, where
+$`\varphi(n) = 2` and {lean}`K` is an imaginary quadratic field), then on
+$`\operatorname{Re} s > 1`,
+{lean}`dedekindZeta K s = riemannZeta s * ψ.primitiveCharacter.LFunction s`. -/
 theorem dedekindZeta_eq_riemannZeta_mul_LFunction_primitiveCharacter
     {ψ : DirichletCharacter ℂ n} (hψ : ψ ≠ 1) (h : ∀ χ : DirichletCharacter ℂ n, χ ≠ 1 → χ = ψ)
     {s : ℂ} (hs : 1 < s.re) :
@@ -208,9 +233,9 @@ theorem dedekindZeta_eq_riemannZeta_mul_LFunction_primitiveCharacter
     Finset.prod_filter, Finset.prod_eq_single ψ (fun χ _ hχ ↦ ite_eq_right fun h1 ↦ hχ (h χ h1))
       (by simp), ite_eq_left hψ]
 
-/-- **Imprimitive level-`n` comparison for `ζ_K` on `Re s > 1`.** Multiplying `dedekindZeta K s` by
-the Euler factors missing at primes dividing `n` gives the product of the level-`n` Dirichlet
-`L`-functions `χ.LFunction s`. -/
+/-- *Imprimitive level-{lean}`n` comparison for $`\zeta_K` on $`\operatorname{Re} s > 1`.*
+Multiplying {lean}`dedekindZeta K s` by the Euler factors missing at primes dividing {lean}`n` gives
+the product of the level-{lean}`n` Dirichlet $`L`-functions $`\operatorname{LFunction}(\chi, s)`. -/
 theorem dedekindZeta_mul_prod_eq_prod_LFunction {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s *
         (∏ χ : DirichletCharacter ℂ n,
@@ -221,9 +246,11 @@ theorem dedekindZeta_mul_prod_eq_prod_LFunction {s : ℂ} (hs : 1 < s.re) :
       (fun h ↦ by simp [h] at hs)]
 
 open scoped Classical in
-/-- **Residue of `ζ_K` at `s = 1` for a cyclotomic field.** The residue `dedekindZeta_residue K` of
-the Dedekind zeta function of an `n`-th cyclotomic field over `ℚ` (`n ≠ 0`) equals the product of
-`χ.primitiveCharacter.LFunction 1` over all nonprincipal characters `χ` modulo `n`. -/
+/-- *Residue of $`\zeta_K` at $`s = 1` for a cyclotomic field.* The residue
+{lean}`dedekindZeta_residue K` of the Dedekind zeta function of an {lean}`n`-th cyclotomic field
+over $`\mathbb{Q}` ($`n \ne 0`) equals the product of
+$`\operatorname{LFunction}(\operatorname{primitiveCharacter}(\chi), 1)` over all nonprincipal
+characters $`\chi` modulo {lean}`n`. -/
 theorem dedekindZeta_residue_eq_prod_LFunction_one :
     (dedekindZeta_residue K : ℂ) =
       ∏ χ : DirichletCharacter ℂ n with χ ≠ 1, χ.primitiveCharacter.LFunction 1 := by

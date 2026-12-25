@@ -11,39 +11,45 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.DedekindZeta.ExpBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal zeta sum of the integral finite adeles of a number field
 
-Let `E` be a number field of degree `d = [E : ℚ]` and `Ô` its integral finite adeles. The ideal
-zeta sum `ζ_Ô(s) = ∑_I [Ô : I]^(-s)`, over the ideals of finite index of `Ô`
-(`Module.submoduleZeta`), equals the ideal zeta sum of `𝓞 E`
-(`IsDedekindDomain.FiniteAdeleRing.submoduleZeta_integralAdeles`), which is the sum of `N(𝔟)^(-s)`
-over the nonzero ideals `𝔟` of `𝓞 E`. For `s ≥ 2` it is therefore the value `ζ_E(s)` of the
-Dedekind zeta function (`TauCeti.submoduleZeta_eq_ofReal_dedekindZeta_re`), whose logarithm is at
-most `2 ^ (3 - s) d` (`TauCeti.log_dedekindZeta_re_le_two_rpow_mul_finrank`). So the powers of
-`ζ_Ô(s)` are bounded above by `1 + 2^(-u)`, uniformly in fields of bounded degree: if
-`n d ≤ 2 ^ v`, then `ζ_Ô(u + v + 4)^n ≤ 1 + 2^(-u)` for every `u`, since a real power `z^n` with
-`n log z ≤ ε ≤ 1 / 2` is at most `1 + 2 ε` (`TauCeti.pow_le_one_add_two_mul_of_log_le`). Such
-bounds control the integrals over the frequencies of the Gauss sums of a hermitian form of large
-rank over `Ô`.
+Let $`E` be a number field of degree $`d = [E : \mathbb{Q}]` and {forward_lean}`Ô` its integral
+finite adeles. The ideal zeta sum $`\zeta_{\hat{O}}(s) = \sum_I [\hat{O} : I]^{-s}`, over the ideals
+of finite index of {forward_lean}`Ô` ({name}`Module.submoduleZeta`), equals the ideal zeta sum of
+$`\mathcal{O} E` ({name}`IsDedekindDomain.FiniteAdeleRing.submoduleZeta_integralAdeles`), which is
+the sum of $`N(\mathfrak{b})^{-s}` over the nonzero ideals $`\mathfrak{b}` of $`\mathcal{O} E`. For
+$`s \ge 2` it is therefore the value $`\zeta_E(s)` of the Dedekind zeta function
+({name}`TauCeti.submoduleZeta_eq_ofReal_dedekindZeta_re`), whose logarithm is at most $`2^{3 - s} d`
+({name}`TauCeti.log_dedekindZeta_re_le_two_rpow_mul_finrank`). So the powers of
+$`\zeta_{\hat{O}}(s)` are bounded above by $`1 + 2^{-u}`, uniformly in fields of bounded degree: if
+$`n d \le 2^v`, then $`\zeta_{\hat{O}}(u + v + 4)^n \le 1 + 2^{-u}` for every $`u`, since a real
+power $`z^n` with $`n \log z \le \varepsilon \le 1 / 2` is at most $`1 + 2 \varepsilon`
+({name}`TauCeti.pow_le_one_add_two_mul_of_log_le`). Such bounds control the integrals over the
+frequencies of the Gauss sums of a hermitian form of large rank over {forward_lean}`Ô`.
 
 ## Main results
 
-* `TauCeti.submoduleZeta_integralAdeles_pow_le`: if `n [E : ℚ] ≤ 2 ^ v`, then
-  `ζ_Ô(u + v + 4)^n ≤ 1 + 2^(-u)`.
+* {forward}`TauCeti.submoduleZeta_integralAdeles_pow_le`: if $`n [E : \mathbb{Q}] \le 2^v`, then
+  $`\zeta_{\hat{O}}(u + v + 4)^n \le 1 + 2^{-u}`.
 
 ## Attribution
 
-`TauCeti.submoduleZeta_integralAdeles_pow_le` and its proof plan (compare the ideals of finite
-index of `Ô` with those of `𝓞 E`, then bound the logarithm of `ζ_E(s)` by its Euler product)
-follow `New.idealZeta_intAdeles_pow_le` in the file `src/Lib/SiegelWeil/Mass.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here `E` is any
-number field.
+{forward}`TauCeti.submoduleZeta_integralAdeles_pow_le` and its proof plan (compare the ideals of
+finite index of {forward_lean}`Ô` with those of $`\mathcal{O} E`, then bound the logarithm of
+$`\zeta_E(s)` by its Euler product) follow the source's lemma bounding the powers of the ideal zeta
+sum of the integral adeles in the file
+[src/Lib/SiegelWeil/Mass.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/SiegelWeil/Mass.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here
+$`E` is any number field.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5 (the Euler product of `ζ_E`).
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5 (the Euler product of $`\zeta_E`).
 -/
 
 public section
@@ -55,10 +61,11 @@ namespace TauCeti
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- **Powers of the ideal zeta sum of the integral finite adeles are at most `1 + 2^(-u)`.**
-Let `Ô` be the integral finite adeles of a number field `E`. If `n [E : ℚ] ≤ 2 ^ v`, then
-`ζ_Ô(u + v + 4)^n ≤ 1 + 2^(-u)` for every `u`, where `ζ_Ô(s) = ∑_I [Ô : I]^(-s)` over the ideals of
-finite index of `Ô`. -/
+/-- *Powers of the ideal zeta sum of the integral finite adeles are at most $`1 + 2^{-u}`.* Let
+{forward_lean}`Ô` be the integral finite adeles of a number field {lean}`E`. If
+$`n [E : \mathbb{Q}] \le 2^v`, then $`\zeta_{\hat{O}}(u + v + 4)^n \le 1 + 2^{-u}` for every
+{lean}`u`, where $`\zeta_{\hat{O}}(s) = \sum_I [\hat{O} : I]^{-s}` over the ideals of finite index
+of {forward_lean}`Ô`. -/
 theorem submoduleZeta_integralAdeles_pow_le {n u v : ℕ} (h : n * Module.finrank ℚ E ≤ 2 ^ v) :
     Module.submoduleZeta (integralAdeles (𝓞 E) E) (integralAdeles (𝓞 E) E) (u + v + 4) ^ n ≤
       1 + 2⁻¹ ^ u := by

@@ -9,14 +9,17 @@ public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.NormOne
 public import TauCeti.RepresentationTheory.Automorphic.Kernel
 import TauCeti.MeasureTheory.Group.FundamentalDomain.Discrete
 
+set_option doc.verso true
+
 /-!
 # The rational sum for the norm-one adelic convolution kernel
 
-Let `G = Spec H` be an affine group of finite type over a number field `K`. The product formula
-places its rational diagonal in `G(𝔸_K)¹`. For a compactly supported function on this group,
-the sum indexed by `G(K)` converges to the automorphic kernel on `G(K) ∖ G(𝔸_K)¹`. Each rational
-point is counted once, by injectivity of the diagonal. Integrating the kernel on this quotient
-recovers right convolution on the norm-one adelic group.
+Let $`G = \operatorname{Spec} H` be an affine group of finite type over a number field $`K`. The
+product formula places its rational diagonal in $`G(\mathbb{A}_K)^1`. For a compactly supported
+function on this group, the sum indexed by $`G(K)` converges to the automorphic kernel on
+$`G(K) \setminus G(\mathbb{A}_K)^1`. Each rational point is counted once, by injectivity of the
+diagonal. Integrating the kernel on this quotient recovers right convolution on the norm-one adelic
+group.
 -/
 
 public section

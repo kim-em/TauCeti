@@ -13,39 +13,44 @@ import Mathlib.Topology.Algebra.ClopenNhdofOne
 import TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.Basic
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compact
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component of the idele class group
 
-Let `K` be a number field and let `D_K = Subgroup.connectedComponentOfOne C_K` be the connected
-component of the identity in the idele class group `C_K`.  This file shows that `D_K` is exactly
-the part of `C_K` that no ray class group sees, and that the quotient `C_K / D_K` is a profinite
-group.
+Let $`K` be a number field and let $`D_K = ` {name}`Subgroup.connectedComponentOfOne` $`C_K` be the
+connected component of the identity in the idele class group $`C_K`. This file shows that $`D_K` is
+exactly the part of $`C_K` that no ray class group sees, and that the quotient $`C_K / D_K` is a
+profinite group.
 
-* Every ray subgroup is open, hence contains `D_K`.
-* The ideles concentrated at one infinite place with positive real components lie in `D_K`, and
-  their idele norms exhaust `ℝ>0`.  Hence `C_K = C_K¹ · D_K`, and `C_K / D_K` is a continuous
-  image of the compact norm-one idele class group `C_K¹`.
-* `D_K` is a closed normal subgroup, so `C_K / D_K` is Hausdorff, and the quotient of a
-  topological group by its identity component is totally disconnected.  Together with
-  compactness, these instances make `C_K / D_K` a profinite group (`ProfiniteGrp.of` applies).
-* Since the open subgroups of the profinite group `C_K / D_K` separate its points, and every open
-  subgroup of `C_K` contains a ray subgroup, `D_K` is the intersection of all ray subgroups.
+* Every ray subgroup is open, hence contains $`D_K`.
+* The ideles concentrated at one infinite place with positive real components lie in $`D_K`, and
+  their idele norms exhaust $`\mathbb{R}>0`. Hence $`C_K = C_K^1 \cdot D_K`, and $`C_K / D_K` is a
+  continuous image of the compact norm-one idele class group $`C_K^1`.
+* $`D_K` is a closed normal subgroup, so $`C_K / D_K` is Hausdorff, and the quotient of a
+  topological group by its identity component is totally disconnected. Together with compactness,
+  these instances make $`C_K / D_K` a profinite group
+  ({name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic")}`ProfiniteGrp.of`
+  applies).
+* Since the open subgroups of the profinite group $`C_K / D_K` separate its points, and every open
+  subgroup of $`C_K` contains a ray subgroup, $`D_K` is the intersection of all ray subgroups.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.connectedComponentOfOne_le_raySubgroup`: the identity component
-  lies in every ray subgroup.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.exists_mem_connectedComponentOfOne_ideleClassNorm_eq`:
+* {forward}`TauCeti.GlobalNumberFields.connectedComponentOfOne_le_raySubgroup`: the identity
+  component lies in every ray subgroup.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.exists_mem_connectedComponentOfOne_ideleClassNorm_eq`:
   every positive real number is the idele class norm of an element of the identity component.
-* `TauCeti.GlobalNumberFields.IdeleClassGroup.compactSpace_quotient_connectedComponentOfOne`:
-  the quotient of `C_K` by its identity component is compact.
-* `TauCeti.GlobalNumberFields.iInf_raySubgroup`: the intersection of all ray subgroups is the
-  identity component.
+* {forward}`TauCeti.GlobalNumberFields.IdeleClassGroup.compactSpace_quotient_connectedComponentOfOne`:
+  the quotient of $`C_K` by its identity component is compact.
+* {forward}`TauCeti.GlobalNumberFields.iInf_raySubgroup`: the intersection of all ray subgroups is
+  the identity component.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IX.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IX.
 -/
 
 public section
@@ -65,7 +70,7 @@ theorem connectedComponentOfOne_le_raySubgroup (𝔪 : Modulus K) :
 
 namespace IdeleClassGroup
 
-/-- **The idele class norm is surjective on the identity component**: every positive real number
+/-- *The idele class norm is surjective on the identity component*: every positive real number
 is the idele class norm of an element of the identity component of the idele class group. -/
 theorem exists_mem_connectedComponentOfOne_ideleClassNorm_eq (t : ℝ≥0ˣ) :
     ∃ d ∈ Subgroup.connectedComponentOfOne (IdeleClassGroup (𝓞 K) K), ideleClassNorm d = t := by
@@ -90,9 +95,9 @@ theorem exists_mem_connectedComponentOfOne_ideleClassNorm_eq (t : ℝ≥0ˣ) :
 
 variable (K)
 
-/-- **The quotient of the idele class group by its identity component is compact.**
-With the instances `QuotientGroup.instT3Space` and
-`QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne`, this makes the quotient a
+/-- *The quotient of the idele class group by its identity component is compact.*
+With the instances {name}`QuotientGroup.instT3Space` and
+{name}`QuotientGroup.totallyDisconnectedSpace_connectedComponentOfOne`, this makes the quotient a
 profinite group. -/
 instance compactSpace_quotient_connectedComponentOfOne :
     CompactSpace (IdeleClassGroup (𝓞 K) K ⧸

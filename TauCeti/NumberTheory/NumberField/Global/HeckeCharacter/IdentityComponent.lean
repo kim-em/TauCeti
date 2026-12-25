@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.C
 import TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Hecke characters trivial on the identity component
 
@@ -23,13 +25,13 @@ the complex units have no small subgroups; it therefore factors through a finite
 Conversely, the open kernel of a finite-order character contains the identity component.
 
 The proof uses the profiniteness established in
-`TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.ClassGroup` and the
-no-small-subgroups theorem `ContinuousMonoidHom.exists_mem_nhds_one_forall_le_ker`.
+{module}`TauCeti.NumberTheory.NumberField.Global.Ideles.IdentityComponent.ClassGroup` and the
+no-small-subgroups theorem {name}`ContinuousMonoidHom.exists_mem_nhds_one_forall_le_ker`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IX.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IX.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-- A Hecke character has finite order exactly when its kernel contains the identity component
 of the idele class group. In particular, triviality on the identity component suffices to use
-`HeckeCharacter.conductor`. -/
+{name}`HeckeCharacter.conductor`. -/
 theorem isFiniteOrder_iff_connectedComponentOfOne_le_ker (χ : HeckeCharacter K) :
     χ.IsFiniteOrder ↔
       Subgroup.connectedComponentOfOne (IdeleClassGroup (𝓞 K) K) ≤ χ.ker := by

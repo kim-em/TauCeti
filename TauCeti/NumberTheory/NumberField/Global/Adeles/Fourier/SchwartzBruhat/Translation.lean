@@ -7,6 +7,8 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Basic
 
+set_option doc.verso true
+
 /-!
 # Translation of adelic Schwartz–Bruhat functions
 

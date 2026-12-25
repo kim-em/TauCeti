@@ -19,18 +19,23 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Frobenius
 import TauCeti.NumberTheory.NumberField.Quadratic.Inert
 import TauCeti.RingTheory.Ideal.LiesOver
 
+set_option doc.verso true
+
 /-!
 # Decomposition groups in cyclotomic composita
 
-In `E = K(μₙ)`, a prime above `p` away from the level and base discriminant is fixed by
+In $`E = K(\mu_n)`, a prime above $`p` away from the level and base discriminant is fixed by
 an automorphism precisely when its restriction and cyclotomic exponent are the same power
 of the two Frobenius coordinates. Over an imaginary quadratic base at an inert prime, the
 translates that fix the prime or take it to its conjugate correspond to even or odd powers
-of the unit `−p mod n`, respectively.
+of the unit $`-p \bmod n`, respectively.
 
-The signed convention is that of `New.Parameters.smul_eq_self_iff_of_inert` and
-`New.Parameters.smul_eq_star_iff_of_inert` in `New/Derivatives/Field/PrimeDecomposition.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+The signed convention is that of the source's lemma characterizing when a translate fixes an inert
+prime and the source's lemma characterizing when a translate takes an inert prime to its conjugate
+in [New/Derivatives/Field/PrimeDecomposition.lean][PrimeDecomposition] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[PrimeDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean
 -/
 
 public section
@@ -48,9 +53,9 @@ variable {K E : Type*} [Field K] [NumberField K] [Field E] [NumberField E]
   {p : ℕ} (Q : Ideal (𝓞 E)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
 
 variable [IsGalois ℚ K] in
-/-- An automorphism of a cyclotomic compositum fixes a prime above `p` exactly when its two
-coordinates are a common power of the two Frobenius coordinates. Here `τ` is an arithmetic
-Frobenius at the contracted prime and `p` is prime to the level and base discriminant. -/
+/-- An automorphism of a cyclotomic compositum fixes a prime above {lean}`p` exactly when its two
+coordinates are a common power of the two Frobenius coordinates. Here {lean}`τ` is an arithmetic
+Frobenius at the contracted prime and {lean}`p` is prime to the level and base discriminant. -/
 theorem smul_eq_self_iff_exists_pow_restrictNormal_and_autToPow (hζ : IsPrimitiveRoot ζ n)
     (hp : p.Prime) (hn : p.Coprime n) (hdisc : (discr K).natAbs.Coprime p)
     {τ : K ≃ₐ[ℚ] K} (hτ : IsArithFrobAt ℤ τ (Q.under (𝓞 K))) (σ : E ≃ₐ[ℚ] E) :
@@ -93,9 +98,9 @@ theorem smul_eq_self_iff_exists_pow_restrictNormal_and_autToPow (hζ : IsPrimiti
 
 variable [Algebra.IsQuadraticExtension ℚ K] [IsGalois ℚ E]
 
-/-- At an inert prime of an imaginary quadratic base, an automorphism over the base fixes `Q`
-when its cyclotomic exponent is an even power of `−p`, and sends `Q` to its conjugate when it
-is an odd power. The right side specifies the parity by the exponent `i` on conjugation. -/
+/-- At an inert prime of an imaginary quadratic base, an automorphism over the base fixes {lean}`Q`
+when its cyclotomic exponent is an even power of $`-p`, and sends {lean}`Q` to its conjugate when it
+is an odd power. The right side specifies the parity by the exponent {lean}`i` on conjugation. -/
 theorem smul_eq_complexConjugationAt_pow_smul_iff_of_inert (hζ : IsPrimitiveRoot ζ n)
     (hp : p.Prime) (hn : p.Coprime n) (hdeg : (Q.under (𝓞 K)).inertiaDeg ℤ = 2)
     (w : InfinitePlace E) (hw : w.IsRamified ℚ)

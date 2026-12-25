@@ -11,77 +11,92 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace
 import TauCeti.MeasureTheory.Group.FundamentalDomain
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fundamental domain for a number field in its adeles
 
-Let `K` be a number field, `K_∞` its infinite adele ring, identified with the Minkowski mixed
-space `ℝ^{r₁} × ℂ^{r₂}` by `NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace`, and
-`Ô = ∏_v 𝒪_v` the integral finite adeles. Let `F` be the half-open fundamental parallelotope
-`ZSpan.fundamentalDomain` of the image of `𝓞_K` in the mixed space, for the basis
-`NumberField.mixedEmbedding.latticeBasis K`.
+Let $`K` be a number field, $`K_{\infty}` its infinite adele ring, identified with the Minkowski
+mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` by
+{name}`NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace`, and $`\hat{O} = \prod_v \mathcal{O}_v`
+the integral finite adeles. Let $`F` be the half-open fundamental parallelotope
+{name}`ZSpan.fundamentalDomain` of the image of $`\mathcal{O}_K` in the mixed space, for the basis
+{name}`NumberField.mixedEmbedding.latticeBasis` of $`K`.
 
-The set `F × Ô` of adeles whose infinite part lies in `F` and whose finite part is integral meets
-every coset of the diagonal copy of `K` exactly once. Strong approximation subtracts an element
-of `K` that makes the finite part integral; what remains free is an algebraic integer, since
-`K ∩ Ô = 𝓞_K`, and it is fixed uniquely by moving the infinite part into `F`. So `F × Ô` is a
-measurable fundamental domain for `K` acting on the adeles, for every measure, and its closure
-is compact.
+The set {forward_lean}`F × Ô` of adeles whose infinite part lies in $`F` and whose finite part is
+integral meets every coset of the diagonal copy of $`K` exactly once. Strong approximation subtracts
+an element of $`K` that makes the finite part integral; what remains free is an algebraic integer,
+since $`K \cap \hat{O} = \mathcal{O}_K`, and it is fixed uniquely by moving the infinite part into
+$`F`. So {forward_lean}`F × Ô` is a measurable fundamental domain for $`K` acting on the adeles, for
+every measure, and its closure is compact.
 
-For the product of Lebesgue measure on the mixed space (transported to `K_∞`) and any measure
-`μ_f` on the finite adeles, `F × Ô` has measure `2^{−r₂} √|d_K| · μ_f(Ô)`, the covolume of
-`𝓞_K` in the mixed space (`NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`)
-times the mass of `Ô`. In particular it has measure one when `μ_f(Ô) = 2^{r₂} / √|d_K|`, the
-normalization of Haar measure on the finite adeles for which `K` has covolume one.
+For the product of Lebesgue measure on the mixed space (transported to $`K_{\infty}`) and any
+measure $`\mu_f` on the finite adeles, {forward_lean}`F × Ô` has measure
+$`2^{-r_2} \sqrt{|d_K|} \cdot \mu_f(\hat{O})`, the covolume of $`\mathcal{O}_K` in the mixed space
+({name}`NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis`) times the mass of
+{forward_lean}`Ô`. In particular it has measure one when $`\mu_f(\hat{O}) = 2^{r_2} / \sqrt{|d_K|}`,
+the normalization of Haar measure on the finite adeles for which $`K` has covolume one.
 
-The same holds coordinatewise for the vectors `K^ι ⊂ 𝔸_K^ι` over a finite type `ι`, with the
-fundamental domain `(F × Ô)^ι`.
+The same holds coordinatewise for the vectors $`K^{\iota} \subset \mathbb{A}_K^{\iota}` over a
+finite type $`\iota`, with the fundamental domain $`(F \times \hat{O})^{\iota}`.
 
-The explicit domain for `K = ℚ`, with `[0, 1)` in place of `F`, is
-`TauCeti.GlobalNumberFields.ratFundamentalDomain`.
+The explicit domain for $`K = \mathbb{Q}`, with $`[0, 1)` in place of $`F`, is
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.RatFundamentalDomain")}`TauCeti.GlobalNumberFields.ratFundamentalDomain`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.infiniteAdeleFundamentalDomain`: the fundamental parallelotope `F`
-  of `𝓞_K`, as a set of infinite adeles.
-* `TauCeti.GlobalNumberFields.adeleFundamentalDomain`: the set `F × Ô` of adeles.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleFundamentalDomain`: the fundamental
+  parallelotope $`F` of $`\mathcal{O}_K`, as a set of infinite adeles.
+* {forward}`TauCeti.GlobalNumberFields.adeleFundamentalDomain`: the set {forward_lean}`F × Ô` of
+  adeles.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.existsUnique_sub_algebraMap_mem_adeleFundamentalDomain`: every adele
-  has exactly one translate by an element of `K` in `F × Ô`.
-* `TauCeti.GlobalNumberFields.isAddFundamentalDomain_adeleFundamentalDomain`: `F × Ô` is a
-  fundamental domain for the diagonal copy of `K`, for every measure on the adeles.
-* `MeasureTheory.IsAddFundamentalDomain.measure_eq_adeleFundamentalDomain`: for a
-  translation-invariant measure, every fundamental domain of `K` has the measure of `F × Ô`.
-* `TauCeti.GlobalNumberFields.isCompact_closure_adeleFundamentalDomain`: `F × Ô` is relatively
-  compact.
-* `TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le`: every adele has
-  a translate by `K` with infinite components of norm at most some `R` and integral finite part.
-* `TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain`,
-  `TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain_eq_one`: the measure of `F × Ô`, and
-  its value one for the self-dual normalization of `Ô`.
-* `TauCeti.GlobalNumberFields.isAddFundamentalDomain_pi_adeleFundamentalDomain`,
-  `TauCeti.GlobalNumberFields.measure_pi_adeleFundamentalDomain`: the same for `K^ι ⊂ 𝔸_K^ι`.
-* `TauCeti.GlobalNumberFields.measurableSet_setOf_ringEquiv_mixedSpace_mem_and_snd_mem`,
-  `TauCeti.GlobalNumberFields.measure_pi_setOf_ringEquiv_mixedSpace_mem_and_snd_mem`: the vectors
-  in `𝔸_K^ι` with infinite components in `A` and finite components in `B` form a measurable set,
-  of measure `vol(A) · μ_f(B) ^ #ι`.
+* {forward}`TauCeti.GlobalNumberFields.existsUnique_sub_algebraMap_mem_adeleFundamentalDomain`:
+  every adele has exactly one translate by an element of $`K` in {forward_lean}`F × Ô`.
+* {forward}`TauCeti.GlobalNumberFields.isAddFundamentalDomain_adeleFundamentalDomain`:
+  {forward_lean}`F × Ô` is a fundamental domain for the diagonal copy of $`K`, for every measure on
+  the adeles.
+* {forward}`MeasureTheory.IsAddFundamentalDomain.measure_eq_adeleFundamentalDomain`: for a
+  translation-invariant measure, every fundamental domain of $`K` has the measure of
+  {forward_lean}`F × Ô`.
+* {forward}`TauCeti.GlobalNumberFields.isCompact_closure_adeleFundamentalDomain`:
+  {forward_lean}`F × Ô` is relatively compact.
+* {forward}`TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le`: every adele
+  has a translate by $`K` with infinite components of norm at most some $`R` and integral finite
+  part.
+* {forward}`TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain`,
+  {forward}`TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain_eq_one`: the measure of
+  {forward_lean}`F × Ô`, and its value one for the self-dual normalization of {forward_lean}`Ô`.
+* {forward}`TauCeti.GlobalNumberFields.isAddFundamentalDomain_pi_adeleFundamentalDomain`,
+  {forward}`TauCeti.GlobalNumberFields.measure_pi_adeleFundamentalDomain`: the same for
+  $`K^{\iota} \subset \mathbb{A}_K^{\iota}`.
+* {forward}`TauCeti.GlobalNumberFields.measurableSet_setOf_ringEquiv_mixedSpace_mem_and_snd_mem`,
+  {forward}`TauCeti.GlobalNumberFields.measure_pi_setOf_ringEquiv_mixedSpace_mem_and_snd_mem`: the
+  vectors in $`\mathbb{A}_K^{\iota}` with infinite components in $`A` and finite components in $`B`
+  form a measurable set, of measure $`\operatorname{vol}(A) \cdot \mu_f(B)^{\#\iota}`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, Theorem 4.1.4.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, Theorem 4.1.4.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
 
 ## Provenance
 
-`TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le` is adapted from
-`New.exists_toAdele_add_eq_nsmul` in the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean), file
-`src/Lib/Weil/DualPair/ShortIsotropicVectors.lean`, lines 275-288. There every adele is reduced
-modulo `E` to `M` times a bounded adele with integral finite part, for a nonzero natural number
-`M`; here the bounded representative itself is stated, and the scaling is left to the caller.
+{forward}`TauCeti.GlobalNumberFields.exists_forall_exists_norm_fst_sub_algebraMap_le` is adapted
+from the source's auxiliary lemma on translating adeles to multiples of bounded adeles in the
+community Riemann Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis,
+revision [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), file
+[src/Lib/Weil/DualPair/ShortIsotropicVectors.lean][ShortIsotropicVectors], lines 275-288. There
+every adele is reduced modulo $`E` to $`M` times a bounded adele with integral finite part, for a
+nonzero natural number $`M`; here the bounded representative itself is stated, and the scaling is
+left to the caller.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[ShortIsotropicVectors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ShortIsotropicVectors.lean
 -/
 
 public section
@@ -98,17 +113,17 @@ variable (K : Type*) [Field K] [NumberField K]
 /-! ### The infinite part -/
 
 open Classical in
-/-- The half-open fundamental parallelotope of the image of `𝓞_K` in the Minkowski mixed space,
-as a set of infinite adeles: the infinite adeles whose image in the mixed space lies in
-`ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis K)`. -/
+/-- The half-open fundamental parallelotope of the image of $`\mathcal{O}_K` in the Minkowski mixed
+space, as a set of infinite adeles: the infinite adeles whose image in the mixed space lies in
+{lean}`ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis K)`. -/
 def infiniteAdeleFundamentalDomain : Set K∞ :=
   InfiniteAdeleRing.ringEquiv_mixedSpace K ⁻¹'
     ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis K)
 
 open Classical in
 variable {K} in
-/-- An infinite adele lies in `F` exactly when its image in the mixed space lies in the
-fundamental parallelotope of `𝓞_K`. -/
+/-- An infinite adele lies in $`F` exactly when its image in the mixed space lies in the
+fundamental parallelotope of $`\mathcal{O}_K`. -/
 @[simp]
 theorem mem_infiniteAdeleFundamentalDomain_iff {z : K∞} :
     z ∈ infiniteAdeleFundamentalDomain K ↔
@@ -117,7 +132,7 @@ theorem mem_infiniteAdeleFundamentalDomain_iff {z : K∞} :
   Iff.rfl
 
 open Classical in
-/-- The fundamental parallelotope `F` is a measurable set of infinite adeles. -/
+/-- The fundamental parallelotope $`F` is a measurable set of infinite adeles. -/
 theorem measurableSet_infiniteAdeleFundamentalDomain :
     MeasurableSet (infiniteAdeleFundamentalDomain K) :=
   (InfiniteAdeleRing.continuous_ringEquiv_mixedSpace K).measurable
@@ -125,7 +140,7 @@ theorem measurableSet_infiniteAdeleFundamentalDomain :
 
 open Classical in
 /-- The image of an algebraic integer in the mixed space, as a point of the lattice spanned by
-`mixedEmbedding.latticeBasis K`. -/
+{lean}`mixedEmbedding.latticeBasis K`. -/
 private def latticePoint (y : 𝓞 K) :
     Submodule.span ℤ (Set.range (mixedEmbedding.latticeBasis K)) :=
   ⟨mixedEmbedding K (algebraMap (𝓞 K) K y),
@@ -145,8 +160,8 @@ private theorem latticePoint_surjective : Function.Surjective (latticePoint K) :
   exact ⟨y, rfl⟩
 
 open Classical in
-/-- Translating an infinite adele by an algebraic integer `y` moves its image in the mixed space
-by the lattice point of `-y`. -/
+/-- Translating an infinite adele by an algebraic integer {lean}`y` moves its image in the mixed
+space by the lattice point of $`-y`. -/
 private theorem sub_algebraMap_mem_infiniteAdeleFundamentalDomain_iff (z : K∞) (y : 𝓞 K) :
     z - algebraMap K K∞ (algebraMap (𝓞 K) K y) ∈ infiniteAdeleFundamentalDomain K ↔
       latticePoint K (-y) +ᵥ InfiniteAdeleRing.ringEquiv_mixedSpace K z ∈
@@ -157,7 +172,7 @@ private theorem sub_algebraMap_mem_infiniteAdeleFundamentalDomain_iff (z : K∞)
 
 open Classical in
 /-- Every infinite adele has exactly one translate by an algebraic integer in the fundamental
-parallelotope of `𝓞_K`. -/
+parallelotope of $`\mathcal{O}_K`. -/
 theorem existsUnique_sub_algebraMap_mem_infiniteAdeleFundamentalDomain (z : K∞) :
     ∃! y : 𝓞 K,
       z - algebraMap K K∞ (algebraMap (𝓞 K) K y) ∈ infiniteAdeleFundamentalDomain K := by
@@ -173,23 +188,24 @@ theorem existsUnique_sub_algebraMap_mem_infiniteAdeleFundamentalDomain (z : K∞
 
 /-! ### The fundamental domain in the adeles -/
 
-/-- The fundamental domain `F × Ô` of `K` in its adeles: the adeles whose infinite part lies in
-the fundamental parallelotope of `𝓞_K` and whose finite part is integral. -/
+/-- The fundamental domain {forward_lean}`F × Ô` of {lean}`K` in its adeles: the adeles whose
+infinite part lies in the fundamental parallelotope of $`\mathcal{O}_K` and whose finite part is
+integral. -/
 def adeleFundamentalDomain : Set 𝔸[K] :=
   infiniteAdeleFundamentalDomain K ×ˢ
     (FiniteAdeleRing.integralAdeles (𝓞 K) K : Set 𝔸ᶠ[K])
 
 variable {K} in
-/-- An adele lies in `F × Ô` exactly when its infinite part lies in `F` and its finite part is
-integral. -/
+/-- An adele lies in {forward_lean}`F × Ô` exactly when its infinite part lies in $`F` and its
+finite part is integral. -/
 @[simp]
 theorem mem_adeleFundamentalDomain_iff {a : 𝔸[K]} :
     a ∈ adeleFundamentalDomain K ↔
       a.1 ∈ infiniteAdeleFundamentalDomain K ∧ a.2 ∈ FiniteAdeleRing.integralAdeles (𝓞 K) K :=
   Iff.rfl
 
-/-- **A fundamental domain for `K` in its adeles.** Every adele has exactly one translate by an
-element of `K` in `F × Ô`. -/
+/-- *A fundamental domain for {lean}`K` in its adeles.* Every adele has exactly one translate by an
+element of {lean}`K` in {forward_lean}`F × Ô`. -/
 theorem existsUnique_sub_algebraMap_mem_adeleFundamentalDomain (a : 𝔸[K]) :
     ∃! x : K, a - algebraMap K 𝔸[K] x ∈ adeleFundamentalDomain K := by
   simp only [mem_adeleFundamentalDomain_iff, AdeleRing.fst_sub, AdeleRing.snd_sub,
@@ -212,13 +228,13 @@ theorem existsUnique_sub_algebraMap_mem_adeleFundamentalDomain (a : 𝔸[K]) :
     rw [← hy', map_add, ← sub_sub] at hx'i
     rw [← hy', hyu y' hx'i]
 
-/-- The fundamental domain `F × Ô` is measurable. -/
+/-- The fundamental domain {forward_lean}`F × Ô` is measurable. -/
 theorem measurableSet_adeleFundamentalDomain : MeasurableSet (adeleFundamentalDomain K) :=
   (measurableSet_infiniteAdeleFundamentalDomain K).prod
     (FiniteAdeleRing.isClosed_integralAdeles (𝓞 K) K).measurableSet
 
-/-- **`F × Ô` is a fundamental domain for `K` acting on its adeles**, for every measure on the
-adeles. -/
+/-- *{forward_lean}`F × Ô` is a fundamental domain for {lean}`K` acting on its adeles*, for every
+measure on the adeles. -/
 theorem isAddFundamentalDomain_adeleFundamentalDomain (μ : Measure 𝔸[K]) :
     IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) (adeleFundamentalDomain K) μ :=
   .of_existsUnique_sub (algebraMap K 𝔸[K]) (fun _ ↦ Iff.rfl)
@@ -226,9 +242,9 @@ theorem isAddFundamentalDomain_adeleFundamentalDomain (μ : Measure 𝔸[K]) :
     (existsUnique_sub_algebraMap_mem_adeleFundamentalDomain K)
 
 variable {K} in
-/-- **`𝔸_K / K` has a well-defined volume**: for a translation-invariant measure on the adeles,
-every null-measurable fundamental domain of `K` acting on `𝔸_K` has the same measure as
-`F × Ô`. -/
+/-- *$`\mathbb{A}_K / K` has a well-defined volume*: for a translation-invariant measure on the
+adeles, every null-measurable fundamental domain of {lean}`K` acting on $`\mathbb{A}_K` has the same
+measure as {forward_lean}`F × Ô`. -/
 theorem _root_.MeasureTheory.IsAddFundamentalDomain.measure_eq_adeleFundamentalDomain
     {μ : Measure 𝔸[K]} [μ.IsAddLeftInvariant] {s : Set 𝔸[K]}
     (hs : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) s μ) :
@@ -237,8 +253,9 @@ theorem _root_.MeasureTheory.IsAddFundamentalDomain.measure_eq_adeleFundamentalD
     (Set.countable_range (algebraMap K 𝔸[K])).to_subtype
   hs.measure_eq (isAddFundamentalDomain_adeleFundamentalDomain K μ)
 
-/-- The fundamental domain `F × Ô` is relatively compact: it lies in the product of the closed
-fundamental parallelepiped of `𝓞_K` with `Ô`, which is compact. -/
+/-- The fundamental domain {forward_lean}`F × Ô` is relatively compact: it lies in the product of
+the closed fundamental parallelepiped of $`\mathcal{O}_K` with {forward_lean}`Ô`, which is compact.
+-/
 theorem isCompact_closure_adeleFundamentalDomain :
     IsCompact (closure (adeleFundamentalDomain K)) := by
   classical
@@ -256,9 +273,9 @@ theorem isCompact_closure_adeleFundamentalDomain :
     exact ZSpan.fundamentalDomain_subset_parallelepiped _ ha.1
   exact hC.of_isClosed_subset isClosed_closure (closure_minimal hDC hC.isClosed)
 
-/-- **Bounded representatives of `𝔸_K / K`**: there is `R ≥ 0` such that every adele has a
-translate by an element of `K` whose components at the infinite places have norm at most `R` and
-whose finite part is integral. -/
+/-- *Bounded representatives of $`\mathbb{A}_K / K`*: there is $`R \ge 0` such that every adele has
+a translate by an element of {lean}`K` whose components at the infinite places have norm at most
+$`R` and whose finite part is integral. -/
 theorem exists_forall_exists_norm_fst_sub_algebraMap_le :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ a : 𝔸[K], ∃ x : K, (∀ w, ‖(a - algebraMap K 𝔸[K] x).1 w‖ ≤ R) ∧
       (a - algebraMap K 𝔸[K] x).2 ∈ FiniteAdeleRing.integralAdeles (𝓞 K) K := by
@@ -274,9 +291,9 @@ theorem exists_forall_exists_norm_fst_sub_algebraMap_le :
 /-! ### The measure of the fundamental domain -/
 
 open Classical in
-/-- **The measure of `F × Ô`.** For Lebesgue measure on the mixed space, transported to the
-infinite adeles, and any s-finite measure `μ` on the finite adeles, the fundamental domain
-`F × Ô` has measure `2^{−r₂} √|d_K| · μ(Ô)`. -/
+/-- *The measure of {forward_lean}`F × Ô`.* For Lebesgue measure on the mixed space, transported to
+the infinite adeles, and any s-finite measure {lean}`μ` on the finite adeles, the fundamental domain
+{forward_lean}`F × Ô` has measure $`2^{-r_2} \sqrt{|d_K|} \cdot \mu(\hat{O})`. -/
 theorem measure_adeleFundamentalDomain (μ : Measure 𝔸ᶠ[K]) [SFinite μ] :
     ((volume.map (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm).prod μ)
         (adeleFundamentalDomain K) =
@@ -290,8 +307,9 @@ theorem measure_adeleFundamentalDomain (μ : Measure 𝔸ᶠ[K]) [SFinite μ] :
     mixedEmbedding.volume_fundamentalDomain_latticeBasis]
 
 open Classical in
-/-- **`K` has covolume one in its adeles** for the normalization `μ(Ô) = 2^{r₂} / √|d_K|` of the
-measure on the finite adeles: then `F × Ô` has measure one. -/
+/-- *{lean}`K` has covolume one in its adeles* for the normalization
+$`\mu(\hat{O}) = 2^{r_2} / \sqrt{|d_K|}` of the measure on the finite adeles: then
+{forward_lean}`F × Ô` has measure one. -/
 theorem measure_adeleFundamentalDomain_eq_one (μ : Measure 𝔸ᶠ[K]) [SFinite μ]
     (hμ : μ (FiniteAdeleRing.integralAdeles (𝓞 K) K) =
       2 ^ InfinitePlace.nrComplexPlaces K / NNReal.sqrt ‖discr K‖₊) :
@@ -307,14 +325,16 @@ theorem measure_adeleFundamentalDomain_eq_one (μ : Measure 𝔸ᶠ[K]) [SFinite
 
 variable {ι : Type*}
 
-/-- Every adelic vector has exactly one translate by a vector over `K` in `(F × Ô)^ι`. -/
+/-- Every adelic vector has exactly one translate by a vector over {lean}`K` in
+$`(F \times \hat{O})^{\iota}`. -/
 theorem existsUnique_sub_algebraMap_mem_pi_adeleFundamentalDomain (a : ι → 𝔸[K]) :
     ∃! x : ι → K, (fun i ↦ a i - algebraMap K 𝔸[K] (x i)) ∈
       Set.univ.pi fun _ ↦ adeleFundamentalDomain K := by
   choose x hx hxu using fun i ↦ existsUnique_sub_algebraMap_mem_adeleFundamentalDomain K (a i)
   exact ⟨x, fun i _ ↦ hx i, fun x' hx' ↦ funext fun i ↦ hxu i (x' i) (hx' i trivial)⟩
 
-/-- **`(F × Ô)^ι` is a fundamental domain for `K^ι` acting on `𝔸_K^ι`**, for every measure. -/
+/-- *$`(F \times \hat{O})^{\iota}` is a fundamental domain for $`K^{\iota}` acting on
+$`\mathbb{A}_K^{\iota}`*, for every measure. -/
 theorem isAddFundamentalDomain_pi_adeleFundamentalDomain [Countable ι]
     (μ : Measure (ι → 𝔸[K])) :
     IsAddFundamentalDomain
@@ -328,7 +348,8 @@ theorem isAddFundamentalDomain_pi_adeleFundamentalDomain [Countable ι]
   exact ⟨x, funext hx⟩
 
 open Classical in
-/-- **The measure of `(F × Ô)^ι`** is the `#ι`-th power of that of `F × Ô`. -/
+/-- *The measure of $`(F \times \hat{O})^{\iota}`* is the $`\#\iota`-th power of that of
+{forward_lean}`F × Ô`. -/
 theorem measure_pi_adeleFundamentalDomain [Fintype ι] (μ : Measure 𝔸ᶠ[K]) [SigmaFinite μ] :
     Measure.pi (fun _ : ι ↦ (volume.map (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm).prod μ)
         (Set.univ.pi fun _ ↦ adeleFundamentalDomain K) =
@@ -338,8 +359,9 @@ theorem measure_pi_adeleFundamentalDomain [Fintype ι] (μ : Measure 𝔸ᶠ[K])
 
 variable {K} in
 open Classical InfiniteAdeleRing in
-/-- The vectors of `𝔸_K^ι` whose infinite components, read in the mixed space, lie in a measurable
-set `A` and whose finite components lie in a measurable set `B` form a measurable set. -/
+/-- The vectors of $`\mathbb{A}_K^{\iota}` whose infinite components, read in the mixed space, lie
+in a measurable set {lean}`A` and whose finite components lie in a measurable set {lean}`B` form a
+measurable set. -/
 theorem measurableSet_setOf_ringEquiv_mixedSpace_mem_and_snd_mem [Finite ι]
     {A : Set (ι → mixedEmbedding.mixedSpace K)} (hA : MeasurableSet A) {B : Set 𝔸ᶠ[K]}
     (hB : MeasurableSet B) :
@@ -352,10 +374,11 @@ theorem measurableSet_setOf_ringEquiv_mixedSpace_mem_and_snd_mem [Finite ι]
 
 variable {K} in
 open Classical InfiniteAdeleRing mixedEmbedding in
-/-- **The measure of a product set in `𝔸_K^ι`.** For Lebesgue measure at the infinite places,
-transported from the mixed space, and a σ-finite measure `μf` on the finite adeles, the vectors
-`x ∈ 𝔸_K^ι` whose infinite components, read in the mixed space, lie in a set `A` and whose finite
-components lie in `B` form a set of measure `vol(A) · μf(B) ^ #ι`. -/
+/-- *The measure of a product set in $`\mathbb{A}_K^{\iota}`.* For Lebesgue measure at the infinite
+places, transported from the mixed space, and a σ-finite measure {lean}`μf` on the finite adeles,
+the vectors $`x \in \mathbb{A}_K^{\iota}` whose infinite components, read in the mixed space, lie in
+a set {lean}`A` and whose finite components lie in {lean}`B` form a set of measure
+$`\operatorname{vol}(A) \cdot \mu_f(B)^{\#\iota}`. -/
 theorem measure_pi_setOf_ringEquiv_mixedSpace_mem_and_snd_mem [Fintype ι] (μf : Measure 𝔸ᶠ[K])
     [SigmaFinite μf] (A : Set (ι → mixedSpace K)) (B : Set 𝔸ᶠ[K]) :
     Measure.pi (fun _ : ι ↦ (volume.map (ringEquiv_mixedSpace K).symm).prod μf)

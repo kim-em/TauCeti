@@ -15,77 +15,103 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A number field is its own annihilator in its adeles
 
-Let `K` be a number field with adele ring `𝔸 = K∞ × 𝔸ᶠ` and standard additive character
-`ψ = adeleAddChar K`, `ψ (x) = exp (-2πi ∑_w Tr_{K_w/ℝ} x_w) · ψ_f (x_f)`, which is trivial on `K`.
-This file proves that `K` is exactly its own annihilator under the pairing `(x, y) ↦ ψ (x y)`:
-an adele `y` with `ψ (ξ y) = 1` for every `ξ ∈ K` lies in `K`. It follows that the pairing is
-nondegenerate: `ψ` is a primitive character, so it is nontrivial and `y ↦ (x ↦ ψ (x y))` is
-injective.
+Let $`K` be a number field with adele ring $`\mathbb{A} = K_\infty \times \mathbb{A}^f` and standard
+additive character $`\psi = \operatorname{adeleAddChar}(K)`,
+$`\psi(x) = \exp\left(-2\pi i \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w\right) \cdot \psi_f(x_f)`,
+which is trivial on $`K`. This file proves that $`K` is exactly its own annihilator under the
+pairing $`(x, y) \mapsto \psi(x y)`: an adele $`y` with $`\psi(\xi y) = 1` for every $`\xi \in K`
+lies in $`K`. It follows that the pairing is nondegenerate: $`\psi` is a primitive character, so it
+is nontrivial and $`y \mapsto (x \mapsto \psi(x y))` is injective.
 
 The proof is elementary and uses no Pontryagin duality.
 
-* The values of `ψ_f` are `exp (2πi q)` with `q` rational
-  (`exists_finiteAdeleAddChar_eq_fourierChar`), since by strong approximation every finite adele
-  is an element of `K` plus an integral finite adele. So if `ψ (ξ y) = 1` for all
-  `ξ ∈ K`, every trace `∑_w Tr_{K_w/ℝ} (ξ y_∞)_w` is rational.
-* An infinite adele all of whose traces against `K` are rational lies in `K`. Read in the mixed
-  space `ℝ^{r₁} × ℂ^{r₂}`, the trace of `ξ y_∞` is the Euclidean pairing of `y_∞` against
-  `traceToEuclidean K (σ ξ)` (`infiniteAdeleTrace_algebraMap_mul`), and a point of the mixed space
-  whose pairings against `K` are rational lies in `K`
-  (`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast`, in
-  `TauCeti.NumberField.mixedEmbedding`).
-* Subtracting that element of `K`, the finite part `z` satisfies `ψ_f (ξ z) = 1` for every
-  `ξ ∈ K`, hence for every finite adele `ξ` because `K` is dense in `𝔸ᶠ`. By the annihilator of
-  `Ô` under `ψ_f` (`forall_finiteAdeleAddChar_mul_eq_one_iff`), all multiples of `z` lie in
-  `𝔇⁻¹ Ô`; multiplying by an element of the different, all multiples of `z` by elements of `K` are
-  integral, which forces `z = 0`
-  (`IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles`).
+* The values of $`\psi_f` are $`\exp(2\pi i q)` with $`q` rational
+  ({name (full := TauCeti.GlobalNumberFields.exists_finiteAdeleAddChar_eq_fourierChar)}`exists_finiteAdeleAddChar_eq_fourierChar`),
+  since by strong approximation every finite adele is an element of $`K` plus an integral finite
+  adele. So if $`\psi(\xi y) = 1` for all $`\xi \in K`, every trace
+  $`\sum_w \operatorname{Tr}_{K_w/\mathbb{R}} (\xi y_{\infty})_w` is rational.
+* An infinite adele all of whose traces against $`K` are rational lies in $`K`. Read in the mixed
+  space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, the trace of $`\xi y_{\infty}` is the Euclidean
+  pairing of $`y_{\infty}` against $`\operatorname{traceToEuclidean}(K, \sigma(\xi))`
+  ({forward (full := TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap_mul)}`infiniteAdeleTrace_algebraMap_mul`),
+  and a point of the mixed space whose pairings against $`K` are rational lies in $`K`
+  ({name (full := TauCeti.NumberField.mixedEmbedding.exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast)}`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast`,
+  in {module}`TauCeti.NumberTheory.NumberField.CanonicalEmbedding.TraceDual`).
+* Subtracting that element of $`K`, the finite part $`z` satisfies $`\psi_f(\xi z) = 1` for every
+  $`\xi \in K`, hence for every finite adele $`\xi` because $`K` is dense in $`\mathbb{A}^f`. By the
+  annihilator of {forward_lean}`Ô` under $`\psi_f`
+  ({name (full := TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff)}`forall_finiteAdeleAddChar_mul_eq_one_iff`),
+  all multiples of $`z` lie in $`\mathfrak{D}^{-1} \hat{O}`; multiplying by an element of the
+  different, all multiples of $`z` by elements of $`K` are integral, which forces $`z = 0`
+  ({name}`IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one`: a finite
-  adele `z` with `ψ_f (ξ z) = 1` for every `ξ ∈ K` is zero.
-* `TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap_mul`: the trace of `ξ x` is the
-  Euclidean pairing of `x` against `traceToEuclidean K (σ ξ)` in the mixed space.
-* `TauCeti.GlobalNumberFields.exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast`: an
-  infinite adele whose traces against `K` are all rational lies in `K`.
-* `TauCeti.GlobalNumberFields.forall_adeleAddChar_algebraMap_mul_eq_one_iff`: **`K^⊥ = K`**, an
-  adele `y` satisfies `ψ (ξ y) = 1` for all `ξ ∈ K` exactly when `y ∈ K`.
-* `TauCeti.GlobalNumberFields.forall_adeleAddChar_sum_mul_eq_one_iff`: the same for `K^n ⊂ 𝔸^n`
-  with the pairing `ψ (∑_i ξ_i y_i)`.
-* `TauCeti.GlobalNumberFields.isPrimitive_adeleAddChar`: the pairing `ψ (x y)` on `𝔸` is
-  nondegenerate, that is, `ψ` is primitive. Hence `ψ` is nontrivial
-  (`AddChar.IsPrimitive.ne_one`) and `y ↦ (x ↦ ψ (x y))` is injective
-  (`AddChar.to_mulShift_inj_of_isPrimitive`).
+* {forward}`TauCeti.GlobalNumberFields.eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one`:
+  a finite adele $`z` with $`\psi_f(\xi z) = 1` for every $`\xi \in K` is zero.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap_mul`: the trace of $`\xi x` is
+  the Euclidean pairing of $`x` against $`\operatorname{traceToEuclidean}(K, \sigma(\xi))` in the
+  mixed space.
+* {forward}`TauCeti.GlobalNumberFields.exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast`:
+  an infinite adele whose traces against $`K` are all rational lies in $`K`.
+* {forward}`TauCeti.GlobalNumberFields.forall_adeleAddChar_algebraMap_mul_eq_one_iff`:
+  *$`K^\perp = K`*, an adele $`y` satisfies $`\psi(\xi y) = 1` for all $`\xi \in K` exactly when
+  $`y \in K`.
+* {forward}`TauCeti.GlobalNumberFields.forall_adeleAddChar_sum_mul_eq_one_iff`: the same for
+  $`K^n \subset \mathbb{A}^n` with the pairing $`\psi\left(\sum_i \xi_i y_i\right)`.
+* {forward}`TauCeti.GlobalNumberFields.isPrimitive_adeleAddChar`: the pairing $`\psi(x y)` on
+  $`\mathbb{A}` is nondegenerate, that is, $`\psi` is primitive. Hence $`\psi` is nontrivial
+  ({name (scope := "TauCeti.NumberTheory.LegendreSymbol.AddCharacter")}`AddChar.IsPrimitive.ne_one`)
+  and $`y \mapsto (x \mapsto \psi(x y))` is injective
+  ({name}`AddChar.to_mulShift_inj_of_isPrimitive`).
 
-The character `x ↦ ψ (-x)` has the same kernel, so all statements here hold for it as well.
+The character $`x \mapsto \psi (-x)` has the same kernel, so all statements here hold for it as
+well.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, Thesis (1950), in
-  J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory* (1967), Theorem 4.1.4.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, Thesis (1950), in
+  J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), Theorem 4.1.4.
 
 The argument follows grh-lean (https://github.com/lsernau/grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC),
-file `grh/src/Lib/Adelic/Adeles/StrongApproximation.lean`, where it is proved for totally complex
-fields through chosen complex embeddings; here it is stated for every number field. In this file,
-`eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one` adapts `New.eq_of_forall_ψf_mul_eq`,
-`infiniteAdeleTrace_algebraMap_mul` plays the role of `New.trace_eq_sum_Φ`,
-`exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast` and
-`forall_adeleAddChar_algebraMap_mul_eq_one_iff` adapt `New.mem_ratAdeles_of_stdAddChar_eq_one`,
-`isPrimitive_adeleAddChar` adapts `New.eq_zero_of_forall_stdAddChar_eq_one`, and
-`forall_adeleAddChar_sum_mul_eq_one_iff` follows the single-entry reduction in
-`New.isDualFamily_ratMatrices`. The lemmas adapted from grh-lean that live in other files credit
-it there: `exists_finiteAdeleAddChar_eq_fourierChar` (from `New.exists_ψf_eq_fourierChar`),
-`IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles` (from
-`New.eq_zero_of_forall_mul_integral`),
-`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast` (from
-`New.exists_eq_Φ_of_forall_sum_re_rat`) and `Real.fourierChar_eq_one_iff` (the statement of
-`New.fourierChar_eq_one_iff`).
+72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC), file
+[grh/src/Lib/Adelic/Adeles/StrongApproximation.lean][StrongApproximation], where it is proved for
+totally complex fields through chosen complex embeddings; here it is stated for every number field.
+In this file,
+{forward (full := TauCeti.GlobalNumberFields.eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one)}`eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one`
+adapts the source's lemma that finite adeles are determined by the values of $`\psi_f` on their
+multiples,
+{forward (full := TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap_mul)}`infiniteAdeleTrace_algebraMap_mul`
+plays the role of the source's trace formula over the chosen complex embeddings,
+{forward (full := TauCeti.GlobalNumberFields.exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast)}`exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast`
+and
+{forward (full := TauCeti.GlobalNumberFields.forall_adeleAddChar_algebraMap_mul_eq_one_iff)}`forall_adeleAddChar_algebraMap_mul_eq_one_iff`
+adapt the source's lemma that adeles annihilated by the standard character are rational,
+{forward (full := TauCeti.GlobalNumberFields.isPrimitive_adeleAddChar)}`isPrimitive_adeleAddChar`
+adapts the source's nondegeneracy lemma for the standard character, and
+{forward (full := TauCeti.GlobalNumberFields.forall_adeleAddChar_sum_mul_eq_one_iff)}`forall_adeleAddChar_sum_mul_eq_one_iff`
+follows the single-entry reduction in
+[isDualFamily\_ratMatrices][AdeleSelfDual-35]. The lemmas adapted from
+grh-lean that live in other files credit it there:
+{name (full := TauCeti.GlobalNumberFields.exists_finiteAdeleAddChar_eq_fourierChar)}`exists_finiteAdeleAddChar_eq_fourierChar`
+(from the source's lemma expressing the values of $`\psi_f` through the Fourier character),
+{name}`IsDedekindDomain.FiniteAdeleRing.eq_zero_of_forall_algebraMap_mul_mem_integralAdeles` (from
+the source's lemma that a finite adele whose multiples are all integral is zero),
+{name (full := TauCeti.NumberField.mixedEmbedding.exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast)}`exists_mixedEmbedding_eq_of_forall_mixedInner_traceToEuclidean_eq_ratCast`
+(from the source's lemma on points whose real-part trace sums are rational) and
+{name}`Real.fourierChar_eq_one_iff` (the statement of
+[New.fourierChar\_eq\_one\_iff][AdditiveCharacter-122]).
+
+[StrongApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean
+[AdeleSelfDual-35]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/Adeles/AdeleSelfDual.lean#L35
+[AdditiveCharacter-122]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/AdditiveCharacter.lean#L122
 -/
 
 public section
@@ -101,8 +127,8 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The finite part -/
 
-/-- **The annihilator of `K` in `𝔸ᶠ` under `ψ_f` is zero**: a finite adele `z` with
-`ψ_f (ξ z) = 1` for every `ξ ∈ K` is zero. -/
+/-- *The annihilator of {lean}`K` in $`\mathbb{A}^f` under $`\psi_f` is zero*: a finite adele
+{lean}`z` with $`\psi_f(\xi z) = 1` for every $`\xi \in K` is zero. -/
 theorem eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one {z : FiniteAdeleRing (𝓞 K) K}
     (hz : ∀ ξ : K, finiteAdeleAddChar K (algebraMap K (FiniteAdeleRing (𝓞 K) K) ξ * z) = 1) :
     z = 0 := by
@@ -124,8 +150,9 @@ theorem eq_zero_of_forall_finiteAdeleAddChar_algebraMap_mul_eq_one {z : FiniteAd
 /-! ### The infinite part -/
 
 open TauCeti.NumberField.mixedEmbedding in
-/-- The trace of `ξ x`, for `ξ ∈ K` and an infinite adele `x`, is the Euclidean pairing of `x`,
-read in the mixed space, against `traceToEuclidean K (σ ξ)`. -/
+/-- The trace of $`\xi x`, for $`\xi \in K` and an infinite adele {lean}`x`, is the Euclidean
+pairing of {lean}`x`, read in the mixed space, against
+$`\operatorname{traceToEuclidean}(K, \sigma(\xi))`. -/
 theorem infiniteAdeleTrace_algebraMap_mul (ξ : K) (x : InfiniteAdeleRing K) :
     infiniteAdeleTrace K (algebraMap K (InfiniteAdeleRing K) ξ * x) =
       mixedInner K (InfiniteAdeleRing.ringEquiv_mixedSpace K x)
@@ -158,9 +185,9 @@ theorem infiniteAdeleTrace_algebraMap_mul (ξ : K) (x : InfiniteAdeleRing K) :
     ring
 
 open TauCeti.NumberField.mixedEmbedding in
-/-- **An infinite adele with rational traces against `K` lies in `K`**: if
-`∑_w Tr_{K_w/ℝ} (ξ x)_w` is rational for every `ξ ∈ K`, then `x` is the image of an element
-of `K`. -/
+/-- *An infinite adele with rational traces against {lean}`K` lies in {lean}`K`*: if
+$`\sum_w \operatorname{Tr}_{K_w/\mathbb{R}} (\xi x)_w` is rational for every $`\xi \in K`, then
+{lean}`x` is the image of an element of {lean}`K`. -/
 theorem exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast
     {x : InfiniteAdeleRing K}
     (h : ∀ ξ : K, ∃ q : ℚ, infiniteAdeleTrace K (algebraMap K (InfiniteAdeleRing K) ξ * x) = q) :
@@ -171,17 +198,17 @@ theorem exists_algebraMap_eq_of_forall_infiniteAdeleTrace_mul_eq_ratCast
   refine ⟨a, (InfiniteAdeleRing.ringEquiv_mixedSpace K).injective ?_⟩
   rw [← ha, InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp]
 
-/-! ### The annihilator of `K` in the adeles -/
+/-! ### The annihilator of $`K` in the adeles -/
 
-/-- If `y` is in the annihilator of `K` and `a ∈ K`, then so is `y - a`. -/
+/-- If {lean}`y` is in the annihilator of {lean}`K` and $`a \in K`, then so is $`y - a`. -/
 private theorem forall_adeleAddChar_algebraMap_mul_sub_eq_one {y : 𝔸[K]}
     (h : ∀ ξ : K, adeleAddChar K (algebraMap K 𝔸[K] ξ * y) = 1) (a ξ : K) :
     adeleAddChar K (algebraMap K 𝔸[K] ξ * (y - algebraMap K 𝔸[K] a)) = 1 := by
   rw [mul_sub, ← map_mul, AddChar.map_sub_eq_div, h, adeleAddChar_algebraMap, div_one]
 
-/-- **`K` is its own annihilator in the adeles** (Tate's thesis, Theorem 4.1.4): an adele `y`
-satisfies `ψ (ξ y) = 1` for every `ξ ∈ K` exactly when `y ∈ K`, where `ψ = adeleAddChar K` is the
-standard character. -/
+/-- *{lean}`K` is its own annihilator in the adeles* (Tate's thesis, Theorem 4.1.4): an adele
+{lean}`y` satisfies $`\psi(\xi y) = 1` for every $`\xi \in K` exactly when $`y \in K`, where
+$`\psi = \operatorname{adeleAddChar}(K)` is the standard character. -/
 theorem forall_adeleAddChar_algebraMap_mul_eq_one_iff (y : 𝔸[K]) :
     (∀ ξ : K, adeleAddChar K (algebraMap K 𝔸[K] ξ * y) = 1) ↔
       y ∈ Set.range (algebraMap K 𝔸[K]) := by
@@ -208,9 +235,9 @@ theorem forall_adeleAddChar_algebraMap_mul_eq_one_iff (y : 𝔸[K]) :
         forall_adeleAddChar_algebraMap_mul_sub_eq_one h a ξ
   exact ⟨a, (sub_eq_zero.mp (Prod.ext hfst hsnd)).symm⟩
 
-/-- **`K^n` is its own annihilator in `𝔸^n`**: for a finite family `y` of adeles,
-`ψ (∑_i ξ_i y_i) = 1` for every family `ξ` of elements of `K` exactly when every `y_i` lies
-in `K`. -/
+/-- *$`K^n` is its own annihilator in $`\mathbb{A}^n`*: for a finite family {lean}`y` of adeles,
+$`\psi\left(\sum_i \xi_i y_i\right) = 1` for every family $`\xi` of elements of {lean}`K` exactly
+when every $`y_i` lies in {lean}`K`. -/
 theorem forall_adeleAddChar_sum_mul_eq_one_iff {ι : Type*} [Fintype ι] (y : ι → 𝔸[K]) :
     (∀ ξ : ι → K, adeleAddChar K (∑ i, algebraMap K 𝔸[K] (ξ i) * y i) = 1) ↔
       ∀ i, y i ∈ Set.range (algebraMap K 𝔸[K]) := by
@@ -224,8 +251,8 @@ theorem forall_adeleAddChar_sum_mul_eq_one_iff {ι : Type*} [Fintype ι] (y : ι
     exact Finset.prod_eq_one fun i _ ↦
       (forall_adeleAddChar_algebraMap_mul_eq_one_iff (y i)).mpr (h i) (ξ i)
 
-/-- **The pairing `ψ (x y)` on the adeles is nondegenerate**: `ψ` is primitive, that is, if
-`ψ (u y) = 1` for every adele `u`, then `y = 0`. -/
+/-- *The pairing $`\psi(x y)` on the adeles is nondegenerate*: $`\psi` is primitive, that is, if
+$`\psi(u y) = 1` for every adele $`u`, then $`y = 0`. -/
 theorem isPrimitive_adeleAddChar : (adeleAddChar K).IsPrimitive := by
   intro y hy hψ
   have h (u : 𝔸[K]) : adeleAddChar K (u * y) = 1 := by

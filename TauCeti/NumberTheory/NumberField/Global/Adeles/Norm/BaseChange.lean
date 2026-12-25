@@ -11,46 +11,58 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Basic
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adele norm is the norm of the base change
 
-Let `L / K` be an extension of number fields. The adele ring `𝔸_L` is the base change
-`𝔸_K ⊗[K] L` (`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`), a free `𝔸_K`-algebra of
-rank `[L : K]`, so it has an algebra norm `N_{𝔸_K ⊗ L / 𝔸_K}`. This file proves that this norm is
-the adele norm `N_{L/K} : 𝔸_L → 𝔸_K` (`TauCeti.GlobalNumberFields.adeleNorm`), defined place by
-place as `∏_{w ∣ v} N_{L_w/K_v}`, and likewise for the finite and infinite adeles.
+Let $`L / K` be an extension of number fields. The adele ring $`\mathbb{A}_L` is the base change
+$`\mathbb{A}_K \otimes_{K} L` ({name}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`), a free
+$`\mathbb{A}_K`-algebra of rank $`[L : K]`, so it has an algebra norm
+$`N_{\mathbb{A}_K \otimes L / \mathbb{A}_K}`. This file proves that this norm is the adele norm
+$`N_{L/K} : \mathbb{A}_L \to \mathbb{A}_K` ({name}`TauCeti.GlobalNumberFields.adeleNorm`), defined
+place by place as $`\prod_{w \mid v} N_{L_w/K_v}`, and likewise for the finite and infinite adeles.
 
-At a place `v` of `K`, evaluation at `v` carries the algebra norm of `𝔸_K ⊗[K] L` to that of
-`K_v ⊗[K] L` (`TauCeti.Algebra.norm_rTensor`), and the semilocal isomorphism
-`K_v ⊗[K] L ≃ ∏_{w ∣ v} L_w` turns the latter into the product of the local norms.
+At a place $`v` of $`K`, evaluation at $`v` carries the algebra norm of
+$`\mathbb{A}_K \otimes_{K} L` to that of $`K_v \otimes_{K} L`
+({name}`TauCeti.Algebra.norm_rTensor`), and the semilocal isomorphism
+$`K_v \otimes_{K} L \simeq \prod_{w \mid v} L_w` turns the latter into the product of the local
+norms.
 
-As an algebra norm, the adele norm commutes with transport along ring automorphisms of `K` and `L`
-compatible with `K → L` (`Algebra.norm_eq_of_equiv_equiv`); for CM fields this says that the norm
-commutes with complex conjugation.
+As an algebra norm, the adele norm commutes with transport along ring automorphisms of $`K` and $`L`
+compatible with $`K \to L` ({name}`Algebra.norm_eq_of_equiv_equiv`); for CM fields this says that
+the norm commutes with complex conjugation.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleNorm_finiteAdeleBaseChangeAlgEquiv`: for
-  `s ∈ 𝔸_{K,f} ⊗[K] L`, the finite adele norm of its image in `𝔸_{L,f}` is the algebra norm of `s`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleNorm_infiniteAdeleBaseChangeAlgEquiv`: the same for
-  the infinite adeles.
-* `TauCeti.GlobalNumberFields.adeleNorm_adeleBaseChangeAlgEquiv`: the same for the adeles.
-* `TauCeti.GlobalNumberFields.adeleNorm_eq_algebraNorm`: the adele norm is the algebra norm of
-  `𝔸_L` over `𝔸_K`.
-* `TauCeti.GlobalNumberFields.adeleNorm_adeleEquiv`: `N_{L/K}(f a) = e (N_{L/K} a)` for ring
-  automorphisms `e` of `K` and `f` of `L` compatible with `K → L`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleNorm_finiteAdeleBaseChangeAlgEquiv`: for
+  $`s \in \mathbb{A}_{K,f} \otimes_{K} L`, the finite adele norm of its image in $`\mathbb{A}_{L,f}`
+  is the algebra norm of $`s`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleNorm_infiniteAdeleBaseChangeAlgEquiv`: the same
+  for the infinite adeles.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_adeleBaseChangeAlgEquiv`: the same for the adeles.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_eq_algebraNorm`: the adele norm is the algebra norm
+  of $`\mathbb{A}_L` over $`\mathbb{A}_K`.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_adeleEquiv`: $`N_{L/K}(f a) = e (N_{L/K} a)` for
+  ring automorphisms $`e` of $`K` and $`f` of $`L` compatible with $`K \to L`.
 
 ## Attribution
 
-For CM fields and finite adeles, `adeleNorm_adeleEquiv` is `New.adeleNorm_star` in
-`grh/src/Lib/Adelic/Adeles/IdeleModulus.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-revision `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), proved there through the same
-`Algebra.norm_eq_of_equiv_equiv`.
+For CM fields and finite adeles,
+{forward (full := TauCeti.GlobalNumberFields.adeleNorm_adeleEquiv)}`adeleNorm_adeleEquiv` is the
+source's lemma on the adele norm of the star map in
+[grh/src/Lib/Adelic/Adeles/IdeleModulus.lean][IdeleModulus] of grh-lean
+(https://github.com/lsernau/grh-lean, revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright
+2026 Anthropic, PBC), proved there through the same {name}`Algebra.norm_eq_of_equiv_equiv`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, (8.4), and Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, (8.4), and Chapter VI, §2.
+
+[IdeleModulus]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/IdeleModulus.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,8 +77,9 @@ namespace TauCeti.GlobalNumberFields
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
 attribute [local instance] Fintype.ofFinite in
-/-- **The finite adele norm is the norm of the base change.** For `s ∈ 𝔸_{K,f} ⊗[K] L`, the
-finite adele norm of the image of `s` in `𝔸_{L,f}` is the norm of `s` over `𝔸_{K,f}`. -/
+/-- *The finite adele norm is the norm of the base change.* For
+$`s \in \mathbb{A}_{K,f} \otimes_{K} L`, the finite adele norm of the image of {lean}`s` in
+$`\mathbb{A}_{L,f}` is the norm of {lean}`s` over $`\mathbb{A}_{K,f}`. -/
 theorem finiteAdeleNorm_finiteAdeleBaseChangeAlgEquiv (s : FiniteAdeleRing (𝓞 K) K ⊗[K] L) :
     finiteAdeleNorm K L (finiteAdeleBaseChangeAlgEquiv K L s) =
       Algebra.norm (FiniteAdeleRing (𝓞 K) K) s := by
@@ -84,8 +97,9 @@ theorem finiteAdeleNorm_finiteAdeleBaseChangeAlgEquiv (s : FiniteAdeleRing (𝓞
   rfl
 
 attribute [local instance] Fintype.ofFinite in
-/-- **The infinite adele norm is the norm of the base change.** For `s ∈ K_∞ ⊗[K] L`, the
-infinite adele norm of the image of `s` in `L_∞` is the norm of `s` over `K_∞`. -/
+/-- *The infinite adele norm is the norm of the base change.* For $`s \in K_{\infty} \otimes_{K} L`,
+the infinite adele norm of the image of {lean}`s` in $`L_{\infty}` is the norm of {lean}`s` over
+$`K_{\infty}`. -/
 theorem infiniteAdeleNorm_infiniteAdeleBaseChangeAlgEquiv (s : InfiniteAdeleRing K ⊗[K] L) :
     infiniteAdeleNorm K L (infiniteAdeleBaseChangeAlgEquiv K L s) =
       Algebra.norm (InfiniteAdeleRing K) s := by
@@ -106,8 +120,9 @@ theorem infiniteAdeleNorm_infiniteAdeleBaseChangeAlgEquiv (s : InfiniteAdeleRing
   rw [← infiniteAdeleBaseChangeEquiv_toAlgEquiv K L, ContinuousAlgEquiv.coe_toAlgEquiv,
     infiniteAdeleBaseChangeEquiv_apply_of_liesOver K L v s w, ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- **The adele norm is the norm of the base change.** For `s ∈ 𝔸_K ⊗[K] L`, the adele norm of
-the image of `s` in `𝔸_L` is the norm of `s` over `𝔸_K`. -/
+/-- *The adele norm is the norm of the base change.* For $`s \in \mathbb{A}_K \otimes_{K} L`, the
+adele norm of the image of {lean}`s` in $`\mathbb{A}_L` is the norm of {lean}`s` over
+$`\mathbb{A}_K`. -/
 theorem adeleNorm_adeleBaseChangeAlgEquiv (s : AdeleRing (𝓞 K) K ⊗[K] L) :
     adeleNorm K L (adeleBaseChangeAlgEquiv K L s) = Algebra.norm (AdeleRing (𝓞 K) K) s := by
   rw [adeleBaseChangeAlgEquiv_apply_prod, ← Algebra.TensorProduct.prodLeft_toLinearEquiv (S := K),
@@ -121,16 +136,18 @@ theorem adeleNorm_adeleBaseChangeAlgEquiv (s : AdeleRing (𝓞 K) K ⊗[K] L) :
       Algebra.TensorProduct.prodLeft_apply_snd, Algebra.norm_rTensor]
     exact AlgHom.snd_apply (R := K) _
 
-/-- **The adele norm is an algebra norm.** The adele norm `𝔸_L → 𝔸_K` is the algebra norm of `𝔸_L`
-over `𝔸_K` for the algebra structure given by the extension of adeles. -/
+/-- *The adele norm is an algebra norm.* The adele norm $`\mathbb{A}_L \to \mathbb{A}_K` is the
+algebra norm of $`\mathbb{A}_L` over $`\mathbb{A}_K` for the algebra structure given by the
+extension of adeles. -/
 theorem adeleNorm_eq_algebraNorm (a : AdeleRing (𝓞 L) L) :
     adeleNorm K L a = Algebra.norm (AdeleRing (𝓞 K) K) a := by
   rw [← Algebra.norm_eq_of_algEquiv (adeleBaseChangeAlgEquiv K L).symm,
     ← adeleNorm_adeleBaseChangeAlgEquiv, AlgEquiv.apply_symm_apply]
 
-/-- **The adele norm commutes with compatible automorphisms.** If ring automorphisms `e` of `K` and
-`f` of `L` are compatible with `K → L`, then `N_{L/K}(f a) = e (N_{L/K} a)` for every adele `a` of
-`L`, where `e` and `f` act on adeles by transport (`TauCeti.GlobalNumberFields.adeleEquiv`). -/
+/-- *The adele norm commutes with compatible automorphisms.* If ring automorphisms {lean}`e` of
+{lean}`K` and {lean}`f` of {lean}`L` are compatible with $`K \to L`, then
+$`N_{L/K}(f a) = e (N_{L/K} a)` for every adele {lean}`a` of {lean}`L`, where {lean}`e` and
+{lean}`f` act on adeles by transport ({name}`TauCeti.GlobalNumberFields.adeleEquiv`). -/
 theorem adeleNorm_adeleEquiv {e : K ≃+* K} {f : L ≃+* L}
     (hef : ∀ x, f (algebraMap K L x) = algebraMap K L (e x)) (a : AdeleRing (𝓞 L) L) :
     adeleNorm K L (adeleEquiv L L f a) = adeleEquiv K K e (adeleNorm K L a) := by

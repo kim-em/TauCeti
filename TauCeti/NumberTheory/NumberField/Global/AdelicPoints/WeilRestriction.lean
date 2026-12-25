@@ -10,57 +10,73 @@ public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Basic
 public import TauCeti.Topology.Algebra.PointTopology.WeilRestriction
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Topology
 public import TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.WeilRestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars on adelic points
 
-Let `E / F` be an extension of number fields and `G = Spec H` an affine monoid or group scheme
-over `E`, with Weil restriction `Res_{E/F} G = Spec (WeilRestriction F E H)`
-over `F`. Combining the topological Weil restriction adjunction with the continuous scalar-extension
-isomorphisms `𝔸_F ⊗[F] E ≃A[𝔸_F] 𝔸_E`, `𝔸_F^f ⊗[F] E ≃A[𝔸_F^f] 𝔸_E^f`, and `F_∞ ⊗[F] E ≃A[F_∞] E_∞`
-identifies the adelic points of `Res_{E/F} G` over `F` with the adelic points of `G` over `E` as
-topological convolution monoids — and hence as topological groups whenever `H` is a Hopf algebra.
+Let $`E / F` be an extension of number fields and $`G = \operatorname{Spec} H` an affine monoid or
+group scheme over $`E`, with Weil restriction
+$`\operatorname{Res}_{E/F} G = \operatorname{Spec}(\operatorname{WeilRestriction}(F, E, H))` over
+$`F`. Combining the topological Weil restriction adjunction with the continuous scalar-extension
+isomorphisms $`\mathbb{A}_F \otimes_{F} E \simeq_{\mathbb{A}_F} \mathbb{A}_E` (an isomorphism of
+topological $`\mathbb{A}_F`-algebras),
+$`\mathbb{A}_F^f \otimes_{F} E \simeq_{\mathbb{A}_F^f} \mathbb{A}_E^f` (an isomorphism of
+topological $`\mathbb{A}_F^f`-algebras), and
+$`F_{\infty} \otimes_{F} E \simeq_{F_{\infty}} E_{\infty}` (an isomorphism of topological
+$`F_{\infty}`-algebras) identifies the adelic points of $`\operatorname{Res}_{E/F} G` over $`F` with
+the adelic points of $`G` over $`E` as topological convolution monoids — and hence as topological
+groups whenever $`H` is a Hopf algebra.
 
-At a finite place `v` of `F` or an infinite place `v` of `F`, the semilocal decompositions
-`F_v ⊗[F] E ≃A[F_v] ∏_{w ∣ v} E_w` identify `(Res_{E/F} G)(F_v)` with `∏_{w ∣ v} G(E_w)`,
-compatibly with the place projections from the finite, infinite, and full adele rings.
+At a finite place $`v` of $`F` or an infinite place $`v` of $`F`, the semilocal decompositions
+$`F_v \otimes_{F} E \simeq_{F_v} \prod_{w \mid v} E_w` (isomorphisms of topological $`F_v`-algebras)
+identify $`(\operatorname{Res}_{E/F} G)(F_v)` with $`\prod_{w \mid v} G(E_w)`, compatibly with the
+place projections from the finite, infinite, and full adele rings.
 
 ## Main definitions
 
-* `TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv`: the topological multiplicative
-  equivalence `(Res_{E/F} G)(𝔸_F) ≃ₜ* G(𝔸_E)`.
-* `TauCeti.Algebra.WeilRestriction.finiteAdelicPointsContinuousMulEquiv` and
-  `TauCeti.Algebra.WeilRestriction.infinitePointsContinuousMulEquiv`: the finite-adele and
-  infinite-adele counterparts `(Res_{E/F} G)(𝔸_F^f) ≃ₜ* G(𝔸_E^f)` and
-  `(Res_{E/F} G)(F_∞) ≃ₜ* G(E_∞)`.
-* `TauCeti.Algebra.WeilRestriction.localPointsContinuousMulEquiv` and
-  `TauCeti.Algebra.WeilRestriction.infiniteLocalPointsContinuousMulEquiv`: the local place
-  decompositions `(Res_{E/F} G)(F_v) ≃ₜ* ∏_{w ∣ v} G(E_w)`.
-* `TauCeti.Algebra.WeilRestriction.multiplicativeGroupAdelicPointsContinuousMulEquiv`: for
-  `G = 𝔾ₘ`, the topological group isomorphism `(Res_{E/F} 𝔾ₘ)(𝔸_F) ≃ₜ* IdeleGroup (𝓞 E) E`.
+* {forward}`TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv`: the topological
+  multiplicative equivalence
+  $`(\operatorname{Res}_{E/F} G)(\mathbb{A}_F) \simeq_{\mathrm{t}*} G(\mathbb{A}_E)`.
+* {forward}`TauCeti.Algebra.WeilRestriction.finiteAdelicPointsContinuousMulEquiv` and
+  {forward}`TauCeti.Algebra.WeilRestriction.infinitePointsContinuousMulEquiv`: the finite-adele and
+  infinite-adele counterparts
+  $`(\operatorname{Res}_{E/F} G)(\mathbb{A}_F^f) \simeq_{\mathrm{t}*} G(\mathbb{A}_E^f)` and
+  $`(\operatorname{Res}_{E/F} G)(F_{\infty}) \simeq_{\mathrm{t}*} G(E_{\infty})`.
+* {forward}`TauCeti.Algebra.WeilRestriction.localPointsContinuousMulEquiv` and
+  {forward}`TauCeti.Algebra.WeilRestriction.infiniteLocalPointsContinuousMulEquiv`: the local place
+  decompositions $`(\operatorname{Res}_{E/F} G)(F_v) \simeq_{\mathrm{t}*} \prod_{w \mid v} G(E_w)`.
+* {forward}`TauCeti.Algebra.WeilRestriction.multiplicativeGroupAdelicPointsContinuousMulEquiv`: for
+  $`G = \mathbb{G}_m`, the topological group isomorphism
+  $`(\operatorname{Res}_{E/F} \mathbb{G}_m)(\mathbb{A}_F) \simeq_{\mathrm{t}*} \operatorname{IdeleGroup}(\mathcal{O}(E), E)`.
 
 ## Main results
 
-* `TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_diagonal`: compatibility
-  with the rational diagonals `F → 𝔸_F` and `E → 𝔸_E` under `basePointsMulEquiv`.
-* `TauCeti.Algebra.WeilRestriction.infinitePointsContinuousMulEquiv_infiniteProjection` and
-  `TauCeti.Algebra.WeilRestriction.finiteAdelicPointsContinuousMulEquiv_finiteProjection`:
-  compatibility with the projections from `𝔸` to `F_∞` and `𝔸^f`.
-* `TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_mapDomain_mapBialgHom`:
-  naturality in morphisms `φ : H₁ →ₐc[E] H₂` of coordinate bialgebras.
-* `TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv`:
-  transitivity in a tower `F ⊆ E ⊆ L` of number fields along `WeilRestriction.compBialgEquiv`.
-* `TauCeti.Algebra.WeilRestriction.localPointsContinuousMulEquiv_finiteLocalProjection`
-  and `infiniteLocalPointsContinuousMulEquiv_infiniteLocalProjection`: compatibility of the
-  adelic comparisons with projections to completions at single places.
+* {forward}`TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_diagonal`: compatibility
+  with the rational diagonals $`F \to \mathbb{A}_F` and $`E \to \mathbb{A}_E` under
+  {forward_lean (ns := TauCeti.Algebra.WeilRestriction)}`basePointsMulEquiv`.
+* {forward}`TauCeti.Algebra.WeilRestriction.infinitePointsContinuousMulEquiv_infiniteProjection` and
+  {forward}`TauCeti.Algebra.WeilRestriction.finiteAdelicPointsContinuousMulEquiv_finiteProjection`:
+  compatibility with the projections from $`\mathbb{A}` to $`F_{\infty}` and $`\mathbb{A}^f`.
+* {forward}`TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_mapDomain_mapBialgHom`:
+  naturality in bialgebra morphisms $`\varphi \colon H_1 \to H_2` over $`E` (a {name}`BialgHom`)
+  of coordinate bialgebras.
+* {forward}`TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv`:
+  transitivity in a tower $`F \subseteq E \subseteq L` of number fields along
+  {name (full := TauCeti.Algebra.WeilRestriction.compBialgEquiv)}`WeilRestriction.compBialgEquiv`.
+* {forward}`TauCeti.Algebra.WeilRestriction.localPointsContinuousMulEquiv_finiteLocalProjection` and
+  {forward (full := TauCeti.Algebra.WeilRestriction.infiniteLocalPointsContinuousMulEquiv_infiniteLocalProjection)}`infiniteLocalPointsContinuousMulEquiv_infiniteLocalProjection`:
+  compatibility of the adelic comparisons with projections to completions at single places.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Examples 2.4 and 4.2, pp. 3, 9–10.
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §1.4, p. 8.
-* J. Arthur, *An introduction to the trace formula*, Clay Math. Proc. 4 (2005), §2, p. 11.
+* J. Arthur, _An introduction to the trace formula_, Clay Math. Proc. 4 (2005), §2, p. 11.
 -/
 
 public noncomputable section
@@ -87,29 +103,34 @@ section Adelic
 variable (F E H : Type*) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
   [CommRing H] [Bialgebra E H]
 
-/-- **Restriction of scalars on adelic points.** For an extension `E / F` of number fields and a
-commutative `E`-bialgebra `H` (a coordinate Hopf algebra when `G = Spec H` is an
-affine algebraic group over `E`), the Weil restriction point isomorphism followed by the adelic
-scalar-extension equivalence `E ⊗[F] 𝔸_F ≃ 𝔸_F ⊗[F] E ≃ 𝔸_E` is a topological multiplicative
-equivalence `(Res_{E/F} G)(𝔸_F) ≃ₜ* G(𝔸_E)` (an isomorphism of topological groups when `H` is a
-Hopf algebra). -/
+/-- *Restriction of scalars on adelic points.* For an extension $`E / F` of number fields and a
+commutative {lean}`E`-bialgebra {lean}`H` (a coordinate Hopf algebra when
+$`G = \operatorname{Spec} H` is an affine algebraic group over {lean}`E`), the Weil restriction
+point isomorphism followed by the adelic scalar-extension equivalence
+$`E \otimes_{F} \mathbb{A}_F \simeq \mathbb{A}_F \otimes_{F} E \simeq \mathbb{A}_E` is a topological
+multiplicative equivalence
+$`(\operatorname{Res}_{E/F} G)(\mathbb{A}_F) \simeq_{\mathrm{t}*} G(\mathbb{A}_E)` (an isomorphism
+of topological groups when {lean}`H` is a Hopf algebra). -/
 def adelicPointsContinuousMulEquiv :
     AdelicPoints (𝓞 F) F (WeilRestriction F E H) ≃ₜ* AdelicPoints (𝓞 E) E H :=
   pointsContinuousMulEquivOfBaseChange F E H (adeleBaseChangeEquiv F E)
     (adeleBaseChangeEquiv_one_tmul F E)
 
-/-- **Restriction of scalars on finite adelic points.** The Weil restriction point isomorphism
-followed by `E ⊗[F] 𝔸_F^f ≃ 𝔸_F^f ⊗[F] E ≃ 𝔸_E^f` is a topological multiplicative equivalence
-`(Res_{E/F} G)(𝔸_F^f) ≃ₜ* G(𝔸_E^f)`. -/
+/-- *Restriction of scalars on finite adelic points.* The Weil restriction point isomorphism
+followed by
+$`E \otimes_{F} \mathbb{A}_F^f \simeq \mathbb{A}_F^f \otimes_{F} E \simeq \mathbb{A}_E^f` is a
+topological multiplicative equivalence
+$`(\operatorname{Res}_{E/F} G)(\mathbb{A}_F^f) \simeq_{\mathrm{t}*} G(\mathbb{A}_E^f)`. -/
 def finiteAdelicPointsContinuousMulEquiv :
     AdelicPoints.FiniteAdelicPoints (𝓞 F) F (WeilRestriction F E H) ≃ₜ*
       AdelicPoints.FiniteAdelicPoints (𝓞 E) E H :=
   pointsContinuousMulEquivOfBaseChange F E H (finiteAdeleBaseChangeEquiv F E)
     (finiteAdeleBaseChangeEquiv_one_tmul F E)
 
-/-- **Restriction of scalars on infinite adelic points.** The Weil restriction point isomorphism
-followed by `E ⊗[F] F_∞ ≃ F_∞ ⊗[F] E ≃ E_∞` is a topological multiplicative equivalence
-`(Res_{E/F} G)(F_∞) ≃ₜ* G(E_∞)`. -/
+/-- *Restriction of scalars on infinite adelic points.* The Weil restriction point isomorphism
+followed by $`E \otimes_{F} F_{\infty} \simeq F_{\infty} \otimes_{F} E \simeq E_{\infty}` is a
+topological multiplicative equivalence
+$`(\operatorname{Res}_{E/F} G)(F_{\infty}) \simeq_{\mathrm{t}*} G(E_{\infty})`. -/
 def infinitePointsContinuousMulEquiv :
     AdelicPoints.InfinitePoints F (WeilRestriction F E H) ≃ₜ* AdelicPoints.InfinitePoints E H :=
   pointsContinuousMulEquivOfBaseChange F E H (infiniteAdeleBaseChangeEquiv F E)
@@ -117,8 +138,8 @@ def infinitePointsContinuousMulEquiv :
 
 variable {F E H}
 
-/-- Forgetting continuity from `adelicPointsContinuousMulEquiv` recovers
-`pointsMulEquivOfBaseChange`. -/
+/-- Forgetting continuity from {name}`adelicPointsContinuousMulEquiv` recovers
+{name}`pointsMulEquivOfBaseChange`. -/
 @[simp]
 theorem toMulEquiv_adelicPointsContinuousMulEquiv :
     (adelicPointsContinuousMulEquiv F E H :
@@ -128,8 +149,8 @@ theorem toMulEquiv_adelicPointsContinuousMulEquiv :
   rw [adelicPointsContinuousMulEquiv, toMulEquiv_pointsContinuousMulEquivOfBaseChange]
   simp only [adeleBaseChangeEquiv_toAlgEquiv]
 
-/-- Forgetting continuity from `finiteAdelicPointsContinuousMulEquiv` recovers
-`pointsMulEquivOfBaseChange`. -/
+/-- Forgetting continuity from {name}`finiteAdelicPointsContinuousMulEquiv` recovers
+{name}`pointsMulEquivOfBaseChange`. -/
 @[simp]
 theorem toMulEquiv_finiteAdelicPointsContinuousMulEquiv :
     (finiteAdelicPointsContinuousMulEquiv F E H :
@@ -140,8 +161,8 @@ theorem toMulEquiv_finiteAdelicPointsContinuousMulEquiv :
   rw [finiteAdelicPointsContinuousMulEquiv, toMulEquiv_pointsContinuousMulEquivOfBaseChange]
   simp only [finiteAdeleBaseChangeEquiv_toAlgEquiv]
 
-/-- Forgetting continuity from `infinitePointsContinuousMulEquiv` recovers
-`pointsMulEquivOfBaseChange`. -/
+/-- Forgetting continuity from {name}`infinitePointsContinuousMulEquiv` recovers
+{name}`pointsMulEquivOfBaseChange`. -/
 @[simp]
 theorem toMulEquiv_infinitePointsContinuousMulEquiv :
     (infinitePointsContinuousMulEquiv F E H :
@@ -152,8 +173,8 @@ theorem toMulEquiv_infinitePointsContinuousMulEquiv :
   rw [infinitePointsContinuousMulEquiv, toMulEquiv_pointsContinuousMulEquivOfBaseChange]
   simp only [infiniteAdeleBaseChangeEquiv_toAlgEquiv]
 
-/-- `adelicPointsContinuousMulEquiv` acts on coordinate elements by `pointsMulEquiv`, tensor-factor
-swap, and `adeleBaseChangeAlgEquiv`. -/
+/-- {name}`adelicPointsContinuousMulEquiv` acts on coordinate elements by {name}`pointsMulEquiv`,
+tensor-factor swap, and {name}`adeleBaseChangeAlgEquiv`. -/
 @[simp]
 theorem adelicPointsContinuousMulEquiv_apply
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E H)) (h : H) :
@@ -163,8 +184,8 @@ theorem adelicPointsContinuousMulEquiv_apply
           ((pointsMulEquiv F E H (AdeleRing (𝓞 F) F) x).ofConv h)) := by
   simp [adelicPointsContinuousMulEquiv, ← ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- `finiteAdelicPointsContinuousMulEquiv` acts on coordinate elements by `pointsMulEquiv`,
-tensor-factor swap, and `finiteAdeleBaseChangeAlgEquiv`. -/
+/-- {name}`finiteAdelicPointsContinuousMulEquiv` acts on coordinate elements by
+{name}`pointsMulEquiv`, tensor-factor swap, and {name}`finiteAdeleBaseChangeAlgEquiv`. -/
 @[simp]
 theorem finiteAdelicPointsContinuousMulEquiv_apply
     (x : AdelicPoints.FiniteAdelicPoints (𝓞 F) F (WeilRestriction F E H)) (h : H) :
@@ -174,8 +195,8 @@ theorem finiteAdelicPointsContinuousMulEquiv_apply
           ((pointsMulEquiv F E H (FiniteAdeleRing (𝓞 F) F) x).ofConv h)) := by
   simp [finiteAdelicPointsContinuousMulEquiv, ← ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- `infinitePointsContinuousMulEquiv` acts on coordinate elements by `pointsMulEquiv`,
-tensor-factor swap, and `infiniteAdeleBaseChangeAlgEquiv`. -/
+/-- {name}`infinitePointsContinuousMulEquiv` acts on coordinate elements by {name}`pointsMulEquiv`,
+tensor-factor swap, and {name}`infiniteAdeleBaseChangeAlgEquiv`. -/
 @[simp]
 theorem infinitePointsContinuousMulEquiv_apply
     (x : AdelicPoints.InfinitePoints F (WeilRestriction F E H)) (h : H) :
@@ -185,8 +206,8 @@ theorem infinitePointsContinuousMulEquiv_apply
           ((pointsMulEquiv F E H (InfiniteAdeleRing F) x).ofConv h)) := by
   simp [infinitePointsContinuousMulEquiv, ← ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- Applying `pointsMulEquiv` to the inverse of `adelicPointsContinuousMulEquiv` post-composes
-with the inverse of `adeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of {name}`adelicPointsContinuousMulEquiv`
+post-composes with the inverse of {name}`adeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
 @[simp]
 theorem pointsMulEquiv_adelicPointsContinuousMulEquiv_symm
     (y : AdelicPoints (𝓞 E) E H) :
@@ -196,8 +217,9 @@ theorem pointsMulEquiv_adelicPointsContinuousMulEquiv_symm
         (adeleBaseChangeAlgEquiv_one_tmul F E)).symm.toAlgHom y := by
   simp [adelicPointsContinuousMulEquiv]
 
-/-- Applying `pointsMulEquiv` to the inverse of `finiteAdelicPointsContinuousMulEquiv`
-post-composes with the inverse of `finiteAdeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of {name}`finiteAdelicPointsContinuousMulEquiv`
+post-composes with the inverse of {name}`finiteAdeleBaseChangeAlgEquiv` and the tensor-factor swap.
+-/
 @[simp]
 theorem pointsMulEquiv_finiteAdelicPointsContinuousMulEquiv_symm
     (y : AdelicPoints.FiniteAdelicPoints (𝓞 E) E H) :
@@ -207,8 +229,9 @@ theorem pointsMulEquiv_finiteAdelicPointsContinuousMulEquiv_symm
         (finiteAdeleBaseChangeAlgEquiv_one_tmul F E)).symm.toAlgHom y := by
   simp [finiteAdelicPointsContinuousMulEquiv]
 
-/-- Applying `pointsMulEquiv` to the inverse of `infinitePointsContinuousMulEquiv`
-post-composes with the inverse of `infiniteAdeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of {name}`infinitePointsContinuousMulEquiv`
+post-composes with the inverse of {name}`infiniteAdeleBaseChangeAlgEquiv` and the tensor-factor
+swap. -/
 @[simp]
 theorem pointsMulEquiv_infinitePointsContinuousMulEquiv_symm
     (y : AdelicPoints.InfinitePoints E H) :
@@ -218,9 +241,9 @@ theorem pointsMulEquiv_infinitePointsContinuousMulEquiv_symm
         (infiniteAdeleBaseChangeAlgEquiv_one_tmul F E)).symm.toAlgHom y := by
   simp [infinitePointsContinuousMulEquiv]
 
-/-- **Rational diagonal compatibility on full adeles.** `adelicPointsContinuousMulEquiv` carries
-the diagonal image of an `F`-point of `Res_{E/F} G` to the diagonal image of the corresponding
-`E`-point of `G`. -/
+/-- *Rational diagonal compatibility on full adeles.* {name}`adelicPointsContinuousMulEquiv` carries
+the diagonal image of an {lean}`F`-point of $`\operatorname{Res}_{E/F} G` to the diagonal image of
+the corresponding {lean}`E`-point of $`G`. -/
 theorem adelicPointsContinuousMulEquiv_diagonal
     (x : WithConv (WeilRestriction F E H →ₐ[F] F)) :
     adelicPointsContinuousMulEquiv F E H
@@ -229,7 +252,7 @@ theorem adelicPointsContinuousMulEquiv_diagonal
   rw [AdelicPoints.diagonal_def, AdelicPoints.diagonal_def]
   exact pointsContinuousMulEquivOfBaseChange_mapValue_ofId _ _ x
 
-/-- **Rational diagonal compatibility on finite adeles.** -/
+/-- *Rational diagonal compatibility on finite adeles.* -/
 theorem finiteAdelicPointsContinuousMulEquiv_finiteDiagonal
     (x : WithConv (WeilRestriction F E H →ₐ[F] F)) :
     finiteAdelicPointsContinuousMulEquiv F E H
@@ -238,7 +261,7 @@ theorem finiteAdelicPointsContinuousMulEquiv_finiteDiagonal
   rw [AdelicPoints.finiteDiagonal_def, AdelicPoints.finiteDiagonal_def]
   exact pointsContinuousMulEquivOfBaseChange_mapValue_ofId _ _ x
 
-/-- **Rational diagonal compatibility on infinite adeles.** -/
+/-- *Rational diagonal compatibility on infinite adeles.* -/
 theorem infinitePointsContinuousMulEquiv_infiniteDiagonal
     (x : WithConv (WeilRestriction F E H →ₐ[F] F)) :
     infinitePointsContinuousMulEquiv F E H
@@ -247,8 +270,8 @@ theorem infinitePointsContinuousMulEquiv_infiniteDiagonal
   rw [AdelicPoints.infiniteDiagonal_def, AdelicPoints.infiniteDiagonal_def]
   exact pointsContinuousMulEquivOfBaseChange_mapValue_ofId _ _ x
 
-/-- **Archimedean component projection.** Projecting from full adeles to infinite adeles intertwines
-`adelicPointsContinuousMulEquiv` with `infinitePointsContinuousMulEquiv`. -/
+/-- *Archimedean component projection.* Projecting from full adeles to infinite adeles intertwines
+{name}`adelicPointsContinuousMulEquiv` with {name}`infinitePointsContinuousMulEquiv`. -/
 theorem infinitePointsContinuousMulEquiv_infiniteProjection
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E H)) :
     infinitePointsContinuousMulEquiv F E H
@@ -265,8 +288,8 @@ theorem infinitePointsContinuousMulEquiv_infiniteProjection
     map_mul, AlgHom.commutes]
   exact congrArg (· * algebraMap E (InfiniteAdeleRing E) b) (adeleExtension_fst a)
 
-/-- **Finite-adele component projection.** Projecting from full adeles to finite adeles intertwines
-`adelicPointsContinuousMulEquiv` with `finiteAdelicPointsContinuousMulEquiv`. -/
+/-- *Finite-adele component projection.* Projecting from full adeles to finite adeles intertwines
+{name}`adelicPointsContinuousMulEquiv` with {name}`finiteAdelicPointsContinuousMulEquiv`. -/
 theorem finiteAdelicPointsContinuousMulEquiv_finiteProjection
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E H)) :
     finiteAdelicPointsContinuousMulEquiv F E H
@@ -289,8 +312,9 @@ section NaturalityAndTower
 
 variable {F E : Type*} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
 
-/-- **Naturality in morphisms of coordinate bialgebras.** `adelicPointsContinuousMulEquiv` commutes
-with homomorphisms `φ : H₁ →ₐc[E] H₂` of affine monoid or group schemes over `E`. -/
+/-- *Naturality in morphisms of coordinate bialgebras.* {name}`adelicPointsContinuousMulEquiv`
+commutes with homomorphisms {lean}`φ : H₁ →ₐc[E] H₂` of affine monoid or group schemes over
+{lean}`E`. -/
 theorem adelicPointsContinuousMulEquiv_mapDomain_mapBialgHom
     {H₁ H₂ : Type*} [CommRing H₁] [CommRing H₂] [Bialgebra E H₁] [Bialgebra E H₂]
     (φ : H₁ →ₐc[E] H₂)
@@ -299,7 +323,8 @@ theorem adelicPointsContinuousMulEquiv_mapDomain_mapBialgHom
       BialgHom.mapDomain φ (adelicPointsContinuousMulEquiv F E H₂ x) :=
   pointsContinuousMulEquivOfBaseChange_mapDomain_mapBialgHom _ _ φ x
 
-/-- **Naturality of `finiteAdelicPointsContinuousMulEquiv`** in morphisms `φ : H₁ →ₐc[E] H₂`. -/
+/-- *Naturality of {name}`finiteAdelicPointsContinuousMulEquiv`* in morphisms
+{lean}`φ : H₁ →ₐc[E] H₂`. -/
 theorem finiteAdelicPointsContinuousMulEquiv_mapDomain_mapBialgHom
     {H₁ H₂ : Type*} [CommRing H₁] [CommRing H₂] [Bialgebra E H₁] [Bialgebra E H₂]
     (φ : H₁ →ₐc[E] H₂)
@@ -308,7 +333,8 @@ theorem finiteAdelicPointsContinuousMulEquiv_mapDomain_mapBialgHom
       BialgHom.mapDomain φ (finiteAdelicPointsContinuousMulEquiv F E H₂ x) :=
   pointsContinuousMulEquivOfBaseChange_mapDomain_mapBialgHom _ _ φ x
 
-/-- **Naturality of `infinitePointsContinuousMulEquiv`** in morphisms `φ : H₁ →ₐc[E] H₂`. -/
+/-- *Naturality of {name}`infinitePointsContinuousMulEquiv`* in morphisms {lean}`φ : H₁ →ₐc[E] H₂`.
+-/
 theorem infinitePointsContinuousMulEquiv_mapDomain_mapBialgHom
     {H₁ H₂ : Type*} [CommRing H₁] [CommRing H₂] [Bialgebra E H₁] [Bialgebra E H₂]
     (φ : H₁ →ₐc[E] H₂)
@@ -317,10 +343,10 @@ theorem infinitePointsContinuousMulEquiv_mapDomain_mapBialgHom
       BialgHom.mapDomain φ (infinitePointsContinuousMulEquiv F E H₂ x) :=
   pointsContinuousMulEquivOfBaseChange_mapDomain_mapBialgHom _ _ φ x
 
-/-- **Tower compatibility on full adeles.** In a tower `F ⊆ E ⊆ L` of number fields, precomposing
-an `𝔸_F`-point of `Res_{L/F} G` with `WeilRestriction.compBialgEquiv` and applying
-`adelicPointsContinuousMulEquiv` in two steps (`E/F` then `L/E`) recovers the direct `L/F`
-comparison. -/
+/-- *Tower compatibility on full adeles.* In a tower $`F \subseteq E \subseteq L` of number fields,
+precomposing an $`\mathbb{A}_F`-point of $`\operatorname{Res}_{L/F} G` with
+{name}`WeilRestriction.compBialgEquiv` and applying {name}`adelicPointsContinuousMulEquiv` in two
+steps ($`E/F` then $`L/E`) recovers the direct $`L/F` comparison. -/
 theorem adelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv
     {L H : Type*} [Field L] [NumberField L] [Algebra E L] [Algebra F L] [IsScalarTower F E L]
     [CommRing H] [Bialgebra L H]
@@ -335,7 +361,7 @@ theorem adelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv
     (adeleBaseChangeEquiv F L) (adeleBaseChangeEquiv_one_tmul F L)
     (adeleBaseChangeEquiv_tower F E L) x
 
-/-- **Tower compatibility on finite adeles.** -/
+/-- *Tower compatibility on finite adeles.* -/
 theorem finiteAdelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv
     {L H : Type*} [Field L] [NumberField L] [Algebra E L] [Algebra F L] [IsScalarTower F E L]
     [CommRing H] [Bialgebra L H]
@@ -350,7 +376,7 @@ theorem finiteAdelicPointsContinuousMulEquiv_mapDomain_compBialgEquiv
     (finiteAdeleBaseChangeEquiv F L) (finiteAdeleBaseChangeEquiv_one_tmul F L)
     (finiteAdeleBaseChangeEquiv_tower F E L) x
 
-/-- **Tower compatibility on infinite adeles.** -/
+/-- *Tower compatibility on infinite adeles.* -/
 theorem infinitePointsContinuousMulEquiv_mapDomain_compBialgEquiv
     {L H : Type*} [Field L] [NumberField L] [Algebra E L] [Algebra F L] [IsScalarTower F E L]
     [CommRing H] [Bialgebra L H]
@@ -400,9 +426,10 @@ private theorem trans_piContinuousMulEquiv_mapValue {F E H T S Tᵥ : Type*} {ι
 variable (F E H : Type*) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
   [CommRing H] [Bialgebra E H]
 
-/-- **Local decomposition at a finite place.** At a finite place `v` of `F`, the `F_v`-points of
-`Res_{E/F} G` decompose as the topological product over the finite places `w ∣ v` of `E` of the
-`E_w`-points of `G`, via `TauCeti.semilocalContinuousEquiv`. -/
+/-- *Local decomposition at a finite place.* At a finite place {lean}`v` of {lean}`F`, the
+$`F_v`-points of $`\operatorname{Res}_{E/F} G` decompose as the topological product over the finite
+places $`w \mid v` of {lean}`E` of the $`E_w`-points of $`G`, via
+{name}`TauCeti.semilocalContinuousEquiv`. -/
 def localPointsContinuousMulEquiv (v : HeightOneSpectrum (𝓞 F)) :
     AdelicPoints.LocalPoints (𝓞 F) F (WeilRestriction F E H) v ≃ₜ*
       ∀ w : {w : HeightOneSpectrum (𝓞 E) // w.asIdeal.LiesOver v.asIdeal},
@@ -413,9 +440,10 @@ def localPointsContinuousMulEquiv (v : HeightOneSpectrum (𝓞 F)) :
       fun w : {w : HeightOneSpectrum (𝓞 E) // w.asIdeal.LiesOver v.asIdeal} ↦
         w.val.adicCompletion E)
 
-/-- **Local decomposition at an infinite place.** At an infinite place `v` of `F`, the
-`F_v`-points of `Res_{E/F} G` decompose as the topological product over the infinite places `w ∣ v`
-of `E` of the `E_w`-points of `G`, via `infiniteSemilocalContinuousEquiv`. -/
+/-- *Local decomposition at an infinite place.* At an infinite place {lean}`v` of {lean}`F`, the
+$`F_v`-points of $`\operatorname{Res}_{E/F} G` decompose as the topological product over the
+infinite places $`w \mid v` of {lean}`E` of the $`E_w`-points of $`G`, via
+{name}`infiniteSemilocalContinuousEquiv`. -/
 def infiniteLocalPointsContinuousMulEquiv (v : InfinitePlace F) :
     WithConv (WeilRestriction F E H →ₐ[F] v.Completion) ≃ₜ*
       ∀ w : {w : InfinitePlace E // w.LiesOver v}, WithConv (H →ₐ[E] w.val.Completion) :=
@@ -426,8 +454,9 @@ def infiniteLocalPointsContinuousMulEquiv (v : InfinitePlace F) :
 
 variable {F E H}
 
-/-- The `w`-component of `localPointsContinuousMulEquiv` evaluates `pointsMulEquiv`, swaps
-the tensor factors, and takes the `w`-coordinate of `v.adicCompletionSemilocalEquiv`. -/
+/-- The {lean}`w`-component of {name}`localPointsContinuousMulEquiv` evaluates
+{name}`pointsMulEquiv`, swaps the tensor factors, and takes the {lean}`w`-coordinate of
+{lean}`v.adicCompletionSemilocalEquiv`. -/
 @[simp]
 theorem localPointsContinuousMulEquiv_apply (v : HeightOneSpectrum (𝓞 F))
     (x : AdelicPoints.LocalPoints (𝓞 F) F (WeilRestriction F E H) v)
@@ -438,8 +467,9 @@ theorem localPointsContinuousMulEquiv_apply (v : HeightOneSpectrum (𝓞 F))
           ((pointsMulEquiv F E H (v.adicCompletion F) x).ofConv h)) w := by
   simp [localPointsContinuousMulEquiv, ← ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- The `w`-component of `infiniteLocalPointsContinuousMulEquiv` evaluates `pointsMulEquiv`,
-swaps the tensor factors, and takes the `w`-coordinate of `infiniteSemilocalEquiv`. -/
+/-- The {lean}`w`-component of {name}`infiniteLocalPointsContinuousMulEquiv` evaluates
+{name}`pointsMulEquiv`, swaps the tensor factors, and takes the {lean}`w`-coordinate of
+{name}`infiniteSemilocalEquiv`. -/
 @[simp]
 theorem infiniteLocalPointsContinuousMulEquiv_apply (v : InfinitePlace F)
     (x : WithConv (WeilRestriction F E H →ₐ[F] v.Completion))
@@ -450,9 +480,9 @@ theorem infiniteLocalPointsContinuousMulEquiv_apply (v : InfinitePlace F)
           ((pointsMulEquiv F E H v.Completion x).ofConv h)) w := by
   simp [infiniteLocalPointsContinuousMulEquiv, ← ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- Applying `pointsMulEquiv` to the inverse of `localPointsContinuousMulEquiv`
-assembles the local family with `AlgHom.pi` and post-composes with the inverse of
-`v.adicCompletionSemilocalEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of {name}`localPointsContinuousMulEquiv`
+assembles the local family with {name}`AlgHom.pi` and post-composes with the inverse of
+{lean}`v.adicCompletionSemilocalEquiv` and the tensor-factor swap. -/
 @[simp]
 theorem pointsMulEquiv_localPointsContinuousMulEquiv_symm (v : HeightOneSpectrum (𝓞 F))
     (y : ∀ w : {w : HeightOneSpectrum (𝓞 E) // w.asIdeal.LiesOver v.asIdeal},
@@ -468,9 +498,9 @@ theorem pointsMulEquiv_localPointsContinuousMulEquiv_symm (v : HeightOneSpectrum
     WithConv.ofConv_injective <| AlgHom.ext fun h ↦ funext fun w ↦ by simp
   simp [localPointsContinuousMulEquiv, hy]
 
-/-- Applying `pointsMulEquiv` to the inverse of `infiniteLocalPointsContinuousMulEquiv`
-assembles the local family with `AlgHom.pi` and post-composes with the inverse of
-`infiniteSemilocalEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of {name}`infiniteLocalPointsContinuousMulEquiv`
+assembles the local family with {name}`AlgHom.pi` and post-composes with the inverse of
+{name}`infiniteSemilocalEquiv` and the tensor-factor swap. -/
 @[simp]
 theorem pointsMulEquiv_infiniteLocalPointsContinuousMulEquiv_symm (v : InfinitePlace F)
     (y : ∀ w : {w : InfinitePlace E // w.LiesOver v}, WithConv (H →ₐ[E] w.val.Completion)) :
@@ -485,9 +515,10 @@ theorem pointsMulEquiv_infiniteLocalPointsContinuousMulEquiv_symm (v : InfiniteP
     WithConv.ofConv_injective <| AlgHom.ext fun h ↦ funext fun w ↦ by simp
   simp [infiniteLocalPointsContinuousMulEquiv, hy]
 
-/-- **Compatibility with projection to a finite place.** Projecting a finite-adelic point of
-`Res_{E/F} G` to `F_v` and decomposing via `localPointsContinuousMulEquiv` reads off the
-projections to `E_w` (`w ∣ v`) of the corresponding `𝔸_E^f`-point of `G`. -/
+/-- *Compatibility with projection to a finite place.* Projecting a finite-adelic point of
+$`\operatorname{Res}_{E/F} G` to $`F_v` and decomposing via {name}`localPointsContinuousMulEquiv`
+reads off the projections to $`E_w` ($`w \mid v`) of the corresponding $`\mathbb{A}_E^f`-point of
+$`G`. -/
 theorem localPointsContinuousMulEquiv_finiteLocalProjection (v : HeightOneSpectrum (𝓞 F))
     (x : AdelicPoints.FiniteAdelicPoints (𝓞 F) F (WeilRestriction F E H))
     (w : {w : HeightOneSpectrum (𝓞 E) // w.asIdeal.LiesOver v.asIdeal}) :
@@ -502,7 +533,7 @@ theorem localPointsContinuousMulEquiv_finiteLocalProjection (v : HeightOneSpectr
     (fun w' ↦ (FiniteAdeleRing.proj E w'.val).toAlgHom)
     (fun a b w' ↦ finiteAdeleBaseChangeEquiv_proj_tmul F E v a b w') x w
 
-/-- **Compatibility with projection from full adeles to a finite place.** -/
+/-- *Compatibility with projection from full adeles to a finite place.* -/
 theorem localPointsContinuousMulEquiv_localProjection (v : HeightOneSpectrum (𝓞 F))
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E H))
     (w : {w : HeightOneSpectrum (𝓞 E) // w.asIdeal.LiesOver v.asIdeal}) :
@@ -514,9 +545,10 @@ theorem localPointsContinuousMulEquiv_localProjection (v : HeightOneSpectrum (�
     localPointsContinuousMulEquiv_finiteLocalProjection,
     finiteAdelicPointsContinuousMulEquiv_finiteProjection]
 
-/-- **Compatibility with projection to an infinite place.** Projecting an infinite-adelic point of
-`Res_{E/F} G` to `F_v` and decomposing via `infiniteLocalPointsContinuousMulEquiv` reads off
-the projections to `E_w` (`w ∣ v`) of the corresponding `E_∞`-point of `G`. -/
+/-- *Compatibility with projection to an infinite place.* Projecting an infinite-adelic point of
+$`\operatorname{Res}_{E/F} G` to $`F_v` and decomposing via
+{name}`infiniteLocalPointsContinuousMulEquiv` reads off the projections to $`E_w` ($`w \mid v`) of
+the corresponding $`E_{\infty}`-point of $`G`. -/
 theorem infiniteLocalPointsContinuousMulEquiv_infiniteLocalProjection (v : InfinitePlace F)
     (x : AdelicPoints.InfinitePoints F (WeilRestriction F E H))
     (w : {w : InfinitePlace E // w.LiesOver v}) :
@@ -532,7 +564,7 @@ theorem infiniteLocalPointsContinuousMulEquiv_infiniteLocalProjection (v : Infin
     (fun w' ↦ Pi.evalAlgHom E (fun u : InfinitePlace E ↦ u.Completion) w'.val)
     (fun a b w' ↦ infiniteAdeleBaseChangeEquiv_tmul_apply_of_liesOver F E v a b w') x w
 
-/-- **Compatibility with projection from full adeles to an infinite place.** -/
+/-- *Compatibility with projection from full adeles to an infinite place.* -/
 theorem infiniteLocalPointsContinuousMulEquiv_infinitePlaceProjection (v : InfinitePlace F)
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E H))
     (w : {w : InfinitePlace E // w.LiesOver v}) :
@@ -550,19 +582,20 @@ section MultiplicativeGroup
 
 variable (F E : Type*) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
 
-/-- **Adelic points of the Weil restriction of `𝔾ₘ` form the idele group.** Composing
-`adelicPointsContinuousMulEquiv` for `H = E[T;T⁻¹]` with
-`MultiplicativeGroup.pointsContinuousMulEquiv` identifies `(Res_{E/F} 𝔾ₘ)(𝔸_F)` as a topological
-group with the idele group `IdeleGroup (𝓞 E) E = (AdeleRing (𝓞 E) E)ˣ`. -/
+/-- *Adelic points of the Weil restriction of $`\mathbb{G}_m` form the idele group.* Composing
+{name}`adelicPointsContinuousMulEquiv` for $`H` = {lean}`E[T;T⁻¹]` with
+{name}`MultiplicativeGroup.pointsContinuousMulEquiv` identifies
+$`(\operatorname{Res}_{E/F} \mathbb{G}_m)(\mathbb{A}_F)` as a topological group with the idele group
+{lean}`IdeleGroup (𝓞 E) E = (AdeleRing (𝓞 E) E)ˣ`. -/
 def multiplicativeGroupAdelicPointsContinuousMulEquiv :
     AdelicPoints (𝓞 F) F (WeilRestriction F E E[T;T⁻¹]) ≃ₜ* IdeleGroup (𝓞 E) E :=
   (adelicPointsContinuousMulEquiv F E E[T;T⁻¹]).trans
     (MultiplicativeGroup.pointsContinuousMulEquiv E (AdeleRing (𝓞 E) E))
 
 variable {F E} in
-/-- The idele attached to an `𝔸_F`-point of `Res_{E/F} 𝔾ₘ` has underlying adele obtained by
-applying `multiplicativeGroupPoints`, swapping tensor factors, and applying
-`adeleBaseChangeAlgEquiv`. -/
+/-- The idele attached to an $`\mathbb{A}_F`-point of $`\operatorname{Res}_{E/F} \mathbb{G}_m` has
+underlying adele obtained by applying {name}`multiplicativeGroupPoints`, swapping tensor factors,
+and applying {name}`adeleBaseChangeAlgEquiv`. -/
 @[simp]
 theorem val_multiplicativeGroupAdelicPointsContinuousMulEquiv_apply
     (x : AdelicPoints (𝓞 F) F (WeilRestriction F E E[T;T⁻¹])) :
@@ -573,9 +606,10 @@ theorem val_multiplicativeGroupAdelicPointsContinuousMulEquiv_apply
           (multiplicativeGroupPoints F E (AdeleRing (𝓞 F) F) x : E ⊗[F] AdeleRing (𝓞 F) F)) := by
   simp [multiplicativeGroupAdelicPointsContinuousMulEquiv]
 
-/-- Applying `pointsMulEquiv` to the inverse of `multiplicativeGroupAdelicPointsContinuousMulEquiv`
-converts the idele to the corresponding `𝔾ₘ`-point and post-composes with the inverse of
-`adeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`pointsMulEquiv` to the inverse of
+{name}`multiplicativeGroupAdelicPointsContinuousMulEquiv` converts the idele to the corresponding
+$`\mathbb{G}_m`-point and post-composes with the inverse of {name}`adeleBaseChangeAlgEquiv` and the
+tensor-factor swap. -/
 @[simp]
 theorem pointsMulEquiv_multiplicativeGroupAdelicPointsContinuousMulEquiv_symm
     (u : IdeleGroup (𝓞 E) E) :
@@ -586,9 +620,9 @@ theorem pointsMulEquiv_multiplicativeGroupAdelicPointsContinuousMulEquiv_symm
         (toConv (TauCeti.laurentEval (R := E) u)) := by
   simp [multiplicativeGroupAdelicPointsContinuousMulEquiv]
 
-/-- Applying `multiplicativeGroupPoints` to the inverse of
-`multiplicativeGroupAdelicPointsContinuousMulEquiv` transports the idele along the inverse of
-`adeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
+/-- Applying {name}`multiplicativeGroupPoints` to the inverse of
+{name}`multiplicativeGroupAdelicPointsContinuousMulEquiv` transports the idele along the inverse of
+{name}`adeleBaseChangeAlgEquiv` and the tensor-factor swap. -/
 @[simp]
 theorem multiplicativeGroupPoints_multiplicativeGroupAdelicPointsContinuousMulEquiv_symm
     (u : IdeleGroup (𝓞 E) E) :

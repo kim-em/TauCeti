@@ -10,41 +10,49 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.AdeleTensor.Haar
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SelfDual
 
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of coordinate products on an adelic vector space
 
-Let `K` be a number field with adele ring `𝔸` and standard character `ψ` (`adeleAddChar K`), let
-`V` be a finite-dimensional `K`-vector space with a nondegenerate bilinear form `B`, and let
-`V_𝔸 = 𝔸 ⊗[K] V` with the self-dual measure `dx = adeleTensorSelfDualHaar K V` and the base-changed
-form `B_𝔸`. The Fourier transform for the pairing `ψ (B_𝔸 (·, ·))` is Mathlib's
+Let $`K` be a number field with adele ring $`\mathbb{A}` and standard character $`\psi`
+($`\operatorname{adeleAddChar}(K)`), let $`V` be a finite-dimensional $`K`-vector space with a
+nondegenerate bilinear form $`B`, and let $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` with the
+self-dual measure $`dx = \operatorname{adeleTensorSelfDualHaar}(K, V)` and the base-changed form
+$`B_{\mathbb{A}}`. The Fourier transform for the pairing $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` is
+Mathlib's
 
-`f̂ (y) = VectorFourier.fourierIntegral ψ dx B_𝔸 f y = ∫ ψ (-B_𝔸 x y) f x dx`.
+$`\hat{f}(y) = \int \psi(-B_{\mathbb{A}}(x, y)) f(x) \, dx`, that is
+{name}`VectorFourier.fourierIntegral` applied to $`\psi`, $`dx`, $`B_{\mathbb{A}}`, $`f` and $`y`.
 
-This file computes the transform of a product of functions in the coordinates of a basis.
-For a basis `b` of `V` and its `B`-dual basis `c = B.dualBasis hB b`, `B_𝔸 x y = ∑ᵢ xᵢ yᵢ`, where
-`xᵢ` are the coordinates of `x` in `c` and `yᵢ` those of `y` in `b`
-(`LinearMap.BilinForm.baseChange_eq_sum_dualBasis`). The self-dual measure is the
-product of the measures `adeleSelfDualHaar K` in the coordinates of `c`
-(`measurePreserving_equivFunHomeomorph_baseChange`), so the transform of `x ↦ ∏ᵢ gᵢ (xᵢ)` is
-`y ↦ ∏ᵢ 𝓕_sd gᵢ (yᵢ)`, a product in the coordinates of `b`
-(`fourierIntegral_prod_baseChange_dualBasis`).
+This file computes the transform of a product of functions in the coordinates of a basis. For a
+basis $`b` of $`V` and its $`B`-dual basis $`c`, given by {name}`LinearMap.BilinForm.dualBasis` of
+$`B`, $`hB` and $`b`, $`B_{\mathbb{A}}(x, y) = \sum_i x_i y_i`, where $`x_i` are the coordinates of
+$`x` in $`c` and $`y_i` those of $`y` in $`b`
+({name}`LinearMap.BilinForm.baseChange_eq_sum_dualBasis`). The self-dual measure is the product of
+the measures $`\operatorname{adeleSelfDualHaar}(K)` in the coordinates of $`c`
+({name (full := TauCeti.GlobalNumberFields.measurePreserving_equivFunHomeomorph_baseChange)}`measurePreserving_equivFunHomeomorph_baseChange`),
+so the transform of $`x \mapsto \prod_i g_i(x_i)` is
+$`y \mapsto \prod_i \mathcal{F}_{sd}(g_i)(y_i)`, a product in the coordinates of $`b`
+({forward (full := TauCeti.GlobalNumberFields.fourierIntegral_prod_baseChange_dualBasis)}`fourierIntegral_prod_baseChange_dualBasis`).
 
-Fourier inversion on the Schwartz–Bruhat space `S(V_𝔸)`, which contains such products of functions
-in `S(𝔸)`, is in
-`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.AdeleTensor.SchwartzBruhat`.
+Fourier inversion on the Schwartz–Bruhat space $`S(V_{\mathbb{A}})`, which contains such products of
+functions in $`S(\mathbb{A})`, is in
+{module -checked}`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.AdeleTensor.SchwartzBruhat`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.fourierIntegral_prod_baseChange_dualBasis`: the transform of a
-  product in the coordinates of `B.dualBasis hB b` is the product of the self-dual transforms in the
-  coordinates of `b`.
+* {forward}`TauCeti.GlobalNumberFields.fourierIntegral_prod_baseChange_dualBasis`: the transform of
+  a product in the coordinates of $`\operatorname{dualBasis}(B, hB, b)` is the product of the
+  self-dual transforms in the coordinates of $`b`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -64,10 +72,12 @@ variable [FiniteDimensional K V] [TopologicalSpace (𝔸[K] ⊗[K] V)]
   [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] V)] [MeasurableSpace (𝔸[K] ⊗[K] V)]
   [BorelSpace (𝔸[K] ⊗[K] V)]
 
-/-- **The transform of a product in coordinates**: for a basis `b` of `V` and its `B`-dual basis
-`c`, the transform for `ψ (B_𝔸 (·, ·))` and the self-dual measure of `x ↦ ∏ᵢ gᵢ (xᵢ)`, with `xᵢ` the
-coordinates of `x` in `c.baseChange 𝔸[K]` (with vectors `1 ⊗ c i`), is `y ↦ ∏ᵢ 𝓕_sd gᵢ (yᵢ)`, with
-`yᵢ` those of `y` in `b.baseChange 𝔸[K]`. No integrability hypothesis is needed. -/
+/-- *The transform of a product in coordinates*: for a basis {lean}`b` of {lean}`V` and its
+{lean}`B`-dual basis $`c`, the transform for $`\psi (B_{\mathbb{A}} (\cdot, \cdot))` and the
+self-dual measure of $`x \mapsto \prod_i g_i(x_i)`, with $`x_i` the coordinates of $`x` in the base
+change ({name}`Module.Basis.baseChange`) of $`c` to $`\mathbb{A}` (with vectors $`1 \otimes c i`),
+is $`y \mapsto \prod_i \mathcal{F}_{sd}(g_i)(y_i)`, with $`y_i` those of {lean}`y` in
+{lean}`b.baseChange 𝔸[K]`. No integrability hypothesis is needed. -/
 theorem fourierIntegral_prod_baseChange_dualBasis [Fintype ι] [DecidableEq ι]
     (hB : B.Nondegenerate) (b : Basis ι K V) (g : ι → 𝔸[K] → ℂ) (y : 𝔸[K] ⊗[K] V) :
     VectorFourier.fourierIntegral (adeleAddChar K) (adeleTensorSelfDualHaar K V)

@@ -15,62 +15,74 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.Topology.Algebra.Group.CharacterExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of splitting characters
 
-Let `E` be a CM field with complex conjugation `x ↦ conj x` and a CM type `Φ`, which identifies the
-completion `E_w` at each infinite place `w` with `ℂ` through the embedding `Φ_w`. This file
-constructs a splitting character of `E` for `Φ`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting`) when `E` contains a primitive fourth
-and a primitive seventh root of unity (for instance a primitive `5040`-th root of unity) and every
-root of unity of `E` is `δ / conj δ` for a unit `δ` of `𝓞_E` with `∏_w Φ_w(δ) = 1`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting`).
+Let $`E` be a CM field with complex conjugation $`x \mapsto \operatorname{conj}(x)` and a CM type
+$`\Phi`, which identifies the completion $`E_w` at each infinite place $`w` with $`\mathbb{C}`
+through the embedding $`\Phi_w`. This file constructs a splitting character of $`E` for $`\Phi`
+({name}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting`) when $`E` contains a primitive
+fourth and a primitive seventh root of unity (for instance a primitive $`5040`-th root of unity) and
+every root of unity of $`E` is $`\delta / \operatorname{conj}(\delta)` for a unit $`\delta` of
+$`\mathcal{O}_E` with $`\prod_w \Phi_w(\delta) = 1`
+({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting`).
 
-The character is prescribed as the phase `x ↦ ∏_w Φ_w(x_w) / |x_w|`
-(`TauCeti.CMType.idelePhase`) on the open subgroup `U` of ideles whose finite part is a unit of
-`Ô`, and as `1` on the subgroup `R` of products `y · c · conj c` with `y ∈ Eˣ` and `c` an idele.
-The two prescriptions agree on `U ⊓ R`
-(`TauCeti.CMType.idelePhase_unitEmbedding_mul_mul_complexConj_smul_eq_one`): for
-`x = y · c · conj c` in `U`, the quotient `conj y / y` is an integral element of absolute value one
-at every embedding, so a root of unity
-(`TauCeti.GlobalNumberFields.isOfFinOrder_complexConj_div_of_toFiniteIdele_mem_integralUnits`),
-equal to `δ / conj δ`; then `a = y · δ` is fixed by conjugation, and the finite part of
-`a · c · conj c` is a unit of `Ô` fixed by conjugation, hence a norm `conj t · t` under the root
-of unity hypothesis (`NumberField.IsCMField.exists_star_mul_self_eq_of_isPrimitiveRoot`). So
-`a · z · conj z = 1` for the finite idele `z = c_f / t`
-(`TauCeti.NumberField.IsCMField.exists_algebraMap_mul_mul_star_eq_one_of_mem_integralUnits`),
-which forces `∏_w Φ_w(a) > 0`
-(`TauCeti.NumberField.IsCMField.prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`), and the
-phase of `x` is that of `∏_w Φ_w(a)`. As the circle is divisible, the character on `U` extends to a
-continuous character of the ideles trivial on `R`
-(`MonoidHom.exists_continuous_domRestrict_eq_iff_of_isOpen`), which descends to the idele class
-group as `R` contains the principal ideles. Conjugation inverts it because `x · conj x ∈ R`.
+The character is prescribed as the phase $`x \mapsto \prod_w \Phi_w(x_w) / |x_w|`
+({name}`TauCeti.CMType.idelePhase`) on the open subgroup $`U` of ideles whose finite part is a unit
+of {forward_lean}`Ô`, and as $`1` on the subgroup $`R` of products
+$`y \cdot c \cdot \operatorname{conj}(c)` with $`y \in E^x` and $`c` an idele. The two prescriptions
+agree on $`U \sqcap R`
+({forward}`TauCeti.CMType.idelePhase_unitEmbedding_mul_mul_complexConj_smul_eq_one`): for
+$`x = y \cdot c \cdot \operatorname{conj}(c)` in $`U`, the quotient $`\operatorname{conj}(y) / y` is
+an integral element of absolute value one at every embedding, so a root of unity
+({forward}`TauCeti.GlobalNumberFields.isOfFinOrder_complexConj_div_of_toFiniteIdele_mem_integralUnits`),
+equal to $`\delta / \operatorname{conj}(\delta)`; then $`a = y \cdot \delta` is fixed by
+conjugation, and the finite part of $`a \cdot c \cdot \operatorname{conj}(c)` is a unit of
+{forward_lean}`Ô` fixed by conjugation, hence a norm $`\operatorname{conj}(t) \cdot t` under the
+root of unity hypothesis ({name}`NumberField.IsCMField.exists_star_mul_self_eq_of_isPrimitiveRoot`).
+So $`a \cdot z \cdot \operatorname{conj}(z) = 1` for the finite idele $`z = c_f / t`
+({forward}`TauCeti.NumberField.IsCMField.exists_algebraMap_mul_mul_star_eq_one_of_mem_integralUnits`),
+which forces $`\prod_w \Phi_w(a) > 0`
+({name}`TauCeti.NumberField.IsCMField.prod_embedding_pos_of_algebraMap_mul_mul_star_eq_one`), and
+the phase of $`x` is that of $`\prod_w \Phi_w(a)`. As the circle is divisible, the character on $`U`
+extends to a continuous character of the ideles trivial on $`R`
+({name}`MonoidHom.exists_continuous_domRestrict_eq_iff_of_isOpen`), which descends to the idele
+class group as $`R` contains the principal ideles. Conjugation inverts it because
+$`x \cdot \operatorname{conj}(x) \in R`.
 
 ## Main results
 
-* `TauCeti.CMType.idelePhase_unitEmbedding_mul_mul_complexConj_smul_eq_one`: the phase is `1` at
-  every `y · c · conj c` whose finite part is a unit of `Ô`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting`: existence of a splitting
+* {forward}`TauCeti.CMType.idelePhase_unitEmbedding_mul_mul_complexConj_smul_eq_one`: the phase is
+  $`1` at every $`y \cdot c \cdot \operatorname{conj}(c)` whose finite part is a unit of
+  {forward_lean}`Ô`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting`: existence of a splitting
   character under the root of unity hypotheses.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting_of_isPrimitiveRoot_5040`: the same
-  for a CM field containing a primitive `5040`-th root of unity.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_isSplitting_of_isPrimitiveRoot_5040`:
+  the same for a CM field containing a primitive $`5040`-th root of unity.
 
 ## References
 
 * A. Weil, *On a certain type of characters of the idèle-class group of an algebraic
   number-field*, Proceedings of the international symposium on algebraic number theory, Tokyo &
   Nikko, 1955 (1956), 1–7.
-* A. Raghuram, *Notes on the arithmetic of Hecke L-functions*, arXiv:2207.03399, §4.
+* A. Raghuram, _Notes on the arithmetic of Hecke L-functions_, arXiv:2207.03399, §4.
 
 ## Attribution
 
-The statement and the construction follow `New.nonempty_splittingChar` and
-`New.prod_div_norm_eq_one_of_mem_idelesUnitOff` in
-`src/Lib/ClassField/Global/CMSplittingCharacters.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0, descended
-from https://github.com/lsernau/grh-lean). The positivity input there goes through the Artin map;
-here it is the sign constraint proved with the idele Hilbert character.
+The statement and the construction follow the source's main existence theorem and
+the source's auxiliary lemma on products over idele units in
+[src/Lib/ClassField/Global/CMSplittingCharacters.lean][CMSplittingCharacters] of
+https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The positivity input there goes through the Artin map; here it
+is the sign constraint proved with the idele Hilbert character.
+
+[CMSplittingCharacters]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Global/CMSplittingCharacters.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -87,10 +99,11 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 namespace GlobalNumberFields
 
-/-- Let `y ∈ Eˣ` and let `c` be an idele such that the finite part of `y · c · conj c` is a unit
-of `Ô`. Then `conj y / y` is a root of unity: it is integral, as the finite part of
-`conj y / y` is that of `conj x / x` for `x = y · c · conj c`, and of absolute value one at every
-embedding. -/
+/-- Let $`y \in E^x` and let {lean}`c` be an idele such that the finite part of
+$`y \cdot c \cdot \operatorname{conj}(c)` is a unit of {forward_lean}`Ô`. Then
+$`\operatorname{conj}(y) / y` is a root of unity: it is integral, as the finite part of
+$`\operatorname{conj}(y) / y` is that of $`\operatorname{conj}(x) / x` for
+$`x = y \cdot c \cdot \operatorname{conj}(c)`, and of absolute value one at every embedding. -/
 theorem isOfFinOrder_complexConj_div_of_toFiniteIdele_mem_integralUnits {y : Eˣ}
     {c : IdeleGroup (𝓞 E) E}
     (hx : IdeleGroup.toFiniteIdele (𝓞 E) E (IdeleGroup.unitEmbedding (𝓞 E) E y *
@@ -127,11 +140,12 @@ namespace NumberField.IsCMField
 
 open GlobalNumberFields
 
-/-- Suppose that the CM field `E` contains a primitive fourth and a primitive seventh root of
-unity. Let `a ∈ Eˣ` be fixed by conjugation and let `c` be a finite idele such that
-`a · c · conj c` is a unit of `Ô`. Then `a · z · conj z = 1` for a finite idele `z`: the unit
-`a · c · conj c` is fixed by conjugation, so it is a norm `conj t · t` of a unit `t` of `Ô`, and
-`z = c / t`. -/
+/-- Suppose that the CM field {lean}`E` contains a primitive fourth and a primitive seventh root of
+unity. Let $`a \in E^x` be fixed by conjugation and let {lean}`c` be a finite idele such that
+$`a \cdot c \cdot \operatorname{conj}(c)` is a unit of {forward_lean}`Ô`. Then
+$`a \cdot z \cdot \operatorname{conj}(z) = 1` for a finite idele $`z`: the unit
+$`a \cdot c \cdot \operatorname{conj}(c)` is fixed by conjugation, so it is a norm
+$`\operatorname{conj}(t) \cdot t` of a unit $`t` of {forward_lean}`Ô`, and $`z = c / t`. -/
 theorem exists_algebraMap_mul_mul_star_eq_one_of_mem_integralUnits {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7) {a : Eˣ}
     (ha : complexConj E (a : E) = a) {c : (FiniteAdeleRing (𝓞 E) E)ˣ}
@@ -174,10 +188,12 @@ namespace CMType
 open GlobalNumberFields
 
 variable {Φ : CMType E} in
-/-- **The phase on `U ⊓ R`.** Suppose that the CM field `E` contains a primitive fourth and a
-primitive seventh root of unity, and that every root of unity of `E` is `δ / conj δ` for a unit
-`δ` of `𝓞_E` with `∏_w Φ_w(δ) = 1`. If `y ∈ Eˣ` and `c` is an idele such that the finite part of
-`y · c · conj c` is a unit of `Ô`, then the phase of `y · c · conj c` is `1`. -/
+/-- *The phase on $`U \sqcap R`.* Suppose that the CM field {lean}`E` contains a primitive fourth
+and a primitive seventh root of unity, and that every root of unity of {lean}`E` is
+$`\delta / \operatorname{conj}(\delta)` for a unit $`\delta` of $`\mathcal{O}_E` with
+$`\prod_w \Phi_w(\delta) = 1`. If $`y \in E^x` and {lean}`c` is an idele such that the finite part
+of $`y \cdot c \cdot \operatorname{conj}(c)` is a unit of {forward_lean}`Ô`, then the phase of
+$`y \cdot c \cdot \operatorname{conj}(c)` is $`1`. -/
 theorem idelePhase_unitEmbedding_mul_mul_complexConj_smul_eq_one {ζ₄ ζ₇ : E}
     (h₄ : IsPrimitiveRoot ζ₄ 4) (h₇ : IsPrimitiveRoot ζ₇ 7)
     (hE : ∀ ζ : E, IsOfFinOrder ζ →
@@ -219,10 +235,10 @@ end CMType
 
 namespace GlobalNumberFields.HeckeCharacter
 
-/-- **Existence of splitting characters.** Let `E` be a CM field with a CM type `Φ`, containing a
-primitive fourth and a primitive seventh root of unity, in which every root of unity is
-`δ / conj δ` for a unit `δ` of `𝓞_E` with `∏_w Φ_w(δ) = 1`. Then `E` has a splitting character for
-`Φ`. -/
+/-- *Existence of splitting characters.* Let {lean}`E` be a CM field with a CM type {lean}`Φ`,
+containing a primitive fourth and a primitive seventh root of unity, in which every root of unity is
+$`\delta / \operatorname{conj}(\delta)` for a unit $`\delta` of $`\mathcal{O}_E` with
+$`\prod_w \Phi_w(\delta) = 1`. Then {lean}`E` has a splitting character for {lean}`Φ`. -/
 theorem exists_isSplitting (Φ : CMType E) {ζ₄ ζ₇ : E} (h₄ : IsPrimitiveRoot ζ₄ 4)
     (h₇ : IsPrimitiveRoot ζ₇ 7)
     (hE : ∀ ζ : E, IsOfFinOrder ζ →
@@ -271,9 +287,10 @@ theorem exists_isSplitting (Φ : CMType E) {ζ₄ ζ₇ : E} (h₄ : IsPrimitive
     rw [ideleClass_smul_mk, hυ, hυ, eq_inv_of_mul_eq_one_right h, map_inv]
   · rw [hυ, hψ x hx, Circle.toUnits_apply, Units.val_mk0]
 
-/-- **Existence of splitting characters under the `5040` condition.** A CM field `E` with a CM type
-`Φ`, containing a primitive `5040`-th root of unity, in which every root of unity is `δ / conj δ`
-for a unit `δ` of `𝓞_E` with `∏_w Φ_w(δ) = 1`, has a splitting character for `Φ`. -/
+/-- *Existence of splitting characters under the $`5040` condition.* A CM field {lean}`E` with a CM
+type {lean}`Φ`, containing a primitive $`5040`-th root of unity, in which every root of unity is
+$`\delta / \operatorname{conj}(\delta)` for a unit $`\delta` of $`\mathcal{O}_E` with
+$`\prod_w \Phi_w(\delta) = 1`, has a splitting character for {lean}`Φ`. -/
 theorem exists_isSplitting_of_isPrimitiveRoot_5040 (Φ : CMType E) {ζ : E}
     (hζ : IsPrimitiveRoot ζ 5040)
     (hE : ∀ ζ : E, IsOfFinOrder ζ →

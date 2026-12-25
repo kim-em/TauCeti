@@ -10,34 +10,38 @@ public import TauCeti.NumberTheory.NumberField.FixedField
 public import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 public import TauCeti.NumberTheory.RamificationInertia.DoubleCoset.Invariant.DecompositionOrbits
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius cycle lengths and splitting in a fixed field
 
-Let `L/K` be a finite Galois extension of number fields and `H` any subgroup of its Galois
-group. At a prime unramified in `L`, the full cycle type of an arithmetic Frobenius acting on
-`Gal(L/K) ⧸ H` is the multiset of residue degrees of the primes of `L ^ H` above it. Repeated
-degrees are retained, and fixed cosets contribute parts equal to one. No normality of `H` is
-required.
+Let $`L/K` be a finite Galois extension of number fields and $`H` any subgroup of its Galois group.
+At a prime unramified in $`L`, the full cycle type of an arithmetic Frobenius acting on
+$`\operatorname{Gal}(L/K) / H` is the multiset of residue degrees of the primes of $`L^H` above it.
+Repeated degrees are retained, and fixed cosets contribute parts equal to one. No normality of $`H`
+is required.
 
-At a general maximal ideal `p` of `𝓞 K` — possibly ramified in `L` — an arithmetic Frobenius
-modulo the inertia subgroup `I(Q) ◁ D(Q)` generates `D(Q) / I(Q)`, so its full cycle type on the
-inertia-orbit space `I(Q) \ (Gal(L/K) ⧸ H)` is the multiset of `(D(Q) / I(Q))`-orbit sizes, which
-equals the multiset of residue degrees of the primes of `L ^ H` above `p`
-(`Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg`).
+At a general maximal ideal $`p` of $`\mathcal{O} K` — possibly ramified in $`L` — an arithmetic
+Frobenius modulo the inertia subgroup $`I(Q) \trianglelefteq D(Q)` generates $`D(Q) / I(Q)`, so its
+full cycle type on the inertia-orbit space $`I(Q) \backslash (\operatorname{Gal}(L/K) / H)` is the
+multiset of $`(D(Q) / I(Q))`-orbit sizes, which equals the multiset of residue degrees of the primes
+of $`L^H` above $`p` ({forward}`Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg`).
 
 ## Main results
 
-* `Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg`: at an unramified prime, the full cycle
-  type of an arithmetic Frobenius on `Gal(L/K) ⧸ H` is the multiset of residue degrees in `L ^ H`.
-* `Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg`: at any maximal ideal
-  (ramified or unramified), the full cycle type of an arithmetic Frobenius modulo `I(Q)` on the
-  `I(Q)`-orbits of `Gal(L/K) ⧸ H` is the multiset of residue degrees in `L ^ H`.
+* {forward}`Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg`: at an unramified prime, the full
+  cycle type of an arithmetic Frobenius on $`\operatorname{Gal}(L/K) / H` is the multiset of residue
+  degrees in $`L^H`.
+* {forward}`Ideal.fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg`: at any maximal ideal
+  (ramified or unramified), the full cycle type of an arithmetic Frobenius modulo $`I(Q)` on the
+  $`I(Q)`-orbits of $`\operatorname{Gal}(L/K) / H` is the multiset of residue degrees in $`L^H`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §9.
-* G. J. Janusz, *Algebraic Number Fields*, Chapter I.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §9.
+* G. J. Janusz, _Algebraic Number Fields_, Chapter I.
 -/
 
 public section
@@ -80,11 +84,12 @@ theorem fullCycleType_toPerm_quotient_eq_map_inertiaDeg
   rw [hP, ramificationIdx_eq_one_of_isUnramifiedAt, one_mul]
 
 open scoped Classical in
-/-- **Frobenius cycle lengths on inertia orbits give residue degrees at every prime.** For any
-maximal ideal `p` of `𝓞 K` (ramified or unramified), a prime `Q` of `𝓞 L` above `p`, a subgroup
-`H ≤ Gal(L/K)`, and an arithmetic Frobenius `σ` at `Q`, the full cycle type of the coset of `σ` in
-`D(Q) / I(Q)` acting on the `I(Q)`-orbits of `Gal(L/K) ⧸ H` is the multiset of residue degrees of
-the primes of `L ^ H` above `p`. -/
+/-- *Frobenius cycle lengths on inertia orbits give residue degrees at every prime.* For any maximal
+ideal {lean}`p` of {lean}`𝓞 K` (ramified or unramified), a prime {lean}`Q` of {lean}`𝓞 L` above
+{lean}`p`, a subgroup $`H \le \operatorname{Gal}(L/K)`, and an arithmetic Frobenius {lean}`σ` at
+{lean}`Q`, the full cycle type of the coset of {lean}`σ` in $`D(Q) / I(Q)` acting on the
+$`I(Q)`-orbits of $`\operatorname{Gal}(L/K) / H` is the multiset of residue degrees of the primes of
+$`L^H` above {lean}`p`. -/
 theorem fullCycleType_toPerm_inertiaOrbitQuotient_eq_map_inertiaDeg
     (p : Ideal (𝓞 K)) [p.IsMaximal] (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver p]
     (H : Subgroup (L ≃ₐ[K] L)) {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :

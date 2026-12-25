@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # The compactly supported Odlyzko kernel
 
@@ -44,7 +46,7 @@ theorem odlyzkoKernel_def (x : ℝ) :
       if |x| ≤ 1 then (1 - |x|) * cos (π * x) + sin (π * |x|) / π else 0 :=
   (rfl)
 
-/-- The defining formula of the Odlyzko kernel on `[-1, 1]`. -/
+/-- The defining formula of the Odlyzko kernel on $`[-1, 1]`. -/
 theorem odlyzkoKernel_of_abs_le {x : ℝ} (hx : |x| ≤ 1) :
     odlyzkoKernel x = (1 - |x|) * cos (π * x) + sin (π * |x|) / π :=
   ite_eq_left hx
@@ -166,7 +168,7 @@ theorem odlyzkoKernel_pos_iff {x : ℝ} : 0 < odlyzkoKernel x ↔ |x| < 1 := by
     simpa using
       strictAntiOn_odlyzkoKernel ⟨abs_nonneg x, hx.le⟩ ⟨zero_le_one, le_rfl⟩ hx
 
-/-- The Odlyzko kernel is positive on `(-1, 1)`. -/
+/-- The Odlyzko kernel is positive on $`(-1, 1)`. -/
 theorem odlyzkoKernel_pos {x : ℝ} (hx : |x| < 1) : 0 < odlyzkoKernel x :=
   odlyzkoKernel_pos_iff.mpr hx
 
@@ -261,17 +263,17 @@ theorem odlyzkoCosine_def :
 theorem odlyzkoCosine_neg (t : ℝ) : odlyzkoCosine (-t) = odlyzkoCosine t := by
   simp only [odlyzkoCosine_def, indicator, mem_Icc, ← abs_le, abs_neg, mul_neg, cos_neg]
 
-/-- The truncated cosine is `cos (π x)` on `[-1/2, 1/2]`. -/
+/-- The truncated cosine is $`\cos(\pi(x))` on $`[-1/2, 1/2]`. -/
 theorem odlyzkoCosine_of_abs_le {x : ℝ} (hx : |x| ≤ 1 / 2) :
     odlyzkoCosine x = cos (π * x) :=
   indicator_of_mem (mem_Icc.2 (abs_le.1 hx)) _
 
-/-- The truncated cosine vanishes for `|x| > 1/2`. -/
+/-- The truncated cosine vanishes for $`|x| > 1/2`. -/
 theorem odlyzkoCosine_of_one_half_lt_abs {x : ℝ} (hx : 1 / 2 < |x|) :
     odlyzkoCosine x = 0 :=
   indicator_of_notMem (fun h ↦ hx.not_ge (abs_le.2 h)) _
 
-/-- The truncated cosine is nonzero exactly on `(-1/2, 1/2)`; at `±1/2` the cosine vanishes. -/
+/-- The truncated cosine is nonzero exactly on $`(-1/2, 1/2)`; at $`\pm1/2` the cosine vanishes. -/
 theorem support_odlyzkoCosine :
     Function.support odlyzkoCosine = Ioo (-(1 / 2)) (1 / 2) := by
   ext x
@@ -284,11 +286,11 @@ theorem support_odlyzkoCosine :
   · nlinarith [abs_nonneg x, pi_pos]
   · nlinarith [pi_pos]
 
-/-- The topological support of the truncated cosine is `[-1/2, 1/2]`. -/
+/-- The topological support of the truncated cosine is $`[-1/2, 1/2]`. -/
 theorem tsupport_odlyzkoCosine : tsupport odlyzkoCosine = Icc (-(1 / 2)) (1 / 2) := by
   rw [tsupport, support_odlyzkoCosine, closure_Ioo (by norm_num)]
 
-/-- The truncated cosine is bounded with compact support, so it lies in every `Lᵖ`. -/
+/-- The truncated cosine is bounded with compact support, so it lies in every $`L^p`. -/
 theorem memLp_odlyzkoCosine (p : ℝ≥0∞) : MemLp odlyzkoCosine p volume := by
   rw [odlyzkoCosine_def, memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet]
   exact memLp_of_bounded (ae_of_all _ fun t ↦ cos_mem_Icc (π * t)) (by fun_prop) p

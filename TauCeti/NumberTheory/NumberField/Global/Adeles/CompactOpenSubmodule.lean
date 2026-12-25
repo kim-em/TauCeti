@@ -10,6 +10,8 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.Topology.Algebra.Module.Quotient
 
+set_option doc.verso true
+
 /-!
 # Bases of compact open adelic submodules
 
@@ -29,8 +31,8 @@ variable {E : Type*} [Field E] [NumberField E] {ι : Type*} [Finite ι]
 
 local notation "Ô" => IsDedekindDomain.FiniteAdeleRing.integralAdeles (𝓞 E) E
 
-/-- Every compact open `Ô`-submodule of a finite power of the finite adeles is the `Ô`-span of
-an adelic basis. -/
+/-- Every compact open $`\hat{O}`-submodule of a finite power of the finite adeles is the
+$`\hat{O}`-span of an adelic basis. -/
 theorem exists_basis_span_eq_of_isCompact_of_isOpen {L : Submodule Ô (ι → 𝔸ᶠ[E])}
     (hcompact : IsCompact (L : Set (ι → 𝔸ᶠ[E]))) (hopen : IsOpen (L : Set (ι → 𝔸ᶠ[E]))) :
     ∃ b : Basis ι 𝔸ᶠ[E] (ι → 𝔸ᶠ[E]), Submodule.span Ô (Set.range b) = L := by

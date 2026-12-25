@@ -7,6 +7,9 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteOrder
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal weights of finite-order Hecke characters
@@ -23,13 +26,14 @@ presentation, while the conventional zero values record the chosen Euler factors
 
 ## Main declarations
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt` is its unitary ideal weight.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt_of_dvd` describes change of
-  modulus as restriction away from the primes of the larger modulus.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt` is its unitary ideal
+  weight.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt_of_dvd` describes
+  change of modulus as restriction away from the primes of the larger modulus.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
 -/
 
 public section
@@ -48,8 +52,8 @@ variable {𝔪 𝔫 : Modulus K}
 
 /-- The unitary ideal weight of a Hecke character at a ray modulus through which it factors.
 
-The bad primes are the finite primes dividing `𝔪`; at every ideal prime to `𝔪`, this is the value
-of the unique ray class character representing `χ`. -/
+The bad primes are the finite primes dividing {lean}`𝔪`; at every ideal prime to {lean}`𝔪`, this is
+the value of the unique ray class character representing {lean}`χ`. -/
 noncomputable def toUnitaryIdealWeightAt (χ : HeckeCharacter K) (𝔪 : Modulus K)
     (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) : TauCeti.UnitaryIdealWeight K :=
   (rayClassCharacterAt χ 𝔪 hχ).toUnitaryIdealWeight
@@ -63,8 +67,8 @@ theorem val_toUnitaryIdealWeightAt (χ : HeckeCharacter K) (𝔪 : Modulus K)
       (rayClassCharacterAt χ 𝔪 hχ).toMultiplicativeIdealWeight := by
   simp [toUnitaryIdealWeightAt]
 
-/-- For a Hecke character explicitly pulled back from `η`, the associated weight is the unitary
-zero extension of `η`. -/
+/-- For a Hecke character explicitly pulled back from {lean}`η`, the associated weight is the
+unitary zero extension of {lean}`η`. -/
 @[simp]
 theorem toUnitaryIdealWeightAt_ofRayClassCharacter (η : RayClassCharacter 𝔪) :
     toUnitaryIdealWeightAt (ofRayClassCharacter 𝔪 η) 𝔪 ⟨η, rfl⟩ =
@@ -81,9 +85,9 @@ theorem toUnitaryIdealWeightAt_mul {χ ψ : HeckeCharacter K}
   simp [toUnitaryIdealWeightAt, rayClassCharacterAt_mul hχ hψ,
     RayClassCharacter.toUnitaryIdealWeight_mul]
 
-/-- **Change of ray modulus for ideal weights.** If `𝔪 ∣ 𝔫`, the weight obtained from the
-representation at `𝔫` is the weight at `𝔪`, restricted away from the finite primes of `𝔫`.
-Consequently both weights agree on every ideal prime to `𝔫`. -/
+/-- *Change of ray modulus for ideal weights.* If $`\mathfrak{m} \mid \mathfrak{n}`, the weight
+obtained from the representation at {lean}`𝔫` is the weight at {lean}`𝔪`, restricted away from the
+finite primes of {lean}`𝔫`. Consequently both weights agree on every ideal prime to {lean}`𝔫`. -/
 theorem toUnitaryIdealWeightAt_of_dvd (h : 𝔪 ∣ 𝔫) (χ : HeckeCharacter K)
     (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) :
     toUnitaryIdealWeightAt χ 𝔫 (range_ofRayClassCharacter_le h hχ) =

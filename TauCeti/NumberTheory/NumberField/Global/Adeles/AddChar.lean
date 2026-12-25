@@ -16,86 +16,112 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FractionalIdeal
 import TauCeti.Algebra.Group.AddChar.Prod
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Basic
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard additive character of the adeles of a number field
 
-Let `K` be a number field, with adele ring `𝔸 = K∞ × 𝔸ᶠ`, integral finite adeles `Ô`, and let
-`e(t) = exp (2πi t)`. This file constructs the standard additive character `ψ` of `𝔸`, trivial on
-the diagonal copy of `K`, as the product of a finite and an infinite part.
+Let $`K` be a number field, with adele ring $`\mathbb{A} = K_{\infty} \times \mathbb{A}^f`, integral
+finite adeles {forward_lean}`Ô`, and let $`e(t) = \exp(2\pi i t)`. This file constructs the standard
+additive character $`\psi` of $`\mathbb{A}`, trivial on the diagonal copy of $`K`, as the product of
+a finite and an infinite part.
 
-* The finite part `ψ_f = finiteAdeleAddChar K` is the character of `𝔸ᶠ` that is trivial on `Ô` and
-  equals `e(Tr_{K/ℚ} a)` at `a ∈ K`. It exists and is unique because `𝔸ᶠ = K + Ô` and
-  `K ∩ Ô = 𝓞 K`, while `Tr_{K/ℚ}` takes integer values on `𝓞 K`; it is the extension
-  `IsDedekindDomain.FiniteAdeleRing.extendAddChar` of the trace character
-  `TauCeti.numberFieldTraceChar K`. It is locally constant, and the `z ∈ 𝔸ᶠ` with `ψ_f (z u) = 1`
-  for every `u ∈ Ô` form the inverse different times `Ô`.
-* The infinite part `ψ_∞ = infiniteAdeleAddChar K` is `x ↦ e(-∑_w Tr_{K_w/ℝ} x_w)`, where the
-  local trace `Tr_{K_w/ℝ}` is the identity at a real place and `z ↦ z + conj z = 2 Re z` at a
-  complex place, read in `ℂ` through the embedding of the completion `K_w`.
-* The standard character is `ψ (x) = ψ_∞ (x_∞) · ψ_f (x_f)` (`adeleAddChar K`). At `a ∈ K` the two
-  parts are `e(-Tr_{K/ℚ} a)` and `e(Tr_{K/ℚ} a)`, because `Tr_{K/ℚ} a = ∑_w Tr_{K_w/ℝ} a`
-  (`TauCeti.NumberField.InfinitePlace.sum_mult_mul_re_embedding_eq_trace`); so `ψ` is trivial
-  on `K`.
+* The finite part $`\psi_f = \operatorname{finiteAdeleAddChar}(K)` is the character of
+  $`\mathbb{A}^f` that is trivial on {forward_lean}`Ô` and equals
+  $`e(\operatorname{Tr}_{K/\mathbb{Q}} a)` at $`a \in K`. It exists and is unique because
+  $`\mathbb{A}^f = K + \hat{O}` and $`K \cap \hat{O} = \mathcal{O} K`, while
+  $`\operatorname{Tr}_{K/\mathbb{Q}}` takes integer values on $`\mathcal{O} K`; it is the extension
+  {name}`IsDedekindDomain.FiniteAdeleRing.extendAddChar` of the trace character
+  {name}`TauCeti.numberFieldTraceChar` of $`K`. It is locally constant, and the
+  $`z \in \mathbb{A}^f` with $`\psi_f(z u) = 1` for every $`u \in \hat{O}` form the inverse
+  different times {forward_lean}`Ô`.
+* The infinite part $`\psi_{\infty} = \operatorname{infiniteAdeleAddChar}(K)` is
+  $`x \mapsto e(-\sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w)`, where the local trace
+  $`\operatorname{Tr}_{K_w/\mathbb{R}}` is the identity at a real place and
+  $`z \mapsto z + \overline{z} = 2 \operatorname{Re} z` at a complex place, read in $`\mathbb{C}`
+  through the embedding of the completion $`K_w`.
+* The standard character is $`\psi (x) = \psi_{\infty} (x_{\infty}) \cdot \psi_f (x_f)`
+  ({forward}`TauCeti.GlobalNumberFields.adeleAddChar` of $`K`). At $`a \in K` the two parts are
+  $`e(-\operatorname{Tr}_{K/\mathbb{Q}} a)` and $`e(\operatorname{Tr}_{K/\mathbb{Q}} a)`, because
+  $`\operatorname{Tr}_{K/\mathbb{Q}} a = \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} a`
+  ({name}`TauCeti.NumberField.InfinitePlace.sum_mult_mul_re_embedding_eq_trace`); so $`\psi` is
+  trivial on $`K`.
 
-When `K` is totally complex, `ψ (x) = e(-∑_w 2 Re x_w) · ψ_f (x_f)`
-(`adeleAddChar_apply_of_isTotallyComplex`). The real part does not depend on which of the two
-complex embeddings above `w` identifies `K_w` with `ℂ`.
+When $`K` is totally complex, $`\psi (x) = e(-\sum_w 2 \operatorname{Re} x_w) \cdot \psi_f (x_f)`
+({forward (full := TauCeti.GlobalNumberFields.adeleAddChar_apply_of_isTotallyComplex)}`adeleAddChar_apply_of_isTotallyComplex`).
+The real part does not depend on which of the two complex embeddings above $`w` identifies $`K_w`
+with $`\mathbb{C}`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar`: the standard character `ψ_f` of the finite
-  adeles.
-* `TauCeti.GlobalNumberFields.infiniteAdeleTrace`: the trace `∑_w Tr_{K_w/ℝ}` of the infinite
-  adeles.
-* `TauCeti.GlobalNumberFields.infiniteAdeleAddChar`: the character `e(-∑_w Tr_{K_w/ℝ} x_w)` of the
-  infinite adeles.
-* `TauCeti.GlobalNumberFields.adeleAddChar`: the standard character `ψ` of the adeles.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar`: the standard character $`\psi_f` of the
+  finite adeles.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleTrace`: the trace
+  $`\sum_w \operatorname{Tr}_{K_w/\mathbb{R}}` of the infinite adeles.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar`: the character
+  $`e(-\sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w)` of the infinite adeles.
+* {forward}`TauCeti.GlobalNumberFields.adeleAddChar`: the standard character $`\psi` of the adeles.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_algebraMap`,
-  `TauCeti.GlobalNumberFields.finiteAdeleAddChar_apply_of_mem_integralAdeles`: `ψ_f` is
-  `e(Tr_{K/ℚ} ·)` on `K` and trivial on `Ô`.
-* `TauCeti.GlobalNumberFields.eq_finiteAdeleAddChar_iff`: these two properties characterize `ψ_f`.
-* `TauCeti.GlobalNumberFields.exists_finiteAdeleAddChar_eq_fourierChar`: the values of `ψ_f` are
-  `exp (2πi q)` with `q ∈ ℚ`.
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_finiteAdeleEquiv`: `ψ_f` is invariant under
-  transport along isomorphisms of number fields.
-* `TauCeti.GlobalNumberFields.continuous_finiteAdeleAddChar`: `ψ_f` is continuous, and so is the
-  pairing `(x, y) ↦ ψ_f (x y)` (`TauCeti.GlobalNumberFields.continuous_finiteAdeleAddChar_mul`).
-* `TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`: the annihilator of `Ô`
-  under `(z, u) ↦ ψ_f (z u)` is the finite adelic ideal of the inverse different.
-* `TauCeti.GlobalNumberFields.algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal`:
-  the elements of the different multiply that annihilator into `Ô`.
-* `TauCeti.GlobalNumberFields.finiteAdeleAddChar_finiteAdeleExtension_mul_eq_one`,
-  `TauCeti.GlobalNumberFields.finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff`: the kernel of `ψ_f`
-  is stable under multiplication by the integral finite adeles `Ô_ℚ` of `ℚ`, and units of `Ô_ℚ`
-  do not change it.
-* `TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap`: on `K` the trace of the infinite
-  adeles is `Tr_{K/ℚ}`.
-* `TauCeti.GlobalNumberFields.adeleAddChar_algebraMap_mul`: on `ξ y` with `ξ ∈ K`, `ψ` is
-  `ψ_∞ (ξ y_∞) · ψ_f (ξ y_f)`.
-* `TauCeti.GlobalNumberFields.adeleAddChar_algebraMap`: `ψ` is trivial on `K`.
-* `TauCeti.GlobalNumberFields.continuous_adeleAddChar`: `ψ` is continuous.
-* `TauCeti.GlobalNumberFields.adeleAddChar_apply_of_isTotallyComplex`: the formula for `ψ` over a
-  totally complex field.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_algebraMap`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_apply_of_mem_integralAdeles`: $`\psi_f` is
+  $`e(\operatorname{Tr}_{K/\mathbb{Q}} \cdot)` on $`K` and trivial on {forward_lean}`Ô`.
+* {forward}`TauCeti.GlobalNumberFields.eq_finiteAdeleAddChar_iff`: these two properties characterize
+  $`\psi_f`.
+* {forward}`TauCeti.GlobalNumberFields.exists_finiteAdeleAddChar_eq_fourierChar`: the values of
+  $`\psi_f` are $`\exp(2\pi i q)` with $`q \in \mathbb{Q}`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_finiteAdeleEquiv`: $`\psi_f` is invariant
+  under transport along isomorphisms of number fields.
+* {forward}`TauCeti.GlobalNumberFields.continuous_finiteAdeleAddChar`: $`\psi_f` is continuous, and
+  so is the pairing $`(x, y) \mapsto \psi_f(x y)`
+  ({forward}`TauCeti.GlobalNumberFields.continuous_finiteAdeleAddChar_mul`).
+* {forward}`TauCeti.GlobalNumberFields.forall_finiteAdeleAddChar_mul_eq_one_iff`: the annihilator of
+  {forward_lean}`Ô` under $`(z, u) \mapsto \psi_f(z u)` is the finite adelic ideal of the inverse
+  different.
+* {forward}`TauCeti.GlobalNumberFields.algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal`:
+  the elements of the different multiply that annihilator into {forward_lean}`Ô`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_finiteAdeleExtension_mul_eq_one`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff`: the kernel
+  of $`\psi_f` is stable under multiplication by the integral finite adeles $`\hat{O}_{\mathbb{Q}}`
+  of $`\mathbb{Q}`, and units of $`\hat{O}_{\mathbb{Q}}` do not change it.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleTrace_algebraMap`: on $`K` the trace of the
+  infinite adeles is $`\operatorname{Tr}_{K/\mathbb{Q}}`.
+* {forward}`TauCeti.GlobalNumberFields.adeleAddChar_algebraMap_mul`: on $`\xi y` with $`\xi \in K`,
+  $`\psi` is $`\psi_{\infty}(\xi y_{\infty}) \cdot \psi_f(\xi y_f)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleAddChar_algebraMap`: $`\psi` is trivial on $`K`.
+* {forward}`TauCeti.GlobalNumberFields.continuous_adeleAddChar`: $`\psi` is continuous.
+* {forward}`TauCeti.GlobalNumberFields.adeleAddChar_apply_of_isTotallyComplex`: the formula for
+  $`\psi` over a totally complex field.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in
-  J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory* (1967).
-* grh-lean (https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic PBC), file
-  `grh/src/Lib/Adelic/Adeles/StrongApproximation.lean`:
-  `exists_finiteAdeleAddChar_eq_fourierChar` is adapted from `New.exists_ψf_eq_fourierChar`, and
-  `adeleAddChar_algebraMap_mul` plays the role of `New.stdAddChar_eq_mul_ψf` there, for the
-  standard character of a totally complex field; file
-  `grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean`:
-  `finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff` follows `New.Variety.ψf_unit_mul_eq_one_iff`
-  and its density argument; file `grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean`:
-  `algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal` is the direction of
-  `New.forall_ψf_mul_eq_one_iff` used there in `New.Variety.map_dualOfIntegral_le_torsionBySet`.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in
+  J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_ (1967).
+* grh-lean (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+  Apache 2.0, Copyright 2026 Anthropic PBC), file
+  [grh/src/Lib/Adelic/Adeles/StrongApproximation.lean][StrongApproximation]:
+  {forward (full := TauCeti.GlobalNumberFields.exists_finiteAdeleAddChar_eq_fourierChar)}`exists_finiteAdeleAddChar_eq_fourierChar`
+  is adapted from the source's lemma expressing the values of $`\psi_f` through the Fourier
+  character, and
+  {forward (full := TauCeti.GlobalNumberFields.adeleAddChar_algebraMap_mul)}`adeleAddChar_algebraMap_mul`
+  plays the role of the source's lemma writing the standard character as a product with $`\psi_f`
+  there, for the standard character of a totally complex field; file
+  [grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori]:
+  {forward (full := TauCeti.GlobalNumberFields.finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff)}`finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff`
+  follows the source's lemma that unit multiples do not change the kernel of $`\psi_f` and its
+  density argument; file
+  [grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean][PELDataExistence]:
+  {forward (full := TauCeti.GlobalNumberFields.algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal)}`algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal`
+  is the direction of [New.forall\_ψf\_mul\_eq\_one\_iff][StrongApproximation-177] used there in the
+  source's lemma bounding the image of the dual of an integral lattice by a torsion subgroup.
+
+[StrongApproximation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean
+[PELThetaTori]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
+[PELDataExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/IntegralModel/PELDataExistence.lean
+[StrongApproximation-177]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/StrongApproximation.lean#L177
 -/
 
 public section
@@ -111,49 +137,54 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### The finite part -/
 
-/-- **The standard additive character `ψ_f` of the finite adeles** of a number field `K`: the
-character of `𝔸ᶠ[K]` that is trivial on the integral finite adeles and equals
-`exp (2πi Tr_{K/ℚ} a)` at `a ∈ K` (`eq_finiteAdeleAddChar_iff`). Its value at `a` is
-`exp (2πi Tr_{K/ℚ} x)` for any `x ∈ K` such that `a - x` is integral at every finite place. -/
+/-- *The standard additive character $`\psi_f` of the finite adeles* of a number field {lean}`K`:
+the character of $`\mathbb{A}^f[K]` that is trivial on the integral finite adeles and equals
+$`\exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} a)` at $`a \in K`
+({forward}`eq_finiteAdeleAddChar_iff`). Its value at $`a` is
+$`\exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)` for any $`x \in K` such that $`a - x` is integral
+at every finite place. -/
 def finiteAdeleAddChar : AddChar (FiniteAdeleRing (𝓞 K) K) Circle :=
   extendAddChar (numberFieldTraceChar K) (numberFieldTraceChar_algebraMap K)
 
 variable {K}
 
-/-- The value of `ψ_f` at a finite adele `a` is `exp (2πi Tr_{K/ℚ} x)` for every `x ∈ K` such that
-`a - x` is an integral finite adele. -/
+/-- The value of $`\psi_f` at a finite adele {lean}`a` is
+$`\exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)` for every $`x \in K` such that $`a - x` is an
+integral finite adele. -/
 theorem finiteAdeleAddChar_apply_of_sub_mem {a : FiniteAdeleRing (𝓞 K) K} {x : K}
     (hx : a - algebraMap K (FiniteAdeleRing (𝓞 K) K) x ∈ integralAdeles (𝓞 K) K) :
     finiteAdeleAddChar K a = numberFieldTraceChar K x :=
   extendAddChar_apply_of_sub_mem _ _ hx
 
-/-- **The values of `ψ_f` are rational phases**: `ψ_f (a) = exp (2πi q)` with `q ∈ ℚ`, namely
-`q = Tr_{K/ℚ} x` for any `x ∈ K` with `a - x` integral. -/
+/-- *The values of $`\psi_f` are rational phases*: $`\psi_f(a) = \exp(2\pi i q)` with
+$`q \in \mathbb{Q}`, namely $`q = \operatorname{Tr}_{K/\mathbb{Q}} x` for any $`x \in K` with
+$`a - x` integral. -/
 theorem exists_finiteAdeleAddChar_eq_fourierChar (a : FiniteAdeleRing (𝓞 K) K) :
     ∃ q : ℚ, finiteAdeleAddChar K a = Real.fourierChar q := by
   obtain ⟨x, -, hx⟩ := exists_algebraMap_mem_and_sub_mem_integralAdeles a Filter.univ_mem
   exact ⟨Algebra.trace ℚ K x, by
     rw [finiteAdeleAddChar_apply_of_sub_mem (sub_mem_comm_iff.mp hx), numberFieldTraceChar_apply]⟩
 
-/-- On the diagonal copy of `K`, `ψ_f` is `x ↦ exp (2πi Tr_{K/ℚ} x)`. -/
+/-- On the diagonal copy of {lean}`K`, $`\psi_f` is
+$`x \mapsto \exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)`. -/
 @[simp]
 theorem finiteAdeleAddChar_algebraMap (x : K) :
     finiteAdeleAddChar K (algebraMap K (FiniteAdeleRing (𝓞 K) K) x) = numberFieldTraceChar K x :=
   extendAddChar_algebraMap _ _ x
 
-/-- `ψ_f` is trivial on the integral finite adeles. -/
+/-- $`\psi_f` is trivial on the integral finite adeles. -/
 @[simp]
 theorem finiteAdeleAddChar_apply_of_mem_integralAdeles {a : FiniteAdeleRing (𝓞 K) K}
     (ha : a ∈ integralAdeles (𝓞 K) K) : finiteAdeleAddChar K a = 1 :=
   extendAddChar_apply_of_mem_integralAdeles _ _ ha
 
-/-- `ψ_f` is invariant under translation by an integral finite adele. -/
+/-- $`\psi_f` is invariant under translation by an integral finite adele. -/
 theorem finiteAdeleAddChar_add_of_mem_integralAdeles {a o : FiniteAdeleRing (𝓞 K) K}
     (ho : o ∈ integralAdeles (𝓞 K) K) : finiteAdeleAddChar K (a + o) = finiteAdeleAddChar K a :=
   extendAddChar_add_of_mem_integralAdeles _ _ ho
 
-/-- `ψ_f` is invariant under transport of finite adeles along an isomorphism `e : K ≃ L` of number
-fields: `ψ_L (e a) = ψ_K a`. -/
+/-- $`\psi_f` is invariant under transport of finite adeles along an isomorphism $`e : K \simeq L`
+of number fields: $`\psi_L(e(a)) = \psi_K(a)`. -/
 theorem finiteAdeleAddChar_finiteAdeleEquiv {L : Type*} [Field L] [NumberField L] (e : K ≃+* L)
     (a : FiniteAdeleRing (𝓞 K) K) :
     finiteAdeleAddChar L (finiteAdeleEquiv K L e a) = finiteAdeleAddChar K a := by
@@ -169,33 +200,35 @@ theorem finiteAdeleAddChar_finiteAdeleEquiv {L : Type*} [Field L] [NumberField L
   exact congrArg (fun t : ℚ ↦ Real.fourierChar (t : ℝ))
     (Algebra.trace_eq_of_algEquiv e.toRatAlgEquiv x)
 
-/-- **Characterization of `ψ_f`**: it is the unique additive character of the finite adeles that
-is trivial on the integral finite adeles and equals `exp (2πi Tr_{K/ℚ} x)` at every `x ∈ K`. -/
+/-- *Characterization of $`\psi_f`*: it is the unique additive character of the finite adeles that
+is trivial on the integral finite adeles and equals
+$`\exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)` at every $`x \in K`. -/
 theorem eq_finiteAdeleAddChar_iff {ψ : AddChar (FiniteAdeleRing (𝓞 K) K) Circle} :
     ψ = finiteAdeleAddChar K ↔ (∀ a ∈ integralAdeles (𝓞 K) K, ψ a = 1) ∧
       ∀ x : K, ψ (algebraMap K (FiniteAdeleRing (𝓞 K) K) x) = numberFieldTraceChar K x :=
   eq_extendAddChar_iff _ _
 
-/-- `ψ_f` is locally constant: it is constant on the cosets of the open subgroup of integral finite
-adeles. -/
+/-- $`\psi_f` is locally constant: it is constant on the cosets of the open subgroup of integral
+finite adeles. -/
 theorem isLocallyConstant_finiteAdeleAddChar : IsLocallyConstant (finiteAdeleAddChar K) :=
   isLocallyConstant_extendAddChar _ _
 
-/-- `ψ_f` is continuous. -/
+/-- $`\psi_f` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_finiteAdeleAddChar : Continuous (finiteAdeleAddChar K) :=
   isLocallyConstant_finiteAdeleAddChar.continuous
 
-/-- The pairing `(x, y) ↦ ψ_f (x y)` is continuous. -/
+/-- The pairing $`(x, y) \mapsto \psi_f(x y)` is continuous. -/
 theorem continuous_finiteAdeleAddChar_mul :
     Continuous fun p : FiniteAdeleRing (𝓞 K) K × FiniteAdeleRing (𝓞 K) K ↦
       finiteAdeleAddChar K (LinearMap.mul (FiniteAdeleRing (𝓞 K) K) (FiniteAdeleRing (𝓞 K) K)
         p.1 p.2) :=
   continuous_finiteAdeleAddChar.comp continuous_mul
 
-/-- **The annihilator of the integral finite adeles under `ψ_f`.** A finite adele `z` satisfies
-`ψ_f (z u) = 1` for every integral finite adele `u` exactly when `z` lies in the finite adelic
-ideal `𝔇⁻¹ Ô` of the inverse different `𝔇⁻¹ = FractionalIdeal.dual ℤ ℚ 1`. -/
+/-- *The annihilator of the integral finite adeles under $`\psi_f`.* A finite adele {lean}`z`
+satisfies $`\psi_f(z u) = 1` for every integral finite adele $`u` exactly when {lean}`z` lies in the
+finite adelic ideal $`\mathfrak{D}^{-1} \hat{O}` of the inverse different $`\mathfrak{D}^{-1} =`
+{lean}`FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K)`. -/
 theorem forall_finiteAdeleAddChar_mul_eq_one_iff (z : FiniteAdeleRing (𝓞 K) K) :
     (∀ u ∈ integralAdeles (𝓞 K) K, finiteAdeleAddChar K (z * u) = 1) ↔
       z ∈ finiteAdelicIdeal (Units.mk0 (FractionalIdeal.dual ℤ ℚ 1)
@@ -229,9 +262,11 @@ theorem forall_finiteAdeleAddChar_mul_eq_one_iff (z : FiniteAdeleRing (𝓞 K) K
     obtain ⟨_, hy, x, hx, rfl⟩ := mem_closure_iff.mp hcl _ hU (by simp)
     exact ⟨x, hx, hy⟩
 
-/-- **The different times the annihilator of `Ô` is integral.** If `ψ_f (z u) = 1` for every
-integral finite adele `u`, then `m z` is an integral finite adele for every `m` in the different
-`𝔇` of `K`: `z` lies in `𝔇⁻¹ Ô` (`forall_finiteAdeleAddChar_mul_eq_one_iff`) and `𝔇 𝔇⁻¹ = 1`. -/
+/-- *The different times the annihilator of {forward_lean}`Ô` is integral.* If $`\psi_f(z u) = 1`
+for every integral finite adele $`u`, then {lean}`algebraMap (𝓞 K) (FiniteAdeleRing (𝓞 K) K) m * z`
+is an integral finite adele for every {lean}`m` in the different $`\mathfrak{D}` of {lean}`K`:
+{lean}`z` lies in $`\mathfrak{D}^{-1} \hat{O}` ({name}`forall_finiteAdeleAddChar_mul_eq_one_iff`)
+and $`\mathfrak{D} \mathfrak{D}^{-1} = 1`. -/
 theorem algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal {z : FiniteAdeleRing (𝓞 K) K}
     (hz : ∀ u ∈ integralAdeles (𝓞 K) K, finiteAdeleAddChar K (z * u) = 1) {m : 𝓞 K}
     (hm : m ∈ differentIdeal ℤ (𝓞 K)) :
@@ -246,9 +281,10 @@ theorem algebraMap_mul_mem_integralAdeles_of_mem_differentIdeal {z : FiniteAdele
   have h := mul_mem_finiteAdelicIdeal hm' ((forall_finiteAdeleAddChar_mul_eq_one_iff z).mp hz)
   rwa [inv_mul_cancel, mem_finiteAdelicIdeal_one, ← IsScalarTower.algebraMap_apply] at h
 
-/-- `ψ_f` is trivial at every multiple `c b` of a finite adele `b` at which it is trivial by an
-integral finite adele `c ∈ Ô_ℚ` of `ℚ`, read in `𝔸ᶠ[K]` along `ℚ ⊆ K`: this holds for integers
-`c`, as `ψ_f (c b) = ψ_f (b) ^ c`, and the integers are dense in `Ô_ℚ`. -/
+/-- $`\psi_f` is trivial at every multiple $`c b` of a finite adele {lean}`b` at which it is trivial
+by an integral finite adele $`c \in \hat{O}_{\mathbb{Q}}` of $`\mathbb{Q}`, read in
+$`\mathbb{A}^f[K]` along $`\mathbb{Q} \subseteq K`: this holds for integers {lean}`c`, as
+$`\psi_f (c b) = \psi_f (b)^c`, and the integers are dense in $`\hat{O}_{\mathbb{Q}}`. -/
 theorem finiteAdeleAddChar_finiteAdeleExtension_mul_eq_one {b : FiniteAdeleRing (𝓞 K) K}
     (hb : finiteAdeleAddChar K b = 1) (c : integralAdeles ℤ ℚ) :
     finiteAdeleAddChar K (finiteAdeleExtension ℤ ℚ (𝓞 K) K c * b) = 1 := by
@@ -257,9 +293,9 @@ theorem finiteAdeleAddChar_finiteAdeleExtension_mul_eq_one {b : FiniteAdeleRing 
   rw [Subalgebra.coe_algebraMap, eq_intCast, map_intCast, ← zsmul_eq_mul,
     AddChar.map_zsmul_eq_zpow, hb, one_zpow]
 
-/-- **Units of `Ô_ℚ` do not change the kernel of `ψ_f`**: for a unit `ε` of the integral finite
-adeles of `ℚ`, read in `𝔸ᶠ[K]` (`NumberField.zhatUnitsMap`), `ψ_f (ε b) = 1` exactly when
-`ψ_f (b) = 1`. -/
+/-- *Units of $`\hat{O}_{\mathbb{Q}}` do not change the kernel of $`\psi_f`*: for a unit {lean}`ε`
+of the integral finite adeles of $`\mathbb{Q}`, read in $`\mathbb{A}^f[K]`
+({name}`NumberField.zhatUnitsMap`), $`\psi_f(\varepsilon b) = 1` exactly when $`\psi_f (b) = 1`. -/
 theorem finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff (ε : (integralAdeles ℤ ℚ)ˣ)
     (b : FiniteAdeleRing (𝓞 K) K) :
     finiteAdeleAddChar K (zhatUnitsMap K ε * b) = 1 ↔ finiteAdeleAddChar K b = 1 := by
@@ -278,10 +314,11 @@ theorem finiteAdeleAddChar_zhatUnitsMap_mul_eq_one_iff (ε : (integralAdeles ℤ
 
 variable (K)
 
-/-- **The trace of the infinite adeles**, `x ↦ ∑_w Tr_{K_w/ℝ} x_w`: the local trace is the
-identity at a real place and `z ↦ z + conj z = 2 Re z` at a complex place, read in `ℂ` through the
-embedding of the completion `K_w`. On `K` it is the trace `Tr_{K/ℚ}`
-(`infiniteAdeleTrace_algebraMap`). -/
+/-- *The trace of the infinite adeles*, $`x \mapsto \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w`:
+the local trace is the identity at a real place and
+$`z \mapsto z + \overline{z} = 2 \operatorname{Re} z` at a complex place, read in $`\mathbb{C}`
+through the embedding of the completion $`K_w`. On {lean}`K` it is the trace
+$`\operatorname{Tr}_{K/\mathbb{Q}}` ({forward}`infiniteAdeleTrace_algebraMap`). -/
 def infiniteAdeleTrace : InfiniteAdeleRing K →+ ℝ where
   toFun x := ∑ w, (w.mult : ℝ) * (Completion.extensionEmbedding w (x w)).re
   map_zero' := by simp
@@ -289,13 +326,14 @@ def infiniteAdeleTrace : InfiniteAdeleRing K →+ ℝ where
 
 variable {K}
 
-/-- The trace of an infinite adele is `∑_w mult w * Re x_w`, with `x_w` read in `ℂ` through the
-embedding of the completion. -/
+/-- The trace of an infinite adele is $`\sum_w \operatorname{mult}(w) \cdot \operatorname{Re} x_w`,
+with $`x_w` read in $`\mathbb{C}` through the embedding of the completion. -/
 theorem infiniteAdeleTrace_apply (x : InfiniteAdeleRing K) :
     infiniteAdeleTrace K x = ∑ w, (w.mult : ℝ) * (Completion.extensionEmbedding w (x w)).re :=
   (rfl)
 
-/-- On the diagonal copy of `K`, the trace of the infinite adeles is the trace `Tr_{K/ℚ}`. -/
+/-- On the diagonal copy of {lean}`K`, the trace of the infinite adeles is the trace
+$`\operatorname{Tr}_{K/\mathbb{Q}}`. -/
 @[simp]
 theorem infiniteAdeleTrace_algebraMap (x : K) :
     infiniteAdeleTrace K (algebraMap K (InfiniteAdeleRing K) x) = Algebra.trace ℚ K x := by
@@ -311,21 +349,25 @@ theorem continuous_infiniteAdeleTrace : Continuous (infiniteAdeleTrace K) :=
 
 variable (K)
 
-/-- **The standard additive character of the infinite adeles**, `x ↦ exp (-2πi ∑_w Tr_{K_w/ℝ} x_w)`,
-where `Tr_{K_w/ℝ}` is the identity at a real place and `2 Re` at a complex place. On `K` it is
-`x ↦ exp (-2πi Tr_{K/ℚ} x)` (`infiniteAdeleAddChar_algebraMap`). -/
+/-- *The standard additive character of the infinite adeles*,
+$`x \mapsto \exp(-2\pi i \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w)`, where
+$`\operatorname{Tr}_{K_w/\mathbb{R}}` is the identity at a real place and $`2 \operatorname{Re}` at
+a complex place. On {lean}`K` it is $`x \mapsto \exp(-2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)`
+({forward}`infiniteAdeleAddChar_algebraMap`).
+-/
 def infiniteAdeleAddChar : AddChar (InfiniteAdeleRing K) Circle :=
   Real.fourierChar.compAddMonoidHom (-infiniteAdeleTrace K)
 
 variable {K}
 
-/-- The standard character of the infinite adeles is `exp (-2πi ·)` of their trace. -/
+/-- The standard character of the infinite adeles is $`\exp(-2\pi i \cdot)` of their trace. -/
 theorem infiniteAdeleAddChar_apply (x : InfiniteAdeleRing K) :
     infiniteAdeleAddChar K x = Real.fourierChar (-infiniteAdeleTrace K x) :=
   (rfl)
 
-/-- On the diagonal copy of `K`, the standard character of the infinite adeles is
-`x ↦ exp (-2πi Tr_{K/ℚ} x)`, the inverse of the trace character. -/
+/-- On the diagonal copy of {lean}`K`, the standard character of the infinite adeles is
+$`x \mapsto \exp(-2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)`, the inverse of the trace character.
+-/
 @[simp]
 theorem infiniteAdeleAddChar_algebraMap (x : K) :
     infiniteAdeleAddChar K (algebraMap K (InfiniteAdeleRing K) x) =
@@ -342,10 +384,11 @@ theorem continuous_infiniteAdeleAddChar : Continuous (infiniteAdeleAddChar K) :=
 
 variable (K)
 
-/-- **The standard additive character `ψ` of the adeles** of a number field `K`:
-`ψ (x) = ψ_∞ (x_∞) · ψ_f (x_f)`, with `ψ_∞ (x_∞) = exp (-2πi ∑_w Tr_{K_w/ℝ} x_w)` and `ψ_f` the
-standard character of the finite adeles. It is trivial on the diagonal copy of `K`
-(`adeleAddChar_algebraMap`). -/
+/-- *The standard additive character $`\psi` of the adeles* of a number field {lean}`K`:
+$`\psi (x) = \psi_{\infty} (x_{\infty}) \cdot \psi_f (x_f)`, with
+$`\psi_{\infty}(x_{\infty}) = \exp(-2\pi i \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w)` and
+$`\psi_f` the standard character of the finite adeles. It is trivial on the diagonal copy of
+{lean}`K` ({forward}`adeleAddChar_algebraMap`). -/
 def adeleAddChar : AddChar 𝔸[K] Circle :=
   AddChar.coprodEquiv (infiniteAdeleAddChar K, finiteAdeleAddChar K)
 
@@ -356,8 +399,8 @@ theorem adeleAddChar_apply (x : 𝔸[K]) :
     adeleAddChar K x = infiniteAdeleAddChar K x.1 * finiteAdeleAddChar K x.2 :=
   AddChar.coprodEquiv_apply _ x
 
-/-- On a multiple `ξ y` with `ξ ∈ K`, the standard character splits into its infinite and finite
-factors `ψ_∞ (ξ y_∞) · ψ_f (ξ y_f)`. -/
+/-- On a multiple $`\xi y` with $`\xi \in K`, the standard character splits into its infinite and
+finite factors $`\psi_{\infty}(\xi y_{\infty}) \cdot \psi_f(\xi y_f)`. -/
 theorem adeleAddChar_algebraMap_mul (ξ : K) (y : 𝔸[K]) :
     adeleAddChar K (algebraMap K 𝔸[K] ξ * y) =
       infiniteAdeleAddChar K (algebraMap K (InfiniteAdeleRing K) ξ * y.1) *
@@ -365,8 +408,9 @@ theorem adeleAddChar_algebraMap_mul (ξ : K) (y : 𝔸[K]) :
   rw [adeleAddChar_apply, Prod.fst_mul, Prod.snd_mul, AdeleRing.algebraMap_fst_def,
     AdeleRing.algebraMap_snd_def]
 
-/-- **The standard character of the adeles is trivial on `K`**: at `x ∈ K` its infinite and finite
-parts are `exp (-2πi Tr_{K/ℚ} x)` and `exp (2πi Tr_{K/ℚ} x)`. -/
+/-- *The standard character of the adeles is trivial on {lean}`K`*: at $`x \in K` its infinite and
+finite parts are $`\exp(-2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)` and
+$`\exp(2\pi i \operatorname{Tr}_{K/\mathbb{Q}} x)`. -/
 @[simp]
 theorem adeleAddChar_algebraMap (x : K) : adeleAddChar K (algebraMap K 𝔸[K] x) = 1 := by
   rw [adeleAddChar_apply, AdeleRing.algebraMap_fst_def, AdeleRing.algebraMap_snd_def,
@@ -378,9 +422,9 @@ theorem continuous_adeleAddChar : Continuous (adeleAddChar K) :=
   ((continuous_infiniteAdeleAddChar.comp continuous_fst).mul
     (continuous_finiteAdeleAddChar.comp continuous_snd)).congr fun x ↦ (adeleAddChar_apply x).symm
 
-/-- **The standard character of the adeles of a totally complex field**:
-`ψ (x) = exp (-2πi ∑_w 2 Re x_w) · ψ_f (x_f)`, with `x_w` read in `ℂ` through the embedding of the
-completion at the infinite place `w`. -/
+/-- *The standard character of the adeles of a totally complex field*:
+$`\psi(x) = \exp(-2\pi i \sum_w 2 \operatorname{Re} x_w) \cdot \psi_f(x_f)`, with $`x_w` read in
+$`\mathbb{C}` through the embedding of the completion at the infinite place $`w`. -/
 theorem adeleAddChar_apply_of_isTotallyComplex [IsTotallyComplex K] (x : 𝔸[K]) :
     adeleAddChar K x = Real.fourierChar
       (-∑ w, 2 * (Completion.extensionEmbedding w (x.1 w)).re) * finiteAdeleAddChar K x.2 := by

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Circle
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.CM
 import TauCeti.Analysis.Complex.Circle.CharacterExtension
 
+set_option doc.verso true
+
 /-!
 # Finiteness of CM norm-one characters with prescribed restriction
 
@@ -18,8 +20,9 @@ norm-one ray class group. In particular, a fixed archimedean weight and tame par
 prescribe the values on the integral ideles, determine the character up to finitely many
 choices.
 
-This is the fixed-restriction argument of `New.AutChar.finite_setOf_hasWeight` in
-`Lib/ClassField/HeckeCharacter/Basic.lean` of lsernau/grh-lean (revision `72fead1`).
+This is the fixed-restriction argument of the source's lemma New.AutChar.finite_setOf_hasWeight in
+[Lib/ClassField/HeckeCharacter/Basic.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/ClassField/HeckeCharacter/Basic.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section

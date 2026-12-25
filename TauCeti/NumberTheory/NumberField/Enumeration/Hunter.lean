@@ -20,64 +20,76 @@ import TauCeti.LinearAlgebra.Unimodular.Basis
 import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Trace
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hunter's theorem
 
-Let `K` be a number field of degree `n`. The **`T₂` form** of `K` is the positive definite real
-quadratic form `T₂(x) = ∑_σ ‖σ x‖ ^ 2`, the sum over the `n` complex embeddings `σ : K →+* ℂ`.
-We realise it as the squared norm of the canonical embedding `t2Vector K x = (σ x)_σ`, placed in
-the Euclidean space indexed by the complex embeddings; the real inner product of `t2Vector K 1`
-with `t2Vector K x` is the trace `Tr x`, and `‖t2Vector K 1‖ ^ 2 = n`.
+Let $`K` be a number field of degree $`n`. The *$`T_2` form* of $`K` is the positive definite real
+quadratic form $`T_2(x) = \sum_{\sigma} \|\sigma x\|^2`, the sum over the $`n` complex embeddings
+$`\sigma`, the ring homomorphisms from $`K` to $`\mathbb{C}`. We realise it as the squared norm of
+the canonical embedding $`\operatorname{t2Vector}(K, x) = (\sigma x)_{\sigma}`, placed in the
+Euclidean space indexed by the complex embeddings; the real inner product of
+$`\operatorname{t2Vector}(K, 1)` with $`\operatorname{t2Vector}(K, x)` is the trace
+$`\operatorname{Tr} x`, and $`\|\operatorname{t2Vector}(K, 1)\|^2 = n`.
 
-The Gram determinant of the `T₂` vectors of any `ℤ`-basis of the ring of integers is `|discr K|`
-(`TauCeti.NumberField.det_gram_t2Vector`): it is `‖det M‖ ^ 2` for the complex embedding matrix
-`M`, the coordinate matrix of these vectors in the standard orthonormal basis, and `det M` squares
-to the discriminant.
+The Gram determinant of the $`T_2` vectors of any $`\mathbb{Z}`-basis of the ring of integers is
+$`|\operatorname{discr} K|` ({forward}`TauCeti.NumberField.det_gram_t2Vector`): it is
+$`\|\det M\|^2` for the complex embedding matrix $`M`, the coordinate matrix of these vectors in the
+standard orthonormal basis, and $`\det M` squares to the discriminant.
 
-**Hunter's theorem** (`TauCeti.NumberField.hunter`) bounds the smallest `T₂` of a non-rational
-algebraic integer. Let `Γ` be admissible in rank `n - 1`: every positive definite real symmetric
-matrix `A` of size `n - 1` has a nonzero integer vector `x` with `xᵀ A x ≤ Γ (det A) ^ (1/(n-1))`.
-Then `K` has an algebraic integer `θ ∉ ℚ` with `0 ≤ Tr θ ≤ n / 2` and
-`T₂(θ) ≤ (Tr θ) ^ 2 / n + Γ (|discr K| / n) ^ (1/(n-1))`.
+*Hunter's theorem* ({forward}`TauCeti.NumberField.hunter`) bounds the smallest $`T_2` of a
+non-rational algebraic integer. Let $`\Gamma` be admissible in rank $`n - 1`: every positive
+definite real symmetric matrix $`A` of size $`n - 1` has a nonzero integer vector $`x` with
+$`x^T A x \le \Gamma (\det A)^{1/(n-1)}`. Then $`K` has an algebraic integer
+$`\theta \notin \mathbb{Q}` with $`0 \le \operatorname{Tr} \theta \le n / 2` and
+$`T_2(\theta) \le (\operatorname{Tr} \theta)^2 / n + \Gamma (|\operatorname{discr} K| / n)^{1/(n-1)}`.
 
-The proof works in the lattice `𝓞 K / ℤ`, of rank `n - 1`. The quadratic form
-`Q(x) = T₂(x) - (Tr x) ^ 2 / n` is the squared norm of the projection of `t2Vector K x` away from
-`t2Vector K 1`, so it vanishes on `ℤ` and descends to `𝓞 K / ℤ`. Complete `1` to a `ℤ`-basis
-`(1, c₁, …, c_{n-1})` of `𝓞 K` (possible since `𝓞 K ∩ ℚ = ℤ` makes `𝓞 K / ℤ` torsion-free).
-The Gram matrix `A` of `Q` in the `cᵢ` is the Schur complement of the corner `n` in the `T₂` Gram
-matrix of the basis, so `n · det A = |discr K|`
-(`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`), and `A` is
-positive definite. Admissibility gives `x ≠ 0` with `Q(∑ xᵢ cᵢ) ≤ Γ (|discr K| / n) ^ (1/(n-1))`.
-Finally `θ ↦ ±θ + k` with `k ∈ ℤ` changes `Tr θ` to `±Tr θ + n k` and leaves `Q` unchanged, which
-puts the trace in `[0, n/2]`.
+The proof works in the lattice $`\mathcal{O} K / \mathbb{Z}`, of rank $`n - 1`. The quadratic form
+$`Q(x) = T_2(x) - (\operatorname{Tr} x)^2 / n` is the squared norm of the projection of
+$`\operatorname{t2Vector}(K, x)` away from $`\operatorname{t2Vector}(K, 1)`, so it vanishes on
+$`\mathbb{Z}` and descends to $`\mathcal{O} K / \mathbb{Z}`. Complete $`1` to a $`\mathbb{Z}`-basis
+$`(1, c_1, \ldots, c_{n-1})` of $`\mathcal{O} K` (possible since
+$`\mathcal{O} K \cap \mathbb{Q} = \mathbb{Z}` makes $`\mathcal{O} K / \mathbb{Z}` torsion-free). The
+Gram matrix $`A` of $`Q` in the $`c_i` is the Schur complement of the corner $`n` in the $`T_2` Gram
+matrix of the basis, so $`n \cdot \det A = |\operatorname{discr} K|`
+({name}`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`), and $`A` is positive definite.
+Admissibility gives $`x \ne 0` with
+$`Q\left(\sum_i x_i c_i\right) \le \Gamma (|\operatorname{discr} K| / n)^{1/(n-1)}`. Finally
+$`\theta \mapsto \pm\theta + k` with $`k \in \mathbb{Z}` changes $`\operatorname{Tr} \theta` to
+$`\pm\operatorname{Tr} \theta + n k` and leaves $`Q` unchanged, which puts the trace in $`[0, n/2]`.
 
-The hypothesis on `Γ` is written out rather than named. In degree one it cannot hold: the empty
-matrix is positive definite and has no nonzero integer vector. So the theorem needs no separate
-hypothesis `2 ≤ n`.
+The hypothesis on $`\Gamma` is written out rather than named. In degree one it cannot hold: the
+empty matrix is positive definite and has no nonzero integer vector. So the theorem needs no
+separate hypothesis $`2 \le n`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.t2Vector`: the canonical embedding `(σ x)_σ` of `x`, as a vector of the
-  Euclidean space indexed by the complex embeddings.
+* {forward}`TauCeti.NumberField.t2Vector`: the canonical embedding $`(\sigma x)_{\sigma}` of $`x`,
+  as a vector of the Euclidean space indexed by the complex embeddings.
 
 ## Main results
 
-* `TauCeti.NumberField.norm_t2Vector_sq`: `‖t2Vector K x‖ ^ 2 = ∑_σ ‖σ x‖ ^ 2`.
-* `TauCeti.NumberField.inner_t2Vector_one`: `⟪t2Vector K 1, t2Vector K x⟫ = Tr x`.
-* `TauCeti.NumberField.ofReal_inner_t2Vector`: `⟪t2Vector K x, t2Vector K y⟫ = ∑_σ conj (σ x) σ y`.
-* `TauCeti.NumberField.det_gram_t2Vector`: the `T₂` Gram determinant of a `ℤ`-basis of `𝓞 K` is
-  `|discr K|`.
-* `TauCeti.NumberField.hunter`: Hunter's theorem.
+* {forward}`TauCeti.NumberField.norm_t2Vector_sq`:
+  $`\|\operatorname{t2Vector}(K, x)\|^2 = \sum_{\sigma} \|\sigma x\|^2`.
+* {forward}`TauCeti.NumberField.inner_t2Vector_one`:
+  $`\langle \operatorname{t2Vector}(K, 1), \operatorname{t2Vector}(K, x) \rangle = \operatorname{Tr} x`.
+* {forward}`TauCeti.NumberField.ofReal_inner_t2Vector`:
+  $`\langle \operatorname{t2Vector}(K, x), \operatorname{t2Vector}(K, y) \rangle = \sum_{\sigma} \overline{\sigma x}\, \sigma y`.
+* {forward}`TauCeti.NumberField.det_gram_t2Vector`: the $`T_2` Gram determinant of a
+  $`\mathbb{Z}`-basis of $`\mathcal{O} K` is $`|\operatorname{discr} K|`.
+* {forward}`TauCeti.NumberField.hunter`: Hunter's theorem.
 
 ## References
 
-* J. Martinet, *Méthodes géométriques dans la recherche des petits discriminants*, Séminaire de
+* J. Martinet, _Méthodes géométriques dans la recherche des petits discriminants_, Séminaire de
   Théorie des Nombres, Paris 1983–84, Progr. Math. 59, Birkhäuser 1985, 147–179; corrected author
   version, Proposition 2.3, Theorem 2.6 and Corollary 2.9, and the trace reduction on p. 9.
-* J. Hunter, *The minimum discriminants of quintic fields*, Proc. Glasgow Math. Assoc. 3 (1957),
+* J. Hunter, _The minimum discriminants of quintic fields_, Proc. Glasgow Math. Assoc. 3 (1957),
   57–67, Theorem 1.
-* H. Cohen, *A Course in Computational Algebraic Number Theory*, GTM 138, Springer 1993, §6.4.1.
+* H. Cohen, _A Course in Computational Algebraic Number Theory_, GTM 138, Springer 1993, §6.4.1.
 -/
 
 public section
@@ -89,10 +101,11 @@ namespace TauCeti.NumberField
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- The **`T₂` vector** of `x : K`: the canonical embedding `(σ x)_σ` of `x`, over the complex
-embeddings `σ : K →+* ℂ`, viewed in the Euclidean space indexed by those embeddings. Its squared
-norm is `T₂(x) = ∑_σ ‖σ x‖ ^ 2`, and the real inner product of two such vectors is the `T₂` form
-`Re ∑_σ σ y * conj (σ x)`. -/
+/-- The *$`T_2` vector* of $`x : K`: the canonical embedding $`(\sigma x)_{\sigma}` of $`x`, over
+the complex embeddings $`\sigma`, the ring homomorphisms from $`K` to $`\mathbb{C}`, viewed in the
+Euclidean space indexed by those embeddings. Its squared norm is
+$`T_2(x) = \sum_{\sigma} \|\sigma x\|^2`, and the real inner product of two such vectors is the
+$`T_2` form $`\operatorname{Re} \sum_{\sigma} \sigma y \cdot \overline{\sigma x}`. -/
 noncomputable def t2Vector : K →+ EuclideanSpace ℂ (K →+* ℂ) where
   toFun x := WithLp.toLp 2 (canonicalEmbedding K x)
   map_zero' := by ext; simp
@@ -104,21 +117,22 @@ variable {K}
 theorem t2Vector_apply (x : K) (σ : K →+* ℂ) : t2Vector K x σ = σ x :=
   (rfl)
 
-/-- The squared norm of the `T₂` vector of `x` is `T₂(x) = ∑_σ ‖σ x‖ ^ 2`. -/
+/-- The squared norm of the $`T_2` vector of {lean}`x` is $`T_2(x) = \sum_{\sigma} \|\sigma x\|^2`.
+-/
 theorem norm_t2Vector_sq (x : K) : ‖t2Vector K x‖ ^ 2 = ∑ σ : K →+* ℂ, ‖σ x‖ ^ 2 := by
   simp [EuclideanSpace.norm_sq_eq]
 
-/-- The real inner product of the `T₂` vectors of `1` and `x` is the trace of `x`. -/
+/-- The real inner product of the $`T_2` vectors of $`1` and {lean}`x` is the trace of {lean}`x`. -/
 theorem inner_t2Vector_one (x : K) :
     ⟪t2Vector K 1, t2Vector K x⟫_ℝ = Algebra.trace ℚ K x := by
   simp [PiLp.inner_apply, sum_re_embeddings_eq_trace]
 
-/-- The squared norm of the `T₂` vector of `1` is the degree `[K : ℚ]`. -/
+/-- The squared norm of the $`T_2` vector of $`1` is the degree $`[K : \mathbb{Q}]`. -/
 theorem norm_t2Vector_one_sq : ‖t2Vector K 1‖ ^ 2 = finrank ℚ K := by
   simp [norm_t2Vector_sq, NumberField.Embeddings.card]
 
-/-- The `T₂` form is the complex sum `∑_σ conj (σ x) * σ y`, which is real because complex
-conjugation permutes the embeddings. -/
+/-- The $`T_2` form is the complex sum $`\sum_{\sigma} \overline{\sigma x} \cdot \sigma y`, which is
+real because complex conjugation permutes the embeddings. -/
 theorem ofReal_inner_t2Vector (x y : K) :
     (⟪t2Vector K x, t2Vector K y⟫_ℝ : ℂ) = ∑ σ : K →+* ℂ, conj (σ x) * σ y := by
   set S := ∑ σ : K →+* ℂ, conj (σ x) * σ y
@@ -131,8 +145,8 @@ theorem ofReal_inner_t2Vector (x y : K) :
   rw [hre]
   exact Complex.conj_eq_iff_re.mp hS
 
-/-- **The `T₂` Gram determinant.** For every `ℤ`-basis `b` of the ring of integers, the Gram
-determinant of the `T₂` vectors of the `b i` is `|discr K|`. -/
+/-- *The $`T_2` Gram determinant.* For every $`\mathbb{Z}`-basis {lean}`b` of the ring of integers,
+the Gram determinant of the $`T_2` vectors of the $`b(i)` is {lean}`|discr K|`. -/
 theorem det_gram_t2Vector {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ (𝓞 K)) :
     (gram ℝ fun i ↦ t2Vector K (b i)).det = |(discr K : ℝ)| := by
   have hcard : Fintype.card ι = Fintype.card (K →+* ℂ) := by
@@ -173,8 +187,9 @@ theorem det_gram_t2Vector {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis 
   exact Complex.ofReal_injective (by simpa using h)
 
 variable (K) in
-/-- The projection `t2Vector K x - (Tr x / n) • t2Vector K 1` of the `T₂` vector of `x` away from
-the `T₂` vector of `1`, where `n = [K : ℚ]`. -/
+/-- The projection
+$`\operatorname{t2Vector}(K, x) - (\operatorname{Tr} x / n) \cdot \operatorname{t2Vector}(K, 1)` of
+the $`T_2` vector of $`x` away from the $`T_2` vector of $`1`, where $`n = [K : \mathbb{Q}]`. -/
 private noncomputable def projT2 : K →+ EuclideanSpace ℂ (K →+* ℂ) :=
   AddMonoidHom.mk' (fun x ↦ t2Vector K x -
       ((Algebra.trace ℚ K x : ℝ) / finrank ℚ K) • t2Vector K 1)
@@ -184,7 +199,7 @@ private theorem projT2_apply (x : K) : projT2 K x =
     t2Vector K x - ((Algebra.trace ℚ K x : ℝ) / finrank ℚ K) • t2Vector K 1 :=
   (rfl)
 
-/-- `T₂(x) = Q(x) + (Tr x) ^ 2 / n`, where `Q(x) = ‖projT2 K x‖ ^ 2`. -/
+/-- $`T_2(x) = Q(x) + (\operatorname{Tr} x)^2 / n`, where $`Q(x)` = {lean}`‖projT2 K x‖ ^ 2`. -/
 private theorem sum_norm_sq_eq_norm_projT2_sq_add (x : K) :
     ∑ σ : K →+* ℂ, ‖σ x‖ ^ 2 =
       ‖projT2 K x‖ ^ 2 + (Algebra.trace ℚ K x : ℝ) ^ 2 / finrank ℚ K := by
@@ -200,7 +215,7 @@ private theorem sum_norm_sq_eq_norm_projT2_sq_add (x : K) :
   field_simp
   ring
 
-/-- `Q` vanishes on the integers. -/
+/-- $`Q` vanishes on the integers. -/
 private theorem projT2_intCast (k : ℤ) : projT2 K (k : K) = 0 := by
   have hn : (finrank ℚ K : ℝ) ≠ 0 := by exact_mod_cast finrank_pos.ne'
   have hk : (k : K) = algebraMap ℚ K k := (map_intCast _ k).symm
@@ -208,8 +223,9 @@ private theorem projT2_intCast (k : ℤ) : projT2 K (k : K) = 0 := by
   rw [projT2_apply, ht, hk, Algebra.trace_algebraMap]
   simp [hn, ← Int.cast_smul_eq_zsmul ℝ]
 
-/-- The Gram matrix of `Q` in the basis `e (inr j)` of `𝓞 K / ℤ` has determinant `|discr K| / n`:
-it is the Schur complement of the corner `n` in the `T₂` Gram matrix of the basis `e`. -/
+/-- The Gram matrix of $`Q` in the basis {lean}`fun j ↦ e (Sum.inr j)` of
+$`\mathcal{O} K / \mathbb{Z}` has determinant $`|\operatorname{discr} K| / n`: it is the Schur
+complement of the corner $`n` in the $`T_2` Gram matrix of the basis {lean}`e`. -/
 private theorem det_gram_projT2 {e : Basis (Unit ⊕ Fin (finrank ℚ K - 1)) ℤ (𝓞 K)}
     (he : e (Sum.inl ()) = 1) :
     (gram ℝ fun j ↦ projT2 K (e (Sum.inr j) : K)).det = |(discr K : ℝ)| / finrank ℚ K := by
@@ -230,8 +246,8 @@ private theorem det_gram_projT2 {e : Basis (Unit ⊕ Fin (finrank ℚ K - 1)) �
     ← projT2_apply] at hdet
   rw [eq_div_iff hn, mul_comm, hdet]
 
-/-- **The trace reduction.** Replacing `θ₀` by `±θ₀ + k` with `k ∈ ℤ` puts its trace in `[0, n/2]`,
-changes neither `Q` nor whether it is rational. -/
+/-- *The trace reduction.* Replacing {lean}`θ₀` by $`\pm\theta_0 + k` with $`k \in \mathbb{Z}` puts
+its trace in $`[0, n/2]`, changes neither $`Q` nor whether it is rational. -/
 private theorem exists_trace_mem_and_norm_projT2_eq (θ₀ : 𝓞 K) :
     ∃ θ : 𝓞 K, 0 ≤ Algebra.trace ℚ K (θ : K) ∧
       Algebra.trace ℚ K (θ : K) ≤ (finrank ℚ K : ℚ) / 2 ∧
@@ -267,13 +283,14 @@ private theorem exists_trace_mem_and_norm_projT2_eq (θ₀ : 𝓞 K) :
     rcases hs with rfl | rfl <;> simp
 
 variable (K) in
-/-- **Hunter's theorem.** Let `Γ` be admissible in rank `n - 1`, where `n = [K : ℚ]`: every
-positive definite real symmetric matrix `A` of size `n - 1` has a nonzero integer vector `x` with
-`xᵀ A x ≤ Γ (det A) ^ (1/(n-1))`. Then `K` has an algebraic integer `θ ∉ ℚ` with
-`0 ≤ Tr θ ≤ n / 2` and `∑_σ ‖σ θ‖ ^ 2 ≤ (Tr θ) ^ 2 / n + Γ (|discr K| / n) ^ (1/(n-1))`.
+/-- *Hunter's theorem.* Let {lean}`Γ` be admissible in rank $`n - 1`, where $`n = [K : \mathbb{Q}]`:
+every positive definite real symmetric matrix $`A` of size $`n - 1` has a nonzero integer vector
+$`x` with $`x^T A x \le \Gamma (\det A)^{1/(n-1)}`. Then {lean}`K` has an algebraic integer
+$`\theta \notin \mathbb{Q}` with $`0 \le \operatorname{Tr} \theta \le n / 2` and
+$`\sum_{\sigma} \|\sigma \theta\|^2 \le (\operatorname{Tr} \theta)^2 / n + \Gamma (|\operatorname{discr} K| / n)^{1/(n-1)}`.
 
-In degree one the hypothesis on `Γ` fails (the empty matrix is positive definite and has no
-nonzero integer vector), so the statement needs no hypothesis `2 ≤ n`. -/
+In degree one the hypothesis on {lean}`Γ` fails (the empty matrix is positive definite and has no
+nonzero integer vector), so the statement needs no hypothesis $`2 \le n`. -/
 theorem hunter {Γ : ℝ} (hΓ : ∀ A : Matrix (Fin (finrank ℚ K - 1)) (Fin (finrank ℚ K - 1)) ℝ,
       A.PosDef → ∃ x : Fin (finrank ℚ K - 1) → ℤ, x ≠ 0 ∧
         (fun i ↦ (x i : ℝ)) ⬝ᵥ A *ᵥ (fun i ↦ (x i : ℝ)) ≤

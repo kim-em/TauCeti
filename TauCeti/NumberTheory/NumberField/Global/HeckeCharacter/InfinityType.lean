@@ -12,67 +12,78 @@ public import TauCeti.NumberTheory.NumberField.Global.Places.Connected
 
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinity type of a Hecke character
 
-Let `χ` be a Hecke character of a number field `K`.  Restricting `χ` along the embedding of the
-units of an archimedean completion `K_w` into the idele class group gives a continuous character
-of `K_wˣ`, the **component of `χ` at `w`**.  Transporting it along `K_w ≃ ℝ` at a real place and
-along `K_w ≃ ℂ` at a complex place (the identification extending the embedding `w.embedding`
-chosen by Mathlib), the classification of continuous characters of `ℝˣ` and `ℂˣ` writes these
-components uniquely as
+Let $`\chi` be a Hecke character of a number field $`K`. Restricting $`\chi` along the embedding of
+the units of an archimedean completion $`K_w` into the idele class group gives a continuous
+character of $`K_w^x`, the *component of $`\chi` at $`w`*. Transporting it along
+$`K_w \simeq \mathbb{R}` at a real place and along $`K_w \simeq \mathbb{C}` at a complex place (the
+identification extending the embedding {name}`NumberField.InfinitePlace.embedding` of $`w` chosen by
+Mathlib), the classification of continuous characters of $`\mathbb{R}^x` and $`\mathbb{C}^x` writes
+these components uniquely as
 
-* `x ↦ |x| ^ s_w * sgn(x) ^ ε_w` at a real place, with `s_w : ℂ` and `ε_w : ZMod 2`, and
-* `z ↦ |z| ^ s_w * (z / |z|) ^ k_w` at a complex place, with `s_w : ℂ` and `k_w : ℤ`.
+* $`x \mapsto |x|^{s_w} \cdot \operatorname{sgn}(x)^{\varepsilon_w}` at a real place, with
+  $`s_w : \mathbb{C}` and $`\varepsilon_w : \operatorname{ZMod}(2)`, and
+* $`z \mapsto |z|^{s_w} \cdot (z / |z|)^{k_w}` at a complex place, with $`s_w : \mathbb{C}` and
+  $`k_w : \mathbb{Z}`.
 
-These parameters form the **infinity type** `χ.infinityType : ContinuousInfinityType K`.  The
-exponents are complex: the norm character `‖·‖ ^ s` has exponent `s` at every real place and
-`2 * s` at every complex place, because the normalized absolute value at a complex place is the
-square of the usual one.  In particular `‖·‖ ^ s` has finite order only for `s = 0`, while a Hecke
-character of finite order has vanishing exponents and angular frequencies, so its infinity type is
-a `FiniteOrderInfinityType`: signs at the real places and nothing else.
+These parameters form the *infinity type*
+{forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType` of $`\chi`, a term of
+{name}`TauCeti.GlobalNumberFields.ContinuousInfinityType`. The exponents are complex: the norm
+character $`\|\cdot\|^s` has exponent $`s` at every real place and
+$`2 \cdot s` at every complex place, because the normalized absolute value at a complex place is the
+square of the usual one. In particular $`\|\cdot\|^s` has finite order only for $`s = 0`, while a
+Hecke character of finite order has vanishing exponents and angular frequencies, so its infinity
+type is a {forward_lean (ns := TauCeti.GlobalNumberFields.HeckeCharacter)}`FiniteOrderInfinityType`:
+signs at the real places and nothing else.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent`: the character of `K_wˣ`
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent`: the character of $`K_w^x`
   obtained by restricting a Hecke character.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.realComponent`,
-  `TauCeti.GlobalNumberFields.HeckeCharacter.complexComponent`: the components at real and
-  complex places as characters of `ℝˣ` and `ℂˣ`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infinityType`: the continuous infinity type of a
-  Hecke character.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.realComponent`,
+  {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.complexComponent`: the components at real and
+  complex places as characters of $`\mathbb{R}^x` and $`\mathbb{C}^x`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType`: the continuous infinity type of
+  a Hecke character.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_eq_iff`: the infinity type is the
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_eq_iff`: the infinity type is the
   unique continuous infinity type whose parameters describe every real and complex component.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_neg_one_eq_one_iff`: a Hecke
-  character is trivial on the sign `-1` at a real place exactly when its real parity there is zero.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_mul`: multiplying Hecke characters adds
-  their infinity types.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_normPow`: the infinity type of the norm
-  character `‖·‖ ^ s`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.exists_finiteOrderInfinityType`: the infinity type of
-  a finite-order Hecke character comes from a finite-order infinity type.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_eq_one_iff`: a finite-order Hecke
-  character is trivial at a real place exactly when its real parity there is zero.
-* `HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter`: a Hecke character
-  coming from a ray class character of `𝔪` is trivial at every infinite place outside `𝔪`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.mem_range_ofRayClassCharacter_erase`: a Hecke
-  character coming from `𝔪` and trivial at a real place `w` of `𝔪` comes from `𝔪` with `w` removed.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.isFiniteOrder_normPow_iff`: `‖·‖ ^ s` has finite
-  order exactly when `s = 0`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.re_realExponent_infinityType`,
-  `TauCeti.GlobalNumberFields.HeckeCharacter.re_complexExponent_infinityType`: the real parts of the
-  modulus exponents are the shift `σ` of `χ` at every real place and `2 * σ` at every complex
-  place, since `|χ| = ‖·‖ ^ σ`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_neg_one_eq_one_iff`: a Hecke
+  character is trivial on the sign $`-1` at a real place exactly when its real parity there is zero.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_mul`: multiplying Hecke
+  characters adds their infinity types.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_normPow`: the infinity type of
+  the norm character $`\|\cdot\|^s`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.exists_finiteOrderInfinityType`: the infinity
+  type of a finite-order Hecke character comes from a finite-order infinity type.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_eq_one_iff`: a finite-order
+  Hecke character is trivial at a real place exactly when its real parity there is zero.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter)}`HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter`:
+  a Hecke character coming from a ray class character of $`\mathfrak{m}` is trivial at every
+  infinite place outside $`\mathfrak{m}`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.mem_range_ofRayClassCharacter_erase`: a Hecke
+  character coming from $`\mathfrak{m}` and trivial at a real place $`w` of $`\mathfrak{m}` comes
+  from $`\mathfrak{m}` with $`w` removed.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isFiniteOrder_normPow_iff`: $`\|\cdot\|^s` has
+  finite order exactly when $`s = 0`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.re_realExponent_infinityType`,
+  {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.re_complexExponent_infinityType`: the real
+  parts of the modulus exponents are the shift $`\sigma` of $`\chi` at every real place and
+  $`2 \cdot \sigma` at every complex place, since $`|\chi| = \|\cdot\|^{\sigma}`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §2.3 and §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §2.3 and §3.
 -/
 
 public section
@@ -89,12 +100,14 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Archimedean components -/
 
-/-- The **component of a Hecke character `χ` at an infinite place `w`**: the continuous character
-of `K_wˣ` obtained by composing `χ` with the embedding of `K_wˣ` into the idele class group. -/
+/-- The *component of a Hecke character {lean}`χ` at an infinite place {lean}`w`*: the continuous
+character of $`K_w^x` obtained by composing {lean}`χ` with the embedding of $`K_w^x` into the idele
+class group. -/
 def infiniteComponent (χ : HeckeCharacter K) (w : InfinitePlace K) : w.Completionˣ →ₜ* ℂˣ :=
   χ.comp ⟨IdeleClassGroup.ofCompletion (𝓞 K) K w, IdeleClassGroup.continuous_ofCompletion _ _ w⟩
 
-/-- The component of `χ` at `w` evaluates `χ` on the idele class concentrated at `w`. -/
+/-- The component of {lean}`χ` at {lean}`w` evaluates {lean}`χ` on the idele class concentrated at
+{lean}`w`. -/
 @[simp]
 theorem infiniteComponent_apply (χ : HeckeCharacter K) (w : InfinitePlace K)
     (u : w.Completionˣ) :
@@ -127,17 +140,17 @@ theorem infiniteComponent_pow (χ : HeckeCharacter K) (n : ℕ) (w : InfinitePla
   | zero => simp
   | succ n ih => simp [pow_succ, ih]
 
-/-- The **component of a Hecke character at a real place `w`**, as a character of `ℝˣ`: the
-component at `w` transported along the isomorphism `ℝ ≃ K_w` inverse to the real extension
-embedding. -/
+/-- The *component of a Hecke character at a real place {lean}`w`*, as a character of
+$`\mathbb{R}^x`: the component at {lean}`w` transported along the isomorphism
+$`\mathbb{R} \simeq K_w` inverse to the real extension embedding. -/
 def realComponent (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsReal}) :
     ℝˣ →ₜ* ℂˣ :=
   (χ.infiniteComponent w.val).comp
     (Units.mapContinuousMulEquiv
       (continuousMulEquivRealOfIsReal w.property)).symm.toContinuousMonoidHom
 
-/-- The component of `χ` at a real place `w` evaluates the component of `χ` at `w` on the unit of
-`K_w` corresponding to a real unit. -/
+/-- The component of {lean}`χ` at a real place {lean}`w` evaluates the component of {lean}`χ` at
+{lean}`w` on the unit of $`K_w` corresponding to a real unit. -/
 @[simp]
 theorem realComponent_apply (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsReal})
     (x : ℝˣ) :
@@ -145,8 +158,9 @@ theorem realComponent_apply (χ : HeckeCharacter K) (w : {w : InfinitePlace K //
       ((Units.mapContinuousMulEquiv (continuousMulEquivRealOfIsReal w.property)).symm x) :=
   (rfl)
 
-/-- On a global unit `x : Kˣ` at a real place `w`, the infinite component of `χ` agrees with
-`χ.realComponent w` evaluated at the real embedding `embedding_of_isReal w.2`. -/
+/-- On a global unit $`x : K^x` at a real place {lean}`w`, the infinite component of {lean}`χ`
+agrees with {lean}`χ.realComponent w` evaluated at the real embedding
+{lean}`embedding_of_isReal w.2`. -/
 theorem infiniteComponent_map_algebraMap_eq_realComponent (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsReal}) (x : Kˣ) :
     χ.infiniteComponent w.val (Units.map (algebraMap K w.val.Completion).toMonoidHom x) =
@@ -156,17 +170,17 @@ theorem infiniteComponent_map_algebraMap_eq_realComponent (χ : HeckeCharacter K
   rw [ContinuousMulEquiv.eq_symm_apply]
   exact Units.ext <| by simp [algebraMap_apply_eq_coe]
 
-/-- The **component of a Hecke character at a complex place `w`**, as a character of `ℂˣ`: the
-component at `w` transported along the isomorphism `ℂ ≃ K_w` inverse to the extension of
-`w.embedding`. -/
+/-- The *component of a Hecke character at a complex place {lean}`w`*, as a character of
+$`\mathbb{C}^x`: the component at {lean}`w` transported along the isomorphism
+$`\mathbb{C} \simeq K_w` inverse to the extension of the embedding $`w.embedding`. -/
 def complexComponent (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsComplex}) :
     ℂˣ →ₜ* ℂˣ :=
   (χ.infiniteComponent w.val).comp
     (Units.mapContinuousMulEquiv
       (continuousMulEquivComplexOfIsComplex w.property)).symm.toContinuousMonoidHom
 
-/-- The component of `χ` at a complex place `w` evaluates the component of `χ` at `w` on the unit
-of `K_w` corresponding to a complex unit. -/
+/-- The component of {lean}`χ` at a complex place {lean}`w` evaluates the component of {lean}`χ` at
+{lean}`w` on the unit of $`K_w` corresponding to a complex unit. -/
 @[simp]
 theorem complexComponent_apply (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsComplex})
     (z : ℂˣ) :
@@ -174,8 +188,9 @@ theorem complexComponent_apply (χ : HeckeCharacter K) (w : {w : InfinitePlace K
       ((Units.mapContinuousMulEquiv (continuousMulEquivComplexOfIsComplex w.property)).symm z) :=
   (rfl)
 
-/-- On a global unit `x : Kˣ` at a complex place `w`, the infinite component of `χ` agrees with
-`χ.complexComponent w` evaluated at the complex embedding `w.1.embedding`. -/
+/-- On a global unit $`x : K^x` at a complex place {lean}`w`, the infinite component of {lean}`χ`
+agrees with {lean}`χ.complexComponent w` evaluated at the complex embedding {lean}`w.1.embedding`.
+-/
 theorem infiniteComponent_map_algebraMap_eq_complexComponent (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsComplex}) (x : Kˣ) :
     χ.infiniteComponent w.val (Units.map (algebraMap K w.val.Completion).toMonoidHom x) =
@@ -244,34 +259,38 @@ theorem complexComponent_pow (χ : HeckeCharacter K) (n : ℕ)
 
 /-! ### The infinity type -/
 
-/-- The **infinity type** of a Hecke character `χ`: at a real place `w` the parameters `(s, ε)`
-with `χ.realComponent w = |·| ^ s * sgn ^ ε`, and at a complex place `w` the parameters `(s, k)`
-with `χ.complexComponent w = |·| ^ s * (· / |·|) ^ k`.  The exponents `s` are complex. -/
+/-- The *infinity type* of a Hecke character {lean}`χ`: at a real place $`w` the parameters
+$`(s, \varepsilon)` with {name}`realComponent` of {lean}`χ` at $`w` equal to
+$`|\cdot|^s \cdot \operatorname{sgn}^\varepsilon`, and at a complex place $`w` the
+parameters $`(s, k)` with {name}`complexComponent` of {lean}`χ` at $`w` equal to
+$`|\cdot|^s \cdot (\cdot / |\cdot|)^k`. The exponents $`s` are complex. -/
 def infinityType (χ : HeckeCharacter K) : ContinuousInfinityType K where
   realExponent w := (realUnitsCharacterEquiv.symm (χ.realComponent w)).toAdd.1
   realParity w := (realUnitsCharacterEquiv.symm (χ.realComponent w)).toAdd.2
   complexExponent w := (complexUnitsCharacterEquiv.symm (χ.complexComponent w)).toAdd.1
   complexAngularFrequency w := (complexUnitsCharacterEquiv.symm (χ.complexComponent w)).toAdd.2
 
-/-- The component of `χ` at a real place `w` is `x ↦ |x| ^ s * sgn(x) ^ ε`, for the real
-modulus exponent `s` and parity `ε` of the infinity type of `χ` at `w`. -/
+/-- The component of {lean}`χ` at a real place {lean}`w` is
+$`x \mapsto |x|^s \cdot \operatorname{sgn}(x)^{\varepsilon}`, for the real modulus exponent $`s` and
+parity $`\varepsilon` of the infinity type of {lean}`χ` at {lean}`w`. -/
 theorem realComponent_eq (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsReal}) :
     χ.realComponent w =
       realUnitsCharacter (χ.infinityType.realExponent w) (χ.infinityType.realParity w) := by
   obtain ⟨s, ε, h⟩ := exists_eq_realUnitsCharacter (χ.realComponent w)
   simp only [infinityType, h, realUnitsCharacterEquiv_symm_apply, toAdd_ofAdd]
 
-/-- The component of `χ` at a complex place `w` is `z ↦ |z| ^ s * (z / |z|) ^ k`, for the
-complex modulus exponent `s` and angular frequency `k` of the infinity type of `χ` at `w`. -/
+/-- The component of {lean}`χ` at a complex place {lean}`w` is $`z \mapsto |z|^s \cdot (z / |z|)^k`,
+for the complex modulus exponent $`s` and angular frequency $`k` of the infinity type of {lean}`χ`
+at {lean}`w`. -/
 theorem complexComponent_eq (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsComplex}) :
     χ.complexComponent w = complexUnitsCharacter (χ.infinityType.complexExponent w)
       (χ.infinityType.complexAngularFrequency w) := by
   obtain ⟨s, k, h⟩ := exists_eq_complexUnitsCharacter (χ.complexComponent w)
   simp only [infinityType, h, complexUnitsCharacterEquiv_symm_apply, toAdd_ofAdd]
 
-/-- **Characterization of the infinity type.**  A continuous infinity type `t` is the infinity
-type of `χ` exactly when its parameters describe every real and every complex component of
-`χ`. -/
+/-- *Characterization of the infinity type.*  A continuous infinity type {lean}`t` is the infinity
+type of {lean}`χ` exactly when its parameters describe every real and every complex component of
+{lean}`χ`. -/
 theorem infinityType_eq_iff {χ : HeckeCharacter K} {t : ContinuousInfinityType K} :
     χ.infinityType = t ↔
       (∀ w, χ.realComponent w = realUnitsCharacter (t.realExponent w) (t.realParity w)) ∧
@@ -283,9 +302,9 @@ theorem infinityType_eq_iff {χ : HeckeCharacter K} {t : ContinuousInfinityType 
   ext w
   exacts [(hr' w).1, (hr' w).2, (hc' w).1, (hc' w).2]
 
-/-- **The real parity reads off the sign.**  At a real place `w`, a Hecke character takes the
-value `(-1) ^ ε` on the idele that is `-1` at `w` and `1` elsewhere, where `ε` is the real parity
-of its infinity type at `w`. -/
+/-- *The real parity reads off the sign.* At a real place {lean}`w`, a Hecke character takes the
+value $`(-1)^{\varepsilon}` on the idele that is $`-1` at {lean}`w` and $`1` elsewhere, where
+$`\varepsilon` is the real parity of its infinity type at {lean}`w`. -/
 theorem coe_infiniteComponent_neg_one (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsReal}) :
     (χ.infiniteComponent w.val (-1) : ℂ) = (-1) ^ (χ.infinityType.realParity w).val := by
@@ -294,9 +313,9 @@ theorem coe_infiniteComponent_neg_one (χ : HeckeCharacter K)
     Units.ext <| (continuousMulEquivRealOfIsReal w.property).symm_apply_eq.mpr (by simp)
   rw [← h, ← realComponent_apply, realComponent_eq, realUnitsCharacter_neg_one]
 
-/-- A Hecke character is trivial on the idele that is `-1` at a real place `w` and `1` elsewhere
-exactly when the real parity of its infinity type at `w` vanishes. Unlike
-`infiniteComponent_eq_one_iff`, this needs no finite-order hypothesis. -/
+/-- A Hecke character is trivial on the idele that is $`-1` at a real place {lean}`w` and $`1`
+elsewhere exactly when the real parity of its infinity type at {lean}`w` vanishes. Unlike
+{forward}`infiniteComponent_eq_one_iff`, this needs no finite-order hypothesis. -/
 theorem infiniteComponent_neg_one_eq_one_iff (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsReal}) :
     χ.infiniteComponent w.val (-1) = 1 ↔ χ.infinityType.realParity w = 0 := by
@@ -309,7 +328,7 @@ theorem infiniteComponent_neg_one_eq_one_iff (χ : HeckeCharacter K)
 theorem infinityType_one : (1 : HeckeCharacter K).infinityType = 0 :=
   infinityType_eq_iff.2 ⟨fun _ ↦ by simp, fun _ ↦ by simp⟩
 
-/-- **Multiplying Hecke characters adds their infinity types.** -/
+/-- *Multiplying Hecke characters adds their infinity types.* -/
 @[simp]
 theorem infinityType_mul (χ ψ : HeckeCharacter K) :
     (χ * ψ).infinityType = χ.infinityType + ψ.infinityType :=
@@ -338,7 +357,7 @@ theorem infinityType_zpow (χ : HeckeCharacter K) (n : ℤ) :
 
 /-! ### Characters of finite order -/
 
-/-- **The infinity type of a finite-order Hecke character.**  Its modulus exponents and complex
+/-- *The infinity type of a finite-order Hecke character.*  Its modulus exponents and complex
 angular frequencies vanish, so it is the continuous infinity type of its real parities. -/
 theorem infinityType_eq_toContinuous_realParity {χ : HeckeCharacter K}
     (hχ : χ.IsFiniteOrder) :
@@ -359,8 +378,9 @@ theorem exists_finiteOrderInfinityType {χ : HeckeCharacter K} (hχ : χ.IsFinit
     ∃ ε : FiniteOrderInfinityType K, χ.infinityType = FiniteOrderInfinityType.toContinuous ε :=
   ⟨_, infinityType_eq_toContinuous_realParity hχ⟩
 
-/-- **A finite-order Hecke character is trivial at a real place exactly when its real parity there
-is zero.** Its modulus exponents vanish, so its component at `w` is `x ↦ sgn(x) ^ ε_w`. -/
+/-- *A finite-order Hecke character is trivial at a real place exactly when its real parity there is
+zero.* Its modulus exponents vanish, so its component at {lean}`w` is
+$`x \mapsto \operatorname{sgn}(x)^{\varepsilon}_w`. -/
 theorem infiniteComponent_eq_one_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder)
     (w : {w : InfinitePlace K // w.IsReal}) :
     χ.infiniteComponent w.val = 1 ↔ χ.infinityType.realParity w = 0 := by
@@ -379,8 +399,9 @@ theorem infiniteComponent_eq_one_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteO
 
 /-! ### Characters coming from ray class characters -/
 
-/-- **A Hecke character coming from a ray class character of `𝔪` is trivial at every infinite
-place outside `𝔪`.** The idele classes concentrated at such a place lie in `raySubgroup 𝔪`. -/
+/-- *A Hecke character coming from a ray class character of {lean}`𝔪` is trivial at every infinite
+place outside {lean}`𝔪`.* The idele classes concentrated at such a place lie in
+{lean}`raySubgroup 𝔪`. -/
 theorem infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter {𝔪 : Modulus K}
     {χ : HeckeCharacter K} (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) {w : InfinitePlace K}
     (hw : ∀ w' ∈ 𝔪.infinitePart, (w' : InfinitePlace K) ≠ w) : χ.infiniteComponent w = 1 := by
@@ -390,10 +411,10 @@ theorem infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter {𝔪 : Modulu
     ofRayClassCharacter_apply_eq_one_of_mem_raySubgroup η (ofCompletion_mem_raySubgroup hw u)]
 
 open scoped Classical in
-/-- **Removing a real place at which a character is trivial.** A Hecke character coming from `𝔪`
-and trivial at a real place `w` comes from the modulus with the same finite part and with `w`
-removed from the infinite part: dividing an idele congruent to one modulo the smaller modulus by its
-own component at `w` makes it congruent to one modulo `𝔪`. -/
+/-- *Removing a real place at which a character is trivial.* A Hecke character coming from {lean}`𝔪`
+and trivial at a real place {lean}`w` comes from the modulus with the same finite part and with
+{lean}`w` removed from the infinite part: dividing an idele congruent to one modulo the smaller
+modulus by its own component at {lean}`w` makes it congruent to one modulo {lean}`𝔪`. -/
 theorem mem_range_ofRayClassCharacter_erase {𝔪 : Modulus K} {χ : HeckeCharacter K}
     (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) {w : {w : InfinitePlace K // w.IsReal}}
     (hw : χ.infiniteComponent w.val = 1) :
@@ -406,31 +427,33 @@ theorem mem_range_ofRayClassCharacter_erase {𝔪 : Modulus K} {χ : HeckeCharac
 
 /-! ### The norm characters -/
 
-/-- The component of the norm character `‖·‖ ^ s` at an infinite place `w` sends `u` to
-`|u|_w ^ s`, for the normalized absolute value `|·|_w` of `K_w`. -/
+/-- The component of the norm character $`\|\cdot\|^s` at an infinite place {lean}`w` sends
+{lean}`u` to $`|u|_w^s`, for the normalized absolute value $`|\cdot|_w` of $`K_w`. -/
 theorem coe_infiniteComponent_normPow_apply (s : ℂ) (w : InfinitePlace K) (u : w.Completionˣ) :
     ((normPow K s).infiniteComponent w u : ℂ) =
       ((completionNormalizedAbsValue w u : ℝ) : ℂ) ^ s := by
   simp [IdeleClassGroup.ofCompletion_apply]
 
-/-- The component of the norm character `‖·‖ ^ s` at a real place is `x ↦ |x| ^ s`. -/
+/-- The component of the norm character $`\|\cdot\|^s` at a real place is $`x \mapsto |x|^s`. -/
 @[simp]
 theorem realComponent_normPow (s : ℂ) (w : {w : InfinitePlace K // w.IsReal}) :
     (normPow K s).realComponent w = normCpowCharacter ℝ s := by
   ext x
   simp [completionNormalizedAbsValue_of_isReal _ w.property]
 
-/-- The component of the norm character `‖·‖ ^ s` at a complex place is `z ↦ |z| ^ (2 * s)`,
-since the normalized absolute value of a complex place is the square of the usual one. -/
+/-- The component of the norm character $`\|\cdot\|^s` at a complex place is
+$`z \mapsto |z|^{2 \cdot s}`, since the normalized absolute value of a complex place is the square
+of the usual one. -/
 @[simp]
 theorem complexComponent_normPow (s : ℂ) (w : {w : InfinitePlace K // w.IsComplex}) :
     (normPow K s).complexComponent w = normCpowCharacter ℂ (2 * s) := by
   ext z
   simp [completionNormalizedAbsValue_of_isComplex _ w.property, ofReal_pow_cpow (norm_nonneg _)]
 
-/-- **The infinity type of the norm character `‖·‖ ^ s`**: modulus exponent `s` and parity `0` at
-every real place, and modulus exponent `2 * s` and angular frequency `0` at every complex place,
-since the normalized absolute value of a complex place is the square of the usual one. -/
+/-- *The infinity type of the norm character $`\|\cdot\|^s`*: modulus exponent {lean}`s` and parity
+$`0` at every real place, and modulus exponent $`2 \cdot s` and angular frequency $`0` at every
+complex place, since the normalized absolute value of a complex place is the square of the usual
+one. -/
 theorem infinityType_normPow (s : ℂ) :
     (normPow K s).infinityType =
       { realExponent := fun _ ↦ s
@@ -439,8 +462,8 @@ theorem infinityType_normPow (s : ℂ) :
         complexAngularFrequency := 0 } :=
   infinityType_eq_iff.2 ⟨fun w ↦ by simp, fun w ↦ by simp⟩
 
-/-- **The norm character `‖·‖ ^ s` has finite order exactly when `s = 0`.**  For `s ≠ 0` its
-modulus exponents at the infinite places are nonzero, although for purely imaginary `s` its
+/-- *The norm character $`\|\cdot\|^s` has finite order exactly when $`s = 0`.*  For $`s \ne 0` its
+modulus exponents at the infinite places are nonzero, although for purely imaginary {lean}`s` its
 shift vanishes. -/
 theorem isFiniteOrder_normPow_iff {s : ℂ} : (normPow K s).IsFiniteOrder ↔ s = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ normPow_zero (K := K) ▸ IsOfFinOrder.one⟩
@@ -453,26 +476,27 @@ theorem isFiniteOrder_normPow_iff {s : ℂ} : (normPow K s).IsFiniteOrder ↔ s 
 
 /-! ### Absolute values of the components and the shift -/
 
-/-- **The absolute value of an infinite component is the shift-th power of the normalized
-absolute value.** -/
+/-- *The absolute value of an infinite component is the shift-th power of the normalized
+absolute value.* -/
 theorem norm_infiniteComponent_apply (χ : HeckeCharacter K) (w : InfinitePlace K)
     (u : w.Completionˣ) :
     ‖(χ.infiniteComponent w u : ℂ)‖ = completionNormalizedAbsValue w u ^ χ.shift := by
   rw [infiniteComponent_apply, norm_apply_eq_rpow_shift,
     IdeleClassGroup.ofCompletion_apply, ideleClassNorm_mk, coe_ideleNorm_ofCompletion]
 
-/-- **The absolute value of a real component is the shift-th power of `|x|`.**  At a real place
-`w`, the component of `χ` satisfies `|χ_w(x)| = |x| ^ σ`, where `σ` is the shift of `χ`. -/
+/-- *The absolute value of a real component is the shift-th power of $`|x|`.* At a real place
+{lean}`w`, the component of {lean}`χ` satisfies $`|\chi_w(x)| = |x|^{\sigma}`, where $`\sigma` is
+the shift of {lean}`χ`. -/
 theorem norm_realComponent_apply (χ : HeckeCharacter K) (w : {w : InfinitePlace K // w.IsReal})
     (x : ℝˣ) : ‖(χ.realComponent w x : ℂ)‖ = |(x : ℝ)| ^ χ.shift := by
   rw [realComponent_apply, norm_infiniteComponent_apply,
     completionNormalizedAbsValue_of_isReal _ w.property]
   simp
 
-/-- **The absolute value of a complex component is the power of `‖z‖` with exponent twice the
-shift.**  At a complex place `w`, the component of `χ` satisfies
-`|χ_w(z)| = |z| ^ (2 * σ)`, where `σ` is the shift of `χ`, since the normalized absolute value of
-a complex place is the square of the usual one. -/
+/-- *The absolute value of a complex component is the power of $`\|z\|` with exponent twice the
+shift.* At a complex place {lean}`w`, the component of {lean}`χ` satisfies
+$`|\chi_w(z)| = |z|^{2 \cdot \sigma}`, where $`\sigma` is the shift of {lean}`χ`, since the
+normalized absolute value of a complex place is the square of the usual one. -/
 theorem norm_complexComponent_apply (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsComplex}) (z : ℂˣ) :
     ‖(χ.complexComponent w z : ℂ)‖ = ‖(z : ℂ)‖ ^ (2 * χ.shift) := by
@@ -484,9 +508,9 @@ theorem norm_complexComponent_apply (χ : HeckeCharacter K)
   rw [← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _)]
   norm_num
 
-/-- **The real part of a real modulus exponent is the shift.**  The infinity type of `χ` has a
-complex exponent `s_w` at each real place `w`; its real part is the shift of `χ`, independently
-of `w`. -/
+/-- *The real part of a real modulus exponent is the shift.* The infinity type of {lean}`χ` has a
+complex exponent $`s_w` at each real place {lean}`w`; its real part is the shift of {lean}`χ`,
+independently of {lean}`w`. -/
 @[simp]
 theorem re_realExponent_infinityType (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsReal}) :
@@ -495,9 +519,9 @@ theorem re_realExponent_infinityType (χ : HeckeCharacter K)
   rw [realComponent_eq, norm_coe_realUnitsCharacter_apply, Units.val_mk0, abs_two] at h
   exact (Real.rpow_right_inj two_pos (by norm_num)).1 h
 
-/-- **The real part of a complex modulus exponent is twice the shift.**  The infinity type of
-`χ` has a complex exponent `s_w` at each complex place `w`; its real part is `2 * σ` for the shift
-`σ` of `χ`, independently of `w`. -/
+/-- *The real part of a complex modulus exponent is twice the shift.* The infinity type of {lean}`χ`
+has a complex exponent $`s_w` at each complex place {lean}`w`; its real part is $`2 \cdot \sigma`
+for the shift $`\sigma` of {lean}`χ`, independently of {lean}`w`. -/
 @[simp]
 theorem re_complexExponent_infinityType (χ : HeckeCharacter K)
     (w : {w : InfinitePlace K // w.IsComplex}) :

@@ -9,52 +9,61 @@ public import TauCeti.NumberTheory.JacobiSum.Quartic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Primary
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.JacobiSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi sum of a quartic character
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`, and let `χ` be a multiplicative character on a finite field `F` with `q` elements,
-with values in `𝓞 K`. This file shows that the normalised Jacobi sum `-χ (-1) J(χ, χ)` is
-primary, that `J(χ, χ)` has norm `q`, and that `-χ (-1) J(χ, χ)` equals every primary divisor
-`π` of `J(χ, χ)` of norm `q`. For the quartic residue symbol `χ = (· / P)_4` at a prime
-`P = π 𝓞 K` with `π` primary, this gives the identification `-χ (-1) J(χ, χ) = π` on which the
-proof of biquadratic reciprocity rests.
+Let $`K = \mathbb{Q}(i)`, given as a number field with
+{lean}`fun (K : Type) [Field K] [NumberField K] => IsCyclotomicExtension {4} ℚ K`, so that
+$`\mathcal{O} K = \mathbb{Z}[i]`, and let $`\chi` be a multiplicative character on a finite field
+$`F` with $`q` elements, with values in $`\mathcal{O} K`. This file shows that the normalised Jacobi
+sum $`-\chi (-1) J(\chi, \chi)` is primary, that $`J(\chi, \chi)` has norm $`q`, and that
+$`-\chi (-1) J(\chi, \chi)` equals every primary divisor $`\pi` of $`J(\chi, \chi)` of norm $`q`.
+For the quartic residue symbol $`\chi = (\cdot / P)_4` at a prime $`P = \pi \mathcal{O} K` with
+$`\pi` primary, this gives the identification $`-\chi (-1) J(\chi, \chi) = \pi` on which the proof
+of biquadratic reciprocity rests.
 
-* If `χ ^ 4 = 1` and `q ≡ 1 (mod 4)`, then `-χ (-1) J(χ, χ)` is primary: it is congruent to `1`
-  modulo `(1 + i) ^ 3`. This applies to the quartic residue symbol `χ = (· / P)_4` at a prime `P`
-  of `𝓞 K` of odd norm, a character of order `4` (`Ideal.orderOf_powerResidueSymbol`) on a
-  residue field with `N P ≡ 1 (mod 4)` elements (`NumberField.dvd_absNorm_sub_one`).
-* If `χ` has order `4`, then complex conjugation inverts the values of `χ`, so it maps `J(χ, χ)`
-  to `J(χ⁻¹, χ⁻¹)`, and `J(χ, χ) J(χ⁻¹, χ⁻¹) = q` (`jacobiSum_mul_jacobiSum_inv`) says that
-  `J(χ, χ)` has norm `q`.
-* Consequently, if `χ` has order `4` and `J(χ, χ)` is divisible by a primary element `π` of
-  norm `q`, then `-χ (-1) J(χ, χ)` is an associate of `π` that is primary, so it is `π`
-  (`TauCeti.existsUnique_unit_mul_isPrimaryGaussian`).
-* For `χ = (· / P)_4` with `P = π 𝓞 K`, the divisibility holds because `χ (t) ≡ t ^ ((q - 1) / 4)`
-  modulo `π`, which makes `J(χ, χ)` a combination of power sums `∑ t, t ^ j` with `0 < j < q - 1`
-  modulo `π` (`Ideal.jacobiSum_powerResidueSymbol_pow_mem`). Since `χ (-1) = ± 1`, this gives
-  `J(χ, χ) = -χ (-1) π`.
+* If $`\chi^4 = 1` and $`q \equiv 1 (\operatorname{mod}(4))`, then $`-\chi (-1) J(\chi, \chi)` is
+  primary: it is congruent to $`1` modulo $`(1 + i)^3`. This applies to the quartic residue symbol
+  $`\chi = (\cdot / P)_4` at a prime $`P` of $`\mathcal{O} K` of odd norm, a character of order $`4`
+  ({name}`Ideal.orderOf_powerResidueSymbol`) on a residue field with
+  $`N(P) \equiv 1 (\operatorname{mod}(4))` elements ({name}`NumberField.dvd_absNorm_sub_one`).
+* If $`\chi` has order $`4`, then complex conjugation inverts the values of $`\chi`, so it maps
+  $`J(\chi, \chi)` to $`J(\chi^{-1}, \chi^{-1})`, and $`J(\chi, \chi) J(\chi^{-1}, \chi^{-1}) = q`
+  ({name}`jacobiSum_mul_jacobiSum_inv`) says that $`J(\chi, \chi)` has norm $`q`.
+* Consequently, if $`\chi` has order $`4` and $`J(\chi, \chi)` is divisible by a primary element
+  $`\pi` of norm $`q`, then $`-\chi (-1) J(\chi, \chi)` is an associate of $`\pi` that is primary,
+  so it is $`\pi` ({name}`TauCeti.existsUnique_unit_mul_isPrimaryGaussian`).
+* For $`\chi = (\cdot / P)_4` with $`P = \pi \mathcal{O} K`, the divisibility holds because
+  $`\chi (t) \equiv t^{(q - 1) / 4}` modulo $`\pi`, which makes $`J(\chi, \chi)` a combination of
+  power sums $`\sum_t t^j` with $`0 < j < q - 1` modulo $`\pi`
+  ({name}`Ideal.jacobiSum_powerResidueSymbol_pow_mem`). Since $`\chi (-1) = \pm 1`, this gives
+  $`J(\chi, \chi) = -\chi (-1) \pi`.
 
 ## Main results
 
-* `TauCeti.isPrimaryGaussian_neg_apply_neg_one_mul_jacobiSum`: `-χ (-1) J(χ, χ)` is primary for
-  every character `χ` with `χ ^ 4 = 1` on a finite field with `q ≡ 1 (mod 4)` elements, with values
-  in `𝓞 K`.
-* `TauCeti.norm_jacobiSum_eq_card_of_orderOf_eq_four`: `J(χ, χ)` has norm `q` for every character
-  `χ` of order `4` with values in `𝓞 K`.
-* `TauCeti.neg_apply_neg_one_mul_jacobiSum_eq_of_dvd`: `-χ (-1) J(χ, χ) = π` for every character
-  `χ` of order `4` with values in `𝓞 K` and every primary `π` of norm `q` dividing `J(χ, χ)`.
-* `Ideal.jacobiSum_powerResidueSymbol_four_eq`: `J(χ, χ) = -χ (-1) π` for the quartic residue
-  symbol `χ = (· / P)_4` at a prime `P = π 𝓞 K` with `π` primary.
+* {forward}`TauCeti.isPrimaryGaussian_neg_apply_neg_one_mul_jacobiSum`: $`-\chi (-1) J(\chi, \chi)`
+  is primary for every character $`\chi` with $`\chi^4 = 1` on a finite field with
+  $`q \equiv 1 (\operatorname{mod}(4))` elements, with values in $`\mathcal{O} K`.
+* {forward}`TauCeti.norm_jacobiSum_eq_card_of_orderOf_eq_four`: $`J(\chi, \chi)` has norm $`q` for
+  every character $`\chi` of order $`4` with values in $`\mathcal{O} K`.
+* {forward}`TauCeti.neg_apply_neg_one_mul_jacobiSum_eq_of_dvd`: $`-\chi (-1) J(\chi, \chi) = \pi`
+  for every character $`\chi` of order $`4` with values in $`\mathcal{O} K` and every primary $`\pi`
+  of norm $`q` dividing $`J(\chi, \chi)`.
+* {forward}`Ideal.jacobiSum_powerResidueSymbol_four_eq`: $`J(\chi, \chi) = -\chi (-1) \pi` for the
+  quartic residue symbol $`\chi = (\cdot / P)_4` at a prime $`P = \pi \mathcal{O} K` with $`\pi`
+  primary.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §9.
-* N. Xu, *Reciprocity Laws*, §5, Proposition 5.9, and the proof of Proposition 4.8.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3, proof of Lemma 3.2.
-* The proof of `TauCeti.norm_jacobiSum_eq_card_of_orderOf_eq_four` by complex conjugation follows
-  the formal proof of the norm of the cubic Jacobi sum in
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §9.
+* N. Xu, _Reciprocity Laws_, §5, Proposition 5.9, and the proof of Proposition 4.8.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3, proof of Lemma 3.2.
+* The proof of {forward}`TauCeti.norm_jacobiSum_eq_card_of_orderOf_eq_four` by complex conjugation
+  follows the formal proof of the norm of the cubic Jacobi sum in
   [TauCetiProject/TauCeti#21047](https://github.com/TauCetiProject/TauCeti/pull/21047).
 -/
 
@@ -67,9 +76,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
   {F : Type*} [Field F] [Fintype F]
 
-/-- **The Jacobi sum of a quartic character is primary up to sign.** If `χ` is a multiplicative
-character with `χ ^ 4 = 1` on a finite field `F` with `#F ≡ 1 (mod 4)`, such as a character of
-order `4`, with values in `𝓞 K = ℤ[i]`, then `-χ (-1) J(χ, χ)` is primary. -/
+/-- *The Jacobi sum of a quartic character is primary up to sign.* If {lean}`χ` is a multiplicative
+character with $`\chi^4 = 1` on a finite field {lean}`F` with $`\#F \equiv 1 \pmod{4}`, such as a
+character of order $`4`, with values in $`\mathcal{O} K = \mathbb{Z}[i]`, then
+$`-\chi (-1) J(\chi, \chi)` is primary. -/
 theorem isPrimaryGaussian_neg_apply_neg_one_mul_jacobiSum {χ : MulChar F (𝓞 K)}
     (hχ : χ ^ 4 = 1) (hq : 4 ∣ Fintype.card F - 1) :
     IsPrimaryGaussian (-χ (-1) * jacobiSum χ χ) := by
@@ -79,8 +89,9 @@ theorem isPrimaryGaussian_neg_apply_neg_one_mul_jacobiSum {χ : MulChar F (𝓞 
   exact one_add_pow_three_dvd_apply_neg_one_mul_jacobiSum_add_one hχ hq
     hζ.toInteger_isPrimitiveRoot
 
-/-- **The norm of the quartic Jacobi sum.** If `χ` is a multiplicative character of order `4` on
-a finite field `F`, with values in `𝓞 K = ℤ[i]`, then `J(χ, χ)` has norm `#F`. -/
+/-- *The norm of the quartic Jacobi sum.* If {lean}`χ` is a multiplicative character of order $`4`
+on a finite field {lean}`F`, with values in $`\mathcal{O} K = \mathbb{Z}[i]`, then $`J(\chi, \chi)`
+has norm {lean}`Fintype.card F`. -/
 theorem norm_jacobiSum_eq_card_of_orderOf_eq_four {χ : MulChar F (𝓞 K)} (hχ : orderOf χ = 4) :
     Algebra.norm ℤ (jacobiSum χ χ) = Fintype.card F := by
   obtain ⟨τ, _, hσ⟩ := exists_gal_apply_eq_pow_three_of_four (K := K)
@@ -114,11 +125,12 @@ theorem norm_jacobiSum_eq_card_of_orderOf_eq_four {χ : MulChar F (𝓞 K)} (hχ
   rw [intCast_norm_eq_mul_of_four (σ := σ) hσ, Int.cast_natCast]
   exact hf hprod
 
-/-- **The normalised quartic Jacobi sum is its primary divisor of norm `#F`.** Let `χ` be a
-multiplicative character of order `4` on a finite field `F`, with values in `𝓞 K = ℤ[i]`, and let
-`π` be a primary element of norm `#F` dividing `J(χ, χ)`. Then `-χ (-1) J(χ, χ) = π`. This applies
-to the quartic residue symbol `χ = (· / P)_4` at a prime `P = π 𝓞 K` with `π` primary
-(`Ideal.jacobiSum_powerResidueSymbol_four_eq`). -/
+/-- *The normalised quartic Jacobi sum is its primary divisor of norm {lean}`Fintype.card F`.* Let
+{lean}`χ` be a multiplicative character of order $`4` on a finite field {lean}`F`, with values in
+$`\mathcal{O} K = \mathbb{Z}[i]`, and let {lean}`π` be a primary element of norm
+{lean}`Fintype.card F` dividing $`J(\chi, \chi)`. Then $`-\chi (-1) J(\chi, \chi) = \pi`. This
+applies to the quartic residue symbol $`\chi = (\cdot / P)_4` at a prime $`P = \pi \mathcal{O} K`
+with {lean}`π` primary ({forward}`Ideal.jacobiSum_powerResidueSymbol_four_eq`). -/
 theorem neg_apply_neg_one_mul_jacobiSum_eq_of_dvd {χ : MulChar F (𝓞 K)} (hχ : orderOf χ = 4)
     {π : 𝓞 K} (hπ : IsPrimaryGaussian π) (hN : Algebra.norm ℤ π = Fintype.card F)
     (hdvd : π ∣ jacobiSum χ χ) : -χ (-1) * jacobiSum χ χ = π := by
@@ -152,9 +164,10 @@ open TauCeti
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
   {P : Ideal (𝓞 K)} [P.IsMaximal] [Fintype (𝓞 K ⧸ P)]
 
-/-- **The Jacobi sum of the quartic residue symbol.** If `K = ℚ(i)`, `P = π 𝓞 K` is a prime with
-`π` primary, and `χ = (· / P)_4`, then `J(χ, χ) = -χ (-1) π`; equivalently `-χ (-1) J(χ, χ) = π`,
-since `χ (-1) = ± 1`. -/
+/-- *The Jacobi sum of the quartic residue symbol.* If $`K = \mathbb{Q}(i)`,
+$`P = \pi \mathcal{O} K` is a prime with {lean}`π` primary, and $`\chi = (\cdot / P)_4`, then
+$`J(\chi, \chi) = -\chi (-1) \pi`; equivalently $`-\chi (-1) J(\chi, \chi) = \pi`, since
+$`\chi (-1) = \pm 1`. -/
 theorem jacobiSum_powerResidueSymbol_four_eq {π : 𝓞 K} (hπ : P = span {π})
     (hπ' : IsPrimaryGaussian π) :
     jacobiSum (powerResidueSymbol P 4) (powerResidueSymbol P 4) =

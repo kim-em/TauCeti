@@ -7,20 +7,24 @@ module
 
 public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
 public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse of two in the adeles
 
-If two is invertible in a field `K`, it is invertible in the infinite adele ring of `K` and, for a
-Dedekind domain `R` with fraction field `K`, in the finite adele ring of `R`: in both cases the
-inverse is `⅟2` of `K` transported along `algebraMap`. For a number field, `⅟2` of `K` is
-Mathlib's `invertibleTwo` for fields of characteristic zero.
+If two is invertible in a field $`K`, it is invertible in the infinite adele ring of $`K` and, for a
+Dedekind domain $`R` with fraction field $`K`, in the finite adele ring of $`R`: in both cases the
+inverse is $`2^{-1}` of $`K` transported along {name}`algebraMap`. For a number field, $`2^{-1}` of
+$`K` is Mathlib's {name}`invertibleTwo` for fields of characteristic zero.
 
 ## Main results
 
-* `NumberField.InfiniteAdeleRing.instInvertibleTwo`: two is invertible in `InfiniteAdeleRing K`.
-* `IsDedekindDomain.FiniteAdeleRing.instInvertibleTwo`: two is invertible in
-  `FiniteAdeleRing R K`.
+* {forward}`NumberField.InfiniteAdeleRing.instInvertibleTwo`: two is invertible in
+  {name (full := NumberField.InfiniteAdeleRing)}`InfiniteAdeleRing` of $`K`.
+* {forward}`IsDedekindDomain.FiniteAdeleRing.instInvertibleTwo`: two is invertible in
+  {name (full := IsDedekindDomain.FiniteAdeleRing)}`FiniteAdeleRing` of $`R` and $`K`.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace NumberField.InfiniteAdeleRing
 
 variable (K : Type*) [Field K] [Invertible (2 : K)]
 
-/-- Two is invertible in the infinite adele ring of a field `K` in which two is invertible, with
-inverse the image of `⅟2` in `K`. -/
+/-- Two is invertible in the infinite adele ring of a field {lean}`K` in which two is invertible,
+with inverse the image of $`2^{-1}` in {lean}`K`. -/
 instance instInvertibleTwo : Invertible (2 : InfiniteAdeleRing K) :=
   IsScalarTower.invertibleAlgebraCoeNat K (InfiniteAdeleRing K) 2
 
@@ -42,8 +46,8 @@ namespace IsDedekindDomain.FiniteAdeleRing
 variable (R : Type*) [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K]
   [Algebra R K] [IsFractionRing R K] [Invertible (2 : K)]
 
-/-- Two is invertible in the finite adele ring of a Dedekind domain whose fraction field `K` has
-two invertible, with inverse the image of `⅟2` in `K`. -/
+/-- Two is invertible in the finite adele ring of a Dedekind domain whose fraction field {lean}`K`
+has two invertible, with inverse the image of $`2^{-1}` in {lean}`K`. -/
 instance instInvertibleTwo : Invertible (2 : FiniteAdeleRing R K) :=
   IsScalarTower.invertibleAlgebraCoeNat K (FiniteAdeleRing R K) 2
 

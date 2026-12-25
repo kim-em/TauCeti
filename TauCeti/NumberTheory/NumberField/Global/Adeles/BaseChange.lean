@@ -14,52 +14,61 @@ import TauCeti.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of adeles
 
-The canonical map `𝔸_K ⊗[K] L → 𝔸_L` for number fields `L/K` is an algebra equivalence over
-`𝔸_K`. Its finite and infinite components are the corresponding local scalar-extension maps,
-after distributing the tensor product over the product defining `𝔸_K`. When the source has its
-module topology over `𝔸_K`, the map is a homeomorphism.
+The canonical map $`\mathbb{A}_K \otimes_{K} L \to \mathbb{A}_L` for number fields $`L/K` is an
+algebra equivalence over $`\mathbb{A}_K`. Its finite and infinite components are the corresponding
+local scalar-extension maps, after distributing the tensor product over the product defining
+$`\mathbb{A}_K`. When the source has its module topology over $`\mathbb{A}_K`, the map is a
+homeomorphism.
 
-Bijectivity combines the finite-adele comparison `finiteAdeleBaseChangeAlgEquiv` with the
-archimedean comparison `infiniteAdeleBaseChangeAlgEquiv`. The inverse is continuous by the open
-mapping theorem for σ-compact groups.
+Bijectivity combines the finite-adele comparison
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`finiteAdeleBaseChangeAlgEquiv` with the
+archimedean comparison
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`infiniteAdeleBaseChangeAlgEquiv`. The inverse is
+continuous by the open mapping theorem for σ-compact groups.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.adeleBaseChangeHom`: the canonical map
-  `𝔸_K ⊗[K] L →ₐ[𝔸_K] 𝔸_L`.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`: that map as an algebra equivalence.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`: that map as a continuous algebra
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeHom`: the canonical map
+  $`\mathbb{A}_K \otimes_K L \to \mathbb{A}_L` (an $`\mathbb{A}_K`-algebra homomorphism).
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv`: that map as an algebra equivalence.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`: that map as a continuous algebra
   equivalence, for the module topology on the source.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.adeleBaseChangeHom_fst`,
-  `TauCeti.GlobalNumberFields.adeleBaseChangeHom_snd`: the infinite and finite components are
-  the infinite- and finite-adele comparisons.
-* `TauCeti.GlobalNumberFields.fst_adeleBaseChangeAlgEquiv_ofCommRight`,
-  `TauCeti.GlobalNumberFields.snd_adeleBaseChangeAlgEquiv_ofCommRight`: the same for the
-  comparison `L ⊗[K] 𝔸_K ≃ₐ[L] 𝔸_L` with its tensor factors swapped by `AlgEquiv.ofCommRight`.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_ofCommRight_one_tmul`: the swapped
-  comparison sends `1 ⊗ r` to the extension of `r ∈ 𝔸_K`.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeHom_bijective`: the map is bijective.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_apply_prod`: the algebraic comparison is
-  the product of the infinite- and finite-adele comparisons.
-* `TauCeti.GlobalNumberFields.isOpenMap_adeleBaseChangeEquiv`: the comparison sends open sets to
-  open sets for the module topology.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tmul_one`,
-  `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_apply_prod`: the continuous comparison
-  extends `𝔸_K → 𝔸_L` and is the product of the infinite- and finite-adele comparisons.
-* `TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tower`: in a tower `K ⊆ L ⊆ M`, base change
-  from `K` to `M` factors through base change from `K` to `L`.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeHom_fst`,
+  {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeHom_snd`: the infinite and finite components
+  are the infinite- and finite-adele comparisons.
+* {forward}`TauCeti.GlobalNumberFields.fst_adeleBaseChangeAlgEquiv_ofCommRight`,
+  {forward}`TauCeti.GlobalNumberFields.snd_adeleBaseChangeAlgEquiv_ofCommRight`: the same for the
+  comparison $`L \otimes_K \mathbb{A}_K \simeq \mathbb{A}_L` (an $`L`-algebra equivalence) with its
+  tensor factors swapped by {name}`AlgEquiv.ofCommRight`.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_ofCommRight_one_tmul`: the swapped
+  comparison sends $`1 \otimes r` to the extension of $`r \in \mathbb{A}_K`.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeHom_bijective`: the map is bijective.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeAlgEquiv_apply_prod`: the algebraic comparison
+  is the product of the infinite- and finite-adele comparisons.
+* {forward}`TauCeti.GlobalNumberFields.isOpenMap_adeleBaseChangeEquiv`: the comparison sends open
+  sets to open sets for the module topology.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tmul_one`,
+  {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_apply_prod`: the continuous comparison
+  extends $`\mathbb{A}_K \to \mathbb{A}_L` and is the product of the infinite- and finite-adele
+  comparisons.
+* {forward}`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv_tower`: in a tower
+  $`K \subseteq L \subseteq M`, base change from $`K` to $`M` factors through base change from $`K`
+  to $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
 -/
 
 public section
@@ -204,28 +213,29 @@ theorem adeleBaseChangeAlgEquiv_tmul (a : AdeleRing (𝓞 K) K) (x : L) :
       adeleExtension (𝓞 K) K (𝓞 L) L a * algebraMap L (AdeleRing (𝓞 L) L) x :=
   adeleBaseChangeHom_tmul K L a x
 
-/-- The algebraic inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The algebraic inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem adeleBaseChangeAlgEquiv_symm_algebraMap (x : L) :
     (adeleBaseChangeAlgEquiv K L).symm (algebraMap L (AdeleRing (𝓞 L) L) x) = 1 ⊗ₜ[K] x := by
   apply (adeleBaseChangeAlgEquiv K L).injective
   simp
 
-/-- The algebraic comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The algebraic comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem adeleBaseChangeAlgEquiv_one_tmul (x : L) :
     adeleBaseChangeAlgEquiv K L (1 ⊗ₜ[K] x) = algebraMap L (AdeleRing (𝓞 L) L) x := by
   simp
 
-/-- The base change of adeles `L ⊗_K 𝔸_K ≃ 𝔸_L`, with its tensor factors swapped, sends `1 ⊗ r`
-to the extension of `r`. -/
+/-- The base change of adeles $`L \otimes_K \mathbb{A}_K \simeq \mathbb{A}_L`, with its tensor
+factors swapped, sends $`1 \otimes r` to the extension of {lean}`r`. -/
 theorem adeleBaseChangeAlgEquiv_ofCommRight_one_tmul (r : AdeleRing (𝓞 K) K) :
     (adeleBaseChangeAlgEquiv K L).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul K L)
         ((1 : L) ⊗ₜ[K] r) =
       adeleExtension (𝓞 K) K (𝓞 L) L r := by
   simp
 
-/-- The infinite component of the base change of adeles `L ⊗_K 𝔸_K ≃ 𝔸_L`, with its tensor
-factors swapped, is the base change of infinite adeles of the infinite component. -/
+/-- The infinite component of the base change of adeles
+$`L \otimes_K \mathbb{A}_K \simeq \mathbb{A}_L`, with its tensor factors swapped, is the base change
+of infinite adeles of the infinite component. -/
 theorem fst_adeleBaseChangeAlgEquiv_ofCommRight (y : L ⊗[K] AdeleRing (𝓞 K) K) :
     ((adeleBaseChangeAlgEquiv K L).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul K L) y).1 =
       (infiniteAdeleBaseChangeAlgEquiv K L).ofCommRight
@@ -237,8 +247,9 @@ theorem fst_adeleBaseChangeAlgEquiv_ofCommRight (y : L ⊗[K] AdeleRing (𝓞 K)
   | tmul x a => simp [AdeleRing.algebraMap_fst_def, AlgHom.fst_apply (R := K) a]
   | add y z hy hz => simp_all
 
-/-- The finite component of the base change of adeles `L ⊗_K 𝔸_K ≃ 𝔸_L`, with its tensor
-factors swapped, is the base change of finite adeles of the finite component. -/
+/-- The finite component of the base change of adeles
+$`L \otimes_K \mathbb{A}_K \simeq \mathbb{A}_L`, with its tensor factors swapped, is the base change
+of finite adeles of the finite component. -/
 theorem snd_adeleBaseChangeAlgEquiv_ofCommRight (y : L ⊗[K] AdeleRing (𝓞 K) K) :
     ((adeleBaseChangeAlgEquiv K L).ofCommRight (adeleBaseChangeAlgEquiv_one_tmul K L) y).2 =
       (finiteAdeleBaseChangeAlgEquiv K L).ofCommRight
@@ -279,8 +290,9 @@ theorem continuous_adeleBaseChangeHom : Continuous (adeleBaseChangeHom K L) := b
       exact continuous_adeleExtension (𝓞 K) K (𝓞 L) L)
   exact IsModuleTopology.continuous_of_linearMap (adeleBaseChangeHom K L).toLinearMap
 
-/-- **Base change of adeles** is a continuous algebra equivalence `𝔸_K ⊗[K] L ≃A[𝔸_K] 𝔸_L`
-over the adele ring of the base field, for the module topology on the source. -/
+/-- *Base change of adeles* is a continuous algebra equivalence
+$`\mathbb{A}_K \otimes_K L \simeq \mathbb{A}_L` over the adele ring of the base field, for the
+module topology on the source. -/
 def adeleBaseChangeEquiv :
     AdeleRing (𝓞 K) K ⊗[K] L ≃A[AdeleRing (𝓞 K) K] AdeleRing (𝓞 L) L := by
   let e := adeleBaseChangeAlgEquiv K L
@@ -315,12 +327,13 @@ theorem adeleBaseChangeEquiv_tmul (a : AdeleRing (𝓞 K) K) (x : L) :
       adeleExtension (𝓞 K) K (𝓞 L) L a * algebraMap L (AdeleRing (𝓞 L) L) x :=
   adeleBaseChangeAlgEquiv_tmul K L a x
 
-/-- The continuous comparison restricts on `𝔸_K ⊗ 1` to the extension map `𝔸_K → 𝔸_L`. -/
+/-- The continuous comparison restricts on $`\mathbb{A}_K \otimes 1` to the extension map
+$`\mathbb{A}_K \to \mathbb{A}_L`. -/
 theorem adeleBaseChangeEquiv_tmul_one (a : AdeleRing (𝓞 K) K) :
     adeleBaseChangeEquiv K L (a ⊗ₜ 1) = adeleExtension (𝓞 K) K (𝓞 L) L a := by
   rw [adeleBaseChangeEquiv_tmul, map_one, mul_one]
 
-/-- The continuous comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The continuous comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem adeleBaseChangeEquiv_one_tmul (x : L) :
     adeleBaseChangeEquiv K L (1 ⊗ₜ[K] x) = algebraMap L (AdeleRing (𝓞 L) L) x := by
   simp
@@ -336,14 +349,14 @@ theorem adeleBaseChangeEquiv_apply_prod (t : AdeleRing (𝓞 K) K ⊗[K] L) :
         AdeleRing (𝓞 L) L) :=
   adeleBaseChangeAlgEquiv_apply_prod K L t
 
-/-- The inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem adeleBaseChangeEquiv_symm_algebraMap (x : L) :
     (adeleBaseChangeEquiv K L).symm (algebraMap L (AdeleRing (𝓞 L) L) x) = 1 ⊗ₜ[K] x :=
   adeleBaseChangeAlgEquiv_symm_algebraMap K L x
 
-/-- **Base change of adeles in a tower** `K ⊆ L ⊆ M`: the comparison for `M/K` factors through
-the comparison for `L/K`, followed by the comparison for `M/L`. -/
+/-- *Base change of adeles in a tower* $`K \subseteq L \subseteq M`: the comparison for $`M/K`
+factors through the comparison for $`L/K`, followed by the comparison for $`M/L`. -/
 theorem adeleBaseChangeEquiv_tower (M : Type*) [Field M] [NumberField M] [Algebra K M]
     [Algebra L M] [IsScalarTower K L M] [TopologicalSpace (AdeleRing (𝓞 K) K ⊗[K] M)]
     [IsModuleTopology (AdeleRing (𝓞 K) K) (AdeleRing (𝓞 K) K ⊗[K] M)]

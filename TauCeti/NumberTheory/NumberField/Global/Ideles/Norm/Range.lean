@@ -8,12 +8,15 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.Units
 import TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Placewise characterization of idele norms
 
 An idele is a norm precisely when each coordinate is a norm from the corresponding local
-étale algebra for a number-field extension `L/K`. No restrictedness hypothesis on local
+étale algebra for a number-field extension $`L/K`. No restrictedness hypothesis on local
 preimages is needed: outside the finitely many ramified places and nonunit target coordinates,
 preimages can be chosen as integral units by unramified unit-norm surjectivity and assembled
 into an idele.
@@ -23,18 +26,19 @@ of the Hasse norm principle for field elements.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.mem_range_ideleNormMap_iff`: the purely placewise norm criterion.
-* `TauCeti.GlobalNumberFields.mem_range_normUnits_ideleFiniteCoord_ideleNormMap` and
-  `TauCeti.GlobalNumberFields.mem_range_normUnits_ideleInfiniteCoord_ideleNormMap`:
+* {forward}`TauCeti.GlobalNumberFields.mem_range_ideleNormMap_iff`: the purely placewise norm
+  criterion.
+* {forward}`TauCeti.GlobalNumberFields.mem_range_normUnits_ideleFiniteCoord_ideleNormMap` and
+  {forward}`TauCeti.GlobalNumberFields.mem_range_normUnits_ideleInfiniteCoord_ideleNormMap`:
   every coordinate of a relative idele norm is a norm from the local étale algebra.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
-* J. S. Milne, *Class Field Theory*, Chapter VII, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §2.
 
-The assembly uses Mathlib's `RestrictedProduct.mkUnit`; unit-norm surjectivity is
-`TauCeti.map_normUnits_unitFiltration`.
+The assembly uses Mathlib's {name}`RestrictedProduct.mkUnit`; unit-norm surjectivity is
+{name}`TauCeti.map_normUnits_unitFiltration`.
 -/
 
 public section

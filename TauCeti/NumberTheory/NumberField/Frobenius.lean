@@ -12,46 +12,51 @@ public import TauCeti.NumberTheory.NumberField.AutomorphismAction
 public import TauCeti.NumberTheory.NumberField.IntegralSqrt
 import TauCeti.NumberTheory.NumberField.AlgEquiv
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius elements of number fields and their action on square roots
 
-For an extension `L/K` of number fields and a prime `Q` of `𝓞 L`, an arithmetic Frobenius
-at `Q` is an automorphism `σ : L ≃ₐ[K] L` satisfying
-`σ x ≡ x ^ #(𝓞 K ⧸ Q ∩ 𝓞 K) (mod Q)` for every `x : 𝓞 L`. The exponent is the
-cardinality of the *base* residue ring, not the absolute norm of `Q`.
+For an extension $`L/K` of number fields and a prime $`Q` of $`\mathcal{O} L`, an arithmetic
+Frobenius at $`Q` is a $`K`-algebra automorphism $`\sigma` of $`L` satisfying
+$`\sigma(x) \equiv x^{\#(\mathcal{O} K / Q \cap \mathcal{O} K)} \pmod{Q}` for every
+$`x : \mathcal{O} L`. The exponent is the cardinality of the _base_ residue ring, not the absolute
+norm of $`Q`.
 
 This file specializes Mathlib's Frobenius API to number fields:
 
-* Frobenius elements exist at every nonzero prime in a Galois extension. The rational-prime
-  form uses the base ring `ℤ`, with exponent `p`, whereas the relative form at `K = ℚ` uses
-  the carrier `𝓞 ℚ`.
+* Frobenius elements exist at every nonzero prime in a Galois extension. The rational-prime form
+  uses the base ring $`\mathbb{Z}`, with exponent $`p`, whereas the relative form at
+  $`K = \mathbb{Q}` uses the carrier $`\mathcal{O} \mathbb{Q}`.
 * At an unramified prime, two Frobenius automorphisms coincide. This conditional uniqueness
   requires no Galois hypothesis on the extension.
 * An isomorphism of extensions transports the Frobenius condition to the matching ideal.
 
-The square-root formulas work in any characteristic-zero field. At an ideal above an odd
-prime `p`, a Frobenius sends a square root of an integer `d` with `p ∤ d` to
-`legendreSym p d` times that root. At an ideal above `2`, for `d ≡ 1 (mod 4)`, it fixes the
-root exactly when `d ≡ 1 (mod 8)` and negates it otherwise. These formulas describe Frobenius
-on every generator of a multiquadratic field.
+The square-root formulas work in any characteristic-zero field. At an ideal above an odd prime $`p`,
+a Frobenius sends a square root of an integer $`d` with $`p \nmid d` to
+$`\operatorname{legendreSym}(p, d)` times that root. At an ideal above $`2`, for
+$`d \equiv 1 (\operatorname{mod}(4))`, it fixes the root exactly when
+$`d \equiv 1 (\operatorname{mod}(8))` and negates it otherwise. These formulas describe Frobenius on
+every generator of a multiquadratic field.
 
 ## Main results
 
-* `NumberField.exists_isArithFrobAt`: a relative Frobenius exists at every nonzero prime in
+* {forward}`NumberField.exists_isArithFrobAt`: a relative Frobenius exists at every nonzero prime in
   a Galois extension of number fields.
-* `NumberField.exists_isArithFrobAt_int_of_liesOver`: a `ℤ`-carrier Frobenius exists at
-  every prime above a rational prime.
-* `RingEquiv.isArithFrobAt_algAutCongr`: a commuting square of field isomorphisms transports
-  Frobenius, through the conjugation `RingEquiv.algAutCongr` of automorphisms.
-* `AlgEquiv.isArithFrobAt_autCongr`: an isomorphism of extensions transports Frobenius.
-* `NumberField.isArithFrobAt_eq_of_isUnramifiedAt` and
-  `NumberField.subsingleton_isArithFrobAt`: uniqueness at an unramified prime.
-* `NumberField.isArithFrobAt_apply_sqrt` and
-  `NumberField.isArithFrobAt_apply_sqrt_eq_self_iff`: the odd-prime square-root action and
+* {forward}`NumberField.exists_isArithFrobAt_int_of_liesOver`: a $`\mathbb{Z}`-carrier Frobenius
+  exists at every prime above a rational prime.
+* {forward}`RingEquiv.isArithFrobAt_algAutCongr`: a commuting square of field isomorphisms
+  transports Frobenius, through the conjugation {name}`RingEquiv.algAutCongr` of automorphisms.
+* {forward}`AlgEquiv.isArithFrobAt_autCongr`: an isomorphism of extensions transports Frobenius.
+* {forward}`NumberField.isArithFrobAt_eq_of_isUnramifiedAt` and
+  {forward}`NumberField.subsingleton_isArithFrobAt`: uniqueness at an unramified prime.
+* {forward}`NumberField.isArithFrobAt_apply_sqrt` and
+  {forward}`NumberField.isArithFrobAt_apply_sqrt_eq_self_iff`: the odd-prime square-root action and
   its fixing criterion.
-* `TauCeti.isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight` and
-  `TauCeti.isArithFrobAt_apply_sqrt_two`: the square-root action at `2`.
+* {forward}`TauCeti.isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight` and
+  {forward}`TauCeti.isArithFrobAt_apply_sqrt_two`: the square-root action at $`2`.
 -/
 
 public section
@@ -66,8 +71,9 @@ variable {K : Type*} [Field K] [NumberField K] {p : ℕ} [Fact p.Prime]
 
 variable (K) in
 omit [NumberField K] in
-/-- **Relative Frobenius elements exist.** For a finite Galois extension `L/K` of number fields
-and a nonzero prime `Q` of `𝓞 L`, some `σ ∈ Gal(L/K)` is an arithmetic Frobenius at `Q`. -/
+/-- *Relative Frobenius elements exist.* For a finite Galois extension $`L/K` of number fields and a
+nonzero prime {lean}`Q` of {lean}`𝓞 L`, some $`\sigma \in \operatorname{Gal}(L/K)` is an arithmetic
+Frobenius at {lean}`Q`. -/
 theorem exists_isArithFrobAt {L : Type*} [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
     (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥) :
     ∃ σ : L ≃ₐ[K] L, IsArithFrobAt (𝓞 K) σ Q := by
@@ -79,9 +85,10 @@ theorem exists_isArithFrobAt {L : Type*} [Field L] [NumberField L] [Algebra K L]
   let _ : Finite (𝓞 L ⧸ Q) := Ring.HasFiniteQuotients.finiteQuotient hQ
   exact IsArithFrobAt.exists_of_isInvariant (𝓞 K) (L ≃ₐ[K] L) Q
 
-/-- A Frobenius relative to the base ring `ℤ` exists at every prime of `𝓞 K` lying over the
-rational prime `(p)`; its exponent is therefore `p`. This is distinct from
-`exists_isArithFrobAt ℚ`, whose base-ring carrier is `𝓞 ℚ` rather than `ℤ`. -/
+/-- A Frobenius relative to the base ring $`\mathbb{Z}` exists at every prime of {lean}`𝓞 K` lying
+over the rational prime $`(p)`; its exponent is therefore {lean}`p`. This is distinct from
+{name}`exists_isArithFrobAt` applied to {lean}`ℚ`, whose base-ring carrier is {lean}`𝓞 ℚ` rather
+than $`\mathbb{Z}`. -/
 theorem exists_isArithFrobAt_int_of_liesOver [IsGalois ℚ K] {p : ℕ} [Fact p.Prime]
     (Q : Ideal (𝓞 K)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})] :
     ∃ σ : K ≃ₐ[ℚ] K, IsArithFrobAt ℤ σ Q := by
@@ -98,11 +105,11 @@ namespace RingEquiv
 variable {K L K' L' : Type*} [Field K] [Field L] [Algebra K L]
   [Field K'] [Field L'] [Algebra K' L']
 
-/-- **A Frobenius travels along compatible field isomorphisms.** Let `(eK, eL)` be a commuting
-square of field isomorphisms from `L/K` to `L'/K'`. If `σ` is an arithmetic Frobenius over `K` at a
-prime `Q` of `𝓞 L`, then its conjugate `eL ∘ σ ∘ eL⁻¹` is an arithmetic Frobenius over `K'` at the
-image of `Q` in `𝓞 L'`. The residue rings of the two contractions are identified by `eK`, so the
-two Frobenius exponents agree. -/
+/-- *A Frobenius travels along compatible field isomorphisms.* Let {lean}`(eK, eL)` be a commuting
+square of field isomorphisms from $`L/K` to $`L'/K'`. If {lean}`σ` is an arithmetic Frobenius over
+{lean}`K` at a prime {lean}`Q` of {lean}`𝓞 L`, then its conjugate $`eL \circ \sigma \circ eL^{-1}`
+is an arithmetic Frobenius over {lean}`K'` at the image of {lean}`Q` in {lean}`𝓞 L'`. The residue
+rings of the two contractions are identified by {lean}`eK`, so the two Frobenius exponents agree. -/
 theorem isArithFrobAt_algAutCongr (eK : K ≃+* K') (eL : L ≃+* L')
     (he : ∀ c : K, eL (algebraMap K L c) = algebraMap K' L' (eK c)) {Q : Ideal (𝓞 L)}
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
@@ -124,9 +131,10 @@ namespace AlgEquiv
 
 variable {K L L' : Type*} [Field K] [Field L] [Algebra K L] [Field L'] [Algebra K L']
 
-/-- **A Frobenius travels along an isomorphism of extensions.** If `σ` is an arithmetic Frobenius
-at `Q`, then `AlgEquiv.autCongr e σ` is one at the prime of `𝓞 L'` matching `Q`. This is
-`RingEquiv.isArithFrobAt_algAutCongr` with the identity as base isomorphism. -/
+/-- *A Frobenius travels along an isomorphism of extensions.* If {lean}`σ` is an arithmetic
+Frobenius at {lean}`Q`, then {lean}`AlgEquiv.autCongr e σ` is one at the prime of {lean}`𝓞 L'`
+matching {lean}`Q`. This is {name}`RingEquiv.isArithFrobAt_algAutCongr` with the identity as base
+isomorphism. -/
 theorem isArithFrobAt_autCongr (e : L ≃ₐ[K] L') {Q : Ideal (𝓞 L)} {σ : L ≃ₐ[K] L}
     (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     IsArithFrobAt (𝓞 K) (autCongr e σ)
@@ -144,11 +152,11 @@ namespace NumberField
 
 /-! ### Uniqueness at unramified primes -/
 
-/-- At an unramified prime of `𝓞 L`, two arithmetic Frobenius automorphisms of an extension
-`L/K` of number fields coincide. No normality hypothesis is needed.
+/-- At an unramified prime of {lean}`𝓞 L`, two arithmetic Frobenius automorphisms of an extension
+$`L/K` of number fields coincide. No normality hypothesis is needed.
 
-This is a conditional uniqueness statement and makes no existence assertion, so `Q` need not be
-assumed nonzero. -/
+This is a conditional uniqueness statement and makes no existence assertion, so {lean}`Q` need not
+be assumed nonzero. -/
 theorem isArithFrobAt_eq_of_isUnramifiedAt {K L : Type*} [Field K] [Field L]
     [NumberField L] [Algebra K L]
     {σ τ : L ≃ₐ[K] L} {Q : Ideal (𝓞 L)} [Q.IsPrime]
@@ -175,13 +183,15 @@ instance subsingleton_isArithFrobAt {K L : Type*} [Field K] [Field L]
 
 variable {K : Type*} [Field K] [CharZero K] {p : ℕ} [Fact p.Prime]
 
-/-- **A Frobenius acts on square roots by the Legendre symbol.** Let `K` be a characteristic-zero
-field, `p` an odd prime, and `σ : K ≃ₐ[ℚ] K` an arithmetic Frobenius at an ideal `Q` of `𝓞 K` above
-`p`. If `x ∈ K` satisfies `x² = d` for an integer `d` with `p ∤ d`, then
+/-- *A Frobenius acts on square roots by the Legendre symbol.* Let {lean}`K` be a
+characteristic-zero field, {lean}`p` an odd prime, and {lean}`σ : K ≃ₐ[ℚ] K` an arithmetic Frobenius
+at an ideal {lean}`Q` of {lean}`𝓞 K` above {lean}`p`. If $`x \in K` satisfies $`x^2 = d` for an
+integer {lean}`d` with $`p \nmid d`, then
 
-`σ x = legendreSym p d • x`:
+{lean}`σ x = legendreSym p d • x`:
 
-the Frobenius fixes `√d` when `d` is a quadratic residue mod `p` and negates it otherwise. -/
+the Frobenius fixes $`\sqrt{d}` when {lean}`d` is a quadratic residue mod {lean}`p` and negates it
+otherwise. -/
 theorem isArithFrobAt_apply_sqrt (hodd : p ≠ 2) {d : ℤ} (hd : ¬ (p : ℤ) ∣ d)
     {x : K} (hx : x ^ 2 = algebraMap ℤ K d) (Q : Ideal (𝓞 K)) [Q.LiesOver (span {(p : ℤ)})]
     {σ : K ≃ₐ[ℚ] K} (hσ : IsArithFrobAt ℤ σ Q) :
@@ -192,10 +202,10 @@ theorem isArithFrobAt_apply_sqrt (hodd : p ≠ 2) {d : ℤ} (hd : ¬ (p : ℤ) �
   simpa only [map_zsmul, algebraMap_integralSqrt, algebraMap_smul_eq_apply] using
     congrArg (algebraMap (𝓞 K) K) hsmul
 
-/-- **A Frobenius fixes `√d` iff `d` is a quadratic residue mod `p`.** Under the hypotheses of
-`NumberField.isArithFrobAt_apply_sqrt`, `σ x = x` exactly when `legendreSym p d = 1`
-(the other case being `σ x = -x`, `legendreSym p d = -1`). The ambient field only needs
-characteristic zero. -/
+/-- *A Frobenius fixes $`\sqrt{d}` iff {lean}`d` is a quadratic residue mod {lean}`p`.* Under the
+hypotheses of {name}`NumberField.isArithFrobAt_apply_sqrt`, {lean}`σ x = x` exactly when
+{lean}`legendreSym p d = 1` (the other case being {lean}`σ x = -x`, {lean}`legendreSym p d = -1`).
+The ambient field only needs characteristic zero. -/
 theorem isArithFrobAt_apply_sqrt_eq_self_iff (hodd : p ≠ 2) {d : ℤ} (hd : ¬ (p : ℤ) ∣ d)
     {x : K} (hx : x ^ 2 = algebraMap ℤ K d) (Q : Ideal (𝓞 K)) [Q.LiesOver (span {(p : ℤ)})]
     {σ : K ≃ₐ[ℚ] K} (hσ : IsArithFrobAt ℤ σ Q) :
@@ -212,25 +222,28 @@ end NumberField
 
 /-! ### Frobenius on square roots at 2
 
-For `d ≡ 1 (mod 4)`, an arithmetic Frobenius at a prime above `2` fixes a square root of
-`d` exactly when `d ≡ 1 (mod 8)`, and negates it when `d ≡ 5 (mod 8)`. The ambient field
-need not be quadratic, so the result applies to each generator of a multiquadratic field.
+For $`d \equiv 1 (\operatorname{mod}(4))`, an arithmetic Frobenius at a prime above $`2` fixes a
+square root of $`d` exactly when $`d \equiv 1 (\operatorname{mod}(8))`, and negates it when
+$`d \equiv 5 (\operatorname{mod}(8))`. The ambient field need not be quadratic, so the result
+applies to each generator of a multiquadratic field.
 
 The two roots have identical reductions in characteristic two. Instead one uses the algebraic
-integer `(1 + √d) / 2`, whose conjugate is `1 - (1 + √d) / 2`; their difference has odd square
-and hence is nonzero modulo the prime. This is the dyadic counterpart of the Legendre-symbol
-formula for Frobenius at odd primes, and supplies its missing local input at an odd discriminant.
+integer $`(1 + \sqrt{d}) / 2`, whose conjugate is $`1 - (1 + \sqrt{d}) / 2`; their difference has
+odd square and hence is nonzero modulo the prime. This is the dyadic counterpart of the
+Legendre-symbol formula for Frobenius at odd primes, and supplies its missing local input at an odd
+discriminant.
 
 The classical quadratic splitting criterion is described in D. A. Cox,
-*Primes of the Form x² + ny²*, §5.A.
+_Primes of the Form x² + ny²_, §5.A.
 -/
 
 open NumberField
 
 namespace TauCeti
 
-/-- At a prime above `2`, Frobenius fixes `√d` exactly when `d ≡ 1 (mod 8)`, provided
-`d ≡ 1 (mod 4)`. This works in any characteristic-zero field containing the chosen square root. -/
+/-- At a prime above $`2`, Frobenius fixes $`\sqrt{d}` exactly when
+$`d \equiv 1 (\operatorname{mod}(8))`, provided $`d \equiv 1 (\operatorname{mod}(4))`. This works in
+any characteristic-zero field containing the chosen square root. -/
 theorem isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight
     {K : Type*} [Field K] [CharZero K] {d : ℤ} {x : K}
     (hx : x ^ 2 = algebraMap ℤ K d) (hd : d % 4 = 1)
@@ -288,8 +301,8 @@ theorem isArithFrobAt_apply_sqrt_eq_self_iff_mod_eight
   rw [← hfix, heven, Int.dvd_iff_emod_eq_zero]
   omega
 
-/-- At a prime above `2`, Frobenius fixes square roots of integers congruent to `1` modulo `8`
-and negates square roots of integers congruent to `5` modulo `8`. -/
+/-- At a prime above $`2`, Frobenius fixes square roots of integers congruent to $`1` modulo $`8`
+and negates square roots of integers congruent to $`5` modulo $`8`. -/
 theorem isArithFrobAt_apply_sqrt_two
     {K : Type*} [Field K] [CharZero K] {d : ℤ} {x : K}
     (hx : x ^ 2 = algebraMap ℤ K d) (hd : d % 4 = 1)

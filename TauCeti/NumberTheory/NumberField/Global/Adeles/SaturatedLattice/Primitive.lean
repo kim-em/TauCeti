@@ -9,11 +9,13 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.SaturatedLattice.Ba
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FrameSaturation
 
+set_option doc.verso true
+
 /-!
 # Primitive bases of saturated adelic lattices
 
-If `B` is a basis matrix for the saturation defined by `H`, then an integral vector
-in the column space of `H * B` has integral coordinates in `H * B`. Thus `H * B`
+If $`B` is a basis matrix for the saturation defined by $`H`, then an integral vector
+in the column space of $`H \cdot B` has integral coordinates in $`H \cdot B`. Thus $`H \cdot B`
 has an integral left inverse. This is the primitivity needed for complementary
 Gram determinant comparisons over the integral adeles.
 -/
@@ -25,8 +27,8 @@ open scoped NumberField.AdeleRing
 
 namespace NumberField.FiniteAdeleRing
 
-/-- A basis matrix `B` for the saturation of `U` with respect to `H` has an integral left
-inverse after applying `H`. -/
+/-- A basis matrix {lean}`B` for the saturation of {lean}`U` with respect to {lean}`H` has an
+integral left inverse after applying {lean}`H`. -/
 theorem exists_integral_mul_eq_one_of_span_col_eq_saturatedLattice
     {E κ ι n : Type*} [Field E] [NumberField E] [Fintype κ] [Fintype ι] [Finite n]
     [DecidableEq n] {U : Submodule E (κ → E)} {H : Matrix ι κ 𝔸ᶠ[E]}

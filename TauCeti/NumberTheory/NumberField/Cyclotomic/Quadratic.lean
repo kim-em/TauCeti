@@ -6,19 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates in quadratic cyclotomic fields
 
-Let `K` be an `n`-th cyclotomic extension of `ℚ` and `ζ` a primitive `n`-th root of unity, so that
-`𝓞 K = ℤ[ζ]` with integral power basis `1, ζ, …, ζ ^ (φ n - 1)`. When `φ n = 2`, that is for
-`n ∈ {3, 4, 6}`, this file records the coordinates of `𝓞 K` in the basis `1, ζ`:
+Let $`K` be an $`n`-th cyclotomic extension of $`\mathbb{Q}` and $`\zeta` a primitive $`n`-th root
+of unity, so that $`\mathcal{O} K = \mathbb{Z}[\zeta]` with integral power basis
+$`1, \zeta, \ldots, \zeta^{\varphi n - 1}`. When $`\varphi n = 2`, that is for
+{forward_lean}`n ∈ ({3, 4, 6} : Set ℕ)`, this file records the coordinates of $`\mathcal{O} K` in
+the basis $`1, \zeta`:
 
-* `IsPrimitiveRoot.exists_intCast_add_intCast_mul_toInteger_eq`: if `φ n ≤ 2`, every element of
-  `𝓞 K` is `a + b ζ` for integers `a` and `b`;
-* `IsPrimitiveRoot.intCast_dvd_intCast_add_intCast_mul_toInteger_iff`: if `2 ≤ φ n`, an integer
-  divides `a + b ζ` exactly when it divides both `a` and `b`. This holds in the ring of integers
-  of any field `K` of characteristic zero containing `ζ`, since `𝓞 K ∩ ℚ(ζ) = ℤ[ζ]`.
+* {forward}`IsPrimitiveRoot.exists_intCast_add_intCast_mul_toInteger_eq`: if $`\varphi n \le 2`,
+  every element of $`\mathcal{O} K` is $`a + b \zeta` for integers $`a` and $`b`;
+* {forward}`IsPrimitiveRoot.intCast_dvd_intCast_add_intCast_mul_toInteger_iff`: if
+  $`2 \le \varphi n`, an integer divides $`a + b \zeta` exactly when it divides both $`a` and $`b`.
+  This holds in the ring of integers of any field $`K` of characteristic zero containing $`\zeta`,
+  since $`\mathcal{O} K \cap \mathbb{Q}(\zeta) = \mathbb{Z}[\zeta]`.
 -/
 
 public section
@@ -29,15 +35,17 @@ namespace IsPrimitiveRoot
 
 variable {K : Type*} [Field K] [CharZero K] {n : ℕ} [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n)
 
-/-- If `φ n ≤ 2`, every element of `𝓞 K = ℤ[ζ]` is `a + b ζ` for integers `a` and `b`. -/
+/-- If $`\varphi n \le 2`, every element of $`\mathcal{O} K = \mathbb{Z}[\zeta]` is $`a + b \zeta`
+for integers $`a` and $`b`. -/
 theorem exists_intCast_add_intCast_mul_toInteger_eq [IsCyclotomicExtension {n} ℚ K]
     (hn : n.totient ≤ 2) (x : 𝓞 K) : ∃ a b : ℤ, (a : 𝓞 K) + b * hζ.toInteger = x := by
   obtain ⟨p, hp, rfl⟩ := hζ.integralPowerBasis.exists_eq_aeval x
   rw [Polynomial.eq_X_add_C_of_natDegree_le_one (p := p) (by simp at hp; omega)]
   exact ⟨p.coeff 0, p.coeff 1, by simp [add_comm]⟩
 
-/-- The forward direction of `intCast_dvd_intCast_add_intCast_mul_toInteger_iff` when `K` is the
-cyclotomic field `ℚ(ζ)`, read off from the coordinates in the integral power basis of `𝓞 K`. -/
+/-- The forward direction of {forward}`intCast_dvd_intCast_add_intCast_mul_toInteger_iff` when
+{lean}`K` is the cyclotomic field $`\mathbb{Q}(\zeta)`, read off from the coordinates in the
+integral power basis of {lean}`𝓞 K`. -/
 private theorem dvd_and_dvd_of_intCast_dvd [IsCyclotomicExtension {n} ℚ K] (hn : 2 ≤ n.totient)
     {m a b : ℤ} (h : (m : 𝓞 K) ∣ a + b * hζ.toInteger) : m ∣ a ∧ m ∣ b := by
   obtain ⟨y, hy⟩ := h
@@ -53,8 +61,9 @@ private theorem dvd_and_dvd_of_intCast_dvd [IsCyclotomicExtension {n} ℚ K] (hn
   rw [hy'] at h₀ h₁
   simpa [Finsupp.single_apply, hne, hne.symm, -zsmul_eq_mul] using And.intro h₀ h₁
 
-/-- If `2 ≤ φ n`, an integer `m` divides `a + b ζ` in `𝓞 K` exactly when it divides both
-coordinates. Here `K` is any field of characteristic zero containing `ζ`, not necessarily `ℚ(ζ)`. -/
+/-- If $`2 \le \varphi n`, an integer {lean}`m` divides $`a + b \zeta` in {lean}`𝓞 K` exactly when
+it divides both coordinates. Here {lean}`K` is any field of characteristic zero containing
+{lean}`ζ`, not necessarily $`\mathbb{Q}(\zeta)`. -/
 theorem intCast_dvd_intCast_add_intCast_mul_toInteger_iff (hn : 2 ≤ n.totient) {m a b : ℤ} :
     (m : 𝓞 K) ∣ a + b * hζ.toInteger ↔ m ∣ a ∧ m ∣ b := by
   refine ⟨fun ⟨y, hy⟩ ↦ ?_, fun ⟨ha, hb⟩ ↦ ?_⟩

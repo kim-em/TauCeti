@@ -14,76 +14,85 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of cubic reciprocity
 
-Let `K = ℚ(ζ₃)`, so that `𝓞 K = ℤ[ω]`, and write `(α / π)_3` for the cubic residue symbol at the
-ideal `π 𝓞 K`. The law of cubic reciprocity states that `(π₂ / π₁)_3 = (π₁ / π₂)_3` for primary
-primes `π₁` and `π₂` of `ℤ[ω]` with different norms
-(`TauCeti.IsPrimaryEisenstein.cubic_reciprocity`). It covers the three classical cases at once:
-two rational primes `q₁ ≠ q₂ ≡ 2 (mod 3)`, a rational prime and a prime of norm `p ≡ 1 (mod 3)`,
-and two primes of different norms `p₁, p₂ ≡ 1 (mod 3)`.
+Let $`K = \mathbb{Q}(\zeta_3)`, so that $`\mathcal{O} K = \mathbb{Z}[\omega]`, and write
+$`(\alpha / \pi)_3` for the cubic residue symbol at the ideal $`\pi \mathcal{O} K`. The law of cubic
+reciprocity states that $`(\pi_2 / \pi_1)_3 = (\pi_1 / \pi_2)_3` for primary primes $`\pi_1` and
+$`\pi_2` of $`\mathbb{Z}[\omega]` with different norms
+({forward}`TauCeti.IsPrimaryEisenstein.cubic_reciprocity`). It covers the three classical cases at
+once: two rational primes $`q_1 \ne q_2 \equiv 2 (\operatorname{mod}(3))`, a rational prime and a
+prime of norm $`p \equiv 1 (\operatorname{mod}(3))`, and two primes of different norms
+$`p_1, p_2 \equiv 1 (\operatorname{mod}(3))`.
 
-For a primary prime `π` of norm `p` and `P = π 𝓞 K`, let `χ = (· / P)_3` and let `ψ` be a primitive
-additive character of `𝓞 K ⧸ P`. Since `J(χ, χ) = π`, the cube of the Gauss sum is
-`g(χ, ψ) ^ 3 = p π` (`Ideal.gaussSum_powerResidueSymbol_three_pow_three_eq`). Dually, the Gauss
-sum power `Φ(P) = g(χ⁻¹, ψ) ^ 3` of Stickelberger's relation is `p` times the conjugate of `π`,
-which we record as `π Φ(P) = p ^ 2` (`Ideal.mul_stickelbergerPhi_three_eq_absNorm_sq`). The
-residue symbol of `Φ(P)` at a second prime `P'` of norm prime to `3 p` is
-`(Φ(P) / P')_3 = (N P' / P)_3`
-(`Ideal.powerResidueSymbol_stickelbergerPhi`), so
+For a primary prime $`\pi` of norm $`p` and $`P = \pi \mathcal{O} K`, let $`\chi = (\cdot / P)_3`
+and let $`\psi` be a primitive additive character of $`\mathcal{O} K / P`. Since
+$`J(\chi, \chi) = \pi`, the cube of the Gauss sum is $`g(\chi, \psi)^3 = p \pi`
+({forward}`Ideal.gaussSum_powerResidueSymbol_three_pow_three_eq`). Dually, the Gauss sum power
+$`\Phi(P) = g(\chi^{-1}, \psi)^3` of Stickelberger's relation is $`p` times the conjugate of $`\pi`,
+which we record as $`\pi \Phi(P) = p^2` ({forward}`Ideal.mul_stickelbergerPhi_three_eq_absNorm_sq`).
+The residue symbol of $`\Phi(P)` at a second prime $`P'` of norm prime to $`3 p` is
+$`(\Phi(P) / P')_3 = (N P' / P)_3` ({name}`Ideal.powerResidueSymbol_stickelbergerPhi`), so
 
-`(π / P')_3 (N P' / P)_3 = (p / P')_3 ^ 2`.
+$`(\pi / P')_3 (N P' / P)_3 = (p / P')_3^2`.
 
-Applying this to `(P, P') = (π₁ 𝓞 K, π₂ 𝓞 K)` and to `(π₂ 𝓞 K, π₁ 𝓞 K)` and eliminating the
-values `(p₁ / π₂)_3` and `(p₂ / π₁)_3`, which are cube roots of unity, gives the reciprocity law.
-Primes with different norms have coprime norms, since `K` is quadratic
-(`TauCeti.NumberField.coprime_absNorm_of_absNorm_ne`), and a primary element has norm prime to `3`
-(`TauCeti.IsPrimaryEisenstein.absNorm_span_singleton_coprime_three`).
+Applying this to $`(P, P') = (\pi_1 \mathcal{O} K, \pi_2 \mathcal{O} K)` and to
+$`(\pi_2 \mathcal{O} K, \pi_1 \mathcal{O} K)` and eliminating the values $`(p_1 / \pi_2)_3` and
+$`(p_2 / \pi_1)_3`, which are cube roots of unity, gives the reciprocity law. Primes with different
+norms have coprime norms, since $`K` is quadratic
+({name}`TauCeti.NumberField.coprime_absNorm_of_absNorm_ne`), and a primary element has norm prime to
+$`3` ({name}`TauCeti.IsPrimaryEisenstein.absNorm_span_singleton_coprime_three`).
 
-The law extends multiplicatively to a rational integer `A` prime to `3`, which may be negative or
-composite: `(A / π)_3 = (π / A)_3` for every primary prime `π`, the right side being the symbol at
-the ideal `A 𝓞 K` (`TauCeti.IsPrimaryEisenstein.cubic_reciprocity_intCast`). One of `±A` is
-primary, and `(-1 / 𝔞)_3 = 1`. A primary divisor of `A` factors as `-(ρ δ)` with `ρ` a primary
-prime and `δ` primary, and `ρ` has a norm different from that of `π` unless `π` divides `A`, in
-which case both symbols vanish.
+The law extends multiplicatively to a rational integer $`A` prime to $`3`, which may be negative or
+composite: $`(A / \pi)_3 = (\pi / A)_3` for every primary prime $`\pi`, the right side being the
+symbol at the ideal $`A \mathcal{O} K`
+({forward}`TauCeti.IsPrimaryEisenstein.cubic_reciprocity_intCast`). One of $`\pm A` is primary, and
+$`(-1 / \mathfrak{a})_3 = 1`. A primary divisor of $`A` factors as $`-(\rho \delta)` with $`\rho` a
+primary prime and $`\delta` primary, and $`\rho` has a norm different from that of $`\pi` unless
+$`\pi` divides $`A`, in which case both symbols vanish.
 
-In the normalisation `c ≡ 1 (mod 3)` of `TauCeti.IsOneModThree`, which is closed under products,
-the law holds for all elements: `(b / a)_3 = (a / b)_3` for every `a, b ≡ 1 (mod 3)`, prime or
-not (`TauCeti.IsOneModThree.cubic_reciprocity`). As `-1` is a cube, the case of primes of different
-norms is the law above. The remaining case is a pair of distinct conjugate primes `π`, `τ π` of one
-split norm, `τ` being complex conjugation (`TauCeti.exists_gal_apply_eq_sq_of_three`). There
-`t = π + τ π` is a rational integer prime to `3`
-(`TauCeti.IsOneModThree.exists_intCast_eq_add_apply`), and `τ π ≡ t (mod π)` and
-`π ≡ -τ π (mod t)`, so reciprocity against `t` gives
-`(τ π / π)_3 = (π / t)_3 = (τ π / t)_3`. The last symbol is the conjugate of `(π / t)_3`, since
-`τ t = t`, so this cube root of unity is fixed by `τ`, which squares the cube roots of unity:
-it is `1`. Both sides of the law are multiplicative, and every element `≡ 1 (mod 3)` is a product
-of primes `≡ 1 (mod 3)` (`TauCeti.IsOneModThree.induction_on_prime`).
+In the normalisation $`c \equiv 1 (\operatorname{mod}(3))` of {name}`TauCeti.IsOneModThree`, which
+is closed under products, the law holds for all elements: $`(b / a)_3 = (a / b)_3` for every
+$`a, b \equiv 1 (\operatorname{mod}(3))`, prime or not
+({forward}`TauCeti.IsOneModThree.cubic_reciprocity`). As $`-1` is a cube, the case of primes of
+different norms is the law above. The remaining case is a pair of distinct conjugate primes $`\pi`,
+$`\tau \pi` of one split norm, $`\tau` being complex conjugation
+({name}`TauCeti.exists_gal_apply_eq_sq_of_three`). There $`t = \pi + \tau \pi` is a rational integer
+prime to $`3` ({name}`TauCeti.IsOneModThree.exists_intCast_eq_add_apply`), and
+$`\tau(\pi) \equiv t(\operatorname{mod}(\pi))` and $`\pi \equiv -\tau(\pi, \operatorname{mod}(t))`,
+so reciprocity against $`t` gives $`(\tau \pi / \pi)_3 = (\pi / t)_3 = (\tau \pi / t)_3`. The last
+symbol is the conjugate of $`(\pi / t)_3`, since $`\tau t = t`, so this cube root of unity is fixed
+by $`\tau`, which squares the cube roots of unity: it is $`1`. Both sides of the law are
+multiplicative, and every element $`\equiv 1 (\operatorname{mod}(3))` is a product of primes
+$`\equiv 1 (\operatorname{mod}(3))` ({name}`TauCeti.IsOneModThree.induction_on_prime`).
 
 ## Main results
 
-* `Ideal.gaussSum_powerResidueSymbol_three_pow_three_eq`: `g(χ, ψ) ^ 3 = p π` for the cubic residue
-  symbol `χ` at a primary prime `π` of norm `p`.
-* `Ideal.mul_stickelbergerPhi_three_eq_absNorm_sq`: `π Φ(π 𝓞 K) = p ^ 2`.
-* `TauCeti.IsPrimaryEisenstein.cubic_reciprocity`: the law of cubic reciprocity.
-* `TauCeti.IsPrimaryEisenstein.cubic_reciprocity_intCast`: cubic reciprocity between a primary
-  prime and a rational integer prime to `3`.
-* `TauCeti.IsOneModThree.cubic_reciprocity`: cubic reciprocity between any two elements
-  `≡ 1 (mod 3)`.
+* {forward}`Ideal.gaussSum_powerResidueSymbol_three_pow_three_eq`: $`g(\chi, \psi)^3 = p \pi` for
+  the cubic residue symbol $`\chi` at a primary prime $`\pi` of norm $`p`.
+* {forward}`Ideal.mul_stickelbergerPhi_three_eq_absNorm_sq`: $`\pi \Phi(\pi \mathcal{O} K) = p^2`.
+* {forward}`TauCeti.IsPrimaryEisenstein.cubic_reciprocity`: the law of cubic reciprocity.
+* {forward}`TauCeti.IsPrimaryEisenstein.cubic_reciprocity_intCast`: cubic reciprocity between a
+  primary prime and a rational integer prime to $`3`.
+* {forward}`TauCeti.IsOneModThree.cubic_reciprocity`: cubic reciprocity between any two elements
+  $`\equiv 1 (\operatorname{mod}(3))`.
 
 ## References
 
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3, Theorem 3.1 and
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3, Theorem 3.1 and
   its proof, Proposition 3.3 and (11).
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §3,
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §3,
   Theorem 1, and Chapter 14, §5.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3, Williams' proof of
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3, Williams' proof of
   the supplement to cubic reciprocity, for the extension to rational integers.
-* N. Xu, *Reciprocity Laws*, §4, Theorem 4.6.
-* A. Dunn and M. Radziwiłł, *Bias in cubic Gauss sums: Patterson's conjecture*, (1.4), for the
-  law at composite moduli in the normalisation `c ≡ 1 (mod 3)`.
+* N. Xu, _Reciprocity Laws_, §4, Theorem 4.6.
+* A. Dunn and M. Radziwiłł, _Bias in cubic Gauss sums: Patterson's conjecture_, (1.4), for the
+  law at composite moduli in the normalisation $`c \equiv 1 (\operatorname{mod}(3))`.
 -/
 
 public section
@@ -97,10 +106,12 @@ open TauCeti
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
   {P : Ideal (𝓞 K)} [P.IsMaximal]
 
-/-- **The cube of the cubic Gauss sum.** Let `K = ℚ(ζ₃)` and let `P = π 𝓞 K` be a prime with `π`
-primary. For every injective ring homomorphism `f` from `𝓞 K` to a domain `R` and every primitive
-additive character `ψ` of `𝓞 K ⧸ P` with values in `R`, the Gauss sum of the cubic residue
-symbol `χ = (· / P)_3`, pushed to `R` along `f`, satisfies `g(χ, ψ) ^ 3 = N P · f π`. -/
+/-- *The cube of the cubic Gauss sum.* Let $`K = \mathbb{Q}(\zeta_3)` and let
+$`P = \pi \mathcal{O} K` be a prime with {lean}`π` primary. For every injective ring homomorphism
+{lean}`f` from {lean}`𝓞 K` to a domain {lean}`R` and every primitive additive character {lean}`ψ` of
+{lean}`𝓞 K ⧸ P` with values in {lean}`R`, the Gauss sum of the cubic residue symbol
+$`\chi = (\cdot / P)_3`, pushed to {lean}`R` along {lean}`f`, satisfies
+$`g(\chi, \psi)^3 = N P \cdot f \pi`. -/
 theorem gaussSum_powerResidueSymbol_three_pow_three_eq [Fintype (𝓞 K ⧸ P)] {π : 𝓞 K}
     (hπ : P = span {π}) (hπ' : IsPrimaryEisenstein π) {R : Type*} [CommRing R] [IsDomain R]
     {f : 𝓞 K →+* R} (hf : Function.Injective f) {ψ : AddChar (𝓞 K ⧸ P) R}
@@ -114,10 +125,11 @@ theorem gaussSum_powerResidueSymbol_three_pow_three_eq [Fintype (𝓞 K ⧸ P)] 
     jacobiSum_powerResidueSymbol_three_eq hP hπ hπ', ← Nat.card_eq_fintype_card,
     ← absNorm_eq_natCard]
 
-/-- **The Gauss sum power `Φ(P)` of a primary prime of `ℤ[ω]`.** If `K = ℚ(ζ₃)` and `P = π 𝓞 K`
-is a prime with `π` primary, then `π Φ(P) = N P ^ 2`, where `Φ(P) = g(χ⁻¹, ψ) ^ 3` is the cube of
-the Gauss sum of the inverse of the cubic residue symbol `χ = (· / P)_3`. Equivalently, `Φ(P)` is
-`N P` times the conjugate of `π`. -/
+/-- *The Gauss sum power $`\Phi(P)` of a primary prime of $`\mathbb{Z}[\omega]`.* If
+$`K = \mathbb{Q}(\zeta_3)` and $`P = \pi \mathcal{O} K` is a prime with {lean}`π` primary, then
+$`\pi \Phi(P) = N P^2`, where $`\Phi(P) = g(\chi^{-1}, \psi)^3` is the cube of the Gauss sum of the
+inverse of the cubic residue symbol $`\chi = (\cdot / P)_3`. Equivalently, $`\Phi(P)` is $`N P`
+times the conjugate of {lean}`π`. -/
 theorem mul_stickelbergerPhi_three_eq_absNorm_sq {π : 𝓞 K} (hπ : P = span {π})
     (hπ' : IsPrimaryEisenstein π) :
     π * stickelbergerPhi P 3 = absNorm P ^ 2 := by
@@ -143,9 +155,9 @@ open Ideal
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
-/-- The relation `(π₁ / P₂)_3 (N P₂ / π₁)_3 = (N(π₁) / P₂)_3 ^ 2` for a primary prime `π₁` and a
-maximal ideal `P₂` whose norm is prime to that of `π₁`, obtained from `π₁ Φ(π₁) = N(π₁) ^ 2` and
-the residue symbol of `Φ(π₁)` at `P₂`. -/
+/-- The relation $`(\pi_1 / P_2)_3 (N P_2 / \pi_1)_3 = (N(\pi_1) / P_2)_3^2` for a primary prime
+{lean}`π₁` and a maximal ideal {lean}`P₂` whose norm is prime to that of {lean}`π₁`, obtained from
+$`\pi_1 \Phi(\pi_1) = N(\pi_1)^2` and the residue symbol of $`\Phi(\pi_1)` at {lean}`P₂`. -/
 private theorem powerResidueSymbol_mul_powerResidueSymbol_absNorm {π₁ : 𝓞 K}
     [(span {π₁}).IsMaximal] (hπ₁ : IsPrimaryEisenstein π₁) (P₂ : Ideal (𝓞 K)) [P₂.IsMaximal]
     (hP₂ : (absNorm P₂).Coprime 3) (h : (absNorm (span {π₁})).Coprime (absNorm P₂)) :
@@ -156,10 +168,11 @@ private theorem powerResidueSymbol_mul_powerResidueSymbol_absNorm {π₁ : 𝓞 
     ← powerResidueSymbol_stickelbergerPhi _ _ hP₂ h (by norm_num), ← map_mul, ← map_mul,
     mul_stickelbergerPhi_three_eq_absNorm_sq rfl hπ₁, map_pow, map_pow]
 
-/-- **The law of cubic reciprocity.** Let `K = ℚ(ζ₃)`, so that `𝓞 K = ℤ[ω]`, and let `π₁` and `π₂`
-be primary primes of `𝓞 K` with different norms. Then `(π₂ / π₁)_3 = (π₁ / π₂)_3`, the cubic
-residue symbols being taken at the ideals `π₁ 𝓞 K` and `π₂ 𝓞 K`. A primary element is prime to
-`3`, so neither symbol is taken at the prime above `3`. -/
+/-- *The law of cubic reciprocity.* Let $`K = \mathbb{Q}(\zeta_3)`, so that
+$`\mathcal{O} K = \mathbb{Z}[\omega]`, and let {lean}`π₁` and {lean}`π₂` be primary primes of
+{lean}`𝓞 K` with different norms. Then $`(\pi_2 / \pi_1)_3 = (\pi_1 / \pi_2)_3`, the cubic residue
+symbols being taken at the ideals $`\pi_1 \mathcal{O} K` and $`\pi_2 \mathcal{O} K`. A primary
+element is prime to $`3`, so neither symbol is taken at the prime above $`3`. -/
 theorem IsPrimaryEisenstein.cubic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁ : IsPrimaryEisenstein π₁)
     (hπ₂ : IsPrimaryEisenstein π₂) (hp₁ : Prime π₁) (hp₂ : Prime π₂)
     (hN : Algebra.norm ℤ π₁ ≠ Algebra.norm ℤ π₂) :
@@ -198,8 +211,8 @@ theorem IsPrimaryEisenstein.cubic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁ : I
   set b := powerResidueSymbol (span {π₁}) 3 (Ideal.Quotient.mk _ (absNorm (span {π₂}) : 𝓞 K))
   linear_combination y * hb - b ^ 2 * hy - x * ha + a ^ 2 * hx
 
-/-- Cubic reciprocity between a prime `π` and a primary unit `γ` of `𝓞 K`: both symbols are
-trivial, since `γ = -1`. -/
+/-- Cubic reciprocity between a prime {lean}`π` and a primary unit {lean}`γ` of {lean}`𝓞 K`: both
+symbols are trivial, since $`\gamma = -1`. -/
 private theorem cubic_reciprocity_of_isUnit {π γ : 𝓞 K} (hγ : IsPrimaryEisenstein γ)
     (hu : IsUnit γ) :
     powerResidueSymbolIdeal (span {π}) 3 (Ideal.Quotient.mk _ γ) =
@@ -216,16 +229,17 @@ private theorem cubic_reciprocity_of_isUnit {π γ : 𝓞 K} (hγ : IsPrimaryEis
   rw [span_singleton_eq_top.mpr hu, powerResidueSymbolIdeal_top, hγ']
   simp [powerResidueSymbolIdeal_neg (show Odd 3 by decide)]
 
-/-- The norm of a divisor `ρ` of a rational integer `A` divides `A ^ 2`. -/
+/-- The norm of a divisor {lean}`ρ` of a rational integer {lean}`A` divides $`A^2`. -/
 private theorem norm_dvd_sq_of_dvd_intCast {A : ℤ} {ρ : 𝓞 K} (h : ρ ∣ (A : 𝓞 K)) :
     Algebra.norm ℤ ρ ∣ A ^ 2 := by
   have h' := map_dvd (Algebra.norm ℤ) h
   rwa [← eq_intCast (algebraMap ℤ (𝓞 K)), Algebra.norm_algebraMap,
     finrank_ringOfIntegers_three] at h'
 
-/-- Splitting off a prime factor: a primary element `ρ * β * u` of `𝓞 K` dividing a rational
-integer `A` prime to `3` and to the primary prime `π`. If cubic reciprocity between `π` and the
-primary associates of `β` dividing `A` holds, it holds between `π` and `ρ * β * u`. -/
+/-- Splitting off a prime factor: a primary element $`\rho \cdot \beta \cdot u` of {lean}`𝓞 K`
+dividing a rational integer {lean}`A` prime to $`3` and to the primary prime {lean}`π`. If cubic
+reciprocity between {lean}`π` and the primary associates of {lean}`β` dividing {lean}`A` holds, it
+holds between {lean}`π` and $`\rho \cdot \beta \cdot u`. -/
 private theorem cubic_reciprocity_mul_step {π : 𝓞 K} (hπ : IsPrimaryEisenstein π)
     (hp : Prime π) {A : ℤ} (hA : ¬ (3 : ℤ) ∣ A) (hπA : ¬ π ∣ (A : 𝓞 K)) {ρ β : 𝓞 K}
     {u : (𝓞 K)ˣ} (hρ : Prime ρ)
@@ -273,8 +287,9 @@ private theorem cubic_reciprocity_mul_step {π : 𝓞 K} (hπ : IsPrimaryEisenst
   rw [hmul, ← hrec, ← hih]
   simp [powerResidueSymbolIdeal_neg (show Odd 3 by decide)]
 
-/-- Cubic reciprocity between a primary prime `π` and a primary divisor `γ` of a rational integer
-`A` prime to `3` and to `π`: `(γ / π)_3 = (π / γ)_3`. -/
+/-- Cubic reciprocity between a primary prime {lean}`π` and a primary divisor {lean}`γ` of a
+rational integer {lean}`A` prime to $`3` and to {lean}`π`: $`(\gamma / \pi)_3 = (\pi / \gamma)_3`.
+-/
 private theorem cubic_reciprocity_of_dvd_intCast {π : 𝓞 K} (hπ : IsPrimaryEisenstein π)
     (hp : Prime π) {A : ℤ} (hA : ¬ (3 : ℤ) ∣ A) (hπA : ¬ π ∣ (A : 𝓞 K)) {γ : 𝓞 K}
     (hγ : IsPrimaryEisenstein γ) (hγA : γ ∣ (A : 𝓞 K)) :
@@ -298,11 +313,12 @@ private theorem cubic_reciprocity_of_dvd_intCast {π : 𝓞 K} (hπ : IsPrimaryE
     obtain ⟨u, rfl⟩ := hβγ
     exact cubic_reciprocity_mul_step hπ hp hA hπA hρ ih hγ hγA
 
-/-- **Cubic reciprocity between a primary prime and a rational integer.** Let `K = ℚ(ζ₃)`, so that
-`𝓞 K = ℤ[ω]`, let `π` be a primary prime of `𝓞 K` and let `A` be a rational integer prime to `3`.
-Then `(A / π)_3 = (π / A)_3`, the cubic residue symbols being taken at the ideals `π 𝓞 K` and
-`A 𝓞 K`. The integer `A` may be negative or composite; if it is not prime to `π`, both sides
-vanish. -/
+/-- *Cubic reciprocity between a primary prime and a rational integer.* Let
+$`K = \mathbb{Q}(\zeta_3)`, so that $`\mathcal{O} K = \mathbb{Z}[\omega]`, let {lean}`π` be a
+primary prime of {lean}`𝓞 K` and let {lean}`A` be a rational integer prime to $`3`. Then
+$`(A / \pi)_3 = (\pi / A)_3`, the cubic residue symbols being taken at the ideals
+$`\pi \mathcal{O} K` and $`A \mathcal{O} K`. The integer {lean}`A` may be negative or composite; if
+it is not prime to {lean}`π`, both sides vanish. -/
 theorem IsPrimaryEisenstein.cubic_reciprocity_intCast {π : 𝓞 K} (hπ : IsPrimaryEisenstein π)
     (hp : Prime π) {A : ℤ} (hA : ¬ (3 : ℤ) ∣ A) :
     powerResidueSymbolIdeal (span {π}) 3 (Ideal.Quotient.mk _ (A : 𝓞 K)) =
@@ -324,19 +340,20 @@ theorem IsPrimaryEisenstein.cubic_reciprocity_intCast {π : 𝓞 K} (hπ : IsPri
 
 /-! ### Cubic reciprocity at composite moduli
 
-Let `τ` be complex conjugation, the automorphism of `𝓞 K` with `τ ω = ω ^ 2`. Since a prime of
-`ℤ[ω]` divides its norm `π τ π`, two primes `≡ 1 (mod 3)` of the same norm are equal or
-distinct conjugates, and in the second case the symbols `(τ π / π)_3` and `(π / τ π)_3` are
-both `1`. Both sides of the reciprocity law being multiplicative, it extends from primes to all
-elements `≡ 1 (mod 3)`. -/
+Let $`\tau` be complex conjugation, the automorphism of $`\mathcal{O} K` with
+$`\tau \omega = \omega^2`. Since a prime of $`\mathbb{Z}[\omega]` divides its norm $`\pi \tau \pi`,
+two primes $`\equiv 1 (\operatorname{mod}(3))` of the same norm are equal or distinct conjugates,
+and in the second case the symbols $`(\tau \pi / \pi)_3` and $`(\pi / \tau \pi)_3` are both $`1`.
+Both sides of the reciprocity law being multiplicative, it extends from primes to all elements
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 
 section Composite
 
 variable {τ : 𝓞 K ≃+* 𝓞 K}
 
-/-- **Cubic reciprocity between conjugate primes.** Let `τ` be an automorphism of `𝓞 K` squaring
-the cube roots of unity and `π ≡ 1 (mod 3)` a prime not dividing `τ π`. Then
-`(τ π / π)_3 = 1`. -/
+/-- *Cubic reciprocity between conjugate primes.* Let {lean}`τ` be an automorphism of {lean}`𝓞 K`
+squaring the cube roots of unity and $`\pi \equiv 1 (\operatorname{mod}(3))` a prime not dividing
+{lean}`τ π`. Then $`(\tau \pi / \pi)_3 = 1`. -/
 private theorem powerResidueSymbolIdeal_conj_eq_one (hτ : ∀ x : 𝓞 K, x ^ 3 = 1 → τ x = x ^ 2)
     {π : 𝓞 K} (hπ : IsOneModThree π) (hp : Prime π) (hπτ : ¬ π ∣ τ π) :
     powerResidueSymbolIdeal (span {π}) 3 (Ideal.Quotient.mk _ (τ π)) = 1 := by
@@ -376,7 +393,8 @@ private theorem powerResidueSymbolIdeal_conj_eq_one (hτ : ∀ x : 𝓞 K, x ^ 3
   rw [hfix, sq] at hsq
   exact (mul_eq_left₀ hne).mp hsq.symm
 
-/-- **Cubic reciprocity for primes `≡ 1 (mod 3)`**, including two primes of the same norm. -/
+/-- *Cubic reciprocity for primes $`\equiv 1 (\operatorname{mod}(3))`*, including two primes of the
+same norm. -/
 private theorem cubic_reciprocity_of_prime (hτ : ∀ x : 𝓞 K, x ^ 3 = 1 → τ x = x ^ 2)
     {π₁ π₂ : 𝓞 K} (hπ₁ : IsOneModThree π₁) (hπ₂ : IsOneModThree π₂) (hp₁ : Prime π₁)
     (hp₂ : Prime π₂) :
@@ -420,7 +438,7 @@ private theorem cubic_reciprocity_of_prime (hτ : ∀ x : 𝓞 K, x ^ 3 = 1 → 
       (isPrimaryEisenstein_neg_iff.mpr hπ₂) hp₁.neg hp₂.neg hN'
     simpa [powerResidueSymbolIdeal_neg (show Odd 3 by decide)] using h
 
-/-- Both sides of the reciprocity law are multiplicative in `b`. -/
+/-- Both sides of the reciprocity law are multiplicative in $`b`. -/
 private theorem cubic_reciprocity_mul {a b₁ b₂ : 𝓞 K} (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0)
     (h₁ : powerResidueSymbolIdeal (span {a}) 3 (Ideal.Quotient.mk _ b₁) =
       powerResidueSymbolIdeal (span {b₁}) 3 (Ideal.Quotient.mk _ a))
@@ -432,10 +450,11 @@ private theorem cubic_reciprocity_mul {a b₁ b₂ : 𝓞 K} (hb₁ : b₁ ≠ 0
     powerResidueSymbolIdeal_mul_right (span_singleton_eq_bot.not.mpr hb₁)
       (span_singleton_eq_bot.not.mpr hb₂)]
 
-/-- **Cubic reciprocity at composite moduli.** Let `K = ℚ(ζ₃)`, so that `𝓞 K = ℤ[ω]`, and let `a`
-and `b` be elements of `𝓞 K` congruent to `1` modulo `3`. Then `(b / a)_3 = (a / b)_3`, the cubic
-residue symbols being taken at the ideals `a 𝓞 K` and `b 𝓞 K`. Neither element needs to be prime,
-and if they are not coprime, both symbols vanish. -/
+/-- *Cubic reciprocity at composite moduli.* Let $`K = \mathbb{Q}(\zeta_3)`, so that
+$`\mathcal{O} K = \mathbb{Z}[\omega]`, and let {lean}`a` and {lean}`b` be elements of {lean}`𝓞 K`
+congruent to $`1` modulo $`3`. Then $`(b / a)_3 = (a / b)_3`, the cubic residue symbols being taken
+at the ideals $`a \mathcal{O} K` and $`b \mathcal{O} K`. Neither element needs to be prime, and if
+they are not coprime, both symbols vanish. -/
 theorem IsOneModThree.cubic_reciprocity {a b : 𝓞 K} (ha : IsOneModThree a)
     (hb : IsOneModThree b) :
     powerResidueSymbolIdeal (span {a}) 3 (Ideal.Quotient.mk _ b) =

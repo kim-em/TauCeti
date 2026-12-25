@@ -10,40 +10,51 @@ public import TauCeti.RingTheory.Norm.Quadratic
 import TauCeti.NumberTheory.NumberField.Discriminant.Tower
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Transport
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative different and discriminant of quadratic extensions
 
-For a quadratic extension `L / K` of number fields and any `K`-automorphism `σ : L ≃ₐ[K] L` with
-induced automorphism `σ𝓞 = NumberField.RingOfIntegers.mapAlgEquiv σ` on `𝓞 L`, every `y : 𝓞 L`
-satisfies `y - σ𝓞 y ∈ differentIdeal (𝓞 K) (𝓞 L)`. For `σ = 1` this is trivial; for `σ ≠ 1`, the
-trace-dual argument expresses `(y - σ y) * x` as `Tr_{L/K}(x * y) - σ y * Tr_{L/K}(x)` for `x` in
-the trace dual of `𝓞 L` over `𝓞 K`, which is integral over `ℤ`. Consequently, if `y - σ𝓞 y` is a
-unit — in particular, if `𝓞 L` contains a unit `i` with `σ𝓞 i = -i` and an element `β` with
-`β + σ𝓞 β = 1` — then `differentIdeal (𝓞 K) (𝓞 L) = ⊤`. In that case, the discriminant tower
-formula gives `|discr L| = (discr K) ^ 2`.
+For a quadratic extension $`L / K` of number fields and any $`K`-automorphism $`\sigma`, a
+$`K`-algebra isomorphism from $`L` to $`L`, with induced automorphism $`\sigma_{\mathcal{O}} =`
+{name}`NumberField.RingOfIntegers.mapAlgEquiv` applied to $`\sigma` on $`\mathcal{O} L`, every
+$`y : \mathcal{O} L` satisfies
+$`y - \sigma_{\mathcal{O}}(y) \in \operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L))`.
+For $`\sigma = 1` this is trivial; for $`\sigma \ne 1`, the trace-dual argument expresses
+$`(y - \sigma(y)) \cdot x` as
+$`\operatorname{Tr}_{L/K}(x \cdot y) - \sigma(y) \cdot \operatorname{Tr}_{L/K}(x)` for $`x` in the
+trace dual of $`\mathcal{O} L` over $`\mathcal{O} K`, which is integral over $`\mathbb{Z}`.
+Consequently, if $`y - \sigma_{\mathcal{O}}(y)` is a unit — in particular, if $`\mathcal{O} L`
+contains a unit $`i` with $`\sigma_{\mathcal{O}}(i) = -i` and an element $`\beta` with
+$`\beta + \sigma_{\mathcal{O}}(\beta) = 1` — then
+$`\operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L)) = \top`. In that case, the
+discriminant tower formula gives $`|\operatorname{discr}(L)| = \operatorname{discr}(K)^2`.
 
 ## Main results
 
-* `NumberField.RingOfIntegers.sub_mapAlgEquiv_mem_differentIdeal`: for a quadratic extension
-  `L / K` of number fields and `σ : L ≃ₐ[K] L`,
-  `y - mapAlgEquiv σ y ∈ differentIdeal (𝓞 K) (𝓞 L)`.
-* `TauCeti.NumberField.differentIdeal_eq_top_of_isUnit_sub_mapAlgEquiv` and
-  `TauCeti.NumberField.differentIdeal_eq_top_of_add_mapAlgEquiv_eq_one`: unit and trace-one
-  criteria for `differentIdeal (𝓞 K) (𝓞 L) = ⊤`.
-* `TauCeti.NumberField.abs_discr_eq_discr_sq_of_differentIdeal_eq_top`: if
-  `differentIdeal (𝓞 K) (𝓞 L) = ⊤` for a quadratic extension `L / K`, then
-  `|discr L| = (discr K) ^ 2`.
+* {forward}`NumberField.RingOfIntegers.sub_mapAlgEquiv_mem_differentIdeal`: for a quadratic
+  extension $`L / K` of number fields and $`\sigma`, a $`K`-algebra isomorphism from $`L` to $`L`,,
+  $`y - \operatorname{mapAlgEquiv}(\sigma, y) \in \operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L))`.
+* {forward}`TauCeti.NumberField.differentIdeal_eq_top_of_isUnit_sub_mapAlgEquiv` and
+  {forward}`TauCeti.NumberField.differentIdeal_eq_top_of_add_mapAlgEquiv_eq_one`: unit and trace-one
+  criteria for $`\operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L)) = \top`.
+* {forward}`TauCeti.NumberField.abs_discr_eq_discr_sq_of_differentIdeal_eq_top`: if
+  $`\operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L)) = \top` for a quadratic extension
+  $`L / K`, then $`|\operatorname{discr}(L)| = \operatorname{discr}(K)^2`.
 
 ## Provenance
 
 The trace-dual argument and the unit, trace-one, and discriminant-square results are adapted and
-factored from `New.differentIdeal_eq_top_of_add_star_eq_one` and
-`New.abs_discr_eq_discr_maximalRealSubfield_sq` in
-`grh/src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean` (lines 135–193,
+factored from the source's lemma that the different ideal is trivial when some integer plus its
+complex conjugate equals one, and the source's lemma expressing the absolute discriminant as the
+square of the discriminant of the maximal real subfield in
+[grh/src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean)
+(lines 135–193,
 https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized here from CM fields to
-quadratic extensions of number fields.
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized here from CM fields to quadratic extensions of number fields.
 -/
 
 public section
@@ -57,8 +68,9 @@ section QuadraticExtension
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [Algebra.IsQuadraticExtension K L]
 
-/-- For a quadratic extension `L / K` of number fields and a `K`-automorphism `σ : L ≃ₐ[K] L`, the
-difference `y - mapAlgEquiv σ y` lies in `differentIdeal (𝓞 K) (𝓞 L)` for every `y : 𝓞 L`. -/
+/-- For a quadratic extension $`L / K` of number fields and a {lean}`K`-automorphism
+{lean}`σ : L ≃ₐ[K] L`, the difference $`y - \operatorname{mapAlgEquiv}(\sigma, y)` lies in
+{lean}`differentIdeal (𝓞 K) (𝓞 L)` for every {lean}`y : 𝓞 L`. -/
 theorem NumberField.RingOfIntegers.sub_mapAlgEquiv_mem_differentIdeal (σ : L ≃ₐ[K] L) (y : 𝓞 L) :
     y - NumberField.RingOfIntegers.mapAlgEquiv σ y ∈ differentIdeal (𝓞 K) (𝓞 L) := by
   by_cases hσ : σ = 1
@@ -88,16 +100,18 @@ theorem NumberField.RingOfIntegers.sub_mapAlgEquiv_mem_differentIdeal (σ : L �
       ((NumberField.RingOfIntegers.mapAlgEquiv σ y).isIntegral_coe.mul (h_trace 1))
   exact mem_one.mpr ((IsIntegralClosure.isIntegral_iff (A := 𝓞 L)).mp hint_prod)
 
-/-- If `y - mapAlgEquiv σ y` is a unit in `𝓞 L` for a `K`-automorphism `σ` of a quadratic
-extension `L / K` of number fields, then `differentIdeal (𝓞 K) (𝓞 L) = ⊤`. -/
+/-- If $`y - \operatorname{mapAlgEquiv}(\sigma, y)` is a unit in {lean}`𝓞 L` for a
+{lean}`K`-automorphism {lean}`σ` of a quadratic extension $`L / K` of number fields, then
+{lean}`differentIdeal (𝓞 K) (𝓞 L) = ⊤`. -/
 theorem TauCeti.NumberField.differentIdeal_eq_top_of_isUnit_sub_mapAlgEquiv {σ : L ≃ₐ[K] L}
     {y : 𝓞 L} (hy : IsUnit (y - NumberField.RingOfIntegers.mapAlgEquiv σ y)) :
     differentIdeal (𝓞 K) (𝓞 L) = ⊤ :=
   Ideal.eq_top_of_isUnit_mem _ (y.sub_mapAlgEquiv_mem_differentIdeal σ) hy
 
-/-- If `𝓞 L` contains a unit `i` with `mapAlgEquiv σ i = -i` and an element `β` with
-`β + mapAlgEquiv σ β = 1` for a `K`-automorphism `σ` of a quadratic extension `L / K` of number
-fields, then `differentIdeal (𝓞 K) (𝓞 L) = ⊤`. -/
+/-- If {lean}`𝓞 L` contains a unit {lean}`i` with $`\operatorname{mapAlgEquiv}(\sigma, i) = -i` and
+an element {lean}`β` with $`\beta + \operatorname{mapAlgEquiv}(\sigma, \beta) = 1` for a
+{lean}`K`-automorphism {lean}`σ` of a quadratic extension $`L / K` of number fields, then
+{lean}`differentIdeal (𝓞 K) (𝓞 L) = ⊤`. -/
 theorem TauCeti.NumberField.differentIdeal_eq_top_of_add_mapAlgEquiv_eq_one {σ : L ≃ₐ[K] L}
     {i β : 𝓞 L} (hi : IsUnit i) (hi_conj : NumberField.RingOfIntegers.mapAlgEquiv σ i = -i)
     (hβ : β + NumberField.RingOfIntegers.mapAlgEquiv σ β = 1) :
@@ -109,8 +123,9 @@ theorem TauCeti.NumberField.differentIdeal_eq_top_of_add_mapAlgEquiv_eq_one {σ 
     linear_combination i * hβ
   rwa [h_sub]
 
-/-- If a quadratic extension `L / K` of number fields has trivial relative different, then the
-absolute value of the discriminant of `L` equals the square of the discriminant of `K`. -/
+/-- If a quadratic extension $`L / K` of number fields has trivial relative different, then the
+absolute value of the discriminant of {lean}`L` equals the square of the discriminant of {lean}`K`.
+-/
 theorem TauCeti.NumberField.abs_discr_eq_discr_sq_of_differentIdeal_eq_top
     (hd : differentIdeal (𝓞 K) (𝓞 L) = ⊤) :
     |NumberField.discr L| = NumberField.discr K ^ 2 := by

@@ -13,19 +13,21 @@ set_option doc.verso true
 /-!
 # Resolutions of the identity by vectors over a field with complex embeddings
 
-Fix a finite family of complex embeddings $`\varphi(\tau)`, ring homomorphisms from $`E` to $`\mathbb{C}`, for instance the embeddings of a CM type
-indexed by the infinite places. A vector $`u : n \to E` is read as the complex vector
-$`(\varphi \tau (u c))_{(\tau, c)}` ({forward}`TauCeti.embeddingVector`), and the inner product with
-it is the linear form $`u^\dagger z = \sum_{(\tau, c)} \overline{\varphi(\tau)(u(c))} z_{(\tau, c)}`
+Fix a finite family of complex embeddings $`\varphi(\tau)`, ring homomorphisms from $`E` to
+$`\mathbb{C}`, for instance the embeddings of a CM type indexed by the infinite places. A vector
+$`u : n \to E` is read as the complex vector $`(\varphi \tau (u c))_{(\tau, c)}`
+({forward}`TauCeti.embeddingVector`), and the inner product with it is the linear form
+$`u^\dagger z = \sum_{(\tau, c)} \overline{\varphi(\tau)(u(c))} z_{(\tau, c)}`
 ({forward}`TauCeti.inner_embeddingVector_left`).
 
 A family $`u(j)` with multiplicities $`m(j)` is a _resolution of the identity_
-({forward}`TauCeti.IsResolutionOfIdentity`) if $`z = \sum_j m(j) (u(j)^\dagger z) u(j)` for all $`z`, that is, if
-the frame operator of the family in which each $`u(j)` is taken $`m(j)` times is the identity: it is a
-Parseval frame. By {name}`TauCeti.frameOperator_eq_id_iff_sum_mul_conj` this is equivalent to the
-coordinate identity $`\sum_j m(j) \varphi(\sigma)(u(j)(c)) \overline{\varphi(\tau)(u(j)(c'))} = \delta`, which only involves finitely
-many complex numbers and can therefore be transported along any ring homomorphism out of
-$`\mathbb{C}`, such as an embedding of $`\mathbb{C}` into $`\mathbb{C}_p`.
+({forward}`TauCeti.IsResolutionOfIdentity`) if $`z = \sum_j m(j) (u(j)^\dagger z) u(j)` for all
+$`z`, that is, if the frame operator of the family in which each $`u(j)` is taken $`m(j)` times is
+the identity: it is a Parseval frame. By {name}`TauCeti.frameOperator_eq_id_iff_sum_mul_conj` this
+is equivalent to the coordinate identity
+$`\sum_j m(j) \varphi(\sigma)(u(j)(c)) \overline{\varphi(\tau)(u(j)(c'))} = \delta`, which only
+involves finitely many complex numbers and can therefore be transported along any ring homomorphism
+out of $`\mathbb{C}`, such as an embedding of $`\mathbb{C}` into $`\mathbb{C}_p`.
 
 ## Main declarations
 
@@ -40,19 +42,21 @@ $`\mathbb{C}`, such as an embedding of $`\mathbb{C}` into $`\mathbb{C}_p`.
   $`\sum_j m(j) \overline{u(j)^\dagger z'} (u(j)^\dagger z) = \sum_x \overline{z'(x)} z(x)`.
 * {forward}`TauCeti.IsResolutionOfIdentity.sum_map_mul`: the coordinate identity transported along a
   ring homomorphism $`\iota` from $`\mathbb{C}` to $`R`. This is the hypothesis hres of
-  {name (scope := "TauCeti.NumberTheory.Padics.Coupling.Resolution")}`MvPowerSeries.sum_natCast_mul_linearForm_pow_eq_coupling_pow`, whose proof contracts the forms to
-  $`\sum_j m(j) \nu(j) (u(j)^\dagger z) = z_x`.
+  {name (scope := "TauCeti.NumberTheory.Padics.Coupling.Resolution")}`MvPowerSeries.sum_natCast_mul_linearForm_pow_eq_coupling_pow`,
+  whose proof contracts the forms to $`\sum_j m(j) \nu(j) (u(j)^\dagger z) = z_x`.
 * {forward}`TauCeti.isResolutionOfIdentity_single_div`: a tight frame of length $`b^2` in $`E`,
   scaled by $`1 / (b k)` and placed in each coordinate of $`E^n` with multiplicity $`k^2`, is a
   resolution of the identity.
 
 ## Provenance
 
-These are the source's dagger operation New.dagger, the source's predicate New.IsResolution and the source's lemma New.IsResolution.sum_conj_mul in
+These are the source's dagger operation New.dagger, the source's predicate New.IsResolution and the
+source's lemma New.IsResolution.sum_conj_mul in
 [grh/src/New/Derivatives/FormalGroup/Resolution.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/FormalGroup/Resolution.lean),
 and the scaling step of the source's lemma New.IsTightFrame.isResolution in
-[grh/src/New/Derivatives/Vacuum/StandardDataProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/StandardDataProducts.lean), of lsernau/grh-lean at revision
-[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). Here the resolution property is stated through {name}`TauCeti.frameOperator`.
+[grh/src/New/Derivatives/Vacuum/StandardDataProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/StandardDataProducts.lean),
+of lsernau/grh-lean at revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). Here
+the resolution property is stated through {name}`TauCeti.frameOperator`.
 -/
 
 public section
@@ -86,8 +90,8 @@ theorem inner_embeddingVector_left (φ : T → E →+* ℂ) (u : n → E) (z : E
   simp [PiLp.inner_apply, mul_comm]
 
 /-- The vectors $`u(j)`, read through the embeddings {lean}`φ` and taken $`m(j)` times, form a
-_resolution of the identity_: $`z = \sum_j m(j) (u(j)^\dagger z) u(j)` for every complex vector $`z`, that is,
-the frame operator of the repeated family is the identity. -/
+_resolution of the identity_: $`z = \sum_j m(j) (u(j)^\dagger z) u(j)` for every complex vector
+$`z`, that is, the frame operator of the repeated family is the identity. -/
 def IsResolutionOfIdentity (φ : T → E →+* ℂ) (u : J → n → E) (m : J → ℕ) : Prop :=
   frameOperator ℂ (fun i : Σ j, Fin (m j) ↦ embeddingVector φ (u i.fst)) = LinearMap.id
 
@@ -108,7 +112,8 @@ theorem isResolutionOfIdentity_iff : IsResolutionOfIdentity φ u m ↔
   simp [isResolutionOfIdentity_def, LinearMap.ext_iff, Fintype.sum_sigma]
 
 /-- A family is a resolution of the identity exactly when
-$`\sum_j m(j) \varphi(\sigma)(u(j)(c)) \overline{\varphi(\tau)(u(j)(c'))} = \delta_{(\sigma, c), (\tau, c')}`. -/
+$`\sum_j m(j) \varphi(\sigma)(u(j)(c)) \overline{\varphi(\tau)(u(j)(c'))} = \delta_{(\sigma, c), (\tau, c')}`.
+-/
 theorem isResolutionOfIdentity_iff_sum_mul [DecidableEq T] [DecidableEq n] :
     IsResolutionOfIdentity φ u m ↔ ∀ x y : T × n,
       ∑ j, (m j : ℂ) * (φ x.1 (u j x.2) * conj (φ y.1 (u j y.2))) = if x = y then 1 else 0 := by
@@ -140,7 +145,9 @@ theorem sum_mul_conj_inner (hu : IsResolutionOfIdentity φ u m) (z z' : Euclidea
   simpa [PiLp.inner_apply, mul_comm] using h.symm
 
 /-- For a resolution of the identity, the coordinate identity holds after any ring homomorphism
-{lean}`ι` out of $`\mathbb{C}`: $`\sum_j m(j) \iota(\varphi(\sigma)(u(j)(c))) \iota(\overline{\varphi(\tau)(u(j)(c'))}) = \delta`. -/
+{lean}`ι` out of $`\mathbb{C}`:
+$`\sum_j m(j) \iota(\varphi(\sigma)(u(j)(c))) \iota(\overline{\varphi(\tau)(u(j)(c'))}) = \delta`.
+-/
 theorem sum_map_mul [DecidableEq T] [DecidableEq n] (hu : IsResolutionOfIdentity φ u m)
     {R : Type*} [Semiring R] (ι : ℂ →+* R) (x y : T × n) :
     ∑ j, (m j : R) * ι (φ x.1 (u j x.2)) * ι (conj (φ y.1 (u j y.2))) =
@@ -153,8 +160,9 @@ end IsResolutionOfIdentity
 end NonAssocSemiring
 
 /-- A tight frame {lean}`w` of length $`b^2` in {lean}`E`, that is
-$`\sum_i \varphi(\sigma)(w(i)) \overline{\varphi(\tau)(w(i))} = b^2 \delta_{\sigma \tau}`, gives a resolution of the identity of $`E^n`:
-the vectors $`w(i) / (b k)` placed in each coordinate, taken $`k^2` times each, for $`b, k \ne 0`. -/
+$`\sum_i \varphi(\sigma)(w(i)) \overline{\varphi(\tau)(w(i))} = b^2 \delta_{\sigma \tau}`, gives a
+resolution of the identity of $`E^n`: the vectors $`w(i) / (b k)` placed in each coordinate, taken
+$`k^2` times each, for $`b, k \ne 0`. -/
 theorem isResolutionOfIdentity_single_div [Field E] [DecidableEq T] [DecidableEq n] {I : Type*}
     [Fintype I] {φ : T → E →+* ℂ} {w : I → E} {b k : ℕ} (hb : b ≠ 0) (hk : k ≠ 0)
     (hw : ∀ σ τ, ∑ i, φ σ (w i) * conj (φ τ (w i)) = if σ = τ then (b : ℂ) ^ 2 else 0) :

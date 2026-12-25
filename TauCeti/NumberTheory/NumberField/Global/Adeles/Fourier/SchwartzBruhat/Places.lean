@@ -10,32 +10,40 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CosetExpansion.P
 
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schwartz–Bruhat functions on `𝔸_K^ι` as tensors over the places
+# Schwartz–Bruhat functions on $`\mathbb{A}_K^{\iota}` as tensors over the places
 
-Let `K` be a number field and `ι` a finite type. This file shows that the Schwartz–Bruhat space
-`S(𝔸_K^ι)` (`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat`) is the `ℂ`-span of the tensors
-`φ_∞ ⊗ ⊗_{v < ∞} f_v`, with `φ_∞` a Schwartz function on `K_∞^ι` and each `f_v` the indicator of a
-compact open box `∏ᵢ (yᵢ,v + tᵢ,v O_v)` in `K_v^ι`
-(`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_eq_span_finprod`); each such tensor lies in
-`S(𝔸_K^ι)` (`TauCeti.GlobalNumberFields.adelePiTensor_localCoset_mem_adelePiSchwartzBruhat`).
-For each such tensor, `f_v` is the indicator of `O_v^ι` for all but finitely many places `v`
-(`IsDedekindDomain.FiniteAdeleRing.eventually_pi_localCoset_eq`).
+Let $`K` be a number field and $`\iota` a finite type. This file shows that the Schwartz–Bruhat
+space $`S(\mathbb{A}_K^{\iota})` ({name}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat`) is the
+$`\mathbb{C}`-span of the tensors $`\varphi_{\infty} \otimes \bigotimes_{v < \infty} f_v`, with
+$`\varphi_{\infty}` a Schwartz function on $`K_{\infty}^{\iota}` and each $`f_v` the indicator of a
+compact open box $`\prod_i (y_{i,v} + t_{i,v} O_v)` in $`K_v^{\iota}`
+({forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_eq_span_finprod`); each such tensor lies
+in $`S(\mathbb{A}_K^{\iota})`
+({forward}`TauCeti.GlobalNumberFields.adelePiTensor_localCoset_mem_adelePiSchwartzBruhat`). For each
+such tensor, $`f_v` is the indicator of $`O_v^{\iota}` for all but finitely many places $`v`
+({name}`IsDedekindDomain.FiniteAdeleRing.eventually_pi_localCoset_eq`).
 
-Conversely, for any `f_v : K_v^ι → ℂ` locally constant with compact support, with
-`f_v = 1_{O_v^ι}` for all but finitely many `v`, the tensor `φ_∞ ⊗ ⊗_{v < ∞} f_v` lies in
-`S(𝔸_K^ι)` (`TauCeti.GlobalNumberFields.adelePiTensor_finprod_mem_adelePiSchwartzBruhat`; for
-`S(𝔸_K)`, `TauCeti.GlobalNumberFields.adeleTensor_finprod_mem_adeleSchwartzBruhat`). So `S(𝔸_K^ι)`
-is exactly the span of these restricted tensors
-(`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_eq_span_finprod_isLocallyConstant`; for `S(𝔸_K)`,
-`TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span_finprod_isLocallyConstant`).
+Conversely, for any $`f_v : K_v^{\iota} \to \mathbb{C}` locally constant with compact support, with
+$`f_v = 1_{O_v^{\iota}}` for all but finitely many $`v`, the tensor
+$`\varphi_{\infty} \otimes \bigotimes_{v < \infty} f_v` lies in $`S(\mathbb{A}_K^{\iota})`
+({forward}`TauCeti.GlobalNumberFields.adelePiTensor_finprod_mem_adelePiSchwartzBruhat`; for
+$`S(\mathbb{A}_K)`,
+{forward}`TauCeti.GlobalNumberFields.adeleTensor_finprod_mem_adeleSchwartzBruhat`). So
+$`S(\mathbb{A}_K^{\iota})` is exactly the span of these restricted tensors
+({forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_eq_span_finprod_isLocallyConstant`; for
+$`S(\mathbb{A}_K)`,
+{forward}`TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span_finprod_isLocallyConstant`).
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §3.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §3.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -52,9 +60,10 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
 local notation "𝔸f" => FiniteAdeleRing (𝓞 K) K
 
 open scoped Classical in
-/-- **Tensors over the places are Schwartz–Bruhat.** For finite ideles `tᵢ`, finite adeles `yᵢ` and
-`φ` Schwartz on `K_∞^ι`, the tensor `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)`, with `f_v` the indicator of the
-box `∏ᵢ (yᵢ,v + tᵢ,v O_v)` in `K_v^ι`, lies in `S(𝔸_K^ι)`. -/
+/-- *Tensors over the places are Schwartz–Bruhat.* For finite ideles $`t_i`, finite adeles $`y_i`
+and {lean}`φ` Schwartz on $`K_{\infty}^{\iota}`, the tensor
+$`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)`, with $`f_v` the indicator of the box
+$`\prod_i (y_{i,v} + t_{i,v} O_v)` in $`K_v^{\iota}`, lies in $`S(\mathbb{A}_K^{\iota})`. -/
 theorem adelePiTensor_localCoset_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpace K, ℂ))
     (t : ι → (𝔸f)ˣ) (y : ι → 𝔸f) :
     (adelePiTensor K φ fun b ↦ ∏ᶠ v,
@@ -70,10 +79,11 @@ theorem adelePiTensor_localCoset_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mix
 
 open scoped Classical in
 variable (K ι) in
-/-- **`S(𝔸_K^ι)` is spanned by tensors over the places.** The Schwartz–Bruhat space `S(𝔸_K^ι)` is
-the `ℂ`-span of the tensors `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)`, with `φ` Schwartz on `K_∞^ι` and `f_v`
-the indicator of the box `∏ᵢ (yᵢ,v + tᵢ,v O_v)` in `K_v^ι`, for finite ideles `tᵢ` and finite
-adeles `yᵢ`. -/
+/-- *$`S(\mathbb{A}_K^{\iota})` is spanned by tensors over the places.* The Schwartz–Bruhat space
+$`S(\mathbb{A}_K^{\iota})` is the $`\mathbb{C}`-span of the tensors
+$`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)`, with $`\varphi` Schwartz on
+$`K_{\infty}^{\iota}` and $`f_v` the indicator of the box $`\prod_i (y_{i,v} + t_{i,v} O_v)` in
+$`K_v^{\iota}`, for finite ideles $`t_i` and finite adeles $`y_i`. -/
 theorem adelePiSchwartzBruhat_eq_span_finprod :
     adelePiSchwartzBruhat K ι = Submodule.span ℂ {f | ∃ (φ : 𝓢(ι → mixedSpace K, ℂ))
       (t : ι → (𝔸f)ˣ) (y : ι → 𝔸f), f = adelePiTensor K φ fun b ↦ ∏ᶠ v,
@@ -102,10 +112,10 @@ theorem adelePiSchwartzBruhat_eq_span_finprod :
 /-! ### Restricted tensors of local test functions -/
 
 open scoped Classical in
-/-- **Restricted tensors are Schwartz–Bruhat on `𝔸_K`.** If `f_v : K_v → ℂ` is locally constant
-with compact support for every finite place `v` and `f_v = 1_{O_v}` for all but finitely many
-`v`, then `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)` lies in `S(𝔸_K)` for every Schwartz function `φ` on
-`K_∞`. -/
+/-- *Restricted tensors are Schwartz–Bruhat on $`\mathbb{A}_K`.* If $`f_v : K_v \to \mathbb{C}` is
+locally constant with compact support for every finite place $`v` and $`f_v = 1_{O_v}` for all but
+finitely many $`v`, then $`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)` lies in
+$`S(\mathbb{A}_K)` for every Schwartz function {lean}`φ` on $`K_{\infty}`. -/
 theorem adeleTensor_finprod_mem_adeleSchwartzBruhat (φ : 𝓢(mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K → ℂ}
     (hf : ∀ v, IsLocallyConstant (f v)) (hfc : ∀ v, HasCompactSupport (f v))
@@ -119,10 +129,11 @@ theorem adeleTensor_finprod_mem_adeleSchwartzBruhat (φ : 𝓢(mixedSpace K, ℂ
 
 open scoped Classical in
 variable (K) in
-/-- **`S(𝔸_K)` is the span of the restricted tensors.** The Schwartz–Bruhat space `S(𝔸_K)` is the
-`ℂ`-span of the tensors `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)`, with `φ` Schwartz on `K_∞` and
-`f_v : K_v → ℂ` locally constant with compact support, equal to `1_{O_v}` for all but finitely many
-places `v`. -/
+/-- *$`S(\mathbb{A}_K)` is the span of the restricted tensors.* The Schwartz–Bruhat space
+$`S(\mathbb{A}_K)` is the $`\mathbb{C}`-span of the tensors
+$`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)`, with $`\varphi` Schwartz on $`K_{\infty}` and
+$`f_v : K_v \to \mathbb{C}` locally constant with compact support, equal to $`1_{O_v}` for all but
+finitely many places $`v`. -/
 theorem adeleSchwartzBruhat_eq_span_finprod_isLocallyConstant :
     adeleSchwartzBruhat K = Submodule.span ℂ {F | ∃ (φ : 𝓢(mixedSpace K, ℂ))
       (f : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K → ℂ),
@@ -149,10 +160,12 @@ theorem adeleSchwartzBruhat_eq_span_finprod_isLocallyConstant :
     exact adeleTensor_finprod_mem_adeleSchwartzBruhat φ hf hfc hfO
 
 open scoped Classical in
-/-- **Restricted tensors are Schwartz–Bruhat on `𝔸_K^ι`.** If `f_v : K_v^ι → ℂ` is locally
-constant with compact support for every finite place `v` and `f_v = 1_{O_v^ι}` for all but
-finitely many `v`, then `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)` lies in `S(𝔸_K^ι)` for every Schwartz
-function `φ` on `K_∞^ι`. -/
+/-- *Restricted tensors are Schwartz–Bruhat on $`\mathbb{A}_K^{\iota}`.* If
+$`f_v : K_v^{\iota} \to \mathbb{C}` is locally constant with compact support for every finite place
+$`v` and $`f_v = 1_{O_v^{\iota}}` for all but finitely many $`v`, then
+$`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)` lies in $`S(\mathbb{A}_K^{\iota})` for every
+Schwartz function {lean}`φ` on $`K_{\infty}^{\iota}`.
+-/
 theorem adelePiTensor_finprod_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpace K, ℂ))
     {f : ∀ v : HeightOneSpectrum (𝓞 K), (ι → v.adicCompletion K) → ℂ}
     (hf : ∀ v, IsLocallyConstant (f v)) (hfc : ∀ v, HasCompactSupport (f v))
@@ -164,10 +177,11 @@ theorem adelePiTensor_finprod_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedS
 
 open scoped Classical in
 variable (K ι) in
-/-- **`S(𝔸_K^ι)` is the span of the restricted tensors.** The Schwartz–Bruhat space `S(𝔸_K^ι)` is
-the `ℂ`-span of the tensors `x ↦ φ (x_∞) ∏ᶠ v, f_v (x_v)`, with `φ` Schwartz on `K_∞^ι` and
-`f_v : K_v^ι → ℂ` locally constant with compact support, equal to `1_{O_v^ι}` for all but finitely
-many places `v`. -/
+/-- *$`S(\mathbb{A}_K^{\iota})` is the span of the restricted tensors.* The Schwartz–Bruhat space
+$`S(\mathbb{A}_K^{\iota})` is the $`\mathbb{C}`-span of the tensors
+$`x \mapsto \varphi(x_{\infty}) \prod_{v} f_v(x_v)`, with $`\varphi` Schwartz on
+$`K_{\infty}^{\iota}` and $`f_v : K_v^{\iota} \to \mathbb{C}` locally constant with compact support,
+equal to $`1_{O_v^{\iota}}` for all but finitely many places $`v`. -/
 theorem adelePiSchwartzBruhat_eq_span_finprod_isLocallyConstant :
     adelePiSchwartzBruhat K ι = Submodule.span ℂ {F | ∃ (φ : 𝓢(ι → mixedSpace K, ℂ))
       (f : ∀ v : HeightOneSpectrum (𝓞 K), (ι → v.adicCompletion K) → ℂ),

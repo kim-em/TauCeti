@@ -6,31 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection formulas for adelic norm maps
 
-For a finite extension of number fields `L/K`, the relative norm of an adele multiplied by an
-extended base adele is the norm of the original adele multiplied by the `[L : K]`-th power of
+For a finite extension of number fields $`L/K`, the relative norm of an adele multiplied by an
+extended base adele is the norm of the original adele multiplied by the $`[L : K]`-th power of
 the base adele. This is the projection formula
 
-`N_{L/K}(a x) = a ^ [L : K] N_{L/K}(x)`.
+$`N_{L/K}(a x) = a^{[L : K]} N_{L/K}(x)`.
 
 The formula is stated for finite adeles, infinite adeles, and full adeles, where scalar
-multiplication uses the algebra structure induced by the corresponding extension map. For ideles
-and idele classes, the extension is a group homomorphism rather than an algebra structure, and
-the formula is the `simp` normal form given by `map_mul` together with
-`ideleNormMap_ideleExtension` and `ideleClassNormMap_ideleClassExtension`.
+multiplication uses the algebra structure induced by the corresponding extension map. For ideles and
+idele classes, the extension is a group homomorphism rather than an algebra structure, and the
+formula is the {tactic}`simp` normal form given by {name}`map_mul` together with
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative")}`ideleNormMap_ideleExtension`
+and
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative")}`ideleClassNormMap_ideleClassExtension`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleNorm_smul`: the finite-adele projection formula.
-* `TauCeti.GlobalNumberFields.infiniteAdeleNorm_smul`: the infinite-adele projection formula.
-* `TauCeti.GlobalNumberFields.adeleNorm_smul`: the full-adele projection formula.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleNorm_smul`: the finite-adele projection formula.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleNorm_smul`: the infinite-adele projection
+  formula.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_smul`: the full-adele projection formula.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, (8.4), and Chapter VI, §2.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, (8.4), and Chapter VI,
+  §2.
 -/
 
 public section
@@ -43,7 +50,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **The finite-adele projection formula.** The relative norm of a finite adele multiplied by
+/-- *The finite-adele projection formula.* The relative norm of a finite adele multiplied by
 an extended base adele is the norm of the original adele multiplied by the field-degree power of
 the base adele. -/
 @[simp]
@@ -54,7 +61,7 @@ theorem finiteAdeleNorm_smul (a : FiniteAdeleRing (𝓞 K) K)
     finiteAdeleNorm_finiteAdeleExtension]
 
 omit [NumberField K] in
-/-- **The infinite-adele projection formula.** The relative norm of an infinite adele multiplied
+/-- *The infinite-adele projection formula.* The relative norm of an infinite adele multiplied
 by an extended base adele is the norm of the original adele multiplied by the field-degree power
 of the base adele. -/
 @[simp]
@@ -63,7 +70,7 @@ theorem infiniteAdeleNorm_smul (a : InfiniteAdeleRing K) (x : InfiniteAdeleRing 
   rw [Algebra.smul_def, algebraMap_infiniteAdeleExtensionAlgebra, map_mul,
     infiniteAdeleNorm_infiniteAdeleExtension]
 
-/-- **The adele projection formula.** The relative norm of an adele multiplied by an extended
+/-- *The adele projection formula.* The relative norm of an adele multiplied by an extended
 base adele is the norm of the original adele multiplied by the field-degree power of the base
 adele. -/
 @[simp]

@@ -13,27 +13,33 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Shift
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Archimedean
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Compatibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of splitting characters to norm-one ideles
 
-A Hecke character restricts to a circle-valued character of the norm-one ideles and is trivial
-on the principal ideles in that subgroup. For a splitting character, the restriction has
-weight one in the chosen CM type and trivial tame part, also as `TauCeti.CMType.HasWeightTamePart`
-on the kernel of the relative norm. Its pullback along `x ↦ x / conj x`
-recovers the square of the splitting character.
+A Hecke character restricts to a circle-valued character of the norm-one ideles and is trivial on
+the principal ideles in that subgroup. For a splitting character, the restriction has weight one in
+the chosen CM type and trivial tame part, also as {name}`TauCeti.CMType.HasWeightTamePart` on the
+kernel of the relative norm. Its pullback along $`x \mapsto x / \operatorname{conj}(x)` recovers the
+square of the splitting character.
 
-For a CM field `E`, the same restriction with values in `ℂˣ` is an automorphic character of the
-norm-one torus `U(1)`, giving a homomorphism
-`TauCeti.GlobalNumberFields.HeckeCharacter.normOneAutomorphicRestriction` from Hecke characters
-to `normOneAutomorphicCharacters E`. If conjugation inverts `χ`, the base change of its
-restriction is `χ ^ 2`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.ofNormOneHom_normOneAutomorphicRestriction`).
+For a CM field $`E`, the same restriction with values in $`\mathbb{C}^x` is an automorphic character
+of the norm-one torus $`U(1)`, giving a homomorphism
+{forward}`TauCeti.GlobalNumberFields.HeckeCharacter.normOneAutomorphicRestriction` from Hecke
+characters to $`\operatorname{normOneAutomorphicCharacters}(E)`. If conjugation inverts $`\chi`, the
+base change of its restriction is $`\chi^2`
+({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.ofNormOneHom_normOneAutomorphicRestriction`).
 
-The restriction and pullback identities are those of `New.WeilData.upsilonU1_hasWeight` and
-`New.WeilData.baseChange_upsilonU1` in
-`grh/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean` of lsernau/grh-lean
-(revision `72fead1`).
+The restriction and pullback identities are those of
+[New.WeilData.upsilonU1\_hasWeight][grh-142] and the source's base-change lemma
+for the norm-one restriction of the splitting character in
+[grh/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
+
+[grh-142]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean#L142
 -/
 
 public section
@@ -53,7 +59,7 @@ theorem norm_apply_normOneIdeles (χ : HeckeCharacter E) (x : normOneIdeles K E)
   rw [χ.norm_apply_eq_rpow_shift, ideleClassNorm_mk, ideleNorm_eq_one_of_normOneIdeles]
   simp
 
-/-- Restrict a Hecke character to the norm-one ideles of `E/K`, with values in the circle. -/
+/-- Restrict a Hecke character to the norm-one ideles of $`E/K`, with values in the circle. -/
 noncomputable def normOneRestriction (χ : HeckeCharacter E) : normOneIdeles K E →ₜ* Circle where
   toFun x := ⟨χ (x.val : IdeleClassGroup (𝓞 E) E),
     mem_sphere_zero_iff_norm.mpr (χ.norm_apply_normOneIdeles x)⟩
@@ -79,11 +85,11 @@ end Relative
 
 variable {E : Type} [Field E] [NumberField E]
 
-/-- Restriction of Hecke characters of `E` to the norm-one ideles of `E` over its maximal real
-subfield, as a homomorphism to the automorphic characters of the norm-one torus `U(1)`. This is
-`normOneRestriction` with values in `ℂˣ` instead of `Circle`
-(`normOneAutomorphicRestriction_apply_eq_toUnits`). For a splitting character `υ`, this is
-`υ_1`. -/
+/-- Restriction of Hecke characters of {lean}`E` to the norm-one ideles of {lean}`E` over its
+maximal real subfield, as a homomorphism to the automorphic characters of the norm-one torus
+$`U(1)`. This is {name}`normOneRestriction` with values in $`\mathbb{C}^x` instead of {name}`Circle`
+({forward}`normOneAutomorphicRestriction_apply_eq_toUnits`). For a splitting character $`\upsilon`,
+this is $`\upsilon_1`. -/
 noncomputable def normOneAutomorphicRestriction :
     HeckeCharacter E →* normOneAutomorphicCharacters E where
   toFun χ :=
@@ -97,14 +103,14 @@ noncomputable def normOneAutomorphicRestriction :
   map_one' := Subtype.ext (ContinuousMonoidHom.ext fun _ ↦ rfl)
   map_mul' _ _ := Subtype.ext (ContinuousMonoidHom.ext fun _ ↦ rfl)
 
-/-- `normOneAutomorphicRestriction χ` evaluates `χ` at the class of a norm-one idele. -/
+/-- {lean}`normOneAutomorphicRestriction χ` evaluates {lean}`χ` at the class of a norm-one idele. -/
 @[simp] theorem normOneAutomorphicRestriction_apply (χ : HeckeCharacter E)
     (x : normOneIdeles (maximalRealSubfield E) E) :
     (normOneAutomorphicRestriction χ).val x = χ (x.val : IdeleClassGroup (𝓞 E) E) :=
   (rfl)
 
-/-- `normOneAutomorphicRestriction χ` is the `Circle`-valued `normOneRestriction χ`, viewed in
-`ℂˣ`. -/
+/-- {lean}`normOneAutomorphicRestriction χ` is the {name}`Circle`-valued
+{lean}`normOneRestriction (K := maximalRealSubfield E) χ`, viewed in $`\mathbb{C}^x`. -/
 theorem normOneAutomorphicRestriction_apply_eq_toUnits (χ : HeckeCharacter E)
     (x : normOneIdeles (maximalRealSubfield E) E) :
     (normOneAutomorphicRestriction χ).val x = Circle.toUnits (χ.normOneRestriction x) :=
@@ -112,8 +118,8 @@ theorem normOneAutomorphicRestriction_apply_eq_toUnits (χ : HeckeCharacter E)
 
 variable [IsCMField E]
 
-/-- If conjugation inverts the value of a Hecke character at `x`, then the pullback of its
-norm-one restriction along division by conjugation takes the square of that value at `x`.
+/-- If conjugation inverts the value of a Hecke character at {lean}`x`, then the pullback of its
+norm-one restriction along division by conjugation takes the square of that value at {lean}`x`.
 Splitting characters satisfy the inversion condition at every idele. -/
 theorem normOneRestriction_ideleDivConj_eq_sq (χ : HeckeCharacter E) (x : IdeleGroup (𝓞 E) E)
     (hx : χ (complexConj E • (x : IdeleClassGroup (𝓞 E) E)) =
@@ -123,8 +129,8 @@ theorem normOneRestriction_ideleDivConj_eq_sq (χ : HeckeCharacter E) (x : Idele
   apply Units.ext
   simp [← ideleClass_smul_mk, hx, div_eq_mul_inv, pow_two]
 
-/-- If complex conjugation inverts `χ`, the base change from `U(1)` of its restriction to the
-norm-one ideles is `χ ^ 2`. -/
+/-- If complex conjugation inverts {lean}`χ`, the base change from $`U(1)` of its restriction to the
+norm-one ideles is $`\chi^2`. -/
 theorem ofNormOneHom_normOneAutomorphicRestriction {χ : HeckeCharacter E}
     (hχ : ∀ c, χ (complexConj E • c) = (χ c)⁻¹) :
     ofNormOneHom (normOneAutomorphicRestriction χ) = χ ^ 2 :=

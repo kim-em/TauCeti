@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 import TauCeti.Topology.Homeomorph.Pi
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.FiniteProduct
 
+set_option doc.verso true
+
 /-!
 # Change of variables over the adeles
 
@@ -20,16 +22,22 @@ of its determinant. The formula holds for every number field and every Haar norm
 It is the change of variables used in adelic geometry of numbers.
 
 The infinite and finite components are separated by an additive homeomorphism. The infinite
-component factors over the archimedean completions; the finite component uses the restricted
-product formula `GeneralLinearGroup.distribHaarChar_pi_finiteAdeleRing_eq_distribHaarChar_det`.
+component factors over the archimedean completions; the finite component uses the restricted product
+formula
+{name (full := Matrix.GeneralLinearGroup.distribHaarChar_pi_finiteAdeleRing_eq_distribHaarChar_det)}`GeneralLinearGroup.distribHaarChar_pi_finiteAdeleRing_eq_distribHaarChar_det`.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter I, §2.
-* The corresponding adelic formulas are `New.volume_map_mulVec_adele` and
-  `New.volume_map_mul_mul_adele` in `src/Lib/Adelic/Adeles/IdeleModulus.lean` of
-  [ShortProof], https://github.com/lsernau/grh-lean at
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0). No code is copied.
+* A. Weil, _Basic Number Theory_, Chapter I, §2.
+* The corresponding adelic formulas are the source's adelic volume formula for matrix–vector
+  multiplication and [New.volume\_map\_mul\_mul\_adele][IdeleModulus-365] in
+  [src/Lib/Adelic/Adeles/IdeleModulus.lean][IdeleModulus] of \[ShortProof\],
+  https://github.com/lsernau/grh-lean at [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]
+  (Apache 2.0). No code is copied.
+
+[IdeleModulus]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/IdeleModulus.lean
+[IdeleModulus-365]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Adeles/IdeleModulus.lean#L365
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -164,9 +172,10 @@ theorem map_mulVec_addHaar_adeleRing (μ : Measure (ι → 𝔸[K])) [μ.IsAddHa
   rw [← GeneralLinearGroup.distribHaarChar_pi_adeleRing, ← map_smul_eq_inv_distribHaarChar_smul]
   simp only [Units.smul_def, Matrix.smul_eq_mulVec]
 
-/-- For column vectors, left multiplication by `g` followed by scalar multiplication by `b`
-has image-set scaling factor `|b ^ #ι * det g|`. Since the adele ring is commutative, this
-also gives the factor for right multiplication of a one-column matrix by `b`. -/
+/-- For column vectors, left multiplication by {lean}`g` followed by scalar multiplication by
+{lean}`b` has image-set scaling factor $`|b^{\#\iota} \cdot \det g|`. Since the adele ring is
+commutative, this also gives the factor for right multiplication of a one-column matrix by
+{lean}`b`. -/
 theorem addHaar_image_mulVec_smul_adeleRing (μ : Measure (ι → 𝔸[K])) [μ.IsAddHaarMeasure]
     (g : GL ι 𝔸[K]) (b : 𝔸[K]ˣ) (s : Set (ι → 𝔸[K])) :
     μ ((fun v ↦ (g : Matrix ι ι 𝔸[K]) *ᵥ (b • v)) '' s) =

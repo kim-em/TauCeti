@@ -16,71 +16,85 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 public import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idele norm of a number field
 
-An idele of a number field `K` is a unit `x` of the adele ring `𝔸_K`
-(`NumberField.IdeleGroup (𝓞 K) K`).  Its coordinate `x_v` at every place is a unit of the
-completion `K_v`, and at all but finitely many finite places it is a unit of the valuation ring.
-The **idele norm** is the product of the normalized local absolute values of the coordinates,
+An idele of a number field $`K` is a unit $`x` of the adele ring $`\mathbb{A}_K`
+({name}`NumberField.IdeleGroup` applied to the ring of integers $`\mathcal{O}_K` and $`K`).  Its
+coordinate $`x_v` at every place is a unit of the completion $`K_v`, and at all but finitely many
+finite places it is a unit of the valuation ring.
+The *idele norm* is the product of the normalized local absolute values of the coordinates,
 ```
 ‖x‖ = ∏_{w | ∞} |x_w|_w · ∏_{v < ∞} ‖x_v‖_v,
 ```
-where `|·|_w` is the absolute value at a real place and its square at a complex place
-(`completionNormalizedAbsValue`), and `‖·‖_v` is the norm of the `v`-adic completion, which
-sends a uniformizer to `(N v)⁻¹`.  Almost every finite factor is `1`, so the product is a finite
-one.  The idele norm is a group homomorphism to the positive reals, and the product formula says
-exactly that it is trivial on the principal ideles, which is what lets it descend to the idele
-class group.
+where $`|\cdot|_w` is the absolute value at a real place and its square at a complex place
+({name (full := NumberField.InfinitePlace.completionNormalizedAbsValue)}`completionNormalizedAbsValue`),
+and $`\|\cdot\|_v` is the norm of the $`v`-adic completion, which sends a uniformizer to
+$`(N v)^{-1}`. Almost every finite factor is $`1`, so the product is a finite one. The idele norm is
+a group homomorphism to the positive reals, and the product formula says exactly that it is trivial
+on the principal ideles, which is what lets it descend to the idele class group.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.ideleNorm`: the idele norm, a homomorphism to `ℝ≥0ˣ`.
-* `TauCeti.GlobalNumberFields.ideleNormSection`: the continuous section of the idele norm at an
-  infinite place `w`, the idele whose `w`-coordinate is `t ^ (1 / m_w)` and whose other
-  coordinates are `1`.
+* {forward}`TauCeti.GlobalNumberFields.ideleNorm`: the idele norm, a homomorphism to
+  $`\mathbb{R}\ge0^x`.
+* {forward}`TauCeti.GlobalNumberFields.ideleNormSection`: the continuous section of the idele norm
+  at an infinite place $`w`, the idele whose $`w`-coordinate is $`t^{1 / m_w}` and whose other
+  coordinates are $`1`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.eventually_norm_ideleFiniteCoord_eq_one`: the finite coordinates of
-  an idele have norm `1` at all but finitely many places.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm`: the idele norm is the product of the normalized local
-  absolute values of the coordinates.
-* `TauCeti.GlobalNumberFields.ideleNorm_unitEmbedding`: the idele norm of a principal idele is `1`;
-  this is the product formula `NumberField.prod_abs_eq_one`, read on ideles.
-* `TauCeti.GlobalNumberFields.principalSubgroup_le_ker_ideleNorm`: the principal ideles lie in the
-  kernel of the idele norm.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_ofAdicCompletion`,
-  `TauCeti.GlobalNumberFields.coe_ideleNorm_ofCompletion`: on an idele concentrated at one place
-  the idele norm is the normalized absolute value at that place.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_ofAdicCompletion_of_valued_eq_exp_neg_one`: an idele
-  concentrated at a finite place `v` with a uniformizer as coordinate has idele norm `N(v)⁻¹`.
-* `TauCeti.GlobalNumberFields.continuous_ideleNorm`: the idele norm is continuous, because the
-  finite factors are locally constant on the idele group.
-* `TauCeti.GlobalNumberFields.ideleNorm_ideleNormSection`: the section is right inverse to the
-  idele norm.
-* `TauCeti.GlobalNumberFields.ideleNorm_surjective`: every positive real number is an idele norm.
-* `TauCeti.GlobalNumberFields.exists_idele_norm_ideleInfiniteCoord_sq_eq`: over a totally
+* {forward}`TauCeti.GlobalNumberFields.eventually_norm_ideleFiniteCoord_eq_one`: the finite
+  coordinates of an idele have norm $`1` at all but finitely many places.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm`: the idele norm is the product of the
+  normalized local absolute values of the coordinates.
+* {forward}`TauCeti.GlobalNumberFields.ideleNorm_unitEmbedding`: the idele norm of a principal idele
+  is $`1`; this is the product formula {name}`NumberField.prod_abs_eq_one`, read on ideles.
+* {forward}`TauCeti.GlobalNumberFields.principalSubgroup_le_ker_ideleNorm`: the principal ideles lie
+  in the kernel of the idele norm.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_ofAdicCompletion`,
+  {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_ofCompletion`: on an idele concentrated at one
+  place the idele norm is the normalized absolute value at that place.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_ofAdicCompletion_of_valued_eq_exp_neg_one`: an
+  idele concentrated at a finite place $`v` with a uniformizer as coordinate has idele norm
+  $`N(v)^{-1}`.
+* {forward}`TauCeti.GlobalNumberFields.continuous_ideleNorm`: the idele norm is continuous, because
+  the finite factors are locally constant on the idele group.
+* {forward}`TauCeti.GlobalNumberFields.ideleNorm_ideleNormSection`: the section is right inverse to
+  the idele norm.
+* {forward}`TauCeti.GlobalNumberFields.ideleNorm_surjective`: every positive real number is an idele
+  norm.
+* {forward}`TauCeti.GlobalNumberFields.exists_idele_norm_ideleInfiniteCoord_sq_eq`: over a totally
   complex field, an idele with prescribed squared absolute values at the infinite places and
-  finite part `1`.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_eq_mixedEmbedding_norm_mul`: the idele norm of `z` is
-  `|N_{K ⊗ ℝ/ℝ}(z_∞)| · ∏ᶠ v, ‖z_v‖`, where the infinite part `z_∞` is read in the mixed space.
-* `TauCeti.GlobalNumberFields.mixedEmbedding_norm_eq_ideleNorm`: for an idele whose finite part is
-  an everywhere-integral unit, its idele norm equals the mixed norm of its infinite part.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_twoInf`: `|2_∞|_𝔸 = 2 ^ [K : ℚ]`, and its integral
-  powers `coe_ideleNorm_twoInf_zpow`: `|2_∞ ^ k|_𝔸 = (2 ^ [K : ℚ]) ^ k`.
+  finite part $`1`.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_eq_mixedEmbedding_norm_mul`: the idele norm of
+  $`z` is $`|N_{K \otimes \mathbb{R}/\mathbb{R}}(z_{\infty})| \cdot \prod_v \|z_v\|`, where the
+  infinite part $`z_{\infty}` is read in the mixed space.
+* {forward}`TauCeti.GlobalNumberFields.mixedEmbedding_norm_eq_ideleNorm`: for an idele whose finite
+  part is an everywhere-integral unit, its idele norm equals the mixed norm of its infinite part.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_twoInf`:
+  $`|2_{\infty}|_{\mathbb{A}} = 2^{[K : \mathbb{Q}]}`, and its integral powers
+  {forward (full := TauCeti.GlobalNumberFields.coe_ideleNorm_twoInf_zpow)}`coe_ideleNorm_twoInf_zpow`:
+  $`|2_{\infty}^k|_{\mathbb{A}} = (2^{[K : \mathbb{Q}]})^k`.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, §3.3.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_eq_mixedEmbedding_norm_mul` is adapted from
-  https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213, a port of
-  `New.ZetaIntegral.ideleModule` of https://github.com/leanprover-community/riemann-hypothesis at
-  commit `bc0e48a9c6`, file `src/Lib/ClassField/HeckeL/IdelicThetaSum.lean` (Apache 2.0; it
-  descends from lsernau/grh-lean).
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, §3.3.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_eq_mixedEmbedding_norm_mul` is adapted from
+  https://github.com/TauCetiProject/TauCeti/pull/47174 by Dharmavati213, a port of the declaration
+  New.ZetaIntegral.ideleModule of https://github.com/leanprover-community/riemann-hypothesis at
+  commit [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/ClassField/HeckeL/IdelicThetaSum.lean][IdelicThetaSum] (Apache 2.0; it descends from
+  lsernau/grh-lean).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[IdelicThetaSum]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/HeckeL/IdelicThetaSum.lean
 -/
 
 public section
@@ -107,8 +121,8 @@ theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_unitEmbedding
     rw [HeightOneSpectrum.coe_ideleFiniteCoord]
     rfl
 
-/-- The distance from one of the coordinate at `v` of a principal idele is measured by the
-`v`-adic valuation of `x - 1`. -/
+/-- The distance from one of the coordinate at {lean}`v` of a principal idele is measured by the
+{lean}`v`-adic valuation of $`x - 1`. -/
 theorem IsDedekindDomain.HeightOneSpectrum.valued_ideleFiniteCoord_unitEmbedding_sub_one
     (v : HeightOneSpectrum R) (x : Kˣ) :
     Valued.v ((v.ideleFiniteCoord (IdeleGroup.unitEmbedding R K x) :
@@ -129,8 +143,8 @@ theorem NumberField.InfinitePlace.ideleInfiniteCoord_unitEmbedding
     rw [InfinitePlace.coe_ideleInfiniteCoord]
     rfl
 
-/-- At its own place, the finite coordinate of an idele concentrated at a finite place `v` is the
-given unit of `K_v`. -/
+/-- At its own place, the finite coordinate of an idele concentrated at a finite place {lean}`v` is
+the given unit of $`K_v`. -/
 @[simp]
 theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_self
     (v : HeightOneSpectrum R)
@@ -152,7 +166,7 @@ theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_ofAdicCompletion_of_
     exact FiniteAdeleRing.ofAdicCompletion_apply_of_ne K h u
 
 /-- The finite coordinates of a product of ideles, one concentrated at each place of a finite set
-`S` of finite places: the prescribed unit at a place of `S`, and `1` elsewhere. -/
+{lean}`S` of finite places: the prescribed unit at a place of {lean}`S`, and $`1` elsewhere. -/
 theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_prod_ofAdicCompletion
     [DecidableEq (HeightOneSpectrum R)] (v' : HeightOneSpectrum R)
     (S : Finset (HeightOneSpectrum R)) (u : ∀ v : HeightOneSpectrum R, (v.adicCompletion K)ˣ) :
@@ -176,8 +190,8 @@ theorem NumberField.InfinitePlace.ideleInfiniteCoord_ofAdicCompletion
     rw [InfinitePlace.coe_ideleInfiniteCoord]
     rfl
 
-/-- At its own place, the infinite coordinate of an idele concentrated at an infinite place `w`
-is the given unit of `K_w`. -/
+/-- At its own place, the infinite coordinate of an idele concentrated at an infinite place
+{lean}`w` is the given unit of $`K_w`. -/
 @[simp]
 theorem NumberField.InfinitePlace.ideleInfiniteCoord_ofCompletion_self
     (w : InfinitePlace K) (u : w.Completionˣ) :
@@ -217,8 +231,8 @@ theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_ofFiniteIdele
   Units.ext <| by
     rw [coe_ideleFiniteCoord, IdeleGroup.coe_ofFiniteIdele, FiniteAdeleRing.coe_unitsProj_apply]
 
-/-- The finite coordinate of the idele built from the principal finite idele of `x ∈ Kˣ` is the
-image of `x` in the completion. -/
+/-- The finite coordinate of the idele built from the principal finite idele of $`x \in K^x` is the
+image of {lean}`x` in the completion. -/
 theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_ofFiniteIdele_unitEmbedding
     (v : HeightOneSpectrum R) (x : Kˣ) :
     v.ideleFiniteCoord (IdeleGroup.ofFiniteIdele R K (FiniteAdeleRing.unitEmbedding R K x)) =
@@ -239,7 +253,7 @@ theorem IsDedekindDomain.HeightOneSpectrum.ideleFiniteCoord_ofCompletion
     rfl
 
 /-- The infinite coordinates of a product of ideles, one concentrated at each place of a finite set
-`T` of infinite places: the prescribed unit at a place of `T`, and `1` elsewhere. -/
+{lean}`T` of infinite places: the prescribed unit at a place of {lean}`T`, and $`1` elsewhere. -/
 theorem NumberField.InfinitePlace.ideleInfiniteCoord_prod_ofCompletion
     [DecidableEq (InfinitePlace K)] (w' : InfinitePlace K)
     (T : Finset (InfinitePlace K)) (u : ∀ w : InfinitePlace K, w.Completionˣ) :
@@ -253,10 +267,10 @@ theorem NumberField.InfinitePlace.ideleInfiniteCoord_prod_ofCompletion
   · exact Finset.prod_eq_one fun w hw ↦
       w'.ideleInfiniteCoord_ofCompletion_of_ne (ne_of_mem_of_not_mem hw hw').symm (u w)
 
-/-- **Splitting an idele coordinatewise**: for a finite set `S` of finite places and a finite set
-`T` of infinite places, an idele `x` is a product `z * y` where `y` has the coordinates of `x` at
-the places in `S` and `T` and is trivial elsewhere, while `z` is trivial at those places and has
-the coordinates of `x` elsewhere. -/
+/-- *Splitting an idele coordinatewise*: for a finite set {lean}`S` of finite places and a finite
+set {lean}`T` of infinite places, an idele {lean}`x` is a product $`z \cdot y` where $`y` has the
+coordinates of {lean}`x` at the places in {lean}`S` and {lean}`T` and is trivial elsewhere, while
+$`z` is trivial at those places and has the coordinates of {lean}`x` elsewhere. -/
 theorem NumberField.IdeleGroup.exists_mul_eq_coord_ite
     [DecidableEq (HeightOneSpectrum R)] [DecidableEq (InfinitePlace K)] (x : IdeleGroup R K)
     (S : Finset (HeightOneSpectrum R)) (T : Finset (InfinitePlace K)) :
@@ -283,9 +297,9 @@ theorem NumberField.IdeleGroup.exists_mul_eq_coord_ite
   · rw [map_mul, map_inv, hyi]
     split_ifs <;> simp
 
-/-- **An idele is the product of its archimedean components and its finite component**: the
-ideles concentrated at the infinite places, carrying the infinite coordinates of `x`, times the
-idele with the finite component of `x` and trivial infinite components. -/
+/-- *An idele is the product of its archimedean components and its finite component*: the ideles
+concentrated at the infinite places, carrying the infinite coordinates of {lean}`x`, times the idele
+with the finite component of {lean}`x` and trivial infinite components. -/
 theorem NumberField.IdeleGroup.prod_ofCompletion_mul_ofFiniteIdele [NumberField K]
     (x : IdeleGroup R K) :
     (∏ w, IdeleGroup.ofCompletion R K w (w.ideleInfiniteCoord x)) *
@@ -309,7 +323,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable [NumberField K]
 
-/-- The finite coordinates of an idele are units of the valuation ring, that is, have norm `1`,
+/-- The finite coordinates of an idele are units of the valuation ring, that is, have norm $`1`,
 at all but finitely many places. -/
 theorem eventually_norm_ideleFiniteCoord_eq_one (x : IdeleGroup (𝓞 K) K) :
     ∀ᶠ v : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
@@ -329,7 +343,7 @@ theorem hasFiniteMulSupport_norm_ideleFiniteCoord (x : IdeleGroup (𝓞 K) K) :
 /-! ### The idele norm -/
 
 /-- The product of the normalized local absolute values of the coordinates of an idele, as a real
-number; `coe_ideleNorm` states this formula for the bundled `ideleNorm`. -/
+number; {forward}`coe_ideleNorm` states this formula for the bundled {forward}`ideleNorm`. -/
 private def ideleNormAux (x : IdeleGroup (𝓞 K) K) : ℝ :=
   (∏ w, completionNormalizedAbsValue w (w.ideleInfiniteCoord x)) *
     ∏ᶠ v : HeightOneSpectrum (𝓞 K), ‖(v.ideleFiniteCoord x : v.adicCompletion K)‖
@@ -345,10 +359,10 @@ private lemma ideleNormAux_mul (x y : IdeleGroup (𝓞 K) K) :
     (hasFiniteMulSupport_norm_ideleFiniteCoord y)]
   ring
 
-/-- **The idele norm** of a number field: the product over all places of the normalized local
+/-- *The idele norm* of a number field: the product over all places of the normalized local
 absolute values of the coordinates of an idele, a positive real number.  At a real place the local
 factor is the absolute value, at a complex place its square, and at a finite place the norm of the
-`v`-adic completion, which is `1` at almost every place. -/
+$`v`-adic completion, which is $`1` at almost every place. -/
 def ideleNorm : IdeleGroup (𝓞 K) K →* ℝ≥0ˣ :=
   MonoidHom.toHomUnits
     { toFun x := (ideleNormAux x).toNNReal
@@ -362,7 +376,7 @@ theorem coe_ideleNorm (x : IdeleGroup (𝓞 K) K) :
         ∏ᶠ v : HeightOneSpectrum (𝓞 K), ‖(v.ideleFiniteCoord x : v.adicCompletion K)‖ :=
   Real.coe_toNNReal _ (ideleNormAux_nonneg x)
 
-/-- With infinite component `1`, the idele norm equals the norm of the underlying finite adele. -/
+/-- With infinite component $`1`, the idele norm equals the norm of the underlying finite adele. -/
 theorem coe_ideleNorm_ofFiniteIdele (y : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     ((ideleNorm (IdeleGroup.ofFiniteIdele (𝓞 K) K y) : ℝ≥0) : ℝ) =
       ‖(y : FiniteAdeleRing (𝓞 K) K)‖ := by
@@ -383,8 +397,8 @@ theorem ideleNorm_ofFiniteIdele_eq_one_of_mem_integralUnits {y : (FiniteAdeleRin
     Valued.toNormedField.norm_eq_one_iff.mpr (FiniteAdeleRing.mem_integralUnits_iff.mp hy v)
   simp only [hv, finprod_one, Units.val_one, NNReal.coe_one]
 
-/-- The idele norm is the mixed norm `|N_{K ⊗ ℝ/ℝ}(z_∞)|` of the infinite part, read in the mixed
-space, times the product of the norms of the finite coordinates. -/
+/-- The idele norm is the mixed norm $`|N_{K \otimes \mathbb{R}/\mathbb{R}}(z_{\infty})|` of the
+infinite part, read in the mixed space, times the product of the norms of the finite coordinates. -/
 theorem coe_ideleNorm_eq_mixedEmbedding_norm_mul (z : IdeleGroup (𝓞 K) K) :
     ((ideleNorm z : ℝ≥0) : ℝ) =
       mixedEmbedding.norm (InfiniteAdeleRing.ringEquiv_mixedSpace K (z : AdeleRing (𝓞 K) K).1) *
@@ -408,7 +422,7 @@ theorem mixedEmbedding_norm_eq_ideleNorm {z : IdeleGroup (𝓞 K) K}
     rw [HeightOneSpectrum.coe_ideleFiniteCoord, FinitePlace.norm_def, hv, map_one, NNReal.coe_one]
   rw [coe_ideleNorm_eq_mixedEmbedding_norm_mul, finprod_congr hfin, finprod_one, mul_one]
 
-/-- The idele `2_∞` has idele norm `|2_∞|_𝔸 = 2 ^ [K : ℚ]`. -/
+/-- The idele $`2_{\infty}` has idele norm $`|2_{\infty}|_{\mathbb{A}} = 2^{[K : \mathbb{Q}]}`. -/
 theorem coe_ideleNorm_twoInf :
     ((ideleNorm (twoInf K) : ℝ≥0) : ℝ) = (2 : ℝ) ^ Module.finrank ℚ K := by
   have h2 : Algebra.norm ℚ (2 : K) = 2 ^ Module.finrank ℚ K := by
@@ -419,12 +433,13 @@ theorem coe_ideleNorm_twoInf :
     ← zpow_one (twoInf K), coe_twoInf_zpow, ← InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp]
   simp [mixedEmbedding.norm_eq_norm, h2]
 
-/-- The integral powers of `2_∞` have idele norm `|2_∞ ^ k|_𝔸 = (2 ^ [K : ℚ]) ^ k`. -/
+/-- The integral powers of $`2_{\infty}` have idele norm
+$`|2_{\infty}^k|_{\mathbb{A}} = (2^{[K : \mathbb{Q}]})^k`. -/
 theorem coe_ideleNorm_twoInf_zpow (k : ℤ) :
     ((ideleNorm (twoInf K ^ k) : ℝ≥0) : ℝ) = ((2 : ℝ) ^ Module.finrank ℚ K) ^ k := by
   simp only [map_zpow, Units.val_zpow_eq_zpow_val, NNReal.coe_zpow, coe_ideleNorm_twoInf]
 
-/-- **The product formula on ideles**: the idele norm of a principal idele is `1`. -/
+/-- *The product formula on ideles*: the idele norm of a principal idele is $`1`. -/
 @[simp]
 theorem ideleNorm_unitEmbedding (x : Kˣ) : ideleNorm (IdeleGroup.unitEmbedding (𝓞 K) K x) = 1 := by
   have hfin (v : HeightOneSpectrum (𝓞 K)) :
@@ -464,8 +479,8 @@ theorem ideleNorm_principal_mul (γ : IdeleGroup.principalSubgroup (𝓞 K) K)
 theorem coe_ideleNorm_pos (b : IdeleGroup (𝓞 K) K) : 0 < ((ideleNorm b : ℝ≥0) : ℝ) :=
   NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr (ideleNorm b).ne_zero)
 
-/-- On an idele concentrated at one finite place `v`, the idele norm is the norm of the `v`-adic
-coordinate. -/
+/-- On an idele concentrated at one finite place {lean}`v`, the idele norm is the norm of the
+{lean}`v`-adic coordinate. -/
 @[simp]
 theorem coe_ideleNorm_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
     (u : (v.adicCompletion K)ˣ) :
@@ -475,8 +490,8 @@ theorem coe_ideleNorm_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
     simp [v'.ideleFiniteCoord_ofAdicCompletion_of_ne hv']]
   simp
 
-/-- An idele concentrated at one finite place `v`, with a uniformizer of `K_v` as `v`-adic
-coordinate, has idele norm `N(v)⁻¹`. -/
+/-- An idele concentrated at one finite place {lean}`v`, with a uniformizer of $`K_v` as
+{lean}`v`-adic coordinate, has idele norm $`N(v)^{-1}`. -/
 theorem coe_ideleNorm_ofAdicCompletion_of_valued_eq_exp_neg_one (v : HeightOneSpectrum (𝓞 K))
     {u : (v.adicCompletion K)ˣ} (hu : Valued.v (u : v.adicCompletion K) = WithZero.exp (-1)) :
     ((ideleNorm (IdeleGroup.ofAdicCompletion (𝓞 K) K v u) : ℝ≥0) : ℝ) =
@@ -484,8 +499,8 @@ theorem coe_ideleNorm_ofAdicCompletion_of_valued_eq_exp_neg_one (v : HeightOneSp
   rw [coe_ideleNorm_ofAdicCompletion, FinitePlace.norm_adicCompletion_eq_absNorm_zpow v u.ne_zero,
     hu, WithZero.log_exp, zpow_neg_one]
 
-/-- On an idele concentrated at one infinite place `w`, the idele norm is the normalized absolute
-value of the `w`-coordinate. -/
+/-- On an idele concentrated at one infinite place {lean}`w`, the idele norm is the normalized
+absolute value of the {lean}`w`-coordinate. -/
 @[simp]
 theorem coe_ideleNorm_ofCompletion (w : InfinitePlace K) (u : w.Completionˣ) :
     ((ideleNorm (IdeleGroup.ofCompletion (𝓞 K) K w u) : ℝ≥0) : ℝ) =
@@ -497,20 +512,21 @@ theorem coe_ideleNorm_ofCompletion (w : InfinitePlace K) (u : w.Completionˣ) :
 /-! ### The section at one infinite place -/
 
 variable (K) in
-/-- The continuous section of the idele norm at the infinite place `w`: the idele whose
-`w`-coordinate is the positive real number `t ^ (1 / m_w)` and whose other coordinates are `1`. -/
+/-- The continuous section of the idele norm at the infinite place {lean}`w`: the idele whose
+{lean}`w`-coordinate is the positive real number $`t^{1 / m_w}` and whose other coordinates are
+$`1`. -/
 def ideleNormSection (w : InfinitePlace K) : ℝ≥0ˣ →ₜ* IdeleGroup (𝓞 K) K where
   toMonoidHom := (IdeleGroup.ofCompletion (𝓞 K) K w).comp (completionNormSection w)
   continuous_toFun :=
     (IdeleGroup.continuous_ofCompletion (𝓞 K) K w).comp (completionNormSection w).continuous
 
-/-- The section of the idele norm at `w` is concentrated at `w`, with coordinate
-`completionNormSection w t`. -/
+/-- The section of the idele norm at {lean}`w` is concentrated at {lean}`w`, with coordinate
+{lean}`completionNormSection w t`. -/
 theorem ideleNormSection_apply (w : InfinitePlace K) (t : ℝ≥0ˣ) :
     ideleNormSection K w t = IdeleGroup.ofCompletion (𝓞 K) K w (completionNormSection w t) :=
   (rfl)
 
-/-- **The section is right inverse to the idele norm.** -/
+/-- *The section is right inverse to the idele norm.* -/
 @[simp]
 theorem ideleNorm_ideleNormSection (w : InfinitePlace K) (t : ℝ≥0ˣ) :
     ideleNorm (ideleNormSection K w t) = t :=
@@ -519,9 +535,9 @@ theorem ideleNorm_ideleNormSection (w : InfinitePlace K) (t : ℝ≥0ˣ) :
       completionNormalizedAbsValue_completionNormSection]
 
 open scoped NumberField.AdeleRing in
-/-- For positive reals `t w` indexed by the infinite places of a totally complex field there is
-an idele with squared absolute value `t w` at each infinite place `w`, finite part `1` and idele
-norm `∏ w, t w`. -/
+/-- For positive reals $`t(w)` indexed by the infinite places of a totally complex field there is
+an idele with squared absolute value $`t(w)` at each infinite place $`w`, finite part $`1` and idele
+norm {lean}`∏ w, t w`. -/
 theorem exists_idele_norm_ideleInfiniteCoord_sq_eq
     [IsTotallyComplex K] {t : InfinitePlace K → ℝ} (ht : ∀ w, 0 < t w) :
     ∃ δ : IdeleGroup (𝓞 K) K,
@@ -544,7 +560,7 @@ theorem exists_idele_norm_ideleInfiniteCoord_sq_eq
 /-! ### Continuity and surjectivity -/
 
 /-- An idele whose finite coordinates, and those of its inverse, are all integral has finite
-coordinates of norm `1`. -/
+coordinates of norm $`1`. -/
 private lemma norm_ideleFiniteCoord_eq_one_of_mem_integralAdeles {u : IdeleGroup (𝓞 K) K}
     (hu : (u : AdeleRing (𝓞 K) K).2 ∈ FiniteAdeleRing.integralAdeles (𝓞 K) K)
     (hu' : ((u⁻¹ : IdeleGroup (𝓞 K) K) : AdeleRing (𝓞 K) K).2 ∈
@@ -568,8 +584,8 @@ private lemma norm_ideleFiniteCoord_eq_one_of_mem_integralAdeles {u : IdeleGroup
     norm_nonneg (v.ideleFiniteCoord u⁻¹ : v.adicCompletion K)]
 
 /-- The idele norm is locally the product of the infinite factors, up to a constant: the ideles
-whose finite coordinates are units of the valuation rings form an open neighbourhood of `1` on
-which every finite factor is `1`. -/
+whose finite coordinates are units of the valuation rings form an open neighbourhood of $`1` on
+which every finite factor is $`1`. -/
 private lemma continuous_ideleNormAux : Continuous (ideleNormAux (K := K)) := by
   let W : Set (AdeleRing (𝓞 K) K) := {a | a.2 ∈ FiniteAdeleRing.integralAdeles (𝓞 K) K}
   have hW : IsOpen W := (FiniteAdeleRing.isOpen_integralAdeles (𝓞 K) K).preimage continuous_snd
@@ -606,7 +622,8 @@ theorem continuous_ideleNorm : Continuous (ideleNorm (K := K)) :=
   (MonoidHom.continuous_iff_continuous_val _).2 <|
     continuous_real_toNNReal.comp continuous_ideleNormAux
 
-/-- The real-valued idele norm `b ↦ ((ideleNorm b : ℝ≥0) : ℝ)` is continuous. -/
+/-- The real-valued idele norm {lean}`fun b : IdeleGroup (𝓞 K) K ↦ ((ideleNorm b : ℝ≥0) : ℝ)` is
+continuous. -/
 theorem continuous_coe_ideleNorm :
     Continuous (fun b : IdeleGroup (𝓞 K) K ↦ ((ideleNorm b : ℝ≥0) : ℝ)) :=
   NNReal.continuous_coe.comp (Units.continuous_val.comp continuous_ideleNorm)

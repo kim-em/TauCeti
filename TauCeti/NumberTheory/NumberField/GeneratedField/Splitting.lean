@@ -13,17 +13,20 @@ public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 import TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Basic
 
+set_option doc.verso true
+
 /-!
 # Complete splitting after adjoining an integral generator
 
-Outside the primes dividing the index of the generated order and those ramifying in `K(x)`,
-a prime already splitting completely in `K` splits completely in `K(x)` if every reduction
-of `x` is fixed by Frobenius.
+Outside the primes dividing the index of the generated order and those ramifying in $`K(x)`,
+a prime already splitting completely in $`K` splits completely in $`K(x)` if every reduction
+of $`x` is fixed by Frobenius.
 
 ## Provenance
 
-The finite-index argument follows Cox, Exercise 11.21 and equation (11.30), as formalized
-by Xiangmiao Yin in [XYin](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L132-L199).
+The finite-index argument follows Cox, Exercise 11.21 and equation (11.30), as formalized by
+Xiangmiao Yin in
+[XYin](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/Theorem11_1/Main.lean#L132-L199).
 -/
 
 public section

@@ -19,85 +19,99 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FiniteIndexIdeal
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.FiniteProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Haar measures on the adeles and the idele norm as a Haar character
 
-Let `K` be a number field with `r₂` complex places. This file fixes the normalized additive Haar
-measures of the adelic rings of `K` and computes how multiplication by an idele scales them. A
-unit `x` scales images by its Haar character, `μ (x • s) = distribHaarChar _ x * μ s`, and so
-pushes `μ` forward to `(distribHaarChar _ x)⁻¹ • μ`.
+Let $`K` be a number field with $`r_2` complex places. This file fixes the normalized additive Haar
+measures of the adelic rings of $`K` and computes how multiplication by an idele scales them. A unit
+$`x` scales images by its Haar character,
+$`\mu(x \cdot s) = \operatorname{distribHaarChar}(x) \cdot \mu(s)`, and so pushes $`\mu` forward to
+$`\operatorname{distribHaarChar}(x)^{-1} \cdot \mu`.
 
-* **The finite adeles.** `μ_f` is the additive Haar measure on `𝔸_{K,f}` giving the integral
-  adeles `∏_v 𝒪_v` mass `1`. It is the restricted product of the local Haar measures `μ_v` with
-  `μ_v(𝒪_v) = 1` (`TauCeti.GlobalNumberFields.finiteAdeleHaar_eq_restrictedAddHaar`). A finite
-  idele `a` has Haar character `∏ᶠ_v ‖a_v‖`, so multiplication by `a` pushes `μ_f` forward to
-  `(∏ᶠ_v ‖a_v‖)⁻¹ • μ_f`. These are the general results of
-  `TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Haar.lean`, specialized to `𝓞 K`. The adelic
-  ideal `t Ô` of a finite idele `t` therefore has volume the Haar character of `t`; an integral
-  ideal `N` has `μ_f(N Ô) = N(N)⁻¹`, since `N Ô` has index `[𝓞 K : N]` in `Ô`, and with
-  Mathlib's `N(𝔇) = |d_K|` the inverse different gives `μ_f(𝔇⁻¹ Ô) = |d_K|`.
-* **The infinite adeles.** `μ_∞` on `K_∞ = ∏_{w | ∞} K_w` is `2^{r₂}` times the transport of the
-  volume of the Minkowski space `ℝ^{r₁} × ℂ^{r₂}`; it is Lebesgue measure at the real places and
-  twice Lebesgue measure at the complex places. A unit `x` of `K_∞` has Haar character
-  `∏_w ‖x_w‖^{m_w}`, the multiplicity `m_w` being `2` at complex places.
-* **The adeles.** `μ_𝔸 = μ_∞ × μ_f` on `𝔸_K = K_∞ × 𝔸_{K,f}`.
-* **The idele norm is the Haar character.** For an idele `x`, the Haar character of `x` on the
-  additive group of `𝔸_K` is the idele norm `‖x‖`, so multiplication by `x` pushes `μ_𝔸` forward to
-  `‖x‖⁻¹ • μ_𝔸`. Its kernel is the norm-one subgroup, and by the product formula every principal
-  idele preserves `μ_𝔸`.
+* *The finite adeles.* $`\mu_f` is the additive Haar measure on $`\mathbb{A}_{K,f}` giving the
+  integral adeles $`\prod_v \mathcal{O}_v` mass $`1`. It is the restricted product of the local Haar
+  measures $`\mu_v` with $`\mu_v(\mathcal{O}_v) = 1`
+  ({forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_eq_restrictedAddHaar`). A finite idele $`a`
+  has Haar character $`\prod_v \|a_v\|`, so multiplication by $`a` pushes $`\mu_f` forward to
+  $`\left(\prod_v \|a_v\|\right)^{-1} \cdot \mu_f`. These are the general results of
+  {module}`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar`, specialized to $`\mathcal{O} K`.
+  The adelic ideal $`t \hat{O}` of a finite idele $`t` therefore has volume the Haar character of
+  $`t`; an integral ideal $`N` has $`\mu_f(N \hat{O}) = N(N)^{-1}`, since $`N \hat{O}` has index
+  $`[\mathcal{O} K : N]` in {forward_lean}`Ô`, and with Mathlib's $`N(\mathfrak{D}) = |d_K|` the
+  inverse different gives $`\mu_f(\mathfrak{D}^{-1} \hat{O}) = |d_K|`.
+* *The infinite adeles.* $`\mu_{\infty}` on $`K_{\infty} = \prod_{w | \infty} K_w` is $`2^{r_2}`
+  times the transport of the volume of the Minkowski space
+  $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`; it is Lebesgue measure at the real places and twice
+  Lebesgue measure at the complex places. A unit $`x` of $`K_{\infty}` has Haar character
+  $`\prod_w \|x_w\|^{m_w}`, the multiplicity $`m_w` being $`2` at complex places.
+* *The adeles.* $`\mu_{\mathbb{A}} = \mu_{\infty} \times \mu_f` on
+  $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_{K,f}`.
+* *The idele norm is the Haar character.* For an idele $`x`, the Haar character of $`x` on the
+  additive group of $`\mathbb{A}_K` is the idele norm $`\|x\|`, so multiplication by $`x` pushes
+  $`\mu_{\mathbb{A}}` forward to $`\|x\|^{-1} \cdot \mu_{\mathbb{A}}`. Its kernel is the norm-one
+  subgroup, and by the product formula every principal idele preserves $`\mu_{\mathbb{A}}`.
 
 The Haar characters do not depend on the normalizations; those enter only in the descriptions of
-`μ_f` and `μ_∞`.
+$`\mu_f` and $`\mu_{\infty}`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.finiteAdeleHaar`, `TauCeti.GlobalNumberFields.infiniteAdeleHaar`,
-  `TauCeti.GlobalNumberFields.adeleHaar`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar`,
+  {forward}`TauCeti.GlobalNumberFields.infiniteAdeleHaar`,
+  {forward}`TauCeti.GlobalNumberFields.adeleHaar`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleHaar_integralAdeles`,
-  `TauCeti.GlobalNumberFields.finiteAdeleHaar_eq_restrictedAddHaar`.
-* `TauCeti.GlobalNumberFields.finiteAdeleHaar_finiteAdelicIdeal`: the volume of the adelic ideal
-  `t Ô` is the Haar character of the finite idele `t`.
-* `TauCeti.GlobalNumberFields.finiteAdeleHaar_finiteAdelicIdeal_mk0`,
-  `TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal_dual_one`:
-  `μ_f(N Ô) = N(N)⁻¹` for a nonzero integral ideal `N`, and `μ_f(𝔇⁻¹ Ô) = |d_K|` for the inverse
-  different `𝔇⁻¹`.
-* `TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal`: `μ_f(I Ô) = N(I)⁻¹` for
-  every nonzero fractional ideal `I`.
-* `TauCeti.GlobalNumberFields.coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm`: the Haar
-  character of a finite idele `t`, its idele norm, is `N(t)⁻¹` for the fractional ideal of `t`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleHaar_eq_map_pi`: `μ_∞` is the product of `dx` at the
-  real places and `2 dx dy` at the complex places.
-* `TauCeti.GlobalNumberFields.infiniteAdeleHaar_apply`, `TauCeti.GlobalNumberFields.adeleHaar_prod`:
-  evaluation of the infinite and full adelic measures.
-* `TauCeti.GlobalNumberFields.map_infiniteAdeleHaar`: `μ_∞` transported to `ℝ^{r₁} × ℂ^{r₂}` is
-  `2 ^ r₂` times its volume.
-* `TauCeti.GlobalNumberFields.distribHaarChar_finiteAdeleRing`: main's
-  `IsDedekindDomain.FiniteAdeleRing.distribHaarChar_eq_finprod`, with the local factors written as
-  norms.
-* `TauCeti.GlobalNumberFields.distribHaarChar_infiniteAdeleRing`, from the local characters
-  `NumberField.InfinitePlace.distribHaarChar_completion`.
-* `TauCeti.GlobalNumberFields.distribHaarChar_adeleRing_eq_mul`: the Haar character of `𝔸_K`
-  is the product of those of `K_∞` and `𝔸_{K,f}`.
-* `TauCeti.GlobalNumberFields.distribHaarChar_adeleRing`: the idele norm is the Haar character of
-  `𝔸_K`.
-* `TauCeti.GlobalNumberFields.map_adeleHaar_mul`,
-  `TauCeti.GlobalNumberFields.distribHaarChar_adeleRing_eq_one_iff`,
-  `TauCeti.GlobalNumberFields.map_adeleHaar_mul_eq_self_iff`,
-  `TauCeti.GlobalNumberFields.map_adeleHaar_mul_unitEmbedding`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_integralAdeles`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_eq_restrictedAddHaar`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_finiteAdelicIdeal`: the volume of the adelic
+  ideal $`t \hat{O}` is the Haar character of the finite idele $`t`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_finiteAdelicIdeal_mk0`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal_dual_one`:
+  $`\mu_f(N \hat{O}) = N(N)^{-1}` for a nonzero integral ideal $`N`, and
+  $`\mu_f(\mathfrak{D}^{-1} \hat{O}) = |d_K|` for the inverse different $`\mathfrak{D}^{-1}`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal`:
+  $`\mu_f(I \hat{O}) = N(I)^{-1}` for every nonzero fractional ideal $`I`.
+* {forward}`TauCeti.GlobalNumberFields.coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm`: the Haar
+  character of a finite idele $`t`, its idele norm, is $`N(t)^{-1}` for the fractional ideal of
+  $`t`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleHaar_eq_map_pi`: $`\mu_{\infty}` is the product
+  of $`dx` at the real places and $`2\,dx\,dy` at the complex places.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleHaar_apply`,
+  {forward}`TauCeti.GlobalNumberFields.adeleHaar_prod`: evaluation of the infinite and full adelic
+  measures.
+* {forward}`TauCeti.GlobalNumberFields.map_infiniteAdeleHaar`: $`\mu_{\infty}` transported to
+  $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` is $`2^r_2` times its volume.
+* {forward}`TauCeti.GlobalNumberFields.distribHaarChar_finiteAdeleRing`: main's
+  {name}`IsDedekindDomain.FiniteAdeleRing.distribHaarChar_eq_finprod`, with the local factors
+  written as norms.
+* {forward}`TauCeti.GlobalNumberFields.distribHaarChar_infiniteAdeleRing`, from the local characters
+  {name}`NumberField.InfinitePlace.distribHaarChar_completion`.
+* {forward}`TauCeti.GlobalNumberFields.distribHaarChar_adeleRing_eq_mul`: the Haar character of
+  $`\mathbb{A}_K` is the product of those of $`K_{\infty}` and $`\mathbb{A}_{K,f}`.
+* {forward}`TauCeti.GlobalNumberFields.distribHaarChar_adeleRing`: the idele norm is the Haar
+  character of $`\mathbb{A}_K`.
+* {forward}`TauCeti.GlobalNumberFields.map_adeleHaar_mul`,
+  {forward}`TauCeti.GlobalNumberFields.distribHaarChar_adeleRing_eq_one_iff`,
+  {forward}`TauCeti.GlobalNumberFields.map_adeleHaar_mul_eq_self_iff`,
+  {forward}`TauCeti.GlobalNumberFields.map_adeleHaar_mul_unitEmbedding`.
 
 ## References
 
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. I,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. I,
   2nd ed., §3.5, pp. 186–189 (the modulus of an automorphism, and restricted Haar products).
-* A. V. Sutherland, *Number Theory I*, MIT 18.785 lecture notes, Lecture 23, §23.3, p. 6.
-* The FLT project (`ImperialCollegeLondon/FLT`, Apache 2.0) computes Haar characters on adele
-  rings in `FLT/HaarMeasure/HaarChar/FiniteAdeleRing.lean` (by Kevin Buzzard, Bryan Wang Peng Jun
-  and Pietro Monticone) and `FLT/HaarMeasure/HaarChar/AdeleRing.lean` (by Kevin Buzzard, Bryan Wang
-  Peng Jun, Salvatore Mercuri, Pietro Monticone and Ruben Van de Velde).
+* A. V. Sutherland, _Number Theory I_, MIT 18.785 lecture notes, Lecture 23, §23.3, p. 6.
+* The FLT project ([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), Apache
+  2.0) computes Haar characters on adele rings in
+  [FLT/HaarMeasure/HaarChar/FiniteAdeleRing.lean](https://github.com/ImperialCollegeLondon/FLT/blob/main/FLT/HaarMeasure/HaarChar/FiniteAdeleRing.lean)
+  (by Kevin Buzzard, Bryan Wang Peng Jun and Pietro Monticone) and
+  [FLT/HaarMeasure/HaarChar/AdeleRing.lean](https://github.com/ImperialCollegeLondon/FLT/blob/main/FLT/HaarMeasure/HaarChar/AdeleRing.lean)
+  (by Kevin Buzzard, Bryan Wang Peng Jun, Salvatore Mercuri, Pietro Monticone and Ruben Van de
+  Velde).
 -/
 
 public section
@@ -114,8 +128,8 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### The finite adeles -/
 
-/-- **The normalized Haar measure on the finite adeles**: the additive Haar measure on `𝔸_{K,f}`
-giving the integral adeles `∏_v 𝒪_v` mass `1`. -/
+/-- *The normalized Haar measure on the finite adeles*: the additive Haar measure on
+$`\mathbb{A}_{K,f}` giving the integral adeles $`\prod_v \mathcal{O}_v` mass $`1`. -/
 def finiteAdeleHaar : Measure (FiniteAdeleRing (𝓞 K) K) :=
   addHaarMeasure (FiniteAdeleRing.integralAdelesPositiveCompacts (𝓞 K) K)
 
@@ -131,7 +145,7 @@ instance regular_finiteAdeleHaar : (finiteAdeleHaar K).Regular := by
   rw [finiteAdeleHaar_def]
   infer_instance
 
-/-- The integral adeles have mass `1` for `finiteAdeleHaar`. -/
+/-- The integral adeles have mass $`1` for {name}`finiteAdeleHaar`. -/
 @[simp]
 theorem finiteAdeleHaar_integralAdeles :
     finiteAdeleHaar K (FiniteAdeleRing.integralAdeles (𝓞 K) K) = 1 :=
@@ -152,15 +166,17 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 K) K
 local notation "𝔇⁻¹" => Units.mk0 (FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K))
   (FractionalIdeal.dual_ne_zero ℤ ℚ one_ne_zero)
 
-/-- The normalized Haar measure of `t Ô` is the Haar character of the finite idele `t`. -/
+/-- The normalized Haar measure of $`t \hat{O}` is the Haar character of the finite idele {lean}`t`.
+-/
 theorem finiteAdeleHaar_finiteAdelicIdeal (t : 𝔸fˣ) :
     finiteAdeleHaar K (finiteAdelicIdeal (toFractionalIdeal t)) = distribHaarChar 𝔸f t := by
   have h : (fun x : 𝔸f ↦ (t : 𝔸f) * x) = (t • ·) := funext fun x ↦ (Units.smul_def t x).symm
   rw [t.coe_finiteAdelicIdeal_eq_image rfl, h, Set.image_smul, ← distribHaarChar_mul,
     finiteAdeleHaar_integralAdeles, mul_one]
 
-/-- **The normalized volume of an integral adelic ideal**: for a nonzero ideal `N` of `𝓞 K`,
-`μ_f(N Ô) = N(N)⁻¹`, because `N Ô` has index `[𝓞 K : N]` in `Ô`. -/
+/-- *The normalized volume of an integral adelic ideal*: for a nonzero ideal {lean}`N` of
+{lean}`𝓞 K`, $`\mu_f(N \hat{O}) = N(N)^{-1}`, because $`N \hat{O}` has index $`[\mathcal{O} K : N]`
+in {forward_lean}`Ô`. -/
 theorem finiteAdeleHaar_finiteAdelicIdeal_mk0 {N : Ideal (𝓞 K)} (hN : N ≠ ⊥) :
     finiteAdeleHaar K
         (finiteAdelicIdeal (FractionalIdeal.mk0 K ⟨N, mem_nonZeroDivisors_of_ne_zero hN⟩)) =
@@ -171,9 +187,11 @@ theorem finiteAdeleHaar_finiteAdelicIdeal_mk0 {N : Ideal (𝓞 K)} (hN : N ≠ �
     ← Ideal.absNorm_apply] at h
   exact ENNReal.eq_inv_of_mul_eq_one_left (by rwa [mul_comm] at h)
 
-/-- **The volume of the adelic inverse different is the discriminant**: `μ_f(𝔇⁻¹ Ô) = |d_K|`.
-Indeed `𝔇 Ô` has volume `N(𝔇)⁻¹ = |d_K|⁻¹`, and `𝔇⁻¹ Ô` and `𝔇 Ô` are `d Ô` and `d⁻¹ Ô` for one
-finite idele `d`, whose volumes are inverse Haar characters. -/
+/-- *The volume of the adelic inverse different is the discriminant*:
+$`\mu_f(\mathfrak{D}^{-1} \hat{O}) = |d_K|`. Indeed $`\mathfrak{D} \hat{O}` has volume
+$`N(\mathfrak{D})^{-1} = |d_K|^{-1}`, and $`\mathfrak{D}^{-1} \hat{O}` and $`\mathfrak{D} \hat{O}`
+are $`d \hat{O}` and $`d^{-1} \hat{O}` for one finite idele $`d`, whose volumes are inverse Haar
+characters. -/
 theorem finiteAdeleHaar_real_finiteAdelicIdeal_dual_one :
     (finiteAdeleHaar K).real (finiteAdelicIdeal 𝔇⁻¹) = |(discr K : ℝ)| := by
   set D := differentIdeal ℤ (𝓞 K)
@@ -190,13 +208,13 @@ theorem finiteAdeleHaar_real_finiteAdelicIdeal_dual_one :
   rw [measureReal_def, ← hd, finiteAdeleHaar_finiteAdelicIdeal, h]
   simp [Nat.cast_natAbs]
 
-/-- `μ_f(t Ô)` is the Haar character of `t`, as a real number. -/
+/-- $`\mu_f(t \hat{O})` is the Haar character of {lean}`t`, as a real number. -/
 private theorem finiteAdeleHaar_real_finiteAdelicIdeal_toFractionalIdeal (t : 𝔸fˣ) :
     (finiteAdeleHaar K).real (finiteAdelicIdeal (toFractionalIdeal t)) =
       distribHaarChar 𝔸f t := by
   rw [measureReal_def, finiteAdeleHaar_finiteAdelicIdeal, ENNReal.coe_toReal]
 
-/-- `μ_f(I Ô) = N(I)⁻¹` for an integral ideal `I`. -/
+/-- $`\mu_f(I \hat{O}) = N(I)^{-1}` for an integral ideal {lean}`I`. -/
 private theorem finiteAdeleHaar_real_finiteAdelicIdeal_of_le_one
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} (hI : (I : FractionalIdeal (𝓞 K)⁰ K) ≤ 1) :
     (finiteAdeleHaar K).real (finiteAdelicIdeal I) =
@@ -210,8 +228,8 @@ private theorem finiteAdeleHaar_real_finiteAdelicIdeal_of_le_one
   rw [measureReal_def, hI', finiteAdeleHaar_finiteAdelicIdeal_mk0 hN0, FractionalIdeal.coe_mk0,
     FractionalIdeal.coeIdeal_absNorm, ENNReal.toReal_inv, ENNReal.toReal_natCast, Rat.cast_natCast]
 
-/-- **The normalized volume of an adelic ideal**: `μ_f(I Ô) = N(I)⁻¹` for every nonzero
-fractional ideal `I`, where `N(I)` is its absolute norm. -/
+/-- *The normalized volume of an adelic ideal*: $`\mu_f(I \hat{O}) = N(I)^{-1}` for every nonzero
+fractional ideal {lean}`I`, where $`N(I)` is its absolute norm. -/
 theorem finiteAdeleHaar_real_finiteAdelicIdeal (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     (finiteAdeleHaar K).real (finiteAdelicIdeal I) =
       ((FractionalIdeal.absNorm (I : FractionalIdeal (𝓞 K)⁰ K) : ℚ) : ℝ)⁻¹ := by
@@ -245,9 +263,10 @@ theorem finiteAdeleHaar_real_finiteAdelicIdeal (I : (FractionalIdeal (𝓞 K)⁰
   rw [h2] at h1
   exact mul_left_cancel₀ (inv_ne_zero hN) h1
 
-/-- **The idele norm of a finite idele is the inverse norm of its ideal.** Multiplication by a
-finite idele `t` scales additive Haar measure on the finite adeles by
-`|t| = ∏_v |t_v|_v = N(t)⁻¹`, where `N(t)` is the absolute norm of the fractional ideal of `t`. -/
+/-- *The idele norm of a finite idele is the inverse norm of its ideal.* Multiplication by a finite
+idele {lean}`t` scales additive Haar measure on the finite adeles by
+$`|t| = \prod_v |t_v|_v = N(t)^{-1}`, where $`N(t)` is the absolute norm of the fractional ideal of
+{lean}`t`. -/
 theorem coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm (t : 𝔸fˣ) :
     (distribHaarChar 𝔸f t : ℝ) =
       ((FractionalIdeal.absNorm (toFractionalIdeal t : FractionalIdeal (𝓞 K)⁰ K) : ℚ) : ℝ)⁻¹ := by
@@ -256,17 +275,18 @@ theorem coe_distribHaarChar_finiteAdeleRing_eq_inv_absNorm (t : 𝔸fˣ) :
 
 end AdelicIdeal
 
-/-- An additive Haar measure on `𝔸_{K,f}` giving the integral adeles mass `1` is
-`finiteAdeleHaar`. -/
+/-- An additive Haar measure on $`\mathbb{A}_{K,f}` giving the integral adeles mass $`1` is
+{name}`finiteAdeleHaar`. -/
 theorem eq_finiteAdeleHaar {μ : Measure (FiniteAdeleRing (𝓞 K) K)} [μ.IsAddHaarMeasure]
     (hμ : μ (FiniteAdeleRing.integralAdeles (𝓞 K) K) = 1) : μ = finiteAdeleHaar K :=
   ((addHaarMeasure_eq_iff (FiniteAdeleRing.integralAdelesPositiveCompacts (𝓞 K) K) μ).2
     (by rwa [FiniteAdeleRing.coe_integralAdelesPositiveCompacts])).symm
 
-/-- **`finiteAdeleHaar` is a restricted product of local Haar measures**: it is the restricted
-product of the normalized additive Haar measures `μ_v` on the local fields `K_v`, those with
-`μ_v(𝒪_v) = 1` (`TauCeti.existsUnique_isAddHaarMeasure_measure_integer_eq_one`). This is
-`IsDedekindDomain.FiniteAdeleRing.addHaarMeasure_eq_restrictedAddHaar` for these measures. -/
+/-- *{name}`finiteAdeleHaar` is a restricted product of local Haar measures*: it is the restricted
+product of the normalized additive Haar measures $`\mu_v` on the local fields $`K_v`, those with
+$`\mu_v(\mathcal{O}_v) = 1` ({name}`TauCeti.existsUnique_isAddHaarMeasure_measure_integer_eq_one`).
+This is {name}`IsDedekindDomain.FiniteAdeleRing.addHaarMeasure_eq_restrictedAddHaar` for these
+measures. -/
 theorem finiteAdeleHaar_eq_restrictedAddHaar :
     finiteAdeleHaar K =
       restrictedAddHaar (G := fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K)
@@ -276,11 +296,11 @@ theorem finiteAdeleHaar_eq_restrictedAddHaar :
   FiniteAdeleRing.addHaarMeasure_eq_restrictedAddHaar (𝓞 K) K _
     (fun v ↦ v.localAddHaar_adicCompletionIntegers)
 
-/-- **The Haar character of a finite idele**, in terms of the norms of the local fields: a finite
-idele `a` scales Haar measure on `𝔸_{K,f}` by `∏ᶠ_v ‖a_v‖`. This is
-`IsDedekindDomain.FiniteAdeleRing.distribHaarChar_eq_finprod`, whose local factors `|a_v|_v` are
-the norms `‖a_v‖`
-(`IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_adicCompletion_eq_nnnorm`).
+/-- *The Haar character of a finite idele*, in terms of the norms of the local fields: a finite
+idele {lean}`a` scales Haar measure on $`\mathbb{A}_{K,f}` by $`\prod_v \|a_v\|`. This is
+{name}`IsDedekindDomain.FiniteAdeleRing.distribHaarChar_eq_finprod`, whose local factors $`|a_v|_v`
+are the norms $`\|a_v\|`
+({name}`IsDedekindDomain.HeightOneSpectrum.normalizedAbsoluteValue_adicCompletion_eq_nnnorm`).
 -/
 theorem distribHaarChar_finiteAdeleRing (a : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     distribHaarChar (FiniteAdeleRing (𝓞 K) K) a =
@@ -290,8 +310,8 @@ theorem distribHaarChar_finiteAdeleRing (a : (FiniteAdeleRing (𝓞 K) K)ˣ) :
 
 /-! ### The infinite adeles -/
 
-/-- **The Haar character of the infinite adeles.** A unit `x` of `K_∞` scales Haar measure by
-`∏_w ‖x_w‖ ^ m_w`. -/
+/-- *The Haar character of the infinite adeles.* A unit {lean}`x` of $`K_{\infty}` scales Haar
+measure by $`\prod_w \|x_w\|^{m_w}`. -/
 @[simp]
 theorem distribHaarChar_infiniteAdeleRing (x : (InfiniteAdeleRing K)ˣ) :
     distribHaarChar (InfiniteAdeleRing K) x =
@@ -311,11 +331,11 @@ theorem distribHaarChar_infiniteAdeleRing (x : (InfiniteAdeleRing K)ˣ) :
   rfl
 
 open scoped Classical in
-/-- **The normalized Haar measure on the infinite adeles**: `2 ^ r₂` times the transport of the
-volume of the Minkowski space `ℝ^{r₁} × ℂ^{r₂}`, that is, Lebesgue measure at the real places and
-twice Lebesgue measure at the complex places. The transport along
-`NumberField.InfiniteAdeleRing.continuousAddEquivMixedSpace` is an additive Haar measure by
-Mathlib's `ContinuousAddEquiv.isAddHaarMeasure_map`. -/
+/-- *The normalized Haar measure on the infinite adeles*: $`2^r_2` times the transport of the volume
+of the Minkowski space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, that is, Lebesgue measure at the
+real places and twice Lebesgue measure at the complex places. The transport along
+{name}`NumberField.InfiniteAdeleRing.continuousAddEquivMixedSpace` is an additive Haar measure by
+Mathlib's {name}`ContinuousAddEquiv.isAddHaarMeasure_map`. -/
 def infiniteAdeleHaar : Measure (InfiniteAdeleRing K) :=
   (2 : ℝ≥0∞) ^ InfinitePlace.nrComplexPlaces K •
     (volume : Measure (mixedEmbedding.mixedSpace K)).map
@@ -329,11 +349,13 @@ theorem infiniteAdeleHaar_def :
   (rfl)
 
 open scoped Classical in
-/-- **`μ_∞` is a product of local measures**: transported to the mixed space `ℝ^{r₁} × ℂ^{r₂}`, it
-is the product of Lebesgue measure `dx` at the real places and of `2 dx dy` at the complex places.
-These are the self-dual measures of the standard archimedean characters
-(`Real.fourierIntegral_fourierIntegral_fourierChar`,
-`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`). -/
+/-- *$`\mu_{\infty}` is a product of local measures*: transported to the mixed space
+$`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, it is the product of Lebesgue measure $`dx` at the real
+places and of $`2\,dx\,dy` at the complex places. These are the self-dual measures of the standard
+archimedean characters
+({name (scope := "TauCeti.Analysis.Fourier.Archimedean.SelfDual")}`Real.fourierIntegral_fourierIntegral_fourierChar`,
+{name (scope := "TauCeti.Analysis.Fourier.Archimedean.SelfDual")}`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`).
+-/
 theorem infiniteAdeleHaar_eq_map_pi :
     infiniteAdeleHaar K =
       ((Measure.pi fun _ : {w : InfinitePlace K // w.IsReal} ↦ (volume : Measure ℝ)).prod
@@ -351,7 +373,7 @@ theorem infiniteAdeleHaar_eq_map_pi :
   exact (InfiniteAdeleRing.continuousAddEquivMixedSpace K).symm.continuous.aemeasurable
 
 open scoped Classical in
-/-- `infiniteAdeleHaar` evaluated on a set: `2 ^ r₂` times the volume of its image in the
+/-- {name}`infiniteAdeleHaar` evaluated on a set: $`2^r_2` times the volume of its image in the
 Minkowski space. -/
 theorem infiniteAdeleHaar_apply (s : Set (InfiniteAdeleRing K)) :
     infiniteAdeleHaar K s = 2 ^ InfinitePlace.nrComplexPlaces K *
@@ -363,7 +385,8 @@ theorem infiniteAdeleHaar_apply (s : Set (InfiniteAdeleRing K)) :
     ((InfiniteAdeleRing.continuousAddEquivMixedSpace K).toHomeomorph.image_eq_preimage_symm s).symm
 
 open scoped Classical in
-/-- `μ_∞` transported to the Minkowski space `ℝ^{r₁} × ℂ^{r₂}` is `2 ^ r₂` times its volume. -/
+/-- $`\mu_{\infty}` transported to the Minkowski space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`
+is $`2^r_2` times its volume. -/
 theorem map_infiniteAdeleHaar :
     (infiniteAdeleHaar K).map (InfiniteAdeleRing.continuousAddEquivMixedSpace K) =
       ((2 : ℝ≥0) ^ InfinitePlace.nrComplexPlaces K) •
@@ -388,15 +411,16 @@ instance isAddHaarMeasure_infiniteAdeleHaar : (infiniteAdeleHaar K).IsAddHaarMea
 
 /-! ### The adeles and the ideles -/
 
-/-- **The normalized Haar measure on the adeles**: the product `μ_∞ × μ_f` of
-`infiniteAdeleHaar` and `finiteAdeleHaar` on `𝔸_K = K_∞ × 𝔸_{K,f}`. -/
+/-- *The normalized Haar measure on the adeles*: the product $`\mu_{\infty} \times \mu_f` of
+{name}`infiniteAdeleHaar` and {name}`finiteAdeleHaar` on
+$`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_{K,f}`. -/
 def adeleHaar : Measure (AdeleRing (𝓞 K) K) :=
   (infiniteAdeleHaar K).prod (finiteAdeleHaar K)
 
 theorem adeleHaar_def : adeleHaar K = (infiniteAdeleHaar K).prod (finiteAdeleHaar K) :=
   (rfl)
 
-/-- `adeleHaar` on a box `s × t` is the product of the masses of its two factors. -/
+/-- {name}`adeleHaar` on a box $`s \times t` is the product of the masses of its two factors. -/
 @[simp]
 theorem adeleHaar_prod (s : Set (InfiniteAdeleRing K)) (t : Set (FiniteAdeleRing (𝓞 K) K)) :
     adeleHaar K (s ×ˢ t) = infiniteAdeleHaar K s * finiteAdeleHaar K t := by
@@ -407,9 +431,10 @@ instance isAddHaarMeasure_adeleHaar : (adeleHaar K).IsAddHaarMeasure :=
   inferInstanceAs <|
     ((infiniteAdeleHaar K).prod (finiteAdeleHaar K)).IsAddHaarMeasure
 
-/-- **The Haar character of the adeles factors through `𝔸_K = K_∞ × 𝔸_{K,f}`.** The Haar
-character of an idele on `𝔸_K` is the product of the Haar characters of its infinite part on
-`K_∞` and of its finite part on `𝔸_{K,f}`. -/
+/-- *The Haar character of the adeles factors through
+$`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_{K,f}`.* The Haar character of an idele on
+$`\mathbb{A}_K` is the product of the Haar characters of its infinite part on $`K_{\infty}` and of
+its finite part on $`\mathbb{A}_{K,f}`. -/
 theorem distribHaarChar_adeleRing_eq_mul (x : IdeleGroup (𝓞 K) K) :
     distribHaarChar (AdeleRing (𝓞 K) K) x =
       distribHaarChar (InfiniteAdeleRing K)
@@ -435,9 +460,9 @@ theorem distribHaarChar_adeleRing_eq_mul (x : IdeleGroup (𝓞 K) K) :
     Units.ext (IdeleGroup.coe_toFiniteIdele (𝓞 K) K x)
   rw [h, distribHaarChar_compHom fi, distribHaarChar_compHom ff, hf]
 
-/-- **The idele norm is the Haar character of the adeles.** Multiplication by an idele `x`
-scales additive Haar measure on `𝔸_K` by the idele norm `‖x‖`: `μ (x • s) = ‖x‖ * μ s` for
-regular additive Haar measures `μ`. -/
+/-- *The idele norm is the Haar character of the adeles.* Multiplication by an idele {lean}`x`
+scales additive Haar measure on $`\mathbb{A}_K` by the idele norm $`\|x\|`:
+$`\mu(x \cdot s) = \|x\| \cdot \mu(s)` for regular additive Haar measures $`\mu`. -/
 @[simp]
 theorem distribHaarChar_adeleRing (x : IdeleGroup (𝓞 K) K) :
     distribHaarChar (AdeleRing (𝓞 K) K) x = ideleNorm x := by
@@ -452,8 +477,8 @@ theorem distribHaarChar_adeleRing (x : IdeleGroup (𝓞 K) K) :
       (finprod_congr fun v ↦ ?_)
     simp [HeightOneSpectrum.coe_ideleFiniteCoord]
 
-/-- **Pushforward of the adelic Haar measure.** Multiplication by an idele `x` pushes `adeleHaar`
-forward to `‖x‖⁻¹ • adeleHaar`. -/
+/-- *Pushforward of the adelic Haar measure.* Multiplication by an idele {lean}`x` pushes
+{name}`adeleHaar` forward to $`\|x\|^{-1} \cdot` {name}`adeleHaar`. -/
 theorem map_adeleHaar_mul (x : IdeleGroup (𝓞 K) K) :
     (adeleHaar K).map ((x : AdeleRing (𝓞 K) K) * ·) = (ideleNorm x : ℝ≥0)⁻¹ • adeleHaar K := by
   simp_rw [← smul_eq_mul, ← Units.smul_def]
@@ -464,14 +489,15 @@ theorem distribHaarChar_adeleRing_eq_one_iff (x : IdeleGroup (𝓞 K) K) :
     distribHaarChar (AdeleRing (𝓞 K) K) x = 1 ↔ ideleNorm x = 1 := by
   rw [distribHaarChar_adeleRing, Units.val_eq_one]
 
-/-- An idele preserves `adeleHaar` under multiplication exactly when its idele norm is `1`. -/
+/-- An idele preserves {name}`adeleHaar` under multiplication exactly when its idele norm is $`1`.
+-/
 theorem map_adeleHaar_mul_eq_self_iff (x : IdeleGroup (𝓞 K) K) :
     (adeleHaar K).map ((x : AdeleRing (𝓞 K) K) * ·) = adeleHaar K ↔ ideleNorm x = 1 := by
   simp_rw [← smul_eq_mul, ← Units.smul_def]
   rw [map_smul_eq_self_iff_distribHaarChar_eq_one, distribHaarChar_adeleRing_eq_one_iff]
 
-/-- **The product formula, measure-theoretically.** Multiplication by a principal idele preserves
-`adeleHaar`. -/
+/-- *The product formula, measure-theoretically.* Multiplication by a principal idele preserves
+{name}`adeleHaar`. -/
 theorem map_adeleHaar_mul_unitEmbedding (a : Kˣ) :
     (adeleHaar K).map ((IdeleGroup.unitEmbedding (𝓞 K) K a : AdeleRing (𝓞 K) K) * ·) =
       adeleHaar K := by

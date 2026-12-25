@@ -13,30 +13,36 @@ public import TauCeti.Topology.Algebra.Module.ModuleTopology
 
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 import TauCeti.NumberTheory.NumberField.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of adelic vector spaces
 
-Let `K` be a number field with adele ring `𝔸` and let `V` be a finite-dimensional `K`-vector
-space. This file collects topological facts about `V_𝔸 = 𝔸 ⊗[K] V` with its module topology over
-`𝔸`, all obtained coordinatewise from the case `V = K` through a basis of `V`:
+Let $`K` be a number field with adele ring $`\mathbb{A}` and let $`V` be a finite-dimensional
+$`K`-vector space. This file collects topological facts about
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` with its module topology over $`\mathbb{A}`, all
+obtained coordinatewise from the case $`V = K` through a basis of $`V`:
 
-* `V_𝔸` is a topological additive group, locally compact, σ-compact and second countable
-  (`TauCeti.GlobalNumberFields.isTopologicalAddGroup_adeleTensor`,
-  `TauCeti.GlobalNumberFields.locallyCompactSpace_adeleTensor`,
-  `TauCeti.GlobalNumberFields.sigmaCompactSpace_adeleTensor`,
-  `TauCeti.GlobalNumberFields.secondCountableTopology_adeleTensor`);
-* the base change of a bilinear form on `V` is jointly continuous on `V_𝔸`
-  (`TauCeti.GlobalNumberFields.continuous_baseChange_adele`);
-* `V`, embedded as `v ↦ 1 ⊗ v`, is discrete and cocompact in `V_𝔸`: a compact set meets it in
-  finitely many points and a compact set of representatives exists
-  (`TauCeti.GlobalNumberFields.finite_preimage_one_tmul_of_isCompact`,
-  `TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_one_tmul_mem`), from the
-  corresponding facts for `K ⊆ 𝔸` (`TauCeti.GlobalNumberFields.finite_setOf_comp_mem_of_isCompact`,
-  `TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_algebraMap_mem`).
+* $`V_{\mathbb{A}}` is a topological additive group, locally compact, σ-compact and second countable
+  ({forward}`TauCeti.GlobalNumberFields.isTopologicalAddGroup_adeleTensor`,
+  {forward}`TauCeti.GlobalNumberFields.locallyCompactSpace_adeleTensor`,
+  {forward}`TauCeti.GlobalNumberFields.sigmaCompactSpace_adeleTensor`,
+  {forward}`TauCeti.GlobalNumberFields.secondCountableTopology_adeleTensor`);
+* the base change of a bilinear form on $`V` is jointly continuous on $`V_{\mathbb{A}}`
+  ({forward}`TauCeti.GlobalNumberFields.continuous_baseChange_adele`);
+* $`V`, embedded as $`v \mapsto 1 \otimes v`, is discrete and cocompact in $`V_{\mathbb{A}}`: a
+  compact set meets it in finitely many points and a compact set of representatives exists
+  ({forward}`TauCeti.GlobalNumberFields.finite_preimage_one_tmul_of_isCompact`,
+  {forward}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_one_tmul_mem`), from the
+  corresponding facts for $`K \subseteq \mathbb{A}`
+  ({name}`TauCeti.GlobalNumberFields.finite_setOf_comp_mem_of_isCompact`,
+  {name}`TauCeti.GlobalNumberFields.exists_isCompact_forall_exists_sub_algebraMap_mem`).
 
-The topology on `V_𝔸` is any topology with `[IsModuleTopology 𝔸 (𝔸 ⊗[K] V)]`, as in
-`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`.
+The topology on $`V_{\mathbb{A}}` is any topology with an instance of {name}`IsModuleTopology` for
+$`\mathbb{A}` on $`\mathbb{A} \otimes_K V`, as in
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.BaseChange")}`TauCeti.GlobalNumberFields.adeleBaseChangeEquiv`.
 -/
 
 public section
@@ -53,30 +59,32 @@ variable {K : Type*} [Field K] [NumberField K]
   [TopologicalSpace (𝔸[K] ⊗[K] V)] [IsModuleTopology 𝔸[K] (𝔸[K] ⊗[K] V)]
 
 omit [FiniteDimensional K V] in
-/-- `V_𝔸 = 𝔸 ⊗[K] V` is a topological additive group for its module topology. -/
+/-- $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` is a topological additive group for its module
+topology. -/
 instance isTopologicalAddGroup_adeleTensor : IsTopologicalAddGroup (𝔸[K] ⊗[K] V) :=
   IsModuleTopology.isTopologicalAddGroup 𝔸[K] _
 
-/-- `V_𝔸 = 𝔸 ⊗[K] V` is locally compact for its module topology. -/
+/-- $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` is locally compact for its module topology. -/
 instance locallyCompactSpace_adeleTensor : LocallyCompactSpace (𝔸[K] ⊗[K] V) :=
   TauCeti.ModuleTopology.locallyCompactSpace ((Module.finBasis K V).baseChange 𝔸[K])
 
-/-- `V_𝔸 = 𝔸 ⊗[K] V` is σ-compact for its module topology. -/
+/-- $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` is σ-compact for its module topology. -/
 instance sigmaCompactSpace_adeleTensor : SigmaCompactSpace (𝔸[K] ⊗[K] V) :=
   TauCeti.ModuleTopology.sigmaCompactSpace ((Module.finBasis K V).baseChange 𝔸[K])
 
-/-- `V_𝔸 = 𝔸 ⊗[K] V` is second countable for its module topology. -/
+/-- $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` is second countable for its module topology. -/
 instance secondCountableTopology_adeleTensor : SecondCountableTopology (𝔸[K] ⊗[K] V) :=
   TauCeti.ModuleTopology.secondCountableTopology ((Module.finBasis K V).baseChange 𝔸[K])
 
-/-- The base change of a bilinear form to `V_𝔸 = 𝔸 ⊗[K] V` is jointly continuous for the module
-topology. -/
+/-- The base change of a bilinear form to $`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` is jointly
+continuous for the module topology. -/
 theorem continuous_baseChange_adele (B : LinearMap.BilinForm K V) :
     Continuous fun p : (𝔸[K] ⊗[K] V) × (𝔸[K] ⊗[K] V) ↦ B.baseChange 𝔸[K] p.1 p.2 :=
   IsModuleTopology.continuous_bilinear_of_finite_left (B.baseChange 𝔸[K])
 
-/-- **`V` is discrete in `V_𝔸`**: a compact subset of `V_𝔸 = 𝔸 ⊗[K] V` contains `1 ⊗ w` for only
-finitely many `w ∈ V`. -/
+/-- *{lean}`V` is discrete in $`V_{\mathbb{A}}`*: a compact subset of
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` contains $`1 \otimes w` for only finitely many
+$`w \in V`. -/
 theorem finite_preimage_one_tmul_of_isCompact {s : Set (𝔸[K] ⊗[K] V)} (hs : IsCompact s) :
     {w : V | (1 : 𝔸[K]) ⊗ₜ[K] w ∈ s}.Finite := by
   let b := Module.finBasis K V
@@ -85,8 +93,9 @@ theorem finite_preimage_one_tmul_of_isCompact {s : Set (𝔸[K] ⊗[K] V)} (hs :
     b.equivFun.injective.injOn).subset fun w hw ↦ ⟨_, hw, funext fun i ↦ ?_⟩
   simp [e]
 
-/-- **`V` is cocompact in `V_𝔸`**: there is a compact subset `D` of `V_𝔸 = 𝔸 ⊗[K] V` such that every
-element of `V_𝔸` is translated into `D` by some `1 ⊗ w` with `w ∈ V`. -/
+/-- *{lean}`V` is cocompact in $`V_{\mathbb{A}}`*: there is a compact subset $`D` of
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V` such that every element of $`V_{\mathbb{A}}` is
+translated into $`D` by some $`1 \otimes w` with $`w \in V`. -/
 theorem exists_isCompact_forall_exists_sub_one_tmul_mem :
     ∃ D : Set (𝔸[K] ⊗[K] V), IsCompact D ∧ ∀ y, ∃ w : V, y - (1 : 𝔸[K]) ⊗ₜ[K] w ∈ D := by
   obtain ⟨D, hD, hDK⟩ := exists_isCompact_forall_exists_sub_algebraMap_mem K

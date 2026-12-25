@@ -12,38 +12,54 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Residue
 public import TauCeti.RingTheory.DedekindDomain.HeightOneSpectrumAction
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-zero tame characters of norm-one ideles
 
-For an extension `L / K`, a character of the kernel of the relative idele norm is automorphic if
+For an extension $`L / K`, a character of the kernel of the relative idele norm is automorphic if
 it is trivial on the principal ideles in that kernel. A weight-zero tame datum at a finite set
-`Q` records, in addition, a character of the residue-field units at each place in `Q`, whose
-product gives the automorphic character on ideles with integral finite components. Outside `Q`
+$`Q` records, in addition, a character of the residue-field units at each place in $`Q`, whose
+product gives the automorphic character on ideles with integral finite components. Outside $`Q`
 the residue character is understood to be trivial.
 
-The modulus can be enlarged, `NormOneTameCharacter.extendModulus`, with trivial residue
-characters at the new places. Tame data with moduli `Q` and `R` then multiply to a tame datum
-with modulus `Q ∪ R`, `NormOneTameCharacter.mulUnion`, whose tame part at every finite place is
-the product of the two tame parts. This is the tame part `ω^j ψ` of the character `μ_j⁰ ξ` of a
-twisted lift, as in `New.Data.liftTamePart` and `New.Data.hasWeight_liftChar` in
-`grh/src/New/Reduction/Data/LevelAndTwists.lean` of lsernau/grh-lean (`72fead1`); the union
-modulus follows TauCetiProject/TauCeti#48244 by sqrt-of-2.
+The modulus can be enlarged,
+{forward (full := TauCeti.GlobalNumberFields.NormOneTameCharacter.extendModulus)}`NormOneTameCharacter.extendModulus`,
+with trivial residue characters at the new places. Tame data with moduli $`Q` and $`R` then multiply
+to a tame datum with modulus $`Q \cup R`,
+{forward (full := TauCeti.GlobalNumberFields.NormOneTameCharacter.mulUnion)}`NormOneTameCharacter.mulUnion`,
+whose tame part at every finite place is the product of the two tame parts. This is the tame part
+$`\omega^j \psi` of the character $`\mu_j^0 \xi` of a twisted lift, as in the source's definition of
+the tame part of a lift and the source's lemma on the weight of the lift character in
+[grh/src/New/Reduction/Data/LevelAndTwists.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/LevelAndTwists.lean)
+of lsernau/grh-lean (commit 72fead1); the union modulus follows TauCetiProject/TauCeti#48244 by
+sqrt-of-2.
 
-For a CM field and its maximal real subfield, a twist uses a set disjoint from its conjugate
-and with norm prime to the level. It is an `m`-fold twist if every power with exponent from `1`
-through `m`, at the *same* modulus, is nontrivial at each place of the modulus.
-Such a permitted modulus can be adjoined to level places disjoint from their conjugates,
-preserving disjointness from conjugation. This is the union convention of `New.Data.levelPlaces`
-in `grh/src/New/UpperBound/Objects/Rows.lean` of lsernau/grh-lean (`72fead1`).
+For a CM field and its maximal real subfield, a twist uses a set disjoint from its conjugate and
+with norm prime to the level. It is an $`m`-fold twist if every power with exponent from $`1`
+through $`m`, at the _same_ modulus, is nontrivial at each place of the modulus. Such a permitted
+modulus can be adjoined to level places disjoint from their conjugates, preserving disjointness from
+conjugation. This is the union convention of [New.Data.levelPlaces][Rows-90] in
+[grh/src/New/UpperBound/Objects/Rows.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Objects/Rows.lean)
+of lsernau/grh-lean (commit 72fead1).
 
-The conventions are those of `New.Data.TameChar` and `New.Data.MFoldTwist` in
-`grh/src/New/Reduction/Data/LevelAndTwists.lean` of lsernau/grh-lean (`72fead1`).
-The comparison of nearby powers, `NormOneTameCharacter.residueCharacterAt_zpow_eq_zpow_iff`, is
-the local step of `New.Data.isRamifiedRatio_quotientRatio` in
-`grh/src/New/Determinant/Chain/Moduli.lean` and of `New.Data.isRamifiedRatio_turnRatio` in
-`grh/src/New/Determinant/AuxiliaryForms/Turns.lean` of lsernau/grh-lean (`72fead1`), as adapted
-in TauCetiProject/TauCeti#50328 by sqrt-of-2.
+The conventions are those of [New.Data.TameChar][LevelAndTwists-260] and the source's structure
+of $`m`-fold twists in
+[grh/src/New/Reduction/Data/LevelAndTwists.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Reduction/Data/LevelAndTwists.lean)
+of lsernau/grh-lean (commit 72fead1). The comparison of nearby powers,
+{forward (full := TauCeti.GlobalNumberFields.NormOneTameCharacter.residueCharacterAt_zpow_eq_zpow_iff)}`NormOneTameCharacter.residueCharacterAt_zpow_eq_zpow_iff`,
+is the local step of [New.Data.isRamifiedRatio\_quotientRatio][Moduli-313] in
+[grh/src/New/Determinant/Chain/Moduli.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/Chain/Moduli.lean)
+and of [New.Data.isRamifiedRatio\_turnRatio][Turns-637] in
+[grh/src/New/Determinant/AuxiliaryForms/Turns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Determinant/AuxiliaryForms/Turns.lean)
+of lsernau/grh-lean (commit 72fead1), as adapted in TauCetiProject/TauCeti#50328 by sqrt-of-2.
+
+[Rows-90]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean#L90
+[LevelAndTwists-260]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean#L260
+[Moduli-313]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/Moduli.lean#L313
+[Turns-637]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/Turns.lean#L637
 -/
 
 public section
@@ -57,7 +73,8 @@ namespace TauCeti.GlobalNumberFields
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
 /-- A weight-zero tame character of the norm-one ideles, with residue characters specified on
-`Q`. A local character at a place of `Q` is allowed to become trivial under taking powers. -/
+{lean}`Q`. A local character at a place of {lean}`Q` is allowed to become trivial under taking
+powers. -/
 @[ext]
 structure NormOneTameCharacter (Q : Finset (HeightOneSpectrum (𝓞 L))) where
   /-- The continuous character of the kernel of the relative idele norm. -/
@@ -196,7 +213,7 @@ theorem apply_integral_of_subset (ξ : NormOneTameCharacter K L Q)
   rw [ξ.apply_integral x hx, Finset.prod_coe_sort S fun w ↦ ξ.residueCharacterAt w (u w)]
   exact hQ.trans hS
 
-/-- The same automorphic character, with its modulus enlarged to `S ⊇ Q` and the trivial
+/-- The same automorphic character, with its modulus enlarged to $`S \supseteq Q` and the trivial
 residue character at the new places. -/
 noncomputable def extendModulus (ξ : NormOneTameCharacter K L Q)
     {S : Finset (HeightOneSpectrum (𝓞 L))} (hQS : Q ⊆ S) : NormOneTameCharacter K L S where
@@ -224,8 +241,8 @@ noncomputable def extendModulus (ξ : NormOneTameCharacter K L Q)
   · simp [hw, ξ.residueCharacterAt_of_notMem fun h ↦ hw (hQS h)]
 
 open scoped Classical in
-/-- The product of tame characters with moduli `Q` and `R`, as a tame character with modulus
-`Q ∪ R`. The modulus is the union even if some residue characters cancel. -/
+/-- The product of tame characters with moduli {lean}`Q` and {lean}`R`, as a tame character with
+modulus $`Q \cup R`. The modulus is the union even if some residue characters cancel. -/
 noncomputable def mulUnion {R : Finset (HeightOneSpectrum (𝓞 L))}
     (ξ : NormOneTameCharacter K L Q) (ψ : NormOneTameCharacter K L R) :
     NormOneTameCharacter K L (Q ∪ R) :=
@@ -262,9 +279,9 @@ theorem orderOf_residueCharacter_pos (ξ : NormOneTameCharacter K L Q) (w : Q) :
     Nat.card_pos, fun u ↦ ?_⟩
   rw [← map_pow, pow_card_eq_one', map_one]
 
-/-- Fix a finite place `w`. If `w ∈ Q`, assume that its residue character has order greater than
-`N`. Then two integer powers of the residue character at `w` whose exponents differ by at most
-`N` agree exactly when the exponents agree or `w ∉ Q`. -/
+/-- Fix a finite place {lean}`w`. If $`w \in Q`, assume that its residue character has order greater
+than {lean}`N`. Then two integer powers of the residue character at {lean}`w` whose exponents differ
+by at most {lean}`N` agree exactly when the exponents agree or $`w \notin Q`. -/
 theorem residueCharacterAt_zpow_eq_zpow_iff (ξ : NormOneTameCharacter K L Q)
     (w : HeightOneSpectrum (𝓞 L)) {N : ℕ}
     (horder : ∀ hw : w ∈ Q, N < orderOf (ξ.residueCharacter ⟨w, hw⟩)) {i j : ℤ}
@@ -281,8 +298,8 @@ section CM
 
 variable {L} [IsCMField L] {Q : Finset (HeightOneSpectrum (𝓞 L))}
 
-/-- The modulus `Q` is permitted at level `M` if it is disjoint from its complex conjugate and
-its norm (the product of the residue-field cardinalities) is prime to `M`. -/
+/-- The modulus {lean}`Q` is permitted at level {lean}`M` if it is disjoint from its complex
+conjugate and its norm (the product of the residue-field cardinalities) is prime to {lean}`M`. -/
 def IsTwistModulus (Q : Finset (HeightOneSpectrum (𝓞 L))) (M : ℕ) : Prop :=
   Disjoint (Q : Set (HeightOneSpectrum (𝓞 L)))
     (IsCMField.complexConj L • (Q : Set (HeightOneSpectrum (𝓞 L)))) ∧
@@ -317,8 +334,8 @@ theorem disjoint_union_complexConj (hQ : IsTwistModulus Q M)
   exact Set.disjoint_union_left.mpr
     ⟨Set.disjoint_union_right.mpr ⟨hSconj, hSQ⟩, Set.disjoint_union_right.mpr ⟨hQS, hQconj⟩⟩
 
-/-- For a squarefree level ideal whose generator is divisible by `z` times its conjugate,
-the primes containing `z` can be combined with the twist places without introducing any
+/-- For a squarefree level ideal whose generator is divisible by {lean}`z` times its conjugate,
+the primes containing {lean}`z` can be combined with the twist places without introducing any
 conjugate pair or conjugation-fixed prime. -/
 theorem disjoint_union_complexConj_of_mul_dvd_natCast (hQ : IsTwistModulus Q M) (z : 𝓞 L)
     (hz : z * (IsCMField.complexConj L • z) ∣ (M : 𝓞 L))
@@ -351,8 +368,8 @@ end IsTwistModulus
 
 namespace NormOneTameCharacter
 
-/-- An `m`-fold twist has permitted modulus and every exponent `1 ≤ n ≤ m` gives a nontrivial
-residue character at each place of that modulus. -/
+/-- An {lean}`m`-fold twist has permitted modulus and every exponent $`1 \le n \le m` gives a
+nontrivial residue character at each place of that modulus. -/
 def IsMFoldTwist (ξ : NormOneTameCharacter (maximalRealSubfield L) L Q) (M m : ℕ) : Prop :=
   IsTwistModulus Q M ∧ ∀ w : Q, ∀ n ∈ Finset.Icc 1 m, ξ.residueCharacter w ^ n ≠ 1
 
@@ -360,27 +377,27 @@ def IsMFoldTwist (ξ : NormOneTameCharacter (maximalRealSubfield L) L Q) (M m : 
 abbrev IsTwist (ξ : NormOneTameCharacter (maximalRealSubfield L) L Q) (M : ℕ) : Prop :=
   ξ.IsMFoldTwist M 1
 
-/-- An `m`-fold twist has permitted modulus and no residue character becomes trivial under
+/-- An {lean}`m`-fold twist has permitted modulus and no residue character becomes trivial under
 the indicated powers. -/
 theorem isMFoldTwist_iff {ξ : NormOneTameCharacter (maximalRealSubfield L) L Q} {M m : ℕ} :
     ξ.IsMFoldTwist M m ↔
       IsTwistModulus Q M ∧ ∀ w : Q, ∀ n ∈ Finset.Icc 1 m, ξ.residueCharacter w ^ n ≠ 1 :=
   (Iff.rfl)
 
-/-- A twist at level `M` is exactly a tame character having permitted modulus and nontrivial
+/-- A twist at level {lean}`M` is exactly a tame character having permitted modulus and nontrivial
 residue character at every place in the modulus. -/
 theorem isTwist_iff {ξ : NormOneTameCharacter (maximalRealSubfield L) L Q} {M : ℕ} :
     ξ.IsTwist M ↔ IsTwistModulus Q M ∧ ∀ w : Q, ξ.residueCharacter w ≠ 1 := by
   simp [isMFoldTwist_iff]
 
-/-- An `m`-fold twist gives a twist at each of its first `m` positive powers. -/
+/-- An {lean}`m`-fold twist gives a twist at each of its first {lean}`m` positive powers. -/
 theorem IsMFoldTwist.isTwist_pow {ξ : NormOneTameCharacter (maximalRealSubfield L) L Q} {M m n : ℕ}
     (h : ξ.IsMFoldTwist M m) (hn : n ∈ Finset.Icc 1 m) : (ξ ^ n).IsTwist M := by
   obtain ⟨hQ, hχ⟩ := isMFoldTwist_iff.1 h
   exact isTwist_iff.2 ⟨hQ, fun w ↦ by simpa using hχ w n hn⟩
 
-/-- Conversely, a permitted modulus and twists at each of the first `m` positive powers
-suffice for an `m`-fold twist, including when `m = 0`. -/
+/-- Conversely, a permitted modulus and twists at each of the first {lean}`m` positive powers
+suffice for an {lean}`m`-fold twist, including when $`m = 0`. -/
 theorem isMFoldTwist_iff_isTwist_pow {ξ : NormOneTameCharacter (maximalRealSubfield L) L Q}
     {M m : ℕ} : ξ.IsMFoldTwist M m ↔ IsTwistModulus Q M ∧
       ∀ n ∈ Finset.Icc 1 m, (ξ ^ n).IsTwist M := by
@@ -390,8 +407,8 @@ theorem isMFoldTwist_iff_isTwist_pow {ξ : NormOneTameCharacter (maximalRealSubf
     refine isMFoldTwist_iff.2 ⟨hQ, fun w n hn ↦ ?_⟩
     simpa only [residueCharacter_pow] using (isTwist_iff.1 (hpow n hn)).2 w
 
-/-- An `m`-fold twist uses a permitted modulus, and each residue character has order strictly
-larger than `m`. -/
+/-- An {lean}`m`-fold twist uses a permitted modulus, and each residue character has order strictly
+larger than {lean}`m`. -/
 theorem isMFoldTwist_iff_orderOf {ξ : NormOneTameCharacter (maximalRealSubfield L) L Q}
     {M m : ℕ} : ξ.IsMFoldTwist M m ↔ IsTwistModulus Q M ∧
       ∀ w : Q, m < orderOf (ξ.residueCharacter w) := by
@@ -404,7 +421,8 @@ theorem isMFoldTwist_iff_orderOf {ξ : NormOneTameCharacter (maximalRealSubfield
     obtain ⟨hn₁, hnm⟩ := Finset.mem_Icc.1 hn
     exact pow_ne_one_of_lt_orderOf (by omega) (hnm.trans_lt (h w))
 
-/-- The trivial character with empty modulus is an `m`-fold twist for every `m` and level. -/
+/-- The trivial character with empty modulus is an {lean}`m`-fold twist for every {lean}`m` and
+level. -/
 @[simp] theorem isMFoldTwist_one_empty (M m : ℕ) :
     (1 : NormOneTameCharacter (maximalRealSubfield L) L ∅).IsMFoldTwist M m := by
   simp [isMFoldTwist_iff]

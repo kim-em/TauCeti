@@ -12,55 +12,68 @@ public import TauCeti.Algebra.TensorProduct.Module
 public import TauCeti.RingTheory.Idempotents.Module
 import TauCeti.Algebra.Algebra.Pi
 import TauCeti.NumberTheory.NumberField.Discriminant.OfIntegralBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The embedding splitting of `R ⊗ 𝓞 L` and embedding eigenspaces
+# The embedding splitting of $`R \otimes \mathcal{O} L` and embedding eigenspaces
 
-Let `L` be a number field with discriminant `d_L`, and let `K` be a field of characteristic zero
-receiving all `[L : ℚ]` embeddings of `L`, such as a Galois closure of `L`. For a commutative
-`𝓞 K`-algebra `R` in which `d_L` is a unit, that is, an `𝓞 K[1/d_L]`-algebra, the map
-`r ⊗ ℓ ↦ (r σ(ℓ))_σ` is an isomorphism of `R`-algebras
+Let $`L` be a number field with discriminant $`d_L`, and let $`K` be a field of characteristic zero
+receiving all $`[L : \mathbb{Q}]` embeddings of $`L`, such as a Galois closure of $`L`. For a
+commutative $`\mathcal{O} K`-algebra $`R` in which $`d_L` is a unit, that is, an
+$`\mathcal{O} K[1/d_L]`-algebra, the map
+$`r \otimes \mathcal{l} \mapsto (r \sigma(\mathcal{l}))_{\sigma}` is an isomorphism of $`R`-algebras
 
-`R ⊗[ℤ] 𝓞 L ≃ ∏_{σ : L →+* K} R`.
+$`R \otimes_{\mathbb{Z}} \mathcal{O} L \simeq \prod_{\sigma} R`, the product running over the ring
+homomorphisms $`\sigma` from $`L` to $`K`.
 
-For a `ℤ`-basis `(bⱼ)` of `𝓞 L`, the matrix of the splitting from the basis `(1 ⊗ bⱼ)` to the
-coordinate basis of `∏_σ R` is `(σ(bⱼ))_{σ, j}`, whose determinant squares to `d_L`. The
-idempotents of the product split every `R`-module `M` with a commuting action of `𝓞 L` as an
-internal direct sum `M = ⨁_σ M(σ)`, where `M(σ)` is the largest submodule on which `𝓞 L` acts
-through `σ`; they act on `M` through `TauCeti.tensorToModuleEnd R (𝓞 L) M`. The
-splitting is functorial in `R`-linear maps commuting with the `𝓞 L`-actions and commutes with
-tensoring by an `R`-module: for an `R`-module `N`, with `𝓞 L` acting on `M ⊗[R] N` through the
-factor `M`, `(M ⊗[R] N)(σ)` is the image of `M(σ) ⊗[R] N`.
+For a $`\mathbb{Z}`-basis $`(b_j)` of $`\mathcal{O} L`, the matrix of the splitting from the basis
+$`(1 \otimes b_j)` to the coordinate basis of $`\prod_{\sigma} R` is $`(\sigma(b_j))_{\sigma, j}`,
+whose determinant squares to $`d_L`. The idempotents of the product split every $`R`-module $`M`
+with a commuting action of $`\mathcal{O} L` as an internal direct sum
+$`M = \bigoplus_{\sigma} M(\sigma)`, where $`M(\sigma)` is the largest submodule on which
+$`\mathcal{O} L` acts through $`\sigma`; they act on $`M` through
+{name}`TauCeti.tensorToModuleEnd` applied to $`R`, $`\mathcal{O} L` and $`M`. The splitting is
+functorial in $`R`-linear maps commuting with the $`\mathcal{O} L`-actions and commutes with
+tensoring by an $`R`-module: for an $`R`-module $`N`, with $`\mathcal{O} L` acting on
+$`M \otimes_{R} N` through the factor $`M`, $`(M \otimes_{R} N)(\sigma)` is the image of
+$`M(\sigma) \otimes_{R} N`.
 
 ## Main definitions
 
-* `TauCeti.NumberField.embeddingEval L K R σ`: the `R`-algebra map `R ⊗[ℤ] 𝓞 L →ₐ[R] R`,
-  `r ⊗ ℓ ↦ r σ(ℓ)`.
-* `TauCeti.NumberField.embeddingSplitting L K R`: the product of these maps,
-  `R ⊗[ℤ] 𝓞 L →ₐ[R] ((L →+* K) → R)`.
-* `TauCeti.NumberField.embeddingSplittingEquiv`: the splitting as an isomorphism, when `K`
-  receives all embeddings of `L` and `d_L` is a unit of `R`.
-* `TauCeti.NumberField.embeddingIdempotent`: the idempotent of `R ⊗[ℤ] 𝓞 L` at an embedding,
-  the preimage of a coordinate idempotent.
-* `TauCeti.NumberField.embeddingEigenspace L K R M σ`: the submodule `M(σ)` of `m` with
-  `ℓ • m = σ(ℓ) • m` for all `ℓ : 𝓞 L`.
+* {forward}`TauCeti.NumberField.embeddingEval` applied to $`L`, $`K`, $`R` and $`\sigma`: the
+  $`R`-algebra map from $`R \otimes_{\mathbb{Z}} \mathcal{O} L` to $`R`,
+  $`r \otimes \mathcal{l} \mapsto r \sigma(\mathcal{l})`.
+* {forward}`TauCeti.NumberField.embeddingSplitting` applied to $`L`, $`K` and $`R`: the product of
+  these maps, an $`R`-algebra map
+  $`R \otimes_{\mathbb{Z}} \mathcal{O} L \to_{a[R]} ((L \to_{+*} K) \to R)`.
+* {forward}`TauCeti.NumberField.embeddingSplittingEquiv`: the splitting as an isomorphism, when $`K`
+  receives all embeddings of $`L` and $`d_L` is a unit of $`R`.
+* {forward}`TauCeti.NumberField.embeddingIdempotent`: the idempotent of
+  $`R \otimes_{\mathbb{Z}} \mathcal{O} L` at an embedding, the preimage of a coordinate idempotent.
+* {forward}`TauCeti.NumberField.embeddingEigenspace` applied to $`L`, $`K`, $`R`, $`M` and
+  $`\sigma`: the submodule $`M(\sigma)` of $`m` with
+  $`\mathcal{l} \cdot m = \sigma(\mathcal{l}) \cdot m` for all $`\mathcal{l} : \mathcal{O} L`.
 
 ## Main results
 
-* `TauCeti.NumberField.embeddingSplitting_bijective`: the splitting is bijective.
-* `TauCeti.NumberField.completeOrthogonalIdempotents_embeddingIdempotent`: the preimages of the
-  coordinate idempotents form a complete orthogonal family.
-* `TauCeti.NumberField.isInternal_embeddingEigenspace`: `M = ⨁_σ M(σ)`.
-* `TauCeti.NumberField.embeddingEigenspace_le_comap`: an `R`-linear map commuting with the
-  `𝓞 L`-actions sends `M(σ)` into `N(σ)`.
-* `TauCeti.NumberField.embeddingEigenspace_tensorProduct`: for an `R`-module `N`, with `𝓞 L`
-  acting on `M ⊗[R] N` through the factor `M`, `(M ⊗[R] N)(σ)` is the image of `M(σ) ⊗[R] N`.
+* {forward}`TauCeti.NumberField.embeddingSplitting_bijective`: the splitting is bijective.
+* {forward}`TauCeti.NumberField.completeOrthogonalIdempotents_embeddingIdempotent`: the preimages of
+  the coordinate idempotents form a complete orthogonal family.
+* {forward}`TauCeti.NumberField.isInternal_embeddingEigenspace`:
+  $`M = \bigoplus_{\sigma} M(\sigma)`.
+* {forward}`TauCeti.NumberField.embeddingEigenspace_le_comap`: an $`R`-linear map commuting with the
+  $`\mathcal{O} L`-actions sends $`M(\sigma)` into $`N(\sigma)`.
+* {forward}`TauCeti.NumberField.embeddingEigenspace_tensorProduct`: for an $`R`-module $`N`, with
+  $`\mathcal{O} L` acting on $`M \otimes_{R} N` through the factor $`M`,
+  $`(M \otimes_{R} N)(\sigma)` is the image of $`M(\sigma) \otimes_{R} N`.
 
 ## References
 
 * G. Kings and J. Sprang, *Eisenstein-Kronecker classes, integrality of critical values of Hecke
   L-functions and p-adic interpolation*, Ann. of Math. 202 (2025); arXiv:1912.03657v4, §1.1,
-  the splitting of `O_L ⊗ R`, p. 6.
+  the splitting of $`O_L \otimes R`, p. 6.
 -/
 
 public section
@@ -74,7 +87,8 @@ variable (L K : Type*) [Field L] [Field K] (R : Type*) [CommRing R] [Algebra (�
 
 section Splitting
 
-/-- The ring map `𝓞 L →+* R` induced by an embedding `σ : L →+* K`, through `𝓞 K`. -/
+/-- The ring map {lean}`𝓞 L →+* R` induced by an embedding {lean}`σ : L →+* K`, through {lean}`𝓞 K`.
+-/
 noncomputable def embeddingRingHom (σ : L →+* K) : 𝓞 L →+* R :=
   (algebraMap (𝓞 K) R).comp (RingOfIntegers.mapRingHom σ)
 
@@ -83,8 +97,8 @@ theorem embeddingRingHom_apply (σ : L →+* K) (ℓ : 𝓞 L) :
     embeddingRingHom L K R σ ℓ = algebraMap (𝓞 K) R (RingOfIntegers.mapRingHom σ ℓ) :=
   (rfl)
 
-/-- Evaluation at an embedding `σ : L →+* K`: the `R`-algebra map `R ⊗[ℤ] 𝓞 L →ₐ[R] R` sending
-`r ⊗ ℓ` to `r σ(ℓ)`. -/
+/-- Evaluation at an embedding {lean}`σ : L →+* K`: the {lean}`R`-algebra map
+{lean}`R ⊗[ℤ] 𝓞 L →ₐ[R] R` sending $`r \otimes \mathcal{l}` to $`r \sigma(\mathcal{l})`. -/
 noncomputable def embeddingEval (σ : L →+* K) : R ⊗[ℤ] 𝓞 L →ₐ[R] R :=
   Algebra.TensorProduct.lift (AlgHom.id R R) (embeddingRingHom L K R σ).toIntAlgHom
     fun _ _ ↦ Commute.all _ _
@@ -94,7 +108,8 @@ theorem embeddingEval_tmul (σ : L →+* K) (r : R) (ℓ : 𝓞 L) :
     embeddingEval L K R σ (r ⊗ₜ ℓ) = r * embeddingRingHom L K R σ ℓ := by
   simp [embeddingEval]
 
-/-- The **embedding splitting** `R ⊗[ℤ] 𝓞 L →ₐ[R] ∏_σ R`, `r ⊗ ℓ ↦ (r σ(ℓ))_σ`. -/
+/-- The *embedding splitting* (an $`R`-algebra map from $`R \otimes_{\mathbb{Z}} \mathcal{O} L` to
+$`\prod_{\sigma} R`), $`r \otimes \mathcal{l} \mapsto (r \sigma(\mathcal{l}))_{\sigma}`. -/
 noncomputable def embeddingSplitting : R ⊗[ℤ] 𝓞 L →ₐ[R] ((L →+* K) → R) :=
   AlgHom.pi (embeddingEval L K R)
 
@@ -109,8 +124,9 @@ section Eigenspace
 
 variable (M : Type*) [AddCommMonoid M] [Module R M] [Module (𝓞 L) M] [SMulCommClass (𝓞 L) R M]
 
-/-- The **embedding eigenspace** `M(σ)`: the largest `R`-submodule of `M` on which `𝓞 L` acts
-through `σ`, namely the `m` with `ℓ • m = σ(ℓ) • m` for all `ℓ : 𝓞 L`. -/
+/-- The *embedding eigenspace* $`M(\sigma)`: the largest {lean}`R`-submodule of {lean}`M` on which
+{lean}`𝓞 L` acts through {lean}`σ`, namely the $`m` with
+$`\mathcal{l} \cdot m = \sigma(\mathcal{l}) \cdot m` for all $`\mathcal{l} : \mathcal{O} L`. -/
 def embeddingEigenspace (σ : L →+* K) : Submodule R M where
   carrier := {m | ∀ ℓ : 𝓞 L, ℓ • m = embeddingRingHom L K R σ ℓ • m}
   add_mem' {m n} hm hn ℓ := by simp [smul_add, hm ℓ, hn ℓ]
@@ -124,15 +140,15 @@ theorem mem_embeddingEigenspace {σ : L →+* K} {m : M} :
     m ∈ embeddingEigenspace L K R M σ ↔ ∀ ℓ : 𝓞 L, ℓ • m = embeddingRingHom L K R σ ℓ • m :=
   Iff.rfl
 
-/-- **Functoriality**: an `R`-linear map commuting with the `𝓞 L`-actions sends `M(σ)` into
-`N(σ)`. -/
+/-- *Functoriality*: an {lean}`R`-linear map commuting with the {lean}`𝓞 L`-actions sends
+$`M(\sigma)` into $`N(\sigma)`. -/
 theorem embeddingEigenspace_le_comap {N : Type*} [AddCommMonoid N] [Module R N] [Module (𝓞 L) N]
     [SMulCommClass (𝓞 L) R N] (f : M →ₗ[R] N) (hf : ∀ (ℓ : 𝓞 L) (m : M), f (ℓ • m) = ℓ • f m)
     (σ : L →+* K) :
     embeddingEigenspace L K R M σ ≤ (embeddingEigenspace L K R N σ).comap f :=
   fun m hm ℓ ↦ by rw [← hf, hm ℓ, map_smul]
 
-/-- On `M(σ)`, the algebra `R ⊗[ℤ] 𝓞 L` acts through evaluation at `σ`. -/
+/-- On $`M(\sigma)`, the algebra {lean}`R ⊗[ℤ] 𝓞 L` acts through evaluation at {lean}`σ`. -/
 theorem tensorToModuleEnd_apply_of_mem_embeddingEigenspace {σ : L →+* K} {m : M}
     (hm : m ∈ embeddingEigenspace L K R M σ) (t : R ⊗[ℤ] 𝓞 L) :
     tensorToModuleEnd R (𝓞 L) M t m = embeddingEval L K R σ t • m := by
@@ -152,8 +168,8 @@ include hK
 variable (hd : IsUnit (discr L : R))
 include hd
 
-/-- **The embedding splitting is bijective** when `K` receives all `[L : ℚ]` embeddings of `L`
-and `d_L` is a unit of `R`. -/
+/-- *The embedding splitting is bijective* when {lean}`K` receives all $`[L : \mathbb{Q}]`
+embeddings of {lean}`L` and $`d_L` is a unit of {lean}`R`. -/
 theorem embeddingSplitting_bijective : Function.Bijective (embeddingSplitting L K R) := by
   classical
   -- On the basis `1 ⊗ bⱼ` of `R ⊗[ℤ] 𝓞 L`, the splitting has matrix `(σ(bⱼ))`, whose
@@ -173,8 +189,9 @@ theorem embeddingSplitting_bijective : Function.Bijective (embeddingSplitting L 
   rw [hM]
   exact (isUnit_pow_iff two_ne_zero).mp (h ▸ hd)
 
-/-- The embedding splitting `R ⊗[ℤ] 𝓞 L ≃ₐ[R] ∏_σ R`, when `K` receives all `[L : ℚ]` embeddings
-of `L` and `d_L` is a unit of `R`. -/
+/-- The embedding splitting (an $`R`-algebra isomorphism from
+$`R \otimes_{\mathbb{Z}} \mathcal{O} L` to $`\prod_{\sigma} R`), when {lean}`K` receives all
+$`[L : \mathbb{Q}]` embeddings of {lean}`L` and $`d_L` is a unit of {lean}`R`. -/
 noncomputable def embeddingSplittingEquiv : R ⊗[ℤ] 𝓞 L ≃ₐ[R] ((L →+* K) → R) :=
   AlgEquiv.ofBijective (embeddingSplitting L K R) (embeddingSplitting_bijective hK hd)
 
@@ -183,8 +200,8 @@ theorem embeddingSplittingEquiv_apply (x : R ⊗[ℤ] 𝓞 L) :
     embeddingSplittingEquiv hK hd x = embeddingSplitting L K R x := by
   simp [embeddingSplittingEquiv]
 
-/-- The idempotent of `R ⊗[ℤ] 𝓞 L` at an embedding `σ`: the preimage of the coordinate
-idempotent at `σ` under the embedding splitting. -/
+/-- The idempotent of {lean}`R ⊗[ℤ] 𝓞 L` at an embedding {lean}`σ`: the preimage of the coordinate
+idempotent at {lean}`σ` under the embedding splitting. -/
 noncomputable def embeddingIdempotent (σ : L →+* K) : R ⊗[ℤ] 𝓞 L :=
   open scoped Classical in (embeddingSplittingEquiv hK hd).symm (Pi.single σ 1)
 
@@ -212,7 +229,8 @@ theorem embeddingSplittingEquiv_symm_single [DecidableEq (L →+* K)] (σ : L �
   rw [AlgEquiv.symm_apply_eq, embeddingSplittingEquiv_apply,
     embeddingSplitting_embeddingIdempotent]
 
-/-- The inverse of the embedding splitting sends `f` to `∑_σ f(σ) eσ`. -/
+/-- The inverse of the embedding splitting sends {lean}`f` to $`\sum_{\sigma} f(\sigma) e_{\sigma}`.
+-/
 theorem embeddingSplittingEquiv_symm_apply (f : (L →+* K) → R) :
     (embeddingSplittingEquiv hK hd).symm f = ∑ σ, f σ • embeddingIdempotent hK hd σ := by
   rw [AlgEquiv.symm_apply_eq]
@@ -233,7 +251,8 @@ theorem completeOrthogonalIdempotents_embeddingIdempotent :
   simp only [Function.comp_apply, embeddingIdempotent]
   congr!
 
-/-- In `R ⊗[ℤ] 𝓞 L`, an element `1 ⊗ ℓ` acts on the idempotent at `σ` as the scalar `σ(ℓ)`. -/
+/-- In {lean}`R ⊗[ℤ] 𝓞 L`, an element $`1 \otimes \mathcal{l}` acts on the idempotent at {lean}`σ`
+as the scalar $`\sigma(\mathcal{l})`. -/
 theorem one_tmul_mul_embeddingIdempotent (σ : L →+* K) (ℓ : 𝓞 L) :
     (1 ⊗ₜ ℓ) * embeddingIdempotent hK hd σ =
       algebraMap R _ (embeddingRingHom L K R σ ℓ) * embeddingIdempotent hK hd σ := by
@@ -245,7 +264,7 @@ theorem one_tmul_mul_embeddingIdempotent (σ : L →+* K) (ℓ : 𝓞 L) :
 
 variable {M : Type*} [AddCommMonoid M] [Module R M] [Module (𝓞 L) M] [SMulCommClass (𝓞 L) R M]
 
-/-- The idempotent at `σ` acts on `M` with range `M(σ)`. -/
+/-- The idempotent at {lean}`σ` acts on {lean}`M` with range $`M(\sigma)`. -/
 theorem tensorToModuleEnd_embeddingIdempotent_smul_top (σ : L →+* K) :
     tensorToModuleEnd R (𝓞 L) M (embeddingIdempotent hK hd σ) •
         (⊤ : Submodule R M) = embeddingEigenspace L K R M σ := by
@@ -262,8 +281,8 @@ theorem tensorToModuleEnd_embeddingIdempotent_smul_top (σ : L →+* K) :
     rw [tensorToModuleEnd_apply_of_mem_embeddingEigenspace hm,
       embeddingEval_embeddingIdempotent_self, one_smul]
 
-/-- **The embedding eigenspace decomposition** `M = ⨁_σ M(σ)`, when `K` receives all `[L : ℚ]`
-embeddings of `L` and `d_L` is a unit of `R`. -/
+/-- *The embedding eigenspace decomposition* $`M = \bigoplus_{\sigma} M(\sigma)`, when {lean}`K`
+receives all $`[L : \mathbb{Q}]` embeddings of {lean}`L` and $`d_L` is a unit of {lean}`R`. -/
 theorem isInternal_embeddingEigenspace [DecidableEq (L →+* K)] :
     DirectSum.IsInternal (embeddingEigenspace L K R M) := by
   have h := TauCeti.isInternal_smul_top (S := R) (M := M)
@@ -273,8 +292,9 @@ theorem isInternal_embeddingEigenspace [DecidableEq (L →+* K)] :
     tensorToModuleEnd_embeddingIdempotent_smul_top hK hd] at h
   exact h
 
-/-- **Tensoring the eigenspaces with an `R`-module**: for an `R`-module `N`, the eigenspace
-`(M ⊗[R] N)(σ)`, with `𝓞 L` acting on the first factor, is the image of `M(σ) ⊗[R] N`. -/
+/-- *Tensoring the eigenspaces with an {lean}`R`-module*: for an {lean}`R`-module {lean}`N`, the
+eigenspace $`(M \otimes_{R} N)(\sigma)`, with {lean}`𝓞 L` acting on the first factor, is the image
+of $`M(\sigma) \otimes_{R} N`. -/
 theorem embeddingEigenspace_tensorProduct [SMulCommClass R (𝓞 L) M]
     (N : Type*) [AddCommMonoid N] [Module R N] (σ : L →+* K) :
     embeddingEigenspace L K R (M ⊗[R] N) σ =

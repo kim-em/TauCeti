@@ -8,36 +8,45 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.NormOne.BaseChange
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Splitting.Basic
 import TauCeti.Algebra.Group.Hom.SplittingTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting characters of rank `k`
+# Splitting characters of rank $`k`
 
-For a splitting character `υ` of a CM field `E`, a Hecke character `χ` is *splitting of rank `k`*
-when it agrees with `υ ^ k` on the ideles fixed by conjugation. This holds exactly when
-`χ = ν(· / conj ·) · υ⁻ᵏ` for a unique automorphic character `ν` of the norm-one torus `U(1)`.
+For a splitting character $`\upsilon` of a CM field $`E`, a Hecke character $`\chi` is _splitting of
+rank $`k`_ when it agrees with $`\upsilon^k` on the ideles fixed by conjugation. This holds exactly
+when $`\chi = \nu(\cdot / \operatorname{conj}(\cdot)) \cdot \upsilon^{-k}` for a unique automorphic
+character $`\nu` of the norm-one torus $`U(1)`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.IsSplittingOfRank χ υ k`: `χ` agrees with `υ ^ k`
-  on the ideles fixed by conjugation.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplittingOfRank` applied to χ, υ and k:
+  $`\chi` agrees with $`\upsilon^k` on the ideles fixed by conjugation.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.isSplittingOfRank_iff_of_sq`: if `υ` squares to one
-  on the ideles fixed by conjugation, `χ` is splitting of rank `k` iff
-  `χ = ofNormOneHom ν * υ⁻¹ ^ k` for exactly one `ν`; this applies to a splitting character `υ`
-  (`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.isSplittingOfRank_iff`).
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isSplittingOfRank_iff_of_sq`: if $`\upsilon`
+  squares to one on the ideles fixed by conjugation, $`\chi` is splitting of rank $`k` iff
+  $`\chi = \operatorname{ofNormOneHom}(\nu) \cdot {\upsilon^{-1}}^k` for exactly one $`\nu`; this
+  applies to a splitting character $`\upsilon`
+  ({forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.isSplittingOfRank_iff`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean`:
-`New.HeckeChar.IsSplitting` and `New.HeckeChar.isSplitting_iff`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean][SplittingCharacters]: the source's
+splitting-character predicate IsSplitting and its characterization lemma for that predicate.
 
 ## References
 
-* M. Harris, S. S. Kudla and W. J. Sweet, *Theta dichotomy for unitary groups*, J. Amer. Math. Soc.
+* M. Harris, S. S. Kudla and W. J. Sweet, _Theta dichotomy for unitary groups_, J. Amer. Math. Soc.
   9 (1996), §1.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SplittingCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean
 -/
 
 public noncomputable section
@@ -49,22 +58,24 @@ namespace TauCeti.GlobalNumberFields.HeckeCharacter
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
-/-- A Hecke character `χ` of a CM field is **splitting of rank `k`** relative to `υ` when it agrees
-with `υ ^ k` on the ideles fixed by conjugation. For a splitting character `υ`, whose restriction
-there is the quadratic character of `E / E⁺`, this is the condition of Harris, Kudla and Sweet. -/
+/-- A Hecke character {lean}`χ` of a CM field is *splitting of rank {lean}`k`* relative to {lean}`υ`
+when it agrees with $`\upsilon^k` on the ideles fixed by conjugation. For a splitting character
+{lean}`υ`, whose restriction there is the quadratic character of $`E / E^+`, this is the condition
+of Harris, Kudla and Sweet. -/
 def IsSplittingOfRank (χ υ : HeckeCharacter E) (k : ℕ) : Prop :=
   ∀ x : IdeleGroup (𝓞 E) E, complexConj E • x = x →
     χ (QuotientGroup.mk x) = υ (QuotientGroup.mk x) ^ k
 
-/-- Unfolding `IsSplittingOfRank`. -/
+/-- Unfolding {name}`IsSplittingOfRank`. -/
 theorem isSplittingOfRank_iff {χ υ : HeckeCharacter E} {k : ℕ} :
     χ.IsSplittingOfRank υ k ↔ ∀ x : IdeleGroup (𝓞 E) E, complexConj E • x = x →
       χ (QuotientGroup.mk x) = υ (QuotientGroup.mk x) ^ k :=
   Iff.rfl
 
-/-- **Splitting characters of rank `k`.** If `υ` squares to one on the ideles fixed by
-conjugation, a Hecke character `χ` is splitting of rank `k` relative to `υ` if and only if
-`χ = ν(· / conj ·) · υ⁻ᵏ` for exactly one automorphic character `ν` of the norm-one torus. -/
+/-- *Splitting characters of rank {lean}`k`.* If {lean}`υ` squares to one on the ideles fixed by
+conjugation, a Hecke character {lean}`χ` is splitting of rank {lean}`k` relative to {lean}`υ` if and
+only if $`\chi = \nu(\cdot / \operatorname{conj}(\cdot)) \cdot \upsilon^{-k}` for exactly one
+automorphic character $`\nu` of the norm-one torus. -/
 theorem isSplittingOfRank_iff_of_sq {υ : HeckeCharacter E}
     (hυ : ∀ x : IdeleGroup (𝓞 E) E, complexConj E • x = x → υ (QuotientGroup.mk x) ^ 2 = 1)
     (χ : HeckeCharacter E) (k : ℕ) :
@@ -83,9 +94,10 @@ theorem isSplittingOfRank_iff_of_sq {υ : HeckeCharacter E}
     (funext fun x ↦ hυ x.val x.property)]
   exact (hres (a := res χ) (b := res υ ^ k)).symm
 
-/-- **Splitting characters of rank `k`.** For a splitting character `υ`, a Hecke character `χ` is
-splitting of rank `k` if and only if `χ = ν(· / conj ·) · υ⁻ᵏ` for exactly one automorphic
-character `ν` of the norm-one torus. -/
+/-- *Splitting characters of rank {lean}`k`.* For a splitting character {lean}`υ`, a Hecke character
+{lean}`χ` is splitting of rank {lean}`k` if and only if
+$`\chi = \nu(\cdot / \operatorname{conj}(\cdot)) \cdot \upsilon^{-k}` for exactly one automorphic
+character $`\nu` of the norm-one torus. -/
 theorem IsSplitting.isSplittingOfRank_iff {Φ : CMType E} {υ : HeckeCharacter E}
     (hυ : υ.IsSplitting Φ) (χ : HeckeCharacter E) (k : ℕ) :
     χ.IsSplittingOfRank υ k ↔ ∃! ν, ofNormOneHom ν * υ⁻¹ ^ k = χ := by

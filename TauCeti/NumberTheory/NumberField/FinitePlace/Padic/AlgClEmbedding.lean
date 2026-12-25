@@ -11,39 +11,44 @@ public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Padic.Embedding
 public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 public import TauCeti.NumberTheory.Padics.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Embeddings of a number field into `PadicAlgCl p` inducing a given prime
+# Embeddings of a number field into {name}`PadicAlgCl` $`p` inducing a given prime
 
-For a number field `K`, a rational prime `p` and a finite place `v` of `K` above `p`, there is
-a ring homomorphism `σ : K →+* PadicAlgCl p` whose induced prime `σ.padicPrime p` is `v`
-(`TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq`). It is built from the normal closure `N`
-of `K` in `AlgebraicClosure K`: any embedding of `N` into the algebraically closed field
-`PadicAlgCl p` induces a prime of `𝓞 N` above `p`, and the Galois group of `N` over `ℚ`
-permutes those primes transitively (`AlgHom.exists_algEquiv_smul_padicPrime_asIdeal_eq`), so a
-Galois correction of the embedding induces a prime above `v`. Such a `σ` extends continuously
-to the completion `K_v`, matching the integers of `K_v` with
-`PadicAlgCl.integerValuationSubring p`
-(`RingHom.exists_continuous_ringHom_adicCompletion_padicAlgCl`).
+For a number field $`K`, a rational prime $`p` and a finite place $`v` of $`K` above $`p`, there is
+a ring homomorphism $`\sigma` from $`K` to {name}`PadicAlgCl` $`p` whose induced prime
+(its {name}`RingHom.padicPrime` at $`p`) is $`v`
+({forward}`TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq`). It is built from the normal closure
+$`N` of $`K` in {name}`AlgebraicClosure` of $`K`: any embedding of $`N` into the algebraically
+closed field {name}`PadicAlgCl` $`p` induces a prime of $`\mathcal{O} N` above
+$`p`, and the Galois group of $`N` over $`\mathbb{Q}` permutes those primes transitively
+({forward}`AlgHom.exists_algEquiv_smul_padicPrime_asIdeal_eq`), so a Galois correction of the
+embedding induces a prime above $`v`. Such a $`\sigma` extends continuously to the completion
+$`K_v`, matching the integers of $`K_v` with {name}`PadicAlgCl.integerValuationSubring` $`p`
+({forward}`RingHom.exists_continuous_ringHom_adicCompletion_padicAlgCl`).
 
 ## Main results
 
-* `AlgHom.exists_algEquiv_smul_padicPrime_asIdeal_eq`: for a finite Galois extension `N` of
-  `ℚ`, every prime of `𝓞 N` above `p` is a Galois conjugate of the prime induced by an
-  embedding `N →ₐ[ℚ] PadicAlgCl p`.
-* `TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq`: every finite place above `p` is induced by
-  an embedding into `PadicAlgCl p`.
-* `RingHom.exists_continuous_ringHom_adicCompletion_padicAlgCl`: such an embedding extends
+* {forward}`AlgHom.exists_algEquiv_smul_padicPrime_asIdeal_eq`: for a finite Galois extension $`N`
+  of $`\mathbb{Q}`, every prime of $`\mathcal{O} N` above $`p` is a Galois conjugate of the prime
+  induced by an embedding a $`\mathbb{Q}`-algebra homomorphism from $`N` to
+  {name}`PadicAlgCl` $`p`.
+* {forward}`TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq`: every finite place above $`p` is
+  induced by an embedding into {name}`PadicAlgCl` $`p`.
+* {forward}`RingHom.exists_continuous_ringHom_adicCompletion_padicAlgCl`: such an embedding extends
   continuously to the completion, compatibly with the rings of integers.
 
 ## Provenance
 
-These are the counterparts, for a general number field `K` and the library's
-`RingHom.padicPrime` in place of a custom type of finite places, of the existence clause of
-`New.IsPlaceOver.exists_isCompletionEmb` in grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207
-(`grh/src/Lib/ClassField/Places/DecompositionCompletion.lean`), Apache 2.0,
-Copyright 2026 Anthropic, PBC. The proofs here are new.
+These are the counterparts, for a general number field $`K` and the library's
+{name}`RingHom.padicPrime` in place of a custom type of finite places, of the existence clause of
+the source's completion-embedding existence theorem (New.IsPlaceOver.exists\_isCompletionEmb) in
+grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207 (file
+grh/src/Lib/ClassField/Places/DecompositionCompletion.lean), Apache 2.0, Copyright 2026 Anthropic,
+PBC. The proofs here are new.
 -/
 
 public section
@@ -58,10 +63,10 @@ variable {K : Type*} [Field K] [NumberField K] (p : ℕ) [Fact p.Prime]
 
 namespace AlgHom
 
-/-- **Transitivity step for embeddings into `PadicAlgCl p`.** Let `N` be a finite Galois
-extension of `ℚ`. Any prime of `𝓞 N` above the rational prime `p` is the Galois conjugate
-of the prime induced by any embedding of `N` into `PadicAlgCl p`: the Galois group permutes
-the primes above `p` transitively. -/
+/-- *Transitivity step for embeddings into {lean}`PadicAlgCl p`.* Let {lean}`N` be a finite Galois
+extension of $`\mathbb{Q}`. Any prime of {lean}`𝓞 N` above the rational prime {lean}`p` is the
+Galois conjugate of the prime induced by any embedding of {lean}`N` into {lean}`PadicAlgCl p`: the
+Galois group permutes the primes above {lean}`p` transitively. -/
 theorem exists_algEquiv_smul_padicPrime_asIdeal_eq {N : Type*} [Field N] [Algebra ℚ N]
     [NumberField N] [IsGalois ℚ N] (ι₀ : N →ₐ[ℚ] PadicAlgCl p)
     {P₁ : Ideal (𝓞 N)} [P₁.IsPrime] (hP₁ : (p : 𝓞 N) ∈ P₁) :
@@ -75,9 +80,10 @@ theorem exists_algEquiv_smul_padicPrime_asIdeal_eq {N : Type*} [Field N] [Algebr
 
 end AlgHom
 
-/-- **An embedding of `K` into `PadicAlgCl p` inducing a given place above `p`.** For every
-finite place `v` of a number field `K` lying above the rational prime `p`, there is a
-ring homomorphism `σ : K →+* PadicAlgCl p` whose induced prime (`RingHom.padicPrime`) is `v`. -/
+/-- *An embedding of {lean}`K` into {lean}`PadicAlgCl p` inducing a given place above {lean}`p`.*
+For every finite place {lean}`v` of a number field {lean}`K` lying above the rational prime
+{lean}`p`, there is a ring homomorphism $`\sigma` : {lean}`K →+* PadicAlgCl p` whose induced prime
+({name}`RingHom.padicPrime`) is {lean}`v`. -/
 theorem TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq (hv : (p : 𝓞 K) ∈ v.asIdeal) :
     ∃ σ : K →+* PadicAlgCl p, σ.padicPrime p = v := by
   -- The embedding is the restriction to `K` of an embedding of the normal closure
@@ -127,11 +133,11 @@ theorem TauCeti.exists_ringHom_padicAlgCl_padicPrime_eq (hv : (p : 𝓞 K) ∈ v
 
 namespace RingHom
 
-/-- **Extension of an embedding to the completion.** The embedding `σ : K →+* PadicAlgCl p`
-inducing `v` extends to a continuous ring homomorphism `K_v →+* PadicAlgCl p`, and an element
-of `K_v` maps into `integerValuationSubring p` exactly when it is an integer of `K_v`. This
-is the extension supplied by `RingHom.adicCompletionExtension`, transported along
-`σ.padicPrime p = v`. -/
+/-- *Extension of an embedding to the completion.* The embedding {lean}`σ : K →+* PadicAlgCl p`
+inducing {lean}`v` extends to a continuous ring homomorphism from $`K_v` to {lean}`PadicAlgCl p`,
+and an element of $`K_v` maps into $`\operatorname{integerValuationSubring}(p)` exactly when it is
+an integer of $`K_v`. This is the extension supplied by {name}`RingHom.adicCompletionExtension`,
+transported along {lean}`σ.padicPrime p = v`. -/
 theorem exists_continuous_ringHom_adicCompletion_padicAlgCl (σ : K →+* PadicAlgCl p)
     (hσ : σ.padicPrime p = v) :
     ∃ e : v.adicCompletion K →+* PadicAlgCl p, Continuous e ∧

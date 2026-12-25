@@ -16,46 +16,63 @@ import TauCeti.RingTheory.DedekindDomain.Different.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CosetExpansion
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poisson summation on `𝔸_K^ι`
+# Poisson summation on $`\mathbb{A}_K^{\iota}`
 
-Let `K` be a number field with adeles `𝔸_K = K_∞ × 𝔸_f`, let `ι` be a finite type, and let
-`S(𝔸_K^ι)` (`adelePiSchwartzBruhat`) be the Schwartz–Bruhat space of `𝔸_K^ι` with its self-dual
-Fourier transform `𝓕 f (y) = ∫ ψ (-∑ᵢ xᵢ yᵢ) f (x) dx` (`adelePiFourier`). This file proves
-**Poisson summation** for the lattice `K^ι ⊂ 𝔸_K^ι`: for `f ∈ S(𝔸_K^ι)` both `γ ↦ f γ` and
-`γ ↦ 𝓕 f γ` are summable over `K^ι`, hence absolutely summable since `ℂ` is finite-dimensional
-(`summable_norm_iff`), and `∑_{γ ∈ K^ι} 𝓕 f (γ) = ∑_{γ ∈ K^ι} f (γ)`
-(`tsum_adelePiFourier_algebraMap`).
+Let $`K` be a number field with adeles $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f`, let
+$`\iota` be a finite type, and let $`S(\mathbb{A}_K^{\iota})`
+({forward_lean (ns := TauCeti.GlobalNumberFields.IsPoissonPair)}`adelePiSchwartzBruhat`) be the
+Schwartz–Bruhat space of $`\mathbb{A}_K^{\iota}` with its self-dual Fourier transform
+$`\mathcal{F} f(y) = \int \psi(-\sum_i x_i y_i) f(x) \, dx`
+({forward_lean (ns := TauCeti.GlobalNumberFields.IsPoissonPair)}`adelePiFourier`). This file proves
+*Poisson summation* for the lattice $`K^{\iota} \subset \mathbb{A}_K^{\iota}`: for
+$`f \in S(\mathbb{A}_K^{\iota})` both $`\gamma \mapsto f \gamma` and
+$`\gamma \mapsto \mathcal{F} f \gamma` are summable over $`K^{\iota}`, hence absolutely summable
+since $`\mathbb{C}` is finite-dimensional ({name}`summable_norm_iff`), and
+$`\sum_{\gamma \in K^{\iota}} \mathcal{F} f (\gamma) = \sum_{\gamma \in K^{\iota}} f (\gamma)`
+({forward (full := TauCeti.GlobalNumberFields.tsum_adelePiFourier_algebraMap)}`tsum_adelePiFourier_algebraMap`).
 
-The archimedean factor of a generator of `S(𝔸_K^ι)` is a Schwartz function on `(ℝ^{r₁} × ℂ^{r₂})^ι`
-that need not be a product, so the one-variable formula `tsum_adeleFourier_algebraMap` does not
-apply coordinatewise. Instead, both sides are linear in `f`, and a test function on `𝔸_f^ι` is a
-finite combination of products `∏ᵢ 1_{yᵢ + Iᵢ Ô} (xᵢ)` of cosets of adelic ideals
-(`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`), where by
-density of `K` in `𝔸_f` the `yᵢ` may be taken in `K`. For the generator `φ ⊗ ∏ᵢ 1_{bᵢ + Iᵢ Ô}` with
-`bᵢ ∈ K`, the `K^ι`-points of the support are `b + ∏ᵢ Iᵢ`, so the left side is
-`∑_{ℓ ∈ ∏ σ(Iᵢ)} φ (σ b + ℓ)`. The transform is
-`mixedPiFourier K ι φ ⊗ ∏ᵢ |d_K|^(-1/2) 𝓕_f 1_{bᵢ + Iᵢ Ô}` (`adelePiFourier_adelePiTensor_prod`),
-whose `K^ι`-points are `∏ᵢ Iᵢ^∨`, `Iᵢ^∨ = 𝔇⁻¹ Iᵢ⁻¹`. Poisson
-summation over the product lattice `∏ σ(Iᵢ)` of `(ℝ^{r₁} × ℂ^{r₂})^ι`
-(`TauCeti.NumberField.mixedEmbedding.tsum_pi_eq_tsum_pi_mixedDual`), whose dual is
-`∏ -T σ(Iᵢ^∨)` (`TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`), identifies the two.
-The constants cancel in each coordinate: `|d_K|^(-1/2) μ_f(Iᵢ Ô) 2^{r₂} covol σ(Iᵢ) = 1`
-(`sqrt_abs_discr_mul_inv_covolume_idealLattice`), the factor `2^{r₂}` coming from the measure `μ_∞`.
+The archimedean factor of a generator of $`S(\mathbb{A}_K^{\iota})` is a Schwartz function on
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` that need not be a product, so the
+one-variable formula
+{name (full := TauCeti.GlobalNumberFields.tsum_adeleFourier_algebraMap)}`tsum_adeleFourier_algebraMap`
+does not apply coordinatewise. Instead, both sides are linear in $`f`, and a test function on
+$`\mathbb{A}_f^{\iota}` is a finite combination of products $`\prod_i 1_{y_i + I_i \hat{O}}(x_i)` of
+cosets of adelic ideals
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`), where by
+density of $`K` in $`\mathbb{A}_f` the $`y_i` may be taken in $`K`. For the generator
+$`\varphi \otimes \prod_i 1_{b_i + I_i \hat{O}}` with $`b_i \in K`, the $`K^{\iota}`-points of the
+support are $`b + \prod_i I_i`, so the left side is
+$`\sum_{\ell \in \prod \sigma(I_i)} \varphi(\sigma(b) + \ell)`. The transform is
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod_i |d_K|^{-1/2} \mathcal{F}_f 1_{b_i + I_i \hat{O}}`
+({name (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_prod)}`adelePiFourier_adelePiTensor_prod`),
+whose $`K^{\iota}`-points are $`\prod_i I_i^{\vee}`, $`I_i^{\vee} = \mathfrak{D}^{-1} I_i^{-1}`.
+Poisson summation over the product lattice $`\prod \sigma(I_i)` of
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`
+({name}`TauCeti.NumberField.mixedEmbedding.tsum_pi_eq_tsum_pi_mixedDual`), whose dual is
+$`\prod -T \sigma(I_i^{\vee})` ({name}`TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`),
+identifies the two. The constants cancel in each coordinate:
+$`|d_K|^{-1/2} \mu_f(I_i \hat{O}) 2^{r_2} \operatorname{covol} \sigma(I_i) = 1`
+({name (full := TauCeti.GlobalNumberFields.sqrt_abs_discr_mul_inv_covolume_idealLattice)}`sqrt_abs_discr_mul_inv_covolume_idealLattice`),
+the factor $`2^{r_2}` coming from the measure $`\mu_{\infty}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.summable_algebraMap_of_mem_adelePiSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.summable_adelePiFourier_algebraMap`: summability over `K^ι`.
-* `TauCeti.GlobalNumberFields.tsum_adelePiFourier_algebraMap`: Poisson summation,
-  `∑_{γ ∈ K^ι} 𝓕 f (γ) = ∑_{γ ∈ K^ι} f (γ)`.
+* {forward}`TauCeti.GlobalNumberFields.summable_algebraMap_of_mem_adelePiSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.summable_adelePiFourier_algebraMap`: summability over
+  $`K^{\iota}`.
+* {forward}`TauCeti.GlobalNumberFields.tsum_adelePiFourier_algebraMap`: Poisson summation,
+  $`\sum_{\gamma \in K^{\iota}} \mathcal{F} f (\gamma) = \sum_{\gamma \in K^{\iota}} f (\gamma)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -80,8 +97,9 @@ local notation "𝔇⁻¹" => Units.mk0 (FractionalIdeal.dual ℤ ℚ (1 : Fract
 /-! ### The archimedean transform in Euclidean terms -/
 
 open scoped Classical in
-/-- `mixedPiFourier K ι φ v` is `2 ^ (r₂ |ι|)` times the Euclidean transform of `φ` for the volume
-of `(ℝ^{r₁} × ℂ^{r₂})^ι`, at `-T v` with `T = traceToEuclidean K`. -/
+/-- {lean}`mixedPiFourier K ι φ v` is $`2^{r_2 |\iota|}` times the Euclidean transform of {lean}`φ`
+for the volume of $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`, at $`-T v` with
+$`T = \operatorname{traceToEuclidean}(K)`. -/
 private theorem mixedPiFourier_eq_mul_integral (φ : 𝓢(ι → mixedSpace K, ℂ))
     (v : ι → mixedSpace K) :
     mixedPiFourier K ι φ v = ((2 : ℂ) ^ nrComplexPlaces K) ^ Fintype.card ι *
@@ -95,7 +113,7 @@ private theorem mixedPiFourier_eq_mul_integral (φ : 𝓢(ι → mixedSpace K, �
 /-! ### Generators -/
 
 open scoped Classical in
-/-- The generator `φ ⊗ ∏ᵢ 1_{yᵢ + Iᵢ Ô}` of `S(𝔸_K^ι)`. -/
+/-- The generator $`\varphi \otimes \prod_i 1_{y_i + I_i \hat{O}}` of $`S(\mathbb{A}_K^{\iota})`. -/
 private def gen (φ : 𝓢(ι → mixedSpace K, ℂ)) (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (y : ι → 𝔸f) : (ι → 𝔸[K]) → ℂ :=
   adelePiTensor K φ fun x ↦ ∏ i, (finiteAdelicIdeal (I i) : Set 𝔸f).indicator 1 (x i - y i)
@@ -110,7 +128,7 @@ private theorem gen_mem (φ : 𝓢(ι → mixedSpace K, ℂ)) (I : ι → (Fract
 
 omit [Fintype ι] in
 open scoped Classical in
-/-- `coeIdealLatticeEquiv` on the coordinates of a point of `∏ᵢ Iᵢ`. -/
+/-- {name}`coeIdealLatticeEquiv` on the coordinates of a point of $`\prod_i I_i`. -/
 private theorem coe_coeIdealLatticeEquiv_univPi (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ)
     (x : univ.pi fun i ↦ ((I i : FractionalIdeal (𝓞 K)⁰ K) : Set K)) (i : ι) :
     (coeIdealLatticeEquiv (I i) (Equiv.Set.univPi _ x i) : mixedSpace K) =
@@ -118,8 +136,8 @@ private theorem coe_coeIdealLatticeEquiv_univPi (I : ι → (FractionalIdeal (�
   coe_coeIdealLatticeEquiv (I i) _
 
 open scoped Classical in
-/-- At `γ ∈ K^ι`, the generator `φ ⊗ ∏ᵢ 1_{bᵢ + Iᵢ Ô}` with `b ∈ K^ι` is
-`φ (σ γ) ∏ᵢ 1_{Iᵢ} (γᵢ - bᵢ)`. -/
+/-- At $`\gamma \in K^{\iota}`, the generator $`\varphi \otimes \prod_i 1_{b_i + I_i \hat{O}}` with
+$`b \in K^{\iota}` is $`\varphi(\sigma(\gamma)) \prod_i 1_{I_i}(\gamma_i - b_i)`. -/
 private theorem gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
     (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b γ : ι → K) :
     gen φ I (fun i ↦ algebraMap K 𝔸f (b i)) (fun i ↦ algebraMap K 𝔸[K] (γ i)) =
@@ -130,8 +148,9 @@ private theorem gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
     ← Pi.one_def]
 
 open scoped Classical in
-/-- The `K^ι`-sum of the generator `φ ⊗ ∏ᵢ 1_{bᵢ + Iᵢ Ô}`, `b ∈ K^ι`, is the lattice sum
-`∑_{ℓ ∈ ∏ σ(Iᵢ)} φ (σ b + ℓ)`. -/
+/-- The $`K^{\iota}`-sum of the generator $`\varphi \otimes \prod_i 1_{b_i + I_i \hat{O}}`,
+$`b \in K^{\iota}`, is the lattice sum
+$`\sum_{\ell \in \prod \sigma(I_i)} \varphi(\sigma(b) + \ell)`. -/
 private theorem hasSum_gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
     (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b : ι → K) :
     HasSum (fun γ : ι → K ↦
@@ -161,9 +180,11 @@ private theorem hasSum_gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
   rw [coe_coeIdealLatticeEquiv_univPi]
 
 open scoped Classical in
-/-- At `γ ∈ K^ι`, the transform of the generator `φ ⊗ ∏ᵢ 1_{bᵢ + Iᵢ Ô}` with `b ∈ K^ι` is supported
-on `∏ᵢ Iᵢ^∨`, where it is `∏ᵢ (|d_K|^(-1/2) μ_f(Iᵢ Ô))` times
-`mixedPiFourier K ι φ (σ γ) exp (2πi ∑ᵢ ⟨σ bᵢ, -T (σ γᵢ)⟩)`. -/
+/-- At $`\gamma \in K^{\iota}`, the transform of the generator
+$`\varphi \otimes \prod_i 1_{b_i + I_i \hat{O}}` with $`b \in K^{\iota}` is supported on
+$`\prod_i I_i^{\vee}`, where it is $`\prod_i (|d_K|^{-1/2} \mu_f(I_i \hat{O}))` times
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi)(\sigma(\gamma)) \exp(2\pi i \sum_i \langle \sigma(b_i), -T(\sigma(\gamma_i)) \rangle)`.
+-/
 private theorem adelePiFourier_gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
     (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b γ : ι → K) :
     adelePiFourier K ι (gen φ I fun i ↦ algebraMap K 𝔸f (b i))
@@ -194,7 +215,8 @@ private theorem adelePiFourier_gen_algebraMap (φ : 𝓢(ι → mixedSpace K, �
   ring
 
 open scoped Classical in
-/-- The points of `K^ι` in `∏ᵢ Iᵢ^∨` are, through `γ ↦ -T (σ γ)`, the dual lattice of `∏ᵢ σ(Iᵢ)`. -/
+/-- The points of $`K^{\iota}` in $`\prod_i I_i^{\vee}` are, through
+$`\gamma \mapsto -T(\sigma(\gamma))`, the dual lattice of $`\prod_i \sigma(I_i)`. -/
 private def dualEquiv (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     univ.pi (fun i ↦ (((𝔇⁻¹ * (I i)⁻¹ : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
       FractionalIdeal (𝓞 K)⁰ K) : Set K)) ≃ ((i : ι) → mixedDual K (idealLattice K (I i))) :=
@@ -214,7 +236,8 @@ private theorem coe_dualEquiv_apply (I : ι → (FractionalIdeal (𝓞 K)⁰ K)�
 
 open scoped Classical in
 /-- The constants of Poisson summation cancel:
-`∏ᵢ (|d_K|^(-1/2) μ_f(Iᵢ Ô)) 2^{r₂ |ι|} ∏ᵢ covol σ(Iᵢ) = 1`. -/
+$`\prod_i (|d_K|^{-1/2} \mu_f(I_i \hat{O})) 2^{r_2 |\iota|} \prod_i \operatorname{covol} \sigma(I_i) = 1`.
+-/
 private theorem prod_mul_covolume_idealLattice (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     (∏ i, (((√|(discr K : ℝ)|)⁻¹ : ℝ) : ℂ) *
         (((finiteAdeleHaar K).real (finiteAdelicIdeal (I i)) : ℝ) : ℂ)) *
@@ -239,8 +262,10 @@ private theorem prod_mul_covolume_idealLattice (I : ι → (FractionalIdeal (�
   field_simp
 
 open scoped Classical in
-/-- The `K^ι`-sum of the transform of `φ ⊗ ∏ᵢ 1_{bᵢ + Iᵢ Ô}`, `b ∈ K^ι`, is the lattice sum
-`∑_{ℓ ∈ ∏ σ(Iᵢ)} φ (σ b + ℓ)`, by Poisson summation over `∏ σ(Iᵢ)`. -/
+/-- The $`K^{\iota}`-sum of the transform of $`\varphi \otimes \prod_i 1_{b_i + I_i \hat{O}}`,
+$`b \in K^{\iota}`, is the lattice sum
+$`\sum_{\ell \in \prod \sigma(I_i)} \varphi(\sigma(b) + \ell)`, by Poisson summation over
+$`\prod \sigma(I_i)`. -/
 private theorem hasSum_adelePiFourier_gen_algebraMap (φ : 𝓢(ι → mixedSpace K, ℂ))
     (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b : ι → K) :
     HasSum (fun γ : ι → K ↦ adelePiFourier K ι (gen φ I fun i ↦ algebraMap K 𝔸f (b i))
@@ -262,10 +287,11 @@ private theorem hasSum_adelePiFourier_gen_algebraMap (φ : 𝓢(ι → mixedSpac
   · rw [tsum_pi_eq_tsum_pi_mixedDual,
       ← eq_inv_of_mul_eq_one_left (prod_mul_covolume_idealLattice (K := K) I)]
 
-/-! ### Poisson summation on `S(𝔸_K^ι)` -/
+/-! ### Poisson summation on $`S(\mathbb{A}_K^{\iota})` -/
 
 variable (K ι) in
-/-- `f` satisfies Poisson summation over `K^ι`: `f` and `𝓕 f` sum over `K^ι` to the same value. -/
+/-- {lean}`f` satisfies Poisson summation over $`K^{\iota}`: {lean}`f` and $`\mathcal{F} f` sum over
+$`K^{\iota}` to the same value. -/
 private def IsPoissonPair (f : (ι → 𝔸[K]) → ℂ) : Prop :=
   ∃ S : ℂ, HasSum (fun γ : ι → K ↦ f fun i ↦ algebraMap K 𝔸[K] (γ i)) S ∧
     HasSum (fun γ : ι → K ↦ adelePiFourier K ι f fun i ↦ algebraMap K 𝔸[K] (γ i)) S
@@ -291,8 +317,9 @@ private theorem IsPoissonPair.smul (c : ℂ) {f : (ι → 𝔸[K]) → ℂ} (hPf
   exact h2.mul_left c
 
 open scoped Classical in
-/-- Poisson summation for a generator `φ ⊗ ∏ᵢ 1_{yᵢ + Iᵢ Ô}` with `y` any point of `𝔸_f^ι`: since
-`K` is dense in `𝔸_f`, the coset `yᵢ + Iᵢ Ô` is `bᵢ + Iᵢ Ô` for some `bᵢ ∈ K`. -/
+/-- Poisson summation for a generator $`\varphi \otimes \prod_i 1_{y_i + I_i \hat{O}}` with
+{lean}`y` any point of $`\mathbb{A}_f^{\iota}`: since {lean}`K` is dense in $`\mathbb{A}_f`, the
+coset $`y_i + I_i \hat{O}` is $`b_i + I_i \hat{O}` for some $`b_i \in K`. -/
 private theorem isPoissonPair_gen (φ : 𝓢(ι → mixedSpace K, ℂ))
     (I : ι → (FractionalIdeal (𝓞 K)⁰ K)ˣ) (y : ι → 𝔸f) : IsPoissonPair K ι (gen φ I y) := by
   choose b hb using fun i ↦ (denseRange_algebraMap (𝓞 K) K).exists_mem_open
@@ -306,8 +333,8 @@ private theorem isPoissonPair_gen (φ : 𝓢(ι → mixedSpace K, ℂ))
   exact ⟨_, hasSum_gen_algebraMap φ I b, hasSum_adelePiFourier_gen_algebraMap φ I b⟩
 
 open scoped Classical in
-/-- Poisson summation holds on `S(𝔸_K^ι)`: a test function on `𝔸_f^ι` is a finite combination of
-the products `∏ᵢ 1_{yᵢ + Iᵢ Ô}`. -/
+/-- Poisson summation holds on $`S(\mathbb{A}_K^{\iota})`: a test function on
+$`\mathbb{A}_f^{\iota}` is a finite combination of the products $`\prod_i 1_{y_i + I_i \hat{O}}`. -/
 private theorem isPoissonPair_of_mem {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K ι) :
     IsPoissonPair K ι f := by
   induction hf using adelePiSchwartzBruhat_induction with
@@ -332,21 +359,23 @@ private theorem isPoissonPair_of_mem {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈ 
   | add f g hf hg hPf hPg => exact hPf.add hf hg hPg
   | smul c f _ hPf => exact hPf.smul c
 
-/-- **Schwartz–Bruhat functions on `𝔸_K^ι` are summable over `K^ι`.** Since `ℂ` is
-finite-dimensional, the sum converges absolutely (`summable_norm_iff`). -/
+/-- *Schwartz–Bruhat functions on $`\mathbb{A}_K^{\iota}` are summable over $`K^{\iota}`.* Since
+$`\mathbb{C}` is finite-dimensional, the sum converges absolutely ({name}`summable_norm_iff`). -/
 theorem summable_algebraMap_of_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) :
     Summable fun γ : ι → K ↦ f fun i ↦ algebraMap K 𝔸[K] (γ i) :=
   (isPoissonPair_of_mem hf).choose_spec.1.summable
 
-/-- **The transform of a Schwartz–Bruhat function on `𝔸_K^ι` is summable over `K^ι`.** -/
+/-- *The transform of a Schwartz–Bruhat function on $`\mathbb{A}_K^{\iota}` is summable over
+$`K^{\iota}`.* -/
 theorem summable_adelePiFourier_algebraMap {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) :
     Summable fun γ : ι → K ↦ adelePiFourier K ι f fun i ↦ algebraMap K 𝔸[K] (γ i) :=
   (isPoissonPair_of_mem hf).choose_spec.2.summable
 
-/-- **Poisson summation on `𝔸_K^ι`**, as a `HasSum`: for `f ∈ S(𝔸_K^ι)`, the self-dual transform
-`𝓕 f` sums over `K^ι` to `∑_{γ ∈ K^ι} f (γ)`. -/
+/-- *Poisson summation on $`\mathbb{A}_K^{\iota}`*, as a {name}`HasSum`: for
+$`f \in S(\mathbb{A}_K^{\iota})`, the self-dual transform $`\mathcal{F} f` sums over $`K^{\iota}` to
+$`\sum_{\gamma \in K^{\iota}} f (\gamma)`. -/
 theorem hasSum_adelePiFourier_algebraMap {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) :
     HasSum (fun γ : ι → K ↦ adelePiFourier K ι f fun i ↦ algebraMap K 𝔸[K] (γ i))
@@ -354,10 +383,13 @@ theorem hasSum_adelePiFourier_algebraMap {f : (ι → 𝔸[K]) → ℂ}
   obtain ⟨S, h1, h2⟩ := isPoissonPair_of_mem hf
   rwa [h1.tsum_eq]
 
-/-- **Poisson summation on `𝔸_K^ι`.** For a Schwartz–Bruhat function `f` on `𝔸_K^ι` and its
-transform `𝓕 f (y) = ∫ ψ (-∑ᵢ xᵢ yᵢ) f (x) dx` for the standard character and the self-dual
-measure, `∑_{γ ∈ K^ι} 𝓕 f (γ) = ∑_{γ ∈ K^ι} f (γ)`; both series converge absolutely
-(`summable_algebraMap_of_mem_adelePiSchwartzBruhat`, `summable_adelePiFourier_algebraMap`). -/
+/-- *Poisson summation on $`\mathbb{A}_K^{\iota}`.* For a Schwartz–Bruhat function {lean}`f` on
+$`\mathbb{A}_K^{\iota}` and its transform
+$`\mathcal{F} f(y) = \int \psi(-\sum_i x_i y_i) f(x) \, dx` for the standard character and the
+self-dual measure,
+$`\sum_{\gamma \in K^{\iota}} \mathcal{F} f (\gamma) = \sum_{\gamma \in K^{\iota}} f (\gamma)`; both
+series converge absolutely ({name}`summable_algebraMap_of_mem_adelePiSchwartzBruhat`,
+{name}`summable_adelePiFourier_algebraMap`). -/
 theorem tsum_adelePiFourier_algebraMap {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) :
     ∑' γ : ι → K, adelePiFourier K ι f (fun i ↦ algebraMap K 𝔸[K] (γ i)) =

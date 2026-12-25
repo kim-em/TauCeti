@@ -17,51 +17,59 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import Mathlib.RingTheory.Norm.Transitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm map of adeles
 
-Let `L / K` be an extension of number fields. The norm of `L / K` extends to a multiplicative map
-`N_{L/K} : 𝔸_L → 𝔸_K` of adele rings, defined place by place: the component of `N_{L/K}(x)` at a
-place `v` of `K` is the product, over the finitely many places `w ∣ v` of `L`, of the local norms
-`N_{L_w/K_v}(x_w)`. At an infinite place this includes the norm `z ↦ |z|²` of `ℂ` over `ℝ` when a
-complex place lies over a real one.
+Let $`L / K` be an extension of number fields. The norm of $`L / K` extends to a multiplicative map
+$`N_{L/K} : \mathbb{A}_L \to \mathbb{A}_K` of adele rings, defined place by place: the component of
+$`N_{L/K}(x)` at a place $`v` of $`K` is the product, over the finitely many places $`w \mid v` of
+$`L`, of the local norms $`N_{L_w/K_v}(x_w)`. At an infinite place this includes the norm
+$`z \mapsto |z|^2` of $`\mathbb{C}` over $`\mathbb{R}` when a complex place lies over a real one.
 
 The finite component is again a finite adele because the local norm carries the completed integer
-ring `𝒪_w` into `𝒪_v` (`IsDedekindDomain.HeightOneSpectrum.norm_mem_adicCompletionIntegers`), and
-only finitely many places of `K` lie below the finitely many places of `L` at which a given finite
-adele of `L` is not integral.
+ring $`\mathcal{O}_w` into $`\mathcal{O}_v`
+({name}`IsDedekindDomain.HeightOneSpectrum.norm_mem_adicCompletionIntegers`), and only finitely many
+places of $`K` lie below the finitely many places of $`L` at which a given finite adele of $`L` is
+not integral.
 
 The norm map is multiplicative but not additive. It extends the global norm along the diagonal
-embeddings: placewise, this is the semilocal factorization `N_{L/K}(x) = ∏_{w ∣ v} N_{L_w/K_v}(x)`.
-On adeles extended from `K` it is the `[L : K]`-th power, since the local degrees `[L_w : K_v]`
-over a fixed place `v` add up to `[L : K]`. The induced maps on ideles and idele classes are in
-`TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative`.
+embeddings: placewise, this is the semilocal factorization
+$`N_{L/K}(x) = \prod_{w \mid v} N_{L_w/K_v}(x)`. On adeles extended from $`K` it is the
+$`[L : K]`-th power, since the local degrees $`[L_w : K_v]` over a fixed place $`v` add up to
+$`[L : K]`. The induced maps on ideles and idele classes are in
+{module -checked}`TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.finiteAdeleNorm`, `TauCeti.GlobalNumberFields.infiniteAdeleNorm`:
-  the norm maps of finite and of infinite adeles.
-* `TauCeti.GlobalNumberFields.adeleNorm`: the norm map `𝔸_L →* 𝔸_K` of adele rings.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleNorm`,
+  {forward}`TauCeti.GlobalNumberFields.infiniteAdeleNorm`: the norm maps of finite and of infinite
+  adeles.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm`: the norm map $`\mathbb{A}_L \to \mathbb{A}_K` (a
+  monoid homomorphism) of adele rings.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleNorm_apply`,
-  `TauCeti.GlobalNumberFields.infiniteAdeleNorm_apply`: the component at a place `v` of `K` is the
-  product of the local norms at the places above `v`.
-* `TauCeti.GlobalNumberFields.finiteAdeleNorm_mem_integralAdeles`: the finite adele norm carries
-  `Ô_L` into `Ô_K`.
-* `TauCeti.GlobalNumberFields.adeleNorm_algebraMap`: the adele norm of a principal adele is the
-  principal adele of the global norm.
-* `TauCeti.GlobalNumberFields.unitsMap_finiteAdeleNorm_unitEmbedding`: the norm of a principal
-  finite idele is the principal finite idele of the global norm.
-* `TauCeti.GlobalNumberFields.adeleNorm_adeleExtension`: the adele norm of an adele extended from
-  `K` is its `[L : K]`-th power.
-* `TauCeti.GlobalNumberFields.adeleNorm_comp`: norm maps compose in towers of number fields.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleNorm_apply`,
+  {forward}`TauCeti.GlobalNumberFields.infiniteAdeleNorm_apply`: the component at a place $`v` of
+  $`K` is the product of the local norms at the places above $`v`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleNorm_mem_integralAdeles`: the finite adele norm
+  carries $`\hat{O}_L` into $`\hat{O}_K`.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_algebraMap`: the adele norm of a principal adele is
+  the principal adele of the global norm.
+* {forward}`TauCeti.GlobalNumberFields.unitsMap_finiteAdeleNorm_unitEmbedding`: the norm of a
+  principal finite idele is the principal finite idele of the global norm.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_adeleExtension`: the adele norm of an adele
+  extended from $`K` is its $`[L : K]`-th power.
+* {forward}`TauCeti.GlobalNumberFields.adeleNorm_comp`: norm maps compose in towers of number
+  fields.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, (8.4), and Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, (8.4), and Chapter VI, §2.
 -/
 
 public section
@@ -77,8 +85,8 @@ variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Alge
 
 /-! ### Finite adeles -/
 
-/-- The product of local norms above `v` is integral if every source coordinate above `v`
-is integral. -/
+/-- The product of local norms above {lean}`v` is integral if every source coordinate above
+{lean}`v` is integral. -/
 theorem finprod_norm_mem_adicCompletionIntegers
     (x : ∀ w : HeightOneSpectrum (𝓞 L), w.adicCompletion L)
     (v : HeightOneSpectrum (𝓞 K))
@@ -89,8 +97,8 @@ theorem finprod_norm_mem_adicCompletionIntegers
     HeightOneSpectrum.norm_mem_adicCompletionIntegers v w.val
       (hx w.val (HeightOneSpectrum.ext w.property.over.symm))
 
-/-- The product over the places `w ∣ v` of the local norms of a finite adele of `L` lies in `𝒪_v`
-for all but finitely many finite places `v` of `K`. -/
+/-- The product over the places $`w \mid v` of the local norms of a finite adele of {lean}`L` lies
+in $`\mathcal{O}_v` for all but finitely many finite places $`v` of {lean}`K`. -/
 private theorem eventually_finprod_norm_mem_adicCompletionIntegers
     (x : FiniteAdeleRing (𝓞 L) L) :
     ∀ᶠ v : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
@@ -106,9 +114,9 @@ private theorem eventually_finprod_norm_mem_adicCompletionIntegers
   by_contra hw
   exact hvS ⟨w, hw, hwv⟩
 
-/-- **The norm map of finite adeles.** For an extension `L / K` of number fields, the component of
-the norm of a finite adele `x` of `L` at a finite place `v` of `K` is `∏_{w ∣ v} N_{L_w/K_v}(x_w)`.
-It is multiplicative but not additive. -/
+/-- *The norm map of finite adeles.* For an extension $`L / K` of number fields, the component of
+the norm of a finite adele $`x` of {lean}`L` at a finite place $`v` of {lean}`K` is
+$`\prod_{w \mid v} N_{L_w/K_v}(x_w)`. It is multiplicative but not additive. -/
 def finiteAdeleNorm : FiniteAdeleRing (𝓞 L) L →* FiniteAdeleRing (𝓞 K) K where
   toFun x := ⟨fun v ↦ ∏ᶠ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal},
       Algebra.norm (v.adicCompletion K) (x w.val),
@@ -120,8 +128,8 @@ def finiteAdeleNorm : FiniteAdeleRing (𝓞 L) L →* FiniteAdeleRing (𝓞 K) K
       (finprod_mul_distrib (Set.toFinite _) (Set.toFinite _))
 
 variable {K L} in
-/-- The component of the finite adele norm at `v` is the product of the local norms at the places
-above `v`. -/
+/-- The component of the finite adele norm at {lean}`v` is the product of the local norms at the
+places above {lean}`v`. -/
 @[simp]
 theorem finiteAdeleNorm_apply (x : FiniteAdeleRing (𝓞 L) L) (v : HeightOneSpectrum (𝓞 K)) :
     finiteAdeleNorm K L x v =
@@ -131,7 +139,7 @@ theorem finiteAdeleNorm_apply (x : FiniteAdeleRing (𝓞 L) L) (v : HeightOneSpe
 
 variable {K L} in
 /-- The finite adele norm carries integral finite adeles to integral finite adeles: the local
-norms carry `𝒪_w` into `𝒪_v`. -/
+norms carry $`\mathcal{O}_w` into $`\mathcal{O}_v`. -/
 theorem finiteAdeleNorm_mem_integralAdeles {a : FiniteAdeleRing (𝓞 L) L}
     (ha : a ∈ FiniteAdeleRing.integralAdeles (𝓞 L) L) :
     finiteAdeleNorm K L a ∈ FiniteAdeleRing.integralAdeles (𝓞 K) K :=
@@ -141,7 +149,7 @@ theorem finiteAdeleNorm_mem_integralAdeles {a : FiniteAdeleRing (𝓞 L) L}
       fun w _ ↦ FiniteAdeleRing.mem_integralAdeles.mp ha w
 
 attribute [local instance] Fintype.ofFinite in
-/-- The finite adele norm extends the norm of `L / K` along the diagonal embeddings. -/
+/-- The finite adele norm extends the norm of $`L / K` along the diagonal embeddings. -/
 @[simp]
 theorem finiteAdeleNorm_algebraMap (x : L) :
     finiteAdeleNorm K L (algebraMap L (FiniteAdeleRing (𝓞 L) L) x) =
@@ -152,8 +160,8 @@ theorem finiteAdeleNorm_algebraMap (x : L) :
   -- and `y` in the completions, as in the semilocal norm formula.
   exact (v.algebraMap_norm_eq_prod_norm_adicCompletion (B := 𝓞 L) x).symm
 
-/-- The norm map of finite ideles sends the principal finite idele of `a` to the principal finite
-idele of the norm of `a`. -/
+/-- The norm map of finite ideles sends the principal finite idele of {lean}`a` to the principal
+finite idele of the norm of {lean}`a`. -/
 @[simp]
 theorem unitsMap_finiteAdeleNorm_unitEmbedding (a : Lˣ) :
     Units.map (finiteAdeleNorm K L) (FiniteAdeleRing.unitEmbedding (𝓞 L) L a) =
@@ -162,7 +170,7 @@ theorem unitsMap_finiteAdeleNorm_unitEmbedding (a : Lˣ) :
   simp [finiteAdeleNorm_algebraMap]
 
 attribute [local instance] Fintype.ofFinite in
-/-- The norm of a finite adele extended from `K` is its `[L : K]`-th power. -/
+/-- The norm of a finite adele extended from {lean}`K` is its $`[L : K]`-th power. -/
 @[simp]
 theorem finiteAdeleNorm_finiteAdeleExtension (a : FiniteAdeleRing (𝓞 K) K) :
     finiteAdeleNorm K L (finiteAdeleExtension (𝓞 K) K (𝓞 L) L a) = a ^ Module.finrank K L := by
@@ -178,7 +186,7 @@ theorem finiteAdeleNorm_finiteAdeleExtension (a : FiniteAdeleRing (𝓞 K) K) :
     Finset.prod_pow_eq_pow_sum, v.sum_finrank_adicCompletion_of_finite]
   exact (RestrictedProduct.pow_apply (x := a) (i := v) ..).symm
 
-/-- Norm maps of finite adeles compose in a tower `K ⊆ L ⊆ M`. -/
+/-- Norm maps of finite adeles compose in a tower $`K \subseteq L \subseteq M`. -/
 @[simp]
 theorem finiteAdeleNorm_comp (M : Type*) [Field M] [NumberField M] [Algebra L M]
     [Algebra K M] [IsScalarTower K L M] :
@@ -218,10 +226,10 @@ theorem finiteAdeleNorm_comp (M : Type*) [Field M] [NumberField M] [Algebra L M]
 
 /-! ### Infinite adeles -/
 
-/-- **The norm map of infinite adeles.** For an extension `L / K` of number fields, the component
-of the norm of an infinite adele `x` of `L` at an infinite place `v` of `K` is
-`∏_{w ∣ v} N_{L_w/K_v}(x_w)`. At a complex place above a real place the local norm is
-`z ↦ |z|²`. -/
+/-- *The norm map of infinite adeles.* For an extension $`L / K` of number fields, the component
+of the norm of an infinite adele $`x` of {lean}`L` at an infinite place $`v` of {lean}`K` is
+$`\prod_{w \mid v} N_{L_w/K_v}(x_w)`. At a complex place above a real place the local norm is
+$`z \mapsto |z|^2`. -/
 def infiniteAdeleNorm : InfiniteAdeleRing L →* InfiniteAdeleRing K where
   toFun x v := ∏ᶠ w : {w : InfinitePlace L // w.LiesOver v}, Algebra.norm v.Completion (x w.val)
   map_one' := funext fun v ↦ by
@@ -239,8 +247,8 @@ def infiniteAdeleNorm : InfiniteAdeleRing L →* InfiniteAdeleRing K where
 
 omit [NumberField K] in
 variable {K L} in
-/-- The component of the infinite adele norm at `v` is the product of the local norms at the
-places above `v`. -/
+/-- The component of the infinite adele norm at {lean}`v` is the product of the local norms at the
+places above {lean}`v`. -/
 @[simp]
 theorem infiniteAdeleNorm_apply (x : InfiniteAdeleRing L) (v : InfinitePlace K) :
     infiniteAdeleNorm K L x v =
@@ -248,7 +256,7 @@ theorem infiniteAdeleNorm_apply (x : InfiniteAdeleRing L) (v : InfinitePlace K) 
   (rfl)
 
 omit [NumberField K] in
-/-- The infinite adele norm extends the norm of `L / K` along the diagonal embeddings. -/
+/-- The infinite adele norm extends the norm of $`L / K` along the diagonal embeddings. -/
 @[simp]
 theorem infiniteAdeleNorm_algebraMap (x : L) :
     infiniteAdeleNorm K L (algebraMap L (InfiniteAdeleRing L) x) =
@@ -260,7 +268,7 @@ theorem infiniteAdeleNorm_algebraMap (x : L) :
   exact (algebraMap_norm_eq_prod_norm_infiniteCompletion L v x).symm
 
 omit [NumberField K] in
-/-- The norm of an infinite adele extended from `K` is its `[L : K]`-th power. -/
+/-- The norm of an infinite adele extended from {lean}`K` is its $`[L : K]`-th power. -/
 @[simp]
 theorem infiniteAdeleNorm_infiniteAdeleExtension (a : InfiniteAdeleRing K) :
     infiniteAdeleNorm K L (infiniteAdeleExtension K L a) = a ^ Module.finrank K L := by
@@ -278,7 +286,8 @@ theorem infiniteAdeleNorm_infiniteAdeleExtension (a : InfiniteAdeleRing K) :
   exact (Pi.pow_apply a _ v).symm
 
 omit [NumberField K] in
-/-- Norm maps of infinite adeles compose when `L` and `M` are number fields over a field `K`. -/
+/-- Norm maps of infinite adeles compose when {lean}`L` and {lean}`M` are number fields over a field
+{lean}`K`. -/
 @[simp]
 theorem infiniteAdeleNorm_comp (M : Type*) [Field M] [NumberField M] [Algebra L M]
     [Algebra K M] [IsScalarTower K L M] :
@@ -310,8 +319,9 @@ theorem infiniteAdeleNorm_comp (M : Type*) [Field M] [NumberField M] [Algebra L 
 
 /-! ### Adeles -/
 
-/-- **The norm map of adeles** `N_{L/K} : 𝔸_L →* 𝔸_K`: `infiniteAdeleNorm` on the infinite
-component and `finiteAdeleNorm` on the finite component. -/
+/-- *The norm map of adeles* $`N_{L/K}` : {lean}`AdeleRing (𝓞 L) L →* AdeleRing (𝓞 K) K`:
+{name}`infiniteAdeleNorm` on the infinite component and {name}`finiteAdeleNorm` on the finite
+component. -/
 def adeleNorm : AdeleRing (𝓞 L) L →* AdeleRing (𝓞 K) K :=
   (infiniteAdeleNorm K L).prodMap (finiteAdeleNorm K L)
 
@@ -329,7 +339,7 @@ theorem adeleNorm_snd (x : AdeleRing (𝓞 L) L) :
     (adeleNorm K L x).2 = finiteAdeleNorm K L x.2 :=
   (rfl)
 
-/-- The adele norm extends the norm of `L / K` along the diagonal embeddings: the norm of a
+/-- The adele norm extends the norm of $`L / K` along the diagonal embeddings: the norm of a
 principal adele is the principal adele of the norm. -/
 @[simp]
 theorem adeleNorm_algebraMap (x : L) :
@@ -337,7 +347,7 @@ theorem adeleNorm_algebraMap (x : L) :
       algebraMap K (AdeleRing (𝓞 K) K) (Algebra.norm K x) :=
   Prod.ext (by simp) (by simp)
 
-/-- The norm of an adele extended from `K` is its `[L : K]`-th power. -/
+/-- The norm of an adele extended from {lean}`K` is its $`[L : K]`-th power. -/
 @[simp]
 theorem adeleNorm_adeleExtension (a : AdeleRing (𝓞 K) K) :
     adeleNorm K L (adeleExtension (𝓞 K) K (𝓞 L) L a) = a ^ Module.finrank K L :=

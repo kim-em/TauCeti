@@ -8,58 +8,74 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Annihilator
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.FundamentalDomain
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational matrices in adelic matrices
 
-Let `K` be a number field, `𝔸 = 𝔸[K]` its adele ring, `F × Ô` the fundamental domain
-`TauCeti.GlobalNumberFields.adeleFundamentalDomain` of `K` in `𝔸`, and `ψ = adeleAddChar K` the
-standard additive character. This file proves for the rational matrices `M_{m×n}(K)` inside
-`M_{m×n}(𝔸)` what `FundamentalDomain.lean`, `Discrete.lean` and `Annihilator.lean` prove for `K`
-and `K^ι`:
+Let $`K` be a number field, $`\mathbb{A} = \mathbb{A}[K]` its adele ring, {forward_lean}`F × Ô` the
+fundamental domain {name}`TauCeti.GlobalNumberFields.adeleFundamentalDomain` of $`K` in
+$`\mathbb{A}`, and $`\psi = \operatorname{adeleAddChar}(K)` the standard additive character. This
+file proves for the rational matrices $`M_{m\times n}(K)` inside $`M_{m\times n}(\mathbb{A})` what
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.FundamentalDomain`,
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Discrete` and
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Annihilator` prove for $`K` and
+$`K^{\iota}`:
 
-* the matrices with every entry in `F × Ô` form a measurable, relatively compact fundamental
-  domain for `M_{m×n}(K)`, whose measure for the product of the measures on `𝔸` is the
-  `(#m #n)`-th power of that of `F × Ô`, so it is one for the self-dual normalization of `Ô`;
+* the matrices with every entry in {forward_lean}`F × Ô` form a measurable, relatively compact
+  fundamental domain for $`M_{m\times n}(K)`, whose measure for the product of the measures on
+  $`\mathbb{A}` is the $`(\# m \cdot \# n)`-th power of that of {forward_lean}`F × Ô`, so it is one
+  for the self-dual normalization of {forward_lean}`Ô`;
 * a compact set of adelic matrices contains only finitely many rational matrices;
-* for the trace pairing, `ψ (tr (a x)) = 1` for every rational `n × m` matrix `a` exactly when
-  `x` is rational, and for every adelic `a` exactly when `x = 0`; so `a ↦ (x ↦ ψ (tr (a x)))` is
-  injective on rational matrices.
+* for the trace pairing, $`\psi(tr(a(x))) = 1` for every rational $`n \times m` matrix $`a` exactly
+  when $`x` is rational, and for every adelic $`a` exactly when $`x = 0`; so
+  $`a \mapsto (x \mapsto \psi(\operatorname{tr}(a x)))` is injective on rational matrices.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.principalMatrixSubgroup`: the diagonal copy of `M_{m×n}(K)` in
-  `M_{m×n}(𝔸)`.
-* `TauCeti.GlobalNumberFields.principalMatrixProdSubgroup`: the copy of `M_{m×n}(K)` in the
-  adelic matrices given by their archimedean and finite components, `M_{m×n}(K_∞) × M_{m×n}(𝔸_f)`.
-* `TauCeti.GlobalNumberFields.matrixProdTracePairing`: the trace pairing
-  `x ↦ (tr(R x_∞), tr(R x_f))` of a rational matrix `R` with such a pair of components.
+* {forward}`TauCeti.GlobalNumberFields.principalMatrixSubgroup`: the diagonal copy of
+  $`M_{m\times n}(K)` in $`M_{m\times n}(\mathbb{A})`.
+* {forward}`TauCeti.GlobalNumberFields.principalMatrixProdSubgroup`: the copy of $`M_{m\times n}(K)`
+  in the adelic matrices given by their archimedean and finite components,
+  $`M_{m\times n}(K_{\infty}) \times M_{m\times n}(\mathbb{A}_f)`.
+* {forward}`TauCeti.GlobalNumberFields.matrixProdTracePairing`: the trace pairing
+  $`x \mapsto (tr(R x_{\infty}), tr(R x_f))` of a rational matrix $`R` with such a pair of
+  components.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.isAddFundamentalDomain_matrix_adeleFundamentalDomain`,
-  `TauCeti.GlobalNumberFields.measure_matrix_adeleFundamentalDomain`,
-  `TauCeti.GlobalNumberFields.isCompact_closure_matrix_adeleFundamentalDomain`: the fundamental
-  domain of `M_{m×n}(K)` in `M_{m×n}(𝔸)`.
-* `TauCeti.GlobalNumberFields.finite_setOf_map_mem_of_isCompact`: finitely many rational matrices
-  in a compact set.
-* `TauCeti.GlobalNumberFields.forall_adeleAddChar_trace_map_mul_eq_one_iff`,
-  `TauCeti.GlobalNumberFields.forall_adeleAddChar_trace_mul_eq_one_iff`,
-  `TauCeti.GlobalNumberFields.adeleAddChar_trace_map_mul_injective`: self-duality of
-  `M_{m×n}(K)` for the trace pairing.
-* `TauCeti.GlobalNumberFields.mem_principalMatrixProdSubgroup_iff_forall_adeleAddChar_eq_one`:
+* {forward}`TauCeti.GlobalNumberFields.isAddFundamentalDomain_matrix_adeleFundamentalDomain`,
+  {forward}`TauCeti.GlobalNumberFields.measure_matrix_adeleFundamentalDomain`,
+  {forward}`TauCeti.GlobalNumberFields.isCompact_closure_matrix_adeleFundamentalDomain`: the
+  fundamental domain of $`M_{m\times n}(K)` in $`M_{m\times n}(\mathbb{A})`.
+* {forward}`TauCeti.GlobalNumberFields.finite_setOf_map_mem_of_isCompact`: finitely many rational
+  matrices in a compact set.
+* {forward}`TauCeti.GlobalNumberFields.forall_adeleAddChar_trace_map_mul_eq_one_iff`,
+  {forward}`TauCeti.GlobalNumberFields.forall_adeleAddChar_trace_mul_eq_one_iff`,
+  {forward}`TauCeti.GlobalNumberFields.adeleAddChar_trace_map_mul_injective`: self-duality of
+  $`M_{m\times n}(K)` for the trace pairing.
+* {forward}`TauCeti.GlobalNumberFields.mem_principalMatrixProdSubgroup_iff_forall_adeleAddChar_eq_one`:
   the same self-duality for adelic matrices given by their archimedean and finite components,
-  through the trace pairing `TauCeti.GlobalNumberFields.matrixProdTracePairing`.
-* `TauCeti.GlobalNumberFields.trace_map_mul_eq_prodEquiv`: the trace pairing of a rational matrix
-  with an adelic matrix has components `tr(L x_∞)` and `tr(L x_f)`.
+  through the trace pairing {forward}`TauCeti.GlobalNumberFields.matrixProdTracePairing`.
+* {forward}`TauCeti.GlobalNumberFields.trace_map_mul_eq_prodEquiv`: the trace pairing of a rational
+  matrix with an adelic matrix has components $`tr(L x_{\infty})` and $`tr(L x_f)`.
 
-The statements follow `New.isCovolOneLattice_ratMatrices`, `New.finite_setOf_map_toAdele_mem`
-(`src/Lib/Adelic/Adeles/AdditiveCharacter.lean`) and `New.isDualFamily_ratMatrices`
-(`src/Lib/Adelic/Adeles/StrongApproximation.lean`) of leanprover-community/riemann-hypothesis at
-bc0e48a9c6 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended
-from https://github.com/lsernau/grh-lean), stated there for totally complex fields on their own
-adele ring; here they hold for every number field and are deduced entrywise from the scalar and
-vector forms.
+The statements follow the source's covolume-one theorem for the lattice of rational matrices
+(New.isCovolOneLattice\_ratMatrices), the source's finiteness lemma for rational points in a compact
+set of adeles (New.finite\_setOf\_map\_toAdele\_mem)
+([src/Lib/Adelic/Adeles/AdditiveCharacter.lean][AdditiveCharacter]) and the source's duality theorem
+for rational matrices (New.isDualFamily\_ratMatrices)
+([src/Lib/Adelic/Adeles/StrongApproximation.lean][StrongApproximation]) of
+leanprover-community/riemann-hypothesis at bc0e48a9c6
+(https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
+https://github.com/lsernau/grh-lean), stated there for totally complex fields on their own adele
+ring; here they hold for every number field and are deduced entrywise from the scalar and vector
+forms.
+
+[AdditiveCharacter]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/AdditiveCharacter.lean
+[StrongApproximation]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/StrongApproximation.lean
 -/
 
 public section
@@ -73,7 +89,7 @@ namespace TauCeti.GlobalNumberFields
 
 variable (K : Type*) [Field K] [NumberField K] {m n : Type*}
 
-/-- The diagonal copy of the matrices over `K` inside the adelic matrices. -/
+/-- The diagonal copy of the matrices over {lean}`K` inside the adelic matrices. -/
 def principalMatrixSubgroup (m n : Type*) : AddSubgroup (Matrix m n 𝔸[K]) :=
   ((algebraMap K 𝔸[K]).toAddMonoidHom.mapMatrix).range
 
@@ -83,15 +99,15 @@ theorem mem_principalMatrixSubgroup {M : Matrix m n 𝔸[K]} :
     M ∈ principalMatrixSubgroup K m n ↔ ∃ T : Matrix m n K, T.map (algebraMap K 𝔸[K]) = M :=
   (Iff.rfl)
 
-/-- The matrices `(q, q)` with `q ∈ M_{ι × κ}(K)`, embedded in the adelic matrices given by their
-archimedean and finite components. -/
+/-- The matrices $`(q, q)` with $`q \in M_{\iota \times \kappa}(K)`, embedded in the adelic matrices
+given by their archimedean and finite components. -/
 def principalMatrixProdSubgroup (ι κ : Type*) :
     AddSubgroup (Matrix ι κ (InfiniteAdeleRing K) × Matrix ι κ 𝔸ᶠ[K]) :=
   ((algebraMap K (InfiniteAdeleRing K)).toAddMonoidHom.mapMatrix.prod
     (algebraMap K 𝔸ᶠ[K]).toAddMonoidHom.mapMatrix).range
 
-/-- The adelic matrices in `TauCeti.GlobalNumberFields.principalMatrixProdSubgroup` are those whose
-two components are the images of one matrix over `K`. -/
+/-- The adelic matrices in {name}`TauCeti.GlobalNumberFields.principalMatrixProdSubgroup` are those
+whose two components are the images of one matrix over {lean}`K`. -/
 @[simp]
 theorem mem_principalMatrixProdSubgroup {ι κ : Type*}
     {M : Matrix ι κ (InfiniteAdeleRing K) × Matrix ι κ 𝔸ᶠ[K]} :
@@ -102,7 +118,7 @@ theorem mem_principalMatrixProdSubgroup {ι κ : Type*}
 /-! ### The fundamental domain -/
 
 /-- Every adelic matrix has exactly one translate by a rational matrix with all entries in
-`F × Ô`. -/
+{forward_lean}`F × Ô`. -/
 theorem existsUnique_sub_map_mem_matrix_adeleFundamentalDomain (a : Matrix m n 𝔸[K]) :
     ∃! x : Matrix m n K,
       ∀ i j, (a - x.map (algebraMap K 𝔸[K])) i j ∈ adeleFundamentalDomain K := by
@@ -111,8 +127,8 @@ theorem existsUnique_sub_map_mem_matrix_adeleFundamentalDomain (a : Matrix m n �
   -- the entries of `Matrix.of x` are those of `x` by definition
   exact ⟨.of x, hx, fun x' hx' ↦ ext fun i j ↦ hxu i j (x' i j) (hx' i j)⟩
 
-/-- **`M_{m×n}(F × Ô)` is a fundamental domain for `M_{m×n}(K)` acting on `M_{m×n}(𝔸)`**, for
-every measure. -/
+/-- *$`M_{m\times n}(F \times \hat{O})` is a fundamental domain for $`M_{m\times n}(K)` acting on
+$`M_{m\times n}(\mathbb{A})`*, for every measure. -/
 theorem isAddFundamentalDomain_matrix_adeleFundamentalDomain [Countable m] [Countable n]
     (μ : Measure (Matrix m n 𝔸[K])) :
     IsAddFundamentalDomain (principalMatrixSubgroup K m n)
@@ -127,7 +143,7 @@ theorem isAddFundamentalDomain_matrix_adeleFundamentalDomain [Countable m] [Coun
       AddMonoidHom.coe_ofClass, Set.mem_ofPred_eq] using
       existsUnique_sub_map_mem_matrix_adeleFundamentalDomain K a
 
-/-- The fundamental domain `M_{m×n}(F × Ô)` is relatively compact. -/
+/-- The fundamental domain $`M_{m\times n}(F \times \hat{O})` is relatively compact. -/
 theorem isCompact_closure_matrix_adeleFundamentalDomain :
     IsCompact (closure {M : Matrix m n 𝔸[K] | ∀ i j, M i j ∈ adeleFundamentalDomain K}) := by
   -- the closure lies in the matrices with every entry in the compact closure of `F × Ô`
@@ -140,8 +156,8 @@ theorem isCompact_closure_matrix_adeleFundamentalDomain :
   exact ⟨of.symm M, fun i _ j _ ↦ subset_closure (hM i j), of.apply_symm_apply M⟩
 
 open Classical in
-/-- **The measure of `M_{m×n}(F × Ô)`** for the product of the measures on the entries is the
-`(#m #n)`-th power of that of `F × Ô`. -/
+/-- *The measure of $`M_{m\times n}(F \times \hat{O})`* for the product of the measures on the
+entries is the $`(\# m \cdot \# n)`-th power of that of {forward_lean}`F × Ô`. -/
 theorem measure_matrix_adeleFundamentalDomain [Fintype m] [Fintype n] (μ : Measure 𝔸ᶠ[K])
     [SigmaFinite μ] :
     (Measure.pi fun _ : m ↦ Measure.pi fun _ : n ↦
@@ -158,8 +174,8 @@ theorem measure_matrix_adeleFundamentalDomain [Fintype m] [Fintype n] (μ : Meas
     Finset.prod_const, Finset.card_univ, ← pow_mul, mul_comm (Fintype.card n)]
 
 open Classical in
-/-- **`M_{m×n}(K)` has covolume one in `M_{m×n}(𝔸)`** for the normalization
-`μ(Ô) = 2^{r₂} / √|d_K|` of the measure on the finite adeles. -/
+/-- *$`M_{m\times n}(K)` has covolume one in $`M_{m\times n}(\mathbb{A})`* for the normalization
+$`\mu(\hat{O}) = 2^{r_2} / \sqrt{|d_K|}` of the measure on the finite adeles. -/
 theorem measure_matrix_adeleFundamentalDomain_eq_one [Fintype m] [Fintype n]
     (μ : Measure 𝔸ᶠ[K]) [SigmaFinite μ]
     (hμ : μ (FiniteAdeleRing.integralAdeles (𝓞 K) K) =
@@ -173,7 +189,7 @@ theorem measure_matrix_adeleFundamentalDomain_eq_one [Fintype m] [Fintype n]
 
 variable {K}
 
-/-- **A compact set of adelic matrices contains finitely many rational matrices.** -/
+/-- *A compact set of adelic matrices contains finitely many rational matrices.* -/
 theorem finite_setOf_map_mem_of_isCompact [Finite m] [Finite n] {s : Set (Matrix m n 𝔸[K])}
     (hs : IsCompact s) : {x : Matrix m n K | x.map (algebraMap K 𝔸[K]) ∈ s}.Finite :=
   (Set.Finite.pi' fun i ↦ Set.Finite.pi' fun j ↦ finite_preimage_algebraMap_of_isCompact
@@ -183,9 +199,9 @@ theorem finite_setOf_map_mem_of_isCompact [Finite m] [Finite n] {s : Set (Matrix
 
 /-! ### Self-duality for the trace pairing -/
 
-/-- **`M_{m×n}(K)` is its own annihilator for the trace pairing**: an adelic `m × n` matrix `x`
-satisfies `ψ (tr (a x)) = 1` for every `n × m` matrix `a` over `K` exactly when every entry of
-`x` lies in `K`. -/
+/-- *$`M_{m\times n}(K)` is its own annihilator for the trace pairing*: an adelic $`m \times n`
+matrix {lean}`x` satisfies $`\psi(tr(a(x))) = 1` for every $`n \times m` matrix $`a` over {lean}`K`
+exactly when every entry of {lean}`x` lies in {lean}`K`. -/
 theorem forall_adeleAddChar_trace_map_mul_eq_one_iff [Fintype m] [Fintype n]
     (x : Matrix m n 𝔸[K]) :
     (∀ a : Matrix n m K, adeleAddChar K (a.map (algebraMap K 𝔸[K]) * x).trace = 1) ↔
@@ -199,8 +215,9 @@ theorem forall_adeleAddChar_trace_map_mul_eq_one_iff [Fintype m] [Fintype n]
   exact ⟨fun hx i j ↦ h.mp (fun ξ ↦ hx (.of fun i j ↦ ξ (i, j))) (j, i),
     fun hx a ↦ h.mpr (fun p ↦ hx p.2 p.1) fun p ↦ a p.1 p.2⟩
 
-/-- **The trace pairing on adelic matrices is nondegenerate**: an adelic `m × n` matrix `x`
-satisfies `ψ (tr (a x)) = 1` for every adelic `n × m` matrix `a` exactly when `x = 0`. -/
+/-- *The trace pairing on adelic matrices is nondegenerate*: an adelic $`m \times n` matrix
+{lean}`x` satisfies $`\psi(tr(a(x))) = 1` for every adelic $`n \times m` matrix $`a` exactly when
+$`x = 0`. -/
 theorem forall_adeleAddChar_trace_mul_eq_one_iff [Fintype m] [Fintype n]
     (x : Matrix m n 𝔸[K]) :
     (∀ a : Matrix n m 𝔸[K], adeleAddChar K (a * x).trace = 1) ↔ x = 0 := by
@@ -210,8 +227,9 @@ theorem forall_adeleAddChar_trace_mul_eq_one_iff [Fintype m] [Fintype n]
   refine DFunLike.ext _ _ fun u ↦ ?_
   simpa [mul_comm u, trace_single_mul] using h (single i j u)
 
-/-- **Rational matrices are determined by their trace characters**: the map sending an `n × m`
-matrix `a` over `K` to the character `x ↦ ψ (tr (a x))` of `M_{m×n}(𝔸)` is injective. -/
+/-- *Rational matrices are determined by their trace characters*: the map sending an $`n \times m`
+matrix $`a` over {lean}`K` to the character $`x \mapsto \psi(\operatorname{tr}(a x))` of
+$`M_{m\times n}(\mathbb{A})` is injective. -/
 theorem adeleAddChar_trace_map_mul_injective [Fintype m] [Fintype n] :
     Function.Injective fun (a : Matrix n m K) (x : Matrix m n 𝔸[K]) ↦
       adeleAddChar K (a.map (algebraMap K 𝔸[K]) * x).trace := by
@@ -242,8 +260,8 @@ section Prod
 
 variable [Fintype m] [Fintype n]
 
-/-- The pairing `x ↦ (tr(R x_∞), tr(R x_f))` of a rational `n × m` matrix `R` with an adelic
-`m × n` matrix given by its components. -/
+/-- The pairing $`x \mapsto (tr(R x_{\infty}), tr(R x_f))` of a rational $`n \times m` matrix
+{lean}`R` with an adelic $`m \times n` matrix given by its components. -/
 def matrixProdTracePairing (R : Matrix n m K) :
     Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K] →+ 𝔸[K] :=
   AddMonoidHom.mk' (fun x ↦ ((R.map (algebraMap K _) * x.1).trace,
@@ -251,7 +269,7 @@ def matrixProdTracePairing (R : Matrix n m K) :
       simp only [Prod.fst_add, Prod.snd_add, Matrix.mul_add, trace_add]
       refine Prod.ext ?_ ?_ <;> simp only [AdeleRing.fst_add, AdeleRing.snd_add]
 
-/-- The pairing of `R` with `x` has components `tr(R x_∞)` and `tr(R x_f)`. -/
+/-- The pairing of {lean}`R` with {lean}`x` has components $`tr(R x_{\infty})` and $`tr(R x_f)`. -/
 @[simp]
 theorem matrixProdTracePairing_apply (R : Matrix n m K)
     (x : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K]) :
@@ -290,17 +308,17 @@ theorem matrixProdTracePairing_neg (R : Matrix n m K)
     Matrix.map_neg _ (map_neg _), Matrix.map_neg _ (map_neg _), Matrix.neg_mul, Matrix.neg_mul,
     trace_neg, trace_neg, Prod.neg_mk]
 
-/-- On a rational matrix `q`, embedded diagonally, the pairing with `R` is the image of
-`tr(R q)`. -/
+/-- On a rational matrix {lean}`q`, embedded diagonally, the pairing with {lean}`R` is the image of
+$`\operatorname{tr}(R q)`. -/
 theorem matrixProdTracePairing_map_algebraMap (R : Matrix n m K) (q : Matrix m n K) :
     matrixProdTracePairing R (q.map (algebraMap K _), q.map (algebraMap K _)) =
       algebraMap K 𝔸[K] (R * q).trace := by
   refine Prod.ext ?_ ?_ <;>
     simp [trace, Matrix.mul_apply, AdeleRing.algebraMap_fst_def, AdeleRing.algebraMap_snd_def]
 
-/-- **Self-duality by components.** The rational matrices are the adelic matrices, given by their
+/-- *Self-duality by components.* The rational matrices are the adelic matrices, given by their
 archimedean and finite components, on which every trace pairing with a rational matrix is trivial
-under `ψ`. -/
+under $`\psi`. -/
 theorem mem_principalMatrixProdSubgroup_iff_forall_adeleAddChar_eq_one
     (x : Matrix m n (InfiniteAdeleRing K) × Matrix m n 𝔸ᶠ[K]) :
     x ∈ principalMatrixProdSubgroup K m n ↔
@@ -326,8 +344,8 @@ theorem mem_principalMatrixProdSubgroup_iff_forall_adeleAddChar_eq_one
 
 end Prod
 
-/-- The trace pairing of a rational `n × m` matrix `L` with an adelic `m × n` matrix `x` has
-archimedean and finite components `tr(L x_∞)` and `tr(L x_f)`. -/
+/-- The trace pairing of a rational $`n \times m` matrix {lean}`L` with an adelic $`m \times n`
+matrix {lean}`x` has archimedean and finite components $`tr(L x_{\infty})` and $`tr(L x_f)`. -/
 theorem trace_map_mul_eq_prodEquiv [Fintype m] [Fintype n] (L : Matrix n m K)
     (x : Matrix m n 𝔸[K]) :
     (L.map (algebraMap K 𝔸[K]) * x).trace =

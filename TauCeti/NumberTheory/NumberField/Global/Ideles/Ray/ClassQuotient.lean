@@ -12,57 +12,68 @@ public import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Exact
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Away
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ray class group as a quotient of the idele class group
 
-Let `K` be a number field and `𝔪` a modulus.  This file constructs the surjective homomorphism
-```
-rayClassQuotient 𝔪 : IdeleClassGroup (𝓞 K) K →* RayClassGroup 𝔪
-```
-and identifies its kernel with the ray subgroup `raySubgroup 𝔪`, so that the ray class group is
-the quotient of the idele class group by the image of the idele congruence subgroup.
+Let $`K` be a number field and $`\mathfrak{m}` a modulus. This file constructs the surjective
+homomorphism (of monoids)
+$$`\operatorname{rayClassQuotient}(\mathfrak{m}) : \operatorname{IdeleClassGroup}(\mathcal{O}_K, K)
+  \to_{*} \operatorname{RayClassGroup}(\mathfrak{m})`
+and identifies its kernel with the ray subgroup $`\operatorname{raySubgroup}(\mathfrak{m})`, so that
+the ray class group is the quotient of the idele class group by the image of the idele congruence
+subgroup.
 
-The map is described on the ideles congruent to one modulo `𝔪` (`ideleCongrOneSubgroup 𝔪`): such
-an idele is a unit at every finite divisor of `𝔪`, so the fractional ideal of its finite component
-is prime to `𝔪`, and the idele is sent to the ray class of that ideal
-(`rayClassQuotient_mk_of_mem`).  By weak approximation at the places of `𝔪`, every idele becomes
-congruent to one after multiplication by a principal idele
-(`exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup`), and a principal idele that is congruent to
-one comes from an element of `Kˣ` congruent to one, whose principal ideal lies in the ray.  So the
-description determines a well-defined homomorphism on idele classes.
+The map is described on the ideles congruent to one modulo $`\mathfrak{m}`
+($`\operatorname{ideleCongrOneSubgroup}(\mathfrak{m})`): such an idele is a unit at every finite
+divisor of $`\mathfrak{m}`, so the fractional ideal of its finite component is prime to
+$`\mathfrak{m}`, and the idele is sent to the ray class of that ideal
+({forward (full := TauCeti.GlobalNumberFields.rayClassQuotient_mk_of_mem)}`rayClassQuotient_mk_of_mem`).
+By weak approximation at the places of $`\mathfrak{m}`, every idele becomes congruent to one after
+multiplication by a principal idele
+({forward (full := TauCeti.GlobalNumberFields.exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup)}`exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup`),
+and a principal idele that is congruent to one comes from an element of $`K^x` congruent to one,
+whose principal ideal lies in the ray. So the description determines a well-defined homomorphism on
+idele classes.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.rayClassQuotient`: the homomorphism from the idele class group onto
-  the ray class group of `𝔪`.
+* {forward}`TauCeti.GlobalNumberFields.rayClassQuotient`: the homomorphism from the idele class
+  group onto the ray class group of $`\mathfrak{m}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup`: every idele is
-  congruent to one modulo `𝔪` after multiplication by a principal idele.
-* `TauCeti.GlobalNumberFields.rayClassQuotient_mk_of_mem`: the image of the class of an idele
-  congruent to one is the ray class of the fractional ideal of its finite component.
-* `TauCeti.GlobalNumberFields.rayClassQuotient_surjective`: the map is surjective.
-* `TauCeti.GlobalNumberFields.ker_rayClassQuotient`: its kernel is `raySubgroup 𝔪`.
-* `TauCeti.GlobalNumberFields.finiteIndex_raySubgroup`: hence the ray subgroup has finite index.
-* `TauCeti.GlobalNumberFields.classMap_comp_rayClassQuotient`: the maps are compatible with the
-  transition maps between ray class groups.
-* `TauCeti.GlobalNumberFields.raySubgroup_le_raySubgroup_iff`: for `𝔪 ∣ 𝔫`, the ray subgroup of
-  `𝔪` lies in that of `𝔫` exactly when the transition map from `𝔫` to `𝔪` is injective.
-* `TauCeti.GlobalNumberFields.rayClassQuotient_ofAdicCompletion_of_isUniformizer`: the idele that
-  is a uniformizer at a finite place `v` outside `𝔪` and `1` elsewhere is sent to the ray class of
-  the prime `v`.
-* `TauCeti.GlobalNumberFields.ideleClassGroup_hom_ext_of_raySubgroup_le`: two homomorphisms out of
-  the idele class group that kill `raySubgroup 𝔪` are equal once they agree on the uniformizers at
-  the finite places outside `𝔪`.
-* `TauCeti.GlobalNumberFields.rayClassQuotient_ofCompletion_neg_one`: the idele that is `-1` at
-  one real place of `𝔪` and `1` elsewhere is sent to the ray class of the trivial residue and the
-  sign pattern that is `-1` exactly at that place.
+* {forward}`TauCeti.GlobalNumberFields.exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup`: every
+  idele is congruent to one modulo $`\mathfrak{m}` after multiplication by a principal idele.
+* {forward}`TauCeti.GlobalNumberFields.rayClassQuotient_mk_of_mem`: the image of the class of an
+  idele congruent to one is the ray class of the fractional ideal of its finite component.
+* {forward}`TauCeti.GlobalNumberFields.rayClassQuotient_surjective`: the map is surjective.
+* {forward}`TauCeti.GlobalNumberFields.ker_rayClassQuotient`: its kernel is
+  $`\operatorname{raySubgroup}(\mathfrak{m})`.
+* {forward}`TauCeti.GlobalNumberFields.finiteIndex_raySubgroup`: hence the ray subgroup has finite
+  index.
+* {forward}`TauCeti.GlobalNumberFields.classMap_comp_rayClassQuotient`: the maps are compatible with
+  the transition maps between ray class groups.
+* {forward}`TauCeti.GlobalNumberFields.raySubgroup_le_raySubgroup_iff`: for
+  $`\mathfrak{m} \mid \mathfrak{n}`, the ray subgroup of $`\mathfrak{m}` lies in that of
+  $`\mathfrak{n}` exactly when the transition map from $`\mathfrak{n}` to $`\mathfrak{m}` is
+  injective.
+* {forward}`TauCeti.GlobalNumberFields.rayClassQuotient_ofAdicCompletion_of_isUniformizer`: the
+  idele that is a uniformizer at a finite place $`v` outside $`\mathfrak{m}` and $`1` elsewhere is
+  sent to the ray class of the prime $`v`.
+* {forward}`TauCeti.GlobalNumberFields.ideleClassGroup_hom_ext_of_raySubgroup_le`: two homomorphisms
+  out of the idele class group that kill $`\operatorname{raySubgroup}(\mathfrak{m})` are equal once
+  they agree on the uniformizers at the finite places outside $`\mathfrak{m}`.
+* {forward}`TauCeti.GlobalNumberFields.rayClassQuotient_ofCompletion_neg_one`: the idele that is
+  $`-1` at one real place of $`\mathfrak{m}` and $`1` elsewhere is sent to the ray class of the
+  trivial residue and the sign pattern that is $`-1` exactly at that place.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1, Proposition 1.9.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1, Proposition 1.9.
 -/
 
 public section
@@ -78,10 +89,10 @@ variable {K : Type*} [Field K] [NumberField K] {𝔪 : Modulus K}
 
 /-! ### Representatives congruent to one -/
 
-/-- **Every idele is congruent to one after multiplication by a principal idele.**  This is weak
-approximation at the finite divisors and the real places of `𝔪`: an element of `K` close enough to
-the inverse of the idele at those places makes the product a principal unit of the prescribed level
-at each finite divisor and positive at each selected real place. -/
+/-- *Every idele is congruent to one after multiplication by a principal idele.* This is weak
+approximation at the finite divisors and the real places of {lean}`𝔪`: an element of {lean}`K` close
+enough to the inverse of the idele at those places makes the product a principal unit of the
+prescribed level at each finite divisor and positive at each selected real place. -/
 theorem exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup (𝔪 : Modulus K)
     (x : IdeleGroup (𝓞 K) K) :
     ∃ α : Kˣ, IdeleGroup.unitEmbedding (𝓞 K) K α * x ∈ ideleCongrOneSubgroup 𝔪 := by
@@ -135,8 +146,8 @@ theorem exists_unitEmbedding_mul_mem_ideleCongrOneSubgroup (𝔪 : Modulus K)
 
 /-! ### The ray class of an idele congruent to one -/
 
-/-- **The fractional ideal of an idele congruent to one is prime to the modulus**: such an idele is
-a unit at every finite divisor of `𝔪`. -/
+/-- *The fractional ideal of an idele congruent to one is prime to the modulus*: such an idele is
+a unit at every finite divisor of {lean}`𝔪`. -/
 theorem toFractionalIdeal_toFiniteIdele_mem_idealsPrimeTo {x : IdeleGroup (𝓞 K) K}
     (hx : x ∈ ideleCongrOneSubgroup 𝔪) :
     toFractionalIdeal (IdeleGroup.toFiniteIdele (𝓞 K) K x) ∈ idealsPrimeTo 𝔪 :=
@@ -214,9 +225,10 @@ private theorem ideleToRayClass_apply (x : IdeleGroup (𝓞 K) K) :
 
 /-! ### The ray class of an idele class -/
 
-/-- **The ray class of an idele class.**  The class of an idele `x` is sent to the ray class of the
-fractional ideal of the finite component of `α x`, for any `α ∈ Kˣ` making `α x` congruent to one
-modulo `𝔪`; the result does not depend on the choice of `α`. -/
+/-- *The ray class of an idele class.* The class of an idele $`x` is sent to the ray class of the
+fractional ideal of the finite component of $`\alpha x`, for any $`\alpha \in K^x` making
+$`\alpha x` congruent to one modulo {lean}`𝔪`; the result does not depend on the choice of
+$`\alpha`. -/
 def rayClassQuotient (𝔪 : Modulus K) : IdeleClassGroup (𝓞 K) K →* RayClassGroup 𝔪 :=
   QuotientGroup.lift _ (ideleToRayClass 𝔪) <| by
     rintro _ ⟨β, rfl⟩
@@ -224,7 +236,7 @@ def rayClassQuotient (𝔪 : Modulus K) : IdeleClassGroup (𝓞 K) K →* RayCla
       ideleToRayClassFun_eq β⁻¹ (by simp)]
     exact (congrArg (ideleRayClass 𝔪) (Subtype.ext (by simp))).trans (map_one _)
 
-/-- **The ray class of the class of an idele congruent to one** is the ray class of the fractional
+/-- *The ray class of the class of an idele congruent to one* is the ray class of the fractional
 ideal of its finite component. -/
 theorem rayClassQuotient_mk_of_mem {x : IdeleGroup (𝓞 K) K} (hx : x ∈ ideleCongrOneSubgroup 𝔪) :
     rayClassQuotient 𝔪 x = rayClassMk 𝔪
@@ -248,9 +260,10 @@ private theorem mk_eq_mk_unitEmbedding_mul (x : IdeleGroup (𝓞 K) K) (α : Kˣ
       (IdeleGroup.unitEmbedding (𝓞 K) K α * x : IdeleGroup (𝓞 K) K) := by
   rw [mul_comm, QuotientGroup.mk_mul_of_mem x (MonoidHom.mem_range.mpr ⟨α, rfl⟩)]
 
-/-- **The ray class map is surjective.**  An invertible fractional ideal prime to `𝔪` is the ideal
-of a finite idele that is a unit at every finite divisor of `𝔪`; replacing its components there by
-`1`, and taking `1` at every infinite place, gives an idele congruent to one with the same ideal. -/
+/-- *The ray class map is surjective.* An invertible fractional ideal prime to {lean}`𝔪` is the
+ideal of a finite idele that is a unit at every finite divisor of {lean}`𝔪`; replacing its
+components there by $`1`, and taking $`1` at every infinite place, gives an idele congruent to one
+with the same ideal. -/
 theorem rayClassQuotient_surjective (𝔪 : Modulus K) :
     Function.Surjective (rayClassQuotient 𝔪) := by
   classical
@@ -323,7 +336,7 @@ private theorem rayClassQuotient_mk_eq_one_iff_of_mem {y : IdeleGroup (𝓞 K) K
       rw [hyz, map_mul, map_mul, hz1, one_mul, IdeleGroup.toFiniteIdele_unitEmbedding,
         toFractionalIdeal_unitEmbedding]
 
-/-- **The kernel of the ray class map is the ray subgroup.**  The ray class of an idele congruent
+/-- *The kernel of the ray class map is the ray subgroup.*  The ray class of an idele congruent
 to one is trivial exactly when its ideal is generated by an element congruent to one; dividing by
 that element leaves an idele congruent to one that is a unit at every finite place, that is, an
 element of the idele congruence subgroup. -/
@@ -334,14 +347,15 @@ theorem ker_rayClassQuotient (𝔪 : Modulus K) : (rayClassQuotient 𝔪).ker = 
   rw [mk_eq_mk_unitEmbedding_mul x α, MonoidHom.mem_ker]
   exact rayClassQuotient_mk_eq_one_iff_of_mem hα
 
-/-- **The ray subgroup has finite index**: it is the kernel of the surjection `rayClassQuotient 𝔪`
-onto the finite ray class group. -/
+/-- *The ray subgroup has finite index*: it is the kernel of the surjection
+{lean}`rayClassQuotient 𝔪` onto the finite ray class group. -/
 instance finiteIndex_raySubgroup (𝔪 : Modulus K) : (raySubgroup 𝔪).FiniteIndex := by
   rw [← ker_rayClassQuotient]
   infer_instance
 
-/-- **The ray class maps are compatible with the transition maps**: for `𝔪 ∣ 𝔫`, the ray class of
-an idele class modulo `𝔫`, carried to the ray class group of `𝔪`, is its ray class modulo `𝔪`. -/
+/-- *The ray class maps are compatible with the transition maps*: for
+$`\mathfrak{m} \mid \mathfrak{n}`, the ray class of an idele class modulo {lean}`𝔫`, carried to the
+ray class group of {lean}`𝔪`, is its ray class modulo {lean}`𝔪`. -/
 theorem classMap_comp_rayClassQuotient {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫) :
     (classMap h).comp (rayClassQuotient 𝔫) = rayClassQuotient 𝔪 := by
   refine MonoidHom.ext fun c ↦ ?_
@@ -351,16 +365,17 @@ theorem classMap_comp_rayClassQuotient {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ �
     rayClassQuotient_mk_of_mem (ideleCongrOneSubgroup_antitone h hα), classMap_rayClassMk]
   exact congrArg _ (Subtype.ext (by simp [NumberFieldArithmetic.coe_idealsAwayInclusion]))
 
-/-- **The ray class maps are compatible with the transition maps.** -/
+/-- *The ray class maps are compatible with the transition maps.* -/
 @[simp] theorem classMap_rayClassQuotient {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫)
     (c : IdeleClassGroup (𝓞 K) K) :
     classMap h (rayClassQuotient 𝔫 c) = rayClassQuotient 𝔪 c := by
   rw [← MonoidHom.comp_apply, classMap_comp_rayClassQuotient]
 
-/-- **Comparison of ray subgroups along a transition map**: for `𝔪 ∣ 𝔫`, the ray subgroup of `𝔪`
-lies in that of `𝔫` exactly when the transition map from `𝔫` to `𝔪` is injective. Under the
-surjective ray class map modulo `𝔫`, the ray subgroup of `𝔪` is the preimage of the kernel of the
-transition map, and that of `𝔫` is the preimage of the trivial subgroup. -/
+/-- *Comparison of ray subgroups along a transition map*: for $`\mathfrak{m} \mid \mathfrak{n}`, the
+ray subgroup of {lean}`𝔪` lies in that of {lean}`𝔫` exactly when the transition map from {lean}`𝔫`
+to {lean}`𝔪` is injective. Under the surjective ray class map modulo {lean}`𝔫`, the ray subgroup of
+{lean}`𝔪` is the preimage of the kernel of the transition map, and that of {lean}`𝔫` is the preimage
+of the trivial subgroup. -/
 theorem raySubgroup_le_raySubgroup_iff {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ 𝔫) :
     raySubgroup 𝔪 ≤ raySubgroup 𝔫 ↔ (classMap h).ker ≤ ⊥ := by
   rw [← ker_rayClassQuotient, ← ker_rayClassQuotient, ← classMap_comp_rayClassQuotient h,
@@ -369,10 +384,11 @@ theorem raySubgroup_le_raySubgroup_iff {𝔪 𝔫 : Modulus K} (h : 𝔪 ∣ �
 
 /-! ### Uniformizers at finite places -/
 
-/-- **The ray class of a uniformizer at a finite place is the ray class of the prime.** For a
-finite place `v` of `K` outside the support of a modulus `𝔪` and a uniformizer `π` of `K_v`, the
-class of the idele with component `π` at `v` and `1` elsewhere has the ray class of the prime `v`:
-this idele is congruent to one modulo `𝔪`, and its fractional ideal is `v`. -/
+/-- *The ray class of a uniformizer at a finite place is the ray class of the prime.* For a finite
+place {lean}`v` of {lean}`K` outside the support of a modulus {lean}`𝔪` and a uniformizer {lean}`π`
+of $`K_v`, the class of the idele with component {lean}`π` at {lean}`v` and $`1` elsewhere has the
+ray class of the prime {lean}`v`: this idele is congruent to one modulo {lean}`𝔪`, and its
+fractional ideal is {lean}`v`. -/
 theorem rayClassQuotient_ofAdicCompletion_of_isUniformizer {v : HeightOneSpectrum (𝓞 K)}
     {π : (v.adicCompletion K)ˣ} (hπ : IsUniformizer (v.adicCompletion K) π)
     (I : idealsPrimeTo 𝔪)
@@ -397,15 +413,16 @@ theorem rayClassQuotient_ofAdicCompletion_of_isUniformizer {v : HeightOneSpectru
     (v.isUniformizer_iff_valued_eq_exp_neg_one.1 hπ)]
   exact Units.ext ((coe_unitOfPrime v K).trans hI.symm)
 
-/-- **Homomorphisms out of the idele class group are determined on uniformizers.** Two
-homomorphisms out of `C_K` whose kernels contain the ray subgroup of `𝔪` are equal as soon as they
-agree on the class of every idele that is a uniformizer at a finite place outside the support of
-`𝔪` and `1` elsewhere. Both factor through the ray class group of `𝔪`, which is generated by the
+/-- *Homomorphisms out of the idele class group are determined on uniformizers.* Two homomorphisms
+out of $`C_K` whose kernels contain the ray subgroup of {lean}`𝔪` are equal as soon as they agree on
+the class of every idele that is a uniformizer at a finite place outside the support of {lean}`𝔪`
+and $`1` elsewhere. Both factor through the ray class group of {lean}`𝔪`, which is generated by the
 ray classes of the primes outside the support, and those are the images of these ideles
-(`rayClassQuotient_ofAdicCompletion_of_isUniformizer`).
+({name}`rayClassQuotient_ofAdicCompletion_of_isUniformizer`).
 
-By `exists_raySubgroup_le_of_isOpen`, every homomorphism with open kernel kills some ray
-subgroup. -/
+By
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.OpenSubgroup")}`TauCeti.GlobalNumberFields.exists_raySubgroup_le_of_isOpen`,
+every homomorphism with open kernel kills some ray subgroup. -/
 theorem ideleClassGroup_hom_ext_of_raySubgroup_le {M : Type*} [Group M]
     {f g : IdeleClassGroup (𝓞 K) K →* M} (hf : raySubgroup 𝔪 ≤ f.ker)
     (hg : raySubgroup 𝔪 ≤ g.ker)
@@ -431,12 +448,13 @@ theorem ideleClassGroup_hom_ext_of_raySubgroup_le {M : Type*} [Group M]
 
 /-! ### Signs at the real places -/
 
-/-- **The ray class of the sign `-1` at a real place of the modulus.**  The class of the idele that
-is `-1` at a real place `w` of `𝔪` and `1` at every other place is the class
-`residueSignRayClass 𝔪 (1, Pi.mulSingle w (-1))` of the trivial residue and of the sign pattern
-that is `-1` at `w` and `1` at the other real places of `𝔪`.
+/-- *The ray class of the sign $`-1` at a real place of the modulus.* The class of the idele that is
+$`-1` at a real place {lean}`w` of {lean}`𝔪` and $`1` at every other place is the class
+{lean}`residueSignRayClass 𝔪 (1, Pi.mulSingle w (-1))` of the trivial residue and of the sign
+pattern that is $`-1` at {lean}`w` and $`1` at the other real places of {lean}`𝔪`.
 
-At a real place outside `𝔪` the corresponding class is trivial (`ofCompletion_mem_raySubgroup`). -/
+At a real place outside {lean}`𝔪` the corresponding class is trivial
+({name}`ofCompletion_mem_raySubgroup`). -/
 theorem rayClassQuotient_ofCompletion_neg_one (𝔪 : Modulus K) [DecidableEq 𝔪.infinitePart]
     (w : 𝔪.infinitePart) :
     rayClassQuotient 𝔪 (IdeleClassGroup.ofCompletion (𝓞 K) K w.val.val (-1)) =

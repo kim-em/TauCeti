@@ -13,69 +13,80 @@ import TauCeti.Data.Nat.Totient
 import TauCeti.Data.ZMod.OrderOf
 import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.RingTheory.Ideal.LiesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting law in cyclotomic fields
 
-Let `K` be an `n`-th cyclotomic field over `ℚ`, let `p` be a rational prime, and write
-`n = p ^ k * m` with `p ∤ m`. The **cyclotomic splitting law** says that
+Let $`K` be an $`n`-th cyclotomic field over $`\mathbb{Q}`, let $`p` be a rational prime, and write
+$`n = p^k \cdot m` with $`p \nmid m`. The *cyclotomic splitting law* says that
 
-`p 𝓞 K = (P₁ ⋯ P_g) ^ φ(p ^ k)`,
+$`p \mathcal{O} K = (P_1 \cdots P_g)^{\varphi}(p^k)`,
 
-where the `Pᵢ` are distinct primes, each of residue degree `f`, the multiplicative order of `p`
-modulo `m`, and `g = φ(m) / f`. Mathlib computes the ramification index and residue degree
-(`IsCyclotomicExtension.Rat.ramificationIdxIn_eq` and `IsCyclotomicExtension.Rat.inertiaDegIn_eq`)
-in separate statements for `k = 0` and for `k > 0`. This file states them uniformly in `k`, counts
-the primes above `p`, and factors `p 𝓞 K`.
+where the $`P_i` are distinct primes, each of residue degree $`f`, the multiplicative order of $`p`
+modulo $`m`, and $`g = \varphi(m) / f`. Mathlib computes the ramification index and residue degree
+({name}`IsCyclotomicExtension.Rat.ramificationIdxIn_eq` and
+{name}`IsCyclotomicExtension.Rat.inertiaDegIn_eq`) in separate statements for $`k = 0` and for
+$`k > 0`. This file states them uniformly in $`k`, counts the primes above $`p`, and factors
+$`p \mathcal{O} K`.
 
-Two classical criteria follow. Their statements depend on the residue of `n` modulo `4`, because an
-`n`-th cyclotomic field with `n ≡ 2 mod 4` is also an `n / 2`-th cyclotomic field, and the splitting
-of `p` is governed by the odd level `n / 2`. For `n ≠ 0` and `n ≢ 2 mod 4`:
+Two classical criteria follow. Their statements depend on the residue of $`n` modulo $`4`, because
+an $`n`-th cyclotomic field with $`n \equiv 2 \pmod 4` is also an $`n / 2`-th cyclotomic field, and
+the splitting of $`p` is governed by the odd level $`n / 2`. For $`n \ne 0` and
+$`n \not\equiv 2 \pmod 4`:
 
-* `p` splits completely in `K` iff `p ≡ 1 mod n`;
-* `p` is inert in `K` iff `p ∤ n` and `p` generates `(ZMod n)ˣ`.
+* $`p` splits completely in $`K` iff $`p \equiv 1 \pmod n`;
+* $`p` is inert in $`K` iff $`p \nmid n` and $`p` generates {forward_lean}`(ZMod n)ˣ`.
 
-Neither criterion holds at levels `n ≡ 2 mod 4` as stated: in `ℚ(ζ₆) = ℚ(ζ₃)` the prime `2` is
-inert although `2 ∣ 6`, and in `ℚ(ζ₂) = ℚ` the prime `2` splits completely although `2 ≢ 1 mod 2`.
+Neither criterion holds at levels $`n \equiv 2 \pmod 4` as stated: in
+$`\mathbb{Q}(\zeta_6) = \mathbb{Q}(\zeta_3)` the prime $`2` is inert although $`2 \mid 6`, and in
+$`\mathbb{Q}(\zeta_2) = \mathbb{Q}` the prime $`2` splits completely although
+$`2 \not\equiv 1 \pmod 2`.
 
 ## Main results
 
-* `TauCeti.NumberField.ramificationIdxIn_eq_totient`: the ramification index of `p` is
-  `φ(p ^ k)`.
-* `TauCeti.NumberField.inertiaDegIn_eq_orderOf`: the residue degree of `p` is the order of `p`
-  modulo `m`.
-* `TauCeti.NumberField.inertiaDeg_eq_orderOf`: every prime `P` of `𝓞 K` above `p` has residue
-  degree `orderOf (p : ZMod m)` over `ℤ`.
-* `TauCeti.NumberField.absNorm_eq_pow_orderOf`: every prime `P` of `𝓞 K` above `p` has absolute
-  norm `p ^ orderOf (p : ZMod m)`.
-* `TauCeti.NumberField.ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul`: the number of
-  primes above `p` times that order is `φ(m)`.
-* `TauCeti.NumberField.span_natCast_eq_prod_primesOverFinset_pow`: `p 𝓞 K` is the product of
-  the primes above `p`, raised to the power `φ(p ^ k)`.
-* `TauCeti.NumberField.ncard_primesOver_eq_totient_iff`: for `n ≢ 2 mod 4`, the number of primes
-  above `p` is `φ(n)` iff `p ≡ 1 mod n`. For `n ≠ 0` this says that `p` splits completely, as then
-  `φ(n) = [K : ℚ]`; at `n = 0` it is only a numerical identity, both sides being false (`φ(0) = 0`
-  by convention). `ncard_primesOver_eq_totient_iff_of_mod_four_eq_two` is the version for
-  `n ≡ 2 mod 4`.
-* `TauCeti.NumberField.isPrime_span_natCast_iff_orderOf_eq_totient`: for `n ≢ 2 mod 4`, the
-  prime `p` is inert iff `p ∤ n` and `p` has order `φ(n)` modulo `n`;
-  `isPrime_span_natCast_iff_orderOf_eq_totient_of_mod_four_eq_two` is the version for
-  `n ≡ 2 mod 4`.
-* `TauCeti.NumberField.inertiaDeg_dvd_totient_of_not_dvd` and
-  `TauCeti.NumberField.not_dvd_inertiaDeg_of_not_dvd`: for `p ∤ m` and a maximal ideal `P` of
-  `𝓞 K` over `p`, `P.inertiaDeg ℤ` divides `φ(m)`, and hence `m ∤ P.inertiaDeg ℤ` when `m > 1`.
-* `TauCeti.NumberField.inertiaDeg_eq_of_isCyclotomicExtension_pow_sub_one` and
-  `TauCeti.NumberField.absNorm_eq_of_isCyclotomicExtension_pow_sub_one`: for `q = p ^ f` with
-  `p` prime and `f > 0`, a prime of the `(q - 1)`-th cyclotomic field over `p` has residue degree
-  `f` and absolute norm `q`, so its residue field has `q` elements.
-* `TauCeti.NumberField.sum_val_galEquivZMod_filter_inv_smul_eq_smul`: for `p ∤ n`, the classes
-  in `(ZMod n)ˣ` of the `σ` sending `τ P` to `P` form a coset of `⟨p⟩`, so their representatives
-  in `[1, n)` sum to `∑_{i < f} (p ^ i c(τ⁻¹) mod n)`.
+* {forward}`TauCeti.NumberField.ramificationIdxIn_eq_totient`: the ramification index of $`p` is
+  $`\varphi(p^k)`.
+* {forward}`TauCeti.NumberField.inertiaDegIn_eq_orderOf`: the residue degree of $`p` is the order of
+  $`p` modulo $`m`.
+* {forward}`TauCeti.NumberField.inertiaDeg_eq_orderOf`: every prime $`P` of $`\mathcal{O} K` above
+  $`p` has residue degree {forward_lean}`orderOf (p : ZMod m)` over $`\mathbb{Z}`.
+* {forward}`TauCeti.NumberField.absNorm_eq_pow_orderOf`: every prime $`P` of $`\mathcal{O} K` above
+  $`p` has absolute norm $`p^{\operatorname{orderOf}(p)}` (with $`p` taken in $`\mathbb{Z}/m`).
+* {forward}`TauCeti.NumberField.ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul`: the number
+  of primes above $`p` times that order is $`\varphi(m)`.
+* {forward}`TauCeti.NumberField.span_natCast_eq_prod_primesOverFinset_pow`: $`p \mathcal{O} K` is
+  the product of the primes above $`p`, raised to the power $`\varphi(p^k)`.
+* {forward}`TauCeti.NumberField.ncard_primesOver_eq_totient_iff`: for $`n \not\equiv 2 \pmod 4`, the
+  number of primes above $`p` is $`\varphi(n)` iff $`p \equiv 1 \pmod n`. For $`n \ne 0` this says
+  that $`p` splits completely, as then $`\varphi(n) = [K : \mathbb{Q}]`; at $`n = 0` it is only a
+  numerical identity, both sides being false ($`\varphi(0) = 0` by convention).
+  {forward (full := TauCeti.NumberField.ncard_primesOver_eq_totient_iff_of_mod_four_eq_two)}`ncard_primesOver_eq_totient_iff_of_mod_four_eq_two`
+  is the version for $`n \equiv 2 \pmod 4`.
+* {forward}`TauCeti.NumberField.isPrime_span_natCast_iff_orderOf_eq_totient`: for
+  $`n \not\equiv 2 \pmod 4`, the prime $`p` is inert iff $`p \nmid n` and $`p` has order
+  $`\varphi(n)` modulo $`n`;
+  {forward (full := TauCeti.NumberField.isPrime_span_natCast_iff_orderOf_eq_totient_of_mod_four_eq_two)}`isPrime_span_natCast_iff_orderOf_eq_totient_of_mod_four_eq_two`
+  is the version for $`n \equiv 2 \pmod 4`.
+* {forward}`TauCeti.NumberField.inertiaDeg_dvd_totient_of_not_dvd` and
+  {forward}`TauCeti.NumberField.not_dvd_inertiaDeg_of_not_dvd`: for $`p \nmid m` and a maximal ideal
+  $`P` of $`\mathcal{O} K` over $`p`, the {name}`Ideal.inertiaDeg` of $`P` over $`\mathbb{Z}`
+  divides $`\varphi(m)`, and hence $`m` does not divide it when $`m > 1`.
+* {forward}`TauCeti.NumberField.inertiaDeg_eq_of_isCyclotomicExtension_pow_sub_one` and
+  {forward}`TauCeti.NumberField.absNorm_eq_of_isCyclotomicExtension_pow_sub_one`: for $`q = p^f`
+  with $`p` prime and $`f > 0`, a prime of the $`(q - 1)`-th cyclotomic field over $`p` has residue
+  degree $`f` and absolute norm $`q`, so its residue field has $`q` elements.
+* {forward}`TauCeti.NumberField.sum_val_galEquivZMod_filter_inv_smul_eq_smul`: for $`p \nmid n`, the
+  classes in {forward_lean}`(ZMod n)ˣ` of the $`\sigma` sending $`\tau P` to $`P` form a coset of
+  $`\langle p\rangle`, so their representatives in $`[1, n)` sum to
+  $`\sum_{i < f} (p^i c(\tau^{-1}) \bmod n)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, Proposition 10.3.
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 2.13.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, Proposition 10.3.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 2.13.
 -/
 
 public section
@@ -92,8 +103,9 @@ section Level
 
 variable {n p k m : ℕ} [hp : Fact p.Prime] [IsCyclotomicExtension {n} ℚ K]
 
-/-- **The ramification index in a cyclotomic field.** If `n = p ^ k * m` with `p ∤ m`, the
-ramification index of `p` in an `n`-th cyclotomic field over `ℚ` is `φ(p ^ k)`. -/
+/-- *The ramification index in a cyclotomic field.* If $`n = p^k \cdot m` with $`p \nmid m`, the
+ramification index of {lean}`p` in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` is
+$`\varphi(p^k)`. -/
 theorem ramificationIdxIn_eq_totient (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     (span {(p : ℤ)}).ramificationIdxIn (𝓞 K) = (p ^ k).totient := by
   cases k with
@@ -107,8 +119,9 @@ theorem ramificationIdxIn_eq_totient (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     rw [Nat.totient_prime_pow_succ hp.out]
     exact IsCyclotomicExtension.Rat.ramificationIdxIn_eq n K hn hm
 
-/-- **The residue degree in a cyclotomic field.** If `n = p ^ k * m` with `p ∤ m`, the residue
-degree of `p` in an `n`-th cyclotomic field over `ℚ` is the order of `p` modulo `m`. -/
+/-- *The residue degree in a cyclotomic field.* If $`n = p^k \cdot m` with $`p \nmid m`, the residue
+degree of {lean}`p` in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` is the order of {lean}`p`
+modulo {lean}`m`. -/
 theorem inertiaDegIn_eq_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     (span {(p : ℤ)}).inertiaDegIn (𝓞 K) = orderOf (p : ZMod m) := by
   cases k with
@@ -119,25 +132,26 @@ theorem inertiaDegIn_eq_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     exact IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_not_dvd p K hm
   | succ k => exact IsCyclotomicExtension.Rat.inertiaDegIn_eq n K hn hm
 
-/-- **Residue degree of a prime ideal in a cyclotomic field.** If `n = p ^ k * m` with `¬ p ∣ m`,
-every prime ideal `P` of `𝓞 K` lying over `p` has residue degree `orderOf (p : ZMod m)` over `ℤ`. -/
+/-- *Residue degree of a prime ideal in a cyclotomic field.* If $`n = p^k \cdot m` with
+$`\neg p \mid m`, every prime ideal {lean}`P` of {lean}`𝓞 K` lying over {lean}`p` has residue degree
+{lean}`orderOf (p : ZMod m)` over $`\mathbb{Z}`. -/
 theorem inertiaDeg_eq_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) (P : Ideal (𝓞 K))
     [P.IsPrime] [P.LiesOver (span {(p : ℤ)})] :
     P.inertiaDeg ℤ = orderOf (p : ZMod m) := by
   have : IsGalois ℚ K := IsCyclotomicExtension.isGalois {n} ℚ K
   rw [← inertiaDegIn_eq_inertiaDeg (span {(p : ℤ)}) P Gal(K/ℚ), inertiaDegIn_eq_orderOf hn hm]
 
-/-- **Norm of a prime ideal in a cyclotomic field.** If `n = p ^ k * m` with `¬ p ∣ m`, every prime
-ideal `P` of `𝓞 K` lying over `p` has absolute norm `p ^ orderOf (p : ZMod m)`, by Mathlib's
-`Ideal.pow_inertiaDeg`. -/
+/-- *Norm of a prime ideal in a cyclotomic field.* If $`n = p^k \cdot m` with $`\neg p \mid m`,
+every prime ideal {lean}`P` of {lean}`𝓞 K` lying over {lean}`p` has absolute norm
+{lean}`p ^ orderOf (p : ZMod m)`, by Mathlib's {name}`Ideal.pow_inertiaDeg`. -/
 theorem absNorm_eq_pow_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) (P : Ideal (𝓞 K))
     [P.IsPrime] [P.LiesOver (span {(p : ℤ)})] :
     absNorm P = p ^ orderOf (p : ZMod m) := by
   rw [← pow_inertiaDeg p P, inertiaDeg_eq_orderOf hn hm P]
 
-/-- **The number of primes above `p` in a cyclotomic field.** If `n = p ^ k * m` with `p ∤ m`,
-the number of primes above `p` in an `n`-th cyclotomic field over `ℚ`, times the order of `p`
-modulo `m`, is `φ(m)`. -/
+/-- *The number of primes above {lean}`p` in a cyclotomic field.* If $`n = p^k \cdot m` with
+$`p \nmid m`, the number of primes above {lean}`p` in an {lean}`n`-th cyclotomic field over
+$`\mathbb{Q}`, times the order of {lean}`p` modulo {lean}`m`, is $`\varphi(m)`. -/
 theorem ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul (hn : n = p ^ k * m)
     (hm : ¬ p ∣ m) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard * orderOf (p : ZMod m) = m.totient := by
@@ -154,9 +168,9 @@ theorem ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul (hn : n = p ^ k * 
   rw [← h]
   ring
 
-/-- **The splitting law in a cyclotomic field.** If `n = p ^ k * m` with `p ∤ m`, then in an
-`n`-th cyclotomic field over `ℚ` the ideal `p 𝓞 K` is the product of the distinct primes above
-`p`, raised to the power `φ(p ^ k)`. -/
+/-- *The splitting law in a cyclotomic field.* If $`n = p^k \cdot m` with $`p \nmid m`, then in an
+{lean}`n`-th cyclotomic field over $`\mathbb{Q}` the ideal $`p \mathcal{O} K` is the product of the
+distinct primes above {lean}`p`, raised to the power $`\varphi(p^k)`. -/
 theorem span_natCast_eq_prod_primesOverFinset_pow (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     span {(p : 𝓞 K)} =
       (∏ P ∈ IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K), P) ^ (p ^ k).totient := by
@@ -174,9 +188,9 @@ theorem span_natCast_eq_prod_primesOverFinset_pow (hn : n = p ^ k * m) (hm : ¬ 
     rw [← ramificationIdxIn_eq_ramificationIdx (span {(p : ℤ)}) P Gal(K/ℚ),
       ramificationIdxIn_eq_totient hn hm]
 
-/-- **The inert primes in terms of the level decomposition.** If `n = p ^ k * m` with `p ∤ m`,
-then `p` is inert in an `n`-th cyclotomic field over `ℚ` iff `φ(p ^ k) = 1` and `p` has order
-`φ(m)` modulo `m`. -/
+/-- *The inert primes in terms of the level decomposition.* If $`n = p^k \cdot m` with $`p \nmid m`,
+then {lean}`p` is inert in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` iff
+$`\varphi(p^k) = 1` and {lean}`p` has order $`\varphi(m)` modulo {lean}`m`. -/
 private theorem isPrime_span_natCast_iff_of_eq_pow_mul (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :
     (span {(p : 𝓞 K)}).IsPrime ↔ (p ^ k).totient = 1 ∧ orderOf (p : ZMod m) = m.totient := by
   have : NeZero m := ⟨by rintro rfl; exact hm (dvd_zero p)⟩
@@ -188,10 +202,11 @@ private theorem isPrime_span_natCast_iff_of_eq_pow_mul (hn : n = p ^ k * m) (hm 
   rw [h] at hg
   exact (Nat.mul_eq_right (Nat.totient_pos.2 (NeZero.pos m)).ne').1 hg
 
-/-- **Complete splitting in a cyclotomic field.** If `n ≢ 2 mod 4`, the number of primes above `p`
-in an `n`-th cyclotomic field over `ℚ` is `φ(n)` iff `p ≡ 1 mod n`. For `n ≠ 0` this says that `p`
-splits completely (`φ(n) = [K : ℚ]`). For `n = 0` it is only a numerical identity: both sides are
-false, as `φ(0) = 0` by convention and `p ≢ 1`. -/
+/-- *Complete splitting in a cyclotomic field.* If $`n \not\equiv 2 \pmod 4`, the number of primes
+above {lean}`p` in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` is $`\varphi(n)` iff
+$`p \equiv 1 \pmod n`. For $`n \ne 0` this says that {lean}`p` splits completely
+($`\varphi(n) = [K : \mathbb{Q}]`). For $`n = 0` it is only a numerical identity: both sides are
+false, as $`\varphi(0) = 0` by convention and $`p \not\equiv 1`. -/
 theorem ncard_primesOver_eq_totient_iff (hn4 : n % 4 ≠ 2) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard = n.totient ↔ (p : ZMod n) = 1 := by
   rcases eq_or_ne n 0 with rfl | hn0
@@ -234,9 +249,10 @@ theorem ncard_primesOver_eq_totient_iff (hn4 : n % 4 ≠ 2) :
     rw [h, orderOf_one, mul_one] at hg
     exact hg
 
-/-- **Inert primes in a cyclotomic field.** If `n ≢ 2 mod 4`, a prime `p` is inert in an `n`-th
-cyclotomic field over `ℚ` (that is, `p 𝓞 K` is prime) iff `p ∤ n` and `p` generates `(ZMod n)ˣ`,
-in the form that the order of `p` modulo `n` is `φ(n)`. -/
+/-- *Inert primes in a cyclotomic field.* If $`n \not\equiv 2 \pmod 4`, a prime {lean}`p` is inert
+in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` (that is, $`p \mathcal{O} K` is prime) iff
+$`p \nmid n` and {lean}`p` generates {lean}`(ZMod n)ˣ`, in the form that the order of {lean}`p`
+modulo {lean}`n` is $`\varphi(n)`. -/
 theorem isPrime_span_natCast_iff_orderOf_eq_totient [NeZero n] (hn4 : n % 4 ≠ 2) :
     (span {(p : 𝓞 K)}).IsPrime ↔ ¬ p ∣ n ∧ orderOf (p : ZMod n) = n.totient := by
   obtain ⟨k, m, hm, hn⟩ := Nat.exists_eq_pow_mul_and_not_dvd (NeZero.ne n) p hp.out.ne_one
@@ -260,9 +276,9 @@ section ModFourEqTwo
 
 variable {n p : ℕ} [Fact p.Prime] [IsCyclotomicExtension {n} ℚ K]
 
-/-- **Complete splitting at a level `≡ 2 mod 4`.** If `n ≡ 2 mod 4`, a prime `p` splits completely
-in an `n`-th cyclotomic field over `ℚ` iff `p ≡ 1 mod n / 2`: the field is also an `n / 2`-th
-cyclotomic field. -/
+/-- *Complete splitting at a level $`\equiv 2 \pmod 4`.* If $`n \equiv 2 \pmod 4`, a prime {lean}`p`
+splits completely in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` iff
+$`p \equiv 1 \pmod{n / 2}`: the field is also an $`n / 2`-th cyclotomic field. -/
 theorem ncard_primesOver_eq_totient_iff_of_mod_four_eq_two (hn4 : n % 4 = 2) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard = n.totient ↔ (p : ZMod (n / 2)) = 1 := by
   have : IsCyclotomicExtension {n / 2} ℚ K :=
@@ -271,9 +287,10 @@ theorem ncard_primesOver_eq_totient_iff_of_mod_four_eq_two (hn4 : n % 4 = 2) :
   rw [hn, Nat.totient_two_mul_of_odd (Nat.odd_iff.2 (by omega)), ← hn]
   exact ncard_primesOver_eq_totient_iff (by omega)
 
-/-- **Inert primes at a level `≡ 2 mod 4`.** If `n ≡ 2 mod 4`, a prime `p` is inert in an `n`-th
-cyclotomic field over `ℚ` iff `p ∤ n / 2` and the order of `p` modulo `n / 2` is `φ(n / 2)`: the
-field is also an `n / 2`-th cyclotomic field. -/
+/-- *Inert primes at a level $`\equiv 2 \pmod 4`.* If $`n \equiv 2 \pmod 4`, a prime {lean}`p` is
+inert in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` iff $`p \nmid n / 2` and the order of
+{lean}`p` modulo $`n / 2` is $`\varphi(n / 2)`: the field is also an $`n / 2`-th cyclotomic field.
+-/
 theorem isPrime_span_natCast_iff_orderOf_eq_totient_of_mod_four_eq_two (hn4 : n % 4 = 2) :
     (span {(p : 𝓞 K)}).IsPrime ↔ ¬ p ∣ n / 2 ∧ orderOf (p : ZMod (n / 2)) = (n / 2).totient := by
   have : IsCyclotomicExtension {n / 2} ℚ K :=
@@ -283,17 +300,17 @@ theorem isPrime_span_natCast_iff_orderOf_eq_totient_of_mod_four_eq_two (hn4 : n 
 
 end ModFourEqTwo
 
-/-- **The number of primes above an unramified prime.** For a rational prime `p` not dividing `m`,
-the number of primes above `p` in an `m`-th cyclotomic field over `ℚ`, times the order of `p`
-modulo `m`, is `φ(m)`. -/
+/-- *The number of primes above an unramified prime.* For a rational prime {lean}`p` not dividing
+{lean}`m`, the number of primes above {lean}`p` in an {lean}`m`-th cyclotomic field over
+$`\mathbb{Q}`, times the order of {lean}`p` modulo {lean}`m`, is $`\varphi(m)`. -/
 theorem ncard_primesOver_mul_orderOf_eq_totient {m : ℕ} [IsCyclotomicExtension {m} ℚ K] (p : ℕ)
     [Fact p.Prime] (hm : ¬ p ∣ m) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard * orderOf (p : ZMod m) = Nat.totient m :=
   ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul (k := 0) (by rw [pow_zero, one_mul]) hm
 
-/-- **The residue degree of an unramified prime divides `φ(m)`.** For a maximal ideal `P` of `𝓞 K`
-lying over `(p)` with `p ∤ m` in an `m`-th cyclotomic field `K` over `ℚ`, the inertia degree
-`P.inertiaDeg ℤ` divides `φ(m)`. -/
+/-- *The residue degree of an unramified prime divides $`\varphi(m)`.* For a maximal ideal {lean}`P`
+of {lean}`𝓞 K` lying over $`(p)` with $`p \nmid m` in an {lean}`m`-th cyclotomic field {lean}`K`
+over $`\mathbb{Q}`, the inertia degree {lean}`P.inertiaDeg ℤ` divides $`\varphi(m)`. -/
 theorem inertiaDeg_dvd_totient_of_not_dvd {m p : ℕ} [IsCyclotomicExtension {m} ℚ K]
     (hpm : ¬ p ∣ m) (P : Ideal (𝓞 K)) [P.IsMaximal] [P.LiesOver (span {(p : ℤ)})] :
     P.inertiaDeg ℤ ∣ m.totient := by
@@ -303,9 +320,9 @@ theorem inertiaDeg_dvd_totient_of_not_dvd {m p : ℕ} [IsCyclotomicExtension {m}
     ← ncard_primesOver_mul_orderOf_eq_totient (K := K) p hpm]
   exact dvd_mul_left _ _
 
-/-- **The level does not divide the residue degree of an unramified prime.** For `m > 1` and a
-maximal ideal `P` of `𝓞 K` lying over `(p)` with `p ∤ m` in an `m`-th cyclotomic field `K` over
-`ℚ`, `m` does not divide `P.inertiaDeg ℤ`. -/
+/-- *The level does not divide the residue degree of an unramified prime.* For $`m > 1` and a
+maximal ideal {lean}`P` of {lean}`𝓞 K` lying over $`(p)` with $`p \nmid m` in an {lean}`m`-th
+cyclotomic field {lean}`K` over $`\mathbb{Q}`, {lean}`m` does not divide {lean}`P.inertiaDeg ℤ`. -/
 theorem not_dvd_inertiaDeg_of_not_dvd {m p : ℕ} [IsCyclotomicExtension {m} ℚ K]
     (hm : 1 < m) (hpm : ¬ p ∣ m) (P : Ideal (𝓞 K)) [P.IsMaximal] [P.LiesOver (span {(p : ℤ)})] :
     ¬ m ∣ P.inertiaDeg ℤ :=
@@ -313,11 +330,12 @@ theorem not_dvd_inertiaDeg_of_not_dvd {m p : ℕ} [IsCyclotomicExtension {m} ℚ
     (Nat.le_of_dvd (Nat.totient_pos.2 (zero_lt_one.trans hm))
       (inertiaDeg_dvd_totient_of_not_dvd hpm P)).trans_lt (Nat.totient_lt m hm)
 
-/-- **The residue degree in the `(q - 1)`-th cyclotomic field.** Let `q = p ^ f` with `p` prime
-and `f > 0`. A prime ideal `P` of `𝓞 K` above `(p)`, in a `(q - 1)`-th cyclotomic field `K` over
-`ℚ`, has residue degree `f` over `ℤ`. This specializes Mathlib's
-`IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd`. For the number of elements of the residue
-field, see `TauCeti.NumberField.absNorm_eq_of_isCyclotomicExtension_pow_sub_one`. -/
+/-- *The residue degree in the $`(q - 1)`-th cyclotomic field.* Let $`q = p^f` with {lean}`p` prime
+and $`f > 0`. A prime ideal {lean}`P` of {lean}`𝓞 K` above $`(p)`, in a $`(q - 1)`-th cyclotomic
+field {lean}`K` over $`\mathbb{Q}`, has residue degree {lean}`f` over $`\mathbb{Z}`. This
+specializes Mathlib's {name}`IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd`. For the number of
+elements of the residue field, see
+{forward}`TauCeti.NumberField.absNorm_eq_of_isCyclotomicExtension_pow_sub_one`. -/
 theorem inertiaDeg_eq_of_isCyclotomicExtension_pow_sub_one {p f : ℕ} [hp : Fact p.Prime]
     (hf : 0 < f) [IsCyclotomicExtension {p ^ f - 1} ℚ K] (P : Ideal (𝓞 K)) [P.IsPrime]
     [P.LiesOver (span {(p : ℤ)})] : P.inertiaDeg ℤ = f := by
@@ -328,11 +346,11 @@ theorem inertiaDeg_eq_of_isCyclotomicExtension_pow_sub_one {p f : ℕ} [hp : Fac
   rw [IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd p K P hdvd,
     TauCeti.ZMod.orderOf_natCast_pow_sub_one hp.out.one_lt]
 
-/-- **The residue field of the `(q - 1)`-th cyclotomic field has `q` elements.** Let `q = p ^ f`
-with `p` prime and `f > 0`. A prime `P` of a `(q - 1)`-th cyclotomic field over `ℚ` that lies over
-`p` has absolute norm `q`, so `𝓞 K ⧸ P` is a finite field with `q` elements. This is
-`TauCeti.NumberField.absNorm_eq_pow_orderOf` at `k = 0` and `m = q - 1`; that theorem uses
-Mathlib's `Ideal.pow_inertiaDeg`. -/
+/-- *The residue field of the $`(q - 1)`-th cyclotomic field has $`q` elements.* Let $`q = p^f` with
+{lean}`p` prime and $`f > 0`. A prime {lean}`P` of a $`(q - 1)`-th cyclotomic field over
+$`\mathbb{Q}` that lies over {lean}`p` has absolute norm $`q`, so {lean}`𝓞 K ⧸ P` is a finite field
+with $`q` elements. This is {name}`TauCeti.NumberField.absNorm_eq_pow_orderOf` at $`k = 0` and
+$`m = q - 1`; that theorem uses Mathlib's {name}`Ideal.pow_inertiaDeg`. -/
 theorem absNorm_eq_of_isCyclotomicExtension_pow_sub_one {p f : ℕ} [hp : Fact p.Prime] (hf : 0 < f)
     [IsCyclotomicExtension {p ^ f - 1} ℚ K] (P : Ideal (𝓞 K)) [P.IsPrime]
     [P.LiesOver (span {(p : ℤ)})] : absNorm P = p ^ f := by
@@ -345,10 +363,12 @@ section DecompositionCoset
 open IsCyclotomicExtension.Rat
 open scoped Pointwise
 
-/-- **Summing the classes of a decomposition coset.** Let `K` be the `m`-th cyclotomic field,
-`P` a prime of `K` over `p ∤ m` and `τ ∈ Gal(K/ℚ)`. The `σ` with `σ⁻¹ P = τ P` are those whose
-class lies in the coset `c(τ⁻¹) ⟨p⟩` of `(ZMod m)ˣ`, and the sum of their representatives `c(σ)`
-in `[1, m)` is `∑_{i < f} (p ^ i c(τ⁻¹) mod m)`, where `f` is the order of `p` modulo `m`. -/
+/-- *Summing the classes of a decomposition coset.* Let {lean}`K` be the {lean}`m`-th cyclotomic
+field, {lean}`P` a prime of {lean}`K` over $`p \nmid m` and
+$`\tau \in \operatorname{Gal}(K/\mathbb{Q})`. The $`\sigma` with $`\sigma^{-1} P = \tau P` are those
+whose class lies in the coset $`c(\tau^{-1}) \langle p\rangle` of {lean}`(ZMod m)ˣ`, and the sum of
+their representatives $`c(\sigma)` in $`[1, m)` is $`\sum_{i < f} (p^i c(\tau^{-1}) \bmod m)`, where
+$`f` is the order of {lean}`p` modulo {lean}`m`. -/
 theorem sum_val_galEquivZMod_filter_inv_smul_eq_smul {m : ℕ} [NeZero m]
     [IsCyclotomicExtension {m} ℚ K] [DecidableEq (Ideal (𝓞 K))] {p : ℕ}
     (hpm : ¬ p ∣ m) (P : Ideal (𝓞 K)) [P.IsMaximal] [P.LiesOver (span {(p : ℤ)})]

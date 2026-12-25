@@ -10,23 +10,27 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Extension
 import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of infinite adeles
 
-For a finite extension of number fields `L/K`, scalar extension identifies
-`K∞ ⊗[K] L` with `L∞`. The comparison is an algebra equivalence over `K∞` and a
-homeomorphism when the tensor product carries the module topology over `K∞`.
-Its component at a place of `L` is the semilocal comparison at the place below it.
+For a finite extension of number fields $`L/K`, scalar extension identifies $`K_\infty \otimes_K L`
+with $`L_\infty`. The comparison is an algebra equivalence over $`K_\infty` and a homeomorphism when
+the tensor product carries the module topology over $`K_\infty`. Its component at a place of $`L` is
+the semilocal comparison at the place below it.
 
-The construction assembles `infiniteSemilocalEquiv` through Mathlib's
-`TensorProduct.piLeft`. This includes the real-to-complex factors of local degree two.
-In a tower `K ⊆ L ⊆ M`, the comparison for `M/K` factors through the one for `L/K`
-(`infiniteAdeleBaseChangeEquiv_tower`).
+The construction assembles {forward_lean (ns := TauCeti.GlobalNumberFields)}`infiniteSemilocalEquiv`
+through Mathlib's {name}`TensorProduct.piLeft`. This includes the real-to-complex factors of local
+degree two. In a tower $`K \subseteq L \subseteq M`, the comparison for $`M/K` factors through the
+one for $`L/K`
+({forward (full := TauCeti.GlobalNumberFields.infiniteAdeleBaseChangeEquiv_tower)}`infiniteAdeleBaseChangeEquiv_tower`).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
 -/
 
 public section
@@ -70,7 +74,7 @@ theorem infiniteAdeleBaseChangeHom_tmul (a : InfiniteAdeleRing K) (x : L) :
   simp [infiniteAdeleBaseChangeHom, Algebra.ofId_apply,
     algebraMap_infiniteAdeleExtensionAlgebra]
 
-/-- At a place of `L`, a pure tensor is evaluated using the completion map from the place
+/-- At a place of {lean}`L`, a pure tensor is evaluated using the completion map from the place
 below it and the local embedding of the field element. -/
 @[simp]
 theorem infiniteAdeleBaseChangeHom_tmul_apply (a : InfiniteAdeleRing K) (x : L)
@@ -85,9 +89,9 @@ theorem infiniteAdeleBaseChangeHom_tmul_apply (a : InfiniteAdeleRing K) (x : L)
   rw [infiniteAdeleExtension_apply, InfiniteAdeleRing.algebraMap_apply]
   rw [NumberField.InfinitePlace.Completion.algebraMap_apply_eq_coe]
 
-/-- **Infinite adeles grouped by places of the base field.** The infinite adeles of `L` are the
-product over the infinite places `v` of `K` of the families of components at the places of `L`
-above `v`. -/
+/-- *Infinite adeles grouped by places of the base field.* The infinite adeles of {lean}`L` are the
+product over the infinite places $`v` of {lean}`K` of the families of components at the places of
+{lean}`L` above $`v`. -/
 def infiniteAdelePiLiesOverEquiv :
     InfiniteAdeleRing L ≃+*
       ((v : InfinitePlace K) → (w : {w : InfinitePlace L // w.LiesOver v}) → w.val.Completion) where
@@ -104,7 +108,8 @@ def infiniteAdelePiLiesOverEquiv :
   map_add' _ _ := rfl
 
 variable {K L} in
-/-- The family at `v` of a grouped infinite adele consists of its components above `v`. -/
+/-- The family at {lean}`v` of a grouped infinite adele consists of its components above {lean}`v`.
+-/
 @[simp]
 theorem infiniteAdelePiLiesOverEquiv_apply (a : InfiniteAdeleRing L) (v : InfinitePlace K)
     (w : {w : InfinitePlace L // w.LiesOver v}) :
@@ -112,7 +117,8 @@ theorem infiniteAdelePiLiesOverEquiv_apply (a : InfiniteAdeleRing L) (v : Infini
   (rfl)
 
 variable {K L} in
-/-- Ungrouping reads the component at a place `w` of `L` off the family at the place below `w`. -/
+/-- Ungrouping reads the component at a place {lean}`w` of {lean}`L` off the family at the place
+below {lean}`w`. -/
 @[simp]
 theorem infiniteAdelePiLiesOverEquiv_symm_apply
     (a : (v : InfinitePlace K) → (w : {w : InfinitePlace L // w.LiesOver v}) → w.val.Completion)
@@ -192,7 +198,7 @@ theorem infiniteAdeleBaseChangeAlgEquiv_tmul (a : InfiniteAdeleRing K) (x : L) :
       infiniteAdeleExtension K L a * algebraMap L (InfiniteAdeleRing L) x :=
   infiniteAdeleBaseChangeHom_tmul K L a x
 
-/-- The algebraic inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The algebraic inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem infiniteAdeleBaseChangeAlgEquiv_symm_algebraMap (x : L) :
     (infiniteAdeleBaseChangeAlgEquiv K L).symm
@@ -200,7 +206,7 @@ theorem infiniteAdeleBaseChangeAlgEquiv_symm_algebraMap (x : L) :
   apply (infiniteAdeleBaseChangeAlgEquiv K L).injective
   simp
 
-/-- The algebraic comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The algebraic comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem infiniteAdeleBaseChangeAlgEquiv_one_tmul (x : L) :
     infiniteAdeleBaseChangeAlgEquiv K L (1 ⊗ₜ[K] x) = algebraMap L (InfiniteAdeleRing L) x := by
   simp
@@ -250,12 +256,12 @@ theorem infiniteAdeleBaseChangeEquiv_tmul (a : InfiniteAdeleRing K) (x : L) :
       infiniteAdeleExtension K L a * algebraMap L (InfiniteAdeleRing L) x :=
   infiniteAdeleBaseChangeAlgEquiv_tmul K L a x
 
-/-- The continuous comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The continuous comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem infiniteAdeleBaseChangeEquiv_one_tmul (x : L) :
     infiniteAdeleBaseChangeEquiv K L (1 ⊗ₜ[K] x) = algebraMap L (InfiniteAdeleRing L) x := by
   simp
 
-/-- At a place of `L`, the continuous comparison evaluates a pure tensor using the completion
+/-- At a place of {lean}`L`, the continuous comparison evaluates a pure tensor using the completion
 map from the place below it and the local embedding of the field element. -/
 @[simp]
 theorem infiniteAdeleBaseChangeEquiv_tmul_apply (a : InfiniteAdeleRing K) (x : L)
@@ -269,15 +275,15 @@ theorem infiniteAdeleBaseChangeEquiv_tmul_apply (a : InfiniteAdeleRing K) (x : L
     (AlgHom.congr_fun h (a ⊗ₜ[K] x))).trans
       (infiniteAdeleBaseChangeHom_tmul_apply K L a x w)
 
-/-- The inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem infiniteAdeleBaseChangeEquiv_symm_algebraMap (x : L) :
     (infiniteAdeleBaseChangeEquiv K L).symm
       (algebraMap L (InfiniteAdeleRing L) x) = 1 ⊗ₜ[K] x := by
   exact infiniteAdeleBaseChangeAlgEquiv_symm_algebraMap K L x
 
-/-- **Base change of infinite adeles in a tower** `K ⊆ L ⊆ M`: the comparison for `M/K` factors
-through the comparison for `L/K`, followed by the comparison for `M/L`. -/
+/-- *Base change of infinite adeles in a tower* $`K \subseteq L \subseteq M`: the comparison for
+$`M/K` factors through the comparison for $`L/K`, followed by the comparison for $`M/L`. -/
 theorem infiniteAdeleBaseChangeEquiv_tower (M : Type*) [Field M] [NumberField M] [Algebra K M]
     [Algebra L M] [IsScalarTower K L M] [TopologicalSpace (InfiniteAdeleRing K ⊗[K] M)]
     [IsModuleTopology (InfiniteAdeleRing K) (InfiniteAdeleRing K ⊗[K] M)]
@@ -289,8 +295,9 @@ theorem infiniteAdeleBaseChangeEquiv_tower (M : Type*) [Field M] [NumberField M]
   simp only [infiniteAdeleBaseChangeEquiv_tmul, map_one, mul_one]
   rw [← infiniteAdeleExtension_comp K L M, RingHom.comp_apply]
 
-/-- Evaluating `infiniteAdeleBaseChangeEquiv K L s` at a place `w ∣ v` of `L` agrees with
-applying the archimedean semilocal comparison at `v` to the `v`-component tensor of `s`. -/
+/-- Evaluating {lean}`infiniteAdeleBaseChangeEquiv K L s` at a place $`w \mid v` of {lean}`L` agrees
+with applying the archimedean semilocal comparison at {lean}`v` to the {lean}`v`-component tensor of
+{lean}`s`. -/
 theorem infiniteAdeleBaseChangeEquiv_apply_of_liesOver (v : InfinitePlace K)
     [TopologicalSpace (v.Completion ⊗[K] L)]
     [IsModuleTopology v.Completion (v.Completion ⊗[K] L)]
@@ -308,7 +315,7 @@ theorem infiniteAdeleBaseChangeEquiv_apply_of_liesOver (v : InfinitePlace K)
     simp only [map_add, Pi.add_apply]
     exact congrArg₂ (· + ·) hs₁ hs₂
 
-/-- Pure-tensor form of `infiniteAdeleBaseChangeEquiv_apply_of_liesOver`. -/
+/-- Pure-tensor form of {name}`infiniteAdeleBaseChangeEquiv_apply_of_liesOver`. -/
 theorem infiniteAdeleBaseChangeEquiv_tmul_apply_of_liesOver (v : InfinitePlace K)
     [TopologicalSpace (v.Completion ⊗[K] L)]
     [IsModuleTopology v.Completion (v.Completion ⊗[K] L)]

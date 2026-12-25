@@ -20,61 +20,78 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Basic
 import TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting characters on the maximal real subfield
 
-Let `E` be a CM field with maximal totally real subfield `E⁺` and complex conjugation
-`x ↦ conj x`, and let `υ` be a splitting character of `E` for a CM type `Φ`
-(`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting`). This file proves that `υ` restricts on
-the ideles of `E⁺` to the quadratic character of `E / E⁺`, and computes its local components at
-the places of `E` fixed by conjugation.
+Let $`E` be a CM field with maximal totally real subfield $`E^+` and complex conjugation
+$`x \mapsto \operatorname{conj}(x)`, and let $`\upsilon` be a splitting character of $`E` for a CM
+type $`\Phi` ({name}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting`). This file proves that
+$`\upsilon` restricts on the ideles of $`E^+` to the quadratic character of $`E / E^+`, and computes
+its local components at the places of $`E` fixed by conjugation.
 
-On an idele `x` of `E⁺`, extended to `E`, the character `υ` takes the values `±1`, as `conj x = x`
-(`TauCeti.GlobalNumberFields.smul_ideleExtension`) and conjugation inverts `υ`. It is `1` on the
-principal ideles of `E⁺` and on the idele norms `N_{E/E⁺}(y)`, which extend to `y · conj y`
-(`TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap_eq_mul_complexConj_smul`). By the norm
-index theorem for the quadratic extension `E / E⁺`, which combines the first and second
-fundamental inequalities, the subgroup `E⁺^× · N_{E/E⁺}(𝔸_E^×)` has index two
-(`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`), and `υ` is `-1` at the idele of
-`E⁺` that is `-1` at a single real place. Hence `υ(x) = 1` exactly when
-`x ∈ E⁺^× · N_{E/E⁺}(𝔸_E^×)`, that is, `υ` restricts to the quadratic character `η_{E/E⁺}`.
+On an idele $`x` of $`E^+`, extended to $`E`, the character $`\upsilon` takes the values $`\pm1`, as
+$`\operatorname{conj}(x) = x` ({name}`TauCeti.GlobalNumberFields.smul_ideleExtension`) and
+conjugation inverts $`\upsilon`. It is $`1` on the principal ideles of $`E^+` and on the idele norms
+$`N_{E/E^+}(y)`, which extend to $`y \cdot \operatorname{conj}(y)`
+({name}`TauCeti.GlobalNumberFields.ideleExtension_ideleNormMap_eq_mul_complexConj_smul`). By the
+norm index theorem for the quadratic extension $`E / E^+`, which combines the first and second
+fundamental inequalities, the subgroup $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)` has
+index two ({name}`TauCeti.ClassFieldTheory.index_range_ideleClassNormMap_eq_two`), and $`\upsilon`
+is $`-1` at the idele of $`E^+` that is $`-1` at a single real place. Hence $`\upsilon(x) = 1`
+exactly when $`x \in (E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`, that is, $`\upsilon`
+restricts to the quadratic character $`\eta_{E/E^+}`.
 
-Let `w` be a finite place of `E` with `conj w = w`, over the place `v` of `E⁺`. For `δ ∈ E` with
-`conj δ = -δ ≠ 0`, the square `δ² ∈ E⁺` is not a square in `E⁺_v`
-(`IsDedekindDomain.HeightOneSpectrum.not_isSquare_algebraMap_adicCompletion`), so some
-`u ∈ E⁺_v^×` has Hilbert symbol `(u, δ²)_v = -1`. The idele character `(·, δ²)` kills
-`E⁺^× · N_{E/E⁺}(𝔸_E^×)`, so the idele concentrated at `v` with coordinate `u` lies outside it and
-`υ` is `-1` there. That idele extends to the idele concentrated at `w`, as `w` is the only place
-above `v` (`TauCeti.GlobalNumberFields.ideleExtension_ofAdicCompletion_under`). An idele `x`
-concentrated at `w` and its conjugate have coordinates of the same valuation, so `υ(conj x) = υ(x)`
-as `υ` is unramified, while `υ(conj x) = υ(x)⁻¹`; hence the component of `υ` at `w` squares to `1`.
-Being unramified, it is determined by its value at a uniformizer of `E_w`, and it is `-1` at the
-image of `u`, so its value at every uniformizer is `-1`.
+Let $`w` be a finite place of $`E` with $`\operatorname{conj}(w) = w`, over the place $`v` of
+$`E^+`. For $`\delta \in E` with $`\operatorname{conj}(\delta) = -\delta \ne 0`, the square
+$`\delta^2 \in E^+` is not a square in $`E^+_v`
+({name}`IsDedekindDomain.HeightOneSpectrum.not_isSquare_algebraMap_adicCompletion`), so some
+$`u \in (E^+_v)^\times` has Hilbert symbol $`(u, \delta^2)_v = -1`. The idele character
+$`(\cdot, \delta^2)` kills $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`, so the idele
+concentrated at $`v` with coordinate $`u` lies outside it and $`\upsilon` is $`-1` there. That idele
+extends to the idele concentrated at $`w`, as $`w` is the only place above $`v`
+({name}`TauCeti.GlobalNumberFields.ideleExtension_ofAdicCompletion_under`). An idele $`x`
+concentrated at $`w` and its conjugate have coordinates of the same valuation, so
+$`\upsilon(\operatorname{conj}(x)) = \upsilon(x)` as $`\upsilon` is unramified, while
+$`\upsilon(\operatorname{conj}(x)) = \upsilon(x)^{-1}`; hence the component of $`\upsilon` at $`w`
+squares to $`1`. Being unramified, it is determined by its value at a uniformizer of $`E_w`, and it
+is $`-1` at the image of $`u`, so its value at every uniformizer is $`-1`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.apply_ideleExtension_eq_one_iff`: on the
-  ideles of `E⁺`, `υ` is `1` exactly on `E⁺^× · N_{E/E⁺}(𝔸_E^×)`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.apply_ideleExtension_eq_neg_one_iff`: on
-  the ideles of `E⁺`, `υ` is `-1` exactly off `E⁺^× · N_{E/E⁺}(𝔸_E^×)`.
-* `HeckeCharacter.IsSplitting.exists_apply_ideleExtension_ofAdicCompletion_eq_neg_one`: if
-  `conj w = w`, then `υ` is `-1` at an idele of `E⁺` concentrated at the place below `w`.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.finiteComponent_apply_eq_neg_one`: if
-  `conj w = w`, the component of `υ` at `w` is `-1` at every uniformizer of `E_w`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.apply_ideleExtension_eq_one_iff`:
+  on the ideles of $`E^+`, $`\upsilon` is $`1` exactly on
+  $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.apply_ideleExtension_eq_neg_one_iff`:
+  on the ideles of $`E^+`, $`\upsilon` is $`-1` exactly off
+  $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.exists_apply_ideleExtension_ofAdicCompletion_eq_neg_one)}`HeckeCharacter.IsSplitting.exists_apply_ideleExtension_ofAdicCompletion_eq_neg_one`:
+  if $`\operatorname{conj}(w) = w`, then $`\upsilon` is $`-1` at an idele of $`E^+` concentrated at
+  the place below $`w`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.IsSplitting.finiteComponent_apply_eq_neg_one`:
+  if $`\operatorname{conj}(w) = w`, the component of $`\upsilon` at $`w` is $`-1` at every
+  uniformizer of $`E_w`.
 
 ## References
 
-* M. Harris, S. S. Kudla and W. J. Sweet, *Theta dichotomy for unitary groups*, J. Amer. Math. Soc.
+* M. Harris, S. S. Kudla and W. J. Sweet, _Theta dichotomy for unitary groups_, J. Amer. Math. Soc.
   9 (1996), §1.
 
 ## Attribution
 
-The statements follow `upsilon_eq_quadraticIdeleChar`, `exists_quadraticIdeleChar_eq_neg_one` and
-`upsilon_atUniformizer_eq_neg_one` in `src/Lib/ClassField/Global/CMSplittingCharacters.lean` of
+The statements follow the source's theorem identifying the restriction of the splitting character
+with the quadratic idele character, the source's lemma that the quadratic idele character takes the
+value $`-1` at a local idele and the source's lemma that the splitting character is $`-1` at a
+uniformizer in [src/Lib/ClassField/Global/CMSplittingCharacters.lean][CMSplittingCharacters] of
 leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0) at `bc0e48a9c6`. The proofs here are new: they use the index of the idele-class norm
-group in place of the reciprocity map used there.
+Apache 2.0) at [bc0e48a9c6][riemannhypothesis-bc0e48a]. The proofs here are new: they use the index
+of the idele-class norm group in place of the reciprocity map used there.
+
+[CMSplittingCharacters]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/ClassField/Global/CMSplittingCharacters.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -92,7 +109,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 namespace HeckeCharacter
 
-/-- The character `x ↦ υ(x)` of the ideles of `E⁺`, extended to `E`. -/
+/-- The character $`x \mapsto \upsilon(x)` of the ideles of $`E^+`, extended to {lean}`E`. -/
 private def restrictMaximalRealSubfield (υ : HeckeCharacter E) :
     IdeleGroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E) →* ℂˣ :=
   (υ : IdeleClassGroup (𝓞 E) E →* ℂˣ).comp
@@ -110,8 +127,8 @@ namespace HeckeCharacter.IsSplitting
 
 variable {Φ : CMType E} {υ : HeckeCharacter E}
 
-/-- A splitting character of a CM field `E` is trivial on the principal ideles of `E⁺` and on the
-idele norms from `E`, extended to `E`. -/
+/-- A splitting character of a CM field {lean}`E` is trivial on the principal ideles of $`E^+` and
+on the idele norms from {lean}`E`, extended to {lean}`E`. -/
 theorem apply_ideleExtension_eq_one_of_mem (hυ : υ.IsSplitting Φ)
     {x : IdeleGroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E)}
     (hx : x ∈ IdeleGroup.principalSubgroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E) ⊔
@@ -131,8 +148,8 @@ theorem apply_ideleExtension_eq_one_of_mem (hυ : υ.IsSplitting Φ)
       QuotientGroup.mk_mul, ← ideleClass_smul_mk]
     exact hυ.apply_mul_conj _
 
-/-- A splitting character of a CM field `E` takes the values `±1` on the ideles of `E⁺`: these are
-fixed by conjugation, which inverts the character. -/
+/-- A splitting character of a CM field {lean}`E` takes the values $`\pm1` on the ideles of $`E^+`:
+these are fixed by conjugation, which inverts the character. -/
 theorem apply_ideleExtension_eq_one_or_eq_neg_one (hυ : υ.IsSplitting Φ)
     (x : IdeleGroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E)) :
     υ (ideleExtension (maximalRealSubfield E) E x) = 1 ∨
@@ -141,8 +158,8 @@ theorem apply_ideleExtension_eq_one_or_eq_neg_one (hυ : υ.IsSplitting Φ)
   rw [ideleClass_smul_mk, smul_ideleExtension] at h
   exact (Units.inv_eq_self_iff _).mp h.symm
 
-/-- A splitting character of a CM field `E` is `-1` at the idele of `E⁺` that is `-1` at the real
-place below the infinite place `w` of `E`, and `1` elsewhere. -/
+/-- A splitting character of a CM field {lean}`E` is $`-1` at the idele of $`E^+` that is $`-1` at
+the real place below the infinite place {lean}`w` of {lean}`E`, and $`1` elsewhere. -/
 theorem apply_ideleExtension_ofCompletion_neg_one_eq_neg_one (hυ : υ.IsSplitting Φ)
     (w : InfinitePlace E) :
     υ (ideleExtension (maximalRealSubfield E) E
@@ -173,8 +190,9 @@ theorem apply_ideleExtension_ofCompletion_neg_one_eq_neg_one (hυ : υ.IsSplitti
   rw [Finset.prod_congr rfl fun w' _ ↦ hterm w', Finset.prod_ite_eq' Finset.univ w]
   simp
 
-/-- **A splitting character is quadratic at a place fixed by conjugation.** If `conj w = w`, the
-component `υ_w` of a splitting character at `w` satisfies `υ_w(t)² = 1` for every `t ∈ E_w^×`. -/
+/-- *A splitting character is quadratic at a place fixed by conjugation.* If
+$`\operatorname{conj}(w) = w`, the component $`\upsilon_w` of a splitting character at {lean}`w`
+satisfies $`\upsilon_w(t)^2 = 1` for every $`t \in E_w^\times`. -/
 theorem finiteComponent_apply_sq_eq_one (hυ : υ.IsSplitting Φ) {w : HeightOneSpectrum (𝓞 E)}
     (hw : w.conjPlace = w) (t : (w.adicCompletion E)ˣ) : υ.finiteComponent w t ^ 2 = 1 := by
   -- The idele `x` concentrated at `w` and its conjugate have coordinates of the same valuation,
@@ -223,10 +241,10 @@ namespace HeckeCharacter.IsSplitting
 
 variable {Φ : CMType E} {υ : HeckeCharacter E}
 
-/-- **A splitting character restricts to the quadratic character of `E / E⁺`.** On the ideles of
-the maximal real subfield `E⁺` of a CM field `E`, a splitting character of `E` is `1` exactly on
-`E⁺^× · N_{E/E⁺}(𝔸_E^×)`, the subgroup of index two cut out by the quadratic character of
-`E / E⁺`. -/
+/-- *A splitting character restricts to the quadratic character of $`E / E^+`.* On the ideles of the
+maximal real subfield $`E^+` of a CM field {lean}`E`, a splitting character of {lean}`E` is $`1`
+exactly on $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`, the subgroup of index two cut out
+by the quadratic character of $`E / E^+`. -/
 theorem apply_ideleExtension_eq_one_iff (hυ : υ.IsSplitting Φ)
     (x : IdeleGroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E)) :
     υ (ideleExtension (maximalRealSubfield E) E x) = 1 ↔
@@ -261,9 +279,9 @@ theorem apply_ideleExtension_eq_one_iff (hυ : υ.IsSplitting Φ)
   rw [← restrictMaximalRealSubfield_apply, ← MonoidHom.mem_ker,
     Subgroup.eq_of_index_dvd_index hHψ (by rw [hindex, hkerH])]
 
-/-- **A splitting character restricts to the quadratic character of `E / E⁺`.** On the ideles of
-the maximal real subfield `E⁺` of a CM field `E`, a splitting character of `E` is `-1` exactly off
-`E⁺^× · N_{E/E⁺}(𝔸_E^×)`. -/
+/-- *A splitting character restricts to the quadratic character of $`E / E^+`.* On the ideles of the
+maximal real subfield $`E^+` of a CM field {lean}`E`, a splitting character of {lean}`E` is $`-1`
+exactly off $`(E^+)^\times \cdot N_{E/E^+}(\mathbb{A}_E^\times)`. -/
 theorem apply_ideleExtension_eq_neg_one_iff (hυ : υ.IsSplitting Φ)
     (x : IdeleGroup (𝓞 (maximalRealSubfield E)) (maximalRealSubfield E)) :
     υ (ideleExtension (maximalRealSubfield E) E x) = -1 ↔
@@ -276,10 +294,10 @@ theorem apply_ideleExtension_eq_neg_one_iff (hυ : υ.IsSplitting Φ)
   · exact iff_of_true rfl fun h ↦ hne h.symm
 
 open TauCeti.NumberField.QuadraticForm HeightOneSpectrum in
-/-- **A splitting character is nontrivial at a finite place fixed by conjugation.** Let `w` be a
-finite place of the CM field `E` with `conj w = w`, lying over the place `v` of `E⁺`. Then some
-`u ∈ E⁺_v^×`, viewed as an idele of `E⁺` concentrated at `v` and extended to `E`, has
-`υ(u) = -1`. -/
+/-- *A splitting character is nontrivial at a finite place fixed by conjugation.* Let {lean}`w` be a
+finite place of the CM field {lean}`E` with $`\operatorname{conj}(w) = w`, lying over the place $`v`
+of $`E^+`. Then some $`u \in (E^+_v)^\times`, viewed as an idele of $`E^+` concentrated at $`v` and
+extended to {lean}`E`, has $`\upsilon(u) = -1`. -/
 theorem exists_apply_ideleExtension_ofAdicCompletion_eq_neg_one (hυ : υ.IsSplitting Φ)
     {w : HeightOneSpectrum (𝓞 E)} (hw : w.conjPlace = w) :
     ∃ u : ((w.under (𝓞 (maximalRealSubfield E))).adicCompletion (maximalRealSubfield E))ˣ,
@@ -305,9 +323,9 @@ theorem exists_apply_ideleExtension_ofAdicCompletion_eq_neg_one (hυ : υ.IsSpli
     hc] at h
   exact absurd h (by decide)
 
-/-- **A splitting character is `-1` at a uniformizer of a place fixed by conjugation.** If
-`conj w = w` and `ϖ ∈ E_w` has valuation `exp (-1)`, the component of a splitting character at `w`
-takes the value `-1` at `ϖ`. -/
+/-- *A splitting character is $`-1` at a uniformizer of a place fixed by conjugation.* If
+$`\operatorname{conj}(w) = w` and $`\varpi \in E_w` has valuation $`\exp (-1)`, the component of a
+splitting character at {lean}`w` takes the value $`-1` at {lean}`ϖ`. -/
 theorem finiteComponent_apply_eq_neg_one (hυ : υ.IsSplitting Φ) {w : HeightOneSpectrum (𝓞 E)}
     (hw : w.conjPlace = w) {ϖ : (w.adicCompletion E)ˣ}
     (hϖ : Valued.v (ϖ : w.adicCompletion E) = WithZero.exp (-1)) :

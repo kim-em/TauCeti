@@ -16,73 +16,81 @@ import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
 import TauCeti.RingTheory.Ideal.Pointwise
 import TauCeti.RingTheory.RamificationInertia.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of arithmetic Frobenius
 
-An arithmetic Frobenius in a field extension remains an arithmetic Frobenius after restriction
-to a normal intermediate extension. More precisely, if `L/M/K` is a tower with `M/K` normal and
-`σ ∈ Gal(L/K)` is an arithmetic Frobenius at `Q`, then `σ|_M` is an arithmetic Frobenius at the
-contracted prime `Q ∩ 𝓞 M`.
+An arithmetic Frobenius in a field extension remains an arithmetic Frobenius after restriction to a
+normal intermediate extension. More precisely, if $`L/M/K` is a tower with $`M/K` normal and
+$`\sigma \in \operatorname{Gal}(L/K)` is an arithmetic Frobenius at $`Q`, then $`\sigma|_M` is an
+arithmetic Frobenius at the contracted prime $`Q \cap \mathcal{O} M`.
 
-This is the unpowered restriction law: both Frobenius elements are relative to the same base
-field `K`, so both act on residue fields by the cardinality of the residue field of the same base
-prime. The distinct tower law obtained by raising the base from `K` to `M` involves the inertia
-degree as an exponent; it is `NumberField.restrictScalars_eq_pow_inertiaDeg` in
-`TauCeti.NumberTheory.NumberField.Frobenius.Tower`, the special case of the change of base field
-law below in which the larger field is the top field.
+This is the unpowered restriction law: both Frobenius elements are relative to the same base field
+$`K`, so both act on residue fields by the cardinality of the residue field of the same base prime.
+The distinct tower law obtained by raising the base from $`K` to $`M` involves the inertia degree as
+an exponent; it is
+{name (scope := "TauCeti.NumberTheory.NumberField.Frobenius.Tower")}`NumberField.restrictScalars_eq_pow_inertiaDeg`
+in {module -checked}`TauCeti.NumberTheory.NumberField.Frobenius.Tower`, the special case of the
+change of base field law below in which the larger field is the top field.
 
-The argument follows Jürgen Neukirch, *Algebraic Number Theory*, Chapter I, §9.
+The argument follows Jürgen Neukirch, _Algebraic Number Theory_, Chapter I, §9.
 
-The same holds for the residue action by any fixed power `x ↦ x ^ q`. Conversely, over a Galois
-extension in which some automorphism acts by `x ↦ x ^ q` modulo `Q`, every automorphism of a
-normal intermediate field acting by `x ↦ x ^ q` modulo the contracted prime is the restriction of
-one acting by `x ↦ x ^ q` modulo `Q`: correct the restriction of the given automorphism by an
-element of the inertia group, which surjects onto the inertia group below
-(`Ideal.map_inertia_of_surjective`).
+The same holds for the residue action by any fixed power $`x \mapsto x^q`. Conversely, over a Galois
+extension in which some automorphism acts by $`x \mapsto x^q` modulo $`Q`, every automorphism of a
+normal intermediate field acting by $`x \mapsto x^q` modulo the contracted prime is the restriction
+of one acting by $`x \mapsto x^q` modulo $`Q`: correct the restriction of the given automorphism by
+an element of the inertia group, which surjects onto the inertia group below
+({name}`Ideal.map_inertia_of_surjective`).
 
-Restriction of finite places to a normal intermediate field `M` is equivariant too. So the
-ramification index and the residue degree over `M` are invariant under the automorphisms of `L`
-over `K`, also under those that move `M`. This allows to reindex sums of local degrees over the
-places of `L` above a place of `M`.
+Restriction of finite places to a normal intermediate field $`M` is equivariant too. So the
+ramification index and the residue degree over $`M` are invariant under the automorphisms of $`L`
+over $`K`, also under those that move $`M`. This allows to reindex sums of local degrees over the
+places of $`L` above a place of $`M`.
 
 ## Main results
 
-* `IsArithFrobAt.restrictNormal`: restriction to a normal intermediate extension preserves the
-  arithmetic-Frobenius property at the contracted prime.
-* `NumberField.forall_quotient_mk_restrictNormal_smul_eq_pow`: restriction to a normal
-  intermediate extension preserves acting on residues by `x ↦ x ^ q`.
-* `NumberField.restrictNormal_smul_under`, `NumberField.restrictNormal_mem_stabilizer_under`:
-  restriction to a normal intermediate extension commutes with contracting ideals, so it maps
-  the stabilizer of a prime into the stabilizer of the contracted prime.
-* `AlgEquiv.restrictNormal_smul_under`: for a finite place `w`, the restriction of `σ` moves the
-  place below `w` to the place below `σ • w`.
-* `AlgEquiv.ramificationIdx_smul`, `AlgEquiv.inertiaDeg_smul`: the ramification index and the
-  residue degree over a normal intermediate extension are invariant under the automorphisms of the
-  top field.
-* `NumberField.map_inertia_restrictNormalHom`: over a Galois extension of number fields,
+* {forward}`IsArithFrobAt.restrictNormal`: restriction to a normal intermediate extension preserves
+  the arithmetic-Frobenius property at the contracted prime.
+* {forward}`NumberField.forall_quotient_mk_restrictNormal_smul_eq_pow`: restriction to a normal
+  intermediate extension preserves acting on residues by $`x \mapsto x^q`.
+* {forward}`NumberField.restrictNormal_smul_under`,
+  {forward}`NumberField.restrictNormal_mem_stabilizer_under`: restriction to a normal intermediate
+  extension commutes with contracting ideals, so it maps the stabilizer of a prime into the
+  stabilizer of the contracted prime.
+* {forward}`AlgEquiv.restrictNormal_smul_under`: for a finite place $`w`, the restriction of
+  $`\sigma` moves the place below $`w` to the place below $`\sigma \cdot w`.
+* {forward}`AlgEquiv.ramificationIdx_smul`, {forward}`AlgEquiv.inertiaDeg_smul`: the ramification
+  index and the residue degree over a normal intermediate extension are invariant under the
+  automorphisms of the top field.
+* {forward}`NumberField.map_inertia_restrictNormalHom`: over a Galois extension of number fields,
   restriction to a normal intermediate extension maps the inertia group of a prime onto the
   inertia group of the contracted prime.
-* `NumberField.image_restrictNormal_setOf_forall_quotient_mk_smul_eq_pow`: over a Galois
-  extension, if some automorphism acts on residues by `x ↦ x ^ q`, the automorphisms doing so
+* {forward}`NumberField.image_restrictNormal_setOf_forall_quotient_mk_smul_eq_pow`: over a Galois
+  extension, if some automorphism acts on residues by $`x \mapsto x^q`, the automorphisms doing so
   restrict onto those of a normal intermediate field doing so at the contracted prime.
 
 ## Restriction along a change of base field
 
-More generally, let `H / F` be normal and `L / K` an extension with `H ⊆ L` over `F ⊆ K`, and
-restrict `Gal(L/K) → Gal(H/F)` by Mathlib's `IntermediateField.restrictRestrictAlgEquivMapHom`.
-This restriction carries inertia into inertia, so it transfers unramifiedness from `H / F` to
-`L / K` when it is injective, and it carries an arithmetic Frobenius of `L / K` to the
-residue-degree power of one of `H / F`. Taking `H = L` and `F ⊆ K` recovers the tower formula
-`NumberField.restrictScalars_eq_pow_inertiaDeg`.
+More generally, let $`H / F` be normal and $`L / K` an extension with $`H \subseteq L` over
+$`F \subseteq K`, and restrict $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(H/F)` by Mathlib's
+{name}`IntermediateField.restrictRestrictAlgEquivMapHom`. This restriction carries inertia into
+inertia, so it transfers unramifiedness from $`H / F` to $`L / K` when it is injective, and it
+carries an arithmetic Frobenius of $`L / K` to the residue-degree power of one of $`H / F`. Taking
+$`H = L` and $`F \subseteq K` recovers the tower formula
+{name (scope := "TauCeti.NumberTheory.NumberField.Frobenius.Tower")}`NumberField.restrictScalars_eq_pow_inertiaDeg`.
 
-* `NumberField.restrictRestrictAlgEquivMapHom_mem_inertia`: restriction maps the inertia group of
-  `Q` into that of `Q ∩ 𝓞 H`.
-* `NumberField.isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom`: if restriction is
-  injective, unramifiedness of `Q ∩ 𝓞 H` over `𝓞 F` gives unramifiedness of `Q` over `𝓞 K`.
-* `NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg`: the restriction of a Frobenius
-  of `L / K` at `Q` is the `f`-th power of a Frobenius of `H / F` at `Q ∩ 𝓞 H`, where `f` is the
-  residue degree of `Q ∩ 𝓞 K` over `𝓞 F`.
+* {forward}`NumberField.restrictRestrictAlgEquivMapHom_mem_inertia`: restriction maps the inertia
+  group of $`Q` into that of $`Q \cap \mathcal{O} H`.
+* {forward}`NumberField.isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom`: if restriction
+  is injective, unramifiedness of $`Q \cap \mathcal{O} H` over $`\mathcal{O} F` gives unramifiedness
+  of $`Q` over $`\mathcal{O} K`.
+* {forward}`NumberField.restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg`: the restriction of a
+  Frobenius of $`L / K` at $`Q` is the $`f`-th power of a Frobenius of $`H / F` at
+  $`Q \cap \mathcal{O} H`, where $`f` is the residue degree of $`Q \cap \mathcal{O} K` over
+  $`\mathcal{O} F`.
 -/
 
 public section
@@ -95,12 +103,12 @@ namespace IsArithFrobAt
 variable {K M L : Type*} [Field K] [Field M] [Field L] [Algebra K M] [Algebra M L]
   [Algebra K L] [IsScalarTower K M L] [Normal K M]
 
-/-- **Arithmetic Frobenius restricts without a power along a normal subextension.**
+/-- *Arithmetic Frobenius restricts without a power along a normal subextension.*
 
-If `σ ∈ Gal(L/K)` is an arithmetic Frobenius at `Q`, its restriction to a normal intermediate
-extension `M/K` is an arithmetic Frobenius at `Q ∩ 𝓞 M`. The exponent on both sides is the
-cardinality of `𝓞 K` modulo the contraction of `Q`; `Ideal.under_under` identifies the two
-contractions. -/
+If $`\sigma \in \operatorname{Gal}(L/K)` is an arithmetic Frobenius at {lean}`Q`, its restriction to
+a normal intermediate extension $`M/K` is an arithmetic Frobenius at $`Q \cap \mathcal{O} M`. The
+exponent on both sides is the cardinality of {lean}`𝓞 K` modulo the contraction of {lean}`Q`;
+{name}`Ideal.under_under` identifies the two contractions. -/
 theorem restrictNormal {Q : Ideal (𝓞 L)} {σ : L ≃ₐ[K] L}
     (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     IsArithFrobAt (𝓞 K) (σ.restrictNormal M) (Q.under (𝓞 M)) := by
@@ -118,9 +126,9 @@ section Tower
 variable {K M L : Type*} [Field K] [Field M] [Field L] [Algebra K M] [Algebra M L]
   [Algebra K L] [IsScalarTower K M L] [Normal K M]
 
-/-- Restriction to a normal intermediate extension `M/K` preserves acting on residues by a fixed
-power: if `σ ∈ Gal(L/K)` acts on `𝓞 L ⧸ Q` by `x ↦ x ^ q`, then `σ|_M` acts on
-`𝓞 M ⧸ (Q ∩ 𝓞 M)` by `x ↦ x ^ q`. -/
+/-- Restriction to a normal intermediate extension $`M/K` preserves acting on residues by a fixed
+power: if $`\sigma \in \operatorname{Gal}(L/K)` acts on {lean}`𝓞 L ⧸ Q` by $`x \mapsto x^q`, then
+$`\sigma|_M` acts on $`\mathcal{O} M / (Q \cap \mathcal{O} M)` by $`x \mapsto x^q`. -/
 theorem forall_quotient_mk_restrictNormal_smul_eq_pow {Q : Ideal (𝓞 L)} {σ : L ≃ₐ[K] L} {q : ℕ}
     (hσ : ∀ x : 𝓞 L, Ideal.Quotient.mk Q (σ • x) = Ideal.Quotient.mk Q x ^ q) (x : 𝓞 M) :
     Ideal.Quotient.mk (Q.under (𝓞 M)) (σ.restrictNormal M • x) =
@@ -129,23 +137,25 @@ theorem forall_quotient_mk_restrictNormal_smul_eq_pow {Q : Ideal (𝓞 L)} {σ :
     map_pow, ← Ideal.Quotient.eq, map_pow]
   exact hσ _
 
-/-- Restriction to a normal intermediate extension `M/K` commutes with contracting ideals:
-`σ|_M • (I ∩ 𝓞 M) = (σ • I) ∩ 𝓞 M` for `σ ∈ Gal(L/K)`. -/
+/-- Restriction to a normal intermediate extension $`M/K` commutes with contracting ideals:
+$`\sigma|_M \cdot (I \cap \mathcal{O} M) = (\sigma \cdot I) \cap \mathcal{O} M` for
+$`\sigma \in \operatorname{Gal}(L/K)`. -/
 @[simp]
 theorem restrictNormal_smul_under (σ : L ≃ₐ[K] L) (I : Ideal (𝓞 L)) :
     σ.restrictNormal M • I.under (𝓞 M) = (σ • I).under (𝓞 M) :=
   (Ideal.under_smul_eq_smul_under (algebraMap_restrictNormal_smul σ) I).symm
 
-/-- Restriction to a normal intermediate extension `M/K` maps the stabilizer of an ideal `I` of
-`𝓞 L` into the stabilizer of its contraction `I ∩ 𝓞 M`. -/
+/-- Restriction to a normal intermediate extension $`M/K` maps the stabilizer of an ideal {lean}`I`
+of {lean}`𝓞 L` into the stabilizer of its contraction $`I \cap \mathcal{O} M`. -/
 theorem restrictNormal_mem_stabilizer_under {I : Ideal (𝓞 L)} {σ : L ≃ₐ[K] L}
     (hσ : σ ∈ MulAction.stabilizer (L ≃ₐ[K] L) I) :
     σ.restrictNormal M ∈ MulAction.stabilizer (M ≃ₐ[K] M) (I.under (𝓞 M)) := by
   rw [MulAction.mem_stabilizer_iff, restrictNormal_smul_under, MulAction.mem_stabilizer_iff.mp hσ]
 
-/-- **Inertia restricts onto inertia.** For a Galois extension `L/K` of number fields and a normal
-intermediate extension `M/K`, restriction to `M` maps the inertia group of a prime `Q` of `𝓞 L`
-in `Gal(L/K)` onto the inertia group of `Q ∩ 𝓞 M` in `Gal(M/K)`. -/
+/-- *Inertia restricts onto inertia.* For a Galois extension $`L/K` of number fields and a normal
+intermediate extension $`M/K`, restriction to {lean}`M` maps the inertia group of a prime {lean}`Q`
+of {lean}`𝓞 L` in $`\operatorname{Gal}(L/K)` onto the inertia group of $`Q \cap \mathcal{O} M` in
+$`\operatorname{Gal}(M/K)`. -/
 theorem map_inertia_restrictNormalHom [NumberField M] [NumberField L] [IsGalois K L]
     (Q : Ideal (𝓞 L)) [Q.IsPrime] :
     (Q.inertia (L ≃ₐ[K] L)).map (AlgEquiv.restrictNormalHom M) =
@@ -172,8 +182,9 @@ variable {F K H L : Type*} [Field F] [Field K] [Field H] [Field L]
   [Algebra F K] [Algebra F H] [Algebra F L] [Algebra K L] [Algebra H L]
   [IsScalarTower F K L] [IsScalarTower F H L] [Normal F H]
 
-/-- **Restriction to `H` maps inertia into inertia.** If `σ ∈ Gal(L/K)` lies in the inertia group
-of a prime `Q` of `𝓞 L`, then `σ|_H ∈ Gal(H/F)` lies in the inertia group of `Q ∩ 𝓞 H`. -/
+/-- *Restriction to {lean}`H` maps inertia into inertia.* If $`\sigma \in \operatorname{Gal}(L/K)`
+lies in the inertia group of a prime {lean}`Q` of {lean}`𝓞 L`, then
+$`\sigma|_H \in \operatorname{Gal}(H/F)` lies in the inertia group of $`Q \cap \mathcal{O} H`. -/
 theorem restrictRestrictAlgEquivMapHom_mem_inertia {Q : Ideal (𝓞 L)} {σ : L ≃ₐ[K] L}
     (hσ : σ ∈ Q.inertia (L ≃ₐ[K] L)) :
     restrictRestrictAlgEquivMapHom F H K L σ ∈ (Q.under (𝓞 H)).inertia (H ≃ₐ[F] H) := by
@@ -183,9 +194,11 @@ theorem restrictRestrictAlgEquivMapHom_mem_inertia {Q : Ideal (𝓞 L)} {σ : L 
     algebraMap_restrictNormal_smul, AlgEquiv.restrictScalars_smul_ringOfIntegers]
   exact hσ _
 
-/-- **Unramifiedness passes to the compositum.** Let `L / K` and `H / F` be Galois extensions of
-number fields with `H ⊆ L` over `F ⊆ K`, such that restriction `Gal(L/K) → Gal(H/F)` is injective.
-A prime `Q` of `𝓞 L` is unramified over `𝓞 K` as soon as `Q ∩ 𝓞 H` is unramified over `𝓞 F`. -/
+/-- *Unramifiedness passes to the compositum.* Let $`L / K` and $`H / F` be Galois extensions of
+number fields with $`H \subseteq L` over $`F \subseteq K`, such that restriction
+$`\operatorname{Gal}(L/K) \to \operatorname{Gal}(H/F)` is injective. A prime {lean}`Q` of
+{lean}`𝓞 L` is unramified over {lean}`𝓞 K` as soon as $`Q \cap \mathcal{O} H` is unramified over
+{lean}`𝓞 F`. -/
 theorem isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom [NumberField H]
     [NumberField L] [IsGalois F H] [IsGalois K L]
     (hinj : Function.Injective (restrictRestrictAlgEquivMapHom F H K L))
@@ -198,12 +211,13 @@ theorem isUnramifiedAt_of_injective_restrictRestrictAlgEquivMapHom [NumberField 
   rw [hbot, Subgroup.mem_bot] at h
   exact hinj (h.trans (map_one _).symm)
 
-/-- **The restriction of a Frobenius of `L / K` is a power of a Frobenius of `H / F`.** Let `Q` be
-a prime of `𝓞 L` such that `Q ∩ 𝓞 H` is unramified over `𝓞 F`. If `σ ∈ Gal(L/K)` is an arithmetic
-Frobenius at `Q` and `τ ∈ Gal(H/F)` is an arithmetic Frobenius at `Q ∩ 𝓞 H`, then
-`σ|_H = τ ^ f`, where `f` is the residue degree of `Q ∩ 𝓞 K` over `𝓞 F`.
+/-- *The restriction of a Frobenius of $`L / K` is a power of a Frobenius of $`H / F`.* Let
+{lean}`Q` be a prime of {lean}`𝓞 L` such that $`Q \cap \mathcal{O} H` is unramified over
+{lean}`𝓞 F`. If $`\sigma \in \operatorname{Gal}(L/K)` is an arithmetic Frobenius at {lean}`Q` and
+$`\tau \in \operatorname{Gal}(H/F)` is an arithmetic Frobenius at $`Q \cap \mathcal{O} H`, then
+$`\sigma|_H = \tau^f`, where $`f` is the residue degree of $`Q \cap \mathcal{O} K` over {lean}`𝓞 F`.
 
-No injectivity of restriction is needed, and `K / F` need not be normal. -/
+No injectivity of restriction is needed, and $`K / F` need not be normal. -/
 theorem restrictRestrictAlgEquivMapHom_eq_pow_inertiaDeg [NumberField F] [NumberField K]
     [NumberField H] [NumberField L] [IsGalois F H]
     {Q : Ideal (𝓞 L)} [Q.IsPrime] [Algebra.IsUnramifiedAt (𝓞 F) (Q.under (𝓞 H))]
@@ -246,15 +260,18 @@ end Compositum
 variable {K L : Type*} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   [IsGalois K L]
 
-/-- **Residue powers lift along restriction.** Let `L/K` be a Galois extension of number fields,
-`E` a normal intermediate field, `Q` a prime of `𝓞 L` and `q` an exponent such that some
-automorphism of `L/K` acts on `𝓞 L ⧸ Q` by `x ↦ x ^ q`. Then the automorphisms of `E/K` acting on
-`𝓞 E ⧸ (Q ∩ 𝓞 E)` by `x ↦ x ^ q` are exactly the restrictions of the automorphisms of `L/K`
-acting on `𝓞 L ⧸ Q` by `x ↦ x ^ q`: any lift can be corrected by inertia.
+/-- *Residue powers lift along restriction.* Let $`L/K` be a Galois extension of number fields,
+{lean}`E` a normal intermediate field, {lean}`Q` a prime of {lean}`𝓞 L` and {lean}`q` an exponent
+such that some automorphism of $`L/K` acts on {lean}`𝓞 L ⧸ Q` by $`x \mapsto x^q`. Then the
+automorphisms of $`E/K` acting on $`\mathcal{O} E / (Q \cap \mathcal{O} E)` by $`x \mapsto x^q` are
+exactly the restrictions of the automorphisms of $`L/K` acting on {lean}`𝓞 L ⧸ Q` by
+$`x \mapsto x^q`: any lift can be corrected by inertia.
 
-The existence hypothesis cannot be dropped: for `L = ℚ(i)` over `K = ℚ`, `E = ⊥` and `Q = (3)`,
-the identity of `E` acts by `x ↦ x ^ 5` on the residue field `𝔽₃`, but no automorphism of `L`
-acts by `x ↦ x ^ 5` on `𝓞 L ⧸ Q ≅ 𝔽₉`, where the automorphisms act by `x ↦ x` and `x ↦ x ^ 3`. -/
+The existence hypothesis cannot be dropped: for $`L = \mathbb{Q}(i)` over $`K = \mathbb{Q}`,
+$`E = \bot` and $`Q = (3)`, the identity of {lean}`E` acts by $`x \mapsto x^5` on the residue field
+$`\mathbb{F}_3`, but no automorphism of {lean}`L` acts by $`x \mapsto x^5` on
+$`\mathcal{O} L / Q \cong \mathbb{F}_9`, where the automorphisms act by $`x \mapsto x` and
+$`x \mapsto x^3`. -/
 theorem image_restrictNormal_setOf_forall_quotient_mk_smul_eq_pow (E : IntermediateField K L)
     [Normal K E] (Q : Ideal (𝓞 L)) [Q.IsPrime] {q : ℕ}
     (hq : ∃ σ : L ≃ₐ[K] L, ∀ x : 𝓞 L, Ideal.Quotient.mk Q (σ • x) = Ideal.Quotient.mk Q x ^ q) :
@@ -299,8 +316,8 @@ open IsDedekindDomain
 variable {K M L : Type*} [Field K] [Field M] [Field L] [Algebra K M] [Algebra M L]
   [Algebra K L] [IsScalarTower K M L] [Normal K M]
 
-/-- Restriction of finite places to a normal intermediate extension commutes with automorphisms:
-the restriction of `σ` moves the place below `w` to the place below `σ • w`. -/
+/-- Restriction of finite places to a normal intermediate extension commutes with automorphisms: the
+restriction of {lean}`σ` moves the place below {lean}`w` to the place below $`\sigma \cdot w`. -/
 @[simp]
 theorem restrictNormal_smul_under (σ : L ≃ₐ[K] L) (w : HeightOneSpectrum (𝓞 L)) :
     σ.restrictNormal M • w.under (𝓞 M) = (σ • w).under (𝓞 M) :=
@@ -311,8 +328,8 @@ theorem restrictNormal_smul_under (σ : L ≃ₐ[K] L) (w : HeightOneSpectrum (�
 
 variable [NumberField M]
 
-/-- The ramification index over an intermediate extension `M` that is normal over `K` is invariant
-under the automorphisms of `L` over `K`, which need not fix `M`. -/
+/-- The ramification index over an intermediate extension {lean}`M` that is normal over {lean}`K` is
+invariant under the automorphisms of {lean}`L` over {lean}`K`, which need not fix {lean}`M`. -/
 @[simp]
 theorem ramificationIdx_smul (σ : L ≃ₐ[K] L) (P : Ideal (𝓞 L)) :
     (σ • P).ramificationIdx (𝓞 M) = P.ramificationIdx (𝓞 M) := by
@@ -324,8 +341,8 @@ theorem ramificationIdx_smul (σ : L ≃ₐ[K] L) (P : Ideal (𝓞 L)) :
     Ideal.ramificationIdx_smul, Ideal.ramificationIdx_tower (P.under (𝓞 M)) P] at h
   exact (Nat.eq_of_mul_eq_mul_left ((P.under (𝓞 M)).ramificationIdx_pos ℤ) h).symm
 
-/-- The residue degree over an intermediate extension `M` that is normal over `K` is invariant under
-the automorphisms of `L` over `K`, which need not fix `M`. -/
+/-- The residue degree over an intermediate extension {lean}`M` that is normal over {lean}`K` is
+invariant under the automorphisms of {lean}`L` over {lean}`K`, which need not fix {lean}`M`. -/
 @[simp]
 theorem inertiaDeg_smul (σ : L ≃ₐ[K] L) (P : Ideal (𝓞 L)) :
     (σ • P).inertiaDeg (𝓞 M) = P.inertiaDeg (𝓞 M) := by

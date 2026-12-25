@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.RamificationInertia.Unramified
 public import TauCeti.NumberTheory.NumberField.Discriminant.Relative
 public import TauCeti.RingTheory.DedekindDomain.Discriminant.Ramification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification and relative discriminants of number fields
@@ -19,7 +22,7 @@ equivalent to a nontrivial ramification index.
 
 ## Main results
 
-* `TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx`: a prime divides the
+* {forward}`TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx`: a prime divides the
   relative discriminant exactly when a prime above it has ramification index greater than one.
 -/
 
@@ -31,8 +34,8 @@ namespace TauCeti.NumberField
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **A prime divides a number-field relative discriminant exactly when an upper prime has
-ramification index greater than one.** -/
+/-- *A prime divides a number-field relative discriminant exactly when an upper prime has
+ramification index greater than one.* -/
 theorem dvd_relDiscr_iff_exists_one_lt_ramificationIdx {p : Ideal (𝓞 K)} [p.IsPrime] :
     p ∣ relDiscr (𝓞 K) (𝓞 L) ↔
       ∃ P : p.primesOver (𝓞 L), 1 < (P : Ideal (𝓞 L)).ramificationIdx (𝓞 K) := by

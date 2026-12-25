@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The splitting law in `ℚ(i)`
+# The splitting law in $`\mathbb{Q}(i)`
 
-Let `K = ℚ(i)`, here any `4`-th cyclotomic extension of `ℚ`, and let `p` be an odd prime. The
-cyclotomic splitting law (`TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting`) specializes
-at `n = 4` to:
+Let $`K = \mathbb{Q}(i)`, here any $`4`-th cyclotomic extension of $`\mathbb{Q}`, and let $`p` be an
+odd prime. The cyclotomic splitting law
+({module}`TauCeti.NumberTheory.NumberField.Cyclotomic.Splitting`) specializes at $`n = 4` to:
 
-* `TauCeti.NumberField.ncard_primesOver_eq_one_of_mod_four_eq_three` and
-  `TauCeti.NumberField.ncard_primesOver_eq_two_of_mod_four_eq_one`: in `ℚ(i)`, one prime lies
-  above `p ≡ 3 mod 4` and two primes lie above `p ≡ 1 mod 4`.
+* {forward}`TauCeti.NumberField.ncard_primesOver_eq_one_of_mod_four_eq_three` and
+  {forward}`TauCeti.NumberField.ncard_primesOver_eq_two_of_mod_four_eq_one`: in $`\mathbb{Q}(i)`,
+  one prime lies above $`p \equiv 3 \pmod{4}` and two primes lie above $`p \equiv 1 \pmod{4}`.
 
 ## Reference
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Theorem 2.13.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Theorem 2.13.
 -/
 
 public section
@@ -33,8 +36,9 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- **A prime `p ≡ 3 mod 4` is inert in `ℚ(i)`.** A single prime lies above `p` in a `4`-th
-cyclotomic field over `ℚ`: `p` has order `2 = φ(4)` modulo `4`. -/
+/-- *A prime $`p \equiv 3 \pmod{4}` is inert in $`\mathbb{Q}(i)`.* A single prime lies above
+{lean}`p` in a $`4`-th cyclotomic field over $`\mathbb{Q}`: {lean}`p` has order $`2 = \varphi(4)`
+modulo $`4`. -/
 theorem ncard_primesOver_eq_one_of_mod_four_eq_three (p : ℕ) [hp : Fact p.Prime] (h : p % 4 = 3) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard = 1 := by
   have h4 : ¬p ∣ 4 := fun h' ↦ by
@@ -45,8 +49,9 @@ theorem ncard_primesOver_eq_one_of_mod_four_eq_three (p : ℕ) [hp : Fact p.Prim
     orderOf_eq_prime (by decide) (by decide), show Nat.totient 4 = 2 by decide] at key
   omega
 
-/-- **A prime `p ≡ 1 mod 4` splits in `ℚ(i)`.** Two primes lie above `p` in a `4`-th cyclotomic
-field over `ℚ`. This is `ncard_primesOver_eq_totient_iff` at `n = 4`. -/
+/-- *A prime $`p \equiv 1 \pmod{4}` splits in $`\mathbb{Q}(i)`.* Two primes lie above {lean}`p` in a
+$`4`-th cyclotomic field over $`\mathbb{Q}`. This is {name}`ncard_primesOver_eq_totient_iff` at
+$`n = 4`. -/
 theorem ncard_primesOver_eq_two_of_mod_four_eq_one (p : ℕ) [Fact p.Prime] (h : p % 4 = 1) :
     (primesOver (span {(p : ℤ)}) (𝓞 K)).ncard = 2 := by
   rw [← show Nat.totient 4 = 2 by decide, ncard_primesOver_eq_totient_iff (by decide),

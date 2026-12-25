@@ -7,43 +7,56 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Conductor
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real signs and the infinite part of the conductor
 
-A finite-order Hecke character `χ` of a number field `K` has vanishing modulus exponents, so its
-component at a real place `w` is `x ↦ sgn(x) ^ ε_w` for the real parity `ε_w : ZMod 2` of its
-infinity type (`HeckeCharacter.infinityType_eq_toContinuous_realParity`). This file identifies
-these parities with the infinite part of the conductor of `χ`: the real place `w` divides the
-conductor exactly when `ε_w = 1`, that is, exactly when `χ` is nontrivial on `K_wˣ`.
+A finite-order Hecke character $`\chi` of a number field $`K` has vanishing modulus exponents, so
+its component at a real place $`w` is $`x \mapsto \operatorname{sgn}(x)^{\varepsilon}_w` for the
+real parity $`\varepsilon_w \in \operatorname{ZMod}(2)` of its infinity type
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_eq_toContinuous_realParity)}`HeckeCharacter.infinityType_eq_toContinuous_realParity`).
+This file identifies these parities with the infinite part of the conductor of $`\chi`: the real
+place $`w` divides the conductor exactly when $`\varepsilon_w = 1`, that is, exactly when $`\chi` is
+nontrivial on $`K_w^x`.
 
 The comparison rests on two facts about an arbitrary modulus, proved in
-`TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType`. If `χ` comes from a ray class
-character of `𝔪`, it is trivial at every infinite place outside `𝔪`
-(`HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter`). Conversely, if `χ`
-comes from `𝔪` and is trivial at a real place `w` of `𝔪`, it still comes from the modulus obtained
-by removing `w` from `𝔪` (`HeckeCharacter.mem_range_ofRayClassCharacter_erase`). The conductor is
-the least modulus from which `χ` comes, so it omits every real place at which `χ` is trivial.
+{module}`TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.InfinityType`. If $`\chi` comes from
+a ray class character of $`\mathfrak{m}`, it is trivial at every infinite place outside
+$`\mathfrak{m}`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter)}`HeckeCharacter.infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter`).
+Conversely, if $`\chi` comes from $`\mathfrak{m}` and is trivial at a real place $`w` of
+$`\mathfrak{m}`, it still comes from the modulus obtained by removing $`w` from $`\mathfrak{m}`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.mem_range_ofRayClassCharacter_erase)}`HeckeCharacter.mem_range_ofRayClassCharacter_erase`).
+The conductor is the least modulus from which $`\chi` comes, so it omits every real place at which
+$`\chi` is trivial.
 
 Consequently the infinity type of a finite-order Hecke character is zero exactly when its conductor
 has no real places, and only then is it the continuous infinity type of an
-`AlgebraicInfinityType`. Every finite-order Hecke character is nevertheless algebraic
-(`HeckeCharacter.isAlgebraic_of_isFiniteOrder`): Weil's type `A₀` compares infinity types only on
-the identity component, which does not see the real signs.
+{forward_lean (ns := TauCeti.GlobalNumberFields.HeckeCharacter)}`AlgebraicInfinityType`. Every
+finite-order Hecke character is nevertheless algebraic
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Algebraic")}`TauCeti.GlobalNumberFields.HeckeCharacter.isAlgebraic_of_isFiniteOrder`):
+Weil's type $`A_0` compares infinity types only on the identity component, which does not see the
+real signs.
 
 ## Main results
 
-* `HeckeCharacter.mem_conductor_infinitePart_iff`: a real place divides the conductor of a
-  finite-order Hecke character exactly when its real parity there is one.
-* `HeckeCharacter.infinityType_eq_zero_iff`: the infinity type of a finite-order Hecke character
-  vanishes exactly when its conductor has no real places.
-* `HeckeCharacter.infinityType_mem_range_toContinuous_iff`: the same condition characterizes the
-  finite-order characters whose infinity type comes from an `AlgebraicInfinityType`.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.mem_conductor_infinitePart_iff)}`HeckeCharacter.mem_conductor_infinitePart_iff`:
+  a real place divides the conductor of a finite-order Hecke character exactly when its real parity
+  there is one.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_eq_zero_iff)}`HeckeCharacter.infinityType_eq_zero_iff`:
+  the infinity type of a finite-order Hecke character vanishes exactly when its conductor has no
+  real places.
+* {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.infinityType_mem_range_toContinuous_iff)}`HeckeCharacter.infinityType_mem_range_toContinuous_iff`:
+  the same condition characterizes the finite-order characters whose infinity type comes from an
+  {forward_lean (ns := TauCeti.GlobalNumberFields.HeckeCharacter)}`AlgebraicInfinityType`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1 and Chapter VII, §6.
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1 and Chapter VII, §6.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -58,8 +71,8 @@ namespace HeckeCharacter
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The real places outside the conductor.** The real parity of a finite-order Hecke character at
-a real place `w` is zero exactly when `w` does not divide its conductor. -/
+/-- *The real places outside the conductor.* The real parity of a finite-order Hecke character at
+a real place {lean}`w` is zero exactly when {lean}`w` does not divide its conductor. -/
 theorem realParity_infinityType_eq_zero_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder)
     (w : {w : InfinitePlace K // w.IsReal}) :
     χ.infinityType.realParity w = 0 ↔ w ∉ (χ.conductor hχ).infinitePart := by
@@ -73,9 +86,9 @@ theorem realParity_infinityType_eq_zero_iff {χ : HeckeCharacter K} (hχ : χ.Is
   · exact infiniteComponent_eq_one_of_mem_range_ofRayClassCharacter
       (mem_range_ofRayClassCharacter_conductor hχ) fun w' hw' h ↦ hw (Subtype.ext h ▸ hw')
 
-/-- **The infinite part of the conductor is the set of real signs.** A real place `w` divides the
-conductor of a finite-order Hecke character exactly when its real parity at `w` is one, that is,
-when the character is nontrivial on the negative elements of `K_w`. -/
+/-- *The infinite part of the conductor is the set of real signs.* A real place {lean}`w` divides
+the conductor of a finite-order Hecke character exactly when its real parity at {lean}`w` is one,
+that is, when the character is nontrivial on the negative elements of $`K_w`. -/
 theorem mem_conductor_infinitePart_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder)
     (w : {w : InfinitePlace K // w.IsReal}) :
     w ∈ (χ.conductor hχ).infinitePart ↔ χ.infinityType.realParity w = 1 := by
@@ -84,8 +97,8 @@ theorem mem_conductor_infinitePart_iff {χ : HeckeCharacter K} (hχ : χ.IsFinit
   revert ε
   decide
 
-/-- **The infinity type of a finite-order Hecke character vanishes exactly when its conductor has
-no real places.** -/
+/-- *The infinity type of a finite-order Hecke character vanishes exactly when its conductor has
+no real places.* -/
 theorem infinityType_eq_zero_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder) :
     χ.infinityType = 0 ↔ (χ.conductor hχ).infinitePart = ∅ := by
   rw [infinityType_eq_toContinuous_realParity hχ, ← map_zero FiniteOrderInfinityType.toContinuous,
@@ -93,11 +106,11 @@ theorem infinityType_eq_zero_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder
     funext_iff]
   exact forall_congr' fun w ↦ realParity_infinityType_eq_zero_iff hχ w
 
-/-- **Finite-order Hecke characters with the infinity type of an algebraic infinity type.** The
-infinity type of a finite-order Hecke character is `AlgebraicInfinityType.toContinuous n` for some
-`n` exactly when its conductor has no real places. In particular a finite-order character whose
-conductor contains a real place, although algebraic, does not have the infinity type of any
-`AlgebraicInfinityType`. -/
+/-- *Finite-order Hecke characters with the infinity type of an algebraic infinity type.* The
+infinity type of a finite-order Hecke character is {name}`AlgebraicInfinityType.toContinuous`
+applied to $`n` for some $`n` exactly when its conductor has no real places. In particular a
+finite-order character whose conductor contains a real place, although algebraic, does not have the
+infinity type of any {name}`AlgebraicInfinityType`. -/
 theorem infinityType_mem_range_toContinuous_iff {χ : HeckeCharacter K} (hχ : χ.IsFiniteOrder) :
     χ.infinityType ∈ Set.range AlgebraicInfinityType.toContinuous ↔
       (χ.conductor hχ).infinitePart = ∅ := by

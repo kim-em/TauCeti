@@ -7,22 +7,24 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Algebraic
 
+set_option doc.verso true
+
 /-!
 # Norm twists of algebraic Hecke characters
 
-The norm-power character `c ↦ ‖c‖ ^ s` is algebraic exactly when `s` is an integer.
+The norm-power character $`c \mapsto \|c\|^s` is algebraic exactly when $`s` is an integer.
 Consequently, twisting by an integral norm power preserves and reflects algebraicity,
 and these are the only norm-power twists that preserve an algebraic character.
 
-At a complex place the modulus exponent is `2 * s`. Integrality of this exponent alone
-would only force `s` to be a half-integer. The vanishing angular frequency forces the two
-conjugate embedding exponents to agree, giving integrality of `s` itself. At a real place,
-the sign parity of the norm character is zero even for odd integral `s`; algebraicity
+At a complex place the modulus exponent is $`2 \cdot s`. Integrality of this exponent alone
+would only force $`s` to be a half-integer. The vanishing angular frequency forces the two
+conjugate embedding exponents to agree, giving integrality of $`s` itself. At a real place,
+the sign parity of the norm character is zero even for odd integral $`s`; algebraicity
 compares parameters on the identity component and therefore permits this sign discrepancy.
 
 ## References
 
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section

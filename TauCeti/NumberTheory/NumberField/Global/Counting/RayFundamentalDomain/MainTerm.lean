@@ -10,23 +10,30 @@ public import TauCeti.NumberTheory.NumberField.Global.Counting.RayFundamentalDom
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.MainTerm
 import TauCeti.NumberTheory.NumberField.Global.RayClass.ClassNumber
 import TauCeti.RingTheory.DedekindDomain.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric coefficient of the ray ideal count
 
-Counting the points of a coset of `congruenceLattice 𝔪 (mk0 𝔞)` in the norm-`≤ t` section of
-`rayFundamentalDomain 𝔪` gives a main term `V / covol · t`, where `V` is the volume of the
-norm-one section of the domain and `covol` the covolume of the lattice. This file evaluates the
-coefficient `V / covol · N 𝔞` that this produces for the ideals of a ray class, where
-`t = x · N 𝔞`, in terms of `rayClassIdealMainTerm 𝔪`.
+Counting the points of a coset of
+$`\operatorname{congruenceLattice}(\mathfrak{m}, \operatorname{mk0}(\mathfrak{a}))` in the
+norm-$`\le t` section of $`\operatorname{rayFundamentalDomain}(\mathfrak{m})` gives a main term
+$`V / \operatorname{covol} \cdot t`, where $`V` is the volume of the norm-one section of the domain
+and $`\operatorname{covol}` the covolume of the lattice. This file evaluates the coefficient
+$`V / \operatorname{covol} \cdot N \mathfrak{a}` that this produces for the ideals of a ray class,
+where $`t = x \cdot N \mathfrak{a}`, in terms of
+$`\operatorname{rayClassIdealMainTerm}(\mathfrak{m})`.
 
-Writing `w_𝔪` for the number of roots of unity congruent to one modulo `𝔪`, the coefficient is
-`V / covol · N 𝔞 = w_𝔪 · rayClassIdealMainTerm 𝔪`.
+Writing $`w_{\mathfrak{m}}` for the number of roots of unity congruent to one modulo
+$`\mathfrak{m}`, the coefficient is
+$`V / \operatorname{covol} \cdot N \mathfrak{a} = w_{\mathfrak{m}} \cdot \operatorname{rayClassIdealMainTerm}(\mathfrak{m})`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.measureReal_div_covolume_congruenceLattice_mul_absNorm`: the
-  coefficient is `w_𝔪` times `rayClassIdealMainTerm 𝔪`.
+* {forward}`TauCeti.GlobalNumberFields.measureReal_div_covolume_congruenceLattice_mul_absNorm`: the
+  coefficient is $`w_{\mathfrak{m}}` times $`\operatorname{rayClassIdealMainTerm}(\mathfrak{m})`.
 -/
 
 public section
@@ -56,11 +63,12 @@ private theorem card_unitsCongruenceTorsion_mul_rayClassIdealMainTerm (𝔪 : Mo
     congrArg (Nat.cast : ℕ → ℝ) (index_unitsCongruenceSubgroup_mul_card_unitsCongruenceTorsion 𝔪)]
 
 open scoped Classical in
-/-- **The geometric coefficient of the ray ideal count.**  The volume of the norm-one section of
-`rayFundamentalDomain 𝔪`, over the covolume of the congruence lattice of a nonzero integral ideal
-`𝔞`, times the norm of `𝔞`, is `w_𝔪 · rayClassIdealMainTerm 𝔪`, where `w_𝔪` is the number of
-roots of unity congruent to one modulo `𝔪`. In particular the left-hand side does not depend
-on `𝔞`. -/
+/-- *The geometric coefficient of the ray ideal count.* The volume of the norm-one section of
+{lean}`rayFundamentalDomain 𝔪`, over the covolume of the congruence lattice of a nonzero integral
+ideal {lean}`𝔞`, times the norm of {lean}`𝔞`, is
+$`w_{\mathfrak{m}} \cdot \operatorname{rayClassIdealMainTerm}(\mathfrak{m})`, where
+$`w_{\mathfrak{m}}` is the number of roots of unity congruent to one modulo {lean}`𝔪`. In particular
+the left-hand side does not depend on {lean}`𝔞`. -/
 theorem measureReal_div_covolume_congruenceLattice_mul_absNorm (𝔪 : Modulus K)
     (𝔞 : (Ideal (𝓞 K))⁰) :
     volume.real (rayFundamentalDomain 𝔪 ∩ {x | mixedEmbedding.norm x ≤ 1}) /

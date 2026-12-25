@@ -13,55 +13,65 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.IntegralClosure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quartic reciprocity between a primary element and an odd rational integer
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`, and write `(α / β)_4` for the quartic power residue symbol
-`Ideal.powerResidueSymbolIdeal (Ideal.span {β}) 4 (Ideal.Quotient.mk _ α)`. This file proves
-quartic reciprocity between a primary element `π` of `ℤ[i]` and an odd rational integer `m`:
+Let $`K = \mathbb{Q}(i)`, given as a number field with {name}`IsCyclotomicExtension` for
+$`\{4\}` over $`\mathbb{Q}`, so that $`\mathcal{O} K = \mathbb{Z}[i]`, and write
+$`(\alpha / \beta)_4` for the quartic power residue symbol {name}`Ideal.powerResidueSymbolIdeal`
+with exponent $`4` of the class of $`\alpha` modulo the ideal $`(\beta)`. This file proves
+quartic reciprocity between a primary element $`\pi` of $`\mathbb{Z}[i]` and an odd rational integer
+$`m`:
 
-`(m / π)_4 = (π / m)_4 · (-1) ^ (((m - 1) / 2) * ((N(π) - 1) / 4))`.
+$`(m / \pi)_4 = (\pi / m)_4 \cdot (-1)^{((m - 1) / 2) \cdot ((N(\pi) - 1) / 4)}`.
 
-For a primary prime `π` and an odd rational prime `q`, the proof splits according to `q mod 4`:
+For a primary prime $`\pi` and an odd rational prime $`q`, the proof splits according to
+$`q \bmod 4`:
 
-* When `q ≡ 1 (mod 4)`, `q = (σ β) β` splits in `ℤ[i]` and the identity follows by evaluating the
-  Gauss sum power `Φ(π 𝓞 K) = π · (σ π) ^ 3`
-  (`TauCeti.IsPrimaryGaussian.stickelbergerPhi_span_singleton_four_eq`) modulo `β 𝓞 K` through
-  `Ideal.powerResidueSymbol_stickelbergerPhi`.
-* When `q ≡ 3 (mod 4)`, `Q = q 𝓞 K` is inert of norm `q²` and the `(q + 1)`-st power of the
-  quartic Gauss sum modulo a prime of the algebraic integers over `Q` is computed in two ways: by
-  the Frobenius congruence in characteristic `q` and from `g(χ, ψ) ^ 4 = π ^ 3 σ π`.
+* When $`q \equiv 1 (\operatorname{mod}(4))`, $`q = (\sigma \beta) \beta` splits in $`\mathbb{Z}[i]`
+  and the identity follows by evaluating the Gauss sum power
+  $`\Phi(\pi \mathcal{O} K) = \pi \cdot (\sigma \pi)^3`
+  ({name}`TauCeti.IsPrimaryGaussian.stickelbergerPhi_span_singleton_four_eq`) modulo
+  $`\beta \mathcal{O} K` through {name}`Ideal.powerResidueSymbol_stickelbergerPhi`.
+* When $`q \equiv 3 (\operatorname{mod}(4))`, $`Q = q \mathcal{O} K` is inert of norm $`q^2` and the
+  $`(q + 1)`-st power of the quartic Gauss sum modulo a prime of the algebraic integers over $`Q` is
+  computed in two ways: by the Frobenius congruence in characteristic $`q` and from
+  $`g(\chi, \psi)^4 = \pi^3 \sigma \pi`.
 
-Multiplicativity in both arguments extends this to any primary `π` and odd rational integer `m`
-(`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd`, and in coordinates
-`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`), and in particular
-gives `(a / π)_4 = (π / a)_4` for `a ≡ 1 (mod 4)`
-(`TauCeti.IsPrimaryGaussian.quartic_reciprocity_intCast`) and
-`(((-1) ^ ((q - 1) / 2) * q) / π)_4 = (π / q)_4` for any odd `q : ℕ`
-(`TauCeti.IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd`). The general law of biquadratic
-reciprocity between arbitrary primary elements is deduced in
-`TauCeti.NumberTheory.NumberField.Cyclotomic.Four.QuarticReciprocity.Primary`.
+Multiplicativity in both arguments extends this to any primary $`\pi` and odd rational integer $`m`
+({forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd`, and in coordinates
+{forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`), and in
+particular gives $`(a / \pi)_4 = (\pi / a)_4` for $`a \equiv 1 (\operatorname{mod}(4))`
+({forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_intCast`) and
+$`(((-1)^{(q - 1) / 2} \cdot q) / \pi)_4 = (\pi / q)_4` for any odd $`q : \mathbb{N}`
+({forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd`). The general law of
+biquadratic reciprocity between arbitrary primary elements is deduced in
+{module -checked}`TauCeti.NumberTheory.NumberField.Cyclotomic.Four.QuarticReciprocity.Primary`.
 
 ## Main results
 
-* `TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd`,
-  `TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`:
-  `(m / π)_4 = (π / m)_4 · (-1) ^ (((m - 1) / 2) * ((N(π) - 1) / 4))` for primary `π` and an odd
-  rational integer `m`, with exponent `((m - 1) / 2) * ((c - 1) / 2)` when `π = c + d i`.
-* `TauCeti.IsPrimaryGaussian.quartic_reciprocity_intCast`: `(a / π)_4 = (π / a)_4` for primary `π`
-  and a rational integer `a ≡ 1 (mod 4)`.
-* `TauCeti.IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd`:
-  `(((-1) ^ ((q - 1) / 2) * q) / π)_4 = (π / q)_4` for primary `π` and an odd natural number `q`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_intCast_of_isCoprime`:
-  `(c / (c + d i))_4 = (-1) ^ ((c² - 1) / 8 + ((c - 1) / 2)²)` for primary `c + d i` with
-  `gcd(c, d) = 1`.
+* {forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd`,
+  {forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd`:
+  $`(m / \pi)_4 = (\pi / m)_4 \cdot (-1)^{((m - 1) / 2) \cdot ((N(\pi) - 1) / 4)}` for primary
+  $`\pi` and an odd rational integer $`m`, with exponent $`((m - 1) / 2) \cdot ((c - 1) / 2)` when
+  $`\pi = c + d i`.
+* {forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_intCast`: $`(a / \pi)_4 = (\pi / a)_4` for
+  primary $`\pi` and a rational integer $`a \equiv 1 (\operatorname{mod}(4))`.
+* {forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd`:
+  $`(((-1)^{(q - 1) / 2} \cdot q) / \pi)_4 = (\pi / q)_4` for primary $`\pi` and an odd natural
+  number $`q`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_intCast_of_isCoprime`:
+  $`(c / (c + d i))_4 = (-1)^{(c^2 - 1) / 8 + ((c - 1) / 2)^2}` for primary $`c + d i` with
+  $`\gcd(c, d) = 1`.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §5, Propositions 5.11–5.12.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §§8–9.
+* N. Xu, _Reciprocity Laws_, §5, Propositions 5.11–5.12.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §§8–9.
 -/
 
 public section
@@ -76,8 +86,8 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
 /-! ### Reciprocity between a primary prime and an odd rational prime -/
 
-/-- Quartic reciprocity between a primary prime `π` and a split rational prime `q ≡ 1 (mod 4)` not
-divisible by `π`: `(q / π)_4 = (π / q)_4`. -/
+/-- Quartic reciprocity between a primary prime {lean}`π` and a split rational prime
+$`q \equiv 1 (\operatorname{mod}(4))` not divisible by {lean}`π`: $`(q / \pi)_4 = (\pi / q)_4`. -/
 private theorem quartic_reciprocity_natCast_prime_of_mod_four_eq_one {π : 𝓞 K}
     (hπ : IsPrimaryGaussian π) (hp : Prime π) {q : ℕ} (hq : q.Prime) (hq1 : q % 4 = 1)
     (hπq : ¬ π ∣ (q : 𝓞 K)) :
@@ -130,8 +140,9 @@ private theorem quartic_reciprocity_natCast_prime_of_mod_four_eq_one {π : 𝓞 
   rw [← hstick, hconj, ← powerResidueSymbolIdeal_of_isMaximal (span {β}), hqβ, mul_comm (τ β) β,
     ← span_singleton_mul_span_singleton, powerResidueSymbolIdeal_mul_right hβ0 hτβ0]
 
-/-- Modulo an ideal `I` of characteristic `q ≡ 3 (mod 4)` prime to `N P`, the `(q + 1)`-st power of
-the quartic Gauss sum `g(χ, ψ)` equals the image of `(-q / P)_4 * N P`. -/
+/-- Modulo an ideal {lean}`I` of characteristic $`q \equiv 3 (\operatorname{mod}(4))` prime to
+{lean}`absNorm P`, the $`(q + 1)`-st power of the quartic Gauss sum $`g(\chi, \psi)` equals
+the image of $`(-q / P)_4 \cdot \operatorname{N}(P)`. -/
 private theorem gaussSum_pow_succ_of_mod_four_eq_three {P : Ideal (𝓞 K)} [P.IsMaximal]
     [Fintype (𝓞 K ⧸ P)] (hP4 : (absNorm P).Coprime 4) {q : ℕ} [Fact q.Prime] (hq3 : q % 4 = 3)
     (hqF : (q : 𝓞 K ⧸ P) ≠ 0) {R : Type*} [CommRing R] [IsDomain R] {f : 𝓞 K →+* R}
@@ -178,8 +189,9 @@ private theorem gaussSum_pow_succ_of_mod_four_eq_three {P : Ideal (𝓞 K)} [P.I
         rw [← map_mul, hg_prod, ← map_mul]
     _ = _ := by rw [hq_neg]
 
-/-- Modulo an inert prime `Q = q 𝓞 K` with `q ≡ 3 (mod 4)` not dividing `π`, the `(q + 1) / 4`-th
-power of `π ^ 3 * σ π` equals `(π / Q)_4 * N(π 𝓞 K)`. -/
+/-- Modulo an inert prime $`Q = q \mathcal{O} K` with $`q \equiv 3 (\operatorname{mod}(4))` not
+dividing {lean}`π`, the $`(q + 1) / 4`-th power of {lean}`π ^ 3 * σ π` equals
+$`(\pi / Q)_4 \cdot \operatorname{N}(\pi \mathcal{O} K)`. -/
 private theorem mk_pow_three_mul_pow_of_mod_four_eq_three {π : 𝓞 K} {q : ℕ} (hq : q.Prime)
     (hq3 : q % 4 = 3) [(span {(q : 𝓞 K)}).IsMaximal]
     (hπQ : Ideal.Quotient.mk (span {(q : 𝓞 K)}) π ≠ 0)
@@ -216,9 +228,10 @@ private theorem mk_pow_three_mul_pow_of_mod_four_eq_three {π : 𝓞 K} {q : ℕ
         rw [← pow_mul, hexp, pow_add, pow_succ' _ q]
     _ = _ := by rw [← hNQ, ← mk_powerResidueSymbol hQ4, hNP]
 
-/-- Comparing the Frobenius evaluation of `g(χ, ψ) ^ (q + 1)` in characteristic `q ≡ 3 (mod 4)`
-with `(g(χ, ψ) ^ 4) ^ ((q + 1) / 4)` modulo a prime of `integralClosure ℤ ℂ` over `Q = q 𝓞 K`
-equates `(-q / P)_4 · N P` and `(π ^ 3 σ π) ^ ((q + 1) / 4)` in `𝓞 K ⧸ Q`. -/
+/-- Comparing the Frobenius evaluation of $`g(\chi, \psi)^{q + 1}` in characteristic
+$`q \equiv 3 (\operatorname{mod}(4))` with $`(g(\chi, \psi)^4)^{(q + 1) / 4}` modulo a prime of
+{lean}`integralClosure ℤ ℂ` over $`Q = q \mathcal{O} K` equates $`(-q / P)_4 \cdot N P` and
+$`(\pi^3 \sigma \pi)^{(q + 1) / 4}` in $`\mathcal{O} K / Q`. -/
 private theorem mk_powerResidueSymbol_neg_natCast_mul_absNorm_of_mod_four_eq_three
     {π : 𝓞 K} (hπ : IsPrimaryGaussian π) [(span {π}).IsMaximal]
     {q : ℕ} (hq : q.Prime) (hq3 : q % 4 = 3) [(span {(q : 𝓞 K)}).IsMaximal]
@@ -262,8 +275,8 @@ private theorem mk_powerResidueSymbol_neg_natCast_mul_absNorm_of_mod_four_eq_thr
           ← map_pow, ← map_pow]
     _ = _ := by rw [hρ_mk, map_pow, map_pow]
 
-/-- Quartic reciprocity between a primary prime `π` and an inert rational prime `q ≡ 3 (mod 4)` not
-divisible by `π`: `(-q / π)_4 = (π / q)_4`. -/
+/-- Quartic reciprocity between a primary prime {lean}`π` and an inert rational prime
+$`q \equiv 3 (\operatorname{mod}(4))` not divisible by {lean}`π`: $`(-q / \pi)_4 = (\pi / q)_4`. -/
 private theorem quartic_reciprocity_natCast_prime_of_mod_four_eq_three {π : 𝓞 K}
     (hπ : IsPrimaryGaussian π) (hp : Prime π) {q : ℕ} (hq : q.Prime) (hq3 : q % 4 = 3)
     (hπq : ¬ π ∣ (q : 𝓞 K)) :
@@ -315,8 +328,8 @@ private theorem quartic_reciprocity_natCast_prime_of_mod_four_eq_three {π : �
     (powerResidueSymbol_pow_eq_one (n := 4) hnegq0) (powerResidueSymbol_pow_eq_one (n := 4) hπQ)
     hmk_eq
 
-/-- Quartic reciprocity between a primary prime `π` and an odd rational prime `q`:
-`(((-1) ^ ((q - 1) / 2) * q) / π)_4 = (π / q)_4`. -/
+/-- Quartic reciprocity between a primary prime {lean}`π` and an odd rational prime {lean}`q`:
+$`(((-1)^{(q - 1) / 2} \cdot q) / \pi)_4 = (\pi / q)_4`. -/
 private theorem quartic_reciprocity_natCast_prime {π : 𝓞 K} (hπ : IsPrimaryGaussian π)
     (hp : Prime π) {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) :
     powerResidueSymbolIdeal (span {π}) 4
@@ -343,7 +356,8 @@ private theorem quartic_reciprocity_natCast_prime {π : 𝓞 K} (hπ : IsPrimary
 
 /-! ### Reciprocity between a primary element and an odd rational integer -/
 
-/-- Reciprocity at a primary prime `π` against a signed odd integer prime `p : ℤ`, read in `K`. -/
+/-- Reciprocity at a primary prime {lean}`π` against a signed odd integer prime $`p : \mathbb{Z}`,
+read in {lean}`K`. -/
 private theorem coe_quartic_reciprocity_intCast_prime {π : 𝓞 K} (hπ : IsPrimaryGaussian π)
     (hp : Prime π) {p : ℤ} (hp_int : Prime p) (hp_odd : Odd p) :
     ((powerResidueSymbolIdeal (span {π}) 4 (Ideal.Quotient.mk _ (p : 𝓞 K)) : 𝓞 K) : K) =
@@ -390,7 +404,7 @@ private theorem coe_quartic_reciprocity_intCast_prime {π : 𝓞 K} (hπ : IsPri
     exact zpow_eq_zpow_of_modEq (n := 2) (by norm_num)
       (Int.modEq_iff_dvd.mpr ⟨-(((k : ℤ) + 1) * N4), by dsimp only [N4]; ring⟩)
 
-/-- Odd-integer quartic reciprocity at a primary prime `π`, read in `K`. -/
+/-- Odd-integer quartic reciprocity at a primary prime {lean}`π`, read in {lean}`K`. -/
 private theorem coe_quartic_reciprocity_intCast_of_prime_of_odd {π : 𝓞 K}
     (hπ : IsPrimaryGaussian π) (hp : Prime π) {m : ℤ} (hm : Odd m) :
     ((powerResidueSymbolIdeal (span {π}) 4 (Ideal.Quotient.mk _ (m : 𝓞 K)) : 𝓞 K) : K) =
@@ -433,10 +447,12 @@ private theorem coe_quartic_reciprocity_intCast_of_prime_of_odd {π : 𝓞 K}
     rw [hxy, hu, hv]
     exact Int.modEq_iff_dvd.mpr ⟨u * v, by ring⟩
 
-/-- **Quartic reciprocity between a primary element and an odd rational integer.** If `K = ℚ(i)`,
-`π` is primary in `𝓞 K = ℤ[i]`, and `m` is an odd rational integer, then
-`(m / π)_4 = (π / m)_4 · (-1) ^ (((m - 1) / 2) * ((N(π) - 1) / 4))`, read in `K` with
-`N = Algebra.norm ℤ`. If `m` and `π` are not coprime, both sides vanish. -/
+/-- *Quartic reciprocity between a primary element and an odd rational integer.* If
+$`K = \mathbb{Q}(i)`, {lean}`π` is primary in $`\mathcal{O} K = \mathbb{Z}[i]`, and {lean}`m` is an
+odd rational integer, then
+$`(m / \pi)_4 = (\pi / m)_4 \cdot (-1)^{((m - 1) / 2) \cdot ((N(\pi) - 1) / 4)}`, read in {lean}`K`
+with $`N` the norm {lean}`(Algebra.norm ℤ : 𝓞 K →* ℤ)`. If {lean}`m` and {lean}`π` are not
+coprime, both sides vanish. -/
 theorem IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd {π : 𝓞 K}
     (hπ : IsPrimaryGaussian π) {m : ℤ} (hm : Odd m) :
     ((powerResidueSymbolIdeal (span {π}) 4 (Ideal.Quotient.mk _ (m : 𝓞 K)) : 𝓞 K) : K) =
@@ -460,9 +476,9 @@ theorem IsPrimaryGaussian.coe_quartic_reciprocity_intCast_of_odd {π : 𝓞 K}
     rw [coe_quartic_reciprocity_intCast_of_prime_of_odd hp_prim hp hm, ih,
       mul_mul_mul_comm, zpow_mul', zpow_mul', ← mul_zpow, hneg, ← zpow_mul', map_mul]
 
-/-- **Quartic reciprocity in coordinates between a primary element and an odd rational integer.**
-If `K = ℚ(i)`, `π = c + d i` is primary, and `m` is an odd rational integer, then
-`(m / π)_4 = (π / m)_4 · (-1) ^ (((m - 1) / 2) * ((c - 1) / 2))`, read in `K`. -/
+/-- *Quartic reciprocity in coordinates between a primary element and an odd rational integer.*
+If $`K = \mathbb{Q}(i)`, $`\pi = c + d i` is primary, and {lean}`m` is an odd rational integer, then
+$`(m / \pi)_4 = (\pi / m)_4 \cdot (-1)^{((m - 1) / 2) \cdot ((c - 1) / 2)}`, read in {lean}`K`. -/
 theorem IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd {ζ : K}
     {hζ : IsPrimitiveRoot ζ 4} {c d m : ℤ}
     (hπ : IsPrimaryGaussian ((c : 𝓞 K) + (d : 𝓞 K) * hζ.toInteger)) (hm : Odd m) :
@@ -476,10 +492,11 @@ theorem IsPrimaryGaussian.coe_quartic_reciprocity_intCast_add_mul_of_odd {ζ : K
   exact zpow_eq_zpow_of_modEq (n := 2) (by norm_num)
     (Int.ModEq.mul_left _ hπ.norm_sub_one_div_four)
 
-/-- **Quartic reciprocity between a primary element and a rational integer `a ≡ 1 (mod 4)`.** If
-`K = ℚ(i)`, `π` is primary in `𝓞 K = ℤ[i]`, and `a ≡ 1 (mod 4)` is a rational integer (possibly
-negative or composite), then `(a / π)_4 = (π / a)_4`. If `a` and `π` are not coprime, both sides
-vanish. -/
+/-- *Quartic reciprocity between a primary element and a rational integer
+$`a \equiv 1 (\operatorname{mod}(4))`.* If $`K = \mathbb{Q}(i)`, {lean}`π` is primary in
+$`\mathcal{O} K = \mathbb{Z}[i]`, and $`a \equiv 1 (\operatorname{mod}(4))` is a rational integer
+(possibly negative or composite), then $`(a / \pi)_4 = (\pi / a)_4`. If {lean}`a` and {lean}`π` are
+not coprime, both sides vanish. -/
 theorem IsPrimaryGaussian.quartic_reciprocity_intCast {π : 𝓞 K} (hπ : IsPrimaryGaussian π)
     {a : ℤ} (ha : a ≡ 1 [ZMOD 4]) :
     powerResidueSymbolIdeal (span {π}) 4 (Ideal.Quotient.mk _ (a : 𝓞 K)) =
@@ -494,10 +511,12 @@ theorem IsPrimaryGaussian.quartic_reciprocity_intCast {π : 𝓞 K} (hπ : IsPri
   simp only [← RingOfIntegers.coe_eq_algebraMap]
   rw [hπ.coe_quartic_reciprocity_intCast_of_odd hodd, heven.neg_one_zpow, mul_one]
 
-/-- **Quartic reciprocity between a primary element and an odd natural number.** Let `K = ℚ(i)`,
-so that `𝓞 K = ℤ[i]`, let `π` be a primary element of `𝓞 K`, and let `q` be an odd natural number.
-Then `(((-1) ^ ((q - 1) / 2) * q) / π)_4 = (π / q)_4`, the symbols being taken at the principal
-ideals `π 𝓞 K` and `q 𝓞 K`. If `π` and `q` are not coprime, both sides vanish. -/
+/-- *Quartic reciprocity between a primary element and an odd natural number.* Let
+$`K = \mathbb{Q}(i)`, so that $`\mathcal{O} K = \mathbb{Z}[i]`, let {lean}`π` be a primary element
+of {lean}`𝓞 K`, and let {lean}`q` be an odd natural number. Then
+$`(((-1)^{(q - 1) / 2} \cdot q) / \pi)_4 = (\pi / q)_4`, the symbols being taken at the principal
+ideals $`\pi \mathcal{O} K` and $`q \mathcal{O} K`. If {lean}`π` and {lean}`q` are not coprime, both
+sides vanish. -/
 theorem IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd {π : 𝓞 K} (hπ : IsPrimaryGaussian π)
     {q : ℕ} (hq : Odd q) :
     powerResidueSymbolIdeal (span {π}) 4
@@ -518,8 +537,8 @@ theorem IsPrimaryGaussian.quartic_reciprocity_natCast_of_odd {π : 𝓞 K} (hπ 
       omega
   rw [← ha_cast, hπ.quartic_reciprocity_intCast ha_mod.1, ha_mod.2]
 
-/-- For primary `π = c + d i` with coprime coordinates, `(c / π)_4` read in `K` equals
-`(-1) ^ ((c² - 1) / 8 + ((c - 1) / 2)²)`. -/
+/-- For primary $`\pi = c + d i` with coprime coordinates, $`(c / \pi)_4` read in {lean}`K` equals
+$`(-1)^{(c^2 - 1) / 8 + ((c - 1) / 2)^2}`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_add_mul_mk_intCast_of_isCoprime {ζ : K}
     {hζ : IsPrimitiveRoot ζ 4} {c d : ℤ}
     (hπ : IsPrimaryGaussian ((c : 𝓞 K) + (d : 𝓞 K) * hζ.toInteger)) (hcd : IsCoprime c d) :

@@ -9,22 +9,26 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.UnitCompati
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Away
 
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.PrincipalFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal character of a Hecke character
 
-A Hecke character gives a canonical multiplicative character on the fractional ideals prime to
-its finite conductor, that is, to its conductor modulus `HeckeCharacter.conductorModulus`, the
-finite conductor with no real places. To evaluate it, represent an ideal by a finite idele and
-replace the coordinates at the conductor primes by `1`. The remaining ambiguity consists of
+A Hecke character gives a canonical multiplicative character on the fractional ideals prime to its
+finite conductor, that is, to its conductor modulus
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.conductorModulus)}`HeckeCharacter.conductorModulus`,
+the finite conductor with no real places. To evaluate it, represent an ideal by a finite idele and
+replace the coordinates at the conductor primes by $`1`. The remaining ambiguity consists of
 integral local units away from the conductor, on which the character is trivial. Triviality is
 proved for the whole finite idele, including infinitely many unit coordinates, using the exact
 conductor filtration theorem.
 
-On a principal ideal `(x)` prime to the finite conductor, the ideal character is the inverse of
-the product of the components of the character at `x` at the infinite places and at the primes
-dividing the finite conductor, because the character is trivial on the principal idele of `x`.
-When `x` is congruent to `1` modulo the finite conductor the second product is `1`, so the ideal
+On a principal ideal $`(x)` prime to the finite conductor, the ideal character is the inverse of
+the product of the components of the character at $`x` at the infinite places and at the primes
+dividing the finite conductor, because the character is trivial on the principal idele of $`x`.
+When $`x` is congruent to $`1` modulo the finite conductor the second product is $`1`, so the ideal
 character is the inverse of the product of the infinite components. For an algebraic
 character and a generator positive at the real places where the sign parities differ (for
 example, a totally positive generator) this is the inverse of the embedding monomial. The
@@ -33,14 +37,15 @@ Finiteness of the narrow ray class group then shows that an algebraic Hecke char
 algebraic values on all fractional ideals prime to its conductor.
 
 The representative may be taken to be a local unit on any finite set of primes containing the
-ramified ones, correcting by the components of the character on that whole set. Choosing one set
-for several characters shows that the ideal character is multiplicative in the Hecke character:
-`(χψ)(a) = χ(a) ψ(a)` on the ideals prime to both conductors, and likewise for inverses and powers.
+ramified ones, correcting by the components of the character on that whole set. Choosing one set for
+several characters shows that the ideal character is multiplicative in the Hecke character:
+$`(\chi\psi)(a) = \chi(a) \psi(a)` on the ideals prime to both conductors, and likewise for inverses
+and powers.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
-* A. Weil, *Basic Number Theory*, Chapter VII, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
+* A. Weil, _Basic Number Theory_, Chapter VII, §3.
 -/
 
 public section
@@ -54,10 +59,10 @@ namespace HeckeCharacter
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The **conductor modulus** of a Hecke character `χ`: its finite conductor, with no real places.
-The ideal character `HeckeCharacter.idealCharacter` is defined on the fractional ideals prime to
-it, which are those prime to every prime at which `χ` is ramified
-(`HeckeCharacter.mem_idealsPrimeTo_conductorModulus_iff`). -/
+/-- The *conductor modulus* of a Hecke character {lean}`χ`: its finite conductor, with no real
+places. The ideal character {forward}`HeckeCharacter.idealCharacter` is defined on the fractional
+ideals prime to it, which are those prime to every prime at which {lean}`χ` is ramified
+({forward}`HeckeCharacter.mem_idealsPrimeTo_conductorModulus_iff`). -/
 abbrev conductorModulus (χ : HeckeCharacter K) : Modulus K :=
   Modulus.ofIdeal χ.finiteConductor χ.finiteConductor_ne_bot
 
@@ -141,7 +146,7 @@ private theorem ker_toIdealsAway_le_idealCharacterLift (χ : HeckeCharacter K) :
     idealCharacterLift_eq]
   exact hχ
 
-/-- The canonical character on fractional ideals prime to the finite conductor of `χ`.
+/-- The canonical character on fractional ideals prime to the finite conductor of {lean}`χ`.
 Its value at a prime is the finite component evaluated on a uniformizer at that prime. -/
 def idealCharacter (χ : HeckeCharacter K) : idealsPrimeTo χ.conductorModulus →* ℂˣ :=
   (toIdealsAway K _).liftOfSurjective (toIdealsAway_surjective _)
@@ -161,7 +166,7 @@ theorem idealCharacter_apply_toIdealsAway (χ : HeckeCharacter K)
   rw [idealCharacter, MonoidHom.liftOfRightInverse_comp_apply]
   exact idealCharacterLift_apply χ _ _
 
-/-- A representative whose conductor coordinates are `1` needs no correction. -/
+/-- A representative whose conductor coordinates are $`1` needs no correction. -/
 theorem idealCharacter_apply_toIdealsAway_of_eq_one (χ : HeckeCharacter K)
     (a : finiteIdelesAway K χ.conductorModulus.support)
     (ha : ∀ v ∈ χ.conductorModulus.support,
@@ -217,11 +222,11 @@ theorem idealCharacter_apply_prime (χ : HeckeCharacter K)
     rw [hxfin]
     exact w.ideleFiniteCoord_ofAdicCompletion_of_ne (ne_of_mem_of_not_mem hw hv) u
 
-/-- **The ideal character on a principal ideal prime to the finite conductor.** If `(x)` is prime
-to the finite conductor of `χ`, the ideal character at `(x)` is the inverse of the product of the
-infinite components of `χ` at `x`, times the inverse of the product of its components at `x` at
-the primes dividing the finite conductor. This is the triviality of `χ` on the principal idele of
-`x`. -/
+/-- *The ideal character on a principal ideal prime to the finite conductor.* If $`(x)` is prime to
+the finite conductor of {lean}`χ`, the ideal character at $`(x)` is the inverse of the product of
+the infinite components of {lean}`χ` at {lean}`x`, times the inverse of the product of its
+components at {lean}`x` at the primes dividing the finite conductor. This is the triviality of
+{lean}`χ` on the principal idele of {lean}`x`. -/
 theorem idealCharacter_apply_toPrincipalIdeal_eq_prod_inv_mul_prod_inv (χ : HeckeCharacter K)
     (x : Kˣ) (hx : toPrincipalIdeal (𝓞 K) K x ∈ idealsPrimeTo χ.conductorModulus) :
     χ.idealCharacter ⟨toPrincipalIdeal (𝓞 K) K x, hx⟩ =
@@ -245,8 +250,8 @@ theorem idealCharacter_apply_toPrincipalIdeal_eq_prod_inv_mul_prod_inv (χ : Hec
   simp only [a, ideleFiniteCoord_ofFiniteIdele_unitEmbedding]
   rw [χ.apply_ofFiniteIdele_unitEmbedding]
 
-/-- Congruence to `1` modulo the finite conductor kills the correction factors at the
-conductor primes: the local component of `χ` at such a prime is trivial at `x`. -/
+/-- Congruence to $`1` modulo the finite conductor kills the correction factors at the
+conductor primes: the local component of {lean}`χ` at such a prime is trivial at {lean}`x`. -/
 private theorem finiteComponent_units_map_eq_one_of_isCongrOne
     (χ : HeckeCharacter K) (x : Kˣ)
     (hx : IsCongrOne χ.conductorModulus x)
@@ -270,7 +275,7 @@ private theorem finiteComponent_units_map_eq_one_of_isCongrOne
       Algebra.algebraMap_self_apply, valuedAdicCompletion_eq_valuation', ← he]
     exact hx.valuation_sub_one_le hdvd
 
-/-- On a principal ideal generated by an element congruent to `1` modulo the finite conductor,
+/-- On a principal ideal generated by an element congruent to $`1` modulo the finite conductor,
 the ideal character is the inverse of the product of the infinite components. -/
 theorem idealCharacter_apply_toPrincipalIdeal (χ : HeckeCharacter K) (x : Kˣ)
     (hx : IsCongrOne χ.conductorModulus x) :
@@ -280,10 +285,10 @@ theorem idealCharacter_apply_toPrincipalIdeal (χ : HeckeCharacter K) (x : Kˣ)
   rw [idealCharacter_apply_toPrincipalIdeal_eq_prod_inv_mul_prod_inv,
     Finset.prod_eq_one (finiteComponent_units_map_eq_one_of_isCongrOne χ x hx), inv_one, mul_one]
 
-/-- For a matching algebraic infinity type `n`, a generator congruent to `1` modulo the finite
-conductor has ideal-character value the inverse embedding monomial, provided it is positive at
-every real place where the sign parity of `χ` differs from the parity of `n` (in particular, if it
-is totally positive). -/
+/-- For a matching algebraic infinity type {lean}`n`, a generator congruent to $`1` modulo the
+finite conductor has ideal-character value the inverse embedding monomial, provided it is positive
+at every real place where the sign parity of {lean}`χ` differs from the parity of {lean}`n` (in
+particular, if it is totally positive). -/
 theorem idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv (χ : HeckeCharacter K)
     (n : AlgebraicInfinityType K)
     (hn : χ.infinityType.AgreesOnIdentityComponent (AlgebraicInfinityType.toContinuous n))
@@ -301,7 +306,7 @@ theorem idealCharacter_apply_toPrincipalIdeal_eq_embeddingCharacter_inv (χ : He
 
 /-- An algebraic Hecke character has algebraic values on every fractional ideal prime to its
 finite conductor. Finiteness of the narrow ray class group supplies a positive power that is
-principal with a totally positive generator congruent to `1`. -/
+principal with a totally positive generator congruent to $`1`. -/
 theorem IsAlgebraic.isAlgebraic_idealCharacter {χ : HeckeCharacter K} (hχ : χ.IsAlgebraic)
     (I : idealsPrimeTo χ.conductorModulus) :
     _root_.IsAlgebraic ℚ (χ.idealCharacter I : ℂ) := by
@@ -342,13 +347,13 @@ theorem IsAlgebraic.isAlgebraic_idealCharacter {χ : HeckeCharacter K} (hχ : χ
 
 /-! ### The conductor modulus and products of characters -/
 
-/-- **The support of the conductor modulus is the set of ramified primes.** -/
+/-- *The support of the conductor modulus is the set of ramified primes.* -/
 theorem mem_support_conductorModulus_iff (χ : HeckeCharacter K) (v : HeightOneSpectrum (𝓞 K)) :
     v ∈ χ.conductorModulus.support ↔ χ.conductorExponent v ≠ 0 := by
   rw [Modulus.mem_support_iff, conductorModulus_finitePart, dvd_finiteConductor_iff]
 
-/-- **A fractional ideal is prime to the conductor modulus exactly when it is prime to every prime
-at which the character is ramified.** -/
+/-- *A fractional ideal is prime to the conductor modulus exactly when it is prime to every prime
+at which the character is ramified.* -/
 theorem mem_idealsPrimeTo_conductorModulus_iff {χ : HeckeCharacter K}
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} :
     I ∈ idealsPrimeTo χ.conductorModulus ↔
@@ -367,7 +372,8 @@ theorem conductorModulus_inv (χ : HeckeCharacter K) :
     χ⁻¹.conductorModulus = χ.conductorModulus :=
   Modulus.ext (finiteConductor_inv χ) (rfl)
 
-/-- A prime at which `χ * ψ` is ramified is one at which `χ` or `ψ` is ramified. -/
+/-- A prime at which $`\chi \cdot \psi` is ramified is one at which {lean}`χ` or {lean}`ψ` is
+ramified. -/
 theorem support_conductorModulus_mul_subset [DecidableEq (HeightOneSpectrum (𝓞 K))]
     (χ ψ : HeckeCharacter K) :
     (χ * ψ).conductorModulus.support ⊆ χ.conductorModulus.support ∪ ψ.conductorModulus.support :=
@@ -378,14 +384,14 @@ theorem support_conductorModulus_mul_subset [DecidableEq (HeightOneSpectrum (�
     simp only [not_or, not_not] at h
     exact hv (Nat.le_zero.mp ((conductorExponent_mul_le χ ψ v).trans (by simp [h.1, h.2])))
 
-/-- A prime at which a power of `χ` is ramified is one at which `χ` is ramified. -/
+/-- A prime at which a power of {lean}`χ` is ramified is one at which {lean}`χ` is ramified. -/
 theorem support_conductorModulus_pow_subset (χ : HeckeCharacter K) (n : ℕ) :
     (χ ^ n).conductorModulus.support ⊆ χ.conductorModulus.support := fun v hv ↦ by
   rw [mem_support_conductorModulus_iff] at hv ⊢
   exact fun h ↦ hv (by simpa only [zpow_natCast] using conductorExponent_zpow_eq_zero χ n v h)
 
-/-- A fractional ideal prime to the conductors of `χ` and `ψ` is prime to the conductor of
-`χ * ψ`. -/
+/-- A fractional ideal prime to the conductors of {lean}`χ` and {lean}`ψ` is prime to the conductor
+of $`\chi \cdot \psi`. -/
 theorem mem_idealsPrimeTo_conductorModulus_mul {χ ψ : HeckeCharacter K}
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} (hχ : I ∈ idealsPrimeTo χ.conductorModulus)
     (hψ : I ∈ idealsPrimeTo ψ.conductorModulus) :
@@ -394,16 +400,16 @@ theorem mem_idealsPrimeTo_conductorModulus_mul {χ ψ : HeckeCharacter K}
   exact NumberFieldArithmetic.idealsAway_antitone K (support_conductorModulus_mul_subset χ ψ)
     (NumberFieldArithmetic.mem_idealsAway_union.mpr ⟨hχ, hψ⟩)
 
-/-- A fractional ideal prime to the conductor of `χ` is prime to the conductor of every power of
-`χ`. -/
+/-- A fractional ideal prime to the conductor of {lean}`χ` is prime to the conductor of every power
+of {lean}`χ`. -/
 theorem mem_idealsPrimeTo_conductorModulus_pow {χ : HeckeCharacter K}
     {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ} (hχ : I ∈ idealsPrimeTo χ.conductorModulus) (n : ℕ) :
     I ∈ idealsPrimeTo (χ ^ n).conductorModulus :=
   NumberFieldArithmetic.idealsAway_antitone K (support_conductorModulus_pow_subset χ n) hχ
 
-/-- **The ideal character on any representative that is a local unit on a set of primes containing
-the ramified ones.** The correction runs over the whole set: at the unramified primes of the set,
-the representative is a local unit, on which the component of `χ` is trivial. -/
+/-- *The ideal character on any representative that is a local unit on a set of primes containing
+the ramified ones.* The correction runs over the whole set: at the unramified primes of the set,
+the representative is a local unit, on which the component of {lean}`χ` is trivial. -/
 theorem idealCharacter_apply_eq_of_support_subset (χ : HeckeCharacter K)
     {T : Finset (HeightOneSpectrum (𝓞 K))} (hT : χ.conductorModulus.support ⊆ T)
     (a : finiteIdelesAway K T) (I : idealsPrimeTo χ.conductorModulus)
@@ -436,7 +442,7 @@ theorem idealCharacter_one_apply (I : idealsPrimeTo (1 : HeckeCharacter K).condu
   rw [idealCharacter_apply_eq_of_support_subset 1 subset_rfl a I (by rw [ha])]
   simp
 
-/-- **The ideal character is multiplicative in the Hecke character**, on the fractional ideals
+/-- *The ideal character is multiplicative in the Hecke character*, on the fractional ideals
 prime to both conductors. -/
 theorem idealCharacter_mul_apply (χ ψ : HeckeCharacter K) {I : (FractionalIdeal (𝓞 K)⁰ K)ˣ}
     (hχ : I ∈ idealsPrimeTo χ.conductorModulus) (hψ : I ∈ idealsPrimeTo ψ.conductorModulus) :
@@ -454,7 +460,7 @@ theorem idealCharacter_mul_apply (χ ψ : HeckeCharacter K) {I : (FractionalIdea
   simp only [_root_.mul_apply, finiteComponent_mul, Finset.prod_mul_distrib, mul_inv]
   exact mul_mul_mul_comm _ _ _ _
 
-/-- **The ideal character of the inverse character is the inverse of the ideal character.** -/
+/-- *The ideal character of the inverse character is the inverse of the ideal character.* -/
 @[simp]
 theorem idealCharacter_inv_apply (χ : HeckeCharacter K)
     (I : idealsPrimeTo χ⁻¹.conductorModulus) :
@@ -465,7 +471,7 @@ theorem idealCharacter_inv_apply (χ : HeckeCharacter K)
     idealCharacter_apply_eq_of_support_subset χ (by simp) a _ hI]
   simp only [_root_.inv_apply, finiteComponent_inv, Finset.prod_inv_distrib, mul_inv]
 
-/-- **The ideal character of a power of a character is the power of the ideal character.** -/
+/-- *The ideal character of a power of a character is the power of the ideal character.* -/
 theorem idealCharacter_pow_apply (χ : HeckeCharacter K) (n : ℕ)
     (I : idealsPrimeTo χ.conductorModulus) :
     (χ ^ n).idealCharacter ⟨I, mem_idealsPrimeTo_conductorModulus_pow I.property n⟩ =
@@ -476,7 +482,8 @@ theorem idealCharacter_pow_apply (χ : HeckeCharacter K) (n : ℕ)
     idealCharacter_apply_eq_of_support_subset χ subset_rfl a _ hI]
   simp only [_root_.pow_apply, finiteComponent_pow, Finset.prod_pow, mul_pow, inv_pow]
 
-/-- If `χ ^ n = 1`, the values of the ideal character of `χ` are `n`-th roots of unity. -/
+/-- If $`\chi^n = 1`, the values of the ideal character of {lean}`χ` are {lean}`n`-th roots of
+unity. -/
 theorem idealCharacter_apply_pow_eq_one {χ : HeckeCharacter K} {n : ℕ} (hχ : χ ^ n = 1)
     (I : idealsPrimeTo χ.conductorModulus) : χ.idealCharacter I ^ n = 1 := by
   rw [← idealCharacter_pow_apply]

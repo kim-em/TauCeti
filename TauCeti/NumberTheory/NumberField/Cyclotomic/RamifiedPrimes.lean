@@ -8,38 +8,43 @@ module
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 public import TauCeti.NumberTheory.Cyclotomic.OddLevel
 public import TauCeti.NumberTheory.NumberField.RamifiedPrimes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramified primes of a rational cyclotomic field
 
-Let `K` be an `n`-th cyclotomic field over `ℚ`. Mathlib computes the ramification index of every
-rational prime in `K` (`IsCyclotomicExtension.Rat.ramificationIdx_eq`): writing
-`n = p ^ (k + 1) * m` with `p ∤ m`, it is `p ^ k * (p - 1)`, and it is `1` when `p ∤ n`. This
-file reads off which primes ramify.
+Let $`K` be an $`n`-th cyclotomic field over $`\mathbb{Q}`. Mathlib computes the ramification index
+of every rational prime in $`K` ({name}`IsCyclotomicExtension.Rat.ramificationIdx_eq`): writing
+$`n = p^{k + 1} \cdot m` with $`p \nmid m`, it is $`p^k \cdot (p - 1)`, and it is $`1` when
+$`p \nmid n`. This file reads off which primes ramify.
 
-The answer is *not* "the primes dividing `n`". The prime `2` divides `6`, but it is unramified in
-`ℚ(ζ₆) = ℚ(ζ₃)`: its ramification index is `2 ^ 0 * (2 - 1) = 1`. Exactly this exception occurs:
-a prime `p` ramifies in `K` iff `p ∣ n`, and, when `p = 2`, also `4 ∣ n`. The statement becomes
-"the primes dividing the level" once the level is normalised to be `≢ 2 mod 4`, as the conductor
-of `K` always is: when `n ≡ 2 mod 4` the field `K` is also an `n / 2`-th cyclotomic field,
-because `n / 2` is odd (`IsCyclotomicExtension.singleton_div_two_of_mod_four_eq_two`).
+The answer is _not_ "the primes dividing $`n`". The prime $`2` divides $`6`, but it is unramified in
+$`\mathbb{Q}(\zeta_6) = \mathbb{Q}(\zeta_3)`: its ramification index is $`2^0 \cdot (2 - 1) = 1`.
+Exactly this exception occurs: a prime $`p` ramifies in $`K` iff $`p \mid n`, and, when $`p = 2`,
+also $`4 \mid n`. The statement becomes "the primes dividing the level" once the level is normalised
+to be $`\not\equiv 2 \pmod 4`, as the conductor of $`K` always is: when $`n \equiv 2 \pmod 4` the
+field $`K` is also an $`n / 2`-th cyclotomic field, because $`n / 2` is odd
+({name}`IsCyclotomicExtension.singleton_div_two_of_mod_four_eq_two`).
 
 ## Main results
 
-All results are in the namespace `IsCyclotomicExtension.Rat`.
+All results are in the namespace IsCyclotomicExtension.Rat.
 
-* `mem_ramifiedPrimes_iff`: `p` ramifies in `K` iff `p` is a prime dividing `n` and `4 ∣ n` in
-  case `p = 2`.
-* `ramifiedPrimes_eq_primeFactors`: if `n ≢ 2 mod 4`, the ramified primes are the prime factors
-  of `n`.
-* `ramifiedPrimes_eq_primeFactors_div_two`: if `n ≡ 2 mod 4`, the ramified primes are the prime
-  factors of `n / 2`.
-* `ramifiedPrimes_eq_singleton_three`: the only prime ramified in `ℚ(ζ₆)` is `3`.
+* {forward (full := IsCyclotomicExtension.Rat.mem_ramifiedPrimes_iff)}`mem_ramifiedPrimes_iff`: $`p`
+  ramifies in $`K` iff $`p` is a prime dividing $`n` and $`4 \mid n` in case $`p = 2`.
+* {forward (full := IsCyclotomicExtension.Rat.ramifiedPrimes_eq_primeFactors)}`ramifiedPrimes_eq_primeFactors`:
+  if $`n \not\equiv 2 \pmod 4`, the ramified primes are the prime factors of $`n`.
+* {forward (full := IsCyclotomicExtension.Rat.ramifiedPrimes_eq_primeFactors_div_two)}`ramifiedPrimes_eq_primeFactors_div_two`:
+  if $`n \equiv 2 \pmod 4`, the ramified primes are the prime factors of $`n / 2`.
+* {forward (full := IsCyclotomicExtension.Rat.ramifiedPrimes_eq_singleton_three)}`ramifiedPrimes_eq_singleton_three`:
+  the only prime ramified in $`\mathbb{Q}(\zeta_6)` is $`3`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter I, §10.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter I, §10.
 -/
 
 public section
@@ -54,9 +59,9 @@ section Level
 
 variable [IsCyclotomicExtension {n} ℚ K]
 
-/-- **The ramified primes of a cyclotomic field.** A natural number `p` is a prime ramified in an
-`n`-th cyclotomic field over `ℚ` exactly when `p` is a prime dividing `n` and, if `p = 2`, then
-`4 ∣ n`. -/
+/-- *The ramified primes of a cyclotomic field.* A natural number {lean}`p` is a prime ramified in
+an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` exactly when {lean}`p` is a prime dividing
+{lean}`n` and, if $`p = 2`, then $`4 \mid n`. -/
 theorem mem_ramifiedPrimes_iff {p : ℕ} :
     p ∈ ramifiedPrimes K ↔ p.Prime ∧ p ∣ n ∧ (p = 2 → 4 ∣ n) := by
   by_cases hp : p.Prime
@@ -96,8 +101,9 @@ theorem mem_ramifiedPrimes_iff {p : ℕ} :
       have := h rfl
       omega
 
-/-- **Ramified primes at a level `≢ 2 mod 4`.** If `n ≢ 2 mod 4`, the primes ramified in an
-`n`-th cyclotomic field over `ℚ` are exactly the prime factors of `n`. -/
+/-- *Ramified primes at a level $`\not\equiv 2 \pmod 4`.* If $`n \not\equiv 2 \pmod 4`, the primes
+ramified in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` are exactly the prime factors of
+{lean}`n`. -/
 theorem ramifiedPrimes_eq_primeFactors (hn : n % 4 ≠ 2) :
     ramifiedPrimes K = n.primeFactors := by
   ext p
@@ -109,9 +115,9 @@ theorem ramifiedPrimes_eq_primeFactors (hn : n % 4 ≠ 2) :
   omega
 
 omit [NeZero n] in
-/-- **Ramified primes at a level `≡ 2 mod 4`.** If `n ≡ 2 mod 4`, the primes ramified in an
-`n`-th cyclotomic field over `ℚ` are exactly the prime factors of `n / 2`: the field is also an
-`n / 2`-th cyclotomic field, and `2` is unramified in it. -/
+/-- *Ramified primes at a level $`\equiv 2 \pmod 4`.* If $`n \equiv 2 \pmod 4`, the primes ramified
+in an {lean}`n`-th cyclotomic field over $`\mathbb{Q}` are exactly the prime factors of $`n / 2`:
+the field is also an $`n / 2`-th cyclotomic field, and $`2` is unramified in it. -/
 theorem ramifiedPrimes_eq_primeFactors_div_two (hn : n % 4 = 2) :
     ramifiedPrimes K = (n / 2).primeFactors := by
   have : IsCyclotomicExtension {n / 2} ℚ K :=
@@ -121,8 +127,8 @@ theorem ramifiedPrimes_eq_primeFactors_div_two (hn : n % 4 = 2) :
 
 end Level
 
-/-- **`ℚ(ζ₆)` is unramified at `2`.** The only prime ramified in a sixth cyclotomic field over `ℚ`
-is `3`, although `2` divides the level `6`. -/
+/-- *$`\mathbb{Q}(\zeta_6)` is unramified at $`2`.* The only prime ramified in a sixth cyclotomic
+field over $`\mathbb{Q}` is $`3`, although $`2` divides the level $`6`. -/
 theorem ramifiedPrimes_eq_singleton_three [IsCyclotomicExtension {6} ℚ K] :
     ramifiedPrimes K = {3} := by
   rw [ramifiedPrimes_eq_primeFactors_div_two (n := 6) rfl, Nat.prime_three.primeFactors,

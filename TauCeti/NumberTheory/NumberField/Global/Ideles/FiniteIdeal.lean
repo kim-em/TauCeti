@@ -8,6 +8,9 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ClassGroup
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional ideals of ideles
@@ -15,34 +18,36 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 This file relates the fractional ideal of an idele's finite component to its valuations at
 finite places. It also gives a norm-one idele representative of every ideal class.
 
-Let `T` be a set of finite places whose classes generate the ideal class group, for instance a
+Let $`T` be a set of finite places whose classes generate the ideal class group, for instance a
 finite set when the class group is finite
-(`ClassGroup.exists_finite_closure_classGroupMk_image_eq_top`).
-Write `I_{K,T}` for the ideles that are local units at every finite place outside `T`, and `U_T`
-for the `T`-units `T.unit K`. Then every idele is a principal idele times an element of `I_{K,T}`,
-and the principal ideles in `I_{K,T}` are exactly those of the `T`-units:
+({name (scope := "TauCeti.RingTheory.ClassGroup.HeightOneSpectrum")}`ClassGroup.exists_finite_closure_classGroupMk_image_eq_top`).
+Write $`I_{K,T}` for the ideles that are local units at every finite place outside $`T`, and $`U_T`
+for the $`T`-units {name}`Set.unit` applied to $`T` and $`K`. Then every idele is a principal idele
+times an element of $`I_{K,T}`, and the principal ideles in $`I_{K,T}` are exactly those of the
+$`T`-units:
 
-`I_K = Kˣ · I_{K,T}`,  `Kˣ ∩ I_{K,T} = U_T`,
+$`I_K = K^x \cdot I_{K,T}`,  $`K^x \cap I_{K,T} = U_T`,
 
-so the idele class group is `C_K = I_{K,T} / U_T`. This is the form in which the cohomology of
-the idele classes of a Galois extension is computed from that of the `T`-ideles and the `T`-units,
-for `T` stable under the Galois group.
+so the idele class group is $`C_K = I_{K,T} / U_T`. This is the form in which the cohomology of
+the idele classes of a Galois extension is computed from that of the $`T`-ideles and the $`T`-units,
+for $`T` stable under the Galois group.
 
 ## Main results
 
-* `NumberField.IdeleGroup.toClassGroup_comp_toFiniteIdele_surjective`:
+* {forward}`NumberField.IdeleGroup.toClassGroup_comp_toFiniteIdele_surjective`:
   every ideal class has an idele representative.
 
-* `NumberField.IdeleGroup.exists_valued_ideleFiniteCoord_mul_unitEmbedding_eq_one`:
-  `I_K = Kˣ · I_{K,T}`.
-* `NumberField.IdeleGroup.mem_principalSubgroup_iff_exists_mem_unit`: `Kˣ ∩ I_{K,T} = U_T`.
-* `NumberField.IdeleClassGroup.exists_valued_ideleFiniteCoord_eq_one_and_mk_eq`: every idele class
-  is the class of an element of `I_{K,T}`.
+* {forward}`NumberField.IdeleGroup.exists_valued_ideleFiniteCoord_mul_unitEmbedding_eq_one`:
+  $`I_K = K^x \cdot I_{K,T}`.
+* {forward}`NumberField.IdeleGroup.mem_principalSubgroup_iff_exists_mem_unit`:
+  $`K^x \cap I_{K,T} = U_T`.
+* {forward}`NumberField.IdeleClassGroup.exists_valued_ideleFiniteCoord_eq_one_and_mk_eq`: every
+  idele class is the class of an element of $`I_{K,T}`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
 -/
 
 public section
@@ -80,9 +85,9 @@ theorem toClassGroup_comp_toFiniteIdele_surjective :
   exact ⟨ofFiniteIdele R K u, by simpa only [MonoidHom.comp_apply,
     toFiniteIdele_ofFiniteIdele] using hu⟩
 
-/-- The finite component of the idele concentrated at a finite place `v` is the finite idele
-concentrated at `v`. Through this, the divisor of an idele concentrated at one finite place is
-`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_unitsOfAdicCompletion`. -/
+/-- The finite component of the idele concentrated at a finite place {lean}`v` is the finite idele
+concentrated at {lean}`v`. Through this, the divisor of an idele concentrated at one finite place is
+{name}`IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_unitsOfAdicCompletion`. -/
 @[simp]
 theorem toFiniteIdele_ofAdicCompletion (v : HeightOneSpectrum R) (u : (v.adicCompletion K)ˣ) :
     IdeleGroup.toFiniteIdele R K (IdeleGroup.ofAdicCompletion R K v u) =
@@ -90,8 +95,8 @@ theorem toFiniteIdele_ofAdicCompletion (v : HeightOneSpectrum R) (u : (v.adicCom
   Units.ext (by
     simp only [coe_toFiniteIdele, val_ofAdicCompletion_apply, coe_unitsOfAdicCompletion_apply])
 
-/-- The idele concentrated at a finite place `v` is the finite idele concentrated at `v`,
-extended by `1` at the infinite places. -/
+/-- The idele concentrated at a finite place {lean}`v` is the finite idele concentrated at
+{lean}`v`, extended by $`1` at the infinite places. -/
 theorem _root_.IsDedekindDomain.HeightOneSpectrum.ofAdicCompletion_eq_ofFiniteIdele
     (v : HeightOneSpectrum R) (u : (v.adicCompletion K)ˣ) :
     IdeleGroup.ofAdicCompletion R K v u = ofFiniteIdele R K (unitsOfAdicCompletion K v u) :=
@@ -137,9 +142,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 variable {T : Set (HeightOneSpectrum R)}
 
-/-- **Every idele is a principal idele times an idele that is a unit at the finite places outside
-`T`**, when the classes of the primes in `T` generate the ideal class group:
-`I_K = Kˣ · I_{K,T}`. -/
+/-- *Every idele is a principal idele times an idele that is a unit at the finite places outside
+{lean}`T`*, when the classes of the primes in {lean}`T` generate the ideal class group:
+$`I_K = K^x \cdot I_{K,T}`. -/
 theorem exists_valued_ideleFiniteCoord_mul_unitEmbedding_eq_one
     (hT : Subgroup.closure (HeightOneSpectrum.classGroupMk '' T) = ⊤) (x : IdeleGroup R K) :
     ∃ a : Kˣ, ∀ v ∉ T,
@@ -150,8 +155,8 @@ theorem exists_valued_ideleFiniteCoord_mul_unitEmbedding_eq_one
     toFiniteIdele_unitEmbedding]
   exact ha v hv
 
-/-- A principal idele is a unit at every finite place outside `T` exactly when it comes from a
-`T`-unit. -/
+/-- A principal idele is a unit at every finite place outside {lean}`T` exactly when it comes from a
+{lean}`T`-unit. -/
 theorem forall_valued_ideleFiniteCoord_unitEmbedding_eq_one_iff (a : Kˣ) :
     (∀ v ∉ T,
       Valued.v (v.ideleFiniteCoord (unitEmbedding R K a) : v.adicCompletion K) = 1) ↔
@@ -160,8 +165,8 @@ theorem forall_valued_ideleFiniteCoord_unitEmbedding_eq_one_iff (a : Kˣ) :
   refine forall₂_congr fun v _ ↦ ?_
   rw [HeightOneSpectrum.coe_ideleFiniteCoord, ← coe_toFiniteIdele, toFiniteIdele_unitEmbedding]
 
-/-- **The principal ideles that are units outside `T` are those of the `T`-units**:
-`Kˣ ∩ I_{K,T} = U_T`. -/
+/-- *The principal ideles that are units outside {lean}`T` are those of the {lean}`T`-units*:
+$`K^x \cap I_{K,T} = U_T`. -/
 theorem mem_principalSubgroup_iff_exists_mem_unit {x : IdeleGroup R K}
     (hx : ∀ v ∉ T, Valued.v (v.ideleFiniteCoord x : v.adicCompletion K) = 1) :
     x ∈ principalSubgroup R K ↔ ∃ a ∈ T.unit K, unitEmbedding R K a = x := by
@@ -177,10 +182,10 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 variable {T : Set (HeightOneSpectrum R)}
 
-/-- **Every idele class is represented by an idele that is a unit at the finite places outside
-`T`**, when the classes of the primes in `T` generate the ideal class group. With
-`NumberField.IdeleGroup.mem_principalSubgroup_iff_exists_mem_unit`, this identifies `C_K` with
-`I_{K,T} / U_T`. -/
+/-- *Every idele class is represented by an idele that is a unit at the finite places outside
+{lean}`T`*, when the classes of the primes in {lean}`T` generate the ideal class group. With
+{name}`NumberField.IdeleGroup.mem_principalSubgroup_iff_exists_mem_unit`, this identifies $`C_K`
+with $`I_{K,T} / U_T`. -/
 theorem exists_valued_ideleFiniteCoord_eq_one_and_mk_eq
     (hT : Subgroup.closure (HeightOneSpectrum.classGroupMk '' T) = ⊤) (c : IdeleClassGroup R K) :
     ∃ x : IdeleGroup R K,

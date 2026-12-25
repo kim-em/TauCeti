@@ -12,61 +12,78 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.DedekindDomain.Different.Derivative
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramified primes of a cyclotomic extension of a number field
 
-Let `M / K` be an `m`-th cyclotomic extension with `K` a number field. The level `m` lies in the
-different ideal of `𝓞 M` over `𝓞 K` — equivalently, that different divides `(m)` — so
-ramification in `M / K` is confined to the primes above `m`. Read through absolute discriminants,
-along the factorisation `|discr M| = 𝔑 𝔡(𝓞 M / 𝓞 K) * |discr K| ^ [M : K]`, the same bound says
-that a rational prime dividing `discr M` divides `discr K` or divides `m`: the extension ramifies
+Let $`M / K` be an $`m`-th cyclotomic extension with $`K` a number field. The level $`m` lies in the
+different ideal of $`\mathcal{O} M` over $`\mathcal{O} K` — equivalently, that different divides
+$`(m)` — so ramification in $`M / K` is confined to the primes above $`m`. Read through absolute
+discriminants, along the factorisation
+$`|\operatorname{discr}(M)| = \mathfrak{N}(\mathfrak{d}(\mathcal{O} M / \mathcal{O} K)) \cdot |\operatorname{discr}(K)|^{[M : K]}`,
+the same bound says that a rational prime dividing
+{forward_lean (ns := IsCyclotomicExtension.Rat)}`discr M` divides
+{forward_lean (ns := IsCyclotomicExtension.Rat)}`discr K` or divides $`m`: the extension ramifies
 only below or at the level.
 
-Neither statement constrains `m` against `K`. In that they differ from the degree identity
-`[M : K] = φ m` of `TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank`, which needs `m` coprime
-to `discr K` and fails outright when `K` already contains a primitive `m`-th root of unity.
+Neither statement constrains $`m` against $`K`. In that they differ from the degree identity
+$`[M : K] = \varphi m` of {module -checked}`TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank`,
+which needs $`m` coprime to {forward_lean (ns := IsCyclotomicExtension.Rat)}`discr K` and fails
+outright when $`K` already contains a primitive $`m`-th root of unity.
 
 By transitivity of the different, the level times the extended base different is contained in the
-absolute different. Thus `m * |discr K|` gives an integer in the absolute different, positive when
-`m` is positive. For a cyclotomic extension of an imaginary quadratic field this is the integer
-`q₁ * d` used for short-basis estimates in `New.Data.span_isShort_eq_top` in
-`grh/src/New/UpperBound/Size/ShortColumns.lean` of lsernau/grh-lean (revision `72fead1`).
+absolute different. Thus $`m \cdot |\operatorname{discr}(K)|` gives an integer in the absolute
+different, positive when $`m` is positive. For a cyclotomic extension of an imaginary quadratic
+field this is the integer $`q_1 \cdot d` used for short-basis estimates in the source's short-basis
+spanning lemma in
+[grh/src/New/UpperBound/Size/ShortColumns.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Size/ShortColumns.lean)
+of lsernau/grh-lean (revision [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 
-Over `ℚ` the ramification at the level is explicit: in `ℚ(ζ_{p k})` with `p ∤ k` the prime `p`
-has ramification index `p - 1`, so `ζ_p - 1` is a uniformizer at every prime above `p`.
+Over $`\mathbb{Q}` the ramification at the level is explicit: in $`\mathbb{Q}(\zeta_{p k})` with
+$`p \nmid k` the prime $`p` has ramification index $`p - 1`, so $`\zeta_p - 1` is a uniformizer at
+every prime above $`p`.
 
 ## Main results
 
-* `IsCyclotomicExtension.natCast_mem_differentIdeal`: the level `m` lies in the different ideal
-  of `𝓞 M` over `𝓞 K`.
-* `IsCyclotomicExtension.span_natCast_mul_map_differentIdeal_le`: the level times the extended
-  base different is contained in the absolute different.
-* `IsCyclotomicExtension.natCast_mul_natAbs_discr_mem_differentIdeal`: the level times the absolute
-  base discriminant lies in the absolute different.
-* `IsCyclotomicExtension.isUnramifiedAt_of_natCast_notMem`: primes above an ideal not
+* {forward}`IsCyclotomicExtension.natCast_mem_differentIdeal`: the level $`m` lies in the different
+  ideal of $`\mathcal{O} M` over $`\mathcal{O} K`.
+* {forward}`IsCyclotomicExtension.span_natCast_mul_map_differentIdeal_le`: the level times the
+  extended base different is contained in the absolute different.
+* {forward}`IsCyclotomicExtension.natCast_mul_natAbs_discr_mem_differentIdeal`: the level times the
+  absolute base discriminant lies in the absolute different.
+* {forward}`IsCyclotomicExtension.isUnramifiedAt_of_natCast_notMem`: primes above an ideal not
   containing the level are unramified.
-* `Ideal.isUnramifiedAt_int_of_isCyclotomicExtension`: a prime away from the cyclotomic level
-  is unramified over `ℤ` if its contraction to the base number field is.
-* `IsCyclotomicExtension.prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr`: a prime dividing
-  `discr M` divides `discr K` or divides `m` — the extension ramifies only below or at the level.
-* `IsCyclotomicExtension.Rat.intValuation_sub_one_eq_exp_neg_one`: in `ℚ(ζ_{p k})` with `p ∤ k`,
-  a primitive `p`-th root of unity `ζ` has `v(ζ - 1) = 1` at every prime above `p`.
-* `IsPrimitiveRoot.exists_coe_eq_sub_inv_and_prime_norm`: in `ℚ(ζ_{p ^ (k + 1)})` with `p` odd,
-  `ζ - ζ⁻¹` is an integer whose norm to `ℤ` is prime.
+* {forward}`Ideal.isUnramifiedAt_int_of_isCyclotomicExtension`: a prime away from the cyclotomic
+  level is unramified over $`\mathbb{Z}` if its contraction to the base number field is.
+* {forward}`IsCyclotomicExtension.prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr`: a prime
+  dividing {forward_lean (ns := IsCyclotomicExtension.Rat)}`discr M` divides
+  {forward_lean (ns := IsCyclotomicExtension.Rat)}`discr K` or divides $`m` — the extension ramifies
+  only below or at the level.
+* {forward}`IsCyclotomicExtension.Rat.intValuation_sub_one_eq_exp_neg_one`: in
+  $`\mathbb{Q}(\zeta_{p k})` with $`p \nmid k`, a primitive $`p`-th root of unity $`\zeta` has
+  $`v(\zeta - 1) = 1` at every prime above $`p`.
+* {forward}`IsPrimitiveRoot.exists_coe_eq_sub_inv_and_prime_norm`: in
+  $`\mathbb{Q}(\zeta_{p^{k + 1}})` with $`p` odd, $`\zeta - \zeta^{-1}` is an integer whose norm to
+  $`\mathbb{Z}` is prime.
 
 ## Implementation notes
 
-`natCast_mem_differentIdeal` reads as a membership rather than as a divisibility of
-`Ideal.span {(m : 𝓞 M)}`; `Ideal.span_singleton_le_iff_mem` gives the divisibility form where
-that is the one wanted.
+{forward (full := IsCyclotomicExtension.natCast_mem_differentIdeal)}`natCast_mem_differentIdeal`
+reads as a membership rather than as a divisibility of $`(m) \subseteq \mathcal{O} M`;
+{name}`Ideal.span_singleton_le_iff_mem` gives the divisibility form where that is the one wanted.
 
-`natCast_mem_differentIdeal` and `prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr` ask `M` to be
-a number field alongside `K`, because their statements mention `differentIdeal (𝓞 K) (𝓞 M)`
-(which needs `IsDedekindDomain (𝓞 M)`) and `NumberField.discr M`. That is no restriction, since a
-cyclotomic extension of a number field is one: `IsCyclotomicExtension.numberField {m} K M`, which
-`isUnramifiedAt_of_natCast_notMem`, whose statement needs neither, uses to supply the instance
-itself.
+{forward (full := IsCyclotomicExtension.natCast_mem_differentIdeal)}`natCast_mem_differentIdeal` and
+{forward (full := IsCyclotomicExtension.prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr)}`prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr`
+ask $`M` to be a number field alongside $`K`, because their statements mention
+$`\operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(M))` (which needs that $`\mathcal{O}(M)`
+be a Dedekind domain) and {name}`NumberField.discr` of $`M`. That is no restriction, since a
+cyclotomic extension of a number field is one: {name}`IsCyclotomicExtension.numberField` applied to
+$`\{m\}`, $`K` and $`M`, which
+{forward (full := IsCyclotomicExtension.isUnramifiedAt_of_natCast_notMem)}`isUnramifiedAt_of_natCast_notMem`,
+whose statement needs neither, uses to supply the instance itself.
 
 -/
 
@@ -75,9 +92,10 @@ public section
 namespace IsCyclotomicExtension
 
 open NumberField TauCeti in
-/-- **The level lies in the different ideal.** For `M / K` an `m`-th cyclotomic extension of
-number fields, `m` belongs to the different ideal of `𝓞 M` over `𝓞 K`; equivalently that different
-divides `(m)`, so only primes dividing `m` can ramify in `M / K`. -/
+/-- *The level lies in the different ideal.* For $`M / K` an {lean}`m`-th cyclotomic extension of
+number fields, {lean}`m` belongs to the different ideal of {lean}`𝓞 M` over {lean}`𝓞 K`;
+equivalently that different divides $`(m)`, so only primes dividing {lean}`m` can ramify in
+$`M / K`. -/
 theorem natCast_mem_differentIdeal (K M : Type*) [Field K] [NumberField K] [Field M] [NumberField M]
     [Algebra K M] (m : ℕ) [IsCyclotomicExtension {m} K M] :
     (m : 𝓞 M) ∈ differentIdeal (𝓞 K) (𝓞 M) := by
@@ -94,8 +112,8 @@ theorem natCast_mem_differentIdeal (K M : Type*) [Field K] [NumberField K] [Fiel
     (by rw [map_one]; exact hζ.toInteger_isPrimitiveRoot.pow_eq_one)
 
 open NumberField in
-/-- In a cyclotomic extension of level `n`, multiplying the extended base different
-by `n` gives an ideal contained in the absolute different of the extension. -/
+/-- In a cyclotomic extension of level {lean}`n`, multiplying the extended base different
+by {lean}`n` gives an ideal contained in the absolute different of the extension. -/
 theorem span_natCast_mul_map_differentIdeal_le (K E : Type*) [Field K] [NumberField K]
     [Field E] [NumberField E] [Algebra K E] (n : ℕ) [IsCyclotomicExtension {n} K E] :
     Ideal.span {(n : 𝓞 E)} * Ideal.map (algebraMap (𝓞 K) (𝓞 E)) (differentIdeal ℤ (𝓞 K)) ≤
@@ -119,8 +137,8 @@ theorem natCast_mul_natAbs_discr_mem_differentIdeal (K E : Type*) [Field K] [Num
     (by simpa only [Nat.cast_mul, map_natCast] using h)
 
 open NumberField in
-/-- In a cyclotomic extension of level `m`, every prime above an ideal not containing `m`
-is unramified. -/
+/-- In a cyclotomic extension of level {lean}`m`, every prime above an ideal not containing
+{lean}`m` is unramified. -/
 theorem isUnramifiedAt_of_natCast_notMem {K : Type*} [Field K] [NumberField K]
     (F : Type*) [Field F] [Algebra K F] (m : ℕ)
     [IsCyclotomicExtension {m} K F] {p : Ideal (𝓞 K)} (hm : (m : 𝓞 K) ∉ p)
@@ -132,9 +150,9 @@ theorem isUnramifiedAt_of_natCast_notMem {K : Type*} [Field K] [NumberField K]
     (natCast_mem_differentIdeal K F m)
 
 open NumberField in
-/-- **A prime ramifying in a cyclotomic extension either ramifies below or divides the level.**
-For `M / K` an `m`-th cyclotomic extension of number fields, a prime dividing `discr M` divides
-`discr K` or divides `m`. -/
+/-- *A prime ramifying in a cyclotomic extension either ramifies below or divides the level.* For
+$`M / K` an {lean}`m`-th cyclotomic extension of number fields, a prime dividing {lean}`discr M`
+divides {lean}`discr K` or divides {lean}`m`. -/
 theorem prime_dvd_natAbs_discr_or_dvd_of_dvd_natAbs_discr (K M : Type*) [Field K] [NumberField K]
     [Field M] [NumberField M] [Algebra K M] (m : ℕ) [IsCyclotomicExtension {m} K M]
     {p : ℕ} (hp : p.Prime) (hpM : p ∣ (NumberField.discr M).natAbs) :
@@ -155,8 +173,8 @@ namespace Ideal
 
 open NumberField
 
-/-- In a cyclotomic extension of level `m`, a prime not containing `m` is unramified over `ℤ`
-if its contraction to the base number field is unramified over `ℤ`. -/
+/-- In a cyclotomic extension of level {lean}`m`, a prime not containing {lean}`m` is unramified
+over $`\mathbb{Z}` if its contraction to the base number field is unramified over $`\mathbb{Z}`. -/
 theorem isUnramifiedAt_int_of_isCyclotomicExtension {K E : Type*} [Field K] [NumberField K]
     [Field E] [Algebra K E] {m : ℕ} [IsCyclotomicExtension {m} K E]
     (Q : Ideal (𝓞 E)) [Q.IsPrime] [Algebra.IsUnramifiedAt ℤ (Q.under (𝓞 K))]
@@ -172,9 +190,10 @@ namespace IsCyclotomicExtension.Rat
 
 open IsDedekindDomain Ideal NumberField
 
-/-- **`ζ - 1` is a uniformizer above `p`.** Let `L` be the `p k`-th cyclotomic field with `p`
-prime and `p ∤ k`. At every prime `w` of `L` above `p`, a primitive `p`-th root of unity `ζ`
-satisfies `v_w(ζ - 1) = 1`, because `p` has ramification index `p - 1` in `L`. -/
+/-- *$`\zeta - 1` is a uniformizer above {lean}`p`.* Let {lean}`L` be the {lean}`p * k`-th
+cyclotomic field with {lean}`p` prime and $`p \nmid k`. At every prime {lean}`w` of {lean}`L` above
+{lean}`p`, a primitive {lean}`p`-th root of unity {lean}`ζ` satisfies $`v_w(\zeta - 1) = 1`, because
+{lean}`p` has ramification index $`p - 1` in {lean}`L`. -/
 theorem intValuation_sub_one_eq_exp_neg_one {L : Type*} [Field L] [NumberField L] {p k : ℕ}
     [Fact p.Prime] [IsCyclotomicExtension {p * k} ℚ L] (hpk : ¬ p ∣ k)
     (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver (span {(p : ℤ)})] {ζ : 𝓞 L}
@@ -199,8 +218,9 @@ open NumberField
 variable {K : Type*} [Field K] [NumberField K] {p k : ℕ} [Fact p.Prime]
   [IsCyclotomicExtension {p ^ (k + 1)} ℚ K] {ζ : K}
 
-/-- For a primitive `p ^ (k + 1)`-th root of unity `ζ` with `p` odd, `ζ - ζ⁻¹ = ζ⁻¹ (ζ ^ 2 - 1)` is
-an integer whose norm to `ℤ` is prime. -/
+/-- For a primitive $`p^{k + 1}`-th root of unity {lean}`ζ` with {lean}`p` odd,
+$`\zeta - \zeta^{-1} = \zeta^{-1} (\zeta^2 - 1)` is an integer whose norm to $`\mathbb{Z}` is prime.
+-/
 theorem exists_coe_eq_sub_inv_and_prime_norm (hζ : IsPrimitiveRoot ζ (p ^ (k + 1))) (hp : p ≠ 2) :
     ∃ x : 𝓞 K, (x : K) = ζ - ζ⁻¹ ∧ Prime (Algebra.norm ℤ x) := by
   have hcop : Nat.Coprime 2 (p ^ (k + 1)) := Nat.Coprime.pow_right _

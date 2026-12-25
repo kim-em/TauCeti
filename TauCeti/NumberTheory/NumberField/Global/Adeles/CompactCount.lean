@@ -9,28 +9,33 @@ public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.BoundedConjugates
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of a number field with bounded conjugates and finite part in a compact set
 
-Let `K` be a number field of degree `d = [K : ℚ]` and `s` a compact set of finite adeles of `K`.
-There is `c > 0` such that for every `r`, the elements of `K` whose finite part lies in `s` and
-whose absolute values at the infinite places are at most `r` number at most `(⌊c r⌋₊ + 1) ^ d`.
+Let $`K` be a number field of degree $`d = [K : \mathbb{Q}]` and $`s` a compact set of finite adeles
+of $`K`. There is $`c > 0` such that for every $`r`, the elements of $`K` whose finite part lies in
+$`s` and whose absolute values at the infinite places are at most $`r` number at most
+$`(\lfloor c r\rfloor_+ + 1)^d`.
 
-The set `s` has a common denominator `b ∈ 𝓞 K`, so every such element is `a / b` for an algebraic
-integer `a` with absolute values at most `r * max_w |b|_w`, and such integers are counted by
-`NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`.
+The set $`s` has a common denominator $`b \in \mathcal{O} K`, so every such element is $`a / b` for
+an algebraic integer $`a` with absolute values at most $`r \cdot \max_w |b|_w`, and such integers
+are counted by {name}`NumberField.RingOfIntegers.ncard_le_floor_add_one_pow`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_encard_le_floor_mul_add_one_pow`: the count
-  `(⌊c r⌋₊ + 1) ^ d`.
+* {forward}`TauCeti.GlobalNumberFields.exists_encard_le_floor_mul_add_one_pow`: the count
+  $`(\lfloor c r\rfloor_+ + 1)^d`.
 
 ## References
 
 * This is the one-coordinate step of the dyadic count
-  `TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le`, whose source is
-  credited in `TauCeti.NumberTheory.NumberField.Global.Adeles.DyadicCount`; the proof here is
+  {name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.DyadicCount")}`TauCeti.GlobalNumberFields.exists_encard_setOf_twoInf_zpow_mul_mem_le`,
+  whose source is credited in
+  {module -checked}`TauCeti.NumberTheory.NumberField.Global.Adeles.DyadicCount`; the proof here is
   written independently.
 -/
 
@@ -43,10 +48,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Elements of a number field with bounded conjugates and finite part in a compact set.** For a
-compact set `s` of finite adeles of `K` there is `c > 0` such that for every `r`, the elements of
-`K` whose finite part lies in `s` and whose absolute value is at most `r` at every infinite place
-number at most `(⌊c r⌋₊ + 1) ^ [K : ℚ]`. -/
+/-- *Elements of a number field with bounded conjugates and finite part in a compact set.* For a
+compact set {lean}`s` of finite adeles of {lean}`K` there is $`c > 0` such that for every $`r`, the
+elements of {lean}`K` whose finite part lies in {lean}`s` and whose absolute value is at most $`r`
+at every infinite place number at most $`(\lfloor c r \rfloor_+ + 1)^{[K : \mathbb{Q}]}`. -/
 theorem exists_encard_le_floor_mul_add_one_pow {s : Set 𝔸ᶠ[K]} (hs : IsCompact s) :
     ∃ c : ℝ, 0 < c ∧ ∀ r : ℝ,
       {x : K | (∀ w : InfinitePlace K, w x ≤ r) ∧ algebraMap K 𝔸ᶠ[K] x ∈ s}.encard ≤

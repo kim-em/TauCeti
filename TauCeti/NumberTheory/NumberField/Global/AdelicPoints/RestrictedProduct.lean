@@ -8,56 +8,67 @@ module
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.IntegralModel
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite adelic points as a restricted product of local points
 
-Let `R` be a Dedekind domain with fraction field `K`, let `G = Spec H` be an affine group over `K`,
-and let `𝓗` be an integral model of `H` away from a *finite* set `S` of height one primes of `R`
-(`TauCeti.IntegralModel.SIntegerModel`). This file proves that the coordinate projections
-`p_v : G(𝔸_{K,f}) → G(K_v)` identify the finite adelic points of `G` with the restricted product
-of the local points `G(K_v)` with respect to the integral points `𝓗(𝒪_v)`:
-`G(𝔸_{K,f}) ≃ₜ* Πʳ v, [G(K_v), B_v]`, where `B_v = 𝓗(𝒪_v)` for `v ∉ S` and `B_v = G(K_v)` for
-`v ∈ S` (`TauCeti.IntegralModel.SIntegerModel.level`). This is an isomorphism of topological
-groups for the point topology on `G(𝔸_{K,f})` and the restricted-product topology on the right.
+Let $`R` be a Dedekind domain with fraction field $`K`, let $`G = \operatorname{Spec} H` be an
+affine group over $`K`, and let $`\mathcal{H}` be an integral model of $`H` away from a _finite_ set
+$`S` of height one primes of $`R` ({name}`TauCeti.IntegralModel.SIntegerModel`). This file proves
+that the coordinate projections $`p_v : G(\mathbb{A}_{K,f}) \to G(K_v)` identify the finite adelic
+points of $`G` with the restricted product of the local points $`G(K_v)` with respect to the
+integral points $`\mathcal{H}(\mathcal{O}_v)`:
+$`G(\mathbb{A}_{K,f}) \simeq_{t*} \prod^{\prime}_{v} [G(K_v), B_v]`, where
+$`B_v = \mathcal{H}(\mathcal{O}_v)` for $`v \notin S` and $`B_v = G(K_v)` for $`v \in S`
+({name}`TauCeti.IntegralModel.SIntegerModel.level`). This is an isomorphism of topological groups
+for the point topology on $`G(\mathbb{A}_{K,f})` and the restricted-product topology on the right.
 
 The two directions rest on the following facts.
 
-* A finite adelic point `x` has `p_v(x) ∈ 𝓗(𝒪_v)` for almost all `v`: the values of `x` on the
-  images of finitely many generators of `𝓗` are finite adeles, so they are simultaneously
-  integral at almost all places, and integrality on generators is integrality
-  (`SIntegerModel.eventually_finiteLocalProjection_mem_level`).
-* Conversely, for every `h ∈ H` the evaluation `g ↦ g h` maps `B_v` into `𝒪_v` for almost all `v`
-  (`SIntegerModel.eventually_mapsTo_level`): this holds for `h` the image of an
-  element of `𝓗`, because `S` is finite, and for `h ∈ K`, because an element of `K` is integral
-  at almost all places, and these generate `H` as a ring. Hence a family `(g_v)` with
-  `g_v ∈ B_v` for almost all `v` defines the finite adelic point `h ↦ (g_v h)_v`.
-* The integral points `𝓗(𝒪_v)` are open in `G(K_v)` (`SIntegerModel.isOpen_localPoints`), since
-  `𝓗` is finitely generated and `𝒪_v` is open in `K_v`. Hence the product `∏_v B_v` is an open
-  subgroup of the restricted product, and its preimage in `G(𝔸_{K,f})`, the points that are
-  integral on the generators of `𝓗` at every place outside `S`, is open; on it the projections
-  are continuous into the product topology. This gives continuity of the forward map at the
-  identity, hence everywhere.
+* A finite adelic point $`x` has $`p_v(x) \in \mathcal{H}(\mathcal{O}_v)` for almost all $`v`: the
+  values of $`x` on the images of finitely many generators of $`\mathcal{H}` are finite adeles, so
+  they are simultaneously integral at almost all places, and integrality on generators is
+  integrality
+  ({forward (full := TauCeti.IntegralModel.SIntegerModel.eventually_finiteLocalProjection_mem_level)}`SIntegerModel.eventually_finiteLocalProjection_mem_level`).
+* Conversely, for every $`h \in H` the evaluation $`g \mapsto g h` maps $`B_v` into $`\mathcal{O}_v`
+  for almost all $`v`
+  ({forward (full := TauCeti.IntegralModel.SIntegerModel.eventually_mapsTo_level)}`SIntegerModel.eventually_mapsTo_level`):
+  this holds for $`h` the image of an element of $`\mathcal{H}`, because $`S` is finite, and for
+  $`h \in K`, because an element of $`K` is integral at almost all places, and these generate $`H`
+  as a ring. Hence a family $`(g_v)` with $`g_v \in B_v` for almost all $`v` defines the finite
+  adelic point $`h \mapsto (g_v h)_v`.
+* The integral points $`\mathcal{H}(\mathcal{O}_v)` are open in $`G(K_v)`
+  ({forward (full := TauCeti.IntegralModel.SIntegerModel.isOpen_localPoints)}`SIntegerModel.isOpen_localPoints`),
+  since $`\mathcal{H}` is finitely generated and $`\mathcal{O}_v` is open in $`K_v`. Hence the
+  product $`\prod_v B_v` is an open subgroup of the restricted product, and its preimage in
+  $`G(\mathbb{A}_{K,f})`, the points that are integral on the generators of $`\mathcal{H}` at every
+  place outside $`S`, is open; on it the projections are continuous into the product topology. This
+  gives continuity of the forward map at the identity, hence everywhere.
 * Continuity of the inverse map is continuity of each evaluation, which is a map of restricted
   products along the local evaluations.
 
-The finiteness of `S` cannot be dropped: if `S` contains every place, all restricting subgroups
-are the whole groups `G(K_v)`, and the restricted product is the full product `∏_v G(K_v)`.
+The finiteness of $`S` cannot be dropped: if $`S` contains every place, all restricting subgroups
+are the whole groups $`G(K_v)`, and the restricted product is the full product $`\prod_v G(K_v)`.
 
 ## Main declarations
 
-* `TauCeti.IntegralModel.SIntegerModel.isOpen_localPoints`, `SIntegerModel.isOpen_level`: the
-  restricting subgroups are open.
-* `TauCeti.IntegralModel.SIntegerModel.eventually_finiteLocalProjection_mem_level`: the local
-  components of a finite adelic point are almost all integral.
-* `TauCeti.IntegralModel.SIntegerModel.eventually_mapsTo_level`: evaluation at a coordinate
+* {forward}`TauCeti.IntegralModel.SIntegerModel.isOpen_localPoints`,
+  {forward (full := TauCeti.IntegralModel.SIntegerModel.isOpen_level)}`SIntegerModel.isOpen_level`:
+  the restricting subgroups are open.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.eventually_finiteLocalProjection_mem_level`: the
+  local components of a finite adelic point are almost all integral.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.eventually_mapsTo_level`: evaluation at a coordinate
   function maps the restricting subgroups into the integers at almost all places.
-* `TauCeti.IntegralModel.SIntegerModel.restrictedProductContinuousMulEquiv`: the isomorphism of
-  topological groups `G(𝔸_{K,f}) ≃ₜ* Πʳ v, [G(K_v), B_v]`.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.restrictedProductContinuousMulEquiv`: the
+  isomorphism of topological groups
+  $`G(\mathbb{A}_{K,f}) \simeq_{t*} \prod^{\prime}_{v} [G(K_v), B_v]`.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Theorem 3.6, pp. 6–8.
 -/
 
@@ -76,8 +87,9 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type u} [Field K] [A
   [IsFractionRing R K] {H : Type u} [CommRing H] [HopfAlgebra K H]
   {S : Set (HeightOneSpectrum R)} (M : SIntegerModel R K H S)
 
-/-- The integral points of an integral model at a place outside `S` are open in the local points:
-they are cut out by the integrality of the values on finitely many generators of the model. -/
+/-- The integral points of an integral model at a place outside {lean}`S` are open in the local
+points: they are cut out by the integrality of the values on finitely many generators of the model.
+-/
 theorem isOpen_localPoints (v : HeightOneSpectrum R) (hv : v ∉ S) :
     IsOpen (M.localPoints v hv : Set (LocalPoints R K H v)) := by
   obtain ⟨t, ht⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra (S.integer K) M.coord).FG)
@@ -97,13 +109,14 @@ theorem isOpen_level (v : HeightOneSpectrum R) :
   · simp [hv]
   · simpa [hv] using M.isOpen_localPoints v hv
 
-/-- The restricting subgroups of an integral model are open, as an instance, so that the
-restricted product `Πʳ v, [G(K_v), M.level v]` is a topological group. -/
+/-- The restricting subgroups of an integral model are open, as an instance, so that the restricted
+product $`\prod^{\prime}_{v} [G(K_v), B_v]` with $`B_v` the subgroup
+{name}`TauCeti.IntegralModel.SIntegerModel.level` of $`M` at $`v` is a topological group. -/
 instance fact_isOpen_level : Fact (∀ v, IsOpen (M.level v : Set (LocalPoints R K H v))) :=
   ⟨M.isOpen_level⟩
 
-/-- A finite adelic point lies in the restricting subgroup at a place `v` if `v ∈ S` or its values
-on the images of a generating family of the model are integral at `v`. -/
+/-- A finite adelic point lies in the restricting subgroup at a place {lean}`v` if $`v \in S` or its
+values on the images of a generating family of the model are integral at {lean}`v`. -/
 private theorem finiteLocalProjection_mem_level_of_adjoin_eq_top {s : Set M.coord}
     (hs : Algebra.adjoin (S.integer K) s = ⊤) {x : FiniteAdelicPoints R K H}
     {v : HeightOneSpectrum R}
@@ -123,8 +136,9 @@ theorem eventually_finiteLocalProjection_mem_level (x : FiniteAdelicPoints R K H
     (x (M.genericFiberEquiv (1 ⊗ₜ a))).cofinite_mem_adicCompletionIntegers] with v hv
   exact M.finiteLocalProjection_mem_level_of_adjoin_eq_top ht fun _ ↦ hv
 
-/-- For an integral model away from a finite set `S` and every `h ∈ H`, evaluation at `h` maps
-the restricting subgroup into the integers `𝒪_v` at almost all places `v`. -/
+/-- For an integral model away from a finite set {lean}`S` and every $`h \in H`, evaluation at
+{lean}`h` maps the restricting subgroup into the integers $`\mathcal{O}_v` at almost all places
+$`v`. -/
 theorem eventually_mapsTo_level (hS : S.Finite) (h : H) :
     ∀ᶠ v in cofinite, Set.MapsTo (fun g : LocalPoints R K H v ↦ g h) (M.level v)
       (v.adicCompletionIntegers K) := by
@@ -154,8 +168,8 @@ theorem eventually_mapsTo_level (hS : S.Finite) (h : H) :
     | add t₁ t₂ e₁ e₂ => simpa only [map_add] using hadd _ _ e₁ e₂
   simpa only [BialgEquiv.apply_symm_apply] using key (M.genericFiberEquiv.symm h)
 
-/-- The finite adele `(g_v h)_v` of a family `(g_v)` of local points lying in the restricting
-subgroups at almost all places, for `h ∈ H`. -/
+/-- The finite adele $`(g_v h)_v` of a family $`(g_v)` of local points lying in the restricting
+subgroups at almost all places, for $`h \in H`. -/
 private noncomputable def evalAdele (hS : S.Finite) (y : Πʳ v, [LocalPoints R K H v, M.level v])
     (h : H) : FiniteAdeleRing R K :=
   mapAlong (fun v ↦ LocalPoints R K H v) (fun v ↦ v.adicCompletion K) id tendsto_id
@@ -167,7 +181,7 @@ private theorem evalAdele_apply (hS : S.Finite) (y : Πʳ v, [LocalPoints R K H 
     (h : H) (v : HeightOneSpectrum R) : M.evalAdele hS y h v = y v h :=
   (rfl)
 
-/-- Evaluation at `h` is continuous from the restricted product of local points to the finite
+/-- Evaluation at {lean}`h` is continuous from the restricted product of local points to the finite
 adeles, as a map of restricted products along the local evaluations. -/
 private theorem continuous_evalAdele (hS : S.Finite) (h : H) :
     Continuous fun y : Πʳ v, [LocalPoints R K H v, M.level v] ↦ M.evalAdele hS y h :=
@@ -177,8 +191,8 @@ private theorem continuous_evalAdele (hS : S.Finite) (h : H) :
     (fun v (g : LocalPoints R K H v) ↦ g h) (M.eventually_mapsTo_level hS h)
     fun _ ↦ PointTopology.continuous_eval_ofConv h
 
-/-- The finite adelic point `h ↦ (g_v h)_v` of a family of local points lying in the restricting
-subgroups at almost all places, the inverse of the restricted-product comparison. -/
+/-- The finite adelic point $`h \mapsto (g_v h)_v` of a family of local points lying in the
+restricting subgroups at almost all places, the inverse of the restricted-product comparison. -/
 private noncomputable def ofRestrictedProduct (hS : S.Finite)
     (y : Πʳ v, [LocalPoints R K H v, M.level v]) : FiniteAdelicPoints R K H :=
   WithConv.toConv
@@ -201,8 +215,8 @@ private theorem continuous_ofRestrictedProduct (hS : S.Finite) :
   PointTopology.continuous_withConv_iff.2 (M.continuous_evalAdele hS)
 
 /-- The finite adelic points whose local components all lie in the restricting subgroups form an
-open set: away from `S` they are the points whose values on the images of finitely many generators
-of the model are `S`-integral finite adeles. -/
+open set: away from {lean}`S` they are the points whose values on the images of finitely many
+generators of the model are {lean}`S`-integral finite adeles. -/
 theorem isOpen_setOf_forall_finiteLocalProjection_mem_level :
     IsOpen {x : FiniteAdelicPoints R K H | ∀ v, finiteLocalProjection R K H v x ∈ M.level v} := by
   obtain ⟨t, ht⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra (S.integer K) M.coord).FG)
@@ -253,10 +267,12 @@ private theorem continuous_toRestrictedProduct : Continuous M.toRestrictedProduc
   exact isEmbedding_structureMap.continuous.comp <| continuous_pi fun v ↦
     ((continuous_finiteLocalProjection v).comp continuous_subtypeVal).subtype_mk _
 
-/-- **Finite adelic points as a restricted product.** For an integral model `𝓗` of `G = Spec H`
-away from a finite set `S` of places, the local components `x ↦ (p_v x)_v` are an isomorphism of
-topological groups `G(𝔸_{K,f}) ≃ₜ* Πʳ v, [G(K_v), B_v]`, where `B_v` is the group of integral
-points `𝓗(𝒪_v)` for `v ∉ S` and all of `G(K_v)` for `v ∈ S` (Conrad, Theorem 3.6). -/
+/-- *Finite adelic points as a restricted product.* For an integral model $`\mathcal{H}` of
+$`G = \operatorname{Spec} H` away from a finite set {lean}`S` of places, the local components
+$`x \mapsto (p_v x)_v` are an isomorphism of topological groups
+$`G(\mathbb{A}_{K,f}) \simeq_{t*} \prod^{\prime}_{v} [G(K_v), B_v]`, where $`B_v` is the group of
+integral points $`\mathcal{H}(\mathcal{O}_v)` for $`v \notin S` and all of $`G(K_v)` for $`v \in S`
+(Conrad, Theorem 3.6). -/
 noncomputable def restrictedProductContinuousMulEquiv (hS : S.Finite) :
     FiniteAdelicPoints R K H ≃ₜ* Πʳ v, [LocalPoints R K H v, M.level v] where
   toFun := M.toRestrictedProduct
@@ -278,14 +294,15 @@ theorem restrictedProductContinuousMulEquiv_apply (hS : S.Finite) (x : FiniteAde
     M.restrictedProductContinuousMulEquiv hS x v = finiteLocalProjection R K H v x :=
   M.toRestrictedProduct_apply x v
 
-/-- The local component at `v` of a finite adelic point `x` has value `(x h)_v` at `h`. -/
+/-- The local component at {lean}`v` of a finite adelic point {lean}`x` has value $`(x h)_v` at
+{lean}`h`. -/
 theorem restrictedProductContinuousMulEquiv_apply_apply (hS : S.Finite)
     (x : FiniteAdelicPoints R K H) (v : HeightOneSpectrum R) (h : H) :
     M.restrictedProductContinuousMulEquiv hS x v h = x h v := by
   simp
 
-/-- The inverse of the restricted-product comparison sends a family of local points `(g_v)` to the
-finite adelic point with value `(g_v h)_v` at `h`. -/
+/-- The inverse of the restricted-product comparison sends a family of local points $`(g_v)` to the
+finite adelic point with value $`(g_v h)_v` at {lean}`h`. -/
 @[simp]
 theorem restrictedProductContinuousMulEquiv_symm_apply_apply (hS : S.Finite)
     (y : Πʳ v, [LocalPoints R K H v, M.level v]) (h : H) (v : HeightOneSpectrum R) :

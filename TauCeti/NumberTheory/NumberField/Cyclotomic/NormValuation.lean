@@ -14,27 +14,32 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 import TauCeti.NumberTheory.NumberField.Frobenius.Tower
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms from subfields of a cyclotomic field at primes not dividing the level
 
-Let `K` be a subfield of the `n`-th cyclotomic field `F` over `ℚ` and `p` a prime not dividing `n`.
-The automorphism `ζ ↦ ζ ^ p` of `F` is an arithmetic Frobenius at every prime above `p`, so its
-`f`-th power fixes `K`, where `f` is the residue degree of a prime of `K` above `p`. The `p`-adic
-valuation of the absolute norm of an ideal of `K`, and hence of the norm `N_{K/ℚ}(x)` of an element
-of `K`, is a sum of such residue degrees. So `ζ ↦ ζ ^ (p ^ v_p(N_{K/ℚ} x))` fixes `K`.
+Let $`K` be a subfield of the $`n`-th cyclotomic field $`F` over $`\mathbb{Q}` and $`p` a prime not
+dividing $`n`. The automorphism $`\zeta \mapsto \zeta^p` of $`F` is an arithmetic Frobenius at every
+prime above $`p`, so its $`f`-th power fixes $`K`, where $`f` is the residue degree of a prime of
+$`K` above $`p`. The $`p`-adic valuation of the absolute norm of an ideal of $`K`, and hence of the
+norm $`N_{K/\mathbb{Q}}(x)` of an element of $`K`, is a sum of such residue degrees. So
+$`\zeta \mapsto \zeta^{p^v_p(N_{K/\mathbb{Q}} x)}` fixes $`K`.
 
-This is the contribution of the primes not dividing `n` to the product formula for the explicit
-cyclotomic symbols, applied to the norm of an element of `K`.
+This is the contribution of the primes not dividing $`n` to the product formula for the explicit
+cyclotomic symbols, applied to the norm of an element of $`K`.
 
 ## Main results
 
-* `TauCeti.NumberField.galEquivZMod_symm_pow_inertiaDeg_mem_fixingSubgroup`: `ζ ↦ ζ ^ (p ^ f)`
-  fixes `K`, for `f` the residue degree of a prime of `K` above `p`.
-* `TauCeti.NumberField.galEquivZMod_symm_pow_padicValNat_absNorm_mem_fixingSubgroup`: the same for
-  the exponent `p ^ v_p(𝔑 I)`, for an ideal `I` of `K`.
-* `TauCeti.NumberField.galEquivZMod_symm_zpow_padicValRat_norm_mem_fixingSubgroup`: the same for
-  the exponent `p ^ v_p(N_{K/ℚ} x)`, for `x ∈ K`.
+* {forward}`TauCeti.NumberField.galEquivZMod_symm_pow_inertiaDeg_mem_fixingSubgroup`:
+  $`\zeta \mapsto \zeta^{p^f}` fixes $`K`, for $`f` the residue degree of a prime of $`K` above
+  $`p`.
+* {forward}`TauCeti.NumberField.galEquivZMod_symm_pow_padicValNat_absNorm_mem_fixingSubgroup`: the
+  same for the exponent $`p^v_p(\mathfrak{N} I)`, for an ideal $`I` of $`K`.
+* {forward}`TauCeti.NumberField.galEquivZMod_symm_zpow_padicValRat_norm_mem_fixingSubgroup`: the
+  same for the exponent $`p^v_p(N_{K/\mathbb{Q}} x)`, for $`x \in K`.
 -/
 
 public section
@@ -48,9 +53,9 @@ namespace TauCeti.NumberField
 variable {n : ℕ} [NeZero n] {F : Type*} [Field F] [NumberField F]
   [IsCyclotomicExtension {n} ℚ F] {p : ℕ} [Fact p.Prime]
 
-/-- **A residue-degree power of `p` fixes the subfield.** Let `K` be a subfield of the `n`-th
-cyclotomic field `F` and `P` a prime of `K` above `p ∤ n`. Raising roots of unity to the power
-`p ^ f(P/p)` fixes `K`. -/
+/-- *A residue-degree power of {lean}`p` fixes the subfield.* Let {lean}`K` be a subfield of the
+{lean}`n`-th cyclotomic field {lean}`F` and {lean}`P` a prime of {lean}`K` above $`p \nmid n`.
+Raising roots of unity to the power $`p^f(P/p)` fixes {lean}`K`. -/
 theorem galEquivZMod_symm_pow_inertiaDeg_mem_fixingSubgroup (hp : p.Coprime n)
     (K : IntermediateField ℚ F) (P : Ideal (𝓞 K)) [P.IsPrime]
     [P.LiesOver (span {(p : ℤ)})] :
@@ -78,8 +83,8 @@ theorem galEquivZMod_symm_pow_inertiaDeg_mem_fixingSubgroup (hp : p.Coprime n)
   have h := pow_inertiaDeg_apply_algebraMap hσ (⟨x, hx⟩ : K)
   rwa [hQP, inertiaDeg_ringOfIntegers_rat_eq_int] at h
 
-/-- Raising roots of unity to the power `p ^ v_p(𝔑 I)` fixes `K`, for every ideal `I` of a subfield
-`K` of the `n`-th cyclotomic field and `p ∤ n`. -/
+/-- Raising roots of unity to the power $`p^v_p(\mathfrak{N} I)` fixes {lean}`K`, for every ideal
+{lean}`I` of a subfield {lean}`K` of the {lean}`n`-th cyclotomic field and $`p \nmid n`. -/
 theorem galEquivZMod_symm_pow_padicValNat_absNorm_mem_fixingSubgroup (hp : p.Coprime n)
     (K : IntermediateField ℚ F) (I : Ideal (𝓞 K)) :
     (Rat.galEquivZMod n F).symm (ZMod.unitOfCoprime p hp ^ padicValNat p (absNorm I)) ∈
@@ -115,9 +120,9 @@ theorem galEquivZMod_symm_pow_padicValNat_absNorm_mem_fixingSubgroup (hp : p.Cop
         map_one]
       exact one_mem _
 
-/-- **Norms from a cyclotomic subfield at a prime not dividing the level.** For `K` a subfield of
-the `n`-th cyclotomic field, `x ∈ K` and `p ∤ n`, raising roots of unity to the power
-`p ^ v_p(N_{K/ℚ} x)` fixes `K`. -/
+/-- *Norms from a cyclotomic subfield at a prime not dividing the level.* For {lean}`K` a subfield
+of the {lean}`n`-th cyclotomic field, $`x \in K` and $`p \nmid n`, raising roots of unity to the
+power $`p^v_p(N_{K/\mathbb{Q}} x)` fixes {lean}`K`. -/
 theorem galEquivZMod_symm_zpow_padicValRat_norm_mem_fixingSubgroup (hp : p.Coprime n)
     (K : IntermediateField ℚ F) (x : K) :
     (Rat.galEquivZMod n F).symm (ZMod.unitOfCoprime p hp ^ padicValRat p (Algebra.norm ℚ x)) ∈

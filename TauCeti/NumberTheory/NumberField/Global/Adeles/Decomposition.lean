@@ -8,24 +8,28 @@ module
 public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Decomposition
 
+set_option doc.verso true
+
 /-!
 # The adele ring split along a finite set of finite places
 
-Let `R` be a Dedekind domain with fraction field `K` and `S` a finite set of height one primes of
-`R`. Mathlib's adele ring `𝔸_K = K_∞ × 𝔸_{K,f}` is the product of the completions at `S` and the
-adele ring away from `S`, `𝔸_K^S = K_∞ × 𝔸_{K,f}^S`:
-`𝔸_K ≃ (∏_{v ∈ S} K_v) × (K_∞ × 𝔸_{K,f}^S)`, an isomorphism of topological `K`-algebras that is
-the identity on the infinite component and the splitting
-`IsDedekindDomain.FiniteAdeleRing.awayEquiv` on the finite component.
+Let $`R` be a Dedekind domain with fraction field $`K` and $`S` a finite set of height one primes of
+$`R`. Mathlib's adele ring $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_{K,f}` is the product of
+the completions at $`S` and the adele ring away from $`S`,
+$`\mathbb{A}_K^S = K_{\infty} \times \mathbb{A}_{K,f}^S`:
+$`\mathbb{A}_K \simeq (\prod_{v \in S} K_v) \times (K_{\infty} \times \mathbb{A}_{K,f}^S)`, an
+isomorphism of topological $`K`-algebras that is the identity on the infinite component and the
+splitting {name}`IsDedekindDomain.FiniteAdeleRing.awayEquiv` on the finite component.
 
 ## Main definitions
 
-* `NumberField.AdeleRing.awayEquiv R K hS`: the isomorphism of topological `K`-algebras
-  `𝔸_K ≃ (∏_{v ∈ S} K_v) × (K_∞ × 𝔸_{K,f}^S)`.
+* {forward}`NumberField.AdeleRing.awayEquiv` applied to $`R`, $`K` and $`hS`: the isomorphism of
+  topological $`K`-algebras
+  $`\mathbb{A}_K \simeq (\prod_{v \in S} K_v) \times (K_{\infty} \times \mathbb{A}_{K,f}^S)`.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §1.2, p. 7.
 -/
 
@@ -39,9 +43,11 @@ namespace NumberField.AdeleRing
 variable (R : Type*) [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] {S : Set (HeightOneSpectrum R)}
 
-/-- For a finite set `S` of finite places, the adele ring is the product of the completions at `S`
-and the adele ring away from `S`, `𝔸_K ≃ (∏_{v ∈ S} K_v) × (K_∞ × 𝔸_{K,f}^S)`, as topological
-`K`-algebras: an adele `(x_∞, x_f)` goes to `((x_f v)_{v ∈ S}, (x_∞, (x_f v)_{v ∉ S}))`. -/
+/-- For a finite set {lean}`S` of finite places, the adele ring is the product of the completions at
+{lean}`S` and the adele ring away from {lean}`S`,
+$`\mathbb{A}_K \simeq (\prod_{v \in S} K_v) \times (K_{\infty} \times \mathbb{A}_{K,f}^S)`, as
+topological {lean}`K`-algebras: an adele $`(x_{\infty}, x_f)` goes to
+$`((x_f v)_{v \in S}, (x_{\infty}, (x_f v)_{v \notin S}))`. -/
 def awayEquiv (hS : S.Finite) :
     AdeleRing R K ≃A[K] (∀ v : S, v.val.adicCompletion K) ×
       (InfiniteAdeleRing K × FiniteAdeleRing.Away R K S) where

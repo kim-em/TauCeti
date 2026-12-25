@@ -8,39 +8,45 @@ module
 public import TauCeti.NumberTheory.GeometryOfNumbers.LatticePointCount
 public import TauCeti.NumberTheory.NumberField.Global.Counting.CongruenceLattice
 public import TauCeti.NumberTheory.NumberField.Global.Counting.RayFundamentalDomain.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting congruence-lattice points in the ray fundamental domain
 
-Let `𝔪` be a modulus of a number field `K` and `I` an invertible fractional ideal.  This file
-counts the points of a coset of `congruenceLattice 𝔪 I` inside the dilates of the norm-≤-one
-section of `rayFundamentalDomain 𝔪`, with a power-saving error and — the point — with an implied
-constant that does not depend on the coset.
+Let $`\mathfrak{m}` be a modulus of a number field $`K` and $`I` an invertible fractional ideal.
+This file counts the points of a coset of $`\operatorname{congruenceLattice}(\mathfrak{m}, I)`
+inside the dilates of the norm-≤-one section of
+$`\operatorname{rayFundamentalDomain}(\mathfrak{m})`, with a power-saving error and — the point —
+with an implied constant that does not depend on the coset.
 
-Nothing here is new geometry.  The lattice-point count with a power-saving error takes a bounded
-region whose frontier is Lipschitz parametrizable in codimension one, and the norm-≤-one section
-of the ray fundamental domain has been shown to be exactly that; the congruence lattice has been
-shown to be a full `ℤ`-lattice in the mixed space.  This file is the instantiation, and it exists
-because the three inputs live in three different developments and the fit between them is the
-step that a count of ideals in a fixed ray class actually consumes.
+Nothing here is new geometry. The lattice-point count with a power-saving error takes a bounded
+region whose frontier is Lipschitz parametrizable in codimension one, and the norm-≤-one section of
+the ray fundamental domain has been shown to be exactly that; the congruence lattice has been shown
+to be a full $`\mathbb{Z}`-lattice in the mixed space. This file is the instantiation, and it exists
+because the three inputs live in three different developments and the fit between them is the step
+that a count of ideals in a fixed ray class actually consumes.
 
-The count is stated for an arbitrary translate `ξ` rather than for the lattice itself because a
+The count is stated for an arbitrary translate $`\xi` rather than for the lattice itself because a
 fixed ray class corresponds to one coset of the congruence lattice, so every class needs its own
-instance of the estimate.  What the statement provides is a single `A` valid for *every* translate
+instance of the estimate.  What the statement provides is a single $`A` valid for _every_ translate
 at once, which is the form the class-by-class count consumes directly.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_abs_ncard_smul_rayFundamentalDomain_inter_vadd_sub_le`: the
-  points of any coset of `congruenceLattice 𝔪 I` in the dilate `c •` of the norm-≤-one section
-  number `vol / covolume * c ^ [K:ℚ]` up to `O(c ^ ([K:ℚ] - 1))`, uniformly in the coset;
-* `TauCeti.GlobalNumberFields.exists_abs_ncard_rayFundamentalDomain_inter_norm_le_inter_vadd_sub_le`
-  — the same count graded by the norm: the main term is linear in `t` and the error is
-  `O(t ^ (1 - 1 / [K:ℚ]))`.
+* {forward}`TauCeti.GlobalNumberFields.exists_abs_ncard_smul_rayFundamentalDomain_inter_vadd_sub_le`:
+  the points of any coset of $`\operatorname{congruenceLattice}(\mathfrak{m}, I)` in the dilate
+  $`c \cdot` of the norm-≤-one section number
+  $`\operatorname{vol} / \operatorname{covolume} \cdot c^{[K:\mathbb{Q}]}` up to
+  $`O(c^{[K:\mathbb{Q}] - 1})`, uniformly in the coset;
+* {forward}`TauCeti.GlobalNumberFields.exists_abs_ncard_rayFundamentalDomain_inter_norm_le_inter_vadd_sub_le`
+  — the same count graded by the norm: the main term is linear in $`t` and the error is
+  $`O(t^{1 - 1 / [K:\mathbb{Q}]})`.
 
 ## References
 
-* S. Lang, *Algebraic Number Theory*, Chapter VI, §2.
+* S. Lang, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section
@@ -53,14 +59,16 @@ namespace TauCeti.GlobalNumberFields
 variable {K : Type*} [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **The congruence-lattice count in the ray fundamental domain, uniformly in the coset.**  For
-any coset `ξ +ᵥ congruenceLattice 𝔪 I`, the number of its points in the dilate
-`c • (rayFundamentalDomain 𝔪 ∩ {norm ≤ 1})` is the volume ratio times `c ^ [K:ℚ]`, with an error
-`O(c ^ ([K:ℚ] - 1))` whose implied constant is independent of both `c` and the coset.
+/-- *The congruence-lattice count in the ray fundamental domain, uniformly in the coset.* For any
+coset $`\xi +` {lean}`(congruenceLattice 𝔪 I : Set (mixedSpace K))`, the number of its points in the
+dilate
+$`c \cdot (\operatorname{rayFundamentalDomain}(\mathfrak{m}) \cap \{\operatorname{norm} \le 1\})` is
+the volume ratio times $`c^{[K:\mathbb{Q}]}`, with an error $`O(c^{[K:\mathbb{Q}] - 1})` whose
+implied constant is independent of both $`c` and the coset.
 
-The exponent is written `finrank ℝ (mixedSpace K)`, which is `[K:ℚ]` by
-`NumberField.mixedEmbedding.finrank`; a consumer counting ideals by their absolute norm rewrites
-along that equality. -/
+The exponent is written {lean}`finrank ℝ (mixedSpace K)`, which is $`[K:\mathbb{Q}]` by
+{name}`NumberField.mixedEmbedding.finrank`; a consumer counting ideals by their absolute norm
+rewrites along that equality. -/
 theorem exists_abs_ncard_smul_rayFundamentalDomain_inter_vadd_sub_le (𝔪 : Modulus K)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     ∃ A ≥ (0 : ℝ), ∀ (ξ : mixedSpace K) (c : ℝ), 1 ≤ c →
@@ -75,14 +83,15 @@ theorem exists_abs_ncard_smul_rayFundamentalDomain_inter_vadd_sub_le (𝔪 : Mod
     (isLipschitzParametrizable_frontier_rayFundamentalDomain 𝔪).2.2
 
 open scoped Classical in
-/-- **The congruence-lattice count graded by the norm, uniformly in the coset.**  For any coset
-`ξ +ᵥ congruenceLattice 𝔪 I`, the number of its points in the ray fundamental domain of norm at
-most `t` is `vol / covolume * t`, with an error `O(t ^ (1 - 1 / [K:ℚ]))` whose implied constant is
-independent of both `t` and the coset.
+/-- *The congruence-lattice count graded by the norm, uniformly in the coset.* For any coset
+$`\xi +` {lean}`(congruenceLattice 𝔪 I : Set (mixedSpace K))`, the number of its points in the ray
+fundamental domain of norm at most $`t` is $`\operatorname{vol} / \operatorname{covolume} \cdot t`,
+with an error $`O(t^{1 - 1 / [K:\mathbb{Q}]})` whose implied constant is independent of both $`t`
+and the coset.
 
-This is the previous estimate regraded from dilations to norms: the main term is linear in `t`,
-and the boundary exponent `[K:ℚ] - 1` becomes the power saving `1 / [K:ℚ]`.  Unlike
-`ZLattice.covolume.tendsto_card_le_div'`, which gives a limit, it provides an explicit error
+This is the previous estimate regraded from dilations to norms: the main term is linear in $`t`, and
+the boundary exponent $`[K:\mathbb{Q}] - 1` becomes the power saving $`1 / [K:\mathbb{Q}]`. Unlike
+{name}`ZLattice.covolume.tendsto_card_le_div'`, which gives a limit, it provides an explicit error
 term, uniform in the coset. -/
 theorem exists_abs_ncard_rayFundamentalDomain_inter_norm_le_inter_vadd_sub_le (𝔪 : Modulus K)
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ∃ A ≥ (0 : ℝ), ∀ (ξ : mixedSpace K) (t : ℝ), 1 ≤ t →

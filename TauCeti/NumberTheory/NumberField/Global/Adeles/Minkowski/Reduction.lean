@@ -12,74 +12,90 @@ import Mathlib.Data.Int.Log
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.Algebra.BigOperators.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction theory for `GL_n` over the adeles
+# Reduction theory for $`\operatorname{GL}_n` over the adeles
 
-Let `K` be a number field of degree `d = [K : ℚ]`, `ι` a finite type and, for `x ∈ ℤ^ι`, let
-`D(x) = diag(2_∞ ^ x i)` (`Matrix.GeneralLinearGroup.diagonal` of the powers of
-`TauCeti.GlobalNumberFields.twoInf`),
-the diagonal matrix with entries `2 ^ x i` at the infinite places and `1` at the finite places.
-There are a compact set `M ⊆ GL_ι(𝔸_K)` and an integer `c` such that every `y ∈ GL_ι(𝔸_K)` has a
-*profile* `x ∈ ℤ^ι` and a rational basis `Y ∈ GL_ι(K)` with `y⁻¹ Y D(x)⁻¹ ∈ M`, and
-`∑ i, x i ≤ c` whenever `|det y|_𝔸 ≥ 1`
-(`Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`).
+Let $`K` be a number field of degree $`d = [K : \mathbb{Q}]`, $`\iota` a finite type and, for
+$`x \in \mathbb{Z}^{\iota}`, let $`D(x) = \operatorname{diag}(2_{\infty}^x i)`
+({name}`Matrix.GeneralLinearGroup.diagonal` of the powers of
+{name}`TauCeti.GlobalNumberFields.twoInf`), the diagonal matrix with entries $`2^x i` at the
+infinite places and $`1` at the finite places. There are a compact set
+$`M \subseteq \operatorname{GL}_{\iota}(\mathbb{A}_K)` and an integer $`c` such that every
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)` has a _profile_ $`x \in \mathbb{Z}^{\iota}` and a
+rational basis $`Y \in \operatorname{GL}_{\iota}(K)` with $`y^{-1} Y D(x)^{-1} \in M`, and
+$`\sum_i x(i) \le c` whenever $`|\det y|_{\mathbb{A}} \ge 1`
+({forward}`Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`).
 
 The basis is the dyadic form of Minkowski's second theorem over the adeles
-(`Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`): the columns of `Y` lie in
-`Kⁿ ∩ y_f Ôⁿ` and the `j`-th has length at most `2 ^ x j`, so every entry of `y⁻¹ Y D(x)⁻¹` has
-absolute value at most `1` at the infinite places and is integral at the finite places, while
-`|det y|_𝔸 · (2 ^ d) ^ ∑ j, x j` is bounded. By the product formula the idele norm of
-`det (y⁻¹ Y D(x)⁻¹)` is then bounded below. The set `M` of invertible matrices with entries in a
-compact set of adeles and determinant of idele norm at least a positive constant is compact
-(`Matrix.GeneralLinearGroup.isCompact_setOf_mem_and_le_ideleNorm_det`): the inverse is the
+({name}`Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`): the columns of $`Y` lie in
+$`K^n \cap y_f \hat{O}^n` and the $`j`-th has length at most $`2^x j`, so every entry of
+$`y^{-1} Y D(x)^{-1}` has absolute value at most $`1` at the infinite places and is integral at the
+finite places, while $`|\det y|_{\mathbb{A}} \cdot (2^d)^{\sum_j x(j)}` is bounded. By the product
+formula the idele norm of $`\det (y^{-1} Y D(x)^{-1})` is then bounded below. The set $`M` of
+invertible matrices with entries in a compact set of adeles and determinant of idele norm at least a
+positive constant is compact
+({forward}`Matrix.GeneralLinearGroup.isCompact_setOf_mem_and_le_ideleNorm_det`): the inverse is the
 adjugate divided by the determinant, and the determinants range over a compact set of ideles
-(`TauCeti.GlobalNumberFields.isCompact_setOf_mem_and_le_ideleNorm`). The last fact is Minkowski's
-first theorem in rank one: for `a` in a compact set `C` of adeles with `|a|_𝔸 ≥ c > 0`, some fixed
-power `2_∞ ^ N` makes `a 2_∞ ^ N b` a nonzero element `ξ ∈ K` for some `b` in the unit box, and
-`ξ` ranges over the finite set of elements of `K` in the compact set `C · 2_∞ ^ N · box`, so
-`a⁻¹ = 2_∞ ^ N b ξ⁻¹` ranges over a compact set.
+({forward}`TauCeti.GlobalNumberFields.isCompact_setOf_mem_and_le_ideleNorm`). The last fact is
+Minkowski's first theorem in rank one: for $`a` in a compact set $`C` of adeles with
+$`|a|_{\mathbb{A}} \ge c > 0`, some fixed power $`2_{\infty}^N` makes $`a 2_{\infty}^N b` a nonzero
+element $`\xi \in K` for some $`b` in the unit box, and $`\xi` ranges over the finite set of
+elements of $`K` in the compact set $`C \cdot 2_{\infty}^N \cdot \operatorname{box}`, so
+$`a^{-1} = 2_{\infty}^N b \xi^{-1}` ranges over a compact set.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_mem_closedAdeleBox_mul_twoInf_zpow_mul_eq_algebraMap`:
-  Minkowski's first theorem in rank one; if `|a|_𝔸 · (2 ^ d) ^ N` exceeds the Minkowski bound,
-  then `a 2_∞ ^ N b` is a nonzero element of `K` for some `b` in the closed unit box.
-* `TauCeti.GlobalNumberFields.isCompact_setOf_mem_and_le_ideleNorm`: the ideles in a compact set
-  of adeles with idele norm at least `c > 0` form a compact set.
-* `Matrix.GeneralLinearGroup.isCompact_setOf_mem_and_le_ideleNorm_det`: the same for invertible
-  adelic matrices and the idele norm of the determinant.
-* `Matrix.GeneralLinearGroup.coe_ideleNorm_det_diagGL_twoInf_zpow`:
-  `|det D(x)|_𝔸 = (2 ^ d) ^ ∑ i, x i`.
-* `Matrix.GeneralLinearGroup.coe_inv_mul_map_mul_inv_diagGL_twoInf_zpow_apply`: the `(i, j)`
-  entry of `y⁻¹ Y D(x)⁻¹` is `2_∞ ^ (-x j)` times the `i`-th coordinate of `y⁻¹ Y_j`.
-* `Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`:
+* {forward}`TauCeti.GlobalNumberFields.exists_mem_closedAdeleBox_mul_twoInf_zpow_mul_eq_algebraMap`:
+  Minkowski's first theorem in rank one; if $`|a|_{\mathbb{A}} \cdot (2^d)^N` exceeds the Minkowski
+  bound, then $`a 2_{\infty}^N b` is a nonzero element of $`K` for some $`b` in the closed unit box.
+* {forward}`TauCeti.GlobalNumberFields.isCompact_setOf_mem_and_le_ideleNorm`: the ideles in a
+  compact set of adeles with idele norm at least $`c > 0` form a compact set.
+* {forward}`Matrix.GeneralLinearGroup.isCompact_setOf_mem_and_le_ideleNorm_det`: the same for
+  invertible adelic matrices and the idele norm of the determinant.
+* {forward}`Matrix.GeneralLinearGroup.coe_ideleNorm_det_diagGL_twoInf_zpow`:
+  $`|\det D(x)|_{\mathbb{A}} = (2^d)^{\sum_i x(i)}`.
+* {forward}`Matrix.GeneralLinearGroup.coe_inv_mul_map_mul_inv_diagGL_twoInf_zpow_apply`: the
+  $`(i, j)` entry of $`y^{-1} Y D(x)^{-1}` is $`2_{\infty}^{-x j}` times the $`i`-th coordinate of
+  $`y^{-1} Y_j`.
+* {forward}`Matrix.GeneralLinearGroup.exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem`:
   reduction theory by dyadic profiles.
-* `Matrix.GeneralLinearGroup.frameLength_prodEquiv_symm_diagGL_sq`: the squared frame length at
-  the adelic matrix with diagonal infinite part `diag d`.
-* `Matrix.GeneralLinearGroup.det_prodEquiv_symm_diagGL`: the determinant of the adelic matrix
-  with infinite part `diag (δ i)_∞` and finite part `a`, for ideles `δ i` with finite part `1`.
+* {forward}`Matrix.GeneralLinearGroup.frameLength_prodEquiv_symm_diagGL_sq`: the squared frame
+  length at the adelic matrix with diagonal infinite part
+  {forward_lean (ns := Matrix.GeneralLinearGroup)}`diag d`.
+* {forward}`Matrix.GeneralLinearGroup.det_prodEquiv_symm_diagGL`: the determinant of the adelic
+  matrix with infinite part $`\operatorname{diag}((\delta i)_{\infty})` and finite part $`a`, for
+  ideles $`\delta i` with finite part $`1`.
 
 ## Attribution
 
-`Matrix.GeneralLinearGroup.frameLength_prodEquiv_symm_diagGL_sq` is adapted from
-`New.Filling.frameLength_mkAdelicGL` in `grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean` of
-grh-lean (https://github.com/lsernau/grh-lean at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
-infinite part is an arbitrary matrix `r v` at each place of a CM field; here it is diagonal, over
-any number field.
+{forward}`Matrix.GeneralLinearGroup.frameLength_prodEquiv_symm_diagGL_sq` is adapted from
+the source's frame-length lemma for adelic matrices in
+[grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean][SiegelLemma] of grh-lean
+(https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC). There the infinite part is an arbitrary matrix $`r(v)` at each place
+of a CM field; here it is diagonal, over any number field.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), 5–30, §§4–5 (reduction theory of adele groups).
-* Ported from `New.Core.exists_mul_twoAtInfinity_pow_mul_eq_toAdele`,
-  `New.Core.isCompact_setOf_le_ideleAbs`, `New.Core.isCompact_setOf_le_ideleAbs_det` and
-  `New.Core.exists_isCompact_profileBases` in `src/Lib/Adelic/Reduction/FiniteVolume.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-  descended from https://github.com/lsernau/grh-lean), stated there for CM fields over the ring
-  `ℂ ^ f × 𝔸_f`. Here they hold for every number field, over `𝔸_K`, with the reduced basis of
-  `Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`.
+* Ported from the source's rank-one Minkowski lemma,
+  its compactness lemma for ideles, its determinant version and
+  its lemma on profile bases in
+  [src/Lib/Adelic/Reduction/FiniteVolume.lean][FiniteVolume] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+  https://github.com/lsernau/grh-lean), stated there for CM fields over the ring
+  $`\mathbb{C}^f \times \mathbb{A}_f`. Here they hold for every number field, over $`\mathbb{A}_K`,
+  with the reduced basis of {name}`Matrix.GeneralLinearGroup.exists_frameLength_le_two_zpow`.
+
+[SiegelLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/SiegelLemma.lean
+[FiniteVolume]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Reduction/FiniteVolume.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -93,10 +109,11 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Minkowski's first theorem in rank one, scaled by a power of `2_∞`.** If an idele `a` and
-`N ∈ ℤ` satisfy `2 ^ r √|disc K| < |a|_𝔸 · (2 ^ [K : ℚ]) ^ N`, where `r` is the number of infinite
-places, then there are `b` in the closed unit adele box and a nonzero `ξ ∈ K` with
-`a · 2_∞ ^ N · b = ξ`. -/
+/-- *Minkowski's first theorem in rank one, scaled by a power of $`2_{\infty}`.* If an idele
+{lean}`a` and $`N \in \mathbb{Z}` satisfy
+$`2^r \sqrt{|\operatorname{disc} K|} < |a|_{\mathbb{A}} \cdot (2^{[K : \mathbb{Q}]})^N`, where $`r`
+is the number of infinite places, then there are $`b` in the closed unit adele box and a nonzero
+$`\xi \in K` with $`a \cdot 2_{\infty}^N \cdot b = \xi`. -/
 theorem exists_mem_closedAdeleBox_mul_twoInf_zpow_mul_eq_algebraMap (a : 𝔸[K]ˣ) {N : ℤ}
     (h : 2 ^ Fintype.card (InfinitePlace K) * √|(discr K : ℝ)| <
       ((ideleNorm a : ℝ≥0) : ℝ) * ((2 : ℝ) ^ finrank ℚ K) ^ N) :
@@ -122,9 +139,9 @@ theorem exists_mem_closedAdeleBox_mul_twoInf_zpow_mul_eq_algebraMap (a : 𝔸[K]
     exact adeleBox_subset_closedAdeleBox 1 h
   · rw [← Units.val_mul, Units.mul_inv_cancel_left]
 
-/-- **Ideles in a compact set of adeles with norm bounded below form a compact set.** For a
-compact set `C` of adeles of a number field and `c > 0`, the ideles `a ∈ C` with `|a|_𝔸 ≥ c` form
-a compact subset of the idele group. -/
+/-- *Ideles in a compact set of adeles with norm bounded below form a compact set.* For a compact
+set {lean}`C` of adeles of a number field and $`c > 0`, the ideles $`a \in C` with
+$`|a|_{\mathbb{A}} \ge c` form a compact subset of the idele group. -/
 theorem isCompact_setOf_mem_and_le_ideleNorm {C : Set 𝔸[K]} (hC : IsCompact C) {c : ℝ}
     (hc : 0 < c) :
     IsCompact {a : 𝔸[K]ˣ | (a : 𝔸[K]) ∈ C ∧ c ≤ ((ideleNorm a : ℝ≥0) : ℝ)} := by
@@ -177,9 +194,10 @@ open TauCeti TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Invertible adelic matrices in a compact set with determinant bounded below form a compact
-set.** For a compact set `M` of `ι × ι` matrices over the adeles of a number field and `c > 0`,
-the invertible matrices `A ∈ M` with `|det A|_𝔸 ≥ c` form a compact subset of `GL_ι(𝔸_K)`. -/
+/-- *Invertible adelic matrices in a compact set with determinant bounded below form a compact set.*
+For a compact set {lean}`M` of $`\iota \times \iota` matrices over the adeles of a number field and
+$`c > 0`, the invertible matrices $`A \in M` with $`|\det A|_{\mathbb{A}} \ge c` form a compact
+subset of $`\operatorname{GL}_{\iota}(\mathbb{A}_K)`. -/
 theorem isCompact_setOf_mem_and_le_ideleNorm_det {M : Set (Matrix ι ι 𝔸[K])} (hM : IsCompact M)
     {c : ℝ} (hc : 0 < c) :
     IsCompact {A : GL ι 𝔸[K] | (A : Matrix ι ι 𝔸[K]) ∈ M ∧
@@ -206,15 +224,16 @@ theorem isCompact_setOf_mem_and_le_ideleNorm_det {M : Set (Matrix ι ι 𝔸[K])
   refine mem_image_of_mem _ (mk_mem_prod hA ?_)
   exact ⟨hdetA, hcA⟩
 
-/-- The dyadic diagonal matrix `D(x) = diag(2_∞ ^ x i)` has determinant of idele norm
-`|det D(x)|_𝔸 = (2 ^ [K : ℚ]) ^ ∑ i, x i`. -/
+/-- The dyadic diagonal matrix $`D(x) = \operatorname{diag}(2_{\infty}^x i)` has determinant of
+idele norm $`|\det D(x)|_{\mathbb{A}} = (2^{[K : \mathbb{Q}]})^{\sum_i x(i)}`. -/
 theorem coe_ideleNorm_det_diagGL_twoInf_zpow (x : ι → ℤ) :
     ((ideleNorm (det (GeneralLinearGroup.diagonal fun i ↦ twoInf K ^ x i)) : ℝ≥0) : ℝ) =
       ((2 : ℝ) ^ finrank ℚ K) ^ ∑ i, x i := by
   rw [det_diagGL, Finset.prod_zpow_eq_zpow_sum, coe_ideleNorm_twoInf_zpow]
 
-/-- The `(i, j)` entry of `y⁻¹ Y D(x)⁻¹`, for `D(x) = diag(2_∞ ^ x i)`, is the `i`-th coordinate
-of `y⁻¹` applied to the column `Y_j`, multiplied by `2_∞ ^ (-x j)`. -/
+/-- The $`(i, j)` entry of $`y^{-1} Y D(x)^{-1}`, for $`D(x) = \operatorname{diag}(2_{\infty}^x i)`,
+is the {lean}`i`-th coordinate of $`y^{-1}` applied to the column $`Y_j`, multiplied by
+$`2_{\infty}^{-x j}`. -/
 theorem coe_inv_mul_map_mul_inv_diagGL_twoInf_zpow_apply (y : GL ι 𝔸[K]) (Y : GL ι K)
     (x : ι → ℤ) (i j : ι) :
     ((y⁻¹ * map (algebraMap K 𝔸[K]) Y * (GeneralLinearGroup.diagonal fun i ↦ twoInf K ^ x i)⁻¹ :
@@ -237,11 +256,13 @@ theorem coe_inv_mul_map_mul_inv_diagGL_twoInf_zpow_apply (y : GL ι 𝔸[K]) (Y 
   -- the right diagonal factor scales column `j`
   rw [Units.val_mul, hD, mul_diagonal, hmul, mul_comm]
 
-/-- **Reduction theory for `GL_n` over the adeles, by dyadic profiles.** For a number field `K`
-and a finite type `ι`, there are a compact set `M ⊆ GL_ι(𝔸_K)` and an integer `c` such that every
-`y ∈ GL_ι(𝔸_K)` has a profile `x ∈ ℤ^ι` and a rational basis `Y ∈ GL_ι(K)` with
-`y⁻¹ Y D(x)⁻¹ ∈ M`, where `D(x)` is the diagonal matrix with entries `2_∞ ^ x i`; moreover
-`∑ i, x i ≤ c` whenever `|det y|_𝔸 ≥ 1`. -/
+/-- *Reduction theory for $`\operatorname{GL}_n` over the adeles, by dyadic profiles.* For a number
+field {lean}`K` and a finite type {lean}`ι`, there are a compact set
+$`M \subseteq \operatorname{GL}_{\iota}(\mathbb{A}_K)` and an integer $`c` such that every
+$`y \in \operatorname{GL}_{\iota}(\mathbb{A}_K)` has a profile $`x \in \mathbb{Z}^{\iota}` and a
+rational basis $`Y \in \operatorname{GL}_{\iota}(K)` with $`y^{-1} Y D(x)^{-1} \in M`, where $`D(x)`
+is the diagonal matrix with entries $`2_{\infty}^x i`; moreover $`\sum_i x(i) \le c` whenever
+$`|\det y|_{\mathbb{A}} \ge 1`. -/
 theorem exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem :
     ∃ (M : Set (GL ι 𝔸[K])) (c : ℤ), IsCompact M ∧
       ∀ y : GL ι 𝔸[K], ∃ (x : ι → ℤ) (Y : GL ι K),
@@ -287,8 +308,9 @@ theorem exists_isCompact_forall_exists_inv_mul_map_mul_inv_diagGL_mem :
       exact hvol.trans' (le_mul_of_one_le_left (by positivity) h1)
     exact (Int.zpow_le_iff_le_log (Nat.one_lt_two_pow finrank_pos.ne') hC).1 h2
 
-/-- At the adelic matrix with infinite part `diag d` and finite part `a`, the squared length of
-`c ∈ K^ι` is `∑ i, ∑ w, w (c i) ^ 2 / ‖(d i) w‖ ^ 2`. -/
+/-- At the adelic matrix with infinite part {forward_lean}`diag d` and finite part {lean}`a`, the
+squared length of $`c \in K^{\iota}` is
+{lean}`∑ i, ∑ w : InfinitePlace K, w (c i) ^ 2 / ‖(d i : InfiniteAdeleRing K) w‖ ^ 2`. -/
 theorem frameLength_prodEquiv_symm_diagGL_sq (d : ι → (InfiniteAdeleRing K)ˣ) (a : GL ι 𝔸ᶠ[K])
     (c : ι → K) :
     GeneralLinearGroup.frameLength
@@ -317,8 +339,9 @@ theorem frameLength_prodEquiv_symm_diagGL_sq (d : ι → (InfiniteAdeleRing K)ˣ
     norm_div, div_pow]
   exact congrArg (· ^ 2 / _) (AbsoluteValue.Completion.norm_coe _)
 
-/-- The determinant of the adelic matrix with infinite part `diag (δ i)_∞` and finite part `a`,
-for ideles `δ i` with finite part `1`, is `∏ i, δ i` times `det a`. -/
+/-- The determinant of the adelic matrix with infinite part
+$`\operatorname{diag}((\delta i)_{\infty})` and finite part {lean}`a`, for ideles $`\delta i` with
+finite part $`1`, is {lean}`∏ i, δ i` times {lean}`det a`. -/
 theorem det_prodEquiv_symm_diagGL (δ : ι → IdeleGroup (𝓞 K) K)
     (hδ : ∀ i, (δ i : 𝔸[K]).2 = 1) (a : GL ι 𝔸ᶠ[K]) :
     GeneralLinearGroup.det ((GeneralLinearGroup.prodEquiv ι _ _).symm

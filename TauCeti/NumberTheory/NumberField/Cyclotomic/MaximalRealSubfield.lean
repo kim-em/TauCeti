@@ -18,75 +18,91 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.IntermediateField.ScalarTower
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.MaximalRealSubfield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal real subfield of a cyclotomic field
 
-Let `K` be the `n`-th cyclotomic field over `ℚ`. Under Mathlib's identification
-`IsCyclotomicExtension.Rat.galEquivZMod` of `Gal(K/ℚ)` with `(ℤ/nℤ)ˣ`, the class `-1` is the
-automorphism `ζ ↦ ζ⁻¹`, and every complex embedding of `K` turns it into complex conjugation.
-Its fixed field is therefore the maximal real subfield `K⁺`. (That an element of `K` lies in `K⁺`
-as soon as it is real under one complex embedding holds for every abelian extension of `ℚ`:
-`IsAbelianGalois.mem_maximalRealSubfield_iff_star_eq`.)
+Let $`K` be the $`n`-th cyclotomic field over $`\mathbb{Q}`. Under Mathlib's identification
+{name}`IsCyclotomicExtension.Rat.galEquivZMod` of $`\operatorname{Gal}(K/\mathbb{Q})` with
+$`(\mathbb{Z}/n\mathbb{Z})^\times`, the class $`-1` is the automorphism $`\zeta \mapsto \zeta^{-1}`,
+and every complex embedding of $`K` turns it into complex conjugation. Its fixed field is therefore
+the maximal real subfield $`K^+`. (That an element of $`K` lies in $`K^+` as soon as it is real
+under one complex embedding holds for every abelian extension of $`\mathbb{Q}`:
+{name}`IsAbelianGalois.mem_maximalRealSubfield_iff_star_eq`.)
 
-Under the correspondence `IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` between
-intermediate fields of `K / ℚ` and groups of Dirichlet characters of level `n`, the maximal real
-subfield corresponds to the even characters: a character is trivial on the fixing subgroup
-`{1, τ}` of `K⁺` exactly when `χ (-1) = 1`. This is the classical description of `K⁺` as the
-field cut out by the even characters.
+Under the correspondence {name}`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar`
+between intermediate fields of $`K / \mathbb{Q}` and groups of Dirichlet characters of level $`n`,
+the maximal real subfield corresponds to the even characters: a character is trivial on the fixing
+subgroup $`\{1, \tau\}` of $`K^+` exactly when $`\chi (-1) = 1`. This is the classical description
+of $`K^+` as the field cut out by the even characters.
 
-The field `ℚ(ζ + ζ⁻¹)` is the fixed field of `ζ ↦ ζ⁻¹` for any primitive `n`-th root of unity
-`ζ`: an automorphism fixing `ζ + ζ⁻¹` sends `ζ` to a root of `X² - (ζ + ζ⁻¹) X + 1`, that is to
-`ζ` or `ζ⁻¹`. The extension `K / K⁺` has degree `2` for `n > 2` and degree `1` for `n ≤ 2`, where
-`K = ℚ`. Accordingly the relative norm from `K` to `K⁺` sends `x` to `x` times its image under
-`ζ ↦ ζ⁻¹` for `n > 2`, and is the identity for `n ≤ 2`. These are the norms that turn the
-cyclotomic numbers of `K` into the real cyclotomic numbers of `K⁺`.
+The field $`\mathbb{Q}(\zeta + \zeta^{-1})` is the fixed field of $`\zeta \mapsto \zeta^{-1}` for
+any primitive $`n`-th root of unity $`\zeta`: an automorphism fixing $`\zeta + \zeta^{-1}` sends
+$`\zeta` to a root of $`X^2 - (\zeta + \zeta^{-1}) X + 1`, that is to $`\zeta` or $`\zeta^{-1}`. The
+extension $`K / K^+` has degree $`2` for $`n > 2` and degree $`1` for $`n \le 2`, where
+$`K = \mathbb{Q}`. Accordingly the relative norm from $`K` to $`K^+` sends $`x` to $`x` times its
+image under $`\zeta \mapsto \zeta^{-1}` for $`n > 2`, and is the identity for $`n \le 2`. These are
+the norms that turn the cyclotomic numbers of $`K` into the real cyclotomic numbers of $`K^+`.
 
-More generally, let `k` be a totally real field and `K = k(μₙ)`. For every primitive `n`-th root
-of unity `ζ`, the maximal real subfield of `K` is `k(ζ + ζ⁻¹)`, and for `n > 2` the field `K` is a
-CM field, quadratic over `k(ζ + ζ⁻¹)`. The image of `k` and `ζ + ζ⁻¹` are real under every complex
-embedding, so `k(ζ + ζ⁻¹) ⊆ K⁺`. Since `ζ` is a root of `X² - (ζ + ζ⁻¹) X + 1` and generates `K`,
-the degree of `K` over `k(ζ + ζ⁻¹)` is at most `2`, with equality for `n > 2` because `ζ` is not
-real unless `ζ = ±1`. For `n > 2` the field `K` is also totally complex, so Mathlib's
-`NumberField.CMExtension.eq_maximalRealSubfield` identifies `k(ζ + ζ⁻¹)` with `K⁺`, and
-`NumberField.IsCMField.ofCMExtension` shows that `K` is CM. For `n ≤ 2`, `ζ = ±1` and
-`k(ζ + ζ⁻¹) = K`.
-Consequently every root of unity of order `m > 2` in `K` generates `K` over `k(ζ + ζ⁻¹)`; in
-particular, so do the `ℓ`-th roots of unity for an odd prime `ℓ` dividing `n`.
+More generally, let $`k` be a totally real field and $`K = k(\mu_n)`. For every primitive $`n`-th
+root of unity $`\zeta`, the maximal real subfield of $`K` is $`k(\zeta + \zeta^{-1})`, and for
+$`n > 2` the field $`K` is a CM field, quadratic over $`k(\zeta + \zeta^{-1})`. The image of $`k`
+and $`\zeta + \zeta^{-1}` are real under every complex embedding, so
+$`k(\zeta + \zeta^{-1}) \subseteq K^+`. Since $`\zeta` is a root of
+$`X^2 - (\zeta + \zeta^{-1}) X + 1` and generates $`K`, the degree of $`K` over
+$`k(\zeta + \zeta^{-1})` is at most $`2`, with equality for $`n > 2` because $`\zeta` is not real
+unless $`\zeta = \pm1`. For $`n > 2` the field $`K` is also totally complex, so Mathlib's
+{name}`NumberField.CMExtension.eq_maximalRealSubfield` identifies $`k(\zeta + \zeta^{-1})` with
+$`K^+`, and {name}`NumberField.IsCMField.ofCMExtension` shows that $`K` is CM. For $`n \le 2`,
+$`\zeta = \pm1` and $`k(\zeta + \zeta^{-1}) = K`. Consequently every root of unity of order $`m > 2`
+in $`K` generates $`K` over $`k(\zeta + \zeta^{-1})`; in particular, so do the $`\mathcal{l}`-th
+roots of unity for an odd prime $`\mathcal{l}` dividing $`n`.
 
 ## Main results
 
-Except for the `IsPrimitiveRoot` lemmas and `IsCyclotomicExtension.isCMField`, all results are in
-the namespace `TauCeti.IsCyclotomicExtension.Rat`.
+Except for the {name}`IsPrimitiveRoot` lemmas and {forward}`IsCyclotomicExtension.isCMField`, all
+results are in the namespace TauCeti.IsCyclotomicExtension.Rat.
 
-* `complexEmbedding_galEquivZMod_symm_neg_one_apply`: the automorphism attached to `-1` is
-  complex conjugation under every complex embedding.
-* `galEquivZMod_symm_neg_one_apply_eq_self_iff`: its fixed points are the maximal real subfield.
-* `IsPrimitiveRoot.adjoin_add_inv_eq_fixedField`: `ℚ(ζ + ζ⁻¹)` is the fixed field of `ζ ↦ ζ⁻¹`.
-* `maximalRealSubfield_eq_top_iff` and `finrank_maximalRealSubfield`: `K⁺ = K` exactly when
-  `n ≤ 2`, and `[K : K⁺]` is `2` for `n > 2` and `1` otherwise.
-* `algebraMap_norm_maximalRealSubfield_of_two_lt` and
-  `algebraMap_norm_maximalRealSubfield_of_le_two`: the relative norm from `K` to `K⁺`.
-* `toSubfield_intermediateFieldEquivSubgroupChar_symm_evenSubgroup`: the even characters cut out
-  the maximal real subfield.
-* `finrank_rat_maximalRealSubfield`: for `n > 2` the maximal real subfield has degree `φ(n) / 2`
-  over `ℚ`.
-* `finrank_rat_maximalRealSubfield_two_pow`: at level `2 ^ (k + 2)` the maximal real subfield
-  has degree `2 ^ k` over `ℚ`.
-* `IsPrimitiveRoot.finrank_adjoin_add_inv_rat`: for a primitive root of unity `ζ` of order
-  `m > 2` in any field of characteristic zero, `ℚ(ζ + ζ⁻¹)` has degree `φ(m) / 2` over `ℚ`.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.complexEmbedding_galEquivZMod_symm_neg_one_apply)}`complexEmbedding_galEquivZMod_symm_neg_one_apply`:
+  the automorphism attached to $`-1` is complex conjugation under every complex embedding.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.galEquivZMod_symm_neg_one_apply_eq_self_iff)}`galEquivZMod_symm_neg_one_apply_eq_self_iff`:
+  its fixed points are the maximal real subfield.
+* {forward}`IsPrimitiveRoot.adjoin_add_inv_eq_fixedField`: $`\mathbb{Q}(\zeta + \zeta^{-1})` is the
+  fixed field of $`\zeta \mapsto \zeta^{-1}`.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.maximalRealSubfield_eq_top_iff)}`maximalRealSubfield_eq_top_iff`
+  and
+  {forward (full := TauCeti.IsCyclotomicExtension.Rat.finrank_maximalRealSubfield)}`finrank_maximalRealSubfield`:
+  $`K^+ = K` exactly when $`n \le 2`, and $`[K : K^+]` is $`2` for $`n > 2` and $`1` otherwise.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.algebraMap_norm_maximalRealSubfield_of_two_lt)}`algebraMap_norm_maximalRealSubfield_of_two_lt`
+  and
+  {forward (full := TauCeti.IsCyclotomicExtension.Rat.algebraMap_norm_maximalRealSubfield_of_le_two)}`algebraMap_norm_maximalRealSubfield_of_le_two`:
+  the relative norm from $`K` to $`K^+`.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.toSubfield_intermediateFieldEquivSubgroupChar_symm_evenSubgroup)}`toSubfield_intermediateFieldEquivSubgroupChar_symm_evenSubgroup`:
+  the even characters cut out the maximal real subfield.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.finrank_rat_maximalRealSubfield)}`finrank_rat_maximalRealSubfield`:
+  for $`n > 2` the maximal real subfield has degree $`\varphi(n) / 2` over $`\mathbb{Q}`.
+* {forward (full := TauCeti.IsCyclotomicExtension.Rat.finrank_rat_maximalRealSubfield_two_pow)}`finrank_rat_maximalRealSubfield_two_pow`:
+  at level $`2^{k + 2}` the maximal real subfield has degree $`2^k` over $`\mathbb{Q}`.
+* {forward}`IsPrimitiveRoot.finrank_adjoin_add_inv_rat`: for a primitive root of unity $`\zeta` of
+  order $`m > 2` in any field of characteristic zero, $`\mathbb{Q}(\zeta + \zeta^{-1})` has degree
+  $`\varphi(m) / 2` over $`\mathbb{Q}`.
 
-Over a totally real base `k`, for `K = k(μₙ)` and a primitive `n`-th root of unity `ζ`:
+Over a totally real base $`k`, for $`K = k(\mu_n)` and a primitive $`n`-th root of unity $`\zeta`:
 
-* `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`: `K⁺ = k(ζ + ζ⁻¹)`.
-* `IsPrimitiveRoot.finrank_adjoin_add_inv_eq_two`: for `n > 2`, `[K : k(ζ + ζ⁻¹)] = 2`.
-* `IsCyclotomicExtension.isCMField`: for `n > 2`, `K` is a CM field.
-* `IsPrimitiveRoot.adjoin_adjoin_add_inv_eq_top`: every root of unity of order `m > 2` in `K`
-  generates `K` over `k(ζ + ζ⁻¹)`.
+* {forward}`IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`:
+  $`K^+ = k(\zeta + \zeta^{-1})`.
+* {forward}`IsPrimitiveRoot.finrank_adjoin_add_inv_eq_two`: for $`n > 2`,
+  $`[K : k(\zeta + \zeta^{-1})] = 2`.
+* {forward}`IsCyclotomicExtension.isCMField`: for $`n > 2`, $`K` is a CM field.
+* {forward}`IsPrimitiveRoot.adjoin_adjoin_add_inv_eq_top`: every root of unity of order $`m > 2` in
+  $`K` generates $`K` over $`k(\zeta + \zeta^{-1})`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 3.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 3.
 -/
 
 public section
@@ -101,7 +117,8 @@ open TauCeti.DirichletCharacter
 variable (n : ℕ) [NeZero n] {K : Type*} [Field K] [NumberField K]
   [_root_.IsCyclotomicExtension {n} ℚ K]
 
-/-- The automorphism of `ℚ(ζₙ)` attached to `-1` inverts every `n`-th root of unity. -/
+/-- The automorphism of $`\mathbb{Q}(\zeta_n)` attached to $`-1` inverts every {lean}`n`-th root of
+unity. -/
 theorem galEquivZMod_symm_neg_one_apply_of_pow_eq_one {x : K} (hx : x ^ n = 1) :
     (galEquivZMod n K).symm (-1) x = x⁻¹ := by
   rw [galEquivZMod_apply_of_pow_eq n K _ hx, MulEquiv.apply_symm_apply]
@@ -111,8 +128,9 @@ theorem galEquivZMod_symm_neg_one_apply_of_pow_eq_one {x : K} (hx : x ^ n = 1) :
       neg_add_cancel])
   exact eq_inv_of_mul_eq_one_left (by rw [← pow_succ, hm, pow_mul, hx, one_pow])
 
-/-- **The automorphism of `ℚ(ζₙ)` attached to `-1` is complex conjugation.** Under every complex
-embedding `φ`, the automorphism `ζ ↦ ζ⁻¹` corresponds to complex conjugation. -/
+/-- *The automorphism of $`\mathbb{Q}(\zeta_n)` attached to $`-1` is complex conjugation.* Under
+every complex embedding {lean}`φ`, the automorphism $`\zeta \mapsto \zeta^{-1}` corresponds to
+complex conjugation. -/
 theorem complexEmbedding_galEquivZMod_symm_neg_one_apply (φ : K →+* ℂ) (x : K) :
     φ ((galEquivZMod n K).symm (-1) x) = conj (φ x) := by
   set τ := (galEquivZMod n K).symm (-1)
@@ -129,8 +147,9 @@ theorem complexEmbedding_galEquivZMod_symm_neg_one_apply (φ : K →+* ℂ) (x :
       Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one hz (NeZero.ne n))]
   simpa using congr($hext x)
 
-/-- **The fixed field of `ζ ↦ ζ⁻¹` is the maximal real subfield.** An element of `ℚ(ζₙ)` is fixed
-by the automorphism attached to `-1` exactly when it is real under every complex embedding. -/
+/-- *The fixed field of $`\zeta \mapsto \zeta^{-1}` is the maximal real subfield.* An element of
+$`\mathbb{Q}(\zeta_n)` is fixed by the automorphism attached to $`-1` exactly when it is real under
+every complex embedding. -/
 theorem galEquivZMod_symm_neg_one_apply_eq_self_iff (x : K) :
     (galEquivZMod n K).symm (-1) x = x ↔ x ∈ maximalRealSubfield K := by
   let φ : K →+* ℂ := Classical.choice inferInstance
@@ -141,8 +160,8 @@ theorem galEquivZMod_symm_neg_one_apply_eq_self_iff (x : K) :
 
 variable (K)
 
-/-- The fixed field of the cyclic subgroup generated by `ζ ↦ ζ⁻¹` is the maximal real
-subfield of the cyclotomic field. -/
+/-- The fixed field of the cyclic subgroup generated by $`\zeta \mapsto \zeta^{-1}` is the maximal
+real subfield of the cyclotomic field. -/
 theorem toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one :
     (fixedField (Subgroup.zpowers ((galEquivZMod n K).symm (-1)))).toSubfield =
       maximalRealSubfield K := by
@@ -150,14 +169,15 @@ theorem toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one :
   rw [mem_toSubfield, mem_fixedField_zpowers_iff,
     galEquivZMod_symm_neg_one_apply_eq_self_iff]
 
-/-- The automorphism `ζ ↦ ζ⁻¹` of `ℚ(ζₙ)` is trivial exactly when `n ≤ 2`. -/
+/-- The automorphism $`\zeta \mapsto \zeta^{-1}` of $`\mathbb{Q}(\zeta_n)` is trivial exactly when
+$`n \le 2`. -/
 theorem galEquivZMod_symm_neg_one_eq_one_iff : (galEquivZMod n K).symm (-1) = 1 ↔ n ≤ 2 := by
   rw [MulEquiv.symm_apply_eq, map_one, Units.ext_iff, Units.val_neg, Units.val_one,
     ZMod.neg_one_eq_one_iff]
   have := NeZero.ne n
   omega
 
-/-- **`ℚ(ζₙ)` is its own maximal real subfield exactly when `n ≤ 2`.** -/
+/-- *$`\mathbb{Q}(\zeta_n)` is its own maximal real subfield exactly when $`n \le 2`.* -/
 theorem maximalRealSubfield_eq_top_iff : maximalRealSubfield K = ⊤ ↔ n ≤ 2 := by
   rw [← galEquivZMod_symm_neg_one_eq_one_iff n (K := K), eq_top_iff]
   refine ⟨fun h ↦ AlgEquiv.ext fun x ↦ ?_, fun h x _ ↦ ?_⟩
@@ -165,20 +185,22 @@ theorem maximalRealSubfield_eq_top_iff : maximalRealSubfield K = ⊤ ↔ n ≤ 2
   · rw [← galEquivZMod_symm_neg_one_apply_eq_self_iff n, h, AlgEquiv.one_apply]
 
 variable {K} in
-/-- For `n ≤ 2` every element of `ℚ(ζₙ) = ℚ` lies in its maximal real subfield. -/
+/-- For $`n \le 2` every element of $`\mathbb{Q}(\zeta_n) = \mathbb{Q}` lies in its maximal real
+subfield. -/
 theorem mem_maximalRealSubfield_of_le_two (hn : n ≤ 2) (x : K) : x ∈ maximalRealSubfield K := by
   rw [(maximalRealSubfield_eq_top_iff n K).2 hn]
   trivial
 
-/-- For `n ≤ 2` the extension of `ℚ(ζₙ) = ℚ` over its maximal real subfield is trivial. -/
+/-- For $`n \le 2` the extension of $`\mathbb{Q}(\zeta_n) = \mathbb{Q}` over its maximal real
+subfield is trivial. -/
 theorem finrank_maximalRealSubfield_of_le_two (hn : n ≤ 2) :
     Module.finrank (maximalRealSubfield K) K = 1 := by
   refine (finrank_eq_one_iff_of_ne_zero' (1 : K) one_ne_zero).2 fun y ↦
     ⟨⟨y, mem_maximalRealSubfield_of_le_two n hn y⟩, ?_⟩
   simp [Algebra.smul_def, Subfield.algebraMap_ofSubfield]
 
-/-- **The degree of `ℚ(ζₙ)` over its maximal real subfield** is `2` for `n > 2` and `1` for
-`n ≤ 2`. -/
+/-- *The degree of $`\mathbb{Q}(\zeta_n)` over its maximal real subfield* is $`2` for $`n > 2` and
+$`1` for $`n \le 2`. -/
 theorem finrank_maximalRealSubfield :
     Module.finrank (maximalRealSubfield K) K = if 2 < n then 2 else 1 := by
   split_ifs with hn
@@ -186,8 +208,8 @@ theorem finrank_maximalRealSubfield :
     exact Algebra.IsQuadraticExtension.finrank_eq_two _ _
   · exact finrank_maximalRealSubfield_of_le_two n K (not_lt.1 hn)
 
-/-- On a CM cyclotomic field, Mathlib's `IsCMField.complexConj` is the automorphism attached to
-`-1`. -/
+/-- On a CM cyclotomic field, Mathlib's {name}`IsCMField.complexConj` is the automorphism attached
+to $`-1`. -/
 theorem restrictScalars_complexConj [IsCMField K] :
     (IsCMField.complexConj K).restrictScalars ℚ = (galEquivZMod n K).symm (-1) := by
   let φ : K →+* ℂ := Classical.choice inferInstance
@@ -196,7 +218,7 @@ theorem restrictScalars_complexConj [IsCMField K] :
   rw [AlgEquiv.restrictScalars_apply, IsCMField.complexEmbedding_complexConj,
     complexEmbedding_galEquivZMod_symm_neg_one_apply]
 
-/-- The cyclotomic automorphism attached to `-1` restricts to complex conjugation on a CM
+/-- The cyclotomic automorphism attached to $`-1` restricts to complex conjugation on a CM
 subfield. -/
 theorem restrictNormal_galEquivZMod_symm_neg_one (E : IntermediateField ℚ K)
     [Normal ℚ E] [IsCMField E] :
@@ -210,8 +232,9 @@ theorem restrictNormal_galEquivZMod_symm_neg_one (E : IntermediateField ℚ K)
     (IsCMField.complexEmbedding_complexConj E (φ.comp (algebraMap E K)) x).symm
 
 variable {K} in
-/-- **The norm to the maximal real subfield for `n > 2`.** The relative norm from `ℚ(ζₙ)` to its
-maximal real subfield sends `x` to `x` times its image under `ζ ↦ ζ⁻¹`. -/
+/-- *The norm to the maximal real subfield for $`n > 2`.* The relative norm from
+$`\mathbb{Q}(\zeta_n)` to its maximal real subfield sends {lean}`x` to {lean}`x` times its image
+under $`\zeta \mapsto \zeta^{-1}`. -/
 theorem algebraMap_norm_maximalRealSubfield_of_two_lt (hn : 2 < n) (x : K) :
     algebraMap (maximalRealSubfield K) K (Algebra.norm (maximalRealSubfield K) x) =
       x * (galEquivZMod n K).symm (-1) x := by
@@ -220,8 +243,8 @@ theorem algebraMap_norm_maximalRealSubfield_of_two_lt (hn : 2 < n) (x : K) :
     AlgEquiv.restrictScalars_apply]
 
 variable {K} in
-/-- **The norm to the maximal real subfield for `n ≤ 2`.** Then `ℚ(ζₙ)` is its own maximal real
-subfield and the relative norm is the identity. -/
+/-- *The norm to the maximal real subfield for $`n \le 2`.* Then $`\mathbb{Q}(\zeta_n)` is its own
+maximal real subfield and the relative norm is the identity. -/
 theorem algebraMap_norm_maximalRealSubfield_of_le_two (hn : n ≤ 2) (x : K) :
     algebraMap (maximalRealSubfield K) K (Algebra.norm (maximalRealSubfield K) x) = x := by
   have hx' : algebraMap (maximalRealSubfield K) K ⟨x, mem_maximalRealSubfield_of_le_two n hn x⟩ =
@@ -229,9 +252,9 @@ theorem algebraMap_norm_maximalRealSubfield_of_le_two (hn : n ≤ 2) (x : K) :
     simp [Subfield.algebraMap_ofSubfield]
   rw [← hx', Algebra.norm_algebraMap, finrank_maximalRealSubfield_of_le_two n K hn, pow_one]
 
-/-- **The degree of the maximal real subfield.** For `n > 2`, the maximal real subfield of the
-`n`-th cyclotomic field has degree `φ(n) / 2` over `ℚ`, since the cyclotomic field is quadratic
-over it. -/
+/-- *The degree of the maximal real subfield.* For $`n > 2`, the maximal real subfield of the
+{lean}`n`-th cyclotomic field has degree $`\varphi(n) / 2` over $`\mathbb{Q}`, since the cyclotomic
+field is quadratic over it. -/
 theorem finrank_rat_maximalRealSubfield (hn : 2 < n) :
     Module.finrank ℚ (maximalRealSubfield K) = n.totient / 2 := by
   have h := Module.finrank_mul_finrank ℚ (maximalRealSubfield K) K
@@ -240,8 +263,8 @@ theorem finrank_rat_maximalRealSubfield (hn : 2 < n) :
     at h
   omega
 
-/-- **The degree of a dyadic maximal real subfield.** The maximal real subfield of the
-`2 ^ (k + 2)`-th cyclotomic field has degree `2 ^ k` over `ℚ`. -/
+/-- *The degree of a dyadic maximal real subfield.* The maximal real subfield of the
+$`2^{k + 2}`-th cyclotomic field has degree $`2^k` over $`\mathbb{Q}`. -/
 theorem finrank_rat_maximalRealSubfield_two_pow (k : ℕ) (F : Type*) [Field F] [NumberField F]
     [_root_.IsCyclotomicExtension {2 ^ (k + 2)} ℚ F] :
     Module.finrank ℚ (maximalRealSubfield F) = 2 ^ k := by
@@ -267,9 +290,10 @@ theorem mem_intermediateFieldEquivSubgroupChar_fixedField_zpowers_iff
   simp_rw [hker]
   exact Subgroup.zpowers_le
 
-/-- **The even characters cut out the maximal real subfield.** Under the correspondence between
-intermediate fields of `ℚ(ζₙ) / ℚ` and groups of Dirichlet characters of level `n`, the group of
-even characters corresponds to the maximal real subfield of `ℚ(ζₙ)`. -/
+/-- *The even characters cut out the maximal real subfield.* Under the correspondence between
+intermediate fields of $`\mathbb{Q}(\zeta_n) / \mathbb{Q}` and groups of Dirichlet characters of
+level {lean}`n`, the group of even characters corresponds to the maximal real subfield of
+$`\mathbb{Q}(\zeta_n)`. -/
 theorem toSubfield_intermediateFieldEquivSubgroupChar_symm_evenSubgroup :
     ((intermediateFieldEquivSubgroupChar n K R).symm (evenSubgroup R n)).toSubfield =
       maximalRealSubfield K := by
@@ -311,9 +335,9 @@ open TauCeti.IsCyclotomicExtension.Rat
 variable {n : ℕ} [NeZero n] {K : Type*} [Field K] [NumberField K]
   [_root_.IsCyclotomicExtension {n} ℚ K] {ζ : K}
 
-/-- **`ζ + ζ⁻¹` generates the fixed field of `ζ ↦ ζ⁻¹`.** For a primitive `n`-th root of unity
-`ζ` in `ℚ(ζₙ)`, the field `ℚ(ζ + ζ⁻¹)` is the fixed field of the automorphism attached to
-`-1`. -/
+/-- *$`\zeta + \zeta^{-1}` generates the fixed field of $`\zeta \mapsto \zeta^{-1}`.* For a
+primitive {lean}`n`-th root of unity {lean}`ζ` in $`\mathbb{Q}(\zeta_n)`, the field
+$`\mathbb{Q}(\zeta + \zeta^{-1})` is the fixed field of the automorphism attached to $`-1`. -/
 theorem adjoin_add_inv_eq_fixedField (hζ : IsPrimitiveRoot ζ n) :
     ℚ⟮ζ + ζ⁻¹⟯ = fixedField (Subgroup.zpowers ((galEquivZMod n K).symm (-1))) := by
   set τ := (galEquivZMod n K).symm (-1)
@@ -350,7 +374,8 @@ open Module
 variable {n : ℕ} {k K : Type*} [Field k] [Field K] [Algebra k K]
   [_root_.IsCyclotomicExtension {n} k K] {ζ : K}
 
-/-- If `k(ζ + ζ⁻¹)` contains the generator `ζ` of `K = k(μₙ)`, it is all of `K`. -/
+/-- If $`k(\zeta + \zeta^{-1})` contains the generator {lean}`ζ` of $`K = k(\mu_n)`, it is all of
+{lean}`K`. -/
 private theorem adjoin_add_inv_eq_top_of_mem [NeZero n] (hζ : IsPrimitiveRoot ζ n)
     (h : ζ ∈ k⟮ζ + ζ⁻¹⟯) : k⟮ζ + ζ⁻¹⟯ = ⊤ := by
   rw [eq_top_iff, ← adjoin_eq_top_of_algebra _ _
@@ -361,7 +386,8 @@ variable [NumberField K]
 
 variable [IsTotallyReal k]
 
-/-- **`k(ζₙ)` is quadratic over `k(ζ + ζ⁻¹)`** for `n > 2`, over a totally real base `k`. -/
+/-- *$`k(\zeta_n)` is quadratic over $`k(\zeta + \zeta^{-1})`* for $`n > 2`, over a totally real
+base {lean}`k`. -/
 theorem finrank_adjoin_add_inv_eq_two (hn : 2 < n) (hζ : IsPrimitiveRoot ζ n) :
     finrank k⟮ζ + ζ⁻¹⟯ K = 2 := by
   have : NeZero n := ⟨by omega⟩
@@ -371,8 +397,9 @@ theorem finrank_adjoin_add_inv_eq_two (hn : 2 < n) (hζ : IsPrimitiveRoot ζ n) 
     (toSubfield_adjoin_add_inv_le_maximalRealSubfield (NeZero.ne n) hζ.pow_eq_one
       ((mem_toSubfield _ _).2 h))
 
-/-- For `n > 2`, `K = k(ζₙ)` is a CM extension of `k(ζ + ζ⁻¹)`: `K` is totally complex, and
-`k(ζ + ζ⁻¹)` is a totally real subfield over which `K` is quadratic. -/
+/-- For $`n > 2`, $`K = k(\zeta_n)` is a CM extension of $`k(\zeta + \zeta^{-1})`: {lean}`K` is
+totally complex, and $`k(\zeta + \zeta^{-1})` is a totally real subfield over which {lean}`K` is
+quadratic. -/
 private theorem isCMExtension_adjoin_add_inv (hn : 2 < n) (hζ : IsPrimitiveRoot ζ n) :
     IsTotallyComplex K ∧ IsTotallyReal k⟮ζ + ζ⁻¹⟯.toSubfield ∧
       Algebra.IsQuadraticExtension k⟮ζ + ζ⁻¹⟯.toSubfield K :=
@@ -381,8 +408,8 @@ private theorem isCMExtension_adjoin_add_inv (hn : 2 < n) (hζ : IsPrimitiveRoot
       (toSubfield_adjoin_add_inv_le_maximalRealSubfield (by omega) hζ.pow_eq_one),
     ⟨finrank_adjoin_add_inv_eq_two hn hζ⟩⟩
 
-/-- **The maximal real subfield of `k(ζₙ)` is `k(ζ + ζ⁻¹)`** over a totally real base `k`, for
-every primitive `n`-th root of unity `ζ`. -/
+/-- *The maximal real subfield of $`k(\zeta_n)` is $`k(\zeta + \zeta^{-1})`* over a totally real
+base {lean}`k`, for every primitive {lean}`n`-th root of unity {lean}`ζ`. -/
 theorem toSubfield_adjoin_add_inv_eq_maximalRealSubfield [NeZero n] (hζ : IsPrimitiveRoot ζ n) :
     k⟮ζ + ζ⁻¹⟯.toSubfield = maximalRealSubfield K := by
   by_cases hn : 2 < n
@@ -400,8 +427,8 @@ theorem toSubfield_adjoin_add_inv_eq_maximalRealSubfield [NeZero n] (hζ : IsPri
   · rw [hζ.eq_neg_one_of_two_right]
     exact neg_mem (one_mem _)
 
-/-- The subfield generated over `ℚ` by the sum of a primitive root of unity of order
-`m > 2` and its inverse has degree `φ(m)/2`, even in a larger ambient field. -/
+/-- The subfield generated over $`\mathbb{Q}` by the sum of a primitive root of unity of order
+$`m > 2` and its inverse has degree $`\varphi(m)/2`, even in a larger ambient field. -/
 theorem finrank_adjoin_add_inv_rat {L : Type*} [Field L] [CharZero L] {m : ℕ} {ζ : L}
     (hζ : IsPrimitiveRoot ζ m) (hm : 2 < m) :
     Module.finrank ℚ ℚ⟮ζ + ζ⁻¹⟯ = m.totient / 2 := by
@@ -421,9 +448,10 @@ theorem finrank_adjoin_add_inv_rat {L : Type*} [Field L] [CharZero L] {m : ℕ} 
 
 variable (k K) in
 include k in
-/-- **Cyclotomic extensions of totally real fields are CM.** For a totally real field `k` and
-`n > 2`, the cyclotomic extension `k(μₙ)` is a CM field; its maximal real subfield is
-`k(ζ + ζ⁻¹)` by `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`. -/
+/-- *Cyclotomic extensions of totally real fields are CM.* For a totally real field {lean}`k` and
+$`n > 2`, the cyclotomic extension $`k(\mu_n)` is a CM field; its maximal real subfield is
+$`k(\zeta + \zeta^{-1})` by
+{name}`IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`. -/
 theorem _root_.IsCyclotomicExtension.isCMField (hn : 2 < n) : IsCMField K := by
   have : NeZero n := ⟨by omega⟩
   obtain ⟨ζ, hζ⟩ : ∃ ζ : K, IsPrimitiveRoot ζ n :=
@@ -431,9 +459,10 @@ theorem _root_.IsCyclotomicExtension.isCMField (hn : 2 < n) : IsCMField K := by
   obtain ⟨_, _, _⟩ := isCMExtension_adjoin_add_inv (k := k) hn hζ
   exact IsCMField.ofCMExtension k⟮ζ + ζ⁻¹⟯.toSubfield K
 
-/-- **`k(ζ + ζ⁻¹)(η) = k(ζₙ)` for every root of unity `η` of order `m > 2`** in `k(ζₙ)`, over a
-totally real base `k`. For instance, for an odd prime `ℓ` dividing `n`, adjoining the `ℓ`-th roots
-of unity to `k(ζ + ζ⁻¹)` gives all of `k(ζₙ)`. -/
+/-- *$`k(\zeta + \zeta^{-1})(\eta) = k(\zeta_n)` for every root of unity {lean}`η` of order
+$`m > 2`* in $`k(\zeta_n)`, over a totally real base {lean}`k`. For instance, for an odd prime
+$`\mathcal{l}` dividing {lean}`n`, adjoining the $`\mathcal{l}`-th roots of unity to
+$`k(\zeta + \zeta^{-1})` gives all of $`k(\zeta_n)`. -/
 theorem adjoin_adjoin_add_inv_eq_top [NeZero n] (hζ : IsPrimitiveRoot ζ n) {m : ℕ} (hm : 2 < m)
     {η : K} (hη : IsPrimitiveRoot η m) : adjoin k⟮ζ + ζ⁻¹⟯ {η} = ⊤ := by
   have hle := toSubfield_adjoin_add_inv_le_maximalRealSubfield (k := k) (NeZero.ne n)

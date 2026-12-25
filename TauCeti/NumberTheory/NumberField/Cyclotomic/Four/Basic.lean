@@ -18,53 +18,62 @@ import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.RingTheory.Norm.Quadratic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the Gaussian integers as a ring of integers
 
-Let `K = ℚ(i)` be given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]` for a primitive fourth root of unity `i`. This file records the elementary facts
-about `ℤ[i]` that the primary normalisation of quartic reciprocity is computed with. The
-coordinates of `ℤ[i]` in the basis `1, i` are described for every quadratic cyclotomic field in
-`TauCeti.NumberTheory.NumberField.Cyclotomic.Quadratic`.
+Let $`K = \mathbb{Q}(i)` be given as a number field with $`K` a cyclotomic extension of
+$`\mathbb{Q}` for $`\{4\}`, so that $`\mathcal{O} K = \mathbb{Z}[i]` for a primitive fourth root of
+unity $`i`. This file records the elementary facts about $`\mathbb{Z}[i]` that the primary
+normalisation of quartic reciprocity is computed with. The coordinates of $`\mathbb{Z}[i]` in the
+basis $`1, i` are described for every quadratic cyclotomic field in
+{module}`TauCeti.NumberTheory.NumberField.Cyclotomic.Quadratic`.
 
-* `TauCeti.one_add_pow_four_of_sq_eq_neg_one`: for a square root `x` of `-1` in a commutative
-  ring, `(1 + x)⁴ = -4`;
-* `TauCeti.associated_one_add_of_sq_eq_neg_one`: in a domain, `1 + x` does not depend on the
-  choice of the square root `x` of `-1` up to a unit;
-* `TauCeti.one_add_pow_three_dvd_iff_four_dvd_mul`: in a domain with `2 ≠ 0`, divisibility by
-  `(1 + x)³` is divisibility of the product with `1 + x` by `4`;
-* `IsPrimitiveRoot.minpoly_toInteger_eq_X_sq_add_one`: the minimal polynomial of `i` is
-  `X² + 1` in any field of characteristic zero, the hypothesis of the `GaussianRationals` API, which
-  `GaussianRationals.minpoly_eq_X_sq_sub_C` converts to the `X² - C d` form of the
-  quadratic-field API;
-* `IsPrimitiveRoot.apply_intCast_add_intCast_mul_toInteger_of_four`: any ring-homomorphism-like
-  map `σ` of `ℤ[i]` cubing the fourth roots of unity sends `a + b i` to `a - b i`;
-* `IsPrimitiveRoot.norm_intCast_add_intCast_mul_toInteger_of_four`: the norm of `a + b i` is
-  `a² + b²`;
-* `IsPrimitiveRoot.trace_ratCast_add_ratCast_mul_of_four`: the trace of `a + b i` is `2a`;
-* `IsPrimitiveRoot.odd_norm_intCast_add_intCast_mul_toInteger_iff_of_four`: the norm of `a + b i`
-  is odd exactly when `a + b` is;
-* `IsPrimitiveRoot.isUnit_intCast_add_intCast_mul_toInteger_iff_of_four`: `a + b i` is a unit
-  exactly when `a² + b² = 1`;
-* `TauCeti.finrank_eq_two_of_isCyclotomicExtension_four`: `[K : ℚ] = 2`;
-* `TauCeti.isPrincipalIdealRing_ringOfIntegers_four`: `ℤ[i]` is a principal ideal domain;
-* `TauCeti.exists_gal_apply_eq_pow_three_of_four`: complex conjugation of `ℤ[i]` cubes every
-  fourth root of unity;
-* `TauCeti.intCast_norm_eq_mul_of_four`: the norm of `x` is `x σ(x)` for such a conjugation `σ`,
-  and `TauCeti.apply_apply_eq_self_of_four` records that `σ` is an involution;
-* `TauCeti.exists_natCast_eq_mul_of_mod_four_ne_three`: a split or ramified rational prime is a
-  product of conjugate Gaussian integers of absolute norm equal to that prime;
-* `IsPrimitiveRoot.isCoprime_mul_sub_mul_mul_add_mul_of_four`: if `a + b i` and `c + d i` are
-  coprime in `ℤ[i]` with coprime coordinate pairs `(a, b)` and `(c, d)`, then `a d - b c` and
-  `a c + b d` are coprime in `ℤ`;
-* `TauCeti.absNorm_span_natCast_four`: the absolute norm of `q ℤ[i]` is `q²`;
-* `NumberField.RingOfIntegers.natCast_absNorm_span_singleton_of_four`: the absolute norm of
-  `x ℤ[i]` is the norm of `x`;
-* `TauCeti.prime_natCast_of_mod_four_eq_three`: a rational prime `q ≡ 3 (mod 4)` stays prime in
-  `ℤ[i]`, and
-  `TauCeti.idealQuotientMk_span_natCast_pow_eq_idealQuotientMk_apply_of_mod_four_eq_three`
-  identifies the `q`-th power map on `ℤ[i] ⧸ q ℤ[i]` with complex conjugation.
+* {forward}`TauCeti.one_add_pow_four_of_sq_eq_neg_one`: for a square root $`x` of $`-1` in a
+  commutative ring, $`(1 + x)^4 = -4`;
+* {forward}`TauCeti.associated_one_add_of_sq_eq_neg_one`: in a domain, $`1 + x` does not depend on
+  the choice of the square root $`x` of $`-1` up to a unit;
+* {forward}`TauCeti.one_add_pow_three_dvd_iff_four_dvd_mul`: in a domain with $`2 \ne 0`,
+  divisibility by $`(1 + x)^3` is divisibility of the product with $`1 + x` by $`4`;
+* {forward}`IsPrimitiveRoot.minpoly_toInteger_eq_X_sq_add_one`: the minimal polynomial of $`i` is
+  $`X^2 + 1` in any field of characteristic zero, the hypothesis of the Gaussian-rationals API,
+  which
+  {name (full := TauCeti.NumberField.GaussianRationals.minpoly_eq_X_sq_sub_C)}`GaussianRationals.minpoly_eq_X_sq_sub_C`
+  converts to the $`X^2 - C d` form of the quadratic-field API;
+* {forward}`IsPrimitiveRoot.apply_intCast_add_intCast_mul_toInteger_of_four`: any
+  ring-homomorphism-like map $`\sigma` of $`\mathbb{Z}[i]` cubing the fourth roots of unity sends
+  $`a + b i` to $`a - b i`;
+* {forward}`IsPrimitiveRoot.norm_intCast_add_intCast_mul_toInteger_of_four`: the norm of $`a + b i`
+  is $`a^2 + b^2`;
+* {forward}`IsPrimitiveRoot.trace_ratCast_add_ratCast_mul_of_four`: the trace of $`a + b i` is
+  $`2a`;
+* {forward}`IsPrimitiveRoot.odd_norm_intCast_add_intCast_mul_toInteger_iff_of_four`: the norm of
+  $`a + b i` is odd exactly when $`a + b` is;
+* {forward}`IsPrimitiveRoot.isUnit_intCast_add_intCast_mul_toInteger_iff_of_four`: $`a + b i` is a
+  unit exactly when $`a^2 + b^2 = 1`;
+* {forward}`TauCeti.finrank_eq_two_of_isCyclotomicExtension_four`: $`[K : \mathbb{Q}] = 2`;
+* {forward}`TauCeti.isPrincipalIdealRing_ringOfIntegers_four`: $`\mathbb{Z}[i]` is a principal ideal
+  domain;
+* {forward}`TauCeti.exists_gal_apply_eq_pow_three_of_four`: complex conjugation of $`\mathbb{Z}[i]`
+  cubes every fourth root of unity;
+* {forward}`TauCeti.intCast_norm_eq_mul_of_four`: the norm of $`x` is $`x \sigma(x)` for such a
+  conjugation $`\sigma`, and {forward}`TauCeti.apply_apply_eq_self_of_four` records that $`\sigma`
+  is an involution;
+* {forward}`TauCeti.exists_natCast_eq_mul_of_mod_four_ne_three`: a split or ramified rational prime
+  is a product of conjugate Gaussian integers of absolute norm equal to that prime;
+* {forward}`IsPrimitiveRoot.isCoprime_mul_sub_mul_mul_add_mul_of_four`: if $`a + b i` and $`c + d i`
+  are coprime in $`\mathbb{Z}[i]` with coprime coordinate pairs $`(a, b)` and $`(c, d)`, then
+  $`a d - b c` and $`a c + b d` are coprime in $`\mathbb{Z}`;
+* {forward}`TauCeti.absNorm_span_natCast_four`: the absolute norm of $`q \mathbb{Z}[i]` is $`q^2`;
+* {forward}`NumberField.RingOfIntegers.natCast_absNorm_span_singleton_of_four`: the absolute norm of
+  $`x \mathbb{Z}[i]` is the norm of $`x`;
+* {forward}`TauCeti.prime_natCast_of_mod_four_eq_three`: a rational prime
+  $`q \equiv 3 (\operatorname{mod}(4))` stays prime in $`\mathbb{Z}[i]`, and
+  {forward}`TauCeti.idealQuotientMk_span_natCast_pow_eq_idealQuotientMk_apply_of_mod_four_eq_three`
+  identifies the $`q`-th power map on $`\mathbb{Z}[i] / q \mathbb{Z}[i]` with complex conjugation.
 
 The conjugation argument follows the cubic case in
 [TauCetiProject/TauCeti#21047](https://github.com/TauCetiProject/TauCeti/pull/21047).
@@ -78,12 +87,13 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- A square root `x` of `-1` satisfies `(1 + x)⁴ = -4`. -/
+/-- A square root {lean}`x` of $`-1` satisfies $`(1 + x)^4 = -4`. -/
 theorem one_add_pow_four_of_sq_eq_neg_one {x : R} (hx : x ^ 2 = -1) : (1 + x) ^ 4 = -4 := by
   linear_combination (x ^ 2 + 4 * x + 5) * hx
 
-/-- In a domain, `1 + x` and `1 + y` are associated for any two square roots `x` and `y` of `-1`:
-either `y = x`, or `y = -x` and `1 - x = (1 + x) (-x)` with `-x` a unit. -/
+/-- In a domain, $`1 + x` and $`1 + y` are associated for any two square roots {lean}`x` and
+{lean}`y` of $`-1`: either $`y = x`, or $`y = -x` and {lean}`1 - x = (1 + x) * (-x)` with $`-x` a
+unit. -/
 theorem associated_one_add_of_sq_eq_neg_one [IsDomain R] {x y : R} (hx : x ^ 2 = -1)
     (hy : y ^ 2 = -1) : Associated (1 + x) (1 + y) := by
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp (hy.trans hx.symm) with rfl | rfl
@@ -91,9 +101,9 @@ theorem associated_one_add_of_sq_eq_neg_one [IsDomain R] {x y : R} (hx : x ^ 2 =
   · have hu : IsUnit (-x) := IsUnit.of_mul_eq_one x (by linear_combination -hx)
     exact ⟨hu.unit, by rw [IsUnit.unit_spec]; linear_combination -hx⟩
 
-/-- For a square root `x` of `-1` in a domain in which `2 ≠ 0`, `(1 + x)³ ∣ y` if and only if
-`4 ∣ y (1 + x)`, since `(1 + x)⁴ = -4`. This trades divisibility by `(1 + x)³` for divisibility
-by an integer. -/
+/-- For a square root {lean}`x` of $`-1` in a domain in which $`2 \ne 0`, $`(1 + x)^3 \mid y` if and
+only if $`4 \mid y (1 + x)`, since $`(1 + x)^4 = -4`. This trades divisibility by $`(1 + x)^3` for
+divisibility by an integer. -/
 theorem one_add_pow_three_dvd_iff_four_dvd_mul [IsDomain R] (h2 : (2 : R) ≠ 0) {x y : R}
     (hx : x ^ 2 = -1) : (1 + x) ^ 3 ∣ y ↔ (4 : R) ∣ y * (1 + x) := by
   have hne : 1 + x ≠ 0 := fun h ↦ h2 (by linear_combination (1 - x) * h + hx)
@@ -104,7 +114,7 @@ theorem one_add_pow_three_dvd_iff_four_dvd_mul [IsDomain R] (h2 : (2 : R) ≠ 0)
     refine ⟨-c, mul_right_cancel₀ hne ?_⟩
     linear_combination hc + c * one_add_pow_four_of_sq_eq_neg_one hx
 
-/-- The fourth cyclotomic field `ℚ(i)` has degree `2` over `ℚ`. -/
+/-- The fourth cyclotomic field $`\mathbb{Q}(i)` has degree $`2` over $`\mathbb{Q}`. -/
 theorem finrank_eq_two_of_isCyclotomicExtension_four
     {K : Type*} [Field K] [CharZero K] [IsCyclotomicExtension {4} ℚ K] :
     Module.finrank ℚ K = 2 := by
@@ -118,11 +128,11 @@ namespace IsPrimitiveRoot
 variable {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 4)
 include hζ
 
-/-- The minimal polynomial over `ℤ` of a primitive fourth root of unity `i ∈ 𝓞 K` is `X² + 1`,
-for any field `K` of characteristic zero.
-This is the minimal-polynomial hypothesis of the `GaussianRationals` API;
-`GaussianRationals.minpoly_eq_X_sq_sub_C` converts it to the `X² - C d` form taken by the
-quadratic-field lemmas such as `TauCeti.NumberField.norm_int_add_mul_gen`. -/
+/-- The minimal polynomial over $`\mathbb{Z}` of a primitive fourth root of unity
+$`i \in \mathcal{O} K` is $`X^2 + 1`, for any field {lean}`K` of characteristic zero. This is the
+minimal-polynomial hypothesis of the Gaussian-rationals API;
+{name}`GaussianRationals.minpoly_eq_X_sq_sub_C` converts it to the $`X^2 - C d` form taken by the
+quadratic-field lemmas such as {name}`TauCeti.NumberField.norm_int_add_mul_gen`. -/
 theorem minpoly_toInteger_eq_X_sq_add_one [CharZero K] :
     minpoly ℤ hζ.toInteger = X ^ 2 + 1 := by
   -- `Φ₄ = Φ₂(X²) = X² + 1`.
@@ -130,8 +140,8 @@ theorem minpoly_toInteger_eq_X_sq_add_one [CharZero K] :
     ← cyclotomic_expand_eq_cyclotomic Nat.prime_two dvd_rfl, cyclotomic_two]
   simp
 
-/-- Any ring-homomorphism-like map `σ` of `𝓞 K = ℤ[i]` that cubes the fourth roots of unity sends
-`a + b i` to `a - b i`. -/
+/-- Any ring-homomorphism-like map {lean}`σ` of $`\mathcal{O} K = \mathbb{Z}[i]` that cubes the
+fourth roots of unity sends $`a + b i` to $`a - b i`. -/
 theorem apply_intCast_add_intCast_mul_toInteger_of_four
     {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}
     (hσ : ∀ x : 𝓞 K, x ^ 4 = 1 → σ x = x ^ 3) (a b : ℤ) :
@@ -140,7 +150,7 @@ theorem apply_intCast_add_intCast_mul_toInteger_of_four
   rw [map_add, map_mul, map_intCast, map_intCast, hσ _ hζ.toInteger_isPrimitiveRoot.pow_eq_one]
   linear_combination ((b : 𝓞 K) * hζ.toInteger) * hsq
 
-/-- The rational trace of `a + b i` in `ℚ(i)` is `2a`. -/
+/-- The rational trace of $`a + b i` in $`\mathbb{Q}(i)` is $`2a`. -/
 theorem trace_ratCast_add_ratCast_mul_of_four [CharZero K] [IsCyclotomicExtension {4} ℚ K]
     (a b : ℚ) : Algebra.trace ℚ K ((a : K) + (b : K) * ζ) = 2 * a := by
   have : NumberField K := { to_finiteDimensional :=
@@ -158,7 +168,7 @@ variable [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 private theorem adjoin_toInteger_four : Algebra.adjoin ℚ {(hζ.toInteger : K)} = ⊤ :=
   IsCyclotomicExtension.adjoin_primitive_root_eq_top hζ
 
-/-- The norm of `a + b i` in `𝓞 K = ℤ[i]` is `a² + b²`. -/
+/-- The norm of $`a + b i` in $`\mathcal{O} K = \mathbb{Z}[i]` is $`a^2 + b^2`. -/
 @[simp]
 theorem norm_intCast_add_intCast_mul_toInteger_of_four (a b : ℤ) :
     Algebra.norm ℤ ((a : 𝓞 K) + b * hζ.toInteger) = a ^ 2 + b ^ 2 := by
@@ -167,14 +177,15 @@ theorem norm_intCast_add_intCast_mul_toInteger_of_four (a b : ℤ) :
     (adjoin_toInteger_four hζ)]
   ring
 
-/-- The norm of `a + b i` in `𝓞 K = ℤ[i]` is odd exactly when `a + b` is odd. -/
+/-- The norm of $`a + b i` in $`\mathcal{O} K = \mathbb{Z}[i]` is odd exactly when $`a + b` is odd.
+-/
 theorem odd_norm_intCast_add_intCast_mul_toInteger_iff_of_four {a b : ℤ} :
     Odd (Algebra.norm ℤ ((a : 𝓞 K) + b * hζ.toInteger)) ↔ Odd (a + b) := by
   rw [norm_intCast_add_intCast_mul_toInteger_of_four]
   simp [Int.odd_add, parity_simps]
 
-/-- An element `a + b i` of `𝓞 K = ℤ[i]` is a unit exactly when `a² + b² = 1`, that is, when it is
-one of `±1, ±i`. -/
+/-- An element $`a + b i` of $`\mathcal{O} K = \mathbb{Z}[i]` is a unit exactly when
+$`a^2 + b^2 = 1`, that is, when it is one of $`\pm1, \pm i`. -/
 theorem isUnit_intCast_add_intCast_mul_toInteger_iff_of_four {a b : ℤ} :
     IsUnit ((a : 𝓞 K) + b * hζ.toInteger) ↔ a ^ 2 + b ^ 2 = 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -194,8 +205,8 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- **`ℤ[i]` is a principal ideal domain.** This is
-`TauCeti.NumberField.GaussianRationals.isPrincipalIdealRing` at a primitive fourth root of
+/-- *$`\mathbb{Z}[i]` is a principal ideal domain.* This is
+{name}`TauCeti.NumberField.GaussianRationals.isPrincipalIdealRing` at a primitive fourth root of
 unity. -/
 theorem isPrincipalIdealRing_ringOfIntegers_four : IsPrincipalIdealRing (𝓞 K) :=
   have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ K
@@ -210,8 +221,8 @@ open IsCyclotomicExtension.Rat
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- Complex conjugation of `𝓞 K = ℤ[i]`, the automorphism corresponding to `-1 ∈ (ZMod 4)ˣ`, cubes
-every fourth root of unity. -/
+/-- Complex conjugation of $`\mathcal{O} K = \mathbb{Z}[i]`, the automorphism corresponding to
+$`-1 \in \operatorname{ZMod}(4)^\times`, cubes every fourth root of unity. -/
 theorem exists_gal_apply_eq_pow_three_of_four :
     ∃ σ : Gal(K/ℚ), galEquivZMod 4 K σ = -1 ∧
       ∀ x : 𝓞 K, x ^ 4 = 1 →
@@ -222,7 +233,8 @@ theorem exists_gal_apply_eq_pow_three_of_four :
   -- The representative of `-1` in `ZMod 4` is `3`.
   rfl
 
-/-- If `σ` cubes the fourth roots of unity of `𝓞 K = ℤ[i]`, then the norm of `x` is `x σ(x)`. -/
+/-- If {lean}`σ` cubes the fourth roots of unity of $`\mathcal{O} K = \mathbb{Z}[i]`, then the norm
+of {lean}`x` is $`x \sigma(x)`. -/
 theorem intCast_norm_eq_mul_of_four
     {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}
     (hσ : ∀ x : 𝓞 K, x ^ 4 = 1 → σ x = x ^ 3) (x : 𝓞 K) :
@@ -235,8 +247,8 @@ theorem intCast_norm_eq_mul_of_four
   push_cast
   linear_combination (b : 𝓞 K) ^ 2 * hsq
 
-/-- Any ring-homomorphism-like map `σ` of `𝓞 K = ℤ[i]` that cubes the fourth roots of unity is an
-involution. -/
+/-- Any ring-homomorphism-like map {lean}`σ` of $`\mathcal{O} K = \mathbb{Z}[i]` that cubes the
+fourth roots of unity is an involution. -/
 theorem apply_apply_eq_self_of_four
     {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}
     (hσ : ∀ x : 𝓞 K, x ^ 4 = 1 → σ x = x ^ 3) (x : 𝓞 K) :
@@ -250,8 +262,8 @@ theorem apply_apply_eq_self_of_four
   push_cast
   ring
 
-/-- A split or ramified rational prime is a product of conjugate Gaussian integers of absolute
-norm `q`. Here `σ` is any ring-homomorphism-like map cubing the fourth roots of unity. -/
+/-- A split or ramified rational prime is a product of conjugate Gaussian integers of absolute norm
+{lean}`q`. Here {lean}`σ` is any ring-homomorphism-like map cubing the fourth roots of unity. -/
 theorem exists_natCast_eq_mul_of_mod_four_ne_three
     {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}
     (hσ : ∀ x : 𝓞 K, x ^ 4 = 1 → σ x = x ^ 3) {q : ℕ}
@@ -283,9 +295,10 @@ namespace IsPrimitiveRoot
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
   {ζ : K} (hζ : IsPrimitiveRoot ζ 4)
 
-/-- If `a + b i` and `c + d i` are coprime in `𝓞 K = ℤ[i]` and each has coprime integer
-coordinates (`IsCoprime a b` and `IsCoprime c d`), then the imaginary and real parts
-`a d - b c` and `a c + b d` of `(a - b i) (c + d i)` are coprime in `ℤ`. -/
+/-- If $`a + b i` and $`c + d i` are coprime in $`\mathcal{O} K = \mathbb{Z}[i]` and each has
+coprime integer coordinates ({lean}`IsCoprime a b` and {lean}`IsCoprime c d`), then the imaginary
+and real parts $`a d - b c` and $`a c + b d` of $`(a - b i) (c + d i)` are coprime in $`\mathbb{Z}`.
+-/
 theorem isCoprime_mul_sub_mul_mul_add_mul_of_four {a b c d : ℤ}
     (hab : IsCoprime a b) (hcd : IsCoprime c d)
     (hcop : IsCoprime ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)
@@ -337,7 +350,7 @@ open Ideal
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- The absolute norm of `q 𝓞 K` is `q²`, since `𝓞 K` has rank two. -/
+/-- The absolute norm of $`q \mathcal{O} K` is $`q^2`, since {lean}`𝓞 K` has rank two. -/
 theorem absNorm_span_natCast_four (q : ℕ) : absNorm (span {(q : 𝓞 K)}) = q ^ 2 := by
   rw [absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_of_isCyclotomicExtension_four]
 
@@ -347,8 +360,8 @@ namespace NumberField.RingOfIntegers
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- The absolute norm of `x 𝓞 K` is the norm of `x`: `K` is totally complex, so this is
-`natCast_absNorm_span_singleton_of_isTotallyComplex`. -/
+/-- The absolute norm of $`x \mathcal{O} K` is the norm of {lean}`x`: {lean}`K` is totally complex,
+so this is {name}`natCast_absNorm_span_singleton_of_isTotallyComplex`. -/
 theorem natCast_absNorm_span_singleton_of_four (x : 𝓞 K) :
     (Ideal.absNorm (Ideal.span {x}) : ℤ) = Algebra.norm ℤ x := by
   have := IsCyclotomicExtension.Rat.isTotallyComplex (n := 4) K (by norm_num)
@@ -362,9 +375,10 @@ open Ideal
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- **Rational primes `q ≡ 3 (mod 4)` are inert in `𝓞 K = ℤ[i]`.** This is the analogue for the
-ring of integers of the fourth cyclotomic field of one direction of Mathlib's
-`GaussianInt.prime_iff_mod_four_eq_three_of_nat_prime`. -/
+/-- *Rational primes $`q \equiv 3 (\operatorname{mod}(4))` are inert in
+$`\mathcal{O} K = \mathbb{Z}[i]`.* This is the analogue for the ring of integers of the fourth
+cyclotomic field of one direction of Mathlib's
+{name}`GaussianInt.prime_iff_mod_four_eq_three_of_nat_prime`. -/
 theorem prime_natCast_of_mod_four_eq_three {q : ℕ}
     (hq : q.Prime) (hq3 : q % 4 = 3) : Prime (q : 𝓞 K) := by
   have hN := absNorm_span_natCast_four (K := K) q
@@ -391,8 +405,8 @@ theorem prime_natCast_of_mod_four_eq_three {q : ℕ}
   rw [absNorm_eq_one_iff.mp hC1, mul_top] at hC
   exact (span_singleton_prime (by exact_mod_cast hq.ne_zero)).mp (hC ▸ hP.isPrime)
 
-/-- Modulo an inert prime `Q = q 𝓞 K` with `q ≡ 3 (mod 4)`, the `q`-th power map on `𝓞 K ⧸ Q`
-agrees with complex conjugation `σ`. -/
+/-- Modulo an inert prime $`Q = q \mathcal{O} K` with $`q \equiv 3 (\operatorname{mod}(4))`, the
+{lean}`q`-th power map on $`\mathcal{O} K / Q` agrees with complex conjugation {lean}`σ`. -/
 theorem idealQuotientMk_span_natCast_pow_eq_idealQuotientMk_apply_of_mod_four_eq_three {q : ℕ}
     (hq : q.Prime) (hq3 : q % 4 = 3)
     {F : Type*} [FunLike F (𝓞 K) (𝓞 K)] [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F}

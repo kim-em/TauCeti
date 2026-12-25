@@ -11,6 +11,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Relative
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.ZpowInjective
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Norm
 
+set_option doc.verso true
+
 /-!
 # Archimedean weights of norm-one ideles of CM fields
 
@@ -19,10 +21,13 @@ squared complex absolute value. Thus the archimedean part of a norm-one idele is
 points of the unit circle. Every such tuple occurs with trivial finite part, so testing on these
 ideles isolates the archimedean contributions to a character with prescribed tame part.
 
-The weight convention uses integer exponents on the circle coordinates, as in
-`New.AutChar.HasWeight` in `Lib/ClassField/HeckeCharacter/Basic.lean` of lsernau/grh-lean
-at `72fead1`. A weight is expressed relative to the representatives `InfinitePlace.embedding`;
-reversing the representative at a place reverses the exponent there.
+The weight convention uses integer exponents on the circle coordinates, as in the source's weight
+predicate New.AutChar.HasWeight in
+[Lib/ClassField/HeckeCharacter/Basic.lean](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/ClassField/HeckeCharacter/Basic.lean)
+of lsernau/grh-lean at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1). A weight is
+expressed relative to the representatives
+{name (full := NumberField.InfinitePlace.embedding)}`InfinitePlace.embedding`; reversing the
+representative at a place reverses the exponent there.
 -/
 
 public section
@@ -63,7 +68,7 @@ theorem norm_extensionEmbedding_ideleInfiniteCoord (w : InfinitePlace E) (x : U)
       (liesOver_iff_comap_eq.mp a.property)))).elim
 
 /-- The circle coordinate at a complex place, oriented by the representative embedding chosen
-by `InfinitePlace.embedding`. -/
+by {name}`InfinitePlace.embedding`. -/
 def normOneCircleCoord (w : InfinitePlace E) : U →ₜ* Circle where
   toFun x := ⟨extensionEmbedding w (w.ideleInfiniteCoord x.val : w.Completion),
     mem_sphere_zero_iff_norm.mpr (norm_extensionEmbedding_ideleInfiniteCoord w x)⟩
@@ -82,7 +87,7 @@ def normOneCircleCoord (w : InfinitePlace E) : U →ₜ* Circle where
       ((continuous_apply w).comp (continuous_fst.comp
         (Units.continuous_val.comp continuous_subtypeVal)))
 
-/-- Read the circle coordinate in `ℂ` using the embedding of the completion. -/
+/-- Read the circle coordinate in $`\mathbb{C}` using the embedding of the completion. -/
 theorem coe_normOneCircleCoord (w : InfinitePlace E) (x : U) :
     (normOneCircleCoord w x : ℂ) = extensionEmbedding w
       (w.ideleInfiniteCoord x.val : w.Completion) := (rfl)
@@ -127,7 +132,7 @@ theorem exists_normOneCircleCoord_eq (z : InfinitePlace E → Circle) :
       ((congrArg (fun a : w.Completionˣ ↦ extensionEmbedding w (a : w.Completion))
         hcoord).trans (hu w))
 
-/-- The continuous archimedean character of weight `e` on the norm-one ideles. -/
+/-- The continuous archimedean character of weight {lean}`e` on the norm-one ideles. -/
 def normOneWeightCharacter (e : InfinitePlace E → ℤ) : U →ₜ* Circle :=
   ∏ w, normOneCircleCoord w ^ e w
 
@@ -150,7 +155,7 @@ theorem normOneWeightCharacter_apply (e : InfinitePlace E → ℤ) (x : U) :
   exact Finset.prod_congr rfl fun w _ ↦ zpow_add _ _ _
 
 /-- Scaling a weight by an integer raises its archimedean character to that power.
-The `simp↓` rule fires before `zsmul_eq_mul` rewrites the scaled weight. -/
+The {attr}`simp↓` rule fires before {name}`zsmul_eq_mul` rewrites the scaled weight. -/
 @[simp↓] theorem normOneWeightCharacter_zsmul (n : ℤ) (e : InfinitePlace E → ℤ) :
     normOneWeightCharacter (n • e) = normOneWeightCharacter e ^ n := by
   rw [normOneWeightCharacter, normOneWeightCharacter, ← Finset.prod_zpow]

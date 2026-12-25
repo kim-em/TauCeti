@@ -13,21 +13,23 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.RingTheory.Norm.Transitivity
 
+set_option doc.verso true
+
 /-!
 # Local norms and p-adic embeddings of a number field
 
-Let `Ω` be a normed extension of `ℚ_p`. The embeddings of a number field
-`K` into `Ω` are partitioned by their induced primes `v` over `p`. The part at `v` identifies
-with the embeddings of `K_v` over `ℚ_p`. The algebra structure on `K_v` is given by
-`IsDedekindDomain.HeightOneSpectrum.finitePadicExtensionOfLiesOver`.
+Let $`\Omega` be a normed extension of $`\mathbb{Q}_p`. The embeddings of a number field $`K` into
+$`\Omega` are partitioned by their induced primes $`v` over $`p`. The part at $`v` identifies with
+the embeddings of $`K_v` over $`\mathbb{Q}_p`. The algebra structure on $`K_v` is given by
+{name}`IsDedekindDomain.HeightOneSpectrum.finitePadicExtensionOfLiesOver`.
 
-Extension uses `RingHom.adicCompletionAlgHom`, the `ℚ_p`-algebra form of
-`RingHom.adicCompletionExtension`. Conversely, restriction recovers the place:
-powers of an integer in the prime ideal converge to zero in the completion, hence also in
-`Ω` by continuity. Density then determines the extension. When `Ω` is algebraically closed,
-`Algebra.norm_eq_prod_embeddings` turns this partition into a product formula, allowing a
-different integer exponent on the norm of each completion.
-For the decomposition by places see J. Neukirch, *Algebraic Number Theory*, Chapter II, §8.
+Extension uses {name}`RingHom.adicCompletionAlgHom`, the $`\mathbb{Q}_p`-algebra form of
+{name}`RingHom.adicCompletionExtension`. Conversely, restriction recovers the place: powers of an
+integer in the prime ideal converge to zero in the completion, hence also in $`\Omega` by
+continuity. Density then determines the extension. When $`\Omega` is algebraically closed,
+{name}`Algebra.norm_eq_prod_embeddings` turns this partition into a product formula, allowing a
+different integer exponent on the norm of each completion. For the decomposition by places see J.
+Neukirch, _Algebraic Number Theory_, Chapter II, §8.
 -/
 
 public section
@@ -66,7 +68,7 @@ theorem padicPrime_comp_algebraMap_adicCompletion (v : 𝒱)
     using h
 
 /-- Restriction to the number field distinguishes the local embeddings at all primes over
-`p`, even when the target does not contain every conjugate. -/
+{lean}`p`, even when the target does not contain every conjugate. -/
 private theorem injective_restrict_adicCompletion :
     Function.Injective (fun z : Σ v : 𝒱, (v.val.adicCompletion K →ₐ[ℚ_[p]] Ω) ↦
       z.2.toRingHom.comp (algebraMap K (z.1.val.adicCompletion K))) := by
@@ -84,9 +86,9 @@ private theorem injective_restrict_adicCompletion :
       (funext fun x ↦ DFunLike.congr_fun he x)
   rw [hgh]
 
-/-- Every embedding `K → Ω` corresponds to a place `v` over `p` and an embedding
-`K_v → Ω` over `ℚ_p`. The place is the prime induced by the original embedding,
-and the local embedding agrees with it on `K`. -/
+/-- Every embedding $`K \to \Omega` corresponds to a place $`v` over {lean}`p` and an embedding
+$`K_v \to \Omega` over $`\mathbb{Q}_p`. The place is the prime induced by the original embedding,
+and the local embedding agrees with it on {lean}`K`. -/
 theorem exists_equiv_sigma_adicCompletion :
     ∃ e : (K →+* Ω) ≃
         (Σ v : 𝒱, (v.val.adicCompletion K →ₐ[ℚ_[p]] Ω)),
@@ -109,10 +111,10 @@ theorem exists_equiv_sigma_adicCompletion :
 
 variable [IsAlgClosed Ω]
 
-/-- The product of local norms of `x` over places above `p`, raised to arbitrary integer
-weights, equals the product of `σ x` over all `p`-adic embeddings, with each exponent taken
-at the prime induced by `σ`. Weights need only be specified above `p`. The equality holds
-also for `x = 0`. -/
+/-- The product of local norms of {lean}`x` over places above {lean}`p`, raised to arbitrary integer
+weights, equals the product of $`\sigma x` over all {lean}`p`-adic embeddings, with each exponent
+taken at the prime induced by $`\sigma`. Weights need only be specified above {lean}`p`. The
+equality holds also for $`x = 0`. -/
 theorem algebraMap_prod_norm_adicCompletion_eq_prod_embeddings
     [Fintype 𝒱] (k : 𝒱 → ℤ) (x : K) :
     letI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap ℚ_[p] Ω).injective

@@ -13,53 +13,59 @@ public import TauCeti.Topology.Algebra.Group.DiscreteSubgroup
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.LocallyCompact
 import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm-one subgroup of the adelic points
 
-Let `K` be a number field and `G = Spec H` an affine group scheme over `K`, given by a Hopf
-algebra `H`. A rational character `χ` of `G`, a group-like element of `H`, has a value
-`χ(x) ∈ 𝔸_K^×` at every adelic point `x ∈ G(𝔸_K)` (`GroupLike.characterValue`), and so an idele
-norm `‖χ(x)‖`. The **norm-one subgroup**
+Let $`K` be a number field and $`G = \operatorname{Spec} H` an affine group scheme over $`K`, given
+by a Hopf algebra $`H`. A rational character $`\chi` of $`G`, a group-like element of $`H`, has a
+value $`\chi(x) \in \mathbb{A}_K^\times` at every adelic point $`x \in G(\mathbb{A}_K)`
+({name}`GroupLike.characterValue`), and so an idele norm $`\|\chi(x)\|`. The *norm-one subgroup*
 ```
 G(𝔸_K)^1 = {x ∈ G(𝔸_K) | ‖χ(x)‖ = 1 for every rational character χ of G}
 ```
-is the intersection of the kernels of the homomorphisms `x ↦ ‖χ(x)‖`. It is the subgroup on
-which automorphic quotients of finite volume are formed: for connected `G` the quotient
-`G(K)\G(𝔸_K)^1` has finite volume, while `G(K)\G(𝔸_K)` has infinite volume as soon as `G` has a
-nontrivial rational character.
+is the intersection of the kernels of the homomorphisms $`x \mapsto \|\chi(x)\|`. It is the subgroup
+on which automorphic quotients of finite volume are formed: for connected $`G` the quotient
+$`G(K)\backslash G(\mathbb{A}_K)^1` has finite volume, while $`G(K)\backslash G(\mathbb{A}_K)` has
+infinite volume as soon as $`G` has a nontrivial rational character.
 
-This file proves the basic structure of `G(𝔸_K)^1`. It is a closed normal subgroup, because each
-`x ↦ ‖χ(x)‖` is a continuous homomorphism to the positive reals. It contains the rational points
-`G(K)`, by the product formula. It contains every compact subgroup, because the positive reals
-have no nontrivial compact subgroup, and the commutator subgroup, because the positive reals are
-commutative. When `G` has no nontrivial rational character it is all of `G(𝔸_K)`. For the
-multiplicative group `𝔾ₘ`, whose adelic points are the ideles, it is the kernel of the idele
-norm, since the rational characters of `𝔾ₘ` are the powers of the coordinate `T`.
+This file proves the basic structure of $`G(\mathbb{A}_K)^1`. It is a closed normal subgroup,
+because each $`x \mapsto \|\chi(x)\|` is a continuous homomorphism to the positive reals. It
+contains the rational points $`G(K)`, by the product formula. It contains every compact subgroup,
+because the positive reals have no nontrivial compact subgroup, and the commutator subgroup, because
+the positive reals are commutative. When $`G` has no nontrivial rational character it is all of
+$`G(\mathbb{A}_K)`. For the multiplicative group $`\mathbb{G}_m`, whose adelic points are the
+ideles, it is the kernel of the idele norm, since the rational characters of $`\mathbb{G}_m` are the
+powers of the coordinate $`T`.
 
 The norm-one subgroup is not the product of a norm-one archimedean part with the finite adelic
-points: an idele of norm one can have archimedean component of absolute value other than one, as
-the principal idele `2` of `ℚ` shows (`TauCeti.AdelicNormOne.norm_diagonal_two_infinite`).
+points: an idele of norm one can have archimedean component of absolute value other than one, as the
+principal idele $`2` of $`\mathbb{Q}` shows
+({name (scope := "TauCeti.Examples.NumberTheory.NumberField.Global.AdelicPoints.NormOne")}`TauCeti.AdelicNormOne.norm_diagonal_two_infinite`).
 
 ## Main declarations
 
-* `TauCeti.AdelicPoints.normOne`: the norm-one subgroup `G(𝔸_K)^1`, with
-  `TauCeti.AdelicPoints.mem_normOne_iff`.
-* `TauCeti.AdelicPoints.isClosed_normOne`, `TauCeti.AdelicPoints.normOne_normal`: it is a closed
-  normal subgroup.
-* `TauCeti.AdelicPoints.range_diagonal_le_normOne`: it contains the rational points.
-* `TauCeti.AdelicPoints.rationalSubgroupOfNormOneEquiv` identifies the rational points with
-  their image `TauCeti.AdelicPoints.rationalSubgroupOfNormOne` in the norm-one subgroup.
-* `TauCeti.AdelicPoints.le_normOne_of_isCompact`: it contains every compact subgroup.
-* `TauCeti.AdelicPoints.commutator_le_normOne`: it contains the commutator subgroup.
-* `TauCeti.AdelicPoints.normOne_eq_top`: it is everything when there is no nontrivial rational
-  character.
-* `TauCeti.AdelicPoints.normOne_laurentPolynomial`: for `𝔾ₘ` it is the kernel of the idele norm.
+* {forward}`TauCeti.AdelicPoints.normOne`: the norm-one subgroup $`G(\mathbb{A}_K)^1`, with
+  {forward}`TauCeti.AdelicPoints.mem_normOne_iff`.
+* {forward}`TauCeti.AdelicPoints.isClosed_normOne`, {forward}`TauCeti.AdelicPoints.normOne_normal`:
+  it is a closed normal subgroup.
+* {forward}`TauCeti.AdelicPoints.range_diagonal_le_normOne`: it contains the rational points.
+* {forward}`TauCeti.AdelicPoints.rationalSubgroupOfNormOneEquiv` identifies the rational points with
+  their image {forward}`TauCeti.AdelicPoints.rationalSubgroupOfNormOne` in the norm-one subgroup.
+* {forward}`TauCeti.AdelicPoints.le_normOne_of_isCompact`: it contains every compact subgroup.
+* {forward}`TauCeti.AdelicPoints.commutator_le_normOne`: it contains the commutator subgroup.
+* {forward}`TauCeti.AdelicPoints.normOne_eq_top`: it is everything when there is no nontrivial
+  rational character.
+* {forward}`TauCeti.AdelicPoints.normOne_laurentPolynomial`: for $`\mathbb{G}_m` it is the kernel of
+  the idele norm.
 
 ## References
 
-* J. Arthur, *An introduction to the trace formula*, Clay Math. Proc. 4 (2005), §3, p. 16.
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* J. Arthur, _An introduction to the trace formula_, Clay Math. Proc. 4 (2005), §3, p. 16.
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §5.8, p. 22.
 -/
 
@@ -74,8 +80,9 @@ open GlobalNumberFields
 
 variable (K H : Type*) [Field K] [NumberField K] [Semiring H] [HopfAlgebra K H]
 
-/-- The **norm-one subgroup** `G(𝔸_K)^1` of the adelic points of `G = Spec H`: the adelic points
-`x` at which every rational character `χ` of `G` has value of idele norm `‖χ(x)‖ = 1`. -/
+/-- The *norm-one subgroup* $`G(\mathbb{A}_K)^1` of the adelic points of
+$`G = \operatorname{Spec} H`: the adelic points $`x` at which every rational character $`\chi` of
+$`G` has value of idele norm $`\|\chi(x)\| = 1`. -/
 noncomputable def normOne : Subgroup (AdelicPoints (𝓞 K) K H) :=
   ⨅ χ : GroupLike K H, (ideleNorm.comp (χ.characterValue (AdeleRing (𝓞 K) K))).ker
 
@@ -113,7 +120,7 @@ instance secondCountableTopology_normOne (H : Type*) [CommSemiring H] [HopfAlgeb
 
 variable {K H}
 
-/-- **Rational points have norm one.** The value of a rational character at a rational point is a
+/-- *Rational points have norm one.* The value of a rational character at a rational point is a
 principal idele, of idele norm one by the product formula. -/
 theorem diagonal_mem_normOne (g : WithConv (H →ₐ[K] K)) :
     diagonal (𝓞 K) K H g ∈ normOne K H := by
@@ -155,9 +162,9 @@ theorem coe_rationalSubgroupOfNormOneEquiv (γ : WithConv (H →ₐ[K] K)) :
 
 variable {K H}
 
-/-- **Compact subgroups have norm one.** Every compact subgroup of the adelic points lies in the
-norm-one subgroup: its image under the continuous homomorphism `x ↦ ‖χ(x)‖` is a compact subgroup
-of the positive reals, hence trivial. -/
+/-- *Compact subgroups have norm one.* Every compact subgroup of the adelic points lies in the
+norm-one subgroup: its image under the continuous homomorphism $`x \mapsto \|\chi(x)\|` is a compact
+subgroup of the positive reals, hence trivial. -/
 theorem le_normOne_of_isCompact {U : Subgroup (AdelicPoints (𝓞 K) K H)}
     (hU : IsCompact (U : Set (AdelicPoints (𝓞 K) K H))) : U ≤ normOne K H := by
   intro x hx
@@ -169,21 +176,21 @@ theorem le_normOne_of_isCompact {U : Subgroup (AdelicPoints (𝓞 K) K H)}
 
 variable (K H)
 
-/-- The norm-one subgroup contains the commutator subgroup, since each idele norm `‖χ(x)‖` is a
-homomorphism to a commutative group. -/
+/-- The norm-one subgroup contains the commutator subgroup, since each idele norm $`\|\chi(x)\|` is
+a homomorphism to a commutative group. -/
 theorem commutator_le_normOne : commutator (AdelicPoints (𝓞 K) K H) ≤ normOne K H :=
   le_iInf fun _ ↦ Group.Abelianization.commutator_le_ker _
 
-/-- **Groups without rational characters.** If the only rational character of `G` is the trivial
+/-- *Groups without rational characters.* If the only rational character of $`G` is the trivial
 one, the norm-one subgroup is the whole group of adelic points. -/
 theorem normOne_eq_top [Subsingleton (GroupLike K H)] : normOne K H = ⊤ := by
   refine eq_top_iff.2 fun x _ ↦ mem_normOne_iff.2 fun χ ↦ ?_
   rw [Subsingleton.elim χ 1, GroupLike.characterValue_one, map_one]
 
-/-- **The norm-one subgroup of `𝔾ₘ`.** For the multiplicative group, whose adelic points are the
-ideles through `TauCeti.MultiplicativeGroup.pointsMulEquiv`, the norm-one subgroup is the kernel
-of the idele norm. Its rational characters are the powers `T n` of the coordinate, and
-`‖x ^ n‖ = ‖x‖ ^ n`. -/
+/-- *The norm-one subgroup of $`\mathbb{G}_m`.* For the multiplicative group, whose adelic points
+are the ideles through {name}`TauCeti.MultiplicativeGroup.pointsMulEquiv`, the norm-one subgroup is
+the kernel of the idele norm. Its rational characters are the powers {name}`LaurentPolynomial.T`
+$`n` of the coordinate, and $`\|x^n\| = \|x\|^n`. -/
 theorem normOne_laurentPolynomial :
     normOne K K[T;T⁻¹] =
       (ideleNorm (K := K)).ker.comap

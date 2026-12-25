@@ -10,36 +10,40 @@ public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Cyclotomic
 import TauCeti.Data.Nat.ModEq
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quartic residue symbols of rational integers
 
-In the fourth cyclotomic field `K = ℚ(i)`, the quartic residue symbol `(n / m)₄` is `1` for
-coprime rational integers `n` and `m`, where the denominator means the ideal `m 𝓞 K`. This is the
-rational-denominator lemma used throughout quartic reciprocity, where it removes the symbols
-whose numerator and denominator are both rational integers.
+In the fourth cyclotomic field $`K = \mathbb{Q}(i)`, the quartic residue symbol $`(n / m)_4` is $`1`
+for coprime rational integers $`n` and $`m`, where the denominator means the ideal
+$`m \mathcal{O} K`. This is the rational-denominator lemma used throughout quartic reciprocity,
+where it removes the symbols whose numerator and denominator are both rational integers.
 
-By multiplicativity in the denominator it suffices to treat a rational prime `q`:
+By multiplicativity in the denominator it suffices to treat a rational prime $`q`:
 
-* if `q ≢ 3 (mod 4)`, then `q = x² + y² = β β'` with `β = x + y i` and `β' = x - y i`;
-  complex conjugation inverts the symbol of `n` at `β`
-  (`Ideal.powerResidueSymbolIdeal_map_intCast_mul_eq_one`), so the symbols at `β` and at `β'`
-  cancel. This covers `q = 2 = (1 + i) (1 - i)` as well;
-* if `q ≡ 3 (mod 4)`, then `q 𝓞 K` is prime of norm `q²`
-  (`TauCeti.prime_natCast_of_mod_four_eq_three`), and
-  `(n / q)₄ ≡ n ^ ((q² - 1) / 4) = (n ^ (q - 1)) ^ ((q + 1) / 4) ≡ 1 (mod q)` by Fermat's little
-  theorem (`Ideal.powerResidueSymbol_intCast_eq_one`).
+* if $`q \not\equiv 3 \pmod{4}`, then $`q = x^2 + y^2 = \beta \beta'` with $`\beta = x + y i` and
+  $`\beta' = x - y i`; complex conjugation inverts the symbol of $`n` at $`\beta`
+  ({name}`Ideal.powerResidueSymbolIdeal_map_intCast_mul_eq_one`), so the symbols at $`\beta` and at
+  $`\beta'` cancel. This covers $`q = 2 = (1 + i)(1 - i)` as well;
+* if $`q \equiv 3 (\operatorname{mod}(4))`, then $`q \mathcal{O} K` is prime of norm $`q^2`
+  ({name}`TauCeti.prime_natCast_of_mod_four_eq_three`), and
+  $`\left(\frac{n}{q}\right)_4 \equiv n^{(q^2 - 1) / 4} = (n^{q - 1})^{(q + 1) / 4} \equiv 1 \pmod{q}`
+  by Fermat's little theorem ({name}`Ideal.powerResidueSymbol_intCast_eq_one`).
 
 The individual symbols at the conjugate primes over a split prime need not be trivial: for
-instance `(3 / (-1 + 2i))₄ = i`.
+instance $`(3 / (-1 + 2i))_4 = i`.
 
 ## Main results
 
-* `Ideal.powerResidueSymbolIdeal_intCast_four`: `(n / m)₄ = 1` for coprime integers `n` and `m`.
+* {forward}`Ideal.powerResidueSymbolIdeal_intCast_four`: $`(n / m)_4 = 1` for coprime integers $`n`
+  and $`m`.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §5, Proposition 5.10 and its proof.
+* N. Xu, _Reciprocity Laws_, §5, Proposition 5.10 and its proof.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace Ideal
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- The split and ramified case: if the rational prime `q` is a sum of two squares
-`x² + y² = (x + y i) (x - y i)`, the symbols of `n` at the two conjugate factors cancel. -/
+/-- The split and ramified case: if the rational prime {lean}`q` is a sum of two squares
+$`x^2 + y^2 = (x + y i) (x - y i)`, the symbols of {lean}`n` at the two conjugate factors cancel. -/
 private theorem powerResidueSymbolIdeal_natCast_four_of_mod_four_ne_three {n : ℤ} {q : ℕ}
     (hq : q.Prime) (hq3 : q % 4 ≠ 3) (h : IsCoprime n q) :
     powerResidueSymbolIdeal (span {(q : 𝓞 K)}) 4 n = 1 := by
@@ -71,8 +75,8 @@ private theorem powerResidueSymbolIdeal_natCast_four_of_mod_four_ne_three {n : �
   exact Quotient.isUnit_mk_iff.mpr (isCoprime_iff_sup_eq.mp
     ((isCoprime_span_singleton_iff _ _).mpr hcop.of_mul_right_right))
 
-/-- The inert case: if `q ≡ 3 (mod 4)`, then `q 𝓞 K` is a prime of norm `q²`, and `n` is a
-fourth power residue modulo it by Fermat's little theorem. -/
+/-- The inert case: if $`q \equiv 3 (\operatorname{mod}(4))`, then $`q \mathcal{O} K` is a prime of
+norm $`q^2`, and {lean}`n` is a fourth power residue modulo it by Fermat's little theorem. -/
 private theorem powerResidueSymbolIdeal_natCast_four_of_mod_four_eq_three {n : ℤ} {q : ℕ}
     (hq : q.Prime) (hq3 : q % 4 = 3) (h : IsCoprime n q) :
     powerResidueSymbolIdeal (span {(q : 𝓞 K)}) 4 n = 1 := by
@@ -87,9 +91,10 @@ private theorem powerResidueSymbolIdeal_natCast_four_of_mod_four_eq_three {n : �
   rw [powerResidueSymbolIdeal_of_isMaximal]
   exact powerResidueSymbol_intCast_eq_one hq (mem_span_singleton_self _) hdvd h
 
-/-- **The quartic residue symbol of coprime rational integers is trivial** in the fourth
-cyclotomic field `ℚ(i)`: `(n / m)₄ = 1` for coprime integers `n` and `m`, the denominator being
-the principal ideal `m 𝓞 K`. No sign, parity or primality condition is needed. -/
+/-- *The quartic residue symbol of coprime rational integers is trivial* in the fourth cyclotomic
+field $`\mathbb{Q}(i)`: $`(n / m)_4 = 1` for coprime integers {lean}`n` and {lean}`m`, the
+denominator being the principal ideal $`m \mathcal{O} K`. No sign, parity or primality condition is
+needed. -/
 @[simp]
 theorem powerResidueSymbolIdeal_intCast_four {m n : ℤ} (h : IsCoprime n m) :
     powerResidueSymbolIdeal (span {(m : 𝓞 K)}) 4 n = 1 := by
@@ -129,8 +134,9 @@ example : powerResidueSymbolIdeal (span {((3 : ℤ) : 𝓞 K)}) 4 (2 : ℤ) = 1 
 example : powerResidueSymbolIdeal (span {((5 : ℤ) : 𝓞 K)}) 4 (3 : ℤ) = 1 :=
   powerResidueSymbolIdeal_intCast_four (by decide)
 
-/-- At an element `π` of norm `5`, the symbol of `3` is the fourth root of unity `μ ≡ 3 (mod π)`.
-This computes the symbols at the two conjugate factors of `5` in the examples below. -/
+/-- At an element {lean}`π` of norm $`5`, the symbol of $`3` is the fourth root of unity
+$`\mu \equiv 3 (\operatorname{mod}(\pi))`. This computes the symbols at the two conjugate factors of
+$`5` in the examples below. -/
 private theorem powerResidueSymbolIdeal_three_of_absNorm_eq_five {π μ : 𝓞 K}
     (hN : absNorm (span {π}) = 5) (hμ : μ ^ 4 = 1) (hπ : π ∣ μ - 3) :
     powerResidueSymbolIdeal (span {π}) 4 (3 : ℤ) = μ := by

@@ -8,25 +8,33 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Range
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Norm.Basic
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Semilocal.Norm.LocalNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal ideles that are idele norms
 
-For an extension `L/K` of number fields, the main result,
-`unitEmbedding_mem_range_ideleNormMap_iff`, says that `x ∈ Kˣ` is a norm at every place
-(`TauCeti.GlobalNumberFields.IsLocalNormEverywhere`) exactly when its principal idele is the norm
-of an idele of `L`. It is the principal case of the placewise criterion
-`mem_range_ideleNormMap_iff`. With the Hasse norm theorem for cyclic extensions, which identifies
-global norms with principal ideles that are idele norms, it turns the Hasse norm principle into a
-statement about norm equations in the completions. The easy half of that principle holds for
-every extension: a global norm is a norm everywhere (`isLocalNormEverywhere_normUnits`).
-At a single finite place `v`, `isFiniteLocalNorm_of_finiteAdeleNorm_apply_eq` extracts the local
-norm condition from the `v`-component of `finiteAdeleNorm`.
+For an extension $`L/K` of number fields, the main result,
+{forward (full := TauCeti.GlobalNumberFields.unitEmbedding_mem_range_ideleNormMap_iff)}`unitEmbedding_mem_range_ideleNormMap_iff`,
+says that $`x \in K^x` is a norm at every place
+({name}`TauCeti.GlobalNumberFields.IsLocalNormEverywhere`) exactly when its principal idele is the
+norm of an idele of $`L`. It is the principal case of the placewise criterion
+{name (full := TauCeti.GlobalNumberFields.mem_range_ideleNormMap_iff)}`mem_range_ideleNormMap_iff`.
+With the Hasse norm theorem for cyclic extensions, which identifies global norms with principal
+ideles that are idele norms, it turns the Hasse norm principle into a statement about norm equations
+in the completions. The easy half of that principle holds for every extension: a global norm is a
+norm everywhere
+({forward (full := TauCeti.GlobalNumberFields.isLocalNormEverywhere_normUnits)}`isLocalNormEverywhere_normUnits`).
+At a single finite place $`v`,
+{forward (full := TauCeti.GlobalNumberFields.isFiniteLocalNorm_of_finiteAdeleNorm_apply_eq)}`isFiniteLocalNorm_of_finiteAdeleNorm_apply_eq`
+extracts the local norm condition from the $`v`-component of
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`finiteAdeleNorm`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §2.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2 (norms of ideles) and §4 (the Hasse norm
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2 (norms of ideles) and §4 (the Hasse norm
   theorem).
 -/
 
@@ -39,9 +47,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [NumberField K] [NumberField L]
 
-/-- **Principal idele norms are local norms everywhere.** For an extension `L/K` of number fields,
-the principal idele of `x ∈ Kˣ` is the norm of an idele of `L` exactly when `x` is a norm from the
-local étale algebra `K_v ⊗[K] L` at every finite and every infinite place `v` of `K`. -/
+/-- *Principal idele norms are local norms everywhere.* For an extension $`L/K` of number fields,
+the principal idele of $`x \in K^x` is the norm of an idele of {lean}`L` exactly when {lean}`x` is a
+norm from the local étale algebra $`K_v \otimes_{K} L` at every finite and every infinite place $`v`
+of {lean}`K`. -/
 theorem unitEmbedding_mem_range_ideleNormMap_iff (x : Kˣ) :
     IdeleGroup.unitEmbedding (𝓞 K) K x ∈ (ideleNormMap K L).toMonoidHom.range ↔
       IsLocalNormEverywhere K L x := by
@@ -49,7 +58,7 @@ theorem unitEmbedding_mem_range_ideleNormMap_iff (x : Kˣ) :
     InfinitePlace.ideleInfiniteCoord_unitEmbedding, isLocalNormEverywhere_def,
     isFiniteLocalNorm_def, isInfiniteLocalNorm_def]
 
-/-- **A global norm is a local norm everywhere.** This is the easy half of the Hasse norm
+/-- *A global norm is a local norm everywhere.* This is the easy half of the Hasse norm
 principle, valid for every extension of number fields. -/
 theorem isLocalNormEverywhere_normUnits (y : Lˣ) :
     IsLocalNormEverywhere K L (Algebra.normUnits K y) :=
@@ -57,8 +66,8 @@ theorem isLocalNormEverywhere_normUnits (y : Lˣ) :
     ⟨IdeleGroup.unitEmbedding (𝓞 L) L y, ideleNormMap_unitEmbedding K L y⟩
 
 open scoped AdicCompletionExtension in
-/-- If the `v`-component of `finiteAdeleNorm K L t` equals the image of `k ∈ Kˣ` in `K_v`,
-then `k` is a local norm at the finite place `v`. -/
+/-- If the {lean}`v`-component of {lean}`finiteAdeleNorm K L t` equals the image of $`k \in K^x` in
+$`K_v`, then {lean}`k` is a local norm at the finite place {lean}`v`. -/
 theorem isFiniteLocalNorm_of_finiteAdeleNorm_apply_eq (v : HeightOneSpectrum (𝓞 K))
     {t : FiniteAdeleRing (𝓞 L) L} {k : Kˣ}
     (hk : finiteAdeleNorm K L t v = algebraMap K (v.adicCompletion K) k) :

@@ -9,15 +9,19 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Extension
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.One
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Extension
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of ideles and its global norm
 
-Extension of adeles induces a continuous homomorphism on units, with the units topology,
-and carries principal ideles to principal ideles. It therefore descends to idele classes.
-For integral extensions of Dedekind domains, `IdeleGroup.toFiniteIdele_unitsMap_adeleExtension`
+Extension of adeles induces a continuous homomorphism on units, with the units topology, and carries
+principal ideles to principal ideles. It therefore descends to idele classes. For integral
+extensions of Dedekind domains,
+{forward (full := NumberField.IdeleGroup.toFiniteIdele_unitsMap_adeleExtension)}`IdeleGroup.toFiniteIdele_unitsMap_adeleExtension`
 shows that taking the finite component commutes with extension on units, using
-`NumberField.adeleExtension_snd`.
+{name}`NumberField.adeleExtension_snd`.
 
 The number-field maps on ideles and idele classes compose in towers and raise the global norm
 to the field degree. This is extension
@@ -29,12 +33,14 @@ place contributes degree two. No Galois hypothesis is used.
 
 An idele or idele class concentrated at a single finite or infinite place extends to the product
 over the places above it of the single-place elements carrying the images of the local component
-(`ideleExtension_ofAdicCompletion`, `ideleClassExtension_ofAdicCompletion`,
-`ideleExtension_ofCompletion`, `ideleClassExtension_ofCompletion`).
+({forward (full := TauCeti.GlobalNumberFields.ideleExtension_ofAdicCompletion)}`ideleExtension_ofAdicCompletion`,
+{forward (full := TauCeti.GlobalNumberFields.ideleClassExtension_ofAdicCompletion)}`ideleClassExtension_ofAdicCompletion`,
+{forward (full := TauCeti.GlobalNumberFields.ideleExtension_ofCompletion)}`ideleExtension_ofCompletion`,
+{forward (full := TauCeti.GlobalNumberFields.ideleClassExtension_ofCompletion)}`ideleClassExtension_ofCompletion`).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter VI, §1.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter VI, §1.
 -/
 
 public section
@@ -52,7 +58,7 @@ variable {R K B L : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra 
   [IsScalarTower R B L]
 
 /-- Taking the finite component of an idele commutes with extension along an integral extension
-of Dedekind domains with fraction fields `K` and `L`. -/
+of Dedekind domains with fraction fields {lean}`K` and {lean}`L`. -/
 @[simp]
 theorem toFiniteIdele_unitsMap_adeleExtension (x : IdeleGroup R K) :
     toFiniteIdele B L (Units.map (NumberField.adeleExtension R K B L : _ →* _) x) =
@@ -84,7 +90,7 @@ theorem coe_ideleExtension (x : IdeleGroup (𝓞 K) K) :
 theorem continuous_ideleExtension : Continuous (ideleExtension K L) :=
   (NumberField.continuous_adeleExtension (𝓞 K) K (𝓞 L) L).units_map _
 
-/-- Extension carries a principal idele to the principal idele of the same element in `L`. -/
+/-- Extension carries a principal idele to the principal idele of the same element in {lean}`L`. -/
 @[simp]
 theorem ideleExtension_unitEmbedding (x : Kˣ) :
     ideleExtension K L (IdeleGroup.unitEmbedding (𝓞 K) K x) =
@@ -261,9 +267,11 @@ theorem ideleClassNorm_ideleClassExtension (x : IdeleClassGroup (𝓞 K) K) :
 
 variable (K L)
 
-/-- **Extension of an idele concentrated at a finite place.** Extending `ofAdicCompletion v u` from
-`K` to `L` decomposes it as the product over the finite places `w` of `L` above `v` of
-`ofAdicCompletion w` applied to the image of `u` in `L_wˣ`. -/
+/-- *Extension of an idele concentrated at a finite place.* Extending
+$`\operatorname{ofAdicCompletion}(v, u)` from {lean}`K` to {lean}`L` decomposes it as the product
+over the finite places $`w` of {lean}`L` above {lean}`v` of
+{forward_lean (ns := NumberField.IdeleGroup)}`ofAdicCompletion w` applied to the image of {lean}`u`
+in $`L_w^x`. -/
 theorem ideleExtension_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
     (u : (v.adicCompletion K)ˣ) :
     ideleExtension K L (IdeleGroup.ofAdicCompletion (𝓞 K) K v u) =
@@ -291,9 +299,9 @@ theorem ideleExtension_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
         Finset.prod_eq_one fun w' _ ↦
           w.ideleFiniteCoord_ofAdicCompletion_of_ne (fun h ↦ hw (h ▸ w'.property)) _]
 
-/-- **Extension of an idele class concentrated at a finite place.** Extending
-`IdeleClassGroup.ofAdicCompletion v u` from `K` to `L` decomposes it into the product over the
-finite places `w` of `L` above `v`. -/
+/-- *Extension of an idele class concentrated at a finite place.* Extending
+{lean}`IdeleClassGroup.ofAdicCompletion (𝓞 K) K v u` from {lean}`K` to {lean}`L` decomposes it into
+the product over the finite places $`w` of {lean}`L` above {lean}`v`. -/
 theorem ideleClassExtension_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
     (u : (v.adicCompletion K)ˣ) :
     ideleClassExtension K L (IdeleClassGroup.ofAdicCompletion (𝓞 K) K v u) =
@@ -308,9 +316,11 @@ theorem ideleClassExtension_ofAdicCompletion (v : HeightOneSpectrum (𝓞 K))
     ← QuotientGroup.mk'_apply, map_prod]
   simp only [QuotientGroup.mk'_apply, IdeleClassGroup.ofAdicCompletion_apply]
 
-/-- **Extension of an idele concentrated at an infinite place.** Extending `ofCompletion v u` from
-`K` to `L` decomposes it as the product over the infinite places `w` of `L` above `v` of
-`ofCompletion w` applied to the image of `u` in `L_wˣ`. -/
+/-- *Extension of an idele concentrated at an infinite place.* Extending
+$`\operatorname{ofCompletion}(v, u)` from {lean}`K` to {lean}`L` decomposes it as the product over
+the infinite places $`w` of {lean}`L` above {lean}`v` of
+{forward_lean (ns := NumberField.IdeleGroup)}`ofCompletion w` applied to the image of {lean}`u` in
+$`L_w^x`. -/
 theorem ideleExtension_ofCompletion (v : InfinitePlace K) (u : v.Completionˣ) :
     ideleExtension K L (IdeleGroup.ofCompletion (𝓞 K) K v u) =
       ∏ᶠ w : {w : InfinitePlace L // w.LiesOver v},
@@ -336,9 +346,9 @@ theorem ideleExtension_ofCompletion (v : InfinitePlace K) (u : v.Completionˣ) :
           w.ideleInfiniteCoord_ofCompletion_of_ne (fun h ↦ hw (h ▸ w'.property)) _]
   · simp [ideleFiniteCoord_ideleExtension, map_prod]
 
-/-- **Extension of an idele class concentrated at an infinite place.** Extending
-`IdeleClassGroup.ofCompletion v u` from `K` to `L` decomposes it into the product over the infinite
-places `w` of `L` above `v`. -/
+/-- *Extension of an idele class concentrated at an infinite place.* Extending
+{lean}`IdeleClassGroup.ofCompletion (𝓞 K) K v u` from {lean}`K` to {lean}`L` decomposes it into the
+product over the infinite places $`w` of {lean}`L` above {lean}`v`. -/
 theorem ideleClassExtension_ofCompletion (v : InfinitePlace K) (u : v.Completionˣ) :
     ideleClassExtension K L (IdeleClassGroup.ofCompletion (𝓞 K) K v u) =
       ∏ᶠ w : {w : InfinitePlace L // w.LiesOver v},

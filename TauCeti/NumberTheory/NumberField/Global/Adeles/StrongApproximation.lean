@@ -15,49 +15,55 @@ import TauCeti.NumberTheory.NumberField.Global.Approximation.Strong
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Completion.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.Topology.Instances.Matrix.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong approximation in the adele ring, omitting finite places
 
-Let `K` be a number field and `S` a set of finite places of `K`. The adeles *supported on `S`*,
-`𝔸_S`, are those vanishing at every infinite place and at every finite place outside `S`; they
-form an ideal of the adele ring (`NumberField.AdeleRing.supported`).
+Let $`K` be a number field and $`S` a set of finite places of $`K`. The adeles _supported on $`S`_,
+$`\mathbb{A}_S`, are those vanishing at every infinite place and at every finite place outside $`S`;
+they form an ideal of the adele ring ({forward}`NumberField.AdeleRing.supported`).
 
-The diagonal copy of `K` is discrete in the adele ring, so `K + 𝔸_∅ = K` is not dense. As soon as
-`S` is nonempty, `K + 𝔸_S` is dense (`NumberField.AdeleRing.dense_range_algebraMap_add_supported`):
-this is strong approximation for the additive group, with the infinite places kept and the
-finite places of `S` left out. It follows from strong approximation away from one finite place
-`v₀ ∈ S` (`TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`): an
-element `x ∈ K` close to a given adele at the infinite places and at finitely many finite places
-other than `v₀`, and integral at the other finite places other than `v₀`, differs from the adele
-by an element of `𝔸_{v₀}` up to a small error.
+The diagonal copy of $`K` is discrete in the adele ring, so $`K + \mathbb{A}_\emptyset = K` is not
+dense. As soon as $`S` is nonempty, $`K + \mathbb{A}_S` is dense
+({forward}`NumberField.AdeleRing.dense_range_algebraMap_add_supported`): this is strong
+approximation for the additive group, with the infinite places kept and the finite places of $`S`
+left out. It follows from strong approximation away from one finite place $`v_0 \in S`
+({name}`TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one`): an element
+$`x \in K` close to a given adele at the infinite places and at finitely many finite places other
+than $`v_0`, and integral at the other finite places other than $`v_0`, differs from the adele by an
+element of $`\mathbb{A}_{v_0}` up to a small error.
 
-Because `𝔸_S` is an ideal, the matrices with entries in `𝔸_S` are stable under left multiplication
-by every matrix over the adeles. So for every `x ∈ GL_n(𝔸)` and every index type `κ`, the set
-`{x⁻¹ξ + u}`, with `ξ` a matrix over `K` and `u` a matrix over `𝔸_S`, is dense in the `n × κ`
-matrices over the adeles
-(`NumberField.AdeleRing.dense_range_inv_mul_map_algebraMap_add_supported`).
+Because $`\mathbb{A}_S` is an ideal, the matrices with entries in $`\mathbb{A}_S` are stable under
+left multiplication by every matrix over the adeles. So for every
+$`x \in \operatorname{GL}_n(\mathbb{A})` and every index type $`\kappa`, the set
+$`\{x^{-1}\xi + u\}`, with $`\xi` a matrix over $`K` and $`u` a matrix over $`\mathbb{A}_S`, is
+dense in the $`n \times \kappa` matrices over the adeles
+({forward}`NumberField.AdeleRing.dense_range_inv_mul_map_algebraMap_add_supported`).
 
 ## Main definitions
 
-* `NumberField.AdeleRing.supported`: the ideal `𝔸_S` of adeles supported on a set `S` of finite
-  places.
+* {forward}`NumberField.AdeleRing.supported`: the ideal $`\mathbb{A}_S` of adeles supported on a set
+  $`S` of finite places.
 
 ## Main results
 
-* `NumberField.AdeleRing.dense_range_algebraMap_add_supported`: `K + 𝔸_S` is dense in the adele
-  ring for nonempty `S`.
-* `NumberField.AdeleRing.dense_range_inv_mul_map_algebraMap_add_supported`: the matrix form,
-  after moving by `x⁻¹` for `x ∈ GL_n(𝔸)`.
-* `NumberField.AdeleRing.dense_prod_inv_mul_map_algebraMap_add_supported`: the matrix form read
-  on pairs `(c_∞, c_f)` of matrices over the infinite and the finite adeles, the pairs
-  `(x_∞⁻¹ ξ, x_f⁻¹ ξ + u)` with `u` finite and supported on `S` (`e_S • u = u` for the idempotent
-  `e_S = IsDedekindDomain.FiniteAdeleRing.indicatorOne S`) being dense.
+* {forward}`NumberField.AdeleRing.dense_range_algebraMap_add_supported`: $`K + \mathbb{A}_S` is
+  dense in the adele ring for nonempty $`S`.
+* {forward}`NumberField.AdeleRing.dense_range_inv_mul_map_algebraMap_add_supported`: the matrix
+  form, after moving by $`x^{-1}` for $`x \in \operatorname{GL}_n(\mathbb{A})`.
+* {forward}`NumberField.AdeleRing.dense_prod_inv_mul_map_algebraMap_add_supported`: the matrix form
+  read on pairs $`(c_{\infty}, c_f)` of matrices over the infinite and the finite adeles, the pairs
+  $`(x_{\infty}^{-1} \xi, x_f^{-1} \xi + u)` with $`u` finite and supported on $`S`
+  ($`e_S \cdot u = u` for the idempotent $`e_S` =
+  {name}`IsDedekindDomain.FiniteAdeleRing.indicatorOne` $`S`) being dense.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §15.
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, Vol. I,
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §15.
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, Vol. I,
   2nd ed., Lemma 5.7 (strong approximation for unipotent groups).
 -/
 
@@ -73,8 +79,9 @@ namespace NumberField.AdeleRing
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
-/-- The adeles *supported on* a set `S` of finite places: those vanishing at every infinite place
-and at every finite place outside `S`. They form an ideal `𝔸_S` of the adele ring. -/
+/-- The adeles _supported on_ a set {lean}`S` of finite places: those vanishing at every infinite
+place and at every finite place outside {lean}`S`. They form an ideal $`\mathbb{A}_S` of the adele
+ring. -/
 def supported (S : Set (HeightOneSpectrum R)) : Ideal (AdeleRing R K) where
   carrier := {a | a.1 = 0 ∧ ∀ v ∉ S, a.2 v = 0}
   add_mem' {a b} ha hb := ⟨by rw [fst_add, ha.1, hb.1, add_zero], fun v hv ↦ by
@@ -85,27 +92,27 @@ def supported (S : Set (HeightOneSpectrum R)) : Ideal (AdeleRing R K) where
 
 variable {R K}
 
-/-- An adele is supported on `S` when it vanishes at every infinite place and at every finite
-place outside `S`. -/
+/-- An adele is supported on {lean}`S` when it vanishes at every infinite place and at every finite
+place outside {lean}`S`. -/
 @[simp]
 theorem mem_supported {S : Set (HeightOneSpectrum R)} {a : AdeleRing R K} :
     a ∈ supported R K S ↔ a.1 = 0 ∧ ∀ v ∉ S, a.2 v = 0 :=
   Iff.rfl
 
 variable (R K) in
-/-- The ideal of adeles supported on `S` grows with `S`. -/
+/-- The ideal of adeles supported on $`S` grows with $`S`. -/
 theorem supported_mono : Monotone (supported R K) :=
   fun _ _ hST _ ha ↦ ⟨ha.1, fun v hv ↦ ha.2 v fun h ↦ hv (hST h)⟩
 
 variable (R K) in
-/-- Only `0` is supported on the empty set of places. -/
+/-- Only $`0` is supported on the empty set of places. -/
 @[simp]
 theorem supported_empty : supported R K ∅ = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun a ha ↦ Prod.ext ha.1 ?_
   exact FiniteAdeleRing.ext K fun v ↦ ha.2 v (Set.notMem_empty v)
 
-/-- The adele that is `z` at the finite place `v` and `0` at every other place, infinite or
-finite, is supported on every set of finite places containing `v`. -/
+/-- The adele that is {lean}`z` at the finite place {lean}`v` and $`0` at every other place,
+infinite or finite, is supported on every set of finite places containing {lean}`v`. -/
 theorem single_mem_supported {S : Set (HeightOneSpectrum R)} {v : HeightOneSpectrum R}
     (hv : v ∈ S) (z : v.adicCompletion K) :
     ((0, FiniteAdeleRing.single K v z) : AdeleRing R K) ∈ supported R K S :=
@@ -114,12 +121,12 @@ theorem single_mem_supported {S : Set (HeightOneSpectrum R)} {v : HeightOneSpect
 variable [NumberField K]
 
 open Classical in
-/-- The finite part of strong approximation omitting one finite place `v₀`. Let `a` be a finite
-adele integral outside a finite set `J` of places, `I` a finite set of places and `n` exponents.
-Let `x ∈ K` satisfy `v(x - a v) ≤ exp (-n v)` at the places of `I ∪ J` other than `v₀`, and be
-integral at every other place other than `v₀`. Then the finite adele that is `a v₀` at `v₀` and
-`x` elsewhere differs from `a` by an integral finite adele `b` with `v(b v) ≤ exp (-n v)` at the
-places of `I`. -/
+/-- The finite part of strong approximation omitting one finite place {lean}`v₀`. Let {lean}`a` be a
+finite adele integral outside a finite set {lean}`J` of places, {lean}`I` a finite set of places and
+{lean}`n` exponents. Let $`x \in K` satisfy $`v(x - a(v)) \le \exp(-n(v))` at the places of
+$`I \cup J` other than {lean}`v₀`, and be integral at every other place other than {lean}`v₀`. Then
+the finite adele that is {lean}`a v₀` at {lean}`v₀` and {lean}`x` elsewhere differs from {lean}`a`
+by an integral finite adele $`b` with $`v(b(v)) \le \exp(-n(v))` at the places of {lean}`I`. -/
 private theorem finitePart_sub_mem (a : FiniteAdeleRing (𝓞 K) K) (v₀ : HeightOneSpectrum (𝓞 K))
     (I J : Finset (HeightOneSpectrum (𝓞 K))) (n : HeightOneSpectrum (𝓞 K) → ℕ)
     (hJ : a ∈ FiniteAdeleRing.sIntegralAdeles (𝓞 K) K J) (x : K)
@@ -153,8 +160,8 @@ private theorem finitePart_sub_mem (a : FiniteAdeleRing (𝓞 K) K) (v₀ : Heig
     rw [hb v hv₀]
     exact hxU v (Finset.mem_erase.2 ⟨hv₀, Finset.mem_union_left _ hv⟩)
 
-/-- Strong approximation omitting a single finite place `v₀`: `K + 𝔸_{v₀}` is dense in the
-adele ring. -/
+/-- Strong approximation omitting a single finite place {lean}`v₀`: $`K + \mathbb{A}_{v_0}` is dense
+in the adele ring. -/
 private theorem dense_range_algebraMap_add_supported_singleton (v₀ : HeightOneSpectrum (𝓞 K)) :
     Dense (Set.range (algebraMap K (AdeleRing (𝓞 K) K)) +
       (supported (𝓞 K) K {v₀} : Set (AdeleRing (𝓞 K) K))) := by
@@ -189,12 +196,12 @@ private theorem dense_range_algebraMap_add_supported_singleton (v₀ : HeightOne
     simp [InfinitePlace.Completion.algebraMap_apply_eq_coe]
   · simpa using hIn _ hb hbI
 
-/-- **Strong approximation omitting finite places.** For a nonempty set `S` of finite places of a
-number field `K`, the sum `K + 𝔸_S` of the diagonal copy of `K` and the adeles supported on `S` is
-dense in the adele ring.
+/-- *Strong approximation omitting finite places.* For a nonempty set {lean}`S` of finite places of
+a number field {lean}`K`, the sum $`K + \mathbb{A}_S` of the diagonal copy of {lean}`K` and the
+adeles supported on {lean}`S` is dense in the adele ring.
 
-Some place must be left out: for `S = ∅` the sum is the diagonal copy of `K`, which is
-discrete. -/
+Some place must be left out: for $`S = \emptyset` the sum is the diagonal copy of {lean}`K`, which
+is discrete. -/
 theorem dense_range_algebraMap_add_supported {S : Set (HeightOneSpectrum (𝓞 K))}
     (hS : S.Nonempty) :
     Dense (Set.range (algebraMap K (AdeleRing (𝓞 K) K)) +
@@ -203,10 +210,11 @@ theorem dense_range_algebraMap_add_supported {S : Set (HeightOneSpectrum (𝓞 K
   exact (dense_range_algebraMap_add_supported_singleton v₀).mono <| Set.add_subset_add_left <|
     supported_mono _ _ (Set.singleton_subset_iff.2 hv₀)
 
-/-- **Strong approximation omitting finite places, for matrices.** For a nonempty set `S` of finite
-places of a number field `K` and `x ∈ GL_ι(𝔸)`, the matrices `x⁻¹ξ + u`, with `ξ` an `ι × κ` matrix
-over `K` and `u` an `ι × κ` matrix with entries in `𝔸_S`, are dense in the `ι × κ` matrices over
-the adeles. -/
+/-- *Strong approximation omitting finite places, for matrices.* For a nonempty set {lean}`S` of
+finite places of a number field {lean}`K` and $`x \in \operatorname{GL}_{\iota}(\mathbb{A})`, the
+matrices $`x^{-1}\xi + u`, with $`\xi` an $`\iota \times \kappa` matrix over {lean}`K` and $`u` an
+$`\iota \times \kappa` matrix with entries in $`\mathbb{A}_S`, are dense in the
+$`\iota \times \kappa` matrices over the adeles. -/
 theorem dense_range_inv_mul_map_algebraMap_add_supported {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Nonempty) (x : GL ι (AdeleRing (𝓞 K) K)) :
     Dense (Set.range (fun ξ : Matrix ι κ K ↦
@@ -238,10 +246,11 @@ theorem dense_range_inv_mul_map_algebraMap_add_supported {ι κ : Type*} [Fintyp
     simp only [Matrix.add_apply, Matrix.map_apply, Matrix.of_apply, hξ, huM]
 
 open Matrix in
-/-- **Strong approximation omitting finite places, in archimedean and finite components.** For a
-nonempty set `S` of finite places and `x = (x_∞, x_f)`, the pairs `(x_∞⁻¹ ξ, x_f⁻¹ ξ + u)`, with
-`ξ` a matrix over `K` and `u` a matrix over the finite adeles supported on `S`, are dense in the
-pairs of matrices over the infinite and the finite adeles. -/
+/-- *Strong approximation omitting finite places, in archimedean and finite components.* For a
+nonempty set {lean}`S` of finite places and $`x = (x_{\infty}, x_f)`, the pairs
+$`(x_{\infty}^{-1} \xi, x_f^{-1} \xi + u)`, with $`\xi` a matrix over {lean}`K` and $`u` a matrix
+over the finite adeles supported on {lean}`S`, are dense in the pairs of matrices over the infinite
+and the finite adeles. -/
 theorem dense_prod_inv_mul_map_algebraMap_add_supported {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     {S : Set (HeightOneSpectrum (𝓞 K))} (hS : S.Nonempty)
     (x : GL ι (InfiniteAdeleRing K) × GL ι 𝔸ᶠ[K]) :

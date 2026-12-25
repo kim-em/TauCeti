@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.ClassGroup.Primary
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.ClassGroupAction
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic action on the primary class module
 
@@ -15,7 +17,7 @@ The action on the p-primary subgroup is the restriction of the covariant action 
 classes. The comparison with the tensor action makes the same character computations
 available in both models, including when p divides the conductor.
 
-See R. Sharifi, *Iwasawa Theory*, §§1.3 and 2.8.
+See R. Sharifi, _Iwasawa Theory_, §§1.3 and 2.8.
 -/
 
 public noncomputable section
@@ -30,7 +32,7 @@ open TauCeti.AddCommGroup
 variable (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m] (K : Type*) [Field K] [NumberField K]
   [IsCyclotomicExtension {m} ℚ K]
 
-/-- The linear action of unit residues on the p-primary class module at conductor `m`. -/
+/-- The linear action of unit residues on the p-primary class module at conductor {lean}`m`. -/
 def cyclotomicPrimaryClassAction : (ZMod m)ˣ →* Module.End ℤ_[p] (primaryClassModule p K) where
   toFun a := (cyclotomicClassGroupAction m K a).toAdditive.toAddMonoidHom.primaryComponent p
   map_one' := by

@@ -9,49 +9,59 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.NumberTheory.NumberField.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant of a number field from an integral basis
 
-If `b` is (the image in `K` of) a `ℤ`-basis of the ring of integers `𝒪_K` — an *integral
-basis* — then its rational trace-form discriminant is exactly the field discriminant,
+If $`b` is (the image in $`K` of) a $`\mathbb{Z}`-basis of the ring of integers $`\mathcal{O}_K` —
+an *integral basis* — then its rational trace-form discriminant is exactly the field discriminant,
 
-`disc b = d_K` (over `ℚ`).
+$`\operatorname{disc}(b) = d_K` (over $`\mathbb{Q}`).
 
-More usefully, this holds for any `ℚ`-basis `b` of `K` consisting of algebraic integers whose
-`ℤ`-span inside `𝒪_K` is everything: exhibiting such a spanning integral basis and evaluating
-its discriminant computes `d_K` on the nose. This is the exact-attainment half of the effective
-discriminant bound `|d_K| ≤ |disc b|`
-(`NumberField.abs_discr_le_of_basis_isIntegral`), which is strict exactly when the span
-has index `m > 1` (then `disc b = m² · d_K`). It also drives concrete discriminant computations,
-e.g. `{1, i}` is a `ℤ`-basis of the Gaussian integers and `disc {1, i} = -4` gives `d_{ℚ(i)} = -4`.
+More usefully, this holds for any $`\mathbb{Q}`-basis $`b` of $`K` consisting of algebraic integers
+whose $`\mathbb{Z}`-span inside $`\mathcal{O}_K` is everything: exhibiting such a spanning integral
+basis and evaluating its discriminant computes $`d_K` on the nose. This is the exact-attainment half
+of the effective discriminant bound $`|d_K| \le |\operatorname{disc}(b)|`
+({name (scope := "TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic")}`NumberField.abs_discr_le_of_basis_isIntegral`),
+which is strict exactly when the span has index $`m > 1` (then
+$`\operatorname{disc}(b) = m^2 \cdot d_K`). It also drives concrete discriminant computations, e.g.
+$`\{1, i\}` is a $`\mathbb{Z}`-basis of the Gaussian integers and
+$`\operatorname{disc}\{1, i\} = -4` gives $`d_{\mathbb{Q}(i)} = -4`.
 
 ## Main results
 
-* `NumberField.discr_eq_of_integralBasis`: for a `ℤ`-basis `c` of `𝒪_K`, the rational
-  discriminant of its image in `K` equals `d_K`.
-* `Submodule.discr_eq_cardQuot_sq_mul_discr`: the index formula `disc b = [𝒪_K : L]² · d_K`
-  for a `ℤ`-basis `b` of a full-rank sublattice `L` of `𝒪_K`.
-* `NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top`: the same, phrased for a
-  `ℚ`-basis `b` of algebraic integers whose `ℤ`-span (inside `𝒪_K`) is everything.
-* `NumberField.abs_discr_eq_of_basis_isIntegral_of_span_eq_top`: the matching
-  `|d_K| = |disc b|`, the equality companion of `abs_discr_le_of_basis_isIntegral`.
-* `NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`: the consumer
-  form that turns an evaluated integer basis discriminant into `d_K` exactly, with
-  `NumberField.natAbs_discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int` its
-  `natAbs` corollary.
-* `NumberField.sq_det_mapRingHom_basis_eq_discr`: for a field `F` of characteristic zero
-  receiving all `[K : ℚ]` embeddings of `K` and a `ℤ`-basis `c` of `𝒪_K`, the determinant of
-  `(σ(c_τ))_{σ, τ}` in `𝒪_F` squares to `d_K`.
+* {forward}`NumberField.discr_eq_of_integralBasis`: for a $`\mathbb{Z}`-basis $`c` of
+  $`\mathcal{O}_K`, the rational discriminant of its image in $`K` equals $`d_K`.
+* {forward}`Submodule.discr_eq_cardQuot_sq_mul_discr`: the index formula
+  $`\operatorname{disc}(b) = [\mathcal{O}_K : L]^2 \cdot d_K` for a $`\mathbb{Z}`-basis $`b` of a
+  full-rank sublattice $`L` of $`\mathcal{O}_K`.
+* {forward}`NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top`: the same, phrased for a
+  $`\mathbb{Q}`-basis $`b` of algebraic integers whose $`\mathbb{Z}`-span (inside $`\mathcal{O}_K`)
+  is everything.
+* {forward}`NumberField.abs_discr_eq_of_basis_isIntegral_of_span_eq_top`: the matching
+  $`|d_K| = |\operatorname{disc}(b)|`, the equality companion of
+  {name (scope := "TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic")}`NumberField.abs_discr_le_of_basis_isIntegral`.
+* {forward}`NumberField.discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`: the consumer
+  form that turns an evaluated integer basis discriminant into $`d_K` exactly, with
+  {forward}`NumberField.natAbs_discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int` its
+  {name}`Int.natAbs` corollary.
+* {forward}`NumberField.sq_det_mapRingHom_basis_eq_discr`: for a field $`F` of characteristic zero
+  receiving all $`[K : \mathbb{Q}]` embeddings of $`K` and a $`\mathbb{Z}`-basis $`c` of
+  $`\mathcal{O}_K`, the determinant of $`(\sigma(c_{\tau}))_{\sigma, \tau}` in $`\mathcal{O}_F`
+  squares to $`d_K`.
 
 ## Provenance
 
 No formal code is vendored. The equality is assembled from Mathlib's
-`Algebra.discr_localizationLocalization` and `NumberField.discr_eq_discr`; the `ℚ`-basis form
-constructs the `ℤ`-basis of `𝒪_K` from the spanning hypothesis. It is the exact-attainment
-companion of the bound `NumberField.abs_discr_le_of_basis_isIntegral`,
+{name}`Algebra.discr_localizationLocalization` and {name}`NumberField.discr_eq_discr`; the
+$`\mathbb{Q}`-basis form constructs the $`\mathbb{Z}`-basis of $`\mathcal{O}_K` from the spanning
+hypothesis. It is the exact-attainment companion of the bound
+{name (scope := "TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic")}`NumberField.abs_discr_le_of_basis_isIntegral`,
 whose source attribution (kim-em/erdos-unit-distance) is in
-`TauCeti/NumberTheory/EffectiveBounds/Discriminant/Basic.lean`.
+{module -checked}`TauCeti.NumberTheory.EffectiveBounds.Discriminant.Basic`.
 -/
 
 public section
@@ -63,9 +73,9 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **An integral basis attains the discriminant bound.** For a `ℤ`-basis `c` of the ring of
-integers `𝒪_K`, the rational discriminant of the induced `ℚ`-basis of `K` is exactly the field
-discriminant `d_K`. -/
+/-- *An integral basis attains the discriminant bound.* For a $`\mathbb{Z}`-basis {lean}`c` of the
+ring of integers $`\mathcal{O}_K`, the rational discriminant of the induced $`\mathbb{Q}`-basis of
+{lean}`K` is exactly the field discriminant $`d_K`. -/
 theorem discr_eq_of_integralBasis (c : Basis ι ℤ (𝓞 K)) :
     Algebra.discr ℚ (fun i => algebraMap (𝓞 K) K (c i)) = (NumberField.discr K : ℚ) := by
   rw [← discr_eq_discr K c, ← eq_intCast (algebraMap ℤ ℚ),
@@ -74,9 +84,10 @@ theorem discr_eq_of_integralBasis (c : Basis ι ℤ (𝓞 K)) :
   ext i
   simp
 
-/-- **The discriminant bound is an equality for a spanning integral basis.** If `b` is a
-`ℚ`-basis of `K` consisting of algebraic integers whose `ℤ`-span inside `𝒪_K` is all of `𝒪_K`,
-then `disc b = d_K` exactly (over `ℚ`). -/
+/-- *The discriminant bound is an equality for a spanning integral basis.* If {lean}`b` is a
+$`\mathbb{Q}`-basis of {lean}`K` consisting of algebraic integers whose $`\mathbb{Z}`-span inside
+$`\mathcal{O}_K` is all of $`\mathcal{O}_K`, then $`\operatorname{disc}(b) = d_K` exactly (over
+$`\mathbb{Q}`). -/
 theorem discr_eq_of_basis_isIntegral_of_span_eq_top (b : Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i))
     (hspan : Submodule.span ℤ (Set.range fun i => (⟨b i, hb i⟩ : 𝓞 K)) = ⊤) :
     Algebra.discr ℚ (b : ι → K) = (NumberField.discr K : ℚ) := by
@@ -90,18 +101,19 @@ theorem discr_eq_of_basis_isIntegral_of_span_eq_top (b : Basis ι ℚ K) (hb : �
   exact ((congrArg (algebraMap (𝓞 K) K) (Basis.mk_apply hli hspan.ge i)).trans
     (RingOfIntegers.map_mk (b i) (hb i))).symm
 
-/-- **The equality companion of the effective discriminant bound.** For a `ℚ`-basis of algebraic
-integers that generates `𝒪_K`, the effective bound `|d_K| ≤ |disc b|` is an equality. -/
+/-- *The equality companion of the effective discriminant bound.* For a $`\mathbb{Q}`-basis of
+algebraic integers that generates $`\mathcal{O}_K`, the effective bound
+$`|d_K| \le |\operatorname{disc}(b)|` is an equality. -/
 theorem abs_discr_eq_of_basis_isIntegral_of_span_eq_top
     (b : Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i))
     (hspan : Submodule.span ℤ (Set.range fun i => (⟨b i, hb i⟩ : 𝓞 K)) = ⊤) :
     |(NumberField.discr K : ℚ)| = |Algebra.discr ℚ (b : ι → K)| := by
   rw [discr_eq_of_basis_isIntegral_of_span_eq_top b hb hspan]
 
-/-- **Evaluating the discriminant through a spanning integral basis.** If the discriminant of a
-generating basis of algebraic integers computes to an integer `d`, then `d_K = d` exactly. This is
-the consumer form used to read off `d_K` from a concrete trace-form computation, as in the
-`ℚ(i)` example (`disc {1, i} = -4`, whence `d_{ℚ(i)} = -4`). -/
+/-- *Evaluating the discriminant through a spanning integral basis.* If the discriminant of a
+generating basis of algebraic integers computes to an integer {lean}`d`, then $`d_K = d` exactly.
+This is the consumer form used to read off $`d_K` from a concrete trace-form computation, as in the
+$`\mathbb{Q}(i)` example ($`\operatorname{disc}\{1, i\} = -4`, whence $`d_{\mathbb{Q}(i)} = -4`). -/
 theorem discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int
     (b : Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i))
     (hspan : Submodule.span ℤ (Set.range fun i => (⟨b i, hb i⟩ : 𝓞 K)) = ⊤)
@@ -110,9 +122,10 @@ theorem discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int
   Int.cast_injective (α := ℚ) <|
     (discr_eq_of_basis_isIntegral_of_span_eq_top b hb hspan).symm.trans hd
 
-/-- **The absolute value of the discriminant from a spanning integral basis.** The `natAbs`
-corollary of `discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`, reading off `|d_K|`
-from an evaluated integer basis discriminant (in the `ℚ(i)` example, `(d_{ℚ(i)}).natAbs = 4`). -/
+/-- *The absolute value of the discriminant from a spanning integral basis.* The {name}`Int.natAbs`
+corollary of {name}`discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int`, reading off
+$`|d_K|` from an evaluated integer basis discriminant (in the $`\mathbb{Q}(i)` example,
+$`\operatorname{natAbs}(d_{\mathbb{Q}(i)}) = 4`). -/
 theorem natAbs_discr_eq_of_basis_isIntegral_of_span_eq_top_of_discr_eq_int
     (b : Basis ι ℚ K) (hb : ∀ i, IsIntegral ℤ (b i))
     (hspan : Submodule.span ℤ (Set.range fun i => (⟨b i, hb i⟩ : 𝓞 K)) = ⊤)
@@ -124,10 +137,11 @@ section Embeddings
 
 variable {F : Type*} [Field F] [CharZero F] {ι : Type*}
 
-/-- **The embedding determinant squares to the discriminant.** Let `F` be a field of
-characteristic zero receiving all `[K : ℚ]` embeddings of `K`, let `c` be a `ℤ`-basis of `𝒪_K`,
-and let `e` match the embeddings `K →+* F` with the index of `c`. Then the determinant of
-`(σ(c (e τ)))_{σ, τ}` in `𝒪_F` squares to `d_K`. -/
+/-- *The embedding determinant squares to the discriminant.* Let {lean}`F` be a field of
+characteristic zero receiving all $`[K : \mathbb{Q}]` embeddings of {lean}`K`, let {lean}`c` be a
+$`\mathbb{Z}`-basis of $`\mathcal{O}_K`, and let {lean}`e` match the embeddings {lean}`K →+* F` with
+the index of {lean}`c`. Then the determinant of $`(\sigma(c (e \tau)))_{\sigma, \tau}` in
+$`\mathcal{O}_F` squares to $`d_K`. -/
 theorem sq_det_mapRingHom_basis_eq_discr [DecidableEq (K →+* F)]
     (hF : Fintype.card (K →+* F) = finrank ℚ K) (c : Basis ι ℤ (𝓞 K)) (e : (K →+* F) ≃ ι) :
     (Matrix.of fun σ τ : K →+* F ↦ RingOfIntegers.mapRingHom σ (c (e τ))).det ^ 2 =
@@ -171,10 +185,10 @@ open NumberField
 
 variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The index formula for a full-rank sublattice.** If `b` is a `ℤ`-basis of a sublattice `L` of
-the ring of integers `𝒪_K`, with as many vectors as the rank of `𝒪_K`, then the rational
-discriminant of its image in `K` is the square of the index `[𝒪_K : L]` times the field
-discriminant `d_K`. -/
+/-- *The index formula for a full-rank sublattice.* If {lean}`b` is a $`\mathbb{Z}`-basis of a
+sublattice {lean}`L` of the ring of integers $`\mathcal{O}_K`, with as many vectors as the rank of
+$`\mathcal{O}_K`, then the rational discriminant of its image in {lean}`K` is the square of the
+index $`[\mathcal{O}_K : L]` times the field discriminant $`d_K`. -/
 theorem Submodule.discr_eq_cardQuot_sq_mul_discr (L : Submodule ℤ (𝓞 K)) (b : Basis ι ℤ L)
     (hcard : Fintype.card ι = finrank ℤ (𝓞 K)) :
     Algebra.discr ℚ (fun i => algebraMap (𝓞 K) K (b i : 𝓞 K)) =

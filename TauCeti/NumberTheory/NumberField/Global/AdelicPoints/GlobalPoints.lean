@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.IntegralModel
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
 
+set_option doc.verso true
+
 /-!
 # Global integral points of a specified model
 
-For an affine group over a fraction field `K` and a model `M` over the `S`-integers, the
-`T`-integral points for `S ⊆ T` form a subgroup of the rational points. This subgroup depends
-on the identification of the generic fibre. The local criterion describes it using the
+For an affine group over a fraction field $`K` and a model $`M` over the $`S`-integers, the
+$`T`-integral points for $`S \subseteq T` form a subgroup of the rational points. This subgroup
+depends on the identification of the generic fibre. The local criterion describes it using the
 diagonal maps into the completions, so it can be compared with adelic levels.
 
-The construction uses `TauCeti.IntegralModel.pointsMap` and its image criterion, in parallel
-with `TauCeti.IntegralModel.SIntegerModel.localPoints`. See B. Conrad, *Weil and Grothendieck
+The construction uses {name}`TauCeti.IntegralModel.pointsMap` and its image criterion, in parallel
+with {name}`TauCeti.IntegralModel.SIntegerModel.localPoints`. See B. Conrad, *Weil and Grothendieck
 approaches to adelic points*, Theorems 3.4 and 3.6.
 -/
 
@@ -33,18 +35,18 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type u} [Field K] [A
   [IsFractionRing R K] {H : Type u} [CommRing H] [HopfAlgebra K H]
   {S T U : Set (HeightOneSpectrum R)} (M : SIntegerModel R K H S)
 
-/-- The subgroup of rational points obtained from the `T`-integer points of `M` via its
+/-- The subgroup of rational points obtained from the {lean}`T`-integer points of {lean}`M` via its
 specified generic-fibre identification. -/
 noncomputable def globalPoints (T : Set (HeightOneSpectrum R)) (h : S ⊆ T) :
     Subgroup (WithConv (H →ₐ[K] K)) :=
   (pointsMap M.genericFiberEquiv (Set.integerSubalgebra K h)).range
 
-/-- The global integral subgroup is the image of the model's points over the `T`-integers. -/
+/-- The global integral subgroup is the image of the model's points over the {lean}`T`-integers. -/
 theorem globalPoints_def (h : S ⊆ T) :
     M.globalPoints T h = (pointsMap M.genericFiberEquiv (Set.integerSubalgebra K h)).range :=
   (rfl)
 
-/-- The map from the model's `T`-integer points into the rational points is injective and
+/-- The map from the model's {lean}`T`-integer points into the rational points is injective and
 identifies them with the global integral subgroup. -/
 noncomputable def globalPointsMulEquiv (h : S ⊆ T) :
     WithConv (M.coord →ₐ[S.integer K] Set.integerSubalgebra K h) ≃* M.globalPoints T h :=
@@ -66,13 +68,14 @@ theorem mem_globalPoints_iff_of_adjoin_eq_top (h : S ⊆ T) {s : Set M.coord}
     mem_mrange_pointsMap_iff_of_adjoin_eq_top _ _ hs]
   simp only [Set.mem_integerSubalgebra]
 
-/-- A rational point is `T`-integral exactly when every model coordinate is a `T`-integer. -/
+/-- A rational point is {lean}`T`-integral exactly when every model coordinate is a
+{lean}`T`-integer. -/
 theorem mem_globalPoints_iff (h : S ⊆ T) {g : WithConv (H →ₐ[K] K)} :
     g ∈ M.globalPoints T h ↔ ∀ a : M.coord, g (M.genericFiberEquiv (1 ⊗ₜ a)) ∈ T.integer K := by
   simpa only [Set.mem_univ, forall_const] using
     M.mem_globalPoints_iff_of_adjoin_eq_top h (Algebra.adjoin_univ _ _) (g := g)
 
-/-- A rational point is `T`-integral if and only if its image at every prime outside `T`
+/-- A rational point is {lean}`T`-integral if and only if its image at every prime outside {lean}`T`
 is an integral local point of the same model. -/
 theorem mem_globalPoints_iff_forall_mem_localPoints (h : S ⊆ T) {g : WithConv (H →ₐ[K] K)} :
     g ∈ M.globalPoints T h ↔ ∀ v (hv : v ∉ T),
@@ -90,8 +93,8 @@ theorem globalPoints_mono (h : S ⊆ T) (k : T ⊆ U) :
   exact (M.mem_globalPoints_iff _).2 fun a ↦
     Set.integer_mono K k ((M.mem_globalPoints_iff h).1 hg a)
 
-/-- Base change to the `T`-integers preserves the subgroup of `U`-integral points for every
-`U ⊇ T`, including `U = T`. -/
+/-- Base change to the {lean}`T`-integers preserves the subgroup of {lean}`U`-integral points for
+every $`U \supseteq T`, including $`U = T`. -/
 theorem globalPoints_enlarge (h : S ⊆ T) (k : T ⊆ U) [Algebra (S.integer K) (T.integer K)]
     [IsScalarTower (S.integer K) (T.integer K) K] :
     (M.enlarge T).globalPoints U k = M.globalPoints U (h.trans k) := by

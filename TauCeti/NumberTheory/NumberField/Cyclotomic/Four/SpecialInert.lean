@@ -9,24 +9,29 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 public import TauCeti.NumberTheory.NumberField.Ideal.SpecialInert.VerySpecial
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Special and very special inert primes of `ℚ(i)`
+# Special and very special inert primes of $`\mathbb{Q}(i)`
 
-Let `K = ℚ(i)`, here any `4`-th cyclotomic extension of `ℚ`. A rational prime `q` is special
-inert in `K` (`Ideal.IsSpecialInert`) exactly when `q ≡ 3 (mod 4)`
-(`TauCeti.NumberField.isSpecialInert_span_natCast_iff_of_four`): such a prime is odd, unramified
-in `K` since only `2` ramifies, and stays prime in `𝓞 K = ℤ[i]`
-(`TauCeti.prime_natCast_of_mod_four_eq_three`). A prime `q ≡ 1 (mod 4)` has residue degree
-`orderOf (q mod 4) = 1` in `K`, while a special inert prime would have residue degree
-`[K : ℚ] = 2` (`Ideal.IsSpecialInert.inertiaDeg_int_map`), so it is not special inert; neither is
-the even prime `2`.
+Let $`K = \mathbb{Q}(i)`, here any $`4`-th cyclotomic extension of $`\mathbb{Q}`. A rational prime
+$`q` is special inert in $`K` ({name}`Ideal.IsSpecialInert`) exactly when
+$`q \equiv 3 (\operatorname{mod}(4))`
+({forward}`TauCeti.NumberField.isSpecialInert_span_natCast_iff_of_four`): such a prime is odd,
+unramified in $`K` since only $`2` ramifies, and stays prime in $`\mathcal{O} K = \mathbb{Z}[i]`
+({name}`TauCeti.prime_natCast_of_mod_four_eq_three`). A prime $`q \equiv 1 (\operatorname{mod}(4))`
+has residue degree $`\operatorname{orderOf}(q \bmod 4) = 1` in $`K`, while a special inert prime
+would have residue degree $`[K : \mathbb{Q}] = 2` ({name}`Ideal.IsSpecialInert.inertiaDeg_int_map`),
+so it is not special inert; neither is the even prime $`2`.
 
-Since `ℚ(i)` is Galois over `ℚ`, it is its own reflexive closure, so very special inertness
-(`Ideal.IsVerySpecialInert`) is special inertness there. The maximal real subfield of `ℚ(i)` is
-`ℚ`, and the prime `q` of it is very special inert exactly when `q ≡ 3 (mod 4)`
-(`TauCeti.NumberField.isVerySpecialInert_span_natCast_iff_of_four`); for example `3` is very
-special inert, while `5` and `2` are not.
+Since $`\mathbb{Q}(i)` is Galois over $`\mathbb{Q}`, it is its own reflexive closure, so very
+special inertness ({name}`Ideal.IsVerySpecialInert`) is special inertness there. The maximal real
+subfield of $`\mathbb{Q}(i)` is $`\mathbb{Q}`, and the prime $`q` of it is very special inert
+exactly when $`q \equiv 3 (\operatorname{mod}(4))`
+({forward}`TauCeti.NumberField.isVerySpecialInert_span_natCast_iff_of_four`); for example $`3` is
+very special inert, while $`5` and $`2` are not.
 -/
 
 public section
@@ -37,7 +42,8 @@ namespace TauCeti.NumberField
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- The prime `q` of `ℚ` is special inert in `ℚ(i)` exactly when `q ≡ 3 (mod 4)`. -/
+/-- The prime {lean}`q` of $`\mathbb{Q}` is special inert in $`\mathbb{Q}(i)` exactly when
+$`q \equiv 3 (\operatorname{mod}(4))`. -/
 theorem isSpecialInert_span_natCast_iff_of_four {q : ℕ} :
     (span {(q : 𝓞 ℚ)}).IsSpecialInert K ↔ q.Prime ∧ q % 4 = 3 := by
   have hN : absNorm (span {(q : 𝓞 ℚ)}) = q :=
@@ -76,8 +82,9 @@ theorem isSpecialInert_span_natCast_iff_of_four {q : ℕ} :
       exact (span_singleton_prime (by exact_mod_cast hq.ne_zero)).mpr
         (prime_natCast_of_mod_four_eq_three hq h3)
 
-/-- The prime `q` of the maximal real subfield `ℚ` of `ℚ(i)` is very special inert, for any
-complex embedding `τ` of `ℚ(i)`, exactly when `q ≡ 3 (mod 4)`. -/
+/-- The prime {lean}`q` of the maximal real subfield $`\mathbb{Q}` of $`\mathbb{Q}(i)` is very
+special inert, for any complex embedding {lean}`τ` of $`\mathbb{Q}(i)`, exactly when
+$`q \equiv 3 (\operatorname{mod}(4))`. -/
 theorem isVerySpecialInert_span_natCast_iff_of_four (τ : K →+* ℂ) {q : ℕ} :
     (span {(q : 𝓞 (maximalRealSubfield K))}).IsVerySpecialInert τ ↔ q.Prime ∧ q % 4 = 3 := by
   have := IsCyclotomicExtension.Rat.isCMField K (S := {4}) ⟨4, rfl, by norm_num⟩

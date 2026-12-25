@@ -13,6 +13,8 @@ import TauCeti.Topology.Algebra.GroupWithZero.Squares
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.Group.Even
 
+set_option doc.verso true
+
 /-!
 # Weak approximation in local square classes
 
@@ -23,7 +25,7 @@ local behavior.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, Springer (1963), 72:1.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, Springer (1963), 72:1.
 -/
 
 public section

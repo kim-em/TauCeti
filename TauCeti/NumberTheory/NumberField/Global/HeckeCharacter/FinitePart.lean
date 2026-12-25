@@ -11,27 +11,35 @@ import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteComponent
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.PrincipalFinite
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Congruence
 
+set_option doc.verso true
+
 /-!
 # The finite restriction of an algebraic Hecke character
 
-Two facts hold for every Hecke character `χ` of a number field `K`. Its restriction
-`χ.finitePart` to the finite ideles has open kernel, as `χ` is trivial on the finite parts of an
-idele congruence subgroup. If the infinity type of `χ` is that of an algebraic infinity type `n`,
-then `χ.finitePart` is `a ↦ ∏_τ τ(a)^{-n_τ}` on principal finite ideles. Together these are the
-hypotheses of `MonoidHom.exists_pow_eq_prod_of_isOpen_ker`.
+Two facts hold for every Hecke character $`\chi` of a number field $`K`. Its restriction
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.finitePart)}`HeckeCharacter.finitePart`
+to the finite ideles has open kernel, as $`\chi` is trivial on the finite parts of an idele
+congruence subgroup. If the infinity type of $`\chi` is that of an algebraic infinity type $`n`,
+then the finite restriction of $`\chi` is $`a \mapsto \prod_{\tau} \tau(a)^{-n_{\tau}}` on
+principal finite ideles. Together these are the hypotheses of
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Values")}`MonoidHom.exists_pow_eq_prod_of_isOpen_ker`.
 
 ## Main results
 
-* `HeckeCharacter.isOpen_ker_finitePart`: the finite restriction has open kernel.
-* `HeckeCharacter.coe_finitePart_unitEmbedding_of_infinityType_eq`: the finite restriction of an
-  algebraic Hecke character on principal finite ideles.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.isOpen_ker_finitePart`: the finite
+  restriction has open kernel.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.coe_finitePart_unitEmbedding_of_infinityType_eq`:
+  the finite restriction of an algebraic Hecke character on principal finite ideles.
 
 ## Provenance
 
-These are the two general steps of the proof of `New.AutChar.HasWeight.baseChangeAlgebraic` in
-`grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
+These are the two general steps of the proof of [New.AutChar.HasWeight.baseChangeAlgebraic][grh-336]
+in [grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean][grh-file] of
+[grh-lean at 72fead1](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
 Anthropic, PBC), stated here for an arbitrary Hecke character.
+
+[grh-336]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L336
+[grh-file]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean
 -/
 
 public section
@@ -43,7 +51,7 @@ namespace TauCeti.GlobalNumberFields.HeckeCharacter
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The finite restriction of a Hecke character has open kernel.** It contains the finite
+/-- *The finite restriction of a Hecke character has open kernel.* It contains the finite
 ideles in an idele congruence subgroup, on whose finite parts the character is trivial. -/
 theorem isOpen_ker_finitePart (χ : HeckeCharacter K) :
     IsOpen ((χ.finitePart : (FiniteAdeleRing (𝓞 K) K)ˣ →* ℂˣ).ker :
@@ -56,9 +64,10 @@ theorem isOpen_ker_finitePart (χ : HeckeCharacter K) :
   rw [IdeleGroup.toFiniteIdele_ofFiniteIdele] at h
   simpa [MonoidHom.mem_ker] using h
 
-/-- **The finite restriction of an algebraic Hecke character on principal finite ideles.** If the
-infinity type of `χ` is that of the algebraic infinity type `n`, then at the principal finite idele
-of `a ∈ Kˣ` the finite restriction of `χ` is `∏_τ τ(a)^{-n_τ}`. -/
+/-- *The finite restriction of an algebraic Hecke character on principal finite ideles.* If the
+infinity type of {lean}`χ` is that of the algebraic infinity type {lean}`n`, then at the principal
+finite idele of $`a \in K^x` the finite restriction of {lean}`χ` is
+$`\prod_{\tau} \tau(a)^{-n_{\tau}}`. -/
 theorem coe_finitePart_unitEmbedding_of_infinityType_eq (χ : HeckeCharacter K)
     {n : AlgebraicInfinityType K} (hn : χ.infinityType = n.toContinuous) (a : Kˣ) :
     (χ.finitePart (FiniteAdeleRing.unitEmbedding (𝓞 K) K a) : ℂ) =

@@ -12,72 +12,84 @@ import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 import TauCeti.RingTheory.Norm.Congruence
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary elements of the Eisenstein integers
 
-Let `K = ℚ(ζ₃)`, so that `𝓞 K = ℤ[ω]` for a primitive cube root of unity `ω`. Two normalisations
-of elements of `𝓞 K` prime to `3` are in use, and this file names each by its predicate:
+Let $`K = \mathbb{Q}(\zeta_3)`, so that $`\mathcal{O} K = \mathbb{Z}[\omega]` for a primitive cube
+root of unity $`\omega`. Two normalisations of elements of $`\mathcal{O} K` prime to $`3` are in
+use, and this file names each by its predicate:
 
-* `TauCeti.IsPrimaryEisenstein`, `π ≡ 2 (mod 3)`, the normalisation of the cubic residue symbol
-  in the statement of cubic reciprocity. In this file (and in `CubicReciprocity`) *primary* means
-  this normalisation: a prime of `ℤ[ω]` not above `3` has exactly one primary associate, so the
-  cubic symbol can be indexed by primary primes;
-* `TauCeti.IsOneModThree`, `c ≡ 1 (mod 3)`, the normalisation of the analytic theory of cubic and
-  sextic Gauss sums, called *primary* by Dunn and Radziwiłł.
+* {forward}`TauCeti.IsPrimaryEisenstein`, $`\pi \equiv 2 (\operatorname{mod}(3))`, the normalisation
+  of the cubic residue symbol in the statement of cubic reciprocity. In this file (and in the cubic
+  reciprocity file) _primary_ means this normalisation: a prime of $`\mathbb{Z}[\omega]` not above
+  $`3` has exactly one primary associate, so the cubic symbol can be indexed by primary primes;
+* {forward}`TauCeti.IsOneModThree`, $`c \equiv 1 (\operatorname{mod}(3))`, the normalisation of the
+  analytic theory of cubic and sextic Gauss sums, called _primary_ by Dunn and Radziwiłł.
 
-The predicate `TauCeti.IsPrimaryEisenstein` is stated in an arbitrary commutative ring, where it
-already satisfies the closure property `IsPrimaryEisenstein.neg_mul`. Its content is for `ℤ[ω]`:
+The predicate {forward}`TauCeti.IsPrimaryEisenstein` is stated in an arbitrary commutative ring,
+where it already satisfies the closure property
+{forward (full := TauCeti.IsPrimaryEisenstein.neg_mul)}`IsPrimaryEisenstein.neg_mul`. Its content is
+for $`\mathbb{Z}[\omega]`:
 
-* `IsPrimitiveRoot.isPrimaryEisenstein_add_mul_iff`: `a + b ω` is primary if and only if
-  `a ≡ 2` and `b ≡ 0` modulo `3`;
-* `IsPrimitiveRoot.isCoprime_of_isPrimaryEisenstein_of_prime`: a primary prime with nonzero
+* {forward}`IsPrimitiveRoot.isPrimaryEisenstein_add_mul_iff`: $`a + b \omega` is primary if and only
+  if $`a \equiv 2` and $`b \equiv 0` modulo $`3`;
+* {forward}`IsPrimitiveRoot.isCoprime_of_isPrimaryEisenstein_of_prime`: a primary prime with nonzero
   second coordinate has coprime coordinates;
-* `TauCeti.isPrimaryEisenstein_intCast_iff`: a rational integer is primary exactly when it is
-  `2` modulo `3`, with versions `TauCeti.isPrimaryEisenstein_natCast_iff` and
-  `TauCeti.isPrimaryEisenstein_ofNat_iff` for natural numbers and numerals;
-* `IsPrimitiveRoot.existsUnique_isPrimaryEisenstein_unit_mul`: an element not divisible by
-  `ω - 1` has exactly one primary multiple by a unit of `ℤ[ω]`;
-* `Prime.existsUnique_associated_isPrimaryEisenstein`: a prime of `ℤ[ω]` of norm different
-  from `3` has exactly one primary associate.
-* `TauCeti.IsPrimaryEisenstein.absNorm_span_singleton_coprime_three`: a primary element
-  generates an ideal whose norm is prime to `3`.
+* {forward}`TauCeti.isPrimaryEisenstein_intCast_iff`: a rational integer is primary exactly when it
+  is $`2` modulo $`3`, with versions {forward}`TauCeti.isPrimaryEisenstein_natCast_iff` and
+  {forward}`TauCeti.isPrimaryEisenstein_ofNat_iff` for natural numbers and numerals;
+* {forward}`IsPrimitiveRoot.existsUnique_isPrimaryEisenstein_unit_mul`: an element not divisible by
+  $`\omega - 1` has exactly one primary multiple by a unit of $`\mathbb{Z}[\omega]`;
+* {forward}`Prime.existsUnique_associated_isPrimaryEisenstein`: a prime of $`\mathbb{Z}[\omega]` of
+  norm different from $`3` has exactly one primary associate.
+* {forward}`TauCeti.IsPrimaryEisenstein.absNorm_span_singleton_coprime_three`: a primary element
+  generates an ideal whose norm is prime to $`3`.
 
-The normalisation `c ≡ 1 (mod 3)`, `TauCeti.IsOneModThree`, is closed under products, which makes
-generators `≡ 1 (mod 3)` of ideals multiplicative; `TauCeti.oneModThreeSubmonoid` packages these
-elements as a submonoid. An element satisfies it exactly when its
-negative is primary (`TauCeti.isPrimaryEisenstein_neg_iff`), and its content for `ℤ[ω]` is:
+The normalisation $`c \equiv 1 (\operatorname{mod}(3))`, {forward}`TauCeti.IsOneModThree`, is closed
+under products, which makes generators $`\equiv 1 (\operatorname{mod}(3))` of ideals multiplicative;
+{forward}`TauCeti.oneModThreeSubmonoid` packages these elements as a submonoid. An element satisfies
+it exactly when its negative is primary ({forward}`TauCeti.isPrimaryEisenstein_neg_iff`), and its
+content for $`\mathbb{Z}[\omega]` is:
 
-* `IsPrimitiveRoot.isOneModThree_add_mul_iff`: `a + b ω ≡ 1 (mod 3)` if and only if `a ≡ 1` and
-  `b ≡ 0` modulo `3`;
-* `IsPrimitiveRoot.existsUnique_isOneModThree_unit_mul`,
-  `IsPrimitiveRoot.exists_isOneModThree_unit_mul_iff`: an element has a unit multiple
-  `≡ 1 (mod 3)` exactly when it is not divisible by `ω - 1`, and then exactly one;
-* `TauCeti.isOneModThree_unit_iff`: `1` is the only unit `≡ 1 (mod 3)`;
-* `TauCeti.IsOneModThree.induction_on_prime`: every element `≡ 1 (mod 3)` is a product of primes
-  `≡ 1 (mod 3)`, stated as an induction principle;
-* `Ideal.existsUnique_isOneModThree_span_singleton_eq`: every ideal prime to `3` has exactly one
-  generator `≡ 1 (mod 3)`;
-* `TauCeti.IsOneModThree.absNorm_span_singleton_modEq_one`: an element `≡ 1 (mod 3)` generates an
-  ideal of norm `1` modulo `3`, a case of `TauCeti.IsOneModThree.norm`, which says that in any
-  algebra the norm of an element `≡ 1 (mod 3)` is `≡ 1 (mod 3)`;
-* `TauCeti.IsOneModThree.exists_intCast_eq_add_apply`: for a map `σ` squaring the cube roots of
-  unity, such as complex conjugation, the trace `x + σ x` of an element `≡ 1 (mod 3)` is a
-  rational integer prime to `3`.
+* {forward}`IsPrimitiveRoot.isOneModThree_add_mul_iff`:
+  $`a + b(\omega) \equiv 1 (\operatorname{mod}(3))` if and only if $`a \equiv 1` and $`b \equiv 0`
+  modulo $`3`;
+* {forward}`IsPrimitiveRoot.existsUnique_isOneModThree_unit_mul`,
+  {forward}`IsPrimitiveRoot.exists_isOneModThree_unit_mul_iff`: an element has a unit multiple
+  $`\equiv 1 (\operatorname{mod}(3))` exactly when it is not divisible by $`\omega - 1`, and then
+  exactly one;
+* {forward}`TauCeti.isOneModThree_unit_iff`: $`1` is the only unit
+  $`\equiv 1 (\operatorname{mod}(3))`;
+* {forward}`TauCeti.IsOneModThree.induction_on_prime`: every element
+  $`\equiv 1 (\operatorname{mod}(3))` is a product of primes $`\equiv 1 (\operatorname{mod}(3))`,
+  stated as an induction principle;
+* {forward}`Ideal.existsUnique_isOneModThree_span_singleton_eq`: every ideal prime to $`3` has
+  exactly one generator $`\equiv 1 (\operatorname{mod}(3))`;
+* {forward}`TauCeti.IsOneModThree.absNorm_span_singleton_modEq_one`: an element
+  $`\equiv 1 (\operatorname{mod}(3))` generates an ideal of norm $`1` modulo $`3`, a case of
+  {forward}`TauCeti.IsOneModThree.norm`, which says that in any algebra the norm of an element
+  $`\equiv 1 (\operatorname{mod}(3))` is $`\equiv 1 (\operatorname{mod}(3))`;
+* {forward}`TauCeti.IsOneModThree.exists_intCast_eq_add_apply`: for a map $`\sigma` squaring the
+  cube roots of unity, such as complex conjugation, the trace $`x + \sigma x` of an element
+  $`\equiv 1 (\operatorname{mod}(3))` is a rational integer prime to $`3`.
 
 The uniqueness of the primary associate uses Mathlib's special case of Kummer's lemma,
-`IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`.
+{name}`IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §3.
-* S. D. Adhikari, *The early reciprocity laws: from Gauss to Eisenstein*, §3.
-* M. C. Relyea, *On finite fields and higher reciprocity*, Lemmas 3.12 and 3.16.
-* Xu, *Reciprocity Laws*, Proposition 4.5.
-* A. Dunn and M. Radziwiłł, *Bias in cubic Gauss sums: Patterson's conjecture*, Ann. of Math. 200
-  (2024), (1.4), for the normalisation `c ≡ 1 (mod 3)`.
-* OpenAI, *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane `Re(s) > 7/8`*, preprint of
-  30 September 2026, §4.1.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §3.
+* S. D. Adhikari, _The early reciprocity laws: from Gauss to Eisenstein_, §3.
+* M. C. Relyea, _On finite fields and higher reciprocity_, Lemmas 3.12 and 3.16.
+* Xu, _Reciprocity Laws_, Proposition 4.5.
+* A. Dunn and M. Radziwiłł, _Bias in cubic Gauss sums: Patterson's conjecture_, Ann. of Math. 200
+  (2024), (1.4), for the normalisation $`c \equiv 1 (\operatorname{mod}(3))`.
+* OpenAI, _The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $`\operatorname{Re}(s) > 7/8`_,
+  preprint of 30 September 2026, §4.1.
 -/
 
 public section
@@ -90,99 +102,108 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {x y w : R}
 
-/-- An element of a commutative ring is *primary* if it is congruent to `2` modulo `3`. In the
-Eisenstein integers `ℤ[ω]` this is the normalisation of primes used in cubic reciprocity. Units
-such as `-1` are primary, so the predicate is used together with primality. -/
+/-- An element of a commutative ring is _primary_ if it is congruent to $`2` modulo $`3`. In the
+Eisenstein integers $`\mathbb{Z}[\omega]` this is the normalisation of primes used in cubic
+reciprocity. Units such as $`-1` are primary, so the predicate is used together with primality. -/
 def IsPrimaryEisenstein (x : R) : Prop :=
   (3 : R) ∣ x - 2
 
-/-- Unfolding `IsPrimaryEisenstein` as a divisibility. -/
+/-- Unfolding {name}`IsPrimaryEisenstein` as a divisibility. -/
 theorem isPrimaryEisenstein_iff : IsPrimaryEisenstein x ↔ (3 : R) ∣ x - 2 :=
   Iff.rfl
 
-/-- If `x` and `y` are primary, then so is `-(x * y)`. -/
+/-- If {lean}`x` and {lean}`y` are primary, then so is $`-(x \cdot y)`. -/
 theorem IsPrimaryEisenstein.neg_mul (hx : IsPrimaryEisenstein x) (hy : IsPrimaryEisenstein y) :
     IsPrimaryEisenstein (-(x * y)) := by
   obtain ⟨s, hs⟩ := hx
   obtain ⟨t, ht⟩ := hy
   exact ⟨-(3 * s * t + 2 * s + 2 * t + 2), by linear_combination (-y) * hs - (2 + 3 * s) * ht⟩
 
-/-- If `y` and `w * y` are both primary, then `w ≡ 1 (mod 3)`: a primary element is invertible
-modulo `3`, with inverse `2`. -/
+/-- If {lean}`y` and $`w \cdot y` are both primary, then $`w \equiv 1 (\operatorname{mod}(3))`: a
+primary element is invertible modulo $`3`, with inverse $`2`. -/
 theorem IsPrimaryEisenstein.three_dvd_sub_one_of_mul (hy : IsPrimaryEisenstein y)
     (hwy : IsPrimaryEisenstein (w * y)) : (3 : R) ∣ w - 1 := by
   obtain ⟨s, hs⟩ := hy
   obtain ⟨t, ht⟩ := hwy
   exact ⟨2 * t - 2 * s - (w - 1) * (1 + 2 * s), by linear_combination 2 * ht - 2 * w * hs⟩
 
-/-- An element of a commutative ring is *one modulo three* if it is congruent to `1` modulo `3`.
-In the Eisenstein integers `ℤ[ω]` this is the normalisation `c ≡ 1 (mod 3)` of the analytic theory
-of cubic Gauss sums, where such elements are called primary. Unlike `IsPrimaryEisenstein` it is
-closed under products (`IsOneModThree.mul`), so the generators `≡ 1 (mod 3)` of the ideals prime
-to `3` form a monoid. Its translation to `IsPrimaryEisenstein` is
-`TauCeti.isPrimaryEisenstein_neg_iff`. -/
+/-- An element of a commutative ring is _one modulo three_ if it is congruent to $`1` modulo $`3`.
+In the Eisenstein integers $`\mathbb{Z}[\omega]` this is the normalisation
+$`c \equiv 1 (\operatorname{mod}(3))` of the analytic theory of cubic Gauss sums, where such
+elements are called primary. Unlike {name}`IsPrimaryEisenstein` it is closed under products
+({forward}`IsOneModThree.mul`), so the generators $`\equiv 1 (\operatorname{mod}(3))` of the ideals
+prime to $`3` form a monoid. Its translation to {name}`IsPrimaryEisenstein` is
+{forward}`TauCeti.isPrimaryEisenstein_neg_iff`. -/
 def IsOneModThree (x : R) : Prop :=
   (3 : R) ∣ x - 1
 
-/-- Unfolding `IsOneModThree` as a divisibility. -/
+/-- Unfolding {name}`IsOneModThree` as a divisibility. -/
 theorem isOneModThree_iff : IsOneModThree x ↔ (3 : R) ∣ x - 1 :=
   Iff.rfl
 
-/-- `x ≡ 1 (mod 3)` exactly when `-x` is primary (`-x ≡ 2 (mod 3)`). -/
+/-- $`x \equiv 1 (\operatorname{mod}(3))` exactly when $`-x` is primary
+($`-x \equiv 2 (\operatorname{mod}(3))`). -/
 @[simp]
 theorem isPrimaryEisenstein_neg_iff : IsPrimaryEisenstein (-x) ↔ IsOneModThree x := by
   rw [isPrimaryEisenstein_iff, isOneModThree_iff, show -x - 2 = -(x - 1 + 3) by ring, dvd_neg,
     dvd_add_left (dvd_refl 3)]
 
-/-- `-x ≡ 1 (mod 3)` exactly when `x` is primary (`x ≡ 2 (mod 3)`). -/
+/-- $`-x \equiv 1 (\operatorname{mod}(3))` exactly when {lean}`x` is primary
+($`x \equiv 2 (\operatorname{mod}(3))`). -/
 @[simp]
 theorem isOneModThree_neg_iff : IsOneModThree (-x) ↔ IsPrimaryEisenstein x := by
   rw [← isPrimaryEisenstein_neg_iff, neg_neg]
 
-/-- The unit `1` is one modulo three. -/
+/-- The unit $`1` is one modulo three. -/
 @[simp]
 theorem isOneModThree_one : IsOneModThree (1 : R) :=
   ⟨0, by ring⟩
 
-/-- A product of elements `≡ 1 (mod 3)` is `≡ 1 (mod 3)`. -/
+/-- A product of elements $`\equiv 1 (\operatorname{mod}(3))` is
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem IsOneModThree.mul (hx : IsOneModThree x) (hy : IsOneModThree y) :
     IsOneModThree (x * y) := by
   obtain ⟨s, hs⟩ := hx
   obtain ⟨t, ht⟩ := hy
   exact ⟨3 * s * t + s + t, by linear_combination y * hs + (1 + 3 * s) * ht⟩
 
-/-- If `x ≡ 1 (mod 3)`, then `x * y ≡ 1 (mod 3)` exactly when `y ≡ 1 (mod 3)`. -/
+/-- If $`x \equiv 1 (\operatorname{mod}(3))`, then $`x y \equiv 1 (\operatorname{mod}(3))` exactly
+when $`y \equiv 1 (\operatorname{mod}(3))`. -/
 theorem IsOneModThree.mul_left_iff (hx : IsOneModThree x) :
     IsOneModThree (x * y) ↔ IsOneModThree y := by
   rw [isOneModThree_iff, isOneModThree_iff, show x * y - 1 = y - 1 + (x - 1) * y by ring,
     dvd_add_left (dvd_mul_of_dvd_left hx y)]
 
-/-- A power of an element `≡ 1 (mod 3)` is `≡ 1 (mod 3)`. -/
+/-- A power of an element $`\equiv 1 (\operatorname{mod}(3))` is
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem IsOneModThree.pow (hx : IsOneModThree x) (n : ℕ) : IsOneModThree (x ^ n) := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ]; exact ih.mul hx
 
-/-- A finite product of elements `≡ 1 (mod 3)` is `≡ 1 (mod 3)`. -/
+/-- A finite product of elements $`\equiv 1 (\operatorname{mod}(3))` is
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem IsOneModThree.prod {ι : Type*} {s : Finset ι} {f : ι → R}
     (h : ∀ i ∈ s, IsOneModThree (f i)) : IsOneModThree (∏ i ∈ s, f i) :=
   Finset.prod_induction f IsOneModThree (fun _ _ ↦ IsOneModThree.mul) isOneModThree_one h
 
 variable (R) in
-/-- The submonoid of elements `≡ 1 (mod 3)`. In `ℤ[ω]` these are the elements called primary in
-the analytic theory of cubic Gauss sums, the domain of the characters built on them later. -/
+/-- The submonoid of elements $`\equiv 1 (\operatorname{mod}(3))`. In $`\mathbb{Z}[\omega]` these
+are the elements called primary in the analytic theory of cubic Gauss sums, the domain of the
+characters built on them later. -/
 def oneModThreeSubmonoid : Submonoid R where
   carrier := {x | IsOneModThree x}
   mul_mem' := IsOneModThree.mul
   one_mem' := isOneModThree_one
 
-/-- Membership in `oneModThreeSubmonoid` is `IsOneModThree`. -/
+/-- Membership in {name}`oneModThreeSubmonoid` is {name}`IsOneModThree`. -/
 @[simp]
 theorem mem_oneModThreeSubmonoid : x ∈ oneModThreeSubmonoid R ↔ IsOneModThree x :=
   Iff.rfl
 
-/-- The norm of an element `≡ 1 (mod 3)` is `≡ 1 (mod 3)`: `x ≡ 1 (mod 3)` in an `R`-algebra `S`
-gives `N(x) ≡ 1 (mod 3)` in `R`. -/
+/-- The norm of an element $`\equiv 1 (\operatorname{mod}(3))` is
+$`\equiv 1 (\operatorname{mod}(3))`: $`x \equiv 1 (\operatorname{mod}(3))` in an {lean}`R`-algebra
+{lean}`S` gives $`N(x) \equiv 1 (\operatorname{mod}(3))` in {lean}`R`. -/
 theorem IsOneModThree.norm {S : Type*} [CommRing S] [Algebra R S] {x : S} (hx : IsOneModThree x) :
     IsOneModThree (Algebra.norm R x) := by
   have h := Algebra.norm_sub_norm_mem_of_sub_mem_map (I := Ideal.span {(3 : R)}) (a := x)
@@ -190,7 +211,8 @@ theorem IsOneModThree.norm {S : Type*} [CommRing S] [Algebra R S] {x : S} (hx : 
     (by rw [Ideal.map_span, Set.image_singleton, map_ofNat, Ideal.mem_span_singleton]; exact hx)
   rwa [map_one, Ideal.mem_span_singleton] at h
 
-/-- A ring homomorphism maps elements `≡ 1 (mod 3)` to elements `≡ 1 (mod 3)`. -/
+/-- A ring homomorphism maps elements $`\equiv 1 (\operatorname{mod}(3))` to elements
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem IsOneModThree.map {S : Type*} [CommRing S] (f : R →+* S) (hx : IsOneModThree x) :
     IsOneModThree (f x) := by
   have h := map_dvd f hx
@@ -199,7 +221,7 @@ theorem IsOneModThree.map {S : Type*} [CommRing S] (f : R →+* S) (hx : IsOneMo
 end CommRing
 
 /-- In the ring of integers of a number field, a rational integer is primary exactly when it is
-congruent to `2` modulo `3`. -/
+congruent to $`2` modulo $`3`. -/
 @[simp]
 theorem isPrimaryEisenstein_intCast_iff {K : Type*} [Field K] [NumberField K] {a : ℤ} :
     IsPrimaryEisenstein (a : 𝓞 K) ↔ a ≡ 2 [ZMOD 3] := by
@@ -207,7 +229,7 @@ theorem isPrimaryEisenstein_intCast_iff {K : Type*} [Field K] [NumberField K] {a
   exact_mod_cast Int.cast_dvd_cast_iff (S := 𝓞 K) (a := 3) (b := a - 2)
 
 /-- In the ring of integers of a number field, a natural number is primary exactly when it is
-congruent to `2` modulo `3`. -/
+congruent to $`2` modulo $`3`. -/
 @[simp]
 theorem isPrimaryEisenstein_natCast_iff {K : Type*} [Field K] [NumberField K] {n : ℕ} :
     IsPrimaryEisenstein (n : 𝓞 K) ↔ n ≡ 2 [MOD 3] := by
@@ -215,36 +237,37 @@ theorem isPrimaryEisenstein_natCast_iff {K : Type*} [Field K] [NumberField K] {n
   exact Int.natCast_modEq_iff
 
 /-- In the ring of integers of a number field, a numeral is primary exactly when it is congruent
-to `2` modulo `3`. -/
+to $`2` modulo $`3`. -/
 @[simp]
 theorem isPrimaryEisenstein_ofNat_iff {K : Type*} [Field K] [NumberField K] {n : ℕ}
     [n.AtLeastTwo] : IsPrimaryEisenstein (ofNat(n) : 𝓞 K) ↔ ofNat(n) ≡ 2 [MOD 3] :=
   isPrimaryEisenstein_natCast_iff
 
-/-- In the ring of integers of a number field, a rational integer is `≡ 1 (mod 3)` exactly when it
-is so in `ℤ`. -/
+/-- In the ring of integers of a number field, a rational integer is
+$`\equiv 1 (\operatorname{mod}(3))` exactly when it is so in $`\mathbb{Z}`. -/
 @[simp]
 theorem isOneModThree_intCast_iff {K : Type*} [Field K] [NumberField K] {a : ℤ} :
     IsOneModThree (a : 𝓞 K) ↔ a ≡ 1 [ZMOD 3] := by
   rw [isOneModThree_iff, Int.modEq_comm, Int.modEq_iff_dvd]
   exact_mod_cast Int.cast_dvd_cast_iff (S := 𝓞 K) (a := 3) (b := a - 1)
 
-/-- In the ring of integers of a number field, a natural number is `≡ 1 (mod 3)` exactly when it is
-so in `ℕ`. -/
+/-- In the ring of integers of a number field, a natural number is
+$`\equiv 1 (\operatorname{mod}(3))` exactly when it is so in $`\mathbb{N}`. -/
 @[simp]
 theorem isOneModThree_natCast_iff {K : Type*} [Field K] [NumberField K] {n : ℕ} :
     IsOneModThree (n : 𝓞 K) ↔ n ≡ 1 [MOD 3] := by
   rw [← Int.cast_natCast, isOneModThree_intCast_iff]
   exact Int.natCast_modEq_iff
 
-/-- In the ring of integers of a number field, a numeral is `≡ 1 (mod 3)` exactly when it is so in
-`ℕ`. -/
+/-- In the ring of integers of a number field, a numeral is $`\equiv 1 (\operatorname{mod}(3))`
+exactly when it is so in $`\mathbb{N}`. -/
 @[simp]
 theorem isOneModThree_ofNat_iff {K : Type*} [Field K] [NumberField K] {n : ℕ} [n.AtLeastTwo] :
     IsOneModThree (ofNat(n) : 𝓞 K) ↔ ofNat(n) ≡ 1 [MOD 3] :=
   isOneModThree_natCast_iff
 
-/-- In the ring of integers of a number field, an element `≡ 1 (mod 3)` is nonzero. -/
+/-- In the ring of integers of a number field, an element $`\equiv 1 (\operatorname{mod}(3))` is
+nonzero. -/
 theorem IsOneModThree.ne_zero {K : Type*} [Field K] [NumberField K] {x : 𝓞 K}
     (hx : IsOneModThree x) : x ≠ 0 := by
   rintro rfl
@@ -258,9 +281,10 @@ open TauCeti
 
 variable {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- **The coordinate criterion for primary Eisenstein integers.** For integers `a` and `b`, the
-element `a + b ζ` of `𝓞 K` is primary if and only if `a ≡ 2` and `b ≡ 0` modulo `3`. Here `K` is
-any field of characteristic zero containing `ζ`. -/
+/-- *The coordinate criterion for primary Eisenstein integers.* For integers {lean}`a` and
+{lean}`b`, the element $`a + b \zeta` of {lean}`𝓞 K` is primary if and only if $`a \equiv 2` and
+$`b \equiv 0` modulo $`3`. Here {lean}`K` is any field of characteristic zero containing {lean}`ζ`.
+-/
 @[simp]
 theorem isPrimaryEisenstein_add_mul_iff [CharZero K] {a b : ℤ} :
     IsPrimaryEisenstein ((a : 𝓞 K) + b * hζ.toInteger) ↔ a ≡ 2 [ZMOD 3] ∧ b ≡ 0 [ZMOD 3] := by
@@ -270,9 +294,10 @@ theorem isPrimaryEisenstein_add_mul_iff [CharZero K] {a b : ℤ} :
     hζ.intCast_dvd_intCast_add_intCast_mul_toInteger_iff (by decide), Int.modEq_comm,
     Int.modEq_iff_dvd, Int.modEq_zero_iff_dvd]
 
-/-- **The coordinate criterion modulo `3`.** For integers `a` and `b`, the element `a + b ζ` of
-`𝓞 K` is `≡ 1 (mod 3)` if and only if `a ≡ 1` and `b ≡ 0` modulo `3`. Here `K` is any field of
-characteristic zero containing `ζ`. -/
+/-- *The coordinate criterion modulo $`3`.* For integers {lean}`a` and {lean}`b`, the element
+$`a + b \zeta` of {lean}`𝓞 K` is $`\equiv 1 (\operatorname{mod}(3))` if and only if $`a \equiv 1`
+and $`b \equiv 0` modulo $`3`. Here {lean}`K` is any field of characteristic zero containing
+{lean}`ζ`. -/
 @[simp]
 theorem isOneModThree_add_mul_iff [CharZero K] {a b : ℤ} :
     IsOneModThree ((a : 𝓞 K) + b * hζ.toInteger) ↔ a ≡ 1 [ZMOD 3] ∧ b ≡ 0 [ZMOD 3] := by
@@ -321,8 +346,8 @@ theorem isCoprime_of_isPrimaryEisenstein_of_prime {a b : ℤ}
     nlinarith [sq_pos_of_ne_zero hk]
   nlinarith [le_abs_self (x ^ 2 - x * y + y ^ 2), sq_nonneg (2 * x - y)]
 
-/-- Every element of `𝓞 K` not divisible by `ζ - 1` has a primary multiple by a unit. See Xu,
-*Reciprocity Laws*, Proposition 4.5. -/
+/-- Every element of {lean}`𝓞 K` not divisible by $`\zeta - 1` has a primary multiple by a unit. See
+Xu, _Reciprocity Laws_, Proposition 4.5. -/
 theorem exists_isPrimaryEisenstein_unit_mul {x : 𝓞 K} (hx : ¬ hζ.toInteger - 1 ∣ x) :
     ∃ u : (𝓞 K)ˣ, IsPrimaryEisenstein ((u : 𝓞 K) * x) := by
   -- The six-associate case analysis of Xu, Proposition 4.5.
@@ -363,8 +388,8 @@ theorem exists_isPrimaryEisenstein_unit_mul {x : 𝓞 K} (hx : ¬ hζ.toInteger 
   · exact key (-η) b (b - a) (by push_cast [hη]; linear_combination (-b) * h2)
       (by omega) (by omega)
 
-/-- **Primary associates in `ℤ[ω]`.** Every element of `𝓞 K` not divisible by `ζ - 1` has exactly
-one primary multiple by a unit. -/
+/-- *Primary associates in $`\mathbb{Z}[\omega]`.* Every element of {lean}`𝓞 K` not divisible by
+$`\zeta - 1` has exactly one primary multiple by a unit. -/
 theorem existsUnique_isPrimaryEisenstein_unit_mul {x : 𝓞 K} (hx : ¬ hζ.toInteger - 1 ∣ x) :
     ∃! u : (𝓞 K)ˣ, IsPrimaryEisenstein ((u : 𝓞 K) * x) := by
   obtain ⟨u, hu⟩ := hζ.exists_isPrimaryEisenstein_unit_mul hx
@@ -385,23 +410,25 @@ theorem existsUnique_isPrimaryEisenstein_unit_mul {x : 𝓞 K} (hx : ¬ hζ.toIn
       ring
     exact absurd ((isPrimaryEisenstein_intCast_iff (a := 0)).mp h0) (by decide)
 
-/-- An element `≡ 1 (mod 3)` of `𝓞 K` is not divisible by `ζ - 1`, the prime above `3`. -/
+/-- An element $`\equiv 1 (\operatorname{mod}(3))` of {lean}`𝓞 K` is not divisible by $`\zeta - 1`,
+the prime above $`3`. -/
 theorem not_toInteger_sub_one_dvd_of_isOneModThree {x : 𝓞 K} (hx : IsOneModThree x) :
     ¬ hζ.toInteger - 1 ∣ x := fun hdvd ↦ by
   have h1 : hζ.toInteger - 1 ∣ (1 : 𝓞 K) := by
     simpa using dvd_sub hdvd (hζ.toInteger_sub_one_dvd_three.trans hx)
   exact hζ.zeta_sub_one_prime'.not_isUnit (isUnit_of_dvd_one h1)
 
-/-- **Unit multiples `≡ 1 (mod 3)` in `ℤ[ω]`.** Every element of `𝓞 K` not divisible by `ζ - 1`
-has exactly one multiple by a unit that is `≡ 1 (mod 3)`. -/
+/-- *Unit multiples $`\equiv 1 (\operatorname{mod}(3))` in $`\mathbb{Z}[\omega]`.* Every element of
+{lean}`𝓞 K` not divisible by $`\zeta - 1` has exactly one multiple by a unit that is
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem existsUnique_isOneModThree_unit_mul {x : 𝓞 K} (hx : ¬ hζ.toInteger - 1 ∣ x) :
     ∃! u : (𝓞 K)ˣ, IsOneModThree ((u : 𝓞 K) * x) := by
   obtain ⟨u, hu, huniq⟩ := hζ.existsUnique_isPrimaryEisenstein_unit_mul hx
   refine ⟨-u, by simpa using hu, fun v hv ↦ ?_⟩
   rw [← neg_neg v, huniq (-v) (by simpa using hv)]
 
-/-- An element of `𝓞 K` has a multiple by a unit that is `≡ 1 (mod 3)` exactly when it is not
-divisible by `ζ - 1`. -/
+/-- An element of {lean}`𝓞 K` has a multiple by a unit that is $`\equiv 1 (\operatorname{mod}(3))`
+exactly when it is not divisible by $`\zeta - 1`. -/
 theorem exists_isOneModThree_unit_mul_iff {x : 𝓞 K} :
     (∃ u : (𝓞 K)ˣ, IsOneModThree ((u : 𝓞 K) * x)) ↔ ¬ hζ.toInteger - 1 ∣ x :=
   ⟨fun ⟨_, hu⟩ hdvd ↦
@@ -416,8 +443,8 @@ open TauCeti
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
-/-- **Primary associates of Eisenstein primes.** A prime of `𝓞 K = ℤ[ω]` whose norm is not `3`
-has exactly one primary associate. -/
+/-- *Primary associates of Eisenstein primes.* A prime of $`\mathcal{O} K = \mathbb{Z}[\omega]`
+whose norm is not $`3` has exactly one primary associate. -/
 theorem existsUnique_associated_isPrimaryEisenstein {π : 𝓞 K} (hπ : Prime π)
     (hN : Algebra.norm ℤ π ≠ 3) : ∃! ρ : 𝓞 K, Associated π ρ ∧ IsPrimaryEisenstein ρ := by
   have hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K
@@ -442,10 +469,10 @@ namespace TauCeti
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
 omit [IsCyclotomicExtension {3} ℚ K] in
-/-- A primary element `x` of the ring of integers of a number field generates an ideal whose norm
-is prime to `3`, in every number field `K`. (When `K = ℚ(ω)`, so `𝓞 K = ℤ[ω]`, writing
-`x = a + b ω` with `a ≡ 2` and `b ≡ 0` modulo `3` shows directly that the norm `a ^ 2 - a b + b ^ 2`
-is `1` modulo `3`.) -/
+/-- A primary element {lean}`x` of the ring of integers of a number field generates an ideal whose
+norm is prime to $`3`, in every number field {lean}`K`. (When $`K = \mathbb{Q}(\omega)`, so
+$`\mathcal{O} K = \mathbb{Z}[\omega]`, writing $`x = a + b \omega` with $`a \equiv 2` and
+$`b \equiv 0` modulo $`3` shows directly that the norm $`a^2 - a b + b^2` is $`1` modulo $`3`.) -/
 theorem IsPrimaryEisenstein.absNorm_span_singleton_coprime_three {x : 𝓞 K}
     (hx : IsPrimaryEisenstein x) : (Ideal.absNorm (Ideal.span {x})).Coprime 3 := by
   -- A maximal ideal over `3` containing `x` would contain `x`, `3` and hence `x - 3 y = 2`
@@ -468,8 +495,8 @@ theorem IsPrimaryEisenstein.absNorm_span_singleton_coprime_three {x : 𝓞 K}
   rw [h1]
   exact P.sub_mem h3P h2P
 
-/-- The only unit of `𝓞 K = ℤ[ω]` that is `≡ 1 (mod 3)` is `1`: the six units are pairwise
-incongruent modulo `3`. -/
+/-- The only unit of $`\mathcal{O} K = \mathbb{Z}[\omega]` that is
+$`\equiv 1 (\operatorname{mod}(3))` is $`1`: the six units are pairwise incongruent modulo $`3`. -/
 @[simp]
 theorem isOneModThree_unit_iff {u : (𝓞 K)ˣ} : IsOneModThree (u : 𝓞 K) ↔ u = 1 := by
   refine ⟨fun hu ↦ ?_, fun hu ↦ by simp [hu]⟩
@@ -478,10 +505,12 @@ theorem isOneModThree_unit_iff {u : (𝓞 K)ˣ} : IsOneModThree (u : 𝓞 K) ↔
     hζ.not_toInteger_sub_one_dvd_of_isOneModThree isOneModThree_one
   exact (hζ.existsUnique_isOneModThree_unit_mul h1).unique (by simpa using hu) (by simp)
 
-/-- **Prime-factorisation induction for elements `≡ 1 (mod 3)`.** Every element `≡ 1 (mod 3)` of
-`𝓞 K = ℤ[ω]` is a product of primes `≡ 1 (mod 3)`. So, to prove a property of the elements
-`≡ 1 (mod 3)`, it suffices to prove it for `1` and for `p * y` where `p` is a prime `≡ 1 (mod 3)`
-and `y` is an element `≡ 1 (mod 3)` satisfying the property. -/
+/-- *Prime-factorisation induction for elements $`\equiv 1 (\operatorname{mod}(3))`.* Every element
+$`\equiv 1 (\operatorname{mod}(3))` of $`\mathcal{O} K = \mathbb{Z}[\omega]` is a product of primes
+$`\equiv 1 (\operatorname{mod}(3))`. So, to prove a property of the elements
+$`\equiv 1 (\operatorname{mod}(3))`, it suffices to prove it for $`1` and for $`p \cdot y` where
+$`p` is a prime $`\equiv 1 (\operatorname{mod}(3))` and $`y` is an element
+$`\equiv 1 (\operatorname{mod}(3))` satisfying the property. -/
 @[elab_as_elim]
 theorem IsOneModThree.induction_on_prime
     {motive : (x : 𝓞 K) → IsOneModThree x → Prop} {x : 𝓞 K} (hx : IsOneModThree x)
@@ -518,8 +547,8 @@ theorem IsOneModThree.induction_on_prime
     have hδ := hv.mul_left_iff.mp hx
     exact mul _ _ (Associated.prime ⟨v, mul_comm _ _⟩ hρ) hv hδ (ih _ ⟨_, rfl⟩ hδ)
 
-/-- The absolute norm of the ideal generated by an element `≡ 1 (mod 3)` of `𝓞 K = ℤ[ω]` is
-congruent to `1` modulo `3`. -/
+/-- The absolute norm of the ideal generated by an element $`\equiv 1 (\operatorname{mod}(3))` of
+$`\mathcal{O} K = \mathbb{Z}[\omega]` is congruent to $`1` modulo $`3`. -/
 theorem IsOneModThree.absNorm_span_singleton_modEq_one {x : 𝓞 K} (hx : IsOneModThree x) :
     Ideal.absNorm (Ideal.span {x}) ≡ 1 [MOD 3] := by
   have := IsCyclotomicExtension.Rat.isTotallyComplex (n := 3) K (by norm_num)
@@ -528,8 +557,9 @@ theorem IsOneModThree.absNorm_span_singleton_modEq_one {x : 𝓞 K} (hx : IsOneM
     Int.modEq_iff_dvd]
   exact hx.norm (R := ℤ)
 
-/-- If `σ` squares the cube roots of unity of `𝓞 K = ℤ[ω]` and `x ≡ 1 (mod 3)`, then the trace
-`x + σ x` is a rational integer prime to `3`. -/
+/-- If {lean}`σ` squares the cube roots of unity of $`\mathcal{O} K = \mathbb{Z}[\omega]` and
+$`x \equiv 1 (\operatorname{mod}(3))`, then the trace {lean}`x + σ x` is a rational integer prime to
+$`3`. -/
 theorem IsOneModThree.exists_intCast_eq_add_apply {F : Type*} [FunLike F (𝓞 K) (𝓞 K)]
     [RingHomClass F (𝓞 K) (𝓞 K)] {σ : F} (hσ : ∀ y : 𝓞 K, y ^ 3 = 1 → σ y = y ^ 2) {x : 𝓞 K}
     (hx : IsOneModThree x) : ∃ t : ℤ, ¬ (3 : ℤ) ∣ t ∧ (t : 𝓞 K) = x + σ x := by
@@ -552,8 +582,9 @@ open TauCeti
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]
 
-/-- **Generators `≡ 1 (mod 3)`.** Every ideal of `𝓞 K = ℤ[ω]` prime to `3` has exactly one
-generator `≡ 1 (mod 3)`. -/
+/-- *Generators $`\equiv 1 (\operatorname{mod}(3))`.* Every ideal of
+$`\mathcal{O} K = \mathbb{Z}[\omega]` prime to $`3` has exactly one generator
+$`\equiv 1 (\operatorname{mod}(3))`. -/
 theorem existsUnique_isOneModThree_span_singleton_eq (I : Ideal (𝓞 K))
     (hI : IsCoprime I (span {(3 : 𝓞 K)})) : ∃! c : 𝓞 K, IsOneModThree c ∧ span {c} = I := by
   have := IsCyclotomicExtension.Rat.three_pid K

@@ -15,53 +15,64 @@ import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation on the adeles of a number field
 
-Let `K` be a number field with adeles `𝔸_K = K_∞ × 𝔸_f`, `S(𝔸_K)` the adelic Schwartz–Bruhat
-space and `𝓕 f (y) = ∫ ψ (-x y) f (x) dμ_𝔸 (x)` the adelic Fourier transform of
-`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Basic`, for the standard
-character `ψ` and the normalized Haar measure `μ_𝔸 = μ_∞ × μ_f`. This file proves **Poisson
-summation** for the lattice `K ⊂ 𝔸_K`: for `f ∈ S(𝔸_K)` both `γ ↦ f γ` and `γ ↦ 𝓕 f γ` are
-summable over `K`, and
-`∑_{γ ∈ K} 𝓕 f (γ) = |d_K|^(1/2) ∑_{γ ∈ K} f (γ)` (`tsum_adeleFourier_algebraMap`).
+Let $`K` be a number field with adeles $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f`,
+$`S(\mathbb{A}_K)` the adelic Schwartz–Bruhat space and
+$`\mathcal{F} f (y) = \int \psi(-x y) f(x) \, d\mu_{\mathbb{A}}(x)` the adelic Fourier transform of
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.Basic`, for the
+standard character $`\psi` and the normalized Haar measure
+$`\mu_{\mathbb{A}} = \mu_{\infty} \times \mu_f`. This file proves *Poisson summation* for the
+lattice $`K \subset \mathbb{A}_K`: for $`f \in S(\mathbb{A}_K)` both $`\gamma \mapsto f \gamma` and
+$`\gamma \mapsto \mathcal{F} f \gamma` are summable over $`K`, and
+$`\sum_{\gamma \in K} \mathcal{F} f (\gamma) = |d_K|^{1/2} \sum_{\gamma \in K} f (\gamma)`
+({forward (full := TauCeti.GlobalNumberFields.tsum_adeleFourier_algebraMap)}`tsum_adeleFourier_algebraMap`).
 
-The constant `|d_K|^(1/2)` is the covolume of `K` in `𝔸_K` for the normalized measure, although
-that volume is not computed here: it appears through the covolumes of ideal lattices. For the
-self-dual measure `|d_K|^(-1/2) μ_𝔸`, whose transform is `f̂ = |d_K|^(-1/2) 𝓕 f`, the
-identity reads `∑_{γ ∈ K} f (γ) = ∑_{γ ∈ K} f̂ (γ)`
-(`tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier`).
+The constant $`|d_K|^{1/2}` is the covolume of $`K` in $`\mathbb{A}_K` for the normalized measure,
+although that volume is not computed here: it appears through the covolumes of ideal lattices. For
+the self-dual measure $`|d_K|^{-1/2} \mu_{\mathbb{A}}`, whose transform is
+$`\hat{f} = |d_K|^{-1/2} \mathcal{F} f`, the identity reads
+$`\sum_{\gamma \in K} f (\gamma) = \sum_{\gamma \in K} \hat{f} (\gamma)`
+({forward (full := TauCeti.GlobalNumberFields.tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier)}`tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier`).
 
-The proof reduces to generators. Both sides are linear in `f`, and a generator `φ ⊗ 1_{a + L}`
-is a finite combination of tensors `φ ⊗ 1_{b + I Ô}` with `I` a fractional ideal and, by the
-density of `K` in `𝔸_f`, `b ∈ K`. For such a tensor the `K`-points of the support are `b + I`,
-so the left sum is `∑_{x ∈ I} φ (σ (b + x))` over the lattice `σ(I)` of the mixed space. The
-finite transform is `μ_f(I Ô) ψ_f (-b y) 1_{𝔇⁻¹ I⁻¹ Ô} (y)`, whose `K`-points are the trace dual
-`I^∨ = 𝔇⁻¹ I⁻¹`, and on `K` the phase `ψ_f (-b γ)` is `exp (-2πi Tr (b γ))`. The Euclidean
-dual of `σ(I)` is `traceToEuclidean K (σ(I^∨))`
-(`TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`), so Poisson summation on the mixed
-space (`TauCeti.NumberField.mixedEmbedding.tsum_eq_tsum_mixedDual_mixedFourier`) applies. The
-constants combine as `μ_f(I Ô) · 2^{r₂} · covol σ(I) = N(I)⁻¹ · 2^{r₂} · N(I) 2^{-r₂} |d_K|^(1/2)`,
-using `μ_f(I Ô) = N(I)⁻¹` (`TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal`)
-and Mathlib's `NumberField.mixedEmbedding.covolume_idealLattice`.
+The proof reduces to generators. Both sides are linear in $`f`, and a generator
+$`\varphi \otimes 1_{a + L}` is a finite combination of tensors $`\varphi \otimes 1_{b + I \hat{O}}`
+with $`I` a fractional ideal and, by the density of $`K` in $`\mathbb{A}_f`, $`b \in K`. For such a
+tensor the $`K`-points of the support are $`b + I`, so the left sum is
+$`\sum_{x \in I} \varphi (\sigma (b + x))` over the lattice $`\sigma(I)` of the mixed space. The
+finite transform is $`\mu_f(I \hat{O}) \psi_f(-b y) 1_{\mathfrak{D}^{-1} I^{-1} \hat{O}}(y)`, whose
+$`K`-points are the trace dual $`I^\vee = \mathfrak{D}^{-1} I^{-1}`, and on $`K` the phase
+$`\psi_f(-b \gamma)` is $`\exp(-2\pi i \operatorname{Tr}(b \gamma))`. The Euclidean dual of
+$`\sigma(I)` is $`\operatorname{traceToEuclidean}_K(\sigma(I^\vee))`
+({name}`TauCeti.NumberField.mixedEmbedding.mixedDual_idealLattice`), so Poisson summation on the
+mixed space ({name}`TauCeti.NumberField.mixedEmbedding.tsum_eq_tsum_mixedDual_mixedFourier`)
+applies. The constants combine as
+$`\mu_f(I \hat{O}) \cdot 2^{r_2} \cdot \operatorname{covol} \sigma(I) = N(I)^{-1} \cdot 2^{r_2} \cdot N(I) 2^{-r_2} |d_K|^{1/2}`,
+using $`\mu_f(I \hat{O}) = N(I)^{-1}`
+({name}`TauCeti.GlobalNumberFields.finiteAdeleHaar_real_finiteAdelicIdeal`) and Mathlib's
+{name}`NumberField.mixedEmbedding.covolume_idealLattice`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.summable_algebraMap_of_mem_adeleSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.summable_adeleFourier_algebraMap`: summability over `K`.
-* `TauCeti.GlobalNumberFields.tsum_adeleFourier_algebraMap`: Poisson summation,
-  `∑_{γ ∈ K} 𝓕 f (γ) = |d_K|^(1/2) ∑_{γ ∈ K} f (γ)`.
-* `TauCeti.GlobalNumberFields.tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier`: the
-  same identity in the self-dual normalization,
-  `∑_{γ ∈ K} f (γ) = ∑_{γ ∈ K} |d_K|^(-1/2) 𝓕 f (γ)`.
+* {forward}`TauCeti.GlobalNumberFields.summable_algebraMap_of_mem_adeleSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.summable_adeleFourier_algebraMap`: summability over $`K`.
+* {forward}`TauCeti.GlobalNumberFields.tsum_adeleFourier_algebraMap`: Poisson summation,
+  $`\sum_{\gamma \in K} \mathcal{F} f (\gamma) = |d_K|^{1/2} \sum_{\gamma \in K} f (\gamma)`.
+* {forward}`TauCeti.GlobalNumberFields.tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier`:
+  the same identity in the self-dual normalization,
+  $`\sum_{\gamma \in K} f (\gamma) = \sum_{\gamma \in K} |d_K|^{-1/2} \mathcal{F} f (\gamma)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
-* D. Ramakrishnan and R. J. Valenza, *Fourier Analysis on Number Fields*, Graduate Texts in
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
+* D. Ramakrishnan and R. J. Valenza, _Fourier Analysis on Number Fields_, Graduate Texts in
   Mathematics 186, Springer, 1999, Chapter 5.
 -/
 
@@ -83,9 +94,10 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 K) K
 local notation "𝔇⁻¹" => Units.mk0 (FractionalIdeal.dual ℤ ℚ (1 : FractionalIdeal (𝓞 K)⁰ K))
   (FractionalIdeal.dual_ne_zero ℤ ℚ one_ne_zero)
 
-/-! ### Points of `K` -/
+/-! ### Points of $`K` -/
 
-/-- On `K`, the finite character `ψ_f (-b γ)` is the phase `exp (2πi ⟨σ b, -T (σ γ)⟩)`. -/
+/-- On {lean}`K`, the finite character $`\psi_f(-b \gamma)` is the phase
+$`\exp(2\pi i \langle \sigma b, -T(\sigma \gamma) \rangle)`. -/
 theorem finiteAdeleAddChar_neg_algebraMap_mul (b γ : K) :
     (finiteAdeleAddChar K (-(algebraMap K 𝔸f b * algebraMap K 𝔸f γ)) : ℂ) =
       Complex.exp (2 * π * Complex.I * mixedInner K (mixedEmbedding K b)
@@ -100,7 +112,8 @@ theorem finiteAdeleAddChar_neg_algebraMap_mul (b γ : K) :
 /-! ### Poisson summation for a generator -/
 
 open scoped Classical in
-/-- At `b + x` with `b, x ∈ K`, the generator `φ ⊗ 1_{b + I Ô}` is `1_I (x) φ (σ b + σ x)`. -/
+/-- At $`b + x` with $`b, x \in K`, the generator $`\varphi \otimes 1_{b + I \hat{O}}` is
+$`1_I(x) \varphi(\sigma b + \sigma x)`. -/
 private theorem adeleTensor_indicator_algebraMap_add (φ : 𝓢(mixedSpace K, ℂ))
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b x : K) :
     adeleTensor K φ (fun y ↦ (finiteAdelicIdeal I : Set 𝔸f).indicator 1 (y - algebraMap K 𝔸f b))
@@ -113,9 +126,10 @@ private theorem adeleTensor_indicator_algebraMap_add (φ : 𝓢(mixedSpace K, �
   simp only [Set.indicator_apply, Pi.one_apply, mul_ite, mul_one, mul_zero, map_add]
 
 open scoped Classical in
-/-- At `γ ∈ K`, the transform of the generator `φ ⊗ 1_{b + I Ô}` is supported on the trace dual
-`I^∨ = 𝔇⁻¹ I⁻¹`, where it is `μ_f(I Ô) 2^{r₂} 𝓕 φ (m) exp (2πi ⟨σ b, m⟩)` at
-`m = -T (σ γ)`. -/
+/-- At $`\gamma \in K`, the transform of the generator $`\varphi \otimes 1_{b + I \hat{O}}` is
+supported on the trace dual $`I^\vee = \mathfrak{D}^{-1} I^{-1}`, where it is
+$`\mu_f(I \hat{O}) 2^{r_2} \mathcal{F} \varphi(m) \exp(2\pi i \langle \sigma b, m \rangle)` at
+$`m = -T(\sigma \gamma)`. -/
 private theorem adeleFourier_adeleTensor_indicator_algebraMap (φ : 𝓢(mixedSpace K, ℂ))
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b γ : K) :
     adeleFourier K (adeleTensor K φ
@@ -135,7 +149,7 @@ private theorem adeleFourier_adeleTensor_indicator_algebraMap (φ : 𝓢(mixedSp
   ring
 
 open scoped Classical in
-/-- The dual side of Poisson summation over the lattice `σ(I)` of a fractional ideal is
+/-- The dual side of Poisson summation over the lattice $`\sigma(I)` of a fractional ideal is
 summable. -/
 private theorem summable_mixedFourier_mul_mixedDual_idealLattice (φ : 𝓢(mixedSpace K, ℂ))
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (v : mixedSpace K) :
@@ -158,8 +172,8 @@ private theorem summable_mixedFourier_mul_mixedDual_idealLattice (φ : 𝓢(mixe
   exact le_mul_of_one_le_left (norm_nonneg _) hr
 
 open scoped Classical in
-/-- The constant of Poisson summation over `σ(I)`:
-`|d_K|^(1/2) covol(σ(I))⁻¹ = μ_f(I Ô) 2^{r₂}`. -/
+/-- The constant of Poisson summation over $`\sigma(I)`:
+$`|d_K|^{1/2} \operatorname{covol}(\sigma(I))^{-1} = \mu_f(I \hat{O}) 2^{r_2}`. -/
 theorem sqrt_abs_discr_mul_inv_covolume_idealLattice (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     (√|(discr K : ℝ)| : ℂ) * (ZLattice.covolume (idealLattice K I) : ℂ)⁻¹ =
       ((finiteAdeleHaar K).real (finiteAdelicIdeal I) : ℂ) * 2 ^ nrComplexPlaces K := by
@@ -173,9 +187,10 @@ theorem sqrt_abs_discr_mul_inv_covolume_idealLattice (I : (FractionalIdeal (𝓞
   field_simp
 
 open scoped Classical in
-/-- **Poisson summation for `φ ⊗ 1_{b + I Ô}` with `b ∈ K`**, both sums as `HasSum`: the
-`K`-sum of the function is the lattice sum `∑_{ℓ ∈ σ(I)} φ (σ b + ℓ)`, and the `K`-sum of its
-transform is `|d_K|^(1/2)` times it. -/
+/-- *Poisson summation for $`\varphi \otimes 1_{b + I \hat{O}}` with $`b \in K`*, both sums as
+{name}`HasSum`: the {lean}`K`-sum of the function is the lattice sum
+$`\sum_{\ell \in \sigma(I)} \varphi(\sigma b + \ell)`, and the {lean}`K`-sum of its transform is
+$`|d_K|^{1/2}` times it. -/
 private theorem hasSum_adeleTensor_indicator_algebraMap (φ : 𝓢(mixedSpace K, ℂ))
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (b : K) :
     HasSum (fun γ : K ↦ adeleTensor K φ
@@ -213,8 +228,9 @@ private theorem hasSum_adeleTensor_indicator_algebraMap (φ : 𝓢(mixedSpace K,
       coe_idealLatticeEquivMixedDual, coe_coeIdealLatticeEquiv, SetLike.coe_sort_coe] using h
 
 open scoped Classical in
-/-- Poisson summation for `φ ⊗ 1_{y + I Ô}` with `y` any finite adele: since `K + I Ô = 𝔸_f`,
-the coset `y + I Ô` is `b + I Ô` for some `b ∈ K`. -/
+/-- Poisson summation for $`\varphi \otimes 1_{y + I \hat{O}}` with {lean}`y` any finite adele:
+since $`K + I \hat{O} = \mathbb{A}_f`, the coset $`y + I \hat{O}` is $`b + I \hat{O}` for some
+$`b \in K`. -/
 private theorem exists_hasSum_adeleTensor_indicator (φ : 𝓢(mixedSpace K, ℂ))
     (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (y : 𝔸f) :
     ∃ S : ℂ, HasSum (fun γ : K ↦ adeleTensor K φ
@@ -228,11 +244,11 @@ private theorem exists_hasSum_adeleTensor_indicator (φ : 𝓢(mixedSpace K, ℂ
   simp only [indicator_finiteAdelicIdeal_sub_congr I hb]
   exact ⟨_, hasSum_adeleTensor_indicator_algebraMap φ I b⟩
 
-/-! ### Poisson summation on `S(𝔸_K)` -/
+/-! ### Poisson summation on $`S(\mathbb{A}_K)` -/
 
 open scoped Classical in
-/-- Poisson summation for a generator `φ ⊗ 1_{a + L}` of `S(𝔸_K)`, with the sum of the function
-over `K` as an existential. -/
+/-- Poisson summation for a generator $`\varphi \otimes 1_{a + L}` of $`S(\mathbb{A}_K)`, with the
+sum of the function over {lean}`K` as an existential. -/
 private theorem exists_hasSum_adeleTensor_indicator_openAddSubgroup (φ : 𝓢(mixedSpace K, ℂ))
     (L : OpenAddSubgroup 𝔸f) (a : 𝔸f) (hL : IsCompact (L : Set 𝔸f)) :
     ∃ S : ℂ, HasSum (fun γ : K ↦ adeleTensor K φ
@@ -279,8 +295,9 @@ private theorem exists_hasSum_adeleTensor_indicator_openAddSubgroup (φ : 𝓢(m
     exact (hS y).2.mul_left (g y)
 
 open scoped Classical in
-/-- Poisson summation on `S(𝔸_K)`, with the sum of `f` over `K` as an existential: both
-`K`-sums converge and the transform's sum is `|d_K|^(1/2)` times the function's. -/
+/-- Poisson summation on $`S(\mathbb{A}_K)`, with the sum of {lean}`f` over {lean}`K` as an
+existential: both {lean}`K`-sums converge and the transform's sum is $`|d_K|^{1/2}` times the
+function's. -/
 private theorem exists_hasSum_of_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     ∃ S : ℂ, HasSum (fun γ : K ↦ f (algebraMap K 𝔸[K] γ)) S ∧
@@ -302,37 +319,40 @@ private theorem exists_hasSum_of_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ}
     rw [adeleFourier_smul, mul_left_comm]
     exact h2.mul_left c
 
-/-- **Adelic Schwartz–Bruhat functions are summable over `K`.** -/
+/-- *Adelic Schwartz–Bruhat functions are summable over {lean}`K`.* -/
 theorem summable_algebraMap_of_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) : Summable fun γ : K ↦ f (algebraMap K 𝔸[K] γ) :=
   (exists_hasSum_of_mem_adeleSchwartzBruhat hf).choose_spec.1.summable
 
-/-- **The adelic transform of a Schwartz–Bruhat function is summable over `K`.** -/
+/-- *The adelic transform of a Schwartz–Bruhat function is summable over {lean}`K`.* -/
 theorem summable_adeleFourier_algebraMap {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     Summable fun γ : K ↦ adeleFourier K f (algebraMap K 𝔸[K] γ) :=
   (exists_hasSum_of_mem_adeleSchwartzBruhat hf).choose_spec.2.summable
 
-/-- **Poisson summation on the adeles**, as a `HasSum`: for `f ∈ S(𝔸_K)`, the transform `𝓕 f`
-for the normalized measure sums over `K` to `|d_K|^(1/2) ∑_{γ ∈ K} f (γ)`. -/
+/-- *Poisson summation on the adeles*, as a {name}`HasSum`: for $`f \in S(\mathbb{A}_K)`, the
+transform $`\mathcal{F} f` for the normalized measure sums over {lean}`K` to
+$`|d_K|^{1/2} \sum_{\gamma \in K} f (\gamma)`. -/
 theorem hasSum_adeleFourier_algebraMap {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     HasSum (fun γ : K ↦ adeleFourier K f (algebraMap K 𝔸[K] γ))
       ((√|(discr K : ℝ)| : ℂ) * ∑' γ : K, f (algebraMap K 𝔸[K] γ)) := by
   obtain ⟨S, h1, h2⟩ := exists_hasSum_of_mem_adeleSchwartzBruhat hf
   rwa [h1.tsum_eq]
 
-/-- **Poisson summation on the adeles.** For an adelic Schwartz–Bruhat function `f` and its
-transform `𝓕 f (y) = ∫ ψ (-x y) f (x) dμ_𝔸 (x)` for the standard character and the normalized Haar
-measure, `∑_{γ ∈ K} 𝓕 f (γ) = |d_K|^(1/2) ∑_{γ ∈ K} f (γ)`; both series converge
-(`summable_algebraMap_of_mem_adeleSchwartzBruhat`, `summable_adeleFourier_algebraMap`). The
-factor `|d_K|^(1/2)` is the covolume of `K` in `𝔸_K` for the normalized measure. -/
+/-- *Poisson summation on the adeles.* For an adelic Schwartz–Bruhat function {lean}`f` and its
+transform $`\mathcal{F} f (y) = \int \psi(-x y) f(x) \, d\mu_{\mathbb{A}}(x)` for the standard
+character and the normalized Haar measure,
+$`\sum_{\gamma \in K} \mathcal{F} f (\gamma) = |d_K|^{1/2} \sum_{\gamma \in K} f (\gamma)`; both
+series converge ({name}`summable_algebraMap_of_mem_adeleSchwartzBruhat`,
+{name}`summable_adeleFourier_algebraMap`). The factor $`|d_K|^{1/2}` is the covolume of {lean}`K` in
+$`\mathbb{A}_K` for the normalized measure. -/
 theorem tsum_adeleFourier_algebraMap {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     ∑' γ : K, adeleFourier K f (algebraMap K 𝔸[K] γ) =
       (√|(discr K : ℝ)| : ℂ) * ∑' γ : K, f (algebraMap K 𝔸[K] γ) :=
   (hasSum_adeleFourier_algebraMap hf).tsum_eq
 
-/-- **Poisson summation in the self-dual normalization.** For the self-dual measure
-`|d_K|^(-1/2) μ_𝔸` the transform is `f̂ = |d_K|^(-1/2) 𝓕 f`, and
-`∑_{γ ∈ K} f (γ) = ∑_{γ ∈ K} f̂ (γ)`. -/
+/-- *Poisson summation in the self-dual normalization.* For the self-dual measure
+$`|d_K|^{-1/2} \mu_{\mathbb{A}}` the transform is $`\hat{f} = |d_K|^{-1/2} \mathcal{F} f`, and
+$`\sum_{\gamma \in K} f (\gamma) = \sum_{\gamma \in K} \hat{f} (\gamma)`. -/
 theorem tsum_algebraMap_eq_tsum_inv_sqrt_abs_discr_mul_adeleFourier {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     ∑' γ : K, f (algebraMap K 𝔸[K] γ) =

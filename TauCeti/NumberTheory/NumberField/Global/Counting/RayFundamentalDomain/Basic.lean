@@ -8,32 +8,38 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.RayClass.Finite
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.SignCut
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.UnitAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental domains for congruence subgroups of number-field units
 
-A unit congruent to one modulo a modulus `𝔪` is constrained in two ways: it lies in a finite-index
-subgroup of `(𝓞 K)ˣ`, and it is positive at every real place selected by the infinite part of `𝔪`.
-The set `rayFundamentalDomain 𝔪` built here is cut out by the matching two conditions on the mixed
-space: the sign conditions prescribed by `𝔪`, recorded by `posRegion 𝔪`, together with membership
-in one of finitely many translates of Mathlib's `NumberField.mixedEmbedding.fundamentalCone`.
+A unit congruent to one modulo a modulus $`\mathfrak{m}` is constrained in two ways: it lies in a
+finite-index subgroup of $`(\mathcal{O} K)^x`, and it is positive at every real place selected by
+the infinite part of $`\mathfrak{m}`. The set
+{forward}`TauCeti.GlobalNumberFields.rayFundamentalDomain` 𝔪 built here is cut out by the matching
+two conditions on the mixed space: the sign conditions prescribed by $`\mathfrak{m}`, recorded by
+{forward}`TauCeti.GlobalNumberFields.posRegion` 𝔪, together with membership in one of finitely many
+translates of Mathlib's {name}`NumberField.mixedEmbedding.fundamentalCone`.
 
-The translates are indexed by the cosets of `unitsCongruenceSubgroupSupTorsion 𝔪`, the congruence
-units *joined with the roots of unity*, and not by the cosets of the congruence units alone.
-Mathlib's cone is stable under the torsion, so translating it by two units differing by a root of
-unity gives the same set; only with the larger index group do the translates meet each
-congruence-unit orbit the same number of times, independently of the point and of the arbitrary
-choice of representatives.
+The translates are indexed by the cosets of
+{forward}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroupSupTorsion` 𝔪, the congruence units
+_joined with the roots of unity_, and not by the cosets of the congruence units alone. Mathlib's
+cone is stable under the torsion, so translating it by two units differing by a root of unity gives
+the same set; only with the larger index group do the translates meet each congruence-unit orbit the
+same number of times, independently of the point and of the arbitrary choice of representatives.
 
-Consequently the domain is fundamental *modulo torsion*, in exactly the sense in which Mathlib's
-cone is fundamental for the full unit group. It is measurable and stable under positive real
-scalars — negative ones may violate nonempty prescribed sign conditions — every point of
-`posRegion 𝔪` of nonzero mixed norm is carried into it by a unit congruent to one modulo `𝔪`, and
-a congruence unit carries a point of the domain back into the domain exactly when that unit is a
-root of unity. So the domain meets each congruence-unit orbit of nonzero mixed norm inside
-`posRegion 𝔪` in one point, modulo the congruence units that are roots of unity. For the trivial
-modulus, whose infinite part is empty and whose congruence units are all of `(𝓞 K)ˣ`, the domain
-*is* Mathlib's fundamental cone.
+Consequently the domain is fundamental _modulo torsion_, in exactly the sense in which Mathlib's
+cone is fundamental for the full unit group. It is measurable and stable under positive real scalars
+— negative ones may violate nonempty prescribed sign conditions — every point of
+{forward}`TauCeti.GlobalNumberFields.posRegion` 𝔪 of nonzero mixed norm is carried into it by a unit
+congruent to one modulo $`\mathfrak{m}`, and a congruence unit carries a point of the domain back
+into the domain exactly when that unit is a root of unity. So the domain meets each congruence-unit
+orbit of nonzero mixed norm inside {forward}`TauCeti.GlobalNumberFields.posRegion` 𝔪 in one point,
+modulo the congruence units that are roots of unity. For the trivial modulus, whose infinite part is
+empty and whose congruence units are all of $`(\mathcal{O} K)^x`, the domain _is_ Mathlib's
+fundamental cone.
 
 Boundary regularity — Lipschitz parametrizability of the frontier of the norm-one section — is
 developed separately; it is what upgrades the orbit description below to a count of the algebraic
@@ -41,38 +47,47 @@ integers in a fixed ray class.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.unitsCongruenceSubgroupSupTorsion`: the join of the units congruent
-  to one modulo `𝔪` with the roots of unity;
-* `TauCeti.GlobalNumberFields.posRegion`: the sign conditions prescribed by the infinite part;
-* `TauCeti.GlobalNumberFields.rayUnitRepresentative`: a normalized representative of a coset of
-  that subgroup;
-* `TauCeti.GlobalNumberFields.rayFundamentalDomain`: the points of `posRegion 𝔪` lying in one of
-  the corresponding translates of Mathlib's fundamental cone.
+* {forward}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroupSupTorsion`: the join of the units
+  congruent to one modulo $`\mathfrak{m}` with the roots of unity;
+* {forward}`TauCeti.GlobalNumberFields.posRegion`: the sign conditions prescribed by the infinite
+  part;
+* {forward}`TauCeti.GlobalNumberFields.rayUnitRepresentative`: a normalized representative of a
+  coset of that subgroup;
+* {forward}`TauCeti.GlobalNumberFields.rayFundamentalDomain`: the points of
+  {forward}`TauCeti.GlobalNumberFields.posRegion` 𝔪 lying in one of the corresponding translates of
+  Mathlib's fundamental cone.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain`:
-  every point of `posRegion 𝔪` of nonzero norm has a congruence-unit translate in the domain;
-* `TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain_iff_mem_torsion`
+* {forward}`TauCeti.GlobalNumberFields.exists_unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain`:
+  every point of {forward}`TauCeti.GlobalNumberFields.posRegion` 𝔪 of nonzero norm has a
+  congruence-unit translate in the domain;
+* {forward}`TauCeti.GlobalNumberFields.unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain_iff_mem_torsion`
   — that translate is unique modulo the congruence units that are roots of unity;
-* `TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_mul_card_unitsCongruenceTorsion`:
+* {forward}`TauCeti.GlobalNumberFields.index_unitsCongruenceSubgroup_mul_card_unitsCongruenceTorsion`:
   the index of the congruence units against that of their join with the roots of unity;
-* `TauCeti.GlobalNumberFields.rayFundamentalDomain_one`: the trivial modulus recovers Mathlib's
-  fundamental cone;
-* `TauCeti.GlobalNumberFields.measurableSet_rayFundamentalDomain`: the domain is measurable;
-* `TauCeti.GlobalNumberFields.smul_rayFundamentalDomain_inter_normLeOne`: the dilate by `c` of
-  the norm-≤-one section is the norm-≤-`c ^ [K:ℚ]` section.
+* {forward}`TauCeti.GlobalNumberFields.rayFundamentalDomain_one`: the trivial modulus recovers
+  Mathlib's fundamental cone;
+* {forward}`TauCeti.GlobalNumberFields.measurableSet_rayFundamentalDomain`: the domain is
+  measurable;
+* {forward}`TauCeti.GlobalNumberFields.smul_rayFundamentalDomain_inter_normLeOne`: the dilate by
+  $`c` of the norm-≤-one section is the norm-≤-$`c^{[K:\mathbb{Q}]}` section.
 
 ## References
 
 The finite-union construction is the standard ray-class refinement of the fundamental cone; see
-S. Lang, *Algebraic Number Theory*, Chapter VI, Section 2.
+S. Lang, _Algebraic Number Theory_, Chapter VI, Section 2.
 
-`smul_rayFundamentalDomain_inter_normLeOne` is adapted from
-`github.com/CBirkbeck/aintlib` @ `2622c61d2502159c62865a1b59fc1de473519113` (Apache-2.0),
-`projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean`, where
-`cone_normLe_eq_smul_normLeOne` states it privately for the fundamental cone and the trivial
-modulus under the stronger hypothesis `1 ≤ t`.
+{forward (full := TauCeti.GlobalNumberFields.smul_rayFundamentalDomain_inter_normLeOne)}`smul_rayFundamentalDomain_inter_normLeOne`
+is adapted from [github.com/CBirkbeck/aintlib][aintlib] @
+[2622c61d2502159c62865a1b59fc1de473519113][aintlib-2622c61] (Apache-2.0),
+[projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean][IdealCongruenceCount],
+where an auxiliary lemma of the source states it privately for the fundamental cone and the trivial
+modulus under the stronger hypothesis $`1 \le t`.
+
+[aintlib]: https://github.com/CBirkbeck/aintlib
+[aintlib-2622c61]: https://github.com/CBirkbeck/aintlib/tree/2622c61d2502159c62865a1b59fc1de473519113
+[IdealCongruenceCount]: https://github.com/CBirkbeck/aintlib/blob/2622c61d2502159c62865a1b59fc1de473519113/projects/Chebotarev/CebotarevDensity/ForMathlib/IdealCongruenceCount.lean
 -/
 
 public section
@@ -88,41 +103,43 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The congruence units and the roots of unity -/
 
-/-- The subgroup of `(𝓞 K)ˣ` generated by the units congruent to one modulo `𝔪` and the roots of
-unity.
+/-- The subgroup of {lean}`(𝓞 K)ˣ` generated by the units congruent to one modulo {lean}`𝔪` and the
+roots of unity.
 
-Mathlib's fundamental cone is a fundamental domain for the unit action only modulo torsion, so
-this join, rather than `unitsCongruenceSubgroup 𝔪` itself, is the subgroup whose cosets index the
+Mathlib's fundamental cone is a fundamental domain for the unit action only modulo torsion, so this
+join, rather than {lean}`unitsCongruenceSubgroup 𝔪` itself, is the subgroup whose cosets index the
 translates of the cone below. -/
 def unitsCongruenceSubgroupSupTorsion (𝔪 : Modulus K) : Subgroup (𝓞 K)ˣ :=
   unitsCongruenceSubgroup 𝔪 ⊔ NumberField.Units.torsion K
 
-/-- `unitsCongruenceSubgroupSupTorsion 𝔪` is the join of `unitsCongruenceSubgroup 𝔪` and the roots
-of unity. -/
+/-- {lean}`unitsCongruenceSubgroupSupTorsion 𝔪` is the join of {lean}`unitsCongruenceSubgroup 𝔪` and
+the roots of unity. -/
 theorem unitsCongruenceSubgroupSupTorsion_def (𝔪 : Modulus K) :
     unitsCongruenceSubgroupSupTorsion 𝔪 =
       unitsCongruenceSubgroup 𝔪 ⊔ NumberField.Units.torsion K :=
   (rfl)
 
-/-- The universal property of the join: a subgroup contains `unitsCongruenceSubgroupSupTorsion 𝔪`
-if and only if it contains the units congruent to one modulo `𝔪` and the roots of unity. -/
+/-- The universal property of the join: a subgroup contains
+{lean}`unitsCongruenceSubgroupSupTorsion 𝔪` if and only if it contains the units congruent to one
+modulo {lean}`𝔪` and the roots of unity. -/
 theorem unitsCongruenceSubgroupSupTorsion_le_iff {𝔪 : Modulus K} {H : Subgroup (𝓞 K)ˣ} :
     unitsCongruenceSubgroupSupTorsion 𝔪 ≤ H ↔
       unitsCongruenceSubgroup 𝔪 ≤ H ∧ NumberField.Units.torsion K ≤ H :=
   sup_le_iff
 
-/-- The roots of unity lie in `unitsCongruenceSubgroupSupTorsion 𝔪`. -/
+/-- The roots of unity lie in {lean}`unitsCongruenceSubgroupSupTorsion 𝔪`. -/
 theorem torsion_le_unitsCongruenceSubgroupSupTorsion (𝔪 : Modulus K) :
     NumberField.Units.torsion K ≤ unitsCongruenceSubgroupSupTorsion 𝔪 :=
   le_sup_right
 
-/-- The units congruent to one modulo `𝔪` lie in `unitsCongruenceSubgroupSupTorsion 𝔪`. -/
+/-- The units congruent to one modulo {lean}`𝔪` lie in {lean}`unitsCongruenceSubgroupSupTorsion 𝔪`.
+-/
 theorem unitsCongruenceSubgroup_le_unitsCongruenceSubgroupSupTorsion (𝔪 : Modulus K) :
     unitsCongruenceSubgroup 𝔪 ≤ unitsCongruenceSubgroupSupTorsion 𝔪 :=
   le_sup_left
 
-/-- A unit lies in `unitsCongruenceSubgroupSupTorsion 𝔪` exactly when it is the product of a unit
-congruent to one modulo `𝔪` and a root of unity. -/
+/-- A unit lies in {lean}`unitsCongruenceSubgroupSupTorsion 𝔪` exactly when it is the product of a
+unit congruent to one modulo {lean}`𝔪` and a root of unity. -/
 theorem mem_unitsCongruenceSubgroupSupTorsion {𝔪 : Modulus K} {u : (𝓞 K)ˣ} :
     u ∈ unitsCongruenceSubgroupSupTorsion 𝔪 ↔
       ∃ v ∈ unitsCongruenceSubgroup 𝔪, ∃ ζ ∈ NumberField.Units.torsion K, v * ζ = u :=
@@ -132,7 +149,7 @@ instance unitsCongruenceSubgroupSupTorsion_finiteIndex (𝔪 : Modulus K) :
     (unitsCongruenceSubgroupSupTorsion 𝔪).FiniteIndex :=
   Subgroup.finiteIndex_of_le (unitsCongruenceSubgroup_le_unitsCongruenceSubgroupSupTorsion 𝔪)
 
-/-- For the trivial modulus the congruence units are already all of `(𝓞 K)ˣ`, so adjoining the
+/-- For the trivial modulus the congruence units are already all of {lean}`(𝓞 K)ˣ`, so adjoining the
 roots of unity changes nothing and there is a single coset. -/
 @[simp] theorem unitsCongruenceSubgroupSupTorsion_one :
     unitsCongruenceSubgroupSupTorsion (Modulus.one K) = ⊤ := by
@@ -141,16 +158,17 @@ roots of unity changes nothing and there is a single coset. -/
 
 /-! ### The sign conditions prescribed by the infinite part -/
 
-/-- The **positivity region** of a modulus: the points of the mixed space whose coordinate at every
-real place in `𝔪.infinitePart` is positive.
+/-- The *positivity region* of a modulus: the points of the mixed space whose coordinate at every
+real place in {lean}`𝔪.infinitePart` is positive.
 
-These are the sign conditions defining congruence to one modulo `𝔪`: the mixed embedding of an
+These are the sign conditions defining congruence to one modulo {lean}`𝔪`: the mixed embedding of an
 element congruent to one lies in this region, and the region is stable under the action of a unit
 congruent to one. -/
 def posRegion (𝔪 : Modulus K) : Set (mixedSpace K) :=
   {x | ∀ w ∈ 𝔪.infinitePart, 0 < x.1 w}
 
-/-- `posRegion 𝔪` is the set of points positive at every real place of the infinite part of `𝔪`. -/
+/-- {lean}`posRegion 𝔪` is the set of points positive at every real place of the infinite part of
+{lean}`𝔪`. -/
 theorem posRegion_def (𝔪 : Modulus K) :
     posRegion 𝔪 = {x | ∀ w ∈ 𝔪.infinitePart, 0 < x.1 w} :=
   (rfl)
@@ -180,8 +198,8 @@ theorem smul_mem_posRegion {𝔪 : Modulus K} {x : mixedSpace K} (hx : x ∈ pos
   rw [hcoord]
   exact mul_pos hc (hx w hw)
 
-/-- The positivity region is stable under the action of a unit congruent to one modulo `𝔪`: such a
-unit is positive at every real place prescribed by `𝔪`. -/
+/-- The positivity region is stable under the action of a unit congruent to one modulo {lean}`𝔪`:
+such a unit is positive at every real place prescribed by {lean}`𝔪`. -/
 theorem unitSMul_mem_posRegion {𝔪 : Modulus K} {x : mixedSpace K} (hx : x ∈ posRegion 𝔪)
     {u : (𝓞 K)ˣ} (hu : u ∈ unitsCongruenceSubgroup 𝔪) : u • x ∈ posRegion 𝔪 := by
   refine fun w hw ↦ ?_
@@ -193,7 +211,8 @@ theorem unitSMul_mem_posRegion {𝔪 : Modulus K} {x : mixedSpace K} (hx : x ∈
   rw [hcoord]
   exact mul_pos hupos (hx w hw)
 
-/-- The positivity region is invariant under the action of a unit congruent to one modulo `𝔪`. -/
+/-- The positivity region is invariant under the action of a unit congruent to one modulo {lean}`𝔪`.
+-/
 theorem unitSMul_mem_posRegion_iff {𝔪 : Modulus K} {x : mixedSpace K} {u : (𝓞 K)ˣ}
     (hu : u ∈ unitsCongruenceSubgroup 𝔪) :
     u • x ∈ posRegion 𝔪 ↔ x ∈ posRegion 𝔪 := by
@@ -203,9 +222,9 @@ theorem unitSMul_mem_posRegion_iff {𝔪 : Modulus K} {x : mixedSpace K} {u : (�
 
 /-! ### The fundamental domain -/
 
-/-- A representative of a coset of `unitsCongruenceSubgroupSupTorsion 𝔪`.
+/-- A representative of a coset of {lean}`unitsCongruenceSubgroupSupTorsion 𝔪`.
 
-The identity coset is normalized to have representative `1`. This normalization makes the
+The identity coset is normalized to have representative $`1`. This normalization makes the
 fundamental domain for the trivial modulus agree literally with Mathlib's fundamental cone, rather
 than with an unspecified unit translate of it. -/
 noncomputable def rayUnitRepresentative (𝔪 : Modulus K)
@@ -228,13 +247,14 @@ theorem rayUnitRepresentative_mk (𝔪 : Modulus K)
     simp
   · simpa only [rayUnitRepresentative, hq, ↓reduceIte] using QuotientGroup.out_eq' q
 
-/-- The **ray fundamental domain** associated to a modulus: the points of the mixed space that
-carry the signs prescribed by the infinite part of `𝔪` and that one chosen unit-coset
+/-- The *ray fundamental domain* associated to a modulus: the points of the mixed space that
+carry the signs prescribed by the infinite part of {lean}`𝔪` and that one chosen unit-coset
 representative moves into Mathlib's fundamental cone.
 
-Equivalently, this is the intersection of `posRegion 𝔪` with the union of the translates
-`rayUnitRepresentative 𝔪 q • fundamentalCone K` over the finite quotient of the unit group by
-`unitsCongruenceSubgroupSupTorsion 𝔪`; see `rayFundamentalDomain_eq_iUnion`. -/
+Equivalently, this is the intersection of {lean}`posRegion 𝔪` with the union of the translates
+{lean}`fun q => rayUnitRepresentative 𝔪 q • fundamentalCone K` over the finite quotient of the unit
+group by {lean}`unitsCongruenceSubgroupSupTorsion 𝔪`; see {forward}`rayFundamentalDomain_eq_iUnion`.
+-/
 def rayFundamentalDomain (𝔪 : Modulus K) : Set (mixedSpace K) :=
   {x | x ∈ posRegion 𝔪 ∧ ∃ q : (𝓞 K)ˣ ⧸ unitsCongruenceSubgroupSupTorsion 𝔪,
     (rayUnitRepresentative 𝔪 q)⁻¹ • x ∈ fundamentalCone K}
@@ -247,7 +267,7 @@ theorem mem_rayFundamentalDomain_iff {𝔪 : Modulus K} {x : mixedSpace K} :
         (rayUnitRepresentative 𝔪 q)⁻¹ • x ∈ fundamentalCone K :=
   Iff.rfl
 
-/-- A point of the ray fundamental domain carries the signs prescribed by `𝔪`. -/
+/-- A point of the ray fundamental domain carries the signs prescribed by {lean}`𝔪`. -/
 theorem mem_posRegion_of_mem_rayFundamentalDomain {𝔪 : Modulus K} {x : mixedSpace K}
     (hx : x ∈ rayFundamentalDomain 𝔪) : x ∈ posRegion 𝔪 :=
   (mem_rayFundamentalDomain_iff.mp hx).1
@@ -280,7 +300,7 @@ theorem norm_pos_of_mem_rayFundamentalDomain {𝔪 : Modulus K} {x : mixedSpace 
 
 /-- The ray fundamental domain is stable under multiplication by a positive real scalar. Negative
 scalars are excluded because they may violate nonempty sign conditions prescribed by the infinite
-part of `𝔪`. -/
+part of {lean}`𝔪`. -/
 theorem smul_mem_rayFundamentalDomain {𝔪 : Modulus K} {x : mixedSpace K}
     (hx : x ∈ rayFundamentalDomain 𝔪) {c : ℝ} (hc : 0 < c) :
     c • x ∈ rayFundamentalDomain 𝔪 := by
@@ -297,9 +317,9 @@ theorem smul_mem_rayFundamentalDomain_iff {𝔪 : Modulus K} {x : mixedSpace K}
   refine ⟨fun h ↦ ?_, fun h ↦ smul_mem_rayFundamentalDomain h hc⟩
   simpa only [inv_smul_smul₀ hc.ne'] using smul_mem_rayFundamentalDomain h (inv_pos.mpr hc)
 
-/-- **The norm grading is a dilation.**  Scaling by `c > 0` preserves the ray fundamental domain
-and multiplies `mixedEmbedding.norm` by `c ^ [K:ℚ]`, so the dilate by `c` of the norm-≤-one
-section is the norm-≤-`c ^ [K:ℚ]` section.
+/-- *The norm grading is a dilation.* Scaling by $`c > 0` preserves the ray fundamental domain and
+multiplies {name}`mixedEmbedding.norm` by $`c^{[K:\mathbb{Q}]}`, so the dilate by {lean}`c` of the
+norm-≤-one section is the norm-≤-$`c^{[K:\mathbb{Q}]}` section.
 
 It converts between the two gradings: the lattice-point estimate is stated for dilates of a
 fixed region, while ideals are counted by their absolute norm. -/
@@ -313,12 +333,13 @@ theorem smul_rayFundamentalDomain_inter_normLeOne (𝔪 : Modulus K) {c : ℝ} (
     smul_mem_rayFundamentalDomain_iff (inv_pos.mpr hc), mixedEmbedding.norm_smul,
     abs_of_pos (inv_pos.mpr hc), inv_mul_le_iff₀ (pow_pos hc _)]
 
-/-- Multiplication by a root of unity congruent to one modulo `𝔪` preserves membership in the ray
-fundamental domain: the cone translates are stable under the torsion, and the prescribed signs are
-preserved because the unit is a congruence unit.
+/-- Multiplication by a root of unity congruent to one modulo {lean}`𝔪` preserves membership in the
+ray fundamental domain: the cone translates are stable under the torsion, and the prescribed signs
+are preserved because the unit is a congruence unit.
 
-This is not a `simp` lemma: Mathlib's `NumberField.mixedEmbedding.unitSMul_smul` is itself `simp`
-and rewrites the left-hand side to a product, so the statement is not in `simp` normal form. -/
+This is not a {tactic}`simp` lemma: Mathlib's {name}`NumberField.mixedEmbedding.unitSMul_smul` is
+itself {tactic}`simp` and rewrites the left-hand side to a product, so the statement is not in
+{tactic}`simp` normal form. -/
 theorem torsion_smul_mem_rayFundamentalDomain_iff {𝔪 : Modulus K} {x : mixedSpace K}
     {ζ : (𝓞 K)ˣ} (hζ : ζ ∈ NumberField.Units.torsion K)
     (hζ' : ζ ∈ unitsCongruenceSubgroup 𝔪) :
@@ -335,12 +356,12 @@ theorem torsion_smul_mem_rayFundamentalDomain_iff {𝔪 : Modulus K} {x : mixedS
     ((unitsCongruenceSubgroup 𝔪).inv_mem hζ')
   rwa [inv_smul_smul] at h
 
-/-- **The index of the congruence units, corrected by torsion.**  Adjoining the roots of unity to
-the units congruent to one modulo `𝔪` divides their index by the index of
-`unitsCongruenceTorsion 𝔪` in the roots of unity:
-`[E : E_𝔪] · #(E_𝔪 ∩ μ_K) = [E : E_𝔪 · μ_K] · #μ_K`.
+/-- *The index of the congruence units, corrected by torsion.* Adjoining the roots of unity to the
+units congruent to one modulo {lean}`𝔪` divides their index by the index of
+{lean}`unitsCongruenceTorsion 𝔪` in the roots of unity:
+$`[E : E_{\mathfrak{m}}] \cdot \#(E_{\mathfrak{m}} \cap \mu_K) = [E : E_{\mathfrak{m}} \cdot \mu_K] \cdot \#\mu_K`.
 
-The identity is stated multiplicatively, so it holds in `ℕ` with no divisibility side
+The identity is stated multiplicatively, so it holds in $`\mathbb{N}` with no divisibility side
 condition. -/
 theorem index_unitsCongruenceSubgroup_mul_card_unitsCongruenceTorsion (𝔪 : Modulus K) :
     (unitsCongruenceSubgroup 𝔪).index * Nat.card (unitsCongruenceTorsion 𝔪) =
@@ -358,9 +379,9 @@ theorem index_unitsCongruenceSubgroup_mul_card_unitsCongruenceTorsion (𝔪 : Mo
     (unitsCongruenceSubgroup_le_unitsCongruenceSubgroupSupTorsion 𝔪), hrel]
   ring
 
-/-- **Existence of a representative.** Every point carrying the signs prescribed by `𝔪` and of
+/-- *Existence of a representative.* Every point carrying the signs prescribed by {lean}`𝔪` and of
 nonzero mixed norm is moved into the ray fundamental domain by a unit congruent to one modulo
-`𝔪`. -/
+{lean}`𝔪`. -/
 theorem exists_unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain (𝔪 : Modulus K)
     {x : mixedSpace K} (hx : mixedEmbedding.norm x ≠ 0) (hpos : x ∈ posRegion 𝔪) :
     ∃ u : (𝓞 K)ˣ, u ∈ unitsCongruenceSubgroup 𝔪 ∧ u • x ∈ rayFundamentalDomain 𝔪 := by
@@ -400,13 +421,13 @@ theorem rayFundamentalDomain_one :
   · intro hx
     exact ⟨by simp, 1, by simpa using hx⟩
 
-/-- **Uniqueness of the representative, modulo roots of unity.** A unit congruent to one modulo
-`𝔪` carries a point of the ray fundamental domain back into the ray fundamental domain exactly
+/-- *Uniqueness of the representative, modulo roots of unity.* A unit congruent to one modulo
+{lean}`𝔪` carries a point of the ray fundamental domain back into the ray fundamental domain exactly
 when it is a root of unity.
 
-Together with `exists_unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain` this says that the
-domain meets each orbit of nonzero mixed norm of the congruence units inside `posRegion 𝔪` in
-one point, modulo the congruence units that are roots of unity: the sense in which Mathlib's
+Together with {name}`exists_unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain` this says that
+the domain meets each orbit of nonzero mixed norm of the congruence units inside {lean}`posRegion 𝔪`
+in one point, modulo the congruence units that are roots of unity: the sense in which Mathlib's
 fundamental cone is fundamental for the full unit group. -/
 theorem unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain_iff_mem_torsion {𝔪 : Modulus K}
     {x : mixedSpace K} (hx : x ∈ rayFundamentalDomain 𝔪) {u : (𝓞 K)ˣ}
@@ -441,7 +462,7 @@ theorem unitsCongruenceSubgroup_smul_mem_rayFundamentalDomain_iff_mem_torsion {�
   rwa [hconj] at htor
 
 /-- Two units carrying the same point into the ray fundamental domain and differing by a unit
-congruent to one modulo `𝔪` differ by a root of unity. -/
+congruent to one modulo {lean}`𝔪` differ by a root of unity. -/
 theorem mul_inv_mem_torsion_of_smul_mem_rayFundamentalDomain {𝔪 : Modulus K} {x : mixedSpace K}
     {u v : (𝓞 K)ˣ} (huv : v * u⁻¹ ∈ unitsCongruenceSubgroup 𝔪)
     (hux : u • x ∈ rayFundamentalDomain 𝔪) (hvx : v • x ∈ rayFundamentalDomain 𝔪) :

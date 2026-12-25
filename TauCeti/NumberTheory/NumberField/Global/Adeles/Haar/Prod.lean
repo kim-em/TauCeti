@@ -8,33 +8,45 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Prod
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Haar
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.MulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables on pairs of infinite and finite adelic vectors
 
-The adelic vectors `𝔸^ι` are often written as pairs `K_∞^ι × 𝔸_f^ι` of an infinite and a finite
-vector (`TauCeti.adelicVectorEquiv`), and an invertible adelic matrix as a pair `(a_∞, a_f)`
-acting componentwise. Pushing an additive Haar measure on the pairs forward by `(a_∞, a_f)`
-divides it by the idele norm of the idele `(det a_∞, det a_f)`, as for adelic vectors
-(`MeasureTheory.Measure.map_mulVec_addHaar_adeleRing`).
+The adelic vectors $`\mathbb{A}^{\iota}` are often written as pairs
+$`K_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` of an infinite and a finite vector
+({name}`TauCeti.adelicVectorEquiv`), and an invertible adelic matrix as a pair $`(a_{\infty}, a_f)`
+acting componentwise. Pushing an additive Haar measure on the pairs forward by $`(a_{\infty}, a_f)`
+divides it by the idele norm of the idele $`(\det a_{\infty}, \det a_f)`, as for adelic vectors
+({name}`MeasureTheory.Measure.map_mulVec_addHaar_adeleRing`).
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.det_prodEquivGL_symm_adeleRing`: the determinant of the adelic
-  matrix `(a_∞, a_f)` is the idele `(det a_∞, det a_f)`, over any Dedekind domain.
-* `TauCeti.adelicVectorEquiv_symm_mulVec`: a matrix `M` over the adeles acts on the pairs by its
-  components `(M_∞, M_f)`, over any Dedekind domain.
-* `MeasureTheory.Measure.map_adelicMulVec_addHaar`: `ν ∘ (a_∞, a_f)⁻¹ = |det a|⁻¹ ν`.
-* `MeasureTheory.Measure.integral_comp_adelicMulVec`:
-  `∫ f(a_∞ x_∞, a_f x_f) dν(x) = |det a|⁻¹ ∫ f dν` for every `f`.
+* {forward}`Matrix.GeneralLinearGroup.det_prodEquivGL_symm_adeleRing`: the determinant of the adelic
+  matrix $`(a_{\infty}, a_f)` is the idele $`(\det a_{\infty}, \det a_f)`, over any Dedekind domain.
+* {forward}`TauCeti.adelicVectorEquiv_symm_mulVec`: a matrix $`M` over the adeles acts on the pairs
+  by its components $`(M_{\infty}, M_f)`, over any Dedekind domain.
+* {forward}`MeasureTheory.Measure.map_adelicMulVec_addHaar`:
+  $`\nu \circ (a_{\infty}, a_f)^{-1} = |\det a|^{-1} \nu`.
+* {forward}`MeasureTheory.Measure.integral_comp_adelicMulVec`:
+  $`\int f(a_{\infty} x_{\infty}, a_f x_f) \, d\nu(x) = |\det a|^{-1} \int f \, d\nu` for every
+  $`f`.
 
 ## References
 
-The measure statement is the pair form of `New.volume_map_mulVec_adele` in
-`src/Lib/Adelic/Adeles/IdeleModulus.lean`, and the integral form follows
-`integral_comp_conjTranspose_mulVec` in `src/Lib/Weil/MixedModel/ThetaInvariance.lean`, of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean).
+The measure statement is the pair form of the source's lemma New.volume\_map\_mulVec\_adele in
+[src/Lib/Adelic/Adeles/IdeleModulus.lean][IdeleModulus], and the integral form follows
+the source's lemma integral\_comp\_conjTranspose\_mulVec in
+[src/Lib/Weil/MixedModel/ThetaInvariance.lean][ThetaInvariance], of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean).
+
+[IdeleModulus]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Adeles/IdeleModulus.lean
+[ThetaInvariance]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/MixedModel/ThetaInvariance.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public noncomputable section
@@ -47,8 +59,9 @@ namespace Matrix.GeneralLinearGroup
 variable {R K ι : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] [Fintype ι] [DecidableEq ι]
 
-/-- The determinant of the adelic matrix with infinite component `a_∞` and finite component `a_f`
-is the idele `(det a_∞, det a_f)`, over any Dedekind domain `R` with fraction field `K`. -/
+/-- The determinant of the adelic matrix with infinite component $`a_{\infty}` and finite component
+$`a_f` is the idele $`(\det a_{\infty}, \det a_f)`, over any Dedekind domain {lean}`R` with fraction
+field {lean}`K`. -/
 @[simp]
 theorem det_prodEquivGL_symm_adeleRing
     (a : GL ι (InfiniteAdeleRing K) × GL ι (FiniteAdeleRing R K)) :
@@ -73,8 +86,9 @@ namespace TauCeti
 variable {R K m n : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K] [Fintype m]
 
-/-- Identifying adelic vectors with pairs of infinite and finite vectors, a matrix `M` over the
-adeles acts by its infinite and finite components: `(M v)_∞ = M_∞ v_∞` and `(M v)_f = M_f v_f`. -/
+/-- Identifying adelic vectors with pairs of infinite and finite vectors, a matrix {lean}`M` over
+the adeles acts by its infinite and finite components: $`(M v)_{\infty} = M_{\infty} v_{\infty}` and
+$`(M v)_f = M_f v_f`. -/
 theorem adelicVectorEquiv_symm_mulVec
     (M : Matrix n m (InfiniteAdeleRing K × FiniteAdeleRing R K)) (v : m → AdeleRing R K) :
     (adelicVectorEquiv R K n).symm (M *ᵥ v) =
@@ -96,8 +110,10 @@ namespace MeasureTheory.Measure
 
 variable {K ι : Type*} [Field K] [NumberField K] [Fintype ι] [DecidableEq ι]
 
-/-- Pushing an additive Haar measure on `K_∞^ι × 𝔸_f^ι` forward by the componentwise action of
-`(a_∞, a_f) ∈ GL_ι(K_∞) × GL_ι(𝔸_f)` divides it by the idele norm of `(det a_∞, det a_f)`. -/
+/-- Pushing an additive Haar measure on $`K_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` forward by
+the componentwise action of
+$`(a_{\infty}, a_f) \in \operatorname{GL}_{\iota}(K_{\infty}) \times \operatorname{GL}_{\iota}(\mathbb{A}_f)`
+divides it by the idele norm of $`(\det a_{\infty}, \det a_f)`. -/
 theorem map_adelicMulVec_addHaar (ν : Measure ((ι → K∞) × (ι → 𝔸ᶠ[K])))
     [ν.IsAddHaarMeasure] (a : GL ι K∞ × GL ι 𝔸ᶠ[K]) :
     ν.map (Prod.adelicMulVec ((a.1 : Matrix ι ι K∞), (a.2 : Matrix ι ι 𝔸ᶠ[K]))) =
@@ -136,8 +152,10 @@ theorem map_adelicMulVec_addHaar (ν : Measure ((ι → K∞) × (ι → 𝔸ᶠ
     GeneralLinearGroup.det_prodEquivGL_symm_adeleRing]
   exact (map_continuous e.symm).aemeasurable
 
-/-- **Change of variables** on `K_∞^ι × 𝔸_f^ι`: for an additive Haar measure `ν`, any `f` and
-`(a_∞, a_f) ∈ GL_ι(K_∞) × GL_ι(𝔸_f)`, `∫ f(a_∞ x_∞, a_f x_f) dν(x) = |(det a_∞, det a_f)|⁻¹ ∫ f dν`.
+/-- *Change of variables* on $`K_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}`: for an additive Haar
+measure {lean}`ν`, any {lean}`f` and
+$`(a_{\infty}, a_f) \in \operatorname{GL}_{\iota}(K_{\infty}) \times \operatorname{GL}_{\iota}(\mathbb{A}_f)`,
+$`\int f(a_{\infty} x_{\infty}, a_f x_f) \, d\nu(x) = |(\det a_{\infty}, \det a_f)|^{-1} \int f \, d\nu`.
 -/
 theorem integral_comp_adelicMulVec {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ν : Measure ((ι → K∞) × (ι → 𝔸ᶠ[K]))) [ν.IsAddHaarMeasure] (a : GL ι K∞ × GL ι 𝔸ᶠ[K])

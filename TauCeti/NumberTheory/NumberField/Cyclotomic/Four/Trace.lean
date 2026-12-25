@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Traces through the Gaussian subfield
 

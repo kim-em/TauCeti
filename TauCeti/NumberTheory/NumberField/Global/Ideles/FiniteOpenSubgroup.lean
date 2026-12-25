@@ -14,48 +14,55 @@ import TauCeti.NumberTheory.NumberField.Global.Approximation.Weak
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Topology
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.IsOpenUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subgroups of the finite ideles of a number field
 
-Let `K` be a number field, `𝔸_{K,f}ˣ` its finite ideles, and `Kˣ ⊂ 𝔸_{K,f}ˣ` the principal finite
-ideles. An open subgroup `H` of `𝔸_{K,f}ˣ` that contains the principal finite ideles of the totally
-positive elements of `K` has finite index. Total positivity stands in for the archimedean
-components, which the finite ideles do not see.
+Let $`K` be a number field, $`\mathbb{A}_{K,f}^x` its finite ideles, and
+$`K^x \subset \mathbb{A}_{K,f}^x` the principal finite ideles. An open subgroup $`H` of
+$`\mathbb{A}_{K,f}^x` that contains the principal finite ideles of the totally positive elements of
+$`K` has finite index. Total positivity stands in for the archimedean components, which the finite
+ideles do not see.
 
-The proof climbs from `H` to `𝔸_{K,f}ˣ` in three steps of finite index. The first,
-`H ≤ H · Kˣ`, has index at most that of the totally positive elements in `Kˣ`, which is finite
-(`NumberField.finiteIndex_totallyPositiveUnits`, the sign group at the real places). The second,
-`H · Kˣ ≤ H · Kˣ · 𝒪̂ˣ`, has index at most that of the open subgroup `H ∩ 𝒪̂ˣ` of the compact
-group `𝒪̂ˣ` of everywhere-integral units. The last is above `Kˣ · 𝒪̂ˣ`, whose quotient is the
+The proof climbs from $`H` to $`\mathbb{A}_{K,f}^x` in three steps of finite index. The first,
+$`H \le H \cdot K^x`, has index at most that of the totally positive elements in $`K^x`, which is
+finite ({name}`NumberField.finiteIndex_totallyPositiveUnits`, the sign group at the real places).
+The second, $`H \cdot K^x \le H \cdot K^x \cdot \hat{\mathcal{O}}^x`, has index at most that of the
+open subgroup $`H \cap \hat{\mathcal{O}}^x` of the compact group $`\hat{\mathcal{O}}^x` of
+everywhere-integral units. The last is above $`K^x \cdot \hat{\mathcal{O}}^x`, whose quotient is the
 finite class group
-(`IsDedekindDomain.FiniteAdeleRing.finiteIndex_integralUnits_sup_range_unitEmbedding`).
+({name}`IsDedekindDomain.FiniteAdeleRing.finiteIndex_integralUnits_sup_range_unitEmbedding`).
 
-Together with the facts already in the library this gives the standard facts about open subgroups
-of the finite ideles: the group `U^S` of finite ideles that are local units outside `S` is open
-(`TauCeti.isOpen_sIntegralUnits`) and compact for `S = ∅` (`TauCeti.isCompact_integralUnits`),
-and a character with open kernel is trivial on `𝒪_vˣ` for almost every `v`
-(`IsDedekindDomain.FiniteAdeleRing.eventually_unitsOfAdicCompletion_mem_of_isOpen`).
+Together with the facts already in the library this gives the standard facts about open subgroups of
+the finite ideles: the group $`U^S` of finite ideles that are local units outside $`S` is open
+({name}`TauCeti.isOpen_sIntegralUnits`) and compact for $`S = \emptyset`
+({name}`TauCeti.isCompact_integralUnits`), and a character with open kernel is trivial on
+$`\mathcal{O}_v^x` for almost every $`v`
+({name}`IsDedekindDomain.FiniteAdeleRing.eventually_unitsOfAdicCompletion_mem_of_isOpen`).
 
 ## Main results
 
-* `NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le`: an open subgroup of the finite
-  ideles containing the totally positive principal finite ideles has finite index.
-* `NumberField.exists_isTotallyPositive_unitsProj_mem`: totally positive weak approximation for
-  finite ideles at finitely many finite places.
-* `NumberField.eq_top_of_isOpen_of_totallyPositiveUnits_le_of_uniformizer`: an open subgroup of the
-  finite ideles containing the totally positive principal finite ideles and a local uniformizer at
-  every place outside a finite set of places equals `⊤`.
+* {forward}`NumberField.finiteIndex_of_isOpen_of_totallyPositiveUnits_le`: an open subgroup of the
+  finite ideles containing the totally positive principal finite ideles has finite index.
+* {forward}`NumberField.exists_isTotallyPositive_unitsProj_mem`: totally positive weak approximation
+  for finite ideles at finitely many finite places.
+* {forward}`NumberField.eq_top_of_isOpen_of_totallyPositiveUnits_le_of_uniformizer`: an open
+  subgroup of the finite ideles containing the totally positive principal finite ideles and a local
+  uniformizer at every place outside a finite set of places equals $`\top`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC), file `src/Lib/ClassField/Places/Ideles.lean`, `New.finiteIndex_idele_subgroup_of_isOpen`.
+PBC), file src/Lib/ClassField/Places/Ideles.lean, the source's lemma that an open subgroup of the
+finite ideles has finite index.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §1.
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §1.
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §16.
 -/
 
 public section
@@ -68,9 +75,9 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **Open subgroups of the finite ideles containing the totally positive principal ideles have
-finite index.** If `H` is an open subgroup of `𝔸_{K,f}ˣ` and the principal finite idele of every
-totally positive `x ∈ Kˣ` lies in `H`, then `H` has finite index. -/
+/-- *Open subgroups of the finite ideles containing the totally positive principal ideles have
+finite index.* If {lean}`H` is an open subgroup of $`\mathbb{A}_{K,f}^x` and the principal finite
+idele of every totally positive $`x \in K^x` lies in {lean}`H`, then {lean}`H` has finite index. -/
 theorem finiteIndex_of_isOpen_of_totallyPositiveUnits_le
     {H : Subgroup (FiniteAdeleRing (𝓞 K) K)ˣ} (hH : IsOpen (H : Set (FiniteAdeleRing (𝓞 K) K)ˣ))
     (hpos : totallyPositiveUnits ≤ H.comap (unitEmbedding (𝓞 K) K)) : H.FiniteIndex := by
@@ -93,9 +100,10 @@ theorem finiteIndex_of_isOpen_of_totallyPositiveUnits_le
     ← Subgroup.relIndex_mul_index (le_sup_left : H ⊔ P ≤ H ⊔ P ⊔ U)]
   exact mul_ne_zero h₁ (mul_ne_zero h₂ h₃.index_ne_zero)
 
-/-- **Totally positive weak approximation for finite ideles.** Given a finite set `T` of finite
-places, open neighbourhoods `U v` of `1` in `K_vˣ` for `v ∈ T`, and any `a ∈ 𝔸_{K,f}^×`, there is a
-totally positive `γ ∈ Kˣ` such that `(γ⁻¹ * a)_v ∈ U v` for every `v ∈ T`. -/
+/-- *Totally positive weak approximation for finite ideles.* Given a finite set {lean}`T` of finite
+places, open neighbourhoods $`U(v)` of $`1` in $`K_v^x` for $`v \in T`, and any
+$`a \in \mathbb{A}_{K,f}^\times`, there is a totally positive $`\gamma \in K^x` such that
+$`(\gamma^{-1} \cdot a)_v \in U(v)` for every $`v \in T`. -/
 theorem exists_isTotallyPositive_unitsProj_mem
     (T : Finset (HeightOneSpectrum (𝓞 K)))
     (U : ∀ v : HeightOneSpectrum (𝓞 K), Set (v.adicCompletion K)ˣ)
@@ -142,11 +150,11 @@ theorem exists_isTotallyPositive_unitsProj_mem
       simpa [mul_inv_rev, mul_assoc] using hwU
   · exact ⟨1, isTotallyPositive_one, fun v hv ↦ (hT ⟨v, hv⟩).elim⟩
 
-/-- **Generation of finite ideles modulo an open subgroup and totally positive principal ideles.**
-Let `H` be an open subgroup of `𝔸_{K,f}^×` containing the principal finite ideles of all totally
-positive elements of `Kˣ`, and let `S` be a finite set of finite places of `K`. If for every
-`v ∉ S` there is a uniformizer `π` of `K_v` with `unitsOfAdicCompletion K v π ∈ H`, then
-`H = ⊤`. -/
+/-- *Generation of finite ideles modulo an open subgroup and totally positive principal ideles.* Let
+{lean}`H` be an open subgroup of $`\mathbb{A}_{K,f}^\times` containing the principal finite ideles
+of all totally positive elements of $`K^x`, and let {lean}`S` be a finite set of finite places of
+{lean}`K`. If for every $`v \notin S` there is a uniformizer $`\pi` of $`K_v` with
+$`\operatorname{unitsOfAdicCompletion}(K, v, \pi) \in H`, then $`H = \top`. -/
 theorem eq_top_of_isOpen_of_totallyPositiveUnits_le_of_uniformizer
     {H : Subgroup (FiniteAdeleRing (𝓞 K) K)ˣ}
     (hH : IsOpen (H : Set (FiniteAdeleRing (𝓞 K) K)ˣ))

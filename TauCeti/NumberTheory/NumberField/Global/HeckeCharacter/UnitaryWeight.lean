@@ -13,48 +13,62 @@ import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Ideal
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Conductor
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive unitary ideal weight of a Hecke character
 
-Every Hecke character `χ` of a number field `K` decomposes as `χ = χ_u · ‖·‖ ^ σ` into its unitary
-part `χ_u` and a real power of the idele class norm
-(`HeckeCharacter.unitaryPart_mul_normPow_shift`). Since the norm character `‖·‖ ^ s` is trivial on
-the local integral units `𝓞_vˣ` at every finite place `v`
-(`HeckeCharacter.conductorExponent_normPow`), twisting by it does not alter local ramification:
-`χ_u` and `χ` have the same conductor exponents and the same finite conductor
-(`HeckeCharacter.finiteConductor_unitaryPart`).
+Every Hecke character $`\chi` of a number field $`K` decomposes as
+$`\chi = \chi_u \cdot \|\cdot\|^{\sigma}` into its unitary part $`\chi_u` and a real power of the
+idele class norm
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.unitaryPart_mul_normPow_shift)}`HeckeCharacter.unitaryPart_mul_normPow_shift`).
+Since the norm character $`\|\cdot\|^s` is trivial on the local integral units $`\mathcal{O}_v^x` at
+every finite place $`v`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.conductorExponent_normPow)}`HeckeCharacter.conductorExponent_normPow`),
+twisting by it does not alter local ramification: $`\chi_u` and $`\chi` have the same conductor
+exponents and the same finite conductor
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.finiteConductor_unitaryPart)}`HeckeCharacter.finiteConductor_unitaryPart`).
 
-Evaluating the canonical ideal character of `χ_u` (`HeckeCharacter.idealCharacter`) on the integral
-ideals prime to `χ.finiteConductor` and extending by zero on all ideals meeting `χ.finiteConductor`
-produces a completely multiplicative unitary ideal weight `HeckeCharacter.unitaryIdealWeight`. Its
-bad primes are precisely the prime divisors of `χ.finiteConductor`, and at every unramified prime
-`v ∤ χ.finiteConductor` its value is the local component of `χ_u` at any uniformizer of `K_v`.
+Evaluating the canonical ideal character of $`\chi_u`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.idealCharacter)}`HeckeCharacter.idealCharacter`)
+on the integral ideals prime to $`\operatorname{finiteConductor}(\chi)` and extending by zero on all
+ideals meeting $`\operatorname{finiteConductor}(\chi)` produces a completely multiplicative unitary
+ideal weight
+{forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight)}`HeckeCharacter.unitaryIdealWeight`.
+Its bad primes are precisely the prime divisors of $`\operatorname{finiteConductor}(\chi)`, and at
+every unramified prime $`v` not dividing
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.finiteConductor)}`HeckeCharacter.finiteConductor`
+of $`\chi` its value is the local component of $`\chi_u` at any uniformizer of $`K_v`.
 
-For a character factoring through a ray class group at a modulus `𝔪`, the ray-class ideal weight
-at `𝔪` (`HeckeCharacter.toUnitaryIdealWeightAt`) is obtained from `χ.unitaryIdealWeight` by
-restricting away from the primes of `𝔪`; when the ray class character is primitive, the two weights
-coincide on the nose.
+For a character factoring through a ray class group at a modulus $`\mathfrak{m}`, the ray-class
+ideal weight at $`\mathfrak{m}`
+({name (full := TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt)}`HeckeCharacter.toUnitaryIdealWeightAt`)
+is obtained from $`\operatorname{unitaryIdealWeight}(\chi)` by restricting away from the primes of
+$`\mathfrak{m}`; when the ray class character is primitive, the two weights coincide on the nose.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight`: the canonical unitary ideal
-  weight of `χ.unitaryPart` away from `χ.finiteConductor`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight`: the canonical unitary
+  ideal weight of $`\operatorname{unitaryPart}(\chi)` away from
+  $`\operatorname{finiteConductor}(\chi)`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight_apply_prime`: at a prime outside
-  the finite conductor, the unitary ideal weight equals the local component of `χ.unitaryPart` on
-  any uniformizer.
-* `TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt_eq_restrictAway`:
-  the weight of a finite-order character at a ray modulus `𝔪` is the restriction of
-  `unitaryIdealWeight` away from `𝔪.support`.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight_apply_prime`: at a prime
+  outside the finite conductor, the unitary ideal weight equals the local component of
+  $`\operatorname{unitaryPart}(\chi)` on any uniformizer.
+* {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.toUnitaryIdealWeightAt_eq_restrictAway`: the
+  weight of a finite-order character at a ray modulus $`\mathfrak{m}` is the restriction of
+  {forward (full := TauCeti.GlobalNumberFields.HeckeCharacter.unitaryIdealWeight)}`unitaryIdealWeight`
+  away from $`\operatorname{support}(\mathfrak{m})`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §6.
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory*, §3.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §6.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_, §3.
 -/
 
 public section
@@ -69,16 +83,19 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### The canonical unitary ideal weight -/
 
-/-- The restriction of `χ.unitaryPart.idealCharacter` to integral ideals prime to the finite
-conductor of `χ.unitaryPart`. -/
+/-- The restriction of {lean}`χ.unitaryPart.idealCharacter` to integral ideals prime to the finite
+conductor of {lean}`χ.unitaryPart`. -/
 private def unitaryOnIntegralIdeals (χ : HeckeCharacter K) :
     integralIdealsPrimeTo χ.unitaryPart.conductorModulus →* ℂˣ :=
   χ.unitaryPart.idealCharacter.comp (NumberFieldArithmetic.integralIdealsAwayHom K _)
 
-/-- **The primitive unitary ideal weight of a Hecke character** `χ`: the completely multiplicative
-unitary weight of `χ.unitaryPart`, extended by zero at the ideals not prime to `χ.finiteConductor`.
-At every prime `v ∤ χ.finiteConductor`, its value is the local component of `χ.unitaryPart` at any
-uniformizer of `K_v` (`unitaryIdealWeight_apply_prime`). -/
+/-- *The primitive unitary ideal weight of a Hecke character* {lean}`χ`: the completely
+multiplicative unitary weight of {lean}`χ.unitaryPart`, extended by zero at the ideals not prime to
+{lean}`χ.finiteConductor`. At every prime $`v` not dividing
+{name (full := TauCeti.GlobalNumberFields.HeckeCharacter.finiteConductor)}`HeckeCharacter.finiteConductor`
+of $`\chi`, its value is the local component of {lean}`χ.unitaryPart` at any uniformizer of $`K_v`
+({forward}`unitaryIdealWeight_apply_prime`).
+-/
 def unitaryIdealWeight (χ : HeckeCharacter K) : TauCeti.UnitaryIdealWeight K :=
   ⟨MultiplicativeIdealWeight.ofIntegralIdealsAway _ χ.unitaryOnIntegralIdeals, fun 𝔭 h𝔭 ↦ by
     rw [MultiplicativeIdealWeight.badPrimes_ofIntegralIdealsAway, Finset.mem_coe] at h𝔭
@@ -90,8 +107,8 @@ def unitaryIdealWeight (χ : HeckeCharacter K) : TauCeti.UnitaryIdealWeight K :=
       (NumberFieldArithmetic.coe_integralIdealsAwayHom _ _) u hu, finiteComponent_apply]
     exact χ.norm_unitaryPart _⟩
 
-/-- **At a prime outside the finite conductor, the unitary ideal weight evaluates the local
-component of `χ.unitaryPart` on any uniformizer.** -/
+/-- *At a prime outside the finite conductor, the unitary ideal weight evaluates the local
+component of {lean}`χ.unitaryPart` on any uniformizer.* -/
 theorem unitaryIdealWeight_apply_prime (χ : HeckeCharacter K) (v : HeightOneSpectrum (𝓞 K))
     (hv : ¬ v.asIdeal ∣ χ.finiteConductor) (u : (v.adicCompletion K)ˣ)
     (hu : Valued.v (u : v.adicCompletion K) = WithZero.exp (-1)) :
@@ -105,20 +122,21 @@ theorem unitaryIdealWeight_apply_prime (χ : HeckeCharacter K) (v : HeightOneSpe
     χ.unitaryPart.idealCharacter_apply_prime _ v
       (NumberFieldArithmetic.coe_integralIdealsAwayHom _ _) u hu]
 
-/-- **A prime is bad for `χ.unitaryIdealWeight` exactly when it divides `χ.finiteConductor`.** -/
+/-- *A prime is bad for {lean}`χ.unitaryIdealWeight` exactly when it divides
+{lean}`χ.finiteConductor`.* -/
 theorem mem_badPrimes_unitaryIdealWeight_iff (χ : HeckeCharacter K)
     (v : HeightOneSpectrum (𝓞 K)) :
     v ∈ χ.unitaryIdealWeight.val.badPrimes ↔ v.asIdeal ∣ χ.finiteConductor := by
   simp [unitaryIdealWeight]
 
-/-- The unitary ideal weight vanishes at every prime dividing `χ.finiteConductor`. -/
+/-- The unitary ideal weight vanishes at every prime dividing {lean}`χ.finiteConductor`. -/
 theorem unitaryIdealWeight_apply_of_dvd (χ : HeckeCharacter K) {v : HeightOneSpectrum (𝓞 K)}
     (hv : v.asIdeal ∣ χ.finiteConductor) :
     χ.unitaryIdealWeight.val v.asIdeal = 0 :=
   MultiplicativeIdealWeight.mem_badPrimes.mp ((χ.mem_badPrimes_unitaryIdealWeight_iff v).mpr hv)
 
 /-- The unitary ideal weight vanishes on every ideal not prime to the prime divisors of
-`χ.finiteConductor`. -/
+{lean}`χ.finiteConductor`. -/
 theorem unitaryIdealWeight_apply_of_not_isPrimeTo (χ : HeckeCharacter K) {I : Ideal (𝓞 K)}
     (hI : ¬ Ideal.IsPrimeTo I {v : HeightOneSpectrum (𝓞 K) | v.asIdeal ∣ χ.finiteConductor}) :
     χ.unitaryIdealWeight.val I = 0 := by
@@ -138,7 +156,7 @@ theorem unitaryIdealWeight_one : (1 : HeckeCharacter K).unitaryIdealWeight = 1 :
   rw [unitaryIdealWeight_apply_prime 1 v hv u hu]
   simp [MultiplicativeIdealWeight.one_apply, v.ne_bot]
 
-/-- Passing to the unitary part leaves `unitaryIdealWeight` unchanged. -/
+/-- Passing to the unitary part leaves {name}`unitaryIdealWeight` unchanged. -/
 @[simp]
 theorem unitaryIdealWeight_unitaryPart (χ : HeckeCharacter K) :
     χ.unitaryPart.unitaryIdealWeight = χ.unitaryIdealWeight := by
@@ -150,8 +168,8 @@ theorem unitaryIdealWeight_unitaryPart (χ : HeckeCharacter K) :
     rw [unitaryIdealWeight_apply_prime _ v (by rwa [finiteConductor_unitaryPart]) u hu,
       unitaryIdealWeight_apply_prime _ v hv u hu, unitaryPart_unitaryPart]
 
-/-- Every real norm-power Hecke character `‖·‖ ^ σ` has unitary ideal weight `1`, as its unitary
-part is `1`. -/
+/-- Every real norm-power Hecke character $`\|\cdot\|^{\sigma}` has unitary ideal weight $`1`, as
+its unitary part is $`1`. -/
 @[simp]
 theorem unitaryIdealWeight_normPow_ofReal (σ : ℝ) :
     (normPow K σ).unitaryIdealWeight = 1 := by
@@ -175,8 +193,8 @@ theorem unitaryIdealWeight_inv (χ : HeckeCharacter K) :
 
 /-! ### Comparison with ray-class ideal weights -/
 
-/-- **For a ray class character `η` of `𝔪`, its ray-class ideal weight is the restriction away from
-`𝔪.support` of `(ofRayClassCharacter 𝔪 η).unitaryIdealWeight`.** -/
+/-- *For a ray class character {lean}`η` of {lean}`𝔪`, its ray-class ideal weight is the restriction
+away from {lean}`𝔪.support` of {lean}`(ofRayClassCharacter 𝔪 η).unitaryIdealWeight`.* -/
 theorem _root_.TauCeti.GlobalNumberFields.RayClassCharacter.toUnitaryIdealWeight_eq_restrictAway
     {𝔪 : Modulus K} (η : RayClassCharacter 𝔪) :
     η.toUnitaryIdealWeight =
@@ -210,8 +228,8 @@ theorem _root_.TauCeti.GlobalNumberFields.RayClassCharacter.toUnitaryIdealWeight
         (v.isUniformizer_iff_valued_eq_exp_neg_one.mpr hu)]
     simp [hgood]
 
-/-- **For a Hecke character factoring through `RayClassGroup 𝔪`, its weight at `𝔪` is the
-restriction of `χ.unitaryIdealWeight` away from `𝔪.support`.** -/
+/-- *For a Hecke character factoring through {lean}`RayClassGroup 𝔪`, its weight at {lean}`𝔪` is the
+restriction of {lean}`χ.unitaryIdealWeight` away from {lean}`𝔪.support`.* -/
 theorem toUnitaryIdealWeightAt_eq_restrictAway {𝔪 : Modulus K}
     (χ : HeckeCharacter K) (hχ : χ ∈ (ofRayClassCharacter 𝔪).range) :
     χ.toUnitaryIdealWeightAt 𝔪 hχ =
@@ -221,8 +239,9 @@ theorem toUnitaryIdealWeightAt_eq_restrictAway {𝔪 : Modulus K}
   exact Subtype.ext ((val_toUnitaryIdealWeightAt χ 𝔪 hχ).trans
     ((RayClassCharacter.val_toUnitaryIdealWeight _).symm.trans (congrArg Subtype.val h)))
 
-/-- **For a primitive ray class character `η`, `(ofRayClassCharacter 𝔪 η).unitaryIdealWeight`
-agrees with `η.toUnitaryIdealWeight` on the nose.** -/
+/-- *For a primitive ray class character {lean}`η`,
+{lean}`(ofRayClassCharacter 𝔪 η).unitaryIdealWeight` agrees with {lean}`η.toUnitaryIdealWeight` on
+the nose.* -/
 @[simp]
 theorem unitaryIdealWeight_ofRayClassCharacter_of_isPrimitive {𝔪 : Modulus K}
     {η : RayClassCharacter 𝔪} (hη : η.IsPrimitive) :

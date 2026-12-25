@@ -9,71 +9,93 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Finite.Basi
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Infinite.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adelic Schwartz–Bruhat functions and their Fourier transform
 
-Let `K` be a number field with adeles `𝔸_K = K_∞ × 𝔸_f`. This file defines the adelic
-Schwartz–Bruhat space `S(𝔸_K)` as a space of functions and proves that the adelic Fourier
-transform preserves it, acts factorwise and satisfies Fourier inversion.
+Let $`K` be a number field with adeles $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f`. This file
+defines the adelic Schwartz–Bruhat space $`S(\mathbb{A}_K)` as a space of functions and proves that
+the adelic Fourier transform preserves it, acts factorwise and satisfies Fourier inversion.
 
-`S(𝔸_K)` (`adeleSchwartzBruhat`) is the `ℂ`-span of the pure tensors
-`x ↦ φ (x_∞) 1_{a + L} (x_f)` (`adeleTensor`), with `φ` a Schwartz function on the mixed space
-`ℝ^{r₁} × ℂ^{r₂}` and `a + L` a coset of a compact open subgroup of `𝔸_f`. As a set of functions
-this is the inductive limit, over pairs `L₂ ⊆ L₁` of compact open subgroups, of the Schwartz space
-of `K_∞` tensored with the functions on `L₁ / L₂`; it is also spanned by the tensors `φ ⊗ g` with
-`g ∈ C_c^∞(𝔸_f)` (`adeleSchwartzBruhat_eq_span`). No topology is put on it here.
+$`S(\mathbb{A}_K)`
+({forward (full := TauCeti.GlobalNumberFields.adeleSchwartzBruhat)}`adeleSchwartzBruhat`) is the
+$`\mathbb{C}`-span of the pure tensors $`x \mapsto \varphi (x_{\infty}) 1_{a + L} (x_f)`
+({forward (full := TauCeti.GlobalNumberFields.adeleTensor)}`adeleTensor`), with $`\varphi` a
+Schwartz function on the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}` and $`a + L` a
+coset of a compact open subgroup of $`\mathbb{A}_f`. As a set of functions this is the inductive
+limit, over pairs $`L_2 \subseteq L_1` of compact open subgroups, of the Schwartz space of
+$`K_{\infty}` tensored with the functions on $`L_1 / L_2`; it is also spanned by the tensors
+$`\varphi \otimes g` with $`g \in C_c^{\infty}(\mathbb{A}_f)`
+({forward (full := TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span)}`adeleSchwartzBruhat_eq_span`).
+No topology is put on it here.
 
-The transform is `𝓕 f (y) = ∫ ψ (-x y) f (x) dμ_𝔸 (x)` (`adeleFourier`), for the standard character
-`ψ = ψ_∞ ψ_f` of `TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar` and the normalized Haar
-measure `μ_𝔸 = μ_∞ × μ_f` of `TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar`. Since
-`ψ` and `μ_𝔸` are products, `𝓕 (φ ⊗ g) = 𝓕_∞ φ ⊗ 𝓕_f g` (`adeleFourier_adeleTensor`), and the
-results of the two factor files give:
+The transform is $`\mathcal{F} f (y) = \int \psi(-x y) f(x) \, d\mu_{\mathbb{A}}(x)`
+({forward (full := TauCeti.GlobalNumberFields.adeleFourier)}`adeleFourier`), for the standard
+character $`\psi = \psi_{\infty} \psi_f` of
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar` and the normalized Haar measure
+$`\mu_{\mathbb{A}} = \mu_{\infty} \times \mu_f` of
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar`. Since $`\psi` and
+$`\mu_{\mathbb{A}}` are products,
+$`\mathcal{F} (\varphi \otimes g) = \mathcal{F}_{\infty} \varphi \otimes \mathcal{F}_f g`
+({forward (full := TauCeti.GlobalNumberFields.adeleFourier_adeleTensor)}`adeleFourier_adeleTensor`),
+and the results of the two factor files give:
 
-* `𝓕` maps `S(𝔸_K)` to itself (`adeleFourier_mem_adeleSchwartzBruhat`,
-  `adeleSchwartzBruhatFourier`), bijectively (`adeleSchwartzBruhatFourier_bijective`);
-* `𝓕 (𝓕 f) (x) = |d_K| • f (-x)` for `f ∈ S(𝔸_K)` (`adeleFourier_adeleFourier`). The infinite
-  part `μ_∞` is already self-dual and the finite part `μ_f` is `|d_K|^(1/2)` times its self-dual
-  measure, so for the self-dual measure `|d_K|^(-1/2) μ_𝔸` this is `f (-x)`.
+* $`\mathcal{F}` maps $`S(\mathbb{A}_K)` to itself
+  ({forward (full := TauCeti.GlobalNumberFields.adeleFourier_mem_adeleSchwartzBruhat)}`adeleFourier_mem_adeleSchwartzBruhat`,
+  {forward (full := TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier)}`adeleSchwartzBruhatFourier`),
+  bijectively
+  ({forward (full := TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier_bijective)}`adeleSchwartzBruhatFourier_bijective`);
+* $`\mathcal{F} (\mathcal{F} f) (x) = |d_K| \cdot f (-x)` for $`f \in S(\mathbb{A}_K)`
+  ({forward (full := TauCeti.GlobalNumberFields.adeleFourier_adeleFourier)}`adeleFourier_adeleFourier`).
+  The infinite part $`\mu_{\infty}` is already self-dual and the finite part $`\mu_f` is
+  $`|d_K|^{1/2}` times its self-dual measure, so for the self-dual measure
+  $`|d_K|^{-1/2} \mu_{\mathbb{A}}` this is $`f(-x)`.
 
-At the real place `ψ` is `x ↦ exp (-2πix)`, so `ψ` is Tate's standard character
-`x ↦ exp (2πi Λ (x))` with `Λ (x) = -x mod 1` (Tate, §§2.2, 4.1), and Tate's transform is
-`f̂ (y) = ∫ f (x) ψ (x y) dx`. Hence `𝓕 f (y) = f̂ (-y)`; equivalently, `𝓕` is the transform
-`∫ f (x) ψ' (x y) dx` for the character `ψ' = ψ (-·)`, which is `exp (2πix)` at the real place.
+At the real place $`\psi` is $`x \mapsto \exp(-2\pi i x)`, so $`\psi` is Tate's standard character
+$`x \mapsto \exp(2\pi i \Lambda(x))` with $`\Lambda(x) = -x \bmod 1` (Tate, §§2.2, 4.1), and Tate's
+transform is $`\hat{f}(y) = \int f(x) \psi(x y) \, dx`. Hence $`\mathcal{F} f (y) = \hat{f} (-y)`;
+equivalently, $`\mathcal{F}` is the transform $`\int f(x) \psi'(x y) \, dx` for the character
+$`\psi' = \psi (-\cdot)`, which is $`\exp(2\pi i x)` at the real place.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.adeleTensor`: the pure tensor `φ ⊗ g`.
-* `TauCeti.GlobalNumberFields.adeleSchwartzBruhat`: the adelic Schwartz–Bruhat space `S(𝔸_K)`.
-* `TauCeti.GlobalNumberFields.adeleFourier`: the adelic Fourier transform.
-* `TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier`: the transform as a `ℂ`-linear
-  endomorphism of `S(𝔸_K)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleTensor`: the pure tensor $`\varphi \otimes g`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSchwartzBruhat`: the adelic Schwartz–Bruhat space
+  $`S(\mathbb{A}_K)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleFourier`: the adelic Fourier transform.
+* {forward}`TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier`: the transform as a
+  $`\mathbb{C}`-linear endomorphism of $`S(\mathbb{A}_K)`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.adeleTensor_mem_adeleSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span`: tensors with test functions on `𝔸_f`
-  are Schwartz–Bruhat, and span `S(𝔸_K)`.
-* `TauCeti.GlobalNumberFields.mem_adeleSchwartzBruhat_iff`: the functions in `S(𝔸_K)` are the
-  finite sums of such tensors.
-* `TauCeti.GlobalNumberFields.exists_mem_adeleSchwartzBruhat_nonneg_ne_zero_support_subset`:
-  every neighborhood of `0` supports a nonnegative test function not vanishing at `0`.
-* `TauCeti.GlobalNumberFields.integrable_of_mem_adeleSchwartzBruhat`: Schwartz–Bruhat functions
-  are integrable.
-* `TauCeti.GlobalNumberFields.continuous_of_mem_adeleSchwartzBruhat`: Schwartz–Bruhat functions
-  are continuous.
-* `TauCeti.GlobalNumberFields.adeleFourier_adeleTensor`: the transform acts factorwise.
-* `TauCeti.GlobalNumberFields.adeleFourier_mem_adeleSchwartzBruhat`: it preserves `S(𝔸_K)`.
-* `TauCeti.GlobalNumberFields.adeleFourier_adeleFourier`: Fourier inversion on `S(𝔸_K)`.
-* `TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier_bijective`: the transform is a linear
-  bijection of `S(𝔸_K)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleTensor_mem_adeleSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span`: tensors with test functions on
+  $`\mathbb{A}_f` are Schwartz–Bruhat, and span $`S(\mathbb{A}_K)`.
+* {forward}`TauCeti.GlobalNumberFields.mem_adeleSchwartzBruhat_iff`: the functions in
+  $`S(\mathbb{A}_K)` are the finite sums of such tensors.
+* {forward}`TauCeti.GlobalNumberFields.exists_mem_adeleSchwartzBruhat_nonneg_ne_zero_support_subset`:
+  every neighborhood of $`0` supports a nonnegative test function not vanishing at $`0`.
+* {forward}`TauCeti.GlobalNumberFields.integrable_of_mem_adeleSchwartzBruhat`: Schwartz–Bruhat
+  functions are integrable.
+* {forward}`TauCeti.GlobalNumberFields.continuous_of_mem_adeleSchwartzBruhat`: Schwartz–Bruhat
+  functions are continuous.
+* {forward}`TauCeti.GlobalNumberFields.adeleFourier_adeleTensor`: the transform acts factorwise.
+* {forward}`TauCeti.GlobalNumberFields.adeleFourier_mem_adeleSchwartzBruhat`: it preserves
+  $`S(\mathbb{A}_K)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleFourier_adeleFourier`: Fourier inversion on
+  $`S(\mathbb{A}_K)`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSchwartzBruhatFourier_bijective`: the transform is a
+  linear bijection of $`S(\mathbb{A}_K)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §§4.1–4.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
-* D. Ramakrishnan and R. J. Valenza, *Fourier Analysis on Number Fields*, Graduate Texts in
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §§4.1–4.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
+* D. Ramakrishnan and R. J. Valenza, _Fourier Analysis on Number Fields_, Graduate Texts in
   Mathematics 186, Springer, 1999, Chapter 5.
 -/
 
@@ -96,9 +118,10 @@ local notation "eMixed" => InfiniteAdeleRing.continuousAddEquivMixedSpace K
 
 open scoped Classical in
 variable (K) in
-/-- The pure tensor `φ ⊗ g` of a Schwartz function `φ` on the mixed space and a function `g` on the
-finite adeles: `x ↦ φ (x_∞) g (x_f)`, with `x_∞` read in the mixed space through
-`InfiniteAdeleRing.continuousAddEquivMixedSpace`. -/
+/-- The pure tensor $`\varphi \otimes g` of a Schwartz function {lean}`φ` on the mixed space and a
+function {lean}`g` on the finite adeles: $`x \mapsto \varphi (x_{\infty}) g (x_f)`, with
+$`x_{\infty}` read in the mixed space through
+{name}`InfiniteAdeleRing.continuousAddEquivMixedSpace`. -/
 def adeleTensor (φ : 𝓢(mixedSpace K, ℂ)) (g : 𝔸f → ℂ) : 𝔸[K] → ℂ :=
   fun x ↦ φ (eMixed x.1) * g x.2
 
@@ -110,19 +133,21 @@ theorem adeleTensor_apply (φ : 𝓢(mixedSpace K, ℂ)) (g : 𝔸f → ℂ) (x 
 
 open scoped Classical in
 variable (K) in
-/-- **The adelic Schwartz–Bruhat space** `S(𝔸_K)`: the `ℂ`-span of the pure tensors
-`x ↦ φ (x_∞) 1_{a + L} (x_f)`, where `φ` is a Schwartz function on the mixed space and `a + L` is
-a coset of a compact open subgroup `L` of the finite adeles. It is the space of functions of the
-inductive limit, over pairs `L₂ ⊆ L₁` of compact open subgroups of `𝔸_f`, of `𝓢(K_∞)` tensored
-with the functions on `L₁ / L₂`; equivalently it is spanned by the tensors `φ ⊗ g` with `g`
-locally constant and compactly supported (`adeleSchwartzBruhat_eq_span`). -/
+/-- *The adelic Schwartz–Bruhat space* $`S(\mathbb{A}_K)`: the $`\mathbb{C}`-span of the pure
+tensors $`x \mapsto \varphi (x_{\infty}) 1_{a + L} (x_f)`, where $`\varphi` is a Schwartz function
+on the mixed space and $`a + L` is a coset of a compact open subgroup $`L` of the finite adeles. It
+is the space of functions of the inductive limit, over pairs $`L_2 \subseteq L_1` of compact open
+subgroups of $`\mathbb{A}_f`, of $`\mathcal{S}(K_{\infty})` tensored with the functions on
+$`L_1 / L_2`; equivalently it is spanned by the tensors $`\varphi \otimes g` with $`g` locally
+constant and compactly supported ({forward}`adeleSchwartzBruhat_eq_span`). -/
 def adeleSchwartzBruhat : Submodule ℂ (𝔸[K] → ℂ) :=
   Submodule.span ℂ {f | ∃ (φ : 𝓢(mixedSpace K, ℂ)) (L : OpenAddSubgroup 𝔸f) (a : 𝔸f),
     IsCompact (L : Set 𝔸f) ∧ f = adeleTensor K φ fun x ↦ (L : Set 𝔸f).indicator 1 (x - a)}
 
 open scoped Classical in
 variable (K) in
-/-- `S(𝔸_K)` is the `ℂ`-span of the pure tensors `φ ⊗ 1_{a + L}`. -/
+/-- $`S(\mathbb{A}_K)` is the $`\mathbb{C}`-span of the pure tensors $`\varphi \otimes 1_{a + L}`.
+-/
 theorem adeleSchwartzBruhat_def :
     adeleSchwartzBruhat K = Submodule.span ℂ {f | ∃ (φ : 𝓢(mixedSpace K, ℂ))
       (L : OpenAddSubgroup 𝔸f) (a : 𝔸f),
@@ -139,8 +164,9 @@ theorem adeleTensor_indicator_mem_adeleSchwartzBruhat (φ : 𝓢(mixedSpace K, �
   exact Submodule.subset_span ⟨φ, L, a, hL, rfl⟩
 
 open scoped Classical in
-/-- **Induction on `S(𝔸_K)`.** A property of Schwartz–Bruhat functions holds for all of them if it
-holds for the generators `φ ⊗ 1_{a + L}` and is stable under `0`, sums and scalar multiples. -/
+/-- *Induction on $`S(\mathbb{A}_K)`.* A property of Schwartz–Bruhat functions holds for all of them
+if it holds for the generators $`\varphi \otimes 1_{a + L}` and is stable under $`0`, sums and
+scalar multiples. -/
 @[elab_as_elim]
 theorem adeleSchwartzBruhat_induction
     {motive : (f : 𝔸[K] → ℂ) → f ∈ adeleSchwartzBruhat K → Prop}
@@ -163,9 +189,10 @@ theorem adeleSchwartzBruhat_induction
   | smul c f hf hFf => exact smul c f hf hFf
 
 open scoped Classical in
-/-- **Pure tensors with a test function are Schwartz–Bruhat.** For `φ` Schwartz on the mixed space
-and `g` locally constant and compactly supported on the finite adeles, `φ ⊗ g ∈ S(𝔸_K)`: `g` is a
-finite combination of indicators of cosets of one adelic ideal `t Ô`. -/
+/-- *Pure tensors with a test function are Schwartz–Bruhat.* For {lean}`φ` Schwartz on the mixed
+space and {lean}`g` locally constant and compactly supported on the finite adeles,
+$`\varphi \otimes g \in S(\mathbb{A}_K)`: {lean}`g` is a finite combination of indicators of cosets
+of one adelic ideal $`t \hat{O}`. -/
 theorem adeleTensor_mem_adeleSchwartzBruhat (φ : 𝓢(mixedSpace K, ℂ)) {g : 𝔸f → ℂ}
     (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) :
     adeleTensor K φ g ∈ adeleSchwartzBruhat K := by
@@ -189,9 +216,9 @@ theorem adeleTensor_mem_adeleSchwartzBruhat (φ : 𝓢(mixedSpace K, ℂ)) {g : 
     Submodule.smul_mem _ _ (adeleTensor_indicator_mem_adeleSchwartzBruhat φ hL y)
 
 open scoped Classical in
-/-- **`S(𝔸_K)` is spanned by the tensors with test functions**: the pure tensors `φ ⊗ g` with `φ`
-Schwartz on the mixed space and `g` locally constant and compactly supported on the finite adeles
-span the adelic Schwartz–Bruhat space. -/
+/-- *$`S(\mathbb{A}_K)` is spanned by the tensors with test functions*: the pure tensors
+$`\varphi \otimes g` with $`\varphi` Schwartz on the mixed space and $`g` locally constant and
+compactly supported on the finite adeles span the adelic Schwartz–Bruhat space. -/
 theorem adeleSchwartzBruhat_eq_span :
     adeleSchwartzBruhat K = Submodule.span ℂ {f | ∃ (φ : 𝓢(mixedSpace K, ℂ)) (g : 𝔸f → ℂ),
       IsLocallyConstant g ∧ HasCompactSupport g ∧ f = adeleTensor K φ g} := by
@@ -204,9 +231,9 @@ theorem adeleSchwartzBruhat_eq_span :
     exact adeleTensor_mem_adeleSchwartzBruhat φ hg hgc
 
 open scoped Classical in
-/-- **Membership in `S(𝔸_K)` by finite tensor expansions**: `f ∈ S(𝔸_K)` exactly when `f` is a
-finite sum `∑ⱼ φⱼ ⊗ gⱼ` of tensors with test functions `gⱼ` on `𝔸_f`. Scalar coefficients are
-absorbed into the Schwartz factors `φⱼ`. -/
+/-- *Membership in $`S(\mathbb{A}_K)` by finite tensor expansions*: $`f \in S(\mathbb{A}_K)` exactly
+when {lean}`f` is a finite sum $`\sum_j \varphi_j \otimes g_j` of tensors with test functions $`g_j`
+on $`\mathbb{A}_f`. Scalar coefficients are absorbed into the Schwartz factors $`\varphi_j`. -/
 theorem mem_adeleSchwartzBruhat_iff {f : 𝔸[K] → ℂ} :
     f ∈ adeleSchwartzBruhat K ↔ ∃ (n : ℕ) (φ : Fin n → 𝓢(mixedSpace K, ℂ)) (g : Fin n → 𝔸f → ℂ),
       (∀ j, IsLocallyConstant (g j)) ∧ (∀ j, HasCompactSupport (g j)) ∧
@@ -223,16 +250,17 @@ theorem mem_adeleSchwartzBruhat_iff {f : 𝔸[K] → ℂ} :
 /-! ### The adelic Fourier transform -/
 
 variable (K) in
-/-- **The Fourier transform on the adeles**, for the standard character `ψ` of `𝔸_K` and the
-normalized Haar measure `μ_𝔸 = μ_∞ × μ_f` (`adeleHaar`): `𝓕 f (y) = ∫ ψ (-x y) f (x) dμ_𝔸 (x)`.
-It is `VectorFourier.fourierIntegral` for the multiplication pairing. Tate's standard character
-(Tate, §§2.2, 4.1) is `ψ` itself, so in terms of Tate's transform `f̂ (y) = ∫ f (x) ψ (x y) dx`
-this is `𝓕 f (y) = f̂ (-y)`. -/
+/-- *The Fourier transform on the adeles*, for the standard character $`\psi` of $`\mathbb{A}_K` and
+the normalized Haar measure $`\mu_{\mathbb{A}} = \mu_{\infty} \times \mu_f` ({name}`adeleHaar`):
+$`\mathcal{F} f (y) = \int \psi(-x y) f(x) \, d\mu_{\mathbb{A}}(x)`. It is
+{name}`VectorFourier.fourierIntegral` for the multiplication pairing. Tate's standard character
+(Tate, §§2.2, 4.1) is $`\psi` itself, so in terms of Tate's transform
+$`\hat{f}(y) = \int f(x) \psi(x y) \, dx` this is $`\mathcal{F} f (y) = \hat{f} (-y)`. -/
 def adeleFourier (f : 𝔸[K] → ℂ) : 𝔸[K] → ℂ :=
   VectorFourier.fourierIntegral (adeleAddChar K) (adeleHaar K) (LinearMap.mul 𝔸[K] 𝔸[K]) f
 
-/-- `adeleFourier` is `VectorFourier.fourierIntegral` for `adeleAddChar`, `adeleHaar` and the
-multiplication pairing. -/
+/-- {name}`adeleFourier` is {name}`VectorFourier.fourierIntegral` for {name}`adeleAddChar`,
+{name}`adeleHaar` and the multiplication pairing. -/
 theorem adeleFourier_eq_fourierIntegral (f : 𝔸[K] → ℂ) :
     adeleFourier K f =
       VectorFourier.fourierIntegral (adeleAddChar K) (adeleHaar K) (LinearMap.mul 𝔸[K] 𝔸[K]) f :=
@@ -243,9 +271,10 @@ theorem adeleFourier_apply (f : 𝔸[K] → ℂ) (y : 𝔸[K]) :
   (rfl)
 
 open scoped Classical in
-/-- **The adelic transform acts factorwise**: the transform of `φ ⊗ g` is
-`mixedSchwartzFourier K φ ⊗ finiteAdeleFourier K g`, because `ψ` and `μ_𝔸` are products of their
-infinite and finite parts. No hypothesis on `g` is needed. -/
+/-- *The adelic transform acts factorwise*: the transform of $`\varphi \otimes g` is
+$`\operatorname{mixedSchwartzFourier}(K, \varphi) \otimes \operatorname{finiteAdeleFourier}(K, g)`,
+because $`\psi` and $`\mu_{\mathbb{A}}` are products of their infinite and finite parts. No
+hypothesis on {lean}`g` is needed. -/
 theorem adeleFourier_adeleTensor (φ : 𝓢(mixedSpace K, ℂ)) (g : 𝔸f → ℂ) :
     adeleFourier K (adeleTensor K φ g) =
       adeleTensor K (mixedSchwartzFourier K φ) (finiteAdeleFourier K g) := by
@@ -297,7 +326,7 @@ theorem adeleFourier_add {f g : 𝔸[K] → ℂ} (hf : Integrable f (adeleHaar K
     adeleFourier K (f + g) = adeleFourier K f + adeleFourier K g :=
   VectorFourier.fourierIntegral_add continuous_adeleAddChar continuous_mul hf hg
 
-/-- The adelic transform is `ℂ`-homogeneous. -/
+/-- The adelic transform is $`\mathbb{C}`-homogeneous. -/
 theorem adeleFourier_smul (c : ℂ) (f : 𝔸[K] → ℂ) :
     adeleFourier K (c • f) = c • adeleFourier K f :=
   VectorFourier.fourierIntegral_const_smul _ _ _ _ c
@@ -308,9 +337,9 @@ theorem adeleFourier_zero : adeleFourier K 0 = 0 := by
   simpa using adeleFourier_smul (K := K) 0 0
 
 open scoped Classical in
-/-- **The adelic transform preserves `S(𝔸_K)`.** On a generator `φ ⊗ 1_{a + L}` it is
-`mixedSchwartzFourier K φ ⊗ 𝓕_f 1_{a + L}`, and the finite transform of a coset indicator is
-locally constant with compact support. -/
+/-- *The adelic transform preserves $`S(\mathbb{A}_K)`.* On a generator $`\varphi \otimes 1_{a + L}`
+it is $`\operatorname{mixedSchwartzFourier}(K, \varphi) \otimes \mathcal{F}_f(1_{a + L})`, and the
+finite transform of a coset indicator is locally constant with compact support. -/
 theorem adeleFourier_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     adeleFourier K f ∈ adeleSchwartzBruhat K := by
   induction hf using adeleSchwartzBruhat_induction with
@@ -328,7 +357,7 @@ theorem adeleFourier_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ} (hf : f ∈ a
   | smul c f _ hFf => rw [adeleFourier_smul]; exact Submodule.smul_mem _ c hFf
 
 variable (K) in
-/-- **The adelic Fourier transform on `S(𝔸_K)`**, as a `ℂ`-linear endomorphism. -/
+/-- *The adelic Fourier transform on $`S(\mathbb{A}_K)`*, as a $`\mathbb{C}`-linear endomorphism. -/
 def adeleSchwartzBruhatFourier : adeleSchwartzBruhat K →ₗ[ℂ] adeleSchwartzBruhat K where
   toFun f := ⟨adeleFourier K f, adeleFourier_mem_adeleSchwartzBruhat f.property⟩
   map_add' f g := Subtype.ext (adeleFourier_add (integrable_of_mem_adeleSchwartzBruhat f.property)
@@ -341,10 +370,11 @@ theorem coe_adeleSchwartzBruhatFourier (f : adeleSchwartzBruhat K) :
   simp [adeleSchwartzBruhatFourier]
 
 open scoped Classical in
-/-- **Fourier inversion on `S(𝔸_K)`.** For an adelic Schwartz–Bruhat function `f`,
-`𝓕 (𝓕 f) (x) = |d_K| • f (-x)`. The infinite part `μ_∞` of the normalized measure is self-dual
-(`mixedSchwartzFourier_mixedSchwartzFourier`) and the finite part contributes
-`μ_f(𝔇⁻¹ Ô) = |d_K|` (`finiteAdeleFourier_finiteAdeleFourier`). -/
+/-- *Fourier inversion on $`S(\mathbb{A}_K)`.* For an adelic Schwartz–Bruhat function {lean}`f`,
+$`\mathcal{F} (\mathcal{F} f) (x) = |d_K| \cdot f (-x)`. The infinite part $`\mu_{\infty}` of the
+normalized measure is self-dual ({name}`mixedSchwartzFourier_mixedSchwartzFourier`) and the finite
+part contributes $`\mu_f(\mathfrak{D}^{-1} \hat{O}) = |d_K|`
+({name}`finiteAdeleFourier_finiteAdeleFourier`). -/
 theorem adeleFourier_adeleFourier {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) (x : 𝔸[K]) :
     adeleFourier K (adeleFourier K f) x = |(discr K : ℝ)| • f (-x) := by
   induction hf using adeleSchwartzBruhat_induction generalizing x with
@@ -366,7 +396,8 @@ theorem adeleFourier_adeleFourier {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwart
     rw [adeleFourier_smul, adeleFourier_smul, Pi.smul_apply, hFf, Pi.smul_apply, smul_comm]
 
 open scoped Classical in
-/-- `S(𝔸_K)` is stable under `f ↦ (x ↦ f (-x))`: `φ ⊗ 1_{a + L}` goes to `φ (-·) ⊗ 1_{-a + L}`. -/
+/-- $`S(\mathbb{A}_K)` is stable under $`f \mapsto (x \mapsto f (-x))`: $`\varphi \otimes 1_{a + L}`
+goes to $`\varphi (-\cdot) \otimes 1_{-a + L}`. -/
 theorem comp_neg_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     (fun x ↦ f (-x)) ∈ adeleSchwartzBruhat K := by
   induction hf using adeleSchwartzBruhat_induction with
@@ -384,8 +415,8 @@ theorem comp_neg_mem_adeleSchwartzBruhat {f : 𝔸[K] → ℂ} (hf : f ∈ adele
   | add f g _ _ hf hg => exact add_mem hf hg
   | smul c f _ hf => exact Submodule.smul_mem _ c hf
 
-/-- **The adelic Fourier transform is a linear bijection of `S(𝔸_K)`.** Its inverse is
-`f ↦ |d_K|⁻¹ • 𝓕 (x ↦ f (-x))`, by Fourier inversion. -/
+/-- *The adelic Fourier transform is a linear bijection of $`S(\mathbb{A}_K)`.* Its inverse is
+$`f \mapsto |d_K|^{-1} \cdot \mathcal{F}(x \mapsto f(-x))`, by Fourier inversion. -/
 theorem adeleSchwartzBruhatFourier_bijective : Bijective (adeleSchwartzBruhatFourier K) := by
   have hd : ((|(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := by
     exact_mod_cast abs_ne_zero.mpr (Int.cast_ne_zero.mpr (discr_ne_zero K))

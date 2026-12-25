@@ -7,25 +7,29 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import TauCeti.NumberTheory.NumberField.Discriminant.RootDiscr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root discriminants in towers
 
 The absolute norm of the relative different measures the growth of the root discriminant in an
-extension of number fields. In particular, if the different contains a positive integer `n`,
-the root discriminant can grow by at most a factor of `n`.
+extension of number fields. In particular, if the different contains a positive integer $`n`,
+the root discriminant can grow by at most a factor of $`n`.
 
 The formulas use the discriminant tower formula
-`NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow` from Mathlib.
+{name}`NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow` from Mathlib.
 
 ## Main results
 
-* `TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal`: root discriminant growth
-  factor in a tower.
-* `TauCeti.NumberField.rootDiscr_mem_Icc_of_natCast_mem_differentIdeal`: bounds on the root
+* {forward}`TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal`: root discriminant
+  growth factor in a tower.
+* {forward}`TauCeti.NumberField.rootDiscr_mem_Icc_of_natCast_mem_differentIdeal`: bounds on the root
   discriminant when the different contains a positive integer.
-* `TauCeti.NumberField.abs_discr_eq_abs_discr_pow_finrank_of_differentIdeal_eq_top`: if
-  `differentIdeal (𝓞 K) (𝓞 L) = ⊤`, then `|discr L| = |discr K| ^ Module.finrank K L`.
+* {forward}`TauCeti.NumberField.abs_discr_eq_abs_discr_pow_finrank_of_differentIdeal_eq_top`: if
+  $`\operatorname{differentIdeal}(\mathcal{O}(K), \mathcal{O}(L)) = \top`, then
+  $`|\operatorname{discr}(L)| = |\operatorname{discr}(K)|^{\operatorname{finrank}(K, L)}`.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace TauCeti.NumberField
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
 /-- The relative different's absolute norm, raised to the reciprocal of the absolute degree of
-`L`, is the factor by which the root discriminant grows from `K` to `L`. -/
+{lean}`L`, is the factor by which the root discriminant grows from {lean}`K` to {lean}`L`. -/
 theorem rootDiscr_eq_mul_rpow_absNorm_differentIdeal :
     rootDiscr L = rootDiscr K *
       ((differentIdeal (𝓞 K) (𝓞 L)).absNorm : ℝ) ^ (finrank ℚ L : ℝ)⁻¹ := by
@@ -54,8 +58,9 @@ theorem rootDiscr_eq_mul_rpow_absNorm_differentIdeal :
   rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_natCast_mul (by positivity),
     hexp, mul_comm]
 
-/-- If the relative different contains the positive integer `n`, the root discriminant of the
-extension is between the root discriminant of the base and `n` times that root discriminant. -/
+/-- If the relative different contains the positive integer {lean}`n`, the root discriminant of the
+extension is between the root discriminant of the base and {lean}`n` times that root discriminant.
+-/
 theorem rootDiscr_mem_Icc_of_natCast_mem_differentIdeal {n : ℕ} (hn : 0 < n)
     (h : (n : 𝓞 L) ∈ differentIdeal (𝓞 K) (𝓞 L)) :
     rootDiscr L ∈ Set.Icc (rootDiscr K) (rootDiscr K * n) := by
@@ -79,8 +84,8 @@ theorem rootDiscr_mem_Icc_of_natCast_mem_differentIdeal {n : ℕ} (hn : 0 < n)
 
 end TauCeti.NumberField
 
-/-- If an extension `L / K` of number fields has trivial relative different, then
-`|discr L| = |discr K| ^ Module.finrank K L`. -/
+/-- If an extension $`L / K` of number fields has trivial relative different, then
+{lean}`|discr L| = |discr K| ^ Module.finrank K L`. -/
 theorem TauCeti.NumberField.abs_discr_eq_abs_discr_pow_finrank_of_differentIdeal_eq_top
     {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     (hd : differentIdeal (𝓞 K) (𝓞 L) = ⊤) :

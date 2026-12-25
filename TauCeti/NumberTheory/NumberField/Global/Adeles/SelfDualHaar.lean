@@ -11,85 +11,112 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import TauCeti.NumberTheory.NumberField.Global.Adeles.StandardFiniteAdeleHaar
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The self-dual Haar measure on the adeles of a number field
 
-Let `K` be a number field with discriminant `d_K` and adeles `𝔸_K = K_∞ × 𝔸_f`. At a finite place
-`v` the standard character `ψ_v` (`TauCeti.GlobalNumberFields.adicCompletionAddChar`) has the
-self-dual measure `N(𝔇_v)^(-1/2) dx_v`, where `dx_v` gives `𝒪_v` mass one; this is `dx_v` for all
-but finitely many `v` (`TauCeti.GlobalNumberFields.selfDualMeasure_adicCompletionAddChar`). At
-the real places the self-dual measure is Lebesgue measure `dx` and at the complex places it is
-`2 dx dy` (`Real.fourierIntegral_fourierIntegral_fourierChar`,
-`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`). The **self-dual measure** on `𝔸_K` is
-the product of these local measures: the restricted product (`restrictedAddHaar`) of the
-`N(𝔇_v)^(-1/2) dx_v` on `𝔸_f`, times the product of the archimedean ones on `K_∞`.
+Let $`K` be a number field with discriminant $`d_K` and adeles
+$`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f`. At a finite place $`v` the standard character
+$`\psi_v` ({name}`TauCeti.GlobalNumberFields.adicCompletionAddChar`) has the self-dual measure
+$`N(\mathfrak{D}_v)^{-1/2} dx_v`, where $`dx_v` gives $`\mathcal{O}_v` mass one; this is $`dx_v` for
+all but finitely many $`v`
+({name}`TauCeti.GlobalNumberFields.selfDualMeasure_adicCompletionAddChar`). At the real places the
+self-dual measure is Lebesgue measure $`dx` and at the complex places it is $`2\,dx\,dy`
+({name (scope := "TauCeti.Analysis.Fourier.Archimedean.SelfDual")}`Real.fourierIntegral_fourierIntegral_fourierChar`,
+{name (scope := "TauCeti.Analysis.Fourier.Archimedean.SelfDual")}`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`).
+The *self-dual measure* on $`\mathbb{A}_K` is the product of these local measures: the restricted
+product ({name (full := TauCeti.restrictedAddHaar)}`restrictedAddHaar`) of the
+$`N(\mathfrak{D}_v)^{-1/2} dx_v` on $`\mathbb{A}_f`, times the product of the archimedean ones on
+$`K_{\infty}`.
 
-This file identifies it with the normalized Haar measure `adeleHaar = μ_∞ × μ_f` and shows that it
-gives `𝔸_K / K` volume one, while `adeleHaar` gives it volume `|d_K|^(1/2)`.
+This file identifies it with the normalized Haar measure
+$`\operatorname{adeleHaar} = \mu_{\infty} \times \mu_f` and shows that it gives $`\mathbb{A}_K / K`
+volume one, while {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar` gives it volume
+$`|d_K|^{1/2}`.
 
-* The finite part. Since `∏_v N(𝔇_v) = N(𝔇) = |d_K|` (the prime factorization of the norm,
-  `Ideal.finprod_pow_count_eq_absNorm`, and `NumberField.absNorm_differentIdeal`), the restricted
-  product of the local self-dual measures gives `Ô = ∏_v 𝒪_v` mass `|d_K|^(-1/2)`, so it is
-  `|d_K|^(-1/2) μ_f` (`finiteAdeleSelfDualHaar_eq_smul`).
-* The infinite part. The normalized measure `μ_∞` is already the product of `dx` at the real
-  places and `2 dx dy` at the complex places (`infiniteAdeleHaar_eq_map_pi`).
-* So the self-dual measure is `|d_K|^(-1/2) adeleHaar` (`adeleSelfDualHaar_eq_smul`). The
-  fundamental domain `F × Ô` has `adeleHaar` measure `|d_K|^(1/2)`: the covolume of `𝓞_K` in
-  `K_∞` for `μ_∞` is `|d_K|^(1/2)` and `μ_f(Ô) = 1` (`adeleHaar_adeleFundamentalDomain`,
-  `IsAddFundamentalDomain.adeleHaar_eq`). Hence `F × Ô`, and every other measurable
-  fundamental domain of `K` in `𝔸_K`, has self-dual measure one
-  (`adeleSelfDualHaar_adeleFundamentalDomain`, `IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`),
-  and the self-dual measure is the only
-  additive Haar measure on `𝔸_K` with this property (`eq_adeleSelfDualHaar_iff`). More
-  generally, an additive Haar measure `μ` is `μ(F × Ô) • adeleSelfDualHaar K`
-  (`eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar`).
+* The finite part. Since $`\prod_v N(\mathfrak{D}_v) = N(\mathfrak{D}) = |d_K|` (the prime
+  factorization of the norm, {name}`Ideal.finprod_pow_count_eq_absNorm`, and
+  {name}`NumberField.absNorm_differentIdeal`), the restricted product of the local self-dual
+  measures gives $`\hat{O} = \prod_v \mathcal{O}_v` mass $`|d_K|^{-1/2}`, so it is
+  $`|d_K|^{-1/2} \mu_f`
+  ({forward (full := TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar_eq_smul)}`finiteAdeleSelfDualHaar_eq_smul`).
+* The infinite part. The normalized measure $`\mu_{\infty}` is already the product of $`dx` at the
+  real places and $`2\,dx\,dy` at the complex places
+  ({name (full := TauCeti.GlobalNumberFields.infiniteAdeleHaar_eq_map_pi)}`infiniteAdeleHaar_eq_map_pi`).
+* So the self-dual measure is $`|d_K|^{-1/2}` times {name}`TauCeti.GlobalNumberFields.adeleHaar`
+  ({forward (full := TauCeti.GlobalNumberFields.adeleSelfDualHaar_eq_smul)}`adeleSelfDualHaar_eq_smul`).
+  The fundamental domain {forward_lean}`F × Ô` has
+  {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar` measure $`|d_K|^{1/2}`: the covolume
+  of $`\mathcal{O}_K` in $`K_{\infty}` for $`\mu_{\infty}` is $`|d_K|^{1/2}` and
+  $`\mu_f(\hat{O}) = 1`
+  ({forward (full := TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain)}`adeleHaar_adeleFundamentalDomain`,
+  {forward (full := MeasureTheory.IsAddFundamentalDomain.adeleHaar_eq)}`IsAddFundamentalDomain.adeleHaar_eq`).
+  Hence {forward_lean}`F × Ô`, and every other measurable fundamental domain of $`K` in
+  $`\mathbb{A}_K`, has self-dual measure one
+  ({forward (full := TauCeti.GlobalNumberFields.adeleSelfDualHaar_adeleFundamentalDomain)}`adeleSelfDualHaar_adeleFundamentalDomain`,
+  {forward (full := MeasureTheory.IsAddFundamentalDomain.adeleSelfDualHaar_eq_one)}`IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`),
+  and the self-dual measure is the only additive Haar measure on $`\mathbb{A}_K` with this property
+  ({forward (full := TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff)}`eq_adeleSelfDualHaar_iff`).
+  More generally, an additive Haar measure $`\mu` is $`\mu(F \times \hat{O})` times
+  {forward}`TauCeti.GlobalNumberFields.adeleSelfDualHaar` of $`K`
+  ({forward (full := TauCeti.GlobalNumberFields.eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar)}`eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar`).
 
-The `adeleHaar` covolume `|d_K|^(1/2)` is one exactly when `|d_K| = 1`
-(`adeleHaar_adeleFundamentalDomain_eq_one_iff`). Omitting the factor `2` at the complex places, that
-is, using Lebesgue measure on the mixed space for `K_∞`, would give `2^{-r₂} |d_K|^(1/2)` instead
-(`measure_adeleFundamentalDomain` with `finiteAdeleHaar_integralAdeles`).
+The {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar` covolume $`|d_K|^{1/2}` is one
+exactly when $`|d_K| = 1`
+({forward (full := TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain_eq_one_iff)}`adeleHaar_adeleFundamentalDomain_eq_one_iff`).
+Omitting the factor $`2` at the complex places, that is, using Lebesgue measure on the mixed space
+for $`K_{\infty}`, would give $`2^{-r_2} |d_K|^{1/2}` instead
+({name (full := TauCeti.GlobalNumberFields.measure_adeleFundamentalDomain)}`measure_adeleFundamentalDomain`
+with
+{name (full := TauCeti.GlobalNumberFields.finiteAdeleHaar_integralAdeles)}`finiteAdeleHaar_integralAdeles`).
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar`: the restricted product of the local
-  self-dual measures `N(𝔇_v)^(-1/2) dx_v` on `𝔸_f`.
-* `TauCeti.GlobalNumberFields.adeleSelfDualHaar`: the self-dual measure `μ_∞ × ∏_v dx_{ψ_v}` on
-  `𝔸_K`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar`: the restricted product of the local
+  self-dual measures $`N(\mathfrak{D}_v)^{-1/2} dx_v` on $`\mathbb{A}_f`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSelfDualHaar`: the self-dual measure
+  $`\mu_{\infty} \times \prod_v dx_{\psi_v}` on $`\mathbb{A}_K`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar_integralAdeles`,
-  `TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar_eq_smul`: the finite self-dual measure gives
-  `Ô` mass `|d_K|^(-1/2)` and is `|d_K|^(-1/2) μ_f`.
-* `TauCeti.GlobalNumberFields.adeleSelfDualHaar_eq_smul`: the self-dual measure is
-  `|d_K|^(-1/2) adeleHaar`.
-* `TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain`,
-  `MeasureTheory.IsAddFundamentalDomain.adeleHaar_eq`: `𝔸_K / K` has volume `|d_K|^(1/2)` for the
-  normalized Haar measure `adeleHaar`.
-* `TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain_eq_one_iff`: this is `1` exactly
-  when `|d_K| = 1`.
-* `TauCeti.GlobalNumberFields.adeleSelfDualHaar_adeleFundamentalDomain`,
-  `MeasureTheory.IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`: `𝔸_K / K` has
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar_integralAdeles`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleSelfDualHaar_eq_smul`: the finite self-dual
+  measure gives {forward_lean}`Ô` mass $`|d_K|^{-1/2}` and is $`|d_K|^{-1/2} \mu_f`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSelfDualHaar_eq_smul`: the self-dual measure is
+  $`|d_K|^{-1/2}` times {name}`TauCeti.GlobalNumberFields.adeleHaar`.
+* {forward}`TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain`,
+  {forward}`MeasureTheory.IsAddFundamentalDomain.adeleHaar_eq`: $`\mathbb{A}_K / K` has volume
+  $`|d_K|^{1/2}` for the normalized Haar measure
+  {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar`.
+* {forward}`TauCeti.GlobalNumberFields.adeleHaar_adeleFundamentalDomain_eq_one_iff`: this is $`1`
+  exactly when $`|d_K| = 1`.
+* {forward}`TauCeti.GlobalNumberFields.adeleSelfDualHaar_adeleFundamentalDomain`,
+  {forward}`MeasureTheory.IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`: $`\mathbb{A}_K / K` has
   self-dual volume one.
-* `TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff`: the self-dual measure is the unique
-  additive Haar measure on `𝔸_K` for which `F × Ô` has mass one.
-* `TauCeti.GlobalNumberFields.eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar`: every
-  additive Haar measure on `𝔸_K` is its mass of `F × Ô` times the self-dual measure.
+* {forward}`TauCeti.GlobalNumberFields.eq_adeleSelfDualHaar_iff`: the self-dual measure is the
+  unique additive Haar measure on $`\mathbb{A}_K` for which {forward_lean}`F × Ô` has mass one.
+* {forward}`TauCeti.GlobalNumberFields.eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar`:
+  every additive Haar measure on $`\mathbb{A}_K` is its mass of {forward_lean}`F × Ô` times the
+  self-dual measure.
 
 ## References
 
-The comparison is adapted from `additiveTamagawaMeasure`,
-`additiveTamagawaMeasure_restrictedProduct` and the covolume computation in
-`additiveTamagawaMeasure_selfDual`, in `RiemannMasullo/AppA_AlgebraicNT/Sec3.lean` of the
-Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo). There the adelic
-Tamagawa measure is defined as the restricted product of the local self-dual measures and its
-self-duality is proved through `ℚ`-coordinates; here it is compared with the normalized Haar
-measure `adeleHaar` and the explicit fundamental domain `F × Ô`.
+The comparison is adapted from the source's definition of the additive Tamagawa measure, the
+source's lemma identifying it with a restricted product and the covolume computation in the source's
+self-duality theorem for the additive Tamagawa measure, in
+[Sec3.lean](https://github.com/mccorvie/riemann-masullo/blob/main/RiemannMasullo/AppA_AlgebraicNT/Sec3.lean) of the Riemann–Masullo formalization
+(https://github.com/mccorvie/riemann-masullo). There the adelic Tamagawa measure is defined as the
+restricted product of the local self-dual measures and its self-duality is proved through
+$`\mathbb{Q}`-coordinates; here it is compared with the normalized Haar measure
+{forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleHaar` and the explicit fundamental domain
+{forward_lean}`F × Ô`.
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.1, Theorem 4.1.4 and its Corollary.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2, Proposition 7.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.1, Theorem 4.1.4 and its Corollary.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2, Proposition 7.
 -/
 
 public section
@@ -106,10 +133,10 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### The finite adeles -/
 
-/-- **The finite self-dual measure**: the restricted product (`restrictedAddHaar`) of the
-self-dual measures `N(𝔇_v)^(-1/2) dx_v` of the standard characters `ψ_v` at the finite places, with
-respect to the rings of integers `𝒪_v`. It is `|d_K|^(-1/2)` times the normalized Haar measure
-`finiteAdeleHaar` (`finiteAdeleSelfDualHaar_eq_smul`). -/
+/-- *The finite self-dual measure*: the restricted product ({name}`restrictedAddHaar`) of the
+self-dual measures $`N(\mathfrak{D}_v)^{-1/2} dx_v` of the standard characters $`\psi_v` at the
+finite places, with respect to the rings of integers $`\mathcal{O}_v`. It is $`|d_K|^{-1/2}` times
+the normalized Haar measure {name}`finiteAdeleHaar` ({forward}`finiteAdeleSelfDualHaar_eq_smul`). -/
 def finiteAdeleSelfDualHaar : Measure 𝔸ᶠ[K] :=
   restrictedAddHaar (G := fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K)
     (fun v ↦ v.adicCompletionIntegers K) (fun v ↦ (adicCompletionAddChar K v).selfDualMeasure)
@@ -126,9 +153,10 @@ instance isAddHaarMeasure_finiteAdeleSelfDualHaar :
     (finiteAdeleSelfDualHaar K).IsAddHaarMeasure :=
   isAddHaarMeasure_restrictedAddHaar _ _ _
 
-/-- **The finite self-dual measure is `|d_K|^(-1/2) μ_f`**: the restricted product of the local
-self-dual measures is `|d_K|^(-1/2)` times the Haar measure `finiteAdeleHaar` giving `Ô` mass
-one, since `∏_v N(𝔇_v)^(-1/2) = N(𝔇)^(-1/2) = |d_K|^(-1/2)`. -/
+/-- *The finite self-dual measure is $`|d_K|^{-1/2} \mu_f`*: the restricted product of the local
+self-dual measures is $`|d_K|^{-1/2}` times the Haar measure {name}`finiteAdeleHaar` giving
+{forward_lean}`Ô` mass one, since
+$`\prod_v N(\mathfrak{D}_v)^{-1/2} = N(\mathfrak{D})^{-1/2} = |d_K|^{-1/2}`. -/
 theorem finiteAdeleSelfDualHaar_eq_smul :
     finiteAdeleSelfDualHaar K = (NNReal.sqrt ‖discr K‖₊)⁻¹ • finiteAdeleHaar K := by
   have h0 : differentIdeal ℤ (𝓞 K) ≠ ⊥ := differentIdeal_ne_bot
@@ -155,8 +183,9 @@ theorem finiteAdeleSelfDualHaar_eq_smul :
   exact restrictedAddHaar_eq_finprod_smul _ _ _ _ _ _
     fun v ↦ selfDualMeasure_adicCompletionAddChar_eq_smul_localAddHaar
 
-/-- **The finite self-dual mass of `Ô`**: the restricted product of the local self-dual measures
-gives the integral finite adeles `Ô = ∏_v 𝒪_v` mass `∏_v N(𝔇_v)^(-1/2) = |d_K|^(-1/2)`. -/
+/-- *The finite self-dual mass of {forward_lean}`Ô`*: the restricted product of the local self-dual
+measures gives the integral finite adeles $`\hat{O} = \prod_v \mathcal{O}_v` mass
+$`\prod_v N(\mathfrak{D}_v)^{-1/2} = |d_K|^{-1/2}`. -/
 @[simp]
 theorem finiteAdeleSelfDualHaar_integralAdeles :
     finiteAdeleSelfDualHaar K (FiniteAdeleRing.integralAdeles (𝓞 K) K) =
@@ -165,12 +194,13 @@ theorem finiteAdeleSelfDualHaar_integralAdeles :
 
 /-! ### The adeles -/
 
-/-- **The self-dual measure on the adeles** of a number field: the product of the archimedean
-self-dual measures `μ_∞` (`dx` at the real places, `2 dx dy` at the complex places,
-`infiniteAdeleHaar_eq_map_pi`) and the restricted product `finiteAdeleSelfDualHaar` of the local
-self-dual measures `N(𝔇_v)^(-1/2) dx_v` at the finite places. It is `|d_K|^(-1/2) adeleHaar`
-(`adeleSelfDualHaar_eq_smul`) and gives `𝔸_K / K` volume one
-(`IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`). -/
+/-- *The self-dual measure on the adeles* of a number field: the product of the archimedean
+self-dual measures $`\mu_{\infty}` ($`dx` at the real places, $`2\,dx\,dy` at the complex places,
+{name}`infiniteAdeleHaar_eq_map_pi`) and the restricted product {name}`finiteAdeleSelfDualHaar` of
+the local self-dual measures $`N(\mathfrak{D}_v)^{-1/2} dx_v` at the finite places. It is
+$`|d_K|^{-1/2}` times {name}`TauCeti.GlobalNumberFields.adeleHaar`
+({forward}`adeleSelfDualHaar_eq_smul`) and gives $`\mathbb{A}_K / K` volume one
+({forward}`IsAddFundamentalDomain.adeleSelfDualHaar_eq_one`). -/
 def adeleSelfDualHaar : Measure 𝔸[K] :=
   (infiniteAdeleHaar K).prod (finiteAdeleSelfDualHaar K)
 
@@ -178,7 +208,8 @@ theorem adeleSelfDualHaar_def :
     adeleSelfDualHaar K = (infiniteAdeleHaar K).prod (finiteAdeleSelfDualHaar K) :=
   (rfl)
 
-/-- `adeleSelfDualHaar` on a box `s × t` is the product of the masses of its two factors. -/
+/-- {name}`adeleSelfDualHaar` on a box $`s \times t` is the product of the masses of its two
+factors. -/
 @[simp]
 theorem adeleSelfDualHaar_prod (s : Set (InfiniteAdeleRing K))
     (t : Set (FiniteAdeleRing (𝓞 K) K)) :
@@ -189,19 +220,21 @@ theorem adeleSelfDualHaar_prod (s : Set (InfiniteAdeleRing K))
 instance isAddHaarMeasure_adeleSelfDualHaar : (adeleSelfDualHaar K).IsAddHaarMeasure :=
   inferInstanceAs <| ((infiniteAdeleHaar K).prod (finiteAdeleSelfDualHaar K)).IsAddHaarMeasure
 
-/-- **The self-dual measure is `|d_K|^(-1/2)` times the normalized Haar measure** `adeleHaar`. -/
+/-- *The self-dual measure is $`|d_K|^{-1/2}` times the normalized Haar measure* {name}`adeleHaar`.
+-/
 theorem adeleSelfDualHaar_eq_smul :
     adeleSelfDualHaar K = (NNReal.sqrt ‖discr K‖₊)⁻¹ • adeleHaar K := by
   rw [adeleSelfDualHaar_def, finiteAdeleSelfDualHaar_eq_smul, ENNReal.smul_def,
     Measure.prod_smul_right, adeleHaar_def, ← ENNReal.smul_def]
 
-/-- The discriminant has the same norm in `ℤ` as in `ℝ`. -/
+/-- The discriminant has the same norm in $`\mathbb{Z}` as in $`\mathbb{R}`. -/
 private theorem nnnorm_discr_cast : ‖(discr K : ℝ)‖₊ = ‖discr K‖₊ :=
   NNReal.eq (Int.norm_cast_real _)
 
 open scoped Classical in
-/-- The standard finite-adele Haar measure `standardFiniteAdeleHaar` (`2^{r₂} |d_K|^(-1/2) μ_f`) is
-`2^{r₂}` times the self-dual measure `finiteAdeleSelfDualHaar` (`|d_K|^(-1/2) μ_f`). -/
+/-- The standard finite-adele Haar measure {name}`standardFiniteAdeleHaar`
+($`2^{r_2} |d_K|^{-1/2} \mu_f`) is $`2^{r_2}` times the self-dual measure
+{name}`finiteAdeleSelfDualHaar` ($`|d_K|^{-1/2} \mu_f`). -/
 private theorem standardFiniteAdeleHaar_eq_smul_finiteAdeleSelfDualHaar :
     standardFiniteAdeleHaar K =
       (2 : ℝ≥0) ^ InfinitePlace.nrComplexPlaces K • finiteAdeleSelfDualHaar K := by
@@ -213,11 +246,12 @@ private theorem standardFiniteAdeleHaar_eq_smul_finiteAdeleSelfDualHaar :
     smul_smul, hs]
 
 open scoped Classical in
-/-- `adeleSelfDualHaar` is the product of Lebesgue measure on the mixed space, transported to
-`K_∞`, with the standard Haar measure `standardFiniteAdeleHaar` (`2^{r₂} |d_K|^(-1/2) μ_f`); this is
-the form in which `measure_adeleFundamentalDomain_eq_one` computes the mass of `F × Ô`. The factor
-`2^{r₂}` moves from `infiniteAdeleHaar` to the finite factor
-(`standardFiniteAdeleHaar_eq_smul_finiteAdeleSelfDualHaar`). -/
+/-- {name}`adeleSelfDualHaar` is the product of Lebesgue measure on the mixed space, transported to
+$`K_{\infty}`, with the standard Haar measure {name}`standardFiniteAdeleHaar`
+($`2^{r_2} |d_K|^{-1/2} \mu_f`); this is the form in which
+{name}`measure_adeleFundamentalDomain_eq_one` computes the mass of {forward_lean}`F × Ô`. The factor
+$`2^{r_2}` moves from {name}`infiniteAdeleHaar` to the finite factor
+({name}`standardFiniteAdeleHaar_eq_smul_finiteAdeleSelfDualHaar`). -/
 private theorem adeleSelfDualHaar_eq_prod_volume :
     adeleSelfDualHaar K =
       ((volume : Measure (mixedEmbedding.mixedSpace K)).map
@@ -231,9 +265,10 @@ private theorem adeleSelfDualHaar_eq_prod_volume :
     ENNReal.smul_def, Measure.prod_smul_right, ENNReal.coe_pow, ENNReal.coe_ofNat]
 
 open scoped Classical in
-/-- **`K` has covolume one for the self-dual measure**: the fundamental domain `F × Ô` of `K` in
-`𝔸_K` has self-dual measure one. The infinite factor `F` has `μ_∞` mass `|d_K|^(1/2)`, the
-covolume of `𝓞_K` (`measure_adeleFundamentalDomain`), and `Ô` has mass `|d_K|^(-1/2)`. -/
+/-- *{lean}`K` has covolume one for the self-dual measure*: the fundamental domain
+{forward_lean}`F × Ô` of {lean}`K` in $`\mathbb{A}_K` has self-dual measure one. The infinite factor
+$`F` has $`\mu_{\infty}` mass $`|d_K|^{1/2}`, the covolume of $`\mathcal{O}_K`
+({name}`measure_adeleFundamentalDomain`), and {forward_lean}`Ô` has mass $`|d_K|^{-1/2}`. -/
 @[simp]
 theorem adeleSelfDualHaar_adeleFundamentalDomain :
     adeleSelfDualHaar K (adeleFundamentalDomain K) = 1 := by
@@ -242,16 +277,18 @@ theorem adeleSelfDualHaar_adeleFundamentalDomain :
   rw [standardFiniteAdeleHaar_integralAdeles, volIntegralAdeles_def, nnnorm_discr_cast,
     ENNReal.coe_div (by simpa using discr_ne_zero K), ENNReal.coe_pow, ENNReal.coe_ofNat]
 
-/-- **`𝔸_K / K` has volume one for the self-dual measure**: every null-measurable fundamental
-domain of `K` acting on `𝔸_K` by translation has self-dual measure one. -/
+/-- *$`\mathbb{A}_K / K` has volume one for the self-dual measure*: every null-measurable
+fundamental domain of {lean}`K` acting on $`\mathbb{A}_K` by translation has self-dual measure one.
+-/
 theorem _root_.MeasureTheory.IsAddFundamentalDomain.adeleSelfDualHaar_eq_one {s : Set 𝔸[K]}
     (hs : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) s (adeleSelfDualHaar K)) :
     adeleSelfDualHaar K s = 1 :=
   hs.measure_eq_adeleFundamentalDomain.trans (adeleSelfDualHaar_adeleFundamentalDomain K)
 
 open scoped Classical in
-/-- **`K` has covolume `|d_K|^(1/2)` for the normalized Haar measure**: the fundamental domain
-`F × Ô` of `K` in `𝔸_K` has `adeleHaar` measure `|d_K|^(1/2)`. -/
+/-- *{lean}`K` has covolume $`|d_K|^{1/2}` for the normalized Haar measure*: the fundamental domain
+{forward_lean}`F × Ô` of {lean}`K` in $`\mathbb{A}_K` has {name}`adeleHaar` measure $`|d_K|^{1/2}`.
+-/
 @[simp]
 theorem adeleHaar_adeleFundamentalDomain :
     adeleHaar K (adeleFundamentalDomain K) = NNReal.sqrt ‖discr K‖₊ := by
@@ -260,25 +297,26 @@ theorem adeleHaar_adeleFundamentalDomain :
   rw [adeleSelfDualHaar_eq_smul, _root_.smul_apply, ENNReal.smul_def, smul_eq_mul, mul_comm] at h
   simpa [ENNReal.coe_inv hd] using ENNReal.eq_inv_of_mul_eq_one_left h
 
-/-- **`𝔸_K / K` has volume `|d_K|^(1/2)` for the normalized Haar measure**: every null-measurable
-fundamental domain of `K` acting on `𝔸_K` by translation has `adeleHaar` measure `|d_K|^(1/2)`. -/
+/-- *$`\mathbb{A}_K / K` has volume $`|d_K|^{1/2}` for the normalized Haar measure*: every
+null-measurable fundamental domain of {lean}`K` acting on $`\mathbb{A}_K` by translation has
+{name}`adeleHaar` measure $`|d_K|^{1/2}`. -/
 theorem _root_.MeasureTheory.IsAddFundamentalDomain.adeleHaar_eq {s : Set 𝔸[K]}
     (hs : IsAddFundamentalDomain (AdeleRing.principalSubgroup (𝓞 K) K) s (adeleHaar K)) :
     adeleHaar K s = NNReal.sqrt ‖discr K‖₊ :=
   hs.measure_eq_adeleFundamentalDomain.trans (adeleHaar_adeleFundamentalDomain K)
 
 open scoped Classical in
-/-- **The normalized covolume is one exactly when `|d_K| = 1`**: the fundamental domain `F × Ô`
-has `adeleHaar` measure `|d_K|^(1/2)`, which is `1`, like its self-dual measure, only when
-`|d_K| = 1`. -/
+/-- *The normalized covolume is one exactly when $`|d_K| = 1`*: the fundamental domain
+{forward_lean}`F × Ô` has {name}`adeleHaar` measure $`|d_K|^{1/2}`, which is $`1`, like its
+self-dual measure, only when $`|d_K| = 1`. -/
 theorem adeleHaar_adeleFundamentalDomain_eq_one_iff :
     adeleHaar K (adeleFundamentalDomain K) = 1 ↔ |discr K| = 1 := by
   rw [adeleHaar_adeleFundamentalDomain]
   simp [← NNReal.coe_inj, Int.norm_eq_abs, ← Int.cast_abs]
 
-/-- **The self-dual measure is characterized by covolume one**: an additive Haar measure `μ` on
-`𝔸_K` is the self-dual measure exactly when the fundamental domain `F × Ô` of `K` has `μ` mass
-one. -/
+/-- *The self-dual measure is characterized by covolume one*: an additive Haar measure {lean}`μ` on
+$`\mathbb{A}_K` is the self-dual measure exactly when the fundamental domain {forward_lean}`F × Ô`
+of {lean}`K` has {lean}`μ` mass one. -/
 theorem eq_adeleSelfDualHaar_iff (μ : Measure 𝔸[K]) [μ.IsAddHaarMeasure] :
     μ = adeleSelfDualHaar K ↔ μ (adeleFundamentalDomain K) = 1 := by
   refine ⟨fun h ↦ h ▸ adeleSelfDualHaar_adeleFundamentalDomain K, fun h ↦ ?_⟩
@@ -287,8 +325,9 @@ theorem eq_adeleSelfDualHaar_iff (μ : Measure 𝔸[K]) [μ.IsAddHaarMeasure] :
     (h1 ▸ ENNReal.one_ne_top) (h.trans h1.symm)
 
 variable {K} in
-/-- An additive Haar measure on `𝔸_K` is `μ(𝔸_K / K)` times the self-dual measure, where
-`μ(𝔸_K / K)` is the mass of the fundamental domain `F × Ô` of `K`. -/
+/-- An additive Haar measure on $`\mathbb{A}_K` is $`\mu(\mathbb{A}_K / K)` times the self-dual
+measure, where $`\mu(\mathbb{A}_K / K)` is the mass of the fundamental domain {forward_lean}`F × Ô`
+of {lean}`K`. -/
 theorem eq_measure_adeleFundamentalDomain_smul_adeleSelfDualHaar (μ : Measure 𝔸[K])
     [μ.IsAddHaarMeasure] :
     μ = (μ (adeleFundamentalDomain K)).toNNReal • adeleSelfDualHaar K := by

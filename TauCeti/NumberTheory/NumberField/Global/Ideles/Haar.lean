@@ -10,48 +10,61 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Congruence
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.InfiniteHaar
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Units.Haar.FormMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Haar measure on the ideles
 
-For a number field `K`, the normalized Haar measure `d^×x` on the idele group `𝔸_K^×` is the
-product of the archimedean factor `d^×x_∞` on the infinite ideles `K_∞ˣ`
-(`TauCeti.GlobalNumberFields.infiniteIdeleHaar`: `dx / |x|` at the real places and
-`2 dx dy / (x² + y²)` at the complex places) and the Haar measure `d^×x_f` on the finite ideles
-`𝔸_{K,f}ˣ` giving the everywhere-integral finite ideles `Ôˣ = ∏_v 𝒪_vˣ` mass one, carried to
-`𝔸_K^×` by the isomorphism of topological groups `𝔸_K^× ≃ K_∞ˣ × 𝔸_{K,f}ˣ`
-(`ContinuousMulEquiv.prodUnits`). By
-`IsDedekindDomain.FiniteAdeleRing.haarMeasure_integralUnits_eq_map_restrictedHaar`, `d^×x_f` is
-the restricted product of the local Haar measures `d^×x_v` on `K_vˣ` with `d^×x_v(𝒪_vˣ) = 1`, so
-`d^×x` is the product of `d^×x_∞` and the restricted product of these normalized local measures.
+For a number field $`K`, the normalized Haar measure $`d^{\times}x` on the idele group
+$`\mathbb{A}_K^{\times}` is the product of the archimedean factor $`d^{\times}x_{\infty}` on the
+infinite ideles $`K_{\infty}^x` ({name}`TauCeti.GlobalNumberFields.infiniteIdeleHaar`: $`dx / |x|`
+at the real places and $`2 dx dy / (x^2 + y^2)` at the complex places) and the Haar measure
+$`d^{\times}x_f` on the finite ideles $`\mathbb{A}_{K,f}^x` giving the everywhere-integral finite
+ideles $`\hat{O}^{\times} = \prod_v \mathcal{O}_v^{\times}` mass one, carried to
+$`\mathbb{A}_K^{\times}` by the isomorphism of topological groups
+$`\mathbb{A}_K^{\times} \simeq K_{\infty}^{\times} \times \mathbb{A}_{K,f}^{\times}`
+({name}`ContinuousMulEquiv.prodUnits`). By
+{name}`IsDedekindDomain.FiniteAdeleRing.haarMeasure_integralUnits_eq_map_restrictedHaar`,
+$`d^{\times}x_f` is the restricted product of the local Haar measures $`d^{\times}x_v` on $`K_v^x`
+with $`d^{\times}x_v(\mathcal{O}_v^{\times}) = 1`, so $`d^{\times}x` is the product of
+$`d^{\times}x_{\infty}` and the restricted product of these normalized local measures.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.ideleHaar K`: the Haar measure `d^×x` on `𝔸_K^×`.
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar` of $`K`: the Haar measure $`d^{\times}x` on
+  $`\mathbb{A}_K^{\times}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.isHaarMeasure_ideleHaar`: `d^×x` is a Haar measure.
-* `TauCeti.GlobalNumberFields.map_ideleHaar`: carried to `K_∞ˣ × 𝔸_{K,f}ˣ`, `d^×x` is the product
-  measure of `d^×x_∞` and `d^×x_f`.
-* `TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar`: its finite factor is the
-  restricted product of local Haar measures `d^×x_v` with `d^×x_v(𝒪_vˣ) = 1`.
-* `TauCeti.GlobalNumberFields.ideleHaar_preimage_prod`: the ideles with infinite part in `s` and
-  finite part in `t` have mass `d^×x_∞(s) · d^×x_f(t)`.
-* `TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar_unitsFormMeasure` and
-  `TauCeti.GlobalNumberFields.ideleHaar_preimage_prod_box`: the finite factors are the form
-  measures `|dx/x|` corrected by `(1 - (N v)⁻¹)⁻¹`, where `N v` is the residue cardinality.
-  On boxes prescribing `𝒪_vˣ` outside a finite set, all but finitely many corrected masses are one.
-* `TauCeti.GlobalNumberFields.ideleHaar_preimage_prod_integralUnits`: `d^×x` of `Ôˣ` times a set
-  `s` of infinite ideles is `d^×x_∞(s)`; in the mixed space, it is the `TauCeti.mixedMultHaar`
-  mass of the box (`ideleHaar_preimage_mixedSpace_prod_integralUnits`).
-* `TauCeti.GlobalNumberFields.ideleHaar_box_one_exp_one`: `Ôˣ` times the box with `[1, e]` at the
-  real places and `1 ≤ |z| ≤ e` at the complex places has mass `(4π) ^ r₂`.
-* `TauCeti.GlobalNumberFields.coe_ideleNorm_prodUnits_symm`: on `(x_∞, x_f)`, the idele norm splits
-  as `mixedEmbedding.norm x_∞ * distribHaarChar 𝔸ᶠ[K] x_f`.
-* `TauCeti.GlobalNumberFields.measureReal_integralUnits_inter_finiteIdeleCongruenceNbhd_ne_zero`:
-  the intersection of `Ôˣ` with any finite-idele congruence neighbourhood
-  `finiteIdeleCongruenceNbhd d` has nonzero finite-idele Haar measure.
+* {forward}`TauCeti.GlobalNumberFields.isHaarMeasure_ideleHaar`: $`d^{\times}x` is a Haar measure.
+* {forward}`TauCeti.GlobalNumberFields.map_ideleHaar`: carried to
+  $`K_{\infty}^x \times \mathbb{A}_{K,f}^x`, $`d^{\times}x` is the product measure of
+  $`d^{\times}x_{\infty}` and $`d^{\times}x_f`.
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar`: its finite factor is
+  the restricted product of local Haar measures $`d^{\times}x_v` with
+  $`d^{\times}x_v(\mathcal{O}_v^{\times}) = 1`.
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar_preimage_prod`: the ideles with infinite part in
+  $`s` and finite part in $`t` have mass $`d^{\times}x_{\infty}(s) \cdot d^{\times}x_f(t)`.
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar_unitsFormMeasure` and
+  {forward}`TauCeti.GlobalNumberFields.ideleHaar_preimage_prod_box`: the finite factors are the form
+  measures $`|dx/x|` corrected by $`(1 - (N v)^{-1})^{-1}`, where $`N v` is the residue cardinality.
+  On boxes prescribing $`\mathcal{O}_v^x` outside a finite set, all but finitely many corrected
+  masses are one.
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar_preimage_prod_integralUnits`: $`d^{\times}x` of
+  $`\hat{O}^{\times}` times a set $`s` of infinite ideles is $`d^{\times}x_{\infty}(s)`; in the
+  mixed space, it is the {name}`TauCeti.mixedMultHaar` mass of the box
+  ({forward (full := TauCeti.GlobalNumberFields.ideleHaar_preimage_mixedSpace_prod_integralUnits)}`ideleHaar_preimage_mixedSpace_prod_integralUnits`).
+* {forward}`TauCeti.GlobalNumberFields.ideleHaar_box_one_exp_one`: $`\hat{O}^{\times}` times the box
+  with $`[1, e]` at the real places and $`1 \le |z| \le e` at the complex places has mass
+  $`(4\pi)^r_2`.
+* {forward}`TauCeti.GlobalNumberFields.coe_ideleNorm_prodUnits_symm`: on $`(x_{\infty}, x_f)`, the
+  idele norm splits as the product of {name}`NumberField.mixedEmbedding.norm` at $`x_{\infty}` and
+  {name}`MeasureTheory.distribHaarChar` of $`\mathbb{A}_K^f` at $`x_f`.
+* {forward}`TauCeti.GlobalNumberFields.measureReal_integralUnits_inter_finiteIdeleCongruenceNbhd_ne_zero`:
+  the intersection of $`\hat{O}^{\times}` with any finite-idele congruence neighbourhood
+  $`\operatorname{finiteIdeleCongruenceNbhd}(d)` has nonzero finite-idele Haar measure.
 -/
 public section
 
@@ -64,9 +77,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **The normalized Haar measure `d^×x` on the ideles**: the product of the archimedean factor
-`d^×x_∞` and the Haar measure on the finite ideles giving `Ôˣ = ∏_v 𝒪_vˣ` mass one, through
-`𝔸_K^× ≃ K_∞ˣ × 𝔸_{K,f}ˣ`. -/
+/-- *The normalized Haar measure $`d^{\times}x` on the ideles*: the product of the archimedean
+factor $`d^{\times}x_{\infty}` and the Haar measure on the finite ideles giving
+$`\hat{O}^{\times} = \prod_v \mathcal{O}_v^{\times}` mass one, through
+$`\mathbb{A}_K^{\times} \simeq K_{\infty}^{\times} \times \mathbb{A}_{K,f}^{\times}`. -/
 def ideleHaar : Measure (IdeleGroup (𝓞 K) K) :=
   ((infiniteIdeleHaar K).prod
     (haarMeasure (FiniteAdeleRing.integralUnitsPositiveCompacts (𝓞 K) K))).map
@@ -82,8 +96,9 @@ instance isHaarMeasure_ideleHaar : (ideleHaar K).IsHaarMeasure := by
   rw [ideleHaar_def]
   exact ContinuousMulEquiv.isHaarMeasure_map _ _
 
-/-- **`d^×x` is a product measure.** Carried to `K_∞ˣ × 𝔸_{K,f}ˣ`, `d^×x` is the product of
-`d^×x_∞` and the Haar measure `d^×x_f` giving `Ôˣ` mass one. -/
+/-- *$`d^{\times}x` is a product measure.* Carried to $`K_{\infty}^x \times \mathbb{A}_{K,f}^x`,
+$`d^{\times}x` is the product of $`d^{\times}x_{\infty}` and the Haar measure $`d^{\times}x_f`
+giving $`\hat{O}^{\times}` mass one. -/
 theorem map_ideleHaar :
     (ideleHaar K).map (ContinuousMulEquiv.prodUnits _ _) =
       (infiniteIdeleHaar K).prod
@@ -92,9 +107,12 @@ theorem map_ideleHaar :
     ContinuousMulEquiv.self_comp_symm, map_id]
 
 open RestrictedProduct in
-/-- **The finite factor of `d^×x` is a restricted product.** For local Haar measures `μ v` on
-`K_vˣ` with `μ v (𝒪_vˣ) = 1` at every finite place, `d^×x` is the product of `d^×x_∞` and the
-restricted product of the `μ v`, carried to `𝔸_K^×` by `𝔸_K^× ≃ K_∞ˣ × Πʳ_v [K_vˣ, 𝒪_vˣ]`. -/
+/-- *The finite factor of $`d^{\times}x` is a restricted product.* For local Haar measures $`\mu v`
+on $`K_v^x` with $`\mu v (\mathcal{O}_v^x) = 1` at every finite place, $`d^{\times}x` is the product
+of $`d^{\times}x_{\infty}` and the restricted product of the $`\mu v`, carried to
+$`\mathbb{A}_K^{\times}` by
+$`\mathbb{A}_K^{\times} \simeq K_{\infty}^{\times} \times \Pi^{r}_v [K_v^{\times}, \mathcal{O}_v^{\times}]`.
+-/
 theorem ideleHaar_eq_map_prod_restrictedHaar
     [∀ v : HeightOneSpectrum (𝓞 K), MeasurableSpace (v.adicCompletion K)]
     [∀ v : HeightOneSpectrum (𝓞 K), BorelSpace (v.adicCompletion K)]
@@ -109,8 +127,8 @@ theorem ideleHaar_eq_map_prod_restrictedHaar
 
 variable {K}
 
-/-- **`d^×x` of a product set.** The ideles whose infinite part lies in `s` and whose finite part
-lies in `t` have mass `d^×x_∞(s) · d^×x_f(t)`. -/
+/-- *$`d^{\times}x` of a product set.* The ideles whose infinite part lies in {lean}`s` and whose
+finite part lies in {lean}`t` have mass $`d^{\times}x_{\infty}(s) \cdot d^{\times}x_f(t)`. -/
 theorem ideleHaar_preimage_prod (s : Set (InfiniteAdeleRing K)ˣ)
     (t : Set (FiniteAdeleRing (𝓞 K) K)ˣ) :
     ideleHaar K (ContinuousMulEquiv.prodUnits _ _ ⁻¹' s ×ˢ t) =
@@ -128,8 +146,8 @@ variable [∀ v : HeightOneSpectrum (𝓞 K), MeasurableSpace (v.adicCompletion 
 
 variable (K) in
 /-- The normalized idele measure is the product of its archimedean part and the restricted
-product of the local form measures `|dx/x|` with convergence factors `(1 - (N v)⁻¹)⁻¹`.
-Here `dx` gives `𝒪_v` mass one and `N v` is the residue cardinality. -/
+product of the local form measures $`|dx/x|` with convergence factors $`(1 - (N v)^{-1})^{-1}`.
+Here $`dx` gives $`\mathcal{O}_v` mass one and $`N v` is the residue cardinality. -/
 theorem ideleHaar_eq_map_prod_restrictedHaar_unitsFormMeasure :
     ideleHaar K = ((infiniteIdeleHaar K).prod
       ((restrictedHaar (fun v : HeightOneSpectrum (𝓞 K) ↦
@@ -147,8 +165,8 @@ theorem ideleHaar_eq_map_prod_restrictedHaar_unitsFormMeasure :
     ideleHaar_eq_map_prod_restrictedHaar K (fun v ↦ unitsHaar (v.adicCompletion K))
       (fun v ↦ v.unitsHaar_units_adicCompletionIntegers)
 
-/-- For a box with `C v = 𝒪_vˣ` outside a finite set, the normalized idele measure is the
-archimedean mass times the product of the corrected local form masses. The cofinite condition
+/-- For a box with $`C v = \mathcal{O}_v^x` outside a finite set, the normalized idele measure is
+the archimedean mass times the product of the corrected local form masses. The cofinite condition
 makes all but finitely many corrected factors equal to one. -/
 theorem ideleHaar_preimage_prod_box (s : Set (InfiniteAdeleRing K)ˣ)
     {C : ∀ v : HeightOneSpectrum (𝓞 K), Set (v.adicCompletion K)ˣ}
@@ -162,8 +180,9 @@ theorem ideleHaar_preimage_prod_box (s : Set (InfiniteAdeleRing K)ˣ)
 
 end FormMeasure
 
-/-- **`d^×x` of `Ôˣ` times a set of infinite ideles.** The ideles with infinite part in `s` and
-every finite component in `𝒪_vˣ` have mass `d^×x_∞(s)`. -/
+/-- *$`d^{\times}x` of $`\hat{O}^{\times}` times a set of infinite ideles.* The ideles with infinite
+part in {lean}`s` and every finite component in $`\mathcal{O}_v^x` have mass
+$`d^{\times}x_{\infty}(s)`. -/
 theorem ideleHaar_preimage_prod_integralUnits (s : Set (InfiniteAdeleRing K)ˣ) :
     ideleHaar K
         (ContinuousMulEquiv.prodUnits _ _ ⁻¹' s ×ˢ (FiniteAdeleRing.integralUnits (𝓞 K) K)) =
@@ -172,9 +191,10 @@ theorem ideleHaar_preimage_prod_integralUnits (s : Set (InfiniteAdeleRing K)ˣ) 
     haarMeasure_self, mul_one]
 
 open scoped Classical in
-/-- **`d^×x` of `Ôˣ` times a box at infinity.** For a measurable set `s` of the mixed space
-`ℝ^{r₁} × ℂ^{r₂}`, the ideles whose infinite part lies in `s` and whose finite components are
-all units `𝒪_vˣ` have mass `TauCeti.mixedMultHaar K s`, the archimedean volume of `s`. -/
+/-- *$`d^{\times}x` of $`\hat{O}^{\times}` times a box at infinity.* For a measurable set {lean}`s`
+of the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`, the ideles whose infinite part lies
+in {lean}`s` and whose finite components are all units $`\mathcal{O}_v^x` have mass
+{lean}`TauCeti.mixedMultHaar K s`, the archimedean volume of {lean}`s`. -/
 theorem ideleHaar_preimage_mixedSpace_prod_integralUnits {s : Set (mixedSpace K)}
     (hs : MeasurableSet s) :
     ideleHaar K (ContinuousMulEquiv.prodUnits _ _ ⁻¹'
@@ -184,8 +204,9 @@ theorem ideleHaar_preimage_mixedSpace_prod_integralUnits {s : Set (mixedSpace K)
   rw [ideleHaar_preimage_prod_integralUnits, infiniteIdeleHaar_preimage K hs]
 
 open scoped Classical in
-/-- **The unit box of the ideles.** The ideles with every finite component in `𝒪_vˣ`, `x_w ∈ [1, e]`
-at every real place and `1 ≤ |x_w| ≤ e` at every complex place have `d^×x` mass `(4π) ^ r₂`. -/
+/-- *The unit box of the ideles.* The ideles with every finite component in $`\mathcal{O}_v^x`,
+$`x_w \in [1, e]` at every real place and $`1 \le |x_w| \le e` at every complex place have
+$`d^{\times}x` mass $`(4\pi)^r_2`. -/
 theorem ideleHaar_box_one_exp_one :
     ideleHaar K (ContinuousMulEquiv.prodUnits _ _ ⁻¹'
         ((fun x : (InfiniteAdeleRing K)ˣ ↦ InfiniteAdeleRing.ringEquiv_mixedSpace K x) ⁻¹'
@@ -200,8 +221,9 @@ section NormAndCutoff
 open scoped NNReal NumberField.AdeleRing
 
 open scoped Classical in
-/-- Through `ContinuousMulEquiv.prodUnits`, the idele norm splits as the product of the mixed-space
-norm on the infinite component and the Haar module `distribHaarChar` on the finite component. -/
+/-- Through {name}`ContinuousMulEquiv.prodUnits`, the idele norm splits as the product of the
+mixed-space norm on the infinite component and the Haar module {name}`distribHaarChar` on the finite
+component. -/
 theorem coe_ideleNorm_prodUnits_symm (x : (InfiniteAdeleRing K)ˣ × 𝔸ᶠ[K]ˣ) :
     ((ideleNorm (((ContinuousMulEquiv.prodUnits (InfiniteAdeleRing K) 𝔸ᶠ[K]).symm x :
         IdeleGroup (𝓞 K) K)) : ℝ≥0) : ℝ) =
@@ -217,8 +239,8 @@ theorem coe_ideleNorm_prodUnits_symm (x : (InfiniteAdeleRing K)ˣ × 𝔸ᶠ[K]�
   refine finprod_congr fun v ↦ ?_
   simp [HeightOneSpectrum.coe_ideleFiniteCoord]
 
-/-- For every finite idele `d`, the open neighbourhood `Ô^× ∩ finiteIdeleCongruenceNbhd d` of `1`
-has nonzero finite-idele Haar measure. -/
+/-- For every finite idele {lean}`d`, the open neighbourhood $`\hat{O}^{\times} \cap`
+{lean}`finiteIdeleCongruenceNbhd d` of $`1` has nonzero finite-idele Haar measure. -/
 theorem measureReal_integralUnits_inter_finiteIdeleCongruenceNbhd_ne_zero (d : 𝔸ᶠ[K]ˣ) :
     (haarMeasure (FiniteAdeleRing.integralUnitsPositiveCompacts (𝓞 K) K)).real
       ((FiniteAdeleRing.integralUnits (𝓞 K) K : Set 𝔸ᶠ[K]ˣ) ∩

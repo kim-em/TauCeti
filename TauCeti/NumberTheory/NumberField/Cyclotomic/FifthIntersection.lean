@@ -12,40 +12,48 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.Algebra.Squarefree
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A fifth cyclotomic field meets `ℚ(√5, √2)` in `ℚ(√5)`
+# A fifth cyclotomic field meets $`\mathbb{Q}(\sqrt{5}, \sqrt{2})` in $`\mathbb{Q}(\sqrt{5})`
 
-A fifth cyclotomic field has a unique quadratic subfield, namely `ℚ(√5)`. In particular it
-contains no square root of `2`, and therefore the biquadratic field `ℚ(√5, √2)` meets `ℚ(ζ₅)`
-in exactly `ℚ(√5)`. Read over the base `K = ℚ(√5)`: the quadratic extension `K(√2)` and the
-cyclotomic extension `K(ζ₅)` intersect in `K` alone.
+A fifth cyclotomic field has a unique quadratic subfield, namely $`\mathbb{Q}(\sqrt{5})`. In
+particular it contains no square root of $`2`, and therefore the biquadratic field
+$`\mathbb{Q}(\sqrt{5}, \sqrt{2})` meets $`\mathbb{Q}(\zeta_5)` in exactly $`\mathbb{Q}(\sqrt{5})`.
+Read over the base $`K = \mathbb{Q}(\sqrt{5})`: the quadratic extension $`K(\sqrt{2})` and the
+cyclotomic extension $`K(\zeta_5)` intersect in $`K` alone.
 
-That trivial intersection carries no information about the cyclotomic degree over `K`. Here `Φ₅`
-is reducible over `K = ℚ(√5)`, by `Polynomial.not_irreducible_cyclotomic_five_of_sq_eq_five`,
-and indeed `[K(ζ₅) : K] = 2` rather than `φ(5) = 4`: the degree `[K(ζ_q) : K]` is governed by
-`K ∩ ℚ(ζ_q)`, not by the intersection of `ℚ(ζ_q)` with a further extension of `K`. What does
-force the full degree is that `q` be unramified in `K`, which is
-`IsCyclotomicExtension.irreducible_cyclotomic_of_unramified`; the configuration here is outside
-its reach because `5` ramifies in `ℚ(√5)`.
+That trivial intersection carries no information about the cyclotomic degree over $`K`. Here
+$`\Phi_5` is reducible over $`K = \mathbb{Q}(\sqrt{5})`, by
+{name (scope := "TauCeti.RingTheory.Polynomial.Cyclotomic.SqrtFive")}`Polynomial.not_irreducible_cyclotomic_five_of_sq_eq_five`,
+and indeed $`[K(\zeta_5) : K] = 2` rather than $`\varphi(5) = 4`: the degree $`[K(\zeta_q) : K]` is
+governed by $`K \cap \mathbb{Q}(\zeta_q)`, not by the intersection of $`\mathbb{Q}(\zeta_q)` with a
+further extension of $`K`. What does force the full degree is that $`q` be unramified in $`K`, which
+is
+{name (scope := "TauCeti.NumberTheory.NumberField.Cyclotomic.IrreducibleOfUnramified")}`IsCyclotomicExtension.irreducible_cyclotomic_of_unramified`;
+the configuration here is outside its reach because $`5` ramifies in $`\mathbb{Q}(\sqrt{5})`.
 
 ## Main results
 
-* `TauCeti.NumberField.not_isSquare_two_fifthCyclotomic`: `2` is not a square in a fifth
+* {forward}`TauCeti.NumberField.not_isSquare_two_fifthCyclotomic`: $`2` is not a square in a fifth
   cyclotomic field.
-* `TauCeti.NumberField.mem_adjoin_primitiveRoot_of_sq_eq_five`: every square root of `5` lies in
-  `ℚ(ζ₅)`.
-* `TauCeti.NumberField.adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two`: `ℚ(√5, √2) ⊓ ℚ(ζ₅) = ℚ(√5)`.
-* `TauCeti.NumberField.adjoin_inf_adjoin_eq_bot_of_sq_eq_two`: the same intersection over the
-  base `ℚ(√5)`, where it is `⊥`.
-* `TauCeti.NumberField.finrank_adjoin_primitiveRoot_eq_two_of_sq_eq_five`:
-  `[ℚ(√5)(ζ₅) : ℚ(√5)] = 2`.
-* `TauCeti.NumberField.adjoin_inf_adjoin_exp_eq_adjoin`: the configuration realised in `ℂ`.
+* {forward}`TauCeti.NumberField.mem_adjoin_primitiveRoot_of_sq_eq_five`: every square root of $`5`
+  lies in $`\mathbb{Q}(\zeta_5)`.
+* {forward}`TauCeti.NumberField.adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two`:
+  $`\mathbb{Q}(\sqrt{5}, \sqrt{2}) \sqcap \mathbb{Q}(\zeta_5) = \mathbb{Q}(\sqrt{5})`.
+* {forward}`TauCeti.NumberField.adjoin_inf_adjoin_eq_bot_of_sq_eq_two`: the same intersection over
+  the base $`\mathbb{Q}(\sqrt{5})`, where it is $`\bot`.
+* {forward}`TauCeti.NumberField.finrank_adjoin_primitiveRoot_eq_two_of_sq_eq_five`:
+  $`[\mathbb{Q}(\sqrt{5})(\zeta_5) : \mathbb{Q}(\sqrt{5})] = 2`.
+* {forward}`TauCeti.NumberField.adjoin_inf_adjoin_exp_eq_adjoin`: the configuration realised in
+  $`\mathbb{C}`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 1, for the quadratic subfield of
-  `ℚ(ζ₅)`.
+* L. C. Washington, _Introduction to Cyclotomic Fields_, Chapter 1, for the quadratic subfield of
+  $`\mathbb{Q}(\zeta_5)`.
 -/
 
 public section
@@ -66,20 +74,21 @@ private theorem not_isSquare_two_mul_five : ¬ IsSquare (((2 : ℤ) : ℚ) * ((5
   rw [← Int.cast_mul]
   exact hsf.isSquare_intCast_rat_iff_eq_one.not.mpr (by decide)
 
-/-- The square root of two generates a quadratic extension of `ℚ`. -/
+/-- The square root of two generates a quadratic extension of $`\mathbb{Q}`. -/
 private theorem finrank_adjoin_of_sq_eq_two {L : Type*} [Field L] [Algebra ℚ L] {x : L}
     (hx : x ^ 2 = algebraMap ℚ L ((2 : ℤ) : ℚ)) : Module.finrank ℚ ℚ⟮x⟯ = 2 :=
   TauCeti.IntermediateField.finrank_adjoin_simple_eq_two_of_not_isSquare hx
     (Int.prime_two.squarefree.isSquare_intCast_rat_iff_eq_one.not.mpr (by decide))
 
-/-- The square root of five generates a quadratic extension of `ℚ`. -/
+/-- The square root of five generates a quadratic extension of $`\mathbb{Q}`. -/
 private theorem finrank_adjoin_of_sq_eq_five {L : Type*} [Field L] [Algebra ℚ L] {x : L}
     (hx : x ^ 2 = algebraMap ℚ L ((5 : ℤ) : ℚ)) : Module.finrank ℚ ℚ⟮x⟯ = 2 :=
   TauCeti.IntermediateField.finrank_adjoin_simple_eq_two_of_not_isSquare hx
     (prime_five_int.squarefree.isSquare_intCast_rat_iff_eq_one.not.mpr (by decide))
 
-/-- **Two is not a square in a fifth cyclotomic field.** The unique quadratic subfield is
-`ℚ(√5)`, and `ℚ(√2) ≠ ℚ(√5)` because `10` is not a rational square. -/
+/-- *Two is not a square in a fifth cyclotomic field.* The unique quadratic subfield is
+$`\mathbb{Q}(\sqrt{5})`, and $`\mathbb{Q}(\sqrt{2}) \ne \mathbb{Q}(\sqrt{5})` because $`10` is not a
+rational square. -/
 theorem not_isSquare_two_fifthCyclotomic {K : Type*} [Field K] [_root_.NumberField K]
     [IsCyclotomicExtension {5} ℚ K] : ¬ IsSquare (2 : K) := by
   rintro ⟨x, hx⟩
@@ -99,8 +108,8 @@ theorem not_isSquare_two_fifthCyclotomic {K : Type*} [Field K] [_root_.NumberFie
 
 variable {Ω : Type*} [Field Ω] [CharZero Ω] {a b ζ : Ω}
 
-/-- **Every square root of five lies in a fifth cyclotomic field.** The explicit root is
-`1 + 2 * (ζ + ζ⁻¹)`, and the two square roots of `5` differ only by a sign. -/
+/-- *Every square root of five lies in a fifth cyclotomic field.* The explicit root is
+$`1 + 2 \cdot (\zeta + \zeta^{-1})`, and the two square roots of $`5` differ only by a sign. -/
 theorem mem_adjoin_primitiveRoot_of_sq_eq_five (hb : b ^ 2 = 5) (hζ : IsPrimitiveRoot ζ 5) :
     b ∈ ℚ⟮ζ⟯ := by
   have hζmem : ζ ∈ ℚ⟮ζ⟯ := IntermediateField.mem_adjoin_simple_self ℚ ζ
@@ -111,8 +120,8 @@ theorem mem_adjoin_primitiveRoot_of_sq_eq_five (hb : b ^ 2 = 5) (hζ : IsPrimiti
   · exact h ▸ hsmem
   · exact h ▸ neg_mem hsmem
 
-/-- `√2` does not lie in `ℚ(√5)`: two square roots generating the same quadratic field have
-radicands in one square class, and `2 * 5` is not a rational square. -/
+/-- $`\sqrt{2}` does not lie in $`\mathbb{Q}(\sqrt{5})`: two square roots generating the same
+quadratic field have radicands in one square class, and $`2 \cdot 5` is not a rational square. -/
 private theorem notMem_adjoin_of_sq_eq_two_of_sq_eq_five (ha : a ^ 2 = 2) (hb : b ^ 2 = 5) :
     a ∉ ℚ⟮b⟯ := by
   have ha' : a ^ 2 = algebraMap ℚ Ω ((2 : ℤ) : ℚ) := by rw [ha]; simp
@@ -127,7 +136,8 @@ private theorem notMem_adjoin_of_sq_eq_two_of_sq_eq_five (ha : a ^ 2 = 2) (hb : 
   exact not_isSquare_two_mul_five
     (TauCeti.IntermediateField.isSquare_mul_of_adjoin_simple_eq ha' hb' heq)
 
-/-- **`ℚ(√5, √2)` meets a fifth cyclotomic field in `ℚ(√5)`.** -/
+/-- *$`\mathbb{Q}(\sqrt{5}, \sqrt{2})` meets a fifth cyclotomic field in $`\mathbb{Q}(\sqrt{5})`.*
+-/
 theorem adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two (ha : a ^ 2 = 2) (hb : b ^ 2 = 5)
     (hζ : IsPrimitiveRoot ζ 5) : ℚ⟮b, a⟯ ⊓ ℚ⟮ζ⟯ = ℚ⟮b⟯ := by
   have hb' : b ^ 2 = algebraMap ℚ Ω ((5 : ℤ) : ℚ) := by rw [hb]; simp
@@ -182,8 +192,8 @@ theorem adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two (ha : a ^ 2 = 2) (hb : b ^ 2 = 
       rw [← sq, ha, hcoe]
     exact not_isSquare_two_fifthCyclotomic (K := ℚ⟮ζ⟯) ⟨_, hsq.symm⟩
 
-/-- **`K(√2)` and `K(ζ₅)` meet trivially over `K = ℚ(√5)`.** This is
-`adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two` read over the base `ℚ(√5)`. -/
+/-- *$`K(\sqrt{2})` and $`K(\zeta_5)` meet trivially over $`K = \mathbb{Q}(\sqrt{5})`.* This is
+{name}`adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two` read over the base $`\mathbb{Q}(\sqrt{5})`. -/
 theorem adjoin_inf_adjoin_eq_bot_of_sq_eq_two (ha : a ^ 2 = 2) (hb : b ^ 2 = 5)
     (hζ : IsPrimitiveRoot ζ 5) :
     (IntermediateField.adjoin ℚ⟮b⟯ {a} ⊓ IntermediateField.adjoin ℚ⟮b⟯ {ζ} :
@@ -197,8 +207,9 @@ theorem adjoin_inf_adjoin_eq_bot_of_sq_eq_two (ha : a ^ 2 = 2) (hb : b ^ 2 = 5)
     ← IntermediateField.adjoin_union, Set.singleton_union]
   exact adjoin_inf_adjoin_eq_adjoin_of_sq_eq_two ha hb hζ
 
-/-- **The fifth cyclotomic extension of `ℚ(√5)` has degree two.** Not `φ(5) = 4`: the full
-cyclotomic degree needs `5` to be unramified in the base, which fails for `ℚ(√5)`. -/
+/-- *The fifth cyclotomic extension of $`\mathbb{Q}(\sqrt{5})` has degree two.* Not
+$`\varphi(5) = 4`: the full cyclotomic degree needs $`5` to be unramified in the base, which fails
+for $`\mathbb{Q}(\sqrt{5})`. -/
 theorem finrank_adjoin_primitiveRoot_eq_two_of_sq_eq_five (hb : b ^ 2 = 5)
     (hζ : IsPrimitiveRoot ζ 5) :
     Module.finrank ℚ⟮b⟯ (IntermediateField.adjoin ℚ⟮b⟯ {ζ}) = 2 := by
@@ -219,9 +230,9 @@ theorem finrank_adjoin_primitiveRoot_eq_two_of_sq_eq_five (hb : b ^ 2 = 5)
   rw [finrank_adjoin_of_sq_eq_five hb', habs] at htower
   omega
 
-/-- **The configuration is realised in `ℂ`.** With the real square roots of `5` and `2` and the
-primitive fifth root of unity `exp(2πi/5)`, the intersection above is an equality between three
-distinct subfields of `ℂ`. -/
+/-- *The configuration is realised in $`\mathbb{C}`.* With the real square roots of $`5` and $`2`
+and the primitive fifth root of unity $`\exp(2\pi i/5)`, the intersection above is an equality
+between three distinct subfields of $`\mathbb{C}`. -/
 theorem adjoin_inf_adjoin_exp_eq_adjoin :
     ℚ⟮((Real.sqrt 5 : ℝ) : ℂ), ((Real.sqrt 2 : ℝ) : ℂ)⟯ ⊓
         ℚ⟮Complex.exp (2 * Real.pi * Complex.I / 5)⟯ = ℚ⟮((Real.sqrt 5 : ℝ) : ℂ)⟯ :=

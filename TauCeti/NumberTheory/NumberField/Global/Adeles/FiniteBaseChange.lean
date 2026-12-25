@@ -14,48 +14,54 @@ import TauCeti.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite adeles
 
-For number fields `L/K`, the canonical map from `𝔸ᶠ_K ⊗[K] L` to `𝔸ᶠ_L` multiplies
-an extended adele by a diagonal field element. It is an algebra equivalence over `𝔸ᶠ_K`, and a
-homeomorphism when the source carries its module topology over `𝔸ᶠ_K`.
+For number fields $`L/K`, the canonical map from $`\mathbb{A}^f_K \otimes_{K} L` to
+$`\mathbb{A}^f_L` multiplies an extended adele by a diagonal field element. It is an algebra
+equivalence over $`\mathbb{A}^f_K`, and a homeomorphism when the source carries its module topology
+over $`\mathbb{A}^f_K`.
 
-Injectivity holds because the semilocal decomposition at every finite place detects the
-coordinates of a tensor in any scalar-extended field basis. For surjectivity, write the
-components of a finite adele of `L` above each finite place `v` of `K` in an integral basis
-`b` of `L`, as `∑ i, c_i ⊗ b_i` with `c_i ∈ K_v`. At the cofinitely many places where those
-components are integral, the integral semilocal decomposition
-`𝒪_v ⊗[𝓞 K] 𝓞 L ≃ ∏_{w ∣ v} 𝒪_w` lets the `c_i` be chosen in `𝒪_v`, so they assemble to
-finite adeles of `K`. The inverse is continuous by the open mapping theorem for σ-compact
-groups, as for the infinite-adele comparison in
-`TauCeti.NumberTheory.NumberField.Global.Adeles.InfiniteBaseChange`.
+Injectivity holds because the semilocal decomposition at every finite place detects the coordinates
+of a tensor in any scalar-extended field basis. For surjectivity, write the components of a finite
+adele of $`L` above each finite place $`v` of $`K` in an integral basis $`b` of $`L`, as
+$`\sum_i c_i \otimes b_i` with $`c_i \in K_v`. At the cofinitely many places where those components
+are integral, the integral semilocal decomposition
+$`\mathcal{O}_v \otimes_{\mathcal{O} K} \mathcal{O} L \simeq \prod_{w \mid v} \mathcal{O}_w` lets
+the $`c_i` be chosen in $`\mathcal{O}_v`, so they assemble to finite adeles of $`K`. The inverse is
+continuous by the open mapping theorem for σ-compact groups, as for the infinite-adele comparison in
+{module -checked}`TauCeti.NumberTheory.NumberField.Global.Adeles.InfiniteBaseChange`.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom`: the canonical map
-  `𝔸ᶠ_K ⊗[K] L →ₐ[𝔸ᶠ_K] 𝔸ᶠ_L`.
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`: that map as an algebra
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom`: the canonical
+  $`\mathbb{A}^f_K`-algebra homomorphism $`\mathbb{A}^f_K \otimes_{K} L \to \mathbb{A}^f_L`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeAlgEquiv`: that map as an algebra
   equivalence.
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv`: that map as a continuous algebra
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv`: that map as a continuous algebra
   equivalence, for the module topology on the source.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_apply`: the components above `v` are
-  the semilocal map after evaluation at `v`.
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_injective`,
-  `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_surjective`: the map is bijective.
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv_proj`: projecting
-  `finiteAdeleBaseChangeEquiv` to a place `w ∣ v` recovers `TauCeti.semilocalContinuousEquiv`.
-* `TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv_tower`: in a tower `K ⊆ L ⊆ M`, base
-  change from `K` to `M` factors through base change from `K` to `L`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_apply`: the components above $`v`
+  are the semilocal map after evaluation at $`v`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_injective`,
+  {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeHom_surjective`: the map is bijective.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv_proj`: projecting
+  {forward (full := TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv)}`finiteAdeleBaseChangeEquiv`
+  to a place $`w \mid v` recovers {name}`TauCeti.semilocalContinuousEquiv`.
+* {forward}`TauCeti.GlobalNumberFields.finiteAdeleBaseChangeEquiv_tower`: in a tower
+  $`K \subseteq L \subseteq M`, base change from $`K` to $`M` factors through base change from $`K`
+  to $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition (8.3).
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §14.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition (8.3).
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §14.
 -/
 
 public section
@@ -97,8 +103,8 @@ theorem finiteAdeleBaseChangeHom_tmul (a : FiniteAdeleRing (𝓞 K) K) (x : L) :
   simp [finiteAdeleBaseChangeHom, Algebra.ofId_apply,
     algebraMap_finiteAdeleExtensionAlgebra]
 
-/-- The component above `v` of the finite-adele comparison is the semilocal map after
-scalar extension of evaluation at `v`. -/
+/-- The component above {lean}`v` of the finite-adele comparison is the semilocal map after
+scalar extension of evaluation at {lean}`v`. -/
 @[simp]
 theorem finiteAdeleBaseChangeHom_apply (s : FiniteAdeleRing (𝓞 K) K ⊗[K] L)
     (v : HeightOneSpectrum (𝓞 K))
@@ -159,9 +165,10 @@ theorem finiteAdeleBaseChangeHom_injective :
   rw [← hcoord, hT]
   simp
 
-/-- At a finite place `v` of `K`, every family of components above `v` is the semilocal image of
-`∑ i, c i ⊗ b i` for an integral basis `b` of `L`, with coefficients `c i ∈ K_v`. When every
-component is integral, the coefficients can be chosen in `𝒪_v`. -/
+/-- At a finite place {lean}`v` of {lean}`K`, every family of components above {lean}`v` is the
+semilocal image of $`\sum_i c(i) \otimes b(i)` for an integral basis $`b` of {lean}`L`, with
+coefficients $`c i \in K_v`. When every component is integral, the coefficients can be chosen in
+$`\mathcal{O}_v`. -/
 private theorem exists_semilocalHom_sum_tmul_eq (v : HeightOneSpectrum (𝓞 K))
     (z : (w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}) →
       w.val.adicCompletion L) :
@@ -209,8 +216,8 @@ private theorem exists_semilocalHom_sum_tmul_eq (v : HeightOneSpectrum (𝓞 K))
     rw [hc, ← v.coe_adicCompletionSemilocalEquiv]
     exact (v.adicCompletionSemilocalEquiv K (𝓞 L) L).apply_symm_apply z
 
-/-- **The canonical scalar-extension map of finite adeles is surjective**: every finite adele of
-`L` is a sum of finite adeles of `K` times elements of `L`. -/
+/-- *The canonical scalar-extension map of finite adeles is surjective*: every finite adele of
+{lean}`L` is a sum of finite adeles of {lean}`K` times elements of {lean}`L`. -/
 theorem finiteAdeleBaseChangeHom_surjective :
     Function.Surjective (finiteAdeleBaseChangeHom K L) := by
   classical
@@ -270,7 +277,7 @@ theorem finiteAdeleBaseChangeAlgEquiv_tmul (a : FiniteAdeleRing (𝓞 K) K) (x :
         algebraMap L (FiniteAdeleRing (𝓞 L) L) x :=
   finiteAdeleBaseChangeHom_tmul K L a x
 
-/-- The algebraic inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The algebraic inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem finiteAdeleBaseChangeAlgEquiv_symm_algebraMap (x : L) :
     (finiteAdeleBaseChangeAlgEquiv K L).symm
@@ -278,7 +285,7 @@ theorem finiteAdeleBaseChangeAlgEquiv_symm_algebraMap (x : L) :
   apply (finiteAdeleBaseChangeAlgEquiv K L).injective
   simp
 
-/-- The algebraic comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The algebraic comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem finiteAdeleBaseChangeAlgEquiv_one_tmul (x : L) :
     finiteAdeleBaseChangeAlgEquiv K L (1 ⊗ₜ[K] x) =
       algebraMap L (FiniteAdeleRing (𝓞 L) L) x := by
@@ -297,9 +304,9 @@ theorem continuous_finiteAdeleBaseChangeHom : Continuous (finiteAdeleBaseChangeH
       exact continuous_finiteAdeleExtension (𝓞 K) K (𝓞 L) L)
   exact IsModuleTopology.continuous_of_linearMap (finiteAdeleBaseChangeHom K L).toLinearMap
 
-/-- **Base change of finite adeles** is a continuous algebra equivalence
-`𝔸ᶠ_K ⊗[K] L ≃A[𝔸ᶠ_K] 𝔸ᶠ_L` over the finite adele ring of the base field, for the module
-topology on the source. -/
+/-- *Base change of finite adeles* is a continuous algebra equivalence
+{lean}`FiniteAdeleRing (𝓞 K) K ⊗[K] L ≃A[FiniteAdeleRing (𝓞 K) K] FiniteAdeleRing (𝓞 L) L` over
+the finite adele ring of the base field, for the module topology on the source. -/
 def finiteAdeleBaseChangeEquiv :
     FiniteAdeleRing (𝓞 K) K ⊗[K] L ≃A[FiniteAdeleRing (𝓞 K) K] FiniteAdeleRing (𝓞 L) L := by
   let e := finiteAdeleBaseChangeAlgEquiv K L
@@ -330,20 +337,20 @@ theorem finiteAdeleBaseChangeEquiv_tmul (a : FiniteAdeleRing (𝓞 K) K) (x : L)
       finiteAdeleExtension (𝓞 K) K (𝓞 L) L a * algebraMap L (FiniteAdeleRing (𝓞 L) L) x :=
   finiteAdeleBaseChangeAlgEquiv_tmul K L a x
 
-/-- The continuous comparison sends `1 ⊗ x` to the diagonal field element. -/
+/-- The continuous comparison sends $`1 \otimes x` to the diagonal field element. -/
 theorem finiteAdeleBaseChangeEquiv_one_tmul (x : L) :
     finiteAdeleBaseChangeEquiv K L (1 ⊗ₜ[K] x) = algebraMap L (FiniteAdeleRing (𝓞 L) L) x := by
   simp
 
-/-- The inverse comparison sends a diagonal field element to `1 ⊗ x`. -/
+/-- The inverse comparison sends a diagonal field element to $`1 \otimes x`. -/
 @[simp]
 theorem finiteAdeleBaseChangeEquiv_symm_algebraMap (x : L) :
     (finiteAdeleBaseChangeEquiv K L).symm
       (algebraMap L (FiniteAdeleRing (𝓞 L) L) x) = 1 ⊗ₜ[K] x :=
   finiteAdeleBaseChangeAlgEquiv_symm_algebraMap K L x
 
-/-- **Base change of finite adeles in a tower** `K ⊆ L ⊆ M`: the comparison for `M/K` factors
-through the comparison for `L/K`, followed by the comparison for `M/L`. -/
+/-- *Base change of finite adeles in a tower* $`K \subseteq L \subseteq M`: the comparison for
+$`M/K` factors through the comparison for $`L/K`, followed by the comparison for $`M/L`. -/
 theorem finiteAdeleBaseChangeEquiv_tower (M : Type*) [Field M] [NumberField M] [Algebra K M]
     [Algebra L M] [IsScalarTower K L M] [TopologicalSpace (FiniteAdeleRing (𝓞 K) K ⊗[K] M)]
     [IsModuleTopology (FiniteAdeleRing (𝓞 K) K) (FiniteAdeleRing (𝓞 K) K ⊗[K] M)]
@@ -355,8 +362,9 @@ theorem finiteAdeleBaseChangeEquiv_tower (M : Type*) [Field M] [NumberField M] [
   simp only [finiteAdeleBaseChangeEquiv_tmul, map_one, mul_one]
   rw [← finiteAdeleExtension_comp (𝓞 K) K (𝓞 L) L (𝓞 M) M, RingHom.comp_apply]
 
-/-- Projecting `finiteAdeleBaseChangeEquiv K L s` to a place `w ∣ v` of `L` agrees with
-applying the semilocal comparison at `v` to the `v`-component tensor of `s`. -/
+/-- Projecting {lean}`finiteAdeleBaseChangeEquiv K L s` to a place $`w \mid v` of {lean}`L` agrees
+with applying the semilocal comparison at {lean}`v` to the {lean}`v`-component tensor of {lean}`s`.
+-/
 theorem finiteAdeleBaseChangeEquiv_proj (v : HeightOneSpectrum (𝓞 K))
     [TopologicalSpace (v.adicCompletion K ⊗[K] L)]
     [IsModuleTopology (v.adicCompletion K) (v.adicCompletion K ⊗[K] L)]
@@ -376,7 +384,7 @@ theorem finiteAdeleBaseChangeEquiv_proj (v : HeightOneSpectrum (𝓞 K))
   | add s₁ s₂ hs₁ hs₂ =>
     simp only [map_add, Pi.add_apply, hs₁, hs₂]
 
-/-- Pure-tensor form of `finiteAdeleBaseChangeEquiv_proj`. -/
+/-- Pure-tensor form of {name}`finiteAdeleBaseChangeEquiv_proj`. -/
 theorem finiteAdeleBaseChangeEquiv_proj_tmul (v : HeightOneSpectrum (𝓞 K))
     [TopologicalSpace (v.adicCompletion K ⊗[K] L)]
     [IsModuleTopology (v.adicCompletion K) (v.adicCompletion K ⊗[K] L)]

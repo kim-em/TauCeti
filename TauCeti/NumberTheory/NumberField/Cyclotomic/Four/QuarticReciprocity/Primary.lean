@@ -10,55 +10,64 @@ import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.RationalResidue
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.SupplementaryLaws
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.IntCast
 import TauCeti.RingTheory.Ideal.Quotient.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The law of biquadratic (quartic) reciprocity
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`, and write `(α / β)_4` for the quartic power residue symbol
-`Ideal.powerResidueSymbolIdeal (Ideal.span {β}) 4 (Ideal.Quotient.mk _ α)`. For primary elements
-`π₁` and `π₂` of `ℤ[i]`, the law of biquadratic reciprocity relates `(π₂ / π₁)_4` and
-`(π₁ / π₂)_4` up to a sign determined by their norms (or equivalently by their real parts):
+Let $`K = \mathbb{Q}(i)`, given as a number field with an {name}`IsCyclotomicExtension` instance
+for $`\{4\}` over $`\mathbb{Q}`, so that $`\mathcal{O} K = \mathbb{Z}[i]`, and write
+$`(\alpha / \beta)_4` for the quartic power residue symbol {name}`Ideal.powerResidueSymbolIdeal`
+with ideal $`(\beta)`, exponent $`4` and the class of $`\alpha`. For primary elements
+$`\pi_1` and $`\pi_2` of $`\mathbb{Z}[i]`, the law of biquadratic reciprocity relates
+$`(\pi_2 / \pi_1)_4` and $`(\pi_1 / \pi_2)_4` up to a sign determined by their norms (or
+equivalently by their real parts):
 
-`(π₂ / π₁)_4 = (π₁ / π₂)_4 · (-1) ^ (((N(π₂) - 1) / 4) * ((N(π₁) - 1) / 4))`.
+$`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4 \cdot (-1)^{((N(\pi_2) - 1) / 4) \cdot ((N(\pi_1) - 1) / 4)}`.
 
-If `π₁` and `π₂` are not coprime, both residue symbols vanish and the equality still holds.
+If $`\pi_1` and $`\pi_2` are not coprime, both residue symbols vanish and the equality still holds.
 
 Building on odd-integer reciprocity in
-`TauCeti.NumberTheory.NumberField.Cyclotomic.Four.QuarticReciprocity.IntCast`, the proof proceeds
-in two stages:
+{module}`TauCeti.NumberTheory.NumberField.Cyclotomic.Four.QuarticReciprocity.IntCast`, the proof
+proceeds in two stages:
 
-1. **Primary elements with coprime coordinates**: for primary `π₁ = a + b i` and `π₂ = c + d i`
-   with `gcd(a, b) = gcd(c, d) = 1`, setting `m = a c + b d` relates `(π₂ / π₁)_4` and
-   `(π₁ / π₂)_4` to `(m / π₂)_4`, `(m / σ π₁)_4`, `(c / π₂)_4`, and `(a / σ π₁)_4`. Applying
-   odd-integer reciprocity and `(i / n)_4 = (-1) ^ ((n² - 1) / 8)` reduces the sign to a parity
-   congruence on primary coordinates.
-2. **General primary elements** (`TauCeti.IsPrimaryGaussian.quartic_reciprocity`): writing each
-   primary element as `r · π₀` with `r ≡ 1 (mod 4)` in `ℤ` and `π₀` primary with coprime
-   coordinates (`TauCeti.IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime`), the rational
-   factors cancel by `(r / π)_4 = (π / r)_4` and `(r / s)_4 = 1`.
+1. *Primary elements with coprime coordinates*: for primary $`\pi_1 = a + b i` and
+   $`\pi_2 = c + d i` with $`\gcd(a, b) = \gcd(c, d) = 1`, setting $`m = ac + bd` relates
+   $`(\pi_2 / \pi_1)_4` and $`(\pi_1 / \pi_2)_4` to $`(m / \pi_2)_4`, $`(m / \sigma \pi_1)_4`,
+   $`(c / \pi_2)_4`, and $`(a / \sigma \pi_1)_4`. Applying odd-integer reciprocity and
+   $`(i / n)_4 = (-1)^{(n^2 - 1) / 8}` reduces the sign to a parity congruence on primary
+   coordinates.
+2. *General primary elements* ({forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity`): writing
+   each primary element as $`r \cdot \pi_0` with $`r \equiv 1 (\operatorname{mod}(4))` in
+   $`\mathbb{Z}` and $`\pi_0` primary with coprime coordinates
+   ({name}`TauCeti.IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime`), the rational factors
+   cancel by $`(r / \pi)_4 = (\pi / r)_4` and $`(r / s)_4 = 1`.
 
 ## Main results
 
-* `TauCeti.IsPrimaryGaussian.quartic_reciprocity`: the law of biquadratic reciprocity in `𝓞 K`,
-  with exponent `((N(π₂ 𝓞 K) - 1) / 4) * ((N(π₁ 𝓞 K) - 1) / 4)`.
-* `TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity`: the law of biquadratic reciprocity read in
-  `K`, with integer norm exponent `((N(π₂) - 1) / 4) * ((N(π₁) - 1) / 4)`.
-* `TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_add_mul`: the coordinate form
-  `(π₂ / π₁)_4 = (π₁ / π₂)_4 · (-1) ^ (((a - 1) / 2) * ((c - 1) / 2))` for primary `π₁ = a + b i`
-  and `π₂ = c + d i`.
-* `TauCeti.IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_one`,
-  `TauCeti.IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_five`: symmetry in `𝓞 K` when
-  one ideal norm is `1 (mod 8)` and negation when both ideal norms are `5 (mod 8)`.
-* `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_neg_powerResidueSymbolIdeal_mk_iff`,
-  `TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_powerResidueSymbolIdeal_mk_iff`: exact
-  modulo-`8` ideal-norm criteria for coprime primary elements.
+* {forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity`: the law of biquadratic reciprocity in
+  $`\mathcal{O} K`, with exponent
+  $`((N(\pi_2(\mathcal{O}, K)) - 1) / 4) \cdot ((N(\pi_1(\mathcal{O}, K)) - 1) / 4)`.
+* {forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity`: the law of biquadratic reciprocity
+  read in $`K`, with integer norm exponent $`((N(\pi_2) - 1) / 4) \cdot ((N(\pi_1) - 1) / 4)`.
+* {forward}`TauCeti.IsPrimaryGaussian.coe_quartic_reciprocity_add_mul`: the coordinate form
+  $`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4 \cdot (-1)^{((a - 1) / 2) \cdot ((c - 1) / 2)}` for
+  primary $`\pi_1 = a + b i` and $`\pi_2 = c + d i`.
+* {forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_one`,
+  {forward}`TauCeti.IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_five`: symmetry in
+  $`\mathcal{O} K` when one ideal norm is $`1 \pmod{8}` and negation when both ideal norms are
+  $`5 \pmod{8}`.
+* {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_neg_powerResidueSymbolIdeal_mk_iff`,
+  {forward}`TauCeti.IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_powerResidueSymbolIdeal_mk_iff`:
+  exact modulo-$`8` ideal-norm criteria for coprime primary elements.
 
 ## References
 
-* N. Xu, *Reciprocity Laws*, §5, Theorem 5.8 and Proposition 5.13.
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §§8–9.
-* M. C. Relyea, *On finite fields and higher reciprocity*, §4.1, Theorem 4.4.
+* N. Xu, _Reciprocity Laws_, §5, Theorem 5.8 and Proposition 5.13.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §§8–9.
+* M. C. Relyea, _On finite fields and higher reciprocity_, §4.1, Theorem 4.4.
 -/
 
 public section
@@ -73,9 +82,9 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
 /-! ### Primary elements with coprime coordinates -/
 
-/-- For primary coordinates `(a, b)` and `(c, d)` and `m = a * c + b * d`, the combined sign
-exponent from odd-integer reciprocity and `(i / ·)_4` is congruent modulo `2` to
-`((a - 1) / 2) * ((c - 1) / 2)`. -/
+/-- For primary coordinates $`(a, b)` and $`(c, d)` and $`m = a \cdot c + b \cdot d`, the combined
+sign exponent from odd-integer reciprocity and $`(i / \cdot)_4` is congruent modulo $`2` to
+$`((a - 1) / 2) \cdot ((c - 1) / 2)`. -/
 private theorem sign_exponent_modEq {a b c d : ℤ}
     (hπ₁ : a ≡ 1 [ZMOD 4] ∧ b ≡ 0 [ZMOD 4] ∨ a ≡ 3 [ZMOD 4] ∧ b ≡ 2 [ZMOD 4])
     (hπ₂ : c ≡ 1 [ZMOD 4] ∧ d ≡ 0 [ZMOD 4] ∨ c ≡ 3 [ZMOD 4] ∧ d ≡ 2 [ZMOD 4]) :
@@ -118,8 +127,9 @@ private theorem sign_exponent_modEq {a b c d : ℤ}
     ⟨-(u * (u + 1) / 2 + v * (v + 1) / 2 + t * (2 * (u + v) + 4 * t + 1) + u ^ 2 + u * v +
       v ^ 2 + 2 * t * (u + v)), by ring⟩
 
-/-- For coprime Gaussian integers `π₁ = a + b i` and `π₂ = c + d i` and `m = a c + b d`, relates
-`(π₂ / π₁)_4` and `(π₁ / π₂)_4` to residue symbols with rational integer numerators `m, c, a`. -/
+/-- For coprime Gaussian integers $`\pi_1 = a + b i` and $`\pi_2 = c + d i` and $`m = ac + bd`,
+relates $`(\pi_2 / \pi_1)_4` and $`(\pi_1 / \pi_2)_4` to residue symbols with rational integer
+numerators $`m, c, a`. -/
 private theorem mul_powerResidueSymbolIdeal_add_mul_eq {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b c d : ℤ} {τ : 𝓞 K ≃+* 𝓞 K} (hτ : ∀ z : 𝓞 K, z ^ 4 = 1 → τ z = z ^ 3)
     (hcop : IsCoprime (span {(c : 𝓞 K) + (d : 𝓞 K) * hζ.toInteger})
@@ -180,8 +190,9 @@ private theorem mul_powerResidueSymbolIdeal_add_mul_eq {ζ : K} {hζ : IsPrimiti
         rw [heq1, mul_assoc]
     _ = _ := by rw [heq2]; ring
 
-/-- For coprime primary elements `π₁ = a + b i` and `π₂ = c + d i` with coprime coordinates and
-`m = a c + b d`, evaluates `(m / π₂)_4 * (m / τ π₁)_4` in `K`. -/
+/-- For coprime primary elements $`\pi_1 = a + b i` and $`\pi_2 = c + d i` with coprime coordinates
+and $`m = ac + bd`, evaluates $`(m / \pi_2)_4 \cdot (m / \tau \pi_1)_4` in
+{lean}`K`. -/
 private theorem coe_mul_powerResidueSymbolIdeal_add_mul_eq_zpow {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b c d : ℤ} {τ : 𝓞 K ≃+* 𝓞 K} (hτ : ∀ z : 𝓞 K, z ^ 4 = 1 → τ z = z ^ 3)
     (hπ₁ : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger))
@@ -227,8 +238,8 @@ private theorem coe_mul_powerResidueSymbolIdeal_add_mul_eq_zpow {ζ : K} {hζ : 
     hτπ₁_prim.coe_quartic_reciprocity_intCast_add_mul_of_odd hm_odd, ← hτπ₁,
     mul_mul_mul_comm, hL_sym, ← zpow_add₀ (by norm_num), ← zpow_add₀ (by norm_num), ← add_assoc]
 
-/-- Quartic reciprocity for primary elements `π₁ = a + b i` and `π₂ = c + d i` whose coordinates
-are coprime (`IsCoprime a b` and `IsCoprime c d`). -/
+/-- Quartic reciprocity for primary elements $`\pi_1 = a + b i` and $`\pi_2 = c + d i` whose
+coordinates are coprime ({lean}`IsCoprime a b` and {lean}`IsCoprime c d`). -/
 private theorem coe_quartic_reciprocity_add_mul_of_isCoprime {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b c d : ℤ} (hπ₁ : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger))
     (hπ₂ : IsPrimaryGaussian ((c : 𝓞 K) + (d : 𝓞 K) * hζ.toInteger))
@@ -286,8 +297,9 @@ private theorem coe_quartic_reciprocity_add_mul_of_isCoprime {ζ : K} {hζ : IsP
 
 /-! ### The general law of biquadratic reciprocity -/
 
-/-- Multiplying a primary element `α = x + y i` by a rational integer `r ≡ 1 (mod 4)` leaves the
-parity of `(N((r * α) 𝓞 K) - 1) / 4` equal to that of `(x - 1) / 2`. -/
+/-- Multiplying a primary element $`\alpha = x + y i` by a rational integer
+$`r \equiv 1 (\operatorname{mod}(4))` leaves the parity of
+$`(N((r \cdot \alpha)(\mathcal{O}, K)) - 1) / 4` equal to that of $`(x - 1) / 2`. -/
 private theorem absNorm_intCast_mul_sub_one_div_four_modEq {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {r x y : ℤ} (hr : r ≡ 1 [ZMOD 4])
     (hxy : IsPrimaryGaussian ((x : 𝓞 K) + (y : 𝓞 K) * hζ.toInteger)) :
@@ -306,7 +318,8 @@ private theorem absNorm_intCast_mul_sub_one_div_four_modEq {ζ : K} {hζ : IsPri
   rw [hdiv]
   exact Int.modEq_iff_dvd.mpr ⟨-(t * x), by ring⟩
 
-/-- Expands `((n * α₂) / (m * α₁))_4` when `m ≡ 1 (mod 4)` and `gcd(n, m) = 1`. -/
+/-- Expands $`((n \cdot \alpha_2) / (m \cdot \alpha_1))_4` when
+$`m \equiv 1 (\operatorname{mod}(4))` and $`\gcd(n, m) = 1`. -/
 private theorem powerResidueSymbolIdeal_span_intCast_mul_mk_intCast_mul {m n : ℤ} {α₁ α₂ : 𝓞 K}
     (hm : m ≡ 1 [ZMOD 4]) (hmn : IsCoprime n m) (hα₁ : IsPrimaryGaussian α₁)
     (hα₂ : IsPrimaryGaussian α₂) :
@@ -324,11 +337,13 @@ private theorem powerResidueSymbolIdeal_span_intCast_mul_mk_intCast_mul {m n : �
     powerResidueSymbolIdeal_intCast_four hmn, one_mul,
     ← hα₂.quartic_reciprocity_intCast hm, mul_assoc]
 
-/-- **The law of biquadratic (quartic) reciprocity.** Let `K = ℚ(i)`, so that `𝓞 K = ℤ[i]`, and
-let `π₁` and `π₂` be primary elements of `𝓞 K`. Then
-`(π₂ / π₁)_4 = (π₁ / π₂)_4 · (-1) ^ (((N(π₂ 𝓞 K) - 1) / 4) * ((N(π₁ 𝓞 K) - 1) / 4))`,
-where the quartic power residue symbols are taken at the principal ideals `π₁ 𝓞 K` and `π₂ 𝓞 K`.
-If `π₁` and `π₂` are not coprime, both symbols vanish and the equality still holds. -/
+/-- *The law of biquadratic (quartic) reciprocity.* Let $`K = \mathbb{Q}(i)`, so that
+$`\mathcal{O} K = \mathbb{Z}[i]`, and let {lean}`π₁` and {lean}`π₂` be primary elements of
+{lean}`𝓞 K`. Then
+$`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4 \cdot (-1)^{((N(\pi_2(\mathcal{O}, K)) - 1) / 4) \cdot ((N(\pi_1(\mathcal{O}, K)) - 1) / 4)}`,
+where the quartic power residue symbols are taken at the principal ideals $`\pi_1 \mathcal{O} K` and
+$`\pi_2 \mathcal{O} K`. If {lean}`π₁` and {lean}`π₂` are not coprime, both symbols vanish and the
+equality still holds. -/
 theorem IsPrimaryGaussian.quartic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁ : IsPrimaryGaussian π₁)
     (hπ₂ : IsPrimaryGaussian π₂) :
     powerResidueSymbolIdeal (span {π₁}) 4 (Ideal.Quotient.mk _ π₂) =
@@ -364,10 +379,11 @@ theorem IsPrimaryGaussian.quartic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁ : I
   exact (absNorm_intCast_mul_sub_one_div_four_modEq hn hα₂).mul
     (absNorm_intCast_mul_sub_one_div_four_modEq hm hα₁)
 
-/-- **The law of biquadratic (quartic) reciprocity, with integer norms.** Let `K = ℚ(i)` and let
-`π₁` and `π₂` be primary elements of `𝓞 K = ℤ[i]`. Read in `K`,
-`(π₂ / π₁)_4 = (π₁ / π₂)_4 · (-1) ^ (((N(π₂) - 1) / 4) * ((N(π₁) - 1) / 4))`,
-where `N = Algebra.norm ℤ`. -/
+/-- *The law of biquadratic (quartic) reciprocity, with integer norms.* Let $`K = \mathbb{Q}(i)` and
+let {lean}`π₁` and {lean}`π₂` be primary elements of $`\mathcal{O} K = \mathbb{Z}[i]`. Read in
+{lean}`K`,
+$`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4 \cdot (-1)^{((N(\pi_2) - 1) / 4) \cdot ((N(\pi_1) - 1) / 4)}`,
+where $`N` is {lean}`(Algebra.norm ℤ : 𝓞 K →* ℤ)`. -/
 theorem IsPrimaryGaussian.coe_quartic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁ : IsPrimaryGaussian π₁)
     (hπ₂ : IsPrimaryGaussian π₂) :
     ((powerResidueSymbolIdeal (span {π₁}) 4 (Ideal.Quotient.mk _ π₂) : 𝓞 K) : K) =
@@ -378,10 +394,11 @@ theorem IsPrimaryGaussian.coe_quartic_reciprocity {π₁ π₂ : 𝓞 K} (hπ₁
   rw [← zpow_natCast, Nat.cast_mul, hπ₂.natCast_absNorm_sub_one_div_four,
     hπ₁.natCast_absNorm_sub_one_div_four]
 
-/-- **The law of biquadratic reciprocity in coordinates.** For any primary elements
-`π₁ = a + b i` and `π₂ = c + d i` of `𝓞 K = ℤ[i]`,
-`(π₂ / π₁)_4 = (π₁ / π₂)_4 · (-1) ^ (((a - 1) / 2) * ((c - 1) / 2))`, read in `K`. Neither
-coprimality of `(a, b)` or `(c, d)` nor coprimality of `π₁` and `π₂` is required. -/
+/-- *The law of biquadratic reciprocity in coordinates.* For any primary elements $`\pi_1 = a + b i`
+and $`\pi_2 = c + d i` of $`\mathcal{O} K = \mathbb{Z}[i]`,
+$`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4 \cdot (-1)^{((a - 1) / 2) \cdot ((c - 1) / 2)}`, read in
+{lean}`K`. Neither coprimality of $`(a, b)` or $`(c, d)` nor coprimality of $`\pi_1` and $`\pi_2` is
+required. -/
 theorem IsPrimaryGaussian.coe_quartic_reciprocity_add_mul {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b c d : ℤ} (hπ₁ : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger))
     (hπ₂ : IsPrimaryGaussian ((c : 𝓞 K) + (d : 𝓞 K) * hζ.toInteger)) :
@@ -395,8 +412,9 @@ theorem IsPrimaryGaussian.coe_quartic_reciprocity_add_mul {ζ : K} {hζ : IsPrim
   exact zpow_eq_zpow_of_modEq (n := 2) (by norm_num)
     (by simpa [mul_comm] using hπ₁.norm_sub_one_div_four.mul hπ₂.norm_sub_one_div_four)
 
-/-- If the primary element `π₁` has ideal norm `N(π₁ 𝓞 K) ≡ 1 (mod 8)`, then quartic reciprocity
-with any primary element `π₂` has trivial sign: `(π₂ / π₁)_4 = (π₁ / π₂)_4`. -/
+/-- If the primary element {lean}`π₁` has ideal norm
+$`N(\pi_1(\mathcal{O}, K)) \equiv 1 (\operatorname{mod}(8))`, then quartic reciprocity with any
+primary element {lean}`π₂` has trivial sign: $`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4`. -/
 theorem IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_one {π₁ π₂ : 𝓞 K}
     (hπ₁ : IsPrimaryGaussian π₁) (hπ₂ : IsPrimaryGaussian π₂)
     (hN : absNorm (span {π₁}) ≡ 1 [MOD 8]) :
@@ -408,8 +426,8 @@ theorem IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_one {π₁ π₂ 
     omega
   rw [hπ₁.quartic_reciprocity hπ₂, heven.neg_one_pow, mul_one]
 
-/-- If the primary elements `π₁` and `π₂` both have ideal norm congruent to `5` modulo `8`, then
-`(π₂ / π₁)_4 = -(π₁ / π₂)_4`. -/
+/-- If the primary elements {lean}`π₁` and {lean}`π₂` both have ideal norm congruent to $`5` modulo
+$`8`, then $`(\pi_2 / \pi_1)_4 = -(\pi_1 / \pi_2)_4`. -/
 theorem IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_five {π₁ π₂ : 𝓞 K}
     (hπ₁ : IsPrimaryGaussian π₁) (hπ₂ : IsPrimaryGaussian π₂)
     (hN₁ : absNorm (span {π₁}) ≡ 5 [MOD 8]) (hN₂ : absNorm (span {π₂}) ≡ 5 [MOD 8]) :
@@ -420,8 +438,10 @@ theorem IsPrimaryGaussian.quartic_reciprocity_of_absNorm_modEq_five {π₁ π₂
       (simp only [Nat.ModEq] at hN₁ hN₂; omega)
   rw [hπ₁.quartic_reciprocity hπ₂, hodd.neg_one_pow, mul_neg_one]
 
-/-- For coprime primary elements `π₁` and `π₂` of `𝓞 K = ℤ[i]`, `(π₂ / π₁)_4 = -(π₁ / π₂)_4` if
-and only if `N(π₁ 𝓞 K) ≡ 5 (mod 8)` and `N(π₂ 𝓞 K) ≡ 5 (mod 8)`. -/
+/-- For coprime primary elements {lean}`π₁` and {lean}`π₂` of $`\mathcal{O} K = \mathbb{Z}[i]`,
+$`(\pi_2 / \pi_1)_4 = -(\pi_1 / \pi_2)_4` if and only if
+$`N(\pi_1(\mathcal{O}, K)) \equiv 5 (\operatorname{mod}(8))` and
+$`N(\pi_2(\mathcal{O}, K)) \equiv 5 (\operatorname{mod}(8))`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_neg_powerResidueSymbolIdeal_mk_iff
     {π₁ π₂ : 𝓞 K} (hπ₁ : IsPrimaryGaussian π₁) (hπ₂ : IsPrimaryGaussian π₂)
     (hcop : IsCoprime π₁ π₂) :
@@ -438,8 +458,10 @@ theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_neg_powerResidueSymbolId
   simp only [Nat.ModEq, Nat.odd_iff] at h₁ h₂ ⊢
   omega
 
-/-- For coprime primary elements `π₁` and `π₂` of `𝓞 K = ℤ[i]`, `(π₂ / π₁)_4 = (π₁ / π₂)_4` if
-and only if `N(π₁ 𝓞 K) ≡ 1 (mod 8)` or `N(π₂ 𝓞 K) ≡ 1 (mod 8)`. -/
+/-- For coprime primary elements {lean}`π₁` and {lean}`π₂` of $`\mathcal{O} K = \mathbb{Z}[i]`,
+$`(\pi_2 / \pi_1)_4 = (\pi_1 / \pi_2)_4` if and only if
+$`N(\pi_1(\mathcal{O}, K)) \equiv 1 (\operatorname{mod}(8))` or
+$`N(\pi_2(\mathcal{O}, K)) \equiv 1 (\operatorname{mod}(8))`. -/
 theorem IsPrimaryGaussian.powerResidueSymbolIdeal_mk_eq_powerResidueSymbolIdeal_mk_iff
     {π₁ π₂ : 𝓞 K} (hπ₁ : IsPrimaryGaussian π₁) (hπ₂ : IsPrimaryGaussian π₂)
     (hcop : IsCoprime π₁ π₂) :

@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 import Mathlib.NumberTheory.NumberField.ClassNumber
 public import TauCeti.RingTheory.ClassGroup.HeightOneSpectrum
 
-/-!
-# Finite sets of places for the `S`-idele sequence
+set_option doc.verso true
 
-For an extension `L/K` of number fields, there is a finite set `S` of finite places of `K`
-containing all ramified places such that the primes of `L` above `S` generate the class group
-of `L`. The first condition permits local computations outside `S` using unramified units;
-the second makes every idele class of `L` have an `S`-idele representative. Together they
-allow the exact sequence of `S`-units, `S`-ideles and idele classes to be used without an
-extra existence hypothesis on `S`.
+/-!
+# Finite sets of places for the $`S`-idele sequence
+
+For an extension $`L/K` of number fields, there is a finite set $`S` of finite places of $`K`
+containing all ramified places such that the primes of $`L` above $`S` generate the class group
+of $`L`. The first condition permits local computations outside $`S` using unramified units;
+the second makes every idele class of $`L` have an $`S`-idele representative. Together they
+allow the exact sequence of $`S`-units, $`S`-ideles and idele classes to be used without an
+extra existence hypothesis on $`S`.
 
 The construction uses the finite prime generators of
-`ClassGroup.exists_finite_closure_classGroupMk_image_eq_top` and the finite ramified support
-`TauCeti.NumberField.ramifiedSupport`.
+{name}`ClassGroup.exists_finite_closure_classGroupMk_image_eq_top` and the finite ramified support
+{name}`TauCeti.NumberField.ramifiedSupport`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, Chapter VII, §4, proof of Theorem 4.3.
+* J. S. Milne, _Class Field Theory_, Chapter VII, §4, proof of Theorem 4.3.
 -/
 
 public section

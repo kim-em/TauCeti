@@ -18,73 +18,103 @@ import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.LocallyConstant.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schwartz–Bruhat functions on `𝔸_K^ι` and their Fourier transform
+# Schwartz–Bruhat functions on $`\mathbb{A}_K^{\iota}` and their Fourier transform
 
-Let `K` be a number field with adeles `𝔸_K = K_∞ × 𝔸_f` and let `ι` be a finite type. This file
-defines the Schwartz–Bruhat space `S(𝔸_K^ι)` (`adelePiSchwartzBruhat`) as the `ℂ`-span of the
-pure tensors `x ↦ φ (x_∞) g (x_f)` (`adelePiTensor`), with `φ` a Schwartz function on
-`(ℝ^{r₁} × ℂ^{r₂})^ι`, read on `K_∞^ι` through `InfiniteAdeleRing.continuousAddEquivMixedSpace`,
-and `g` locally constant with compact support on `𝔸_f^ι`. As a set of functions this is the
-inductive limit, over pairs `L₂ ⊆ L₁` of compact open subgroups of `𝔸_f^ι`, of `𝓢(K_∞^ι)` tensored
-with the functions on `L₁ / L₂`, as `adeleSchwartzBruhat` is for one coordinate
-(`adeleSchwartzBruhat_eq_span`).
+Let $`K` be a number field with adeles $`\mathbb{A}_K = K_{\infty} \times \mathbb{A}_f` and let
+$`\iota` be a finite type. This file defines the Schwartz–Bruhat space $`S(\mathbb{A}_K^{\iota})`
+({forward (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat)}`adelePiSchwartzBruhat`) as the
+$`\mathbb{C}`-span of the pure tensors $`x \mapsto \varphi (x_{\infty}) g (x_f)`
+({forward (full := TauCeti.GlobalNumberFields.adelePiTensor)}`adelePiTensor`), with $`\varphi` a
+Schwartz function on $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`, read on
+$`K_{\infty}^{\iota}` through
+{name (full := NumberField.InfiniteAdeleRing.continuousAddEquivMixedSpace)}`InfiniteAdeleRing.continuousAddEquivMixedSpace`,
+and $`g` locally constant with compact support on $`\mathbb{A}_f^{\iota}`. As a set of functions
+this is the inductive limit, over pairs $`L_2 \subseteq L_1` of compact open subgroups of
+$`\mathbb{A}_f^{\iota}`, of $`\mathcal{S}(K_{\infty}^{\iota})` tensored with the functions on
+$`L_1 / L_2`, as {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleSchwartzBruhat` is for one
+coordinate
+({name (full := TauCeti.GlobalNumberFields.adeleSchwartzBruhat_eq_span)}`adeleSchwartzBruhat_eq_span`).
 
-The space is stable under pullback along every `𝔸_K`-linear map `T : 𝔸_K^ι → 𝔸_K^κ` with an
-`𝔸_K`-linear left inverse (`comp_linearMap_mem_adelePiSchwartzBruhat`): since `T` commutes with the
-idempotents `(1, 0)` and `(0, 1)` of `𝔸_K`, it is a product of an injective `ℝ`-linear map of the
-infinite parts and a closed embedding of the finite parts. In particular it is stable under every
-`𝔸_K`-linear automorphism of `𝔸_K^ι` (`comp_linearEquiv_mem_adelePiSchwartzBruhat`), hence under
-`GL_ι(K)`.
+The space is stable under pullback along every $`\mathbb{A}_K`-linear map
+$`T : \mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}` with an $`\mathbb{A}_K`-linear left inverse
+({forward (full := TauCeti.GlobalNumberFields.comp_linearMap_mem_adelePiSchwartzBruhat)}`comp_linearMap_mem_adelePiSchwartzBruhat`):
+since $`T` commutes with the idempotents $`(1, 0)` and $`(0, 1)` of $`\mathbb{A}_K`, it is a product
+of an injective $`\mathbb{R}`-linear map of the infinite parts and a closed embedding of the finite
+parts. In particular it is stable under every $`\mathbb{A}_K`-linear automorphism of
+$`\mathbb{A}_K^{\iota}`
+({forward (full := TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adelePiSchwartzBruhat)}`comp_linearEquiv_mem_adelePiSchwartzBruhat`),
+hence under $`\operatorname{GL}_{\iota}(K)`.
 
-The Fourier transform is `𝓕 f (y) = ∫ ψ (-∑ᵢ xᵢ yᵢ) f (x) dx` (`adelePiFourier`), for the standard
-character `ψ` and the product `dx` of the self-dual measures `adeleSelfDualHaar K`. A test function
-on `𝔸_f^ι` is a finite sum of products `∏ᵢ gᵢ (xᵢ)` of test functions on `𝔸_f`
-(`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`), so
-`S(𝔸_K^ι)` is spanned by the tensors `φ ⊗ ∏ᵢ gᵢ` (`adelePiSchwartzBruhat_induction`). On such a
-tensor the transform is `mixedPiFourier φ ⊗ ∏ᵢ |d_K|^(-1/2) 𝓕_f gᵢ`
-(`adelePiFourier_adelePiTensor_prod`): the finite part factors over the coordinates
-(`integral_fintype_prod_eq_prod`), and the infinite part is the
-transform `mixedPiFourier` of `(ℝ^{r₁} × ℂ^{r₂})^ι` for the trace pairing, from
-`Fourier.Infinite.Pi` (`integral_pi_infiniteAdeleHaar_eq_mixedPiFourier`). Hence:
+The Fourier transform is $`\mathcal{F}(f)(y) = \int \psi\left(-\sum_i x_i y_i\right) f(x)\, dx`
+({forward (full := TauCeti.GlobalNumberFields.adelePiFourier)}`adelePiFourier`), for the standard
+character $`\psi` and the product $`dx` of the self-dual measures
+$`\operatorname{adeleSelfDualHaar}(K)`. A test function on $`\mathbb{A}_f^{\iota}` is a finite sum
+of products $`\prod_i g_i(x_i)` of test functions on $`\mathbb{A}_f`
+({name}`IsDedekindDomain.FiniteAdeleRing.exists_eq_sum_prod_indicator_finiteAdelicIdeal`), so
+$`S(\mathbb{A}_K^{\iota})` is spanned by the tensors $`\varphi \otimes \prod_i g_i`
+({forward (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_induction)}`adelePiSchwartzBruhat_induction`).
+On such a tensor the transform is
+$`\operatorname{mixedPiFourier}(\varphi) \otimes \prod_i |d_K|^{-1/2} \mathcal{F}_f(g_i)`
+({forward (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_prod)}`adelePiFourier_adelePiTensor_prod`):
+the finite part factors over the coordinates
+({name (full := MeasureTheory.integral_fintype_prod_eq_prod)}`integral_fintype_prod_eq_prod`), and
+the infinite part is the transform {forward_lean (ns := TauCeti.GlobalNumberFields)}`mixedPiFourier`
+of $`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` for the trace pairing, from
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Infinite.Pi`
+({name (full := TauCeti.GlobalNumberFields.integral_pi_infiniteAdeleHaar_eq_mixedPiFourier)}`integral_pi_infiniteAdeleHaar_eq_mixedPiFourier`).
+Hence:
 
-* `𝓕` maps `S(𝔸_K^ι)` to itself (`adelePiFourier_mem_adelePiSchwartzBruhat`);
-* `𝓕 (𝓕 f) (x) = f (-x)` for `f ∈ S(𝔸_K^ι)` (`adelePiFourier_adelePiFourier`).
+* $`\mathcal{F}` maps $`S(\mathbb{A}_K^{\iota})` to itself
+  ({forward (full := TauCeti.GlobalNumberFields.adelePiFourier_mem_adelePiSchwartzBruhat)}`adelePiFourier_mem_adelePiSchwartzBruhat`);
+* $`\mathcal{F}(\mathcal{F}(f))(x) = f(-x)` for $`f \in S(\mathbb{A}_K^{\iota})`
+  ({forward (full := TauCeti.GlobalNumberFields.adelePiFourier_adelePiFourier)}`adelePiFourier_adelePiFourier`).
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.adelePiTensor`: the pure tensor `φ ⊗ g` on `𝔸_K^ι`.
-* `TauCeti.GlobalNumberFields.adelePiSchwartzBruhat`: the Schwartz–Bruhat space `S(𝔸_K^ι)`.
-* `TauCeti.GlobalNumberFields.adelePiFourier`: the self-dual Fourier transform on `𝔸_K^ι`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiTensor`: the pure tensor $`\varphi \otimes g` on
+  $`\mathbb{A}_K^{\iota}`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiSchwartzBruhat`: the Schwartz–Bruhat space
+  $`S(\mathbb{A}_K^{\iota})`.
+* {forward}`TauCeti.GlobalNumberFields.adelePiFourier`: the self-dual Fourier transform on
+  $`\mathbb{A}_K^{\iota}`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.mem_adelePiSchwartzBruhat_iff`: the functions in `S(𝔸_K^ι)` are the
-  finite sums of tensors `φ ⊗ ∏ᵢ gᵢ`.
-* `TauCeti.GlobalNumberFields.prod_mem_adelePiSchwartzBruhat`: for `gᵢ ∈ S(𝔸_K)`, the coordinate
-  product `x ↦ ∏ᵢ gᵢ (xᵢ)` lies in `S(𝔸_K^ι)`.
-* `TauCeti.GlobalNumberFields.continuous_of_mem_adelePiSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.integrable_of_mem_adelePiSchwartzBruhat`: functions in `S(𝔸_K^ι)`
-  are continuous and integrable for the product of the self-dual measures.
-* `TauCeti.GlobalNumberFields.comp_linearMap_mem_adelePiSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adelePiSchwartzBruhat`: `S(𝔸_K^κ)` pulls back
-  into `S(𝔸_K^ι)` along `𝔸_K`-linear maps `𝔸_K^ι → 𝔸_K^κ` with a linear left inverse, in particular
-  along `𝔸_K`-linear isomorphisms.
-* `TauCeti.GlobalNumberFields.comp_eval_mem_adelePiSchwartzBruhat_iff`,
-  `TauCeti.GlobalNumberFields.adelePiFourier_comp_eval`: for a single coordinate, `S(𝔸_K^ι)` and
-  its transform are `S(𝔸_K)` and `adeleSelfDualFourier` read at that coordinate.
-* `TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor`,
-  `TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_prod`: the transform acts factorwise.
-* `TauCeti.GlobalNumberFields.adelePiFourier_mem_adelePiSchwartzBruhat`,
-  `TauCeti.GlobalNumberFields.adelePiFourier_adelePiFourier`: the transform preserves `S(𝔸_K^ι)`
-  and `𝓕 (𝓕 f) (x) = f (-x)` there.
+* {forward}`TauCeti.GlobalNumberFields.mem_adelePiSchwartzBruhat_iff`: the functions in
+  $`S(\mathbb{A}_K^{\iota})` are the finite sums of tensors $`\varphi \otimes \prod_i g_i`.
+* {forward}`TauCeti.GlobalNumberFields.prod_mem_adelePiSchwartzBruhat`: for
+  $`g_i \in S(\mathbb{A}_K)`, the coordinate product $`x \mapsto \prod_i g_i(x_i)` lies in
+  $`S(\mathbb{A}_K^{\iota})`.
+* {forward}`TauCeti.GlobalNumberFields.continuous_of_mem_adelePiSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.integrable_of_mem_adelePiSchwartzBruhat`: functions in
+  $`S(\mathbb{A}_K^{\iota})` are continuous and integrable for the product of the self-dual
+  measures.
+* {forward}`TauCeti.GlobalNumberFields.comp_linearMap_mem_adelePiSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.comp_linearEquiv_mem_adelePiSchwartzBruhat`:
+  $`S(\mathbb{A}_K^{\kappa})` pulls back into $`S(\mathbb{A}_K^{\iota})` along
+  $`\mathbb{A}_K`-linear maps $`\mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}` with a linear left
+  inverse, in particular along $`\mathbb{A}_K`-linear isomorphisms.
+* {forward}`TauCeti.GlobalNumberFields.comp_eval_mem_adelePiSchwartzBruhat_iff`,
+  {forward}`TauCeti.GlobalNumberFields.adelePiFourier_comp_eval`: for a single coordinate,
+  $`S(\mathbb{A}_K^{\iota})` and its transform are $`S(\mathbb{A}_K)` and
+  {forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleSelfDualFourier` read at that coordinate.
+* {forward}`TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor`,
+  {forward}`TauCeti.GlobalNumberFields.adelePiFourier_adelePiTensor_prod`: the transform acts
+  factorwise.
+* {forward}`TauCeti.GlobalNumberFields.adelePiFourier_mem_adelePiSchwartzBruhat`,
+  {forward}`TauCeti.GlobalNumberFields.adelePiFourier_adelePiFourier`: the transform preserves
+  $`S(\mathbb{A}_K^{\iota})` and $`\mathcal{F}(\mathcal{F}(f))(x) = f(-x)` there.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §§4.1–4.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §§4.1–4.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -102,13 +132,14 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 K) K
 
 local notation "eMixed" => InfiniteAdeleRing.continuousAddEquivMixedSpace K
 
-/-! ### The space `S(𝔸_K^ι)` -/
+/-! ### The space $`S(\mathbb{A}_K^{\iota})` -/
 
 open scoped Classical in
 variable (K) in
-/-- The pure tensor `φ ⊗ g` of a Schwartz function `φ` on `(ℝ^{r₁} × ℂ^{r₂})^ι` and a function `g`
-on `𝔸_f^ι`: `x ↦ φ (x_∞) g (x_f)`, with `x_∞` read in the mixed space through
-`InfiniteAdeleRing.continuousAddEquivMixedSpace` in each coordinate. -/
+/-- The pure tensor $`\varphi \otimes g` of a Schwartz function {lean}`φ` on
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` and a function {lean}`g` on
+$`\mathbb{A}_f^{\iota}`: $`x \mapsto \varphi (x_{\infty}) g (x_f)`, with $`x_{\infty}` read in the
+mixed space through {name}`InfiniteAdeleRing.continuousAddEquivMixedSpace` in each coordinate. -/
 def adelePiTensor (φ : 𝓢(ι → mixedSpace K, ℂ)) (g : (ι → 𝔸f) → ℂ) : (ι → 𝔸[K]) → ℂ :=
   fun x ↦ φ (fun i ↦ eMixed (x i).1) * g fun i ↦ (x i).2
 
@@ -136,16 +167,17 @@ theorem adelePiTensor_add (φ ψ : 𝓢(ι → mixedSpace K, ℂ)) (g : (ι → 
 
 open scoped Classical in
 variable (K ι) in
-/-- **The Schwartz–Bruhat space `S(𝔸_K^ι)`**: the `ℂ`-span of the pure tensors `φ ⊗ g`, with `φ`
-Schwartz on `(ℝ^{r₁} × ℂ^{r₂})^ι` and `g` locally constant with compact support on `𝔸_f^ι`. It is
-also spanned by the tensors with `g = ∏ᵢ gᵢ` a product in the coordinates
-(`adelePiSchwartzBruhat_induction`). -/
+/-- *The Schwartz–Bruhat space $`S(\mathbb{A}_K^{\iota})`*: the $`\mathbb{C}`-span of the pure
+tensors $`\varphi \otimes g`, with $`\varphi` Schwartz on
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` and $`g` locally constant with compact support
+on $`\mathbb{A}_f^{\iota}`. It is also spanned by the tensors with $`g = \prod_i g_i` a product in
+the coordinates ({forward}`adelePiSchwartzBruhat_induction`). -/
 def adelePiSchwartzBruhat : Submodule ℂ ((ι → 𝔸[K]) → ℂ) :=
   Submodule.span ℂ {f | ∃ (φ : 𝓢(ι → mixedSpace K, ℂ)) (g : (ι → 𝔸f) → ℂ),
     IsLocallyConstant g ∧ HasCompactSupport g ∧ f = adelePiTensor K φ g}
 
 open scoped Classical in
-/-- A pure tensor with a test function on `𝔸_f^ι` is Schwartz–Bruhat. -/
+/-- A pure tensor with a test function on $`\mathbb{A}_f^{\iota}` is Schwartz–Bruhat. -/
 theorem adelePiTensor_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpace K, ℂ))
     {g : (ι → 𝔸f) → ℂ} (hg : IsLocallyConstant g) (hgc : HasCompactSupport g) :
     adelePiTensor K φ g ∈ adelePiSchwartzBruhat K ι := by
@@ -153,7 +185,7 @@ theorem adelePiTensor_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpace K, 
   exact Submodule.subset_span ⟨φ, g, hg, hgc, rfl⟩
 
 open scoped Classical in
-/-- A pure tensor with a product of test functions on `𝔸_f` is Schwartz–Bruhat. -/
+/-- A pure tensor with a product of test functions on $`\mathbb{A}_f` is Schwartz–Bruhat. -/
 theorem adelePiTensor_prod_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpace K, ℂ))
     {g : ι → 𝔸f → ℂ} (hg : ∀ i, IsLocallyConstant (g i)) (hgc : ∀ i, HasCompactSupport (g i)) :
     adelePiTensor K φ (fun b ↦ ∏ i, g i (b i)) ∈ adelePiSchwartzBruhat K ι :=
@@ -162,9 +194,9 @@ theorem adelePiTensor_prod_mem_adelePiSchwartzBruhat (φ : 𝓢(ι → mixedSpac
     (.fintype_prod hgc)
 
 open scoped Classical in
-/-- **Induction on `S(𝔸_K^ι)` over products.** A property of Schwartz–Bruhat functions holds for
-all of them if it holds for the tensors `φ ⊗ ∏ᵢ gᵢ` with test functions `gᵢ` on `𝔸_f`, and is
-stable under `0`, sums and scalar multiples. -/
+/-- *Induction on $`S(\mathbb{A}_K^{\iota})` over products.* A property of Schwartz–Bruhat functions
+holds for all of them if it holds for the tensors $`\varphi \otimes \prod_i g_i` with test functions
+$`g_i` on $`\mathbb{A}_f`, and is stable under $`0`, sums and scalar multiples. -/
 @[elab_as_elim]
 theorem adelePiSchwartzBruhat_induction
     {motive : (f : (ι → 𝔸[K]) → ℂ) → f ∈ adelePiSchwartzBruhat K ι → Prop}
@@ -214,9 +246,10 @@ theorem adelePiSchwartzBruhat_induction
     exact ⟨_, smul c f hf hFf⟩
 
 open scoped Classical in
-/-- **Membership in `S(𝔸_K^ι)` by finite tensor expansions**: `f ∈ S(𝔸_K^ι)` exactly when `f` is
-a finite sum `∑ⱼ φⱼ ⊗ ∏ᵢ gⱼᵢ` of tensors with test functions `gⱼᵢ` on `𝔸_f`. Scalar coefficients
-are absorbed into the Schwartz factors `φⱼ`. -/
+/-- *Membership in $`S(\mathbb{A}_K^{\iota})` by finite tensor expansions*:
+$`f \in S(\mathbb{A}_K^{\iota})` exactly when {lean}`f` is a finite sum
+$`\sum_j \varphi_j \otimes \prod_i g_{ji}` of tensors with test functions $`g_{ji}` on
+$`\mathbb{A}_f`. Scalar coefficients are absorbed into the Schwartz factors $`\varphi_j`. -/
 theorem mem_adelePiSchwartzBruhat_iff {f : (ι → 𝔸[K]) → ℂ} :
     f ∈ adelePiSchwartzBruhat K ι ↔ ∃ (n : ℕ) (φ : Fin n → 𝓢(ι → mixedSpace K, ℂ))
       (g : Fin n → ι → 𝔸f → ℂ), (∀ j i, IsLocallyConstant (g j i)) ∧
@@ -242,8 +275,8 @@ theorem mem_adelePiSchwartzBruhat_iff {f : (ι → 𝔸[K]) → ℂ} :
     exact sum_mem fun j _ ↦ adelePiTensor_prod_mem_adelePiSchwartzBruhat (φ j) (hg j) (hgc j)
 
 open scoped Classical in
-/-- **Coordinate products of Schwartz–Bruhat functions**: for `gᵢ ∈ S(𝔸_K)`, the function
-`x ↦ ∏ᵢ gᵢ (xᵢ)` lies in `S(𝔸_K^ι)`. -/
+/-- *Coordinate products of Schwartz–Bruhat functions*: for $`g_i \in S(\mathbb{A}_K)`, the function
+$`x \mapsto \prod_i g_i(x_i)` lies in $`S(\mathbb{A}_K^{\iota})`. -/
 theorem prod_mem_adelePiSchwartzBruhat {g : ι → 𝔸[K] → ℂ}
     (hg : ∀ i, g i ∈ adeleSchwartzBruhat K) :
     (fun x : ι → 𝔸[K] ↦ ∏ i, g i (x i)) ∈ adelePiSchwartzBruhat K ι := by
@@ -260,7 +293,7 @@ theorem prod_mem_adelePiSchwartzBruhat {g : ι → 𝔸[K] → ℂ}
     fun i ↦ hhc i (σ i)
 
 open scoped Classical in
-/-- Schwartz–Bruhat functions on `𝔸_K^ι` are continuous. -/
+/-- Schwartz–Bruhat functions on $`\mathbb{A}_K^{\iota}` are continuous. -/
 theorem continuous_of_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) : Continuous f := by
   rw [adelePiSchwartzBruhat] at hf
@@ -275,14 +308,15 @@ theorem continuous_of_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
   | add f g _ _ hf hg => exact hf.add hg
   | smul c f _ hf => exact hf.const_smul c
 
-/-! ### Pullback along `𝔸_K`-linear split injections -/
+/-! ### Pullback along $`\mathbb{A}_K`-linear split injections -/
 
-/-- The point of `𝔸_K^ι` with infinite components `u`, read through the mixed space, and finite
-components `0`. -/
+/-- The point of $`\mathbb{A}_K^{\iota}` with infinite components {lean}`u`, read through the mixed
+space, and finite components $`0`. -/
 private def infLift (u : ι → mixedSpace K) : ι → 𝔸[K] :=
   fun i ↦ ((((eMixed).symm (u i) : InfiniteAdeleRing K), (0 : 𝔸f)) : InfiniteAdeleRing K × 𝔸f)
 
-/-- The point of `𝔸_K^ι` with infinite components `0` and finite components `v`. -/
+/-- The point of $`\mathbb{A}_K^{\iota}` with infinite components $`0` and finite components
+{lean}`v`. -/
 private def finLift (v : ι → 𝔸f) : ι → 𝔸[K] :=
   fun i ↦ (((0 : InfiniteAdeleRing K), v i) : InfiniteAdeleRing K × 𝔸f)
 
@@ -297,14 +331,16 @@ private theorem infLift_add (u v : ι → mixedSpace K) : infLift (u + v) = infL
     simp only [infLift, Pi.add_apply, AdeleRing.fst_add, AdeleRing.snd_add, map_add, add_zero]
 
 omit [Fintype ι] in
-/-- `infLift` is continuous; `𝔸[K]` carries the product topology of `K_∞ × 𝔸_f`. -/
+/-- {name}`infLift` is continuous; $`\mathbb{A}[K]` carries the product topology of
+$`K_{\infty} \times \mathbb{A}_f`. -/
 private theorem continuous_infLift : Continuous (infLift (K := K) (ι := ι)) := by
   unfold infLift
   exact continuous_pi fun i ↦
     ((eMixed).symm.continuous.comp (continuous_apply i)).prodMk continuous_const
 
 omit [Fintype ι] in
-/-- `finLift` is continuous; `𝔸[K]` carries the product topology of `K_∞ × 𝔸_f`. -/
+/-- {name}`finLift` is continuous; $`\mathbb{A}[K]` carries the product topology of
+$`K_{\infty} \times \mathbb{A}_f`. -/
 private theorem continuous_finLift : Continuous (finLift (K := K) (ι := ι)) := by
   unfold finLift
   exact continuous_pi fun i ↦ continuous_const.prodMk (continuous_apply i)
@@ -317,8 +353,8 @@ private theorem infLift_add_finLift (x : ι → 𝔸[K]) :
   exact (add_zero _).trans ((eMixed).symm_apply_apply _)
 
 omit [Fintype ι] [Fintype κ] in
-/-- An `𝔸_K`-linear map does not mix the infinite and the finite components: the infinite
-components of `T x` only depend on those of `x`. -/
+/-- An $`\mathbb{A}_K`-linear map does not mix the infinite and the finite components: the infinite
+components of {lean}`T x` only depend on those of {lean}`x`. -/
 private theorem fst_apply_eq (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K])) (x : ι → 𝔸[K]) (k : κ) :
     (T x k).1 = (T (infLift fun i ↦ eMixed (x i).1) k).1 := by
   let e : 𝔸[K] := (((0 : InfiniteAdeleRing K), (1 : 𝔸f)) : InfiniteAdeleRing K × 𝔸f)
@@ -332,8 +368,8 @@ private theorem fst_apply_eq (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[
   rw [map_add, Pi.add_apply, AdeleRing.fst_add, h0, add_zero]
 
 omit [Fintype ι] [Fintype κ] in
-/-- An `𝔸_K`-linear map does not mix the infinite and the finite components: the finite
-components of `T x` only depend on those of `x`. -/
+/-- An $`\mathbb{A}_K`-linear map does not mix the infinite and the finite components: the finite
+components of {lean}`T x` only depend on those of {lean}`x`. -/
 private theorem snd_apply_eq (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K])) (x : ι → 𝔸[K]) (k : κ) :
     (T x k).2 = (T (finLift fun i ↦ (x i).2) k).2 := by
   let e : 𝔸[K] := (((1 : InfiniteAdeleRing K), (0 : 𝔸f)) : InfiniteAdeleRing K × 𝔸f)
@@ -346,7 +382,8 @@ private theorem snd_apply_eq (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[
   conv_lhs => rw [← infLift_add_finLift x]
   rw [map_add, Pi.add_apply, AdeleRing.snd_add, h0, zero_add]
 
-/-- The infinite part of an `𝔸_K`-linear map `𝔸_K^ι → 𝔸_K^κ`, read in the mixed space. -/
+/-- The infinite part of an $`\mathbb{A}_K`-linear map
+$`\mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}`, read in the mixed space. -/
 private def infPart (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K])) :
     (ι → mixedSpace K) →+ (κ → mixedSpace K) where
   toFun u k := eMixed (T (infLift u) k).1
@@ -382,8 +419,9 @@ private theorem infPart_infPart {L : (κ → 𝔸[K]) →ₗ[𝔸[K]] (ι → �
   conv_lhs => rw [← hu, infPart_apply, infPart_apply]
   simpa [hLT _] using hu
 
-/-- The infinite part of an `𝔸_K`-linear map `𝔸_K^ι → 𝔸_K^κ`, as a continuous real linear map of
-the mixed spaces. -/
+/-- The infinite part of an $`\mathbb{A}_K`-linear map
+$`\mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}`, as a continuous real linear map of the mixed
+spaces. -/
 private def infCLM (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K])) :
     (ι → mixedSpace K) →L[ℝ] (κ → mixedSpace K) :=
   (infPart T).toRealLinearMap (continuous_infPart _)
@@ -393,7 +431,8 @@ private theorem infCLM_apply (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[
     infCLM T (fun i ↦ eMixed (x i).1) = fun k ↦ eMixed (T x k).1 :=
   infPart_apply T x
 
-/-- The finite part of an `𝔸_K`-linear map `𝔸_K^ι → 𝔸_K^κ`. -/
+/-- The finite part of an $`\mathbb{A}_K`-linear map
+$`\mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}`. -/
 private def finPart (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K])) (v : ι → 𝔸f) : κ → 𝔸f :=
   fun k ↦ (T (finLift v) k).2
 
@@ -420,12 +459,13 @@ private theorem finPart_finPart {L : (κ → 𝔸[K]) →ₗ[𝔸[K]] (ι → �
   simp [hLT _, finLift]
 
 open scoped Classical in
-/-- **`S(𝔸_K^ι)` is stable under pullback along split injections**: for `𝔸_K`-linear maps
-`T : 𝔸_K^ι → 𝔸_K^κ` and `L : 𝔸_K^κ → 𝔸_K^ι` with `L ∘ T = id` and `f ∈ S(𝔸_K^κ)`,
-`f ∘ T ∈ S(𝔸_K^ι)`. The left inverse cannot be dropped: multiplication by the adele with
-component `p` at every finite place above the rational prime `p` and `1` at the infinite places is
-injective, but its finite part pulls the indicator of the integral finite adeles back to a function
-without compact support. -/
+/-- *$`S(\mathbb{A}_K^{\iota})` is stable under pullback along split injections*: for
+$`\mathbb{A}_K`-linear maps $`T : \mathbb{A}_K^{\iota} \to \mathbb{A}_K^{\kappa}` and
+$`L : \mathbb{A}_K^{\kappa} \to \mathbb{A}_K^{\iota}` with $`L \circ T = id` and
+$`f \in S(\mathbb{A}_K^{\kappa})`, $`f \circ T \in S(\mathbb{A}_K^{\iota})`. The left inverse cannot
+be dropped: multiplication by the adele with component $`p` at every finite place above the rational
+prime $`p` and $`1` at the infinite places is injective, but its finite part pulls the indicator of
+the integral finite adeles back to a function without compact support. -/
 theorem comp_linearMap_mem_adelePiSchwartzBruhat (T : (ι → 𝔸[K]) →ₗ[𝔸[K]] (κ → 𝔸[K]))
     (L : (κ → 𝔸[K]) →ₗ[𝔸[K]] (ι → 𝔸[K])) (hLT : LeftInverse L T)
     {f : (κ → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K κ) :
@@ -448,20 +488,23 @@ theorem comp_linearMap_mem_adelePiSchwartzBruhat (T : (ι → 𝔸[K]) →ₗ[�
   | add f g _ _ hf hg => exact add_mem hf hg
   | smul c f _ hf => exact Submodule.smul_mem _ c hf
 
-/-- **`S(𝔸_K^ι)` is stable under `𝔸_K`-linear isomorphisms**: for `T : 𝔸_K^ι ≃ 𝔸_K^κ` and
-`f ∈ S(𝔸_K^κ)`, `f ∘ T ∈ S(𝔸_K^ι)`. This is `comp_linearMap_mem_adelePiSchwartzBruhat` with the
-left inverse `T⁻¹`. In particular `S(𝔸_K^ι)` is stable under `GL_ι(K)`. -/
+/-- *$`S(\mathbb{A}_K^{\iota})` is stable under $`\mathbb{A}_K`-linear isomorphisms*: for
+$`T : \mathbb{A}_K^{\iota} \simeq \mathbb{A}_K^{\kappa}` and $`f \in S(\mathbb{A}_K^{\kappa})`,
+$`f \circ T \in S(\mathbb{A}_K^{\iota})`. This is {name}`comp_linearMap_mem_adelePiSchwartzBruhat`
+with the left inverse $`T^{-1}`. In particular $`S(\mathbb{A}_K^{\iota})` is stable under
+$`\operatorname{GL}_{\iota}(K)`. -/
 theorem comp_linearEquiv_mem_adelePiSchwartzBruhat (T : (ι → 𝔸[K]) ≃ₗ[𝔸[K]] (κ → 𝔸[K]))
     {f : (κ → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K κ) :
     f ∘ T ∈ adelePiSchwartzBruhat K ι :=
   comp_linearMap_mem_adelePiSchwartzBruhat T.toLinearMap T.symm.toLinearMap T.symm_apply_apply hf
 
-/-! ### The transform on `𝔸_K^ι` -/
+/-! ### The transform on $`\mathbb{A}_K^{\iota}` -/
 
 variable (K ι) in
-/-- **The self-dual Fourier transform on `𝔸_K^ι`**: `𝓕 f (y) = ∫ ψ (-∑ᵢ xᵢ yᵢ) f (x) dx`, for the
-standard character `ψ` and the product `dx` of the self-dual measures `adeleSelfDualHaar K` of the
-coordinates. It is `VectorFourier.fourierIntegral` for the dot product. -/
+/-- *The self-dual Fourier transform on $`\mathbb{A}_K^{\iota}`*:
+$`\mathcal{F}(f)(y) = \int \psi\left(-\sum_i x_i y_i\right) f(x)\, dx`, for the standard character
+$`\psi` and the product $`dx` of the self-dual measures {lean}`adeleSelfDualHaar K` of the
+coordinates. It is {name}`VectorFourier.fourierIntegral` for the dot product. -/
 def adelePiFourier (f : (ι → 𝔸[K]) → ℂ) : (ι → 𝔸[K]) → ℂ :=
   VectorFourier.fourierIntegral (adeleAddChar K) (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K)
     (dotProductBilin 𝔸[K] 𝔸[K]) f
@@ -471,8 +514,9 @@ theorem adelePiFourier_apply (f : (ι → 𝔸[K]) → ℂ) (y : ι → 𝔸[K])
       ∫ x, adeleAddChar K (-∑ i, x i * y i) • f x ∂Measure.pi fun _ : ι ↦ adeleSelfDualHaar K := by
   simp only [adelePiFourier, VectorFourier.fourierIntegral, dotProductBilin_apply_apply, dotProduct]
 
-/-- **The integrand of `adelePiFourier` is integrable**: for integrable `F` on `𝔸_K^ι` and
-`w : 𝔸_K^ι`, the function `x ↦ ψ (-∑ᵢ xᵢ wᵢ) F x` is integrable. -/
+/-- *The integrand of {name}`adelePiFourier` is integrable*: for integrable {lean}`F` on
+$`\mathbb{A}_K^{\iota}` and $`w : \mathbb{A}_K^{\iota}`, the function
+$`x \mapsto \psi\left(-\sum_i x_i w_i\right) F(x)` is integrable. -/
 theorem integrable_adeleAddChar_smul_of_integrable {F : (ι → 𝔸[K]) → ℂ}
     (hF : Integrable F (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K)) (w : ι → 𝔸[K]) :
     Integrable (fun x ↦ adeleAddChar K (-∑ i, x i * w i) • F x)
@@ -483,7 +527,7 @@ theorem integrable_adeleAddChar_smul_of_integrable {F : (ι → 𝔸[K]) → ℂ
   · simp only [dotProductBilin_apply_apply, dotProduct]
     fun_prop
 
-/-- The transform on `𝔸_K^ι` is additive on integrable functions. -/
+/-- The transform on $`\mathbb{A}_K^{\iota}` is additive on integrable functions. -/
 theorem adelePiFourier_add {f g : (ι → 𝔸[K]) → ℂ}
     (hf : Integrable f (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K))
     (hg : Integrable g (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K)) :
@@ -492,18 +536,19 @@ theorem adelePiFourier_add {f g : (ι → 𝔸[K]) → ℂ}
   simp only [dotProductBilin_apply_apply, dotProduct]
   fun_prop
 
-/-- The transform on `𝔸_K^ι` is `ℂ`-homogeneous. -/
+/-- The transform on $`\mathbb{A}_K^{\iota}` is $`\mathbb{C}`-homogeneous. -/
 theorem adelePiFourier_smul (c : ℂ) (f : (ι → 𝔸[K]) → ℂ) :
     adelePiFourier K ι (c • f) = c • adelePiFourier K ι f :=
   VectorFourier.fourierIntegral_const_smul _ _ _ _ c
 
-/-- The transform on `𝔸_K^ι` of zero is zero. -/
+/-- The transform on $`\mathbb{A}_K^{\iota}` of zero is zero. -/
 @[simp]
 theorem adelePiFourier_zero : adelePiFourier K ι 0 = 0 := by
   simpa using adelePiFourier_smul (K := K) (ι := ι) 0 0
 
-/-- Splitting `𝔸_K^ι` into `K_∞^ι × 𝔸_f^ι` carries the product of the self-dual measures to the
-product of the measures `μ_∞` times the product of the finite self-dual measures. -/
+/-- Splitting $`\mathbb{A}_K^{\iota}` into $`K_{\infty}^{\iota} \times \mathbb{A}_f^{\iota}` carries
+the product of the self-dual measures to the product of the measures $`\mu_{\infty}` times the
+product of the finite self-dual measures. -/
 private theorem measurePreserving_arrowProdEquivProdArrow_adele :
     MeasurePreserving (MeasurableEquiv.arrowProdEquivProdArrow (InfiniteAdeleRing K) 𝔸f ι)
       (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K)
@@ -512,7 +557,8 @@ private theorem measurePreserving_arrowProdEquivProdArrow_adele :
   simp_rw [adeleSelfDualHaar_def]
   exact measurePreserving_arrowProdEquivProdArrow _ _ _ _ _
 
-/-- The infinite and finite parts of the character `ψ (-∑ᵢ xᵢ yᵢ)` of `𝔸_K^ι`. -/
+/-- The infinite and finite parts of the character $`\psi\left(-\sum_i x_i y_i\right)` of
+$`\mathbb{A}_K^{\iota}`. -/
 private theorem adeleAddChar_neg_sum_mul (x y : ι → 𝔸[K]) :
     adeleAddChar K (-∑ i, x i * y i) =
       (∏ i, infiniteAdeleAddChar K (-((x i).1 * (y i).1))) *
@@ -523,10 +569,12 @@ private theorem adeleAddChar_neg_sum_mul (x y : ι → 𝔸[K]) :
     AdeleRing.snd_mul]
 
 open scoped Classical in
-/-- **The transform of a pure tensor on `𝔸_K^ι`**: the transform of `φ ⊗ g` is
-`mixedPiFourier K ι φ ⊗ 𝓕_f g`, where `𝓕_f g (z) = ∫ ψ_f (-∑ᵢ bᵢ zᵢ) g (b) db` is the transform on
-`𝔸_f^ι` for the standard character `ψ_f`, the dot product and the product `db` of the finite
-self-dual measures. No hypothesis on `g` is needed. -/
+/-- *The transform of a pure tensor on $`\mathbb{A}_K^{\iota}`*: the transform of
+$`\varphi \otimes g` is
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \mathcal{F}_f(g)`, where
+$`\mathcal{F}_f(g)(z) = \int \psi_f\left(-\sum_i b_i z_i\right) g(b)\, db` is the transform on
+$`\mathbb{A}_f^{\iota}` for the standard character $`\psi_f`, the dot product and the product $`db`
+of the finite self-dual measures. No hypothesis on {lean}`g` is needed. -/
 theorem adelePiFourier_adelePiTensor (φ : 𝓢(ι → mixedSpace K, ℂ)) (g : (ι → 𝔸f) → ℂ) :
     adelePiFourier K ι (adelePiTensor K φ g) =
       adelePiTensor K (mixedPiFourier K ι φ)
@@ -558,8 +606,10 @@ theorem adelePiFourier_adelePiTensor (φ : 𝓢(ι → mixedSpace K, ℂ)) (g : 
           AddChar.map_sum_eq_prod]
 
 open scoped Classical in
-/-- **The transform on `𝔸_K^ι` acts factorwise**: the transform of `φ ⊗ ∏ᵢ gᵢ` is
-`mixedPiFourier K ι φ ⊗ ∏ᵢ |d_K|^(-1/2) 𝓕_f gᵢ`. No hypothesis on the `gᵢ` is needed. -/
+/-- *The transform on $`\mathbb{A}_K^{\iota}` acts factorwise*: the transform of
+$`\varphi \otimes \prod_i g_i` is
+$`\operatorname{mixedPiFourier}(K, \iota, \varphi) \otimes \prod_i |d_K|^{-1/2} \mathcal{F}_f(g_i)`.
+No hypothesis on the $`g_i` is needed. -/
 theorem adelePiFourier_adelePiTensor_prod (φ : 𝓢(ι → mixedSpace K, ℂ)) (g : ι → 𝔸f → ℂ) :
     adelePiFourier K ι (adelePiTensor K φ fun b ↦ ∏ i, g i (b i)) =
       adelePiTensor K (mixedPiFourier K ι φ) fun b ↦
@@ -573,8 +623,8 @@ theorem adelePiFourier_adelePiTensor_prod (φ : 𝓢(ι → mixedSpace K, ℂ)) 
   simp only [← smul_eq_mul (a := ((_ : Circle) : ℂ)), ← Circle.smul_def,
     integral_finiteAdeleSelfDualHaar_eq_mul_finiteAdeleFourier]
 
-/-- Schwartz–Bruhat functions on `𝔸_K^ι` are integrable for the product of the self-dual
-measures. -/
+/-- Schwartz–Bruhat functions on $`\mathbb{A}_K^{\iota}` are integrable for the product of the
+self-dual measures. -/
 theorem integrable_of_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) :
     Integrable f (Measure.pi fun _ : ι ↦ adeleSelfDualHaar K) := by
@@ -593,14 +643,15 @@ theorem integrable_of_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
   | add f g _ _ hf hg => exact hf.add hg
   | smul c f _ hf => exact hf.smul c
 
-/-- The coefficient `|d_K|^(-1/2) 𝓕_f g` of the transform of a tensor is a test function. -/
+/-- The coefficient $`|d_K|^{-1/2} \mathcal{F}_f g` of the transform of a tensor is a test function.
+-/
 private theorem isLocallyConstant_smul_finiteAdeleFourier {g : 𝔸f → ℂ}
     (hgc : HasCompactSupport g) :
     IsLocallyConstant fun z ↦ (((√|(discr K : ℝ)|)⁻¹ : ℝ) : ℂ) * finiteAdeleFourier K g z :=
   (IsLocallyConstant.const _).mul (isLocallyConstant_finiteAdeleFourier hgc)
 
 open scoped Classical in
-/-- **The transform preserves `S(𝔸_K^ι)`.** -/
+/-- *The transform preserves $`S(\mathbb{A}_K^{\iota})`.* -/
 theorem adelePiFourier_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
     (hf : f ∈ adelePiSchwartzBruhat K ι) : adelePiFourier K ι f ∈ adelePiSchwartzBruhat K ι := by
   induction hf using adelePiSchwartzBruhat_induction with
@@ -619,7 +670,8 @@ theorem adelePiFourier_mem_adelePiSchwartzBruhat {f : (ι → 𝔸[K]) → ℂ}
     exact Submodule.smul_mem _ c hFf
 
 open scoped Classical in
-/-- **Fourier inversion on `S(𝔸_K^ι)`**: `𝓕 (𝓕 f) (x) = f (-x)` for the self-dual transform. -/
+/-- *Fourier inversion on $`S(\mathbb{A}_K^{\iota})`*: $`\mathcal{F}(\mathcal{F}(f))(x) = f(-x)` for
+the self-dual transform. -/
 theorem adelePiFourier_adelePiFourier {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K ι)
     (x : ι → 𝔸[K]) : adelePiFourier K ι (adelePiFourier K ι f) x = f (-x) := by
   induction hf using adelePiSchwartzBruhat_induction generalizing x with
@@ -644,8 +696,8 @@ theorem adelePiFourier_adelePiFourier {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈
 /-! ### A single coordinate -/
 
 open scoped Classical in
-/-- **`S(𝔸_K^ι)` for a single coordinate**: for `ι` with one element, `f` read at that coordinate
-lies in `S(𝔸_K^ι)` exactly when `f ∈ S(𝔸_K)`. -/
+/-- *$`S(\mathbb{A}_K^{\iota})` for a single coordinate*: for {lean}`ι` with one element, {lean}`f`
+read at that coordinate lies in $`S(\mathbb{A}_K^{\iota})` exactly when $`f \in S(\mathbb{A}_K)`. -/
 theorem comp_eval_mem_adelePiSchwartzBruhat_iff [Unique ι] {f : 𝔸[K] → ℂ} :
     (fun x : ι → 𝔸[K] ↦ f (x default)) ∈ adelePiSchwartzBruhat K ι ↔
       f ∈ adeleSchwartzBruhat K := by
@@ -681,9 +733,10 @@ theorem comp_eval_mem_adelePiSchwartzBruhat_iff [Unique ι] {f : 𝔸[K] → ℂ
     | add f g _ _ hf hg => exact add_mem hf hg
     | smul c f _ hf => exact Submodule.smul_mem _ c hf
 
-/-- **The transform on `𝔸_K^ι` for a single coordinate**: for `ι` with one element, the transform
-of `f` read at that coordinate is the self-dual transform `adeleSelfDualFourier` of `f` read at
-that coordinate. No hypothesis on `f` is needed. -/
+/-- *The transform on $`\mathbb{A}_K^{\iota}` for a single coordinate*: for {lean}`ι` with one
+element, the transform of {lean}`f` read at that coordinate is the self-dual transform
+{name}`adeleSelfDualFourier` of {lean}`f` read at that coordinate. No hypothesis on {lean}`f` is
+needed. -/
 theorem adelePiFourier_comp_eval [Unique ι] (f : 𝔸[K] → ℂ) (y : ι → 𝔸[K]) :
     adelePiFourier K ι (fun x ↦ f (x default)) y = adeleSelfDualFourier K f (y default) := by
   rw [adelePiFourier_apply, adeleSelfDualFourier_apply,

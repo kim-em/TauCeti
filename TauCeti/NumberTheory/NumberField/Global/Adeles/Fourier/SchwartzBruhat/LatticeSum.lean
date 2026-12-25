@@ -14,40 +14,52 @@ import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.IdealLattice
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CompletedIdeal
 import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.FractionalIdeal
 import TauCeti.Topology.Algebra.InfiniteSum.PiProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Summable majorants of lattice sums on `𝔸_K^ι`
+# Summable majorants of lattice sums on $`\mathbb{A}_K^{\iota}`
 
-Let `K` be a number field with adeles `𝔸 = K_∞ × 𝔸_f` and let `ι` be a finite type. For
-`f ∈ S(𝔸^ι)` (`adelePiSchwartzBruhat`), a family `T p` of `𝔸`-linear automorphisms of `𝔸^ι` whose
-inverses vary continuously in `p`, and a compact set `S` of pairs `(p, x)`, this file gives a
-summable majorant on `K^ι` for `‖f (T p (x + γ))‖`, uniform in `(p, x) ∈ S`
-(`exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`). It is the common input of the
-uniform convergence of lattice sums on `𝔸_K`, with ideles acting by scalars
-(`exists_summable_forall_norm_comp_mul_add_algebraMap_le`, the case `ι = Unit`), and on adelic
-vector spaces `V_𝔸 = 𝔸 ⊗[K] V`, read in the coordinates of a basis
-(`exists_summable_forall_norm_comp_linearEquiv_add_one_tmul_le`).
+Let $`K` be a number field with adeles $`\mathbb{A} = K_{\infty} \times \mathbb{A}_f` and let
+$`\iota` be a finite type. For $`f \in S(\mathbb{A}^{\iota})`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adelePiSchwartzBruhat`), a family $`T(p)` of
+$`\mathbb{A}`-linear automorphisms of $`\mathbb{A}^{\iota}` whose inverses vary continuously in
+$`p`, and a compact set $`S` of pairs $`(p, x)`, this file gives a summable majorant on $`K^{\iota}`
+for $`\|f (T p (x + \gamma))\|`, uniform in $`(p, x) \in S`
+({forward (full := TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le)}`exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`).
+It is the common input of the uniform convergence of lattice sums on $`\mathbb{A}_K`, with ideles
+acting by scalars
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.Theta.Basic")}`TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_mul_add_algebraMap_le`,
+the case {forward_lean}`ι = Unit`), and on adelic vector spaces
+$`V_{\mathbb{A}} = \mathbb{A} \otimes_{K} V`, read in the coordinates of a basis
+({name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.AdeleTensor.UniformConvergence")}`TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_linearEquiv_add_one_tmul_le`).
 
-By `adelePiSchwartzBruhat_induction` it suffices to treat a tensor `φ ⊗ ∏ᵢ gᵢ` with `φ` Schwartz on
-`(ℝ^{r₁} × ℂ^{r₂})^ι` and `gᵢ` test functions on `𝔸_f`. Write `x + γ = T⁻¹ z` with
-`z = T (x + γ)` and expand `T⁻¹` in its matrix coefficients, which depend continuously on the
-parameter. At the finite places `z_f` lies in the compact support of `∏ᵢ gᵢ`, so the coordinates of
-`γ ∈ K^ι` lie in one fractional ideal `I` for all parameters in the compact set. At the infinite
-places the coefficients are bounded, so `1 + ‖σ γᵢ‖ ≤ A (1 + ‖z_∞‖)`, and the decay of `φ` bounds
-the term by `C ∏ᵢ (1 + ‖σ γᵢ‖)^(-k)` on `I^ι`, which is summable for `k > [K : ℚ]`
-(`NumberField.mixedEmbedding.summable_indicator_one_add_norm_pow_inv`,
-`Summable.prod_pi_of_nonneg`).
+By
+{name (full := TauCeti.GlobalNumberFields.adelePiSchwartzBruhat_induction)}`adelePiSchwartzBruhat_induction`
+it suffices to treat a tensor $`\varphi \otimes \prod_i g_i` with $`\varphi` Schwartz on
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}` and $`g_i` test functions on $`\mathbb{A}_f`.
+Write $`x + \gamma = T^{-1} z` with $`z = T (x + \gamma)` and expand $`T^{-1}` in its matrix
+coefficients, which depend continuously on the parameter. At the finite places $`z_f` lies in the
+compact support of $`\prod_i g_i`, so the coordinates of $`\gamma \in K^{\iota}` lie in one
+fractional ideal $`I` for all parameters in the compact set. At the infinite places the coefficients
+are bounded, so $`1 + \|\sigma \gamma_i\| \le A (1 + \|z_{\infty}\|)`, and the decay of $`\varphi`
+bounds the term by $`C \prod_i (1 + \|\sigma \gamma_i\|)^{-k}` on $`I^{\iota}`, which is summable
+for $`k > [K : \mathbb{Q}]`
+({name}`NumberField.mixedEmbedding.summable_indicator_one_add_norm_pow_inv`,
+{name}`Summable.prod_pi_of_nonneg`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`:
-  a summable majorant for `‖f (T p (x + γ))‖` over `γ ∈ K^ι`, uniform on compact sets.
+* {forward}`TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`:
+  a summable majorant for $`\|f (T p (x + \gamma))\|` over $`\gamma \in K^{\iota}`, uniform on
+  compact sets.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -68,9 +80,10 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 K) K
 local notation "eMixed" => InfiniteAdeleRing.continuousAddEquivMixedSpace K
 
 omit [Fintype ι] in
-/-- For a family `T` of automorphisms of `𝔸^ι` whose inverses vary continuously, a compact set `S`
-of pairs `(p, x)` and compact sets `Cⱼ ⊆ 𝔸_f`, the `γ ∈ K^ι` with `(T p (x + γ))ⱼ` in `Cⱼ` at the
-finite places for all `j` have all their coordinates in one fractional ideal. -/
+/-- For a family {lean}`T` of automorphisms of $`\mathbb{A}^{\iota}` whose inverses vary
+continuously, a compact set {lean}`S` of pairs $`(p, x)` and compact sets
+$`C_j \subseteq \mathbb{A}_f`, the $`\gamma \in K^{\iota}` with $`(T p (x + \gamma))_j` in $`C_j` at
+the finite places for all $`j` have all their coordinates in one fractional ideal. -/
 private theorem exists_forall_mem_fractionalIdeal [Finite ι]
     (T : X → (ι → 𝔸[K]) ≃ₗ[𝔸[K]] (ι → 𝔸[K]))
     (hT : ∀ y, Continuous fun p ↦ (T p).symm y) {S : Set (X × (ι → 𝔸[K]))} (hS : IsCompact S)
@@ -98,9 +111,11 @@ private theorem exists_forall_mem_fractionalIdeal [Finite ι]
     AdeleRing.algebraMap_snd_def, add_sub_cancel_left]
 
 open scoped Classical in
-/-- For a family `T` of automorphisms of `𝔸^ι` whose inverses vary continuously and a compact set
-`S` of pairs `(p, x)`, there is `A ≥ 1` with `1 + ‖σ γᵢ‖ ≤ A (1 + ‖(T p (x + γ))_∞‖)` for all
-`(p, x) ∈ S`, `γ ∈ K^ι` and `i`, the infinite part read in `(ℝ^{r₁} × ℂ^{r₂})^ι`. -/
+/-- For a family {lean}`T` of automorphisms of $`\mathbb{A}^{\iota}` whose inverses vary
+continuously and a compact set {lean}`S` of pairs $`(p, x)`, there is $`A \ge 1` with
+$`1 + \|\sigma \gamma_i\| \le A (1 + \|(T p (x + \gamma))_{\infty}\|)` for all $`(p, x) \in S`,
+$`\gamma \in K^{\iota}` and $`i`, the infinite part read in
+$`(\mathbb{R}^{r_1} \times \mathbb{C}^{r_2})^{\iota}`. -/
 private theorem exists_one_add_norm_le (T : X → (ι → 𝔸[K]) ≃ₗ[𝔸[K]] (ι → 𝔸[K]))
     (hT : ∀ y, Continuous fun p ↦ (T p).symm y) {S : Set (X × (ι → 𝔸[K]))} (hS : IsCompact S) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ p ∈ S, ∀ γ : ι → K, ∀ i : ι,
@@ -147,8 +162,8 @@ private theorem exists_one_add_norm_le (T : X → (ι → 𝔸[K]) ≃ₗ[𝔸[K
     mul_nonneg (le_max_right M 0) (norm_nonneg w)]
 
 open scoped Classical in
-/-- The majorant of `exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le` for a
-generator `φ ⊗ ∏ⱼ gⱼ` of `S(𝔸^ι)`. -/
+/-- The majorant of {forward}`exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le` for a
+generator $`\varphi \otimes \prod_j g_j` of $`S(\mathbb{A}^{\iota})`. -/
 private theorem exists_summable_forall_norm_adelePiTensor_le
     (T : X → (ι → 𝔸[K]) ≃ₗ[𝔸[K]] (ι → 𝔸[K])) (hT : ∀ y, Continuous fun p ↦ (T p).symm y)
     (φ : 𝓢(ι → mixedSpace K, ℂ)) {g : ι → 𝔸f → ℂ} (hg : ∀ j, IsLocallyConstant (g j))
@@ -199,10 +214,12 @@ private theorem exists_summable_forall_norm_adelePiTensor_le
       norm_zero]), mul_zero]
     exact mul_nonneg (mul_nonneg (by positivity) (Finset.prod_nonneg fun i _ ↦ hv0 _)) hcpos
 
-/-- **Uniform domination of lattice sums on `𝔸^ι`.** Let `T p` be `𝔸`-linear automorphisms of
-`𝔸^ι`, indexed by a topological space `X`, such that `p ↦ (T p)⁻¹ y` is continuous for every `y`.
-For `f ∈ S(𝔸^ι)` and a compact set `S` of pairs `(p, x)`, there is a summable `u` on `K^ι` with
-`‖f (T p (x + γ))‖ ≤ u γ` for all `γ ∈ K^ι` and `(p, x) ∈ S`. -/
+/-- *Uniform domination of lattice sums on $`\mathbb{A}^{\iota}`.* Let $`T(p)` be
+$`\mathbb{A}`-linear automorphisms of $`\mathbb{A}^{\iota}`, indexed by a topological space
+{lean}`X`, such that $`p \mapsto (T p)^{-1} y` is continuous for every $`y`. For
+$`f \in S(\mathbb{A}^{\iota})` and a compact set {lean}`S` of pairs $`(p, x)`, there is a summable
+$`u` on $`K^{\iota}` with $`\|f (T p (x + \gamma))\| \le u \gamma` for all $`\gamma \in K^{\iota}`
+and $`(p, x) \in S`. -/
 theorem exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le
     (T : X → (ι → 𝔸[K]) ≃ₗ[𝔸[K]] (ι → 𝔸[K])) (hT : ∀ y, Continuous fun p ↦ (T p).symm y)
     {f : (ι → 𝔸[K]) → ℂ} (hf : f ∈ adelePiSchwartzBruhat K ι) {S : Set (X × (ι → 𝔸[K]))}

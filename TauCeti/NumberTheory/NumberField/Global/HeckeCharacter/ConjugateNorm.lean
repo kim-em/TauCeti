@@ -11,20 +11,26 @@ import TauCeti.NumberTheory.NumberField.ComplexConjugation.CMField
 import TauCeti.NumberTheory.NumberField.Global.Ideles.PrincipalPower
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 
+set_option doc.verso true
+
 /-!
 # Absolute values of conjugate CM Hecke character values
 
 For an algebraic character of the finite ideles of a CM field, a constant sum of exponents at
 conjugate embeddings determines the absolute value of every Galois conjugate of its values.
 This follows by pairing conjugate embeddings on principal ideles and passing to a principal
-power of each idele (`MonoidHom.exists_pow_eq_apply_unitEmbedding_of_isOpen_ker`). In weight zero
-the conjugate values all have norm one, as needed for finite-place multipliers in estimates of
-conjugate theta kernels.
+power of each idele ({name}`MonoidHom.exists_pow_eq_apply_unitEmbedding_of_isOpen_ker`).
+In weight zero the conjugate values all have norm one, as needed for finite-place multipliers
+in estimates of conjugate theta kernels.
 
-The conjugate-pair argument follows `New.AlgHeckeChar.norm_map_eq_sqrt_finIdeleAbs_zpow` in
-[grh-lean’s algebraic-value theory at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean).
-The normalization is that of A. Weil, *On a certain type of characters of the idèle-class group
-of an algebraic number-field* (1956), on characters of type `A₀`.
+The conjugate-pair argument follows
+[New.AlgHeckeChar.norm\_map\_eq\_sqrt\_finIdeleAbs\_zpow][AlgebraicValues-104] in
+[grh-lean’s algebraic-value theory at commit
+72fead1](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean).
+The normalization is that of A. Weil, *On a certain type of characters of the idèle-class group of
+an algebraic number-field* (1956), on characters of type $`A_0`.
+
+[AlgebraicValues-104]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean#L104
 -/
 
 open IsDedekindDomain NumberField
@@ -39,9 +45,9 @@ local notation "F" => (FiniteAdeleRing (𝓞 K) K)ˣ
 local notation "ιf" => FiniteAdeleRing.unitEmbedding (𝓞 K) K
 local notation "Nf" => (ideleNorm.comp (IdeleGroup.ofFiniteIdele (𝓞 K) K))
 
-/-- On principal finite ideles, the square of the conjugate norm is the `j`th power of the
-finite idele norm. Here `j` is the sum of the infinity-type coefficients `n` at each conjugate
-pair; the principal-value monomial uses exponents `-n`. -/
+/-- On principal finite ideles, the square of the conjugate norm is the {lean}`j`th power of the
+finite idele norm. Here {lean}`j` is the sum of the infinity-type coefficients {lean}`n` at each
+conjugate pair; the principal-value monomial uses exponents $`-n`. -/
 private theorem sq_norm_map_finiteIdeleCharacter_principal (θ : F →* ℂˣ)
     {n : (K →+* ℂ) → ℤ} {j : ℤ}
     (hθ : ∀ a : Kˣ, (θ (ιf a) : ℂ) = ∏ τ : K →+* ℂ, τ (a : K) ^ (-n τ))
@@ -84,11 +90,12 @@ private theorem sq_norm_map_finiteIdeleCharacter_principal (θ : F →* ℂˣ)
 
 public section
 
-/-- **Absolute values of conjugates of an algebraic CM Hecke character.** Suppose a character of
+/-- *Absolute values of conjugates of an algebraic CM Hecke character.* Suppose a character of
 finite ideles has open kernel and on principal finite ideles is the embedding monomial with
-exponents `-n`. If `n τ + n (conjugate τ) = j` at every embedding, then after applying any ring
-endomorphism of `ℂ` to its value at `y`, the absolute value is the finite idele norm of `y` to
-the power `j / 2`. The endomorphism need not be surjective or continuous. -/
+exponents $`-n`. If $`n(\tau) + n(\operatorname{conjugate}(\tau)) = j` at every embedding, then
+after applying any ring endomorphism of $`\mathbb{C}` to its value at {lean}`y`, the absolute value
+is the finite idele norm of {lean}`y` to the power $`j / 2`. The endomorphism need not be surjective
+or continuous. -/
 theorem norm_map_eq_ideleNorm_rpow (θ : F →* ℂˣ)
     (hopen : IsOpen (θ.ker : Set F)) {n : (K →+* ℂ) → ℤ} {j : ℤ}
     (hθ : ∀ a : Kˣ, (θ (ιf a) : ℂ) = ∏ τ : K →+* ℂ, τ (a : K) ^ (-n τ))

@@ -8,38 +8,44 @@ module
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Algebra.Order.Field.OneAddInvPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on the root discriminant
 
-Minkowski's bound `NumberField.abs_discr_ge'` gives `n^{2n} / ((4/π)^{2r₂} (n!)²) ≤ |d_K|` for a
-number field `K` of degree `n` with `r₂` complex places. Since `4/π ≥ 1` and `2r₂ ≤ n`, the
-signature-free quantity
+Minkowski's bound {name}`NumberField.abs_discr_ge'` gives
+$`n^{2n} / ((4/\pi)^{2r_2} (n!)^2) \le |d_K|` for a number field $`K` of degree $`n` with $`r_2`
+complex places. Since $`4/\pi \ge 1` and $`2r_2 \le n`, the signature-free quantity
 
-`B_n = (π/4)ⁿ (nⁿ/n!)²` (`TauCeti.NumberField.minkowskiDiscrBound`)
+$`B_n = (\pi/4)^n (n^n/n!)^2` ({forward}`TauCeti.NumberField.minkowskiDiscrBound`)
 
-is also a lower bound for `|d_K|`. Consecutive values satisfy `B_{n+1} = (π/4) (1 + 1/n)^{2n} B_n`,
-and `(1 + 1/n)ⁿ` is nondecreasing (`TauCeti.monotone_one_add_inv_pow`). Hence once `cⁿ < B_n`
-holds at one degree `n₀` with `4c ≤ π (1 + 1/n₀)^{2n₀}`, it holds at every larger degree, and
-then the root discriminant `rd(K) = |d_K|^{1/n}` exceeds `c`.
+is also a lower bound for $`|d_K|`. Consecutive values satisfy
+$`B_{n+1} = (\pi/4) (1 + 1/n)^{2n} B_n`, and $`(1 + 1/n)^n` is nondecreasing
+({name}`TauCeti.monotone_one_add_inv_pow`). Hence once $`c^n < B_n` holds at one degree $`n_0` with
+$`4c \le \pi (1 + 1/n_0)^{2n_0}`, it holds at every larger degree, and then the root discriminant
+$`rd(K) = |d_K|^{1/n}` exceeds $`c`.
 
-Evaluating `B_n` at degrees `3`, `6` and `12` with rational bounds on `π` gives the thresholds
+Evaluating $`B_n` at degrees $`3`, $`6` and $`12` with rational bounds on $`\pi` gives the
+thresholds
 
-* `n ≥ 3 → rd(K) > 2` (`TauCeti.NumberField.two_lt_rootDiscr`),
-* `n ≥ 6 → rd(K) > 3` (`TauCeti.NumberField.three_lt_rootDiscr`),
-* `n ≥ 12 → rd(K) > 4` (`TauCeti.NumberField.four_lt_rootDiscr`),
+* $`n \ge 3 \to rd(K) > 2` ({forward}`TauCeti.NumberField.two_lt_rootDiscr`),
+* $`n \ge 6 \to rd(K) > 3` ({forward}`TauCeti.NumberField.three_lt_rootDiscr`),
+* $`n \ge 12 \to rd(K) > 4` ({forward}`TauCeti.NumberField.four_lt_rootDiscr`),
 
-and, contrapositively, a number field of root discriminant at most `2`, `3` or `4` has degree at
-most `2`, `5` or `11`, respectively. These degree bounds bound the order of the Galois group of a
+and, contrapositively, a number field of root discriminant at most $`2`, $`3` or $`4` has degree at
+most $`2`, $`5` or $`11`, respectively. These degree bounds bound the order of the Galois group of a
 small Galois number field once a local estimate bounds its root discriminant, as in Tate's proof
-that there is no irreducible two-dimensional mod-`2` Galois representation of `ℚ` unramified
-outside `2`. The thresholds are not sharp: the analytic bounds of Odlyzko and Poitou are much
-stronger, but these follow from Minkowski's bound alone.
+that there is no irreducible two-dimensional mod-$`2` Galois representation of $`\mathbb{Q}`
+unramified outside $`2`. The thresholds are not sharp: the analytic bounds of Odlyzko and Poitou are
+much stronger, but these follow from Minkowski's bound alone.
 
-The trivial lower bound `1 ≤ rd(K)` (`TauCeti.NumberField.one_le_rootDiscr`) holds because
-`d_K` is a nonzero integer. The upper bound `rd(K) ≤ √|d_K|`
-(`TauCeti.NumberField.rootDiscr_le_sqrt_abs_discr`) also holds in degree one, when `d_K = 1`,
-and is an equality in degree two (`TauCeti.NumberField.rootDiscr_eq_sqrt_natAbs_discr`).
+The trivial lower bound $`1 \le rd(K)` ({forward}`TauCeti.NumberField.one_le_rootDiscr`) holds
+because $`d_K` is a nonzero integer. The upper bound $`rd(K) \le \sqrt{|}d_K|`
+({forward}`TauCeti.NumberField.rootDiscr_le_sqrt_abs_discr`) also holds in degree one, when
+$`d_K = 1`, and is an equality in degree two
+({forward}`TauCeti.NumberField.rootDiscr_eq_sqrt_natAbs_discr`).
 
 ## References
 
@@ -55,9 +61,10 @@ open scoped Nat
 
 namespace TauCeti.NumberField
 
-/-- The signature-free Minkowski lower bound `(π/4)ⁿ (nⁿ/n!)²` for the absolute value of the
-discriminant of a number field of degree `n` (see `minkowskiDiscrBound_le_abs_discr`). It is the
-Minkowski bound `n^{2n} / ((4/π)^{2r₂} (n!)²)` in the worst case `2r₂ = n`. -/
+/-- The signature-free Minkowski lower bound $`(\pi/4)^n (n^n/n!)^2` for the absolute value of the
+discriminant of a number field of degree {lean}`n` (see
+{forward}`minkowskiDiscrBound_le_abs_discr`). It is the Minkowski bound
+$`n^{2n} / ((4/\pi)^{2r_2} (n!)^2)` in the worst case $`2r_2 = n`. -/
 noncomputable def minkowskiDiscrBound (n : ℕ) : ℝ :=
   (π / 4) ^ n * ((n : ℝ) ^ n / n !) ^ 2
 
@@ -65,7 +72,7 @@ noncomputable def minkowskiDiscrBound (n : ℕ) : ℝ :=
 theorem minkowskiDiscrBound_def (n : ℕ) :
     minkowskiDiscrBound n = (π / 4) ^ n * ((n : ℝ) ^ n / n !) ^ 2 := (rfl)
 
-/-- In degree zero the Minkowski discriminant bound is `1`, because `0⁰ = 0! = 1`. -/
+/-- In degree zero the Minkowski discriminant bound is $`1`, because $`0^0 = 0! = 1`. -/
 @[simp]
 theorem minkowskiDiscrBound_zero : minkowskiDiscrBound 0 = 1 := by
   simp [minkowskiDiscrBound_def]
@@ -78,8 +85,8 @@ theorem minkowskiDiscrBound_pos (n : ℕ) : 0 < minkowskiDiscrBound n := by
     have : (0 : ℝ) < n := by exact_mod_cast hn
     positivity
 
-/-- The recursion `B_{n+1} = (π/4) (1 + 1/n)^{2n} B_n` for the Minkowski discriminant bound. At
-`n = 0` it reads `B₁ = π/4`, since the factor `(1 + 0⁻¹)⁰` is `1` and `B₀ = 1`. -/
+/-- The recursion $`B_{n+1} = (\pi/4) (1 + 1/n)^{2n} B_n` for the Minkowski discriminant bound. At
+$`n = 0` it reads $`B_1 = \pi/4`, since the factor $`(1 + 0^{-1})^0` is $`1` and $`B_0 = 1`. -/
 theorem minkowskiDiscrBound_succ (n : ℕ) :
     minkowskiDiscrBound (n + 1) = π / 4 * (1 + (n : ℝ)⁻¹) ^ (2 * n) * minkowskiDiscrBound n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -92,8 +99,8 @@ theorem minkowskiDiscrBound_succ (n : ℕ) :
   field_simp
   ring
 
-/-- **Minkowski's bound, uniform in the signature.** A number field of degree `n` satisfies
-`(π/4)ⁿ (nⁿ/n!)² ≤ |d_K|`. -/
+/-- *Minkowski's bound, uniform in the signature.* A number field of degree $`n` satisfies
+$`(\pi/4)^n (n^n/n!)^2 \le |d_K|`. -/
 theorem minkowskiDiscrBound_le_abs_discr (K : Type*) [Field K] [NumberField K] :
     minkowskiDiscrBound (finrank ℚ K) ≤ |discr K| := by
   have hr : 2 * nrComplexPlaces K ≤ finrank ℚ K := by
@@ -112,9 +119,9 @@ theorem minkowskiDiscrBound_le_abs_discr (K : Type*) [Field K] [NumberField K] :
         gcongr
     _ ≤ |discr K| := abs_discr_ge' K
 
-/-- **Propagation of a Minkowski threshold.** If `c ^ n₀ < B_{n₀}` and the ratio
-`B_{n₀+1} / B_{n₀} = (π/4) (1 + 1/n₀)^{2n₀}` is at least `c`, then `cⁿ < B_n` for every `n ≥ n₀`:
-the ratios `B_{n+1} / B_n` only increase with `n`. -/
+/-- *Propagation of a Minkowski threshold.* If $`c^n_0 < B_{n_0}` and the ratio
+$`B_{n_0+1} / B_{n_0} = (\pi/4) (1 + 1/n_0)^{2n_0}` is at least {lean}`c`, then $`c^n < B_n` for
+every $`n \ge n_0`: the ratios $`B_{n+1} / B_n` only increase with {lean}`n`. -/
 theorem pow_lt_minkowskiDiscrBound {c : ℝ} {n₀ n : ℕ} (hc : 0 ≤ c)
     (hbase : c ^ n₀ < minkowskiDiscrBound n₀)
     (hstep : 4 * c ≤ π * (1 + (n₀ : ℝ)⁻¹) ^ (2 * n₀)) (hn : n₀ ≤ n) :
@@ -166,14 +173,14 @@ theorem rootDiscr_le_sqrt_natAbs_discr (K : Type*) [Field K] [NumberField K] :
     rootDiscr K ≤ √((discr K).natAbs : ℝ) := by
   simpa [Nat.cast_natAbs, Int.cast_abs] using rootDiscr_le_sqrt_abs_discr K
 
-/-- A number field of degree two has root discriminant `√|d_K|`. -/
+/-- A number field of degree two has root discriminant $`\sqrt{|}d_K|`. -/
 theorem rootDiscr_eq_sqrt_natAbs_discr (K : Type*) [Field K] [NumberField K]
     (hK : finrank ℚ K = 2) : rootDiscr K = √((discr K).natAbs : ℝ) := by
   rw [rootDiscr_def, hK, Real.sqrt_eq_rpow, Nat.cast_natAbs, Int.cast_abs]
   norm_num
 
-/-- A number field of degree `n` whose Minkowski bound `B_n` exceeds `cⁿ` has root discriminant
-greater than `c`. -/
+/-- A number field of degree $`n` whose Minkowski bound $`B_n` exceeds $`c^n` has root discriminant
+greater than {lean}`c`. -/
 theorem lt_rootDiscr_of_pow_lt_minkowskiDiscrBound {K : Type*} [Field K] [NumberField K] {c : ℝ}
     (h : c ^ finrank ℚ K < minkowskiDiscrBound (finrank ℚ K)) : c < rootDiscr K := by
   have hd : (0 : ℝ) ≤ |discr K| := by positivity
@@ -184,15 +191,15 @@ theorem lt_rootDiscr_of_pow_lt_minkowskiDiscrBound {K : Type*} [Field K] [Number
   rw [lt_rpow_inv_iff_of_pos hc hd hn, rpow_natCast]
   exact h.trans_le (minkowskiDiscrBound_le_abs_discr K)
 
-/-- A lower bound `l ≤ π` reduces `cⁿ < B_n` to an inequality between rational numbers. -/
+/-- A lower bound $`l \le \pi` reduces $`c^n < B_n` to an inequality between rational numbers. -/
 private theorem pow_lt_minkowskiDiscrBound_of_le_pi {c l : ℝ} {n : ℕ} (hl : 0 ≤ l) (hlπ : l ≤ π)
     (h : c ^ n < (l / 4) ^ n * ((n : ℝ) ^ n / n !) ^ 2) : c ^ n < minkowskiDiscrBound n := by
   rw [minkowskiDiscrBound_def]
   refine h.trans_le ?_
   gcongr
 
-/-- **Minkowski threshold two.** A number field of degree at least `3` has root discriminant
-greater than `2`. -/
+/-- *Minkowski threshold two.* A number field of degree at least $`3` has root discriminant
+greater than $`2`. -/
 theorem two_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 3 ≤ finrank ℚ K) :
     2 < rootDiscr K := by
   refine lt_rootDiscr_of_pow_lt_minkowskiDiscrBound (pow_lt_minkowskiDiscrBound zero_le_two
@@ -200,8 +207,8 @@ theorem two_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 3 ≤ finran
       (by norm_num [Nat.factorial])) ?_ h)
   nlinarith [pi_gt_three]
 
-/-- **Minkowski threshold three.** A number field of degree at least `6` has root discriminant
-greater than `3`. -/
+/-- *Minkowski threshold three.* A number field of degree at least $`6` has root discriminant
+greater than $`3`. -/
 theorem three_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 6 ≤ finrank ℚ K) :
     3 < rootDiscr K := by
   refine lt_rootDiscr_of_pow_lt_minkowskiDiscrBound (pow_lt_minkowskiDiscrBound zero_le_three
@@ -209,8 +216,8 @@ theorem three_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 6 ≤ finr
       (by norm_num [Nat.factorial])) ?_ h)
   nlinarith [pi_gt_three]
 
-/-- **Minkowski threshold four.** A number field of degree at least `12` has root discriminant
-greater than `4`. -/
+/-- *Minkowski threshold four.* A number field of degree at least $`12` has root discriminant
+greater than $`4`. -/
 theorem four_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 12 ≤ finrank ℚ K) :
     4 < rootDiscr K := by
   refine lt_rootDiscr_of_pow_lt_minkowskiDiscrBound (pow_lt_minkowskiDiscrBound zero_le_four
@@ -218,19 +225,19 @@ theorem four_lt_rootDiscr {K : Type*} [Field K] [NumberField K] (h : 12 ≤ finr
       (by norm_num [Nat.factorial])) ?_ h)
   nlinarith [pi_gt_three]
 
-/-- A number field of root discriminant at most `2` has degree at most `2`. -/
+/-- A number field of root discriminant at most $`2` has degree at most $`2`. -/
 theorem finrank_le_two_of_rootDiscr_le_two {K : Type*} [Field K] [NumberField K]
     (h : rootDiscr K ≤ 2) : finrank ℚ K ≤ 2 := by
   by_contra! hK
   exact (two_lt_rootDiscr hK).not_ge h
 
-/-- A number field of root discriminant at most `3` has degree at most `5`. -/
+/-- A number field of root discriminant at most $`3` has degree at most $`5`. -/
 theorem finrank_le_five_of_rootDiscr_le_three {K : Type*} [Field K] [NumberField K]
     (h : rootDiscr K ≤ 3) : finrank ℚ K ≤ 5 := by
   by_contra! hK
   exact (three_lt_rootDiscr hK).not_ge h
 
-/-- A number field of root discriminant at most `4` has degree at most `11`. -/
+/-- A number field of root discriminant at most $`4` has degree at most $`11`. -/
 theorem finrank_le_eleven_of_rootDiscr_le_four {K : Type*} [Field K] [NumberField K]
     (h : rootDiscr K ≤ 4) : finrank ℚ K ≤ 11 := by
   by_contra! hK

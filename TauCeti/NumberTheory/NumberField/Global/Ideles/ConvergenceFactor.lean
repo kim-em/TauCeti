@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Units.Haar.FormMeasure
 import TauCeti.NumberTheory.LFunctions.Mertens.ConvergenceFactor
 
+set_option doc.verso true
+
 /-!
 # The vanishing product of form masses on the finite ideles
 
 Over a number field the local form measures on the multiplicative groups give the integral
-unit box a vanishing product of masses. This holds for the net over **all** finite sets of
-places by `TauCeti.LFunctions.hasProd_one_sub_inv_absNorm_zero`, the unordered version of
-Mertens' product limit `TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_nhds_zero`.
+unit box a vanishing product of masses. This holds for the net over *all* finite sets of
+places by {name}`TauCeti.LFunctions.hasProd_one_sub_inv_absNorm_zero`, the unordered version of
+Mertens' product limit {name}`TauCeti.LFunctions.tendsto_prod_one_sub_inv_absNorm_nhds_zero`.
 
 For the convergence factors see Z. Rosengarten, *Tamagawa numbers and other invariants of
 pseudo-reductive groups over global function fields*, §1, p. 2.
@@ -30,8 +32,8 @@ variable (K : Type*) [Field K] [NumberField K]
   [∀ v : HeightOneSpectrum (𝓞 K), MeasurableSpace (v.adicCompletion K)]
   [∀ v : HeightOneSpectrum (𝓞 K), BorelSpace (v.adicCompletion K)]
 
-/-- The product over the finite places of the `|dx/x|`-masses of `𝒪_vˣ` converges to zero.
-Here `dx` is normalized by giving `𝒪_v` volume one. -/
+/-- The product over the finite places of the $`|dx/x|`-masses of $`\mathcal{O}_v^x` converges to
+zero. Here $`dx` is normalized by giving $`\mathcal{O}_v` volume one. -/
 theorem hasProd_unitsFormMeasure_units_adicCompletionIntegers_zero :
     HasProd (fun v : HeightOneSpectrum (𝓞 K) ↦
       unitsFormMeasure (v.adicCompletion K) (localAddHaar (v.adicCompletion K))

@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.GeneralizedIndex
 import TauCeti.LinearAlgebra.Matrix.Determinant.LeftKernel
 
+set_option doc.verso true
+
 /-!
 # Bounding the norm of meeting places by a pairing minor
 
@@ -15,9 +17,13 @@ A relation among reduced row covectors with a nonzero selected coefficient gives
 selected pairing minor when the tester annihilates the other rows after reduction. Passing from
 these local singularities to the generalized index bounds the product of the residue norms.
 
-This is the determinant step of `New.Filling.meetNorm_le_genIndex_det` in
-`grh/src/New/Spanning/Unfolding/Climbing.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+This is the determinant step of the source's lemma bounding the meet norm by the generator-index
+determinant in [grh/src/New/Spanning/Unfolding/Climbing.lean][Climbing] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Climbing]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Climbing.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,7 +39,7 @@ variable {E : Type*} [Field E] [NumberField E]
 /-- The product of residue norms at places with a relation among the reduced row covectors is
 bounded by the generalized index of the selected pairing determinant. Each relation must have a
 nonzero coefficient on a selected row, and the tester must annihilate the other rows after
-reduction at each place in `S`. -/
+reduction at each place in {lean}`S`. -/
 theorem prod_absNorm_le_genIndex_det_of_row_relations
     {ι κ j : Type*} [Fintype ι] [Fintype κ] [Fintype j] [DecidableEq j]
     (S : Finset (HeightOneSpectrum (𝓞 E)))

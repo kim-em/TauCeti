@@ -10,50 +10,65 @@ public import TauCeti.Analysis.Fourier.ChangeOfVariables
 public import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.TraceDual
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier analysis on the infinite adeles of a number field
 
-Let `K` be a number field with `r₂` complex places, `K_∞` its infinite adeles, `ψ_∞` the standard
-character of `K_∞` (`infiniteAdeleAddChar`), `x ↦ exp (-2πi ∑_w Tr_{K_w/ℝ} x_w)`, and `μ_∞` the
+Let $`K` be a number field with $`r_2` complex places, $`K_{\infty}` its infinite adeles,
+$`\psi_{\infty}` the standard character of $`K_{\infty}`
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`infiniteAdeleAddChar`),
+$`x \mapsto \exp(-2\pi i \sum_w \operatorname{Tr}_{K_w/\mathbb{R}} x_w)`, and $`\mu_{\infty}` the
 Haar measure that is Lebesgue measure at the real places and twice Lebesgue measure at the complex
-places (`infiniteAdeleHaar`). This file shows that the Fourier transform
-`𝓕_∞ f (y) = ∫ ψ_∞ (-x y) f (x) dμ_∞ (x)` (`infiniteAdeleFourier`) preserves the Schwartz
-functions of the mixed space `ℝ^{r₁} × ℂ^{r₂}`, read on `K_∞` through
-`InfiniteAdeleRing.continuousAddEquivMixedSpace`, and that `μ_∞` is self-dual:
-`𝓕_∞ (𝓕_∞ f) (x) = f (-x)`.
+places ({forward_lean (ns := TauCeti.GlobalNumberFields)}`infiniteAdeleHaar`). This file shows that
+the Fourier transform
+$`\mathcal{F}_{\infty} f(y) = \int \psi_{\infty}(-x y) f(x) \, d\mu_{\infty}(x)`
+({forward (full := TauCeti.GlobalNumberFields.infiniteAdeleFourier)}`infiniteAdeleFourier`)
+preserves the Schwartz functions of the mixed space $`\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}`,
+read on $`K_{\infty}` through
+{name (full := NumberField.InfiniteAdeleRing.continuousAddEquivMixedSpace)}`InfiniteAdeleRing.continuousAddEquivMixedSpace`,
+and that $`\mu_{\infty}` is self-dual:
+$`\mathcal{F}_{\infty} (\mathcal{F}_{\infty} f) (x) = f (-x)`.
 
-Through the mixed space, `∑_w Tr_{K_w/ℝ} (x_w y_w)` is the Euclidean pairing
-`mixedInner K x (T y)` for `T = TauCeti.NumberField.mixedEmbedding.traceToEuclidean K`, the
-identity at real places and `z ↦ 2 conj z` at complex places (`infiniteAdeleTrace_mul`). So the
-transform is `2 ^ r₂` times the Euclidean transform
-`TauCeti.NumberField.mixedEmbedding.mixedFourier` composed with `-T`
-(`mixedSchwartzFourier`), which is built from Mathlib's `SchwartzMap.fourierTransformCLM` on the
-Euclidean model of the mixed space. The map `T` is self-adjoint with `|det T| = 4 ^ r₂`, so the
-linear change of variables `ContinuousLinearEquiv.fourier_comp` and Mathlib's Fourier inversion
-give `𝓕 (𝓕 φ) (x) = φ (-x)`, the factor `(2 ^ r₂) ^ 2` cancelling the Jacobian.
+Through the mixed space, $`\sum_w \operatorname{Tr}_{K_w/\mathbb{R}} (x_w y_w)` is the Euclidean
+pairing $`\operatorname{mixedInner}(K, x, T(y))` for $`T = \operatorname{traceToEuclidean}(K)`, the
+identity at real places and $`z \mapsto 2 \overline{z}` at complex places
+({forward (full := TauCeti.GlobalNumberFields.infiniteAdeleTrace_mul)}`infiniteAdeleTrace_mul`). So
+the transform is $`2^r_2` times the Euclidean transform
+{name}`TauCeti.NumberField.mixedEmbedding.mixedFourier` composed with $`-T`
+({forward (full := TauCeti.GlobalNumberFields.mixedSchwartzFourier)}`mixedSchwartzFourier`), which
+is built from Mathlib's {name}`SchwartzMap.fourierTransformCLM` on the Euclidean model of the mixed
+space. The map $`T` is self-adjoint with $`|\det T| = 4^r_2`, so the linear change of variables
+{name}`ContinuousLinearEquiv.fourier_comp` and Mathlib's Fourier inversion give
+$`\mathcal{F}(\mathcal{F}(\varphi))(x) = \varphi(-x)`, the factor $`(2^r_2)^2` cancelling the
+Jacobian.
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.infiniteAdeleFourier`: the Fourier transform on the infinite adeles.
-* `TauCeti.GlobalNumberFields.mixedSchwartzFourier`: the corresponding continuous linear
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleFourier`: the Fourier transform on the infinite
+  adeles.
+* {forward}`TauCeti.GlobalNumberFields.mixedSchwartzFourier`: the corresponding continuous linear
   endomorphism of the Schwartz space of the mixed space.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.infiniteAdeleTrace_mul`: the trace of `x y` is
-  `mixedInner K x (traceToEuclidean K y)`.
-* `TauCeti.GlobalNumberFields.infiniteAdeleFourier_comp_continuousAddEquivMixedSpace`: the
-  transform of a Schwartz function read on `K_∞` is `mixedSchwartzFourier`.
-* `TauCeti.GlobalNumberFields.mixedSchwartzFourier_eq_integral`: `mixedSchwartzFourier` as an
-  integral on the mixed space against the image of `μ_∞`.
-* `TauCeti.GlobalNumberFields.mixedSchwartzFourier_mixedSchwartzFourier`: Fourier inversion,
-  `𝓕 (𝓕 φ) (x) = φ (-x)`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleTrace_mul`: the trace of $`x y` is
+  $`\operatorname{mixedInner}(K, x, \operatorname{traceToEuclidean}(K, y))`.
+* {forward}`TauCeti.GlobalNumberFields.infiniteAdeleFourier_comp_continuousAddEquivMixedSpace`: the
+  transform of a Schwartz function read on $`K_{\infty}` is
+  {forward (full := TauCeti.GlobalNumberFields.mixedSchwartzFourier)}`mixedSchwartzFourier`.
+* {forward}`TauCeti.GlobalNumberFields.mixedSchwartzFourier_eq_integral`:
+  {forward (full := TauCeti.GlobalNumberFields.mixedSchwartzFourier)}`mixedSchwartzFourier` as an
+  integral on the mixed space against the image of $`\mu_{\infty}`.
+* {forward}`TauCeti.GlobalNumberFields.mixedSchwartzFourier_mixedSchwartzFourier`: Fourier
+  inversion, $`\mathcal{F}(\mathcal{F}(\varphi))(x) = \varphi(-x)`.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2.
 -/
 
 public section
@@ -69,9 +84,9 @@ variable {K : Type*} [Field K] [NumberField K]
 
 local notation "eMixed" => InfiniteAdeleRing.continuousAddEquivMixedSpace K
 
-/-- **The trace of a product of infinite adeles is the trace pairing on the mixed space**:
-`∑_w Tr_{K_w/ℝ} (x_w y_w) = mixedInner K (e x) (traceToEuclidean K (e y))`, where
-`e = InfiniteAdeleRing.continuousAddEquivMixedSpace K`. -/
+/-- *The trace of a product of infinite adeles is the trace pairing on the mixed space*:
+$`\sum_w \operatorname{Tr}_{K_w/\mathbb{R}}(x_w y_w) = \operatorname{mixedInner}(K, e(x), \operatorname{traceToEuclidean}(K, e(y)))`,
+where $`e = ` {lean}`InfiniteAdeleRing.continuousAddEquivMixedSpace K`. -/
 theorem infiniteAdeleTrace_mul (x y : InfiniteAdeleRing K) :
     infiniteAdeleTrace K (x * y) = mixedInner K (eMixed x) (traceToEuclidean K (eMixed y)) := by
   rw [infiniteAdeleTrace_apply, sum_eq_sum_add_sum, mixedInner_def]
@@ -88,7 +103,9 @@ theorem infiniteAdeleTrace_mul (x y : InfiniteAdeleRing K) :
       Complex.conj_conj, Complex.mul_re, Complex.mul_im, Complex.re_ofNat, Complex.im_ofNat]
     ring
 
-/-- The standard character of the infinite adeles at `-(x y)` is `𝐞` of the trace pairing. -/
+/-- The standard character of the infinite adeles at {lean}`-(x * y)` is $`\mathbf{e}` of the trace
+pairing.
+-/
 theorem infiniteAdeleAddChar_neg_mul (x y : InfiniteAdeleRing K) :
     infiniteAdeleAddChar K (-(x * y)) =
       Real.fourierChar (mixedInner K (eMixed x) (traceToEuclidean K (eMixed y))) := by
@@ -97,9 +114,10 @@ theorem infiniteAdeleAddChar_neg_mul (x y : InfiniteAdeleRing K) :
 /-! ### The Fourier transform on the infinite adeles -/
 
 variable (K) in
-/-- **The Fourier transform on the infinite adeles**, for the standard character `ψ_∞` and the
-normalized Haar measure `μ_∞` (`infiniteAdeleHaar`): `𝓕_∞ f (y) = ∫ ψ_∞ (-x y) f (x) dμ_∞ (x)`.
-It is `VectorFourier.fourierIntegral` for the multiplication pairing. -/
+/-- *The Fourier transform on the infinite adeles*, for the standard character $`\psi_{\infty}` and
+the normalized Haar measure $`\mu_{\infty}` ({name}`infiniteAdeleHaar`):
+$`\mathcal{F}_{\infty} f(y) = \int \psi_{\infty}(-x y) f(x) \, d\mu_{\infty}(x)`. It is
+{name}`VectorFourier.fourierIntegral` for the multiplication pairing. -/
 def infiniteAdeleFourier (f : InfiniteAdeleRing K → ℂ) : InfiniteAdeleRing K → ℂ :=
   VectorFourier.fourierIntegral (infiniteAdeleAddChar K) (infiniteAdeleHaar K)
     (LinearMap.mul (InfiniteAdeleRing K) (InfiniteAdeleRing K)) f
@@ -115,7 +133,7 @@ theorem infiniteAdeleFourier_add {f g : InfiniteAdeleRing K → ℂ}
     infiniteAdeleFourier K (f + g) = infiniteAdeleFourier K f + infiniteAdeleFourier K g :=
   VectorFourier.fourierIntegral_add continuous_infiniteAdeleAddChar continuous_mul hf hg
 
-/-- The infinite adelic transform is `ℂ`-homogeneous. -/
+/-- The infinite adelic transform is $`\mathbb{C}`-homogeneous. -/
 theorem infiniteAdeleFourier_smul (c : ℂ) (f : InfiniteAdeleRing K → ℂ) :
     infiniteAdeleFourier K (c • f) = c • infiniteAdeleFourier K f :=
   VectorFourier.fourierIntegral_const_smul _ _ _ _ c
@@ -132,7 +150,7 @@ private theorem measurableEmbedding_continuousAddEquivMixedSpace_symm :
 
 open scoped Classical in
 /-- A Schwartz function on the mixed space, read on the infinite adeles, is integrable for the
-normalized Haar measure `μ_∞`. -/
+normalized Haar measure $`\mu_{\infty}`. -/
 theorem integrable_comp_continuousAddEquivMixedSpace (φ : 𝓢(mixedSpace K, ℂ)) :
     Integrable (fun x ↦ φ (eMixed x)) (infiniteAdeleHaar K) := by
   rw [infiniteAdeleHaar_def]
@@ -142,20 +160,21 @@ theorem integrable_comp_continuousAddEquivMixedSpace (φ : 𝓢(mixedSpace K, �
     φ.integrable (μ := volume)
 
 open scoped Classical in
-/-- The automorphism `y ↦ -traceToEuclidean K y` of the mixed space, followed by the passage to the
-Euclidean model. -/
+/-- The automorphism {lean}`fun y : mixedSpace K ↦ -traceToEuclidean K y` of the mixed space,
+followed by the passage to the Euclidean model. -/
 private abbrev negTraceToEuclidean : mixedSpace K ≃L[ℝ] euclidean.mixedSpace K :=
   ((traceToEuclidean K).trans (ContinuousLinearEquiv.neg ℝ)).trans (euclidean.toMixed K).symm
 
 open scoped Classical in
 variable (K) in
-/-- **The Fourier transform of Schwartz functions on the mixed space for the trace pairing**:
-`mixedSchwartzFourier K φ (y) = 2 ^ r₂ • mixedFourier K φ (-traceToEuclidean K y)`
-(`mixedSchwartzFourier_apply`). Read on the infinite adeles through
-`InfiniteAdeleRing.continuousAddEquivMixedSpace`, it is the transform `infiniteAdeleFourier` for
-`ψ_∞` and `μ_∞` (`infiniteAdeleFourier_comp_continuousAddEquivMixedSpace`). It is built from
-Mathlib's `SchwartzMap.fourierTransformCLM` on the Euclidean model, so it preserves the Schwartz
-space. -/
+/-- *The Fourier transform of Schwartz functions on the mixed space for the trace pairing*:
+$`\operatorname{mixedSchwartzFourier}(K, \varphi)(y) = 2^{r_2} \cdot \operatorname{mixedFourier}(K, \varphi)(-\operatorname{traceToEuclidean}(K, y))`
+({forward}`mixedSchwartzFourier_apply`). Read on the infinite adeles through
+{name}`InfiniteAdeleRing.continuousAddEquivMixedSpace`, it is the transform
+{name}`infiniteAdeleFourier` for $`\psi_{\infty}` and $`\mu_{\infty}`
+({forward}`infiniteAdeleFourier_comp_continuousAddEquivMixedSpace`). It is built from Mathlib's
+{name}`SchwartzMap.fourierTransformCLM` on the Euclidean model, so it preserves the Schwartz space.
+-/
 def mixedSchwartzFourier : 𝓢(mixedSpace K, ℂ) →L[ℂ] 𝓢(mixedSpace K, ℂ) :=
   (2 ^ nrComplexPlaces K : ℂ) •
     (compCLMOfContinuousLinearEquiv ℂ (negTraceToEuclidean (K := K))).comp
@@ -172,9 +191,11 @@ theorem mixedSchwartzFourier_apply (φ : 𝓢(mixedSpace K, ℂ)) (y : mixedSpac
     compCLMOfContinuousLinearEquiv_apply, Function.comp_def]
 
 open scoped Classical in
-/-- **The infinite adelic transform of a Schwartz function is `mixedSchwartzFourier`**: for `φ`
-Schwartz on the mixed space and `e = InfiniteAdeleRing.continuousAddEquivMixedSpace K`,
-`𝓕_∞ (φ ∘ e) (y) = mixedSchwartzFourier K φ (e y)`. -/
+/-- *The infinite adelic transform of a Schwartz function is {name}`mixedSchwartzFourier`*: for
+{lean}`φ` Schwartz on the mixed space and $`e = `
+{lean}`InfiniteAdeleRing.continuousAddEquivMixedSpace K`,
+$`\mathcal{F}_{\infty}(\varphi \circ e, y) = \operatorname{mixedSchwartzFourier}(K, \varphi, e(y))`.
+-/
 theorem infiniteAdeleFourier_comp_continuousAddEquivMixedSpace (φ : 𝓢(mixedSpace K, ℂ))
     (y : InfiniteAdeleRing K) :
     infiniteAdeleFourier K (fun x ↦ φ (eMixed x)) y = mixedSchwartzFourier K φ (eMixed y) := by
@@ -188,9 +209,10 @@ theorem infiniteAdeleFourier_comp_continuousAddEquivMixedSpace (φ : 𝓢(mixedS
   simp [smul_eq_mul]
 
 open scoped Classical in
-/-- **`mixedSchwartzFourier` as an integral on the mixed space**: it is the transform
-`v ↦ ∫ 𝐞 (⟪u, T v⟫) φ u du` for `T = traceToEuclidean K` and the image `du` of `μ_∞` under
-`InfiniteAdeleRing.continuousAddEquivMixedSpace`. -/
+/-- *{name}`mixedSchwartzFourier` as an integral on the mixed space*: it is the transform
+$`v \mapsto \int \mathbf{e}(\langle u, T v \rangle) \varphi(u) \, du` for
+$`T = \operatorname{traceToEuclidean}(K)` and the image $`du` of $`\mu_{\infty}` under
+{name}`InfiniteAdeleRing.continuousAddEquivMixedSpace`. -/
 theorem mixedSchwartzFourier_eq_integral (φ : 𝓢(mixedSpace K, ℂ)) (v : mixedSpace K) :
     mixedSchwartzFourier K φ v =
       ∫ u, Real.fourierChar (mixedInner K u (traceToEuclidean K v)) • φ u
@@ -202,12 +224,12 @@ theorem mixedSchwartzFourier_eq_integral (φ : 𝓢(mixedSpace K, ℂ)) (v : mix
   simp only [infiniteAdeleAddChar_neg_mul, ContinuousAddEquiv.apply_symm_apply]
 
 open scoped Classical in
-/-- The automorphism `-traceToEuclidean K` read on the Euclidean model. -/
+/-- The automorphism $`-\operatorname{traceToEuclidean}(K)` read on the Euclidean model. -/
 private abbrev negTraceEuclidean : euclidean.mixedSpace K ≃L[ℝ] euclidean.mixedSpace K :=
   (euclidean.toMixed K).trans negTraceToEuclidean
 
 open scoped Classical in
-/-- `-traceToEuclidean K` is self-adjoint for the Euclidean inner product. -/
+/-- $`-\operatorname{traceToEuclidean}(K)` is self-adjoint for the Euclidean inner product. -/
 private theorem inner_negTraceEuclidean (u v : euclidean.mixedSpace K) :
     ⟪negTraceEuclidean u, v⟫ = ⟪u, negTraceEuclidean v⟫ := by
   have h (a b : mixedSpace K) :
@@ -222,7 +244,8 @@ private theorem inner_negTraceEuclidean (u v : euclidean.mixedSpace K) :
     mixedInner_traceToEuclidean_comm]
 
 open scoped Classical in
-/-- The adjoint of the inverse of the self-adjoint `-traceToEuclidean K` is its inverse. -/
+/-- The adjoint of the inverse of the self-adjoint $`-\operatorname{traceToEuclidean}(K)` is its
+inverse. -/
 private theorem adjoint_negTraceEuclidean_symm :
     ContinuousLinearMap.adjoint ((negTraceEuclidean (K := K)).symm :
       euclidean.mixedSpace K →L[ℝ] euclidean.mixedSpace K) = (negTraceEuclidean (K := K)).symm := by
@@ -230,7 +253,7 @@ private theorem adjoint_negTraceEuclidean_symm :
   simpa using (inner_negTraceEuclidean (negTraceEuclidean.symm x) (negTraceEuclidean.symm y)).symm
 
 open scoped Classical in
-/-- The absolute determinant of `-traceToEuclidean K` is `4 ^ r₂`. -/
+/-- The absolute determinant of $`-\operatorname{traceToEuclidean}(K)` is $`4^r_2`. -/
 private theorem abs_det_negTraceEuclidean :
     |(negTraceEuclidean (K := K)).toLinearEquiv.toLinearMap.det| = 4 ^ nrComplexPlaces K := by
   have hconj : (negTraceEuclidean (K := K)).toLinearEquiv.toLinearMap =
@@ -244,9 +267,10 @@ private theorem abs_det_negTraceEuclidean :
     abs_det_traceToEuclidean]
 
 open scoped Classical in
-/-- **Fourier inversion for `mixedSchwartzFourier`**: `𝓕 (𝓕 φ) (x) = φ (-x)`. The measure
-`μ_∞` is self-dual for `ψ_∞`: the factor `(2 ^ r₂) ^ 2` of the two transforms cancels the
-Jacobian `4 ^ r₂` of `traceToEuclidean K`. -/
+/-- *Fourier inversion for {name}`mixedSchwartzFourier`*:
+$`\mathcal{F}(\mathcal{F}(\varphi))(x) = \varphi(-x)`. The measure $`\mu_{\infty}` is self-dual for
+$`\psi_{\infty}`: the factor $`(2^r_2)^2` of the two transforms cancels the Jacobian $`4^r_2` of
+{lean}`traceToEuclidean K`. -/
 theorem mixedSchwartzFourier_mixedSchwartzFourier (φ : 𝓢(mixedSpace K, ℂ)) (x : mixedSpace K) :
     mixedSchwartzFourier K (mixedSchwartzFourier K φ) x = φ (-x) := by
   set τ := euclidean.toMixed K

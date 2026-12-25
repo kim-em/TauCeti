@@ -8,26 +8,34 @@ module
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Galois
 public import TauCeti.NumberTheory.DirichletCharacter.GaussSum
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dirichlet Gauss sums inside a rational cyclotomic field
 
-Let `K` be the `n`-th cyclotomic field over `ℚ` and let `m ∣ n`. Mathlib identifies `Gal(K/ℚ)`
-with `(ZMod n)ˣ` through `IsCyclotomicExtension.Rat.galEquivZMod`. The cyclotomic character
-`IsPrimitiveRoot.autToPow` of a primitive `m`-th root of unity `ζ` in `K` is the reduction of
-`galEquivZMod` modulo `m` (`IsPrimitiveRoot.autToPow_eq_unitsMap_galEquivZMod`).
+Let $`K` be the $`n`-th cyclotomic field over $`\mathbb{Q}` and let $`m \mid n`. Mathlib identifies
+$`\operatorname{Gal}(K/\mathbb{Q})` with {forward_lean}`(ZMod n)ˣ` through
+{name}`IsCyclotomicExtension.Rat.galEquivZMod`. The cyclotomic character
+{name}`IsPrimitiveRoot.autToPow` of a primitive $`m`-th root of unity $`\zeta` in $`K` is the
+reduction of {name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod` modulo $`m`
+({name}`IsPrimitiveRoot.autToPow_eq_unitsMap_galEquivZMod`).
 
 Consequently the Galois stabilizer of the Gauss sum of a primitive integer-valued Dirichlet
-character `χ` of level `m`, formed with `ζ`, is read off from the level-`n` character
-`changeLevel χ` evaluated on `galEquivZMod`. This is the form in which Gauss sums of characters of
-several different levels can be compared inside one cyclotomic field, and matched with Mathlib's
-character correspondence `IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar`.
+character $`\chi` of level $`m`, formed with $`\zeta`, is read off from the level-$`n` character
+$`\operatorname{changeLevel}(\chi)` evaluated on
+{name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod`. This is the form in which
+Gauss sums of characters of several different levels can be compared inside one cyclotomic field,
+and matched with Mathlib's character correspondence
+{name}`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar`.
 
 ## Main results
 
-* `DirichletCharacter.mem_stabilizer_gaussSumOfPrimitiveRoot_iff_changeLevel`: an automorphism
-  fixes the Gauss sum of a primitive level-`m` character exactly when the character, lifted to
-  level `n`, is trivial on its image under `galEquivZMod`.
+* {forward}`DirichletCharacter.mem_stabilizer_gaussSumOfPrimitiveRoot_iff_changeLevel`: an
+  automorphism fixes the Gauss sum of a primitive level-$`m` character exactly when the character,
+  lifted to level $`n`, is trivial on its image under
+  {name (full := IsCyclotomicExtension.Rat.galEquivZMod)}`galEquivZMod`.
 -/
 
 public section
@@ -39,10 +47,11 @@ variable {n : ℕ} [NeZero n] {K : Type*} [Field K] [NumberField K]
 
 namespace DirichletCharacter
 
-/-- **The Galois stabilizer of a Dirichlet Gauss sum in a cyclotomic field.** Let `χ` be a
-primitive integer-valued Dirichlet character of level `m ∣ n` and `ζ` a primitive `m`-th root of
-unity in the `n`-th cyclotomic field. An automorphism fixes the Gauss sum of `χ` formed with `ζ`
-exactly when `χ`, lifted to level `n`, takes the value `1` at its image under `galEquivZMod`. -/
+/-- *The Galois stabilizer of a Dirichlet Gauss sum in a cyclotomic field.* Let {lean}`χ` be a
+primitive integer-valued Dirichlet character of level $`m \mid n` and {lean}`ζ` a primitive
+{lean}`m`-th root of unity in the {lean}`n`-th cyclotomic field. An automorphism fixes the Gauss sum
+of {lean}`χ` formed with {lean}`ζ` exactly when {lean}`χ`, lifted to level {lean}`n`, takes the
+value $`1` at its image under {name}`galEquivZMod`. -/
 theorem mem_stabilizer_gaussSumOfPrimitiveRoot_iff_changeLevel {m : ℕ} [NeZero m]
     (χ : DirichletCharacter ℤ m) (hχ : IsPrimitive χ) (hmn : m ∣ n) {ζ : K}
     (hζ : IsPrimitiveRoot ζ m) (σ : Gal(K/ℚ)) :

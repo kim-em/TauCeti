@@ -9,86 +9,93 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.NumberTheory.NumberField.Frobenius
 public import TauCeti.NumberTheory.RamificationInertia.Galois
 public import TauCeti.RingTheory.Ideal.RamificationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius, the inertia subgroup, and the decomposition group
 
-Let `L / K` be a finite Galois extension of number fields with Galois group `G = Gal(L/K)`, and
-let `Q` be a nonzero prime of `𝓞 L` lying over `𝔭 = Q ∩ 𝓞 K`. Mathlib's `IsArithFrobAt`
-expresses that an element `σ ∈ G` satisfies `σ x ≡ x ^ #(𝓞 K ⧸ 𝔭) (mod Q)`. Tau Ceti's
-`NumberField.exists_isArithFrobAt` supplies such an element, and
-`NumberField.isArithFrobAt_eq_of_isUnramifiedAt` proves it unique when `L / K` is unramified at
-`Q`. This file identifies what that element is. In general, a Frobenius at `Q` together with the
-inertia subgroup of `Q` generates the decomposition group of `Q`; at an unramified prime the
-inertia subgroup is trivial, and the Frobenius alone generates the decomposition group, mapping
-to the Frobenius automorphism of the residue extension.
+Let $`L / K` be a finite Galois extension of number fields with Galois group
+$`G = \operatorname{Gal}(L/K)`, and let $`Q` be a nonzero prime of $`\mathcal{O} L` lying over
+$`\mathfrak{p} = Q \cap \mathcal{O} K`. Mathlib's {name}`IsArithFrobAt` expresses that an element
+$`\sigma \in G` satisfies $`\sigma(x) \equiv x^{\#(\mathcal{O} K / \mathfrak{p})} \pmod{Q}`. Tau
+Ceti's {name}`NumberField.exists_isArithFrobAt` supplies such an element, and
+{name}`NumberField.isArithFrobAt_eq_of_isUnramifiedAt` proves it unique when $`L / K` is unramified
+at $`Q`. This file identifies what that element is. In general, a Frobenius at $`Q` together with
+the inertia subgroup of $`Q` generates the decomposition group of $`Q`; at an unramified prime the
+inertia subgroup is trivial, and the Frobenius alone generates the decomposition group, mapping to
+the Frobenius automorphism of the residue extension.
 
-The link is Mathlib's `Ideal.Quotient.stabilizerHom`, the action of the decomposition group
-`MulAction.stabilizer G Q` on the residue extension `(𝓞 L ⧸ Q) / (𝓞 K ⧸ 𝔭)`. Its kernel is the
-inertia subgroup, which is trivial exactly when `Q` is unramified, because the cardinality of the
-inertia subgroup is the ramification index (`Ideal.card_inertia_eq_ramificationIdx`). So at an
-unramified prime the decomposition group embeds in the residue Galois group, and a Frobenius
-element is precisely a preimage of the residue Frobenius `x ↦ x ^ #(𝓞 K ⧸ 𝔭)`. Counting through
-that embedding turns the classical facts about finite fields into facts about `G`:
+The link is Mathlib's {name}`Ideal.Quotient.stabilizerHom`, the action of the decomposition group
+{name}`MulAction.stabilizer` of $`G` and $`Q` on the residue extension
+$`(\mathcal{O} L / Q) / (\mathcal{O} K / \mathfrak{p})`. Its kernel is the inertia subgroup, which
+is trivial exactly when $`Q` is unramified, because the cardinality of the inertia subgroup is the
+ramification index ({name}`Ideal.card_inertia_eq_ramificationIdx`). So at an unramified prime the
+decomposition group embeds in the residue Galois group, and a Frobenius element is precisely a
+preimage of the residue Frobenius $`x \mapsto x^{\#(\mathcal{O} K / \mathfrak{p})}`. Counting
+through that embedding turns the classical facts about finite fields into facts about $`G`:
 
-* the order of a Frobenius element is the inertia degree `f(Q/𝔭)`;
-* the decomposition group has cardinality `f(Q/𝔭)` as well, so the embedding is an isomorphism;
-* consequently the decomposition group is `⟨σ⟩`, and it is cyclic.
+* the order of a Frobenius element is the inertia degree $`f(Q/\mathfrak{p})`;
+* the decomposition group has cardinality $`f(Q/\mathfrak{p})` as well, so the embedding is an
+  isomorphism;
+* consequently the decomposition group is $`\langle\sigma\rangle`, and it is cyclic.
 
-The last section transports these statements along the action of `G` on the primes above `𝔭`.
-Unramifiedness is invariant under that action, and the Frobenius at `τ • Q` is the conjugate
-`τ σ τ⁻¹`: Mathlib's `IsArithFrobAt.conj` gives one inclusion and uniqueness at the unramified
-prime `τ • Q` gives the other.
+The last section transports these statements along the action of $`G` on the primes above
+$`\mathfrak{p}`. Unramifiedness is invariant under that action, and the Frobenius at $`\tau \cdot Q`
+is the conjugate $`\tau \sigma \tau^{-1}`: Mathlib's {name}`IsArithFrobAt.conj` gives one inclusion
+and uniqueness at the unramified prime $`\tau \cdot Q` gives the other.
 
 ## Main results
 
-* `Ideal.orderOf_mk_inertia_eq_inertiaDeg_of_isArithFrobAt`: the order of arithmetic Frobenius
-  in the quotient by normal inertia is the residue degree.
+* {forward}`Ideal.orderOf_mk_inertia_eq_inertiaDeg_of_isArithFrobAt`: the order of arithmetic
+  Frobenius in the quotient by normal inertia is the residue degree.
 
-* `Ideal.isUnramifiedAt_iff_inertia_eq_bot`: unramifiedness at `Q` is triviality of the
-  inertia subgroup of `Q` in `Gal(L/K)`.
-* `Ideal.inertia_eq_bot_of_isUnramifiedIn`: the same triviality at every prime above an ideal of
-  a smaller base ring, such as a rational prime, that is unramified in `𝓞 L`.
-* `Ideal.ramificationGroup_zero_eq_bot_iff_isUnramifiedAt` and
-  `Ideal.ramificationGroup_eq_bot_of_isUnramifiedAt`: equivalently, the ramification group `G_0`
-  of `Q` is trivial, and then so is every `G_i`.
-* `Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic`: a Frobenius element at `Q` acts on
-  the residue field `𝓞 L ⧸ Q` as the residue Frobenius.
-* `Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt`: a Frobenius element at an unramified `Q`
-  has order the inertia degree of `Q` over `𝓞 K`.
-* `Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`: a Frobenius element at an unramified `Q`
-  generates the decomposition group of `Q`.
-* `Ideal.card_stabilizer_eq_inertiaDeg_of_isUnramifiedAt`: the decomposition group of an
-  unramified `Q` has order the inertia degree of `Q` over `𝓞 K`.
-* `Ideal.stabilizerEquivResidueAut`: the decomposition group of an unramified prime is
+* {forward}`Ideal.isUnramifiedAt_iff_inertia_eq_bot`: unramifiedness at $`Q` is triviality of the
+  inertia subgroup of $`Q` in $`\operatorname{Gal}(L/K)`.
+* {forward}`Ideal.inertia_eq_bot_of_isUnramifiedIn`: the same triviality at every prime above an
+  ideal of a smaller base ring, such as a rational prime, that is unramified in $`\mathcal{O} L`.
+* {forward}`Ideal.ramificationGroup_zero_eq_bot_iff_isUnramifiedAt` and
+  {forward}`Ideal.ramificationGroup_eq_bot_of_isUnramifiedAt`: equivalently, the ramification group
+  $`G_0` of $`Q` is trivial, and then so is every $`G_i`.
+* {forward}`Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic`: a Frobenius element at $`Q` acts
+  on the residue field $`\mathcal{O} L / Q` as the residue Frobenius.
+* {forward}`Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt`: a Frobenius element at an unramified $`Q`
+  has order the inertia degree of $`Q` over $`\mathcal{O} K`.
+* {forward}`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`: a Frobenius element at an unramified $`Q`
+  generates the decomposition group of $`Q`.
+* {forward}`Ideal.card_stabilizer_eq_inertiaDeg_of_isUnramifiedAt`: the decomposition group of an
+  unramified $`Q` has order the inertia degree of $`Q` over $`\mathcal{O} K`.
+* {forward}`Ideal.stabilizerEquivResidueAut`: the decomposition group of an unramified prime is
   isomorphic to the automorphism group of the residue extension.
-* `Ideal.isCyclic_stabilizer_of_isUnramifiedAt`: the decomposition group of an unramified
+* {forward}`Ideal.isCyclic_stabilizer_of_isUnramifiedAt`: the decomposition group of an unramified
   prime is cyclic.
-* `Ideal.zpowers_sup_inertia_eq_stabilizer_of_isArithFrobAt`: at any nonzero prime `Q`, a
+* {forward}`Ideal.zpowers_sup_inertia_eq_stabilizer_of_isArithFrobAt`: at any nonzero prime $`Q`, a
   Frobenius element together with the inertia subgroup generates the decomposition group.
-* `Ideal.zpowers_mk_eq_top_of_isArithFrobAt`: the coset of a Frobenius element modulo inertia
-  generates `D(Q) / I(Q)`.
-* `Ideal.stabilizer_le_of_forall_isArithFrobAt_mem`: a subgroup containing every Frobenius
-  element at a nonzero prime `Q` contains the decomposition group of `Q`.
-* `Ideal.inertiaDeg_dvd_orderOf_of_isArithFrobAt` and
-  `Ideal.inertiaDeg_eq_one_iff_mem_inertia_of_isArithFrobAt`: at any prime `Q`, the inertia
-  degree divides the order of a Frobenius element, and it is `1` exactly when that element lies in
-  the inertia subgroup.
-* `Ideal.orbit_stabilizer_eq_orbit_zpowers_of_isArithFrobAt`: on a set where the inertia
+* {forward}`Ideal.zpowers_mk_eq_top_of_isArithFrobAt`: the coset of a Frobenius element modulo
+  inertia generates $`D(Q) / I(Q)`.
+* {forward}`Ideal.stabilizer_le_of_forall_isArithFrobAt_mem`: a subgroup containing every Frobenius
+  element at a nonzero prime $`Q` contains the decomposition group of $`Q`.
+* {forward}`Ideal.inertiaDeg_dvd_orderOf_of_isArithFrobAt` and
+  {forward}`Ideal.inertiaDeg_eq_one_iff_mem_inertia_of_isArithFrobAt`: at any prime $`Q`, the
+  inertia degree divides the order of a Frobenius element, and it is $`1` exactly when that element
+  lies in the inertia subgroup.
+* {forward}`Ideal.orbit_stabilizer_eq_orbit_zpowers_of_isArithFrobAt`: on a set where the inertia
   subgroup acts trivially, the orbits of the decomposition group are those of any Frobenius.
-* `Ideal.isArithFrobAt_pointwise_smul_iff_eq_conj`: the Frobenius elements at `τ • Q` are
-  exactly the conjugates `τ σ τ⁻¹` of the Frobenius elements `σ` at an unramified `Q`.
+* {forward}`Ideal.isArithFrobAt_pointwise_smul_iff_eq_conj`: the Frobenius elements at
+  $`\tau \cdot Q` are exactly the conjugates $`\tau \sigma \tau^{-1}` of the Frobenius elements
+  $`\sigma` at an unramified $`Q`.
 
 ## Implementation notes
 
-`FiniteField.frobeniusAlgEquivOfAlgebraic` is stated for a `Fintype` base field, so the residue
-identification supplies that instance internally through `Fintype.ofFinite`. Residue rings are
-made into fields by the local instance `Ideal.Quotient.field`, following Mathlib's own
-ramification files.
+{name}`FiniteField.frobeniusAlgEquivOfAlgebraic` is stated for a {name}`Fintype` base field, so the
+residue identification supplies that instance internally through {name}`Fintype.ofFinite`. Residue
+rings are made into fields by the local instance {name}`Ideal.Quotient.field`, following Mathlib's
+own ramification files.
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter I, §9.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter I, §9.
 -/
 
 public section
@@ -107,12 +114,12 @@ variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L] [IsGalo
 
 /-! ### Unramifiedness and the inertia subgroup -/
 
-/-- **Unramified means trivial inertia.** For a finite Galois extension `L / K` of number fields,
-`L / K` is unramified at a prime `Q` of `𝓞 L` exactly when the inertia subgroup of `Q` in
-`Gal(L/K)` is trivial.
+/-- *Unramified means trivial inertia.* For a finite Galois extension $`L / K` of number fields,
+$`L / K` is unramified at a prime {lean}`Q` of {lean}`𝓞 L` exactly when the inertia subgroup of
+{lean}`Q` in $`\operatorname{Gal}(L/K)` is trivial.
 
-This is the group-theoretic reading of `Ideal.card_inertia_eq_ramificationIdx`: the inertia
-subgroup has as many elements as the ramification index of `Q` over `𝓞 K`. -/
+This is the group-theoretic reading of {name}`Ideal.card_inertia_eq_ramificationIdx`: the inertia
+subgroup has as many elements as the ramification index of {lean}`Q` over {lean}`𝓞 K`. -/
 theorem isUnramifiedAt_iff_inertia_eq_bot (Q : Ideal (𝓞 L)) [Q.IsPrime] :
     Algebra.IsUnramifiedAt (𝓞 K) Q ↔ Q.inertia (L ≃ₐ[K] L) = ⊥ := by
   have : CharZero K := (algebraMap K L).charZero
@@ -121,10 +128,11 @@ theorem isUnramifiedAt_iff_inertia_eq_bot (Q : Ideal (𝓞 L)) [Q.IsPrime] :
     ← Ideal.card_inertia_eq_ramificationIdx (𝓞 K) (L ≃ₐ[K] L) Q]
   exact ⟨Subgroup.eq_bot_of_card_eq _, fun h ↦ by rw [h]; simp⟩
 
-/-- **Primes unramified over a smaller base have trivial inertia.** Let `R` be a ring below `𝓞 K`
-and `𝔭` an ideal of `R` unramified in `𝓞 L`; for instance `R = ℤ` and `𝔭 = (p)` for a rational
-prime `p` unramified in `L`. Then every prime of `𝓞 L` above `𝔭` has trivial inertia subgroup in
-`Gal(L/K)`. -/
+/-- *Primes unramified over a smaller base have trivial inertia.* Let {lean}`R` be a ring below
+{lean}`𝓞 K` and {lean}`𝔭` an ideal of {lean}`R` unramified in {lean}`𝓞 L`; for instance
+$`R = \mathbb{Z}` and $`\mathfrak{p} = (p)` for a rational prime $`p` unramified in {lean}`L`. Then
+every prime of {lean}`𝓞 L` above {lean}`𝔭` has trivial inertia subgroup in
+$`\operatorname{Gal}(L/K)`. -/
 theorem inertia_eq_bot_of_isUnramifiedIn {R : Type*} [CommRing R] [Algebra R (𝓞 K)]
     [Algebra R (𝓞 L)] [IsScalarTower R (𝓞 K) (𝓞 L)] {𝔭 : Ideal R}
     (h : Algebra.IsUnramifiedIn (𝓞 L) 𝔭) (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver 𝔭] :
@@ -132,16 +140,16 @@ theorem inertia_eq_bot_of_isUnramifiedIn {R : Type*} [CommRing R] [Algebra R (�
   have : Algebra.IsUnramifiedAt R Q := h Q ‹_› ‹_›
   (isUnramifiedAt_iff_inertia_eq_bot Q).mp (.of_restrictScalars R Q)
 
-/-- **Unramified means trivial `G_0`.** For a finite Galois extension `L / K` of number fields,
-the ramification group `G_0` of a prime `Q` of `𝓞 L` is trivial exactly when `L / K` is unramified
-at `Q`. -/
+/-- *Unramified means trivial $`G_0`.* For a finite Galois extension $`L / K` of number fields, the
+ramification group $`G_0` of a prime {lean}`Q` of {lean}`𝓞 L` is trivial exactly when $`L / K` is
+unramified at {lean}`Q`. -/
 theorem ramificationGroup_zero_eq_bot_iff_isUnramifiedAt (Q : Ideal (𝓞 L)) [Q.IsPrime] :
     Q.ramificationGroup (L ≃ₐ[K] L) 0 = ⊥ ↔ Algebra.IsUnramifiedAt (𝓞 K) Q := by
   rw [ramificationGroup_zero, isUnramifiedAt_iff_inertia_eq_bot]
 
-/-- **The ramification filtration of an unramified prime is trivial.** For a finite Galois
-extension `L / K` of number fields unramified at a prime `Q` of `𝓞 L`, every ramification group
-`G_i` of `Q` is trivial. -/
+/-- *The ramification filtration of an unramified prime is trivial.* For a finite Galois extension
+$`L / K` of number fields unramified at a prime {lean}`Q` of {lean}`𝓞 L`, every ramification group
+$`G_i` of {lean}`Q` is trivial. -/
 @[simp]
 theorem ramificationGroup_eq_bot_of_isUnramifiedAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] (i : ℕ) : Q.ramificationGroup (L ≃ₐ[K] L) i = ⊥ :=
@@ -149,8 +157,8 @@ theorem ramificationGroup_eq_bot_of_isUnramifiedAt (Q : Ideal (𝓞 L)) [Q.IsPri
 
 /-! ### The decomposition group at an unramified prime -/
 
-/-- **The decomposition group of an unramified prime embeds in the residue Galois group.**
-Mathlib's `Ideal.Quotient.stabilizerHom` has the inertia subgroup as its kernel, and that
+/-- *The decomposition group of an unramified prime embeds in the residue Galois group.*
+Mathlib's {name}`Ideal.Quotient.stabilizerHom` has the inertia subgroup as its kernel, and that
 subgroup is trivial at an unramified prime. -/
 theorem stabilizerHom_injective_of_isUnramifiedAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] :
@@ -171,17 +179,18 @@ section
 
 variable [IsGalois K L]
 
-/-- **The decomposition group of an unramified prime is the residue Galois group.** Mathlib's
-`Ideal.Quotient.stabilizerHom` is always surjective for an invariant extension, and at an
+/-- *The decomposition group of an unramified prime is the residue Galois group.* Mathlib's
+{name}`Ideal.Quotient.stabilizerHom` is always surjective for an invariant extension, and at an
 unramified prime it is also injective, so it is an isomorphism from the decomposition group of
-`Q` onto the automorphism group of the residue extension `(𝓞 L ⧸ Q) / (𝓞 K ⧸ 𝔭)`.
+{lean}`Q` onto the automorphism group of the residue extension
+$`(\mathcal{O} L / Q) / (\mathcal{O} K / \mathfrak{p})`.
 
-This is the unramified case of Mathlib's `Ideal.Quotient.stabilizerQuotientInertiaEquiv`, where
-the inertia subgroup one quotients by is trivial; the point of stating it separately is that the
-source is the decomposition group itself, so an element of `Gal(L/K)` can be compared with a
-residue automorphism without passing through a quotient. Under it, an arithmetic Frobenius at `Q`
-corresponds to the residue Frobenius, by
-`Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic`. -/
+This is the unramified case of Mathlib's {name}`Ideal.Quotient.stabilizerQuotientInertiaEquiv`,
+where the inertia subgroup one quotients by is trivial; the point of stating it separately is that
+the source is the decomposition group itself, so an element of $`\operatorname{Gal}(L/K)` can be
+compared with a residue automorphism without passing through a quotient. Under it, an arithmetic
+Frobenius at {lean}`Q` corresponds to the residue Frobenius, by
+{forward}`Ideal.stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic`. -/
 noncomputable def stabilizerEquivResidueAut (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] :
     MulAction.stabilizer (L ≃ₐ[K] L) Q ≃*
@@ -211,12 +220,13 @@ theorem stabilizerHom_stabilizerEquivResidueAut_symm_apply (Q : Ideal (𝓞 L)) 
 
 end
 
-/-- **A Frobenius element induces the residue Frobenius.** The action of an arithmetic Frobenius
-`σ` at `Q` on the residue field `𝓞 L ⧸ Q` is the `#(𝓞 K ⧸ 𝔭)`-power map, that is
-`FiniteField.frobeniusAlgEquivOfAlgebraic` of the residue extension.
+/-- *A Frobenius element induces the residue Frobenius.* The action of an arithmetic Frobenius
+{lean}`σ` at {lean}`Q` on the residue field {lean}`𝓞 L ⧸ Q` is the
+$`\#(\mathcal{O} K / \mathfrak{p})`-power map, that is
+{name}`FiniteField.frobeniusAlgEquivOfAlgebraic` of the residue extension.
 
-This is the defining congruence `σ x ≡ x ^ #(𝓞 K ⧸ 𝔭) (mod Q)` read as an equality of
-automorphisms of `𝓞 L ⧸ Q`; no unramifiedness is needed. -/
+This is the defining congruence $`\sigma(x) \equiv x^{\#(\mathcal{O} K / \mathfrak{p})} \pmod{Q}`
+read as an equality of automorphisms of {lean}`𝓞 L ⧸ Q`; no unramifiedness is needed. -/
 theorem stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     let _ : Q.IsMaximal := (inferInstance : Q.IsPrime).isMaximal hσ.ne_bot
@@ -230,10 +240,10 @@ theorem stabilizerHom_eq_frobeniusAlgEquivOfAlgebraic (Q : Ideal (𝓞 L)) [Q.Is
     ← @Nat.card_eq_fintype_card _ (Fintype.ofFinite _)]
   simpa [MulAction.subgroup_smul_def, MulSemiringAction.toAlgHom_apply] using hσ.mk_apply x
 
-/-- **The residue degree is the order of the residue Frobenius.** For an arithmetic Frobenius `σ`
-at a prime `Q`, possibly ramified, the automorphism of the residue field `𝓞 L ⧸ Q` induced by `σ`
-has order the inertia degree `f(Q / 𝔭)`: it is the residue Frobenius, whose order is the degree
-of the residue extension. -/
+/-- *The residue degree is the order of the residue Frobenius.* For an arithmetic Frobenius
+{lean}`σ` at a prime {lean}`Q`, possibly ramified, the automorphism of the residue field
+{lean}`𝓞 L ⧸ Q` induced by {lean}`σ` has order the inertia degree $`f(Q / \mathfrak{p})`: it is the
+residue Frobenius, whose order is the degree of the residue extension. -/
 theorem orderOf_stabilizerHom_eq_inertiaDeg_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     let _ : Q.IsMaximal := (inferInstance : Q.IsPrime).isMaximal hσ.ne_bot
@@ -248,8 +258,8 @@ theorem orderOf_stabilizerHom_eq_inertiaDeg_of_isArithFrobAt (Q : Ideal (𝓞 L)
 /-- If inertia is normal in the ambient Galois group, the image of an arithmetic Frobenius in
 that group's quotient by inertia has order the residue degree.
 
-Adapted from the order formula in Axiom Math's `frobeniusQuotientOrder` in
-*DedekindZetaZeroFree*. -/
+Adapted from the order formula in Axiom Math's auxiliary order lemma in
+_DedekindZetaZeroFree_. -/
 theorem orderOf_mk_inertia_eq_inertiaDeg_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [(Q.inertia (L ≃ₐ[K] L)).Normal] {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     orderOf (QuotientGroup.mk' (Q.inertia (L ≃ₐ[K] L)) σ) = Q.inertiaDeg (𝓞 K) := by
@@ -269,10 +279,11 @@ section
 
 variable [IsGalois K L]
 
-/-- **The order of a Frobenius element is the inertia degree.** For `Q` unramified over `𝓞 K`, an
-arithmetic Frobenius `σ` at `Q` has `orderOf σ = f(Q / 𝔭)`.
+/-- *The order of a Frobenius element is the inertia degree.* For {lean}`Q` unramified over
+{lean}`𝓞 K`, an arithmetic Frobenius {lean}`σ` at {lean}`Q` has
+$`\operatorname{orderOf}(\sigma) = f(Q / \mathfrak{p})`.
 
-The decomposition group injects into the residue Galois group, where the image of `σ` is the
+The decomposition group injects into the residue Galois group, where the image of {lean}`σ` is the
 residue Frobenius; that automorphism has order the degree of the residue extension, which is the
 inertia degree. -/
 theorem orderOf_eq_inertiaDeg_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
@@ -287,7 +298,7 @@ theorem orderOf_eq_inertiaDeg_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
   exact (Subgroup.orderOf_coe (⟨σ, hσ.mem_stabilizer⟩ :
     MulAction.stabilizer (L ≃ₐ[K] L) Q)).trans key
 
-/-- **The decomposition group of an unramified prime has order the inertia degree.** -/
+/-- *The decomposition group of an unramified prime has order the inertia degree.* -/
 theorem card_stabilizer_eq_inertiaDeg_of_isUnramifiedAt (Q : Ideal (𝓞 L))
     [Q.IsPrime] [Algebra.IsUnramifiedAt (𝓞 K) Q] :
     Nat.card (MulAction.stabilizer (L ≃ₐ[K] L) Q) = Q.inertiaDeg (𝓞 K) := by
@@ -295,9 +306,9 @@ theorem card_stabilizer_eq_inertiaDeg_of_isUnramifiedAt (Q : Ideal (𝓞 L))
     (isUnramifiedAt_iff_inertia_eq_bot Q).mp ‹_›]
   simp
 
-/-- **A Frobenius element generates the decomposition group.** At an unramified prime `Q` the
-cyclic subgroup generated by an arithmetic Frobenius at `Q` is the whole decomposition group,
-both having `f(Q / 𝔭)` elements. -/
+/-- *A Frobenius element generates the decomposition group.* At an unramified prime {lean}`Q` the
+cyclic subgroup generated by an arithmetic Frobenius at {lean}`Q` is the whole decomposition group,
+both having $`f(Q / \mathfrak{p})` elements. -/
 theorem zpowers_eq_stabilizer_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Subgroup.zpowers σ = MulAction.stabilizer (L ≃ₐ[K] L) Q := by
@@ -310,8 +321,8 @@ theorem zpowers_eq_stabilizer_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     orderOf_eq_inertiaDeg_of_isArithFrobAt Q hσ,
     card_stabilizer_eq_inertiaDeg_of_isUnramifiedAt Q]
 
-/-- **The decomposition group of an unramified prime is cyclic.** A Frobenius element exists at
-every nonzero prime of `𝓞 L`, and at an unramified prime it generates the decomposition group. -/
+/-- *The decomposition group of an unramified prime is cyclic.* A Frobenius element exists at every
+nonzero prime of {lean}`𝓞 L`, and at an unramified prime it generates the decomposition group. -/
 theorem isCyclic_stabilizer_of_isUnramifiedAt (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥)
     [Algebra.IsUnramifiedAt (𝓞 K) Q] : IsCyclic (MulAction.stabilizer (L ≃ₐ[K] L) Q) := by
   obtain ⟨σ, hσ⟩ := NumberField.exists_isArithFrobAt K Q hQ
@@ -322,10 +333,11 @@ end
 
 /-! ### The decomposition group at a possibly ramified prime -/
 
-/-- **A Frobenius and the inertia subgroup generate the decomposition group.** Inside the
-decomposition group of a prime `Q`, the subgroup generated by an arithmetic Frobenius `σ` at `Q`
-together with the inertia subgroup is everything. No unramifiedness is needed; at an unramified
-prime this recovers `Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`. -/
+/-- *A Frobenius and the inertia subgroup generate the decomposition group.* Inside the
+decomposition group of a prime {lean}`Q`, the subgroup generated by an arithmetic Frobenius
+{lean}`σ` at {lean}`Q` together with the inertia subgroup is everything. No unramifiedness is
+needed; at an unramified prime this recovers {name}`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`.
+-/
 -- The residue automorphism of any element of `D(Q)` is a power of the residue Frobenius, so the
 -- element differs from the corresponding power of `σ` by an element of the kernel of the residue
 -- action, which is the inertia subgroup.
@@ -355,10 +367,10 @@ theorem zpowers_sup_inertia_eq_top_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPr
   convert hmem using 1
   group
 
-/-- **The decomposition group is generated by a Frobenius and the inertia subgroup.** For a
-prime `Q` and an arithmetic Frobenius `σ` at `Q`, the decomposition group of `Q` in
-`Gal(L/K)` is `⟨σ⟩ ⊔ I(Q)`. At an unramified prime the inertia subgroup is trivial and this is
-`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`. -/
+/-- *The decomposition group is generated by a Frobenius and the inertia subgroup.* For a prime
+{lean}`Q` and an arithmetic Frobenius {lean}`σ` at {lean}`Q`, the decomposition group of {lean}`Q`
+in $`\operatorname{Gal}(L/K)` is $`\langle\sigma\rangle \sqcup I(Q)`. At an unramified prime the
+inertia subgroup is trivial and this is {name}`Ideal.zpowers_eq_stabilizer_of_isArithFrobAt`. -/
 theorem zpowers_sup_inertia_eq_stabilizer_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Subgroup.zpowers σ ⊔ Q.inertia (L ≃ₐ[K] L) = MulAction.stabilizer (L ≃ₐ[K] L) Q := by
@@ -369,9 +381,9 @@ theorem zpowers_sup_inertia_eq_stabilizer_of_isArithFrobAt (Q : Ideal (𝓞 L)) 
     ← MonoidHom.range_eq_map, Subgroup.range_subtype] at h
   exact h
 
-/-- **Frobenius modulo inertia generates `D / I`.** At any prime `Q`, the coset of an arithmetic
-Frobenius `σ` at `Q` generates the quotient `D(Q) / I(Q)` of the decomposition group by the
-inertia subgroup. -/
+/-- *Frobenius modulo inertia generates $`D / I`.* At any prime {lean}`Q`, the coset of an
+arithmetic Frobenius {lean}`σ` at {lean}`Q` generates the quotient $`D(Q) / I(Q)` of the
+decomposition group by the inertia subgroup. -/
 theorem zpowers_mk_eq_top_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Subgroup.zpowers (QuotientGroup.mk
@@ -384,11 +396,12 @@ theorem zpowers_mk_eq_top_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     QuotientGroup.map_mk'_self, sup_bot_eq] at h
   exact h
 
-/-- **The orbit of a point fixed by inertia under the decomposition group is its orbit under a
-Frobenius.** Let `Gal(L/K)` act on a set, and let `x` be a point fixed by the inertia subgroup of
-a prime `Q`. Then the orbit of `x` under the decomposition group of `Q` is its orbit under the
-cyclic group generated by any arithmetic Frobenius at `Q`. This is how a Frobenius at a possibly
-ramified prime of a Galois closure still determines the splitting in an unramified subfield. -/
+/-- *The orbit of a point fixed by inertia under the decomposition group is its orbit under a
+Frobenius.* Let $`\operatorname{Gal}(L/K)` act on a set, and let {lean}`x` be a point fixed by the
+inertia subgroup of a prime {lean}`Q`. Then the orbit of {lean}`x` under the decomposition group of
+{lean}`Q` is its orbit under the cyclic group generated by any arithmetic Frobenius at {lean}`Q`.
+This is how a Frobenius at a possibly ramified prime of a Galois closure still determines the
+splitting in an unramified subfield. -/
 theorem orbit_stabilizer_eq_orbit_zpowers_of_isArithFrobAt {X : Type*} [MulAction (L ≃ₐ[K] L) X]
     (Q : Ideal (𝓞 L)) [Q.IsPrime] {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) (x : X)
     (hI : ∀ τ ∈ Q.inertia (L ≃ₐ[K] L), τ • x = x) :
@@ -413,10 +426,11 @@ theorem orbit_stabilizer_eq_orbit_zpowers_of_isArithFrobAt {X : Type*} [MulActio
   · rintro _ ⟨g, rfl⟩
     exact ⟨⟨g, Subgroup.zpowers_le.mpr hσ.mem_stabilizer g.property⟩, rfl⟩
 
-/-- **The residue degree divides the order of a Frobenius.** At any prime `Q`, ramified or not,
-the inertia degree `f(Q / 𝔭)` divides the order of an arithmetic Frobenius `σ` at `Q`. At an
-unramified prime the two are equal (`Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt`); at a
-ramified prime `σ` is only determined up to the inertia subgroup, and its order can be larger. -/
+/-- *The residue degree divides the order of a Frobenius.* At any prime {lean}`Q`, ramified or not,
+the inertia degree $`f(Q / \mathfrak{p})` divides the order of an arithmetic Frobenius {lean}`σ` at
+{lean}`Q`. At an unramified prime the two are equal
+({name}`Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt`); at a ramified prime {lean}`σ` is only
+determined up to the inertia subgroup, and its order can be larger. -/
 theorem inertiaDeg_dvd_orderOf_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Q.inertiaDeg (𝓞 K) ∣ orderOf σ := by
@@ -424,9 +438,10 @@ theorem inertiaDeg_dvd_orderOf_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     ← Subgroup.orderOf_mk σ hσ.mem_stabilizer]
   exact orderOf_map_dvd _ _
 
-/-- **Residue degree one means a Frobenius lies in the inertia subgroup.** At any prime `Q`,
-ramified or not, the inertia degree `f(Q / 𝔭)` is `1` exactly when an arithmetic Frobenius at `Q`
-belongs to the inertia subgroup of `Q`, that is, acts trivially on the residue field. -/
+/-- *Residue degree one means a Frobenius lies in the inertia subgroup.* At any prime {lean}`Q`,
+ramified or not, the inertia degree $`f(Q / \mathfrak{p})` is $`1` exactly when an arithmetic
+Frobenius at {lean}`Q` belongs to the inertia subgroup of {lean}`Q`, that is, acts trivially on the
+residue field. -/
 theorem inertiaDeg_eq_one_iff_mem_inertia_of_isArithFrobAt (Q : Ideal (𝓞 L)) [Q.IsPrime]
     {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q) :
     Q.inertiaDeg (𝓞 K) = 1 ↔ σ ∈ Q.inertia (L ≃ₐ[K] L) := by
@@ -439,10 +454,11 @@ section
 
 variable [IsGalois K L]
 
-/-- **A subgroup containing every Frobenius at `Q` contains the decomposition group of `Q`.** For a
-nonzero prime `Q` of `𝓞 L`, if a subgroup `H` of `Gal(L/K)` contains every arithmetic Frobenius
-element at `Q`, then it contains the decomposition group of `Q`. At an unramified prime the
-Frobenius element is unique, so the hypothesis asks only that it lie in `H`. -/
+/-- *A subgroup containing every Frobenius at {lean}`Q` contains the decomposition group of
+{lean}`Q`.* For a nonzero prime {lean}`Q` of {lean}`𝓞 L`, if a subgroup {lean}`H` of
+$`\operatorname{Gal}(L/K)` contains every arithmetic Frobenius element at {lean}`Q`, then it
+contains the decomposition group of {lean}`Q`. At an unramified prime the Frobenius element is
+unique, so the hypothesis asks only that it lie in {lean}`H`. -/
 theorem stabilizer_le_of_forall_isArithFrobAt_mem (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q ≠ ⊥)
     {H : Subgroup (L ≃ₐ[K] L)} (hH : ∀ σ : L ≃ₐ[K] L, IsArithFrobAt (𝓞 K) σ Q → σ ∈ H) :
     MulAction.stabilizer (L ≃ₐ[K] L) Q ≤ H := by
@@ -462,10 +478,10 @@ section
 
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **Frobenius elements are conjugated by the automorphism action on primes.** At an unramified
-prime `Q` with arithmetic Frobenius `σ`, an element of `Gal(L/K)` is an arithmetic Frobenius at the
-translated prime `τ • Q` exactly when it is the conjugate `τ σ τ⁻¹`.
-The extension need not be normal. -/
+/-- *Frobenius elements are conjugated by the automorphism action on primes.* At an unramified prime
+{lean}`Q` with arithmetic Frobenius {lean}`σ`, an element of $`\operatorname{Gal}(L/K)` is an
+arithmetic Frobenius at the translated prime $`\tau \cdot Q` exactly when it is the conjugate
+$`\tau \sigma \tau^{-1}`. The extension need not be normal. -/
 theorem isArithFrobAt_pointwise_smul_iff_eq_conj (Q : Ideal (𝓞 L)) [Q.IsPrime]
     [Algebra.IsUnramifiedAt (𝓞 K) Q] {σ : L ≃ₐ[K] L} (hσ : IsArithFrobAt (𝓞 K) σ Q)
     (τ ρ : L ≃ₐ[K] L) :

@@ -11,11 +11,13 @@ import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import TauCeti.FieldTheory.IntermediateField.Lift
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
 
+set_option doc.verso true
+
 /-!
 # Root discriminants of composita
 
 Taking degree-normalized roots of Mathlib's absolute-discriminant formula
-`NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow` gives a product
+{name}`NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow` gives a product
 formula for root discriminants. Coprime discriminants give the linear disjointness
 required by that formula when one of the two fields is Galois.
 -/
@@ -55,7 +57,7 @@ variable {L : Type*} [Field L] [NumberField L] {K F : IntermediateField ℚ L}
 
 /-- The absolute discriminant of a compositum of fields with coprime discriminants is the
 product of the two absolute discriminants raised to the opposite degrees, if the first field
-is Galois over `ℚ`. The ambient number field need not be the compositum. -/
+is Galois over $`\mathbb{Q}`. The ambient number field need not be the compositum. -/
 theorem natAbs_discr_sup_of_isCoprime_discr [IsGalois ℚ K]
     (hcop : IsCoprime (discr K) (discr F)) :
     (discr (K ⊔ F : IntermediateField ℚ L)).natAbs =
@@ -76,7 +78,7 @@ theorem natAbs_discr_sup_of_isCoprime_discr [IsGalois ℚ K]
   rwa [← hK, ← hF, ← eK.toLinearEquiv.finrank_eq, ← eF.toLinearEquiv.finrank_eq] at hd
 
 /-- The root discriminant on the compositum of intermediate fields of coprime discriminants
-is multiplicative if the first field is Galois over `ℚ`. -/
+is multiplicative if the first field is Galois over $`\mathbb{Q}`. -/
 theorem rootDiscr_sup_eq_mul_of_isCoprime_discr [IsGalois ℚ K]
     (hcop : IsCoprime (discr K) (discr F)) :
     rootDiscr (K ⊔ F : IntermediateField ℚ L) = rootDiscr K * rootDiscr F := by

@@ -17,76 +17,94 @@ import TauCeti.Algebra.Module.Equiv.Basic
 import TauCeti.NumberTheory.NumberField.Countable
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Fourier.SchwartzBruhat.LatticeSum
 import TauCeti.Topology.Algebra.Module.Equiv.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilated Poisson summation and the adelic theta function
 
-Let `K` be a number field, `f ∈ S(𝔸_K)` an adelic Schwartz–Bruhat function and
-`𝓕 f (y) = ∫ ψ (-x y) f (x) dμ_𝔸 (x)` its Fourier transform for the standard character and the
-normalized Haar measure `μ_𝔸`. For an idele `a` with idele norm `‖a‖`, this file proves the
-**dilated Poisson summation formula**
+Let $`K` be a number field, $`f \in S(\mathbb{A}_K)` an adelic Schwartz–Bruhat function and
+$`\mathcal{F} f(y) = \int \psi(-x y) f(x) \, d\mu_{\mathbb{A}}(x)` its Fourier transform for the
+standard character and the normalized Haar measure $`\mu_{\mathbb{A}}`. For an idele $`a` with idele
+norm $`\|a\|`, this file proves the *dilated Poisson summation formula*
 
-`∑_{ξ ∈ K} f (a ξ) = ‖a‖⁻¹ |d_K|^(-1/2) ∑_{ξ ∈ K} 𝓕 f (a⁻¹ ξ)`
+$`\sum_{\xi \in K} f(a \xi) = \|a\|^{-1} |d_K|^{-1/2} \sum_{\xi \in K} \mathcal{F} f(a^{-1} \xi)`
 
-(`tsum_comp_mul_algebraMap`). For the transform `𝓕_sd = |d_K|^(-1/2) 𝓕` of the self-dual
-measure (`adeleSelfDualFourier`) it reads `∑_{ξ ∈ K} f (a ξ) = ‖a‖⁻¹ ∑_{ξ ∈ K} 𝓕_sd f (a⁻¹ ξ)`.
+({forward (full := TauCeti.GlobalNumberFields.tsum_comp_mul_algebraMap)}`tsum_comp_mul_algebraMap`).
+For the transform $`\mathcal{F}_{\mathrm{sd}} = |d_K|^{-1/2} \mathcal{F}` of the self-dual measure
+({forward_lean (ns := TauCeti.GlobalNumberFields)}`adeleSelfDualFourier`) it reads
+$`\sum_{\xi \in K} f(a \xi) = \|a\|^{-1} \sum_{\xi \in K} \mathcal{F}_{\mathrm{sd}} f(a^{-1} \xi)`.
 It is Poisson summation
-(`tsum_adeleFourier_algebraMap`) for the dilated function `f (a ·)`, whose transform is
-`‖a‖⁻¹ 𝓕 f (a⁻¹ ·)` (`adeleFourier_comp_mul`).
+({name (full := TauCeti.GlobalNumberFields.tsum_adeleFourier_algebraMap)}`tsum_adeleFourier_algebraMap`)
+for the dilated function $`f (a \cdot)`, whose transform is
+$`\|a\|^{-1} \mathcal{F} f(a^{-1} \cdot)`
+({name (full := TauCeti.GlobalNumberFields.adeleFourier_comp_mul)}`adeleFourier_comp_mul`).
 
-The **adelic theta function** `θ_f (a) = ∑_{ξ ∈ K^×} f (a ξ)` depends only on the idele class
-of `a` (`adelicTheta`). Splitting off the term `ξ = 0` on both sides of the dilated formula gives
-the **adelic Riemann–Roch theorem**
+The *adelic theta function* $`\theta_f(a) = \sum_{\xi \in K^\times} f(a \xi)` depends only on the
+idele class of $`a` ({forward (full := TauCeti.GlobalNumberFields.adelicTheta)}`adelicTheta`).
+Splitting off the term $`\xi = 0` on both sides of the dilated formula gives the *adelic
+Riemann–Roch theorem*
 
-`θ_f (c) = ‖c‖⁻¹ |d_K|^(-1/2) (θ_{𝓕 f} (c⁻¹) + 𝓕 f (0)) - f (0)`
+$`\theta_f(c) = \|c\|^{-1} |d_K|^{-1/2} (\theta_{\mathcal{F} f}(c^{-1}) + \mathcal{F} f(0)) - f(0)`
 
-for every idele class `c` (`adelicTheta_riemannRoch`), that is
-`θ_f (c) = ‖c‖⁻¹ θ_{𝓕_sd f} (c⁻¹) + ‖c‖⁻¹ 𝓕_sd f (0) - f (0)` for the self-dual transform
-(`adelicTheta_riemannRoch_selfDual`).
+for every idele class $`c`
+({forward (full := TauCeti.GlobalNumberFields.adelicTheta_riemannRoch)}`adelicTheta_riemannRoch`),
+that is
+$`\theta_f(c) = \|c\|^{-1} \theta_{\mathcal{F}_{\mathrm{sd}} f}(c^{-1}) + \|c\|^{-1} \mathcal{F}_{\mathrm{sd}} f(0) - f(0)`
+for the self-dual transform
+({forward (full := TauCeti.GlobalNumberFields.adelicTheta_riemannRoch_selfDual)}`adelicTheta_riemannRoch_selfDual`).
 
-For `f ∈ S(𝔸_K)` the series `∑_{ξ ∈ K} |f (a (x + ξ))|` converges uniformly for `(a, x)` in a
-compact set of pairs of an idele and an adele: its terms have a summable majorant
-(`exists_summable_forall_norm_comp_mul_add_algebraMap_le`), the one-coordinate case of the
-majorant on `𝔸^ι` (`exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`).
-Hence `(a, x) ↦ ∑_{ξ ∈ K} f (a (x + ξ))` is continuous, and so is `θ_f` on the idele class
-group (`continuous_adelicTheta`).
+For $`f \in S(\mathbb{A}_K)` the series $`\sum_{\xi \in K} |f (a (x + \xi))|` converges uniformly
+for $`(a, x)` in a compact set of pairs of an idele and an adele: its terms have a summable majorant
+({forward (full := TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_mul_add_algebraMap_le)}`exists_summable_forall_norm_comp_mul_add_algebraMap_le`),
+the one-coordinate case of the majorant on $`\mathbb{A}^{\iota}`
+({name (full := TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le)}`exists_summable_forall_norm_comp_linearEquiv_add_algebraMap_le`).
+Hence $`(a, x) \mapsto \sum_{\xi \in K} f (a (x + \xi))` is continuous, and so is $`\theta_f` on the
+idele class group
+({forward (full := TauCeti.GlobalNumberFields.continuous_adelicTheta)}`continuous_adelicTheta`).
 
 ## Main definitions
 
-* `TauCeti.GlobalNumberFields.adelicTheta`: the theta function `θ_f (c) = ∑_{ξ ∈ K^×} f (a ξ)`
-  of a function `f` on `𝔸_K`, on the idele class group, for any representative `a` of `c`.
+* {forward}`TauCeti.GlobalNumberFields.adelicTheta`: the theta function
+  $`\theta_f(c) = \sum_{\xi \in K^\times} f(a \xi)` of a function $`f` on $`\mathbb{A}_K`, on the
+  idele class group, for any representative $`a` of $`c`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.tsum_comp_mul_algebraMap`: dilated Poisson summation for the
+* {forward}`TauCeti.GlobalNumberFields.tsum_comp_mul_algebraMap`: dilated Poisson summation for the
   normalized measure.
-* `TauCeti.GlobalNumberFields.tsum_comp_mul_algebraMap_eq_inv_ideleNorm_mul_tsum`: the same in
-  the self-dual normalization.
-* `TauCeti.GlobalNumberFields.adelicTheta_riemannRoch`: the adelic Riemann–Roch theorem for the
-  normalized measure.
-* `TauCeti.GlobalNumberFields.adelicTheta_riemannRoch_selfDual`: the same in the self-dual
+* {forward}`TauCeti.GlobalNumberFields.tsum_comp_mul_algebraMap_eq_inv_ideleNorm_mul_tsum`: the same
+  in the self-dual normalization.
+* {forward}`TauCeti.GlobalNumberFields.adelicTheta_riemannRoch`: the adelic Riemann–Roch theorem for
+  the normalized measure.
+* {forward}`TauCeti.GlobalNumberFields.adelicTheta_riemannRoch_selfDual`: the same in the self-dual
   normalization.
-* `TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_mul_add_algebraMap_le`,
-  `TauCeti.GlobalNumberFields.tendstoUniformlyOn_tsum_norm_comp_mul_add_algebraMap`: uniform
-  domination and uniform convergence of `∑_{ξ ∈ K} |f (a (x + ξ))|` on compact sets.
-* `TauCeti.GlobalNumberFields.continuous_tsum_comp_mul_add_algebraMap`: continuity of
-  `(a, x) ↦ ∑_{ξ ∈ K} f (a (x + ξ))`.
-* `TauCeti.GlobalNumberFields.continuous_adelicTheta`: continuity of the adelic theta function.
-* `TauCeti.GlobalNumberFields.measurable_adelicTheta`: measurability for a function measurable on
-  the ideles, without any pointwise convergence assumption.
+* {forward}`TauCeti.GlobalNumberFields.exists_summable_forall_norm_comp_mul_add_algebraMap_le`,
+  {forward}`TauCeti.GlobalNumberFields.tendstoUniformlyOn_tsum_norm_comp_mul_add_algebraMap`:
+  uniform domination and uniform convergence of $`\sum_{\xi \in K} |f (a (x + \xi))|` on compact
+  sets.
+* {forward}`TauCeti.GlobalNumberFields.continuous_tsum_comp_mul_add_algebraMap`: continuity of
+  $`(a, x) \mapsto \sum_{\xi \in K} f (a (x + \xi))`.
+* {forward}`TauCeti.GlobalNumberFields.continuous_adelicTheta`: continuity of the adelic theta
+  function.
+* {forward}`TauCeti.GlobalNumberFields.measurable_adelicTheta`: measurability for a function
+  measurable on the ideles, without any pointwise convergence assumption.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels
-  and A. Fröhlich, eds., *Algebraic Number Theory* (1967), §4.2 (Theorem 4.2.1).
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
-* The theta function and the Riemann–Roch identity follow `adelicTheta` and
-  `adelicTheta_riemannRoch` (Definition 2.2.3.1 and Theorem 2.2.3.2 of the formalised text) in the
-  Riemann–Masullo formalisation, https://github.com/mccorvie/riemann-masullo,
-  `Ch02_AdelicTheta/Sec2a.lean`, which works on Bruhat's intrinsic Schwartz–Bruhat space with the
-  additive Tamagawa measure. The uniform convergence and the continuity statements follow its
-  `adelicAverage_summableUniformlyOn` and `adelicAverage_continuous` (Lemma 2.2.2.1 of the
-  formalised text).
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels
+  and A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §4.2 (Theorem 4.2.1).
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
+* The theta function and the Riemann–Roch identity follow
+  {forward (full := TauCeti.GlobalNumberFields.adelicTheta)}`adelicTheta` and
+  {forward (full := TauCeti.GlobalNumberFields.adelicTheta_riemannRoch)}`adelicTheta_riemannRoch`
+  (Definition 2.2.3.1 and Theorem 2.2.3.2 of the formalised text) in the Riemann–Masullo
+  formalisation, https://github.com/mccorvie/riemann-masullo, the file Sec2a.lean of its second
+  chapter, which works on Bruhat's intrinsic Schwartz–Bruhat space with the additive Tamagawa
+  measure. The uniform convergence and the continuity statements follow its lemma on the uniform
+  summability of the adelic average and its lemma on the continuity of the adelic average
+  (Lemma 2.2.2.1 of the formalised text).
 -/
 
 public section
@@ -101,13 +119,15 @@ variable {K : Type*} [Field K] [NumberField K]
 
 /-! ### Dilated Poisson summation -/
 
-/-- For `f ∈ S(𝔸_K)` and an idele `a`, the function `ξ ↦ f (a ξ)` is summable over `K`. -/
+/-- For $`f \in S(\mathbb{A}_K)` and an idele {lean}`a`, the function $`\xi \mapsto f(a \xi)` is
+summable over {lean}`K`. -/
 theorem summable_comp_mul_algebraMap (a : IdeleGroup (𝓞 K) K) {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     Summable fun ξ : K ↦ f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) :=
   summable_algebraMap_of_mem_adeleSchwartzBruhat (comp_mul_mem_adeleSchwartzBruhat a hf)
 
-/-- For `f ∈ S(𝔸_K)` and an idele `a`, the function `ξ ↦ 𝓕 f (a ξ)` is summable over `K`. -/
+/-- For $`f \in S(\mathbb{A}_K)` and an idele {lean}`a`, the function
+$`\xi \mapsto \mathcal{F} f(a \xi)` is summable over {lean}`K`. -/
 theorem summable_adeleFourier_mul_algebraMap (a : IdeleGroup (𝓞 K) K) {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     Summable fun ξ : K ↦ adeleFourier K f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) := by
@@ -116,10 +136,11 @@ theorem summable_adeleFourier_mul_algebraMap (a : IdeleGroup (𝓞 K) K) {f : �
   refine (summable_mul_left_iff ?_).1 h
   exact Complex.ofReal_ne_zero.2 (inv_ne_zero (NNReal.coe_ne_zero.2 (Units.ne_zero _)))
 
-/-- **Dilated Poisson summation on the adeles.** For `f ∈ S(𝔸_K)`, its transform `𝓕 f` for the
-normalized measure and an idele `a` with idele norm `‖a‖`,
-`∑_{ξ ∈ K} f (a ξ) = ‖a‖⁻¹ |d_K|^(-1/2) ∑_{ξ ∈ K} 𝓕 f (a⁻¹ ξ)`; both series converge
-(`summable_comp_mul_algebraMap`, `summable_adeleFourier_mul_algebraMap`). -/
+/-- *Dilated Poisson summation on the adeles.* For $`f \in S(\mathbb{A}_K)`, its transform
+$`\mathcal{F} f` for the normalized measure and an idele {lean}`a` with idele norm $`\|a\|`,
+$`\sum_{\xi \in K} f(a \xi) = \|a\|^{-1} |d_K|^{-1/2} \sum_{\xi \in K} \mathcal{F} f(a^{-1} \xi)`;
+both series converge ({name}`summable_comp_mul_algebraMap`,
+{name}`summable_adeleFourier_mul_algebraMap`). -/
 theorem tsum_comp_mul_algebraMap (a : IdeleGroup (𝓞 K) K) {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     ∑' ξ : K, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) =
@@ -131,8 +152,10 @@ theorem tsum_comp_mul_algebraMap (a : IdeleGroup (𝓞 K) K) {f : 𝔸[K] → �
     Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (abs_pos.2 (by exact_mod_cast discr_ne_zero K)))
   rw [mul_comm _ (√|(discr K : ℝ)| : ℂ)⁻¹, mul_assoc, h, inv_mul_cancel_left₀ hd]
 
-/-- **Dilated Poisson summation in the self-dual normalization.** For the transform `𝓕_sd` of the
-self-dual measure and an idele `a`, `∑_{ξ ∈ K} f (a ξ) = ‖a‖⁻¹ ∑_{ξ ∈ K} 𝓕_sd f (a⁻¹ ξ)`. -/
+/-- *Dilated Poisson summation in the self-dual normalization.* For the transform
+$`\mathcal{F}_{\mathrm{sd}}` of the self-dual measure and an idele {lean}`a`,
+$`\sum_{\xi \in K} f(a \xi) = \|a\|^{-1} \sum_{\xi \in K} \mathcal{F}_{\mathrm{sd}} f(a^{-1} \xi)`.
+-/
 theorem tsum_comp_mul_algebraMap_eq_inv_ideleNorm_mul_tsum (a : IdeleGroup (𝓞 K) K)
     {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     ∑' ξ : K, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) =
@@ -144,8 +167,8 @@ theorem tsum_comp_mul_algebraMap_eq_inv_ideleNorm_mul_tsum (a : IdeleGroup (𝓞
 
 /-! ### The adelic theta function -/
 
-/-- Multiplying the argument by a principal idele permutes the nonzero elements of `K`, so the
-sum over `K^×` of `f (a ξ)` depends only on the idele class of `a`. -/
+/-- Multiplying the argument by a principal idele permutes the nonzero elements of {lean}`K`, so the
+sum over $`K^\times` of $`f(a \xi)` depends only on the idele class of {lean}`a`. -/
 private theorem tsum_units_comp_mul_eq_of_leftRel (f : 𝔸[K] → ℂ) {a b : IdeleGroup (𝓞 K) K}
     (h : a⁻¹ * b ∈ IdeleGroup.principalSubgroup (𝓞 K) K) :
     ∑' ξ : Kˣ, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) =
@@ -159,35 +182,39 @@ private theorem tsum_units_comp_mul_eq_of_leftRel (f : 𝔸[K] → ℂ) {a b : I
     map_mul, mul_assoc]
 
 variable (K) in
-/-- **The adelic theta function** of a function `f` on `𝔸_K`: on the class of an idele `a`,
-`θ_f (a) = ∑_{ξ ∈ K^×} f (a ξ)` (`adelicTheta_mk`). It is well defined on the idele class group
-because multiplication by `γ ∈ K^×` permutes `K^×`. -/
+/-- *The adelic theta function* of a function {lean}`f` on $`\mathbb{A}_K`: on the class of an idele
+$`a`, $`\theta_f(a) = \sum_{\xi \in K^\times} f(a \xi)` ({forward}`adelicTheta_mk`). It is well
+defined on the idele class group because multiplication by $`\gamma \in K^\times` permutes
+$`K^\times`. -/
 def adelicTheta (f : 𝔸[K] → ℂ) : IdeleClassGroup (𝓞 K) K → ℂ :=
   Quotient.lift (fun a : IdeleGroup (𝓞 K) K ↦ ∑' ξ : Kˣ, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ))
     fun _ _ h ↦ tsum_units_comp_mul_eq_of_leftRel f (QuotientGroup.leftRel_apply.1 h)
 
-/-- The adelic theta function at the class of an idele `a` is `∑_{ξ ∈ K^×} f (a ξ)`. -/
+/-- The adelic theta function at the class of an idele {lean}`a` is
+$`\sum_{\xi \in K^\times} f(a \xi)`. -/
 @[simp]
 theorem adelicTheta_mk (f : 𝔸[K] → ℂ) (a : IdeleGroup (𝓞 K) K) :
     adelicTheta K f a = ∑' ξ : Kˣ, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) :=
   (rfl)
 
-/-- The adelic theta function is homogeneous: `θ_{r f} = r θ_f`. -/
+/-- The adelic theta function is homogeneous: $`\theta_{r f} = r \theta_f`. -/
 theorem adelicTheta_const_mul (r : ℂ) (f : 𝔸[K] → ℂ) (c : IdeleClassGroup (𝓞 K) K) :
     adelicTheta K (fun x ↦ r * f x) c = r * adelicTheta K f c := by
   induction c using QuotientGroup.induction_on with
   | H a => simp only [adelicTheta_mk, tsum_mul_left]
 
-/-- For `f ∈ S(𝔸_K)` and an idele `a`, `∑_{ξ ∈ K} f (a ξ) = f (0) + θ_f (a)`. -/
+/-- For $`f \in S(\mathbb{A}_K)` and an idele {lean}`a`,
+$`\sum_{\xi \in K} f(a \xi) = f(0) + \theta_f(a)`. -/
 theorem tsum_comp_mul_algebraMap_eq_add_adelicTheta (a : IdeleGroup (𝓞 K) K) {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     ∑' ξ : K, f ((a : 𝔸[K]) * algebraMap K 𝔸[K] ξ) = f 0 + adelicTheta K f a := by
   rw [(summable_comp_mul_algebraMap a hf).tsum_eq_add_tsum_units, map_zero, mul_zero,
     adelicTheta_mk]
 
-/-- **The adelic Riemann–Roch theorem.** For `f ∈ S(𝔸_K)`, its transform `𝓕 f` for the
-normalized measure and an idele class `c` with idele norm `‖c‖`,
-`θ_f (c) = ‖c‖⁻¹ |d_K|^(-1/2) (θ_{𝓕 f} (c⁻¹) + 𝓕 f (0)) - f (0)`. -/
+/-- *The adelic Riemann–Roch theorem.* For $`f \in S(\mathbb{A}_K)`, its transform $`\mathcal{F} f`
+for the normalized measure and an idele class {lean}`c` with idele norm $`\|c\|`,
+$`\theta_f(c) = \|c\|^{-1} |d_K|^{-1/2} (\theta_{\mathcal{F} f}(c^{-1}) + \mathcal{F} f(0)) - f(0)`.
+-/
 theorem adelicTheta_riemannRoch {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K)
     (c : IdeleClassGroup (𝓞 K) K) :
     adelicTheta K f c =
@@ -203,9 +230,11 @@ theorem adelicTheta_riemannRoch {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzB
     rw [ideleClassNorm_mk, ← QuotientGroup.mk_inv, add_comm (adelicTheta _ _ _), ← h,
       add_sub_cancel_left]
 
-/-- **The adelic Riemann–Roch theorem in the self-dual normalization.** For the transform `𝓕_sd`
-of the self-dual measure, `f ∈ S(𝔸_K)` and an idele class `c`,
-`θ_f (c) = ‖c‖⁻¹ θ_{𝓕_sd f} (c⁻¹) + ‖c‖⁻¹ 𝓕_sd f (0) - f (0)`. -/
+/-- *The adelic Riemann–Roch theorem in the self-dual normalization.* For the transform
+$`\mathcal{F}_{\mathrm{sd}}` of the self-dual measure, $`f \in S(\mathbb{A}_K)` and an idele class
+{lean}`c`,
+$`\theta_f(c) = \|c\|^{-1} \theta_{\mathcal{F}_{\mathrm{sd}} f}(c^{-1}) + \|c\|^{-1} \mathcal{F}_{\mathrm{sd}} f(0) - f(0)`.
+-/
 theorem adelicTheta_riemannRoch_selfDual {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K)
     (c : IdeleClassGroup (𝓞 K) K) :
     adelicTheta K f c =
@@ -220,9 +249,9 @@ theorem adelicTheta_riemannRoch_selfDual {f : 𝔸[K] → ℂ} (hf : f ∈ adele
 
 section Continuity
 
-/-- **Uniform domination of adelic lattice sums.** For `f ∈ S(𝔸_K)` and a compact set `S` of pairs
-`(a, x)` of an idele and an adele, there is a summable `u` on `K` with `‖f (a (x + ξ))‖ ≤ u (ξ)`
-for all `ξ ∈ K` and `(a, x) ∈ S`. -/
+/-- *Uniform domination of adelic lattice sums.* For $`f \in S(\mathbb{A}_K)` and a compact set
+{lean}`S` of pairs $`(a, x)` of an idele and an adele, there is a summable $`u` on {lean}`K` with
+$`\|f (a (x + \xi))\| \le u (\xi)` for all $`\xi \in K` and $`(a, x) \in S`. -/
 theorem exists_summable_forall_norm_comp_mul_add_algebraMap_le {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) {S : Set (IdeleGroup (𝓞 K) K × 𝔸[K])} (hS : IsCompact S) :
     ∃ u : K → ℝ, Summable u ∧ ∀ ξ : K, ∀ p ∈ S,
@@ -235,9 +264,9 @@ theorem exists_summable_forall_norm_comp_mul_add_algebraMap_le {f : 𝔸[K] → 
     fun ξ p hp ↦ ?_⟩
   simpa [LinearEquiv.smulOfUnit_apply] using hfu (fun _ ↦ ξ) (p.1, fun _ ↦ p.2) ⟨p, hp, rfl⟩
 
-/-- **Uniform convergence of adelic lattice sums.** For `f ∈ S(𝔸_K)` the series
-`∑_{ξ ∈ K} |f (a (x + ξ))|` converges uniformly for `(a, x)` in a compact set of pairs of an idele
-and an adele. -/
+/-- *Uniform convergence of adelic lattice sums.* For $`f \in S(\mathbb{A}_K)` the series
+$`\sum_{\xi \in K} |f (a (x + \xi))|` converges uniformly for $`(a, x)` in a compact set of pairs of
+an idele and an adele. -/
 theorem tendstoUniformlyOn_tsum_norm_comp_mul_add_algebraMap {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) {S : Set (IdeleGroup (𝓞 K) K × 𝔸[K])} (hS : IsCompact S) :
     TendstoUniformlyOn
@@ -246,8 +275,8 @@ theorem tendstoUniformlyOn_tsum_norm_comp_mul_add_algebraMap {f : 𝔸[K] → �
   obtain ⟨u, hu, hfu⟩ := exists_summable_forall_norm_comp_mul_add_algebraMap_le hf hS
   exact tendstoUniformlyOn_tsum hu fun ξ p hp ↦ (norm_norm _).trans_le (hfu ξ p hp)
 
-/-- For `f ∈ S(𝔸_K)` the series `∑_{ξ ∈ K} f (a (x + ξ))` converges uniformly for `(a, x)` in a
-compact set of pairs of an idele and an adele. -/
+/-- For $`f \in S(\mathbb{A}_K)` the series $`\sum_{\xi \in K} f (a (x + \xi))` converges uniformly
+for $`(a, x)` in a compact set of pairs of an idele and an adele. -/
 theorem tendstoUniformlyOn_tsum_comp_mul_add_algebraMap {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) {S : Set (IdeleGroup (𝓞 K) K × 𝔸[K])} (hS : IsCompact S) :
     TendstoUniformlyOn
@@ -256,8 +285,8 @@ theorem tendstoUniformlyOn_tsum_comp_mul_add_algebraMap {f : 𝔸[K] → ℂ}
   obtain ⟨u, hu, hfu⟩ := exists_summable_forall_norm_comp_mul_add_algebraMap_le hf hS
   exact tendstoUniformlyOn_tsum hu hfu
 
-/-- For `f ∈ S(𝔸_K)` the function `(a, x) ↦ ∑_{ξ ∈ K} f (a (x + ξ))` of an idele and an adele is
-continuous. -/
+/-- For $`f \in S(\mathbb{A}_K)` the function $`(a, x) \mapsto \sum_{\xi \in K} f (a (x + \xi))` of
+an idele and an adele is continuous. -/
 theorem continuous_tsum_comp_mul_add_algebraMap {f : 𝔸[K] → ℂ}
     (hf : f ∈ adeleSchwartzBruhat K) :
     Continuous fun p : IdeleGroup (𝓞 K) K × 𝔸[K] ↦
@@ -269,7 +298,8 @@ theorem continuous_tsum_comp_mul_add_algebraMap {f : 𝔸[K] → ℂ}
   exact (continuous_of_mem_adeleSchwartzBruhat hf).comp
     ((Units.continuous_val.comp continuous_fst).mul (continuous_snd.add continuous_const))
 
-/-- **The adelic theta function is continuous** on the idele class group, for `f ∈ S(𝔸_K)`. -/
+/-- *The adelic theta function is continuous* on the idele class group, for
+$`f \in S(\mathbb{A}_K)`. -/
 theorem continuous_adelicTheta {f : 𝔸[K] → ℂ} (hf : f ∈ adeleSchwartzBruhat K) :
     Continuous (adelicTheta K f) := by
   have h := (continuous_tsum_comp_mul_add_algebraMap hf).comp

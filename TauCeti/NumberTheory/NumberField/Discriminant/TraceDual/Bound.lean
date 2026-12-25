@@ -10,16 +10,21 @@ import TauCeti.NumberTheory.NumberField.Ideal.TraceBound
 import TauCeti.RingTheory.Ideal.Norm.AbsNorm
 import TauCeti.RingTheory.Ideal.Norm.Annihilator
 
+set_option doc.verso true
+
 /-!
 # Trace lengths in the dual of a Hermitian lattice
 
-The annihilator of `L∨ / (L ∩ L∨)`, where `L∨` is the integral dual, clears the extra
+The annihilator of $`L\lor / (L \cap L\lor)`, where $`L\lor` is the integral dual, clears the extra
 denominators in the self-pairings of trace-dual vectors. Its norm is bounded by the index
-`[L∨ : L ∩ L∨]`. This yields the lower bound on squared trace lengths needed in the
+$`[L\lor : L \cap L\lor]`. This yields the lower bound on squared trace lengths needed in the
 transference argument for short vectors. The estimate is the trace-length step of
-`Lib/Adelic/Reduction/FirstMinimumShortBases.lean` in [lsernau/grh-lean][short-proof].
+[Lib/Adelic/Reduction/FirstMinimumShortBases.lean][FirstMinimumShortBases] in
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[FirstMinimumShortBases]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean
 -/
 
 public section
@@ -29,10 +34,12 @@ open Module
 
 namespace LinearMap
 
-/-- For a trace-dual vector `x` with nonzero, totally nonnegative self-pairing, the trace of
-`B x x` is at least `[K : ℚ] · (|disc K|² q)^(-1/[K : ℚ])`, where `q` is the index of
-`L ∩ L∨` in the integral dual `L∨`. If `L` is integral then `q = [L∨ : L]`; if `L` contains
-its integral dual then `q = 1`. For infinite index the bound reads `0 ≤ Tr(B x x)`. -/
+/-- For a trace-dual vector {lean}`x` with nonzero, totally nonnegative self-pairing, the trace of
+{lean}`B x x` is at least
+$`[K : \mathbb{Q}] \cdot (|\operatorname{disc}(K)|^2 q)^{-1/[K : \mathbb{Q}]}`, where $`q` is the
+index of $`L \cap L\lor` in the integral dual $`L\lor`. If {lean}`L` is integral then
+$`q = [L\lor : L]`; if {lean}`L` contains its integral dual then $`q = 1`. For infinite index the
+bound reads $`0 \le \operatorname{Tr}(B x x)`. -/
 theorem finrank_mul_discr_sq_mul_relIndex_rpow_neg_inv_le_trace_apply_self
     {K V : Type*} [Field K] [NumberField K] [AddCommGroup V] [Module K V]
     [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] {σ : K ≃ₐ[ℚ] K}

@@ -14,72 +14,92 @@ import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.NumberTheory.NumberField.Global.Adeles.CompactOpenSubmodule
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.Topology.Algebra.Matrix.SpanCol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplier of `GL_n` of the finite adeles
+# The multiplier of $`\operatorname{GL}_n` of the finite adeles
 
-Let `E` be a number field, `𝔸_f` its finite adeles and `Ô` the integral ones. For
-`g ∈ GL_n(𝔸_f)`, a *saturating* matrix `u ∈ GL_n(𝔸_f)` is one with `u` and `g u` integral and
-`u⁻¹ = l + m g` for integral `l`, `m` (`Matrix.GeneralLinearGroup.IsSaturating`). This file shows
-that saturating matrices exist and that they are exactly the `u` with `u Ôⁿ = Ôⁿ ∩ g⁻¹Ôⁿ`; two of
-them differ by an element of `GL_n(Ô)` (`Matrix.GeneralLinearGroup.IsSaturating.exists_eq_mul_map`).
-Hence the class `Δ(g)` of `det u` modulo the integral
-units `Ô^×` depends on `g` alone (`NumberField.FiniteAdeleRing.glMultiplier`), and so does
-`Δ_χ(g) = χ(det u)` for every character `χ` of the finite ideles trivial on `Ô^×`: it is the image
-of `Δ(g)` under the character that `χ` induces on `𝔸_f^× / Ô^×`. Moreover `[Ôⁿ : Ôⁿ ∩ g⁻¹Ôⁿ]` is
-the generalised index `[det u]`.
+Let $`E` be a number field, $`\mathbb{A}_f` its finite adeles and {forward_lean}`Ô` the integral
+ones. For $`g \in \operatorname{GL}_n(\mathbb{A}_f)`, a _saturating_ matrix
+$`u \in \operatorname{GL}_n(\mathbb{A}_f)` is one with $`u` and $`g u` integral and
+$`u^{-1} = l + m g` for integral $`l`, $`m` ({name}`Matrix.GeneralLinearGroup.IsSaturating`). This
+file shows that saturating matrices exist and that they are exactly the $`u` with
+$`u \hat{O}^n = \hat{O}^n \cap g^{-1}\hat{O}^n`; two of them differ by an element of
+$`\operatorname{GL}_n(\hat{O})` ({name}`Matrix.GeneralLinearGroup.IsSaturating.exists_eq_mul_map`).
+Hence the class $`\Delta(g)` of $`\det u` modulo the integral units $`\hat{O}^\times` depends on
+$`g` alone ({forward}`NumberField.FiniteAdeleRing.glMultiplier`), and so does
+$`\Delta_{\chi}(g) = \chi(\det u)` for every character $`\chi` of the finite ideles trivial on
+$`\hat{O}^\times`: it is the image of $`\Delta(g)` under the character that $`\chi` induces on
+$`\mathbb{A}_f^\times / \hat{O}^\times`. Moreover $`[\hat{O}^n : \hat{O}^n \cap g^{-1}\hat{O}^n]` is
+the generalised index $`[\det u]`.
 
-Existence is a lattice statement. A matrix `u` is saturating for `g` exactly when the columns of
-`(u⁻¹)ᵀ` span the lattice `Ôⁿ + gᵀÔⁿ`
-(`Matrix.GeneralLinearGroup.isSaturating_iff_span_col_transpose_eq`). That lattice is the column
-span of `fromCols 1 gᵀ`, so it is compact, and it contains the open `Ôⁿ`, so it is open; hence it
-has a basis by `NumberField.FiniteAdeleRing.exists_basis_span_eq_of_isCompact_of_isOpen`.
-The index `[Ôⁿ : u Ôⁿ]` of an integral `u` is `[det u]`
-(`NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`, in
-`TauCeti.NumberTheory.NumberField.Global.Adeles.Lattice`).
+Existence is a lattice statement. A matrix $`u` is saturating for $`g` exactly when the columns of
+$`(u^{-1})^T` span the lattice $`\hat{O}^n + g^T\hat{O}^n`
+({name}`Matrix.GeneralLinearGroup.isSaturating_iff_span_col_transpose_eq`). That lattice is the
+column span of $`\operatorname{fromCols}(1, g^T)`, so it is compact, and it contains the open
+$`\hat{O}^n`, so it is open; hence it has a basis by
+{name}`NumberField.FiniteAdeleRing.exists_basis_span_eq_of_isCompact_of_isOpen`. The index
+$`[\hat{O}^n : u \hat{O}^n]` of an integral $`u` is $`[\det u]`
+({name}`NumberField.FiniteAdeleRing.genIndex_det_eq_relIndex`, in
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.Lattice`).
 
-The multiplier satisfies the following laws, which pass to every `Δ_χ`:
+The multiplier satisfies the following laws, which pass to every $`\Delta_{\chi}`:
 
-* `Δ(k g k') = Δ(g)` for `k`, `k' ∈ GL_n(Ô)`, and `Δ(g) = 1` if `g` is integral;
-* `Δ(k d k') = ∏ᵢ δᵢ` for `d` diagonal, where `δᵢ Ô = Ô ∩ dᵢ⁻¹ Ô`;
-* `Δ(g⁻¹) = det g · Δ(g)` and `Δ(gᵀ) = Δ(g)`;
-* `Δ(σ g) = σ Δ(g)` for a ring homomorphism `σ : 𝔸_f(E) → 𝔸_f(L)` carrying `Ô_E` into `Ô_L`,
-  such as conjugation;
-* `Δ` is invariant under reindexing, and multiplicative on block-diagonal matrices and on
-  products `a b` where `a` is `1` along `1 - e` and `b` is `1` along `e`, for an idempotent `e` of
-  `𝔸_f`: for instance `a` supported at a set `S` of finite places and `b` supported off `S`.
+* $`\Delta(k g k') = \Delta(g)` for $`k`, $`k' \in \operatorname{GL}_n(\hat{O})`, and
+  $`\Delta(g) = 1` if $`g` is integral;
+* $`\Delta(k d k') = \prod_i \delta_i` for $`d` diagonal, where
+  $`\delta_i \hat{O} = \hat{O} \cap d_i^{-1} \hat{O}`;
+* $`\Delta(g^{-1}) = \det g \cdot \Delta(g)` and $`\Delta(g^T) = \Delta(g)`;
+* $`\Delta(\sigma g) = \sigma \Delta(g)` for a ring homomorphism
+  $`\sigma : \mathbb{A}_f(E) \to \mathbb{A}_f(L)` carrying $`\hat{O}_E` into $`\hat{O}_L`, such as
+  conjugation;
+* $`\Delta` is invariant under reindexing, and multiplicative on block-diagonal matrices and on
+  products $`a b` where $`a` is $`1` along $`1 - e` and $`b` is $`1` along $`e`, for an idempotent
+  $`e` of $`\mathbb{A}_f`: for instance $`a` supported at a set $`S` of finite places and $`b`
+  supported off $`S`.
 
 ## Main declarations
 
-* `NumberField.FiniteAdeleRing.exists_isSaturating`: saturating matrices exist.
-* `NumberField.FiniteAdeleRing.isSaturating_iff_span_col_eq`: `u` is saturating for `g` exactly
-  when `u Ôⁿ = Ôⁿ ∩ g⁻¹Ôⁿ`.
-* `Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_inf`,
-  `Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_comap`:
-  `[det u] = [Ôⁿ : Ôⁿ ∩ g⁻¹Ôⁿ]` for a saturating `u`.
-* `NumberField.FiniteAdeleRing.glMultiplier`: the multiplier `Δ(g)`, the class of `det u` in
-  `𝔸_f^× / Ô^×`, with `Matrix.GeneralLinearGroup.IsSaturating.glMultiplier_eq` (independence of
-  `u`), `Matrix.GeneralLinearGroup.IsSaturating.lift_glMultiplier` (`Δ_χ(g) = χ(det u)`),
-  `glMultiplier_map_mul_mul_map`, `glMultiplier_eq_one_of_mem`,
-  `glMultiplier_map_mul_diagGL_mul_map`, `glMultiplier_inv`, `glMultiplier_transpose`,
-  `glMultiplier_map`, `glMultiplier_reindexGL`, `glMultiplier_fromBlocksGL` and
-  `glMultiplier_cutGL_mul_cutGL_one_sub`, with its Weil-data-free index form
-  `relIndex_comap_cutGL_mul_cutGL_one_sub`.
+* {forward}`NumberField.FiniteAdeleRing.exists_isSaturating`: saturating matrices exist.
+* {forward}`NumberField.FiniteAdeleRing.isSaturating_iff_span_col_eq`: $`u` is saturating for $`g`
+  exactly when $`u \hat{O}^n = \hat{O}^n \cap g^{-1}\hat{O}^n`.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_inf`,
+  {forward}`Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_comap`:
+  $`[\det u] = [\hat{O}^n : \hat{O}^n \cap g^{-1}\hat{O}^n]` for a saturating $`u`.
+* {forward}`NumberField.FiniteAdeleRing.glMultiplier`: the multiplier $`\Delta(g)`, the class of
+  $`\det u` in $`\mathbb{A}_f^\times / \hat{O}^\times`, with
+  {forward}`Matrix.GeneralLinearGroup.IsSaturating.glMultiplier_eq` (independence of $`u`),
+  {forward}`Matrix.GeneralLinearGroup.IsSaturating.lift_glMultiplier`
+  ($`\Delta_{\chi}(g) = \chi(\det u)`),
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_map_mul_mul_map)}`glMultiplier_map_mul_mul_map`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_eq_one_of_mem)}`glMultiplier_eq_one_of_mem`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_map_mul_diagGL_mul_map)}`glMultiplier_map_mul_diagGL_mul_map`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_inv)}`glMultiplier_inv`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_transpose)}`glMultiplier_transpose`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_map)}`glMultiplier_map`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_reindexGL)}`glMultiplier_reindexGL`,
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_fromBlocksGL)}`glMultiplier_fromBlocksGL`
+  and
+  {forward (full := NumberField.FiniteAdeleRing.glMultiplier_cutGL_mul_cutGL_one_sub)}`glMultiplier_cutGL_mul_cutGL_one_sub`,
+  with its Weil-data-free index form
+  {forward (full := NumberField.FiniteAdeleRing.relIndex_comap_cutGL_mul_cutGL_one_sub)}`relIndex_comap_cutGL_mul_cutGL_one_sub`.
 
 ## References
 
-* G. Shimura, *Euler Products and Eisenstein Series*, CBMS Regional Conference Series in
+* G. Shimura, _Euler Products and Eisenstein Series_, CBMS Regional Conference Series in
   Mathematics 93, American Mathematical Society, 1997: coprime fractions of matrices and the
   denominator ideal.
 
 ## Attribution
 
-Saturating matrices and the multiplier follow `New.IsSaturating` and `New.glMultiplier` in the
-file `src/Lib/Weil/Construction/FiniteMultiplier.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
+Saturating matrices and the multiplier follow the source's saturating-matrix predicate and the
+source's multiplier definition in the file src/Lib/Weil/Construction/FiniteMultiplier.lean of
+grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where the
 multiplier is computed through elementary divisors place by place. Here saturating matrices come
-instead from a basis of the lattice `Ôⁿ + gᵀÔⁿ`, and the multiplier takes values in `𝔸_f^× / Ô^×`,
-which covers every character trivial on `Ô^×`.
+instead from a basis of the lattice $`\hat{O}^n + g^T\hat{O}^n`, and the multiplier takes values in
+$`\mathbb{A}_f^\times / \hat{O}^\times`, which covers every character trivial on $`\hat{O}^\times`.
 -/
 
 public section
@@ -95,7 +115,8 @@ variable {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n] [Decidabl
 
 /-! ### Existence of saturating matrices -/
 
-/-- **Saturating matrices exist** over the finite adeles: every `g ∈ GL_n(𝔸_f)` has one. -/
+/-- *Saturating matrices exist* over the finite adeles: every
+$`g \in \operatorname{GL}_n(\mathbb{A}_f)` has one. -/
 theorem exists_isSaturating (g : GL n 𝔸ᶠ[E]) :
     ∃ u : GL n 𝔸ᶠ[E], IsSaturating (integralAdeles (𝓞 E) E) g u := by
   set M := Submodule.span (integralAdeles (𝓞 E) E) (Set.range (1 : Matrix n n 𝔸ᶠ[E]).col) ⊔
@@ -124,8 +145,9 @@ theorem exists_isSaturating (g : GL n 𝔸ᶠ[E]) :
   refine ⟨((transposeMulEquiv n w).unop)⁻¹, isSaturating_iff_span_col_transpose_eq.2 ?_⟩
   rw [inv_inv, coe_unop_transposeMulEquiv, transpose_transpose, hw, hβ]
 
-/-- **Saturating matrices are the bases of `Ôⁿ ∩ g⁻¹Ôⁿ`.** A matrix `u ∈ GL_n(𝔸_f)` is saturating
-for `g` exactly when the `Ô`-span of its columns is `Ôⁿ ∩ g⁻¹Ôⁿ`. -/
+/-- *Saturating matrices are the bases of $`\hat{O}^n \cap g^{-1}\hat{O}^n`.* A matrix
+$`u \in \operatorname{GL}_n(\mathbb{A}_f)` is saturating for {lean}`g` exactly when the
+{forward_lean}`Ô`-span of its columns is $`\hat{O}^n \cap g^{-1}\hat{O}^n`. -/
 theorem isSaturating_iff_span_col_eq {g u : GL n 𝔸ᶠ[E]} :
     IsSaturating (integralAdeles (𝓞 E) E) g u ↔
       Submodule.span (integralAdeles (𝓞 E) E) (Set.range (u : Matrix n n 𝔸ᶠ[E]).col) =
@@ -137,8 +159,9 @@ theorem isSaturating_iff_span_col_eq {g u : GL n 𝔸ᶠ[E]} :
   obtain ⟨k, rfl⟩ := exists_eq_mul_map_of_span_col_eq (hu₀.span_col_eq.trans h.symm)
   exact hu₀.mul_map k
 
-/-- **The index of `Ôⁿ ∩ g⁻¹Ôⁿ`.** For a saturating matrix `u` of `g`,
-`[Ôⁿ : Ôⁿ ∩ g⁻¹Ôⁿ]` is the generalised index of `det u`. -/
+/-- *The index of $`\hat{O}^n \cap g^{-1}\hat{O}^n`.* For a saturating matrix {lean}`u` of
+{lean}`g`, $`[\hat{O}^n : \hat{O}^n \cap g^{-1}\hat{O}^n]` is the generalised index of
+{lean}`det u`. -/
 theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_inf
     {g u : GL n 𝔸ᶠ[E]} (h : IsSaturating (integralAdeles (𝓞 E) E) g u) :
     genIndex E (det u : 𝔸ᶠ[E]) = (Submodule.span (integralAdeles (𝓞 E) E)
@@ -148,9 +171,9 @@ theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_i
             (Set.range (1 : Matrix n n 𝔸ᶠ[E]).col)).toAddSubgroup := by
   rw [← h.span_col_eq, genIndex_det_eq_relIndex h.val_mem]
 
-/-- **The index of `Ôⁿ ∩ g⁻¹Ôⁿ` as a preimage index.** For a saturating matrix `u` of `g`,
-`[Ôⁿ : g⁻¹Ôⁿ ∩ Ôⁿ]`, the relative index of the preimage of `Ôⁿ` under `g`, is the generalised
-index of `det u`. -/
+/-- *The index of $`\hat{O}^n \cap g^{-1}\hat{O}^n` as a preimage index.* For a saturating matrix
+{lean}`u` of {lean}`g`, $`[\hat{O}^n : g^{-1}\hat{O}^n \cap \hat{O}^n]`, the relative index of the
+preimage of $`\hat{O}^n` under {lean}`g`, is the generalised index of {lean}`det u`. -/
 theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_comap
     {g u : GL n 𝔸ᶠ[E]} (h : IsSaturating (integralAdeles (𝓞 E) E) g u) :
     genIndex E (det u : 𝔸ᶠ[E]) = ((piIntegralAdeles (𝓞 E) E n).comap
@@ -172,34 +195,37 @@ theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.genIndex_det_eq_relIndex_c
 
 /-! ### The multiplier -/
 
-/-- The **multiplier** of `g ∈ GL_n(𝔸_f)`: the class of `det u` modulo the integral units `Ô^×`,
-for a saturating matrix `u` of `g` (`u` and `g u` integral, `u⁻¹ = l + m g` with `l`, `m`
-integral). It does not depend on `u`
-(`Matrix.GeneralLinearGroup.IsSaturating.glMultiplier_eq`), since `u Ôⁿ = Ôⁿ ∩ g⁻¹Ôⁿ` determines
-`u` up to `GL_n(Ô)`. For a character `χ` of the finite ideles trivial on `Ô^×`, the multiplier
-`Δ_χ(g) = χ(det u)` is the image of `glMultiplier g` under the character
-`QuotientGroup.lift _ χ hχ` induced on the quotient
-(`Matrix.GeneralLinearGroup.IsSaturating.lift_glMultiplier`). -/
+/-- The *multiplier* of $`g \in \operatorname{GL}_n(\mathbb{A}_f)`: the class of $`\det u` modulo
+the integral units $`\hat{O}^\times`, for a saturating matrix $`u` of {lean}`g` ($`u` and $`g u`
+integral, $`u^{-1} = l + m g` with $`l`, $`m` integral). It does not depend on $`u`
+({forward}`Matrix.GeneralLinearGroup.IsSaturating.glMultiplier_eq`), since
+$`u \hat{O}^n = \hat{O}^n \cap g^{-1}\hat{O}^n` determines $`u` up to
+$`\operatorname{GL}_n(\hat{O})`. For a character $`\chi` of the finite ideles trivial on
+$`\hat{O}^\times`, the multiplier $`\Delta_{\chi}(g) = \chi(\det u)` is the image of
+{lean}`glMultiplier g` under the character {name}`QuotientGroup.lift` induced by $`\chi`
+on the quotient ({forward}`Matrix.GeneralLinearGroup.IsSaturating.lift_glMultiplier`). -/
 def glMultiplier (g : GL n 𝔸ᶠ[E]) : 𝔸ᶠ[E]ˣ ⧸ integralUnits (𝓞 E) E :=
   (det (exists_isSaturating g).choose : 𝔸ᶠ[E]ˣ)
 
-/-- The multiplier of `g` is the class of `det u` for every saturating matrix `u` of `g`. -/
+/-- The multiplier of {lean}`g` is the class of {lean}`det u` for every saturating matrix {lean}`u`
+of {lean}`g`. -/
 theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.glMultiplier_eq {g u : GL n 𝔸ᶠ[E]}
     (h : IsSaturating (integralAdeles (𝓞 E) E) g u) :
     glMultiplier g = (det u : 𝔸ᶠ[E]ˣ ⧸ integralUnits (𝓞 E) E) := by
   obtain ⟨k, rfl⟩ := (exists_isSaturating g).choose_spec.exists_eq_mul_map h
   rw [glMultiplier, map_mul, QuotientGroup.mk_mul_of_mem _ (det_map_mem_integralUnits k)]
 
-/-- **The multiplier of a character.** For a character `χ` of the finite ideles trivial on the
-integral units, `Δ_χ(g) = χ(det u)` for every saturating matrix `u` of `g`: the value does not
-depend on `u`. -/
+/-- *The multiplier of a character.* For a character {lean}`χ` of the finite ideles trivial on the
+integral units, $`\Delta_{\chi}(g) = \chi(\det u)` for every saturating matrix {lean}`u` of
+{lean}`g`: the value does not depend on {lean}`u`. -/
 theorem _root_.Matrix.GeneralLinearGroup.IsSaturating.lift_glMultiplier {M : Type*} [Monoid M]
     {χ : 𝔸ᶠ[E]ˣ →* M} (hχ : integralUnits (𝓞 E) E ≤ χ.ker) {g u : GL n 𝔸ᶠ[E]}
     (h : IsSaturating (integralAdeles (𝓞 E) E) g u) :
     QuotientGroup.lift _ χ hχ (glMultiplier g) = χ (det u) := by
   rw [h.glMultiplier_eq, QuotientGroup.lift_mk]
 
-/-- **Bi-invariance.** `Δ(k g k') = Δ(g)` for `k`, `k' ∈ GL_n(Ô)`. -/
+/-- *Bi-invariance.* $`\Delta(k g k') = \Delta(g)` for {lean}`k`,
+$`k' \in \operatorname{GL}_n(\hat{O})`. -/
 theorem glMultiplier_map_mul_mul_map (k k' : GL n (integralAdeles (𝓞 E) E)) (g : GL n 𝔸ᶠ[E]) :
     glMultiplier (map (integralAdeles (𝓞 E) E).val.toRingHom k * g *
       map (integralAdeles (𝓞 E) E).val.toRingHom k') = glMultiplier g := by
@@ -207,18 +233,18 @@ theorem glMultiplier_map_mul_mul_map (k k' : GL n (integralAdeles (𝓞 E) E)) (
   rw [(hu.map_mul_mul_map k k').glMultiplier_eq, hu.glMultiplier_eq, map_mul, mul_comm,
     ← GeneralLinearGroup.map_inv, QuotientGroup.mk_mul_of_mem _ (det_map_mem_integralUnits k'⁻¹)]
 
-/-- The multiplier of an integral matrix is `1`. -/
+/-- The multiplier of an integral matrix is $`1`. -/
 theorem glMultiplier_eq_one_of_mem {g : GL n 𝔸ᶠ[E]}
     (hg : (g : Matrix n n 𝔸ᶠ[E]) ∈ (integralAdeles (𝓞 E) E).matrix) : glMultiplier g = 1 := by
   rw [(isSaturating_one_of_mem hg).glMultiplier_eq, map_one, QuotientGroup.mk_one]
 
-/-- **The multiplier of the inverse.** `Δ(g⁻¹) = det g · Δ(g)`. -/
+/-- *The multiplier of the inverse.* $`\Delta(g^{-1}) = \det g \cdot \Delta(g)`. -/
 theorem glMultiplier_inv (g : GL n 𝔸ᶠ[E]) :
     glMultiplier g⁻¹ = (det g : 𝔸ᶠ[E]ˣ ⧸ integralUnits (𝓞 E) E) * glMultiplier g := by
   obtain ⟨u, hu⟩ := exists_isSaturating g
   rw [hu.inv.glMultiplier_eq, hu.glMultiplier_eq, map_mul, QuotientGroup.mk_mul]
 
-/-- **The multiplier of the transpose.** `Δ(gᵀ) = Δ(g)`. -/
+/-- *The multiplier of the transpose.* $`\Delta(g^T) = \Delta(g)`. -/
 @[simp]
 theorem glMultiplier_transpose (g : GL n 𝔸ᶠ[E]) :
     glMultiplier (transposeMulEquiv n g).unop = glMultiplier g := by
@@ -229,8 +255,8 @@ theorem glMultiplier_transpose (g : GL n 𝔸ᶠ[E]) :
   rw [← range_units_map_val_eq_integralUnits]
   exact ⟨t, rfl⟩
 
-/-- A ring homomorphism `σ : 𝔸_f(E) → 𝔸_f(L)` mapping `Ô_E` into `Ô_L` maps `Ô_E^×` into
-`Ô_L^×`. -/
+/-- A ring homomorphism $`\sigma : \mathbb{A}_f(E) \to \mathbb{A}_f(L)` mapping $`\hat{O}_E` into
+$`\hat{O}_L` maps $`\hat{O}_E^\times` into $`\hat{O}_L^\times`. -/
 theorem integralUnits_le_comap_units_map {L : Type*} [Field L] [NumberField L]
     {σ : 𝔸ᶠ[E] →+* 𝔸ᶠ[L]}
     (hσ : ∀ x ∈ integralAdeles (𝓞 E) E, σ x ∈ integralAdeles (𝓞 L) L) :
@@ -238,10 +264,11 @@ theorem integralUnits_le_comap_units_map {L : Type*} [Field L] [NumberField L]
   rw [integralUnits_eq_units_integralAdeles, integralUnits_eq_units_integralAdeles]
   exact fun u hu ↦ ⟨hσ _ hu.1, hσ _ hu.2⟩
 
-/-- **The multiplier along a ring homomorphism.** If a ring homomorphism `σ : 𝔸_f(E) → 𝔸_f(L)`
-maps `Ô_E` into `Ô_L`, then `Δ(σ g)` is the image of `Δ(g)` under the map
-`𝔸_f(E)^× / Ô_E^× → 𝔸_f(L)^× / Ô_L^×` that `σ` induces. Conjugation on `𝔸_f` of a CM field is
-the case `L = E`. -/
+/-- *The multiplier along a ring homomorphism.* If a ring homomorphism
+$`\sigma : \mathbb{A}_f(E) \to \mathbb{A}_f(L)` maps $`\hat{O}_E` into $`\hat{O}_L`, then
+$`\Delta(\sigma g)` is the image of $`\Delta(g)` under the map
+$`\mathbb{A}_f(E)^\times / \hat{O}_E^\times \to \mathbb{A}_f(L)^\times / \hat{O}_L^\times` that
+{lean}`σ` induces. Conjugation on $`\mathbb{A}_f` of a CM field is the case $`L = E`. -/
 theorem glMultiplier_map {L : Type*} [Field L] [NumberField L] {σ : 𝔸ᶠ[E] →+* 𝔸ᶠ[L]}
     (hσ : ∀ x ∈ integralAdeles (𝓞 E) E, σ x ∈ integralAdeles (𝓞 L) L) (g : GL n 𝔸ᶠ[E]) :
     glMultiplier (map σ g) = QuotientGroup.map _ _ (Units.map (σ : 𝔸ᶠ[E] →* 𝔸ᶠ[L]))
@@ -250,8 +277,10 @@ theorem glMultiplier_map {L : Type*} [Field L] [NumberField L] {σ : 𝔸ᶠ[E] 
   rw [(hu.map σ hσ).glMultiplier_eq, hu.glMultiplier_eq, GeneralLinearGroup.map_det,
     QuotientGroup.map_mk]
 
-/-- **The multiplier through elementary divisors.** For `k`, `k' ∈ GL_n(Ô)` and a diagonal matrix
-`d`, `Δ(k d k') = ∏ᵢ δᵢ` whenever `δᵢ Ô = Ô ∩ dᵢ⁻¹ Ô` for every `i`. -/
+/-- *The multiplier through elementary divisors.* For {lean}`k`,
+$`k' \in \operatorname{GL}_n(\hat{O})` and a diagonal matrix {lean}`d`,
+$`\Delta(k d k') = \prod_i \delta_i` whenever $`\delta_i \hat{O} = \hat{O} \cap d_i^{-1} \hat{O}`
+for every $`i`. -/
 theorem glMultiplier_map_mul_diagGL_mul_map (k k' : GL n (integralAdeles (𝓞 E) E))
     {d δ : n → 𝔸ᶠ[E]ˣ}
     (hδ : ∀ i, Submodule.span (integralAdeles (𝓞 E) E) {(δ i : 𝔸ᶠ[E])} =
@@ -283,7 +312,7 @@ theorem glMultiplier_map_mul_diagGL_mul_map (k k' : GL n (integralAdeles (𝓞 E
   ext
   simp
 
-/-- **Multiplicativity on block-diagonal matrices.** -/
+/-- *Multiplicativity on block-diagonal matrices.* -/
 theorem glMultiplier_fromBlocksGL {m : Type*} [Fintype m] [DecidableEq m] (g₁ : GL n 𝔸ᶠ[E])
     (g₂ : GL m 𝔸ᶠ[E]) :
     glMultiplier (TauCeti.fromBlocksGL (g₁, g₂)) = glMultiplier g₁ * glMultiplier g₂ := by
@@ -295,18 +324,18 @@ theorem glMultiplier_fromBlocksGL {m : Type*} [Fintype m] [DecidableEq m] (g₁ 
   ext
   simp [val_det_apply, det_fromBlocks_zero₂₁]
 
-/-- **Invariance under reindexing.** -/
+/-- *Invariance under reindexing.* -/
 @[simp]
 theorem glMultiplier_reindexGL {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m)
     (g : GL n 𝔸ᶠ[E]) : glMultiplier (e.reindexGL 𝔸ᶠ[E] g) = glMultiplier g := by
   obtain ⟨u, hu⟩ := exists_isSaturating g
   rw [(hu.reindexGL e).glMultiplier_eq, hu.glMultiplier_eq, Equiv.det_reindexGL]
 
-/-- **Multiplicativity along complementary idempotents.** For an idempotent `e` of `𝔸_f`, the
-multiplier of `a b`, where `a` is `g₁` along `e` and `1` along `1 - e` and `b` is `1` along `e` and
-`g₂` along `1 - e`, is `Δ(a) Δ(b)`. For the idempotent `e` that is `1` at the places of a set `S`
-and `0` elsewhere, this is multiplicativity on products of a matrix supported at `S` and one
-supported off `S`. -/
+/-- *Multiplicativity along complementary idempotents.* For an idempotent {lean}`e` of
+$`\mathbb{A}_f`, the multiplier of $`a b`, where $`a` is {lean}`g₁` along {lean}`e` and $`1` along
+$`1 - e` and $`b` is $`1` along {lean}`e` and {lean}`g₂` along $`1 - e`, is $`\Delta(a) \Delta(b)`.
+For the idempotent {lean}`e` that is $`1` at the places of a set $`S` and $`0` elsewhere, this is
+multiplicativity on products of a matrix supported at $`S` and one supported off $`S`. -/
 theorem glMultiplier_cutGL_mul_cutGL_one_sub {e : 𝔸ᶠ[E]} (he : IsIdempotentElem e)
     (g₁ g₂ : GL n 𝔸ᶠ[E]) :
     glMultiplier (he.cutGL g₁ * he.one_sub.cutGL g₂) =
@@ -322,8 +351,9 @@ theorem glMultiplier_cutGL_mul_cutGL_one_sub {e : 𝔸ᶠ[E]} (he : IsIdempotent
   rw [(hu₁.cutGL_mul_cutGL_one_sub he heS hu₂).glMultiplier_eq, h₁.glMultiplier_eq,
     h₂.glMultiplier_eq, map_mul, QuotientGroup.mk_mul]
 
-/-- **The lattice index along complementary idempotents.** For `a`, `b` as in
-`glMultiplier_cutGL_mul_cutGL_one_sub`, `[Ôⁿ : Ôⁿ ∩ (ab)⁻¹Ôⁿ]` is the product of their indices. -/
+/-- *The lattice index along complementary idempotents.* For $`a`, $`b` as in
+{name}`glMultiplier_cutGL_mul_cutGL_one_sub`, $`[\hat{O}^n : \hat{O}^n \cap (ab)^{-1}\hat{O}^n]` is
+the product of their indices. -/
 theorem relIndex_comap_cutGL_mul_cutGL_one_sub {e : 𝔸ᶠ[E]} (he : IsIdempotentElem e)
     (g₁ g₂ : GL n 𝔸ᶠ[E]) :
     ((piIntegralAdeles (𝓞 E) E n).comap (((he.cutGL g₁ * he.one_sub.cutGL g₂ : GL n 𝔸ᶠ[E]) :

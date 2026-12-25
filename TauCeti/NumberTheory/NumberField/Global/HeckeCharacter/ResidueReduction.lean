@@ -9,30 +9,38 @@ public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Tame
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.ResidueReduction
 import TauCeti.Algebra.BigOperators.Pi
 
+set_option doc.verso true
+
 /-!
 # Tame characters and residue reduction
 
-A `NormOneTameCharacter K L Q` restricts on the integral norm-one ideles to the product of its
-residue characters composed with `normOneResidueReduction K L Q`. When that reduction is
-surjective, the residue characters are determined by the global character, and a continuous
-character trivial on principal norm-one ideles carries a tame presentation at `Q` exactly when its
-integral restriction kills the kernel of the reduction. For a CM field over its maximal real
-subfield, `normOneResidueReduction_surjective` supplies surjectivity at every set of places
-disjoint from its complex conjugate.
+A {name (full := TauCeti.GlobalNumberFields.NormOneTameCharacter)}`NormOneTameCharacter`
+of $`L/K` at $`Q` restricts on the integral norm-one ideles to the product of its residue
+characters composed with
+{name (full := TauCeti.GlobalNumberFields.normOneResidueReduction)}`normOneResidueReduction`.
+When that reduction is surjective, the residue characters are determined by the global character,
+and a continuous character trivial on principal norm-one ideles carries a tame presentation at
+$`Q` exactly when its integral restriction kills the kernel of the reduction. For a CM field over
+its maximal real subfield,
+{name (full := TauCeti.GlobalNumberFields.normOneResidueReduction_surjective)}`normOneResidueReduction_surjective`
+supplies surjectivity at every set of places disjoint from its complex conjugate.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.NormOneTameCharacter.toContinuousMonoidHom_injective_of_surjective`
-  and its CM form `NormOneTameCharacter.toContinuousMonoidHom_injective`.
-* `TauCeti.GlobalNumberFields.NormOneTameCharacter.exists_toContinuousMonoidHom_eq_iff`: which
-  continuous characters admit a tame presentation at `Q`.
+* {forward}`TauCeti.GlobalNumberFields.NormOneTameCharacter.toContinuousMonoidHom_injective_of_surjective`
+  and its CM form
+  {forward}`TauCeti.GlobalNumberFields.NormOneTameCharacter.toContinuousMonoidHom_injective`.
+* {forward}`TauCeti.GlobalNumberFields.NormOneTameCharacter.exists_toContinuousMonoidHom_eq_iff`:
+  which continuous characters admit a tame presentation at $`Q`.
 
 ## Provenance
 
-Adapted from `New.AutChar.exists_mem_tameChars` in
-[grh-lean’s Hecke character basics at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean)
+Adapted from [New.AutChar.exists\_mem\_tameChars][grh-Basic-637] in [grh-lean’s Hecke character
+basics at {lit}`72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC), following the earlier Tau Ceti port
 TauCetiProject/TauCeti#49684 by sqrt-of-2.
+
+[grh-Basic-637]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L637
 -/
 
 public section
@@ -53,8 +61,8 @@ theorem toContinuousMonoidHom_apply_normOneIntegralIdeles (ξ : NormOneTameChara
   simpa only [normOneResidueReduction_apply] using
     ξ.apply_integral x.val (mem_normOneIntegralIdeles.mp x.property)
 
-/-- If the residue reduction at `Q` is surjective, a tame character at `Q` is determined by its
-global character. -/
+/-- If the residue reduction at {lean}`Q` is surjective, a tame character at {lean}`Q` is determined
+by its global character. -/
 theorem toContinuousMonoidHom_injective_of_surjective
     (hQ : Function.Surjective (normOneResidueReduction K L Q)) :
     Function.Injective (toContinuousMonoidHom (K := K) (L := L) (Q := Q)) := fun ξ η h ↦
@@ -62,8 +70,8 @@ theorem toContinuousMonoidHom_injective_of_surjective
     rw [← toContinuousMonoidHom_apply_normOneIntegralIdeles,
       ← toContinuousMonoidHom_apply_normOneIntegralIdeles, h]
 
-/-- If the residue reduction at `Q` is surjective, a continuous character trivial on principal
-norm-one ideles has a tame presentation at `Q` exactly when its restriction to the integral
+/-- If the residue reduction at {lean}`Q` is surjective, a continuous character trivial on principal
+norm-one ideles has a tame presentation at {lean}`Q` exactly when its restriction to the integral
 norm-one ideles kills the kernel of the reduction. -/
 theorem exists_toContinuousMonoidHom_eq_iff
     (hQ : Function.Surjective (normOneResidueReduction K L Q))

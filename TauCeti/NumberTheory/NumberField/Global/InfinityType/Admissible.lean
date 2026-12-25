@@ -11,16 +11,18 @@ public import TauCeti.NumberTheory.NumberField.Global.InfinityType.Units
 import TauCeti.NumberTheory.NumberField.Embeddings
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Critical infinity types trivial on a group of units
 
 A weight can be used on unit orbits precisely when its embedding monomial is trivial on
-the acting group `Γ`. We define the additive group `admissibleTypes Γ` (HCI), its subset
+the acting group $`\Gamma`. We define the additive group `admissibleTypes Γ` (HCI), its subset
 `criticalTypes Γ` (Crit), and the fibre `criticalTypesFor Γ Φ` (CI) with negative support
-the specified CM type `Φ`. The indices belong to the weight itself, so restriction to a
+the specified CM type $`\Phi`. The indices belong to the weight itself, so restriction to a
 smaller group of units leaves them unchanged.
 
-For finite-index `Γ`, Weil's classification forces both the weight and its negative support
+For finite-index $`\Gamma`, Weil's classification forces both the weight and its negative support
 to descend to the largest totally real or CM subfield. Conversely every CM type induced
 from there occurs, even for the full unit group. In particular `criticalTypes Γ` is nonempty
 exactly when the field contains a CM subfield. This applies also to totally imaginary
@@ -42,8 +44,8 @@ namespace TauCeti.GlobalNumberFields.AlgebraicInfinityType
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The group HCI of infinity types whose monomials are trivial on `Γ`. For finite-index
-`Γ` these are automatically Hecke types by Weil's classification. -/
+/-- The group HCI of infinity types whose monomials are trivial on {lean}`Γ`. For finite-index
+{lean}`Γ` these are automatically Hecke types by Weil's classification. -/
 def admissibleTypes (Γ : Subgroup (𝓞 K)ˣ) : AddSubgroup (AlgebraicInfinityType K) where
   carrier := {μ | ∀ u ∈ Γ, μ.embeddingCharacter (Units.map (algebraMap (𝓞 K) K).toMonoidHom u) = 1}
   zero_mem' := by simp
@@ -58,7 +60,7 @@ def admissibleTypes (Γ : Subgroup (𝓞 K)ˣ) : AddSubgroup (AlgebraicInfinityT
 def criticalTypes (Γ : Subgroup (𝓞 K)ˣ) : Set (AlgebraicInfinityType K) :=
   {μ | μ ∈ admissibleTypes Γ ∧ μ.IsCritical}
 
-/-- The set CI of admissible types critical for the chosen CM type `Φ`. -/
+/-- The set CI of admissible types critical for the chosen CM type {lean}`Φ`. -/
 def criticalTypesFor (Γ : Subgroup (𝓞 K)ˣ) (Φ : CMType K) : Set (AlgebraicInfinityType K) :=
   {μ | μ ∈ admissibleTypes Γ ∧ μ.IsCriticalFor Φ}
 
@@ -86,7 +88,8 @@ theorem mem_criticalTypesFor_iff :
     μ ∈ criticalTypesFor Γ Φ ↔ μ ∈ admissibleTypes Γ ∧ μ.IsCriticalFor Φ :=
   Iff.rfl
 
-/-- The fibre over `Φ` consists exactly of the admissible critical types with CM type `Φ`. -/
+/-- The fibre over {lean}`Φ` consists exactly of the admissible critical types with CM type
+{lean}`Φ`. -/
 theorem mem_criticalTypesFor_iff_exists_criticalCMType_eq :
     μ ∈ criticalTypesFor Γ Φ ↔ ∃ h : μ ∈ criticalTypes Γ,
       μ.criticalCMType (mem_criticalTypes_iff.mp h).2 = Φ := by
@@ -157,7 +160,7 @@ theorem exists_baseChange_of_mem_criticalTypesFor (h : μ ∈ criticalTypesFor �
 
 omit [Γ.FiniteIndex] in
 /-- Every CM type induced from a CM field supports an admissible critical type even
-for the full unit group. A positive multiple of the weight with `α = 1`, `β = 0`
+for the full unit group. A positive multiple of the weight with $`\alpha = 1`, $`\beta = 0`
 annihilates the finite image on units without changing its negative support. -/
 theorem criticalTypesFor_induced_nonempty {F : Type*} [Field F] [CharZero F] [IsCMField F]
     [Algebra F K] (Φ₀ : CMType F) :

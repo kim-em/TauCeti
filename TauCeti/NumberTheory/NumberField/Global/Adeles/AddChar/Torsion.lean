@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Denominator
 import TauCeti.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # Torsion values of the finite adelic character
 
@@ -33,7 +35,7 @@ theorem isOfFinOrder_finiteAdeleAddChar {K : Type*} [Field K] [NumberField K] (a
   rw [← AddChar.map_nsmul_eq_pow, nsmul_eq_mul]
   exact finiteAdeleAddChar_apply_of_mem_integralAdeles ha
 
-/-- The finite adelic phase has value one under any multiplicative valuation of `ℂ`. -/
+/-- The finite adelic phase has value one under any multiplicative valuation of $`\mathbb{C}`. -/
 @[simp↓] theorem _root_.Valuation.map_finiteAdeleAddChar {K Γ₀ : Type*} [Field K] [NumberField K]
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation ℂ Γ₀) (a : 𝔸ᶠ[K]) :
     v (finiteAdeleAddChar K a : ℂ) = 1 := by

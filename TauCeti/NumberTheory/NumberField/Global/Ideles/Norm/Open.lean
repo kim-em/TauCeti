@@ -11,43 +11,52 @@ public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.OpenSubgroup
 import TauCeti.NumberTheory.Chebotarev.RamifiedPrimes
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Openness of idele norms and finite index of idele-class norms
 
-Let `L/K` be a finite extension of number fields. The idele norm group `N_{L/K}(I_L)` contains an
-idele congruence subgroup of `I_K` (`exists_ideleCongruenceSubgroup_le_range_ideleNormMap`), so it
-is open (`isOpen_range_ideleNormMap`). Its image `N_{L/K}(C_L)` in the idele class group therefore
-contains a ray subgroup (`exists_raySubgroup_le_range_ideleClassNormMap`): the conductor of `L/K`
-exists. Hence `N_{L/K}(C_L)` is open (`isOpen_range_ideleClassNormMap`) and, the ray class groups
-being finite, of finite index in `C_K` (`finiteIndex_range_ideleClassNormMap`). No Galois
-hypothesis is needed.
+Let $`L/K` be a finite extension of number fields. The idele norm group $`N_{L/K}(I_L)` contains an
+idele congruence subgroup of $`I_K`
+({forward (full := TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_le_range_ideleNormMap)}`exists_ideleCongruenceSubgroup_le_range_ideleNormMap`),
+so it is open
+({forward (full := TauCeti.GlobalNumberFields.isOpen_range_ideleNormMap)}`isOpen_range_ideleNormMap`).
+Its image $`N_{L/K}(C_L)` in the idele class group therefore contains a ray subgroup
+({forward (full := TauCeti.GlobalNumberFields.exists_raySubgroup_le_range_ideleClassNormMap)}`exists_raySubgroup_le_range_ideleClassNormMap`):
+the conductor of $`L/K` exists. Hence $`N_{L/K}(C_L)` is open
+({forward (full := TauCeti.GlobalNumberFields.isOpen_range_ideleClassNormMap)}`isOpen_range_ideleClassNormMap`)
+and, the ray class groups being finite, of finite index in $`C_K`
+({forward (full := TauCeti.GlobalNumberFields.finiteIndex_range_ideleClassNormMap)}`finiteIndex_range_ideleClassNormMap`).
+No Galois hypothesis is needed.
 
-The modulus is read off the placewise norm criterion `mem_range_ideleNormMap_iff`. At a finite
-place unramified in `L`, every unit of `K_v` is a norm from `K_v ⊗[K] L`
-(`TauCeti.exists_unit_preimages_of_isUnramifiedAt`). At each of the finitely many ramified
-places, and at the infinite places, an `[L : K]`-th power is a norm, and the `[L : K]`-th powers
-contain the units congruent to one to a sufficient level (`TauCeti.isOpen_range_powMonoidHom`), the
-positive real numbers and all complex numbers. A modulus deep enough at the ramified places and
-divisible by every real place therefore works.
+The modulus is read off the placewise norm criterion
+{name (full := TauCeti.GlobalNumberFields.mem_range_ideleNormMap_iff)}`mem_range_ideleNormMap_iff`.
+At a finite place unramified in $`L`, every unit of $`K_v` is a norm from $`K_v \otimes_{K} L`
+({name}`TauCeti.exists_unit_preimages_of_isUnramifiedAt`). At each of the finitely many ramified
+places, and at the infinite places, an $`[L : K]`-th power is a norm, and the $`[L : K]`-th powers
+contain the units congruent to one to a sufficient level
+({name}`TauCeti.isOpen_range_powMonoidHom`), the positive real numbers and all complex numbers. A
+modulus deep enough at the ramified places and divisible by every real place therefore works.
 
 These are the topological facts about norm groups through which the global class-field
-correspondence is stated on the open subgroups of finite index of `C_K`.
+correspondence is stated on the open subgroups of finite index of $`C_K`.
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_le_range_ideleNormMap`: the idele
-  norm group contains an idele congruence subgroup.
-* `TauCeti.GlobalNumberFields.isOpen_range_ideleNormMap`: the idele norm group is open.
-* `TauCeti.GlobalNumberFields.exists_raySubgroup_le_range_ideleClassNormMap`: the idele-class norm
-  group contains a ray subgroup.
-* `TauCeti.GlobalNumberFields.isOpen_range_ideleClassNormMap` and
-  `TauCeti.GlobalNumberFields.finiteIndex_range_ideleClassNormMap`: the idele-class norm group is
-  open and of finite index.
+* {forward}`TauCeti.GlobalNumberFields.exists_ideleCongruenceSubgroup_le_range_ideleNormMap`: the
+  idele norm group contains an idele congruence subgroup.
+* {forward}`TauCeti.GlobalNumberFields.isOpen_range_ideleNormMap`: the idele norm group is open.
+* {forward}`TauCeti.GlobalNumberFields.exists_raySubgroup_le_range_ideleClassNormMap`: the
+  idele-class norm group contains a ray subgroup.
+* {forward}`TauCeti.GlobalNumberFields.isOpen_range_ideleClassNormMap` and
+  {forward}`TauCeti.GlobalNumberFields.finiteIndex_range_ideleClassNormMap`: the idele-class norm
+  group is open and of finite index.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§1 and 2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§1 and 2.
 -/
 
 public section
@@ -60,9 +69,10 @@ namespace TauCeti.GlobalNumberFields
 
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-/-- **The idele norm group contains an idele congruence subgroup.** For a finite extension `L/K`
-of number fields there is a modulus `𝔪` of `K` such that every idele of `K` congruent to one
-modulo `𝔪`, and a unit at every finite place, is the norm of an idele of `L`. -/
+/-- *The idele norm group contains an idele congruence subgroup.* For a finite extension $`L/K` of
+number fields there is a modulus $`\mathfrak{m}` of {lean}`K` such that every idele of {lean}`K`
+congruent to one modulo $`\mathfrak{m}`, and a unit at every finite place, is the norm of an idele
+of {lean}`L`. -/
 theorem exists_ideleCongruenceSubgroup_le_range_ideleNormMap :
     ∃ 𝔪 : Modulus K, ideleCongruenceSubgroup 𝔪 ≤ (ideleNormMap K L).toMonoidHom.range := by
   classical
@@ -113,15 +123,15 @@ theorem exists_ideleCongruenceSubgroup_le_range_ideleNormMap :
       ideleCongruenceSubgroup.extensionEmbeddingOfIsReal_pos hx (w := ⟨w, hw⟩)
         (mem_narrowModulus_infinitePart ⟨w, hw⟩)
 
-/-- **The idele norm group is open.** -/
+/-- *The idele norm group is open.* -/
 theorem isOpen_range_ideleNormMap :
     IsOpen ((ideleNormMap K L).toMonoidHom.range : Set (IdeleGroup (𝓞 K) K)) :=
   (isOpen_iff_exists_ideleCongruenceSubgroup_le _).mpr
     (exists_ideleCongruenceSubgroup_le_range_ideleNormMap K L)
 
-/-- **The idele-class norm group contains a ray subgroup.** For a finite extension `L/K` of number
-fields there is a modulus `𝔪` of `K` whose ray subgroup lies in `N_{L/K}(C_L)`; classically, the
-conductor of `L/K` exists. -/
+/-- *The idele-class norm group contains a ray subgroup.* For a finite extension $`L/K` of number
+fields there is a modulus $`\mathfrak{m}` of {lean}`K` whose ray subgroup lies in $`N_{L/K}(C_L)`;
+classically, the conductor of $`L/K` exists. -/
 theorem exists_raySubgroup_le_range_ideleClassNormMap :
     ∃ 𝔪 : Modulus K, raySubgroup 𝔪 ≤ (ideleClassNormMap K L).toMonoidHom.range := by
   obtain ⟨𝔪, h𝔪⟩ := exists_ideleCongruenceSubgroup_le_range_ideleNormMap K L
@@ -131,12 +141,12 @@ theorem exists_raySubgroup_le_range_ideleClassNormMap :
   rw [ContinuousMonoidHom.coe_toMonoidHom] at hy
   exact ⟨(y : IdeleClassGroup (𝓞 L) L), (ideleClassNormMap_mk y).trans (congrArg _ hy)⟩
 
-/-- **The idele-class norm group is open.** -/
+/-- *The idele-class norm group is open.* -/
 theorem isOpen_range_ideleClassNormMap :
     IsOpen ((ideleClassNormMap K L).toMonoidHom.range : Set (IdeleClassGroup (𝓞 K) K)) :=
   (isOpen_iff_exists_raySubgroup_le _).mpr (exists_raySubgroup_le_range_ideleClassNormMap K L)
 
-/-- **The idele-class norm group has finite index**, since it contains a ray subgroup, whose index
+/-- *The idele-class norm group has finite index*, since it contains a ray subgroup, whose index
 is the order of the finite ray class group. -/
 theorem finiteIndex_range_ideleClassNormMap :
     (ideleClassNormMap K L).toMonoidHom.range.FiniteIndex := by

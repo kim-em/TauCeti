@@ -8,19 +8,23 @@ module
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.InertCongruence
 public import TauCeti.NumberTheory.Padics.Frobenius.Norm
 import TauCeti.NumberTheory.NumberField.AutomorphismAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inert-prime bound for conjugate partner coefficients
 
-Let `K` be an imaginary quadratic field in which `p` is inert, `E = K(ζ)` with `ζ` a primitive
-`m`th root of unity, `n` odd, and `σ` the `K`-automorphism of `E` with `σ ζ = ζ^(-p^n)`. The
-partner of an embedding `f` of `E` is `f ∘ σ ∘ conj`, and the `p ^ n`th power of `f x` is within
-`p⁻¹` of the partner value whenever `x` has a rational denominator prime to `p`
-(`IsPrimitiveRoot.norm_pow_sub_apply_complexConj_le_of_inert`).
+Let $`K` be an imaginary quadratic field in which $`p` is inert, $`E = K(\zeta)` with $`\zeta` a
+primitive $`m`th root of unity, $`n` odd, and $`\sigma` the $`K`-automorphism of $`E` with
+$`\sigma \zeta = \zeta^{-p^n}`. The partner of an embedding $`f` of $`E` is
+$`f \circ \sigma \circ \operatorname{conj}`, and the $`p^n`th power of $`f(x)` is within $`p^{-1}`
+of the partner value whenever $`x` has a rational denominator prime to $`p`
+({forward}`IsPrimitiveRoot.norm_pow_sub_apply_complexConj_le_of_inert`).
 
-The coefficient comparison is the inert case of `New.Parameters.norm_pow_sub_conj_partner_le`
-in `New/Derivatives/FormalGroup/ThetaProducts.lean` of lsernau/grh-lean (commit `72fead1`).
-Adapted from Tau Ceti PR #48652 by sqrt-of-2.
+The coefficient comparison is the inert case of the source's partner-norm lemma in
+[New/Derivatives/FormalGroup/ThetaProducts.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Derivatives/FormalGroup/ThetaProducts.lean)
+of lsernau/grh-lean (commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)). Adapted from Tau Ceti PR #48652 by sqrt-of-2.
 -/
 
 public section
@@ -29,11 +33,12 @@ open NumberField NumberField.IsCMField
 
 namespace IsPrimitiveRoot
 
-/-- Let `K` be an imaginary quadratic field in which `p` is inert (the inertia degree of `(p)` is
-`2`), `E = K(ζ)` with `ζ` a primitive `m`th root of unity, `n` odd, and `σ` the `K`-automorphism
-of `E` with `σ ζ = ζ^(-p^n)`. If `c * x` is integral for a natural number `c` prime to `p`, then
-for every ring hom `f` from `E` to a normed field over `ℚ_[p]`,
-`‖f x ^ (p ^ n) - f (σ (conj x))‖ ≤ p⁻¹`. -/
+/-- Let {lean}`K` be an imaginary quadratic field in which {lean}`p` is inert (the inertia degree of
+$`(p)` is $`2`), $`E = K(\zeta)` with {lean}`ζ` a primitive {lean}`m`th root of unity, {lean}`n`
+odd, and {lean}`σ` the {lean}`K`-automorphism of {lean}`E` with $`\sigma \zeta = \zeta^{-p^n}`. If
+$`c \cdot x` is integral for a natural number {lean}`c` prime to {lean}`p`, then for every ring hom
+{lean}`f` from {lean}`E` to a normed field over $`\mathbb{Q}_p`,
+$`\|f(x)^{p^n} - f(\sigma(\operatorname{conj}(x)))\| \le p^{-1}`. -/
 theorem norm_pow_sub_apply_complexConj_le_of_inert {K E F : Type*}
     [Field K] [CharZero K] [IsCMField K] [Algebra.IsQuadraticExtension ℚ K]
     [Field E] [NumberField E] [IsCMField E] [Algebra K E]

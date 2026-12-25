@@ -10,29 +10,40 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.Algebra.Algebra.Hom.Rat
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the discriminant of a number field
 
-The discriminant of a number field is a nonzero integer (Mathlib's `NumberField.discr_ne_zero`), so
-its absolute value is strictly positive and a nonzero natural number. Recording the `NeZero`
-instances and absolute-value positivity lemmas lets `(discr K).natAbs` serve as the level of a
-Dirichlet character whose `L`-function is taken, such as the quadratic character of a quadratic
-field, and supplies `0 < |(discr K : ℝ)|` directly to analytic class-number bounds. A nontrivial
-number field (`1 < Module.finrank ℚ K`) has `|discr K| > 2` by Hermite–Minkowski
-(`NumberField.abs_discr_gt_two`), so its discriminant is not `1`.
+The discriminant of a number field is a nonzero integer (Mathlib's
+{name}`NumberField.discr_ne_zero`), so its absolute value is strictly positive and a nonzero natural
+number. Recording the {name}`NeZero` instances and absolute-value positivity lemmas lets
+$`|\operatorname{discr}(K)|` (as a natural number) serve as the level of a Dirichlet character whose
+$`L`-function is taken, such as the quadratic character of a quadratic field, and supplies
+$`0 < |\operatorname{discr}(K)|` (in $`\mathbb{R}`) directly to analytic class-number bounds. A
+nontrivial number field ($`1 < \operatorname{finrank}_{\mathbb{Q}}(K)`) has
+$`|\operatorname{discr}(K)| > 2` by Hermite–Minkowski ({name}`NumberField.abs_discr_gt_two`), so its
+discriminant is not $`1`.
 
 ## Main results
 
-* `NumberField.instNeZeroDiscr`: `discr K ≠ 0`, as a `NeZero` instance.
-* `NumberField.instNeZeroNatAbsDiscr`: `(discr K).natAbs ≠ 0`, as a `NeZero` instance.
-* `NumberField.abs_discr_pos` and `NumberField.abs_cast_discr_pos`: `0 < |discr K|` in `ℤ` and in
-  any strict ordered ring.
-* `RingEquiv.rootDiscr_eq` and `TauCeti.NumberField.rootDiscr_le_natAbs_discr`: invariance of the
-  root discriminant under isomorphism and an upper bound by the absolute discriminant.
-* `TauCeti.NumberField.rootDiscr_le_of_extension`: root discriminants do not decrease in extensions.
-* `NumberField.sqrt_abs_cast_discr_pos`: `0 < √|(discr K : ℝ)|`.
-* `NumberField.discr_ne_one`: `discr K ≠ 1` whenever `1 < Module.finrank ℚ K`.
+* {forward}`NumberField.instNeZeroDiscr`: $`\operatorname{discr}(K) \ne 0`, as a {name}`NeZero`
+  instance.
+* {forward}`NumberField.instNeZeroNatAbsDiscr`: $`|\operatorname{discr}(K)| \ne 0` as a natural
+  number, as a {name}`NeZero` instance.
+* {forward}`NumberField.abs_discr_pos` and {forward}`NumberField.abs_cast_discr_pos`:
+  $`0 < |\operatorname{discr}(K)|` in $`\mathbb{Z}` and in any strict ordered ring.
+* {forward}`RingEquiv.rootDiscr_eq` and {forward}`TauCeti.NumberField.rootDiscr_le_natAbs_discr`:
+  invariance of the root discriminant under isomorphism and an upper bound by the absolute
+  discriminant.
+* {forward}`TauCeti.NumberField.rootDiscr_le_of_extension`: root discriminants do not decrease in
+  extensions.
+* {forward}`NumberField.sqrt_abs_cast_discr_pos`: $`0 < \sqrt{|\operatorname{discr}(K)|}` (in
+  $`\mathbb{R}`).
+* {forward}`NumberField.discr_ne_one`: $`\operatorname{discr}(K) \ne 1` whenever
+  $`1 < \operatorname{finrank}_{\mathbb{Q}}(K)`.
 -/
 
 public section
@@ -41,12 +52,12 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The discriminant of a number field is nonzero, as a `NeZero` instance. -/
+/-- The discriminant of a number field is nonzero, as a {name}`NeZero` instance. -/
 instance instNeZeroDiscr : NeZero (discr K) :=
   ⟨discr_ne_zero K⟩
 
 /-- The absolute value of the discriminant of a number field is a nonzero level, as the
-`L`-function of a Dirichlet character of that level requires. -/
+$`L`-function of a Dirichlet character of that level requires. -/
 instance instNeZeroNatAbsDiscr : NeZero (discr K).natAbs :=
   ⟨Int.natAbs_ne_zero.mpr (discr_ne_zero K)⟩
 
@@ -66,7 +77,7 @@ theorem sqrt_abs_cast_discr_pos (K : Type*) [Field K] [NumberField K] :
     0 < √|(discr K : ℝ)| :=
   Real.sqrt_pos.mpr (abs_cast_discr_pos K)
 
-/-- The discriminant of a nontrivial number field (`1 < [K : ℚ]`) is not `1`. -/
+/-- The discriminant of a nontrivial number field ($`1 < [K : \mathbb{Q}]`) is not $`1`. -/
 theorem discr_ne_one (hK : 1 < Module.finrank ℚ K) : discr K ≠ 1 := by
   have := NumberField.abs_discr_gt_two (K := K) hK
   intro h

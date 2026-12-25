@@ -11,52 +11,69 @@ public import TauCeti.Algebra.AlgebraicGroup.IntegralModel.Points
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Basic
 public import TauCeti.RingTheory.DedekindDomain.SInteger.AdicCompletion
 public import TauCeti.RingTheory.DedekindDomain.SInteger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral models away from a set of places
 
-Let `R` be a Dedekind domain with fraction field `K`, for instance the ring of integers of a
-number field, let `S` be a set of height one primes of `R`, and let `G = Spec H` be an affine group
-over `K`, given by a commutative Hopf algebra `H`. An integral model of `G` away from `S` is a
-finitely presented commutative Hopf algebra `𝓗` over the `S`-integers `𝒪_{K,S} = S.integer K`
-together with an isomorphism of bialgebras `K ⊗[𝒪_{K,S}] 𝓗 ≃ H` identifying its generic fibre
-with `H`. Over a number field, with the infinite places understood to lie in `S`, this is the
-integral model through which the finite adelic points of `G` become a restricted product of the
-local points `G(K_v)` with respect to the integral points `𝓗(𝒪_v)`.
+Let $`R` be a Dedekind domain with fraction field $`K`, for instance the ring of integers of a
+number field, let $`S` be a set of height one primes of $`R`, and let $`G = \operatorname{Spec} H`
+be an affine group over $`K`, given by a commutative Hopf algebra $`H`. An integral model of $`G`
+away from $`S` is a finitely presented commutative Hopf algebra $`\mathcal{H}` over the
+$`S`-integers $`\mathcal{O}_{K,S}`, which is {name}`Set.integer` applied to $`S` and $`K` together
+with an isomorphism of bialgebras $`K \otimes_{\mathcal{O}_{K,S}} \mathcal{H} \simeq H` identifying
+its generic fibre with $`H`. Over a number field, with the infinite places understood to lie in
+$`S`, this is the integral model through which the finite adelic points of $`G` become a restricted
+product of the local points $`G(K_v)` with respect to the integral points
+$`\mathcal{H}(\mathcal{O}_v)`.
 
-For a finite place `v ∉ S`, every `S`-integer is integral at `v`, so the valuation ring `𝒪_v` of
-the completion `K_v` is an algebra over `𝒪_{K,S}`
-(`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSubalgebra`). The integral points
-`𝓗(𝒪_v) = Hom_{𝒪_{K,S}}(𝓗, 𝒪_v)` map injectively to the local points `G(K_v)`, and their image is
-the subgroup `IntegralModel.SIntegerModel.localPoints` of points of `G(K_v)` with values in `𝒪_v`
-on the image of `𝓗`. The restricting subgroups of the restricted product are the subgroups
-`IntegralModel.SIntegerModel.level`: `𝓗(𝒪_v)` for `v ∉ S` and all of `G(K_v)` for `v ∈ S`.
+For a finite place $`v \notin S`, every $`S`-integer is integral at $`v`, so the valuation ring
+$`\mathcal{O}_v` of the completion $`K_v` is an algebra over $`\mathcal{O}_{K,S}`
+({name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegersSubalgebra`). The integral points
+$`\mathcal{H}(\mathcal{O}_v) = \operatorname{Hom}_{\mathcal{O}_{K,S}}(\mathcal{H}, \mathcal{O}_v)`
+map injectively to the local points $`G(K_v)`, and their image is the subgroup
+{forward (full := TauCeti.IntegralModel.SIntegerModel.localPoints)}`IntegralModel.SIntegerModel.localPoints`
+of points of $`G(K_v)` with values in $`\mathcal{O}_v` on the image of $`\mathcal{H}`. The
+restricting subgroups of the restricted product are the subgroups
+{forward (full := TauCeti.IntegralModel.SIntegerModel.level)}`IntegralModel.SIntegerModel.level`:
+$`\mathcal{H}(\mathcal{O}_v)` for $`v \notin S` and all of $`G(K_v)` for $`v \in S`.
 
-The integral points depend on the identification of the generic fibre, not only on the abstract
-Hopf algebra `𝓗`: for the additive group `H = K[T]`, the model `𝒪_{K,S}[X]` identified with `H`
-by `X ↦ cT`, for a nonzero `c ∈ K`, has integral points `{a ∈ K_v | c a ∈ 𝒪_v}`. This is larger
-than `𝒪_v` when `c ∈ 𝒪_v` is not a unit, and smaller when `c ∉ 𝒪_v`.
+The integral points depend on the identification of the generic fibre, not only on the abstract Hopf
+algebra $`\mathcal{H}`: for the additive group $`H = K[T]`, the model $`\mathcal{O}_{K,S}[X]`
+identified with $`H` by $`X \mapsto cT`, for a nonzero $`c \in K`, has integral points
+$`\{a \in K_v \mid c a \in \mathcal{O}_v\}`. This is larger than $`\mathcal{O}_v` when
+$`c \in \mathcal{O}_v` is not a unit, and smaller when $`c \notin \mathcal{O}_v`.
 
-Every finitely generated `H` has an integral model away from every set of places containing a
-suitable finite set (`IntegralModel.SIntegerModel.exists_finset_nonempty`), by spreading out
-(`TauCeti.CommHopfAlgCat.exists_finset_bialgEquiv_baseChange`).
+Every finitely generated $`H` has an integral model away from every set of places containing a
+suitable finite set
+({forward (full := TauCeti.IntegralModel.SIntegerModel.exists_finset_nonempty)}`IntegralModel.SIntegerModel.exists_finset_nonempty`),
+by spreading out ({name}`TauCeti.CommHopfAlgCat.exists_finset_bialgEquiv_baseChange`).
 
 ## Main declarations
 
-* `TauCeti.IntegralModel.SIntegerModel`: an integral model of `Spec H` away from `S`.
-* `TauCeti.IntegralModel.SIntegerModel.localPoints`: the integral points `𝓗(𝒪_v) ⊆ G(K_v)` at a
-  place `v ∉ S`, with membership criteria `SIntegerModel.mem_localPoints_iff` and
-  `SIntegerModel.mem_localPoints_iff_of_adjoin_eq_top`, and the isomorphism
-  `SIntegerModel.localPointsMulEquiv` with `Hom_{𝒪_{K,S}}(𝓗, 𝒪_v)`.
-* `TauCeti.IntegralModel.SIntegerModel.level`: the restricting subgroup at a finite place.
-* `TauCeti.IntegralModel.SIntegerModel.enlarge`: the base change of a model to a set `S'` of
-  places, keeping the integral points at the places outside `S` and `S'`
-  (`SIntegerModel.localPoints_enlarge`, `SIntegerModel.level_enlarge`).
-* `TauCeti.IntegralModel.SIntegerModel.exists_finset_nonempty`: existence of integral models.
+* {forward}`TauCeti.IntegralModel.SIntegerModel`: an integral model of $`\operatorname{Spec} H` away
+  from $`S`.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.localPoints`: the integral points
+  $`\mathcal{H}(\mathcal{O}_v) \subseteq G(K_v)` at a place $`v \notin S`, with membership criteria
+  {forward (full := TauCeti.IntegralModel.SIntegerModel.mem_localPoints_iff)}`SIntegerModel.mem_localPoints_iff`
+  and
+  {forward (full := TauCeti.IntegralModel.SIntegerModel.mem_localPoints_iff_of_adjoin_eq_top)}`SIntegerModel.mem_localPoints_iff_of_adjoin_eq_top`,
+  and the isomorphism
+  {forward (full := TauCeti.IntegralModel.SIntegerModel.localPointsMulEquiv)}`SIntegerModel.localPointsMulEquiv`
+  with $`\operatorname{Hom}_{\mathcal{O}_{K,S}}(\mathcal{H}, \mathcal{O}_v)`.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.level`: the restricting subgroup at a finite place.
+* {forward}`TauCeti.IntegralModel.SIntegerModel.enlarge`: the base change of a model to a set $`S'`
+  of places, keeping the integral points at the places outside $`S` and $`S'`
+  ({forward (full := TauCeti.IntegralModel.SIntegerModel.localPoints_enlarge)}`SIntegerModel.localPoints_enlarge`,
+  {forward (full := TauCeti.IntegralModel.SIntegerModel.level_enlarge)}`SIntegerModel.level_enlarge`).
+* {forward}`TauCeti.IntegralModel.SIntegerModel.exists_finset_nonempty`: existence of integral
+  models.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   Theorem 3.4 and Remark 3.5, pp. 5–6.
 -/
 
@@ -68,19 +85,21 @@ namespace TauCeti.IntegralModel
 
 universe u
 
-/-- An integral model of the affine group `G = Spec H` over the fraction field `K` of a Dedekind
-domain `R`, away from a set `S` of height one primes of `R`: a finitely presented commutative Hopf
-algebra over the `S`-integers `S.integer K` with an isomorphism of bialgebras from its generic
-fibre to `H` (Conrad, Theorem 3.4 and Remark 3.5). The identification of the generic fibre is part
-of the data: it determines the integral points `SIntegerModel.localPoints`. -/
+/-- An integral model of the affine group $`G = \operatorname{Spec} H` over the fraction field
+{lean}`K` of a Dedekind domain {lean}`R`, away from a set {lean}`S` of height one primes of
+{lean}`R`: a finitely presented commutative Hopf algebra over the {lean}`S`-integers
+{lean}`S.integer K` with an isomorphism of bialgebras from its generic fibre to {lean}`H` (Conrad,
+Theorem 3.4 and Remark 3.5). The identification of the generic fibre is part of the data: it
+determines the integral points {forward}`SIntegerModel.localPoints`. -/
 structure SIntegerModel (R : Type*) [CommRing R] [IsDedekindDomain R] (K : Type u) [Field K]
     [Algebra R K] [IsFractionRing R K] (H : Type u) [CommRing H] [HopfAlgebra K H]
     (S : Set (HeightOneSpectrum R)) where
-  /-- The coordinate Hopf algebra `𝓗` of the model over the `S`-integers. -/
+  /-- The coordinate Hopf algebra $`\mathcal{H}` of the model over the {lean}`S`-integers. -/
   coord : CommHopfAlgCat.{u} (S.integer K)
-  /-- The coordinate algebra of the model is finitely presented over the `S`-integers. -/
+  /-- The coordinate algebra of the model is finitely presented over the {lean}`S`-integers. -/
   finitePresentation : Algebra.FinitePresentation (S.integer K) coord
-  /-- The identification `K ⊗[𝒪_{K,S}] 𝓗 ≃ H` of the generic fibre with `H`. -/
+  /-- The identification $`K \otimes_{\mathcal{O}_{K,S}} \mathcal{H} \simeq H` of the generic fibre
+  with {lean}`H`. -/
   genericFiberEquiv : K ⊗[S.integer K] coord ≃ₐc[K] H
 
 namespace SIntegerModel
@@ -91,21 +110,23 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type u} [Field K] [A
   [IsFractionRing R K] {H : Type u} [CommRing H] [HopfAlgebra K H]
   {S : Set (HeightOneSpectrum R)} (M : SIntegerModel R K H S)
 
-/-- The integral points `𝓗(𝒪_v)` of a model at a place `v ∉ S`, as a subgroup of the local points
-`G(K_v)`: the image of `Hom_{𝒪_{K,S}}(𝓗, 𝒪_v)` under the inclusion `𝒪_v → K_v` and the
-identification of the generic fibre. -/
+/-- The integral points $`\mathcal{H}(\mathcal{O}_v)` of a model at a place $`v \notin S`, as a
+subgroup of the local points $`G(K_v)`: the image of
+$`\operatorname{Hom}_{\mathcal{O}_{K,S}}(\mathcal{H}, \mathcal{O}_v)` under the inclusion
+$`\mathcal{O}_v \to K_v` and the identification of the generic fibre. -/
 noncomputable def localPoints (v : HeightOneSpectrum R) (hv : v ∉ S) :
     Subgroup (AdelicPoints.LocalPoints R K H v) :=
   (pointsMap M.genericFiberEquiv (v.adicCompletionIntegersSubalgebra K hv)).range
 
-/-- Unfolding lemma for `SIntegerModel.localPoints`. -/
+/-- Unfolding lemma for {name}`SIntegerModel.localPoints`. -/
 theorem localPoints_def (v : HeightOneSpectrum R) (hv : v ∉ S) :
     M.localPoints v hv =
       (pointsMap M.genericFiberEquiv (v.adicCompletionIntegersSubalgebra K hv)).range :=
   (rfl)
 
-/-- A local point `g ∈ G(K_v)` at a place `v ∉ S` is integral for the model exactly when its values
-on the image of a generating family of the coordinate algebra `𝓗` lie in `𝒪_v`. -/
+/-- A local point $`g \in G(K_v)` at a place $`v \notin S` is integral for the model exactly when
+its values on the image of a generating family of the coordinate algebra $`\mathcal{H}` lie in
+$`\mathcal{O}_v`. -/
 theorem mem_localPoints_iff_of_adjoin_eq_top (v : HeightOneSpectrum R) (hv : v ∉ S)
     {s : Set M.coord} (hs : Algebra.adjoin (S.integer K) s = ⊤)
     {g : AdelicPoints.LocalPoints R K H v} :
@@ -115,24 +136,27 @@ theorem mem_localPoints_iff_of_adjoin_eq_top (v : HeightOneSpectrum R) (hv : v �
     mem_mrange_pointsMap_iff_of_adjoin_eq_top _ _ hs]
   simp only [HeightOneSpectrum.mem_adicCompletionIntegersSubalgebra]
 
-/-- A local point `g ∈ G(K_v)` at a place `v ∉ S` is integral for the model exactly when its values
-on the image of the coordinate algebra `𝓗` of the model lie in `𝒪_v`. -/
+/-- A local point $`g \in G(K_v)` at a place $`v \notin S` is integral for the model exactly when
+its values on the image of the coordinate algebra $`\mathcal{H}` of the model lie in
+$`\mathcal{O}_v`. -/
 theorem mem_localPoints_iff (v : HeightOneSpectrum R) (hv : v ∉ S)
     {g : AdelicPoints.LocalPoints R K H v} :
     g ∈ M.localPoints v hv ↔
       ∀ a : M.coord, g (M.genericFiberEquiv (1 ⊗ₜ a)) ∈ v.adicCompletionIntegers K := by
   simpa using M.mem_localPoints_iff_of_adjoin_eq_top v hv (Algebra.adjoin_univ _ _)
 
-/-- The integral points `𝓗(𝒪_v) = Hom_{𝒪_{K,S}}(𝓗, 𝒪_v)` of a model at a place `v ∉ S` are
-isomorphic to the subgroup `SIntegerModel.localPoints` of `G(K_v)`, by the inclusion
-`𝒪_v → K_v`; in particular the map `𝓗(𝒪_v) → G(K_v)` is injective. -/
+/-- The integral points
+$`\mathcal{H}(\mathcal{O}_v) = \operatorname{Hom}_{\mathcal{O}_{K,S}}(\mathcal{H}, \mathcal{O}_v)`
+of a model at a place $`v \notin S` are isomorphic to the subgroup {name}`SIntegerModel.localPoints`
+of $`G(K_v)`, by the inclusion $`\mathcal{O}_v \to K_v`; in particular the map
+$`\mathcal{H}(\mathcal{O}_v) \to G(K_v)` is injective. -/
 noncomputable def localPointsMulEquiv (v : HeightOneSpectrum R) (hv : v ∉ S) :
     WithConv (M.coord →ₐ[S.integer K] v.adicCompletionIntegersSubalgebra K hv) ≃*
       M.localPoints v hv :=
   MonoidHom.ofInjective (pointsMap_injective _ _)
 
-/-- The isomorphism `SIntegerModel.localPointsMulEquiv` sends an integral point `x` to the local
-point with value `x a` on the image of `1 ⊗ a`. -/
+/-- The isomorphism {name}`SIntegerModel.localPointsMulEquiv` sends an integral point {lean}`x` to
+the local point with value {lean}`x a` on the image of $`1 \otimes a`. -/
 @[simp]
 theorem localPointsMulEquiv_apply_one_tmul (v : HeightOneSpectrum R) (hv : v ∉ S)
     (x : WithConv (M.coord →ₐ[S.integer K] v.adicCompletionIntegersSubalgebra K hv))
@@ -141,18 +165,18 @@ theorem localPointsMulEquiv_apply_one_tmul (v : HeightOneSpectrum R) (hv : v ∉
         (M.genericFiberEquiv (1 ⊗ₜ a)) = x.ofConv a :=
   pointsMap_apply_one_tmul _ _ x a
 
-/-- The restricting subgroup of the model at a finite place `v`: the integral points
-`SIntegerModel.localPoints` for `v ∉ S`, and all of `G(K_v)` for `v ∈ S`. -/
+/-- The restricting subgroup of the model at a finite place {lean}`v`: the integral points
+{name}`SIntegerModel.localPoints` for $`v \notin S`, and all of $`G(K_v)` for $`v \in S`. -/
 noncomputable def level (v : HeightOneSpectrum R) : Subgroup (AdelicPoints.LocalPoints R K H v) :=
   open Classical in
   if hv : v ∈ S then ⊤ else M.localPoints v hv
 
-/-- At a place of `S` the restricting subgroup is the whole group of local points. -/
+/-- At a place of {lean}`S` the restricting subgroup is the whole group of local points. -/
 @[simp]
 theorem level_of_mem {v : HeightOneSpectrum R} (hv : v ∈ S) : M.level v = ⊤ := by
   simp [level, hv]
 
-/-- At a place outside `S` the restricting subgroup is the group of integral points. -/
+/-- At a place outside {lean}`S` the restricting subgroup is the group of integral points. -/
 @[simp]
 theorem level_of_notMem {v : HeightOneSpectrum R} (hv : v ∉ S) :
     M.level v = M.localPoints v hv := by
@@ -163,14 +187,17 @@ section Enlarge
 variable (S' : Set (HeightOneSpectrum R)) [Algebra (S.integer K) (S'.integer K)]
   [IsScalarTower (S.integer K) (S'.integer K) K]
 
-/-- The enlargement of an integral model away from `S` to a set `S'` of places whose integers
-`𝒪_{K,S'}` are an algebra over `𝒪_{K,S}` compatibly with `K`, for instance a set `S' ⊇ S` with the
-inclusion `Subalgebra.inclusion (Set.integer_mono K hS)`, which the compatibility with `K` forces
-the algebra structure to be: the base change `𝒪_{K,S'} ⊗[𝒪_{K,S}] 𝓗` of the
-coordinate algebra, with the generic fibre identified with `H` through
-`K ⊗[𝒪_{K,S'}] (𝒪_{K,S'} ⊗[𝒪_{K,S}] 𝓗) ≃ K ⊗[𝒪_{K,S}] 𝓗`
-(`SIntegerModel.enlarge_genericFiberEquiv_one_tmul`). Its integral points at the places outside
-`S` and `S'` are those of the original model (`SIntegerModel.localPoints_enlarge`). -/
+/-- The enlargement of an integral model away from {lean}`S` to a set {lean}`S'` of places whose
+integers $`\mathcal{O}_{K,S'}` are an algebra over $`\mathcal{O}_{K,S}` compatibly with {lean}`K`,
+for instance a set $`S' \supseteq S` with the inclusion
+{lean}`fun hS : S ⊆ S' => Subalgebra.inclusion (Set.integer_mono K hS)`, which the compatibility
+with {lean}`K` forces the algebra structure to be: the base change
+$`\mathcal{O}_{K,S'} \otimes_{\mathcal{O}_{K,S}} \mathcal{H}` of the coordinate algebra, with the
+generic fibre identified with {lean}`H` through
+$`K \otimes_{\mathcal{O}_{K,S'}} (\mathcal{O}_{K,S'} \otimes_{\mathcal{O}_{K,S}} \mathcal{H}) \simeq K \otimes_{\mathcal{O}_{K,S}} \mathcal{H}`
+({forward}`SIntegerModel.enlarge_genericFiberEquiv_one_tmul`). Its integral points at the places
+outside {lean}`S` and {lean}`S'` are those of the original model
+({forward}`SIntegerModel.localPoints_enlarge`). -/
 @[expose] noncomputable def enlarge : SIntegerModel R K H S' where
   coord := CommHopfAlgCat.baseChange (K := S'.integer K) M.coord
   finitePresentation := inferInstanceAs <|
@@ -185,16 +212,16 @@ theorem enlarge_coord :
   (rfl)
 
 /-- The identification of the generic fibre of the enlargement is the tower isomorphism
-`K ⊗[𝒪_{K,S'}] (𝒪_{K,S'} ⊗[𝒪_{K,S}] 𝓗) ≃ K ⊗[𝒪_{K,S}] 𝓗` followed by that of the original
-model. -/
+$`K \otimes_{\mathcal{O}_{K,S'}} (\mathcal{O}_{K,S'} \otimes_{\mathcal{O}_{K,S}} \mathcal{H}) \simeq K \otimes_{\mathcal{O}_{K,S}} \mathcal{H}`
+followed by that of the original model. -/
 theorem enlarge_genericFiberEquiv :
     (M.enlarge S').genericFiberEquiv =
       (Bialgebra.TensorProduct.baseChangeTowerBialgEquiv (S.integer K) (S'.integer K) M.coord
         K).trans M.genericFiberEquiv :=
   (rfl)
 
-/-- On the generators `1 ⊗ (1 ⊗ a)`, the identification of the generic fibre of the enlargement
-agrees with that of the original model. -/
+/-- On the generators $`1 \otimes (1 \otimes a)`, the identification of the generic fibre of the
+enlargement agrees with that of the original model. -/
 @[simp]
 theorem enlarge_genericFiberEquiv_one_tmul (a : M.coord) :
     (M.enlarge S').genericFiberEquiv (1 ⊗ₜ ((1 : S'.integer K) ⊗ₜ[S.integer K] a)) =
@@ -230,9 +257,9 @@ theorem level_enlarge {v : HeightOneSpectrum R} (hv : v ∉ S') (hvS : v ∉ S) 
 
 end Enlarge
 
-/-- **Existence of integral models.** A finitely generated commutative Hopf algebra `H` over the
-fraction field `K` of a Dedekind domain `R` has an integral model away from every set `S` of
-places containing a suitable finite set `S₀` (Conrad, Theorem 3.4(1)). -/
+/-- *Existence of integral models.* A finitely generated commutative Hopf algebra {lean}`H` over the
+fraction field {lean}`K` of a Dedekind domain {lean}`R` has an integral model away from every set
+$`S` of places containing a suitable finite set $`S_0` (Conrad, Theorem 3.4(1)). -/
 theorem exists_finset_nonempty [Algebra.FiniteType K H] :
     ∃ S₀ : Finset (HeightOneSpectrum R), ∀ S : Set (HeightOneSpectrum R), (S₀ : Set _) ⊆ S →
       Nonempty (SIntegerModel R K H S) := by

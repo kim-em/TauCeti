@@ -11,17 +11,23 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.CM
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 import TauCeti.NumberTheory.NumberField.TotallyPositive
 
+set_option doc.verso true
+
 /-!
 # Infinity type of a Hecke character pulled back from the norm-one torus
 
-A circle weight `e` on the norm-one torus gives the angular frequency `2e` under the pullback
-along `y ↦ y / conj y`. The modulus exponent is zero, so the embedding exponents are `e` and
-`−e` at conjugate embeddings: the infinity type is that of the algebraic infinity type
-`normOneInfinityType e`. A nonzero weight in particular rules out finite order.
+A circle weight $`e` on the norm-one torus gives the angular frequency $`2e` under the pullback
+along $`y \mapsto y / \operatorname{conj}(y)`. The modulus exponent is zero, so the embedding
+exponents are $`e` and $`-e` at conjugate embeddings: the infinity type is that of the algebraic
+infinity type {forward}`TauCeti.GlobalNumberFields.HeckeCharacter.normOneInfinityType` applied to
+$`e`. A nonzero weight in particular rules out finite order.
 
-The weight and pullback conventions are those of `New.AutChar.HasWeight` and
-`New.AutChar.HasWeight.baseChange_mul_upsilon_zpow_inv_apply` in lsernau/grh-lean,
-`grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean` at `72fead1`.
+The weight and pullback conventions are those of the source's weight predicate on automorphic
+characters and the source's lemma evaluating the base change of a weighted character in
+lsernau/grh-lean, [grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean][HeckeBaseChange] at
+[72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
+
+[HeckeBaseChange]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/Avatar/HeckeBaseChange.lean
 -/
 
 public section
@@ -35,19 +41,21 @@ variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
 open scoped Classical in
 /-- The algebraic infinity type of the base change of a character of the norm-one torus of weight
-`e`: the exponent at `τ` is `e(w)` if `τ` is the embedding `w.embedding` of its place `w`, and
-`-e(w)` if it is the conjugate embedding. -/
+{lean}`e`: the exponent at $`\tau` is $`e(w)` if $`\tau` is the chosen embedding
+({name}`NumberField.InfinitePlace.embedding`) of its place $`w`, and $`-e(w)` if it is the
+conjugate embedding. -/
 noncomputable def normOneInfinityType (e : InfinitePlace E → ℤ) : AlgebraicInfinityType E :=
   fun τ ↦ if τ = (mk τ).embedding then e (mk τ) else -e (mk τ)
 
 omit [NumberField E] [IsCMField E] in
-/-- The exponent of `normOneInfinityType e` at `w.embedding` is `e(w)`. -/
+/-- The exponent of {lean}`normOneInfinityType e` at {lean}`w.embedding` is $`e(w)`. -/
 @[simp]
 theorem normOneInfinityType_embedding (e : InfinitePlace E → ℤ) (w : InfinitePlace E) :
     normOneInfinityType e w.embedding = e w := by
   simp [normOneInfinityType]
 
-/-- The exponent of `normOneInfinityType e` at the conjugate of `w.embedding` is `-e(w)`. -/
+/-- The exponent of {lean}`normOneInfinityType e` at the conjugate of {lean}`w.embedding` is
+$`-e(w)`. -/
 @[simp]
 theorem normOneInfinityType_conjugate (e : InfinitePlace E → ℤ) (w : InfinitePlace E) :
     normOneInfinityType e (ComplexEmbedding.conjugate w.embedding) = -e w := by
@@ -55,7 +63,7 @@ theorem normOneInfinityType_conjugate (e : InfinitePlace E → ℤ) (w : Infinit
     (isComplex_iff.mp (IsTotallyComplex.isComplex w)) (ComplexEmbedding.isReal_iff.2 hc)
   simp [normOneInfinityType, mk_conjugate_eq, hn]
 
-/-- The exponents of `normOneInfinityType e` at conjugate embeddings add up to `0`. -/
+/-- The exponents of {lean}`normOneInfinityType e` at conjugate embeddings add up to $`0`. -/
 theorem normOneInfinityType_add_conjugate (e : InfinitePlace E → ℤ) (τ : E →+* ℂ) :
     normOneInfinityType e τ + normOneInfinityType e (ComplexEmbedding.conjugate τ) = 0 := by
   obtain ⟨w, rfl | rfl⟩ : ∃ w : InfinitePlace E,
@@ -75,8 +83,8 @@ variable (he : ∀ x : normOneIdeles (maximalRealSubfield E) E,
   (χ x : ℂ) = ∏ w, extensionEmbedding w (w.ideleInfiniteCoord x.val : w.Completion) ^ e w)
 
 include he in
-/-- On ideles with trivial finite part, the pullback has angular frequency `2 * e w` at each
-infinite place `w`. Only the archimedean restriction of the character is needed. -/
+/-- On ideles with trivial finite part, the pullback has angular frequency $`2 \cdot e(w)` at each
+infinite place $`w`. Only the archimedean restriction of the character is needed. -/
 theorem ofNormOne_apply_mk_of_toFiniteIdele_eq_one (y : IdeleGroup (𝓞 E) E)
     (hy : IdeleGroup.toFiniteIdele (𝓞 E) E y = 1) :
     (ofNormOne χ hχ (QuotientGroup.mk y) : ℂ) = ∏ w,
@@ -88,7 +96,7 @@ theorem ofNormOne_apply_mk_of_toFiniteIdele_eq_one (y : IdeleGroup (𝓞 E) E)
   norm_num
 
 include he in
-/-- The complex local component of the pullback is purely angular, with frequency `2e`. -/
+/-- The complex local component of the pullback is purely angular, with frequency $`2e`. -/
 theorem complexComponent_ofNormOne (w : {w : InfinitePlace E // w.IsComplex}) :
     (ofNormOne χ hχ).complexComponent w = complexUnitsCharacter 0 (2 * e w.val) := by
   classical
@@ -135,7 +143,7 @@ theorem not_isFiniteOrder_ofNormOne (hne : e ≠ 0) : ¬ (ofNormOne χ hχ).IsFi
 
 include he in
 /-- The infinity type of the pullback is that of the algebraic infinity type
-`normOneInfinityType e`. -/
+{lean}`normOneInfinityType e`. -/
 theorem infinityType_ofNormOne_eq_toContinuous :
     (ofNormOne χ hχ).infinityType = (normOneInfinityType e).toContinuous := by
   rw [infinityType_ofNormOne hχ he]

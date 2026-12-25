@@ -8,6 +8,8 @@ module
 public import TauCeti.NumberTheory.NumberField.Discriminant.Tower
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
 
+set_option doc.verso true
+
 /-!
 # Root discriminant bounds for cyclotomic extensions
 
@@ -22,8 +24,8 @@ namespace IsCyclotomicExtension
 
 open NumberField
 
-/-- In a cyclotomic extension of level `n > 0`, the root discriminant lies between that of the
-base and `n` times that of the base. -/
+/-- In a cyclotomic extension of level $`n > 0`, the root discriminant lies between that of the
+base and {lean}`n` times that of the base. -/
 theorem rootDiscr_mem_Icc (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L]
     [Algebra K L] {n : ℕ} [IsCyclotomicExtension {n} K L] (hn : 0 < n) :
     rootDiscr L ∈ Set.Icc (rootDiscr K) (rootDiscr K * n) :=

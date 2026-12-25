@@ -24,14 +24,14 @@ adjoining the $`m`-th roots of unity. When $`m` is coprime to the discriminant o
 restriction maps out of $`\operatorname{Gal}(M/K)` — to $`\operatorname{Gal}(L/K)`, and to
 {forward_lean}`(ZMod m)ˣ` via the cyclotomic character — are _jointly_ bijective:
 
-`Gal(M/K) ≃* Gal(L/K) × (ZMod m)ˣ`.
+$`\operatorname{Gal}(M/K) \simeq_{*} \operatorname{Gal}(L/K) \times \operatorname{ZMod}(m)^\times`.
 
 ## Main results
 
 * {forward}`IsCyclotomicExtension.isGalois_of_isGalois_of_isCyclotomicExtension`: $`M / K` is itself
   Galois, so $`\operatorname{Gal}(M/K)` below is not an extra assumption.
 * {forward}`IsPrimitiveRoot.autToPow_bijective`: the cyclotomic character
-  `Gal(M/L) → (ZMod m)ˣ` is bijective.
+  $`\operatorname{Gal}(M/L) \to \operatorname{ZMod}(m)^\times` is bijective.
 * {forward}`IsCyclotomicExtension.restrictNormalHom_prod_autToPow_injective`: the joint restriction
   is faithful (no arithmetic hypothesis needed).
 * {forward}`IsCyclotomicExtension.exists_restrictNormal_eq_and_autToPow_eq`: without any
@@ -63,42 +63,46 @@ $`K(\mu_S) \sqcup L = \top` for $`M = L(\mu_S)` being
 
 The file is split by hypothesis strength, in three steps.
 {forward (full := IsCyclotomicExtension.restrictNormalHom_prod_autToPow_injective)}`restrictNormalHom_prod_autToPow_injective`
-comes first and assumes only `[Normal K L]`: normality is exactly what defines
-`AlgEquiv.restrictNormalHom L`, and the faithfulness argument never separates anything, so requiring
-`IsGalois K L` there would be an avoidable hypothesis. Next
+comes first and assumes only {name}`Normal` for $`K` and $`L`: normality is exactly what defines
+{name}`AlgEquiv.restrictNormalHom` applied to $`L`, and the faithfulness argument never separates
+anything, so requiring {name}`IsGalois` for $`K` and $`L` there would be an avoidable hypothesis.
+Next
 {forward (full := IsCyclotomicExtension.isGalois_of_isGalois_of_isCyclotomicExtension)}`isGalois_of_isGalois_of_isCyclotomicExtension`
-turns on `[IsGalois K L]`, needing no hypothesis beyond the tower itself (algebraicity and
-separability of $`M / K` are both derived inside the proof from `IsGalois K L` and the cyclotomic
-tower). Both are pure field theory and carry no {name}`NumberField` instances. Only the results
-downstream of the degree count, which mention $`\operatorname{discr}(L)`, take number fields.
+turns on {name}`IsGalois` for $`K` and $`L`, needing no hypothesis beyond the tower itself
+(algebraicity and separability of $`M / K` are both derived inside the proof from that $`L / K` is
+Galois and the cyclotomic tower). Both are pure field theory and carry no {name}`NumberField`
+instances. Only the results downstream of the degree count, which mention
+$`\operatorname{discr}(L)`, take number fields.
 
 {forward (full := IsCyclotomicExtension.isGalois_of_isGalois_of_isCyclotomicExtension)}`isGalois_of_isGalois_of_isCyclotomicExtension`
 is a theorem and not an {attr}`instance` because neither $`L` nor the set of orders $`S` can be
-recovered from the goal `IsGalois K M`, so there is no synthesization order for it; call sites
-introduce it with {tactic}`have`.
+recovered from the goal {name}`IsGalois` for $`K` and $`M`, so there is no synthesization order for
+it; call sites introduce it with {tactic}`have`.
 
 That $`M / K` is Galois is _derived_, not assumed, for any set $`S` of orders: $`M` is the
 compositum of $`L` with the field $`K(\mu_S)` generated over $`K` by the roots of unity of the
 orders in $`S`, both of which are normal over $`K`, and the engine for a compositum of two normal
 extensions is Mathlib's {name}`IntermediateField.normal_sup`. So $`\operatorname{Gal}(M/K)` below
-rests on no hypothesis beyond `IsGalois K L` and the cyclotomic tower. Separability comes from
-transitivity along the same tower: $`L / K` is separable because it is Galois, and $`M / L` because
-a cyclotomic extension is ({name}`IsCyclotomicExtension.isSeparable`). No characteristic assumption
-is needed, since a primitive $`n`-th root of unity exists in $`M` only if the characteristic does
-not divide $`n`.
+rests on no hypothesis beyond that $`L / K` is Galois and the cyclotomic tower. Separability comes
+from transitivity along the same tower: $`L / K` is separable because it is Galois, and $`M / L`
+because a cyclotomic extension is ({name}`IsCyclotomicExtension.isSeparable`). No characteristic
+assumption is needed, since a primitive $`n`-th root of unity exists in $`M` only if the
+characteristic does not divide $`n`.
 
 Faithfulness of the joint restriction is _not_ re-derived here: it is Mathlib's compositum engine
-{name}`IntermediateField.fixingSubgroup_sup` (with `fixingSubgroup_top`), applied to $`K(\zeta)` and
-the image of $`L` inside $`M`. We invoke that shared lemma rather than
+{name}`IntermediateField.fixingSubgroup_sup` (with
+{name (full := IntermediateField.fixingSubgroup_top)}`fixingSubgroup_top`), applied to $`K(\zeta)`
+and the image of $`L` inside $`M`. We invoke that shared lemma rather than
 {name}`IntermediateField.restrictRestrictAlgEquivMapHom_injective`, which is built from it, because
-the latter concerns `Gal(M/L) →* Gal(K(ζ)/K)` whereas the map here is defined on
-$`\operatorname{Gal}(M/K)`; using it would first require transporting an element of
-$`\operatorname{Gal}(M/K)` that fixes $`L` into $`\operatorname{Gal}(M/L)`, which is strictly more
-work than calling the underlying lemma directly.
+the latter concerns a monoid homomorphism from $`\operatorname{Gal}(M/L)` to
+$`\operatorname{Gal}(K(\zeta)/K)` whereas the map here is defined on $`\operatorname{Gal}(M/K)`;
+using it would first require transporting an element of $`\operatorname{Gal}(M/K)` that fixes $`L`
+into $`\operatorname{Gal}(M/L)`, which is strictly more work than calling the underlying lemma
+directly.
 
 Surjectivity does go through a degree count. That is not an oversight: surjectivity onto the
 {forward_lean}`(ZMod m)ˣ` factor _is_ the assertion that the $`m`-th cyclotomic polynomial stays
-irreducible over $`L`, which is exactly what the coprimality hypothesis `hcop` buys. Mathlib's
+irreducible over $`L`, which is exactly what the coprimality hypothesis hcop buys. Mathlib's
 companion
 {name (full := IntermediateField.restrictRestrictAlgEquivMapHom_surjective)}`restrictRestrictAlgEquivMapHom_surjective`
 needs $`K(\zeta) \sqcap L = \bot`, and the proof of that intersection statement is the same
@@ -143,9 +147,9 @@ variable (K L M : Type*) [Field K] [Field L] [Field M]
 
 section Faithful
 
-/-! Faithfulness of the joint restriction needs only that $`L / K` is _normal_ — enough to
-define `AlgEquiv.restrictNormalHom L` — not that it is Galois. Separability of $`L / K` enters
-only with the compositum-Galois and degree-count results below. -/
+/-! Faithfulness of the joint restriction needs only that $`L / K` is _normal_ — enough to define
+{name}`AlgEquiv.restrictNormalHom` applied to $`L` — not that it is Galois. Separability of $`L / K`
+enters only with the compositum-Galois and degree-count results below. -/
 
 variable [Normal K L]
 
@@ -276,7 +280,7 @@ bijective. Faithfulness is {name}`restrictNormalHom_prod_autToPow_injective`; su
 forced by the degree identity {name}`IsCyclotomicExtension.finrank_eq_totient`, since
 $`[M : K] = [L : K] \cdot \varphi m`.
 
-`private`: it exists only to build {forward}`galEquivProd`, after which it is recoverable as
+Private: it exists only to build {forward}`galEquivProd`, after which it is recoverable as
 {lean}`(galEquivProd K L M m hcop hζ).bijective`, so exporting it would duplicate that canonical
 API. -/
 private theorem restrictNormalHom_prod_autToPow_bijective
@@ -314,8 +318,8 @@ theorem galEquivProd_apply (hcop : ((NumberField.discr L).natAbs).Coprime m)
 
 /-- Elimination for the inverse of {name}`galEquivProd`, first component: the automorphism it
 produces restricts on {lean}`L` to the prescribed element of $`\operatorname{Gal}(L/K)`. Together
-with {forward}`autToPow_galEquivProd_symm` this characterises `(galEquivProd ...).symm`, so
-consumers never need the {name}`MulEquiv.ofBijective` that packages it. -/
+with {forward}`autToPow_galEquivProd_symm` this characterises the inverse {name}`MulEquiv.symm` of
+{name}`galEquivProd`, so consumers never need the {name}`MulEquiv.ofBijective` that packages it. -/
 @[simp]
 theorem restrictNormal_galEquivProd_symm (hcop : ((NumberField.discr L).natAbs).Coprime m)
     {ζ : M} (hζ : IsPrimitiveRoot ζ m) (x : Gal(L/K) × (ZMod m)ˣ) :
@@ -347,7 +351,7 @@ Source: the identification of $`\operatorname{Gal}(M/K(\mu_m))` with the
 $`\operatorname{Gal}(L/K) \times 1` factor is credited to
 [CBirkbeck/chebotarev-density](https://github.com/CBirkbeck/chebotarev-density) (Apache-2.0,
 Birkbeck--Brasca) at commit [55a89985d47a3befcf6069aca1da250ff088b5c7][chebotarevdensity-55a8998],
-which states it in the docstring of the private `autToPow_eq_one_of_fixes`
+which states it in the docstring of the private auxiliary lemma of the source
 ([CebotarevDensity/Abelian.lean:659][Abelian-659]) and performs the step inline; isolating it as a
 lemma over {name}`galEquivProd` is not the source's.
 
@@ -363,7 +367,7 @@ theorem ker_autToPow_eq_comap_galEquivProd (hcop : ((NumberField.discr L).natAbs
 
 /-- *The restriction's kernel is the second factor of the joint restriction.* The automorphisms of
 {lean}`M` acting trivially on {lean}`L` are exactly those that {name}`galEquivProd` sends into
-`1 × (ZMod m)ˣ`.
+{lean}`(⊥ : Subgroup Gal(L/K)).prod (⊤ : Subgroup (ZMod m)ˣ)`.
 
 This is the mirror of {name}`ker_autToPow_eq_comap_galEquivProd`: between them the two components of
 the equivalence are each characterised on subgroups, so a consumer holding either

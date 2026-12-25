@@ -16,12 +16,12 @@ set_option doc.verso true
 
 For a field extension $`E/F` and a complex embedding $`\sigma`, a ring homomorphism from $`F` to
 $`\mathbb{C}`, the complex embeddings of $`E` lying over $`\sigma` (Mathlib's
-`NumberField.ComplexEmbedding.Extension E σ`) are exactly the $`F`-algebra homomorphisms from $`E`
-to $`\mathbb{C}`, where $`\mathbb{C}` is an $`F`-algebra through $`\sigma`
-(`NumberField.ComplexEmbedding.Codomain σ`). Since $`\mathbb{C}` is algebraically closed and $`F`
-has characteristic zero, a finite extension $`E/F` therefore has exactly $`[E : F]` complex
-embeddings over each complex embedding of $`F`. This is the fibre count behind sums over the
-embeddings of $`E` that extend a given embedding of $`F`.
+{name}`NumberField.ComplexEmbedding.Extension` of $`E` and $`\sigma`) are exactly the
+$`F`-algebra homomorphisms from $`E` to $`\mathbb{C}`, where $`\mathbb{C}` is an $`F`-algebra
+through $`\sigma` ({name}`NumberField.ComplexEmbedding.Codomain` of $`\sigma`). Since
+$`\mathbb{C}` is algebraically closed and $`F` has characteristic zero, a finite extension $`E/F`
+therefore has exactly $`[E : F]` complex embeddings over each complex embedding of $`F`. This is
+the fibre count behind sums over the embeddings of $`E` that extend a given embedding of $`F`.
 
 ## Main definitions
 

@@ -12,6 +12,8 @@ import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.NumberTheory.ClassFieldTheory.Global.Ideles.Hilbert90
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Galois.Basic
 
+set_option doc.verso true
+
 /-!
 # Unramified classes of norm-one ideles in a cyclic extension
 
@@ -19,9 +21,13 @@ The unramified class group of the norm-one torus of a cyclic Galois extension is
 of the ordinary ideal class group. Hilbert 90 on finite ideles supplies a preimage
 of the finite component of a norm-one idele, which suffices modulo integral ideles.
 
-The class-group comparison is that of `New.card_u1_classGroup_dvd_classNumber` in
-`Lib/ClassField/HeckeCharacter/Basic` of [grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead1`.
+The class-group comparison is that of
+[New.card\_u1\_classGroup\_dvd\_classNumber][grhlean-Basic-350] in
+[Lib/ClassField/HeckeCharacter/Basic](https://github.com/lsernau/grh-lean/blob/72fead1/Lib/ClassField/HeckeCharacter/Basic.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-Basic-350]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/HeckeCharacter/Basic.lean#L350
 -/
 
 public section
@@ -97,7 +103,7 @@ private theorem toClassGroup_comp_toFiniteIdele_ker_le (σ : L ≃ₐ[K] L) :
   simpa only [map_mul, mul_div_cancel_right] using (normOneClassSubgroup K L).div_mem hu hp
 
 /-- The map from the ideal class group to the unramified class group of the norm-one torus,
-induced by `x ↦ x / σ(x)` on ideles. -/
+induced by $`x \mapsto x / \sigma(x)` on ideles. -/
 noncomputable def _root_.AlgEquiv.normOneClassGroupHom (σ : L ≃ₐ[K] L) :
     ClassGroup (𝓞 L) →* (N ⧸ normOneClassSubgroup K L) :=
   let e := QuotientGroup.quotientKerEquivOfSurjective classOfIdele
@@ -105,7 +111,8 @@ noncomputable def _root_.AlgEquiv.normOneClassGroupHom (σ : L ≃ₐ[K] L) :
   (QuotientGroup.map (MonoidHom.ker classOfIdele) (normOneClassSubgroup K L)
     σ.normOneIdeleDivSmul (toClassGroup_comp_toFiniteIdele_ker_le σ)).comp e.symm.toMonoidHom
 
-/-- On an idele class, `AlgEquiv.normOneClassGroupHom` gives the class of its norm-one image. -/
+/-- On an idele class, {name}`AlgEquiv.normOneClassGroupHom` gives the class of its norm-one image.
+-/
 @[simp]
 theorem _root_.AlgEquiv.normOneClassGroupHom_apply (σ : L ≃ₐ[K] L) (x : I) :
     σ.normOneClassGroupHom
@@ -150,8 +157,8 @@ instance [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] : Finite (N ⧸ normOneClassS
   obtain ⟨σ, hσ⟩ := IsCyclic.exists_generator (α := L ≃ₐ[K] L)
   exact Finite.of_surjective _ (normOneClassGroupHom_surjective hσ)
 
-/-- For a cyclic Galois extension `L/K`, the order of the unramified norm-one class group
-of `L/K` divides the ideal class number of `L`. -/
+/-- For a cyclic Galois extension $`L/K`, the order of the unramified norm-one class group
+of $`L/K` divides the ideal class number of {lean}`L`. -/
 theorem card_normOneClassGroup_dvd_classNumber [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] :
     Nat.card (N ⧸ normOneClassSubgroup K L) ∣ classNumber L := by
   obtain ⟨σ, hσ⟩ := IsCyclic.exists_generator (α := L ≃ₐ[K] L)

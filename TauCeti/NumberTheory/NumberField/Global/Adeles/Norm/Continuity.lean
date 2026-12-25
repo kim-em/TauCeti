@@ -10,6 +10,8 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.Completion
 import TauCeti.Topology.Algebra.Algebra.Norm
 import TauCeti.Topology.Algebra.RestrictedProduct.ContinuousRng
 
+set_option doc.verso true
+
 /-!
 # Continuity of relative adele norms
 
@@ -22,7 +24,7 @@ and hence on idele classes.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §2.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §2.
 -/
 
 public section

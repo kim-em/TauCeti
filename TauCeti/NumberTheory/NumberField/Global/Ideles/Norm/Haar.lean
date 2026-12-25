@@ -12,6 +12,8 @@ public import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Group.Integral
 
+set_option doc.verso true
+
 /-!
 # Integrating over the norm fibres of the idele class group
 
@@ -37,9 +39,9 @@ variable {K : Type*} [Field K] [NumberField K]
   [MeasurableSpace (IdeleClassGroup (𝓞 K) K)] [BorelSpace (IdeleClassGroup (𝓞 K) K)]
 
 variable (K) in
-/-- The measure on idele classes obtained by multiplying probability Haar measure on the
-norm-one group by `ν` on the norm coordinate. For Haar `ν` this is a Haar measure, normalized
-relative to `ν`. The construction does not depend on the choice of norm section. -/
+/-- The measure on idele classes obtained by multiplying probability Haar measure on the norm-one
+group by {lean}`ν` on the norm coordinate. For Haar {lean}`ν` this is a Haar measure, normalized
+relative to {lean}`ν`. The construction does not depend on the choice of norm section. -/
 def ideleClassHaar (ν : Measure ℝ≥0ˣ) : Measure (IdeleClassGroup (𝓞 K) K) :=
   ((haarProb (normOne K)).prod ν).map
     (normOneProdEquiv (Classical.arbitrary (InfinitePlace K))).symm
@@ -102,7 +104,7 @@ theorem _root_.MeasureTheory.Measure.measurePreserving_normOneProdEquiv (ν : Me
   exact ⟨hm, by rw [ν.ideleClassHaar_eq_map_prod w, map_map hm hm',
     ContinuousMulEquiv.self_comp_symm, map_id]⟩
 
-/-- With probability normalization on the compact factor, the norm has pushforward `ν`. -/
+/-- With probability normalization on the compact factor, the norm has pushforward {lean}`ν`. -/
 theorem _root_.MeasureTheory.Measure.measurePreserving_ideleClassNorm (ν : Measure ℝ≥0ˣ)
     [SFinite ν] :
     MeasurePreserving (ideleClassNorm (K := K)) (ideleClassHaar K ν) ν := by
@@ -125,8 +127,8 @@ theorem _root_.MeasureTheory.Measure.integral_ideleClassHaar {E : Type*}
   simpa only [Function.comp_apply, he] using
     integral_prod_symm (f ∘ e.symm) ((h.integrable_comp_emb e.symm.measurableEmbedding).mpr hf)
 
-/-- A unitary character nontrivial on the compact norm-one group cancels the constant part of
-an average over any coset of that group. Thus a bound on the deviation of `f` from a constant on
+/-- A unitary character nontrivial on the compact norm-one group cancels the constant part of an
+average over any coset of that group. Thus a bound on the deviation of {lean}`f` from a constant on
 that fibre is also a bound on its character-weighted average. -/
 theorem _root_.ContinuousMonoidHom.norm_integral_normOne_mul_le_of_bound
     (χ : IdeleClassGroup (𝓞 K) K →ₜ* Circle)

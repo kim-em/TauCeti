@@ -8,20 +8,25 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Extension
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Ray.ClassQuotient
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.IdealExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal classes of extended ideles
 
-`toFractionalIdeal_ideleExtension` lifts the finite-idele comparison
-`FiniteAdeleRing.toFractionalIdeal_unitsMap_finiteAdeleExtension` to global ideles.
-By `oneEquivClassGroup_rayClassQuotient_ideleClassExtension`, the
-trivial-modulus ray-class quotient commutes with extension of scalars. Thus an idelic
-principalization statement can be read as triviality of the extension map on ideal classes,
-without choosing representatives or rebuilding the class-group map.
+{forward (full := TauCeti.GlobalNumberFields.toFractionalIdeal_ideleExtension)}`toFractionalIdeal_ideleExtension`
+lifts the finite-idele comparison
+{name (full := IsDedekindDomain.FiniteAdeleRing.toFractionalIdeal_unitsMap_finiteAdeleExtension)}`FiniteAdeleRing.toFractionalIdeal_unitsMap_finiteAdeleExtension`
+to global ideles. By
+{forward (full := TauCeti.GlobalNumberFields.oneEquivClassGroup_rayClassQuotient_ideleClassExtension)}`oneEquivClassGroup_rayClassQuotient_ideleClassExtension`,
+the trivial-modulus ray-class quotient commutes with extension of scalars. Thus an idelic
+principalization statement can be read as triviality of the extension map on ideal classes, without
+choosing representatives or rebuilding the class-group map.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VI, §§1, 7.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VI, §§1, 7.
 -/
 
 public section
@@ -33,8 +38,8 @@ namespace TauCeti.GlobalNumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The fractional ideal of the finite part of `ideleExtension K L x` is the extension
-of the fractional ideal of the finite part of `x`, as units under multiplication. -/
+/-- The fractional ideal of the finite part of {lean}`ideleExtension K L x` is the extension
+of the fractional ideal of the finite part of {lean}`x`, as units under multiplication. -/
 theorem toFractionalIdeal_ideleExtension (L : Type*) [Field L] [NumberField L] [Algebra K L]
     (x : IdeleGroup (𝓞 K) K) :
     FiniteAdeleRing.toFractionalIdeal (IdeleGroup.toFiniteIdele (𝓞 L) L (ideleExtension K L x)) =
@@ -47,7 +52,7 @@ theorem toFractionalIdeal_ideleExtension (L : Type*) [Field L] [NumberField L] [
 
 variable {L : Type*} [Field L] [NumberField L] [Algebra K L]
 
-/-- **Extension of idele classes induces extension of ideal classes.** The quotient on either
+/-- *Extension of idele classes induces extension of ideal classes.* The quotient on either
 side is the trivial-modulus ray-class quotient, identified with the ordinary class group. -/
 @[simp]
 theorem oneEquivClassGroup_rayClassQuotient_ideleClassExtension
@@ -62,7 +67,7 @@ theorem oneEquivClassGroup_rayClassQuotient_ideleClassExtension
     exact FiniteAdeleRing.toClassGroup_unitsMap_finiteAdeleExtension
       (K := K) (L := L) (IdeleGroup.toFiniteIdele (𝓞 K) K x)
 
-/-- **Idelic criterion for principalization of ideal classes.** Extension kills every ideal
+/-- *Idelic criterion for principalization of ideal classes.* Extension kills every ideal
 class exactly when every extended idele class lies in the trivial-modulus ray subgroup. -/
 theorem extendedHom_eq_one_iff_forall_ideleClassExtension_mem_raySubgroup :
     ClassGroup.extendedHom (𝓞 K) (𝓞 L) = 1 ↔

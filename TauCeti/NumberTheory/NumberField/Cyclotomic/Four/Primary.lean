@@ -7,67 +7,76 @@ module
 
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary Gaussian integers
 
-Let `K = ℚ(i)`, given as a number field with `IsCyclotomicExtension {4} ℚ K`, so that
-`𝓞 K = ℤ[i]`. An element `α` of `𝓞 K` is *primary* if `α ≡ 1 (mod (1 + i)³)`. This is the
-normalisation of the quartic residue symbol used in the statement of biquadratic reciprocity:
-every element of odd norm has exactly one primary associate. The congruence does not depend on
-the choice of the primitive fourth root of unity `i`, since `1 - i = -i (1 + i)`.
+Let $`K = \mathbb{Q}(i)`, given as a number field with
+$`\operatorname{IsCyclotomicExtension}(\{4\}, \mathbb{Q}, K)`, so that
+$`\mathcal{O} K = \mathbb{Z}[i]`. An element $`\alpha` of $`\mathcal{O} K` is _primary_ if
+$`\alpha \equiv 1 \pmod{(1 + i)^3}`. This is the normalisation of the quartic residue symbol used in
+the statement of biquadratic reciprocity: every element of odd norm has exactly one primary
+associate. The congruence does not depend on the choice of the primitive fourth root of unity $`i`,
+since $`1 - i = -i(1 + i)`.
 
-The unit `1` is primary: prime-level Jacobi and Gauss sum evaluations add a `Prime` or `IsMaximal`
-hypothesis separately, whereas the supplementary and biquadratic reciprocity laws hold at `1`
-without a nonunit hypothesis.
+The unit $`1` is primary: prime-level Jacobi and Gauss sum evaluations add a {name}`Prime` or
+{name}`Ideal.IsMaximal` hypothesis separately, whereas the supplementary and biquadratic reciprocity
+laws hold at $`1` without a nonunit hypothesis.
 
 ## Main definitions and results
 
-* `TauCeti.IsPrimaryGaussian`: the predicate `(1 + i)³ ∣ α - 1` on `𝓞 K`.
-* `IsPrimitiveRoot.isPrimaryGaussian_iff`: the predicate computed with any primitive fourth root
-  of unity.
-* `IsPrimitiveRoot.isPrimaryGaussian_add_mul_iff`: `a + b i` is primary if and only if
-  `a ≡ 1` and `b ≡ 0`, or `a ≡ 3` and `b ≡ 2`, modulo `4`.
-* `TauCeti.isPrimaryGaussian_intCast_iff`: a rational integer is primary exactly when it is `1`
-  modulo `4`.
-* `TauCeti.IsPrimaryGaussian.mul`, `TauCeti.IsPrimaryGaussian.mul_left_iff`,
-  `TauCeti.IsPrimaryGaussian.of_intCast_mul`,
-  `TauCeti.IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime`: primary elements are closed
-  under products and under division by a primary factor (in particular by a rational integer
-  `m ≡ 1 (mod 4)`), and every primary element factors out a signed rational integer `m ≡ 1 (mod 4)`
-  leaving a primary quotient with coprime coordinates.
-* `TauCeti.IsPrimaryGaussian.map`: the image of a primary element under a ring endomorphism of
-  `𝓞 K`, such as complex conjugation, is primary.
-* `TauCeti.IsPrimaryGaussian.odd_norm`, `TauCeti.IsPrimaryGaussian.ne_zero`,
-  `TauCeti.IsPrimaryGaussian.eq_one_of_isUnit`: a primary element has odd norm (hence is nonzero),
-  and the only primary unit is `1`.
-* `TauCeti.existsUnique_unit_mul_isPrimaryGaussian`: an element of odd norm has exactly one
+* {forward}`TauCeti.IsPrimaryGaussian`: the predicate $`(1 + i)^3 \mid \alpha - 1` on
+  $`\mathcal{O} K`.
+* {forward}`IsPrimitiveRoot.isPrimaryGaussian_iff`: the predicate computed with any primitive fourth
+  root of unity.
+* {forward}`IsPrimitiveRoot.isPrimaryGaussian_add_mul_iff`: $`a + bi` is primary if and only if
+  $`a \equiv 1` and $`b \equiv 0`, or $`a \equiv 3` and $`b \equiv 2`, modulo $`4`.
+* {forward}`TauCeti.isPrimaryGaussian_intCast_iff`: a rational integer is primary exactly when it is
+  $`1` modulo $`4`.
+* {forward}`TauCeti.IsPrimaryGaussian.mul`, {forward}`TauCeti.IsPrimaryGaussian.mul_left_iff`,
+  {forward}`TauCeti.IsPrimaryGaussian.of_intCast_mul`,
+  {forward}`TauCeti.IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime`: primary elements are
+  closed under products and under division by a primary factor (in particular by a rational integer
+  $`m \equiv 1 (\operatorname{mod}(4))`), and every primary element factors out a signed rational
+  integer $`m \equiv 1 (\operatorname{mod}(4))` leaving a primary quotient with coprime coordinates.
+* {forward}`TauCeti.IsPrimaryGaussian.map`: the image of a primary element under a ring endomorphism
+  of $`\mathcal{O} K`, such as complex conjugation, is primary.
+* {forward}`TauCeti.IsPrimaryGaussian.odd_norm`, {forward}`TauCeti.IsPrimaryGaussian.ne_zero`,
+  {forward}`TauCeti.IsPrimaryGaussian.eq_one_of_isUnit`: a primary element has odd norm (hence is
+  nonzero), and the only primary unit is $`1`.
+* {forward}`TauCeti.existsUnique_unit_mul_isPrimaryGaussian`: an element of odd norm has exactly one
   primary multiple by a unit.
-* `TauCeti.IsPrimaryGaussian.norm_sub_one_div_four`: for primary `a + b i`,
-  `(N(a + b i) - 1) / 4 ≡ (a - 1) / 2 (mod 2)`;
-  `TauCeti.IsPrimaryGaussian.norm_sub_one_div_four_modEq_four` refines this to
-  `(N(a + b i) - 1) / 4 ≡ -((a - 1) / 2) (mod 4)`.
-* `TauCeti.IsPrimaryGaussian.add_modEq_one`, `TauCeti.IsPrimaryGaussian.sub_modEq_one`,
-  `TauCeti.IsPrimaryGaussian.four_dvd_sub_sub_sq_sub_one`,
-  `TauCeti.IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add`: for primary `a + b i`,
-  `a + b ≡ 1 (mod 4)`, `a - b ≡ 1 (mod 4)`, `4 ∣ a - b - b² - 1`, and the exponent
-  `(a - b - b² - 1) / 4` is additive modulo `4` under multiplication of primary elements.
-* `TauCeti.IsPrimaryGaussian.absNorm_span_singleton_coprime_four`: a primary element generates
-  an ideal of norm prime to `4`, and `TauCeti.IsPrimaryGaussian.natCast_absNorm_sub_one_div_four`
-  identifies `(N(λ 𝓞 K) - 1) / 4` with the integer `(N(λ) - 1) / 4`.
-* `TauCeti.IsPrimaryGaussian.absNorm_span_singleton_modEq_one_or_five`,
-  `TauCeti.IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_one_iff`,
-  `TauCeti.IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_five_iff`: a primary element
-  generates an ideal of norm `1` or `5` modulo `8`, distinguished for `a + b i` by `a ≡ 1` versus
-  `a ≡ 3` modulo `4`.
-* `TauCeti.IsPrimaryGaussian.exists_multiset_prod_eq`,
-  `TauCeti.IsPrimaryGaussian.induction_on_prime`: a primary element is a product of primary
+* {forward}`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four`: for primary $`a + bi`,
+  $`(N(a + b(i)) - 1) / 4 \equiv (a - 1) / 2 (\operatorname{mod}(2))`;
+  {forward}`TauCeti.IsPrimaryGaussian.norm_sub_one_div_four_modEq_four` refines this to
+  $`(N(a + b(i)) - 1) / 4 \equiv -((a - 1) / 2)(\operatorname{mod}(4))`.
+* {forward}`TauCeti.IsPrimaryGaussian.add_modEq_one`,
+  {forward}`TauCeti.IsPrimaryGaussian.sub_modEq_one`,
+  {forward}`TauCeti.IsPrimaryGaussian.four_dvd_sub_sub_sq_sub_one`,
+  {forward}`TauCeti.IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add`: for primary $`a + bi`,
+  $`a + b \equiv 1 (\operatorname{mod}(4))`, $`a - b \equiv 1 (\operatorname{mod}(4))`,
+  $`4 \mid a - b - b^2 - 1`, and the exponent $`(a - b - b^2 - 1) / 4` is additive modulo $`4` under
+  multiplication of primary elements.
+* {forward}`TauCeti.IsPrimaryGaussian.absNorm_span_singleton_coprime_four`: a primary element
+  generates an ideal of norm prime to $`4`, and
+  {forward}`TauCeti.IsPrimaryGaussian.natCast_absNorm_sub_one_div_four` identifies
+  $`(N(\lambda \mathcal{O} K) - 1) / 4` with the integer $`(N(\lambda) - 1) / 4`.
+* {forward}`TauCeti.IsPrimaryGaussian.absNorm_span_singleton_modEq_one_or_five`,
+  {forward}`TauCeti.IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_one_iff`,
+  {forward}`TauCeti.IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_five_iff`: a primary
+  element generates an ideal of norm $`1` or $`5` modulo $`8`, distinguished for $`a + bi` by
+  $`a \equiv 1` versus $`a \equiv 3` modulo $`4`.
+* {forward}`TauCeti.IsPrimaryGaussian.exists_multiset_prod_eq`,
+  {forward}`TauCeti.IsPrimaryGaussian.induction_on_prime`: a primary element is a product of primary
   primes, giving an induction principle on primary prime factorisations.
 
 ## References
 
-* K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, Chapter 9, §7.
-* N. Xu, *Reciprocity Laws*, §5, Proposition 5.1, Definitions 5.3–5.4 and Propositions 5.5–5.6.
+* K. Ireland and M. Rosen, _A Classical Introduction to Modern Number Theory_, Chapter 9, §7.
+* N. Xu, _Reciprocity Laws_, §5, Proposition 5.1, Definitions 5.3–5.4 and Propositions 5.5–5.6.
 -/
 
 public section
@@ -78,26 +87,27 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- An element `α` of `𝓞 K = ℤ[i]` is *primary* if `α ≡ 1 (mod (1 + i)³)`, where `i` is a
-primitive fourth root of unity; by `IsPrimitiveRoot.isPrimaryGaussian_iff` the choice of `i` does
-not matter. Every element of odd norm has a unique primary associate, normalising the generators of
-odd ideals in biquadratic reciprocity. The unit `1` is primary: prime-level Gauss and Jacobi sum
-lemmas add a `Prime` or `IsMaximal` hypothesis, while the reciprocity and supplementary laws hold at
-`1` without a nonunit hypothesis. -/
+/-- An element $`\alpha` of $`\mathcal{O} K = \mathbb{Z}[i]` is _primary_ if
+$`\alpha \equiv 1 \pmod{(1 + i)^3}`, where $`i` is a primitive fourth root of unity; by
+{forward}`IsPrimitiveRoot.isPrimaryGaussian_iff` the choice of $`i` does not matter. Every element
+of odd norm has a unique primary associate, normalising the generators of odd ideals in biquadratic
+reciprocity. The unit $`1` is primary: prime-level Gauss and Jacobi sum lemmas add a {name}`Prime`
+or {name}`Ideal.IsMaximal` hypothesis, while the reciprocity and supplementary laws hold at $`1`
+without a nonunit hypothesis. -/
 def IsPrimaryGaussian (x : 𝓞 K) : Prop :=
   (1 + (IsCyclotomicExtension.zeta_spec 4 ℚ K).toInteger) ^ 3 ∣ x - 1
 
-/-- The defining congruence of `IsPrimaryGaussian`, computed with any primitive fourth root of
-unity `ζ`. -/
+/-- The defining congruence of {name}`IsPrimaryGaussian`, computed with any primitive fourth root of
+unity {lean}`ζ`. -/
 theorem _root_.IsPrimitiveRoot.isPrimaryGaussian_iff {ζ : K} (hζ : IsPrimitiveRoot ζ 4)
     {x : 𝓞 K} : IsPrimaryGaussian x ↔ (1 + hζ.toInteger) ^ 3 ∣ x - 1 :=
   (associated_one_add_of_sq_eq_neg_one
     (IsCyclotomicExtension.zeta_spec 4 ℚ K).toInteger_isPrimitiveRoot.sq_eq_neg_one
     hζ.toInteger_isPrimitiveRoot.sq_eq_neg_one).pow_pow.dvd_iff_dvd_left
 
-/-- **The coordinate criterion for primary Gaussian integers.** For integers `a` and `b`, the
-element `a + b ζ` of `𝓞 K = ℤ[ζ]` is primary if and only if `a ≡ 1` and `b ≡ 0`, or `a ≡ 3` and
-`b ≡ 2`, modulo `4`. -/
+/-- *The coordinate criterion for primary Gaussian integers.* For integers {lean}`a` and {lean}`b`,
+the element $`a + b \zeta` of $`\mathcal{O} K = \mathbb{Z}[\zeta]` is primary if and only if
+$`a \equiv 1` and $`b \equiv 0`, or $`a \equiv 3` and $`b \equiv 2`, modulo $`4`. -/
 @[simp]
 theorem _root_.IsPrimitiveRoot.isPrimaryGaussian_add_mul_iff {ζ : K} (hζ : IsPrimitiveRoot ζ 4)
     {a b : ℤ} : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger) ↔
@@ -114,7 +124,7 @@ theorem _root_.IsPrimitiveRoot.isPrimaryGaussian_add_mul_iff {ζ : K} (hζ : IsP
 
 variable {x y : 𝓞 K}
 
-/-- The unit `1` is primary. -/
+/-- The unit $`1` is primary. -/
 @[simp]
 theorem isPrimaryGaussian_one : IsPrimaryGaussian (1 : 𝓞 K) := by
   simp [IsPrimaryGaussian]
@@ -126,8 +136,8 @@ theorem IsPrimaryGaussian.mul (hx : IsPrimaryGaussian x) (hy : IsPrimaryGaussian
   rw [IsPrimaryGaussian, h]
   exact dvd_add (dvd_mul_of_dvd_left hx y) hy
 
-/-- If `x` is primary, then `x * y` is primary exactly when `y` is: a primary element is
-congruent to `1` modulo `(1 + i)³`. -/
+/-- If {lean}`x` is primary, then $`x \cdot y` is primary exactly when {lean}`y` is: a primary
+element is congruent to $`1` modulo $`(1 + i)^3`. -/
 theorem IsPrimaryGaussian.mul_left_iff (hx : IsPrimaryGaussian x) :
     IsPrimaryGaussian (x * y) ↔ IsPrimaryGaussian y := by
   refine ⟨fun hxy ↦ ?_, hx.mul⟩
@@ -135,7 +145,8 @@ theorem IsPrimaryGaussian.mul_left_iff (hx : IsPrimaryGaussian x) :
   rw [IsPrimaryGaussian, h]
   exact dvd_sub (dvd_sub hxy hx) (dvd_mul_of_dvd_left hx _)
 
-/-- Absorbing a unit twist: if `u * p` and `v * (p * y)` are primary, then so is `(v * u⁻¹) * y`. -/
+/-- Absorbing a unit twist: if $`u \cdot p` and $`v \cdot (p \cdot y)` are primary, then so is
+$`(v \cdot u^{-1}) \cdot y`. -/
 private theorem IsPrimaryGaussian.unit_mul_inv_mul {u v : (𝓞 K)ˣ} {p : 𝓞 K}
     (hu : IsPrimaryGaussian ((u : 𝓞 K) * p)) (hv : IsPrimaryGaussian ((v : 𝓞 K) * (p * y))) :
     IsPrimaryGaussian (((v * u⁻¹ : (𝓞 K)ˣ) : 𝓞 K) * y) := by
@@ -144,7 +155,7 @@ private theorem IsPrimaryGaussian.unit_mul_inv_mul {u v : (𝓞 K)ˣ} {p : 𝓞 
   push_cast
   linear_combination ((v : 𝓞 K) * p * y) * u.mul_inv
 
-/-- The image of a primary element under a ring endomorphism of `𝓞 K`, such as complex
+/-- The image of a primary element under a ring endomorphism of {lean}`𝓞 K`, such as complex
 conjugation, is primary. -/
 theorem IsPrimaryGaussian.map (hx : IsPrimaryGaussian x) (σ : 𝓞 K →+* 𝓞 K) :
     IsPrimaryGaussian (σ x) := by
@@ -155,7 +166,7 @@ theorem IsPrimaryGaussian.map (hx : IsPrimaryGaussian x) (σ : 𝓞 K →+* 𝓞
   rw [map_pow, map_add, map_one, map_sub, map_one] at h
   exact (associated_one_add_of_sq_eq_neg_one hsq hσ).pow_pow.dvd_iff_dvd_left.mpr h
 
-/-- A primary element has odd norm; in particular no element of even norm, such as `1 + i`, is
+/-- A primary element has odd norm; in particular no element of even norm, such as $`1 + i`, is
 primary. -/
 theorem IsPrimaryGaussian.odd_norm (hx : IsPrimaryGaussian x) : Odd (Algebra.norm ℤ x) := by
   have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ K
@@ -165,12 +176,12 @@ theorem IsPrimaryGaussian.odd_norm (hx : IsPrimaryGaussian x) : Odd (Algebra.nor
   simp only [Int.ModEq] at hx
   omega
 
-/-- A primary element of `𝓞 K = ℤ[i]` is nonzero. -/
+/-- A primary element of $`\mathcal{O} K = \mathbb{Z}[i]` is nonzero. -/
 theorem IsPrimaryGaussian.ne_zero (hx : IsPrimaryGaussian x) : x ≠ 0 :=
   fun h ↦ absurd (h ▸ hx.odd_norm) (by simp)
 
-/-- **The norm congruence of a primary Gaussian integer.** For primary `a + b i`, the quotient
-`(N(a + b i) - 1) / 4` has the parity of `(a - 1) / 2`. This is the exponent comparison used in
+/-- *The norm congruence of a primary Gaussian integer.* For primary $`a + bi`, the quotient
+$`(N(a + bi) - 1) / 4` has the parity of $`(a - 1) / 2`. This is the exponent comparison used in
 the supplementary laws of quartic reciprocity. -/
 theorem IsPrimaryGaussian.norm_sub_one_div_four {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
@@ -193,9 +204,9 @@ theorem IsPrimaryGaussian.norm_sub_one_div_four {ζ : K} {hζ : IsPrimitiveRoot 
       Int.mul_ediv_cancel_left _ (by norm_num)]
     exact Int.modEq_iff_dvd.mpr ⟨-2 * k ^ 2 - 2 * k - 2 * l ^ 2 - 2 * l - 1, by ring⟩
 
-/-- **The norm congruence of a primary Gaussian integer modulo `4`.** For primary `a + b i`,
-`(N(a + b i) - 1) / 4 ≡ -((a - 1) / 2) (mod 4)`. This is the exponent comparison of the
-supplementary law for `i` in quartic reciprocity. -/
+/-- *The norm congruence of a primary Gaussian integer modulo $`4`.* For primary $`a + bi`,
+$`(N(a + b(i)) - 1) / 4 \equiv -((a - 1) / 2)(\operatorname{mod}(4))`. This is the exponent
+comparison of the supplementary law for $`i` in quartic reciprocity. -/
 theorem IsPrimaryGaussian.norm_sub_one_div_four_modEq_four {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b : ℤ} (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     (Algebra.norm ℤ ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger) - 1) / 4 ≡ -((a - 1) / 2)
@@ -213,7 +224,8 @@ theorem IsPrimaryGaussian.norm_sub_one_div_four_modEq_four {ζ : K} {hζ : IsPri
     ring_nf
     omega
 
-/-- For primary `a + b i`, the sum of coordinates satisfies `a + b ≡ 1 (mod 4)`. -/
+/-- For primary $`a + bi`, the sum of coordinates satisfies
+$`a + b \equiv 1 (\operatorname{mod}(4))`. -/
 theorem IsPrimaryGaussian.add_modEq_one {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     a + b ≡ 1 [ZMOD 4] := by
@@ -221,7 +233,8 @@ theorem IsPrimaryGaussian.add_modEq_one {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a
   simp only [Int.ModEq] at hx ⊢
   omega
 
-/-- For primary `a + b i`, the difference of coordinates satisfies `a - b ≡ 1 (mod 4)`. -/
+/-- For primary $`a + bi`, the difference of coordinates satisfies
+$`a - b \equiv 1 (\operatorname{mod}(4))`. -/
 theorem IsPrimaryGaussian.sub_modEq_one {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     a - b ≡ 1 [ZMOD 4] := by
@@ -229,8 +242,8 @@ theorem IsPrimaryGaussian.sub_modEq_one {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a
   simp only [Int.ModEq] at hx ⊢
   omega
 
-/-- **Integrality of the `1 + i` supplement exponent.** For primary `a + b i`, the integer
-`a - b - b ^ 2 - 1` is divisible by `4`. -/
+/-- *Integrality of the $`1 + i` supplement exponent.* For primary $`a + bi`, the integer
+$`a - b - b^2 - 1` is divisible by $`4`. -/
 theorem IsPrimaryGaussian.four_dvd_sub_sub_sq_sub_one {ζ : K} {hζ : IsPrimitiveRoot ζ 4}
     {a b : ℤ} (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
     4 ∣ a - b - b ^ 2 - 1 := by
@@ -240,9 +253,10 @@ theorem IsPrimaryGaussian.four_dvd_sub_sub_sq_sub_one {ζ : K} {hζ : IsPrimitiv
   obtain ⟨k, hk⟩ := hsub.symm.dvd
   exact ⟨k - m ^ 2, by linear_combination hk⟩
 
-/-- **Additivity modulo `4` of the `1 + i` supplement exponent.** For primary elements
-`a₁ + b₁ i` and `a₂ + b₂ i`, the exponent `(a - b - b ^ 2 - 1) / 4` of their product
-`(a₁ a₂ - b₁ b₂) + (a₁ b₂ + b₁ a₂) i` is congruent modulo `4` to the sum of their exponents. -/
+/-- *Additivity modulo $`4` of the $`1 + i` supplement exponent.* For primary elements
+$`a_1 + b_1 i` and $`a_2 + b_2 i`, the exponent $`(a - b - b^2 - 1) / 4` of their product
+$`(a_1 a_2 - b_1 b_2) + (a_1 b_2 + b_1 a_2) i` is congruent modulo $`4` to the sum of their
+exponents. -/
 theorem IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add {ζ : K}
     {hζ : IsPrimitiveRoot ζ 4} {a₁ b₁ a₂ b₂ : ℤ}
     (hx : IsPrimaryGaussian ((a₁ : 𝓞 K) + (b₁ : 𝓞 K) * hζ.toInteger))
@@ -277,17 +291,18 @@ theorem IsPrimaryGaussian.sub_sub_sq_sub_one_div_four_modEq_add {ζ : K}
     ⟨u₁ * u₂ - u₁ * r₁ - r₁ ^ 2 - u₂ * r₂ - r₂ ^ 2 + u₁ * r₂ + u₂ * r₁ + r₁ * r₂ +
       (u₁ + u₂) * t + t ^ 2, by ring⟩
 
-/-- A primary element of `𝓞 K = ℤ[i]` generates an ideal whose norm is odd, hence prime to `4`. -/
+/-- A primary element of $`\mathcal{O} K = \mathbb{Z}[i]` generates an ideal whose norm is odd,
+hence prime to $`4`. -/
 theorem IsPrimaryGaussian.absNorm_span_singleton_coprime_four (hx : IsPrimaryGaussian x) :
     (Ideal.absNorm (Ideal.span {x})).Coprime 4 := by
   rw [Ideal.absNorm_span_singleton]
   -- `4 = 2 ^ 2` holds by `rfl`, so coprimality to `2` suffices.
   exact Nat.Coprime.pow_right 2 (Nat.coprime_two_right.mpr (Int.natAbs_odd.mpr hx.odd_norm))
 
-/-- For primary `x`, the natural number `(N(x 𝓞 K) - 1) / 4`, with `N` the absolute ideal norm,
-is the integer `(N(x) - 1) / 4` of `IsPrimaryGaussian.norm_sub_one_div_four`. This converts the
-exponent of a power residue symbol at `x 𝓞 K` into the integer exponent whose congruences are
-computed above. -/
+/-- For primary {lean}`x`, the natural number $`(N(x \mathcal{O} K) - 1) / 4`, with $`N` the
+absolute ideal norm, is the integer $`(N(x) - 1) / 4` of
+{name}`IsPrimaryGaussian.norm_sub_one_div_four`. This converts the exponent of a power residue
+symbol at $`x \mathcal{O} K` into the integer exponent whose congruences are computed above. -/
 theorem IsPrimaryGaussian.natCast_absNorm_sub_one_div_four (hx : IsPrimaryGaussian x) :
     (((Ideal.absNorm (Ideal.span {x}) - 1) / 4 : ℕ) : ℤ) =
       (Algebra.norm ℤ x - 1) / 4 := by
@@ -300,8 +315,8 @@ theorem IsPrimaryGaussian.natCast_absNorm_sub_one_div_four (hx : IsPrimaryGaussi
     exact absurd hcop (by norm_num)
   omega
 
-/-- Every primary element of `𝓞 K = ℤ[i]` generates an ideal of norm congruent to `1` or `5`
-modulo `8`. -/
+/-- Every primary element of $`\mathcal{O} K = \mathbb{Z}[i]` generates an ideal of norm congruent
+to $`1` or $`5` modulo $`8`. -/
 theorem IsPrimaryGaussian.absNorm_span_singleton_modEq_one_or_five (hx : IsPrimaryGaussian x) :
     Ideal.absNorm (Ideal.span {x}) ≡ 1 [MOD 8] ∨
       Ideal.absNorm (Ideal.span {x}) ≡ 5 [MOD 8] := by
@@ -309,8 +324,8 @@ theorem IsPrimaryGaussian.absNorm_span_singleton_modEq_one_or_five (hx : IsPrima
   simp only [Nat.ModEq] at h ⊢
   omega
 
-/-- A primary Gaussian integer `a + b i` generates an ideal of norm congruent to `1` modulo `8`
-if and only if `a ≡ 1 (mod 4)`. -/
+/-- A primary Gaussian integer $`a + bi` generates an ideal of norm congruent to $`1` modulo $`8`
+if and only if $`a \equiv 1 (\operatorname{mod}(4))`. -/
 theorem IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_one_iff
     {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
@@ -323,8 +338,8 @@ theorem IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_one_iff
   simp only [Nat.ModEq, Int.ModEq] at h4 hdiv hprim ⊢
   omega
 
-/-- A primary Gaussian integer `a + b i` generates an ideal of norm congruent to `5` modulo `8`
-if and only if `a ≡ 3 (mod 4)`. -/
+/-- A primary Gaussian integer $`a + bi` generates an ideal of norm congruent to $`5` modulo $`8`
+if and only if $`a \equiv 3 (\operatorname{mod}(4))`. -/
 theorem IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_five_iff
     {ζ : K} {hζ : IsPrimitiveRoot ζ 4} {a b : ℤ}
     (hx : IsPrimaryGaussian ((a : 𝓞 K) + (b : 𝓞 K) * hζ.toInteger)) :
@@ -336,7 +351,7 @@ theorem IsPrimaryGaussian.absNorm_span_singleton_add_mul_modEq_five_iff
   simp only [Nat.ModEq, Int.ModEq] at h8 h1 hprim ⊢
   omega
 
-/-- A rational integer is primary exactly when it is congruent to `1` modulo `4`. -/
+/-- A rational integer is primary exactly when it is congruent to $`1` modulo $`4`. -/
 @[simp]
 theorem isPrimaryGaussian_intCast_iff {m : ℤ} :
     IsPrimaryGaussian (m : 𝓞 K) ↔ m ≡ 1 [ZMOD 4] := by
@@ -345,26 +360,28 @@ theorem isPrimaryGaussian_intCast_iff {m : ℤ} :
   rw [h, hζ.isPrimaryGaussian_add_mul_iff]
   simp [Int.ModEq]
 
-/-- A natural number is primary exactly when it is congruent to `1` modulo `4`. -/
+/-- A natural number is primary exactly when it is congruent to $`1` modulo $`4`. -/
 @[simp]
 theorem isPrimaryGaussian_natCast_iff {n : ℕ} :
     IsPrimaryGaussian (n : 𝓞 K) ↔ n ≡ 1 [MOD 4] := by
   rw [← Int.cast_natCast, isPrimaryGaussian_intCast_iff]
   exact Int.natCast_modEq_iff
 
-/-- A numeral is primary exactly when it is congruent to `1` modulo `4`. -/
+/-- A numeral is primary exactly when it is congruent to $`1` modulo $`4`. -/
 @[simp]
 theorem isPrimaryGaussian_ofNat_iff {n : ℕ} [n.AtLeastTwo] :
     IsPrimaryGaussian (ofNat(n) : 𝓞 K) ↔ ofNat(n) ≡ 1 [MOD 4] :=
   isPrimaryGaussian_natCast_iff
 
-/-- If `m * x` is primary for a rational integer `m ≡ 1 (mod 4)`, then `x` is primary. -/
+/-- If $`m \cdot x` is primary for a rational integer $`m \equiv 1 (\operatorname{mod}(4))`, then
+{lean}`x` is primary. -/
 theorem IsPrimaryGaussian.of_intCast_mul {m : ℤ} (hmx : IsPrimaryGaussian ((m : 𝓞 K) * x))
     (hm : m ≡ 1 [ZMOD 4]) : IsPrimaryGaussian x :=
   (isPrimaryGaussian_intCast_iff.mpr hm).mul_left_iff.mp hmx
 
-/-- Every primary element `x` of `𝓞 K = ℤ[i]` factors as `m * (a + b i)` with `m ≡ 1 (mod 4)` a
-rational integer, `a` and `b` coprime, and `a + b i` primary. -/
+/-- Every primary element {lean}`x` of $`\mathcal{O} K = \mathbb{Z}[i]` factors as
+$`m \cdot (a + b(i))` with $`m \equiv 1 (\operatorname{mod}(4))` a rational integer, $`a` and $`b`
+coprime, and $`a + bi` primary. -/
 theorem IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime {ζ : K} (hζ : IsPrimitiveRoot ζ 4)
     {x : 𝓞 K} (hx : IsPrimaryGaussian x) :
     ∃ m a b : ℤ, m ≡ 1 [ZMOD 4] ∧ IsCoprime a b ∧
@@ -406,8 +423,8 @@ theorem IsPrimaryGaussian.exists_intCast_mul_add_mul_isCoprime {ζ : K} (hζ : I
     exact ⟨m, -a₁, -b₁, hg3, hcop.neg_left.neg_right,
       IsPrimaryGaussian.of_intCast_mul (hmul ▸ hx) hg3, hmul⟩
 
-/-- The only primary unit of `𝓞 K = ℤ[i]` is `1`: of the units `±1, ±i`, only `1` is congruent
-to `1` modulo `(1 + i)³`. -/
+/-- The only primary unit of $`\mathcal{O} K = \mathbb{Z}[i]` is $`1`: of the units $`\pm1, \pm i`,
+only $`1` is congruent to $`1` modulo $`(1 + i)^3`. -/
 theorem IsPrimaryGaussian.eq_one_of_isUnit (hx : IsPrimaryGaussian x) (hu : IsUnit x) :
     x = 1 := by
   have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ K
@@ -420,8 +437,8 @@ theorem IsPrimaryGaussian.eq_one_of_isUnit (hx : IsPrimaryGaussian x) (hu : IsUn
   obtain ⟨rfl, rfl⟩ : a = 1 ∧ b = 0 := by omega
   simp
 
-/-- **Primary associates in `ℤ[i]`.** An element of `𝓞 K = ℤ[i]` of odd norm has exactly one
-primary multiple by a unit. -/
+/-- *Primary associates in $`\mathbb{Z}[i]`.* An element of $`\mathcal{O} K = \mathbb{Z}[i]` of odd
+norm has exactly one primary multiple by a unit. -/
 theorem existsUnique_unit_mul_isPrimaryGaussian (hx : Odd (Algebra.norm ℤ x)) :
     ∃! u : (𝓞 K)ˣ, IsPrimaryGaussian ((u : 𝓞 K) * x) := by
   have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ K
@@ -453,9 +470,9 @@ theorem existsUnique_unit_mul_isPrimaryGaussian (hx : Odd (Algebra.norm ℤ x)) 
   rw [mul_one] at h
   exact mul_inv_eq_one.mp (Units.val_eq_one.mp (h.eq_one_of_isUnit (v * u⁻¹).isUnit))
 
-/-- **Factorisation into primary primes.** A primary element of `𝓞 K = ℤ[i]` is a product of
-primary primes. A primary nonunit is therefore a nonempty such product; the unit `1` is the empty
-product. -/
+/-- *Factorisation into primary primes.* A primary element of $`\mathcal{O} K = \mathbb{Z}[i]` is a
+product of primary primes. A primary nonunit is therefore a nonempty such product; the unit $`1` is
+the empty product. -/
 theorem IsPrimaryGaussian.exists_multiset_prod_eq (hx : IsPrimaryGaussian x) :
     ∃ s : Multiset (𝓞 K), (∀ p ∈ s, Prime p ∧ IsPrimaryGaussian p) ∧ s.prod = x := by
   have := isPrincipalIdealRing_ringOfIntegers_four K
@@ -489,9 +506,9 @@ theorem IsPrimaryGaussian.exists_multiset_prod_eq (hx : IsPrimaryGaussian x) :
       push_cast
       linear_combination ((v : 𝓞 K) * p * y) * u.mul_inv
 
-/-- **Prime-factorisation induction for primary Gaussian integers.** To prove a property of a
-primary element of `𝓞 K = ℤ[i]`, it suffices to prove it for `1` and for `p * y` where `p` is a
-primary prime and `y` is a primary element satisfying the property. -/
+/-- *Prime-factorisation induction for primary Gaussian integers.* To prove a property of a primary
+element of $`\mathcal{O} K = \mathbb{Z}[i]`, it suffices to prove it for $`1` and for $`p \cdot y`
+where $`p` is a primary prime and $`y` is a primary element satisfying the property. -/
 @[elab_as_elim]
 theorem IsPrimaryGaussian.induction_on_prime
     {motive : (x : 𝓞 K) → IsPrimaryGaussian x → Prop} {x : 𝓞 K} (hx : IsPrimaryGaussian x)

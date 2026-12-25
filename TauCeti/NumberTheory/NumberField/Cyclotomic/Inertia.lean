@@ -15,25 +15,32 @@ import Mathlib.RingTheory.Ideal.Int
 import TauCeti.NumberTheory.NumberField.Ideal.RootsOfUnity
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Frobenius at every prime in a rational cyclotomic field
 
-If the cyclotomic level is `p ^ k * m` with `p` prime to `m`, the lifts of the `i`-th
-power of arithmetic Frobenius are the automorphisms with exponent `p ^ i` modulo `m`.
-This description retains the entire inertia coset when `p` ramifies. In particular, inertia
-is the kernel of reduction to the units modulo `m`.
+If the cyclotomic level is $`p^k \cdot m` with $`p` prime to $`m`, the lifts of the $`i`-th
+power of arithmetic Frobenius are the automorphisms with exponent $`p^i` modulo $`m`.
+This description retains the entire inertia coset when $`p` ramifies. In particular, inertia
+is the kernel of reduction to the units modulo $`m`.
 
-The calculation uses the integral generator of the ring of integers: in characteristic `p`,
-agreement on its `p ^ k`-th power is enough to recover agreement on the generator. Passing to a
+The calculation uses the integral generator of the ring of integers: in characteristic $`p`,
+agreement on its $`p^k`-th power is enough to recover agreement on the generator. Passing to a
 normal subfield uses the general lifting of residue powers along restriction,
-`NumberField.image_restrictNormal_setOf_forall_quotient_mk_smul_eq_pow`.
+{name}`NumberField.image_restrictNormal_setOf_forall_quotient_mk_smul_eq_pow`.
 
 The identification of inertia and of the Frobenius cosets follows Levent Alpöge's formal proof
-`UpperTheory.Comparison₂.prim_read` in the Lean formalization of the Riemann hypothesis for
-Dirichlet L-functions, <https://github.com/leanprover-community/riemann-hypothesis> at commit
-`40e56bab026552e089d7afcfeff08d2defb9c005`, file
-`src/Development/AutomorphicArithmetic/PrimitiveCosets/PrimRead.lean`, which also applies it to
-primitive characters.
+[UpperTheory.Comparison₂.prim\_read][PrimRead-48] in the Lean formalization of the Riemann
+hypothesis for Dirichlet L-functions,
+{url}`https://github.com/leanprover-community/riemann-hypothesis` at commit
+[40e56bab026552e089d7afcfeff08d2defb9c005][riemannhypothesis-40e56ba], file
+[src/Development/AutomorphicArithmetic/PrimitiveCosets/PrimRead.lean][PrimRead], which also applies
+it to primitive characters.
+
+[riemannhypothesis-40e56ba]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
+[PrimRead]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/PrimitiveCosets/PrimRead.lean
+[PrimRead-48]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/PrimitiveCosets/PrimRead.lean#L48
 -/
 
 public section
@@ -61,9 +68,9 @@ variable {L : Type*} [Field L] [NumberField L]
 variable {n p m k : ℕ} [NeZero n] [Fact p.Prime]
 variable [IsCyclotomicExtension {n} ℚ L]
 
-/-- In a cyclotomic field of level `p ^ k * m` with `p` coprime to `m`, a Galois automorphism
-induces the `i`-th power of arithmetic Frobenius at `Q` exactly when its cyclotomic exponent
-is `p ^ i` modulo `m`. The case `i = 0` describes inertia. -/
+/-- In a cyclotomic field of level $`p^k \cdot m` with {lean}`p` coprime to {lean}`m`, a Galois
+automorphism induces the {lean}`i`-th power of arithmetic Frobenius at {lean}`Q` exactly when its
+cyclotomic exponent is $`p^i` modulo {lean}`m`. The case $`i = 0` describes inertia. -/
 theorem forall_quotient_mk_smul_eq_pow_iff_galEquivZMod (hn : n = p ^ k * m)
     (hm : p.Coprime m) (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})]
     (σ : Gal(L/ℚ)) (i : ℕ) :
@@ -119,7 +126,7 @@ theorem forall_quotient_mk_smul_eq_pow_iff_galEquivZMod (hn : n = p ^ k * m)
       simp only [a, hcast, Units.val_pow_eq_pow_val, ZMod.coe_unitOfCoprime, Nat.cast_pow]
 
 /-- Inertia maps under the cyclotomic Galois isomorphism to the kernel of reduction modulo
-the prime-to-`p` part of the level. -/
+the prime-to-{lean}`p` part of the level. -/
 theorem galEquivZMod_map_inertia_eq_ker_unitsMap (hn : n = p ^ k * m)
     (hm : p.Coprime m) (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})] :
     (galEquivZMod n L).mapSubgroup (Q.inertia Gal(L/ℚ)) =
@@ -131,11 +138,11 @@ theorem galEquivZMod_map_inertia_eq_ker_unitsMap (hn : n = p ^ k * m)
   simpa only [pow_zero, pow_one, Ideal.Quotient.eq] using
     forall_quotient_mk_smul_eq_pow_iff_galEquivZMod hn hm Q σ 0
 
-/-- For an intermediate field `E` of a rational cyclotomic field, the image under the Artin map
-`E.cyclotomicArtin n` of the units congruent to `p ^ i` modulo the prime-to-`p` part of the
-level is exactly the set of automorphisms of `E` inducing that power of arithmetic Frobenius at
-the contracted prime. In particular, this describes the whole coset at a ramified prime, not
-just one representative. -/
+/-- For an intermediate field {lean}`E` of a rational cyclotomic field, the image under the Artin
+map {lean}`E.cyclotomicArtin n` of the units congruent to $`p^i` modulo the prime-to-{lean}`p` part
+of the level is exactly the set of automorphisms of {lean}`E` inducing that power of arithmetic
+Frobenius at the contracted prime. In particular, this describes the whole coset at a ramified
+prime, not just one representative. -/
 theorem image_unitsMap_fiber_eq_setOf_forall_quotient_mk_smul_eq_pow (hn : n = p ^ k * m)
     (hm : p.Coprime m) (E : IntermediateField ℚ L)
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})] (i : ℕ) :
@@ -162,7 +169,7 @@ theorem image_unitsMap_fiber_eq_setOf_forall_quotient_mk_smul_eq_pow (hn : n = p
       rw [E.cyclotomicArtin_apply, MulEquiv.symm_apply_apply]⟩
 
 /-- The inertia group in a cyclotomic subfield is the image under the Artin map of the kernel of
-reduction to the units modulo the prime-to-`p` part of the level. -/
+reduction to the units modulo the prime-to-{lean}`p` part of the level. -/
 theorem image_ker_unitsMap_eq_inertia (hn : n = p ^ k * m) (hm : p.Coprime m)
     (E : IntermediateField ℚ L)
     (Q : Ideal (𝓞 L)) [Q.IsPrime] [Q.LiesOver (span {(p : ℤ)})] :

@@ -9,20 +9,25 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 public import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Different
 
+set_option doc.verso true
+
 /-!
 # Integral generators of cyclotomic composita
 
-If the cyclotomic order is coprime to the base discriminant, the image of a generating set
-of the base integers together with a primitive root generates the integers of the
-extension over `ℤ`. Over a quadratic field of odd squarefree discriminant this gives
-the two generators `(1 + √D) / 2` and `ζ`. In particular, to compare two ring maps out of
-the integers (for instance into a residue ring), it suffices to compare their values on
-these two elements.
+If the cyclotomic order is coprime to the base discriminant, the image of a generating set of the
+base integers together with a primitive root generates the integers of the extension over
+$`\mathbb{Z}`. Over a quadratic field of odd squarefree discriminant this gives the two generators
+$`(1 + \sqrt{D}) / 2` and $`\zeta`. In particular, to compare two ring maps out of the integers (for
+instance into a residue ring), it suffices to compare their values on these two elements.
 
-This uses the coprime-discriminant computation of the ring of integers, as in Neukirch,
-*Algebraic Number Theory*, Chapter I §10. The two-generator form occurs in
-`New.Parameters.adjoin_betaKInE_zetaInt_eq_top` in `New/Derivatives/Field/PrimeDecomposition.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+This uses the coprime-discriminant computation of the ring of integers, as in Neukirch, _Algebraic
+Number Theory_, Chapter I §10. The two-generator form occurs in
+[New.Parameters.adjoin_betaKInE_zetaInt_eq_top][PrimeDecomposition-232] in
+[New/Derivatives/Field/PrimeDecomposition.lean][PrimeDecomposition] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh).
+
+[PrimeDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean
+[PrimeDecomposition-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean#L232
 -/
 
 public section
@@ -36,7 +41,7 @@ variable {K E : Type*} [Field K] [NumberField K] [Field E] [Algebra K E]
   {n : ℕ} [NeZero n] [IsCyclotomicExtension {n} K E] {ζ : E}
 
 /-- For a cyclotomic extension of order coprime to the base discriminant, adjoining the
-primitive root to the images of any `ℤ`-algebra generators of the base integers gives
+primitive root to the images of any $`\mathbb{Z}`-algebra generators of the base integers gives
 all the integers of the extension. -/
 theorem adjoin_insert_toInteger_image_eq_top_of_coprime_discr (hζ : IsPrimitiveRoot ζ n)
     (hcop : (discr K).natAbs.Coprime n) {S : Set (𝓞 K)} (hS : Algebra.adjoin ℤ S = ⊤) :
@@ -44,9 +49,9 @@ theorem adjoin_insert_toInteger_image_eq_top_of_coprime_discr (hζ : IsPrimitive
   rw [Set.insert_eq, Set.union_comm, ← Algebra.adjoin_eq_adjoin_union ℤ S _ hS,
     hζ.adjoin_toInteger_eq_top_of_coprime_discr hcop, Subalgebra.restrictScalars_top]
 
-/-- In a cyclotomic extension of `ℚ(√D)` with `D` squarefree and `D ≡ 1 (mod 4)`, and with
-order coprime to `|D|`, the ring of integers is generated over `ℤ` by the primitive root
-and the image of `(1 + √D) / 2`. -/
+/-- In a cyclotomic extension of $`\mathbb{Q}(\sqrt{D})` with {lean}`D` squarefree and
+$`D \equiv 1 (\operatorname{mod}(4))`, and with order coprime to $`|D|`, the ring of integers is
+generated over $`\mathbb{Z}` by the primitive root and the image of $`(1 + \sqrt{D}) / 2`. -/
 theorem adjoin_toInteger_halfGen_eq_top (hζ : IsPrimitiveRoot ζ n) {θ : 𝓞 K} {D : ℤ}
     (hmin : minpoly ℤ θ = X ^ 2 - C D) (hgen : Algebra.adjoin ℚ {(θ : K)} = ⊤)
     (hsf : Squarefree D) (hd4 : D % 4 = 1) (hcop : D.natAbs.Coprime n) :

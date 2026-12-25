@@ -10,25 +10,29 @@ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inequivalence and disjointness of infinite and finite places
 
 Because an infinite place is never equivalent to a nonarchimedean absolute value
-(`NumberField.InfinitePlace.not_isEquiv_of_isNonarchimedean`), an infinite place of a number field
-is never equivalent or equal to a finite place (`NumberField.InfinitePlace.not_isEquiv_finitePlace`,
-`NumberField.FinitePlace.not_isEquiv_infinitePlace`,
-`NumberField.InfinitePlace.val_ne_finitePlace_val`,
-`NumberField.FinitePlace.val_ne_infinitePlace_val`).
+({name}`NumberField.InfinitePlace.not_isEquiv_of_isNonarchimedean`), an infinite place of a number
+field is never equivalent or equal to a finite place
+({forward}`NumberField.InfinitePlace.not_isEquiv_finitePlace`,
+{forward}`NumberField.FinitePlace.not_isEquiv_infinitePlace`,
+{forward}`NumberField.InfinitePlace.val_ne_finitePlace_val`,
+{forward}`NumberField.FinitePlace.val_ne_infinitePlace_val`).
 
-Thus the predicates `NumberField.IsInfinitePlace` and `NumberField.IsFinitePlace` are disjoint
-(`NumberField.not_isInfinitePlace_and_isFinitePlace`), and among places of a number field the
-finite ones are precisely the nonarchimedean ones
-(`NumberField.isNonarchimedean_iff_isFinitePlace`).
+Thus the predicates {name}`NumberField.IsInfinitePlace` and {name}`NumberField.IsFinitePlace` are
+disjoint ({forward}`NumberField.not_isInfinitePlace_and_isFinitePlace`), and among places of a
+number field the finite ones are precisely the nonarchimedean ones
+({forward}`NumberField.isNonarchimedean_iff_isFinitePlace`).
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §§1.2–1.3.
 -/
 

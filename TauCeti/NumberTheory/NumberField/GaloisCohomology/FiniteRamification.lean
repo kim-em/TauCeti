@@ -9,6 +9,9 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
 public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite ramification of continuous first Galois cohomology
@@ -21,14 +24,14 @@ The local coefficient groups and the embeddings of separable closures may be cho
 
 ## Main results
 
-* `IntermediateField.explicitMap1_mem_unramifiedH1_of_notMem_ramifiedSupport`: a class
+* {forward}`IntermediateField.explicitMap1_mem_unramifiedH1_of_notMem_ramifiedSupport`: a class
   restricting to zero over a finite subextension is unramified outside its ramified support.
-* `TauCeti.ContCohomology.eventually_explicitMap1_mem_unramifiedH1`: localization of a class with
-  discrete global coefficients is unramified at all but finitely many finite places.
+* {forward}`TauCeti.ContCohomology.eventually_explicitMap1_mem_unramifiedH1`: localization of a
+  class with discrete global coefficients is unramified at all but finitely many finite places.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, Chapter I, §4, Lemma 4.8.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, Chapter I, §4, Lemma 4.8.
 -/
 
 public section

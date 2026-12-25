@@ -9,16 +9,19 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Different
 public import TauCeti.LinearAlgebra.SesquilinearForm.Dual.Submodule
 import TauCeti.RingTheory.DedekindDomain.Different.Basic
 
+set_option doc.verso true
+
 /-!
 # Pairings of vectors in the trace dual of a number field lattice
 
-If a nonzero ideal `J` carries the integral dual of a lattice into the lattice itself, the pairing
-of two vectors in its rational trace dual belongs to `(𝔇² J)⁻¹`, where `𝔇` is the absolute
-different. For a positive definite Hermitian lattice this controls the denominator of the
-self-pairing, so a field norm estimate gives a lower bound for the trace length.
+If a nonzero ideal $`J` carries the integral dual of a lattice into the lattice itself, the pairing
+of two vectors in its rational trace dual belongs to $`(\mathfrak{D}^2 J)^{-1}`, where
+$`\mathfrak{D}` is the absolute different. For a positive definite Hermitian lattice this controls
+the denominator of the self-pairing, so a field norm estimate gives a lower bound for the trace
+length.
 
-The automorphisms of `K` over `ℚ` preserve the different
-(`AlgEquiv.apply_mem_coeIdeal_differentIdeal_iff`), which lets the semilinear twist of the
+The automorphisms of $`K` over $`\mathbb{Q}` preserve the different
+({name}`AlgEquiv.apply_mem_coeIdeal_differentIdeal_iff`), which lets the semilinear twist of the
 pairing move scalars between the two arguments.
 -/
 
@@ -55,7 +58,7 @@ theorem forall_trace_apply_mem_range_iff (f : V →ₗ[K] K) (L : Submodule (�
 
 variable {σ : K →+* K} (B : V →ₛₗ[σ] V →ₗ[K] K)
   {hσ : ∀ r : 𝓞 K, σ (algebraMap (𝓞 K) K r) ∈ (1 : Submodule (𝓞 K) K)} in
-/-- Multiplying a trace-dual vector by a scalar whose image under `σ` lies in the different
+/-- Multiplying a trace-dual vector by a scalar whose image under {lean}`σ` lies in the different
 places the vector in the integral dual for the original sesquilinear form. -/
 theorem smul_mem_dualSubmodule_of_forall_trace_mem {L : Submodule (𝓞 K) V} {x : V} {a : K}
     (hx : ∀ z ∈ L, Algebra.trace ℚ K (B x z) ∈ (algebraMap ℤ ℚ).range)
@@ -71,8 +74,8 @@ theorem smul_mem_dualSubmodule_of_forall_trace_mem {L : Submodule (𝓞 K) V} {x
 variable {σ : K ≃ₐ[ℚ] K} (B : V →ₛₗ[σ.toRingHom] V →ₗ[K] K)
   {hσ : ∀ r : 𝓞 K, σ (algebraMap (𝓞 K) K r) ∈ (1 : Submodule (𝓞 K) K)}
 
-/-- If `J` carries the integral dual into `L`, the original pairing of two trace-dual
-vectors belongs to the inverse of `𝔇² J`. No nondegeneracy or positivity of the form
+/-- If {lean}`J` carries the integral dual into {lean}`L`, the original pairing of two trace-dual
+vectors belongs to the inverse of $`\mathfrak{D}^2 J`. No nondegeneracy or positivity of the form
 is needed for this denominator bound. -/
 theorem apply_mem_inv_differentIdeal_sq_mul_of_forall_trace_mem {L : Submodule (𝓞 K) V}
     {J : Ideal (𝓞 K)} (hJ₀ : J ≠ ⊥) (hJ : J • B.dualSubmodule hσ L ≤ L) {x y : V}
