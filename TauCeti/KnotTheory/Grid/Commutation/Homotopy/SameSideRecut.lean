@@ -8,29 +8,32 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hexagon shapes in a same-side recut
 
-A hexagon composite `F : GridHexagonCompositeDecomposition a s s' x z` is a commutation hexagon
-followed by a rectangle, or a rectangle followed by a commutation hexagon. The left-hand sides of
-the homotopy equations of a column commutation and of a crossing change both count such
-composites, with different conditions on the markings. When the two rectangles of `F` are empty
-and share exactly one side column, initial for both or terminal for both, the recut from the
-proof of `∂² = 0` cuts their L-shaped union the other way. This file shows that one piece of
-that recut again underlies a commutation hexagon for the same column and rows.
+A hexagon composite $`F` of type {forward_lean}`GridHexagonCompositeDecomposition a s s' x z` is a
+commutation hexagon followed by a rectangle, or a rectangle followed by a commutation hexagon. The
+left-hand sides of the homotopy equations of a column commutation and of a crossing change both
+count such composites, with different conditions on the markings. When the two rectangles of $`F`
+are empty and share exactly one side column, initial for both or terminal for both, the recut from
+the proof of $`\partial^2 = 0` cuts their L-shaped union the other way. This file shows that one
+piece of that recut again underlies a commutation hexagon for the same column and rows.
 
 The recut keeps the outer sides of the original rectangles in the same position, and the rows of
 each of its pieces are either the rows of the corresponding original rectangle or the union of
-both row intervals. The replaced grid line is a side of the hexagon of `F`. If it is that
+both row intervals. The replaced grid line is a side of the hexagon of $`F`. If it is that
 hexagon's outer side, the corresponding recut piece keeps it; if it is the common side, the recut
 piece spanning both row intervals has it. In both cases the two turn rows remain on that side, in
 the same order, so this piece has the shape of a commutation hexagon of the same kind.
 
 Whether that hexagon is counted depends on the markings. Both homotopies count a hexagon exactly
-when its rectangle is empty and carries only the `X`-marking of the column the hexagon cuts away,
+when its rectangle is empty and carries only the $`X`-marking of the column the hexagon cuts away,
 which that rectangle always covers. For any family of hexagons counted this way, a counted
-composite covers exactly one `X`-marking, so a repartition of its domain into two empty rectangles,
+composite covers exactly one $`X`-marking, so a repartition of its domain into two empty rectangles,
 one of which underlies a hexagon, is again a counted composite; in particular so is the recut of a
 same-side overlap. Each homotopy instantiates this with its own counted hexagons.
 
@@ -42,26 +45,26 @@ mixed-side pairs.
 
 ## Main results
 
-* `TauCeti.GridPentagonPairDecomposition.finRotate_mem_commonSideColumns`: the replaced grid line
-  is a common side of the two rectangles of a pentagon pair.
-* `TauCeti.GridPentagonPairDecomposition.finRotate_notMem_commonSideColumns_of_isRecut`: the
-  replaced grid line is not a common side of the recut of a same-side pentagon pair.
-* `TauCeti.GridHexagonCompositeDecomposition.exists_hexagon_of_isRecut`: for a hexagon composite
-  whose two empty rectangles have a same-side overlap, one piece of its recut underlies a
+* {forward}`TauCeti.GridPentagonPairDecomposition.finRotate_mem_commonSideColumns`: the replaced
+  grid line is a common side of the two rectangles of a pentagon pair.
+* {forward}`TauCeti.GridPentagonPairDecomposition.finRotate_notMem_commonSideColumns_of_isRecut`:
+  the replaced grid line is not a common side of the recut of a same-side pentagon pair.
+* {forward}`TauCeti.GridHexagonCompositeDecomposition.exists_hexagon_of_isRecut`: for a hexagon
+  composite whose two empty rectangles have a same-side overlap, one piece of its recut underlies a
   commutation hexagon.
-* `TauCeti.GridDiagram.isEmpty_of_mem_disjSum_of_mem_iff`: for a hexagon family counted by its
-  markings, both rectangles of a counted composite are empty.
-* `TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition_of_mem_iff`: for a
-  hexagon family counted by its markings, a repartition of a counted composite into empty
+* {forward}`TauCeti.GridDiagram.isEmpty_of_mem_disjSum_of_mem_iff`: for a hexagon family counted by
+  its markings, both rectangles of a counted composite are empty.
+* {forward}`TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition_of_mem_iff`: for
+  a hexagon family counted by its markings, a repartition of a counted composite into empty
   rectangles, one of which underlies a hexagon, underlies a counted composite.
-* `TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap_of_mem_iff`: for such a family, the
-  recut of a counted composite with a same-side overlap underlies a counted composite.
+* {forward}`TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap_of_mem_iff`: for such a family,
+  the recut of a counted composite with a same-side overlap underlies a counted composite.
 
 ## References
 
 This is the same-side case of the hexagon--rectangle juxtaposition argument of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559).
 -/
 
@@ -77,9 +80,11 @@ variable {n : ℕ} {a a' s t : Fin n} {x z : GridState n}
 same column, whatever their turn rows: the terminal side of a terminal-side pentagon and the
 initial side of an initial-side one.
 
-The separate column `a'` and equality `ha'` allow application to a reverse commutation using
-`ColumnCommutationData.reverse_column`: its column is propositionally, but not definitionally,
-equal to the forward column across module boundaries. -/
+The separate column {lean}`a'` and equality {lean}`ha'` allow application to a reverse commutation
+using
+{name (full := TauCeti.GridDiagram.ColumnCommutationData.reverse_column)}`ColumnCommutationData.reverse_column`:
+its column is propositionally, but not definitionally, equal to the forward column across module
+boundaries. -/
 theorem finRotate_mem_commonSideColumns (D : GridPentagonPairDecomposition a s a' t x z)
     (ha' : a' = a) : finRotate n a ∈ D.toRectangleDecomposition.commonSideColumns := by
   subst ha'
@@ -92,9 +97,11 @@ theorem finRotate_mem_commonSideColumns (D : GridPentagonPairDecomposition a s a
 /-- The recut of a pair of pentagons at the same column turning on the same side does not have
 the replaced grid line as a common side column, whatever the turn rows of the two pentagons.
 
-The separate column `a'` and equality `ha'` allow application to a reverse commutation using
-`ColumnCommutationData.reverse_column`: its column is propositionally, but not definitionally,
-equal to the forward column across module boundaries. -/
+The separate column {lean}`a'` and equality {lean}`ha'` allow application to a reverse commutation
+using
+{name (full := TauCeti.GridDiagram.ColumnCommutationData.reverse_column)}`ColumnCommutationData.reverse_column`:
+its column is propositionally, but not definitionally, equal to the forward column across module
+boundaries. -/
 theorem finRotate_notMem_commonSideColumns_of_isRecut
     {D : GridPentagonPairDecomposition a s a' t x z} (ha' : a' = a)
     (hside : D.first.isLeft = D.second.isLeft) {E : GridRectangleDecomposition x z}
@@ -120,9 +127,10 @@ namespace TauCeti.GridHexagonCompositeDecomposition
 
 variable {n : ℕ} {a s s' : Fin n}
 
-/-- An oriented rectangle has the shape of a commutation hexagon for column `a`, turn row `s`
-and opposite turn row `s'`: its terminal side is the replaced grid line, carrying `s'` and above
-it `s`, or its initial side is the replaced grid line, carrying `s` and above it `s'`. -/
+/-- An oriented rectangle has the shape of a commutation hexagon for column {lean}`a`, turn row
+{lean}`s` and opposite turn row {lean}`s'`: its terminal side is the replaced grid line, carrying
+{lean}`s'` and above it {lean}`s`, or its initial side is the replaced grid line, carrying {lean}`s`
+and above it {lean}`s'`. -/
 private def IsHexagonShape (a s s' : Fin n) {u v : GridState n} (e : GridRectangleBetween u v) :
     Prop :=
   (e.right = finRotate n a ∧ s' ∈ Grid.cIco e.bottom e.top ∧ s ∈ Grid.cIoo s' e.top) ∨
@@ -296,13 +304,13 @@ variable {n : ℕ} {G : GridDiagram n} {a s s' : Fin n}
 /-! ### Promoting a repartition to a counted composite
 
 Both homotopies count a hexagon exactly when its rectangle is empty and carries only the
-`X`-marking of its cut-away column, which that rectangle always covers. The argument below is
+{name}`X`-marking of its cut-away column, which that rectangle always covers. The argument below is
 stated for any family of hexagons counted this way, with the composites counted as a counted
 hexagon and an unblocked rectangle in either order. -/
 
 include hH
 
-/-- If a hexagon family is counted by its markings, every `X`-marking covered by a counted
+/-- If a hexagon family is counted by its markings, every {name}`X`-marking covered by a counted
 composite is one and the same. -/
 private theorem exists_eq_of_mem_XSet_of_mem_coveredSquares_union
     {x z : GridState n} {F : GridHexagonCompositeDecomposition a s s' x z}
@@ -339,8 +347,8 @@ private theorem exists_eq_of_mem_XSet_of_mem_coveredSquares_union
 
 include hcut in
 /-- If a hexagon family is counted by its markings, a hexagon whose empty underlying rectangle lies
-in a domain covering at most one `X`-marking is counted, and its underlying rectangle covers that
-marking. -/
+in a domain covering at most one {name}`X`-marking is counted, and its underlying rectangle covers
+that marking. -/
 private theorem mem_and_mem_of_coveredSquares_subset
     {u v : GridState n} (P : GridCommutationHexagonBetween a s s' u v)
     (hempty : P.toGridRectangleBetween.IsEmpty)

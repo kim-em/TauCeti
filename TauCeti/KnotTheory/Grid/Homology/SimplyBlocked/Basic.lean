@@ -11,15 +11,18 @@ public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.KnotTheory.Grid.Chain.Complex
 public import TauCeti.KnotTheory.Grid.Diagram.Components
 import TauCeti.Algebra.Homology.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply blocked grid homology
 
 This file defines the simply blocked grid homology of a knot grid as the homology of the
 one-variable specialization of its unblocked grid complex.  Concretely, after choosing an
-`O`-marking in column `i` to block, the coefficient ring is the polynomial ring in the remaining
-columns and the differential counts empty rectangles avoiding all `X`-markings and the blocked
-`O`-marking.
+$`O`-marking in column $`i` to block, the coefficient ring is the polynomial ring in the remaining
+columns and the differential counts empty rectangles avoiding all $`X`-markings and the blocked
+$`O`-marking.
 
 The public cycle-class API presents Mathlib's categorical homology as the explicit quotient of
 the kernel of the differential by its image.  Every homology class has a cycle representative,
@@ -28,45 +31,48 @@ An explicit semilinear chain map intertwining the specialized differentials indu
 maps on cycles and homology, with a cycle-class equation. This descent
 is available for arbitrary grid diagrams, including diagrams of different sizes.
 
-For a multi-component link, the standard simply blocked theory blocks one `O`-marking on every
-component.  The construction here is therefore named simply blocked homology only under the
-`GridDiagram.IsKnot` hypothesis; the underlying one-variable specialization remains available for
-every grid diagram as `GridDiagram.simplyBlockedComplex`.
+For a multi-component link, the standard simply blocked theory blocks one $`O`-marking on every
+component. The construction here is therefore named simply blocked homology only under the
+{name (full := TauCeti.GridDiagram.IsKnot)}`GridDiagram.IsKnot` hypothesis; the underlying
+one-variable specialization remains available for every grid diagram as
+{name (full := TauCeti.GridDiagram.simplyBlockedComplex)}`GridDiagram.simplyBlockedComplex`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.oneVariableSpecializationHomologyClass`: the cycle-class map of the
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyClass`: the cycle-class map of the
   one-variable specialization for arbitrary grids.
-* `TauCeti.GridDiagram.oneVariableSpecializationHomologyEquivLinearMapHomology`: the homology of
-  the one-variable specialization, over the coefficient ring, is the homology of the simply blocked
-  differential as a square-zero linear map.
-* `TauCeti.GridDiagram.oneVariableSpecializationCyclesMapOfIntertwining` and
-  `TauCeti.GridDiagram.oneVariableSpecializationHomologyMapOfIntertwining`: descent of an
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyEquivLinearMapHomology`: the
+  homology of the one-variable specialization, over the coefficient ring, is the homology of the
+  simply blocked differential as a square-zero linear map.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationCyclesMapOfIntertwining` and
+  {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyMapOfIntertwining`: descent of an
   intertwining semilinear map on explicit chains.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`: the simply blocked homology `G-hat`.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedCycles`: its cycles as a kernel.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyQuotient`: the concrete cycles-modulo-boundaries
-  model.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyIsoQuotient`: its canonical identification with
-  Mathlib's categorical homology.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`: the simply blocked homology
+  $`\widehat{G}`.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedCycles`: its cycles as a kernel.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyQuotient`: the concrete
+  cycles-modulo-boundaries model.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyIsoQuotient`: its canonical
+  identification with Mathlib's categorical homology.
 
 ## Main results
 
-* `TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_surjective`: every class has a cycle
-  representative.
-* `TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_eq_iff`: two cycles represent the same
-  class exactly when their difference is in the range of the differential.
-* `TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_eq_zero_iff`: a cycle represents zero
-  exactly when it is a boundary.
-* `TauCeti.GridDiagram.mem_ker_simplyBlockedComplex_d_iff` and
-  `TauCeti.GridDiagram.mem_range_moduleCatToCycles_simplyBlockedComplex_iff`: under
-  `simplyBlockedChainEquiv`, the cycles and boundaries of `simplyBlockedComplex` are the kernel and
-  range of `simplyBlockedDifferential`.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_surjective`: every class has
+  a cycle representative.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_eq_iff`: two cycles represent
+  the same class exactly when their difference is in the range of the differential.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationHomologyClass_eq_zero_iff`: a cycle
+  represents zero exactly when it is a boundary.
+* {forward}`TauCeti.GridDiagram.mem_ker_simplyBlockedComplex_d_iff` and
+  {forward}`TauCeti.GridDiagram.mem_range_moduleCatToCycles_simplyBlockedComplex_iff`: under
+  {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`simplyBlockedChainEquiv`, the cycles and
+  boundaries of {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`simplyBlockedComplex` are the
+  kernel and range of {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`simplyBlockedDifferential`.
 
 ## References
 
 The construction and coefficient convention follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Section 4.6.
+_Grid Homology for Knots and Links_, Section 4.6.
 -/
 
 public section
@@ -77,15 +83,17 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The cycle-class map of the one-variable specialization `V_i = 0` for an arbitrary grid.
+/-- The cycle-class map of the one-variable specialization $`V_i = 0` for an arbitrary grid.
 For links this need not be the simply blocked theory, which blocks one marking per component. -/
 noncomputable abbrev oneVariableSpecializationHomologyClass (i : Fin n) :
     LinearMap.ker ((G.simplyBlockedComplex R i).d () ()).hom
       →ₗ[MvPolynomial {c : Fin n // c ≠ i} R] (G.simplyBlockedComplex R i).homology () :=
   (G.simplyBlockedComplex R i).moduleCatKerHomologyClass rfl
 
-/-- The class of a cycle `c` is the image of its quotient class `Submodule.Quotient.mk c`
-under the inverses of `moduleCatHomologyIso` and `homologyIsoSc'`. -/
+/-- The class of a cycle {lean}`c` is the image of its quotient class {name}`Submodule.Quotient.mk`
+of $`c` under the inverses of
+{name (full := CategoryTheory.ShortComplex.moduleCatHomologyIso)}`moduleCatHomologyIso` and
+{name (full := HomologicalComplex.homologyIsoSc')}`homologyIsoSc'`. -/
 theorem oneVariableSpecializationHomologyClass_apply (i : Fin n)
     (c : LinearMap.ker ((G.simplyBlockedComplex R i).d () ()).hom) :
     G.oneVariableSpecializationHomologyClass R i c =
@@ -152,7 +160,7 @@ theorem ker_oneVariableSpecializationHomologyClass (i : Fin n) :
   rw [LinearMap.mem_ker, G.oneVariableSpecializationHomologyClass_eq_zero_iff]
 
 /-- Under the explicit chain identification, a cycle of the one-variable specialization is a chain
-in the kernel of `simplyBlockedDifferential`. -/
+in the kernel of {name}`simplyBlockedDifferential`. -/
 theorem mem_ker_simplyBlockedComplex_d_iff (i : Fin n)
     (c : (G.simplyBlockedComplex R i).X ()) :
     c ∈ LinearMap.ker ((G.simplyBlockedComplex R i).d () ()).hom ↔
@@ -161,8 +169,9 @@ theorem mem_ker_simplyBlockedComplex_d_iff (i : Fin n)
     G.simplyBlockedChainEquiv_d]
 
 /-- Under the explicit chain identification, a cycle of the one-variable specialization lies in the
-boundary submodule `range moduleCatToCycles` precisely when its underlying chain lies in the range
-of `simplyBlockedDifferential`. -/
+boundary submodule the range of
+{name (full := CategoryTheory.ShortComplex.moduleCatToCycles)}`moduleCatToCycles` precisely when its
+underlying chain lies in the range of {name}`simplyBlockedDifferential`. -/
 theorem mem_range_moduleCatToCycles_simplyBlockedComplex_iff (i : Fin n)
     (c : LinearMap.ker ((G.simplyBlockedComplex R i).d () ()).hom) :
     c ∈ LinearMap.range ((G.simplyBlockedComplex R i).sc' () () ()).moduleCatToCycles ↔
@@ -188,11 +197,11 @@ section LinearMapHomology
 
 variable (i : Fin n)
 
-/-- The homology of the one-variable specialization at `V_i = 0`, viewed over the coefficient ring,
+/-- The homology of the one-variable specialization at $`V_i = 0`, viewed over the coefficient ring,
 is the homology of the simply blocked differential as a square-zero linear map. It is the
-composite of `HomologicalComplex.moduleCatHomologyIso`, the transport
-`LinearEquiv.homologyEquiv` along `simplyBlockedChainEquiv`, and
-`LinearMap.homologyRestrictScalarsEquiv`. -/
+composite of {name}`HomologicalComplex.moduleCatHomologyIso`, the transport
+{name}`LinearEquiv.homologyEquiv` along {name}`simplyBlockedChainEquiv`, and
+{name}`LinearMap.homologyRestrictScalarsEquiv`. -/
 noncomputable def oneVariableSpecializationHomologyEquivLinearMapHomology :
     (ModuleCat.restrictScalars (MvPolynomial.C : R →+* MvPolynomial {c : Fin n // c ≠ i} R)).obj
         ((G.simplyBlockedComplex R i).homology ()) ≃ₗ[R]
@@ -211,8 +220,8 @@ noncomputable def oneVariableSpecializationHomologyEquivLinearMapHomology :
     ((G.simplyBlockedDifferential R i).homologyRestrictScalarsEquiv R
       (G.simplyBlockedDifferential_comp_self_eq_zero R i)).symm
 
-/-- The identification sends the class of a cycle `z` of the categorical complex to the class of
-the corresponding cycle of the simply blocked differential. -/
+/-- The identification sends the class of a cycle {lean}`z` of the categorical complex to the class
+of the corresponding cycle of the simply blocked differential. -/
 theorem
     oneVariableSpecializationHomologyEquivLinearMapHomology_oneVariableSpecializationHomologyClass
     (z : LinearMap.ker ((G.simplyBlockedComplex R i).d () ()).hom) :
@@ -233,8 +242,8 @@ theorem
     LinearMap.homologyπ_apply, LinearEquiv.homologyEquiv_mk,
     LinearMap.homologyRestrictScalarsEquiv_symm_mk]
 
-/-- The inverse identification sends the class of a cycle `c` of the simply blocked differential
-to the class of the corresponding cycle of the categorical complex. -/
+/-- The inverse identification sends the class of a cycle {lean}`c` of the simply blocked
+differential to the class of the corresponding cycle of the categorical complex. -/
 @[simp]
 theorem oneVariableSpecializationHomologyEquivLinearMapHomology_symm_mk {c : GridChainHat R n i}
     (hc : c ∈ LinearMap.ker ((G.simplyBlockedDifferential R i).restrictScalars R)) :
@@ -379,19 +388,19 @@ namespace TauCeti.GridDiagram.IsKnot
 variable {n : ℕ} {G : GridDiagram n}
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The simply blocked grid homology `G-hat` obtained by setting the variable of column `i` to
-zero.
+/-- The simply blocked grid homology $`\widehat{G}` obtained by setting the variable of column
+{lean}`i` to zero.
 
 The knot hypothesis records when the one-variable specialization has its standard topological
-meaning: a knot has one component, so blocking one `O`-marking blocks one marking on every
+meaning: a knot has one component, so blocking one {name}`O`-marking blocks one marking on every
 component. -/
 noncomputable abbrev simplyBlockedHomology (hG : G.IsKnot) (i : Fin n) :
     ModuleCat (MvPolynomial {c : Fin n // c ≠ i} R) :=
   (fun _ : G.IsKnot => (G.simplyBlockedComplex R i).homology ()) hG
 
 /-- The cycles of the simply blocked differential, as an explicit submodule of the chain module;
-see `TauCeti.GridDiagram.mem_ker_simplyBlockedComplex_d_iff` for membership in terms of
-`simplyBlockedDifferential`. -/
+see {name}`TauCeti.GridDiagram.mem_ker_simplyBlockedComplex_d_iff` for membership in terms of
+{name}`simplyBlockedDifferential`. -/
 noncomputable abbrev simplyBlockedCycles (hG : G.IsKnot) (i : Fin n) :
     Submodule (MvPolynomial {c : Fin n // c ≠ i} R)
       ((G.simplyBlockedComplex R i).X ()) :=
@@ -406,8 +415,8 @@ noncomputable abbrev simplyBlockedBoundaryMap (hG : G.IsKnot) (i : Fin n) :
   ((G.simplyBlockedComplex R i).sc' () () ()).moduleCatToCycles
 
 /-- The boundaries of the simply blocked complex, regarded as a submodule of its cycles; see
-`TauCeti.GridDiagram.mem_range_moduleCatToCycles_simplyBlockedComplex_iff` for membership in terms
-of `simplyBlockedDifferential`. -/
+{name}`TauCeti.GridDiagram.mem_range_moduleCatToCycles_simplyBlockedComplex_iff` for membership in
+terms of {name}`simplyBlockedDifferential`. -/
 noncomputable abbrev simplyBlockedBoundaries (hG : G.IsKnot) (i : Fin n) :
     Submodule (MvPolynomial {c : Fin n // c ≠ i} R)
       (hG.simplyBlockedCycles R i) :=

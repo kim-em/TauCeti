@@ -12,58 +12,67 @@ public import TauCeti.KnotTheory.Grid.CyclicInterval.Basic
 import Mathlib.Algebra.Ring.Int.Defs
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic rotation, reversal, and positions for cyclic intervals
 
-This file records how the clockwise cyclic intervals `TauCeti.Grid.cIoo` and `TauCeti.Grid.cIco`
-on `Fin n` behave under orientation reversal (`Fin.rev`) and cyclic rotation (`finRotate n` and
-its powers), including shifted-arc crossing counts, adjacent-endpoint / singleton-arc lemmas, and
-the clockwise position `TauCeti.Grid.cyclicPosition` measured from a basepoint.
+This file records how the clockwise cyclic intervals {name}`TauCeti.Grid.cIoo` and
+{name}`TauCeti.Grid.cIco` on {forward_lean}`Fin n` behave under orientation reversal
+({name}`Fin.rev`) and cyclic rotation ({forward_lean}`finRotate n` and its powers), including
+shifted-arc crossing counts, adjacent-endpoint / singleton-arc lemmas, and the clockwise position
+{forward}`TauCeti.Grid.cyclicPosition` measured from a basepoint.
 
 ## Main definitions
 
-* `TauCeti.Grid.cyclicPosition`: the position of a point on the cycle read clockwise from the
-  successor of a basepoint.
+* {forward}`TauCeti.Grid.cyclicPosition`: the position of a point on the cycle read clockwise from
+  the successor of a basepoint.
 
 ## Main results
 
-* `TauCeti.Grid.cIoo_image_rev`: reversing a clockwise open arc by `Fin.rev` gives the clockwise
-  open arc with reversed, exchanged endpoints.
-* `TauCeti.Grid.mem_cIoo_finRotate_finRotate`, `TauCeti.Grid.mem_cIco_finRotate_finRotate`: the
-  cyclic permutation `finRotate n` preserves the open and half-open arcs, as do its powers
-  (`TauCeti.Grid.mem_cIoo_finRotate_pow_finRotate_pow`,
-  `TauCeti.Grid.mem_cIco_finRotate_pow_finRotate_pow`).
-* `TauCeti.Grid.mem_cIoo_finRotate_rev`, `TauCeti.Grid.rev_mem_cIco_finRotate_rev`: the half-turn
-  `x ↦ finRotate n x.rev` of the grid points reverses the open arcs of points, and acts on the
-  half-open arcs of squares as `Fin.rev`.
-* `TauCeti.Grid.mem_cIco_finRotate_iff_mem_insert_cIoo`: the half-open arc between cyclic
+* {forward}`TauCeti.Grid.cIoo_image_rev`: reversing a clockwise open arc by {name}`Fin.rev` gives
+  the clockwise open arc with reversed, exchanged endpoints.
+* {forward}`TauCeti.Grid.mem_cIoo_finRotate_finRotate`,
+  {forward}`TauCeti.Grid.mem_cIco_finRotate_finRotate`: the cyclic permutation
+  {forward_lean}`finRotate n` preserves the open and half-open arcs, as do its powers
+  ({forward}`TauCeti.Grid.mem_cIoo_finRotate_pow_finRotate_pow`,
+  {forward}`TauCeti.Grid.mem_cIco_finRotate_pow_finRotate_pow`).
+* {forward}`TauCeti.Grid.mem_cIoo_finRotate_rev`,
+  {forward}`TauCeti.Grid.rev_mem_cIco_finRotate_rev`: the half-turn
+  {forward_lean}`fun x : Fin n ↦ finRotate n x.rev` of the grid points reverses the open arcs of
+  points, and acts on the half-open arcs of squares as {name}`Fin.rev`.
+* {forward}`TauCeti.Grid.mem_cIco_finRotate_iff_mem_insert_cIoo`: the half-open arc between cyclic
   successors is the open arc with its terminal endpoint restored.
-* `TauCeti.Grid.ite_mem_cIco_finRotate_sub_ite_mem_cIco_finRotate`: moving from `p` to `q` enters
-  the arc from `finRotate n α` to `finRotate n β` when passing `α` and leaves it when passing
-  `β`.
-* `TauCeti.Grid.ite_mem_cIco_finRotate_eq`: the arc from `finRotate n α` to `finRotate n β` is
-  the complement of `α` and of the open arc from `β` to `α`.
-* `TauCeti.Grid.ite_mem_cIco_finRotate_sub_ite_mem_cIco`,
-  `TauCeti.Grid.ite_mem_cIco_finRotate_add_ite_mem_cIco`: a step from `s` to its cyclic successor
-  enters a half-open arc at its initial endpoint and leaves it at its terminal endpoint, and the
-  two indicators of the step add up to twice that of the open arc plus those of the endpoints.
-* `TauCeti.Grid.ite_mem_cIco_finRotate_sub_one_add_two_mul_eq`: the crossing count for a shifted
-  arc after cutting a half-open arc at an interior point.
-* `TauCeti.Grid.finRotate_ne_self`: on a cycle of length at least two, the cyclic successor has
-  no fixed point.
-* `TauCeti.Grid.cIoo_finRotate_eq_empty`, `TauCeti.Grid.cIco_eq_singleton_iff`: the arcs from a
-  point to its cyclic successor are empty and a single point, and these are the only one-point
-  half-open arcs; `TauCeti.Grid.cIoo_castSucc_succ` is the case of `r.castSucc` and `r.succ`.
-* `TauCeti.Grid.ne_finRotate_of_mem_cIoo`: an open arc containing a point does not end at the
-  cyclic successor of its initial endpoint.
-* `TauCeti.Grid.notMem_cIco_finRotate_left`: a point is never in the half-open arc starting at
-  its own cyclic successor.
-* `TauCeti.Grid.self_mem_cIco_finRotate`: a point always lies in a nondegenerate half-open arc
-  ending at its own cyclic successor.
-* `TauCeti.Grid.notMem_cIco_of_mem_cIoo_finRotate`: a point and its cyclic successor both miss
-  the half-open arc ending strictly before the successor.
-* `TauCeti.Grid.cyclicPosition_lt_of_notMem_cIco`: two distinct points whose half-open arc
+* {forward}`TauCeti.Grid.ite_mem_cIco_finRotate_sub_ite_mem_cIco_finRotate`: moving from $`p` to
+  $`q` enters the arc from {forward_lean}`finRotate n α` to {forward_lean}`finRotate n β` when
+  passing $`\alpha` and leaves it when passing $`\beta`.
+* {forward}`TauCeti.Grid.ite_mem_cIco_finRotate_eq`: the arc from {forward_lean}`finRotate n α` to
+  {forward_lean}`finRotate n β` is the complement of $`\alpha` and of the open arc from $`\beta` to
+  $`\alpha`.
+* {forward}`TauCeti.Grid.ite_mem_cIco_finRotate_sub_ite_mem_cIco`,
+  {forward}`TauCeti.Grid.ite_mem_cIco_finRotate_add_ite_mem_cIco`: a step from $`s` to its cyclic
+  successor enters a half-open arc at its initial endpoint and leaves it at its terminal endpoint,
+  and the two indicators of the step add up to twice that of the open arc plus those of the
+  endpoints.
+* {forward}`TauCeti.Grid.ite_mem_cIco_finRotate_sub_one_add_two_mul_eq`: the crossing count for a
+  shifted arc after cutting a half-open arc at an interior point.
+* {forward}`TauCeti.Grid.finRotate_ne_self`: on a cycle of length at least two, the cyclic successor
+  has no fixed point.
+* {forward}`TauCeti.Grid.cIoo_finRotate_eq_empty`, {forward}`TauCeti.Grid.cIco_eq_singleton_iff`:
+  the arcs from a point to its cyclic successor are empty and a single point, and these are the only
+  one-point half-open arcs; {forward}`TauCeti.Grid.cIoo_castSucc_succ` is the
+  case of {forward_lean}`(r : Fin n).castSucc` and {forward_lean}`(r : Fin n).succ`.
+* {forward}`TauCeti.Grid.ne_finRotate_of_mem_cIoo`: an open arc containing a point does not end at
+  the cyclic successor of its initial endpoint.
+* {forward}`TauCeti.Grid.notMem_cIco_finRotate_left`: a point is never in the half-open arc starting
+  at its own cyclic successor.
+* {forward}`TauCeti.Grid.self_mem_cIco_finRotate`: a point always lies in a nondegenerate half-open
+  arc ending at its own cyclic successor.
+* {forward}`TauCeti.Grid.notMem_cIco_of_mem_cIoo_finRotate`: a point and its cyclic successor both
+  miss the half-open arc ending strictly before the successor.
+* {forward}`TauCeti.Grid.cyclicPosition_lt_of_notMem_cIco`: two distinct points whose half-open arc
   avoids the basepoint come in increasing order of cyclic position.
 -/
 
@@ -75,11 +84,11 @@ namespace Grid
 
 variable {n : ℕ}
 
-/-- A clockwise open cyclic interval reversed by `Fin.rev` is the clockwise open cyclic interval
-with the two endpoints reversed and exchanged.
+/-- A clockwise open cyclic interval reversed by {name}`Fin.rev` is the clockwise open cyclic
+interval with the two endpoints reversed and exchanged.
 
-Coordinate reversal reverses the cyclic order, so it turns the clockwise arc from `a` to `b` into
-the clockwise arc from `bᵒ` to `aᵒ`. -/
+Coordinate reversal reverses the cyclic order, so it turns the clockwise arc from {lean}`a` to
+{lean}`b` into the clockwise arc from $`b^o` to $`a^o`. -/
 theorem cIoo_image_rev (a b : Fin n) : (cIoo a b).image Fin.rev = cIoo b.rev a.rev := by
   ext y
   rw [Finset.mem_image]
@@ -101,7 +110,7 @@ theorem cIoo_image_rev (a b : Fin n) : (cIoo a b).image Fin.rev = cIoo b.rev a.r
     split_ifs at hc ⊢ <;> omega
 
 /-- Membership in a clockwise open arc with both endpoints and the queried point reversed by
-`Fin.rev`. Since coordinate reversal reverses the cyclic order, the reversed point lies in the
+{name}`Fin.rev`. Since coordinate reversal reverses the cyclic order, the reversed point lies in the
 reversed arc exactly when the original point lies in the opposite arc. -/
 theorem mem_cIoo_rev_rev (a b x : Fin n) :
     x.rev ∈ cIoo a.rev b.rev ↔ x ∈ cIoo b a := by
@@ -113,7 +122,7 @@ theorem mem_cIoo_rev_rev (a b x : Fin n) :
   · intro hx
     exact ⟨x, hx, rfl⟩
 
-/-- The cyclic permutation `finRotate n` preserves and reflects membership in open cyclic
+/-- The cyclic permutation {lean}`finRotate n` preserves and reflects membership in open cyclic
 intervals. -/
 theorem mem_cIoo_finRotate_finRotate (a b x : Fin n) :
     finRotate n x ∈ cIoo (finRotate n a) (finRotate n b) ↔ x ∈ cIoo a b := by
@@ -125,7 +134,7 @@ theorem mem_cIoo_finRotate_finRotate (a b x : Fin n) :
     have := a.isLt; have := b.isLt; have := x.isLt
     split_ifs <;> omega
 
-/-- The cyclic permutation `finRotate n` preserves and reflects membership in half-open cyclic
+/-- The cyclic permutation {lean}`finRotate n` preserves and reflects membership in half-open cyclic
 intervals. -/
 theorem mem_cIco_finRotate_finRotate (a b x : Fin n) :
     finRotate n x ∈ cIco (finRotate n a) (finRotate n b) ↔ x ∈ cIco a b := by
@@ -136,16 +145,17 @@ theorem mem_cIco_finRotate_finRotate (a b x : Fin n) :
       Finset.mem_insert, Finset.mem_insert, (finRotate n).injective.eq_iff,
       mem_cIoo_finRotate_finRotate]
 
-/-- The half-turn `x ↦ finRotate n x.rev` of the cycle, which is negation modulo `n`, reverses
-the cyclic order: it carries the clockwise open arc from `a` to `b` onto the clockwise open arc
-between the images of `b` and `a`. -/
+/-- The half-turn {lean}`fun x : Fin n ↦ finRotate n x.rev` of the cycle, which is negation
+modulo {lean}`n`, reverses the cyclic order: it carries the clockwise open arc from {lean}`a` to
+{lean}`b` onto the clockwise open arc between the images of {lean}`b` and {lean}`a`. -/
 theorem mem_cIoo_finRotate_rev (a b x : Fin n) :
     finRotate n x.rev ∈ cIoo (finRotate n b.rev) (finRotate n a.rev) ↔ x ∈ cIoo a b := by
   rw [mem_cIoo_finRotate_finRotate, mem_cIoo_rev_rev]
 
-/-- On squares named by their lower-left grid points, the half-turn `x ↦ finRotate n x.rev` of
-the grid points acts as `Fin.rev`: it carries the clockwise half-open arc of squares from `a` to
-`b` onto the one between the images of `b` and `a` under the half-turn of the grid points. -/
+/-- On squares named by their lower-left grid points, the half-turn
+{lean}`fun x : Fin n ↦ finRotate n x.rev` of the grid points acts as {name}`Fin.rev`: it carries
+the clockwise half-open arc of squares from {lean}`a` to {lean}`b` onto the one between the images
+of {lean}`b` and {lean}`a` under the half-turn of the grid points. -/
 theorem rev_mem_cIco_finRotate_rev (a b x : Fin n) :
     x.rev ∈ cIco (finRotate n b.rev) (finRotate n a.rev) ↔ x ∈ cIco a b := by
   cases n with
@@ -158,8 +168,8 @@ theorem rev_mem_cIco_finRotate_rev (a b x : Fin n) :
       (try simp only [not_false_eq_true, not_true_eq_false, true_and, false_and, false_iff]) <;>
       omega
 
-/-- Powers of the cyclic permutation `finRotate n` preserve and reflect membership in open cyclic
-intervals. -/
+/-- Powers of the cyclic permutation {lean}`finRotate n` preserve and reflect membership in open
+cyclic intervals. -/
 theorem mem_cIoo_finRotate_pow_finRotate_pow (k : ℕ) (a b x : Fin n) :
     (finRotate n ^ k) x ∈ cIoo ((finRotate n ^ k) a) ((finRotate n ^ k) b) ↔ x ∈ cIoo a b := by
   induction k with
@@ -168,8 +178,8 @@ theorem mem_cIoo_finRotate_pow_finRotate_pow (k : ℕ) (a b x : Fin n) :
     rw [pow_succ', Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply,
       mem_cIoo_finRotate_finRotate, ih]
 
-/-- Powers of the cyclic permutation `finRotate n` preserve and reflect membership in half-open
-cyclic intervals. -/
+/-- Powers of the cyclic permutation {lean}`finRotate n` preserve and reflect membership in
+half-open cyclic intervals. -/
 theorem mem_cIco_finRotate_pow_finRotate_pow (k : ℕ) (a b x : Fin n) :
     (finRotate n ^ k) x ∈ cIco ((finRotate n ^ k) a) ((finRotate n ^ k) b) ↔ x ∈ cIco a b := by
   induction k with
@@ -211,9 +221,10 @@ theorem val_finRotate_cases {m : ℕ} (i : Fin (m + 1)) :
   · exact Or.inl ⟨by simpa [Fin.ext_iff] using h, rfl⟩
   · exact Or.inr ⟨by rw [Fin.ext_iff, Fin.val_last] at h; omega, rfl⟩
 
-/-- Between distinct endpoints, the half-open cyclic interval between the cyclic successors of `a`
-and `b` is the open interval from `a` to `b` with its terminal endpoint `b` restored. On a grid,
-with `a` and `b` naming rows of squares, these are the lines `a + 1, …, b`. -/
+/-- Between distinct endpoints, the half-open cyclic interval between the cyclic successors of
+{lean}`a` and {lean}`b` is the open interval from {lean}`a` to {lean}`b` with its terminal endpoint
+{lean}`b` restored. On a grid, with {lean}`a` and {lean}`b` naming rows of squares, these are the
+lines $`a + 1, \ldots, b`. -/
 theorem mem_cIco_finRotate_iff_mem_insert_cIoo {a b x : Fin n} (h : a ≠ b) :
     x ∈ cIco (finRotate n a) (finRotate n b) ↔ x ∈ insert b (cIoo a b) := by
   cases n with
@@ -225,11 +236,12 @@ theorem mem_cIco_finRotate_iff_mem_insert_cIoo {a b x : Fin n} (h : a ≠ b) :
     simp only [Finset.mem_insert, mem_cIco, mem_cIoo, ne_eq, Fin.ext_iff] at h ⊢
     split_ifs <;> omega
 
-/-- **Crossing count for a shifted arc.** Going from `p` to `q` enters
-the half-open arc from `finRotate n α` to `finRotate n β` once if the arc from `p` to `q` passes
-`α`, and leaves it once if it passes `β`. On a grid, with `α` and `β` naming rows of squares and
-`p`, `q` horizontal grid lines, the shifted arc is the band of lines `α + 1, …, β` strictly above
-the centre of square row `α` and below the centre of square row `β`. -/
+/-- *Crossing count for a shifted arc.* Going from {lean}`p` to {lean}`q` enters the half-open arc
+from {lean}`finRotate n α` to {lean}`finRotate n β` once if the arc from {lean}`p` to {lean}`q`
+passes {lean}`α`, and leaves it once if it passes {lean}`β`. On a grid, with {lean}`α` and {lean}`β`
+naming rows of squares and {lean}`p`, {lean}`q` horizontal grid lines, the shifted arc is the band
+of lines $`\alpha + 1, \ldots, \beta` strictly above the centre of square row {lean}`α` and below
+the centre of square row {lean}`β`. -/
 theorem ite_mem_cIco_finRotate_sub_ite_mem_cIco_finRotate {p q α β : Fin n} :
     ((if q ∈ cIco (finRotate n α) (finRotate n β) then 1 else 0 : ℤ) -
         if p ∈ cIco (finRotate n α) (finRotate n β) then 1 else 0) =
@@ -244,10 +256,10 @@ theorem ite_mem_cIco_finRotate_sub_ite_mem_cIco_finRotate {p q α β : Fin n} :
     have := q.isLt
     split_ifs <;> omega
 
-/-- For distinct `α` and `β`, a point `s` lies on the half-open arc from `finRotate n α` to
-`finRotate n β` unless it is `α` or lies strictly between `β` and `α`. On a grid, with `α` and `β`
-naming rows of squares, the band of lines `α + 1, …, β` is the complement of the lines
-`β + 1, …, α`. -/
+/-- For distinct {lean}`α` and {lean}`β`, a point {lean}`s` lies on the half-open arc from
+{lean}`finRotate n α` to {lean}`finRotate n β` unless it is {lean}`α` or lies strictly between
+{lean}`β` and {lean}`α`. On a grid, with {lean}`α` and {lean}`β` naming rows of squares, the band of
+lines $`\alpha + 1, \ldots, \beta` is the complement of the lines $`\beta + 1, \ldots, \alpha`. -/
 theorem ite_mem_cIco_finRotate_eq {s α β : Fin n} (hαβ : α ≠ β) :
     (if s ∈ cIco (finRotate n α) (finRotate n β) then 1 else 0 : ℤ) =
       1 - (if α = s then 1 else 0) - if s ∈ cIoo β α then 1 else 0 := by
@@ -276,11 +288,12 @@ theorem ite_mem_cIco_finRotate_eq {s α β : Fin n} (hαβ : α ≠ β) :
     simp only [hband.mpr hs', hsα, hs, ite_true, ite_false]
     omega
 
-/-- **Stepping across a half-open arc.** For distinct endpoints, moving from `s` to its cyclic
-successor enters the half-open arc from `a` to `b` exactly when the successor is `a`, and leaves
-it exactly when the successor is `b`; for `a = b` the arc is empty and both sides vanish. On a
-grid, with `a` and `b` naming rows of squares and `s` a row of squares, the step is the
-horizontal grid line between the rows `s` and `finRotate n s`. -/
+/-- *Stepping across a half-open arc.* For distinct endpoints, moving from {lean}`s` to its cyclic
+successor enters the half-open arc from {lean}`a` to {lean}`b` exactly when the successor is
+{lean}`a`, and leaves it exactly when the successor is {lean}`b`; for $`a = b` the arc is empty and
+both sides vanish. On a grid, with {lean}`a` and {lean}`b` naming rows of squares and {lean}`s` a
+row of squares, the step is the horizontal grid line between the rows {lean}`s` and
+{lean}`finRotate n s`. -/
 theorem ite_mem_cIco_finRotate_sub_ite_mem_cIco (a b s : Fin n) :
     ((if finRotate n s ∈ cIco a b then 1 else 0 : ℤ) - if s ∈ cIco a b then 1 else 0) =
       (if finRotate n s = a then 1 else 0 : ℤ) - if finRotate n s = b then 1 else 0 := by
@@ -293,10 +306,11 @@ theorem ite_mem_cIco_finRotate_sub_ite_mem_cIco (a b s : Fin n) :
     simp only [mem_cIco, ne_eq, Fin.ext_iff, ite_prop_iff_or]
     split_ifs <;> omega
 
-/-- **The two sides of a step across a half-open arc.** For distinct endpoints, a row of squares
-`s` and its cyclic successor both lie on the half-open arc from `a` to `b` when the successor lies
-on the open arc, exactly one of them does when the successor is an endpoint, and neither does
-otherwise. On a grid this counts the squares of a band of rows meeting a horizontal grid line. -/
+/-- *The two sides of a step across a half-open arc.* For distinct endpoints, a row of squares
+{lean}`s` and its cyclic successor both lie on the half-open arc from {lean}`a` to {lean}`b` when
+the successor lies on the open arc, exactly one of them does when the successor is an endpoint, and
+neither does otherwise. On a grid this counts the squares of a band of rows meeting a horizontal
+grid line. -/
 theorem ite_mem_cIco_finRotate_add_ite_mem_cIco {a b : Fin n} (hab : a ≠ b) (s : Fin n) :
     ((if finRotate n s ∈ cIco a b then 1 else 0 : ℤ) + if s ∈ cIco a b then 1 else 0) =
       2 * (if finRotate n s ∈ cIoo a b then 1 else 0 : ℤ) + (if finRotate n s = a then 1 else 0) +
@@ -310,13 +324,15 @@ theorem ite_mem_cIco_finRotate_add_ite_mem_cIco {a b : Fin n} (hab : a ≠ b) (s
     simp only [mem_cIco, mem_cIoo, ne_eq, Fin.ext_iff, ite_prop_iff_or] at hab ⊢
     split_ifs <;> omega
 
-/-- **Cutting a half-open arc at an interior point.** Let `s` lie on the half-open arc from `B`
-to `T` and let `α ≠ β`. The crossing count of `T` for the arc from `finRotate n α` to
-`finRotate n β`, corrected by the positions of `α` and `β` relative to the cut at `s`, vanishes
-unless `s` lies strictly between `β` and `α`. On a grid this is the bookkeeping of a pentagon at
-the replaced grid line: its terminal side runs from row `B` up to row `T` through the turn row
-`s`, and `α`, `β` are the square rows of two markings next to the line. The total also vanishes
-when `α` and `β` lie in the two bigons below and above the turn of a column commutation. -/
+/-- *Cutting a half-open arc at an interior point.* Let {lean}`s` lie on the half-open arc from
+{lean}`B` to {lean}`T` and let $`\alpha \ne \beta`. The crossing count of {lean}`T` for the arc from
+{lean}`finRotate n α` to {lean}`finRotate n β`, corrected by the positions of {lean}`α` and
+{lean}`β` relative to the cut at {lean}`s`, vanishes unless {lean}`s` lies strictly between
+{lean}`β` and {lean}`α`. On a grid this is the bookkeeping of a pentagon at the replaced grid line:
+its terminal side runs from row {lean}`B` up to row {lean}`T` through the turn row {lean}`s`, and
+{lean}`α`, {lean}`β` are the square rows of two markings next to the line. The total also vanishes
+when {lean}`α` and {lean}`β` lie in the two bigons below and above the turn of a column commutation.
+-/
 theorem ite_mem_cIco_finRotate_sub_one_add_two_mul_eq {B T s α β : Fin n} (hs : s ∈ cIco B T)
     (hαβ : α ≠ β) :
     (if T ∈ cIco (finRotate n α) (finRotate n β) then 1 else -1 : ℤ) - 1 +
@@ -338,7 +354,8 @@ theorem ite_mem_cIco_finRotate_sub_one_add_two_mul_eq {B T s α β : Fin n} (hs 
   rw [hT]
   omega
 
-/-- On a cycle of length at least two, no point is fixed by the cyclic successor `finRotate n`. -/
+/-- On a cycle of length at least two, no point is fixed by the cyclic successor
+{lean}`finRotate n`. -/
 theorem finRotate_ne_self (hn : 1 < n) (a : Fin n) : finRotate n a ≠ a := by
   cases n with
   | zero => exact a.elim0
@@ -366,13 +383,13 @@ theorem ne_finRotate_of_mem_cIoo {a b x : Fin n} (h : x ∈ cIoo a b) : b ≠ fi
   rw [cIoo_finRotate_eq_empty] at h
   exact Finset.notMem_empty x h
 
-/-- The open cyclic interval between consecutive rows `r.castSucc` and `r.succ` of a grid with one
-more row is empty. -/
+/-- The open cyclic interval between consecutive rows {lean}`r.castSucc` and {lean}`r.succ` of a
+grid with one more row is empty. -/
 theorem cIoo_castSucc_succ (r : Fin n) : cIoo r.castSucc r.succ = ∅ := by
   rw [← Fin.finRotate_castSucc, cIoo_finRotate_eq_empty]
 
-/-- Moving from a point `x` to its cyclic successor does not cross the endpoints of an open
-cyclic interval that starts away from `x` and ends away from its successor. -/
+/-- Moving from a point {lean}`x` to its cyclic successor does not cross the endpoints of an open
+cyclic interval that starts away from {lean}`x` and ends away from its successor. -/
 theorem finRotate_mem_cIoo_iff {a b x : Fin n} (ha : a ≠ x) (hb : b ≠ finRotate n x) :
     finRotate n x ∈ cIoo a b ↔ x ∈ cIoo a b := by
   cases n with
@@ -383,8 +400,8 @@ theorem finRotate_mem_cIoo_iff {a b x : Fin n} (ha : a ≠ x) (hb : b ≠ finRot
     have := a.isLt; have := b.isLt
     rcases hx with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h2] at hb ⊢ <;> split_ifs <;> omega
 
-/-- The open cyclic interval from the cyclic successor of `a` back to `a` contains every point
-except these two. -/
+/-- The open cyclic interval from the cyclic successor of {lean}`a` back to {lean}`a` contains every
+point except these two. -/
 theorem mem_cIoo_finRotate_left_iff {a x : Fin n} :
     x ∈ cIoo (finRotate n a) a ↔ x ≠ a ∧ x ≠ finRotate n a := by
   cases n with
@@ -426,14 +443,13 @@ theorem cIco_eq_singleton_iff {a b c : Fin n} :
     rw [cIco_of_ne hab, cIoo_finRotate_eq_empty]
     rfl
 
-/-- A point is never in the half-open cyclic interval starting at its own successor.
-Going clockwise from `c + 1`, the point `c` is the last point reached — only after a full
-cycle. The half-open arc `cIco (c + 1) r` stops before `r`, hence before completing the
-cycle, so it never reaches `c`.
-Stated with `c + 1` rather than `finRotate n c` so the left-hand side is already
-in simp normal form (`finRotate_apply` would otherwise rewrite it). The `NeZero n`
-instance needed for `c + 1` is supplied locally from `c` itself (as in `finRotate_apply`),
-so no typeclass hypothesis is required. -/
+/-- A point is never in the half-open cyclic interval starting at its own successor. Going clockwise
+from $`c + 1`, the point {lean}`c` is the last point reached — only after a full cycle. The
+half-open arc $`\operatorname{cIco}(c + 1, r)` stops before {lean}`r`, hence before completing the
+cycle, so it never reaches {lean}`c`. Stated with $`c + 1` rather than {lean}`finRotate n c` so the
+left-hand side is already in simp normal form ({name}`finRotate_apply` would otherwise rewrite it).
+The {lean}`NeZero n` instance needed for $`c + 1` is supplied locally from {lean}`c` itself (as in
+{name}`finRotate_apply`), so no typeclass hypothesis is required. -/
 @[simp high]
 theorem notMem_cIco_finRotate_left (c r : Fin n) :
     haveI := c.neZero; c ∉ cIco (c + 1) r := by
@@ -461,8 +477,8 @@ theorem notMem_cIco_finRotate_left (c r : Fin n) :
       split_ifs at hmem with h <;> omega
 
 /-- A point lies in every nondegenerate half-open cyclic interval ending at its own cyclic
-successor: going clockwise, `a` is the last point reached before `finRotate n a`, so any arc
-that stops there and does not start there has already passed through `a`. -/
+successor: going clockwise, {lean}`a` is the last point reached before {lean}`finRotate n a`, so any
+arc that stops there and does not start there has already passed through {lean}`a`. -/
 theorem self_mem_cIco_finRotate {a c : Fin n} (h : c ≠ finRotate n a) :
     a ∈ cIco c (finRotate n a) := by
   have hmem : a ∈ cIco c (finRotate n a) ∪ cIco (finRotate n a) c := by
@@ -472,24 +488,24 @@ theorem self_mem_cIco_finRotate {a c : Fin n} (h : c ≠ finRotate n a) :
   -- `notMem_cIco_finRotate_left`, which `simp` applies once `finRotate n a` is normalized.
   exact (Finset.mem_union.mp hmem).resolve_right (by simp)
 
-/-- If `m` lies strictly between `l` and the cyclic successor of `a`, then neither `a` nor its
-successor lies in the half-open arc from `l` to `m`. -/
+/-- If {lean}`m` lies strictly between {lean}`l` and the cyclic successor of {lean}`a`, then neither
+{lean}`a` nor its successor lies in the half-open arc from {lean}`l` to {lean}`m`. -/
 theorem notMem_cIco_of_mem_cIoo_finRotate {l m a : Fin n} (h : m ∈ cIoo l (finRotate n a)) :
     a ∉ cIco l m ∧ finRotate n a ∉ cIco l m :=
   ⟨fun ha => Finset.disjoint_left.mp (disjoint_cIco_cIco_of_mem_cIoo h) ha
       (self_mem_cIco_finRotate (ne_right_of_mem_cIoo h)),
     fun hb => right_notMem_cIco l (finRotate n a) (mem_cIco_of_mem_cIco_of_mem_cIoo hb h)⟩
 
-/-! ### Positions on the cycle -/
+/-! # Positions on the cycle -/
 
-/-- The position of `r` on the cycle `Fin n` read clockwise from the cyclic successor of `p`: the
-length of the half-open arc from `finRotate n p` to `r`. The successor of `p` has position `0`
-and `p` itself comes last. -/
+/-- The position of {lean}`r` on the cycle {lean}`Fin n` read clockwise from the cyclic successor of
+{lean}`p`: the length of the half-open arc from {lean}`finRotate n p` to {lean}`r`. The successor of
+{lean}`p` has position $`0` and {lean}`p` itself comes last. -/
 noncomputable def cyclicPosition (p r : Fin n) : ℕ :=
   (cIco (finRotate n p) r).card
 
-/-- The cyclic successor `p + 1` of `p` (that is, `finRotate n p`) comes first, in position
-`0`. -/
+/-- The cyclic successor $`p + 1` of {lean}`p` (that is, {lean}`finRotate n p`) comes first, in
+position $`0`. -/
 @[simp]
 theorem cyclicPosition_add_one_self (p : Fin n) :
     haveI := p.neZero; cyclicPosition p (p + 1) = 0 := by
@@ -497,7 +513,7 @@ theorem cyclicPosition_add_one_self (p : Fin n) :
   | zero => exact p.elim0
   | succ n => simp [cyclicPosition, cIco_self]
 
-/-- The point `p` itself comes last, in position `n - 1`. -/
+/-- The point {lean}`p` itself comes last, in position $`n - 1`. -/
 @[simp]
 theorem cyclicPosition_self (p : Fin n) : cyclicPosition p p = n - 1 := by
   cases n with
@@ -507,8 +523,8 @@ theorem cyclicPosition_self (p : Fin n) : cyclicPosition p p = n - 1 := by
     simp only [cyclicPosition, card_cIco, ← Fin.val_inj, coe_finRotate, Fin.val_last]
     split_ifs <;> omega
 
-/-- Two distinct points whose half-open arc avoids `p` come in strictly increasing order of
-position read from the cyclic successor of `p`. -/
+/-- Two distinct points whose half-open arc avoids {lean}`p` come in strictly increasing order of
+position read from the cyclic successor of {lean}`p`. -/
 theorem cyclicPosition_lt_of_notMem_cIco {p a b : Fin n} (hab : a ≠ b) (h : p ∉ cIco a b) :
     cyclicPosition p a < cyclicPosition p b := by
   cases n with

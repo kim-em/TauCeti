@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import TauCeti.Algebra.Bigraded.Stabilization
 public import TauCeti.KnotTheory.Grid.Homology.FullyBlocked.Bigraded
 public import TauCeti.KnotTheory.Grid.SmallGrid.Gradings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit basis for small-grid homology
@@ -17,49 +20,56 @@ The fully blocked differential vanishes on grids of size at most two. Consequent
 state gives a cycle, no nonzero cycle is a boundary, and the corresponding homology classes form
 a basis. This file makes those generators explicit.
 
-For a grid diagram `G` of size `n ≤ 2`, `fullyBlockedCycleOfLeTwo G hn x` is the cycle represented
-by the single grid state `x`, and `fullyBlockedHomologyClassOfLeTwo G hn x` is its homology class.
-The basis `fullyBlockedHomologyBasisOfLeTwo G hn` consists of exactly these classes. Its
-coordinate formula identifies the coefficient of a class at `x` with the coefficient of any
-cycle representative at `x`.
+For a grid diagram $`G` of size $`n \le 2`, {forward}`GridDiagram.fullyBlockedCycleOfLeTwo` applied
+to $`G`, $`hn` and $`x` is the cycle represented by the single grid state $`x`, and
+{forward}`GridDiagram.fullyBlockedHomologyClassOfLeTwo` applied to $`G`, $`hn` and $`x` is its
+homology class. The basis
+{forward}`GridDiagram.fullyBlockedHomologyBasisOfLeTwo` applied to $`G` and $`hn` consists of
+exactly these classes. Its coordinate formula identifies the coefficient of a class at $`x` with the
+coefficient of any cycle representative at $`x`.
 
-At size two, the basis has the two states `GridState.twoByTwoId` and
-`GridState.twoByTwoSwap`. For the standard two-by-two unknot diagram their already-computed
-`(M_O, A)` bigradings are `(-1, -1)` and `(0, 0)`, respectively
-(`maslovOℤ_twoByTwo_twoByTwoId`, `alexander_twoByTwo_twoByTwoId`,
-`maslovOℤ_twoByTwo_twoByTwoSwap`, and `alexander_twoByTwo_twoByTwoSwap`). Thus the basis here
-turns the separate dimension and grading calculations into an explicit computation of the
-fully blocked homology. In bigraded form, each homogeneous piece of the homology has one
-dimension for each state of its bidegree, and the Poincaré series of the standard two-by-two
-diagram is the series `TauCeti.Bigraded.W` of the stabilization factor.
+At size two, the basis has the two states
+{name (full := TauCeti.GridState.twoByTwoId)}`GridState.twoByTwoId` and
+{name (full := TauCeti.GridState.twoByTwoSwap)}`GridState.twoByTwoSwap`. For the standard two-by-two
+unknot diagram their already-computed $`(M_O, A)` bigradings are $`(-1, -1)` and $`(0, 0)`,
+respectively
+({name (full := TauCeti.GridDiagram.maslovOℤ_twoByTwo_twoByTwoId)}`maslovOℤ_twoByTwo_twoByTwoId`,
+{name (full := TauCeti.GridDiagram.alexander_twoByTwo_twoByTwoId)}`alexander_twoByTwo_twoByTwoId`,
+{name (full := TauCeti.GridDiagram.maslovOℤ_twoByTwo_twoByTwoSwap)}`maslovOℤ_twoByTwo_twoByTwoSwap`,
+and
+{name (full := TauCeti.GridDiagram.alexander_twoByTwo_twoByTwoSwap)}`alexander_twoByTwo_twoByTwoSwap`).
+Thus the basis here turns the separate dimension and grading calculations into an explicit
+computation of the fully blocked homology. In bigraded form, each homogeneous piece of the homology
+has one dimension for each state of its bidegree, and the Poincaré series of the standard two-by-two
+diagram is the series {name}`TauCeti.Bigraded.W` of the stabilization factor.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedCycleOfLeTwo`: the cycle supported on one grid state.
-* `TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo`: its homology class.
-* `TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo`: the basis of small-grid homology
+* {forward}`TauCeti.GridDiagram.fullyBlockedCycleOfLeTwo`: the cycle supported on one grid state.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo`: its homology class.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo`: the basis of small-grid homology
   indexed by grid states.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_apply`: every basis vector is the
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_apply`: every basis vector is the
   homology class of its indexing state.
-* `TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_repr_mk`: the coordinates of a
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_repr_mk`: the coordinates of a
   homology class are the coefficients of any cycle representative.
-* `TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_repr_class`: a single-state class has
-  the corresponding singleton coordinate vector.
-* `TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo_ne_zero` and
-  `TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo_injective`: the state classes are
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyBasisOfLeTwo_repr_class`: a single-state class
+  has the corresponding singleton coordinate vector.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo_ne_zero` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedHomologyClassOfLeTwo_injective`: the state classes are
   nonzero and pairwise distinct.
-* `TauCeti.OddComponentGridDiagram.finrank_bigradedFullyBlockedHomologyPiece_of_le_two`: each
-  homogeneous piece has dimension the number of states of its bidegree.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_twoByTwo`: the
-  standard two-by-two diagram has Poincaré series `W`.
+* {forward}`TauCeti.OddComponentGridDiagram.finrank_bigradedFullyBlockedHomologyPiece_of_le_two`:
+  each homogeneous piece has dimension the number of states of its bidegree.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_twoByTwo`:
+  the standard two-by-two diagram has Poincaré series $`W`.
 
 ## References
 
 The fully blocked complex and its grading conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapters 3 and 4.
+_Grid Homology for Knots and Links_, Chapters 3 and 4.
 -/
 
 public section
@@ -78,7 +88,8 @@ noncomputable def fullyBlockedCycleOfLeTwo (hn : n ≤ 2) (x : GridState n) :
     G.fullyBlockedCycles :=
   ⟨Finsupp.single x 1, G.mem_fullyBlockedCycles_of_le_two hn _⟩
 
-/-- The chain underlying the small-grid cycle supported on `x` is the singleton chain at `x`. -/
+/-- The chain underlying the small-grid cycle supported on {lean}`x` is the singleton chain at
+{lean}`x`. -/
 @[simp]
 theorem fullyBlockedCycleOfLeTwo_coe (hn : n ≤ 2) (x : GridState n) :
     (G.fullyBlockedCycleOfLeTwo hn x : GridChain (ZMod 2) n) = Finsupp.single x 1 :=
@@ -90,7 +101,7 @@ noncomputable def fullyBlockedHomologyClassOfLeTwo (hn : n ≤ 2) (x : GridState
   Submodule.Quotient.mk (G.fullyBlockedCycleOfLeTwo hn x)
 
 /-- Under the small-grid equivalence from homology to the chain module, the class represented by
-`x` becomes the singleton chain at `x`. -/
+{lean}`x` becomes the singleton chain at {lean}`x`. -/
 @[simp]
 theorem fullyBlockedHomologyEquivChainOfLeTwo_class (hn : n ≤ 2) (x : GridState n) :
     G.fullyBlockedHomologyEquivChainOfLeTwo hn
@@ -103,7 +114,7 @@ theorem fullyBlockedHomologyEquivChainOfLeTwo_class (hn : n ≤ 2) (x : GridStat
 /-- The basis of fully blocked homology in grid size at most two, indexed by grid states.
 
 It is obtained by transporting the standard singleton basis of the grid chain module through
-the inverse of `fullyBlockedHomologyEquivChainOfLeTwo`. -/
+the inverse of {name}`fullyBlockedHomologyEquivChainOfLeTwo`. -/
 noncomputable def fullyBlockedHomologyBasisOfLeTwo (hn : n ≤ 2) :
     Module.Basis (GridState n) (ZMod 2) G.fullyBlockedHomology :=
   Finsupp.basisSingleOne.map (G.fullyBlockedHomologyEquivChainOfLeTwo hn).symm
@@ -128,8 +139,8 @@ theorem fullyBlockedHomologyBasisOfLeTwo_repr_mk (hn : n ≤ 2) (c : G.fullyBloc
   rw [fullyBlockedHomologyBasisOfLeTwo, Module.Basis.map_repr]
   exact G.fullyBlockedHomologyEquivChainOfLeTwo_apply_mk hn c
 
-/-- The coordinate vector of the homology class represented by `x` is the singleton vector at
-`x`. -/
+/-- The coordinate vector of the homology class represented by {lean}`x` is the singleton vector at
+{lean}`x`. -/
 @[simp]
 theorem fullyBlockedHomologyBasisOfLeTwo_repr_class (hn : n ≤ 2) (x : GridState n) :
     (G.fullyBlockedHomologyBasisOfLeTwo hn).repr (G.fullyBlockedHomologyClassOfLeTwo hn x) =
@@ -160,8 +171,8 @@ variable {n : ℕ} (G : OddComponentGridDiagram n)
 
 local notation "F" => ZMod 2
 
-/-- On grids of size at most two the differential vanishes, so the bidegree-`g` piece of fully
-blocked homology has one dimension for each grid state of bidegree `g`. -/
+/-- On grids of size at most two the differential vanishes, so the bidegree-{lean}`g` piece of fully
+blocked homology has one dimension for each grid state of bidegree {lean}`g`. -/
 theorem finrank_bigradedFullyBlockedHomologyPiece_of_le_two (hn : n ≤ 2) (g : ℤ × ℤ) :
     Module.finrank F (G.bigradedFullyBlockedHomologyPiece g) =
       (Finset.univ.filter fun x : GridState n => G.bidegree x = g).card := by
@@ -183,8 +194,8 @@ theorem finrank_bigradedFullyBlockedHomologyPiece_of_le_two (hn : n ≤ 2) (g : 
     LinearMap.finrank_range_of_inj (G.bigradedChainInclusion_injective F g),
     finrank_bigradedChainPiece]
 
-/-- The standard two-by-two diagram has fully blocked Poincaré series `W`: its two states give
-one generator in bidegree `(-1, -1)` and one in bidegree `(0, 0)`. -/
+/-- The standard two-by-two diagram has fully blocked Poincaré series $`W`: its two states give
+one generator in bidegree $`(-1, -1)` and one in bidegree $`(0, 0)`. -/
 theorem bigradedFullyBlockedHomologyPoincareSeries_twoByTwo :
     twoByTwo.bigradedFullyBlockedHomologyPoincareSeries = Bigraded.W := by
   have huniv : (Finset.univ : Finset (GridState 2)) =

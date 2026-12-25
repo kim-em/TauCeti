@@ -9,61 +9,71 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.MeasureTheory.Measure.Tight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Donsker–Varadhan variational formula for relative entropy
 
-For finite measures `μ` and `ν`, Mathlib's relative entropy `klDiv μ ν` is the `I`-divergence
-`∫ klFun (dμ/dν) dν`, where `klFun x = x log x + 1 - x`, and it carries the mass correction
-`ν univ - μ univ`. The convex conjugate of `klFun` is `y ↦ exp y - 1`, and integrating the
-Fenchel–Young inequality gives a variational formula with the mass correction built in:
-`klDiv μ ν = sup_f (∫ f dμ - ∫ (exp f - 1) dν)`, the supremum running over bounded measurable
-functions. On a normal Borel space with weakly regular `μ + ν`, the bounded continuous
-functions already give the supremum; finite measures on pseudometrizable Borel spaces satisfy
-these hypotheses. For probability measures the formula takes the classical Donsker–Varadhan form
-`klDiv μ ν = sup_f (∫ f dμ - log ∫ exp f dν)`.
+For finite measures $`\mu` and $`\nu`, Mathlib's relative entropy $`\operatorname{klDiv}(\mu, \nu)`
+is the $`I`-divergence $`\int \operatorname{klFun}(d\mu/d\nu)\, d\nu`, where
+$`\operatorname{klFun}(x) = x \log x + 1 - x`, and it carries the mass correction
+$`\nu(\operatorname{univ}) - \mu(\operatorname{univ})`. The convex conjugate of
+{name}`InformationTheory.klFun` is $`y \mapsto \exp y - 1`, and integrating the Fenchel–Young
+inequality gives a variational formula with the mass correction built in:
+$`\operatorname{klDiv}(\mu, \nu) = \sup_f \left(\int f\, d\mu - \int (\exp f - 1)\, d\nu\right)`,
+the supremum running over bounded measurable functions. On a normal Borel space with weakly regular
+$`\mu + \nu`, the bounded continuous functions already give the supremum; finite measures on
+pseudometrizable Borel spaces satisfy these hypotheses. For probability measures the formula takes
+the classical Donsker–Varadhan form
+$`\operatorname{klDiv}(\mu, \nu) = \sup_f \left(\int f\, d\mu - \log \int \exp f\, d\nu\right)`.
 
-Each functional `(μ, ν) ↦ ∫ f dμ - ∫ (exp f - 1) dν` with `f` bounded and continuous is continuous
-for the weak topology, so the continuous form of the formula makes `klDiv` jointly lower
-semicontinuous on pairs of finite measures, and on pairs of probability measures. This is the
-lower semicontinuity used by stability and limit theorems for entropic optimal transport, where
-both the coupling and the reference measure move.
+Each functional $`(\mu, \nu) \mapsto \int f\, d\mu - \int (\exp f - 1)\, d\nu` with $`f` bounded and
+continuous is continuous for the weak topology, so the continuous form of the formula makes
+{name}`InformationTheory.klDiv` jointly lower semicontinuous on pairs of finite measures, and on
+pairs of probability measures. This is the lower semicontinuity used by stability and limit theorems
+for entropic optimal transport, where both the coupling and the reference measure move.
 
 ## Main statements
 
-* `TauCeti.mul_sub_exp_sub_one_le_klFun`: the Fenchel–Young inequality
-  `x * y - (exp y - 1) ≤ klFun x` for `x ≥ 0`.
-* `TauCeti.mul_sub_exp_sub_one_eq_klFun_iff`: its equality case, `x = exp y`.
-* `TauCeti.ofReal_integral_sub_integral_exp_sub_one_le_klDiv` and
-  `TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`: the variational lower bounds, for
-  every integrable `f` with integrable `exp ∘ f`.
-* `TauCeti.integrable_of_integrable_exp_of_klDiv_ne_top`: a nonnegative function with an
-  exponential moment under `μ` is integrable under every probability measure of finite relative
-  entropy with respect to `μ`.
-* `TauCeti.integral_sub_integral_indicator_exp_sub_one_eq` and
-  `TauCeti.ae_mul_sub_indicator_exp_sub_one_le_klFun`: for `μ ≪ ν`, the truncated objective as a
-  single `ν`-integral against the density, and the pointwise Fenchel–Young bound on its integrand.
-* `TauCeti.ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv`: the first bound with
-  `exp ∘ f` truncated to a set carrying `μ`, which reads `f` as `-∞` off that set.
-* `TauCeti.integral_sub_integral_indicator_exp_sub_one_eq_toReal_klDiv_iff`: the truncated bound
-  is an equality exactly when the truncated `exp ∘ f` is the density of `μ` with respect to `ν`.
-* `TauCeti.klDiv_eq_iSup_integral_sub_integral_exp_sub_one` and
-  `TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`: the variational formulas over bounded
-  measurable functions, on an arbitrary measurable space.
-* `TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one` and
-  `TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_log_integral_exp`: the same
+* {forward}`TauCeti.mul_sub_exp_sub_one_le_klFun`: the Fenchel–Young inequality
+  $`x \cdot y - (\exp y - 1) \le \operatorname{klFun}(x)` for $`x \ge 0`.
+* {forward}`TauCeti.mul_sub_exp_sub_one_eq_klFun_iff`: its equality case, $`x = \exp y`.
+* {forward}`TauCeti.ofReal_integral_sub_integral_exp_sub_one_le_klDiv` and
+  {forward}`TauCeti.ofReal_integral_sub_log_integral_exp_le_klDiv`: the variational lower bounds,
+  for every integrable $`f` with integrable $`\exp \circ f`.
+* {forward}`TauCeti.integrable_of_integrable_exp_of_klDiv_ne_top`: a nonnegative function with an
+  exponential moment under $`\mu` is integrable under every probability measure of finite relative
+  entropy with respect to $`\mu`.
+* {forward}`TauCeti.integral_sub_integral_indicator_exp_sub_one_eq` and
+  {forward}`TauCeti.ae_mul_sub_indicator_exp_sub_one_le_klFun`: for $`\mu \ll \nu`, the truncated
+  objective as a single $`\nu`-integral against the density, and the pointwise Fenchel–Young bound
+  on its integrand.
+* {forward}`TauCeti.ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv`: the first bound
+  with $`\exp \circ f` truncated to a set carrying $`\mu`, which reads $`f` as $`-\infty` off that
+  set.
+* {forward}`TauCeti.integral_sub_integral_indicator_exp_sub_one_eq_toReal_klDiv_iff`: the truncated
+  bound is an equality exactly when the truncated $`\exp \circ f` is the density of $`\mu` with
+  respect to $`\nu`.
+* {forward}`TauCeti.klDiv_eq_iSup_integral_sub_integral_exp_sub_one` and
+  {forward}`TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`: the variational formulas over
+  bounded measurable functions, on an arbitrary measurable space.
+* {forward}`TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one` and
+  {forward}`TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_log_integral_exp`: the same
   formulas over bounded continuous functions, on a normal Borel space with weakly regular sum.
-* `TauCeti.lowerSemicontinuous_klDiv_finiteMeasure` and
-  `TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`: joint weak lower semicontinuity.
-* `TauCeti.ofReal_mul_measureReal_sub_le_klDiv`: the entropy inequality
-  `t μ(s) - (exp t - 1) ν(s) ≤ klDiv μ ν` for arbitrary sets.
-* `TauCeti.isTightMeasureSet_setOf_klDiv_le`: sublevel sets of `klDiv · ν` are tight when `ν` is.
+* {forward}`TauCeti.lowerSemicontinuous_klDiv_finiteMeasure` and
+  {forward}`TauCeti.lowerSemicontinuous_klDiv_probabilityMeasure`: joint weak lower semicontinuity.
+* {forward}`TauCeti.ofReal_mul_measureReal_sub_le_klDiv`: the entropy inequality
+  $`t \mu(s) - (\exp t - 1) \nu(s) \le \operatorname{klDiv}(\mu, \nu)` for arbitrary sets.
+* {forward}`TauCeti.isTightMeasureSet_setOf_klDiv_le`: sublevel sets of
+  $`\operatorname{klDiv}(\cdot, \nu)` are tight when $`\nu` is.
 
 ## References
 
 * M. D. Donsker and S. R. S. Varadhan, *Asymptotic evaluation of certain Markov process
   expectations for large time. IV*, Comm. Pure Appl. Math. 36 (1983), 183–212.
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2025, Chapter 4 (variational characterizations and lower semicontinuity of divergence).
 -/
 
@@ -74,8 +84,8 @@ open scoped ENNReal BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- The **Fenchel–Young inequality** for `klFun`: the convex conjugate of
-`klFun x = x log x + 1 - x` on `[0, ∞)` is `y ↦ exp y - 1`. -/
+/-- The *Fenchel–Young inequality* for {name}`klFun`: the convex conjugate of
+$`\operatorname{klFun}(x) = x \log x + 1 - x` on $`[0, \infty)` is $`y \mapsto \exp y - 1`. -/
 theorem mul_sub_exp_sub_one_le_klFun {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
     x * y - (exp y - 1) ≤ klFun x := by
   rw [klFun_apply]
@@ -86,8 +96,8 @@ theorem mul_sub_exp_sub_one_le_klFun {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
     rw [exp_sub, exp_log hx, mul_div_cancel₀ _ hx.ne'] at h
     linarith
 
-/-- The equality case of the Fenchel–Young inequality for `klFun`:
-`x * y - (exp y - 1) = klFun x` exactly when `x = exp y`. -/
+/-- The equality case of the Fenchel–Young inequality for {name}`klFun`:
+{lean}`x * y - (exp y - 1) = klFun x` exactly when {lean}`x = exp y`. -/
 theorem mul_sub_exp_sub_one_eq_klFun_iff {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
     x * y - (exp y - 1) = klFun x ↔ x = exp y := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, klFun_apply, log_exp]; ring⟩
@@ -103,8 +113,8 @@ theorem mul_sub_exp_sub_one_eq_klFun_iff {x : ℝ} (hx : 0 ≤ x) (y : ℝ) :
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α} {f : α → ℝ}
 
-/-- For `μ ≪ ν`, the variational objective with the truncated exponential `s.indicator (exp ∘ f)`
-is a single `ν`-integral against the density. -/
+/-- For $`\mu \ll \nu`, the variational objective with the truncated exponential
+{lean}`s.indicator (exp ∘ f)` is a single {lean}`ν`-integral against the density. -/
 theorem integral_sub_integral_indicator_exp_sub_one_eq [SigmaFinite μ]
     [IsFiniteMeasure ν] {s : Set α} (hμν : μ ≪ ν) (hf : Integrable f μ)
     (hef : Integrable (s.indicator fun x ↦ exp (f x)) ν) :
@@ -115,8 +125,8 @@ theorem integral_sub_integral_indicator_exp_sub_one_eq [SigmaFinite μ]
   rw [integral_sub ((integrable_toReal_rnDeriv_mul_iff hμν).2 hf) hef',
     integral_toReal_rnDeriv_mul hμν]
 
-/-- Off `s` the density vanishes, so the integrand of the truncated variational objective is
-`1 = klFun 0` there; on `s` it is bounded by the Fenchel–Young inequality. -/
+/-- Off {lean}`s` the density vanishes, so the integrand of the truncated variational objective is
+{lean}`1 = klFun 0` there; on {lean}`s` it is bounded by the Fenchel–Young inequality. -/
 theorem ae_mul_sub_indicator_exp_sub_one_le_klFun {s : Set α} (hs : ∀ᵐ x ∂μ, x ∈ s) :
     ∀ᵐ x ∂ν, (μ.rnDeriv ν x).toReal * f x - (s.indicator (fun x ↦ exp (f x)) x - 1) ≤
       klFun (μ.rnDeriv ν x).toReal := by
@@ -128,9 +138,10 @@ theorem ae_mul_sub_indicator_exp_sub_one_le_klFun {s : Set α} (hs : ∀ᵐ x �
     exact mul_sub_exp_sub_one_le_klFun ENNReal.toReal_nonneg _
   · simp [Set.indicator_of_notMem hxs, not_ne_iff.1 (mt hx hxs), klFun_zero]
 
-/-- **Variational lower bound with a truncated exponential.** If `μ` is concentrated on `s`,
-then `∫ f dμ - ∫ (s.indicator (exp ∘ f) - 1) dν ≤ klDiv μ ν`. The truncation reads `f` as `-∞`
-off `s`, where `exp (-∞) = 0`. -/
+/-- *Variational lower bound with a truncated exponential.* If {lean}`μ` is concentrated on
+{lean}`s`, then
+$`\int f\, d\mu - \int (\operatorname{indicator}_s(\exp \circ f) - 1)\, d\nu \le \operatorname{klDiv}(\mu, \nu)`.
+The truncation reads {lean}`f` as $`-\infty` off {lean}`s`, where $`\exp (-\infty) = 0`. -/
 theorem ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] {s : Set α} (hs : ∀ᵐ x ∂μ, x ∈ s) (hf : Integrable f μ)
     (hef : Integrable (s.indicator fun x ↦ exp (f x)) ν) :
@@ -145,8 +156,8 @@ theorem ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv [IsFiniteMea
     (((integrable_toReal_rnDeriv_mul_iff hμν).2 hf).sub (hef.sub (integrable_const 1)))
     ((integrable_klFun_rnDeriv_iff hμν).2 hllr) (ae_mul_sub_indicator_exp_sub_one_le_klFun hs))
 
-/-- **Variational lower bound** for relative entropy between finite measures, with the mass
-correction built in: `∫ f dμ - ∫ (exp f - 1) dν ≤ klDiv μ ν`. -/
+/-- *Variational lower bound* for relative entropy between finite measures, with the mass correction
+built in: $`\int f\, d\mu - \int (\exp f - 1)\, d\nu \le \operatorname{klDiv}(\mu, \nu)`. -/
 theorem ofReal_integral_sub_integral_exp_sub_one_le_klDiv [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hf : Integrable f μ) (hef : Integrable (fun x ↦ exp (f x)) ν) :
     ENNReal.ofReal (∫ x, f x ∂μ - ∫ x, (exp (f x) - 1) ∂ν) ≤ klDiv μ ν := by
@@ -154,11 +165,12 @@ theorem ofReal_integral_sub_integral_exp_sub_one_le_klDiv [IsFiniteMeasure μ] [
     ofReal_integral_sub_integral_indicator_exp_sub_one_le_klDiv (s := univ)
       (ae_of_all _ (mem_univ ·)) hf (by simpa only [indicator_univ] using hef)
 
-/-- **The equality case of the variational lower bound.** For finite measures with
-`klDiv μ ν < ∞` and `μ` concentrated on `s`, the bound
-`∫ f dμ - ∫ (s.indicator (exp ∘ f) - 1) dν ≤ klDiv μ ν` is an equality exactly when
-`s.indicator (exp ∘ f)` is the density of `μ` with respect to `ν`. Taking `s = Set.univ` gives
-the equality case of `ofReal_integral_sub_integral_exp_sub_one_le_klDiv`. -/
+/-- *The equality case of the variational lower bound.* For finite measures with
+{lean}`klDiv μ ν < ∞` and {lean}`μ` concentrated on {lean}`s`, the bound
+$`\int f\, d\mu - \int (\operatorname{indicator}_s(\exp \circ f) - 1)\, d\nu \le \operatorname{klDiv}(\mu, \nu)`
+is an equality exactly when {lean}`s.indicator (exp ∘ f)` is the density of {lean}`μ` with respect
+to {lean}`ν`. Taking {lean}`s = Set.univ` gives the equality case of
+{name}`ofReal_integral_sub_integral_exp_sub_one_le_klDiv`. -/
 theorem integral_sub_integral_indicator_exp_sub_one_eq_toReal_klDiv_iff [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] {s : Set α} (hs : ∀ᵐ x ∂μ, x ∈ s) (hf : Integrable f μ)
     (hef : Integrable (s.indicator fun x ↦ exp (f x)) ν) (h : klDiv μ ν ≠ ∞) :
@@ -192,7 +204,7 @@ theorem integral_sub_integral_indicator_exp_sub_one_eq_toReal_klDiv_iff [IsFinit
   · simp [Set.indicator_of_notMem hxs, not_ne_iff.1 (mt hx0 hxs), klFun_zero]
 
 /-- Against a probability measure, the mass-corrected objective is at most the
-Donsker–Varadhan objective, since `log z ≤ z - 1`. -/
+Donsker–Varadhan objective, since $`\log z \le z - 1`. -/
 private lemma integral_sub_integral_exp_sub_one_le_integral_sub_log_integral_exp
     [IsProbabilityMeasure ν] (hef : Integrable (fun x ↦ exp (f x)) ν) :
     ∫ x, f x ∂μ - ∫ x, (exp (f x) - 1) ∂ν ≤ ∫ x, f x ∂μ - log (∫ x, exp (f x) ∂ν) := by
@@ -201,8 +213,8 @@ private lemma integral_sub_integral_exp_sub_one_le_integral_sub_log_integral_exp
   simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
   linarith
 
-/-- The **Donsker–Varadhan lower bound** (Gibbs variational inequality) for probability measures:
-`∫ f dμ - log ∫ exp f dν ≤ klDiv μ ν`. -/
+/-- The *Donsker–Varadhan lower bound* (Gibbs variational inequality) for probability measures:
+$`\int f\, d\mu - \log \int \exp f\, d\nu \le \operatorname{klDiv}(\mu, \nu)`. -/
 theorem ofReal_integral_sub_log_integral_exp_le_klDiv [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] (hf : Integrable f μ) (hef : Integrable (fun x ↦ exp (f x)) ν) :
     ENNReal.ofReal (∫ x, f x ∂μ - log (∫ x, exp (f x) ∂ν)) ≤ klDiv μ ν := by
@@ -217,10 +229,10 @@ theorem ofReal_integral_sub_log_integral_exp_le_klDiv [IsProbabilityMeasure μ]
     integral_div, div_self hZ.ne']
   simp
 
-/-- **Finite relative entropy preserves integrability under an exponential moment.** If
-`exp f` is integrable with respect to a probability measure `μ`, then a function `f` that is
-almost everywhere nonnegative for a probability measure `ν` of finite relative entropy with
-respect to `μ` is `ν`-integrable. -/
+/-- *Finite relative entropy preserves integrability under an exponential moment.* If $`\exp f` is
+integrable with respect to a probability measure {lean}`μ`, then a function {lean}`f` that is almost
+everywhere nonnegative for a probability measure {lean}`ν` of finite relative entropy with respect
+to {lean}`μ` is {lean}`ν`-integrable. -/
 theorem integrable_of_integrable_exp_of_klDiv_ne_top [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] {f : α → ℝ} (hf : 0 ≤ᵐ[ν] f)
     (hef : Integrable (fun x ↦ exp (f x)) μ) (hν : klDiv ν μ ≠ ∞) : Integrable f ν := by
@@ -260,9 +272,10 @@ theorem integrable_of_integrable_exp_of_klDiv_ne_top [IsProbabilityMeasure μ]
   exact ⟨hfν.aestronglyMeasurable,
     (hasFiniteIntegral_iff_ofReal hf).2 (hb.trans_lt ENNReal.ofReal_lt_top)⟩
 
-/-- The **entropy inequality** for a set `s`: for finite measures and every real `t`,
-`t μ(s) - (exp t - 1) ν(s) ≤ klDiv μ ν`. A set of small `ν`-measure therefore has small
-`μ`-measure, uniformly over a sublevel set of `klDiv · ν`. -/
+/-- The *entropy inequality* for a set {lean}`s`: for finite measures and every real {lean}`t`,
+$`t \mu(s) - (\exp t - 1) \nu(s) \le \operatorname{klDiv}(\mu, \nu)`. A set of small
+{lean}`ν`-measure therefore has small {lean}`μ`-measure, uniformly over a sublevel set of
+$`\operatorname{klDiv}(\cdot, \nu)`. -/
 theorem ofReal_mul_measureReal_sub_le_klDiv [IsFiniteMeasure μ] [IsFiniteMeasure ν] {s : Set α}
     (t : ℝ) : ENNReal.ofReal (t * μ.real s - (exp t - 1) * ν.real s) ≤ klDiv μ ν := by
   obtain ⟨u, -, hu, hμu, hνu⟩ := exists_measurable_superset₂ μ ν s
@@ -278,8 +291,8 @@ theorem ofReal_mul_measureReal_sub_le_klDiv [IsFiniteMeasure μ] [IsFiniteMeasur
   -- The test integrals are `t μ(u)` and `(exp t - 1) ν(u)`, and `u` has the measures of `s`.
   simpa [hexp, integral_indicator_const _ hu, measureReal_def, hμu, hνu, mul_comm] using h
 
-/-- Off the absolutely continuous case, the objectives along `n • 1_s`, for a `ν`-null measurable
-set `s` of positive `μ`-measure, are unbounded. -/
+/-- Off the absolutely continuous case, the objectives along $`n \cdot 1_s`, for a {lean}`ν`-null
+measurable set $`s` of positive {lean}`μ`-measure, are unbounded. -/
 private lemma exists_seq_of_not_absolutelyContinuous [IsFiniteMeasure μ]
     (hμν : ¬ μ ≪ ν) :
     ∃ g : ℕ → α → ℝ, (∀ n, Measurable (g n)) ∧ (∀ n, ∃ C, ∀ x, |g n x| ≤ C) ∧
@@ -302,7 +315,8 @@ private lemma exists_seq_of_not_absolutelyContinuous [IsFiniteMeasure μ]
     smul_eq_mul, ← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal (by rwa [div_le_iff₀ hμt, mul_comm] at hn)
 
-/-- The density `r` clamped to `[(n + 1)⁻¹, n + 1]`, which lies between `1` and `r`. -/
+/-- The density {lean}`r` clamped to $`[(n + 1)^{-1}, n + 1]`, which lies between $`1` and
+{lean}`r`. -/
 private lemma clamp_spec (r : ℝ) (n : ℕ) :
     0 < max (min r (n + 1)) (1 / (n + 1)) ∧
       0 ≤ (max (min r (n + 1)) (1 / (n + 1)) - 1) * (r - max (min r (n + 1)) (1 / (n + 1))) ∧
@@ -326,7 +340,7 @@ private lemma clamp_spec (r : ℝ) (n : ℕ) :
     rw [one_div, log_inv] at this
     linarith
 
-/-- `r log c - (c - 1) ≥ 0` when `c > 0` lies between `1` and `r`. -/
+/-- $`r \log c - (c - 1) \ge 0` when $`c > 0` lies between $`1` and {lean}`r`. -/
 private lemma mul_log_sub_sub_one_nonneg {r c : ℝ} (hr : 0 ≤ r) (hc : 0 < c)
     (h : 0 ≤ (c - 1) * (r - c)) : 0 ≤ r * log c - (c - 1) := by
   have h1 := mul_le_mul_of_nonneg_left (one_sub_inv_le_log_of_pos hc) hr
@@ -334,7 +348,7 @@ private lemma mul_log_sub_sub_one_nonneg {r c : ℝ} (hr : 0 ≤ r) (hc : 0 < c)
   have h3 : 0 ≤ (c - 1) * (r - c) / c := div_nonneg h hc.le
   linarith
 
-/-- The clamped densities converge to `r`. -/
+/-- The clamped densities converge to {lean}`r`. -/
 private lemma tendsto_clamp {r : ℝ} (hr : 0 ≤ r) :
     Tendsto (fun n : ℕ ↦ max (min r (n + 1)) (1 / (n + 1))) atTop (𝓝 r) := by
   have hmin : Tendsto (fun n : ℕ ↦ min r (n + 1)) atTop (𝓝 r) :=
@@ -342,10 +356,10 @@ private lemma tendsto_clamp {r : ℝ} (hr : 0 ≤ r) :
       (min_eq_left ((Nat.le_ceil r).trans (by exact_mod_cast hn.trans (Nat.le_succ n)))).symm
   simpa [max_eq_left hr] using hmin.max (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
-/-- The objectives along the logarithms of the clamped densities `dμ/dν` converge to
-`klDiv μ ν`, by Fatou's lemma; only the resulting inequality is recorded. Together with the
+/-- The objectives along the logarithms of the clamped densities $`d\mu/d\nu` converge to
+{lean}`klDiv μ ν`, by Fatou's lemma; only the resulting inequality is recorded. Together with the
 non-absolutely-continuous case, every finite pair has a sequence of bounded measurable functions
-whose objectives reach `klDiv μ ν`. -/
+whose objectives reach {lean}`klDiv μ ν`. -/
 private lemma exists_seq_klDiv_le_iSup [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     ∃ g : ℕ → α → ℝ, (∀ n, Measurable (g n)) ∧ (∀ n, ∃ C, ∀ x, |g n x| ≤ C) ∧
       klDiv μ ν ≤ ⨆ n, ENNReal.ofReal (∫ x, g n x ∂μ - ∫ x, (exp (g n x) - 1) ∂ν) := by
@@ -401,9 +415,9 @@ private lemma exists_seq_klDiv_le_iSup [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     _ ≤ ⨆ n, ∫⁻ x, ENNReal.ofReal (h n x) ∂ν := le_trans liminf_le_limsup limsup_le_iSup
     _ = _ := by simp_rw [hval]
 
-/-- The **variational formula** for the relative entropy of finite measures, with the mass
-correction built in: `klDiv μ ν` is the supremum of `∫ f dμ - ∫ (exp f - 1) dν` over bounded
-measurable functions `f`. -/
+/-- The *variational formula* for the relative entropy of finite measures, with the mass correction
+built in: {lean}`klDiv μ ν` is the supremum of $`\int f\, d\mu - \int (\exp f - 1)\, d\nu` over
+bounded measurable functions $`f`. -/
 theorem klDiv_eq_iSup_integral_sub_integral_exp_sub_one [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     klDiv μ ν = ⨆ (f : α → ℝ) (_ : Measurable f) (_ : ∃ C, ∀ x, |f x| ≤ C),
       ENNReal.ofReal (∫ x, f x ∂μ - ∫ x, (exp (f x) - 1) ∂ν) := by
@@ -416,8 +430,8 @@ theorem klDiv_eq_iSup_integral_sub_integral_exp_sub_one [IsFiniteMeasure μ] [Is
   obtain ⟨g, hgm, hgC, hle⟩ := exists_seq_klDiv_le_iSup (μ := μ) (ν := ν)
   exact hle.trans (iSup_le fun n ↦ le_iSup₂_of_le (g n) (hgm n) (le_iSup_of_le (hgC n) le_rfl))
 
-/-- The **Donsker–Varadhan variational formula**: for probability measures, `klDiv μ ν` is the
-supremum of `∫ f dμ - log ∫ exp f dν` over bounded measurable functions `f`. -/
+/-- The *Donsker–Varadhan variational formula*: for probability measures, {lean}`klDiv μ ν` is the
+supremum of $`\int f\, d\mu - \log \int \exp f\, d\nu` over bounded measurable functions $`f`. -/
 theorem klDiv_eq_iSup_integral_sub_log_integral_exp [IsProbabilityMeasure μ]
     [IsProbabilityMeasure ν] :
     klDiv μ ν = ⨆ (f : α → ℝ) (_ : Measurable f) (_ : ∃ C, ∀ x, |f x| ≤ C),
@@ -441,9 +455,9 @@ section Normal
 
 variable [NormalSpace α] [BorelSpace α]
 
-/-- A bounded measurable function `f ≤ C` is approximated, in the variational objective, by a
-bounded continuous function: approximate `f` in `L¹(μ + ν)` and truncate at `C`, using that
-`exp` is `exp C`-Lipschitz on `(-∞, C]`. -/
+/-- A bounded measurable function $`f \le C` is approximated, in the variational objective, by a
+bounded continuous function: approximate {lean}`f` in $`L^1(\mu + \nu)` and truncate at {lean}`C`,
+using that {name}`exp` is {lean}`exp C`-Lipschitz on $`(-\infty, C]`. -/
 private lemma exists_boundedContinuousFunction_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     [(μ + ν).WeaklyRegular]
     (hf : Measurable f) {C : ℝ} (hC : ∀ x, |f x| ≤ C) {ε : ℝ} (hε : 0 < ε) :
@@ -493,9 +507,9 @@ private lemma exists_boundedContinuousFunction_le [IsFiniteMeasure μ] [IsFinite
   have h2 := mul_nonneg (exp_pos C).le hDμ0
   exact ⟨g, by linarith⟩
 
-/-- The **variational formula** for the relative entropy of finite measures on a normal Borel
-space, when `μ + ν` is weakly regular: `klDiv μ ν` is the supremum of
-`∫ f dμ - ∫ (exp f - 1) dν` over bounded continuous functions `f`. -/
+/-- The *variational formula* for the relative entropy of finite measures on a normal Borel
+space, when $`\mu + \nu` is weakly regular: {lean}`klDiv μ ν` is the supremum of
+$`\int f\, d\mu - \int (\exp f - 1)\, d\nu` over bounded continuous functions $`f`. -/
 theorem klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] [(μ + ν).WeaklyRegular] :
     klDiv μ ν = ⨆ f : α →ᵇ ℝ, ENNReal.ofReal (∫ x, f x ∂μ - ∫ x, (exp (f x) - 1) ∂ν) := by
@@ -520,9 +534,9 @@ theorem klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_on
         exact le_iSup (fun f : α →ᵇ ℝ ↦
           ENNReal.ofReal (∫ x, f x ∂μ - ∫ x, (exp (f x) - 1) ∂ν)) h
 
-/-- The **Donsker–Varadhan variational formula** on a normal Borel space: for probability
-measures with weakly regular sum, `klDiv μ ν` is the supremum of
-`∫ f dμ - log ∫ exp f dν` over bounded continuous functions `f`. -/
+/-- The *Donsker–Varadhan variational formula* on a normal Borel space: for probability
+measures with weakly regular sum, {lean}`klDiv μ ν` is the supremum of
+$`\int f\, d\mu - \log \int \exp f\, d\nu` over bounded continuous functions $`f`. -/
 theorem klDiv_eq_iSup_boundedContinuousFunction_integral_sub_log_integral_exp
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [(μ + ν).WeaklyRegular] :
     klDiv μ ν = ⨆ f : α →ᵇ ℝ, ENNReal.ofReal (∫ x, f x ∂μ - log (∫ x, exp (f x) ∂ν)) := by
@@ -540,8 +554,8 @@ end Normal
 
 variable [TopologicalSpace.PseudoMetrizableSpace α] [BorelSpace α]
 
-/-- **Lower semicontinuity of relative entropy**: `(μ, ν) ↦ klDiv μ ν` is jointly lower
-semicontinuous for the weak topology on pairs of finite measures. -/
+/-- *Lower semicontinuity of relative entropy*: $`(\mu, \nu) \mapsto \operatorname{klDiv}(\mu, \nu)`
+is jointly lower semicontinuous for the weak topology on pairs of finite measures. -/
 theorem lowerSemicontinuous_klDiv_finiteMeasure :
     LowerSemicontinuous fun p : FiniteMeasure α × FiniteMeasure α ↦
       klDiv (p.1 : Measure α) (p.2 : Measure α) := by
@@ -558,8 +572,8 @@ theorem lowerSemicontinuous_klDiv_finiteMeasure :
     (((FiniteMeasure.continuous_integral f).comp continuous_fst).sub
       ((FiniteMeasure.continuous_integral e).comp continuous_snd))
 
-/-- **Lower semicontinuity of relative entropy**: `(μ, ν) ↦ klDiv μ ν` is jointly lower
-semicontinuous for the weak topology on pairs of probability measures. -/
+/-- *Lower semicontinuity of relative entropy*: $`(\mu, \nu) \mapsto \operatorname{klDiv}(\mu, \nu)`
+is jointly lower semicontinuous for the weak topology on pairs of probability measures. -/
 theorem lowerSemicontinuous_klDiv_probabilityMeasure :
     LowerSemicontinuous fun p : ProbabilityMeasure α × ProbabilityMeasure α ↦
       klDiv (p.1 : Measure α) (p.2 : Measure α) :=
@@ -573,8 +587,9 @@ section Tight
 
 variable [TopologicalSpace α]
 
-/-- **Sublevel sets of relative entropy are tight.** If a finite measure `ν` is tight, then so is
-the set of finite measures `μ` with `klDiv μ ν ≤ C`, for every finite `C`. -/
+/-- *Sublevel sets of relative entropy are tight.* If a finite measure {lean}`ν` is tight, then so
+is the set of finite measures $`\mu` with {forward_lean}`klDiv μ ν ≤ C`, for every finite {lean}`C`.
+-/
 theorem isTightMeasureSet_setOf_klDiv_le [IsFiniteMeasure ν] (hν : IsTightMeasureSet {ν})
     {C : ℝ≥0∞} (hC : C ≠ ∞) :
     IsTightMeasureSet {μ : Measure α | IsFiniteMeasure μ ∧ klDiv μ ν ≤ C} := by

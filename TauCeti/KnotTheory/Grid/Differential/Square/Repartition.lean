@@ -7,37 +7,41 @@ module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Decomposition
 public import TauCeti.KnotTheory.Grid.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repartitions of two-step grid rectangle domains
 
 Two two-step grid rectangle decompositions are repartitions when the rectangles in each
-decomposition cover disjoint sets of squares and the unions of those sets agree. This is the
-domain relation used by the juxtaposition proof of `∂⁻ ∘ ∂⁻ = 0`: it transports multiplicative
-weights and avoidance of marked squares without requiring the two cuts to be distinct.
+decomposition cover disjoint sets of squares and the unions of those sets agree. This is the domain
+relation used by the juxtaposition proof of $`\partial^- \circ \partial^- = 0`: it transports
+multiplicative weights and avoidance of marked squares without requiring the two cuts to be
+distinct.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleDecomposition.IsRepartition`: two decompositions partition the same set
-  of covered squares.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition`: two decompositions partition the same
+  set of covered squares.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.IsRepartition.transpose_iff`: diagonal reflection preserves
-  and reflects repartitions.
-* `TauCeti.GridRectangleDecomposition.IsRepartition.prod_coveredSquares_mul_prod_coveredSquares`:
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.transpose_iff`: diagonal reflection
+  preserves and reflects repartitions.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.prod_coveredSquares_mul_prod_coveredSquares`:
   a repartition preserves the product of any multiplicative weight on squares.
-* `TauCeti.GridRectangleDecomposition.IsRepartition.OMonomial_mul_OMonomial`: a repartition
-  preserves the product of the `O`-monomial weights of the unblocked differential.
-* `TauCeti.GridRectangleDecomposition.IsRepartition.val_add_val_eq`: a repartition covers the same
-  squares with the same multiplicities on both sides.
-* `TauCeti.GridRectangleDecomposition.IsRepartition.disjoint_coveredSquares_first`,
-  `TauCeti.GridRectangleDecomposition.IsRepartition.disjoint_coveredSquares_second`: avoidance
-  of a set of squares transfers across a repartition.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.OMonomial_mul_OMonomial`: a repartition
+  preserves the product of the $`O`-monomial weights of the unblocked differential.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.val_add_val_eq`: a repartition covers
+  the same squares with the same multiplicities on both sides.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.disjoint_coveredSquares_first`,
+  {forward}`TauCeti.GridRectangleDecomposition.IsRepartition.disjoint_coveredSquares_second`:
+  avoidance of a set of squares transfers across a repartition.
 
 ## References
 
-The repartition argument follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The repartition argument follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 
@@ -49,8 +53,8 @@ namespace GridRectangleDecomposition
 
 variable {n : ℕ} {x z : GridState n}
 
-/-- `E` is a repartition of `D`: the rectangles in each decomposition cover disjoint sets of
-squares, and the two unions agree. -/
+/-- {lean}`E` is a repartition of {lean}`D`: the rectangles in each decomposition cover disjoint
+sets of squares, and the two unions agree. -/
 structure IsRepartition (D E : GridRectangleDecomposition x z) : Prop where
   /-- The two rectangles in the left-hand decomposition cover disjoint sets of squares. -/
   disjoint_coveredSquares_left :
@@ -123,7 +127,7 @@ theorem prod_coveredSquares_mul_prod_coveredSquares (h : D.IsRepartition E) {M :
   rw [← Finset.prod_union h.disjoint_coveredSquares_right, h.coveredSquares_union_eq,
     Finset.prod_union h.disjoint_coveredSquares_left]
 
-/-- A repartition preserves the product of the `O`-monomial weights that the unblocked
+/-- A repartition preserves the product of the $`O`-monomial weights that the unblocked
 differential attaches to its two rectangles. -/
 theorem OMonomial_mul_OMonomial (h : D.IsRepartition E) (G : GridDiagram n) (R : Type*)
     [CommSemiring R] :

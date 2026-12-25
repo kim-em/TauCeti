@@ -9,12 +9,14 @@ public import TauCeti.KnotTheory.Foam.WebExpr.Closure
 public import Mathlib.Algebra.Group.Even
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Quadratic web weights and integral closure shifts
 
-The weight of a strand of label `a` at evaluation rank `N` is `a(N-a)`, computed
+The weight of a strand of label $`a` at evaluation rank $`N` is $`a(N-a)`, computed
 in integers even for labels above the rank. A trivalent vertex with small labels
-`a,b` contributes the correction `(a+b)(N-a-b)+ab`. The weight of an expression
+$`a,b` contributes the correction $`(a+b)(N-a-b)+ab`. The weight of an expression
 sums strand contributions and subtracts vertex corrections. Stacking subtracts
 the weight of the common boundary: its two incident segments become one, or
 close to a vertex-free circle, which contributes no interval edge.
@@ -26,7 +28,7 @@ calculations on raw expression trees; no foam evaluation or incidence
 interpretation is assumed.
 
 The edge and vertex formulas and the closure-shift convention follow
-L. J. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+L. J. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
 arXiv:2602.11120v1, Example 4.33.
 -/
 
@@ -69,7 +71,7 @@ open WebBoundary
 
 /-- The quadratic edge-minus-vertex weight of a natural-labelled expression.
 Stacking removes one common-boundary contribution. Vertex-free circles have weight zero.
-All subtractions are in integers, including those for labels larger than `N`. -/
+All subtractions are in integers, including those for labels larger than {lean}`N`. -/
 def quantumWeight (N : ℕ) : {s t : WebBoundary ℕ} → WebExpr ℕ s t → ℤ
   | _, _, .id s => s.quantumWeight N
   | _, _, .cup a _ | _, _, .cap a _ => (a : ℤ) * ((N : ℤ) - a)
@@ -92,7 +94,7 @@ variable (N : ℕ) {s t r : WebBoundary ℕ}
 @[simp] theorem quantumWeight_cap (a : ℕ) (b : Bool) :
     (cap a b).quantumWeight N = (a : ℤ) * ((N : ℤ) - a) := (rfl)
 
-/-- A merge has weight `a(N-a)+b(N-b)-ab`. -/
+/-- A merge has weight $`a(N-a)+b(N-b)-ab`. -/
 @[simp] theorem quantumWeight_merge {a b c : ℕ} (h : a + b = c) :
     (merge h).quantumWeight N =
       (a : ℤ) * ((N : ℤ) - a) + (b : ℤ) * ((N : ℤ) - b) - (a : ℤ) * b := by

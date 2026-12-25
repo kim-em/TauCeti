@@ -8,49 +8,58 @@ module
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
 public import TauCeti.KnotTheory.Grid.Stabilization.Map.Grading
 public import TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigrading of the simply blocked stabilization chain map
 
-Let `G` be a grid diagram of size `n` with an odd number of link components, let `s` and `i` be
-columns of `G`, and let `G' = G.stabilizeX s` be the stabilization splitting the `X`-marking of
-column `s`, with `j = s.castSucc.succAbove i` the column of `G'` carrying the old `O`-marking of
-column `i`. Both specialized chain modules `GC^_j(G')` and `GC^_i(G)` carry the integral
-`(O-Maslov, Alexander)` bigrading of `Grading/SimplyBlocked.lean`.
+Let $`G` be a grid diagram of size $`n` with an odd number of link components, let $`s` and $`i` be
+columns of $`G`, and let $`G' = \operatorname{stabilizeX}(G, s)` be the stabilization splitting the
+$`X`-marking of column $`s`, with $`j = \operatorname{succAbove}(\operatorname{castSucc}(s), i)` the
+column of $`G'` carrying the old $`O`-marking of column $`i`. Both specialized chain modules
+$`\widehat{GC}_j(G')` and $`\widehat{GC}_i(G)` carry the integral
+$`(\text{O-Maslov}, \text{Alexander})` bigrading of
+{module}`TauCeti.KnotTheory.Grid.Grading.SimplyBlocked`.
 
 This file shows that the specialized stabilization comparison
-`GridDiagram.simplyBlockedStabilizeXMap` has bidegree `(0, 0)` over every commutative ring. Every
-homogeneous chain of `GC^_j(G')` lifts to a chain of `GC⁻(G')` of the same bidegree
-(`mem_bigradedChainHatPiece_iff_exists`), the unblocked stabilization chain map preserves that
-bidegree (`stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece`), and specializing at `V_i = 0`
-descends back to the same homogeneous piece of `GC^_i(G)`
-(`simplyBlockedStabilizeXMap_simplyBlockedSpecialization`).
+{name (full := TauCeti.GridDiagram.simplyBlockedStabilizeXMap)}`GridDiagram.simplyBlockedStabilizeXMap`
+has bidegree $`(0, 0)` over every commutative ring. Every homogeneous chain of $`\widehat{GC}_j(G')`
+lifts to a chain of $`GC^-(G')` of the same bidegree
+({name (full := TauCeti.OddComponentGridDiagram.mem_bigradedChainHatPiece_iff_exists)}`mem_bigradedChainHatPiece_iff_exists`),
+the unblocked stabilization chain map preserves that bidegree
+({name (full := TauCeti.OddComponentGridDiagram.stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece)}`stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece`),
+and specializing at $`V_i = 0` descends back to the same homogeneous piece of $`\widehat{GC}_i(G)`
+({name (full := TauCeti.GridDiagram.simplyBlockedStabilizeXMap_simplyBlockedSpecialization)}`simplyBlockedStabilizeXMap_simplyBlockedSpecialization`).
 
-Restricting to each bidegree `g` gives an `R`-linear comparison between homogeneous chain pieces
-(`gradedSimplyBlockedStabilizeXChainMap`). Over a commutative ring of characteristic two, these
-piecewise maps intertwine the graded differentials and assemble at each Alexander degree `a` into a
-chain map `gradedSimplyBlockedStabilizeXMap` of Maslov-indexed complexes of `R`-modules. For a knot
-grid this is chain-level bigrading compatibility of the `X`-stabilization map on `GC^`.
+Restricting to each bidegree $`g` gives an $`R`-linear comparison between homogeneous chain pieces
+({forward (full := TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXChainMap)}`gradedSimplyBlockedStabilizeXChainMap`).
+Over a commutative ring of characteristic two, these piecewise maps intertwine the graded
+differentials and assemble at each Alexander degree $`a` into a chain map
+{forward (full := TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXMap)}`gradedSimplyBlockedStabilizeXMap`
+of Maslov-indexed complexes of $`R`-modules. For a knot grid this is chain-level bigrading
+compatibility of the $`X`-stabilization map on $`\widehat{GC}`.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXChainMap`: the restriction of the
-  specialized stabilization chain map to the homogeneous piece of bidegree `g`.
-* `TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXMap`: the induced chain map of
-  Maslov-graded complexes in Alexander degree `a`.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXChainMap`: the restriction
+  of the specialized stabilization chain map to the homogeneous piece of bidegree $`g`.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXMap`: the induced chain map
+  of Maslov-graded complexes in Alexander degree $`a`.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.simplyBlockedStabilizeXMap_mem_bigradedChainHatPiece`: the
-  specialized stabilization chain map preserves the `(O-Maslov, Alexander)` bigrading over any
-  commutative ring.
-* `TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXChainMap_differential`: in
+* {forward}`TauCeti.OddComponentGridDiagram.simplyBlockedStabilizeXMap_mem_bigradedChainHatPiece`:
+  the specialized stabilization chain map preserves the $`(\text{O-Maslov}, \text{Alexander})`
+  bigrading over any commutative ring.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedSimplyBlockedStabilizeXChainMap_differential`: in
   characteristic two, the homogeneous piece maps intertwine the graded differentials.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.2.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.2.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2
   (arXiv:math/0610559).
 -/
 
@@ -68,9 +77,10 @@ section CommRing
 
 variable (R : Type*) [CommRing R]
 
-/-- **The specialized stabilization chain map preserves the bigrading.** Blocking the transported
-old `O`-marking `j = s.castSucc.succAbove i` in `G.stabilizeX s` and column `i` in `G`, the
-stabilization chain map carries every chain of bidegree `g` to a chain of bidegree `g`. -/
+/-- *The specialized stabilization chain map preserves the bigrading.* Blocking the transported old
+$`O`-marking $`j = \operatorname{succAbove}(\operatorname{castSucc}(s), i)` in
+{lean}`G.stabilizeX s` and column {lean}`i` in {lean}`G`, the stabilization chain map carries every
+chain of bidegree {lean}`g` to a chain of bidegree {lean}`g`. -/
 theorem simplyBlockedStabilizeXMap_mem_bigradedChainHatPiece {g : ℤ × ℤ}
     {c : GridChainHat R (n + 1) j}
     (hc : c ∈ (G.stabilizeX s).bigradedChainHatPiece R j g) :
@@ -81,8 +91,8 @@ theorem simplyBlockedStabilizeXMap_mem_bigradedChainHatPiece {g : ℤ × ℤ}
   exact G.simplyBlockedSpecialization_mem_bigradedChainHatPiece i
     (G.stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece s R hb)
 
-/-- The specialized stabilization chain map restricted to the homogeneous piece of bidegree `g`, as
-a linear map over the ground ring `R`. -/
+/-- The specialized stabilization chain map restricted to the homogeneous piece of bidegree
+{lean}`g`, as a linear map over the ground ring {lean}`R`. -/
 noncomputable def gradedSimplyBlockedStabilizeXChainMap (g : ℤ × ℤ) :
     (G.stabilizeX s).bigradedChainHatPiece R j g →ₗ[R] G.bigradedChainHatPiece R i g where
   toFun c := ⟨G.val.simplyBlockedStabilizeXMap s i R c,
@@ -96,8 +106,8 @@ noncomputable def gradedSimplyBlockedStabilizeXChainMap (g : ℤ × ℤ) :
     rw [GridDiagram.simplyBlockedStabilizeXRingHom_C] at h
     simpa only [← MvPolynomial.algebraMap_eq, algebraMap_smul] using h
 
-/-- Inclusion of homogeneous pieces intertwines `gradedSimplyBlockedStabilizeXChainMap` with
-`GridDiagram.simplyBlockedStabilizeXMap`. -/
+/-- Inclusion of homogeneous pieces intertwines {name}`gradedSimplyBlockedStabilizeXChainMap` with
+{name}`GridDiagram.simplyBlockedStabilizeXMap`. -/
 @[simp]
 theorem coe_gradedSimplyBlockedStabilizeXChainMap (g : ℤ × ℤ)
     (c : (G.stabilizeX s).bigradedChainHatPiece R j g) :
@@ -105,8 +115,8 @@ theorem coe_gradedSimplyBlockedStabilizeXChainMap (g : ℤ × ℤ)
       G.val.simplyBlockedStabilizeXMap s i R c :=
   (rfl)
 
-/-- On homogeneous chains specialized from `GC⁻`, `gradedSimplyBlockedStabilizeXChainMap` agrees
-with specializing the unblocked stabilization chain map. -/
+/-- On homogeneous chains specialized from $`GC^-`, {name}`gradedSimplyBlockedStabilizeXChainMap`
+agrees with specializing the unblocked stabilization chain map. -/
 theorem gradedSimplyBlockedStabilizeXChainMap_gradedSimplyBlockedSpecialization (g : ℤ × ℤ)
     (c : (G.stabilizeX s).bigradedChainMinusPiece R g) :
     G.gradedSimplyBlockedStabilizeXChainMap s i R g
@@ -139,8 +149,8 @@ theorem gradedSimplyBlockedStabilizeXChainMap_differential (a m : ℤ)
     coe_gradedSimplyBlockedDifferential, coe_gradedSimplyBlockedStabilizeXChainMap]
   exact G.val.simplyBlockedStabilizeXMap_simplyBlockedDifferential s i R c.val
 
-/-- The specialized `X`-stabilization comparison as a chain map of Maslov-indexed complexes of
-`R`-modules in Alexander degree `a`. -/
+/-- The specialized {name}`X`-stabilization comparison as a chain map of Maslov-indexed complexes of
+{lean}`R`-modules in Alexander degree {lean}`a`. -/
 noncomputable def gradedSimplyBlockedStabilizeXMap (a : ℤ) :
     (G.stabilizeX s).gradedSimplyBlockedComplex R j a ⟶
       G.gradedSimplyBlockedComplex R i a :=
@@ -160,9 +170,9 @@ noncomputable def gradedSimplyBlockedStabilizeXMap (a : ℤ) :
       intro c
       exact (G.gradedSimplyBlockedStabilizeXChainMap_differential s i R a m c).symm)
 
-/-- The degree-`m` component of `gradedSimplyBlockedStabilizeXMap` is the homogeneous piece map
-`gradedSimplyBlockedStabilizeXChainMap` in bidegree `(m, a)`, up to the object identifications of
-the graded complexes. -/
+/-- The degree-{lean}`m` component of {name}`gradedSimplyBlockedStabilizeXMap` is the homogeneous
+piece map {name}`gradedSimplyBlockedStabilizeXChainMap` in bidegree $`(m, a)`, up to the object
+identifications of the graded complexes. -/
 @[simp]
 theorem gradedSimplyBlockedStabilizeXMap_f (a m : ℤ) :
     (G.gradedSimplyBlockedStabilizeXMap s i R a).f m =

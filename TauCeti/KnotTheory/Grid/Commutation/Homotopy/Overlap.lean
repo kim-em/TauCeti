@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Disjoint
 public import TauCeti.KnotTheory.Grid.Differential.Square.SideOverlap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlap orientations in the grid-commutation homotopy equation
@@ -24,18 +27,18 @@ pentagons.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_hexagonRectangle_overlap_eq_sameSide_add_mixedSide` and
-  `TauCeti.GridDiagram.sum_rectangleHexagon_overlap_eq_sameSide_add_mixedSide` split the two
-  off-diagonal overlap sums by orientation.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_oriented_overlap`
+* {forward}`TauCeti.GridDiagram.sum_hexagonRectangle_overlap_eq_sameSide_add_mixedSide` and
+  {forward}`TauCeti.GridDiagram.sum_rectangleHexagon_overlap_eq_sameSide_add_mixedSide` split the
+  two off-diagonal overlap sums by orientation.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_oriented_overlap`
   separates the homotopy equation into its diagonal and oriented off-diagonal coefficient
   identities.
 
 ## References
 
 This is the case division in the hexagon--rectangle juxtaposition argument of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

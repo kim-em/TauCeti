@@ -9,11 +9,14 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Recut
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Recut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-side commutation pentagon pairs
 
-Let `C` be a column commutation and consider a pentagon for `C` followed by a pentagon for the
+Let $`C` be a column commutation and consider a pentagon for $`C` followed by a pentagon for the
 reverse commutation. When the two pentagons turn on opposite sides of the replaced grid line,
 their underlying rectangles automatically share that line: it is terminal for the first and
 initial for the second, or initial for the first and terminal for the second. Away from the
@@ -33,17 +36,18 @@ unpaired, and it is the only counted composite with these two rectangles.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.recutTerminalInitialPentagonPair`: the recut of a terminal-side
+* {forward}`TauCeti.GridDiagram.recutTerminalInitialPentagonPair`: the recut of a terminal-side
   pentagon followed by an initial-side pentagon for the reverse commutation.
-* `TauCeti.GridDiagram.recutInitialTerminalPentagonPair`: the recut in the opposite turn-side
-  order.
+* {forward}`TauCeti.GridDiagram.recutInitialTerminalPentagonPair`: the recut in the opposite
+  turn-side order.
 
 ## Main results
 
-* `TauCeti.GridDiagram.existsUnique_unpairedHexagonComposite_of_terminalInitialPentagonPair` and
-  `TauCeti.GridDiagram.existsUnique_unpairedHexagonComposite_of_initialTerminalPentagonPair`: a
-  counted off-diagonal mixed-side pentagon pair has the same underlying rectangle decomposition
-  as exactly one unpaired hexagon composite, and their weights agree.
+* {forward}`TauCeti.GridDiagram.existsUnique_unpairedHexagonComposite_of_terminalInitialPentagonPair`
+  and
+  {forward}`TauCeti.GridDiagram.existsUnique_unpairedHexagonComposite_of_initialTerminalPentagonPair`:
+  a counted off-diagonal mixed-side pentagon pair has the same underlying rectangle decomposition as
+  exactly one unpaired hexagon composite, and their weights agree.
 
 ## References
 
@@ -207,9 +211,9 @@ theorem isRecutOfLeftEqRight_recutInitialTerminalPentagonPair {x y z : GridState
 
 /-! ### Square bookkeeping for the matching composites -/
 
-/-- The squares covered by a reverse pentagon read in `G`, given the squares `S` it covers and
-those `T` of its rectangle: away from the two commuted columns they are the squares of `T`, and in
-those columns exchanging the columns exchanges the squares of `S`. -/
+/-- The squares covered by a reverse pentagon read in {lean}`G`, given the squares {lean}`S` it
+covers and those {lean}`T` of its rectangle: away from the two commuted columns they are the squares
+of {lean}`T`, and in those columns exchanging the columns exchanges the squares of {lean}`S`. -/
 private theorem map_swapColumns_reverse_squares {S T : Finset (Fin n × Fin n)} {Qb Qt : Fin n}
     (hST : ∀ {p : Fin n × Fin n}, p.1 ≠ C.reverse.column → p.1 ≠ finRotate n C.reverse.column →
       (p ∈ S ↔ p ∈ T))
@@ -230,9 +234,9 @@ private theorem map_swapColumns_reverse_squares {S T : Finset (Fin n × Fin n)} 
 
 variable (R : Type*) [CommSemiring R]
 
-/-- Two pairs of finite sets of squares carry the same total `O`-weight when, away from the two
-commuted columns, the first sets agree and the second sets agree, and, in those two columns, each
-pair covers the `O`-marking at most once and the two pairs cover the same ones. -/
+/-- Two pairs of finite sets of squares carry the same total {name}`O`-weight when, away from the
+two commuted columns, the first sets agree and the second sets agree, and, in those two columns,
+each pair covers the {name}`O`-marking at most once and the two pairs cover the same ones. -/
 private theorem prod_mul_prod_eq_of_markings (A B E F : Finset (Fin n × Fin n))
     (hA : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ A ↔ p ∈ E))
     (hB : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ B ↔ p ∈ F))
@@ -270,8 +274,8 @@ private theorem prod_mul_prod_eq_of_markings (A B E F : Finset (Fin n × Fin n))
   congr 1 <;> apply hfilter <;> intro c <;> simp only [Finset.mem_union, Finset.mem_inter]
   exacts [(key c).1, (key c).2]
 
-/-- Two sets of squares carry no `X`-marking when two other sets carrying none cover the same
-squares as them away from the two commuted columns, and cover every `X`-marking of those two
+/-- Two sets of squares carry no {name}`X`-marking when two other sets carrying none cover the same
+squares as them away from the two commuted columns, and cover every {name}`X`-marking of those two
 columns that they cover. -/
 private theorem disjoint_XSet_of_markings (A B E F : Finset (Fin n × Fin n))
     (hA : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ A ↔ p ∈ E))
@@ -296,10 +300,10 @@ private theorem disjoint_XSet_of_markings (A B E F : Finset (Fin n × Fin n))
   exact ⟨Finset.disjoint_right.mpr fun _ hX hp => hmem _ hX (Or.inl hp),
     Finset.disjoint_right.mpr fun _ hX hp => hmem _ hX (Or.inr hp)⟩
 
-/-- The two pieces of a composite carry no `X`-marking and have the total `O`-weight of a pentagon
-pair, when the pieces cover the same squares as the pentagons away from the two commuted columns,
-and the markings of those columns, which lie in the two bigons, are covered at most once and
-equally often by the pieces and by the pentagons. -/
+/-- The two pieces of a composite carry no {name}`X`-marking and have the total {name}`O`-weight of
+a pentagon pair, when the pieces cover the same squares as the pentagons away from the two commuted
+columns, and the markings of those columns, which lie in the two bigons, are covered at most once
+and equally often by the pieces and by the pentagons. -/
 private theorem disjoint_XSet_and_prod_eq_of_markings (A B E F : Finset (Fin n × Fin n))
     (hA : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ A ↔ p ∈ E))
     (hB : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ B ↔ p ∈ F))
@@ -320,8 +324,9 @@ private theorem disjoint_XSet_and_prod_eq_of_markings (A B E F : Finset (Fin n �
       (fun c hc h => (hcol G.X C.X_column_below C.X_next_above c hc).1.mpr h) hAX hBX).2,
     G.prod_mul_prod_eq_of_markings C R A B E F hA hB (hcol G.O C.O_column_below C.O_next_above)⟩
 
-/-- An empty commutation hexagon followed by an empty rectangle, neither covering an `X`-marking,
-is a counted composite whose weight is the product of the `O`-weights of their squares. -/
+/-- An empty commutation hexagon followed by an empty rectangle, neither covering an
+{name}`X`-marking, is a counted composite whose weight is the product of the {name}`O`-weights of
+their squares. -/
 private theorem inl_mem_hexagonCompositeDecompositions_and_weight {x y z : GridState n}
     (H : GridCommutationHexagonBetween a C.turnRow C.oppositeTurnRow x y)
     (S : GridRectangleBetween y z) (hH : H.toGridRectangleBetween.IsEmpty) (hS : S.IsEmpty)
@@ -342,8 +347,9 @@ private theorem inl_mem_hexagonCompositeDecompositions_and_weight {x y z : GridS
     by rw [G.hexagonCompositeWeight_inl, G.hexagonRectangleWeight_def,
       G.OMonomial_eq_prod_coveredSquares, G.commutationHexagonWeight_eq_prod_coveredSquares]⟩
 
-/-- An empty rectangle followed by an empty commutation hexagon, neither covering an `X`-marking,
-is a counted composite whose weight is the product of the `O`-weights of their squares. -/
+/-- An empty rectangle followed by an empty commutation hexagon, neither covering an
+{name}`X`-marking, is a counted composite whose weight is the product of the {name}`O`-weights of
+their squares. -/
 private theorem inr_mem_hexagonCompositeDecompositions_and_weight {x y z : GridState n}
     (S : GridRectangleBetween x y)
     (H : GridCommutationHexagonBetween a C.turnRow C.oppositeTurnRow y z) (hS : S.IsEmpty)
@@ -367,9 +373,9 @@ private theorem inr_mem_hexagonCompositeDecompositions_and_weight {x y z : GridS
 
 /-! ### Cyclic order of the turns and the markings -/
 
-/-- Marking rows for a terminal--initial pair whose reverse turn lies above the forward one: a
-row `r` of the bigon below the forward turn is covered once by the two pentagons exactly when it
-lies in the rows of the first one, and a row `r'` of the bigon above it is not covered. -/
+/-- Marking rows for a terminal--initial pair whose reverse turn lies above the forward one: a row
+{lean}`r` of the bigon below the forward turn is covered once by the two pentagons exactly when it
+lies in the rows of the first one, and a row {lean}`r'` of the bigon above it is not covered. -/
 private theorem terminalInitial_marking_rows_of_lt {B Pt Qt s s' r r' : Fin n}
     (hs : s ∈ Grid.cIco B Pt) (hs' : s' ∈ Grid.cIco B Qt)
     (hturn : s ∈ Grid.cIco B Qt ∧ s' ∈ Grid.cIoo s Qt)
@@ -381,9 +387,9 @@ private theorem terminalInitial_marking_rows_of_lt {B Pt Qt s s' r r' : Fin n}
   simp only [Grid.mem_cIco, Grid.mem_cIoo, Finset.mem_insert, ne_eq, ← Fin.val_inj] at *
   split_ifs at * <;> omega
 
-/-- Marking rows for a terminal--initial pair whose forward turn lies above the reverse one: a
-row `r` of the bigon below the forward turn is not covered, and a row `r'` of the bigon above it
-is covered once by the two pentagons exactly when it lies in the rows of the second one. -/
+/-- Marking rows for a terminal--initial pair whose forward turn lies above the reverse one: a row
+{lean}`r` of the bigon below the forward turn is not covered, and a row {lean}`r'` of the bigon
+above it is covered once by the two pentagons exactly when it lies in the rows of the second one. -/
 private theorem terminalInitial_marking_rows_of_gt {B Pt Qt s s' r r' : Fin n}
     (hs : s ∈ Grid.cIco B Pt) (hs' : s' ∈ Grid.cIco B Qt)
     (hturn : s' ∈ Grid.cIco B Pt ∧ s ∈ Grid.cIoo s' Pt)
@@ -395,9 +401,9 @@ private theorem terminalInitial_marking_rows_of_gt {B Pt Qt s s' r r' : Fin n}
   simp only [Grid.mem_cIco, Grid.mem_cIoo, Finset.mem_insert, ne_eq, ← Fin.val_inj] at *
   split_ifs at * <;> omega
 
-/-- Marking rows for an initial--terminal pair whose reverse turn lies above the forward one: a
-row `r` of the bigon below the forward turn is covered once by the two pentagons exactly when it
-lies in the rows of the second one, and a row `r'` of the bigon above it is not covered. -/
+/-- Marking rows for an initial--terminal pair whose reverse turn lies above the forward one: a row
+{lean}`r` of the bigon below the forward turn is covered once by the two pentagons exactly when it
+lies in the rows of the second one, and a row {lean}`r'` of the bigon above it is not covered. -/
 private theorem initialTerminal_marking_rows_of_lt {Pb Qb T s s' r r' : Fin n}
     (hs : s ∈ Grid.cIco Pb T) (hs' : s' ∈ Grid.cIco Qb T) (hturn : s' ∈ Grid.cIoo s T)
     (hr : r ∈ insert s (Grid.cIco s' s)) (hr' : r' ∈ insert s' (Grid.cIco s s')) :
@@ -407,9 +413,9 @@ private theorem initialTerminal_marking_rows_of_lt {Pb Qb T s s' r r' : Fin n}
   simp only [Grid.mem_cIco, Grid.mem_cIoo, Finset.mem_insert, ne_eq, ← Fin.val_inj] at *
   split_ifs at * <;> omega
 
-/-- Marking rows for an initial--terminal pair whose forward turn lies above the reverse one: a
-row `r` of the bigon below the forward turn is not covered, and a row `r'` of the bigon above it
-is covered once by the two pentagons exactly when it lies in the rows of the first one. -/
+/-- Marking rows for an initial--terminal pair whose forward turn lies above the reverse one: a row
+{lean}`r` of the bigon below the forward turn is not covered, and a row {lean}`r'` of the bigon
+above it is covered once by the two pentagons exactly when it lies in the rows of the first one. -/
 private theorem initialTerminal_marking_rows_of_gt {Pb Qb T s s' r r' : Fin n}
     (hs : s ∈ Grid.cIco Pb T) (hs' : s' ∈ Grid.cIco Qb T) (hturn : s ∈ Grid.cIoo s' T)
     (hr : r ∈ insert s (Grid.cIco s' s)) (hr' : r' ∈ insert s' (Grid.cIco s s')) :
@@ -440,8 +446,8 @@ private theorem terminalInitial_oppositeTurnRow_mem_cIco :
   have hbottom := G.terminalInitial_bottom_eq C P Q
   simpa only [C.reverse_turnRow, hbottom] using Q.turn_mem_cIco_bottom_top
 
-/-- The weight of a terminal--initial pentagon pair is the product of the `O`-weights of the
-squares of the forward pentagon and of the reverse pentagon read in `G`. -/
+/-- The weight of a terminal--initial pentagon pair is the product of the {name}`O`-weights of the
+squares of the forward pentagon and of the reverse pentagon read in {lean}`G`. -/
 private theorem pentagonPairWeight_terminalInitial :
     G.pentagonPairWeight C C.reverse R ⟨y, .inl P, .inr Q⟩ =
       (∏ p ∈ P.coveredSquares,
@@ -571,8 +577,8 @@ private theorem initialTerminal_oppositeTurnRow_mem_cIco :
       (G.initialTerminalPentagonPair_left_eq_right C P Q)
   simpa only [C.reverse_turnRow, htop] using Q.turn_mem_cIco_bottom_top
 
-/-- The weight of an initial--terminal pentagon pair is the product of the `O`-weights of the
-squares of the forward pentagon and of the reverse pentagon read in `G`. -/
+/-- The weight of an initial--terminal pentagon pair is the product of the {name}`O`-weights of the
+squares of the forward pentagon and of the reverse pentagon read in {lean}`G`. -/
 private theorem pentagonPairWeight_initialTerminal :
     G.pentagonPairWeight C C.reverse R ⟨y, .inr P, .inl Q⟩ =
       (∏ p ∈ P.coveredSquares,

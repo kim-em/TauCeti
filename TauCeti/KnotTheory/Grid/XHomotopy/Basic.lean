@@ -8,55 +8,63 @@ module
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Tactic.Linarith
 public import TauCeti.KnotTheory.Grid.Differential.Square.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `X`-marking homotopy on the unblocked grid complex
+# The $`X`-marking homotopy on the unblocked grid complex
 
-Fix the `X`-marking `X_k` of column `k` of a grid diagram. The map `H_k` on the unblocked grid
-complex `GC⁻` counts the empty rectangles whose covered squares carry exactly one `X`-marking,
-namely `X_k`, each weighted by the monomial `V^{O(r)}` of its covered `O`-markings, exactly as the
-unblocked differential `∂⁻` weights the empty rectangles that carry no `X`-marking.
+Fix the $`X`-marking $`X_k` of column $`k` of a grid diagram. The map $`H_k` on the unblocked grid
+complex $`GC^-` counts the empty rectangles whose covered squares carry exactly one $`X`-marking,
+namely $`X_k`, each weighted by the monomial $`V^{O(r)}` of its covered $`O`-markings, exactly as
+the unblocked differential $`\partial^-` weights the empty rectangles that carry no $`X`-marking.
 
-The anticommutator `∂⁻ ∘ H_k + H_k ∘ ∂⁻` is a sum over two-step decompositions: pairs of empty
-rectangles one of which is counted by `∂⁻` and the other by `H_k`. When the two rectangles cover
-disjoint squares this is the condition that together they cover exactly one `X`-marking, `X_k`
-(`mem_XHomotopyDecompositions_iff_of_disjoint`). Both pairings of the proof that `∂⁻` squares to
-zero preserve this condition: reordering rectangles with disjoint side columns exchanges the two
-rectangles, and recutting rectangles with one common side column repartitions the same covered
-squares. So, exactly as for `∂⁻ ∘ ∂⁻`, the off-diagonal entries of the anticommutator cancel in
-pairs in characteristic two (`sum_XHomotopyDecompositions_eq_zero`). The diagonal entries, where the
-two rectangles form a thin annulus through `X_k`, are computed in
-`TauCeti.KnotTheory.Grid.XHomotopy.Annulus`.
+The anticommutator $`\partial^- \circ H_k + H_k \circ \partial^-` is a sum over two-step
+decompositions: pairs of empty rectangles one of which is counted by $`\partial^-` and the other by
+$`H_k`. When the two rectangles cover disjoint squares this is the condition that together they
+cover exactly one $`X`-marking, $`X_k`
+({forward (full := TauCeti.GridDiagram.mem_XHomotopyDecompositions_iff_of_disjoint)}`mem_XHomotopyDecompositions_iff_of_disjoint`).
+Both pairings of the proof that $`\partial^-` squares to zero preserve this condition: reordering
+rectangles with disjoint side columns exchanges the two rectangles, and recutting rectangles with
+one common side column repartitions the same covered squares. So, exactly as for
+$`\partial^- \circ \partial^-`, the off-diagonal entries of the anticommutator cancel in pairs in
+characteristic two
+({forward (full := TauCeti.GridDiagram.sum_XHomotopyDecompositions_eq_zero)}`sum_XHomotopyDecompositions_eq_zero`).
+The diagonal entries, where the two rectangles form a thin annulus through $`X_k`, are computed in
+{module -checked}`TauCeti.KnotTheory.Grid.XHomotopy.Annulus`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.XHomotopyRectangles`: the empty rectangles whose only covered `X`-marking
-  is `X_k`.
-* `TauCeti.GridDiagram.XHomotopyCoefficient`: the matrix coefficients of `H_k`.
-* `TauCeti.GridDiagram.XHomotopy`: the map `H_k`, linear over the polynomial ring.
-* `TauCeti.GridDiagram.XHomotopyDecompositions`: the two-step decompositions counted by
-  `∂⁻ ∘ H_k + H_k ∘ ∂⁻`.
+* {forward}`TauCeti.GridDiagram.XHomotopyRectangles`: the empty rectangles whose only covered
+  $`X`-marking is $`X_k`.
+* {forward}`TauCeti.GridDiagram.XHomotopyCoefficient`: the matrix coefficients of $`H_k`.
+* {forward}`TauCeti.GridDiagram.XHomotopy`: the map $`H_k`, linear over the polynomial ring.
+* {forward}`TauCeti.GridDiagram.XHomotopyDecompositions`: the two-step decompositions counted by
+  $`\partial^- \circ H_k + H_k \circ \partial^-`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.left_eq_of_mem_XHomotopyRectangles_X`: a rectangle counted by `H_k` from
-  the `X`-marking state has initial side `k`.
-* `TauCeti.GridDiagram.sum_XHomotopyDecompositions`: the matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻`
-  are the weighted sums over `XHomotopyDecompositions`.
-* `TauCeti.GridDiagram.mem_XHomotopyDecompositions_iff_of_disjoint`: for rectangles covering
-  disjoint squares, membership says that their union carries the single `X`-marking `X_k`.
-* `TauCeti.GridDiagram.sum_XHomotopyDecompositions_eq_zero`: in characteristic two the
-  off-diagonal entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻` vanish.
-* `TauCeti.GridDiagram.constantCoeff_XHomotopyCoefficient`: setting every variable to zero, a
-  matrix coefficient of `H_k` counts the empty rectangles whose only marking is `X_k`.
-* `TauCeti.GridDiagram.alexander_sub_card_OColumns_eq_alexander_sub_one`: `H_k` lowers the
+* {forward}`TauCeti.GridDiagram.left_eq_of_mem_XHomotopyRectangles_X`: a rectangle counted by $`H_k`
+  from the $`X`-marking state has initial side $`k`.
+* {forward}`TauCeti.GridDiagram.sum_XHomotopyDecompositions`: the matrix entries of
+  $`\partial^- \circ H_k + H_k \circ \partial^-` are the weighted sums over
+  {forward (full := TauCeti.GridDiagram.XHomotopyDecompositions)}`XHomotopyDecompositions`.
+* {forward}`TauCeti.GridDiagram.mem_XHomotopyDecompositions_iff_of_disjoint`: for rectangles
+  covering disjoint squares, membership says that their union carries the single $`X`-marking
+  $`X_k`.
+* {forward}`TauCeti.GridDiagram.sum_XHomotopyDecompositions_eq_zero`: in characteristic two the
+  off-diagonal entries of $`\partial^- \circ H_k + H_k \circ \partial^-` vanish.
+* {forward}`TauCeti.GridDiagram.constantCoeff_XHomotopyCoefficient`: setting every variable to zero,
+  a matrix coefficient of $`H_k` counts the empty rectangles whose only marking is $`X_k`.
+* {forward}`TauCeti.GridDiagram.alexander_sub_card_OColumns_eq_alexander_sub_one`: $`H_k` lowers the
   Alexander grading by one.
-* `TauCeti.GridDiagram.exists_mem_XHomotopyRectangles_of_mem_support_XHomotopyCoefficient`: every
-  monomial of a matrix coefficient of `H_k` is the weight of a contributing rectangle.
+* {forward}`TauCeti.GridDiagram.exists_mem_XHomotopyRectangles_of_mem_support_XHomotopyCoefficient`:
+  every monomial of a matrix coefficient of $`H_k` is the weight of a contributing rectangle.
 
 ## References
 
-The homotopy `H_{X_k}` and the juxtaposition argument follow Ozsváth--Stipsicz--Szabó, *Grid
+The homotopy $`H_{X_k}` and the juxtaposition argument follow Ozsváth--Stipsicz--Szabó, *Grid
 Homology for Knots and Links*, Chapter 4.6.
 -/
 
@@ -70,18 +78,18 @@ open GridRectangleDecomposition GridTwoStepDecomposition
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-! ### Rectangles through a single `X`-marking -/
+/-! ### Rectangles through a single {name}`X`-marking -/
 
-/-- The rectangles counted by the `X`-marking homotopy `H_k` from `x` to `y`: the empty
-rectangles whose covered squares carry exactly one `X`-marking, the marking `X_k` of column
-`k`. -/
+/-- The rectangles counted by the {name}`X`-marking homotopy $`H_k` from {lean}`x` to {lean}`y`: the
+empty rectangles whose covered squares carry exactly one {name}`X`-marking, the marking $`X_k` of
+column {lean}`k`. -/
 noncomputable def XHomotopyRectangles (k : Fin n) (x y : GridState n) :
     Finset (GridRectangleBetween x y) :=
   (GridRectangleBetween.emptyRectangles x y).filter fun r =>
     r.toGridRectangle.coveredSquares ∩ G.XSet = {(k, G.X k)}
 
-/-- Membership in `XHomotopyRectangles` is emptiness together with covering `X_k` as the only
-`X`-marking. -/
+/-- Membership in {name}`XHomotopyRectangles` is emptiness together with covering $`X_k` as the only
+{name}`X`-marking. -/
 @[simp]
 theorem mem_XHomotopyRectangles (k : Fin n) {x y : GridState n}
     (r : GridRectangleBetween x y) :
@@ -89,9 +97,9 @@ theorem mem_XHomotopyRectangles (k : Fin n) {x y : GridState n}
       r.IsEmpty ∧ r.toGridRectangle.coveredSquares ∩ G.XSet = {(k, G.X k)} := by
   simp [XHomotopyRectangles]
 
-/-- A rectangle counted by the `X`-marking homotopy of column `k` from the `X`-marking state has
-initial side `k`: its initial lower corner is the lower-left corner of the `X`-marked square of
-its initial side column, so it covers that marking. -/
+/-- A rectangle counted by the {name}`X`-marking homotopy of column {lean}`k` from the
+{name}`X`-marking state has initial side {lean}`k`: its initial lower corner is the lower-left
+corner of the {name}`X`-marked square of its initial side column, so it covers that marking. -/
 theorem left_eq_of_mem_XHomotopyRectangles_X {k : Fin n} {y : GridState n}
     {r : GridRectangleBetween G.X y} (hr : r ∈ G.XHomotopyRectangles k G.X y) : r.left = k := by
   have hmem : (r.left, r.bottom) ∈ r.toGridRectangle.coveredSquares ∩ G.XSet :=
@@ -100,13 +108,13 @@ theorem left_eq_of_mem_XHomotopyRectangles_X {k : Fin n} {y : GridState n}
   rw [((G.mem_XHomotopyRectangles k r).mp hr).2, Finset.mem_singleton, Prod.mk.injEq] at hmem
   exact hmem.1
 
-/-- The rectangles counted by `H_k` are empty rectangles. -/
+/-- The rectangles counted by $`H_k` are empty rectangles. -/
 theorem XHomotopyRectangles_subset_emptyRectangles (k : Fin n) (x y : GridState n) :
     G.XHomotopyRectangles k x y ⊆ GridRectangleBetween.emptyRectangles x y := fun r hr =>
   (GridRectangleBetween.mem_emptyRectangles r).mpr ((G.mem_XHomotopyRectangles k r).mp hr).1
 
 /-- No rectangle is counted both by the unblocked differential, which forbids every
-`X`-marking, and by `H_k`, which requires the marking `X_k`. -/
+{name}`X`-marking, and by $`H_k`, which requires the marking $`X_k`. -/
 theorem disjoint_unblockedRectangles_XHomotopyRectangles (k : Fin n) (x y : GridState n) :
     Disjoint (G.unblockedRectangles x y) (G.XHomotopyRectangles k x y) := by
   rw [Finset.disjoint_left]
@@ -116,9 +124,9 @@ theorem disjoint_unblockedRectangles_XHomotopyRectangles (k : Fin n) (x y : Grid
   rw [Finset.disjoint_iff_inter_eq_empty, h₂] at h₁
   exact (Finset.singleton_nonempty _).ne_empty h₁
 
-/-- A rectangle counted by `H_k` lowers the Alexander grading by one, once its weight `V^{O(r)}`
-is charged `-1` per variable, since it covers the single `X`-marking `X_k`: the term
-`V^{O(r)} · y` of `H_k x` has Alexander grading `A(x) - 1`. -/
+/-- A rectangle counted by $`H_k` lowers the Alexander grading by one, once its weight $`V^{O(r)}`
+is charged $`-1` per variable, since it covers the single {name}`X`-marking $`X_k`: the term
+$`V^{O(r)} \cdot y` of $`H_k x` has Alexander grading $`A(x) - 1`. -/
 theorem alexander_sub_card_OColumns_eq_alexander_sub_one {k : Fin n} {x y : GridState n}
     {r : GridRectangleBetween x y} (hr : r ∈ G.XHomotopyRectangles k x y) :
     G.alexander y - ((G.OColumns r.toGridRectangle).card : ℚ) = G.alexander x - 1 := by
@@ -132,19 +140,20 @@ theorem alexander_sub_card_OColumns_eq_alexander_sub_one {k : Fin n} {x y : Grid
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The matrix coefficient of `H_k` from `x` to `y`: the sum of the weights `V^{O(r)}` of the
-empty rectangles from `x` to `y` whose only covered `X`-marking is `X_k`. -/
+/-- The matrix coefficient of $`H_k` from {lean}`x` to {lean}`y`: the sum of the weights $`V^{O(r)}`
+of the empty rectangles from {lean}`x` to {lean}`y` whose only covered {name}`X`-marking is $`X_k`.
+-/
 noncomputable def XHomotopyCoefficient (k : Fin n) (x y : GridState n) :
     MvPolynomial (Fin n) R :=
   ∑ r ∈ G.XHomotopyRectangles k x y, G.OMonomial R r.toGridRectangle
 
-/-- The matrix coefficient of `H_k` is the sum of the weights of its contributing rectangles. -/
+/-- The matrix coefficient of $`H_k` is the sum of the weights of its contributing rectangles. -/
 theorem XHomotopyCoefficient_def (k : Fin n) (x y : GridState n) :
     G.XHomotopyCoefficient R k x y =
       ∑ r ∈ G.XHomotopyRectangles k x y, G.OMonomial R r.toGridRectangle := by
   rw [XHomotopyCoefficient]
 
-/-- Every monomial of a matrix coefficient of `H_k` is the weight `V^{O(r)}` of a contributing
+/-- Every monomial of a matrix coefficient of $`H_k` is the weight $`V^{O(r)}` of a contributing
 rectangle. -/
 theorem exists_mem_XHomotopyRectangles_of_mem_support_XHomotopyCoefficient {k : Fin n}
     {x y : GridState n} {d : Fin n →₀ ℕ} (hd : d ∈ (G.XHomotopyCoefficient R k x y).support) :
@@ -153,9 +162,9 @@ theorem exists_mem_XHomotopyRectangles_of_mem_support_XHomotopyCoefficient {k : 
   rw [XHomotopyCoefficient_def] at hd
   exact G.exists_mem_of_mem_support_sum_OMonomial R hd
 
-/-- The constant term of a matrix coefficient of `H_k` counts the contributing rectangles that
-carry no `O`-marking either: setting every variable to zero leaves the count of the empty
-rectangles whose only marking is `X_k`. -/
+/-- The constant term of a matrix coefficient of $`H_k` counts the contributing rectangles that
+carry no {name}`O`-marking either: setting every variable to zero leaves the count of the empty
+rectangles whose only marking is $`X_k`. -/
 @[simp]
 theorem constantCoeff_XHomotopyCoefficient (k : Fin n) (x y : GridState n) :
     MvPolynomial.constantCoeff (G.XHomotopyCoefficient R k x y) =
@@ -163,25 +172,25 @@ theorem constantCoeff_XHomotopyCoefficient (k : Fin n) (x y : GridState n) :
         G.OColumns r.toGridRectangle = ∅).card : R) := by
   rw [XHomotopyCoefficient, constantCoeff_sum_OMonomial]
 
-/-- The `X`-marking homotopy `H_k` on the unblocked grid complex `GC⁻`, linear over the
-polynomial ring: a generator `x` is sent to the sum of the generators `y` weighted by
-`XHomotopyCoefficient R k x y`. -/
+/-- The {name}`X`-marking homotopy $`H_k` on the unblocked grid complex $`GC^-`, linear over the
+polynomial ring: a generator $`x` is sent to the sum of the generators $`y` weighted by
+{lean}`fun x y => G.XHomotopyCoefficient R k x y` at $`x` and $`y`. -/
 noncomputable def XHomotopy (k : Fin n) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   GridChain.matrixMap R (G.XHomotopyCoefficient R k)
 
-/-- The matrix coefficients of the `X`-marking homotopy. -/
+/-- The matrix coefficients of the {name}`X`-marking homotopy. -/
 theorem XHomotopy_single_apply (k : Fin n) (x y : GridState n) :
     G.XHomotopy R k (Finsupp.single x 1) y = G.XHomotopyCoefficient R k x y := by
   rw [XHomotopy, GridChain.matrixMap_single_apply, one_mul]
 
-/-- The `X`-marking homotopy sends a generator to its row of matrix coefficients. -/
+/-- The {name}`X`-marking homotopy sends a generator to its row of matrix coefficients. -/
 theorem XHomotopy_single (k : Fin n) (x : GridState n) :
     G.XHomotopy R k (Finsupp.single x 1) =
       Finsupp.equivFunOnFinite.symm fun y => G.XHomotopyCoefficient R k x y :=
   Finsupp.ext fun y => by rw [XHomotopy_single_apply, Finsupp.equivFunOnFinite_symm_apply_apply]
 
-/-- The coefficient formula for the `X`-marking homotopy on an arbitrary chain. -/
+/-- The coefficient formula for the {name}`X`-marking homotopy on an arbitrary chain. -/
 @[simp]
 theorem XHomotopy_apply_apply (k : Fin n) (c : GridChainMinus R n) (y : GridState n) :
     G.XHomotopy R k c y = c.sum fun x a => a * G.XHomotopyCoefficient R k x y :=
@@ -189,8 +198,9 @@ theorem XHomotopy_apply_apply (k : Fin n) (c : GridChainMinus R n) (y : GridStat
 
 /-! ### The two-step decompositions of the anticommutator -/
 
-/-- The two-step decompositions counted by `∂⁻ ∘ H_k + H_k ∘ ∂⁻` from `x` to `z`: one rectangle
-is counted by the unblocked differential and the other by the `X`-marking homotopy `H_k`. -/
+/-- The two-step decompositions counted by $`\partial^- \circ H_k + H_k \circ \partial^-` from
+{lean}`x` to {lean}`z`: one rectangle is counted by the unblocked differential and the other by the
+{name}`X`-marking homotopy $`H_k`. -/
 noncomputable def XHomotopyDecompositions (k : Fin n) (x z : GridState n) :
     Finset (GridRectangleDecomposition x z) :=
   (decompositionsOf GridRectangleBetween.emptyRectangles GridRectangleBetween.emptyRectangles
@@ -200,8 +210,8 @@ noncomputable def XHomotopyDecompositions (k : Fin n) (x z : GridState n) :
       D.first ∈ G.XHomotopyRectangles k x D.middle ∧
         D.second ∈ G.unblockedRectangles D.middle z
 
-/-- A decomposition is counted by `∂⁻ ∘ H_k + H_k ∘ ∂⁻` when one rectangle is counted by `∂⁻`
-and the other by `H_k`. -/
+/-- A decomposition is counted by $`\partial^- \circ H_k + H_k \circ \partial^-` when one rectangle
+is counted by $`\partial^-` and the other by $`H_k`. -/
 @[simp]
 theorem mem_XHomotopyDecompositions (k : Fin n) {x z : GridState n}
     (D : GridRectangleDecomposition x z) :
@@ -217,7 +227,8 @@ theorem mem_XHomotopyDecompositions (k : Fin n) {x z : GridState n}
   · exact ⟨G.isEmpty_of_mem_unblockedRectangles h₁, ((G.mem_XHomotopyRectangles k _).mp h₂).1⟩
   · exact ⟨((G.mem_XHomotopyRectangles k _).mp h₁).1, G.isEmpty_of_mem_unblockedRectangles h₂⟩
 
-/-- Every rectangle of a decomposition counted by `∂⁻ ∘ H_k + H_k ∘ ∂⁻` is empty. -/
+/-- Every rectangle of a decomposition counted by $`\partial^- \circ H_k + H_k \circ \partial^-` is
+empty. -/
 theorem isEmpty_of_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
     {D : GridRectangleDecomposition x z} (hD : D ∈ G.XHomotopyDecompositions k x z) :
     D.first.IsEmpty ∧ D.second.IsEmpty := by
@@ -225,8 +236,9 @@ theorem isEmpty_of_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
   · exact ⟨G.isEmpty_of_mem_unblockedRectangles h₁, ((G.mem_XHomotopyRectangles k _).mp h₂).1⟩
   · exact ⟨((G.mem_XHomotopyRectangles k _).mp h₁).1, G.isEmpty_of_mem_unblockedRectangles h₂⟩
 
-/-- For two rectangles covering disjoint squares, being counted by `∂⁻ ∘ H_k + H_k ∘ ∂⁻` means
-that both are empty and that together they carry exactly one `X`-marking, the marking `X_k`. -/
+/-- For two rectangles covering disjoint squares, being counted by
+$`\partial^- \circ H_k + H_k \circ \partial^-` means that both are empty and that together they
+carry exactly one {name}`X`-marking, the marking $`X_k`. -/
 theorem mem_XHomotopyDecompositions_iff_of_disjoint (k : Fin n) {x z : GridState n}
     (D : GridRectangleDecomposition x z)
     (hD : Disjoint D.first.toGridRectangle.coveredSquares
@@ -260,9 +272,9 @@ theorem mem_XHomotopyDecompositions_iff_of_disjoint (k : Fin n) {x z : GridState
       · rw [ha, hb, Finset.disjoint_self_iff_empty] at hab
         exact absurd hab ((Finset.singleton_nonempty _).ne_empty)
 
-/-- The matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻`, written as the sum over intermediate states of
-the products of matrix coefficients, are the weighted sums over the decompositions counted by
-`XHomotopyDecompositions`. -/
+/-- The matrix entries of $`\partial^- \circ H_k + H_k \circ \partial^-`, written as the sum over
+intermediate states of the products of matrix coefficients, are the weighted sums over the
+decompositions counted by {name}`XHomotopyDecompositions`. -/
 theorem sum_XHomotopyDecompositions (k : Fin n) (x z : GridState n) :
     ∑ D ∈ G.XHomotopyDecompositions k x z, G.unblockedDecompositionWeight R D =
       ∑ y : GridState n, (G.unblockedCoefficient R x y * G.XHomotopyCoefficient R k y z +
@@ -310,8 +322,8 @@ theorem sum_XHomotopyDecompositions (k : Fin n) (x z : GridState n) :
 /-! ### Cancellation off the diagonal -/
 
 /-- Reordering two rectangles with disjoint side columns keeps a decomposition counted by
-`∂⁻ ∘ H_k + H_k ∘ ∂⁻`: it exchanges the two covered domains, and so exchanges the roles of `∂⁻`
-and `H_k`. -/
+$`\partial^- \circ H_k + H_k \circ \partial^-`: it exchanges the two covered domains, and so
+exchanges the roles of $`\partial^-` and $`H_k`. -/
 theorem commute_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
     {D : GridRectangleDecomposition x z} (h : D.HasDisjointSides)
     (hD : D ∈ G.XHomotopyDecompositions k x z) :
@@ -325,7 +337,8 @@ theorem commute_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
   tauto
 
 /-- Recutting two empty rectangles with one common side column keeps a decomposition counted by
-`∂⁻ ∘ H_k + H_k ∘ ∂⁻`: the recut covers the same squares, hence the same `X`-markings. -/
+$`\partial^- \circ H_k + H_k \circ \partial^-`: the recut covers the same squares, hence the same
+{name}`X`-markings. -/
 theorem recut_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
     {D : GridRectangleDecomposition x z} (hone : D.HasOneCommonSide)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty)
@@ -340,9 +353,9 @@ theorem recut_mem_XHomotopyDecompositions {k : Fin n} {x z : GridState n}
 
 variable [CharP R 2]
 
-/-- In characteristic two the off-diagonal matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻` vanish: the
-decompositions they count pair off by reordering or by recutting, and paired decompositions have
-the same weight. -/
+/-- In characteristic two the off-diagonal matrix entries of
+$`\partial^- \circ H_k + H_k \circ \partial^-` vanish: the decompositions they count pair off by
+reordering or by recutting, and paired decompositions have the same weight. -/
 theorem sum_XHomotopyDecompositions_eq_zero (k : Fin n) {x z : GridState n} (hzx : z ≠ x) :
     ∑ D ∈ G.XHomotopyDecompositions k x z, G.unblockedDecompositionWeight R D = 0 :=
   GridRectangleDecomposition.sum_eq_zero_of_pairing hzx

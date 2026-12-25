@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of the square of the fully blocked grid differential
 
-This file expands the coefficient of `∂ (∂ x)` for the fully blocked grid differential as the
-finite sum over intermediate grid states. It is the algebraic handoff from the matrix
-coefficient definition of the differential to the rectangle-pairing argument: proving `∂² = 0`
-on a generator is exactly proving that this sum of length-two rectangle counts vanishes.
+This file expands the coefficient of $`\partial (\partial x)` for the fully blocked grid
+differential as the finite sum over intermediate grid states. It is the algebraic handoff from the
+matrix coefficient definition of the differential to the rectangle-pairing argument: proving
+$`\partial^2 = 0` on a generator is exactly proving that this sum of length-two rectangle counts
+vanishes.
 
 The statements here do not assert square-zero. They isolate the coefficient formula and combine it
 with the two-step support bound, so that a square-zero argument can work coefficient-by-coefficient
@@ -21,14 +25,15 @@ inside the finite set of states reached by two column swaps.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_apply`: the coefficient of
-  `∂ (∂ x)` at `z` is `∑ y, count(x, y) * count(y, z)`.
-* `TauCeti.GridDiagram.sum_fullyBlockedRectangleCount_mul_eq_zero_of_notMem_twoStep`: the same
-  finite sum vanishes off the two-step column-swap neighbour set.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_eq_zero_iff`: square-zero on a
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_apply`: the coefficient of
+  $`\partial (\partial x)` at $`z` is
+  $`\sum_y \operatorname{count}(x, y) \cdot \operatorname{count}(y, z)`.
+* {forward}`TauCeti.GridDiagram.sum_fullyBlockedRectangleCount_mul_eq_zero_of_notMem_twoStep`: the
+  same finite sum vanishes off the two-step column-swap neighbour set.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_eq_zero_iff`: square-zero on a
   generator is equivalent to vanishing of all of those coefficient sums.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero_iff`: the global square-zero
-  statement is equivalent to the same coefficient vanishing for every pair of states.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero_iff`: the global
+  square-zero statement is equivalent to the same coefficient vanishing for every pair of states.
 
 ## References
 
@@ -44,9 +49,9 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The coefficient of `∂ (∂ x)` at `z` is the finite sum over all intermediate grid states
-`y` of the product of the two rectangle-count coefficients. This is the matrix multiplication
-formula for the fully blocked differential. -/
+/-- The coefficient of $`\partial (\partial x)` at {lean}`z` is the finite sum over all intermediate
+grid states $`y` of the product of the two rectangle-count coefficients. This is the matrix
+multiplication formula for the fully blocked differential. -/
 @[simp]
 theorem fullyBlockedDifferential_sq_single_apply (x z : GridState n) :
     (Finsupp.sum (G.fullyBlockedDifferentialOnGenerator x) fun y a =>
@@ -58,8 +63,8 @@ theorem fullyBlockedDifferential_sq_single_apply (x z : GridState n) :
   · simp
   · simp
 
-/-- If `z` is not reachable from `x` by two column swaps, the length-two rectangle-count sum
-from `x` to `z` vanishes. -/
+/-- If {lean}`z` is not reachable from {lean}`x` by two column swaps, the length-two rectangle-count
+sum from {lean}`x` to {lean}`z` vanishes. -/
 theorem sum_fullyBlockedRectangleCount_mul_eq_zero_of_notMem_twoStep
     (x : GridState n) {z : GridState n} (hz : z ∉ x.twoStepColumnSwapNeighbors) :
     (∑ y : GridState n, G.fullyBlockedRectangleCount x y *

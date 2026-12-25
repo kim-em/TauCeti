@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Chain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row and column relabelings of grid chains
 
-Grid moves relabel the cyclic row or column labels of a grid diagram.  The diagram API already
-has the corresponding operations on grid states, but the free chain module also needs the induced
-linear equivalences on generators.  This file supplies those equivalences for arbitrary
-permutations; cyclic relabelings are the special case used by `GridDiagram.IsMove`.
+Grid moves relabel the cyclic row or column labels of a grid diagram. The diagram API already has
+the corresponding operations on grid states, but the free chain module also needs the induced linear
+equivalences on generators. This file supplies those equivalences for arbitrary permutations; cyclic
+relabelings are the special case used by
+{name (scope := "TauCeti.KnotTheory.Grid.Move.Basic")}`GridDiagram.IsMove`.
 
 The equivalences are defined by transporting the domain of a finitely supported function.  Thus
 they do not introduce a second chain representation, and their action on generators and
@@ -22,25 +26,27 @@ differential is a separate property proved where a differential is defined.
 
 ## Main definitions
 
-* `TauCeti.GridChain.relabelRowsEquiv`: the linear equivalence induced by relabeling rows.
-* `TauCeti.GridChain.relabelColumnsEquiv`: the linear equivalence induced by relabeling columns.
+* {forward}`TauCeti.GridChain.relabelRowsEquiv`: the linear equivalence induced by relabeling rows.
+* {forward}`TauCeti.GridChain.relabelColumnsEquiv`: the linear equivalence induced by relabeling
+  columns.
 
 ## Main results
 
-* `TauCeti.GridChain.relabelRowsEquiv_single` and
-  `TauCeti.GridChain.relabelColumnsEquiv_single`: the action on a basis generator.
-* `TauCeti.GridChain.relabelRowsEquiv_apply` and
-  `TauCeti.GridChain.relabelColumnsEquiv_apply`: the coefficient formulas.
-* `TauCeti.GridChain.relabelRowsEquiv_apply_relabelRows` and
-  `TauCeti.GridChain.relabelColumnsEquiv_apply_relabelColumns`: the coefficient at a relabeled
-  state.
-* `TauCeti.GridChain.relabelRowsEquiv_symm` and
-  `TauCeti.GridChain.relabelColumnsEquiv_symm`: inverse relabelings use inverse permutations.
+* {forward}`TauCeti.GridChain.relabelRowsEquiv_single` and
+  {forward}`TauCeti.GridChain.relabelColumnsEquiv_single`: the action on a basis generator.
+* {forward}`TauCeti.GridChain.relabelRowsEquiv_apply` and
+  {forward}`TauCeti.GridChain.relabelColumnsEquiv_apply`: the coefficient formulas.
+* {forward}`TauCeti.GridChain.relabelRowsEquiv_apply_relabelRows` and
+  {forward}`TauCeti.GridChain.relabelColumnsEquiv_apply_relabelColumns`: the coefficient at a
+  relabeled state.
+* {forward}`TauCeti.GridChain.relabelRowsEquiv_symm` and
+  {forward}`TauCeti.GridChain.relabelColumnsEquiv_symm`: inverse relabelings use inverse
+  permutations.
 
 ## References
 
-The construction uses Mathlib's `Finsupp.domLCongr` and `Finsupp.equivMapDomain_apply`.  The
-relabeling convention follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The construction uses Mathlib's {name}`Finsupp.domLCongr` and {name}`Finsupp.equivMapDomain_apply`.
+The relabeling convention follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 3.
 -/
 

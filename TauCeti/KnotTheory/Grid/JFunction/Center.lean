@@ -6,62 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.JFunction.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing grid points against markings at the centers of their squares
 
-The `J`-function of `JFunction/Basic.lean` compares two sets of grid points with the strict
-southwest relation. The Maslov and Alexander gradings, however, pair a *grid state*, which
-occupies grid points, against the `O`- and `X`-*markings*, which sit at the **centers** of
-squares. In the planar realization of a grid, the marking of the square named by the grid point
-`q` sits at `q + (1/2, 1/2)`: half a unit northeast of `q`, and never on a grid line. So a grid
-point `p` lies southwest of that marking exactly when `p ≤ q` in both coordinates, whereas the
-marking lies southwest of `p` exactly when `q < p` in both coordinates. Only the first of the two
-comparisons changes: this file records the weakened one and builds the state-against-markings
-pairing out of it.
+The $`J`-function of {module}`TauCeti.KnotTheory.Grid.JFunction.Basic` compares two sets of grid
+points with the strict southwest relation. The Maslov and Alexander gradings, however, pair a _grid
+state_, which occupies grid points, against the $`O`- and $`X`-_markings_, which sit at the
+*centers* of squares. In the planar realization of a grid, the marking of the square named by the
+grid point $`q` sits at $`q + (1/2, 1/2)`: half a unit northeast of $`q`, and never on a grid line.
+So a grid point $`p` lies southwest of that marking exactly when $`p \le q` in both coordinates,
+whereas the marking lies southwest of $`p` exactly when $`q < p` in both coordinates. Only the first
+of the two comparisons changes: this file records the weakened one and builds the
+state-against-markings pairing out of it.
 
-Writing `𝒥` for the resulting pairing, the gradings are
-`M_O(x) = J(x, x) - 2 𝒥(x, 𝕆) + J(𝕆, 𝕆) + 1` and likewise for `M_X`, following
-Ozsváth--Stipsicz--Szabó. Note that `𝒥` is genuinely asymmetric in its two arguments: the left
-argument holds grid points and the right argument names squares, so there is no analogue of
-`GridPoint.J_comm`. Marking-against-marking and state-against-state pairings need no correction,
-since shifting *both* point sets by `(1/2, 1/2)` preserves every strict comparison; those keep
-using `GridPoint.J`.
+Writing $`\mathcal{J}` for the resulting pairing, the gradings are
+$`M_O(x) = J(x, x) - 2 \mathcal{J}(x, \mathbb{O}) + J(\mathbb{O}, \mathbb{O}) + 1` and likewise for
+$`M_X`, following Ozsváth--Stipsicz--Szabó. Note that $`\mathcal{J}` is genuinely asymmetric in its
+two arguments: the left argument holds grid points and the right argument names squares, so there is
+no analogue of {name (full := TauCeti.GridPoint.J_comm)}`GridPoint.J_comm`. Marking-against-marking
+and state-against-state pairings need no correction, since shifting _both_ point sets by
+$`(1/2, 1/2)` preserves every strict comparison; those keep using
+{name (full := TauCeti.GridPoint.J)}`GridPoint.J`.
 
 The grid differential reads marking indices the same way: its marking-avoidance predicate
-`GridRectangle.AvoidsMarkings` tests the squares a rectangle covers, so a marking index names a
-square there too.
+{name (scope := "TauCeti.KnotTheory.Grid.Rectangle.Basic")}`GridRectangle.AvoidsMarkings` tests the
+squares a rectangle covers, so a marking index names a square there too.
 
 ## Main definitions
 
-* `TauCeti.GridPoint.ICenter`: the ordered count of pairs of a grid point and a marked square with
-  the point southwest of the center of the square, that is, `GridPoint.ICount` at the weak product
-  order.
-* `TauCeti.GridPoint.JNumCenter`, `TauCeti.GridPoint.JCenter`: the numerator and the
-  rational-valued pairing of a set of grid points against a set of marked squares.
-* `TauCeti.GridState.JNumCenterAt`: the singleton marking-pairing numerator contributed by one
-  grid point.
-* `TauCeti.GridDiagram.JO`, `TauCeti.GridDiagram.JX`: the pairings of a grid state against the
-  `O`- and `X`-markings of a grid diagram.
+* {forward}`TauCeti.GridPoint.ICenter`: the ordered count of pairs of a grid point and a marked
+  square with the point southwest of the center of the square, that is,
+  {name (full := TauCeti.GridPoint.ICount)}`GridPoint.ICount` at the weak product order.
+* {forward}`TauCeti.GridPoint.JNumCenter`, {forward}`TauCeti.GridPoint.JCenter`: the numerator and
+  the rational-valued pairing of a set of grid points against a set of marked squares.
+* {forward}`TauCeti.GridState.JNumCenterAt`: the singleton marking-pairing numerator contributed by
+  one grid point.
+* {forward}`TauCeti.GridDiagram.JO`, {forward}`TauCeti.GridDiagram.JX`: the pairings of a grid state
+  against the $`O`- and $`X`-markings of a grid diagram.
 
 ## Main results
 
-* `TauCeti.GridPoint.ICenter_graph_eq_card`, `TauCeti.GridState.JNumCenter_pointSet_eq_card`,
-  `TauCeti.GridDiagram.JO_eq_card`, `TauCeti.GridDiagram.JX_eq_card`: the pairings as
-  column-index counts.
-* `TauCeti.GridState.JNumCenter_pointSet_eq_sum`: the marking-pairing numerator of a grid state as
-  the sum of the singleton contributions from its grid points.
-* `TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`,
-  `TauCeti.GridState.ICenter_self_pointSet_eq_I_add_card`: weakening both comparisons of a
+* {forward}`TauCeti.GridPoint.ICenter_graph_eq_card`,
+  {forward}`TauCeti.GridState.JNumCenter_pointSet_eq_card`,
+  {forward}`TauCeti.GridDiagram.JO_eq_card`, {forward}`TauCeti.GridDiagram.JX_eq_card`: the pairings
+  as column-index counts.
+* {forward}`TauCeti.GridState.JNumCenter_pointSet_eq_sum`: the marking-pairing numerator of a grid
+  state as the sum of the singleton contributions from its grid points.
+* {forward}`TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`,
+  {forward}`TauCeti.GridState.ICenter_self_pointSet_eq_I_add_card`: weakening both comparisons of a
   column-pair count along an injective row assignment, in particular pairing a grid state against
-  the squares it occupies, adds exactly the `n` diagonal pairs to the strict count.
-* `TauCeti.GridPoint.JCenter_insert_pair_left`: the pairing is additive in the grid points, which
-  is what localizes a grading change to the corners of a rectangle.
+  the squares it occupies, adds exactly the $`n` diagonal pairs to the strict count.
+* {forward}`TauCeti.GridPoint.JCenter_insert_pair_left`: the pairing is additive in the grid points,
+  which is what localizes a grading change to the corners of a rectangle.
 
 ## References
 
 The convention that the markings sit at the centers of their squares while a grid state sits on the
-grid lines is that of Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters
+grid lines is that of Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters
 3.1--3.2 and 4.1 for the placement convention, and Chapter 4.3 for the grading pairing.
 
 * [TauCeti pull request #3135](https://github.com/TauCetiProject/TauCeti/pull/3135),
@@ -77,10 +82,10 @@ namespace GridPoint
 
 variable {n : ℕ}
 
-/-- The ordered count of pairs `(p, q) ∈ s ×ˢ t` with `p` southwest of the center of the square
-`q`. The left argument holds grid points and the right argument names marked squares; the marking
-of the square named by `q` sits at `q + (1/2, 1/2)`, so a strict comparison against the marking is
-the weak comparison `p ≤ q` of the product order. -/
+/-- The ordered count of pairs {forward_lean}`(p, q) ∈ s ×ˢ t` with $`p` southwest of the center of
+the square $`q`. The left argument holds grid points and the right argument names marked squares;
+the marking of the square named by $`q` sits at $`q + (1/2, 1/2)`, so a strict comparison against
+the marking is the weak comparison $`p \le q` of the product order. -/
 def ICenter (s t : Finset (Fin n × Fin n)) : ℕ :=
   ICount (· ≤ ·) s t
 
@@ -100,7 +105,7 @@ theorem ICenter_singleton_right (s : Finset (Fin n × Fin n)) (p : Fin n × Fin 
     ICenter s {p} = (s.filter fun q => q ≤ p).card :=
   ICount_singleton_right _ s p
 
-/-- The southwest-of-center count of two graph point sets is the number of column pairs `c ≤ d`
+/-- The southwest-of-center count of two graph point sets is the number of column pairs $`c \le d`
 whose rows compare the same way. This graph-level statement does not require either row
 assignment to be a permutation. -/
 theorem ICenter_graph_eq_card (f g : Fin n → Fin n) :
@@ -112,9 +117,9 @@ theorem ICenter_graph_eq_card (f g : Fin n → Fin n) :
 
 end GridPoint
 
-/-- Weakening both comparisons of a column-pair count along an injective row assignment adds
-exactly the `n` diagonal pairs: a pair `c < d` contributes to both counts or to neither, and each
-of the `n` columns contributes its own diagonal pair. -/
+/-- Weakening both comparisons of a column-pair count along an injective row assignment adds exactly
+the {lean}`n` diagonal pairs: a pair $`c < d` contributes to both counts or to neither, and each of
+the {lean}`n` columns contributes its own diagonal pair. -/
 theorem card_filter_le_eq_card_filter_lt_add_card_of_injective {n : ℕ} {f : Fin n → Fin n}
     (hf : Function.Injective f) :
     (Finset.univ.filter fun p : Fin n × Fin n => p.1 ≤ p.2 ∧ f p.1 ≤ f p.2).card =
@@ -216,7 +221,7 @@ theorem JNumCenter_image_swap (s t : Finset (Fin n × Fin n)) :
   JNumMixed_image_swap _ (fun _ _ => Prod.swap_le_swap) s t
 
 /-- The rational-valued pairing of a set of grid points against a set of marked squares. This is
-the `J`-function of the grid, corrected for the half-unit offset of the markings. -/
+the {name}`J`-function of the grid, corrected for the half-unit offset of the markings. -/
 def JCenter (s t : Finset (Fin n × Fin n)) : ℚ :=
   JMixed (· ≤ ·) s t
 
@@ -297,12 +302,13 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The contribution of the grid point `(c, r)` to the numerator of the marking pairing against
-the squares occupied by `m`. -/
+/-- The contribution of the grid point $`(c, r)` to the numerator of the marking pairing against
+the squares occupied by {lean}`m`. -/
 def JNumCenterAt (m : GridState n) (c r : Fin n) : ℕ :=
   GridPoint.JNumCenter {(c, r)} m.pointSet
 
-/-- The local marking-pairing numerator as the existing singleton `JNumCenter` pairing. -/
+/-- The local marking-pairing numerator as the existing singleton
+{name (full := TauCeti.GridPoint.JNumCenter)}`JNumCenter` pairing. -/
 theorem JNumCenterAt_def (m : GridState n) (c r : Fin n) :
     m.JNumCenterAt c r = GridPoint.JNumCenter {(c, r)} m.pointSet := by
   rw [JNumCenterAt]
@@ -341,9 +347,9 @@ theorem JNumCenter_pointSet_eq_card (x y : GridState n) :
         (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ y p.1 < x p.2).card := by
   rw [GridPoint.JNumCenter_def, ICenter_pointSet_eq_card, I_pointSet_eq_card]
 
-/-- Pairing a grid state against the squares it occupies adds exactly the `n` diagonal pairs to
-the strict southwest count: the row assignment of a grid state is injective, so this is the
-column-pair count `TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`. -/
+/-- Pairing a grid state against the squares it occupies adds exactly the {lean}`n` diagonal pairs
+to the strict southwest count: the row assignment of a grid state is injective, so this is the
+column-pair count {name}`TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`. -/
 theorem ICenter_self_pointSet_eq_I_add_card (x : GridState n) :
     GridPoint.ICenter x.pointSet x.pointSet = GridPoint.I x.pointSet x.pointSet + n := by
   rw [ICenter_pointSet_eq_card, I_self_pointSet_eq_card]
@@ -355,25 +361,25 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The pairing of a grid state against the `O`-markings of a grid diagram. -/
+/-- The pairing of a grid state against the {name}`O`-markings of a grid diagram. -/
 def JO (x : GridState n) : ℚ :=
   GridPoint.JCenter x.pointSet G.OSet
 
-/-- `JO` is the marking pairing of a state against the `O`-markings. -/
+/-- {name}`JO` is the marking pairing of a state against the {name}`O`-markings. -/
 @[simp]
 theorem JO_def (x : GridState n) : GridDiagram.JO G x = GridPoint.JCenter x.pointSet G.OSet :=
   by simp only [JO]
 
-/-- The pairing of a grid state against the `X`-markings of a grid diagram. -/
+/-- The pairing of a grid state against the {name}`X`-markings of a grid diagram. -/
 def JX (x : GridState n) : ℚ :=
   GridPoint.JCenter x.pointSet G.XSet
 
-/-- `JX` is the marking pairing of a state against the `X`-markings. -/
+/-- {name}`JX` is the marking pairing of a state against the {name}`X`-markings. -/
 @[simp]
 theorem JX_def (x : GridState n) : GridDiagram.JX G x = GridPoint.JCenter x.pointSet G.XSet :=
   by simp only [JX]
 
-/-- The `O`-marking pairing as a column-index count. -/
+/-- The {name}`O`-marking pairing as a column-index count. -/
 theorem JO_eq_card (x : GridState n) :
     G.JO x =
       (((Finset.univ.filter fun p : Fin n × Fin n => p.1 ≤ p.2 ∧ x p.1 ≤ G.O p.2).card +
@@ -381,7 +387,7 @@ theorem JO_eq_card (x : GridState n) :
           ℚ) / 2 := by
   rw [JO_def, OSet_def, GridPoint.JCenter_def, GridState.JNumCenter_pointSet_eq_card]
 
-/-- The `X`-marking pairing as a column-index count. -/
+/-- The {name}`X`-marking pairing as a column-index count. -/
 theorem JX_eq_card (x : GridState n) :
     G.JX x =
       (((Finset.univ.filter fun p : Fin n × Fin n => p.1 ≤ p.2 ∧ x p.1 ≤ G.X p.2).card +
@@ -389,21 +395,21 @@ theorem JX_eq_card (x : GridState n) :
           ℚ) / 2 := by
   rw [JX_def, XSet_def, GridPoint.JCenter_def, GridState.JNumCenter_pointSet_eq_card]
 
-/-- `JO` is invariant under reflecting the diagram and state across the diagonal. -/
+/-- {name}`JO` is invariant under reflecting the diagram and state across the diagonal. -/
 theorem JO_transpose (x : GridState n) :
     GridDiagram.JO G.transpose x.transpose = GridDiagram.JO G x := by
   rw [JO_def, JO_def, GridState.transpose_pointSet, transpose_OSet, GridPoint.JCenter_image_swap]
 
-/-- `JX` is invariant under reflecting the diagram and state across the diagonal. -/
+/-- {name}`JX` is invariant under reflecting the diagram and state across the diagonal. -/
 theorem JX_transpose (x : GridState n) :
     GridDiagram.JX G.transpose x.transpose = GridDiagram.JX G x := by
   rw [JX_def, JX_def, GridState.transpose_pointSet, transpose_XSet, GridPoint.JCenter_image_swap]
 
-/-- The marking swap exchanges the `O`-marking pairing with the `X`-marking pairing. -/
+/-- The marking swap exchanges the {name}`O`-marking pairing with the {name}`X`-marking pairing. -/
 theorem JO_swapMarkings (x : GridState n) : G.swapMarkings.JO x = G.JX x :=
   by rw [JO_def, JX_def, swapMarkings_OSet]
 
-/-- The marking swap exchanges the `X`-marking pairing with the `O`-marking pairing. -/
+/-- The marking swap exchanges the {name}`X`-marking pairing with the {name}`O`-marking pairing. -/
 theorem JX_swapMarkings (x : GridState n) : G.swapMarkings.JX x = G.JO x :=
   by rw [JX_def, JO_def, swapMarkings_XSet]
 

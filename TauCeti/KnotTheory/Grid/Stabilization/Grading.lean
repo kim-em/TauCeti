@@ -11,76 +11,91 @@ public import TauCeti.KnotTheory.Grid.Stabilization.Basic
 public import TauCeti.KnotTheory.Grid.Stabilization.Components
 public import TauCeti.KnotTheory.Grid.XHomotopy.Basic
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The gradings of the center states of an `X`-stabilization
+# The gradings of the center states of an $`X`-stabilization
 
-Let `G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization of a grid diagram `G`
-of size `n` splitting the `X`-marking of column `s`. Its center states are the states
-`x' = x.insertPoint s.succ (G.X s).succ` obtained from the states `x` of `G` by adding the
-center of the new `2 × 2` block. This file computes the gradings of `x'` in `G'` from those of
-`x` in `G`:
+Let
+$`G' = \operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X_G(s)), s)`
+be the stabilization of a grid diagram $`G` of size $`n` splitting the $`X`-marking of column $`s`.
+Its center states are the states
+$`x' = \operatorname{insertPoint}(x, \operatorname{succ}(s), \operatorname{succ}(X_G(s)))` obtained
+from the states $`x` of $`G` by adding the center of the new $`2 \times 2` block. This file computes
+the gradings of $`x'` in $`G'` from those of $`x` in $`G`:
 
-`M_O(x') = M_O(x) - 1`, `M_X(x') = M_X(x)` and `A(x') = A(x) - 1`.
+$`M_O(x') = M_O(x) - 1`, $`M_X(x') = M_X(x)` and $`A(x') = A(x) - 1`.
 
-All three point sets entering these gradings arise by inserting one point: the `O`-marking state
-of `G'` inserts the new `O`-marking at `(s.castSucc, (G.X s).castSucc)`, and its `X`-marking state
-inserts `X₂` at `(s.succ, (G.X s).castSucc)` (`GridState.splitPoint_castSucc_eq_insertPoint`).
+All three point sets entering these gradings arise by inserting one point: the $`O`-marking state of
+$`G'` inserts the new $`O`-marking at
+$`(\operatorname{castSucc}(s), \operatorname{castSucc}(X_G(s)))`, and its $`X`-marking state inserts
+$`X_2` at $`(\operatorname{succ}(s), \operatorname{castSucc}(X_G(s)))`
+({name (full := TauCeti.GridState.splitPoint_castSucc_eq_insertPoint)}`GridState.splitPoint_castSucc_eq_insertPoint`).
 With these column and row offsets, every comparison between two old points is the comparison in
-`G`, so each point-pair count in the Maslov gradings of `x'` (`GridDiagram.maslovOℤ_eq_card`) is
-the count for `x` plus the comparisons involving an inserted point. Those extra comparisons
-cancel, up to the constant `-1` for `M_O`.
+$`G`, so each point-pair count in the Maslov gradings of $`x'`
+({name (full := TauCeti.GridDiagram.maslovOℤ_eq_card)}`GridDiagram.maslovOℤ_eq_card`) is the count
+for $`x` plus the comparisons involving an inserted point. Those extra comparisons cancel, up to the
+constant $`-1` for $`M_O`.
 
-On off-center states the chain map `GC⁻(G') ⟶ GC⁻(G)` of the stabilization is the component
-`H_I^N` of the `X₂`-homotopy, which sends an off-center state `y` to the sum of the terms
-`V^{O(r)} · x'` over its rectangles `r` from `y` to center states `x'`, followed by `x' ↦ x` and
-the merging of the two variables of the new block
-(`GridDiagram.map_offCenterInclusion_comp_stabilizeXMap`). Combining the grading shift with the
-grading change across such a rectangle
-(`GridDiagram.alexander_sub_card_OColumns_eq_alexander_sub_one`), the term `V^{O(r)} · x` has the
-`O`-Maslov and Alexander gradings of `y` (`GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty` and
-`GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`). These are the grading facts
-from which the stabilization map preserves the bigrading.
+On off-center states the chain map $`GC^-(G') \longrightarrow GC^-(G)` of the stabilization is the
+component $`H_I^N` of the $`X_2`-homotopy, which sends an off-center state $`y` to the sum of the
+terms $`V^{O(r)} \cdot x'` over its rectangles $`r` from $`y` to center states $`x'`, followed by
+$`x' \mapsto x` and the merging of the two variables of the new block
+({name (scope := "TauCeti.KnotTheory.Grid.Stabilization.Map.Basic")}`TauCeti.GridDiagram.map_offCenterInclusion_comp_stabilizeXMap`).
+Combining the grading shift with the grading change across such a rectangle
+({name (full := TauCeti.GridDiagram.alexander_sub_card_OColumns_eq_alexander_sub_one)}`GridDiagram.alexander_sub_card_OColumns_eq_alexander_sub_one`),
+the term $`V^{O(r)} \cdot x` has the $`O`-Maslov and Alexander gradings of $`y`
+({forward (full := TauCeti.GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty)}`GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty`
+and
+{forward (full := TauCeti.GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles)}`GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
+These are the grading facts from which the stabilization map preserves the bigrading.
 
-The same holds for the collapsed Alexander grading `(M_O - M_X) / 2 - (n - ℓ) / 2` of a link
-(`GridDiagram.collapsedAlexander`): the stabilization raises `n` by one and keeps the number `ℓ`
-of link components (`GridDiagram.componentCount_stabilizeX`), so the correction `(n - ℓ) / 2`
-rises by one half while `(M_O - M_X) / 2` drops by one half, and a center state again lies one
-below the state it comes from (`GridDiagram.collapsedAlexander_stabilizeX_insertPoint`). The terms
-`V^{O(r)} · x` of the stabilization map have the collapsed Alexander grading of their source
-(`GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`). These are the grading
-facts, valid for every number of components, from which the comparison maps of a stabilization
-preserve the collapsed grading.
+The same holds for the collapsed Alexander grading $`(M_O - M_X) / 2 - (n - \mathcal{l}) / 2` of a
+link ({name (full := TauCeti.GridDiagram.collapsedAlexander)}`GridDiagram.collapsedAlexander`): the
+stabilization raises $`n` by one and keeps the number $`\mathcal{l}` of link components
+({name (full := TauCeti.GridDiagram.componentCount_stabilizeX)}`GridDiagram.componentCount_stabilizeX`),
+so the correction $`(n - \mathcal{l}) / 2` rises by one half while $`(M_O - M_X) / 2` drops by one
+half, and a center state again lies one below the state it comes from
+({forward (full := TauCeti.GridDiagram.collapsedAlexander_stabilizeX_insertPoint)}`GridDiagram.collapsedAlexander_stabilizeX_insertPoint`).
+The terms $`V^{O(r)} \cdot x` of the stabilization map have the collapsed Alexander grading of their
+source
+({forward (full := TauCeti.GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles)}`GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
+These are the grading facts, valid for every number of components, from which the comparison maps of
+a stabilization preserve the collapsed grading.
 
-Since a center state has doubled Alexander grading two below that of the state it comes from,
-the parity criterion `GridDiagram.even_alexanderTwoℤ_iff` shows that the stabilization of a
-diagram with an odd number of components again has an odd number of components
-(`OddComponentGridDiagram.stabilizeX`).
+Since a center state has doubled Alexander grading two below that of the state it comes from, the
+parity criterion
+{name (full := TauCeti.GridDiagram.even_alexanderTwoℤ_iff)}`GridDiagram.even_alexanderTwoℤ_iff`
+shows that the stabilization of a diagram with an odd number of components again has an odd number
+of components
+({forward (full := TauCeti.OddComponentGridDiagram.stabilizeX)}`OddComponentGridDiagram.stabilizeX`).
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.stabilizeX`: the stabilization splitting the `X`-marking of a
-  column, as a grid diagram with an odd number of components.
+* {forward}`TauCeti.OddComponentGridDiagram.stabilizeX`: the stabilization splitting the
+  $`X`-marking of a column, as a grid diagram with an odd number of components.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovOℤ_stabilizeX_insertPoint`,
-  `TauCeti.GridDiagram.maslovXℤ_stabilizeX_insertPoint`,
-  `TauCeti.GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint` and
-  `TauCeti.GridDiagram.alexander_stabilizeX_insertPoint`: the gradings of a center state.
-* `TauCeti.GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty` and
-  `TauCeti.GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`: a term `V^{O(r)} · x`
-  of the `X`-homotopy into the center states has the bigrading of its source.
-* `TauCeti.GridDiagram.collapsedAlexander_stabilizeX_insertPoint`,
-  `TauCeti.GridDiagram.collapsedBidegree_stabilizeX_insertPoint` and
-  `TauCeti.GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`: the same
-  statements for the collapsed Alexander grading of a link.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_stabilizeX_insertPoint`,
+  {forward}`TauCeti.GridDiagram.maslovXℤ_stabilizeX_insertPoint`,
+  {forward}`TauCeti.GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint` and
+  {forward}`TauCeti.GridDiagram.alexander_stabilizeX_insertPoint`: the gradings of a center state.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty` and
+  {forward}`TauCeti.GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`: a term
+  $`V^{O(r)} \cdot x` of the $`X`-homotopy into the center states has the bigrading of its source.
+* {forward}`TauCeti.GridDiagram.collapsedAlexander_stabilizeX_insertPoint`,
+  {forward}`TauCeti.GridDiagram.collapsedBidegree_stabilizeX_insertPoint` and
+  {forward}`TauCeti.GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`: the
+  same statements for the collapsed Alexander grading of a link.
 
 ## References
 
 This is the grading computation in the proof of stabilization invariance in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2. For the
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2. For the
 collapsed grading of a link it is Ozsváth--Stipsicz--Szabó, Theorem 8.2.5.
 -/
 
@@ -96,7 +111,7 @@ variable {n : ℕ}
 
 variable (s b : Fin n) (x m : GridState n)
 
-/-- The non-inversions of a state with the point `(s.succ, b.succ)` inserted. -/
+/-- The non-inversions of a state with the point {lean}`(s.succ, b.succ)` inserted. -/
 private theorem card_lt_insertPoint_succ_succ :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 < p.2 ∧ x.insertPoint s.succ b.succ p.1 < x.insertPoint s.succ b.succ p.2).card =
@@ -113,7 +128,7 @@ private theorem card_lt_insertPoint_succ_succ :
       Fin.val_succAbove, Fin.val_succ]
     split_ifs <;> omega
 
-/-- The non-inversions of a state with the point `(s.castSucc, b.castSucc)` inserted. -/
+/-- The non-inversions of a state with the point {lean}`(s.castSucc, b.castSucc)` inserted. -/
 private theorem card_lt_insertPoint_castSucc_castSucc :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 < p.2 ∧ m.insertPoint s.castSucc b.castSucc p.1 <
@@ -131,7 +146,7 @@ private theorem card_lt_insertPoint_castSucc_castSucc :
       Fin.val_succAbove, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- The non-inversions of a state with the point `(s.succ, b.castSucc)` inserted. -/
+/-- The non-inversions of a state with the point {lean}`(s.succ, b.castSucc)` inserted. -/
 private theorem card_lt_insertPoint_succ_castSucc :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 < p.2 ∧ m.insertPoint s.succ b.castSucc p.1 < m.insertPoint s.succ b.castSucc p.2).card =
@@ -148,8 +163,8 @@ private theorem card_lt_insertPoint_succ_castSucc :
       Fin.val_succAbove, Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- The weak comparisons of a state with `(s.succ, b.succ)` inserted against a marking state with
-`(s.castSucc, b.castSucc)` inserted. -/
+/-- The weak comparisons of a state with {lean}`(s.succ, b.succ)` inserted against a marking state
+with {lean}`(s.castSucc, b.castSucc)` inserted. -/
 private theorem card_le_insertPoint_succ_succ_castSucc_castSucc :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 ≤ p.2 ∧ x.insertPoint s.succ b.succ p.1 ≤ m.insertPoint s.castSucc b.castSucc p.2).card =
@@ -166,8 +181,8 @@ private theorem card_le_insertPoint_succ_succ_castSucc_castSucc :
       Fin.val_succAbove, Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- The strict comparisons of a marking state with `(s.castSucc, b.castSucc)` inserted against a
-state with `(s.succ, b.succ)` inserted. -/
+/-- The strict comparisons of a marking state with {lean}`(s.castSucc, b.castSucc)` inserted against
+a state with {lean}`(s.succ, b.succ)` inserted. -/
 private theorem card_lt_insertPoint_castSucc_castSucc_succ_succ :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 < p.2 ∧ m.insertPoint s.castSucc b.castSucc p.1 < x.insertPoint s.succ b.succ p.2).card =
@@ -184,8 +199,8 @@ private theorem card_lt_insertPoint_castSucc_castSucc_succ_succ :
       Fin.val_succAbove, Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- The weak comparisons of a state with `(s.succ, b.succ)` inserted against a marking state with
-`(s.succ, b.castSucc)` inserted. -/
+/-- The weak comparisons of a state with {lean}`(s.succ, b.succ)` inserted against a marking state
+with {lean}`(s.succ, b.castSucc)` inserted. -/
 private theorem card_le_insertPoint_succ_succ_succ_castSucc :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 ≤ p.2 ∧ x.insertPoint s.succ b.succ p.1 ≤ m.insertPoint s.succ b.castSucc p.2).card =
@@ -202,8 +217,8 @@ private theorem card_le_insertPoint_succ_succ_succ_castSucc :
       Fin.val_succAbove, Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- The strict comparisons of a marking state with `(s.succ, b.castSucc)` inserted against a
-state with `(s.succ, b.succ)` inserted. -/
+/-- The strict comparisons of a marking state with {lean}`(s.succ, b.castSucc)` inserted against a
+state with {lean}`(s.succ, b.succ)` inserted. -/
 private theorem card_lt_insertPoint_succ_castSucc_succ_succ :
     (Finset.univ.filter fun p : Fin (n + 1) × Fin (n + 1) =>
       p.1 < p.2 ∧ m.insertPoint s.succ b.castSucc p.1 < x.insertPoint s.succ b.succ p.2).card =
@@ -226,8 +241,8 @@ variable (G : GridDiagram n)
 
 -- Prefer the center-state reductions to the grading `*_def` simp lemmas.
 
-/-- **The `O`-Maslov grading of a center state.** Adding the center of the new block to a state
-of `G` gives a state of the stabilization one lower in the `O`-Maslov grading. -/
+/-- *The {name}`O`-Maslov grading of a center state.* Adding the center of the new block to a state
+of {lean}`G` gives a state of the stabilization one lower in the {name}`O`-Maslov grading. -/
 @[simp 1100] theorem maslovOℤ_stabilizeX_insertPoint :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).maslovOℤ (x.insertPoint s.succ (G.X s).succ) =
       G.maslovOℤ x - 1 := by
@@ -237,8 +252,8 @@ of `G` gives a state of the stabilization one lower in the `O`-Maslov grading. -
   push_cast
   ring
 
-/-- **The `X`-Maslov grading of a center state.** Adding the center of the new block to a state
-of `G` gives a state of the stabilization with the same `X`-Maslov grading. -/
+/-- *The {name}`X`-Maslov grading of a center state.* Adding the center of the new block to a state
+of {lean}`G` gives a state of the stabilization with the same {name}`X`-Maslov grading. -/
 @[simp 1100] theorem maslovXℤ_stabilizeX_insertPoint :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).maslovXℤ (x.insertPoint s.succ (G.X s).succ) =
       G.maslovXℤ x := by
@@ -249,7 +264,7 @@ of `G` gives a state of the stabilization with the same `X`-Maslov grading. -/
   push_cast
   ring
 
-/-- **The Alexander grading of a center state**, in its doubled integer form. -/
+/-- *The Alexander grading of a center state*, in its doubled integer form. -/
 @[simp 1100] theorem alexanderTwoℤ_stabilizeX_insertPoint :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).alexanderTwoℤ
         (x.insertPoint s.succ (G.X s).succ) =
@@ -259,8 +274,8 @@ of `G` gives a state of the stabilization with the same `X`-Maslov grading. -/
   push_cast
   ring
 
-/-- **The Alexander grading of a center state.** Adding the center of the new block to a state
-of `G` gives a state of the stabilization one lower in the Alexander grading. -/
+/-- *The Alexander grading of a center state.* Adding the center of the new block to a state
+of {lean}`G` gives a state of the stabilization one lower in the Alexander grading. -/
 @[simp 1100] theorem alexander_stabilizeX_insertPoint :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).alexander (x.insertPoint s.succ (G.X s).succ) =
       G.alexander x - 1 := by
@@ -272,9 +287,10 @@ of `G` gives a state of the stabilization one lower in the Alexander grading. -/
 
 /-! ### The terms of the stabilization map -/
 
-/-- An empty rectangle of the stabilization from a state `y` to a center state `x'` lowers the
-`O`-Maslov grading by one once its weight `V^{O(r)}` is charged `-2` per variable, and `x'` lies
-one below `x`: so the term `V^{O(r)} · x` has the `O`-Maslov grading of `y`. -/
+/-- An empty rectangle of the stabilization from a state {lean}`y` to a center state $`x'` lowers
+the {name}`O`-Maslov grading by one once its weight $`V^{O(r)}` is charged $`-2` per variable, and
+$`x'` lies one below {lean}`x`: so the term $`V^{O(r)} \cdot x` has the {name}`O`-Maslov grading of
+{lean}`y`. -/
 theorem maslovOℤ_stabilizeX_eq_of_isEmpty {y : GridState (n + 1)}
     {r : GridRectangleBetween y (x.insertPoint s.succ (G.X s).succ)} (hr : r.IsEmpty) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).maslovOℤ y =
@@ -284,10 +300,10 @@ theorem maslovOℤ_stabilizeX_eq_of_isEmpty {y : GridState (n + 1)}
   rw [maslovOℤ_stabilizeX_insertPoint] at h
   omega
 
-/-- A rectangle of an `X`-marking homotopy of the stabilization from a state `y` to a center
-state `x'` lowers the Alexander grading by one once its weight `V^{O(r)}` is charged `-1` per
-variable, and `x'` lies one below `x`: so the term `V^{O(r)} · x` has the Alexander grading of
-`y`. -/
+/-- A rectangle of an {name}`X`-marking homotopy of the stabilization from a state {lean}`y` to a
+center state $`x'` lowers the Alexander grading by one once its weight $`V^{O(r)}` is charged $`-1`
+per variable, and $`x'` lies one below {lean}`x`: so the term $`V^{O(r)} \cdot x` has the Alexander
+grading of {lean}`y`. -/
 theorem alexander_stabilizeX_eq_of_mem_XHomotopyRectangles {k : Fin (n + 1)}
     {y : GridState (n + 1)} {r : GridRectangleBetween y (x.insertPoint s.succ (G.X s).succ)}
     (hr : r ∈ (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopyRectangles k y
@@ -302,8 +318,8 @@ theorem alexander_stabilizeX_eq_of_mem_XHomotopyRectangles {k : Fin (n + 1)}
 
 /-! ### The collapsed Alexander grading -/
 
-/-- **The collapsed Alexander grading of a center state.** The stabilization keeps the number of
-link components, so adding the center of the new block to a state of `G` gives a state of the
+/-- *The collapsed Alexander grading of a center state.* The stabilization keeps the number of
+link components, so adding the center of the new block to a state of {lean}`G` gives a state of the
 stabilization one lower in the collapsed Alexander grading. -/
 @[simp 1100] theorem collapsedAlexander_stabilizeX_insertPoint :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).collapsedAlexander
@@ -322,10 +338,10 @@ stabilization one lower in the collapsed Alexander grading. -/
       G.collapsedBidegree x - (1, 1) := by
   refine Prod.ext ?_ ?_ <;> simp
 
-/-- A rectangle of an `X`-marking homotopy of the stabilization from a state `y` to a center
-state `x'` lowers the collapsed Alexander grading by one once its weight `V^{O(r)}` is charged
-`-1` per variable, and `x'` lies one below `x`: so the term `V^{O(r)} · x` has the collapsed
-Alexander grading of `y`. -/
+/-- A rectangle of an {name}`X`-marking homotopy of the stabilization from a state {lean}`y` to a
+center state $`x'` lowers the collapsed Alexander grading by one once its weight $`V^{O(r)}` is
+charged $`-1` per variable, and $`x'` lies one below {lean}`x`: so the term $`V^{O(r)} \cdot x` has
+the collapsed Alexander grading of {lean}`y`. -/
 theorem collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles {k : Fin (n + 1)}
     {y : GridState (n + 1)} {r : GridRectangleBetween y (x.insertPoint s.succ (G.X s).succ)}
     (hr : r ∈ (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopyRectangles k y
@@ -351,7 +367,7 @@ namespace OddComponentGridDiagram
 variable {n : ℕ} (G : OddComponentGridDiagram n) (s : Fin n)
 
 /-- The stabilization of a grid diagram with an odd number of components that splits the
-`X`-marking of column `s`, as a grid diagram with an odd number of components. A center state
+$`X`-marking of column {lean}`s`, as a grid diagram with an odd number of components. A center state
 has doubled Alexander grading two below that of the state it comes from, so the parity of the
 number of components, which is that of the doubled Alexander grading of any state, is
 unchanged. -/
@@ -364,8 +380,8 @@ unchanged. -/
       GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint]
     exact ((G.val.even_alexanderTwoℤ_iff G.val.O).mpr G.property).sub even_two⟩
 
-/-- The underlying grid diagram of `G.stabilizeX s` is the stabilization splitting the
-`X`-marking of column `s`. -/
+/-- The underlying grid diagram of {lean}`G.stabilizeX s` is the stabilization splitting the
+$`X`-marking of column {lean}`s`. -/
 @[simp]
 theorem val_stabilizeX : (G.stabilizeX s).val = G.val.stabilizeX s.castSucc (G.val.X s).castSucc s
     :=

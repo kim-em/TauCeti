@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Diagonal
 public import TauCeti.KnotTheory.Grid.Commutation.Disjoint.Reduction
 public import TauCeti.KnotTheory.Grid.Differential.Square.SideOverlap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of overlapping domains in grid commutation
@@ -26,17 +29,17 @@ only with the geometric orientations, without carrying a negated disjointness pr
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_rectanglePentagon_overlap_eq_sameSide_add_mixedSide` and its
+* {forward}`TauCeti.GridDiagram.sum_rectanglePentagon_overlap_eq_sameSide_add_mixedSide` and its
   three analogues split each overlap coefficient sum by orientation.
-* `TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap` reduces
-  the chain-map equation to the oriented off-diagonal sums; diagonal coefficients are discharged
-  by the annulus calculation.
+* {forward}`TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap`
+  reduces the chain-map equation to the oriented off-diagonal sums; diagonal coefficients are
+  discharged by the annulus calculation.
 
 ## References
 
 This is the case division in the pentagon--rectangle juxtaposition argument of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

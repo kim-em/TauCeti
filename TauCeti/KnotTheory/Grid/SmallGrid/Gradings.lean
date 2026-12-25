@@ -9,33 +9,38 @@ public import TauCeti.KnotTheory.Grid.Grading.Parity
 public import TauCeti.KnotTheory.Grid.Unknot.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard two-by-two grid grading computation
 
 This file records the first explicit grading calculation for the grid-combinatorial lane.
 There are exactly two grid states in grid size two: the identity graph and the transposition
-graph. The standard `2 × 2` grid diagram used for the unknot has `O` markings on the identity
-graph and `X` markings on the transposition graph.
+graph. The standard $`2 \times 2` grid diagram used for the unknot has $`O` markings on the identity
+graph and $`X` markings on the transposition graph.
 
-The named states are available from `StateCardinality` and the standard diagram itself from
-`Unknot`, where it is the smallest member of the unknot grid family. Here we combine that
-small-grid API with the integer grading API to compute the two generators' Maslov and Alexander
-gradings in this concrete diagram, and package the diagram with its odd-component witness.
+The named states are available from {module}`TauCeti.KnotTheory.Grid.StateCardinality` and the
+standard diagram itself from the unknot module, where it is the smallest member of the unknot grid
+family. Here we combine that small-grid API with the integer grading API to compute the two
+generators' Maslov and Alexander gradings in this concrete diagram, and package the diagram with its
+odd-component witness.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.twoByTwo`: the standard two-by-two unknot grid packaged with
-  its odd-component witness.
+* {forward}`TauCeti.OddComponentGridDiagram.twoByTwo`: the standard two-by-two unknot grid packaged
+  with its odd-component witness.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovOℤ_twoByTwo_twoByTwoId`,
-  `TauCeti.GridDiagram.maslovXℤ_twoByTwo_twoByTwoId`,
-  `TauCeti.GridDiagram.alexander_twoByTwo_twoByTwoId`, and the corresponding `twoByTwoSwap`
-  lemmas: the exact small-grid bigrading data.
-* `TauCeti.GridDiagram.alexander_eq_neg_one_or_eq_zero_of_two`: in any `2 × 2` diagram every
-  generator has Alexander grading `-1` or `0`.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_twoByTwo_twoByTwoId`,
+  {forward}`TauCeti.GridDiagram.maslovXℤ_twoByTwo_twoByTwoId`,
+  {forward}`TauCeti.GridDiagram.alexander_twoByTwo_twoByTwoId`, and the corresponding
+  {name (full := TauCeti.GridState.twoByTwoSwap)}`twoByTwoSwap` lemmas: the exact small-grid
+  bigrading data.
+* {forward}`TauCeti.GridDiagram.alexander_eq_neg_one_or_eq_zero_of_two`: in any $`2 \times 2`
+  diagram every generator has Alexander grading $`-1` or $`0`.
 
 ## References
 
@@ -49,7 +54,7 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- The standard two-by-two diagram has `O` markings at `(0,0)` and `(1,1)`. -/
+/-- The standard two-by-two diagram has {name}`O` markings at $`(0,0)` and $`(1,1)`. -/
 @[simp]
 theorem twoByTwo_OSet :
     twoByTwo.OSet = {(0, 0), (1, 1)} := by
@@ -57,7 +62,7 @@ theorem twoByTwo_OSet :
   rcases p with ⟨c, r⟩
   fin_cases c <;> fin_cases r <;> simp [OSet_def]
 
-/-- The standard two-by-two diagram has `X` markings at `(0,1)` and `(1,0)`. -/
+/-- The standard two-by-two diagram has {name}`X` markings at $`(0,1)` and $`(1,0)`. -/
 @[simp]
 theorem twoByTwo_XSet :
     twoByTwo.XSet = {(0, 1), (1, 0)} := by
@@ -113,7 +118,8 @@ private theorem twoByTwoSwap_leCard_id : (Finset.univ.filter fun p : Fin 2 × Fi
   rw [hfilter]
   decide
 
-/-- In a `2 × 2` diagram, the integer `X`-Maslov grading of the `O`-marking state vanishes. -/
+/-- In a $`2 \times 2` diagram, the integer {name}`X`-Maslov grading of the {name}`O`-marking state
+vanishes. -/
 theorem maslovXℤ_O_of_two (G : GridDiagram 2) : G.maslovXℤ G.O = 0 := by
   rcases GridState.eq_twoByTwoId_or_eq_twoByTwoSwap G.O with hO | hO
   · rcases GridState.eq_twoByTwoId_or_eq_twoByTwoSwap G.X with hX | hX
@@ -131,63 +137,66 @@ theorem maslovXℤ_O_of_two (G : GridDiagram 2) : G.maslovXℤ G.O = 0 := by
     · exfalso
       exact G.disjoint 0 (by simp [hO, hX])
 
-/-- In a `2 × 2` diagram, the integer `O`-Maslov grading of the `X`-marking state vanishes. -/
+/-- In a $`2 \times 2` diagram, the integer {name}`O`-Maslov grading of the {name}`X`-marking state
+vanishes. -/
 theorem maslovOℤ_X_of_two (G : GridDiagram 2) : G.maslovOℤ G.X = 0 := by
   simpa using maslovXℤ_O_of_two G.swapMarkings
 
-/-- Twice the Alexander grading of the `O`-marking state in a `2 × 2` diagram is `-2`. -/
+/-- Twice the Alexander grading of the {name}`O`-marking state in a $`2 \times 2` diagram is $`-2`.
+-/
 theorem alexanderTwoℤ_O_of_two (G : GridDiagram 2) : G.alexanderTwoℤ G.O = -2 := by
   rw [alexanderTwoℤ_def, maslovOℤ_O, maslovXℤ_O_of_two]
   norm_num
 
-/-- Twice the Alexander grading of the `X`-marking state in a `2 × 2` diagram is `0`. -/
+/-- Twice the Alexander grading of the {name}`X`-marking state in a $`2 \times 2` diagram is $`0`.
+-/
 theorem alexanderTwoℤ_X_of_two (G : GridDiagram 2) : G.alexanderTwoℤ G.X = 0 := by
   rw [alexanderTwoℤ_def, maslovOℤ_X_of_two, maslovXℤ_X]
   norm_num
 
-/-- The Alexander grading of the `O`-marking state in a `2 × 2` diagram is `-1`. -/
+/-- The Alexander grading of the {name}`O`-marking state in a $`2 \times 2` diagram is $`-1`. -/
 theorem alexander_O_of_two (G : GridDiagram 2) : G.alexander G.O = -1 := by
   rw [alexander_def, G.maslovO_eq_intCast, G.maslovX_eq_intCast]
   rw [maslovOℤ_O, maslovXℤ_O_of_two]
   norm_num
 
-/-- The Alexander grading of the `X`-marking state in a `2 × 2` diagram is `0`. -/
+/-- The Alexander grading of the {name}`X`-marking state in a $`2 \times 2` diagram is $`0`. -/
 theorem alexander_X_of_two (G : GridDiagram 2) : G.alexander G.X = 0 := by
   rw [alexander_def, G.maslovO_eq_intCast, G.maslovX_eq_intCast]
   rw [maslovOℤ_X_of_two, maslovXℤ_X]
   norm_num
 
-/-- The integer `O`-Maslov grading of the identity generator in the standard two-by-two
-diagram is `-1`. -/
+/-- The integer {name}`O`-Maslov grading of the identity generator in the standard two-by-two
+diagram is $`-1`. -/
 theorem maslovOℤ_twoByTwo_twoByTwoId :
     twoByTwo.maslovOℤ GridState.twoByTwoId = -1 := by
   simpa using maslovOℤ_O twoByTwo
 
-/-- The integer `X`-Maslov grading of the identity generator in the standard two-by-two
-diagram is `0`. -/
+/-- The integer {name}`X`-Maslov grading of the identity generator in the standard two-by-two
+diagram is $`0`. -/
 theorem maslovXℤ_twoByTwo_twoByTwoId :
     twoByTwo.maslovXℤ GridState.twoByTwoId = 0 := by
   simpa using maslovXℤ_O_of_two twoByTwo
 
 /-- Twice the Alexander grading of the identity generator in the standard two-by-two diagram
-is `-2`. -/
+is $`-2`. -/
 theorem alexanderTwoℤ_twoByTwo_twoByTwoId :
     twoByTwo.alexanderTwoℤ GridState.twoByTwoId = -2 := by
   simpa using alexanderTwoℤ_O_of_two twoByTwo
 
-/-- The Alexander grading of the identity generator in the standard two-by-two diagram is `-1`. -/
+/-- The Alexander grading of the identity generator in the standard two-by-two diagram is $`-1`. -/
 theorem alexander_twoByTwo_twoByTwoId :
     twoByTwo.alexander GridState.twoByTwoId = -1 := by
   simpa using alexander_O_of_two twoByTwo
 
-/-- The integer `O`-Maslov grading of the transposition generator in the standard two-by-two
-diagram is `0`. -/
+/-- The integer {name}`O`-Maslov grading of the transposition generator in the standard two-by-two
+diagram is $`0`. -/
 theorem maslovOℤ_twoByTwo_twoByTwoSwap :
     twoByTwo.maslovOℤ GridState.twoByTwoSwap = 0 := by
   simpa using maslovOℤ_X_of_two twoByTwo
 
-/-- The integer `X`-Maslov grading of the transposition generator in the standard two-by-two
-diagram is `-1`. -/
+/-- The integer {name}`X`-Maslov grading of the transposition generator in the standard two-by-two
+diagram is $`-1`. -/
 theorem maslovXℤ_twoByTwo_twoByTwoSwap :
     twoByTwo.maslovXℤ GridState.twoByTwoSwap = -1 := by
   have h := maslovXℤ_X twoByTwo
@@ -195,18 +204,18 @@ theorem maslovXℤ_twoByTwo_twoByTwoSwap :
   simpa using h
 
 /-- Twice the Alexander grading of the transposition generator in the standard two-by-two
-diagram is `0`. -/
+diagram is $`0`. -/
 theorem alexanderTwoℤ_twoByTwo_twoByTwoSwap :
     twoByTwo.alexanderTwoℤ GridState.twoByTwoSwap = 0 := by
   simpa using alexanderTwoℤ_X_of_two twoByTwo
 
 /-- The Alexander grading of the transposition generator in the standard two-by-two diagram
-is `0`. -/
+is $`0`. -/
 theorem alexander_twoByTwo_twoByTwoSwap :
     twoByTwo.alexander GridState.twoByTwoSwap = 0 := by
   simpa using alexander_X_of_two twoByTwo
 
-/-- Every generator of an arbitrary `2 × 2` diagram has Alexander grading `-1` or `0`. -/
+/-- Every generator of an arbitrary $`2 \times 2` diagram has Alexander grading $`-1` or $`0`. -/
 theorem alexander_eq_neg_one_or_eq_zero_of_two (G : GridDiagram 2) (x : GridState 2) :
     G.alexander x = -1 ∨ G.alexander x = 0 := by
   have hx : x = G.O ∨ x = G.X := by
@@ -231,12 +240,12 @@ end GridDiagram
 
 namespace OddComponentGridDiagram
 
-/-- The standard `2 × 2` unknot grid diagram, as an odd-component grid diagram: it presents a
+/-- The standard $`2 \times 2` unknot grid diagram, as an odd-component grid diagram: it presents a
 knot, so its component count is one. -/
 abbrev twoByTwo : OddComponentGridDiagram 2 :=
   GridDiagram.twoByTwo.isKnot_of_two.toOddComponentGridDiagram
 
-/-- The identity generator in the standard two-by-two diagram has bidegree `(-1, -1)`. -/
+/-- The identity generator in the standard two-by-two diagram has bidegree $`(-1, -1)`. -/
 @[simp]
 theorem bidegree_twoByTwo_twoByTwoId :
     twoByTwo.bidegree GridState.twoByTwoId = (-1, -1) := by
@@ -249,7 +258,7 @@ theorem bidegree_twoByTwo_twoByTwoId :
       omega
     simpa only [bidegree_snd] using hA
 
-/-- The transposition generator in the standard two-by-two diagram has bidegree `(0, 0)`. -/
+/-- The transposition generator in the standard two-by-two diagram has bidegree $`(0, 0)`. -/
 @[simp]
 theorem bidegree_twoByTwo_twoByTwoSwap :
     twoByTwo.bidegree GridState.twoByTwoSwap = (0, 0) := by

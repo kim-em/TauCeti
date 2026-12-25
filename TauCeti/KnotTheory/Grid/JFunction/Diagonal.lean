@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.JFunction.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing the diagonal state against markings
 
-The diagonal grid state pairs against a marked square `(c, r)` with numerator
-`min c r + 1 + (n - 1 - max c r)`. Reversing both square coordinates preserves this
+The diagonal grid state pairs against a marked square $`(c, r)` with numerator
+{forward_lean}`min c r + 1 + (n - 1 - max c r)`. Reversing both square coordinates preserves this
 number. Thus the diagonal state provides a normalization point for comparing Alexander
 gradings under the half-turn of the torus.
 

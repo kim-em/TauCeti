@@ -64101,3 +64101,1025 @@ TauCeti/Probability/Martingale/OnCover/AtomlessApproximation.lean: {'math': 39, 
 TauCeti/Probability/Martingale/OnCover.lean: {'math': 46, 'todo': 7, 'forward': 9, 'name': 5, 'lean': 34, 'forward_lean': 1} tables=0 remaining=4 todo=7 long=0
 TauCeti/Probability/Martingale/OnCover/TransformBound.lean: {'math': 6, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
 TauCeti/Probability/Martingale/MaximalInequality/MixedNorm/BelowDiagonal.lean: {'math': 80, 'name': 13, 'todo': 32, 'forward': 6, 'module': 1, 'lean': 13} tables=0 remaining=10 todo=32 long=0
+TauCeti/Probability/Martingale/OptionalSampling.lean: {'forward': 6, 'lean': 28, 'math': 5, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Martingale/OnCover/TwoSidedStopping.lean: {'math': 26, 'name': 2, 'forward': 3, 'lean': 6, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Bochner.lean: {'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Cube.lean: {'forward_lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/OnCover/OneSplitApproximation.lean: {'math': 81, 'todo': 17, 'forward': 1, 'name': 4, 'lean': 25} tables=0 remaining=17 todo=17 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Contraction.lean: {'math': 2, 'lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/DirectSum.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/MaximalInequality/Weighted.lean: {'math': 99, 'todo': 39, 'module': 1, 'forward': 18, 'lean': 73, 'name': 3} tables=0 remaining=14 todo=39 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/FiniteModel.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/MaximalInequality/Lp.lean: {'math': 121, 'module': 2, 'todo': 22, 'name': 31, 'forward_lean': 1, 'forward': 28, 'lean': 26} tables=0 remaining=16 todo=22 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/FiniteFiltration.lean: {'name': 1, 'forward': 7, 'todo': 3, 'math': 5, 'lean': 7} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Martingale/OnCover/Stopping.lean: {'math': 82, 'name': 12, 'forward_lean': 1, 'forward': 6, 'todo': 9, 'lean': 40} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/Martingale/OnCover/SimpleApproximation.lean: {'math': 137, 'todo': 21, 'forward': 6, 'lean': 57, 'name': 1} tables=0 remaining=20 todo=21 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Basic.lean: {'math': 75, 'todo': 29, 'name': 13, 'forward_lean': 8, 'forward': 17, 'lean': 93} tables=0 remaining=22 todo=29 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Hilbert.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Symmetry.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/JumpNorm.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/FiniteRepresentability.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Refinement.lean: {'forward': 2, 'lean': 3, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/ScalarField.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Splice.lean: {'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Randomized.lean: {'math': 11, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Subordination/Basic.lean: {'math': 2, 'forward_lean': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/SupNorm.lean: {'math': 8, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Subordination/Sharpness.lean: {'math': 4, 'forward_lean': 1, 'name': 4, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/InitialValue.lean: {'math': 15, 'lean': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Transform.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Positivity.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/TypeCotype.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/PaleyWalsh/Terminal.lean: {'math': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/QuadraticSums.lean: {'forward': 6, 'math': 7, 'name': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Product.lean: {'math': 15, 'todo': 4, 'forward': 3, 'lean': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Martingale/RademacherMaximalFunction/Atomless.lean: {'todo': 3, 'math': 5, 'name': 7, 'forward': 1, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Martingale/Randomized/FiniteRepresentability.lean: {'math': 4, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/RightContinuousFiltration.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/RademacherMaximalFunction/OnCover.lean: {'name': 6, 'math': 33, 'module-unchecked': 1, 'forward': 5, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/SquareFunction/Basic.lean: {'todo': 1, 'math': 6, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Martingale/Reverse.lean: {'math': 7, 'forward': 2, 'name': 1, 'todo': 3, 'module': 1, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Martingale/Subordination/Basic.lean: {'forward_lean': 1, 'math': 1, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/SquareFunction/Bounds.lean: {'math': 8, 'forward_lean': 1, 'name': 2, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/RademacherMaximalFunction/Binary.lean: {'todo': 3, 'math': 50, 'name': 14, 'forward': 10, 'lean': 22} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Martingale/Subordination/L2.lean: {'math': 9, 'lean': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Martingale/RademacherMaximalFunction.lean: {'math': 81, 'todo': 7, 'module-unchecked': 1, 'forward': 16, 'lean': 19, 'name': 4} tables=0 remaining=3 todo=7 long=0
+TauCeti/Probability/Martingale/Subordination/Simple.lean: {'math': 6, 'forward_lean': 1, 'name': 4, 'forward': 1, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/StoppingNorm.lean: {'math': 34, 'forward': 5, 'name': 5, 'todo': 10, 'forward_lean': 1, 'lean': 10} tables=0 remaining=9 todo=10 long=0
+TauCeti/Probability/Martingale/RademacherMaximalFunction/ChangeExponent.lean: {'math': 57, 'name': 11, 'forward': 5, 'todo': 12, 'lean': 32} tables=0 remaining=4 todo=12 long=0
+TauCeti/Probability/Martingale/Symmetrization.lean: {'math': 5, 'lean': 1, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Subordination/Truncation.lean: {'math': 7, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Subordination/TwoSided.lean: {'forward_lean': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Boundedness.lean: {'math': 11, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Basic.lean: {'math': 12, 'todo': 2, 'forward': 1, 'lean': 19} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Martingale/Transform/Duality.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Matrix.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/LpCLM.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/ConjugateFactor.lean: {'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Interpolation.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/RobbinsSiegmund.lean: {'math': 89, 'todo': 36, 'forward': 6, 'lean': 35, 'name': 4} tables=0 remaining=12 todo=36 long=0
+TauCeti/Probability/Martingale/Transform/Boundedness/Path.lean: {'math': 46, 'name': 5, 'todo': 10, 'forward': 4, 'lean': 3} tables=0 remaining=1 todo=10 long=0
+TauCeti/Probability/Martingale/Transform/Cotlar.lean: {'math': 72, 'todo': 26, 'name': 6, 'forward': 3, 'lean': 8} tables=0 remaining=12 todo=26 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/Extrapolation.lean: {'math': 74, 'name': 10, 'todo': 22, 'forward': 3, 'lean': 12} tables=0 remaining=4 todo=22 long=0
+TauCeti/Probability/Martingale/Transform/GoodLambda.lean: {'math': 116, 'name': 4, 'todo': 16, 'forward': 1, 'lean': 42} tables=0 remaining=15 todo=16 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/Lp.lean: {'math': 101, 'name': 6, 'todo': 12, 'forward': 3, 'lean': 9} tables=0 remaining=7 todo=12 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/DualBound.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/Normalized.lean: {'math': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/PredictableJumps.lean: {'math': 9, 'name': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/WeakOne/Path.lean: {'math': 13, 'todo': 4, 'lean': 6} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/Path.lean: {'math': 41, 'forward': 3, 'lean': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/Adjoint.lean: {'math': 41, 'todo': 6, 'forward': 2, 'name': 2, 'lean': 17} tables=0 remaining=2 todo=6 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/Duality.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/OneSplit.lean: {'name': 5, 'module': 1, 'forward': 1, 'lean': 21, 'todo': 16, 'math': 17} tables=0 remaining=16 todo=16 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/FiniteLevels.lean: {'math': 2, 'todo': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/Basic.lean: {'math': 32, 'todo': 10, 'forward': 12, 'module-unchecked': 1, 'lean': 39} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/OrderedLimits.lean: {'lean': 2, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/WeakOne.lean: {'math': 65, 'todo': 20, 'forward': 2, 'name': 4, 'lean': 4} tables=0 remaining=6 todo=20 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/BinaryComparison.lean: {'math': 70, 'name': 8, 'forward': 3, 'lean': 25, 'todo': 5} tables=0 remaining=3 todo=5 long=0
+TauCeti/Probability/Martingale/Transform/Simple.lean: {'forward': 1, 'name': 2, 'math': 4, 'lean': 6, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Maximal/WeakOne/TwoSided.lean: {'math': 96, 'todo': 31, 'name': 6, 'forward': 2, 'lean': 21} tables=0 remaining=10 todo=31 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/Variation.lean: {'todo': 4, 'math': 35, 'name': 3, 'forward': 4, 'lean': 8} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/Path.lean: {'math': 48, 'todo': 15, 'forward': 8, 'lean': 24} tables=0 remaining=12 todo=15 long=0
+TauCeti/Probability/Martingale/Transform/OrderedLimits.lean: {'math': 75, 'todo': 3, 'forward': 3, 'module': 1, 'name': 2, 'lean': 8} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/RestrictScalars.lean: {'math': 56, 'name': 2, 'todo': 3, 'forward': 2, 'lean': 13} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Martingale/TreeAverage/Basic.lean: {'lean': 6, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/Normalization.lean: {'math': 138, 'todo': 25, 'forward': 6, 'name': 11, 'lean': 23} tables=0 remaining=13 todo=25 long=0
+TauCeti/Probability/Martingale/TreeAverage/SeparatedHulls.lean: {'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/StartedDistribution.lean: {'math': 74, 'todo': 8, 'name': 2, 'forward': 3, 'lean': 31} tables=0 remaining=1 todo=8 long=0
+TauCeti/Probability/Martingale/Transform/WeakOne.lean: {'math': 56, 'todo': 23, 'forward': 1, 'module-unchecked': 1, 'name': 2, 'lean': 18} tables=0 remaining=13 todo=23 long=0
+TauCeti/Probability/Martingale/TwoSidedStopping.lean: {'math': 21, 'name': 5, 'todo': 12, 'module': 1, 'forward': 5} tables=0 remaining=12 todo=12 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/LpExtension.lean: {'math': 119, 'todo': 17, 'name': 7, 'forward': 3, 'lean': 30} tables=0 remaining=13 todo=17 long=0
+TauCeti/Probability/Martingale/TypeCotype/FiniteRepresentability.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/Transform/WeakOne/TwoSided.lean: {'math': 71, 'todo': 12, 'name': 5, 'forward': 2, 'lean': 17} tables=0 remaining=5 todo=12 long=0
+TauCeti/Probability/Martingale/TypeCotype/CotypeTop.lean: {'math': 26, 'todo': 7, 'name': 3, 'forward': 2, 'lean': 4} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/Martingale/Transform/OperatorField/IntervalSum.lean: {'math': 154, 'todo': 21, 'name': 9, 'forward': 5, 'lean': 36} tables=0 remaining=17 todo=21 long=0
+TauCeti/Probability/Martingale/TypeCotype/Rademacher.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/UniformApproximation.lean: {'name': 1, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/TypeCotype/Reflexive.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Martingale/TypeCotype/Matrix.lean: {'math': 11, 'module': 2, 'todo': 15, 'forward': 3, 'lean': 13} tables=0 remaining=2 todo=15 long=0
+TauCeti/Probability/Martingale/TypeCotype/OnCover.lean: {'name': 7, 'math': 41, 'forward_lean': 5, 'forward': 6, 'lean': 12, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Martingale/WithDensity.lean: {'todo': 4, 'math': 8, 'name': 1, 'lean': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Martingale/VectorMeasure.lean: {'math': 15, 'todo': 14, 'forward': 5, 'lean': 9} tables=0 remaining=8 todo=14 long=0
+TauCeti/Probability/McDiarmid/RCLike.lean: {'name': 1, 'math': 3, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/McDiarmid/Independent.lean: {'math': 4, 'todo': 12, 'name': 2, 'lean': 1} tables=0 remaining=6 todo=12 long=0
+TauCeti/Probability/Martingale/TypeCotype/ChangeExponent.lean: {'math': 84, 'forward': 2, 'todo': 20, 'name': 7, 'lean': 33} tables=0 remaining=9 todo=20 long=0
+TauCeti/Probability/Moments/AbsThird.lean: {'math': 5, 'todo': 4, 'forward': 1} tables=0 remaining=0 todo=4 long=0
+TauCeti/Probability/McDiarmid/Basic.lean: {'math': 8, 'todo': 8, 'forward': 4, 'forward_lean': 1, 'name': 4, 'lean': 10} tables=0 remaining=5 todo=8 long=0
+TauCeti/Probability/Martingale/TypeCotype/Duality.lean: {'math': 80, 'todo': 24, 'name': 10, 'forward': 8, 'lean': 39} tables=0 remaining=9 todo=24 long=0
+TauCeti/Probability/Moments/Azuma.lean: {'forward': 7, 'math': 24, 'lean': 13, 'todo': 5, 'name': 6} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/Martingale/TypeCotype/Interpolation.lean: {'math': 124, 'todo': 12, 'forward': 10, 'name': 11, 'forward_lean': 1, 'lean': 57} tables=0 remaining=1 todo=12 long=0
+TauCeti/Probability/Martingale/TypeCotype/Lp.lean: {'math': 96, 'todo': 30, 'forward': 10, 'name': 10, 'forward_lean': 2, 'lean': 28} tables=0 remaining=5 todo=30 long=0
+TauCeti/Probability/Martingale/TypeCotype.lean: {'math': 155, 'todo': 18, 'forward': 33, 'module-unchecked': 1, 'name': 11, 'module': 1, 'lean': 91} tables=0 remaining=15 todo=18 long=0
+TauCeti/Probability/Moments/Basic.lean: {'forward': 37, 'math': 75, 'todo': 32, 'name': 7, 'forward_lean': 1, 'lean': 29} tables=0 remaining=20 todo=32 long=0
+TauCeti/Probability/Moments/BoundedApproximation.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/Bernstein/Moment.lean: {'math': 9, 'todo': 6, 'forward': 1, 'module': 1, 'lean': 2} tables=0 remaining=0 todo=6 long=0
+TauCeti/Probability/Moments/Complex.lean: {'math': 20, 'todo': 10, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=10 long=0
+TauCeti/Probability/Moments/Bennett.lean: {'math': 43, 'todo': 3, 'name': 5, 'module': 1, 'forward': 3, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Moments/Bernstein/Maximal.lean: {'math': 19, 'todo': 18, 'name': 1, 'forward': 2, 'lean': 3} tables=0 remaining=12 todo=18 long=0
+TauCeti/Probability/Moments/Bounded.lean: {'math': 23, 'forward': 5, 'todo': 11, 'lean': 10} tables=0 remaining=5 todo=11 long=0
+TauCeti/Probability/Moments/Chebyshev.lean: {'math': 30, 'todo': 17, 'name': 1, 'forward': 5, 'lean': 8} tables=0 remaining=2 todo=17 long=0
+TauCeti/Probability/Moments/Bernstein/Freedman.lean: {'math': 36, 'todo': 10, 'forward': 3, 'lean': 9, 'forward_lean': 1} tables=0 remaining=5 todo=10 long=0
+TauCeti/Probability/Moments/CompactDeterminacy.lean: {'math': 25, 'todo': 9, 'name': 4, 'module-unchecked': 1, 'forward': 4, 'lean': 23} tables=0 remaining=1 todo=9 long=0
+TauCeti/Probability/Moments/Bernstein/Basic.lean: {'math': 46, 'todo': 18, 'forward': 7, 'lean': 6} tables=0 remaining=3 todo=18 long=0
+TauCeti/Probability/Moments/CenteredTruncation.lean: {'todo': 22, 'math': 34, 'lean': 24, 'name': 1} tables=0 remaining=11 todo=22 long=0
+TauCeti/Probability/Moments/Convex.lean: {'math': 5, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/CenteredCovariance.lean: {'math': 30, 'todo': 20, 'name': 3, 'forward': 12, 'lean': 6} tables=0 remaining=9 todo=20 long=0
+TauCeti/Probability/Moments/Covariance/Hoeffding.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/CondVar.lean: {'math': 18, 'todo': 3, 'name': 2, 'forward': 4, 'lean': 19} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Moments/ConvolutionPower.lean: {'math': 14, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/Covariance/InfiniteMeasure.lean: {'math': 18, 'todo': 3, 'forward': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Moments/Covariance/Sum.lean: {'math': 10, 'todo': 15, 'forward': 2} tables=0 remaining=10 todo=15 long=0
+TauCeti/Probability/Moments/Covariance/Observations.lean: {'math': 20, 'todo': 15, 'forward': 6, 'lean': 10} tables=0 remaining=3 todo=15 long=0
+TauCeti/Probability/Moments/ComplexMGF.lean: {'math': 22, 'forward_lean': 9, 'forward': 10, 'todo': 10, 'name': 8, 'module': 1, 'lean': 19} tables=0 remaining=4 todo=10 long=0
+TauCeti/Probability/Moments/FiniteAverage.lean: {'todo': 3, 'math': 3, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Moments/Covariance/Basic.lean: {'math': 11, 'todo': 12, 'name': 3, 'forward': 15, 'attr': 1, 'lean': 21} tables=0 remaining=3 todo=12 long=0
+TauCeti/Probability/Moments/Fractional.lean: {'math': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/FenchelYoung.lean: {'math': 19, 'todo': 3, 'forward': 2, 'lean': 8} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Moments/GrowingOrder.lean: {'todo': 26, 'math': 32, 'forward': 3} tables=0 remaining=21 todo=26 long=0
+TauCeti/Probability/Moments/HansonWright.lean: {'math': 14, 'todo': 3, 'name': 1, 'forward_lean': 1, 'lean': 5} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Moments/LaplaceDeterminacy/Multivariate.lean: {'math': 5, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/CrossCovariance.lean: {'math': 30, 'todo': 7, 'forward': 19, 'lean': 43} tables=0 remaining=4 todo=7 long=0
+TauCeti/Probability/Moments/LaplaceDeterminacy/InnerProduct.lean: {'todo': 3, 'math': 8, 'forward': 2, 'lean': 1, 'name': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Moments/Lindeberg.lean: {'math': 22, 'name': 2, 'todo': 5, 'forward': 4, 'lean': 6} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/Moments/IntegrableExpMul.lean: {'name': 7, 'math': 36, 'lean': 13, 'todo': 10, 'forward': 15} tables=0 remaining=2 todo=10 long=0
+TauCeti/Probability/Moments/KolmogorovExponential.lean: {'math': 47, 'todo': 16, 'forward': 7, 'module': 1, 'lean': 5, 'name': 1} tables=0 remaining=3 todo=16 long=0
+TauCeti/Probability/Moments/LaplaceDeterminacy/Basic.lean: {'math': 27, 'forward': 3, 'todo': 3, 'name': 6, 'module-unchecked': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Moments/MarcinkiewiczZygmund.lean: {'todo': 16, 'math': 21, 'name': 4, 'forward': 2, 'lean': 2} tables=0 remaining=13 todo=16 long=0
+TauCeti/Probability/Moments/Determinacy.lean: {'math': 55, 'todo': 20, 'module-unchecked': 1, 'name': 14, 'module': 2, 'forward': 11, 'lean': 18} tables=0 remaining=6 todo=20 long=0
+TauCeti/Probability/Moments/Mixture.lean: {'math': 20, 'name': 2, 'forward_lean': 2, 'module': 1, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/Pi.lean: {'todo': 11, 'math': 15, 'name': 1, 'forward': 6, 'lean': 8} tables=0 remaining=5 todo=11 long=0
+TauCeti/Probability/Moments/Poisson/Chernoff.lean: {'math': 45, 'name': 2, 'forward': 3, 'lean': 2, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Moments/PaleyZygmund.lean: {'math': 42, 'forward': 4, 'todo': 2, 'lean': 7} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Moments/PowerTail.lean: {'todo': 1, 'math': 2, 'forward': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Moments/QuadraticForm/SecondMoment.lean: {'math': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/ProductVariance.lean: {'math': 11, 'todo': 6, 'forward': 2, 'lean': 6} tables=0 remaining=0 todo=6 long=0
+TauCeti/Probability/Moments/MatrixConcentration.lean: {'math': 55, 'todo': 10, 'module': 2, 'name': 2, 'forward': 9, 'lean': 31} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/Moments/Poisson/Tail.lean: {'math': 45, 'forward_lean': 2, 'todo': 9, 'name': 3, 'forward': 6, 'lean': 15} tables=0 remaining=2 todo=9 long=0
+TauCeti/Probability/Moments/Sample/Variance.lean: {'name': 3, 'module': 2, 'math': 7, 'forward': 2, 'todo': 3, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Moments/Poisson/MGF.lean: {'math': 51, 'todo': 29, 'forward': 4, 'lean': 17, 'name': 2} tables=0 remaining=19 todo=29 long=0
+TauCeti/Probability/Moments/Sample/Mean.lean: {'math': 50, 'todo': 36, 'module-unchecked': 1, 'name': 5, 'forward': 12, 'lean': 18} tables=0 remaining=16 todo=36 long=0
+TauCeti/Probability/Moments/Sample/Studentized.lean: {'math': 58, 'name': 4, 'forward': 4, 'todo': 5, 'lean': 12} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/Moments/SubGaussian/Gaussian/Real.lean: {'forward_lean': 1, 'math': 2, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/SubExponential.lean: {'math': 9, 'todo': 5, 'forward': 3, 'lean': 3} tables=0 remaining=0 todo=5 long=0
+TauCeti/Probability/Moments/SubGaussian/FiniteHoeffding.lean: {'forward': 3, 'todo': 14, 'math': 7, 'lean': 7} tables=0 remaining=14 todo=14 long=0
+TauCeti/Probability/Moments/SubGaussian/IsotropicRows.lean: {'math': 13, 'forward': 1, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/SubGaussian/Basic.lean: {'math': 13, 'forward': 1, 'name': 1, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/SubGaussian/Matrix.lean: {'math': 11, 'todo': 7, 'lean': 4, 'name': 1} tables=0 remaining=4 todo=7 long=0
+TauCeti/Probability/Moments/SubGaussian/LinearForms.lean: {'math': 8, 'todo': 6, 'forward_lean': 1, 'forward': 6, 'name': 2, 'lean': 16} tables=0 remaining=2 todo=6 long=0
+TauCeti/Probability/Moments/SubGaussian/AntiConcentration.lean: {'math': 17, 'forward': 2, 'name': 2, 'todo': 3, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Moments/SubGaussian/Gaussian/Multivariate.lean: {'math': 10, 'name': 2, 'todo': 5, 'forward': 2, 'forward_lean': 1, 'module': 1, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/Probability/Moments/SubGaussian/ExponentialMoments.lean: {'name': 1, 'forward': 6, 'math': 5, 'module-unchecked': 1, 'lean': 18, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Moments/SubGaussian/Matrix/SmallBall.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/SubGaussian/Net.lean: {'module-unchecked': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Moments/Tail/Basic.lean: {'math': 6, 'todo': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Moments/SubGaussian/Maximum.lean: {'math': 24, 'forward': 2, 'todo': 2, 'name': 2, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Moments/SubGaussian/SquaredSum.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/SubGaussian/SubExponential.lean: {'math': 7, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/Tail/Sum.lean: {'math': 6, 'todo': 6, 'name': 1, 'lean': 2} tables=0 remaining=3 todo=6 long=0
+TauCeti/Probability/Moments/SecondOrder.lean: {'math': 36, 'todo': 34, 'module-unchecked': 1, 'forward': 13, 'name': 3, 'lean': 23} tables=0 remaining=14 todo=34 long=0
+TauCeti/Probability/Moments/SubGamma.lean: {'math': 70, 'todo': 24, 'name': 2, 'forward_lean': 1, 'forward': 15, 'attr': 1, 'lean': 24} tables=0 remaining=15 todo=24 long=0
+TauCeti/Probability/Moments/SubspaceDistance.lean: {'forward': 7, 'math': 13, 'lean': 13, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Moments/Tail/Recursion.lean: {'math': 39, 'todo': 10, 'forward': 3, 'lean': 2, 'name': 1} tables=0 remaining=10 todo=10 long=0
+TauCeti/Probability/Moments/Tilted/Basic.lean: {'math': 20, 'todo': 4, 'name': 2, 'forward': 5, 'lean': 6} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/Moments/TruncationResidual.lean: {'todo': 16, 'math': 4, 'name': 3, 'lean': 1} tables=0 remaining=15 todo=16 long=0
+TauCeti/Probability/Moments/Variance/Bounded.lean: {'math': 4, 'forward': 1, 'lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Moments/WeightedTruncation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Moments/Tilted/SampleMean.lean: {'math': 26, 'todo': 4, 'forward': 2, 'lean': 12, 'forward_lean': 2} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Moments/SubGaussian/Vector.lean: {'math': 23, 'todo': 17, 'forward': 10, 'module-unchecked': 2, 'lean': 15, 'name': 3} tables=0 remaining=12 todo=17 long=0
+TauCeti/Probability/Moments/SubspaceDistance/Truncation.lean: {'math': 82, 'todo': 9, 'name': 3, 'forward': 3, 'lean': 16} tables=0 remaining=5 todo=9 long=0
+TauCeti/Probability/Moments/VanishingMoments.lean: {'math': 50, 'module-unchecked': 2, 'module': 3, 'forward': 5, 'name': 7, 'todo': 14, 'lean': 17} tables=0 remaining=9 todo=14 long=0
+TauCeti/Probability/OptimalStopping/Odds/LastSuccess.lean: {'math': 22, 'todo': 8, 'forward_lean': 2, 'forward': 2, 'lean': 2} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/MonteCarlo/Multilevel/Estimator.lean: {'todo': 11, 'math': 40, 'forward': 3, 'name': 3, 'forward_lean': 1, 'lean': 5} tables=0 remaining=11 todo=11 long=0
+TauCeti/Probability/MonteCarlo/Multilevel/Lipschitz.lean: {'todo': 16, 'math': 24, 'forward': 3, 'lean': 10} tables=0 remaining=9 todo=16 long=0
+TauCeti/Probability/OptimalStopping/LastSuccessReward.lean: {'math': 28, 'todo': 2, 'forward_lean': 2, 'forward': 7, 'lean': 13} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/MonteCarlo/ControlVariate.lean: {'todo': 42, 'math': 32, 'name': 6, 'forward': 6, 'lean': 5} tables=0 remaining=10 todo=42 long=0
+TauCeti/Probability/Moments/WeakConvergence.lean: {'math': 70, 'todo': 13, 'name': 7, 'forward': 11, 'module': 1, 'lean': 17} tables=0 remaining=1 todo=13 long=0
+TauCeti/Probability/MonteCarlo/Multilevel/Budget.lean: {'todo': 19, 'math': 119, 'forward': 8, 'lean': 14, 'name': 1} tables=0 remaining=10 todo=19 long=0
+TauCeti/Probability/OptimalStopping/Optimality.lean: {'math': 37, 'name': 4, 'todo': 10, 'forward_lean': 2, 'forward': 3, 'lean': 24} tables=0 remaining=10 todo=10 long=0
+TauCeti/Probability/Moments/Variance.lean: {'math': 50, 'todo': 30, 'forward': 34, 'name': 5, 'lean': 28} tables=0 remaining=10 todo=30 long=0
+TauCeti/Probability/OptimalStopping/ProphetInequality.lean: {'math': 43, 'todo': 20, 'forward': 5, 'lean': 17, 'name': 1} tables=0 remaining=17 todo=20 long=0
+TauCeti/Probability/OptimalStopping/Secretary/OptimalThreshold.lean: {'math': 45, 'forward_lean': 4, 'forward': 5, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/OptimalStopping/Secretary/ThresholdRule.lean: {'math': 54, 'forward_lean': 7, 'todo': 5, 'name': 1, 'forward': 4, 'lean': 10} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/OptimalStopping/Secretary/CountAbove.lean: {'math': 39, 'todo': 13, 'name': 4, 'forward_lean': 1, 'forward': 3, 'lean': 20} tables=0 remaining=3 todo=13 long=0
+TauCeti/Probability/OptimalStopping/SnellEnvelope.lean: {'math': 32, 'todo': 7, 'forward_lean': 1, 'forward': 5, 'name': 2, 'lean': 19} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/OptimalStopping/Secretary/FullInformation.lean: {'math': 37, 'todo': 12, 'name': 1, 'forward': 1, 'lean': 10} tables=0 remaining=11 todo=12 long=0
+TauCeti/Probability/OptimalStopping/Secretary/RelativeRanks.lean: {'math': 53, 'todo': 14, 'forward': 7, 'forward_lean': 5, 'name': 4, 'lean': 16} tables=0 remaining=10 todo=14 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/BackwardEquation.lean: {'math': 49, 'forward_lean': 1, 'todo': 22, 'name': 1, 'forward': 2, 'lean': 4} tables=0 remaining=9 todo=22 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/DirichletForm.lean: {'math': 20, 'forward_lean': 1, 'todo': 22, 'name': 1, 'forward': 4, 'lean': 8} tables=0 remaining=2 todo=22 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Basic.lean: {'forward_lean': 1, 'math': 66, 'todo': 23, 'forward': 15, 'lean': 26, 'name': 1} tables=0 remaining=9 todo=23 long=0
+TauCeti/Probability/Percolation/Dimension.lean: {'math': 21, 'name': 1, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PatternRace/ConwayReply.lean: {'math': 35, 'todo': 15, 'forward_lean': 7, 'name': 3, 'forward': 2, 'lean': 4} tables=0 remaining=8 todo=15 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Sharpness.lean: {'math': 30, 'todo': 1, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/PatternRace/Correlation.lean: {'lean': 59, 'math': 25, 'todo': 7, 'name': 2} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/Percolation/FirstPassage.lean: {'math': 48, 'forward_lean': 3, 'todo': 5, 'forward': 8, 'lean': 26, 'name': 1} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Generator.lean: {'forward_lean': 1, 'todo': 14, 'math': 14, 'forward': 10, 'lean': 5} tables=0 remaining=5 todo=14 long=0
+TauCeti/Probability/PatternRace/Race.lean: {'lean': 54, 'math': 16, 'name': 2, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Mehler.lean: {'math': 38, 'todo': 5, 'forward': 6, 'lean': 5} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/Percolation/Basic.lean: {'math': 58, 'forward_lean': 8, 'todo': 1, 'name': 1, 'forward': 13, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Hermite.lean: {'math': 22, 'forward_lean': 2, 'todo': 14, 'name': 5, 'forward': 3, 'lean': 4} tables=0 remaining=7 todo=14 long=0
+TauCeti/Probability/Percolation/BooleanModel.lean: {'math': 44, 'todo': 4, 'forward_lean': 4, 'forward': 14, 'name': 1, 'lean': 12} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Percolation/Line.lean: {'math': 16, 'forward': 6, 'name': 1, 'todo': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/OrnsteinUhlenbeck/Gradient.lean: {'math': 23, 'forward_lean': 1, 'todo': 27, 'forward': 7, 'lean': 24} tables=0 remaining=4 todo=27 long=0
+TauCeti/Probability/Percolation/TranslationInvariant.lean: {'name': 2, 'forward': 2, 'math': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Percolation/Monotone.lean: {'name': 2, 'math': 22, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Finite/ConfigurationBorel.lean: {'forward': 1, 'name': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Percolation/ZeroOne.lean: {'math': 21, 'name': 2, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Finite/ConfigLaw.lean: {'todo': 4, 'math': 14, 'forward': 4, 'lean': 11, 'name': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/Percolation/SelfAvoidingWalk.lean: {'name': 2, 'math': 40, 'todo': 3, 'forward': 4, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Percolation/TimeConstant.lean: {'math': 64, 'forward_lean': 1, 'todo': 7, 'forward': 10, 'lean': 9, 'name': 3} tables=0 remaining=4 todo=7 long=0
+TauCeti/Probability/PointProcess/Cox/ClusterKernels.lean: {'math': 42, 'todo': 9, 'forward_lean': 5, 'name': 1, 'forward': 5, 'lean': 1} tables=0 remaining=0 todo=9 long=0
+TauCeti/Probability/Percolation/Peierls.lean: {'math': 67, 'forward_lean': 3, 'name': 2, 'todo': 5, 'forward': 6, 'lean': 11} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/PointProcess/Finite/GNZ.lean: {'todo': 9, 'math': 19, 'forward': 5, 'lean': 13, 'name': 1} tables=0 remaining=3 todo=9 long=0
+TauCeti/Probability/PointProcess/Finite/Papangelou.lean: {'math': 21, 'todo': 7, 'forward': 5, 'lean': 11} tables=0 remaining=5 todo=7 long=0
+TauCeti/Probability/PointProcess/Finite/DLR.lean: {'math': 41, 'todo': 4, 'name': 1, 'forward_lean': 1, 'forward': 2, 'lean': 37} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/PointProcess/Finite/Markov.lean: {'math': 39, 'todo': 9, 'forward': 11, 'lean': 34, 'name': 1} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/PointProcess/Finite/Normalisability.lean: {'forward': 5, 'name': 4, 'todo': 11, 'math': 15, 'module': 1, 'lean': 12} tables=0 remaining=4 todo=11 long=0
+TauCeti/Probability/PointProcess/Finite/PairCounts.lean: {'math': 37, 'todo': 15, 'module-unchecked': 2, 'forward': 14, 'lean': 22} tables=0 remaining=14 todo=15 long=0
+TauCeti/Probability/PointProcess/Finite/PointMeasure.lean: {'todo': 5, 'name': 5, 'math': 9, 'forward': 3, 'lean': 9} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/PointProcess/Finite/Poisson/Campbell.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Finite/Gibbs.lean: {'todo': 14, 'math': 61, 'forward_lean': 2, 'forward': 20, 'lean': 9} tables=0 remaining=8 todo=14 long=0
+TauCeti/Probability/PointProcess/Finite/Multiscale.lean: {'math': 64, 'todo': 5, 'forward': 6, 'name': 3, 'module': 2, 'lean': 12} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/PointProcess/Finite/Poisson/AbsolutelyContinuous.lean: {'math': 9, 'todo': 9, 'forward': 4, 'lean': 29} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/PointProcess/Finite/Poisson/Density.lean: {'math': 13, 'todo': 12, 'forward_lean': 2, 'forward': 2, 'lean': 16, 'name': 2} tables=0 remaining=4 todo=12 long=0
+TauCeti/Probability/PointProcess/Finite/Stability.lean: {'math': 46, 'todo': 13, 'forward': 9, 'lean': 21} tables=0 remaining=8 todo=13 long=0
+TauCeti/Probability/PointProcess/Finite/Poisson/LogLinear.lean: {'math': 20, 'todo': 23, 'forward': 4, 'lean': 11} tables=0 remaining=6 todo=23 long=0
+TauCeti/Probability/PointProcess/Likelihood/KullbackLeibler.lean: {'name': 2, 'forward': 3, 'lean': 5, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Gibbs/LocalConvergence.lean: {'math': 15, 'todo': 16, 'forward': 6, 'name': 1, 'lean': 11} tables=0 remaining=3 todo=16 long=0
+TauCeti/Probability/PointProcess/Gibbs/WidomRowlinson.lean: {'math': 18, 'todo': 10, 'forward': 9, 'lean': 9} tables=0 remaining=4 todo=10 long=0
+TauCeti/Probability/PointProcess/Finite/Poisson/ConfigLaw.lean: {'math': 30, 'forward_lean': 2, 'todo': 22, 'forward': 24, 'name': 7, 'lean': 31} tables=0 remaining=8 todo=22 long=0
+TauCeti/Probability/PointProcess/Marking/Enumeration.lean: {'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Finite/Strauss/Integrability.lean: {'math': 45, 'module': 1, 'todo': 8, 'forward': 6, 'lean': 24} tables=0 remaining=5 todo=8 long=0
+TauCeti/Probability/PointProcess/Finite/Strauss/Basic.lean: {'math': 58, 'module': 1, 'todo': 10, 'forward': 11, 'lean': 19, 'name': 1} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/PointProcess/Likelihood/PoissonRatio.lean: {'math': 25, 'todo': 6, 'name': 2, 'forward': 2, 'lean': 8} tables=0 remaining=2 todo=6 long=0
+TauCeti/Probability/PointProcess/Marking/Optional.lean: {'forward': 2, 'name': 2, 'module': 1, 'lean': 9, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/PointProcess/Likelihood/Hellinger.lean: {'math': 44, 'todo': 9, 'forward': 2, 'name': 2, 'lean': 7} tables=0 remaining=0 todo=9 long=0
+TauCeti/Probability/PointProcess/Gibbs/LocalEnergy.lean: {'math': 78, 'lean': 30, 'todo': 18, 'name': 1, 'forward_lean': 1, 'forward': 9} tables=0 remaining=15 todo=18 long=0
+TauCeti/Probability/PointProcess/Likelihood/Experiment.lean: {'math': 46, 'todo': 24, 'forward_lean': 1, 'forward': 12, 'lean': 29, 'name': 9} tables=0 remaining=8 todo=24 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/Reconstruction.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/ParticleCount.lean: {'math': 4, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/Basic.lean: {'forward_lean': 1, 'math': 3, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/Stopping.lean: {'name': 1, 'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Marking/Tuple.lean: {'todo': 2, 'math': 2, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/Basic.lean: {'lean': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/Count.lean: {'math': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Construction.lean: {'forward': 2, 'name': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Acceptance.lean: {'lean': 3, 'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/CountingPath.lean: {'math': 16, 'forward_lean': 2, 'todo': 1, 'forward': 3, 'lean': 9, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/PointProcess/OccurrenceTime/Gap.lean: {'forward_lean': 1, 'math': 29, 'name': 1, 'todo': 3, 'lean': 18} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/PointProcess/Poisson/ComplexMGF.lean: {'math': 12, 'todo': 19, 'forward': 4, 'lean': 18} tables=0 remaining=2 todo=19 long=0
+TauCeti/Probability/PointProcess/Poisson/IntegerValued.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Independence.lean: {'module-unchecked': 1, 'math': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Finite.lean: {'math': 3, 'todo': 2, 'name': 2, 'lean': 6} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/Count.lean: {'math': 14, 'todo': 2, 'lean': 5, 'name': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/Law.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/LaplaceCharacterization.lean: {'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Laplace.lean: {'math': 12, 'todo': 1, 'forward': 2, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/PointProcess/Poisson/Intensity.lean: {'math': 16, 'todo': 11, 'forward': 7, 'lean': 8} tables=0 remaining=5 todo=11 long=0
+TauCeti/Probability/PointProcess/Poisson/CountingPath.lean: {'math': 32, 'todo': 6, 'forward': 2, 'name': 7, 'lean': 9} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/PointProcess/Poisson/PointProcess.lean: {'todo': 3, 'forward': 2, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/PointProcess/Poisson/Interarrival.lean: {'math': 19, 'todo': 6, 'name': 4, 'module': 2, 'lean': 17} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/PointProcess/Poisson/Sampling/Mecke.lean: {'forward': 1, 'name': 1, 'math': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Sampling/Counts.lean: {'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/OccurrenceTime.lean: {'todo': 2, 'math': 6, 'module': 2, 'lean': 6} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/Marking.lean: {'todo': 9, 'math': 12, 'forward': 2, 'lean': 21, 'name': 2} tables=0 remaining=6 todo=9 long=0
+TauCeti/Probability/PointProcess/Poisson/Flat.lean: {'math': 40, 'todo': 5, 'name': 1, 'forward': 4, 'lean': 10} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/PointProcess/Poisson/Simplicity.lean: {'math': 2, 'forward': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/PointProcess/Poisson/Superposition/Basic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Splitting.lean: {'math': 14, 'todo': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/ShotNoise.lean: {'todo': 7, 'math': 6, 'forward': 4, 'name': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/PointProcess/Poisson/Mecke.lean: {'math': 52, 'todo': 7, 'forward': 4, 'lean': 24} tables=0 remaining=1 todo=7 long=0
+TauCeti/Probability/PointProcess/Poisson/StrongLaw.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Superposition/Countable.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/Poisson/Temporal.lean: {'todo': 2, 'math': 2, 'forward': 1, 'module': 1, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/PointProcess/Poisson/Hyperplane.lean: {'math': 63, 'todo': 19, 'forward': 12, 'name': 1, 'lean': 20} tables=0 remaining=0 todo=19 long=0
+TauCeti/Probability/PointProcess/Stationary.lean: {'todo': 8, 'math': 25, 'forward': 2, 'lean': 3} tables=0 remaining=6 todo=8 long=0
+TauCeti/Probability/PointProcess/Poisson/Voronoi.lean: {'math': 41, 'todo': 2, 'forward': 3, 'lean': 16, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/PointProcess/Window/Cube.lean: {'forward_lean': 1, 'math': 10, 'forward': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/PointProcess/Temporal/Hawkes.lean: {'math': 18, 'todo': 6, 'forward': 3, 'lean': 9} tables=0 remaining=1 todo=6 long=0
+TauCeti/Probability/PointProcess/SummaryStatistics/CircleFraction.lean: {'math': 55, 'forward_lean': 3, 'forward': 4, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PointProcess/SummaryStatistics/KernelIntensity.lean: {'math': 33, 'todo': 4, 'forward': 4, 'lean': 10} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/PointProcess/Poisson/Thinning.lean: {'math': 28, 'todo': 19, 'name': 6, 'forward': 4, 'forward_lean': 1, 'lean': 21} tables=0 remaining=15 todo=19 long=0
+TauCeti/Probability/PointProcess/Temporal/Basic.lean: {'math': 39, 'todo': 9, 'forward': 8, 'lean': 12} tables=0 remaining=9 todo=9 long=0
+TauCeti/Probability/PolyaUrn/Basic.lean: {'math': 33, 'todo': 16, 'forward': 9, 'lean': 26, 'name': 1} tables=0 remaining=13 todo=16 long=0
+TauCeti/Probability/PolyaUrn/Counts.lean: {'math': 8, 'todo': 7, 'forward': 3, 'lean': 9} tables=0 remaining=3 todo=7 long=0
+TauCeti/Probability/PointProcess/Temporal/JacodLikelihood.lean: {'math': 77, 'todo': 44, 'forward': 8, 'name': 5, 'lean': 16} tables=0 remaining=12 todo=44 long=0
+TauCeti/Probability/PopulationGenetics/HardyWeinberg.lean: {'name': 1, 'forward': 2, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PopulationSampling/Reindex.lean: {'todo': 4, 'forward': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/PopulationSampling/Distinct.lean: {'math': 5, 'todo': 3, 'forward': 5, 'name': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/PopulationSampling/PoissonMGF.lean: {'math': 13, 'todo': 11, 'forward_lean': 2, 'forward': 2} tables=0 remaining=7 todo=11 long=0
+TauCeti/Probability/PopulationSampling/Basic.lean: {'math': 9, 'todo': 9, 'forward': 13, 'lean': 11, 'name': 4} tables=0 remaining=6 todo=9 long=0
+TauCeti/Probability/PopulationSampling/SimpleRandom.lean: {'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PolyaUrn/Predictive.lean: {'math': 21, 'todo': 12, 'module': 1, 'forward': 3, 'lean': 28, 'name': 1} tables=0 remaining=10 todo=12 long=0
+TauCeti/Probability/PopulationSampling/ConvexOrder.lean: {'math': 50, 'forward': 5, 'todo': 12, 'lean': 15} tables=0 remaining=2 todo=12 long=0
+TauCeti/Probability/PopulationSampling/Discrepancy.lean: {'todo': 14, 'math': 23, 'name': 14, 'forward': 7, 'lean': 20} tables=0 remaining=12 todo=14 long=0
+TauCeti/Probability/ProbabilityMassFunction/Finite.lean: {'module': 1, 'forward': 8, 'math': 4, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ProbabilityMassFunction/Marginal.lean: {'forward': 5, 'todo': 3, 'lean': 6} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/PopulationSampling/Map.lean: {'math': 25, 'name': 17, 'forward_lean': 1, 'todo': 11, 'forward': 15, 'lean': 26} tables=0 remaining=11 todo=11 long=0
+TauCeti/Probability/PopulationSampling/Finite.lean: {'math': 45, 'todo': 14, 'forward': 29, 'lean': 14, 'name': 8} tables=0 remaining=10 todo=14 long=0
+TauCeti/Probability/ProbabilityMassFunction/StdSimplex.lean: {'todo': 5, 'forward': 6, 'math': 3, 'name': 1, 'lean': 13} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/ProbabilityMassFunction/Minorization.lean: {'name': 1, 'todo': 10, 'math': 29, 'forward': 4, 'lean': 9} tables=0 remaining=5 todo=10 long=0
+TauCeti/Probability/Process/AccumulatedEnergy.lean: {'math': 11, 'forward': 1, 'lean': 4, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/PopulationSampling/Ties.lean: {'math': 21, 'todo': 7, 'name': 3, 'forward_lean': 2, 'forward': 3, 'lean': 10} tables=0 remaining=6 todo=7 long=0
+TauCeti/Probability/Process/AdditiveDrift.lean: {'math': 5, 'name': 2, 'lean': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array.lean: {'math': 8, 'forward': 1, 'todo': 3, 'forward_lean': 3, 'lean': 11, 'name': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/PopulationSampling/OnePair.lean: {'math': 52, 'todo': 25, 'forward_lean': 12, 'forward': 8, 'name': 3, 'module': 1, 'lean': 32} tables=0 remaining=25 todo=25 long=0
+TauCeti/Probability/Process/Array/AldousHoover/Basic.lean: {'todo': 3, 'forward': 9, 'lean': 3, 'name': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Process/Adapted.lean: {'math': 18, 'todo': 10, 'forward': 6, 'lean': 12} tables=0 remaining=8 todo=10 long=0
+TauCeti/Probability/Process/Array/AldousHoover/Frozen.lean: {'math': 11, 'forward': 4, 'todo': 1, 'lean': 5, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Array/AldousHoover/Joint/Assembly.lean: {'name': 4, 'math': 1, 'forward': 4, 'forward_lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Array/AldousHoover/NoiseSplit.lean: {'forward': 1, 'name': 3, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array/Context.lean: {'math': 5, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array/Diagonal.lean: {'lean': 3, 'forward_lean': 1, 'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array/FinitaryAction.lean: {'math': 2, 'name': 3, 'todo': 3, 'forward_lean': 1, 'forward': 5} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/Array/Block.lean: {'forward_lean': 1, 'math': 4, 'forward': 2, 'module-unchecked': 1, 'lean': 19, 'todo': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/Process/Array/Tail/Basic.lean: {'lean': 6, 'math': 3, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/Array/Tail/ConditionalLaw.lean: {'module-unchecked': 1, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/AttainedMinimum.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array/AldousHoover/RowLaw.lean: {'math': 10, 'todo': 6, 'forward': 6, 'lean': 4, 'name': 2, 'forward_lean': 2} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/Process/BlockAverage/Measurable.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Array/RowCoding.lean: {'math': 12, 'todo': 3, 'name': 2, 'lean': 6} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/BlockAverage/Birkhoff.lean: {'name': 1, 'math': 4, 'todo': 1, 'module': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/BlockAverage/Tail.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/BlockAverage/Measure.lean: {'todo': 1, 'math': 7} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/CountableLevelLocalizer.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/BlockAverage/Basic.lean: {'todo': 10, 'math': 17, 'attr': 1, 'forward': 8, 'module': 2, 'module-unchecked': 7, 'forward_lean': 1, 'lean': 20} tables=0 remaining=8 todo=10 long=0
+TauCeti/Probability/Process/ContinuousAE.lean: {'math': 5, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Debut.lean: {'math': 2, 'todo': 2, 'lean': 7} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/DenseObservations.lean: {'math': 6, 'lean': 6, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/ElementaryDensity.lean: {'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/DisjointWindow.lean: {'forward_lean': 3, 'math': 16, 'todo': 7, 'forward': 5, 'module-unchecked': 3, 'lean': 10, 'name': 1} tables=0 remaining=3 todo=7 long=0
+TauCeti/Probability/Process/DyadicGrid.lean: {'math': 37, 'forward': 1, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/PopulationSampling/RepeatedValues.lean: {'math': 62, 'todo': 30, 'name': 4, 'forward_lean': 12, 'forward': 21, 'lean': 22} tables=0 remaining=30 todo=30 long=0
+TauCeti/Probability/Process/Cylinder.lean: {'math': 12, 'todo': 25, 'forward_lean': 3, 'forward': 9, 'lean': 17, 'name': 11, 'tactic': 1} tables=0 remaining=20 todo=25 long=0
+TauCeti/Probability/Process/ExitExhaustion.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/EndpointQuadraticVariation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/EnergyLocalizer.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Atom.lean: {'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Excursion/Reconstruction.lean: {'math': 3, 'name': 2, 'forward': 2, 'lean': 7} tables=0 remaining=1 todo=0 long=0
+TauCeti/Probability/Process/Excursion/Basic.lean: {'module-unchecked': 1, 'lean': 10, 'math': 3, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/BackwardLimit.lean: {'math': 2, 'todo': 3, 'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/Filtration/AmbientNullAugmentation.lean: {'forward': 3, 'name': 7, 'lean': 10, 'todo': 2, 'math': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/Filtration/Comp.lean: {'forward': 11, 'math': 10, 'name': 3, 'todo': 4, 'lean': 14} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/Process/EmpiricalMeasure.lean: {'todo': 7, 'forward': 7, 'math': 17, 'name': 5, 'lean': 9} tables=0 remaining=3 todo=7 long=0
+TauCeti/Probability/Process/Filtration/Comap.lean: {'math': 25, 'todo': 3, 'forward': 4, 'lean': 9} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/Excursion/MarkovChain.lean: {'math': 11, 'forward': 17, 'module': 2, 'name': 5, 'lean': 20} tables=0 remaining=1 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Completion.lean: {'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Measurable.lean: {'math': 2, 'forward': 1, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/NullAugmentation.lean: {'forward': 2, 'name': 1, 'lean': 4, 'todo': 1, 'math': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Filtration/HalfLineAtom.lean: {'math': 34, 'forward_lean': 1, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Natural.lean: {'forward': 4, 'math': 8, 'lean': 10, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/Filtration/Draw.lean: {'math': 17, 'todo': 6, 'forward': 4, 'lean': 7} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/Process/Filtration/RightCont.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Progressive.lean: {'todo': 1, 'math': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/FiniteGrid.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Filtration/Optional.lean: {'math': 18, 'todo': 4, 'name': 1, 'forward': 2, 'lean': 12, 'forward_lean': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/Process/Filtration/Interleave.lean: {'math': 31, 'todo': 12, 'name': 1, 'forward': 7, 'lean': 19} tables=0 remaining=11 todo=12 long=0
+TauCeti/Probability/Process/Filtration/TruncTop.lean: {'todo': 1, 'math': 7, 'forward': 3, 'lean': 13} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Filtration/Ray.lean: {'math': 13, 'todo': 6, 'forward': 4, 'lean': 5} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/Process/HittingTime/GeometricTail.lean: {'forward': 2, 'math': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/HittingTime.lean: {'math': 22, 'todo': 3, 'name': 1, 'lean': 21} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/HittingTime/Countable.lean: {'math': 5, 'lean': 10, 'name': 1, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/HittingTime/Grid.lean: {'forward_lean': 1, 'math': 13, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Indistinguishable.lean: {'forward': 2, 'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/IIDMixture/Coding.lean: {'math': 7, 'todo': 2, 'name': 1, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/HittingTime/Meeting.lean: {'math': 20, 'todo': 3, 'forward': 5, 'lean': 15} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/IIDMixture/Basic.lean: {'math': 14, 'todo': 10, 'module-unchecked': 1, 'lean': 16, 'name': 1} tables=0 remaining=8 todo=10 long=0
+TauCeti/Probability/Process/JohnNirenberg/Inequality.lean: {'math': 56, 'todo': 13, 'forward': 6, 'forward_lean': 1, 'name': 2, 'lean': 9} tables=0 remaining=2 todo=13 long=0
+TauCeti/Probability/Process/Kolmogorov/Edges.lean: {'math': 16, 'todo': 2, 'lean': 6, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/HittingTime/Basic.lean: {'name': 6, 'math': 58, 'forward': 29, 'lean': 66, 'todo': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/Process/LevelLocalizer.lean: {'todo': 2, 'lean': 6} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/Kolmogorov/Basic.lean: {'name': 6, 'forward': 3, 'todo': 2, 'math': 7, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Process/JohnNirenberg/Centered.lean: {'math': 73, 'name': 2, 'todo': 5, 'forward': 5, 'lean': 12} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/Process/HittingTime/Orbit.lean: {'name': 2, 'math': 34, 'todo': 10, 'forward_lean': 3, 'forward': 15, 'lean': 34} tables=0 remaining=9 todo=10 long=0
+TauCeti/Probability/Process/JohnNirenberg/RademacherSum.lean: {'math': 66, 'todo': 3, 'name': 8, 'module': 1, 'forward': 6, 'forward_lean': 1, 'lean': 16} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Process/Kolmogorov/Chentsov.lean: {'math': 59, 'todo': 11, 'name': 6, 'module': 3, 'forward': 4, 'lean': 18, 'forward_lean': 1} tables=0 remaining=11 todo=11 long=0
+TauCeti/Probability/Process/JohnNirenberg/Oscillation.lean: {'math': 81, 'todo': 12, 'forward': 5, 'lean': 29, 'name': 1} tables=0 remaining=4 todo=12 long=0
+TauCeti/Probability/Process/JohnNirenberg/StoppedOscillation.lean: {'math': 70, 'todo': 4, 'forward': 6, 'name': 2, 'lean': 50} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/Process/LocalProperty.lean: {'todo': 2, 'math': 2, 'forward': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/LimitAtBot.lean: {'math': 13, 'todo': 4, 'forward': 2, 'name': 1, 'lean': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Process/JohnNirenberg/Terminal.lean: {'math': 130, 'todo': 13, 'forward': 7, 'name': 3, 'lean': 36} tables=0 remaining=8 todo=13 long=0
+TauCeti/Probability/Process/MarkovChain.lean: {'math': 63, 'todo': 23, 'name': 10, 'forward': 31, 'forward_lean': 2, 'module-unchecked': 1, 'lean': 65} tables=0 remaining=19 todo=23 long=0
+TauCeti/Probability/Process/PathLaw/Array.lean: {'math': 1, 'forward': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/MonotoneAE.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Patching.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Occupation.lean: {'forward_lean': 1, 'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/PartitionFiltration.lean: {'forward': 3, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/PathLaw/Continuous.lean: {'math': 7, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/PathLaw/Filtration.lean: {'name': 3, 'math': 6, 'todo': 4, 'lean': 12} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Process/OscillationExit.lean: {'math': 14, 'todo': 5, 'forward': 5, 'name': 3, 'module': 1, 'lean': 14} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/Process/PathLaw/FinitaryAction.lean: {'name': 7, 'math': 2, 'todo': 2, 'forward_lean': 4, 'forward': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/MixedMarkovChain.lean: {'math': 18, 'todo': 8, 'forward': 9, 'module-unchecked': 1, 'name': 5, 'lean': 14, 'forward_lean': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/Process/PathLaw/Joint.lean: {'math': 4, 'todo': 4, 'forward': 5, 'name': 1, 'lean': 2} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Process/PathLaw/Basic.lean: {'math': 23, 'todo': 7, 'forward': 13, 'forward_lean': 3, 'name': 10, 'module-unchecked': 1, 'lean': 36} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/Process/PathLaw/FiniteMarginals.lean: {'math': 9, 'forward_lean': 2, 'name': 3, 'forward': 6, 'todo': 6, 'lean': 9} tables=0 remaining=4 todo=6 long=0
+TauCeti/Probability/Process/PathLaw/InvariantConditionalLaw.lean: {'todo': 6, 'forward': 5, 'math': 4, 'module-unchecked': 1, 'name': 6, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/Probability/Process/PathLaw/Mixture.lean: {'math': 10, 'todo': 5, 'module-unchecked': 1, 'lean': 12, 'name': 2} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/Process/MultiplicativeDrift.lean: {'math': 30, 'todo': 24, 'forward': 3, 'name': 1, 'lean': 20} tables=0 remaining=23 todo=24 long=0
+TauCeti/Probability/Process/PathLaw/ProcessShift.lean: {'math': 6, 'forward_lean': 2, 'todo': 5, 'module-unchecked': 1, 'attr': 1, 'forward': 3, 'lean': 9, 'name': 1} tables=0 remaining=5 todo=5 long=0
+TauCeti/Probability/Process/PathLaw/Marginals.lean: {'math': 21, 'todo': 6, 'name': 4, 'forward': 13, 'forward_lean': 1, 'lean': 14} tables=0 remaining=4 todo=6 long=0
+TauCeti/Probability/Process/Poisson/Characterization.lean: {'math': 3, 'name': 1, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Process/Poisson/Existence.lean: {'math': 6, 'forward': 3, 'name': 3, 'forward_lean': 1, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Poisson/Martingale.lean: {'math': 5, 'name': 2, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Process/Poisson/Microscopic.lean: {'math': 4, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Poisson/Shift.lean: {'math': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Poisson/Augmentation.lean: {'math': 16, 'todo': 13, 'forward': 4, 'module-unchecked': 2, 'lean': 5} tables=0 remaining=9 todo=13 long=0
+TauCeti/Probability/Process/Poisson/Simplicity.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Poisson/Stopping.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Occupation/Measure.lean: {'math': 56, 'todo': 87, 'forward': 18, 'name': 2, 'lean': 37} tables=0 remaining=85 todo=87 long=0
+TauCeti/Probability/Process/Poisson/Regularization.lean: {'forward': 3, 'math': 26, 'name': 3, 'todo': 4, 'lean': 7} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Process/PathLaw/Shift.lean: {'name': 6, 'math': 27, 'forward': 8, 'forward_lean': 2, 'todo': 19, 'module': 1, 'lean': 40, 'module-unchecked': 1} tables=0 remaining=16 todo=19 long=0
+TauCeti/Probability/Process/Poisson/StrongLaw.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Poisson/JumpTimes.lean: {'math': 27, 'todo': 10, 'forward': 7, 'lean': 15, 'name': 1} tables=0 remaining=12 todo=10 long=0
+TauCeti/Probability/Process/Predictable/Basic.lean: {'lean': 5, 'math': 6, 'todo': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/Poisson/Thinning.lean: {'math': 20, 'forward': 1, 'lean': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Poisson/Superposition.lean: {'math': 15, 'forward': 6, 'name': 1, 'lean': 14, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Predictable/StoppingTime.lean: {'math': 6, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Predictable/Truncation.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Poisson/Filtered.lean: {'forward_lean': 1, 'math': 48, 'todo': 8, 'forward': 27, 'lean': 35, 'name': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/Process/Progressive.lean: {'math': 4, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/QuadraticVariation.lean: {'forward': 2, 'name': 1, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Predictable/Measure.lean: {'math': 21, 'todo': 5, 'name': 8, 'forward': 4, 'lean': 9} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/Process/ReturnGapRenewal.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Restart.lean: {'math': 5, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Basic.lean: {'math': 9, 'name': 9, 'forward': 10, 'module': 1, 'lean': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Complete.lean: {'forward': 3, 'name': 5, 'math': 2, 'todo': 6, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/Probability/Process/SimpleCountingPath.lean: {'forward': 1, 'math': 22, 'todo': 1, 'lean': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/RunningMax.lean: {'math': 21, 'todo': 11, 'forward': 9, 'lean': 16} tables=0 remaining=6 todo=11 long=0
+TauCeti/Probability/Process/RademacherSum.lean: {'math': 44, 'todo': 3, 'name': 1, 'forward': 1, 'lean': 22} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/Process/SimpleProcess/Basic.lean: {'todo': 32, 'math': 61, 'forward': 18, 'link': 2, 'name': 3, 'lean': 27} tables=0 remaining=22 todo=32 long=0
+TauCeti/Probability/Process/SkorokhodSpace/LogSlope/Interpolation.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/LogConvergence.lean: {'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Continuous.lean: {'forward': 2, 'todo': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/SkorokhodSpace/MaxJump.lean: {'math': 6, 'todo': 3, 'forward': 2, 'lean': 6} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Convergence.lean: {'forward': 7, 'todo': 1, 'math': 3, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/SkorokhodSpace/J1EDist/Bounds.lean: {'forward': 3, 'lean': 11, 'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Extrema.lean: {'todo': 3, 'forward': 3, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Evaluation.lean: {'math': 11, 'name': 1, 'forward': 2, 'lean': 9, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/SkorokhodSpace/LogSlope/Limit.lean: {'forward': 6, 'math': 6, 'todo': 11, 'lean': 4} tables=0 remaining=8 todo=11 long=0
+TauCeti/Probability/Process/SkorokhodSpace/LogSlope.lean: {'todo': 8, 'math': 31, 'forward': 12, 'lean': 23} tables=0 remaining=2 todo=8 long=0
+TauCeti/Probability/Process/SkorokhodSpace/TimeChange.lean: {'forward': 3, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Lifetime.lean: {'math': 51, 'forward_lean': 3, 'todo': 4, 'forward': 9, 'name': 3, 'lean': 7} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Topology.lean: {'name': 7, 'math': 1, 'forward': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Stieltjes/Basic.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/RunningSup.lean: {'math': 24, 'forward_lean': 1, 'todo': 3, 'forward': 8, 'lean': 9} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/Stieltjes/Integral.lean: {'math': 3, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Modulus.lean: {'math': 38, 'todo': 5, 'name': 1, 'forward': 3, 'lean': 4} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Measurable.lean: {'math': 13, 'todo': 5, 'forward': 12, 'name': 13, 'module': 1, 'lean': 8} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/Process/Stieltjes/VectorMeasure.lean: {'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Process/SkorokhodSpace/StepPath.lean: {'todo': 12, 'math': 37, 'forward': 9, 'forward_lean': 1, 'lean': 14, 'name': 1} tables=0 remaining=11 todo=12 long=0
+TauCeti/Probability/Process/SkorokhodSpace/Separable.lean: {'math': 21, 'name': 7, 'todo': 12, 'forward': 3, 'module': 1, 'lean': 14} tables=0 remaining=10 todo=12 long=0
+TauCeti/Probability/Process/StochasticInterval.lean: {'math': 21, 'todo': 2, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Process/SkorokhodSpace/J1EDist.lean: {'todo': 21, 'math': 37, 'name': 23, 'forward': 22, 'lean': 34} tables=0 remaining=1 todo=21 long=0
+TauCeti/Probability/Process/Tail/Comap.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/StoppingApproximation.lean: {'math': 6, 'forward': 2, 'name': 1, 'lean': 7, 'forward_lean': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Process/SuccessorArray.lean: {'module': 1, 'todo': 2, 'math': 6, 'forward': 7, 'lean': 9, 'name': 2, 'forward_lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Process/Stratonovich.lean: {'math': 18, 'todo': 1, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Process/Tail/Basic.lean: {'math': 11, 'todo': 11, 'forward': 8, 'name': 9, 'lean': 9, 'forward_lean': 1} tables=0 remaining=9 todo=11 long=1
+TauCeti/Probability/Process/Tail/ConditionalLaw/BlockCylinder.lean: {'math': 3, 'forward_lean': 1, 'todo': 1, 'lean': 3} tables=0 remaining=2 todo=1 long=0
+TauCeti/Probability/Process/SuccessiveVisits.lean: {'forward_lean': 2, 'math': 12, 'forward': 4, 'todo': 3, 'lean': 28, 'name': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Process/Tail/InfinitePi.lean: {'math': 5, 'name': 3, 'module-unchecked': 1, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Tail/ConditionalLaw/Integral.lean: {'todo': 4, 'math': 13, 'forward': 2, 'name': 5, 'module': 1, 'lean': 3} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Process/Tail/ReverseFiltration.lean: {'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Tail/ConditionalLaw/Basic.lean: {'math': 10, 'todo': 18, 'forward_lean': 1, 'module-unchecked': 2, 'forward': 7, 'name': 3, 'lean': 17} tables=0 remaining=17 todo=18 long=0
+TauCeti/Probability/Process/StoppedValue.lean: {'math': 41, 'todo': 22, 'name': 2, 'forward': 16, 'lean': 40} tables=0 remaining=21 todo=22 long=0
+TauCeti/Probability/Process/Tail/Product.lean: {'todo': 3, 'forward': 11, 'math': 25, 'name': 4, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/Process/Stopping.lean: {'forward': 14, 'todo': 24, 'math': 29, 'lean': 51, 'name': 1} tables=0 remaining=23 todo=24 long=0
+TauCeti/Probability/Process/Tail/Subshift.lean: {'math': 27, 'name': 4, 'todo': 3, 'forward': 4, 'lean': 5} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Process/TimeAverage.lean: {'name': 1, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Tail/ShiftInvariant.lean: {'math': 8, 'todo': 2, 'name': 24, 'forward': 10, 'module': 1, 'lean': 8, 'forward_lean': 1, 'attr': 1, 'tactic': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Process/TimeIntegral.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Tail/ProperAction.lean: {'math': 57, 'name': 2, 'forward': 8, 'lean': 22, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Process/Telegraph/Basic.lean: {'math': 38, 'forward': 7, 'todo': 4, 'name': 2, 'module-unchecked': 3, 'forward_lean': 2, 'lean': 11} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/Process/TimeMeasure.lean: {'forward_lean': 1, 'math': 25, 'forward': 6, 'lean': 7, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Telegraph/Moments.lean: {'math': 42, 'name': 2, 'forward': 4, 'lean': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Process/Telegraph/FirstSwitch.lean: {'math': 31, 'forward_lean': 1, 'todo': 10, 'name': 2, 'module-unchecked': 1, 'forward': 2, 'lean': 15} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/Process/Telegraph/KacSystem.lean: {'math': 40, 'forward_lean': 1, 'todo': 7, 'name': 1, 'forward': 3, 'lean': 9} tables=0 remaining=1 todo=7 long=0
+TauCeti/Probability/Process/TwoSidedStopping.lean: {'math': 51, 'todo': 35, 'forward': 13, 'name': 6, 'lean': 38} tables=0 remaining=33 todo=35 long=0
+TauCeti/Probability/Process/UniformLimit.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Variation.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Process/Version.lean: {'todo': 2, 'forward': 2, 'math': 1, 'lean': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/ProductMeasure/Prod.lean: {'todo': 2, 'math': 3, 'forward': 1, 'lean': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Quantile/Discrete.lean: {'math': 3, 'name': 2, 'forward': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ProductMeasure/CondExp.lean: {'todo': 4, 'math': 9, 'forward': 1, 'lean': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/Quantile/Finite.lean: {'math': 16, 'forward': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ProductMeasure/Harris.lean: {'lean': 32, 'math': 17, 'forward_lean': 1, 'forward': 3, 'name': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Quantile/IntervalWeight.lean: {'math': 41, 'todo': 16, 'forward': 2, 'lean': 17} tables=0 remaining=11 todo=16 long=0
+TauCeti/Probability/Quantile/Median.lean: {'math': 25, 'todo': 7, 'forward': 7, 'lean': 4, 'name': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/Queueing/ErlangLoss/Stationary.lean: {'math': 11, 'todo': 17, 'forward': 4, 'module-unchecked': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=17 long=0
+TauCeti/Probability/QueueingNetwork/Jackson/Law.lean: {'forward_lean': 2, 'math': 8, 'todo': 5, 'forward': 5, 'name': 2, 'lean': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/Probability/Queueing/MM1N.lean: {'math': 89, 'todo': 5, 'forward': 9, 'forward_lean': 2, 'lean': 9} tables=0 remaining=0 todo=5 long=0
+TauCeti/Probability/Queueing/ErlangLoss.lean: {'math': 81, 'todo': 22, 'forward': 11, 'forward_lean': 2, 'name': 2, 'lean': 12} tables=0 remaining=5 todo=22 long=0
+TauCeti/Probability/Queueing/MachineRepair.lean: {'math': 45, 'todo': 20, 'forward_lean': 5, 'forward': 5, 'lean': 8} tables=0 remaining=0 todo=20 long=0
+TauCeti/Probability/Quantile/Map.lean: {'math': 77, 'todo': 12, 'name': 4, 'forward': 19, 'lean': 36} tables=0 remaining=12 todo=12 long=0
+TauCeti/Probability/ProductMeasure.lean: {'math': 42, 'todo': 49, 'forward': 20, 'forward_lean': 3, 'name': 15, 'lean': 29} tables=0 remaining=41 todo=49 long=0
+TauCeti/Probability/Queueing/Engset.lean: {'math': 71, 'todo': 33, 'forward_lean': 3, 'forward': 7, 'lean': 16, 'name': 1} tables=0 remaining=0 todo=33 long=0
+TauCeti/Probability/QueueingNetwork/GordonNewell.lean: {'math': 38, 'todo': 12, 'forward_lean': 6, 'name': 13, 'forward': 6, 'lean': 28} tables=0 remaining=7 todo=12 long=0
+TauCeti/Probability/QueueingNetwork/Jackson/Basic.lean: {'math': 63, 'todo': 16, 'forward_lean': 2, 'forward': 4, 'lean': 25, 'name': 3} tables=0 remaining=7 todo=16 long=0
+TauCeti/Probability/RandomClosedSet/BooleanModel/Capacity.lean: {'math': 16, 'name': 3, 'todo': 10, 'forward': 3, 'lean': 4} tables=0 remaining=5 todo=10 long=0
+TauCeti/Probability/RandomClosedSet/BooleanModel/Basic.lean: {'todo': 29, 'math': 23, 'name': 2, 'forward': 8, 'lean': 21} tables=0 remaining=14 todo=29 long=0
+TauCeti/Probability/RandomField/Basic.lean: {'forward': 2, 'name': 1, 'lean': 6, 'todo': 1, 'math': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomClosedSet/BooleanModel/Covariance.lean: {'math': 16, 'todo': 10, 'name': 1, 'forward': 2, 'lean': 5} tables=0 remaining=3 todo=10 long=0
+TauCeti/Probability/RandomClosedSet/Capacity.lean: {'todo': 9, 'math': 22, 'forward': 5, 'name': 1, 'lean': 11} tables=0 remaining=4 todo=9 long=0
+TauCeti/Probability/RandomClosedSet/EuclideanOperations.lean: {'name': 3, 'todo': 5, 'math': 21, 'forward': 2, 'lean': 5} tables=0 remaining=3 todo=5 long=0
+TauCeti/Probability/RandomClosedSet/SelectionExpectation.lean: {'todo': 5, 'math': 32, 'forward': 9, 'lean': 11} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/RandomClosedSet/Operations.lean: {'name': 1, 'math': 50, 'forward_lean': 5, 'todo': 3, 'forward': 10, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/RandomField/CanonicalDist.lean: {'math': 27, 'todo': 10, 'forward': 10, 'lean': 11, 'name': 1} tables=0 remaining=6 todo=10 long=0
+TauCeti/Probability/RandomField/Excursion/Upcrossings.lean: {'math': 36, 'todo': 9, 'forward': 9, 'forward_lean': 1, 'lean': 9} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/RandomField/Excursion/Components.lean: {'math': 42, 'todo': 8, 'forward_lean': 2, 'name': 2, 'forward': 4, 'lean': 14} tables=0 remaining=7 todo=8 long=0
+TauCeti/Probability/RandomField/Excursion/Bulinskaya.lean: {'math': 57, 'todo': 12, 'name': 4, 'forward': 2, 'lean': 3} tables=0 remaining=12 todo=12 long=0
+TauCeti/Probability/RandomField/GaussianField/Basic.lean: {'math': 12, 'todo': 3, 'forward_lean': 1, 'forward': 3, 'module': 1, 'link': 1, 'lean': 5} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/RandomField/Noise.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomField/MeanSquareContinuity.lean: {'math': 40, 'todo': 6, 'forward': 5, 'lean': 2, 'name': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Probability/RandomField/GaussianField/SudakovMinoration.lean: {'math': 37, 'forward': 3, 'name': 3, 'lean': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomField/MaternSpectral.lean: {'math': 31, 'todo': 4, 'forward': 10, 'forward_lean': 1, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/RandomField/SpectralRepresentation.lean: {'math': 16, 'todo': 11, 'forward': 3, 'name': 2, 'lean': 4} tables=0 remaining=3 todo=11 long=0
+TauCeti/Probability/RandomField/GaussianField/MeanShift.lean: {'math': 37, 'name': 2, 'todo': 15, 'forward': 5, 'lean': 34} tables=0 remaining=11 todo=15 long=0
+TauCeti/Probability/Quantile.lean: {'math': 117, 'forward_lean': 6, 'todo': 18, 'forward': 82, 'name': 12, 'link': 2, 'module-unchecked': 1, 'lean': 35} tables=0 remaining=14 todo=18 long=0
+TauCeti/Probability/RandomField/GaussianField/Law.lean: {'math': 33, 'forward_lean': 7, 'forward': 12, 'todo': 8, 'lean': 47, 'name': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/RandomField/Stationary.lean: {'math': 33, 'forward': 16, 'todo': 13, 'name': 2, 'lean': 7} tables=0 remaining=1 todo=13 long=0
+TauCeti/Probability/RandomField/MetricEntropy.lean: {'math': 84, 'todo': 16, 'lean': 26, 'forward': 9, 'name': 3} tables=0 remaining=14 todo=16 long=0
+TauCeti/Probability/RandomField/GaussianField/Dudley.lean: {'math': 85, 'todo': 18, 'forward': 7, 'name': 3, 'lean': 37} tables=0 remaining=4 todo=18 long=0
+TauCeti/Probability/RandomField/Semivariogram.lean: {'math': 58, 'todo': 21, 'name': 1, 'forward': 14, 'lean': 6} tables=0 remaining=3 todo=21 long=0
+TauCeti/Probability/RandomLaw/TendstoInLaw.lean: {'todo': 7, 'math': 24, 'forward': 1, 'lean': 9} tables=0 remaining=5 todo=7 long=0
+TauCeti/Probability/RandomLaw/KolmogorovDist.lean: {'math': 37, 'todo': 8, 'name': 2, 'forward': 5, 'lean': 10} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/RandomMatrices/BetaEnsemble/Determinantal.lean: {'math': 77, 'todo': 8, 'forward_lean': 5, 'name': 5, 'forward': 12, 'lean': 11} tables=0 remaining=0 todo=8 long=0
+TauCeti/Probability/RandomMatrices/BetaEnsemble/Hermite/Normalization.lean: {'math': 28, 'todo': 3, 'forward_lean': 1, 'forward': 5, 'lean': 5, 'name': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Completeness.lean: {'forward_lean': 1, 'math': 15, 'todo': 23, 'name': 1, 'forward': 2} tables=0 remaining=11 todo=23 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Conjugation.lean: {'forward_lean': 10, 'todo': 5, 'math': 12, 'forward': 8, 'lean': 25, 'name': 2} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/RandomMatrices/BetaEnsemble/Hermite/Basic.lean: {'math': 46, 'forward_lean': 1, 'todo': 2, 'module-unchecked': 1, 'forward': 16, 'lean': 7, 'name': 6} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Basic.lean: {'forward_lean': 2, 'math': 87, 'name': 3, 'forward': 17, 'todo': 6, 'lean': 19} tables=0 remaining=6 todo=6 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Density.lean: {'math': 18, 'forward_lean': 4, 'todo': 4, 'name': 27, 'forward': 8, 'lean': 26} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Concentration.lean: {'forward_lean': 5, 'todo': 17, 'math': 35, 'name': 9, 'forward': 5, 'lean': 12} tables=0 remaining=3 todo=17 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/EdgeLimit.lean: {'forward_lean': 1, 'math': 57, 'todo': 4, 'forward': 6, 'lean': 11, 'name': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/BulkLimit.lean: {'math': 61, 'todo': 23, 'name': 6, 'forward_lean': 2, 'forward': 3, 'lean': 12} tables=0 remaining=10 todo=23 long=0
+TauCeti/Probability/RandomMatrices/CircularUnitary/Kernel.lean: {'math': 59, 'todo': 33, 'forward_lean': 3, 'forward': 17, 'name': 3, 'lean': 8} tables=0 remaining=5 todo=33 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Eigenvalues.lean: {'forward_lean': 22, 'math': 65, 'todo': 23, 'name': 2, 'forward': 19, 'lean': 16} tables=0 remaining=1 todo=23 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/IsotropicResolvent.lean: {'math': 27, 'todo': 22, 'name': 5, 'forward': 5, 'lean': 13, 'forward_lean': 3} tables=0 remaining=8 todo=22 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/TraceMoments.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Covariance.lean: {'forward_lean': 1, 'math': 80, 'todo': 88, 'name': 1, 'module': 1, 'forward': 14, 'lean': 27} tables=0 remaining=70 todo=88 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LocalScaling.lean: {'math': 17, 'forward_lean': 1, 'todo': 14, 'forward': 4, 'lean': 5} tables=0 remaining=1 todo=14 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LargestEigenvalue/Principle.lean: {'math': 84, 'todo': 11, 'name': 11, 'forward_lean': 1, 'forward': 5, 'lean': 7} tables=0 remaining=4 todo=11 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Invariant.lean: {'todo': 1, 'math': 2, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Frobenius.lean: {'math': 9, 'todo': 5, 'name': 2, 'forward': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LargeDeviation.lean: {'math': 114, 'forward_lean': 4, 'todo': 19, 'name': 8, 'forward': 8, 'lean': 16} tables=0 remaining=13 todo=19 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Density.lean: {'todo': 5, 'name': 1, 'lean': 2} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/Measure.lean: {'name': 41, 'math': 33, 'todo': 8, 'forward_lean': 6, 'forward': 15, 'lean': 30} tables=0 remaining=3 todo=8 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Basic.lean: {'math': 42, 'todo': 2, 'forward_lean': 1, 'forward': 28, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/OperatorNorm.lean: {'math': 66, 'forward_lean': 7, 'todo': 18, 'name': 5, 'forward': 7, 'lean': 5} tables=0 remaining=6 todo=18 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Radial.lean: {'math': 6, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LargestEigenvalue/Rate.lean: {'math': 146, 'todo': 21, 'forward': 11, 'name': 4, 'tactic': 2} tables=0 remaining=1 todo=21 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Rank.lean: {'math': 17, 'todo': 1, 'forward': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/SmallSingularValues.lean: {'lean': 1, 'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/OperatorNorm.lean: {'forward_lean': 2, 'math': 35, 'todo': 8, 'forward': 3, 'name': 4} tables=0 remaining=4 todo=8 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/PseudoInverse.lean: {'math': 33, 'name': 1, 'todo': 9, 'forward': 4} tables=0 remaining=0 todo=9 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Support.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Resolvent.lean: {'todo': 2, 'math': 17, 'lean': 7} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/ShiftedResolventLimit.lean: {'math': 16, 'todo': 6, 'name': 3, 'lean': 2} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LargestEigenvalue/LowerBound.lean: {'math': 149, 'todo': 31, 'name': 3, 'forward': 7, 'lean': 18, 'forward_lean': 2} tables=0 remaining=3 todo=31 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/UpperTail.lean: {'math': 21, 'forward': 2, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/Oracle.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/LogarithmicPotential.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/Ginibre.lean: {'todo': 3, 'math': 6, 'name': 2, 'forward': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/RandomMatrices/GaussianEnsemble/LargestEigenvalue/UpperBound.lean: {'math': 181, 'todo': 23, 'name': 8, 'forward_lean': 3, 'forward': 6, 'lean': 45} tables=0 remaining=9 todo=23 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/Replacement/Basic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrices/JacobiUnitary/Kernel.lean: {'math': 77, 'todo': 12, 'forward_lean': 6, 'name': 4, 'module-unchecked': 1, 'forward': 13, 'lean': 9} tables=0 remaining=0 todo=12 long=0
+TauCeti/Probability/RandomMatrices/Ginibre/Kernel.lean: {'math': 97, 'todo': 52, 'forward_lean': 3, 'forward': 20, 'module-unchecked': 1, 'name': 8, 'lean': 10} tables=0 remaining=1 todo=52 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/Replacement/AlmostSure.lean: {'name': 3, 'forward': 2, 'math': 14, 'todo': 3, 'lean': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/RandomMatrices/MatrixBrownian/Bracket.lean: {'math': 31, 'name': 2, 'todo': 17, 'forward': 3, 'module': 1, 'lean': 12} tables=0 remaining=17 todo=17 long=0
+TauCeti/Probability/RandomMatrices/LaguerreUnitary/Kernel.lean: {'math': 69, 'todo': 13, 'module-unchecked': 1, 'forward_lean': 3, 'forward': 14, 'lean': 7, 'name': 3} tables=0 remaining=0 todo=13 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/SelfConsistency.lean: {'math': 12, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/IID.lean: {'math': 36, 'todo': 10, 'forward': 6, 'name': 5, 'lean': 6} tables=0 remaining=3 todo=10 long=0
+TauCeti/Probability/RandomMatrices/MatrixBrownian/Basic.lean: {'math': 57, 'forward_lean': 2, 'todo': 10, 'forward': 18, 'lean': 40, 'name': 2} tables=0 remaining=9 todo=10 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/PseudoVariance.lean: {'math': 40, 'todo': 23, 'forward_lean': 1, 'name': 5, 'forward': 2, 'lean': 14} tables=0 remaining=16 todo=23 long=0
+TauCeti/Probability/RandomMatrix/ColumnDistance/Basic.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Compressible.lean: {'math': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Determinant.lean: {'lean': 2, 'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Concentration/Resolvent.lean: {'name': 3, 'math': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/ColumnDistance/LCD.lean: {'math': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomMatrix/Frobenius.lean: {'math': 7, 'todo': 2, 'forward': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomMatrix/Concentration/LaplaceTransform.lean: {'math': 24, 'todo': 18, 'forward': 7, 'name': 2, 'lean': 10} tables=0 remaining=6 todo=18 long=0
+TauCeti/Probability/RandomMatrix/InvertibilityViaDistance.lean: {'math': 7, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomMatrix/Covariance.lean: {'math': 58, 'todo': 4, 'name': 5, 'forward_lean': 2, 'forward': 7, 'lean': 21} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMatrix/Integrability.lean: {'math': 26, 'name': 1, 'forward': 3, 'todo': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrix/CircularLaw/SingularValueLaw.lean: {'math': 30, 'todo': 12, 'name': 7, 'forward': 3, 'lean': 3} tables=0 remaining=6 todo=12 long=0
+TauCeti/Probability/RandomMatrix/Concentration/Bernstein.lean: {'math': 45, 'todo': 33, 'name': 2, 'forward': 7, 'lean': 11} tables=0 remaining=3 todo=33 long=0
+TauCeti/Probability/RandomMatrix/ColumnDistance/Truncation.lean: {'math': 48, 'todo': 10, 'name': 3, 'forward': 1, 'lean': 8} tables=0 remaining=6 todo=10 long=0
+TauCeti/Probability/RandomMatrix/ExtremeEigenvalues.lean: {'todo': 10, 'math': 23, 'forward': 8} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/RandomMatrix/Concentration/Chernoff.lean: {'math': 69, 'todo': 33, 'name': 2, 'forward': 5, 'lean': 11} tables=0 remaining=8 todo=33 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/Basic.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/LeadingMoments.lean: {'todo': 4, 'math': 40, 'name': 2, 'module': 1, 'forward_lean': 6, 'forward': 4, 'lean': 10} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/SmallDimensions.lean: {'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/Square.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/GaussianDeterminant.lean: {'math': 59, 'forward_lean': 1, 'forward': 2, 'todo': 11, 'name': 3, 'lean': 11} tables=0 remaining=10 todo=11 long=0
+TauCeti/Probability/RandomMatrix/QuadraticForm.lean: {'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/ColumnDistance/AlmostSure.lean: {'todo': 46, 'math': 101, 'name': 6, 'forward': 4, 'lean': 22} tables=0 remaining=38 todo=46 long=0
+TauCeti/Probability/RandomMatrix/MomentBounds.lean: {'math': 46, 'lean': 17, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrix/ResolventReplacement.lean: {'todo': 4, 'math': 3, 'name': 3, 'lean': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/Net.lean: {'math': 49, 'name': 1, 'todo': 3, 'module-unchecked': 1, 'forward': 1, 'lean': 8} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/PoorVectors.lean: {'math': 47, 'todo': 6, 'forward': 1, 'lean': 20} tables=0 remaining=4 todo=6 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Approximation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Concentration.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Cutoff.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/CornerTruncation.lean: {'math': 33, 'todo': 5, 'forward': 2, 'name': 1} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/ExpectedSpectralMeasure.lean: {'lean': 2, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/EntrywiseConcentration.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/Polynomial.lean: {'math': 93, 'todo': 7, 'name': 4, 'forward': 1, 'forward_lean': 1, 'lean': 6} tables=0 remaining=6 todo=7 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Degrees.lean: {'math': 18, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/FiniteSecondMoment.lean: {'math': 99, 'todo': 6, 'name': 5, 'forward': 4, 'forward_lean': 1, 'lean': 17} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/InProbability.lean: {'todo': 3, 'math': 3, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/LimitByMoments.lean: {'math': 9, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Moment.lean: {'name': 1, 'math': 3, 'forward': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/RandomSubspace.lean: {'name': 2, 'math': 62, 'todo': 18, 'forward': 1, 'lean': 25} tables=0 remaining=12 todo=18 long=0
+TauCeti/Probability/RandomMatrix/LeastSingularValue/IIDRows.lean: {'math': 138, 'todo': 26, 'forward': 4, 'name': 5, 'lean': 36} tables=0 remaining=14 todo=26 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/MarchenkoPastur.lean: {'forward': 2, 'name': 1, 'lean': 3, 'math': 7, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/RectangularMoments.lean: {'math': 12, 'name': 3, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Trace/Integrability.lean: {'todo': 1, 'math': 17, 'name': 1, 'forward': 2, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/OperatorNormConcentration.lean: {'math': 17, 'todo': 5, 'forward': 2, 'forward_lean': 1, 'name': 1, 'lean': 3} tables=0 remaining=0 todo=5 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Edge.lean: {'math': 60, 'todo': 8, 'name': 2, 'forward': 2, 'lean': 3} tables=0 remaining=6 todo=8 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Trace/Bound.lean: {'math': 34, 'todo': 3, 'name': 4, 'forward': 1, 'lean': 5} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/LowerEdge.lean: {'math': 49, 'name': 1, 'forward': 3, 'forward_lean': 2, 'lean': 5, 'todo': 9} tables=0 remaining=9 todo=9 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Trace/NonBacktracking.lean: {'math': 93, 'todo': 9, 'name': 5, 'forward_lean': 6, 'forward': 4, 'lean': 12} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/ZeroMass.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMeasure/Diagonal.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/First.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMeasure/Perturbation.lean: {'forward': 1, 'name': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/Second.lean: {'math': 5, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/ShiftedMatrix.lean: {'lean': 2, 'math': 4, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/Extremes.lean: {'math': 38, 'todo': 5, 'module': 1, 'lean': 2, 'name': 1} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Centering/Basic.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Centering/SpectralMeasure.lean: {'math': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SmallBall.lean: {'math': 46, 'todo': 5, 'name': 3, 'module-unchecked': 1, 'forward': 3, 'lean': 8} tables=0 remaining=2 todo=5 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Truncation.lean: {'math': 60, 'todo': 2, 'name': 1, 'forward': 4, 'lean': 10} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/AlmostSure.lean: {'todo': 3, 'math': 34, 'name': 1, 'module': 2, 'forward_lean': 4, 'forward': 8, 'lean': 13} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Corner/Maximum.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Concentration.lean: {'math': 10, 'name': 1, 'todo': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrix/SampleCovariance/Trace/Word.lean: {'todo': 18, 'math': 69, 'name': 4, 'forward_lean': 1, 'forward': 10, 'lean': 27} tables=0 remaining=13 todo=18 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Diagonal/OperatorNorm.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Diagonal/SpectralMeasure.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/Variance.lean: {'math': 41, 'name': 1, 'module': 2, 'forward_lean': 2, 'todo': 1, 'module-unchecked': 1, 'forward': 5, 'lean': 14} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Lindeberg/Basic.lean: {'math': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/SpectralMoment/Expected.lean: {'math': 69, 'todo': 16, 'module': 2, 'forward_lean': 4, 'name': 2, 'forward': 14, 'lean': 42} tables=0 remaining=0 todo=16 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Lindeberg/Semicircle.lean: {'name': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Resolvent.lean: {'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/AsymptoticFreeness.lean: {'math': 49, 'todo': 18, 'name': 7, 'forward': 8, 'module': 1, 'lean': 27} tables=0 remaining=14 todo=18 long=0
+TauCeti/Probability/RandomMatrix/Wigner/SemicircleLaw.lean: {'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Truncation/HardThreshold.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Trace/Bound.lean: {'math': 37, 'todo': 1, 'name': 2, 'forward': 2, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Truncation/Basic.lean: {'math': 14, 'name': 2, 'module': 1, 'module-unchecked': 1, 'forward': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Edge/Limit.lean: {'math': 42, 'name': 1, 'forward': 1, 'todo': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Trace/Integrability.lean: {'math': 29, 'name': 2, 'forward': 4, 'todo': 4, 'lean': 8} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RandomMeasure/CountLaw.lean: {'module': 1, 'name': 1, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Basic.lean: {'math': 72, 'forward': 31, 'name': 3, 'todo': 4, 'lean': 29} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/RandomMeasure/AeEq.lean: {'forward': 2, 'todo': 2, 'name': 1, 'lean': 6} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Truncation/OperatorNorm.lean: {'math': 12, 'module': 1, 'todo': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Truncation/SpectralMeasure.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Truncation/RowCount.lean: {'math': 16, 'forward_lean': 1, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/Determination.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/Independence.lean: {'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomMeasure/Exhaustion.lean: {'math': 2, 'forward': 4, 'name': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/Law.lean: {'forward_lean': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/Cumulative.lean: {'math': 21, 'lean': 8, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/LaplaceFunctional.lean: {'todo': 2, 'math': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/RandomMeasure/Superposition.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomMeasure/LocalFiniteness.lean: {'math': 2, 'todo': 1, 'forward': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomMeasure/Intensity.lean: {'math': 13, 'todo': 10, 'forward': 4, 'lean': 7} tables=0 remaining=4 todo=10 long=0
+TauCeti/Probability/RandomMatrix/Wigner/Trace/Word.lean: {'todo': 19, 'math': 87, 'name': 1, 'forward': 18, 'module-unchecked': 1, 'lean': 25} tables=0 remaining=14 todo=19 long=0
+TauCeti/Probability/RandomMeasure/ShotNoise.lean: {'math': 19, 'todo': 13, 'forward': 6, 'lean': 9} tables=0 remaining=13 todo=13 long=0
+TauCeti/Probability/RandomMeasure/Palm.lean: {'math': 21, 'todo': 21, 'name': 2, 'forward': 7, 'link': 1, 'lean': 13} tables=0 remaining=6 todo=21 long=0
+TauCeti/Probability/RandomProjection/FiniteSet.lean: {'math': 43, 'forward': 2, 'todo': 21, 'name': 1, 'forward_lean': 1, 'lean': 6} tables=0 remaining=14 todo=21 long=0
+TauCeti/Probability/RandomSums/Duality.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Deletion.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Bochner.lean: {'math': 11, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomProjectionsAndSketching/Hutchinson.lean: {'forward': 1, 'math': 1, 'todo': 1, 'forward_lean': 1, 'name': 2, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomProjections/Hutchinson.lean: {'forward': 1, 'todo': 1, 'name': 2, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomProjection/TraceEstimator.lean: {'math': 25, 'todo': 7, 'forward': 2, 'name': 3, 'lean': 2} tables=0 remaining=1 todo=7 long=0
+TauCeti/Probability/RandomSums/BoundedSeries.lean: {'math': 28, 'todo': 3, 'forward': 4, 'name': 1, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/RandomProjectionsAndSketching/CountSketch.lean: {'forward': 11, 'todo': 13, 'forward_lean': 1, 'math': 11, 'lean': 25, 'name': 7} tables=0 remaining=6 todo=13 long=0
+TauCeti/Probability/RandomSums/Norm.lean: {'todo': 1, 'math': 2, 'forward': 2, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomRecursiveTree/History.lean: {'math': 38, 'todo': 9, 'forward': 12, 'forward_lean': 1, 'lean': 38} tables=0 remaining=7 todo=9 long=0
+TauCeti/Probability/RandomSums/CoefficientLaw.lean: {'math': 28, 'name': 8, 'todo': 7, 'forward': 16, 'module': 1, 'lean': 5} tables=0 remaining=5 todo=7 long=0
+TauCeti/Probability/RandomSums/MomentBound/Basic.lean: {'math': 17, 'todo': 7, 'forward_lean': 2, 'forward': 3, 'module-unchecked': 1, 'lean': 8, 'name': 1} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/RandomProjection/Gaussian.lean: {'math': 31, 'todo': 18, 'forward': 3, 'name': 5, 'module': 1, 'lean': 6} tables=0 remaining=7 todo=18 long=0
+TauCeti/Probability/RandomSums/Norm/Endpoints.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/MomentBound/InnerProduct.lean: {'math': 16, 'todo': 6, 'name': 3, 'forward': 1, 'lean': 6} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/RandomSums/Norm/Index.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Norm/EssentialSupremum.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Norm/Map.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/LpC0.lean: {'math': 36, 'todo': 7, 'forward': 2, 'name': 2, 'lean': 9} tables=0 remaining=0 todo=7 long=0
+TauCeti/Probability/RandomSums/Realization.lean: {'name': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Norm/Orthogonal.lean: {'math': 7, 'name': 1, 'todo': 4, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Probability/RandomSums/GaussianC0.lean: {'math': 54, 'todo': 5, 'forward': 4, 'lean': 13} tables=0 remaining=0 todo=5 long=0
+TauCeti/Probability/RandomSums/Symmetry.lean: {'forward': 2, 'todo': 2, 'module-unchecked': 1, 'math': 3, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/RandomSums/CopyOfC0.lean: {'math': 77, 'todo': 12, 'forward': 6, 'name': 2, 'lean': 23} tables=0 remaining=1 todo=12 long=0
+TauCeti/Probability/RandomSums/Unconditional.lean: {'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomSums/Truncations.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomWalk/Endpoints.lean: {'math': 14, 'todo': 2, 'name': 1, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/RandomSums/TypeCotype.lean: {'todo': 1, 'name': 2, 'math': 7, 'lean': 11} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomSums/UnitRandomization.lean: {'math': 16, 'name': 1, 'todo': 1, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/RandomWalk/FirstReturn.lean: {'math': 8, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomSums/SquareFunction.lean: {'math': 43, 'todo': 27, 'name': 3, 'forward': 5, 'lean': 13} tables=0 remaining=1 todo=27 long=0
+TauCeti/Probability/RandomWalk/Group/L2.lean: {'math': 16, 'name': 2, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomWalk/Group/SpectralRadius.lean: {'math': 23, 'forward': 1, 'name': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomWalk/Ballot.lean: {'math': 45, 'todo': 17, 'forward': 6, 'name': 1, 'lean': 9} tables=0 remaining=1 todo=17 long=0
+TauCeti/Probability/RandomWalk/Group/OperatorNorm.lean: {'math': 33, 'todo': 20, 'forward': 4, 'name': 4, 'lean': 10} tables=0 remaining=0 todo=20 long=0
+TauCeti/Probability/RandomWalk/Group/Basic.lean: {'math': 78, 'todo': 16, 'name': 3, 'forward': 16, 'forward_lean': 1, 'lean': 24} tables=0 remaining=5 todo=16 long=0
+TauCeti/Probability/RandomWalk/Group/Expansion.lean: {'math': 59, 'todo': 19, 'name': 4, 'forward': 10, 'lean': 30} tables=0 remaining=9 todo=19 long=0
+TauCeti/Probability/RandomWalk/Group/DirichletForm.lean: {'math': 35, 'todo': 29, 'name': 4, 'forward': 4, 'lean': 22} tables=0 remaining=5 todo=29 long=0
+TauCeti/Probability/RandomWalk/HittingTime.lean: {'math': 54, 'todo': 5, 'forward': 4, 'name': 1, 'lean': 19} tables=0 remaining=1 todo=5 long=0
+TauCeti/Probability/RandomWalk/Simple.lean: {'forward': 4, 'forward_lean': 1, 'math': 1, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomWalk/LastZero.lean: {'math': 51, 'todo': 4, 'forward': 5, 'lean': 23} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/RandomWalk/Lattice.lean: {'math': 54, 'todo': 26, 'forward_lean': 2, 'forward': 5, 'lean': 13, 'name': 2} tables=0 remaining=14 todo=26 long=0
+TauCeti/Probability/RandomWalk/Range.lean: {'math': 54, 'name': 2, 'todo': 15, 'forward': 12, 'lean': 14} tables=0 remaining=12 todo=15 long=0
+TauCeti/Probability/RandomWalk/Reflection.lean: {'math': 39, 'todo': 5, 'forward': 5, 'lean': 32} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/RandomWalk/Return.lean: {'math': 34, 'name': 3, 'todo': 11, 'forward_lean': 1, 'forward': 3, 'lean': 5} tables=0 remaining=1 todo=11 long=0
+TauCeti/Probability/RandomizedSmoothing/Basic.lean: {'math': 23, 'todo': 4, 'lean': 9} tables=0 remaining=1 todo=4 long=0
+TauCeti/Probability/RandomWalk/TimePositive.lean: {'math': 66, 'todo': 11, 'forward': 11, 'name': 2, 'lean': 19, 'forward_lean': 1} tables=0 remaining=6 todo=11 long=0
+TauCeti/Probability/RandomizedSmoothing/CertifiedRadius.lean: {'math': 25, 'todo': 14, 'forward_lean': 4, 'name': 1, 'forward': 6, 'lean': 25} tables=0 remaining=10 todo=14 long=0
+TauCeti/Probability/Recurrent/SuccessorArray.lean: {'name': 6, 'forward': 6, 'module': 1, 'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Reliability/AliveSet.lean: {'math': 13, 'todo': 10, 'forward': 3, 'lean': 8} tables=0 remaining=10 todo=10 long=0
+TauCeti/Probability/Recurrent/Basic.lean: {'math': 4, 'forward': 8, 'todo': 4, 'module-unchecked': 1, 'attr': 2, 'name': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Renewal/ArrivalMeasure.lean: {'forward_lean': 1, 'math': 13, 'name': 1, 'todo': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Reliability/PowerProduct.lean: {'math': 45, 'todo': 12, 'name': 3, 'forward': 2, 'lean': 6} tables=0 remaining=7 todo=12 long=0
+TauCeti/Probability/Reliability/CoherentSystem.lean: {'math': 52, 'todo': 8, 'forward': 14, 'name': 3, 'lean': 31} tables=0 remaining=8 todo=8 long=0
+TauCeti/Probability/Renewal/Basic.lean: {'math': 37, 'todo': 10, 'forward_lean': 5, 'name': 1, 'forward': 11, 'lean': 28} tables=0 remaining=7 todo=10 long=0
+TauCeti/Probability/RandomizedSmoothing/HalfSpace.lean: {'math': 28, 'todo': 11, 'forward': 6, 'lean': 36, 'name': 1} tables=0 remaining=2 todo=11 long=0
+TauCeti/Probability/RandomizedSmoothing/Lipschitz.lean: {'math': 53, 'todo': 10, 'forward': 6, 'forward_lean': 1, 'lean': 8} tables=0 remaining=5 todo=10 long=0
+TauCeti/Probability/Renewal/Bernoulli/Lattice.lean: {'todo': 4, 'math': 21, 'forward': 2, 'lean': 7} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Renewal/Bernoulli/Measure.lean: {'math': 23, 'name': 1, 'lean': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/Bernoulli/Basic.lean: {'math': 32, 'todo': 3, 'forward': 1, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Probability/Renewal/Blackwell.lean: {'todo': 1, 'math': 6, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/Compactness.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RandomizedSmoothing/ClopperPearson.lean: {'todo': 9, 'math': 69, 'module': 2, 'forward_lean': 5, 'forward': 12, 'lean': 38, 'name': 21} tables=0 remaining=2 todo=9 long=0
+TauCeti/Probability/RandomizedSmoothing/MonteCarlo.lean: {'math': 74, 'todo': 6, 'forward': 15, 'lean': 25, 'name': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/Probability/Renewal/Comparison.lean: {'math': 4, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/Bernoulli/OneOrTwo.lean: {'math': 39, 'todo': 8, 'forward': 3, 'lean': 14} tables=0 remaining=5 todo=8 long=0
+TauCeti/Probability/Renewal/Countdown/Convergence.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Countdown/Basic.lean: {'math': 10, 'forward_lean': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Countdown/Invariant.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Count.lean: {'forward_lean': 3, 'math': 4, 'todo': 2, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Renewal/Countdown/Mass.lean: {'math': 4, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/RandomizedSmoothing/Sharpness.lean: {'math': 47, 'name': 1, 'todo': 40, 'forward': 4, 'lean': 43} tables=0 remaining=23 todo=40 long=0
+TauCeti/Probability/Renewal/Countdown/Period.lean: {'math': 5, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Renewal/Countdown/Returns.lean: {'math': 4, 'todo': 3, 'lean': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Renewal/Equilibrium.lean: {'math': 14, 'lean': 2, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Renewal/CentralLimitTheorem.lean: {'math': 48, 'todo': 17, 'name': 9, 'forward': 11, 'lean': 7} tables=0 remaining=3 todo=17 long=0
+TauCeti/Probability/Renewal/Excess/CountBound.lean: {'math': 10, 'lean': 7, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/ElementaryTheorem.lean: {'math': 25, 'todo': 6, 'name': 2, 'forward': 4, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/Probability/Renewal/EulerLotka.lean: {'math': 31, 'todo': 20, 'module': 1, 'forward': 5, 'lean': 8} tables=0 remaining=12 todo=20 long=0
+TauCeti/Probability/Renewal/Excess/Escape.lean: {'module': 1, 'todo': 1, 'math': 7, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Renewal/Excess/InfiniteMean.lean: {'math': 3, 'name': 1, 'module': 1, 'todo': 2, 'forward': 1, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Renewal/Excess/Memoryless.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Exponential/Independence.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Exponential/Equilibrium.lean: {'math': 10, 'todo': 1, 'forward': 1, 'forward_lean': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Renewal/FunctionEquation.lean: {'math': 4, 'todo': 6, 'name': 1} tables=0 remaining=4 todo=6 long=0
+TauCeti/Probability/Renewal/Excess/Limit.lean: {'math': 31, 'module': 1, 'forward_lean': 2, 'todo': 9, 'lean': 7, 'name': 2} tables=0 remaining=4 todo=9 long=0
+TauCeti/Probability/Renewal/Exponential/Process.lean: {'name': 1, 'forward': 2, 'lean': 7, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/GapMean.lean: {'math': 10, 'todo': 4, 'name': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Renewal/Exponential/Poisson.lean: {'math': 6, 'todo': 7, 'lean': 3, 'name': 2} tables=0 remaining=2 todo=7 long=0
+TauCeti/Probability/Renewal/Exponential/Basic.lean: {'math': 43, 'todo': 4, 'forward_lean': 1, 'name': 2, 'forward': 5, 'lean': 16} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Renewal/Excess/Basic.lean: {'math': 71, 'todo': 13, 'forward_lean': 3, 'name': 2, 'forward': 12, 'lean': 27} tables=0 remaining=9 todo=13 long=0
+TauCeti/Probability/Renewal/History.lean: {'todo': 2, 'math': 2, 'lean': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Renewal/HarmonicMeasure.lean: {'math': 24, 'todo': 2, 'forward': 1, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Renewal/Exponential/Measure.lean: {'forward_lean': 2, 'math': 23, 'todo': 11, 'module': 1, 'name': 2, 'forward': 5, 'lean': 15} tables=0 remaining=5 todo=11 long=0
+TauCeti/Probability/Renewal/InfiniteMean.lean: {'math': 21, 'todo': 4, 'forward': 6, 'lean': 7} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Renewal/Equation.lean: {'math': 134, 'todo': 21, 'name': 2, 'forward': 20, 'lean': 34} tables=0 remaining=6 todo=21 long=0
+TauCeti/Probability/Renewal/Lattice/Mass.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/LimitCoefficient.lean: {'lean': 3, 'math': 3, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Renewal/Lattice/Renewal.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Lattice/Gap.lean: {'math': 6, 'todo': 2, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/Renewal/Lattice/Blackwell.lean: {'math': 6, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Intensity.lean: {'math': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/IntervalLimit.lean: {'math': 9, 'todo': 4, 'lean': 9} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Renewal/KeyTheorem.lean: {'math': 14, 'todo': 4, 'forward_lean': 2, 'forward': 4, 'lean': 10} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/Renewal/Moments.lean: {'math': 34, 'forward_lean': 2, 'module': 1, 'todo': 8, 'forward': 5, 'lean': 10, 'name': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/Probability/Renewal/PositiveIncrements.lean: {'math': 3, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Probability/Renewal/Nat.lean: {'math': 3, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Renewal/StepApproximation.lean: {'math': 7, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/LocalBound.lean: {'todo': 13, 'math': 38, 'name': 2, 'forward': 4, 'lean': 11, 'forward_lean': 5} tables=0 remaining=12 todo=13 long=0
+TauCeti/Probability/Renewal/Restart/Basic.lean: {'math': 7, 'forward': 1, 'todo': 1, 'lean': 4, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/Measure.lean: {'math': 52, 'todo': 11, 'forward': 18, 'lean': 14, 'name': 1} tables=0 remaining=8 todo=11 long=0
+TauCeti/Probability/Renewal/Stieltjes.lean: {'math': 4, 'todo': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Renewal/Restart/Exponential.lean: {'math': 6, 'lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/StrongLaw.lean: {'todo': 2, 'math': 7, 'forward_lean': 1, 'lean': 3, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/Renewal/Translate/Bounds.lean: {'math': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Translate/Basic.lean: {'math': 14, 'todo': 1, 'forward': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/Renewal/Truncation.lean: {'math': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/Renewal/UnusedTail.lean: {'math': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/VagueLimit.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Lattice/Basic.lean: {'math': 93, 'todo': 14, 'name': 3, 'forward_lean': 2, 'forward': 15, 'lean': 47} tables=0 remaining=10 todo=14 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/Likelihood.lean: {'forward': 2, 'lean': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Renewal/Translate/Limit.lean: {'todo': 6, 'math': 38, 'name': 3, 'forward': 2, 'lean': 5} tables=0 remaining=1 todo=6 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/AddHidden.lean: {'math': 29, 'forward_lean': 4, 'name': 2, 'todo': 14, 'forward': 9, 'lean': 23} tables=0 remaining=9 todo=14 long=0
+TauCeti/Probability/RiffleShuffle/FactorDegrees.lean: {'math': 8, 'forward': 1, 'name': 2, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/Ruin/AdjustmentCoefficient.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/Laws.lean: {'math': 16, 'name': 2, 'todo': 14, 'module': 1, 'forward': 15, 'lean': 6} tables=0 remaining=0 todo=14 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/BlockGibbs.lean: {'math': 50, 'todo': 16, 'forward': 14, 'lean': 7} tables=0 remaining=2 todo=16 long=0
+TauCeti/Probability/RiffleShuffle/Basic.lean: {'math': 26, 'todo': 8, 'forward_lean': 1, 'forward': 5, 'lean': 21, 'name': 1} tables=0 remaining=7 todo=8 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/ContrastiveDivergence.lean: {'todo': 23, 'math': 33, 'forward': 15, 'lean': 29, 'name': 1} tables=0 remaining=16 todo=23 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/Basic.lean: {'math': 30, 'todo': 38, 'name': 1, 'forward_lean': 6, 'forward': 16, 'lean': 27} tables=0 remaining=22 todo=38 long=0
+TauCeti/Probability/Ruin/Basic.lean: {'todo': 4, 'math': 9, 'forward': 2, 'name': 1, 'lean': 7} tables=0 remaining=4 todo=4 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/Approximation.lean: {'todo': 16, 'math': 70, 'name': 2, 'forward': 10, 'lean': 32} tables=0 remaining=15 todo=16 long=0
+TauCeti/Probability/Ruin/ExponentialMartingale.lean: {'todo': 7, 'math': 27, 'forward': 4, 'lean': 6} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/RestrictedBoltzmannMachine/Examples.lean: {'todo': 6, 'forward': 13, 'math': 113, 'lean': 16, 'name': 4, 'forward_lean': 2} tables=0 remaining=6 todo=6 long=0
+TauCeti/Probability/Ruin/Lundberg.lean: {'todo': 3, 'math': 23, 'name': 2, 'forward': 2, 'lean': 7} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/Ruin/NetProfit.lean: {'todo': 4, 'math': 20, 'forward': 4, 'lean': 7} tables=0 remaining=3 todo=4 long=0
+TauCeti/Probability/Ruin/Overshoot.lean: {'todo': 10, 'math': 32, 'forward': 4, 'lean': 5} tables=0 remaining=10 todo=10 long=0
+TauCeti/Probability/Ruin/Reserve.lean: {'math': 25, 'forward_lean': 1, 'name': 1, 'forward': 3, 'todo': 8, 'lean': 7} tables=0 remaining=5 todo=8 long=0
+TauCeti/Probability/Ruin/ExponentialClaims.lean: {'todo': 15, 'math': 27, 'name': 2, 'forward': 2, 'lean': 16} tables=0 remaining=12 todo=15 long=0
+TauCeti/Probability/SDE/ItoTaylor/Coefficients.lean: {'todo': 29, 'math': 45, 'name': 5, 'forward_lean': 5, 'forward': 9, 'lean': 16} tables=0 remaining=15 todo=29 long=0
+TauCeti/Probability/ScoreBasedDiffusion/Denoiser/Continuity.lean: {'math': 26, 'forward_lean': 1, 'todo': 6, 'name': 2, 'forward': 2, 'lean': 10} tables=0 remaining=2 todo=6 long=0
+TauCeti/Probability/SDE/ItoTaylor/MultipleIntegral.lean: {'todo': 14, 'math': 40, 'forward_lean': 3, 'forward': 7, 'lean': 15} tables=0 remaining=9 todo=14 long=0
+TauCeti/Probability/SDE/ThetaMethod.lean: {'todo': 14, 'math': 70, 'forward_lean': 2, 'forward': 4, 'name': 2, 'lean': 4} tables=0 remaining=10 todo=14 long=0
+TauCeti/Probability/ScoreBasedDiffusion/Denoiser/Basic.lean: {'math': 134, 'forward_lean': 1, 'forward': 18, 'todo': 34, 'lean': 32, 'name': 3} tables=0 remaining=9 todo=34 long=0
+TauCeti/Probability/Stein/ConditionalPositivity.lean: {'math': 8, 'todo': 1, 'name': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/ScoreBasedDiffusion/Wasserstein.lean: {'math': 16, 'forward_lean': 1, 'todo': 11, 'forward': 1, 'name': 1, 'module': 1, 'lean': 6} tables=0 remaining=1 todo=11 long=0
+TauCeti/Probability/StochasticApproximation/Noise.lean: {'math': 34, 'todo': 19, 'forward': 2, 'lean': 11} tables=0 remaining=9 todo=19 long=0
+TauCeti/Probability/StochasticIntegral/Elementary.lean: {'forward': 1, 'name': 19, 'todo': 1, 'forward_lean': 1, 'math': 8, 'lean': 29} tables=0 remaining=0 todo=1 long=0
+TauCeti/Probability/StochasticOrder/Basic.lean: {'forward': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ScoreBasedDiffusion/FokkerPlanck.lean: {'todo': 14, 'math': 12, 'forward': 6, 'lean': 15, 'name': 1, 'forward_lean': 1} tables=0 remaining=1 todo=14 long=0
+TauCeti/Probability/ScoreBasedDiffusion/ScoreMatching.lean: {'math': 31, 'forward_lean': 1, 'todo': 10, 'name': 3, 'forward': 1, 'lean': 8} tables=0 remaining=4 todo=10 long=0
+TauCeti/Probability/StochasticApproximation/StepSize.lean: {'todo': 4, 'math': 78, 'forward_lean': 2, 'forward': 10, 'lean': 7, 'name': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/Probability/ScoreBasedDiffusion/ExactVelocity.lean: {'math': 48, 'forward_lean': 1, 'name': 2, 'todo': 2, 'forward': 3, 'lean': 19} tables=0 remaining=1 todo=2 long=0
+TauCeti/Probability/StochasticOrder/Coupling.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ScoreBasedDiffusion/TwoTimeLaw.lean: {'math': 58, 'todo': 7, 'forward': 14, 'lean': 12, 'name': 2} tables=0 remaining=7 todo=7 long=0
+TauCeti/Probability/ScoreBasedDiffusion/TimeReversal.lean: {'math': 26, 'todo': 21, 'forward': 4, 'lean': 24, 'name': 1} tables=0 remaining=10 todo=21 long=0
+TauCeti/Probability/ScoreBasedDiffusion/ReversedChain.lean: {'math': 56, 'name': 4, 'forward_lean': 1, 'todo': 3, 'forward': 7, 'lean': 37} tables=0 remaining=1 todo=3 long=0
+TauCeti/Probability/StochasticOrder/Convolution.lean: {'math': 26, 'forward': 4, 'todo': 3, 'name': 2, 'lean': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/StochasticOrder/Dispersive.lean: {'math': 20, 'todo': 1, 'forward_lean': 2, 'forward': 2, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/StochasticOrder/Density.lean: {'math': 24, 'forward': 1, 'name': 1, 'forward_lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/ScoreBasedDiffusion/NoisingPath.lean: {'math': 57, 'todo': 29, 'forward_lean': 4, 'forward': 10, 'lean': 23, 'name': 6} tables=0 remaining=2 todo=29 long=0
+TauCeti/Probability/StochasticOrder/Conditional.lean: {'math': 33, 'todo': 13, 'forward': 3, 'lean': 10, 'forward_lean': 1} tables=0 remaining=11 todo=13 long=0
+TauCeti/Probability/StochasticOrder/Integral.lean: {'math': 10, 'todo': 2, 'lean': 8} tables=0 remaining=2 todo=2 long=0
+TauCeti/Probability/StochasticOrder/HazardRate.lean: {'math': 28, 'todo': 8, 'forward_lean': 4, 'forward': 5, 'lean': 2, 'name': 1} tables=0 remaining=0 todo=8 long=0
+TauCeti/Probability/StochasticOrder/Mixture.lean: {'todo': 8, 'name': 1, 'math': 2, 'forward': 2, 'lean': 5} tables=0 remaining=7 todo=8 long=0
+TauCeti/Probability/StochasticOrder/UpperSets.lean: {'todo': 3, 'forward': 4, 'name': 6, 'lean': 3, 'math': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/Probability/StochasticOrder/WeakLimit.lean: {'forward': 1, 'todo': 1, 'name': 1, 'math': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Probability/StochasticOrder/LikelihoodRatio.lean: {'forward_lean': 1, 'todo': 5, 'math': 34, 'forward': 4, 'lean': 9} tables=0 remaining=4 todo=5 long=0
+TauCeti/Probability/StochasticOrder/Map.lean: {'math': 20, 'todo': 10, 'forward': 3, 'forward_lean': 2, 'lean': 1} tables=0 remaining=10 todo=10 long=0
+TauCeti/Probability/StochasticOrder/Sequential.lean: {'math': 28, 'todo': 5, 'name': 7, 'forward': 1, 'lean': 10} tables=0 remaining=2 todo=5 long=0
+TauCeti/QuantumGroups/HalfAlgebra/BaseChange.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Basic.lean: {'math': 2, 'todo': 2, 'forward_lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Antipode.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Braiding.lean: {'math': 5, 'todo': 3, 'forward': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Probability/StrongLaw.lean: {'name': 7, 'math': 37, 'todo': 15, 'forward_lean': 3, 'forward': 13, 'module-unchecked': 1, 'lean': 12} tables=0 remaining=6 todo=15 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Coproduct/Cartan.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Coproduct.lean: {'math': 9, 'lean': 8, 'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/Frobenius/FiniteType.lean: {'math': 58, 'name': 6, 'forward': 7, 'todo': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Grading.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/FreeOrthogonal/Admissible.lean: {'todo': 26, 'math': 17, 'name': 1, 'module': 1, 'forward': 4, 'lean': 10} tables=0 remaining=15 todo=26 long=0
+TauCeti/QuantumGroups/HalfAlgebra/GramMatrix.lean: {'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Probability/UniformSampling.lean: {'math': 33, 'todo': 12, 'forward': 17, 'name': 20, 'lean': 33} tables=0 remaining=12 todo=12 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Hopf.lean: {'math': 8, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Hopf/CartanPairing.lean: {'math': 24, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/InverseBraiding.lean: {'math': 5, 'forward': 1, 'name': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Normalization.lean: {'todo': 5, 'math': 5, 'lean': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Hopf/Pairing.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/Frobenius/ModifiedDatum.lean: {'name': 10, 'math': 110, 'forward': 13, 'todo': 16, 'forward_lean': 1, 'lean': 28} tables=0 remaining=1 todo=16 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Hopf/InverseBraiding.lean: {'math': 20, 'name': 3, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/FreeOrthogonal/Cup.lean: {'math': 49, 'todo': 21, 'forward_lean': 1, 'forward': 11, 'name': 1, 'lean': 30} tables=0 remaining=7 todo=21 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Hopf/NilpotentPairing.lean: {'math': 33, 'name': 2, 'lean': 9, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/Frobenius/OrderData.lean: {'math': 155, 'todo': 13, 'name': 2, 'forward': 6, 'forward_lean': 1, 'module-unchecked': 2, 'lean': 43} tables=0 remaining=8 todo=13 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Coproduct.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Comparison.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/BaseChange.lean: {'lean': 5, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/RankOne.lean: {'lean': 3, 'name': 3, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Antipode.lean: {'math': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/CoefficientRing.lean: {'math': 8, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Relations.lean: {'math': 10, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Quotient.lean: {'math': 32, 'todo': 5, 'forward': 8, 'name': 1, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Hopf.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Obstruction.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Localized.lean: {'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Integral/Form.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Pairing.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre.lean: {'math': 74, 'name': 2, 'todo': 1, 'forward': 8, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Pairing.lean: {'math': 102, 'module': 1, 'todo': 3, 'forward': 16, 'lean': 15, 'name': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Integral/Comparison.lean: {'math': 22, 'forward': 4, 'todo': 2, 'lean': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Grading.lean: {'math': 40, 'todo': 7, 'forward': 6, 'name': 2, 'lean': 2} tables=0 remaining=7 todo=7 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Specialization.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Kernel.lean: {'math': 38, 'name': 2, 'module': 1, 'todo': 3, 'forward': 7} tables=0 remaining=1 todo=3 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Presentation.lean: {'math': 92, 'todo': 6, 'name': 2, 'forward': 14, 'lean': 3} tables=0 remaining=6 todo=6 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Decomposition.lean: {'math': 103, 'name': 2, 'todo': 22, 'forward': 7, 'lean': 4} tables=0 remaining=7 todo=22 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/RankOne.lean: {'math': 46, 'name': 1, 'todo': 3, 'forward': 3, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Torus.lean: {'math': 5, 'todo': 3, 'name': 1, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/QuantumGroups/OqSL2/NormBounds.lean: {} tables=0 remaining=7 todo=0 long=0
+TauCeti/QuantumGroups/OqSL2/FundamentalComodule.lean: {'math': 3, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/HalfAlgebra/SkewDerivative.lean: {'math': 72, 'name': 5, 'module': 1, 'todo': 12, 'forward': 10, 'lean': 8} tables=0 remaining=8 todo=12 long=0
+TauCeti/QuantumGroups/OqSL2/Hopf.lean: {'math': 17, 'forward_lean': 2, 'todo': 7, 'forward': 7, 'lean': 2, 'name': 14} tables=0 remaining=2 todo=7 long=0
+TauCeti/QuantumGroups/HalfAlgebra/WordPairing.lean: {'math': 39, 'todo': 7, 'name': 2, 'forward': 3} tables=0 remaining=3 todo=7 long=0
+TauCeti/QuantumGroups/OqSL2/UniversalSeminorm.lean: {} tables=0 remaining=6 todo=0 long=0
+TauCeti/QuantumGroups/OqSL2/Basis.lean: {'math': 62, 'forward_lean': 4, 'forward': 12, 'todo': 8, 'lean': 10, 'name': 29} tables=0 remaining=6 todo=8 long=0
+TauCeti/QuantumGroups/QSchur/CoordinateAlgebra/Bialgebra.lean: {'math': 19, 'name': 4, 'forward': 9, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/QuantumGroups/OqSL2/Basic.lean: {'math': 32, 'forward_lean': 4, 'todo': 31, 'module-unchecked': 1, 'forward': 18, 'lean': 12, 'name': 24} tables=0 remaining=29 todo=31 long=0
+TauCeti/QuantumGroups/QSchur/CoordinateAlgebra/Basic.lean: {'math': 54, 'forward': 4, 'name': 2, 'forward_lean': 1, 'module-unchecked': 1, 'todo': 6, 'lean': 6} tables=0 remaining=4 todo=6 long=0
+TauCeti/QuantumGroups/HalfAlgebra/Serre/Strings.lean: {'math': 121, 'name': 4, 'forward': 9, 'todo': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/QuantumGroups/OqSL2/Pairing.lean: {'math': 69, 'todo': 15, 'name': 2, 'forward': 17, 'attr': 1, 'forward_lean': 1, 'lean': 5} tables=0 remaining=2 todo=15 long=0
+TauCeti/QuantumGroups/QSchur/QuantumMatrix.lean: {'math': 65, 'forward': 10, 'todo': 4, 'lean': 13} tables=0 remaining=2 todo=4 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BorelCoproduct.lean: {'math': 26, 'forward': 1, 'todo': 1, 'lean': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/QuantumGroups/OqSL2/Star.lean: {'math': 80, 'forward_lean': 7, 'todo': 15, 'forward': 19, 'name': 28, 'lean': 20} tables=0 remaining=1 todo=15 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Antipode.lean: {'todo': 8, 'math': 33, 'name': 6, 'forward': 7, 'lean': 2} tables=0 remaining=2 todo=8 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator/Inverse.lean: {'math': 41, 'forward': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Generator.lean: {'todo': 4, 'math': 35, 'forward': 7, 'lean': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator/Serre.lean: {'math': 54, 'module': 1, 'todo': 6, 'forward': 2, 'name': 3} tables=0 remaining=3 todo=6 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator/Relation.lean: {'math': 66, 'todo': 7, 'name': 1, 'forward': 6, 'lean': 3} tables=0 remaining=7 todo=7 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator/Image.lean: {'math': 90, 'todo': 5, 'module-unchecked': 1, 'forward': 15, 'lean': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator.lean: {'math': 71, 'todo': 7, 'forward': 14, 'name': 11, 'module': 1, 'lean': 4} tables=0 remaining=6 todo=7 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/AdString.lean: {'math': 117, 'todo': 17, 'name': 3, 'forward': 11, 'lean': 16} tables=0 remaining=13 todo=17 long=1
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Basic.lean: {'todo': 14, 'name': 15, 'math': 143, 'forward': 28, 'lean': 39} tables=0 remaining=11 todo=14 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidOperator/RankTwo.lean: {'todo': 5, 'math': 189, 'name': 2, 'forward': 7, 'lean': 25} tables=0 remaining=5 todo=5 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Kashiwara.lean: {'math': 10, 'forward': 3, 'todo': 6, 'name': 5} tables=0 remaining=6 todo=6 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/NegativeBorelCoproduct.lean: {'math': 38, 'name': 1, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Central.lean: {'math': 36, 'todo': 10, 'forward': 2, 'name': 3, 'lean': 3} tables=0 remaining=1 todo=10 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Hopf.lean: {'todo': 9, 'math': 35, 'name': 10, 'forward': 9, 'lean': 2} tables=0 remaining=6 todo=9 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Coproduct.lean: {'math': 55, 'name': 9, 'todo': 5, 'module': 1, 'forward': 2} tables=0 remaining=1 todo=5 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Basis.lean: {'math': 56, 'todo': 14, 'name': 3, 'forward': 2, 'lean': 8} tables=0 remaining=5 todo=14 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/BaseChange.lean: {'math': 59, 'todo': 5, 'name': 2, 'forward': 4, 'lean': 7} tables=0 remaining=2 todo=5 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Presentation.lean: {'lean': 6, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Serre/Basic.lean: {'math': 7, 'name': 1, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Serre/Hopf.lean: {'math': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Grading.lean: {'math': 47, 'todo': 16, 'forward': 5, 'name': 6, 'forward_lean': 1, 'attr': 1, 'module-unchecked': 1, 'module': 1, 'link': 2, 'lean': 77} tables=0 remaining=13 todo=16 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/ToralBinomial/Coproduct.lean: {'math': 16, 'todo': 5, 'name': 1, 'module': 1, 'module-unchecked': 1, 'forward': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm.lean: {'math': 94, 'todo': 20, 'forward': 16, 'lean': 1, 'name': 1} tables=0 remaining=8 todo=20 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/RankOne.lean: {'math': 86, 'todo': 6, 'name': 1, 'forward': 11, 'lean': 3} tables=0 remaining=4 todo=6 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Serre/Sum.lean: {'math': 43, 'todo': 9, 'forward': 5, 'lean': 13, 'name': 2} tables=0 remaining=8 todo=9 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Serre/Presentation.lean: {'todo': 13, 'math': 45, 'name': 5, 'forward': 10, 'lean': 3} tables=0 remaining=13 todo=13 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/ToralBinomial.lean: {'math': 33, 'todo': 35, 'module': 1, 'forward': 12, 'lean': 7} tables=0 remaining=5 todo=35 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Torus.lean: {'math': 25, 'todo': 1, 'name': 1, 'forward': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Module/Weight.lean: {'math': 60, 'todo': 54, 'forward': 25, 'lean': 8} tables=0 remaining=20 todo=54 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Basic.lean: {'math': 127, 'todo': 56, 'forward_lean': 1, 'name': 2, 'forward': 11, 'lean': 31} tables=0 remaining=24 todo=56 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/ToralBinomial/Polynomial.lean: {'math': 48, 'todo': 38, 'module-unchecked': 1, 'forward': 11, 'lean': 10, 'forward_lean': 1, 'name': 1} tables=0 remaining=4 todo=38 long=2
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Module/RankOneString.lean: {'math': 108, 'todo': 48, 'forward': 23, 'lean': 6} tables=0 remaining=10 todo=48 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/ToralBinomial/PowerParameter.lean: {'math': 48, 'todo': 34, 'name': 1, 'forward': 3, 'lean': 10} tables=0 remaining=12 todo=34 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Quotient.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Ideal.lean: {'math': 59, 'todo': 2, 'name': 2, 'forward': 3, 'lean': 8} tables=0 remaining=1 todo=2 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/ToralBinomial/Straightening.lean: {'math': 43, 'todo': 34, 'forward': 6, 'lean': 15, 'name': 3} tables=0 remaining=11 todo=34 long=0
+TauCeti/QuantumGroups/QuantumInteger/Basic.lean: {'forward': 1, 'lean': 7, 'math': 22} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/VanishingCriterion.lean: {'math': 27, 'todo': 1, 'forward': 1, 'name': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Decomposition.lean: {'math': 67, 'todo': 2, 'name': 4, 'forward': 16, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/QuantumGroups/QuantumInteger/Gaussian.lean: {'name': 4, 'todo': 2, 'math': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Basic.lean: {'math': 110, 'todo': 13, 'forward_lean': 1, 'name': 1, 'forward': 6, 'lean': 2} tables=0 remaining=4 todo=13 long=0
+TauCeti/QuantumGroups/QuantumInteger/Chebyshev.lean: {'math': 97, 'name': 5, 'todo': 8, 'module': 1, 'forward_lean': 1, 'forward': 17, 'lean': 8} tables=0 remaining=8 todo=8 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Gaussian.lean: {'math': 19, 'name': 2, 'todo': 3, 'forward': 2, 'lean': 8} tables=0 remaining=0 todo=3 long=0
+TauCeti/QuantumGroups/QuantumInteger/CommutatorString.lean: {'todo': 6, 'math': 43, 'forward': 9, 'lean': 24, 'name': 1} tables=0 remaining=5 todo=6 long=0
+TauCeti/QuantumGroups/QuantumInteger/Binomial.lean: {'todo': 38, 'math': 44, 'name': 2, 'forward': 12, 'lean': 4} tables=0 remaining=2 todo=38 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Multiplicity.lean: {'todo': 3, 'math': 4, 'forward_lean': 1, 'lean': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Vandermonde.lean: {'todo': 2, 'math': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Binomial.lean: {'forward_lean': 2, 'math': 30, 'todo': 20, 'name': 3, 'forward': 7, 'lean': 5} tables=0 remaining=3 todo=20 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Lucas.lean: {'todo': 14, 'name': 3, 'math': 43, 'forward': 2, 'lean': 12} tables=0 remaining=0 todo=14 long=0
+TauCeti/QuantumGroups/QuantumInteger/Order.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantumInteger/Laurent/Basic.lean: {'math': 87, 'module': 1, 'forward_lean': 2, 'name': 3, 'todo': 4, 'forward': 11, 'lean': 10} tables=0 remaining=3 todo=4 long=0
+TauCeti/QuantumGroups/QuantumInteger/QuantumOrder.lean: {'math': 3, 'todo': 2, 'forward': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/WithoutSerre.lean: {'todo': 16, 'math': 80, 'module-unchecked': 1, 'forward': 14, 'name': 10, 'forward_lean': 1, 'lean': 21} tables=0 remaining=13 todo=16 long=0
+TauCeti/QuantumGroups/QuantumInteger/Real.lean: {'math': 13, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantumInteger/Lucas.lean: {'todo': 10, 'name': 2, 'math': 35, 'forward': 2, 'lean': 7} tables=0 remaining=0 todo=10 long=0
+TauCeti/QuantumGroups/QuantumInteger/Factorial.lean: {'math': 120, 'todo': 10, 'forward_lean': 1, 'forward': 10, 'lean': 20, 'name': 3} tables=0 remaining=4 todo=10 long=0
+TauCeti/QuantumGroups/QuantumInteger/Torsion.lean: {'math': 17, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantumInteger/RootOfUnity.lean: {'todo': 1, 'math': 39, 'name': 3, 'module': 1, 'forward': 3, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/QuantumPlane/Grading.lean: {'math': 5, 'forward_lean': 2, 'forward': 4, 'lean': 3, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantumInteger/Vandermonde.lean: {'todo': 1, 'math': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/Antipode.lean: {'math': 30, 'forward_lean': 2, 'forward': 4, 'todo': 2, 'lean': 2, 'name': 3} tables=0 remaining=2 todo=2 long=0
+TauCeti/QuantumGroups/UqSl2/Casimir/Block.lean: {'math': 22, 'name': 1, 'forward_lean': 1, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/QuantumPlane/Basic.lean: {'math': 30, 'todo': 9, 'forward': 10, 'module-unchecked': 1, 'lean': 7, 'name': 12} tables=0 remaining=7 todo=9 long=0
+TauCeti/QuantumGroups/UqSl2/Casimir/Basic.lean: {'math': 19, 'lean': 29} tables=0 remaining=1 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/Channel/ClebschGordan.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/RootOfUnity/AffineWeyl.lean: {'math': 42, 'name': 6, 'todo': 13, 'forward': 9, 'module': 1, 'lean': 9} tables=0 remaining=2 todo=13 long=0
+TauCeti/QuantumGroups/UqSl2/Channel/Native.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/Channel/Trivial/Basic.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/RootOfUnity/LevelAlcove.lean: {'math': 45, 'name': 4, 'todo': 25, 'forward': 10, 'lean': 11} tables=0 remaining=2 todo=25 long=0
+TauCeti/QuantumGroups/UqSl2/Basic.lean: {'forward_lean': 6, 'math': 119, 'forward': 5, 'module-unchecked': 2, 'lean': 23, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/QuantumGroups/QuantumPlane/ModuleAlgebra.lean: {'math': 49, 'forward_lean': 3, 'todo': 31, 'forward': 12, 'name': 6, 'tactic': 2, 'lean': 11} tables=0 remaining=13 todo=31 long=0
+TauCeti/QuantumGroups/UqSl2/Center.lean: {'math': 48, 'forward_lean': 2, 'module': 1, 'forward': 3, 'todo': 3, 'lean': 5, 'name': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/QuantumGroups/RootOfUnity/Alcove.lean: {'math': 78, 'name': 2, 'todo': 39, 'module-unchecked': 1, 'forward': 5, 'lean': 8} tables=0 remaining=4 todo=39 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Dual/Channels.lean: {'math': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/RootOfUnity/LevelPairing.lean: {'math': 89, 'todo': 34, 'name': 3, 'forward': 17, 'lean': 42} tables=0 remaining=5 todo=34 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Dual/Recoupling.lean: {'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Dual/Transpose.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/FamilyTensor.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClassicalSpecialization/HighestWeight.lean: {'todo': 6, 'math': 45, 'forward_lean': 1, 'forward': 4, 'name': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Dual.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/Character.lean: {'math': 81, 'forward_lean': 1, 'todo': 2, 'module-unchecked': 1, 'forward': 13, 'lean': 10} tables=0 remaining=0 todo=2 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Dual/Basic.lean: {'math': 55, 'name': 6, 'todo': 3, 'forward': 4, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/InnerRight.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/InnerLeft.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Projection.lean: {'math': 16, 'name': 2, 'todo': 2, 'lean': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Left.lean: {'math': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Middle.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Pentagon.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Right.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Quadruple/Recoupling.lean: {'todo': 1, 'math': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Basic.lean: {'math': 84, 'todo': 13, 'name': 2, 'forward': 13, 'lean': 18} tables=0 remaining=0 todo=13 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Pentagon.lean: {'math': 38, 'name': 23, 'forward': 5, 'forward_lean': 1, 'todo': 3, 'lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/QuantumGroups/UqSl2/Dual/Basic.lean: {'math': 7, 'name': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/ComulPow.lean: {'math': 9, 'todo': 8, 'forward': 2} tables=0 remaining=0 todo=8 long=0
+TauCeti/QuantumGroups/UqSl2/Commutator.lean: {'math': 26, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/QuantumGroups/UqSl2/Hopf.lean: {'math': 4} tables=0 remaining=1 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/Dual/LadderModule.lean: {'math': 8, 'name': 7, 'forward_lean': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/CompleteReducibility.lean: {'math': 35, 'forward_lean': 2, 'name': 2, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/InverseParameter/Basic.lean: {'math': 23, 'module-unchecked': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/InverseParameter/Coproduct.lean: {'forward_lean': 5, 'math': 16, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/FundamentalRep.lean: {'math': 41, 'todo': 12, 'forward': 14, 'module-unchecked': 1, 'forward_lean': 4, 'lean': 10, 'name': 1} tables=0 remaining=3 todo=12 long=0
+TauCeti/QuantumGroups/UqSl2/HighestWeight.lean: {'math': 61, 'forward': 5, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/QuantumGroups/UqSl2/ClassicalSpecialization/Basic.lean: {'math': 155, 'todo': 40, 'forward_lean': 10, 'forward': 23, 'lean': 23, 'name': 8} tables=0 remaining=26 todo=40 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/Recoupling.lean: {'math': 59, 'forward': 21, 'name': 60, 'todo': 12, 'lean': 3} tables=0 remaining=9 todo=12 long=0
+TauCeti/QuantumGroups/UqSl2/ClebschGordan/SixJ.lean: {'math': 116, 'forward_lean': 4, 'forward': 27, 'todo': 4, 'name': 58, 'lean': 8} tables=0 remaining=2 todo=4 long=0
+TauCeti/QuantumGroups/UqSl2/LadderModule/Basic.lean: {'math': 144, 'forward_lean': 6, 'forward': 24, 'lean': 23, 'name': 5} tables=0 remaining=0 todo=0 long=0

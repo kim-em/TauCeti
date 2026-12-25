@@ -11,60 +11,71 @@ public import Mathlib.RingTheory.Polynomial.Basic
 public import TauCeti.Algebra.Homology.Linear
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 public import TauCeti.KnotTheory.Grid.XHomotopy.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variables act trivially on simply blocked grid homology
 
-Blocking the `O`-marking of column `i` specializes the unblocked grid complex `GC⁻` at `V_i = 0`
-to the simply blocked complex `GC^`, a complex over `R[V_c | c ≠ i]`. The `X`-marking homotopy
-`H_k` of `GC⁻` specializes in the same way to a map `hat H_k` of `GC^`
-(`simplyBlockedXHomotopy`), and specializing the homotopy identity `∂⁻ ∘ H_k + H_k ∘ ∂⁻ = V_k + V_j`
-gives
+Blocking the $`O`-marking of column $`i` specializes the unblocked grid complex $`GC^-` at
+$`V_i = 0` to the simply blocked complex $`\widehat{GC}`, a complex over $`R[V_c | c \ne i]`. The
+$`X`-marking homotopy $`H_k` of $`GC^-` specializes in the same way to a map
+$`\operatorname{hat}(H_k)` of $`\widehat{GC}`
+({forward (full := TauCeti.GridDiagram.simplyBlockedXHomotopy)}`simplyBlockedXHomotopy`), and
+specializing the homotopy identity $`\partial^- \circ H_k + H_k \circ \partial^- = V_k + V_j` gives
 
-`∂^ ∘ hat H_k + hat H_k ∘ ∂^ = V_k + V_j` with `V_i` read as zero
+$`\hat\partial \circ \operatorname{hat}(H_k) + \operatorname{hat}(H_k) \circ \hat\partial = V_k + V_j`
+with $`V_i` read as zero
 
-(`simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp`), where
-`O_j` is the `O`-marking in the row of `X_k`. So, as for `GC⁻`, the variables of two consecutive
-`O`-markings of a link component act identically on the homology of `GC^`. Since `V_i` itself
-acts by zero, every variable on the component of the blocked marking acts by zero on the homology
-(`homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle`).
+({forward (full := TauCeti.GridDiagram.simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp)}`simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp`),
+where $`O_j` is the $`O`-marking in the row of $`X_k`. So, as for $`GC^-`, the variables of two
+consecutive $`O`-markings of a link component act identically on the homology of $`\widehat{GC}`.
+Since $`V_i` itself acts by zero, every variable on the component of the blocked marking acts by
+zero on the homology
+({forward (full := TauCeti.GridDiagram.homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle)}`homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle`).
 
 For a knot grid all markings lie on one component, so every variable acts by zero on the simply
-blocked grid homology `G-hat` (`IsKnot.X_smul_simplyBlockedHomology`), and a polynomial acts through
-its constant coefficient (`IsKnot.smul_simplyBlockedHomology`). The chain module of `GC^` is
-finitely generated over the Noetherian ring `R[V_c | c ≠ i]` when `R` is Noetherian, hence so is
-`G-hat`; and since the variables act by zero, `G-hat` is then finitely generated over `R` itself
-(`IsKnot.finite_restrictScalars_simplyBlockedHomology`). Over a field `G-hat` is thus a
-finite-dimensional vector space, although the complex computing it is not.
+blocked grid homology $`\widehat{G}`
+({forward (full := TauCeti.GridDiagram.IsKnot.X_smul_simplyBlockedHomology)}`IsKnot.X_smul_simplyBlockedHomology`),
+and a polynomial acts through its constant coefficient
+({forward (full := TauCeti.GridDiagram.IsKnot.smul_simplyBlockedHomology)}`IsKnot.smul_simplyBlockedHomology`).
+The chain module of $`\widehat{GC}` is finitely generated over the Noetherian ring
+$`R[V_c | c \ne i]` when $`R` is Noetherian, hence so is $`\widehat{G}`; and since the variables act
+by zero, $`\widehat{G}` is then finitely generated over $`R` itself
+({forward (full := TauCeti.GridDiagram.IsKnot.finite_restrictScalars_simplyBlockedHomology)}`IsKnot.finite_restrictScalars_simplyBlockedHomology`).
+Over a field $`\widehat{G}` is thus a finite-dimensional vector space, although the complex
+computing it is not.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.simplyBlockedXHomotopy`: the `X`-marking homotopy specialized at
-  `V_i = 0`.
-* `TauCeti.GridDiagram.simplyBlockedComplexXHomotopy`: the chain homotopy it provides on the
-  simply blocked complex.
+* {forward}`TauCeti.GridDiagram.simplyBlockedXHomotopy`: the $`X`-marking homotopy specialized at
+  $`V_i = 0`.
+* {forward}`TauCeti.GridDiagram.simplyBlockedComplexXHomotopy`: the chain homotopy it provides on
+  the simply blocked complex.
 
 ## Main results
 
-* `TauCeti.GridDiagram.simplyBlockedSpecialization_XHomotopy`: specialization intertwines `H_k`
-  with `hat H_k`.
-* `simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp`: the
-  specialized homotopy identity.
-* `TauCeti.GridDiagram.homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle`: the variables
-  on the component of the blocked marking act by zero on homology.
-* `TauCeti.GridDiagram.IsKnot.X_smul_simplyBlockedHomology` and
-  `TauCeti.GridDiagram.IsKnot.smul_simplyBlockedHomology`: on a knot grid every variable acts by
-  zero on `G-hat`, and a polynomial acts through its constant coefficient.
-* `TauCeti.GridDiagram.IsKnot.finite_simplyBlockedHomology` and
-  `TauCeti.GridDiagram.IsKnot.finite_restrictScalars_simplyBlockedHomology`: over a Noetherian
-  coefficient ring `G-hat` is finitely generated, over `R[V_c | c ≠ i]` and over `R`.
+* {forward}`TauCeti.GridDiagram.simplyBlockedSpecialization_XHomotopy`: specialization intertwines
+  $`H_k` with $`\operatorname{hat}(H_k)`.
+* {forward (full := TauCeti.GridDiagram.simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp)}`simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp`:
+  the specialized homotopy identity.
+* {forward}`TauCeti.GridDiagram.homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle`: the
+  variables on the component of the blocked marking act by zero on homology.
+* {forward}`TauCeti.GridDiagram.IsKnot.X_smul_simplyBlockedHomology` and
+  {forward}`TauCeti.GridDiagram.IsKnot.smul_simplyBlockedHomology`: on a knot grid every variable
+  acts by zero on $`\widehat{G}`, and a polynomial acts through its constant coefficient.
+* {forward}`TauCeti.GridDiagram.IsKnot.finite_simplyBlockedHomology` and
+  {forward}`TauCeti.GridDiagram.IsKnot.finite_restrictScalars_simplyBlockedHomology`: over a
+  Noetherian coefficient ring $`\widehat{G}` is finitely generated, over $`R[V_c | c \ne i]` and
+  over $`R`.
 
 ## References
 
-This follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 4.6: by
-Lemma 4.6.9 the variables of a knot grid act identically on grid homology, so on the simply blocked
-theory, where one of them is zero, they all act by zero and `G-hat` is a finite-dimensional vector
-space.
+This follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 4.6: by Lemma
+4.6.9 the variables of a knot grid act identically on grid homology, so on the simply blocked
+theory, where one of them is zero, they all act by zero and $`\widehat{G}` is a finite-dimensional
+vector space.
 -/
 
 public section
@@ -83,14 +94,15 @@ section Specialization
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The `X`-marking homotopy `H_k` specialized at `V_i = 0`: the map of the simply blocked chain
-module counting the empty rectangles whose only covered `X`-marking is `X_k` and which avoid the
-blocked `O`-marking, each weighted by the variables of the other `O`-markings it covers. -/
+/-- The {name}`X`-marking homotopy $`H_k` specialized at $`V_i = 0`: the map of the simply blocked
+chain module counting the empty rectangles whose only covered {name}`X`-marking is $`X_k` and which
+avoid the blocked {name}`O`-marking, each weighted by the variables of the other {name}`O`-markings
+it covers. -/
 noncomputable def simplyBlockedXHomotopy (i k : Fin n) :
     GridChainHat R n i →ₗ[MvPolynomial {c : Fin n // c ≠ i} R] GridChainHat R n i :=
   simplyBlockedMap R i i (RingHom.id _) (G.XHomotopy R k)
 
-/-- The specialized homotopy sends a generator to the specialization of its image under `H_k`. -/
+/-- The specialized homotopy sends a generator to the specialization of its image under $`H_k`. -/
 theorem simplyBlockedXHomotopy_single (i k : Fin n) (x : GridState n) :
     G.simplyBlockedXHomotopy R i k (Finsupp.single x 1) =
       simplyBlockedSpecialization R i (G.XHomotopy R k (Finsupp.single x 1)) := by
@@ -98,7 +110,7 @@ theorem simplyBlockedXHomotopy_single (i k : Fin n) (x : GridState n) :
     simplyBlockedMap_single R i i (RingHom.id _) (G.XHomotopy R k) x 1
 
 /-- The matrix coefficients of the specialized homotopy are the specialized matrix coefficients of
-`H_k`. -/
+$`H_k`. -/
 @[simp]
 theorem simplyBlockedXHomotopy_single_apply (i k : Fin n) (x y : GridState n) :
     G.simplyBlockedXHomotopy R i k (Finsupp.single x 1) y =
@@ -107,7 +119,7 @@ theorem simplyBlockedXHomotopy_single_apply (i k : Fin n) (x y : GridState n) :
   rw [simplyBlockedXHomotopy, simplyBlockedMap_single_apply, XHomotopy_single_apply,
     simplyBlockedRingHom_apply]
 
-/-- Coefficientwise specialization at `V_i = 0` intertwines the `X`-marking homotopy with its
+/-- Coefficientwise specialization at $`V_i = 0` intertwines the {name}`X`-marking homotopy with its
 specialization. -/
 @[simp]
 theorem simplyBlockedSpecialization_XHomotopy (i k : Fin n) (c : GridChainMinus R n) :
@@ -118,9 +130,10 @@ theorem simplyBlockedSpecialization_XHomotopy (i k : Fin n) (c : GridChainMinus 
 
 variable [CharP R 2]
 
-/-- The homotopy identity `∂^ ∘ hat H_k + hat H_k ∘ ∂^ = V_k + V_j` on the simply blocked chain
-module in characteristic two, where `O_j` is the `O`-marking in the row of `X_k` and the variable
-`V_i` of the blocked column is read as zero. -/
+/-- The homotopy identity
+$`\hat\partial \circ \operatorname{hat}(H_k) + \operatorname{hat}(H_k) \circ \hat\partial = V_k + V_j`
+on the simply blocked chain module in characteristic two, where $`O_j` is the {name}`O`-marking in
+the row of $`X_k` and the variable $`V_i` of the blocked column is read as zero. -/
 theorem simplyBlockedDifferential_comp_simplyBlockedXHomotopy_add_simplyBlockedXHomotopy_comp
     (i k : Fin n) :
     G.simplyBlockedDifferential R i ∘ₗ G.simplyBlockedXHomotopy R i k +
@@ -150,9 +163,10 @@ end Specialization
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The specialized `X`-marking homotopy `hat H_k` as a chain homotopy on the simply blocked
-complex, from multiplication by `V_k` to multiplication by `V_j`, where `O_j` is the `O`-marking in
-the row of `X_k` and the variable `V_i` of the blocked column is read as zero. -/
+/-- The specialized {name}`X`-marking homotopy $`\operatorname{hat}(H_k)` as a chain homotopy on the
+simply blocked complex, from multiplication by $`V_k` to multiplication by $`V_j`, where $`O_j` is
+the {name}`O`-marking in the row of $`X_k` and the variable $`V_i` of the blocked column is read as
+zero. -/
 noncomputable def simplyBlockedComplexXHomotopy (i k : Fin n) :
     Homotopy
       (MvPolynomial.killCompl (σ := {c : Fin n // c ≠ i}) Subtype.val_injective
@@ -203,8 +217,8 @@ theorem nonempty_homotopy_killCompl_X_smul_of_pow_componentPerm_apply (i : Fin n
     refine ⟨h.trans ((G.simplyBlockedComplexXHomotopy R i _).trans (Homotopy.ofEq ?_)).symm⟩
     rw [O_transpose_X_componentPerm]
 
-/-- The variables of the columns on the link component of the blocked `O`-marking act by zero on
-the homology of the simply blocked complex. -/
+/-- The variables of the columns on the link component of the blocked {name}`O`-marking act by zero
+on the homology of the simply blocked complex. -/
 theorem homologyMap_X_smul_simplyBlockedComplex_eq_zero_of_sameCycle {i : Fin n}
     {c : {c : Fin n // c ≠ i}} (hc : G.componentPerm.SameCycle i c) :
     HomologicalComplex.homologyMap
@@ -250,8 +264,8 @@ theorem finite_simplyBlockedHomology [IsNoetherianRing R] (i : Fin n) :
     Module.Finite.equiv (G.simplyBlockedChainEquiv R i).symm
   exact Module.Finite.of_surjective _ (G.oneVariableSpecializationHomologyClass_surjective R i)
 
-/-- Over a Noetherian coefficient ring `R`, the simply blocked grid homology of a knot grid is a
-finitely generated `R`-module; in particular it is finite-dimensional over a field. -/
+/-- Over a Noetherian coefficient ring {lean}`R`, the simply blocked grid homology of a knot grid is
+a finitely generated {lean}`R`-module; in particular it is finite-dimensional over a field. -/
 theorem finite_restrictScalars_simplyBlockedHomology [IsNoetherianRing R] (i : Fin n) :
     Module.Finite R ((ModuleCat.restrictScalars
       (MvPolynomial.C : R →+* MvPolynomial {c : Fin n // c ≠ i} R)).obj

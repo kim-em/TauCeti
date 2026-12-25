@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Planar
 public import TauCeti.Combinatorics.PermutationTriple.ChordDiagram
 
+set_option doc.verso true
+
 /-!
 # Chord certificates for compatible planarity of closed webs
 
@@ -20,9 +22,9 @@ The criterion retains the prescribed rotation at every vertex. In particular it 
 the planar theta web from its nonplanar rotation system even though their abstract graphs
 agree. A nonplanar web has a component with two interleaved bands after contraction.
 
-This translates the spanning-tree criterion of `TauCeti.SpanningTreeContraction` through the
+This translates the spanning-tree criterion of {name}`TauCeti.SpanningTreeContraction` through the
 web's ribbon-graph and permutation-triple comparisons. For the rotation-system interpretation,
-see Lando and Zvonkin, *Graphs on Surfaces and Their Applications*, §1.3.
+see Lando and Zvonkin, _Graphs on Surfaces and Their Applications_, §1.3.
 -/
 
 public section

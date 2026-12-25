@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.DoubleCrossing.Basic
 
+set_option doc.verso true
+
 /-!
 # External arcs of a pair of consecutive braid crossings
 
@@ -16,16 +18,16 @@ and the first new crossing receives its incoming arc from the old last crossing.
 incoming arcs at old crossings are unchanged. If the position had no old crossing, the external
 arc instead joins the second new crossing back to the first.
 
-Together with the internal arcs and the old outgoing arcs in `DoubleCrossing.Basic`, these
-formulas describe every arc incident to the inserted pair and every arc at an old crossing.
-They are the external matching data for identifying an inverse pair with a Reidemeister-II
-clasp. Both signs are arbitrary here; the inverse-pair condition concerns crossing data,
-rather than this arc matching.
+Together with the internal arcs and the old outgoing arcs in
+{module}`TauCeti.KnotTheory.BraidWord.DoubleCrossing.Basic`, these formulas describe every arc
+incident to the inserted pair and every arc at an old crossing. They are the external matching data
+for identifying an inverse pair with a Reidemeister-II clasp. Both signs are arbitrary here; the
+inverse-pair condition concerns crossing data, rather than this arc matching.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (Reidemeister-II moves).
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 2.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (Reidemeister-II moves).
 -/
 
 public section
@@ -141,8 +143,8 @@ theorem edgePair_closure_cons_cons_incomingSlot_zero_of_ne_nil {p : Fin n}
       edgePair_closure_cons_cons_of_mem v i ε η (List.getLast_mem hv)
   exact w.closure.edgePair.apply_eq_of_apply_eq hout
 
-/-- If the strand position `strand i` had no crossing, the external arc leaving slot `2` of the
-second inserted crossing enters slot `3` of the first. -/
+/-- If the strand position {lean}`strand i` had no crossing, the external arc leaving slot $`2` of
+the second inserted crossing enters slot $`3` of the first. -/
 theorem edgePair_closure_cons_cons_one_two_of_nil (hv : v.crossingsAt (strand i) = []) :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val
         (crossingSlotEquiv ((i, ε) :: (i, η) :: v).length (1, 2)) =
@@ -154,8 +156,8 @@ theorem edgePair_closure_cons_cons_one_two_of_nil (hv : v.crossingsAt (strand i)
     incomingSlot_strand _ 0
   simpa only [crossing_closure, hout, hin] using h
 
-/-- If the strand position `strandSucc i` had no crossing, the external arc leaving slot `1` of
-the second inserted crossing enters slot `0` of the first. -/
+/-- If the strand position {lean}`strandSucc i` had no crossing, the external arc leaving slot $`1`
+of the second inserted crossing enters slot $`0` of the first. -/
 theorem edgePair_closure_cons_cons_one_one_of_nil (hv : v.crossingsAt (strandSucc i) = []) :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val
         (crossingSlotEquiv ((i, ε) :: (i, η) :: v).length (1, 1)) =
@@ -167,9 +169,9 @@ theorem edgePair_closure_cons_cons_one_one_of_nil (hv : v.crossingsAt (strandSuc
     incomingSlot_strandSucc _ 0
   simpa only [crossing_closure, hout, hin] using h
 
-/-- If the strand position `strand i` already had crossings, the external arc leaving slot `2`
-of the second inserted crossing enters the old first crossing there, with its original
-incoming slot. -/
+/-- If the strand position {lean}`strand i` already had crossings, the external arc leaving slot
+$`2` of the second inserted crossing enters the old first crossing there, with its original incoming
+slot. -/
 theorem edgePair_closure_cons_cons_one_two_of_ne_nil (hv : v.crossingsAt (strand i) ≠ []) :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val
         (crossingSlotEquiv ((i, ε) :: (i, η) :: v).length (1, 2)) =
@@ -181,8 +183,8 @@ theorem edgePair_closure_cons_cons_one_two_of_ne_nil (hv : v.crossingsAt (strand
     outgoingSlot_strand _ 1
   simpa only [crossing_closure, hout] using h
 
-/-- If the strand position `strandSucc i` already had crossings, the external arc leaving slot
-`1` of the second inserted crossing enters the old first crossing there, with its original
+/-- If the strand position {lean}`strandSucc i` already had crossings, the external arc leaving slot
+$`1` of the second inserted crossing enters the old first crossing there, with its original
 incoming slot. -/
 theorem edgePair_closure_cons_cons_one_one_of_ne_nil (hv : v.crossingsAt (strandSucc i) ≠ []) :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val

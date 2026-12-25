@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.Trace
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.GradedSpecialization
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Schur bases and top coefficients after specialization
 
@@ -17,11 +19,11 @@ coefficient functional commutes with this specialization, as does the normalized
 trace when the normalization unit is mapped along the coefficient homomorphism.
 These statements concern the presented circle algebra and need no flatness hypothesis.
 
-The scalar-extension comparison is `baseChangeEquiv`, built from Mathlib's tensor
-quotient equivalence. The Schur representatives and trace convention follow H. Wu,
-*Equivariant colored sl(N)-homology for links*, arXiv:1002.2662v2, §2.3, and
-M. Ehrig, D. Tubbenhauer and P. Wedrich, *Functoriality of colored link homologies*,
-arXiv:1703.06691v2, Example 2.5 and Remark 2.24.
+The scalar-extension comparison is {forward}`TauCeti.CircleAlgebra.baseChangeEquiv`, built from
+Mathlib's tensor quotient equivalence. The Schur representatives and trace convention follow H. Wu,
+_Equivariant colored sl(N)-homology for links_, arXiv:1002.2662v2, §2.3, and M. Ehrig, D.
+Tubbenhauer and P. Wedrich, _Functoriality of colored link homologies_, arXiv:1703.06691v2, Example
+2.5 and Remark 2.24.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Annulus
 
+set_option doc.verso true
+
 /-!
 # The diagonal coefficient of the commutation homotopy anticommutator
 
@@ -16,16 +18,16 @@ existence is determined by whether the two turn rows occur in order between the 
 on the sides of that column. The same description applies to a rectangle followed by a
 hexagon, with those state rows exchanged.
 
-This file counts the actual finite decomposition families and evaluates their weighted
-sums as four explicit cyclic-interval tests. The formulas hold over any commutative semiring:
-every counted annulus has weight one. They compute the diagonal coefficient of
-`∂H + H∂`; identifying it with the diagonal coefficient of `1 + ΨΦ` additionally requires
-the classification of returning pentagon pairs.
+This file counts the actual finite decomposition families and evaluates their weighted sums as four
+explicit cyclic-interval tests. The formulas hold over any commutative semiring: every counted
+annulus has weight one. They compute the diagonal coefficient of $`\partial H + H\partial`;
+identifying it with the diagonal coefficient of $`1 + \Psi\Phi` additionally requires the
+classification of returning pentagon pairs.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -222,8 +224,8 @@ theorem card_rectangleHexagonDecompositions_diagonal (x : GridState n) :
     ite_true, ite_false]
   split_ifs <;> simp
 
-/-- The diagonal coefficient of `∂H + H∂` is the sum of four ordered-turn indicators.
-The first two count hexagon--rectangle annuli and the last two count rectangle--hexagon
+/-- The diagonal coefficient of $`\partial H + H\partial` is the sum of four ordered-turn
+indicators. The first two count hexagon--rectangle annuli and the last two count rectangle--hexagon
 annuli. Each contribution is one over any commutative semiring. -/
 theorem unblockedDifferential_commutationHomotopy_add_single_apply_self
     (R : Type*) [CommSemiring R] (x : GridState n) :

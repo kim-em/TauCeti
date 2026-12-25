@@ -7,24 +7,28 @@ module
 
 public import TauCeti.KnotTheory.Grid.Diagram.Components
 public import TauCeti.KnotTheory.Grid.Homology.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component polynomial action on unblocked grid homology
 
-The variables belonging to columns on the same link component act identically on unblocked
-grid homology. Consequently its column-variable action descends to a polynomial action with
-one variable for each element of `GridDiagram.Components`.
+The variables belonging to columns on the same link component act identically on unblocked grid
+homology. Consequently its column-variable action descends to a polynomial action with one variable
+for each element of {name (full := TauCeti.GridDiagram.Components)}`GridDiagram.Components`.
 
-`unblockedHomologyComponentModule` constructs this action by choosing a representative column
-of each component. The characteristic equation
-`rename_componentOfColumn_smul_unblockedHomology` describes the action without mentioning
-those choices: renaming each column variable to its component preserves its action on homology.
-It also shows compatibility with the coefficient action and, for knots, the existing
-single-variable polynomial action.
+{forward (full := TauCeti.GridDiagram.unblockedHomologyComponentModule)}`unblockedHomologyComponentModule`
+constructs this action by choosing a representative column of each component. The characteristic
+equation
+{forward (full := TauCeti.GridDiagram.rename_componentOfColumn_smul_unblockedHomology)}`rename_componentOfColumn_smul_unblockedHomology`
+describes the action without mentioning those choices: renaming each column variable to its
+component preserves its action on homology. It also shows compatibility with the coefficient action
+and, for knots, the existing single-variable polynomial action.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Remark 8.2.6 and
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Remark 8.2.6 and
 Definition 11.1.1 describe the polynomial action with one variable per link component.
 -/
 
@@ -81,7 +85,7 @@ theorem isScalarTower_unblockedHomologyComponent :
 
 variable {G R}
 
-/-- For a knot, sending every component variable to `U` recovers the existing `R[U]` action. -/
+/-- For a knot, sending every component variable to $`U` recovers the existing $`R[U]` action. -/
 theorem IsKnot.aeval_smul_unblockedHomologyComponent (hG : G.IsKnot)
     (p : MvPolynomial G.Components R) (x : G.unblockedHomology R) :
     letI := G.unblockedHomologyComponentModule R

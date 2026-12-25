@@ -6,15 +6,20 @@ Authors: Codex
 module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelling data and changes of decorations
 
-A `DecorationDatum` assigns a commutative algebra to each label. This is the input for
-nilvalent decorated surfaces. A `LabelingDatum` additionally equips labels with an associative
-addition, used in the ordered seam equation `a + b = c` for trivalent foams. Addition need
-not commute. A neutral label, when used, is supplied separately by `NeutralLabel`, together
-with the required identification of its decorations with the coefficient ring.
+A {forward (full := TauCeti.DecorationDatum)}`DecorationDatum` assigns a commutative algebra to each
+label. This is the input for nilvalent decorated surfaces. A
+{forward (full := TauCeti.LabelingDatum)}`LabelingDatum` additionally equips labels with an
+associative addition, used in the ordered seam equation $`a + b = c` for trivalent foams. Addition
+need not commute. A neutral label, when used, is supplied separately by
+{forward (full := TauCeti.LabelingDatum.NeutralLabel)}`NeutralLabel`, together with the required
+identification of its decorations with the coefficient ring.
 
 Changes of labelling data consist of an additive map on labels and an algebra map on each
 decoration algebra. Their composition does not require maps between decorations of distinct
@@ -22,7 +27,7 @@ labels within a datum. Restricting labels along an additive map and extending co
 are constructions on the data, before any foam category or evaluation is formed.
 
 The definitions follow H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Definition 2.4.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Definition 2.4.
 -/
 
 public section
@@ -59,8 +64,8 @@ namespace DecorationDatum
 
 variable {R : Type u} [CommRing R]
 
-/-- The single-label decoration datum for Bar-Natan surfaces with decoration algebra `A`.
-It imposes no Frobenius or grading assumptions on `A`. -/
+/-- The single-label decoration datum for Bar-Natan surfaces with decoration algebra {lean}`A`.
+It imposes no Frobenius or grading assumptions on {lean}`A`. -/
 abbrev single (A : Type w) [CommRing A] [Algebra R A] : DecorationDatum.{u, 0, w} R where
   Label := Unit
   Decoration _ := A
@@ -206,7 +211,7 @@ abbrev baseChange (f : L.Hom M) (S : Type*) [CommRing S] [Algebra R S] :
 
 end Hom
 
-/-- The canonical change of datum from `L.comap f` to `L`, acting by `f` on labels
+/-- The canonical change of datum from {lean}`L.comap f` to {lean}`L`, acting by {lean}`f` on labels
 and by the identity on decorations. -/
 abbrev comapHom (L : LabelingDatum.{u, v, w} R) {Λ : Type v'} [AddSemigroup Λ]
     (f : Λ →ₙ+ L.Label) : (L.comap f).Hom L where

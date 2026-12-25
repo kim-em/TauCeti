@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Chain.Basic
 public import Mathlib.Algebra.Module.Submodule.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles and boundaries for the fully blocked grid differential
@@ -17,17 +20,18 @@ square-zero theorem; instead it records the exact condition under which boundari
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedCycles`: the kernel of the fully blocked differential.
-* `TauCeti.GridDiagram.fullyBlockedBoundaries`: the range of the fully blocked differential.
-* `TauCeti.GridDiagram.fullyBlockedCycles_eq_ker`,
-  `TauCeti.GridDiagram.fullyBlockedBoundaries_eq_range`: the cycle and boundary submodules
+* {forward}`TauCeti.GridDiagram.fullyBlockedCycles`: the kernel of the fully blocked differential.
+* {forward}`TauCeti.GridDiagram.fullyBlockedBoundaries`: the range of the fully blocked
+  differential.
+* {forward}`TauCeti.GridDiagram.fullyBlockedCycles_eq_ker`,
+  {forward}`TauCeti.GridDiagram.fullyBlockedBoundaries_eq_range`: the cycle and boundary submodules
   restated as the kernel and range of the differential.
-* `TauCeti.GridDiagram.fullyBlockedBoundaries_le_cycles`: boundaries lie in cycles whenever the
-  fully blocked differential squares to zero.
+* {forward}`TauCeti.GridDiagram.fullyBlockedBoundaries_le_cycles`: boundaries lie in cycles whenever
+  the fully blocked differential squares to zero.
 
 ## References
 
-The terminology follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+The terminology follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -38,11 +42,11 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The cycles of the fully blocked grid differential: chains killed by `∂`. -/
+/-- The cycles of the fully blocked grid differential: chains killed by $`\partial`. -/
 noncomputable def fullyBlockedCycles : Submodule (ZMod 2) (GridChain (ZMod 2) n) :=
   LinearMap.ker G.fullyBlockedDifferential
 
-/-- The boundaries of the fully blocked grid differential: chains hit by `∂`. -/
+/-- The boundaries of the fully blocked grid differential: chains hit by $`\partial`. -/
 noncomputable def fullyBlockedBoundaries : Submodule (ZMod 2) (GridChain (ZMod 2) n) :=
   LinearMap.range G.fullyBlockedDifferential
 

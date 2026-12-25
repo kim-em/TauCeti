@@ -14,55 +14,59 @@ public import TauCeti.KnotTheory.Grid.Homology.Basic
 import TauCeti.Algebra.DirectSum.Component
 import TauCeti.Algebra.DirectSum.Internal
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigrading of fully blocked grid homology
 
 For a grid diagram with an odd number of components, the fully blocked differential lowers the
-`(O-Maslov, Alexander)` bidegree of every state by `(1, 0)`. So taking the homogeneous part of
-bidegree `g` of a chain sends cycles to cycles and boundaries to boundaries, and descends to a
-projection of the fully blocked grid homology `GH~` (written $\widetilde{GH}$ in the literature)
-onto its bidegree-`g` piece. These pieces form an internal direct sum, so `GH~` is a bigraded
-vector space over `ZMod 2`. Its Poincaré series, the dimension of each piece recorded as a
-`TauCeti.Bigraded.Series`, refines the dimension of `GH~`: its total dimension is the dimension
-of `GH~`.
+$`(\text{O-Maslov}, \text{Alexander})` bidegree of every state by $`(1, 0)`. So taking the
+homogeneous part of bidegree $`g` of a chain sends cycles to cycles and boundaries to boundaries,
+and descends to a projection of the fully blocked grid homology $`\widetilde{GH}` (written
+$`\widetilde{GH}` in the literature) onto its bidegree-$`g` piece. These pieces form an internal
+direct sum, so $`\widetilde{GH}` is a bigraded vector space over {lean}`ZMod 2`. Its Poincaré
+series, the dimension of each piece recorded as a {name}`TauCeti.Bigraded.Series`, refines the
+dimension of $`\widetilde{GH}`: its total dimension is the dimension of $`\widetilde{GH}`.
 
-By Ozsváth--Stipsicz--Szabó, the fully blocked homology of a grid of size `n` presenting an
-`ℓ`-component link is the simply blocked homology of the link tensored with `n - ℓ` copies of the
-two-dimensional bigraded space `W`. So the Poincaré series is the object on which the
-`⊗ W`-stabilization quotient `TauCeti.Bigraded.StableSeries` acts.
+By Ozsváth--Stipsicz--Szabó, the fully blocked homology of a grid of size $`n` presenting an
+$`\mathcal{l}`-component link is the simply blocked homology of the link tensored with
+$`n - \mathcal{l}` copies of the two-dimensional bigraded space $`W`. So the Poincaré series is the
+object on which the $`\otimes W`-stabilization quotient
+{name (scope := "TauCeti.Algebra.Bigraded.Stabilization")}`TauCeti.Bigraded.StableSeries` acts.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyProjection`: the projection of
-  `GH~` onto bidegree `g`.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPiece`: the bidegree-`g` piece of
-  `GH~`.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyGrading`: the bundled internal
-  grading of `GH~`.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries`: the Poincaré
-  series of `GH~`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyProjection`: the projection
+  of $`\widetilde{GH}` onto bidegree $`g`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPiece`: the bidegree-$`g`
+  piece of $`\widetilde{GH}`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyGrading`: the bundled
+  internal grading of $`\widetilde{GH}`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries`: the
+  Poincaré series of $`\widetilde{GH}`.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.mem_bigradedFullyBlockedHomologyPiece_iff_exists`: a class is
-  homogeneous of bidegree `g` exactly when it is the class of a cycle of bidegree `g`.
-* `TauCeti.OddComponentGridDiagram.isInternal_bigradedFullyBlockedHomologyPiece`: `GH~` is the
-  internal direct sum of its homogeneous pieces.
-* `TauCeti.OddComponentGridDiagram.totalDim_bigradedFullyBlockedHomologyPoincareSeries`: the
-  total dimension of the Poincaré series is the dimension of `GH~`.
-* `TauCeti.OddComponentGridDiagram.coeff_bigradedFullyBlockedHomologyPoincareSeries_of_linearEquiv`:
-  a linear equivalence of fully blocked homologies carrying the homogeneous projections in
-  bidegree `g` to those in bidegree `φ g` identifies the coefficients at `g` and at `φ g`.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_linearEquiv`:
+* {forward}`TauCeti.OddComponentGridDiagram.mem_bigradedFullyBlockedHomologyPiece_iff_exists`: a
+  class is homogeneous of bidegree $`g` exactly when it is the class of a cycle of bidegree $`g`.
+* {forward}`TauCeti.OddComponentGridDiagram.isInternal_bigradedFullyBlockedHomologyPiece`:
+  $`\widetilde{GH}` is the internal direct sum of its homogeneous pieces.
+* {forward}`TauCeti.OddComponentGridDiagram.totalDim_bigradedFullyBlockedHomologyPoincareSeries`:
+  the total dimension of the Poincaré series is the dimension of $`\widetilde{GH}`.
+* {forward}`TauCeti.OddComponentGridDiagram.coeff_bigradedFullyBlockedHomologyPoincareSeries_of_linearEquiv`:
+  a linear equivalence of fully blocked homologies carrying the homogeneous projections in bidegree
+  $`g` to those in bidegree $`\varphi g` identifies the coefficients at $`g` and at $`\varphi g`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_linearEquiv`:
   a linear equivalence of fully blocked homologies commuting with the homogeneous projections
   identifies the Poincaré series.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3--4.4, for the bigrading
-of the fully blocked complex, and Chapter 5 for the factor `W` in bidegrees `(0, 0)` and
-`(-1, -1)`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3--4.4, for the bigrading
+of the fully blocked complex, and Chapter 5 for the factor $`W` in bidegrees $`(0, 0)` and
+$`(-1, -1)`.
 -/
 
 public section
@@ -94,9 +98,9 @@ theorem bigradedChainInclusion_bigradedChainProjection_mem_fullyBlockedBoundarie
   rw [fullyBlockedDifferential_bigradedChainInclusion_bigradedChainProjection,
     add_sub_cancel_right]
 
-/-- The constant coefficients of a chain of `GC⁻` of bidegree `g` form a chain of bidegree `g`:
-the constant coefficient at a state `x` is the coefficient of the monomial `V^0 x`, of bidegree
-the bidegree of `x`. -/
+/-- The constant coefficients of a chain of $`GC^-` of bidegree {lean}`g` form a chain of bidegree
+{lean}`g`: the constant coefficient at a state $`x` is the coefficient of the monomial $`V^0 x`, of
+bidegree the bidegree of $`x`. -/
 theorem mapRange_constantCoeff_mem_range_bigradedChainInclusion {R : Type*} [CommSemiring R]
     {g : ℤ × ℤ} {c : GridChainMinus R n} (hc : c ∈ G.bigradedChainMinusPiece R g) :
     c.mapRange MvPolynomial.constantCoeff (map_zero _) ∈
@@ -115,8 +119,8 @@ theorem mapRange_constantCoeff_mem_range_bigradedChainInclusion {R : Type*} [Com
 
 /-! ### The homogeneous projections of fully blocked homology -/
 
-/-- The projection of fully blocked grid homology onto bidegree `g`: the class of a cycle goes to
-the class of its homogeneous part of bidegree `g`. -/
+/-- The projection of fully blocked grid homology onto bidegree {lean}`g`: the class of a cycle goes
+to the class of its homogeneous part of bidegree {lean}`g`. -/
 noncomputable def bigradedFullyBlockedHomologyProjection (g : ℤ × ℤ) :
     G.val.fullyBlockedHomology →ₗ[F] G.val.fullyBlockedHomology :=
   G.val.fullyBlockedBoundariesInCycles.mapQ G.val.fullyBlockedBoundariesInCycles
@@ -128,8 +132,8 @@ noncomputable def bigradedFullyBlockedHomologyProjection (g : ℤ × ℤ) :
       exact G.bigradedChainInclusion_bigradedChainProjection_mem_fullyBlockedBoundaries g
         ((GridDiagram.mem_fullyBlockedBoundariesInCycles _ z).mp hz)
 
-/-- The projection onto bidegree `g` sends the class of a cycle to the class of its homogeneous
-part of bidegree `g`. -/
+/-- The projection onto bidegree {lean}`g` sends the class of a cycle to the class of its
+homogeneous part of bidegree {lean}`g`. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyProjection_mk (g : ℤ × ℤ) (z : G.val.fullyBlockedCycles) :
     G.bigradedFullyBlockedHomologyProjection g (Submodule.Quotient.mk z) =
@@ -138,7 +142,7 @@ theorem bigradedFullyBlockedHomologyProjection_mk (g : ℤ × ℤ) (z : G.val.fu
   rw [bigradedFullyBlockedHomologyProjection, Submodule.mapQ_apply]
   rfl
 
-/-- The projection onto bidegree `g` is idempotent. -/
+/-- The projection onto bidegree {lean}`g` is idempotent. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyProjection_apply_self (g : ℤ × ℤ)
     (y : G.val.fullyBlockedHomology) :
@@ -173,14 +177,14 @@ theorem sum_bigradedFullyBlockedHomologyProjection (y : G.val.fullyBlockedHomolo
 
 /-! ### The homogeneous pieces -/
 
-/-- The bidegree-`g` piece of fully blocked grid homology: the image of the projection onto
-bidegree `g`. Its elements are the classes of cycles of bidegree `g`
-(`mem_bigradedFullyBlockedHomologyPiece_iff_exists`). -/
+/-- The bidegree-{lean}`g` piece of fully blocked grid homology: the image of the projection onto
+bidegree {lean}`g`. Its elements are the classes of cycles of bidegree {lean}`g`
+({forward}`mem_bigradedFullyBlockedHomologyPiece_iff_exists`). -/
 noncomputable def bigradedFullyBlockedHomologyPiece (g : ℤ × ℤ) :
     Submodule F G.val.fullyBlockedHomology :=
   LinearMap.range (G.bigradedFullyBlockedHomologyProjection g)
 
-/-- A class lies in the bidegree-`g` piece exactly when the projection onto bidegree `g`
+/-- A class lies in the bidegree-{lean}`g` piece exactly when the projection onto bidegree {lean}`g`
 fixes it. -/
 theorem mem_bigradedFullyBlockedHomologyPiece_iff {g : ℤ × ℤ} {y : G.val.fullyBlockedHomology} :
     y ∈ G.bigradedFullyBlockedHomologyPiece g ↔
@@ -189,13 +193,13 @@ theorem mem_bigradedFullyBlockedHomologyPiece_iff {g : ℤ × ℤ} {y : G.val.fu
   rintro ⟨y, rfl⟩
   exact G.bigradedFullyBlockedHomologyProjection_apply_self g y
 
-/-- The projection onto bidegree `g` lands in the bidegree-`g` piece. -/
+/-- The projection onto bidegree {lean}`g` lands in the bidegree-{lean}`g` piece. -/
 theorem bigradedFullyBlockedHomologyProjection_mem (g : ℤ × ℤ) (y : G.val.fullyBlockedHomology) :
     G.bigradedFullyBlockedHomologyProjection g y ∈ G.bigradedFullyBlockedHomologyPiece g :=
   ⟨y, rfl⟩
 
-/-- A class is homogeneous of bidegree `g` exactly when it is the class of a cycle of bidegree
-`g`. -/
+/-- A class is homogeneous of bidegree {lean}`g` exactly when it is the class of a cycle of bidegree
+{lean}`g`. -/
 theorem mem_bigradedFullyBlockedHomologyPiece_iff_exists {g : ℤ × ℤ}
     {y : G.val.fullyBlockedHomology} :
     y ∈ G.bigradedFullyBlockedHomologyPiece g ↔
@@ -212,7 +216,7 @@ theorem mem_bigradedFullyBlockedHomologyPiece_iff_exists {g : ℤ × ℤ}
     ext1
     simp only [← hc, bigradedChainProjection_bigradedChainInclusion]
 
-/-- The projection onto bidegree `g` kills the pieces of every other bidegree. -/
+/-- The projection onto bidegree {lean}`g` kills the pieces of every other bidegree. -/
 theorem bigradedFullyBlockedHomologyProjection_eq_zero_of_mem {g h : ℤ × ℤ} (hgh : g ≠ h)
     {y : G.val.fullyBlockedHomology} (hy : y ∈ G.bigradedFullyBlockedHomologyPiece h) :
     G.bigradedFullyBlockedHomologyProjection g y = 0 := by
@@ -236,7 +240,7 @@ theorem bigradedFullyBlockedHomologyPiece_eq_bot {g : ℤ × ℤ} (hg : g ∉ G.
     rw [bigradedFullyBlockedHomologyProjection_mk, GridDiagram.fullyBlockedHomology_mk_eq_zero_iff]
     simp only [hz, Submodule.zero_mem]
 
-/-- **Fully blocked grid homology is bigraded**: it is the internal direct sum of its
+/-- *Fully blocked grid homology is bigraded*: it is the internal direct sum of its
 homogeneous pieces. -/
 theorem isInternal_bigradedFullyBlockedHomologyPiece :
     DirectSum.IsInternal G.bigradedFullyBlockedHomologyPiece :=
@@ -245,7 +249,7 @@ theorem isInternal_bigradedFullyBlockedHomologyPiece :
     (fun _ _ => G.bigradedFullyBlockedHomologyProjection_apply_of_ne)
     G.sum_bigradedFullyBlockedHomologyProjection
 
-/-- The internal `(O-Maslov, Alexander)` grading of fully blocked grid homology. -/
+/-- The internal $`(\text{O-Maslov}, \text{Alexander})` grading of fully blocked grid homology. -/
 noncomputable def bigradedFullyBlockedHomologyGrading :
     InternalGrading F G.val.fullyBlockedHomology (ℤ × ℤ) :=
   ⟨G.bigradedFullyBlockedHomologyPiece, G.isInternal_bigradedFullyBlockedHomologyPiece⟩
@@ -278,8 +282,8 @@ theorem coe_decompose_bigradedFullyBlockedHomologyGrading (y : G.val.fullyBlocke
 
 /-! ### The Poincaré series -/
 
-/-- The bigraded Poincaré series of fully blocked grid homology: its coefficient in bidegree `g`
-is the dimension of the bidegree-`g` piece. -/
+/-- The bigraded Poincaré series of fully blocked grid homology: its coefficient in bidegree $`g`
+is the dimension of the bidegree-$`g` piece. -/
 noncomputable def bigradedFullyBlockedHomologyPoincareSeries : Bigraded.Series :=
   AddMonoidAlgebra.ofCoeff <| Finsupp.onFinset G.bidegreeSupport
     (fun g => Module.finrank F (G.bigradedFullyBlockedHomologyPiece g)) fun g hg => by
@@ -287,8 +291,8 @@ noncomputable def bigradedFullyBlockedHomologyPoincareSeries : Bigraded.Series :
       rw [G.bigradedFullyBlockedHomologyPiece_eq_bot h, finrank_bot] at hg
       exact hg rfl
 
-/-- The coefficient of the Poincaré series in bidegree `g` is the dimension of the bidegree-`g`
-piece of fully blocked homology. -/
+/-- The coefficient of the Poincaré series in bidegree {lean}`g` is the dimension of the
+bidegree-{lean}`g` piece of fully blocked homology. -/
 @[simp]
 theorem coeff_bigradedFullyBlockedHomologyPoincareSeries (g : ℤ × ℤ) :
     G.bigradedFullyBlockedHomologyPoincareSeries.coeff g =
@@ -318,8 +322,8 @@ theorem totalDim_bigradedFullyBlockedHomologyPoincareSeries :
     sum_finrank_bigradedFullyBlockedHomologyPiece]
 
 /-- A linear equivalence of fully blocked homologies that carries the homogeneous projection onto
-each bidegree `g` to the projection onto bidegree `φ g` carries the bidegree-`g` piece onto the
-bidegree-`φ g` piece. -/
+each bidegree {lean}`g` to the projection onto bidegree {lean}`φ g` carries the bidegree-{lean}`g`
+piece onto the bidegree-{lean}`φ g` piece. -/
 theorem map_bigradedFullyBlockedHomologyPiece {m : ℕ} {G' : OddComponentGridDiagram m}
     (e : G.val.fullyBlockedHomology ≃ₗ[F] G'.val.fullyBlockedHomology) (φ : ℤ × ℤ → ℤ × ℤ)
     (he : ∀ g y, e (G.bigradedFullyBlockedHomologyProjection g y) =
@@ -333,8 +337,9 @@ theorem map_bigradedFullyBlockedHomologyPiece {m : ℕ} {G' : OddComponentGridDi
     ← LinearMap.range_comp, h, LinearMap.range_comp_of_range_eq_top _ e.range]
 
 /-- A linear equivalence of fully blocked homologies that carries the homogeneous projection onto
-each bidegree `g` to the projection onto bidegree `φ g` identifies the coefficient of the Poincaré
-series in bidegree `g` with the coefficient of the target series in bidegree `φ g`. -/
+each bidegree {lean}`g` to the projection onto bidegree {lean}`φ g` identifies the coefficient of
+the Poincaré series in bidegree {lean}`g` with the coefficient of the target series in bidegree
+{lean}`φ g`. -/
 theorem coeff_bigradedFullyBlockedHomologyPoincareSeries_of_linearEquiv {m : ℕ}
     {G' : OddComponentGridDiagram m}
     (e : G.val.fullyBlockedHomology ≃ₗ[F] G'.val.fullyBlockedHomology) (φ : ℤ × ℤ → ℤ × ℤ)

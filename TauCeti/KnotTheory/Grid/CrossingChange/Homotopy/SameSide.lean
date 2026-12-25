@@ -9,49 +9,55 @@ public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Recut
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Same-side pentagon pairs of a crossing change
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t` be a second row. The round trip `Ψ ∘ Φ` of the crossing change maps
-counts a pentagon of `G` turning in row `s` (`GridDiagram.commutationMap` of `C`) followed by a
-pentagon of `G' = G.swapColumns a b` turning in row `t` (the commutation map of `G'` at
-`C.withTurnRow t`). This file treats the pairs whose two pentagons turn on the same side of the
-replaced grid line `b`: both on their terminal side, or both on their initial side. Off the
-diagonal, each of them is matched with exactly one unpaired composite of the crossing change
-homotopy equation (`GridDiagram.crossingChangeUnpairedHexagonComposites`): the recut of its two
-rectangles, of the same weight.
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t` be a second row. The round trip $`\Psi \circ \Phi`
+of the crossing change maps counts a pentagon of $`G` turning in row $`s`
+({name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` of $`C`) followed
+by a pentagon of $`G'`, which is {name}`TauCeti.GridDiagram.swapColumns` applied to $`G`, $`a` and
+$`b`, turning in row $`t` (the commutation map of $`G'` at
+{name}`TauCeti.GridDiagram.ColumnTurn.withTurnRow` of $`C` and $`t`). This file treats the pairs
+whose two pentagons turn on the same side of the replaced grid line $`b`: both on their terminal
+side, or both on their initial side. Off the diagonal, each of them is matched with exactly one
+unpaired composite of the crossing change homotopy equation
+({name (full := TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites)}`GridDiagram.crossingChangeUnpairedHexagonComposites`):
+the recut of its two rectangles, of the same weight.
 
-The two rectangles of such a pair share the grid line `b` and are stacked along it: for two
-terminal-side pentagons the second lies directly below the first, so `t` lies below `s`, and for
-two initial-side pentagons it lies directly above the first, so `s` lies below `t`. Their union is
-an L-shaped domain, and its recut from the proof of `∂² = 0` consists of a rectangle and a
-rectangle spanning the rows of both with the side `b`. The latter contains both turn rows in the
+The two rectangles of such a pair share the grid line $`b` and are stacked along it: for two
+terminal-side pentagons the second lies directly below the first, so $`t` lies below $`s`, and for
+two initial-side pentagons it lies directly above the first, so $`s` lies below $`t`. Their union is
+an L-shaped domain, and its recut from the proof of $`\partial^2 = 0` consists of a rectangle and a
+rectangle spanning the rows of both with the side $`b`. The latter contains both turn rows in the
 order of a hexagon of the crossing change, so it underlies a hexagon cutting away the rows between
-the two turn points in one of the columns `a` and `b`, and adding the rows strictly between them
+the two turn points in one of the columns $`a` and $`b`, and adding the rows strictly between them
 in the other. Away from these two columns the hexagon and the other rectangle cover the squares of
 the original rectangles. In the two columns a comparison of cyclic row intervals shows that they
-cover exactly the squares the two pentagons carry, the second read in `G` by exchanging the
+cover exactly the squares the two pentagons carry, the second read in $`G` by exchanging the
 columns. So the composite is counted and has the weight of the pair, without any assumption on
-where the markings of the columns `a` and `b` lie. Neither pentagon contains both turn rows, so
+where the markings of the columns $`a` and $`b` lie. Neither pentagon contains both turn rows, so
 no composite has the rectangles of the pair, and the composite is unpaired. If the annulus squares
-carry no `X`-marking it is the only counted composite recutting the pair.
+carry no $`X`-marking it is the only counted composite recutting the pair.
 
 ## Main results
 
-* `existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalPentagonPair`, in the namespace
-  `TauCeti.GridDiagram`: a counted off-diagonal pair of terminal-side pentagons has exactly one
-  unpaired composite recutting its rectangles, and their weights agree.
-* `existsUnique_crossingChangeUnpairedHexagonComposite_of_initialPentagonPair`, in the namespace
-  `TauCeti.GridDiagram`: the same for pairs of initial-side pentagons.
+* {forward (full := TauCeti.GridDiagram.existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalPentagonPair)}`existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalPentagonPair`,
+  in the namespace {name}`TauCeti.GridDiagram`: a counted off-diagonal pair of terminal-side
+  pentagons has exactly one unpaired composite recutting its rectangles, and their weights agree.
+* {forward (full := TauCeti.GridDiagram.existsUnique_crossingChangeUnpairedHexagonComposite_of_initialPentagonPair)}`existsUnique_crossingChangeUnpairedHexagonComposite_of_initialPentagonPair`,
+  in the namespace {name}`TauCeti.GridDiagram`: the same for pairs of initial-side pentagons.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 5.1 and 6.1: the juxtaposition argument for the hexagon
   homotopies of commutation and of a crossing change.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -75,11 +81,11 @@ section TerminalPair
 variable {x y z : GridState n} (P : GridPentagonBetween C.column C.turnRow x y)
   (Q : GridPentagonBetween C.column t y z)
 
-/-- Let a rectangle `S` and a terminal-side hexagon `H` from `t` up to `s` cover the squares of
-the rectangles of a terminal-side pentagon pair without overlap, `H` spanning the rows of both.
-Then `S` and the squares `H` carries as a hexagon of the crossing change cover exactly the squares
-the two pentagons carry, the second read in `G` by exchanging the columns `a` and `b`, and both
-pairs of sets are disjoint. -/
+/-- Let a rectangle {lean}`S` and a terminal-side hexagon {lean}`H` from {lean}`t` up to $`s` cover
+the squares of the rectangles of a terminal-side pentagon pair without overlap, {lean}`H` spanning
+the rows of both. Then {lean}`S` and the squares {lean}`H` carries as a hexagon of the crossing
+change cover exactly the squares the two pentagons carry, the second read in $`G` by exchanging the
+columns $`a` and $`b`, and both pairs of sets are disjoint. -/
 private theorem terminalPair_squares {u v u' v' : GridState n} (S : GridRectangleBetween u v)
     (H : GridHexagonBetween a t C.turnRow u' v')
     (hrep : S.toGridRectangle.coveredSquares ∪ H.toGridRectangle.coveredSquares =
@@ -283,12 +289,13 @@ private theorem terminalPair_exists (hP : P ∈ G.pentagons C x y)
 
 end TerminalPair
 
-/-- **Terminal-side pentagon pairs of a crossing change.** Let the annulus squares carry no
-`X`-marking. A counted pentagon of `G` turning on its terminal side in the turn row of `C`,
-followed by a counted terminal-side pentagon of `G' = G.swapColumns a b` turning in row `t`, from
-`x` to `z ≠ x`, has exactly one unpaired composite of the crossing change homotopy equation
-recutting its two rectangles, and their weights agree. That composite consists of a rectangle and
-a terminal-side hexagon spanning the rows of both pentagons. -/
+/-- *Terminal-side pentagon pairs of a crossing change.* Let the annulus squares carry no
+{name}`X`-marking. A counted pentagon of {lean}`G` turning on its terminal side in the turn row of
+{name}`C`, followed by a counted terminal-side pentagon of $`G'`, which is
+{name}`TauCeti.GridDiagram.swapColumns` applied to $`G`, $`a` and $`b`, turning in row {lean}`t`,
+from {lean}`x` to $`z \ne x`, has exactly one unpaired composite of the crossing change homotopy
+equation recutting its two rectangles, and their weights agree. That composite consists of a
+rectangle and a terminal-side hexagon spanning the rows of both pentagons. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalPentagonPair
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
     {x y z : GridState n} (P : GridPentagonBetween a C.turnRow x y)
@@ -333,11 +340,11 @@ section InitialPair
 variable {x y z : GridState n} (P : GridInitialPentagonBetween C.column C.turnRow x y)
   (Q : GridInitialPentagonBetween C.column t y z)
 
-/-- Let a rectangle `S` and an initial-side hexagon `H` from `s` up to `t` cover the squares of
-the rectangles of an initial-side pentagon pair without overlap, `H` spanning the rows of both.
-Then `S` and the squares `H` carries as a hexagon of the crossing change cover exactly the squares
-the two pentagons carry, the second read in `G` by exchanging the columns `a` and `b`, and both
-pairs of sets are disjoint. -/
+/-- Let a rectangle {lean}`S` and an initial-side hexagon {lean}`H` from $`s` up to {lean}`t` cover
+the squares of the rectangles of an initial-side pentagon pair without overlap, {lean}`H` spanning
+the rows of both. Then {lean}`S` and the squares {lean}`H` carries as a hexagon of the crossing
+change cover exactly the squares the two pentagons carry, the second read in $`G` by exchanging the
+columns $`a` and $`b`, and both pairs of sets are disjoint. -/
 private theorem initialPair_squares {u v u' v' : GridState n} (S : GridRectangleBetween u v)
     (H : GridInitialHexagonBetween a C.turnRow t u' v')
     (hrep : S.toGridRectangle.coveredSquares ∪ H.toGridRectangle.coveredSquares =
@@ -537,12 +544,13 @@ private theorem initialPair_exists (hP : P ∈ G.initialPentagons C x y)
 
 end InitialPair
 
-/-- **Initial-side pentagon pairs of a crossing change.** Let the annulus squares carry no
-`X`-marking. A counted pentagon of `G` turning on its initial side in the turn row of `C`,
-followed by a counted initial-side pentagon of `G' = G.swapColumns a b` turning in row `t`, from
-`x` to `z ≠ x`, has exactly one unpaired composite of the crossing change homotopy equation
-recutting its two rectangles, and their weights agree. That composite consists of a rectangle and
-an initial-side hexagon spanning the rows of both pentagons. -/
+/-- *Initial-side pentagon pairs of a crossing change.* Let the annulus squares carry no
+{name}`X`-marking. A counted pentagon of {lean}`G` turning on its initial side in the turn row of
+{name}`C`, followed by a counted initial-side pentagon of $`G'`, which is
+{name}`TauCeti.GridDiagram.swapColumns` applied to $`G`, $`a` and $`b`, turning in row {lean}`t`,
+from {lean}`x` to $`z \ne x`, has exactly one unpaired composite of the crossing change homotopy
+equation recutting its two rectangles, and their weights agree. That composite consists of a
+rectangle and an initial-side hexagon spanning the rows of both pentagons. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_initialPentagonPair
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
     {x y z : GridState n} (P : GridInitialPentagonBetween a C.turnRow x y)

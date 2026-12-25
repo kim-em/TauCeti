@@ -20,81 +20,90 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Density
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy between Gaussian laws
 
-For variances `u, v ≠ 0`, the relative entropy `klDiv (gaussianReal a u) (gaussianReal b v)` is
-`(u / v - 1 - log (u / v)) / 2 + (a - b) ^ 2 / (2 v)`.
-The first summand compares the variances and vanishes exactly when `u = v`, since
-`log x ≤ x - 1`; the second compares the means on the scale of the reference variance `v`.
+For variances $`u, v \ne 0`, the relative entropy
+$`\operatorname{klDiv}(\operatorname{gaussianReal}(a, u), \operatorname{gaussianReal}(b, v))` is
+$`(u / v - 1 - \log (u / v)) / 2 + (a - b)^2 / (2 v)`. The first summand compares the variances and
+vanishes exactly when $`u = v`, since $`\log x \le x - 1`; the second compares the means on the
+scale of the reference variance $`v`.
 
 Both laws have positive densities with respect to Lebesgue measure, so their log-likelihood ratio
 is, almost everywhere, the difference of the logarithms of the two densities
-(`TauCeti.llr_add_llr`). This difference is a quadratic polynomial in `x`, and its mean under
-`N(a, u)` follows from the first two centred moments of `N(a, u)`.
+({name}`TauCeti.llr_add_llr`). This difference is a quadratic polynomial in $`x`, and its mean under
+$`N(a, u)` follows from the first two centred moments of $`N(a, u)`.
 
-On Euclidean space, the isotropic Gaussian laws `N(a, u • 1)` and `N(b, v • 1)` are products of
-real Gaussian laws of variances `u` and `v`, transported along `WithLp.toLp 2`
-(`TauCeti.Probability.multivariateGaussian_smul_one_eq_map_pi`). Relative entropy is invariant
-under that measurable equivalence and tensorizes over finite products (`TauCeti.klDiv_pi`), so the
-divergence is the sum of the coordinate divergences,
-`d / 2 * (u / v - 1 - log (u / v)) + ‖a - b‖ ^ 2 / (2 v)` in dimension `d`.
+On Euclidean space, the isotropic Gaussian laws $`N(a, u \cdot 1)` and $`N(b, v \cdot 1)` are
+products of real Gaussian laws of variances $`u` and $`v`, transported along {lean}`WithLp.toLp 2`
+({name}`TauCeti.Probability.multivariateGaussian_smul_one_eq_map_pi`). Relative entropy is invariant
+under that measurable equivalence and tensorizes over finite products ({name}`TauCeti.klDiv_pi`), so
+the divergence is the sum of the coordinate divergences,
+$`\frac{d}{2} \left(\frac{u}{v} - 1 - \log \frac{u}{v}\right) + \frac{\|a - b\|^2}{2v}` in dimension
+$`d`.
 
-Two isotropic Gaussian laws `N(a, v • 1)` and `N(b, v • 1)` of a common variance have the same
-normalising constant, so their log-likelihood ratio is `x ↦ (‖x - a‖² - ‖x - b‖²) / (2 v)`, an
-affine function of `x`. Its integral against any law `ν` with a first moment and mean `b` is
-therefore `‖a - b‖² / (2 v)`, the same as against `N(b, v • 1)`, and Csiszár's identity
-(`TauCeti.klDiv_eq_klDiv_add_klDiv`) gives
-`klDiv ν N(a, v • 1) = klDiv ν N(b, v • 1) + ‖a - b‖² / (2 v)`: moving the centre of an isotropic
-Gaussian reference away from the mean of `ν` costs exactly the squared distance over `2 v`. When
-`ν` is not absolutely continuous with respect to these mutually absolutely continuous references,
-both sides are infinite.
+Two isotropic Gaussian laws $`N(a, v \cdot 1)` and $`N(b, v \cdot 1)` of a common variance have the
+same normalising constant, so their log-likelihood ratio is
+$`x \mapsto \frac{\|x - a\|^2 - \|x - b\|^2}{2v}`, an affine function of $`x`. Its integral against
+any law $`\nu` with a first moment and mean $`b` is therefore $`\frac{\|a - b\|^2}{2v}`, the same as
+against $`N(b, v \cdot 1)`, and Csiszár's identity ({name}`TauCeti.klDiv_eq_klDiv_add_klDiv`) gives
+$`\operatorname{klDiv}(\nu, N(a, v \cdot 1)) = \operatorname{klDiv}(\nu, N(b, v \cdot 1)) + \frac{\|a - b\|^2}{2v}`:
+moving the centre of an isotropic Gaussian reference away from the mean of $`\nu` costs exactly the
+squared distance over $`2v`. When $`\nu` is not absolutely continuous with respect to these mutually
+absolutely continuous references, both sides are infinite.
 
 When one of the two laws is a point mass, the Gaussian law with zero covariance, and the other
 has positive definite covariance, the divergence is infinite in positive dimension: the
 nondegenerate law charges no point, while the point mass is carried by one.
 
-The Gaussian sequence laws `⊗ⱼ N(θⱼ, ε²)` and `⊗ⱼ N(θ'ⱼ, ε²)` with `ε ≠ 0` and `θ - θ'`
-finitely supported have the same factors off the support, so their divergence is the finite sum
-of the coordinate divergences over the support (`TauCeti.klDiv_infinitePi`).
+The Gaussian sequence laws $`\bigotimes_j N(\theta_j, \varepsilon^2)` and
+$`\bigotimes_j N(\theta'_j, \varepsilon^2)` with $`\varepsilon \ne 0` and $`\theta - \theta'`
+finitely supported have the same factors off the support, so their divergence is the finite sum of
+the coordinate divergences over the support ({name}`TauCeti.klDiv_infinitePi`).
 
 ## Main statements
 
-* `Real.klDiv_gaussianReal_gaussianReal`: the relative entropy between real Gaussian laws.
-* `Real.klDiv_gaussianReal`: its case of a common variance.
-* `TauCeti.klDiv_multivariateGaussian_smul_one`: the relative entropy between isotropic Gaussian
-  laws on Euclidean space.
-* `TauCeti.klDiv_multivariateGaussian`: its case of a common variance.
-* `TauCeti.klDiv_gaussianLocationKernel`: the relative entropy in a Gaussian location experiment.
-* `TauCeti.llr_multivariateGaussian_ae_eq`: the log-likelihood ratio between isotropic Gaussian
-  laws of a common variance.
-* `TauCeti.klDiv_multivariateGaussian_eq_add`: the relative entropy of a law with a first moment
-  with respect to an isotropic Gaussian reference is that with respect to the reference centred at
-  its mean, plus the squared distance between the centres over twice the variance.
-* `TauCeti.klDiv_multivariateGaussian_dirac`, `TauCeti.klDiv_dirac_multivariateGaussian`: the
-  relative entropy between a nondegenerate Gaussian law and a point mass, in either order, is
-  infinite.
-* `TauCeti.klDiv_infinitePi_gaussianReal_of_variance_ne_zero`,
-  `TauCeti.klDiv_infinitePi_gaussianReal`: the relative entropy between Gaussian sequence laws
-  with nonzero variance `v`, or nonzero noise level `ε`, whose means differ in finitely many
-  coordinates.
+* {forward}`Real.klDiv_gaussianReal_gaussianReal`: the relative entropy between real Gaussian laws.
+* {forward}`Real.klDiv_gaussianReal`: its case of a common variance.
+* {forward}`TauCeti.klDiv_multivariateGaussian_smul_one`: the relative entropy between isotropic
+  Gaussian laws on Euclidean space.
+* {forward}`TauCeti.klDiv_multivariateGaussian`: its case of a common variance.
+* {forward}`TauCeti.klDiv_gaussianLocationKernel`: the relative entropy in a Gaussian location
+  experiment.
+* {forward}`TauCeti.llr_multivariateGaussian_ae_eq`: the log-likelihood ratio between isotropic
+  Gaussian laws of a common variance.
+* {forward}`TauCeti.klDiv_multivariateGaussian_eq_add`: the relative entropy of a law with a first
+  moment with respect to an isotropic Gaussian reference is that with respect to the reference
+  centred at its mean, plus the squared distance between the centres over twice the variance.
+* {forward}`TauCeti.klDiv_multivariateGaussian_dirac`,
+  {forward}`TauCeti.klDiv_dirac_multivariateGaussian`: the relative entropy between a nondegenerate
+  Gaussian law and a point mass, in either order, is infinite.
+* {forward}`TauCeti.klDiv_infinitePi_gaussianReal_of_variance_ne_zero`,
+  {forward}`TauCeti.klDiv_infinitePi_gaussianReal`: the relative entropy between Gaussian sequence
+  laws with nonzero variance $`v`, or nonzero noise level $`\varepsilon`, whose means differ in
+  finitely many coordinates.
 
 ## References
 
-* S. Kullback, *Information Theory and Statistics*, Wiley, 1959, Chapter 9, for the divergence
+* S. Kullback, _Information Theory and Statistics_, Wiley, 1959, Chapter 9, for the divergence
   between multivariate normal laws.
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Corollary 2.1(i),
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Corollary 2.1(i),
   p. 87, for unit variance.
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
-  Ann. Probab. **3** (1975), 146–158, for the identity behind the change of centre.
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
+  Ann. Probab. *3* (1975), 146–158, for the identity behind the change of centre.
 
-The common-variance statements `Real.klDiv_gaussianReal` and `TauCeti.klDiv_multivariateGaussian`,
-and the reduction of the isotropic case to its coordinates by tensorization, are adapted from the
-lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Nonparametric/LowerBounds/Gaussian.lean`, theorems `CKSD.klDiv_gaussianReal_gaussianReal`
-(common variance, by exponential tilting) and `CKSD.klDiv_pi_gaussianReal`. The formula for
-different variances and its density-based proof on the real line are not drawn from it.
+The common-variance statements {forward}`Real.klDiv_gaussianReal` and
+{forward}`TauCeti.klDiv_multivariateGaussian`, and the reduction of the isotropic case to its
+coordinates by tensorization, are adapted from the lean-CKSD project
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/LowerBounds/Gaussian.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Nonparametric/LowerBounds/Gaussian.lean),
+theorems the source's theorem on real Gaussian laws (common variance, by exponential tilting) and
+the source's product formula over coordinates. The formula for different variances and its
+density-based proof on the real line are not drawn from it.
 -/
 
 public section
@@ -104,7 +113,7 @@ open scoped ENNReal NNReal RealInnerProductSpace
 
 namespace TauCeti
 
-/-- Under `N(a, u)` with `u ≠ 0`, the log-likelihood ratio against `N(b, v)` with `v ≠ 0` is
+/-- Under $`N(a, u)` with $`u \ne 0`, the log-likelihood ratio against $`N(b, v)` with $`v \ne 0` is
 almost everywhere the difference of the logarithms of the two densities. -/
 private theorem llr_gaussianReal_ae_eq (a b : ℝ) {u v : ℝ≥0} (hu : u ≠ 0) (hv : v ≠ 0) :
     llr (gaussianReal a u) (gaussianReal b v) =ᵐ[gaussianReal a u]
@@ -118,8 +127,9 @@ private theorem llr_gaussianReal_ae_eq (a b : ℝ) {u v : ℝ≥0} (hu : u ≠ 0
     hμ.ae_le (hdens a u), hμ.ae_le (hdens b v)] with x hx hxa hxb
   rw [← hxa, ← hxb, ← hx, Pi.add_apply, add_sub_cancel_right]
 
-/-- **Relative entropy between real Gaussian laws.** For variances `u, v ≠ 0`,
-`klDiv N(a, u) N(b, v) = (u / v - 1 - log (u / v)) / 2 + (a - b) ^ 2 / (2 v)`. -/
+/-- *Relative entropy between real Gaussian laws.* For variances $`u, v \ne 0`,
+$`\operatorname{klDiv}(N(a, u), N(b, v)) = \frac{1}{2}\left(\frac{u}{v} - 1 - \log \frac{u}{v}\right) + \frac{(a - b)^2}{2v}`.
+-/
 theorem _root_.Real.klDiv_gaussianReal_gaussianReal (a b : ℝ) {u v : ℝ≥0} (hu : u ≠ 0)
     (hv : v ≠ 0) :
     klDiv (gaussianReal a u) (gaussianReal b v) =
@@ -161,16 +171,17 @@ theorem _root_.Real.klDiv_gaussianReal_gaussianReal (a b : ℝ) {u v : ℝ≥0} 
   field_simp
   ring
 
-/-- The relative entropy between real Gaussian laws with a common nonzero variance `v` is
-`(a - b) ^ 2 / (2 v)`. -/
+/-- The relative entropy between real Gaussian laws with a common nonzero variance {lean}`v` is
+$`(a - b)^2 / (2 v)`. -/
 theorem _root_.Real.klDiv_gaussianReal (a b : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     klDiv (gaussianReal a v) (gaussianReal b v) = ENNReal.ofReal ((a - b) ^ 2 / (2 * v)) := by
   have hvR : (v : ℝ) ≠ 0 := by exact_mod_cast hv
   simpa [hvR] using Real.klDiv_gaussianReal_gaussianReal a b hv hv
 
-/-- **Relative entropy between isotropic Gaussian laws.** On `EuclideanSpace ℝ ι`, for variances
-`u, v > 0`, `klDiv N(a, u • 1) N(b, v • 1)` is
-`card ι / 2 * (u / v - 1 - log (u / v)) + ‖a - b‖ ^ 2 / (2 v)`. -/
+/-- *Relative entropy between isotropic Gaussian laws.* On {lean}`EuclideanSpace ℝ ι`, for variances
+$`u, v > 0`, $`\operatorname{klDiv}(N(a, u \cdot 1), N(b, v \cdot 1))` is
+$`\frac{\operatorname{card}(\iota)}{2} \left(\frac{u}{v} - 1 - \log \frac{u}{v}\right) + \frac{\|a - b\|^2}{2v}`.
+-/
 theorem klDiv_multivariateGaussian_smul_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a b : EuclideanSpace ℝ ι) {u v : ℝ} (hu : 0 < u) (hv : 0 < v) :
     klDiv (multivariateGaussian a (u • 1)) (multivariateGaussian b (v • 1)) =
@@ -194,7 +205,7 @@ theorem klDiv_multivariateGaussian_smul_one {ι : Type*} [Fintype ι] [Decidable
   ring
 
 /-- The relative entropy between isotropic Gaussian laws on Euclidean space with a common
-positive variance `v` is `‖a - b‖ ^ 2 / (2 v)`. -/
+positive variance {lean}`v` is $`\|a - b\|^2 / (2 v)`. -/
 theorem klDiv_multivariateGaussian {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a b : EuclideanSpace ℝ ι) {v : ℝ} (hv : 0 < v) :
     klDiv (multivariateGaussian a (v • 1)) (multivariateGaussian b (v • 1)) =
@@ -202,7 +213,7 @@ theorem klDiv_multivariateGaussian {ι : Type*} [Fintype ι] [DecidableEq ι]
   simpa [hv.ne'] using klDiv_multivariateGaussian_smul_one a b hv hv
 
 /-- The relative entropy between two laws of the Gaussian location experiment on Euclidean space
-with a common scale `σ ≠ 0` is `‖a - b‖ ^ 2 / (2 σ ^ 2)`. -/
+with a common scale $`\sigma \ne 0` is $`\|a - b\|^2 / (2 \sigma^2)`. -/
 theorem klDiv_gaussianLocationKernel {ι : Type*} [Fintype ι] {σ : ℝ} (hσ : σ ≠ 0)
     (a b : EuclideanSpace ℝ ι) :
     klDiv (gaussianLocationKernel (EuclideanSpace ℝ ι) σ a)
@@ -212,9 +223,9 @@ theorem klDiv_gaussianLocationKernel {ι : Type*} [Fintype ι] {σ : ℝ} (hσ :
   rw [gaussianLocationKernel_eq_multivariateGaussian,
     gaussianLocationKernel_eq_multivariateGaussian, klDiv_multivariateGaussian a b (by positivity)]
 
-/-- **The log-likelihood ratio between isotropic Gaussian laws of a common variance.** For a
-variance `v > 0`, the log-likelihood ratio of `N(b, v • 1)` against `N(a, v • 1)` is
-`x ↦ (‖x - a‖ ^ 2 - ‖x - b‖ ^ 2) / (2 v)`, almost everywhere. -/
+/-- *The log-likelihood ratio between isotropic Gaussian laws of a common variance.* For a
+variance $`v > 0`, the log-likelihood ratio of $`N(b, v \cdot 1)` against $`N(a, v \cdot 1)` is
+$`x \mapsto (\|x - a\|^2 - \|x - b\|^2) / (2 v)`, almost everywhere. -/
 theorem llr_multivariateGaussian_ae_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a b : EuclideanSpace ℝ ι) {v : ℝ} (hv : 0 < v) :
     llr (multivariateGaussian b (v • 1)) (multivariateGaussian a (v • 1))
@@ -243,10 +254,12 @@ theorem llr_multivariateGaussian_ae_eq {ι : Type*} [Fintype ι] [DecidableEq ι
   rw [Pi.add_apply, hxa, hxb] at hx
   linarith [hlog x]
 
-/-- **Moving the centre of an isotropic Gaussian reference.** Let `ν` be a probability measure on
-Euclidean space with a first moment and mean `b = ∫ y ∂ν`. For every point `a` and every variance
-`v > 0`, `klDiv ν N(a, v • 1) = klDiv ν N(b, v • 1) + ‖a - b‖ ^ 2 / (2 v)`. In particular no
-isotropic Gaussian reference of variance `v` is closer to `ν` than `N(b, v • 1)`. -/
+/-- *Moving the centre of an isotropic Gaussian reference.* Let {lean}`ν` be a probability measure
+on Euclidean space with a first moment and mean $`b = \int y \, d\nu`. For every point {lean}`a` and
+every variance $`v > 0`,
+$`\operatorname{klDiv}(\nu, N(a, v \cdot 1)) = \operatorname{klDiv}(\nu, N(b, v \cdot 1)) + \frac{\|a - b\|^2}{2v}`.
+In particular no isotropic Gaussian reference of variance {lean}`v` is closer to {lean}`ν` than
+$`N(b, v \cdot 1)`. -/
 theorem klDiv_multivariateGaussian_eq_add {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ν : Measure (EuclideanSpace ℝ ι)) [IsProbabilityMeasure ν] (hν : Integrable id ν)
     (a : EuclideanSpace ℝ ι) {v : ℝ} (hv : 0 < v) :
@@ -290,9 +303,9 @@ theorem klDiv_multivariateGaussian_eq_add {ι : Type*} [Fintype ι] [DecidableEq
     (by rw [integral_congr_ae (hνb.ae_le hllr), integral_congr_ae hllr, hν', hb']),
     klDiv_multivariateGaussian b a hv, norm_sub_rev]
 
-/-- In positive dimension, the relative entropy of a Gaussian law with positive definite
-covariance with respect to a point mass is infinite. The point mass `dirac b` is the Gaussian law
-`multivariateGaussian b 0` with zero covariance. -/
+/-- In positive dimension, the relative entropy of a Gaussian law with positive definite covariance
+with respect to a point mass is infinite. The point mass $`\operatorname{dirac}(b)` is the Gaussian
+law {lean}`multivariateGaussian b 0` with zero covariance. -/
 theorem klDiv_multivariateGaussian_dirac {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     (a b : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ} (hS : S.PosDef) :
     klDiv (multivariateGaussian a S) (Measure.dirac b) = ∞ := by
@@ -314,9 +327,9 @@ theorem klDiv_dirac_multivariateGaussian {ι : Type*} [Fintype ι] [DecidableEq 
     Probability.multivariateGaussian_absolutelyContinuous hS b (measure_singleton a)
   simp at ha
 
-/-- For a nonzero variance `v`, the relative entropy between two Gaussian sequence laws
-`⊗ⱼ N(θⱼ, v)` and `⊗ⱼ N(θ'ⱼ, v)` whose means differ in finitely many coordinates is
-`∑ⱼ (θⱼ - θ'ⱼ) ^ 2 / (2 v)`. -/
+/-- For a nonzero variance {lean}`v`, the relative entropy between two Gaussian sequence laws
+$`\bigotimes_j N(\theta_j, v)` and $`\bigotimes_j N(\theta'_j, v)` whose means differ in finitely
+many coordinates is $`\sum_j (\theta_j - \theta'_j)^2 / (2v)`. -/
 theorem klDiv_infinitePi_gaussianReal_of_variance_ne_zero {ι : Type*} (θ θ' : ι → ℝ) {v : ℝ≥0}
     (hv : v ≠ 0) (hθ : (Function.support (θ - θ')).Finite) :
     klDiv (Measure.infinitePi fun j ↦ gaussianReal (θ j) v)
@@ -329,11 +342,13 @@ theorem klDiv_infinitePi_gaussianReal_of_variance_ne_zero {ι : Type*} (θ θ' :
       not_not, sub_eq_zero] at hj
     rw [hj]
 
-/-- For `ε ≠ 0`, the relative entropy between two Gaussian sequence laws `⊗ⱼ N(θⱼ, ε²)` and
-`⊗ⱼ N(θ'ⱼ, ε²)` whose means differ in finitely many coordinates is
-`∑ⱼ (θⱼ - θ'ⱼ) ^ 2 / (2 ε ^ 2)`. (For `ε = 0` and `θ ≠ θ'` the laws are distinct Dirac masses
-and the divergence is infinite.) This is
-`TauCeti.klDiv_infinitePi_gaussianReal_of_variance_ne_zero` at the variance `ε ^ 2`. -/
+/-- For $`\varepsilon \ne 0`, the relative entropy between two Gaussian sequence laws
+$`\bigotimes_j N(\theta_j, \varepsilon^2)` and $`\bigotimes_j N(\theta'_j, \varepsilon^2)` whose
+means differ in finitely many coordinates is $`\sum_j (\theta_j - \theta'_j)^2 / (2\varepsilon^2)`.
+(For $`\varepsilon = 0` and $`\theta \ne \theta'` the laws are distinct Dirac masses and the
+divergence is infinite.) This is {name}`TauCeti.klDiv_infinitePi_gaussianReal_of_variance_ne_zero`
+at the variance $`\varepsilon^2`.
+-/
 theorem klDiv_infinitePi_gaussianReal {ι : Type*} (θ θ' : ι → ℝ) {ε : ℝ} (hε : ε ≠ 0)
     (hθ : (Function.support (θ - θ')).Finite) :
     klDiv (Measure.infinitePi fun j ↦ gaussianReal (θ j) (ε ^ 2).toNNReal)

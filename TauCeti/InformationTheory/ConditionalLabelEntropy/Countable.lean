@@ -18,9 +18,10 @@ set_option doc.verso true
 # Conditional entropy of standard-Borel labels on countable labels
 
 For measurable labels $`a : X \to \iota` and $`b : X \to \kappa` into countable types, the
-conditional entropy `TauCeti.conditionalLabelEntropy μ a b`, defined by integrating the information
-of the atom of $`a` under the conditional distribution given $`b`, agrees with the countable formula
-`TauCeti.conditionalPartitionEntropy μ a b = ∑ p_ij log (p_j / p_ij)`.
+conditional entropy {forward_lean}`TauCeti.conditionalLabelEntropy μ a b`, defined by integrating
+the information of the atom of $`a` under the conditional distribution given $`b`, agrees with the
+countable formula {forward_lean}`TauCeti.conditionalPartitionEntropy μ a b`
+$`= \sum_{i,j} p_{ij} \log(p_j / p_{ij})`.
 
 ## Main results
 

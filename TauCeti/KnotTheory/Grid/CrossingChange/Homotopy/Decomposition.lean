@@ -7,62 +7,70 @@ module
 
 public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Diagonal
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composite domains in the crossing change homotopy equation
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t` be a second row. Write `Φ : GC⁻(G) → GC⁻(G')` for the commutation map of
-`C`, where `G' = G.swapColumns a b`, `Ψ : GC⁻(G') → GC⁻(G)` for the commutation map of `G'` at
-`C.withTurnRow t`, and `H : GC⁻(G) → GC⁻(G)` for the crossing change homotopy
-`GridDiagram.crossingChangeHomotopy` with corners in the rows `s` and `t`. For interleaving
-columns, with `s` and `t` the rows of the turn points of the crossing change maps, the homotopy
-equation of Ozsváth--Stipsicz--Szabó, Section 6.1, reads
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t` be a second row. Write
+$`\Phi : \mathrm{GC}^-(G) \to \mathrm{GC}^-(G')` for the commutation map of $`C`, where $`G'` the
+diagram {name (full := TauCeti.GridDiagram.swapColumns)}`GridDiagram.swapColumns` of $`G` at $`a`
+and $`b`, $`\Psi : \mathrm{GC}^-(G') \to \mathrm{GC}^-(G)` for the commutation map of $`G'` at
+$`\operatorname{withTurnRow}(C, t)`, and $`H : \mathrm{GC}^-(G) \to \mathrm{GC}^-(G)` for the
+crossing change homotopy
+{name (full := TauCeti.GridDiagram.crossingChangeHomotopy)}`GridDiagram.crossingChangeHomotopy` with
+corners in the rows $`s` and $`t`. For interleaving columns, with $`s` and $`t` the rows of the turn
+points of the crossing change maps, the homotopy equation of Ozsváth--Stipsicz--Szabó, Section 6.1,
+reads
 
-  `∂ ∘ H + H ∘ ∂ = V + Ψ ∘ Φ`
+  $`\partial \circ H + H \circ \partial = V + \Psi \circ \Phi`
 
-over `𝔽₂`, for the variable `V` of one of the two columns.
+over $`\mathbb{F}_2`, for the variable $`V` of one of the two columns.
 
-This file writes that equation, with an arbitrary polynomial `w` in place of `V`, as an identity
-of matrix coefficients, and rewrites its left-hand side as sums over the two-step domains it
-counts: a counted hexagon followed by an empty rectangle carrying no `X`-marking, and the same in
-the other order. The two hexagon shapes counted by `H` are combined, as for the commutation
-homotopy, into the sum type `TauCeti.GridCommutationHexagonBetween`, and the composite domains are
-the generic `TauCeti.GridHexagonRectangleDecomposition` and
-`TauCeti.GridRectangleHexagonDecomposition`.
-Only the markings a crossing-change hexagon carries differ from those of a commutation hexagon:
-they are its `crossingCoveredSquares`.
+This file writes that equation, with an arbitrary polynomial $`w` in place of $`V`, as an identity
+of matrix coefficients, and rewrites its left-hand side as sums over the two-step domains it counts:
+a counted hexagon followed by an empty rectangle carrying no $`X`-marking, and the same in the other
+order. The two hexagon shapes counted by $`H` are combined, as for the commutation homotopy, into
+the sum type {name}`TauCeti.GridCommutationHexagonBetween`, and the composite domains are the
+generic {name}`TauCeti.GridHexagonRectangleDecomposition` and
+{name}`TauCeti.GridRectangleHexagonDecomposition`. Only the markings a crossing-change hexagon
+carries differ from those of a commutation hexagon: they are its
+{forward (full := TauCeti.GridCommutationHexagonBetween.crossingCoveredSquares)}`crossingCoveredSquares`.
 
 ## Main definitions
 
-* `TauCeti.GridCommutationHexagonBetween.crossingCoveredSquares`: the squares whose markings lie
-  inside a hexagon of either shape, read as a hexagon of a crossing change.
-* `TauCeti.GridDiagram.crossingChangeCommutationHexagons` and
-  `TauCeti.GridDiagram.crossingChangeCommutationHexagonWeight`: the counted hexagons of both
-  shapes, and their weights.
-* `TauCeti.GridDiagram.crossingChangeHexagonRectangleDecompositions` and
-  `TauCeti.GridDiagram.crossingChangeRectangleHexagonDecompositions`, with weights
-  `TauCeti.GridDiagram.crossingChangeHexagonRectangleWeight` and
-  `TauCeti.GridDiagram.crossingChangeRectangleHexagonWeight`: the composite domains counted by
-  `∂ ∘ H` and `H ∘ ∂`.
-* `TauCeti.GridDiagram.crossingChangeHexagonCompositeDecompositions` and
-  `TauCeti.GridDiagram.crossingChangeHexagonCompositeWeight`: the counted composites of both
-  orders, as one family of `TauCeti.GridHexagonCompositeDecomposition`, and their weights.
+* {forward}`TauCeti.GridCommutationHexagonBetween.crossingCoveredSquares`: the squares whose
+  markings lie inside a hexagon of either shape, read as a hexagon of a crossing change.
+* {forward}`TauCeti.GridDiagram.crossingChangeCommutationHexagons` and
+  {forward}`TauCeti.GridDiagram.crossingChangeCommutationHexagonWeight`: the counted hexagons of
+  both shapes, and their weights.
+* {forward}`TauCeti.GridDiagram.crossingChangeHexagonRectangleDecompositions` and
+  {forward}`TauCeti.GridDiagram.crossingChangeRectangleHexagonDecompositions`, with weights
+  {forward}`TauCeti.GridDiagram.crossingChangeHexagonRectangleWeight` and
+  {forward}`TauCeti.GridDiagram.crossingChangeRectangleHexagonWeight`: the composite domains counted
+  by $`\partial \circ H` and $`H \circ \partial`.
+* {forward}`TauCeti.GridDiagram.crossingChangeHexagonCompositeDecompositions` and
+  {forward}`TauCeti.GridDiagram.crossingChangeHexagonCompositeWeight`: the counted composites of
+  both orders, as one family of {name}`TauCeti.GridHexagonCompositeDecomposition`, and their
+  weights.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff`: the equation
-  `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ` holds on every chain exactly when it holds on the matrix
-  coefficients between grid states.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_decompositions`:
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff`: the
+  equation $`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi` holds on every chain exactly
+  when it holds on the matrix coefficients between grid states.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_decompositions`:
   the same, with the left-hand side written as sums over the counted composite domains.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 5.1 and 6.1: the juxtaposition argument for the hexagon
   homotopies of commutation and of a crossing change.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -75,7 +83,7 @@ namespace GridCommutationHexagonBetween
 variable {n : ℕ} {a s s' : Fin n} {x y : GridState n}
 
 /-- The squares whose markings lie inside a hexagon of either shape, read as a hexagon of a
-crossing change: the `crossingCoveredSquares` of the hexagon turning on its terminal or on its
+crossing change: the {name}`crossingCoveredSquares` of the hexagon turning on its terminal or on its
 initial side. -/
 noncomputable def crossingCoveredSquares (P : GridCommutationHexagonBetween a s s' x y) :
     Finset (Fin n × Fin n) :=
@@ -135,15 +143,16 @@ local notation "b" => finRotate n C.column
 
 /-! ### The counted hexagons of both shapes -/
 
-/-- The hexagons counted by the crossing change homotopy from `x` to `y`, of both shapes: the
-counted hexagons turning on their terminal side and those turning on their initial side. -/
+/-- The hexagons counted by the crossing change homotopy from {lean}`x` to {lean}`y`, of both
+shapes: the counted hexagons turning on their terminal side and those turning on their initial side.
+-/
 noncomputable def crossingChangeCommutationHexagons (x y : GridState n) :
     Finset (GridCommutationHexagonBetween a C.turnRow t x y) :=
   (G.crossingChangeHexagons C t x y).disjSum (G.crossingChangeInitialHexagons C t x y)
 
 /-- A hexagon of either shape is counted by the crossing change homotopy exactly when its
 underlying rectangle is empty and the squares it covers as a hexagon of a crossing change avoid
-every `X`-marking. -/
+every {name}`X`-marking. -/
 @[simp]
 theorem mem_crossingChangeCommutationHexagons {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
@@ -154,7 +163,7 @@ theorem mem_crossingChangeCommutationHexagons {x y : GridState n}
 variable (R : Type*) [CommSemiring R]
 
 /-- The weight of a crossing-change hexagon of either shape: the product of the variables of the
-`O`-markings it carries. -/
+{name}`O`-markings it carries. -/
 noncomputable def crossingChangeCommutationHexagonWeight {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) : MvPolynomial (Fin n) R :=
   P.elim (G.crossingChangeHexagonWeight R) (G.crossingChangeInitialHexagonWeight R)
@@ -174,7 +183,7 @@ theorem crossingChangeCommutationHexagonWeight_inr {x y : GridState n}
       G.crossingChangeInitialHexagonWeight R P := (rfl)
 
 /-- The weight of a crossing-change hexagon of either shape is the squarefree monomial of the
-`O`-markings in the squares it covers as a hexagon of a crossing change. -/
+{name}`O`-markings in the squares it covers as a hexagon of a crossing change. -/
 theorem crossingChangeCommutationHexagonWeight_eq_monomial {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
     G.crossingChangeCommutationHexagonWeight C t R P =
@@ -184,7 +193,7 @@ theorem crossingChangeCommutationHexagonWeight_eq_monomial {x y : GridState n}
   | inr P => exact G.crossingChangeInitialHexagonWeight_eq_monomial R P
 
 /-- The weight of a crossing-change hexagon of either shape is the product of the variables of the
-columns of the `O`-markings in the squares it covers as a hexagon of a crossing change. -/
+columns of the {name}`O`-markings in the squares it covers as a hexagon of a crossing change. -/
 theorem crossingChangeCommutationHexagonWeight_eq_prod_crossingCoveredSquares {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
     G.crossingChangeCommutationHexagonWeight C t R P =
@@ -269,8 +278,8 @@ theorem crossingChangeRectangleHexagonWeight_def {x z : GridState n}
 
 /-! ### The counted composites of both orders -/
 
-/-- The counted composites from `x` to `z`: the counted hexagon--rectangle and rectangle--hexagon
-decompositions of the crossing change homotopy equation. -/
+/-- The counted composites from {lean}`x` to {lean}`z`: the counted hexagon--rectangle and
+rectangle--hexagon decompositions of the crossing change homotopy equation. -/
 noncomputable def crossingChangeHexagonCompositeDecompositions (x z : GridState n) :
     Finset (GridHexagonCompositeDecomposition a C.turnRow t x z) :=
   (G.crossingChangeHexagonRectangleDecompositions C t x z).disjSum
@@ -343,9 +352,10 @@ theorem isEmpty_of_mem_crossingChangeHexagonCompositeDecompositions {x z : GridS
     exact ⟨G.isEmpty_of_mem_unblockedRectangles hr,
       ((G.mem_crossingChangeCommutationHexagons C t _).mp hP).1⟩
 
-/-- A rectangle `S` and a crossing-change hexagon `H` covering, without overlap, the squares of two
-disjoint sets carrying no `X`-marking, carry no `X`-marking, and the product of their weights is
-the product of the variables of the `O`-markings in those two sets. -/
+/-- A rectangle {lean}`S` and a crossing-change hexagon {lean}`H` covering, without overlap, the
+squares of two disjoint sets carrying no {name}`X`-marking, carry no {name}`X`-marking, and the
+product of their weights is the product of the variables of the {name}`O`-markings in those two
+sets. -/
 theorem disjoint_XSet_and_OMonomial_mul_crossingChangeCommutationHexagonWeight_eq
     {u v u' v' : GridState n} {A B : Finset (Fin n × Fin n)}
     (S : GridRectangleBetween u v) (H : GridCommutationHexagonBetween a C.turnRow t u' v')
@@ -365,7 +375,7 @@ theorem disjoint_XSet_and_OMonomial_mul_crossingChangeCommutationHexagonWeight_e
     ← prod_ite_OSet_eq_prod_OColumnsOfSquares, OMonomial_eq_prod_coveredSquares,
     ← Finset.prod_union hSH, ← hunion, Finset.prod_union hAB]
 
-/-- An empty crossing-change hexagon carrying no `X`-marking, followed by an empty rectangle
+/-- An empty crossing-change hexagon carrying no {name}`X`-marking, followed by an empty rectangle
 carrying none, is a counted composite whose weight is the product of their weights. -/
 theorem exists_inl_mem_crossingChangeHexagonCompositeDecompositions {x z : GridState n}
     {E : GridRectangleDecomposition x z}
@@ -388,7 +398,7 @@ theorem exists_inl_mem_crossingChangeHexagonCompositeDecompositions {x z : GridS
       GridHexagonRectangleDecomposition.toRectangleDecomposition, hHE]
   · rw [crossingChangeHexagonCompositeWeight_inl, crossingChangeHexagonRectangleWeight_def]
 
-/-- An empty rectangle carrying no `X`-marking, followed by an empty crossing-change hexagon
+/-- An empty rectangle carrying no {name}`X`-marking, followed by an empty crossing-change hexagon
 carrying none, is a counted composite whose weight is the product of their weights. -/
 theorem exists_inr_mem_crossingChangeHexagonCompositeDecompositions {x z : GridState n}
     {E : GridRectangleDecomposition x z}
@@ -443,12 +453,12 @@ theorem sum_unblockedCoefficient_mul_crossingChangeHexagonCoefficient (x z : Gri
 
 /-! ### The homotopy equation as a coefficient identity -/
 
-/-- The equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ` for the crossing change homotopy `H`, the
-commutation map `Φ` of `C` and the commutation map `Ψ` of the commuted diagram turning in row `t`
-holds on every chain exactly when, for all grid states `x` and `z`, the products of hexagon and
-rectangle coefficients through intermediate states, in both orders, sum to `w` times the Kronecker
-delta of `x` and `z` plus the products of the coefficients of `Φ`, renamed by the column swap, and
-of `Ψ`. -/
+/-- The equation $`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi` for the crossing
+change homotopy $`H`, the commutation map $`\Phi` of {name}`C` and the commutation map $`\Psi` of
+the commuted diagram turning in row {lean}`t` holds on every chain exactly when, for all grid states
+$`x` and $`z`, the products of hexagon and rectangle coefficients through intermediate states, in
+both orders, sum to {lean}`w` times the Kronecker delta of $`x` and $`z` plus the products of the
+coefficients of $`\Phi`, renamed by the column swap, and of $`\Psi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff (w : MvPolynomial (Fin n) R) :
     (∀ c : GridChainMinus R n,
       G.unblockedDifferential R (G.crossingChangeHomotopy R C t c) +
@@ -480,10 +490,11 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff (w : MvPolynomia
     rw [← Finsupp.smul_single_one, map_smul, map_smul, map_smul, map_smul, ← smul_add, h,
       commutationMap_withTurnRow_commutationMap_smul, smul_add, smul_comm p w]
 
-/-- The crossing change homotopy equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ` holds on every chain exactly
-when, for all grid states `x` and `z`, the counted hexagon--rectangle and rectangle--hexagon
-domains from `x` to `z` have total weight `w` times the Kronecker delta of `x` and `z` plus the
-products of the coefficients of `Φ`, renamed by the column swap, and of `Ψ`. -/
+/-- The crossing change homotopy equation
+$`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi` holds on every chain exactly when, for
+all grid states $`x` and $`z`, the counted hexagon--rectangle and rectangle--hexagon domains from
+$`x` to $`z` have total weight {lean}`w` times the Kronecker delta of $`x` and $`z` plus the
+products of the coefficients of $`\Phi`, renamed by the column swap, and of $`\Psi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_decompositions
     (w : MvPolynomial (Fin n) R) :
     (∀ c : GridChainMinus R n,

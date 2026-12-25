@@ -7,48 +7,51 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.PDCode.ResolvedCircle.Seifert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seifert circles of a closed braid
 
-The closure of a braid word on `n` strands has exactly `n` Seifert circles, one running along each
-strand position. All strands of a braid run upwards, so at every crossing the
-orientation-respecting smoothing cuts the crossing horizontally: it joins the strand entering from
-below on a position to the strand leaving above on the same position. The Seifert circles of the
-closure are therefore the `n` strand positions, each closed up through the closure. So a link
-presented as the closure of an `n`-strand braid has a diagram with `n` Seifert circles, which is the
-easy inequality in Yamada's theorem that the braid index of a link is the least number of Seifert
-circles of its diagrams; and a closed braid is the configuration that Vogel's algorithm reaches
-when it turns a diagram into a closed braid by moves on its Seifert circles.
+The closure of a braid word on $`n` strands has exactly $`n` Seifert circles, one running along each
+strand position. All strands of a braid run upwards, so at every crossing the orientation-respecting
+smoothing cuts the crossing horizontally: it joins the strand entering from below on a position to
+the strand leaving above on the same position. The Seifert circles of the closure are therefore the
+$`n` strand positions, each closed up through the closure. So a link presented as the closure of an
+$`n`-strand braid has a diagram with $`n` Seifert circles, which is the easy inequality in Yamada's
+theorem that the braid index of a link is the least number of Seifert circles of its diagrams; and a
+closed braid is the configuration that Vogel's algorithm reaches when it turns a diagram into a
+closed braid by moves on its Seifert circles.
 
-In the closure `TauCeti.BraidWord.closure`, a strand leaving a crossing upwards on the position `p`
-next enters the crossing `TauCeti.BraidWord.nextCrossing p` from below, and the Seifert smoothing
-joins it there to the strand leaving that crossing upwards on `p` again. So the traversal of the
-Seifert smoothing follows each strand position upwards through its crossings
-(`TauCeti.BraidWord.statePerm_seifertState_closure_outgoingSlot`), and visits all of them. A
-position involved in no crossing is a crossing-free component of the closure.
+In the closure {name}`TauCeti.BraidWord.closure`, a strand leaving a crossing upwards on the
+position $`p` next enters the crossing {forward_lean}`TauCeti.BraidWord.nextCrossing p` from below,
+and the Seifert smoothing joins it there to the strand leaving that crossing upwards on $`p` again.
+So the traversal of the Seifert smoothing follows each strand position upwards through its crossings
+({forward}`TauCeti.BraidWord.statePerm_seifertState_closure_outgoingSlot`), and visits all of them.
+A position involved in no crossing is a crossing-free component of the closure.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.seifertCircleEquiv`: the Seifert circles of the closure of a braid word are
-  its strand positions.
+* {forward}`TauCeti.BraidWord.seifertCircleEquiv`: the Seifert circles of the closure of a braid
+  word are its strand positions.
 
 ## Main results
 
-* `TauCeti.BraidWord.smoothingChoice_seifertState_closure`: the Seifert state of a closed braid
-  selects the horizontal smoothing at every crossing.
-* `TauCeti.BraidWord.statePerm_seifertState_closure_outgoingSlot`: its traversal follows each
-  strand position upwards.
-* `TauCeti.BraidWord.card_seifertCircle_closure`: the closure of a braid word on `n` strands has
-  `n` Seifert circles.
+* {forward}`TauCeti.BraidWord.smoothingChoice_seifertState_closure`: the Seifert state of a closed
+  braid selects the horizontal smoothing at every crossing.
+* {forward}`TauCeti.BraidWord.statePerm_seifertState_closure_outgoingSlot`: its traversal follows
+  each strand position upwards.
+* {forward}`TauCeti.BraidWord.card_seifertCircle_closure`: the closure of a braid word on $`n`
+  strands has $`n` Seifert circles.
 
 ## References
 
-* S. Yamada, *The minimal number of Seifert circles equals the braid index of a link*, Invent.
+* S. Yamada, _The minimal number of Seifert circles equals the braid index of a link_, Invent.
   Math. 89 (1987), 347-356.
-* P. Vogel, *Representation of links by braids: a new algorithm*, Comment. Math. Helv. 65 (1990),
+* P. Vogel, _Representation of links by braids: a new algorithm_, Comment. Math. Helv. 65 (1990),
   104-113.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (closed braids).
 -/
 
@@ -64,9 +67,9 @@ variable {n : ℕ} (w : BraidWord n)
 
 /-! ### The Seifert smoothing of a closed braid -/
 
-/-- **The Seifert smoothing of a closed braid is horizontal.** At every crossing of the closure the
-Seifert state selects the smoothing joining the slots `0` and `1`, both on the upper position of
-the letter, and the slots `2` and `3`, both on its lower position. -/
+/-- *The Seifert smoothing of a closed braid is horizontal.* At every crossing of the closure the
+Seifert state selects the smoothing joining the slots $`0` and $`1`, both on the upper position of
+the letter, and the slots $`2` and $`3`, both on its lower position. -/
 theorem smoothingChoice_seifertState_closure (j : Fin w.length) :
     w.closure.smoothingChoice w.closure.seifertState j = true := by
   rw [smoothingChoice_seifertState, crossing_closure, crossing_closure, orientation_closure,
@@ -82,9 +85,9 @@ private theorem slotSmoothing_true_incomingSlot {j : Fin w.length} {p : Fin n}
     simp only [incomingSlot_strand, outgoingSlot_strand, incomingSlot_strandSucc,
       outgoingSlot_strandSucc, slotSmoothing_true] <;> decide
 
-/-- **The traversal of the Seifert smoothing follows the strand positions upwards**: from the
-strand leaving a crossing upwards on the position `p`, it leads to the strand leaving the next
-crossing along `p` upwards. -/
+/-- *The traversal of the Seifert smoothing follows the strand positions upwards*: from the
+strand leaving a crossing upwards on the position {lean}`p`, it leads to the strand leaving the next
+crossing along {lean}`p` upwards. -/
 theorem statePerm_seifertState_closure_outgoingSlot {j : Fin w.length} {p : Fin n}
     (hj : j ∈ w.crossingsAt p) :
     w.closure.statePerm w.closure.seifertState (w.closure.crossing j (w.outgoingSlot j p)) =
@@ -93,8 +96,8 @@ theorem statePerm_seifertState_closure_outgoingSlot {j : Fin w.length} {p : Fin 
     smoothingChoice_seifertState_closure,
     w.slotSmoothing_true_incomingSlot (w.nextCrossing_mem_crossingsAt_iff.2 hj)]
 
-/-- Iterating the traversal of the Seifert smoothing `k` times moves `k` crossings up along the
-strand position. -/
+/-- Iterating the traversal of the Seifert smoothing {lean}`k` times moves {lean}`k` crossings up
+along the strand position. -/
 private theorem pow_statePerm_seifertState_closure_outgoingSlot {j : Fin w.length} {p : Fin n}
     (hj : j ∈ w.crossingsAt p) (k : ℕ) :
     (w.closure.statePerm w.closure.seifertState ^ k)
@@ -223,9 +226,9 @@ private theorem bijective_seifertCircleOfPosition :
       exact w.crossinglessPosition_strictMono.injective
         (w.crossinglessPosition_crossinglessIndex _)
 
-/-- **The Seifert circles of a closed braid are its strand positions.** The position `p` goes to
+/-- *The Seifert circles of a closed braid are its strand positions.* The position $`p` goes to
 the Seifert circle running along it: the circle through the strands leaving its crossings upwards,
-or the crossing-free component of the closure on `p` if no letter involves `p`. -/
+or the crossing-free component of the closure on $`p` if no letter involves $`p`. -/
 noncomputable def seifertCircleEquiv : Fin n ≃ w.closure.SeifertCircle :=
   Equiv.ofBijective _ w.bijective_seifertCircleOfPosition
 
@@ -243,7 +246,7 @@ theorem seifertCircleEquiv_apply_of_eq_nil {p : Fin n} (h : w.crossingsAt p = []
     w.seifertCircleEquiv p = .inr (w.crossinglessIndex h) :=
   w.seifertCircleOfPosition_of_eq_nil h
 
-/-- **A closed braid on `n` strands has `n` Seifert circles.** -/
+/-- *A closed braid on {lean}`n` strands has {lean}`n` Seifert circles.* -/
 theorem card_seifertCircle_closure : Fintype.card w.closure.SeifertCircle = n := by
   rw [← Fintype.card_congr w.seifertCircleEquiv, Fintype.card_fin]
 

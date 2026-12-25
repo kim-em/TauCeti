@@ -9,26 +9,28 @@ public import TauCeti.KnotTheory.Grid.Filtered.Alexander
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Maslov
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.Algebra.Homology.HomologicalComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maslov-graded Alexander-filtered grid complexes
 
-The differential counting all empty rectangles lowers `O`-Maslov degree by one,
-even when it crosses `X`-markings. Restricting it to Maslov-homogeneous polynomial
-chains gives `GridDiagram.gradedFilteredComplex`, a chain complex indexed by `ℤ`
-over the coefficient ring. Multiplication by a polynomial does not preserve
-Maslov degree, so these degree objects are not polynomial-ring modules.
+The differential counting all empty rectangles lowers $`O`-Maslov degree by one, even when it
+crosses $`X`-markings. Restricting it to Maslov-homogeneous polynomial chains gives
+{forward (full := TauCeti.GridDiagram.gradedFilteredComplex)}`GridDiagram.gradedFilteredComplex`, a
+chain complex indexed by $`\mathbb{Z}` over the coefficient ring. Multiplication by a polynomial
+does not preserve Maslov degree, so these degree objects are not polynomial-ring modules.
 
-For an odd-component grid, intersecting each Maslov piece with the Alexander
-filtration gives `OddComponentGridDiagram.alexanderFiltrationComplex`. The
-inclusion chain maps make these levels an increasing family of subcomplexes of
-the total Maslov-graded complex. The filtration is exhaustive and separated in
-every Maslov degree. This packages the chain objects needed for filtered chain
-maps and homotopies without forgetting the homological grading. No invariance
-under grid moves is asserted here.
+For an odd-component grid, intersecting each Maslov piece with the Alexander filtration gives
+{forward (full := TauCeti.OddComponentGridDiagram.alexanderFiltrationComplex)}`OddComponentGridDiagram.alexanderFiltrationComplex`.
+The inclusion chain maps make these levels an increasing family of subcomplexes of the total
+Maslov-graded complex. The filtration is exhaustive and separated in every Maslov degree. This
+packages the chain objects needed for filtered chain maps and homotopies without forgetting the
+homological grading. No invariance under grid moves is asserted here.
 
 The grading and filtration conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 13.
+_Grid Homology for Knots and Links_, Chapter 13.
 -/
 
 public section
@@ -43,7 +45,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- Allowing `X`-markings in rectangles does not alter the Maslov degree of the
+/-- Allowing {name}`X`-markings in rectangles does not alter the Maslov degree of the
 differential: it still lowers degree by one. -/
 theorem filteredDifferential_mem_maslovChainMinusPiece {m : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.maslovChainMinusPiece R m) :
@@ -81,7 +83,7 @@ end CommSemiring
 
 variable [CommRing R] [CharP R 2]
 
-/-- The grid complex counting every empty rectangle, indexed by `O`-Maslov degree.
+/-- The grid complex counting every empty rectangle, indexed by {name}`O`-Maslov degree.
 The Alexander grading is a filtration, not a second homological degree. -/
 noncomputable def gradedFilteredComplex : ChainComplex (ModuleCat R) ℤ :=
   ChainComplex.of (fun m => ModuleCat.of R (G.maslovChainMinusPiece R m))
@@ -117,7 +119,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- Maslov degree `m` chains in Alexander filtration level `a`. -/
+/-- Maslov degree {lean}`m` chains in Alexander filtration level {lean}`a`. -/
 noncomputable def alexanderFilteredChainPiece (a m : ℤ) : Submodule R (GridChainMinus R n) :=
   G.val.maslovChainMinusPiece R m ⊓ (G.alexanderFiltration R a).restrictScalars R
 
@@ -182,7 +184,7 @@ end CommSemiring
 
 variable [CommRing R] [CharP R 2]
 
-/-- Alexander filtration level `a` as a Maslov-graded chain complex. -/
+/-- Alexander filtration level {lean}`a` as a Maslov-graded chain complex. -/
 noncomputable def alexanderFiltrationComplex (a : ℤ) : ChainComplex (ModuleCat R) ℤ :=
   ChainComplex.of (fun m => ModuleCat.of R (G.alexanderFilteredChainPiece R a m))
     (fun m => ModuleCat.ofHom (G.alexanderFilteredDifferential R a m)) (fun m => by

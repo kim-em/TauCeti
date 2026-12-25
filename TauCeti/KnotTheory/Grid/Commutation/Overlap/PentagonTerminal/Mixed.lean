@@ -7,64 +7,70 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.PentagonTerminal.Sum
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed partners of pentagon--rectangle terminal self-pairs
 
 Consider a commutation pentagon turning on its terminal side, which is the grid line
-`b = finRotate n a` replaced in the commutation, followed by a rectangle of the commuted diagram.
-`GridDiagram.pentagonTerminalSelfPairs` collects the counted such domains whose two pieces share
-their terminal side `b`, the rectangle starting strictly inside the pentagon's column interval,
-together with their recuts (`GridPentagonRectangleDecomposition.recutTerminal`), which are again
-pentagon--rectangle domains. This file identifies these recuts without reference to the sources:
-they are exactly the counted mixed overlaps in which the rectangle ends where the pentagon starts,
-with no other common side, and the turn row lies outside the rows from the pentagon's bottom to
-the rectangle's bottom.
+$`b = \operatorname{finRotate}(n, a)` replaced in the commutation, followed by a rectangle of the
+commuted diagram.
+{name (full := TauCeti.GridDiagram.pentagonTerminalSelfPairs)}`GridDiagram.pentagonTerminalSelfPairs`
+collects the counted such domains whose two pieces share their terminal side $`b`, the rectangle
+starting strictly inside the pentagon's column interval, together with their recuts
+({name (full := TauCeti.GridPentagonRectangleDecomposition.recutTerminal)}`GridPentagonRectangleDecomposition.recutTerminal`),
+which are again pentagon--rectangle domains. This file identifies these recuts without reference to
+the sources: they are exactly the counted mixed overlaps in which the rectangle ends where the
+pentagon starts, with no other common side, and the turn row lies outside the rows from the
+pentagon's bottom to the rectangle's bottom.
 
-Write `q`, `b` for the pentagon's sides and `p`, `q` for the rectangle's. The two domains share
-their top row, the row of the source state on `b`. When the turn row lies outside the rows from
-the pentagon's bottom to the rectangle's bottom, emptiness puts the rectangle's bottom row strictly
+Write $`q`, $`b` for the pentagon's sides and $`p`, $`q` for the rectangle's. The two domains share
+their top row, the row of the source state on $`b`. When the turn row lies outside the rows from the
+pentagon's bottom to the rectangle's bottom, emptiness puts the rectangle's bottom row strictly
 between the pentagon's bottom and top rows, with the turn row above it. The generic empty-rectangle
-recut then consists of a rectangle ending on `b` spanning the rows from the rectangle's bottom to
-the common top row, which contain the turn row, followed by a rectangle ending on `b` spanning the
+recut then consists of a rectangle ending on $`b` spanning the rows from the rectangle's bottom to
+the common top row, which contain the turn row, followed by a rectangle ending on $`b` spanning the
 rows from the pentagon's bottom to the rectangle's bottom. The first one is therefore a pentagon,
-the two pieces share their terminal side `b`, and the original domain is the terminal self-recut
-of this source; so the source covers the same squares with the same multiplicities and is counted
-(`GridDiagram.mem_pentagonTerminalSelfPairs_of_right_eq_left`).
+the two pieces share their terminal side $`b`, and the original domain is the terminal self-recut of
+this source; so the source covers the same squares with the same multiplicities and is counted
+({forward (full := TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_of_right_eq_left)}`GridDiagram.mem_pentagonTerminalSelfPairs_of_right_eq_left`).
 
 Conversely, the turn row of a terminal self-pair source lies outside its rectangle's rows: the
-rectangle's rows end where the pentagon's begin, and emptiness of the pentagon keeps the
-rectangle's bottom row out of them
-(`GridPentagonRectangleDecomposition.turn_notMem_cIco_rectangle_of_right_eq_right`). Reading the
-rows of the terminal self-recut off `GridPentagonRectangleDecomposition.recutTerminal_geometry`
+rectangle's rows end where the pentagon's begin, and emptiness of the pentagon keeps the rectangle's
+bottom row out of them
+({forward (full := TauCeti.GridPentagonRectangleDecomposition.turn_notMem_cIco_rectangle_of_right_eq_right)}`GridPentagonRectangleDecomposition.turn_notMem_cIco_rectangle_of_right_eq_right`).
+Reading the rows of the terminal self-recut off
+{name (full := TauCeti.GridPentagonRectangleDecomposition.recutTerminal_geometry)}`GridPentagonRectangleDecomposition.recutTerminal_geometry`
 then shows that every partner is of the kind above, so the two descriptions agree
-(`GridDiagram.mem_pentagonTerminalSelfPairs_iff_sides`).
+({forward (full := TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_iff_sides)}`GridDiagram.mem_pentagonTerminalSelfPairs_iff_sides`).
 
 ## Main results
 
-* `TauCeti.GridPentagonRectangleDecomposition.turn_notMem_cIco_rectangle_of_right_eq_right`: the
-  turn row of a terminal self-pair source lies outside its rectangle's rows.
-* `TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_of_right_eq_left`: a counted mixed
-  `right = left` overlap whose turn row lies outside the rows from the pentagon's bottom to the
-  rectangle's bottom is a terminal self-pair.
-* `TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_iff_sides`: the terminal self-pairs are the
-  counted common-terminal-side sources and the counted mixed `right = left` overlaps sharing one
-  side column whose turn row lies outside the rows from the pentagon's bottom to the rectangle's
-  bottom.
-* `pentagonTerminalSelfPairSources_union_filter_hasMixedSideOverlap_eq_selfPairs`: the source and
-  mixed-partner pieces partition the terminal self-pairs.
-* `TauCeti.GridDiagram.sum_pentagonTerminalSelfPairs_eq_sum_sources_add_sum_mixed`: an additive
-  weight on the terminal self-pairs splits over those two pieces.
+* {forward}`TauCeti.GridPentagonRectangleDecomposition.turn_notMem_cIco_rectangle_of_right_eq_right`:
+  the turn row of a terminal self-pair source lies outside its rectangle's rows.
+* {forward}`TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_of_right_eq_left`: a counted mixed
+  $`\operatorname{right} = \operatorname{left}` overlap whose turn row lies outside the rows from
+  the pentagon's bottom to the rectangle's bottom is a terminal self-pair.
+* {forward}`TauCeti.GridDiagram.mem_pentagonTerminalSelfPairs_iff_sides`: the terminal self-pairs
+  are the counted common-terminal-side sources and the counted mixed
+  $`\operatorname{right} = \operatorname{left}` overlaps sharing one side column whose turn row lies
+  outside the rows from the pentagon's bottom to the rectangle's bottom.
+* {forward (full := TauCeti.GridDiagram.pentagonTerminalSelfPairSources_union_filter_hasMixedSideOverlap_eq_selfPairs)}`pentagonTerminalSelfPairSources_union_filter_hasMixedSideOverlap_eq_selfPairs`:
+  the source and mixed-partner pieces partition the terminal self-pairs.
+* {forward}`TauCeti.GridDiagram.sum_pentagonTerminalSelfPairs_eq_sum_sources_add_sum_mixed`: an
+  additive weight on the terminal self-pairs splits over those two pieces.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 
 This file adapts the rectangle--pentagon formalization in
-`TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Mixed`
-(`GridDiagram.mem_terminalSelfPairs_iff_sides`).
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Mixed`
+({name (scope := "TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Mixed")}`TauCeti.GridDiagram.mem_terminalSelfPairs_iff_sides`).
 -/
 
 public section
@@ -109,9 +115,9 @@ theorem turn_notMem_cIco_rectangle_of_right_eq_right
   simp only [Grid.mem_cIco, Grid.mem_cIoo, ne_eq, ← Fin.val_inj] at hturn hs hempty hne₁ hne₂ hne₃
   split_ifs at hturn hs hempty <;> omega
 
-/-- In a mixed `right = left` overlap with one common side whose turn row lies outside the rows
-from the pentagon's bottom to the rectangle's bottom, both rectangles of the generic recut end on
-the replaced line, and the first contains the turn row. -/
+/-- In a mixed $`\operatorname{right} = \operatorname{left}` overlap with one common side whose turn
+row lies outside the rows from the pentagon's bottom to the rectangle's bottom, both rectangles of
+the generic recut end on the replaced line, and the first contains the turn row. -/
 private theorem rightLeftSelfRecut_geometry (E : GridPentagonRectangleDecomposition a s x z)
     (hcommon : E.rectangle.right = E.pentagon.left)
     (hone : E.toRectangleDecomposition.HasOneCommonSide)
@@ -167,9 +173,9 @@ private theorem rightLeftSelfRecut_geometry (E : GridPentagonRectangleDecomposit
       exact (Finset.mem_union.mp hturnP).resolve_left hturn
     exact ⟨hfirstRight, hsecondRight, by rwa [hDfb, hDft]⟩
 
-/-- The recut of a mixed `right = left` overlap with one common side whose turn row lies outside
-the rows from the pentagon's bottom to the rectangle's bottom, read as a pentagon followed by a
-rectangle. -/
+/-- The recut of a mixed $`\operatorname{right} = \operatorname{left}` overlap with one common side
+whose turn row lies outside the rows from the pentagon's bottom to the rectangle's bottom, read as a
+pentagon followed by a rectangle. -/
 private noncomputable def rightLeftSelfRecut (E : GridPentagonRectangleDecomposition a s x z)
     (hcommon : E.rectangle.right = E.pentagon.left)
     (hone : E.toRectangleDecomposition.HasOneCommonSide)
@@ -210,9 +216,9 @@ private theorem isRecut_rightLeftSelfRecut (E : GridPentagonRectangleDecompositi
   rw [E.rightLeftSelfRecut_toRectangleDecomposition]
   exact E.toRectangleDecomposition.isRecut_recut _ _ _
 
-/-- The two pieces of the promoted recut share their terminal side, the rectangle starting
-strictly inside the pentagon's column interval. Recutting it returns `E`, whose pentagon ends on
-the replaced line; this fixes the column order. -/
+/-- The two pieces of the promoted recut share their terminal side, the rectangle starting strictly
+inside the pentagon's column interval. Recutting it returns {lean}`E`, whose pentagon ends on the
+replaced line; this fixes the column order. -/
 private theorem rightLeftSelfRecut_terminal_overlap
     (E : GridPentagonRectangleDecomposition a s x z)
     (hcommon : E.rectangle.right = E.pentagon.left)
@@ -253,10 +259,11 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n) {x z : GridState n}
 
-/-- A counted mixed `right = left` pentagon--rectangle overlap with one common side whose turn row
-lies outside the rows from the pentagon's bottom to the rectangle's bottom is a terminal self-pair:
-it is the terminal self-recut of a counted pentagon--rectangle domain whose two pieces share their
-terminal side, with the rectangle starting strictly inside the pentagon's column interval. -/
+/-- A counted mixed $`\operatorname{right} = \operatorname{left}` pentagon--rectangle overlap with
+one common side whose turn row lies outside the rows from the pentagon's bottom to the rectangle's
+bottom is a terminal self-pair: it is the terminal self-recut of a counted pentagon--rectangle
+domain whose two pieces share their terminal side, with the rectangle starting strictly inside the
+pentagon's column interval. -/
 theorem mem_pentagonTerminalSelfPairs_of_right_eq_left
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)

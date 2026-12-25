@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Mixed.LeftRight.Partne
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Mixed.RightLeft.Partners
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.PentagonTerminal.Sum
 
+set_option doc.verso true
+
 /-!
 # Same-side pentagon--rectangle contributions in grid commutation
 
@@ -26,8 +28,8 @@ pentagon-counting commutation map.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

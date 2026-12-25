@@ -10,40 +10,45 @@ public import TauCeti.KnotTheory.PDCode.Jones.Skein
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A braid letter as a crossing insertion
 
-Adding a letter `σᵢ ^ ε` at the bottom of a braid word `v` adds one crossing to its closure. When
-both strand positions `i` and `i + 1` of the letter already meet crossings of `v`, the closure of
-`(i, ε) :: v` is a crossing inserted, by `TauCeti.OrientedPDCode.insertCrossing`, into the code
-obtained from the closure of `v` by exchanging the ends of the two closing arcs on these
-positions, up to renaming crossings and half-edges
-(`TauCeti.BraidWord.closure_cons_eq_relabel_insertCrossing`). Smoothing the new crossing in the
-orientation-preserving way restores the two closing arcs, that is, the closure of `v`. This is the
-diagrammatic content of the skein triple `σᵢ c`, `σᵢ⁻¹ c`, `c` of braids, and it gives the skein
-relation of the writhe-normalized Kauffman bracket on braid closures
-(`TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`).
+Adding a letter $`\sigma_i^{\varepsilon}` at the bottom of a braid word $`v` adds one crossing to
+its closure. When both strand positions $`i` and $`i + 1` of the letter already meet crossings of
+$`v`, the closure of $`(i, \varepsilon) :: v` is a crossing inserted, by
+{name}`TauCeti.OrientedPDCode.insertCrossing`, into the code obtained from the closure of $`v` by
+exchanging the ends of the two closing arcs on these positions, up to renaming crossings and
+half-edges ({forward}`TauCeti.BraidWord.closure_cons_eq_relabel_insertCrossing`). Smoothing the new
+crossing in the orientation-preserving way restores the two closing arcs, that is, the closure of
+$`v`. This is the diagrammatic content of the skein triple $`\sigma_i c`, $`\sigma_i^{-1} c`, $`c`
+of braids, and it gives the skein relation of the writhe-normalized Kauffman bracket on braid
+closures ({forward}`TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`).
 
 ## Main definitions
 
-* `TauCeti.BraidWord.swapClosingArcs`: the closure of `v` with the ends of the closing arcs on two
-  adjacent positions exchanged.
+* {forward}`TauCeti.BraidWord.swapClosingArcs`: the closure of $`v` with the ends of the closing
+  arcs on two adjacent positions exchanged.
 
 ## Main results
 
-* `TauCeti.BraidWord.nextCrossing_cons_of_ne`, `TauCeti.BraidWord.nextCrossing_cons_zero` and
-  `TauCeti.BraidWord.nextCrossing_cons_of_mem`: the successors along each strand position after
-  adding a letter at the bottom.
-* `TauCeti.BraidWord.closure_cons_eq_relabel_insertCrossing`: the closure of `(i, ε) :: v` is a
-  crossing inserted into a reconnection of the closure of `v`.
-* `TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`: the skein relation
-  `A⁴ ⟨σᵢ v⟩ - A⁻⁴ ⟨σᵢ⁻¹ v⟩ = (A⁻² - A²) ⟨v⟩` of the normalized bracket of braid closures.
+* {forward}`TauCeti.BraidWord.nextCrossing_cons_of_ne`,
+  {forward}`TauCeti.BraidWord.nextCrossing_cons_zero` and
+  {forward}`TauCeti.BraidWord.nextCrossing_cons_of_mem`: the successors along each strand position
+  after adding a letter at the bottom.
+* {forward}`TauCeti.BraidWord.closure_cons_eq_relabel_insertCrossing`: the closure of
+  $`(i, \varepsilon) :: v` is a crossing inserted into a reconnection of the closure of $`v`.
+* {forward}`TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`: the skein relation
+  $`A^4 \langle\sigma_i v\rangle - A^{-4} \langle\sigma_i^{-1} v\rangle = (A^{-2} - A^2) \langle v\rangle`
+  of the normalized bracket of braid closures.
 
 ## References
 
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 3,
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 3,
   Proposition 3.7.
 -/
 
@@ -149,17 +154,18 @@ section Insertion
 
 variable (hp : v.crossingsAt (strand i) ≠ []) (hq : v.crossingsAt (strandSucc i) ≠ [])
 
-/-- The closure of `v` with the ends of its closing arcs on the positions `i` and `i + 1`
-exchanged: the closing arc leaving position `i + 1` enters the first crossing on position `i`,
-and the closing arc leaving position `i` enters the first crossing on position `i + 1`. A crossing
-inserted between these two arcs is the closure of a word with one more letter at the bottom. -/
+/-- The closure of {lean}`v` with the ends of its closing arcs on the positions {lean}`i` and
+$`i + 1` exchanged: the closing arc leaving position $`i + 1` enters the first crossing on position
+{lean}`i`, and the closing arc leaving position {lean}`i` enters the first crossing on position
+$`i + 1`. A crossing inserted between these two arcs is the closure of a word with one more letter
+at the bottom. -/
 def swapClosingArcs : OrientedPDCode v.length :=
   v.closure.reconnect (v.closingHalfEdge (strandSucc i) hq)
     (v.closure.edgePair.val (v.closingHalfEdge (strand i) hp)) (by
       simp only [OrientedPDCode.orientation_edgePair, orientation_closingHalfEdge, Bool.not_true,
         Bool.not_false])
 
-/-- As an unoriented code, `swapClosingArcs` is the closure with the two closing arcs
+/-- As an unoriented code, {name}`swapClosingArcs` is the closure with the two closing arcs
 reconnected. -/
 @[simp]
 theorem toPDCode_swapClosingArcs :
@@ -174,7 +180,8 @@ theorem crossinglessComponents_swapClosingArcs :
     (v.swapClosingArcs i hp hq).crossinglessComponents = v.closure.crossinglessComponents := by
   simp [swapClosingArcs]
 
-/-- The arcs of `swapClosingArcs` are those of the closure with the two closing arcs reconnected. -/
+/-- The arcs of {name}`swapClosingArcs` are those of the closure with the two closing arcs
+reconnected. -/
 theorem edgePair_swapClosingArcs :
     (v.swapClosingArcs i hp hq).edgePair =
       v.closure.edgePair.reconnect (v.closingHalfEdge (strandSucc i) hq)
@@ -187,16 +194,16 @@ theorem orientation_swapClosingArcs (x : Fin (4 * v.length)) :
     (v.swapClosingArcs i hp hq).orientation x = v.closure.orientation x := by
   simp [swapClosingArcs]
 
-/-- In `swapClosingArcs`, the closing half-edge on position `i + 1` is joined to the first
-crossing on position `i`. -/
+/-- In {name}`swapClosingArcs`, the closing half-edge on position $`i + 1` is joined to the first
+crossing on position {lean}`i`. -/
 theorem edgePair_swapClosingArcs_closingHalfEdge :
     (v.swapClosingArcs i hp hq).edgePair.val (v.closingHalfEdge (strandSucc i) hq) =
       v.closure.edgePair.val (v.closingHalfEdge (strand i) hp) := by
   rw [edgePair_swapClosingArcs, PerfectMatching.reconnect_val_self
     (v.closingHalfEdge_ne_edgePair_closingHalfEdge _ _ hp hq).symm]
 
-/-- In `swapClosingArcs`, the first crossing on position `i + 1` is joined to the closing
-half-edge on position `i`. -/
+/-- In {name}`swapClosingArcs`, the first crossing on position $`i + 1` is joined to the closing
+half-edge on position {lean}`i`. -/
 theorem edgePair_swapClosingArcs_edgePair_closingHalfEdge :
     (v.swapClosingArcs i hp hq).edgePair.val
         (v.closure.edgePair.val (v.closingHalfEdge (strandSucc i) hq)) =
@@ -205,8 +212,8 @@ theorem edgePair_swapClosingArcs_edgePair_closingHalfEdge :
     (v.closingHalfEdge_ne_edgePair_closingHalfEdge _ _ hp hq).symm,
     PerfectMatching.apply_apply]
 
-/-- In `swapClosingArcs`, a half-edge pointing out of its crossing which is not a closing
-half-edge on the positions `i` or `i + 1` keeps its partner. -/
+/-- In {name}`swapClosingArcs`, a half-edge pointing out of its crossing which is not a closing
+half-edge on the positions {lean}`i` or $`i + 1` keeps its partner. -/
 theorem edgePair_swapClosingArcs_of_ne {x : Fin (4 * v.length)}
     (hx : v.closure.orientation x = true) (hxp : x ≠ v.closingHalfEdge (strand i) hp)
     (hxq : x ≠ v.closingHalfEdge (strandSucc i) hq) :
@@ -217,8 +224,8 @@ theorem edgePair_swapClosingArcs_of_ne {x : Fin (4 * v.length)}
   · exact v.closure.ne_edgePair_of_orientation_eq (hx.trans (orientation_closingHalfEdge ..).symm)
   · rwa [PerfectMatching.apply_apply]
 
-/-- The two arcs of `swapClosingArcs` ending at the closing half-edge on position `i + 1` and at
-its old partner are distinct, so a crossing can be inserted between them. -/
+/-- The two arcs of {name}`swapClosingArcs` ending at the closing half-edge on position $`i + 1` and
+at its old partner are distinct, so a crossing can be inserted between them. -/
 theorem edgePair_closingHalfEdge_ne_edgePair_swapClosingArcs :
     v.closure.edgePair.val (v.closingHalfEdge (strandSucc i) hq) ≠
       (v.swapClosingArcs i hp hq).edgePair.val (v.closingHalfEdge (strandSucc i) hq) := by
@@ -226,7 +233,7 @@ theorem edgePair_closingHalfEdge_ne_edgePair_swapClosingArcs :
   exact fun h ↦ v.closingHalfEdge_ne hq hp (strand_ne_strandSucc i).symm
     (v.closure.edgePair.val.injective h)
 
-/-- In `swapClosingArcs`, the closing half-edge on position `i + 1` and its old partner have
+/-- In {name}`swapClosingArcs`, the closing half-edge on position $`i + 1` and its old partner have
 opposite orientations, so the crossing inserted between them is smoothed by an oriented
 smoothing. -/
 theorem orientation_xor_swapClosingArcs :
@@ -236,14 +243,14 @@ theorem orientation_xor_swapClosingArcs :
   simp only [orientation_swapClosingArcs, OrientedPDCode.orientation_edgePair,
     orientation_closingHalfEdge, Bool.not_true, Bool.xor_false]
 
-/-- The closure of `(i, ε) :: v` before renaming its crossings. -/
+/-- The closure of $`(i, \varepsilon) :: v` before renaming its crossings. -/
 private abbrev insertLetter : OrientedPDCode (v.length + 1) :=
   (v.swapClosingArcs i hp hq).insertCrossing (v.closingHalfEdge (strandSucc i) hq)
     (v.closure.edgePair.val (v.closingHalfEdge (strandSucc i) hq)) (decide (ε = 1))
     (v.closure.edgePair.apply_ne _) (edgePair_closingHalfEdge_ne_edgePair_swapClosingArcs v i hp hq)
 
-/-- An arc leaving an old crossing of the closure of `(i, ε) :: v` is the renamed arc of the
-insertion at the same slot. -/
+/-- An arc leaving an old crossing of the closure of $`(i, \varepsilon) :: v` is the renamed arc of
+the insertion at the same slot. -/
 private theorem edgePair_insertLetter_old {j : Fin v.length} {p : Fin n}
     (hj : j ∈ v.crossingsAt p) :
     (closure ((i, ε) :: v)).edgePair.val
@@ -290,8 +297,8 @@ private theorem edgePair_insertLetter_old {j : Fin v.length} {p : Fin n}
     simpa [x, crossing_closure] using edgePair_closure_outgoingSlot v hj
   rw [hCx, crossingBlockEquiv_finRotate_halfEdgeSuccEquiv_inl]
 
-/-- An arc leaving the new crossing of the closure of `(i, ε) :: v` is the renamed arc of the
-insertion at the same slot of the inserted crossing. -/
+/-- An arc leaving the new crossing of the closure of $`(i, \varepsilon) :: v` is the renamed arc of
+the insertion at the same slot of the inserted crossing. -/
 private theorem edgePair_insertLetter_new {p : Fin n} (hpos : p = strand i ∨ p = strandSucc i) :
     (closure ((i, ε) :: v)).edgePair.val
         (crossingSlotEquiv (v.length + 1) (0, outgoingSlot ((i, ε) :: v) 0 p)) =
@@ -331,8 +338,8 @@ private theorem crossinglessComponentCount_closure_cons :
   · rintro h
     exact ⟨h, fun hp' ↦ hp (hp' ▸ h), fun hq' ↦ hq (hq' ▸ h)⟩
 
-/-- Both the closure of `(i, ε) :: v` and the renamed insertion list the half-edges of each
-crossing in slot order. -/
+/-- Both the closure of $`(i, \varepsilon) :: v` and the renamed insertion list the half-edges of
+each crossing in slot order. -/
 private theorem halfEdge_insertLetter :
     (closure ((i, ε) :: v)).halfEdge =
       ((insertLetter v i ε hp hq).relabel (crossingBlockEquiv (finRotate (v.length + 1)))
@@ -353,8 +360,8 @@ private theorem halfEdge_insertLetter :
       halfEdge_closure, Equiv.Perm.coe_one, id_eq,
       crossingBlockEquiv_finRotate_halfEdgeSuccEquiv_inl]
 
-/-- The new crossing of the closure of `(i, ε) :: v` takes the orientations of the two arcs it is
-inserted into; old half-edges keep theirs. -/
+/-- The new crossing of the closure of $`(i, \varepsilon) :: v` takes the orientations of the two
+arcs it is inserted into; old half-edges keep theirs. -/
 private theorem orientation_insertLetter :
     (closure ((i, ε) :: v)).orientation =
       ((insertLetter v i ε hp hq).relabel (crossingBlockEquiv (finRotate (v.length + 1)))
@@ -378,12 +385,13 @@ private theorem orientation_insertLetter :
       OrientedPDCode.orientation_insertCrossing_inl, orientation_swapClosingArcs,
       orientation_closure]
 
-/-- **A letter added at the bottom is an inserted crossing.** If both positions of the letter
-`(i, ε)` meet crossings of `v`, the closure of `(i, ε) :: v` is obtained from `swapClosingArcs`, the
-closure of `v` with the ends of its closing arcs on these positions exchanged, by inserting a
-crossing between the closing arc on position `i + 1` and the arc ending at its old partner, with the
-over-strand of the letter. The new crossing is the last one of the insertion and the first of the
-closure, so crossings and half-edges are renamed cyclically. -/
+/-- *A letter added at the bottom is an inserted crossing.* If both positions of the letter
+$`(i, \varepsilon)` meet crossings of {lean}`v`, the closure of $`(i, \varepsilon) :: v` is obtained
+from {name}`swapClosingArcs`, the closure of {lean}`v` with the ends of its closing arcs on these
+positions exchanged, by inserting a crossing between the closing arc on position $`i + 1` and the
+arc ending at its old partner, with the over-strand of the letter. The new crossing is the last one
+of the insertion and the first of the closure, so crossings and half-edges are renamed cyclically.
+-/
 theorem closure_cons_eq_relabel_insertCrossing :
     closure ((i, ε) :: v) =
       ((v.swapClosingArcs i hp hq).insertCrossing (v.closingHalfEdge (strandSucc i) hq)
@@ -435,9 +443,9 @@ theorem closure_cons_eq_relabel_insertCrossing :
     congr 1
     simpa using hcount
 
-/-- Smoothing the inserted crossing in the orientation-preserving way restores the two closing
-arcs: the oriented smoothing of `swapClosingArcs` at the closing half-edge on position `i + 1` and
-its old partner is the closure of `v`. -/
+/-- Smoothing the inserted crossing in the orientation-preserving way restores the two closing arcs:
+the oriented smoothing of {name}`swapClosingArcs` at the closing half-edge on position $`i + 1` and
+its old partner is the closure of {lean}`v`. -/
 theorem orientedSmoothing_swapClosingArcs :
     (v.swapClosingArcs i hp hq).orientedSmoothing (v.closingHalfEdge (strandSucc i) hq)
         (v.closure.edgePair.val (v.closingHalfEdge (strandSucc i) hq)) = v.closure := by
@@ -455,10 +463,11 @@ theorem orientedSmoothing_swapClosingArcs :
   · simp
 
 include hp hq in
-/-- **The skein relation of the normalized Kauffman bracket on braid closures.** If both positions
-of `i` meet crossings of `v`, then
-`A⁴ ⟨σᵢ v⟩ - A⁻⁴ ⟨σᵢ⁻¹ v⟩ = (A⁻² - A²) ⟨v⟩` for the writhe-normalized brackets of the closures of
-`(i, 1) :: v`, `(i, -1) :: v` and `v`. -/
+/-- *The skein relation of the normalized Kauffman bracket on braid closures.* If both positions of
+{lean}`i` meet crossings of {lean}`v`, then
+$`A^4 \langle\sigma_i v\rangle - A^{-4} \langle\sigma_i^{-1} v\rangle = (A^{-2} - A^2) \langle v\rangle`
+for the writhe-normalized brackets of the closures of $`(i, 1) :: v`, $`(i, -1) :: v` and {lean}`v`.
+-/
 theorem normalizedKauffmanBracket_closure_cons_skein {R : Type*} [CommRing R] (a : Rˣ) :
     (a : R) ^ 4 * (closure ((i, 1) :: v)).normalizedKauffmanBracket a -
         ((a⁻¹ : Rˣ) : R) ^ 4 * (closure ((i, -1) :: v)).normalizedKauffmanBracket a =

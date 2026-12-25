@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Horizontal
 public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Vertical
 
+set_option doc.verso true
+
 /-!
 # Monomial weights of commutation annuli
 
@@ -25,7 +27,7 @@ the annular weights in the diagonal coefficient of the commutation chain-map equ
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 -/
 

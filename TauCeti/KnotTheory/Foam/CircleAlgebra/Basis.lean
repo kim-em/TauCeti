@@ -10,24 +10,28 @@ import TauCeti.KnotTheory.Foam.CircleAlgebra.Roots
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.SubsetEvaluation
 import Mathlib.Logic.Equiv.Fintype
 
+set_option doc.verso true
+
 /-!
 # The equivariant rectangular Schur basis
 
 The prescribed Schur classes in the two-family Chern presentation form a basis over
-`R[e₁, …, e_N]` for every commutative ring `R` and every `a ≤ N`. Thus the circle
-algebra is finite free of rank `N.choose a`. The basis vectors have quantum degree
-`2 * μ.card`.
+$`R[e_1, \ldots, e_N]` for every commutative ring $`R` and every $`a \le N`. Thus the circle
+algebra is finite free of rank {forward_lean}`Nat.choose N a`. The basis vectors have quantum degree
+$`2 \cdot \operatorname{card}(\mu)`.
 
-Generation is supplied by `span_range_schur_eq_top`. For independence, split the
-Chern classes into independent roots and permute those roots to evaluate the first
-Chern family on every subset. Symmetric coefficient polynomials are unchanged.
-The subset Schur evaluation theorem then kills every coefficient, and algebraic
-independence of the elementary symmetric polynomials reflects this back to the
-coefficient ring. No localization, flatness or characteristic assumption is needed.
+Generation is supplied by
+{name (full := TauCeti.CircleAlgebra.span_range_schur_eq_top)}`span_range_schur_eq_top`. For
+independence, split the Chern classes into independent roots and permute those roots to evaluate the
+first Chern family on every subset. Symmetric coefficient polynomials are unchanged. The subset
+Schur evaluation theorem then kills every coefficient, and algebraic independence of the elementary
+symmetric polynomials reflects this back to the coefficient ring. No localization, flatness or
+characteristic assumption is needed.
 
-The presentation and rectangular Schur classes follow H. Wu, *Equivariant colored
-sl(N)-homology for links*, arXiv:1002.2662v2, §2.3. The independence argument uses
-Macdonald's bialternant formula through `linearIndependent_subset_diagramSchurPoly`.
+The presentation and rectangular Schur classes follow H. Wu, *Equivariant colored sl(N)-homology for
+links*, arXiv:1002.2662v2, §2.3. The independence argument uses Macdonald's bialternant formula
+through
+{name (full := TauCeti.linearIndependent_subset_diagramSchurPoly)}`linearIndependent_subset_diagramSchurPoly`.
 -/
 
 public section

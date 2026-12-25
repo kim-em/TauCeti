@@ -8,28 +8,35 @@ module
 public import TauCeti.KnotTheory.Grid.Homology.Invariance
 public import TauCeti.KnotTheory.Grid.Move.Unknot
 public import TauCeti.KnotTheory.Grid.TorusLink.Tau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The invariant `τ` of grid knots
+# The invariant $`\tau` of grid knots
 
-For a grid link with one component, `GridLink.IsKnot.tau` is the integer `τ` of any presenting
-knot grid diagram. Independence of the representative follows from invariance under all grid
-moves. The computation rule `GridLink.IsKnot.tau_toGridLink` lets callers evaluate it on a
-chosen diagram without using the representative selected in the definition, and diagonal reflection
-preserves `τ` (`GridLink.IsKnot.tau_transpose`).
+For a grid link with one component,
+{forward (full := TauCeti.GridLink.IsKnot.tau)}`GridLink.IsKnot.tau` is the integer $`\tau` of any
+presenting knot grid diagram. Independence of the representative follows from invariance under all
+grid moves. The computation rule
+{forward (full := TauCeti.GridLink.IsKnot.tau_toGridLink)}`GridLink.IsKnot.tau_toGridLink` lets
+callers evaluate it on a chosen diagram without using the representative selected in the definition,
+and diagonal reflection preserves $`\tau`
+({forward (full := TauCeti.GridLink.IsKnot.tau_transpose)}`GridLink.IsKnot.tau_transpose`).
 
-Over a field of characteristic two the unknot has `τ = 0`. The standard grid of the
-`(p + 1, q + 1)` torus knot, for coprime `p + 1` and `q + 1`, represents a grid knot with
-`2τ = -pq` and `τ = -(pq / 2)`. The negative sign follows the definition of `τ` as minus the
-maximal non-torsion Alexander degree, as in `TorusLink/Tau.lean`.
+Over a field of characteristic two the unknot has $`\tau = 0`. The standard grid of the
+$`(p + 1, q + 1)` torus knot, for coprime $`p + 1` and $`q + 1`, represents a grid knot with
+$`2\tau = -pq` and $`\tau = -(pq / 2)`. The negative sign follows the definition of $`\tau` as minus
+the maximal non-torsion Alexander degree, as in {module}`TauCeti.KnotTheory.Grid.TorusLink.Tau`.
 
 This is an invariant of grid knots, defined as grid links with one component. No identification
 with embedded knots or claim of concordance invariance is used here.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 5 and 6.
-The definition uses `GridDiagram.IsKnot.tau` and its grid-move invariance.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 5 and 6. The definition uses
+{name (full := TauCeti.GridDiagram.IsKnot.tau)}`GridDiagram.IsKnot.tau` and its grid-move
+invariance.
 -/
 
 public section
@@ -38,15 +45,15 @@ namespace TauCeti.GridLink.IsKnot
 
 variable {L : GridLink} (hL : L.IsKnot) (K : Type*) [CommRing K] [CharP K 2]
 
-/-- The integer invariant `τ` of a grid knot, evaluated on a presenting knot diagram.
+/-- The integer invariant $`\tau` of a grid knot, evaluated on a presenting knot diagram.
 
-It is independent of the representative by `GridDiagram.IsKnot.tau_eq_of_movesTo`.
+It is independent of the representative by {name}`GridDiagram.IsKnot.tau_eq_of_movesTo`.
 The coefficient ring is retained explicitly, as in the diagram invariant. -/
 noncomputable def tau : ℤ :=
   let G := Classical.choose L.exists_gridDiagram
   ((isKnot_toGridLink G.2).mp ((Classical.choose_spec L.exists_gridDiagram).symm ▸ hL)).tau K
 
-/-- Evaluate `τ` on any knot diagram presenting the grid knot. -/
+/-- Evaluate $`\tau` on any knot diagram presenting the grid knot. -/
 theorem tau_eq_of_toGridLink_eq {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
     (h : G.toGridLink = L) : hL.tau K = hG.tau K := by
   unfold tau
@@ -54,14 +61,14 @@ theorem tau_eq_of_toGridLink_eq {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
   exact ((Classical.choose L.exists_gridDiagram).2.toGridLink_eq_iff_movesTo).mp
     ((Classical.choose_spec L.exists_gridDiagram).trans h.symm)
 
-/-- On the grid knot presented by a diagram, `τ` is the diagram's invariant. -/
+/-- On the grid knot presented by a diagram, $`\tau` is the diagram's invariant. -/
 @[simp]
 theorem tau_toGridLink {n : ℕ} {G : GridDiagram n} (hG : G.toGridLink.IsKnot) :
     hG.tau K = ((isKnot_toGridLink G).mp hG).tau K :=
   tau_eq_of_toGridLink_eq hG K ((isKnot_toGridLink G).mp hG) rfl
 
 omit hL in
-/-- Diagonal reflection of a grid knot preserves `τ`. -/
+/-- Diagonal reflection of a grid knot preserves $`\tau`. -/
 @[simp]
 theorem tau_transpose (hLt : L.transpose.IsKnot) :
     hLt.tau K = (isKnot_transpose.mp hLt).tau K := by
@@ -77,23 +84,23 @@ namespace TauCeti.GridLink
 
 variable (K : Type*) [Field K] [CharP K 2]
 
-/-- The unknot, as a grid knot independently of grid size, has `τ = 0`. -/
+/-- The unknot, as a grid knot independently of grid size, has $`\tau = 0`. -/
 @[simp]
 theorem tau_unknot : isKnot_unknot.tau K = 0 := by
   rw [IsKnot.tau_eq_of_toGridLink_eq _ K (GridDiagram.isKnot_unknot 0)
     (GridDiagram.toGridLink_unknot 0)]
   exact GridDiagram.tau_unknot K _
 
-/-- The knot presented by the standard `(p + 1, q + 1)` torus grid has `2τ = -pq`.
-The negative sign follows the definition of `τ` as minus the maximal non-torsion degree. -/
+/-- The knot presented by the standard $`(p + 1, q + 1)` torus grid has $`2\tau = -pq`.
+The negative sign follows the definition of $`\tau` as minus the maximal non-torsion degree. -/
 theorem two_mul_tau_toGridLink_torusLink {p q : ℕ}
     (hL : (GridDiagram.torusLink p q).toGridLink.IsKnot) :
     2 * hL.tau K = -(p * q : ℤ) := by
   rw [IsKnot.tau_toGridLink]
   exact GridDiagram.two_mul_tau_torusLink ((isKnot_toGridLink _).mp hL) K
 
-/-- The knot presented by the standard `(p + 1, q + 1)` torus grid has `τ = -(pq / 2)`.
-The negative sign follows the definition of `τ` as minus the maximal non-torsion degree. -/
+/-- The knot presented by the standard $`(p + 1, q + 1)` torus grid has $`\tau = -(pq / 2)`.
+The negative sign follows the definition of $`\tau` as minus the maximal non-torsion degree. -/
 theorem tau_toGridLink_torusLink {p q : ℕ}
     (hL : (GridDiagram.torusLink p q).toGridLink.IsKnot) :
     hL.tau K = -((p * q / 2 : ℕ) : ℤ) := by

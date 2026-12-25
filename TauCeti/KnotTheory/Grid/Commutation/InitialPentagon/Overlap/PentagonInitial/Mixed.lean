@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.PentagonInitial.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed partners of initial-side pentagon--rectangle self-pairs
@@ -17,10 +20,11 @@ pentagon's column interval. Their partners have a mixed common side: terminal fo
 and initial for the rectangle. The turn row lies outside the arc from the rectangle's top row
 to the pentagon's top row.
 
-`GridDiagram.mem_initialPentagonRectangleInitialSelfPairs_iff_sides` characterizes the entire
-self-pair family by these two geometric alternatives, without quantifying over recut sources.
-This permits a partition of the pentagon--rectangle coefficient sum using side and row data;
-the self-pair contribution cancels in characteristic two by the existing weighted pairing.
+{forward (full := TauCeti.GridDiagram.mem_initialPentagonRectangleInitialSelfPairs_iff_sides)}`GridDiagram.mem_initialPentagonRectangleInitialSelfPairs_iff_sides`
+characterizes the entire self-pair family by these two geometric alternatives, without quantifying
+over recut sources. This permits a partition of the pentagon--rectangle coefficient sum using side
+and row data; the self-pair contribution cancels in characteristic two by the existing weighted
+pairing.
 
 For the converse, the turn-row exclusion selects the branch of the generic empty-rectangle
 recut in which both pieces start on the replaced line. Its first rectangle contains the turn
@@ -29,10 +33,10 @@ the original domain, so covered-square equality transfers counting in the revers
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The argument uses the existing initial-side self-recut formalization in
-`PentagonInitial.Basic`.
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.PentagonInitial.Basic`.
 -/
 
 public section

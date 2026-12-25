@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.BraidWord.ArtinEquivalence
 public import TauCeti.KnotTheory.BraidWord.FreeCancellation.Basic
 
+set_option doc.verso true
+
 /-!
 # Completeness of braid-word moves
 
@@ -18,7 +20,7 @@ these elementary moves.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 1 (the Artin presentation).
 -/
 
@@ -203,7 +205,7 @@ private theorem wordAction_toBraid (u v : BraidWord n) :
     rw [ih, letterPerm_apply]
     simp only [List.cons_append, Prod.mk.eta]
 
-/-- **Completeness of the Artin word moves:** two braid words represent the same braid exactly
+/-- *Completeness of the Artin word moves:* two braid words represent the same braid exactly
 when Artin relations and free insertions or deletions connect them. -/
 theorem toBraid_eq_iff_wordEquiv : toBraid w = toBraid w' ↔ WordEquiv w w' := by
   constructor

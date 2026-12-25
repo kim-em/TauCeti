@@ -8,58 +8,68 @@ module
 public import TauCeti.KnotTheory.Grid.Grading.MarkingCount
 public import TauCeti.KnotTheory.Grid.Stabilization.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A filtration level for the `X`-stabilization
+# A filtration level for the $`X`-stabilization
 
-Let `G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization of a grid diagram `G`
-splitting the `X`-marking of column `s`, with new `O`-marking `O_new = (κ, ρ)` for
-`κ = s.castSucc` and `ρ = (G.X s).castSucc`. Call the squares off the row `ρ` and off the column
-`κ` the *outer squares* of the stabilization. This file attaches to every grid state `y` of `G'`
-a rational *level* that measures, across any rectangle carrying no `O`-marking, the number of
-outer squares the rectangle covers: the level of the source minus the level of the target is
-that number (`GridDiagram.stabilizeXLevel_sub_stabilizeXLevel`).
+Let
+$`G' = \operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)`
+be the stabilization of a grid diagram $`G` splitting the $`X`-marking of column $`s`, with new
+$`O`-marking $`O_{\mathrm{new}} = (\kappa, \rho)` for $`\kappa = \operatorname{castSucc}(s)` and
+$`\rho = \operatorname{castSucc}(X(s))`. Call the squares off the row $`\rho` and off the column
+$`\kappa` the _outer squares_ of the stabilization. This file attaches to every grid state $`y` of
+$`G'` a rational _level_ that measures, across any rectangle carrying no $`O`-marking, the number of
+outer squares the rectangle covers: the level of the source minus the level of the target is that
+number
+({forward (full := TauCeti.GridDiagram.stabilizeXLevel_sub_stabilizeXLevel)}`GridDiagram.stabilizeXLevel_sub_stabilizeXLevel`).
 
-The level is the pairing (`GridState.JWeight`) of `y` against the integer weight on squares that
-is `1` on the outer squares, is lowered by `n` on the `O`-markings of `G'` and raised by `n` on
-`O_new`. Every row and every column of that weight sums to zero, because each row and column of
-`G'` carries exactly one `O`-marking and the outer squares fill `n` squares of every row but `ρ`
-and every column but `κ`. So `GridRectangleBetween.JWeight_sub_JWeight_eq_sum` computes the change
-of the level across a rectangle as the covered weight, which on rectangles avoiding the
-`O`-markings is the number of covered outer squares.
+The level is the pairing ({name (full := TauCeti.GridState.JWeight)}`GridState.JWeight`) of $`y`
+against the integer weight on squares that is $`1` on the outer squares, is lowered by $`n` on the
+$`O`-markings of $`G'` and raised by $`n` on $`O_{\mathrm{new}}`. Every row and every column of that
+weight sums to zero, because each row and column of $`G'` carries exactly one $`O`-marking and the
+outer squares fill $`n` squares of every row but $`\rho` and every column but $`\kappa`. So
+{name (full := TauCeti.GridRectangleBetween.JWeight_sub_JWeight_eq_sum)}`GridRectangleBetween.JWeight_sub_JWeight_eq_sum`
+computes the change of the level across a rectangle as the covered weight, which on rectangles
+avoiding the $`O`-markings is the number of covered outer squares.
 
-A rectangle covering no outer square lies in the cross formed by row `ρ` and column `κ`, so it
-is a single row or a single column of squares
-(`GridDiagram.coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares`).
+A rectangle covering no outer square lies in the cross formed by row $`\rho` and column $`\kappa`,
+so it is a single row or a single column of squares
+({forward (full := TauCeti.GridDiagram.coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares)}`GridDiagram.coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares`).
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.stabilizeXOuterSquares`: the squares off the row and the column of `O_new`.
-* `TauCeti.GridDiagram.stabilizeXWeight`: the balanced weight on squares.
-* `TauCeti.GridDiagram.stabilizeXLevel`: the level of a grid state of the stabilization.
-* `TauCeti.GridDiagram.stabilizeXRowSwapRectangle`: the thin rectangle in the row `ρ` from a
-  state to the state with the row `ρ` and the following row swapped.
+* {forward}`TauCeti.GridDiagram.stabilizeXOuterSquares`: the squares off the row and the column of
+  $`O_{\mathrm{new}}`.
+* {forward}`TauCeti.GridDiagram.stabilizeXWeight`: the balanced weight on squares.
+* {forward}`TauCeti.GridDiagram.stabilizeXLevel`: the level of a grid state of the stabilization.
+* {forward}`TauCeti.GridDiagram.stabilizeXRowSwapRectangle`: the thin rectangle in the row $`\rho`
+  from a state to the state with the row $`\rho` and the following row swapped.
 
 ## Main results
 
-* `TauCeti.GridDiagram.stabilizeXLevel_sub_stabilizeXLevel`: across a rectangle avoiding the
-  `O`-markings the level drops by the number of covered outer squares.
-* `TauCeti.GridDiagram.stabilizeXLevel_lt_or_disjoint`: across such a rectangle the level strictly
-  drops unless the rectangle covers no outer square.
-* `TauCeti.GridDiagram.coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares`:
-  a rectangle covering no outer square covers the single row `ρ` or the single column `κ`.
-* `TauCeti.GridDiagram.coveredRows_stabilizeXRowSwapRectangle`: the row swap rectangle covers
-  only the row `ρ`.
-* `TauCeti.GridDiagram.isEmpty_stabilizeXRowSwapRectangle`: the row swap rectangle is empty.
-* `TauCeti.GridDiagram.stabilizeXLevel_swapRows`: the level is unchanged by swapping the row `ρ`
-  with the following row.
+* {forward}`TauCeti.GridDiagram.stabilizeXLevel_sub_stabilizeXLevel`: across a rectangle avoiding
+  the $`O`-markings the level drops by the number of covered outer squares.
+* {forward}`TauCeti.GridDiagram.stabilizeXLevel_lt_or_disjoint`: across such a rectangle the level
+  strictly drops unless the rectangle covers no outer square.
+* {forward}`TauCeti.GridDiagram.coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares`:
+  a rectangle covering no outer square covers the single row $`\rho` or the single column $`\kappa`.
+* {forward}`TauCeti.GridDiagram.coveredRows_stabilizeXRowSwapRectangle`: the row swap rectangle
+  covers only the row $`\rho`.
+* {forward}`TauCeti.GridDiagram.isEmpty_stabilizeXRowSwapRectangle`: the row swap rectangle is
+  empty.
+* {forward}`TauCeti.GridDiagram.stabilizeXLevel_swapRows`: the level is unchanged by swapping the
+  row $`\rho` with the following row.
 
 ## References
 
 This is the filtration of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer
-homology*, Geom. Topol. 11 (2007), Section 3.2 (the `Q`-filtration in the proof of stabilization
-invariance), and of Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2,
-specialised to the fully blocked comparison of `TauCeti.KnotTheory.Grid.Stabilization.Reduction`.
+homology*, Geom. Topol. 11 (2007), Section 3.2 (the $`Q`-filtration in the proof of stabilization
+invariance), and of Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2,
+specialised to the fully blocked comparison of
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Reduction`.
 -/
 
 public section
@@ -70,8 +80,9 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (s : Fin n)
 
-/-- The outer squares of the stabilization splitting the `X`-marking of column `s`: the squares
-off the row and off the column of its new `O`-marking `(s.castSucc, (G.X s).castSucc)`. -/
+/-- The outer squares of the stabilization splitting the {name}`X`-marking of column {lean}`s`: the
+squares off the row and off the column of its new {name}`O`-marking
+{lean}`(s.castSucc, (G.X s).castSucc)`. -/
 def stabilizeXOuterSquares : Finset (Fin (n + 1) × Fin (n + 1)) :=
   Finset.univ.filter fun q => q.1 ≠ s.castSucc ∧ q.2 ≠ (G.X s).castSucc
 
@@ -80,8 +91,9 @@ theorem mem_stabilizeXOuterSquares (q : Fin (n + 1) × Fin (n + 1)) :
     q ∈ G.stabilizeXOuterSquares s ↔ q.1 ≠ s.castSucc ∧ q.2 ≠ (G.X s).castSucc := by
   simp [stabilizeXOuterSquares]
 
-/-- The balanced weight on the squares of the stabilization: `1` on the outer squares, lowered by
-`n` on the `O`-markings of the stabilization and raised by `n` on its new `O`-marking. -/
+/-- The balanced weight on the squares of the stabilization: $`1` on the outer squares, lowered by
+{lean}`n` on the {name}`O`-markings of the stabilization and raised by {lean}`n` on its new
+{name}`O`-marking. -/
 def stabilizeXWeight (q : Fin (n + 1) × Fin (n + 1)) : ℤ :=
   (if q ∈ G.stabilizeXOuterSquares s then 1 else 0) -
     n * (if q ∈ (G.stabilizeX s.castSucc (G.X s).castSucc s).OSet then 1 else 0) +
@@ -125,9 +137,9 @@ theorem stabilizeXLevel_def (y : GridState (n + 1)) :
     G.stabilizeXLevel s y = y.JWeight (G.stabilizeXWeight s) :=
   (rfl)
 
-/-- **The level counts outer squares.** Across a rectangle of the stabilization covering no
-`O`-marking, the level of the source minus the level of the target is the number of outer squares
-the rectangle covers. -/
+/-- *The level counts outer squares.* Across a rectangle of the stabilization covering no
+{name}`O`-marking, the level of the source minus the level of the target is the number of outer
+squares the rectangle covers. -/
 theorem stabilizeXLevel_sub_stabilizeXLevel {y z : GridState (n + 1)}
     (R : GridRectangleBetween y z)
     (hO : Disjoint R.toGridRectangle.coveredSquares
@@ -148,9 +160,9 @@ theorem stabilizeXLevel_sub_stabilizeXLevel {y z : GridState (n + 1)}
   rw [stabilizeXWeight_def, ite_eq_right hqO, ite_eq_right hne]
   split_ifs <;> simp
 
-/-- **The level drops across rectangles covering outer squares.** Across a rectangle of the
-stabilization covering no `O`-marking, the level strictly drops, unless the rectangle covers no
-outer square. -/
+/-- *The level drops across rectangles covering outer squares.* Across a rectangle of the
+stabilization covering no {name}`O`-marking, the level strictly drops, unless the rectangle covers
+no outer square. -/
 theorem stabilizeXLevel_lt_or_disjoint {y z : GridState (n + 1)} (R : GridRectangleBetween y z)
     (hO : Disjoint R.toGridRectangle.coveredSquares
       (G.stabilizeX s.castSucc (G.X s).castSucc s).OSet) :
@@ -164,7 +176,7 @@ theorem stabilizeXLevel_lt_or_disjoint {y z : GridState (n + 1)} (R : GridRectan
     exact Nat.cast_pos.mpr h.card_pos
 
 /-- Across a rectangle all of whose covered squares lie in the row or the column of the new
-`O`-marking, the level does not change: the balanced weight vanishes on that cross. -/
+{name}`O`-marking, the level does not change: the balanced weight vanishes on that cross. -/
 theorem stabilizeXLevel_eq_of_disjoint {y z : GridState (n + 1)} (R : GridRectangleBetween y z)
     (h : Disjoint R.toGridRectangle.coveredSquares (G.stabilizeXOuterSquares s)) :
     G.stabilizeXLevel s y = G.stabilizeXLevel s z := by
@@ -190,9 +202,9 @@ theorem stabilizeXLevel_eq_of_disjoint {y z : GridState (n + 1)} (R : GridRectan
   · rw [ite_eq_right (mt key.1 hq'), ite_eq_right hq']
     simp
 
-/-- **Rectangles covering no outer square.** A rectangle of the stabilization that covers no
-outer square covers only the row `(G.X s).castSucc` of the new `O`-marking, or only its column
-`s.castSucc`. -/
+/-- *Rectangles covering no outer square.* A rectangle of the stabilization that covers no outer
+square covers only the row {lean}`(G.X s).castSucc` of the new {name}`O`-marking, or only its column
+{lean}`s.castSucc`. -/
 theorem coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares
     {y z : GridState (n + 1)} (R : GridRectangleBetween y z)
     (h : Disjoint R.toGridRectangle.coveredSquares (G.stabilizeXOuterSquares s)) :
@@ -216,37 +228,39 @@ theorem coveredRows_eq_or_coveredColumns_eq_of_disjoint_stabilizeXOuterSquares
 /-! ### The row swap rectangle -/
 
 /-- The row swap rectangle of a state of the stabilization: the thin rectangle in the row
-`(G.X s).castSucc` from the state to the state with the two stabilization rows `(G.X s).castSucc`
-and `(G.X s).succ` swapped. Its sides are the columns where the state uses these two rows. -/
+{lean}`(G.X s).castSucc` from the state to the state with the two stabilization rows
+{lean}`(G.X s).castSucc` and {lean}`(G.X s).succ` swapped. Its sides are the columns where the state
+uses these two rows. -/
 def stabilizeXRowSwapRectangle (y : GridState (n + 1)) :
     GridRectangleBetween y (y.swapRows (G.X s).castSucc (G.X s).succ) :=
   GridRectangleBetween.ofSwapColumns y _ (y.transpose (G.X s).castSucc)
     (y.transpose (G.X s).succ) (fun h ↦ Fin.castSucc_lt_succ.ne (y.transpose.toPerm.injective h))
     (by rw [GridState.swapColumns_eq_swapRows, y.apply_transpose_apply, y.apply_transpose_apply])
 
-/-- The initial side of the row swap rectangle is the column using the row `(G.X s).castSucc`. -/
+/-- The initial side of the row swap rectangle is the column using the row {lean}`(G.X s).castSucc`.
+-/
 theorem stabilizeXRowSwapRectangle_left (y : GridState (n + 1)) :
     (G.stabilizeXRowSwapRectangle s y).left = y.transpose (G.X s).castSucc :=
   GridRectangleBetween.ofSwapColumns_left ..
 
-/-- The terminal side of the row swap rectangle is the column using the row `(G.X s).succ`. -/
+/-- The terminal side of the row swap rectangle is the column using the row {lean}`(G.X s).succ`. -/
 theorem stabilizeXRowSwapRectangle_right (y : GridState (n + 1)) :
     (G.stabilizeXRowSwapRectangle s y).right = y.transpose (G.X s).succ :=
   GridRectangleBetween.ofSwapColumns_right ..
 
-/-- The bottom row of the row swap rectangle is `(G.X s).castSucc`. -/
+/-- The bottom row of the row swap rectangle is {lean}`(G.X s).castSucc`. -/
 theorem stabilizeXRowSwapRectangle_bottom (y : GridState (n + 1)) :
     (G.stabilizeXRowSwapRectangle s y).bottom = (G.X s).castSucc := by
   rw [stabilizeXRowSwapRectangle, GridRectangleBetween.ofSwapColumns_bottom,
     GridState.apply_transpose_apply]
 
-/-- The top row of the row swap rectangle is `(G.X s).succ`. -/
+/-- The top row of the row swap rectangle is {lean}`(G.X s).succ`. -/
 theorem stabilizeXRowSwapRectangle_top (y : GridState (n + 1)) :
     (G.stabilizeXRowSwapRectangle s y).top = (G.X s).succ := by
   rw [stabilizeXRowSwapRectangle, GridRectangleBetween.ofSwapColumns_top,
     GridState.apply_transpose_apply]
 
-/-- The row swap rectangle covers only the row `(G.X s).castSucc`. -/
+/-- The row swap rectangle covers only the row {lean}`(G.X s).castSucc`. -/
 theorem coveredRows_stabilizeXRowSwapRectangle (y : GridState (n + 1)) :
     (G.stabilizeXRowSwapRectangle s y).toGridRectangle.coveredRows = {(G.X s).castSucc} :=
   Grid.cIco_eq_singleton_iff.mpr ⟨G.stabilizeXRowSwapRectangle_bottom s y,
@@ -265,8 +279,8 @@ theorem isEmpty_stabilizeXRowSwapRectangle (y : GridState (n + 1)) :
   simp
 
 /-- The stabilization level is unchanged by swapping the two stabilization rows. The swap is
-realized by the row swap rectangle, which covers only the row of the new `O`-marking and hence no
-outer square. -/
+realized by the row swap rectangle, which covers only the row of the new {name}`O`-marking and hence
+no outer square. -/
 @[simp]
 theorem stabilizeXLevel_swapRows (y : GridState (n + 1)) :
     G.stabilizeXLevel s (y.swapRows (G.X s).castSucc (G.X s).succ) = G.stabilizeXLevel s y := by

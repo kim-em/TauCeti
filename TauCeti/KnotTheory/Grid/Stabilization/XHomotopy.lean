@@ -7,70 +7,79 @@ module
 
 public import TauCeti.KnotTheory.Grid.Stabilization.Cone
 public import TauCeti.KnotTheory.Grid.XHomotopy.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `X`-marking homotopy of a stabilized grid
+# The $`X`-marking homotopy of a stabilized grid
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking
-of column `s`. Its new `2 × 2` block is centered at `c = (s.succ, (G.X s).succ)`: the two
-`X`-markings of the block lie northwest and southeast of `c` and the new `O`-marking southwest of
-it. Write `X₂` for the southeast `X`-marking, the one in column `s.succ`, and
-`S = R[V₀, …, V_n]` for the coefficient ring of `GC⁻(G')`. The row of `X₂` also carries the new
-`O`-marking, in column `s.castSucc`.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let $`G'` =
+{forward_lean}`(G : TauCeti.GridDiagram n).stabilizeX (s : Fin n).castSucc (G.X s).castSucc s` be
+the stabilization splitting the $`X`-marking of column $`s`. Its new $`2 \times 2` block is centered
+at $`c` = {forward_lean}`((s : Fin n).succ, ((G : TauCeti.GridDiagram n).X s).succ)`: the two
+$`X`-markings of the block lie northwest and southeast of $`c` and the new $`O`-marking southwest of
+it. Write $`X_2` for the southeast $`X`-marking, the one in column {forward_lean}`(s : Fin n).succ`,
+and $`S = R[V_0, \ldots, V_n]` for the coefficient ring of $`GC^-(G')`. The row of $`X_2` also
+carries the new $`O`-marking, in column {forward_lean}`(s : Fin n).castSucc`.
 
-By `TauCeti.KnotTheory.Grid.Stabilization.Cone`, `GC⁻(G')` is the mapping cone of the connecting
-map `∂_I^N` from the center complex `I` (states containing `c`) to the off-center complex `N`.
-This file studies the component `H_I^N : N → I` of the `X`-marking homotopy `H_{X₂}` of `G'`,
-which counts the empty rectangles from an off-center state to a center state whose only covered
-`X`-marking is `X₂`.
+By {module}`TauCeti.KnotTheory.Grid.Stabilization.Cone`, $`GC^-(G')` is the mapping cone of the
+connecting map $`\partial_I^N` from the center complex $`I` (states containing $`c`) to the
+off-center complex $`N`. This file studies the component $`H_I^N : N \to I` of the $`X`-marking
+homotopy $`H_{X_2}` of $`G'`, which counts the empty rectangles from an off-center state to a center
+state whose only covered $`X`-marking is $`X_2`.
 
-The `X`-marking homotopy satisfies `∂⁻ ∘ H_{X₂} + H_{X₂} ∘ ∂⁻ = V_{s.succ} + V_{s.castSucc}` on
-`GC⁻(G')` in characteristic two. The component of `H_{X₂}` between center states vanishes
-(`XHomotopyCoefficient_stabilizeX_succ_insertPoint`): a rectangle between states containing `c`
-that covers the square of `X₂` also covers the square of the other `X`-marking of the block.
-Together with the vanishing of the `N`-to-`I` block of `∂⁻`, reading off the two blocks of the
-homotopy identity with target `I` gives:
+The $`X`-marking homotopy satisfies
+$`\partial^- \circ H_{X_2} + H_{X_2} \circ \partial^- = V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`
+on $`GC^-(G')` in characteristic two. The component of $`H_{X_2}` between center states vanishes
+({forward (full := TauCeti.GridDiagram.XHomotopyCoefficient_stabilizeX_succ_insertPoint)}`XHomotopyCoefficient_stabilizeX_succ_insertPoint`):
+a rectangle between states containing $`c` that covers the square of $`X_2` also covers the square
+of the other $`X`-marking of the block. Together with the vanishing of the $`N`-to-$`I` block of
+$`\partial^-`, reading off the two blocks of the homotopy identity with target $`I` gives:
 
-* `H_I^N ∘ ∂_I^N = V_{s.succ} + V_{s.castSucc}` on `I`
-  (`stabilizeXOffCenterToCenter_comp_connecting`);
-* `H_I^N` intertwines the off-center and the center differentials
-  (`stabilizeXOffCenterToCenter_comp_offCenterDifferential`), so it is a chain map
-  `N ⟶ I` (`stabilizeXOffCenterToCenterHom`).
+* $`H_I^N \circ \partial_I^N = V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on $`I`
+  ({forward (full := TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_connecting)}`stabilizeXOffCenterToCenter_comp_connecting`);
+* $`H_I^N` intertwines the off-center and the center differentials
+  ({forward (full := TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_offCenterDifferential)}`stabilizeXOffCenterToCenter_comp_offCenterDifferential`),
+  so it is a chain map $`N \longrightarrow I`
+  ({forward (full := TauCeti.GridDiagram.stabilizeXOffCenterToCenterHom)}`stabilizeXOffCenterToCenterHom`).
 
-In characteristic two, `V_{s.succ} + V_{s.castSucc}` is the difference of the variable of the new
-`O`-marking and the variable of the old `O`-marking of column `s`. By the first identity, the pair
-`(𝟙, H_I^N)` maps the mapping cone of `∂_I^N`, that is `GC⁻(G')`, to the mapping cone of
-multiplication by this difference on `I`; the latter is the cone that
-`HomologicalComplex.polynomialExtensionMulXSubCHomotopyEquiv` compares with `GC⁻(G)`, once `I` is
-identified with the polynomial extension of `GC⁻(G)` in the new variable. The map of cones is a
-quasi-isomorphism when `H_I^N` is; both steps are carried out in
-`TauCeti.KnotTheory.Grid.Stabilization.Map.Basic`.
+In characteristic two, $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` is the
+difference of the variable of the new $`O`-marking and the variable of the old $`O`-marking of
+column $`s`. By the first identity, the pair $`(𝟙, H_I^N)` maps the mapping cone of $`\partial_I^N`,
+that is $`GC^-(G')`, to the mapping cone of multiplication by this difference on $`I`; the latter is
+the cone that
+{name (scope := "TauCeti.Algebra.Homology.PolynomialExtension")}`HomologicalComplex.polynomialExtensionMulXSubCHomotopyEquiv`
+compares with $`GC^-(G)`, once $`I` is identified with the polynomial extension of $`GC^-(G)` in the
+new variable. The map of cones is a quasi-isomorphism when $`H_I^N` is; both steps are carried out
+in {module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Map.Basic`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.stabilizeXOffCenterToCenter`: the component `H_I^N` of the `X`-marking
-  homotopy of `X₂`, from off-center states to center states.
-* `TauCeti.GridDiagram.stabilizeXOffCenterToCenterHom`: `H_I^N` as a chain map from the
+* {forward}`TauCeti.GridDiagram.stabilizeXOffCenterToCenter`: the component $`H_I^N` of the
+  $`X`-marking homotopy of $`X_2`, from off-center states to center states.
+* {forward}`TauCeti.GridDiagram.stabilizeXOffCenterToCenterHom`: $`H_I^N` as a chain map from the
   off-center complex to the center complex.
 
 ## Main results
 
-* `TauCeti.GridDiagram.XHomotopyCoefficient_stabilizeX_succ_insertPoint`: the homotopy `H_{X₂}`
-  has no matrix coefficient between center states.
-* `TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_connecting`: `H_I^N ∘ ∂_I^N` is
-  multiplication by `V_{s.succ} + V_{s.castSucc}`.
-* `TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_offCenterDifferential`: `H_I^N` is a
-  chain map.
-* `TauCeti.GridDiagram.stabilizeXConnectingHom_comp_offCenterToCenterHom`: the composite of the
-  connecting chain map and `H_I^N` is multiplication by `V_{s.succ} + V_{s.castSucc}`.
+* {forward}`TauCeti.GridDiagram.XHomotopyCoefficient_stabilizeX_succ_insertPoint`: the homotopy
+  $`H_{X_2}` has no matrix coefficient between center states.
+* {forward}`TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_connecting`:
+  $`H_I^N \circ \partial_I^N` is multiplication by
+  $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`.
+* {forward}`TauCeti.GridDiagram.stabilizeXOffCenterToCenter_comp_offCenterDifferential`: $`H_I^N` is
+  a chain map.
+* {forward}`TauCeti.GridDiagram.stabilizeXConnectingHom_comp_offCenterToCenterHom`: the composite of
+  the connecting chain map and $`H_I^N` is multiplication by
+  $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`.
 
 ## References
 
-In Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2, the fully blocked
-version of `H_I^N`, counting the rectangles from `N` to `I` whose only marking is `X₂`, compares the
-two halves of the mapping cone in the proof of stabilization invariance. The mapping cone of
-`V₁ - V₂` is the one of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer
+In Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, the fully blocked
+version of $`H_I^N`, counting the rectangles from $`N` to $`I` whose only marking is $`X_2`,
+compares the two halves of the mapping cone in the proof of stabilization invariance. The mapping
+cone of $`V_1 - V_2` is the one of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer
 homology*, Section 3.2.
 -/
 
@@ -90,10 +99,12 @@ variable (R : Type*) [CommSemiring R]
 
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- **The center block of the `X₂`-homotopy vanishes.** The `X`-marking homotopy of the southeast
-`X`-marking of the new block has no matrix coefficient between two grid states containing the
-center `c = (s.succ, (G.X s).succ)`: such a rectangle is transported from a rectangle of `G`, and
-if it covers the square of that `X`-marking it also covers the square of the northwest one. -/
+/-- *The center block of the $`X_2`-homotopy vanishes.* The {name}`X`-marking homotopy of the
+southeast {name}`X`-marking of the new block has no matrix coefficient between two grid states
+containing the center $`c` =
+{forward_lean}`((s : Fin n).succ, ((G : TauCeti.GridDiagram n).X s).succ)`: such a rectangle is
+transported from a rectangle of {lean}`G`, and if it covers the square of that {name}`X`-marking it
+also covers the square of the northwest one. -/
 @[simp]
 theorem XHomotopyCoefficient_stabilizeX_succ_insertPoint (x y : GridState n) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopyCoefficient R s.succ
@@ -119,7 +130,7 @@ theorem XHomotopyCoefficient_stabilizeX_succ_insertPoint (x y : GridState n) :
   rw [hX, Finset.mem_singleton, Prod.mk.injEq] at hmem
   exact Fin.castSucc_lt_succ.ne hmem.1
 
-/-- The component of the `X₂`-homotopy from center states to center states vanishes. -/
+/-- The component of the $`X_2`-homotopy from center states to center states vanishes. -/
 @[simp]
 theorem stabilizeXCenterProjection_XHomotopy_centerInclusion (f : GridState n →₀ S) :
     G.stabilizeXCenterProjection s R
@@ -134,16 +145,17 @@ theorem stabilizeXCenterProjection_XHomotopy_centerInclusion (f : GridState n �
       map_smul]
     simp
 
-/-- The component `H_I^N` of the `X`-marking homotopy of the southeast `X`-marking `X₂` of the new
-block, from off-center states to center states. It counts the empty rectangles from a state not
-containing the center of the block to one containing it whose only covered `X`-marking is `X₂`. -/
+/-- The component $`H_I^N` of the {name}`X`-marking homotopy of the southeast {name}`X`-marking
+$`X_2` of the new block, from off-center states to center states. It counts the empty rectangles
+from a state not containing the center of the block to one containing it whose only covered
+{name}`X`-marking is $`X_2`. -/
 noncomputable def stabilizeXOffCenterToCenter :
     (G.StabilizeXOffCenterState s →₀ S) →ₗ[S] (GridState n →₀ S) :=
   G.stabilizeXCenterProjection s R ∘ₗ
     (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopy R s.succ ∘ₗ
       G.stabilizeXOffCenterInclusion s R
 
-/-- The matrix coefficients of `H_I^N` are those of the `X₂`-homotopy of the stabilization, from
+/-- The matrix coefficients of $`H_I^N` are those of the $`X_2`-homotopy of the stabilization, from
 an off-center state to a center state. -/
 @[simp]
 theorem stabilizeXOffCenterToCenter_single_apply (y : G.StabilizeXOffCenterState s)
@@ -153,9 +165,9 @@ theorem stabilizeXOffCenterToCenter_single_apply (y : G.StabilizeXOffCenterState
         (x.insertPoint s.succ (G.X s).succ) := by
   simp [stabilizeXOffCenterToCenter]
 
-/-- The coefficient of a center state `x` in `H_I^N g` sums, over the off-center states `y`,
-the coefficient of `y` in `g` times the matrix coefficient of the `X₂`-homotopy from `y` to the
-state with the center inserted into `x`. -/
+/-- The coefficient of a center state {lean}`x` in $`H_I^N g` sums, over the off-center states $`y`,
+the coefficient of $`y` in {lean}`g` times the matrix coefficient of the $`X_2`-homotopy from $`y`
+to the state with the center inserted into {lean}`x`. -/
 theorem stabilizeXOffCenterToCenter_apply (g : G.StabilizeXOffCenterState s →₀ S)
     (x : GridState n) :
     G.stabilizeXOffCenterToCenter s R g x =
@@ -166,7 +178,7 @@ theorem stabilizeXOffCenterToCenter_apply (g : G.StabilizeXOffCenterState s →�
   rw [← Finsupp.smul_single_one, map_smul, smul_apply, smul_eq_mul,
     stabilizeXOffCenterToCenter_single_apply]
 
-/-- The `X₂`-homotopy of an off-center chain has center part `H_I^N`. -/
+/-- The $`X_2`-homotopy of an off-center chain has center part $`H_I^N`. -/
 private theorem XHomotopy_offCenterInclusion (f : G.StabilizeXOffCenterState s →₀ S) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopy R s.succ
         (G.stabilizeXOffCenterInclusion s R f) =
@@ -177,7 +189,7 @@ private theorem XHomotopy_offCenterInclusion (f : G.StabilizeXOffCenterState s �
               (G.stabilizeXOffCenterInclusion s R f))) :=
   (G.stabilizeXCenterInclusion_projection_add_offCenter s R _).symm
 
-/-- The `X₂`-homotopy of a center chain is an off-center chain. -/
+/-- The $`X_2`-homotopy of a center chain is an off-center chain. -/
 private theorem XHomotopy_centerInclusion (f : GridState n →₀ S) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopy R s.succ
         (G.stabilizeXCenterInclusion s R f) =
@@ -192,8 +204,9 @@ private theorem XHomotopy_centerInclusion (f : GridState n →₀ S) :
 
 variable [CharP R 2]
 
-/-- The homotopy identity `∂⁻ ∘ H_{X₂} + H_{X₂} ∘ ∂⁻ = V_{s.succ} + V_{s.castSucc}` on the
-unblocked complex of the stabilization, applied to a chain. -/
+/-- The homotopy identity
+$`\partial^- \circ H_{X_2} + H_{X_2} \circ \partial^- = V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`
+on the unblocked complex of the stabilization, applied to a chain. -/
 private theorem unblockedDifferential_XHomotopy_add_XHomotopy_unblockedDifferential
     (v : GridChainMinus R (n + 1)) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R
@@ -211,10 +224,11 @@ private theorem unblockedDifferential_XHomotopy_add_XHomotopy_unblockedDifferent
     (G.stabilizeX s.castSucc (G.X s).castSucc s) R s.succ) v
   rwa [hj] at h
 
-/-- **`H_I^N` inverts the connecting map up to `V_{s.succ} + V_{s.castSucc}`.** Following the
-connecting map from center states to off-center states by `H_I^N` is multiplication by
-`V_{s.succ} + V_{s.castSucc}`, the sum of the variables of the old `O`-marking of column `s` and
-of the new `O`-marking. -/
+/-- *$`H_I^N` inverts the connecting map up to
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`.* Following the connecting map from
+center states to off-center states by $`H_I^N` is multiplication by
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`, the sum of the variables of the old
+{name}`O`-marking of column {lean}`s` and of the new {name}`O`-marking. -/
 theorem stabilizeXOffCenterToCenter_comp_connecting :
     G.stabilizeXOffCenterToCenter s R ∘ₗ G.stabilizeXConnecting s R =
       (MvPolynomial.X s.succ + MvPolynomial.X s.castSucc : S) • LinearMap.id := by
@@ -241,7 +255,7 @@ variable (R : Type*) [CommRing R] [CharP R 2]
 
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- **`H_I^N` is a chain map.** It intertwines the off-center differential with the center
+/-- *$`H_I^N` is a chain map.* It intertwines the off-center differential with the center
 differential. -/
 theorem stabilizeXOffCenterToCenter_comp_offCenterDifferential :
     G.stabilizeXOffCenterToCenter s R ∘ₗ G.stabilizeXOffCenterDifferential s R =
@@ -273,7 +287,7 @@ theorem stabilizeXOffCenterToCenter_comp_offCenterDifferential :
 
 /-! ### The chain map -/
 
-/-- The component `H_I^N` of the `X₂`-homotopy, as a chain map from the off-center complex to the
+/-- The component $`H_I^N` of the $`X_2`-homotopy, as a chain map from the off-center complex to the
 center complex. -/
 noncomputable def stabilizeXOffCenterToCenterHom :
     G.stabilizeXOffCenterComplex s R ⟶ G.stabilizeXCenterComplex s R where
@@ -288,7 +302,7 @@ noncomputable def stabilizeXOffCenterToCenterHom :
       ← ModuleCat.ofHom_comp, ← ModuleCat.ofHom_comp,
       G.stabilizeXOffCenterToCenter_comp_offCenterDifferential s R]
 
-/-- The component of the chain map `H_I^N` is `stabilizeXOffCenterToCenter`. -/
+/-- The component of the chain map $`H_I^N` is {name}`stabilizeXOffCenterToCenter`. -/
 @[simp]
 theorem stabilizeXOffCenterToCenterHom_f (i : Unit) :
     (G.stabilizeXOffCenterToCenterHom s R).f i =
@@ -297,8 +311,8 @@ theorem stabilizeXOffCenterToCenterHom_f (i : Unit) :
           eqToHom (G.stabilizeXCenterComplex_X s R i).symm :=
   (rfl)
 
-/-- **The connecting chain map followed by `H_I^N` is multiplication by
-`V_{s.succ} + V_{s.castSucc}`** on the center complex. -/
+/-- *The connecting chain map followed by $`H_I^N` is multiplication by
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`* on the center complex. -/
 theorem stabilizeXConnectingHom_comp_offCenterToCenterHom :
     G.stabilizeXConnectingHom s R ≫ G.stabilizeXOffCenterToCenterHom s R =
       (MvPolynomial.X s.succ + MvPolynomial.X s.castSucc : S) •

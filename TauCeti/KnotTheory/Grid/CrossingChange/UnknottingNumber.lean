@@ -8,53 +8,58 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import TauCeti.KnotTheory.Grid.CrossingChange.Basic
 public import TauCeti.KnotTheory.Grid.Move.Unknot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing changes and the unknotting number of grid links
 
 A grid link is a grid diagram modulo grid moves. Two grid links differ by a crossing change when
 they are presented by two diagrams related by a cross-commutation
-(`GridLink.IsCrossingChange`). The unknotting number of a grid link is the least number of
-crossing changes needed to turn it into the unknot (`GridLink.unknottingNumber`). It is defined as
+({forward (full := TauCeti.GridLink.IsCrossingChange)}`GridLink.IsCrossingChange`). The unknotting
+number of a grid link is the least number of crossing changes needed to turn it into the unknot
+({forward (full := TauCeti.GridLink.unknottingNumber)}`GridLink.unknottingNumber`). It is defined as
 the distance from the unknot in the graph whose edges are the crossing changes
-(`GridLink.crossingChangeGraph`), so it takes values in `ℕ∞`. Crossing changes preserve the number
-of components, so a grid link with several components never reaches the unknot, and its unknotting
-number is `⊤`.
+({forward (full := TauCeti.GridLink.crossingChangeGraph)}`GridLink.crossingChangeGraph`), so it
+takes values in {lean}`ℕ∞`. Crossing changes preserve the number of components, so a grid link with
+several components never reaches the unknot, and its unknotting number is {lean}`(⊤ : ℕ∞)`.
 
 This is the unknotting number of the grid-diagram presentation of links. It agrees with the
 classical unknotting number of the presented knot by Cromwell's theorem together with the fact,
 proved in Ozsváth--Stipsicz--Szabó, that a crossing change between two knots is realised by a
-cross-commutation of suitable grid diagrams; neither fact is formalised here. The definition is
-the one in which the inequality `|τ(K)| ≤ u(K)` of grid homology is proved: the crossing change
-maps bound the change of `τ` across a single cross-commutation, and summing along an unknotting
-sequence bounds `τ` by the unknotting number.
+cross-commutation of suitable grid diagrams; neither fact is formalised here. The definition is the
+one in which the inequality $`|\tau(K)| \le u(K)` of grid homology is proved: the crossing change
+maps bound the change of $`\tau` across a single cross-commutation, and summing along an unknotting
+sequence bounds $`\tau` by the unknotting number.
 
 The unknotting numbers of specific torus links are bounded in
-`TauCeti.KnotTheory.Grid.TorusLink.UnknottingNumber`.
+{module -checked}`TauCeti.KnotTheory.Grid.TorusLink.UnknottingNumber`.
 
 ## Main definitions
 
-* `TauCeti.GridLink.IsCrossingChange`: two grid links differ by one crossing change.
-* `TauCeti.GridLink.crossingChangeGraph`: the graph on grid links whose edges are crossing
+* {forward}`TauCeti.GridLink.IsCrossingChange`: two grid links differ by one crossing change.
+* {forward}`TauCeti.GridLink.crossingChangeGraph`: the graph on grid links whose edges are crossing
   changes.
-* `TauCeti.GridLink.unknottingNumber`: the distance from the unknot in that graph.
+* {forward}`TauCeti.GridLink.unknottingNumber`: the distance from the unknot in that graph.
 
 ## Main results
 
-* `TauCeti.GridLink.unknottingNumber_eq_zero_iff`: only the unknot has unknotting number zero.
-* `TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`: a crossing change changes the
+* {forward}`TauCeti.GridLink.unknottingNumber_eq_zero_iff`: only the unknot has unknotting number
+  zero.
+* {forward}`TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`: a crossing change changes the
   unknotting number by at most one.
-* `TauCeti.GridLink.isKnot_of_unknottingNumber_ne_top`: a grid link with finite unknotting number
-  is a knot.
-* `TauCeti.GridDiagram.unknottingNumber_toGridLink_le_swapColumns_add_one`: exchanging two
+* {forward}`TauCeti.GridLink.isKnot_of_unknottingNumber_ne_top`: a grid link with finite unknotting
+  number is a knot.
+* {forward}`TauCeti.GridDiagram.unknottingNumber_toGridLink_le_swapColumns_add_one`: exchanging two
   adjacent interleaving columns changes the unknotting number by at most one.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 6: crossing changes as cross-commutations, the unknotting
-  number, and the bound `|τ(K)| ≤ u(K)`.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 2.1.
+  number, and the bound $`|\tau(K)| \le u(K)`.
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 2.1.
 -/
 
 public section
@@ -117,7 +122,7 @@ theorem crossingChangeGraph_adj {L L' : GridLink} :
   Iff.rfl
 
 /-- The unknotting number of a grid link: the least number of crossing changes turning it into
-the unknot, or `⊤` if no sequence of crossing changes does. -/
+the unknot, or {lean}`(⊤ : ℕ∞)` if no sequence of crossing changes does. -/
 noncomputable def unknottingNumber (L : GridLink) : ℕ∞ :=
   crossingChangeGraph.edist L unknot
 

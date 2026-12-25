@@ -11,18 +11,22 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.Annulus
 public import TauCeti.KnotTheory.Grid.Differential.Square.DoubleTransposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grid differentials square to zero
 
-The square of the unblocked grid differential `∂⁻` of `Unblocked.lean` is a sum over pairs of
-composable rectangles which are empty and cover no `X`-marking. This file completes the
-juxtaposition argument that the sum vanishes in characteristic two. That is the square-zero
-condition a chain complex structure on `GC⁻` needs; the structure itself is not built here.
+The square of the unblocked grid differential $`\partial^-` of
+{module}`TauCeti.KnotTheory.Grid.Unblocked` is a sum over pairs of composable rectangles which are
+empty and cover no $`X`-marking. This file completes the juxtaposition argument that the sum
+vanishes in characteristic two. That is the square-zero condition a chain complex structure on
+$`GC^-` needs; the structure itself is not built here.
 
 The two side-column pairs of such a two-step term are equal, disjoint, or meet in exactly one
 column. Equal pairs mean the second rectangle returns to the source of the first; those terms
-cover a full toroidal annulus, hence an `X`-marking, and vanish over every coefficient ring. The
+cover a full toroidal annulus, hence an $`X`-marking, and vanish over every coefficient ring. The
 other two cases pair the terms off two by two, by a weight-preserving involution without fixed
 points: rectangles with disjoint side columns are applied in the opposite order, and rectangles
 sharing one side column bound an L-shaped hexagon which is cut the other way. Each pairing changes
@@ -32,39 +36,40 @@ function on decompositions whose paired terms cancel, so that a sign assignment 
 coefficient rings of other characteristics.
 
 Specializing carries the square-zero identity to the two blocked theories as well. Setting one
-`V_i` to zero gives the simply blocked map, and specialization intertwines the two differentials.
-Setting every `V_i` to zero — that is, taking constant terms — gives the fully blocked
-differential `TauCeti.GridDiagram.fullyBlockedDifferential`, whose rectangles must avoid the
-`O`-markings as well:
-`GridDiagram.fullyBlockedRectangleCount_eq_constantCoeff` identifies its matrix coefficients with
-the constant terms of `∂⁻` over `ZMod 2`.
+$`V_i` to zero gives the simply blocked map, and specialization intertwines the two differentials.
+Setting every $`V_i` to zero — that is, taking constant terms — gives the fully blocked differential
+{name}`TauCeti.GridDiagram.fullyBlockedDifferential`, whose rectangles must avoid the $`O`-markings
+as well:
+{name (full := TauCeti.GridDiagram.fullyBlockedRectangleCount_eq_constantCoeff)}`GridDiagram.fullyBlockedRectangleCount_eq_constantCoeff`
+identifies its matrix coefficients with the constant terms of $`\partial^-` over {lean}`ZMod 2`.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.sum_eq_zero_of_pairing`: the pairing itself, for any
+* {forward}`TauCeti.GridRectangleDecomposition.sum_eq_zero_of_pairing`: the pairing itself, for any
   family of decompositions into empty rectangles closed under both pairings and any function on
   decompositions whose paired terms cancel, over any coefficients.
-* `TauCeti.GridDiagram.sum_unblockedDecompositions_eq_zero`: the pairing for the decompositions
-  counted by the square of `∂⁻`.
-* `TauCeti.GridDiagram.unblockedDecompositionWeight_recut`: recutting a decomposition preserves
-  its weight.
-* `TauCeti.GridDiagram.sum_unblockedCoefficient_mul_unblockedCoefficient_eq_zero`: every matrix
-  entry of the square of `∂⁻` vanishes.
-* `TauCeti.GridDiagram.unblockedDifferential_comp_self_eq_zero`: `∂⁻ ∘ ∂⁻ = 0`.
-* `TauCeti.GridDiagram.simplyBlockedDifferential_comp_self_eq_zero`: the same for the
-  specialization at `V_i = 0`.
-* `TauCeti.GridDiagram.restrictScalars_unblockedDifferential_comp_self_eq_zero` and
-  `TauCeti.GridDiagram.restrictScalars_simplyBlockedDifferential_comp_self_eq_zero`: the same for
-  both maps viewed as linear maps over the ground semiring.
-* `TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_zero`,
-  `TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero`: the same for the fully blocked
-  differential, the specialization at every `V_i = 0`.
-* `TauCeti.GridDiagram.unblockedDifferential_eq_zero_of_eq_X_smul`: if `∂⁻ c = V_i a`, then `a`
-  is a cycle.
+* {forward}`TauCeti.GridDiagram.sum_unblockedDecompositions_eq_zero`: the pairing for the
+  decompositions counted by the square of $`\partial^-`.
+* {forward}`TauCeti.GridDiagram.unblockedDecompositionWeight_recut`: recutting a decomposition
+  preserves its weight.
+* {forward}`TauCeti.GridDiagram.sum_unblockedCoefficient_mul_unblockedCoefficient_eq_zero`: every
+  matrix entry of the square of $`\partial^-` vanishes.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_comp_self_eq_zero`:
+  $`\partial^- \circ \partial^- = 0`.
+* {forward}`TauCeti.GridDiagram.simplyBlockedDifferential_comp_self_eq_zero`: the same for the
+  specialization at $`V_i = 0`.
+* {forward}`TauCeti.GridDiagram.restrictScalars_unblockedDifferential_comp_self_eq_zero` and
+  {forward}`TauCeti.GridDiagram.restrictScalars_simplyBlockedDifferential_comp_self_eq_zero`: the
+  same for both maps viewed as linear maps over the ground semiring.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_zero`,
+  {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero`: the same for the fully
+  blocked differential, the specialization at every $`V_i = 0`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_eq_zero_of_eq_X_smul`: if
+  $`\partial^-(c) = V_i a`, then $`a` is a cycle.
 
 ## References
 
-The juxtaposition proof follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The juxtaposition proof follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 public section
@@ -75,13 +80,14 @@ namespace GridRectangleDecomposition
 
 variable {n : ℕ}
 
-/-- **The juxtaposition pairing.** Let `S` be a finite family of two-step decompositions from `x`
-to a different state `z` into two empty rectangles, closed under reordering two rectangles with
-disjoint side columns and under recutting two rectangles that share one side column. A function on
-decompositions sums to zero over `S` when each term cancels its partner under both pairings.
+/-- *The juxtaposition pairing.* Let {lean}`S` be a finite family of two-step decompositions from
+{lean}`x` to a different state {lean}`z` into two empty rectangles, closed under reordering two
+rectangles with disjoint side columns and under recutting two rectangles that share one side column.
+A function on decompositions sums to zero over {lean}`S` when each term cancels its partner under
+both pairings.
 
-Over `𝔽₂` the partners carry equal weights; over a general coefficient ring a sign assignment makes
-them carry opposite signs. -/
+Over $`\mathbb{F}_2` the partners carry equal weights; over a general coefficient ring a sign
+assignment makes them carry opposite signs. -/
 theorem sum_eq_zero_of_pairing {M : Type*} [AddCommMonoid M] {x z : GridState n} (hzx : z ≠ x)
     {S : Finset (GridRectangleDecomposition x z)}
     (hempty : ∀ D ∈ S, D.first.IsEmpty ∧ D.second.IsEmpty)
@@ -120,10 +126,11 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The juxtaposition pairing for the square of `∂⁻`: a function on the two-step decompositions
-counted by the square of `∂⁻` sums to zero over the decompositions from `x` to a different state
-`z`, provided each term cancels its partner under both pairings, reordering two rectangles with
-disjoint side columns and recutting two rectangles that share one side column. -/
+/-- The juxtaposition pairing for the square of $`\partial^-`: a function on the two-step
+decompositions counted by the square of $`\partial^-` sums to zero over the decompositions from
+{lean}`x` to a different state {lean}`z`, provided each term cancels its partner under both
+pairings, reordering two rectangles with disjoint side columns and recutting two rectangles that
+share one side column. -/
 theorem sum_unblockedDecompositions_eq_zero {M : Type*} [AddCommMonoid M] {x z : GridState n}
     (hzx : z ≠ x) (f : GridRectangleDecomposition x z → M)
     (hcommute : ∀ D ∈ G.unblockedDecompositions x z, ∀ h : D.HasDisjointSides,
@@ -199,7 +206,7 @@ theorem unblockedDifferential_comp_self_eq_zero :
     LinearMap.zero_apply]
   exact G.unblockedDifferential_sq_single_eq_zero R x
 
-/-- If `∂⁻ c = V_i a`, then `a` is a cycle, since `V_i` acts injectively. -/
+/-- If $`\partial^-(c) = V_i a`, then {lean}`a` is a cycle, since $`V_i` acts injectively. -/
 theorem unblockedDifferential_eq_zero_of_eq_X_smul {i : Fin n} {c a : GridChainMinus R n}
     (hc : G.unblockedDifferential R c = (MvPolynomial.X i : MvPolynomial (Fin n) R) • a) :
     G.unblockedDifferential R a = 0 :=
@@ -210,7 +217,7 @@ theorem unblockedDifferential_eq_zero_of_eq_X_smul {i : Fin n} {c a : GridChainM
     (X_smul_gridChainMinus_injective R i) hc
 
 /-- The simply blocked grid map squares to zero in characteristic two: it is the specialization
-of `∂⁻` at `V_i = 0`, and specialization intertwines the two maps. -/
+of $`\partial^-` at $`V_i = 0`, and specialization intertwines the two maps. -/
 theorem simplyBlockedDifferential_comp_self_eq_zero (i : Fin n) :
     G.simplyBlockedDifferential R i ∘ₗ G.simplyBlockedDifferential R i =
       (0 : GridChainHat R n i →ₗ[MvPolynomial {c : Fin n // c ≠ i} R] GridChainHat R n i) := by
@@ -240,9 +247,9 @@ theorem restrictScalars_simplyBlockedDifferential_comp_self_eq_zero (i : Fin n) 
 
 /-- Every fully blocked two-step decomposition count is even.
 
-The fully blocked matrix coefficients are the constant terms of the unblocked ones over `ZMod 2`,
-and taking constant terms is a ring homomorphism, so this entry of the fully blocked square is the
-constant term of the corresponding entry of `∂⁻ ∘ ∂⁻`. -/
+The fully blocked matrix coefficients are the constant terms of the unblocked ones over
+{lean}`ZMod 2`, and taking constant terms is a ring homomorphism, so this entry of the fully blocked
+square is the constant term of the corresponding entry of $`\partial^- \circ \partial^-`. -/
 theorem fullyBlockedDecompositionCount_eq_zero (x z : GridState n) :
     G.fullyBlockedDecompositionCount x z = 0 := by
   have hterm : ∀ y : GridState n,
@@ -255,8 +262,8 @@ theorem fullyBlockedDecompositionCount_eq_zero (x z : GridState n) :
   rw [G.fullyBlockedDecompositionCount_eq_sum x z, Finset.sum_congr rfl fun y _ => hterm y,
     ← map_sum, G.sum_unblockedCoefficient_mul_unblockedCoefficient_eq_zero (ZMod 2) x z, map_zero]
 
-/-- The fully blocked grid differential `TauCeti.GridDiagram.fullyBlockedDifferential` squares to
-zero. -/
+/-- The fully blocked grid differential {name}`TauCeti.GridDiagram.fullyBlockedDifferential` squares
+to zero. -/
 theorem fullyBlockedDifferential_comp_self_eq_zero :
     G.fullyBlockedDifferential.comp G.fullyBlockedDifferential = 0 :=
   G.fullyBlockedDifferential_comp_self_eq_zero_iff_decompositionCount.mpr

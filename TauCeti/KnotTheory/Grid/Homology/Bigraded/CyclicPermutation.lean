@@ -10,12 +10,15 @@ public import TauCeti.KnotTheory.Grid.Grading.Unblocked.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Collapsed
 public import TauCeti.KnotTheory.Grid.Homology.CyclicPermutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic permutations preserve bigraded unblocked grid homology
 
-The specified cyclic-row and cyclic-column equivalences on `GH⁻` identify each
-`(O-Maslov, Alexander)` homogeneous piece, not just its Alexander degree. The column map
+The specified cyclic-row and cyclic-column equivalences on $`GH^-` identify each
+($`O`-Maslov, Alexander) homogeneous piece, not just its Alexander degree. The column map
 renames the polynomial variables, while both maps are linear over the ground ring. Restricting
 these maps gives ground-ring linear equivalences of the homogeneous pieces, with forward and
 inverse computation rules inherited from the original homology equivalences.
@@ -26,16 +29,18 @@ of components ensures integral Alexander degrees. No knot hypothesis or field as
 needed.
 
 For a diagram with any number of components the two equivalences also identify each homogeneous
-piece of the (`O`-Maslov, collapsed Alexander) bigrading of `GH⁻`
-(`TauCeti.GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv_mem_collapsedBigradedPiece_iff`,
-`TauCeti.GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv_mem_collapsedBigradedPiece_iff`);
+piece of the ($`O`-Maslov, collapsed Alexander) bigrading of $`GH^-`
+({forward}`TauCeti.GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv_mem_collapsedBigradedPiece_iff`,
+{forward}`TauCeti.GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv_mem_collapsedBigradedPiece_iff`);
 for an odd number of components the knot-normalized statements are derived from these.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3, 4.6 and Chapter 5.
-The underlying equivalences are `GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv` and
-`GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3, 4.6 and Chapter 5. The
+underlying equivalences are
+{name (full := TauCeti.GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv)}`GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv`
+and
+{name (full := TauCeti.GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv)}`GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv`.
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace TauCeti.GridDiagram
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommRing R] [CharP R 2]
 
 /-- The specified row-move homology equivalence identifies every homogeneous piece of the
-(`O`-Maslov, collapsed Alexander) bigrading. -/
+({name}`O`-Maslov, collapsed Alexander) bigrading. -/
 @[simp]
 theorem unblockedHomologyRelabelRowsFinRotateEquiv_mem_collapsedBigradedPiece_iff
     {g : ℤ × ℤ} {y : G.unblockedHomology R} :
@@ -62,7 +67,7 @@ theorem unblockedHomologyRelabelRowsFinRotateEquiv_mem_collapsedBigradedPiece_if
     (fun _ _ => G.relabelRowsEquiv_mem_collapsedBigradedChainMinusPiece_iff R)
 
 /-- The specified column-move homology equivalence identifies every homogeneous piece of the
-(`O`-Maslov, collapsed Alexander) bigrading. -/
+({name}`O`-Maslov, collapsed Alexander) bigrading. -/
 @[simp]
 theorem unblockedHomologyRelabelColumnsFinRotateEquiv_mem_collapsedBigradedPiece_iff
     {g : ℤ × ℤ} {y : G.unblockedHomology R} :
@@ -117,7 +122,7 @@ theorem unblockedHomologyRelabelColumnsFinRotateEquiv_mem_bigradedPiece_iff
   simp only [GridDiagram.componentCount_relabelColumns]
   exact G.val.unblockedHomologyRelabelColumnsFinRotateEquiv_mem_collapsedBigradedPiece_iff R
 
-/-- Cyclic row permutation gives a specified linear equivalence in each bidegree of `GH⁻`. -/
+/-- Cyclic row permutation gives a specified linear equivalence in each bidegree of $`GH^-`. -/
 noncomputable def bigradedUnblockedHomologyRelabelRowsFinRotateEquiv (g : ℤ × ℤ) :
     G.bigradedUnblockedHomologyPiece R g ≃ₗ[R]
       bigradedUnblockedHomologyPiece Gᵣ R g where
@@ -145,7 +150,7 @@ theorem coe_bigradedUnblockedHomologyRelabelRowsFinRotateEquiv_symm (g : ℤ × 
         (G.val.unblockedHomologyRelabelRowsFinRotateEquiv R).symm y := (rfl)
 
 /-- Cyclic column permutation gives a specified ground-ring equivalence in each bidegree.
-The underlying map still renames the polynomial variables by `finRotate n`. -/
+The underlying map still renames the polynomial variables by {lean}`finRotate n`. -/
 noncomputable def bigradedUnblockedHomologyRelabelColumnsFinRotateEquiv (g : ℤ × ℤ) :
     G.bigradedUnblockedHomologyPiece R g ≃ₗ[R]
       bigradedUnblockedHomologyPiece Gc R g where

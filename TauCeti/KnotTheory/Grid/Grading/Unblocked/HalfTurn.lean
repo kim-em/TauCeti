@@ -8,27 +8,33 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.HalfTurn
 public import TauCeti.KnotTheory.Grid.Grading.HalfTurn
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-turn preserves the bigrading of the unblocked grid complex
 
-The half-turn of the torus carries a grid diagram `G` to `G.rotate` and its grid states to their
-images under `GridState.halfTurn`; on unblocked chains it also reverses the indices of the
-coefficient variables (`GridChain.halfTurnRenameEquiv`, in `Differential/HalfTurn.lean`). It
-preserves the `O`-Maslov grading and the collapsed Alexander grading of grid states, so on chains
-it preserves the (`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of
-components. For an odd number of components the knot-normalized bigrading is a shift of it, so
-the half-turn preserves that bigrading too. These chain-level statements work over commutative
-semirings. `Homology/HalfTurn.lean` descends the odd-component statement to `GH⁻`; the collapsed
-one is used at chain level, by
-`TauCeti.GridDiagram.stabilizeXSuccChainMap_mem_collapsedBigradedChainMinusPiece`.
+The half-turn of the torus carries a grid diagram $`G` to {name}`TauCeti.GridDiagram.rotate` of $`G`
+and its grid states to their images under
+{name (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn`; on unblocked chains it also
+reverses the indices of the coefficient variables
+({name (full := TauCeti.GridChain.halfTurnRenameEquiv)}`GridChain.halfTurnRenameEquiv`, in
+{module}`TauCeti.KnotTheory.Grid.Differential.HalfTurn`). It preserves the $`O`-Maslov grading and
+the collapsed Alexander grading of grid states, so on chains it preserves the ($`O`-Maslov,
+collapsed Alexander) bigrading of a diagram with any number of components. For an odd number of
+components the knot-normalized bigrading is a shift of it, so the half-turn preserves that bigrading
+too. These chain-level statements work over commutative semirings.
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.HalfTurn` descends the odd-component statement to
+$`GH^-`; the collapsed one is used at chain level, by
+{name (scope := "TauCeti.KnotTheory.Grid.Stabilization.NorthEast.Grading")}`TauCeti.GridDiagram.stabilizeXSuccChainMap_mem_collapsedBigradedChainMinusPiece`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.halfTurnRenameEquiv_mem_collapsedBigradedChainMinusPiece`: the half-turn
-  preserves the (`O`-Maslov, collapsed Alexander) bigrading of unblocked chains.
-* `TauCeti.OddComponentGridDiagram.halfTurnRenameEquiv_mem_bigradedChainMinusPiece`: for an odd
-  number of components it preserves the `O`-Maslov--Alexander bigrading of unblocked chains.
+* {forward}`TauCeti.GridDiagram.halfTurnRenameEquiv_mem_collapsedBigradedChainMinusPiece`: the
+  half-turn preserves the ($`O`-Maslov, collapsed Alexander) bigrading of unblocked chains.
+* {forward}`TauCeti.OddComponentGridDiagram.halfTurnRenameEquiv_mem_bigradedChainMinusPiece`: for an
+  odd number of components it preserves the $`O`-Maslov--Alexander bigrading of unblocked chains.
 
 ## References
 
@@ -45,8 +51,8 @@ namespace TauCeti
 namespace GridDiagram
 
 /-- The half-turn, including reversal of coefficient-variable indices, preserves the
-(`O`-Maslov, collapsed Alexander) bigrading of unblocked chains, for a diagram with any number of
-components. -/
+({name}`O`-Maslov, collapsed Alexander) bigrading of unblocked chains, for a diagram with any number
+of components. -/
 theorem halfTurnRenameEquiv_mem_collapsedBigradedChainMinusPiece {n : ℕ} (G : GridDiagram n)
     (R : Type*) [CommSemiring R] {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.collapsedBigradedChainMinusPiece R g) :
@@ -75,7 +81,7 @@ namespace OddComponentGridDiagram
 variable {n : ℕ} (G : OddComponentGridDiagram n) (R : Type*) [CommSemiring R]
 
 /-- The half-turn, including reversal of coefficient-variable indices, preserves the full
-`O`-Maslov--Alexander bigrading of unblocked chains. -/
+$`O`-Maslov--Alexander bigrading of unblocked chains. -/
 theorem halfTurnRenameEquiv_mem_bigradedChainMinusPiece {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     GridChain.halfTurnRenameEquiv R c ∈ G.rotate.bigradedChainMinusPiece R g := by

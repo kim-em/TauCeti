@@ -9,44 +9,51 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.OverlapOrder
 public import TauCeti.KnotTheory.Grid.Differential.Square.Repartition
 public import TauCeti.KnotTheory.Grid.Rectangle.Juxtaposition
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recutting a two-step grid rectangle decomposition sharing its terminal side column
 
-A nondiagonal term in the square of the unblocked grid differential `∂⁻` is a pair of composable
-empty rectangles whose two pairs of side columns are either disjoint or share exactly one column.
-In the second case the two rectangles meet at a corner and their union is an L-shaped hexagon,
-which can be cut into two rectangles in exactly one other way. This file builds that alternate cut
-in the orientation where the two rectangles share their *terminal* side column, the mirror of the
-initial-side orientation built in `TauCeti.KnotTheory.Grid.Differential.Square.Recut.Initial`.
+A nondiagonal term in the square of the unblocked grid differential $`\partial^-` is a pair of
+composable empty rectangles whose two pairs of side columns are either disjoint or share exactly one
+column. In the second case the two rectangles meet at a corner and their union is an L-shaped
+hexagon, which can be cut into two rectangles in exactly one other way. This file builds that
+alternate cut in the orientation where the two rectangles share their _terminal_ side column, the
+mirror of the initial-side orientation built in
+{module -checked}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Initial`.
 
-The two orientations are genuinely different configurations rather than one another's image under
-a symmetry of the situation. Reversing a rectangle (to the one from `y` to `x`) does exchange its
+The two orientations are genuinely different configurations rather than one another's image under a
+symmetry of the situation. Reversing a rectangle (to the one from $`y` to $`x`) does exchange its
 two side columns, but it spans the complementary arc of columns and hence does not preserve
-emptiness; and the diagonal reflection `GridRectangleDecomposition.transpose` exchanges side
-columns with corner rows, so it carries a common terminal side column to a coincidence of corner
-rows rather than to a common initial side column. Both cuts are therefore proved directly, from
-the same geometric inputs: the cyclic order forced by emptiness
-(`cyclicOrder_of_isEmpty_of_right_eq_right`) and the finite-domain repartition identities for the
-covered squares (`GridRectangle.coveredSquares_union_eq_of_mem_cIoo_common_right` and its
-complementary form). Emptiness of the new rectangles is not part of those identities: it is proved
-here, and it is where emptiness of *both* old rectangles is used, one for the columns below the
-cut and one for the columns above it.
+emptiness; and the diagonal reflection
+{name (full := TauCeti.GridRectangleDecomposition.transpose)}`GridRectangleDecomposition.transpose`
+exchanges side columns with corner rows, so it carries a common terminal side column to a
+coincidence of corner rows rather than to a common initial side column. Both cuts are therefore
+proved directly, from the same geometric inputs: the cyclic order forced by emptiness
+({name (full := TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_right_eq_right)}`cyclicOrder_of_isEmpty_of_right_eq_right`)
+and the finite-domain repartition identities for the covered squares
+({name (full := TauCeti.GridRectangle.coveredSquares_union_eq_of_mem_cIoo_common_right)}`GridRectangle.coveredSquares_union_eq_of_mem_cIoo_common_right`
+and its complementary form). Emptiness of the new rectangles is not part of those identities: it is
+proved here, and it is where emptiness of _both_ old rectangles is used, one for the columns below
+the cut and one for the columns above it.
 
-The relation between the two cuts is packaged as `GridRectangleDecomposition.IsRepartition`: the
-rectangles of each cut cover disjoint sets of squares, and the two unions agree. The geometric
-construction separately proves that the two cuts have different intermediate states, and records
-the intermediate state and the side columns of the new cut.
+The relation between the two cuts is packaged as
+{name (full := TauCeti.GridRectangleDecomposition.IsRepartition)}`GridRectangleDecomposition.IsRepartition`:
+the rectangles of each cut cover disjoint sets of squares, and the two unions agree. The geometric
+construction separately proves that the two cuts have different intermediate states, and records the
+intermediate state and the side columns of the new cut.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_right_eq_right`: two
-  composable empty rectangles sharing their terminal side column admit a recut by two empty
+* {forward}`TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_right_eq_right`:
+  two composable empty rectangles sharing their terminal side column admit a recut by two empty
   rectangles, whose intermediate state and side columns are computed.
 
 ## References
 
-The recut follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.6.
+The recut follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.6.
 -/
 
 public section
@@ -112,8 +119,8 @@ private theorem forall_notMem_cIoo_second_of_right_eq_right (D : GridRectangleDe
 /-- If a column belongs to both old column spans, the emptiness of the old rectangles excludes
 its grid-state point from the open arc between the two extreme corner rows.
 
-Here the two old rectangles are stacked along the row `x a`: the lower one spans the columns from
-`d` to `b`, the upper one the columns from `a` to `b`. -/
+Here the two old rectangles are stacked along the row {lean}`x a`: the lower one spans the columns
+from {lean}`d` to {lean}`b`, the upper one the columns from {lean}`a` to {lean}`b`. -/
 private theorem notMem_cIoo_of_mem_cIoo_of_mem_cIoo_common_right {a b d c : Fin n}
     (hrow : x a ∈ Grid.cIoo (x d) (x b))
     (hfirst : ∀ c ∈ Grid.cIoo a b, x c ∉ Grid.cIoo (x a) (x b))
@@ -136,8 +143,8 @@ private theorem notMem_cIoo_of_mem_cIoo_of_mem_cIoo_common_right {a b d c : Fin 
 /-- The recut in the configuration where the initial side of the first rectangle lies strictly
 inside the column span of the second one.
 
-The two rectangles `{a, b} × {x a, x b}` and `{d, b} × {x d, x a}` are cut apart along the column
-line `a` instead of the row line `x a`. -/
+The two rectangles $`\{a, b\} \times \{x(a), x(b)\}` and $`\{d, b\} \times \{x(d), x(a)\}` are cut
+apart along the column line {lean}`a` instead of the row line {lean}`x a`. -/
 private theorem exists_isRepartition_col_cut_common_right {a b d : Fin n}
     (hab : a ≠ b) (hda : d ≠ a) (hdb : d ≠ b)
     (hz : z = (x.swapColumns a b).swapColumns d b)
@@ -183,8 +190,8 @@ private theorem exists_isRepartition_col_cut_common_right {a b d : Fin n}
 /-- The recut in the configuration where the initial side of the second rectangle lies strictly
 inside the column span of the first one.
 
-The two rectangles `{a, b} × {x a, x b}` and `{d, b} × {x d, x a}` are cut apart along the column
-line `d` instead of the row line `x a`. -/
+The two rectangles $`\{a, b\} \times \{x(a), x(b)\}` and $`\{d, b\} \times \{x(d), x(a)\}` are cut
+apart along the column line {lean}`d` instead of the row line {lean}`x a`. -/
 private theorem exists_isRepartition_complementary_col_cut_common_right {a b d : Fin n}
     (hab : a ≠ b) (hda : d ≠ a) (hdb : d ≠ b)
     (hz : z = (x.swapColumns a b).swapColumns d b)
@@ -325,7 +332,7 @@ private theorem exists_isRepartition_of_right_eq_right_of_mem_cIoo_right
 /-! ### The recut of a decomposition sharing its terminal side column -/
 
 /-- Two composable empty rectangles that share their terminal side column and no other side admit
-a *recut*: the L-shaped union of their domains has a second decomposition into two empty
+a _recut_: the L-shaped union of their domains has a second decomposition into two empty
 rectangles, through a different intermediate grid state.
 
 The two cyclic orders of the three side columns give the two shapes of the new cut, and in each

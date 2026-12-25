@@ -8,48 +8,55 @@ module
 public import TauCeti.Algebra.Bigraded.Stabilization
 public import TauCeti.KnotTheory.Grid.Homology.FullyBlocked.Bigraded
 public import TauCeti.KnotTheory.Grid.Stabilization.FullyBlocked.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigraded fully blocked stabilization factor
 
-Let `G'` be the stabilization of a grid diagram `G` with an odd number of components that splits
-the `X`-marking of column `s`. The fully blocked stabilization comparison
-`TauCeti.GridDiagram.fullyBlockedHomologyStabilizeXEquivProd` identifies `GH~(G')` with two
-copies of `GH~(G)`. Its first component, the center part, raises the bidegree by `(1, 1)`, and its
-second component, the reduced off-center homotopy, preserves the bidegree. Hence it commutes with
-the homogeneous projections of fully blocked homology and restricts, in every bidegree `g`, to an
-equivalence
+Let $`G'` be the stabilization of a grid diagram $`G` with an odd number of components that splits
+the $`X`-marking of column $`s`. The fully blocked stabilization comparison
+{name}`TauCeti.GridDiagram.fullyBlockedHomologyStabilizeXEquivProd` identifies
+$`\widetilde{\operatorname{GH}}(G')` with two copies of $`\widetilde{\operatorname{GH}}(G)`. Its
+first component, the center part, raises the bidegree by $`(1, 1)`, and its second component, the
+reduced off-center homotopy, preserves the bidegree. Hence it commutes with the homogeneous
+projections of fully blocked homology and restricts, in every bidegree $`g`, to an equivalence
 
-`GH~(G')_g ≃ GH~(G)_{g + (1, 1)} × GH~(G)_g`.
+$`\widetilde{\operatorname{GH}}(G')_g \simeq \widetilde{\operatorname{GH}}(G)_{g + (1, 1)} \times \widetilde{\operatorname{GH}}(G)_g`.
 
-So `GH~(G') ≅ GH~(G) ⊗ W` as bigraded vector spaces, with `W` the two-dimensional space with
-generators in bidegrees `(0, 0)` and `(-1, -1)`: the Poincaré series of fully blocked homology is
-multiplied by `TauCeti.Bigraded.W`. Its class modulo `⊗ W`-stabilization is therefore unchanged by
-this stabilization. The worked `3 × 3` unknot example, with series `W ^ 2`, is in
-`TauCeti.KnotTheory.Grid.SmallGrid.Stabilization`.
+So $`\widetilde{\operatorname{GH}}(G') \cong \widetilde{\operatorname{GH}}(G) \otimes W` as bigraded
+vector spaces, with $`W` the two-dimensional space with generators in bidegrees $`(0, 0)` and
+$`(-1, -1)`: the Poincaré series of fully blocked homology is multiplied by
+{name}`TauCeti.Bigraded.W`. Its class modulo $`\otimes W`-stabilization is therefore unchanged by
+this stabilization. The worked $`3 \times 3` unknot example, with series $`W^2`, is in
+{module -checked}`TauCeti.KnotTheory.Grid.SmallGrid.Stabilization`.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.fullyBlockedStabilizeXHomologyPieceEquiv`: the equivalence
-  `GH~(G')_g ≃ GH~(G)_{g + (1, 1)} × GH~(G)_g`.
+* {forward}`TauCeti.OddComponentGridDiagram.fullyBlockedStabilizeXHomologyPieceEquiv`: the
+  equivalence
+  $`\widetilde{\operatorname{GH}}(G')_g \simeq \widetilde{\operatorname{GH}}(G)_{g + (1, 1)} \times \widetilde{\operatorname{GH}}(G)_g`.
 
 ## Main results
 
-* `fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection`:
-  the stabilization comparison intertwines the homogeneous projections, with the shift `(1, 1)` on
+* {forward (full := TauCeti.OddComponentGridDiagram.fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection)}`fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection`:
+  the stabilization comparison intertwines the homogeneous projections, with the shift $`(1, 1)` on
   the center component.
-* `TauCeti.OddComponentGridDiagram.finrank_bigradedFullyBlockedHomologyPiece_stabilizeX`: the
-  dimension of a piece of `GH~(G')` is the sum of the dimensions of two pieces of `GH~(G)`.
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`:
-  stabilization multiplies the Poincaré series by `W`.
-* `OddComponentGridDiagram.isStablyEquiv_bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`:
+* {forward}`TauCeti.OddComponentGridDiagram.finrank_bigradedFullyBlockedHomologyPiece_stabilizeX`:
+  the dimension of a piece of $`\widetilde{\operatorname{GH}}(G')` is the sum of the dimensions of
+  two pieces of $`\widetilde{\operatorname{GH}}(G)`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`:
+  stabilization multiplies the Poincaré series by $`W`.
+* {forward (full := TauCeti.OddComponentGridDiagram.isStablyEquiv_bigradedFullyBlockedHomologyPoincareSeries_stabilizeX)}`OddComponentGridDiagram.isStablyEquiv_bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`:
   the stable class of the Poincaré series is unchanged by stabilization.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2, for the bigraded
-  identification `GH~(G') ≅ GH~(G) ⊗ W`.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2.
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, for the bigraded
+  identification
+  $`\widetilde{\operatorname{GH}}(G') \cong \widetilde{\operatorname{GH}}(G) \otimes W`.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2.
 -/
 
 public section
@@ -61,7 +68,7 @@ variable {n : ℕ} (G : OddComponentGridDiagram n) (s : Fin n)
 local notation "F" => ZMod 2
 
 /-- The stabilization comparison intertwines the homogeneous projections of fully blocked
-homology: the center component shifts the bidegree by `(1, 1)` and the off-center component
+homology: the center component shifts the bidegree by $`(1, 1)` and the off-center component
 preserves it. -/
 theorem fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection (g : ℤ × ℤ)
     (y : (G.stabilizeX s).val.fullyBlockedHomology) :
@@ -89,8 +96,8 @@ theorem fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProj
         ((G.snd_fullyBlockedStabilizeXMap_bigradedChainInclusion s g z).trans ?_)
       simp only [G.val.coe_snd_fullyBlockedStabilizeXCycles s z]
 
-/-- The center component of the stabilization comparison sends the bidegree-`g` piece into the
-bidegree-`(g + (1, 1))` piece. -/
+/-- The center component of the stabilization comparison sends the bidegree-{lean}`g` piece into the
+bidegree-$`(g + (1, 1))` piece. -/
 theorem fst_fullyBlockedHomologyStabilizeXEquivProd_mem {g : ℤ × ℤ}
     {y : (G.stabilizeX s).val.fullyBlockedHomology}
     (hy : y ∈ (G.stabilizeX s).bigradedFullyBlockedHomologyPiece g) :
@@ -100,7 +107,7 @@ theorem fst_fullyBlockedHomologyStabilizeXEquivProd_mem {g : ℤ × ℤ}
     fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection]
   exact G.bigradedFullyBlockedHomologyProjection_mem _ _
 
-/-- The off-center component of the stabilization comparison preserves the bidegree-`g`
+/-- The off-center component of the stabilization comparison preserves the bidegree-{lean}`g`
 piece. -/
 theorem snd_fullyBlockedHomologyStabilizeXEquivProd_mem {g : ℤ × ℤ}
     {y : (G.stabilizeX s).val.fullyBlockedHomology}
@@ -111,7 +118,7 @@ theorem snd_fullyBlockedHomologyStabilizeXEquivProd_mem {g : ℤ × ℤ}
     fullyBlockedHomologyStabilizeXEquivProd_bigradedFullyBlockedHomologyProjection]
   exact G.bigradedFullyBlockedHomologyProjection_mem _ _
 
-/-- The restriction of the stabilization comparison to the bidegree-`g` piece. -/
+/-- The restriction of the stabilization comparison to the bidegree-{lean}`g` piece. -/
 private noncomputable def fullyBlockedStabilizeXHomologyPieceMap (g : ℤ × ℤ) :
     (G.stabilizeX s).bigradedFullyBlockedHomologyPiece g →ₗ[F]
       G.bigradedFullyBlockedHomologyPiece (g + (1, 1)) × G.bigradedFullyBlockedHomologyPiece g :=
@@ -138,10 +145,10 @@ private theorem fullyBlockedStabilizeXHomologyPieceMap_bijective (g : ℤ × ℤ
       (mem_bigradedFullyBlockedHomologyPiece_iff G).mp v.property] at h
     exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
 
-/-- **The bigraded stabilization factor.** The fully blocked stabilization comparison identifies
-the bidegree-`g` piece of the homology of the stabilized diagram with the product of the pieces of
-bidegrees `g + (1, 1)` and `g` of the homology of the original diagram. These are the two summands
-of `GH~(G) ⊗ W` in bidegree `g`. -/
+/-- *The bigraded stabilization factor.* The fully blocked stabilization comparison identifies the
+bidegree-{lean}`g` piece of the homology of the stabilized diagram with the product of the pieces of
+bidegrees $`g + (1, 1)` and {lean}`g` of the homology of the original diagram. These are the two
+summands of $`\widetilde{\operatorname{GH}}(G) \otimes W` in bidegree {lean}`g`. -/
 noncomputable def fullyBlockedStabilizeXHomologyPieceEquiv (g : ℤ × ℤ) :
     (G.stabilizeX s).bigradedFullyBlockedHomologyPiece g ≃ₗ[F]
       G.bigradedFullyBlockedHomologyPiece (g + (1, 1)) × G.bigradedFullyBlockedHomologyPiece g :=
@@ -168,7 +175,7 @@ theorem coe_snd_fullyBlockedStabilizeXHomologyPieceEquiv_apply (g : ℤ × ℤ)
   (rfl)
 
 /-- The dimension of a homogeneous piece of the fully blocked homology of the stabilized diagram
-is the sum of the dimensions of the pieces of bidegrees `g + (1, 1)` and `g` of the original
+is the sum of the dimensions of the pieces of bidegrees $`g + (1, 1)` and {lean}`g` of the original
 homology. -/
 theorem finrank_bigradedFullyBlockedHomologyPiece_stabilizeX (g : ℤ × ℤ) :
     Module.finrank F ((G.stabilizeX s).bigradedFullyBlockedHomologyPiece g) =
@@ -176,9 +183,9 @@ theorem finrank_bigradedFullyBlockedHomologyPiece_stabilizeX (g : ℤ × ℤ) :
         Module.finrank F (G.bigradedFullyBlockedHomologyPiece g) := by
   rw [(G.fullyBlockedStabilizeXHomologyPieceEquiv s g).finrank_eq, Module.finrank_prod]
 
-/-- **Stabilization multiplies the Poincaré series by `W`.** The Poincaré series of the fully
-blocked homology of the stabilization splitting an `X`-marking is that of the original diagram
-times the series `W` of the stabilization factor. -/
+/-- *Stabilization multiplies the Poincaré series by $`W`.* The Poincaré series of the fully
+blocked homology of the stabilization splitting an $`X`-marking is that of the original diagram
+times the series $`W` of the stabilization factor. -/
 theorem bigradedFullyBlockedHomologyPoincareSeries_stabilizeX :
     (G.stabilizeX s).bigradedFullyBlockedHomologyPoincareSeries =
       G.bigradedFullyBlockedHomologyPoincareSeries * Bigraded.W := by
@@ -188,8 +195,8 @@ theorem bigradedFullyBlockedHomologyPoincareSeries_stabilizeX :
     coeff_bigradedFullyBlockedHomologyPoincareSeries,
     finrank_bigradedFullyBlockedHomologyPiece_stabilizeX, add_comm]
 
-/-- The class of the Poincaré series of fully blocked homology modulo `⊗ W`-stabilization is
-unchanged by the stabilization splitting an `X`-marking. -/
+/-- The class of the Poincaré series of fully blocked homology modulo $`\otimes W`-stabilization is
+unchanged by the stabilization splitting an $`X`-marking. -/
 theorem isStablyEquiv_bigradedFullyBlockedHomologyPoincareSeries_stabilizeX :
     Bigraded.IsStablyEquiv (G.stabilizeX s).bigradedFullyBlockedHomologyPoincareSeries
       G.bigradedFullyBlockedHomologyPoincareSeries := by

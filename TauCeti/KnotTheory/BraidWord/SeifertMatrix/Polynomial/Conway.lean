@@ -11,6 +11,9 @@ public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.BraidRelation
 public import TauCeti.KnotTheory.SeifertMatrix.Polynomial.Conway
 
 import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Conway
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conway polynomial from a braid word
@@ -22,27 +25,27 @@ use the matrix's Conway polynomial only when every level carries a letter, and z
 The former condition says that the chain of Seifert discs is connected; in the latter case
 the closure is split.
 
-`TauCeti.BraidWord.conwayPolynomial` incorporates this correction and is unchanged by Artin
+{forward}`TauCeti.BraidWord.conwayPolynomial` incorporates this correction and is unchanged by Artin
 relations and free cancellation. Consequently any word representing the same braid computes
 the same polynomial. On an unused level, inserting an inverse pair can join components of
 the surface, but then the new Seifert matrix has a zero row and column, so its polynomial
 vanishes. This case is essential for word independence.
 
-The polynomial satisfies the Conway skein relation `∇₊ - ∇₋ = z ∇₀` for every crossing of the
-word (`TauCeti.BraidWord.conwayPolynomial_skein`). When the changed letter is alone on its level,
-both sides vanish: the smoothed word leaves that level unused, and the sign of a lone letter only
-relabels the Seifert matrix.
+The polynomial satisfies the Conway skein relation $`\nabla_+ - \nabla_- = z \nabla_0` for every
+crossing of the word ({forward}`TauCeti.BraidWord.conwayPolynomial_skein`). When the changed letter
+is alone on its level, both sides vanish: the smoothed word leaves that level unused, and the sign
+of a lone letter only relabels the Seifert matrix.
 
 The construction uses the canonical matrices and their elementary changes from
-`TauCeti.KnotTheory.BraidWord.SeifertMatrix.Equivalence`, and the matrix polynomial from
-`TauCeti.KnotTheory.SeifertMatrix.Polynomial.Conway`. Word independence lets the polynomial
-descend to braids (see `TauCeti.KnotTheory.Markov.Conway`).
+{module -checked}`TauCeti.KnotTheory.BraidWord.SeifertMatrix.Equivalence`, and the matrix polynomial
+from {module}`TauCeti.KnotTheory.SeifertMatrix.Polynomial.Conway`. Word independence lets the
+polynomial descend to braids (see {module -checked}`TauCeti.KnotTheory.Markov.Conway`).
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapters 6 and 8
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapters 6 and 8
   (Seifert matrices and the Conway polynomial).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 1
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 1
   (the Artin presentation).
 -/
 
@@ -83,7 +86,7 @@ theorem conwayPolynomial_seifertMatrix_insert_of_not_exists (u v : BraidWord n)
 
 /-- The Conway polynomial computed from a braid word on at least one strand. If its canonical
 Seifert surface is disconnected (some level is unused), the closure is split and the value is
-zero; otherwise use the polynomial of its Seifert matrix, with variable `z = s⁻¹ - s`. -/
+zero; otherwise use the polynomial of its Seifert matrix, with variable $`z = s^{-1} - s`. -/
 def conwayPolynomial (w : BraidWord (n + 1)) : ℤ[X] :=
   if ∀ i, ∃ x ∈ w, x.1 = i then w.seifertMatrix.conwayPolynomial else 0
 
@@ -214,8 +217,8 @@ theorem conwayPolynomial_strandIncl (w : BraidWord (n + 1)) : w.strandIncl.conwa
     obtain ⟨y, -, rfl⟩ := List.mem_map.1 hx
     exact Fin.castSucc_ne_last _ hxi
 
-/-- **The Conway skein relation for braid words.** The closures of `u σᵢ v`, `u σᵢ⁻¹ v` and
-`u v` satisfy `∇₊ - ∇₋ = z ∇₀`. -/
+/-- *The Conway skein relation for braid words.* The closures of $`u \sigma_i v`,
+$`u \sigma_i^{-1} v` and {lean}`u ++ v` satisfy $`\nabla_+ - \nabla_- = z \nabla_0`. -/
 theorem conwayPolynomial_skein (u v : BraidWord (n + 1)) (i : Fin (n + 1 - 1)) :
     (u ++ (i, 1) :: v).conwayPolynomial - (u ++ (i, -1) :: v).conwayPolynomial =
       Polynomial.X * (u ++ v).conwayPolynomial := by
@@ -246,7 +249,8 @@ theorem conwayPolynomial_skein (u v : BraidWord (n + 1)) (i : Fin (n + 1 - 1)) :
       obtain ⟨e, he⟩ := exists_seifertMatrix_append_cons_of_not_exists u v i 1 (-1) hi
       rw [he, Matrix.conwayPolynomial_submatrix_equiv_self]
 
-/-- The right-handed trefoil, presented as the closure of `σ₀³`, has polynomial `1 + X²`. -/
+/-- The right-handed trefoil, presented as the closure of $`\sigma_0^3`, has polynomial $`1 + X^2`.
+-/
 @[simp]
 theorem conwayPolynomial_trefoil :
     conwayPolynomial (n := 1) [(0, 1), (0, 1), (0, 1)] = 1 + Polynomial.X ^ 2 := by

@@ -7,46 +7,52 @@ module
 
 import Mathlib.Tactic.Ring
 public import TauCeti.KnotTheory.Grid.JFunction.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maslov and Alexander gradings for grid states
 
-This file records the rational-valued grading formulas of grid homology. The point-set `J`-function
+This file records the rational-valued grading formulas of grid homology. The point-set $`J`-function
 of a pair of grid states and the pairing of a grid state against a set of marked squares were
-developed separately; here we use them to define the `O`- and `X`-Maslov gradings and the Alexander
-grading of a grid state.
+developed separately; here we use them to define the $`O`- and $`X`-Maslov gradings and the
+Alexander grading of a grid state.
 
-The `O`-Maslov grading is
-`M_O(x) = J(x, x) - 2 J_O(x) + J(𝕆, 𝕆) + 1`, and the `X`-Maslov grading is defined analogously.
-The middle term compares grid points against markings, so it uses the asymmetric marking pairing
-`GridDiagram.JO` or `GridDiagram.JX` from `JFunction/Center.lean`, which accounts for the markings
-sitting at the centres of their squares. The two outer terms compare like with like and use the
-ordinary `J`-pairing.
+The $`O`-Maslov grading is $`M_O(x) = J(x, x) - 2 J_O(x) + J(\mathbb{O}, \mathbb{O}) + 1`, and the
+$`X`-Maslov grading is defined analogously. The middle term compares grid points against markings,
+so it uses the asymmetric marking pairing {name (full := TauCeti.GridDiagram.JO)}`GridDiagram.JO` or
+{name (full := TauCeti.GridDiagram.JX)}`GridDiagram.JX` from
+{module}`TauCeti.KnotTheory.Grid.JFunction.Center`, which accounts for the markings sitting at the
+centres of their squares. The two outer terms compare like with like and use the ordinary
+$`J`-pairing.
 
 The definitions are intentionally formula-level. The later integer-valuedness and
 rectangle-change theorems can refer to these names without unfolding the point-pair count.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.maslovO`, `TauCeti.GridDiagram.maslovX`: the two Maslov grading
-  formulas attached to the `O` and `X` markings.
-* `TauCeti.GridDiagram.alexander`: the Alexander grading formula.
+* {forward}`TauCeti.GridDiagram.maslovO`, {forward}`TauCeti.GridDiagram.maslovX`: the two Maslov
+  grading formulas attached to the $`O` and $`X` markings.
+* {forward}`TauCeti.GridDiagram.alexander`: the Alexander grading formula.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovO_transpose`, `TauCeti.GridDiagram.maslovX_transpose`,
-  `TauCeti.GridDiagram.alexander_transpose`: the Maslov and Alexander gradings are invariant
-  under the diagonal reflection of a grid state and diagram.
-* `TauCeti.GridDiagram.maslovO_swapMarkings`, `TauCeti.GridDiagram.maslovX_swapMarkings`: the
-  two Maslov gradings are exchanged by the marking swap.
-* `TauCeti.GridDiagram.alexander_swapMarkings`: the Alexander grading is negated up to the
+* {forward}`TauCeti.GridDiagram.maslovO_transpose`,
+  {forward}`TauCeti.GridDiagram.maslovX_transpose`,
+  {forward}`TauCeti.GridDiagram.alexander_transpose`: the Maslov and Alexander gradings are
+  invariant under the diagonal reflection of a grid state and diagram.
+* {forward}`TauCeti.GridDiagram.maslovO_swapMarkings`,
+  {forward}`TauCeti.GridDiagram.maslovX_swapMarkings`: the two Maslov gradings are exchanged by the
+  marking swap.
+* {forward}`TauCeti.GridDiagram.alexander_swapMarkings`: the Alexander grading is negated up to the
   normalization shift under the marking swap.
 
 ## References
 
-The grading conventions follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The grading conventions follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapters 3.1--3.2 and 4.1 for the placement convention, and Chapter 4.3 for the bigrading. In
-particular, `A(x) = (M_O(x) - M_X(x)) / 2 - (n - 1) / 2`.
+particular, $`A(x) = (M_O(x) - M_X(x)) / 2 - (n - 1) / 2`.
 -/
 
 public section
@@ -57,23 +63,25 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The `O`-Maslov grading of a grid state: the state and marking self-pairings, minus twice the
-asymmetric pairing of the state against the `O`-markings, plus the normalization constant. -/
+/-- The {name}`O`-Maslov grading of a grid state: the state and marking self-pairings, minus twice
+the asymmetric pairing of the state against the {name}`O`-markings, plus the normalization constant.
+-/
 def maslovO (x : GridState n) : ℚ :=
   GridState.J x x - 2 * G.JO x + GridState.J G.O G.O + 1
 
-/-- The `O`-Maslov grading as its defining formula. -/
+/-- The {name}`O`-Maslov grading as its defining formula. -/
 @[simp]
 theorem maslovO_def (x : GridState n) :
     G.maslovO x = GridState.J x x - 2 * G.JO x + GridState.J G.O G.O + 1 :=
   by simp only [maslovO]
 
-/-- The `X`-Maslov grading of a grid state: the state and marking self-pairings, minus twice the
-asymmetric pairing of the state against the `X`-markings, plus the normalization constant. -/
+/-- The {name}`X`-Maslov grading of a grid state: the state and marking self-pairings, minus twice
+the asymmetric pairing of the state against the {name}`X`-markings, plus the normalization constant.
+-/
 def maslovX (x : GridState n) : ℚ :=
   GridState.J x x - 2 * G.JX x + GridState.J G.X G.X + 1
 
-/-- The `X`-Maslov grading as its defining formula. -/
+/-- The {name}`X`-Maslov grading as its defining formula. -/
 @[simp]
 theorem maslovX_def (x : GridState n) :
     G.maslovX x = GridState.J x x - 2 * G.JX x + GridState.J G.X G.X + 1 :=
@@ -81,8 +89,8 @@ theorem maslovX_def (x : GridState n) :
 
 /-- The Alexander grading of a grid state.
 
-This is the formula `A(x) = (M_O(x) - M_X(x)) / 2 - (n - 1) / 2`. The shift is cast
-through `ℤ`, so the formula remains literal at `n = 0`; integer-valuedness is a later grading
+This is the formula $`A(x) = (M_O(x) - M_X(x)) / 2 - (n - 1) / 2`. The shift is cast through
+$`\mathbb{Z}`, so the formula remains literal at $`n = 0`; integer-valuedness is a later grading
 theorem. -/
 @[expose] def alexander (x : GridState n) : ℚ :=
   (G.maslovO x - G.maslovX x) / 2 - (((n : ℤ) - 1 : ℤ) : ℚ) / 2
@@ -118,13 +126,13 @@ theorem alexander_eq_neg_shift_of_maslov_eq {x : GridState n} (h : G.maslovO x =
   rw [alexander, h]
   ring
 
-/-- The `O`-Maslov grading is invariant under the diagonal reflection. -/
+/-- The {name}`O`-Maslov grading is invariant under the diagonal reflection. -/
 theorem maslovO_transpose (x : GridState n) :
     G.transpose.maslovO x.transpose = G.maslovO x := by
   rw [maslovO_def, maslovO_def, JO_transpose, transpose_O, GridState.J_transpose,
     GridState.J_transpose]
 
-/-- The `X`-Maslov grading is invariant under the diagonal reflection. -/
+/-- The {name}`X`-Maslov grading is invariant under the diagonal reflection. -/
 theorem maslovX_transpose (x : GridState n) :
     G.transpose.maslovX x.transpose = G.maslovX x := by
   rw [maslovX_def, maslovX_def, JX_transpose, transpose_X, GridState.J_transpose,
@@ -136,19 +144,19 @@ theorem alexander_transpose (x : GridState n) :
     G.transpose.alexander x.transpose = G.alexander x := by
   rw [alexander_def, alexander_def, maslovO_transpose, maslovX_transpose]
 
-/-- The marking swap exchanges the two Maslov gradings: `M_O` of the swap is `M_X`. -/
+/-- The marking swap exchanges the two Maslov gradings: $`M_O` of the swap is $`M_X`. -/
 theorem maslovO_swapMarkings (x : GridState n) :
     G.swapMarkings.maslovO x = G.maslovX x := by
   rw [maslovO_def, maslovX_def, JO_swapMarkings, swapMarkings_O]
 
-/-- The marking swap exchanges the two Maslov gradings: `M_X` of the swap is `M_O`. -/
+/-- The marking swap exchanges the two Maslov gradings: $`M_X` of the swap is $`M_O`. -/
 theorem maslovX_swapMarkings (x : GridState n) :
     G.swapMarkings.maslovX x = G.maslovO x := by
   rw [maslovX_def, maslovO_def, JX_swapMarkings, swapMarkings_X]
 
 /-- The marking swap negates the Alexander grading, up to the constant normalization shift:
-  `A_swap(x) = -A(x) - (n - 1)`. The grading is built antisymmetrically from the two Maslov
-  gradings, which the swap exchanges, while the shift depends only on the grid size. -/
+$`A_{\operatorname{swap}}(x) = -A(x) - (n - 1)`. The grading is built antisymmetrically from the two
+Maslov gradings, which the swap exchanges, while the shift depends only on the grid size. -/
 theorem alexander_swapMarkings (x : GridState n) :
     G.swapMarkings.alexander x = -G.alexander x - (((n : ℤ) - 1 : ℤ) : ℚ) := by
   rw [alexander_def, alexander_def, maslovO_swapMarkings, maslovX_swapMarkings]

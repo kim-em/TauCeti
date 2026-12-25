@@ -10,94 +10,109 @@ public import TauCeti.KnotTheory.Grid.Unblocked
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hexagons of a column commutation, and the commutation homotopy
 
-Let `b = finRotate n a` and draw a column commutation of `G` as in `Commutation/Pentagon.lean`:
-the vertical grid line `β` with index `b` is replaced by a curve `γ` meeting it in two points. At
-the turn point, in square row `t = C.turnRow`, the curve `γ` crosses from the left of `β` to its
-right going upwards; at the other point, in square row `t' = C.oppositeTurnRow`, it crosses back.
-Going up from `t'` to `t` the curve `γ` runs to the left of `β`, and this bigon contains both
-markings of column `a`; going up from `t` to `t'` it runs to the right of `β`, and this bigon
-contains both markings of column `b`.
+Let $`b = \operatorname{finRotate}(n, a)` and draw a column commutation of $`G` as in
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Pentagon`: the vertical grid line $`\beta`
+with index $`b` is replaced by a curve $`\gamma` meeting it in two points. At the turn point, in
+square row $`t = \operatorname{turnRow}(C)`, the curve $`\gamma` crosses from the left of $`\beta`
+to its right going upwards; at the other point, in square row
+$`t' = \operatorname{oppositeTurnRow}(C)`, it crosses back. Going up from $`t'` to $`t` the curve
+$`\gamma` runs to the left of $`\beta`, and this bigon contains both markings of column $`a`; going
+up from $`t` to $`t'` it runs to the right of $`\beta`, and this bigon contains both markings of
+column $`b`.
 
-The commutation map `Φ : GC⁻(G) → GC⁻(G')` counts pentagons turning at `t`, and the reverse map
-`Ψ : GC⁻(G') → GC⁻(G)` counts pentagons turning at `t'`. The composite `Ψ ∘ Φ` is compared with
-the identity by a homotopy `H : GC⁻(G) → GC⁻(G)` counting *hexagons*: embedded disks from a state
-`x` of `G` to a state `y` of `G` bounded by arcs of horizontal circles, vertical circles, `β` and
-`γ`, with convex corners at the four points of `x` and `y` and at both intersection points of `β`
-and `γ`.
+The commutation map $`\Phi : GC^-(G) \to GC^-(G')` counts pentagons turning at $`t`, and the reverse
+map $`\Psi : GC^-(G') \to GC^-(G)` counts pentagons turning at $`t'`. The composite
+$`\Psi \circ \Phi` is compared with the identity by a homotopy $`H : GC^-(G) \to GC^-(G)` counting
+_hexagons_: embedded disks from a state $`x` of $`G` to a state $`y` of $`G` bounded by arcs of
+horizontal circles, vertical circles, $`\beta` and $`\gamma`, with convex corners at the four points
+of $`x` and $`y` and at both intersection points of $`\beta` and $`\gamma`.
 
 Convexity at the two intersection points leaves two kinds of hexagon.
 
-* A hexagon whose terminal side runs up `β` to `t'`, up `γ` to `t` and up `β` again
-  (`TauCeti.GridHexagonBetween`). It is the oriented rectangle from `x` to `y` with terminal side
-  `b`, with the bigon from `t'` to `t` cut away; its rows must contain both intersection points,
-  `t'` below `t`.
-* A hexagon whose initial side runs up `β` to `t`, up `γ` to `t'` and up `β` again
-  (`TauCeti.GridInitialHexagonBetween`). It is the oriented rectangle from `x` to `y` with initial
-  side `b`, with the bigon from `t` to `t'` cut away; its rows must contain `t` below `t'`.
+* A hexagon whose terminal side runs up $`\beta` to $`t'`, up $`\gamma` to $`t` and up $`\beta`
+  again ({forward}`TauCeti.GridHexagonBetween`). It is the oriented rectangle from $`x` to $`y` with
+  terminal side $`b`, with the bigon from $`t'` to $`t` cut away; its rows must contain both
+  intersection points, $`t'` below $`t`.
+* A hexagon whose initial side runs up $`\beta` to $`t`, up $`\gamma` to $`t'` and up $`\beta` again
+  ({forward}`TauCeti.GridInitialHexagonBetween`). It is the oriented rectangle from $`x` to $`y`
+  with initial side $`b`, with the bigon from $`t` to $`t'` cut away; its rows must contain $`t`
+  below $`t'`.
 
-Both shapes are parametrised by the column `a` and the square rows `s`, `s'` of the lower and upper
-ends of the bigon that is cut away. The interior lattice points of a hexagon are those of the
-rectangle, so emptiness is `GridRectangleBetween.IsEmpty`. The markings a hexagon carries are those
-of the rectangle except in the one column of the rectangle next to `β`: a hexagon of the first kind
-carries no marking of column `a`, since the bigon it cuts away contains them all, and one of the
-second kind carries no marking of column `b`. Its weight is the product of the variables of the
-`O`-markings it carries; unlike for pentagons both states lie in `G`, so no renaming of variables
-occurs.
+Both shapes are parametrised by the column $`a` and the square rows $`s`, $`s'` of the lower and
+upper ends of the bigon that is cut away. The interior lattice points of a hexagon are those of the
+rectangle, so emptiness is
+{name (full := TauCeti.GridRectangleBetween.IsEmpty)}`GridRectangleBetween.IsEmpty`. The markings a
+hexagon carries are those of the rectangle except in the one column of the rectangle next to
+$`\beta`: a hexagon of the first kind carries no marking of column $`a`, since the bigon it cuts
+away contains them all, and one of the second kind carries no marking of column $`b`. Its weight is
+the product of the variables of the $`O`-markings it carries; unlike for pentagons both states lie
+in $`G`, so no renaming of variables occurs.
 
-Both kinds are needed, just as both kinds of pentagon are. For example, take the `5 × 5` diagram
-with `O = (0, 3, 2, 1, 4)` and `X = (3, 0, 4, 2, 1)`, commute columns `2` and `3`, and use turn row
-`4` with the other intersection in row `2`. Counting only hexagons of the first kind, the identity
-state has diagonal coefficient `1` in `∂⁻ ∘ H + H ∘ ∂⁻ + 1 + Ψ ∘ Φ` over `𝔽₂`; counting both kinds
-it vanishes.
+Both kinds are needed, just as both kinds of pentagon are. For example, take the $`5 \times 5`
+diagram with $`O = (0, 3, 2, 1, 4)` and $`X = (3, 0, 4, 2, 1)`, commute columns $`2` and $`3`, and
+use turn row $`4` with the other intersection in row $`2`. Counting only hexagons of the first kind,
+the identity state has diagonal coefficient $`1` in
+$`\partial^- \circ H + H \circ \partial^- + 1 + \Psi \circ \Phi` over $`\mathbb{F}_2`; counting both
+kinds it vanishes.
 
-`GridDiagram.hexagonMap` and `GridDiagram.initialHexagonMap` count the empty hexagons of the two
-kinds carrying no `X`-marking, and `GridDiagram.commutationHomotopy` is their sum, the map `H`
-above. That `∂⁻ ∘ H + H ∘ ∂⁻` is the identity plus `Ψ ∘ Φ` is not proved here;
-`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff` writes it as an identity
-between matrix coefficients, and `GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`
+{forward (full := TauCeti.GridDiagram.hexagonMap)}`GridDiagram.hexagonMap` and
+{forward (full := TauCeti.GridDiagram.initialHexagonMap)}`GridDiagram.initialHexagonMap` count the
+empty hexagons of the two kinds carrying no $`X`-marking, and
+{forward (full := TauCeti.GridDiagram.commutationHomotopy)}`GridDiagram.commutationHomotopy` is
+their sum, the map $`H` above. That $`\partial^- \circ H + H \circ \partial^-` is the identity plus
+$`\Psi \circ \Phi` is not proved here;
+{name (scope := "TauCeti.KnotTheory.Grid.Commutation.Homotopy.Basic")}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff`
+writes it as an identity between matrix coefficients, and
+{name (scope := "TauCeti.KnotTheory.Grid.Commutation.Homotopy.Equation")}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`
 proves it.
 
 ## Main definitions
 
-* `TauCeti.GridHexagonBetween`, `TauCeti.GridInitialHexagonBetween`: the combinatorial shapes of
-  the two kinds of hexagon.
-* `TauCeti.GridHexagonBetween.coveredSquares`, `TauCeti.GridInitialHexagonBetween.coveredSquares`:
-  the squares of `G` whose marking lies inside such a hexagon.
-* `TauCeti.GridDiagram.hexagons`, `TauCeti.GridDiagram.initialHexagons`: the empty hexagons
-  carrying no `X`-marking.
-* `TauCeti.GridDiagram.hexagonWeight`, `TauCeti.GridDiagram.hexagonCoefficient` and their initial
-  versions: the monomial weights and the matrix coefficients.
-* `TauCeti.GridDiagram.hexagonMap`, `TauCeti.GridDiagram.initialHexagonMap`: the maps
-  `GC⁻(G) → GC⁻(G)` counting each kind.
-* `TauCeti.GridDiagram.commutationHomotopy`: their sum, with matrix coefficients
-  `TauCeti.GridDiagram.commutationHexagonCoefficient`.
+* {forward}`TauCeti.GridHexagonBetween`, {forward}`TauCeti.GridInitialHexagonBetween`: the
+  combinatorial shapes of the two kinds of hexagon.
+* {forward}`TauCeti.GridHexagonBetween.coveredSquares`,
+  {forward}`TauCeti.GridInitialHexagonBetween.coveredSquares`: the squares of $`G` whose marking
+  lies inside such a hexagon.
+* {forward}`TauCeti.GridDiagram.hexagons`, {forward}`TauCeti.GridDiagram.initialHexagons`: the empty
+  hexagons carrying no $`X`-marking.
+* {forward}`TauCeti.GridDiagram.hexagonWeight`, {forward}`TauCeti.GridDiagram.hexagonCoefficient`
+  and their initial versions: the monomial weights and the matrix coefficients.
+* {forward}`TauCeti.GridDiagram.hexagonMap`, {forward}`TauCeti.GridDiagram.initialHexagonMap`: the
+  maps $`GC^-(G) \to GC^-(G)` counting each kind.
+* {forward}`TauCeti.GridDiagram.commutationHomotopy`: their sum, with matrix coefficients
+  {forward}`TauCeti.GridDiagram.commutationHexagonCoefficient`.
 
 ## Main results
 
-* `TauCeti.GridHexagonBetween.nonempty_iff`, `TauCeti.GridInitialHexagonBetween.nonempty_iff`: a
-  hexagon from `x` to `y` exists exactly when `y` is `x` with column `b` swapped against another
-  column and the rows of `x` on the two columns enclose the bigon in the right order;
-  `Subsingleton` records that it is then unique.
-* `TauCeti.GridDiagram.OColumns_toGridRectangle_eq_insert_of_hexagon` and its initial version:
-  the rectangle under a hexagon carries one more `O`-marking, that of the cut-off column.
-* `TauCeti.GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon` and its
-  initial version: the rectangle under a hexagon carrying no `X`-marking carries exactly one
-  `X`-marking, that of the cut-off column.
-* `TauCeti.GridDiagram.commutationHomotopy_single_apply` and
-  `TauCeti.GridDiagram.commutationHomotopy_apply_apply`: the matrix coefficients of the
+* {forward}`TauCeti.GridHexagonBetween.nonempty_iff`,
+  {forward}`TauCeti.GridInitialHexagonBetween.nonempty_iff`: a hexagon from $`x` to $`y` exists
+  exactly when $`y` is $`x` with column $`b` swapped against another column and the rows of $`x` on
+  the two columns enclose the bigon in the right order; {name}`Subsingleton` records that it is then
+  unique.
+* {forward}`TauCeti.GridDiagram.OColumns_toGridRectangle_eq_insert_of_hexagon` and its initial
+  version: the rectangle under a hexagon carries one more $`O`-marking, that of the cut-off column.
+* {forward}`TauCeti.GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon` and
+  its initial version: the rectangle under a hexagon carrying no $`X`-marking carries exactly one
+  $`X`-marking, that of the cut-off column.
+* {forward}`TauCeti.GridDiagram.commutationHomotopy_single_apply` and
+  {forward}`TauCeti.GridDiagram.commutationHomotopy_apply_apply`: the matrix coefficients of the
   commutation homotopy.
 
 ## References
 
-The hexagons are those of the homotopy `H_{βγβ}` of Manolescu--Ozsváth--Szabó--Thurston, *On
-combinatorial link Floer homology*, Section 3.1 (arXiv:math/0610559), and of the homotopy of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1. The orientation
-convention matches the rectangles of `TauCeti.GridRectangleBetween`: the source state occupies the
-lower-left and upper-right corners.
+The hexagons are those of the homotopy $`H_{\beta\gamma\beta}` of
+Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+(arXiv:math/0610559), and of the homotopy of Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and
+Links_, Section 5.1. The orientation convention matches the rectangles of
+{name}`TauCeti.GridRectangleBetween`: the source state occupies the lower-left and upper-right
+corners.
 -/
 
 public section
@@ -107,18 +122,20 @@ namespace TauCeti
 open MvPolynomial
 
 /-- The combinatorial shape of a hexagon whose terminal side turns at both intersection points, for
-columns `a` and `finRotate n a`, cutting away the bigon from square row `s` up to square row `s'`,
-from a grid state `x` to a grid state `y`.
+columns {lean}`a` and {lean}`finRotate n a`, cutting away the bigon from square row {lean}`s` up to
+square row {lean}`s'`, from a grid state {lean}`x` to a grid state {lean}`y`.
 
-It is recorded by the oriented rectangle from `x` to `y` with the same corners, whose terminal side
-is the grid line `finRotate n a`; the rows that side spans must contain the lower intersection row
-`s` and, above it, the upper intersection row `s'`. The shape records only the corners and the two
-turn rows. Its `coveredSquares` describe the squares of the hexagon when
-`GridDiagram.ColumnCommutationData` places the column-`a` markings in the bigon; the crossing change
-counts the same shapes for interleaving columns, with `crossingCoveredSquares` instead. -/
+It is recorded by the oriented rectangle from {lean}`x` to {lean}`y` with the same corners, whose
+terminal side is the grid line {lean}`finRotate n a`; the rows that side spans must contain the
+lower intersection row {lean}`s` and, above it, the upper intersection row {lean}`s'`. The shape
+records only the corners and the two turn rows. Its
+{forward_lean (ns := TauCeti.GridInitialHexagonBetween)}`coveredSquares` describe the squares of the
+hexagon when {name}`GridDiagram.ColumnCommutationData` places the column-{lean}`a` markings in the
+bigon; the crossing change counts the same shapes for interleaving columns, with
+{forward}`TauCeti.GridInitialHexagonBetween.crossingCoveredSquares` instead. -/
 structure GridHexagonBetween {n : ℕ} (a s s' : Fin n) (x y : GridState n)
     extends GridRectangleBetween x y where
-  /-- The terminal side lies on the grid line between column `a` and the next column. -/
+  /-- The terminal side lies on the grid line between column {lean}`a` and the next column. -/
   right_eq : right = finRotate n a
   /-- The lower intersection point lies on the terminal side. -/
   lower_mem : s ∈ Grid.cIco (x left) (x right)
@@ -129,7 +146,7 @@ namespace GridHexagonBetween
 
 variable {n : ℕ} {a s s' : Fin n} {x y : GridState n}
 
-/-- The initial side of a hexagon is not the line replaced by `γ`. -/
+/-- The initial side of a hexagon is not the line replaced by $`\gamma`. -/
 theorem left_ne (P : GridHexagonBetween a s s' x y) : P.left ≠ finRotate n a :=
   P.right_eq ▸ P.left_ne_right
 
@@ -147,7 +164,7 @@ theorem left_injective :
   rfl
 
 /-- There is at most one hexagon between two grid states: its initial side is the unique column
-other than `finRotate n a` at which the two states differ. -/
+other than {lean}`finRotate n a` at which the two states differ. -/
 instance : Subsingleton (GridHexagonBetween a s s' x y) where
   allEq P Q := left_injective <| by
     by_contra hPQ
@@ -161,13 +178,14 @@ noncomputable instance : Fintype (GridHexagonBetween a s s' x y) :=
   Fintype.ofInjective _ left_injective
 
 /-- The target of a hexagon is its source with the initial side swapped against the line replaced
-by `γ`. -/
+by $`\gamma`. -/
 theorem target_eq_swapColumns (P : GridHexagonBetween a s s' x y) :
     y = x.swapColumns P.left (finRotate n a) :=
   P.right_eq ▸ P.toGridRectangleBetween.target_eq_swapColumns
 
-/-- The hexagon with initial side `j` from `x` to `x.swapColumns j (finRotate n a)`, when the rows
-of `x` on the two sides enclose the bigon from `s` up to `s'`. -/
+/-- The hexagon with initial side {lean}`j` from {lean}`x` to
+{lean}`x.swapColumns j (finRotate n a)`, when the rows of {lean}`x` on the two sides enclose the
+bigon from {lean}`s` up to {lean}`s'`. -/
 def ofSwapColumns (x : GridState n) (j : Fin n) (hj : j ≠ finRotate n a)
     (hs : s ∈ Grid.cIco (x j) (x (finRotate n a))) (hs' : s' ∈ Grid.cIoo s (x (finRotate n a))) :
     GridHexagonBetween a s s' x (x.swapColumns j (finRotate n a)) where
@@ -188,9 +206,9 @@ theorem ofSwapColumns_left (x : GridState n) (j : Fin n) (hj : j ≠ finRotate n
     (ofSwapColumns x j hj hs hs').left = j :=
   (rfl)
 
-/-- A hexagon from `x` to `y` exists exactly when `y` is `x` with some column `j` swapped against
-the line replaced by `γ`, and the rows of `x` on `j` and on that line enclose the bigon from `s` up
-to `s'`. -/
+/-- A hexagon from {lean}`x` to {lean}`y` exists exactly when {lean}`y` is {lean}`x` with some
+column $`j` swapped against the line replaced by $`\gamma`, and the rows of {lean}`x` on $`j` and on
+that line enclose the bigon from {lean}`s` up to {lean}`s'`. -/
 theorem nonempty_iff :
     Nonempty (GridHexagonBetween a s s' x y) ↔
       ∃ j, j ≠ finRotate n a ∧ s ∈ Grid.cIco (x j) (x (finRotate n a)) ∧
@@ -203,16 +221,16 @@ theorem nonempty_iff :
     exact ⟨ofSwapColumns x j hj hs hs'⟩
 
 /-- The squares of the original diagram whose marking lies inside a hexagon: the squares of the
-underlying rectangle outside column `a`.
+underlying rectangle outside column {lean}`a`.
 
-The hexagon agrees with the rectangle away from the bigon it cuts away, which lies in column `a`
-between the rows `s` and `s'`. When the column-`a` markings lie in that bigon, as
-`GridDiagram.ColumnCommutationData` guarantees, the hexagon carries none of them, so only the
-marked squares matter and these are the correct squares for them. -/
+The hexagon agrees with the rectangle away from the bigon it cuts away, which lies in column
+{lean}`a` between the rows {lean}`s` and {lean}`s'`. When the column-{lean}`a` markings lie in that
+bigon, as {name}`GridDiagram.ColumnCommutationData` guarantees, the hexagon carries none of them, so
+only the marked squares matter and these are the correct squares for them. -/
 noncomputable def coveredSquares (P : GridHexagonBetween a s s' x y) : Finset (Fin n × Fin n) :=
   (Grid.cIco P.left (finRotate n a)).erase a ×ˢ Grid.cIco P.bottom P.top
 
-/-- A hexagon covers the squares of its underlying rectangle outside column `a`. -/
+/-- A hexagon covers the squares of its underlying rectangle outside column {lean}`a`. -/
 theorem mem_coveredSquares (P : GridHexagonBetween a s s' x y) (p : Fin n × Fin n) :
     p ∈ P.coveredSquares ↔ p.1 ≠ a ∧ p ∈ P.toGridRectangle.coveredSquares := by
   simp only [coveredSquares, Finset.mem_product, Finset.mem_erase, GridRectangle.mem_coveredSquares,
@@ -222,7 +240,7 @@ theorem mem_coveredSquares (P : GridHexagonBetween a s s' x y) (p : Fin n × Fin
     P.right_eq, and_assoc]
 
 /-- The underlying rectangle of a hexagon covers the squares from its left column up to column
-`finRotate n a`, in its rows. -/
+{lean}`finRotate n a`, in its rows. -/
 theorem mem_toGridRectangle_coveredSquares (P : GridHexagonBetween a s s' x y)
     (p : Fin n × Fin n) :
     p ∈ P.toGridRectangle.coveredSquares ↔
@@ -230,16 +248,16 @@ theorem mem_toGridRectangle_coveredSquares (P : GridHexagonBetween a s s' x y)
   rw [GridRectangleBetween.mem_toGridRectangle_coveredSquares, GridRectangleBetween.bottom_def,
     GridRectangleBetween.top_def, P.right_eq]
 
-/-- The rectangle underlying a hexagon covers every square of column `a` in the rows of the bigon
-it cuts away. -/
+/-- The rectangle underlying a hexagon covers every square of column {lean}`a` in the rows of the
+bigon it cuts away. -/
 theorem mk_mem_toGridRectangle_coveredSquares_of_mem (P : GridHexagonBetween a s s' x y)
     {r : Fin n} (hr : r ∈ insert s' (Grid.cIco s s')) :
     (a, r) ∈ P.toGridRectangle.coveredSquares :=
   (P.mem_toGridRectangle_coveredSquares _).mpr
     ⟨Grid.self_mem_cIco_finRotate P.left_ne, P.insert_cIco_subset_cIco_bottom_top hr⟩
 
-/-- A hexagon carries no `X`-marking exactly when its underlying rectangle carries none outside
-column `a`. -/
+/-- A hexagon carries no {name}`X`-marking exactly when its underlying rectangle carries none
+outside column {lean}`a`. -/
 theorem disjoint_coveredSquares_XSet_iff (P : GridHexagonBetween a s s' x y) (G : GridDiagram n) :
     Disjoint P.coveredSquares G.XSet ↔
       ∀ c, c ≠ a → c ∈ Grid.cIco P.left (finRotate n a) → G.X c ∉ Grid.cIco P.bottom P.top := by
@@ -292,19 +310,20 @@ theorem coveredSquares_eq_of_toGridRectangle_eq {u v : GridState n}
 end GridHexagonBetween
 
 /-- The combinatorial shape of a hexagon whose initial side turns at both intersection points, for
-columns `a` and `finRotate n a`, cutting away the bigon from square row `s` up to square row `s'`,
-from a grid state `x` to a grid state `y`.
+columns {lean}`a` and {lean}`finRotate n a`, cutting away the bigon from square row {lean}`s` up to
+square row {lean}`s'`, from a grid state {lean}`x` to a grid state {lean}`y`.
 
-It is recorded by the oriented rectangle from `x` to `y` with the same corners, whose initial side
-is the grid line `finRotate n a`; the rows that side spans must contain the lower intersection row
-`s` and, above it, the upper intersection row `s'`. The shape records only the corners and the two
-turn rows. Its `coveredSquares` describe the squares of the hexagon when
-`GridDiagram.ColumnCommutationData` places the column-`finRotate n a` markings in the bigon; the
-crossing change counts the same shapes for interleaving columns, with `crossingCoveredSquares`
-instead. -/
+It is recorded by the oriented rectangle from {lean}`x` to {lean}`y` with the same corners, whose
+initial side is the grid line {lean}`finRotate n a`; the rows that side spans must contain the lower
+intersection row {lean}`s` and, above it, the upper intersection row {lean}`s'`. The shape records
+only the corners and the two turn rows. Its
+{forward_lean (ns := TauCeti.GridInitialHexagonBetween)}`coveredSquares` describe the squares of the
+hexagon when {name}`GridDiagram.ColumnCommutationData` places the column-{lean}`finRotate n a`
+markings in the bigon; the crossing change counts the same shapes for interleaving columns, with
+{forward}`TauCeti.GridInitialHexagonBetween.crossingCoveredSquares` instead. -/
 structure GridInitialHexagonBetween {n : ℕ} (a s s' : Fin n) (x y : GridState n)
     extends GridRectangleBetween x y where
-  /-- The initial side lies on the grid line between column `a` and the next column. -/
+  /-- The initial side lies on the grid line between column {lean}`a` and the next column. -/
   left_eq : left = finRotate n a
   /-- The lower intersection point lies on the initial side. -/
   lower_mem : s ∈ Grid.cIco (x left) (x right)
@@ -315,7 +334,8 @@ namespace GridInitialHexagonBetween
 
 variable {n : ℕ} {a s s' : Fin n} {x y : GridState n}
 
-/-- The terminal side of a hexagon turning on its initial side is not the line replaced by `γ`. -/
+/-- The terminal side of a hexagon turning on its initial side is not the line replaced by
+$`\gamma`. -/
 theorem right_ne (P : GridInitialHexagonBetween a s s' x y) : P.right ≠ finRotate n a :=
   P.left_eq ▸ P.left_ne_right.symm
 
@@ -342,13 +362,14 @@ noncomputable instance : Fintype (GridInitialHexagonBetween a s s' x y) :=
   Fintype.ofInjective _ toGridRectangleBetween_injective
 
 /-- The target of a hexagon turning on its initial side is its source with the line replaced by
-`γ` swapped against the terminal side. -/
+$`\gamma` swapped against the terminal side. -/
 theorem target_eq_swapColumns (P : GridInitialHexagonBetween a s s' x y) :
     y = x.swapColumns (finRotate n a) P.right :=
   P.left_eq ▸ P.toGridRectangleBetween.target_eq_swapColumns
 
-/-- The hexagon turning on its initial side from `x` to `x.swapColumns (finRotate n a) j`, when the
-rows of `x` on the two sides enclose the bigon from `s` up to `s'`. -/
+/-- The hexagon turning on its initial side from {lean}`x` to
+{lean}`x.swapColumns (finRotate n a) j`, when the rows of {lean}`x` on the two sides enclose the
+bigon from {lean}`s` up to {lean}`s'`. -/
 def ofSwapColumns (x : GridState n) (j : Fin n) (hj : j ≠ finRotate n a)
     (hs : s ∈ Grid.cIco (x (finRotate n a)) (x j)) (hs' : s' ∈ Grid.cIoo s (x j)) :
     GridInitialHexagonBetween a s s' x (x.swapColumns (finRotate n a) j) where
@@ -369,9 +390,9 @@ theorem ofSwapColumns_right (x : GridState n) (j : Fin n) (hj : j ≠ finRotate 
     (ofSwapColumns x j hj hs hs').right = j :=
   (rfl)
 
-/-- A hexagon turning on its initial side from `x` to `y` exists exactly when `y` is `x` with the
-line replaced by `γ` swapped against some other column `j`, and the rows of `x` on that line and on
-`j` enclose the bigon from `s` up to `s'`. -/
+/-- A hexagon turning on its initial side from {lean}`x` to {lean}`y` exists exactly when {lean}`y`
+is {lean}`x` with the line replaced by $`\gamma` swapped against some other column $`j`, and the
+rows of {lean}`x` on that line and on $`j` enclose the bigon from {lean}`s` up to {lean}`s'`. -/
 theorem nonempty_iff :
     Nonempty (GridInitialHexagonBetween a s s' x y) ↔
       ∃ j, j ≠ finRotate n a ∧ s ∈ Grid.cIco (x (finRotate n a)) (x j) ∧
@@ -383,17 +404,17 @@ theorem nonempty_iff :
     exact ⟨ofSwapColumns x j hj hs hs'⟩
 
 /-- The squares of the original diagram whose marking lies inside a hexagon turning on its initial
-side: the squares of the underlying rectangle outside column `finRotate n a`.
+side: the squares of the underlying rectangle outside column {lean}`finRotate n a`.
 
-As for `GridHexagonBetween.coveredSquares`, the bigon cut away lies in column `finRotate n a`
-between the rows `s` and `s'`, and when the markings of that column lie in it the hexagon carries
-none of them. -/
+As for {name}`GridHexagonBetween.coveredSquares`, the bigon cut away lies in column
+{lean}`finRotate n a` between the rows {lean}`s` and {lean}`s'`, and when the markings of that
+column lie in it the hexagon carries none of them. -/
 noncomputable def coveredSquares (P : GridInitialHexagonBetween a s s' x y) :
     Finset (Fin n × Fin n) :=
   (Grid.cIco (finRotate n a) P.right).erase (finRotate n a) ×ˢ Grid.cIco P.bottom P.top
 
 /-- A hexagon turning on its initial side covers the squares of its underlying rectangle outside
-column `finRotate n a`. -/
+column {lean}`finRotate n a`. -/
 theorem mem_coveredSquares (P : GridInitialHexagonBetween a s s' x y) (p : Fin n × Fin n) :
     p ∈ P.coveredSquares ↔ p.1 ≠ finRotate n a ∧ p ∈ P.toGridRectangle.coveredSquares := by
   simp only [coveredSquares, Finset.mem_product, Finset.mem_erase, GridRectangle.mem_coveredSquares,
@@ -403,7 +424,7 @@ theorem mem_coveredSquares (P : GridInitialHexagonBetween a s s' x y) (p : Fin n
     P.left_eq, and_assoc]
 
 /-- The underlying rectangle of a hexagon turning on its initial side covers the squares from
-column `finRotate n a` up to its right column, in its rows. -/
+column {lean}`finRotate n a` up to its right column, in its rows. -/
 theorem mem_toGridRectangle_coveredSquares (P : GridInitialHexagonBetween a s s' x y)
     (p : Fin n × Fin n) :
     p ∈ P.toGridRectangle.coveredSquares ↔
@@ -412,15 +433,15 @@ theorem mem_toGridRectangle_coveredSquares (P : GridInitialHexagonBetween a s s'
     GridRectangleBetween.top_def, P.left_eq]
 
 /-- The rectangle underlying a hexagon turning on its initial side covers every square of the
-column after `a` in the rows of the bigon it cuts away. -/
+column after {lean}`a` in the rows of the bigon it cuts away. -/
 theorem mk_mem_toGridRectangle_coveredSquares_of_mem (P : GridInitialHexagonBetween a s s' x y)
     {r : Fin n} (hr : r ∈ insert s' (Grid.cIco s s')) :
     (finRotate n a, r) ∈ P.toGridRectangle.coveredSquares :=
   (P.mem_toGridRectangle_coveredSquares _).mpr
     ⟨Grid.left_mem_cIco P.right_ne.symm, P.insert_cIco_subset_cIco_bottom_top hr⟩
 
-/-- A hexagon turning on its initial side carries no `X`-marking exactly when its underlying
-rectangle carries none outside column `finRotate n a`. -/
+/-- A hexagon turning on its initial side carries no {name}`X`-marking exactly when its underlying
+rectangle carries none outside column {lean}`finRotate n a`. -/
 theorem disjoint_coveredSquares_XSet_iff (P : GridInitialHexagonBetween a s s' x y)
     (G : GridDiagram n) :
     Disjoint P.coveredSquares G.XSet ↔
@@ -480,15 +501,15 @@ variable {n : ℕ} (G : GridDiagram n)
 
 /-! ### The hexagons counted by the commutation homotopy -/
 
-/-- The hexagons turning on their terminal side from `x` to `y` counted by a validated column
-commutation: the empty ones carrying no `X`-marking, cutting away the bigon from the opposite turn
-row up to the turn row, which contains the markings of `C.column`. -/
+/-- The hexagons turning on their terminal side from {lean}`x` to {lean}`y` counted by a validated
+column commutation: the empty ones carrying no {name}`X`-marking, cutting away the bigon from the
+opposite turn row up to the turn row, which contains the markings of {lean}`C.column`. -/
 noncomputable def hexagons (C : ColumnCommutationData G) (x y : GridState n) :
     Finset (GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y) := by
   classical
   exact Finset.univ.filter fun P => P.IsEmpty ∧ Disjoint P.coveredSquares G.XSet
 
-/-- Membership in the counted hexagons is emptiness together with `X`-avoidance. -/
+/-- Membership in the counted hexagons is emptiness together with {name}`X`-avoidance. -/
 @[simp]
 theorem mem_hexagons {C : ColumnCommutationData G} {x y : GridState n}
     (P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y) :
@@ -496,16 +517,17 @@ theorem mem_hexagons {C : ColumnCommutationData G} {x y : GridState n}
   classical
   simp [hexagons]
 
-/-- The hexagons turning on their initial side from `x` to `y` counted by a validated column
-commutation: the empty ones carrying no `X`-marking, cutting away the bigon from the turn row up to
-the opposite turn row, which contains the markings of the column after `C.column`. -/
+/-- The hexagons turning on their initial side from {lean}`x` to {lean}`y` counted by a validated
+column commutation: the empty ones carrying no {name}`X`-marking, cutting away the bigon from the
+turn row up to the opposite turn row, which contains the markings of the column after
+{lean}`C.column`. -/
 noncomputable def initialHexagons (C : ColumnCommutationData G) (x y : GridState n) :
     Finset (GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) := by
   classical
   exact Finset.univ.filter fun P => P.IsEmpty ∧ Disjoint P.coveredSquares G.XSet
 
 /-- Membership in the counted hexagons turning on their initial side is emptiness together with
-`X`-avoidance. -/
+{name}`X`-avoidance. -/
 @[simp]
 theorem mem_initialHexagons {C : ColumnCommutationData G} {x y : GridState n}
     (P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
@@ -515,8 +537,8 @@ theorem mem_initialHexagons {C : ColumnCommutationData G} {x y : GridState n}
 
 /-! ### The markings of the cut-off column -/
 
-/-- The rectangle underlying a hexagon carries the `O`-markings of the hexagon together with the
-`O`-marking of `C.column`, which the hexagon cuts away. -/
+/-- The rectangle underlying a hexagon carries the {name}`O`-markings of the hexagon together with
+the {name}`O`-marking of {lean}`C.column`, which the hexagon cuts away. -/
 theorem OColumns_toGridRectangle_eq_insert_of_hexagon {C : ColumnCommutationData G}
     {x y : GridState n} (P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y) :
     G.OColumns P.toGridRectangle = insert C.column (G.OColumnsOfSquares P.coveredSquares) := by
@@ -526,9 +548,9 @@ theorem OColumns_toGridRectangle_eq_insert_of_hexagon {C : ColumnCommutationData
   · simpa using P.mk_mem_toGridRectangle_coveredSquares_of_mem C.O_column_below
   · simp only [hc, false_or, ne_eq, not_false_eq_true, true_and]
 
-/-- The rectangle underlying a hexagon turning on its initial side carries the `O`-markings of the
-hexagon together with the `O`-marking of the column after `C.column`, which the hexagon cuts
-away. -/
+/-- The rectangle underlying a hexagon turning on its initial side carries the {name}`O`-markings of
+the hexagon together with the {name}`O`-marking of the column after {lean}`C.column`, which the
+hexagon cuts away. -/
 theorem OColumns_toGridRectangle_eq_insert_of_initialHexagon {C : ColumnCommutationData G}
     {x y : GridState n} (P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     G.OColumns P.toGridRectangle =
@@ -539,8 +561,8 @@ theorem OColumns_toGridRectangle_eq_insert_of_initialHexagon {C : ColumnCommutat
   · simpa using P.mk_mem_toGridRectangle_coveredSquares_of_mem C.O_next_above
   · simp only [hc, false_or, ne_eq, not_false_eq_true, true_and]
 
-/-- The rectangle underlying a hexagon carrying no `X`-marking carries exactly one `X`-marking,
-that of `C.column`. -/
+/-- The rectangle underlying a hexagon carrying no {name}`X`-marking carries exactly one
+{name}`X`-marking, that of {lean}`C.column`. -/
 theorem XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon
     {C : ColumnCommutationData G} {x y : GridState n}
     {P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y}
@@ -557,8 +579,8 @@ theorem XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon
   · rintro rfl
     exact ⟨rfl, P.mk_mem_toGridRectangle_coveredSquares_of_mem C.X_column_below⟩
 
-/-- The rectangle underlying a hexagon turning on its initial side and carrying no `X`-marking
-carries exactly one `X`-marking, that of the column after `C.column`. -/
+/-- The rectangle underlying a hexagon turning on its initial side and carrying no {name}`X`-marking
+carries exactly one {name}`X`-marking, that of the column after {lean}`C.column`. -/
 theorem XSet_inter_toGridRectangle_coveredSquares_of_disjoint_initialHexagon
     {C : ColumnCommutationData G} {x y : GridState n}
     {P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y}
@@ -580,7 +602,7 @@ theorem XSet_inter_toGridRectangle_coveredSquares_of_disjoint_initialHexagon
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The weight of a hexagon: the product of the variables of the `O`-markings it carries. -/
+/-- The weight of a hexagon: the product of the variables of the {name}`O`-markings it carries. -/
 noncomputable def hexagonWeight {a s s' : Fin n} {x y : GridState n}
     (P : GridHexagonBetween a s s' x y) : MvPolynomial (Fin n) R :=
   G.OMonomialOfSquares R P.coveredSquares
@@ -591,7 +613,7 @@ theorem hexagonWeight_eq_OMonomialOfSquares {a s s' : Fin n} {x y : GridState n}
     G.hexagonWeight R P = G.OMonomialOfSquares R P.coveredSquares :=
   (rfl)
 
-/-- The weight of a hexagon is the squarefree monomial of the `O`-markings it carries. -/
+/-- The weight of a hexagon is the squarefree monomial of the {name}`O`-markings it carries. -/
 theorem hexagonWeight_eq_monomial {a s s' : Fin n} {x y : GridState n}
     (P : GridHexagonBetween a s s' x y) :
     G.hexagonWeight R P =
@@ -599,15 +621,15 @@ theorem hexagonWeight_eq_monomial {a s s' : Fin n} {x y : GridState n}
   G.OMonomialOfSquares_eq_monomial R _
 
 /-- The weight of a hexagon is the product, over the squares it covers, of the variable of the
-square's column at the `O`-marked squares and of `1` elsewhere. -/
+square's column at the {name}`O`-marked squares and of $`1` elsewhere. -/
 theorem hexagonWeight_eq_prod_coveredSquares {a s s' : Fin n} {x y : GridState n}
     (P : GridHexagonBetween a s s' x y) :
     G.hexagonWeight R P =
       ∏ p ∈ P.coveredSquares, if p ∈ G.OSet then MvPolynomial.X p.1 else 1 :=
   G.OMonomialOfSquares_eq_prod_ite R _
 
-/-- The weight of a hexagon of a validated column commutation times the variable of `C.column` is
-the weight of its underlying rectangle. -/
+/-- The weight of a hexagon of a validated column commutation times the variable of {lean}`C.column`
+is the weight of its underlying rectangle. -/
 theorem X_mul_hexagonWeight {C : ColumnCommutationData G} {x y : GridState n}
     (P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y) :
     MvPolynomial.X C.column * G.hexagonWeight R P = G.OMonomial R P.toGridRectangle := by
@@ -617,7 +639,7 @@ theorem X_mul_hexagonWeight {C : ColumnCommutationData G} {x y : GridState n}
     X_pow_eq_monomial, monomial_mul_monomial, one_mul]
 
 /-- The weight of a hexagon turning on its initial side: the product of the variables of the
-`O`-markings it carries. -/
+{name}`O`-markings it carries. -/
 noncomputable def initialHexagonWeight {a s s' : Fin n} {x y : GridState n}
     (P : GridInitialHexagonBetween a s s' x y) : MvPolynomial (Fin n) R :=
   G.OMonomialOfSquares R P.coveredSquares
@@ -630,15 +652,15 @@ theorem initialHexagonWeight_eq_OMonomialOfSquares {a s s' : Fin n} {x y : GridS
   (rfl)
 
 /-- The weight of a hexagon turning on its initial side is the squarefree monomial of the
-`O`-markings it carries. -/
+{name}`O`-markings it carries. -/
 theorem initialHexagonWeight_eq_monomial {a s s' : Fin n} {x y : GridState n}
     (P : GridInitialHexagonBetween a s s' x y) :
     G.initialHexagonWeight R P =
       monomial (∑ c ∈ G.OColumnsOfSquares P.coveredSquares, Finsupp.single c 1) 1 :=
   G.OMonomialOfSquares_eq_monomial R _
 
-/-- The weight of a hexagon turning on its initial side is the product, over the squares it
-covers, of the variable of the square's column at the `O`-marked squares and of `1` elsewhere. -/
+/-- The weight of a hexagon turning on its initial side is the product, over the squares it covers,
+of the variable of the square's column at the {name}`O`-marked squares and of $`1` elsewhere. -/
 theorem initialHexagonWeight_eq_prod_coveredSquares {a s s' : Fin n} {x y : GridState n}
     (P : GridInitialHexagonBetween a s s' x y) :
     G.initialHexagonWeight R P =
@@ -646,7 +668,7 @@ theorem initialHexagonWeight_eq_prod_coveredSquares {a s s' : Fin n} {x y : Grid
   G.OMonomialOfSquares_eq_prod_ite R _
 
 /-- The weight of a hexagon turning on its initial side times the variable of the column after
-`C.column` is the weight of its underlying rectangle. -/
+{lean}`C.column` is the weight of its underlying rectangle. -/
 theorem X_mul_initialHexagonWeight {C : ColumnCommutationData G} {x y : GridState n}
     (P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     MvPolynomial.X (finRotate n C.column) * G.initialHexagonWeight R P =
@@ -656,8 +678,8 @@ theorem X_mul_initialHexagonWeight {C : ColumnCommutationData G} {x y : GridStat
     Finset.sum_insert (by simp [P.mem_coveredSquares]), ← pow_one (MvPolynomial.X _),
     X_pow_eq_monomial, monomial_mul_monomial, one_mul]
 
-/-- The matrix coefficient from `x` to `y` of the map counting hexagons turning on their terminal
-side: the sum of the weights of the counted ones. -/
+/-- The matrix coefficient from {lean}`x` to {lean}`y` of the map counting hexagons turning on their
+terminal side: the sum of the weights of the counted ones. -/
 noncomputable def hexagonCoefficient (C : ColumnCommutationData G) (x y : GridState n) :
     MvPolynomial (Fin n) R :=
   ∑ P ∈ G.hexagons C x y, G.hexagonWeight R P
@@ -668,8 +690,8 @@ theorem hexagonCoefficient_def (C : ColumnCommutationData G) (x y : GridState n)
     G.hexagonCoefficient R C x y = ∑ P ∈ G.hexagons C x y, G.hexagonWeight R P :=
   (rfl)
 
-/-- The matrix coefficient from `x` to `y` of the map counting hexagons turning on their initial
-side: the sum of the weights of the counted ones. -/
+/-- The matrix coefficient from {lean}`x` to {lean}`y` of the map counting hexagons turning on their
+initial side: the sum of the weights of the counted ones. -/
 noncomputable def initialHexagonCoefficient (C : ColumnCommutationData G) (x y : GridState n) :
     MvPolynomial (Fin n) R :=
   ∑ P ∈ G.initialHexagons C x y, G.initialHexagonWeight R P
@@ -681,9 +703,9 @@ theorem initialHexagonCoefficient_def (C : ColumnCommutationData G) (x y : GridS
       ∑ P ∈ G.initialHexagons C x y, G.initialHexagonWeight R P :=
   (rfl)
 
-/-- The map `GC⁻(G) → GC⁻(G)` of the validated column commutation `C` counting the hexagons that
-turn on their terminal side, linear over the polynomial ring: a generator `x` goes to the sum over
-the counted hexagons from `x` of their weights times their targets. -/
+/-- The map $`GC^-(G) \to GC^-(G)` of the validated column commutation {name}`C` counting the
+hexagons that turn on their terminal side, linear over the polynomial ring: a generator $`x` goes to
+the sum over the counted hexagons from $`x` of their weights times their targets. -/
 noncomputable def hexagonMap (C : ColumnCommutationData G) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   GridChain.matrixMap R (G.hexagonCoefficient R C)
@@ -700,8 +722,8 @@ theorem hexagonMap_apply_apply (C : ColumnCommutationData G) (c : GridChainMinus
     G.hexagonMap R C c y = c.sum fun x p => p * G.hexagonCoefficient R C x y :=
   GridChain.matrixMap_apply_apply R _ c y
 
-/-- The map `GC⁻(G) → GC⁻(G)` of the validated column commutation `C` counting the hexagons that
-turn on their initial side, linear over the polynomial ring. -/
+/-- The map $`GC^-(G) \to GC^-(G)` of the validated column commutation {name}`C` counting the
+hexagons that turn on their initial side, linear over the polynomial ring. -/
 noncomputable def initialHexagonMap (C : ColumnCommutationData G) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   GridChain.matrixMap R (G.initialHexagonCoefficient R C)
@@ -718,11 +740,11 @@ theorem initialHexagonMap_apply_apply (C : ColumnCommutationData G) (c : GridCha
     G.initialHexagonMap R C c y = c.sum fun x p => p * G.initialHexagonCoefficient R C x y :=
   GridChain.matrixMap_apply_apply R _ c y
 
-/-- The commutation homotopy `H : GC⁻(G) → GC⁻(G)` of the validated column commutation `C`: it
-counts the empty hexagons carrying no `X`-marking with corners at both intersection points, both
-those turning on their terminal side (`GridDiagram.hexagonMap`) and those turning on their initial
-side (`GridDiagram.initialHexagonMap`). It is the map that compares the composite of the commutation
-map with its reverse to the identity. -/
+/-- The commutation homotopy $`H : GC^-(G) \to GC^-(G)` of the validated column commutation
+{name}`C`: it counts the empty hexagons carrying no {name}`X`-marking with corners at both
+intersection points, both those turning on their terminal side ({name}`GridDiagram.hexagonMap`) and
+those turning on their initial side ({name}`GridDiagram.initialHexagonMap`). It is the map that
+compares the composite of the commutation map with its reverse to the identity. -/
 noncomputable def commutationHomotopy (C : ColumnCommutationData G) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   G.hexagonMap R C + G.initialHexagonMap R C
@@ -732,8 +754,8 @@ theorem commutationHomotopy_apply (C : ColumnCommutationData G) (c : GridChainMi
     G.commutationHomotopy R C c = G.hexagonMap R C c + G.initialHexagonMap R C c :=
   LinearMap.add_apply _ _ _
 
-/-- The matrix coefficient of the commutation homotopy from `x` to `y`, counting the hexagons
-turning on either side. -/
+/-- The matrix coefficient of the commutation homotopy from {lean}`x` to {lean}`y`, counting the
+hexagons turning on either side. -/
 noncomputable def commutationHexagonCoefficient (C : ColumnCommutationData G) (x y : GridState n) :
     MvPolynomial (Fin n) R :=
   G.hexagonCoefficient R C x y + G.initialHexagonCoefficient R C x y
@@ -752,7 +774,7 @@ theorem commutationHomotopy_single_apply (C : ColumnCommutationData G) (x y : Gr
     initialHexagonMap_single_apply, commutationHexagonCoefficient_def]
 
 /-- The coefficient formula for the commutation homotopy on an arbitrary chain: it is the
-`c`-weighted sum of the commutation hexagon coefficients. -/
+{lean}`c`-weighted sum of the commutation hexagon coefficients. -/
 @[simp]
 theorem commutationHomotopy_apply_apply (C : ColumnCommutationData G) (c : GridChainMinus R n)
     (y : GridState n) :

@@ -7,52 +7,64 @@ module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Relabeling
 public import TauCeti.KnotTheory.Grid.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unblocked and fully blocked grid differentials under the half-turn
 
-Rotating a planar grid diagram by a half-turn is an isotopy of the link it draws, and it
-preserves the convention that vertical segments cross over horizontal ones. On the torus the
-half-turn moves the square named by its lower-left corner `(c, r)` to the square named by
-`(c.rev, r.rev)`, which is `GridDiagram.rotate`, and it moves the grid point `(c, r)` to the grid
-point with both coordinates negated modulo `n`, which is `GridState.halfTurn`. A half-turn
-exchanges the south-west and north-east corners of a rectangle (and likewise the north-west and
-south-east ones), so the pair of corners lying on the source state is again the south-west and
-north-east pair. It therefore carries the rectangles counted by the unblocked differential of
-`G` to those counted by the unblocked differential of `G.rotate`
-(`GridRectangleBetween.halfTurnEquiv`), together with the markings they cover.
+Rotating a planar grid diagram by a half-turn is an isotopy of the link it draws, and it preserves
+the convention that vertical segments cross over horizontal ones. On the torus the half-turn moves
+the square named by its lower-left corner $`(c, r)` to the square named by
+$`(\operatorname{rev}(c), \operatorname{rev}(r))`, which is
+{name (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate`, and it moves the grid point
+$`(c, r)` to the grid point with both coordinates negated modulo $`n`, which is
+{name (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn`. A half-turn exchanges the
+south-west and north-east corners of a rectangle (and likewise the north-west and south-east ones),
+so the pair of corners lying on the source state is again the south-west and north-east pair. It
+therefore carries the rectangles counted by the unblocked differential of $`G` to those counted by
+the unblocked differential of $`\operatorname{rotate}(G)`
+({name (full := TauCeti.GridRectangleBetween.halfTurnEquiv)}`GridRectangleBetween.halfTurnEquiv`),
+together with the markings they cover.
 
-The variables `V_c` of `GC⁻` are indexed by the columns of the `O`-markings, and the half-turn
-moves the `O`-marking of column `c` to column `c.rev`. So the map on `GC⁻` that moves each grid
-state by `GridState.halfTurn` and renames the variables along `Fin.revPerm`
-(`GridChain.halfTurnRenameEquiv`) intertwines the unblocked differentials of `G` and of
-`G.rotate`. Setting every variable to zero, the map `GridChain.halfTurnEquiv` that moves each
-grid state by the half-turn intertwines the fully blocked differentials of `G` and of `G.rotate`.
+The variables $`V_c` of $`GC^-` are indexed by the columns of the $`O`-markings, and the half-turn
+moves the $`O`-marking of column $`c` to column {name}`Fin.rev` of $`c`. So the map on $`GC^-` that
+moves each grid state by {name (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn` and renames
+the variables along {name}`Fin.revPerm`
+({forward (full := TauCeti.GridChain.halfTurnRenameEquiv)}`GridChain.halfTurnRenameEquiv`)
+intertwines the unblocked differentials of $`G` and of $`\operatorname{rotate}(G)`. Setting every
+variable to zero, the map
+{forward (full := TauCeti.GridChain.halfTurnEquiv)}`GridChain.halfTurnEquiv` that moves each grid
+state by the half-turn intertwines the fully blocked differentials of $`G` and of
+$`\operatorname{rotate}(G)`.
 
 ## Main definitions
 
-* `TauCeti.GridChain.halfTurnRenameEquiv`: the semilinear equivalence on `GC⁻` that moves grid
-  states by the half-turn and renames the coefficient variables along `Fin.revPerm`.
-* `TauCeti.GridChain.halfTurnEquiv`: the linear equivalence on grid chains that moves grid
+* {forward}`TauCeti.GridChain.halfTurnRenameEquiv`: the semilinear equivalence on $`GC^-` that moves
+  grid states by the half-turn and renames the coefficient variables along {name}`Fin.revPerm`.
+* {forward}`TauCeti.GridChain.halfTurnEquiv`: the linear equivalence on grid chains that moves grid
   states by the half-turn.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedCoefficient_rotate_halfTurn`: the matrix coefficients of the
-  unblocked differential of `G.rotate` are the renamed coefficients of that of `G`.
-* `TauCeti.GridDiagram.unblockedDifferential_rotate_halfTurnRenameEquiv`,
-  `TauCeti.GridDiagram.unblockedDifferential_halfTurnRenameEquiv`: the half-turn
-  intertwines the unblocked differentials of `G` and of `G.rotate`, in both directions.
-* `TauCeti.GridChain.halfTurnRenameEquiv_halfTurnRenameEquiv`: the half-turn of chains is an
-  involution.
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount_rotate_halfTurn`,
-  `TauCeti.GridDiagram.fullyBlockedDifferential_rotate_halfTurnEquiv`: the half-turn preserves the
-  fully blocked rectangle counts and intertwines the fully blocked differentials.
+* {forward}`TauCeti.GridDiagram.unblockedCoefficient_rotate_halfTurn`: the matrix coefficients of
+  the unblocked differential of $`\operatorname{rotate}(G)` are the renamed coefficients of that of
+  $`G`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_rotate_halfTurnRenameEquiv`,
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_halfTurnRenameEquiv`: the half-turn
+  intertwines the unblocked differentials of $`G` and of $`\operatorname{rotate}(G)`, in both
+  directions.
+* {forward}`TauCeti.GridChain.halfTurnRenameEquiv_halfTurnRenameEquiv`: the half-turn of chains is
+  an involution.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_rotate_halfTurn`,
+  {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_rotate_halfTurnEquiv`: the half-turn
+  preserves the fully blocked rectangle counts and intertwines the fully blocked differentials.
 
 ## References
 
 The symmetries of grid diagrams, among them the half-turn, are in Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 3; the unblocked and fully blocked complexes are
+_Grid Homology for Knots and Links_, Chapter 3; the unblocked and fully blocked complexes are
 defined in Chapter 4.
 -/
 
@@ -68,9 +80,9 @@ section Constant
 
 variable {n : ℕ} (R : Type*) [Semiring R]
 
-/-- The linear equivalence on grid chains with coefficients in `R` that moves every grid state
-by `GridState.halfTurn`. Unlike `halfTurnRenameEquiv` it leaves the coefficients alone, as is
-appropriate for the fully blocked complex, whose coefficients are constants. -/
+/-- The linear equivalence on grid chains with coefficients in {lean}`R` that moves every grid state
+by {name}`GridState.halfTurn`. Unlike {forward}`halfTurnRenameEquiv` it leaves the coefficients
+alone, as is appropriate for the fully blocked complex, whose coefficients are constants. -/
 noncomputable def halfTurnEquiv : GridChain R n ≃ₗ[R] GridChain R n :=
   Finsupp.domLCongr (Function.Involutive.toPerm _ GridState.halfTurn_involutive)
 
@@ -95,8 +107,8 @@ theorem halfTurnEquiv_halfTurnEquiv (c : GridChain R n) :
   ext y : 1
   rw [halfTurnEquiv_apply, halfTurnEquiv_apply, GridState.halfTurn_halfTurn]
 
-/-- The half-turn of chains is its own inverse, so the forward lemmas `halfTurnEquiv_apply` and
-`halfTurnEquiv_single` also drive the inverse map. -/
+/-- The half-turn of chains is its own inverse, so the forward lemmas {name}`halfTurnEquiv_apply`
+and {name}`halfTurnEquiv_single` also drive the inverse map. -/
 @[simp]
 theorem halfTurnEquiv_symm : (halfTurnEquiv R).symm = halfTurnEquiv R (n := n) := by
   rw [halfTurnEquiv, Finsupp.domLCongr_symm,
@@ -106,9 +118,9 @@ end Constant
 
 variable {n : ℕ} (R : Type*) [CommSemiring R]
 
-/-- The semilinear equivalence on `GC⁻` induced by the half-turn: it moves every grid state by
-`GridState.halfTurn` and renames the coefficient variables along `Fin.revPerm`, the column
-permutation by which `GridDiagram.rotate` moves the `O`-markings. -/
+/-- The semilinear equivalence on $`GC^-` induced by the half-turn: it moves every grid state by
+{name}`GridState.halfTurn` and renames the coefficient variables along {name}`Fin.revPerm`, the
+column permutation by which {name}`GridDiagram.rotate` moves the $`O`-markings. -/
 noncomputable def halfTurnRenameEquiv :
     GridChainMinus R n ≃ₛₗ[((renameEquiv R (Fin.revPerm (n := n))).toRingEquiv :
       MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) R)] GridChainMinus R n :=
@@ -125,7 +137,7 @@ theorem halfTurnRenameEquiv_apply (c : GridChainMinus R n) (y : GridState n) :
     Finsupp.mapRange.linearEquiv_apply, Finsupp.mapRange_apply]
   exact RingEquiv.toSemilinearEquiv_apply _ _
 
-/-- The half-turn sends a generator with coefficient `a` to the half-turned generator with the
+/-- The half-turn sends a generator with coefficient {lean}`a` to the half-turned generator with the
 renamed coefficient. -/
 @[simp]
 theorem halfTurnRenameEquiv_single (x : GridState n) (a : MvPolynomial (Fin n) R) :
@@ -151,7 +163,7 @@ variable {n : ℕ} (G : GridDiagram n)
 
 open GridRectangleBetween
 
-/-- The half-turn preserves and reflects `X`-avoidance of a rectangle. -/
+/-- The half-turn preserves and reflects {name}`X`-avoidance of a rectangle. -/
 theorem disjoint_XSet_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangleBetween x y) :
     Disjoint (halfTurnEquiv x y r).toGridRectangle.coveredSquares G.rotate.XSet ↔
       Disjoint r.toGridRectangle.coveredSquares G.XSet := by
@@ -162,15 +174,15 @@ theorem disjoint_XSet_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangl
   · intro h c r hc
     exact h _ _ hc
 
-/-- The half-turn identifies the rectangles counted by the unblocked differentials of `G` and of
-`G.rotate`. -/
+/-- The half-turn identifies the rectangles counted by the unblocked differentials of {lean}`G` and
+of {lean}`G.rotate`. -/
 theorem mem_unblockedRectangles_rotate_halfTurnEquiv {x y : GridState n}
     (r : GridRectangleBetween x y) :
     halfTurnEquiv x y r ∈ G.rotate.unblockedRectangles x.halfTurn y.halfTurn ↔
       r ∈ G.unblockedRectangles x y := by
   simp only [mem_unblockedRectangles, isEmpty_halfTurnEquiv, disjoint_XSet_rotate_halfTurnEquiv]
 
-/-- The half-turn moves the `O`-columns a rectangle covers by `Fin.rev`. -/
+/-- The half-turn moves the {name}`O`-columns a rectangle covers by {name}`Fin.rev`. -/
 @[simp]
 theorem OColumns_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangleBetween x y) :
     G.rotate.OColumns (halfTurnEquiv x y r).toGridRectangle =
@@ -181,7 +193,7 @@ theorem OColumns_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangleBetw
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The half-turn renames the variables in the weight of a rectangle along `Fin.rev`. -/
+/-- The half-turn renames the variables in the weight of a rectangle along {name}`Fin.rev`. -/
 @[simp]
 theorem OMonomial_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangleBetween x y) :
     G.rotate.OMonomial R (halfTurnEquiv x y r).toGridRectangle =
@@ -190,9 +202,9 @@ theorem OMonomial_rotate_halfTurnEquiv {x y : GridState n} (r : GridRectangleBet
     rename_monomial, Finset.sum_map, Finsupp.mapDomain_finsetSum]
   simp only [Equiv.coe_toEmbedding, Finsupp.mapDomain_single, Fin.revPerm_apply]
 
-/-- The half-turn renames the variables in the matrix coefficients of the unblocked
-differential: those of `G.rotate` between half-turned states are those of `G`, renamed along
-`Fin.rev`. -/
+/-- The half-turn renames the variables in the matrix coefficients of the unblocked differential:
+those of {lean}`G.rotate` between half-turned states are those of {lean}`G`, renamed along
+{name}`Fin.rev`. -/
 @[simp]
 theorem unblockedCoefficient_rotate_halfTurn (x y : GridState n) :
     G.rotate.unblockedCoefficient R x.halfTurn y.halfTurn =
@@ -202,9 +214,9 @@ theorem unblockedCoefficient_rotate_halfTurn (x y : GridState n) :
     (fun r => (G.mem_unblockedRectangles_rotate_halfTurnEquiv r).symm) fun r _ => ?_).symm
   rw [OMonomial_rotate_halfTurnEquiv]
 
-/-- **The half-turn is a symmetry of `GC⁻`.** Moving grid states by the half-turn and renaming
-the variables along `Fin.rev` intertwines the unblocked differentials of `G` and of
-`G.rotate`. -/
+/-- *The half-turn is a symmetry of $`GC^-`.* Moving grid states by the half-turn and renaming
+the variables along {name}`Fin.rev` intertwines the unblocked differentials of {lean}`G` and of
+{lean}`G.rotate`. -/
 theorem unblockedDifferential_rotate_comp_halfTurnRenameEquiv :
     (G.rotate.unblockedDifferential R).comp (GridChain.halfTurnRenameEquiv R).toLinearMap =
       (GridChain.halfTurnRenameEquiv R).toLinearMap.comp (G.unblockedDifferential R) := by
@@ -215,7 +227,7 @@ theorem unblockedDifferential_rotate_comp_halfTurnRenameEquiv :
     GridChain.halfTurnRenameEquiv_apply, GridState.halfTurn_halfTurn,
     unblockedCoefficient_rotate_halfTurn]
 
-/-- The half-turn intertwines the unblocked differentials of `G` and of `G.rotate`,
+/-- The half-turn intertwines the unblocked differentials of {lean}`G` and of {lean}`G.rotate`,
 pointwise. -/
 @[simp]
 theorem unblockedDifferential_rotate_halfTurnRenameEquiv (c : GridChainMinus R n) :
@@ -224,7 +236,7 @@ theorem unblockedDifferential_rotate_halfTurnRenameEquiv (c : GridChainMinus R n
   LinearMap.congr_fun (G.unblockedDifferential_rotate_comp_halfTurnRenameEquiv R) c
 
 /-- Since the half-turn is an involution, it also intertwines the unblocked differentials of
-`G.rotate` and of `G`. -/
+{lean}`G.rotate` and of {lean}`G`. -/
 theorem unblockedDifferential_halfTurnRenameEquiv (c : GridChainMinus R n) :
     G.unblockedDifferential R (GridChain.halfTurnRenameEquiv R c) =
       GridChain.halfTurnRenameEquiv R (G.rotate.unblockedDifferential R c) := by
@@ -232,8 +244,8 @@ theorem unblockedDifferential_halfTurnRenameEquiv (c : GridChainMinus R n) :
 
 /-! ### The fully blocked differential -/
 
-/-- The half-turn preserves the fully blocked rectangle counts: those of `G.rotate` between
-half-turned states are those of `G`. -/
+/-- The half-turn preserves the fully blocked rectangle counts: those of {lean}`G.rotate` between
+half-turned states are those of {lean}`G`. -/
 @[simp]
 theorem fullyBlockedRectangleCount_rotate_halfTurn (x y : GridState n) :
     G.rotate.fullyBlockedRectangleCount x.halfTurn y.halfTurn =
@@ -241,8 +253,8 @@ theorem fullyBlockedRectangleCount_rotate_halfTurn (x y : GridState n) :
   rw [fullyBlockedRectangleCount_eq_constantCoeff, fullyBlockedRectangleCount_eq_constantCoeff,
     unblockedCoefficient_rotate_halfTurn, constantCoeff_rename]
 
-/-- **The half-turn is a symmetry of the fully blocked complex.** Moving grid states by the
-half-turn intertwines the fully blocked differentials of `G` and of `G.rotate`. -/
+/-- *The half-turn is a symmetry of the fully blocked complex.* Moving grid states by the
+half-turn intertwines the fully blocked differentials of {lean}`G` and of {lean}`G.rotate`. -/
 theorem fullyBlockedDifferential_rotate_comp_halfTurnEquiv :
     G.rotate.fullyBlockedDifferential ∘ₗ (GridChain.halfTurnEquiv (ZMod 2)).toLinearMap =
       (GridChain.halfTurnEquiv (ZMod 2)).toLinearMap ∘ₗ G.fullyBlockedDifferential := by
@@ -253,7 +265,7 @@ theorem fullyBlockedDifferential_rotate_comp_halfTurnEquiv :
     GridChain.halfTurnEquiv_apply, GridState.halfTurn_halfTurn,
     fullyBlockedRectangleCount_rotate_halfTurn]
 
-/-- The half-turn intertwines the fully blocked differentials of `G` and of `G.rotate`,
+/-- The half-turn intertwines the fully blocked differentials of {lean}`G` and of {lean}`G.rotate`,
 pointwise. -/
 @[simp]
 theorem fullyBlockedDifferential_rotate_halfTurnEquiv (c : GridChain (ZMod 2) n) :

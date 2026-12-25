@@ -9,6 +9,9 @@ public import TauCeti.KnotTheory.Grid.Rectangle.Squares
 public import TauCeti.KnotTheory.Grid.Rotation
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling oriented grid rectangles
@@ -20,44 +23,50 @@ transports as equivalences between the rectangles joining two states and the rec
 their relabelings.
 
 Emptiness and the covered squares are a different matter, because they are defined by cyclic
-intervals and an arbitrary permutation of `Fin n` does not preserve the cyclic order. The cyclic
-permutation `finRotate n` does, by `Grid.mem_cIoo_finRotate_finRotate` and
-`Grid.mem_cIco_finRotate_finRotate`, so for it the transported rectangle is empty exactly when
-the original one is, and covers the correspondingly rotated squares. These are the rectangle-level
-facts behind the invariance of the grid differentials under the cyclic permutation moves of a
-grid diagram.
+intervals and an arbitrary permutation of {forward_lean}`Fin n` does not preserve the cyclic order.
+The cyclic permutation {forward_lean}`finRotate n` does, by
+{name (full := TauCeti.Grid.mem_cIoo_finRotate_finRotate)}`Grid.mem_cIoo_finRotate_finRotate` and
+{name (full := TauCeti.Grid.mem_cIco_finRotate_finRotate)}`Grid.mem_cIco_finRotate_finRotate`, so
+for it the transported rectangle is empty exactly when the original one is, and covers the
+correspondingly rotated squares. These are the rectangle-level facts behind the invariance of the
+grid differentials under the cyclic permutation moves of a grid diagram.
 
-The half-turn `GridState.halfTurn` relabels both the rows and the columns by negation modulo `n`,
-which reverses the cyclic order. Composed with exchanging the two side columns
-(`GridRectangleBetween.swapSides`), it transports rectangles again, and the transported rectangle
-is empty exactly when the original one is; it covers the squares obtained by reversing both
-coordinates with `Fin.rev`, which are where `GridDiagram.rotate` moves the markings.
+The half-turn {name (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn` relabels both the rows
+and the columns by negation modulo $`n`, which reverses the cyclic order. Composed with exchanging
+the two side columns
+({name (full := TauCeti.GridRectangleBetween.swapSides)}`GridRectangleBetween.swapSides`), it
+transports rectangles again, and the transported rectangle is empty exactly when the original one
+is; it covers the squares obtained by reversing both coordinates with {name}`Fin.rev`, which are
+where {name (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate` moves the markings.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleBetween.relabelRowsEquiv`: rectangles from `x` to `y` correspond to
-  rectangles from `x.relabelRows ρ` to `y.relabelRows ρ`, with the same side columns.
-* `TauCeti.GridRectangleBetween.relabelColumnsEquiv`: rectangles from `x` to `y` correspond to
-  rectangles from `x.relabelColumns κ` to `y.relabelColumns κ`, with side columns renamed by `κ`.
-* `TauCeti.GridRectangleBetween.halfTurnEquiv`: rectangles from `x` to `y` correspond to
-  rectangles from `x.halfTurn` to `y.halfTurn`.
+* {forward}`TauCeti.GridRectangleBetween.relabelRowsEquiv`: rectangles from $`x` to $`y` correspond
+  to rectangles from $`\operatorname{relabelRows}(x, \rho)` to
+  $`\operatorname{relabelRows}(y, \rho)`, with the same side columns.
+* {forward}`TauCeti.GridRectangleBetween.relabelColumnsEquiv`: rectangles from $`x` to $`y`
+  correspond to rectangles from $`\operatorname{relabelColumns}(x, \kappa)` to
+  $`\operatorname{relabelColumns}(y, \kappa)`, with side columns renamed by $`\kappa`.
+* {forward}`TauCeti.GridRectangleBetween.halfTurnEquiv`: rectangles from $`x` to $`y` correspond to
+  rectangles from {name}`TauCeti.GridState.halfTurn` of $`x` to {name}`TauCeti.GridState.halfTurn`
+  of $`y`.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.isEmpty_relabelRowsEquiv_finRotate`,
-  `TauCeti.GridRectangleBetween.isEmpty_relabelColumnsEquiv_finRotate`: a cyclic permutation
-  preserves and reflects emptiness.
-* `TauCeti.GridRectangleBetween.mem_coveredSquares_relabelRowsEquiv_finRotate`,
-  `TauCeti.GridRectangleBetween.mem_coveredSquares_relabelColumnsEquiv_finRotate`: a cyclic
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_relabelRowsEquiv_finRotate`,
+  {forward}`TauCeti.GridRectangleBetween.isEmpty_relabelColumnsEquiv_finRotate`: a cyclic
+  permutation preserves and reflects emptiness.
+* {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_relabelRowsEquiv_finRotate`,
+  {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_relabelColumnsEquiv_finRotate`: a cyclic
   permutation rotates the covered squares.
-* `TauCeti.GridRectangleBetween.isEmpty_halfTurnEquiv`,
-  `TauCeti.GridRectangleBetween.mem_coveredSquares_halfTurnEquiv`: the half-turn preserves and
-  reflects emptiness, and reverses the covered squares.
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_halfTurnEquiv`,
+  {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_halfTurnEquiv`: the half-turn preserves
+  and reflects emptiness, and reverses the covered squares.
 
 ## References
 
 Cyclic permutations of a toroidal grid diagram and their effect on rectangles follow
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -279,9 +288,9 @@ theorem mem_coveredSquares_relabelColumnsEquiv_finRotate (R : GridRectangleBetwe
 
 /-! ### Half-turn -/
 
-/-- The half-turn `GridState.halfTurn` transports the oriented rectangles between two grid
-states. It negates the side columns modulo `n`, which reverses their cyclic order, so the image
-of the terminal side column becomes the initial one: the rectangle is relabeled in its columns
+/-- The half-turn {name}`GridState.halfTurn` transports the oriented rectangles between two grid
+states. It negates the side columns modulo {lean}`n`, which reverses their cyclic order, so the
+image of the terminal side column becomes the initial one: the rectangle is relabeled in its columns
 and rows by negation and then has its two sides exchanged. -/
 def halfTurnEquiv (x y : GridState n) :
     GridRectangleBetween x y ≃ GridRectangleBetween x.halfTurn y.halfTurn where
@@ -418,8 +427,9 @@ theorem card_source_pointSet_inter_halfTurnEquiv (R : GridRectangleBetween x y) 
   rw [card_pointSet_inter_coveredSquares, card_pointSet_inter_coveredSquares,
     card_pointSet_inter_interior_halfTurnEquiv]
 
-/-- The half-turn preserves the number of marking squares covered by a rectangle. Marking
-square coordinates use `rotate`, whereas rectangle corners use `halfTurn`. -/
+/-- The half-turn preserves the number of marking squares covered by a rectangle. Marking square
+coordinates use {name (full := TauCeti.GridState.rotate)}`rotate`, whereas rectangle corners use
+{name (full := TauCeti.GridState.halfTurn)}`halfTurn`. -/
 theorem card_pointSet_inter_halfTurnEquiv (R : GridRectangleBetween x y) (m : GridState n) :
     (m.rotate.pointSet ∩ (halfTurnEquiv x y R).toGridRectangle.coveredSquares).card =
       (m.pointSet ∩ R.toGridRectangle.coveredSquares).card := by

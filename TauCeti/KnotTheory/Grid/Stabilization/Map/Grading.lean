@@ -8,54 +8,70 @@ module
 public import TauCeti.KnotTheory.Grid.Stabilization.Grading
 public import TauCeti.KnotTheory.Grid.Stabilization.Map.Basic
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chain map of an `X`-stabilization preserves the bigrading
+# The chain map of an $`X`-stabilization preserves the bigrading
 
-Let `G` be a grid diagram of size `n` with an odd number of link components, let `s` be a column,
-and let `G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the
-`X`-marking of column `s`. Adding the center of the new block to a state of `G` lowers its
-doubled Alexander grading by two (`GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint`), so the
-parity criterion `GridDiagram.even_alexanderTwoℤ_iff` shows that `G'` again has an odd number of
-components (`OddComponentGridDiagram.stabilizeX`, in `Stabilization/Grading.lean`). Both
-unblocked complexes `GC⁻(G')` and `GC⁻(G)` therefore carry the (`O`-Maslov, Alexander) bigrading
-of `Grading/Unblocked/Chain.lean`.
+Let $`G` be a grid diagram of size $`n` with an odd number of link components, let $`s` be a column,
+and let $`G'` =
+{lean}`fun {n : ℕ} (G : TauCeti.GridDiagram n) (s : Fin n) => G.stabilizeX s.castSucc (G.X s).castSucc s`
+applied to $`G` and $`s` be the stabilization splitting the $`X`-marking of column $`s`. Adding the
+center of the new block to a state of $`G` lowers its doubled Alexander grading by two
+({name (full := TauCeti.GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint)}`GridDiagram.alexanderTwoℤ_stabilizeX_insertPoint`),
+so the parity criterion
+{name (full := TauCeti.GridDiagram.even_alexanderTwoℤ_iff)}`GridDiagram.even_alexanderTwoℤ_iff`
+shows that $`G'` again has an odd number of components
+({name (full := TauCeti.OddComponentGridDiagram.stabilizeX)}`OddComponentGridDiagram.stabilizeX`, in
+{module}`TauCeti.KnotTheory.Grid.Stabilization.Grading`). Both unblocked complexes
+$`\mathit{GC}^-(G')` and $`\mathit{GC}^-(G)` therefore carry the ($`O`-Maslov, Alexander) bigrading
+of {module}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`.
 
 This file proves that the coefficient formula for the stabilization comparison has bidegree
-`(0, 0)` over every commutative ring. On a chain `c` it is `H_I^N` applied to the
-off-center part of `c`, followed by the renaming `V_j ↦ V_{s.predAbove j}` that merges the two
-variables of the new block. A monomial `V^e · y` of `c`, for
-`y` an off-center state, therefore contributes terms `V^{e + O(r)} · x` with the exponent renamed,
-one for each rectangle `r` of the `X₂`-homotopy from `y` to the state `x'` obtained by inserting the
-center of the new block into `x`. Renaming variables does not change the total degree, and each
-such term has the bigrading of `V^e · y` (`GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty` and
-`GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
+$`(0, 0)` over every commutative ring. On a chain $`c` it is $`H_I^N` applied to the off-center part
+of $`c`, followed by the renaming $`V_j \mapsto V_{\operatorname{predAbove}_s(j)}` that merges the
+two variables of the new block. A monomial $`V^e \cdot y` of $`c`, for $`y` an off-center state,
+therefore contributes terms $`V^{e + O(r)} \cdot x` with the exponent renamed, one for each
+rectangle $`r` of the $`X_2`-homotopy from $`y` to the state $`x'` obtained by inserting the center
+of the new block into $`x`. Renaming variables does not change the total degree, and each such term
+has the bigrading of $`V^e \cdot y`
+({name (full := TauCeti.GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty)}`GridDiagram.maslovOℤ_stabilizeX_eq_of_isEmpty`
+and
+{name (full := TauCeti.GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles)}`GridDiagram.alexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
 
-This formula is the underlying function of `GridDiagram.stabilizeXChainMap`
-(`GridDiagram.stabilizeXChainMap_apply`). Over a commutative ring of characteristic two,
-it is also the component of `GridDiagram.stabilizeXMap` (`GridDiagram.stabilizeXMap_f_apply`),
-so that chain map has bidegree `(0, 0)`.
+This formula is the underlying function of
+{name (scope := "TauCeti.KnotTheory.Grid.Stabilization.Homology")}`TauCeti.GridDiagram.stabilizeXChainMap`
+({name (scope := "TauCeti.KnotTheory.Grid.Stabilization.Homology")}`TauCeti.GridDiagram.stabilizeXChainMap_apply`).
+Over a commutative ring of characteristic two, it is also the component of
+{name (full := TauCeti.GridDiagram.stabilizeXMap)}`GridDiagram.stabilizeXMap`
+({name (full := TauCeti.GridDiagram.stabilizeXMap_f_apply)}`GridDiagram.stabilizeXMap_f_apply`), so
+that chain map has bidegree $`(0, 0)`.
 
-Since `stabilizeXMap` is a quasi-isomorphism (`GridDiagram.quasiIso_stabilizeXMap`), this is the
-chain-level input for identifying the bigraded homologies `GH⁻(G')` and `GH⁻(G)`, and so the
-invariants `τ` of a knot grid and of this stabilization.
+Since {forward_lean (ns := TauCeti.GridDiagram)}`stabilizeXMap` is a quasi-isomorphism
+({name (full := TauCeti.GridDiagram.quasiIso_stabilizeXMap)}`GridDiagram.quasiIso_stabilizeXMap`),
+this is the chain-level input for identifying the bigraded homologies $`\mathit{GH}^-(G')` and
+$`\mathit{GH}^-(G)`, and so the invariants $`\tau` of a knot grid and of this stabilization.
 
-The same holds, for any number of link components, for the (`O`-Maslov, collapsed Alexander)
-bigrading (`GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
+The same holds, for any number of link components, for the ($`O`-Maslov, collapsed Alexander)
+bigrading
+({name (full := TauCeti.GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles)}`GridDiagram.collapsedAlexander_stabilizeX_eq_of_mem_XHomotopyRectangles`).
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece`:
-  the stabilization coefficient formula preserves the bigrading of `GC⁻` over every
+* {forward}`TauCeti.OddComponentGridDiagram.stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece`:
+  the stabilization coefficient formula preserves the bigrading of $`\mathit{GC}^-` over every
   commutative ring.
-* `TauCeti.GridDiagram.stabilizeXCoefficientFormula_mem_collapsedBigradedChainMinusPiece`: it
-  preserves the collapsed bigrading of `GC⁻` of a diagram with any number of components.
+* {forward}`TauCeti.GridDiagram.stabilizeXCoefficientFormula_mem_collapsedBigradedChainMinusPiece`:
+  it preserves the collapsed bigrading of $`\mathit{GC}^-` of a diagram with any number of
+  components.
 
 ## References
 
 This is the statement that the stabilization quasi-isomorphism is bigraded, in the proof of
-stabilization invariance in Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
-Section 5.2, and Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+stabilization invariance in Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
+Section 5.2, and Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 Section 3.2.
 -/
 
@@ -69,8 +85,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (s : Fin n) (R : Type*) [CommRing R]
 
-/-- Every monomial `V^e · x` of the image of a chain `c` under the stabilization map has the
-collapsed bidegree of some monomial `V^d · y` of `c`. -/
+/-- Every monomial $`V^e \cdot x` of the image of a chain {lean}`c` under the stabilization map has
+the collapsed bidegree of some monomial $`V^d \cdot y` of {lean}`c`. -/
 private theorem exists_collapsedMonomialBidegree_eq_of_mem_support
     {c : GridChainMinus R (n + 1)} {x : GridState n} {e : Fin n →₀ ℕ}
     (he : e ∈ (Finsupp.mapRange (rename s.predAbove) (map_zero _)
@@ -99,10 +115,10 @@ private theorem exists_collapsedMonomialBidegree_eq_of_mem_support
       smul_eq_mul, mul_one] <;>
     push_cast <;> omega
 
-/-- **The stabilization coefficient formula preserves the collapsed bigrading.** For the
-stabilization splitting the `X`-marking of column `s` of a diagram with any number of components,
-the displayed formula sends a chain of `GC⁻(G')` of collapsed bidegree `g` to a chain of `GC⁻(G)`
-of the same collapsed bidegree over any commutative ring. -/
+/-- *The stabilization coefficient formula preserves the collapsed bigrading.* For the stabilization
+splitting the {name}`X`-marking of column {lean}`s` of a diagram with any number of components, the
+displayed formula sends a chain of $`\mathit{GC}^-(G')` of collapsed bidegree {lean}`g` to a chain
+of $`\mathit{GC}^-(G)` of the same collapsed bidegree over any commutative ring. -/
 theorem stabilizeXCoefficientFormula_mem_collapsedBigradedChainMinusPiece
     {g : ℤ × ℤ} {c : GridChainMinus R (n + 1)}
     (hc : c ∈ (G.stabilizeX s.castSucc (G.X s).castSucc s).collapsedBigradedChainMinusPiece R g) :
@@ -122,10 +138,11 @@ variable {n : ℕ} (G : OddComponentGridDiagram n) (s : Fin n)
 
 variable (R : Type*) [CommRing R]
 
-/-- **The stabilization coefficient formula preserves the bigrading.** For the stabilization
-splitting the `X`-marking of column `s`, the displayed formula sends a chain of `GC⁻(G')`
-homogeneous of bidegree `g` to a chain of `GC⁻(G)` homogeneous of the same bidegree over any
-commutative ring. In characteristic two, this is the component of `stabilizeXMap`. -/
+/-- *The stabilization coefficient formula preserves the bigrading.* For the stabilization splitting
+the {name}`X`-marking of column {lean}`s`, the displayed formula sends a chain of
+$`\mathit{GC}^-(G')` homogeneous of bidegree {lean}`g` to a chain of $`\mathit{GC}^-(G)` homogeneous
+of the same bidegree over any commutative ring. In characteristic two, this is the component of
+{forward_lean (ns := TauCeti.GridDiagram)}`stabilizeXMap`. -/
 theorem stabilizeXCoefficientFormula_mem_bigradedChainMinusPiece
     {g : ℤ × ℤ} {c : GridChainMinus R (n + 1)}
     (hc : c ∈ (G.stabilizeX s).bigradedChainMinusPiece R g) :

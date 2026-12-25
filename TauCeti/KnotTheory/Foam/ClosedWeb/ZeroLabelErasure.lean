@@ -10,6 +10,9 @@ public import TauCeti.KnotTheory.Foam.ClosedWeb.Labeled
 import TauCeti.Logic.Equiv.Sum
 import TauCeti.Logic.Relation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-label erasure on closed webs
@@ -19,15 +22,17 @@ trivalent vertices survive, and each bivalent vertex joins its positive incoming
 edges, which have equal labels. The resulting paths give interval edges. Components with no
 surviving endpoint give vertex-free circles, in addition to the original positive circles.
 
-`LabeledClosedWeb.eraseZeroLabels` packages the resulting positive web with the original
-cyclic slots at every surviving vertex. Its isomorphisms for disjoint union and reversal
-identify the erasure of a whole closed boundary with the erasures of its constituent webs.
-Their circle maps distinguish original positive circles from circles created by smoothing.
-The construction is noncomputable for the finite carriers of `ClosedWeb`.
+{forward (full := TauCeti.LabeledClosedWeb.eraseZeroLabels)}`LabeledClosedWeb.eraseZeroLabels`
+packages the resulting positive web with the original cyclic slots at every surviving vertex. Its
+isomorphisms for disjoint union and reversal identify the erasure of a whole closed boundary with
+the erasures of its constituent webs. Their circle maps distinguish original positive circles from
+circles created by smoothing. The construction is noncomputable for the finite carriers of
+{forward_lean (ns := TauCeti.LabeledClosedWeb.SmoothsTo)}`ClosedWeb`.
 
-The smoothing rule is the web part of Robert–Wagner, *A closed formula for the evaluation
-of sl(N)-foams*, arXiv:1702.04140v3, Lemma 3.22. The construction uses directed edge
-occurrences of `ClosedWeb`, so interval loops and parallel edges are allowed.
+The smoothing rule is the web part of Robert–Wagner, *A closed formula for the evaluation of
+sl(N)-foams*, arXiv:1702.04140v3, Lemma 3.22. The construction uses directed edge occurrences of
+{forward_lean (ns := TauCeti.LabeledClosedWeb.SmoothsTo)}`ClosedWeb`, so interval loops and parallel
+edges are allowed.
 -/
 
 public section
@@ -205,8 +210,9 @@ def smoothingLabel (c : W.SmoothingComponent) : ℕ+ :=
 @[simp] theorem smoothingLabel_smoothingComponent (e : W.PositiveEdge) :
     (W.smoothingLabel (W.smoothingComponent e) : ℕ) = W.edgeLabel e.val := (rfl)
 
-/-- A component has an endpoint of orientation `b` if it reaches a retained vertex at such
-an end of one of its original edges. Here `false` denotes the source and `true` the target. -/
+/-- A component has an endpoint of orientation {lean}`b` if it reaches a retained vertex at such an
+end of one of its original edges. Here {name}`false` denotes the source and {name}`true` the target.
+-/
 def HasSmoothingEndpoint (c : W.SmoothingComponent) (b : Bool) : Prop :=
   ∃ e : W.PositiveEdge, W.smoothingComponent e = c ∧ W.IsRetainedVertex (W.incident (e.val, b))
 

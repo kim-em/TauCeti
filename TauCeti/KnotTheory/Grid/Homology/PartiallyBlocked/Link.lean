@@ -6,64 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply blocked grid homology of a link
 
-For a grid diagram `G` of size `n` presenting an `ℓ`-component link, simply blocked grid homology
-`G-hat` blocks one `O`-marking on each component: it is the homology of the unblocked grid complex
-`GC⁻` with the variables of a set `S` of columns set to zero, where `S` contains exactly one
-column of each link component. In terms of partially blocked grid homology it is
-`G.partiallyBlockedHomology S` for a set `S` on which `G.componentOfColumn` is a bijection onto
-the components, `Set.BijOn G.componentOfColumn S Set.univ`. Such sets exist
-(`exists_bijOn_componentOfColumn`), and each has `ℓ` columns
-(`card_eq_componentCount_of_bijOn`). For a knot, `S` is a single column and this is the simply
-blocked homology of `TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`
-(`TauCeti.GridDiagram.IsKnot.partiallyBlockedHomologySingletonEquiv`).
+For a grid diagram $`G` of size $`n` presenting an $`\mathcal{l}`-component link, simply blocked
+grid homology $`\widehat{GH}` blocks one $`O`-marking on each component: it is the homology of the
+unblocked grid complex $`GC^-` with the variables of a set $`S` of columns set to zero, where $`S`
+contains exactly one column of each link component. In terms of partially blocked grid homology it
+is {forward_lean (ns := TauCeti)}`(G : GridDiagram n).partiallyBlockedHomology S`
+for a set $`S` on which
+{name (scope := "TauCeti.KnotTheory.Grid.Diagram.Components")}`TauCeti.GridDiagram.componentOfColumn`
+of $`G` is a bijection onto the components, {name}`Set.BijOn` for
+{name (scope := "TauCeti.KnotTheory.Grid.Diagram.Components")}`TauCeti.GridDiagram.componentOfColumn`
+of $`G`, $`S` and {name}`Set.univ`. Such sets exist
+({name (full := TauCeti.GridDiagram.exists_bijOn_componentOfColumn)}`exists_bijOn_componentOfColumn`),
+and each has $`\mathcal{l}` columns
+({name (full := TauCeti.GridDiagram.card_eq_componentCount_of_bijOn)}`card_eq_componentCount_of_bijOn`).
+For a knot, $`S` is a single column and this is the simply blocked homology of
+{name}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`
+({name}`TauCeti.GridDiagram.IsKnot.partiallyBlockedHomologySingletonEquiv`).
 
 This file proves the basic properties of this homology.
 
-* **The variables act by zero.** The variable `V_t` of any column is chain homotopic to the
-  variable `V_i` of the blocked column `i` on its component, which vanishes on the blocked complex,
-  so `V_t` acts by zero on homology (`quotientHomologyClass_X_smul_eq_zero`).
-* **The dimension formula.** Fully blocked grid homology `GH~` has
-  `dim GH~ = 2 ^ (n - ℓ) · dim G-hat`
-  (`finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`), the dimension count of the
-  isomorphism `GH~ ≅ G-hat ⊗ W ^ (n - ℓ)` of Ozsváth--Stipsicz--Szabó, with `W`
-  two-dimensional. In particular `G-hat` is finite-dimensional.
-* **Independence of the blocked markings.** Changing the blocked column `i` of a component to
-  another column `j` of the same component gives an explicit equivalence of the homologies, along
-  a null-homotopy `H` of `V_i + V_j` (`partiallyBlockedHomologyEquivOfHomotopy`): it sends the
-  class of `b`, for `V_i • a + ∂⁻ b` blocked for the other columns, to the class of `H a + b`.
-  This is the comparison of the quotients of the complex blocked at the other columns by the
-  homotopic injective chain maps `V_i` and `V_j`
-  (`LinearMap.homologyEquivOfHomotopicInjective`). For any two choices of one column on each
+* *The variables act by zero.* The variable $`V_t` of any column is chain homotopic to the variable
+  $`V_i` of the blocked column $`i` on its component, which vanishes on the blocked complex, so
+  $`V_t` acts by zero on homology
+  ({forward (full := TauCeti.GridDiagram.quotientHomologyClass_X_smul_eq_zero)}`quotientHomologyClass_X_smul_eq_zero`).
+* *The dimension formula.* Fully blocked grid homology $`\widetilde{GH}` has
+  $`\dim \widetilde{GH} = 2^{n - \ell} \cdot \dim \widehat{GH}`
+  ({forward (full := TauCeti.GridDiagram.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul)}`finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`),
+  the dimension count of the isomorphism $`\widetilde{GH} \cong \widehat{GH} \otimes W^{n - \ell}`
+  of Ozsváth--Stipsicz--Szabó, with $`W` two-dimensional. In particular $`\widehat{GH}` is
+  finite-dimensional.
+* *Independence of the blocked markings.* Changing the blocked column $`i` of a component to another
+  column $`j` of the same component gives an explicit equivalence of the homologies, along a
+  null-homotopy $`H` of $`V_i + V_j`
+  ({forward (full := TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy)}`partiallyBlockedHomologyEquivOfHomotopy`):
+  it sends the class of $`b`, for $`V_i \cdot a + \partial^- b` blocked for the other columns, to
+  the class of $`H(a) + b`. This is the comparison of the quotients of the complex blocked at the
+  other columns by the homotopic injective chain maps $`V_i` and $`V_j`
+  ({name}`LinearMap.homologyEquivOfHomotopicInjective`). For any two choices of one column on each
   component the homologies have the same dimension and are isomorphic
-  (`nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn`).
+  ({forward (full := TauCeti.GridDiagram.nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn)}`nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn`).
 
 The bigraded refinement, with the collapsed Alexander grading of a link, is not treated here.
 
 ## Main results
 
-* `TauCeti.GridDiagram.quotientHomologyClass_X_smul_eq_zero`: the variables act by zero on the
-  partially blocked homology of columns meeting every component.
-* `TauCeti.GridDiagram.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`:
-  `dim GH~ = 2 ^ (n - ℓ) · dim G-hat`.
-* `TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy`,
-  `TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy_mk` and
-  `TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy_symm_mk`: the change of one blocked
-  column along a homotopy, and its two directions on classes of chains.
-* `TauCeti.GridDiagram.finrank_partiallyBlockedHomology_eq_of_bijOn` and
-  `TauCeti.GridDiagram.nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn`: independence of
-  the choice of one column on each component.
+* {forward}`TauCeti.GridDiagram.quotientHomologyClass_X_smul_eq_zero`: the variables act by zero on
+  the partially blocked homology of columns meeting every component.
+* {forward}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`:
+  $`\dim \widetilde{GH} = 2^{n - \ell} \cdot \dim \widehat{GH}`.
+* {forward}`TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy`,
+  {forward}`TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy_mk` and
+  {forward}`TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy_symm_mk`: the change of one
+  blocked column along a homotopy, and its two directions on classes of chains.
+* {forward}`TauCeti.GridDiagram.finrank_partiallyBlockedHomology_eq_of_bijOn` and
+  {forward}`TauCeti.GridDiagram.nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn`:
+  independence of the choice of one column on each component.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 8.2 (Definition 8.2.7 of simply blocked grid homology of a
   link, Propositions 8.2.8 and 8.2.9) and Section 4.6 (Lemma 4.6.9 and Proposition 4.6.15 for
   knots).
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2.
 -/
 
@@ -81,9 +93,9 @@ local notation "F" => ZMod 2
 
 /-! ### The variables act by zero -/
 
-/-- **The variables act by zero on partially blocked homology.** If the column `t` lies on the
-link component of a blocked column `i`, then multiplying a cycle by the variable `V_t` gives a
-boundary: `V_t` is chain homotopic to `V_i`, which is zero on the blocked complex. -/
+/-- *The variables act by zero on partially blocked homology.* If the column {lean}`t` lies on the
+link component of a blocked column {lean}`i`, then multiplying a cycle by the variable $`V_t` gives
+a boundary: $`V_t` is chain homotopic to $`V_i`, which is zero on the blocked complex. -/
 theorem quotientHomologyClass_X_smul_eq_zero {S : Finset (Fin n)} {i t : Fin n}
     (hti : G.componentPerm.SameCycle t i) (hi : i ∈ S) {c : GridChainMinus F n}
     (hc : G.unblockedDifferential F c ∈ blockedChains F S) :
@@ -103,10 +115,11 @@ theorem quotientHomologyClass_X_smul_eq_zero {S : Finset (Fin n)} {i t : Fin n}
 
 /-! ### The dimension formula -/
 
-/-- **The dimension of fully blocked grid homology of a link.** For a grid of size `n` presenting
-an `ℓ`-component link, and a set `S` containing exactly one column of each component, the fully
-blocked grid homology `GH~` has `2 ^ (n - ℓ)` times the dimension of the simply blocked homology
-`G.partiallyBlockedHomology S`. This is the dimension count of `GH~ ≅ G-hat ⊗ W ^ (n - ℓ)`. -/
+/-- *The dimension of fully blocked grid homology of a link.* For a grid of size {lean}`n`
+presenting an $`\mathcal{l}`-component link, and a set {lean}`S` containing exactly one column of
+each component, the fully blocked grid homology $`\widetilde{GH}` has $`2^{n - \mathcal{l}}` times
+the dimension of the simply blocked homology {lean}`G.partiallyBlockedHomology S`. This is the
+dimension count of $`\widetilde{GH} \cong \widehat{GH} \otimes W^{n - \ell}`. -/
 theorem finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul {S : Finset (Fin n)}
     (hS : Set.BijOn G.componentOfColumn S Set.univ) :
     Module.finrank F G.fullyBlockedHomology =
@@ -114,8 +127,8 @@ theorem finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul {S : Fins
   rw [G.finrank_fullyBlockedHomology_eq_two_pow_mul (G.exists_mem_sameCycle_of_surjOn hS.surjOn),
     G.card_eq_componentCount_of_bijOn hS]
 
-/-- **The dimension of simply blocked homology of a link does not depend on the blocked
-markings.** Any two sets containing exactly one column of each link component give partially
+/-- *The dimension of simply blocked homology of a link does not depend on the blocked
+markings.* Any two sets containing exactly one column of each link component give partially
 blocked homologies of the same dimension. -/
 theorem finrank_partiallyBlockedHomology_eq_of_bijOn {S S' : Finset (Fin n)}
     (hS : Set.BijOn G.componentOfColumn S Set.univ)
@@ -126,7 +139,7 @@ theorem finrank_partiallyBlockedHomology_eq_of_bijOn {S S' : Finset (Fin n)}
     (G.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul hS')
   exact Nat.eq_of_mul_eq_mul_left (Nat.two_pow_pos _) h
 
-/-- **Simply blocked homology of a link does not depend on the blocked markings.** Any two sets
+/-- *Simply blocked homology of a link does not depend on the blocked markings.* Any two sets
 containing exactly one column of each link component give isomorphic partially blocked
 homologies. -/
 theorem nonempty_linearEquiv_partiallyBlockedHomology_of_bijOn {S S' : Finset (Fin n)}
@@ -144,7 +157,8 @@ section Homotopy
 variable {S : Finset (Fin n)} {i j : Fin n}
   {H : GridChainMinus F n →ₗ[MvPolynomial (Fin n) F] GridChainMinus F n}
 
-/-- If `V_i • a + ∂⁻ b` is blocked for `S`, then the boundary of `b` is blocked for `S` and `i`. -/
+/-- If $`V_i \cdot a + \partial^- b` is blocked for {lean}`S`, then the boundary of {lean}`b` is
+blocked for {lean}`S` and {lean}`i`. -/
 theorem unblockedDifferential_mem_blockedChains_insert {a b : GridChainMinus F n}
     (hab : (MvPolynomial.X i : MvPolynomial (Fin n) F) • a + G.unblockedDifferential F b ∈
       blockedChains F S) :
@@ -156,14 +170,19 @@ variable (hi : i ∉ S) (hj : j ∉ S)
   (hH : G.unblockedDifferential F ∘ₗ H + H ∘ₗ G.unblockedDifferential F =
     (MvPolynomial.X i + MvPolynomial.X j : MvPolynomial (Fin n) F) • LinearMap.id)
 
-/-! The proofs below work in the complex blocked at `S`, the quotient of `GC⁻` by the chains
-blocked for `S`, viewed over `𝔽₂`. Its maps are induced by maps of `GC⁻`, and the `*_mk` lemmas
-compute them on classes of chains. They hold by `rfl`. `Submodule.mapQ_apply` cannot be used
-instead: `rw` and `simp` reject these terms as not type-correct at instance transparency, since the
-`𝔽₂`-module structure of `GC⁻` coming from `Submodule.restrictScalars` agrees with the one they
-expect only after unfolding. -/
+/-! The proofs below work in the complex blocked at $`S`, the quotient of $`GC^-` by the chains
+blocked for $`S`, viewed over $`\mathbb{F}_2`. Its maps are induced by maps of $`GC^-`, and the
+lemmas {forward}`TauCeti.GridDiagram.blockedXSmul_mk`,
+{forward}`TauCeti.GridDiagram.blockedDifferential_mk`, {forward}`TauCeti.GridDiagram.blockedMap_mk`
+and {forward}`TauCeti.GridDiagram.blockedInsertMap_mk` compute them on classes of chains. They hold
+by {name}`rfl`.
+{name}`Submodule.mapQ_apply` cannot be used instead: {tactic}`rw` and {tactic}`simp` reject these
+terms as not type-correct at instance transparency, since the $`\mathbb{F}_2`-module structure of
+$`GC^-` coming from {name}`Submodule.restrictScalars` agrees with the one they expect only after
+unfolding. -/
 
-/-- Multiplication by the variable `V_k`, as an `𝔽₂`-linear map of the complex blocked at `S`. -/
+/-- Multiplication by the variable $`V_k`, as an $`\mathbb{F}_2`-linear map of the complex blocked
+at {lean}`S`. -/
 private noncomputable def blockedXSmul (k : Fin n) :
     GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F →ₗ[F]
       GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F :=
@@ -176,7 +195,7 @@ private theorem blockedXSmul_mk (k : Fin n) (c : GridChainMinus F n) :
       Submodule.Quotient.mk ((MvPolynomial.X k : MvPolynomial (Fin n) F) • c) :=
   (rfl)
 
-/-- The differential of the complex blocked at `S`, over `𝔽₂`. -/
+/-- The differential of the complex blocked at {lean}`S`, over $`\mathbb{F}_2`. -/
 private noncomputable def blockedDifferential (S : Finset (Fin n)) :
     GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F →ₗ[F]
       GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F :=
@@ -192,7 +211,7 @@ private theorem blockedDifferential_comp_self (S : Finset (Fin n)) :
   LinearMap.mapQ_comp_mapQ_eq_zero _ (G.restrictScalars_unblockedDifferential_comp_self_eq_zero F)
     _ _
 
-/-- The map induced by `H` on the complex blocked at `S`, over `𝔽₂`. -/
+/-- The map induced by {lean}`H` on the complex blocked at {lean}`S`, over $`\mathbb{F}_2`. -/
 private noncomputable def blockedMap
     (H : GridChainMinus F n →ₗ[MvPolynomial (Fin n) F] GridChainMinus F n) :
     GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F →ₗ[F]
@@ -205,7 +224,8 @@ private theorem blockedMap_mk
     blockedMap (S := S) H (Submodule.Quotient.mk c) = Submodule.Quotient.mk (H c) :=
   (rfl)
 
-/-- The quotient map from the complex blocked at `S` to the complex blocked at `S` and `k`. -/
+/-- The quotient map from the complex blocked at {lean}`S` to the complex blocked at {lean}`S` and
+{lean}`k`. -/
 private noncomputable def blockedInsertMap (k : Fin n) :
     GridChainMinus F n ⧸ (blockedChains F S).restrictScalars F →ₗ[F]
       GridChainMinus F n ⧸ (blockedChains F (insert k S)).restrictScalars F :=
@@ -280,8 +300,9 @@ private theorem blockedXSmul_add_blockedDifferential_mk {k : Fin n} {a b : GridC
   exact hab
 
 include hi hH in
-/-- If `V_i • a + ∂⁻ b` is blocked for `S`, with `i ∉ S`, and `H` is a null-homotopy of
-`V_i + V_j`, then the boundary of `H a + b` is blocked for `S` and `j`. -/
+/-- If $`V_i \cdot a + \partial^- b` is blocked for {lean}`S`, with $`i \notin S`, and {lean}`H` is
+a null-homotopy of $`V_i + V_j`, then the boundary of {lean}`H a + b` is blocked for {lean}`S` and
+{lean}`j`. -/
 theorem unblockedDifferential_add_mem_blockedChains_insert {a b : GridChainMinus F n}
     (hab : (MvPolynomial.X i : MvPolynomial (Fin n) F) • a + G.unblockedDifferential F b ∈
       blockedChains F S) :
@@ -292,11 +313,12 @@ theorem unblockedDifferential_add_mem_blockedChains_insert {a b : GridChainMinus
       (exact_blockedXSmul_blockedInsertMap j) (G.blockedInsertMap_comp j)
       (G.blockedXSmul_add_blockedDifferential_mk hab))
 
-/-- **Changing one blocked column along a homotopy.** If the columns `i` and `j` are not in `S`
-and `H` is a map on `GC⁻` with `∂⁻ H + H ∂⁻ = V_i + V_j`, then the partially blocked homologies
-of `S` with `i` and of `S` with `j` are equivalent: both are quotients of the complex blocked at
-`S` by the injective chain maps `V_i` and `V_j`, which `H` makes homotopic. Such an `H` exists
-when `i` and `j` lie on the same link component (`componentPathXHomotopy`). -/
+/-- *Changing one blocked column along a homotopy.* If the columns {lean}`i` and {lean}`j` are not
+in {lean}`S` and {lean}`H` is a map on $`GC^-` with $`\partial^- H + H \partial^- = V_i + V_j`, then
+the partially blocked homologies of {lean}`S` with {lean}`i` and of {lean}`S` with {lean}`j` are
+equivalent: both are quotients of the complex blocked at {lean}`S` by the injective chain maps
+$`V_i` and $`V_j`, which {lean}`H` makes homotopic. Such an {lean}`H` exists when {lean}`i` and
+{lean}`j` lie on the same link component ({name}`componentPathXHomotopy`). -/
 noncomputable def partiallyBlockedHomologyEquivOfHomotopy :
     G.partiallyBlockedHomology (insert i S) ≃ₗ[F] G.partiallyBlockedHomology (insert j S) :=
   LinearMap.homologyEquivOfHomotopicInjective (G.blockedDifferential_comp_self S)
@@ -307,8 +329,8 @@ noncomputable def partiallyBlockedHomologyEquivOfHomotopy :
     (exact_blockedXSmul_blockedInsertMap i) (exact_blockedXSmul_blockedInsertMap j)
     (G.blockedInsertMap_comp i) (G.blockedInsertMap_comp j)
 
-/-- If `V_i • a + ∂⁻ b` is blocked for `S`, the change of blocked column sends the class of `b` to
-the class of `H a + b`. -/
+/-- If $`V_i \cdot a + \partial^- b` is blocked for {lean}`S`, the change of blocked column sends
+the class of {lean}`b` to the class of {lean}`H a + b`. -/
 theorem partiallyBlockedHomologyEquivOfHomotopy_mk {a b : GridChainMinus F n}
     (hab : (MvPolynomial.X i : MvPolynomial (Fin n) F) • a + G.unblockedDifferential F b ∈
       blockedChains F S) :
@@ -329,8 +351,8 @@ theorem partiallyBlockedHomologyEquivOfHomotopy_mk {a b : GridChainMinus F n}
     (G.blockedInsertMap_comp i) (G.blockedInsertMap_comp j)
     (G.blockedXSmul_add_blockedDifferential_mk hab) _
 
-/-- If `V_j • a + ∂⁻ b` is blocked for `S`, the inverse of the change of blocked column sends the
-class of `b` to the class of `H a + b`. -/
+/-- If $`V_j \cdot a + \partial^- b` is blocked for {lean}`S`, the inverse of the change of blocked
+column sends the class of {lean}`b` to the class of {lean}`H a + b`. -/
 theorem partiallyBlockedHomologyEquivOfHomotopy_symm_mk {a b : GridChainMinus F n}
     (hab : (MvPolynomial.X j : MvPolynomial (Fin n) F) • a + G.unblockedDifferential F b ∈
       blockedChains F S) :

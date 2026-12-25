@@ -7,24 +7,27 @@ module
 
 public import TauCeti.KnotTheory.Grid.EulerCharacteristic
 public import TauCeti.KnotTheory.Grid.SmallGrid.Gradings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Euler characteristic of the standard two-by-two grid
 
-This file evaluates the state sum and graded Euler characteristic of the standard `2 × 2`
+This file evaluates the state sum and graded Euler characteristic of the standard $`2 \times 2`
 unknot grid using the general Euler-characteristic theory and the explicit small-grid grading
 computations.
 
 ## Main results
 
-* `TauCeti.GridDiagram.stateSum_twoByTwo`: the state sum of the standard `2 × 2` grid is
-  `1 - T⁻²`.
-* `TauCeti.OddComponentGridDiagram.gradedEulerChar_twoByTwo`: the graded Euler characteristic of
-  the standard `2 × 2` unknot grid is `1 - T⁻²`.
+* {forward}`TauCeti.GridDiagram.stateSum_twoByTwo`: the state sum of the standard $`2 \times 2` grid
+  is $`1 - T^{-2}`.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedEulerChar_twoByTwo`: the graded Euler
+  characteristic of the standard $`2 \times 2` unknot grid is $`1 - T^{-2}`.
 
 ## References
 
-The conventions follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 3.3
+The conventions follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 3.3
 and 4.
 -/
 
@@ -36,7 +39,8 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- The alternating Alexander state sum of the standard `2 × 2` unknot grid is `1 - T⁻²`. -/
+/-- The alternating Alexander state sum of the standard $`2 \times 2` unknot grid is $`1 - T^{-2}`.
+-/
 theorem stateSum_twoByTwo : twoByTwo.stateSum = 1 - T (-2) := by
   have huniv : (Finset.univ : Finset (GridState 2)) =
       {GridState.twoByTwoId, GridState.twoByTwoSwap} := by
@@ -55,13 +59,14 @@ end GridDiagram
 
 namespace OddComponentGridDiagram
 
-/-- The graded Euler characteristic of the standard `2 × 2` unknot grid is `1 - T⁻²`.
+/-- The graded Euler characteristic of the standard $`2 \times 2` unknot grid is $`1 - T^{-2}`.
 
-Its two grid states sit in bidegrees `(-1, -1)` and `(0, 0)`, so each of the two occupied
+Its two grid states sit in bidegrees $`(-1, -1)` and $`(0, 0)`, so each of the two occupied
 Alexander degrees contributes a single generator, and the two Maslov parities are opposite. In the
-Alexander variable `t = T²` the answer reads `1 - t⁻¹`, which is the Euler characteristic of one
-copy of the stabilization factor `W = 𝔽 ⊕ 𝔽` in bidegrees `(0, 0)` and `(-1, -1)`: the grid-size
-dependence of the fully blocked theory is already visible in its Euler characteristic. -/
+Alexander variable $`t = T^2` the answer reads $`1 - t^{-1}`, which is the Euler characteristic of
+one copy of the stabilization factor $`W = \mathbb{F} \oplus \mathbb{F}` in bidegrees $`(0, 0)` and
+$`(-1, -1)`: the grid-size dependence of the fully blocked theory is already visible in its Euler
+characteristic. -/
 theorem gradedEulerChar_twoByTwo (R : Type*) [Semiring R] [StrongRankCondition R] :
     twoByTwo.gradedEulerChar R = 1 - T (-2) := by
   rw [gradedEulerChar_eq_stateSum, GridDiagram.stateSum_twoByTwo]

@@ -9,40 +9,47 @@ public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Probability.UniformOn
 public import TauCeti.InformationTheory.SecretSharing
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unions and intersections of realized families
 
-Two distribution schemes `D₁` and `D₂` for the same parties combine into a scheme for the union
+Two distribution schemes $`D_1` and $`D_2` for the same parties combine into a scheme for the union
 and a scheme for the intersection of the families that they realize.
 
-* The union scheme `D₁.orScheme D₂` shares the secret with both schemes, with independent random
-  strings, and gives each party the pair of its two shares. A set of parties that is correct for
-  one of the schemes is correct for it, and a set that is private for both is private for it.
-* For secrets in a finite additive group `G`, the intersection scheme `D₁.andScheme D₂` draws
-  `u` uniformly from `G`, shares `u` with `D₁` and `-u + s` with `D₂`, with independent random
-  strings, and gives each party the pair of its two shares. A set of parties that is correct for
-  both schemes recovers `u + (-u + s) = s`, and a set that is private for one of the schemes sees
-  a law of shares that does not depend on the secret.
+* The union scheme {forward_lean}`TauCeti.DistributionScheme.orScheme D₁ D₂` shares the secret with
+  both schemes, with independent random strings, and gives each party the pair of its two shares. A
+  set of parties that is correct for one of the schemes is correct for it, and a set that is private
+  for both is private for it.
+* For secrets in a finite additive group $`G`, the intersection scheme
+  {forward}`TauCeti.DistributionScheme.andScheme` of $`D_1` and $`D_2` (written D₁.andScheme D₂)
+  draws $`u` uniformly from $`G`, shares $`u` with $`D_1` and $`-u + s` with $`D_2`, with
+  independent random strings, and gives each party the pair of its two shares. A set of parties that
+  is correct for both schemes recovers $`u + (-u + s) = s`, and a set that is private for one of the
+  schemes sees a law of shares that does not depend on the secret.
 
 ## Main definitions
 
-* `TauCeti.DistributionScheme.orScheme D₁ D₂`: the union scheme.
-* `TauCeti.DistributionScheme.andScheme D₁ D₂`: the intersection scheme, for secrets in a finite
-  additive group.
+* {forward_lean}`TauCeti.DistributionScheme.orScheme D₁ D₂`: the union scheme.
+* {forward}`TauCeti.DistributionScheme.andScheme` of $`D_1` and $`D_2` (written D₁ D₂): the
+  intersection scheme, for secrets in a finite additive group.
 
 ## Main statements
 
-* `TauCeti.DistributionScheme.realizes_orScheme`: if `D₁` realizes `𝒜₁` and `D₂` realizes `𝒜₂`,
-  then `D₁.orScheme D₂` realizes `𝒜₁ ∪ 𝒜₂`.
-* `TauCeti.DistributionScheme.realizes_andScheme`: if `D₁` realizes `𝒜₁` and `D₂` realizes
-  `𝒜₂`, then `D₁.andScheme D₂` realizes `𝒜₁ ∩ 𝒜₂`.
+* {forward}`TauCeti.DistributionScheme.realizes_orScheme`: if $`D_1` realizes $`\mathcal{A}_1` and
+  $`D_2` realizes $`\mathcal{A}_2`, then {forward_lean}`TauCeti.DistributionScheme.orScheme D₁ D₂`
+  realizes $`\mathcal{A}_1 \cup \mathcal{A}_2`.
+* {forward}`TauCeti.DistributionScheme.realizes_andScheme`: if $`D_1` realizes $`\mathcal{A}_1` and
+  $`D_2` realizes $`\mathcal{A}_2`, then {forward}`TauCeti.DistributionScheme.andScheme` of $`D_1`
+  and $`D_2` (written D₁.andScheme D₂) realizes $`\mathcal{A}_1 \cap \mathcal{A}_2`.
 
 ## References
 
-* A. Beimel, *Secret-sharing schemes: a survey*, Coding and Cryptology (IWCC 2011), LNCS 6639;
-  numbering of the author's copy: §3.4, pp. 9-10 (for secrets in `ℤ/m`; the intersection scheme
-  here takes secrets in any finite additive group).
+* A. Beimel, _Secret-sharing schemes: a survey_, Coding and Cryptology (IWCC 2011), LNCS 6639;
+  numbering of the author's copy: §3.4, pp. 9-10 (for secrets in $`\mathbb{Z}/m`; the intersection
+  scheme here takes secrets in any finite additive group).
 
 The union and intersection constructions are due to J. Benaloh and J. Leichter, as Beimel's
 survey attributes them.
@@ -64,10 +71,10 @@ section Or
 
 variable {D₁ : DistributionScheme P S} {D₂ : DistributionScheme P S}
 
-/-- The union scheme of `D₁` and `D₂`: the random string is a pair of independent random strings
-of `D₁` and `D₂`, and each party receives the pair of its shares of the secret in `D₁` and in
-`D₂`. It is an abbreviation, so that its random strings and share types are reducibly the
-products of those of `D₁` and `D₂`. -/
+/-- The union scheme of {lean}`D₁` and {lean}`D₂`: the random string is a pair of independent random
+strings of {lean}`D₁` and {lean}`D₂`, and each party receives the pair of its shares of the secret
+in {lean}`D₁` and in {lean}`D₂`. It is an abbreviation, so that its random strings and share types
+are reducibly the products of those of {lean}`D₁` and {lean}`D₂`. -/
 noncomputable abbrev orScheme (D₁ : DistributionScheme P S) (D₂ : DistributionScheme P S) :
     DistributionScheme P S where
   Rand := D₁.Rand × D₂.Rand
@@ -84,13 +91,14 @@ theorem orScheme_share (s : S) (r : D₁.Rand × D₂.Rand) (i : P) :
     (D₁.orScheme D₂).share s r i = (D₁.share s r.1 i, D₂.share s r.2 i) :=
   (rfl)
 
-/-- The shares of `B` in the union scheme are the pairs of the shares of `B` in `D₁` and `D₂`. -/
+/-- The shares of {lean}`B` in the union scheme are the pairs of the shares of {lean}`B` in
+{lean}`D₁` and {lean}`D₂`. -/
 @[simp]
 theorem sharesOn_orScheme (B : Finset P) (s : S) (r : D₁.Rand × D₂.Rand) :
     (D₁.orScheme D₂).sharesOn B s r = fun i => (D₁.sharesOn B s r.1 i, D₂.sharesOn B s r.2 i) :=
   funext fun _ => by simp
 
-/-- A set of parties on which `D₁` is correct is correct for the union scheme. -/
+/-- A set of parties on which {lean}`D₁` is correct is correct for the union scheme. -/
 theorem IsCorrectOn.orScheme_left (h : D₁.IsCorrectOn B) (D₂ : DistributionScheme P S) :
     (D₁.orScheme D₂).IsCorrectOn B := by
   obtain ⟨recon, hrecon⟩ := isCorrectOn_iff.1 h
@@ -99,7 +107,7 @@ theorem IsCorrectOn.orScheme_left (h : D₁.IsCorrectOn B) (D₂ : DistributionS
   filter_upwards [Measure.quasiMeasurePreserving_fst.ae (hrecon s)] with r hr
   simpa only [sharesOn_orScheme] using hr
 
-/-- A set of parties on which `D₂` is correct is correct for the union scheme. -/
+/-- A set of parties on which {lean}`D₂` is correct is correct for the union scheme. -/
 theorem IsCorrectOn.orScheme_right (D₁ : DistributionScheme P S) (h : D₂.IsCorrectOn B) :
     (D₁.orScheme D₂).IsCorrectOn B := by
   obtain ⟨recon, hrecon⟩ := isCorrectOn_iff.1 h
@@ -108,7 +116,8 @@ theorem IsCorrectOn.orScheme_right (D₁ : DistributionScheme P S) (h : D₂.IsC
   filter_upwards [Measure.quasiMeasurePreserving_snd.ae (hrecon s)] with r hr
   simpa only [sharesOn_orScheme] using hr
 
-/-- A set of parties on which both `D₁` and `D₂` are private is private for the union scheme. -/
+/-- A set of parties on which both {lean}`D₁` and {lean}`D₂` are private is private for the union
+scheme. -/
 theorem IsPrivateOn.orScheme (h₁ : D₁.IsPrivateOn T) (h₂ : D₂.IsPrivateOn T) :
     (D₁.orScheme D₂).IsPrivateOn T := by
   refine isPrivateOn_iff.2 fun s₁ s₂ v => ?_
@@ -121,8 +130,8 @@ theorem IsPrivateOn.orScheme (h₁ : D₁.IsPrivateOn T) (h₂ : D₂.IsPrivateO
   rw [hset, hset, orScheme_law, Measure.prod_prod, Measure.prod_prod, isPrivateOn_iff.1 h₁ s₁ s₂,
     isPrivateOn_iff.1 h₂ s₁ s₂]
 
-/-- **The union scheme.** If `D₁` realizes `𝒜₁` and `D₂` realizes `𝒜₂`, then the union scheme
-`D₁.orScheme D₂` realizes `𝒜₁ ∪ 𝒜₂`. -/
+/-- *The union scheme.* If {lean}`D₁` realizes {lean}`𝒜₁` and {lean}`D₂` realizes {lean}`𝒜₂`, then
+the union scheme {lean}`D₁.orScheme D₂` realizes $`\mathcal{A}_1 \cup \mathcal{A}_2`. -/
 theorem realizes_orScheme {𝒜₁ 𝒜₂ : Set (Finset P)} (h₁ : D₁.Realizes 𝒜₁)
     (h₂ : D₂.Realizes 𝒜₂) : (D₁.orScheme D₂).Realizes (𝒜₁ ∪ 𝒜₂) := by
   obtain ⟨hc₁, hp₁⟩ := realizes_iff.1 h₁
@@ -141,11 +150,12 @@ section And
 variable [AddGroup G] [Finite G] [MeasurableSpace G] [MeasurableSingletonClass G]
   {D₁ : DistributionScheme P G} {D₂ : DistributionScheme P G}
 
-/-- The intersection scheme of `D₁` and `D₂`, for secrets in a finite additive group `G`: the
-random string is a triple `(u, r₁, r₂)` of a uniform element `u` of `G` and independent random
-strings of `D₁` and `D₂`, and for the secret `s` each party receives the pair of its share of `u`
-in `D₁` and its share of `-u + s` in `D₂`. It is an abbreviation, so that its random strings and
-share types are reducibly the products of those of `G`, `D₁` and `D₂`. -/
+/-- The intersection scheme of {lean}`D₁` and {lean}`D₂`, for secrets in a finite additive group
+{lean}`G`: the random string is a triple $`(u, r_1, r_2)` of a uniform element $`u` of {lean}`G` and
+independent random strings of {lean}`D₁` and {lean}`D₂`, and for the secret $`s` each party receives
+the pair of its share of $`u` in {lean}`D₁` and its share of $`-u + s` in {lean}`D₂`. It is an
+abbreviation, so that its random strings and share types are reducibly the products of those of
+{lean}`G`, {lean}`D₁` and {lean}`D₂`. -/
 noncomputable abbrev andScheme (D₁ : DistributionScheme P G) (D₂ : DistributionScheme P G) :
     DistributionScheme P G where
   Rand := G × D₁.Rand × D₂.Rand
@@ -163,16 +173,16 @@ theorem andScheme_share (s : G) (r : G × D₁.Rand × D₂.Rand) (i : P) :
     (D₁.andScheme D₂).share s r i = (D₁.share r.1 r.2.1 i, D₂.share (-r.1 + s) r.2.2 i) :=
   (rfl)
 
-/-- For the random string `r = (u, r₁, r₂)`, the shares of `B` in the intersection scheme are
-the pairs of the shares of `B` of `u` in `D₁` and of `-u + s` in `D₂`. -/
+/-- For the random string $`r = (u, r_1, r_2)`, the shares of {lean}`B` in the intersection scheme
+are the pairs of the shares of {lean}`B` of $`u` in {lean}`D₁` and of $`-u + s` in {lean}`D₂`. -/
 @[simp]
 theorem sharesOn_andScheme (B : Finset P) (s : G) (r : G × D₁.Rand × D₂.Rand) :
     (D₁.andScheme D₂).sharesOn B s r =
       fun i => (D₁.sharesOn B r.1 r.2.1 i, D₂.sharesOn B (-r.1 + s) r.2.2 i) :=
   funext fun _ => by simp
 
-/-- A set of parties on which both `D₁` and `D₂` are correct is correct for the intersection
-scheme. -/
+/-- A set of parties on which both {lean}`D₁` and {lean}`D₂` are correct is correct for the
+intersection scheme. -/
 theorem IsCorrectOn.andScheme (h₁ : D₁.IsCorrectOn B) (h₂ : D₂.IsCorrectOn B) :
     (D₁.andScheme D₂).IsCorrectOn B := by
   obtain ⟨recon₁, hrecon₁⟩ := isCorrectOn_iff.1 h₁
@@ -190,9 +200,9 @@ theorem IsCorrectOn.andScheme (h₁ : D₁.IsCorrectOn B) (h₂ : D₂.IsCorrect
     with r hr₁ hr₂
   simp only [sharesOn_andScheme, hr₁, hr₂, add_neg_cancel_left]
 
-/-- The probability that the shares of `T` in the intersection scheme are `v` is the sum over `u`
-of the probability of `u` times the probabilities that the shares of `u` in `D₁` and of
-`-u + s` in `D₂` are the two components of `v`. -/
+/-- The probability that the shares of {lean}`T` in the intersection scheme are {lean}`v` is the sum
+over $`u` of the probability of $`u` times the probabilities that the shares of $`u` in {lean}`D₁`
+and of $`-u + s` in {lean}`D₂` are the two components of {lean}`v`. -/
 private theorem law_andScheme_sharesOn_eq_tsum (T : Finset P) (s : G)
     (v : (i : T) → D₁.Share i × D₂.Share i) :
     (D₁.andScheme D₂).law {r | (D₁.andScheme D₂).sharesOn T s r = v} =
@@ -206,7 +216,7 @@ private theorem law_andScheme_sharesOn_eq_tsum (T : Finset P) (s : G)
   ext r
   simp [sharesOn_andScheme, funext_iff, Prod.ext_iff, forall_and]
 
-/-- A set of parties on which `D₁` is private is private for the intersection scheme. -/
+/-- A set of parties on which {lean}`D₁` is private is private for the intersection scheme. -/
 theorem IsPrivateOn.andScheme_left (h₁ : D₁.IsPrivateOn T) (D₂ : DistributionScheme P G) :
     (D₁.andScheme D₂).IsPrivateOn T := by
   refine isPrivateOn_iff.2 fun s₁ s₂ v => ?_
@@ -227,15 +237,16 @@ theorem IsPrivateOn.andScheme_left (h₁ : D₁.IsPrivateOn T) (D₂ : Distribut
     simp
   rw [key, key]
 
-/-- A set of parties on which `D₂` is private is private for the intersection scheme. -/
+/-- A set of parties on which {lean}`D₂` is private is private for the intersection scheme. -/
 theorem IsPrivateOn.andScheme_right (D₁ : DistributionScheme P G) (h₂ : D₂.IsPrivateOn T) :
     (D₁.andScheme D₂).IsPrivateOn T := by
   refine isPrivateOn_iff.2 fun s₁ s₂ v => ?_
   rw [law_andScheme_sharesOn_eq_tsum, law_andScheme_sharesOn_eq_tsum]
   exact tsum_congr fun u => by rw [isPrivateOn_iff.1 h₂ (-u + s₁) (-u + s₂)]
 
-/-- **The intersection scheme.** If `D₁` realizes `𝒜₁` and `D₂` realizes `𝒜₂`, then the
-intersection scheme `D₁.andScheme D₂` realizes `𝒜₁ ∩ 𝒜₂`. -/
+/-- *The intersection scheme.* If {lean}`D₁` realizes {lean}`𝒜₁` and {lean}`D₂` realizes {lean}`𝒜₂`,
+then the intersection scheme {lean}`D₁.andScheme D₂` realizes $`\mathcal{A}_1 \cap \mathcal{A}_2`.
+-/
 theorem realizes_andScheme {𝒜₁ 𝒜₂ : Set (Finset P)} (h₁ : D₁.Realizes 𝒜₁)
     (h₂ : D₂.Realizes 𝒜₂) : (D₁.andScheme D₂).Realizes (𝒜₁ ∩ 𝒜₂) := by
   obtain ⟨hc₁, hp₁⟩ := realizes_iff.1 h₁

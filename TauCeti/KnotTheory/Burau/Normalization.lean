@@ -7,30 +7,34 @@ module
 
 public import TauCeti.KnotTheory.Burau.Alexander
 
+set_option doc.verso true
+
 /-!
 # Exact normalization of the Burau Alexander invariant
 
-The corner determinant `MarkovBraid.burauAlexander` changes by units under Markov moves.
-For a braid on `p + 1` strands with exponent sum `w`, evaluate that determinant at `s²`
-and multiply it by `(-1)^p s^(-w-p)`. Positive stabilization multiplies the determinant
-by `-s²` and increases both `w` and `p`; negative stabilization multiplies it by `-1`
-and increases `p` while decreasing `w`. The correction therefore gives an exact Markov
+The corner determinant
+{name (full := TauCeti.MarkovBraid.burauAlexander)}`MarkovBraid.burauAlexander` changes by units
+under Markov moves. For a braid on $`p + 1` strands with exponent sum $`w`, evaluate that
+determinant at $`s^2` and multiply it by $`(-1)^p s^{-w-p}`. Positive stabilization multiplies the
+determinant by $`-s^2` and increases both $`w` and $`p`; negative stabilization multiplies it by
+$`-1` and increases $`p` while decreasing $`w`. The correction therefore gives an exact Markov
 invariant, including for links, without choosing a generator of a principal ideal.
 
-The parameter `s` is a square root of the Alexander variable. Over Laurent polynomials,
+The parameter $`s` is a square root of the Alexander variable. Over Laurent polynomials,
 odd powers are permitted, as required for links with an even number of components.
-The unknot has value one, and the right-handed trefoil has value `s² - 1 + s⁻²`, exactly
+The unknot has value one, and the right-handed trefoil has value $`s^2 - 1 + s^{-2}`, exactly
 matching the existing Conway-normalized Seifert-matrix computation. The comparison with
 Seifert matrices of arbitrary geometric braid closures is a separate theorem.
 
 The construction reuses the exact stabilization formulas of
-`MarkovBraid.burauAlexander` and Tau Ceti's `ArtinGroup.exponentSum` homomorphism.
+{name (full := TauCeti.MarkovBraid.burauAlexander)}`MarkovBraid.burauAlexander` and Tau Ceti's
+{name (full := TauCeti.ArtinGroup.exponentSum)}`ArtinGroup.exponentSum` homomorphism.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82,
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82,
   Princeton University Press (1974), Chapter 3 (the Burau Alexander formula).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997),
   Chapters 6 and 8 (Alexander and Conway normalization).
 -/
 
@@ -46,9 +50,9 @@ namespace MarkovBraid
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The Burau corner determinant with its exact Markov normalization. The unit `s` is a
-square root of the Alexander parameter: for `p + 1` strands and exponent sum `w`, the
-correction factor is `(-1)^p s^(-w-p)`. -/
+/-- The Burau corner determinant with its exact Markov normalization. The unit {lean}`s` is a
+square root of the Alexander parameter: for $`p + 1` strands and exponent sum $`w`, the
+correction factor is $`(-1)^p s^{-w-p}`. -/
 def normalizedBurauAlexander (β : MarkovBraid) (s : Rˣ) : R :=
   (-1 : R) ^ β.predStrands *
     (s ^ (-(Multiplicative.toAdd (ArtinGroup.exponentSum _ β.braid) +
@@ -109,7 +113,7 @@ theorem normalizedBurauAlexander_strandIncl (s : Rˣ) (b : BraidGroup (n + 1)) :
     normalizedBurauAlexander ⟨n + 1, strandIncl b⟩ s = 0 := by
   simp [normalizedBurauAlexander_def]
 
-/-- The normalized value of the right-handed trefoil braid is `s² - 1 + s⁻²`. -/
+/-- The normalized value of the right-handed trefoil braid is $`s^2 - 1 + s^{-2}`. -/
 theorem normalizedBurauAlexander_sigma_pow_three (s : Rˣ) :
     normalizedBurauAlexander ⟨1, sigma 0 ^ 3⟩ s =
       (s ^ 2 : Rˣ).val - 1 + (s ^ (-2 : ℤ) : Rˣ).val := by
@@ -147,7 +151,7 @@ namespace KnotTheory
 open LaurentPolynomial
 
 /-- On the right-handed trefoil, the normalized braid algorithm agrees exactly with the
-Conway-normalized Seifert-matrix algorithm evaluated at the Alexander parameter `s²`. -/
+Conway-normalized Seifert-matrix algorithm evaluated at the Alexander parameter $`s^2`. -/
 theorem normalizedBurauAlexander_sigma_pow_three_eq_eval₂_alexander
     {R : Type*} [CommRing R] (s : Rˣ) :
     MarkovBraid.normalizedBurauAlexander ⟨1, sigma 0 ^ 3⟩ s =

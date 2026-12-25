@@ -9,27 +9,29 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import TauCeti.KnotTheory.Grid.Homology.Basic
 public import TauCeti.KnotTheory.Grid.Stabilization.Comparison
 
+set_option doc.verso true
+
 /-!
 # The fully blocked stabilization factor
 
-Splitting an `X`-marking doubles the fully blocked homology. The comparison sends a chain to
-its center part and the fully blocked `X₂`-homotopy of its off-center part. The latter comparison
+Splitting an $`X`-marking doubles the fully blocked homology. The comparison sends a chain to
+its center part and the fully blocked $`X_2`-homotopy of its off-center part. The latter comparison
 is a quasi-isomorphism, and the composite of the connecting map with it is zero after every
 variable is set to zero. Thus the stabilized mapping cone compares to the cone of zero, whose
 homology is two copies of the original homology.
 
 The equivalence here concerns ungraded vector spaces. Its first summand comes from center
 states, whose Maslov and Alexander gradings are both one below the original state; the second
-summand comes from the `X₂`-homotopy and has the original gradings. These are the two summands of
-the usual stabilization factor `W`, in degrees `(-1,-1)` and `(0,0)`.
+summand comes from the $`X_2`-homotopy and has the original gradings. These are the two summands of
+the usual stabilization factor $`W`, in degrees $`(-1,-1)` and $`(0,0)`.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2.
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2.
 
 The comparison reuses the reduced off-center-to-center quasi-isomorphism of
-`TauCeti.KnotTheory.Grid.Stabilization.Comparison` and Mathlib's mapping cones.
+{module}`TauCeti.KnotTheory.Grid.Stabilization.Comparison` and Mathlib's mapping cones.
 -/
 
 public section
@@ -115,7 +117,7 @@ private theorem reduced_k_d : K ∘ₗ DI = E ∘ₗ K := by
     congrArg LinearMap.constantCoeffReduction (G.stabilizeXConnecting_comp_centerDifferential s F)
 
 /-- The fully blocked stabilization comparison: the center part, followed by the
-`X₂`-homotopy of the off-center part. The center summand has the `(-1,-1)` shift. -/
+$`X_2`-homotopy of the off-center part. The center summand has the $`(-1,-1)` shift. -/
 noncomputable def fullyBlockedStabilizeXMap : GridChain F (n + 1) →ₗ[F] C × C :=
   (P).prod (H ∘ₗ Q)
 
@@ -125,7 +127,7 @@ theorem fullyBlockedStabilizeXMap_fst (c : GridChain F (n + 1)) :
     (G.fullyBlockedStabilizeXMap s c).1 = P c :=
   (rfl)
 
-/-- The second component is the reduced `X₂`-homotopy of the off-center part. -/
+/-- The second component is the reduced $`X_2`-homotopy of the off-center part. -/
 @[simp]
 theorem fullyBlockedStabilizeXMap_snd (c : GridChain F (n + 1)) :
     (G.fullyBlockedStabilizeXMap s c).2 = H (Q c) :=
@@ -334,8 +336,8 @@ private theorem fullyBlockedStabilizeXMap_homologyMap_bijective :
   simpa only [reducedStabilizationHom, ModuleCat.hom_ofHom] using
     (quasiIso_iff_bijective_homologyMap (G.reducedStabilizationHom s)).mp inferInstance
 
-/-- The fully blocked homology of an `X`-split stabilization is two copies of the original
-homology. The equivalence is induced by `fullyBlockedStabilizeXMap`; it concerns ungraded
+/-- The fully blocked homology of an {name}`X`-split stabilization is two copies of the original
+homology. The equivalence is induced by {name}`fullyBlockedStabilizeXMap`; it concerns ungraded
 vector spaces. -/
 noncomputable def fullyBlockedHomologyStabilizeXEquivProd :
     (G').fullyBlockedHomology ≃ₗ[F] G.fullyBlockedHomology × G.fullyBlockedHomology :=
@@ -379,7 +381,7 @@ theorem fullyBlockedStabilizeXCycles_fst (z : (G').fullyBlockedCycles) :
     (G.fullyBlockedStabilizeXMap s ∘ₗ (G').fullyBlockedCycles.subtype)]
   exact G.fullyBlockedStabilizeXMap_fst s z
 
-/-- The second cycle representative is the reduced `X₂`-homotopy of its off-center part. -/
+/-- The second cycle representative is the reduced $`X_2`-homotopy of its off-center part. -/
 @[simp]
 theorem fullyBlockedStabilizeXCycles_snd (z : (G').fullyBlockedCycles) :
     ((G.fullyBlockedStabilizeXCycles s z).2 : C) = H (Q z) := by
@@ -414,7 +416,7 @@ theorem fullyBlockedHomologyStabilizeXEquivProd_mk (z : (G').fullyBlockedCycles)
     fullyBlockedHomologyEquivLinearMapHomology_symm_mk]
   congr 1
 
-/-- An `X`-split stabilization doubles the fully blocked homology dimension. -/
+/-- An {name}`X`-split stabilization doubles the fully blocked homology dimension. -/
 theorem finrank_fullyBlockedHomology_stabilizeX :
     Module.finrank F (G').fullyBlockedHomology =
       2 * Module.finrank F G.fullyBlockedHomology := by

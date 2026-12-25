@@ -7,80 +7,84 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic
 public import TauCeti.KnotTheory.Markov.TristramLevine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Seifert matrix of a connected sum of closed braids
 
-As in `TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic`, the elementary braids are numbered from
-`1` in the prose: `σᵢ` is `TauCeti.BraidGroup.sigma (i - 1)`, the letter of level `i - 1`.
+As in {module}`TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic`, the elementary braids are numbered
+from $`1` in the prose: $`\sigma_i` is {name}`TauCeti.BraidGroup.sigma` applied to $`i - 1`, the
+letter of level $`i - 1`.
 
-For braid words `w₁` on `n + 1` strands and `w₂` on `m + 1` strands, the word
-`TauCeti.BraidWord.connectedSum w₁ w₂` on `n + m + 1` strands is `w₁` on the strands `0, …, n`
-followed by `w₂` moved up onto the strands `n, …, n + m`. The two braids share the strand `n`, so
-the closure of the word is a connected sum of the closures of `w₁` and `w₂`, made along the
-components through that strand: a `2`-sphere enclosing the letters of `w₁` together with the
-strands `0, …, n - 1` and their closing arcs meets the closure in two points of the shared strand,
-and cuts it into the two summands (Birman, Chapter 2). For knots this is the connected sum
-`K₁ # K₂` of oriented knots.
+For braid words $`w_1` on $`n + 1` strands and $`w_2` on $`m + 1` strands, the word
+{forward_lean}`TauCeti.BraidWord.connectedSum w₁ w₂` on $`n + m + 1` strands is $`w_1` on the
+strands $`0, \ldots, n` followed by $`w_2` moved up onto the strands $`n, \ldots, n + m`. The two
+braids share the strand $`n`, so the closure of the word is a connected sum of the closures of
+$`w_1` and $`w_2`, made along the components through that strand: a $`2`-sphere enclosing the
+letters of $`w_1` together with the strands $`0, \ldots, n - 1` and their closing arcs meets the
+closure in two points of the shared strand, and cuts it into the two summands (Birman, Chapter 2).
+For knots this is the connected sum $`K_1 \# K_2` of oriented knots.
 
 The canonical Seifert surface of Seifert's algorithm, whose Seifert matrix is
-`TauCeti.BraidWord.seifertMatrix`, is the union of those of `w₁` and `w₂` along a common disc, a
-boundary connected sum: the discs `D₀, …, Dₙ` with the bands of `w₁`, and the discs
-`Dₙ, …, D_{n+m}` with the bands of `w₂`, glued along the shared disc `Dₙ`. A basis loop runs
-between two consecutive bands of one level, so each loop belongs to one of the summands
-(`TauCeti.BraidWord.seifertLoopsConnectedSumEquiv`). Two loops from different summands do not
-link: they could only meet on the shared disc, between a loop on level `n - 1` and one on level
-`n`, and that requires their bands to interleave along the word, which they do not, since all bands
-of `w₁` come before all bands of `w₂`. So the Seifert matrix of the connected sum is block
-diagonal, with the Seifert matrices of `w₁` and `w₂` as its blocks
-(`TauCeti.BraidWord.submatrix_seifertMatrix_connectedSum`).
+{name}`TauCeti.BraidWord.seifertMatrix`, is the union of those of $`w_1` and $`w_2` along a common
+disc, a boundary connected sum: the discs $`D_0, \ldots, D_n` with the bands of $`w_1`, and the
+discs $`D_n, \ldots, D_{n+m}` with the bands of $`w_2`, glued along the shared disc $`D_n`. A basis
+loop runs between two consecutive bands of one level, so each loop belongs to one of the summands
+({forward}`TauCeti.BraidWord.seifertLoopsConnectedSumEquiv`). Two loops from different summands do
+not link: they could only meet on the shared disc, between a loop on level $`n - 1` and one on level
+$`n`, and that requires their bands to interleave along the word, which they do not, since all bands
+of $`w_1` come before all bands of $`w_2`. So the Seifert matrix of the connected sum is block
+diagonal, with the Seifert matrices of $`w_1` and $`w_2` as its blocks
+({forward}`TauCeti.BraidWord.submatrix_seifertMatrix_connectedSum`).
 
 Consequently the Tristram–Levine signatures are additive and the Alexander polynomial is
 multiplicative under this connected sum
-(`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_connectedSum`,
-`TauCeti.BraidWord.alexander_seifertMatrix_connectedSum`). For `ω` on the unit circle that is a
-root of no Alexander polynomial of a knot (for instance `ω = -1`, or any root of unity of
-prime-power order), `σ_ω` is a concordance invariant of knots, and additivity under connected sum
-makes it a homomorphism on the knot concordance group, whose group operation is the connected sum.
-At a root of the Alexander polynomial the signature as defined here can fail to be a concordance
-invariant; a homomorphism for every `ω` uses instead the averaged signature, the mean of the two
-one-sided limits of `σ` at `ω` along the circle (Livingston).
+({forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_connectedSum`,
+{forward}`TauCeti.BraidWord.alexander_seifertMatrix_connectedSum`). For $`\omega` on the unit circle
+that is a root of no Alexander polynomial of a knot (for instance $`\omega = -1`, or any root of
+unity of prime-power order), $`\sigma_{\omega}` is a concordance invariant of knots, and additivity
+under connected sum makes it a homomorphism on the knot concordance group, whose group operation is
+the connected sum. At a root of the Alexander polynomial the signature as defined here can fail to
+be a concordance invariant; a homomorphism for every $`\omega` uses instead the averaged signature,
+the mean of the two one-sided limits of $`\sigma` at $`\omega` along the circle (Livingston).
 
 As an application, the granny knot (the connected sum of two right-handed trefoils, the closure of
-`σ₁³ σ₂³`) has signature `-4` while the square knot (a right-handed trefoil plus a left-handed
-one, the closure of `σ₁³ σ₂⁻³`) has signature `0`, although the two have the same Alexander
-polynomial `(t - 1 + t⁻¹)²`. So the two braids are not Markov equivalent
-(`TauCeti.not_markovEquiv_granny_square`).
+$`\sigma_1^3 \sigma_2^3`) has signature $`-4` while the square knot (a right-handed trefoil plus a
+left-handed one, the closure of $`\sigma_1^3 \sigma_2^{-3}`) has signature $`0`, although the two
+have the same Alexander polynomial $`(t - 1 + t^{-1})^2`. So the two braids are not Markov
+equivalent ({forward}`TauCeti.not_markovEquiv_granny_square`).
 
-The word `TauCeti.BraidWord.connectedSum` itself, with the levels and signs of its letters and the
-braid `TauCeti.BraidWord.toBraid_connectedSum` it represents, is in
-`TauCeti.GroupTheory.SpecificGroups.Braid.Word`.
+The word {name}`TauCeti.BraidWord.connectedSum` itself, with the levels and signs of its letters and
+the braid {name}`TauCeti.BraidWord.toBraid_connectedSum` it represents, is in
+{module}`TauCeti.GroupTheory.SpecificGroups.Braid.Word`.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.seifertLoopsConnectedSumEquiv`: the basis loops of the connected sum are
-  those of the two summands.
+* {forward}`TauCeti.BraidWord.seifertLoopsConnectedSumEquiv`: the basis loops of the connected sum
+  are those of the two summands.
 
 ## Main results
 
-* `TauCeti.BraidWord.submatrix_seifertMatrix_connectedSum`: the Seifert matrix of the connected
-  sum is the block diagonal matrix of the Seifert matrices of the summands.
-* `TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_connectedSum` and
-  `TauCeti.MarkovBraid.tristramLevineSignature_mk_castAdd_mul_natAdd`: the Tristram–Levine
+* {forward}`TauCeti.BraidWord.submatrix_seifertMatrix_connectedSum`: the Seifert matrix of the
+  connected sum is the block diagonal matrix of the Seifert matrices of the summands.
+* {forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_connectedSum` and
+  {forward}`TauCeti.MarkovBraid.tristramLevineSignature_mk_castAdd_mul_natAdd`: the Tristram–Levine
   signature of the connected sum is the sum of the signatures of the summands.
-* `TauCeti.BraidWord.alexander_seifertMatrix_connectedSum`: when the Seifert surface of the first
-  summand has even rank, the Alexander polynomial of the connected sum is the product of those of
-  the summands.
-* `TauCeti.not_markovEquiv_granny_square`: the braids `σ₁³ σ₂³` and `σ₁³ σ₂⁻³` of the granny
-  knot and the square knot are not Markov equivalent.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_connectedSum`: when the Seifert surface of the
+  first summand has even rank, the Alexander polynomial of the connected sum is the product of those
+  of the summands.
+* {forward}`TauCeti.not_markovEquiv_granny_square`: the braids $`\sigma_1^3 \sigma_2^3` and
+  $`\sigma_1^3 \sigma_2^{-3}` of the granny knot and the square knot are not Markov equivalent.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 6
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 6
   (Seifert matrices of connected sums) and Chapter 8 (additivity of the signature).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2 (braids and closed braids).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the signature homomorphism on the concordance group).
 -/
 
@@ -96,7 +100,8 @@ variable {n m : ℕ} (w₁ : BraidWord (n + 1)) (w₂ : BraidWord (m + 1))
 
 /-! ### The loops of a connected sum -/
 
-/-- The letters at positions at least `w₁.length` come from `w₂`, on levels at least `n`. -/
+/-- The letters at positions at least {lean}`w₁.length` come from {lean}`w₂`, on levels at least
+{lean}`n`. -/
 private theorem levelAt_connectedSum_ne_of_lt_of_le {j k : ℕ} (hj : j < w₁.length)
     (hk : w₁.length ≤ k) : (w₁.connectedSum w₂).levelAt k ≠ (w₁.connectedSum w₂).levelAt j := by
   obtain ⟨l, hl, hjl⟩ := exists_levelAt_eq_some_lt w₁ hj
@@ -105,7 +110,7 @@ private theorem levelAt_connectedSum_ne_of_lt_of_le {j k : ℕ} (hj : j < w₁.l
   cases w₂.levelAt k <;> simp
   omega
 
-/-- A loop of the connected sum starting in `w₁` is a loop of `w₁`. -/
+/-- A loop of the connected sum starting in {lean}`w₁` is a loop of {lean}`w₁`. -/
 theorem isSeifertLoop_connectedSum_iff_of_lt {p : ℕ × ℕ} (hp : p.1 < w₁.length) :
     (w₁.connectedSum w₂).IsSeifertLoop p ↔ w₁.IsSeifertLoop p := by
   have hlen : List.length (w₁.connectedSum w₂) = w₁.length + w₂.length :=
@@ -127,7 +132,8 @@ theorem isSeifertLoop_connectedSum_iff_of_lt {p : ℕ × ℕ} (hp : p.1 < w₁.l
     · rw [levelAt_connectedSum_of_lt w₁ w₂ (hk.trans h2), levelAt_connectedSum_of_lt w₁ w₂ hp]
       exact hbetween k hk hk'
 
-/-- The loops of the connected sum starting in `w₂` are the loops of `w₂`, moved past `w₁`. -/
+/-- The loops of the connected sum starting in {lean}`w₂` are the loops of {lean}`w₂`, moved past
+{lean}`w₁`. -/
 theorem isSeifertLoop_connectedSum_add_iff (p : ℕ × ℕ) :
     (w₁.connectedSum w₂).IsSeifertLoop (w₁.length + p.1, w₁.length + p.2) ↔
       w₂.IsSeifertLoop p := by
@@ -145,8 +151,9 @@ theorem isSeifertLoop_connectedSum_add_iff (p : ℕ × ℕ) :
     rw [levelAt_connectedSum_add, hinj.ne_iff]
     exact h _ (by omega) (by omega)
 
-/-- **The basis loops of a connected sum** are those of the two summands: a loop of `w₁` is a loop
-of the connected sum as it stands, and a loop of `w₂` is moved past the letters of `w₁`. -/
+/-- *The basis loops of a connected sum* are those of the two summands: a loop of {lean}`w₁` is a
+loop of the connected sum as it stands, and a loop of {lean}`w₂` is moved past the letters of
+{lean}`w₁`. -/
 def seifertLoopsConnectedSumEquiv :
     w₁.seifertLoops ⊕ w₂.seifertLoops ≃ (w₁.connectedSum w₂).seifertLoops where
   toFun := Sum.elim
@@ -181,13 +188,13 @@ def seifertLoopsConnectedSumEquiv :
       simp only [h, dite_false, Sum.elim_inr, Subtype.mk.injEq, Prod.mk.injEq]
       omega
 
-/-- A loop of `w₁` is the same pair of positions in the connected sum. -/
+/-- A loop of {lean}`w₁` is the same pair of positions in the connected sum. -/
 @[simp]
 theorem seifertLoopsConnectedSumEquiv_inl (a : w₁.seifertLoops) :
     (seifertLoopsConnectedSumEquiv w₁ w₂ (.inl a) : ℕ × ℕ) = a :=
   (rfl)
 
-/-- A loop of `w₂` is moved past the letters of `w₁` in the connected sum. -/
+/-- A loop of {lean}`w₂` is moved past the letters of {lean}`w₁` in the connected sum. -/
 @[simp]
 theorem seifertLoopsConnectedSumEquiv_inr (b : w₂.seifertLoops) :
     (seifertLoopsConnectedSumEquiv w₁ w₂ (.inr b) : ℕ × ℕ) =
@@ -196,8 +203,8 @@ theorem seifertLoopsConnectedSumEquiv_inr (b : w₂.seifertLoops) :
 
 /-! ### The Seifert matrix of a connected sum -/
 
-/-- A loop of `w₁` does not link a loop of `w₂` in the connected sum: it lies below every loop of
-`w₂`. -/
+/-- A loop of {lean}`w₁` does not link a loop of {lean}`w₂` in the connected sum: it lies below
+every loop of {lean}`w₂`. -/
 private theorem seifertMatrix_connectedSum_inl_inr (a : w₁.seifertLoops) (b : w₂.seifertLoops) :
     (w₁.connectedSum w₂).seifertMatrix (seifertLoopsConnectedSumEquiv w₁ w₂ (.inl a))
       (seifertLoopsConnectedSumEquiv w₁ w₂ (.inr b)) = 0 := by
@@ -218,8 +225,8 @@ private theorem seifertMatrix_connectedSum_inl_inr (a : w₁.seifertLoops) (b : 
     levelAt_connectedSum_add, hal, hbl, hab, h₁, h₂, Option.map_some, Option.some_inj,
     ite_false]
 
-/-- A loop of `w₂` does not link a loop of `w₁` in the connected sum: the bands of `w₁` all come
-first. -/
+/-- A loop of {lean}`w₂` does not link a loop of {lean}`w₁` in the connected sum: the bands of
+{lean}`w₁` all come first. -/
 private theorem seifertMatrix_connectedSum_inr_inl (a : w₂.seifertLoops) (b : w₁.seifertLoops) :
     (w₁.connectedSum w₂).seifertMatrix (seifertLoopsConnectedSumEquiv w₁ w₂ (.inr a))
       (seifertLoopsConnectedSumEquiv w₁ w₂ (.inl b)) = 0 := by
@@ -241,7 +248,7 @@ private theorem seifertMatrix_connectedSum_inr_inl (a : w₂.seifertLoops) (b : 
     levelAt_connectedSum_add, hal, hbl, hab, h₁, h₂, h₃, Option.map_some, Option.some_inj,
     ite_false, false_and, and_false, ite_self]
 
-/-- **The Seifert matrix of a connected sum of closed braids is block diagonal**: in the basis of
+/-- *The Seifert matrix of a connected sum of closed braids is block diagonal*: in the basis of
 loops of the two summands, it is the block diagonal matrix of their Seifert matrices. Loops from
 different summands do not link, since their bands do not interleave along the word. -/
 theorem submatrix_seifertMatrix_connectedSum :
@@ -276,7 +283,7 @@ theorem submatrix_seifertMatrix_connectedSum :
       signAt_connectedSum_add, hinj.eq_iff, hsucc, Prod.ext_iff, add_right_inj,
       add_lt_add_iff_left]
 
-/-- **The Tristram–Levine signature is additive under connected sum of closed braids.** -/
+/-- *The Tristram–Levine signature is additive under connected sum of closed braids.* -/
 theorem tristramLevineSignature_seifertMatrix_connectedSum (ω : ℂ) :
     tristramLevineSignature ((w₁.connectedSum w₂).seifertMatrix.map ((↑) : ℤ → ℝ)) ω =
       tristramLevineSignature (w₁.seifertMatrix.map ((↑) : ℤ → ℝ)) ω +
@@ -286,8 +293,8 @@ theorem tristramLevineSignature_seifertMatrix_connectedSum (ω : ℂ) :
     Matrix.fromBlocks_map, Matrix.map_zero _ Int.cast_zero, Matrix.map_zero _ Int.cast_zero,
     tristramLevineSignature_fromBlocks_zero]
 
-/-- **The Alexander polynomial is multiplicative under connected sum of closed braids**, when the
-canonical Seifert surface of the first summand has even rank `2 * g₁`, as for a knot. -/
+/-- *The Alexander polynomial is multiplicative under connected sum of closed braids*, when the
+canonical Seifert surface of the first summand has even rank $`2 \cdot g_1`, as for a knot. -/
 theorem alexander_seifertMatrix_connectedSum {g₁ : ℕ} (h₁ : w₁.seifertLoops.card = 2 * g₁) :
     alexander (w₁.connectedSum w₂).seifertMatrix =
       alexander w₁.seifertMatrix * alexander w₂.seifertMatrix := by
@@ -300,10 +307,10 @@ namespace MarkovBraid
 
 open BraidGroup BraidWord
 
-/-- **The Tristram–Levine signature is additive under connected sum of braids**: the braid
-`castAdd m b₁ * natAdd n b₂`, which is `b₁` on the bottom strands followed by `b₂` on the top ones,
-sharing one strand, closes to a connected sum of the closures of `b₁` and `b₂`, and its signature
-is the sum of theirs. -/
+/-- *The Tristram–Levine signature is additive under connected sum of braids*: the braid
+{lean}`castAdd m b₁ * natAdd n b₂`, which is {lean}`b₁` on the bottom strands followed by {lean}`b₂`
+on the top ones, sharing one strand, closes to a connected sum of the closures of {lean}`b₁` and
+{lean}`b₂`, and its signature is the sum of theirs. -/
 theorem tristramLevineSignature_mk_castAdd_mul_natAdd {n m : ℕ} (b₁ : BraidGroup (n + 1))
     (b₂ : BraidGroup (m + 1)) (ω : ℂ) :
     tristramLevineSignature ⟨n + m, castAdd m b₁ * natAdd n b₂⟩ ω =
@@ -321,21 +328,22 @@ namespace BraidWord
 
 open KnotTheory LaurentPolynomial
 
-/-- The canonical Seifert surface of the closure of `σ₁³` has two basis loops. -/
+/-- The canonical Seifert surface of the closure of $`\sigma_1^3` has two basis loops. -/
 private theorem card_seifertLoops_trefoil :
     (seifertLoops (n := 2) [(0, 1), (0, 1), (0, 1)]).card = 2 * 1 := by
   obtain ⟨e, -⟩ := seifertMatrix_trefoil
   simpa using (Fintype.card_congr e).symm
 
-/-- The granny knot, the closure of `σ₁³ σ₂³`, has Alexander polynomial `(t - 1 + t⁻¹)²`. -/
+/-- The granny knot, the closure of $`\sigma_1^3 \sigma_2^3`, has Alexander polynomial
+$`(t - 1 + t^{-1})^2`. -/
 theorem alexander_seifertMatrix_granny :
     alexander (connectedSum (n := 1) (m := 1) [(0, 1), (0, 1), (0, 1)]
       [(0, 1), (0, 1), (0, 1)]).seifertMatrix = (T 1 - 1 + T (-1)) ^ 2 := by
   rw [alexander_seifertMatrix_connectedSum (g₁ := 1) _ _ card_seifertLoops_trefoil,
     alexander_seifertMatrix_trefoil, sq]
 
-/-- The square knot, the closure of `σ₁³ σ₂⁻³`, has the same Alexander polynomial
-`(t - 1 + t⁻¹)²` as the granny knot. -/
+/-- The square knot, the closure of $`\sigma_1^3 \sigma_2^{-3}`, has the same Alexander polynomial
+$`(t - 1 + t^{-1})^2` as the granny knot. -/
 theorem alexander_seifertMatrix_square :
     alexander (connectedSum (n := 1) (m := 1) [(0, 1), (0, 1), (0, 1)]
       [(0, -1), (0, -1), (0, -1)]).seifertMatrix = (T 1 - 1 + T (-1)) ^ 2 := by
@@ -345,14 +353,14 @@ theorem alexander_seifertMatrix_square :
 end BraidWord
 
 open BraidGroup BraidWord KnotTheory in
-/-- **The granny knot and the square knot are not Markov equivalent.** The braid `σ₁³ σ₂³`
-(`sigma 0 ^ 3 * sigma 1 ^ 3`) closes to the granny knot, the connected sum of two right-handed
-trefoils, and `σ₁³ σ₂⁻³` to the square knot, the connected sum of a right-handed and a
-left-handed trefoil. By additivity their Tristram–Levine signatures at `ω = -1` are
-`-2 - 2 = -4` and `-2 + 2 = 0`, whereas their Alexander polynomials agree, both being
-`(t - 1 + t⁻¹)²`
-(`TauCeti.BraidWord.alexander_seifertMatrix_granny`,
-`TauCeti.BraidWord.alexander_seifertMatrix_square`). -/
+/-- *The granny knot and the square knot are not Markov equivalent.* The braid
+$`\sigma_1^3 \sigma_2^3` ($`\operatorname{sigma}(0)^3 \cdot \operatorname{sigma}(1)^3`) closes to
+the granny knot, the connected sum of two right-handed trefoils, and $`\sigma_1^3 \sigma_2^{-3}` to
+the square knot, the connected sum of a right-handed and a left-handed trefoil. By additivity their
+Tristram–Levine signatures at $`\omega = -1` are $`-2 - 2 = -4` and $`-2 + 2 = 0`, whereas their
+Alexander polynomials agree, both being $`(t - 1 + t^{-1})^2`
+({name}`TauCeti.BraidWord.alexander_seifertMatrix_granny`,
+{name}`TauCeti.BraidWord.alexander_seifertMatrix_square`). -/
 theorem not_markovEquiv_granny_square :
     ¬ MarkovEquiv ⟨2, sigma 0 ^ 3 * sigma 1 ^ 3⟩ ⟨2, sigma 0 ^ 3 * (sigma 1)⁻¹ ^ 3⟩ := fun h ↦ by
   let r : BraidWord 2 := [(0, 1), (0, 1), (0, 1)]

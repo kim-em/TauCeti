@@ -11,21 +11,24 @@ import TauCeti.Analysis.MeanInequalities.LogSum
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Fano's inequality for finite labels
 
-For finite-valued labels `X`, `Y` and an estimate `g (Y ω)` of `X ω`, Fano's inequality bounds
-the conditional entropy by `binEntropy p + p * log (Fintype.card A - 1)`, where `p` is the
-probability of an incorrect estimate. The bound retains the size of the error alphabet, rather
-than replacing it by the size of the whole alphabet. It includes singleton alphabets and error
-probabilities zero and one.
+For finite-valued labels $`X`, $`Y` and an estimate $`g(Y(\omega))` of $`X \omega`, Fano's
+inequality bounds the conditional entropy by
+$`\operatorname{binEntropy}(p) + p \log(\lvert A \rvert - 1)`, where $`p` is the probability
+of an incorrect estimate. The bound retains the size of the error alphabet, rather than replacing
+it by the size of the whole alphabet. It includes singleton alphabets and error probabilities
+zero and one.
 
 The unconditional bound with one distinguished value is also provided. Conditioning on each
-value of `Y` and averaging this bound yields the conditional version.
+value of $`Y` and averaging this bound yields the conditional version.
 
 ## References
 
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2025, Theorem 3.12, inequality (3.18) in the authors' online draft.
 -/
 
@@ -76,9 +79,9 @@ theorem labelEntropy_le_binEntropy_add_mul_log [IsProbabilityMeasure μ]
   simp only [negMulLog_def, neg_mul, sum_neg_distrib] at *
   linarith
 
-/-- **Fano's inequality.** For any estimate `g (Y ω)` of a finite-valued label `X ω`, its
+/-- *Fano's inequality.* For any estimate $`g(Y(\omega))` of a finite-valued label $`X \omega`, its
 conditional entropy is bounded by the binary entropy of the error probability plus the error
-probability times `log (Fintype.card A - 1)`. This includes singleton alphabets. -/
+probability times {lean}`log (Fintype.card A - 1)`. This includes singleton alphabets. -/
 theorem condLabelEntropy_le_binEntropy_add_mul_log [Fintype B] [MeasurableSpace B]
     [MeasurableSingletonClass B] [IsProbabilityMeasure μ] {X : Ω → A} {Y : Ω → B}
     (hX : Measurable X) (hY : Measurable Y) (g : B → A) :

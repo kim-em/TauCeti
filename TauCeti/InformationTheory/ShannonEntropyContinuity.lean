@@ -8,41 +8,47 @@ module
 public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.SpecialFunctions.Log.NegMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Audenaert's continuity bound for the Shannon entropy
 
-For probability vectors `p` and `q` on a finite type `ι` with `n` elements, write
-`H(p) = ∑ i, negMulLog (p i)` for the Shannon entropy in nats and
-`λ = (∑ i, |p i - q i|) / 2` for the total variation distance. **Audenaert's bound** is
+For probability vectors $`p` and $`q` on a finite type $`\iota` with $`n` elements, write
+$`H(p) = \sum_i \operatorname{negMulLog}(p(i))` for the Shannon entropy in nats and
+$`\lambda = (\sum_i |p(i) - q(i)|) / 2` for the total variation distance. *Audenaert's bound* is
 
-`|H(p) - H(q)| ≤ λ * log (n - 1) + binEntropy λ`.
+$`|H(p) - H(q)| \le \lambda \log(n - 1) + \operatorname{binEntropy}(\lambda)`.
 
-It is sharp: `p = (1 - λ, λ / (n - 1), …, λ / (n - 1))` and `q = (1, 0, …, 0)` attain it. For
-`n = 1` both sides vanish, since then `p = q` and `log 0 = 0`; for `n = 0` there is no
-probability vector.
+It is sharp: $`p = (1 - \lambda, \lambda / (n - 1), \ldots, \lambda / (n - 1))` and
+$`q = (1, 0, \ldots, 0)` attain it. For $`n = 1` both sides vanish, since then $`p = q` and
+$`\log 0 = 0`; for $`n = 0` there is no probability vector.
 
 ## Main results
 
-* `TauCeti.abs_sub_shannon_le`: Audenaert's bound.
+* {forward}`TauCeti.abs_sub_shannon_le`: Audenaert's bound.
 
 ## Proof
 
-Write `m = min p q`, `a = p - m` and `b = q - m`, so that `a` and `b` are nonnegative with
-disjoint supports and both have total mass `λ`, while `m` has mass `1 - λ`. Subadditivity of
-`negMulLog` (`Real.negMulLog_add_le`) gives `H(q) ≤ ∑ negMulLog m + ∑ negMulLog b`, and the mixing
-bound `Real.sum_negMulLog_add_sum_negMulLog_le` gives
-`∑ negMulLog m + ∑ negMulLog a ≤ H(p) + binEntropy λ`. Subadditivity again gives
-`negMulLog λ ≤ ∑ negMulLog a`, and the support of `b` misses the support of `a`, so it has at most
-`n - 1` points when `λ > 0` and `Real.sum_negMulLog_le` gives
-`∑ negMulLog b ≤ negMulLog λ + λ * log (n - 1)`. This is a coupling-free form of the proof of
-Watrous through a coupling of `p` and `q` that disagrees with probability `λ`.
+Write $`m = \min(p, q)`, $`a = p - m` and $`b = q - m`, so that $`a` and $`b` are nonnegative with
+disjoint supports and both have total mass $`\lambda`, while $`m` has mass $`1 - \lambda`.
+Subadditivity of {name (full := Real.negMulLog)}`negMulLog` ({name}`Real.negMulLog_add_le`) gives
+$`H(q) \le \sum \operatorname{negMulLog}(m) + \sum \operatorname{negMulLog}(b)`, and the mixing
+bound {name}`Real.sum_negMulLog_add_sum_negMulLog_le` gives
+$`\sum \operatorname{negMulLog}(m) + \sum \operatorname{negMulLog}(a) \le H(p) + \operatorname{binEntropy}(\lambda)`.
+Subadditivity again gives $`\operatorname{negMulLog}(\lambda) \le \sum \operatorname{negMulLog}(a)`,
+and the support of $`b` misses the support of $`a`, so it has at most $`n - 1` points when
+$`\lambda > 0` and {name}`Real.sum_negMulLog_le` gives
+$`\sum \operatorname{negMulLog}(b) \le \operatorname{negMulLog}(\lambda) + \lambda \log(n - 1)`.
+This is a coupling-free form of the proof of Watrous through a coupling of $`p` and $`q` that
+disagrees with probability $`\lambda`.
 
 ## References
 
-* J. Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018,
+* J. Watrous, _The Theory of Quantum Information_, Cambridge University Press, 2018,
   Theorem 5.14, p. 261.
-* K. M. R. Audenaert, *A sharp continuity estimate for the von Neumann entropy*, J. Phys. A 40
+* K. M. R. Audenaert, _A sharp continuity estimate for the von Neumann entropy_, J. Phys. A 40
   (2007), 8127–8136.
 -/
 
@@ -108,10 +114,11 @@ private theorem sum_negMulLog_sub_sum_negMulLog_le {p q : ι → ℝ} (hp : ∀ 
     exact sum_negMulLog_le_of_eq_zero hb ((hab j).2.resolve_left hj.ne')
   linarith
 
-/-- **Audenaert's continuity bound for the Shannon entropy**, in nats: for probability vectors
-`p` and `q` on a finite type with `n` elements and `λ = (∑ i, |p i - q i|) / 2`,
-`|H(p) - H(q)| ≤ λ * log (n - 1) + binEntropy λ`, where `H(p) = ∑ i, negMulLog (p i)`. For
-`n = 1` both sides are `0`. -/
+/-- *Audenaert's continuity bound for the Shannon entropy*, in nats: for probability vectors
+{lean}`p` and {lean}`q` on a finite type with $`n` elements and
+$`\lambda = (\sum_i |p(i) - q(i)|) / 2`,
+$`|H(p) - H(q)| \le \lambda \log(n - 1) + \operatorname{binEntropy}(\lambda)`, where
+$`H(p) = \sum_i \operatorname{negMulLog}(p(i))`. For $`n = 1` both sides are $`0`. -/
 theorem abs_sub_shannon_le {p q : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i)
     (hp1 : ∑ i, p i = 1) (hq1 : ∑ i, q i = 1) :
     |∑ i, negMulLog (p i) - ∑ i, negMulLog (q i)| ≤

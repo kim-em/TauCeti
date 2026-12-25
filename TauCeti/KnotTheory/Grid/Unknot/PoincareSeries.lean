@@ -9,42 +9,48 @@ public import TauCeti.KnotTheory.Grid.Homology.Commutation.FullyBlocked
 public import TauCeti.KnotTheory.Grid.Move.Unknot
 public import TauCeti.KnotTheory.Grid.SmallGrid.Homology
 public import TauCeti.KnotTheory.Grid.Stabilization.FullyBlocked.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fully blocked homology of the standard unknot grids
 
-The fully blocked grid homology `GH~` (written $\widetilde{GH}$ in the literature) of a grid
-diagram of size `n` presenting a knot `K` is `GH^(K) ⊗ W ^ (n - 1)`, where `W` is the
-two-dimensional bigraded space with generators in bidegrees `(0, 0)` and `(-1, -1)`. For the
-unknot `GH^` is one-dimensional in bidegree `(0, 0)`, so the standard unknot grid of size `n + 2`
-has Poincaré series `W ^ (n + 1)` (`bigradedFullyBlockedHomologyPoincareSeries_unknot`). In
-particular `GH~` genuinely depends on the size of the grid, not only on the knot it presents.
+The fully blocked grid homology $`\widetilde{GH}` (written $`\widetilde{GH}` in the literature) of a
+grid diagram of size $`n` presenting a knot $`K` is $`\widehat{GH}(K) \otimes W^{n - 1}`, where $`W`
+is the two-dimensional bigraded space with generators in bidegrees $`(0, 0)` and $`(-1, -1)`. For
+the unknot $`\widehat{GH}` is one-dimensional in bidegree $`(0, 0)`, so the standard unknot grid of
+size $`n + 2` has Poincaré series $`W^{n + 1}`
+({forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_unknot)}`bigradedFullyBlockedHomologyPoincareSeries_unknot`).
+In particular $`\widetilde{GH}` genuinely depends on the size of the grid, not only on the knot it
+presents.
 
-The proof is by induction on the size. The standard `2 × 2` grid has series `W`. The south-west
-`X`-stabilization of the standard grid of size `n + 2` splitting the `X`-marking of its first
-column multiplies the series by `W`
-(`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`), and it differs
-from the standard grid of size `n + 3` by a column commutation exchanging the two columns of the
-new block, which does not change the series
-(`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_isColumnCommutation`).
+The proof is by induction on the size. The standard $`2 \times 2` grid has series $`W`. The
+south-west $`X`-stabilization of the standard grid of size $`n + 2` splitting the $`X`-marking of
+its first column multiplies the series by $`W`
+({name (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_stabilizeX)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_stabilizeX`),
+and it differs from the standard grid of size $`n + 3` by a column commutation exchanging the two
+columns of the new block, which does not change the series
+({name (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_isColumnCommutation)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_isColumnCommutation`).
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_unknot`: the
-  standard unknot grid of size `n + 2` has fully blocked Poincaré series `W ^ (n + 1)`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_unknot`: the
+  standard unknot grid of size $`n + 2` has fully blocked Poincaré series $`W^{n + 1}`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2 (the identification
-`GH~(G) ≅ GH^(K) ⊗ W ^ (n - 1)`) and Section 4.3 (the standard unknot grids).
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2 (the identification
+$`\widetilde{GH}(G) \cong \widehat{GH}(K) \otimes W^{n - 1}`) and Section 4.3 (the standard unknot
+grids).
 -/
 
 public section
 
 namespace TauCeti.OddComponentGridDiagram
 
-/-- **The fully blocked homology of the unknot grids.** The standard unknot grid of size `n + 2`
-has fully blocked Poincaré series `W ^ (n + 1)`: its fully blocked homology is `W ^ (n + 1)` as a
+/-- *The fully blocked homology of the unknot grids.* The standard unknot grid of size $`n + 2`
+has fully blocked Poincaré series $`W^{n + 1}`: its fully blocked homology is $`W^{n + 1}` as a
 bigraded vector space. -/
 theorem bigradedFullyBlockedHomologyPoincareSeries_unknot (n : ℕ) :
     bigradedFullyBlockedHomologyPoincareSeries

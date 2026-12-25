@@ -7,52 +7,60 @@ module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Intermediates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reordering rectangle decompositions with disjoint side columns
 
-A two-step term in the square of the grid differential consists of a rectangle from `x` to an
-intermediate state and a second rectangle from that state to `z`. When the two rectangles use
+A two-step term in the square of the grid differential consists of a rectangle from $`x` to an
+intermediate state and a second rectangle from that state to $`z`. When the two rectangles use
 disjoint pairs of side columns, their column transpositions commute. They may therefore be applied
 in the opposite order, through a different intermediate state.
 
-This file reorders such a `GridRectangleDecomposition`. The first reordered rectangle has exactly
-the toroidal domain of the old second rectangle, and conversely for the second. In particular,
-both marking-avoidance conditions are preserved. Reordering is an involution and changes the
-intermediate state, giving the fixed-point-free pairing needed in the disjoint-side case of the
-eventual rectangle juxtaposition argument.
+This file reorders such a
+{forward_lean (ns := TauCeti.GridRectangleDecomposition)}`GridRectangleDecomposition`. The first
+reordered rectangle has exactly the toroidal domain of the old second rectangle, and conversely for
+the second. In particular, both marking-avoidance conditions are preserved. Reordering is an
+involution and changes the intermediate state, giving the fixed-point-free pairing needed in the
+disjoint-side case of the eventual rectangle juxtaposition argument.
 
 Reordering also transfers emptiness. If both rectangles of the original decomposition are empty,
 then so are both rectangles of the reordered one. This is the one genuinely geometric step of the
 disjoint-side case: the two side columns of one rectangle sit on opposite cyclic arcs of the other
-pair, and `Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem` turns that separation around to produce a
-grid-state point inside the rectangle assumed empty. The overlapping and annular cases remain
-separate parts of the square-zero proof.
+pair, and
+{name (full := TauCeti.Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem)}`Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem`
+turns that separation around to produce a grid-state point inside the rectangle assumed empty. The
+overlapping and annular cases remain separate parts of the square-zero proof.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleDecomposition.HasDisjointSides`: the two side-column pairs are disjoint.
-* `TauCeti.GridRectangleDecomposition.commute`: apply two rectangles with disjoint side columns
-  in the opposite order.
+* {forward}`TauCeti.GridRectangleDecomposition.HasDisjointSides`: the two side-column pairs are
+  disjoint.
+* {forward}`TauCeti.GridRectangleDecomposition.commute`: apply two rectangles with disjoint side
+  columns in the opposite order.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.commute_first_toGridRectangle` and
-  `commute_second_toGridRectangle`: reordering exchanges the two toroidal domains.
-* `TauCeti.GridRectangleDecomposition.avoidsMarkings_commute_first_iff` and
-  `avoidsMarkings_commute_second_iff`: reordering preserves the marking-avoidance conditions.
-* `TauCeti.GridRectangleDecomposition.commute_commute`: reordering twice is the identity.
-* `TauCeti.GridRectangleDecomposition.commute_middle_ne` and
-  `TauCeti.GridRectangleDecomposition.commute_ne`: the intermediate state changes, so reordering
-  has no fixed point.
-* `TauCeti.GridRectangleDecomposition.isEmpty_commute_first` and
-  `TauCeti.GridRectangleDecomposition.isEmpty_commute_second`: reordering a decomposition into
-  two empty rectangles again gives two empty rectangles.
+* {forward}`TauCeti.GridRectangleDecomposition.commute_first_toGridRectangle` and
+  {forward (full := TauCeti.GridRectangleDecomposition.commute_second_toGridRectangle)}`commute_second_toGridRectangle`:
+  reordering exchanges the two toroidal domains.
+* {forward}`TauCeti.GridRectangleDecomposition.avoidsMarkings_commute_first_iff` and
+  {forward (full := TauCeti.GridRectangleDecomposition.avoidsMarkings_commute_second_iff)}`avoidsMarkings_commute_second_iff`:
+  reordering preserves the marking-avoidance conditions.
+* {forward}`TauCeti.GridRectangleDecomposition.commute_commute`: reordering twice is the identity.
+* {forward}`TauCeti.GridRectangleDecomposition.commute_middle_ne` and
+  {forward}`TauCeti.GridRectangleDecomposition.commute_ne`: the intermediate state changes, so
+  reordering has no fixed point.
+* {forward}`TauCeti.GridRectangleDecomposition.isEmpty_commute_first` and
+  {forward}`TauCeti.GridRectangleDecomposition.isEmpty_commute_second`: reordering a decomposition
+  into two empty rectangles again gives two empty rectangles.
 
 ## References
 
 This is the disjoint-side orientation step of the proof that the grid differential squares to zero.
-The decomposition pairing follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The decomposition pairing follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 
@@ -280,7 +288,7 @@ theorem commute_middle_mem_twoStepColumnSwapIntermediates
 /-! ### Reordering preserves emptiness -/
 
 /-- The interior of the second rectangle of a decomposition with disjoint side columns, as a
-product of cyclic arcs of the *source* state: the intermediate state agrees with the source away
+product of cyclic arcs of the _source_ state: the intermediate state agrees with the source away
 from the first pair of side columns. -/
 private theorem mem_interior_second_iff (D : GridRectangleDecomposition x z)
     (h : D.HasDisjointSides) (p : Fin n × Fin n) :
@@ -293,8 +301,8 @@ private theorem mem_interior_second_iff (D : GridRectangleDecomposition x z)
 /-- Reordering two empty rectangles with disjoint side columns leaves the new first rectangle
 empty.
 
-With `isEmpty_commute_second`, this makes reordering an operation on decompositions into *empty*
-rectangles, which is the form the rectangle juxtaposition argument consumes. -/
+With {forward}`isEmpty_commute_second`, this makes reordering an operation on decompositions into
+_empty_ rectangles, which is the form the rectangle juxtaposition argument consumes. -/
 theorem isEmpty_commute_first (D : GridRectangleDecomposition x z) (h : D.HasDisjointSides)
     (h₁ : D.first.IsEmpty) (h₂ : D.second.IsEmpty) : (D.commute h).first.IsEmpty := by
   -- The new first domain is the old second domain, which is empty for the intermediate state.
@@ -343,7 +351,7 @@ theorem isEmpty_commute_first (D : GridRectangleDecomposition x z) (h : D.HasDis
 /-- Reordering two empty rectangles with disjoint side columns leaves the new second rectangle
 empty.
 
-This is the companion of `isEmpty_commute_first` for the other rectangle of the reordered
+This is the companion of {name}`isEmpty_commute_first` for the other rectangle of the reordered
 decomposition. -/
 theorem isEmpty_commute_second (D : GridRectangleDecomposition x z) (h : D.HasDisjointSides)
     (h₁ : D.first.IsEmpty) (h₂ : D.second.IsEmpty) : (D.commute h).second.IsEmpty := by

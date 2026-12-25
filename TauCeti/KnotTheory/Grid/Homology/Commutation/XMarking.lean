@@ -9,56 +9,66 @@ public import TauCeti.KnotTheory.Grid.Homology.Commutation.Basic
 public import TauCeti.KnotTheory.Grid.Homology.NonTorsion
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The commutation map on the `X`-marking state
+# The commutation map on the $`X`-marking state
 
-The `X`-marking state `G.X` of a grid diagram, whose point in each column is the lower-left corner
-of the `X`-marked square, is the grid state `x⁻(G)` of Ozsváth--Szabó--Thurston. It is a cycle of
-the unblocked grid complex `GC⁻`, and its class `XMarkingClass` in `GH⁻` is their class `λ⁻(G)`,
-which they show to be an invariant of the Legendrian knot the diagram presents. This file shows
-that the pentagon-counting commutation map `Φ` of a column commutation carries `x⁻(G)` to
-`x⁻(G')`, where `G'` is the commuted diagram, so that the induced map on `GH⁻` carries `λ⁻(G)` to
-`λ⁻(G')`. Nothing about Legendrian knots is formalised here.
+The $`X`-marking state $`x^-(G)` of a grid diagram, whose point in each column is the lower-left
+corner of the $`X`-marked square, is the grid state $`x^-(G)` of Ozsváth--Szabó--Thurston. It is a
+cycle of the unblocked grid complex $`GC^-`, and its class
+{forward_lean (ns := TauCeti.GridDiagram)}`XMarkingClass` in $`GH^-` is their class $`\lambda^-(G)`,
+which they show to be an invariant of the Legendrian knot the diagram presents. This file shows that
+the pentagon-counting commutation map $`\Phi` of a column commutation carries $`x^-(G)` to
+$`x^-(G')`, where $`G'` is the commuted diagram, so that the induced map on $`GH^-` carries
+$`\lambda^-(G)` to $`\lambda^-(G')`. Nothing about Legendrian knots is formalised here.
 
-Let `a` and `b = finRotate n a` be the commuted columns, and let the turn point lie in square
-row `s`. A pentagon turning on its initial side starts at the point of `G.X` on the line `b`, the
-lower-left corner of the `X`-marked square of column `b`, and carries that marking unless `s` is
-its row; so if the turn row is not the row of `X_b`, no such pentagon from `G.X` is counted
-(`initialPentagons_X_eq_empty`). A pentagon turning on its terminal side with initial side `j`
-starts at the lower-left corner of the `X`-marked square of column `j`, and carries that marking
-unless `j = a`, where the marking lies below the turn point; so every counted one ends at
-`G.X.swapColumns a b`, which is `G'.X` (`pentagons_X_eq_empty`). For validated commutation data
-the pentagon with initial side `a` is one column wide, hence empty, and it carries neither an
-`X`-marking nor an `O`-marking; for the `O`-marking of column `b` this uses that the two columns
-do not interleave (`pentagonCoefficient_X_swapColumns_X`).
+Let $`a` and $`b = \operatorname{finRotate}(n, a)` be the commuted columns, and let the turn point
+lie in square row $`s`. A pentagon turning on its initial side starts at the point of $`x^-(G)` on
+the line $`b`, the lower-left corner of the $`X`-marked square of column $`b`, and carries that
+marking unless $`s` is its row; so if the turn row is not the row of $`X_b`, no such pentagon from
+{name}`TauCeti.GridDiagram.X` of $`G` is counted
+({forward (full := TauCeti.GridDiagram.initialPentagons_X_eq_empty)}`initialPentagons_X_eq_empty`).
+A pentagon turning on its terminal side with initial side $`j` starts at the lower-left corner of
+the $`X`-marked square of column $`j`, and carries that marking unless $`j = a`, where the marking
+lies below the turn point; so every counted one ends at {name}`TauCeti.GridDiagram.X` of $`G` with
+columns $`a` and $`b` swapped (swapColumns), which is {name}`TauCeti.GridDiagram.X` of $`G'`
+({forward (full := TauCeti.GridDiagram.pentagons_X_eq_empty)}`pentagons_X_eq_empty`). For validated
+commutation data the pentagon with initial side $`a` is one column wide, hence empty, and it carries
+neither an $`X`-marking nor an $`O`-marking; for the $`O`-marking of column $`b` this uses that the
+two columns do not interleave
+({forward (full := TauCeti.GridDiagram.pentagonCoefficient_X_swapColumns_X)}`pentagonCoefficient_X_swapColumns_X`).
 
-The condition on the turn row cannot be dropped: when the turn row is the row of `X_b`, the
-pentagon with initial side `a` is not counted, and the pentagons turning on their initial side that
-are counted instead may carry an `O`-marking or end at another grid state. The data that
-`ColumnCommutationData.ofNoninterleaving` attaches to every column commutation satisfies the
-condition, so its commutation map always sends `x⁻(G)` to `x⁻(G')`
-(`commutationMap_ofNoninterleaving_single_X`).
+The condition on the turn row cannot be dropped: when the turn row is the row of $`X_b`, the
+pentagon with initial side $`a` is not counted, and the pentagons turning on their initial side that
+are counted instead may carry an $`O`-marking or end at another grid state. The data that
+{name (full := TauCeti.GridDiagram.ColumnCommutationData.ofNoninterleaving)}`ColumnCommutationData.ofNoninterleaving`
+attaches to every column commutation satisfies the condition, so its commutation map always sends
+$`x^-(G)` to $`x^-(G')`
+({forward (full := TauCeti.GridDiagram.commutationMap_ofNoninterleaving_single_X)}`commutationMap_ofNoninterleaving_single_X`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.pentagonCoefficient_X_swapColumns_X`: if the turn row is not the row of
-  `X_b`, the pentagon map has coefficient `1` from `G.X` to `G'.X`.
-* `TauCeti.GridDiagram.commutationMap_single_X`: if the turn row is not the row of `X_b`, the
-  commutation map sends the `X`-marking state of `G` to that of the commuted diagram.
-* `TauCeti.GridDiagram.unblockedHomologyCommutationMap_XMarkingClass`: under the same condition,
-  the induced map on `GH⁻` sends the class of the `X`-marking state to the class of the
-  `X`-marking state.
-* `TauCeti.GridDiagram.commutationMap_ofNoninterleaving_single_X`: the commutation map of the data
-  attached to every column commutation sends the `X`-marking state of `G` to that of the commuted
-  diagram.
+* {forward}`TauCeti.GridDiagram.pentagonCoefficient_X_swapColumns_X`: if the turn row is not the row
+  of $`X_b`, the pentagon map has coefficient $`1` from {name}`TauCeti.GridDiagram.X` of $`G` to
+  {name}`TauCeti.GridDiagram.X` of $`G'`.
+* {forward}`TauCeti.GridDiagram.commutationMap_single_X`: if the turn row is not the row of $`X_b`,
+  the commutation map sends the $`X`-marking state of $`G` to that of the commuted diagram.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyCommutationMap_XMarkingClass`: under the same
+  condition, the induced map on $`GH^-` sends the class of the $`X`-marking state to the class of
+  the $`X`-marking state.
+* {forward}`TauCeti.GridDiagram.commutationMap_ofNoninterleaving_single_X`: the commutation map of
+  the data attached to every column commutation sends the $`X`-marking state of $`G` to that of the
+  commuted diagram.
 
 ## References
 
 * P. Ozsváth, Z. Szabó, D. Thurston, *Legendrian knots, transverse knots and combinatorial Floer
-  homology*, Geom. Topol. 12 (2008), arXiv:math/0611841: the grid states `x⁺` and `x⁻`, their
-  classes `λ⁺` and `λ⁻`, and their invariance under commutation.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+  homology*, Geom. Topol. 12 (2008), arXiv:math/0611841: the grid states $`x^+` and $`x^-`, their
+  classes $`\lambda^+` and $`\lambda^-`, and their invariance under commutation.
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 12: the same material in the conventions of the grid book.
 -/
 
@@ -72,11 +82,11 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-! ### The counted pentagons leaving the `X`-marking state -/
+/-! ### The counted pentagons leaving the {name}`X`-marking state -/
 
-/-- If the turn row is not the row of the `X`-marking of the column after the replaced line, no
-counted pentagon turning on its initial side leaves the `X`-marking state: such a pentagon starts
-at the lower-left corner of that marking's square and covers it. -/
+/-- If the turn row is not the row of the {name}`X`-marking of the column after the replaced line,
+no counted pentagon turning on its initial side leaves the {name}`X`-marking state: such a pentagon
+starts at the lower-left corner of that marking's square and covers it. -/
 theorem initialPentagons_X_eq_empty (C : ColumnTurn n)
     (hs : C.turnRow ≠ G.X (finRotate n C.column)) (y : GridState n) :
     G.initialPentagons C G.X y = ∅ := by
@@ -85,9 +95,9 @@ theorem initialPentagons_X_eq_empty (C : ColumnTurn n)
   rw [GridRectangleBetween.bottom_def, P.left_eq] at hX
   exact hX (Grid.left_mem_cIco (Ne.symm hs))
 
-/-- Every counted pentagon turning on its terminal side that leaves the `X`-marking state has
-initial side the first commuted column: an initial side `j` elsewhere starts at the lower-left
-corner of the square of the `X`-marking of column `j` and covers it. -/
+/-- Every counted pentagon turning on its terminal side that leaves the {name}`X`-marking state has
+initial side the first commuted column: an initial side $`j` elsewhere starts at the lower-left
+corner of the square of the {name}`X`-marking of column $`j` and covers it. -/
 private theorem left_eq_of_mem_pentagons_X {C : ColumnTurn n} {y : GridState n}
     {P : GridPentagonBetween C.column C.turnRow G.X y} (hP : P ∈ G.pentagons C G.X y) :
     P.left = C.column := by
@@ -97,24 +107,24 @@ private theorem left_eq_of_mem_pentagons_X {C : ColumnTurn n} {y : GridState n}
   rw [GridRectangleBetween.bottom_def, GridRectangleBetween.top_def, P.right_eq]
   exact Grid.left_mem_cIco fun h => P.left_ne (G.X.toPerm.injective h)
 
-/-- No counted pentagon turning on its terminal side leaves the `X`-marking state for a grid state
-other than the `X`-marking state of the commuted diagram. -/
+/-- No counted pentagon turning on its terminal side leaves the {name}`X`-marking state for a grid
+state other than the {name}`X`-marking state of the commuted diagram. -/
 theorem pentagons_X_eq_empty (C : ColumnTurn n) {y : GridState n}
     (hy : y ≠ (G.swapColumns C.column (finRotate n C.column)).X) :
     G.pentagons C G.X y = ∅ := by
   refine Finset.eq_empty_of_forall_notMem fun P hP => hy ?_
   rw [P.target_eq_swapColumns, G.left_eq_of_mem_pentagons_X hP, swapColumns_X]
 
-/-! ### The commutation map on the `X`-marking state -/
+/-! ### The commutation map on the {name}`X`-marking state -/
 
 section Chain
 
 variable (R : Type*) [CommSemiring R]
 
-/-- For validated column-commutation data whose turn row is not the row of the `X`-marking of the
-second commuted column, the pentagon map has coefficient `1` from the `X`-marking state of `G` to
-that of the commuted diagram: the one counted pentagon is one column wide and carries no
-`O`-marking. -/
+/-- For validated column-commutation data whose turn row is not the row of the {name}`X`-marking of
+the second commuted column, the pentagon map has coefficient $`1` from the {name}`X`-marking state
+of {lean}`G` to that of the commuted diagram: the one counted pentagon is one column wide and
+carries no {name}`O`-marking. -/
 theorem pentagonCoefficient_X_swapColumns_X (C : ColumnCommutationData G)
     (hs : C.turnRow ≠ G.X (finRotate n C.column)) :
     G.pentagonCoefficient R C G.X (G.swapColumns C.column (finRotate n C.column)).X = 1 := by
@@ -155,10 +165,10 @@ theorem pentagonCoefficient_X_swapColumns_X (C : ColumnCommutationData G)
     Finset.eq_singleton_iff_unique_mem.mpr ⟨hPmem, fun Q _ => Subsingleton.elim Q P⟩,
     Finset.sum_singleton, pentagonWeight_eq_monomial, hO, Finset.sum_empty, monomial_zero', C_1]
 
-/-- **The commutation map preserves the `X`-marking state.** For validated column-commutation
-data whose turn row is not the row of the `X`-marking of the second commuted column, the
-commutation map sends the `X`-marking state of `G` to the `X`-marking state of the commuted
-diagram. -/
+/-- *The commutation map preserves the {name}`X`-marking state.* For validated column-commutation
+data whose turn row is not the row of the {name}`X`-marking of the second commuted column, the
+commutation map sends the {name}`X`-marking state of {lean}`G` to the {name}`X`-marking state of the
+commuted diagram. -/
 theorem commutationMap_single_X (C : ColumnCommutationData G)
     (hs : C.turnRow ≠ G.X (finRotate n C.column)) :
     G.commutationMap R C (Finsupp.single G.X 1) =
@@ -171,8 +181,8 @@ theorem commutationMap_single_X (C : ColumnCommutationData G)
   · rw [pentagonCoefficient_def, G.pentagons_X_eq_empty C hy, Finset.sum_empty,
       Finsupp.single_eq_of_ne hy]
 
-/-- The commutation map of the data attached to a column commutation sends the `X`-marking state
-of `G` to the `X`-marking state of the commuted diagram. -/
+/-- The commutation map of the data attached to a column commutation sends the {name}`X`-marking
+state of {lean}`G` to the {name}`X`-marking state of the commuted diagram. -/
 theorem commutationMap_ofNoninterleaving_single_X {a : Fin n} (ha : a ≠ finRotate n a)
     (hG : G.ColumnsNoninterleaving a (finRotate n a)) :
     G.commutationMap R (ColumnCommutationData.ofNoninterleaving a ha hG) (Finsupp.single G.X 1) =
@@ -183,15 +193,15 @@ theorem commutationMap_ofNoninterleaving_single_X {a : Fin n} (ha : a ≠ finRot
 
 end Chain
 
-/-! ### The class of the `X`-marking state in `GH⁻` -/
+/-! ### The class of the {name}`X`-marking state in $`GH^-` -/
 
 section Homology
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- **The commutation map on `GH⁻` preserves the class of the `X`-marking state.** Under the
-condition of `commutationMap_single_X`, the induced map on unblocked grid homology sends the
-class of the `X`-marking state of `G` to that of the commuted diagram. -/
+/-- *The commutation map on $`GH^-` preserves the class of the {name}`X`-marking state.* Under the
+condition of {name}`commutationMap_single_X`, the induced map on unblocked grid homology sends the
+class of the {name}`X`-marking state of {lean}`G` to that of the commuted diagram. -/
 theorem unblockedHomologyCommutationMap_XMarkingClass (C : ColumnCommutationData G)
     (hs : C.turnRow ≠ G.X (finRotate n C.column)) :
     G.unblockedHomologyCommutationMap R C (G.XMarkingClass R) =

@@ -10,6 +10,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.SameSide
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.TerminalMixed
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Sum
 
+set_option doc.verso true
+
 /-!
 # Assembly of terminal pentagon--rectangle overlap terms
 
@@ -18,16 +20,16 @@ same-side and mixed-side orientations. The same-side terms consist of two recut-
 and the sources of the terminal self-pairing. The mixed-side terms consist of the other two
 recut-partner families, the turn cuts, and the other members of those self-pairs.
 
-This file assembles those two partitions. Using the terminal self-pair partition, their total
-weight vanishes in characteristic two, so the full off-diagonal terminal-side contribution is
-exactly the four recut-partner sums and the turn-cut sum. This is the right-hand counterpart of
-the rectangle--pentagon assembly in
-`GridDiagram.sum_rectanglePentagonWeight_overlap_eq_sum_partners`.
+This file assembles those two partitions. Using the terminal self-pair partition, their total weight
+vanishes in characteristic two, so the full off-diagonal terminal-side contribution is exactly the
+four recut-partner sums and the turn-cut sum. This is the right-hand counterpart of the
+rectangle--pentagon assembly in
+{name (full := TauCeti.GridDiagram.sum_rectanglePentagonWeight_overlap_eq_sum_partners)}`GridDiagram.sum_rectanglePentagonWeight_overlap_eq_sum_partners`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlapping domains in the grid commutation map
@@ -28,48 +31,50 @@ repartition data remain available without duplicating the rectangle geometry.
 This module treats the common-initial-side orientation and preserves the underlying rectangle
 repartition and its rectangle weights. It also records the two possible cuts in the
 common-terminal-side orientation: in that orientation exactly one recut rectangle ends on the
-replaced grid line, and the branch data below identifies which one from the column geometry
-(the turn-row transports building on it live in `Overlap/TurnRow.lean`).
+replaced grid line, and the branch data below identifies which one from the column geometry (the
+turn-row transports building on it live in
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.TurnRow`).
 
 ## Main results
 
-* `TauCeti.GridPentagonRectangleDecomposition.isEmpty_pentagon_of_isRecut` and the
+* {forward}`TauCeti.GridPentagonRectangleDecomposition.isEmpty_pentagon_of_isRecut` and the
   corresponding rectangle--pentagon lemmas: recut emptiness and repartition identities
   transfer to either typed decomposition shape after forgetting the turn row.
-* `TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft`: promote the one-common-side
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft`: promote the one-common-side
   rectangle recut to a pentagon--rectangle decomposition when the common side is initial for both
   original domains.
-* `TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft_toRectangleDecomposition`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft_toRectangleDecomposition`:
   forgetting the promoted turn point gives the generic recut.
-* `TauCeti.GridRectanglePentagonDecomposition.isRecut_recutLeftEqLeft`: the promoted
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.isRecut_recutLeftEqLeft`: the promoted
   decomposition retains the generic recut relation, including its covered-square repartition.
-* `TauCeti.GridRectanglePentagonDecomposition.OMonomial_mul_OMonomial_recutLeftEqLeft`: the
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.OMonomial_mul_OMonomial_recutLeftEqLeft`: the
   product of the two underlying rectangle weights is preserved.
-* `TauCeti.GridRectanglePentagonDecomposition.hasOneCommonSide_of_right_eq_right`: a common
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.hasOneCommonSide_of_right_eq_right`: a common
   terminal side with distinct initial sides is the only common side column.
-* `TauCeti.GridRectanglePentagonDecomposition.isRecutOfRightEqRight_recut`: the generic recut
-  is classified by the common-terminal-side orientation of the original rectangle and pentagon.
-* `TauCeti.GridRectanglePentagonDecomposition.recut_first_or_second_right_eq_pentagon_right`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.isRecutOfRightEqRight_recut`: the generic
+  recut is classified by the common-terminal-side orientation of the original rectangle and
+  pentagon.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recut_first_or_second_right_eq_pentagon_right`:
   exactly one of the two new rectangles has the original pentagon's terminal side.
-* `TauCeti.GridRectanglePentagonDecomposition.recutOfIsEmpty`: the shared underlying
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutOfIsEmpty`: the shared underlying
   rectangle recut with the emptiness hypotheses discharged once, used by the terminal-side
   overlap results (branch determination, turn-row transport, and promotion) and the
   X-avoidance results instead of repeating the construction.
-* `TauCeti.GridRectanglePentagonDecomposition.recutOfIsEmpty_eq_recut`: the shared recut
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutOfIsEmpty_eq_recut`: the shared recut
   identified with the underlying rectangle decomposition's recut, for consumers that need the
   definitional unfolding.
-* `TauCeti.GridRectanglePentagonDecomposition.isRecut_recutOfIsEmpty`: the shared recut
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.isRecut_recutOfIsEmpty`: the shared recut
   retains the recut relation after forgetting the turn row.
-* `TauCeti.GridRectanglePentagonDecomposition.first_recut_branch_data_of_right_eq_right`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.first_recut_branch_data_of_right_eq_right`:
   when the first recut rectangle carries the pentagon's terminal side, the recut branch is
   forced, fixing the column geometry of the shared recut.
-* `TauCeti.GridRectanglePentagonDecomposition.second_recut_branch_data_of_right_eq_right`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.second_recut_branch_data_of_right_eq_right`:
   when the second recut rectangle carries the pentagon's terminal side, the recut branch is
   forced, fixing the column geometry of the shared recut.
-* `TauCeti.GridRectanglePentagonDecomposition.recut_first_bottom_eq_pentagon_bottom_of_branch1`:
-  in the first recut branch, the recut's first rectangle's bottom row equals the original
-  pentagon's bottom row.
-* `TauCeti.GridRectanglePentagonDecomposition.recut_rectangle_branch_data_of_left_eq_left`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recut_first_bottom_eq_pentagon_bottom_of_branch1`:
+  in the first recut branch, the recut's first rectangle's bottom row equals the original pentagon's
+  bottom row.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recut_rectangle_branch_data_of_left_eq_left`:
   the promoted recut rectangle's sides and rows in the two common-initial-side branches.
 
 These are the recut/repartition combinatorics and weight transfers for the pentagon-counting
@@ -78,7 +83,7 @@ commutation chain map.
 ## References
 
 These are two overlap orientations in the pentagon--rectangle juxtaposition argument of
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section
@@ -140,7 +145,7 @@ theorem coveredSquares_union_of_isRepartition (E : GridPentagonRectangleDecompos
       h.coveredSquares_union_eq
 
 /-- Repartition into a pentagon and rectangle preserves the product of the underlying
-rectangle `O`-monomials. -/
+rectangle $`O`-monomials. -/
 theorem OMonomial_mul_OMonomial_of_isRepartition
     (E : GridPentagonRectangleDecomposition a s x z)
     (D : GridRectanglePentagonDecomposition a s x z)
@@ -187,7 +192,7 @@ theorem coveredSquares_union_of_isRepartition
     toRectangleDecomposition_second_toGridRectangle] using h.coveredSquares_union_eq
 
 /-- Repartition into a rectangle and pentagon preserves the product of the underlying
-rectangle `O`-monomials. -/
+rectangle $`O`-monomials. -/
 theorem OMonomial_mul_OMonomial_of_isRepartition
     (E D : GridRectanglePentagonDecomposition a s x z)
     (h : D.toRectangleDecomposition.IsRepartition E.toRectangleDecomposition)
@@ -493,7 +498,7 @@ theorem coveredSquares_union_recutLeftEqLeft
     (D.recutLeftEqLeft hcommon hone hrectangle hpentagon).coveredSquares_union_of_isRepartition D
       h.isRepartition
 
-/-- The promoted overlap recut preserves the product of the `O`-monomials of its two underlying
+/-- The promoted overlap recut preserves the product of the $`O`-monomials of its two underlying
 rectangles. This is the rectangle-weight consequence of the generic covered-square repartition;
 the correction from an underlying rectangle to the commutation pentagon weight is separate. -/
 theorem OMonomial_mul_OMonomial_recutLeftEqLeft
@@ -601,9 +606,9 @@ theorem recut_first_or_second_right_eq_pentagon_right
       exact D.toRectangleDecomposition.second.left_ne_right h
   simpa only [D.toRectangleDecomposition_second_right] using hbranches
 
-/-- The shared recut construction for overlap arguments: `D.toRectangleDecomposition`
-recut along its common side, with the rectangle emptiness supplied from `hrectangle` and the
-pentagon emptiness from `hpentagon`. The terminal-side overlap results (branch determination,
+/-- The shared recut construction for overlap arguments: {lean}`D.toRectangleDecomposition`
+recut along its common side, with the rectangle emptiness supplied from {lean}`hrectangle` and the
+pentagon emptiness from {lean}`hpentagon`. The terminal-side overlap results (branch determination,
 turn-row transport, and promotion) and the X-avoidance results work with this single
 construction rather than repeating it. -/
 noncomputable def recutOfIsEmpty
@@ -622,8 +627,8 @@ noncomputable def recutOfIsEmpty
       hpentagon)
 
 /-- The shared recut unfolds to the underlying rectangle decomposition's recut along its
-common side. This is the private `rfl` core of `recutOfIsEmpty_eq_recut`: since
-`recutOfIsEmpty` is not `@[expose]`d, an exported proof may not unfold its body, so the
+common side. This is the private {name}`rfl` core of {forward}`recutOfIsEmpty_eq_recut`: since
+{name}`recutOfIsEmpty` is not {attr}`@[expose]`d, an exported proof may not unfold its body, so the
 exported characterization below applies this private unfolding instead. -/
 private theorem recutOfIsEmpty_eq_recut_aux
     (D : GridRectanglePentagonDecomposition a s x z)
@@ -815,7 +820,7 @@ theorem second_recut_branch_data_of_right_eq_right
 
 /-- In the first recut branch, the recut's first rectangle's bottom row equals the original
 pentagon's bottom row. Call sites needing strip X-avoidance extract the strip clause from
-`GridPentagonBetween.disjoint_coveredSquares_XSet_iff` and rewrite with this bottom-row
+{name}`GridPentagonBetween.disjoint_coveredSquares_XSet_iff` and rewrite with this bottom-row
 equation. -/
 theorem recut_first_bottom_eq_pentagon_bottom_of_branch1
     (D : GridRectanglePentagonDecomposition a s x z)

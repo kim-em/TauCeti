@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.PDCode
 
+set_option doc.verso true
+
 /-!
 # Crossing-free circles after inserting a pair of braid crossings
 
@@ -22,9 +24,9 @@ the affected circles remain link components but acquire crossings.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, GTM 175 (1997), Chapter 1
   (braid closures and the second Reidemeister move).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 2.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 2.
 -/
 
 public section
@@ -35,8 +37,8 @@ open BraidGroup
 
 variable {n : ℕ}
 
-/-- After inserting two letters on generator `i`, a position is crossing-free exactly when
-it was crossing-free before the insertion and differs from both positions of `i`.
+/-- After inserting two letters on generator {lean}`i`, a position is crossing-free exactly when
+it was crossing-free before the insertion and differs from both positions of {lean}`i`.
 The signs of the two letters are arbitrary. -/
 theorem crossingsAt_insert_same_index_eq_nil_iff (u v : BraidWord n)
     (i : Fin (n - 1)) (ε η : ℤˣ) (p : Fin n) :
@@ -58,7 +60,7 @@ private theorem filter_crossingsAt_insert_pair_eq_nil (u v : BraidWord n) (i : F
     crossingsAt_insert_same_index_eq_nil_iff]
   tauto
 
-/-- **Crossing-free component bookkeeping for a pair insertion.** Each affected position
+/-- *Crossing-free component bookkeeping for a pair insertion.* Each affected position
 which had no crossing contributes one to the loss. This additive form avoids truncated
 subtraction and supplies the circle counts for all three types of Reidemeister-II clasp. -/
 theorem crossinglessComponentCount_closure_insert_pair (u v : BraidWord n)
@@ -92,9 +94,9 @@ theorem crossinglessComponentCount_closure_insert_pair (u v : BraidWord n)
   · simp only [← ha, ← hb, h₁, h₂, ite_false, add_zero]
     rw [Finset.erase_eq_of_notMem h₁, Finset.erase_eq_of_notMem h₂]
 
-/-- The surviving oriented crossing-free circles and the circles consumed at the two
-affected positions recover exactly the original multiset. Every such circle has the braid
-orientation `true`. This supplies oriented circle data as well as counts for clasp comparisons. -/
+/-- The surviving oriented crossing-free circles and the circles consumed at the two affected
+positions recover exactly the original multiset. Every such circle has the braid orientation
+{name}`true`. This supplies oriented circle data as well as counts for clasp comparisons. -/
 theorem crossinglessComponents_closure_insert_pair (u v : BraidWord n)
     (i : Fin (n - 1)) (ε η : ℤˣ) :
     (u ++ [(i, ε), (i, η)] ++ v).closure.crossinglessComponents +

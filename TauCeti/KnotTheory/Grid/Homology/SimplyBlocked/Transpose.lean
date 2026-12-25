@@ -8,26 +8,29 @@ module
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Intertwining
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.Transpose
 
+set_option doc.verso true
+
 /-!
 # Diagonal reflection on simply blocked grid homology
 
-For a knot grid, reflection induces a specified semilinear equivalence on `G-hat`. The blocked
-`O`-marking moves from column `i` to column `G.O i`, and the remaining variables are renamed
-by the same permutation. The equivalence is characterized on cycle classes, not just by the
+For a knot grid, reflection induces a specified semilinear equivalence on $`\widehat{G}`. The
+blocked $`O`-marking moves from column $`i` to column $`O(i)`, and the remaining variables are
+renamed by the same permutation. The equivalence is characterized on cycle classes, not just by the
 existence of an abstract isomorphism. Its inverse is likewise characterized on cycle classes.
 
-Reflection preserves and reflects the `(O-Maslov, Alexander)` bigrading of `G-hat`, restricts to
-coefficient-linear equivalences on every homogeneous piece, and preserves the bigraded Poincaré
-series and Alexander-graded Euler characteristic. Together with the pentagon equivalence for column
-commutations, this reflection allows one to compare bigraded simply blocked homologies across row
-commutations.
+Reflection preserves and reflects the $`(O\text{-Maslov}, \text{Alexander})` bigrading of
+$`\widehat{G}`, restricts to coefficient-linear equivalences on every homogeneous piece, and
+preserves the bigraded Poincaré series and Alexander-graded Euler characteristic. Together with the
+pentagon equivalence for column commutations, this reflection allows one to compare bigraded simply
+blocked homologies across row commutations.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 3 and 4.6.
-The descent and grading preservation use
-`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining`, parallel to the unblocked
-reflection `GridDiagram.unblockedHomologyTransposeEquiv`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 3 and 4.6. The descent and
+grading preservation use
+{name}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining`, parallel to the
+unblocked reflection
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.Transpose")}`TauCeti.GridDiagram.unblockedHomologyTransposeEquiv`.
 -/
 
 public section
@@ -55,7 +58,7 @@ section Ring
 
 variable (R : Type*) [CommRing R] [CharP R 2] (i : Fin n)
 
-/-- Reflection identifies the cycle modules, transporting the blocked marking along `G.O`. -/
+/-- Reflection identifies the cycle modules, transporting the blocked marking along {lean}`G.O`. -/
 noncomputable def simplyBlockedTransposeCyclesEquiv :
     hG.simplyBlockedCycles R i ≃ₛₗ[
       ((simplyBlockedRenameEquiv R G.O.toPerm i).toRingEquiv :
@@ -85,7 +88,7 @@ theorem simplyBlockedChainEquiv_simplyBlockedTransposeCyclesEquiv_symm
     LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
 /-- Diagonal reflection on simply blocked knot grid homology, semilinear along the renaming
-of the surviving variables and with the blocked column transported to `G.O i`. -/
+of the surviving variables and with the blocked column transported to {lean}`G.O i`. -/
 noncomputable def simplyBlockedHomologyTransposeEquiv :
     hG.simplyBlockedHomology R i ≃ₛₗ[
       ((simplyBlockedRenameEquiv R G.O.toPerm i).toRingEquiv :
@@ -115,7 +118,7 @@ theorem simplyBlockedHomologyTransposeEquiv_symm_oneVariableSpecializationHomolo
     simplyBlockedHomologyTransposeEquiv_oneVariableSpecializationHomologyClass,
     LinearEquiv.apply_symm_apply]
 
-/-- Diagonal reflection preserves and reflects both homology degrees of `G-hat`. -/
+/-- Diagonal reflection preserves and reflects both homology degrees of $`\widehat{G}`. -/
 @[simp]
 theorem simplyBlockedHomologyTransposeEquiv_mem_bigradedHatHomologyPiece_iff
     {g : ℤ × ℤ} {y : (Base(R, n, i)).obj (hG.simplyBlockedHomology R i)} :
@@ -127,7 +130,7 @@ theorem simplyBlockedHomologyTransposeEquiv_mem_bigradedHatHomologyPiece_iff
     (simplyBlockedRenameEquiv R G.O.toPerm i).commutes
     (simplyBlockedTransposeEquiv_mem_bigradedChainHatPiece hG)
 
-/-- Diagonal reflection restricted to a homogeneous piece of `G-hat`. -/
+/-- Diagonal reflection restricted to a homogeneous piece of $`\widehat{G}`. -/
 noncomputable def simplyBlockedHomologyTransposePieceEquiv (g : ℤ × ℤ) :
     hG.toOddComponentGridDiagram.bigradedHatHomologyPiece R i g ≃ₗ[R]
       (hGₜ).toOddComponentGridDiagram.bigradedHatHomologyPiece R (G.O i) g :=
@@ -137,7 +140,7 @@ noncomputable def simplyBlockedHomologyTransposePieceEquiv (g : ℤ × ℤ) :
     (simplyBlockedTransposeEquiv_mem_bigradedChainHatPiece hG) g
 
 /-- On underlying classes, the homogeneous-piece reflection is
-`simplyBlockedHomologyTransposeEquiv`. -/
+{name}`simplyBlockedHomologyTransposeEquiv`. -/
 @[simp]
 theorem coe_simplyBlockedHomologyTransposePieceEquiv (g : ℤ × ℤ)
     (y : hG.toOddComponentGridDiagram.bigradedHatHomologyPiece R i g) :
@@ -156,8 +159,8 @@ section Field
 
 variable (K : Type*) [Field K] [CharP K 2] (i : Fin n)
 
-/-- The bigraded Poincaré series of `G-hat` is invariant under diagonal reflection, transporting
-the blocked column from `i` to `G.O i`. -/
+/-- The bigraded Poincaré series of $`\widehat{G}` is invariant under diagonal reflection,
+transporting the blocked column from {lean}`i` to {lean}`G.O i`. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_transpose :
     (hGₜ).bigradedSimplyBlockedHomologyPoincareSeries K (G.O i) =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i :=
@@ -166,7 +169,8 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_transpose :
     (simplyBlockedRenameEquiv K G.O.toPerm i).commutes
     (simplyBlockedTransposeEquiv_mem_bigradedChainHatPiece hG)
 
-/-- The Alexander-graded Euler characteristic of `G-hat` is invariant under diagonal reflection. -/
+/-- The Alexander-graded Euler characteristic of $`\widehat{G}` is invariant under diagonal
+reflection. -/
 theorem gradedSimplyBlockedHomologyEulerChar_transpose :
     (hGₜ).gradedSimplyBlockedHomologyEulerChar K (G.O i) =
       hG.gradedSimplyBlockedHomologyEulerChar K i :=

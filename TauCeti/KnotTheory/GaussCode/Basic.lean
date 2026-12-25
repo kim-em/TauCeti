@@ -7,49 +7,63 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 import TauCeti.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based oriented Gauss codes
 
 A based oriented Gauss code records the combinatorial data seen while traversing an oriented knot
-diagram from a chosen base point. There are `2 * n` visits to `n` crossings; a perfect matching
-pairs the two visits at each crossing, and the Boolean `over` field records which visit passes over
-the other. The `visit_eq_iff` field says that the fibres of `visit` are exactly the two-element
-partner orbits, so every crossing in the image is visited exactly twice. Crossing signs are stored
-separately, so mirroring a code changes signs without changing its traversal data.
+diagram from a chosen base point. There are $`2 \cdot n` visits to $`n` crossings; a perfect
+matching pairs the two visits at each crossing, and the Boolean
+{forward (full := TauCeti.BasedOrientedGaussCode.over)}`over` field records which visit passes over
+the other. The {forward (full := TauCeti.BasedOrientedGaussCode.visit_eq_iff)}`visit_eq_iff` field
+says that the fibres of {forward (full := TauCeti.BasedOrientedGaussCode.visit)}`visit` are exactly
+the two-element partner orbits, so every crossing in the image is visited exactly twice. Crossing
+signs are stored separately, so mirroring a code changes signs without changing its traversal data.
 
 This is deliberately the based combinatorial presentation, rather than a claim that every abstract
 code is already realised by a planar drawing. Planar realisation, Reidemeister moves, and the
 geometric-to-diagram correspondence are not treated here. The code nevertheless has the structural
 operations needed by those developments: relabelling crossings, mirroring, reversing orientation,
-the writhe, and the crossing-free witness. `FramedBasedOrientedGaussCode` adds the integer framing
-coefficient relative to the Seifert framing, while `BasedUnorientedGaussCode` quotients by
+the writhe, and the crossing-free witness.
+{forward (full := TauCeti.FramedBasedOrientedGaussCode)}`FramedBasedOrientedGaussCode` adds the
+integer framing coefficient relative to the Seifert framing, while
+{forward (full := TauCeti.BasedUnorientedGaussCode)}`BasedUnorientedGaussCode` quotients by
 orientation reversal; their projections respectively forget framing and orientation.
 
 A traversal whose visits are the elements of a finite linearly ordered set, paired by a perfect
 matching and decorated with over/under data and signs, determines a based code,
-`BasedOrientedGaussCode.ofPerfectMatching`, with crossings numbered in the order of their first
-visits. This is how the code of a concrete diagram, such as a projected polygonal knot, is built.
+{forward (full := TauCeti.BasedOrientedGaussCode.ofPerfectMatching)}`BasedOrientedGaussCode.ofPerfectMatching`,
+with crossings numbered in the order of their first visits. This is how the code of a concrete
+diagram, such as a projected polygonal knot, is built.
 
-The conventions follow Lickorish, *An Introduction to Knot Theory*, Chapter 1: `over i = true`
-means that the traversal passes over at visit `i`, and a positive crossing contributes `+1` to the
-writhe. The `over_partner` field guarantees that exactly one visit in each partnered pair is over.
+The conventions follow Lickorish, _An Introduction to Knot Theory_, Chapter 1:
+{forward_lean (ns := TauCeti)}`fun (G : BasedOrientedGaussCode n) i => G.over i = true` means that
+the traversal passes over at visit $`i`, and a positive crossing contributes $`+1` to the writhe.
+The {forward (full := TauCeti.BasedOrientedGaussCode.over_partner)}`over_partner` field guarantees
+that exactly one visit in each partnered pair is over.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A based oriented Gauss code with `n` crossings.
+/-- A based oriented Gauss code with {lean}`n` crossings.
 
-The perfect matching `partner` pairs the visits carrying a given crossing label. The
-`visit_eq_iff` and `over_partner` fields ensure that every crossing in the traversal occurs exactly
-twice, once over and once under. Since there are `2 * n` visits and `n` labels, `visit_eq_iff` also
-forces every label to occur. -/
+The perfect matching {forward (full := TauCeti.BasedOrientedGaussCode.partner)}`partner` pairs the
+visits carrying a given crossing label. The
+{forward (full := TauCeti.BasedOrientedGaussCode.visit_eq_iff)}`visit_eq_iff` and
+{forward (full := TauCeti.BasedOrientedGaussCode.over_partner)}`over_partner` fields ensure that
+every crossing in the traversal occurs exactly twice, once over and once under. Since there are
+$`2 \cdot n` visits and {lean}`n` labels,
+{forward (full := TauCeti.BasedOrientedGaussCode.visit_eq_iff)}`visit_eq_iff` also forces every
+label to occur. -/
 structure BasedOrientedGaussCode (n : ℕ) where
   /-- Crossing label seen at each visit along the oriented traversal. -/
   visit : Fin (2 * n) → Fin n
-  /-- Whether the strand is over (`true`) or under (`false`) at a visit. -/
+  /-- Whether the strand is over ({name}`true`) or under ({name}`false`) at a visit. -/
   over : Fin (2 * n) → Bool
   /-- The oriented sign attached to each crossing. -/
   sign : Fin n → ℤˣ
@@ -122,7 +136,7 @@ private theorem sign_visit_eq_of_over {D E : BasedOrientedGaussCode n}
   · exact hsign i hi
 
 /-!
-### Visits and crossing data
+## Visits and crossing data
 -/
 
 /-- A visit, read as its crossing label together with whether it is the over visit. -/
@@ -214,10 +228,11 @@ private theorem pairLabel_eq_pairLabel_iff (p : PerfectMatching α)
   rw [p.prop.involutive.min_eq_min_iff, eq_comm (a := a), eq_comm (a := p.val a)]
 
 /-- The based oriented Gauss code of a traversal whose visits are the elements of a finite linear
-order `α` of cardinality `2 * m`, met in increasing order. The two visits of each crossing are
-paired by a perfect matching `p`, the over/under status of a visit is `over`, with exactly one
-visit of each pair over, and the sign of a crossing is `sign` at the earlier of its two visits.
-Crossings are labelled by `Fin m` in the order of their first visits. -/
+order {lean}`α` of cardinality $`2 \cdot m`, met in increasing order. The two visits of each
+crossing are paired by a perfect matching {lean}`p`, the over/under status of a visit is
+{name}`over`, with exactly one visit of each pair over, and the sign of a crossing is {name}`sign`
+at the earlier of its two visits. Crossings are labelled by {lean}`Fin m` in the order of their
+first visits. -/
 noncomputable def ofPerfectMatching (hα : Fintype.card α = 2 * m) (p : PerfectMatching α)
     (over : α → Bool) (hover : ∀ a, over (p.val a) = !over a) (sign : α → ℤˣ) :
     BasedOrientedGaussCode m where
@@ -235,23 +250,25 @@ noncomputable def ofPerfectMatching (hα : Fintype.card α = 2 * m) (p : Perfect
 variable (hα : Fintype.card α = 2 * m) (p : PerfectMatching α) (over : α → Bool)
   (hover : ∀ a, over (p.val a) = !over a) (sign : α → ℤˣ)
 
-/-- The `i`-th visit of `ofPerfectMatching` is over exactly when the `i`-th element is. -/
+/-- The {lean}`i`-th visit of {name}`ofPerfectMatching` is over exactly when the {lean}`i`-th
+element is. -/
 @[simp]
 theorem ofPerfectMatching_over (i : Fin (2 * m)) :
     (ofPerfectMatching hα p over hover sign).over i = over (Fintype.orderIsoFinOfCardEq α hα i) :=
   (rfl)
 
-/-- The partner of the `i`-th visit of `ofPerfectMatching` is the visit at the partner of the
-`i`-th element. -/
+/-- The partner of the {lean}`i`-th visit of {name}`ofPerfectMatching` is the visit at the partner
+of the {lean}`i`-th element. -/
 @[simp]
 theorem orderIsoFinOfCardEq_ofPerfectMatching_partner (i : Fin (2 * m)) :
     Fintype.orderIsoFinOfCardEq α hα ((ofPerfectMatching hα p over hover sign).partner.val i) =
       p.val (Fintype.orderIsoFinOfCardEq α hα i) := by
   simp [ofPerfectMatching]
 
-/-- **Crossings are numbered in the order of their first visits.** The crossing met at the `i`-th
-visit of `ofPerfectMatching` has a smaller label than the one met at the `j`-th visit exactly when
-the earlier visit of the first pair comes before the earlier visit of the second. -/
+/-- *Crossings are numbered in the order of their first visits.* The crossing met at the
+{lean}`i`-th visit of {name}`ofPerfectMatching` has a smaller label than the one met at the
+{lean}`j`-th visit exactly when the earlier visit of the first pair comes before the earlier visit
+of the second. -/
 theorem ofPerfectMatching_visit_lt_visit_iff (i j : Fin (2 * m)) :
     (ofPerfectMatching hα p over hover sign).visit i <
         (ofPerfectMatching hα p over hover sign).visit j ↔
@@ -259,8 +276,9 @@ theorem ofPerfectMatching_visit_lt_visit_iff (i j : Fin (2 * m)) :
         min (Fintype.orderIsoFinOfCardEq α hα j) (p.val (Fintype.orderIsoFinOfCardEq α hα j)) := by
   simp only [ofPerfectMatching, pairLabel, OrderIso.lt_iff_lt, Subtype.mk_lt_mk]
 
-/-- When `sign` takes the same value at the two visits of each pair, the sign of the crossing met
-at the `i`-th visit of `ofPerfectMatching` is `sign` at the `i`-th element. -/
+/-- When {name}`sign` takes the same value at the two visits of each pair, the sign of the crossing
+met at the {lean}`i`-th visit of {name}`ofPerfectMatching` is {name}`sign` at the {lean}`i`-th
+element. -/
 theorem ofPerfectMatching_sign_visit (hsign : ∀ a, sign (p.val a) = sign a) (i : Fin (2 * m)) :
     (ofPerfectMatching hα p over hover sign).sign
         ((ofPerfectMatching hα p over hover sign).visit i) =
@@ -414,8 +432,8 @@ orientation reversal. -/
   apply forgetOrientation_eq_iff.2
   exact Or.inr rfl
 
-/-- Relabel crossings by `e`. The visit sequence is composed with `e`, while the partner pairing
-and over/under data are unchanged; signs are transported along `e.symm`. -/
+/-- Relabel crossings by {lean}`e`. The visit sequence is composed with {lean}`e`, while the partner
+pairing and over/under data are unchanged; signs are transported along {lean}`e.symm`. -/
 def relabel (D : BasedOrientedGaussCode n) (e : Fin n ≃ Fin n) : BasedOrientedGaussCode n where
   visit := e ∘ D.visit
   over := D.over
@@ -492,10 +510,10 @@ theorem exists_relabel_eq_of_visit_eq_visit_iff {D E : BasedOrientedGaussCode n}
   rw [sign_relabel, ← hsign, ← hf i]
   exact congrArg D.sign (e.symm_apply_apply (D.visit i))
 
-/-- The form of `TauCeti.BasedOrientedGaussCode.exists_relabel_eq_of_visit_eq_visit_iff` for codes
-whose numbers of crossings are equal but not definitionally so: after identifying their visits by
-`Fin.cast`, the codes, paired with their numbers of crossings, differ only by a relabelling of the
-crossings. -/
+/-- The form of {name}`TauCeti.BasedOrientedGaussCode.exists_relabel_eq_of_visit_eq_visit_iff` for
+codes whose numbers of crossings are equal but not definitionally so: after identifying their visits
+by {name}`Fin.cast`, the codes, paired with their numbers of crossings, differ only by a relabelling
+of the crossings. -/
 theorem exists_sigma_mk_eq_relabel_of_visit_eq_visit_iff {m : ℕ} (h : n = m)
     {D : BasedOrientedGaussCode n} {E : BasedOrientedGaussCode m}
     (hvisit : ∀ i j, D.visit i = D.visit j ↔
@@ -532,10 +550,10 @@ theorem ext_of_visit_lt_visit_iff {D E : BasedOrientedGaussCode n}
   have heid : e = Equiv.refl (Fin n) := Equiv.ext (congrFun hid)
   simpa only [heid, relabel_refl] using he
 
-/-- The form of `TauCeti.BasedOrientedGaussCode.ext_of_visit_lt_visit_iff` for codes whose
+/-- The form of {name}`TauCeti.BasedOrientedGaussCode.ext_of_visit_lt_visit_iff` for codes whose
 numbers of crossings are equal but not definitionally so, such as codes read off from two
 presentations of one diagram: the codes, paired with their numbers of crossings, are equal when
-they satisfy its hypotheses after identifying their visits by `Fin.cast`. -/
+they satisfy its hypotheses after identifying their visits by {name}`Fin.cast`. -/
 theorem sigma_mk_eq_of_visit_lt_visit_iff {m : ℕ} (h : n = m) {D : BasedOrientedGaussCode n}
     {E : BasedOrientedGaussCode m}
     (hvisit : ∀ i j, D.visit i < D.visit j ↔

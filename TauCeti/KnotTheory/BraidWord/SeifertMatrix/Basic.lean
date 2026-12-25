@@ -12,108 +12,117 @@ public import TauCeti.KnotTheory.TristramLevine.Basic
 
 import TauCeti.Data.List.AppendCons
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Seifert matrix of a closed braid
 
-Seifert's algorithm applied to the closure of a braid word `w = σ_{i₁}^{ε₁} ⋯ σ_{iₖ}^{εₖ}` on `n`
-strands produces a canonical Seifert surface: `n` parallel discs `D₀, …, D_{n-1}` stacked along the
-braid axis, one for each strand position, and one half-twisted band for each letter, the `t`-th
-letter `σ_i^ε` joining `Dᵢ` to `D_{i+1}` with a half twist of sign `ε`. The letters on a fixed
-*level* `i` are its bands between `Dᵢ` and `D_{i+1}`; two consecutive ones, at positions `t < t'`
-of the word with no letter of level `i` in between, span a loop `γ_{t,t'}` that runs up the band
-`t`, along `D_{i+1}`, down the band `t'` and back along `Dᵢ`. These loops form a basis of the
-first homology of the surface, and this file records the Seifert matrix
-`V(γ, γ') = lk(γ, γ'⁺)` in that basis, with `γ'⁺` the push-off of `γ'` along the positive normal of
-the surface (the boundary orientation of every disc agreeing with the orientation of the braid).
+Seifert's algorithm applied to the closure of a braid word
+$`w = \sigma_{i_1}^{\varepsilon_1} \cdots \sigma_{i_k}^{\varepsilon_k}` on $`n` strands produces a
+canonical Seifert surface: $`n` parallel discs $`D_0, \ldots, D_{n-1}` stacked along the braid axis,
+one for each strand position, and one half-twisted band for each letter, the $`t`-th letter
+$`\sigma_i^{\varepsilon}` joining $`D_i` to $`D_{i+1}` with a half twist of sign $`\varepsilon`. The
+letters on a fixed _level_ $`i` are its bands between $`D_i` and $`D_{i+1}`; two consecutive ones,
+at positions $`t < t'` of the word with no letter of level $`i` in between, span a loop
+$`\gamma_{t,t'}` that runs up the band $`t`, along $`D_{i+1}`, down the band $`t'` and back along
+$`D_i`. These loops form a basis of the first homology of the surface, and this file records the
+Seifert matrix $`V(\gamma, \gamma') = lk(\gamma, \gamma'^+)` in that basis, with $`\gamma'^+` the
+push-off of $`\gamma'` along the positive normal of the surface (the boundary orientation of every
+disc agreeing with the orientation of the braid).
 
-Writing `γ = γ_{t₁,t₂}` and `γ' = γ_{s₁,s₂}`, the entries are as follows.
+Writing $`\gamma = \gamma_{t_1,t_2}` and $`\gamma' = \gamma_{s_1,s_2}`, the entries are as follows.
 
-* On the diagonal, `V(γ, γ) = -ε` if both bands of `γ` have the same sign `ε`, and `0` otherwise:
-  each half twist of sign `ε` contributes `-ε / 2`.
-* For two loops on the same level sharing a band, `t₂ = s₁` with the shared band of sign `ε`:
-  `V(γ, γ') = -1` and `V(γ', γ) = 0` if `ε = -1`, while `V(γ, γ') = 0` and `V(γ', γ) = 1` if
-  `ε = 1`. In both cases `V(γ, γ') - V(γ', γ) = -1`: the two loops cross once inside the shared
-  band.
-* For `γ` one level above `γ'`, `V(γ, γ')` is `-1` if `s₁ < t₁ < s₂ < t₂`, `1` if
-  `t₁ < s₁ < t₂ < s₂`, and `0` otherwise; the two loops cross on their common disc exactly when
-  their bands interleave. In the other order the entry vanishes: `γ'` lies on or below the disc
-  they share, and the push-off of `γ` lies above it.
+* On the diagonal, $`V(\gamma, \gamma) = -\varepsilon` if both bands of $`\gamma` have the same sign
+  $`\varepsilon`, and $`0` otherwise: each half twist of sign $`\varepsilon` contributes
+  $`-\varepsilon / 2`.
+* For two loops on the same level sharing a band, $`t_2 = s_1` with the shared band of sign
+  $`\varepsilon`: $`V(\gamma, \gamma') = -1` and $`V(\gamma', \gamma) = 0` if $`\varepsilon = -1`,
+  while $`V(\gamma, \gamma') = 0` and $`V(\gamma', \gamma) = 1` if $`\varepsilon = 1`. In both cases
+  $`V(\gamma, \gamma') - V(\gamma', \gamma) = -1`: the two loops cross once inside the shared band.
+* For $`\gamma` one level above $`\gamma'`, $`V(\gamma, \gamma')` is $`-1` if
+  $`s_1 < t_1 < s_2 < t_2`, $`1` if $`t_1 < s_1 < t_2 < s_2`, and $`0` otherwise; the two loops
+  cross on their common disc exactly when their bands interleave. In the other order the entry
+  vanishes: $`\gamma'` lies on or below the disc they share, and the push-off of $`\gamma` lies
+  above it.
 * All other entries vanish.
 
-Positions in the word are natural numbers and a loop is labelled by the pair `(t, t')` of its
-positions, so that the operations below, which move letters around, act on loop labels by
-renaming positions. The matrix is indexed by the finite set `TauCeti.BraidWord.seifertLoops w` of
-these labels; for a braid closing up to a knot, every level is used and the surface has genus `g`,
-so there are `2 * g` loops.
+Positions in the word are natural numbers and a loop is labelled by the pair $`(t, t')` of its
+positions, so that the operations below, which move letters around, act on loop labels by renaming
+positions. The matrix is indexed by the finite set {forward_lean}`TauCeti.BraidWord.seifertLoops w`
+of these labels; for a braid closing up to a knot, every level is used and the surface has genus
+$`g`, so there are $`2 \cdot g` loops.
 
-The normalisation is pinned by the two classical examples: `σ₁³` (the right-handed trefoil) gives
-the transpose of `TauCeti.KnotTheory.trefoilSeifertMatrix`, so Alexander polynomial `t - 1 + t⁻¹`
-and signature `-2`, and `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` (the figure-eight knot) gives a matrix congruent to
-`TauCeti.KnotTheory.figureEightSeifertMatrix`, so Alexander polynomial `-t + 3 - t⁻¹` and signature
-`0`.
+The normalisation is pinned by the two classical examples: $`\sigma_1^3` (the right-handed trefoil)
+gives the transpose of {name}`TauCeti.KnotTheory.trefoilSeifertMatrix`, so Alexander polynomial
+$`t - 1 + t^{-1}` and signature $`-2`, and $`\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}` (the
+figure-eight knot) gives a matrix congruent to {name}`TauCeti.KnotTheory.figureEightSeifertMatrix`,
+so Alexander polynomial $`-t + 3 - t^{-1}` and signature $`0`.
 
 Up to relabelling the loops, the Seifert matrix does not change when two letters on distant levels
-are exchanged, nor under the Markov stabilization `w ↦ w σₙ^{±1}`, which adds one disc and one
-band and no new loop.
+are exchanged, nor under the Markov stabilization $`w \mapsto w \sigma_n^{\pm1}`, which adds one
+disc and one band and no new loop.
 
-Cyclic rotation `x :: v ↦ v ++ [x]` cuts the same closed braid at another place, so the surface is
-the same, but the basis of loops changes on the level `l` of `x`: the loop through the first two
-letters of level `l` is replaced by the loop through the last letter of level `l` and the moved
-letter. The loops of level `l` around the braid axis sum to zero in the homology of the surface, so
-the new loop is minus the sum of the old ones, and the Seifert matrix changes by the corresponding
-unimodular congruence `V ↦ P V Pᵀ`. To check this from the entries above, note that for a fixed
-loop `b` the entries `V(c, b)` and `V(b, c)`, as `c` runs over the loops of level `l`, are
-differences `f c.2 - f c.1` of an explicit function of positions, so their sum over `c` telescopes
-along the letters of level `l`.
+Cyclic rotation $`x :: v \mapsto v ++ [x]` cuts the same closed braid at another place, so the
+surface is the same, but the basis of loops changes on the level $`l` of $`x`: the loop through the
+first two letters of level $`l` is replaced by the loop through the last letter of level $`l` and
+the moved letter. The loops of level $`l` around the braid axis sum to zero in the homology of the
+surface, so the new loop is minus the sum of the old ones, and the Seifert matrix changes by the
+corresponding unimodular congruence $`V \mapsto P V P^T`. To check this from the entries above, note
+that for a fixed loop $`b` the entries $`V(c, b)` and $`V(b, c)`, as $`c` runs over the loops of
+level $`l`, are differences $`f(c_2) - f(c_1)` of an explicit function of positions, so their sum
+over $`c` telescopes along the letters of level $`l`.
 
-The canonical surface is connected exactly when every level `0, …, n - 2` carries a letter, and
-only then is the matrix a Seifert matrix of the closure in the sense of S-equivalence. If some
+The canonical surface is connected exactly when every level $`0, \ldots, n - 2` carries a letter,
+and only then is the matrix a Seifert matrix of the closure in the sense of S-equivalence. If some
 level carries no letter, the surface is disconnected and the matrix forgets the splitting: on two
-strands, the empty word gives the `0 × 0` matrix while `σ₁ σ₁⁻¹` gives `[0]`, although both close
-to the two-component unlink. Among words using every level, the remaining moves generating Markov
-equivalence of braid words (the braid relation, and free cancellation that keeps every level used)
-change the matrix only up to S-equivalence, as for any two Seifert matrices of isotopic links; that
-is what makes its Alexander polynomial an invariant of the closure. The Tristram–Levine signatures
-need no condition on the levels: free cancellation on an unused level only adds a zero row and
-column, so for every word they are invariant under Markov equivalence
-(`TauCeti.MarkovEquiv.tristramLevineSignature_eq` in `TauCeti.KnotTheory.Markov.TristramLevine`).
-Those comparisons are not made here.
+strands, the empty word gives the $`0 \times 0` matrix while $`\sigma_1 \sigma_1^{-1}` gives $`[0]`,
+although both close to the two-component unlink. Among words using every level, the remaining moves
+generating Markov equivalence of braid words (the braid relation, and free cancellation that keeps
+every level used) change the matrix only up to S-equivalence, as for any two Seifert matrices of
+isotopic links; that is what makes its Alexander polynomial an invariant of the closure. The
+Tristram–Levine signatures need no condition on the levels: free cancellation on an unused level
+only adds a zero row and column, so for every word they are invariant under Markov equivalence
+({name (scope := "TauCeti.KnotTheory.Markov.TristramLevine")}`TauCeti.MarkovEquiv.tristramLevineSignature_eq`
+in {module -checked}`TauCeti.KnotTheory.Markov.TristramLevine`). Those comparisons are not made
+here.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.IsSeifertLoop`: a pair of positions holding consecutive letters of one level.
-* `TauCeti.BraidWord.seifertLoops`: the finite set of these pairs, the basis loops of the canonical
-  Seifert surface.
-* `TauCeti.BraidWord.seifertMatrix`: the Seifert matrix of the closure in this basis.
+* {forward}`TauCeti.BraidWord.IsSeifertLoop`: a pair of positions holding consecutive letters of one
+  level.
+* {forward}`TauCeti.BraidWord.seifertLoops`: the finite set of these pairs, the basis loops of the
+  canonical Seifert surface.
+* {forward}`TauCeti.BraidWord.seifertMatrix`: the Seifert matrix of the closure in this basis.
 
 ## Main results
 
-* `TauCeti.BraidWord.seifertMatrix_apply`: the entries of the Seifert matrix.
-* `TauCeti.BraidWord.exists_seifertMatrix_append_cons_cons_comm`: exchanging adjacent letters on
-  distant levels relabels the Seifert matrix.
-* `TauCeti.BraidWord.exists_seifertMatrix_stabilize`: so does Markov stabilization.
-* `TauCeti.BraidWord.exists_seifertMatrix_append_cons_of_not_exists`: so does changing the sign of
-  a letter alone on its level, whose band lies on no loop.
-* `TauCeti.BraidWord.exists_seifertMatrix_append_singleton`: moving the first letter to the end
-  changes the Seifert matrix by a unimodular congruence.
-* `TauCeti.BraidWord.alexander_seifertMatrix_rotate` and
-  `TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_rotate`: so cyclic rotation of the word
-  keeps the Alexander polynomial and the Tristram–Levine signatures of the Seifert matrix.
-* `TauCeti.BraidWord.alexander_seifertMatrix_trefoil` and
-  `TauCeti.BraidWord.signature_seifertMatrix_trefoil`: the right-handed trefoil.
-* `TauCeti.BraidWord.alexander_seifertMatrix_mirrorTrefoil` and
-  `TauCeti.BraidWord.signature_seifertMatrix_mirrorTrefoil`: the left-handed trefoil.
-* `TauCeti.BraidWord.alexander_seifertMatrix_figureEight` and
-  `TauCeti.BraidWord.signature_seifertMatrix_figureEight`: the figure-eight knot.
+* {forward}`TauCeti.BraidWord.seifertMatrix_apply`: the entries of the Seifert matrix.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_append_cons_cons_comm`: exchanging adjacent
+  letters on distant levels relabels the Seifert matrix.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_stabilize`: so does Markov stabilization.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_append_cons_of_not_exists`: so does changing the
+  sign of a letter alone on its level, whose band lies on no loop.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_append_singleton`: moving the first letter to the
+  end changes the Seifert matrix by a unimodular congruence.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_rotate` and
+  {forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_rotate`: so cyclic rotation of
+  the word keeps the Alexander polynomial and the Tristram–Levine signatures of the Seifert matrix.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_trefoil` and
+  {forward}`TauCeti.BraidWord.signature_seifertMatrix_trefoil`: the right-handed trefoil.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_mirrorTrefoil` and
+  {forward}`TauCeti.BraidWord.signature_seifertMatrix_mirrorTrefoil`: the left-handed trefoil.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_figureEight` and
+  {forward}`TauCeti.BraidWord.signature_seifertMatrix_figureEight`: the figure-eight knot.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 2
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 2
   (Seifert's algorithm) and Chapter 6 (Seifert matrices).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2 (braids and links).
-* H. Seifert, *Über das Geschlecht von Knoten*, Math. Ann. 110 (1935), 571–592.
+* H. Seifert, _Über das Geschlecht von Knoten_, Math. Ann. 110 (1935), 571–592.
 -/
 
 public section
@@ -132,9 +141,9 @@ section Defs
 
 variable (w : BraidWord n)
 
-/-- The pair of positions `p = (t, t')` labels a loop of the canonical Seifert surface: `t < t'`
+/-- The pair of positions $`p = (t, t')` labels a loop of the canonical Seifert surface: $`t < t'`
 are positions of the word holding letters of the same level, with no letter of that level in
-between. The loop runs up the band `t` and down the band `t'`. -/
+between. The loop runs up the band $`t` and down the band $`t'`. -/
 def IsSeifertLoop (p : ℕ × ℕ) : Prop :=
   p.1 < p.2 ∧ p.2 < w.length ∧ w.levelAt p.2 = w.levelAt p.1 ∧
     ∀ k < p.2, p.1 < k → w.levelAt k ≠ w.levelAt p.1
@@ -174,7 +183,7 @@ theorem IsSeifertLoop.eq_of_fst_eq {w : BraidWord n} {p q : ℕ × ℕ} (hp : w.
 instance : DecidablePred w.IsSeifertLoop := fun _ ↦ decidable_of_iff _ w.isSeifertLoop_iff.symm
 
 /-- The labels of the basis loops of the first homology of the canonical Seifert surface of the
-closure of `w`: the pairs of consecutive positions of letters on a common level. -/
+closure of {lean}`w`: the pairs of consecutive positions of letters on a common level. -/
 def seifertLoops : Finset (ℕ × ℕ) :=
   (Finset.range w.length ×ˢ Finset.range w.length).filter w.IsSeifertLoop
 
@@ -189,7 +198,7 @@ instance isEmpty_seifertLoops_nil : IsEmpty (seifertLoops (n := n) []) := by
   refine ⟨fun x ↦ ?_⟩
   simpa [seifertLoops] using x.property
 
-/-- A loop of `w ++ [y]` not running through the appended letter is a loop of `w`. -/
+/-- A loop of $`w ++ [y]` not running through the appended letter is a loop of {lean}`w`. -/
 theorem isSeifertLoop_append_singleton_iff (y : Fin (n - 1) × ℤˣ) {p : ℕ × ℕ}
     (hp : p.2 < w.length) : (w ++ [y]).IsSeifertLoop p ↔ w.IsSeifertLoop p := by
   simp only [isSeifertLoop_iff, List.length_append, List.length_singleton]
@@ -209,14 +218,15 @@ theorem isSeifertLoop_append_singleton_iff (y : Fin (n - 1) × ℤˣ) {p : ℕ �
         levelAt_append_singleton_of_lt w y (h12.trans hp)]
       exact hb k hk hk'
 
-/-- The loops of `w ++ [(i, ε)]` do not depend on the sign `ε` of the appended letter. -/
+/-- The loops of $`w ++ [(i, \varepsilon)]` do not depend on the sign {lean}`ε` of the appended
+letter. -/
 theorem mem_seifertLoops_append_singleton_iff (i : Fin (n - 1)) (ε ε' : ℤˣ) (p : ℕ × ℕ) :
     p ∈ (w ++ [(i, ε)]).seifertLoops ↔ p ∈ (w ++ [(i, ε')]).seifertLoops := by
   simp only [mem_seifertLoops, isSeifertLoop_iff, levelAt_append_singleton, List.length_append,
     List.length_singleton]
 
-/-- The linking number `lk(γ_a, γ_b⁺)` of two loops of the canonical Seifert surface, labelled by
-their pairs of positions. -/
+/-- The linking number $`lk(\gamma_a, \gamma_b^+)` of two loops of the canonical Seifert surface,
+labelled by their pairs of positions. -/
 private def seifertEntry (a b : ℕ × ℕ) : ℤ :=
   if a = b then
     if w.signAt a.1 = w.signAt a.2 then -w.signAt a.1 else 0
@@ -230,15 +240,16 @@ private def seifertEntry (a b : ℕ × ℕ) : ℤ :=
     else 0
   else 0
 
-/-- The **Seifert matrix of the closure of a braid word**, read off the canonical Seifert surface
-of Seifert's algorithm in the basis of loops `TauCeti.BraidWord.seifertLoops w`. Its entry at a
-pair of loops `(γ, γ')` is the linking number of `γ` with the positive push-off of `γ'`. -/
+/-- The *Seifert matrix of the closure of a braid word*, read off the canonical Seifert surface of
+Seifert's algorithm in the basis of loops {lean}`TauCeti.BraidWord.seifertLoops w`. Its entry at a
+pair of loops $`(\gamma, \gamma')` is the linking number of $`\gamma` with the positive push-off of
+$`\gamma'`. -/
 def seifertMatrix : Matrix w.seifertLoops w.seifertLoops ℤ :=
   Matrix.of fun a b ↦ seifertEntry w a b
 
-/-- The entries of the Seifert matrix of a braid word. For loops `a = (t₁, t₂)` and
-`b = (s₁, s₂)`: the diagonal records the signs of the two bands of `a`; loops on one level meet only
-when they share a band; and a loop meets the loops one level below it when their bands
+/-- The entries of the Seifert matrix of a braid word. For loops $`a = (t_1, t_2)` and
+$`b = (s_1, s_2)`: the diagonal records the signs of the two bands of {lean}`a`; loops on one level
+meet only when they share a band; and a loop meets the loops one level below it when their bands
 interleave. -/
 theorem seifertMatrix_apply (a b : w.seifertLoops) :
     w.seifertMatrix a b =
@@ -256,7 +267,8 @@ theorem seifertMatrix_apply (a b : w.seifertLoops) :
   rw [seifertMatrix, Matrix.of_apply, seifertEntry]
   exact if_congr Subtype.ext_iff.symm rfl rfl
 
-/-- The diagonal entry at a loop whose two bands have the same sign `ε` is `-ε`. -/
+/-- The diagonal entry at a loop whose two bands have the same sign $`\varepsilon` is
+$`-\varepsilon`. -/
 @[simp]
 theorem seifertMatrix_apply_self (a : w.seifertLoops) :
     w.seifertMatrix a a = if w.signAt a.val.1 = w.signAt a.val.2 then -w.signAt a.val.1 else 0 := by
@@ -280,7 +292,7 @@ end Defs
 
 /-! ### Moving letters
 
-The two lemmas below transport loops and entries along a renaming `e` of positions which keeps
+The two lemmas below transport loops and entries along a renaming $`e` of positions which keeps
 every letter and the order of any two letters on equal or adjacent levels: these are the only
 comparisons the definition makes. -/
 
@@ -366,7 +378,7 @@ section Commute
 
 variable (u v : BraidWord n) {a b : Fin (n - 1) × ℤˣ}
 
-/-- **Exchanging two adjacent letters on distant levels relabels the Seifert matrix.** The two
+/-- *Exchanging two adjacent letters on distant levels relabels the Seifert matrix.* The two
 bands lie between disjoint pairs of discs, so exchanging them moves no loop across another. -/
 theorem exists_seifertMatrix_append_cons_cons_comm
     (h : (a.1 : ℕ) + 2 ≤ b.1 ∨ (b.1 : ℕ) + 2 ≤ a.1) :
@@ -421,7 +433,7 @@ private theorem isSeifertLoop_stabilize_iff (p : ℕ × ℕ) :
   have := (w[p.1]'h1).1.isLt
   omega
 
-/-- **Markov stabilization relabels the Seifert matrix.** The new strand adds a disc and a single
+/-- *Markov stabilization relabels the Seifert matrix.* The new strand adds a disc and a single
 band joining it to the surface, which creates no loop. -/
 theorem exists_seifertMatrix_stabilize :
     ∃ ι : (w.stabilize ε).seifertLoops ≃ w.seifertLoops,
@@ -453,7 +465,7 @@ private theorem signAt_append_cons_sign {k : ℕ} (hk : k ≠ u.length) :
     (u ++ (i, ε) :: v).signAt k = (u ++ (i, ε') :: v).signAt k := by
   rw [signAt_def, signAt_def, List.getElem?_append_cons_of_ne u v _ _ hk]
 
-/-- A position other than `u.length` of `u ++ x :: v` holds a letter of `u ++ v`. -/
+/-- A position other than {lean}`u.length` of $`u ++ x :: v` holds a letter of $`u ++ v`. -/
 private theorem exists_mem_of_levelAt_append_cons {x : Fin (n - 1) × ℤˣ} {k l : ℕ}
     (hk : k ≠ u.length) (h : (u ++ x :: v).levelAt k = some l) :
     ∃ y ∈ u ++ v, (y.1 : ℕ) = l := by
@@ -465,8 +477,8 @@ private theorem exists_mem_of_levelAt_append_cons {x : Fin (n - 1) × ℤˣ} {k 
   have hne : y ≠ (y.1, -y.2) := fun h ↦ units_ne_neg_self y.2 (congrArg Prod.snd h)
   simpa [hne] using List.mem_of_getElem? hy
 
-/-- If no letter of `u ++ v` lies on level `i`, no loop of `u ++ (i, ε) :: v` runs through the
-letter `(i, ε)`: it is alone on its level. -/
+/-- If no letter of $`u ++ v` lies on level {lean}`i`, no loop of $`u ++ (i, \varepsilon) :: v` runs
+through the letter $`(i, \varepsilon)`: it is alone on its level. -/
 private theorem IsSeifertLoop.ne_length_of_not_exists (h : ¬∃ x ∈ u ++ v, x.1 = i) {p : ℕ × ℕ}
     (hp : (u ++ (i, ε) :: v).IsSeifertLoop p) : p.1 ≠ u.length ∧ p.2 ≠ u.length := by
   obtain ⟨h12, -, hl, -⟩ := hp
@@ -479,10 +491,10 @@ private theorem IsSeifertLoop.ne_length_of_not_exists (h : ¬∃ x ∈ u ++ v, x
   · exact hlone (k := p.2) (by omega) (by rw [hl, he, hi])
   · exact hlone (k := p.1) (by omega) (by rw [← hl, he, hi])
 
-/-- **The sign of a letter alone on its level does not change the Seifert matrix.** If no other
-letter lies on level `i`, the band of the letter `σᵢ^ε` is the only band between the discs `Dᵢ`
-and `Dᵢ₊₁` of the canonical Seifert surface, so it lies on no loop, and changing its sign only
-relabels the loops. -/
+/-- *The sign of a letter alone on its level does not change the Seifert matrix.* If no other letter
+lies on level {lean}`i`, the band of the letter $`\sigma_i^{\varepsilon}` is the only band between
+the discs $`D_i` and $`D_{i+1}` of the canonical Seifert surface, so it lies on no loop, and
+changing its sign only relabels the loops. -/
 theorem exists_seifertMatrix_append_cons_of_not_exists (h : ¬∃ x ∈ u ++ v, x.1 = i) :
     ∃ ι : (u ++ (i, ε') :: v).seifertLoops ≃ (u ++ (i, ε) :: v).seifertLoops,
       (u ++ (i, ε') :: v).seifertMatrix = (u ++ (i, ε) :: v).seifertMatrix.submatrix ι ι := by
@@ -501,10 +513,11 @@ end Lone
 
 /-! ### Telescoping along a level
 
-Seen from a fixed loop `b`, the entries `V(c, b)` and `V(b, c)` as `c` runs over the loops of
-one level are differences `f c.2 - f c.1` of a function `f` of positions, so their sum telescopes
-along the letters of that level. This is what makes the Seifert matrix compatible with replacing a
-loop by minus the sum of all the others on its level, as cyclic rotation of the word does. -/
+Seen from a fixed loop $`b`, the entries $`V(c, b)` and $`V(b, c)` as $`c` runs over the loops of
+one level are differences $`f(c_2) - f(c_1)` of a function $`f` of positions, so their sum
+telescopes along the letters of that level. This is what makes the Seifert matrix compatible with
+replacing a loop by minus the sum of all the others on its level, as cyclic rotation of the word
+does. -/
 
 section Telescope
 
@@ -521,10 +534,10 @@ private theorem IsSeifertLoop.eq_of_snd_eq {p q : ℕ × ℕ} (hp : w.IsSeifertL
   · exact hp q.1 (h ▸ hq12) hlt (by rw [← hql, ← hpl, h])
   · exact hq p.1 (h ▸ hp12) hlt (by rw [← hpl, ← hql, h])
 
-/-- **Telescoping along a level.** If `p₀` and `p₁` are the first and the last positions of the
-letters of level `l`, then summing `f c.2 - f c.1` over the loops `c` of that level gives
-`f p₁ - f p₀`: the second bands of these loops are the letters of level `l` other than the first,
-and their first bands are those other than the last. -/
+/-- *Telescoping along a level.* If {lean}`p₀` and {lean}`p₁` are the first and the last positions
+of the letters of level {lean}`l`, then summing $`f(c_2) - f(c_1)` over the loops $`c` of that level
+gives {lean}`f p₁ - f p₀`: the second bands of these loops are the letters of level {lean}`l` other
+than the first, and their first bands are those other than the last. -/
 private theorem sum_seifertLoops_levelAt_sub {l p₀ p₁ : ℕ} (h₀ : w.levelAt p₀ = some l)
     (h₀' : ∀ k < p₀, w.levelAt k ≠ some l) (h₁ : w.levelAt p₁ = some l)
     (h₁' : ∀ k, p₁ < k → w.levelAt k ≠ some l) (f : ℕ → ℤ) :
@@ -583,7 +596,7 @@ private theorem sum_seifertLoops_levelAt_sub {l p₀ p₁ : ℕ} (h₀ : w.level
 
 variable (w) in
 /-- The entries of a column of the Seifert matrix, on the loops of the level of that column, as
-differences: a loop meets a loop `b` of its own level only at the two bands of `b`. -/
+differences: a loop meets a loop {lean}`b` of its own level only at the two bands of {lean}`b`. -/
 private def columnPotential (b : ℕ × ℕ) (p : ℕ) : ℤ :=
   if p = b.1 then (if w.signAt b.1 = 1 then 0 else -1)
   else if p = b.2 then (if w.signAt b.2 = 1 then -1 else 0) else 0
@@ -642,8 +655,8 @@ private theorem seifertEntry_eq_rowPotential_sub {a d : ℕ × ℕ} (ha : w.IsSe
     simp only [seifertEntry, rowPotential, had, h, ite_false, ite_true]
     split_ifs <;> omega
 
-/-- A loop one level above `b` meets `b` according to how its bands sit relative to those of `b`:
-the entry is a difference in the upper loop. -/
+/-- A loop one level above {lean}`b` meets {lean}`b` according to how its bands sit relative to
+those of {lean}`b`: the entry is a difference in the upper loop. -/
 private theorem seifertEntry_eq_betweenIndicator_sub {c b : ℕ × ℕ} (hc : w.IsSeifertLoop c)
     (h : w.levelAt c.1 = (w.levelAt b.1).map (· + 1)) (hbl : w.levelAt b.2 = w.levelAt b.1) :
     seifertEntry w c b = betweenIndicator b c.2 - betweenIndicator b c.1 := by
@@ -692,14 +705,16 @@ end Telescope
 
 /-! ### Cyclic rotation
 
-Moving the first letter `x` of the word `x :: v` to the end gives `v ++ [x]`, whose closure is the
-same diagram cut at a different place (`TauCeti.BraidWord.closure_rotate`). Seifert's algorithm
-gives the same surface, and the loops on the levels other than the level `l` of `x` are the same
-loops. On level `l`, the loop through the first two letters of level `l` disappears, and the loop
-through the last letter of level `l` and the moved letter `x` appears. The loops of level `l`, taken
-all the way around the braid axis, sum to zero in the first homology of the surface, so the new
-loop is minus the sum of the old loops of level `l`. This is a unimodular change of basis, and it
-carries the Seifert matrix of `x :: v` to that of `v ++ [x]`. -/
+Moving the first letter $`x` of the word $`x :: v` to the end gives $`v ++ [x]`, whose closure is
+the same diagram cut at a different place
+({name (scope := "TauCeti.KnotTheory.BraidWord.Cyclic")}`TauCeti.BraidWord.closure_rotate`).
+Seifert's algorithm gives the same surface, and the loops on the levels other than the level $`l` of
+$`x` are the same loops. On level $`l`, the loop through the first two letters of level $`l`
+disappears, and the loop through the last letter of level $`l` and the moved letter $`x` appears.
+The loops of level $`l`, taken all the way around the braid axis, sum to zero in the first homology
+of the surface, so the new loop is minus the sum of the old loops of level $`l`. This is a
+unimodular change of basis, and it carries the Seifert matrix of $`x :: v` to that of $`v ++ [x]`.
+-/
 
 section Rotate
 
@@ -721,7 +736,7 @@ private theorem signAt_append_singleton_of_lt_cons {k : ℕ} (hk : k < v.length)
     (v ++ [x]).signAt k = signAt (n := n) (x :: v) (k + 1) := by
   simp [signAt_def, List.getElem?_append_left hk]
 
-/-- Loops of `v ++ [x]` avoiding the moved letter are the loops of `x :: v` avoiding its first
+/-- Loops of $`v ++ [x]` avoiding the moved letter are the loops of $`x :: v` avoiding its first
 letter, shifted by one position. -/
 private theorem isSeifertLoop_append_singleton_iff_cons {p : ℕ × ℕ} (hp : p.2 < v.length) :
     (v ++ [x]).IsSeifertLoop p ↔
@@ -744,7 +759,7 @@ private theorem isSeifertLoop_append_singleton_iff_cons {p : ℕ × ℕ} (hp : p
         levelAt_append_singleton_of_lt_cons x v (by omega)]
       exact hb (k + 1) (by omega) (by omega)
 
-/-- The level of `x` in `x :: v` has a last letter. -/
+/-- The level of {lean}`x` in $`x :: v` has a last letter. -/
 private theorem exists_levelAt_cons_last : ∃ m, levelAt (n := n) (x :: v) m = some (x.1 : ℕ) ∧
     ∀ k, m < k → levelAt (n := n) (x :: v) k ≠ some (x.1 : ℕ) := by
   obtain ⟨m, -, hm⟩ := exists_last_levelAt (x :: v : BraidWord n) ⟨x, List.mem_cons_self, rfl⟩
@@ -756,15 +771,15 @@ private theorem lt_length_of_levelAt_cons {m : ℕ}
     (hm : levelAt (n := n) (x :: v) m = some (x.1 : ℕ)) : m < v.length + 1 := by
   simpa using (levelAt_ne_none_iff (x :: v : BraidWord n)).1 (by simp [hm])
 
-/-- A loop of `v ++ [x]` not ending at the moved letter lies in `v`. -/
+/-- A loop of $`v ++ [x]` not ending at the moved letter lies in {lean}`v`. -/
 private theorem snd_lt_length_of_ne {a : ℕ × ℕ} (ha : (v ++ [x]).IsSeifertLoop a)
     (h : a.2 ≠ v.length) : a.2 < v.length := by
   have := ha.snd_lt_length
   simp only [List.length_append, List.length_singleton] at this
   omega
 
-/-- A loop of `v ++ [x]` ending at the moved letter starts at the last letter of `x :: v` on the
-level of `x`. -/
+/-- A loop of $`v ++ [x]` ending at the moved letter starts at the last letter of $`x :: v` on the
+level of {lean}`x`. -/
 private theorem fst_add_one_eq_of_snd_eq_length {m : ℕ}
     (hm : levelAt (n := n) (x :: v) m = some (x.1 : ℕ))
     (hm' : ∀ k, m < k → levelAt (n := n) (x :: v) k ≠ some (x.1 : ℕ)) {a : ℕ × ℕ}
@@ -778,8 +793,8 @@ private theorem fst_add_one_eq_of_snd_eq_length {m : ℕ}
   rw [levelAt_append_singleton_of_lt_cons x v (by omega),
     levelAt_append_singleton_of_lt_cons x v (by omega), Nat.sub_add_cancel (by omega), hm, hl]
 
-/-- Conversely, if `x` is not the only letter of its level, the last other letter of that level and
-the moved letter span a loop of `v ++ [x]`. -/
+/-- Conversely, if {lean}`x` is not the only letter of its level, the last other letter of that
+level and the moved letter span a loop of $`v ++ [x]`. -/
 private theorem isSeifertLoop_sub_one_length {m : ℕ}
     (hm : levelAt (n := n) (x :: v) m = some (x.1 : ℕ))
     (hm' : ∀ k, m < k → levelAt (n := n) (x :: v) k ≠ some (x.1 : ℕ)) (h0 : m ≠ 0) :
@@ -795,9 +810,9 @@ private theorem isSeifertLoop_sub_one_length {m : ℕ}
     exact hm' _ (by omega)
 
 variable (x v) in
-/-- The change of basis from the loops of `x :: v` to those of `v ++ [x]`: a loop avoiding the
+/-- The change of basis from the loops of $`x :: v` to those of $`v ++ [x]`: a loop avoiding the
 moved letter is the same loop, shifted by one position, and the loop through the moved letter is
-minus the sum of the loops of `x :: v` on the level of `x`. -/
+minus the sum of the loops of $`x :: v` on the level of {lean}`x`. -/
 private def rotateRow (a c : ℕ × ℕ) : ℤ :=
   if a.2 = v.length then (if levelAt (n := n) (x :: v) c.1 = some (x.1 : ℕ) then -1 else 0)
   else if c = (a.1 + 1, a.2 + 1) then 1 else 0
@@ -831,7 +846,8 @@ variable {m : ℕ} (hm : levelAt (n := n) (x :: v) m = some (x.1 : ℕ))
   (hm' : ∀ k, m < k → levelAt (n := n) (x :: v) k ≠ some (x.1 : ℕ))
 include hm hm'
 
-/-- Telescoping along the level of `x` in `x :: v`, which starts at `0` and ends at `m`. -/
+/-- Telescoping along the level of {lean}`x` in $`x :: v`, which starts at $`0` and ends at
+{lean}`m`. -/
 private theorem sum_seifertLoops_levelAt_sub_cons (f : ℕ → ℤ) :
     ∑ c ∈ seifertLoops (n := n) (x :: v) with levelAt (n := n) (x :: v) c.1 = some (x.1 : ℕ),
       (f c.2 - f c.1) = f m - f 0 :=
@@ -849,7 +865,7 @@ private theorem mem_filter_seifertLoops_cons {c : ℕ × ℕ}
   exact ⟨hc, hl, not_lt.1 fun h ↦ hm' _ h (hc.2.2.1.trans hl)⟩
 
 /-- The row of the loop through the moved letter: minus the sum of the entries of the loops of its
-level in `x :: v`. -/
+level in $`x :: v`. -/
 private theorem seifertEntry_append_singleton_eq_neg_sum_left {a b : ℕ × ℕ}
     (ha : (v ++ [x]).IsSeifertLoop a) (ha2 : a.2 = v.length) (hb : (v ++ [x]).IsSeifertLoop b)
     (hb2 : b.2 ≠ v.length) :
@@ -900,7 +916,7 @@ private theorem seifertEntry_append_singleton_eq_neg_sum_left {a b : ℕ × ℕ}
     exact seifertEntry_eq_zero (by rw [hla, hlb]; exact Ne.symm h₁) (by rw [hla, hlb]; exact h₂)
 
 /-- The column of the loop through the moved letter: minus the sum of the entries of the loops of
-its level in `x :: v`. -/
+its level in $`x :: v`. -/
 private theorem seifertEntry_append_singleton_eq_neg_sum_right {a b : ℕ × ℕ}
     (ha : (v ++ [x]).IsSeifertLoop a) (ha2 : a.2 ≠ v.length) (hb : (v ++ [x]).IsSeifertLoop b)
     (hb2 : b.2 = v.length) :
@@ -949,7 +965,7 @@ private theorem seifertEntry_append_singleton_eq_neg_sum_right {a b : ℕ × ℕ
     exact seifertEntry_eq_zero (by rw [hla, hlb]; exact h₁) (by rw [hla, hlb]; exact h₂)
 
 /-- The diagonal entry at the loop through the moved letter: the sum of all the entries between
-loops of its level in `x :: v`. -/
+loops of its level in $`x :: v`. -/
 private theorem seifertEntry_append_singleton_eq_sum_sum {a : ℕ × ℕ}
     (ha : (v ++ [x]).IsSeifertLoop a) (ha2 : a.2 = v.length) :
     seifertEntry (v ++ [x]) a a =
@@ -990,9 +1006,9 @@ private theorem seifertEntry_append_singleton_eq_sum_sum {a : ℕ × ℕ}
   split_ifs <;> omega
 
 omit hm hm' in
-/-- **The rotated Seifert matrix is the congruence of the original one by the change of basis.**
-Each entry of the Seifert matrix of `v ++ [x]` is the corresponding entry of `R V Rᵀ`, for `V` the
-Seifert matrix of `x :: v` and `R` the change of basis `rotateRow x v`. -/
+/-- *The rotated Seifert matrix is the congruence of the original one by the change of basis.* Each
+entry of the Seifert matrix of $`v ++ [x]` is the corresponding entry of $`R V R^T`, for $`V` the
+Seifert matrix of $`x :: v` and $`R` the change of basis {lean}`rotateRow x v`. -/
 private theorem seifertEntry_append_singleton_eq_sum {a b : ℕ × ℕ}
     (ha : (v ++ [x]).IsSeifertLoop a) (hb : (v ++ [x]).IsSeifertLoop b) :
     seifertEntry (v ++ [x]) a b =
@@ -1019,7 +1035,7 @@ private theorem seifertEntry_append_singleton_eq_sum {a b : ℕ × ℕ}
     exact seifertEntry_append_singleton_of_lt ha.1 (snd_lt_length_of_ne ha ha2) hb.1
       (snd_lt_length_of_ne hb hb2)
 
-/-- The loops of `x :: v` are carried to those of `v ++ [x]` by lowering both ends by one, except
+/-- The loops of $`x :: v` are carried to those of $`v ++ [x]` by lowering both ends by one, except
 that a loop through the first letter goes to the loop through the moved letter. -/
 private theorem exists_rotate_map :
     ∃ κ : seifertLoops (n := n) (x :: v) → (v ++ [x]).seifertLoops,
@@ -1047,7 +1063,7 @@ private theorem exists_rotate_map :
         exact hc⟩,
     fun c h0 ↦ by simp [h0], fun c h0 ↦ by simp [h0]⟩
 
-/-- The map `κ` of `exists_rotate_map` is a bijection. -/
+/-- The map {lean}`κ` of {name}`exists_rotate_map` is a bijection. -/
 private theorem bijective_of_rotate_map
     (κ : seifertLoops (n := n) (x :: v) → (v ++ [x]).seifertLoops)
     (hκ : ∀ c, c.val.1 ≠ 0 → (κ c).val = (c.val.1 - 1, c.val.2 - 1))
@@ -1090,8 +1106,8 @@ private theorem bijective_of_rotate_map
       simp
 
 omit hm hm' in
-/-- The change of basis `rotateRow x v (κ ·)` is the identity except in the row of the first loop
-of the level of `x`, so it is unimodular. -/
+/-- The change of basis {lean}`fun c => rotateRow x v (κ c)` is the identity except in the row of
+the first loop of the level of {lean}`x`, so it is unimodular. -/
 private theorem isUnit_det_rotateRow
     (κ : seifertLoops (n := n) (x :: v) → (v ++ [x]).seifertLoops)
     (hκ : ∀ c, c.val.1 ≠ 0 → (κ c).val = (c.val.1 - 1, c.val.2 - 1))
@@ -1140,11 +1156,12 @@ private theorem isUnit_det_rotateRow
 
 variable (x v) in
 omit hm hm' in
-/-- **Cyclic rotation is a unimodular change of basis of the Seifert matrix.** Moving the first
-letter `x` of a braid word to the end changes the Seifert matrix of the canonical Seifert surface
-only by a congruence `P V Pᵀ` with `P` invertible over `ℤ`, followed by a relabelling of the loops.
-The loop through the last letter of the level of `x` and the moved letter `x` is minus the sum of
-the loops of that level in `x :: v`; every other loop is the same loop, one position earlier. -/
+/-- *Cyclic rotation is a unimodular change of basis of the Seifert matrix.* Moving the first letter
+{lean}`x` of a braid word to the end changes the Seifert matrix of the canonical Seifert surface
+only by a congruence $`P V P^T` with $`P` invertible over $`\mathbb{Z}`, followed by a relabelling
+of the loops. The loop through the last letter of the level of {lean}`x` and the moved letter
+{lean}`x` is minus the sum of the loops of that level in $`x :: v`; every other loop is the same
+loop, one position earlier. -/
 theorem exists_seifertMatrix_append_singleton :
     ∃ (ι : (v ++ [x]).seifertLoops ≃ seifertLoops (n := n) (x :: v))
       (P : Matrix (seifertLoops (n := n) (x :: v)) (seifertLoops (n := n) (x :: v)) ℤ),
@@ -1256,9 +1273,9 @@ section Examples
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- The closure of `σ₁³` is the right-handed trefoil. Its canonical Seifert surface has the two
-loops `(0, 1)` and `(1, 2)`, and in that basis its Seifert matrix is the transpose of
-`TauCeti.KnotTheory.trefoilSeifertMatrix`. -/
+/-- The closure of $`\sigma_1^3` is the right-handed trefoil. Its canonical Seifert surface has the
+two loops $`(0, 1)` and $`(1, 2)`, and in that basis its Seifert matrix is the transpose of
+{name}`TauCeti.KnotTheory.trefoilSeifertMatrix`. -/
 theorem seifertMatrix_trefoil :
     ∃ e : Fin 2 ≃ seifertLoops (n := 2) [(0, 1), (0, 1), (0, 1)],
       (seifertMatrix (n := 2) [(0, 1), (0, 1), (0, 1)]).submatrix e e =
@@ -1268,15 +1285,16 @@ theorem seifertMatrix_trefoil :
   exact ⟨Equiv.ofBijective ![⟨(0, 1), by decide⟩, ⟨(1, 2), by decide⟩] (by decide),
     by decide +kernel⟩
 
-/-- The Seifert matrix of the braid `σ₁³` has the Alexander polynomial `t - 1 + t⁻¹` of the
-trefoil. -/
+/-- The Seifert matrix of the braid $`\sigma_1^3` has the Alexander polynomial $`t - 1 + t^{-1}` of
+the trefoil. -/
 theorem alexander_seifertMatrix_trefoil :
     alexander (seifertMatrix (n := 2) [(0, 1), (0, 1), (0, 1)]) = T 1 - 1 + T (-1) := by
   obtain ⟨e, he⟩ := seifertMatrix_trefoil
   rw [← Matrix.alexander_submatrix_equiv_self _ e, he, alexander_transpose,
     alexander_trefoilSeifertMatrix]
 
-/-- The Seifert matrix of the braid `σ₁³` has the signature `-2` of the right-handed trefoil. -/
+/-- The Seifert matrix of the braid $`\sigma_1^3` has the signature $`-2` of the right-handed
+trefoil. -/
 theorem signature_seifertMatrix_trefoil :
     Matrix.signature ((seifertMatrix (n := 2) [(0, 1), (0, 1), (0, 1)]).map ((↑) : ℤ → 𝕜)) =
       -2 := by
@@ -1284,9 +1302,9 @@ theorem signature_seifertMatrix_trefoil :
   rw [← Matrix.signature_submatrix_equiv_self e.symm, e.symm_symm, Matrix.submatrix_map, he,
     Matrix.transpose_map, Matrix.signature_transpose, signature_trefoilSeifertMatrix]
 
-/-- The closure of `σ₁⁻³` is the left-handed trefoil, the mirror image of the closure of `σ₁³`.
-Its canonical Seifert surface has the two loops `(0, 1)` and `(1, 2)`, and in that basis its Seifert
-matrix is the negative of `TauCeti.KnotTheory.trefoilSeifertMatrix`. -/
+/-- The closure of $`\sigma_1^{-3}` is the left-handed trefoil, the mirror image of the closure of
+$`\sigma_1^3`. Its canonical Seifert surface has the two loops $`(0, 1)` and $`(1, 2)`, and in that
+basis its Seifert matrix is the negative of {name}`TauCeti.KnotTheory.trefoilSeifertMatrix`. -/
 theorem seifertMatrix_mirrorTrefoil :
     ∃ e : Fin 2 ≃ seifertLoops (n := 2) [(0, -1), (0, -1), (0, -1)],
       (seifertMatrix (n := 2) [(0, -1), (0, -1), (0, -1)]).submatrix e e =
@@ -1296,7 +1314,8 @@ theorem seifertMatrix_mirrorTrefoil :
   exact ⟨Equiv.ofBijective ![⟨(0, 1), by decide⟩, ⟨(1, 2), by decide⟩] (by decide),
     by decide +kernel⟩
 
-/-- The Seifert matrix of the braid `σ₁⁻³` has the signature `2` of the left-handed trefoil. -/
+/-- The Seifert matrix of the braid $`\sigma_1^{-3}` has the signature $`2` of the left-handed
+trefoil. -/
 theorem signature_seifertMatrix_mirrorTrefoil :
     Matrix.signature ((seifertMatrix (n := 2) [(0, -1), (0, -1), (0, -1)]).map ((↑) : ℤ → 𝕜)) =
       2 := by
@@ -1304,26 +1323,26 @@ theorem signature_seifertMatrix_mirrorTrefoil :
   rw [← Matrix.signature_submatrix_equiv_self e.symm, e.symm_symm, Matrix.submatrix_map, he,
     Matrix.map_neg _ Int.cast_neg, Matrix.signature_neg, signature_trefoilSeifertMatrix, neg_neg]
 
-/-- The Seifert matrix of the braid `σ₁⁻³` has the Alexander polynomial `t - 1 + t⁻¹` of the
-left-handed trefoil, the same as for the right-handed one. -/
+/-- The Seifert matrix of the braid $`\sigma_1^{-3}` has the Alexander polynomial $`t - 1 + t^{-1}`
+of the left-handed trefoil, the same as for the right-handed one. -/
 theorem alexander_seifertMatrix_mirrorTrefoil :
     alexander (seifertMatrix (n := 2) [(0, -1), (0, -1), (0, -1)]) = T 1 - 1 + T (-1) := by
   obtain ⟨e, he⟩ := seifertMatrix_mirrorTrefoil
   rw [← Matrix.alexander_submatrix_equiv_self _ e, he,
     alexander_neg (g := 1) _ (Fintype.card_fin 2), alexander_trefoilSeifertMatrix]
 
-/-- The closure of `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` is the figure-eight knot. Its canonical Seifert surface has
-the loop `(1, 3)` on the upper level and `(0, 2)` on the lower one, and in that basis its Seifert
-matrix is `!![1, -1; 0, -1]`, congruent to `TauCeti.KnotTheory.figureEightSeifertMatrix` by
-reversing the second loop. -/
+/-- The closure of $`\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}` is the figure-eight knot. Its
+canonical Seifert surface has the loop $`(1, 3)` on the upper level and $`(0, 2)` on the lower one,
+and in that basis its Seifert matrix is {lean}`!![1, -1; 0, -1]`, congruent to
+{name}`TauCeti.KnotTheory.figureEightSeifertMatrix` by reversing the second loop. -/
 theorem seifertMatrix_figureEight :
     ∃ e : Fin 2 ≃ seifertLoops (n := 3) [(0, 1), (1, -1), (0, 1), (1, -1)],
       (seifertMatrix (n := 3) [(0, 1), (1, -1), (0, 1), (1, -1)]).submatrix e e =
         !![1, -1; 0, -1] :=
   ⟨Equiv.ofBijective ![⟨(1, 3), by decide⟩, ⟨(0, 2), by decide⟩] (by decide), by decide +kernel⟩
 
-/-- The Seifert matrix of the braid `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` has the Alexander polynomial
-`-t + 3 - t⁻¹` of the figure-eight knot. -/
+/-- The Seifert matrix of the braid $`\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}` has the
+Alexander polynomial $`-t + 3 - t^{-1}` of the figure-eight knot. -/
 theorem alexander_seifertMatrix_figureEight :
     alexander (seifertMatrix (n := 3) [(0, 1), (1, -1), (0, 1), (1, -1)]) =
       -T 1 + 3 - T (-1) := by
@@ -1339,8 +1358,8 @@ theorem alexander_seifertMatrix_figureEight :
     ← alexander_congruence_of_det_sq_eq_one _ hP, hcongr, alexander_figureEightSeifertMatrix]
 
 omit [IsStrictOrderedRing 𝕜] in
-/-- The Seifert matrix of the braid `σ₁ σ₂⁻¹ σ₁ σ₂⁻¹` has the signature `0` of the figure-eight
-knot. -/
+/-- The Seifert matrix of the braid $`\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}` has the
+signature $`0` of the figure-eight knot. -/
 theorem signature_seifertMatrix_figureEight :
     Matrix.signature
       ((seifertMatrix (n := 3) [(0, 1), (1, -1), (0, 1), (1, -1)]).map ((↑) : ℤ → 𝕜)) =

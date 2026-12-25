@@ -10,6 +10,8 @@ public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Empty
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Diagonal hexagon--rectangle annuli
 
@@ -30,8 +32,8 @@ finite domain families, over any commutative semiring.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -101,9 +103,9 @@ theorem sigma_source_eq_of_isEmpty_and_isEmpty {y' : GridState n}
   obtain rfl : r = r' := GridRectangleBetween.left_injective (hP.1.trans hQ.1.symm)
   rfl
 
-/-- An empty hexagon--rectangle pair leaves `x` and returns to it exactly when `s` and `t` occur in
-this order going up from the row of `x` in column `a` to its row in the next column. It is then
-the thin annulus in column `a`. -/
+/-- An empty hexagon--rectangle pair leaves {lean}`x` and returns to it exactly when {lean}`s` and
+{lean}`t` occur in this order going up from the row of {lean}`x` in column {lean}`a` to its row in
+the next column. It is then the thin annulus in column {lean}`a`. -/
 theorem exists_target_isEmpty_and_isEmpty_iff :
     (∃ (y : GridState n) (P : GridHexagonBetween a s t x y) (r : GridRectangleBetween y x),
         P.IsEmpty ∧ r.IsEmpty) ↔
@@ -122,9 +124,9 @@ theorem exists_target_isEmpty_and_isEmpty_iff :
       ⟨(GridRectangleBetween.ofSwapColumns_left ..).trans (ofSwapColumns_left ..).symm,
         ofSwapColumns_left ..⟩⟩
 
-/-- An empty rectangle--hexagon pair leaves `x` and returns to it exactly when `s` and `t` occur in
-this order going up from the row of `x` in the column after `a` to its row in column `a`. It is
-then the thin annulus in column `a`. -/
+/-- An empty rectangle--hexagon pair leaves {lean}`x` and returns to it exactly when {lean}`s` and
+{lean}`t` occur in this order going up from the row of {lean}`x` in the column after {lean}`a` to
+its row in column {lean}`a`. It is then the thin annulus in column {lean}`a`. -/
 theorem exists_source_isEmpty_and_isEmpty_iff :
     (∃ (y : GridState n) (r : GridRectangleBetween x y) (P : GridHexagonBetween a s t y x),
         P.IsEmpty ∧ r.IsEmpty) ↔
@@ -160,7 +162,7 @@ namespace GridInitialHexagonBetween
 variable {n : ℕ} {a s t : Fin n} {x y : GridState n}
 
 /-- An empty returning pair with an initial-side hexagon is precisely the thin vertical
-annulus in the column immediately after `a`. -/
+annulus in the column immediately after {lean}`a`. -/
 theorem isEmpty_and_isEmpty_iff (P : GridInitialHexagonBetween a s t x y)
     (r : GridRectangleBetween y x) :
     P.IsEmpty ∧ r.IsEmpty ↔
@@ -222,9 +224,10 @@ theorem sigma_source_eq_of_isEmpty_and_isEmpty {y' : GridState n}
   obtain rfl : r = r' := GridRectangleBetween.left_injective (hP.1.trans hQ.1.symm)
   rfl
 
-/-- An empty hexagon--rectangle pair with an initial-side hexagon leaves `x` and returns to it
-exactly when `s` and `t` occur in this order going up from the row of `x` in the column after `a`
-to its row in the column after that. It is then the thin annulus in the column after `a`. -/
+/-- An empty hexagon--rectangle pair with an initial-side hexagon leaves {lean}`x` and returns to it
+exactly when {lean}`s` and {lean}`t` occur in this order going up from the row of {lean}`x` in the
+column after {lean}`a` to its row in the column after that. It is then the thin annulus in the
+column after {lean}`a`. -/
 theorem exists_target_isEmpty_and_isEmpty_iff :
     (∃ (y : GridState n) (P : GridInitialHexagonBetween a s t x y)
         (r : GridRectangleBetween y x), P.IsEmpty ∧ r.IsEmpty) ↔
@@ -246,9 +249,10 @@ theorem exists_target_isEmpty_and_isEmpty_iff :
       ⟨(GridRectangleBetween.ofSwapColumns_left ..).trans P.left_eq.symm,
         ofSwapColumns_right ..⟩⟩
 
-/-- An empty rectangle--hexagon pair with an initial-side hexagon leaves `x` and returns to it
-exactly when `s` and `t` occur in this order going up from the row of `x` two columns after `a`
-to its row in the column after `a`. It is then the thin annulus in the column after `a`. -/
+/-- An empty rectangle--hexagon pair with an initial-side hexagon leaves {lean}`x` and returns to it
+exactly when {lean}`s` and {lean}`t` occur in this order going up from the row of {lean}`x` two
+columns after {lean}`a` to its row in the column after {lean}`a`. It is then the thin annulus in the
+column after {lean}`a`. -/
 theorem exists_source_isEmpty_and_isEmpty_iff :
     (∃ (y : GridState n) (r : GridRectangleBetween x y)
         (P : GridInitialHexagonBetween a s t y x), P.IsEmpty ∧ r.IsEmpty) ↔

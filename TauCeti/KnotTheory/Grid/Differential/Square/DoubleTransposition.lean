@@ -9,53 +9,67 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Algebra.CharP.Two
 public import TauCeti.KnotTheory.Grid.Differential.Square.Count
 public import TauCeti.KnotTheory.Grid.Differential.Square.SideOverlap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint double-transposition terms vanish
 
 The square of a grid differential is a sum over pairs of composable rectangles, and the
-juxtaposition argument for `∂ ∘ ∂ = 0` splits those pairs according to how many side columns the
-two rectangles have in common. Both columns in common is the annular case of `Annulus.lean`, where
-the second rectangle returns to the source of the first. This file treats the opposite extreme,
-for the fully blocked and the unblocked differential alike: the target state is obtained from the
-source by two *disjoint* column transpositions.
+juxtaposition argument for $`\partial \circ \partial = 0` splits those pairs according to how many
+side columns the two rectangles have in common. Both columns in common is the annular case of
+{module -checked}`TauCeti.KnotTheory.Grid.Differential.Square.Annulus`, where the second rectangle
+returns to the source of the first. This file treats the opposite extreme, for the fully blocked and
+the unblocked differential alike: the target state is obtained from the source by two _disjoint_
+column transpositions.
 
-That configuration is exactly the disjoint-side case of the case split in `SideOverlap.lean`. Two
-disjoint column transpositions move four columns, whereas two transpositions sharing a column move
-only three, so every two-step decomposition of such a target has disjoint pairs of side columns.
-Reordering the two rectangle moves, `GridRectangleDecomposition.commute`, is then an involution on
-the decompositions the unblocked differential counts. Exchanging the two toroidal domains
-preserves `X`-avoidance and the weight `V^{O(r)}`. Emptiness is transferred separately by
-`isEmpty_commute_first` and `isEmpty_commute_second`, using the cyclic-separation lemma
-`Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem`. Reordering also changes the intermediate state, so
-it has no fixed point. In characteristic two the paired terms cancel.
+That configuration is exactly the disjoint-side case of the case split in
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.SideOverlap`. Two disjoint column
+transpositions move four columns, whereas two transpositions sharing a column move only three, so
+every two-step decomposition of such a target has disjoint pairs of side columns. Reordering the two
+rectangle moves,
+{name (full := TauCeti.GridRectangleDecomposition.commute)}`GridRectangleDecomposition.commute`, is
+then an involution on the decompositions the unblocked differential counts. Exchanging the two
+toroidal domains preserves $`X`-avoidance and the weight $`V^{O(r)}`. Emptiness is transferred
+separately by
+{name (full := TauCeti.GridRectangleDecomposition.isEmpty_commute_first)}`isEmpty_commute_first` and
+{name (full := TauCeti.GridRectangleDecomposition.isEmpty_commute_second)}`isEmpty_commute_second`,
+using the cyclic-separation lemma
+{name (full := TauCeti.Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem)}`Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem`.
+Reordering also changes the intermediate state, so it has no fixed point. In characteristic two the
+paired terms cancel.
 
-The shared bookkeeping in `Count.lean` first reindexes the two-step terms as a single sum
-over the finite set of decompositions both of whose rectangles the unblocked differential counts.
-That reindexing holds for every pair of grid states and coefficient ring, so it serves the
-intermediate case of two rectangles sharing exactly one side column,
-`GridRectangleDecomposition.HasOneCommonSide`, just as well.
+The shared bookkeeping in {module}`TauCeti.KnotTheory.Grid.Differential.Square.Count` first
+reindexes the two-step terms as a single sum over the finite set of decompositions both of whose
+rectangles the unblocked differential counts. That reindexing holds for every pair of grid states
+and coefficient ring, so it serves the intermediate case of two rectangles sharing exactly one side
+column,
+{name (full := TauCeti.GridRectangleDecomposition.HasOneCommonSide)}`GridRectangleDecomposition.HasOneCommonSide`,
+just as well.
 
 ## Main results
 
-The following results are in the `TauCeti.GridDiagram` namespace.
+The following results are in the {name}`TauCeti.GridDiagram` namespace.
 
-* `fullyBlockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint`: the
-  fully blocked differential-square entry for two disjoint column transpositions vanishes.
-* `unblockedDecompositionWeight_commute`: commuting a disjoint-side
-  decomposition preserves its unblocked weight.
-* `commute_mem_unblockedDecompositions_iff` and `commute_mem_fullyBlockedDecompositions_iff`:
+* {forward (full := TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint)}`fullyBlockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint`:
+  the fully blocked differential-square entry for two disjoint column transpositions vanishes.
+* {forward (full := TauCeti.GridDiagram.unblockedDecompositionWeight_commute)}`unblockedDecompositionWeight_commute`:
+  commuting a disjoint-side decomposition preserves its unblocked weight.
+* {forward (full := TauCeti.GridDiagram.commute_mem_unblockedDecompositions_iff)}`commute_mem_unblockedDecompositions_iff`
+  and
+  {forward (full := TauCeti.GridDiagram.commute_mem_fullyBlockedDecompositions_iff)}`commute_mem_fullyBlockedDecompositions_iff`:
   commuting preserves whether the unblocked, respectively fully blocked, differential counts a
   decomposition.
-* `sum_unblockedCoefficient_mul_unblockedCoefficient_swapColumns_swapColumns_eq_zero_of_disjoint`:
+* {forward (full := TauCeti.GridDiagram.sum_unblockedCoefficient_mul_unblockedCoefficient_swapColumns_swapColumns_eq_zero_of_disjoint)}`sum_unblockedCoefficient_mul_unblockedCoefficient_swapColumns_swapColumns_eq_zero_of_disjoint`:
   the weighted sum for two disjoint column transpositions vanishes in characteristic two.
-* `unblockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint`: in
-  characteristic two, that entry vanishes when the target is the source with two disjoint column
+* {forward (full := TauCeti.GridDiagram.unblockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint)}`unblockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint`:
+  in characteristic two, that entry vanishes when the target is the source with two disjoint column
   transpositions applied.
 
 ## References
 
-The argument follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.6.
+The argument follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.6.
 -/
 
 public section
@@ -80,9 +94,11 @@ theorem unblockedDecompositionWeight_commute {x z : GridState n}
 unblocked differential counts it: both rectangles stay empty and the two domains, hence the
 covered squares, are merely exchanged.
 
-This is not a `simp` lemma: `mem_unblockedDecompositions`, `mem_unblockedRectangles` and
-`commute_first_toGridRectangle`/`commute_second_toGridRectangle` are all `@[simp]`, so the
-left-hand side is never in simp-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`mem_unblockedDecompositions`,
+{name}`mem_unblockedRectangles`,
+{name}`GridRectangleDecomposition.commute_first_toGridRectangle` and
+{name}`GridRectangleDecomposition.commute_second_toGridRectangle`
+are all {attr}`@[simp]`, so the left-hand side is never in simp-normal form. -/
 theorem commute_mem_unblockedDecompositions_iff {x z : GridState n}
     (D : GridRectangleDecomposition x z) (h : D.HasDisjointSides) :
     D.commute h ∈ G.unblockedDecompositions x z ↔
@@ -113,9 +129,11 @@ theorem commute_mem_unblockedDecompositions_iff {x z : GridState n}
 blocked differential counts it: both rectangles stay empty and the two domains, hence the covered
 squares, are merely exchanged.
 
-This is not a `simp` lemma: `mem_fullyBlockedDecompositions`, `mem_fullyBlockedRectangles` and
-`commute_first_toGridRectangle`/`commute_second_toGridRectangle` are all `@[simp]`, so the
-left-hand side is never in simp-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`mem_fullyBlockedDecompositions`,
+{name}`mem_fullyBlockedRectangles`,
+{name}`GridRectangleDecomposition.commute_first_toGridRectangle` and
+{name}`GridRectangleDecomposition.commute_second_toGridRectangle`
+are all {attr}`@[simp]`, so the left-hand side is never in simp-normal form. -/
 theorem commute_mem_fullyBlockedDecompositions_iff {x z : GridState n}
     (D : GridRectangleDecomposition x z) (h : D.HasDisjointSides) :
     D.commute h ∈ G.fullyBlockedDecompositions x z ↔
@@ -197,9 +215,10 @@ theorem
 /-- In characteristic two, the square of the unblocked grid differential has zero matrix entry
 between a grid state and the state obtained from it by two disjoint column transpositions.
 
-Among the targets obtained from a grid state by two column transpositions, this leaves only the
-case of two transpositions sharing exactly one column: two transpositions on the same pair of
-columns return to the source, whose entry vanishes by the diagonal case in `Annulus.lean`. -/
+Among the targets obtained from a grid state by two column transpositions, this leaves only the case
+of two transpositions sharing exactly one column: two transpositions on the same pair of columns
+return to the source, whose entry vanishes by the diagonal case in
+{module -checked}`TauCeti.KnotTheory.Grid.Differential.Square.Annulus`. -/
 theorem unblockedDifferential_sq_single_apply_swapColumns_swapColumns_eq_zero_of_disjoint
     (x : GridState n) {a b c d : Fin n} (hab : a ≠ b) (hcd : c ≠ d)
     (hdisjoint : Disjoint ({a, b} : Finset (Fin n)) {c, d}) :

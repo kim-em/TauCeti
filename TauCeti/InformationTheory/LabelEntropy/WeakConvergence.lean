@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import TauCeti.InformationTheory.LabelEntropy
 import Mathlib.MeasureTheory.Measure.Portmanteau
 
+set_option doc.verso true
+
 /-!
 # Continuity of finite-label entropy under weak convergence
 

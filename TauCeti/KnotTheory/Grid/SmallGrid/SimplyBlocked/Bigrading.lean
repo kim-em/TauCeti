@@ -7,19 +7,23 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 public import TauCeti.KnotTheory.Grid.SmallGrid.SimplyBlocked.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply blocked bigrading of the two-by-two unknot
 
-Over any characteristic-two commutative coefficient ring, simply blocked homology of the
-standard two-by-two unknot is concentrated in `(O-Maslov, Alexander)` bidegree `(0, 0)`.
-The piece at `(0, 0)` is the whole homology, as stated by
-`GridDiagram.twoByTwo_bigradedHatHomologyPiece_zero_eq_top`; all other pieces vanish by
-`GridDiagram.twoByTwo_bigradedHatHomologyPiece_eq_bot`.
+Over any characteristic-two commutative coefficient ring, simply blocked homology of the standard
+two-by-two unknot is concentrated in (O-Maslov, Alexander) bidegree $`(0, 0)`. The piece at
+$`(0, 0)` is the whole homology, as stated by
+{forward (full := TauCeti.GridDiagram.twoByTwo_bigradedHatHomologyPiece_zero_eq_top)}`GridDiagram.twoByTwo_bigradedHatHomologyPiece_zero_eq_top`;
+all other pieces vanish by
+{forward (full := TauCeti.GridDiagram.twoByTwo_bigradedHatHomologyPiece_eq_bot)}`GridDiagram.twoByTwo_bigradedHatHomologyPiece_eq_bot`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3--4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3--4.6.
 -/
 
 public section
@@ -30,7 +34,7 @@ variable (R : Type*) [CommRing R] [CharP R 2]
 
 local notation "P" => twoByTwo.isKnot_of_two.toOddComponentGridDiagram.bigradedHatHomologyPiece R 0
 
-/-- For every bidegree other than `(0, 0)`, the corresponding piece of simply blocked homology
+/-- For every bidegree other than $`(0, 0)`, the corresponding piece of simply blocked homology
 of the standard two-by-two unknot is zero. -/
 theorem twoByTwo_bigradedHatHomologyPiece_eq_bot {g : ℤ × ℤ} (hg : g ≠ (0, 0)) :
     P g = ⊥ := by
@@ -41,7 +45,7 @@ theorem twoByTwo_bigradedHatHomologyPiece_eq_bot {g : ℤ × ℤ} (hg : g ≠ (0
     (twoByTwo.isKnot_of_two.toOddComponentGridDiagram.mem_bigradedHatHomologyPiece_iff R 0).mp hy
   exact twoByTwo_oneVariableSpecializationHomologyClass_eq_zero_of_bidegree_ne R z hg hz
 
-/-- All simply blocked homology of the standard two-by-two unknot has bidegree `(0, 0)`. -/
+/-- All simply blocked homology of the standard two-by-two unknot has bidegree $`(0, 0)`. -/
 theorem twoByTwo_bigradedHatHomologyPiece_zero_eq_top : P (0, 0) = ⊤ := by
   apply eq_top_iff.mpr
   rw [← twoByTwo.isKnot_of_two.toOddComponentGridDiagram.iSup_bigradedHatHomologyPiece_eq_top R 0]

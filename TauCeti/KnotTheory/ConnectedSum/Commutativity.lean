@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.ConnectedSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interchanging the summands of a smooth connected sum
 
-Turning a knot over, moving it by the half-turn in the distinguished complex plane `ι ℂ` and
-rotating its circle parameter by a half-turn (`TauCeti.SmoothCircleEmbedding.turnOver`), is the end
-of a smooth isotopy through parametrized embeddings, in every sphere dimension
-(`TauCeti.SmoothCircleEmbedding.smoothIsotopic_turnOver`): the half-turn is joined to the identity
-by rotations, and the parameter is rotated alongside. Its collared trace is a concordance.
-These general turnover results are proved in `TauCeti.KnotTheory.ConnectedSum.Basic`.
+Turning a knot over, moving it by the half-turn in the distinguished complex plane
+$`\iota \mathbb{C}` and rotating its circle parameter by a half-turn
+({name}`TauCeti.SmoothCircleEmbedding.turnOver`), is the end of a smooth isotopy through
+parametrized embeddings, in every sphere dimension
+({name}`TauCeti.SmoothCircleEmbedding.smoothIsotopic_turnOver`): the half-turn is joined to the
+identity by rotations, and the parameter is rotated alongside. Its collared trace is a concordance.
+These general turnover results are proved in {module}`TauCeti.KnotTheory.ConnectedSum.Basic`.
 
 Two consequences for knots in connected-sum position:
 
-* the connected sum with the great circle on the left is the turned-over knot, so **the great
-  circle is a left unit up to concordance**
-  (`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_connectedSum`); it is a right unit on the
-  nose (`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`);
-* the half-turn exchanges the two hemispheres, so turning `K₁ # K₂` over gives `K₂ # K₁`, and **the
-  connected sum is commutative** up to smooth isotopy and concordance
-  (`TauCeti.SmoothCircleEmbedding.smoothIsotopic_connectedSum_comm`,
-  `TauCeti.SmoothCircleEmbedding.concordant_connectedSum_comm`).
+* the connected sum with the great circle on the left is the turned-over knot, so *the great circle
+  is a left unit up to concordance*
+  ({forward}`TauCeti.SmoothCircleEmbedding.concordant_greatCircle_connectedSum`); it is a right unit
+  on the nose ({name}`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`);
+* the half-turn exchanges the two hemispheres, so turning $`K_1 \# K_2` over gives $`K_2 \# K_1`,
+  and *the connected sum is commutative* up to smooth isotopy and concordance
+  ({forward}`TauCeti.SmoothCircleEmbedding.smoothIsotopic_connectedSum_comm`,
+  {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_comm`).
 
 The conclusions concern the parametrized embeddings, not just their images. They supply the unit
 and commutativity inputs for connected sum on concordance classes, without asserting that the
@@ -34,11 +38,11 @@ operation is independent of the choice of representatives in connected-sum posit
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (connected sum).
-* C. Livingston, *A survey of classical knot concordance*, Section 2 (the concordance group).
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (connected sum).
+* C. Livingston, _A survey of classical knot concordance_, Section 2 (the concordance group).
 
 The construction uses Mathlib's hyperplane reflections and circle exponential, and Tau Ceti's
-connected-sum convention from `TauCeti.KnotTheory.ConnectedSum.Basic`.
+connected-sum convention from {module}`TauCeti.KnotTheory.ConnectedSum.Basic`.
 -/
 
 public noncomputable section
@@ -72,9 +76,9 @@ theorem turnOver_connectedSum {K₁ K₂ :
       neg_neg, Submodule.reflection_reflection,
       connectedSum_apply_of_im_nonneg _ _ hz.le]
 
-/-- **The great circle is a left unit up to concordance**: the connected sum of the great circle
-with a knot `K` in connected-sum position is concordant to `K`. On the right the great circle is a
-unit on the nose (`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`). -/
+/-- *The great circle is a left unit up to concordance*: the connected sum of the great circle with
+a knot {lean}`K` in connected-sum position is concordant to {lean}`K`. On the right the great circle
+is a unit on the nose ({name}`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`). -/
 theorem concordant_greatCircle_connectedSum {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
     (h₀ : IsConnectedSumPosition ι (greatCircle ι)) (h : IsConnectedSumPosition ι K) :
     SmoothEmbedding.Concordant (connectedSum (greatCircle ι) K h₀ h) K := by

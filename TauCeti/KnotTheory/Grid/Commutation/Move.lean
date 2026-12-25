@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import TauCeti.KnotTheory.Grid.Commutation.Relabeling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary grid commutation moves
@@ -16,44 +19,45 @@ are eligible for an elementary commutation when they are cyclically adjacent, th
 segments are non-interleaving, and the target diagram is obtained by swapping them. Row
 commutations are defined dually.
 
-Cyclic adjacency is represented without an extra predicate: an edge of the cyclically ordered
-set `Fin n` is the pair `a`, `finRotate n a`. Requiring these endpoints to be distinct excludes
-the degenerate one-column identity swap. The resulting relations are symmetric because a swap
-is an involution and preserves non-interleaving of the swapped pair.
+Cyclic adjacency is represented without an extra predicate: an edge of the cyclically ordered set
+{forward_lean}`Fin n` is the pair $`a`, {forward_lean}`finRotate n a`. Requiring these endpoints to
+be distinct excludes the degenerate one-column identity swap. The resulting relations are symmetric
+because a swap is an involution and preserves non-interleaving of the swapped pair.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsColumnCommutation`: one elementary column commutation.
-* `TauCeti.GridDiagram.ColumnTurn`: a column, distinct from its successor, together with the
-  square row of a turn point at which the curve replacing the grid line between them crosses it;
+* {forward}`TauCeti.GridDiagram.IsColumnCommutation`: one elementary column commutation.
+* {forward}`TauCeti.GridDiagram.ColumnTurn`: a column, distinct from its successor, together with
+  the square row of a turn point at which the curve replacing the grid line between them crosses it;
   all that the pentagon-counting maps and their chain-map property depend on.
-* `TauCeti.GridDiagram.ColumnCommutationData`: a column commutation together with the two turn
-  rows and the placement of the adjacent-column markings in the resulting bigons; it extends
-  `ColumnTurn`.
-* `TauCeti.GridDiagram.ColumnTurn.withTurnRow`: the turn at the same columns in another row.
-* `TauCeti.GridDiagram.IsRowCommutation`: one elementary row commutation.
-* `TauCeti.GridDiagram.IsCommutation`: one elementary commutation of either kind.
+* {forward}`TauCeti.GridDiagram.ColumnCommutationData`: a column commutation together with the two
+  turn rows and the placement of the adjacent-column markings in the resulting bigons; it extends
+  {forward (full := TauCeti.GridDiagram.ColumnTurn)}`ColumnTurn`.
+* {forward}`TauCeti.GridDiagram.ColumnTurn.withTurnRow`: the turn at the same columns in another
+  row.
+* {forward}`TauCeti.GridDiagram.IsRowCommutation`: one elementary row commutation.
+* {forward}`TauCeti.GridDiagram.IsCommutation`: one elementary commutation of either kind.
 
 ## Main results
 
-* `TauCeti.GridDiagram.isColumnCommutation_comm` and
-  `TauCeti.GridDiagram.isRowCommutation_comm`: elementary moves are reversible.
-* `TauCeti.GridDiagram.ColumnCommutationData.reverse`: the validated data for the reverse
+* {forward}`TauCeti.GridDiagram.isColumnCommutation_comm` and
+  {forward}`TauCeti.GridDiagram.isRowCommutation_comm`: elementary moves are reversible.
+* {forward}`TauCeti.GridDiagram.ColumnCommutationData.reverse`: the validated data for the reverse
   column commutation.
-* `TauCeti.GridDiagram.ColumnCommutationData.ofNoninterleaving`,
-  `TauCeti.GridDiagram.isColumnCommutation_iff_exists_columnCommutationData`: every elementary
-  column commutation admits validated commutation data.
-* `TauCeti.GridDiagram.isRowCommutation_transpose` and
-  `TauCeti.GridDiagram.isColumnCommutation_transpose`: diagonal reflection exchanges the two
-  kinds of commutation.
-* `TauCeti.GridDiagram.isCommutation_comm`: the combined commutation relation is symmetric.
-* `TauCeti.GridDiagram.IsCommutation.apply_eq_of_transpose`: invariance under the diagonal
+* {forward}`TauCeti.GridDiagram.ColumnCommutationData.ofNoninterleaving`,
+  {forward}`TauCeti.GridDiagram.isColumnCommutation_iff_exists_columnCommutationData`: every
+  elementary column commutation admits validated commutation data.
+* {forward}`TauCeti.GridDiagram.isRowCommutation_transpose` and
+  {forward}`TauCeti.GridDiagram.isColumnCommutation_transpose`: diagonal reflection exchanges the
+  two kinds of commutation.
+* {forward}`TauCeti.GridDiagram.isCommutation_comm`: the combined commutation relation is symmetric.
+* {forward}`TauCeti.GridDiagram.IsCommutation.apply_eq_of_transpose`: invariance under the diagonal
   reflection and under column commutations gives invariance under all commutations.
 
 ## References
 
 The pentagon-counting chain maps of commutation invariance are attached to the elementary moves
-defined here. The definition follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+defined here. The definition follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 3.
 -/
 
@@ -67,7 +71,7 @@ variable {n : ℕ}
 
 /-- Two grid diagrams differ by one elementary column commutation.
 
-The columns are consecutive in the cyclic order on `Fin n`, have non-interleaving marking
+The columns are consecutive in the cyclic order on {lean}`Fin n`, have non-interleaving marking
 segments in the source diagram, and are swapped to obtain the target diagram. -/
 def IsColumnCommutation (G G' : GridDiagram n) : Prop :=
   ∃ a : Fin n, a ≠ finRotate n a ∧
@@ -88,21 +92,25 @@ theorem isColumnCommutation_swapColumns (G : GridDiagram n) (a : Fin n)
     IsColumnCommutation G (G.swapColumns a (finRotate n a)) :=
   ⟨a, ha, hG, rfl⟩
 
-/-- A turn for exchanging two adjacent columns: the column `column`, distinct from its cyclic
-successor, and a square row `turnRow`.
+/-- A turn for exchanging two adjacent columns: the column
+{forward (full := TauCeti.GridDiagram.ColumnTurn.column)}`column`, distinct from its cyclic
+successor, and a square row {forward (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`turnRow`.
 
-When the columns `column` and `finRotate n column` are exchanged, the vertical grid line between
-them is replaced by a curve `γ` which leaves the markings of `column` on its right and those of
-the successor on its left, so that reading the markings off with `γ` in place of the grid line
-exchanges the two columns. Such a curve may cross the grid line several times. The turn is an
-intersection in the square row `turnRow` at which `γ` crosses from the left of the grid line to
-its right going upwards; a marking of `column` in that row lies below it and a marking of the
-successor above it. Every row can serve as such a turn, whether or not the two marking segments
-interleave. The pentagons turning there, the pentagon-counting maps they define, and the fact
-that these maps intertwine the unblocked differentials depend on nothing else. Validated
-commutation data (`TauCeti.GridDiagram.ColumnCommutationData`) extends a turn by the second
-intersection and the placement of the markings in the two bigons, which the homotopy inverse of a
-commutation uses. -/
+When the columns {forward (full := TauCeti.GridDiagram.ColumnTurn.column)}`column` and
+{lean}`finRotate n` applied to {forward (full := TauCeti.GridDiagram.ColumnTurn.column)}`column` are
+exchanged, the vertical grid line between them is replaced by a curve $`\gamma` which leaves the
+markings of {forward (full := TauCeti.GridDiagram.ColumnTurn.column)}`column` on its right and those
+of the successor on its left, so that reading the markings off with $`\gamma` in place of the grid
+line exchanges the two columns. Such a curve may cross the grid line several times. The turn is an
+intersection in the square row {forward (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`turnRow`
+at which $`\gamma` crosses from the left of the grid line to its right going upwards; a marking of
+{forward (full := TauCeti.GridDiagram.ColumnTurn.column)}`column` in that row lies below it and a
+marking of the successor above it. Every row can serve as such a turn, whether or not the two
+marking segments interleave. The pentagons turning there, the pentagon-counting maps they define,
+and the fact that these maps intertwine the unblocked differentials depend on nothing else.
+Validated commutation data ({forward}`TauCeti.GridDiagram.ColumnCommutationData`) extends a turn by
+the second intersection and the placement of the markings in the two bigons, which the homotopy
+inverse of a commutation uses. -/
 @[ext]
 structure ColumnTurn (n : ℕ) where
   /-- The first of the two adjacent columns being exchanged. -/
@@ -120,10 +128,10 @@ theorem ColumnTurn.one_lt (C : ColumnTurn n) : 1 < n := by
     have := (finRotate n C.column).isLt
     omega))
 
-/-- The turn at the same pair of columns as `C`, turning in row `t` instead.
+/-- The turn at the same pair of columns as {lean}`C`, turning in row {lean}`t` instead.
 
-It is reducible, so that the pentagons of this turn are the pentagons at the column `C.column`
-turning in row `t`. -/
+It is reducible, so that the pentagons of this turn are the pentagons at the column {lean}`C.column`
+turning in row {lean}`t`. -/
 abbrev ColumnTurn.withTurnRow (C : ColumnTurn n) (t : Fin n) : ColumnTurn n :=
   ⟨C.column, t, C.column_ne_next⟩
 
@@ -133,7 +141,7 @@ theorem ColumnTurn.withTurnRow_column (C : ColumnTurn n) (t : Fin n) :
     (C.withTurnRow t).column = C.column :=
   (rfl)
 
-/-- The turn in row `t` turns in row `t`. -/
+/-- The turn in row {lean}`t` turns in row {lean}`t`. -/
 @[simp]
 theorem ColumnTurn.withTurnRow_turnRow (C : ColumnTurn n) (t : Fin n) :
     (C.withTurnRow t).turnRow = t :=
@@ -141,25 +149,32 @@ theorem ColumnTurn.withTurnRow_turnRow (C : ColumnTurn n) (t : Fin n) :
 
 /-- Validated geometric data for a column commutation.
 
-The column `column` and its cyclic successor are distinct and non-interleaving. The curves in the
-combined diagram meet in the square rows `turnRow` and `oppositeTurnRow`. Going upwards from the
-opposite turn to `turnRow` gives the bigon containing both markings of `column`; going upwards
-from `turnRow` to the opposite turn gives the bigon containing both markings of the successor.
-At an intersection row, which side of the intersection contains a marking is determined by its
-column, so the terminal row of either discrete interval is admitted. -/
+The column {name (full := TauCeti.GridDiagram.ColumnTurn.column)}`column` and its cyclic successor
+are distinct and non-interleaving. The curves in the combined diagram meet in the square rows
+{name (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`turnRow` and
+{forward (full := TauCeti.GridDiagram.ColumnCommutationData.oppositeTurnRow)}`oppositeTurnRow`.
+Going upwards from the opposite turn to
+{name (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`turnRow` gives the bigon containing both
+markings of {name (full := TauCeti.GridDiagram.ColumnTurn.column)}`column`; going upwards from
+{name (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`turnRow` to the opposite turn gives the
+bigon containing both markings of the successor. At an intersection row, which side of the
+intersection contains a marking is determined by its column, so the terminal row of either discrete
+interval is admitted. -/
 structure ColumnCommutationData (G : GridDiagram n) extends ColumnTurn n where
   /-- The square row containing the other intersection of the two vertical curves. -/
   oppositeTurnRow : Fin n
   /-- The two marking segments satisfy the hypothesis for a column commutation. -/
   noninterleaving : ColumnsNoninterleaving G column (finRotate n column)
-  /-- The `O`-marking of the first column lies in the bigon below the distinguished turn. -/
+  /-- The {name}`O`-marking of the first column lies in the bigon below the distinguished turn. -/
   O_column_below : G.O column ∈ insert turnRow (Grid.cIco oppositeTurnRow turnRow)
-  /-- The `X`-marking of the first column lies in the bigon below the distinguished turn. -/
+  /-- The {name}`X`-marking of the first column lies in the bigon below the distinguished turn. -/
   X_column_below : G.X column ∈ insert turnRow (Grid.cIco oppositeTurnRow turnRow)
-  /-- The `O`-marking of the successor column lies in the bigon above the distinguished turn. -/
+  /-- The {name}`O`-marking of the successor column lies in the bigon above the distinguished turn.
+-/
   O_next_above :
     G.O (finRotate n column) ∈ insert oppositeTurnRow (Grid.cIco turnRow oppositeTurnRow)
-  /-- The `X`-marking of the successor column lies in the bigon above the distinguished turn. -/
+  /-- The {name}`X`-marking of the successor column lies in the bigon above the distinguished turn.
+-/
   X_next_above :
     G.X (finRotate n column) ∈ insert oppositeTurnRow (Grid.cIco turnRow oppositeTurnRow)
 
@@ -249,8 +264,8 @@ theorem reverse_reverse (C : ColumnCommutationData G) :
 
 /-- Validated commutation data for every adjacent non-interleaving pair of columns.
 
-The two rows of the markings of `a` serve as the turn rows. Non-interleaving puts both markings
-of the successor column on one side of them, which fixes which of the two rows is the
+The two rows of the markings of {lean}`a` serve as the turn rows. Non-interleaving puts both
+markings of the successor column on one side of them, which fixes which of the two rows is the
 distinguished turn. -/
 noncomputable def ofNoninterleaving (a : Fin n) (ha : a ≠ finRotate n a)
     (hG : ColumnsNoninterleaving G a (finRotate n a)) : ColumnCommutationData G := by
@@ -296,7 +311,7 @@ theorem ofNoninterleaving_column (a : Fin n) (ha : a ≠ finRotate n a)
   split_ifs <;> rfl
 
 /-- The distinguished turn of the data built from a non-interleaving pair is not in the row of the
-`X`-marking of the successor column. -/
+{name}`X`-marking of the successor column. -/
 theorem ofNoninterleaving_turnRow_ne {a : Fin n} (ha : a ≠ finRotate n a)
     (hG : ColumnsNoninterleaving G a (finRotate n a)) :
     (ofNoninterleaving a ha hG).turnRow ≠ G.X (finRotate n a) := by
@@ -332,7 +347,7 @@ theorem isColumnCommutation_comm {G G' : GridDiagram n} :
 
 /-- Two grid diagrams differ by one elementary row commutation.
 
-The rows are consecutive in the cyclic order on `Fin n`, have non-interleaving marking
+The rows are consecutive in the cyclic order on {lean}`Fin n`, have non-interleaving marking
 segments in the source diagram, and are swapped to obtain the target diagram. -/
 def IsRowCommutation (G G' : GridDiagram n) : Prop :=
   ∃ a : Fin n, a ≠ finRotate n a ∧
@@ -419,7 +434,7 @@ theorem isCommutation_transpose (G G' : GridDiagram n) :
   unfold IsCommutation
   rw [isRowCommutation_transpose, isColumnCommutation_transpose, or_comm]
 
-/-- **Row commutations from column commutations.** A function on grid diagrams that is
+/-- *Row commutations from column commutations.* A function on grid diagrams that is
 invariant under the diagonal reflection and under column commutations is invariant under every
 commutation: the reflection turns a row commutation into a column commutation. -/
 theorem IsCommutation.apply_eq_of_transpose {α : Sort*} (f : GridDiagram n → α)

@@ -8,57 +8,64 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.FullyBlocked
 public import TauCeti.KnotTheory.Grid.Commutation.Grading.Basic
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bidegree of the grid commutation map
 
-The commutation map of a column turn `C` counts both terminal-side and initial-side pentagons.
-The grading-change formulas of `Grading/Basic.lean` imply that both contributions raise the
-bidegree of every monomial generator of `GC⁻` by the same amount, the bidegree
-`GridDiagram.commutationBidegree C` of the turn: an `O`-marking raises the target state's Maslov and
-Alexander gradings by `(2, 1)`, its renamed variable contributes `(-2, -1)`, and what remains is
-the position of the turn row relative to the markings of the two exchanged columns.
+The commutation map of a column turn $`C` counts both terminal-side and initial-side pentagons. The
+grading-change formulas of {module}`TauCeti.KnotTheory.Grid.Commutation.Grading.Basic` imply that
+both contributions raise the bidegree of every monomial generator of $`GC^-` by the same amount, the
+bidegree {forward_lean (ns := TauCeti.GridDiagram)}`GridDiagram.commutationBidegree C` of the turn:
+an $`O`-marking raises the target state's Maslov and Alexander gradings by $`(2, 1)`, its renamed
+variable contributes $`(-2, -1)`, and what remains is the position of the turn row relative to the
+markings of the two exchanged columns.
 
 For a column commutation the bidegree of the turn vanishes, so the terminal-side and initial-side
-pentagon maps and their sum `GridDiagram.commutationMap` preserve the bigraded and the
-Alexander-homogeneous chain pieces. For a turn exchanging two columns whose marking segments
-interleave, the same maps are homogeneous of a possibly nonzero bidegree; these are the maps
-attached to a crossing change in `TauCeti.KnotTheory.Grid.CrossingChange.Grading`.
-Taking constant terms, the fully blocked pentagon map `GridDiagram.fullyBlockedCommutationMap` of
-a column commutation preserves the bidegree of every state.
+pentagon maps and their sum
+{name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` preserve the
+bigraded and the Alexander-homogeneous chain pieces. For a turn exchanging two columns whose marking
+segments interleave, the same maps are homogeneous of a possibly nonzero bidegree; these are the
+maps attached to a crossing change in
+{module -checked}`TauCeti.KnotTheory.Grid.CrossingChange.Grading`. Taking constant terms, the fully
+blocked pentagon map
+{name (full := TauCeti.GridDiagram.fullyBlockedCommutationMap)}`GridDiagram.fullyBlockedCommutationMap`
+of a column commutation preserves the bidegree of every state.
 
 These are grading statements over arbitrary commutative semirings, not chain-map or
 homotopy-equivalence assertions. The integer Alexander grading requires an odd number of link
 components, as in the existing unblocked bigrading API. The same statements hold for the
-(`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of components
-(`TauCeti.GridDiagram.commutationMap_mem_collapsedBigradedChainMinusPiece_add` and
-`TauCeti.GridDiagram.commutationMap_mem_collapsedBigradedChainMinusPiece`); the statements for an
-odd number of components are derived from these.
+($`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of components
+({forward}`TauCeti.GridDiagram.commutationMap_mem_collapsedBigradedChainMinusPiece_add` and
+{forward}`TauCeti.GridDiagram.commutationMap_mem_collapsedBigradedChainMinusPiece`); the statements
+for an odd number of components are derived from these.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.pentagonMap_mem_bigradedChainMinusPiece_add`,
-  `TauCeti.OddComponentGridDiagram.initialPentagonMap_mem_bigradedChainMinusPiece_add` and
-  `TauCeti.OddComponentGridDiagram.commutationMap_mem_bigradedChainMinusPiece_add`: the pentagon
-  maps of a column turn raise the bidegree by the bidegree of the turn.
-* `TauCeti.OddComponentGridDiagram.pentagonMap_mem_alexanderChainMinusPiece_add`,
-  `TauCeti.OddComponentGridDiagram.initialPentagonMap_mem_alexanderChainMinusPiece_add` and
-  `TauCeti.OddComponentGridDiagram.commutationMap_mem_alexanderChainMinusPiece_add`: likewise for
-  the Alexander grading alone.
-* `TauCeti.OddComponentGridDiagram.commutationMap_mem_bigradedChainMinusPiece` and
-  `TauCeti.OddComponentGridDiagram.commutationMap_mem_alexanderChainMinusPiece`, with their
+* {forward}`TauCeti.OddComponentGridDiagram.pentagonMap_mem_bigradedChainMinusPiece_add`,
+  {forward}`TauCeti.OddComponentGridDiagram.initialPentagonMap_mem_bigradedChainMinusPiece_add` and
+  {forward}`TauCeti.OddComponentGridDiagram.commutationMap_mem_bigradedChainMinusPiece_add`: the
+  pentagon maps of a column turn raise the bidegree by the bidegree of the turn.
+* {forward}`TauCeti.OddComponentGridDiagram.pentagonMap_mem_alexanderChainMinusPiece_add`,
+  {forward}`TauCeti.OddComponentGridDiagram.initialPentagonMap_mem_alexanderChainMinusPiece_add` and
+  {forward}`TauCeti.OddComponentGridDiagram.commutationMap_mem_alexanderChainMinusPiece_add`:
+  likewise for the Alexander grading alone.
+* {forward}`TauCeti.OddComponentGridDiagram.commutationMap_mem_bigradedChainMinusPiece` and
+  {forward}`TauCeti.OddComponentGridDiagram.commutationMap_mem_alexanderChainMinusPiece`, with their
   terminal-side and initial-side parts: for a column commutation these maps preserve the
   gradings.
-* `TauCeti.OddComponentGridDiagram.fullyBlockedCommutationMap_single_apply_eq_zero_of_bidegree_ne`:
+* {forward}`TauCeti.OddComponentGridDiagram.fullyBlockedCommutationMap_single_apply_eq_zero_of_bidegree_ne`:
   the fully blocked pentagon map of a column commutation has no matrix entries between states of
   different bidegrees.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 5.1 and 6.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 5.1 and 6.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The argument uses the state-grading formulas in
-`TauCeti.KnotTheory.Grid.Commutation.Grading.Basic` and the polynomial-support API.
+{module}`TauCeti.KnotTheory.Grid.Commutation.Grading.Basic` and the polynomial-support API.
 -/
 
 public section
@@ -110,8 +117,8 @@ private theorem collapsedMonomialBidegree_mapDomain_add_of_mem_support_initialPe
   exact G.collapsedMonomialBidegree_mapDomain_add_sum_eq_add _ _ d _ _
     (by rw [hM]; ring) (by rw [hA]; ring)
 
-/-- The pentagon map of a column turn `C` raises the collapsed bidegree of homogeneous chains by
-`G.commutationBidegree C`, for a diagram with any number of components. -/
+/-- The pentagon map of a column turn {name}`C` raises the collapsed bidegree of homogeneous chains
+by {lean}`G.commutationBidegree C`, for a diagram with any number of components. -/
 theorem pentagonMap_mem_collapsedBigradedChainMinusPiece_add {g : ℤ × ℤ}
     {c : GridChainMinus R n} (hc : c ∈ G.collapsedBigradedChainMinusPiece R g) :
     G.pentagonMap R C c ∈ collapsedBigradedChainMinusPiece
@@ -119,8 +126,8 @@ theorem pentagonMap_mem_collapsedBigradedChainMinusPiece_add {g : ℤ × ℤ}
   G.matrixMap_mem_collapsedBigradedChainMinusPiece_add R _ _ _ _ (G.pentagonMap_apply_apply R C) _
     (G.collapsedMonomialBidegree_mapDomain_add_of_mem_support_pentagonCoefficient R C) hc
 
-/-- The initial-side pentagon map of a column turn `C` raises the collapsed bidegree of
-homogeneous chains by `G.commutationBidegree C`. -/
+/-- The initial-side pentagon map of a column turn {name}`C` raises the collapsed bidegree of
+homogeneous chains by {lean}`G.commutationBidegree C`. -/
 theorem initialPentagonMap_mem_collapsedBigradedChainMinusPiece_add {g : ℤ × ℤ}
     {c : GridChainMinus R n} (hc : c ∈ G.collapsedBigradedChainMinusPiece R g) :
     G.initialPentagonMap R C c ∈ collapsedBigradedChainMinusPiece
@@ -129,9 +136,10 @@ theorem initialPentagonMap_mem_collapsedBigradedChainMinusPiece_add {g : ℤ × 
     (G.initialPentagonMap_apply_apply R C) _
     (G.collapsedMonomialBidegree_mapDomain_add_of_mem_support_initialPentagonCoefficient R C) hc
 
-/-- **The collapsed bidegree of the commutation map.** The commutation map of a column turn `C`
-sends a chain of `GC⁻(G)` of collapsed bidegree `g` to a chain of `GC⁻` of the diagram with the two
-columns of `C` exchanged of collapsed bidegree `g + G.commutationBidegree C`. -/
+/-- *The collapsed bidegree of the commutation map.* The commutation map of a column turn {name}`C`
+sends a chain of $`GC^-(G)` of collapsed bidegree {lean}`g` to a chain of $`GC^-` of the diagram
+with the two columns of {name}`C` exchanged of collapsed bidegree
+{lean}`g + G.commutationBidegree C`. -/
 theorem commutationMap_mem_collapsedBigradedChainMinusPiece_add {g : ℤ × ℤ}
     {c : GridChainMinus R n} (hc : c ∈ G.collapsedBigradedChainMinusPiece R g) :
     G.commutationMap R C c ∈ collapsedBigradedChainMinusPiece
@@ -186,9 +194,10 @@ private theorem monomialBidegree_mapDomain_add_of_mem_support_initialPentagonCoe
     GridDiagram.componentCount_swapColumns, add_right_comm] at h
   exact add_right_cancel h
 
-/-- **The bidegree of the pentagon map.** The pentagon map of a column turn `C` sends a chain of
-`GC⁻(G)` that is homogeneous of bidegree `g` to a chain of `GC⁻` of the diagram with the two
-columns of `C` exchanged that is homogeneous of bidegree `g + G.commutationBidegree C`. -/
+/-- *The bidegree of the pentagon map.* The pentagon map of a column turn {name}`C` sends a chain of
+$`GC^-(G)` that is homogeneous of bidegree {lean}`g` to a chain of $`GC^-` of the diagram with the
+two columns of {name}`C` exchanged that is homogeneous of bidegree
+{lean}`g + G.val.commutationBidegree C`. -/
 theorem pentagonMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.pentagonMap R C c ∈
@@ -197,8 +206,9 @@ theorem pentagonMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c : GridCh
   rw [val_swapColumns, GridDiagram.componentCount_swapColumns, add_right_comm]
   exact G.val.pentagonMap_mem_collapsedBigradedChainMinusPiece_add R C hc
 
-/-- The pentagon map of a column turn `C` sends a chain of `GC⁻(G)` of Alexander degree `a` to a
-chain of Alexander degree `a` plus the Alexander component of `G.commutationBidegree C`. -/
+/-- The pentagon map of a column turn {name}`C` sends a chain of $`GC^-(G)` of Alexander degree
+{lean}`a` to a chain of Alexander degree {lean}`a` plus the Alexander component of
+{lean}`G.val.commutationBidegree C`. -/
 theorem pentagonMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderChainMinusPiece R a) :
     G.val.pentagonMap R C c ∈
@@ -208,8 +218,8 @@ theorem pentagonMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridChainMin
     (fun x y w hw d => congrArg Prod.snd
       (G.monomialBidegree_mapDomain_add_of_mem_support_pentagonCoefficient R C x y w hw d)) hc
 
-/-- The initial-side pentagon map of a column turn `C` raises the bidegree of homogeneous chains
-by `G.commutationBidegree C`. -/
+/-- The initial-side pentagon map of a column turn {name}`C` raises the bidegree of homogeneous
+chains by {lean}`G.val.commutationBidegree C`. -/
 theorem initialPentagonMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.initialPentagonMap R C c ∈
@@ -218,8 +228,8 @@ theorem initialPentagonMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c :
   rw [val_swapColumns, GridDiagram.componentCount_swapColumns, add_right_comm]
   exact G.val.initialPentagonMap_mem_collapsedBigradedChainMinusPiece_add R C hc
 
-/-- The initial-side pentagon map of a column turn `C` raises the Alexander degree of homogeneous
-chains by the Alexander component of `G.commutationBidegree C`. -/
+/-- The initial-side pentagon map of a column turn {name}`C` raises the Alexander degree of
+homogeneous chains by the Alexander component of {lean}`G.val.commutationBidegree C`. -/
 theorem initialPentagonMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderChainMinusPiece R a) :
     G.val.initialPentagonMap R C c ∈
@@ -230,9 +240,10 @@ theorem initialPentagonMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridC
       (G.monomialBidegree_mapDomain_add_of_mem_support_initialPentagonCoefficient R C
         x y w hw d)) hc
 
-/-- **The bidegree of the commutation map.** The commutation map of a column turn `C`, counting
-both kinds of pentagon, sends a chain of `GC⁻(G)` homogeneous of bidegree `g` to a chain of `GC⁻`
-of the diagram with the two columns of `C` exchanged of bidegree `g + G.commutationBidegree C`. -/
+/-- *The bidegree of the commutation map.* The commutation map of a column turn {name}`C`, counting
+both kinds of pentagon, sends a chain of $`GC^-(G)` homogeneous of bidegree {lean}`g` to a chain of
+$`GC^-` of the diagram with the two columns of {name}`C` exchanged of bidegree
+{lean}`g + G.val.commutationBidegree C`. -/
 theorem commutationMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.commutationMap R C c ∈
@@ -241,8 +252,8 @@ theorem commutationMap_mem_bigradedChainMinusPiece_add {g : ℤ × ℤ} {c : Gri
   rw [val_swapColumns, GridDiagram.componentCount_swapColumns, add_right_comm]
   exact G.val.commutationMap_mem_collapsedBigradedChainMinusPiece_add R C hc
 
-/-- The commutation map of a column turn `C` raises the Alexander degree of homogeneous chains by
-the Alexander component of `G.commutationBidegree C`. -/
+/-- The commutation map of a column turn {name}`C` raises the Alexander degree of homogeneous chains
+by the Alexander component of {lean}`G.val.commutationBidegree C`. -/
 theorem commutationMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderChainMinusPiece R a) :
     G.val.commutationMap R C c ∈
@@ -253,34 +264,34 @@ theorem commutationMap_mem_alexanderChainMinusPiece_add {a : ℤ} {c : GridChain
 
 /-! ### Column commutations -/
 
-/-- **The pentagon map preserves the bigrading.** The pentagon map of a validated column
-commutation `C` sends a chain of `GC⁻(G)` that is homogeneous of bidegree `g` to a chain of
-`GC⁻` of the commuted diagram that is homogeneous of the same bidegree. -/
+/-- *The pentagon map preserves the bigrading.* The pentagon map of a validated column commutation
+{name}`C` sends a chain of $`GC^-(G)` that is homogeneous of bidegree {lean}`g` to a chain of
+$`GC^-` of the commuted diagram that is homogeneous of the same bidegree. -/
 theorem pentagonMap_mem_bigradedChainMinusPiece (C : GridDiagram.ColumnCommutationData G.val)
     (R : Type*) [CommSemiring R] {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.pentagonMap R C c ∈ (G.swapColumns C).bigradedChainMinusPiece R g := by
   simpa using G.pentagonMap_mem_bigradedChainMinusPiece_add R C hc
 
-/-- **The pentagon map preserves the Alexander grading.** The pentagon map of a validated column
-commutation `C` sends a chain of `GC⁻(G)` of Alexander degree `a` to a chain of `GC⁻` of the
-commuted diagram of the same Alexander degree. -/
+/-- *The pentagon map preserves the Alexander grading.* The pentagon map of a validated column
+commutation {name}`C` sends a chain of $`GC^-(G)` of Alexander degree {lean}`a` to a chain of
+$`GC^-` of the commuted diagram of the same Alexander degree. -/
 theorem pentagonMap_mem_alexanderChainMinusPiece (C : GridDiagram.ColumnCommutationData G.val)
     (R : Type*) [CommSemiring R] {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderChainMinusPiece R a) :
     G.val.pentagonMap R C c ∈ (G.swapColumns C).alexanderChainMinusPiece R a := by
   simpa using G.pentagonMap_mem_alexanderChainMinusPiece_add R C hc
 
-/-- The initial-side pentagon map sends a chain of `GC⁻(G)` homogeneous of bidegree `g` to a
-chain of `GC⁻` of the commuted diagram homogeneous of the same bidegree. -/
+/-- The initial-side pentagon map sends a chain of $`GC^-(G)` homogeneous of bidegree {lean}`g` to a
+chain of $`GC^-` of the commuted diagram homogeneous of the same bidegree. -/
 theorem initialPentagonMap_mem_bigradedChainMinusPiece (C : GridDiagram.ColumnCommutationData G.val)
     (R : Type*) [CommSemiring R] {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.initialPentagonMap R C c ∈ (G.swapColumns C).bigradedChainMinusPiece R g := by
   simpa using G.initialPentagonMap_mem_bigradedChainMinusPiece_add R C hc
 
-/-- The initial-side pentagon map sends a chain of `GC⁻(G)` of Alexander degree `a` to a chain of
-`GC⁻` of the commuted diagram of the same Alexander degree. -/
+/-- The initial-side pentagon map sends a chain of $`GC^-(G)` of Alexander degree {lean}`a` to a
+chain of $`GC^-` of the commuted diagram of the same Alexander degree. -/
 theorem initialPentagonMap_mem_alexanderChainMinusPiece (C : GridDiagram.ColumnCommutationData
     G.val)
     (R : Type*) [CommSemiring R] {a : ℤ} {c : GridChainMinus R n}
@@ -288,16 +299,19 @@ theorem initialPentagonMap_mem_alexanderChainMinusPiece (C : GridDiagram.ColumnC
     G.val.initialPentagonMap R C c ∈ (G.swapColumns C).alexanderChainMinusPiece R a := by
   simpa using G.initialPentagonMap_mem_alexanderChainMinusPiece_add R C hc
 
-/-- The full commutation map, counting both kinds of pentagon, sends a chain of `GC⁻(G)`
-homogeneous of bidegree `g` to a chain of `GC⁻` of the commuted diagram of the same bidegree. -/
+/-- The full commutation map, counting both kinds of pentagon, sends a chain of $`GC^-(G)`
+homogeneous of bidegree {lean}`g` to a chain of $`GC^-` of the commuted diagram of the same
+bidegree. -/
 theorem commutationMap_mem_bigradedChainMinusPiece (C : GridDiagram.ColumnCommutationData G.val)
     (R : Type*) [CommSemiring R] {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.commutationMap R C c ∈ (G.swapColumns C).bigradedChainMinusPiece R g := by
   simpa using G.commutationMap_mem_bigradedChainMinusPiece_add R C hc
 
-/-- The full commutation map, counting both kinds of pentagon, sends a chain of `GC⁻(G)` of
-Alexander degree `a` to a chain of `GC⁻` of the commuted diagram of the same Alexander degree. -/
+/-- The full commutation map, counting both kinds of pentagon, sends a chain of $`GC^-(G)` of
+Alexander degree {lean}`a` to a chain of $`GC^-` of the commuted diagram of the same Alexander
+degree.
+-/
 theorem commutationMap_mem_alexanderChainMinusPiece (C : GridDiagram.ColumnCommutationData G.val)
     (R : Type*) [CommSemiring R] {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderChainMinusPiece R a) :
@@ -305,7 +319,7 @@ theorem commutationMap_mem_alexanderChainMinusPiece (C : GridDiagram.ColumnCommu
   simpa using G.commutationMap_mem_alexanderChainMinusPiece_add R C hc
 
 /-- The fully blocked pentagon map has no matrix entries between states of different bidegrees:
-a pentagon carrying no markings preserves both the `O`-Maslov and the Alexander grading. -/
+a pentagon carrying no markings preserves both the $`O`-Maslov and the Alexander grading. -/
 theorem fullyBlockedCommutationMap_single_apply_eq_zero_of_bidegree_ne
     (C : GridDiagram.ColumnCommutationData G.val) (R : Type*) [CommSemiring R]
     {x y : GridState n} (h : (G.swapColumns C).bidegree y ≠ G.bidegree x) :

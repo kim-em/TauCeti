@@ -8,55 +8,63 @@ module
 public import TauCeti.Algebra.Homology.ReductionModVariables
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 public import TauCeti.KnotTheory.Grid.Stabilization.XHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization invariance reduced to a comparison modulo the variables
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking
-of column `s`. Write `S = R[V₀, …, V_n]` for the coefficient ring of `GC⁻(G')`. By
-`TauCeti.KnotTheory.Grid.Stabilization.Map.Basic`, the comparison map `GC⁻(G') ⟶ GC⁻(G)` is a
-quasi-isomorphism as soon as the component `H_I^N : N ⟶ I` of the `X₂`-homotopy, from the
-off-center complex `N` to the center complex `I`, is one. This file reduces that remaining
-hypothesis to a statement in which every variable is set to zero.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let $`G'` $`=`
+{forward_lean}`(G : GridDiagram n).stabilizeX (s : Fin n).castSucc (G.X s).castSucc s` be the
+stabilization splitting the $`X`-marking of column $`s`. Write $`S = R[V_0, \ldots, V_n]` for the
+coefficient ring of $`GC^-(G')`. By
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Map.Basic`, the comparison map
+$`GC^-(G') \longrightarrow GC^-(G)` is a quasi-isomorphism as soon as the component
+$`H_I^N : N \longrightarrow I` of the $`X_2`-homotopy, from the off-center complex $`N` to the
+center complex $`I`, is one. This file reduces that remaining hypothesis to a statement in which
+every variable is set to zero.
 
-Both `N` and `I` are free `S`-modules on finitely many grid states of `G'`, and their differentials
-and `H_I^N` count empty rectangles weighted by the monomials `V^{O(r)}`. Giving each variable the
-weight `-2`, the matrix coefficient between two states `x` and `y` is weighted homogeneous of
-degree `M_O(x) - 1 - M_O(y)`, for `M_O` the `O`-Maslov grading of `G'`
-(`GridDiagram.isWeightedHomogeneous_sum_OMonomial`). The graded Nakayama argument of
-`TauCeti.Algebra.Homology.ReductionModVariables` therefore applies: `H_I^N` is a
-quasi-isomorphism if its reduction modulo the variables `V₀, …, V_n`,
-`LinearMap.constantCoeffReduction`, induces a bijection between the homologies of the reductions
-of the two differentials (`quasiIso_stabilizeXOffCenterToCenterHom_of_bijective`).
+Both $`N` and $`I` are free $`S`-modules on finitely many grid states of $`G'`, and their
+differentials and $`H_I^N` count empty rectangles weighted by the monomials $`V^{O(r)}`. Giving each
+variable the weight $`-2`, the matrix coefficient between two states $`x` and $`y` is weighted
+homogeneous of degree $`M_O(x) - 1 - M_O(y)`, for $`M_O` the $`O`-Maslov grading of $`G'`
+({name (full := TauCeti.GridDiagram.isWeightedHomogeneous_sum_OMonomial)}`GridDiagram.isWeightedHomogeneous_sum_OMonomial`).
+The graded Nakayama argument of {module}`TauCeti.Algebra.Homology.ReductionModVariables` therefore
+applies: $`H_I^N` is a quasi-isomorphism if its reduction modulo the variables $`V_0, \ldots, V_n`,
+{name}`LinearMap.constantCoeffReduction`, induces a bijection between the homologies of the
+reductions of the two differentials
+({forward (full := TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom_of_bijective)}`quasiIso_stabilizeXOffCenterToCenterHom_of_bijective`).
 
-The two reduced differentials give `R`-linear fully blocked rectangle-count complexes. The
-reduction of the center differential counts the fully blocked rectangles of `G`, so over
-`R = ZMod 2` its complex agrees with the library's fully blocked complex of `G`
-(`constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential`).
-The reduction of the off-center differential counts the fully blocked rectangles of `G'`
-between off-center states
-(`constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply`). The reduction of `H_I^N`
-counts the empty rectangles from an off-center state to a center state with no `O`-marking and
-whose only `X`-marking is `X₂`
-(`constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply`). That this
-reduced comparison induces a bijection on homology is the combinatorial content of
-stabilization invariance, proved in `TauCeti.KnotTheory.Grid.Stabilization.Comparison`.
+The two reduced differentials give $`R`-linear fully blocked rectangle-count complexes. The
+reduction of the center differential counts the fully blocked rectangles of $`G`, so over
+{forward_lean}`R = ZMod 2` its complex agrees with the library's fully blocked complex of $`G`
+({forward (full := TauCeti.GridDiagram.constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential)}`constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential`).
+The reduction of the off-center differential counts the fully blocked rectangles of $`G'` between
+off-center states
+({forward (full := TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply)}`constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply`).
+The reduction of $`H_I^N` counts the empty rectangles from an off-center state to a center state
+with no $`O`-marking and whose only $`X`-marking is $`X_2`
+({forward (full := TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply)}`constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply`).
+That this reduced comparison induces a bijection on homology is the combinatorial content of
+stabilization invariance, proved in
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Comparison`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXCenterDifferential_single_apply`,
-  `TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXOffCenterDifferential_single_apply` and
-  `TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXOffCenterToCenter_single_apply`: the two
-  differentials and `H_I^N` lower the `O`-Maslov grading of `G'` by one.
-* `TauCeti.GridDiagram.constantCoeffReduction_stabilizeXCenterDifferential_single_apply`,
-  `TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply` and
-  `TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply`: the
-  differential reductions count fully blocked rectangles; the map reduction counts rectangles
-  with no `O`-markings and exactly the designated `X`-marking.
-* Over `ZMod 2`, the reduced center differential is the fully blocked differential of `G`
-  (`constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential`).
-* `TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom_of_bijective`: `H_I^N` is a
+* {forward}`TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXCenterDifferential_single_apply`,
+  {forward}`TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXOffCenterDifferential_single_apply`
+  and {forward}`TauCeti.GridDiagram.isWeightedHomogeneous_stabilizeXOffCenterToCenter_single_apply`:
+  the two differentials and $`H_I^N` lower the $`O`-Maslov grading of $`G'` by one.
+* {forward}`TauCeti.GridDiagram.constantCoeffReduction_stabilizeXCenterDifferential_single_apply`,
+  {forward}`TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply`
+  and
+  {forward}`TauCeti.GridDiagram.constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply`:
+  the differential reductions count fully blocked rectangles; the map reduction counts rectangles
+  with no $`O`-markings and exactly the designated $`X`-marking.
+* Over {lean}`ZMod 2`, the reduced center differential is the fully blocked differential of $`G`
+  ({forward (full := TauCeti.GridDiagram.constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential)}`constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential`).
+* {forward}`TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom_of_bijective`: $`H_I^N` is a
   quasi-isomorphism if its reduction modulo the variables induces a bijection on homology.
 
 ## References
@@ -76,16 +84,16 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (s : Fin n)
 
-/-! ### The `O`-Maslov grading of the two blocks -/
+/-! ### The {name}`O`-Maslov grading of the two blocks -/
 
 section Grading
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The center differential lowers the `O`-Maslov grading of the stabilization by one: with every
-variable of weight `-2`, its matrix coefficient from `x` to `y` is weighted homogeneous of degree
-`M_O(x') - 1 - M_O(y')`, for `x'` and `y'` the states of the stabilization containing the center of
-the new block. -/
+/-- The center differential lowers the {name}`O`-Maslov grading of the stabilization by one: with
+every variable of weight $`-2`, its matrix coefficient from {lean}`x` to {lean}`y` is weighted
+homogeneous of degree $`M_O(x') - 1 - M_O(y')`, for $`x'` and $`y'` the states of the stabilization
+containing the center of the new block. -/
 theorem isWeightedHomogeneous_stabilizeXCenterDifferential_single_apply (x y : GridState n) :
     IsWeightedHomogeneous (fun _ : Fin (n + 1) ↦ (-2 : ℤ))
       (G.stabilizeXCenterDifferential s R (Finsupp.single x 1) y)
@@ -95,7 +103,7 @@ theorem isWeightedHomogeneous_stabilizeXCenterDifferential_single_apply (x y : G
   rw [stabilizeXCenterDifferential_single_apply, ← unblockedCoefficient_stabilizeX_insertPoint]
   exact isWeightedHomogeneous_unblockedCoefficient _ R _ _
 
-/-- The off-center differential lowers the `O`-Maslov grading of the stabilization by one. -/
+/-- The off-center differential lowers the {name}`O`-Maslov grading of the stabilization by one. -/
 theorem isWeightedHomogeneous_stabilizeXOffCenterDifferential_single_apply
     (y z : G.StabilizeXOffCenterState s) :
     IsWeightedHomogeneous (fun _ : Fin (n + 1) ↦ (-2 : ℤ))
@@ -105,8 +113,9 @@ theorem isWeightedHomogeneous_stabilizeXOffCenterDifferential_single_apply
   rw [stabilizeXOffCenterDifferential_single_apply]
   exact isWeightedHomogeneous_unblockedCoefficient _ R _ _
 
-/-- The component `H_I^N` of the `X₂`-homotopy lowers the `O`-Maslov grading of the stabilization
-by one: like the differential, it counts empty rectangles weighted by their `O`-markings. -/
+/-- The component $`H_I^N` of the $`X_2`-homotopy lowers the {name}`O`-Maslov grading of the
+stabilization by one: like the differential, it counts empty rectangles weighted by their
+{name}`O`-markings. -/
 theorem isWeightedHomogeneous_stabilizeXOffCenterToCenter_single_apply
     (y : G.StabilizeXOffCenterState s) (x : GridState n) :
     IsWeightedHomogeneous (fun _ : Fin (n + 1) ↦ (-2 : ℤ))
@@ -155,7 +164,7 @@ theorem constantCoeffReduction_stabilizeXOffCenterProjection_apply
   simp [b]
 
 /-- The reduction of the center differential modulo the variables counts the fully blocked
-rectangles of `G`: over `ZMod 2` it is the fully blocked differential of `G`. -/
+rectangles of {lean}`G`: over {lean}`ZMod 2` it is the fully blocked differential of {lean}`G`. -/
 theorem constantCoeffReduction_stabilizeXCenterDifferential_single_apply (x y : GridState n)
     (c : R) :
     (G.stabilizeXCenterDifferential s R).constantCoeffReduction (Finsupp.single x c) y =
@@ -173,9 +182,9 @@ theorem constantCoeffReduction_stabilizeXOffCenterDifferential_single_apply
   rw [LinearMap.constantCoeffReduction_single_apply, stabilizeXOffCenterDifferential_single_apply,
     constantCoeff_unblockedCoefficient_eq_card_fullyBlockedRectangles]
 
-/-- The reduction of `H_I^N` modulo the variables counts the empty rectangles of the stabilization
-from an off-center state to a center state that carry no `O`-marking and whose only `X`-marking is
-the southeast `X`-marking `X₂` of the new block. -/
+/-- The reduction of $`H_I^N` modulo the variables counts the empty rectangles of the stabilization
+from an off-center state to a center state that carry no {name}`O`-marking and whose only
+{name}`X`-marking is the southeast {name}`X`-marking $`X_2` of the new block. -/
 theorem constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply
     (y : G.StabilizeXOffCenterState s) (x : GridState n) (c : R) :
     (G.stabilizeXOffCenterToCenter s R).constantCoeffReduction (Finsupp.single y c) x =
@@ -185,7 +194,8 @@ theorem constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply
   rw [LinearMap.constantCoeffReduction_single_apply, stabilizeXOffCenterToCenter_single_apply,
     constantCoeff_XHomotopyCoefficient]
 
-/-- Over `ZMod 2`, the reduced center differential is the fully blocked differential of `G`. -/
+/-- Over {lean}`ZMod 2`, the reduced center differential is the fully blocked differential of
+{lean}`G`. -/
 @[simp]
 theorem constantCoeffReduction_stabilizeXCenterDifferential_eq_fullyBlockedDifferential :
     (G.stabilizeXCenterDifferential s (ZMod 2)).constantCoeffReduction =
@@ -218,7 +228,7 @@ section ReductionRing
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The reduction of `H_I^N` is a chain map between the reductions of the two differentials. -/
+/-- The reduction of $`H_I^N` is a chain map between the reductions of the two differentials. -/
 theorem constantCoeffReduction_stabilizeXOffCenterToCenter_comp :
     (G.stabilizeXOffCenterToCenter s R).constantCoeffReduction ∘ₗ
         (G.stabilizeXOffCenterDifferential s R).constantCoeffReduction =
@@ -229,8 +239,8 @@ theorem constantCoeffReduction_stabilizeXOffCenterToCenter_comp :
 
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- The off-center complex with its unique object and differential spelled out, so that its
-homology is the homology of the off-center differential in the sense of `LinearMap.homology`. -/
+/-- The off-center complex with its unique object and differential spelled out, so that its homology
+is the homology of the off-center differential in the sense of {name}`LinearMap.homology`. -/
 private noncomputable abbrev stabilizeXOffCenterComplex' :
     HomologicalComplex (ModuleCat S) (ComplexShape.refl Unit) where
   X _ := ModuleCat.of S (G.StabilizeXOffCenterState s →₀ S)
@@ -262,7 +272,7 @@ private noncomputable def stabilizeXCenterComplexIso :
       rintro ⟨⟩ ⟨⟩ -
       simp)
 
-/-- `H_I^N` as a chain map between the spelled-out complexes. -/
+/-- $`H_I^N` as a chain map between the spelled-out complexes. -/
 private noncomputable def stabilizeXOffCenterToCenterHom' :
     G.stabilizeXOffCenterComplex' s R ⟶ G.stabilizeXCenterComplex' s R where
   f _ := ModuleCat.ofHom (G.stabilizeXOffCenterToCenter s R)
@@ -271,7 +281,7 @@ private noncomputable def stabilizeXOffCenterToCenterHom' :
     rw [← ModuleCat.ofHom_comp, ← ModuleCat.ofHom_comp,
       G.stabilizeXOffCenterToCenter_comp_offCenterDifferential s R]
 
-/-- The spelled-out form of `H_I^N` is isomorphic to `H_I^N` as an arrow. -/
+/-- The spelled-out form of $`H_I^N` is isomorphic to $`H_I^N` as an arrow. -/
 private noncomputable def stabilizeXOffCenterToCenterHomArrowIso :
     Arrow.mk (G.stabilizeXOffCenterToCenterHom s R) ≅
       Arrow.mk (G.stabilizeXOffCenterToCenterHom' s R) :=
@@ -280,11 +290,11 @@ private noncomputable def stabilizeXOffCenterToCenterHomArrowIso :
     simp [stabilizeXOffCenterComplexIso, stabilizeXCenterComplexIso,
       stabilizeXOffCenterToCenterHom'])
 
-/-- **`H_I^N` is a quasi-isomorphism if its reduced comparison is.** If the reduction of
-`H_I^N` modulo the variables induces a bijection from the homology of the reduced off-center
-complex to the homology of the reduced center complex, the `R`-linear fully blocked
-rectangle-count homology of `G` (the library's fully blocked homology when `R = ZMod 2`), then
-`H_I^N` is a quasi-isomorphism of complexes over `R[V₀, …, V_n]`. -/
+/-- *$`H_I^N` is a quasi-isomorphism if its reduced comparison is.* If the reduction of $`H_I^N`
+modulo the variables induces a bijection from the homology of the reduced off-center complex to the
+homology of the reduced center complex, the {lean}`R`-linear fully blocked rectangle-count homology
+of {lean}`G` (the library's fully blocked homology when {forward_lean}`R = ZMod 2`), then $`H_I^N`
+is a quasi-isomorphism of complexes over $`R[V_0, \ldots, V_n]`. -/
 theorem quasiIso_stabilizeXOffCenterToCenterHom_of_bijective
     (h : Function.Bijective (LinearMap.homologyMap
       (G.stabilizeXOffCenterToCenter s R).constantCoeffReduction

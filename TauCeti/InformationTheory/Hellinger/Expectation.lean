@@ -10,32 +10,35 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expectations under Hellinger-close probability measures
 
-For probability measures `μ`, `μ'` and a function `f` with values in a real normed space that is
-square-integrable under both,
+For probability measures $`\mu`, $`\mu'` and a function $`f` with values in a real normed space that
+is square-integrable under both,
 
-`‖E^μ f - E^{μ'} f‖ ≤ √(2 (E^μ ‖f‖² + E^{μ'} ‖f‖²) · sqHellinger μ μ')`,
+$`\|E^{\mu} f - E^{\mu'} f\| \le \sqrt{2 (E^{\mu} \|f\|^2 + E^{\mu'} \|f\|^2) \cdot \operatorname{sqHellinger}(\mu, \mu')}`,
 
 so that expectations of square-integrable functions depend continuously on the measure in the
-Hellinger distance. With densities `p`, `q` relative to `μ + μ'`, the difference of the
-expectations is `∫ (p - q) f`, and `p - q = (√p - √q)(√p + √q)`; the Cauchy–Schwarz inequality
-and `(√p + √q)² ≤ 2 (p + q)` give the bound. The squared Hellinger distance is Tau Ceti's
-`TauCeti.sqHellinger`, which is not halved.
+Hellinger distance. With densities $`p`, $`q` relative to $`\mu + \mu'`, the difference of the
+expectations is $`\int (p - q) f`, and $`p - q = (\sqrt{p} - \sqrt{q})(\sqrt{p} + \sqrt{q})`; the
+Cauchy–Schwarz inequality and $`(\sqrt{p} + \sqrt{q})^2 \le 2 (p + q)` give the bound. The squared
+Hellinger distance is Tau Ceti's {name}`TauCeti.sqHellinger`, which is not halved.
 
 ## Main results
 
-* `TauCeti.norm_integral_sub_integral_le`: the bound above.
+* {forward}`TauCeti.norm_integral_sub_integral_le`: the bound above.
 
 ## References
 
-* A. M. Stuart, *Inverse problems: a Bayesian perspective*, Acta Numerica 19 (2010), 451–559,
+* A. M. Stuart, _Inverse problems: a Bayesian perspective_, Acta Numerica 19 (2010), 451–559,
   Lemma 6.37, p. 546.
-* T. J. Sullivan, *Introduction to Uncertainty Quantification*, Springer, 2015,
+* T. J. Sullivan, _Introduction to Uncertainty Quantification_, Springer, 2015,
   Proposition 5.12, p. 85.
-* K. Law, A. Stuart and K. Zygalakis, *Data Assimilation*, Springer, 2015, Lemma 1.30, p. 17.
+* K. Law, A. Stuart and K. Zygalakis, _Data Assimilation_, Springer, 2015, Lemma 1.30, p. 17.
 -/
 
 public section
@@ -46,9 +49,11 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- For σ-finite `μ`, `μ'` with densities `p`, `q` relative to `μ + μ'` and `f` square-integrable
-under both, `(√p + √q) ‖f‖` is square-integrable under `μ + μ'`, with
-`∫ ((√p + √q) ‖f‖)² d(μ + μ') ≤ 2 (∫ ‖f‖² dμ + ∫ ‖f‖² dμ')`, since `(√p + √q)² ≤ 2 (p + q)`. -/
+/-- For σ-finite {lean}`μ`, {lean}`μ'` with densities $`p`, $`q` relative to $`\mu + \mu'` and
+{lean}`f` square-integrable under both, $`(\sqrt{p} + \sqrt{q}) \|f\|` is square-integrable under
+$`\mu + \mu'`, with
+$`\int ((\sqrt{p} + \sqrt{q}) \|f\|)^2 \, d(\mu + \mu') \le 2 \left(\int \|f\|^2 \, d\mu + \int \|f\|^2 \, d\mu'\right)`,
+since $`(\sqrt{p} + \sqrt{q})^2 \le 2 (p + q)`. -/
 private theorem memLp_sqrt_rnDeriv_add_mul_norm_and_integral_sq_le {W : Type*}
     [NormedAddCommGroup W] {μ μ' : Measure X} [SigmaFinite μ] [SigmaFinite μ'] {f : X → W}
     (hf : MemLp f 2 μ) (hf' : MemLp f 2 μ') :
@@ -88,9 +93,10 @@ private theorem memLp_sqrt_rnDeriv_add_mul_norm_and_integral_sq_le {W : Type*}
   simp only [Pi.add_apply]
   rw [integral_add hpf hqf, integral_toReal_rnDeriv_mul hμ, integral_toReal_rnDeriv_mul hμ']
 
-/-- **Expectations under Hellinger-close measures.** For probability measures `μ`, `μ'` and `f`
-square-integrable under both, `‖E^μ f - E^{μ'} f‖ ≤ √(2 (E^μ ‖f‖² + E^{μ'} ‖f‖²) · H²(μ, μ'))`,
-with `H² = sqHellinger μ μ'`. -/
+/-- *Expectations under Hellinger-close measures.* For probability measures {lean}`μ`, {lean}`μ'`
+and {lean}`f` square-integrable under both,
+$`\|E^{\mu} f - E^{\mu'} f\| \le \sqrt{2 (E^{\mu} \|f\|^2 + E^{\mu'} \|f\|^2) \cdot H^2(\mu, \mu')}`,
+with $`H^2 = \operatorname{sqHellinger}(\mu, \mu')`. -/
 theorem norm_integral_sub_integral_le {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (μ μ' : Measure X) [IsProbabilityMeasure μ] [IsProbabilityMeasure μ']
     (f : X → W) (hf : MemLp f 2 μ) (hf' : MemLp f 2 μ') :

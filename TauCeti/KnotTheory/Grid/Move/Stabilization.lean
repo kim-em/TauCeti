@@ -9,60 +9,73 @@ public import Mathlib.Order.SuccPred.Fin
 public import Mathlib.Order.SuccPred.Relation
 public import TauCeti.KnotTheory.Grid.Move.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing grid stabilizations to two corner types
 
-An elementary stabilization (`GridDiagram.IsStabilization`) splits an `O`- or an `X`-marking of a
-grid diagram `G` across a new `2 × 2` block, and the new row and column may sit on either side of
-the split marking, giving eight stabilization types. This file shows that, up to the moves that
-keep the size of a diagram, only two of them matter: every stabilization of `G` is connected by
-cyclic permutations and commutations to one of
+An elementary stabilization
+({name (full := TauCeti.GridDiagram.IsStabilization)}`GridDiagram.IsStabilization`) splits an $`O`-
+or an $`X`-marking of a grid diagram $`G` across a new $`2 \times 2` block, and the new row and
+column may sit on either side of the split marking, giving eight stabilization types. This file
+shows that, up to the moves that keep the size of a diagram, only two of them matter: every
+stabilization of $`G` is connected by cyclic permutations and commutations to one of
 
-* `G.stabilizeX s.castSucc (G.X s).castSucc s`, whose new `O`-marking is the south-west corner of
-  the new block, with the two `X`-markings to its north and east, and
-* `G.stabilizeX s.succ (G.X s).succ s`, whose new `O`-marking is the north-east corner of the new
-  block, with the two `X`-markings to its south and west,
+* {forward_lean (ns := TauCeti)}`(G : GridDiagram n).stabilizeX (s : Fin n).castSucc ((G : GridDiagram n).X s).castSucc s`,
+  whose new $`O`-marking is the south-west corner of the new block, with the two $`X`-markings to
+  its north and east, and
+* {forward_lean (ns := TauCeti)}`(G : GridDiagram n).stabilizeX (s : Fin n).succ ((G : GridDiagram n).X s).succ s`,
+  whose new $`O`-marking is the north-east corner of the new block, with the two $`X`-markings to
+  its south and west,
 
-for some column `s` of `G` (`GridDiagram.IsStabilization.exists_commutationMovesTo`). The first
-of these is the stabilization whose invariance for `GH⁻` is proved in
-`TauCeti.KnotTheory.Grid.Stabilization.Homology`. Consequently a function on grid diagrams that is
-invariant under cyclic permutations, commutations and these two stabilizations is invariant
-under every stabilization (`GridDiagram.IsStabilization.apply_eq_apply`), which is the hypothesis
-of `GridLink.lift`.
+for some column $`s` of $`G`
+({forward (full := TauCeti.GridDiagram.IsStabilization.exists_commutationMovesTo)}`GridDiagram.IsStabilization.exists_commutationMovesTo`).
+The first of these is the stabilization whose invariance for $`GH^-` is proved in
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Homology`. Consequently a function on grid
+diagrams that is invariant under cyclic permutations, commutations and these two stabilizations is
+invariant under every stabilization
+({forward (full := TauCeti.GridDiagram.IsStabilization.apply_eq_apply)}`GridDiagram.IsStabilization.apply_eq_apply`),
+which is the hypothesis of {name (full := TauCeti.GridLink.lift)}`GridLink.lift`.
 
 The reduction has three steps.
 
 * A cyclic permutation of the rows or columns of the stabilized diagram moves a new row or column
   that wraps around the torus next to the split marking.
-* With the new column just before the split column, the new row together with its two markings
-  is a short horizontal segment that commutes with every row
-  (`GridDiagram.rowsNoninterleaving_of_X_eq_finRotate_O`), so it can be slid to any height
-  (`GridDiagram.commutationMovesTo_stabilizeX_castSucc`). A column commutation exchanges the two
-  columns of the new block when one of them is a short vertical segment.
-* With the new column just after the split column, the new row is a short segment with its
-  markings in the opposite order. It still commutes with every row that has no marking in the two
-  columns of the new block, so it slides between the rows of the two markings of the split column
-  (`GridDiagram.isRowCommutation_stabilizeX_succ`). Sliding it from the `X`-marking up to the
-  `O`-marking turns the north-east `X`-stabilization into an `O`-stabilization
-  (`GridDiagram.commutationMovesTo_stabilizeO_castSucc_stabilizeX_succ`).
+* With the new column just before the split column, the new row together with its two markings is a
+  short horizontal segment that commutes with every row
+  ({name (full := TauCeti.GridDiagram.rowsNoninterleaving_of_X_eq_finRotate_O)}`GridDiagram.rowsNoninterleaving_of_X_eq_finRotate_O`),
+  so it can be slid to any height
+  ({forward (full := TauCeti.GridDiagram.commutationMovesTo_stabilizeX_castSucc)}`GridDiagram.commutationMovesTo_stabilizeX_castSucc`).
+  A column commutation exchanges the two columns of the new block when one of them is a short
+  vertical segment.
+* With the new column just after the split column, the new row is a short segment with its markings
+  in the opposite order. It still commutes with every row that has no marking in the two columns of
+  the new block, so it slides between the rows of the two markings of the split column
+  ({forward (full := TauCeti.GridDiagram.isRowCommutation_stabilizeX_succ)}`GridDiagram.isRowCommutation_stabilizeX_succ`).
+  Sliding it from the $`X`-marking up to the $`O`-marking turns the north-east $`X`-stabilization
+  into an $`O`-stabilization
+  ({forward (full := TauCeti.GridDiagram.commutationMovesTo_stabilizeO_castSucc_stabilizeX_succ)}`GridDiagram.commutationMovesTo_stabilizeO_castSucc_stabilizeX_succ`).
 
-Every `O`-stabilization with the new column next to the split column is an `X`-stabilization with
-the new column on the other side (`GridDiagram.stabilizeO_castSucc_eq_stabilizeX_succ`,
-`GridDiagram.stabilizeO_succ_eq_stabilizeX_castSucc`), so these slides cover all eight types. The
-two corner types are not identified with each other here.
+Every $`O`-stabilization with the new column next to the split column is an $`X`-stabilization with
+the new column on the other side
+({name (full := TauCeti.GridDiagram.stabilizeO_castSucc_eq_stabilizeX_succ)}`GridDiagram.stabilizeO_castSucc_eq_stabilizeX_succ`,
+{name (full := TauCeti.GridDiagram.stabilizeO_succ_eq_stabilizeX_castSucc)}`GridDiagram.stabilizeO_succ_eq_stabilizeX_castSucc`),
+so these slides cover all eight types. The two corner types are not identified with each other here.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.CommutationMovesTo`: the equivalence relation on grid diagrams of one size
-  generated by cyclic permutations and commutations.
+* {forward}`TauCeti.GridDiagram.CommutationMovesTo`: the equivalence relation on grid diagrams of
+  one size generated by cyclic permutations and commutations.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsStabilization.exists_commutationMovesTo`: every stabilization is related
-  by cyclic permutations and commutations to one of the two corner stabilizations above.
-* `TauCeti.GridDiagram.IsStabilization.apply_eq_apply`: invariance under cyclic permutations,
-  commutations and the two corner stabilizations implies invariance under every stabilization.
+* {forward}`TauCeti.GridDiagram.IsStabilization.exists_commutationMovesTo`: every stabilization is
+  related by cyclic permutations and commutations to one of the two corner stabilizations above.
+* {forward}`TauCeti.GridDiagram.IsStabilization.apply_eq_apply`: invariance under cyclic
+  permutations, commutations and the two corner stabilizations implies invariance under every
+  stabilization.
 
 ## References
 
@@ -88,8 +101,8 @@ def CommutationMovesTo (G G' : GridDiagram n) : Prop :=
     H' = H.relabelRows (finRotate n) ∨ H' = H.relabelColumns (finRotate n) ∨
       IsCommutation H H') G G'
 
-/-- `CommutationMovesTo` is the equivalence relation generated by cyclic permutations of the rows,
-cyclic permutations of the columns, and commutations. -/
+/-- {name}`CommutationMovesTo` is the equivalence relation generated by cyclic permutations of the
+rows, cyclic permutations of the columns, and commutations. -/
 theorem commutationMovesTo_def (G G' : GridDiagram n) :
     CommutationMovesTo G G' ↔ Relation.EqvGen (fun H H' : GridDiagram n ↦
       H' = H.relabelRows (finRotate n) ∨ H' = H.relabelColumns (finRotate n) ∨
@@ -100,8 +113,8 @@ namespace CommutationMovesTo
 
 variable {G G' G'' : GridDiagram n}
 
-/-- Induction principle for `CommutationMovesTo`: a relation that contains cyclic permutations of
-the rows and of the columns and commutations, and is reflexive, symmetric and transitive along
+/-- Induction principle for {name}`CommutationMovesTo`: a relation that contains cyclic permutations
+of the rows and of the columns and commutations, and is reflexive, symmetric and transitive along
 connected diagrams, holds between any two connected diagrams. -/
 @[elab_as_elim]
 theorem induction_on {motive : GridDiagram n → GridDiagram n → Prop}
@@ -182,8 +195,8 @@ theorem commutationMovesTo_relabelColumns_finRotate (G : GridDiagram n) :
     CommutationMovesTo G (G.relabelColumns (finRotate n)) :=
   Relation.EqvGen.rel _ _ (Or.inr (Or.inl rfl))
 
-/-- Diagrams indexed by `Fin (n + 1)` are connected from `p` up to `q` when each one is
-connected to the next between them. -/
+/-- Diagrams indexed by {lean}`Fin (n + 1)` are connected from {lean}`p` up to {lean}`q` when each
+one is connected to the next between them. -/
 private theorem commutationMovesTo_of_le {m : ℕ} (D : Fin (n + 1) → GridDiagram m)
     {p q : Fin (n + 1)} (hpq : p ≤ q)
     (h : ∀ k : Fin n, p ≤ k.castSucc → k.succ ≤ q →
@@ -200,9 +213,9 @@ private theorem commutationMovesTo_of_le {m : ℕ} (D : Fin (n + 1) → GridDiag
   | refl => rfl
   | tail _ hjk ih => exact ih.trans hjk
 
-/-- A family of diagrams indexed by `Fin (n + 1)` whose last member is connected to its first:
-the member at a position `p` cyclically adjacent to `p.succAbove i` is connected to the member at
-`i.castSucc` or at `i.succ`. -/
+/-- A family of diagrams indexed by {lean}`Fin (n + 1)` whose last member is connected to its first:
+the member at a position {lean}`p` cyclically adjacent to {lean}`p.succAbove i` is connected to the
+member at {lean}`i.castSucc` or at {lean}`i.succ`. -/
 private theorem commutationMovesTo_of_succAbove_adjacent {m : ℕ}
     (D : Fin (n + 1) → GridDiagram m) (hD : CommutationMovesTo (D (Fin.last n)) (D 0))
     {p : Fin (n + 1)} {i : Fin n}
@@ -218,15 +231,16 @@ private theorem commutationMovesTo_of_succAbove_adjacent {m : ℕ}
 
 variable (G : GridDiagram n) (s : Fin n)
 
-/-- A cyclic permutation of the rows moves the new top row of an `X`-stabilization to the
+/-- A cyclic permutation of the rows moves the new top row of an {name}`X`-stabilization to the
 bottom. -/
 private theorem commutationMovesTo_stabilizeX_last_zero (c : Fin (n + 1)) :
     CommutationMovesTo (G.stabilizeX c (Fin.last n) s) (G.stabilizeX c 0 s) := by
   simpa only [stabilizeX_last_relabelRows] using
     commutationMovesTo_relabelRows_finRotate (G.stabilizeX c (Fin.last n) s)
 
-/-- With the new column just before the split column, the new row of an `X`-stabilization carries
-its `O`-marking directly left of its `X`-marking, so it commutes with the old row above it. -/
+/-- With the new column just before the split column, the new row of an {name}`X`-stabilization
+carries its {name}`O`-marking directly left of its {name}`X`-marking, so it commutes with the old
+row above it. -/
 theorem isRowCommutation_stabilizeX_castSucc (k : Fin n) :
     IsRowCommutation (G.stabilizeX s.castSucc k.castSucc s)
       (G.stabilizeX s.castSucc k.succ s) := by
@@ -238,9 +252,9 @@ theorem isRowCommutation_stabilizeX_castSucc (k : Fin n) :
     GridState.transpose_insertPoint, GridState.insertPoint_apply_newColumn,
     GridState.insertPoint_apply_newColumn, Fin.finRotate_castSucc]
 
-/-- With the new column just after the split column, the new row of an `X`-stabilization carries
-its `O`-marking directly right of its `X`-marking. It commutes with the old row `k` above it
-provided neither marking of the split column lies in that row. -/
+/-- With the new column just after the split column, the new row of an {name}`X`-stabilization
+carries its {name}`O`-marking directly right of its {name}`X`-marking. It commutes with the old row
+{lean}`k` above it provided neither marking of the split column lies in that row. -/
 theorem isRowCommutation_stabilizeX_succ {k : Fin n} (hO : G.O s ≠ k) (hX : G.X s ≠ k) :
     IsRowCommutation (G.stabilizeX s.succ k.castSucc s) (G.stabilizeX s.succ k.succ s) := by
   have hk := Fin.finRotate_castSucc k
@@ -261,7 +275,7 @@ theorem isRowCommutation_stabilizeX_succ {k : Fin n} (hO : G.O s ≠ k) (hX : G.
     exact hX (by rw [← Fin.succAbove_right_injective h, GridState.apply_transpose_apply])
 
 /-- With the new column just before the split column, all positions of the new row give
-`X`-stabilizations connected by row commutations. -/
+{name}`X`-stabilizations connected by row commutations. -/
 theorem commutationMovesTo_stabilizeX_castSucc (t t' : Fin (n + 1)) :
     CommutationMovesTo (G.stabilizeX s.castSucc t s) (G.stabilizeX s.castSucc t' s) := by
   have h₀ (t : Fin (n + 1)) :
@@ -270,15 +284,15 @@ theorem commutationMovesTo_stabilizeX_castSucc (t t' : Fin (n + 1)) :
       fun k _ _ ↦ (G.isRowCommutation_stabilizeX_castSucc s k).commutationMovesTo
   exact (h₀ t).symm.trans (h₀ t')
 
-/-- An `X`-stabilization with the new column just before the split column moves back to the
+/-- An {name}`X`-stabilization with the new column just before the split column moves back to the
 original diagram, wherever the new row is. -/
 theorem movesTo_stabilizeX_castSucc (t : Fin (n + 1)) : (G.stabilizeX s.castSucc t s).MovesTo G :=
   (G.commutationMovesTo_stabilizeX_castSucc s t (G.X s).castSucc).movesTo.trans
     (IsStabilization.movesTo ((isStabilization_iff _ _).mpr
       (Or.inr (G.isXStabilization_stabilizeX_castSucc s)))).symm
 
-/-- Exchanging the two columns of the new block of the south-west `X`-stabilization is a column
-commutation, since its new column is a short vertical segment. -/
+/-- Exchanging the two columns of the new block of the south-west {name}`X`-stabilization is a
+column commutation, since its new column is a short vertical segment. -/
 theorem isColumnCommutation_stabilizeX_castSucc_X_castSucc :
     IsColumnCommutation (G.stabilizeX s.castSucc (G.X s).castSucc s)
       (G.stabilizeX s.succ (G.X s).castSucc s) := by
@@ -291,9 +305,9 @@ theorem isColumnCommutation_stabilizeX_castSucc_X_castSucc :
     ← Fin.succAbove_succ_self s, GridState.insertPoint_apply_succAbove,
     Fin.succAbove_castSucc_self, Fin.finRotate_castSucc]
 
-/-- Exchanging the two columns of the new block of the `X`-stabilization with the new row just
-above the `O`-marking of the split column is a column commutation, since the split column becomes
-a short vertical segment. -/
+/-- Exchanging the two columns of the new block of the {name}`X`-stabilization with the new row just
+above the {name}`O`-marking of the split column is a column commutation, since the split column
+becomes a short vertical segment. -/
 theorem isColumnCommutation_stabilizeX_castSucc_O_succ :
     IsColumnCommutation (G.stabilizeX s.castSucc (G.O s).succ s)
       (G.stabilizeX s.succ (G.O s).succ s) := by
@@ -307,11 +321,11 @@ theorem isColumnCommutation_stabilizeX_castSucc_O_succ :
     ← Fin.succAbove_castSucc_self s, GridState.insertPoint_apply_succAbove,
     Fin.succAbove_succ_self, Fin.finRotate_castSucc]
 
-/-- **Sliding a stabilization along a column.** The `O`-stabilization of column `s` with its
-`X`-marking in the south-west corner of the new block is connected by row commutations, and
-possibly one cyclic permutation of the rows, to the `X`-stabilization of column `s` with its
-`O`-marking in the north-east corner: the new row slides from just above the `X`-marking of
-column `s` to just below its `O`-marking. -/
+/-- *Sliding a stabilization along a column.* The {name}`O`-stabilization of column {lean}`s` with
+its {name}`X`-marking in the south-west corner of the new block is connected by row commutations,
+and possibly one cyclic permutation of the rows, to the {name}`X`-stabilization of column {lean}`s`
+with its {name}`O`-marking in the north-east corner: the new row slides from just above the
+{name}`X`-marking of column {lean}`s` to just below its {name}`O`-marking. -/
 theorem commutationMovesTo_stabilizeO_castSucc_stabilizeX_succ :
     CommutationMovesTo (G.stabilizeO s.castSucc (G.O s).castSucc s)
       (G.stabilizeX s.succ (G.X s).succ s) := by
@@ -338,16 +352,16 @@ theorem commutationMovesTo_stabilizeO_castSucc_stabilizeX_succ :
 /-! ### The reduction -/
 
 /-- With the new column just after the split column, moving the new row of an
-`X`-stabilization from just above the `O`-marking of column `s` to just above its `X`-marking
-corresponds to exchanging the two columns of the new block on either end. -/
+{name}`X`-stabilization from just above the {name}`O`-marking of column {lean}`s` to just above its
+{name}`X`-marking corresponds to exchanging the two columns of the new block on either end. -/
 private theorem commutationMovesTo_stabilizeX_succ_O_succ :
     CommutationMovesTo (G.stabilizeX s.succ (G.O s).succ s)
       (G.stabilizeX s.castSucc (G.X s).castSucc s) :=
   (G.isColumnCommutation_stabilizeX_castSucc_O_succ s).commutationMovesTo.symm.trans
     (G.commutationMovesTo_stabilizeX_castSucc s _ _)
 
-/-- An elementary `X`-stabilization is connected by cyclic permutations and commutations to one
-of the two corner `X`-stabilizations of the split column. -/
+/-- An elementary {name}`X`-stabilization is connected by cyclic permutations and commutations to
+one of the two corner {name}`X`-stabilizations of the split column. -/
 theorem IsXStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : GridDiagram (n + 1)}
     (h : IsXStabilization G G') :
     ∃ s : Fin n, CommutationMovesTo G' (G.stabilizeX s.castSucc (G.X s).castSucc s) ∨
@@ -367,8 +381,8 @@ theorem IsXStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : Gri
       (hr.trans (G.isColumnCommutation_stabilizeX_castSucc_X_castSucc s).commutationMovesTo.symm))
   · exact .inr (hc.trans hr)
 
-/-- An elementary `O`-stabilization is connected by cyclic permutations and commutations to one
-of the two corner `X`-stabilizations of the split column. -/
+/-- An elementary {name}`O`-stabilization is connected by cyclic permutations and commutations to
+one of the two corner {name}`X`-stabilizations of the split column. -/
 theorem IsOStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : GridDiagram (n + 1)}
     (h : IsOStabilization G G') :
     ∃ s : Fin n, CommutationMovesTo G' (G.stabilizeX s.castSucc (G.X s).castSucc s) ∨
@@ -392,10 +406,11 @@ theorem IsOStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : Gri
   · rw [stabilizeO_succ_eq_stabilizeX_castSucc] at hc
     exact .inl (hc.trans (G.commutationMovesTo_stabilizeX_castSucc s _ _))
 
-/-- **Every stabilization reduces to one of two corner types.** If `G'` is an elementary
-stabilization of `G`, then for some column `s` of `G`, cyclic permutations and commutations
-connect `G'` to the `X`-stabilization of column `s` whose new `O`-marking is the south-west
-corner of the new block, or to the one whose new `O`-marking is its north-east corner. -/
+/-- *Every stabilization reduces to one of two corner types.* If {lean}`G'` is an elementary
+stabilization of {lean}`G`, then for some column $`s` of {lean}`G`, cyclic permutations and
+commutations connect {lean}`G'` to the {name}`X`-stabilization of column $`s` whose new
+{name}`O`-marking is the south-west corner of the new block, or to the one whose new
+{name}`O`-marking is its north-east corner. -/
 theorem IsStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : GridDiagram (n + 1)}
     (h : IsStabilization G G') :
     ∃ s : Fin n, CommutationMovesTo G' (G.stabilizeX s.castSucc (G.X s).castSucc s) ∨
@@ -403,9 +418,9 @@ theorem IsStabilization.exists_commutationMovesTo {G : GridDiagram n} {G' : Grid
   ((isStabilization_iff G G').mp h).elim IsOStabilization.exists_commutationMovesTo
     IsXStabilization.exists_commutationMovesTo
 
-/-- **Invariance under stabilization from two corner types.** A function on grid diagrams that is
-invariant under cyclic permutations, commutations, and the two corner `X`-stabilizations of
-`GridDiagram.IsStabilization.exists_commutationMovesTo` is invariant under every elementary
+/-- *Invariance under stabilization from two corner types.* A function on grid diagrams that is
+invariant under cyclic permutations, commutations, and the two corner {name}`X`-stabilizations of
+{name}`GridDiagram.IsStabilization.exists_commutationMovesTo` is invariant under every elementary
 stabilization. -/
 theorem IsStabilization.apply_eq_apply {α : Sort*} (f : ∀ n, GridDiagram n → α)
     (hrows : ∀ {n} (G : GridDiagram n), f n G = f n (G.relabelRows (finRotate n)))

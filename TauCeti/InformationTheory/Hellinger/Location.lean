@@ -13,12 +13,15 @@ import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Sqrt
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared Hellinger distance in a location family
 
 For an absolutely continuous probability density of finite Fisher information,
-`TauCeti.sqHellinger_locationLaw_le` bounds the squared Hellinger distance between
+{forward}`TauCeti.sqHellinger_locationLaw_le` bounds the squared Hellinger distance between
 translates by a quadratic function of the shift. This allows nearby local alternatives
 to be compared even when the shift varies with the sample size.
 -/
@@ -31,7 +34,7 @@ namespace TauCeti
 
 variable {η η' : ℝ → ℝ}
 
-/-- **Hellinger bound for translates.** For a density of integral one, the squared Hellinger
+/-- *Hellinger bound for translates.* For a density of integral one, the squared Hellinger
 distance between two translates is at most one quarter of the Fisher integral times the
 squared shift. -/
 theorem sqHellinger_locationLaw_le (hη : ∀ x, 0 ≤ η x) (h₁ : ∫ x, η x = 1)

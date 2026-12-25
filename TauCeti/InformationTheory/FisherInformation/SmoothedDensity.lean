@@ -21,16 +21,17 @@ set_option doc.verso true
 
 Let $`X` have law $`\mu_0` on {forward_lean}`EuclideanSpace ℝ ι`, of dimension $`n`, and let $`Z` be
 a standard Gaussian vector independent of $`X`. For $`s \ne 0` the observation
-$`Y = c \cdot X + s \cdot Z` has the positive smooth density
-`p = TauCeti.Probability.smoothedDensity μ₀ c s`, whatever $`\mu_0` is, so its location Fisher
-information `J(p) = ∫⁻ ‖∇p‖² / p` is always meaningful. This file computes it in the basic cases.
+$`Y = c \cdot X + s \cdot Z` has the positive smooth density $`p` =
+{name}`TauCeti.Probability.smoothedDensity` applied to $`\mu_0`, $`c` and $`s`, whatever $`\mu_0`
+is, so its location Fisher information $`J(p) = \int \|\nabla p\|^2 / p` is always meaningful. This
+file computes it in the basic cases.
 
 * The Fisher information of $`Y` is the second moment of its score
-  `TauCeti.Probability.noisyScore μ₀ c s = ∇ log p` under the law of $`Y`. For $`c = 1` that law is
-  the convolution $`\mu_0 * N(0, s^2 \cdot 1)`, the heat flow of $`\mu_0` at time $`s^2`.
+  $`\operatorname{noisyScore}(\mu_0, c, s) = \nabla \log p` under the law of $`Y`. For $`c = 1` that
+  law is the convolution $`\mu_0 * N(0, s^2 \cdot 1)`, the heat flow of $`\mu_0` at time $`s^2`.
 * For a point mass, $`Y` is Gaussian with covariance $`s^2 \cdot 1` and $`J(p) = n / s^2`. More
   generally, for $`X \sim N(m, S)` and $`c = 1`, $`Y \sim N(m, S + s^2 \cdot 1)` and
-  `J(p) = trace (S + s² • 1)⁻¹`.
+  $`J(p) = \operatorname{trace}((S + s^2 \cdot 1)^{-1})`.
 * Scaling $`X` and the noise level $`s` together by $`a \ne 0` scales $`Y` by $`a`, which divides
   the Fisher information by $`a^2`.
 
@@ -38,11 +39,11 @@ information `J(p) = ∫⁻ ‖∇p‖² / p` is always meaningful. This file com
 
 * {forward}`TauCeti.locationFisherInformation_smoothedDensity_eq_lintegral_noisyScore` and
   {forward}`TauCeti.locationFisherInformation_smoothedDensity_eq_lintegral_conv`: the score form
-  `J(p) = E‖∇ log p(Y)‖²`.
+  $`J(p) = E\|\nabla \log p(Y)\|^2`.
 * {forward}`TauCeti.locationFisherInformation_smoothedDensity_dirac`: $`J(p) = n / s^2` for
   $`\mu_0 = \delta_{x_0}`.
 * {forward}`TauCeti.locationFisherInformation_smoothedDensity_multivariateGaussian`:
-  `J(p) = trace (S + s² • 1)⁻¹` for $`\mu_0 = N(m, S)` and $`c = 1`.
+  $`J(p) = \operatorname{trace}((S + s^2 \cdot 1)^{-1})` for $`\mu_0 = N(m, S)` and $`c = 1`.
 * {forward}`TauCeti.locationFisherInformation_smoothedDensity_map_smul`: the Fisher information of
   $`c \cdot (a \cdot X) + (a \cdot s) \cdot Z` is $`a^{-2}` times that of $`c \cdot X + s \cdot Z`.
 
@@ -90,7 +91,7 @@ theorem locationFisherInformation_smoothedDensity_eq_lintegral_conv [IsFiniteMea
 
 /-- *The Fisher information of a smoothed Gaussian law.* For $`X \sim N(m, S)` with {lean}`S`
 positive semidefinite and $`s \ne 0`, the observation $`X + s \cdot Z` has law
-$`N(m, S + s^2 \cdot 1)` and Fisher information `trace (S + s² • 1)⁻¹`. -/
+$`N(m, S + s^2 \cdot 1)` and Fisher information $`\operatorname{trace}((S + s^2 \cdot 1)^{-1})`. -/
 theorem locationFisherInformation_smoothedDensity_multivariateGaussian (m : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (hs : s ≠ 0) :
     locationFisherInformation (smoothedDensity (multivariateGaussian m S) 1 s) =

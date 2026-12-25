@@ -10,56 +10,61 @@ public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic
 public import TauCeti.KnotTheory.SeifertMatrix.Enlargement
 public import TauCeti.KnotTheory.TristramLevine.Enlargement
 public import TauCeti.LinearAlgebra.Matrix.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cancellation and the Seifert matrix of a closed braid
 
-Inserting an inverse pair `σᵢ^ε σᵢ^(-ε)` into a braid word adds two bands of opposite twist between
-the discs `Dᵢ` and `Dᵢ₊₁` of the canonical Seifert surface of the closure, the surface whose
-Seifert matrix is `TauCeti.BraidWord.seifertMatrix`. When level `i` already carries a band, the two
-new bands form a tube on the old surface, so the Seifert matrix changes by an elementary enlargement
-up to unimodular congruence: a row enlargement for `σᵢ σᵢ⁻¹` and a column enlargement for
-`σᵢ⁻¹ σᵢ`. Hence the Alexander polynomial and the Tristram–Levine signatures of the Seifert matrix
-do not change under a free insertion or deletion that keeps the set of levels carrying a letter.
-When level `i` carries no letter, the two new bands join two components of the surface, and the
-Seifert matrix only gains a zero row and column, so the Tristram–Levine signatures do not change
-under any free insertion or deletion.
+Inserting an inverse pair $`\sigma_i^{\varepsilon} \sigma_i^{-\varepsilon}` into a braid word adds
+two bands of opposite twist between the discs $`D_i` and $`D_{i+1}` of the canonical Seifert surface
+of the closure, the surface whose Seifert matrix is {name}`TauCeti.BraidWord.seifertMatrix`. When
+level $`i` already carries a band, the two new bands form a tube on the old surface, so the Seifert
+matrix changes by an elementary enlargement up to unimodular congruence: a row enlargement for
+$`\sigma_i \sigma_i^{-1}` and a column enlargement for $`\sigma_i^{-1} \sigma_i`. Hence the
+Alexander polynomial and the Tristram–Levine signatures of the Seifert matrix do not change under a
+free insertion or deletion that keeps the set of levels carrying a letter. When level $`i` carries
+no letter, the two new bands join two components of the surface, and the Seifert matrix only gains a
+zero row and column, so the Tristram–Levine signatures do not change under any free insertion or
+deletion.
 
-The comparison is made in explicit bases. Write `p` for the insertion point, so that the new bands
-sit at positions `p` and `p + 1`. The loops after the insertion are the old loops with their bands
-moved past the insertion point, the loop `β = (p, p + 1)` through the two new bands, which is the
-meridian of the tube, and the loops ending at `p` or starting at `p + 1`, which exist when a band of
-level `i` precedes or follows the insertion point. If both exist, they replace the old loop `γ` of
-level `i` across the insertion point, and `γ` is the sum of them and `β`. In the basis where that
-sum stands in for `γ`, the old loops keep their entries, the column of `β` vanishes and its row is
-`±1` times the coordinate vector of one remaining new loop (for `ε = 1`; transposed for `ε = -1`).
-That is the shape recognised by `TauCeti.KnotTheory.exists_mul_mul_transpose_eq_enlargeRow`.
+The comparison is made in explicit bases. Write $`p` for the insertion point, so that the new bands
+sit at positions $`p` and $`p + 1`. The loops after the insertion are the old loops with their bands
+moved past the insertion point, the loop $`\beta = (p, p + 1)` through the two new bands, which is
+the meridian of the tube, and the loops ending at $`p` or starting at $`p + 1`, which exist when a
+band of level $`i` precedes or follows the insertion point. If both exist, they replace the old loop
+$`\gamma` of level $`i` across the insertion point, and $`\gamma` is the sum of them and $`\beta`.
+In the basis where that sum stands in for $`\gamma`, the old loops keep their entries, the column of
+$`\beta` vanishes and its row is $`\pm1` times the coordinate vector of one remaining new loop (for
+$`\varepsilon = 1`; transposed for $`\varepsilon = -1`). That is the shape recognised by
+{name}`TauCeti.KnotTheory.exists_mul_mul_transpose_eq_enlargeRow`.
 
-For the Alexander polynomial the hypothesis that level `i` is already in use is needed. On two
-strands, the empty word has the `0 × 0` Seifert matrix while `σ₁ σ₁⁻¹` has the matrix `[0]`, because
-the canonical surface of the empty word is disconnected.
+For the Alexander polynomial the hypothesis that level $`i` is already in use is needed. On two
+strands, the empty word has the $`0 \times 0` Seifert matrix while $`\sigma_1 \sigma_1^{-1}` has the
+matrix $`[0]`, because the canonical surface of the empty word is disconnected.
 
 ## Main results
 
-* `TauCeti.BraidWord.exists_seifertMatrix_insert_congr_enlargeRow`: inserting `σᵢ σᵢ⁻¹` on a level
-  in use turns the Seifert matrix into a row enlargement of the old one, up to relabelling and a
-  unimodular congruence.
-* `TauCeti.BraidWord.exists_seifertMatrix_insert_congr_enlargeColumn`: the same for `σᵢ⁻¹ σᵢ`,
-  with a column enlargement.
-* `TauCeti.BraidWord.exists_seifertMatrix_insert_eq_fromBlocks`: inserting an inverse pair on an
-  unused level adds a zero row and column to the Seifert matrix, up to relabelling.
-* `TauCeti.BraidWord.alexander_seifertMatrix_insert`: an insertion on a level in use keeps the
-  Alexander polynomial of the Seifert matrix.
-* `TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_insert`: every insertion keeps the
-  Tristram–Levine signatures of the Seifert matrix.
-* `TauCeti.BraidWord.FreeCancelStep.alexander_seifertMatrix_eq`: a free insertion or deletion step
-  that keeps the set of levels in use keeps the Alexander polynomial.
-* `TauCeti.BraidWord.FreeCancelStep.tristramLevineSignature_seifertMatrix_eq`: every free insertion
-  or deletion step keeps the Tristram–Levine signatures.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_insert_congr_enlargeRow`: inserting
+  $`\sigma_i \sigma_i^{-1}` on a level in use turns the Seifert matrix into a row enlargement of the
+  old one, up to relabelling and a unimodular congruence.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_insert_congr_enlargeColumn`: the same for
+  $`\sigma_i^{-1} \sigma_i`, with a column enlargement.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_insert_eq_fromBlocks`: inserting an inverse pair
+  on an unused level adds a zero row and column to the Seifert matrix, up to relabelling.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_insert`: an insertion on a level in use keeps
+  the Alexander polynomial of the Seifert matrix.
+* {forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_insert`: every insertion keeps
+  the Tristram–Levine signatures of the Seifert matrix.
+* {forward}`TauCeti.BraidWord.FreeCancelStep.alexander_seifertMatrix_eq`: a free insertion or
+  deletion step that keeps the set of levels in use keeps the Alexander polynomial.
+* {forward}`TauCeti.BraidWord.FreeCancelStep.tristramLevineSignature_seifertMatrix_eq`: every free
+  insertion or deletion step keeps the Tristram–Levine signatures.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 6
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 6
   (Seifert matrices) and Chapter 8 (S-equivalence: adding a tube to a Seifert surface enlarges its
   Seifert matrix).
 -/
@@ -76,7 +81,8 @@ variable {n : ℕ}
 
 /-! ### Positions -/
 
-/-- Position `k` of `u ++ v` is position `insShift u.length k` of `u ++ [x, y] ++ v`. -/
+/-- Position {lean}`k` of $`u ++ v` is position $`\operatorname{insShift}(|u|, k)` of
+$`u ++ [x, y] ++ v`. -/
 private def insShift (p k : ℕ) : ℕ := if k < p then k else k + 2
 
 private theorem insShift_of_lt {p k : ℕ} (h : k < p) : insShift p k = k := by
@@ -165,8 +171,8 @@ private theorem insShift_lt_length_insert_iff (k : ℕ) :
 
 /-! ### Loops of the canonical Seifert surface after an insertion -/
 
-/-- A loop of `u ++ v` keeps being a loop after the insertion, with its bands moved, unless it
-runs on level `i` across the insertion point. -/
+/-- A loop of $`u ++ v` keeps being a loop after the insertion, with its bands moved, unless it
+runs on level {lean}`i` across the insertion point. -/
 private theorem isSeifertLoop_insert_insShift_iff (c : ℕ × ℕ) :
     (u ++ (i, ε) :: (i, -ε) :: v).IsSeifertLoop (insShift u.length c.1, insShift u.length c.2) ↔
       (u ++ v).IsSeifertLoop c ∧
@@ -315,17 +321,18 @@ private theorem seifertMatrix_insert_apply_mid {β z : (u ++ (i, ε) :: (i, -ε)
 
 section Crossing
 
-/-! The loop `γ = (t₀, t₁)` of level `i` running across the insertion point is cut by the two new
-bands into the loops `α = (t₀, p)`, `(p, p + 1)` and `δ = (p + 1, t₁)` (positions after the
-insertion). As a class on the new surface, `γ` is their sum, and the entries below say that this
-sum links every moved loop as `γ` did. -/
+/-! The loop $`\gamma = (t_0, t_1)` of level $`i` running across the insertion point is cut by the
+two new bands into the loops $`\alpha = (t_0, p)`, $`(p, p + 1)` and $`\delta = (p + 1, t_1)`
+(positions after the insertion). As a class on the new surface, $`\gamma` is their sum, and the
+entries below say that this sum links every moved loop as $`\gamma` did. -/
 
 variable {γ : (u ++ v).seifertLoops} (hγi : (u ++ v).levelAt γ.val.1 = some (i : ℕ))
   (hγ₁ : γ.val.1 < u.length) (hγ₂ : u.length ≤ γ.val.2)
   {α δ : (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops}
 include hγi hγ₁ hγ₂
 
-/-- The two cut pieces of `γ` other than the middle loop link a moved loop as `γ` did. -/
+/-- The two cut pieces of {lean}`γ` other than the middle loop link a moved loop as {lean}`γ` did.
+-/
 private theorem seifertMatrix_insert_cut_add (hα : α.val = (insShift u.length γ.val.1, u.length))
     (hδ : δ.val = (u.length + 1, insShift u.length γ.val.2)) {d : (u ++ v).seifertLoops}
         (hd : d ≠ γ)
@@ -362,7 +369,8 @@ private theorem seifertMatrix_insert_cut_add (hα : α.val = (insShift u.length 
     simp only [hli, ite_false]
     split_ifs <;> omega
 
-/-- A moved loop links the two cut pieces of `γ` other than the middle loop as it linked `γ`. -/
+/-- A moved loop links the two cut pieces of {lean}`γ` other than the middle loop as it linked
+{lean}`γ`. -/
 private theorem seifertMatrix_insert_add_cut (hα : α.val = (insShift u.length γ.val.1, u.length))
     (hδ : δ.val = (u.length + 1, insShift u.length γ.val.2)) {d : (u ++ v).seifertLoops}
         (hd : d ≠ γ)
@@ -399,7 +407,7 @@ private theorem seifertMatrix_insert_add_cut (hα : α.val = (insShift u.length 
     simp only [hli, ite_false]
     split_ifs <;> omega
 
-/-- The three cut pieces of `γ` together link themselves as `γ` linked itself. -/
+/-- The three cut pieces of {lean}`γ` together link themselves as {lean}`γ` linked itself. -/
 private theorem seifertMatrix_insert_cut_cut (hα : α.val = (insShift u.length γ.val.1, u.length))
     (hδ : δ.val = (u.length + 1, insShift u.length γ.val.2))
     {β : (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops} (hβ : β.val = (u.length, u.length + 1)) :
@@ -436,8 +444,9 @@ end Crossing
 
 /-! ### Matching the loops before and after the insertion -/
 
-/-- Where a loop of `u ++ v` goes after the insertion: a loop of level `i` across the insertion
-point is cut short at the first inserted band, and every other loop just has its bands moved. -/
+/-- Where a loop of $`u ++ v` goes after the insertion: a loop of level {lean}`i` across the
+insertion point is cut short at the first inserted band, and every other loop just has its bands
+moved. -/
 private def insertLoop (c : ℕ × ℕ) : ℕ × ℕ :=
   if (u ++ v).levelAt c.1 = some (i : ℕ) ∧ c.1 < u.length ∧ u.length ≤ c.2 then (c.1, u.length)
   else (insShift u.length c.1, insShift u.length c.2)
@@ -464,7 +473,7 @@ private theorem isSeifertLoop_insertLoop {c : ℕ × ℕ} (hc : (u ++ v).IsSeife
     exact hb k (by omega) hk
   · exact (isSeifertLoop_insert_insShift_iff u v i ε c).2 ⟨hc, h⟩
 
-/-- At most one loop of level `i` runs across the insertion point. -/
+/-- At most one loop of level {lean}`i` runs across the insertion point. -/
 private theorem eq_of_straddle {c d : ℕ × ℕ} (hc : (u ++ v).IsSeifertLoop c)
     (hd : (u ++ v).IsSeifertLoop d)
     (hc' : (u ++ v).levelAt c.1 = some (i : ℕ) ∧ c.1 < u.length ∧ u.length ≤ c.2)
@@ -477,9 +486,9 @@ private theorem eq_of_straddle {c d : ℕ × ℕ} (hc : (u ++ v).IsSeifertLoop c
   · exact hcb d.1 (by omega) h (by rw [hc'.1, hd'.1])
   · exact hdb c.1 (by omega) h (by rw [hc'.1, hd'.1])
 
-/-- The loops of `u ++ v`, followed by the two loops `a` and `(p, p + 1)`, are the loops after the
-insertion, provided `a` is the one loop after the insertion that is not of the form
-`insertLoop c` or `(p, p + 1)`. -/
+/-- The loops of $`u ++ v`, followed by the two loops {lean}`a` and $`(p, p + 1)`, are the loops
+after the insertion, provided {lean}`a` is the one loop after the insertion that is not of the form
+{name}`insertLoop` applied to $`c` or $`(p, p + 1)`. -/
 private theorem bijective_insertLoop {a β : (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops}
     (hβ : β.val = (u.length, u.length + 1))
     (haF : ∀ c, (u ++ v).IsSeifertLoop c → insertLoop u v i c ≠ a.val) (haβ : a ≠ β)
@@ -548,8 +557,8 @@ private theorem seifertMatrix_insert_mid_self {β : (u ++ (i, ε) :: (i, -ε) ::
   rw [seifertMatrix_apply_self, hβ]
   rcases Int.units_eq_one_or ε with rfl | rfl <;> simp
 
-/-- If no loop of level `i` runs across the insertion point, the matched loops already have the
-Seifert matrix of `u ++ v`, and the two new loops meet only each other. -/
+/-- If no loop of level {lean}`i` runs across the insertion point, the matched loops already have
+the Seifert matrix of $`u ++ v`, and the two new loops meet only each other. -/
 private theorem exists_insert_congr_of_not_straddle
     (hno : ∀ c, (u ++ v).IsSeifertLoop c →
       ¬((u ++ v).levelAt c.1 = some (i : ℕ) ∧ c.1 < u.length ∧ u.length ≤ c.2))
@@ -585,10 +594,12 @@ private theorem exists_insert_congr_of_not_straddle
       · simpa using hcol
       · simpa using seifertMatrix_insert_mid_self u v i ε hG1
 
-/-- The row and the column of the new loop `β` in the matrix of `exists_insert_congr_of_straddle`,
-after the change of basis `T` that replaces `α` by `α + δ + β`: each is zero except at the piece `δ`
-of `γ`. The row of `β` has the entry `-ε` at `δ` if `ε = 1` and `0` otherwise; the column of `β` has
-the entry `-ε` at `δ` if `ε = -1` and `0` otherwise. -/
+/-- The row and the column of the new loop $`\beta` in the matrix of
+{forward}`TauCeti.BraidWord.exists_insert_congr_of_straddle`, after the change of basis {lean}`T`
+that replaces $`\alpha` by $`\alpha + \delta + \beta`: each is zero except at the piece $`\delta` of
+{lean}`γ`. The row of $`\beta` has the entry $`-\varepsilon` at $`\delta` if $`\varepsilon = 1` and
+$`0` otherwise; the column of $`\beta` has the entry $`-\varepsilon` at $`\delta` if
+$`\varepsilon = -1` and $`0` otherwise. -/
 private theorem insert_straddle_row_col_inr_one {γ : (u ++ v).seifertLoops}
     (G : (u ++ v).seifertLoops ⊕ Fin 2 ≃ (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops)
     (T : Matrix ((u ++ v).seifertLoops ⊕ Fin 2) ((u ++ v).seifertLoops ⊕ Fin 2) ℤ)
@@ -647,9 +658,9 @@ private theorem insert_straddle_row_col_inr_one {γ : (u ++ v).seifertLoops}
           seifertMatrix_insert_mid_self u v i ε hG1]
         simp
 
-/-- If the loop `γ` of level `i` runs across the insertion point, replacing its cut-short image
-`α` by `α + δ + β`, the sum of its three pieces, gives back the Seifert matrix of `u ++ v`, and the
-two new loops `δ` and `β` meet only each other. -/
+/-- If the loop {lean}`γ` of level {lean}`i` runs across the insertion point, replacing its
+cut-short image $`\alpha` by $`\alpha + \delta + \beta`, the sum of its three pieces, gives back the
+Seifert matrix of $`u ++ v`, and the two new loops $`\delta` and $`\beta` meet only each other. -/
 private theorem exists_insert_congr_of_straddle {γ : (u ++ v).seifertLoops}
     (hγ : (u ++ v).levelAt γ.val.1 = some (i : ℕ) ∧ γ.val.1 < u.length ∧ u.length ≤ γ.val.2)
     (G : (u ++ v).seifertLoops ⊕ Fin 2 ≃ (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops)
@@ -706,9 +717,11 @@ private theorem exists_insert_congr_of_straddle {γ : (u ++ v).seifertLoops}
   · exact (insert_straddle_row_col_inr_one u v i ε G _ rfl hα hG0 hG1 hαβ hδβ hmid).1
   · exact (insert_straddle_row_col_inr_one u v i ε G _ rfl hα hG0 hG1 hαβ hδβ hmid).2
 
-/-- The outcome of the comparison for one insertion: after matching the loops by `G` and changing
-basis by `T`, the matrix restricts to the Seifert matrix of `u ++ v` and the new loop `inr 1`
-pairs only with `inr 0`, by a unit `s`, on the side fixed by the sign `ε`. -/
+/-- The outcome of the comparison for one insertion: after matching the loops by $`G` and changing
+basis by $`T`, the matrix restricts to the Seifert matrix of $`u ++ v` and the new loop
+{lean}`(Sum.inr 1 : (u ++ v).seifertLoops ⊕ Fin 2)` pairs only with
+{lean}`(Sum.inr 0 : (u ++ v).seifertLoops ⊕ Fin 2)`, by a unit $`s`, on the side fixed by the sign
+{lean}`ε`. -/
 private def InsertCongruence : Prop :=
   ∃ (G : (u ++ v).seifertLoops ⊕ Fin 2 ≃ (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops)
     (T : Matrix ((u ++ v).seifertLoops ⊕ Fin 2) ((u ++ v).seifertLoops ⊕ Fin 2) ℤ) (s : ℤˣ),
@@ -720,7 +733,7 @@ private def InsertCongruence : Prop :=
     (T * (u ++ (i, ε) :: (i, -ε) :: v).seifertMatrix.submatrix G G * Tᵀ).col (.inr 1) =
       Pi.single (.inr 0) (if (ε : ℤ) = 1 then 0 else (s : ℤ))
 
-/-- A loop of level `i` across the insertion point. -/
+/-- A loop of level {lean}`i` across the insertion point. -/
 private theorem insertCongruence_of_straddle {γ : ℕ × ℕ} (hγ : (u ++ v).IsSeifertLoop γ)
     (hγs : (u ++ v).levelAt γ.1 = some (i : ℕ) ∧ γ.1 < u.length ∧ u.length ≤ γ.2) :
     InsertCongruence u v i ε := by
@@ -749,7 +762,8 @@ private theorem insertCongruence_of_straddle {γ : ℕ × ℕ} (hγ : (u ++ v).I
   · obtain ⟨hc, hcs⟩ := (isSeifertLoop_insert_insShift_iff u v i ε c).1 hz
     exact absurd (insertLoop_of_not u v i hcs) (hzF c hc)
 
-/-- No loop of level `i` across the insertion point, but a letter of level `i` after it. -/
+/-- No loop of level {lean}`i` across the insertion point, but a letter of level {lean}`i` after it.
+-/
 private theorem insertCongruence_of_right
     (hno : ∀ c, (u ++ v).IsSeifertLoop c →
       ¬((u ++ v).levelAt c.1 = some (i : ℕ) ∧ c.1 < u.length ∧ u.length ≤ c.2))
@@ -793,7 +807,7 @@ private theorem insertCongruence_of_right
   · obtain ⟨hc, hcs⟩ := (isSeifertLoop_insert_insShift_iff u v i ε c).1 hz
     exact absurd (insertLoop_of_not u v i hcs) (hzF c hc)
 
-/-- Every letter of level `i` lies before the insertion point. -/
+/-- Every letter of level {lean}`i` lies before the insertion point. -/
 private theorem insertCongruence_of_left
     (hno : ∀ c, (u ++ v).IsSeifertLoop c →
       ¬((u ++ v).levelAt c.1 = some (i : ℕ) ∧ c.1 < u.length ∧ u.length ≤ c.2))
@@ -860,10 +874,10 @@ end Assemble
 
 /-! ### Inserting on an unused level
 
-If no letter of `u ++ v` lies on level `i`, the discs `Dᵢ` and `Dᵢ₊₁` lie on different components
-of the canonical surface, and the two inserted bands join these components. The only new loop is
-`β = (p, p + 1)` through the two new bands; it meets no other loop, and its two bands have opposite
-twists, so the Seifert matrix gains one zero row and column. -/
+If no letter of $`u ++ v` lies on level $`i`, the discs $`D_i` and $`D_{i+1}` lie on different
+components of the canonical surface, and the two inserted bands join these components. The only new
+loop is $`\beta = (p, p + 1)` through the two new bands; it meets no other loop, and its two bands
+have opposite twists, so the Seifert matrix gains one zero row and column. -/
 
 section Unused
 
@@ -874,7 +888,7 @@ private theorem levelAt_ne_of_not_exists (h : ¬∃ x ∈ u ++ v, x.1 = i) (k : 
   let ⟨hlt, hk⟩ := (levelAt_eq_some_iff _).1 hk
   h ⟨_, List.getElem_mem hlt, Fin.ext hk⟩
 
-/-- The loops after inserting on an unused level: the moved loops of `u ++ v` and the loop
+/-- The loops after inserting on an unused level: the moved loops of $`u ++ v` and the loop
 between the two inserted bands. -/
 private def unusedInsertLoop (h : ¬∃ x ∈ u ++ v, x.1 = i) :
     (u ++ v).seifertLoops ⊕ Unit → (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops
@@ -902,10 +916,10 @@ private theorem bijective_unusedInsertLoop (h : ¬∃ x ∈ u ++ v, x.1 = i) :
     exact ⟨.inl ⟨c, (mem_seifertLoops _).2 ((isSeifertLoop_insert_insShift_iff u v i ε c).1 hz).1⟩,
       Subtype.ext hz'.symm⟩
 
-/-- **Inserting an inverse pair on an unused level adds a zero row and column.** If no letter of
-`u ++ v` lies on level `i`, inserting `σᵢ^ε σᵢ^(-ε)` changes the Seifert matrix of the closure,
-after relabelling the loops by `ι`, into the block sum of the Seifert matrix of `u ++ v` with the
-`1 × 1` zero matrix. -/
+/-- *Inserting an inverse pair on an unused level adds a zero row and column.* If no letter of
+$`u ++ v` lies on level {lean}`i`, inserting $`\sigma_i^{\varepsilon} \sigma_i^{-\varepsilon}`
+changes the Seifert matrix of the closure, after relabelling the loops by $`\iota`, into the block
+sum of the Seifert matrix of $`u ++ v` with the $`1 \times 1` zero matrix. -/
 theorem exists_seifertMatrix_insert_eq_fromBlocks (h : ¬∃ x ∈ u ++ v, x.1 = i) :
     ∃ ι : (u ++ v).seifertLoops ⊕ Unit ≃ (u ++ (i, ε) :: (i, -ε) :: v).seifertLoops,
       (u ++ (i, ε) :: (i, -ε) :: v).seifertMatrix.submatrix ι ι =
@@ -941,10 +955,11 @@ theorem card_seifertLoops_insert (ε : ℤˣ) (h : ∃ x ∈ u ++ v, x.1 = i) :
   obtain ⟨e, _⟩ := insertCongruence u v i ε h
   simpa using (Fintype.card_congr e).symm
 
-/-- **Inserting `σᵢ σᵢ⁻¹` enlarges the Seifert matrix by a row.** If the level `i` already carries
-a letter of `u ++ v`, inserting the inverse pair `σᵢ σᵢ⁻¹` changes the Seifert matrix of the
-closure, after relabelling the loops by `ι` and a unimodular change of basis `P`, into a row
-enlargement of the Seifert matrix of `u ++ v`. -/
+/-- *Inserting $`\sigma_i \sigma_i^{-1}` enlarges the Seifert matrix by a row.* If the level
+{lean}`i` already carries a letter of $`u ++ v`, inserting the inverse pair
+$`\sigma_i \sigma_i^{-1}` changes the Seifert matrix of the closure, after relabelling the loops by
+$`\iota` and a unimodular change of basis $`P`, into a row enlargement of the Seifert matrix of
+$`u ++ v`. -/
 theorem exists_seifertMatrix_insert_congr_enlargeRow (h : ∃ x ∈ u ++ v, x.1 = i) :
     ∃ (ι : (u ++ v).seifertLoops ⊕ Fin 2 ≃ (u ++ (i, 1) :: (i, -1) :: v).seifertLoops)
       (P : Matrix ((u ++ v).seifertLoops ⊕ Fin 2) ((u ++ v).seifertLoops ⊕ Fin 2) ℤ)
@@ -959,10 +974,11 @@ theorem exists_seifertMatrix_insert_congr_enlargeRow (h : ∃ x ∈ u ++ v, x.1 
   rw [← h₁, ← hQW, transpose_mul]
   simp only [Matrix.mul_assoc]
 
-/-- **Inserting `σᵢ⁻¹ σᵢ` enlarges the Seifert matrix by a column.** If the level `i` already
-carries a letter of `u ++ v`, inserting the inverse pair `σᵢ⁻¹ σᵢ` changes the Seifert matrix of the
-closure, after relabelling the loops by `ι` and a unimodular change of basis `P`, into a column
-enlargement of the Seifert matrix of `u ++ v`. -/
+/-- *Inserting $`\sigma_i^{-1} \sigma_i` enlarges the Seifert matrix by a column.* If the level
+{lean}`i` already carries a letter of $`u ++ v`, inserting the inverse pair
+$`\sigma_i^{-1} \sigma_i` changes the Seifert matrix of the closure, after relabelling the loops by
+$`\iota` and a unimodular change of basis $`P`, into a column enlargement of the Seifert matrix of
+$`u ++ v`. -/
 theorem exists_seifertMatrix_insert_congr_enlargeColumn (h : ∃ x ∈ u ++ v, x.1 = i) :
     ∃ (ι : (u ++ v).seifertLoops ⊕ Fin 2 ≃ (u ++ (i, -1) :: (i, 1) :: v).seifertLoops)
       (P : Matrix ((u ++ v).seifertLoops ⊕ Fin 2) ((u ++ v).seifertLoops ⊕ Fin 2) ℤ)
@@ -995,8 +1011,8 @@ theorem alexander_seifertMatrix_insert (ε : ℤˣ) (h : ∃ x ∈ u ++ v, x.1 =
       alexander_congruence_of_det_sq_eq_one _ (Int.isUnit_sq hP),
       Matrix.alexander_submatrix_equiv_self]
 
-/-- **Inserting an inverse pair of letters keeps the Tristram–Levine signatures of the Seifert
-matrix.** On a level already in use the matrix changes by an elementary enlargement, and on an
+/-- *Inserting an inverse pair of letters keeps the Tristram–Levine signatures of the Seifert
+matrix.* On a level already in use the matrix changes by an elementary enlargement, and on an
 unused level by a zero row and column; neither changes the signatures. -/
 theorem tristramLevineSignature_seifertMatrix_insert (ε : ℤˣ) (ω : ℂ) :
     tristramLevineSignature ((u ++ (i, ε) :: (i, -ε) :: v).seifertMatrix.map ((↑) : ℤ → ℝ)) ω =

@@ -9,68 +9,78 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.MeasureTheory.OuterMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distribution schemes and perfectly private secret sharing
 
-A *distribution scheme* for a type `P` of parties and a type `S` of secrets draws a random string
-`r` from a probability law on a finite type, and hands each party `i` a share `share s r i` in a
-finite type `Share i`, computed from the secret `s` and the random string. The scheme is *correct*
-on a finite set `B` of parties when some map recovers the secret from the shares of `B` with
-probability one, whatever the secret; it is *perfectly private* on a finite set `T` when every
-vector of shares of `T` has the same probability for every two secrets. It *realizes* a family
-`𝒜` of finite sets of parties when it is correct on every member of `𝒜` and perfectly private on
-every finite set outside `𝒜`. No probability law on the secrets is assumed.
+A _distribution scheme_ for a type $`P` of parties and a type $`S` of secrets draws a random string
+$`r` from a probability law on a finite type, and hands each party $`i` a share
+{forward_lean (ns := TauCeti.DistributionScheme.IsCorrectOn)}`share s r i` in a finite type
+{forward_lean (ns := TauCeti.DistributionScheme.IsCorrectOn)}`Share i`, computed from the secret
+$`s` and the random string. The scheme is _correct_ on a finite set $`B` of parties when some map
+recovers the secret from the shares of $`B` with probability one, whatever the secret; it is
+_perfectly private_ on a finite set $`T` when every vector of shares of $`T` has the same
+probability for every two secrets. It _realizes_ a family $`\mathcal{A}` of finite sets of parties
+when it is correct on every member of $`\mathcal{A}` and perfectly private on every finite set
+outside $`\mathcal{A}`. No probability law on the secrets is assumed.
 
 Which families can be realized, and by which schemes, is the subject of perfectly private secret
 sharing; the first constraint is proved here: with at least two secrets, a realized family is
-closed under supersets and does not contain `∅`.
+closed under supersets and does not contain $`\emptyset`.
 
 ## Main definitions
 
-* `TauCeti.DistributionScheme P S`: a distribution scheme for parties `P` and secrets `S`.
-* `TauCeti.DistributionScheme.sharesOn D B s r`: the shares held by the parties of `B`.
-* `TauCeti.DistributionScheme.IsCorrectOn D B`: the shares of `B` determine the secret almost
-  surely.
-* `TauCeti.DistributionScheme.IsPrivateOn D T`: the law of the shares of `T` does not depend on
-  the secret.
-* `TauCeti.DistributionScheme.Realizes D 𝒜`: correctness on `𝒜` and privacy off `𝒜`.
-* `TauCeti.DistributionScheme.mapSecret D e`: the scheme `D` with its secrets relabelled along a
-  bijection `e`.
-* `TauCeti.DistributionScheme.single i`: the scheme giving the secret to party `i` and `0` to
-  every other party.
+* {forward_lean}`TauCeti.DistributionScheme P S`: a distribution scheme for parties $`P` and secrets
+  $`S`.
+* {forward_lean}`TauCeti.DistributionScheme.sharesOn D B s r`: the shares held by the parties of
+  $`B`.
+* {forward_lean}`TauCeti.DistributionScheme.IsCorrectOn D B`: the shares of $`B` determine the
+  secret almost surely.
+* {forward_lean}`TauCeti.DistributionScheme.IsPrivateOn D T`: the law of the shares of $`T` does not
+  depend on the secret.
+* {forward_lean}`TauCeti.DistributionScheme.Realizes D 𝒜`: correctness on $`\mathcal{A}` and privacy
+  off $`\mathcal{A}`.
+* {forward_lean}`TauCeti.DistributionScheme.mapSecret D e`: the scheme $`D` with its secrets
+  relabelled along a bijection $`e`.
+* {forward}`TauCeti.DistributionScheme.single` $`i`: the scheme giving the secret to party $`i` and
+  $`0` to every other party.
 
 ## Main results
 
-* `TauCeti.DistributionScheme.isCorrectOn_iff_forall_sharesOn_eq`: correctness on `B` says that
-  the shares of `B` at random strings of positive probability determine the secret.
-* `TauCeti.DistributionScheme.isPrivateOn_iff_forall_set`: privacy on `T` says that the
-  probability that the shares of `T` lie in any set does not depend on the secret.
-* `TauCeti.DistributionScheme.IsCorrectOn.mono`, `TauCeti.DistributionScheme.IsPrivateOn.mono`:
-  correctness passes to larger sets, privacy to smaller ones.
-* `TauCeti.DistributionScheme.isPrivateOn_of_measurePreserving`: a scheme is private on `T` when
-  law-preserving bijections of the random strings carry the shares of `T` for any secret to
-  those for any other.
-* `TauCeti.DistributionScheme.subsingleton_of_isCorrectOn_of_isPrivateOn`: a set on which a
+* {forward}`TauCeti.DistributionScheme.isCorrectOn_iff_forall_sharesOn_eq`: correctness on $`B` says
+  that the shares of $`B` at random strings of positive probability determine the secret.
+* {forward}`TauCeti.DistributionScheme.isPrivateOn_iff_forall_set`: privacy on $`T` says that the
+  probability that the shares of $`T` lie in any set does not depend on the secret.
+* {forward}`TauCeti.DistributionScheme.IsCorrectOn.mono`,
+  {forward}`TauCeti.DistributionScheme.IsPrivateOn.mono`: correctness passes to larger sets, privacy
+  to smaller ones.
+* {forward}`TauCeti.DistributionScheme.isPrivateOn_of_measurePreserving`: a scheme is private on
+  $`T` when law-preserving bijections of the random strings carry the shares of $`T` for any secret
+  to those for any other.
+* {forward}`TauCeti.DistributionScheme.subsingleton_of_isCorrectOn_of_isPrivateOn`: a set on which a
   scheme is both correct and private exists only when there is at most one secret.
-* `TauCeti.DistributionScheme.Realizes.isUpperSet`,
-  `TauCeti.DistributionScheme.Realizes.empty_notMem`: with at least two secrets, a realized
-  family is closed under supersets and does not contain `∅`.
-* `TauCeti.DistributionScheme.card_le_card_share_of_isCorrectOn_of_isPrivateOn`,
-  `TauCeti.DistributionScheme.Realizes.card_le_card_share`: the share-size bound. If a scheme is
-  correct on `insert j T` and private on `T`, in particular if a realized family contains `B` but
-  not `B.erase j`, party `j` has at least as many possible shares as there are secrets.
-* `TauCeti.DistributionScheme.realizes_mapSecret_iff`: relabelling the secrets along a bijection
-  does not change the realized families.
-* `TauCeti.DistributionScheme.realizes_single`: the scheme `single i` realizes the family of sets
-  containing `i`.
-* `TauCeti.DistributionScheme.isPrivateOn_iff_indepFun`: for a secret drawn from a law giving
-  every secret positive probability, independently of the random string, privacy on `T` is the
-  independence of the secret and the shares of `T`.
+* {forward}`TauCeti.DistributionScheme.Realizes.isUpperSet`,
+  {forward}`TauCeti.DistributionScheme.Realizes.empty_notMem`: with at least two secrets, a realized
+  family is closed under supersets and does not contain $`\emptyset`.
+* {forward}`TauCeti.DistributionScheme.card_le_card_share_of_isCorrectOn_of_isPrivateOn`,
+  {forward}`TauCeti.DistributionScheme.Realizes.card_le_card_share`: the share-size bound. If a
+  scheme is correct on $`T \cup \{j\}` and private on $`T`, in particular if a realized family
+  contains $`B` but not $`B \setminus \{j\}`, party $`j` has at least as many possible shares as
+  there are secrets.
+* {forward}`TauCeti.DistributionScheme.realizes_mapSecret_iff`: relabelling the secrets along a
+  bijection does not change the realized families.
+* {forward}`TauCeti.DistributionScheme.realizes_single`: the scheme
+  {name}`TauCeti.DistributionScheme.single` $`i` realizes the family of sets containing $`i`.
+* {forward}`TauCeti.DistributionScheme.isPrivateOn_iff_indepFun`: for a secret drawn from a law
+  giving every secret positive probability, independently of the random string, privacy on $`T` is
+  the independence of the secret and the shares of $`T`.
 
 ## References
 
-* A. Beimel, *Secret-sharing schemes: a survey*, Coding and Cryptology (IWCC 2011), LNCS 6639;
+* A. Beimel, _Secret-sharing schemes: a survey_, Coding and Cryptology (IWCC 2011), LNCS 6639;
   numbering of the author's copy: Definitions 1 and 2 (a distribution scheme, correctness,
   perfect privacy), Claim 1 (privacy as independence) and Lemma 2 (the share-size bound).
 -/
@@ -81,9 +91,12 @@ public section
 
 namespace TauCeti
 
-/-- A distribution scheme for parties `P` and secrets `S`: a finite type `Rand` of random strings
-with a probability law `law`, a finite share type `Share i` for each party `i`, and the map
-`share` sending a secret and a random string to the shares of all parties. -/
+/-- A distribution scheme for parties {lean}`P` and secrets {lean}`S`: a finite type
+{forward (full := TauCeti.DistributionScheme.Rand)}`Rand` of random strings with a probability law
+{forward (full := TauCeti.DistributionScheme.law)}`law`, a finite share type
+{forward_lean (ns := TauCeti.DistributionScheme.IsCorrectOn)}`Share i` for each party $`i`, and the
+map {forward (full := TauCeti.DistributionScheme.share)}`share` sending a secret and a random string
+to the shares of all parties. -/
 structure DistributionScheme (P : Type*) (S : Type*) where
   /-- The random strings. -/
   Rand : Type*
@@ -107,8 +120,8 @@ namespace DistributionScheme
 
 variable {P S S' : Type*} {D : DistributionScheme P S} {B C T : Finset P}
 
-/-- The shares held by the parties of a finite set `B`, for the secret `s` and the random
-string `r`. -/
+/-- The shares held by the parties of a finite set {lean}`B`, for the secret {lean}`s` and the
+random string {lean}`r`. -/
 def sharesOn (D : DistributionScheme P S) (B : Finset P) (s : S) (r : D.Rand) :
     (i : B) → D.Share i :=
   fun i => D.share s r i
@@ -118,35 +131,35 @@ theorem sharesOn_apply (B : Finset P) (s : S) (r : D.Rand) (i : B) :
     D.sharesOn B s r i = D.share s r i :=
   (rfl)
 
-/-- The scheme is *correct* on `B` when some map recovers the secret from the shares of `B` with
-probability one, for every secret. -/
+/-- The scheme is _correct_ on {lean}`B` when some map recovers the secret from the shares of
+{lean}`B` with probability one, for every secret. -/
 def IsCorrectOn (D : DistributionScheme P S) (B : Finset P) : Prop :=
   ∃ recon : ((i : B) → D.Share i) → S, ∀ s, ∀ᵐ r ∂D.law, recon (D.sharesOn B s r) = s
 
-/-- The scheme is *perfectly private* on `T` when every vector of shares of `T` has the same
-probability for every two secrets. -/
+/-- The scheme is _perfectly private_ on {lean}`T` when every vector of shares of {lean}`T` has the
+same probability for every two secrets. -/
 def IsPrivateOn (D : DistributionScheme P S) (T : Finset P) : Prop :=
   ∀ s₁ s₂ (v : (i : T) → D.Share i),
     D.law {r | D.sharesOn T s₁ r = v} = D.law {r | D.sharesOn T s₂ r = v}
 
-/-- The scheme *realizes* the family `𝒜` of finite sets of parties when it is correct on every
-member of `𝒜` and perfectly private on every finite set of parties outside `𝒜`. -/
+/-- The scheme _realizes_ the family {lean}`𝒜` of finite sets of parties when it is correct on every
+member of {lean}`𝒜` and perfectly private on every finite set of parties outside {lean}`𝒜`. -/
 def Realizes (D : DistributionScheme P S) (𝒜 : Set (Finset P)) : Prop :=
   (∀ B ∈ 𝒜, D.IsCorrectOn B) ∧ ∀ T ∉ 𝒜, D.IsPrivateOn T
 
-/-- Unfolding lemma for `IsCorrectOn`. -/
+/-- Unfolding lemma for {name}`IsCorrectOn`. -/
 theorem isCorrectOn_iff :
     D.IsCorrectOn B ↔
       ∃ recon : ((i : B) → D.Share i) → S, ∀ s, ∀ᵐ r ∂D.law, recon (D.sharesOn B s r) = s :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsPrivateOn`. -/
+/-- Unfolding lemma for {name}`IsPrivateOn`. -/
 theorem isPrivateOn_iff :
     D.IsPrivateOn T ↔ ∀ s₁ s₂ (v : (i : T) → D.Share i),
       D.law {r | D.sharesOn T s₁ r = v} = D.law {r | D.sharesOn T s₂ r = v} :=
   Iff.rfl
 
-/-- Unfolding lemma for `Realizes`. -/
+/-- Unfolding lemma for {name}`Realizes`. -/
 theorem realizes_iff {𝒜 : Set (Finset P)} :
     D.Realizes 𝒜 ↔ (∀ B ∈ 𝒜, D.IsCorrectOn B) ∧ ∀ T ∉ 𝒜, D.IsPrivateOn T :=
   Iff.rfl
@@ -169,8 +182,8 @@ theorem IsCorrectOn.eq_of_sharesOn_eq (hB : D.IsCorrectOn B) {s₁ s₂ : S} {r�
   obtain ⟨recon, hrecon⟩ := hB
   rw [← ae_iff_of_countable.1 (hrecon s₁) r₁ hr₁, ← ae_iff_of_countable.1 (hrecon s₂) r₂ hr₂, h]
 
-/-- Correctness on `B` says that the shares of `B` at random strings of positive probability
-determine the secret. -/
+/-- Correctness on {lean}`B` says that the shares of {lean}`B` at random strings of positive
+probability determine the secret. -/
 theorem isCorrectOn_iff_forall_sharesOn_eq [Nonempty S] :
     D.IsCorrectOn B ↔ ∀ s₁ s₂ (r₁ r₂ : D.Rand), D.law {r₁} ≠ 0 → D.law {r₂} ≠ 0 →
       D.sharesOn B s₁ r₁ = D.sharesOn B s₂ r₂ → s₁ = s₂ := by
@@ -195,8 +208,8 @@ theorem IsCorrectOn.mono (hB : D.IsCorrectOn B) (hBC : B ⊆ C) : D.IsCorrectOn 
 
 /-! ### Privacy -/
 
-/-- Privacy on `T` says that the probability that the shares of `T` lie in a set `A` does not
-depend on the secret. -/
+/-- Privacy on {lean}`T` says that the probability that the shares of {lean}`T` lie in a set $`A`
+does not depend on the secret. -/
 theorem isPrivateOn_iff_forall_set :
     D.IsPrivateOn T ↔ ∀ s₁ s₂ (A : Set ((i : T) → D.Share i)),
       D.law {r | D.sharesOn T s₁ r ∈ A} = D.law {r | D.sharesOn T s₂ r ∈ A} := by
@@ -225,9 +238,9 @@ theorem isPrivateOn_empty : D.IsPrivateOn ∅ := by
     funext fun i => absurd i.property (Finset.notMem_empty _)
   simp [h]
 
-/-- A scheme is perfectly private on `T` when, for every two secrets `s₁` and `s₂`, some bijection
-of the random strings preserving their law carries the shares of `T` for `s₁` to those for
-`s₂`. -/
+/-- A scheme is perfectly private on {lean}`T` when, for every two secrets {lean}`s₁` and
+{lean}`s₂`, some bijection of the random strings preserving their law carries the shares of
+{lean}`T` for {lean}`s₁` to those for {lean}`s₂`. -/
 theorem isPrivateOn_of_measurePreserving
     (h : ∀ s₁ s₂, ∃ e : D.Rand ≃ D.Rand, MeasurePreserving e D.law D.law ∧
       ∀ r, D.sharesOn T s₂ (e r) = D.sharesOn T s₁ r) :
@@ -280,8 +293,8 @@ theorem Realizes.empty_notMem [Nontrivial S] {𝒜 : Set (Finset P)} (hD : D.Rea
 
 /-! ### The share-size bound -/
 
-/-- If a scheme is correct on `insert j T` and perfectly private on `T`, the share type of party
-`j` has at least as many elements as the set of secrets. -/
+/-- If a scheme is correct on {lean}`insert j T` and perfectly private on {lean}`T`, the share type
+of party {lean}`j` has at least as many elements as the set of secrets. -/
 theorem card_le_card_share_of_isCorrectOn_of_isPrivateOn [DecidableEq P] {j : P}
     (hc : D.IsCorrectOn (insert j T)) (hp : D.IsPrivateOn T) :
     Nat.card S ≤ Nat.card (D.Share j) := by
@@ -298,8 +311,9 @@ theorem card_le_card_share_of_isCorrectOn_of_isPrivateOn [DecidableEq P] {j : P}
   · simpa using h
   · simpa using congrFun ((hrT s₁).trans (hrT s₂).symm) ⟨i, hiT⟩
 
-/-- **The share-size bound.** If a scheme realizes `𝒜`, `B ∈ 𝒜` and `B.erase j ∉ 𝒜`, then the
-share type of party `j` has at least as many elements as the set of secrets. -/
+/-- *The share-size bound.* If a scheme realizes {lean}`𝒜`, $`B \in \mathcal{A}` and
+{lean}`B.erase j ∉ 𝒜`, then the share type of party {lean}`j` has at least as many elements as the
+set of secrets. -/
 theorem Realizes.card_le_card_share [DecidableEq P] {𝒜 : Set (Finset P)} (hD : D.Realizes 𝒜)
     {j : P} (hB : B ∈ 𝒜) (hB' : B.erase j ∉ 𝒜) : Nat.card S ≤ Nat.card (D.Share j) :=
   card_le_card_share_of_isCorrectOn_of_isPrivateOn
@@ -307,9 +321,10 @@ theorem Realizes.card_le_card_share [DecidableEq P] {𝒜 : Set (Finset P)} (hD 
 
 /-! ### Relabelling the secrets -/
 
-/-- The scheme `D` with its secrets relabelled along a bijection `e : S ≃ S'`: the secret `s'`
-is shared as `D` shares `e.symm s'`. It is an abbreviation, so that the random strings, their law
-and the share types of the relabelled scheme are reducibly those of `D`. -/
+/-- The scheme {lean}`D` with its secrets relabelled along a bijection $`e : S \simeq S'`: the
+secret $`s'` is shared as {lean}`D` shares {lean}`e.symm` applied to $`s'`. It is an abbreviation,
+so that the random strings, their law and the share types of the relabelled scheme are reducibly
+those of {lean}`D`. -/
 abbrev mapSecret (D : DistributionScheme P S) (e : S ≃ S') : DistributionScheme P S' where
   Rand := D.Rand
   law := D.law
@@ -352,8 +367,8 @@ section Single
 
 variable [DecidableEq P] [Zero S] [Finite S]
 
-/-- The scheme giving the secret to party `i` and the share `0` to every other party, with no
-randomness. It is an abbreviation, so that its share types are reducibly `S`. -/
+/-- The scheme giving the secret to party {lean}`i` and the share $`0` to every other party, with no
+randomness. It is an abbreviation, so that its share types are reducibly {lean}`S`. -/
 noncomputable abbrev single (i : P) : DistributionScheme P S where
   Rand := Unit
   law := Measure.dirac ()
@@ -364,7 +379,8 @@ noncomputable abbrev single (i : P) : DistributionScheme P S where
 theorem single_share (i : P) (s : S) (r : Unit) : (single i).share s r = Pi.single i s :=
   (rfl)
 
-/-- The scheme `single i` realizes the family of sets of parties containing `i`. -/
+/-- The scheme {name}`TauCeti.DistributionScheme.single` $`i` realizes the family of sets of parties
+containing {lean}`i`. -/
 theorem realizes_single (i : P) : (single (S := S) i).Realizes {B | i ∈ B} := by
   refine ⟨fun B hB => ⟨fun v => v ⟨i, hB⟩, fun s => .of_forall fun r => by simp⟩,
     fun T hT s₁ s₂ v => ?_⟩
@@ -382,9 +398,9 @@ section Independence
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [MeasurableSpace S]
   [MeasurableSingletonClass S] {Sv : Ω → S} {Rv : Ω → D.Rand}
 
-/-- For a random string independent of the secret, the probability that the secret is `s` and
-the shares of `T` are `v` is that of the secret being `s` times that of the shares of `s` being
-`v`. -/
+/-- For a random string independent of the secret, the probability that the secret is {lean}`s` and
+the shares of {lean}`T` are {lean}`v` is that of the secret being {lean}`s` times that of the shares
+of {lean}`s` being {lean}`v`. -/
 private theorem measure_preimage_singleton_inter_sharesOn (hRv : HasLaw Rv D.law μ)
     (hind : IndepFun Sv Rv μ) (T : Finset P) (s : S) (v : (i : T) → D.Share i) :
     μ (Sv ⁻¹' {s} ∩ {ω | D.sharesOn T (Sv ω) (Rv ω) = v}) =
@@ -398,9 +414,9 @@ private theorem measure_preimage_singleton_inter_sharesOn (hRv : HasLaw Rv D.law
     (Set.toFinite _).measurableSet, ← hRv.map_eq,
     Measure.map_apply₀ hRv.aemeasurable (Set.toFinite _).measurableSet.nullMeasurableSet]
 
-/-- If the secret is independent of the random string, privacy on `T` makes the probability that
-the shares of `T` are `v` equal to the probability that the shares of any fixed secret `s`
-are `v`. -/
+/-- If the secret is independent of the random string, privacy on {lean}`T` makes the probability
+that the shares of {lean}`T` are {lean}`v` equal to the probability that the shares of any fixed
+secret {lean}`s` are {lean}`v`. -/
 private theorem IsPrivateOn.measure_sharesOn_eq [Countable S] (hT : D.IsPrivateOn T)
     (hSv : Measurable Sv) (hRv : HasLaw Rv D.law μ) (hind : IndepFun Sv Rv μ) (s : S)
     (v : (i : T) → D.Share i) :
@@ -418,7 +434,7 @@ private theorem IsPrivateOn.measure_sharesOn_eq [Countable S] (hT : D.IsPrivateO
 
 variable [∀ i, MeasurableSpace (D.Share i)] [∀ i, MeasurableSingletonClass (D.Share i)]
 
-/-- The joint law of the secret and the shares of `T`, at a point, is the probability that the
+/-- The joint law of the secret and the shares of {lean}`T`, at a point, is the probability that the
 secret and the shares take these values. -/
 private theorem map_prodMk_sharesOn_singleton (hX : AEMeasurable
       (fun ω => D.sharesOn T (Sv ω) (Rv ω)) μ) (hSv : Measurable Sv) (s : S)
@@ -429,8 +445,8 @@ private theorem map_prodMk_sharesOn_singleton (hX : AEMeasurable
     ← Set.singleton_prod_singleton, Set.mk_preimage_prod]
   simp only [Set.preimage, Set.mem_singleton_iff]
 
-/-- The product of the laws of the secret and of the shares of `T`, at a point, is the product of
-the probabilities that the secret and the shares take these values. -/
+/-- The product of the laws of the secret and of the shares of {lean}`T`, at a point, is the product
+of the probabilities that the secret and the shares take these values. -/
 private theorem prod_map_sharesOn_singleton (hX : AEMeasurable
       (fun ω => D.sharesOn T (Sv ω) (Rv ω)) μ) (hSv : Measurable Sv) (s : S)
     (v : (i : T) → D.Share i) :
@@ -441,8 +457,8 @@ private theorem prod_map_sharesOn_singleton (hX : AEMeasurable
     Measure.map_apply₀ hX (measurableSet_singleton _).nullMeasurableSet]
   simp only [Set.preimage, Set.mem_singleton_iff]
 
-/-- If the secret is independent of the random string, privacy on `T` makes the secret
-independent of the shares of `T`. -/
+/-- If the secret is independent of the random string, privacy on {lean}`T` makes the secret
+independent of the shares of {lean}`T`. -/
 theorem IsPrivateOn.indepFun [Countable S] (hT : D.IsPrivateOn T) (hSv : Measurable Sv)
     (hRv : HasLaw Rv D.law μ) (hind : IndepFun Sv Rv μ) :
     IndepFun Sv (fun ω => D.sharesOn T (Sv ω) (Rv ω)) μ := by
@@ -456,7 +472,8 @@ theorem IsPrivateOn.indepFun [Countable S] (hT : D.IsPrivateOn T) (hSv : Measura
     measure_preimage_singleton_inter_sharesOn hRv hind, hT.measure_sharesOn_eq hSv hRv hind s]
 
 /-- If the secret is independent of the random string and takes every value with positive
-probability, independence of the secret and the shares of `T` makes the scheme private on `T`. -/
+probability, independence of the secret and the shares of {lean}`T` makes the scheme private on
+{lean}`T`. -/
 theorem isPrivateOn_of_indepFun (hRv : HasLaw Rv D.law μ) (hind : IndepFun Sv Rv μ)
     (hpos : ∀ s, μ (Sv ⁻¹' {s}) ≠ 0) (h : IndepFun Sv (fun ω => D.sharesOn T (Sv ω) (Rv ω)) μ) :
     D.IsPrivateOn T := by
@@ -470,9 +487,9 @@ theorem isPrivateOn_of_indepFun (hRv : HasLaw Rv D.law μ) (hind : IndepFun Sv R
     exact (ENNReal.mul_right_inj (hpos s) (measure_ne_top μ _)).1 h₁
   exact fun s₁ s₂ v => (key s₁ v).trans (key s₂ v).symm
 
-/-- **Privacy as independence.** Let the secret be independent of the random string and take
-every value with positive probability. Then the scheme is private on `T` exactly when the secret
-is independent of the shares of `T`. -/
+/-- *Privacy as independence.* Let the secret be independent of the random string and take every
+value with positive probability. Then the scheme is private on {lean}`T` exactly when the secret is
+independent of the shares of {lean}`T`. -/
 theorem isPrivateOn_iff_indepFun (hSv : Measurable Sv) (hRv : HasLaw Rv D.law μ)
     (hind : IndepFun Sv Rv μ) (hpos : ∀ s, μ (Sv ⁻¹' {s}) ≠ 0) :
     D.IsPrivateOn T ↔ IndepFun Sv (fun ω => D.sharesOn T (Sv ω) (Rv ω)) μ := by

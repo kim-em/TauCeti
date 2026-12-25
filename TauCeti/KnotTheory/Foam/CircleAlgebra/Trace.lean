@@ -7,21 +7,25 @@ module
 
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.Basis
 public import TauCeti.LinearAlgebra.Basis.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top Schur coefficient and normalized circle trace
 
-The functional `topSchurCoeff` extracts the coefficient of the full rectangle in the
-Schur basis of the equivariant circle algebra. It has quantum degree `-2a(N-a)` over
-the full graded parameter ring. Multiplication by `(-1)^(a(a-1)/2) σ^a` gives the
-normalized algebraic sphere trace, with the same degree when `σ` has degree zero.
+The functional {forward (full := TauCeti.CircleAlgebra.topSchurCoeff)}`topSchurCoeff` extracts the
+coefficient of the full rectangle in the Schur basis of the equivariant circle algebra. It has
+quantum degree $`-2a(N-a)` over the full graded parameter ring. Multiplication by
+$`(-1)^{a(a-1)/2} \sigma^a` gives the normalized algebraic sphere trace, with the same degree when
+$`\sigma` has degree zero.
 
 These are coefficient functionals on the Chern presentation. Identification with
 closed-foam evaluation and the complementary Schur dual-basis formula are separate results.
 The normalization follows M. Ehrig, D. Tubbenhauer and P. Wedrich,
-*Functoriality of colored link homologies*, arXiv:1703.06691v2,
+_Functoriality of colored link homologies_, arXiv:1703.06691v2,
 Example 2.5 and Remark 2.24; the Chern presentation follows H. Wu,
-*Equivariant colored sl(N)-homology for links*, arXiv:1002.2662v2, §2.3.
+_Equivariant colored sl(N)-homology for links_, arXiv:1002.2662v2, §2.3.
 -/
 
 public section
@@ -34,7 +38,7 @@ open MvPolynomial
 
 variable (R : Type*) [CommRing R] (N a : ℕ) (ha : a ≤ N)
 
-/-- The coefficient of the full `a × (N-a)` rectangle in the rectangular Schur basis. -/
+/-- The coefficient of the full $`a \times (N-a)` rectangle in the rectangular Schur basis. -/
 def topSchurCoeff : CircleAlgebra R N a →ₗ[MvPolynomial (Fin N) R] MvPolynomial (Fin N) R :=
   (schurBasis R N a ha).coord ⟨YoungDiagram.rect a (N - a), by simp⟩
 
@@ -95,8 +99,8 @@ theorem topSchurCoeff_eq_zero_of_mem_grading {d : ℤ} {z : CircleAlgebra R N a}
     Submodule.mem_bot] at h
   exact h
 
-/-- The normalized algebraic sphere functional for a circle of label `a`.
-The unit parameter scales the top coefficient by `(-1)^(a(a-1)/2) σ^a`. -/
+/-- The normalized algebraic sphere functional for a circle of label {lean}`a`.
+The unit parameter scales the top coefficient by $`(-1)^{a(a-1)/2} \sigma^a`. -/
 def sphereTrace (σ : (MvPolynomial (Fin N) R)ˣ) :
     CircleAlgebra R N a →ₗ[MvPolynomial (Fin N) R] MvPolynomial (Fin N) R :=
   ((-1 : MvPolynomial (Fin N) R) ^ (a * (a - 1) / 2) * (σ : MvPolynomial (Fin N) R) ^ a) •

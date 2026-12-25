@@ -9,57 +9,75 @@ public import TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic
 public import TauCeti.KnotTheory.Hecke.Homfly
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic specialization of the Hecke Markov braid invariant
 
-Over `ℂ`, `TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic` sets the Hecke parameter to
-`q = exp (-θ)` (`hyperbolicHeckeParam θ`) and rescales the Hecke generators to
-`γ i = I * exp (-α) • T i` (`InfiniteTypeAHeckeAlgebra.hyperbolicGen α θ i`), which satisfy the
-operator skein identity
+Over $`\mathbb{C}`, {module}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic` sets the Hecke
+parameter to $`q = \exp (-\theta)`
+({forward_lean (ns := TauCeti.MarkovBraid)}`hyperbolicHeckeParam θ`) and rescales the Hecke
+generators to $`\gamma(i) = I \cdot \exp(-\alpha) \cdot T(i)`
+({forward_lean (ns := TauCeti.MarkovBraid)}`InfiniteTypeAHeckeAlgebra.hyperbolicGen α θ i`), which
+satisfy the operator skein identity
 
 `exp α • γ i + exp (-α) • (γ i)⁻¹ + 2 * I * sinh θ = 0`.
 
-For a Markov trace `τ` with projection parameter `η` (so `z = exp (-θ) * η - exp θ * (1 - η)`),
-passing from `γ i` to the standard Hecke braid representation `σ i ↦ T i` absorbs the rescaling
-into the writhe unit `l = I * exp (-α)` (`hyperbolicWritheUnit α`). When
-`cosh α ≠ 0`, `cosh θ ≠ 0`, `sinh θ ≠ 0`, and `η = (1 - tanh α * tanh θ) / 2`, the positive and
-negative stabilization constants agree, and setting `C = I * cosh α / sinh θ` solves both Markov
-normalization equations for `MarkovBraid.heckeTrace`.
+For a Markov trace $`\tau` with projection parameter $`\eta` (so
+$`z = \exp (-\theta) \cdot \eta - \exp \theta \cdot (1 - \eta)`), passing from $`\gamma i` to the
+standard Hecke braid representation $`\sigma i \mapsto T i` absorbs the rescaling into the writhe
+unit $`l = I \cdot \exp (-\alpha)`
+({forward_lean (ns := TauCeti.MarkovBraid)}`hyperbolicWritheUnit α`). When
+$`\operatorname{cosh}(\alpha) \ne 0`, $`\operatorname{cosh}(\theta) \ne 0`,
+$`\operatorname{sinh}(\theta) \ne 0`, and
+$`\eta = (1 - \operatorname{tanh}(\alpha) \cdot \operatorname{tanh}(\theta)) / 2`, the positive and
+negative stabilization constants agree, and setting
+$`C = I \cdot \operatorname{cosh}(\alpha) / \operatorname{sinh}(\theta)` solves both Markov
+normalization equations for {name (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace`.
 
 Consequently:
-* `MarkovBraid.heckeTrace` satisfies the three-parameter skein relation with parameters
-  `(exp α, exp (-α), 2 * I * sinh θ)` (with a **plus** sign on `exp (-α)`),
-* it agrees with the specialization of `MarkovBraid.reducedHomfly` at outer variable
-  `l⁻¹ = -I * exp α` and inner variable `q - q⁻¹ = -2 * sinh θ`, and
-* on the two-strand unlink `⟨1, 1⟩`, its value is
-  `I * cosh α / sinh θ = -(exp α + exp (-α)) / (2 * I * sinh θ)`, which is strictly unequal to the
-  minus-sign expression `-(exp α - exp (-α)) / (2 * I * sinh θ)` whenever `sinh θ ≠ 0`.
+* {name (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace` satisfies the
+  three-parameter skein relation with parameters
+  $`(\exp \alpha, \exp(-\alpha), 2 \cdot I \cdot \operatorname{sinh}(\theta))` (with a *plus* sign
+  on $`\exp (-\alpha)`),
+* it agrees with the specialization of
+  {name (full := TauCeti.MarkovBraid.reducedHomfly)}`MarkovBraid.reducedHomfly` at outer variable
+  $`l^{-1} = -I \cdot \exp \alpha` and inner variable
+  $`q - q^{-1} = -2 \cdot \operatorname{sinh}(\theta)`, and
+* on the two-strand unlink $`\langle1, 1\rangle`, its value is
+  $`I \cdot \operatorname{cosh}(\alpha) / \operatorname{sinh}(\theta) = -(\exp \alpha + \exp(-\alpha)) / (2 \cdot I \cdot \operatorname{sinh}(\theta))`,
+  which is strictly unequal to the minus-sign expression
+  $`-(\exp \alpha - \exp(-\alpha)) / (2 \cdot I \cdot \operatorname{sinh}(\theta))` whenever
+  $`\operatorname{sinh}(\theta) \ne 0`.
 
 ## References
 
 * P. Freyd, D. Yetter, J. Hoste, W. B. R. Lickorish, K. Millett and A. Ocneanu, *A new polynomial
   invariant of knots and links*, Bull. Amer. Math. Soc. 12 (1985), 239–246 (§4, pp. 244–246). Under
-  the two-eigenvalue operator convention `exp α • γ + exp (-α) • γ⁻¹ + 2 * I * sinh θ = 0` and
-  stabilization equations proved in `TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, the
-  compatible skein parameters are `(exp α, +exp (-α), 2 * I * sinh θ)` with
-  `η = (1 - tanh α * tanh θ) / 2`, whereas a minus sign `-exp (-α)` on the second skein parameter
-  gives a different two-strand unlink value
-  (`heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param`).
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*, Ann. of
+  the two-eigenvalue operator convention
+  $`\exp \alpha \cdot \gamma + \exp(-\alpha) \cdot \gamma^{-1} + 2 \cdot I \cdot \operatorname{sinh}(\theta) = 0`
+  and stabilization equations proved in
+  {module}`TauCeti.Algebra.TypeAHeckeAlgebra.Hyperbolic.Basic`, the compatible skein parameters are
+  $`(\exp \alpha, +\exp(-\alpha), 2 \cdot I \cdot \operatorname{sinh}(\theta))` with
+  $`\eta = (1 - \operatorname{tanh}(\alpha) \cdot \operatorname{tanh}(\theta)) / 2`, whereas a minus
+  sign $`-\exp (-\alpha)` on the second skein parameter gives a different two-strand unlink value
+  ({forward (full := TauCeti.MarkovBraid.heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param)}`heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param`).
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_, Ann. of
   Math. 126 (1987), 335–388, Section 6.
 
 ## Main results
 
-* `TauCeti.isHeckeNormalization_hyperbolic`: the hyperbolic normalization constants satisfy
-  `TauCeti.IsHeckeNormalization`.
-* `TauCeti.MarkovBraid.heckeTrace_hyperbolic_skein`: the three-parameter hyperbolic skein relation
-  with `+exp (-α)`.
-* `TauCeti.MarkovBraid.heckeTrace_hyperbolic_eq_eval₂_reducedHomfly`: comparison with
-  `MarkovBraid.reducedHomfly`.
-* `TauCeti.MarkovBraid.heckeTrace_hyperbolic_two_strand_unlink` and
-  `TauCeti.MarkovBraid.heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param`: explicit two-strand
-  unlink evaluation and disproof of the minus-sign second skein parameter.
+* {forward}`TauCeti.isHeckeNormalization_hyperbolic`: the hyperbolic normalization constants satisfy
+  {name}`TauCeti.IsHeckeNormalization`.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_hyperbolic_skein`: the three-parameter hyperbolic skein
+  relation with $`+\exp (-\alpha)`.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_hyperbolic_eq_eval₂_reducedHomfly`: comparison with
+  {name (full := TauCeti.MarkovBraid.reducedHomfly)}`MarkovBraid.reducedHomfly`.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_hyperbolic_two_strand_unlink` and
+  {forward}`TauCeti.MarkovBraid.heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param`: explicit
+  two-strand unlink evaluation and disproof of the minus-sign second skein parameter.
 -/
 
 public noncomputable section
@@ -71,10 +89,10 @@ namespace TauCeti
 open InfiniteTypeAHeckeAlgebra (IsMarkovTrace)
 open LaurentPolynomial (eval₂)
 
-/-- At projection parameter `η = (1 - tanh α * tanh θ) / 2` (with `cosh α ≠ 0`, `cosh θ ≠ 0`, and
-`sinh θ ≠ 0`), `C = I * cosh α / sinh θ` and `l = hyperbolicWritheUnit α` satisfy
-`IsHeckeNormalization` for `q = hyperbolicHeckeParam θ` and
-`z = exp (-θ) * η - exp θ * (1 - η)`. -/
+/-- At projection parameter {lean}`η = (1 - tanh α * tanh θ) / 2` (with {lean}`cosh α ≠ 0`,
+{lean}`cosh θ ≠ 0`, and {lean}`sinh θ ≠ 0`), {forward_lean}`C = I * cosh α / sinh θ` and
+{forward_lean}`l = hyperbolicWritheUnit α` satisfy {name}`IsHeckeNormalization` for
+{forward_lean}`q = hyperbolicHeckeParam θ` and {lean}`z = exp (-θ) * η - exp θ * (1 - η)`. -/
 theorem isHeckeNormalization_hyperbolic {α θ z η : ℂ}
     (hz : z = exp (-θ) * η - exp θ * (1 - η))
     (hα : cosh α ≠ 0) (hθ : cosh θ ≠ 0) (hθ' : sinh θ ≠ 0)
@@ -90,10 +108,11 @@ theorem isHeckeNormalization_hyperbolic {α θ z η : ℂ}
 
 namespace MarkovBraid
 
-/-- **Three-parameter hyperbolic skein relation for `MarkovBraid.heckeTrace`.** At Hecke parameter
-`q = exp (-θ)` and writhe unit `l = I * exp (-α)`, the normalized Hecke trace satisfies
-`exp α * F(L₊) + exp (-α) * F(L₋) + (2 * I * sinh θ) * F(L₀) = 0`, with a plus sign on
-`exp (-α)`. -/
+/-- *Three-parameter hyperbolic skein relation for {name}`MarkovBraid.heckeTrace`.* At Hecke
+parameter $`q = \exp (-\theta)` and writhe unit $`l = I \cdot \exp (-\alpha)`, the normalized Hecke
+trace satisfies
+$`\exp \alpha \cdot F(L_+) + \exp(-\alpha) \cdot F(L_-) + (2 \cdot I \cdot \operatorname{sinh}(\theta)) \cdot F(L_0) = 0`,
+with a plus sign on {lean}`exp (-α)`. -/
 theorem heckeTrace_hyperbolic_skein {α θ C : ℂ}
     (τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam θ) →ₗ[ℂ] ℂ)
     {n : ℕ} (b c : BraidGroup (n + 1)) (i : Fin n) :
@@ -115,10 +134,11 @@ theorem heckeTrace_hyperbolic_skein {α θ C : ℂ}
       exp (-α) * heckeTrace ⟨n, b * (BraidGroup.sigma (n := n + 1) i)⁻¹ * c⟩
         τ C (hyperbolicWritheUnit α)) * hI
 
-/-- **Comparison between the hyperbolic Hecke braid invariant and `reducedHomfly`.** Under the
-compatibility relation `η = (1 - tanh α * tanh θ) / 2` with `cosh α ≠ 0`, `cosh θ ≠ 0`, and
-`sinh θ ≠ 0`, the normalized Hecke trace equals the specialization of `β.reducedHomfly K` at outer
-variable `(hyperbolicWritheUnit α)⁻¹ = -I * exp α` and inner variable `-2 * sinh θ`. -/
+/-- *Comparison between the hyperbolic Hecke braid invariant and {name}`reducedHomfly`.* Under the
+compatibility relation {lean}`η = (1 - tanh α * tanh θ) / 2` with {lean}`cosh α ≠ 0`,
+{lean}`cosh θ ≠ 0`, and {lean}`sinh θ ≠ 0`, the normalized Hecke trace equals the specialization of
+{lean}`β.reducedHomfly K` at outer variable {lean}`(hyperbolicWritheUnit α)⁻¹ = -I * exp α` and
+inner variable {lean}`-2 * sinh θ`. -/
 theorem heckeTrace_hyperbolic_eq_eval₂_reducedHomfly {K : Type*} [Field K] (φ : K →+* ℂ)
     {α θ z η : ℂ} {τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam θ) →ₗ[ℂ] ℂ}
     (hτ : IsMarkovTrace z τ)
@@ -137,9 +157,9 @@ theorem heckeTrace_hyperbolic_eq_eval₂_reducedHomfly {K : Type*} [Field K] (φ
   exact (β.eval₂_reducedHomfly_eq_heckeTrace_of_isMarkovTrace K φ hτ
     hnorm.stabilize hnorm.stabilizeInv hu).symm
 
-/-- On the two-strand unlink `⟨1, 1⟩`, the hyperbolic normalized Hecke trace equals
-`-(exp α + exp (-α)) / (2 * I * sinh θ) = I * cosh α / sinh θ`, matching the plus-sign skein
-parameters `(exp α, exp (-α), 2 * I * sinh θ)`. -/
+/-- On the two-strand unlink $`\langle1, 1\rangle`, the hyperbolic normalized Hecke trace equals
+{lean}`-(exp α + exp (-α)) / (2 * I * sinh θ) = I * cosh α / sinh θ`, matching the plus-sign skein
+parameters {lean}`(exp α, exp (-α), 2 * I * sinh θ)`. -/
 theorem heckeTrace_hyperbolic_two_strand_unlink {α θ : ℂ}
     {τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam θ) →ₗ[ℂ] ℂ}
     (h₁ : τ 1 = 1) :
@@ -151,10 +171,10 @@ theorem heckeTrace_hyperbolic_two_strand_unlink {α θ : ℂ}
   field_simp
   linear_combination (exp α + exp (-α)) * I_mul_I
 
-/-- **Disproof of the minus-sign second skein parameter on the two-strand unlink.** Whenever
-`sinh θ ≠ 0` and `τ 1 = 1`, the hyperbolic normalized Hecke trace of the two-strand unlink is
-strictly unequal to the value `-(exp α - exp (-α)) / (2 * I * sinh θ)` predicted by the minus-sign
-triple `(exp α, -exp (-α), 2 * I * sinh θ)`. -/
+/-- *Disproof of the minus-sign second skein parameter on the two-strand unlink.* Whenever
+{lean}`sinh θ ≠ 0` and {lean}`τ 1 = 1`, the hyperbolic normalized Hecke trace of the two-strand
+unlink is strictly unequal to the value {lean}`-(exp α - exp (-α)) / (2 * I * sinh θ)` predicted by
+the minus-sign triple {lean}`(exp α, -exp (-α), 2 * I * sinh θ)`. -/
 theorem heckeTrace_hyperbolic_two_strand_unlink_ne_neg_param {α θ : ℂ}
     {τ : InfiniteTypeAHeckeAlgebra ℂ (hyperbolicHeckeParam θ) →ₗ[ℂ] ℂ}
     (h₁ : τ 1 = 1) (hθ' : sinh θ ≠ 0) :

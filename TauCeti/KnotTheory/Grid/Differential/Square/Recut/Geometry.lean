@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometry of mixed-side rectangle recuts
@@ -23,20 +26,20 @@ arguments for grid differentials and commutation maps.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqRight.recut_geometry`: the two geometric
-  branches of any recut when the first rectangle's initial side is the second rectangle's
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqRight.recut_geometry`: the two
+  geometric branches of any recut when the first rectangle's initial side is the second rectangle's
   terminal side.
-* `TauCeti.GridRectangleDecomposition.IsRecutOfRightEqLeft.recut_geometry`: the two geometric
-  branches of any recut for the opposite mixed orientation.
-* `TauCeti.GridRectangleDecomposition.recut_geometry_of_left_eq_right` and
-  `TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_left`: the same descriptions
-  specialized to the canonical recut.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfRightEqLeft.recut_geometry`: the two
+  geometric branches of any recut for the opposite mixed orientation.
+* {forward}`TauCeti.GridRectangleDecomposition.recut_geometry_of_left_eq_right` and
+  {forward}`TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_left`: the same
+  descriptions specialized to the canonical recut.
 
 ## References
 
 The mixed recuts are the overlapping-domain decompositions in Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 4.6. Their use for commutation domains follows
-Section 5.1 and Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+_Grid Homology for Knots and Links_, Chapter 4.6. Their use for commutation domains follows
+Section 5.1 and Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 Section 3.1 (arXiv:math/0610559).
 -/
 

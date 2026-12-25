@@ -6,55 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Foam.FoamWithBoundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of prefoams with boundary
 
-An isomorphism between two unlabelled prefoams bounding the same closed web `W` is a bijection of
+An isomorphism between two unlabelled prefoams bounding the same closed web $`W` is a bijection of
 their interior vertices, interval seams, circular seams and facets which preserves all incidence,
-orientation and genus data and fixes the boundary `W`: it commutes with the ends of the seams,
+orientation and genus data and fixes the boundary $`W`: it commutes with the ends of the seams,
 with the boundary words of the facets, with the facet of each letter and with the facets bounded
-by circular seams and circles of `W`. Every edge, vertex and circle of `W` is sent to itself.
+by circular seams and circles of $`W`. Every edge, vertex and circle of $`W` is sent to itself.
 
 Sheet occurrences keep their slot, so an isomorphism preserves the cyclic order of the sheets
 around each seam and the orientation roles of thick and thin sheets.
 
 A prefoam is an incidence record in which every interior vertex has a tetrahedral link. This
 property is invariant under isomorphism
-(`TauCeti.FoamIncidence.Iso.forall_isTetrahedral_link_iff`), because an isomorphism induces
-isomorphisms of the links of corresponding vertices (`TauCeti.FoamIncidence.Iso.linkIso`). So an
-isomorphism of prefoams `F G : TauCeti.FoamWithBoundary W` is an isomorphism
-`F.Iso G.toFoamIncidence` of their incidence records, and an incidence record isomorphic to a
+({forward}`TauCeti.FoamIncidence.Iso.forall_isTetrahedral_link_iff`), because an isomorphism induces
+isomorphisms of the links of corresponding vertices ({forward}`TauCeti.FoamIncidence.Iso.linkIso`).
+So an isomorphism of prefoams $`F, G` in {name}`TauCeti.FoamWithBoundary` $`W` is an isomorphism
+$`\operatorname{Iso}(F, G)` of their incidence records, and an incidence record isomorphic to a
 prefoam is again a prefoam.
 
 ## Main definitions
 
-* `TauCeti.FoamIncidence.Iso`: boundary-fixing isomorphisms of prefoam incidence records, with
-  identities `TauCeti.FoamIncidence.Iso.refl`, inverses `TauCeti.FoamIncidence.Iso.symm` and
-  composition `TauCeti.FoamIncidence.Iso.trans`.
-* `TauCeti.FoamIncidence.Iso.letter`, `TauCeti.FoamIncidence.Iso.circleLetter`: the induced
-  bijections of letters and of circular boundary components.
-* `TauCeti.FoamIncidence.Iso.component`: the induced bijection of boundary components.
-* `TauCeti.FoamIncidence.Iso.linkIso`: the induced isomorphism of the links of corresponding
-  interior vertices.
+* {forward}`TauCeti.FoamIncidence.Iso`: boundary-fixing isomorphisms of prefoam incidence records,
+  with identities {forward}`TauCeti.FoamIncidence.Iso.refl`, inverses
+  {forward}`TauCeti.FoamIncidence.Iso.symm` and composition
+  {forward}`TauCeti.FoamIncidence.Iso.trans`.
+* {forward}`TauCeti.FoamIncidence.Iso.letter`, {forward}`TauCeti.FoamIncidence.Iso.circleLetter`:
+  the induced bijections of letters and of circular boundary components.
+* {forward}`TauCeti.FoamIncidence.Iso.component`: the induced bijection of boundary components.
+* {forward}`TauCeti.FoamIncidence.Iso.linkIso`: the induced isomorphism of the links of
+  corresponding interior vertices.
 
 ## Main results
 
-* `TauCeti.FoamIncidence.Iso.seam_boundarySeam`: an isomorphism sends the seam at each boundary
-  vertex to the seam at that vertex.
-* `TauCeti.FoamIncidence.Iso.next_eq_permCongr`: an isomorphism conjugates the successor
+* {forward}`TauCeti.FoamIncidence.Iso.seam_boundarySeam`: an isomorphism sends the seam at each
+  boundary vertex to the seam at that vertex.
+* {forward}`TauCeti.FoamIncidence.Iso.next_eq_permCongr`: an isomorphism conjugates the successor
   permutations of the boundary words.
-* `TauCeti.FoamIncidence.Iso.eulerChar_facet`: isomorphisms preserve the Euler characteristic of
-  each facet.
-* `TauCeti.FoamIncidence.Iso.isTetrahedral_link_iff`,
-  `TauCeti.FoamIncidence.Iso.forall_isTetrahedral_link_iff`: isomorphisms preserve tetrahedral
-  links, so a record isomorphic to a prefoam is a prefoam.
+* {forward}`TauCeti.FoamIncidence.Iso.eulerChar_facet`: isomorphisms preserve the Euler
+  characteristic of each facet.
+* {forward}`TauCeti.FoamIncidence.Iso.isTetrahedral_link_iff`,
+  {forward}`TauCeti.FoamIncidence.Iso.forall_isTetrahedral_link_iff`: isomorphisms preserve
+  tetrahedral links, so a record isomorphic to a prefoam is a prefoam.
 
 ## References
 
 This follows the isomorphisms of foams of F. Goertz, L. Marino, P. Wedrich, *Monoidal
 2-categories from foam evaluation*, arXiv:2602.11120v1, Definitions 2.1 and 3.1, for the
-occurrence model of `TauCeti.FoamWithBoundary`.
+occurrence model of {name}`TauCeti.FoamWithBoundary`.
 -/
 
 public section
@@ -67,10 +71,10 @@ namespace FoamIncidence
 
 variable {W : ClosedWeb.{u}} (F G : FoamIncidence W)
 
-/-- An **isomorphism** of incidence records of prefoams bounding the closed web `W`: bijections
-of interior vertices, interval seams, circular seams and facets that preserve genus, the ends of
-the seams, the boundary words, the facet of each letter and the facets bounded by circular seams
-and circles of `W`. Sheet occurrences keep their slots, and the boundary `W` is fixed. -/
+/-- An *isomorphism* of incidence records of prefoams bounding the closed web {lean}`W`: bijections
+of interior vertices, interval seams, circular seams and facets that preserve genus, the ends of the
+seams, the boundary words, the facet of each letter and the facets bounded by circular seams and
+circles of {lean}`W`. Sheet occurrences keep their slots, and the boundary {lean}`W` is fixed. -/
 @[ext]
 structure Iso where
   /-- Transport of interior vertices. -/
@@ -85,12 +89,13 @@ structure Iso where
   genus_facet : ∀ f, G.genus (facet f) = F.genus f
   /-- Transport preserves the ends of the interval seams and fixes the boundary vertices. -/
   map_endpoint : ∀ s b, G.endpoint (seam s, b) = Sum.map id vertex (F.endpoint (s, b))
-  /-- Transport preserves the boundary words and fixes the edges of `W`. -/
+  /-- Transport preserves the boundary words and fixes the edges of {lean}`W`. -/
   map_next : ∀ l : F.Letter,
     G.next (Sum.map (Prod.map seam id) id l) = Sum.map (Prod.map seam id) id (F.next l)
   /-- Transport preserves the facet of each letter. -/
   map_facet : ∀ l : F.Letter, G.facet (Sum.map (Prod.map seam id) id l) = facet (F.facet l)
-  /-- Transport preserves the facets bounded by circular seams and fixes the circles of `W`. -/
+  /-- Transport preserves the facets bounded by circular seams and fixes the circles of {lean}`W`.
+-/
   map_circleFacet : ∀ c : F.CircleLetter,
     G.circleFacet (Sum.map (Prod.map seamCircle id) id c) = facet (F.circleFacet c)
 
@@ -103,12 +108,12 @@ variable {F G} {H : FoamIncidence W}
 /-! ### Letters and circular boundary components -/
 
 /-- The bijection of letters induced by an isomorphism: a sheet occurrence keeps its slot, and an
-edge of `W` is fixed. -/
+edge of {lean}`W` is fixed. -/
 def letter (φ : F.Iso G) : F.Letter ≃ G.Letter :=
   Equiv.sumCongr (φ.seam.prodCongr (Equiv.refl _)) (Equiv.refl _)
 
 /-- The bijection of circular boundary components induced by an isomorphism: a sheet occurrence of
-a circular seam keeps its slot, and a circle of `W` is fixed. -/
+a circular seam keeps its slot, and a circle of {lean}`W` is fixed. -/
 def circleLetter (φ : F.Iso G) : F.CircleLetter ≃ G.CircleLetter :=
   Equiv.sumCongr (φ.seamCircle.prodCongr (Equiv.refl _)) (Equiv.refl _)
 
@@ -435,7 +440,7 @@ noncomputable def linkIso (φ : F.Iso G) (v : F.Vertex) :
   (φ.linkIso v).isTetrahedral_iff.symm
 
 /-- Being a prefoam is invariant under isomorphism of incidence records: all interior vertices of
-`F` have tetrahedral links exactly when all interior vertices of `G` do. -/
+{lean}`F` have tetrahedral links exactly when all interior vertices of {lean}`G` do. -/
 theorem forall_isTetrahedral_link_iff (φ : F.Iso G) :
     (∀ v, (F.link v).IsTetrahedral) ↔ ∀ v, (G.link v).IsTetrahedral := by
   rw [← φ.vertex.forall_congr_right]

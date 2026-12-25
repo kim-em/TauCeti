@@ -9,27 +9,30 @@ public import TauCeti.KnotTheory.BraidWord.Equivalence
 public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic
 import TauCeti.KnotTheory.BraidWord.FreeCancellation.SeifertMatrix
 import TauCeti.KnotTheory.BraidWord.SeifertMatrix.BraidRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Words of the same braid have Seifert matrices with the same signatures
 
-Two braid words represent the same braid exactly when they are connected by Artin relations and
-free cancellation of inverse pairs. An Artin relation changes the Seifert matrix
-`TauCeti.BraidWord.seifertMatrix` of the closure by a congruence
-(`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_artinStep`), and a free insertion or
-deletion by an elementary enlargement or a zero row and column
-(`TauCeti.BraidWord.FreeCancelStep.tristramLevineSignature_seifertMatrix_eq`). None of these changes
-the Tristram–Levine signatures, so they depend only on the braid.
+Two braid words represent the same braid exactly when they are connected by Artin relations and free
+cancellation of inverse pairs. An Artin relation changes the Seifert matrix
+{name}`TauCeti.BraidWord.seifertMatrix` of the closure by a congruence
+({name}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_artinStep`), and a free
+insertion or deletion by an elementary enlargement or a zero row and column
+({name}`TauCeti.BraidWord.FreeCancelStep.tristramLevineSignature_seifertMatrix_eq`). None of these
+changes the Tristram–Levine signatures, so they depend only on the braid.
 
 ## Main results
 
-* `TauCeti.BraidWord.WordEquiv.tristramLevineSignature_seifertMatrix_eq` and
-  `TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_toBraid_eq`: words representing the
-  same braid have Seifert matrices with the same Tristram–Levine signatures.
+* {forward}`TauCeti.BraidWord.WordEquiv.tristramLevineSignature_seifertMatrix_eq` and
+  {forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_toBraid_eq`: words
+  representing the same braid have Seifert matrices with the same Tristram–Levine signatures.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 6
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 6
   (Seifert matrices) and Chapter 8 (the signature).
 -/
 
@@ -52,7 +55,7 @@ theorem WordEquiv.tristramLevineSignature_seifertMatrix_eq (h : WordEquiv w w') 
     (fun h ↦ h.tristramLevineSignature_seifertMatrix_eq ω) (fun _ ↦ rfl) (fun _ ih ↦ ih.symm)
     (fun _ _ ih ih' ↦ ih.trans ih') h
 
-/-- **The signatures of the Seifert matrix depend only on the braid.** Two braid words
+/-- *The signatures of the Seifert matrix depend only on the braid.* Two braid words
 representing the same braid have Seifert matrices with the same Tristram–Levine signatures. -/
 theorem tristramLevineSignature_seifertMatrix_eq_of_toBraid_eq (h : w.toBraid = w'.toBraid)
     (ω : ℂ) :

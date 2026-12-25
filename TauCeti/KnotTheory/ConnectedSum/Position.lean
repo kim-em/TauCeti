@@ -10,90 +10,96 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.SphereBoost
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Straightening
 public import TauCeti.KnotTheory.ConnectedSum.Concordance
 import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boosting a knot into connected-sum position
 
-The connected sum `TauCeti.SmoothCircleEmbedding.connectedSum` is defined for knots in
-connected-sum position for a great circle `ι`
-(`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition`): standard on the closed lower half of the
-circle, and knotted only in the open upper hemisphere `⟪x, ι i⟫ > 0`. This file shows that a knot
-which is standard merely near the bottom point `-i` of the circle is concordant to a knot in
-connected-sum position.
+The connected sum {name}`TauCeti.SmoothCircleEmbedding.connectedSum` is defined for knots in
+connected-sum position for a great circle $`\iota`
+({name}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition`): standard on the closed lower half of
+the circle, and knotted only in the open upper hemisphere $`\langle x, \iota(i) \rangle > 0`. This
+file shows that a knot which is standard merely near the bottom point $`-i` of the circle is
+concordant to a knot in connected-sum position.
 
-The tool is the conformal boost of the sphere toward `v = ι i` (`TauCeti.sphereBoost`). It
-preserves the great circle `ι`, acting on it by the boost of the circle toward `i`, and for a
-large rapidity `a` it pushes everything outside a small cap around `-v` into the upper hemisphere,
-while blowing that cap up to cover the lower hemisphere. The **boosted knot**
-`TauCeti.SmoothCircleEmbedding.boost ι a K` boosts `K` in the ambient sphere and undoes the boost
-on the parameter circle, so that a stretch of `K` along the great circle keeps its standard
-parametrization:
+The tool is the conformal boost of the sphere toward $`v = \iota i` ({name}`TauCeti.sphereBoost`).
+It preserves the great circle $`\iota`, acting on it by the boost of the circle toward $`i`, and for
+a large rapidity $`a` it pushes everything outside a small cap around $`-v` into the upper
+hemisphere, while blowing that cap up to cover the lower hemisphere. The *boosted knot*
+{forward}`TauCeti.SmoothCircleEmbedding.boost` applied to ι, $`a` and $`K` boosts $`K` in the
+ambient sphere and undoes the boost on the parameter circle, so that a stretch of $`K` along the
+great circle keeps its standard parametrization:
 
-`boost ι a K w = sphereBoost (ι i) a (K (sphereBoost i (-a) w))`.
+$`\operatorname{boost}(\iota, a, K)(w) = \operatorname{sphereBoost}(\iota(i), a)(K(\operatorname{sphereBoost}(i, -a)(w)))`.
 
-It is concordant to `K`, through the joint trace of the ambient and the source boost diffeotopies
-(`TauCeti.SmoothCircleEmbedding.boostConcordance`,
-`TauCeti.SmoothCircleEmbedding.concordant_boost`).
+It is concordant to $`K`, through the joint trace of the ambient and the source boost diffeotopies
+({forward}`TauCeti.SmoothCircleEmbedding.boostConcordance`,
+{forward}`TauCeti.SmoothCircleEmbedding.concordant_boost`).
 
-The same boost applies to a concordance `F` (`TauCeti.SmoothEmbedding.Concordance.boost ι a F`).
-If `F` is the standard strip `(z, t) ↦ (ι z, t)` on `U × ℝ` for a neighbourhood `U` of `-i`, then
-off `U × ℝ` it avoids the line `{-v} × ℝ`. Being a product beyond the times `0` and `1`, its sphere
-component there ranges over the image of the compact set `Uᶜ × [0, 1]`, which has height at least
-`-1 + ε` for some `ε > 0`; boosting by a rapidity `a` with `tanh a > 1 - ε` puts the boosted
-concordance in connected-sum position
-(`TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`). Applied to the
-constant concordance of a knot `K` which agrees with the great circle near `-i`, this puts the
+The same boost applies to a concordance $`F` ({forward}`TauCeti.SmoothEmbedding.Concordance.boost`
+applied to ι, $`a` and $`F`). If $`F` is the standard strip $`(z, t) \mapsto (\iota z, t)` on
+$`U \times \mathbb{R}` for a neighbourhood $`U` of $`-i`, then off $`U \times \mathbb{R}` it avoids
+the line $`\{-v\} \times \mathbb{R}`. Being a product beyond the times $`0` and $`1`, its sphere
+component there ranges over the image of the compact set $`U^c \times [0, 1]`, which has height at
+least $`-1 + \varepsilon` for some $`\varepsilon > 0`; boosting by a rapidity $`a` with
+$`\operatorname{tanh}(a) > 1 - \varepsilon` puts the boosted concordance in connected-sum position
+({forward}`TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`). Applied to
+the constant concordance of a knot $`K` which agrees with the great circle near $`-i`, this puts the
 boosted knot in connected-sum position
-(`TauCeti.SmoothCircleEmbedding.exists_isConnectedSumPosition_boost`).
+({forward}`TauCeti.SmoothCircleEmbedding.exists_isConnectedSumPosition_boost`).
 
-A knot which merely passes through the bottom point `ι (-i)` of the great circle at the parameter
-`-i`, with the same derivative there as the great circle, is first straightened near `-i`
-(`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`), so it too is
-concordant to a knot in connected-sum position
-(`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_mfderiv_eq`).
+A knot which merely passes through the bottom point $`\iota (-i)` of the great circle at the
+parameter $`-i`, with the same derivative there as the great circle, is first straightened near
+$`-i` ({name}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`), so it too
+is concordant to a knot in connected-sum position
+({forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_mfderiv_eq`).
 
-In a sphere of dimension at least two every knot can be brought into that first-order position by
-an ambient isotopy, a rotation followed by a boost
-(`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`). So **every knot is concordant
-to a knot in connected-sum position**
-(`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_two_le`), and every
-concordance class of knots has a representative to which the connected sum applies. On the circle,
-`n = 1`, a rotation cannot reverse the direction of a tangent vector, and the argument fails.
+In a sphere of dimension at least two every knot can be brought into that first-order position by an
+ambient isotopy, a rotation followed by a boost
+({name}`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`). So *every knot is
+concordant to a knot in connected-sum position*
+({forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_two_le`), and
+every concordance class of knots has a representative to which the connected sum applies. On the
+circle, $`n = 1`, a rotation cannot reverse the direction of a tangent vector, and the argument
+fails.
 
 Not formalized here: that the resulting operation on concordance classes does not depend on the
 chosen representatives.
 
 ## Main definitions
 
-* `TauCeti.SmoothCircleEmbedding.boost ι a K`: the knot `K` boosted by rapidity `a` toward `ι i`,
-  with the boost undone on the parameter circle.
-* `TauCeti.SmoothCircleEmbedding.boostConcordance ι a K`: the concordance from `K` to its boost,
-  boosting the sphere and the circle simultaneously.
-* `TauCeti.SmoothEmbedding.Concordance.boost ι a F`: a concordance boosted by rapidity `a` toward
-  `ι i`, with the boost undone on the parameter circle.
+* {forward}`TauCeti.SmoothCircleEmbedding.boost` applied to ι, $`a` and $`K`: the knot $`K` boosted
+  by rapidity $`a` toward $`\iota i`, with the boost undone on the parameter circle.
+* {forward}`TauCeti.SmoothCircleEmbedding.boostConcordance` applied to ι, $`a` and $`K`: the
+  concordance from $`K` to its boost, boosting the sphere and the circle simultaneously.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.boost` applied to ι, $`a` and $`F`: a concordance
+  boosted by rapidity $`a` toward $`\iota i`, with the boost undone on the parameter circle.
 
 ## Main results
 
-* `TauCeti.SmoothCircleEmbedding.concordant_boost`: a boosted knot is concordant to the knot.
-* `TauCeti.SmoothCircleEmbedding.sphereBoostDiffeotopy_greatCircle_circleBoostDiffeotopy`,
-  `TauCeti.SmoothCircleEmbedding.boost_greatCircle`: along the great circle the boosts of the
-  sphere and of the circle cancel, so boosting preserves the great circle.
-* `TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`: a concordance
-  which is the standard strip near the arc `{-i} × ℝ` is in connected-sum position once boosted far
-  enough.
-* `TauCeti.SmoothCircleEmbedding.exists_isConnectedSumPosition_boost`,
-  `TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition`: a knot standard near
-  the bottom point of the circle is concordant to a knot in connected-sum position.
-* `TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_mfderiv_eq`: so is a
-  knot tangent to the great circle at the bottom point.
-* `TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_two_le`: in a sphere of
-  dimension at least two, every knot is concordant to a knot in connected-sum position.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_boost`: a boosted knot is concordant to the
+  knot.
+* {forward}`TauCeti.SmoothCircleEmbedding.sphereBoostDiffeotopy_greatCircle_circleBoostDiffeotopy`,
+  {forward}`TauCeti.SmoothCircleEmbedding.boost_greatCircle`: along the great circle the boosts of
+  the sphere and of the circle cancel, so boosting preserves the great circle.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`: a
+  concordance which is the standard strip near the arc $`\{-i\} \times \mathbb{R}` is in
+  connected-sum position once boosted far enough.
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_isConnectedSumPosition_boost`,
+  {forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition`: a knot standard
+  near the bottom point of the circle is concordant to a knot in connected-sum position.
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_mfderiv_eq`:
+  so is a knot tangent to the great circle at the bottom point.
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_isConnectedSumPosition_of_two_le`: in a
+  sphere of dimension at least two, every knot is concordant to a knot in connected-sum position.
 
 ## References
 
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the concordance group, whose operation is the connected sum).
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, Graduate Texts in Mathematics 149,
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, Graduate Texts in Mathematics 149,
   3rd ed., Springer (2019), Section 4.5 (Möbius transformations of the sphere).
 -/
 
@@ -113,15 +119,15 @@ attribute [local instance] finrank_real_complex_fact'
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {ι : ℂ →ₗᵢ[ℝ] E}
 
-/-- The **boosted knot**: `K` moved by the boost of rapidity `a` toward `ι i` in the ambient
-sphere, and reparametrized by the boost of rapidity `-a` toward `i` of the circle, which undoes
-the ambient boost along the great circle `ι`. -/
+/-- The *boosted knot*: {lean}`K` moved by the boost of rapidity {lean}`a` toward $`\iota i` in the
+ambient sphere, and reparametrized by the boost of rapidity $`-a` toward $`i` of the circle, which
+undoes the ambient boost along the great circle {lean}`ι`. -/
 def boost (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ) (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   (K.transDiffeomorph (sphereBoostDiffeotopy ι.norm_map_I a).final).compDiffeomorph
     (circleBoostDiffeotopy (-a)).final
 
-/-- The boosted knot boosts `K` after undoing the boost on the parameter circle. -/
+/-- The boosted knot boosts {lean}`K` after undoing the boost on the parameter circle. -/
 theorem coe_boost_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) (w : Circle) :
     (boost ι a K w : E) =
@@ -129,18 +135,18 @@ theorem coe_boost_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
   rw [boost, SmoothEmbedding.compDiffeomorph_apply, SmoothEmbedding.transDiffeomorph_apply,
     coe_sphereBoostDiffeotopy_final_apply]
 
-/-- The **boost concordance** from `K` to the boosted knot
-`TauCeti.SmoothCircleEmbedding.boost ι a K`: the joint trace of the boost diffeotopies of the
-sphere and of the circle. At time `t` it is `K` boosted toward `ι i` by rapidity `a s` in the
-sphere and reparametrized by the boost toward `i` of rapidity `-a s` of the circle, where
-`s = Real.smoothTransition (2 * t - 1 / 2)` runs from `0` to `1`. -/
+/-- The *boost concordance* from {lean}`K` to the boosted knot
+{lean}`TauCeti.SmoothCircleEmbedding.boost ι a K`: the joint trace of the boost diffeotopies of the
+sphere and of the circle. At time $`t` it is {lean}`K` boosted toward $`\iota i` by rapidity $`a s`
+in the sphere and reparametrized by the boost toward $`i` of rapidity $`-a s` of the circle, where
+{forward_lean}`s = Real.smoothTransition (2 * t - 1 / 2)` runs from $`0` to $`1`. -/
 def boostConcordance (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothEmbedding.Concordance K (boost ι a K) :=
   SmoothEmbedding.Concordance.ofDiffeotopies le_rfl _ _ K
 
-/-- The boost concordance at `(w, t)`: the boosts of the sphere and of the circle at the time
-`collaredSmoothTransitionUnit t`, applied around `K`. -/
+/-- The boost concordance at $`(w, t)`: the boosts of the sphere and of the circle at the time
+{forward_lean}`collaredSmoothTransitionUnit t`, applied around {lean}`K`. -/
 @[simp]
 theorem boostConcordance_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) (p : Circle × ℝ) :
@@ -151,14 +157,15 @@ theorem boostConcordance_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
             (collaredSmoothTransitionUnit p.2, p.1))), p.2) :=
   SmoothEmbedding.Concordance.ofDiffeotopies_apply le_rfl _ _ K p
 
-/-- **A boosted knot is concordant to the knot**, through the boost concordance. -/
+/-- *A boosted knot is concordant to the knot*, through the boost concordance. -/
 theorem concordant_boost (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothEmbedding.Concordant K (boost ι a K) :=
   SmoothEmbedding.Concordant.of_concordance (boostConcordance ι a K)
 
-/-- Along the great circle `ι`, the boost diffeotopy of the sphere toward `ι i` of rapidity `a`
-undoes, at every time `s`, the boost diffeotopy of the circle toward `i` of rapidity `-a`. -/
+/-- Along the great circle {lean}`ι`, the boost diffeotopy of the sphere toward $`\iota i` of
+rapidity {lean}`a` undoes, at every time {lean}`s`, the boost diffeotopy of the circle toward $`i`
+of rapidity $`-a`. -/
 @[simp]
 theorem sphereBoostDiffeotopy_greatCircle_circleBoostDiffeotopy (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ)
     (s : unitInterval) (w : Circle) :
@@ -169,7 +176,7 @@ theorem sphereBoostDiffeotopy_greatCircle_circleBoostDiffeotopy (ι : ℂ →ₗ
   rw [coe_sphereBoostDiffeotopy_apply, coe_greatCircle_apply, LinearIsometry.sphereBoost_map,
     sphereBoost_circleBoostDiffeotopy_neg, coe_greatCircle_apply]
 
-/-- Where the parameter, boosted back, lands on a stretch of `K` along the great circle, the
+/-- Where the parameter, boosted back, lands on a stretch of {lean}`K` along the great circle, the
 boosted knot is the great circle. -/
 private theorem boost_apply_eq_greatCircle (a : ℝ)
     {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} {w : Circle}
@@ -180,7 +187,7 @@ private theorem boost_apply_eq_greatCircle (a : ℝ)
     Diffeotopy.final_apply, Diffeotopy.final_apply,
     sphereBoostDiffeotopy_greatCircle_circleBoostDiffeotopy]
 
-/-- **Boosting preserves the great circle.** -/
+/-- *Boosting preserves the great circle.* -/
 @[simp]
 theorem boost_greatCircle (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ) :
     boost ι a (greatCircle (n := n) ι) = greatCircle ι :=
@@ -198,16 +205,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {ι : ℂ →ₗᵢ[ℝ] E}
   {K K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- The **boosted concordance**: a concordance `F` from `K` to `K'` moved by the boost of rapidity
-`a` toward `ι i` in the sphere factor, and reparametrized by the boost of rapidity `-a` toward `i`
-of the circle. It is a concordance between the boosted knots
-`TauCeti.SmoothCircleEmbedding.boost ι a K` and `boost ι a K'`. -/
+/-- The *boosted concordance*: a concordance {lean}`F` from {lean}`K` to {lean}`K'` moved by the
+boost of rapidity {lean}`a` toward $`\iota i` in the sphere factor, and reparametrized by the boost
+of rapidity $`-a` toward $`i` of the circle. It is a concordance between the boosted knots
+{lean}`TauCeti.SmoothCircleEmbedding.boost ι a K` and
+{lean}`TauCeti.SmoothCircleEmbedding.boost ι a K'`. -/
 def boost (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ) (F : Concordance K K') :
     Concordance (K.boost ι a) (K'.boost ι a) :=
   (F.transDiffeomorph (sphereBoostDiffeotopy ι.norm_map_I a).final).compDiffeomorph
     (circleBoostDiffeotopy (-a)).final
 
-/-- The boosted concordance boosts `F` after undoing the boost on the parameter circle. -/
+/-- The boosted concordance boosts {lean}`F` after undoing the boost on the parameter circle. -/
 @[simp]
 theorem boost_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ) (F : Concordance K K') (p : Circle × ℝ) :
     F.boost ι a p =
@@ -216,9 +224,10 @@ theorem boost_apply (ι : ℂ →ₗᵢ[ℝ] E) (a : ℝ) (F : Concordance K K')
         (F ((circleBoostDiffeotopy (m := ∞) (-a)).final p.1, p.2)).2) :=
   (compDiffeomorph_apply _ _ p).trans (transDiffeomorph_apply _ _ _)
 
-/-- **Boosting a concordance into connected-sum position.** A concordance which is the standard
-strip `(z, t) ↦ (ι z, t)` for all times `t` and all parameters `z` near the bottom point `-i` of
-the circle is in connected-sum position for `ι` once boosted far enough toward `ι i`. -/
+/-- *Boosting a concordance into connected-sum position.* A concordance which is the standard strip
+$`(z, t) \mapsto (\iota z, t)` for all times $`t` and all parameters $`z` near the bottom point
+$`-i` of the circle is in connected-sum position for {lean}`ι` once boosted far enough toward
+$`\iota i`. -/
 theorem eventually_isConnectedSumPosition_boost {F : Concordance K K'} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I)
     (hF : ∀ᶠ z in 𝓝 z₀, ∀ t, F (z, t) = (greatCircle (n := n) ι z, t)) :
@@ -272,9 +281,9 @@ attribute [local instance] finrank_real_complex_fact'
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {ι : ℂ →ₗᵢ[ℝ] E}
 
-/-- **Boosting into connected-sum position.** A knot that agrees with the great circle `ι` near
-the bottom point `-i` of the circle is in connected-sum position for `ι` once boosted far enough
-toward `ι i`. -/
+/-- *Boosting into connected-sum position.* A knot that agrees with the great circle {lean}`ι` near
+the bottom point $`-i` of the circle is in connected-sum position for {lean}`ι` once boosted far
+enough toward $`\iota i`. -/
 theorem exists_isConnectedSumPosition_boost
     {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I) (hK : ⇑K =ᶠ[𝓝 z₀] ⇑(greatCircle (n := n) ι)) :
@@ -284,19 +293,19 @@ theorem exists_isConnectedSumPosition_boost
     (hK.mono fun z hz t => by rw [SmoothEmbedding.Concordance.refl_apply, hz])).exists.elim
     fun a ha => ⟨a, ha.initial⟩
 
-/-- **A knot standard near a point is concordant to a knot in connected-sum position.** A knot that
-agrees with the great circle `ι` near the bottom point `-i` of the circle is concordant to a knot
-in connected-sum position for `ι`. -/
+/-- *A knot standard near a point is concordant to a knot in connected-sum position.* A knot that
+agrees with the great circle {lean}`ι` near the bottom point $`-i` of the circle is concordant to a
+knot in connected-sum position for {lean}`ι`. -/
 theorem exists_concordant_isConnectedSumPosition
     {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I) (hK : ⇑K =ᶠ[𝓝 z₀] ⇑(greatCircle (n := n) ι)) :
     ∃ K', SmoothEmbedding.Concordant K K' ∧ IsConnectedSumPosition ι K' :=
   (exists_isConnectedSumPosition_boost hz₀ hK).elim fun a ha => ⟨_, concordant_boost ι a K, ha⟩
 
-/-- **A knot tangent to the great circle at the bottom point is concordant to a knot in
-connected-sum position.** A knot which agrees with the great circle `ι` to first order at the
-bottom point `-i` of the circle, having the same value and the same derivative there, is
-concordant to a knot in connected-sum position for `ι`. -/
+/-- *A knot tangent to the great circle at the bottom point is concordant to a knot in
+connected-sum position.* A knot which agrees with the great circle {lean}`ι` to first order at the
+bottom point $`-i` of the circle, having the same value and the same derivative there, is
+concordant to a knot in connected-sum position for {lean}`ι`. -/
 theorem exists_concordant_isConnectedSumPosition_of_mfderiv_eq
     {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I) (h₀ : K z₀ = greatCircle (n := n) ι z₀)
@@ -309,10 +318,11 @@ theorem exists_concordant_isConnectedSumPosition_of_mfderiv_eq
   exact ⟨K', (SmoothEmbedding.Concordant.of_smoothIsotopic (smoothIsotopic_def.2 ⟨F⟩) (by simp)
     le_rfl).trans hK', hpos⟩
 
-/-- **Every knot is concordant to a knot in connected-sum position.** In a sphere of dimension at
-least two, a knot is first moved by an ambient isotopy to agree with the great circle `ι` to first
-order at the bottom point `-i` (`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`),
-and then straightened and boosted into connected-sum position. -/
+/-- *Every knot is concordant to a knot in connected-sum position.* In a sphere of dimension at
+least two, a knot is first moved by an ambient isotopy to agree with the great circle {lean}`ι` to
+first order at the bottom point $`-i`
+({name}`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`), and then straightened and
+boosted into connected-sum position. -/
 theorem exists_concordant_isConnectedSumPosition_of_two_le (hn : 2 ≤ n) (ι : ℂ →ₗᵢ[ℝ] E)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     ∃ K', SmoothEmbedding.Concordant K K' ∧ IsConnectedSumPosition ι K' := by

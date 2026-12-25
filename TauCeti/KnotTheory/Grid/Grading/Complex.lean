@@ -9,6 +9,9 @@ public import TauCeti.KnotTheory.Grid.Grading.Chain
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 import TauCeti.KnotTheory.Grid.Differential.Square.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded fully blocked grid complex
@@ -20,19 +23,19 @@ the total chain module intertwines the differentials, so square-zero follows fro
 complex. This supplies the graded fully blocked complex whose Euler characteristic agrees with
 the Alexander-graded chain Euler characteristic.
 
-The coefficient field is `ZMod 2`, as for the total fully blocked differential. The diagram has
-an odd number of components so that its Alexander grading is integral. The differential lowers
+The coefficient field is {lean}`ZMod 2`, as for the total fully blocked differential. The diagram
+has an odd number of components so that its Alexander grading is integral. The differential lowers
 Maslov degree by one and preserves Alexander degree.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.gradedFullyBlockedDifferential`: the differential between
-  consecutive Maslov degrees at fixed Alexander degree.
-* `TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplex`: the resulting chain complex.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedFullyBlockedDifferential`: the differential
+  between consecutive Maslov degrees at fixed Alexander degree.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplex`: the resulting chain complex.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3--4.4.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3--4.4.
 -/
 
 public section
@@ -43,7 +46,7 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- A fully blocked empty rectangle lowers the bidegree by `(1, 0)`. -/
+/-- A fully blocked empty rectangle lowers the bidegree by $`(1, 0)`. -/
 theorem bidegree_eq_sub_of_mem_fullyBlockedRectangles {x y : GridState n}
     {r : GridRectangleBetween x y} (hr : r ∈ G.val.fullyBlockedRectangles x y) :
     G.bidegree y = G.bidegree x - (1, 0) := by
@@ -63,8 +66,8 @@ theorem bidegree_eq_sub_of_mem_fullyBlockedRectangles {x y : GridState n}
   · simp only [bidegree_snd, Prod.snd_sub, sub_zero]
     exact hA'.symm
 
-/-- A nonzero fully blocked rectangle count from `x` to `y` implies
-`G.bidegree y = G.bidegree x - (1, 0)`. -/
+/-- A nonzero fully blocked rectangle count from {lean}`x` to {lean}`y` implies
+{lean}`G.bidegree y = G.bidegree x - (1, 0)`. -/
 theorem bidegree_eq_sub_of_fullyBlockedRectangleCount_ne_zero {x y : GridState n}
     (h : G.val.fullyBlockedRectangleCount x y ≠ 0) :
     G.bidegree y = G.bidegree x - (1, 0) := by
@@ -91,8 +94,8 @@ theorem fullyBlockedDifferential_bigradedChainInclusion_apply_eq_zero_of_ne (g :
     rw [hz, mul_zero]
   · simp [G.bigradedChainInclusion_apply, hx]
 
-/-- The fully blocked differential sends the homogeneous part of bidegree `g` of a chain to the
-part of bidegree `g - (1, 0)` of its differential. -/
+/-- The fully blocked differential sends the homogeneous part of bidegree {lean}`g` of a chain to
+the part of bidegree $`g - (1, 0)` of its differential. -/
 theorem fullyBlockedDifferential_bigradedChainInclusion_bigradedChainProjection (g : ℤ × ℤ)
     (c : GridChain (ZMod 2) n) :
     G.val.fullyBlockedDifferential
@@ -105,7 +108,8 @@ theorem fullyBlockedDifferential_bigradedChainInclusion_bigradedChainProjection 
   rw [GridDiagram.fullyBlockedDifferential_single_apply] at h
   exact hy ((G.bidegree_eq_sub_of_fullyBlockedRectangleCount_ne_zero h).trans (sub_eq_add_neg _ _))
 
-/-- The fully blocked differential from Maslov degree `m + 1` to `m` at Alexander degree `a`. -/
+/-- The fully blocked differential from Maslov degree $`m + 1` to {lean}`m` at Alexander degree
+{lean}`a`. -/
 noncomputable def gradedFullyBlockedDifferential (a m : ℤ) :
     G.BigradedChainPiece (ZMod 2) (m + 1, a) →ₗ[ZMod 2]
       G.BigradedChainPiece (ZMod 2) (m, a) :=
@@ -145,7 +149,7 @@ theorem gradedFullyBlockedDifferential_comp_eq_zero (a m : ℤ) :
     bigradedChainInclusion_gradedFullyBlockedDifferential]
   exact LinearMap.congr_fun G.val.fullyBlockedDifferential_comp_self_eq_zero _
 
-/-- The Maslov-graded fully blocked grid complex in Alexander degree `a`. -/
+/-- The Maslov-graded fully blocked grid complex in Alexander degree {lean}`a`. -/
 noncomputable def gradedFullyBlockedComplex (a : ℤ) : ChainComplex (ModuleCat (ZMod 2)) ℤ :=
   ChainComplex.of (fun m => ModuleCat.of (ZMod 2) (G.BigradedChainPiece (ZMod 2) (m, a)))
     (fun m => ModuleCat.ofHom (G.gradedFullyBlockedDifferential a m)) (fun m => by

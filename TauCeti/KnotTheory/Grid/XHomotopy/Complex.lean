@@ -12,62 +12,75 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.KnotTheory.Grid.Chain.Complex
 public import TauCeti.KnotTheory.Grid.Diagram.Components
 public import TauCeti.KnotTheory.Grid.XHomotopy.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by the grid variables is homotopic along a link component
 
-Let `X_k` be the `X`-marking of column `k` of a grid diagram, and let `O_j` be the `O`-marking in
-the row of `X_k`. In characteristic two, the `X`-marking homotopy `H_k` satisfies
+Let $`X_k` be the $`X`-marking of column $`k` of a grid diagram, and let $`O_j` be the $`O`-marking
+in the row of $`X_k`. In characteristic two, the $`X`-marking homotopy $`H_k` satisfies
 
-`∂⁻ ∘ H_k + H_k ∘ ∂⁻ = V_k + V_j`
+$`\partial^- \circ H_k + H_k \circ \partial^- = V_k + V_j`
 
-on the unblocked grid complex `GC⁻` (`unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp`):
-the off-diagonal matrix entries cancel in pairs and each diagonal entry is the sum of the weights
-of the two thin annuli through `X_k`. Hence multiplication by `V_k` and multiplication by `V_j` are
-chain homotopic (`unblockedComplexXHomotopy`), and so induce the same map on homology.
+on the unblocked grid complex $`GC^-`
+({forward (full := TauCeti.GridDiagram.unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp)}`unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp`):
+the off-diagonal matrix entries cancel in pairs and each diagonal entry is the sum of the weights of
+the two thin annuli through $`X_k`. Hence multiplication by $`V_k` and multiplication by $`V_j` are
+chain homotopic
+({forward (full := TauCeti.GridDiagram.unblockedComplexXHomotopy)}`unblockedComplexXHomotopy`), and
+so induce the same map on homology.
 
-Walking from `O_j` along its row to `X_k` and then along column `k` to `O_k` is one step of the
-component permutation, so `k = componentPerm j`. Consequently the multiplications by any two
-variables belonging to the same link component are chain homotopic
-(`nonempty_homotopy_X_smul_of_pow_componentPerm_apply`) and act identically on the homology of
-`GC⁻` (`homologyMap_X_smul_eq_of_pow_componentPerm_apply`). For a knot grid there is a single
-component, so the action of `V_c` on the homology of `GC⁻` is independent of the choice of `c`
-(`IsKnot.homologyMap_X_smul_eq`).
+Walking from $`O_j` along its row to $`X_k` and then along column $`k` to $`O_k` is one step of the
+component permutation, so {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`k = componentPerm j`.
+Consequently the multiplications by any two variables belonging to the same link component are chain
+homotopic
+({forward (full := TauCeti.GridDiagram.nonempty_homotopy_X_smul_of_pow_componentPerm_apply)}`nonempty_homotopy_X_smul_of_pow_componentPerm_apply`)
+and act identically on the homology of $`GC^-`
+({forward (full := TauCeti.GridDiagram.homologyMap_X_smul_eq_of_pow_componentPerm_apply)}`homologyMap_X_smul_eq_of_pow_componentPerm_apply`).
+For a knot grid there is a single component, so the action of $`V_c` on the homology of $`GC^-` is
+independent of the choice of $`c`
+({forward (full := TauCeti.GridDiagram.IsKnot.homologyMap_X_smul_eq)}`IsKnot.homologyMap_X_smul_eq`).
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.componentPathXHomotopy`: the `m`-step sum of `X`-marking homotopies
-  walking along `componentPerm` from a column `c`.
-* `TauCeti.GridDiagram.unblockedComplexXHomotopy`: the chain homotopy `H_k` from
-  multiplication by `V_k` to multiplication by `V_j`.
-* `TauCeti.GridDiagram.unblockedComplexComponentHomotopy`: the chain homotopy from
-  multiplication by `V_{componentPerm c}` to multiplication by `V_c`.
-* `TauCeti.GridDiagram.IsKnot.XSmulHomotopy`: on a knot grid, the sum
-  `componentPathXHomotopy c (traversalIndex c c')` of `X`-marking homotopies along the knot from
-  `c` to `c'`, which in characteristic two satisfies `∂⁻ H + H ∂⁻ = V_c + V_c'`.
+* {forward}`TauCeti.GridDiagram.componentPathXHomotopy`: the $`m`-step sum of $`X`-marking
+  homotopies walking along {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`componentPerm` from a
+  column $`c`.
+* {forward}`TauCeti.GridDiagram.unblockedComplexXHomotopy`: the chain homotopy $`H_k` from
+  multiplication by $`V_k` to multiplication by $`V_j`.
+* {forward}`TauCeti.GridDiagram.unblockedComplexComponentHomotopy`: the chain homotopy from
+  multiplication by $`V_{\operatorname{componentPerm}(c)}` to multiplication by $`V_c`.
+* {forward}`TauCeti.GridDiagram.IsKnot.XSmulHomotopy`: on a knot grid, the sum
+  $`\operatorname{componentPathXHomotopy}(c, \operatorname{traversalIndex}(c, c'))` of $`X`-marking
+  homotopies along the knot from $`c` to $`c'`, which in characteristic two satisfies
+  $`\partial^- H + H \partial^- = V_c + V_{c'}`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_unblockedCoefficient_mul_XHomotopyCoefficient_add`: the matrix entries
-  of `∂⁻ ∘ H_k + H_k ∘ ∂⁻`.
-* `TauCeti.GridDiagram.unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp` and
-  `unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomotopy_comp`:
-  the homotopy identities for a single `X`-marking homotopy and an `m`-step path sum.
-* `TauCeti.GridDiagram.IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp`:
-  on a knot grid, `∂⁻ H + H ∂⁻ = V_c + V_c'` for `H = hG.XSmulHomotopy R c c'`.
-* `TauCeti.GridDiagram.IsKnot.unblockedDifferential_add_XSmulHomotopy_left` and
-  `TauCeti.GridDiagram.IsKnot.unblockedDifferential_add_XSmulHomotopy_right`: if `∂⁻ x = V_c a`,
-  then `∂⁻(x + H a) = V_c' a`, and symmetrically.
-* `TauCeti.GridDiagram.nonempty_homotopy_X_smul_of_pow_componentPerm_apply` and
-  `TauCeti.GridDiagram.homologyMap_X_smul_eq_of_pow_componentPerm_apply`: the multiplications by
-  two variables on the same link component are chain homotopic and agree on homology.
-* `TauCeti.GridDiagram.IsKnot.nonempty_homotopy_X_smul` and
-  `TauCeti.GridDiagram.IsKnot.homologyMap_X_smul_eq`: on a knot grid, the multiplications by any
-  two variables are chain homotopic and agree on homology.
+* {forward}`TauCeti.GridDiagram.sum_unblockedCoefficient_mul_XHomotopyCoefficient_add`: the matrix
+  entries of $`\partial^- \circ H_k + H_k \circ \partial^-`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp` and
+  {forward (full := TauCeti.GridDiagram.unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomotopy_comp)}`unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomotopy_comp`:
+  the homotopy identities for a single $`X`-marking homotopy and an $`m`-step path sum.
+* {forward}`TauCeti.GridDiagram.IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp`:
+  on a knot grid, $`\partial^- H + H \partial^- = V_c + V_{c'}` for
+  $`H = \operatorname{XSmulHomotopy}(hG, R, c, c')`.
+* {forward}`TauCeti.GridDiagram.IsKnot.unblockedDifferential_add_XSmulHomotopy_left` and
+  {forward}`TauCeti.GridDiagram.IsKnot.unblockedDifferential_add_XSmulHomotopy_right`: if
+  $`\partial^- x = V_c a`, then $`\partial^-(x + H a) = V_{c'} a`, and symmetrically.
+* {forward}`TauCeti.GridDiagram.nonempty_homotopy_X_smul_of_pow_componentPerm_apply` and
+  {forward}`TauCeti.GridDiagram.homologyMap_X_smul_eq_of_pow_componentPerm_apply`: the
+  multiplications by two variables on the same link component are chain homotopic and agree on
+  homology.
+* {forward}`TauCeti.GridDiagram.IsKnot.nonempty_homotopy_X_smul` and
+  {forward}`TauCeti.GridDiagram.IsKnot.homologyMap_X_smul_eq`: on a knot grid, the multiplications
+  by any two variables are chain homotopic and agree on homology.
 
 ## References
 
-This is Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Lemma 4.6.9 and its
+This is Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Lemma 4.6.9 and its
 consequence that the variables of one component act identically on unblocked grid homology.
 -/
 
@@ -85,43 +98,48 @@ section PathHomotopy
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The `m`-step sum of `X`-marking homotopies walking along `componentPerm` from column `c`. In
-characteristic two it provides a chain homotopy between multiplication by `V_c` and multiplication
-by `V_{(componentPerm ^ m) c}`. -/
+/-- The {lean}`m`-step sum of {name}`X`-marking homotopies walking along {name}`componentPerm` from
+column {lean}`c`. In characteristic two it provides a chain homotopy between multiplication by
+$`V_c` and multiplication by $`V_{(\operatorname{componentPerm}^m)(c)}`. -/
 noncomputable def componentPathXHomotopy (c : Fin n) (m : ℕ) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   ∑ t ∈ Finset.range m, G.XHomotopy R ((G.componentPerm ^ (t + 1)) c)
 
-/-- Walking zero steps along `componentPerm` gives the zero homotopy. -/
+/-- Walking zero steps along {name}`componentPerm` gives the zero homotopy. -/
 @[simp]
 theorem componentPathXHomotopy_zero (c : Fin n) :
     G.componentPathXHomotopy R c 0 = 0 := by
   simp [componentPathXHomotopy]
 
-/-- Walking `m + 1` steps adds the `X`-marking homotopy at `(componentPerm ^ (m + 1)) c`. -/
+/-- Walking $`m + 1` steps adds the {name}`X`-marking homotopy at
+{forward_lean}`(componentPerm ^ (m + 1)) c`. -/
 @[simp]
 theorem componentPathXHomotopy_succ (c : Fin n) (m : ℕ) :
     G.componentPathXHomotopy R c (m + 1) =
       G.componentPathXHomotopy R c m + G.XHomotopy R ((G.componentPerm ^ (m + 1)) c) := by
   simp [componentPathXHomotopy, Finset.sum_range_succ]
 
-/-- Evaluating `componentPathXHomotopy` on a chain sums the constituent `X`-marking homotopies. -/
+/-- Evaluating {name}`componentPathXHomotopy` on a chain sums the constituent {name}`X`-marking
+homotopies. -/
 theorem componentPathXHomotopy_apply (c : Fin n) (m : ℕ) (x : GridChainMinus R n) :
     G.componentPathXHomotopy R c m x =
       ∑ t ∈ Finset.range m, G.XHomotopy R ((G.componentPerm ^ (t + 1)) c) x := by
   simp [componentPathXHomotopy]
 
-/-- On a knot grid, the sum `componentPathXHomotopy c (traversalIndex c c')` of `X`-marking
-homotopies along the knot from `c` to `c'` (`IsKnot.XSmulHomotopy_eq_componentPathXHomotopy`). In
-characteristic two it is a map `H` on `GC⁻` with `∂⁻ H + H ∂⁻ = V_c + V_c'`, a null-homotopy of
-multiplication by `V_c + V_c'`
-(`IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp`). -/
+/-- On a knot grid, the sum
+$`\operatorname{componentPathXHomotopy}(c, \operatorname{traversalIndex}(c, c'))` of
+{name}`X`-marking homotopies along the knot from {lean}`c` to {lean}`c'`
+({forward}`IsKnot.XSmulHomotopy_eq_componentPathXHomotopy`). In characteristic two it is a map $`H`
+on $`GC^-` with $`\partial^- H + H \partial^- = V_c + V_{c'}`, a null-homotopy of multiplication by
+$`V_c + V_c'` ({forward}`IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp`).
+-/
 noncomputable def IsKnot.XSmulHomotopy {G : GridDiagram n} (hG : G.IsKnot) (c c' : Fin n) :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   G.componentPathXHomotopy R c (hG.traversalIndex c c')
 
-/-- The null-homotopy `hG.XSmulHomotopy R c c'` is the sum of the `X`-marking homotopies along the
-`traversalIndex c c'` steps of the knot from `c` to `c'`. -/
+/-- The null-homotopy {lean}`hG.XSmulHomotopy R c c'` is the sum of the {name}`X`-marking homotopies
+along the {forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`traversalIndex c c'` steps of the knot
+from {lean}`c` to {lean}`c'`. -/
 theorem IsKnot.XSmulHomotopy_eq_componentPathXHomotopy {G : GridDiagram n} (hG : G.IsKnot)
     (c c' : Fin n) :
     hG.XSmulHomotopy R c c' = G.componentPathXHomotopy R c (hG.traversalIndex c c') :=
@@ -133,8 +151,9 @@ section Matrix
 
 variable (R : Type*) [CommSemiring R] [CharP R 2]
 
-/-- In characteristic two the matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻` vanish off the diagonal
-and equal `V_k + V_j` on it, where `O_j` is the `O`-marking in the row of `X_k`. -/
+/-- In characteristic two the matrix entries of $`\partial^- \circ H_k + H_k \circ \partial^-`
+vanish off the diagonal and equal $`V_k + V_j` on it, where $`O_j` is the {name}`O`-marking in the
+row of $`X_k`. -/
 theorem sum_unblockedCoefficient_mul_XHomotopyCoefficient_add (k : Fin n) (x z : GridState n) :
     ∑ y : GridState n, (G.unblockedCoefficient R x y * G.XHomotopyCoefficient R k y z +
         G.XHomotopyCoefficient R k x y * G.unblockedCoefficient R y z) =
@@ -151,8 +170,9 @@ theorem sum_unblockedCoefficient_mul_XHomotopyCoefficient_add (k : Fin n) (x z :
       exact Finset.sum_eq_zero fun D _ => absurd (Subsingleton.elim _ _) D.first.left_ne_right
   · exact G.sum_XHomotopyDecompositions_eq_zero R k (Ne.symm h)
 
-/-- The homotopy identity `∂⁻ ∘ H_k + H_k ∘ ∂⁻ = V_k + V_j` on the unblocked grid complex in
-characteristic two, where `O_j` is the `O`-marking in the row of `X_k`. -/
+/-- The homotopy identity $`\partial^- \circ H_k + H_k \circ \partial^- = V_k + V_j` on the
+unblocked grid complex in characteristic two, where $`O_j` is the {name}`O`-marking in the row of
+$`X_k`. -/
 theorem unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp (k : Fin n) :
     G.unblockedDifferential R ∘ₗ G.XHomotopy R k + G.XHomotopy R k ∘ₗ G.unblockedDifferential R =
       (MvPolynomial.X k + MvPolynomial.X (G.O.transpose (G.X k)) : MvPolynomial (Fin n) R) •
@@ -173,8 +193,9 @@ theorem unblockedDifferential_comp_XHomotopy_add_XHomotopy_comp (k : Fin n) :
   simp only [eq_comm (a := z), ← G.sum_unblockedCoefficient_mul_XHomotopyCoefficient_add R k x z]
   exact Finset.sum_congr rfl fun y _ => add_comm _ _
 
-/-- In characteristic two, the `m`-step component-path `X`-homotopy satisfies
-`∂⁻ ∘ H + H ∘ ∂⁻ = (V_c + V_{(componentPerm ^ m) c}) • id`. -/
+/-- In characteristic two, the {lean}`m`-step component-path {name}`X`-homotopy satisfies
+$`\partial^- \circ H + H \circ \partial^- = (V_c + V_{(\operatorname{componentPerm}^m)(c)}) \cdot \operatorname{id}`.
+-/
 theorem unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomotopy_comp
     (c : Fin n) (m : ℕ) :
     G.unblockedDifferential R ∘ₗ G.componentPathXHomotopy R c m +
@@ -195,7 +216,8 @@ theorem unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomo
           abel
       _ = _ := by rw [CharTwo.add_self_eq_zero, zero_add]
 
-/-- The homotopy identity `∂⁻ H + H ∂⁻ = V_c + V_c'` for `H = hG.XSmulHomotopy R c c'`. -/
+/-- The homotopy identity $`\partial^- H + H \partial^- = V_c + V_{c'}` for
+$`H = \operatorname{XSmulHomotopy}(hG, R, c, c')`. -/
 theorem IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp {G : GridDiagram n}
     (hG : G.IsKnot) (c c' : Fin n) :
     G.unblockedDifferential R ∘ₗ hG.XSmulHomotopy R c c' +
@@ -206,8 +228,9 @@ theorem IsKnot.unblockedDifferential_comp_XSmulHomotopy_add_XSmulHomotopy_comp {
     G.unblockedDifferential_comp_componentPathXHomotopy_add_componentPathXHomotopy_comp R c
       (hG.traversalIndex c c')
 
-/-- On a cycle `a`, the `X`-marking homotopy `H = hG.XSmulHomotopy R c c'` has boundary
-`∂⁻(H a) = (V_c + V_c') a`. -/
+/-- On a cycle {lean}`a`, the {name}`X`-marking homotopy
+$`H = \operatorname{XSmulHomotopy}(hG, R, c, c')` has boundary
+$`\partial^-(H a) = (V_c + V_{c'}) a`. -/
 theorem IsKnot.unblockedDifferential_XSmulHomotopy_of_eq_zero {G : GridDiagram n}
     (hG : G.IsKnot) (c c' : Fin n) {a : GridChainMinus R n}
     (ha : G.unblockedDifferential R a = 0) :
@@ -217,8 +240,9 @@ theorem IsKnot.unblockedDifferential_XSmulHomotopy_of_eq_zero {G : GridDiagram n
   simpa only [LinearMap.add_apply, LinearMap.comp_apply, ha, map_zero, add_zero,
     LinearMap.smul_apply, LinearMap.id_apply] using h
 
-/-- If `∂⁻ x = V_c a`, then `∂⁻(x + H a) = V_c' a` for the `X`-marking homotopy
-`H = hG.XSmulHomotopy R c c'` between the actions of `V_c` and `V_c'`. -/
+/-- If $`\partial^- x = V_c a`, then $`\partial^-(x + H a) = V_{c'} a` for the {name}`X`-marking
+homotopy $`H = \operatorname{XSmulHomotopy}(hG, R, c, c')` between the actions of $`V_c` and
+$`V_c'`. -/
 theorem IsKnot.unblockedDifferential_add_XSmulHomotopy_left {G : GridDiagram n} (hG : G.IsKnot)
     (c c' : Fin n) (x a : GridChainMinus R n)
     (hx : G.unblockedDifferential R x = (MvPolynomial.X c : MvPolynomial (Fin n) R) • a) :
@@ -228,8 +252,9 @@ theorem IsKnot.unblockedDifferential_add_XSmulHomotopy_left {G : GridDiagram n} 
     (G.unblockedDifferential_eq_zero_of_eq_X_smul R hx), add_smul, ← add_assoc, ← add_smul,
     CharTwo.add_self_eq_zero, zero_smul, zero_add]
 
-/-- If `∂⁻ x = V_c' a`, then `∂⁻(x + H a) = V_c a` for the `X`-marking homotopy
-`H = hG.XSmulHomotopy R c c'` between the actions of `V_c` and `V_c'`. -/
+/-- If $`\partial^- x = V_{c'} a`, then $`\partial^-(x + H a) = V_c a` for the {name}`X`-marking
+homotopy $`H = \operatorname{XSmulHomotopy}(hG, R, c, c')` between the actions of $`V_c` and
+$`V_c'`. -/
 theorem IsKnot.unblockedDifferential_add_XSmulHomotopy_right {G : GridDiagram n} (hG : G.IsKnot)
     (c c' : Fin n) (x a : GridChainMinus R n)
     (hx : G.unblockedDifferential R x = (MvPolynomial.X c' : MvPolynomial (Fin n) R) • a) :
@@ -245,9 +270,9 @@ end Matrix
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The `X`-marking homotopy `H_k` as a chain homotopy on the unblocked grid complex, from
-multiplication by `V_k` to multiplication by `V_j`, where `O_j` is the `O`-marking in the row of
-`X_k`. -/
+/-- The {name}`X`-marking homotopy $`H_k` as a chain homotopy on the unblocked grid complex, from
+multiplication by $`V_k` to multiplication by $`V_j`, where $`O_j` is the {name}`O`-marking in the
+row of $`X_k`. -/
 noncomputable def unblockedComplexXHomotopy (k : Fin n) :
     Homotopy ((MvPolynomial.X k : MvPolynomial (Fin n) R) • 𝟙 (G.unblockedComplex R))
       ((MvPolynomial.X (G.O.transpose (G.X k)) : MvPolynomial (Fin n) R) •
@@ -274,8 +299,8 @@ noncomputable def unblockedComplexXHomotopy (k : Fin n) :
     rw [add_comm (G.XHomotopy R k ∘ₗ _), hid, ← add_smul, add_assoc, CharTwo.add_self_eq_zero,
       add_zero]
 
-/-- The chain homotopy from multiplication by `V_{componentPerm c}` to multiplication by `V_c`:
-the two `O`-markings are consecutive on a link component. -/
+/-- The chain homotopy from multiplication by $`V_{\operatorname{componentPerm}(c)}` to
+multiplication by $`V_c`: the two {name}`O`-markings are consecutive on a link component. -/
 noncomputable def unblockedComplexComponentHomotopy (c : Fin n) :
     Homotopy ((MvPolynomial.X (G.componentPerm c) : MvPolynomial (Fin n) R) •
         𝟙 (G.unblockedComplex R))
@@ -316,7 +341,7 @@ theorem IsKnot.nonempty_homotopy_X_smul {G : GridDiagram n} (hG : G.IsKnot) (c c
     (G.componentPerm_apply_ne_self c) (G.componentPerm_apply_ne_self c')
   exact G.nonempty_homotopy_X_smul_of_pow_componentPerm_apply R i hi
 
-/-- On a knot grid, all the variables `V_c` act identically on the homology of the unblocked grid
+/-- On a knot grid, all the variables $`V_c` act identically on the homology of the unblocked grid
 complex. -/
 theorem IsKnot.homologyMap_X_smul_eq {G : GridDiagram n} (hG : G.IsKnot) (c c' : Fin n) :
     HomologicalComplex.homologyMap

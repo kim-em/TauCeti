@@ -11,6 +11,9 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.Repartition
 
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangle--pentagon decompositions for grid commutation
@@ -21,87 +24,91 @@ in the other, a pentagon is followed by a rectangle in the commuted diagram. Thi
 the two kinds of decomposition and rewrites the two matrix products in the chain-map equation as
 sums over them.
 
-For a column turn `C` (`GridDiagram.ColumnTurn`) for `G`, write `G'` for the diagram obtained by
-swapping the columns of `C`, and `Phi` for `GridDiagram.pentagonMap`. The coefficient of
-`Phi (partial x)` at `z` is the sum over
-`GridRectanglePentagonDecomposition C.column C.turnRow x z`; its weight is the rectangle weight,
-renamed into the coefficient variables of `G'`, times the pentagon weight. The coefficient of
-`partial' (Phi x)` is the sum over `GridPentagonRectangleDecomposition C.column C.turnRow x z`;
-its weight is the pentagon weight times the rectangle weight in `G'`.
+For a column turn $`C` ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`) for
+$`G`, write $`G'` for the diagram obtained by swapping the columns of $`C`, and $`\Phi` for
+{name (full := TauCeti.GridDiagram.pentagonMap)}`GridDiagram.pentagonMap`. The coefficient of
+$`\Phi(\partial(x))` at $`z` is the sum over
+{name (full := TauCeti.GridRectanglePentagonDecomposition)}`GridRectanglePentagonDecomposition` for
+the column and turn row of $`C` (C.column, C.turnRow), from $`x` to $`z`; its weight is the
+rectangle weight, renamed into the coefficient variables of $`G'`, times the pentagon weight. The
+coefficient of $`\partial'(\Phi(x))` is the sum over
+{name (full := TauCeti.GridPentagonRectangleDecomposition)}`GridPentagonRectangleDecomposition` for
+the column and turn row of $`C` (C.column, C.turnRow), from $`x` to $`z`; its weight is the pentagon
+weight times the rectangle weight in $`G'`.
 
-These are the terms of the chain-map equation in which the pentagon turns on its terminal side.
-The commutation map `GridDiagram.commutationMap` also counts pentagons turning on their initial
-side, and some composite domains here are matched only by decompositions involving those, so
-these two finite sets cannot be matched with each other alone. Keeping the counting identities
-here separate from the geometric pairing makes the target of the juxtaposition argument
-explicit.
+These are the terms of the chain-map equation in which the pentagon turns on its terminal side. The
+commutation map
+{name (scope := "TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Basic")}`TauCeti.GridDiagram.commutationMap`
+also counts pentagons turning on their initial side, and some composite domains here are matched
+only by decompositions involving those, so these two finite sets cannot be matched with each other
+alone. Keeping the counting identities here separate from the geometric pairing makes the target of
+the juxtaposition argument explicit.
 
 ## Main definitions
 
-* `TauCeti.GridRectanglePentagonDecomposition`: a rectangle followed by a pentagon.
-* `TauCeti.GridPentagonRectangleDecomposition`: a pentagon followed by a rectangle.
-* `TauCeti.GridRectanglePentagonDecomposition.toRectangleDecomposition` and
-  `TauCeti.GridPentagonRectangleDecomposition.toRectangleDecomposition`: forget the distinguished
-  turn point and retain the underlying pair of rectangles.
-* `TauCeti.GridDiagram.rectanglePentagonDecompositions`: the first kind counted in the
+* {forward}`TauCeti.GridRectanglePentagonDecomposition`: a rectangle followed by a pentagon.
+* {forward}`TauCeti.GridPentagonRectangleDecomposition`: a pentagon followed by a rectangle.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.toRectangleDecomposition` and
+  {forward}`TauCeti.GridPentagonRectangleDecomposition.toRectangleDecomposition`: forget the
+  distinguished turn point and retain the underlying pair of rectangles.
+* {forward}`TauCeti.GridDiagram.rectanglePentagonDecompositions`: the first kind counted in the
   chain-map equation.
-* `TauCeti.GridDiagram.pentagonRectangleDecompositions`: the second kind counted there.
+* {forward}`TauCeti.GridDiagram.pentagonRectangleDecompositions`: the second kind counted there.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_rename_unblockedCoefficient_mul_pentagonCoefficient` and
-  `TauCeti.GridDiagram.sum_pentagonCoefficient_mul_unblockedCoefficient_swapColumns` rewrite the
-  two matrix products as sums over composite domains.
-* `TauCeti.GridDiagram.pentagonMap_unblockedDifferential_single_apply` and
-  `TauCeti.GridDiagram.unblockedDifferential_pentagonMap_single_apply` identify those sums with
-  the two sides of the chain-map equation on a grid-state generator.
-* `TauCeti.GridDiagram.pentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq`
-  and `TauCeti.GridDiagram.rectanglePentagonWeight_eq_of_val_add_val_eq`: two composite domains
-  covering the same squares with the same multiplicities, a rectangle of the commuted diagram read
-  with its two commuted columns exchanged, have the same weight. They rest on
-  `TauCeti.GridDiagram.rename_OMonomial_eq_prod_swapSquareWeight` and
-  `TauCeti.GridDiagram.OMonomial_swapColumns_eq_prod_swapSquareWeight`, which write the renamed
-  rectangle weight and the rectangle weight in the commuted diagram as products of the
-  per-square weight `TauCeti.GridDiagram.swapSquareWeight`.
-* `TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_disjoint_XSet`: a pentagon
+* {forward}`TauCeti.GridDiagram.sum_rename_unblockedCoefficient_mul_pentagonCoefficient` and
+  {forward}`TauCeti.GridDiagram.sum_pentagonCoefficient_mul_unblockedCoefficient_swapColumns`
+  rewrite the two matrix products as sums over composite domains.
+* {forward}`TauCeti.GridDiagram.pentagonMap_unblockedDifferential_single_apply` and
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_pentagonMap_single_apply` identify those sums
+  with the two sides of the chain-map equation on a grid-state generator.
+* {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq`
+  and {forward}`TauCeti.GridDiagram.rectanglePentagonWeight_eq_of_val_add_val_eq`: two composite
+  domains covering the same squares with the same multiplicities, a rectangle of the commuted
+  diagram read with its two commuted columns exchanged, have the same weight. They rest on
+  {forward}`TauCeti.GridDiagram.rename_OMonomial_eq_prod_swapSquareWeight` and
+  {forward}`TauCeti.GridDiagram.OMonomial_swapColumns_eq_prod_swapSquareWeight`, which write the
+  renamed rectangle weight and the rectangle weight in the commuted diagram as products of the
+  per-square weight {forward}`TauCeti.GridDiagram.swapSquareWeight`.
+* {forward}`TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_disjoint_XSet`: a pentagon
   followed by a rectangle of the commuted diagram, made of empty domains whose squares avoid the
-  `X`-markings, is counted.
-* `TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_val_add_val_eq_pentagonRectangle`:
-  a pentagon followed by a rectangle of the commuted diagram, made of empty domains and covering
-  the squares of another counted pentagon followed by a rectangle, is counted.
-* `TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_val_add_val_eq`: a pentagon
-  followed by a rectangle of the commuted diagram, made of empty domains and covering the squares
-  of a counted rectangle followed by a pentagon, is counted.
-  `TauCeti.GridDiagram.mem_rectanglePentagonDecompositions_of_val_add_val_eq` is the same
+  $`X`-markings, is counted.
+* {forward}`TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_val_add_val_eq_pentagonRectangle`:
+  a pentagon followed by a rectangle of the commuted diagram, made of empty domains and covering the
+  squares of another counted pentagon followed by a rectangle, is counted.
+* {forward}`TauCeti.GridDiagram.mem_pentagonRectangleDecompositions_of_val_add_val_eq`: a pentagon
+  followed by a rectangle of the commuted diagram, made of empty domains and covering the squares of
+  a counted rectangle followed by a pentagon, is counted.
+  {forward}`TauCeti.GridDiagram.mem_rectanglePentagonDecompositions_of_val_add_val_eq` is the same
   statement for a rectangle followed by a pentagon, and
-  `TauCeti.GridDiagram.mem_rectanglePentagonDecompositions_of_val_add_val_eq_pentagonRectangle`
+  {forward}`TauCeti.GridDiagram.mem_rectanglePentagonDecompositions_of_val_add_val_eq_pentagonRectangle`
   the converse one: a rectangle followed by a pentagon covering the squares of a counted pentagon
   followed by a rectangle is counted.
-* `TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_eq_of_isRepartition`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_eq_of_isRepartition`:
   the column balance criterion for a rectangle--pentagon and a pentagon--rectangle domain to cover
   the same squares with the same multiplicities.
-* `TauCeti.GridRectanglePentagonDecomposition.
-  coveredSquares_val_add_val_eq_of_isRepartition_of_bottom_eq`: two rectangle--pentagon domains
-  repartitioning the same squares cover the same squares with the same multiplicities when their
-  pentagons have the same bottom row.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_eq_of_isRepartition_of_bottom_eq`:
+  two rectangle--pentagon domains repartitioning the same squares cover the same squares with the
+  same multiplicities when their pentagons have the same bottom row.
 
-* `TauCeti.GridDiagram.rectanglePentagonWeight_eq_prod_OColumnsOfSquares_union` and
-  `TauCeti.GridDiagram.pentagonRectangleWeight_eq_prod_OColumnsOfSquares_union`: when the
+* {forward}`TauCeti.GridDiagram.rectanglePentagonWeight_eq_prod_OColumnsOfSquares_union` and
+  {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_eq_prod_OColumnsOfSquares_union`: when the
   constituent square domains are disjoint, the composite weight counts their covered
-  `O`-columns once.
+  $`O`-columns once.
 
 ## References
 
 The decomposition of the chain-map equation is the pentagon--rectangle juxtaposition argument in
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A two-step domain consisting of a rectangle from `x` to an intermediate grid state, followed
-by a pentagon from that state to `z`. -/
+/-- A two-step domain consisting of a rectangle from {lean}`x` to an intermediate grid state,
+followed by a pentagon from that state to {lean}`z`. -/
 abbrev GridRectanglePentagonDecomposition {n : ℕ} (a s : Fin n) (x z : GridState n) :=
   GridTwoStepDecomposition GridRectangleBetween (GridPentagonBetween a s) x z
 
@@ -117,8 +124,8 @@ abbrev pentagon {n : ℕ} {a s : Fin n} {x z : GridState n}
 
 end GridRectanglePentagonDecomposition
 
-/-- A two-step domain consisting of a pentagon from `x` to an intermediate grid state, followed
-by a rectangle from that state to `z`. -/
+/-- A two-step domain consisting of a pentagon from {lean}`x` to an intermediate grid state,
+followed by a rectangle from that state to {lean}`z`. -/
 abbrev GridPentagonRectangleDecomposition {n : ℕ} (a s : Fin n) (x z : GridState n) :=
   GridTwoStepDecomposition (GridPentagonBetween a s) GridRectangleBetween x z
 
@@ -331,11 +338,12 @@ theorem toRectangleDecomposition_injective :
   exact GridTwoStepDecomposition.ext hmiddle hrectangle hpentagon
 
 /-- A pentagon followed by a rectangle and a rectangle followed by a pentagon have the same
-composite domain, squares counted with multiplicity and the columns `a` and `finRotate n a` of the
-second rectangle exchanged, when their underlying rectangles repartition the same squares and the
-two columns balance: at every row `t`, the second rectangle covers `(a, t)` and `t` lies between
-the new pentagon's bottom row and the turn row as often as the second rectangle covers
-`(finRotate n a, t)` and `t` lies between the original pentagon's bottom row and the turn row. -/
+composite domain, squares counted with multiplicity and the columns {lean}`a` and
+{lean}`finRotate n a` of the second rectangle exchanged, when their underlying rectangles
+repartition the same squares and the two columns balance: at every row $`t`, the second rectangle
+covers $`(a, t)` and $`t` lies between the new pentagon's bottom row and the turn row as often as
+the second rectangle covers {forward_lean}`(finRotate n a, t)` and $`t` lies between the original
+pentagon's bottom row and the turn row. -/
 theorem coveredSquares_val_add_val_eq_of_isRepartition
     (D : GridRectanglePentagonDecomposition a s x z)
     (E : GridPentagonRectangleDecomposition a s x z)
@@ -528,20 +536,20 @@ theorem pentagonRectangleWeight_def {x z : GridState n}
         (G.swapColumns C.column b).OMonomial R D.rectangle.toGridRectangle :=
   (rfl)
 
-/-- The weight of a square in a column commutation of the columns `i` and `j`: the variable of
-the commuted column of its `O`-marking, and `1` on unmarked squares. -/
+/-- The weight of a square in a column commutation of the columns {lean}`i` and {lean}`j`: the
+variable of the commuted column of its {name}`O`-marking, and $`1` on unmarked squares. -/
 noncomputable def swapSquareWeight (i j : Fin n) (p : Fin n × Fin n) :
     MvPolynomial (Fin n) R :=
   if p ∈ G.OSet then MvPolynomial.X (Equiv.swap i j p.1) else 1
 
-/-- The weight of a square is the swapped variable of its column at an `O`-marking and `1`
+/-- The weight of a square is the swapped variable of its column at an {name}`O`-marking and $`1`
 elsewhere. -/
 theorem swapSquareWeight_def (i j : Fin n) (p : Fin n × Fin n) :
     G.swapSquareWeight R i j p =
       if p ∈ G.OSet then MvPolynomial.X (Equiv.swap i j p.1) else 1 :=
   (rfl)
 
-/-- The renamed `O`-monomial of a rectangle of the original diagram, square by square. -/
+/-- The renamed {name}`O`-monomial of a rectangle of the original diagram, square by square. -/
 theorem rename_OMonomial_eq_prod_swapSquareWeight (i j : Fin n) (r : GridRectangle n) :
     MvPolynomial.rename (Equiv.swap i j) (G.OMonomial R r) =
       ∏ p ∈ r.coveredSquares, G.swapSquareWeight R i j p := by
@@ -550,7 +558,7 @@ theorem rename_OMonomial_eq_prod_swapSquareWeight (i j : Fin n) (r : GridRectang
   unfold swapSquareWeight
   split_ifs <;> simp
 
-/-- The `O`-monomial of a rectangle of the commuted diagram, square by square: a square of the
+/-- The {name}`O`-monomial of a rectangle of the commuted diagram, square by square: a square of the
 commuted diagram carries the marking of the square of the original diagram in the swapped
 column. -/
 theorem OMonomial_swapColumns_eq_prod_swapSquareWeight (i j : Fin n)
@@ -654,7 +662,7 @@ theorem pentagonRectangleWeight_eq_of_val_add_val_eq
 
 /-- A pentagon followed by a rectangle of the commuted diagram is counted when its two domains are
 empty and no square of its composite domain, the rectangle of the commuted diagram being read in the
-original diagram, carries an `X`-marking. -/
+original diagram, carries an {name}`X`-marking. -/
 theorem mem_pentagonRectangleDecompositions_of_disjoint_XSet {x z : GridState n}
     {D : GridPentagonRectangleDecomposition C.column C.turnRow x z}
     (hpentagon : D.pentagon.IsEmpty) (hrectangle : D.rectangle.IsEmpty)
@@ -669,7 +677,7 @@ theorem mem_pentagonRectangleDecompositions_of_disjoint_XSet {x z : GridState n}
 /-- A pentagon followed by a rectangle of the commuted diagram is counted when its two domains are
 empty and its composite domain covers, with multiplicity, the squares of a counted rectangle
 followed by a pentagon, the rectangle of the commuted diagram being read in the original diagram:
-every square it covers then avoids the `X`-markings. -/
+every square it covers then avoids the {name}`X`-markings. -/
 theorem mem_pentagonRectangleDecompositions_of_val_add_val_eq {x z : GridState n}
     {D : GridRectanglePentagonDecomposition C.column C.turnRow x z}
     (hD : D ∈ G.rectanglePentagonDecompositions C x z)
@@ -687,7 +695,7 @@ theorem mem_pentagonRectangleDecompositions_of_val_add_val_eq {x z : GridState n
 /-- A pentagon followed by a rectangle of the commuted diagram is counted when its two domains are
 empty and its composite domain covers, with multiplicity, the squares of another counted pentagon
 followed by a rectangle, both rectangles being read in the original diagram: every square it
-covers then avoids the `X`-markings. -/
+covers then avoids the {name}`X`-markings. -/
 theorem mem_pentagonRectangleDecompositions_of_val_add_val_eq_pentagonRectangle
     {x z : GridState n} {E : GridPentagonRectangleDecomposition C.column C.turnRow x z}
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)
@@ -708,7 +716,7 @@ theorem mem_pentagonRectangleDecompositions_of_val_add_val_eq_pentagonRectangle
 
 /-- A rectangle followed by a pentagon is counted when its two domains are empty and its composite
 domain covers, with multiplicity, the squares of a counted rectangle followed by a pentagon: every
-square it covers then avoids the `X`-markings. -/
+square it covers then avoids the {name}`X`-markings. -/
 theorem mem_rectanglePentagonDecompositions_of_val_add_val_eq {x z : GridState n}
     {D : GridRectanglePentagonDecomposition C.column C.turnRow x z}
     (hD : D ∈ G.rectanglePentagonDecompositions C x z)
@@ -725,7 +733,7 @@ theorem mem_rectanglePentagonDecompositions_of_val_add_val_eq {x z : GridState n
 /-- A rectangle followed by a pentagon is counted when its two domains are empty and its composite
 domain covers, with multiplicity, the squares of a counted pentagon followed by a rectangle of the
 commuted diagram, that rectangle being read in the original diagram: every square it covers then
-avoids the `X`-markings. -/
+avoids the {name}`X`-markings. -/
 theorem mem_rectanglePentagonDecompositions_of_val_add_val_eq_pentagonRectangle
     {x z : GridState n} {E : GridPentagonRectangleDecomposition C.column C.turnRow x z}
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)

@@ -8,61 +8,64 @@ module
 public import TauCeti.KnotTheory.Grid.XHomotopy.Annulus
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Empty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filtered grid complex
 
-The unblocked grid complex `GC⁻` of `Unblocked.lean` counts the empty rectangles that carry no
-`X`-marking. The *filtered* grid complex has the same underlying module, the free module on grid
-states over `R[V₀, …, V_{n-1}]`, but its differential
+The unblocked grid complex $`GC^-` of {module}`TauCeti.KnotTheory.Grid.Unblocked` counts the empty
+rectangles that carry no $`X`-marking. The _filtered_ grid complex has the same underlying module,
+the free module on grid states over $`R[V_0, \ldots, V_{n-1}]`, but its differential
 
-`∂ x = ∑_y ∑_r V^{O(r)} · y`
+$`\partial x = \sum_y \sum_r V^{O(r)} \cdot y`
 
-runs over **all** empty rectangles `r` from `x` to `y`, whatever `X`-markings they cover. The
-`X`-markings are not weighted; they are remembered by the Alexander filtration instead, which this
-differential respects and whose associated graded complex is `GC⁻`
-(`TauCeti.KnotTheory.Grid.Filtered.Alexander`). Ozsváth, Stipsicz and Szabó show that the
-filtered chain homotopy type of this complex is a knot invariant; that invariance is not proved
-here.
+runs over *all* empty rectangles $`r` from $`x` to $`y`, whatever $`X`-markings they cover. The
+$`X`-markings are not weighted; they are remembered by the Alexander filtration instead, which this
+differential respects and whose associated graded complex is $`GC^-`
+({module -checked}`TauCeti.KnotTheory.Grid.Filtered.Alexander`). Ozsváth, Stipsicz and Szabó show
+that the filtered chain homotopy type of this complex is a knot invariant; that invariance is not
+proved here.
 
 The differential squares to zero in characteristic two, by the juxtaposition argument of the
 unblocked complex. Away from the diagonal, the two-step decompositions into empty rectangles pair
-off by reordering or recutting, exactly as for `∂⁻`
-(`TauCeti.GridRectangleDecomposition.sum_eq_zero_of_pairing`). On the diagonal the count no
-longer vanishes term by term: a pair of empty rectangles from `x` back to `x` covers a thin annulus,
-and since `X`-markings are allowed every thin annulus is counted. Each thin annulus carries exactly
-one `X`-marking, so these are the thin annuli of the `X`-marking homotopies of
-`TauCeti.KnotTheory.Grid.XHomotopy.Annulus`. The column annulus of column `c` covers the
-`O`-marking of column `c`, and each row annulus covers the `O`-marking of its row, so on a grid of
-size at least two the diagonal entry is `2 ∑_c V_c`
-(`GridDiagram.sum_filteredCoefficient_mul_filteredCoefficient_self`), which vanishes in
-characteristic two.
+off by reordering or recutting, exactly as for $`\partial^-`
+({name}`TauCeti.GridRectangleDecomposition.sum_eq_zero_of_pairing`). On the diagonal the count no
+longer vanishes term by term: a pair of empty rectangles from $`x` back to $`x` covers a thin
+annulus, and since $`X`-markings are allowed every thin annulus is counted. Each thin annulus
+carries exactly one $`X`-marking, so these are the thin annuli of the $`X`-marking homotopies of
+{module}`TauCeti.KnotTheory.Grid.XHomotopy.Annulus`. The column annulus of column $`c` covers the
+$`O`-marking of column $`c`, and each row annulus covers the $`O`-marking of its row, so on a grid
+of size at least two the diagonal entry is $`2 \sum_c V_c`
+({forward (full := TauCeti.GridDiagram.sum_filteredCoefficient_mul_filteredCoefficient_self)}`GridDiagram.sum_filteredCoefficient_mul_filteredCoefficient_self`),
+which vanishes in characteristic two.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.filteredCoefficient`: the sum of the weights `V^{O(r)}` of the empty
-  rectangles from `x` to `y`.
-* `TauCeti.GridDiagram.filteredDifferential`: the filtered grid differential, linear over the
-  polynomial ring.
+* {forward}`TauCeti.GridDiagram.filteredCoefficient`: the sum of the weights $`V^{O(r)}` of the
+  empty rectangles from $`x` to $`y`.
+* {forward}`TauCeti.GridDiagram.filteredDifferential`: the filtered grid differential, linear over
+  the polynomial ring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.filteredCoefficient_eq_unblockedCoefficient_add`: a matrix coefficient of
-  the filtered differential is the corresponding coefficient of `∂⁻` plus the weights of the empty
-  rectangles covering an `X`-marking.
-* `TauCeti.GridDiagram.filteredDifferential_sq_single_apply`: the matrix entries of the square of
-  the filtered differential.
-* `TauCeti.GridDiagram.sum_filteredCoefficient_mul_filteredCoefficient_self`: on a grid of size at
-  least two, every diagonal entry of the square is `2 ∑_c V_c`.
-* `TauCeti.GridDiagram.filteredDifferential_comp_self_eq_zero`: in characteristic two the filtered
-  differential squares to zero.
+* {forward}`TauCeti.GridDiagram.filteredCoefficient_eq_unblockedCoefficient_add`: a matrix
+  coefficient of the filtered differential is the corresponding coefficient of $`\partial^-` plus
+  the weights of the empty rectangles covering an $`X`-marking.
+* {forward}`TauCeti.GridDiagram.filteredDifferential_sq_single_apply`: the matrix entries of the
+  square of the filtered differential.
+* {forward}`TauCeti.GridDiagram.sum_filteredCoefficient_mul_filteredCoefficient_self`: on a grid of
+  size at least two, every diagonal entry of the square is $`2 \sum_c V_c`.
+* {forward}`TauCeti.GridDiagram.filteredDifferential_comp_self_eq_zero`: in characteristic two the
+  filtered differential squares to zero.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 13 (the filtered grid complex) and Chapter 4.6 (the
-  juxtaposition argument for `∂² = 0`).
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+  juxtaposition argument for $`\partial^2 = 0`).
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2.
 -/
 
@@ -78,9 +81,9 @@ variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
 
 /-! ### The matrix coefficients -/
 
-/-- The matrix coefficient of the filtered grid differential from `x` to `y`: the sum of the
-weights `V^{O(r)}` of all empty rectangles from `x` to `y`, including those covering
-`X`-markings. -/
+/-- The matrix coefficient of the filtered grid differential from {lean}`x` to {lean}`y`: the sum of
+the weights $`V^{O(r)}` of all empty rectangles from {lean}`x` to {lean}`y`, including those
+covering {name}`X`-markings. -/
 noncomputable def filteredCoefficient (x y : GridState n) : MvPolynomial (Fin n) R :=
   ∑ r ∈ emptyRectangles x y, G.OMonomial R r.toGridRectangle
 
@@ -94,8 +97,9 @@ theorem filteredCoefficient_self (x : GridState n) : G.filteredCoefficient R x x
   rw [filteredCoefficient_def, emptyRectangles_self, Finset.sum_empty]
 
 /-- A matrix coefficient of the filtered differential is the corresponding coefficient of the
-unblocked differential `∂⁻`, which counts the empty rectangles covering no `X`-marking, plus the
-weights of the empty rectangles covering at least one `X`-marking. -/
+unblocked differential $`\partial^-`, which counts the empty rectangles covering no
+{name}`X`-marking, plus the weights of the empty rectangles covering at least one {name}`X`-marking.
+-/
 theorem filteredCoefficient_eq_unblockedCoefficient_add (x y : GridState n) :
     G.filteredCoefficient R x y = G.unblockedCoefficient R x y +
       ∑ r ∈ (emptyRectangles x y).filter
@@ -110,8 +114,8 @@ theorem filteredCoefficient_eq_unblockedCoefficient_add (x y : GridState n) :
 
 /-! ### The filtered differential -/
 
-/-- The filtered grid differential, as a linear map on `GC⁻` over the polynomial ring: its matrix
-coefficient from `x` to `y` is `TauCeti.GridDiagram.filteredCoefficient`. -/
+/-- The filtered grid differential, as a linear map on $`GC^-` over the polynomial ring: its matrix
+coefficient from $`x` to $`y` is {name}`TauCeti.GridDiagram.filteredCoefficient`. -/
 noncomputable def filteredDifferential :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   GridChain.matrixMap R (G.filteredCoefficient R)
@@ -127,7 +131,7 @@ theorem filteredDifferential_apply_apply (c : GridChainMinus R n) (y : GridState
     G.filteredDifferential R c y = c.sum fun x p => p * G.filteredCoefficient R x y :=
   GridChain.matrixMap_apply_apply R _ c y
 
-/-- The matrix of the square of the filtered differential: its `(x, z)` entry is the sum over
+/-- The matrix of the square of the filtered differential: its $`(x, z)` entry is the sum over
 intermediate grid states of the products of the two matrix coefficients. -/
 theorem filteredDifferential_sq_single_apply (x z : GridState n) :
     G.filteredDifferential R (G.filteredDifferential R (Finsupp.single x 1)) z =
@@ -169,8 +173,8 @@ private theorem sum_decompositionsOf_emptyRectangles_eq_zero [CharP R 2] {x z : 
     exact CharTwo.add_self_eq_zero _
 
 /-- A pair of empty rectangles returning to its source covers a thin annulus, which carries exactly
-one `X`-marking; so it is counted by `∂⁻ ∘ H_k + H_k ∘ ∂⁻` for the `X`-marking `X_k` of that
-annulus. -/
+one {name}`X`-marking; so it is counted by $`\partial^- \circ H_k + H_k \circ \partial^-` for the
+{name}`X`-marking $`X_k` of that annulus. -/
 private theorem exists_mem_XHomotopyDecompositions {x : GridState n}
     {D : GridRectangleDecomposition x x} (h₁ : D.first.IsEmpty) (h₂ : D.second.IsEmpty) :
     ∃ k, D ∈ G.XHomotopyDecompositions k x x := by
@@ -211,7 +215,8 @@ private theorem exists_mem_XHomotopyDecompositions {x : GridState n}
     · rintro ⟨h, h'⟩
       exact ⟨h', by rw [h, h', GridState.apply_transpose_apply]⟩
 
-/-- A decomposition from `x` back to `x` is counted for at most one `X`-marking homotopy. -/
+/-- A decomposition from {lean}`x` back to {lean}`x` is counted for at most one {name}`X`-marking
+homotopy. -/
 private theorem disjoint_XHomotopyDecompositions_self {x : GridState n} {k k' : Fin n}
     (h : k ≠ k') :
     Disjoint (G.XHomotopyDecompositions k x x) (G.XHomotopyDecompositions k' x x) := by
@@ -223,8 +228,8 @@ private theorem disjoint_XHomotopyDecompositions_self {x : GridState n} {k k' : 
   rw [e] at e'
   exact h (Prod.ext_iff.mp (Finset.singleton_injective e')).1
 
-/-- The decompositions from `x` back to `x` into empty rectangles are the thin annuli, sorted by
-the `X`-marking each one carries. -/
+/-- The decompositions from {lean}`x` back to {lean}`x` into empty rectangles are the thin annuli,
+sorted by the {name}`X`-marking each one carries. -/
 private theorem decompositionsOf_emptyRectangles_self (x : GridState n) :
     decompositionsOf emptyRectangles emptyRectangles x x =
       Finset.univ.biUnion fun k => G.XHomotopyDecompositions k x x := by
@@ -234,11 +239,11 @@ private theorem decompositionsOf_emptyRectangles_self (x : GridState n) :
   exact ⟨fun h => G.exists_mem_XHomotopyDecompositions h.1 h.2,
     fun ⟨_, hk⟩ => G.isEmpty_of_mem_XHomotopyDecompositions hk⟩
 
-/-- **The diagonal of the square of the filtered differential.** On a grid of size at least two,
-every diagonal entry of the square of the filtered differential is `2 ∑_c V_c`: the pairs of empty
-rectangles from `x` back to `x` are the `n` thin column annuli and the `n` thin row annuli, the
-column annulus of column `c` covers the `O`-marking of column `c`, and the row annuli cover the
-`O`-markings of all rows. -/
+/-- *The diagonal of the square of the filtered differential.* On a grid of size at least two, every
+diagonal entry of the square of the filtered differential is $`2 \sum_c V_c`: the pairs of empty
+rectangles from {lean}`x` back to {lean}`x` are the {lean}`n` thin column annuli and the {lean}`n`
+thin row annuli, the column annulus of column $`c` covers the {name}`O`-marking of column $`c`, and
+the row annuli cover the {name}`O`-markings of all rows. -/
 theorem sum_filteredCoefficient_mul_filteredCoefficient_self (hn : 1 < n) (x : GridState n) :
     ∑ y, G.filteredCoefficient R x y * G.filteredCoefficient R y x = 2 * ∑ c, MvPolynomial.X c := by
   rw [G.sum_filteredCoefficient_mul_filteredCoefficient R, G.decompositionsOf_emptyRectangles_self,
@@ -269,7 +274,7 @@ theorem sum_filteredCoefficient_mul_filteredCoefficient_eq_zero (x z : GridState
   · rw [G.sum_filteredCoefficient_mul_filteredCoefficient R]
     exact G.sum_decompositionsOf_emptyRectangles_eq_zero R hzx
 
-/-- **The filtered grid differential squares to zero** in characteristic two. -/
+/-- *The filtered grid differential squares to zero* in characteristic two. -/
 theorem filteredDifferential_comp_self_eq_zero :
     G.filteredDifferential R ∘ₗ G.filteredDifferential R =
       (0 : GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n) := by

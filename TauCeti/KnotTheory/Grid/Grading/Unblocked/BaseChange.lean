@@ -7,32 +7,41 @@ module
 
 public import TauCeti.KnotTheory.Grid.Chain.BaseChange
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.MonomialDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change for monomial-degree supported submodules of `GC⁻`
+# Base change for monomial-degree supported submodules of $`\mathrm{GC}^-`
 
-Extending scalars from a commutative semiring `F` to an `F`-algebra `R` identifies `R ⊗[F] GC⁻(F)`
-with `GC⁻(R)` (`GridChainMinus.baseChangeChainEquiv` in `TauCeti.KnotTheory.Grid.Chain.BaseChange`).
-This file records the corresponding scalar extension on each monomial-degree supported submodule
-(`GridChainMinus.baseChangeSupportedEquiv`), sending each monomial basis element to the
-corresponding basis element over `R`, together with its compatibility with the inclusion into `GC⁻`
-(`GridChainMinus.coe_baseChangeSupportedEquiv_comp_eq`). Because it matches the base change of the
-unblocked differential, the cycle-finiteness results in
-`TauCeti.KnotTheory.Grid.Grading.Unblocked.Finite` transfer from `ZMod 2` to every commutative
-ring of characteristic two.
+Extending scalars from a commutative semiring $`F` to an $`F`-algebra $`R` identifies
+$`R \otimes_F \mathrm{GC}^-(F)` with $`\mathrm{GC}^-(R)`
+({name (full := TauCeti.GridChainMinus.baseChangeChainEquiv)}`GridChainMinus.baseChangeChainEquiv`
+in {module}`TauCeti.KnotTheory.Grid.Chain.BaseChange`). This file records the corresponding scalar
+extension on each monomial-degree supported submodule
+({forward (full := TauCeti.GridChainMinus.baseChangeSupportedEquiv)}`GridChainMinus.baseChangeSupportedEquiv`),
+sending each monomial basis element to the corresponding basis element over $`R`, together with its
+compatibility with the inclusion into $`\mathrm{GC}^-`
+({forward (full := TauCeti.GridChainMinus.coe_baseChangeSupportedEquiv_comp_eq)}`GridChainMinus.coe_baseChangeSupportedEquiv_comp_eq`).
+Because it matches the base change of the unblocked differential, the cycle-finiteness results in
+{module -checked}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Finite` transfer from {lean}`ZMod 2` to
+every commutative ring of characteristic two.
 
 ## Main definitions
 
-* `TauCeti.GridChainMinus.baseChangeSupportedEquiv`: scalar extension of `monomialDegreeSupported`
-  along `F →+* R`.
+* {forward}`TauCeti.GridChainMinus.baseChangeSupportedEquiv`: scalar extension of
+  {forward_lean (ns := TauCeti.GridChainMinus)}`monomialDegreeSupported` along the ring homomorphism
+  from $`F` to $`R`.
 
 ## Main results
 
-* `TauCeti.GridChainMinus.baseChangeSupportedEquiv_tmul_basis`,
-  `TauCeti.GridChainMinus.baseChangeSupportedEquiv_symm_basis`,
-  `TauCeti.GridChainMinus.coe_baseChangeSupportedEquiv_apply`: evaluation of
-  `baseChangeSupportedEquiv` and its inverse on basis elements, and compatibility with
-  `baseChangeChainEquiv` under coercion to `GC⁻`.
+* {forward}`TauCeti.GridChainMinus.baseChangeSupportedEquiv_tmul_basis`,
+  {forward}`TauCeti.GridChainMinus.baseChangeSupportedEquiv_symm_basis`,
+  {forward}`TauCeti.GridChainMinus.coe_baseChangeSupportedEquiv_apply`: evaluation of
+  {forward (full := TauCeti.GridChainMinus.baseChangeSupportedEquiv)}`baseChangeSupportedEquiv` and
+  its inverse on basis elements, and compatibility with
+  {forward_lean (ns := TauCeti.GridChainMinus)}`baseChangeChainEquiv` under coercion to
+  $`\mathrm{GC}^-`.
 -/
 
 public section
@@ -48,17 +57,17 @@ section Semiring
 
 variable {n : ℕ} (F R : Type*) [CommSemiring F] [CommSemiring R] [Algebra F R]
 
-/-- Scalar extension of the supported submodule `monomialDegreeSupported F deg S` along an
-algebra map `F →+* R`, sending each monomial basis element to the corresponding basis element over
-`R`. -/
+/-- Scalar extension of the supported submodule {lean}`monomialDegreeSupported F deg S` along an
+algebra map {lean}`F →+* R`, sending each monomial basis element to the corresponding basis element
+over {lean}`R`. -/
 noncomputable def baseChangeSupportedEquiv {ι : Type*}
     (deg : GridState n → (Fin n →₀ ℕ) → ι) (S : Set ι) :
     R ⊗[F] monomialDegreeSupported F deg S ≃ₗ[R] monomialDegreeSupported R deg S :=
   ((monomialDegreeSupportedBasis F deg S).baseChange R).equiv
     (monomialDegreeSupportedBasis R deg S) (Equiv.refl _)
 
-/-- Scalar extension of a supported submodule sends `r ⊗ₜ[F]` of a supported basis element to
-`r` times the corresponding supported basis element over `R`. -/
+/-- Scalar extension of a supported submodule sends $`r \otimes_F` of a supported basis element to
+{lean}`r` times the corresponding supported basis element over {lean}`R`. -/
 @[simp]
 theorem baseChangeSupportedEquiv_tmul_basis {F R : Type*} [CommSemiring F] [CommSemiring R]
     [Algebra F R] {ι : Type*} (deg : GridState n → (Fin n →₀ ℕ) → ι) (S : Set ι) (r : R)
@@ -76,8 +85,8 @@ theorem baseChangeSupportedEquiv_tmul_basis {F R : Type*} [CommSemiring F] [Comm
     _ = r • monomialDegreeSupportedBasis R deg S i := by
         rw [baseChangeSupportedEquiv, Module.Basis.equiv_apply, Equiv.refl_apply]
 
-/-- The inverse scalar extension of a supported submodule sends a supported basis element over `R`
-to `1 ⊗ₜ[F]` of the corresponding supported basis element over `F`. -/
+/-- The inverse scalar extension of a supported submodule sends a supported basis element over
+{lean}`R` to $`1 \otimes_F` of the corresponding supported basis element over {lean}`F`. -/
 @[simp]
 theorem baseChangeSupportedEquiv_symm_basis {F R : Type*} [CommSemiring F] [CommSemiring R]
     [Algebra F R] {ι : Type*} (deg : GridState n → (Fin n →₀ ℕ) → ι) (S : Set ι)
@@ -86,8 +95,8 @@ theorem baseChangeSupportedEquiv_symm_basis {F R : Type*} [CommSemiring F] [Comm
       1 ⊗ₜ[F] monomialDegreeSupportedBasis F deg S i := by
   simp [LinearEquiv.symm_apply_eq]
 
-/-- Extending scalars on a supported submodule agrees with extending scalars on `GC⁻` under the
-submodule inclusion. -/
+/-- Extending scalars on a supported submodule agrees with extending scalars on $`\mathrm{GC}^-`
+under the submodule inclusion. -/
 theorem coe_baseChangeSupportedEquiv_comp_eq {ι : Type*}
     (deg : GridState n → (Fin n →₀ ℕ) → ι) (S : Set ι) :
     (monomialDegreeSupported R deg S).subtype.comp
@@ -97,8 +106,8 @@ theorem coe_baseChangeSupportedEquiv_comp_eq {ι : Type*}
   refine ((monomialDegreeSupportedBasis F deg S).baseChange R).ext fun i ↦ ?_
   simp
 
-/-- Coercing `baseChangeSupportedEquiv F R deg S x` into `GC⁻` agrees with applying
-`baseChangeChainEquiv` to the inclusion of `x`. -/
+/-- Coercing {lean}`baseChangeSupportedEquiv F R deg S x` into $`\mathrm{GC}^-` agrees with applying
+{name}`baseChangeChainEquiv` to the inclusion of {lean}`x`. -/
 @[simp]
 theorem coe_baseChangeSupportedEquiv_apply {F R : Type*} [CommSemiring F] [CommSemiring R]
     [Algebra F R] {ι : Type*} (deg : GridState n → (Fin n →₀ ℕ) → ι) (S : Set ι)

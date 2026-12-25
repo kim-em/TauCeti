@@ -10,40 +10,44 @@ public import TauCeti.KnotTheory.Grid.SmallGrid.Gradings
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Count
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply blocked differential of the two-by-two unknot
 
 The simply blocked complex of the standard two-by-two unknot has two grid-state generators.
-After blocking the `O`-marking in column zero, its differential sends the identity state to the
+After blocking the $`O`-marking in column zero, its differential sends the identity state to the
 transposition state with coefficient the sole surviving variable, and sends the transposition
 state to zero. Thus the complex has the concrete form
 
-`R[V] · id ⊕ R[V] · swap`, with `d(id) = V · swap` and `d(swap) = 0`.
+$`R[V] \cdot \mathrm{id} \oplus R[V] \cdot \mathrm{swap}`, with
+$`d(\mathrm{id}) = V \cdot \mathrm{swap}` and $`d(\mathrm{swap}) = 0`.
 
-The transposition generator is a homogeneous cycle of Maslov--Alexander bidegree `(0, 0)`.
-The subsequent homology computation amounts to taking the cokernel of multiplication by `V`;
+The transposition generator is a homogeneous cycle of Maslov--Alexander bidegree $`(0, 0)`.
+The subsequent homology computation amounts to taking the cokernel of multiplication by $`V`;
 this file supplies the geometric and chain-level calculation needed for that quotient step.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.twoByTwoSurvivingColumn`: the unblocked column after column zero is
+* {forward}`TauCeti.GridDiagram.twoByTwoSurvivingColumn`: the unblocked column after column zero is
   blocked.
-* `TauCeti.GridDiagram.twoByTwoSimplyBlockedCycle`: the transposition-state cycle.
+* {forward}`TauCeti.GridDiagram.twoByTwoSimplyBlockedCycle`: the transposition-state cycle.
 
 ## Main results
 
-* `TauCeti.GridDiagram.twoByTwo_simplyBlockedCoefficient_id_swap` and
-  `TauCeti.GridDiagram.twoByTwo_simplyBlockedCoefficient_swap_id`: the off-diagonal matrix
+* {forward}`TauCeti.GridDiagram.twoByTwo_simplyBlockedCoefficient_id_swap` and
+  {forward}`TauCeti.GridDiagram.twoByTwo_simplyBlockedCoefficient_swap_id`: the off-diagonal matrix
   coefficients.
-* `TauCeti.GridDiagram.twoByTwo_simplyBlockedDifferential_apply`: the differential on an
+* {forward}`TauCeti.GridDiagram.twoByTwo_simplyBlockedDifferential_apply`: the differential on an
   arbitrary chain.
-* `TauCeti.GridDiagram.twoByTwoSimplyBlockedCycle_mem_bigradedChainHatPiece`: the surviving cycle
-  has bidegree `(0, 0)`.
+* {forward}`TauCeti.GridDiagram.twoByTwoSimplyBlockedCycle_mem_bigradedChainHatPiece`: the surviving
+  cycle has bidegree $`(0, 0)`.
 
 ## References
 
-The computation follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The computation follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Sections 4.4 and 4.6.
 -/
 
@@ -175,7 +179,7 @@ theorem twoByTwo_simplyBlockedCoefficient_swap_id :
   simp
 
 /-- The simply blocked differential on the standard two-by-two unknot is
-`d(a · id + b · swap) = (a V) · swap`. -/
+$`d(a \cdot \mathrm{id} + b \cdot \mathrm{swap}) = (a V) \cdot \mathrm{swap}`. -/
 @[simp]
 theorem twoByTwo_simplyBlockedDifferential_apply
     (c : GridChainHat R 2 0) :
@@ -213,7 +217,7 @@ theorem twoByTwo_simplyBlockedDifferential_cycle :
   simp [twoByTwoSimplyBlockedCycle]
 
 /-- The surviving two-by-two simply blocked cycle is homogeneous of
-Maslov--Alexander bidegree `(0, 0)`. -/
+Maslov--Alexander bidegree $`(0, 0)`. -/
 theorem twoByTwoSimplyBlockedCycle_mem_bigradedChainHatPiece :
     twoByTwoSimplyBlockedCycle R ∈
       OddComponentGridDiagram.twoByTwo.bigradedChainHatPiece R 0 (0, 0) := by

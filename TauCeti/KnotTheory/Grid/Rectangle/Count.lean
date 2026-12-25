@@ -7,46 +7,56 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A two-rectangle bound for oriented rectangles between grid states
 
-An oriented rectangle `R : GridRectangleBetween x y` is determined by its two side columns
-`R.left`, `R.right`: away from those columns the two states agree, and at those columns they
-exchange rows (`RectangleSwap.lean`). This file pins down the uniform two-rectangle upper bound
-between two fixed grid states, and the exact count once one such rectangle exists.
+An oriented rectangle {forward_lean (ns := TauCeti)}`(R : GridRectangleBetween x y)` is determined
+by its two side columns {name}`TauCeti.GridRectangleBetween.left` of $`R`,
+{name}`TauCeti.GridRectangleBetween.right` of $`R`: away from those columns the two states agree,
+and at those columns they exchange rows (RectangleSwap.lean). This file pins down the uniform
+two-rectangle upper bound between two fixed grid states, and the exact count once one such rectangle
+exists.
 
-The key observation is purely about the side columns. A column `c` is a side column of `R`
-exactly when the two states differ there: if `c` is neither `R.left` nor `R.right` then
-`y c = x c`, and at a side column the states genuinely disagree because the source permutation
-is injective. So the *unordered* pair of side columns is forced — it is the set of columns where
-`x` and `y` differ — and a rectangle between `x` and `y` is determined up to the *order* of its
-two side columns. Reversing the two side columns gives the other oriented rectangle
-(`swapSides`), so there are at most two oriented rectangles, and exactly two whenever at least one
-exists. The separate `RectangleSwap.lean` file records the transposition/existence criterion.
+The key observation is purely about the side columns. A column $`c` is a side column of $`R` exactly
+when the two states differ there: if $`c` is neither {name}`TauCeti.GridRectangleBetween.left` of
+$`R` nor {name}`TauCeti.GridRectangleBetween.right` of $`R` then
+{forward_lean (ns := TauCeti)}`∀ {n : ℕ} (x y : GridState n) c, y c = x c`, and at a side column the
+states genuinely disagree because the source permutation is injective. So the _unordered_ pair of
+side columns is forced — it is the set of columns where $`x` and $`y` differ — and a rectangle
+between $`x` and $`y` is determined up to the _order_ of its two side columns. Reversing the two
+side columns gives the other oriented rectangle
+({forward_lean (ns := TauCeti.GridRectangleBetween)}`swapSides`), so there are at most two oriented
+rectangles, and exactly two whenever at least one exists. The separate RectangleSwap.lean file
+records the transposition/existence criterion.
 
-This is the finiteness backbone of the grid differential: the coefficient of `y` in the fully
-blocked differential of `x` counts a sub-collection of these at-most-two rectangles, so the
+This is the finiteness backbone of the grid differential: the coefficient of $`y` in the fully
+blocked differential of $`x` counts a sub-collection of these at-most-two rectangles, so the
 differential of a generator is supported on the column-transposition neighbours of that
 generator.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.apply_ne_iff`: a column is a side column exactly when the two
-  states differ there.
-* `TauCeti.GridRectangleBetween.eq_or_eq_swapSides`: any two oriented rectangles between the same
-  states are equal or differ by `swapSides`.
-* `TauCeti.GridRectangleBetween.univ_eq_pair`, `TauCeti.GridRectangleBetween.card_le_two`,
-  `TauCeti.GridRectangleBetween.card_eq_two_of_nonempty`: there are at most two oriented
+* {forward}`TauCeti.GridRectangleBetween.apply_ne_iff`: a column is a side column exactly when the
+  two states differ there.
+* {forward}`TauCeti.GridRectangleBetween.eq_or_eq_swapSides`: any two oriented rectangles between
+  the same states are equal or differ by
+  {forward_lean (ns := TauCeti.GridRectangleBetween)}`swapSides`.
+* {forward}`TauCeti.GridRectangleBetween.univ_eq_pair`,
+  {forward}`TauCeti.GridRectangleBetween.card_le_two`,
+  {forward}`TauCeti.GridRectangleBetween.card_eq_two_of_nonempty`: there are at most two oriented
   rectangles between two states, and exactly two when there is at least one.
-* `TauCeti.GridRectangleBetween.card_emptyRectangles_le_two`: there are at most two empty
+* {forward}`TauCeti.GridRectangleBetween.card_emptyRectangles_le_two`: there are at most two empty
   rectangles between two states.
 
 ## References
 
 The count of rectangles between two states is the finiteness fact underlying the grid
 differential. The statement that exactly two rectangles connect two states differing by a
-transposition follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.
+transposition follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.
 -/
 
 public section
@@ -82,16 +92,17 @@ theorem left_apply_ne : y R.left ≠ x R.left :=
 theorem right_apply_ne : y R.right ≠ x R.right :=
   (R.apply_ne_iff R.right).mpr (Or.inr rfl)
 
-/-- Any oriented rectangle between the same two states is `R` or its side swap `R.swapSides`. Its
-two side columns are exactly the two columns where `x` and `y` differ, which are `R.left` and
-`R.right`, so its ordered side pair is one of the two orderings of that pair. -/
+/-- Any oriented rectangle between the same two states is {lean}`R` or its side swap
+{lean}`R.swapSides`. Its two side columns are exactly the two columns where {lean}`x` and {lean}`y`
+differ, which are {lean}`R.left` and {lean}`R.right`, so its ordered side pair is one of the two
+orderings of that pair. -/
 theorem eq_or_eq_swapSides (S : GridRectangleBetween x y) : S = R ∨ S = R.swapSides := by
   rcases (R.apply_ne_iff S.left).mp S.left_apply_ne with hSl | hSl
   · exact Or.inl (GridRectangleBetween.left_injective hSl)
   · exact Or.inr (GridRectangleBetween.left_injective (by simpa only [swapSides_left] using hSl))
 
 /-- Given one oriented rectangle between two states, the oriented rectangles between them are
-exactly the pair `{R, R.swapSides}`. -/
+exactly the pair {lean}`({R, R.swapSides} : Finset (GridRectangleBetween x y))`. -/
 theorem univ_eq_pair : (Finset.univ : Finset (GridRectangleBetween x y)) = {R, R.swapSides} := by
   ext S
   simpa using R.eq_or_eq_swapSides S

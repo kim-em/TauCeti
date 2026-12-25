@@ -8,46 +8,55 @@ module
 public import Mathlib.GroupTheory.Perm.Fin
 
 import Mathlib.Data.Sym.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid diagrams and grid states
 
-A grid state of grid number `n` is a wrapper around a permutation of `Fin n`, sending each
-column to the unique row occupied by the state in that column. A grid diagram is encoded by two
-such permutation graphs, one for the `O` markings and one for the `X` markings, with the
-condition that no square contains both markings.
+A grid state of grid number $`n` is a wrapper around a permutation of {forward_lean}`Fin n`, sending
+each column to the unique row occupied by the state in that column. A grid diagram is encoded by two
+such permutation graphs, one for the {forward (full := TauCeti.GridDiagram.O)}`O` markings and one
+for the {forward (full := TauCeti.GridDiagram.X)}`X` markings, with the condition that no square
+contains both markings.
 
-A state coordinate `(c, r)` is the grid point where column line `c` meets row line `r`. A marking
-coordinate `(c, r)` instead names the square whose lower-left corner is that grid point, bounded
-by column lines `c`, `c + 1` and row lines `r`, `r + 1`, with indices read cyclically.
+A state coordinate $`(c, r)` is the grid point where column line $`c` meets row line $`r`. A marking
+coordinate $`(c, r)` instead names the square whose lower-left corner is that grid point, bounded
+by column lines $`c`, $`c + 1` and row lines $`r`, $`r + 1`, with indices read cyclically.
 
 The point-set API records the basic row, column, cardinality, and disjointness facts about the
 occupied grid points of a grid state.
 
-* `TauCeti.GridState`: a grid state with a permutation graph on `Fin n`.
-* `TauCeti.GridState.subdiagonal`: the grid state whose occupied row is one below its column.
-* `TauCeti.GridState.pointSet`: the finite set of occupied grid points of a grid state.
-* `TauCeti.GridDiagram`: an `n × n` grid diagram with `O` and `X` markings.
-* `TauCeti.GridDiagram.OSet`, `TauCeti.GridDiagram.XSet`: the marking-square sets.
+* {forward}`TauCeti.GridState`: a grid state with a permutation graph on {forward_lean}`Fin n`.
+* {forward}`TauCeti.GridState.subdiagonal`: the grid state whose occupied row is one below its
+  column.
+* {forward}`TauCeti.GridState.pointSet`: the finite set of occupied grid points of a grid state.
+* {forward}`TauCeti.GridDiagram`: an $`n \times n` grid diagram with
+  {forward (full := TauCeti.GridDiagram.O)}`O` and {forward (full := TauCeti.GridDiagram.X)}`X`
+  markings.
+* {forward}`TauCeti.GridDiagram.OSet`, {forward}`TauCeti.GridDiagram.XSet`: the marking-square sets.
 * Relabeling, swapping, transposition, and marking-swap operations for grid states and diagrams.
-* `TauCeti.GridDiagram.cast`: transport of a grid diagram along an equality of grid numbers.
+* {forward}`TauCeti.GridDiagram.cast`: transport of a grid diagram along an equality of grid
+  numbers.
 
 ## References
 
-* Ozsváth–Stipsicz–Szabó, *Grid Homology for Knots and Links*: grid diagrams (one `O` and one
-  `X` marking in each row and column) in Chapter 3, and grid states (one point in each row and
-  column) in Chapter 4.
+* Ozsváth–Stipsicz–Szabó, _Grid Homology for Knots and Links_: grid diagrams (one
+  {forward (full := TauCeti.GridDiagram.O)}`O` and one {forward (full := TauCeti.GridDiagram.X)}`X`
+  marking in each row and column) in Chapter 3, and grid states (one point in each row and column)
+  in Chapter 4.
 -/
 
 @[expose] public section
 
 namespace TauCeti
 
-/-- A grid state on an `n × n` toroidal grid.
+/-- A grid state on an $`n \times n` toroidal grid.
 
-The field `toPerm` sends each column to its occupied row. The named wrapper gives grid states
-their own preferred point-set API below, while still allowing direct access to the underlying
-permutation when needed. -/
+The field {forward (full := TauCeti.GridState.toPerm)}`toPerm` sends each column to its occupied
+row. The named wrapper gives grid states their own preferred point-set API below, while still
+allowing direct access to the underlying permutation when needed. -/
 structure GridState (n : ℕ) where
   /-- The permutation sending each column to the occupied row in that column. -/
   toPerm : Equiv.Perm (Fin n)
@@ -56,7 +65,7 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- Grid states on an `n × n` grid are equivalent to permutations of `Fin n`, via the
+/-- Grid states on an $`n \times n` grid are equivalent to permutations of {lean}`Fin n`, via the
 column-to-row permutation. -/
 @[simps]
 def equivPerm (n : ℕ) : GridState n ≃ Equiv.Perm (Fin n) where
@@ -83,8 +92,8 @@ instance : CoeFun (GridState n) fun _ => Fin n → Fin n where
 theorem ext {x y : GridState n} (h : ∀ c : Fin n, x c = y c) : x = y :=
   (equivPerm n).injective (Equiv.ext h)
 
-/-- The subdiagonal grid state of an `n`-column grid: its point in column `c` lies one row below
-the diagonal point `(c, c)`. -/
+/-- The subdiagonal grid state of an {lean}`n`-column grid: its point in column $`c` lies one row
+below the diagonal point $`(c, c)`. -/
 def subdiagonal (n : ℕ) : GridState n :=
   ⟨(finRotate n)⁻¹⟩
 
@@ -109,7 +118,7 @@ the second coordinate is the row. -/
 def pointSet (x : GridState n) : Finset (Fin n × Fin n) :=
   Finset.univ.image fun c => (c, x c)
 
-/-- The point set of the grid state obtained from `σ` is the graph `{(c, σ c)}`. -/
+/-- The point set of the grid state obtained from {lean}`σ` is the graph $`\{(c, \sigma(c))\}`. -/
 theorem equivPerm_symm_pointSet (σ : Equiv.Perm (Fin n)) :
     ((equivPerm n).symm σ : GridState n).pointSet = Finset.univ.image fun c => (c, σ c) := rfl
 
@@ -119,11 +128,11 @@ theorem mem_pointSet (x : GridState n) (p : Fin n × Fin n) :
     p ∈ x.pointSet ↔ x p.1 = p.2 := by
   simp [pointSet, Prod.ext_iff]
 
-/-- The grid point `(c, r)` lies in a grid state's point set exactly when `x c = r`. -/
+/-- The grid point $`(c, r)` lies in a grid state's point set exactly when {lean}`x c = r`. -/
 theorem mk_mem_pointSet (x : GridState n) (c r : Fin n) : (c, r) ∈ x.pointSet ↔ x c = r := by
   simp
 
-/-- The point set of a grid state has exactly `n` occupied grid points. -/
+/-- The point set of a grid state has exactly {lean}`n` occupied grid points. -/
 @[simp]
 theorem card_pointSet (x : GridState n) : x.pointSet.card = n := by
   rw [pointSet, Finset.card_image_of_injective _ fun _ _ h => congrArg Prod.fst h]
@@ -160,16 +169,16 @@ theorem disjoint_product_pointSet_iff (M : GridState n) (s t : Finset (Fin n)) :
     obtain ⟨hc, hr⟩ := Finset.mem_product.mp hp
     exact h p.1 hc ((M.mem_pointSet p).1 hM ▸ hr)
 
-/-- A grid state occupies a grid point in every column, so its point set meets `s ×ˢ univ` for every
-nonempty set `s` of columns. -/
+/-- A grid state occupies a grid point in every column, so its point set meets
+{lean}`s ×ˢ (Finset.univ : Finset (Fin n))` for every nonempty set {lean}`s` of columns. -/
 theorem not_disjoint_product_univ_pointSet (M : GridState n) {s : Finset (Fin n)}
     (hs : s.Nonempty) : ¬Disjoint (s ×ˢ (Finset.univ : Finset (Fin n))) M.pointSet := by
   rw [M.disjoint_product_pointSet_iff]
   obtain ⟨c, hc⟩ := hs
   exact fun h => h c hc (Finset.mem_univ (M c))
 
-/-- A grid state occupies a grid point in every row, so its point set meets `univ ×ˢ t` for every
-nonempty set `t` of rows. -/
+/-- A grid state occupies a grid point in every row, so its point set meets
+{lean}`(Finset.univ : Finset (Fin n)) ×ˢ t` for every nonempty set {lean}`t` of rows. -/
 theorem not_disjoint_univ_product_pointSet (M : GridState n) {t : Finset (Fin n)}
     (ht : t.Nonempty) : ¬Disjoint ((Finset.univ : Finset (Fin n)) ×ˢ t) M.pointSet := by
   rw [M.disjoint_product_pointSet_iff]
@@ -201,17 +210,17 @@ theorem disjoint_pointSet_iff (x y : GridState n) :
     Disjoint x.pointSet y.pointSet ↔ ∀ c : Fin n, x c ≠ y c := by
   simp [Finset.disjoint_right]
 
-/-- Relabel the rows of a grid state by a permutation of `Fin n`.
+/-- Relabel the rows of a grid state by a permutation of {lean}`Fin n`.
 
-If `ρ` is the row permutation, the point in column `c` moves from row `x c` to row
-`ρ (x c)`. -/
+If {lean}`ρ` is the row permutation, the point in column $`c` moves from row $`x(c)` to row
+$`\rho(x(c))`. -/
 def relabelRows (ρ : Equiv.Perm (Fin n)) (x : GridState n) : GridState n where
   toPerm := x.toPerm.trans ρ
 
-/-- Relabel the columns of a grid state by a permutation of `Fin n`.
+/-- Relabel the columns of a grid state by a permutation of {lean}`Fin n`.
 
-The point in the old column `c` appears in the new column `κ c`, so the row in a new column
-`c` is read from the old column `κ.symm c`. -/
+The point in the old column $`c` appears in the new column $`\kappa c`, so the row in a new column
+$`c` is read from the old column {lean}`κ.symm` applied to $`c`. -/
 def relabelColumns (κ : Equiv.Perm (Fin n)) (x : GridState n) : GridState n where
   toPerm := κ.symm.trans x.toPerm
 
@@ -301,12 +310,13 @@ theorem disjoint_map_relabelColumns_pointSet_iff (x : GridState n) (κ : Equiv.P
       Disjoint S (x.relabelColumns κ).pointSet := by
   rw [x.pointSet_eq_map_relabelColumns κ, Finset.disjoint_map]
 
-/-- The permutation underlying a row relabeling is the old permutation followed by `ρ`. -/
+/-- The permutation underlying a row relabeling is the old permutation followed by {lean}`ρ`. -/
 theorem relabelRows_toPerm (ρ : Equiv.Perm (Fin n)) (x : GridState n) :
     (x.relabelRows ρ).toPerm = ρ * x.toPerm :=
   rfl
 
-/-- The permutation underlying a column relabeling is `κ⁻¹` followed by the old permutation. -/
+/-- The permutation underlying a column relabeling is $`\kappa^{-1}` followed by the old
+permutation. -/
 theorem relabelColumns_toPerm (κ : Equiv.Perm (Fin n)) (x : GridState n) :
     (x.relabelColumns κ).toPerm = x.toPerm * κ⁻¹ :=
   rfl
@@ -343,8 +353,9 @@ theorem swapColumns_toPerm (a b : Fin n) (x : GridState n) :
     (x.swapColumns a b).toPerm = x.toPerm * Equiv.swap a b := by
   rw [swapColumns, relabelColumns_toPerm, Equiv.swap_inv]
 
-/-- Swapping rows `a`, `b` and then columns `c`, `d` multiplies the underlying permutation by
-the row transposition on the left and the column transposition on the right. -/
+/-- Swapping rows {lean}`a`, {lean}`b` and then columns {lean}`c`, {lean}`d` multiplies the
+underlying permutation by the row transposition on the left and the column transposition on the
+right. -/
 theorem swapRows_swapColumns_toPerm (a b c d : Fin n) (x : GridState n) :
     ((x.swapRows a b).swapColumns c d).toPerm = Equiv.swap a b * x.toPerm * Equiv.swap c d := by
   rw [swapColumns_toPerm, swapRows_toPerm]
@@ -362,15 +373,15 @@ theorem swapColumns_comm (a b : Fin n) (x : GridState n) :
 
 /-- Swapping two columns of a grid state is the same as swapping the two rows they occupy: the
 state is a bijection between columns and rows, so either operation exchanges the rows of the
-points in columns `a` and `b` and leaves every other point in place. -/
+points in columns {lean}`a` and {lean}`b` and leaves every other point in place. -/
 theorem swapColumns_eq_swapRows (a b : Fin n) (x : GridState n) :
     x.swapColumns a b = x.swapRows (x a) (x b) := by
   ext c
   simp [x.toPerm.injective.swap_apply]
 
-/-- Two different grid states differ in two distinct columns `c₁` and `c₂` with `x c₂ = y c₁`:
-take for `c₁` a column where they differ and for `c₂` the column in which `x` occupies the row
-`y c₁`. -/
+/-- Two different grid states differ in two distinct columns $`c_1` and $`c_2` with
+$`x c_2 = y c_1`: take for $`c_1` a column where they differ and for $`c_2` the column in which
+{lean}`x` occupies the row $`y c_1`. -/
 theorem exists_ne_of_ne {x y : GridState n} (hxy : x ≠ y) :
     ∃ c₁ c₂, c₁ ≠ c₂ ∧ x c₁ ≠ y c₁ ∧ x c₂ ≠ y c₂ ∧ x c₂ = y c₁ := by
   obtain ⟨c₁, hc₁⟩ : ∃ c, x c ≠ y c := by
@@ -380,9 +391,10 @@ theorem exists_ne_of_ne {x y : GridState n} (hxy : x ≠ y) :
   have hc₁₂ : c₁ ≠ x.toPerm.symm (y c₁) := fun h => hc₁ (by rw [← hxc₂, ← h])
   exact ⟨c₁, _, hc₁₂, hc₁, fun h => hc₁₂ (y.toPerm.injective (hxc₂.symm.trans h)), hxc₂⟩
 
-/-- Two grid states which agree away from the columns `c₁` and `c₂` and satisfy `x c₂ = y c₁`
-differ by the transposition of these two columns. This is the converse of
-`TauCeti.GridRectangleBetween.target_eq_swapColumns`. -/
+/-- Two grid states which agree away from the columns {lean}`c₁` and {lean}`c₂` and satisfy
+{lean}`x c₂ = y c₁` differ by the transposition of these two columns. This is the converse of
+{name (scope := "TauCeti.KnotTheory.Grid.Rectangle.Swap")}`TauCeti.GridRectangleBetween.target_eq_swapColumns`.
+-/
 theorem eq_swapColumns_of_agree {x y : GridState n} {c₁ c₂ : Fin n} (hxc₂ : x c₂ = y c₁)
     (hagree : ∀ c, c ≠ c₁ → c ≠ c₂ → x c = y c) :
     y = x.swapColumns c₁ c₂ := by
@@ -412,7 +424,7 @@ theorem swapColumns_swapColumns (a b : Fin n) (x : GridState n) :
 
 /-- Conjugating the first transposition by the second reorders two column swaps.
 
-When the pairs are disjoint this is commutation. When `a ≠ b`, `c ≠ d`, and the pairs share
+When the pairs are disjoint this is commutation. When $`a \ne b`, $`c \ne d`, and the pairs share
 exactly one column, the conjugated pair is the third pair among the three involved columns. -/
 theorem swapColumns_swapColumns_conj (x : GridState n) (a b c d : Fin n) :
     (x.swapColumns a b).swapColumns c d =
@@ -422,22 +434,23 @@ theorem swapColumns_swapColumns_conj (x : GridState n) (a b c d : Fin n) :
   simpa using
     ((Equiv.swap c d).injective.swap_apply (Equiv.swap c d a) (Equiv.swap c d b) k)
 
-/-- The grid states obtained from `x` by transposing a pair of distinct columns.
+/-- The grid states obtained from {lean}`x` by transposing a pair of distinct columns.
 
-These are exactly the states a single grid rectangle can reach from `x`: the fully blocked
-differential of the generator `x` is supported here. -/
+These are exactly the states a single grid rectangle can reach from {lean}`x`: the fully blocked
+differential of the generator {lean}`x` is supported here. -/
 def columnSwapNeighbors (x : GridState n) : Finset (GridState n) :=
   (Finset.univ.filter fun p : Fin n × Fin n => p.1 ≠ p.2).image
     fun p => x.swapColumns p.1 p.2
 
-/-- A state is a column-swap neighbour of `x` exactly when it is `x` with a pair of distinct
-columns transposed. -/
+/-- A state is a column-swap neighbour of {lean}`x` exactly when it is {lean}`x` with a pair of
+distinct columns transposed. -/
 @[simp]
 theorem mem_columnSwapNeighbors {x y : GridState n} :
     y ∈ x.columnSwapNeighbors ↔ ∃ c d : Fin n, c ≠ d ∧ y = x.swapColumns c d := by
   simp [columnSwapNeighbors, eq_comm]
 
-/-- If `y` is a column-swap neighbour of `x`, then `x` is a column-swap neighbour of `y`.
+/-- If {lean}`y` is a column-swap neighbour of {lean}`x`, then {lean}`x` is a column-swap neighbour
+of {lean}`y`.
 
 This is the elementary reversibility of a rectangle target: the same pair of side columns swaps
 back to the source state. -/
@@ -471,7 +484,7 @@ theorem sym2_mk_eq_of_swapColumns_eq {x : GridState n} {a b c d : Fin n} (hab : 
   · exact Or.inr ⟨hd, hval.symm⟩
   · exact absurd hval hab
 
-/-- A grid state has exactly `n.choose 2` column-swap neighbours. -/
+/-- A grid state has exactly {lean}`n.choose 2` column-swap neighbours. -/
 @[simp]
 theorem card_columnSwapNeighbors (x : GridState n) :
     x.columnSwapNeighbors.card = n.choose 2 := by
@@ -522,8 +535,8 @@ theorem swapRows_swapRows (a b : Fin n) (x : GridState n) : (x.swapRows a b).swa
   ext c
   simp [swapRows]
 
-/-- A grid point is shared by a grid state and the state with columns `a` and `b` swapped exactly
-when it is a source-state grid point away from the two swapped columns. -/
+/-- A grid point is shared by a grid state and the state with columns {lean}`a` and {lean}`b`
+swapped exactly when it is a source-state grid point away from the two swapped columns. -/
 theorem mem_pointSet_inter_swapColumns_iff (x : GridState n) {a b : Fin n} (h : a ≠ b)
     (p : Fin n × Fin n) :
     p ∈ x.pointSet ∩ (x.swapColumns a b).pointSet ↔
@@ -548,15 +561,15 @@ theorem pointSet_eq_insert_insert_inter_swapColumns (x : GridState n) (a b : Fin
   · simp [ha, eq_comm (a := r)]
   · simp [ha, hb]
 
-/-- The point set after swapping columns `a` and `b` is the shared part with the source state,
-together with the two target-state grid points in the swapped columns. -/
+/-- The point set after swapping columns {lean}`a` and {lean}`b` is the shared part with the source
+state, together with the two target-state grid points in the swapped columns. -/
 theorem swapColumns_pointSet_eq_insert_insert_inter (x : GridState n) (a b : Fin n) :
     (x.swapColumns a b).pointSet =
       insert (a, x b) (insert (b, x a) (x.pointSet ∩ (x.swapColumns a b).pointSet)) := by
   simpa [Finset.inter_comm] using
     (x.swapColumns a b).pointSet_eq_insert_insert_inter_swapColumns a b
 
-/-- A grid state and a swap of two distinct columns share exactly `n - 2` grid points. -/
+/-- A grid state and a swap of two distinct columns share exactly $`n - 2` grid points. -/
 theorem card_pointSet_inter_swapColumns (x : GridState n) {a b : Fin n} (h : a ≠ b) :
     (x.pointSet ∩ (x.swapColumns a b).pointSet).card = n - 2 := by
   have hcard := congrArg Finset.card (pointSet_eq_insert_insert_inter_swapColumns x a b)
@@ -577,17 +590,17 @@ def transpose (x : GridState n) : GridState n where
 theorem transpose_apply (x : GridState n) (c : Fin n) : x.transpose c = x.toPerm.symm c :=
   rfl
 
-/-- The point of `x` in row `r` lies in column `x.transpose r`. -/
+/-- The point of {lean}`x` in row {lean}`r` lies in column {lean}`x.transpose r`. -/
 theorem apply_transpose_apply (x : GridState n) (r : Fin n) : x (x.transpose r) = r := by
   simpa only [transpose_apply] using x.toPerm.apply_symm_apply r
 
-/-- The point of `x` in column `c` lies in row `x c`, so `x.transpose` sends that row back to
-`c`. -/
+/-- The point of {lean}`x` in column {lean}`c` lies in row {lean}`x c`, so {lean}`x.transpose` sends
+that row back to {lean}`c`. -/
 theorem transpose_apply_apply (x : GridState n) (c : Fin n) : x.transpose (x c) = c := by
   simpa only [transpose_apply] using x.toPerm.symm_apply_apply c
 
-/-- The point of `x` in column `c` lies in row `r` exactly when `c` is the column of the point of
-`x` in row `r`. -/
+/-- The point of {lean}`x` in column {lean}`c` lies in row {lean}`r` exactly when {lean}`c` is the
+column of the point of {lean}`x` in row {lean}`r`. -/
 theorem apply_eq_iff_eq_transpose {x : GridState n} {c r : Fin n} : x c = r ↔ c = x.transpose r :=
   ⟨fun h => by rw [← h, transpose_apply_apply], fun h => by rw [h, apply_transpose_apply]⟩
 
@@ -643,23 +656,30 @@ theorem transpose_pointSet (x : GridState n) :
 
 end GridState
 
-/-- An `n × n` grid diagram, encoded by the `O`-marking and `X`-marking permutation graphs.
+/-- An $`n \times n` grid diagram, encoded by the
+{forward (full := TauCeti.GridDiagram.O)}`O`-marking and
+{forward (full := TauCeti.GridDiagram.X)}`X`-marking permutation graphs.
 
-The permutation fields enforce one `O` and one `X` in each row and column. The `disjoint`
-field says no square contains both markings. With this encoding `GridDiagram 0`, the empty
-diagram, is inhabited, while `GridDiagram 1` is empty: its only `O` and `X` permutations put
-both markings in the single square. -/
+The permutation fields enforce one {forward (full := TauCeti.GridDiagram.O)}`O` and one
+{forward (full := TauCeti.GridDiagram.X)}`X` in each row and column. The
+{forward (full := TauCeti.GridDiagram.disjoint)}`disjoint` field says no square contains both
+markings. With this encoding {lean}`GridDiagram 0`, the empty diagram, is inhabited, while
+{lean}`GridDiagram 1` is empty: its only {forward (full := TauCeti.GridDiagram.O)}`O` and
+{forward (full := TauCeti.GridDiagram.X)}`X` permutations put both markings in the single square. -/
 @[ext]
 structure GridDiagram (n : ℕ) where
-  /-- The `O` marking in each column, encoded by its row. -/
+  /-- The {forward (full := TauCeti.GridDiagram.O)}`O` marking in each column, encoded by its row.
+-/
   O : GridState n
-  /-- The `X` marking in each column, encoded by its row. -/
+  /-- The {forward (full := TauCeti.GridDiagram.X)}`X` marking in each column, encoded by its row.
+-/
   X : GridState n
-  /-- No square contains both an `O` marking and an `X` marking. -/
+  /-- No square contains both an {name (full := TauCeti.GridDiagram.O)}`O` marking and an
+  {name (full := TauCeti.GridDiagram.X)}`X` marking. -/
   disjoint : ∀ c : Fin n, O c ≠ X c
 
-/-- There is no grid diagram of size `1`: the unique `O` and `X` markings would have to
-occupy the same square. -/
+/-- There is no grid diagram of size $`1`: the unique {name (full := TauCeti.GridDiagram.O)}`O` and
+{name (full := TauCeti.GridDiagram.X)}`X` markings would have to occupy the same square. -/
 instance : IsEmpty (GridDiagram 1) where
   false := by
     intro G
@@ -669,53 +689,53 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The finite set of `O`-marked squares of a grid diagram. A pair `(c, r)` names the square whose
-lower-left grid point is `(c, r)`. -/
+/-- The finite set of {name}`O`-marked squares of a grid diagram. A pair $`(c, r)` names the square
+whose lower-left grid point is $`(c, r)`. -/
 def OSet : Finset (Fin n × Fin n) :=
   G.O.pointSet
 
-/-- The finite set of `X`-marked squares of a grid diagram. A pair `(c, r)` names the square whose
-lower-left grid point is `(c, r)`. -/
+/-- The finite set of {name}`X`-marked squares of a grid diagram. A pair $`(c, r)` names the square
+whose lower-left grid point is $`(c, r)`. -/
 def XSet : Finset (Fin n × Fin n) :=
   G.X.pointSet
 
-/-- The `O`-marking set is the grid-point set of the `O` permutation. -/
+/-- The {name}`O`-marking set is the grid-point set of the {name}`O` permutation. -/
 theorem OSet_def : G.OSet = G.O.pointSet :=
   rfl
 
-/-- The `X`-marking set is the grid-point set of the `X` permutation. -/
+/-- The {name}`X`-marking set is the grid-point set of the {name}`X` permutation. -/
 theorem XSet_def : G.XSet = G.X.pointSet :=
   rfl
 
-/-- Membership in the `O`-marking set is the graph condition for the `O` permutation. -/
+/-- Membership in the {name}`O`-marking set is the graph condition for the {name}`O` permutation. -/
 @[simp]
 theorem mem_OSet (p : Fin n × Fin n) : p ∈ G.OSet ↔ G.O p.1 = p.2 := by
   simp [OSet_def]
 
-/-- Membership in the `X`-marking set is the graph condition for the `X` permutation. -/
+/-- Membership in the {name}`X`-marking set is the graph condition for the {name}`X` permutation. -/
 @[simp]
 theorem mem_XSet (p : Fin n × Fin n) : p ∈ G.XSet ↔ G.X p.1 = p.2 := by
   simp [XSet_def]
 
-/-- The square `(c, r)` contains an `O` marking exactly when `G.O c = r`. -/
+/-- The square $`(c, r)` contains an {name}`O` marking exactly when {lean}`G.O c = r`. -/
 theorem mk_mem_OSet (c r : Fin n) : (c, r) ∈ G.OSet ↔ G.O c = r := by
   simp [OSet_def]
 
-/-- The square `(c, r)` contains an `X` marking exactly when `G.X c = r`. -/
+/-- The square $`(c, r)` contains an {name}`X` marking exactly when {lean}`G.X c = r`. -/
 theorem mk_mem_XSet (c r : Fin n) : (c, r) ∈ G.XSet ↔ G.X c = r := by
   simp [XSet_def]
 
-/-- A grid diagram has exactly `n` `O` markings. -/
+/-- A grid diagram has exactly {lean}`n` {name}`O` markings. -/
 @[simp]
 theorem card_OSet : G.OSet.card = n := by
   simp [OSet_def]
 
-/-- A grid diagram has exactly `n` `X` markings. -/
+/-- A grid diagram has exactly {lean}`n` {name}`X` markings. -/
 @[simp]
 theorem card_XSet : G.XSet.card = n := by
   simp [XSet_def]
 
-/-- The `O` and `X` marking sets of a grid diagram are disjoint. -/
+/-- The {name}`O` and {name}`X` marking sets of a grid diagram are disjoint. -/
 theorem disjoint_OSet_XSet : Disjoint G.OSet G.XSet := by
   rw [OSet_def, XSet_def, GridState.disjoint_pointSet_iff]
   exact G.disjoint
@@ -738,48 +758,48 @@ def relabelColumns (κ : Equiv.Perm (Fin n)) (G : GridDiagram n) : GridDiagram n
     intro c h
     exact G.disjoint (κ.symm c) h
 
-/-- Row relabeling evaluates on the `O` marking by applying the row permutation. -/
+/-- Row relabeling evaluates on the {name}`O` marking by applying the row permutation. -/
 @[simp]
 theorem relabelRows_O_apply (ρ : Equiv.Perm (Fin n)) (c : Fin n) :
     (G.relabelRows ρ).O c = ρ (G.O c) :=
   rfl
 
-/-- Row relabeling evaluates on the `X` marking by applying the row permutation. -/
+/-- Row relabeling evaluates on the {name}`X` marking by applying the row permutation. -/
 @[simp]
 theorem relabelRows_X_apply (ρ : Equiv.Perm (Fin n)) (c : Fin n) :
     (G.relabelRows ρ).X c = ρ (G.X c) :=
   rfl
 
-/-- Column relabeling evaluates on the `O` marking at the inverse old column. -/
+/-- Column relabeling evaluates on the {name}`O` marking at the inverse old column. -/
 @[simp]
 theorem relabelColumns_O_apply (κ : Equiv.Perm (Fin n)) (c : Fin n) :
     (G.relabelColumns κ).O c = G.O (κ.symm c) :=
   rfl
 
-/-- Column relabeling evaluates on the `X` marking at the inverse old column. -/
+/-- Column relabeling evaluates on the {name}`X` marking at the inverse old column. -/
 @[simp]
 theorem relabelColumns_X_apply (κ : Equiv.Perm (Fin n)) (c : Fin n) :
     (G.relabelColumns κ).X c = G.X (κ.symm c) :=
   rfl
 
-/-- Row relabeling transports the `O` marking set by the row permutation. -/
+/-- Row relabeling transports the {name}`O` marking set by the row permutation. -/
 theorem mem_OSet_relabelRows (ρ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
     p ∈ (G.relabelRows ρ).OSet ↔ (p.1, ρ.symm p.2) ∈ G.OSet := by
   rw [OSet_def, OSet_def]
   exact GridState.mem_pointSet_relabelRows ρ G.O p
 
-/-- Row relabeling transports the `X` marking set by the row permutation. -/
+/-- Row relabeling transports the {name}`X` marking set by the row permutation. -/
 theorem mem_XSet_relabelRows (ρ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
     p ∈ (G.relabelRows ρ).XSet ↔ (p.1, ρ.symm p.2) ∈ G.XSet := by
   rw [XSet_def, XSet_def]
   exact GridState.mem_pointSet_relabelRows ρ G.X p
 
-/-- Column relabeling transports the `O` marking set by the column permutation. -/
+/-- Column relabeling transports the {name}`O` marking set by the column permutation. -/
 theorem mem_OSet_relabelColumns (κ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
     p ∈ (G.relabelColumns κ).OSet ↔ (κ.symm p.1, p.2) ∈ G.OSet := by
   simp [OSet_def]
 
-/-- Column relabeling transports the `X` marking set by the column permutation. -/
+/-- Column relabeling transports the {name}`X` marking set by the column permutation. -/
 theorem mem_XSet_relabelColumns (κ : Equiv.Perm (Fin n)) (p : Fin n × Fin n) :
     p ∈ (G.relabelColumns κ).XSet ↔ (κ.symm p.1, p.2) ∈ G.XSet := by
   simp [XSet_def]
@@ -810,42 +830,42 @@ def swapRows (a b : Fin n) (G : GridDiagram n) : GridDiagram n :=
 def swapColumns (a b : Fin n) (G : GridDiagram n) : GridDiagram n :=
   G.relabelColumns (Equiv.swap a b)
 
-/-- The `O` marking state of a row-swapped grid diagram. -/
+/-- The {name}`O` marking state of a row-swapped grid diagram. -/
 @[simp]
 theorem swapRows_O (a b : Fin n) : (G.swapRows a b).O = G.O.swapRows a b :=
   rfl
 
-/-- The `X` marking state of a row-swapped grid diagram. -/
+/-- The {name}`X` marking state of a row-swapped grid diagram. -/
 @[simp]
 theorem swapRows_X (a b : Fin n) : (G.swapRows a b).X = G.X.swapRows a b :=
   rfl
 
-/-- The `O` marking state of a column-swapped grid diagram. -/
+/-- The {name}`O` marking state of a column-swapped grid diagram. -/
 @[simp]
 theorem swapColumns_O (a b : Fin n) : (G.swapColumns a b).O = G.O.swapColumns a b :=
   rfl
 
-/-- The `X` marking state of a column-swapped grid diagram. -/
+/-- The {name}`X` marking state of a column-swapped grid diagram. -/
 @[simp]
 theorem swapColumns_X (a b : Fin n) : (G.swapColumns a b).X = G.X.swapColumns a b :=
   rfl
 
-/-- Row swaps transport the `O` marking set by the row transposition. -/
+/-- Row swaps transport the {name}`O` marking set by the row transposition. -/
 theorem mem_OSet_swapRows (a b : Fin n) (p : Fin n × Fin n) :
     p ∈ (G.swapRows a b).OSet ↔ (p.1, Equiv.swap a b p.2) ∈ G.OSet := by
   simpa [swapRows] using G.mem_OSet_relabelRows (Equiv.swap a b) p
 
-/-- Row swaps transport the `X` marking set by the row transposition. -/
+/-- Row swaps transport the {name}`X` marking set by the row transposition. -/
 theorem mem_XSet_swapRows (a b : Fin n) (p : Fin n × Fin n) :
     p ∈ (G.swapRows a b).XSet ↔ (p.1, Equiv.swap a b p.2) ∈ G.XSet := by
   simpa [swapRows] using G.mem_XSet_relabelRows (Equiv.swap a b) p
 
-/-- Column swaps transport the `O` marking set by the column transposition. -/
+/-- Column swaps transport the {name}`O` marking set by the column transposition. -/
 theorem mem_OSet_swapColumns (a b : Fin n) (p : Fin n × Fin n) :
     p ∈ (G.swapColumns a b).OSet ↔ (Equiv.swap a b p.1, p.2) ∈ G.OSet := by
   simp [swapColumns]
 
-/-- Column swaps transport the `X` marking set by the column transposition. -/
+/-- Column swaps transport the {name}`X` marking set by the column transposition. -/
 theorem mem_XSet_swapColumns (a b : Fin n) (p : Fin n × Fin n) :
     p ∈ (G.swapColumns a b).XSet ↔ (Equiv.swap a b p.1, p.2) ∈ G.XSet := by
   simp [swapColumns]
@@ -903,7 +923,8 @@ theorem relabelRows_relabelColumns (ρ κ : Equiv.Perm (Fin n)) :
     (G.relabelRows ρ).relabelColumns κ = (G.relabelColumns κ).relabelRows ρ :=
   rfl
 
-/-- The diagonal reflection of a grid diagram, reflecting both the `O` and `X` marking states.
+/-- The diagonal reflection of a grid diagram, reflecting both the {name}`O` and {name}`X` marking
+states.
 
 Reflection across the main diagonal is a bijection of squares, so it preserves the condition
 that no square carries both markings. -/
@@ -946,17 +967,18 @@ theorem swapColumns_transpose (a b : Fin n) :
     (G.swapColumns a b).transpose = G.transpose.swapRows a b :=
   rfl
 
-/-- The `O`-marking set of the reflected diagram is the diagonal reflection of the original
-`O`-marking set. -/
+/-- The {name}`O`-marking set of the reflected diagram is the diagonal reflection of the original
+{name}`O`-marking set. -/
 theorem transpose_OSet : G.transpose.OSet = G.OSet.image Prod.swap := by
   rw [OSet_def, OSet_def, transpose_O, GridState.transpose_pointSet]
 
-/-- The `X`-marking set of the reflected diagram is the diagonal reflection of the original
-`X`-marking set. -/
+/-- The {name}`X`-marking set of the reflected diagram is the diagonal reflection of the original
+{name}`X`-marking set. -/
 theorem transpose_XSet : G.transpose.XSet = G.XSet.image Prod.swap := by
   rw [XSet_def, XSet_def, transpose_X, GridState.transpose_pointSet]
 
-/-- The marking swap of a grid diagram, obtained by exchanging the `O`- and `X`-marking states.
+/-- The marking swap of a grid diagram, obtained by exchanging the {name}`O`- and {name}`X`-marking
+states.
 
 The defining no-double-marking condition is symmetric in the two marking states, so the swap is
 again a grid diagram. -/
@@ -966,11 +988,11 @@ def swapMarkings (G : GridDiagram n) : GridDiagram n where
   X := G.O
   disjoint c := (G.disjoint c).symm
 
-/-- The `O`-marking set of the marking swap is the original `X`-marking set. -/
+/-- The {name}`O`-marking set of the marking swap is the original {name}`X`-marking set. -/
 @[simp]
 theorem swapMarkings_OSet : G.swapMarkings.OSet = G.XSet := rfl
 
-/-- The `X`-marking set of the marking swap is the original `O`-marking set. -/
+/-- The {name}`X`-marking set of the marking swap is the original {name}`O`-marking set. -/
 @[simp]
 theorem swapMarkings_XSet : G.swapMarkings.XSet = G.OSet := rfl
 
@@ -1008,8 +1030,8 @@ theorem swapColumns_swapMarkings (a b : Fin n) :
 theorem swapMarkings_transpose : G.swapMarkings.transpose = G.transpose.swapMarkings :=
   rfl
 
-/-- Transport a grid diagram along an equality of grid numbers. Both marking states are
-reindexed along `Fin.cast`, as computed by `cast_O_apply` and `cast_X_apply`. -/
+/-- Transport a grid diagram along an equality of grid numbers. Both marking states are reindexed
+along {name}`Fin.cast`, as computed by {forward}`cast_O_apply` and {forward}`cast_X_apply`. -/
 def cast {m : ℕ} (h : n = m) (G : GridDiagram n) : GridDiagram m :=
   h ▸ G
 
@@ -1018,16 +1040,16 @@ def cast {m : ℕ} (h : n = m) (G : GridDiagram n) : GridDiagram m :=
 theorem cast_rfl : G.cast rfl = G :=
   rfl
 
-/-- The `O` marking of a transported grid diagram in a column is the transported `O` marking of
-the transported column. -/
+/-- The {name}`O` marking of a transported grid diagram in a column is the transported {name}`O`
+marking of the transported column. -/
 @[simp]
 theorem cast_O_apply {m : ℕ} (h : n = m) (c : Fin m) :
     (G.cast h).O c = Fin.cast h (G.O (Fin.cast h.symm c)) := by
   subst h
   rfl
 
-/-- The `X` marking of a transported grid diagram in a column is the transported `X` marking of
-the transported column. -/
+/-- The {name}`X` marking of a transported grid diagram in a column is the transported {name}`X`
+marking of the transported column. -/
 @[simp]
 theorem cast_X_apply {m : ℕ} (h : n = m) (c : Fin m) :
     (G.cast h).X c = Fin.cast h (G.X (Fin.cast h.symm c)) := by

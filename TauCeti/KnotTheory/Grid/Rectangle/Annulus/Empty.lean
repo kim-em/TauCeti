@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empty returning rectangles form thin annuli
@@ -19,22 +22,23 @@ the transpose of this argument.
 
 This file characterizes the simultaneous emptiness of a returning pair. For the vertical
 orientation, the terminal side is the cyclic successor of the initial side. For the horizontal
-orientation, the top row is the cyclic successor of the bottom row. The combined characterization
-is the empty analogue of `GridRectangleBetween.left_right_eq_cases`.
+orientation, the top row is the cyclic successor of the bottom row. The combined characterization is
+the empty analogue of
+{name (full := TauCeti.GridRectangleBetween.left_right_eq_cases)}`GridRectangleBetween.left_right_eq_cases`.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff_right_eq_finRotate_of_left_eq_left`:
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff_right_eq_finRotate_of_left_eq_left`:
   a same-side-order returning pair is empty exactly when it forms a thin vertical annulus.
-* `TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff_top_eq_finRotate_of_left_eq_right`:
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff_top_eq_finRotate_of_left_eq_right`:
   an opposite-side-order returning pair is empty exactly when it forms a thin horizontal annulus.
-* `TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff`: every empty returning pair has exactly
-  one of these two thin-annulus shapes.
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_and_isEmpty_iff`: every empty returning pair has
+  exactly one of these two thin-annulus shapes.
 
 ## References
 
 The thin-annulus classification is the returning case of the rectangle juxtaposition argument
-in Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Chapters 4.6 and 5.1.
+in Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Chapters 4.6 and 5.1.
 -/
 
 public section

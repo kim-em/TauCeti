@@ -7,22 +7,26 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Turn-row transports for the terminal-side recut
 
-When the rectangle and pentagon share their terminal side, the turn row `s` lies in the
-row span of whichever recut rectangle inherits the pentagon's terminal side. These
-memberships discharge the `hturn` side condition for promoting that recut rectangle to a
-pentagon via `GridPentagonBetween.ofRightEq`: the promotions in `Overlap/Right.lean`
-consume these transports rather than taking the membership as a hypothesis.
+When the rectangle and pentagon share their terminal side, the turn row $`s` lies in the row span of
+whichever recut rectangle inherits the pentagon's terminal side. These memberships discharge the
+hturn side condition for promoting that recut rectangle to a pentagon via
+{name (full := TauCeti.GridPentagonBetween.ofRightEq)}`GridPentagonBetween.ofRightEq`: the
+promotions in {module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Right` consume these
+transports rather than taking the membership as a hypothesis.
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.turn_mem_recut_first_of_right_eq_right`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.turn_mem_recut_first_of_right_eq_right`:
   the turn row lies in the first recut rectangle's row span when it carries the pentagon's
   terminal side.
-* `TauCeti.GridRectanglePentagonDecomposition.turn_mem_recut_second_of_right_eq_right`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.turn_mem_recut_second_of_right_eq_right`:
   the turn row lies in the second recut rectangle's row span when it carries the pentagon's
   terminal side.
 -/
@@ -55,8 +59,8 @@ private theorem left_ne_left_of_right_eq_right
     exact D.toRectangleDecomposition.second.left_ne_right (h.symm.trans hcommon')
   · exact h
 
-/-- The second rectangle's bottom corner row is `x` applied to its left side: the middle
-state agrees with `x` there since that column is neither swapped column. -/
+/-- The second rectangle's bottom corner row is {lean}`x` applied to its left side: the middle
+state agrees with {lean}`x` there since that column is neither swapped column. -/
 private theorem toRectangleDecomposition_second_bottom
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)
@@ -78,8 +82,9 @@ private theorem toRectangleDecomposition_second_bottom
     D.toRectangleDecomposition.first.map_of_ne _ hne1 hne2
   simpa only [toRectangleDecomposition_middle, GridRectangleBetween.bottom_def] using hmid
 
-/-- The second rectangle's top corner row is `x` applied to the first rectangle's left side:
-the middle state agrees with `x` on the common right side via `map_right`. -/
+/-- The second rectangle's top corner row is {lean}`x` applied to the first rectangle's left side:
+the middle state agrees with {lean}`x` on the common right side via
+{name (full := TauCeti.GridRectangleBetween.map_right)}`map_right`. -/
 private theorem toRectangleDecomposition_second_top
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right) :
@@ -104,7 +109,7 @@ private theorem turn_mem_second_row_span
     D.pentagon.turn_mem
 
 /-- The turn row transfers into the corner-row row span: in the common-terminal-side
-overlap, `s` lies in `cIco (x D.second.left) (x D.first.right)`.
+overlap, {lean}`s` lies in {lean}`Grid.cIco (x D.second.left) (x D.first.right)`.
 
 The pentagon's turn row lies in the second rectangle's row span; the cyclic row order
 forced by emptiness nests the second rectangle's top corner row strictly inside the
@@ -152,7 +157,7 @@ private theorem turn_mem_row_span_of_terminal_side
   exact Grid.mem_cIco_of_mem_cIco_of_mem_cIoo hmem hrow'
 
 /-- The first recut rectangle's bottom corner row in the forced branch: the recut's bottom
-is `x` applied to its left side, which the branch data identifies with the original second
+is {lean}`x` applied to its left side, which the branch data identifies with the original second
 rectangle's left side. -/
 private theorem recutOfIsEmpty_first_bottom
     (D : GridRectanglePentagonDecomposition a s x z)
@@ -165,7 +170,7 @@ private theorem recutOfIsEmpty_first_bottom
   rw [(D.recutOfIsEmpty hone hrectangle hpentagon).first.bottom_def, hEfirst_left]
 
 /-- The first recut rectangle's top corner row in the forced branch: the recut's top is
-`x` applied to its right side, which the branch data identifies with the original first
+{lean}`x` applied to its right side, which the branch data identifies with the original first
 rectangle's right side. -/
 private theorem recutOfIsEmpty_first_top
     (D : GridRectanglePentagonDecomposition a s x z)

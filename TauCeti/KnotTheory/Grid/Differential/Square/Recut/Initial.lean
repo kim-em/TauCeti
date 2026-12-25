@@ -9,43 +9,48 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.OverlapOrder
 public import TauCeti.KnotTheory.Grid.Differential.Square.Repartition
 public import TauCeti.KnotTheory.Grid.Rectangle.Juxtaposition
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recutting a two-step grid rectangle decomposition sharing its initial side column
 
-A nondiagonal term in the square of the unblocked grid differential `∂⁻` is a pair of composable
-empty rectangles whose two pairs of side columns are either disjoint or share exactly one column.
-In the second case the two rectangles meet at a corner and their union is an L-shaped hexagon,
-which can be cut into two rectangles in exactly one other way. This file builds that alternate cut
-in the orientation where the two rectangles share their *initial* side column, and shows that it
-is again a decomposition by two empty rectangles, covering the same squares and passing through a
-different intermediate grid state.
+A nondiagonal term in the square of the unblocked grid differential $`\partial^-` is a pair of
+composable empty rectangles whose two pairs of side columns are either disjoint or share exactly one
+column. In the second case the two rectangles meet at a corner and their union is an L-shaped
+hexagon, which can be cut into two rectangles in exactly one other way. This file builds that
+alternate cut in the orientation where the two rectangles share their _initial_ side column, and
+shows that it is again a decomposition by two empty rectangles, covering the same squares and
+passing through a different intermediate grid state.
 
-The relation between the two cuts is packaged as `GridRectangleDecomposition.IsRepartition`: the
-rectangles of each cut cover disjoint sets of squares, and the two unions agree. The geometric
-construction separately proves that the two cuts have different intermediate states, and records
-the intermediate state and the side columns of the new cut. The domain relation is exactly the
-amount of information a weight needs: any multiplicative function of squares has the same product
-on the two cuts, and in particular the `O`-monomials multiply to the same polynomial and
-`X`-avoidance transfers.
+The relation between the two cuts is packaged as
+{name (full := TauCeti.GridRectangleDecomposition.IsRepartition)}`GridRectangleDecomposition.IsRepartition`:
+the rectangles of each cut cover disjoint sets of squares, and the two unions agree. The geometric
+construction separately proves that the two cuts have different intermediate states, and records the
+intermediate state and the side columns of the new cut. The domain relation is exactly the amount of
+information a weight needs: any multiplicative function of squares has the same product on the two
+cuts, and in particular the $`O`-monomials multiply to the same polynomial and $`X`-avoidance
+transfers.
 
 The geometric input is the cyclic order forced by emptiness
-(`cyclicOrder_of_isEmpty_of_left_eq_left`) and the finite-domain repartition identity for the
-covered squares (`GridRectangle.coveredSquares_union_eq_of_mem_cIoo` and its complementary form).
-Emptiness of the new rectangles is not part of that identity: it is proved here, and it is where
-emptiness of *both* old rectangles is used, one for the columns below the cut and one for the
-columns above it.
+({name (full := TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left)}`cyclicOrder_of_isEmpty_of_left_eq_left`)
+and the finite-domain repartition identity for the covered squares
+({name (full := TauCeti.GridRectangle.coveredSquares_union_eq_of_mem_cIoo)}`GridRectangle.coveredSquares_union_eq_of_mem_cIoo`
+and its complementary form). Emptiness of the new rectangles is not part of that identity: it is
+proved here, and it is where emptiness of _both_ old rectangles is used, one for the columns below
+the cut and one for the columns above it.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_left_eq_left`: two
+* {forward}`TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_left_eq_left`: two
   composable empty rectangles sharing their initial side column admit a recut by two empty
   rectangles, whose intermediate state and side columns are computed.
 
 ## References
 
-This is the overlapping case of the juxtaposition case analysis for `∂² = 0`. The recut follows
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.6.
+This is the overlapping case of the juxtaposition case analysis for $`\partial^2 = 0`. The recut
+follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.6.
 -/
 
 public section
@@ -133,8 +138,9 @@ private theorem notMem_cIoo_of_mem_cIoo_of_mem_cIoo {a b d c : Fin n}
 /-- The recut in the configuration where the terminal side of the first rectangle lies strictly
 inside the column span of the second one.
 
-The two rectangles `{a, b} × {x a, x b}` and `{a, d} × {x b, x d}` are cut apart along the column
-line `b` instead of the row line `x b`. -/
+The two rectangles {lean}`({a, b} ×ˢ {x a, x b} : Set (Fin n × Fin n))` and
+{lean}`({a, d} ×ˢ {x b, x d} : Set (Fin n × Fin n))` are cut apart along the column line {lean}`b`
+instead of the row line {lean}`x b`. -/
 private theorem exists_isRepartition_col_cut {a b d : Fin n}
     (hab : a ≠ b) (had : a ≠ d) (hbd : b ≠ d)
     (hz : z = (x.swapColumns a b).swapColumns a d)
@@ -180,8 +186,9 @@ private theorem exists_isRepartition_col_cut {a b d : Fin n}
 /-- The recut in the configuration where the terminal side of the second rectangle lies strictly
 inside the column span of the first one.
 
-The two rectangles `{a, b} × {x a, x b}` and `{a, d} × {x b, x d}` are cut apart along the column
-line `d` instead of the row line `x b`. -/
+The two rectangles {lean}`({a, b} ×ˢ {x a, x b} : Set (Fin n × Fin n))` and
+{lean}`({a, d} ×ˢ {x b, x d} : Set (Fin n × Fin n))` are cut apart along the column line {lean}`d`
+instead of the row line {lean}`x b`. -/
 private theorem exists_isRepartition_complementary_col_cut {a b d : Fin n}
     (hab : a ≠ b) (had : a ≠ d) (hbd : b ≠ d)
     (hz : z = (x.swapColumns a b).swapColumns a d)
@@ -351,7 +358,7 @@ private theorem exists_unique_isRepartition_of_complementary_col_cut
     (hE1right'.trans hE1right.symm) (hlefts.2.trans hE2left.symm)
 
 /-- Two composable empty rectangles that share their initial side column and no other side admit
-a *recut*: the L-shaped union of their domains has a second decomposition into two empty
+a _recut_: the L-shaped union of their domains has a second decomposition into two empty
 rectangles, through a different intermediate grid state.
 
 The two cyclic orders of the three side columns give the two shapes of the new cut, and in each

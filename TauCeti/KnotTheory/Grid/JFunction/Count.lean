@@ -10,44 +10,52 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
 public import TauCeti.KnotTheory.Grid.JFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The grid `J`-function as a neighbor count
+# The grid $`J`-function as a neighbor count
 
-The ordered southwest count `GridPoint.I s t` and the symmetrized `J`-function are defined in
-`JFunction.lean` as cardinalities of a filtered product of point sets. This file records their
-fiberwise reading: `I s t` is the sum over the left points of the number of right points strictly
-northeast of them, and dually over the right points. Specializing the left (or right) argument to
-a singleton turns each `J`-pairing against a single grid point into a plain count of the strictly
-comparable points of the other set.
+The ordered southwest count {forward_lean (ns := TauCeti.GridPoint)}`GridPoint.I s t` and the
+symmetrized $`J`-function are defined in the J-function module as cardinalities of a filtered
+product of point sets. This file records their fiberwise reading:
+{forward_lean (ns := TauCeti.GridPoint)}`I s t` is the sum over the left points of the number of
+right points strictly northeast of them, and dually over the right points. Specializing the left (or
+right) argument to a singleton turns each $`J`-pairing against a single grid point into a plain
+count of the strictly comparable points of the other set.
 
-The fiberwise statements are proved first for the relation-parametric `GridPoint.ICount`, so the
-strict `I`-pairing here and the weak half of the marking pairing in `JFunction/Center.lean` share
-the same counting API. That companion module records the resulting `JCenter` singleton formulas.
+The fiberwise statements are proved first for the relation-parametric
+{name (full := TauCeti.GridPoint.ICount)}`GridPoint.ICount`, so the strict $`I`-pairing here and the
+weak half of the marking pairing in {module -checked}`TauCeti.KnotTheory.Grid.JFunction.Center`
+share the same counting API. That companion module records the resulting
+{name (scope := "TauCeti.KnotTheory.Grid.JFunction.Center")}`TauCeti.GridPoint.JCenter` singleton
+formulas.
 
 ## Main results
 
-* `TauCeti.GridPoint.ICount_eq_sum_card_filter`,
-  `TauCeti.GridPoint.ICount_eq_sum_card_filter_right`: an arbitrary ordered relation count as a
-  sum of fiber counts.
-* `TauCeti.GridPoint.JNumMixed_eq_sum_singleton_left`: an arbitrary mixed numerator as a sum of
-  its singleton-left contributions.
-* `TauCeti.GridPoint.I_eq_sum_card_filter`, `TauCeti.GridPoint.I_eq_sum_card_filter_right`: the
-  ordered southwest count as a sum of fiber counts over the left (resp. right) point set.
-* `TauCeti.GridPoint.I_singleton_left`, `TauCeti.GridPoint.I_singleton_right`: the ordered
-  southwest count against a single grid point, as the number of strictly northeast (resp.
+* {forward}`TauCeti.GridPoint.ICount_eq_sum_card_filter`,
+  {forward}`TauCeti.GridPoint.ICount_eq_sum_card_filter_right`: an arbitrary ordered relation count
+  as a sum of fiber counts.
+* {forward}`TauCeti.GridPoint.JNumMixed_eq_sum_singleton_left`: an arbitrary mixed numerator as a
+  sum of its singleton-left contributions.
+* {forward}`TauCeti.GridPoint.I_eq_sum_card_filter`,
+  {forward}`TauCeti.GridPoint.I_eq_sum_card_filter_right`: the ordered southwest count as a sum of
+  fiber counts over the left (resp. right) point set.
+* {forward}`TauCeti.GridPoint.I_singleton_left`, {forward}`TauCeti.GridPoint.I_singleton_right`: the
+  ordered southwest count against a single grid point, as the number of strictly northeast (resp.
   southwest) points of the other set.
-* `TauCeti.GridPoint.JNum_singleton_left`,
-  `TauCeti.GridPoint.JNum_singleton_left_eq_card`: the symmetrized numerator against a single
-  point, as the two directed counts and as the single count of strictly comparable points.
-* `TauCeti.GridPoint.J_singleton_left`, `TauCeti.GridPoint.two_mul_J_singleton_left`: the
-  `J`-pairing against a single point is half the number of strictly comparable points, so twice
-  it is that integer count.
+* {forward}`TauCeti.GridPoint.JNum_singleton_left`,
+  {forward}`TauCeti.GridPoint.JNum_singleton_left_eq_card`: the symmetrized numerator against a
+  single point, as the two directed counts and as the single count of strictly comparable points.
+* {forward}`TauCeti.GridPoint.J_singleton_left`,
+  {forward}`TauCeti.GridPoint.two_mul_J_singleton_left`: the $`J`-pairing against a single point is
+  half the number of strictly comparable points, so twice it is that integer count.
 
 ## References
 
-The `J`-function is the symmetrized northeast/southwest point-pair count of Ozsváth--Stipsicz--
-Szabó, *Grid Homology for Knots and Links*, Chapter 4.3.
+The $`J`-function is the symmetrized northeast/southwest point-pair count of Ozsváth--Stipsicz--
+Szabó, _Grid Homology for Knots and Links_, Chapter 4.3.
 -/
 
 public section
@@ -90,26 +98,26 @@ theorem ICount_singleton_right
     ICount r s {p} = (s.filter fun q => r q p).card := by
   rw [ICount_eq_sum_card_filter_right, Finset.sum_singleton]
 
-/-- The ordered southwest count `I s t` is the sum, over the left points `p ∈ s`, of the number of
-points of `t` strictly northeast of `p`. -/
+/-- The ordered southwest count {lean}`I s t` is the sum, over the left points $`p \in s`, of the
+number of points of {lean}`t` strictly northeast of $`p`. -/
 theorem I_eq_sum_card_filter (s t : Finset (Fin n × Fin n)) :
     I s t = ∑ p ∈ s, (t.filter fun q => IsSouthWest p q).card :=
   ICount_eq_sum_card_filter _ s t
 
-/-- The ordered southwest count `I s t` is the sum, over the right points `q ∈ t`, of the number of
-points of `s` strictly southwest of `q`. -/
+/-- The ordered southwest count {lean}`I s t` is the sum, over the right points $`q \in t`, of the
+number of points of {lean}`s` strictly southwest of $`q`. -/
 theorem I_eq_sum_card_filter_right (s t : Finset (Fin n × Fin n)) :
     I s t = ∑ q ∈ t, (s.filter fun p => IsSouthWest p q).card :=
   ICount_eq_sum_card_filter_right _ s t
 
-/-- The ordered southwest count of a single grid point against a point set `t` is the number of
-points of `t` strictly northeast of it. -/
+/-- The ordered southwest count of a single grid point against a point set {lean}`t` is the number
+of points of {lean}`t` strictly northeast of it. -/
 theorem I_singleton_left (p : Fin n × Fin n) (t : Finset (Fin n × Fin n)) :
     I {p} t = (t.filter fun q => IsSouthWest p q).card :=
   ICount_singleton_left _ p t
 
-/-- The ordered southwest count of a point set `s` against a single grid point is the number of
-points of `s` strictly southwest of it. -/
+/-- The ordered southwest count of a point set {lean}`s` against a single grid point is the number
+of points of {lean}`s` strictly southwest of it. -/
 theorem I_singleton_right (s : Finset (Fin n × Fin n)) (p : Fin n × Fin n) :
     I s {p} = (s.filter fun q => IsSouthWest q p).card :=
   ICount_singleton_right _ s p
@@ -125,8 +133,8 @@ theorem JNumMixed_eq_sum_singleton_left
   exact Finset.sum_congr rfl fun p _ => by
     rw [JNumMixed_def, ICount_singleton_left, I_singleton_right]
 
-/-- The symmetrized numerator of the `J`-function against a single grid point splits into the two
-directed counts: the points of `t` strictly northeast of the point and the points strictly
+/-- The symmetrized numerator of the {name}`J`-function against a single grid point splits into the
+two directed counts: the points of {lean}`t` strictly northeast of the point and the points strictly
 southwest of it. -/
 theorem JNum_singleton_left (p : Fin n × Fin n) (t : Finset (Fin n × Fin n)) :
     JNum {p} t =
@@ -142,24 +150,25 @@ private theorem disjoint_filter_isSouthWest (p : Fin n × Fin n) (t : Finset (Fi
   simp only [Finset.mem_filter] at hq hq'
   exact not_isSouthWest_swap hq.2 hq'.2
 
-/-- The symmetrized numerator of the `J`-function against a single grid point is the number of
-points of `t` strictly comparable to it: those either strictly northeast or strictly southwest. The
-two directions never overlap, so the two counts combine into a single filter cardinality. -/
+/-- The symmetrized numerator of the {name}`J`-function against a single grid point is the number of
+points of {lean}`t` strictly comparable to it: those either strictly northeast or strictly
+southwest. The two directions never overlap, so the two counts combine into a single filter
+cardinality. -/
 theorem JNum_singleton_left_eq_card (p : Fin n × Fin n) (t : Finset (Fin n × Fin n)) :
     JNum {p} t = (t.filter fun q => IsSouthWest p q ∨ IsSouthWest q p).card := by
   rw [JNum_singleton_left, ← Finset.card_union_of_disjoint (disjoint_filter_isSouthWest p t),
     ← Finset.filter_or]
 
-/-- The `J`-pairing of a single grid point against a point set `t` is half the number of points of
-`t` strictly comparable to it. -/
+/-- The {name}`J`-pairing of a single grid point against a point set {lean}`t` is half the number of
+points of {lean}`t` strictly comparable to it. -/
 theorem J_singleton_left (p : Fin n × Fin n) (t : Finset (Fin n × Fin n)) :
     GridPoint.J {p} t =
       (((t.filter fun q => IsSouthWest p q ∨ IsSouthWest q p).card : ℕ) : ℚ) / 2 := by
   rw [J_def, JNum_singleton_left_eq_card]
 
-/-- Twice the `J`-pairing of a single grid point against a point set `t` is the number of points
-of `t` strictly comparable to it: in particular this pairing is a half-integer whose double is a
-natural number. -/
+/-- Twice the {name}`J`-pairing of a single grid point against a point set {lean}`t` is the number
+of points of {lean}`t` strictly comparable to it: in particular this pairing is a half-integer whose
+double is a natural number. -/
 theorem two_mul_J_singleton_left (p : Fin n × Fin n) (t : Finset (Fin n × Fin n)) :
     2 * GridPoint.J {p} t = ((t.filter fun q => IsSouthWest p q ∨ IsSouthWest q p).card : ℚ) := by
   rw [J_singleton_left]

@@ -11,37 +11,44 @@ public import Mathlib.Probability.ProductMeasure
 import TauCeti.InformationTheory.KullbackLeibler.Basic
 import TauCeti.InformationTheory.KullbackLeibler.ChainRule
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy of product measures
 
 Relative entropy tensorizes over finite products of probability measures:
-`klDiv (Measure.pi P) (Measure.pi Q) = ∑ i, klDiv (P i) (Q i)`. In particular the relative
-entropy between the laws of `n` independent observations from `P` and from `Q` is
-`n * klDiv P Q`, the form used in minimax lower bounds for samples of size `n`.
+$`\operatorname{klDiv}(\prod_i P_i, \prod_i Q_i) = \sum_i \operatorname{klDiv}(P_i, Q_i)`. In
+particular the relative entropy between the laws of $`n` independent observations from $`P` and
+from $`Q` is
+$`n \cdot \operatorname{klDiv}(P, Q)`, the form used in minimax lower bounds for samples of size
+$`n`.
 
-For factors indexed by `Fin n` the proof is by induction on `n`.
-`MeasurableEquiv.piFinSuccAbove` splits off the first coordinate and carries `Measure.pi P` to a
-binary product; measurable equivalences preserve relative entropy
-(`MeasureTheory.Measure.klDiv_map_measurableEquiv`); and the binary case is
-`TauCeti.klDiv_prod_prod`. A general finite index type is reduced to `Fin n` by
-`MeasurableEquiv.piCongrLeft`.
+For factors indexed by {forward_lean}`Fin n` the proof is by induction on $`n`.
+{name}`MeasurableEquiv.piFinSuccAbove` splits off the first coordinate and carries
+{name (full := MeasureTheory.Measure.pi)}`Measure.pi` of $`P` to a binary product; measurable
+equivalences preserve relative entropy ({name}`MeasureTheory.Measure.klDiv_map_measurableEquiv`);
+and the binary case is {name}`TauCeti.klDiv_prod_prod`. A general finite index type is reduced to
+{forward_lean}`Fin n` by {name}`MeasurableEquiv.piCongrLeft`.
 
-For an infinite product `Measure.infinitePi` whose factors differ only on a finite set `S` of
-coordinates, the product splits into the finite block over `S` and the block over its complement
-(`TauCeti.measurePreserving_piEquivPiSubtypeProd_infinitePi`); the complement block is the same law
-under both products, so it contributes nothing, and the finite block tensorizes.
+For an infinite product {name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi` whose
+factors differ only on a finite set $`S` of coordinates, the product splits into the finite block
+over $`S` and the block over its complement
+({name}`TauCeti.measurePreserving_piEquivPiSubtypeProd_infinitePi`); the complement block is the
+same law under both products, so it contributes nothing, and the finite block tensorizes.
 
 ## Main statements
 
-* `TauCeti.klDiv_pi`: tensorization over a finite index type, for dependent products.
-* `TauCeti.klDiv_infinitePi`: tensorization over an arbitrary index type, for factors that agree
-  outside a finite set.
-* `MeasureTheory.Measure.klDiv_pi_const`: `klDiv (P^n) (Q^n) = n * klDiv P Q`.
+* {forward}`TauCeti.klDiv_pi`: tensorization over a finite index type, for dependent products.
+* {forward}`TauCeti.klDiv_infinitePi`: tensorization over an arbitrary index type, for factors that
+  agree outside a finite set.
+* {forward}`MeasureTheory.Measure.klDiv_pi_const`:
+  $`\operatorname{klDiv}(P^n, Q^n) = n \cdot \operatorname{klDiv}(P, Q)`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Section 2.4,
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Section 2.4,
   property (iii) of the Kullback divergence, p. 85.
 -/
 
@@ -52,8 +59,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- Tensorization of relative entropy over products indexed by `Fin n`; the general finite index
-type is reduced to this case in `klDiv_pi`. -/
+/-- Tensorization of relative entropy over products indexed by {lean}`Fin n`; the general finite
+index type is reduced to this case in {forward}`klDiv_pi`. -/
 private theorem klDiv_pi_fin {n : ℕ} {X : Fin n → Type*} [∀ i, MeasurableSpace (X i)]
     (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] :
@@ -66,7 +73,7 @@ private theorem klDiv_pi_fin {n : ℕ} {X : Fin n → Type*} [∀ i, MeasurableS
       (measurePreserving_piFinSuccAbove Q 0).map_eq, klDiv_prod_prod, Fin.sum_univ_succ]
     exact congrArg _ (ih _ _)
 
-/-- **Tensorization** of relative entropy over finite products of probability measures. -/
+/-- *Tensorization* of relative entropy over finite products of probability measures. -/
 theorem klDiv_pi {ι : Type*} [Fintype ι] {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
     (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] :
@@ -75,8 +82,8 @@ theorem klDiv_pi {ι : Type*} [Fintype ι] {X : ι → Type*} [∀ i, Measurable
   rw [← (measurePreserving_piCongrLeft P f).map_eq, ← (measurePreserving_piCongrLeft Q f).map_eq,
     Measure.klDiv_map_measurableEquiv, klDiv_pi_fin, Equiv.sum_comp f fun i ↦ klDiv (P i) (Q i)]
 
-/-- **Tensorization** of relative entropy over an infinite product of probability measures whose
-factors agree outside a finite set `S` of coordinates. -/
+/-- *Tensorization* of relative entropy over an infinite product of probability measures whose
+factors agree outside a finite set {lean}`S` of coordinates. -/
 theorem klDiv_infinitePi {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
     (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] (S : Finset ι) (hPQ : ∀ i ∉ S, P i = Q i) :
@@ -99,8 +106,8 @@ end TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- Relative entropy between the laws of `n` independent observations from `P` and from `Q`:
-`klDiv (P^n) (Q^n) = n * klDiv P Q`. -/
+/-- Relative entropy between the laws of {lean}`n` independent observations from {lean}`P` and from
+{lean}`Q`: $`\operatorname{klDiv}(P^n, Q^n) = n \cdot \operatorname{klDiv}(P, Q)`. -/
 theorem klDiv_pi_const {X : Type*} [MeasurableSpace X] {n : ℕ} (P Q : Measure X)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] :
     klDiv (Measure.pi fun _ : Fin n ↦ P) (Measure.pi fun _ : Fin n ↦ Q) = n * klDiv P Q := by

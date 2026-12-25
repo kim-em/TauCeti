@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.CrossingChange.UnknottingNumber
 
+set_option doc.verso true
+
 /-!
 # Transposition preserves unknotting number
 
@@ -15,7 +17,7 @@ unknot. It is therefore an automorphism of the crossing-change graph and preserv
 its extended distances, including infinite unknotting numbers.
 
 The crossing-change conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 6.
+_Grid Homology for Knots and Links_, Chapter 6.
 -/
 
 public section

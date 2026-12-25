@@ -11,6 +11,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.PentagonTerminal.Mixed
 public import TauCeti.KnotTheory.Grid.Commutation.TurnCut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # The residual mixed pentagon--rectangle terms of grid commutation
 
@@ -21,20 +23,21 @@ pentagon starts, its row order and the position of the turn row identify it as a
 common-initial-side recut partner, a terminal-cross recut partner, or the mixed member of a
 terminal self-pair.
 
-This file partitions the off-diagonal mixed-side terms into these four disjoint families.
-After removing the two recut partner families, only the turn cuts and mixed terminal self-pairs
-remain. The resulting sum formula supplies the terminal-pentagon mixed-side contribution in
-`GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap`.
-The mixed members of the terminal self-pairs are retained: their cancelling partners have
-same-side overlap, so their mixed-side sum alone need not vanish.
+This file partitions the off-diagonal mixed-side terms into these four disjoint families. After
+removing the two recut partner families, only the turn cuts and mixed terminal self-pairs remain.
+The resulting sum formula supplies the terminal-pentagon mixed-side contribution in
+{name (scope := "TauCeti.KnotTheory.Grid.Commutation.Overlap.Orientation")}`GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap`.
+The mixed members of the terminal self-pairs are retained: their cancelling partners have same-side
+overlap, so their mixed-side sum alone need not vanish.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The individual side characterizations are formalized in
-`Overlap.Initial.Mixed`, `Overlap.Terminal.Cross.Partners`, and
-`Overlap.PentagonTerminal.Mixed`.
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Initial.Mixed`,
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Cross.Partners`, and
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.PentagonTerminal.Mixed`.
 -/
 
 public section

@@ -11,59 +11,66 @@ public import TauCeti.KnotTheory.Grid.Grading.Integer
 public import TauCeti.KnotTheory.Grid.StateCardinality
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard unknot grid diagram of arbitrary grid number
 
-This file builds the standard unknot grid diagram of every grid number `n + 2`: the `O` markings
-sit on the diagonal and the `X` markings sit on the diagonal shifted up by one row, so the
-represented link is the staircase closing up once around the torus in each direction, that is,
-the unknot. Its smallest member, the `2 × 2` diagram `TauCeti.GridDiagram.twoByTwo`, is defined
-here too and identified with the `n = 0` member of the family; the two-by-two grading
-computations that use it live downstream in `TauCeti.KnotTheory.Grid.SmallGrid.Gradings`.
+This file builds the standard unknot grid diagram of every grid number $`n + 2`: the $`O` markings
+sit on the diagonal and the $`X` markings sit on the diagonal shifted up by one row, so the
+represented link is the staircase closing up once around the torus in each direction, that is, the
+unknot. Its smallest member, the $`2 \times 2` diagram {forward}`TauCeti.GridDiagram.twoByTwo`, is
+defined here too and identified with the $`n = 0` member of the family; the two-by-two grading
+computations that use it live downstream in
+{module -checked}`TauCeti.KnotTheory.Grid.SmallGrid.Gradings`.
 
-Two things are proved about the family. First it really is a knot diagram: its component
-permutation is `(finRotate (n + 2))⁻¹`, a single `(n + 2)`-cycle, so all `n + 2` markings lie on
-one component. Second, the bigradings of its two marking states are computed. Writing
-`N = n + 2` for the grid number, the general lemmas `maslovOℤ_O` and `maslovXℤ_X` give
-`M_O(O) = M_X(X) = 1 - N`, while the two crossed Maslov gradings are computed here to be
-`M_X(O) = M_O(X) = 0`. Hence
+Two things are proved about the family. First it really is a knot diagram: its component permutation
+is {forward_lean}`(finRotate (n + 2))⁻¹`, a single $`(n + 2)`-cycle, so all $`n + 2` markings lie on
+one component. Second, the bigradings of its two marking states are computed. Writing $`N = n + 2`
+for the grid number, the general lemmas {name (full := TauCeti.GridDiagram.maslovOℤ_O)}`maslovOℤ_O`
+and {name (full := TauCeti.GridDiagram.maslovXℤ_X)}`maslovXℤ_X` give $`M_O(O) = M_X(X) = 1 - N`,
+while the two crossed Maslov gradings are computed here to be $`M_X(O) = M_O(X) = 0`. Hence
 
-`(M_O, A)` is `(1 - N, -(N - 1))` at the `O`-state and `(0, 0)` at the `X`-state.
+$`(M_O, A)` is $`(1 - N, -(N - 1))` at the $`O`-state and $`(0, 0)` at the $`X`-state.
 
-Both gradings therefore differ by `N - 1` between the two marking states, which is the spread
-expected of the fully blocked grid homology of an `N`-grid unknot: that homology is
-predicted to be `W^{⊗(N-1)}` with `W = 𝔽 ⊕ 𝔽` in bigradings `(0, 0)` and `(-1, -1)`, and the two
-computed bigradings are exactly the two extreme bigradings of that tensor power.
-Nothing about the homology is proved here, and the gradings of the remaining grid states are
+Both gradings therefore differ by $`N - 1` between the two marking states, which is the spread
+expected of the fully blocked grid homology of an $`N`-grid unknot: that homology is predicted to be
+$`W^{\otimes(N-1)}` with $`W = \mathbb{F} \oplus \mathbb{F}` in bigradings $`(0, 0)` and
+$`(-1, -1)`, and the two computed bigradings are exactly the two extreme bigradings of that tensor
+power. Nothing about the homology is proved here, and the gradings of the remaining grid states are
 not compared with these two: only the two marking states are graded.
 
 The Maslov computation reduces to counts of pairs of columns. Only the state-to-marking direction
-uses weak comparisons against the centers of the marked squares; the marking-to-state direction
-and both self-pairings remain strict. Each of the three strict crossed counts
-differs from the plain count `#{(c, c') | c < c'}` by exactly `N - 1` — the missing pairs are the
-ones ending in the last column, respectively the ones with consecutive columns — and each of the
-two weak crossed counts exceeds it by exactly `1`. The five count comparisons are the private
-lemmas below, and the plain count itself never has to be evaluated.
+uses weak comparisons against the centers of the marked squares; the marking-to-state direction and
+both self-pairings remain strict. Each of the three strict crossed counts differs from the plain
+count $`\#\{(c, c') \mid c < c'\}` by exactly $`N - 1` — the missing pairs are the ones ending in
+the last column, respectively the ones with consecutive columns — and each of the two weak crossed
+counts exceeds it by exactly $`1`. The five count comparisons are the private lemmas below, and the
+plain count itself never has to be evaluated.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.unknot`: the standard unknot grid diagram of grid number `n + 2`.
-* `TauCeti.GridDiagram.twoByTwo`: the standard `2 × 2` grid diagram, with `O` markings on the
-  identity state and `X` markings on the transposition state.
+* {forward}`TauCeti.GridDiagram.unknot`: the standard unknot grid diagram of grid number $`n + 2`.
+* {forward}`TauCeti.GridDiagram.twoByTwo`: the standard $`2 \times 2` grid diagram, with $`O`
+  markings on the identity state and $`X` markings on the transposition state.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unknot_zero`: in grid number two this is the diagram `twoByTwo`.
-* `TauCeti.GridDiagram.componentPerm_unknot`, `TauCeti.GridDiagram.isKnot_unknot`,
-  `TauCeti.GridDiagram.componentCycleType_unknot`: the diagram represents a knot, its component
-  permutation being the inverse cyclic shift.
-* `TauCeti.GridDiagram.relabelRows_relabelColumns_unknot`: the diagram is invariant under
+* {forward}`TauCeti.GridDiagram.unknot_zero`: in grid number two this is the diagram
+  {forward (full := TauCeti.GridDiagram.twoByTwo)}`twoByTwo`.
+* {forward}`TauCeti.GridDiagram.componentPerm_unknot`, {forward}`TauCeti.GridDiagram.isKnot_unknot`,
+  {forward}`TauCeti.GridDiagram.componentCycleType_unknot`: the diagram represents a knot, its
+  component permutation being the inverse cyclic shift.
+* {forward}`TauCeti.GridDiagram.relabelRows_relabelColumns_unknot`: the diagram is invariant under
   simultaneously shifting all rows and all columns by one.
-* `TauCeti.GridDiagram.maslovXℤ_unknot_O` and `TauCeti.GridDiagram.maslovOℤ_unknot_X`: the two
-  crossed Maslov gradings of the marking states both vanish.
-* `TauCeti.GridDiagram.alexander_unknot_O` and `TauCeti.GridDiagram.alexander_unknot_X`: the
-  Alexander gradings of the marking states are `-(n + 1)` and `0`.
+* {forward}`TauCeti.GridDiagram.maslovXℤ_unknot_O` and
+  {forward}`TauCeti.GridDiagram.maslovOℤ_unknot_X`: the two crossed Maslov gradings of the marking
+  states both vanish.
+* {forward}`TauCeti.GridDiagram.alexander_unknot_O` and
+  {forward}`TauCeti.GridDiagram.alexander_unknot_X`: the Alexander gradings of the marking states
+  are $`-(n + 1)` and $`0`.
 
 ## References
 
@@ -77,11 +84,12 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- The standard grid diagram for the unknot with grid number `n + 2`.
+/-- The standard grid diagram for the unknot with grid number $`n + 2`.
 
-The `O` markings occupy the diagonal squares and the `X` markings the diagonal shifted up by one
-row. Following the markings alternately horizontally and vertically traverses a single staircase
-that winds once around the torus in each direction, so the represented link is the unknot. -/
+The {name}`O` markings occupy the diagonal squares and the {name}`X` markings the diagonal shifted
+up by one row. Following the markings alternately horizontally and vertically traverses a single
+staircase that winds once around the torus in each direction, so the represented link is the unknot.
+-/
 def unknot (n : ℕ) : GridDiagram (n + 2) where
   O := ⟨1⟩
   X := ⟨finRotate (n + 2)⟩
@@ -97,33 +105,34 @@ variable (n : ℕ)
 -- `(rfl)` rather than `rfl`: the parentheses opt out of exporting the definitional equality,
 -- which downstream modules do not need and which the lemmas themselves replace.
 
-/-- The `O` markings of the standard unknot grid are the identity permutation graph. -/
+/-- The {name}`O` markings of the standard unknot grid are the identity permutation graph. -/
 @[simp]
 theorem unknot_O_toPerm : (unknot n).O.toPerm = 1 :=
   (rfl)
 
-/-- The `X` markings of the standard unknot grid are the cyclic shift permutation graph. -/
+/-- The {name}`X` markings of the standard unknot grid are the cyclic shift permutation graph. -/
 @[simp]
 theorem unknot_X_toPerm : (unknot n).X.toPerm = finRotate (n + 2) :=
   (rfl)
 
-/-- The `O` marking of the standard unknot grid in a column is in the diagonal row. -/
+/-- The {name}`O` marking of the standard unknot grid in a column is in the diagonal row. -/
 theorem unknot_O_apply (c : Fin (n + 2)) : (unknot n).O c = c :=
   (rfl)
 
-/-- The `X` marking of the standard unknot grid in a column is one row above the diagonal. -/
+/-- The {name}`X` marking of the standard unknot grid in a column is one row above the diagonal. -/
 theorem unknot_X_apply (c : Fin (n + 2)) : (unknot n).X c = finRotate (n + 2) c :=
   (rfl)
 
-/-- The `X` markings of the standard unknot grid form the shifted diagonal. -/
+/-- The {name}`X` markings of the standard unknot grid form the shifted diagonal. -/
 theorem unknot_X_apply_eq_add_one (c : Fin (n + 2)) : (unknot n).X c = c + 1 := by
   rw [unknot_X_apply]
   exact finRotate_apply c
 
 /-! ### The smallest member, in grid number two -/
 
-/-- The standard `2 × 2` grid diagram with `O` markings on the identity state and `X`
-markings on the transposition state. This is the usual smallest grid diagram for the unknot. -/
+/-- The standard $`2 \times 2` grid diagram with {name}`O` markings on the identity state and
+{name}`X` markings on the transposition state. This is the usual smallest grid diagram for the
+unknot. -/
 abbrev twoByTwo : GridDiagram 2 where
   O := GridState.twoByTwoId
   X := GridState.twoByTwoSwap
@@ -131,17 +140,17 @@ abbrev twoByTwo : GridDiagram 2 where
     intro c h
     fin_cases c <;> simp at h
 
-/-- The `O`-marking state of the standard two-by-two diagram is the identity state. -/
+/-- The {name}`O`-marking state of the standard two-by-two diagram is the identity state. -/
 @[simp]
 theorem twoByTwo_O : twoByTwo.O = GridState.twoByTwoId :=
   rfl
 
-/-- The `X`-marking state of the standard two-by-two diagram is the transposition state. -/
+/-- The {name}`X`-marking state of the standard two-by-two diagram is the transposition state. -/
 @[simp]
 theorem twoByTwo_X : twoByTwo.X = GridState.twoByTwoSwap :=
   rfl
 
-/-- In grid number two the standard unknot grid is the `2 × 2` diagram `twoByTwo`. -/
+/-- In grid number two the standard unknot grid is the $`2 \times 2` diagram {name}`twoByTwo`. -/
 theorem unknot_zero : unknot 0 = twoByTwo := by
   refine GridDiagram.ext rfl (GridState.ext fun c ↦ ?_)
   revert c
@@ -149,8 +158,8 @@ theorem unknot_zero : unknot 0 = twoByTwo := by
 
 /-! ### The represented link is a knot -/
 
-/-- Traversing the standard unknot grid from an `O` marking to the `X` marking in its row and
-back down to the next `O` marking shifts the column down by one. -/
+/-- Traversing the standard unknot grid from an {name}`O` marking to the {name}`X` marking in its
+row and back down to the next {name}`O` marking shifts the column down by one. -/
 theorem componentPerm_unknot : (unknot n).componentPerm = (finRotate (n + 2))⁻¹ := by
   refine Equiv.ext fun c ↦ ?_
   rw [componentPerm_apply, unknot_O_apply]
@@ -161,12 +170,12 @@ theorem componentPerm_unknot : (unknot n).componentPerm = (finRotate (n + 2))⁻
   exact (unknot n).X.toPerm.injective (h1.trans h2.symm)
 
 /-- The standard unknot grid diagram represents a knot: its component permutation is a single
-cycle through all `n + 2` markings. -/
+cycle through all $`n + 2` markings. -/
 theorem isKnot_unknot : (unknot n).IsKnot := by
   rw [isKnot_iff_componentPerm_isCycle, componentPerm_unknot]
   exact isCycle_finRotate.inv
 
-/-- The sole component of the standard unknot grid diagram carries all `n + 2` markings. -/
+/-- The sole component of the standard unknot grid diagram carries all $`n + 2` markings. -/
 theorem componentCycleType_unknot : (unknot n).componentCycleType = {n + 2} :=
   (isKnot_unknot n).componentCycleType_eq
 
@@ -191,9 +200,9 @@ private theorem card_filter_split (Q P : Fin (n + 2) × Fin (n + 2) → Prop)
   rw [← Finset.filter_filter, ← Finset.filter_filter]
   exact Finset.card_filter_add_card_filter_not _
 
-/-- The weakly increasing column pairs are the increasing ones together with the `n + 2` diagonal
+/-- The weakly increasing column pairs are the increasing ones together with the $`n + 2` diagonal
 pairs: the case of the identity row assignment of
-`TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`. -/
+{name}`TauCeti.card_filter_le_eq_card_filter_lt_add_card_of_injective`. -/
 private theorem card_filter_le :
     (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 ≤ p.2).card
       = (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 < p.2).card + (n + 2) := by
@@ -201,7 +210,7 @@ private theorem card_filter_le :
     (f := (id : Fin (n + 2) → Fin (n + 2))) Function.injective_id
 
 /-- A set of column pairs cut out by prescribing the second column as a function of the first,
-which is required to avoid one prescribed column, has `n + 1` elements. -/
+which is required to avoid one prescribed column, has $`n + 1` elements. -/
 private theorem card_filter_graph (a : Fin (n + 2)) (f : Fin (n + 2) → Fin (n + 2)) :
     (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 ≠ a ∧ p.2 = f p.1).card = n + 1 := by
@@ -222,14 +231,14 @@ private theorem card_filter_graph (a : Fin (n + 2)) (f : Fin (n + 2) → Fin (n 
   omega
 
 /-- The number of increasing column pairs is unchanged by additionally demanding that the two
-diagonal `O` markings be in increasing order, which they always are. -/
+diagonal {name}`O` markings be in increasing order, which they always are. -/
 private theorem card_filter_lt_O_lt_O : (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 < p.2 ∧ (unknot n).O p.1 < (unknot n).O p.2).card
       = (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 < p.2).card :=
   congrArg Finset.card (Finset.filter_congr fun p _ ↦ by simp)
 
-/-- Among the increasing column pairs, exactly the `n + 1` pairs ending in the last column fail to
-put the first diagonal `O` marking below the second shifted `X` marking. -/
+/-- Among the increasing column pairs, exactly the $`n + 1` pairs ending in the last column fail to
+put the first diagonal {name}`O` marking below the second shifted {name}`X` marking. -/
 private theorem card_filter_lt_O_lt_X : (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 < p.2 ∧ (unknot n).O p.1 < (unknot n).X p.2).card + (n + 1)
       = (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 < p.2).card := by
@@ -255,8 +264,8 @@ private theorem card_filter_lt_O_lt_X : (Finset.univ.filter fun p : Fin (n + 2) 
     card_filter_split n (fun p ↦ p.1 < p.2) fun p ↦ (unknot n).O p.1 < (unknot n).X p.2
   omega
 
-/-- Among the increasing column pairs, exactly the `n + 1` pairs of consecutive columns fail to
-put the first shifted `X` marking below the second diagonal `O` marking. -/
+/-- Among the increasing column pairs, exactly the $`n + 1` pairs of consecutive columns fail to
+put the first shifted {name}`X` marking below the second diagonal {name}`O` marking. -/
 private theorem card_filter_lt_X_lt_O : (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 < p.2 ∧ (unknot n).X p.1 < (unknot n).O p.2).card + (n + 1)
       = (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 < p.2).card := by
@@ -281,8 +290,8 @@ private theorem card_filter_lt_X_lt_O : (Finset.univ.filter fun p : Fin (n + 2) 
     card_filter_split n (fun p ↦ p.1 < p.2) fun p ↦ (unknot n).X p.1 < (unknot n).O p.2
   omega
 
-/-- Among the increasing column pairs, exactly the `n + 1` pairs ending in the last column fail to
-keep the two shifted `X` markings in increasing order. -/
+/-- Among the increasing column pairs, exactly the $`n + 1` pairs ending in the last column fail to
+keep the two shifted {name}`X` markings in increasing order. -/
 private theorem card_filter_lt_X_lt_X : (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 < p.2 ∧ (unknot n).X p.1 < (unknot n).X p.2).card + (n + 1)
       = (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦ p.1 < p.2).card := by
@@ -311,9 +320,9 @@ private theorem card_filter_lt_X_lt_X : (Finset.univ.filter fun p : Fin (n + 2) 
     card_filter_split n (fun p ↦ p.1 < p.2) fun p ↦ (unknot n).X p.1 < (unknot n).X p.2
   omega
 
-/-- Among the weakly increasing column pairs, exactly the `n + 1` pairs whose second column is
-the last one and whose first column is nonzero fail to place the `O` marking weakly southwest of
-the `X` marking, because the last `X` marking wraps around to row zero. -/
+/-- Among the weakly increasing column pairs, exactly the $`n + 1` pairs whose second column is the
+last one and whose first column is nonzero fail to place the {name}`O` marking weakly southwest of
+the {name}`X` marking, because the last {name}`X` marking wraps around to row zero. -/
 private theorem card_filter_le_O_le_X :
     (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 ≤ p.2 ∧ (unknot n).O p.1 ≤ (unknot n).X p.2).card
@@ -345,9 +354,9 @@ private theorem card_filter_le_O_le_X :
   have hle := card_filter_le n
   omega
 
-/-- Among the weakly increasing column pairs, exactly the `n + 1` diagonal pairs away from the
-last column fail to place the `X` marking weakly southwest of the `O` marking, because the `X`
-marking of a column sits one row above its `O` marking. -/
+/-- Among the weakly increasing column pairs, exactly the $`n + 1` diagonal pairs away from the last
+column fail to place the {name}`X` marking weakly southwest of the {name}`O` marking, because the
+{name}`X` marking of a column sits one row above its {name}`O` marking. -/
 private theorem card_filter_le_X_le_O :
     (Finset.univ.filter fun p : Fin (n + 2) × Fin (n + 2) ↦
         p.1 ≤ p.2 ∧ (unknot n).X p.1 ≤ (unknot n).O p.2).card
@@ -382,7 +391,8 @@ private theorem card_filter_le_X_le_O :
 
 /-! ### The bigradings of the two marking states -/
 
-/-- The `X`-Maslov grading of the `O`-marking state of the standard unknot grid vanishes. -/
+/-- The {name}`X`-Maslov grading of the {name}`O`-marking state of the standard unknot grid
+vanishes. -/
 theorem maslovXℤ_unknot_O : (unknot n).maslovXℤ (unknot n).O = 0 := by
   rw [maslovXℤ_eq_card]
   have h1 := card_filter_lt_O_lt_O n
@@ -391,7 +401,8 @@ theorem maslovXℤ_unknot_O : (unknot n).maslovXℤ (unknot n).O = 0 := by
   have h5 := card_filter_le_O_le_X n
   omega
 
-/-- The `O`-Maslov grading of the `X`-marking state of the standard unknot grid vanishes. -/
+/-- The {name}`O`-Maslov grading of the {name}`X`-marking state of the standard unknot grid
+vanishes. -/
 theorem maslovOℤ_unknot_X : (unknot n).maslovOℤ (unknot n).X = 0 := by
   rw [maslovOℤ_eq_card]
   have h1 := card_filter_lt_O_lt_O n
@@ -400,27 +411,28 @@ theorem maslovOℤ_unknot_X : (unknot n).maslovOℤ (unknot n).X = 0 := by
   have h5 := card_filter_le_X_le_O n
   omega
 
-/-- Twice the Alexander grading of the `X`-marking state of the standard unknot grid vanishes. -/
+/-- Twice the Alexander grading of the {name}`X`-marking state of the standard unknot grid vanishes.
+-/
 theorem alexanderTwoℤ_unknot_X : (unknot n).alexanderTwoℤ (unknot n).X = 0 := by
   rw [alexanderTwoℤ_def, maslovOℤ_unknot_X, maslovXℤ_X]
   push_cast
   ring
 
-/-- Twice the Alexander grading of the `O`-marking state of the standard unknot grid is
-`-2 (n + 1)`. -/
+/-- Twice the Alexander grading of the {name}`O`-marking state of the standard unknot grid is
+{lean}`-2 * ((n : ℤ) + 1)`. -/
 theorem alexanderTwoℤ_unknot_O : (unknot n).alexanderTwoℤ (unknot n).O = -2 * (n + 1) := by
   rw [alexanderTwoℤ_def, maslovOℤ_O, maslovXℤ_unknot_O]
   push_cast
   ring
 
-/-- The Alexander grading of the `X`-marking state of the standard unknot grid is zero. -/
+/-- The Alexander grading of the {name}`X`-marking state of the standard unknot grid is zero. -/
 theorem alexander_unknot_X : (unknot n).alexander (unknot n).X = 0 := by
   have h := (unknot n).two_mul_alexander_eq_intCast (unknot n).X
   rw [alexanderTwoℤ_unknot_X] at h
   push_cast at h
   linarith
 
-/-- The Alexander grading of the `O`-marking state of the standard unknot grid is `-(n + 1)`,
+/-- The Alexander grading of the {name}`O`-marking state of the standard unknot grid is $`-(n + 1)`,
 one less than the negated grid number. -/
 theorem alexander_unknot_O : (unknot n).alexander (unknot n).O = -(n + 1) := by
   have h := (unknot n).two_mul_alexander_eq_intCast (unknot n).O

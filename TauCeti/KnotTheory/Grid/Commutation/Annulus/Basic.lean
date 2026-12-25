@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Basic
 public import TauCeti.KnotTheory.Grid.Commutation.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annular orientations in the pentagon chain-map equation
@@ -17,10 +20,10 @@ therefore have the same unordered side columns. There are exactly two possibilit
 ordered side columns agree, or they occur in opposite orders.
 
 That a returning decomposition has one of the two side orders is
-`TauCeti.GridRectangleBetween.left_right_eq_cases`, applied to the pentagon's straightening, and
-the vertical or horizontal annulus covered in each case is
-`TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares_of_left_eq_left` or
-`TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares_of_left_eq_right`.
+{name}`TauCeti.GridRectangleBetween.left_right_eq_cases`, applied to the pentagon's straightening,
+and the vertical or horizontal annulus covered in each case is
+{name}`TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares_of_left_eq_left` or
+{name}`TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares_of_left_eq_right`.
 
 This file makes that dichotomy exact for both orders of composition. It partitions each finite
 set of diagonal rectangle--pentagon decompositions into same-order and opposite-order terms, and
@@ -29,28 +32,28 @@ be treated separately in the exceptional diagonal case of the commutation chain-
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.rectanglePentagonSameSideOrder` and
-  `TauCeti.GridDiagram.rectanglePentagonOppositeSideOrder`: the two orientations when the
+* {forward}`TauCeti.GridDiagram.rectanglePentagonSameSideOrder` and
+  {forward}`TauCeti.GridDiagram.rectanglePentagonOppositeSideOrder`: the two orientations when the
   rectangle precedes the pentagon.
-* `TauCeti.GridDiagram.pentagonRectangleSameSideOrder` and
-  `TauCeti.GridDiagram.pentagonRectangleOppositeSideOrder`: the corresponding orientations when
-  the pentagon precedes the rectangle.
+* {forward}`TauCeti.GridDiagram.pentagonRectangleSameSideOrder` and
+  {forward}`TauCeti.GridDiagram.pentagonRectangleOppositeSideOrder`: the corresponding orientations
+  when the pentagon precedes the rectangle.
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.not_same_and_opposite_side_order` and
-  `TauCeti.GridPentagonRectangleDecomposition.not_same_and_opposite_side_order`: the two side
-  orders are mutually exclusive.
-* `TauCeti.GridDiagram.rectanglePentagonSameSideOrder_union_oppositeSideOrder` and
-  `TauCeti.GridDiagram.pentagonRectangleSameSideOrder_union_oppositeSideOrder`: the two families
-  exhaust the corresponding diagonal decomposition set.
-* `TauCeti.GridDiagram.sum_rectanglePentagonDecompositions_self` and
-  `TauCeti.GridDiagram.sum_pentagonRectangleDecompositions_self`: every weighted diagonal sum
-  splits into its two annular orientations.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.not_same_and_opposite_side_order` and
+  {forward}`TauCeti.GridPentagonRectangleDecomposition.not_same_and_opposite_side_order`: the two
+  side orders are mutually exclusive.
+* {forward}`TauCeti.GridDiagram.rectanglePentagonSameSideOrder_union_oppositeSideOrder` and
+  {forward}`TauCeti.GridDiagram.pentagonRectangleSameSideOrder_union_oppositeSideOrder`: the two
+  families exhaust the corresponding diagonal decomposition set.
+* {forward}`TauCeti.GridDiagram.sum_rectanglePentagonDecompositions_self` and
+  {forward}`TauCeti.GridDiagram.sum_pentagonRectangleDecompositions_self`: every weighted diagonal
+  sum splits into its two annular orientations.
 
 ## References
 
-The split is Case (P-3) in Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*,
+The split is Case (P-3) in Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_,
 Section 5.1, especially Figures 5.5 and 5.6.
 -/
 

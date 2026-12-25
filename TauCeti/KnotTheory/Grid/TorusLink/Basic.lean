@@ -9,57 +9,63 @@ public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.KnotTheory.Grid.Unknot.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.Cycle.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard torus link grid diagrams
 
-This file builds the standard grid diagram of the `(p + 1, q + 1)` torus link: on a grid of size
-`(p + 1) + (q + 1)` the `O` markings sit on the diagonal and the `X` markings sit on the diagonal
-shifted up by `q + 1` rows. Following the markings alternately horizontally and vertically shifts
-the column down by `q + 1` each time, so the component permutation is the inverse of the
-`(q + 1)`-st power of the cyclic shift `finRotate`. The smallest members are the standard unknot
-grids (`q = 0`), the `4 × 4` grid with `p = q = 1`, and the `5 × 5` grid with `p = 1`, `q = 2`.
+This file builds the standard grid diagram of the $`(p + 1, q + 1)` torus link: on a grid of size
+$`(p + 1) + (q + 1)` the $`O` markings sit on the diagonal and the $`X` markings sit on the diagonal
+shifted up by $`q + 1` rows. Following the markings alternately horizontally and vertically shifts
+the column down by $`q + 1` each time, so the component permutation is the inverse of the
+$`(q + 1)`-st power of the cyclic shift {name}`finRotate`. The smallest members are the standard
+unknot grids ($`q = 0`), the $`4 \times 4` grid with $`p = q = 1`, and the $`5 \times 5` grid with
+$`p = 1`, $`q = 2`.
 
 The cycle decomposition of the component permutation is computed from
-`Equiv.Perm.IsCycle.cycleType_pow_of_not_dvd`: the diagram has exactly `gcd (p + 1) (q + 1)`
-link components,
-all of them carrying the same number `((p + 1) + (q + 1)) / gcd (p + 1) (q + 1)` of markings, and
-it represents a knot exactly when `p + 1` and `q + 1` are coprime. That is all that is proved
-here.
+{name}`Equiv.Perm.IsCycle.cycleType_pow_of_not_dvd`: the diagram has exactly
+{forward_lean}`gcd (p + 1) (q + 1)` link components, all of them carrying the same number
+{forward_lean}`((p + 1) + (q + 1)) / gcd (p + 1) (q + 1)` of markings, and it represents a knot
+exactly when $`p + 1` and $`q + 1` are coprime. That is all that is proved here.
 
-Everything else in the name "torus link" is informal motivation and is *not* established by this
-file: that the staircase traversal is the closure of the `(p + 1)`-strand braid winding `q + 1`
-times around, hence the `(p + 1, q + 1)` torus link — of which the classical component count is
-indeed `gcd (p + 1) (q + 1)`, matching the count proved here — and, in the same vein, the
-readings of the members above as the unknot, the Hopf link, and the trefoil. Here a link *is* a
-grid diagram modulo grid moves (`TauCeti.GridLink`), and no comparison with other presentations of
-a link is made; the classical names are labels for these diagrams, not theorems about them.
+Everything else in the name "torus link" is informal motivation and is _not_ established by this
+file: that the staircase traversal is the closure of the $`(p + 1)`-strand braid winding $`q + 1`
+times around, hence the $`(p + 1, q + 1)` torus link — of which the classical component count is
+indeed {forward_lean}`gcd (p + 1) (q + 1)`, matching the count proved here — and, in the same vein,
+the readings of the members above as the unknot, the Hopf link, and the trefoil. Here a link _is_ a
+grid diagram modulo grid moves
+({name (scope := "TauCeti.KnotTheory.Grid.Move.Basic")}`TauCeti.GridLink`), and no comparison with
+other presentations of a link is made; the classical names are labels for these diagrams, not
+theorems about them.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.torusLink`: the standard grid diagram of the `(p + 1, q + 1)` torus link,
-  of grid number `(p + 1) + (q + 1)`.
+* {forward}`TauCeti.GridDiagram.torusLink`: the standard grid diagram of the $`(p + 1, q + 1)` torus
+  link, of grid number $`(p + 1) + (q + 1)`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.torusLink_X_val_of_le` and `TauCeti.GridDiagram.torusLink_X_val_of_lt`:
-  the `X` marking in column `c` sits in row `c + (q + 1)` for `c ≤ p` and in row `c - (p + 1)`
-  for `c > p`.
-* `TauCeti.GridDiagram.torusLink_zero_right`: with `q = 0` this is the standard unknot grid.
-* `TauCeti.GridDiagram.transpose_torusLink`: the diagonal reflection of the `(p + 1, q + 1)` grid is
-  the `(q + 1, p + 1)` grid, transported to the same grid number.
-* `TauCeti.GridDiagram.componentPerm_torusLink`: the component permutation is the inverse of the
-  `(q + 1)`-st power of the cyclic shift.
-* `TauCeti.GridDiagram.componentCycleType_torusLink` and
-  `TauCeti.GridDiagram.componentCount_torusLink`: there are `gcd (p + 1) (q + 1)` components, of
-  equal size.
-* `TauCeti.GridDiagram.isKnot_torusLink_iff`: the diagram represents a knot exactly when `p + 1`
-  and `q + 1` are coprime.
+* {forward}`TauCeti.GridDiagram.torusLink_X_val_of_le` and
+  {forward}`TauCeti.GridDiagram.torusLink_X_val_of_lt`: the $`X` marking in column $`c` sits in row
+  $`c + (q + 1)` for $`c \le p` and in row $`c - (p + 1)` for $`c > p`.
+* {forward}`TauCeti.GridDiagram.torusLink_zero_right`: with $`q = 0` this is the standard unknot
+  grid.
+* {forward}`TauCeti.GridDiagram.transpose_torusLink`: the diagonal reflection of the
+  $`(p + 1, q + 1)` grid is the $`(q + 1, p + 1)` grid, transported to the same grid number.
+* {forward}`TauCeti.GridDiagram.componentPerm_torusLink`: the component permutation is the inverse
+  of the $`(q + 1)`-st power of the cyclic shift.
+* {forward}`TauCeti.GridDiagram.componentCycleType_torusLink` and
+  {forward}`TauCeti.GridDiagram.componentCount_torusLink`: there are
+  {forward_lean}`gcd (p + 1) (q + 1)` components, of equal size.
+* {forward}`TauCeti.GridDiagram.isKnot_torusLink_iff`: the diagram represents a knot exactly when
+  $`p + 1` and $`q + 1` are coprime.
 
 ## References
 
-These diagrams are the input for the grid homology computation of `τ(T_{p,q})` and the Milnor
-conjecture. The diagram follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+These diagrams are the input for the grid homology computation of $`\tau(T_{p,q})` and the Milnor
+conjecture. The diagram follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 3.
 -/
 
@@ -87,7 +93,7 @@ private theorem card_support_finRotate_torus :
     (finRotate (p + 1 + (q + 1))).supportFinset.card = p + 1 + (q + 1) := by
   rw [support_finRotate_torus, Finset.card_univ, Fintype.card_fin]
 
-/-- The shift `q + 1` of the `X` markings of a torus link grid is not a multiple of the grid
+/-- The shift $`q + 1` of the {name}`X` markings of a torus link grid is not a multiple of the grid
 number, which is what makes the shifted diagonal disjoint from the diagonal. -/
 private theorem not_card_dvd_torus :
     ¬(finRotate (p + 1 + (q + 1))).supportFinset.card ∣ q + 1 := by
@@ -96,12 +102,13 @@ private theorem not_card_dvd_torus :
 
 /-! ### The diagram -/
 
-/-- The standard grid diagram of the `(p + 1, q + 1)` torus link, of grid number
-`(p + 1) + (q + 1)`.
+/-- The standard grid diagram of the $`(p + 1, q + 1)` torus link, of grid number
+$`(p + 1) + (q + 1)`.
 
-The `O` markings occupy the diagonal squares and the `X` markings the diagonal shifted up by
-`q + 1` rows. Following the markings alternately horizontally and vertically traverses staircases
-that wind `q + 1` times around the torus in one direction and `p + 1` times in the other. -/
+The {name}`O` markings occupy the diagonal squares and the {name}`X` markings the diagonal shifted
+up by $`q + 1` rows. Following the markings alternately horizontally and vertically traverses
+staircases that wind $`q + 1` times around the torus in one direction and $`p + 1` times in the
+other. -/
 def torusLink : GridDiagram (p + 1 + (q + 1)) where
   O := ⟨1⟩
   X := ⟨finRotate (p + 1 + (q + 1)) ^ (q + 1)⟩
@@ -117,13 +124,13 @@ def torusLink : GridDiagram (p + 1 + (q + 1)) where
 -- written `(rfl)` rather than `rfl`: the parentheses opt out of exporting the definitional
 -- equality, which downstream modules do not need and which the lemmas themselves replace.
 
-/-- The `O` markings of a standard torus link grid are the identity permutation graph. -/
+/-- The {name}`O` markings of a standard torus link grid are the identity permutation graph. -/
 @[simp]
 theorem torusLink_O_toPerm : (torusLink p q).O.toPerm = 1 :=
   (rfl)
 
-/-- The `X` markings of a standard torus link grid are the `(q + 1)`-st power of the cyclic shift
-permutation graph. -/
+/-- The {name}`X` markings of a standard torus link grid are the $`(q + 1)`-st power of the cyclic
+shift permutation graph. -/
 @[simp]
 theorem torusLink_X_toPerm : (torusLink p q).X.toPerm = finRotate (p + 1 + (q + 1)) ^ (q + 1) :=
   (rfl)
@@ -131,31 +138,31 @@ theorem torusLink_X_toPerm : (torusLink p q).X.toPerm = finRotate (p + 1 + (q + 
 -- Not `@[simp]`: the `simp` normal form of `(torusLink p q).O c` goes through the marking-state
 -- lemma `torusLink_O_toPerm` above, which already rewrites it to `c`, so tagging the pointwise
 -- form is a `simpNF` violation ("simp can prove this"). The same holds for the `X` marking.
-/-- The `O` marking of a standard torus link grid in a column is in the diagonal row. -/
+/-- The {name}`O` marking of a standard torus link grid in a column is in the diagonal row. -/
 theorem torusLink_O_apply (c : Fin (p + 1 + (q + 1))) : (torusLink p q).O c = c :=
   (rfl)
 
-/-- The `X` marking of a standard torus link grid in a column is `q + 1` rows above the
+/-- The {name}`X` marking of a standard torus link grid in a column is $`q + 1` rows above the
 diagonal. -/
 theorem torusLink_X_apply (c : Fin (p + 1 + (q + 1))) :
     (torusLink p q).X c = (finRotate (p + 1 + (q + 1)) ^ (q + 1)) c :=
   (rfl)
 
-/-- The row of the `X`-marking of a torus link grid in a column `c`, as a natural number: the
-column index shifted by `q + 1` modulo the grid number. -/
+/-- The row of the {name}`X`-marking of a torus link grid in a column {lean}`c`, as a natural
+number: the column index shifted by $`q + 1` modulo the grid number. -/
 theorem torusLink_X_val (c : Fin (p + 1 + (q + 1))) :
     ((torusLink p q).X c : ℕ) = (c + (q + 1)) % (p + 1 + (q + 1)) := by
   rw [torusLink_X_apply, Fin.coe_finRotate_pow]
 
-/-- In the first `p + 1` columns of a torus link grid the `X`-marking sits `q + 1` rows above the
-diagonal. -/
+/-- In the first $`p + 1` columns of a torus link grid the {name}`X`-marking sits $`q + 1` rows
+above the diagonal. -/
 theorem torusLink_X_val_of_le {c : Fin (p + 1 + (q + 1))} (hc : (c : ℕ) ≤ p) :
     ((torusLink p q).X c : ℕ) = c + (q + 1) := by
   rw [torusLink_X_val, Nat.mod_eq_of_lt]
   omega
 
-/-- In the last `q + 1` columns of a torus link grid the `X`-marking sits `p + 1` rows below the
-diagonal. -/
+/-- In the last $`q + 1` columns of a torus link grid the {name}`X`-marking sits $`p + 1` rows below
+the diagonal. -/
 theorem torusLink_X_val_of_lt {c : Fin (p + 1 + (q + 1))} (hc : p < c) :
     ((torusLink p q).X c : ℕ) = c - (p + 1) := by
   rw [torusLink_X_val]
@@ -164,7 +171,7 @@ theorem torusLink_X_val_of_lt {c : Fin (p + 1 + (q + 1))} (hc : p < c) :
   have := c.isLt
   omega
 
-/-- With `q = 0` the standard torus link grid is the standard unknot grid: the `(p + 1, 1)` torus
+/-- With $`q = 0` the standard torus link grid is the standard unknot grid: the $`(p + 1, 1)` torus
 link is the unknot. -/
 theorem torusLink_zero_right : torusLink p 0 = unknot p := by
   refine GridDiagram.ext (GridState.ext fun c => ?_) (GridState.ext fun c => ?_)
@@ -184,9 +191,9 @@ theorem relabelRows_relabelColumns_torusLink :
   · rw [relabelColumns_X_apply, relabelRows_X_apply, torusLink_X_apply, torusLink_X_apply,
       ← Equiv.Perm.mul_apply, hcomm.eq, Equiv.Perm.mul_apply, Equiv.apply_symm_apply]
 
-/-- The diagonal reflection of the standard `(p + 1, q + 1)` torus link grid is the standard
-`(q + 1, p + 1)` torus link grid, transported to the same grid number: the inverse of the shift
-by `q + 1` is the shift by `p + 1` on a grid of size `(p + 1) + (q + 1)`. -/
+/-- The diagonal reflection of the standard $`(p + 1, q + 1)` torus link grid is the standard
+$`(q + 1, p + 1)` torus link grid, transported to the same grid number: the inverse of the shift
+by $`q + 1` is the shift by $`p + 1` on a grid of size $`(p + 1) + (q + 1)`. -/
 theorem transpose_torusLink :
     (torusLink p q).transpose = (torusLink q p).cast (Nat.add_comm (q + 1) (p + 1)) := by
   refine GridDiagram.ext (GridState.ext fun c => ?_) (GridState.ext fun c => ?_)
@@ -202,20 +209,20 @@ theorem transpose_torusLink :
 
 /-! ### The represented link and its components -/
 
-/-- Traversing a standard torus link grid from an `O` marking to the `X` marking in its row and
-back down to the next `O` marking shifts the column down by `q + 1`. -/
+/-- Traversing a standard torus link grid from an {name}`O` marking to the {name}`X` marking in its
+row and back down to the next {name}`O` marking shifts the column down by $`q + 1`. -/
 theorem componentPerm_torusLink :
     (torusLink p q).componentPerm = (finRotate (p + 1 + (q + 1)) ^ (q + 1))⁻¹ := by
   rw [componentPerm_def, torusLink_O_toPerm, torusLink_X_toPerm, mul_one]
 
 /-- Cancelling the shift out of the grid number inside a greatest common divisor:
-`gcd ((p + 1) + (q + 1)) (q + 1) = gcd (p + 1) (q + 1)`. -/
+{lean}`gcd ((p + 1) + (q + 1)) (q + 1) = gcd (p + 1) (q + 1)`. -/
 private theorem gcd_torus : (p + 1 + (q + 1)).gcd (q + 1) = (p + 1).gcd (q + 1) := by
   rw [Nat.gcd_comm, Nat.gcd_add_self_right, Nat.gcd_comm]
 
 /-- The components of a standard torus link grid all carry the same number of markings, and there
-are `gcd (p + 1) (q + 1)` of them: exactly the number of components of the `(p + 1, q + 1)` torus
-link. -/
+are {lean}`gcd (p + 1) (q + 1)` of them: exactly the number of components of the $`(p + 1, q + 1)`
+torus link. -/
 theorem componentCycleType_torusLink : (torusLink p q).componentCycleType =
       Multiset.replicate ((p + 1).gcd (q + 1))
         ((p + 1 + (q + 1)) / (p + 1).gcd (q + 1)) := by
@@ -223,7 +230,7 @@ theorem componentCycleType_torusLink : (torusLink p q).componentCycleType =
     (isCycle_finRotate_torus p q).cycleType_pow_of_not_dvd (not_card_dvd_torus p q),
     card_support_finRotate_torus, gcd_torus]
 
-/-- A standard torus link grid represents a link with `gcd (p + 1) (q + 1)` components. -/
+/-- A standard torus link grid represents a link with {lean}`gcd (p + 1) (q + 1)` components. -/
 theorem componentCount_torusLink : (torusLink p q).componentCount = (p + 1).gcd (q + 1) := by
   rw [componentCount_def, componentCycleType_torusLink, Multiset.card_replicate]
 
@@ -234,26 +241,26 @@ theorem isKnot_torusLink_iff : (torusLink p q).IsKnot ↔ (p + 1).Coprime (q + 1
 
 /-! ### The smallest members -/
 
-/-- The `5 × 5` grid diagram `torusLink 1 2` of the `(2, 3)` torus knot, the trefoil, represents a
-knot. -/
+/-- The $`5 \times 5` grid diagram {lean}`torusLink 1 2` of the $`(2, 3)` torus knot, the trefoil,
+represents a knot. -/
 theorem isKnot_torusLink_one_two : (torusLink 1 2).IsKnot := by
   rw [isKnot_torusLink_iff]
   decide
 
-/-- The `4 × 4` grid diagram `torusLink 1 1` of the `(2, 2)` torus link, the Hopf link, represents
-a two-component link. -/
+/-- The $`4 \times 4` grid diagram {lean}`torusLink 1 1` of the $`(2, 2)` torus link, the Hopf link,
+represents a two-component link. -/
 theorem componentCount_torusLink_one_one : (torusLink 1 1).componentCount = 2 := by
   rw [componentCount_torusLink]
   decide
 
-/-- The `4 × 4` Hopf link grid does not represent a knot, so the family really does produce
+/-- The $`4 \times 4` Hopf link grid does not represent a knot, so the family really does produce
 links of more than one component. -/
 theorem not_isKnot_torusLink_one_one : ¬(torusLink 1 1).IsKnot := by
   rw [isKnot_torusLink_iff]
   decide
 
-/-- The `6 × 6` grid diagram `torusLink 2 2` of the `(3, 3)` torus link has three components, each
-carrying two of its six markings. -/
+/-- The $`6 \times 6` grid diagram {lean}`torusLink 2 2` of the $`(3, 3)` torus link has three
+components, each carrying two of its six markings. -/
 theorem componentCycleType_torusLink_two_two : (torusLink 2 2).componentCycleType = {2, 2, 2} := by
   rw [componentCycleType_torusLink]
   decide

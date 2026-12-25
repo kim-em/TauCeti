@@ -7,59 +7,75 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Hexagon
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy equation of a grid commutation
 
-Let `C` be a validated column commutation of a grid diagram `G`, write `G'` for the commuted
-diagram `G.swapColumns C.column (finRotate n C.column)`, `∂` for the unblocked differential of
-`G`, `Φ : GC⁻(G) → GC⁻(G')` for the commutation map `GridDiagram.commutationMap` of `C`,
-`Ψ : GC⁻(G') → GC⁻(G)` for the commutation map of the reverse data `C.reverse`, and
-`H : GC⁻(G) → GC⁻(G)` for the hexagon-counting map `GridDiagram.commutationHomotopy`. Over `𝔽₂`,
-commutation invariance rests on the homotopy equation
+Let $`C` be a validated column commutation of a grid diagram $`G`, write $`G'` for the commuted
+diagram, obtained from $`G` by
+{name (full := TauCeti.GridDiagram.swapColumns)}`GridDiagram.swapColumns` at the column $`c`
+({name (full := TauCeti.GridDiagram.ColumnTurn.column)}`ColumnTurn.column`) of $`C` and
+its cyclic successor $`\operatorname{finRotate}_n(c)`, $`\partial` for the unblocked differential
+of $`G`, $`\Phi : \mathit{GC}^-(G) \to \mathit{GC}^-(G')` for the commutation map
+{name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` of $`C`,
+$`\Psi : \mathit{GC}^-(G') \to \mathit{GC}^-(G)` for the commutation map of the reverse data
+{name (full := TauCeti.GridDiagram.ColumnCommutationData.reverse)}`ColumnCommutationData.reverse` of
+$`C`, and $`H : \mathit{GC}^-(G) \to \mathit{GC}^-(G)` for the hexagon-counting map
+{name (full := TauCeti.GridDiagram.commutationHomotopy)}`GridDiagram.commutationHomotopy`. Over
+$`\mathbb{F}_2`, commutation invariance rests on the homotopy equation
 
-  `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ`.
+  $`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi`.
 
 This file writes that equation as a finite identity between matrix coefficients.
 
-Both `Φ` and `Ψ` are semilinear over the renaming of the variables by the swap of the two commuted
-columns. That swap is an involution, so the round trip `Ψ ∘ Φ` is linear over the polynomial ring
-(`GridDiagram.reverse_commutationMap_commutationMap_smul`), like `∂` and `H`, and the equation holds
-on all chains as soon as it holds on the grid-state generators. On a generator `x`, the coefficient
-of `∂ (H x) + H (∂ x)` at `z` is a sum over intermediate states of products of rectangle and hexagon
-coefficients, and that of `Ψ (Φ x)` is a sum of products of pentagon coefficients, the first one
-renamed into the variables of `G`.
+Both $`\Phi` and $`\Psi` are semilinear over the renaming of the variables by the swap of the two
+commuted columns. That swap is an involution, so the round trip $`\Psi \circ \Phi` is linear over
+the polynomial ring
+({forward (full := TauCeti.GridDiagram.reverse_commutationMap_commutationMap_smul)}`GridDiagram.reverse_commutationMap_commutationMap_smul`),
+like $`\partial` and $`H`, and the equation holds on all chains as soon as it holds on the
+grid-state generators. On a generator $`x`, the coefficient of $`\partial (H x) + H (\partial x)` at
+$`z` is a sum over intermediate states of products of rectangle and hexagon coefficients, and that
+of $`\Psi(\Phi(x))` is a sum of products of pentagon coefficients, the first one renamed into the
+variables of $`G`.
 
 Every term is then a product, over the squares covered by a two-step domain, of one per-square
-weight in the variables of `G`: the variable of the square's column at an `O`-marking of `G` and
-`1` elsewhere. This is `GridDiagram.OMonomial_eq_prod_coveredSquares` for rectangles,
-`GridDiagram.hexagonWeight_eq_prod_coveredSquares` and its initial version for hexagons,
-`GridDiagram.rename_pentagonWeight` and its initial version for the pentagons of `Φ`, and
-`GridDiagram.pentagonWeight_reverse` and its initial version for the pentagons of `Ψ`, whose
-squares are read in `G` by exchanging the two commuted columns. Comparing the weights of two
-two-step domains thus reduces to comparing the multisets of squares they cover.
+weight in the variables of $`G`: the variable of the square's column at an $`O`-marking of $`G` and
+$`1` elsewhere. This is
+{name (full := TauCeti.GridDiagram.OMonomial_eq_prod_coveredSquares)}`GridDiagram.OMonomial_eq_prod_coveredSquares`
+for rectangles,
+{name (full := TauCeti.GridDiagram.hexagonWeight_eq_prod_coveredSquares)}`GridDiagram.hexagonWeight_eq_prod_coveredSquares`
+and its initial version for hexagons,
+{name (full := TauCeti.GridDiagram.rename_pentagonWeight)}`GridDiagram.rename_pentagonWeight` and
+its initial version for the pentagons of $`\Phi`, and
+{name (full := TauCeti.GridDiagram.pentagonWeight_reverse)}`GridDiagram.pentagonWeight_reverse` and
+its initial version for the pentagons of $`\Psi`, whose squares are read in $`G` by exchanging the
+two commuted columns. Comparing the weights of two two-step domains thus reduces to comparing the
+multisets of squares they cover.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_single_apply`,
-  `TauCeti.GridDiagram.commutationHomotopy_unblockedDifferential_single_apply` and
-  `TauCeti.GridDiagram.reverse_commutationMap_commutationMap_single_apply`: the matrix coefficients
-  of `∂ ∘ H`, `H ∘ ∂` and `Ψ ∘ Φ`. The last is the case of
-  `TauCeti.GridDiagram.commutationMap_withTurnRow_commutationMap_single_apply`, for a return map
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_single_apply`,
+  {forward}`TauCeti.GridDiagram.commutationHomotopy_unblockedDifferential_single_apply` and
+  {forward}`TauCeti.GridDiagram.reverse_commutationMap_commutationMap_single_apply`: the matrix
+  coefficients of $`\partial \circ H`, $`H \circ \partial` and $`\Psi \circ \Phi`. The last is the
+  case of {forward}`TauCeti.GridDiagram.commutationMap_withTurnRow_commutationMap_single_apply`, for
+  a return map turning in an arbitrary row.
+* {forward}`TauCeti.GridDiagram.reverse_commutationMap_commutationMap_smul`: the round trip
+  $`\Psi \circ \Phi` is linear over the polynomial ring. It is the case of
+  {forward}`TauCeti.GridDiagram.commutationMap_withTurnRow_commutationMap_smul`, for a return map
   turning in an arbitrary row.
-* `TauCeti.GridDiagram.reverse_commutationMap_commutationMap_smul`: the round trip `Ψ ∘ Φ` is
-  linear over the polynomial ring. It is the case of
-  `TauCeti.GridDiagram.commutationMap_withTurnRow_commutationMap_smul`, for a return map turning
-  in an arbitrary row.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff`: the homotopy
-  equation holds on every chain exactly when, for all grid states `x` and `z`, the rectangle and
-  hexagon coefficient products from `x` to `z` sum to `δ_{xz}` plus the pentagon coefficient
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff`: the homotopy
+  equation holds on every chain exactly when, for all grid states $`x` and $`z`, the rectangle and
+  hexagon coefficient products from $`x` to $`z` sum to $`\delta_{xz}` plus the pentagon coefficient
   products.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -94,10 +110,10 @@ theorem commutationHomotopy_unblockedDifferential_single_apply (x z : GridState 
   rw [commutationHomotopy_apply_apply, Finsupp.sum_fintype _ _ fun _ => zero_mul _]
   simp
 
-/-- On a grid-state generator, the coefficient of the round trip through the commuted diagram,
-first the commutation map of a turn `T` and then that of the commuted diagram at the same columns
-turning in row `t`, is the sum over intermediate states of the commutation pentagon coefficient
-of the first map, renamed by the column swap, times that of the second. -/
+/-- On a grid-state generator, the coefficient of the round trip through the commuted diagram, first
+the commutation map of a turn {lean}`T` and then that of the commuted diagram at the same columns
+turning in row {lean}`t`, is the sum over intermediate states of the commutation pentagon
+coefficient of the first map, renamed by the column swap, times that of the second. -/
 theorem commutationMap_withTurnRow_commutationMap_single_apply (T : ColumnTurn n) (t : Fin n)
     (x z : GridState n) :
     (G.swapColumns T.column (finRotate n T.column)).commutationMap R (T.withTurnRow t)
@@ -112,9 +128,9 @@ theorem commutationMap_withTurnRow_commutationMap_single_apply (T : ColumnTurn n
   rw [commutationMap_single_apply, ColumnTurn.withTurnRow_column,
     commutationPentagonCoefficient_def (G.swapColumns T.column (finRotate n T.column))]
 
-/-- On a grid-state generator, the coefficient of the round trip `Ψ ∘ Φ` through the commuted
-diagram is the sum over intermediate states of the commutation pentagon coefficient of `Φ`,
-renamed by the column swap, times that of the reverse commutation map `Ψ`. -/
+/-- On a grid-state generator, the coefficient of the round trip $`\Psi \circ \Phi` through the
+commuted diagram is the sum over intermediate states of the commutation pentagon coefficient of
+$`\Phi`, renamed by the column swap, times that of the reverse commutation map $`\Psi`. -/
 theorem reverse_commutationMap_commutationMap_single_apply (x z : GridState n) :
     (G.swapColumns C.column b).commutationMap R C.reverse
         (G.commutationMap R C (Finsupp.single x 1)) z =
@@ -127,10 +143,10 @@ theorem reverse_commutationMap_commutationMap_single_apply (x z : GridState n) :
   exact G.commutationMap_withTurnRow_commutationMap_single_apply R C.toColumnTurn
     C.oppositeTurnRow x z
 
-/-- The round trip through the commuted diagram, first the commutation map of a turn `T` and then
-that of the commuted diagram at the same columns turning in row `t`, is linear over the
-polynomial ring: both maps are semilinear over the renaming of the variables by the swap of the
-two commuted columns, and that renaming is an involution. -/
+/-- The round trip through the commuted diagram, first the commutation map of a turn {lean}`T` and
+then that of the commuted diagram at the same columns turning in row {lean}`t`, is linear over the
+polynomial ring: both maps are semilinear over the renaming of the variables by the swap of the two
+commuted columns, and that renaming is an involution. -/
 theorem commutationMap_withTurnRow_commutationMap_smul (T : ColumnTurn n) (t : Fin n)
     (p : MvPolynomial (Fin n) R) (c : GridChainMinus R n) :
     (G.swapColumns T.column (finRotate n T.column)).commutationMap R (T.withTurnRow t)
@@ -142,9 +158,9 @@ theorem commutationMap_withTurnRow_commutationMap_smul (T : ColumnTurn n) (t : F
   simp only [AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_coe, renameEquiv_apply, rename_rename]
   rw [← Equiv.coe_trans, Equiv.swap_swap, Equiv.coe_refl, rename_id_apply]
 
-/-- The round trip `Ψ ∘ Φ` through the commuted diagram is linear over the polynomial ring: the
-commutation map and its reverse are semilinear over the same renaming of the variables by the
-swap of the two commuted columns, and that renaming is an involution. -/
+/-- The round trip $`\Psi \circ \Phi` through the commuted diagram is linear over the polynomial
+ring: the commutation map and its reverse are semilinear over the same renaming of the variables by
+the swap of the two commuted columns, and that renaming is an involution. -/
 theorem reverse_commutationMap_commutationMap_smul (p : MvPolynomial (Fin n) R)
     (c : GridChainMinus R n) :
     (G.swapColumns C.column b).commutationMap R C.reverse (G.commutationMap R C (p • c)) =
@@ -154,11 +170,11 @@ theorem reverse_commutationMap_commutationMap_smul (p : MvPolynomial (Fin n) R)
     ColumnTurn.ext C.reverse_column C.reverse_turnRow]
   exact G.commutationMap_withTurnRow_commutationMap_smul R C.toColumnTurn C.oppositeTurnRow p c
 
-/-- The homotopy equation `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ` of a column commutation holds on every
-chain exactly when, for all grid states `x` and `z`, the products of rectangle and hexagon
-coefficients through intermediate states, in both orders, sum to the Kronecker delta of `x` and
-`z` plus the products of the coefficients of the commutation map, renamed by the column swap, and
-of its reverse. -/
+/-- The homotopy equation $`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi` of a column
+commutation holds on every chain exactly when, for all grid states $`x` and $`z`, the products of
+rectangle and hexagon coefficients through intermediate states, in both orders, sum to the Kronecker
+delta of $`x` and $`z` plus the products of the coefficients of the commutation map, renamed by the
+column swap, and of its reverse. -/
 theorem unblockedDifferential_commutationHomotopy_add_eq_iff :
     (∀ c : GridChainMinus R n,
       G.unblockedDifferential R (G.commutationHomotopy R C c) +

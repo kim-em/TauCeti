@@ -7,45 +7,51 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Recut
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.SameSideRecut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Off-diagonal unpaired hexagon composites have a mixed-side overlap
 
-On the left-hand side `∂ ∘ H + H ∘ ∂` of the homotopy equation of a column commutation, a counted
-hexagon composite whose two rectangles share exactly one side column cancels against its recut
-whenever that recut is again a counted composite (`Homotopy.Recut`). This file shows that this
-always happens when the shared column is initial for both rectangles or terminal for both.
-Consequently, off the diagonal, every unpaired composite has a mixed-side overlap.
+On the left-hand side $`\partial \circ H + H \circ \partial` of the homotopy equation of a column
+commutation, a counted hexagon composite whose two rectangles share exactly one side column cancels
+against its recut whenever that recut is again a counted composite
+({forward}`GridDiagram.ColumnCommutationData.Homotopy.Recut`). This file shows that this always
+happens when the shared column is initial for both rectangles or terminal for both. Consequently,
+off the diagonal, every unpaired composite has a mixed-side overlap.
 
 The argument has two independent parts.
 
-* *Markings.* A counted composite covers exactly one `X`-marking, that of the column its hexagon
+* _Markings._ A counted composite covers exactly one $`X`-marking, that of the column its hexagon
   cuts away. If a repartition of its domain into two empty rectangles has a piece with the shape of
-  a commutation hexagon, that piece covers the `X`-marking of its own cut-away column, which must
-  therefore be the single one. Its hexagon carries no `X`-marking, the other piece carries none
+  a commutation hexagon, that piece covers the $`X`-marking of its own cut-away column, which must
+  therefore be the single one. Its hexagon carries no $`X`-marking, the other piece carries none
   either, and the repartition is a counted composite
-  (`GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition`, an instance of
-  `GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition_of_mem_iff` via
-  `GridDiagram.mem_commutationHexagons_iff_XSet_inter_eq`).
-* *Shapes.* For a same-side overlap, the recut cuts the L-shaped union the other way, and one of
-  its pieces again underlies a commutation hexagon of the same kind
-  (`GridHexagonCompositeDecomposition.exists_hexagon_of_isRecut`).
+  ({forward (full := TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition)}`GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition`,
+  an instance of
+  {name (full := TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition_of_mem_iff)}`GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition_of_mem_iff`
+  via
+  {name (full := TauCeti.GridDiagram.mem_commutationHexagons_iff_XSet_inter_eq)}`GridDiagram.mem_commutationHexagons_iff_XSet_inter_eq`).
+* _Shapes._ For a same-side overlap, the recut cuts the L-shaped union the other way, and one of its
+  pieces again underlies a commutation hexagon of the same kind
+  ({name (full := TauCeti.GridHexagonCompositeDecomposition.exists_hexagon_of_isRecut)}`GridHexagonCompositeDecomposition.exists_hexagon_of_isRecut`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition`: a repartition of a
-  counted composite into empty rectangles, one of which underlies a commutation hexagon, underlies
-  a counted composite.
-* `TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap`: the recut of a counted composite
-  with a same-side overlap underlies a counted composite.
-* `TauCeti.GridDiagram.hasMixedSideOverlap_of_mem_unpairedHexagonComposites`: off the diagonal,
-  every unpaired composite has a mixed-side overlap.
+* {forward}`TauCeti.GridDiagram.exists_toRectangleDecomposition_eq_of_isRepartition`: a repartition
+  of a counted composite into empty rectangles, one of which underlies a commutation hexagon,
+  underlies a counted composite.
+* {forward}`TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap`: the recut of a counted
+  composite with a same-side overlap underlies a counted composite.
+* {forward}`TauCeti.GridDiagram.hasMixedSideOverlap_of_mem_unpairedHexagonComposites`: off the
+  diagonal, every unpaired composite has a mixed-side overlap.
 
 ## References
 
 This is the same-side case of the hexagon--rectangle juxtaposition argument of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559).
 -/
 

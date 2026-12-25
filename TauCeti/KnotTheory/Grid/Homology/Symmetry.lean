@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.KnotTheory.Grid.Differential.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Homology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic symmetries of fully blocked grid homology
@@ -22,27 +25,31 @@ intertwines two fully blocked differentials maps cycles to cycles and boundaries
 it induces an equivalence of the corresponding homology quotients. The cyclic row and column
 permutations are then the two concrete instances needed for the cyclic-permutation moves.
 
-The quotient homology used here is the subquotient from `Homology/Basic.lean`; no choice of
-representatives is involved. The `_apply_mk` lemmas record the representative-level computation,
-which is the characteristic API for using the induced equivalences without unfolding the quotient
-construction.
+The quotient homology used here is the subquotient from
+{module}`TauCeti.KnotTheory.Grid.Homology.Basic`; no choice of representatives is involved. The
+lemmas such as
+{forward (full := TauCeti.GridDiagram.fullyBlockedHomologyEquivOfIntertwining_apply_mk)}`fullyBlockedHomologyEquivOfIntertwining_apply_mk`
+record the representative-level computation, which is the characteristic API for using the induced
+equivalences without unfolding the quotient construction.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedHomologyEquivOfIntertwining`: an invertible intertwining map
-  induces an equivalence of fully blocked homology quotients.
-* `TauCeti.GridDiagram.fullyBlockedCyclesEquivOfIntertwining`: the same map induces an equivalence
-  of cycle submodules, with its action on representatives exposed by
-  `fullyBlockedCyclesEquivOfIntertwining_apply`.
-* `TauCeti.GridDiagram.fullyBlockedHomologyRelabelRowsFinRotateEquiv` and
-  `TauCeti.GridDiagram.fullyBlockedHomologyRelabelColumnsFinRotateEquiv`: cyclic row and column
-  relabellings induce homology equivalences, with representative formulas given by their
-  `_apply_mk` lemmas.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyEquivOfIntertwining`: an invertible intertwining
+  map induces an equivalence of fully blocked homology quotients.
+* {forward}`TauCeti.GridDiagram.fullyBlockedCyclesEquivOfIntertwining`: the same map induces an
+  equivalence of cycle submodules, with its action on representatives exposed by
+  {forward (full := TauCeti.GridDiagram.fullyBlockedCyclesEquivOfIntertwining_apply)}`fullyBlockedCyclesEquivOfIntertwining_apply`.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyRelabelRowsFinRotateEquiv` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedHomologyRelabelColumnsFinRotateEquiv`: cyclic row and
+  column relabellings induce homology equivalences, with representative formulas given by
+  {forward (full := TauCeti.GridDiagram.fullyBlockedHomologyRelabelRowsFinRotateEquiv_apply_mk)}`fullyBlockedHomologyRelabelRowsFinRotateEquiv_apply_mk`
+  and
+  {forward (full := TauCeti.GridDiagram.fullyBlockedHomologyRelabelColumnsFinRotateEquiv_apply_mk)}`fullyBlockedHomologyRelabelColumnsFinRotateEquiv_apply_mk`.
 
 ## References
 
-The cyclic grid symmetries follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
-Chapters 3--5. The quotient construction uses Mathlib's `Submodule.Quotient.equiv`.
+The cyclic grid symmetries follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
+Chapters 3--5. The quotient construction uses Mathlib's {name}`Submodule.Quotient.equiv`.
 -/
 
 public section
@@ -61,7 +68,7 @@ variable (he : ∀ c, G'.fullyBlockedDifferential (e c) =
 
 include he
 
-/-- The chain equivalence induced by `e` between the cycle submodules of two intertwined grid
+/-- The chain equivalence induced by {lean}`e` between the cycle submodules of two intertwined grid
 differentials. -/
 noncomputable def fullyBlockedCyclesEquivOfIntertwining :
     G.fullyBlockedCycles ≃ₗ[ZMod 2] G'.fullyBlockedCycles := by

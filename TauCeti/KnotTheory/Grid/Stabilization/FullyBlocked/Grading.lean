@@ -9,26 +9,28 @@ public import TauCeti.KnotTheory.Grid.Stabilization.FullyBlocked.Basic
 public import TauCeti.KnotTheory.Grid.Stabilization.Grading
 public import TauCeti.KnotTheory.Grid.Grading.Complex
 
+set_option doc.verso true
+
 /-!
 # Bigrading of the fully blocked stabilization comparison
 
 The fully blocked stabilization comparison has two components. The center projection raises
-both Maslov and Alexander degree by one, while the reduced off-center `X₂`-homotopy preserves
-both degrees. Thus a stabilized chain in degree `(m, a)` maps to original chains in degrees
-`(m + 1, a + 1)` and `(m, a)`. These are the shifts of the stabilization factor `W`, whose
-summands have degrees `(-1,-1)` and `(0,0)`.
+both Maslov and Alexander degree by one, while the reduced off-center $`X_2`-homotopy preserves
+both degrees. Thus a stabilized chain in degree $`(m, a)` maps to original chains in degrees
+$`(m + 1, a + 1)` and $`(m, a)`. These are the shifts of the stabilization factor $`W`, whose
+summands have degrees $`(-1,-1)` and $`(0,0)`.
 
 This file restricts the specified comparison to homogeneous chain pieces and proves that its
 two components intertwine the graded differentials. It also shows that, on an arbitrary
-stabilized chain, the center component sends the homogeneous part of degree `g` to the homogeneous
-part of degree `g + (1,1)` of the image, and the off-center component preserves homogeneous parts.
+stabilized chain, the center component sends the homogeneous part of degree $`g` to the homogeneous
+part of degree $`g + (1,1)` of the image, and the off-center component preserves homogeneous parts.
 These chain comparisons supply the grading input for the fully blocked homology stabilization
 equivalence.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2.
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2.
 -/
 
 public section
@@ -67,7 +69,7 @@ private theorem bidegree_eq_of_reducedHomotopy_ne_zero
     exact Int.cast_inj.mp hA.symm
 
 /-- On a homogeneous stabilized chain, the first comparison component is supported in degree
-`g + (1,1)`, reflecting the degree `(-1,-1)` of the center summand of `W`. -/
+$`g + (1,1)`, reflecting the degree $`(-1,-1)` of the center summand of $`W`. -/
 theorem fullyBlockedStabilizeXMap_fst_bigradedChainInclusion_eq_zero_of_ne (g : ℤ × ℤ)
     (c : (G.stabilizeX s).BigradedChainPiece F g) {x : GridState n}
     (hx : G.bidegree x ≠ g + (1, 1)) :
@@ -82,7 +84,7 @@ theorem fullyBlockedStabilizeXMap_fst_bigradedChainInclusion_eq_zero_of_ne (g : 
   exact dite_eq_right hne
 
 /-- On a homogeneous stabilized chain, the second comparison component is supported in the
-same bidegree. Only rectangles carrying no `O`-marking survive coefficient reduction. -/
+same bidegree. Only rectangles carrying no $`O`-marking survive coefficient reduction. -/
 theorem fullyBlockedStabilizeXMap_snd_bigradedChainInclusion_eq_zero_of_ne (g : ℤ × ℤ)
     (c : (G.stabilizeX s).BigradedChainPiece F g) {x : GridState n} (hx : G.bidegree x ≠ g) :
     (G.val.fullyBlockedStabilizeXMap s ((G.stabilizeX s).bigradedChainInclusion F g c)).2 x = 0
@@ -166,7 +168,7 @@ theorem bigradedChainInclusion_gradedFullyBlockedStabilizeXOffCenter (g : ℤ ×
   · simp [gradedFullyBlockedStabilizeXOffCenter]
   · exact (G.fullyBlockedStabilizeXMap_snd_bigradedChainInclusion_eq_zero_of_ne s g c hx).symm
 
-/-- The graded center comparison intertwines the differentials, with the `(-1,-1)` summand
+/-- The graded center comparison intertwines the differentials, with the $`(-1,-1)` summand
 shift on the original complex. -/
 theorem gradedFullyBlockedStabilizeXCenter_differential (a m : ℤ)
     (c : (G.stabilizeX s).BigradedChainPiece F (m + 1, a)) :
@@ -204,8 +206,8 @@ theorem gradedFullyBlockedStabilizeXOffCenter_differential (a m : ℤ)
   simpa only [LinearMap.comp_apply, LinearMap.prodMap_apply, val_stabilizeX] using
     congrArg Prod.snd h
 
-/-- The center component of the chain comparison sends the part of bidegree `g` of a stabilized
-chain to the part of bidegree `g + (1, 1)` of its image. -/
+/-- The center component of the chain comparison sends the part of bidegree {lean}`g` of a
+stabilized chain to the part of bidegree $`g + (1, 1)` of its image. -/
 theorem fst_fullyBlockedStabilizeXMap_bigradedChainInclusion (g : ℤ × ℤ)
     (c : GridChain F (n + 1)) :
     (G.val.fullyBlockedStabilizeXMap s ((G.stabilizeX s).bigradedChainInclusion F g

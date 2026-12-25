@@ -8,49 +8,53 @@ module
 public import TauCeti.KnotTheory.GaussCode.PDCode.Basic
 public import TauCeti.KnotTheory.GaussCode.Unbased
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The PD-code of a Gauss code does not depend on the base point
 
-The oriented PD-code `TauCeti.BasedOrientedGaussCode.toOrientedPDCode D` of a based oriented Gauss
-code `D` names the incoming and outgoing ends of the `i`-th visit of the traversal by the half-edges
-`2 * i` and `2 * i + 1` (`TauCeti.visitHalfEdgeEquiv`). The base point enters only through this
-numbering. Moving it forward by one visit (`TauCeti.BasedOrientedGaussCode.rotateBasepoint`) turns
-visit `i + 1` into visit `i`, so the PD-code of the rotated code is the PD-code of `D` with its
-half-edges renumbered by `TauCeti.visitHalfEdgeRotate n`, which sends each end of visit `i` to the
-same end of visit `i - 1`, cyclically. The crossings keep their labels
-(`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_rotateBasepoint`).
+The oriented PD-code {forward_lean}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode D` of a based
+oriented Gauss code $`D` names the incoming and outgoing ends of the $`i`-th visit of the traversal
+by the half-edges $`2 \cdot i` and $`2 \cdot i + 1` ({name}`TauCeti.visitHalfEdgeEquiv`). The base
+point enters only through this numbering. Moving it forward by one visit
+({name}`TauCeti.BasedOrientedGaussCode.rotateBasepoint`) turns visit $`i + 1` into visit $`i`, so
+the PD-code of the rotated code is the PD-code of $`D` with its half-edges renumbered by
+{forward_lean}`TauCeti.visitHalfEdgeRotate n`, which sends each end of visit $`i` to the same end of
+visit $`i - 1`, cyclically. The crossings keep their labels
+({forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_rotateBasepoint`).
 
 So two based codes representing the same unbased oriented Gauss code
-(`TauCeti.OrientedGaussCode`) have PD-codes that differ only by a relabelling of half-edges
-(`TauCeti.BasedOrientedGaussCode.exists_toOrientedPDCode_eq_relabel_of_forgetBasepoint_eq`), and
-relabelling the crossings as well, codes that agree up to relabelling as unbased codes have
+({name}`TauCeti.OrientedGaussCode`) have PD-codes that differ only by a relabelling of half-edges
+({forward}`TauCeti.BasedOrientedGaussCode.exists_toOrientedPDCode_eq_relabel_of_forgetBasepoint_eq`),
+and relabelling the crossings as well, codes that agree up to relabelling as unbased codes have
 Reidemeister equivalent PD-codes
-(`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq_relabel`).
+({forward}`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq_relabel`).
 This is the form in which a diagram read off by traversing a knot from some point, such as the
 diagram of a regular projection of a polygonal knot, defines a PD-code up to Reidemeister
 equivalence independently of where the traversal starts.
 
 ## Main definitions
 
-* `TauCeti.visitHalfEdgeRotate n`: the renumbering of the half-edges of `2 * n` visits that moves
-  each visit back by one.
+* {forward_lean}`TauCeti.visitHalfEdgeRotate n`: the renumbering of the half-edges of $`2 \cdot n`
+  visits that moves each visit back by one.
 
 ## Main results
 
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_rotateBasepoint`: moving the base point
-  relabels the half-edges of the PD-code by `TauCeti.visitHalfEdgeRotate n`.
-* `TauCeti.BasedOrientedGaussCode.exists_toOrientedPDCode_eq_relabel_of_forgetBasepoint_eq`: based
-  codes with the same unbased code have PD-codes differing by a relabelling of half-edges.
-* `TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq_relabel`:
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_rotateBasepoint`: moving the base point
+  relabels the half-edges of the PD-code by {forward_lean}`TauCeti.visitHalfEdgeRotate n`.
+* {forward}`TauCeti.BasedOrientedGaussCode.exists_toOrientedPDCode_eq_relabel_of_forgetBasepoint_eq`:
+  based codes with the same unbased code have PD-codes differing by a relabelling of half-edges.
+* {forward}`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq_relabel`:
   based codes whose unbased codes agree up to relabelling crossings have Reidemeister equivalent
   PD-codes.
 
 ## References
 
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3, for PD-codes and their
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3, for PD-codes and their
   relabellings.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   Gauss codes of knot diagrams.
 -/
 
@@ -58,23 +62,23 @@ public section
 
 namespace TauCeti
 
-/-- The renumbering of the half-edges of `2 * n` visits that moves every visit back by one,
-cyclically: the incoming or outgoing end of visit `i` becomes the same end of visit `i - 1`. This
-is how the half-edge labels of `TauCeti.BasedOrientedGaussCode.toOrientedPDCode` change when the
-base point moves forward by one visit. -/
+/-- The renumbering of the half-edges of $`2 \cdot n` visits that moves every visit back by one,
+cyclically: the incoming or outgoing end of visit $`i` becomes the same end of visit $`i - 1`. This
+is how the half-edge labels of {name}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode` change when
+the base point moves forward by one visit. -/
 def visitHalfEdgeRotate (n : ℕ) : Equiv.Perm (Fin (4 * n)) :=
   (visitHalfEdgeEquiv n).permCongr (Equiv.prodCongr (finRotate (2 * n)).symm (Equiv.refl Bool))
 
-/-- `TauCeti.visitHalfEdgeRotate n` moves each end of visit `i` to the same end of the previous
-visit. -/
+/-- {lean}`TauCeti.visitHalfEdgeRotate n` moves each end of visit {lean}`i` to the same end of the
+previous visit. -/
 @[simp]
 theorem visitHalfEdgeRotate_visitHalfEdgeEquiv (n : ℕ) (i : Fin (2 * n)) (outgoing : Bool) :
     visitHalfEdgeRotate n (visitHalfEdgeEquiv n (i, outgoing)) =
       visitHalfEdgeEquiv n ((finRotate (2 * n)).symm i, outgoing) := by
   simp [visitHalfEdgeRotate, Equiv.permCongr_apply]
 
-/-- The inverse of `TauCeti.visitHalfEdgeRotate n` moves each end of visit `i` to the same end of
-the next visit. -/
+/-- The inverse of {lean}`TauCeti.visitHalfEdgeRotate n` moves each end of visit {lean}`i` to the
+same end of the next visit. -/
 @[simp]
 theorem visitHalfEdgeRotate_symm_visitHalfEdgeEquiv (n : ℕ) (i : Fin (2 * n)) (outgoing : Bool) :
     (visitHalfEdgeRotate n).symm (visitHalfEdgeEquiv n (i, outgoing)) =
@@ -104,9 +108,9 @@ theorem crossingOutgoing_rotateBasepoint (D : BasedOrientedGaussCode n) (c : Fin
     (rotateBasepoint n D).crossingOutgoing c slot = D.crossingOutgoing c slot := by
   simp [crossingOutgoing_def]
 
-/-- **Moving the base point relabels the half-edges.** The PD-code of a Gauss code with its base
+/-- *Moving the base point relabels the half-edges.* The PD-code of a Gauss code with its base
 point moved forward by one visit is the PD-code of the original code with every half-edge moved
-back by one visit (`TauCeti.visitHalfEdgeRotate`), and the same crossing labels. -/
+back by one visit ({name}`TauCeti.visitHalfEdgeRotate`), and the same crossing labels. -/
 @[simp]
 theorem toOrientedPDCode_rotateBasepoint (D : BasedOrientedGaussCode n) :
     (rotateBasepoint n D).toOrientedPDCode =
@@ -139,7 +143,7 @@ theorem toOrientedPDCode_rotateBasepoint (D : BasedOrientedGaussCode n) :
   · simp
 
 /-- Moving the base point backward by one visit relabels the half-edges of the PD-code by the
-inverse of `TauCeti.visitHalfEdgeRotate n`, keeping the crossing labels. -/
+inverse of {lean}`TauCeti.visitHalfEdgeRotate n`, keeping the crossing labels. -/
 @[simp]
 theorem toOrientedPDCode_rotateBasepoint_symm (D : BasedOrientedGaussCode n) :
     ((rotateBasepoint n).symm D).toOrientedPDCode =
@@ -166,7 +170,7 @@ theorem exists_toOrientedPDCode_rotateBasepoint_zpow_eq_relabel (D : BasedOrient
     rw [sub_eq_neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, Equiv.Perm.inv_def,
       toOrientedPDCode_rotateBasepoint_symm, h, OrientedPDCode.relabel_relabel, Equiv.refl_trans]
 
-/-- **The PD-code of an unbased Gauss code is defined up to relabelling half-edges.** Based codes
+/-- *The PD-code of an unbased Gauss code is defined up to relabelling half-edges.* Based codes
 representing the same unbased oriented Gauss code have PD-codes that differ by a relabelling of
 their half-edges, with the same crossing labels. -/
 theorem exists_toOrientedPDCode_eq_relabel_of_forgetBasepoint_eq {D E : BasedOrientedGaussCode n}
@@ -200,9 +204,9 @@ theorem reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq {D E : BasedOri
   rw [hE]
   exact OrientedPDCode.reidemeisterEquiv_relabel _ _ _
 
-/-- **The PD-code of an unbased Gauss code is defined up to Reidemeister equivalence.** If the
-unbased code of `D` is that of `E` with its crossings relabelled, then `D` and `E` have
-Reidemeister equivalent PD-codes. -/
+/-- *The PD-code of an unbased Gauss code is defined up to Reidemeister equivalence.* If the unbased
+code of {lean}`D` is that of {lean}`E` with its crossings relabelled, then {lean}`D` and {lean}`E`
+have Reidemeister equivalent PD-codes. -/
 theorem reidemeisterEquiv_toOrientedPDCode_of_forgetBasepoint_eq_relabel
     {D E : BasedOrientedGaussCode n} {e : Equiv.Perm (Fin n)}
     (h : D.forgetBasepoint = E.forgetBasepoint.relabel e) :

@@ -8,49 +8,60 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Right
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the overlap recuts for grid commutation
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram `G`, exchanging the columns
-`a` and `b = finRotate n a`, and let `G' = G.swapColumns a b`. The chain-map equation for the
-pentagon map compares, coefficient by coefficient, a sum over a rectangle of `G` followed by a
-pentagon, weighted by `GridDiagram.rectanglePentagonWeight`, with a sum over a pentagon followed by
-a rectangle of `G'`, weighted by `GridDiagram.pentagonRectangleWeight`. When the two domains share
-exactly one side, their union is recut the other way (`Overlap/Basic.lean`, `Overlap/Right.lean`),
-and `Overlap/Counted.lean` shows that the recuts landing in the other sum are counted there. This
-file shows that each of these recuts of a rectangle followed by a pentagon has the weight of the
-domain it came from: a recut into the other sum contributes the same monomial there, and the recut
-that stays in the same sum has the weight of the term it came from. That is the equal-weight step a
-future pairing of such terms within the same sum needs; the pairing itself is not established here.
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram $`G`, exchanging the columns $`a` and $`b = \operatorname{finRotate}(n, a)`, and
+let $`G'` be {name (full := TauCeti.GridDiagram.swapColumns)}`GridDiagram.swapColumns` applied to
+$`G`, $`a` and $`b`. The chain-map equation for the pentagon map compares, coefficient by
+coefficient, a sum over a rectangle of $`G` followed by a pentagon, weighted by
+{name (full := TauCeti.GridDiagram.rectanglePentagonWeight)}`GridDiagram.rectanglePentagonWeight`,
+with a sum over a pentagon followed by a rectangle of $`G'`, weighted by
+{name (full := TauCeti.GridDiagram.pentagonRectangleWeight)}`GridDiagram.pentagonRectangleWeight`.
+When the two domains share exactly one side, their union is recut the other way
+({module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic`,
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Right`), and
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Counted` shows that the recuts landing
+in the other sum are counted there. This file shows that each of these recuts of a rectangle
+followed by a pentagon has the weight of the domain it came from: a recut into the other sum
+contributes the same monomial there, and the recut that stays in the same sum has the weight of the
+term it came from. That is the equal-weight step a future pairing of such terms within the same sum
+needs; the pairing itself is not established here.
 
 Both weights depend only on the composite domain, its squares counted with multiplicity, with a
-rectangle of `G'` read in `G` with its two commuted columns exchanged
-(`GridDiagram.pentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq` and
-`GridDiagram.rectanglePentagonWeight_eq_of_val_add_val_eq` in `Commutation/Decomposition.lean`).
+rectangle of $`G'` read in $`G` with its two commuted columns exchanged
+({name (full := TauCeti.GridDiagram.pentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq)}`GridDiagram.pentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq`
+and
+{name (full := TauCeti.GridDiagram.rectanglePentagonWeight_eq_of_val_add_val_eq)}`GridDiagram.rectanglePentagonWeight_eq_of_val_add_val_eq`
+in {module}`TauCeti.KnotTheory.Grid.Commutation.Decomposition`).
 
-The recuts preserve the squares covered by the *underlying* rectangles, but a pentagon covers
-only part of its underlying rectangle in the two columns next to the replaced grid line: the rows
-above the turn row in column `a`, and in column `b` the rows from its bottom row up to the turn
-row. Matching the composite domains therefore comes down to a balance in these two columns. In
-the second common-initial-side branch it needs the cyclic order of the three corner rows that
-emptiness forces (`GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left`).
+The recuts preserve the squares covered by the _underlying_ rectangles, but a pentagon covers only
+part of its underlying rectangle in the two columns next to the replaced grid line: the rows above
+the turn row in column $`a`, and in column $`b` the rows from its bottom row up to the turn row.
+Matching the composite domains therefore comes down to a balance in these two columns. In the second
+common-initial-side branch it needs the cyclic order of the three corner rows that emptiness forces
+({name (full := TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left)}`GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.pentagonRectangleWeight_recutLeftEqLeft`: the recut along a common initial
-  side preserves the weight.
-* `TauCeti.GridDiagram.pentagonRectangleWeight_recutRightEqRightFirst`: so does the recut along a
-  common terminal side when the first new rectangle inherits the replaced grid line.
-* `TauCeti.GridDiagram.rectanglePentagonWeight_recutRightEqRightSecond`: so does the recut along a
-  common terminal side when the second new rectangle inherits it, a recut that stays in the
+* {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_recutLeftEqLeft`: the recut along a common
+  initial side preserves the weight.
+* {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_recutRightEqRightFirst`: so does the recut
+  along a common terminal side when the first new rectangle inherits the replaced grid line.
+* {forward}`TauCeti.GridDiagram.rectanglePentagonWeight_recutRightEqRightSecond`: so does the recut
+  along a common terminal side when the second new rectangle inherits it, a recut that stays in the
   same sum.
 
 ## References
 
 The pairing of composite domains in the chain-map equation of a column commutation follows
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

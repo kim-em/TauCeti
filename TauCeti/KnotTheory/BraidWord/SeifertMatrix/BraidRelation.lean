@@ -8,55 +8,60 @@ module
 public import TauCeti.Data.List.AppendCons
 public import TauCeti.KnotTheory.BraidWord.ArtinEquivalence
 public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The braid relation and the Seifert matrix of a closed braid
 
-The Seifert matrix `TauCeti.BraidWord.seifertMatrix w` of a braid word `w` is read off the canonical
-Seifert surface of its closure: one disc for each strand position, one half-twisted band for each
-letter, and a basis of loops `(t, t')` running up the band at position `t` and down the next band
-`t'` on the same level. This file shows that the braid relation
-`σᵢ^ε σᵢ₊₁^ε σᵢ^ε = σᵢ₊₁^ε σᵢ^ε σᵢ₊₁^ε` changes this matrix only by a unimodular congruence and a
-relabelling of the loops. Together with the exchange of letters on distant levels, which only
-relabels the loops, this covers every Artin relation, so Artin-equivalent braid words have Seifert
-matrices with the same Alexander polynomial and the same Tristram–Levine signatures. Free
-cancellation of a letter against its inverse, the other move relating words of the same braid,
-changes the size of the matrix and is not treated here.
+The Seifert matrix {forward_lean}`TauCeti.BraidWord.seifertMatrix w` of a braid word $`w` is read
+off the canonical Seifert surface of its closure: one disc for each strand position, one
+half-twisted band for each letter, and a basis of loops $`(t, t')` running up the band at position
+$`t` and down the next band $`t'` on the same level. This file shows that the braid relation
+$`\sigma_i^{\varepsilon} \sigma_{i+1}^{\varepsilon} \sigma_i^{\varepsilon} = \sigma_{i+1}^{\varepsilon} \sigma_i^{\varepsilon} \sigma_{i+1}^{\varepsilon}`
+changes this matrix only by a unimodular congruence and a relabelling of the loops. Together with
+the exchange of letters on distant levels, which only relabels the loops, this covers every Artin
+relation, so Artin-equivalent braid words have Seifert matrices with the same Alexander polynomial
+and the same Tristram–Levine signatures. Free cancellation of a letter against its inverse, the
+other move relating words of the same braid, changes the size of the matrix and is not treated here.
 
-Write `p` for the position of the first of the three letters. On the left the letters at
-`p, p + 1, p + 2` lie on the levels `i, i + 1, i`, on the right on the levels `i + 1, i, i + 1`, and
-every other letter is unchanged. A loop of the left word is matched with the loop of the right word
-obtained by exchanging `p + 1` and `p + 2` in its first position and `p` and `p + 1` in its second
-position. So the middle loop `(p, p + 2)` on level `i` is matched with the middle loop `(p, p + 2)`
-on level `i + 1`, a loop ending at `p` or `p + 1` with the loop ending at the other one, a loop
-starting at `p + 1` or `p + 2` with the loop starting at the other one, and every other loop with
-itself. In the matching basis the right Seifert matrix is `P V Pᵀ` for the left one `V`, where the
-row of `P` at a loop `c` is `c` plus a multiple `t c` of the middle loop `m`: `t m = -2`, so that
-`m` itself goes to `-m`; for `ε = 1`, `t c = 1` for the loops starting at `p + 2` or ending at
-`p + 1`; for `ε = -1`, `t c = 1` for the loops ending at `p` or starting at `p + 1`; and `t c = 0`
-otherwise. The matrix `P` has determinant `-1`.
+Write $`p` for the position of the first of the three letters. On the left the letters at
+$`p, p + 1, p + 2` lie on the levels $`i, i + 1, i`, on the right on the levels $`i + 1, i, i + 1`,
+and every other letter is unchanged. A loop of the left word is matched with the loop of the right
+word obtained by exchanging $`p + 1` and $`p + 2` in its first position and $`p` and $`p + 1` in its
+second position. So the middle loop $`(p, p + 2)` on level $`i` is matched with the middle loop
+$`(p, p + 2)` on level $`i + 1`, a loop ending at $`p` or $`p + 1` with the loop ending at the other
+one, a loop starting at $`p + 1` or $`p + 2` with the loop starting at the other one, and every
+other loop with itself. In the matching basis the right Seifert matrix is $`P V P^T` for the left
+one $`V`, where the row of $`P` at a loop $`c` is $`c` plus a multiple $`t(c)` of the middle loop
+$`m`: $`t(m) = -2`, so that $`m` itself goes to $`-m`; for $`\varepsilon = 1`, $`t(c) = 1` for the
+loops starting at $`p + 2` or ending at $`p + 1`; for $`\varepsilon = -1`, $`t(c) = 1` for the loops
+ending at $`p` or starting at $`p + 1`; and $`t(c) = 0` otherwise. The matrix $`P` has determinant
+$`-1`.
 
 The entries of the two Seifert matrices are compared directly from the formula
-`TauCeti.BraidWord.seifertMatrix_apply`. A loop never runs past the three letters on the level `i`
-or `i + 1`, and the middle loop meets no loop that avoids the three letters, so all the
+{name}`TauCeti.BraidWord.seifertMatrix_apply`. A loop never runs past the three letters on the level
+$`i` or $`i + 1`, and the middle loop meets no loop that avoids the three letters, so all the
 comparisons reduce to linear arithmetic on positions.
 
 ## Main results
 
-* `TauCeti.BraidWord.exists_seifertMatrix_append_cons_cons_cons_braid`: the braid relation changes
-  the Seifert matrix by a unimodular congruence followed by a relabelling of the loops.
-* `TauCeti.BraidWord.exists_seifertMatrix_of_artinStep`: the same for every Artin relation step.
-* `TauCeti.BraidWord.alexander_seifertMatrix_eq_of_artinEquiv`,
-  `TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_artinEquiv`: Artin-equivalent
-  braid words have Seifert matrices with the same Alexander polynomial and the same
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_append_cons_cons_cons_braid`: the braid relation
+  changes the Seifert matrix by a unimodular congruence followed by a relabelling of the loops.
+* {forward}`TauCeti.BraidWord.exists_seifertMatrix_of_artinStep`: the same for every Artin relation
+  step.
+* {forward}`TauCeti.BraidWord.alexander_seifertMatrix_eq_of_artinEquiv`,
+  {forward}`TauCeti.BraidWord.tristramLevineSignature_seifertMatrix_eq_of_artinEquiv`:
+  Artin-equivalent braid words have Seifert matrices with the same Alexander polynomial and the same
   Tristram–Levine signatures.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 2
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 2
   (Seifert's algorithm) and Chapter 6 (Seifert matrices and their change under isotopy of the
   surface).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 1 (the Artin presentation of the braid group).
 -/
 
@@ -103,15 +108,15 @@ private theorem levelAt_append_cons_cons_cons_length_add_two :
   simp
 
 /-- The relabelling of loops under the braid relation: the first position of a loop is moved by
-exchanging `p + 1` and `p + 2`, its second position by exchanging `p` and `p + 1`. -/
+exchanging $`p + 1` and $`p + 2`, its second position by exchanging {lean}`p` and $`p + 1`. -/
 private def braidSwap (p : ℕ) (c : ℕ × ℕ) : ℕ × ℕ :=
   (Equiv.swap (p + 1) (p + 2) c.1, Equiv.swap p (p + 1) c.2)
 
 private theorem braidSwap_braidSwap (p : ℕ) (c : ℕ × ℕ) : braidSwap p (braidSwap p c) = c := by
   simp [braidSwap]
 
-/-- `braidSwap` carries the loops of `u ++ a :: b :: a :: v` to loops of `u ++ b :: a :: b :: v`,
-for letters `a` and `b` on different levels. -/
+/-- {name}`braidSwap` carries the loops of $`u ++ a :: b :: a :: v` to loops of
+$`u ++ b :: a :: b :: v`, for letters {lean}`a` and {lean}`b` on different levels. -/
 private theorem isSeifertLoop_braidSwap (hab : (a.1 : ℕ) ≠ b.1) {c : ℕ × ℕ}
     (hc : (u ++ a :: b :: a :: v).IsSeifertLoop c) :
     (u ++ b :: a :: b :: v).IsSeifertLoop (braidSwap u.length c) := by
@@ -141,7 +146,7 @@ private theorem mem_seifertLoops_braidSwap (hab : (a.1 : ℕ) ≠ b.1) {c : ℕ 
   simpa [braidSwap_braidSwap] using isSeifertLoop_braidSwap u v b a hab.symm h
 
 /-- The loops of the canonical Seifert surfaces on the two sides of the braid relation, matched
-by `braidSwap`. -/
+by {name}`braidSwap`. -/
 private def braidLoopsEquiv (hab : (a.1 : ℕ) ≠ b.1) :
     (u ++ a :: b :: a :: v).seifertLoops ≃ (u ++ b :: a :: b :: v).seifertLoops where
   toFun c := ⟨braidSwap u.length c, (mem_seifertLoops_braidSwap a b hab).2 c.property⟩
@@ -150,11 +155,11 @@ private def braidLoopsEquiv (hab : (a.1 : ℕ) ≠ b.1) :
   left_inv c := Subtype.ext (braidSwap_braidSwap _ _)
   right_inv c := Subtype.ext (braidSwap_braidSwap _ _)
 
-/-- How a loop of `u ++ a :: b :: a :: v` sits relative to the three letters after `u`, at
-positions `p, p + 1, p + 2`: the middle loop `(p, p + 2)` is the only one starting at `p` or
-ending at `p + 2`, a loop starting or ending at `p + 1` lies on the level of `b`, one starting at
-`p + 2` or ending at `p` lies on the level of `a`, and no loop runs past the three letters on the
-level of `a` or of `b`. -/
+/-- How a loop of $`u ++ a :: b :: a :: v` sits relative to the three letters after {lean}`u`, at
+positions $`p, p + 1, p + 2`: the middle loop $`(p, p + 2)` is the only one starting at $`p` or
+ending at $`p + 2`, a loop starting or ending at $`p + 1` lies on the level of {lean}`b`, one
+starting at $`p + 2` or ending at $`p` lies on the level of {lean}`a`, and no loop runs past the
+three letters on the level of {lean}`a` or of {lean}`b`. -/
 private theorem IsSeifertLoop.exists_levelAt_of_braid (hab : (a.1 : ℕ) ≠ b.1) {c : ℕ × ℕ}
     (hc : (u ++ a :: b :: a :: v).IsSeifertLoop c) :
     ∃ l, (u ++ a :: b :: a :: v).levelAt c.1 = some l ∧
@@ -179,8 +184,8 @@ private theorem IsSeifertLoop.exists_levelAt_of_braid (hab : (a.1 : ℕ) ≠ b.1
   grind
 
 variable {u v} in
-/-- Exchanging `p + 1` and `p + 2` in a position of the left word gives a position of the same
-level in the right word, except at `p`, which moves from level `a` to level `b`. -/
+/-- Exchanging $`p + 1` and $`p + 2` in a position of the left word gives a position of the same
+level in the right word, except at $`p`, which moves from level {lean}`a` to level {lean}`b`. -/
 private theorem levelAt_swap_braid {k l : ℕ} (h : (u ++ a :: b :: a :: v).levelAt k = some l) :
     (u ++ b :: a :: b :: v).levelAt (Equiv.swap (u.length + 1) (u.length + 2) k) =
       some (if k = u.length then (b.1 : ℕ) else l) := by
@@ -199,7 +204,7 @@ private theorem levelAt_swap_braid {k l : ℕ} (h : (u ++ a :: b :: a :: v).leve
 variable {i j : Fin (n - 1)} (ε : ℤˣ)
 
 variable {u} in
-/-- All three letters following `u` have the sign `ε`. -/
+/-- All three letters following {lean}`u` have the sign {lean}`ε`. -/
 private theorem signAt_append_cons_cons_cons_of_le (i₁ i₂ i₃ : Fin (n - 1)) {k : ℕ}
     (h₀ : u.length ≤ k) (h₂ : k ≤ u.length + 2) :
     (u ++ (i₁, ε) :: (i₂, ε) :: (i₃, ε) :: v).signAt k = ε := by
@@ -207,8 +212,8 @@ private theorem signAt_append_cons_cons_cons_of_le (i₁ i₂ i₃ : Fin (n - 1)
   all_goals simp
 
 variable {u} in
-/-- Exchanging two of the three positions `p, p + 1, p + 2` does not change the sign of a letter:
-all three letters of the braid relation have the sign `ε`. -/
+/-- Exchanging two of the three positions $`p, p + 1, p + 2` does not change the sign of a letter:
+all three letters of the braid relation have the sign {lean}`ε`. -/
 private theorem signAt_swap_braid {x y : ℕ} (hx : u.length ≤ x ∧ x ≤ u.length + 2)
     (hy : u.length ≤ y ∧ y ≤ u.length + 2) (k : ℕ) :
     (u ++ (j, ε) :: (i, ε) :: (j, ε) :: v).signAt (Equiv.swap x y k) =
@@ -222,15 +227,16 @@ private theorem signAt_swap_braid {x y : ℕ} (hx : u.length ≤ x ∧ x ≤ u.l
   · rw [Equiv.swap_apply_of_ne_of_ne (by omega) (by omega),
       signAt_append_cons_cons_cons_of_ne u v _ _ _ _ _ _ (by omega) (by omega) (by omega)]
 
-/-- The coefficient `t c` of the middle loop `(p, p + 2)` in the image of the loop `c` under the
-change of basis for the braid relation. -/
+/-- The coefficient $`t(c)` of the middle loop $`(p, p + 2)` in the image of the loop {lean}`c`
+under the change of basis for the braid relation. -/
 private def braidCoeff (p : ℕ) (ε : ℤˣ) (c : ℕ × ℕ) : ℤ :=
   if c = (p, p + 2) then -2
   else if ((ε : ℤ) = 1 ∧ (c.1 = p + 2 ∨ c.2 = p + 1)) ∨ ((ε : ℤ) = -1 ∧ (c.2 = p ∨ c.1 = p + 1))
     then 1 else 0
 
-/-- The middle loop `(p, p + 2)` of `u ++ σᵢ^ε σᵢ₊₁^ε σᵢ^ε ++ v`, through the two letters on the
-level `i`. -/
+/-- The middle loop $`(p, p + 2)` of
+$`u ++ \sigma_i^{\varepsilon} \sigma_{i+1}^{\varepsilon} \sigma_i^{\varepsilon} ++ v`, through the
+two letters on the level {lean}`i`. -/
 private def middleLoop (hij : (j : ℕ) = i + 1) :
     (u ++ (i, ε) :: (j, ε) :: (i, ε) :: v).seifertLoops :=
   ⟨(u.length, u.length + 2), by
@@ -239,9 +245,9 @@ private def middleLoop (hij : (j : ℕ) = i + 1) :
     obtain rfl : k = u.length + 1 := by omega
     simp [hij]⟩
 
-/-- The entries of the two Seifert matrices across the braid relation: with `m` the middle loop
-and `t = braidCoeff`, the entry of the right matrix at the matched loops of `c` and `d` is
-`V(c + t c • m, d + t d • m)` for the left matrix `V`. -/
+/-- The entries of the two Seifert matrices across the braid relation: with $`m` the middle loop and
+$`t` given by {name}`braidCoeff`, the entry of the right matrix at the matched loops of {lean}`c`
+and {lean}`d` is $`V(c + t c \cdot m, d + t d \cdot m)` for the left matrix $`V`. -/
 private theorem seifertMatrix_braid_entry (hij : (j : ℕ) = i + 1)
     (c d : (u ++ (i, ε) :: (j, ε) :: (i, ε) :: v).seifertLoops) :
     (u ++ (j, ε) :: (i, ε) :: (j, ε) :: v).seifertMatrix
@@ -301,13 +307,14 @@ private theorem seifertMatrix_braid_entry (hij : (j : ℕ) = i + 1)
   grind (branches := 4096)
 
 variable {ε} in
-/-- **The braid relation is a unimodular change of basis of the Seifert matrix.** Replacing the
-three letters `σᵢ^ε σᵢ₊₁^ε σᵢ^ε` of a braid word by `σᵢ₊₁^ε σᵢ^ε σᵢ₊₁^ε` changes the Seifert
-matrix of the canonical Seifert surface only by a congruence `P V Pᵀ` with `P` invertible over
-`ℤ`, followed by a relabelling of the loops. For the three letters at the positions
-`p, p + 1, p + 2`, the middle loop `(p, p + 2)` on level `i` becomes minus the middle loop on level
-`i + 1`, and a loop with one end among the three letters keeps its other end, possibly picking up
-the middle loop. -/
+/-- *The braid relation is a unimodular change of basis of the Seifert matrix.* Replacing the three
+letters $`\sigma_i^{\varepsilon} \sigma_{i+1}^{\varepsilon} \sigma_i^{\varepsilon}` of a braid word
+by $`\sigma_{i+1}^{\varepsilon} \sigma_i^{\varepsilon} \sigma_{i+1}^{\varepsilon}` changes the
+Seifert matrix of the canonical Seifert surface only by a congruence $`P V P^T` with $`P` invertible
+over $`\mathbb{Z}`, followed by a relabelling of the loops. For the three letters at the positions
+$`p, p + 1, p + 2`, the middle loop $`(p, p + 2)` on level {lean}`i` becomes minus the middle loop
+on level $`i + 1`, and a loop with one end among the three letters keeps its other end, possibly
+picking up the middle loop. -/
 theorem exists_seifertMatrix_append_cons_cons_cons_braid (hij : (j : ℕ) = i + 1) :
     ∃ (ι : (u ++ (j, ε) :: (i, ε) :: (j, ε) :: v).seifertLoops ≃
         (u ++ (i, ε) :: (j, ε) :: (i, ε) :: v).seifertLoops)
@@ -360,10 +367,10 @@ section Artin
 
 variable {w w' : BraidWord n}
 
-/-- **An Artin relation step is a unimodular change of basis of the Seifert matrix.** Exchanging
-two letters on distant levels only relabels the loops of the canonical Seifert surface, and the
-braid relation changes the Seifert matrix by a congruence `P V Pᵀ` with `P` invertible over `ℤ`,
-followed by a relabelling of the loops. -/
+/-- *An Artin relation step is a unimodular change of basis of the Seifert matrix.* Exchanging two
+letters on distant levels only relabels the loops of the canonical Seifert surface, and the braid
+relation changes the Seifert matrix by a congruence $`P V P^T` with $`P` invertible over
+$`\mathbb{Z}`, followed by a relabelling of the loops. -/
 theorem exists_seifertMatrix_of_artinStep (h : ArtinStep w w') :
     ∃ (ι : w'.seifertLoops ≃ w.seifertLoops) (P : Matrix w.seifertLoops w.seifertLoops ℤ),
       IsUnit P.det ∧ w'.seifertMatrix = (P * w.seifertMatrix * Pᵀ).submatrix ι ι := by
@@ -393,7 +400,7 @@ theorem tristramLevineSignature_seifertMatrix_eq_of_artinStep (h : ArtinStep w w
     hmap, hmap, Matrix.map_mul, Matrix.map_mul, Matrix.transpose_map,
     tristramLevineSignature_congr hPReal]
 
-/-- **Artin-equivalent braid words have Seifert matrices with the same Alexander polynomial.** -/
+/-- *Artin-equivalent braid words have Seifert matrices with the same Alexander polynomial.* -/
 theorem alexander_seifertMatrix_eq_of_artinEquiv (h : ArtinEquiv w w') :
     alexander w.seifertMatrix = alexander w'.seifertMatrix := by
   refine ArtinEquiv.induction
@@ -401,8 +408,8 @@ theorem alexander_seifertMatrix_eq_of_artinEquiv (h : ArtinEquiv w w') :
     alexander_seifertMatrix_eq_of_artinStep (fun _ ↦ rfl) (fun _ ih ↦ ih.symm)
     (fun _ _ ih₁ ih₂ ↦ ih₁.trans ih₂) h
 
-/-- **Artin-equivalent braid words have Seifert matrices with the same Tristram–Levine
-signatures.** -/
+/-- *Artin-equivalent braid words have Seifert matrices with the same Tristram–Levine
+signatures.* -/
 theorem tristramLevineSignature_seifertMatrix_eq_of_artinEquiv (h : ArtinEquiv w w') (ω : ℂ) :
     tristramLevineSignature (w.seifertMatrix.map ((↑) : ℤ → ℝ)) ω =
       tristramLevineSignature (w'.seifertMatrix.map ((↑) : ℤ → ℝ)) ω := by

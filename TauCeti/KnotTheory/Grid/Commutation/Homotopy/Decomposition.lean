@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Basic
 public import TauCeti.KnotTheory.Grid.Differential.Square.Repartition
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composite domains in the grid-commutation homotopy equation
@@ -24,31 +27,33 @@ pairing of juxtaposed domains in the proof of commutation invariance.
 
 The two kinds of hexagon and pentagon are represented by sum types. This retains the distinction
 between the two turn sides while avoiding four parallel decomposition types. All three composite
-domain families specialize the generic two-step decomposition `TauCeti.GridTwoStepDecomposition`,
-whose counted finite families have membership characterizations.
+domain families specialize the generic two-step decomposition
+{name}`TauCeti.GridTwoStepDecomposition`, whose counted finite families have membership
+characterizations.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_commutationHexagonCoefficient_mul_unblockedCoefficient` and
-  `TauCeti.GridDiagram.sum_unblockedCoefficient_mul_commutationHexagonCoefficient` rewrite the
-  two rectangle--hexagon matrix products as composite-domain sums.
-* `TauCeti.GridDiagram.sum_rename_commutationPentagonCoefficient_mul_commutationPentagonCoefficient`
+* {forward}`TauCeti.GridDiagram.sum_commutationHexagonCoefficient_mul_unblockedCoefficient` and
+  {forward}`TauCeti.GridDiagram.sum_unblockedCoefficient_mul_commutationHexagonCoefficient` rewrite
+  the two rectangle--hexagon matrix products as composite-domain sums.
+* {forward}`TauCeti.GridDiagram.sum_rename_commutationPentagonCoefficient_mul_commutationPentagonCoefficient`
   rewrites the round-trip commutation coefficient as a sum over pairs of pentagons.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_decompositions`
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_decompositions`
   states the homotopy equation entirely in terms of the three finite domain families.
-* `TauCeti.GridHexagonCompositeDecomposition` combines the two orders of hexagon--rectangle
-  composition, with counted family `TauCeti.GridDiagram.hexagonCompositeDecompositions` and
-  weight `TauCeti.GridDiagram.hexagonCompositeWeight`.
-* `TauCeti.GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_mem_commutationHexagons` and
-  `TauCeti.GridDiagram.X_cutColumn_mul_commutationHexagonWeight`: the rectangle under a counted
-  commutation hexagon carries exactly one `X`-marking, in the column the hexagon cuts away
-  (`TauCeti.GridCommutationHexagonBetween.cutColumn`), and the variable of that column times the
-  hexagon weight is the weight of the rectangle (for every commutation hexagon, counted or not).
+* {forward}`TauCeti.GridHexagonCompositeDecomposition` combines the two orders of hexagon--rectangle
+  composition, with counted family {forward}`TauCeti.GridDiagram.hexagonCompositeDecompositions` and
+  weight {forward}`TauCeti.GridDiagram.hexagonCompositeWeight`.
+* {forward}`TauCeti.GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_mem_commutationHexagons`
+  and {forward}`TauCeti.GridDiagram.X_cutColumn_mul_commutationHexagonWeight`: the rectangle under a
+  counted commutation hexagon carries exactly one $`X`-marking, in the column the hexagon cuts away
+  ({forward}`TauCeti.GridCommutationHexagonBetween.cutColumn`), and the variable of that column
+  times the hexagon weight is the weight of the rectangle (for every commutation hexagon, counted or
+  not).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -56,12 +61,13 @@ public section
 
 namespace TauCeti
 
-/-- A commutation hexagon for column `a`, turn row `s` and opposite turn row `s'` is either a
-hexagon turning on its terminal side or one turning on its initial side.
+/-- A commutation hexagon for column {lean}`a`, turn row {lean}`s` and opposite turn row {lean}`s'`
+is either a hexagon turning on its terminal side or one turning on its initial side.
 
 The two row parameters play opposite roles in the two cases: the terminal-side hexagon
-`GridHexagonBetween a s' s` cuts away the bigon from `s'` up to `s`, while the initial-side hexagon
-`GridInitialHexagonBetween a s s'` cuts away the bigon from `s` up to `s'`. -/
+{lean}`GridHexagonBetween a s' s` cuts away the bigon from {lean}`s'` up to {lean}`s`, while the
+initial-side hexagon {lean}`GridInitialHexagonBetween a s s'` cuts away the bigon from {lean}`s` up
+to {lean}`s'`. -/
 abbrev GridCommutationHexagonBetween {n : ℕ} (a s s' : Fin n) (x y : GridState n) :=
   GridHexagonBetween a s' s x y ⊕ GridInitialHexagonBetween a s s' x y
 
@@ -146,18 +152,19 @@ theorem ofToGridRectangleEq_coveredSquares {u v : GridState n}
       ((congrArg GridRectangleBetween.toGridRectangle
         (GridInitialHexagonBetween.ofToGridRectangleEq_toGridRectangleBetween r P h)).trans h)
 
-/-- The column of the underlying rectangle that a commutation hexagon cuts away: column `a` for a
-hexagon turning on its terminal side and the column after it for one turning on its initial side.
-For a validated column commutation it is the column whose markings lie in the cut-away bigon. -/
+/-- The column of the underlying rectangle that a commutation hexagon cuts away: column {lean}`a`
+for a hexagon turning on its terminal side and the column after it for one turning on its initial
+side. For a validated column commutation it is the column whose markings lie in the cut-away bigon.
+-/
 def cutColumn (P : GridCommutationHexagonBetween a s s' x y) : Fin n :=
   P.elim (fun _ => a) fun _ => finRotate n a
 
-/-- A hexagon turning on its terminal side cuts away column `a`. -/
+/-- A hexagon turning on its terminal side cuts away column {lean}`a`. -/
 @[simp]
 theorem cutColumn_inl (P : GridHexagonBetween a s' s x y) :
     cutColumn (Sum.inl P : GridCommutationHexagonBetween a s s' x y) = a := (rfl)
 
-/-- A hexagon turning on its initial side cuts away the column after `a`. -/
+/-- A hexagon turning on its initial side cuts away the column after {lean}`a`. -/
 @[simp]
 theorem cutColumn_inr (P : GridInitialHexagonBetween a s s' x y) :
     cutColumn (Sum.inr P : GridCommutationHexagonBetween a s s' x y) = finRotate n a := (rfl)
@@ -220,8 +227,8 @@ theorem mk_notMem_coveredSquares_right_column (P : GridCommutationHexagonBetween
       Grid.right_notMem_cIco, false_and, and_false, not_false_eq_true]
   | inr P => simp [P.mem_coveredSquares]
 
-/-- The rectangle under a commutation hexagon covers the `X`-marking of the column the hexagon cuts
-away, whenever the `X`-markings of the two columns lie in the bigons the hexagon cuts away. -/
+/-- The rectangle under a commutation hexagon covers the $`X`-marking of the column the hexagon cuts
+away, whenever the $`X`-markings of the two columns lie in the bigons the hexagon cuts away. -/
 theorem cutColumn_X_mem_toGridRectangle_coveredSquares_of_mem {G : GridDiagram n}
     (hXcol : G.X a ∈ insert s (Grid.cIco s' s))
     (hXnext : G.X (finRotate n a) ∈ insert s' (Grid.cIco s s'))
@@ -380,9 +387,9 @@ theorem injOn_toRectangleDecomposition_of_isLeft_iff
   · exact congrArg Sum.inr
       (GridRectangleHexagonDecomposition.toRectangleDecomposition_injective hDE)
 
-/-- If the rows of the first rectangle of a decomposition miss `s'` and those of the second miss
-`s`, then the decomposition underlies no hexagon composite with turn rows `s` and `s'`: one
-rectangle of a hexagon composite contains both turn rows. -/
+/-- If the rows of the first rectangle of a decomposition miss {lean}`s'` and those of the second
+miss {lean}`s`, then the decomposition underlies no hexagon composite with turn rows {lean}`s` and
+{lean}`s'`: one rectangle of a hexagon composite contains both turn rows. -/
 theorem toRectangleDecomposition_ne_of_notMem_cIco
     (F : GridHexagonCompositeDecomposition a s s' x z) {D : GridRectangleDecomposition x z}
     (hs' : s' ∉ Grid.cIco D.first.bottom D.first.top)
@@ -448,7 +455,7 @@ noncomputable def commutationHexagons (x y : GridState n) :
   (G.hexagons C x y).disjSum (G.initialHexagons C x y)
 
 /-- A commutation hexagon is counted exactly when its underlying rectangle is empty and
-its marking squares avoid every `X`-marking. -/
+its marking squares avoid every {name}`X`-marking. -/
 @[simp]
 theorem mem_commutationHexagons {x y : GridState n}
     (P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
@@ -456,8 +463,8 @@ theorem mem_commutationHexagons {x y : GridState n}
       P.toGridRectangleBetween.IsEmpty ∧ Disjoint P.coveredSquares G.XSet := by
   cases P <;> simp [commutationHexagons]
 
-/-- The rectangle under a counted commutation hexagon carries exactly one `X`-marking, that of the
-column the hexagon cuts away. -/
+/-- The rectangle under a counted commutation hexagon carries exactly one {name}`X`-marking, that of
+the column the hexagon cuts away. -/
 theorem XSet_inter_toGridRectangle_coveredSquares_of_mem_commutationHexagons {x y : GridState n}
     {P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y}
     (hP : P ∈ G.commutationHexagons C x y) :
@@ -476,15 +483,15 @@ theorem XSet_inter_toGridRectangle_coveredSquares_of_mem_commutationHexagons {x 
       GridCommutationHexagonBetween.toGridRectangleBetween_inr]
     exact G.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_initialHexagon (C := C) hX
 
-/-- The rectangle under a commutation hexagon covers the `X`-marking of the column the hexagon cuts
-away, whether or not the hexagon is counted. -/
+/-- The rectangle under a commutation hexagon covers the {name}`X`-marking of the column the hexagon
+cuts away, whether or not the hexagon is counted. -/
 theorem cutColumn_X_mem_toGridRectangle_coveredSquares {x y : GridState n}
     (P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     (P.cutColumn, G.X P.cutColumn) ∈ P.toGridRectangleBetween.toGridRectangle.coveredSquares :=
   P.cutColumn_X_mem_toGridRectangle_coveredSquares_of_mem C.X_column_below C.X_next_above
 
 /-- A commutation hexagon is counted exactly when its underlying rectangle is empty and carries
-exactly one `X`-marking, that of the column the hexagon cuts away. -/
+exactly one {name}`X`-marking, that of the column the hexagon cuts away. -/
 theorem mem_commutationHexagons_iff_XSet_inter_eq {x y : GridState n}
     (P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     P ∈ G.commutationHexagons C x y ↔
@@ -568,7 +575,7 @@ theorem commutationHexagonWeight_inr {x y : GridState n}
     (P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     G.commutationHexagonWeight C R (Sum.inr P) = G.initialHexagonWeight R P := (rfl)
 
-/-- The weight of a commutation hexagon is the product of the per-square `O`-weights. -/
+/-- The weight of a commutation hexagon is the product of the per-square {name}`O`-weights. -/
 theorem commutationHexagonWeight_eq_prod_coveredSquares {x y : GridState n}
     (P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
     G.commutationHexagonWeight C R P =
@@ -714,7 +721,7 @@ theorem rectangleHexagonWeight_def {x z : GridState n}
 
 /-! ### The counted hexagon composites -/
 
-/-- The counted hexagon composites from `x` to `z`: the counted hexagon--rectangle and
+/-- The counted hexagon composites from {lean}`x` to {lean}`z`: the counted hexagon--rectangle and
 rectangle--hexagon decompositions. -/
 noncomputable def hexagonCompositeDecompositions (x z : GridState n) :
     Finset (GridHexagonCompositeDecomposition C.column C.turnRow C.oppositeTurnRow x z) :=
@@ -772,8 +779,8 @@ theorem isEmpty_of_mem_hexagonCompositeDecompositions {x z : GridState n}
       ((G.inr_mem_hexagonCompositeDecompositions C D).mp hD)
     exact ⟨G.isEmpty_of_mem_unblockedRectangles hr, ((G.mem_commutationHexagons C _).mp hP).1⟩
 
-/-- A counted composite covers exactly one `X`-marking, that of the column its hexagon cuts away,
-and its weight times the variable of that column is the product of the weights of its two
+/-- A counted composite covers exactly one {name}`X`-marking, that of the column its hexagon cuts
+away, and its weight times the variable of that column is the product of the weights of its two
 underlying rectangles. -/
 private theorem exists_X_mul_hexagonCompositeWeight {x z : GridState n}
     {D : GridHexagonCompositeDecomposition C.column C.turnRow C.oppositeTurnRow x z}
@@ -855,9 +862,10 @@ section
 
 variable (C C' : ColumnTurn n) (R : Type*) [CommSemiring R]
 
-/-- The weight of a pair of pentagons, with the first weight renamed by the column exchange
-of `C`. When both turns exchange the same columns, this is the weight in the composite: the
-second map `Ψ` renames the coefficients produced by the first map `Φ`, since `Ψ` is semilinear. -/
+/-- The weight of a pair of pentagons, with the first weight renamed by the column exchange of
+{lean}`C`. When both turns exchange the same columns, this is the weight in the composite: the
+second map $`\Psi` renames the coefficients produced by the first map $`\Phi`, since $`\Psi` is
+semilinear. -/
 noncomputable def pentagonPairWeight {x z : GridState n}
     (D : GridPentagonPairDecomposition C.column C.turnRow C'.column
       C'.turnRow x z) :
@@ -930,7 +938,7 @@ section
 variable (C C' : ColumnTurn n) (R : Type*) [CommSemiring R]
 
 /-- The two-step pentagon coefficient product, with the first coefficient renamed by the column
-exchange of `C`, is the sum of the weights of the counted pentagon pairs. -/
+exchange of {lean}`C`, is the sum of the weights of the counted pentagon pairs. -/
 theorem sum_rename_commutationPentagonCoefficient_mul_commutationPentagonCoefficient
     (x z : GridState n) :
     ∑ y : GridState n,

@@ -11,63 +11,81 @@ public import TauCeti.KnotTheory.Grid.Homology.Commutation.Tau
 public import TauCeti.KnotTheory.Grid.Move.Tau
 import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Equation
 import TauCeti.KnotTheory.Grid.Homology.Commutation.Tau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Crossing change maps, the invariant `τ`, and the unknotting bound
+# Crossing change maps, the invariant $`\tau`, and the unknotting bound
 
-Let `C` be a column turn at the columns `a = C.column` and `b = finRotate n a` of a grid diagram
-`G`, and let `G' = G.swapColumns a b`. Write `Φ : GC⁻(G) → GC⁻(G')` for the commutation map of
-`C` and `Ψ : GC⁻(G') → GC⁻(G)` for the commutation map of `G'` turning at the same columns in
-another row `t`; the target of `Ψ` is the complex of `G'.swapColumns a b`, which is `G`. This file
-proves the unconditional crossing-change inequalities for `τ` and deduces the lower bound
-`|τ(K)| ≤ u(K)` on the unknotting number of a grid knot.
+Let $`C` be a column turn at the columns $`a`, the column
+{name}`TauCeti.GridDiagram.ColumnTurn.column` of $`C` and $`b = \operatorname{finRotate}(n, a)` of a
+grid diagram $`G`, and let $`G' = \operatorname{swapColumns}(G, a, b)`
+({name}`TauCeti.GridDiagram.swapColumns`). Write $`\Phi \colon GC^-(G) \to GC^-(G')` for the
+commutation map of $`C` and $`\Psi \colon GC^-(G') \to GC^-(G)` for the commutation map of $`G'`
+turning at the same columns in another row $`t`; the target of $`\Psi` is the complex of
+$`\operatorname{swapColumns}(G', a, b)` ({name}`TauCeti.GridDiagram.swapColumns`), which is $`G`.
+This file proves the unconditional crossing-change inequalities for $`\tau` and deduces the lower
+bound $`|\tau(K)| \le u(K)` on the unknotting number of a grid knot.
 
-The comparison along a single column turn is in `Homology/Commutation/Tau.lean`: if
-`ΨΦ` is chain homotopic to multiplication by `p` with `p(U, …, U) = U ^ k`, then `GH⁻(G')` is not
-torsion if `GH⁻(G)` is not (`GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`), and
-`τ(G')` is at most `τ(G)` minus the Alexander degree of `Φ`
-(`GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`).
+The comparison along a single column turn is in
+{module}`TauCeti.KnotTheory.Grid.Homology.Commutation.Tau`: if $`\Psi\Phi` is chain homotopic to
+multiplication by $`p` with $`p(U, \ldots, U) = U^k`, then $`GH^-(G')` is not torsion if $`GH^-(G)`
+is not
+({name (full := TauCeti.GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy)}`GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`),
+and $`\tau(G')` is at most $`\tau(G)` minus the Alexander degree of $`\Phi`
+({name (full := TauCeti.GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy)}`GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`).
 
-If the segments of the columns `a` and `b` interleave with `O_a` on the arc of column `b`, the
-crossing change maps are the commutation map `Φ` turning in the row of `O_a`, of Alexander degree
-`0`, and the commutation map `Ψ` of `G'` turning in the row of `X_b`, of Alexander degree `-1`
-(`GridDiagram.commutationBidegree_eq_zero_of_mem_columnArc` and
-`GridDiagram.commutationBidegree_eq_of_notMem_columnArc`). By the crossing-change homotopy
-equations (`CrossingChange/Homotopy/Equation.lean`), `ΨΦ` and `ΦΨ` are chain homotopic to
-multiplication by `V_b` and `V_a`, so `τ(G) - 1 ≤ τ(G') ≤ τ(G)`
-(`GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`) with no non-torsion assumption: the
-two composites show that `GH⁻(G)` and `GH⁻(G')` are torsion together, when both invariants vanish.
-In the opposite cyclic order `τ(G) ≤ τ(G') ≤ τ(G) + 1`
-(`GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`), so `|τ(G') - τ(G)| ≤ 1`
-(`GridDiagram.IsKnot.abs_tau_swapColumns_sub_tau_le_one`). Diagonal reflection preserves `τ`
-(`GridDiagram.IsKnot.tau_transpose` in `Homology/Tau.lean`) and exchanges row and column
-cross-commutations, so any cross-commutation changes `τ` by at most `1`
-(`GridDiagram.IsKnot.natAbs_tau_sub_le_one_of_isCrossCommutation`).
+If the segments of the columns $`a` and $`b` interleave with $`O_a` on the arc of column $`b`, the
+crossing change maps are the commutation map $`\Phi` turning in the row of $`O_a`, of Alexander
+degree $`0`, and the commutation map $`\Psi` of $`G'` turning in the row of $`X_b`, of Alexander
+degree $`-1`
+({name (full := TauCeti.GridDiagram.commutationBidegree_eq_zero_of_mem_columnArc)}`GridDiagram.commutationBidegree_eq_zero_of_mem_columnArc`
+and
+{name (full := TauCeti.GridDiagram.commutationBidegree_eq_of_notMem_columnArc)}`GridDiagram.commutationBidegree_eq_of_notMem_columnArc`).
+By the crossing-change homotopy equations
+({module}`TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Equation`), $`\Psi\Phi` and $`\Phi\Psi`
+are chain homotopic to multiplication by $`V_b` and $`V_a`, so
+$`\tau(G) - 1 \le \tau(G') \le \tau(G)`
+({forward (full := TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc)}`GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`)
+with no non-torsion assumption: the two composites show that $`GH^-(G)` and $`GH^-(G')` are torsion
+together, when both invariants vanish. In the opposite cyclic order
+$`\tau(G) \le \tau(G') \le \tau(G) + 1`
+({forward (full := TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc)}`GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`),
+so $`|\tau(G') - \tau(G)| \le 1`
+({forward (full := TauCeti.GridDiagram.IsKnot.abs_tau_swapColumns_sub_tau_le_one)}`GridDiagram.IsKnot.abs_tau_swapColumns_sub_tau_le_one`).
+Diagonal reflection preserves $`\tau`
+({name (full := TauCeti.GridDiagram.IsKnot.tau_transpose)}`GridDiagram.IsKnot.tau_transpose` in
+{module}`TauCeti.KnotTheory.Grid.Homology.Tau`) and exchanges row and column cross-commutations, so
+any cross-commutation changes $`\tau` by at most $`1`
+({forward (full := TauCeti.GridDiagram.IsKnot.natAbs_tau_sub_le_one_of_isCrossCommutation)}`GridDiagram.IsKnot.natAbs_tau_sub_le_one_of_isCrossCommutation`).
 
-Passing to `GridLink` modulo grid moves, `τ` is `1`-Lipschitz along the crossing-change graph
-(`GridLink.IsKnot.natAbs_tau_sub_le_edist`). Evaluating at the unknot over any field of
-characteristic two gives `|τ(L)| ≤ u(L)` (`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`).
+Passing to {forward_lean (ns := TauCeti.GridLink.IsCrossingChange)}`GridLink` modulo grid moves,
+$`\tau` is $`1`-Lipschitz along the crossing-change graph
+({forward (full := TauCeti.GridLink.IsKnot.natAbs_tau_sub_le_edist)}`GridLink.IsKnot.natAbs_tau_sub_le_edist`).
+Evaluating at the unknot over any field of characteristic two gives $`|\tau(L)| \le u(L)`
+({forward (full := TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber)}`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
-  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`, and
-  `TauCeti.GridDiagram.IsKnot.abs_tau_swapColumns_sub_tau_le_one`: **the unconditional
-  crossing-change inequalities** for interleaving adjacent columns.
-* `TauCeti.GridDiagram.IsKnot.natAbs_tau_sub_le_one_of_isCrossCommutation` and
-  `TauCeti.GridLink.IsCrossingChange.natAbs_tau_sub_le_one`: a cross-commutation or crossing change
-  changes `τ` by at most `1`.
-* `TauCeti.GridLink.IsKnot.natAbs_tau_sub_le_edist`: `|τ(L) - τ(L')|` is bounded by the
-  crossing-change graph distance.
-* `TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber`: **the unknotting bound**
-  `|τ(L)| ≤ u(L)` over any field of characteristic two.
+* {forward}`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+  {forward}`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`, and
+  {forward}`TauCeti.GridDiagram.IsKnot.abs_tau_swapColumns_sub_tau_le_one`: *the unconditional
+  crossing-change inequalities* for interleaving adjacent columns.
+* {forward}`TauCeti.GridDiagram.IsKnot.natAbs_tau_sub_le_one_of_isCrossCommutation` and
+  {forward}`TauCeti.GridLink.IsCrossingChange.natAbs_tau_sub_le_one`: a cross-commutation or
+  crossing change changes $`\tau` by at most $`1`.
+* {forward}`TauCeti.GridLink.IsKnot.natAbs_tau_sub_le_edist`: $`|\tau(L) - \tau(L')|` is bounded by
+  the crossing-change graph distance.
+* {forward}`TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber`: *the unknotting bound*
+  $`|\tau(L)| \le u(L)` over any field of characteristic two.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 6.1 and 6.2: the crossing change maps, their composites, and
-  the bound `|τ(K)| ≤ u(K)` (Corollary 6.2.4).
-* S. Sarkar, *Grid diagrams and the Ozsváth--Szabó tau-invariant*, Math. Res. Lett. 18 (2011),
+  the bound $`|\tau(K)| \le u(K)` (Corollary 6.2.4).
+* S. Sarkar, _Grid diagrams and the Ozsváth--Szabó tau-invariant_, Math. Res. Lett. 18 (2011),
   arXiv:1011.5265: the crossing change inequality and unknotting bound from grid diagrams.
 -/
 
@@ -83,14 +101,16 @@ namespace IsKnot
 
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot) (K : Type*) [CommRing K] [CharP K 2]
 
-/-- **The crossing change inequality for `τ`.** Let the segments of the columns `a` and
-`b = finRotate n a` of a knot grid `G` interleave with `O_a` on the arc of column `b`. Then
-`τ(G) - 1 ≤ τ(G') ≤ τ(G)` for `G' = G.swapColumns a b`, over every commutative ring of
-characteristic two.
+/-- *The crossing change inequality for $`\tau`.* Let the segments of the columns {lean}`a` and
+$`b = \operatorname{finRotate}(n, a)` of a knot grid {lean}`G` interleave with $`O_a` on the arc of
+column $`b`. Then $`\tau(G) - 1 \le \tau(G') \le \tau(G)` for
+$`G' = \operatorname{swapColumns}(G, a, b)` ({name}`TauCeti.GridDiagram.swapColumns`), over every
+commutative ring of characteristic two.
 
-The crossing change maps are the commutation map `Φ` turning in the row of `O_a` and the
-commutation map `Ψ` of `G'` turning in the row of `X_b`. Their composites `ΨΦ` and `ΦΨ` are chain
-homotopic to multiplication by `V_b` and `V_a`, which bounds `τ` in both directions. -/
+The crossing change maps are the commutation map $`\Phi` turning in the row of $`O_a` and the
+commutation map $`\Psi` of $`G'` turning in the row of $`X_b`. Their composites $`\Psi\Phi` and
+$`\Phi\Psi` are chain homotopic to multiplication by $`V_b` and $`V_a`, which bounds $`\tau` in both
+directions. -/
 theorem tau_swapColumns_mem_Icc_of_mem_columnArc {a : Fin n}
     (h : G.ColumnsInterleaving a (finRotate n a)) (hO : G.O a ∈ G.columnArc (finRotate n a)) :
     (hG.swapColumns a (finRotate n a)).tau K ∈ Set.Icc (hG.tau K - 1) (hG.tau K) := by
@@ -139,10 +159,11 @@ theorem tau_swapColumns_mem_Icc_of_mem_columnArc {a : Fin n}
     rw [hΨ, hG.tau_swapColumns_swapColumns, sub_neg_eq_add] at h₂
     exact ⟨by linarith, h₁⟩
 
-/-- **The crossing change inequality for `τ`**, for the other crossing sign. Let the segments of
-the columns `a` and `b = finRotate n a` of a knot grid `G` interleave with `O_a` off the arc of
-column `b`. Then `τ(G) ≤ τ(G') ≤ τ(G) + 1` for `G' = G.swapColumns a b`, over every commutative
-ring of characteristic two. -/
+/-- *The crossing change inequality for $`\tau`*, for the other crossing sign. Let the segments of
+the columns {lean}`a` and $`b = \operatorname{finRotate}(n, a)` of a knot grid {lean}`G` interleave
+with $`O_a` off the arc of column $`b`. Then $`\tau(G) \le \tau(G') \le \tau(G) + 1` for
+$`G' = \operatorname{swapColumns}(G, a, b)` ({name}`TauCeti.GridDiagram.swapColumns`), over every
+commutative ring of characteristic two. -/
 theorem tau_swapColumns_mem_Icc_of_notMem_columnArc {a : Fin n}
     (h : G.ColumnsInterleaving a (finRotate n a)) (hO : G.O a ∉ G.columnArc (finRotate n a)) :
     (hG.swapColumns a (finRotate n a)).tau K ∈ Set.Icc (hG.tau K) (hG.tau K + 1) := by
@@ -153,10 +174,11 @@ theorem tau_swapColumns_mem_Icc_of_notMem_columnArc {a : Fin n}
   rw [hG.tau_swapColumns_swapColumns] at key
   exact ⟨key.2, by linarith [key.1]⟩
 
-/-- **The crossing change inequality for `τ`**, for either crossing sign: if the segments of the
-columns `a` and `b = finRotate n a` of a knot grid `G` interleave, then `τ` changes by at most one
-under the crossing change `G' = G.swapColumns a b`, over every commutative ring of characteristic
-two. -/
+/-- *The crossing change inequality for $`\tau`*, for either crossing sign: if the segments of the
+columns {lean}`a` and $`b = \operatorname{finRotate}(n, a)` of a knot grid {lean}`G` interleave,
+then $`\tau` changes by at most one under the crossing change
+$`G' = \operatorname{swapColumns}(G, a, b)` ({name}`TauCeti.GridDiagram.swapColumns`), over every
+commutative ring of characteristic two. -/
 theorem abs_tau_swapColumns_sub_tau_le_one {a : Fin n}
     (h : G.ColumnsInterleaving a (finRotate n a)) :
     |(hG.swapColumns a (finRotate n a)).tau K - hG.tau K| ≤ 1 := by
@@ -167,21 +189,21 @@ theorem abs_tau_swapColumns_sub_tau_le_one {a : Fin n}
   · have key := hG.tau_swapColumns_mem_Icc_of_notMem_columnArc K h hO
     exact ⟨by linarith [key.2], by linarith [key.1]⟩
 
-/-- Exchanging two cyclically adjacent interleaving columns of a knot grid changes `τ` by at most
-`1`. -/
+/-- Exchanging two cyclically adjacent interleaving columns of a knot grid changes $`\tau` by at
+most $`1`. -/
 theorem natAbs_tau_swapColumns_sub_le_one {a : Fin n}
     (h : G.ColumnsInterleaving a (finRotate n a)) :
     ((hG.swapColumns a (finRotate n a)).tau K - hG.tau K).natAbs ≤ 1 := by
   simpa only [Int.abs_eq_natAbs, Nat.cast_le_one] using hG.abs_tau_swapColumns_sub_tau_le_one K h
 
-/-- A column cross-commutation between knot grids changes `τ` by at most `1`. -/
+/-- A column cross-commutation between knot grids changes $`\tau` by at most $`1`. -/
 theorem natAbs_tau_sub_le_one_of_isColumnCrossCommutation {H : GridDiagram n} (hH : H.IsKnot)
     (h : G.IsColumnCrossCommutation H) :
     (hH.tau K - hG.tau K).natAbs ≤ 1 := by
   rcases (isColumnCrossCommutation_iff G H).mp h with ⟨a, ha, rfl⟩
   exact hG.natAbs_tau_swapColumns_sub_le_one K ha
 
-/-- A row cross-commutation between knot grids changes `τ` by at most `1`. -/
+/-- A row cross-commutation between knot grids changes $`\tau` by at most $`1`. -/
 theorem natAbs_tau_sub_le_one_of_isRowCrossCommutation {H : GridDiagram n} (hH : H.IsKnot)
     (h : G.IsRowCrossCommutation H) :
     (hH.tau K - hG.tau K).natAbs ≤ 1 := by
@@ -190,7 +212,7 @@ theorem natAbs_tau_sub_le_one_of_isRowCrossCommutation {H : GridDiagram n} (hH :
   simpa only [tau_transpose] using hG'.natAbs_tau_sub_le_one_of_isColumnCrossCommutation K hH'
     ((isColumnCrossCommutation_transpose G H).mpr h)
 
-/-- Any cross-commutation (row or column) between knot grids changes `τ` by at most `1`. -/
+/-- Any cross-commutation (row or column) between knot grids changes $`\tau` by at most $`1`. -/
 theorem natAbs_tau_sub_le_one_of_isCrossCommutation {H : GridDiagram n} (hH : H.IsKnot)
     (h : G.IsCrossCommutation H) :
     (hH.tau K - hG.tau K).natAbs ≤ 1 := by
@@ -206,7 +228,7 @@ end GridDiagram
 
 namespace GridLink
 
-/-- A single crossing change between grid knots changes `τ` by at most `1`. -/
+/-- A single crossing change between grid knots changes $`\tau` by at most $`1`. -/
 theorem IsCrossingChange.natAbs_tau_sub_le_one {L L' : GridLink} (h : IsCrossingChange L L')
     (hL : L.IsKnot) (hL' : L'.IsKnot) (K : Type*) [CommRing K] [CharP K 2] :
     (hL'.tau K - hL.tau K).natAbs ≤ 1 := by
@@ -217,7 +239,7 @@ theorem IsCrossingChange.natAbs_tau_sub_le_one {L L' : GridLink} (h : IsCrossing
 
 namespace IsKnot
 
-/-- Along any walk in the crossing-change graph starting at a knot, `τ` changes by at most the
+/-- Along any walk in the crossing-change graph starting at a knot, $`\tau` changes by at most the
 length of the walk. -/
 theorem natAbs_tau_sub_le_walk_length {L L' : GridLink} (hL : L.IsKnot) (hL' : L'.IsKnot)
     (K : Type*) [CommRing K] [CharP K 2] (w : crossingChangeGraph.Walk L L') :
@@ -232,8 +254,9 @@ theorem natAbs_tau_sub_le_walk_length {L L' : GridLink} (hL : L.IsKnot) (hL' : L
     simp only [SimpleGraph.Walk.length_cons]
     omega
 
-/-- **`τ` is `1`-Lipschitz on the crossing-change graph.** For any two grid knots `L` and `L'`,
-`|τ(L) - τ(L')|` is bounded by the extended distance `crossingChangeGraph.edist L L'`. -/
+/-- *$`\tau` is $`1`-Lipschitz on the crossing-change graph.* For any two grid knots {lean}`L` and
+{lean}`L'`, $`|\tau(L) - \tau(L')|` is bounded by the extended distance
+{lean}`crossingChangeGraph.edist L L'`. -/
 theorem natAbs_tau_sub_le_edist {L L' : GridLink} (hL : L.IsKnot) (hL' : L'.IsKnot)
     (K : Type*) [CommRing K] [CharP K 2] :
     ((hL.tau K - hL'.tau K).natAbs : ℕ∞) ≤ crossingChangeGraph.edist L L' := by
@@ -241,8 +264,8 @@ theorem natAbs_tau_sub_le_edist {L L' : GridLink} (hL : L.IsKnot) (hL' : L'.IsKn
   rintro _ ⟨w, rfl⟩
   exact Nat.cast_le.mpr (hL.natAbs_tau_sub_le_walk_length hL' K w)
 
-/-- **The unknotting bound `|τ(L)| ≤ u(L)`.** Over any field of characteristic two, the absolute
-value of `τ(L)` of a grid knot `L` is at most its unknotting number. -/
+/-- *The unknotting bound $`|\tau(L)| \le u(L)`.* Over any field of characteristic two, the absolute
+value of $`\tau(L)` of a grid knot {lean}`L` is at most its unknotting number. -/
 theorem natAbs_tau_le_unknottingNumber {L : GridLink} (hL : L.IsKnot)
     (K : Type*) [Field K] [CharP K 2] :
     ((hL.tau K).natAbs : ℕ∞) ≤ L.unknottingNumber := by
@@ -251,8 +274,9 @@ theorem natAbs_tau_le_unknottingNumber {L : GridLink} (hL : L.IsKnot)
 
 end IsKnot
 
-/-- For a grid link `L` with finite unknotting number, `(τ(L)).natAbs ≤ u(L).toNat` over any field
-of characteristic two. -/
+/-- For a grid link {lean}`L` with finite unknotting number,
+$`\operatorname{natAbs}(\tau(L)) \le \operatorname{toNat}(u(L))` over any field of characteristic
+two. -/
 theorem natAbs_tau_le_toNat_unknottingNumber {L : GridLink} (h : L.unknottingNumber ≠ ⊤)
     (K : Type*) [Field K] [CharP K 2] :
     ((isKnot_of_unknottingNumber_ne_top h).tau K).natAbs ≤ L.unknottingNumber.toNat :=
@@ -260,8 +284,8 @@ theorem natAbs_tau_le_toNat_unknottingNumber {L : GridLink} (h : L.unknottingNum
     rw [ENat.natCast_toNat h]
     exact (isKnot_of_unknottingNumber_ne_top h).natAbs_tau_le_unknottingNumber K
 
-/-- For a grid link `L` with finite unknotting number, `|τ(L)| ≤ u(L).toNat` as integers over any
-field of characteristic two. -/
+/-- For a grid link {lean}`L` with finite unknotting number,
+$`|\tau(L)| \le \operatorname{toNat}(u(L))` as integers over any field of characteristic two. -/
 theorem abs_tau_le_toNat_unknottingNumber {L : GridLink} (h : L.unknottingNumber ≠ ⊤)
     (K : Type*) [Field K] [CharP K 2] :
     |(isKnot_of_unknottingNumber_ne_top h).tau K| ≤ (L.unknottingNumber.toNat : ℤ) := by
@@ -270,8 +294,9 @@ theorem abs_tau_le_toNat_unknottingNumber {L : GridLink} (h : L.unknottingNumber
 
 end GridLink
 
-/-- **The unknotting bound on a knot grid diagram.** Over any field of characteristic two, the
-absolute value of `τ(G)` is at most the unknotting number of the grid knot presented by `G`. -/
+/-- *The unknotting bound on a knot grid diagram.* Over any field of characteristic two, the
+absolute value of $`\tau(G)` is at most the unknotting number of the grid knot presented by
+{lean}`G`. -/
 theorem GridDiagram.IsKnot.natAbs_tau_le_unknottingNumber {n : ℕ} {G : GridDiagram n}
     (hG : G.IsKnot) (K : Type*) [Field K] [CharP K 2] :
     ((hG.tau K).natAbs : ℕ∞) ≤ G.toGridLink.unknottingNumber := by

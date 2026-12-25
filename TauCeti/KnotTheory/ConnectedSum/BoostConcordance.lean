@@ -8,86 +8,93 @@ module
 public import TauCeti.KnotTheory.ConnectedSum.Position
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Arc.Straightening
 import TauCeti.Analysis.Complex.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boosting concordances into connected-sum position
 
-The connected sum of two concordances (`TauCeti.SmoothEmbedding.Concordance.connectedSum`) is
-defined for concordances in connected-sum position for a great circle `ι`
-(`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition`): the standard strip
-`(z, t) ↦ (ι z, t)` near the closed lower half of the circle, and knotted only over the open upper
-hemisphere `⟪x, ι i⟫ > 0`. For the connected sum to be well defined on concordance classes, any
-two concordant knots in connected-sum position must be joined by a concordance in connected-sum
-position. This file reduces that to a condition near a single arc of the annulus: a concordance
-which is the standard strip near the arc `{-i} × ℝ` can be replaced by one in connected-sum
-position.
+The connected sum of two concordances ({name}`TauCeti.SmoothEmbedding.Concordance.connectedSum`) is
+defined for concordances in connected-sum position for a great circle $`\iota`
+({name}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition`): the standard strip
+$`(z, t) \mapsto (\iota z, t)` near the closed lower half of the circle, and knotted only over the
+open upper hemisphere $`\langle x, \iota(i) \rangle > 0`. For the connected sum to be well defined
+on concordance classes, any two concordant knots in connected-sum position must be joined by a
+concordance in connected-sum position. This file reduces that to a condition near a single arc of
+the annulus: a concordance which is the standard strip near the arc $`\{-i\} \times \mathbb{R}` can
+be replaced by one in connected-sum position.
 
-The tool is the conformal boost of the sphere toward `v = ι i` (`TauCeti.sphereBoost`), as for
-knots in `TauCeti.KnotTheory.ConnectedSum.Position`.
+The tool is the conformal boost of the sphere toward $`v = \iota i` ({name}`TauCeti.sphereBoost`),
+as for knots in {module}`TauCeti.KnotTheory.ConnectedSum.Position`.
 
-* **Boosting a concordance.** The boosted concordance
-  `TauCeti.SmoothEmbedding.Concordance.boost ι a F` boosts `F` by rapidity `a` in the sphere factor
-  and undoes the boost on the parameter circle; it is a concordance from the boosted knot
-  `TauCeti.SmoothCircleEmbedding.boost ι a K` to `boost ι a K'`. If `F` is the standard strip near
-  the arc `{-i} × ℝ`, a large boost puts it in connected-sum position
-  (`TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`, in
-  `TauCeti.KnotTheory.ConnectedSum.Position`).
-* **The boost of a knot in connected-sum position.** For `a ≥ 0` the boosted knot is joined to the
-  knot by the concordance `TauCeti.SmoothCircleEmbedding.boostConcordance ι a K`, the joint trace
-  of the boost diffeotopies of the sphere and of the circle
-  (`TauCeti.SmoothEmbedding.Concordance.ofDiffeotopies`). At every time it is a boost of rapidity
-  `b ∈ [0, a]` of the knot, undone on the parameters. Boosting the parameters toward `-i` keeps
-  the lower half of the circle in place, where the knot is the great circle and the two boosts
-  cancel, and boosting toward `v` raises heights
-  (`TauCeti.monotone_inner_sphereBoost`). So this concordance is in connected-sum position as soon
-  as the knot is
-  (`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.boostConcordance`).
+* *Boosting a concordance.* The boosted concordance
+  {name}`TauCeti.SmoothEmbedding.Concordance.boost` ι a F (applied to $`\iota`, $`a` and $`F`)
+  boosts $`F` by rapidity $`a` in the sphere factor and undoes the boost on the parameter circle; it
+  is a concordance from the boosted knot $`\operatorname{boost}(\iota, a, K)`
+  ({name}`TauCeti.SmoothCircleEmbedding.boost`) to $`\operatorname{boost}(\iota, a, K')`. If $`F`
+  is the standard strip near the arc $`\{-i\} \times \mathbb{R}`, a large boost puts it in
+  connected-sum position
+  ({name}`TauCeti.SmoothEmbedding.Concordance.eventually_isConnectedSumPosition_boost`, in
+  {module}`TauCeti.KnotTheory.ConnectedSum.Position`).
+* *The boost of a knot in connected-sum position.* For $`a \ge 0` the boosted knot is joined to the
+  knot by the concordance {forward}`TauCeti.SmoothCircleEmbedding.boostConcordance` ι a K (applied
+  to $`\iota`, $`a` and $`K`), the joint trace of the boost diffeotopies of the sphere and of the
+  circle ({name}`TauCeti.SmoothEmbedding.Concordance.ofDiffeotopies`). At every time it is a boost
+  of rapidity $`b \in [0, a]` of the knot, undone on the parameters. Boosting the parameters toward
+  $`-i` keeps the lower half of the circle in place, where the knot is the great circle and the two
+  boosts cancel, and boosting toward $`v` raises heights
+  ({name}`TauCeti.monotone_inner_sphereBoost`). So this concordance is in connected-sum position as
+  soon as the knot is
+  ({forward}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.boostConcordance`).
 
 Stacking these concordances with the boosted one
-(`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.trans`) joins two knots in
-connected-sum position, concordant through a concordance standard near the arc `{-i} × ℝ`, by a
-concordance in connected-sum position
-(`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition`). Their connected sums
-with any third knot in connected-sum position are then concordant
-(`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left_of_eventually_apply_eq` and its right
-version).
+({name}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.trans`) joins two knots in
+connected-sum position, concordant through a concordance standard near the arc
+$`\{-i\} \times \mathbb{R}`, by a concordance in connected-sum position
+({forward}`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition`). Their
+connected sums with any third knot in connected-sum position are then concordant
+({forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left_of_eventually_apply_eq` and
+its right version).
 
-A concordance which agrees with the standard strip only to first order along the arc `{-i} × ℝ`
-can first be made the standard strip near that arc
-(`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`), so it too gives
-a concordance in connected-sum position
-(`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition_of_mfderiv_eq`).
+A concordance which agrees with the standard strip only to first order along the arc
+$`\{-i\} \times \mathbb{R}` can first be made the standard strip near that arc
+({name}`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`), so it too
+gives a concordance in connected-sum position
+({forward}`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition_of_mfderiv_eq`).
 
-Not formalized here: that every concordance between knots in connected-sum position can be
-replaced by one which agrees with the standard strip to first order along the arc `{-i} × ℝ`. In
-`Sⁿ × ℝ` with `n ≥ 3` this moves the image of that arc onto the straight line `{-v} × ℝ` and the
-tangent direction of the annulus along it onto that of the strip, by isotopy extension.
+Not formalized here: that every concordance between knots in connected-sum position can be replaced
+by one which agrees with the standard strip to first order along the arc
+$`\{-i\} \times \mathbb{R}`. In $`S^n \times \mathbb{R}` with $`n \ge 3` this moves the image of
+that arc onto the straight line $`\{-v\} \times \mathbb{R}` and the tangent direction of the annulus
+along it onto that of the strip, by isotopy extension.
 
-Both concordances used here, `TauCeti.SmoothEmbedding.Concordance.boost` and
-`TauCeti.SmoothCircleEmbedding.boostConcordance`, are defined in
-`TauCeti.KnotTheory.ConnectedSum.Position`, next to the boosted knot, together with the boosting
-of a concordance into connected-sum position.
+Both concordances used here, {name}`TauCeti.SmoothEmbedding.Concordance.boost` and
+{name}`TauCeti.SmoothCircleEmbedding.boostConcordance`, are defined in
+{module}`TauCeti.KnotTheory.ConnectedSum.Position`, next to the boosted knot, together with the
+boosting of a concordance into connected-sum position.
 
 ## Main results
 
-* `TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.boostConcordance`:
-  for `a ≥ 0`, the concordance from a knot in connected-sum position to its boost is in
+* {forward}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.boostConcordance`:
+  for $`a \ge 0`, the concordance from a knot in connected-sum position to its boost is in
   connected-sum position.
-* `TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition`: two knots in
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition`: two knots in
   connected-sum position joined by a concordance standard near that arc are joined by a
   concordance in connected-sum position.
-* `TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition_of_mfderiv_eq`: the
-  same for a concordance which is standard only to first order along the arc, after straightening
-  it near the arc (`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`).
-* `TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left_of_eventually_apply_eq`,
-  `TauCeti.SmoothCircleEmbedding.concordant_connectedSum_right_of_eventually_apply_eq`: varying one
-  summand of a connected sum through such a concordance gives concordant connected sums.
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_concordance_isConnectedSumPosition_of_mfderiv_eq`:
+  the same for a concordance which is standard only to first order along the arc, after
+  straightening it near the arc
+  ({name}`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`).
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left_of_eventually_apply_eq`,
+  {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_right_of_eventually_apply_eq`:
+  varying one summand of a connected sum through such a concordance gives concordant connected sums.
 
 ## References
 
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the concordance group, whose operation is the connected sum).
-* J. G. Ratcliffe, *Foundations of Hyperbolic Manifolds*, Graduate Texts in Mathematics 149,
+* J. G. Ratcliffe, _Foundations of Hyperbolic Manifolds_, Graduate Texts in Mathematics 149,
   3rd ed., Springer (2019), Section 4.5 (Möbius transformations of the sphere).
 -/
 
@@ -107,10 +114,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 namespace SmoothCircleEmbedding
 
-/-- **The boost concordance of a knot in connected-sum position is in connected-sum position**, for
-a nonnegative rapidity. Boosting the parameters toward `-i` keeps the closed lower half of the
+/-- *The boost concordance of a knot in connected-sum position is in connected-sum position*, for
+a nonnegative rapidity. Boosting the parameters toward $`-i` keeps the closed lower half of the
 circle, where the knot is the great circle and the two boosts cancel; and boosting the sphere
-toward `ι i` keeps the open upper hemisphere. -/
+toward $`\iota i` keeps the open upper hemisphere. -/
 theorem IsConnectedSumPosition.boostConcordance
     {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} (hK : IsConnectedSumPosition ι K)
     {a : ℝ} (ha : 0 ≤ a) :
@@ -157,11 +164,11 @@ variable {K K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
 /-! ### Concordances in connected-sum position -/
 
-/-- **Concordances in connected-sum position from concordances standard near an arc.** Two knots
-in connected-sum position for `ι`, joined by a concordance which is the standard strip
-`(z, t) ↦ (ι z, t)` for all times and all parameters `z` near the bottom point `-i` of the circle,
-are joined by a concordance in connected-sum position: boost both knots, through their boost
-concordances, and the concordance between them. -/
+/-- *Concordances in connected-sum position from concordances standard near an arc.* Two knots in
+connected-sum position for {lean}`ι`, joined by a concordance which is the standard strip
+$`(z, t) \mapsto (\iota z, t)` for all times and all parameters $`z` near the bottom point $`-i` of
+the circle, are joined by a concordance in connected-sum position: boost both knots, through their
+boost concordances, and the concordance between them. -/
 theorem exists_concordance_isConnectedSumPosition (hK : IsConnectedSumPosition ι K)
     (hK' : IsConnectedSumPosition ι K') {F : Concordance K K'} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I)
@@ -174,10 +181,10 @@ theorem exists_concordance_isConnectedSumPosition (hK : IsConnectedSumPosition �
     (hK.boostConcordance ha).trans
       (hpos.trans (hK'.boostConcordance ha).symm)⟩
 
-/-- **Concordances in connected-sum position from concordances standard to first order along an
-arc.** Two knots in connected-sum position for `ι`, joined by a concordance which agrees with the
-standard strip `(z, t) ↦ (ι z, t)` to first order along the whole arc `{-i} × ℝ`, are joined by a
-concordance in connected-sum position. -/
+/-- *Concordances in connected-sum position from concordances standard to first order along an arc.*
+Two knots in connected-sum position for {lean}`ι`, joined by a concordance which agrees with the
+standard strip $`(z, t) \mapsto (\iota z, t)` to first order along the whole arc
+$`\{-i\} \times \mathbb{R}`, are joined by a concordance in connected-sum position. -/
 theorem exists_concordance_isConnectedSumPosition_of_mfderiv_eq (hK : IsConnectedSumPosition ι K)
     (hK' : IsConnectedSumPosition ι K') {F : Concordance K K'} {z₀ : Circle}
     (hz₀ : (z₀ : ℂ) = -Complex.I) (h₀ : ∀ t, F (z₀, t) = (greatCircle (n := n) ι z₀, t))
@@ -191,7 +198,7 @@ theorem exists_concordance_isConnectedSumPosition_of_mfderiv_eq (hK : IsConnecte
   exact exists_concordance_isConnectedSumPosition hK hK' hz₀ hG
 
 /-- Varying the first summand of a connected sum through a concordance which is the standard strip
-near the arc `{-i} × ℝ` gives concordant connected sums. -/
+near the arc $`\{-i\} \times \mathbb{R}` gives concordant connected sums. -/
 theorem concordant_connectedSum_left_of_eventually_apply_eq {L : SmoothCircleEmbedding (𝓡 n)
     (sphere (0 : E) 1)} (hK : IsConnectedSumPosition ι K) (hK' : IsConnectedSumPosition ι K')
     (hL : IsConnectedSumPosition ι L) {F : Concordance K K'} {z₀ : Circle}
@@ -202,7 +209,7 @@ theorem concordant_connectedSum_left_of_eventually_apply_eq {L : SmoothCircleEmb
     concordant_connectedSum_left hG hL
 
 /-- Varying the second summand of a connected sum through a concordance which is the standard
-strip near the arc `{-i} × ℝ` gives concordant connected sums. -/
+strip near the arc $`\{-i\} \times \mathbb{R}` gives concordant connected sums. -/
 theorem concordant_connectedSum_right_of_eventually_apply_eq {L : SmoothCircleEmbedding (𝓡 n)
     (sphere (0 : E) 1)} (hL : IsConnectedSumPosition ι L) (hK : IsConnectedSumPosition ι K)
     (hK' : IsConnectedSumPosition ι K') {F : Concordance K K'} {z₀ : Circle}

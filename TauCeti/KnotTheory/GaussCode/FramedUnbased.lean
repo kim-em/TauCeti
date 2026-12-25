@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.GaussCode.Unbased
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed unbased Gauss codes
 
-A framed unbased Gauss code forgets the traversal basepoint while retaining the integer framing.
-The underlying oriented code is already quotiented by cyclic rotation, while its Seifert-relative
+A framed unbased Gauss code forgets the traversal basepoint while retaining the integer framing. The
+underlying oriented code is already quotiented by cyclic rotation, while its Seifert-relative
 framing is an integer independent of the traversal basepoint. This is the framed refinement of
-`OrientedGaussCode`, following the framing convention of Gompf and Stipsicz,
-*4-Manifolds and Kirby Calculus*, Section 4.5.
+{forward_lean (ns := TauCeti.FramedOrientedGaussCode)}`OrientedGaussCode`, following the framing
+convention of Gompf and Stipsicz, _4-Manifolds and Kirby Calculus_, Section 4.5.
 -/
 
 public section

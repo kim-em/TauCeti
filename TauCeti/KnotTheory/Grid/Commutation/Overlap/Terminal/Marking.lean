@@ -7,50 +7,55 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Right
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The promoted pentagons of a common-terminal-side overlap carry no new marking
 
-Let `D` be a two-step domain of a column commutation made of a rectangle followed by a pentagon,
-and let the two share their terminal side: the common-terminal-side overlap. The pentagon's
-terminal side is the replaced grid line, so the rectangle ends on that line too, and the two
-domains are stacked, the pentagon below the rectangle.
-`TauCeti.KnotTheory.Grid.Commutation.Overlap.Right` recuts the L-shaped union the other way and
-promotes to a pentagon whichever new rectangle inherits the replaced grid line, so that the two
+Let $`D` be a two-step domain of a column commutation made of a rectangle followed by a pentagon,
+and let the two share their terminal side: the common-terminal-side overlap. The pentagon's terminal
+side is the replaced grid line, so the rectangle ends on that line too, and the two domains are
+stacked, the pentagon below the rectangle.
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Right` recuts the L-shaped union the other way
+and promotes to a pentagon whichever new rectangle inherits the replaced grid line, so that the two
 contributions of the chain-map equation can be paired.
 
-Pairing also needs the promoted pentagon to be a pentagon of the same kind as the original one,
-that is to carry no `X`-marking. The covered-square repartition proved in `Overlap/Right.lean`
-concerns the two *underlying rectangles*, and a pentagon covers only part of its underlying
-rectangle: in the two columns next to the replaced grid line its turn row cuts the covered arc.
-The pentagon-level statement is therefore its own, and it does follow from the geometry: the
-promoted pentagon spans the rows of the original pentagon together with those of the original
-rectangle, and its column arc is contained in both of theirs, so the general containment
-`GridPentagonBetween.coveredSquares_subset_union_of_stacked` applies and an `X`-marking avoided
-by both original domains is avoided by it.
+Pairing also needs the promoted pentagon to be a pentagon of the same kind as the original one, that
+is to carry no $`X`-marking. The covered-square repartition proved in
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Right` concerns the two _underlying
+rectangles_, and a pentagon covers only part of its underlying rectangle: in the two columns next to
+the replaced grid line its turn row cuts the covered arc. The pentagon-level statement is therefore
+its own, and it does follow from the geometry: the promoted pentagon spans the rows of the original
+pentagon together with those of the original rectangle, and its column arc is contained in both of
+theirs, so the general containment
+{name (full := TauCeti.GridPentagonBetween.coveredSquares_subset_union_of_stacked)}`GridPentagonBetween.coveredSquares_subset_union_of_stacked`
+applies and an $`X`-marking avoided by both original domains is avoided by it.
 
 Which of the two new rectangles inherits the replaced grid line is read off the column geometry.
 If the first one does, the original pentagon's initial side lies strictly inside the original
 rectangle's column arc and the promoted pentagon has that initial side; if the second one does,
 the original rectangle's initial side lies strictly inside the original pentagon's column arc and
-the promoted pentagon has *that* initial side. Either way the promoted pentagon starts at the
+the promoted pentagon has _that_ initial side. Either way the promoted pentagon starts at the
 later of the two initial sides, hence inside both column arcs.
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.coveredSquares_pentagon_subset_recutRightEqRightFirst`
-  and `...Second`: the squares covered by the promoted pentagon are covered by the original
-  pentagon or by the original rectangle.
-* `TauCeti.GridRectanglePentagonDecomposition.
-  disjoint_coveredSquares_XSet_pentagon_recutRightEqRightFirst` and `...Second`: the promoted
-  pentagon carries no `X`-marking when neither of the two original domains does.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.coveredSquares_pentagon_subset_recutRightEqRightFirst`
+  and {name}`TauCeti.GridRectanglePentagonDecomposition`: the squares covered by the promoted
+  pentagon are covered by the original pentagon or by the original rectangle.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.disjoint_coveredSquares_XSet_pentagon_recutRightEqRightFirst`
+  and
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.disjoint_coveredSquares_XSet_pentagon_recutRightEqRightSecond`:
+  the promoted pentagon carries no $`X`-marking when neither of the two original domains does.
 
 ## References
 
 The pairing of the two contributions in the chain-map equation of a column commutation is that of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1. The recut hexagon is
-cut the other way, and the pentagon of the new pairing must be one of the empty pentagons carrying
-no `X`-marking that the pentagon map of `TauCeti.KnotTheory.Grid.Commutation.Pentagon` counts.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1. The recut hexagon is cut
+the other way, and the pentagon of the new pairing must be one of the empty pentagons carrying no
+$`X`-marking that the pentagon map of {module}`TauCeti.KnotTheory.Grid.Commutation.Pentagon` counts.
 -/
 
 public section
@@ -110,7 +115,7 @@ theorem coveredSquares_pentagon_subset_recutRightEqRightFirst
       GridRectangleBetween.toGridRectangle_left, GridRectangleBetween.toGridRectangle_right, ← hb]
     exact Grid.cIco_subset_of_mem_cIoo hcol
 
-/-- The promoted pentagon of the common-terminal-side overlap recut carries no `X`-marking, in
+/-- The promoted pentagon of the common-terminal-side overlap recut carries no $`X`-marking, in
 the branch where the first new rectangle inherits the replaced grid line, as soon as neither the
 original pentagon nor the original rectangle does. -/
 theorem disjoint_coveredSquares_XSet_pentagon_recutRightEqRightFirst
@@ -164,7 +169,7 @@ theorem coveredSquares_pentagon_subset_recutRightEqRightSecond
   · rw [D.recutRightEqRightSecond_pentagon_left hcommon hone hrectangle hpentagon hsecond, hEleft,
       GridRectangleBetween.toGridRectangle_left, GridRectangleBetween.toGridRectangle_right, ← hb]
 
-/-- The promoted pentagon of the common-terminal-side overlap recut carries no `X`-marking, in
+/-- The promoted pentagon of the common-terminal-side overlap recut carries no $`X`-marking, in
 the branch where the second new rectangle inherits the replaced grid line, as soon as neither the
 original pentagon nor the original rectangle does. -/
 theorem disjoint_coveredSquares_XSet_pentagon_recutRightEqRightSecond

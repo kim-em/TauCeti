@@ -7,18 +7,22 @@ module
 
 public import Mathlib.InformationTheory.Hamming
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measurable structure of Hamming space
 
-Mathlib's Hamming space `Hamming β` carries the discrete topology, induced by the Hamming
-distance. This file gives it the matching discrete σ-algebra, in which every set is measurable.
-With it, Hamming space is a Borel space (`DiscreteMeasurableSpace.toBorelSpace`), and a standard
-Borel space when it is countable, so measures on words can be compared with the Wasserstein
-distances of the Hamming metric. This is the setting of path coupling for chains that change
-one coordinate of a word at a time, such as Glauber dynamics. When the words themselves form a
-countable space with measurable singletons, `MeasurableEquiv.toHamming` identifies them with
-Hamming space as measurable spaces, so a chain on words can be transported to Hamming space.
+Mathlib's Hamming space {forward_lean}`Hamming β` carries the discrete topology, induced by the
+Hamming distance. This file gives it the matching discrete σ-algebra, in which every set is
+measurable. With it, Hamming space is a Borel space
+({name (scope := "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic")}`DiscreteMeasurableSpace.toBorelSpace`),
+and a standard Borel space when it is countable, so measures on words can be compared with the
+Wasserstein distances of the Hamming metric. This is the setting of path coupling for chains that
+change one coordinate of a word at a time, such as Glauber dynamics. When the words themselves form
+a countable space with measurable singletons, {forward}`MeasurableEquiv.toHamming` identifies them
+with Hamming space as measurable spaces, so a chain on words can be transported to Hamming space.
 -/
 
 public section

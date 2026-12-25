@@ -13,41 +13,48 @@ import Mathlib.Probability.Kernel.Composition.RadonNikodym
 import TauCeti.InformationTheory.KullbackLeibler.DataProcessing
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Data processing for the Hellinger integral
 
-For finite measures `P` and `Q` and a map `g` that is almost everywhere measurable for `P`
-and `Q`, the Hellinger integral of order `α`
-does not increase under `g` when `α ≥ 1` or `α ≤ 0`, and does not decrease when `0 ≤ α ≤ 1`.
-For a Markov kernel `κ`, the joint laws `P ⊗ₘ κ` and `Q ⊗ₘ κ` have the Hellinger integral of
-`P` and `Q`.
+For finite measures $`P` and $`Q` and a map $`g` that is almost everywhere measurable for $`P` and
+$`Q`, the Hellinger integral of order $`\alpha` does not increase under $`g` when $`\alpha \ge 1` or
+$`\alpha \le 0`, and does not decrease when $`0 \le \alpha \le 1`. For a Markov kernel $`\kappa`,
+the joint laws $`P \otimes_m \kappa` and $`Q \otimes_m \kappa` have the Hellinger integral of $`P`
+and $`Q`.
 
-For `α > 1` and `P ≪ Q`, the Hellinger integral is `∫⁻ (dP/dQ)^α dQ`. If this integral is
-infinite, the inequality is trivial. If it is finite, `(dP/dQ)^α` is `Q`-integrable, the
-Hellinger integral is the real integral `∫ (dP/dQ)^α dQ`
-(`TauCeti.hellingerIntegral_eq_ofReal_integral`), and Jensen's inequality for the convex function
-`t ↦ t^α` (`ConvexOn.integral_comp_rnDeriv_map_le`) gives the inequality.
-For `0 ≤ α < 1`, the Hellinger integral only sees the part `Q.withDensity (dP/dQ)` of `P` that
-is absolutely continuous with respect to `Q`. Jensen's inequality for the convex function `t ↦ -t^α`
-applies to that part, and the Hellinger integral is monotone in the first measure
-(`TauCeti.hellingerIntegral_mono_left`). Orders `α ≤ 0` reduce to the order `1 - α ≥ 1` by
-skew symmetry.
+For $`\alpha > 1` and $`P \ll Q`, the Hellinger integral is $`\int^{-} (dP/dQ)^{\alpha} \, dQ`. If
+this integral is infinite, the inequality is trivial. If it is finite, $`(dP/dQ)^{\alpha}` is
+$`Q`-integrable, the Hellinger integral is the real integral $`\int (dP/dQ)^{\alpha} \, dQ`
+({name}`TauCeti.hellingerIntegral_eq_ofReal_integral`), and Jensen's inequality for the convex
+function $`t \mapsto t^{\alpha}` ({name}`ConvexOn.integral_comp_rnDeriv_map_le`) gives the
+inequality. For $`0 \le \alpha < 1`, the Hellinger integral only sees the part $`(dP/dQ) \cdot Q` of
+$`P` that is absolutely continuous with respect to $`Q`. Jensen's inequality for the convex function
+$`t \mapsto -t^{\alpha}` applies to that part, and the Hellinger integral is monotone in the first
+measure ({name}`TauCeti.hellingerIntegral_mono_left`). Orders $`\alpha \le 0` reduce to the order
+$`1 - \alpha \ge 1` by skew symmetry.
 
 ## Main statements
 
-* `TauCeti.hellingerIntegral_one_map`: the Hellinger integral of order `1` does not change under
-  a map.
-* `TauCeti.hellingerIntegral_map_le`: `H_α(P.map g, Q.map g) ≤ H_α(P, Q)` for `1 ≤ α`.
-* `TauCeti.hellingerIntegral_map_le_of_nonpos`: the same for `α ≤ 0`.
-* `TauCeti.hellingerIntegral_le_hellingerIntegral_map`: `H_α(P, Q) ≤ H_α(P.map g, Q.map g)` for
-  `0 ≤ α ≤ 1`.
-* `TauCeti.hellingerIntegral_compProd_left`: `H_α(P ⊗ₘ κ, Q ⊗ₘ κ) = H_α(P, Q)` for a Markov
-  kernel `κ`.
+* {forward}`TauCeti.hellingerIntegral_one_map`: the Hellinger integral of order $`1` does not change
+  under a map.
+* {forward}`TauCeti.hellingerIntegral_map_le`:
+  $`H_{\alpha}(\operatorname{map}(g, P), \operatorname{map}(g, Q)) \le H_{\alpha}(P, Q)` for
+  $`1 \le \alpha`.
+* {forward}`TauCeti.hellingerIntegral_map_le_of_nonpos`: the same for $`\alpha \le 0`.
+* {forward}`TauCeti.hellingerIntegral_le_hellingerIntegral_map`:
+  $`H_{\alpha}(P, Q) \le H_{\alpha}(\operatorname{map}(g, P), \operatorname{map}(g, Q))` for
+  $`0 \le \alpha \le 1`.
+* {forward}`TauCeti.hellingerIntegral_compProd_left`:
+  $`H_{\alpha}(P \otimes_m \kappa, Q \otimes_m \kappa) = H_{\alpha}(P, Q)` for a Markov kernel
+  $`\kappa`.
 
 ## References
 
-* Tim van Erven and Peter Harremoës, *Rényi divergence and Kullback-Leibler divergence*,
+* Tim van Erven and Peter Harremoës, _Rényi divergence and Kullback-Leibler divergence_,
   arXiv:1206.2459, version 2 (2014), published in IEEE Transactions on Information Theory 60
   (2014): Theorem 1, p. 4, and Example 2, p. 5 (data processing for the Rényi divergence).
 -/
@@ -61,9 +68,10 @@ namespace TauCeti
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {α : ℝ}
 
-/-- For finite measures `P` and `Q` and a Markov kernel `κ`, the joint laws `P ⊗ₘ κ` and
-`Q ⊗ₘ κ` have the Hellinger integral of `P` and `Q`: the density of `P ⊗ₘ κ` with respect to
-`(P + Q) ⊗ₘ κ` is the density of `P` with respect to `P + Q`, composed with `Prod.fst`. -/
+/-- For finite measures {lean}`P` and {lean}`Q` and a Markov kernel {lean}`κ`, the joint laws
+{lean}`P ⊗ₘ κ` and {lean}`Q ⊗ₘ κ` have the Hellinger integral of {lean}`P` and {lean}`Q`: the
+density of {lean}`P ⊗ₘ κ` with respect to {lean}`(P + Q) ⊗ₘ κ` is the density of {lean}`P` with
+respect to $`P + Q`, composed with {name}`Prod.fst`. -/
 @[simp]
 theorem hellingerIntegral_compProd_left (α : ℝ) (P Q : Measure X) [IsFiniteMeasure P]
     [IsFiniteMeasure Q] (κ : Kernel X Y) [IsMarkovKernel κ] :
@@ -82,16 +90,17 @@ theorem hellingerIntegral_compProd_left (α : ℝ) (P Q : Measure X) [IsFiniteMe
 
 variable {P Q : Measure X} [IsFiniteMeasure P] [IsFiniteMeasure Q] {g : X → Y}
 
-/-- At order `1`, the Hellinger integral of finite measures does not change under a map that is
-almost everywhere measurable for `P`: both sides are the total mass of `P`. -/
+/-- At order $`1`, the Hellinger integral of finite measures does not change under a map that is
+almost everywhere measurable for {lean}`P`: both sides are the total mass of {lean}`P`. -/
 theorem hellingerIntegral_one_map (hgP : AEMeasurable g P) :
     hellingerIntegral 1 (P.map g) (Q.map g) = hellingerIntegral 1 P Q := by
   rw [hellingerIntegral_one, hellingerIntegral_one,
     Measure.map_apply_of_aemeasurable hgP MeasurableSet.univ, preimage_univ]
 
-/-- **Data processing** for the Hellinger integral of order `α ≥ 1`: a map that is almost
-everywhere measurable for `P` and `Q` does not increase it, `H_α(P.map g, Q.map g) ≤ H_α(P, Q)`
-for finite measures `P` and `Q`. -/
+/-- *Data processing* for the Hellinger integral of order $`\alpha \ge 1`: a map that is almost
+everywhere measurable for {lean}`P` and {lean}`Q` does not increase it,
+$`H_{\alpha}(\operatorname{map}(g, P), \operatorname{map}(g, Q)) \le H_{\alpha}(P, Q)` for finite
+measures {lean}`P` and {lean}`Q`. -/
 theorem hellingerIntegral_map_le (hα : 1 ≤ α) (hgP : AEMeasurable g P) (hgQ : AEMeasurable g Q) :
     hellingerIntegral α (P.map g) (Q.map g) ≤ hellingerIntegral α P Q := by
   rcases hα.eq_or_lt with rfl | hα
@@ -118,17 +127,18 @@ theorem hellingerIntegral_map_le (hα : 1 ≤ α) (hgP : AEMeasurable g P) (hgQ 
     (ConvexOn.integral_comp_rnDeriv_map_le hcvx hPQ hg hcont.stronglyMeasurable
       hcont.continuousWithinAt hint)
 
-/-- **Data processing** for the Hellinger integral of order `α ≤ 0`: a map that is almost
-everywhere measurable for `P` and `Q` does not increase it, `H_α(P.map g, Q.map g) ≤ H_α(P, Q)`
-for finite measures `P` and `Q`. -/
+/-- *Data processing* for the Hellinger integral of order $`\alpha \le 0`: a map that is almost
+everywhere measurable for {lean}`P` and {lean}`Q` does not increase it,
+$`H_{\alpha}(\operatorname{map}(g, P), \operatorname{map}(g, Q)) \le H_{\alpha}(P, Q)` for finite
+measures {lean}`P` and {lean}`Q`. -/
 theorem hellingerIntegral_map_le_of_nonpos (hα : α ≤ 0) (hgP : AEMeasurable g P)
     (hgQ : AEMeasurable g Q) :
     hellingerIntegral α (P.map g) (Q.map g) ≤ hellingerIntegral α P Q := by
   have h := hellingerIntegral_map_le (α := 1 - α) (by linarith) hgQ hgP
   rwa [hellingerIntegral_one_sub, hellingerIntegral_one_sub] at h
 
-/-- The case `P ≪ Q` of `hellingerIntegral_le_hellingerIntegral_map`, for `0 ≤ α < 1`: Jensen's
-inequality for the convex function `t ↦ -t^α`. -/
+/-- The case $`P \ll Q` of {forward}`hellingerIntegral_le_hellingerIntegral_map`, for
+$`0 \le \alpha < 1`: Jensen's inequality for the convex function $`t \mapsto -t^{\alpha}`. -/
 private lemma hellingerIntegral_le_hellingerIntegral_map_of_absolutelyContinuous (hα0 : 0 ≤ α)
     (hα1 : α < 1) (hPQ : P ≪ Q) (hg : Measurable g) :
     hellingerIntegral α P Q ≤ hellingerIntegral α (P.map g) (Q.map g) := by
@@ -144,9 +154,10 @@ private lemma hellingerIntegral_le_hellingerIntegral_map_of_absolutelyContinuous
     hellingerIntegral_eq_ofReal_integral hα0 (.inl hα1) hint']
   exact ENNReal.ofReal_le_ofReal hJ
 
-/-- **Data processing** for the Hellinger integral of order `0 ≤ α ≤ 1`: a map that is almost
-everywhere measurable for `P` and `Q` does not decrease it,
-`H_α(P, Q) ≤ H_α(P.map g, Q.map g)` for finite measures `P` and `Q`. -/
+/-- *Data processing* for the Hellinger integral of order $`0 \le \alpha \le 1`: a map that is
+almost everywhere measurable for {lean}`P` and {lean}`Q` does not decrease it,
+$`H_{\alpha}(P, Q) \le H_{\alpha}(\operatorname{map}(g, P), \operatorname{map}(g, Q))` for finite
+measures {lean}`P` and {lean}`Q`. -/
 theorem hellingerIntegral_le_hellingerIntegral_map (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (hgP : AEMeasurable g P) (hgQ : AEMeasurable g Q) :
     hellingerIntegral α P Q ≤ hellingerIntegral α (P.map g) (Q.map g) := by

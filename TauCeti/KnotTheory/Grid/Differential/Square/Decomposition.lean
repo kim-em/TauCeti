@@ -8,14 +8,18 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.Square.Support
 public import TauCeti.KnotTheory.Grid.Rectangle.Swap
 public import TauCeti.KnotTheory.Grid.TwoStepDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-step rectangle decompositions
 
-A two-step term in the square of the grid differential consists of a rectangle from `x` to an
-intermediate grid state and a second rectangle from that state to `z`. This file packages such a
-factorization as `GridRectangleDecomposition`, the shared object on which the disjoint,
-overlapping and annular cases of the square-zero argument all operate.
+A two-step term in the square of the grid differential consists of a rectangle from $`x` to an
+intermediate grid state and a second rectangle from that state to $`z`. This file packages such a
+factorization as {forward (full := TauCeti.GridRectangleDecomposition)}`GridRectangleDecomposition`,
+the shared object on which the disjoint, overlapping and annular cases of the square-zero argument
+all operate.
 
 Such a factorization is determined by the ordered side columns of its first rectangle and the
 initial side column of its second rectangle: the intermediate state is the source with the first
@@ -24,29 +28,31 @@ initial side column.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleDecomposition`: two composable oriented grid rectangles, the two-step
-  decomposition `TauCeti.GridTwoStepDecomposition` with both steps rectangles.
+* {forward}`TauCeti.GridRectangleDecomposition`: two composable oriented grid rectangles, the
+  two-step decomposition {name}`TauCeti.GridTwoStepDecomposition` with both steps rectangles.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.ext`: a decomposition is determined by the ordered side
-  columns of its first rectangle and the initial side column of its second rectangle.
-* `TauCeti.GridRectangleDecomposition.sides_injective`: the ordered quadruple of side columns
-  determines the decomposition, a corollary of `ext`.
-* `TauCeti.GridRectangleDecomposition.target_apply_of_notMem_sideColumns`: away from the four
-  side columns the target of a decomposition agrees with its source.
-* `TauCeti.GridRectangleDecomposition.transpose` and `transposeEquiv`: diagonal reflection of
-  both constituent rectangles gives an involutive equivalence between decompositions of the
-  original and transposed endpoint states.
-* `TauCeti.GridRectangleDecomposition.target_mem_twoStepColumnSwapNeighbors`: the target of a
-  decomposition is reached from its source by two nontrivial column transpositions.
-* `TauCeti.GridRectangleDecomposition.sides_of_middle_eq_swapRows`: when the intermediate state
-  swaps two rows of the source, the side columns of both rectangles are read off from the rows of
-  their corners.
+* {forward}`TauCeti.GridRectangleDecomposition.ext`: a decomposition is determined by the ordered
+  side columns of its first rectangle and the initial side column of its second rectangle.
+* {forward}`TauCeti.GridRectangleDecomposition.sides_injective`: the ordered quadruple of side
+  columns determines the decomposition, a corollary of
+  {forward (full := TauCeti.GridRectangleDecomposition.ext)}`ext`.
+* {forward}`TauCeti.GridRectangleDecomposition.target_apply_of_notMem_sideColumns`: away from the
+  four side columns the target of a decomposition agrees with its source.
+* {forward}`TauCeti.GridRectangleDecomposition.transpose` and
+  {forward (full := TauCeti.GridRectangleDecomposition.transposeEquiv)}`transposeEquiv`: diagonal
+  reflection of both constituent rectangles gives an involutive equivalence between decompositions
+  of the original and transposed endpoint states.
+* {forward}`TauCeti.GridRectangleDecomposition.target_mem_twoStepColumnSwapNeighbors`: the target of
+  a decomposition is reached from its source by two nontrivial column transpositions.
+* {forward}`TauCeti.GridRectangleDecomposition.sides_of_middle_eq_swapRows`: when the intermediate
+  state swaps two rows of the source, the side columns of both rectangles are read off from the rows
+  of their corners.
 
 ## References
 
-The decomposition pairing follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The decomposition pairing follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 
@@ -54,8 +60,8 @@ public section
 
 namespace TauCeti
 
-/-- A decomposition of a two-step rectangle domain from `x` to `z` through an intermediate grid
-state. -/
+/-- A decomposition of a two-step rectangle domain from {lean}`x` to {lean}`z` through an
+intermediate grid state. -/
 abbrev GridRectangleDecomposition {n : ℕ} (x z : GridState n) :=
   GridTwoStepDecomposition GridRectangleBetween GridRectangleBetween x z
 

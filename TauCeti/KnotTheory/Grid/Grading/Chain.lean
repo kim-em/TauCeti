@@ -10,44 +10,48 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import TauCeti.KnotTheory.Grid.Chain.Basic
 public import TauCeti.KnotTheory.Grid.Grading.Parity
 public import TauCeti.KnotTheory.Grid.StateCardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigraded grid chain module
 
-This file turns the integer `O`-Maslov and Alexander gradings of a grid diagram with odd component
-count into a direct-sum decomposition of the grid chain module. The summand in bidegree `(m, a)` is
-the direct sum of one copy of the coefficient ring for each state with `O`-Maslov grading `m` and
-Alexander grading `a`.
+This file turns the integer $`O`-Maslov and Alexander gradings of a grid diagram with odd component
+count into a direct-sum decomposition of the grid chain module. The summand in bidegree $`(m, a)` is
+the direct sum of one copy of the coefficient ring for each state with $`O`-Maslov grading $`m` and
+Alexander grading $`a`.
 
 The decomposition groups the standard basis through Mathlib's linear direct-sum reindexing and
 sigma-currying equivalences; no second direct-sum or graded-module framework is introduced.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.BigradedChainPiece`: the homogeneous grid-chain module in one
-  bidegree.
-* `TauCeti.OddComponentGridDiagram.bigradedChainEquiv`: the grid chain module as the direct sum of
-  its homogeneous pieces.
-* `TauCeti.OddComponentGridDiagram.bigradedChainInclusion` and
-  `TauCeti.OddComponentGridDiagram.bigradedChainProjection`: inclusion and projection of a piece.
+* {forward}`TauCeti.OddComponentGridDiagram.BigradedChainPiece`: the homogeneous grid-chain module
+  in one bidegree.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedChainEquiv`: the grid chain module as the direct
+  sum of its homogeneous pieces.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedChainInclusion` and
+  {forward}`TauCeti.OddComponentGridDiagram.bigradedChainProjection`: inclusion and projection of a
+  piece.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.bigradedChainEquiv_single`: a state generator lies in its own
-  bidegree.
-* `TauCeti.OddComponentGridDiagram.finrank_bigradedChainPiece`: the rank of a homogeneous piece is
-  the number of states in that bidegree.
-* `TauCeti.OddComponentGridDiagram.sum_finrank_bigradedChainPiece`: the ranks of the occupied pieces
-  add to `n!`.
-* `TauCeti.OddComponentGridDiagram.map_bigradedChainInclusion_bigradedChainProjection`: a linear
-  map shifting the bidegree of every generator by `r` sends homogeneous parts of bidegree `g` to
-  homogeneous parts of bidegree `g + r`.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedChainEquiv_single`: a state generator lies in
+  its own bidegree.
+* {forward}`TauCeti.OddComponentGridDiagram.finrank_bigradedChainPiece`: the rank of a homogeneous
+  piece is the number of states in that bidegree.
+* {forward}`TauCeti.OddComponentGridDiagram.sum_finrank_bigradedChainPiece`: the ranks of the
+  occupied pieces add to $`n!`.
+* {forward}`TauCeti.OddComponentGridDiagram.map_bigradedChainInclusion_bigradedChainProjection`: a
+  linear map shifting the bidegree of every generator by $`r` sends homogeneous parts of bidegree
+  $`g` to homogeneous parts of bidegree $`g + r`.
 
 ## References
 
 The bigraded decomposition is the algebraic input for comparing the Alexander-graded Euler
 characteristic with the grid determinant. The grading conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 4.
+_Grid Homology for Knots and Links_, Chapter 4.
 -/
 
 public section
@@ -60,12 +64,12 @@ namespace OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- The homogeneous grid-chain module in bidegree `g`: one copy of `R` for each state of that
-bidegree. -/
+/-- The homogeneous grid-chain module in bidegree {lean}`g`: one copy of {lean}`R` for each state of
+that bidegree. -/
 abbrev BigradedChainPiece (R : Type*) [Semiring R] (g : ℤ × ℤ) :=
   ⨁ _ : {x : GridState n // G.bidegree x = g}, R
 
-/-- Regroup a direct sum indexed by `ι` into the fibres of a degree function `f`.
+/-- Regroup a direct sum indexed by {lean}`ι` into the fibres of a degree function {lean}`f`.
 
 This is the composite of Mathlib's linear reindexing and sigma-currying equivalences. -/
 private noncomputable def sigmaFiberLinearEquiv {R : Type*} [Semiring R]
@@ -89,15 +93,15 @@ private theorem sigmaFiberLinearEquiv_apply {R : Type*} [Semiring R]
   rw [DirectSum.sigmaLcurry_apply, DirectSum.lequivCongrLeft_apply,
     DirectSum.sigmaFiberAddEquiv_apply_apply, Equiv.symm_symm, Equiv.sigmaFiberEquiv_apply]
 
-/-- The grid chain module decomposed as the direct sum of its (`O`-Maslov, Alexander)-homogeneous
+/-- The grid chain module decomposed as the direct sum of its ($`O`-Maslov, Alexander)-homogeneous
 pieces. -/
 noncomputable def bigradedChainEquiv (R : Type*) [Semiring R] :
     GridChain R n ≃ₗ[R] ⨁ g : ℤ × ℤ, G.BigradedChainPiece R g :=
   (finsuppLEquivDirectSum R R (GridState n)).trans
     (sigmaFiberLinearEquiv G.bidegree)
 
-/-- In the bigraded decomposition, the coefficient at a state in degree `g` is its original grid
-chain coefficient. -/
+/-- In the bigraded decomposition, the coefficient at a state in degree {lean}`g` is its original
+grid chain coefficient. -/
 @[simp]
 theorem bigradedChainEquiv_apply_apply (R : Type*) [Semiring R]
     (c : GridChain R n) (g : ℤ × ℤ) (x : {x : GridState n // G.bidegree x = g}) :
@@ -197,7 +201,7 @@ theorem finrank_bigradedChainPiece_pos_iff (R : Type*) [Semiring R] [StrongRankC
   rw [G.finrank_bigradedChainPiece R g, Finset.card_pos, G.mem_bidegreeSupport_iff g]
   simp [Finset.filter_nonempty_iff]
 
-/-- The ranks of all occupied homogeneous pieces add to `n!`, the number of grid states. -/
+/-- The ranks of all occupied homogeneous pieces add to $`n!`, the number of grid states. -/
 theorem sum_finrank_bigradedChainPiece (R : Type*) [Semiring R] [StrongRankCondition R] :
     ∑ g ∈ G.bidegreeSupport, Module.finrank R (G.BigradedChainPiece R g) = n.factorial := by
   simp_rw [G.finrank_bigradedChainPiece R]
@@ -206,8 +210,8 @@ theorem sum_finrank_bigradedChainPiece (R : Type*) [Semiring R] [StrongRankCondi
 
 /-! ### Homogeneous parts of chains -/
 
-/-- The homogeneous part of bidegree `g` of a state generator is the generator itself when the
-state has bidegree `g`, and zero otherwise. -/
+/-- The homogeneous part of bidegree {lean}`g` of a state generator is the generator itself when the
+state has bidegree {lean}`g`, and zero otherwise. -/
 theorem bigradedChainInclusion_bigradedChainProjection_single (R : Type*) [Semiring R]
     (g : ℤ × ℤ) (x : GridState n) (a : R) :
     G.bigradedChainInclusion R g (G.bigradedChainProjection R g (Finsupp.single x a)) =
@@ -219,8 +223,8 @@ theorem bigradedChainInclusion_bigradedChainProjection_single (R : Type*) [Semir
   · by_cases hx : G.bidegree x = g <;> simp [hx, hxy]
 
 /-- A linear map of grid chain modules that moves the bidegree of every state generator along an
-injective map `φ` of bidegrees commutes with taking homogeneous parts: it sends the part of
-bidegree `g` of a chain to the part of bidegree `φ g` of the image. -/
+injective map {lean}`φ` of bidegrees commutes with taking homogeneous parts: it sends the part of
+bidegree {lean}`g` of a chain to the part of bidegree {lean}`φ g` of the image. -/
 theorem map_bigradedChainInclusion_bigradedChainProjection_of_injective {m : ℕ}
     (G' : OddComponentGridDiagram m) {R : Type*} [Semiring R]
     (f : GridChain R n →ₗ[R] GridChain R m) {φ : ℤ × ℤ → ℤ × ℤ} (hφ : Function.Injective φ)
@@ -248,9 +252,9 @@ theorem map_bigradedChainInclusion_bigradedChainProjection_of_injective {m : ℕ
     · simp [hx, hy]
   exact LinearMap.congr_fun key c
 
-/-- A linear map of grid chain modules that shifts the bidegree of every state generator by `r`
-commutes with taking homogeneous parts: it sends the part of bidegree `g` of a chain to the part
-of bidegree `g + r` of the image. -/
+/-- A linear map of grid chain modules that shifts the bidegree of every state generator by
+{lean}`r` commutes with taking homogeneous parts: it sends the part of bidegree {lean}`g` of a chain
+to the part of bidegree $`g + r` of the image. -/
 theorem map_bigradedChainInclusion_bigradedChainProjection {m : ℕ}
     (G' : OddComponentGridDiagram m) {R : Type*} [Semiring R]
     (f : GridChain R n →ₗ[R] GridChain R m) (r : ℤ × ℤ)

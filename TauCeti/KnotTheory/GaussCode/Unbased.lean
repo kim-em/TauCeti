@@ -8,6 +8,9 @@ module
 public import TauCeti.Logic.Equiv.Fin.Rotate
 public import TauCeti.KnotTheory.GaussCode.Basic
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbased oriented Gauss codes
@@ -16,11 +19,13 @@ A based oriented Gauss code records a linear traversal beginning immediately aft
 of the knot diagram. The underlying cyclic traversal has no preferred beginning. This file removes
 that artificial choice by quotienting based codes by cyclic rotation of their visit indices.
 
-The generator `BasedOrientedGaussCode.rotateBasepoint` moves the beginning forward by one visit.
-The quotient `OrientedGaussCode` therefore identifies precisely the integral powers of this
-rotation, while retaining the orientation, over/under data, crossing signs, and crossing labels.
-It is the Gauss-code presentation appropriate for comparison with an oriented PD-code, whose
-half-edge data likewise carries no base point.
+The generator
+{forward (full := TauCeti.BasedOrientedGaussCode.rotateBasepoint)}`BasedOrientedGaussCode.rotateBasepoint`
+moves the beginning forward by one visit. The quotient
+{forward (full := TauCeti.OrientedGaussCode)}`OrientedGaussCode` therefore identifies precisely the
+integral powers of this rotation, while retaining the orientation, over/under data, crossing signs,
+and crossing labels. It is the Gauss-code presentation appropriate for comparison with an oriented
+PD-code, whose half-edge data likewise carries no base point.
 
 As for the based presentation, no planarity condition is imposed: an unbased code is cyclic
 combinatorial crossing data, not by itself a claim that the code is realised by a planar diagram.
@@ -29,22 +34,24 @@ Mirroring, reversing orientation, relabelling crossings, and writhe all descend 
 Reversal conjugates forward basepoint rotation to backward rotation; this is why it remains
 well-defined even though it does not commute with the chosen generator.
 
-The cyclic-word convention follows W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate
+The cyclic-word convention follows W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate
 Texts in Mathematics 175, Chapter 1.
 
 ## Main definitions
 
-* `TauCeti.BasedOrientedGaussCode.rotateBasepoint`: cyclically rotate the traversal by one visit.
-* `TauCeti.OrientedGaussCode`: oriented Gauss codes with no chosen base point.
-* `TauCeti.BasedOrientedGaussCode.forgetBasepoint`: forget the chosen beginning of the traversal.
+* {forward}`TauCeti.BasedOrientedGaussCode.rotateBasepoint`: cyclically rotate the traversal by one
+  visit.
+* {forward}`TauCeti.OrientedGaussCode`: oriented Gauss codes with no chosen base point.
+* {forward}`TauCeti.BasedOrientedGaussCode.forgetBasepoint`: forget the chosen beginning of the
+  traversal.
 
 ## Main results
 
-* `TauCeti.BasedOrientedGaussCode.forgetBasepoint_eq_iff`: two based codes determine the same
-  unbased code exactly when one is an integral basepoint rotation of the other.
-* `TauCeti.OrientedGaussCode.mirror`, `TauCeti.OrientedGaussCode.reverse`, and
-  `TauCeti.OrientedGaussCode.relabel`: the structural operations on unbased codes.
-* `TauCeti.OrientedGaussCode.writhe`: writhe is independent of the base point.
+* {forward}`TauCeti.BasedOrientedGaussCode.forgetBasepoint_eq_iff`: two based codes determine the
+  same unbased code exactly when one is an integral basepoint rotation of the other.
+* {forward}`TauCeti.OrientedGaussCode.mirror`, {forward}`TauCeti.OrientedGaussCode.reverse`, and
+  {forward}`TauCeti.OrientedGaussCode.relabel`: the structural operations on unbased codes.
+* {forward}`TauCeti.OrientedGaussCode.writhe`: writhe is independent of the base point.
 -/
 
 public section
@@ -102,7 +109,8 @@ def rotateBasepoint (n : ℕ) : Equiv.Perm (BasedOrientedGaussCode n) where
     rw [reindexVisits_trans]
     simpa using D.reindexVisits_refl
 
-/-- After moving the base point forward, visit `i` contains the data formerly at the next visit. -/
+/-- After moving the base point forward, visit {lean}`i` contains the data formerly at the next
+visit. -/
 @[simp]
 theorem visit_rotateBasepoint (D : BasedOrientedGaussCode n) (i : Fin (2 * n)) :
     (rotateBasepoint n D).visit i = D.visit (finRotate (2 * n) i) := by
@@ -166,8 +174,8 @@ theorem writhe_rotateBasepoint_symm (D : BasedOrientedGaussCode n) :
     ((rotateBasepoint n).symm D).writhe = D.writhe := by
   simpa using (writhe_rotateBasepoint ((rotateBasepoint n).symm D)).symm
 
-/-- After moving the base point forward `k` times, visit `i` contains the data formerly at the
-visit `k` steps later. -/
+/-- After moving the base point forward {lean}`k` times, visit {lean}`i` contains the data formerly
+at the visit {lean}`k` steps later. -/
 @[simp]
 theorem visit_rotateBasepoint_pow (D : BasedOrientedGaussCode n) (k : ℕ) (i : Fin (2 * n)) :
     ((rotateBasepoint n ^ k) D).visit i = D.visit ((finRotate (2 * n) ^ k) i) := by
@@ -176,7 +184,8 @@ theorem visit_rotateBasepoint_pow (D : BasedOrientedGaussCode n) (k : ℕ) (i : 
   | succ k ih => rw [pow_succ (rotateBasepoint n), Equiv.Perm.mul_apply, ih,
       visit_rotateBasepoint, pow_succ' (finRotate (2 * n)), Equiv.Perm.mul_apply]
 
-/-- Moving the base point forward `k` times shifts the over/under sequence by `k` visits. -/
+/-- Moving the base point forward {lean}`k` times shifts the over/under sequence by {lean}`k`
+visits. -/
 @[simp]
 theorem over_rotateBasepoint_pow (D : BasedOrientedGaussCode n) (k : ℕ) (i : Fin (2 * n)) :
     ((rotateBasepoint n ^ k) D).over i = D.over ((finRotate (2 * n) ^ k) i) := by
@@ -185,7 +194,7 @@ theorem over_rotateBasepoint_pow (D : BasedOrientedGaussCode n) (k : ℕ) (i : F
   | succ k ih => rw [pow_succ (rotateBasepoint n), Equiv.Perm.mul_apply, ih,
       over_rotateBasepoint, pow_succ' (finRotate (2 * n)), Equiv.Perm.mul_apply]
 
-/-- Moving the base point forward `k` times does not change crossing signs. -/
+/-- Moving the base point forward {lean}`k` times does not change crossing signs. -/
 @[simp]
 theorem sign_rotateBasepoint_pow (D : BasedOrientedGaussCode n) (k : ℕ) :
     ((rotateBasepoint n ^ k) D).sign = D.sign := by

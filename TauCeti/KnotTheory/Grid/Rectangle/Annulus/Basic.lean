@@ -6,57 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pair of rectangles returning to its source covers an annulus
 
 A term in the square of a grid differential is a pair of composable oriented rectangles. This
-file treats the *annular* case, in which the second rectangle returns to the source of the
-first: `R` runs from a grid state `x` to a grid state `y` and `S` runs from `y` back to `x`.
+file treats the _annular_ case, in which the second rectangle returns to the source of the
+first: $`R` runs from a grid state $`x` to a grid state $`y` and $`S` runs from $`y` back to $`x`.
 
-Such a pair is rigid. Both rectangles must use the same two side columns, because those columns
-are exactly the columns in which `x` and `y` differ. There are therefore only two shapes. If `S`
-starts on the same side column as `R`, then the two rectangles have the same columns and
-complementary rows, and together they cover every square in a full vertical band. If `S` starts
-on the other side column, then they have the same rows and complementary columns, and together
-they cover every square in a full horizontal band. Either way the union of the covered squares is
-a toroidal annulus, `GridRectangleBetween.coveredSquares_union_coveredSquares`.
+Such a pair is rigid. Both rectangles must use the same two side columns, because those columns are
+exactly the columns in which $`x` and $`y` differ. There are therefore only two shapes. If $`S`
+starts on the same side column as $`R`, then the two rectangles have the same columns and
+complementary rows, and together they cover every square in a full vertical band. If $`S` starts on
+the other side column, then they have the same rows and complementary columns, and together they
+cover every square in a full horizontal band. Either way the union of the covered squares is a
+toroidal annulus,
+{forward (full := TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares)}`GridRectangleBetween.coveredSquares_union_coveredSquares`.
 
 A grid state occupies one square in every column and one square in every row, so it meets every
 nonempty vertical band and every nonempty horizontal band
-(`GridState.not_disjoint_product_univ_pointSet` and `GridState.not_disjoint_univ_product_pointSet`
-of `Diagram/Basic.lean`). Consequently a grid state always meets the union of the squares covered
-by a returning pair
-(`GridRectangleBetween.not_disjoint_coveredSquares_or_not_disjoint_coveredSquares`).
+({name (full := TauCeti.GridState.not_disjoint_product_univ_pointSet)}`GridState.not_disjoint_product_univ_pointSet`
+and
+{name (full := TauCeti.GridState.not_disjoint_univ_product_pointSet)}`GridState.not_disjoint_univ_product_pointSet`
+of {module}`TauCeti.KnotTheory.Grid.Diagram.Basic`). Consequently a grid state always meets the
+union of the squares covered by a returning pair
+({forward (full := TauCeti.GridRectangleBetween.not_disjoint_coveredSquares_or_not_disjoint_coveredSquares)}`GridRectangleBetween.not_disjoint_coveredSquares_or_not_disjoint_coveredSquares`).
 
-The region a marking is tested against here is `GridRectangle.coveredSquares`: markings sit at the
-centres of their squares, the convention fixed in `Rectangle/Squares.lean` and used by the gradings
-and by the unblocked complex `GC⁻`. Applied to the `O`- or the `X`-markings of a grid diagram, both
-of which are grid states, the last lemma therefore says that a returning pair of rectangles can
-never consist of two rectangles disjoint from the markings' squares, so the annular terms vanish
-for any grid differential whose marking-free test is that disjointness — in particular for the
-`X`-test of the unblocked differential `∂⁻`. The marking-avoidance predicate
-`GridRectangle.AvoidsMarkings` tests that same region, `coveredSquares`, so the lemma serves
-`TauCeti.GridDiagram.fullyBlockedDifferential` unchanged.
+The region a marking is tested against here is
+{name (full := TauCeti.GridRectangle.coveredSquares)}`GridRectangle.coveredSquares`: markings sit at
+the centres of their squares, the convention fixed in
+{module}`TauCeti.KnotTheory.Grid.Rectangle.Squares` and used by the gradings and by the unblocked
+complex $`GC^-`. Applied to the $`O`- or the $`X`-markings of a grid diagram, both of which are grid
+states, the last lemma therefore says that a returning pair of rectangles can never consist of two
+rectangles disjoint from the markings' squares, so the annular terms vanish for any grid
+differential whose marking-free test is that disjointness — in particular for the $`X`-test of the
+unblocked differential $`\partial^-`. The marking-avoidance predicate
+{name (full := TauCeti.GridRectangle.AvoidsMarkings)}`GridRectangle.AvoidsMarkings` tests that same
+region, {name (full := TauCeti.GridRectangle.coveredSquares)}`coveredSquares`, so the lemma serves
+{name (scope := "TauCeti.KnotTheory.Grid.Chain.Basic")}`TauCeti.GridDiagram.fullyBlockedDifferential`
+unchanged.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.sideColumns_eq_sideColumns`: a returning pair of rectangles uses
-  the same two side columns.
-* `TauCeti.GridRectangleBetween.left_right_eq_cases`: the returning rectangle either has the
-  same ordered side columns or the reversed ones.
-* `TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares`: the squares covered by a
-  returning pair are a full vertical band or a full horizontal band.
-* `TauCeti.GridRectangleBetween.disjoint_coveredSquares`: the two rectangles of a returning pair
-  cover disjoint squares.
-* `TauCeti.GridRectangleBetween.not_disjoint_coveredSquares_or_not_disjoint_coveredSquares`: at
-  least one rectangle of a returning pair covers a square occupied by any given grid state.
+* {forward}`TauCeti.GridRectangleBetween.sideColumns_eq_sideColumns`: a returning pair of rectangles
+  uses the same two side columns.
+* {forward}`TauCeti.GridRectangleBetween.left_right_eq_cases`: the returning rectangle either has
+  the same ordered side columns or the reversed ones.
+* {forward}`TauCeti.GridRectangleBetween.coveredSquares_union_coveredSquares`: the squares covered
+  by a returning pair are a full vertical band or a full horizontal band.
+* {forward}`TauCeti.GridRectangleBetween.disjoint_coveredSquares`: the two rectangles of a returning
+  pair cover disjoint squares.
+* {forward}`TauCeti.GridRectangleBetween.not_disjoint_coveredSquares_or_not_disjoint_coveredSquares`:
+  at least one rectangle of a returning pair covers a square occupied by any given grid state.
 
 ## References
 
 This supplies the annular case split for the proof that the grid differential squares to zero, whose
 juxtaposition argument distinguishes disjoint, overlapping and annular pairs of empty rectangles.
-The annular case follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.6.
+The annular case follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.6.
 -/
 
 public section
@@ -67,9 +77,9 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n} (R : GridRectangleBetween x y) (S : GridRectangleBetween y x)
 
-/-- The initial side column of a returning rectangle is a side column of the outgoing one: away
-from the two side columns of `R` the states `x` and `y` agree, and there `S` could not exchange
-two distinct rows. -/
+/-- The initial side column of a returning rectangle is a side column of the outgoing one: away from
+the two side columns of {lean}`R` the states {lean}`x` and {lean}`y` agree, and there {lean}`S`
+could not exchange two distinct rows. -/
 private theorem left_eq_left_or_left_eq_right : S.left = R.left ∨ S.left = R.right := by
   by_cases hl : S.left = R.left
   · exact Or.inl hl
@@ -237,12 +247,13 @@ theorem not_disjoint_union_coveredSquares_pointSet (M : GridState n) :
 
 /-- At least one rectangle of a returning pair covers a square occupied by any given grid state.
 
-Applied to the `O`- or `X`-markings of a grid diagram, this is the vanishing of the annular terms
+Applied to the $`O`- or $`X`-markings of a grid diagram, this is the vanishing of the annular terms
 in the square of a grid differential that tests markings by disjointness from
-`GridRectangle.coveredSquares`, such as the unblocked differential `∂⁻`: two rectangles that return
-to their source can never both avoid the markings in that sense.
-`TauCeti.GridDiagram.fullyBlockedDifferential` is such a differential too: its
-`GridRectangle.AvoidsMarkings` predicate tests `coveredSquares`. -/
+{name}`GridRectangle.coveredSquares`, such as the unblocked differential $`\partial^-`: two
+rectangles that return to their source can never both avoid the markings in that sense.
+{name (scope := "TauCeti.KnotTheory.Grid.Chain.Basic")}`TauCeti.GridDiagram.fullyBlockedDifferential`
+is such a differential too: its {name}`GridRectangle.AvoidsMarkings` predicate tests
+{name (full := TauCeti.GridRectangle.coveredSquares)}`coveredSquares`. -/
 theorem not_disjoint_coveredSquares_or_not_disjoint_coveredSquares (M : GridState n) :
     ¬Disjoint R.toGridRectangle.coveredSquares M.pointSet ∨
       ¬Disjoint S.toGridRectangle.coveredSquares M.pointSet := by

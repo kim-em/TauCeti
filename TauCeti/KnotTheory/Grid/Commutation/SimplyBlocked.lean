@@ -8,27 +8,29 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Residual.Assembly
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.Basic
 
+set_option doc.verso true
+
 /-!
 # The simply blocked commutation chain map
 
-A column commutation carries the `O`-marking in column `i` to column `σ i`, where `σ` is the
-transposition of the commuted columns. Setting its variable to zero in the unblocked pentagon
+A column commutation carries the $`O`-marking in column $`i` to column $`\sigma i`, where $`\sigma`
+is the transposition of the commuted columns. Setting its variable to zero in the unblocked pentagon
 map gives a semilinear map between the polynomial modules on the surviving columns. Both
-terminal-side and initial-side pentagons contribute, and those covering the blocked marking
-have zero weight. The specialization identity specifies this map on every chain, and the
-unblocked chain-map identity descends through the surjective specialization.
+terminal-side and initial-side pentagons contribute, and those covering the blocked marking have
+zero weight. The specialization identity specifies this map on every chain, and the unblocked
+chain-map identity descends through the surjective specialization.
 
-The construction applies to one-variable specializations of arbitrary grid diagrams. For a
-knot grid, blocking one marking is the simply blocked theory `G-hat`; the induced map on `G-hat`
-is bijective by the hexagon homotopy identities
-(`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap_bijective`).
+The construction applies to one-variable specializations of arbitrary grid diagrams. For a knot
+grid, blocking one marking is the simply blocked theory $`\widehat{G}`; the induced map on
+$`\widehat{G}` is bijective by the hexagon homotopy identities
+({name (scope := "TauCeti.KnotTheory.Grid.Homology.Commutation.SimplyBlocked")}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap_bijective`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The map specializes the unblocked pentagon map in
-`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Basic`.
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Basic`.
 -/
 
 public section
@@ -43,8 +45,8 @@ variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
 local notation "σ" => Equiv.swap C.column (finRotate n C.column)
 local notation "S" => MvPolynomial {c : Fin n // c ≠ σ i} R
 
-/-- The pentagon map after blocking the `O`-marking in column `i`. Its scalar homomorphism
-renames the surviving variables by the column transposition. -/
+/-- The pentagon map after blocking the {name}`O`-marking in column {lean}`i`. Its scalar
+homomorphism renames the surviving variables by the column transposition. -/
 noncomputable def simplyBlockedCommutationMap :
     GridChainHat R n i →ₛₗ[((simplyBlockedRenameEquiv R σ i).toRingEquiv :
       MvPolynomial {c : Fin n // c ≠ i} R →+* S)] GridChainHat R n (σ i) :=

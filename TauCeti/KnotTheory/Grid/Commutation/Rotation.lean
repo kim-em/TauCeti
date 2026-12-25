@@ -8,31 +8,36 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Basic
 public import TauCeti.KnotTheory.Grid.Rotation
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotation and grid commutation arcs
 
-This file records how the row and column arcs used in grid commutation hypotheses transform
-under the half-turn rotation of a grid diagram. The commutation API in
-`TauCeti.KnotTheory.Grid.Commutation.Basic` defines the oriented vertical and horizontal arcs from
-the `O` marking to the `X` marking. Since `Fin.rev` reverses the cyclic order, rotating a diagram
-sends these arcs to the reversed images of the corresponding arcs in the marking-swapped diagram.
+This file records how the row and column arcs used in grid commutation hypotheses transform under
+the half-turn rotation of a grid diagram. The commutation API in
+{module}`TauCeti.KnotTheory.Grid.Commutation.Basic` defines the oriented vertical and horizontal
+arcs from the $`O` marking to the $`X` marking. Since {name}`Fin.rev` reverses the cyclic order,
+rotating a diagram sends these arcs to the reversed images of the corresponding arcs in the
+marking-swapped diagram.
 
 ## Main results
 
-* `TauCeti.GridDiagram.columnArc_rotate` and `TauCeti.GridDiagram.rowArc_rotate`: the oriented
-  commutation arcs of the rotated diagram are the `Fin.rev`-images of the opposite oriented arcs
-  of the original diagram.
-* `TauCeti.GridDiagram.mem_columnArc_rotate` and `TauCeti.GridDiagram.mem_rowArc_rotate`: pointwise
-  membership forms of those image formulas.
-* `TauCeti.GridDiagram.columnsNoninterleaving_rotate` and
-  `TauCeti.GridDiagram.rowsNoninterleaving_rotate`: the commutation hypotheses are transported by
-  half-turn rotation.
+* {forward}`TauCeti.GridDiagram.columnArc_rotate` and {forward}`TauCeti.GridDiagram.rowArc_rotate`:
+  the oriented commutation arcs of the rotated diagram are the {name}`Fin.rev`-images of the
+  opposite oriented arcs of the original diagram.
+* {forward}`TauCeti.GridDiagram.mem_columnArc_rotate` and
+  {forward}`TauCeti.GridDiagram.mem_rowArc_rotate`: pointwise membership forms of those image
+  formulas.
+* {forward}`TauCeti.GridDiagram.columnsNoninterleaving_rotate` and
+  {forward}`TauCeti.GridDiagram.rowsNoninterleaving_rotate`: the commutation hypotheses are
+  transported by half-turn rotation.
 
 ## References
 
 Commutation maps are built from the row and column marking arcs. The orientation convention follows
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -43,8 +48,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The column arc of the rotated diagram is the coordinate reversal of the opposite oriented
-column arc in the original diagram. The `swapMarkings` appears because `Fin.rev` reverses the
+/-- The column arc of the rotated diagram is the coordinate reversal of the opposite oriented column
+arc in the original diagram. The {name}`swapMarkings` appears because {name}`Fin.rev` reverses the
 cyclic orientation. -/
 theorem columnArc_rotate (c : Fin n) :
     columnArc G.rotate c = (columnArc G.swapMarkings c.rev).image Fin.rev := by
@@ -70,9 +75,9 @@ theorem columnsNoninterleaving_rotate (a b : Fin n) :
   simpa [ColumnsNoninterleaving] using
     (Grid.noninterleaving_rev (G.O a.rev) (G.X a.rev) (G.O b.rev) (G.X b.rev))
 
-/-- The row arc of the rotated diagram is the coordinate reversal of the opposite oriented row
-arc in the original diagram. The `swapMarkings` appears because `Fin.rev` reverses the cyclic
-orientation. -/
+/-- The row arc of the rotated diagram is the coordinate reversal of the opposite oriented row arc
+in the original diagram. The {name}`swapMarkings` appears because {name}`Fin.rev` reverses the
+cyclic orientation. -/
 theorem rowArc_rotate (r : Fin n) :
     rowArc G.rotate r = (rowArc G.swapMarkings r.rev).image Fin.rev := by
   simp [rowArc, Grid.cIoo_image_rev, ← GridState.transpose_rotate]

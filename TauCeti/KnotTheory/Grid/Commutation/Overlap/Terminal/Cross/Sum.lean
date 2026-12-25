@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Counted
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Weight
 import TauCeti.Algebra.BigOperators.Finset.SDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing terminal-side cross-overlap contributions from the pentagon chain-map equation
@@ -17,17 +20,19 @@ chain-map equation when the pentagon's initial side lies strictly inside the rec
 column interval. In this column order the first recut rectangle inherits the common
 terminal side, and promoting it gives a counted pentagon followed by a rectangle.
 
-`GridDiagram.terminalCrossOverlapPartners` is the exact recut image of
-`GridDiagram.terminalCrossOverlapSources`. The recut is injective and preserves weights,
-so the total contributions of these families agree over any commutative semiring. Over a
-semiring with cancellative addition, removing them preserves the full coefficient equation.
-The membership characterization of the partner family uses an existing source and the
-underlying recut relation; it does not assert exhaustiveness among all overlapping terms.
+{forward (full := TauCeti.GridDiagram.terminalCrossOverlapPartners)}`GridDiagram.terminalCrossOverlapPartners`
+is the exact recut image of
+{forward (full := TauCeti.GridDiagram.terminalCrossOverlapSources)}`GridDiagram.terminalCrossOverlapSources`.
+The recut is injective and preserves weights, so the total contributions of these families agree
+over any commutative semiring. Over a semiring with cancellative addition, removing them preserves
+the full coefficient equation. The membership characterization of the partner family uses an
+existing source and the underlying recut relation; it does not assert exhaustiveness among all
+overlapping terms.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 [Section 3.1, Lemma 3.1](https://arxiv.org/abs/math/0610559).
 -/
 
@@ -149,7 +154,7 @@ private theorem terminalCrossOverlapPartner_mem
     ((G.mem_unblockedRectangles _).1 hr).2 ((G.mem_pentagons _).1 hP).2 _
 
 /-- The pentagon--rectangle partners obtained by recutting the counted terminal cross-overlap
-sources. This family is the exact recut image of `terminalCrossOverlapSources`. -/
+sources. This family is the exact recut image of {name}`terminalCrossOverlapSources`. -/
 noncomputable def terminalCrossOverlapPartners (x z : GridState n) :
     Finset (GridPentagonRectangleDecomposition C.column C.turnRow x z) := by
   classical

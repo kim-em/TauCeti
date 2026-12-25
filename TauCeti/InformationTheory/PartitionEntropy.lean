@@ -15,51 +15,56 @@ import TauCeti.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.InformationTheory.KullbackLeibler.KLFun
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy of countable measurable partitions
 
-A countable measurable partition of a measure space `X` is represented by a label `a : X → ι`
-into a countable type; its atoms are the fibres `a ⁻¹' {i}`, empty atoms included, and the join
-of two labels `a`, `b` is the pair label `x ↦ (a x, b x)`.
+A countable measurable partition of a measure space $`X` is represented by a label
+$`a : X \to \iota` into a countable type; its atoms are the fibres {forward_lean}`a ⁻¹' {i}`, empty
+atoms included, and the join of two labels $`a`, $`b` is the pair label $`x \mapsto (a x, b x)`.
 
-* `TauCeti.countablePartitionEntropy μ a` is the extended nonnegative sum of
-  `-p_i log p_i = negMulLog p_i` over the atom masses `p_i = μ.real (a ⁻¹' {i})`, in natural
-  units, with `0 log 0 = 0`. It may be infinite.
-* `TauCeti.conditionalPartitionEntropy μ a b` is the extended sum of `p_ij * log (p_j / p_ij)`
-  over the cells `a ⁻¹' {i} ∩ b ⁻¹' {j}`, where `p_j = μ.real (b ⁻¹' {j})`; cells of mass zero
-  contribute zero.
+* {forward_lean}`TauCeti.countablePartitionEntropy μ a` is the extended nonnegative sum of
+  $`-p_i \log p_i = \operatorname{negMulLog}(p_i)` (see {name}`Real.negMulLog`) over the atom masses
+  $`p_i = \mu(a^{-1}(\{i\}))` (as a real number), in natural units, with $`0 \log 0 = 0`. It may be
+  infinite.
+* {forward_lean}`TauCeti.conditionalPartitionEntropy μ a b` is the extended sum of
+  $`p_{ij} \cdot \log (p_j / p_{ij})` over the cells {forward_lean}`a ⁻¹' {i} ∩ b ⁻¹' {j}`, where
+  $`p_j = \mu(b^{-1}(\{j\}))` (as a real number); cells of mass zero contribute zero.
 
 ## Main results
 
-* `TauCeti.countablePartitionEntropy_pair_eq_add`: the chain rule
-  `H(a ∨ b) = H(b) + H(a | b)` for a measurable countable label `a`, under a probability (or
+* {forward}`TauCeti.countablePartitionEntropy_pair_eq_add`: the chain rule
+  $`H(a \lor b) = H(b) + H(a | b)` for a measurable countable label $`a`, under a probability (or
   zero) measure.
-* `TauCeti.conditionalPartitionEntropy_le`: conditioning on a measurable countable label does not
-  increase entropy, `H(a | b) ≤ H(a)`, under a probability (or zero) measure.
-* `TauCeti.countablePartitionEntropy_pair_le_add`: subadditivity `H(a ∨ b) ≤ H(a) + H(b)`, under
-  a probability (or zero) measure.
-* `TauCeti.countablePartitionEntropy_le_pair`, `TauCeti.countablePartitionEntropy_comp_le`:
-  for every measure, refining a partition by a countable label does not decrease entropy and
-  coarsening a countable label does not increase it.
-* `TauCeti.countablePartitionEntropy_comp_of_measurePreserving`,
-  `TauCeti.conditionalPartitionEntropy_comp_of_measurePreserving`: pulling labels back along a
-  measure-preserving map does not change their entropy or conditional entropy.
-* `TauCeti.countablePartitionEntropy_pair_of_indepFun`: independent labels have additive entropy;
-  `TauCeti.countablePartitionEntropy_prod` is the case of a label on each factor of a product of
-  probability measures, `H_{μ × ν}((a, b)) = H_μ(a) + H_ν(b)`.
-* `TauCeti.countablePartitionEntropy_eq_zero_iff`: under a probability measure a measurable
+* {forward}`TauCeti.conditionalPartitionEntropy_le`: conditioning on a measurable countable label
+  does not increase entropy, $`H(a | b) \le H(a)`, under a probability (or zero) measure.
+* {forward}`TauCeti.countablePartitionEntropy_pair_le_add`: subadditivity
+  $`H(a \lor b) \le H(a) + H(b)`, under a probability (or zero) measure.
+* {forward}`TauCeti.countablePartitionEntropy_le_pair`,
+  {forward}`TauCeti.countablePartitionEntropy_comp_le`: for every measure, refining a partition by a
+  countable label does not decrease entropy and coarsening a countable label does not increase it.
+* {forward}`TauCeti.countablePartitionEntropy_comp_of_measurePreserving`,
+  {forward}`TauCeti.conditionalPartitionEntropy_comp_of_measurePreserving`: pulling labels back
+  along a measure-preserving map does not change their entropy or conditional entropy.
+* {forward}`TauCeti.countablePartitionEntropy_pair_of_indepFun`: independent labels have additive
+  entropy; {forward}`TauCeti.countablePartitionEntropy_prod` is the case of a label on each factor
+  of a product of probability measures, $`H_{\mu \times \nu}((a, b)) = H_{\mu}(a) + H_{\nu}(b)`.
+* {forward}`TauCeti.countablePartitionEntropy_eq_zero_iff`: under a probability measure a measurable
   countable label has entropy zero exactly when one of its atoms has full measure.
-* `TauCeti.countablePartitionEntropy_comp_of_injective`: relabeling by an injection, for instance
-  embedding a countable alphabet into `ℕ`, does not change the entropy;
-  `TauCeti.conditionalPartitionEntropy_comp_right_of_injective` is the same for the conditioning
-  label.
-* `TauCeti.countablePartitionEntropy_congr_ae`, `TauCeti.conditionalPartitionEntropy_congr_ae`:
-  almost-everywhere equal labels have equal entropy and conditional entropy.
-* `TauCeti.conditionalPartitionEntropy_comp_right_self_eq_tsum`: the conditional entropy
-  `H(a | f ∘ a)` of a label given a coarsening of itself, as a sum over the atoms of `a`.
-* `TauCeti.tendsto_conditionalPartitionEntropy_min`: a label `a : X → ℕ` of finite entropy is
-  approximated by its truncations, `H(a | min a N) → 0` as `N → ∞`.
+* {forward}`TauCeti.countablePartitionEntropy_comp_of_injective`: relabeling by an injection, for
+  instance embedding a countable alphabet into $`\mathbb{N}`, does not change the entropy;
+  {forward}`TauCeti.conditionalPartitionEntropy_comp_right_of_injective` is the same for the
+  conditioning label.
+* {forward}`TauCeti.countablePartitionEntropy_congr_ae`,
+  {forward}`TauCeti.conditionalPartitionEntropy_congr_ae`: almost-everywhere equal labels have equal
+  entropy and conditional entropy.
+* {forward}`TauCeti.conditionalPartitionEntropy_comp_right_self_eq_tsum`: the conditional entropy
+  $`H(a | f \circ a)` of a label given a coarsening of itself, as a sum over the atoms of $`a`.
+* {forward}`TauCeti.tendsto_conditionalPartitionEntropy_min`: a label $`a : X \to \mathbb{N}` of
+  finite entropy is approximated by its truncations, $`H(a | \min a N) \to 0` as $`N \to \infty`.
 
 ## References
 
@@ -78,14 +83,15 @@ namespace TauCeti
 variable {X ι κ ι' : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
 /-- The entropy of a measurable partition with countably many atoms, given by a label
-`a : X → ι`: the extended sum of `negMulLog` of the atom masses. Atoms of mass zero contribute
-zero, and the value may be `∞`. -/
+$`a : X \to \iota`: the extended sum of {name}`negMulLog` of the atom masses. Atoms of mass zero
+contribute zero, and the value may be $`\infty`. -/
 noncomputable def countablePartitionEntropy (μ : Measure X) (a : X → ι) : ℝ≥0∞ :=
   ∑' i, ENNReal.ofReal (negMulLog (μ.real (a ⁻¹' {i})))
 
-/-- The conditional entropy of the label `a` given the label `b`: the extended sum over the cells
-`a ⁻¹' {i} ∩ b ⁻¹' {j}` of `p_ij * log (p_j / p_ij)`, where `p_ij` is the mass of the cell and
-`p_j` the mass of `b ⁻¹' {j}`. Cells of mass zero contribute zero. -/
+/-- The conditional entropy of the label {lean}`a` given the label {lean}`b`: the extended sum over
+the cells {forward_lean}`a ⁻¹' {i} ∩ b ⁻¹' {j}` of $`p_{ij} \cdot \log (p_j / p_{ij})`, where
+$`p_{ij}` is the mass of the cell and $`p_j` the mass of {forward_lean}`b ⁻¹' {j}`. Cells of mass
+zero contribute zero. -/
 noncomputable def conditionalPartitionEntropy (μ : Measure X) (a : X → ι) (b : X → κ) : ℝ≥0∞ :=
   ∑' p : ι × κ, ENNReal.ofReal (μ.real (a ⁻¹' {p.1} ∩ b ⁻¹' {p.2}) *
     log (μ.real (b ⁻¹' {p.2}) / μ.real (a ⁻¹' {p.1} ∩ b ⁻¹' {p.2})))
@@ -113,7 +119,7 @@ theorem countablePartitionEntropy_zero_measure (a : X → ι) :
     countablePartitionEntropy (0 : Measure X) a = 0 := by
   simp [countablePartitionEntropy_def]
 
-/-- Under a Dirac probability every atom has mass `0` or `1`, so every partition has entropy
+/-- Under a Dirac probability every atom has mass $`0` or $`1`, so every partition has entropy
 zero. -/
 @[simp]
 theorem countablePartitionEntropy_dirac (a : X → ι) (x : X) :
@@ -134,7 +140,7 @@ theorem countablePartitionEntropy_const [IsZeroOrProbabilityMeasure μ] (i₀ : 
   · simp [Set.preimage_const_of_notMem (h ∘ Set.mem_singleton_iff.mp)]
 
 /-- Relabeling by an injection does not change the entropy: the atoms off the range are empty.
-In particular a countable alphabet may be embedded into `ℕ`. -/
+In particular a countable alphabet may be embedded into $`\mathbb{N}`. -/
 theorem countablePartitionEntropy_comp_of_injective (a : X → ι) {e : ι → ι'}
     (he : Function.Injective e) :
     countablePartitionEntropy μ (e ∘ a) = countablePartitionEntropy μ a := by
@@ -185,15 +191,15 @@ theorem countablePartitionEntropy_pair_congr_ae {a a' : X → ι} {b b' : X → 
       countablePartitionEntropy μ (fun x ↦ (a' x, b' x)) :=
   countablePartitionEntropy_congr_ae (ha.prodMk hb)
 
-/-- Joining a partition with itself does not change it: `H(a ∨ a) = H(a)`. -/
+/-- Joining a partition with itself does not change it: $`H(a \lor a) = H(a)`. -/
 theorem countablePartitionEntropy_pair_self (μ : Measure X) (a : X → ι) :
     countablePartitionEntropy μ (fun x ↦ (a x, a x)) = countablePartitionEntropy μ a :=
   countablePartitionEntropy_comp_of_injective (e := fun i ↦ (i, i)) a
     fun _ _ h ↦ congrArg Prod.fst h
 
-/-- **Refinement.** Refining a partition by a countable label `a` does not decrease its entropy:
-`H(b) ≤ H(a ∨ b)`. This holds for every measure: a cell of `b` of mass `p ≤ 1` is covered by its
-cells in `a ∨ b`, each of mass `c ≤ p`, and `-c log c ≥ -c log p`. -/
+/-- *Refinement.* Refining a partition by a countable label {lean}`a` does not decrease its entropy:
+$`H(b) \le H(a \lor b)`. This holds for every measure: a cell of {lean}`b` of mass $`p \le 1` is
+covered by its cells in $`a \lor b`, each of mass $`c \le p`, and $`-c \log c \ge -c \log p`. -/
 theorem countablePartitionEntropy_le_pair [Countable ι] (a : X → ι) (b : X → κ) :
     countablePartitionEntropy μ b ≤ countablePartitionEntropy μ (fun x ↦ (a x, b x)) := by
   rw [countablePartitionEntropy_pair, tsum_comm, countablePartitionEntropy_def]
@@ -221,8 +227,8 @@ theorem countablePartitionEntropy_le_pair [Countable ι] (a : X → ι) (b : X �
         rw [← ENNReal.tsum_mul_right]
         exact tsum_le_tsum hcell
 
-/-- **Coarsening.** A coarsening `f ∘ a` of a countable label `a` has entropy at most `H(a)`, for
-every measure. -/
+/-- *Coarsening.* A coarsening $`f \circ a` of a countable label {lean}`a` has entropy at most
+$`H(a)`, for every measure. -/
 theorem countablePartitionEntropy_comp_le [Countable ι] (a : X → ι) (f : ι → κ) :
     countablePartitionEntropy μ (f ∘ a) ≤ countablePartitionEntropy μ a :=
   (countablePartitionEntropy_le_pair a (f ∘ a)).trans_eq <|
@@ -252,9 +258,9 @@ theorem conditionalPartitionEntropy_self (μ : Measure X) (a : X → ι) :
       rw [← Set.preimage_inter, Set.singleton_inter_eq_empty.mpr h, Set.preimage_empty]
     simp [this]
 
-/-- The conditional entropy of a label given a coarsening `f ∘ a` of itself: each atom
-`a ⁻¹' {i}` lies in the atom `a ⁻¹' (f ⁻¹' {f i})` of the coarsening, and contributes
-`p_i log (q_i / p_i)`, with `p_i`, `q_i` the masses of the two atoms. -/
+/-- The conditional entropy of a label given a coarsening $`f \circ a` of itself: each atom
+{forward_lean}`a ⁻¹' {i}` lies in the atom {forward_lean}`a ⁻¹' (f ⁻¹' {f i})` of the coarsening,
+and contributes $`p_i \log (q_i / p_i)`, with $`p_i`, $`q_i` the masses of the two atoms. -/
 theorem conditionalPartitionEntropy_comp_right_self_eq_tsum (μ : Measure X) (a : X → ι)
     (f : ι → κ) :
     conditionalPartitionEntropy μ a (f ∘ a) = ∑' i, ENNReal.ofReal (μ.real (a ⁻¹' {i}) *
@@ -276,7 +282,7 @@ section Measurable
 variable [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
 /-- The per-cell identity behind the chain rule:
-`negMulLog p = p * (-log q) + p * log (q / p)` for `0 ≤ p ≤ q ≤ 1`, with both terms
+{lean}`negMulLog p = p * (-log q) + p * log (q / p)` for $`0 \le p \le q \le 1`, with both terms
 nonnegative. -/
 private theorem ofReal_negMulLog_eq_add {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q) (hq : q ≤ 1) :
     ENNReal.ofReal (negMulLog p) =
@@ -291,7 +297,7 @@ private theorem ofReal_negMulLog_eq_add {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ 
   ring_nf
 
 /-- Under a probability measure, a measurable countable label has entropy zero exactly when one
-of its atoms has full measure: every atom mass is then `0` or `1`, and the masses sum to `1`. -/
+of its atoms has full measure: every atom mass is then $`0` or $`1`, and the masses sum to $`1`. -/
 theorem countablePartitionEntropy_eq_zero_iff [IsProbabilityMeasure μ] {a : X → ι}
     (ha : Measurable a) : countablePartitionEntropy μ a = 0 ↔ ∃ i, μ (a ⁻¹' {i}) = 1 := by
   constructor
@@ -321,9 +327,9 @@ section ChainRule
 
 variable [IsZeroOrProbabilityMeasure μ]
 
-/-- **Chain rule.** Under a probability measure (or the zero measure), for a measurable countable
-label `a` and any label `b`, the entropy of the pair label is `H(a ∨ b) = H(b) + H(a | b)`, with
-values in `[0, ∞]`. -/
+/-- *Chain rule.* Under a probability measure (or the zero measure), for a measurable countable
+label {lean}`a` and any label {lean}`b`, the entropy of the pair label is
+$`H(a \lor b) = H(b) + H(a | b)`, with values in $`[0, \infty]`. -/
 theorem countablePartitionEntropy_pair_eq_add {a : X → ι} (ha : Measurable a) (b : X → κ) :
     countablePartitionEntropy μ (fun x ↦ (a x, b x)) =
       countablePartitionEntropy μ b + conditionalPartitionEntropy μ a b := by
@@ -346,9 +352,10 @@ end ChainRule
 
 variable [Countable κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
 
-/-- The per-cell inequality behind `H(a | b) ≤ H(a)`: for `0 ≤ p ≤ q` and `p ≤ r`,
-`p * log (r / p) + p ≤ p * (-log q) + q * r`, read in `ℝ≥0∞`. In `ℝ` the gap is
-`q * r * klFun (p / (q * r))`, nonnegative by Mathlib's `InformationTheory.klFun_nonneg`. -/
+/-- The per-cell inequality behind $`H(a | b) \le H(a)`: for $`0 \le p \le q` and $`p \le r`,
+{lean}`p * log (r / p) + p ≤ p * (-log q) + q * r`, read in $`\mathbb{R}\ge0\infty`. In
+$`\mathbb{R}` the gap is {lean}`q * r * klFun (p / (q * r))`, nonnegative by Mathlib's
+{name}`InformationTheory.klFun_nonneg`. -/
 private theorem ofReal_mul_log_div_add_le {p q r : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q) (hpr : p ≤ r) :
     ENNReal.ofReal (p * log (r / p)) + ENNReal.ofReal p ≤
       ENNReal.ofReal p * ENNReal.ofReal (-log q) + ENNReal.ofReal q * ENNReal.ofReal r := by
@@ -366,8 +373,8 @@ private theorem ofReal_mul_log_div_add_le {p q r : ℝ} (hp : 0 ≤ p) (hpq : p 
   rw [← ENNReal.ofReal_add hlog hp.le, ← ENNReal.ofReal_mul hp.le, ← ENNReal.ofReal_mul hq0.le]
   exact (ENNReal.ofReal_le_ofReal hreal).trans ENNReal.ofReal_add_le
 
-/-- **Conditioning reduces entropy.** Under a probability measure (or the zero measure), for a
-measurable countable label `b` and any label `a`, `H(a | b) ≤ H(a)`. -/
+/-- *Conditioning reduces entropy.* Under a probability measure (or the zero measure), for a
+measurable countable label {lean}`b` and any label {lean}`a`, $`H(a | b) \le H(a)`. -/
 theorem conditionalPartitionEntropy_le [IsZeroOrProbabilityMeasure μ] (a : X → ι') {b : X → κ}
     (hb : Measurable b) :
     conditionalPartitionEntropy μ a b ≤ countablePartitionEntropy μ a := by
@@ -396,9 +403,9 @@ theorem conditionalPartitionEntropy_le [IsZeroOrProbabilityMeasure μ] (a : X �
         exact (mul_le_mul_right htot _).trans_eq (mul_one _)
     _ = _ := by rw [ofReal_negMulLog measureReal_nonneg, ofReal_measureReal]
 
-/-- **Subadditivity.** Under a probability measure (or the zero measure), the entropy of the join
+/-- *Subadditivity.* Under a probability measure (or the zero measure), the entropy of the join
 of two measurable countable labels is at most the sum of their entropies:
-`H(a ∨ b) ≤ H(a) + H(b)`. -/
+$`H(a \lor b) \le H(a) + H(b)`. -/
 theorem countablePartitionEntropy_pair_le_add [IsZeroOrProbabilityMeasure μ] {a : X → ι}
     {b : X → κ} (ha : Measurable a) (hb : Measurable b) :
     countablePartitionEntropy μ (fun x ↦ (a x, b x)) ≤
@@ -432,9 +439,9 @@ private theorem countablePartitionEntropy_pair_of_indepFun_of_isProbabilityMeasu
     tsum_measure_preimage_singleton_eq_measure_univ hb, measure_univ, mul_one, one_mul]
   simp only [countablePartitionEntropy_def]
 
-/-- **Independence.** If the measurable countable labels `a` and `b` are independent, the
-entropy of the pair label is `H(a ∨ b) = H(a) + H(b)`. Independence forces `μ univ` to be `0`,
-`1` or `∞`, and in the last case every atom has real mass zero. -/
+/-- *Independence.* If the measurable countable labels {lean}`a` and {lean}`b` are independent, the
+entropy of the pair label is $`H(a \lor b) = H(a) + H(b)`. Independence forces {lean}`μ Set.univ` to
+be $`0`, $`1` or $`\infty`, and in the last case every atom has real mass zero. -/
 theorem countablePartitionEntropy_pair_of_indepFun {a : X → ι} {b : X → κ} (ha : Measurable a)
     (hb : Measurable b) (hab : IndepFun a b μ) :
     countablePartitionEntropy μ (fun x ↦ (a x, b x)) =
@@ -482,9 +489,9 @@ theorem conditionalPartitionEntropy_comp_of_measurePreserving {Y : Type*} [Measu
     hT.measureReal_preimage (hb (measurableSet_singleton _)).nullMeasurableSet]
 
 open Filter Topology in
-/-- **Truncation.** Under a probability measure (or the zero measure), a label `a : X → ℕ` of
-finite entropy is approximated by its finite truncations `min a N`: the conditional entropy
-`H(a | min a N)` tends to zero as `N → ∞`. No measurability is needed. -/
+/-- *Truncation.* Under a probability measure (or the zero measure), a label $`a : X \to \mathbb{N}`
+of finite entropy is approximated by its finite truncations $`\min(a, N)`: the conditional entropy
+$`H(a \mid \min(a, N))` tends to zero as $`N \to \infty`. No measurability is needed. -/
 theorem tendsto_conditionalPartitionEntropy_min [IsZeroOrProbabilityMeasure μ] {a : X → ℕ}
     (hfin : countablePartitionEntropy μ a ≠ ∞) :
     Tendsto (fun N : ℕ ↦ conditionalPartitionEntropy μ a fun x ↦ min (a x) N) atTop (𝓝 0) := by
@@ -522,7 +529,7 @@ theorem tendsto_conditionalPartitionEntropy_min [IsZeroOrProbabilityMeasure μ] 
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     (ENNReal.tendsto_sum_nat_add g hfin) (fun _ ↦ zero_le) hbound
 
-/-- **Product labels.** Under a product of probability measures, the entropy of the product of a
+/-- *Product labels.* Under a product of probability measures, the entropy of the product of a
 measurable countable label on each factor is the sum of their entropies. -/
 theorem countablePartitionEntropy_prod {Y : Type*} [MeasurableSpace Y] {ν : Measure Y}
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [MeasurableSpace ι]

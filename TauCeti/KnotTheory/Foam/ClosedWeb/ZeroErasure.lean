@@ -12,45 +12,52 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Labeled
 import Mathlib.Tactic.FinCases
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-label erasure of labelled closed webs
 
 For labels in an additive monoid in which a sum vanishes only when both summands do (such as
-`ℕ`; formally, a Dedekind-finite monoid without nontrivial additive units), the ordered vertex
-rule `a + b = c` leaves three possibilities at every vertex of a labelled closed web: all three
-labels are nonzero, exactly one input label is zero and the other two ends carry one common
-label (an `(a, 0, a)` vertex), or all three labels are zero.
+$`\mathbb{N}`; formally, a Dedekind-finite monoid without nontrivial additive units), the ordered
+vertex rule $`a + b = c` leaves three possibilities at every vertex of a labelled closed web: all
+three labels are nonzero, exactly one input label is zero and the other two ends carry one common
+label (an $`(a, 0, a)` vertex), or all three labels are zero.
 
 Zero-label erasure deletes every zero-labelled edge and circle, deletes the all-zero vertices,
-and smooths every `(a, 0, a)` vertex by joining its two surviving ends into one edge. A maximal
+and smooths every $`(a, 0, a)` vertex by joining its two surviving ends into one edge. A maximal
 chain of nonzero edges through smoothed vertices becomes a single edge when it starts and ends at
 retained vertices, and a single vertex-free circle when it closes up. The retained vertices keep
 their cyclic orders and merge/split roles, and every surviving edge or circle keeps its label.
 
 ## Main definitions
 
-* `TauCeti.LabeledClosedWeb.IsNonzeroVertex`: a vertex whose three ends carry nonzero labels.
-* `TauCeti.LabeledClosedWeb.chainEquiv`: following chains through smoothed vertices matches
+* {forward}`TauCeti.LabeledClosedWeb.IsNonzeroVertex`: a vertex whose three ends carry nonzero
+  labels.
+* {forward}`TauCeti.LabeledClosedWeb.chainEquiv`: following chains through smoothed vertices matches
   edges with retained source to edges with retained target.
-* `TauCeti.LabeledClosedWeb.ClosedChain`: the closed chains of nonzero edges through smoothed
-  vertices only, as cycles of the forward chain successor.
-* `TauCeti.LabeledClosedWeb.eraseZero`: the zero-label erasure of a labelled closed web.
+* {forward}`TauCeti.LabeledClosedWeb.ClosedChain`: the closed chains of nonzero edges through
+  smoothed vertices only, as cycles of the forward chain successor.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZero`: the zero-label erasure of a labelled closed web.
 
 ## Main results
 
-* `TauCeti.LabeledClosedWeb.eraseZero_source_coe`, `TauCeti.LabeledClosedWeb.eraseZero_target_coe`:
-  an erased edge runs from the source of the first edge of its chain to the target of the last.
-* `TauCeti.LabeledClosedWeb.Iso.eraseZero`: erasure respects isomorphisms of labelled webs.
-* `TauCeti.LabeledClosedWeb.eraseZeroIso`: a web without zero labels is its own erasure.
-* `TauCeti.LabeledClosedWeb.eraseZeroEraseZeroIso`: erasure is idempotent up to isomorphism.
-* `TauCeti.LabeledClosedWeb.eraseZeroIsoEmpty`: an all-zero web erases to the empty web.
-* `TauCeti.LabeledClosedWeb.eraseZeroThetaIso`: erasing the two `(a, 0, a)` vertices of the
-  theta web labelled `a` and `0` joins its two `a`-labelled edges into one `a`-labelled circle.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZero_source_coe`,
+  {forward}`TauCeti.LabeledClosedWeb.eraseZero_target_coe`: an erased edge runs from the source of
+  the first edge of its chain to the target of the last.
+* {forward}`TauCeti.LabeledClosedWeb.Iso.eraseZero`: erasure respects isomorphisms of labelled webs.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZeroIso`: a web without zero labels is its own erasure.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZeroEraseZeroIso`: erasure is idempotent up to
+  isomorphism.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZeroIsoEmpty`: an all-zero web erases to the empty web.
+* {forward}`TauCeti.LabeledClosedWeb.eraseZeroThetaIso`: erasing the two $`(a, 0, a)` vertices of
+  the theta web labelled $`a` and $`0` joins its two $`a`-labelled edges into one $`a`-labelled
+  circle.
 
 The erasure rule for webs is that of L.-H. Robert and E. Wagner, *A closed formula for the
 evaluation of foams*, arXiv:1702.04140v3, Remark 2.13, for the natural-label instance of
-H. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+H. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
 arXiv:2602.11120v1, Examples 2.10–2.11.
 -/
 
@@ -147,7 +154,8 @@ def retainedSlotEquiv : {v // W.IsNonzeroVertex v} × Fin 3 ≃
     (d : {d : W.End // W.IsNonzeroVertex (W.incident d)}) :
     (W.retainedSlotEquiv.symm d).2 = (W.ends.symm d.val).2 := (rfl)
 
-/-- The edge reached from `e` by passing through the vertex at its end of direction `b`. -/
+/-- The edge reached from {lean}`e` by passing through the vertex at its end of direction {lean}`b`.
+-/
 def stepEdge (b : Bool) (e : W.Edge) : W.Edge :=
   (W.smoothEnd (e, b)).1
 
@@ -215,8 +223,8 @@ theorem stepEdge_not_stepEdge {b : Bool} {e : W.Edge} (he : W.edgeLabel e ≠ 0)
 
 /-! ### Chains through smoothed vertices
 
-A chain starts with an edge `e` whose end of direction `b` lies at a retained vertex, and
-repeatedly passes through the vertex at the end of direction `!b`. -/
+A chain starts with an edge $`e` whose end of direction $`b` lies at a retained vertex, and
+repeatedly passes through the vertex at the end of direction {forward_lean}`!b`. -/
 
 /-- Labels are constant along a chain as long as it meets no retained vertex. -/
 theorem edgeLabel_iterate_stepEdge {b : Bool} {e : W.Edge} (he : W.edgeLabel e ≠ 0) {n : ℕ}
@@ -283,8 +291,8 @@ theorem exists_isNonzeroVertex_iterate_stepEdge (b : Bool) {e : W.Edge}
   · exact key hlt heq.symm
 
 open scoped Classical in
-/-- The last edge of the chain that starts with `e` at its retained `b`-end and passes
-through smoothed vertices until it reaches a retained vertex at an end of direction `!b`. -/
+/-- The last edge of the chain that starts with {lean}`e` at its retained {lean}`b`-end and passes
+through smoothed vertices until it reaches a retained vertex at an end of direction {lean}`!b`. -/
 def chainEnd (b : Bool) (e : {e : W.Edge // W.IsNonzeroVertex (W.incident (e, b))}) :
     {e : W.Edge // W.IsNonzeroVertex (W.incident (e, !b))} :=
   ⟨(W.stepEdge (!b))^[Nat.find (exists_isNonzeroVertex_iterate_stepEdge b e.property)] e.val,
@@ -517,7 +525,7 @@ theorem retainedEndEquiv_fst_coe_of_isNonzeroVertex
       (by simpa only [source_def, Bool.not_true] using h))
 
 /-- Zero-label erasure. Zero-labelled edges and circles and all-zero vertices are deleted;
-each maximal chain of nonzero edges through `(a, 0, a)` vertices becomes one edge between
+each maximal chain of nonzero edges through $`(a, 0, a)` vertices becomes one edge between
 retained vertices, represented by its first edge, or one vertex-free circle when it closes up.
 Retained vertices keep their local slots, hence their cyclic orders and merge/split roles. -/
 abbrev eraseZero : LabeledClosedWeb.{u} Λ where
@@ -801,8 +809,8 @@ theorem smoothingSwap_theta_zero (ha : a ≠ 0) (v : Bool) :
 theorem not_isNonzeroVertex_theta_zero (v : Bool) : ¬(theta a 0).IsNonzeroVertex v :=
   fun h ↦ h 2 (by simp)
 
-/-- In the theta web labelled `a` and `0`, passing forward through the merge takes edge one to
-edge zero. -/
+/-- In the theta web labelled {lean}`a` and $`0`, passing forward through the merge takes edge one
+to edge zero. -/
 theorem stepEdge_theta_zero_one (ha : a ≠ 0) : (theta a 0).stepEdge true 1 = 0 := by
   have h : ((1 : Fin 3), true) = ClosedWeb.theta.ends (false, 1) := by
     simp
@@ -811,12 +819,12 @@ theorem stepEdge_theta_zero_one (ha : a ≠ 0) : (theta a 0).stepEdge true 1 = 0
 
 variable [IsDedekindFiniteAddMonoid Λ] [Subsingleton (AddUnits Λ)]
 
-/-- The closed chain formed by the two `a`-labelled edges of the theta web labelled `a`
-and `0`. -/
+/-- The closed chain formed by the two {lean}`a`-labelled edges of the theta web labelled {lean}`a`
+and $`0`. -/
 def thetaZeroClosedChain (ha : a ≠ 0) : (theta a 0).ClosedChain :=
   ⟦⟨0, by simpa using ha, fun _ ↦ not_isNonzeroVertex_theta_zero _⟩⟧
 
-/-- The theta web labelled `a` and `0` has exactly one closed chain. -/
+/-- The theta web labelled {lean}`a` and $`0` has exactly one closed chain. -/
 theorem eq_thetaZeroClosedChain (ha : a ≠ 0) (c : (theta a 0).ClosedChain) :
     c = thetaZeroClosedChain ha := by
   induction c using Quotient.ind with | _ e
@@ -831,8 +839,8 @@ theorem eq_thetaZeroClosedChain (ha : a ≠ 0) (c : (theta a 0).ClosedChain) :
     (theta a 0).closedChainLabel (thetaZeroClosedChain ha) = a := by
   simp [thetaZeroClosedChain]
 
-/-- Erasing the two `(a, 0, a)` vertices of the theta web labelled `a` and `0` joins its two
-`a`-labelled edges into a single vertex-free circle labelled `a`. -/
+/-- Erasing the two $`(a, 0, a)` vertices of the theta web labelled {lean}`a` and $`0` joins its two
+{lean}`a`-labelled edges into a single vertex-free circle labelled {lean}`a`. -/
 def eraseZeroThetaIso (ha : a ≠ 0) : (theta a 0).eraseZero.Iso (circle.{v} a) :=
   haveI : IsEmpty (theta a 0).eraseZero.Vertex :=
     ⟨fun v ↦ not_isNonzeroVertex_theta_zero v.val v.property⟩

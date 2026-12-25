@@ -9,51 +9,59 @@ public import TauCeti.KnotTheory.Grid.Grading.Collapsed
 public import TauCeti.KnotTheory.Grid.Grading.MarkingCount
 public import TauCeti.KnotTheory.Grid.Grading.Parity
 public import TauCeti.KnotTheory.Grid.Rectangle.Relabeling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradings under cyclic permutation
 
 A grid diagram lives on a torus, and cyclically permuting its rows or its columns
-(`GridDiagram.IsMove.cyclicRows`, `GridDiagram.IsMove.cyclicColumns`) only changes where the
-torus is cut open into a square. This file shows that the gradings do not see the cut: relabeling
-a grid state and the grid diagram by the same cyclic permutation `finRotate n` of the rows, or of
-the columns, preserves both Maslov gradings and the Alexander grading.
+({name (scope := "TauCeti.KnotTheory.Grid.Move.Basic") (full := TauCeti.GridDiagram.IsMove.cyclicRows)}`GridDiagram.IsMove.cyclicRows`,
+{name (scope := "TauCeti.KnotTheory.Grid.Move.Basic") (full := TauCeti.GridDiagram.IsMove.cyclicColumns)}`GridDiagram.IsMove.cyclicColumns`)
+only changes where the torus is cut open into a square. This file shows that the gradings do not
+see the cut: relabeling a grid state and the grid diagram by the same cyclic permutation
+{forward_lean}`finRotate n` of the rows, or of the columns, preserves both Maslov gradings and the
+Alexander grading.
 
 The gradings are defined by pairing points in the cut-open square, so no single pairing term is
-invariant. The proof instead compares grading differences. Across a rectangle from `x` to `y`, the
-Maslov grading changes by `2 #(x ∩ r) - 1 - 2 #(𝕆 ∩ r)`, where `r` is the set of squares the
-rectangle covers (`GridDiagram.maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card`).
+invariant. The proof instead compares grading differences. Across a rectangle from $`x` to $`y`, the
+Maslov grading changes by $`2 \#(x \cap r) - 1 - 2 \#(\mathbb{O} \cap r)`, where $`r` is the set of
+squares the rectangle covers
+({name (full := TauCeti.GridDiagram.maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card)}`GridDiagram.maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card`).
 A cyclic permutation carries rectangles to rectangles and rotates their covered squares together
-with the state and the markings, so it preserves this change. Since any two grid states are
-joined by rectangles (`GridState.rectangle_induction_on`), the two gradings differ by a constant,
-and that constant is zero because the marking state `𝕆` has grading `1 - n` in every diagram
-(`GridDiagram.maslovOℤ_O`).
+with the state and the markings, so it preserves this change. Since any two grid states are joined
+by rectangles
+({name (full := TauCeti.GridState.rectangle_induction_on)}`GridState.rectangle_induction_on`), the
+two gradings differ by a constant, and that constant is zero because the marking state $`\mathbb{O}`
+has grading $`1 - n` in every diagram
+({name (full := TauCeti.GridDiagram.maslovOℤ_O)}`GridDiagram.maslovOℤ_O`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovO_relabelRows_finRotate`,
-  `TauCeti.GridDiagram.maslovX_relabelRows_finRotate`,
-  `TauCeti.GridDiagram.alexander_relabelRows_finRotate`: the gradings are invariant under a
+* {forward}`TauCeti.GridDiagram.maslovO_relabelRows_finRotate`,
+  {forward}`TauCeti.GridDiagram.maslovX_relabelRows_finRotate`,
+  {forward}`TauCeti.GridDiagram.alexander_relabelRows_finRotate`: the gradings are invariant under a
   cyclic permutation of the rows.
-* `TauCeti.GridDiagram.maslovO_relabelColumns_finRotate`,
-  `TauCeti.GridDiagram.maslovX_relabelColumns_finRotate`,
-  `TauCeti.GridDiagram.alexander_relabelColumns_finRotate`: the same for the columns.
-* `TauCeti.GridDiagram.collapsedBidegree_relabelRows_finRotate`,
-  `TauCeti.GridDiagram.collapsedBidegree_relabelColumns_finRotate`: the (`O`-Maslov, collapsed
-  Alexander) bidegree of a diagram with any number of components is invariant under both cyclic
-  permutations.
-* `TauCeti.OddComponentGridDiagram.alexanderℤ_relabelRows_finRotate`,
-  `TauCeti.OddComponentGridDiagram.alexanderℤ_relabelColumns_finRotate`: the integer Alexander
-  grading is invariant under both cyclic permutations.
-* `TauCeti.OddComponentGridDiagram.bidegree_relabelRows_finRotate`,
-  `TauCeti.OddComponentGridDiagram.bidegree_relabelColumns_finRotate`: so is the integer
-  `(O-Maslov, Alexander)` bidegree.
+* {forward}`TauCeti.GridDiagram.maslovO_relabelColumns_finRotate`,
+  {forward}`TauCeti.GridDiagram.maslovX_relabelColumns_finRotate`,
+  {forward}`TauCeti.GridDiagram.alexander_relabelColumns_finRotate`: the same for the columns.
+* {forward}`TauCeti.GridDiagram.collapsedBidegree_relabelRows_finRotate`,
+  {forward}`TauCeti.GridDiagram.collapsedBidegree_relabelColumns_finRotate`: the ($`O`-Maslov,
+  collapsed Alexander) bidegree of a diagram with any number of components is invariant under both
+  cyclic permutations.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_relabelRows_finRotate`,
+  {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_relabelColumns_finRotate`: the integer
+  Alexander grading is invariant under both cyclic permutations.
+* {forward}`TauCeti.OddComponentGridDiagram.bidegree_relabelRows_finRotate`,
+  {forward}`TauCeti.OddComponentGridDiagram.bidegree_relabelColumns_finRotate`: so is the integer
+  ($`O`-Maslov, Alexander) bidegree.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 4.3, where the gradings
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 4.3, where the gradings
 are characterized by their changes across rectangles together with the normalization
-`M_O(𝕆) = 1 - n`; the argument above uses exactly that characterization.
+$`M_O(\mathbb{O}) = 1 - n`; the argument above uses exactly that characterization.
 -/
 
 public section
@@ -78,7 +86,7 @@ private theorem card_pointSet_inter_relabelRowsEquiv_finRotate {x y : GridState 
     GridRectangleBetween.mem_coveredSquares_relabelRowsEquiv_finRotate, Equiv.prodCongr_apply,
     Equiv.coe_refl, Prod.map_fst, Prod.map_snd, id, Equiv.symm_apply_apply]
 
-/-- The `O`-Maslov grading is invariant under a cyclic permutation of the rows. -/
+/-- The {name}`O`-Maslov grading is invariant under a cyclic permutation of the rows. -/
 theorem maslovO_relabelRows_finRotate (x : GridState n) :
     (G.relabelRows (finRotate n)).maslovO (x.relabelRows (finRotate n)) = G.maslovO x := by
   refine GridState.eq_of_forall_sub_eq (f := fun x ↦ (G.relabelRows (finRotate n)).maslovO
@@ -89,7 +97,7 @@ theorem maslovO_relabelRows_finRotate (x : GridState n) :
       maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card _ R, OSet, relabelRows_O,
       card_pointSet_inter_relabelRowsEquiv_finRotate]
 
-/-- The `X`-Maslov grading is invariant under a cyclic permutation of the rows. -/
+/-- The {name}`X`-Maslov grading is invariant under a cyclic permutation of the rows. -/
 theorem maslovX_relabelRows_finRotate (x : GridState n) :
     (G.relabelRows (finRotate n)).maslovX (x.relabelRows (finRotate n)) = G.maslovX x := by
   refine GridState.eq_of_forall_sub_eq (f := fun x ↦ (G.relabelRows (finRotate n)).maslovX
@@ -119,7 +127,7 @@ private theorem card_pointSet_inter_relabelColumnsEquiv_finRotate {x y : GridSta
     GridRectangleBetween.mem_coveredSquares_relabelColumnsEquiv_finRotate, Equiv.prodCongr_apply,
     Equiv.coe_refl, Prod.map_fst, Prod.map_snd, id, Equiv.symm_apply_apply]
 
-/-- The `O`-Maslov grading is invariant under a cyclic permutation of the columns. -/
+/-- The {name}`O`-Maslov grading is invariant under a cyclic permutation of the columns. -/
 theorem maslovO_relabelColumns_finRotate (x : GridState n) :
     (G.relabelColumns (finRotate n)).maslovO (x.relabelColumns (finRotate n)) = G.maslovO x := by
   refine GridState.eq_of_forall_sub_eq (f := fun x ↦ (G.relabelColumns (finRotate n)).maslovO
@@ -130,7 +138,7 @@ theorem maslovO_relabelColumns_finRotate (x : GridState n) :
       maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card _ R, OSet, relabelColumns_O,
       card_pointSet_inter_relabelColumnsEquiv_finRotate]
 
-/-- The `X`-Maslov grading is invariant under a cyclic permutation of the columns. -/
+/-- The {name}`X`-Maslov grading is invariant under a cyclic permutation of the columns. -/
 theorem maslovX_relabelColumns_finRotate (x : GridState n) :
     (G.relabelColumns (finRotate n)).maslovX (x.relabelColumns (finRotate n)) = G.maslovX x := by
   refine GridState.eq_of_forall_sub_eq (f := fun x ↦ (G.relabelColumns (finRotate n)).maslovX
@@ -150,14 +158,14 @@ theorem alexander_relabelColumns_finRotate (x : GridState n) :
 
 /-! ### The collapsed gradings -/
 
-/-- The integer `O`-Maslov grading is invariant under a cyclic permutation of the rows. -/
+/-- The integer {name}`O`-Maslov grading is invariant under a cyclic permutation of the rows. -/
 theorem maslovOℤ_relabelRows_finRotate (x : GridState n) :
     (G.relabelRows (finRotate n)).maslovOℤ (x.relabelRows (finRotate n)) = G.maslovOℤ x := by
   have h := G.maslovO_relabelRows_finRotate x
   rw [maslovO_eq_intCast, maslovO_eq_intCast] at h
   exact_mod_cast h
 
-/-- The integer `O`-Maslov grading is invariant under a cyclic permutation of the columns. -/
+/-- The integer {name}`O`-Maslov grading is invariant under a cyclic permutation of the columns. -/
 theorem maslovOℤ_relabelColumns_finRotate (x : GridState n) :
     (G.relabelColumns (finRotate n)).maslovOℤ (x.relabelColumns (finRotate n)) =
       G.maslovOℤ x := by
@@ -165,14 +173,14 @@ theorem maslovOℤ_relabelColumns_finRotate (x : GridState n) :
   rw [maslovO_eq_intCast, maslovO_eq_intCast] at h
   exact_mod_cast h
 
-/-- The integer `X`-Maslov grading is invariant under a cyclic permutation of the rows. -/
+/-- The integer {name}`X`-Maslov grading is invariant under a cyclic permutation of the rows. -/
 theorem maslovXℤ_relabelRows_finRotate (x : GridState n) :
     (G.relabelRows (finRotate n)).maslovXℤ (x.relabelRows (finRotate n)) = G.maslovXℤ x := by
   have h := G.maslovX_relabelRows_finRotate x
   rw [maslovX_eq_intCast, maslovX_eq_intCast] at h
   exact_mod_cast h
 
-/-- The integer `X`-Maslov grading is invariant under a cyclic permutation of the columns. -/
+/-- The integer {name}`X`-Maslov grading is invariant under a cyclic permutation of the columns. -/
 theorem maslovXℤ_relabelColumns_finRotate (x : GridState n) :
     (G.relabelColumns (finRotate n)).maslovXℤ (x.relabelColumns (finRotate n)) =
       G.maslovXℤ x := by
@@ -202,8 +210,8 @@ theorem collapsedAlexander_relabelColumns_finRotate (x : GridState n) :
     componentCount_relabelColumns, ← two_mul_collapsedAlexander] at h
   omega
 
-/-- The (`O`-Maslov, collapsed Alexander) bidegree is invariant under a cyclic permutation of the
-rows. -/
+/-- The ({name}`O`-Maslov, collapsed Alexander) bidegree is invariant under a cyclic permutation of
+the rows. -/
 @[simp]
 theorem collapsedBidegree_relabelRows_finRotate (x : GridState n) :
     (G.relabelRows (finRotate n)).collapsedBidegree (x.relabelRows (finRotate n)) =
@@ -212,8 +220,8 @@ theorem collapsedBidegree_relabelRows_finRotate (x : GridState n) :
   · rw [collapsedBidegree_fst, collapsedBidegree_fst, maslovOℤ_relabelRows_finRotate]
   · rw [collapsedBidegree_snd, collapsedBidegree_snd, collapsedAlexander_relabelRows_finRotate]
 
-/-- The (`O`-Maslov, collapsed Alexander) bidegree is invariant under a cyclic permutation of the
-columns. -/
+/-- The ({name}`O`-Maslov, collapsed Alexander) bidegree is invariant under a cyclic permutation of
+the columns. -/
 @[simp]
 theorem collapsedBidegree_relabelColumns_finRotate (x : GridState n) :
     (G.relabelColumns (finRotate n)).collapsedBidegree (x.relabelColumns (finRotate n)) =
@@ -246,7 +254,7 @@ theorem alexanderℤ_relabelColumns_finRotate (x : GridState n) :
   rw [← val_relabelColumns, alexander_eq_intCast, alexander_eq_intCast] at h
   exact_mod_cast h
 
-/-- The integer `(O-Maslov, Alexander)` bidegree is invariant under a cyclic permutation of the
+/-- The integer ($`O`-Maslov, Alexander) bidegree is invariant under a cyclic permutation of the
 rows. -/
 @[simp]
 theorem bidegree_relabelRows_finRotate (x : GridState n) :
@@ -258,7 +266,7 @@ theorem bidegree_relabelRows_finRotate (x : GridState n) :
     exact_mod_cast h
   · rw [bidegree_snd, bidegree_snd, alexanderℤ_relabelRows_finRotate]
 
-/-- The integer `(O-Maslov, Alexander)` bidegree is invariant under a cyclic permutation of the
+/-- The integer ($`O`-Maslov, Alexander) bidegree is invariant under a cyclic permutation of the
 columns. -/
 @[simp]
 theorem bidegree_relabelColumns_finRotate (x : GridState n) :

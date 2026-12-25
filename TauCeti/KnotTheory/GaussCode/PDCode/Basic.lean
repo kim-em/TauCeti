@@ -9,6 +9,9 @@ public import TauCeti.KnotTheory.GaussCode.Basic
 public import TauCeti.KnotTheory.PDCode.Basic
 import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Gauss codes to PD-codes
@@ -31,47 +34,49 @@ uses every visit and therefore contributes no crossing-free component.
 The construction is a direct combinatorial-to-combinatorial edge between the diagram presentations
 developed here. It follows the PD convention of M. Mastin, *Links and Planar
 Diagram Codes*, Definitions 2--3, and the oriented crossing convention of W. B. R. Lickorish,
-*An Introduction to Knot Theory*, Chapter 1.
+_An Introduction to Knot Theory_, Chapter 1.
 
 ## Main definitions
 
-* `TauCeti.BasedOrientedGaussCode.visitDataEquiv` identifies a visit with its crossing label and
-  over/under status.
-* `TauCeti.visitHalfEdgeEquiv` labels the incoming and outgoing half-edges of a prescribed number of
-  visits.
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode` converts a based oriented Gauss code to an
-  oriented PD-code.
-* `TauCeti.FramedBasedOrientedGaussCode.toFramedOrientedPDCode` is the framed refinement.
+* {name}`TauCeti.BasedOrientedGaussCode.visitDataEquiv` identifies a visit with its crossing label
+  and over/under status.
+* {forward}`TauCeti.visitHalfEdgeEquiv` labels the incoming and outgoing half-edges of a prescribed
+  number of visits.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode` converts a based oriented Gauss code to
+  an oriented PD-code.
+* {forward}`TauCeti.FramedBasedOrientedGaussCode.toFramedOrientedPDCode` is the framed refinement.
 
 ## Main results
 
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_edgePair_visitHalfEdge` says that the output
-  follows the traversal order.
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_isOver_crossing` identifies the PD over-strand
-  with the over visit of the Gauss code.
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_crossingSign` proves preservation of crossing
-  signs.
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_writhe` proves agreement of the two writhes.
-* `TauCeti.BasedOrientedGaussCode.toOrientedPDCode_injective` proves that the conversion loses no
-  Gauss-code data.
-* `TauCeti.BasedOrientedGaussCode.relabel_toOrientedPDCode_eq` recognises the converted code up to
-  relabelling: an oriented PD-code whose arcs, directions and crossings are read off the traversal
-  of a Gauss code is a relabelling of its converted code.
-* `TauCeti.FramedBasedOrientedGaussCode.toFramedOrientedPDCode_injective` proves the same for the
-  framed conversion.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_edgePair_visitHalfEdge` says that the
+  output follows the traversal order.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_isOver_crossing` identifies the PD
+  over-strand with the over visit of the Gauss code.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_crossingSign` proves preservation of
+  crossing signs.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_writhe` proves agreement of the two
+  writhes.
+* {forward}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode_injective` proves that the conversion
+  loses no Gauss-code data.
+* {forward}`TauCeti.BasedOrientedGaussCode.relabel_toOrientedPDCode_eq` recognises the converted
+  code up to relabelling: an oriented PD-code whose arcs, directions and crossings are read off the
+  traversal of a Gauss code is a relabelling of its converted code.
+* {forward}`TauCeti.FramedBasedOrientedGaussCode.toFramedOrientedPDCode_injective` proves the same
+  for the framed conversion.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The standard equivalence enumerating the incoming and outgoing half-edges of `2 * n` visits. -/
+/-- The standard equivalence enumerating the incoming and outgoing half-edges of $`2 \cdot n`
+visits. -/
 def visitHalfEdgeEquiv (n : ℕ) : Fin (2 * n) × Bool ≃ Fin (4 * n) :=
   (Equiv.prodCongr (Equiv.refl _) finTwoEquiv.symm).trans <|
     finProdFinEquiv.trans (finCongr (by omega))
 
-/-- The visit-half-edge equivalence numbers the incoming end of visit `i` by `2 * i` and its
-outgoing end by `2 * i + 1`. -/
+/-- The visit-half-edge equivalence numbers the incoming end of visit {lean}`i` by $`2 \cdot i` and
+its outgoing end by $`2 \cdot i + 1`. -/
 @[simp]
 theorem visitHalfEdgeEquiv_apply (n : ℕ) (i : Fin (2 * n)) (outgoing : Bool) :
     (visitHalfEdgeEquiv n (i, outgoing)).val = 2 * i.val + outgoing.toNat := by
@@ -104,7 +109,7 @@ private def negativeSlotEquiv : Fin 4 ≃ Bool × Bool :=
   (Equiv.swap (1 : Fin 4) 3).trans positiveSlotEquiv
 
 /-- The over/under and incoming/outgoing data assigned to the four slots of a crossing of sign
-`sign`. -/
+{name}`sign`. -/
 private def slotEquiv (sign : ℤˣ) : Fin 4 ≃ Bool × Bool :=
   if sign = 1 then positiveSlotEquiv else negativeSlotEquiv
 
@@ -287,13 +292,13 @@ theorem toOrientedPDCode_crossinglessComponentCount (D : BasedOrientedGaussCode 
     D.toOrientedPDCode.crossinglessComponentCount = if n = 0 then 1 else 0 := (rfl)
 
 /-- In the zero-crossing case, the crossing-free component uses the convention represented by
-`true`. -/
+{name}`true`. -/
 @[simp]
 theorem toOrientedPDCode_crossinglessComponents (D : BasedOrientedGaussCode n) :
     D.toOrientedPDCode.crossinglessComponents = if n = 0 then {true} else 0 := (rfl)
 
-/-- The conversion sends the crossing-free Gauss code to the `true`-oriented crossing-free unknot,
-not to the empty link. -/
+/-- The conversion sends the crossing-free Gauss code to the {name}`true`-oriented crossing-free
+unknot, not to the empty link. -/
 @[simp]
 theorem toOrientedPDCode_empty :
     (empty : BasedOrientedGaussCode 0).toOrientedPDCode = OrientedPDCode.unknot true :=
@@ -424,14 +429,14 @@ theorem toOrientedPDCode_injective : Function.Injective (toOrientedPDCode (n := 
     apply Units.ext
     simpa using congrArg (fun C : OrientedPDCode n => C.crossingSign c) h
 
-/-- **Recognising the PD-code of a Gauss code.** An oriented PD-code `P` with `m ≠ 0` crossings
-and no crossing-free circle is a relabelling of the half-edges of the PD-code of a Gauss code `G`
-as soon as some labelling `φ` of the incoming and outgoing ends of the visits of `G` by half-edges
-of `P` reads off the data of `P` from the traversal of `G`: the arc from the outgoing end of each
-visit goes to the incoming end of the next, the outgoing ends point away from their crossings,
-the slots of each crossing hold the ends of the visits of `G` at that crossing that
-`TauCeti.BasedOrientedGaussCode.toOrientedPDCode` puts there, and the over-strand of every
-crossing is the strand on slots `0` and `2`. -/
+/-- *Recognising the PD-code of a Gauss code.* An oriented PD-code {lean}`P` with $`m \ne 0`
+crossings and no crossing-free circle is a relabelling of the half-edges of the PD-code of a Gauss
+code {lean}`G` as soon as some labelling {lean}`φ` of the incoming and outgoing ends of the visits
+of {lean}`G` by half-edges of {lean}`P` reads off the data of {lean}`P` from the traversal of
+{lean}`G`: the arc from the outgoing end of each visit goes to the incoming end of the next, the
+outgoing ends point away from their crossings, the slots of each crossing hold the ends of the
+visits of {lean}`G` at that crossing that {name}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`
+puts there, and the over-strand of every crossing is the strand on slots $`0` and $`2`. -/
 theorem relabel_toOrientedPDCode_eq {m : ℕ} (hm : m ≠ 0) (G : BasedOrientedGaussCode m)
     (P : OrientedPDCode m) (φ : Fin (2 * m) × Bool ≃ Fin (4 * m))
     (hedge : ∀ i, P.edgePair.val (φ (i, true)) = φ (finRotate _ i, false))
@@ -500,7 +505,7 @@ a code with crossings has no crossing-free components. -/
       if n = 0 then {(true, D.framing)} else 0 := (rfl)
 
 /-- The framed conversion is injective: the underlying PD-code recovers the Gauss code, and the
-framing is recovered from a crossing visit, or from the crossing-free component when `n = 0`. -/
+framing is recovered from a crossing visit, or from the crossing-free component when $`n = 0`. -/
 theorem toFramedOrientedPDCode_injective :
     Function.Injective (toFramedOrientedPDCode (n := n)) := by
   rintro ⟨D, a⟩ ⟨E, b⟩ h

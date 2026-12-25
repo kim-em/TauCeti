@@ -9,25 +9,27 @@ public import TauCeti.KnotTheory.Burau.Normalization
 import TauCeti.LinearAlgebra.Matrix.Determinant.RankOne
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The Alexander skein identity for braid closures
 
-Inserting a positive crossing, a negative crossing, or no crossing between two braids
-gives the three oriented resolutions of a braid skein triple. The exactly normalized
-Burau invariant satisfies `Δ₊ - Δ₋ = (s⁻¹ - s) Δ₀`, where the Alexander parameter is
-`s²`. The sign agrees with the existing Seifert Conway substitution `s⁻¹ - s`.
+Inserting a positive crossing, a negative crossing, or no crossing between two braids gives the
+three oriented resolutions of a braid skein triple. The exactly normalized Burau invariant satisfies
+$`\Delta_+ - \Delta_- = (s^{-1} - s) \Delta_0`, where the Alexander parameter is $`s^2`. The sign
+agrees with the existing Seifert Conway substitution $`s^{-1} - s`.
 
 The corner determinants satisfy the unnormalized identity over every commutative ring,
 including when they vanish. The normalization supplies the exponent-sum correction;
-no division by a geometric sum, a determinant, or `s⁻¹ - s` is used. These formulas
+no division by a geometric sum, a determinant, or $`s^{-1} - s` is used. These formulas
 provide the braid side of comparison with an invariant characterized by the oriented
 Conway skein relation. They do not assert a geometric presentation correspondence.
 
 The calculation uses the rank-one formulas for the existing Burau generator and its
-inverse, and `Matrix.det_add_smul_vecMulVec`.
+inverse, and {name}`Matrix.det_add_smul_vecMulVec`.
 
-Reference: J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 3;
-W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapters 6 and 8,
+Reference: J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 3;
+W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapters 6 and 8,
 especially Theorem 8.6 (the Conway-normalized skein characterization).
 -/
 
@@ -40,7 +42,7 @@ open Matrix KnotTheory BraidGroup
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 /-- Changing one crossing gives the unnormalized Burau corner-minor skein
-identity. Smoothing the crossing joins the prefix `b` to the suffix `c`. -/
+identity. Smoothing the crossing joins the prefix {lean}`b` to the suffix {lean}`c`. -/
 theorem burauAlexander_skein (b c : BraidGroup (n + 1)) (i : Fin n) (t : Rˣ) :
     burauAlexander ⟨n, b * sigma (n := n + 1) i * c⟩ t -
       (t : R) * burauAlexander ⟨n, b * (sigma (n := n + 1) i)⁻¹ * c⟩ t =
@@ -78,7 +80,7 @@ theorem burauAlexander_skein (b c : BraidGroup (n + 1)) (i : Fin n) (t : Rˣ) :
     ((B + vecMulVec U V).det - B.det) * ht
 
 /-- The exactly normalized Burau invariant satisfies the oriented Alexander skein relation
-with Conway variable `s⁻¹ - s`. The three braids differ only at the indicated crossing. -/
+with Conway variable $`s^{-1} - s`. The three braids differ only at the indicated crossing. -/
 theorem normalizedBurauAlexander_skein
     (b c : BraidGroup (n + 1)) (i : Fin n) (s : Rˣ) :
     normalizedBurauAlexander ⟨n, b * sigma (n := n + 1) i * c⟩ s -

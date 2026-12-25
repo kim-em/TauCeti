@@ -9,6 +9,9 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Marking
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.RectangleMarking
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Marking
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.RectangleMarking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counted overlap recuts for grid commutation
@@ -34,15 +37,15 @@ separate from membership.
 
 ## Main results
 
-* `TauCeti.GridDiagram.recutLeftEqLeft_mem_pentagonRectangleDecompositions`: the
+* {forward}`TauCeti.GridDiagram.recutLeftEqLeft_mem_pentagonRectangleDecompositions`: the
   common-initial-side recut of a counted rectangle--pentagon domain is counted on the other side.
-* `TauCeti.GridDiagram.recutRightEqRightFirst_mem_pentagonRectangleDecompositions`: the
+* {forward}`TauCeti.GridDiagram.recutRightEqRightFirst_mem_pentagonRectangleDecompositions`: the
   cross-side common-terminal recut is counted on the other side.
 
 ## References
 
 This is the overlap case of the pentagon--rectangle juxtaposition in
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section

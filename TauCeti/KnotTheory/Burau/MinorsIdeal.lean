@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Burau.Alexander
 public import TauCeti.RingTheory.FittingIdeal.Corner
 
+set_option doc.verso true
+
 /-!
 # The Burau presentation ideal
 
@@ -19,7 +21,7 @@ determinant algorithm with the presentation-ideal algorithm for Alexander invari
 Both formulas hold over arbitrary commutative rings at any unit parameter, for links
 as well as knots, and include the trivial one-strand braid.
 
-Reference: J. Birman, *Braids, Links, and Mapping Class Groups*, Theorem 3.11.
+Reference: J. Birman, _Braids, Links, and Mapping Class Groups_, Theorem 3.11.
 -/
 
 public section
@@ -32,8 +34,8 @@ open Matrix KnotTheory LinearMap
 
 variable {R : Type*} [CommRing R]
 
-/-- The codimension-one minors of `burau β - 1` generate the ideal of its Alexander
-corner determinant. -/
+/-- The codimension-one minors of $`\operatorname{burau}(\beta) - 1` generate the ideal of its
+Alexander corner determinant. -/
 theorem minorsIdeal_range_burau_sub_one_eq_span_burauAlexander (β : MarkovBraid) (t : Rˣ) :
     (range ((burau (β.predStrands + 1) t β.braid :
       Matrix (Fin (β.predStrands + 1)) (Fin (β.predStrands + 1)) R) - 1).mulVecLin).minorsIdeal

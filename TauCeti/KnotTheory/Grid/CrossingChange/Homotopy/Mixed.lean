@@ -9,51 +9,56 @@ public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Recut
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Recut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-side pentagon pairs of a crossing change
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t ≠ s` be a second row. The round trip `Ψ ∘ Φ` of the crossing change maps
-counts a pentagon of `G` turning in row `s` (`GridDiagram.commutationMap` of `C`) followed by a
-pentagon of `G' = G.swapColumns a b` turning in row `t` (the commutation map of `G'` at
-`C.withTurnRow t`). This file treats the pairs whose two pentagons turn on opposite sides of the
-replaced grid line `b`: a terminal-side pentagon followed by an initial-side one, or the other way
-round. Off the diagonal, each of them is matched with exactly one unpaired composite of the
-crossing change homotopy equation (`GridDiagram.crossingChangeUnpairedHexagonComposites`), with
-the same two rectangles and the same weight.
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t \ne s` be a second row. The round trip
+$`\Psi \circ \Phi` of the crossing change maps counts a pentagon of $`G` turning in row $`s`
+({name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` of $`C`) followed
+by a pentagon of $`G' = \operatorname{swapColumns}(G, a, b)` turning in row $`t` (the commutation
+map of $`G'` at $`\operatorname{withTurnRow}(C, t)`). This file treats the pairs whose two pentagons
+turn on opposite sides of the replaced grid line $`b`: a terminal-side pentagon followed by an
+initial-side one, or the other way round. Off the diagonal, each of them is matched with exactly one
+unpaired composite of the crossing change homotopy equation
+({name (full := TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites)}`GridDiagram.crossingChangeUnpairedHexagonComposites`),
+with the same two rectangles and the same weight.
 
-The two rectangles of such a pair share the grid line `b` and a corner row on it: the bottom row
+The two rectangles of such a pair share the grid line $`b` and a corner row on it: the bottom row
 for a terminal--initial pair, the top row for an initial--terminal pair. The rectangle of the
 pentagon whose turn row is farther from that corner row contains both turn rows on its side along
-`b`. It is a hexagon of the crossing change, cutting away the rows between the two turn points,
-and the other rectangle is an ordinary rectangle. The squares
-these two domains carry, read through `GridHexagonBetween.crossingCoveredSquares` and its initial
-side analogue, are those the two pentagons carry, with the same multiplicities: away from the
-columns `a` and `b` this is immediate, and in those two columns it is a comparison of row
+$`b`. It is a hexagon of the crossing change, cutting away the rows between the two turn points, and
+the other rectangle is an ordinary rectangle. The squares these two domains carry, read through
+{name (full := TauCeti.GridHexagonBetween.crossingCoveredSquares)}`GridHexagonBetween.crossingCoveredSquares`
+and its initial side analogue, are those the two pentagons carry, with the same multiplicities: away
+from the columns $`a` and $`b` this is immediate, and in those two columns it is a comparison of row
 intervals. So the composite is counted and has the weight of the pair, without any assumption on
-where the markings of the columns `a` and `b` lie. Its recut is not a composite
-(`GridHexagonCompositeDecomposition.toRectangleDecomposition_ne_recut_of_right_eq_left` and its
-counterpart), so it is unpaired; if the annulus squares carry no `X`-marking it is the only
+where the markings of the columns $`a` and $`b` lie. Its recut is not a composite
+({name (full := TauCeti.GridHexagonCompositeDecomposition.toRectangleDecomposition_ne_recut_of_right_eq_left)}`GridHexagonCompositeDecomposition.toRectangleDecomposition_ne_recut_of_right_eq_left`
+and its counterpart), so it is unpaired; if the annulus squares carry no $`X`-marking it is the only
 counted composite with these rectangles.
 
 ## Main results
 
-* `exists_crossingChangeHexagonComposite_of_terminalInitialPentagonPair`, in the namespace
-  `TauCeti.GridDiagram`: a counted terminal--initial pentagon pair has the same rectangles and
-  weight as a counted composite, with no off-diagonal or marking assumption.
-* `existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalInitialPentagonPair`, in the
-  namespace `TauCeti.GridDiagram`: a counted off-diagonal terminal--initial pentagon pair has the
-  same rectangles and weight as exactly one unpaired composite.
-* `existsUnique_crossingChangeUnpairedHexagonComposite_of_initialTerminalPentagonPair`, in the
-  namespace `TauCeti.GridDiagram`: the same for initial--terminal pairs.
+* {forward (full := TauCeti.GridDiagram.exists_crossingChangeHexagonComposite_of_terminalInitialPentagonPair)}`exists_crossingChangeHexagonComposite_of_terminalInitialPentagonPair`,
+  in the namespace {name}`TauCeti.GridDiagram`: a counted terminal--initial pentagon pair has the
+  same rectangles and weight as a counted composite, with no off-diagonal or marking assumption.
+* {forward (full := TauCeti.GridDiagram.existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalInitialPentagonPair)}`existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalInitialPentagonPair`,
+  in the namespace {name}`TauCeti.GridDiagram`: a counted off-diagonal terminal--initial pentagon
+  pair has the same rectangles and weight as exactly one unpaired composite.
+* {forward (full := TauCeti.GridDiagram.existsUnique_crossingChangeUnpairedHexagonComposite_of_initialTerminalPentagonPair)}`existsUnique_crossingChangeUnpairedHexagonComposite_of_initialTerminalPentagonPair`,
+  in the namespace {name}`TauCeti.GridDiagram`: the same for initial--terminal pairs.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 5.1 and 6.1: the juxtaposition argument for the hexagon
   homotopies of commutation and of a crossing change.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -258,7 +263,7 @@ theorem exists_crossingChangeHexagonComposite_of_terminalInitialPentagonPair
 variable {G C t}
 
 /-- Two pairs of sets of squares cover each square equally often, that is they have the same union
-and the same intersection, when they agree away from the columns `a` and `b` and cover each square
+and the same intersection, when they agree away from the columns $`a` and $`b` and cover each square
 of those two columns equally often. -/
 private theorem squares_eq_of_columns {A B E F : Finset (Fin n × Fin n)}
     (hA : ∀ p : Fin n × Fin n, p.1 ≠ a → p.1 ≠ b → (p ∈ A ↔ p ∈ E))
@@ -283,9 +288,9 @@ private theorem squares_eq_of_columns {A B E F : Finset (Fin n × Fin n)}
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The weight of an initial-side pentagon of `G` followed by a pentagon of the exchanged diagram
-is the product of the variables of the `O`-markings of `G` that they carry, the second read in `G`
-by exchanging the columns `a` and `b`. -/
+/-- The weight of an initial-side pentagon of {lean}`G` followed by a pentagon of the exchanged
+diagram is the product of the variables of the {name}`O`-markings of {lean}`G` that they carry, the
+second read in {lean}`G` by exchanging the columns $`a` and $`b`. -/
 private theorem rename_initialPentagonWeight_mul_pentagonWeight {x y z : GridState n}
     (P : GridInitialPentagonBetween a C.turnRow x y) (Q : GridPentagonBetween a t y z) :
     rename (Equiv.swap a b) (G.initialPentagonWeight R C P) *
@@ -298,8 +303,8 @@ private theorem rename_initialPentagonWeight_mul_pentagonWeight {x y z : GridSta
     swapColumns_pentagonWeight_withTurnRow]
 
 /-- An empty crossing-change hexagon followed by an empty rectangle, covering each square as often
-as two sets of squares carrying no `X`-marking, is a counted composite whose weight is the product
-of the variables of the `O`-markings of those two sets. -/
+as two sets of squares carrying no {name}`X`-marking, is a counted composite whose weight is the
+product of the variables of the {name}`O`-markings of those two sets. -/
 private theorem exists_inl_of_squares {x y z : GridState n} {A B : Finset (Fin n × Fin n)}
     (H : GridCommutationHexagonBetween a C.turnRow t x y) (S : GridRectangleBetween y z)
     (hH : H.toGridRectangleBetween.IsEmpty) (hS : S.IsEmpty)
@@ -329,8 +334,8 @@ private theorem exists_inl_of_squares {x y z : GridState n} {A B : Finset (Fin n
     hinter]
 
 /-- An empty rectangle followed by an empty crossing-change hexagon, covering each square as often
-as two sets of squares carrying no `X`-marking, is a counted composite whose weight is the product
-of the variables of the `O`-markings of those two sets. -/
+as two sets of squares carrying no {name}`X`-marking, is a counted composite whose weight is the
+product of the variables of the {name}`O`-markings of those two sets. -/
 private theorem exists_inr_of_squares {x y z : GridState n} {A B : Finset (Fin n × Fin n)}
     (S : GridRectangleBetween x y) (H : GridCommutationHexagonBetween a C.turnRow t y z)
     (hS : S.IsEmpty) (hH : H.toGridRectangleBetween.IsEmpty)
@@ -359,13 +364,14 @@ private theorem exists_inr_of_squares {x y z : GridState n} {A B : Finset (Fin n
     ← prod_OColumnsOfSquares_union_inter, ← prod_OColumnsOfSquares_union_inter (A := A), hunion,
     hinter]
 
-/-! ### Row intervals in the columns `a` and `b` -/
+/-! ### Row intervals in the columns $`a` and $`b` -/
 
 /-- The rows of an initial--terminal pair whose second turn lies above the first, with common top
-row `T`: in column `a` the pentagons cover the rows from `s` to `T` and from `Q_bottom` to `s'`,
-and the hexagon and the rectangle those from `s` to `s'` and from `Q_bottom` to `T`; in column `b`
-the pentagons cover the rows from `P_bottom` to `s` and from `s'` to `T`, and the hexagon those
-from `P_bottom` to `T` outside the cut rows from `s` to `s'`. -/
+row {lean}`T`: in column $`a` the pentagons cover the rows from {lean}`s` to {lean}`T` and from
+$`Q_{\mathrm{bottom}}` to {lean}`s'`, and the hexagon and the rectangle those from {lean}`s` to
+{lean}`s'` and from $`Q_{\mathrm{bottom}}` to {lean}`T`; in column $`b` the pentagons cover the rows
+from $`P_{\mathrm{bottom}}` to {lean}`s` and from {lean}`s'` to {lean}`T`, and the hexagon those
+from $`P_{\mathrm{bottom}}` to {lean}`T` outside the cut rows from {lean}`s` to {lean}`s'`. -/
 private theorem initialTerminal_rows_of_lt {Pb Qb T s s' r : Fin n} (hs : s ∈ Grid.cIco Pb T)
     (hs' : s' ∈ Grid.cIco Qb T) (hturn : s' ∈ Grid.cIoo s T) :
     ((r ∈ Grid.cIoo s T ∨ r ∈ Grid.cIco Qb s' ↔ r ∈ Grid.cIoo s s' ∨ r ∈ Grid.cIco Qb T) ∧
@@ -377,10 +383,11 @@ private theorem initialTerminal_rows_of_lt {Pb Qb T s s' r : Fin n} (hs : s ∈ 
   split_ifs at * <;> omega
 
 /-- The rows of an initial--terminal pair whose first turn lies above the second, with common top
-row `T`: in column `a` the pentagons cover the rows from `s` to `T` and from `Q_bottom` to `s'`,
-and the hexagon those from `Q_bottom` to `T` outside the cut rows from `s'` to `s`; in column `b`
-the pentagons cover the rows from `P_bottom` to `s` and from `s'` to `T`, and the rectangle and
-the hexagon those from `P_bottom` to `T` and from `s'` to `s`. -/
+row {lean}`T`: in column $`a` the pentagons cover the rows from {lean}`s` to {lean}`T` and from
+$`Q_{\mathrm{bottom}}` to {lean}`s'`, and the hexagon those from $`Q_{\mathrm{bottom}}` to {lean}`T`
+outside the cut rows from {lean}`s'` to {lean}`s`; in column $`b` the pentagons cover the rows from
+$`P_{\mathrm{bottom}}` to {lean}`s` and from {lean}`s'` to {lean}`T`, and the rectangle and the
+hexagon those from $`P_{\mathrm{bottom}}` to {lean}`T` and from {lean}`s'` to {lean}`s`. -/
 private theorem initialTerminal_rows_of_gt {Pb Qb T s s' r : Fin n} (hs : s ∈ Grid.cIco Pb T)
     (hs' : s' ∈ Grid.cIco Qb T) (hturn : s ∈ Grid.cIoo s' T) :
     ((r ∈ Grid.cIoo s T ∨ r ∈ Grid.cIco Qb s' ↔
@@ -398,7 +405,7 @@ section InitialTerminal
 variable {x y z : GridState n} (P : GridInitialPentagonBetween C.column C.turnRow x y)
   (Q : GridPentagonBetween C.column t y z)
 
-/-- An initial-side pentagon and a following terminal-side pentagon share the grid line `b`,
+/-- An initial-side pentagon and a following terminal-side pentagon share the grid line $`b`,
 initial for the first and terminal for the second. -/
 private theorem initialTerminal_left_eq_right : P.left = Q.right :=
   P.left_eq.trans Q.right_eq.symm
@@ -552,13 +559,13 @@ end InitialTerminal
 
 /-! ### The matching -/
 
-/-- **Terminal--initial pentagon pairs of a crossing change.** Let the turn rows `s` of `C` and
-`t` differ, and let the annulus squares carry no `X`-marking. A counted pentagon of `G` turning on
-its terminal side in row `s`, followed by a counted initial-side pentagon of
-`G' = G.swapColumns a b` turning in row `t`, from `x` to `z ≠ x`, has the same rectangles as
-exactly one unpaired composite of the crossing change homotopy equation, and their weights agree.
-Its hexagon is the rectangle of the pentagon whose turn row is farther from the common bottom
-row. -/
+/-- *Terminal--initial pentagon pairs of a crossing change.* Let the turn rows $`s` of {name}`C` and
+{lean}`t` differ, and let the annulus squares carry no {name}`X`-marking. A counted pentagon of
+{lean}`G` turning on its terminal side in row $`s`, followed by a counted initial-side pentagon of
+$`G' = \operatorname{swapColumns}(G, a, b)` turning in row {lean}`t`, from {lean}`x` to $`z \ne x`,
+has the same rectangles as exactly one unpaired composite of the crossing change homotopy equation,
+and their weights agree. Its hexagon is the rectangle of the pentagon whose turn row is farther from
+the common bottom row. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalInitialPentagonPair
     (hst : C.turnRow ≠ t) (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
     {x y z : GridState n} (P : GridPentagonBetween a C.turnRow x y)
@@ -586,12 +593,13 @@ theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_terminalInitialPe
         (D := ⟨y, P.toGridRectangleBetween, Q.toGridRectangleBetween⟩) P.right_eq Q.left_eq _ hp
         hq P.turn_mem_cIco_bottom_top ht E) hF hFD
 
-/-- **Initial--terminal pentagon pairs of a crossing change.** Let the turn rows `s` of `C` and
-`t` differ, and let the annulus squares carry no `X`-marking. A counted pentagon of `G` turning on
-its initial side in row `s`, followed by a counted terminal-side pentagon of
-`G' = G.swapColumns a b` turning in row `t`, from `x` to `z ≠ x`, has the same rectangles as
-exactly one unpaired composite of the crossing change homotopy equation, and their weights agree.
-Its hexagon is the rectangle of the pentagon whose turn row is farther from the common top row. -/
+/-- *Initial--terminal pentagon pairs of a crossing change.* Let the turn rows $`s` of {name}`C` and
+{lean}`t` differ, and let the annulus squares carry no {name}`X`-marking. A counted pentagon of
+{lean}`G` turning on its initial side in row $`s`, followed by a counted terminal-side pentagon of
+$`G' = \operatorname{swapColumns}(G, a, b)` turning in row {lean}`t`, from {lean}`x` to $`z \ne x`,
+has the same rectangles as exactly one unpaired composite of the crossing change homotopy equation,
+and their weights agree. Its hexagon is the rectangle of the pentagon whose turn row is farther from
+the common top row. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_initialTerminalPentagonPair
     (hst : C.turnRow ≠ t) (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
     {x y z : GridState n} (P : GridInitialPentagonBetween a C.turnRow x y)

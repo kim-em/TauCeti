@@ -14,15 +14,19 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hellinger affinity and the squared Hellinger distance
 
-For measures `P` and `Q` on a measurable space, with densities `p = dP/dν` and `q = dQ/dν`
-relative to `ν = P + Q`, the *Hellinger affinity* is `∫ √(p q) dν` and the *squared Hellinger
-distance* is `2 (1 - ∫ √(p q) dν)`. For probability measures the latter equals
-`∫ (√(dP/dμ) - √(dQ/dμ))² dμ` for every σ-finite measure `μ` dominating `P` and `Q`. The
-normalization is Tsybakov's: the squared distance is not halved, and takes values in `[0, 2]`.
+For measures $`P` and $`Q` on a measurable space, with densities $`p = dP/d\nu` and $`q = dQ/d\nu`
+relative to $`\nu = P + Q`, the _Hellinger affinity_ is $`\int \sqrt{p q} \, d\nu` and the *squared
+Hellinger distance* is $`2 (1 - \int \sqrt{p q} \, d\nu)`. For probability measures the latter
+equals $`\int (\sqrt{dP/d\mu} - \sqrt{dQ/d\mu})^2 \, d\mu` for every σ-finite measure $`\mu`
+dominating $`P` and $`Q`. The normalization is Tsybakov's: the squared distance is not halved, and
+takes values in $`[0, 2]`.
 
 These quantities measure how far apart two probability laws are. The affinity bounds the least
 total error of a test between two laws from below, and it is multiplicative over products of
@@ -30,39 +34,44 @@ laws, which is why it is used in lower bounds involving many independent observa
 
 ## Main definitions
 
-* `TauCeti.hellingerAffinity P Q`: the Hellinger affinity `∫ √(dP/dν · dQ/dν) dν`, with
-  `ν = P + Q`.
-* `TauCeti.sqHellinger P Q`: the squared Hellinger distance `2 (1 - hellingerAffinity P Q)`.
+* {forward}`TauCeti.hellingerAffinity` of $`P` and $`Q`: the Hellinger affinity
+  $`\int \sqrt{dP/d\nu \cdot dQ/d\nu} \, d\nu`, with $`\nu = P + Q`.
+* {forward}`TauCeti.sqHellinger` of $`P` and $`Q`: the squared Hellinger distance
+  $`2 (1 - \operatorname{hellingerAffinity}(P, Q))`.
 
 ## Main results
 
-* `TauCeti.hellingerAffinity_eq_toReal_hellingerIntegral`, `TauCeti.hellingerIntegral_one_half`:
-  for σ-finite measures the affinity is the `toReal` value of the Hellinger integral of order `1/2`,
-  and for finite measures that integral is the affinity.
-* `TauCeti.hellingerAffinity_eq_integral`: for σ-finite `P` and `Q`, the affinity may be computed
-  from the densities with respect to any σ-finite measure dominating both measures.
-* `TauCeti.hellingerAffinity_eq_integral_of_eq_withDensity`: the affinity of measures with
-  densities `f` and `g` is `∫ √(f g) dμ`.
-* `TauCeti.sqHellinger_withDensity_sq_div_le`: the squared distance between the normalized
-  densities `a² / ∫ a²` and `b² / ∫ b²` is at most `∫ (a - b)² / √(∫ a² ∫ b²)`.
-* `MeasurableEmbedding.hellingerAffinity_map`: the affinity is invariant under measurable
+* {forward}`TauCeti.hellingerAffinity_eq_toReal_hellingerIntegral`,
+  {forward}`TauCeti.hellingerIntegral_one_half`: for σ-finite measures the affinity is the
+  {name}`ENNReal.toReal` value of the Hellinger integral of order $`1/2`, and for finite measures
+  that integral is the affinity.
+* {forward}`TauCeti.hellingerAffinity_eq_integral`: for σ-finite $`P` and $`Q`, the affinity may be
+  computed from the densities with respect to any σ-finite measure dominating both measures.
+* {forward}`TauCeti.hellingerAffinity_eq_integral_of_eq_withDensity`: the affinity of measures with
+  densities $`f` and $`g` is $`\int \sqrt{f g} \, d\mu`.
+* {forward}`TauCeti.sqHellinger_withDensity_sq_div_le`: the squared distance between the normalized
+  densities $`a^2 / \int a^2` and $`b^2 / \int b^2` is at most
+  $`\int (a - b)^2 / \sqrt{\int a^2 \int b^2}`.
+* {forward}`MeasurableEmbedding.hellingerAffinity_map`: the affinity is invariant under measurable
   embeddings.
-* `TauCeti.sqHellinger_eq_integral`: for probability measures,
-  `sqHellinger P Q = ∫ (√(dP/dμ) - √(dQ/dμ))² dμ` for any σ-finite dominating `μ`.
-* `TauCeti.ofReal_sqrt_sqHellinger_eq_eLpNorm`: for probability measures, the Hellinger distance
-  `√(sqHellinger P Q)` is the `L²(μ)` seminorm of `√(dP/dμ) - √(dQ/dμ)`.
-* `TauCeti.hellingerAffinity_mem_Icc`, `TauCeti.sqHellinger_mem_Icc`: for probability measures
-  the affinity lies in `[0, 1]` and the squared distance in `[0, 2]`.
-* `TauCeti.sqHellinger_eq_zero_iff`: the squared distance vanishes exactly on the diagonal.
-* `TauCeti.sqrt_sqHellinger_triangle`: the Hellinger distance `√(sqHellinger P Q)`, symmetric by
-  `TauCeti.sqHellinger_comm`, satisfies the triangle inequality, so it is a metric on
-  probability measures.
-* `TauCeti.hellingerAffinity_eq_zero_iff`, `TauCeti.sqHellinger_eq_two_iff`: the affinity
-  vanishes, and the squared distance is maximal, exactly for mutually singular measures.
+* {forward}`TauCeti.sqHellinger_eq_integral`: for probability measures,
+  $`\operatorname{sqHellinger}(P, Q) = \int (\sqrt{dP/d\mu} - \sqrt{dQ/d\mu})^2 \, d\mu` for any
+  σ-finite dominating $`\mu`.
+* {forward}`TauCeti.ofReal_sqrt_sqHellinger_eq_eLpNorm`: for probability measures, the Hellinger
+  distance $`\sqrt{\operatorname{sqHellinger}(P, Q)}` is the $`L^2(\mu)` seminorm of
+  $`\sqrt{dP/d\mu} - \sqrt{dQ/d\mu}`.
+* {forward}`TauCeti.hellingerAffinity_mem_Icc`, {forward}`TauCeti.sqHellinger_mem_Icc`: for
+  probability measures the affinity lies in $`[0, 1]` and the squared distance in $`[0, 2]`.
+* {forward}`TauCeti.sqHellinger_eq_zero_iff`: the squared distance vanishes exactly on the diagonal.
+* {forward}`TauCeti.sqrt_sqHellinger_triangle`: the Hellinger distance
+  $`\sqrt{\operatorname{sqHellinger}(P, Q)}`, symmetric by {forward}`TauCeti.sqHellinger_comm`,
+  satisfies the triangle inequality, so it is a metric on probability measures.
+* {forward}`TauCeti.hellingerAffinity_eq_zero_iff`, {forward}`TauCeti.sqHellinger_eq_two_iff`: the
+  affinity vanishes, and the squared distance is maximal, exactly for mutually singular measures.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Definition 2.3
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Definition 2.3
   and its properties (i)–(iii), p. 83.
 -/
 
@@ -75,22 +84,23 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The Hellinger affinity `∫ √(p q) dν` of two measures `P` and `Q`, where `p` and `q` are the
-densities of `P` and `Q` with respect to `ν = P + Q`. By `hellingerAffinity_eq_integral`, for
-σ-finite `P` and `Q` any σ-finite measure dominating both gives the same value. -/
+/-- The Hellinger affinity $`\int \sqrt{p q} \, d\nu` of two measures {lean}`P` and {lean}`Q`, where
+$`p` and $`q` are the densities of {lean}`P` and {lean}`Q` with respect to $`\nu = P + Q`. By
+{forward}`hellingerAffinity_eq_integral`, for σ-finite {lean}`P` and {lean}`Q` any σ-finite measure
+dominating both gives the same value. -/
 noncomputable def hellingerAffinity (P Q : Measure X) : ℝ :=
   ∫ x, √((P.rnDeriv (P + Q) x).toReal * (Q.rnDeriv (P + Q) x).toReal) ∂(P + Q)
 
-/-- The squared Hellinger distance `2 (1 - hellingerAffinity P Q)`. For probability measures it
-is `∫ (√p - √q)²` (`sqHellinger_eq_integral`) and lies in `[0, 2]` (`sqHellinger_mem_Icc`); it is
-not halved. -/
+/-- The squared Hellinger distance $`2 (1 - \operatorname{hellingerAffinity}(P, Q))`. For
+probability measures it is $`\int (\sqrt{p} - \sqrt{q})^2` ({forward}`sqHellinger_eq_integral`) and
+lies in $`[0, 2]` ({forward}`sqHellinger_mem_Icc`); it is not halved. -/
 noncomputable def sqHellinger (P Q : Measure X) : ℝ := 2 * (1 - hellingerAffinity P Q)
 
 section Basic
 
 variable (P Q : Measure X)
 
-/-- The defining formula of the Hellinger affinity, with densities relative to `P + Q`. -/
+/-- The defining formula of the Hellinger affinity, with densities relative to $`P + Q`. -/
 theorem hellingerAffinity_def :
     hellingerAffinity P Q =
       ∫ x, √((P.rnDeriv (P + Q) x).toReal * (Q.rnDeriv (P + Q) x).toReal) ∂(P + Q) :=
@@ -111,15 +121,16 @@ theorem sqHellinger_comm : sqHellinger P Q = sqHellinger Q P := by
 theorem hellingerAffinity_nonneg : 0 ≤ hellingerAffinity P Q :=
   integral_nonneg fun _ ↦ Real.sqrt_nonneg _
 
-/-- The squared Hellinger distance is at most `2`, since the affinity is nonnegative. -/
+/-- The squared Hellinger distance is at most $`2`, since the affinity is nonnegative. -/
 theorem sqHellinger_le_two : sqHellinger P Q ≤ 2 := by
   rw [sqHellinger]
   linarith [hellingerAffinity_nonneg P Q]
 
 end Basic
 
-/-- The `toReal` value of `∫⁻ f^(1/2) g^(1/2) dμ` is `∫ √(f g) dμ`, for densities `f`, `g` that are
-finite almost everywhere. -/
+/-- The {name}`ENNReal.toReal` value of the lower Lebesgue integral $`\int f^{1/2} g^{1/2} \, d\mu`
+is $`\int \sqrt{f g} \, d\mu`, for densities {lean}`f`, {lean}`g` that are finite almost everywhere.
+-/
 private lemma toReal_lintegral_rpow_half_mul {μ : Measure X} {f g : X → ℝ≥0∞}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) (hf' : ∀ᵐ x ∂μ, f x < ∞)
     (hg' : ∀ᵐ x ∂μ, g x < ∞) :
@@ -136,22 +147,23 @@ private lemma toReal_lintegral_rpow_half_mul {μ : Measure X} {f g : X → ℝ�
     ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg (by norm_num),
     ENNReal.ofReal_toReal hp.ne, ENNReal.ofReal_toReal hq.ne]
 
-/-- The Hellinger affinity of σ-finite measures is the `toReal` value of their Hellinger integral
-of order `1/2`. -/
+/-- The Hellinger affinity of σ-finite measures is the {name}`ENNReal.toReal` value of their
+Hellinger integral of order $`1/2`. -/
 theorem hellingerAffinity_eq_toReal_hellingerIntegral (P Q : Measure X) [SigmaFinite P]
     [SigmaFinite Q] : hellingerAffinity P Q = (hellingerIntegral (1 / 2) P Q).toReal := by
   rw [hellingerAffinity_def, hellingerIntegral_def, toReal_lintegral_rpow_half_mul
     (P.measurable_rnDeriv _).aemeasurable (Q.measurable_rnDeriv _).aemeasurable
     (P.rnDeriv_lt_top _) (Q.rnDeriv_lt_top _)]
 
-/-- At order `1/2`, the Hellinger integral of finite measures is the Hellinger affinity. -/
+/-- At order $`1/2`, the Hellinger integral of finite measures is the Hellinger affinity. -/
 theorem hellingerIntegral_one_half (P Q : Measure X) [IsFiniteMeasure P] [IsFiniteMeasure Q] :
     hellingerIntegral (1 / 2) P Q = ENNReal.ofReal (hellingerAffinity P Q) := by
   rw [hellingerAffinity_eq_toReal_hellingerIntegral,
     ENNReal.ofReal_toReal (hellingerIntegral_lt_top (by norm_num) (by norm_num)).ne]
 
-/-- The Hellinger affinity of σ-finite `P` and `Q` does not depend on the dominating measure: for
-every σ-finite `μ` with `P ≪ μ` and `Q ≪ μ`, it is `∫ √(dP/dμ · dQ/dμ) dμ`. -/
+/-- The Hellinger affinity of σ-finite {lean}`P` and {lean}`Q` does not depend on the dominating
+measure: for every σ-finite {lean}`μ` with $`P \ll \mu` and $`Q \ll \mu`, it is
+$`\int \sqrt{dP/d\mu \cdot dQ/d\mu} \, d\mu`. -/
 theorem hellingerAffinity_eq_integral {P Q μ : Measure X} [SigmaFinite P] [SigmaFinite Q]
     [SigmaFinite μ] (hP : P ≪ μ) (hQ : Q ≪ μ) :
     hellingerAffinity P Q = ∫ x, √((P.rnDeriv μ x).toReal * (Q.rnDeriv μ x).toReal) ∂μ := by
@@ -159,8 +171,8 @@ theorem hellingerAffinity_eq_integral {P Q μ : Measure X} [SigmaFinite P] [Sigm
     toReal_lintegral_rpow_half_mul (P.measurable_rnDeriv μ).aemeasurable
       (Q.measurable_rnDeriv μ).aemeasurable (P.rnDeriv_lt_top μ) (Q.rnDeriv_lt_top μ)]
 
-/-- The Hellinger affinity of two σ-finite measures with densities `f` and `g` relative to a
-σ-finite measure `μ` is `∫ √(f g) dμ`. -/
+/-- The Hellinger affinity of two σ-finite measures with densities {lean}`f` and {lean}`g` relative
+to a σ-finite measure {lean}`μ` is $`\int \sqrt{f g} \, d\mu`. -/
 theorem hellingerAffinity_eq_integral_of_eq_withDensity {P Q μ : Measure X}
     [SigmaFinite P] [SigmaFinite Q] [SigmaFinite μ] {f g : X → ℝ≥0∞}
     (hP : P = μ.withDensity f) (hQ : Q = μ.withDensity g)
@@ -176,10 +188,10 @@ theorem hellingerAffinity_eq_integral_of_eq_withDensity {P Q μ : Measure X}
   · filter_upwards [Measure.rnDeriv_withDensity₀ μ hg, (μ.withDensity g).rnDeriv_lt_top μ]
       with x h1 h2 using h1 ▸ h2
 
-/-- **Hellinger distance of normalized squares.** For measurable real functions `a` and `b` with
-`A = ∫ a²` and `B = ∫ b²` positive (so `a` and `b` are square integrable), the squared Hellinger
-distance between the probability measures with densities `a² / A` and `b² / B` is at most
-`∫ (a - b)² / √(A B)`. -/
+/-- *Hellinger distance of normalized squares.* For measurable real functions {lean}`a` and
+{lean}`b` with $`A = \int a^2` and $`B = \int b^2` positive (so {lean}`a` and {lean}`b` are square
+integrable), the squared Hellinger distance between the probability measures with densities
+$`a^2 / A` and $`b^2 / B` is at most $`\int (a - b)^2 / \sqrt{A B}`. -/
 theorem sqHellinger_withDensity_sq_div_le {μ : Measure X} [SigmaFinite μ] {a b : X → ℝ}
     (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ) (hA : 0 < ∫ x, a x ^ 2 ∂μ)
     (hB : 0 < ∫ x, b x ^ 2 ∂μ) :
@@ -236,7 +248,7 @@ theorem _root_.MeasurableEmbedding.hellingerAffinity_map {Y : Type*} [Measurable
   rw [hPx, hQx]
 
 /-- The Hellinger affinity of a σ-finite measure with itself is its total mass (the junk value
-`0` when that mass is infinite). -/
+$`0` when that mass is infinite). -/
 @[simp]
 theorem hellingerAffinity_self (P : Measure X) [SigmaFinite P] :
     hellingerAffinity P P = P.real univ := by
@@ -244,7 +256,7 @@ theorem hellingerAffinity_self (P : Measure X) [SigmaFinite P] :
   simp only [Real.sqrt_mul_self ENNReal.toReal_nonneg]
   exact Measure.integral_toReal_rnDeriv .rfl
 
-/-- The squared Hellinger distance of a probability measure to itself is `0`. -/
+/-- The squared Hellinger distance of a probability measure to itself is $`0`. -/
 @[simp]
 theorem sqHellinger_self (P : Measure X) [IsProbabilityMeasure P] : sqHellinger P P = 0 := by
   simp [sqHellinger]
@@ -269,11 +281,11 @@ section Probability
 
 variable (P Q : Measure X) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
 
-/-- The Hellinger affinity of two probability measures is at most `1`. -/
+/-- The Hellinger affinity of two probability measures is at most $`1`. -/
 theorem hellingerAffinity_le_one : hellingerAffinity P Q ≤ 1 :=
   (hellingerAffinity_le_add_div_two P Q).trans_eq (by norm_num)
 
-/-- The Hellinger affinity of two probability measures lies in `[0, 1]`. -/
+/-- The Hellinger affinity of two probability measures lies in $`[0, 1]`. -/
 theorem hellingerAffinity_mem_Icc : hellingerAffinity P Q ∈ Icc 0 1 :=
   ⟨hellingerAffinity_nonneg P Q, hellingerAffinity_le_one P Q⟩
 
@@ -282,14 +294,15 @@ theorem sqHellinger_nonneg : 0 ≤ sqHellinger P Q := by
   rw [sqHellinger]
   linarith [hellingerAffinity_le_one P Q]
 
-/-- The squared Hellinger distance between probability measures lies in `[0, 2]`. -/
+/-- The squared Hellinger distance between probability measures lies in $`[0, 2]`. -/
 theorem sqHellinger_mem_Icc : sqHellinger P Q ∈ Icc 0 2 :=
   ⟨sqHellinger_nonneg P Q, sqHellinger_le_two P Q⟩
 
 variable {P Q}
 
-/-- For probability measures, the squared Hellinger distance is `∫ (√(dP/dμ) - √(dQ/dμ))² dμ`
-for every σ-finite measure `μ` dominating `P` and `Q`. -/
+/-- For probability measures, the squared Hellinger distance is
+$`\int (\sqrt{dP/d\mu} - \sqrt{dQ/d\mu})^2 \, d\mu` for every σ-finite measure {lean}`μ` dominating
+{lean}`P` and {lean}`Q`. -/
 theorem sqHellinger_eq_integral {μ : Measure X} [SigmaFinite μ] (hP : P ≪ μ) (hQ : Q ≪ μ) :
     sqHellinger P Q = ∫ x, (√(P.rnDeriv μ x).toReal - √(Q.rnDeriv μ x).toReal) ^ 2 ∂μ := by
   simp only [Real.sq_sqrt_sub_sqrt ENNReal.toReal_nonneg ENNReal.toReal_nonneg]
@@ -303,8 +316,9 @@ theorem sqHellinger_eq_integral {μ : Measure X} [SigmaFinite μ] (hP : P ≪ μ
   simp only [probReal_univ]
   ring
 
-/-- For probability measures, the Hellinger distance `√(sqHellinger P Q)` is the `L²(μ)` seminorm
-of `√(dP/dμ) - √(dQ/dμ)` for every σ-finite measure `μ` dominating `P` and `Q`. -/
+/-- For probability measures, the Hellinger distance {lean}`√(sqHellinger P Q)` is the $`L^2(\mu)`
+seminorm of $`\sqrt{dP/d\mu} - \sqrt{dQ/d\mu}` for every σ-finite measure {lean}`μ` dominating
+{lean}`P` and {lean}`Q`. -/
 theorem ofReal_sqrt_sqHellinger_eq_eLpNorm {μ : Measure X} [SigmaFinite μ] (hP : P ≪ μ)
     (hQ : Q ≪ μ) :
     ENNReal.ofReal √(sqHellinger P Q) =
@@ -347,15 +361,15 @@ theorem hellingerAffinity_eq_zero_iff {P Q : Measure X} [IsFiniteMeasure P] [IsF
     ENNReal.toReal_eq_zero_iff]
   simp [hPx, hQx]
 
-/-- The squared Hellinger distance between probability measures takes its maximal value `2`
+/-- The squared Hellinger distance between probability measures takes its maximal value $`2`
 exactly when the measures are mutually singular. -/
 theorem sqHellinger_eq_two_iff {P Q : Measure X} [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] : sqHellinger P Q = 2 ↔ P ⟂ₘ Q := by
   rw [← hellingerAffinity_eq_zero_iff, sqHellinger]
   constructor <;> intro h <;> linarith
 
-/-- The Hellinger distance `√(sqHellinger P Q)` satisfies the triangle inequality: it is the
-`L²(μ)` distance between `√(dP/dμ)` and `√(dQ/dμ)` for `μ = P + Q + R`. -/
+/-- The Hellinger distance {lean}`√(sqHellinger P Q)` satisfies the triangle inequality: it is the
+$`L^2(\mu)` distance between $`\sqrt{dP/d\mu}` and $`\sqrt{dQ/d\mu}` for $`\mu = P + Q + R`. -/
 theorem sqrt_sqHellinger_triangle (P Q R : Measure X) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] [IsProbabilityMeasure R] :
     √(sqHellinger P R) ≤ √(sqHellinger P Q) + √(sqHellinger Q R) := by

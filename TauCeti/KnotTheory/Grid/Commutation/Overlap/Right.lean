@@ -7,55 +7,72 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.TurnRow
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal-side overlap promotion for the grid commutation map
 
 This file constructs the pentagon--rectangle (and rectangle--pentagon) promotions for the
 common-terminal-side overlap orientation, complementing the common-initial-side promotion
-`TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft` in
-`TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic`.
+{name}`TauCeti.GridRectanglePentagonDecomposition.recutLeftEqLeft` in
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic`.
 
-When the rectangle and pentagon share their terminal side, the generic recut places the
-original pentagon's terminal side on exactly one of its two new rectangles
-(`recut_first_or_second_right_eq_pentagon_right`). Whichever rectangle inherits that side
-promotes to a pentagon via `GridPentagonBetween.ofRightEq`, once the turn row is transported
-to its row interval.
+When the rectangle and pentagon share their terminal side, the generic recut places the original
+pentagon's terminal side on exactly one of its two new rectangles
+({name (full := TauCeti.GridRectanglePentagonDecomposition.recut_first_or_second_right_eq_pentagon_right)}`recut_first_or_second_right_eq_pentagon_right`).
+Whichever rectangle inherits that side promotes to a pentagon via
+{name (full := TauCeti.GridPentagonBetween.ofRightEq)}`GridPentagonBetween.ofRightEq`, once the turn
+row is transported to its row interval.
 
 The two subcases give different decomposition shapes:
-* if the first recut rectangle inherits the terminal side, promoting it yields a
-  pentagon--rectangle decomposition (`recutRightEqRightFirst`);
+* if the first recut rectangle inherits the terminal side, promoting it yields a pentagon--rectangle
+  decomposition
+  ({forward (full := TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst)}`recutRightEqRightFirst`);
 * if the second recut rectangle inherits the terminal side, promoting it yields a
-  rectangle--pentagon decomposition (`recutRightEqRightSecond`).
+  rectangle--pentagon decomposition
+  ({forward (full := TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond)}`recutRightEqRightSecond`).
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst`: promote the
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst`: promote the
   terminal-side recut to a pentagon--rectangle decomposition when the first new rectangle
   carries the original pentagon's terminal side.
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond`: promote the
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond`: promote the
   terminal-side recut to a rectangle--pentagon decomposition when the second new rectangle
   carries the original pentagon's terminal side.
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_middle`,
-  `..._rectangle_left`, `..._rectangle_right`, `..._rectangle_bottom`, `..._rectangle_top`,
-  `..._pentagon_left`, `..._pentagon_right`, `..._pentagon_bottom`, `..._pentagon_top`,
-  `..._pentagon_toGridRectangle`
-  (and the `...Second` analogues): the promoted components in terms of
-  the underlying recut, so consumers never unfold the definitions. The
-  `..._pentagon_toGridRectangle` lemmas give the promoted pentagon's underlying
-  rectangle geometry for region and avoidance arguments.
-* `TauCeti.GridRectanglePentagonDecomposition.isRecut_recutRightEqRightFirst`
-  (and the `...Second` analogue): both promotions retain the recut relation after
-  forgetting the pentagon turn row.
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond_inj`: the
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_middle`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_left`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_right`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_bottom`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_top`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_left`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_right`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_bottom`,
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_top`,
+  and
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_toGridRectangle`
+  (and the Second analogues): the promoted components in terms of the underlying recut, so
+  consumers never unfold the definitions. The pentagon lemmas
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_pentagon_toGridRectangle`
+  and
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond_pentagon_toGridRectangle`
+  give the promoted pentagon's underlying rectangle geometry for region and avoidance arguments.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.isRecut_recutRightEqRightFirst` (and the
+  {name}`TauCeti.GridRectanglePentagonDecomposition` analogue): both promotions retain the recut
+  relation after forgetting the pentagon turn row.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond_inj`: the
   second promotion determines the original decomposition.
-* `TauCeti.GridRectanglePentagonDecomposition.coveredSquares_union_recutRightEqRightFirst`
-  (and the `...Second` analogue): both promotions cover the original region.
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_geometry`
-  (and the `...Second` analogue): the remaining rectangle's sides, rows, and column subinterval.
-* `TauCeti.GridRectanglePentagonDecomposition.OMonomial_mul_OMonomial_recutRightEqRightFirst`
-  (and the `...Second` analogue): both promotions preserve the product of the underlying
-  rectangle `O`-monomials.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.coveredSquares_union_recutRightEqRightFirst`
+  (and the {name}`TauCeti.GridRectanglePentagonDecomposition` analogue): both promotions cover the
+  original region.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_rectangle_geometry`
+  (and the {name}`TauCeti.GridRectanglePentagonDecomposition` analogue): the remaining rectangle's
+  sides, rows, and column subinterval.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.OMonomial_mul_OMonomial_recutRightEqRightFirst`
+  (and the {name}`TauCeti.GridRectanglePentagonDecomposition` analogue): both promotions preserve
+  the product of the underlying rectangle $`O`-monomials.
 
 The juxtaposition argument follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and
 Links*, Section 5.1. The monomial identities concern the underlying rectangles; pentagon
@@ -73,16 +90,18 @@ variable {n : ℕ} {a s : Fin n} {x z : GridState n}
 /-- Recut a rectangle followed by a pentagon when their unique common side is terminal for
 both, then promote the first new rectangle to a pentagon. This applies when the first recut
 rectangle inherits the original pentagon's terminal side; the turn-row membership is derived
-from the common-terminal-side geometry via `turn_mem_recut_first_of_right_eq_right`.
+from the common-terminal-side geometry via {name}`turn_mem_recut_first_of_right_eq_right`.
 
-The result is a `GridPentagonRectangleDecomposition` with:
-* `middle`: the middle grid state of the underlying recut (the intermediate state where
-  the two domains meet)
-* `pentagon`: the first recut rectangle promoted to a pentagon via `GridPentagonBetween.ofRightEq`
-* `rectangle`: the second recut rectangle
+The result is a {name}`GridPentagonRectangleDecomposition` with:
+* {name (full := TauCeti.GridTwoStepDecomposition.middle)}`middle`: the middle grid state of the
+  underlying recut (the intermediate state where the two domains meet)
+* {name}`pentagon`: the first recut rectangle promoted to a pentagon via
+  {name}`GridPentagonBetween.ofRightEq`
+* {name}`rectangle`: the second recut rectangle
 
-Use the characterization lemmas below (for example `.middle`) to access the components in
-terms of the underlying recut. -/
+Use the characterization lemmas below (for example
+{forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightFirst_middle`) to access
+the components in terms of the underlying recut. -/
 noncomputable def recutRightEqRightFirst
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)
@@ -98,8 +117,8 @@ noncomputable def recutRightEqRightFirst
       (D.turn_mem_recut_first_of_right_eq_right hcommon hone hrectangle hpentagon hfirst)
     second := (D.recutOfIsEmpty hone hrectangle hpentagon).second }
 
-/-- Unfolding of `recutRightEqRightFirst`. This is the private `rfl` core of the
-characterization lemmas below: since the definition is not `@[expose]`d, an exported proof
+/-- Unfolding of {name}`recutRightEqRightFirst`. This is the private {name}`rfl` core of the
+characterization lemmas below: since the definition is not {attr}`@[expose]`d, an exported proof
 may not unfold its body, so the exported characterizations rewrite with this private
 unfolding instead. -/
 private theorem recutRightEqRightFirst_unfold
@@ -226,7 +245,7 @@ theorem recutRightEqRightFirst_rectangle_top
       (D.recutOfIsEmpty hone hrectangle hpentagon).second.top := by
   rw [D.recutRightEqRightFirst_unfold hcommon hone hrectangle hpentagon hfirst]
 
-/-- The promoted pentagon's terminal side is the grid line replaced by `γ`. -/
+/-- The promoted pentagon's terminal side is the grid line replaced by $`\gamma`. -/
 @[simp]
 theorem recutRightEqRightFirst_pentagon_right
     (D : GridRectanglePentagonDecomposition a s x z)
@@ -260,17 +279,19 @@ theorem recutRightEqRightFirst_pentagon_toGridRectangle
 /-- Recut a rectangle followed by a pentagon when their unique common side is terminal for
 both, then promote the second new rectangle to a pentagon. This applies when the second recut
 rectangle inherits the original pentagon's terminal side; the turn-row membership is derived
-from the common-terminal-side geometry via `turn_mem_recut_second_of_right_eq_right`.
+from the common-terminal-side geometry via {name}`turn_mem_recut_second_of_right_eq_right`.
 The result is a rectangle--pentagon decomposition.
 
-The result is a `GridRectanglePentagonDecomposition` with:
-* `middle`: the middle grid state of the underlying recut (the intermediate state where
-  the two domains meet)
-* `rectangle`: the first recut rectangle
-* `pentagon`: the second recut rectangle promoted to a pentagon via `GridPentagonBetween.ofRightEq`
+The result is a {name}`GridRectanglePentagonDecomposition` with:
+* {name (full := TauCeti.GridTwoStepDecomposition.middle)}`middle`: the middle grid state of the
+  underlying recut (the intermediate state where the two domains meet)
+* {name}`rectangle`: the first recut rectangle
+* {name}`pentagon`: the second recut rectangle promoted to a pentagon via
+  {name}`GridPentagonBetween.ofRightEq`
 
-Use the characterization lemmas below (for example `.middle`) to access the components in
-terms of the underlying recut. -/
+Use the characterization lemmas below (for example
+{forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond_middle`) to access
+the components in terms of the underlying recut. -/
 noncomputable def recutRightEqRightSecond
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)
@@ -286,8 +307,8 @@ noncomputable def recutRightEqRightSecond
       (hsecond.trans D.pentagon.right_eq)
       (D.turn_mem_recut_second_of_right_eq_right hcommon hone hrectangle hpentagon hsecond) }
 
-/-- Unfolding of `recutRightEqRightSecond`. This is the private `rfl` core of the
-characterization lemmas below: since the definition is not `@[expose]`d, an exported proof
+/-- Unfolding of {name}`recutRightEqRightSecond`. This is the private {name}`rfl` core of the
+characterization lemmas below: since the definition is not {attr}`@[expose]`d, an exported proof
 may not unfold its body, so the exported characterizations rewrite with this private
 unfolding instead. -/
 private theorem recutRightEqRightSecond_unfold
@@ -414,7 +435,7 @@ theorem recutRightEqRightSecond_rectangle_top
       (D.recutOfIsEmpty hone hrectangle hpentagon).first.top := by
   rw [D.recutRightEqRightSecond_unfold hcommon hone hrectangle hpentagon hsecond]
 
-/-- The promoted pentagon's terminal side is the grid line replaced by `γ`. -/
+/-- The promoted pentagon's terminal side is the grid line replaced by $`\gamma`. -/
 @[simp]
 theorem recutRightEqRightSecond_pentagon_right
     (D : GridRectanglePentagonDecomposition a s x z)
@@ -559,7 +580,7 @@ theorem coveredSquares_union_recutRightEqRightFirst
       hrectangle hpentagon hfirst).coveredSquares_union_of_isRepartition D
       h.isRepartition
 
-/-- Repartition preserves the product of the `O`-monomials of the underlying rectangles. -/
+/-- Repartition preserves the product of the $`O`-monomials of the underlying rectangles. -/
 theorem OMonomial_mul_OMonomial_recutRightEqRightFirst
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)
@@ -713,7 +734,7 @@ theorem coveredSquares_union_recutRightEqRightSecond
       hrectangle hpentagon hsecond).coveredSquares_union_of_isRepartition D
       h.isRepartition
 
-/-- Repartition preserves the product of the `O`-monomials of the underlying rectangles. -/
+/-- Repartition preserves the product of the $`O`-monomials of the underlying rectangles. -/
 theorem OMonomial_mul_OMonomial_recutRightEqRightSecond
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)
@@ -738,8 +759,8 @@ theorem OMonomial_mul_OMonomial_recutRightEqRightSecond
 
 /-- Columns of an initial subrectangle of the rectangle in a rectangle--pentagon decomposition whose
 terminal side is common: if the pentagon's initial column splits the rectangle, the initial piece
-covers a subset of the rectangle's columns and avoids the commuted column `a`, which the rectangle
-itself covers. -/
+covers a subset of the rectangle's columns and avoids the commuted column {lean}`a`, which the
+rectangle itself covers. -/
 private lemma coveredColumns_initial_piece_rectangle
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.right)

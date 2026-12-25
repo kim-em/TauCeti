@@ -12,6 +12,9 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Same-sum recuts of initial-side pentagons
@@ -31,21 +34,21 @@ equation.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleInitialPentagonDecomposition.recutInitialSelf`: the promoted recut.
-* `TauCeti.GridDiagram.initialPentagonInitialSelfPairs`: the finite family of sources and their
-  recut partners.
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.recutInitialSelf`: the promoted recut.
+* {forward}`TauCeti.GridDiagram.initialPentagonInitialSelfPairs`: the finite family of sources and
+  their recut partners.
 
 ## Main results
 
-* `TauCeti.GridDiagram.recutInitialSelf_mem_rectangleInitialPentagonDecompositions`: counted
-  sources have counted recuts.
-* `TauCeti.GridDiagram.sum_rectangleInitialPentagonWeight_initialSelfPairs_eq_zero`: the paired
-  contribution vanishes in characteristic two.
+* {forward}`TauCeti.GridDiagram.recutInitialSelf_mem_rectangleInitialPentagonDecompositions`:
+  counted sources have counted recuts.
+* {forward}`TauCeti.GridDiagram.sum_rectangleInitialPentagonWeight_initialSelfPairs_eq_zero`: the
+  paired contribution vanishes in characteristic two.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -217,7 +220,7 @@ private theorem recutInitialSelf_first_notMem_columns
       exact Grid.left_mem_cIco (Grid.ne_left_of_mem_cIoo hcol).symm
     exact Finset.disjoint_left.mp (Grid.disjoint_cIco_cIco_of_mem_cIoo hcol) hb' hb
 
-/-- The first rectangle covers the column `finRotate n a` but not the column `a`. -/
+/-- The first rectangle covers the column {lean}`finRotate n a` but not the column {lean}`a`. -/
 private lemma notMem_and_finRotate_mem_first_coveredColumns
     (D : GridRectangleInitialPentagonDecomposition a s x z)
     (hcommon : D.first.left = D.second.left) :

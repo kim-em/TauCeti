@@ -9,33 +9,38 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic.FinCases
 public import TauCeti.KnotTheory.Grid.Diagram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality of grid states
 
-This file records the finite size of the generator set for an `n × n` grid complex. A grid state
-is encoded in `TauCeti.KnotTheory.Grid.Diagram.Basic` as a permutation graph on the columns, so the
-set of grid states is equivalent to `Equiv.Perm (Fin n)` and has cardinality `n!`.
+This file records the finite size of the generator set for an $`n \times n` grid complex. A grid
+state is encoded in {module}`TauCeti.KnotTheory.Grid.Diagram.Basic` as a permutation graph on the
+columns, so the set of grid states is equivalent to {forward_lean}`Equiv.Perm (Fin n)` and has
+cardinality $`n!`.
 
 The statements here are deliberately about the generator set only. They are the counting API
 needed before explicit computations of small fully blocked grid complexes, whose chain module is
-the free `ZMod 2`-module on `GridState n`.
+the free {lean}`ZMod 2`-module on {forward_lean (ns := TauCeti.GridState)}`GridState n`.
 
 ## Main results
 
-* `TauCeti.GridState.card`: there are `n!` grid states on an `n × n` grid.
-* `TauCeti.GridState.card_univ`: the finite generator set has cardinality `n!`.
-* `TauCeti.GridState.subsingletonOfLeOne`: for `n ≤ 1`, grid states are unique.
-* `TauCeti.GridState.card_zero`, `TauCeti.GridState.card_one`, `TauCeti.GridState.card_two`:
-  small-grid cardinalities used as sanity checks for later computations.
-* `TauCeti.GridState.twoByTwoId` and `TauCeti.GridState.twoByTwoSwap`: the two named states in
-  grid size two.
-* `TauCeti.GridState.eq_twoByTwoId_or_eq_twoByTwoSwap`: every `2 × 2` grid state is one of the
-  two named states.
+* {forward}`TauCeti.GridState.card`: there are $`n!` grid states on an $`n \times n` grid.
+* {forward}`TauCeti.GridState.card_univ`: the finite generator set has cardinality $`n!`.
+* {forward}`TauCeti.GridState.subsingletonOfLeOne`: for $`n \le 1`, grid states are unique.
+* {forward}`TauCeti.GridState.card_zero`, {forward}`TauCeti.GridState.card_one`,
+  {forward}`TauCeti.GridState.card_two`: small-grid cardinalities used as sanity checks for later
+  computations.
+* {forward}`TauCeti.GridState.twoByTwoId` and {forward}`TauCeti.GridState.twoByTwoSwap`: the two
+  named states in grid size two.
+* {forward}`TauCeti.GridState.eq_twoByTwoId_or_eq_twoByTwoSwap`: every $`2 \times 2` grid state is
+  one of the two named states.
 
 ## References
 
-The encoding follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3: a
+The encoding follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3: a
 grid state is one occupied grid point in every row and every column.
 -/
 
@@ -47,16 +52,16 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The number of grid states on an `n × n` grid is `n!`. -/
+/-- The number of grid states on an $`n \times n` grid is $`n!`. -/
 @[simp]
 theorem card (n : ℕ) : Fintype.card (GridState n) = n.factorial := by
   rw [Fintype.card_congr (equivPerm n), Fintype.card_perm, Fintype.card_fin]
 
-/-- The universe finite set of grid states has cardinality `n!`. -/
+/-- The universe finite set of grid states has cardinality $`n!`. -/
 theorem card_univ (n : ℕ) : (Finset.univ : Finset (GridState n)).card = n.factorial := by
   rw [Finset.card_univ, card]
 
-/-- The natural cardinality of grid states is `n!`. -/
+/-- The natural cardinality of grid states is $`n!`. -/
 theorem natCard (n : ℕ) : Nat.card (GridState n) = n.factorial := by
   rw [Nat.card_eq_fintype_card, card]
 
@@ -64,11 +69,11 @@ theorem natCard (n : ℕ) : Nat.card (GridState n) = n.factorial := by
 theorem card_zero : Fintype.card (GridState 0) = 1 := by
   simp
 
-/-- There is one grid state on a `1 × 1` grid. -/
+/-- There is one grid state on a $`1 \times 1` grid. -/
 theorem card_one : Fintype.card (GridState 1) = 1 := by
   simp
 
-/-- There are two grid states on a `2 × 2` grid. -/
+/-- There are two grid states on a $`2 \times 2` grid. -/
 theorem card_two : Fintype.card (GridState 2) = 2 := by
   simp
 
@@ -93,19 +98,19 @@ instance instUniqueZero : Unique (GridState 0) :=
 theorem default_zero_eq : (default : GridState 0) = (equivPerm 0).symm 1 :=
   Subsingleton.elim _ _
 
-/-- There is a unique grid state on a `1 × 1` grid. -/
+/-- There is a unique grid state on a $`1 \times 1` grid. -/
 instance instUniqueOne : Unique (GridState 1) :=
   letI : Subsingleton (GridState 1) := subsingletonOfLeOne (Nat.le_refl 1)
   { default := (equivPerm 1).symm 1
     uniq := fun _ => Subsingleton.elim _ _ }
 
-/-- The unique `1 × 1` grid state sends the only column to the only row. -/
+/-- The unique $`1 \times 1` grid state sends the only column to the only row. -/
 @[simp]
 theorem apply_eq_zero (x : GridState 1) (c : Fin 1) : x c = 0 := by
   fin_cases c
   exact Subsingleton.elim _ _
 
-/-- The two grid states on a `2 × 2` grid are exactly the identity and the transposition. -/
+/-- The two grid states on a $`2 \times 2` grid are exactly the identity and the transposition. -/
 theorem eq_equivPerm_symm_one_or_eq_equivPerm_symm_swap (x : GridState 2) :
     x = (equivPerm 2).symm 1 ∨ x = (equivPerm 2).symm (Equiv.swap 0 1) := by
   have hne : x 1 ≠ x 0 := fun h => Fin.zero_ne_one (x.toPerm.injective h.symm)
@@ -132,39 +137,39 @@ theorem eq_equivPerm_symm_one_or_eq_equivPerm_symm_swap (x : GridState 2) :
   · exact Or.inl (by rw [Equiv.eq_symm_apply, equivPerm_apply, h])
   · exact Or.inr (by rw [Equiv.eq_symm_apply, equivPerm_apply, h])
 
-/-- The identity grid state on a `2 × 2` grid. -/
+/-- The identity grid state on a $`2 \times 2` grid. -/
 abbrev twoByTwoId : GridState 2 :=
   (equivPerm 2).symm 1
 
-/-- The transposition grid state on a `2 × 2` grid. -/
+/-- The transposition grid state on a $`2 \times 2` grid. -/
 abbrev twoByTwoSwap : GridState 2 :=
   (equivPerm 2).symm (Equiv.swap 0 1)
 
-/-- The identity two-by-two state sends column `0` to row `0`. -/
+/-- The identity two-by-two state sends column $`0` to row $`0`. -/
 @[simp]
 theorem twoByTwoId_zero : twoByTwoId 0 = 0 :=
   rfl
 
-/-- The identity two-by-two state sends column `1` to row `1`. -/
+/-- The identity two-by-two state sends column $`1` to row $`1`. -/
 @[simp]
 theorem twoByTwoId_one : twoByTwoId 1 = 1 :=
   rfl
 
-/-- The transposition two-by-two state sends column `0` to row `1`. -/
+/-- The transposition two-by-two state sends column $`0` to row $`1`. -/
 theorem twoByTwoSwap_zero : twoByTwoSwap 0 = 1 := by
   simp [twoByTwoSwap]
 
-/-- The transposition two-by-two state sends column `1` to row `0`. -/
+/-- The transposition two-by-two state sends column $`1` to row $`0`. -/
 theorem twoByTwoSwap_one : twoByTwoSwap 1 = 0 := by
   simp [twoByTwoSwap]
 
-/-- The two named `2 × 2` grid states are distinct. -/
+/-- The two named $`2 \times 2` grid states are distinct. -/
 theorem twoByTwoId_ne_twoByTwoSwap : twoByTwoId ≠ twoByTwoSwap := by
   intro h
   exact (Fin.zero_ne_one : (0 : Fin 2) ≠ 1) (by
     simpa using congrArg (fun x : GridState 2 => x 0) h)
 
-/-- Every `2 × 2` grid state is either the identity state or the transposition state. -/
+/-- Every $`2 \times 2` grid state is either the identity state or the transposition state. -/
 theorem eq_twoByTwoId_or_eq_twoByTwoSwap (x : GridState 2) :
     x = twoByTwoId ∨ x = twoByTwoSwap :=
   by simpa [twoByTwoId, twoByTwoSwap] using eq_equivPerm_symm_one_or_eq_equivPerm_symm_swap x

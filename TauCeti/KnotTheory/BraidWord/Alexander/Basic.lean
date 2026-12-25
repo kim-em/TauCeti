@@ -9,53 +9,60 @@ public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.Burau.Basic
 public import TauCeti.KnotTheory.PDCode.Alexander.Basic
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander module of a closed braid
 
-The Alexander module of the closure of a braid word `w` on `n` strands, read off its PD-code
-through the Wirtinger presentation, is the cokernel of `burau β - 1` acting on column vectors,
-where `burau β` is the unreduced Burau matrix at `t = T` of the braid `β` that `w` represents:
+The Alexander module of the closure of a braid word $`w` on $`n` strands, read off its PD-code
+through the Wirtinger presentation, is the cokernel of $`\operatorname{burau}(\beta) - 1` acting on
+column vectors, where $`\operatorname{burau}(\beta)` is the unreduced Burau matrix at $`t = T` of
+the braid $`\beta` that $`w` represents:
 
-`w.closure.AlexanderModule ≃ (Fin n → ℤ[T;T⁻¹]) ⧸ range (burau β - 1)`.
+$`\operatorname{AlexanderModule}(\operatorname{closure}(w)) \simeq (\operatorname{Fin}(n) \to \mathbb{Z}[T;T^{-1}]) / \operatorname{range}(\operatorname{burau}(\beta) - 1)`.
 
-Here the Alexander module is the unreduced one, `TauCeti.OrientedPDCode.AlexanderModule`, which
-keeps a free `ℤ[T;T⁻¹]` summand (for the trivial braid on one strand both sides are
-`ℤ[T;T⁻¹]`); `TauCeti.OrientedPDCode.ReducedAlexanderModule` removes it.
+Here the Alexander module is the unreduced one, {name}`TauCeti.OrientedPDCode.AlexanderModule`,
+which keeps a free $`\mathbb{Z}[T;T^{-1}]` summand (for the trivial braid on one strand both sides
+are $`\mathbb{Z}[T;T^{-1}]`);
+{name (scope := "TauCeti.KnotTheory.PDCode.Alexander.Reduced")}`TauCeti.OrientedPDCode.ReducedAlexanderModule`
+removes it.
 
-Hence the elementary ideal `E_k` of the closure is the ideal of `(n - k)`-minors of `burau β - 1`
-(`TauCeti.BraidWord.elementaryIdeal_closure`). This is the presentation-changing step joining the
-diagram algorithm for the Alexander invariants to the Burau algorithm.
+Hence the elementary ideal $`E_k` of the closure is the ideal of $`(n - k)`-minors of
+$`\operatorname{burau}(\beta) - 1` ({forward}`TauCeti.BraidWord.elementaryIdeal_closure`). This is
+the presentation-changing step joining the diagram algorithm for the Alexander invariants to the
+Burau algorithm.
 
-The isomorphism is the classical elimination of the Wirtinger generators of a closed braid.
-Cutting the braid at height `k`, just below its `k`-th letter, the generators met there are
-determined by those at the bottom: the Burau matrix of a crossing is exactly the matrix of its
-crossing relations, written in the basis `T ^ (-p) • e p` of the strand positions `p`. So the
-generator on position `p` at height `k` is sent to `T ^ (-p)` times the class of the `p`-th column
-of the Burau matrix of the first `k` letters. Closing the braid identifies the top with the
-bottom, which is the relation `burau β - 1`. Strand positions crossed by no letter close up to
+The isomorphism is the classical elimination of the Wirtinger generators of a closed braid. Cutting
+the braid at height $`k`, just below its $`k`-th letter, the generators met there are determined by
+those at the bottom: the Burau matrix of a crossing is exactly the matrix of its crossing relations,
+written in the basis $`T^{-p} \cdot e p` of the strand positions $`p`. So the generator on position
+$`p` at height $`k` is sent to $`T^{-p}` times the class of the $`p`-th column of the Burau matrix
+of the first $`k` letters. Closing the braid identifies the top with the bottom, which is the
+relation $`\operatorname{burau}(\beta) - 1`. Strand positions crossed by no letter close up to
 crossing-free circles, whose generators are free; the Burau matrix fixes their basis vectors.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.closureAlexanderModuleEquiv`: the unreduced Alexander module of the closure
-  is the cokernel of the Burau matrix minus the identity.
+* {forward}`TauCeti.BraidWord.closureAlexanderModuleEquiv`: the unreduced Alexander module of the
+  closure is the cokernel of the Burau matrix minus the identity.
 
 ## Main results
 
-* `TauCeti.BraidWord.closureAlexanderModuleEquiv_incomingSlot`,
-  `TauCeti.BraidWord.closureAlexanderModuleEquiv_outgoingSlot` and
-  `TauCeti.BraidWord.closureAlexanderModuleEquiv_crossinglessGenerator`: its values on the
+* {forward}`TauCeti.BraidWord.closureAlexanderModuleEquiv_incomingSlot`,
+  {forward}`TauCeti.BraidWord.closureAlexanderModuleEquiv_outgoingSlot` and
+  {forward}`TauCeti.BraidWord.closureAlexanderModuleEquiv_crossinglessGenerator`: its values on the
   generators.
-* `TauCeti.BraidWord.elementaryIdeal_closure`: the elementary ideals of the closure are the
+* {forward}`TauCeti.BraidWord.elementaryIdeal_closure`: the elementary ideals of the closure are the
   ideals of minors of the Burau matrix minus the identity.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82,
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82,
   Princeton University Press (1974), Chapter 3 (the Burau matrix of a braid presents the
   Alexander module of its closure).
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Graduate Texts in Mathematics 57,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Graduate Texts in Mathematics 57,
   Springer (1977), Chapters VI–VII (the Wirtinger presentation and the Alexander matrix).
 -/
 
@@ -75,10 +82,10 @@ variable {n : ℕ} (w : BraidWord n)
 
 /-! ### The Burau matrices of the letters and of the prefixes -/
 
-/-- The Laurent variable `T` as a unit. -/
+/-- The Laurent variable {name}`T` as a unit. -/
 private abbrev tUnit : ℤ[T;T⁻¹]ˣ := (isUnit_T 1).unit
 
-/-- The Burau matrix of the braid of the first `k` letters. -/
+/-- The Burau matrix of the braid of the first {lean}`k` letters. -/
 private def prefixMatrix (k : ℕ) : Matrix (Fin n) (Fin n) ℤ[T;T⁻¹] :=
   burau n tUnit (toBraid (w.take k))
 
@@ -99,7 +106,7 @@ private theorem prefixMatrix_succ (j : Fin w.length) :
     List.getElem?_eq_getElem j.isLt, Option.toList_some, toBraid_append, map_mul, Units.val_mul,
     toBraid_cons, toBraid_nil, mul_one]
 
-/-- The basis vector `T ^ (-p) • e p` of a strand position, in which the Burau matrix of a letter
+/-- The basis vector $`T^{-p} \cdot e p` of a strand position, in which the Burau matrix of a letter
 is the matrix of the Wirtinger relations of its crossing. -/
 private def twist (p : Fin n) : Fin n → ℤ[T;T⁻¹] :=
   Pi.single p (T (-(p : ℤ)))
@@ -109,8 +116,8 @@ private theorem single_one_eq_smul_twist (q : Fin n) :
   rw [twist, ← Pi.single_smul', smul_eq_mul, ← T_add]
   simp
 
-/-- The coefficient of the rank-one part of the Burau matrix of a letter: `1` for a positive
-letter and `T⁻¹` for a negative one. -/
+/-- The coefficient of the rank-one part of the Burau matrix of a letter: $`1` for a positive
+letter and $`T^{-1}` for a negative one. -/
 private def letterCoeff (ε : ℤˣ) : ℤ[T;T⁻¹] :=
   if ε = 1 then 1 else T (-1)
 
@@ -176,8 +183,8 @@ private theorem letterMatrix_mulVec_twist_strandSucc (x : Fin (n - 1) × ℤˣ) 
 
 /-! ### The first crossing above a height -/
 
-/-- The first crossing involving the strand position `p` at or above the height `m`, that is,
-among the letters numbered `m` or more. -/
+/-- The first crossing involving the strand position {lean}`p` at or above the height {lean}`m`,
+that is, among the letters numbered {lean}`m` or more. -/
 private def firstAbove (p : Fin n) (m : ℕ) : Option (Fin w.length) :=
   (w.crossingsAt p).find? fun k ↦ m ≤ (k : ℕ)
 
@@ -263,12 +270,12 @@ private theorem firstAbove_succ_of_mem {p : Fin n} {j : Fin w.length}
 
 /-! ### The forward map, to the Burau cokernel -/
 
-/-- The relations of the Burau cokernel: the columns of `burau β - 1`. -/
+/-- The relations of the Burau cokernel: the columns of $`\operatorname{burau}(\beta) - 1`. -/
 private abbrev burauRelations : Submodule ℤ[T;T⁻¹] (Fin n → ℤ[T;T⁻¹]) :=
   LinearMap.range ((burau n tUnit w.toBraid : Matrix (Fin n) (Fin n) ℤ[T;T⁻¹]) - 1).mulVecLin
 
-/-- The class in the Burau cokernel of the twisted `p`-th column of the Burau matrix of the
-first `m` letters: the image of the generator on position `p` at height `m`. -/
+/-- The class in the Burau cokernel of the twisted {lean}`p`-th column of the Burau matrix of the
+first {lean}`m` letters: the image of the generator on position {lean}`p` at height {lean}`m`. -/
 private def cokerValue (m : ℕ) (p : Fin n) :
     (Fin n → ℤ[T;T⁻¹]) ⧸ w.burauRelations :=
   w.burauRelations.mkQ (w.prefixMatrix m *ᵥ twist p)
@@ -279,13 +286,13 @@ private theorem prefixMatrix_succ_mulVec_twist_of_not_mem {p : Fin n} {j : Fin w
   rw [mem_crossingsAt, not_or] at hj
   rw [prefixMatrix_succ, ← mulVec_mulVec, letterMatrix_mulVec_twist_of_ne _ hj.1 hj.2]
 
-/-- The height of the first crossing along `p` at or above the height `m`, or the top height if
-there is none. -/
+/-- The height of the first crossing along {lean}`p` at or above the height {lean}`m`, or the top
+height if there is none. -/
 private def aboveHeight (p : Fin n) (m : ℕ) : ℕ :=
   ((w.firstAbove p m).map Fin.val).getD w.length
 
-/-- The twisted `p`-th column of the prefix Burau matrices is constant between consecutive
-crossings along `p`. -/
+/-- The twisted {lean}`p`-th column of the prefix Burau matrices is constant between consecutive
+crossings along {lean}`p`. -/
 private theorem prefixMatrix_mulVec_twist_aboveHeight (p : Fin n) {m : ℕ}
     (hm : m ≤ w.length) :
     w.prefixMatrix m *ᵥ twist p = w.prefixMatrix (w.aboveHeight p m) *ᵥ twist p := by
@@ -309,8 +316,8 @@ private theorem cokerValue_aboveHeight (p : Fin n) {m : ℕ} (hm : m ≤ w.lengt
     w.cokerValue m p = w.cokerValue (w.aboveHeight p m) p := by
   rw [cokerValue, cokerValue, w.prefixMatrix_mulVec_twist_aboveHeight p hm]
 
-/-- The arc leaving a crossing upwards along `p` carries the same value as at the next crossing
-along `p`. -/
+/-- The arc leaving a crossing upwards along {lean}`p` carries the same value as at the next
+crossing along {lean}`p`. -/
 private theorem cokerValue_succ_eq_nextCrossing {p : Fin n} {j : Fin w.length}
     (hj : j ∈ w.crossingsAt p) :
     w.cokerValue (j + 1) p = w.cokerValue (w.nextCrossing p j) p := by
@@ -429,11 +436,11 @@ private theorem toCoker_inr (c : Fin w.closure.crossinglessComponentCount) :
 
 /-! ### The inverse map, from the Burau cokernel -/
 
-/-- The generator of the incoming slot of a crossing along `p`. -/
+/-- The generator of the incoming slot of a crossing along {lean}`p`. -/
 private def inGen (j : Fin w.length) (p : Fin n) : w.closure.AlexanderModule :=
   w.closure.alexanderGenerator (.inl (w.closure.crossing j (w.incomingSlot j p)))
 
-/-- The generator of the outgoing slot of a crossing along `p`. -/
+/-- The generator of the outgoing slot of a crossing along {lean}`p`. -/
 private def outGen (j : Fin w.length) (p : Fin n) : w.closure.AlexanderModule :=
   w.closure.alexanderGenerator (.inl (w.closure.crossing j (w.outgoingSlot j p)))
 
@@ -447,12 +454,12 @@ private def crossinglessGen (p : Fin n) : w.closure.AlexanderModule :=
   if h : w.crossingsAt p = [] then w.closure.alexanderGenerator (.inr (w.crossinglessIndex h))
   else 0
 
-/-- The generator on `p` at the bottom of the braid. -/
+/-- The generator on {lean}`p` at the bottom of the braid. -/
 private def bottomGen (p : Fin n) : w.closure.AlexanderModule :=
   (w.firstAbove p 0).elim (w.crossinglessGen p) fun j ↦ w.inGen j p
 
-/-- The generator on `p` at the height `m`: that of the first crossing along `p` at or above `m`,
-or of the bottom of the braid if there is none. -/
+/-- The generator on {lean}`p` at the height {lean}`m`: that of the first crossing along {lean}`p`
+at or above {lean}`m`, or of the bottom of the braid if there is none. -/
 private def levelGen (m : ℕ) (p : Fin n) : w.closure.AlexanderModule :=
   (w.firstAbove p m).elim (w.bottomGen p) fun j ↦ w.inGen j p
 
@@ -493,8 +500,8 @@ private theorem levelGen_crossing_strandSucc (j : Fin w.length) :
     inGen, inGen, outgoingSlot_strandSucc, incomingSlot_strand, incomingSlot_strandSucc]
   simpa using (w.closure.alexanderGenerator_crossing_add_two j 3).symm
 
-/-- The inverse map on the free module: the basis vector of `q` goes to `T ^ q` times the
-generator on `q` at the bottom of the braid. -/
+/-- The inverse map on the free module: the basis vector of $`q` goes to $`T^q` times the
+generator on $`q` at the bottom of the braid. -/
 private def ofFree : (Fin n → ℤ[T;T⁻¹]) →ₗ[ℤ[T;T⁻¹]] w.closure.AlexanderModule :=
   Fintype.linearCombination ℤ[T;T⁻¹] fun q ↦ (T (q : ℤ) : ℤ[T;T⁻¹]) • w.levelGen 0 q
 
@@ -502,8 +509,8 @@ private theorem ofFree_twist (p : Fin n) : w.ofFree (twist p) = w.levelGen 0 p :
   rw [ofFree, twist, Fintype.linearCombination_apply_single, smul_smul, ← T_add]
   simp
 
-/-- The generator on `p` at the height `m` is the image of the twisted `p`-th column of the
-Burau matrix of the first `m` letters. -/
+/-- The generator on {lean}`p` at the height {lean}`m` is the image of the twisted {lean}`p`-th
+column of the Burau matrix of the first {lean}`m` letters. -/
 private theorem ofFree_prefixMatrix_mulVec_twist (p : Fin n) {m : ℕ} (hm : m ≤ w.length) :
     w.ofFree (w.prefixMatrix m *ᵥ twist p) = w.levelGen m p := by
   induction m generalizing p with
@@ -528,7 +535,8 @@ private theorem ofFree_prefixMatrix_mulVec_twist (p : Fin n) {m : ℕ} (hm : m �
       rw [letterMatrix_mulVec_twist_of_ne _ hp.1 hp.2, ih _ hmL.le, hj,
         ← w.levelGen_succ_of_not_mem (j := j) (by simpa [not_or] using hp)]
 
-/-- The inverse map: the closing relations `burau β - 1` hold among the bottom generators. -/
+/-- The inverse map: the closing relations $`\operatorname{burau}(\beta) - 1` hold among the bottom
+generators. -/
 private def ofCoker :
     (Fin n → ℤ[T;T⁻¹]) ⧸ w.burauRelations →ₗ[ℤ[T;T⁻¹]] w.closure.AlexanderModule :=
   w.burauRelations.liftQ w.ofFree <| LinearMap.range_le_ker_iff.2 <| by
@@ -561,7 +569,7 @@ private theorem ofCoker_slotValue_outgoingSlot {p : Fin n} {j : Fin w.length}
   rw [w.slotValue_outgoingSlot hj, w.ofCoker_cokerValue p j.isLt, w.levelGen_succ_of_mem hj, outGen,
     crossing_closure]
 
-/-- The bottom generator on `q` is sent to the class of `T ^ (-q) • e q`. -/
+/-- The bottom generator on {lean}`q` is sent to the class of $`T^{-q} \cdot e q`. -/
 private theorem toCoker_levelGen_zero (q : Fin n) :
     w.toCoker (w.levelGen 0 q) = w.burauRelations.mkQ (twist q) := by
   rw [levelGen]
@@ -580,10 +588,10 @@ private theorem toCoker_levelGen_zero (q : Fin n) :
 
 /-! ### The isomorphism -/
 
-/-- **The Alexander module of a closed braid is the Burau cokernel.** For a braid word `w` on
-`n` strands representing the braid `β`, the unreduced Alexander module of the closure of `w` is
-isomorphic to the cokernel of `burau β - 1`, the unreduced Burau matrix at `t = T` minus the
-identity, acting on column vectors. -/
+/-- *The Alexander module of a closed braid is the Burau cokernel.* For a braid word {lean}`w` on
+{lean}`n` strands representing the braid $`\beta`, the unreduced Alexander module of the closure of
+{lean}`w` is isomorphic to the cokernel of $`\operatorname{burau}(\beta) - 1`, the unreduced Burau
+matrix at $`t = T` minus the identity, acting on column vectors. -/
 def closureAlexanderModuleEquiv :
     w.closure.AlexanderModule ≃ₗ[ℤ[T;T⁻¹]] (Fin n → ℤ[T;T⁻¹]) ⧸
       LinearMap.range ((burau n (isUnit_T (R := ℤ) 1).unit w.toBraid :
@@ -617,8 +625,8 @@ def closureAlexanderModuleEquiv :
         exact w.crossinglessPosition_strictMono.injective
           (w.crossinglessPosition_crossinglessIndex hc))
 
-/-- The generator of the slot at which a strand enters a crossing from below along `p` is sent to
-`T ^ (-p)` times the class of the `p`-th column of the Burau matrix of the letters below the
+/-- The generator of the slot at which a strand enters a crossing from below along {lean}`p` is sent
+to $`T^{-p}` times the class of the {lean}`p`-th column of the Burau matrix of the letters below the
 crossing. -/
 theorem closureAlexanderModuleEquiv_incomingSlot {p : Fin n} {j : Fin w.length}
     (hj : j ∈ w.crossingsAt p) :
@@ -629,8 +637,8 @@ theorem closureAlexanderModuleEquiv_incomingSlot {p : Fin n} {j : Fin w.length}
   rw [closureAlexanderModuleEquiv, LinearEquiv.coe_ofLinearMap, crossing_closure, toCoker_inl,
     w.slotValue_incomingSlot hj, cokerValue, prefixMatrix, twist, Submodule.mkQ_apply]
 
-/-- The generator of the slot at which a strand leaves a crossing upwards along `p` is sent to
-`T ^ (-p)` times the class of the `p`-th column of the Burau matrix of the letters up to and
+/-- The generator of the slot at which a strand leaves a crossing upwards along {lean}`p` is sent to
+$`T^{-p}` times the class of the {lean}`p`-th column of the Burau matrix of the letters up to and
 including the crossing. -/
 theorem closureAlexanderModuleEquiv_outgoingSlot {p : Fin n} {j : Fin w.length}
     (hj : j ∈ w.crossingsAt p) :
@@ -641,8 +649,8 @@ theorem closureAlexanderModuleEquiv_outgoingSlot {p : Fin n} {j : Fin w.length}
   rw [closureAlexanderModuleEquiv, LinearEquiv.coe_ofLinearMap, crossing_closure, toCoker_inl,
     w.slotValue_outgoingSlot hj, cokerValue, prefixMatrix, twist, Submodule.mkQ_apply]
 
-/-- The generator of a crossing-free circle is sent to `T ^ (-p)` times the class of the basis
-vector of its strand position `p`. -/
+/-- The generator of a crossing-free circle is sent to $`T^{-p}` times the class of the basis
+vector of its strand position $`p`. -/
 @[simp]
 theorem closureAlexanderModuleEquiv_crossinglessGenerator
     (c : Fin w.closure.crossinglessComponentCount) :
@@ -652,9 +660,10 @@ theorem closureAlexanderModuleEquiv_crossinglessGenerator
   rw [closureAlexanderModuleEquiv, LinearEquiv.coe_ofLinearMap, toCoker_inr, cokerValue,
     prefixMatrix_zero, one_mulVec, twist, Submodule.mkQ_apply]
 
-/-- **The elementary ideals of a closed braid are Burau minors.** The `k`-th elementary ideal of
-the closure of a braid word on `n` strands is generated by the `(n - k)`-minors of `burau β - 1`,
-the unreduced Burau matrix at `t = T` of the represented braid minus the identity. -/
+/-- *The elementary ideals of a closed braid are Burau minors.* The {lean}`k`-th elementary ideal of
+the closure of a braid word on {lean}`n` strands is generated by the $`(n - k)`-minors of
+$`\operatorname{burau}(\beta) - 1`, the unreduced Burau matrix at $`t = T` of the represented braid
+minus the identity. -/
 theorem elementaryIdeal_closure (k : ℕ) :
     w.closure.elementaryIdeal k =
       (LinearMap.range ((burau n (isUnit_T (R := ℤ) 1).unit w.toBraid :

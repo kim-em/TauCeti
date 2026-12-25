@@ -10,29 +10,32 @@ public import TauCeti.KnotTheory.PDCode.Circle
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.Data.List.Rotate
 import TauCeti.KnotTheory.BraidWord.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closure of a braid word with an added uncrossed strand
 
-The word `TauCeti.BraidWord.strandIncl w` is `w` on one strand more, whose new top strand no letter
-crosses. In its closure the new strand closes up to a crossing-free circle, and the rest of the
-closure is that of `w`: the closure of `w.strandIncl` is the closure of `w` with a circle adjoined,
-up to renaming crossings and half-edges along the equality of lengths
-(`TauCeti.BraidWord.closure_strandIncl`). This is the diagram-level form of the fact that adding
-an uncrossed strand to a braid adds a split unknot to its closure.
+The word {forward_lean}`TauCeti.BraidWord.strandIncl w` is $`w` on one strand more, whose new top
+strand no letter crosses. In its closure the new strand closes up to a crossing-free circle, and the
+rest of the closure is that of $`w`: the closure of {forward_lean}`TauCeti.BraidWord.strandIncl w`
+is the closure of $`w` with a circle adjoined, up to renaming crossings and half-edges along the
+equality of lengths ({forward}`TauCeti.BraidWord.closure_strandIncl`). This is the diagram-level
+form of the fact that adding an uncrossed strand to a braid adds a split unknot to its closure.
 
 ## Main results
 
-* `TauCeti.BraidWord.crossingsAt_strandIncl_castSucc` and
-  `TauCeti.BraidWord.crossingsAt_strandIncl_last`: along an old position the word with an added
-  strand meets the same crossings, and the new position meets none.
-* `TauCeti.BraidWord.closure_strandIncl`: the closure gains one crossing-free circle.
-* `TauCeti.BraidWord.normalizedKauffmanBracket_closure_strandIncl`: so its normalized Kauffman
-  bracket is multiplied by the loop value.
+* {forward}`TauCeti.BraidWord.crossingsAt_strandIncl_castSucc` and
+  {forward}`TauCeti.BraidWord.crossingsAt_strandIncl_last`: along an old position the word with an
+  added strand meets the same crossings, and the new position meets none.
+* {forward}`TauCeti.BraidWord.closure_strandIncl`: the closure gains one crossing-free circle.
+* {forward}`TauCeti.BraidWord.normalizedKauffmanBracket_closure_strandIncl`: so its normalized
+  Kauffman bracket is multiplied by the loop value.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
 -/
 
@@ -44,7 +47,7 @@ open BraidGroup PDCode
 
 variable {n : ℕ} (w : BraidWord (n + 1))
 
-/-- The crossings of `w.strandIncl` are those of `w`. -/
+/-- The crossings of {lean}`w.strandIncl` are those of {lean}`w`. -/
 private abbrev strandInclCross : Fin w.length ≃ Fin (w.strandIncl).length :=
   finCongr (length_strandIncl w).symm
 
@@ -54,7 +57,8 @@ private theorem getElem_strandIncl (j : Fin w.length) :
   simp only [strandInclCross, finCongr_apply, Fin.val_cast, strandIncl_def]
   rw [List.getElem_map]
 
-/-- Along an old strand position, the word with an added strand meets the same crossings as `w`.
+/-- Along an old strand position, the word with an added strand meets the same crossings as
+{lean}`w`.
 -/
 theorem crossingsAt_strandIncl_castSucc (p : Fin (n + 1)) :
     (w.strandIncl).crossingsAt p.castSucc =
@@ -110,9 +114,9 @@ private theorem crossinglessComponentCount_closure_strandIncl :
   simp only [crossinglessComponentCount_closure, Finset.card_filter, Fin.sum_univ_castSucc,
     crossingsAt_strandIncl_castSucc, List.map_eq_nil_iff, crossingsAt_strandIncl_last, ite_true]
 
-/-- **Adding an uncrossed strand adds a circle.** The closure of `w.strandIncl` is the closure of
-`w` with a crossing-free circle adjoined, with crossings and half-edges renamed along the equality
-of the lengths of the two words. -/
+/-- *Adding an uncrossed strand adds a circle.* The closure of {lean}`w.strandIncl` is the closure
+of {lean}`w` with a crossing-free circle adjoined, with crossings and half-edges renamed along the
+equality of the lengths of the two words. -/
 theorem closure_strandIncl :
     closure w.strandIncl =
       (OrientedPDCode.adjoinCircle w.closure true).relabel
@@ -162,7 +166,7 @@ theorem closure_strandIncl :
       Multiset.replicate_succ]
 
 /-- Adding an uncrossed strand multiplies the normalized Kauffman bracket of the closure by the
-loop value `δ = -(A² + A⁻²)`. -/
+loop value $`\delta = -(A^2 + A^{-2})`. -/
 theorem normalizedKauffmanBracket_closure_strandIncl {R : Type*} [CommRing R] (a : Rˣ) :
     (closure w.strandIncl).normalizedKauffmanBracket a =
       TemperleyLieb.jonesDelta a * w.closure.normalizedKauffmanBracket a := by

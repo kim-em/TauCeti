@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Homology.Alexander
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Alexander grading on knot grid homology over `R[U]`
+# The Alexander grading on knot grid homology over $`R[U]`
 
 For a knot grid the Alexander grading of the concrete cycle quotient transports to the
-categorical unblocked homology `GH⁻`. The knot module structure identifies the action of `U`
+categorical unblocked homology $`GH^-`. The knot module structure identifies the action of $`U`
 with that of every grid variable. Since each grid variable lowers Alexander degree by one,
-so does `U`. This is the grading property used to define the grid concordance invariant from the
+so does $`U`. This is the grading property used to define the grid concordance invariant from the
 top non-torsion degree.
 
-Two knot grids, possibly of different sizes, have isomorphic `GH⁻` as Alexander-graded
-`R[U]`-modules when some `R[U]`-linear equivalence between their homologies preserves the
-Alexander grading (`GridDiagram.IsKnot.UnblockedHomologyIsomorphic`). This relation is reflexive,
-symmetric and transitive. The maps that grid moves induce on `GH⁻` are initially packaged as
-semilinear maps over the polynomial rings in the grid variables, along a ring homomorphism such as
-a renaming of the variables. When that homomorphism commutes with the evaluation `V_j ↦ U`, the
-underlying function is `R[U]`-linear (`GridDiagram.IsKnot.unblockedHomologyLinearMapOfSemilinear`,
-in `Homology/Unblocked.lean`), so such a map that is bijective and preserves the Alexander grading
-witnesses the relation (`GridDiagram.IsKnot.UnblockedHomologyIsomorphic.of_semilinearMap`). The
-grid-move invariance theorems for `GH⁻` are stated for the bigraded relation, through
-`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`
-(`Homology/Bigraded/Relation.lean`), and the Alexander-graded relation is recovered from them by
-forgetting the Maslov grading.
+Two knot grids, possibly of different sizes, have isomorphic $`GH^-` as Alexander-graded
+$`R[U]`-modules when some $`R[U]`-linear equivalence between their homologies preserves the
+Alexander grading
+({forward (full := TauCeti.GridDiagram.IsKnot.UnblockedHomologyIsomorphic)}`GridDiagram.IsKnot.UnblockedHomologyIsomorphic`).
+This relation is reflexive, symmetric and transitive. The maps that grid moves induce on $`GH^-` are
+initially packaged as semilinear maps over the polynomial rings in the grid variables, along a ring
+homomorphism such as a renaming of the variables. When that homomorphism commutes with the
+evaluation $`V_j \mapsto U`, the underlying function is $`R[U]`-linear
+({name (full := TauCeti.GridDiagram.IsKnot.unblockedHomologyLinearMapOfSemilinear)}`GridDiagram.IsKnot.unblockedHomologyLinearMapOfSemilinear`,
+in {module}`TauCeti.KnotTheory.Grid.Homology.Unblocked`), so such a map that is bijective and
+preserves the Alexander grading witnesses the relation
+({forward (full := TauCeti.GridDiagram.IsKnot.UnblockedHomologyIsomorphic.of_semilinearMap)}`GridDiagram.IsKnot.UnblockedHomologyIsomorphic.of_semilinearMap`).
+The grid-move invariance theorems for $`GH^-` are stated for the bigraded relation, through
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.Bigraded.Relation")}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`
+({module -checked}`TauCeti.KnotTheory.Grid.Homology.Bigraded.Relation`), and the Alexander-graded
+relation is recovered from them by forgetting the Maslov grading.
 
-The Alexander grading and the convention that `U` has degree `-1` follow
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 4 and 6.
+The Alexander grading and the convention that $`U` has degree $`-1` follow
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 4 and 6.
 -/
 
 public section
@@ -45,12 +51,12 @@ namespace GridDiagram.IsKnot
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot) (R : Type*)
   [CommRing R] [CharP R 2]
 
-/-- The Alexander grading of the `R[U]`-module `GH⁻` of a knot grid. -/
+/-- The Alexander grading of the $`R[U]`-module $`GH^-` of a knot grid. -/
 noncomputable def alexanderUnblockedHomologyGrading : InternalGrading R (G.unblockedHomology R) ℤ :=
   (hG.toOddComponentGridDiagram).alexanderUnblockedHomologyGrading R
 
 /-- Over any commutative ring of characteristic two, each Alexander piece of knot grid homology
-`GH⁻` is finitely generated over the ground ring. -/
+$`GH^-` is finitely generated over the ground ring. -/
 instance finite_alexanderUnblockedHomologyGrading_piece (a : ℤ) :
     Module.Finite R ((hG.alexanderUnblockedHomologyGrading R).piece a) := by
   rw [alexanderUnblockedHomologyGrading]
@@ -66,7 +72,7 @@ theorem mem_alexanderUnblockedHomologyGrading_piece_iff (a : ℤ)
         ((hG.toOddComponentGridDiagram).alexanderHomologyGrading R).piece a :=
   (hG.toOddComponentGridDiagram).mem_alexanderUnblockedHomologyGrading_piece_iff R a y
 
-/-- Multiplication by `U` lowers the Alexander grading of knot grid homology by one. -/
+/-- Multiplication by $`U` lowers the Alexander grading of knot grid homology by one. -/
 theorem X_smul_mem_alexanderUnblockedHomologyGrading_piece {a : ℤ}
     {y : G.unblockedHomology R}
     (hy : y ∈ (hG.alexanderUnblockedHomologyGrading R).piece a) :
@@ -80,16 +86,16 @@ theorem X_smul_mem_alexanderUnblockedHomologyGrading_piece {a : ℤ}
 
 end GridDiagram.IsKnot
 
-/-! ### Isomorphism of graded homologies -/
+/-! ## Isomorphism of graded homologies -/
 
 namespace GridDiagram.IsKnot
 
 variable {n m l : ℕ} {G : GridDiagram n} {G' : GridDiagram m} {G'' : GridDiagram l}
   (hG : G.IsKnot) (hG' : G'.IsKnot) (hG'' : G''.IsKnot) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The unblocked grid homologies of two knot grids are **isomorphic as Alexander-graded
-`R[U]`-modules**: some `R[U]`-linear equivalence `GH⁻(G) ≃ GH⁻(G')` maps each Alexander piece into
-the piece of the same degree. The two grids may have different sizes. -/
+/-- The unblocked grid homologies of two knot grids are *isomorphic as Alexander-graded
+$`R[U]`-modules*: some $`R[U]`-linear equivalence $`GH^-(G) \simeq GH^-(G')` maps each Alexander
+piece into the piece of the same degree. The two grids may have different sizes. -/
 def UnblockedHomologyIsomorphic : Prop :=
   letI := hG.unblockedHomologyModule R
   letI := hG'.unblockedHomologyModule R
@@ -97,14 +103,14 @@ def UnblockedHomologyIsomorphic : Prop :=
     LinearMap.IsHomogeneous e.toLinearMap (hG.alexanderUnblockedHomologyGrading R).piece
       (hG'.alexanderUnblockedHomologyGrading R).piece 0
 
-/-- Every knot grid has `GH⁻` isomorphic to itself. -/
+/-- Every knot grid has $`GH^-` isomorphic to itself. -/
 theorem UnblockedHomologyIsomorphic.refl : hG.UnblockedHomologyIsomorphic hG R := by
   let _ := hG.unblockedHomologyModule R
   exact ⟨LinearEquiv.refl _ _, LinearMap.isHomogeneous_id _⟩
 
 variable {hG hG' hG'' R}
 
-/-- Unfold `UnblockedHomologyIsomorphic` to the existence of a graded equivalence. -/
+/-- Unfold {name}`UnblockedHomologyIsomorphic` to the existence of a graded equivalence. -/
 theorem unblockedHomologyIsomorphic_def :
     hG.UnblockedHomologyIsomorphic hG' R ↔
       letI := hG.unblockedHomologyModule R
@@ -114,7 +120,7 @@ theorem unblockedHomologyIsomorphic_def :
           (hG'.alexanderUnblockedHomologyGrading R).piece 0 :=
   Iff.rfl
 
-/-- Equal knot grids have isomorphic `GH⁻`. This transports the relation along a propositional
+/-- Equal knot grids have isomorphic $`GH^-`. This transports the relation along a propositional
 equation of diagrams, such as one between two descriptions of a moved diagram. -/
 theorem unblockedHomologyIsomorphic_of_eq {G₁ : GridDiagram n} {hG₁ : G₁.IsKnot} (h : G = G₁) :
     hG.UnblockedHomologyIsomorphic hG₁ R := by
@@ -145,9 +151,9 @@ theorem unblockedHomologyIsomorphic_comm :
   ⟨.symm, .symm⟩
 
 /-- A bijection between the unblocked homologies of two knot grids makes them isomorphic as
-Alexander-graded `R[U]`-modules if it preserves the Alexander grading and is semilinear along a
-ring homomorphism `σ` of the polynomial rings that commutes with the evaluation `V_j ↦ U`, such as
-a renaming of the variables. -/
+Alexander-graded $`R[U]`-modules if it preserves the Alexander grading and is semilinear along a
+ring homomorphism {lean}`σ` of the polynomial rings that commutes with the evaluation
+$`V_j \mapsto U`, such as a renaming of the variables. -/
 theorem UnblockedHomologyIsomorphic.of_semilinearMap
     {σ : MvPolynomial (Fin n) R →+* MvPolynomial (Fin m) R}
     (hσ : ∀ p, MvPolynomial.aeval (fun _ ↦ (Polynomial.X : Polynomial R)) (σ p) =

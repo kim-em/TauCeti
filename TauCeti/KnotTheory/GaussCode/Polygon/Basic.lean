@@ -9,84 +9,94 @@ public import TauCeti.LinearAlgebra.Determinant.Basic
 public import TauCeti.Geometry.Polygon.DoublePoint
 public import TauCeti.KnotTheory.GaussCode.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss code of a regular projection of a polygonal knot
 
-A knot diagram is read off a polygonal knot `k ⊆ ℝ³` by projecting it to a plane in regular
-position (Crowell and Fox, Chapter I). Traversing `k` from a base point, one meets each crossing of
-the diagram twice, once on the over-strand and once on the under-strand, and records the crossings
-in the order met: this is the Gauss code of the diagram. This file constructs it,
-`Polygon.gaussCode`, for a simple polygon `poly : Polygon P n` in a three-dimensional real affine
-space and a regular projection `TauCeti.projAlong ℝ p₀ d` along a direction `d`
-(`Polygon.IsRegularProjection`).
+A knot diagram is read off a polygonal knot $`k \subseteq \mathbb{R}^3` by projecting it to a plane
+in regular position (Crowell and Fox, Chapter I). Traversing $`k` from a base point, one meets each
+crossing of the diagram twice, once on the over-strand and once on the under-strand, and records the
+crossings in the order met: this is the Gauss code of the diagram. This file constructs it,
+{forward}`Polygon.gaussCode`, for a simple polygon poly : {forward_lean}`Polygon P n` in a
+three-dimensional real affine space and a regular projection
+$`\operatorname{projAlong}_{\mathbb{R}}(p_0, d)` along a direction $`d`
+({name}`Polygon.IsRegularProjection`).
 
-The traversal is the boundary parametrization `Polygon.boundaryParam`, starting at vertex `0` and
-running along the edges in order. The visits are the *crossing times*
-`Polygon.crossingTimes poly p₀ d`, the times in `[0, n)` at which the polygon passes through a
-double point of the projection (`Polygon.doublePoints`); there are finitely many, and the `i`-th of
-them in increasing order is `Polygon.visitTime hs hπ i`. The two visits of a crossing are the
-times of a double point and of its partner (`Polygon.doublePointPartner`), and the crossings are
-numbered in the order of their first visits. The polygon is viewed from the side into which `d`
-points: at a crossing, the over-strand is the one whose point differs from the point on the other
-strand by a positive multiple of `d` (`Polygon.gaussCode_over_eq_true_iff`).
+The traversal is the boundary parametrization {name}`Polygon.boundaryParam`, starting at vertex $`0`
+and running along the edges in order. The visits are the _crossing times_
+{forward}`Polygon.crossingTimes` applied to poly, p₀ and $`d`, the times in $`[0, n)` at which the
+polygon passes through a double point of the projection ({name}`Polygon.doublePoints`); there are
+finitely many, and the $`i`-th of them in increasing order is {forward}`Polygon.visitTime` (applied
+to hs and hπ) at $`i`. The two visits of a crossing are the times of a double point and of its
+partner ({name}`Polygon.doublePointPartner`), and the crossings are numbered in the order of their
+first visits. The polygon is viewed from the side into which $`d` points: at a crossing, the
+over-strand is the one whose point differs from the point on the other strand by a positive multiple
+of $`d` ({forward}`Polygon.gaussCode_over_eq_true_iff`).
 
-The sign of a crossing compares the directions of its two strands with an orientation of the
-ambient space, given by a basis `b`. At a crossing whose over- and under-strands run along edges
-with directions `u` and `w`, the vectors `u`, `w`, `d` are linearly independent: crossings of a
-regular projection are transverse (`Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`).
-The crossing is positive exactly when `b.det ![u, w, d]` is positive
-(`Polygon.gaussCode_sign_visit`). For the standard basis of `ℝ³` and `d` the third basis vector,
-this is the right-hand rule of Lickorish, Chapter 1: seen from above, a counterclockwise quarter
-turn takes the over-strand to the under-strand.
+The sign of a crossing compares the directions of its two strands with an orientation of the ambient
+space, given by a basis $`b`. At a crossing whose over- and under-strands run along edges with
+directions $`u` and $`w`, the vectors $`u`, $`w`, $`d` are linearly independent: crossings of a
+regular projection are transverse
+({name}`Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`). The crossing is positive
+exactly when {name}`Module.Basis.det` of $`b` at $`(u, w, d)` is positive
+({forward}`Polygon.gaussCode_sign_visit`). For the standard basis of $`\mathbb{R}^3` and $`d` the
+third basis vector, this is the right-hand rule of Lickorish, Chapter 1: seen from above, a
+counterclockwise quarter turn takes the over-strand to the under-strand.
 
 The resulting code can be passed to an oriented PD-code by
-`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`. That the resulting PD-code is planar, and that
-regularly projected polygons are combinatorially equivalent exactly when their diagrams are related
-by Reidemeister moves, are not proved here.
+{name (scope := "TauCeti.KnotTheory.GaussCode.PDCode.Basic")}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`.
+That the resulting PD-code is planar, and that regularly projected polygons are combinatorially
+equivalent exactly when their diagrams are related by Reidemeister moves, are not proved here.
 
 ## Main definitions
 
-* `Polygon.crossingTimes poly p₀ d`: the times in `[0, n)` at which the boundary parametrization
-  passes through a double point of the projection along `d`.
-* `Polygon.visitTime hs hπ`: the crossing times in increasing order.
-* `Polygon.gaussCode hs hπ b`: the based oriented Gauss code of the regular projection.
+* {forward}`Polygon.crossingTimes` applied to poly, p₀ and $`d`: the times in $`[0, n)` at which the
+  boundary parametrization passes through a double point of the projection along $`d`.
+* {forward}`Polygon.visitTime` applied to hs and hπ: the crossing times in increasing order.
+* {forward}`Polygon.gaussCode` applied to hs, hπ and $`b`: the based oriented Gauss code of the
+  regular projection.
 
 ## Main results
 
-* `Polygon.fract_mem_Ioo_of_mem_crossingTimes`: no crossing time is an integer, since no vertex is
-  a double point.
-* `Polygon.range_visitTime` and `Polygon.strictMono_visitTime`: the visits are the crossing times,
-  in increasing order.
-* `Polygon.gaussCode_visit_eq_visit_iff`: two visits belong to the same crossing exactly when
-  their points have the same projection.
-* `Polygon.gaussCode_visit_lt_visit_iff`: the crossings are numbered in the order of their first
+* {forward}`Polygon.fract_mem_Ioo_of_mem_crossingTimes`: no crossing time is an integer, since no
+  vertex is a double point.
+* {forward}`Polygon.range_visitTime` and {forward}`Polygon.strictMono_visitTime`: the visits are the
+  crossing times, in increasing order.
+* {forward}`Polygon.gaussCode_visit_eq_visit_iff`: two visits belong to the same crossing exactly
+  when their points have the same projection.
+* {forward}`Polygon.gaussCode_visit_lt_visit_iff`: the crossings are numbered in the order of their
+  first visits.
+* {forward}`Polygon.boundaryParam_visitTime_partner`: the partner visit is at the partner double
+  point.
+* {forward}`Polygon.gaussCode_over_eq_true_iff`: the over/under convention.
+* {forward}`Polygon.gaussCode_sign_visit`: the sign of a crossing is the sign of $`\det_b(u, w, d)`.
+* {forward}`Polygon.visitTime_cast_eq_of_crossingTimes_eq`: a change of time, increasing on the
+  crossing times of one simple polygon and carrying them onto those of another, matches their
   visits.
-* `Polygon.boundaryParam_visitTime_partner`: the partner visit is at the partner double point.
-* `Polygon.gaussCode_over_eq_true_iff`: the over/under convention.
-* `Polygon.gaussCode_sign_visit`: the sign of a crossing is the sign of `b.det ![u, w, d]`.
-* `Polygon.visitTime_cast_eq_of_crossingTimes_eq`: a change of time, increasing on the crossing
-  times of one simple polygon and carrying them onto those of another, matches their visits.
-* `Polygon.gaussCode_partner_cast_eq_of_boundaryParam_eq`: if a map carries the visits of one
-  simple polygon to those of another and respects the fibres of the projections on the double
+* {forward}`Polygon.gaussCode_partner_cast_eq_of_boundaryParam_eq`: if a map carries the visits of
+  one simple polygon to those of another and respects the fibres of the projections on the double
   points, then it carries partner visits to partner visits.
-* `Polygon.gaussCode_eq_of_strictMonoOn`: if such a map moreover respects the over/under data and
-  the signs, along a change of time matching the visits, the two polygons have the same Gauss
-  code, even though the crossing points may move.
-* `Polygon.crossingTimes_eq_image_of_doublePoints_eq`, `Polygon.visitTime_cast_eq_of_strictMono`
-  and `Polygon.gaussCode_partner_cast_eq_of_strictMono`: an increasing change of time between the
-  traversals of two simple polygons with the same double points, through the same points at the
+* {forward}`Polygon.gaussCode_eq_of_strictMonoOn`: if such a map moreover respects the over/under
+  data and the signs, along a change of time matching the visits, the two polygons have the same
+  Gauss code, even though the crossing points may move.
+* {forward}`Polygon.crossingTimes_eq_image_of_doublePoints_eq`,
+  {forward}`Polygon.visitTime_cast_eq_of_strictMono` and
+  {forward}`Polygon.gaussCode_partner_cast_eq_of_strictMono`: an increasing change of time between
+  the traversals of two simple polygons with the same double points, through the same points at the
   crossing times, matches their crossing times, their visits and their partner visits.
-* `Polygon.gaussCode_eq_of_strictMono`: if moreover the edge directions at corresponding crossing
-  times agree up to positive factors, the two polygons have the same Gauss code.
+* {forward}`Polygon.gaussCode_eq_of_strictMono`: if moreover the edge directions at corresponding
+  crossing times agree up to positive factors, the two polygons have the same Gauss code.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Chapter I,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Chapter I,
   for regular projections and the crossings of a knot diagram.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   knot diagrams and crossing signs.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for regular projections of polygonal knots.
 -/
 
@@ -104,21 +114,21 @@ variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ}
 variable [NeZero n]
 
 variable (poly p₀ d) in
-/-- The **crossing times** of a polygon under the projection along `d`: the times in one period
-`[0, n)` at which the boundary parametrization passes through a double point of the projection.
+/-- The *crossing times* of a polygon under the projection along {lean}`d`: the times in one period
+$`[0, n)` at which the boundary parametrization passes through a double point of the projection.
 For a regular projection of a polygonal knot, these are the times at which a traversal of the
-knot from vertex `0` meets the crossings of its diagram. -/
+knot from vertex $`0` meets the crossings of its diagram. -/
 def crossingTimes : Set ℝ :=
   {t | t ∈ Ico (0 : ℝ) n ∧ poly.boundaryParam t ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d)}
 
-/-- A crossing time is a time in `[0, n)` at which the polygon passes through a double point. -/
+/-- A crossing time is a time in $`[0, n)` at which the polygon passes through a double point. -/
 @[simp]
 theorem mem_crossingTimes {t : ℝ} :
     t ∈ poly.crossingTimes p₀ d ↔
       t ∈ Ico (0 : ℝ) n ∧ poly.boundaryParam t ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d) :=
   Iff.rfl
 
-/-- The crossing times lie in one period `[0, n)`. -/
+/-- The crossing times lie in one period $`[0, n)`. -/
 theorem crossingTimes_subset_Ico : poly.crossingTimes p₀ d ⊆ Ico (0 : ℝ) n :=
   fun _ ht ↦ ht.1
 
@@ -164,8 +174,8 @@ theorem finite_crossingTimes (hs : poly.IsSimple ℝ)
     (hs.injOn_boundaryParam.mono crossingTimes_subset_Ico)
 
 variable (poly p₀ d) in
-/-- The time in `[0, n)` at which the boundary parametrization reaches the partner of the point
-reached at time `t`. -/
+/-- The time in $`[0, n)` at which the boundary parametrization reaches the partner of the point
+reached at time {lean}`t`. -/
 private noncomputable def partnerTime (t : ℝ) : ℝ :=
   (exists_mem_Ico_boundaryParam_eq
     (doublePointPartner_mem_boundary (π := projAlong ℝ p₀ d)
@@ -199,7 +209,7 @@ private theorem partnerTime_ne {t : ℝ} (ht : t ∈ poly.crossingTimes p₀ d) 
     partnerTime poly p₀ d t ≠ t := fun h ↦
   doublePointPartner_ne ht.2 (by rw [← boundaryParam_partnerTime, h])
 
-/-- The two times of the double points of a crossing differ by a nonzero multiple of `d`. -/
+/-- The two times of the double points of a crossing differ by a nonzero multiple of {lean}`d`. -/
 private theorem exists_smul_eq_vsub_partnerTime {t : ℝ} (ht : t ∈ poly.crossingTimes p₀ d) :
     ∃ a : ℝ, a ≠ 0 ∧
       a • d = poly.boundaryParam t -ᵥ poly.boundaryParam (partnerTime poly p₀ d t) := by
@@ -220,7 +230,7 @@ theorem fract_mem_Ioo_of_mem_crossingTimes (hπ : poly.IsRegularProjection ℝ (
   exact hπ.apply_notMem_doublePoints _ hv
 
 /-- At a crossing time, the directions of the edges through the double point and its partner,
-followed by `d`, are linearly independent. -/
+followed by {lean}`d`, are linearly independent. -/
 private theorem linearIndependent_of_mem_crossingTimes (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {t : ℝ}
     (ht : t ∈ poly.crossingTimes p₀ d) :
@@ -239,8 +249,8 @@ private theorem linearIndependent_of_mem_crossingTimes (hs : poly.IsSimple ℝ)
 /-! ### The Gauss code -/
 
 variable (poly p₀ d) in
-/-- Whether the point at time `t` lies over its partner, viewed from the side into which `d`
-points. -/
+/-- Whether the point at time {lean}`t` lies over its partner, viewed from the side into which
+{lean}`d` points. -/
 private noncomputable def crossingOver (t : ℝ) : Bool :=
   open Classical in
   decide (∃ c : ℝ, 0 < c ∧
@@ -266,8 +276,8 @@ private theorem crossingOver_partnerTime (hs : poly.IsSimple ℝ)
 variable (b : Basis (Fin 3) ℝ V)
 
 variable (poly p₀ d) in
-/-- The sign of the crossing met at time `t`: positive when the directions of the over- and
-under-strands, followed by `d`, are positively oriented with respect to `b`. -/
+/-- The sign of the crossing met at time {lean}`t`: positive when the directions of the over- and
+under-strands, followed by {lean}`d`, are positively oriented with respect to {lean}`b`. -/
 private noncomputable def crossingSign (t : ℝ) : ℤˣ :=
   if crossingOver poly p₀ d t then
     if 0 < b.det ![poly (finRotate n (edgeIndexAt n t)) -ᵥ poly (edgeIndexAt n t),
@@ -342,21 +352,21 @@ private noncomputable def visitOrderIso (hs : poly.IsSimple ℝ)
   haveI := (finite_crossingTimes hs hπ).fintype
   Fintype.orderIsoFinOfCardEq _ (card_crossingTimes hs hπ)
 
-/-- The time of the `i`-th visit of `Polygon.gaussCode`: the `i`-th crossing time in increasing
-order. -/
+/-- The time of the {lean}`i`-th visit of {forward}`Polygon.gaussCode`: the {lean}`i`-th crossing
+time in increasing order. -/
 noncomputable def visitTime (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     (i : Fin (2 * ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2))) : ℝ :=
   visitOrderIso hs hπ i
 
-/-- **The Gauss code of a regular projection of a polygonal knot.** For a simple polygon `poly`
-in a three-dimensional real affine space, oriented by the basis `b`, and a regular projection
-along `d`, this is the based oriented Gauss code read off by traversing the boundary from
-vertex `0`. Its visits are the crossing times in increasing order, the two visits of a crossing
-are at a double point and its partner, and the crossings are numbered in the order of their first
-visits. A visit is over when its point lies above the partner point, viewed from the side into
-which `d` points, and a crossing is positive when the directions of its over- and under-strands,
-followed by `d`, are positively oriented. The number of crossings is half the number of double
+/-- *The Gauss code of a regular projection of a polygonal knot.* For a simple polygon {lean}`poly`
+in a three-dimensional real affine space, oriented by the basis {lean}`b`, and a regular projection
+along {lean}`d`, this is the based oriented Gauss code read off by traversing the boundary from
+vertex $`0`. Its visits are the crossing times in increasing order, the two visits of a crossing are
+at a double point and its partner, and the crossings are numbered in the order of their first
+visits. A visit is over when its point lies above the partner point, viewed from the side into which
+{lean}`d` points, and a crossing is positive when the directions of its over- and under-strands,
+followed by {lean}`d`, are positively oriented. The number of crossings is half the number of double
 points. -/
 noncomputable def gaussCode (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) :
@@ -397,8 +407,8 @@ theorem range_visitTime : range (visitTime hs hπ) = poly.crossingTimes p₀ d :
 theorem visitTime_mem_crossingTimes (i) : visitTime hs hπ i ∈ poly.crossingTimes p₀ d :=
   range_visitTime hs hπ ▸ mem_range_self i
 
-/-- If visit `a` is earlier than `b` and no crossing time lies strictly between them,
-then `b` is the next visit after `a`. -/
+/-- If visit {lean}`a` is earlier than {lean}`b` and no crossing time lies strictly between them,
+then {lean}`b` is the next visit after {lean}`a`. -/
 theorem val_add_one_eq_of_visitTime_lt_of_disjoint_Ioo_crossingTimes
     (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     {a b : Fin (2 * ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2))}
@@ -417,9 +427,9 @@ theorem val_add_one_eq_of_visitTime_lt_of_disjoint_Ioo_crossingTimes
     ⟨strictMono_visitTime hs hπ hak, strictMono_visitTime hs hπ hkb⟩
     (visitTime_mem_crossingTimes hs hπ k)
 
-/-- If visits `a` and `b` occur at times `j + s₀ < j + s₁` on edge `j`, with `0 ≤ s₀` and
-`s₁ ≤ 1`, and no point of the edge at a parameter strictly between `s₀` and `s₁` is a double
-point, then `b` is the next visit after `a`. -/
+/-- If visits {lean}`a` and {lean}`b` occur at times $`j + s_0 < j + s_1` on edge {lean}`j`, with
+$`0 \le s_0` and $`s_1 \le 1`, and no point of the edge at a parameter strictly between {lean}`s₀`
+and {lean}`s₁` is a double point, then {lean}`b` is the next visit after {lean}`a`. -/
 theorem val_add_one_eq_of_edgePath_notMem_doublePoints
     (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     (j : Fin n) {s₀ s₁ : ℝ}
@@ -482,9 +492,9 @@ theorem gaussCode_visit_eq_visit_iff (i j) :
       exact hπ.eq_doublePointPartner (poly.boundaryParam_mem_boundary _)
         (poly.boundaryParam_mem_boundary _) heq h.symm
 
-/-- **Crossings are numbered in the order of their first visits.** The crossing met at visit `i`
-has a smaller label than the one met at visit `j` exactly when the first visit time of the first
-crossing is less than that of the second. -/
+/-- *Crossings are numbered in the order of their first visits.* The crossing met at visit {lean}`i`
+has a smaller label than the one met at visit {lean}`j` exactly when the first visit time of the
+first crossing is less than that of the second. -/
 theorem gaussCode_visit_lt_visit_iff (i j) :
     (gaussCode hs hπ b).visit i < (gaussCode hs hπ b).visit j ↔
       min (visitTime hs hπ i) (visitTime hs hπ ((gaussCode hs hπ b).partner.val i)) <
@@ -495,9 +505,9 @@ theorem gaussCode_visit_lt_visit_iff (i j) :
     visitTime_eq hs hπ, ← coe_crossingMatching_apply hs hπ, ← coe_crossingMatching_apply hs hπ,
     ← (Subtype.val_monotone _).map_min, ← (Subtype.val_monotone _).map_min, Subtype.coe_lt_coe]
 
-/-- **The over/under convention.** A visit is over exactly when its point is obtained from the
-point of the partner visit by adding a positive multiple of `d`: the diagram is viewed from the
-side into which `d` points. -/
+/-- *The over/under convention.* A visit is over exactly when its point is obtained from the point
+of the partner visit by adding a positive multiple of {lean}`d`: the diagram is viewed from the side
+into which {lean}`d` points. -/
 theorem gaussCode_over_eq_true_iff (i) :
     (gaussCode hs hπ b).over i = true ↔ ∃ c : ℝ, 0 < c ∧
       c • d = poly.boundaryParam (visitTime hs hπ i) -ᵥ
@@ -506,9 +516,9 @@ theorem gaussCode_over_eq_true_iff (i) :
   simp only [gaussCode, BasedOrientedGaussCode.ofPerfectMatching_over, crossingOver,
     decide_eq_true_eq, visitTime, visitOrderIso]
 
-/-- **The sign of a crossing.** At a crossing whose over-visit `i` runs along an edge with
-direction `u` and whose under-visit runs along an edge with direction `w`, the crossing sign is the
-sign of `b.det ![u, w, d]`, which is nonzero by transversality. -/
+/-- *The sign of a crossing.* At a crossing whose over-visit {lean}`i` runs along an edge with
+direction $`u` and whose under-visit runs along an edge with direction $`w`, the crossing sign is
+the sign of $`\det_b(u, w, d)`, which is nonzero by transversality. -/
 theorem gaussCode_sign_visit {i} (hi : (gaussCode hs hπ b).over i = true) :
     (((gaussCode hs hπ b).sign ((gaussCode hs hπ b).visit i) : ℤˣ) : ℤ) =
       SignType.sign (b.det
@@ -538,10 +548,11 @@ variable {V' P' : Type*} [AddCommGroup V'] [Module ℝ V'] [AddTorsor V' P'] {m 
   {poly' : Polygon P' m} {q₀ : P'} {d' : V'} (b' : Basis (Fin 3) ℝ V') (hs' : poly'.IsSimple ℝ)
   (hπ' : poly'.IsRegularProjection ℝ (projAlong ℝ q₀ d')) {φ : ℝ → ℝ}
 
-/-- **Visit times under a change of time.** Let `poly'` be a simple polygon with a regular
-projection along `d'`, and `φ` a change of time, increasing on the crossing times of `poly`,
-carrying them onto those of `poly'`. Then `φ` carries each visit time of `poly` to the visit time
-of `poly'` with the same index, the visits being identified by `Fin.cast h`. -/
+/-- *Visit times under a change of time.* Let {lean}`poly'` be a simple polygon with a regular
+projection along {lean}`d'`, and {lean}`φ` a change of time, increasing on the crossing times of
+{lean}`poly`, carrying them onto those of {lean}`poly'`. Then {lean}`φ` carries each visit time of
+{lean}`poly` to the visit time of {lean}`poly'` with the same index, the visits being identified by
+{lean}`Fin.cast h`. -/
 theorem visitTime_cast_eq_of_crossingTimes_eq (hφ : StrictMonoOn φ (poly.crossingTimes p₀ d))
     (hct : poly'.crossingTimes q₀ d' = φ '' poly.crossingTimes p₀ d)
     (h : 2 * ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2) =
@@ -557,11 +568,12 @@ theorem visitTime_cast_eq_of_crossingTimes_eq (hφ : StrictMonoOn φ (poly.cross
       (strictMono_visitTime hs hπ hkl)
   exact congrFun ((hf.range_inj_of_wellFoundedLT hφv).1 hrange) j
 
-/-- **Partners of visits at corresponding points.** Let `poly'` be a simple polygon with a regular
-projection along `d'`, and `g` a map carrying double points of `poly` with the same projection along
-`d` to points with the same projection along `d'`. Let `σ` be a permutation of the visits of `poly`
-such that the visit of `poly'` identified by `Fin.cast h` with `j` is at the image under `g` of the
-`σ j`-th visit of `poly`. Then the partner visits correspond in the same way. -/
+/-- *Partners of visits at corresponding points.* Let {lean}`poly'` be a simple polygon with a
+regular projection along {lean}`d'`, and {lean}`g` a map carrying double points of {lean}`poly` with
+the same projection along {lean}`d` to points with the same projection along {lean}`d'`. Let
+{lean}`σ` be a permutation of the visits of {lean}`poly` such that the visit of {lean}`poly'`
+identified by {lean}`Fin.cast h` with {lean}`j` is at the image under {lean}`g` of the
+{lean}`σ j`-th visit of {lean}`poly`. Then the partner visits correspond in the same way. -/
 theorem gaussCode_partner_cast_eq_of_boundaryParam_eq {g : P → P'}
     (hfib : ∀ x ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d),
       ∀ y ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d),
@@ -585,16 +597,17 @@ theorem gaussCode_partner_cast_eq_of_boundaryParam_eq {g : P → P'}
   exact (gaussCode hs hπ b).partner.apply_ne (σ j)
     (by simpa using congrArg σ (Fin.cast_injective h he))
 
-/-- **Gauss codes under a correspondence of crossings.** Let `poly'` be a simple polygon with a
-regular projection along `d'`, `φ` a change of time, increasing on the crossing times of `poly`
-and carrying them onto those of `poly'`, and `g` a map carrying the point of `poly` at each crossing
-time `t` to the point of `poly'` at time `φ t`. Suppose that `g` carries a double point lying over
-another one, viewed from the side into which `d` points, to a point lying over the image of the
-other one, viewed from the side into which `d'` points. Suppose finally that at
-corresponding crossings the determinants of the edge directions with `d`, respectively `d'`, have
-the same sign. Then the two polygons have the same Gauss code. The crossing points themselves may
-move: the codes only see the order of the visits, the over/under data and the signs. The numbers of
-crossings agree, and the codes are compared together with them. -/
+/-- *Gauss codes under a correspondence of crossings.* Let {lean}`poly'` be a simple polygon with a
+regular projection along {lean}`d'`, {lean}`φ` a change of time, increasing on the crossing times of
+{lean}`poly` and carrying them onto those of {lean}`poly'`, and {lean}`g` a map carrying the point
+of {lean}`poly` at each crossing time $`t` to the point of {lean}`poly'` at time $`\varphi t`.
+Suppose that {lean}`g` carries a double point lying over another one, viewed from the side into
+which {lean}`d` points, to a point lying over the image of the other one, viewed from the side into
+which {lean}`d'` points. Suppose finally that at corresponding crossings the determinants of the
+edge directions with {lean}`d`, respectively {lean}`d'`, have the same sign. Then the two polygons
+have the same Gauss code. The crossing points themselves may move: the codes only see the order of
+the visits, the over/under data and the signs. The numbers of crossings agree, and the codes are
+compared together with them. -/
 theorem gaussCode_eq_of_strictMonoOn {g : P → P'}
     (hφ : StrictMonoOn φ (poly.crossingTimes p₀ d))
     (hct : poly'.crossingTimes q₀ d' = φ '' poly.crossingTimes p₀ d)
@@ -681,10 +694,11 @@ variable {m : ℕ} [NeZero m] {poly' : Polygon P m} (hs' : poly'.IsSimple ℝ)
   (hπ' : poly'.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {φ : ℝ → ℝ}
 
 include hs' in
-/-- **Crossing times of polygons with the same double points.** Let `poly'` be a simple polygon
-with the same double points as `poly`, and `φ` a change of time carrying each crossing time of
-`poly` to a time in one period `[0, m)` of the boundary parametrization of `poly'`, at the same
-point. Then `φ` carries the crossing times of `poly` onto those of `poly'`. -/
+/-- *Crossing times of polygons with the same double points.* Let {lean}`poly'` be a simple polygon
+with the same double points as {lean}`poly`, and {lean}`φ` a change of time carrying each crossing
+time of {lean}`poly` to a time in one period $`[0, m)` of the boundary parametrization of
+{lean}`poly'`, at the same point. Then {lean}`φ` carries the crossing times of {lean}`poly` onto
+those of {lean}`poly'`. -/
 theorem crossingTimes_eq_image_of_doublePoints_eq
     (hDP : poly'.doublePoints ℝ (projAlong ℝ p₀ d) = poly.doublePoints ℝ (projAlong ℝ p₀ d))
     (hφt : ∀ t ∈ poly.crossingTimes p₀ d,
@@ -700,11 +714,12 @@ theorem crossingTimes_eq_image_of_doublePoints_eq
   · rintro _ ⟨t, ht, rfl⟩
     exact mem_crossingTimes.2 ⟨(hφt t ht).1, by rw [(hφt t ht).2, hDP]; exact ht.2⟩
 
-/-- **Visit times of polygons with the same double points.** Let `poly'` be a simple polygon with
-the same double points as `poly`, and `φ` an increasing change of time carrying each crossing time
-of `poly` to a time in one period `[0, m)` of the boundary parametrization of `poly'`, at the same
-point. Then `φ` carries each visit time of `poly` to the visit time of `poly'` with the same index,
-the visits being identified by `Fin.cast h`. -/
+/-- *Visit times of polygons with the same double points.* Let {lean}`poly'` be a simple polygon
+with the same double points as {lean}`poly`, and {lean}`φ` an increasing change of time carrying
+each crossing time of {lean}`poly` to a time in one period $`[0, m)` of the boundary parametrization
+of {lean}`poly'`, at the same point. Then {lean}`φ` carries each visit time of {lean}`poly` to the
+visit time of {lean}`poly'` with the same index, the visits being identified by {lean}`Fin.cast h`.
+-/
 theorem visitTime_cast_eq_of_strictMono
     (hDP : poly'.doublePoints ℝ (projAlong ℝ p₀ d) = poly.doublePoints ℝ (projAlong ℝ p₀ d))
     (hφ : StrictMono φ) (hφt : ∀ t ∈ poly.crossingTimes p₀ d,
@@ -715,9 +730,10 @@ theorem visitTime_cast_eq_of_strictMono
   visitTime_cast_eq_of_crossingTimes_eq hs hπ hs' hπ' (hφ.strictMonoOn _)
     (crossingTimes_eq_image_of_doublePoints_eq hs' hDP hφt) h j
 
-/-- **Partners under a change of time.** Under the hypotheses of
-`Polygon.visitTime_cast_eq_of_strictMono`, the visits of the Gauss codes of `poly` and `poly'`
-identified by `Fin.cast h` have partner visits identified by `Fin.cast h`. -/
+/-- *Partners under a change of time.* Under the hypotheses of
+{name}`Polygon.visitTime_cast_eq_of_strictMono`, the visits of the Gauss codes of {lean}`poly` and
+{lean}`poly'` identified by {lean}`Fin.cast h` have partner visits identified by {lean}`Fin.cast h`.
+-/
 theorem gaussCode_partner_cast_eq_of_strictMono
     (hDP : poly'.doublePoints ℝ (projAlong ℝ p₀ d) = poly.doublePoints ℝ (projAlong ℝ p₀ d))
     (hφ : StrictMono φ) (hφt : ∀ t ∈ poly.crossingTimes p₀ d,
@@ -731,12 +747,12 @@ theorem gaussCode_partner_cast_eq_of_strictMono
     (fun k ↦ by rw [visitTime_cast_eq_of_strictMono hs hπ hs' hπ' hDP hφ hφt,
       (hφt _ (visitTime_mem_crossingTimes hs hπ k)).2, Equiv.refl_apply, id_eq]) j
 
-/-- **Gauss codes under a change of time.** Let `poly'` be a simple polygon with the same double
-points as `poly`, and `φ` an increasing change of time carrying each crossing time `t` of `poly` to
-a time in one period `[0, m)` of the boundary parametrization of `poly'`, at the same point, where
-`poly'` runs along an edge whose direction is a positive multiple of the direction of the edge of
-`poly` at time `t`. Then the two polygons have the same Gauss code. The numbers of crossings agree,
-and the codes are compared together with them. -/
+/-- *Gauss codes under a change of time.* Let {lean}`poly'` be a simple polygon with the same double
+points as {lean}`poly`, and {lean}`φ` an increasing change of time carrying each crossing time $`t`
+of {lean}`poly` to a time in one period $`[0, m)` of the boundary parametrization of {lean}`poly'`,
+at the same point, where {lean}`poly'` runs along an edge whose direction is a positive multiple of
+the direction of the edge of {lean}`poly` at time $`t`. Then the two polygons have the same Gauss
+code. The numbers of crossings agree, and the codes are compared together with them. -/
 theorem gaussCode_eq_of_strictMono
     (hDP : poly'.doublePoints ℝ (projAlong ℝ p₀ d) = poly.doublePoints ℝ (projAlong ℝ p₀ d))
     (hφ : StrictMono φ) (hφt : ∀ t ∈ poly.crossingTimes p₀ d,

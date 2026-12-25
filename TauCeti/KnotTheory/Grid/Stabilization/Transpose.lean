@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.Stabilization.Basic
 
+set_option doc.verso true
+
 /-!
 # Diagonal reflection of grid stabilizations
 
@@ -16,7 +18,7 @@ stabilization types, including those crossing the chosen cut of the torus. This 
 transposition act on grid diagrams modulo moves.
 
 The stabilization conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 3.
+_Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -25,19 +27,19 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- Transposition exchanges the inserted row and column of an `O`-stabilization. -/
+/-- Transposition exchanges the inserted row and column of an {name}`O`-stabilization. -/
 @[simp]
 theorem transpose_stabilizeO (c r : Fin (n + 1)) (s : Fin n) :
     (G.stabilizeO c r s).transpose = G.transpose.stabilizeO r c (G.O s) := by
   ext1 <;> simp [GridState.transpose_splitPoint, GridState.transpose_insertPoint]
 
-/-- Transposition exchanges the inserted row and column of an `X`-stabilization. -/
+/-- Transposition exchanges the inserted row and column of an {name}`X`-stabilization. -/
 @[simp]
 theorem transpose_stabilizeX (c r : Fin (n + 1)) (s : Fin n) :
     (G.stabilizeX c r s).transpose = G.transpose.stabilizeX r c (G.X s) := by
   ext1 <;> simp [GridState.transpose_splitPoint, GridState.transpose_insertPoint]
 
-/-- Diagonal reflection preserves elementary `O`-stabilizations. -/
+/-- Diagonal reflection preserves elementary {name}`O`-stabilizations. -/
 @[simp]
 theorem isOStabilization_transpose (G' : GridDiagram (n + 1)) :
     IsOStabilization G.transpose G'.transpose ↔ IsOStabilization G G' := by
@@ -49,7 +51,7 @@ theorem isOStabilization_transpose (G' : GridDiagram (n + 1)) :
     simpa only [transpose_O, GridState.transpose_apply_apply] using hc
   exact ⟨fun h ↦ by simpa only [transpose_transpose] using forward h, forward⟩
 
-/-- Diagonal reflection preserves elementary `X`-stabilizations. -/
+/-- Diagonal reflection preserves elementary {name}`X`-stabilizations. -/
 @[simp]
 theorem isXStabilization_transpose (G' : GridDiagram (n + 1)) :
     IsXStabilization G.transpose G'.transpose ↔ IsXStabilization G G' := by

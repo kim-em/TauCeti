@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.Bochner.Fintype
 import TauCeti.Analysis.MeanInequalities.LogSum
 import TauCeti.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Weighted finite-label entropy
 

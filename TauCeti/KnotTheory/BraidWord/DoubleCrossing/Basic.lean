@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.BraidWord.PDCode
 import TauCeti.Data.List.Rotate
 
+set_option doc.verso true
+
 /-!
 # Successors after inserting two crossings on the same strand positions
 
@@ -24,13 +26,13 @@ allow arbitrary signs on the two letters; only the over-strand calculation requi
 to be opposite. This file does not identify the resulting whole diagram with a Reidemeister
 move, which also requires the external arcs and crossing-free components to be matched.
 
-The list calculations reuse `List.formPerm_map_apply` and the two append formulas from
-`TauCeti.Data.List.Rotate`.
+The list calculations reuse {name}`List.formPerm_map_apply` and the two append formulas from
+{module}`TauCeti.Data.List.Rotate`.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1, the second Reidemeister move.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 2.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1, the second Reidemeister move.
 -/
 
 public section
@@ -169,9 +171,10 @@ theorem edgePair_closure_cons_cons_of_mem {p : Fin n} {j : Fin v.length}
   · rfl
   · rw [incomingSlot_congr (hletter (v.nextCrossing p j)) p]
 
-/-! The incoming version of the unaffected-position formula describes the external arc at an
-old crossing after inserting two crossings with the same generator index.  Keeping it in terms
-of the original word makes it usable when the closure is compared with `PDCode.insertClasp`,
+/-! The incoming version of the unaffected-position formula describes the external arc at an old
+crossing after inserting two crossings with the same generator index. Keeping it in terms of the
+original word makes it usable when the closure is compared with
+{name (scope := "TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic")}`TauCeti.PDCode.insertClasp`,
 without unfolding the closure matching. -/
 
 /-- The incoming arc at an old crossing on an unaffected position is unchanged by inserting two
@@ -200,8 +203,8 @@ theorem edgePair_closure_cons_cons_incomingSlot_of_ne {p : Fin n}
     rw [Equiv.apply_symm_apply, hnext]
   rw [edgePair_closure_incomingSlot w hmem, hinv, outgoingSlot_congr (hletter j') p]
 
-/-- The upper internal arc of the inserted pair joins slot `1` of the first crossing to
-slot `0` of the second. -/
+/-- The upper internal arc of the inserted pair joins slot $`1` of the first crossing to
+slot $`0` of the second. -/
 theorem edgePair_closure_cons_cons_one :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val
         (crossingSlotEquiv ((i, ε) :: (i, η) :: v).length (0, 1)) =
@@ -220,8 +223,8 @@ theorem edgePair_closure_cons_cons_one :
       ((edgePair_closure_outgoingSlot w hmem).trans ?_)
   rw [hnext, hin, crossing_closure]
 
-/-- The lower internal arc of the inserted pair joins slot `2` of the first crossing to
-slot `3` of the second. -/
+/-- The lower internal arc of the inserted pair joins slot $`2` of the first crossing to
+slot $`3` of the second. -/
 theorem edgePair_closure_cons_cons_two :
     (closure ((i, ε) :: (i, η) :: v)).edgePair.val
         (crossingSlotEquiv ((i, ε) :: (i, η) :: v).length (0, 2)) =
@@ -240,8 +243,8 @@ theorem edgePair_closure_cons_cons_two :
       ((edgePair_closure_outgoingSlot w hmem).trans ?_)
   rw [hnext, hin, crossing_closure]
 
-/-- The arc matching of the closure of a word beginning with two same-index letters is `M` as
-soon as `M` agrees with it on the four outgoing slots of the two new crossings and on every
+/-- The arc matching of the closure of a word beginning with two same-index letters is {lean}`M` as
+soon as {lean}`M` agrees with it on the four outgoing slots of the two new crossings and on every
 outgoing slot of an old crossing. -/
 theorem edgePair_closure_cons_cons_eq_of_outgoingSlot
     {M : PerfectMatching (Fin (4 * ((i, ε) :: (i, η) :: v).length))}

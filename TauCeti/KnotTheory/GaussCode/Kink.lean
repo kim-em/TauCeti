@@ -8,36 +8,41 @@ module
 public import TauCeti.KnotTheory.GaussCode.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting kinks into Gauss codes
 
-A *kink* is a small loop of a knot diagram crossing itself once. Read along the traversal of the
+A _kink_ is a small loop of a knot diagram crossing itself once. Read along the traversal of the
 knot, it is a crossing whose two visits come one right after the other.
 
-`TauCeti.BasedOrientedGaussCode.insertKink D k o s` inserts two visits of a new crossing, the last
-one, at positions `k` and `k + 1` of the traversal of `D`: the first of them is over exactly when
-`o` is true, and the new crossing has sign `s`. The old visits keep their order, crossings,
-over/under data and signs; `TauCeti.BasedOrientedGaussCode.kinkVisitEquiv` records where they go.
-The four choices of `o` and `s` are the four kinks: for a kink of given sign, whether the strand
-first passes over or under decides on which side of the cut arc its loop lies.
+{forward_lean}`TauCeti.BasedOrientedGaussCode.insertKink D k o s` inserts two visits of a new
+crossing, the last one, at positions $`k` and $`k + 1` of the traversal of $`D`: the first of them
+is over exactly when $`o` is true, and the new crossing has sign $`s`. The old visits keep their
+order, crossings, over/under data and signs;
+{forward}`TauCeti.BasedOrientedGaussCode.kinkVisitEquiv` records where they go. The four choices of
+$`o` and $`s` are the four kinks: for a kink of given sign, whether the strand first passes over or
+under decides on which side of the cut arc its loop lies.
 
 That inserting a kink is a first Reidemeister move on the PD-code of the diagram is proved in
-`TauCeti.KnotTheory.GaussCode.PDCode.Kink`.
+{module -checked}`TauCeti.KnotTheory.GaussCode.PDCode.Kink`.
 
 ## Main definitions
 
-* `TauCeti.BasedOrientedGaussCode.kinkVisitEquiv`: the positions of the old and the inserted
-  visits after inserting two visits at position `k`.
-* `TauCeti.BasedOrientedGaussCode.insertKink`: insert a kink into a based oriented Gauss code.
+* {forward}`TauCeti.BasedOrientedGaussCode.kinkVisitEquiv`: the positions of the old and the
+  inserted visits after inserting two visits at position $`k`.
+* {forward}`TauCeti.BasedOrientedGaussCode.insertKink`: insert a kink into a based oriented Gauss
+  code.
 
 ## Main results
 
-* `TauCeti.BasedOrientedGaussCode.writhe_insertKink`: the kink adds its sign to the writhe.
+* {forward}`TauCeti.BasedOrientedGaussCode.writhe_insertKink`: the kink adds its sign to the writhe.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (knot
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (knot
   diagrams and the Reidemeister moves).
 -/
 
@@ -52,7 +57,7 @@ variable {n : ℕ}
 /-! ### Inserting two consecutive visits -/
 
 /-- The position of an old visit, or of one of the two new visits, after two visits are inserted
-at position `k`. -/
+at position {lean}`k`. -/
 private def kinkVisitFun (n : ℕ) (k : Fin (2 * n + 1)) : Fin (2 * n) ⊕ Fin 2 → Fin (2 * (n + 1)) :=
   Sum.elim (fun j ↦ ⟨if j.val < k.val then j.val else j.val + 2, by split_ifs <;> omega⟩)
     (fun t ↦ ⟨k.val + t.val, by omega⟩)
@@ -64,9 +69,9 @@ private theorem kinkVisitFun_injective (n : ℕ) (k : Fin (2 * n + 1)) :
       Sum.inr.injEq, reduceCtorEq] at h ⊢ <;>
     (try split_ifs at h) <;> omega
 
-/-- The visits of a Gauss code with two visits inserted at position `k`: the `2 * n` old visits,
-in their old order, and the two new visits, which become visits `k` and `k + 1`. An old visit `j`
-keeps its position if `j < k` and moves up by two otherwise. -/
+/-- The visits of a Gauss code with two visits inserted at position {lean}`k`: the $`2 \cdot n` old
+visits, in their old order, and the two new visits, which become visits {lean}`k` and $`k + 1`. An
+old visit $`j` keeps its position if $`j < k` and moves up by two otherwise. -/
 noncomputable def kinkVisitEquiv (n : ℕ) (k : Fin (2 * n + 1)) :
     Fin (2 * n) ⊕ Fin 2 ≃ Fin (2 * (n + 1)) :=
   Equiv.ofBijective (kinkVisitFun n k) <| (kinkVisitFun_injective n k).bijective_of_nat_card_le
@@ -79,7 +84,7 @@ theorem kinkVisitEquiv_apply_inl_val (k : Fin (2 * n + 1)) (j : Fin (2 * n)) :
     (kinkVisitEquiv n k (.inl j)).val = if j.val < k.val then j.val else j.val + 2 :=
   (rfl)
 
-/-- The two inserted visits are visits `k` and `k + 1`. -/
+/-- The two inserted visits are visits {lean}`k` and $`k + 1`. -/
 @[simp]
 theorem kinkVisitEquiv_apply_inr_val (k : Fin (2 * n + 1)) (t : Fin 2) :
     (kinkVisitEquiv n k (.inr t)).val = k.val + t.val :=
@@ -96,13 +101,14 @@ private def kinkPartner (D : BasedOrientedGaussCode n) : PerfectMatching (Fin (2
       · simp only [Equiv.sumCongr_apply, Sum.map_inr, ne_eq, Sum.inr.injEq]
         fin_cases t <;> decide)
 
-/-- Insert a **kink** into a based oriented Gauss code: two consecutive visits `k` and `k + 1` of a
-new crossing, the last one, `Fin.last n`, of sign `s`. The first of the two visits is over exactly
-when `o` is true. The old visits keep their order, crossings, over/under data and signs.
+/-- Insert a *kink* into a based oriented Gauss code: two consecutive visits {lean}`k` and $`k + 1`
+of a new crossing, the last one, {lean}`Fin.last n`, of sign {lean}`s`. The first of the two visits
+is over exactly when {lean}`o` is true. The old visits keep their order, crossings, over/under data
+and signs.
 
-In a diagram this cuts the arc running from visit `k - 1` to visit `k` of the old code, cyclically,
-and splices in a small loop crossing itself once. Each of the four choices of `o` and `s` is the
-kink on one side of the arc with one of the two crossing types. -/
+In a diagram this cuts the arc running from visit $`k - 1` to visit {lean}`k` of the old code,
+cyclically, and splices in a small loop crossing itself once. Each of the four choices of {lean}`o`
+and {lean}`s` is the kink on one side of the arc with one of the two crossing types. -/
 noncomputable def insertKink (D : BasedOrientedGaussCode n) (k : Fin (2 * n + 1)) (o : Bool)
     (s : ℤˣ) : BasedOrientedGaussCode (n + 1) where
   visit i := Sum.elim (fun j ↦ (D.visit j).castSucc) (fun _ ↦ Fin.last n)
@@ -151,13 +157,13 @@ theorem over_insertKink_inl (j : Fin (2 * n)) :
     (D.insertKink k o s).over (kinkVisitEquiv n k (.inl j)) = D.over j := by
   simp [insertKink]
 
-/-- The first inserted visit is over exactly when `o` is true. -/
+/-- The first inserted visit is over exactly when {lean}`o` is true. -/
 @[simp]
 theorem over_insertKink_inr_zero :
     (D.insertKink k o s).over (kinkVisitEquiv n k (.inr 0)) = o := by
   simp [insertKink]
 
-/-- The second inserted visit is over exactly when `o` is false. -/
+/-- The second inserted visit is over exactly when {lean}`o` is false. -/
 @[simp]
 theorem over_insertKink_inr_one :
     (D.insertKink k o s).over (kinkVisitEquiv n k (.inr 1)) = !o := by
@@ -169,7 +175,7 @@ theorem sign_insertKink_castSucc (c : Fin n) :
     (D.insertKink k o s).sign c.castSucc = D.sign c := by
   simp [insertKink]
 
-/-- The new crossing has sign `s`. -/
+/-- The new crossing has sign {lean}`s`. -/
 @[simp]
 theorem sign_insertKink_last : (D.insertKink k o s).sign (Fin.last n) = s := by
   simp [insertKink]

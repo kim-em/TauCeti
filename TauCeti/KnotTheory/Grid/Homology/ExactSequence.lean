@@ -12,70 +12,72 @@ public import TauCeti.Algebra.Homology.Linear
 public import TauCeti.Algebra.Homology.SquareZero.ShortExact
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 public import TauCeti.KnotTheory.Grid.Homology.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact sequence relating unblocked and simply blocked grid homology
 
-Blocking the `O`-marking of a column `i` of a grid diagram sets the variable `V_i` to zero. On
-chains this is the coefficientwise specialization `TauCeti.simplyBlockedSpecialization`, which is
-surjective with kernel the multiples of `V_i`, and multiplication by `V_i` is injective on `GC⁻`.
-So
+Blocking the $`O`-marking of a column $`i` of a grid diagram sets the variable $`V_i` to zero. On
+chains this is the coefficientwise specialization {name}`TauCeti.simplyBlockedSpecialization`, which
+is surjective with kernel the multiples of $`V_i`, and multiplication by $`V_i` is injective on
+$`GC^-`. So
 
-`0 ⟶ GC⁻(G) ⟶ GC⁻(G) ⟶ GC^_i(G) ⟶ 0`,
+$`0 \longrightarrow GC^-(G) \longrightarrow GC^-(G) \longrightarrow \widehat{GC}_i(G) \longrightarrow 0`,
 
-with first map multiplication by `V_i` and second map specialization, is a short exact sequence
-of complexes of `R[V₀, …, V_{n-1}]`-modules, once the specialized complex is regarded over that
+with first map multiplication by $`V_i` and second map specialization, is a short exact sequence of
+complexes of $`R[V_0, \ldots, V_{n-1}]`-modules, once the specialized complex is regarded over that
 ring by restricting scalars along the specialization. Mathlib's homology sequence then gives the
 three-periodic long exact sequence
 
-`⋯ ⟶ GH⁻(G) --V_i--> GH⁻(G) ⟶ G-hat_i(G) --δ--> GH⁻(G) --V_i--> ⋯`
+$`\cdots \longrightarrow GH^-(G) \xrightarrow{V_i} GH^-(G) \longrightarrow \widehat{GH}_i(G) \xrightarrow{\delta} GH^-(G) \xrightarrow{V_i} \cdots`
 
-relating unblocked grid homology to the homology of the specialized complex, which for a knot
-grid is the simply blocked grid homology `TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`. It
-is the standard tool for transferring information between the flavours of grid homology: the
-cokernel of the action of `V_i` on `GH⁻(G)` embeds in the homology of the specialized complex,
-which in turn surjects onto the kernel of that action. On a knot grid the action of `V_i` on
-`GH⁻(G)` is the action of `U` on the `R[U]`-module of
-`TauCeti.KnotTheory.Grid.Homology.Unblocked`, by
-`TauCeti.GridDiagram.IsKnot.X_smul_unblockedHomology`. The knot-facing exactness corollaries below
-state the two exactness assertions that involve that action using it.
+relating unblocked grid homology to the homology of the specialized complex, which for a knot grid
+is the simply blocked grid homology {name}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomology`. It is
+the standard tool for transferring information between the flavours of grid homology: the cokernel
+of the action of $`V_i` on $`GH^-(G)` embeds in the homology of the specialized complex, which in
+turn surjects onto the kernel of that action. On a knot grid the action of $`V_i` on $`GH^-(G)` is
+the action of $`U` on the $`R[U]`-module of {module}`TauCeti.KnotTheory.Grid.Homology.Unblocked`, by
+{name}`TauCeti.GridDiagram.IsKnot.X_smul_unblockedHomology`. The knot-facing exactness corollaries
+below state the two exactness assertions that involve that action using it.
 
 ## Main definitions
 
-* `TauCeti.simplyBlockedSpecializationHom`: specialization as a morphism of modules over the
-  unspecialized polynomial ring.
-* `TauCeti.GridDiagram.simplyBlockedComplexRestrictScalars`: the specialized complex, regarded
-  over the unspecialized polynomial ring.
-* `TauCeti.GridDiagram.simplyBlockedSpecializationChainHom`: specialization as a chain map.
-* `TauCeti.GridDiagram.simplyBlockedShortComplex`: the short complex above.
-* `TauCeti.GridDiagram.simplyBlockedHomologyMap` and
-  `TauCeti.GridDiagram.simplyBlockedHomologyδ`: the specialization-induced map and the connecting
-  map of the long exact sequence, respectively.
+* {forward}`TauCeti.simplyBlockedSpecializationHom`: specialization as a morphism of modules over
+  the unspecialized polynomial ring.
+* {forward}`TauCeti.GridDiagram.simplyBlockedComplexRestrictScalars`: the specialized complex,
+  regarded over the unspecialized polynomial ring.
+* {forward}`TauCeti.GridDiagram.simplyBlockedSpecializationChainHom`: specialization as a chain map.
+* {forward}`TauCeti.GridDiagram.simplyBlockedShortComplex`: the short complex above.
+* {forward}`TauCeti.GridDiagram.simplyBlockedHomologyMap` and
+  {forward}`TauCeti.GridDiagram.simplyBlockedHomologyδ`: the specialization-induced map and the
+  connecting map of the long exact sequence, respectively.
 
 ## Main results
 
-* `TauCeti.GridDiagram.simplyBlockedShortComplex_shortExact`: the sequence of complexes is short
-  exact.
-* `TauCeti.GridDiagram.isShortExactDifferential_X_smul_simplyBlockedSpecialization`: the same
-  sequence as a short exact sequence of differential groups, for the unbundled five lemma of
-  `TauCeti.Algebra.Homology.SquareZero.ShortExact`.
-* `TauCeti.GridDiagram.exact_X_smul_simplyBlockedHomologyMap`,
-  `TauCeti.GridDiagram.exact_simplyBlockedHomologyMap_δ` and
-  `TauCeti.GridDiagram.exact_simplyBlockedHomologyδ_X_smul`: exactness of the long exact sequence
-  at its three spots.
-* The corresponding theorems in `TauCeti.GridDiagram.IsKnot` express the outer maps using the
-  `R[U]`-action on knot-grid unblocked homology. Exactness at the simply blocked homology
-  (`exact_simplyBlockedHomologyMap_δ`) mentions no scalar action, so it needs no knot-facing
-  restatement.
-* `TauCeti.GridDiagram.exists_sub_map_mem_range_simplyBlockedDifferential` and
-  `TauCeti.GridDiagram.mem_range_simplyBlockedDifferential_of_map_mem_range`: specialization
-  preserves the elementwise criteria for a quasi-isomorphism of additive maps that commute with the
-  differential, the blocked variable, and specialization.
+* {forward}`TauCeti.GridDiagram.simplyBlockedShortComplex_shortExact`: the sequence of complexes is
+  short exact.
+* {forward}`TauCeti.GridDiagram.isShortExactDifferential_X_smul_simplyBlockedSpecialization`: the
+  same sequence as a short exact sequence of differential groups, for the unbundled five lemma of
+  {module}`TauCeti.Algebra.Homology.SquareZero.ShortExact`.
+* {forward}`TauCeti.GridDiagram.exact_X_smul_simplyBlockedHomologyMap`,
+  {forward}`TauCeti.GridDiagram.exact_simplyBlockedHomologyMap_δ` and
+  {forward}`TauCeti.GridDiagram.exact_simplyBlockedHomologyδ_X_smul`: exactness of the long exact
+  sequence at its three spots.
+* The corresponding theorems in {name}`TauCeti.GridDiagram.IsKnot` express the outer maps using the
+  $`R[U]`-action on knot-grid unblocked homology. Exactness at the simply blocked homology
+  ({forward (full := TauCeti.GridDiagram.exact_simplyBlockedHomologyMap_δ)}`exact_simplyBlockedHomologyMap_δ`)
+  mentions no scalar action, so it needs no knot-facing restatement.
+* {forward}`TauCeti.GridDiagram.exists_sub_map_mem_range_simplyBlockedDifferential` and
+  {forward}`TauCeti.GridDiagram.mem_range_simplyBlockedDifferential_of_map_mem_range`:
+  specialization preserves the elementwise criteria for a quasi-isomorphism of additive maps that
+  commute with the differential, the blocked variable, and specialization.
 
 ## References
 
-The exact sequence relating `GH⁻` and `G-hat` is Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Section 4.6.
+The exact sequence relating $`GH^-` and $`\widehat{GH}` is Ozsváth--Stipsicz--Szabó,
+_Grid Homology for Knots and Links_, Section 4.6.
 -/
 
 public section
@@ -88,9 +90,9 @@ section Modules
 
 variable {n : ℕ} (R : Type*) [CommRing R] (i : Fin n)
 
-/-- Coefficientwise specialization at `V_i = 0`, as a morphism of modules over the unspecialized
-polynomial ring: the specialized chain module carries the action of `R[V₀, …, V_{n-1}]` obtained
-by restricting scalars along `TauCeti.simplyBlockedRingHom`. -/
+/-- Coefficientwise specialization at $`V_i = 0`, as a morphism of modules over the unspecialized
+polynomial ring: the specialized chain module carries the action of $`R[V_0, \ldots, V_{n-1}]`
+obtained by restricting scalars along {name}`TauCeti.simplyBlockedRingHom`. -/
 noncomputable def simplyBlockedSpecializationHom :
     ModuleCat.of (MvPolynomial (Fin n) R) (GridChainMinus R n) ⟶
       (ModuleCat.restrictScalars (simplyBlockedRingHom R i)).obj
@@ -103,8 +105,9 @@ noncomputable def simplyBlockedSpecializationHom :
 
 /-- The module morphism acts by coefficientwise specialization.
 
-Not `@[simp]`: the target of `simplyBlockedSpecializationHom` restricts scalars along the
-abbreviation `simplyBlockedRingHom`, which `simp` unfolds while normalizing the left-hand side. -/
+Not {attr}`@[simp]`: the target of {name}`simplyBlockedSpecializationHom` restricts scalars along
+the abbreviation {name}`simplyBlockedRingHom`, which {tactic}`simp` unfolds while normalizing the
+left-hand side. -/
 theorem simplyBlockedSpecializationHom_apply (c : GridChainMinus R n) :
     (simplyBlockedSpecializationHom R i).hom c = simplyBlockedSpecialization R i c := by
   unfold simplyBlockedSpecializationHom
@@ -138,7 +141,7 @@ variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommRing R] [CharP R 2] (i :
 /-! ### The short exact sequence of complexes -/
 
 /-- The simply blocked complex, regarded as a complex of modules over the unspecialized
-polynomial ring by restricting scalars along `TauCeti.simplyBlockedRingHom`. -/
+polynomial ring by restricting scalars along {name}`TauCeti.simplyBlockedRingHom`. -/
 noncomputable def simplyBlockedComplexRestrictScalars :
     HomologicalComplex (ModuleCat (MvPolynomial (Fin n) R)) (ComplexShape.refl Unit) :=
   ((ModuleCat.restrictScalars (simplyBlockedRingHom R i)).mapHomologicalComplex _).obj
@@ -176,7 +179,7 @@ theorem simplyBlockedSpecializationHom_comm :
   ModuleCat.hom_ext (LinearMap.ext fun c =>
     (G.simplyBlockedSpecialization_unblockedDifferential R i c).symm)
 
-/-- Coefficientwise specialization at `V_i = 0` as a chain map from the unblocked complex to the
+/-- Coefficientwise specialization at $`V_i = 0` as a chain map from the unblocked complex to the
 restricted simply blocked complex. -/
 noncomputable def simplyBlockedSpecializationChainHom :
     G.unblockedComplex R ⟶ G.simplyBlockedComplexRestrictScalars R i where
@@ -198,8 +201,8 @@ theorem simplyBlockedSpecializationChainHom_f (j : Unit) :
         eqToHom (G.simplyBlockedComplexRestrictScalars_X R i j).symm :=
   (rfl)
 
-/-- The short complex of complexes given by multiplication by `V_i` and specialization at
-`V_i = 0`. -/
+/-- The short complex of complexes given by multiplication by $`V_i` and specialization at
+$`V_i = 0`. -/
 noncomputable def simplyBlockedShortComplex :
     ShortComplex
       (HomologicalComplex (ModuleCat (MvPolynomial (Fin n) R)) (ComplexShape.refl Unit)) :=
@@ -211,13 +214,13 @@ noncomputable def simplyBlockedShortComplex :
         ← Linear.comp_smul, ← Linear.smul_comp, X_smul_simplyBlockedSpecializationHom_eq_zero,
         Limits.zero_comp, Limits.comp_zero, HomologicalComplex.zero_f])
 
-/-- The left-hand complex of the specialization sequence is `GC⁻(G)`. -/
+/-- The left-hand complex of the specialization sequence is $`GC^-(G)`. -/
 @[simp]
 theorem simplyBlockedShortComplex_X₁ :
     (G.simplyBlockedShortComplex R i).X₁ = G.unblockedComplex R :=
   (rfl)
 
-/-- The middle complex of the specialization sequence is `GC⁻(G)`. -/
+/-- The middle complex of the specialization sequence is $`GC^-(G)`. -/
 @[simp]
 theorem simplyBlockedShortComplex_X₂ :
     (G.simplyBlockedShortComplex R i).X₂ = G.unblockedComplex R :=
@@ -230,7 +233,7 @@ theorem simplyBlockedShortComplex_X₃ :
     (G.simplyBlockedShortComplex R i).X₃ = G.simplyBlockedComplexRestrictScalars R i :=
   (rfl)
 
-/-- The first map of the specialization sequence is multiplication by `V_i`. -/
+/-- The first map of the specialization sequence is multiplication by $`V_i`. -/
 @[simp]
 theorem simplyBlockedShortComplex_f :
     eqToHom (G.simplyBlockedShortComplex_X₁ R i).symm ≫
@@ -240,7 +243,7 @@ theorem simplyBlockedShortComplex_f :
   unfold simplyBlockedShortComplex
   simp
 
-/-- The second map of the specialization sequence is specialization at `V_i = 0`. -/
+/-- The second map of the specialization sequence is specialization at $`V_i = 0`. -/
 @[simp]
 theorem simplyBlockedShortComplex_g :
     eqToHom (G.simplyBlockedShortComplex_X₂ R i).symm ≫
@@ -279,9 +282,9 @@ private noncomputable def simplyBlockedShortComplexEvalIso (j : Unit) :
         simplyBlockedSpecializationChainHom_f, simplyBlockedShortComplexModule, eqToIso.hom,
         Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id])
 
-/-- **The specialization sequence is short exact.** Multiplication by `V_i` is injective on
-`GC⁻(G)`, specialization at `V_i = 0` is surjective, and the chains it kills are exactly the
-multiples of `V_i`. -/
+/-- *The specialization sequence is short exact.* Multiplication by $`V_i` is injective on
+$`GC^-(G)`, specialization at $`V_i = 0` is surjective, and the chains it kills are exactly the
+multiples of $`V_i`. -/
 theorem simplyBlockedShortComplex_shortExact :
     (G.simplyBlockedShortComplex R i).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun j =>
@@ -289,9 +292,9 @@ theorem simplyBlockedShortComplex_shortExact :
       (simplyBlockedShortComplexModule_shortExact R i)
 
 /-- The specialization sequence as a short exact sequence of differential groups
-`0 → GC⁻ --V_i--> GC⁻ → GC^ → 0` (`AddMonoidHom.IsShortExactDifferential`),
-the unbundled form consumed by the five lemma
-`AddMonoidHom.exists_mem_ker_sub_mem_range_of_exact`. -/
+$`0 \to GC^- \xrightarrow{V_i} GC^- \to \widehat{GC} \to 0`
+({name}`AddMonoidHom.IsShortExactDifferential`), the unbundled form consumed by the five lemma
+{name}`AddMonoidHom.exists_mem_ker_sub_mem_range_of_exact`. -/
 theorem isShortExactDifferential_X_smul_simplyBlockedSpecialization :
     AddMonoidHom.IsShortExactDifferential
       (DistribSMul.toAddMonoidHom _ (MvPolynomial.X i : MvPolynomial (Fin n) R))
@@ -316,8 +319,8 @@ noncomputable def simplyBlockedHomologyRestrictScalarsIso :
   ((G.simplyBlockedComplex R i).sc ()).mapHomologyIso
     (ModuleCat.restrictScalars (simplyBlockedRingHom R i))
 
-/-- The map on homology induced by blocking the `O`-marking of column `i`, from `GH⁻(G)` to the
-homology of the specialized complex. -/
+/-- The map on homology induced by blocking the {name}`O`-marking of column {lean}`i`, from
+$`GH^-(G)` to the homology of the specialized complex. -/
 noncomputable def simplyBlockedHomologyMap :
     G.unblockedHomology R ⟶ (ModuleCat.restrictScalars (simplyBlockedRingHom R i)).obj
       ((G.simplyBlockedComplex R i).homology ()) :=
@@ -325,14 +328,14 @@ noncomputable def simplyBlockedHomologyMap :
     (G.simplyBlockedHomologyRestrictScalarsIso R i).hom
 
 /-- The connecting map of the specialization sequence, from the homology of the specialized
-complex back to `GH⁻(G)`. -/
+complex back to $`GH^-(G)`. -/
 noncomputable def simplyBlockedHomologyδ :
     (ModuleCat.restrictScalars (simplyBlockedRingHom R i)).obj
         ((G.simplyBlockedComplex R i).homology ()) ⟶ G.unblockedHomology R :=
   (G.simplyBlockedHomologyRestrictScalarsIso R i).inv ≫
     (G.simplyBlockedShortComplex_shortExact R i).δ () () (ComplexShape.refl_rel_self ())
 
-/-- Multiplication by `V_i` on the unblocked complex induces multiplication by `V_i` on its
+/-- Multiplication by $`V_i` on the unblocked complex induces multiplication by $`V_i` on its
 homology. -/
 theorem homologyMap_X_smul_id :
     HomologicalComplex.homologyMap
@@ -348,8 +351,8 @@ private theorem surjective_simplyBlockedHomologyRestrictScalarsIso_inv :
     Function.Surjective (G.simplyBlockedHomologyRestrictScalarsIso R i).inv.hom :=
   (ModuleCat.epi_iff_surjective _).mp inferInstance
 
-/-- **Exactness at the middle `GH⁻(G)`**: a class killed by blocking the `O`-marking of column
-`i` is a multiple of `V_i`. -/
+/-- *Exactness at the middle $`GH^-(G)`*: a class killed by blocking the {name}`O`-marking of column
+{lean}`i` is a multiple of $`V_i`. -/
 theorem exact_X_smul_simplyBlockedHomologyMap :
     Function.Exact
       (fun x : G.unblockedHomology R => (MvPolynomial.X i : MvPolynomial (Fin n) R) • x)
@@ -361,8 +364,8 @@ theorem exact_X_smul_simplyBlockedHomologyMap :
   simp only [simplyBlockedHomologyMap, ModuleCat.hom_comp]
   exact ((G.injective_simplyBlockedHomologyRestrictScalarsIso_hom R i).comp_exact_iff_exact).mpr h
 
-/-- **Exactness at the simply blocked homology**: a class killed by the connecting map comes
-from `GH⁻(G)`. -/
+/-- *Exactness at the simply blocked homology*: a class killed by the connecting map comes
+from $`GH^-(G)`. -/
 theorem exact_simplyBlockedHomologyMap_δ :
     Function.Exact (G.simplyBlockedHomologyMap R i).hom (G.simplyBlockedHomologyδ R i).hom := by
   have h := (G.simplyBlockedShortComplex_shortExact R i).homology_exact₃ () ()
@@ -373,7 +376,7 @@ theorem exact_simplyBlockedHomologyMap_δ :
   exact (LinearEquiv.conj_exact_iff_exact _ _
     (G.simplyBlockedHomologyRestrictScalarsIso R i).toLinearEquiv).mpr h
 
-/-- **Exactness at the outer `GH⁻(G)`**: a class annihilated by `V_i` is in the image of the
+/-- *Exactness at the outer $`GH^-(G)`*: a class annihilated by $`V_i` is in the image of the
 connecting map. -/
 theorem exact_simplyBlockedHomologyδ_X_smul :
     Function.Exact (G.simplyBlockedHomologyδ R i).hom
@@ -390,8 +393,8 @@ namespace IsKnot
 
 variable {G R}
 
-/-- **Exactness at the middle `GH⁻(G)` for a knot grid**: a class killed by blocking the
-`O`-marking of column `i` is a multiple of `U`. -/
+/-- *Exactness at the middle $`GH^-(G)` for a knot grid*: a class killed by blocking the
+{name}`O`-marking of column {lean}`i` is a multiple of $`U`. -/
 theorem exact_X_smul_simplyBlockedHomologyMap (hG : G.IsKnot) (i : Fin n) :
     letI := hG.unblockedHomologyModule R
     Function.Exact
@@ -402,7 +405,7 @@ theorem exact_X_smul_simplyBlockedHomologyMap (hG : G.IsKnot) (i : Fin n) :
   simpa only [hG.X_smul_unblockedHomology i] using
     G.exact_X_smul_simplyBlockedHomologyMap R i
 
-/-- **Exactness at the outer `GH⁻(G)` for a knot grid**: a class annihilated by `U` is in the
+/-- *Exactness at the outer $`GH^-(G)` for a knot grid*: a class annihilated by $`U` is in the
 image of the connecting map. -/
 theorem exact_simplyBlockedHomologyδ_X_smul (hG : G.IsKnot) (i : Fin n) :
     letI := hG.unblockedHomologyModule R

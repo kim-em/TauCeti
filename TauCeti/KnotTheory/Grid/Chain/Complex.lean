@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.OneObject
 public import TauCeti.KnotTheory.Grid.Differential.Square.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid differentials as homological complexes
 
-This file packages the three grid chain modules and their square-zero differentials as
-homological complexes in Mathlib's sense. Each uses the one-object circular shape
-`ComplexShape.refl Unit`: its sole object is the total chain module and its sole differential is
-the corresponding grid differential. This is the ungraded complex underlying the separate
+This file packages the three grid chain modules and their square-zero differentials as homological
+complexes in Mathlib's sense. Each uses the one-object circular shape
+{lean}`ComplexShape.refl Unit`: its sole object is the total chain module and its sole differential
+is the corresponding grid differential. This is the ungraded complex underlying the separate
 bigraded decompositions of the fully blocked and unblocked chain modules.
 
 The one-object form retains exactly the algebra needed for cycles, boundaries, chain maps, and
 homology while applying to every grid diagram. In particular it does not require the odd-component
 hypothesis used to make the Alexander grading integral. Later graded constructions can refine these
 complexes by restricting the differential to their homogeneous pieces. Here
-`simplyBlockedComplex` denotes the algebraic specialization obtained by setting one selected
-`O`-variable to zero. This has the standard simply blocked interpretation for knot grids; for a
-multi-component link, that interpretation instead requires one blocked `O`-marking on each
-component.
+{forward (full := TauCeti.GridDiagram.simplyBlockedComplex)}`simplyBlockedComplex` denotes the
+algebraic specialization obtained by setting one selected $`O`-variable to zero. This has the
+standard simply blocked interpretation for knot grids; for a multi-component link, that
+interpretation instead requires one blocked $`O`-marking on each component.
 
-The fully blocked complex is over `ZMod 2`. The unblocked complex and the one-variable
+The fully blocked complex is over {lean}`ZMod 2`. The unblocked complex and the one-variable
 specialization are defined over an arbitrary commutative coefficient ring of characteristic
 two.
 Their coefficient rings are, respectively, the polynomial ring on all columns and the polynomial
@@ -35,15 +38,15 @@ ring on the columns other than the selected blocked column.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedComplex`: the fully blocked grid complex.
-* `TauCeti.GridDiagram.unblockedComplex`: the unblocked grid complex `GC⁻`.
-* `TauCeti.GridDiagram.simplyBlockedComplex`: the one-variable specialization obtained by setting
-  one selected `O`-variable to zero.
+* {forward}`TauCeti.GridDiagram.fullyBlockedComplex`: the fully blocked grid complex.
+* {forward}`TauCeti.GridDiagram.unblockedComplex`: the unblocked grid complex $`GC^-`.
+* {forward}`TauCeti.GridDiagram.simplyBlockedComplex`: the one-variable specialization obtained by
+  setting one selected $`O`-variable to zero.
 
 ## References
 
 The three grid complexes and their coefficient conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapters 3--4.
+_Grid Homology for Knots and Links_, Chapters 3--4.
 -/
 
 public section
@@ -59,7 +62,7 @@ variable {n : ℕ} (G : GridDiagram n)
 /-! ### Fully blocked complex -/
 
 /-- The fully blocked grid chain module and differential as a one-object homological complex over
-`ZMod 2`.
+{lean}`ZMod 2`.
 
 The unique differential counts empty rectangles avoiding every marking and squares to zero. -/
 noncomputable def fullyBlockedComplex :
@@ -89,11 +92,11 @@ theorem fullyBlockedComplex_d :
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The unblocked grid chain module `GC⁻` and its differential as a one-object homological complex
-over the polynomial ring `R[V₀, ..., V_{n-1}]`.
+/-- The unblocked grid chain module $`GC^-` and its differential as a one-object homological complex
+over the polynomial ring $`R[V_0, \ldots, V_{n-1}]`.
 
-The unique differential counts empty rectangles avoiding the `X`-markings and weights each
-rectangle by the monomial of the `O`-markings it covers. -/
+The unique differential counts empty rectangles avoiding the {name}`X`-markings and weights each
+rectangle by the monomial of the {name}`O`-markings it covers. -/
 noncomputable def unblockedComplex :
     HomologicalComplex (ModuleCat (MvPolynomial (Fin n) R)) (ComplexShape.refl Unit) :=
   oneObjectHomologicalComplex (ModuleCat.of (MvPolynomial (Fin n) R) (GridChainMinus R n))
@@ -121,10 +124,10 @@ theorem unblockedComplex_d :
 /-! ### One-variable specialization -/
 
 /-- The one-variable specialization of the grid chain module and differential as a one-object
-homological complex over the polynomial ring on the columns other than `i`.
+homological complex over the polynomial ring on the columns other than {lean}`i`.
 
 The unique differential is obtained from the unblocked differential by setting the selected
-variable `V_i` to zero. For a knot grid this is the standard simply blocked complex; for a link,
+variable $`V_i` to zero. For a knot grid this is the standard simply blocked complex; for a link,
 the standard simply blocked theory sets one variable on each component to zero. -/
 noncomputable def simplyBlockedComplex (i : Fin n) :
     HomologicalComplex (ModuleCat (MvPolynomial {c : Fin n // c ≠ i} R))

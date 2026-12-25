@@ -10,39 +10,46 @@ public import Mathlib.Probability.ProductMeasure
 public import TauCeti.InformationTheory.Hellinger.Basic
 import TauCeti.InformationTheory.Hellinger.Prod
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hellinger affinity of product measures
 
 The Hellinger affinity is multiplicative over products of σ-finite measures:
-`hellingerAffinity (P.prod P') (Q.prod Q') = hellingerAffinity P Q * hellingerAffinity P' Q'` and
-`hellingerAffinity (Measure.pi P) (Measure.pi Q) = ∏ i, hellingerAffinity (P i) (Q i)`. For the
-laws of `n` independent observations from `P` and from `Q` the affinity is therefore the `n`-th
-power, and the squared Hellinger distance is `2 (1 - (1 - sqHellinger P Q / 2) ^ n)`: this is the
-form used in lower bounds for samples of size `n`.
+$`\operatorname{hellingerAffinity}(P \times P', Q \times Q') = \operatorname{hellingerAffinity}(P, Q) \cdot \operatorname{hellingerAffinity}(P', Q')`
+and
+$`\operatorname{hellingerAffinity}(\bigotimes_i P_i, \bigotimes_i Q_i) = \prod_i \operatorname{hellingerAffinity}(P_i, Q_i)`.
+For the laws of $`n` independent observations from $`P` and from $`Q` the affinity is
+therefore the $`n`-th power, and the squared Hellinger distance is
+$`2 (1 - (1 - \operatorname{sqHellinger}(P, Q) / 2)^n)`: this is the form used in lower bounds for
+samples of size $`n`.
 
-The affinity is the `toReal` value of the Hellinger integral of order `1/2`
-(`TauCeti.hellingerAffinity_eq_toReal_hellingerIntegral`), and the first two identities follow
-from the multiplicativity of the Hellinger integral (`TauCeti.hellingerIntegral_prod`,
-`TauCeti.hellingerIntegral_pi`).
+The affinity is the {name}`ENNReal.toReal` value of the Hellinger integral of order $`1/2`
+({name}`TauCeti.hellingerAffinity_eq_toReal_hellingerIntegral`), and the first two identities follow
+from the multiplicativity of the Hellinger integral ({name}`TauCeti.hellingerIntegral_prod`,
+{name}`TauCeti.hellingerIntegral_pi`).
 
-For an infinite product `Measure.infinitePi` of probability measures whose factors differ only on
-a finite set `S` of coordinates, the product splits into the finite block over `S` and the block
-over its complement (`TauCeti.measurePreserving_piEquivPiSubtypeProd_infinitePi`); the complement
-block is the same probability measure under both products, with affinity `1`.
+For an infinite product {name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi` of
+probability measures whose factors differ only on a finite set $`S` of coordinates, the product
+splits into the finite block over $`S` and the block over its complement
+({name}`TauCeti.measurePreserving_piEquivPiSubtypeProd_infinitePi`); the complement block is the
+same probability measure under both products, with affinity $`1`.
 
 ## Main results
 
-* `TauCeti.hellingerAffinity_prod`: the affinity of binary products.
-* `TauCeti.hellingerAffinity_pi`: the affinity of finite products, for dependent products.
-* `TauCeti.hellingerAffinity_pi_const`, `TauCeti.sqHellinger_pi_const`: the affinity and the
-  squared Hellinger distance of the laws of independent observations indexed by a finite type.
-* `TauCeti.hellingerAffinity_infinitePi`: the affinity of infinite products of probability
+* {forward}`TauCeti.hellingerAffinity_prod`: the affinity of binary products.
+* {forward}`TauCeti.hellingerAffinity_pi`: the affinity of finite products, for dependent products.
+* {forward}`TauCeti.hellingerAffinity_pi_const`, {forward}`TauCeti.sqHellinger_pi_const`: the
+  affinity and the squared Hellinger distance of the laws of independent observations indexed by a
+  finite type.
+* {forward}`TauCeti.hellingerAffinity_infinitePi`: the affinity of infinite products of probability
   measures whose factors agree outside a finite set.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Definition 2.3,
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Definition 2.3,
   property (iv), p. 83.
 -/
 
@@ -73,17 +80,17 @@ theorem hellingerAffinity_pi {ι : Type*} [Fintype ι] {X : ι → Type*}
   simp only [hellingerAffinity_eq_toReal_hellingerIntegral, hellingerIntegral_pi,
     ENNReal.toReal_prod]
 
-/-- The Hellinger affinity between the laws of independent observations from `P` and from `Q`,
-indexed by a finite type `ι`, is `hellingerAffinity P Q ^ Fintype.card ι`. -/
+/-- The Hellinger affinity between the laws of independent observations from {lean}`P` and from
+{lean}`Q`, indexed by a finite type {lean}`ι`, is {lean}`hellingerAffinity P Q ^ Fintype.card ι`. -/
 theorem hellingerAffinity_pi_const (ι : Type*) [Fintype ι] (P Q : Measure X) [SigmaFinite P]
     [SigmaFinite Q] :
     hellingerAffinity (Measure.pi fun _ : ι ↦ P) (Measure.pi fun _ : ι ↦ Q) =
       hellingerAffinity P Q ^ Fintype.card ι := by
   rw [hellingerAffinity_pi, Finset.prod_const, Finset.card_univ]
 
-/-- The squared Hellinger distance between the laws of independent observations from `P` and
-from `Q`, indexed by a finite type `ι` with `n` elements, is
-`2 (1 - (1 - sqHellinger P Q / 2) ^ n)`. -/
+/-- The squared Hellinger distance between the laws of independent observations from {lean}`P` and
+from {lean}`Q`, indexed by a finite type {lean}`ι` with $`n` elements, is
+$`2 (1 - (1 - \operatorname{sqHellinger}(P, Q) / 2)^n)`. -/
 theorem sqHellinger_pi_const (ι : Type*) [Fintype ι] (P Q : Measure X) [SigmaFinite P]
     [SigmaFinite Q] :
     sqHellinger (Measure.pi fun _ : ι ↦ P) (Measure.pi fun _ : ι ↦ Q) =
@@ -93,7 +100,7 @@ theorem sqHellinger_pi_const (ι : Type*) [Fintype ι] (P Q : Measure X) [SigmaF
   ring
 
 /-- The Hellinger affinity of infinite products of probability measures whose factors agree
-outside a finite set `S` of coordinates is the product of the affinities over `S`. -/
+outside a finite set {lean}`S` of coordinates is the product of the affinities over {lean}`S`. -/
 theorem hellingerAffinity_infinitePi {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
     (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] (S : Finset ι) (hPQ : ∀ i ∉ S, P i = Q i) :

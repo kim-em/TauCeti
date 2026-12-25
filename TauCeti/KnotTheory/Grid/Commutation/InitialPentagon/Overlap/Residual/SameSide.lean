@@ -8,37 +8,43 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Partners
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.RightLeft.Partners
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.PentagonInitial.Mixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Same-side initial-side pentagon--rectangle contributions in grid commutation
 
 In the commutation chain-map equation, a pentagon turning on its initial side, followed by a
 rectangle of the commuted diagram, can share its initial side or its terminal side with the
-rectangle. The cyclic order of the remaining two side columns partitions these terms into the
-two mixed-source recut partner families, `GridDiagram.initialPentagonLeftRightOverlapPartners`
-and `GridDiagram.initialPentagonRightLeftOverlapPartners`, and the sources of the initial-side
-self-pairing, `GridDiagram.initialPentagonRectangleInitialSelfSources`. No condition on the
-turn row is involved. This file proves that the partition is exhaustive and disjoint, and splits
-arbitrary additive weights along it.
+rectangle. The cyclic order of the remaining two side columns partitions these terms into the two
+mixed-source recut partner families,
+{name (full := TauCeti.GridDiagram.initialPentagonLeftRightOverlapPartners)}`GridDiagram.initialPentagonLeftRightOverlapPartners`
+and
+{name (full := TauCeti.GridDiagram.initialPentagonRightLeftOverlapPartners)}`GridDiagram.initialPentagonRightLeftOverlapPartners`,
+and the sources of the initial-side self-pairing,
+{name (full := TauCeti.GridDiagram.initialPentagonRectangleInitialSelfSources)}`GridDiagram.initialPentagonRectangleInitialSelfSources`.
+No condition on the turn row is involved. This file proves that the partition is exhaustive and
+disjoint, and splits arbitrary additive weights along it.
 
 The self-pair sources do not cancel among the same-side terms: their cancelling partners have
-mixed-side orientation, so the same-side contribution alone need not vanish in characteristic
-two. This
-is the initial-side counterpart of
-`TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.SameSide`, and complements the mixed-side
-partition of `TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Residual.Mixed`.
+mixed-side orientation, so the same-side contribution alone need not vanish in characteristic two.
+This is the initial-side counterpart of
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.SameSide`, and complements
+the mixed-side partition of
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Residual.Mixed`.
 
 ## Main results
 
-* `GridDiagram.filter_hasSameSideOverlap_initialPentagonRectangleDecompositions_eq_union`: the
-  counted same-side terms are the union of the three families.
-* `GridDiagram.sum_initialPentagonRectangle_sameSide_eq_sum_partners_add_sum_selfSources`: the
-  corresponding splitting of any additive weight.
+* {forward (full := TauCeti.GridDiagram.filter_hasSameSideOverlap_initialPentagonRectangleDecompositions_eq_union)}`GridDiagram.filter_hasSameSideOverlap_initialPentagonRectangleDecompositions_eq_union`:
+  the counted same-side terms are the union of the three families.
+* {forward (full := TauCeti.GridDiagram.sum_initialPentagonRectangle_sameSide_eq_sum_partners_add_sum_selfSources)}`GridDiagram.sum_initialPentagonRectangle_sameSide_eq_sum_partners_add_sum_selfSources`:
+  the corresponding splitting of any additive weight.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

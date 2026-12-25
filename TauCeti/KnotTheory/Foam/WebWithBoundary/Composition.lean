@@ -9,20 +9,24 @@ public import TauCeti.KnotTheory.Foam.WebWithBoundary.Basic
 public import TauCeti.Logic.Equiv.Sum
 public import TauCeti.Logic.Equiv.Trace
 
+set_option doc.verso true
+
 /-!
 # Placing labelled webs side by side and stacking them
 
-`WebWithBoundary.tensor f g` places `f` to the left of `g`: the boundary words are concatenated,
-and vertices, edges and circles are the disjoint unions of those of `f` and `g`.
+{forward}`WebWithBoundary.tensor` of $`f` and $`g` places $`f` to the left of $`g`: the boundary
+words are concatenated, and vertices, edges and circles are the disjoint unions of those of $`f` and
+$`g`.
 
-`WebWithBoundary.comp f g` stacks `g` on top of `f` along the target word `t` of `f`, which is
-the source word of `g`. Each position of `t` is the target of an edge on one side and the source
-of an edge on the other, so stacking gives the equivalence `WebWithBoundary.glueEquiv f g` from
-the outer sources and the positions of `t` to the outer targets and the positions of `t`. Its
-trace `Equiv.trace` follows an edge across the middle word, possibly several times, until it
-reaches an outer target. The edges which never leave the middle word close up into vertex-free
-circles, the cycles `Equiv.TraceCycle` of the gluing equivalence. Every edge crossing the middle
-word keeps its label, since the two sides of each position carry its label.
+{forward}`WebWithBoundary.comp` of $`f` and $`g` stacks $`g` on top of $`f` along the target word
+$`t` of $`f`, which is the source word of $`g`. Each position of $`t` is the target of an edge on
+one side and the source of an edge on the other, so stacking gives the equivalence
+{forward}`WebWithBoundary.glueEquiv` of $`f` and $`g` from the outer sources and the positions of
+$`t` to the outer targets and the positions of $`t`. Its trace {name}`Equiv.trace` follows an edge
+across the middle word, possibly several times, until it reaches an outer target. The edges which
+never leave the middle word close up into vertex-free circles, the cycles {name}`Equiv.TraceCycle`
+of the gluing equivalence. Every edge crossing the middle word keeps its label, since the two sides
+of each position carry its label.
 
 No relation such as associativity or interchange is asserted here: these are finite records,
 and identifications of isomorphic webs are separate statements.
@@ -45,7 +49,7 @@ namespace WebWithBoundary
 
 variable [Add Λ] {s t r s' t' : WebBoundary Λ}
 
-/-! ### Side-by-side placement -/
+/-! ## Side-by-side placement -/
 
 section Tensor
 
@@ -164,7 +168,7 @@ private theorem tensorLabel_tensorNext_symm
   simp only [Equiv.symm_trans_apply, Equiv.symm_symm, Equiv.apply_symm_apply]
   rcases tensorHeadEquiv f g h with h | h <;> simp [headLabel_def]
 
-/-- Place `f` to the left of `g`. -/
+/-- Place {lean}`f` to the left of {lean}`g`. -/
 @[expose] def tensor : WebWithBoundary Λ (s ++ s') (t ++ t') where
   Merge := f.Merge ⊕ g.Merge
   Split := f.Split ⊕ g.Split
@@ -229,7 +233,7 @@ private theorem tensorLabel_tensorNext_symm
 @[simp] theorem tensor_circleLabel (c : (tensor f g).Circle) :
     (tensor f g).circleLabel c = Sum.elim f.circleLabel g.circleLabel c := (rfl)
 
-/-- An edge of a side-by-side placement has the label of the edge of `f` or `g` at its
+/-- An edge of a side-by-side placement has the label of the edge of {lean}`f` or {lean}`g` at its
 target. -/
 theorem tensor_headLabel (h : (tensor f g).Head) :
     (tensor f g).headLabel h = Sum.elim f.headLabel g.headLabel (tensorHeadEquiv f g h) := by
@@ -252,11 +256,12 @@ section Comp
 
 variable (f : WebWithBoundary Λ s t) (g : WebWithBoundary Λ t r)
 
-/-- The middle positions at which `g` is stacked on `f`: each is the source of an edge on one
+/-- The middle positions at which $`g` is stacked on $`f`: each is the source of an edge on one
 side and the target of an edge on the other. -/
 abbrev Middle (t : WebBoundary Λ) : Type := Port t false ⊕ Port t true
 
-/-- The sources of `f` and `g` are the outer sources of the stack and its middle positions. -/
+/-- The sources of {lean}`f` and {lean}`g` are the outer sources of the stack and its middle
+positions. -/
 def compTailEquiv :
     f.Tail ⊕ g.Tail ≃
       ((f.Merge ⊕ g.Merge) ⊕ (f.Split ⊕ g.Split) × Fin 2 ⊕ Port s true ⊕ Port r false) ⊕
@@ -284,7 +289,8 @@ def compTailEquiv :
   right_inv := by
     rintro (((v | v) | ⟨v | v, j⟩ | p | p) | q | q) <;> rfl
 
-/-- The targets of `f` and `g` are the outer targets of the stack and its middle positions. -/
+/-- The targets of {lean}`f` and {lean}`g` are the outer targets of the stack and its middle
+positions. -/
 def compHeadEquiv :
     f.Head ⊕ g.Head ≃
       ((f.Merge ⊕ g.Merge) × Fin 2 ⊕ (f.Split ⊕ g.Split) ⊕ Port s false ⊕ Port r true) ⊕
@@ -377,7 +383,7 @@ def compHeadEquiv :
     compHeadEquiv f g (.inr (.inr (.inr (.inr p)))) = .inl (.inr (.inr (.inr p))) := (rfl)
 
 /-- The gluing equivalence of a stack: from the outer sources and middle positions to the
-outer targets and middle positions, following the edges of `f` and `g`. -/
+outer targets and middle positions, following the edges of {lean}`f` and {lean}`g`. -/
 def glueEquiv :
     ((f.Merge ⊕ g.Merge) ⊕ (f.Split ⊕ g.Split) × Fin 2 ⊕ Port s true ⊕ Port r false) ⊕
         Middle t ≃
@@ -478,7 +484,7 @@ theorem glueTailLabel_inr (u : Middle t) :
   · exact (f.label_target_down q).trans (g.headLabel_source_down q).symm
   · exact (g.label_source_up q).trans (f.headLabel_target_up q).symm
 
-/-- An edge of a stack has the label of the edge of `f` or `g` at its outer target. -/
+/-- An edge of a stack has the label of the edge of {lean}`f` or {lean}`g` at its outer target. -/
 private theorem glueTailLabel_trace_symm
     (h : (f.Merge ⊕ g.Merge) × Fin 2 ⊕ (f.Split ⊕ g.Split) ⊕ Port s false ⊕ Port r true) :
     glueTailLabel f g (.inl ((glueEquiv f g).trace.symm h)) = glueHeadLabel f g (.inl h) := by
@@ -494,8 +500,8 @@ noncomputable def middleCircleLabel : (glueEquiv f g).TraceCycle → Λ :=
     middleCircleLabel f g ⟦u⟧ = glueTailLabel f g (.inr u.val) :=
   Equiv.TraceCycle.lift_mk _ _ _ u
 
-/-- Stack `g` on top of `f`. Edges are joined across the middle word by `Equiv.trace`, and the
-edges closing up in the middle become vertex-free circles. -/
+/-- Stack {lean}`g` on top of {lean}`f`. Edges are joined across the middle word by
+{name}`Equiv.trace`, and the edges closing up in the middle become vertex-free circles. -/
 @[expose] noncomputable def comp : WebWithBoundary Λ s r where
   Merge := f.Merge ⊕ g.Merge
   Split := f.Split ⊕ g.Split
@@ -534,7 +540,7 @@ edges closing up in the middle become vertex-free circles. -/
     (comp f g).circleLabel c =
       Sum.elim f.circleLabel (Sum.elim g.circleLabel (middleCircleLabel f g)) c := (rfl)
 
-/-- An edge of a stack has the label of the edge of `f` or `g` at its outer target. -/
+/-- An edge of a stack has the label of the edge of {lean}`f` or {lean}`g` at its outer target. -/
 theorem comp_headLabel (h : (comp f g).Head) :
     (comp f g).headLabel h = glueHeadLabel f g (.inl h) := by
   rw [headLabel_def]
@@ -554,12 +560,13 @@ instance isEmpty_merge_comp [IsEmpty f.Merge] [IsEmpty g.Merge] : IsEmpty (comp 
 instance isEmpty_split_comp [IsEmpty f.Split] [IsEmpty g.Split] : IsEmpty (comp f g).Split :=
   inferInstanceAs (IsEmpty (f.Split ⊕ g.Split))
 
-/-- A middle position which is a downward strand is reached from the edge of `f` through it. -/
+/-- A middle position which is a downward strand is reached from the edge of {lean}`f` through it.
+-/
 theorem glueEquiv_inr_inl (q : Port t false) :
     glueEquiv f g (.inr (.inl q)) = compHeadEquiv f g (.inl (f.next (.inr (.inr (.inr q))))) :=
   (rfl)
 
-/-- A middle position which is an upward strand is reached from the edge of `g` through it. -/
+/-- A middle position which is an upward strand is reached from the edge of {lean}`g` through it. -/
 theorem glueEquiv_inr_inr (q : Port t true) :
     glueEquiv f g (.inr (.inr q)) = compHeadEquiv f g (.inr (g.next (.inr (.inr (.inl q))))) :=
   (rfl)
@@ -594,13 +601,13 @@ theorem sameCycle_glueEquiv_cup_cap (x y : (glueEquiv (cup a b) (cap a b)).trace
   · obtain rfl : x = y := Subtype.ext (by rw [hx, hy, Subsingleton.elim q q'])
     exact .refl _ _
 
-/-- Every middle position of a cup closed by a cap carries the label `a`. -/
+/-- Every middle position of a cup closed by a cap carries the label {lean}`a`. -/
 theorem glueTailLabel_cup_cap (u : Middle ([(a, b), (a, !b)] : WebBoundary Λ)) :
     glueTailLabel (cup a b) (cap a b) (.inr u) = a := by
   rcases u with q | q <;> simp only [glueTailLabel_inr_inl, glueTailLabel_inr_inr,
     cup_label, cap_label]
 
-/-- **Closing a cup by a cap gives one circle**, labelled `a`, with no vertices or interval
+/-- *Closing a cup by a cap gives one circle*, labelled {lean}`a`, with no vertices or interval
 edges. -/
 theorem nonempty_iso_toClosedWeb_comp_cup_cap_circle :
     Nonempty (((cup a b).comp (cap a b)).toClosedWeb.Iso (LabeledClosedWeb.circle.{0} a)) := by

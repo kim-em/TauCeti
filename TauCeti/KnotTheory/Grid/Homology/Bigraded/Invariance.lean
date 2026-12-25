@@ -13,51 +13,60 @@ public import TauCeti.KnotTheory.Grid.Move.Components
 public import TauCeti.KnotTheory.Grid.Move.Stabilization
 public import TauCeti.KnotTheory.Grid.Stabilization.Bigraded
 public import TauCeti.KnotTheory.Grid.Stabilization.NorthEast.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariance of the bigraded `K[U]`-module `GH⁻` under grid moves
+# Invariance of the bigraded $`K[U]`-module $`GH^-` under grid moves
 
-The unblocked grid homology `GH⁻` of a knot grid carries two gradings, the `O`-Maslov grading and
-the Alexander grading (`OddComponentGridDiagram.bigradedUnblockedHomologyGrading`). Two knot grids
-have isomorphic `GH⁻` as bigraded `K[U]`-modules
-(`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`, in `Homology/Bigraded/Relation.lean`)
-when some `K[U]`-linear equivalence between their homologies preserves the bigrading.
+The unblocked grid homology $`GH^-` of a knot grid carries two gradings, the $`O`-Maslov grading and
+the Alexander grading
+({name (full := TauCeti.OddComponentGridDiagram.bigradedUnblockedHomologyGrading)}`OddComponentGridDiagram.bigradedUnblockedHomologyGrading`).
+Two knot grids have isomorphic $`GH^-` as bigraded $`K[U]`-modules
+({name (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic)}`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`,
+in {module}`TauCeti.KnotTheory.Grid.Homology.Bigraded.Relation`) when some $`K[U]`-linear
+equivalence between their homologies preserves the bigrading.
 
-The cyclic permutations, the column commutations (through the pentagon map) and the south-west
-and north-east corner `X`-stabilizations have specified comparison maps on `GH⁻` that preserve
-both gradings. Row commutations reduce to column commutations through the diagonal reflection,
-which is not a grid move but also preserves the bigrading
-(`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_transpose`, in
-`Homology/Transpose.lean`). Since every stabilization type reduces to these two corners up to
-cyclic permutations and commutations (`GridDiagram.IsStabilization.exists_commutationMovesTo`),
-knot grids connected by grid moves have isomorphic `GH⁻` as bigraded `K[U]`-modules
-(`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`), over every commutative ring
-`K` of characteristic two. As an immediate consequence, connected knot grids have equal ground-ring
-`finrank` in every Maslov--Alexander bidegree
-(`GridDiagram.IsKnot.finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo`), letting
-readers compute the invariant on any presenting diagram, as `TauCeti.KnotTheory.Grid.Move.Bigraded`
-does for the unknot. It concerns the isomorphism class of the bigraded module: the maps
-attached to different move sequences are not compared.
+The cyclic permutations, the column commutations (through the pentagon map) and the south-west and
+north-east corner $`X`-stabilizations have specified comparison maps on $`GH^-` that preserve both
+gradings. Row commutations reduce to column commutations through the diagonal reflection, which is
+not a grid move but also preserves the bigrading
+({name (full := TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_transpose)}`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_transpose`,
+in {module}`TauCeti.KnotTheory.Grid.Homology.Transpose`). Since every stabilization type reduces to
+these two corners up to cyclic permutations and commutations
+({name (full := TauCeti.GridDiagram.IsStabilization.exists_commutationMovesTo)}`GridDiagram.IsStabilization.exists_commutationMovesTo`),
+knot grids connected by grid moves have isomorphic $`GH^-` as bigraded $`K[U]`-modules
+({forward (full := TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo)}`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`),
+over every commutative ring $`K` of characteristic two. As an immediate consequence, connected knot
+grids have equal ground-ring {name}`Module.finrank` in every Maslov--Alexander bidegree
+({forward (full := TauCeti.GridDiagram.IsKnot.finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo)}`GridDiagram.IsKnot.finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo`),
+letting readers compute the invariant on any presenting diagram, as
+{module -checked}`TauCeti.KnotTheory.Grid.Move.Bigraded` does for the unknot. It concerns the
+isomorphism class of the bigraded module: the maps attached to different move sequences are not
+compared.
 
 Forgetting the Maslov grading gives the Alexander-graded relation
-(`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`). This is how
-the invariance of the Alexander-graded `GH⁻` and of `τ` is derived in `Homology/Invariance.lean`.
+({name (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic)}`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`).
+This is how the invariance of the Alexander-graded $`GH^-` and of $`\tau` is derived in
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.Invariance`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_isMove`: each elementary grid
-  move, including a destabilization, preserves `GH⁻` as a bigraded `K[U]`-module.
-* `TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`: **invariance of the
-  bigraded `GH⁻`**, knot grids connected by grid moves have isomorphic `GH⁻` as bigraded
-  `K[U]`-modules.
-* `TauCeti.GridDiagram.IsKnot.finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo`: knot
-  grids connected by grid moves have equal ground-ring `finrank` in every bidegree of `GH⁻`.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_isMove`: each
+  elementary grid move, including a destabilization, preserves $`GH^-` as a bigraded $`K[U]`-module.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`: *invariance
+  of the bigraded $`GH^-`*, knot grids connected by grid moves have isomorphic $`GH^-` as bigraded
+  $`K[U]`-modules.
+* {forward}`TauCeti.GridDiagram.IsKnot.finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo`:
+  knot grids connected by grid moves have equal ground-ring {name}`Module.finrank` in every bidegree
+  of $`GH^-`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Theorem 5.3.1 (invariance of the
-bigraded `GH⁻` of a knot), with the commutation and stabilization comparisons of Sections 5.1 and
-5.2; Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Theorem 5.3.1 (invariance of the
+bigraded $`GH^-` of a knot), with the commutation and stabilization comparisons of Sections 5.1 and
+5.2; Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3
 (arXiv:math/0610559).
 -/
 
@@ -73,7 +82,7 @@ section Moves
 
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot) (K : Type*) [CommRing K] [CharP K 2]
 
-/-- **Cyclic permutation of the rows preserves the bigraded `GH⁻`** of a knot grid. -/
+/-- *Cyclic permutation of the rows preserves the bigraded $`GH^-`* of a knot grid. -/
 theorem bigradedUnblockedHomologyIsomorphic_relabelRows_finRotate :
     hG.BigradedUnblockedHomologyIsomorphic ((G.isKnot_relabelRows (finRotate n)).mpr hG) K :=
   .of_semilinearMap (σ := RingHom.id _) (fun _ ↦ rfl)
@@ -82,7 +91,7 @@ theorem bigradedUnblockedHomologyIsomorphic_relabelRows_finRotate :
       (OddComponentGridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv_mem_bigradedPiece_iff
         hG.toOddComponentGridDiagram K).mpr hy
 
-/-- **Cyclic permutation of the columns preserves the bigraded `GH⁻`** of a knot grid. -/
+/-- *Cyclic permutation of the columns preserves the bigraded $`GH^-`* of a knot grid. -/
 theorem bigradedUnblockedHomologyIsomorphic_relabelColumns_finRotate :
     hG.BigradedUnblockedHomologyIsomorphic ((G.isKnot_relabelColumns (finRotate n)).mpr hG) K :=
   .of_semilinearMap (fun _ ↦ by simp [aeval_rename, Function.comp_def])
@@ -91,9 +100,9 @@ theorem bigradedUnblockedHomologyIsomorphic_relabelColumns_finRotate :
       (OddComponentGridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv_mem_bigradedPiece_iff
         hG.toOddComponentGridDiagram K).mpr hy
 
-/-- **The bigraded `GH⁻` is invariant under column commutation.** The commuted diagram of a knot
-grid along validated column-commutation data has `GH⁻` isomorphic to that of the original as a
-bigraded `K[U]`-module. -/
+/-- *The bigraded $`GH^-` is invariant under column commutation.* The commuted diagram of a knot
+grid along validated column-commutation data has $`GH^-` isomorphic to that of the original as a
+bigraded $`K[U]`-module. -/
 theorem bigradedUnblockedHomologyIsomorphic_swapColumns (C : ColumnCommutationData G) :
     hG.BigradedUnblockedHomologyIsomorphic (hG.swapColumns C.column (finRotate n C.column)) K := by
   refine .of_semilinearMap (fun _ ↦ by simp [aeval_rename, Function.comp_def])
@@ -106,14 +115,14 @@ theorem bigradedUnblockedHomologyIsomorphic_swapColumns (C : ColumnCommutationDa
   exact OddComponentGridDiagram.unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece
     hG.toOddComponentGridDiagram K C hy
 
-/-- **The bigraded `GH⁻` is invariant under elementary column commutations.** -/
+/-- *The bigraded $`GH^-` is invariant under elementary column commutations.* -/
 theorem bigradedUnblockedHomologyIsomorphic_of_isColumnCommutation {G' : GridDiagram n}
     (hG' : G'.IsKnot) (h : IsColumnCommutation G G') :
     hG.BigradedUnblockedHomologyIsomorphic hG' K := by
   obtain ⟨C, rfl⟩ := isColumnCommutation_iff_exists_columnCommutationData.mp h
   exact hG.bigradedUnblockedHomologyIsomorphic_swapColumns K C
 
-/-- **The bigraded `GH⁻` is invariant under elementary commutations.** A row commutation is a
+/-- *The bigraded $`GH^-` is invariant under elementary commutations.* A row commutation is a
 column commutation of the diagonal reflections. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_isCommutation {G' : GridDiagram n}
     (hG' : G'.IsKnot) (h : IsCommutation G G') :
@@ -125,9 +134,9 @@ theorem bigradedUnblockedHomologyIsomorphic_of_isCommutation {G' : GridDiagram n
         (hG'.bigradedUnblockedHomologyIsomorphic_transpose K).symm)
   · exact hG.bigradedUnblockedHomologyIsomorphic_of_isColumnCommutation K hG' h
 
-/-- **The bigraded `GH⁻` is invariant under the south-west corner `X`-stabilization**, the
-stabilization of a knot grid splitting the `X`-marking of column `s` with its new `O`-marking in
-the south-west corner of the new block. -/
+/-- *The bigraded $`GH^-` is invariant under the south-west corner {name}`X`-stabilization*, the
+stabilization of a knot grid splitting the {name}`X`-marking of column {lean}`s` with its new
+{name}`O`-marking in the south-west corner of the new block. -/
 theorem bigradedUnblockedHomologyIsomorphic_stabilizeX (s : Fin n) :
     hG.BigradedUnblockedHomologyIsomorphic
       ((G.isKnot_stabilizeX s.castSucc (G.X s).castSucc s).mpr hG) K :=
@@ -137,8 +146,8 @@ theorem bigradedUnblockedHomologyIsomorphic_stabilizeX (s : Fin n) :
       hG.toOddComponentGridDiagram.stabilizeXHomologyMap_mem_bigradedUnblockedHomologyPiece s K
         hy).symm
 
-/-- **The bigraded `GH⁻` is invariant under the north-east corner `X`-stabilization**, whose new
-`O`-marking is the north-east corner of the new block. -/
+/-- *The bigraded $`GH^-` is invariant under the north-east corner {name}`X`-stabilization*, whose
+new {name}`O`-marking is the north-east corner of the new block. -/
 theorem bigradedUnblockedHomologyIsomorphic_stabilizeX_succ (s : Fin n) :
     hG.BigradedUnblockedHomologyIsomorphic
       ((G.isKnot_stabilizeX s.succ (G.X s).succ s).mpr hG) K := by
@@ -163,7 +172,7 @@ section MovesTo
 variable {n m : ℕ} {G : GridDiagram n} {G' : GridDiagram m}
     (hG : G.IsKnot) (K : Type*) [CommRing K] [CharP K 2]
 
-/-- Cyclic permutations and commutations preserve the bigraded `GH⁻` along every size-preserving
+/-- Cyclic permutations and commutations preserve the bigraded $`GH^-` along every size-preserving
 sequence. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_commutationMovesTo {H : GridDiagram n}
     (hH : H.IsKnot) (h : G.CommutationMovesTo H) :
@@ -181,7 +190,7 @@ theorem bigradedUnblockedHomologyIsomorphic_of_commutationMovesTo {H : GridDiagr
         (ih' (h.movesTo.isKnot_iff.mpr hA) hB)) hG hH
 
 /-- Every elementary stabilization, of either marking and in any corner, preserves the bigraded
-`GH⁻`. -/
+$`GH^-`. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_isStabilization {H : GridDiagram (n + 1)}
     (hH : H.IsKnot) (h : G.IsStabilization H) : hG.BigradedUnblockedHomologyIsomorphic hH K := by
   obtain ⟨s, hs | hs⟩ := h.exists_commutationMovesTo
@@ -190,8 +199,8 @@ theorem bigradedUnblockedHomologyIsomorphic_of_isStabilization {H : GridDiagram 
   · exact (hG.bigradedUnblockedHomologyIsomorphic_stabilizeX_succ K s).trans
       (bigradedUnblockedHomologyIsomorphic_of_commutationMovesTo _ K hH hs.symm)
 
-/-- Each elementary grid move, including a destabilization, preserves `GH⁻` as a bigraded
-`K[U]`-module. -/
+/-- Each elementary grid move, including a destabilization, preserves $`GH^-` as a bigraded
+$`K[U]`-module. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_isMove (hG' : G'.IsKnot)
     (h : IsMove ⟨n, G⟩ ⟨m, G'⟩) : hG.BigradedUnblockedHomologyIsomorphic hG' K := by
   cases h with
@@ -209,9 +218,9 @@ theorem bigradedUnblockedHomologyIsomorphic_of_isMove (hG' : G'.IsKnot)
     exact (hG'.bigradedUnblockedHomologyIsomorphic_of_isStabilization K hG
       ((isDestabilization_iff_isStabilization _ _).mp h)).symm
 
-/-- **Invariance of the bigraded `GH⁻` under grid moves.** Knot grid diagrams connected by
-arbitrary grid moves have isomorphic unblocked grid homologies as `(O-Maslov, Alexander)`-bigraded
-`K[U]`-modules. -/
+/-- *Invariance of the bigraded $`GH^-` under grid moves.* Knot grid diagrams connected by arbitrary
+grid moves have isomorphic unblocked grid homologies as
+$`(O\text{-Maslov}, \text{Alexander})`-bigraded $`K[U]`-modules. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_movesTo (hG' : G'.IsKnot) (h : G.MovesTo G') :
     hG.BigradedUnblockedHomologyIsomorphic hG' K := by
   exact h.induction_on
@@ -223,8 +232,8 @@ theorem bigradedUnblockedHomologyIsomorphic_of_movesTo (hG' : G'.IsKnot) (h : G.
     (fun h _ ih ih' hA hB ↦
       (ih hA (h.isKnot_iff.mpr hA)).trans (ih' (h.isKnot_iff.mpr hA) hB)) hG hG'
 
-/-- Knot grid diagrams connected by arbitrary grid moves have equal ground-ring `finrank` in every
-Maslov--Alexander bidegree of `GH⁻`. -/
+/-- Knot grid diagrams connected by arbitrary grid moves have equal ground-ring
+{name}`Module.finrank` in every Maslov--Alexander bidegree of $`GH^-`. -/
 theorem finrank_bigradedUnblockedHomologyGrading_piece_eq_of_movesTo (hG' : G'.IsKnot)
     (h : G.MovesTo G') (g : ℤ × ℤ) :
     Module.finrank K ((hG.bigradedUnblockedHomologyGrading K).piece g) =

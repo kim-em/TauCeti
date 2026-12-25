@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Basic
 public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Empty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin annuli in the pentagon chain-map equation
@@ -24,18 +27,18 @@ case, and one thin row in the horizontal case.
 
 ## Main results
 
-* `TauCeti.GridDiagram.pentagon_left_eq_column_of_mem_rectanglePentagonSameSideOrder` and
-  `TauCeti.GridDiagram.pentagon_left_eq_column_of_mem_pentagonRectangleSameSideOrder`: every
-  vertical-annulus term uses the first commuted column as the pentagon's initial side.
-* `TauCeti.GridDiagram.rectangle_top_eq_finRotate_bottom_of_mem_rectanglePentagonOppositeSideOrder`
+* {forward}`TauCeti.GridDiagram.pentagon_left_eq_column_of_mem_rectanglePentagonSameSideOrder` and
+  {forward}`TauCeti.GridDiagram.pentagon_left_eq_column_of_mem_pentagonRectangleSameSideOrder`:
+  every vertical-annulus term uses the first commuted column as the pentagon's initial side.
+* {forward}`TauCeti.GridDiagram.rectangle_top_eq_finRotate_bottom_of_mem_rectanglePentagonOppositeSideOrder`
   and
-  `TauCeti.GridDiagram.pentagon_top_eq_finRotate_bottom_of_mem_pentagonRectangleOppositeSideOrder`:
+  {forward}`TauCeti.GridDiagram.pentagon_top_eq_finRotate_bottom_of_mem_pentagonRectangleOppositeSideOrder`:
   every horizontal-annulus term is supported in one cyclic row.
 
 ## References
 
 This is the thin-annulus reduction in Case (P-3) of Ozsvath--Stipsicz--Szabo,
-*Grid Homology for Knots and Links*, Section 5.1, especially Figures 5.5 and 5.6.
+_Grid Homology for Knots and Links_, Section 5.1, especially Figures 5.5 and 5.6.
 -/
 
 public section

@@ -8,21 +8,25 @@ module
 public import TauCeti.InformationTheory.PartitionEntropy.Conditional
 public import TauCeti.MeasureTheory.MeasurableSpace.Sum
 import Mathlib.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disagreement label of two labels
 
-For labels `a b : X → ι`, `mismatchLabel a b` records where `a` and `b` disagree, together with the
-value of `a` there. Knowing `b` and `mismatchLabel a b` determines `a`, so the conditional entropy
-`H(a | b)` is at most the entropy of `mismatchLabel a b`; on a finite alphabet, this entropy is
-small when `a` and `b` disagree only on a set of small probability.
+For labels $`a b : X \to \iota`, $`\operatorname{mismatchLabel}(a, b)` records where $`a` and $`b`
+disagree, together with the value of $`a` there. Knowing $`b` and
+$`\operatorname{mismatchLabel}(a, b)` determines $`a`, so the conditional entropy $`H(a \mid b)` is
+at most the entropy of $`\operatorname{mismatchLabel}(a, b)`; on a finite alphabet, this entropy is
+small when $`a` and $`b` disagree only on a set of small probability.
 
 ## Main results
 
-* `TauCeti.conditionalPartitionEntropy_le_countablePartitionEntropy_mismatchLabel`: `H(a | b)` is
-  at most the entropy of the disagreement label.
-* `TauCeti.tendsto_countablePartitionEntropy_mismatchLabel`: the entropy of the disagreement label
-  tends to zero when the probability of disagreement does.
+* {forward}`TauCeti.conditionalPartitionEntropy_le_countablePartitionEntropy_mismatchLabel`:
+  $`H(a \mid b)` is at most the entropy of the disagreement label.
+* {forward}`TauCeti.tendsto_countablePartitionEntropy_mismatchLabel`: the entropy of the
+  disagreement label tends to zero when the probability of disagreement does.
 -/
 
 public section
@@ -34,24 +38,25 @@ namespace TauCeti
 
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The label recording where the labels `a` and `b` disagree, and the value of `a` there: it is
-`Sum.inr ()` where `a x = b x` and `Sum.inl (a x)` elsewhere. -/
+/-- The label recording where the labels {lean}`a` and {lean}`b` disagree, and the value of
+{lean}`a` there: it is {lean}`Sum.inr ()` where $`a(x) = b(x)` and {name}`Sum.inl` of $`a(x)`
+elsewhere. -/
 def mismatchLabel [DecidableEq ι] (a b : X → ι) : X → ι ⊕ Unit :=
   fun x ↦ if a x = b x then Sum.inr () else Sum.inl (a x)
 
-/-- Unfolding `mismatchLabel`. -/
+/-- Unfolding {name}`mismatchLabel`. -/
 theorem mismatchLabel_apply [DecidableEq ι] (a b : X → ι) (x : X) :
     mismatchLabel a b x = if a x = b x then Sum.inr () else Sum.inl (a x) :=
   (rfl)
 
-/-- The disagreement label takes the value `Sum.inr ()` exactly where the labels agree. -/
+/-- The disagreement label takes the value {lean}`Sum.inr ()` exactly where the labels agree. -/
 @[simp]
 theorem mismatchLabel_eq_inr_iff [DecidableEq ι] {a b : X → ι} {x : X} {u : Unit} :
     mismatchLabel a b x = Sum.inr u ↔ a x = b x := by
   by_cases h : a x = b x <;> simp [mismatchLabel_apply, h]
 
-/-- The disagreement label takes the value `Sum.inl i` exactly where the labels disagree and `a`
-takes the value `i`. -/
+/-- The disagreement label takes the value {lean}`Sum.inl i` exactly where the labels disagree and
+{lean}`a` takes the value {lean}`i`. -/
 @[simp]
 theorem mismatchLabel_eq_inl_iff [DecidableEq ι] {a b : X → ι} {x : X} {i : ι} :
     mismatchLabel a b x = Sum.inl i ↔ a x ≠ b x ∧ a x = i := by
@@ -64,10 +69,10 @@ theorem measurable_mismatchLabel [DecidableEq ι] [Countable ι] [MeasurableSpac
   (measurable_of_countable fun p : ι × ι ↦
     if p.1 = p.2 then (Sum.inr () : ι ⊕ Unit) else Sum.inl p.1).comp (ha.prodMk hb)
 
-/-- **Conditional entropy and disagreement.** Under a probability measure (or the zero measure),
-for measurable countable labels `a`, `b` into the same type, `H(a | b)` is at most the entropy of
-`mismatchLabel a b`: knowing `b` and where `a` differs from `b`, with the value of `a` there,
-determines `a`. -/
+/-- *Conditional entropy and disagreement.* Under a probability measure (or the zero measure), for
+measurable countable labels {lean}`a`, {lean}`b` into the same type, $`H(a \mid b)` is at most the
+entropy of {lean}`mismatchLabel a b`: knowing {lean}`b` and where {lean}`a` differs from {lean}`b`,
+with the value of {lean}`a` there, determines {lean}`a`. -/
 theorem conditionalPartitionEntropy_le_countablePartitionEntropy_mismatchLabel
     [IsZeroOrProbabilityMeasure μ] [DecidableEq ι] [Countable ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] {a b : X → ι} (ha : Measurable a) (hb : Measurable b) :
@@ -88,9 +93,9 @@ theorem conditionalPartitionEntropy_le_countablePartitionEntropy_mismatchLabel
         rw [conditionalPartitionEntropy_self, add_zero]
         exact conditionalPartitionEntropy_le _ hb
 
-/-- If measurable labels `b n` into a finite type agree with the measurable label `a` outside
-sets of probabilities tending to zero, the entropies of the disagreement labels
-`mismatchLabel a (b n)` tend to zero. -/
+/-- If measurable labels $`b(n)` into a finite type agree with the measurable label {lean}`a`
+outside sets of probabilities tending to zero, the entropies of the disagreement labels
+{name}`mismatchLabel` of $`a` and $`b(n)` tend to zero. -/
 theorem tendsto_countablePartitionEntropy_mismatchLabel [IsProbabilityMeasure μ] [DecidableEq ι]
     [Finite ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] {a : X → ι} {b : ℕ → X → ι}
     (ha : Measurable a) (hb : ∀ n, Measurable (b n))

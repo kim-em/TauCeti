@@ -11,45 +11,50 @@ public import TauCeti.InformationTheory.Hamming
 public import Mathlib.Topology.MetricSpace.CoveringNumbers
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamming balls in the binary cube and the Varshamov–Gilbert bound
 
-For a binary word `c : ι → Bool` and any `x` in a commutative semiring,
-`∑ y, x ^ hammingDist y c = (1 + x) ^ n`, where `n` is the number of coordinates
-(`TauCeti.sum_pow_hammingDist_eq`, in `TauCeti.InformationTheory.Hamming`). Taking
-`x = exp (-2 t)` with `t ≥ 0` and bounding `cosh t ≤ exp (t² / 2)` gives the Chernoff bound for the
-Hamming ball of radius `r ≤ m / 2` in `Fin m → Bool`,
+For a binary word {forward_lean}`(c : ι → Bool)` and any $`x` in a commutative semiring,
+$`\sum_y x^{\operatorname{hammingDist}(y, c)} = (1 + x)^n`, where $`n` is the number of coordinates
+({name}`TauCeti.sum_pow_hammingDist_eq`, in {module}`TauCeti.InformationTheory.Hamming`). Taking
+$`x = \exp(-2t)` with $`t \ge 0` and bounding $`\operatorname{cosh}(t) \le \exp(t^2 / 2)` gives the
+Chernoff bound for the Hamming ball of radius $`r \le m / 2` in {forward_lean}`Fin m → Bool`,
 
-```text
+```
 #{ω | hammingDist ω c ≤ r} ≤ 2^m exp (-2 (m / 2 - r)² / m),
 ```
 
-which is Hoeffding's bound for a sum of `m` independent fair Bernoulli variables.
+which is Hoeffding's bound for a sum of $`m` independent fair Bernoulli variables.
 
-The Varshamov–Gilbert bound (A. B. Tsybakov, *Introduction to Nonparametric Estimation*,
-Springer, 2009, Lemma 2.9, p. 104) follows by the greedy argument
-(`TauCeti.exists_finset_pairwise_lt_hammingDist_forall_exists`, in
-`TauCeti.InformationTheory.Hamming`): a largest code containing the constant word `false` whose
-distinct words are at distance more than `⌊m / 8⌋` covers the cube by balls of radius `⌊m / 8⌋`,
-so for `m ≥ 8` it has more than `2^{m/8}` words. It is stated as a family
-`ω : Fin (M + 1) → Fin m → Bool` with `ω 0` the constant word `false`, and as a lower bound for the
-packing number `Metric.packingNumber (m / 8)` of the cube `Hamming fun _ : Fin m ↦ Bool`.
+The Varshamov–Gilbert bound (A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer,
+2009, Lemma 2.9, p. 104) follows by the greedy argument
+({name}`TauCeti.exists_finset_pairwise_lt_hammingDist_forall_exists`, in
+{module}`TauCeti.InformationTheory.Hamming`): a largest code containing the constant word
+{name}`false` whose distinct words are at distance more than $`\lfloor m / 8\rfloor` covers the cube
+by balls of radius $`\lfloor m / 8\rfloor`, so for $`m \ge 8` it has more than $`2^{m/8}` words. It
+is stated as a family {forward_lean}`(ω : Fin (M + 1) → Fin m → Bool)` with $`\omega 0` the constant
+word {name}`false`, and as a lower bound for the packing number {name}`Metric.packingNumber` at
+radius $`m / 8` of the cube {forward_lean}`Hamming fun _ : Fin m ↦ Bool`.
 
 ## Main results
 
-* `TauCeti.card_hammingDist_le_two_pow_mul_exp`: the Chernoff bound for a Hamming ball with a free
-  parameter `t ≥ 0`; `TauCeti.card_hammingDist_le`: the optimized form.
-* `TauCeti.exists_finset_varshamovGilbert`: a code containing `false` with more than `2^{m/8}`
-  words at pairwise distance more than `⌊m / 8⌋`.
-* `TauCeti.exists_varshamovGilbert`, `TauCeti.le_packingNumber_hamming`: the indexed and the
-  packing-number forms.
+* {forward}`TauCeti.card_hammingDist_le_two_pow_mul_exp`: the Chernoff bound for a Hamming ball with
+  a free parameter $`t \ge 0`; {forward}`TauCeti.card_hammingDist_le`: the optimized form.
+* {forward}`TauCeti.exists_finset_varshamovGilbert`: a code containing {name}`false` with more than
+  $`2^{m/8}` words at pairwise distance more than $`\lfloor m / 8\rfloor`.
+* {forward}`TauCeti.exists_varshamovGilbert`, {forward}`TauCeti.le_packingNumber_hamming`: the
+  indexed and the packing-number forms.
 
-The two lemmas used from `TauCeti.InformationTheory.Hamming` and the greedy-code argument of
-`exists_finset_varshamovGilbert` are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Nonparametric/LowerBounds/Testing.lean`
-(`CKSD.sum_pow_hammingDist_eq`, `CKSD.exists_hamming_packing`); the ball bounds and the indexed and
-packing-number forms are new proofs.
+The two lemmas used from {module}`TauCeti.InformationTheory.Hamming` and the greedy-code argument of
+{forward (full := TauCeti.exists_finset_varshamovGilbert)}`exists_finset_varshamovGilbert` are
+adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Nonparametric/LowerBounds/Testing.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Nonparametric/LowerBounds/Testing.lean)
+(its lemmas on the sum of powers over Hamming distances and on the existence of a Hamming
+packing); the ball bounds and the indexed and packing-number forms are new proofs.
 -/
 
 public section
@@ -59,8 +64,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The Chernoff bound for a Hamming ball in `Fin m → Bool`: for every `t ≥ 0`, the number of
-words within distance `r` of `c` is at most `2^m exp (m t² / 2 - t (m - 2 r))`. -/
+/-- The Chernoff bound for a Hamming ball in {lean}`Fin m → Bool`: for every $`t \ge 0`, the number
+of words within distance {lean}`r` of {lean}`c` is at most $`2^m \exp (m t^2 / 2 - t (m - 2 r))`. -/
 theorem card_hammingDist_le_two_pow_mul_exp {m : ℕ} (c : Fin m → Bool) (r : ℝ) {t : ℝ}
     (ht : 0 ≤ t) :
     ((univ.filter fun ω : Fin m → Bool ↦ (hammingDist ω c : ℝ) ≤ r).card : ℝ) ≤
@@ -96,8 +101,8 @@ theorem card_hammingDist_le_two_pow_mul_exp {m : ℕ} (c : Fin m → Bool) (r : 
         congr 2
         ring
 
-/-- The Hoeffding bound for a Hamming ball in `Fin m → Bool`: for `r ≤ m / 2`, at most
-`2^m exp (-2 (m / 2 - r)² / m)` words lie within distance `r` of `c`. -/
+/-- The Hoeffding bound for a Hamming ball in {lean}`Fin m → Bool`: for $`r \le m / 2`, at most
+$`2^m \exp (-2 (m / 2 - r)^2 / m)` words lie within distance {lean}`r` of {lean}`c`. -/
 theorem card_hammingDist_le {m : ℕ} (c : Fin m → Bool) {r : ℝ} (hr : r ≤ m / 2) :
     ((univ.filter fun ω : Fin m → Bool ↦ (hammingDist ω c : ℝ) ≤ r).card : ℝ) ≤
       2 ^ m * exp (-2 * (m / 2 - r) ^ 2 / m) := by
@@ -110,8 +115,8 @@ theorem card_hammingDist_le {m : ℕ} (c : Fin m → Bool) {r : ℝ} (hr : r ≤
   field_simp
   ring
 
-/-- For `m ≥ 8`, `2^{m/8} + 1 ≤ exp (9 m / 32)`: with `s = m / 8 ≥ 1` and `u = 2^s ≥ 2`,
-`exp (9 s / 4) ≥ 8^s = u³ ≥ u + 1`, since `log 2 < 3 / 4`. -/
+/-- For $`m \ge 8`, $`2^{m/8} + 1 \le \exp (9 m / 32)`: with $`s = m / 8 \ge 1` and
+$`u = 2^s \ge 2`, $`\exp (9 s / 4) \ge 8^s = u^3 \ge u + 1`, since {lean}`log 2 < 3 / 4`. -/
 private lemma two_rpow_div_eight_add_one_le_exp {m : ℕ} (hm : 8 ≤ m) :
     (2 : ℝ) ^ ((m : ℝ) / 8) + 1 ≤ exp (9 * m / 32) := by
   have hs : (1 : ℝ) ≤ m / 8 := by
@@ -130,9 +135,9 @@ private lemma two_rpow_div_eight_add_one_le_exp {m : ℕ} (hm : 8 ≤ m) :
   nlinarith [mul_nonneg (mul_nonneg (by linarith : 0 ≤ u) (sub_nonneg.2 hu2))
     (by linarith : 0 ≤ u + 2)]
 
-/-- **Varshamov–Gilbert bound**, as a code: for `m ≥ 8` there is a code in `Fin m → Bool`
-containing the constant word `false`, with at least `2^{m/8} + 1` words, whose distinct words are
-at Hamming distance more than `⌊m / 8⌋`. -/
+/-- *Varshamov–Gilbert bound*, as a code: for $`m \ge 8` there is a code in {lean}`Fin m → Bool`
+containing the constant word {name}`false`, with at least $`2^{m/8} + 1` words, whose distinct words
+are at Hamming distance more than $`\lfloor m / 8\rfloor`. -/
 theorem exists_finset_varshamovGilbert {m : ℕ} (hm : 8 ≤ m) :
     ∃ C : Finset (Fin m → Bool), (fun _ ↦ false) ∈ C ∧
       (2 : ℝ) ^ ((m : ℝ) / 8) + 1 ≤ C.card ∧
@@ -168,9 +173,9 @@ theorem exists_finset_varshamovGilbert {m : ℕ} (hm : 8 ≤ m) :
     linarith
   linarith [two_rpow_div_eight_add_one_le_exp hm]
 
-/-- **Varshamov–Gilbert bound** (Tsybakov, Lemma 2.9): for `m ≥ 8` there are `M ≥ 2^{m/8}` and
-words `ω : Fin (M + 1) → Fin m → Bool` with `ω 0` the constant word `false` and
-`m / 8 ≤ hammingDist (ω j) (ω k)` for `j ≠ k`. -/
+/-- *Varshamov–Gilbert bound* (Tsybakov, Lemma 2.9): for $`m \ge 8` there are $`M \ge 2^{m/8}` and
+words {forward_lean}`(ω : Fin (M + 1) → Fin m → Bool)` with $`\omega 0` the constant word
+{name}`false` and $`m / 8 \le \operatorname{hammingDist}(\omega(j), \omega(k))` for $`j \ne k`. -/
 theorem exists_varshamovGilbert {m : ℕ} (hm : 8 ≤ m) :
     ∃ (M : ℕ) (ω : Fin (M + 1) → Fin m → Bool), (2 : ℝ) ^ ((m : ℝ) / 8) ≤ M ∧
       ω 0 = (fun _ ↦ false) ∧ ∀ j k, j ≠ k → (m : ℝ) / 8 ≤ hammingDist (ω j) (ω k) := by
@@ -194,8 +199,9 @@ theorem exists_varshamovGilbert {m : ℕ} (hm : 8 ≤ m) :
   have h1 : ((m / 8 : ℕ) : ℝ) + 1 ≤ hammingDist (ω j) (ω k) := by exact_mod_cast h
   linarith
 
-/-- **Varshamov–Gilbert bound**, packing form: for `m ≥ 8` the cube `Hamming fun _ : Fin m ↦ Bool`
-contains `M + 1` points, with `M ≥ 2^{m/8}`, at pairwise distance more than `m / 8`. -/
+/-- *Varshamov–Gilbert bound*, packing form: for $`m \ge 8` the cube
+{lean}`Hamming fun _ : Fin m ↦ Bool` contains $`M + 1` points, with $`M \ge 2^{m/8}`, at pairwise
+distance more than $`m / 8`. -/
 theorem le_packingNumber_hamming {m : ℕ} (hm : 8 ≤ m) :
     ∃ M : ℕ, (2 : ℝ) ^ ((m : ℝ) / 8) ≤ M ∧
       ((M + 1 : ℕ) : ℕ∞) ≤

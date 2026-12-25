@@ -8,58 +8,77 @@ module
 import Mathlib.Algebra.Field.ZMod
 public import TauCeti.KnotTheory.Grid.CrossingChange.Tau
 public import TauCeti.KnotTheory.Grid.TorusLink.UnknottingNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Milnor conjecture for grid knots
 
 This file proves the Milnor conjecture for the grid knots presented by the standard torus link
-grids: when `P = p + 1` and `Q = q + 1` are coprime, the unknotting number of the `(P, Q)` torus
-knot `(GridDiagram.torusLink p q).toGridLink` is `(P - 1) (Q - 1) / 2 = p q / 2`
-(`GridLink.unknottingNumber_toGridLink_torusLink`). Combining with
-`GridLink.unknottingNumber_toGridLink_torusLink_of_not_coprime` from
-`TorusLink/UnknottingNumber.lean` when `P` and `Q` are not coprime gives a complete formula for
-every `(p, q)` (`GridLink.unknottingNumber_toGridLink_torusLink_eq_ite`).
+grids: when $`P = p + 1` and $`Q = q + 1` are coprime, the unknotting number of the $`(P, Q)` torus
+knot {forward_lean (ns := TauCeti.GridLink)}`(GridDiagram.torusLink p q).toGridLink` is
+$`(P - 1) (Q - 1) / 2 = p q / 2`
+({forward (full := TauCeti.GridLink.unknottingNumber_toGridLink_torusLink)}`GridLink.unknottingNumber_toGridLink_torusLink`).
+Combining with
+{name (full := TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_of_not_coprime)}`GridLink.unknottingNumber_toGridLink_torusLink_of_not_coprime`
+from {module}`TauCeti.KnotTheory.Grid.TorusLink.UnknottingNumber` when $`P` and $`Q` are not coprime
+gives a complete formula for every $`(p, q)`
+({forward (full := TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_eq_ite)}`GridLink.unknottingNumber_toGridLink_torusLink_eq_ite`).
 
-The upper bound `u ≤ p q / 2` is proved in `TorusLink/UnknottingNumber.lean` by removing full twists
-along Euclid's algorithm (`GridLink.unknottingNumber_toGridLink_torusLink_le`). For the matching
-lower bound (`GridLink.le_unknottingNumber_toGridLink_torusLink`), when `P` and `Q` are coprime the
-`X`-marking state generates the non-torsion tower of `GH⁻` in top Alexander degree `p q / 2`, so
-over `ZMod 2` the grid knot invariant is `τ = -(p q / 2)` (`GridLink.tau_toGridLink_torusLink`) —
-negative because `GridDiagram.torusLink p q` has negative crossings and presents the mirror of the
-positive `(P, Q)` torus knot — while the crossing-change homotopy bound `|τ(L)| ≤ u(L)`
-(`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`) gives `p q / 2 = |τ| ≤ u` (and `u = ⊤` when `P`
-and `Q` are not coprime).
+The upper bound $`u \le p q / 2` is proved in
+{module}`TauCeti.KnotTheory.Grid.TorusLink.UnknottingNumber` by removing full twists along Euclid's
+algorithm
+({name (full := TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_le)}`GridLink.unknottingNumber_toGridLink_torusLink_le`).
+For the matching lower bound
+({forward (full := TauCeti.GridLink.le_unknottingNumber_toGridLink_torusLink)}`GridLink.le_unknottingNumber_toGridLink_torusLink`),
+when $`P` and $`Q` are coprime the $`X`-marking state generates the non-torsion tower of $`GH^-` in
+top Alexander degree $`p q / 2`, so over {lean}`ZMod 2` the grid knot invariant is
+$`\tau = -(p q / 2)`
+({name (full := TauCeti.GridLink.tau_toGridLink_torusLink)}`GridLink.tau_toGridLink_torusLink`) —
+negative because {forward_lean (ns := TauCeti.GridLink)}`GridDiagram.torusLink p q` has negative
+crossings and presents the mirror of the positive $`(P, Q)` torus knot — while the crossing-change
+homotopy bound $`|\tau(L)| \le u(L)`
+({name (full := TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber)}`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`)
+gives $`p q / 2 = |\tau| \le u` (and $`u = \top` when $`P` and $`Q` are not coprime).
 
-Here `GridLink.unknottingNumber` is the distance to the unknot in the crossing-change graph on grid
-diagrams modulo grid moves (`CrossingChange/UnknottingNumber.lean`); no identification with smooth
-embedded knots in `S³` via Cromwell's theorem is claimed here.
+Here {name (full := TauCeti.GridLink.unknottingNumber)}`GridLink.unknottingNumber` is the distance
+to the unknot in the crossing-change graph on grid diagrams modulo grid moves
+({module}`TauCeti.KnotTheory.Grid.CrossingChange.UnknottingNumber`); no identification with smooth
+embedded knots in $`S^3` via Cromwell's theorem is claimed here.
 
 ## Main results
 
-* `TauCeti.GridLink.le_unknottingNumber_toGridLink_torusLink`: **the lower bound of the Milnor
-  conjecture**, `(p * q / 2 : ℕ) ≤ (torusLink p q).toGridLink.unknottingNumber` for all `p` and `q`.
-* `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`: **the Milnor conjecture**,
-  `(torusLink p q).toGridLink.unknottingNumber = (p * q / 2 : ℕ)` for coprime `p + 1` and `q + 1`.
-* `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_eq_ite`: complete formula for the
-  unknotting number of `(torusLink p q).toGridLink` for arbitrary `p` and `q`.
-* `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul`,
-  `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul`, and
-  `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_two_mul_one`: exact unknotting numbers of
-  the `(p + 1, k (p + 1) + 1)`, `(2, 2k + 1)`, and `(2k + 1, 2)` torus knots, plus `@[simp]`
-  evaluations for the `(2, 3)` and `(3, 2)` trefoils and the `(3, 4)` and `(4, 3)` torus knots.
+* {forward}`TauCeti.GridLink.le_unknottingNumber_toGridLink_torusLink`: *the lower bound of the
+  Milnor conjecture*,
+  {forward_lean (ns := TauCeti.GridLink)}`(p * q / 2 : ℕ) ≤ (GridDiagram.torusLink p q).toGridLink.unknottingNumber`
+  for all $`p` and $`q`.
+* {forward}`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`: *the Milnor conjecture*,
+  {forward_lean (ns := TauCeti.GridLink)}`(GridDiagram.torusLink p q).toGridLink.unknottingNumber = (p * q / 2 : ℕ)`
+  for coprime $`p + 1` and $`q + 1`.
+* {forward}`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_eq_ite`: complete formula for the
+  unknotting number of
+  {forward_lean (ns := TauCeti.GridLink)}`(GridDiagram.torusLink p q).toGridLink` for arbitrary $`p`
+  and $`q`.
+* {forward}`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul`,
+  {forward}`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul`, and
+  {forward}`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_two_mul_one`: exact unknotting
+  numbers of the $`(p + 1, k(p + 1) + 1)`, $`(2, 2k + 1)`, and $`(2k + 1, 2)` torus knots, plus
+  {attr}`@[simp]` evaluations for the $`(2, 3)` and $`(3, 2)` trefoils and the $`(3, 4)` and
+  $`(4, 3)` torus knots.
 
 ## References
 
-* J. Milnor, *Singular Points of Complex Hypersurfaces*, Annals of Mathematics Studies 61,
-  Princeton University Press, 1968, Section 10: the conjecture `u(T_{P,Q}) = (P - 1) (Q - 1) / 2`.
-* P. B. Kronheimer, T. S. Mrowka, *Gauge theory for embedded surfaces. I*, Topology 32 (1993),
+* J. Milnor, _Singular Points of Complex Hypersurfaces_, Annals of Mathematics Studies 61,
+  Princeton University Press, 1968, Section 10: the conjecture $`u(T_{P,Q}) = (P - 1) (Q - 1) / 2`.
+* P. B. Kronheimer, T. S. Mrowka, _Gauge theory for embedded surfaces. I_, Topology 32 (1993),
   773--826: the original gauge-theoretic proof of the Milnor conjecture.
-* P. Ozsváth, Z. Szabó, *Knot Floer homology and the four-ball genus*, Geom. Topol. 7 (2003),
-  615--639; J. Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010),
+* P. Ozsváth, Z. Szabó, _Knot Floer homology and the four-ball genus_, Geom. Topol. 7 (2003),
+  615--639; J. Rasmussen, _Khovanov homology and the slice genus_, Invent. Math. 182 (2010),
   419--447: the Floer-homological and Khovanov-homological proofs.
-* S. Sarkar, *Grid diagrams and the Ozsváth--Szabó tau-invariant*, Math. Res. Lett. 18 (2011),
+* S. Sarkar, _Grid diagrams and the Ozsváth--Szabó tau-invariant_, Math. Res. Lett. 18 (2011),
   1239--1257, arXiv:1011.5265: the combinatorial grid-diagram proof of the Milnor conjecture.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 6.2, Corollary 6.2.5.
 -/
 
@@ -71,13 +90,14 @@ namespace GridLink
 
 open GridDiagram
 
-/-- **The lower bound of the Milnor conjecture.** Every `(P, Q)` torus link (`P = p + 1`,
-`Q = q + 1`), presented by its standard grid, has unknotting number at least
-`(P - 1) (Q - 1) / 2 = p q / 2`.
+/-- *The lower bound of the Milnor conjecture.* Every $`(P, Q)` torus link ($`P = p + 1`,
+$`Q = q + 1`), presented by its standard grid, has unknotting number at least
+$`(P - 1) (Q - 1) / 2 = p q / 2`.
 
-When `P` and `Q` are coprime, over `ZMod 2` the grid knot invariant satisfies `τ = -(p q / 2)`
-(`GridLink.tau_toGridLink_torusLink`), and `|τ| ≤ u`
-(`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`); otherwise the unknotting number is `⊤`. -/
+When $`P` and $`Q` are coprime, over {lean}`ZMod 2` the grid knot invariant satisfies
+$`\tau = -(p q / 2)` ({name}`GridLink.tau_toGridLink_torusLink`), and $`|\tau| \le u`
+({name}`GridLink.IsKnot.natAbs_tau_le_unknottingNumber`); otherwise the unknotting number is
+{lean}`(⊤ : ℕ∞)`. -/
 theorem le_unknottingNumber_toGridLink_torusLink (p q : ℕ) :
     (p * q / 2 : ℕ) ≤ (torusLink p q).toGridLink.unknottingNumber := by
   by_cases h : (p + 1).Coprime (q + 1)
@@ -90,16 +110,17 @@ theorem le_unknottingNumber_toGridLink_torusLink (p q : ℕ) :
   · rw [unknottingNumber_toGridLink_torusLink_of_not_coprime h]
     exact le_top
 
-/-- **The Milnor conjecture for grid knots.** If `P = p + 1` and `Q = q + 1` are coprime, the
-unknotting number of the `(P, Q)` torus knot, presented by its standard grid, is
-`(P - 1) (Q - 1) / 2 = p q / 2`. -/
+/-- *The Milnor conjecture for grid knots.* If $`P = p + 1` and $`Q = q + 1` are coprime, the
+unknotting number of the $`(P, Q)` torus knot, presented by its standard grid, is
+$`(P - 1) (Q - 1) / 2 = p q / 2`. -/
 theorem unknottingNumber_toGridLink_torusLink (p q : ℕ) (h : (p + 1).Coprime (q + 1)) :
     (torusLink p q).toGridLink.unknottingNumber = (p * q / 2 : ℕ) :=
   le_antisymm (unknottingNumber_toGridLink_torusLink_le p q h)
     (le_unknottingNumber_toGridLink_torusLink p q)
 
-/-- Complete formula for the unknotting number of the standard `(p + 1, q + 1)` torus link grid:
-`(p * q / 2 : ℕ)` when `p + 1` and `q + 1` are coprime, and `⊤` otherwise. -/
+/-- Complete formula for the unknotting number of the standard $`(p + 1, q + 1)` torus link grid:
+$`(p \cdot q / 2 : \mathbb{N})` when $`p + 1` and $`q + 1` are coprime, and {lean}`(⊤ : ℕ∞)`
+otherwise. -/
 theorem unknottingNumber_toGridLink_torusLink_eq_ite (p q : ℕ) :
     (torusLink p q).toGridLink.unknottingNumber =
       if (p + 1).Coprime (q + 1) then ((p * q / 2 : ℕ) : ℕ∞) else ⊤ := by
@@ -109,8 +130,8 @@ theorem unknottingNumber_toGridLink_torusLink_eq_ite (p q : ℕ) :
 
 /-! ### Special families and small torus knots -/
 
-/-- The `(p + 1, k (p + 1) + 1)` torus knot, obtained from `k` full twists on `p + 1` strands, has
-unknotting number `k ((p + 1) choose 2)`. -/
+/-- The $`(p + 1, k(p + 1) + 1)` torus knot, obtained from {lean}`k` full twists on $`p + 1`
+strands, has unknotting number {lean}`k * (p + 1).choose 2`. -/
 theorem unknottingNumber_toGridLink_torusLink_mul (p k : ℕ) :
     (torusLink p (k * (p + 1))).toGridLink.unknottingNumber = k * (p + 1).choose 2 := by
   rw [unknottingNumber_toGridLink_torusLink p (k * (p + 1))
@@ -118,41 +139,45 @@ theorem unknottingNumber_toGridLink_torusLink_mul (p k : ℕ) :
     ← Nat.cast_mul, Nat.choose_two_right, Nat.add_sub_cancel, Nat.mul_comm (p + 1) p,
     Nat.mul_left_comm, Nat.mul_div_assoc _ (Nat.even_mul_succ_self p).two_dvd]
 
-/-- The `(k (p + 1) + 1, p + 1)` torus knot has unknotting number `k ((p + 1) choose 2)`. -/
+/-- The $`(k(p + 1) + 1, p + 1)` torus knot has unknotting number {lean}`k * (p + 1).choose 2`. -/
 theorem unknottingNumber_toGridLink_torusLink_mul_left (p k : ℕ) :
     (torusLink (k * (p + 1)) p).toGridLink.unknottingNumber = k * (p + 1).choose 2 := by
   rw [unknottingNumber_toGridLink_torusLink_comm, unknottingNumber_toGridLink_torusLink_mul]
 
-/-- The `(2, 2k + 1)` torus knot has unknotting number `k`. -/
+/-- The $`(2, 2k + 1)` torus knot has unknotting number {lean}`k`. -/
 theorem unknottingNumber_toGridLink_torusLink_one_two_mul (k : ℕ) :
     (torusLink 1 (2 * k)).toGridLink.unknottingNumber = k := by
   rw [Nat.mul_comm]
   simpa using unknottingNumber_toGridLink_torusLink_mul 1 k
 
-/-- The `(2k + 1, 2)` torus knot has unknotting number `k`. -/
+/-- The $`(2k + 1, 2)` torus knot has unknotting number {lean}`k`. -/
 theorem unknottingNumber_toGridLink_torusLink_two_mul_one (k : ℕ) :
     (torusLink (2 * k) 1).toGridLink.unknottingNumber = k := by
   rw [unknottingNumber_toGridLink_torusLink_comm, unknottingNumber_toGridLink_torusLink_one_two_mul]
 
-/-- The `(2, 3)` trefoil knot, presented by its standard `5 × 5` grid, has unknotting number `1`. -/
+/-- The $`(2, 3)` trefoil knot, presented by its standard $`5 \times 5` grid, has unknotting number
+$`1`. -/
 @[simp]
 theorem unknottingNumber_toGridLink_torusLink_one_two :
     (torusLink 1 2).toGridLink.unknottingNumber = 1 := by
   simpa using unknottingNumber_toGridLink_torusLink_one_two_mul 1
 
-/-- The `(3, 2)` trefoil knot, presented by its standard `5 × 5` grid, has unknotting number `1`. -/
+/-- The $`(3, 2)` trefoil knot, presented by its standard $`5 \times 5` grid, has unknotting number
+$`1`. -/
 @[simp]
 theorem unknottingNumber_toGridLink_torusLink_two_one :
     (torusLink 2 1).toGridLink.unknottingNumber = 1 := by
   simpa using unknottingNumber_toGridLink_torusLink_two_mul_one 1
 
-/-- The `(3, 4)` torus knot, presented by its standard `7 × 7` grid, has unknotting number `3`. -/
+/-- The $`(3, 4)` torus knot, presented by its standard $`7 \times 7` grid, has unknotting number
+$`3`. -/
 @[simp]
 theorem unknottingNumber_toGridLink_torusLink_two_three :
     (torusLink 2 3).toGridLink.unknottingNumber = 3 := by
   simpa using unknottingNumber_toGridLink_torusLink_mul 2 1
 
-/-- The `(4, 3)` torus knot, presented by its standard `7 × 7` grid, has unknotting number `3`. -/
+/-- The $`(4, 3)` torus knot, presented by its standard $`7 \times 7` grid, has unknotting number
+$`3`. -/
 @[simp]
 theorem unknottingNumber_toGridLink_torusLink_three_two :
     (torusLink 3 2).toGridLink.unknottingNumber = 3 := by

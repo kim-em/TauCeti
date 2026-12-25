@@ -10,19 +10,21 @@ public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 public import TauCeti.Algebra.Module.GradedModule.Homology
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option doc.verso true
+
 /-!
 # The bigrading of simply blocked grid homology
 
 The one-variable specialization of an odd-component grid has an internal
-`(O-Maslov, Alexander)` grading on its homology. A homogeneous class is precisely a class
-with a homogeneous cycle representative, measured after the actual `simplyBlockedChainEquiv`.
-For knot grids this is the bigrading of `G-hat`. For a link with several components this is
-only the one-variable specialization: simply blocked link homology blocks one marking on
-each component.
+$`(\text{O-Maslov}, \text{Alexander})` grading on its homology. A homogeneous class is precisely a
+class with a homogeneous cycle representative, measured after the actual
+{forward}`TauCeti.GridDiagram.simplyBlockedChainEquiv`. For knot grids this is the bigrading of
+$`\widehat{GH}`. For a link with several components this is only the one-variable specialization:
+simply blocked link homology blocks one marking on each component.
 
 The homogeneous pieces are modules over the coefficient ring. The explicit
-`ModuleCat.restrictScalars` presentation fixes their coefficient action; the total homology
-retains its polynomial action, and each surviving variable lowers bidegree by `(2, 1)`.
+{name}`ModuleCat.restrictScalars` presentation fixes their coefficient action; the total homology
+retains its polynomial action, and each surviving variable lowers bidegree by $`(2, 1)`.
 The internal decomposition prepares the bigraded Euler characteristic; no identification with the
 Alexander polynomial is asserted here.
 
@@ -32,7 +34,7 @@ It records forward and inverse membership and underlying-class equations for the
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 4.6.
 -/
 
 public section
@@ -53,12 +55,12 @@ local notation "Base" => ModuleCat.restrictScalars (MvPolynomial.C : R →+* Pol
 
 -- These are precisely the coefficient actions selected by `ModuleCat.restrictScalars`.
 /-- The coefficient action on the actual specialized complex carrier is restriction of its
-polynomial action along `MvPolynomial.C`, as in `ModuleCat.restrictScalars`. -/
+polynomial action along {name}`MvPolynomial.C`, as in {name}`ModuleCat.restrictScalars`. -/
 local instance hatComplexCoefficientModule : Module R ((C).X ()) :=
   Module.compHom _ (MvPolynomial.C : R →+* Poly)
 local instance : IsScalarTower R Poly ((C).X ()) := IsScalarTower.of_compHom R Poly _
 /-- The coefficient action on categorical specialization homology is restriction of its
-polynomial action along `MvPolynomial.C`, as in the public restricted-scalar presentation. -/
+polynomial action along {name}`MvPolynomial.C`, as in the public restricted-scalar presentation. -/
 local instance hatHomologyCoefficientModule : Module R ((C).homology ()) :=
   Module.compHom _ (MvPolynomial.C : R →+* Poly)
 local instance : IsScalarTower R Poly ((C).homology ()) := IsScalarTower.of_compHom R Poly _
@@ -87,14 +89,14 @@ private noncomputable def hatHomologyEquiv :
     (d).homology (C).hom_d_comp_hom_d ≃ₗ[R] (Base).obj ((C).homology ()) :=
   (C).moduleCatHomologyIso.symm.toLinearEquiv.restrictScalars R
 
-/-- The internal `(O-Maslov, Alexander)` grading on the homology of a one-variable specialization.
-The coefficient action is explicitly restriction of its polynomial action. -/
+/-- The internal $`(\text{O-Maslov}, \text{Alexander})` grading on the homology of a one-variable
+specialization. The coefficient action is explicitly restriction of its polynomial action. -/
 noncomputable def bigradedHatHomologyGrading :
     InternalGrading R ((Base).obj ((C).homology ())) (ℤ × ℤ) :=
   ((hatComplexGrading G R i).homology (hatDifferential_homogeneous G R i)
     (C).hom_d_comp_hom_d).map (hatHomologyEquiv G R i)
 
-/-- The bidegree-`g` piece of the homology of the one-variable specialization. -/
+/-- The bidegree-{lean}`g` piece of the homology of the one-variable specialization. -/
 noncomputable def bigradedHatHomologyPiece (g : ℤ × ℤ) :
     Submodule R ((Base).obj ((C).homology ())) :=
   (G.bigradedHatHomologyGrading R i).piece g
@@ -145,7 +147,7 @@ theorem isInternal_bigradedHatHomologyPiece :
     DirectSum.IsInternal (G.bigradedHatHomologyPiece R i) :=
   (G.bigradedHatHomologyGrading R i).isInternal
 
-/-- Multiplication by a surviving polynomial variable lowers homology bidegree by `(2, 1)`.
+/-- Multiplication by a surviving polynomial variable lowers homology bidegree by $`(2, 1)`.
 This statement also applies to the one-variable specialization of a multi-component grid. -/
 theorem X_smul_mem_bigradedHatHomologyPiece (j : {c : Fin n // c ≠ i})
     {g : ℤ × ℤ} {y : (Base).obj ((C).homology ())}

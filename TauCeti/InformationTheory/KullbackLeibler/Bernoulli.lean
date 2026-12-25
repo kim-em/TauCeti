@@ -15,67 +15,78 @@ import TauCeti.InformationTheory.KullbackLeibler.Convex
 import TauCeti.InformationTheory.KullbackLeibler.Finite
 import TauCeti.MeasureTheory.Measure.MeasurableHull
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The binary Kullback–Leibler divergence
 
-The binary divergence `klBin a b = a log (a / b) + (1 - a) log ((1 - a) / (1 - b))` is the
-relative entropy of the Bernoulli law with mass `a` at one point from the Bernoulli law with
-mass `b` there, for `a ∈ [0, 1]` and `b ∈ (0, 1)`, when the two atoms are measurably separated:
-on `Bool` with atoms `true` and `false`, or more generally when some measurable set contains
-the first atom but not the second. At `b ∈ {0, 1}` with `a ≠ b` the divergence is infinite, and
-`klBin a b` takes the junk value coming from `Real.log 0 = 0` (`TauCeti.klBin_zero_right`,
-`TauCeti.klBin_one_right`). Parameters outside `[0, 1]` have no Bernoulli interpretation; there
-`klBin` is just the formula, with `Real.log` of a negative number equal to the logarithm of its
-absolute value.
+The binary divergence
+$`\operatorname{klBin}(a, b) = a \log(a / b) + (1 - a) \log((1 - a) / (1 - b))` is the relative
+entropy of the Bernoulli law with mass $`a` at one point from the Bernoulli law with mass $`b`
+there, for $`a \in [0, 1]` and $`b \in (0, 1)`, when the two atoms are measurably separated: on
+{name}`Bool` with atoms {name}`true` and {name}`false`, or more generally when some measurable set
+contains the first atom but not the second. At $`b \in \{0, 1\}` with $`a \ne b` the divergence is
+infinite, and {forward_lean (ns := TauCeti)}`klBin a b` takes the junk value coming from
+{lean}`Real.log 0 = 0` ({forward}`TauCeti.klBin_zero_right`, {forward}`TauCeti.klBin_one_right`).
+Parameters outside $`[0, 1]` have no Bernoulli interpretation; there
+{forward (full := TauCeti.klBin)}`klBin` is just the formula, with {name}`Real.log` of a negative
+number equal to the logarithm of its absolute value.
 
-It is jointly convex on `[0, 1] × (0, 1)` together with the diagonal endpoints `(0, 0)` and
-`(1, 1)`: the Bernoulli law is affine in its parameter, and relative entropy is jointly convex
-(`TauCeti.klDiv_smul_add_smul_smul_add_smul_le`). Data processing to the indicator of an event
-gives `ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q`; its left side is `0` when
-`Q.real A ∈ {0, 1}`, even where the divergence of the two Bernoulli laws is infinite. The binary
-entropy bound `h(a) ≤ log 2` gives `-a log b - log 2 ≤ klBin a b` for `a, b ∈ [0, 1]`, used in
-Fano's inequality.
+It is jointly convex on $`[0, 1] \times (0, 1)` together with the diagonal endpoints $`(0, 0)` and
+$`(1, 1)`: the Bernoulli law is affine in its parameter, and relative entropy is jointly convex
+({name}`TauCeti.klDiv_smul_add_smul_smul_add_smul_le`). Data processing to the indicator of an event
+gives $`\operatorname{ofReal}(\operatorname{klBin}(P(A), Q(A))) \le \operatorname{klDiv}(P, Q)`; its
+left side is $`0` when $`Q(A) \in \{0, 1\}`, even where the divergence of the two Bernoulli laws is
+infinite. The binary entropy bound $`h(a) \le \log 2` gives
+{forward_lean (ns := TauCeti)}`-(a * Real.log b) - Real.log 2 ≤ klBin a b` for $`a, b \in [0, 1]`,
+used in Fano's inequality.
 
 ## Main definitions and statements
 
-* `TauCeti.klBin`: the binary Kullback–Leibler divergence, as a real number, with the
-  simplification lemmas `TauCeti.klBin_self`, `TauCeti.klBin_zero_left`,
-  `TauCeti.klBin_one_left`, `TauCeti.klBin_zero_right`, `TauCeti.klBin_one_right` and the
-  symmetry `TauCeti.klBin_one_sub_one_sub`.
-* `TauCeti.klBin_nonneg`, `TauCeti.klBin_eq_zero_iff`: for `a ∈ [0, 1]` and `b ∈ (0, 1)`,
-  `0 ≤ klBin a b`, with equality exactly when `a = b`.
-* `TauCeti.klDiv_bernoulliMeasure`: `klBin a b` is the divergence of `Ber(x, y, a)` from
-  `Ber(x, y, b)` when some measurable set contains `x` but not `y`, for `a ∈ [0, 1]` and
-  `b ∈ (0, 1)`.
-* `TauCeti.convexOn_klBin`: joint convexity on `([0, 1] × (0, 1)) ∪ {(0, 0), (1, 1)}`.
-* `TauCeti.neg_mul_log_sub_log_two_le_klBin`: `-a log b - log 2 ≤ klBin a b` for
-  `a, b ∈ [0, 1]`.
-* `TauCeti.mul_log_sub_log_two_le_klBin`: `a log M - log 2 ≤ klBin a (1 / M)` for `a ∈ [0, 1]`
-  and `M : ℕ`.
-* `MeasureTheory.Measure.ofReal_klBin_le_klDiv`: data processing to an event,
-  `ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q` for probability measures `P`, `Q`
-  and any set `A`.
-* `MeasureTheory.Measure.mem_klBin_domain_of_absolutelyContinuous`: for probability measures
-  `μ ≪ ν` and any set `s`, the pair `(μ.real s, ν.real s)` lies in the domain of joint
-  convexity of `klBin`.
+* {forward}`TauCeti.klBin`: the binary Kullback–Leibler divergence, as a real number, with the
+  simplification lemmas {forward}`TauCeti.klBin_self`, {forward}`TauCeti.klBin_zero_left`,
+  {forward}`TauCeti.klBin_one_left`, {forward}`TauCeti.klBin_zero_right`,
+  {forward}`TauCeti.klBin_one_right` and the symmetry {forward}`TauCeti.klBin_one_sub_one_sub`.
+* {forward}`TauCeti.klBin_nonneg`, {forward}`TauCeti.klBin_eq_zero_iff`: for $`a \in [0, 1]` and
+  $`b \in (0, 1)`, {forward_lean (ns := TauCeti)}`0 ≤ klBin a b`, with equality exactly when
+  $`a = b`.
+* {forward}`TauCeti.klDiv_bernoulliMeasure`: {forward_lean (ns := TauCeti)}`klBin a b` is the
+  divergence of $`\operatorname{Ber}(x, y, a)` from $`\operatorname{Ber}(x, y, b)` when some
+  measurable set contains $`x` but not $`y`, for $`a \in [0, 1]` and $`b \in (0, 1)`.
+* {forward}`TauCeti.convexOn_klBin`: joint convexity on
+  $`([0, 1] \times (0, 1)) \cup \{(0, 0), (1, 1)\}`.
+* {forward}`TauCeti.neg_mul_log_sub_log_two_le_klBin`:
+  {forward_lean (ns := TauCeti)}`-(a * Real.log b) - Real.log 2 ≤ klBin a b` for $`a, b \in [0, 1]`.
+* {forward}`TauCeti.mul_log_sub_log_two_le_klBin`:
+  {forward_lean (ns := TauCeti)}`a * Real.log (M : ℕ) - Real.log 2 ≤ klBin a (1 / (M : ℕ))` for
+  $`a \in [0, 1]` and $`M : \mathbb{N}`.
+* {forward}`MeasureTheory.Measure.ofReal_klBin_le_klDiv`: data processing to an event,
+  $`\operatorname{ofReal}(\operatorname{klBin}(P(A), Q(A))) \le \operatorname{klDiv}(P, Q)` for
+  probability measures $`P`, $`Q` and any set $`A`.
+* {forward}`MeasureTheory.Measure.mem_klBin_domain_of_absolutelyContinuous`: for probability
+  measures $`\mu \ll \nu` and any set $`s`, the pair $`(\mu(s), \nu(s))` lies in the domain of
+  joint convexity of {forward (full := TauCeti.klBin)}`klBin`.
 
 ## References
 
-* R. J. Samworth and R. D. Shah, *Modern Statistical Methods for Data Science* (lecture
+* R. J. Samworth and R. D. Shah, _Modern Statistical Methods for Data Science_ (lecture
   notes), proof of Theorem 8.11 and (8.10), p. 235.
 
-The definition of `klBin`, the statement of `TauCeti.klBin_nonneg`, the formula for the
-divergence of two Bernoulli laws and the event bound are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), files `CKSD/Inference/Divergence/Basic.lean`
-(`bernoulliKullbackLeibler`, `bernoulliKullbackLeibler_nonneg`,
-`klDiv_bernoulliMeasure_eq_bernoulliKullbackLeibler`,
-`bernoulliKullbackLeibler_eq_neg_binEntropy_sub`) and
-`CKSD/Nonparametric/LowerBounds/Testing.lean` (`measureReal_mul_neg_log_sub_log_two_le_klDiv`).
-The proof of nonnegativity here is new, through Mathlib's `InformationTheory.klFun`. The proof of
-the Bernoulli formula is also new: it specializes `TauCeti.klDiv_eq_ofReal_sum_log_singleton` to
-`Bool` and transfers the result to `Ber(x, y, ·)` by Mathlib's `InformationTheory.klDiv_map_le`
-in both directions.
+The definition of {forward (full := TauCeti.klBin)}`klBin`, the statement of
+{forward}`TauCeti.klBin_nonneg`, the formula for the divergence of two Bernoulli laws and the event
+bound are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), files
+[CKSD/Inference/Divergence/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Divergence/Basic.lean)
+(the source's definition of the binary divergence, the source's nonnegativity lemma, the source's
+formula for the divergence of two Bernoulli measures, the source's expression of the binary
+divergence through the binary entropy) and
+[CKSD/Nonparametric/LowerBounds/Testing.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Nonparametric/LowerBounds/Testing.lean)
+(the source's event bound). The proof of nonnegativity here is new, through
+Mathlib's {name}`InformationTheory.klFun`. The proof of the Bernoulli formula is also new: it
+specializes {name}`TauCeti.klDiv_eq_ofReal_sum_log_singleton` to {name}`Bool` and transfers the
+result to $`\operatorname{Ber}(x, y, \cdot)` by Mathlib's {name}`InformationTheory.klDiv_map_le` in
+both directions.
 -/
 
 public section
@@ -85,12 +96,14 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The binary Kullback–Leibler divergence `a log (a / b) + (1 - a) log ((1 - a) / (1 - b))`.
-For `a ∈ [0, 1]` and `b ∈ (0, 1)` it is the divergence of the Bernoulli law with mass `a` at
-`true` from that with mass `b` at `true`, on `Bool` (or on any space whose two atoms some
-measurable set separates, `TauCeti.klDiv_bernoulliMeasure`); at `b ∈ {0, 1}` with `a ≠ b` the
-divergence is infinite, and `klBin a b` takes the junk value given by `Real.log 0 = 0`, which is
-nonpositive for `a ∈ [0, 1]`, so a bound `exp (-(n klBin a b))` is trivial there. -/
+/-- The binary Kullback–Leibler divergence
+{lean}`a * log (a / b) + (1 - a) * log ((1 - a) / (1 - b))`. For $`a \in [0, 1]` and $`b \in (0, 1)`
+it is the divergence of the Bernoulli law with mass {lean}`a` at {name}`true` from that with mass
+{lean}`b` at {name}`true`, on {name}`Bool` (or on any space whose two atoms some measurable set
+separates, {forward}`TauCeti.klDiv_bernoulliMeasure`); at $`b \in \{0, 1\}` with $`a \ne b` the
+divergence is infinite, and {lean}`klBin a b` takes the junk value given by {lean}`Real.log 0 = 0`,
+which is nonpositive for $`a \in [0, 1]`, so a bound $`\exp(-n \operatorname{klBin}(a, b))` is
+trivial there. -/
 noncomputable def klBin (a b : ℝ) : ℝ :=
   a * log (a / b) + (1 - a) * log ((1 - a) / (1 - b))
 
@@ -99,44 +112,44 @@ theorem klBin_def (a b : ℝ) :
     klBin a b = a * log (a / b) + (1 - a) * log ((1 - a) / (1 - b)) := by
   rw [klBin]
 
-/-- The binary divergence of a parameter from itself vanishes, for every real `a`. -/
+/-- The binary divergence of a parameter from itself vanishes, for every real {lean}`a`. -/
 @[simp]
 theorem klBin_self (a : ℝ) : klBin a a = 0 := by
   simp [klBin_def]
 
-/-- From the deterministic source law `a = 0`, the binary divergence is `-log (1 - b)`, for every
-real `b`. -/
+/-- From the deterministic source law $`a = 0`, the binary divergence is $`-\log (1 - b)`, for every
+real {lean}`b`. -/
 @[simp]
 theorem klBin_zero_left (b : ℝ) : klBin 0 b = -log (1 - b) := by
   simp [klBin_def]
 
-/-- From the deterministic source law `a = 1`, the binary divergence is `-log b`, for every
-real `b`. -/
+/-- From the deterministic source law $`a = 1`, the binary divergence is $`-\log b`, for every
+real {lean}`b`. -/
 @[simp]
 theorem klBin_one_left (b : ℝ) : klBin 1 b = -log b := by
   simp [klBin_def]
 
-/-- At the reference endpoint `b = 0` the binary divergence takes the junk value
-`(1 - a) log (1 - a)`, from `Real.log 0 = 0`. -/
+/-- At the reference endpoint $`b = 0` the binary divergence takes the junk value
+{lean}`(1 - a) * log (1 - a)`, from {lean}`Real.log 0 = 0`. -/
 @[simp]
 theorem klBin_zero_right (a : ℝ) : klBin a 0 = (1 - a) * log (1 - a) := by
   simp [klBin_def]
 
-/-- At the reference endpoint `b = 1` the binary divergence takes the junk value `a log a`,
-from `Real.log 0 = 0`. -/
+/-- At the reference endpoint $`b = 1` the binary divergence takes the junk value {lean}`a * log a`,
+from {lean}`Real.log 0 = 0`. -/
 @[simp]
 theorem klBin_one_right (a : ℝ) : klBin a 1 = a * log a := by
   simp [klBin_def]
 
 /-- Exchanging the two atoms leaves the binary divergence unchanged:
-`klBin (1 - a) (1 - b) = klBin a b`, for all real `a` and `b`. -/
+{lean}`klBin (1 - a) (1 - b) = klBin a b`, for all real {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem klBin_one_sub_one_sub (a b : ℝ) : klBin (1 - a) (1 - b) = klBin a b := by
   simp only [klBin_def, sub_sub_cancel]
   ring
 
-/-- The binary divergence as the `klFun` form of relative entropy, weighted by the reference
-masses `b` and `1 - b`. -/
+/-- The binary divergence as the {name}`klFun` form of relative entropy, weighted by the reference
+masses {lean}`b` and $`1 - b`. -/
 theorem klBin_eq_mul_klFun_add_mul_klFun {a b : ℝ} (hb₀ : b ≠ 0) (hb₁ : b ≠ 1) :
     klBin a b = b * klFun (a / b) + (1 - b) * klFun ((1 - a) / (1 - b)) := by
   have : 1 - b ≠ 0 := sub_ne_zero.mpr hb₁.symm
@@ -144,15 +157,15 @@ theorem klBin_eq_mul_klFun_add_mul_klFun {a b : ℝ} (hb₀ : b ≠ 0) (hb₁ : 
   field_simp
   ring
 
-/-- The binary divergence is nonnegative for `a ∈ [0, 1]` and `b ∈ (0, 1)`. -/
+/-- The binary divergence is nonnegative for $`a \in [0, 1]` and $`b \in (0, 1)`. -/
 theorem klBin_nonneg {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Ioo 0 1) : 0 ≤ klBin a b := by
   rw [klBin_eq_mul_klFun_add_mul_klFun hb.1.ne' hb.2.ne]
   have hb' : 0 < 1 - b := sub_pos.mpr hb.2
   exact add_nonneg (mul_nonneg hb.1.le (klFun_nonneg (div_nonneg ha.1 hb.1.le)))
     (mul_nonneg hb'.le (klFun_nonneg (div_nonneg (sub_nonneg.mpr ha.2) hb'.le)))
 
-/-- For `a ∈ [0, 1]` and `b ∈ (0, 1)`, the binary divergence vanishes exactly when `a = b`. The
-interior reference is needed: `klBin 1 0 = 0` from `Real.log 0 = 0`. -/
+/-- For $`a \in [0, 1]` and $`b \in (0, 1)`, the binary divergence vanishes exactly when $`a = b`.
+The interior reference is needed: {lean}`klBin 1 0 = 0` from {lean}`Real.log 0 = 0`. -/
 theorem klBin_eq_zero_iff {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Ioo 0 1) :
     klBin a b = 0 ↔ a = b := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, klBin_self]⟩
@@ -164,7 +177,7 @@ theorem klBin_eq_zero_iff {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Ioo 0 1) 
   have h₀ : klFun (a / b) = 0 := (mul_eq_zero.mp (by linarith)).resolve_left hb.1.ne'
   rwa [klFun_eq_zero_iff hab, div_eq_one_iff_eq hb.1.ne'] at h₀
 
-/-- The binary divergence in terms of the binary entropy, for `b ∉ {0, 1}`. -/
+/-- The binary divergence in terms of the binary entropy, for {lean}`b ∉ ({0, 1} : Set ℝ)`. -/
 theorem klBin_eq_neg_binEntropy_sub {a b : ℝ} (hb₀ : b ≠ 0) (hb₁ : b ≠ 1) :
     klBin a b = -binEntropy a - a * log b - (1 - a) * log (1 - b) := by
   rw [klBin, mul_log_div _ hb₀, mul_log_div _ (sub_ne_zero.mpr hb₁.symm),
@@ -172,8 +185,8 @@ theorem klBin_eq_neg_binEntropy_sub {a b : ℝ} (hb₀ : b ≠ 0) (hb₁ : b ≠
   simp only [negMulLog]
   ring
 
-/-- The lower bound `-a log b - log 2 ≤ klBin a b` for `a, b ∈ [0, 1]`, from the binary
-entropy bound `h(a) ≤ log 2`. -/
+/-- The lower bound {forward_lean (ns := TauCeti)}`-(a * Real.log b) - Real.log 2 ≤ klBin a b` for
+$`a, b \in [0, 1]`, from the binary entropy bound $`h(a) \le \log 2`. -/
 theorem neg_mul_log_sub_log_two_le_klBin {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Icc 0 1) :
     -(a * log b) - log 2 ≤ klBin a b := by
   have hh : -a * log a + -(1 - a) * log (1 - a) ≤ log 2 := by
@@ -195,7 +208,10 @@ theorem neg_mul_log_sub_log_two_le_klBin {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : 
       (log_nonpos (sub_nonneg.mpr hb₁.le) (sub_le_self 1 hb₀.le))
   linarith
 
-/-- **Fano's lower bound for `klBin`**: `a log M - log 2 ≤ klBin a (1 / M)` for `a ∈ [0, 1]`. -/
+/-- *Fano's lower bound for {name}`klBin`*:
+{forward_lean (ns := TauCeti)}`a * Real.log (M : ℕ) - Real.log 2 ≤ klBin a (1 / (M : ℕ))` for
+$`a \in [0, 1]`.
+-/
 theorem mul_log_sub_log_two_le_klBin {a : ℝ} (ha : a ∈ Icc 0 1) (M : ℕ) :
     a * log M - log 2 ≤ klBin a (1 / M) := by
   have hM : (1 / M : ℝ) ∈ Icc 0 1 :=
@@ -206,8 +222,8 @@ section Bernoulli
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- On `Bool`, the binary divergence is the divergence of the Bernoulli laws, for an interior
-reference mass `b` or for `a = b`. -/
+/-- On {name}`Bool`, the binary divergence is the divergence of the Bernoulli laws, for an interior
+reference mass {lean}`b` or for $`a = b`. -/
 private theorem klDiv_bernoulliMeasure_bool {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Icc 0 1)
     (hab : b ∈ Ioo 0 1 ∨ a = b) :
     klDiv (bernoulliMeasure true false ⟨a, ha⟩) (bernoulliMeasure true false ⟨b, hb⟩) =
@@ -222,10 +238,11 @@ private theorem klDiv_bernoulliMeasure_bool {a b : ℝ} (ha : a ∈ Icc 0 1) (hb
     simp [klBin, add_comm]
   · simp
 
-/-- **Divergence of Bernoulli laws.** If a measurable set `s` contains `x` but not `y` (for
-instance `s = {x}` when `x ≠ y` and singletons are measurable), then for `a ∈ [0, 1]` and
-`b ∈ (0, 1)` the divergence of `Ber(x, y, a)` from `Ber(x, y, b)` (the laws with mass `a` and
-`b` at `x`) is `klBin a b`. -/
+/-- *Divergence of Bernoulli laws.* If a measurable set {lean}`s` contains {lean}`x` but not
+{lean}`y` (for instance {lean}`s = {x}` when $`x \ne y` and singletons are measurable), then for
+$`a \in [0, 1]` and $`b \in (0, 1)` the divergence of $`\operatorname{Ber}(x, y, a)` from
+$`\operatorname{Ber}(x, y, b)` (the laws with mass {lean}`a` and {lean}`b` at {lean}`x`) is
+{lean}`klBin a b`. -/
 theorem klDiv_bernoulliMeasure {x y : X} {s : Set X} (hs : MeasurableSet s) (hx : x ∈ s)
     (hy : y ∉ s) {a b : ℝ} (ha : a ∈ Icc 0 1) (hb : b ∈ Ioo 0 1) :
     klDiv (bernoulliMeasure x y ⟨a, ha⟩) (bernoulliMeasure x y ⟨b, Ioo_subset_Icc_self hb⟩) =
@@ -249,8 +266,9 @@ theorem klDiv_bernoulliMeasure {x y : X} {s : Set X} (hs : MeasurableSet s) (hx 
 
 end Bernoulli
 
-/-- The domain `([0, 1] × (0, 1)) ∪ {(0, 0), (1, 1)}` of the joint convexity of `klBin`: both
-parameters lie in `[0, 1]`, and the reference mass is interior unless the two agree. -/
+/-- The domain $`([0, 1] \times (0, 1)) \cup \{(0, 0), (1, 1)\}` of the joint convexity of
+{name}`klBin`: both parameters lie in $`[0, 1]`, and the reference mass is interior unless the two
+agree. -/
 private theorem mem_klBin_domain_iff {p : ℝ × ℝ} :
     p ∈ (Icc 0 1 ×ˢ Ioo 0 1 ∪ {(0, 0), (1, 1)} : Set (ℝ × ℝ)) ↔
       p.1 ∈ Icc 0 1 ∧ p.2 ∈ Icc 0 1 ∧ (p.2 ∈ Ioo 0 1 ∨ p.1 = p.2) := by
@@ -269,8 +287,8 @@ private theorem mem_klBin_domain_iff {p : ℝ × ℝ} :
       · simp
       exact .inl ⟨ha, h₀, h₁⟩
 
-/-- The domain `([0, 1] × (0, 1)) ∪ {(0, 0), (1, 1)}` of the joint convexity of `klBin` is
-convex. -/
+/-- The domain $`([0, 1] \times (0, 1)) \cup \{(0, 0), (1, 1)\}` of the joint convexity of
+{name}`klBin` is convex. -/
 private theorem convex_klBin_domain :
     Convex ℝ (Icc 0 1 ×ˢ Ioo 0 1 ∪ {(0, 0), (1, 1)} : Set (ℝ × ℝ)) := by
   rintro ⟨a₁, b₁⟩ h₁ ⟨a₂, b₂⟩ h₂ s t hs ht hst
@@ -303,11 +321,11 @@ private theorem convex_klBin_domain :
     · rfl
   exact .inr (by rw [hw₁, hw₂])
 
-/-- **Joint convexity** of the binary divergence on `([0, 1] × (0, 1)) ∪ {(0, 0), (1, 1)}`, the
-pairs of Bernoulli parameters whose divergence is finite and equal to `klBin`. The two diagonal
-endpoints are the identical deterministic laws, of divergence `0`; they are included because an
-average of divergences, as in Fano's inequality, may have terms with reference mass `0` or `1`.
-Restrict with `ConvexOn.subset` to the rectangle `[0, 1] × (0, 1)`. -/
+/-- *Joint convexity* of the binary divergence on $`([0, 1] \times (0, 1)) \cup \{(0, 0), (1, 1)\}`,
+the pairs of Bernoulli parameters whose divergence is finite and equal to {name}`klBin`. The two
+diagonal endpoints are the identical deterministic laws, of divergence $`0`; they are included
+because an average of divergences, as in Fano's inequality, may have terms with reference mass $`0`
+or $`1`. Restrict with {name}`ConvexOn.subset` to the rectangle $`[0, 1] \times (0, 1)`. -/
 theorem convexOn_klBin :
     ConvexOn ℝ (Icc 0 1 ×ˢ Ioo 0 1 ∪ {(0, 0), (1, 1)}) fun p : ℝ × ℝ ↦ klBin p.1 p.2 := by
   have hconv := convex_klBin_domain
@@ -354,12 +372,13 @@ namespace MeasureTheory.Measure
 
 open TauCeti
 
-/-- **Data processing to an event.** For probability measures `P`, `Q` and any set `A`,
-`ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q`: the binary divergence of the masses
-of `A`, read in `ℝ≥0∞`, is at most the divergence of `P` from `Q`. The set need not be
-measurable: its masses are those of a common measurable hull for `P + Q`. Where
-`Q.real A ∈ {0, 1}`, `klBin` takes a junk value at most `0`, so the left side is `0`, even when
-`P.real A` differs from `Q.real A` and the divergence of the two Bernoulli laws is infinite. -/
+/-- *Data processing to an event.* For probability measures {lean}`P`, {lean}`Q` and any set
+{lean}`A`, {lean}`ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q`: the binary divergence
+of the masses of {lean}`A`, read in $`\mathbb{R}\ge0\infty`, is at most the divergence of {lean}`P`
+from {lean}`Q`. The set need not be measurable: its masses are those of a common measurable hull for
+$`P + Q`. Where {lean}`Q.real A ∈ ({0, 1} : Set ℝ)`, {name}`klBin` takes a junk value at most $`0`,
+so the left side is $`0`, even when {lean}`P.real A` differs from {lean}`Q.real A` and the
+divergence of the two Bernoulli laws is infinite. -/
 theorem ofReal_klBin_le_klDiv {X : Type*} [MeasurableSpace X] (P Q : Measure X)
     [IsProbabilityMeasure P] [IsProbabilityMeasure Q] (A : Set X) :
     ENNReal.ofReal (klBin (P.real A) (Q.real A)) ≤ klDiv P Q := by
@@ -390,10 +409,11 @@ theorem ofReal_klBin_le_klDiv {X : Type*} [MeasurableSpace X] (P Q : Measure X)
   rwa [hlaw P, hlaw Q, klDiv_bernoulliMeasure (measurableSet_singleton (1 : ℝ)) rfl
     (by norm_num) hp ⟨hq₀, hq₁⟩] at hle
 
-/-- For probability measures `μ ≪ ν` and any set `s`, the pair of masses
-`(μ.real s, ν.real s)` lies in the domain of joint convexity of `klBin` (`TauCeti.convexOn_klBin`):
-absolute continuity rules out a reference mass `0` or `1` unless the two masses agree. The set
-need not be measurable: its masses are those of a common measurable hull for `μ + ν`. -/
+/-- For probability measures $`\mu \ll \nu` and any set {lean}`s`, the pair of masses
+{lean}`(μ.real s, ν.real s)` lies in the domain of joint convexity of {name}`klBin`
+({name}`TauCeti.convexOn_klBin`): absolute continuity rules out a reference mass $`0` or $`1` unless
+the two masses agree. The set need not be measurable: its masses are those of a common measurable
+hull for $`\mu + \nu`. -/
 theorem mem_klBin_domain_of_absolutelyContinuous {α : Type*} [MeasurableSpace α]
     {μ ν : Measure α} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (h : μ ≪ ν)
     (s : Set α) : (μ.real s, ν.real s) ∈ Icc 0 1 ×ˢ Ioo 0 1 ∪ {(0, 0), (1, 1)} := by

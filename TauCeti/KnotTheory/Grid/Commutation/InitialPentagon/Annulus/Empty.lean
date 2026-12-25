@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Basic
 public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Empty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thin initial-side commutation annuli
@@ -18,22 +21,25 @@ opposite-side-order orientation they form a thin horizontal annulus: the top row
 successor of the bottom row.
 
 These conclusions hold in both composition orders. Together with the exhaustive partitions in
-`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Basic`, they reduce every diagonal
-initial-side term in the commutation chain-map equation to one of the two thin-annulus geometries.
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Basic`, they reduce every
+diagonal initial-side term in the commutation chain-map equation to one of the two thin-annulus
+geometries.
 
 ## Main results
 
-* `rectangle_right_eq_finRotate_left_of_mem_rectangleInitialPentagonSameSideOrder` and
-  `pentagon_right_eq_finRotate_left_of_mem_initialPentagonRectangleSameSideOrder` identify the
-  thin vertical terms.
-* `rectangle_top_eq_finRotate_bottom_of_mem_rectangleInitialPentagonOppositeSideOrder` and
-  `pentagon_top_eq_finRotate_bottom_of_mem_initialPentagonRectangleOppositeSideOrder` identify
-  the thin horizontal terms.
+* {forward (full := TauCeti.GridDiagram.rectangle_right_eq_finRotate_left_of_mem_rectangleInitialPentagonSameSideOrder)}`rectangle_right_eq_finRotate_left_of_mem_rectangleInitialPentagonSameSideOrder`
+  and
+  {forward (full := TauCeti.GridDiagram.pentagon_right_eq_finRotate_left_of_mem_initialPentagonRectangleSameSideOrder)}`pentagon_right_eq_finRotate_left_of_mem_initialPentagonRectangleSameSideOrder`
+  identify the thin vertical terms.
+* {forward (full := TauCeti.GridDiagram.rectangle_top_eq_finRotate_bottom_of_mem_rectangleInitialPentagonOppositeSideOrder)}`rectangle_top_eq_finRotate_bottom_of_mem_rectangleInitialPentagonOppositeSideOrder`
+  and
+  {forward (full := TauCeti.GridDiagram.pentagon_top_eq_finRotate_bottom_of_mem_initialPentagonRectangleOppositeSideOrder)}`pentagon_top_eq_finRotate_bottom_of_mem_initialPentagonRectangleOppositeSideOrder`
+  identify the thin horizontal terms.
 
 ## References
 
 This is the thin-annulus reduction for the initial-side part of Case (P-3) in
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section

@@ -9,51 +9,56 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.SameSideRecut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Geometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unpaired hexagon composites are pentagon partners
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `s'` be a second row. The homotopy equations of a column commutation and of a
-crossing change both compare a hexagon-counting map `H`, whose hexagons have corners in the rows
-`s` and `s'`, with the round trip `Ψ ∘ Φ` of two pentagon-counting maps: `Φ` counts the pentagons
-of `G` turning in row `s`, and `Ψ` those of `G' = G.swapColumns a b` at `C.withTurnRow s'`. After
-the cancellations on the left-hand side, what remains of `∂ ∘ H + H ∘ ∂` off the diagonal are the
-counted hexagon composites whose recut underlies no counted composite. In a mixed-side overlap its
-two rectangles lie on opposite sides of their common column. This file shows that each of them is
-the partner of a counted pentagon pair: either the recut of a pair whose pentagons turn on the
-same side of the replaced grid line `b`, or the composite with the rectangles of a pair turning on
-opposite sides.
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`s'` be a second row. The homotopy equations of a column
+commutation and of a crossing change both compare a hexagon-counting map $`H`, whose hexagons have
+corners in the rows $`s` and $`s'`, with the round trip $`\Psi \circ \Phi` of two pentagon-counting
+maps: $`\Phi` counts the pentagons of $`G` turning in row $`s`, and $`\Psi` those of
+$`G' = \operatorname{swapColumns}(G, a, b)` at {name}`TauCeti.GridDiagram.ColumnTurn.withTurnRow` of
+$`C` and $`s'`. After the cancellations on the left-hand side, what remains of
+$`\partial \circ H + H \circ \partial` off the diagonal are the counted hexagon composites whose
+recut underlies no counted composite. In a mixed-side overlap its two rectangles lie on opposite
+sides of their common column. This file shows that each of them is the partner of a counted pentagon
+pair: either the recut of a pair whose pentagons turn on the same side of the replaced grid line
+$`b`, or the composite with the rectangles of a pair turning on opposite sides.
 
 The argument is shared by both homotopies. It needs only that the hexagons are counted by their
-markings, as in `TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap_of_mem_iff`, and that
-the `X`-marking of column `a` lies in the rows from `s'` up to `s` and that of column `b` in the
-rows from `s` up to `s'`. One of the two rectangles of the composite is the rectangle of its
-hexagon, which has `b` as a side and contains both turn rows.
+markings, as in {name}`TauCeti.GridDiagram.exists_isRecut_of_hasSameSideOverlap_of_mem_iff`, and
+that the $`X`-marking of column $`a` lies in the rows from $`s'` up to $`s` and that of column $`b`
+in the rows from $`s` up to $`s'`. One of the two rectangles of the composite is the rectangle of
+its hexagon, which has $`b` as a side and contains both turn rows.
 
-* If the common column is `b`, the two rectangles are a pentagon of `G` followed by one of `G'`,
+* If the common column is $`b`, the two rectangles are a pentagon of $`G` followed by one of $`G'`,
   provided the non-hexagon rectangle contains its own turn row. When it does not, the recut
   contains a piece of hexagon shape, so the composite would be paired.
 * Otherwise, either a piece of the recut has hexagon shape, and again the composite would be
-  paired, or the recut consists of two rectangles with common side `b` of the same orientation,
+  paired, or the recut consists of two rectangles with common side $`b` of the same orientation,
   each containing exactly one turn row. These are the rectangles of a same-side pentagon pair.
 
-In both cases the pentagons avoid every `X`-marking. Off the two exchanged columns this holds
-because the composite covers only the `X`-marking of the column its hexagon cuts away. In those
-columns it holds because of the positions of their `X`-markings relative to the turn rows and,
-when the common column is `b`, because the non-hexagon rectangle misses the marking of the column
+In both cases the pentagons avoid every $`X`-marking. Off the two exchanged columns this holds
+because the composite covers only the $`X`-marking of the column its hexagon cuts away. In those
+columns it holds because of the positions of their $`X`-markings relative to the turn rows and,
+when the common column is $`b`, because the non-hexagon rectangle misses the marking of the column
 the hexagon does not cut away.
 
 ## Main results
 
-* `TauCeti.GridDiagram.exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff`: a counted hexagon
-  composite with a mixed-side overlap whose recut underlies no counted composite is the recut of a
-  counted same-side pentagon pair, or has the rectangles of a counted mixed-side pentagon pair.
+* {forward}`TauCeti.GridDiagram.exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff`: a counted
+  hexagon composite with a mixed-side overlap whose recut underlies no counted composite is the
+  recut of a counted same-side pentagon pair, or has the rectangles of a counted mixed-side pentagon
+  pair.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 5.1 and 6.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 5.1 and 6.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559).
 -/
 
@@ -90,8 +95,8 @@ private theorem next_mem_cIco {u v : GridState n} (e : GridRectangleBetween u v)
   exact Grid.left_mem_cIco e.left_ne_right
 
 /-- An empty rectangle with terminal side the replaced line, whose rows contain the turn row,
-underlies a counted pentagon when it covers no `X`-marking outside the two exchanged columns and
-the markings of those columns avoid the squares the pentagon covers there. -/
+underlies a counted pentagon when it covers no {name}`X`-marking outside the two exchanged columns
+and the markings of those columns avoid the squares the pentagon covers there. -/
 private theorem exists_pentagon {u v : GridState n} (e : GridRectangleBetween u v)
     (he : e.IsEmpty) (hr : e.right = b) (ht : C.turnRow ∈ Grid.cIco e.bottom e.top)
     (hX : ∀ c, c ≠ a → c ≠ b → (c, G.X c) ∉ e.toGridRectangle.coveredSquares)
@@ -106,7 +111,7 @@ private theorem exists_pentagon {u v : GridState n} (e : GridRectangleBetween u 
   · exact e.mem_toGridRectangle_coveredSquares.mpr ⟨by rw [hr]; exact hc, hXc⟩
 
 /-- An empty rectangle with initial side the replaced line, whose rows contain the turn row,
-underlies a counted initial-side pentagon under the same conditions on `X`-markings. -/
+underlies a counted initial-side pentagon under the same conditions on {name}`X`-markings. -/
 private theorem exists_initialPentagon {u v : GridState n} (e : GridRectangleBetween u v)
     (he : e.IsEmpty) (hl : e.left = b) (ht : C.turnRow ∈ Grid.cIco e.bottom e.top)
     (hX : ∀ c, c ≠ a → c ≠ b → (c, G.X c) ∉ e.toGridRectangle.coveredSquares)
@@ -120,10 +125,10 @@ private theorem exists_initialPentagon {u v : GridState n} (e : GridRectangleBet
     exact (by simp : a ∉ Grid.cIco b e.right) hc
   · exact e.mem_toGridRectangle_coveredSquares.mpr ⟨by rw [hl]; exact hc, hXc⟩
 
-/-- An empty rectangle with terminal side the replaced line, whose rows contain the second turn
-row `s'`, underlies a counted pentagon of the exchanged diagram turning in row `s'` when it covers
-no `X`-marking outside the two exchanged columns and the exchanged markings of those columns avoid
-the squares the pentagon covers there. -/
+/-- An empty rectangle with terminal side the replaced line, whose rows contain the second turn row
+{lean}`s'`, underlies a counted pentagon of the exchanged diagram turning in row {lean}`s'` when it
+covers no {name}`X`-marking outside the two exchanged columns and the exchanged markings of those
+columns avoid the squares the pentagon covers there. -/
 private theorem exists_reversePentagon {u v : GridState n} (e : GridRectangleBetween u v)
     (he : e.IsEmpty) (hr : e.right = b) (ht : s' ∈ Grid.cIco e.bottom e.top)
     (hX : ∀ c, c ≠ a → c ≠ b → (c, G.X c) ∉ e.toGridRectangle.coveredSquares)
@@ -147,8 +152,8 @@ private theorem exists_reversePentagon {u v : GridState n} (e : GridRectangleBet
   exact hX c hca hcb (e.mem_toGridRectangle_coveredSquares.mpr ⟨by rw [hr]; exact hc, hXc⟩)
 
 /-- An empty rectangle with initial side the replaced line, whose rows contain the second turn row
-`s'`, underlies a counted initial-side pentagon of the exchanged diagram turning in row `s'` under
-the same conditions on `X`-markings. -/
+{lean}`s'`, underlies a counted initial-side pentagon of the exchanged diagram turning in row
+{lean}`s'` under the same conditions on {name}`X`-markings. -/
 private theorem exists_reverseInitialPentagon {u v : GridState n} (e : GridRectangleBetween u v)
     (he : e.IsEmpty) (hl : e.left = b) (ht : s' ∈ Grid.cIco e.bottom e.top)
     (hX : ∀ c, c ≠ a → c ≠ b → (c, G.X c) ∉ e.toGridRectangle.coveredSquares)
@@ -174,10 +179,10 @@ private theorem exists_reverseInitialPentagon {u v : GridState n} (e : GridRecta
 /-! ### Pentagon pairs from rectangle decompositions -/
 
 include hXcol hXnext in
-/-- A decomposition into empty rectangles with common terminal side the replaced line, covering
-no `X`-marking outside the two exchanged columns, is that of a counted terminal--terminal pentagon
-pair when the first rectangle contains the turn row but not the second turn row `s'`, and the
-second rectangle contains `s'` but not the turn row. -/
+/-- A decomposition into empty rectangles with common terminal side the replaced line, covering no
+{name}`X`-marking outside the two exchanged columns, is that of a counted terminal--terminal
+pentagon pair when the first rectangle contains the turn row but not the second turn row {lean}`s'`,
+and the second rectangle contains {lean}`s'` but not the turn row. -/
 private theorem exists_terminalTerminal {x z : GridState n} (E : GridRectangleDecomposition x z)
     (h1 : E.first.IsEmpty) (h2 : E.second.IsEmpty) (hr1 : E.first.right = b)
     (hr2 : E.second.right = b) (ht : C.turnRow ∈ Grid.cIco E.first.bottom E.first.top)
@@ -204,7 +209,7 @@ private theorem exists_terminalTerminal {x z : GridState n} (E : GridRectangleDe
     GridCommutationPentagonBetween.toGridRectangleBetween_inl, hPe, hQe]
 
 include hXcol hXnext in
-/-- The initial--initial counterpart of `exists_terminalTerminal`. -/
+/-- The initial--initial counterpart of {name}`exists_terminalTerminal`. -/
 private theorem exists_initialInitial {x z : GridState n} (E : GridRectangleDecomposition x z)
     (h1 : E.first.IsEmpty) (h2 : E.second.IsEmpty) (hl1 : E.first.left = b)
     (hl2 : E.second.left = b) (ht : C.turnRow ∈ Grid.cIco E.first.bottom E.first.top)
@@ -230,10 +235,11 @@ private theorem exists_initialInitial {x z : GridState n} (E : GridRectangleDeco
   simp only [GridPentagonPairDecomposition.toRectangleDecomposition,
     GridCommutationPentagonBetween.toGridRectangleBetween_inr, hPe, hQe]
 
-/-- A decomposition into empty rectangles meeting along the replaced line, terminal for the
-first and initial for the second, is that of a counted terminal--initial pentagon pair when the
-first contains the turn row, the second the second turn row `s'`, neither covers an `X`-marking
-outside the two exchanged columns, and the markings of those columns avoid the pentagons. -/
+/-- A decomposition into empty rectangles meeting along the replaced line, terminal for the first
+and initial for the second, is that of a counted terminal--initial pentagon pair when the first
+contains the turn row, the second the second turn row {lean}`s'`, neither covers an
+{name}`X`-marking outside the two exchanged columns, and the markings of those columns avoid the
+pentagons. -/
 private theorem exists_terminalInitial {x z : GridState n} (E : GridRectangleDecomposition x z)
     (h1 : E.first.IsEmpty) (h2 : E.second.IsEmpty) (hr1 : E.first.right = b)
     (hl2 : E.second.left = b) (ht : C.turnRow ∈ Grid.cIco E.first.bottom E.first.top)
@@ -256,7 +262,7 @@ private theorem exists_terminalInitial {x z : GridState n} (E : GridRectangleDec
     GridCommutationPentagonBetween.toGridRectangleBetween_inl,
     GridCommutationPentagonBetween.toGridRectangleBetween_inr, hPe, hQe]
 
-/-- The initial--terminal counterpart of `exists_terminalInitial`. -/
+/-- The initial--terminal counterpart of {name}`exists_terminalInitial`. -/
 private theorem exists_initialTerminal {x z : GridState n} (E : GridRectangleDecomposition x z)
     (h1 : E.first.IsEmpty) (h2 : E.second.IsEmpty) (hl1 : E.first.left = b)
     (hr2 : E.second.right = b) (ht : C.turnRow ∈ Grid.cIco E.first.bottom E.first.top)
@@ -289,8 +295,8 @@ private def HasHexagonPiece (s' : Fin n) {x z : GridState n} (E : GridRectangleD
     ∃ P : GridCommutationHexagonBetween a C.turnRow s' E.middle z,
       P.toGridRectangleBetween = E.second
 
-/-- A first rectangle with terminal side the replaced line containing the second turn row `s'` and,
-above it, the turn row underlies a commutation hexagon. -/
+/-- A first rectangle with terminal side the replaced line containing the second turn row {lean}`s'`
+and, above it, the turn row underlies a commutation hexagon. -/
 private theorem hasHexagonPiece_first_terminal {x z : GridState n}
     (E : GridRectangleDecomposition x z) (hr : E.first.right = b)
     (hl : s' ∈ Grid.cIco E.first.bottom E.first.top)
@@ -298,21 +304,21 @@ private theorem hasHexagonPiece_first_terminal {x z : GridState n}
   Or.inl ⟨.inl ⟨E.first, hr, hl, hu⟩, GridCommutationHexagonBetween.toGridRectangleBetween_inl _⟩
 
 /-- A first rectangle with initial side the replaced line containing the turn row and, above it,
-the second turn row `s'` underlies a commutation hexagon. -/
+the second turn row {lean}`s'` underlies a commutation hexagon. -/
 private theorem hasHexagonPiece_first_initial {x z : GridState n}
     (E : GridRectangleDecomposition x z) (hl : E.first.left = b)
     (hlow : C.turnRow ∈ Grid.cIco E.first.bottom E.first.top)
     (hu : s' ∈ Grid.cIoo C.turnRow E.first.top) : HasHexagonPiece C s' E :=
   Or.inl ⟨.inr ⟨E.first, hl, hlow, hu⟩, GridCommutationHexagonBetween.toGridRectangleBetween_inr _⟩
 
-/-- The second-rectangle version of `hasHexagonPiece_first_terminal`. -/
+/-- The second-rectangle version of {name}`hasHexagonPiece_first_terminal`. -/
 private theorem hasHexagonPiece_second_terminal {x z : GridState n}
     (E : GridRectangleDecomposition x z) (hr : E.second.right = b)
     (hl : s' ∈ Grid.cIco E.second.bottom E.second.top)
     (hu : C.turnRow ∈ Grid.cIoo s' E.second.top) : HasHexagonPiece C s' E :=
   Or.inr ⟨.inl ⟨E.second, hr, hl, hu⟩, GridCommutationHexagonBetween.toGridRectangleBetween_inl _⟩
 
-/-- The second-rectangle version of `hasHexagonPiece_first_initial`. -/
+/-- The second-rectangle version of {name}`hasHexagonPiece_first_initial`. -/
 private theorem hasHexagonPiece_second_initial {x z : GridState n}
     (E : GridRectangleDecomposition x z) (hl : E.second.left = b)
     (hlow : C.turnRow ∈ Grid.cIco E.second.bottom E.second.top)
@@ -336,7 +342,7 @@ private theorem not_hasHexagonPiece_of_isRecut {x z : GridState n}
     hF hE.isRepartition hE.isEmpty_first hE.isEmpty_second hhex
   exact hnot F' hF' (hF'E ▸ hE)
 
-/-- A recut covers no `X`-marking outside the two exchanged columns when the original
+/-- A recut covers no {name}`X`-marking outside the two exchanged columns when the original
 decomposition covers none. -/
 private theorem notMem_of_isRecut {x z : GridState n} {D E : GridRectangleDecomposition x z}
     (hE : D.IsRecut E)
@@ -715,7 +721,8 @@ end SameSide
 /-! ### Exhausting the unpaired composites -/
 
 include hH in
-/-- The rectangle of a counted hexagon covers no `X`-marking outside the column it cuts away. -/
+/-- The rectangle of a counted hexagon covers no {name}`X`-marking outside the column it cuts away.
+-/
 private theorem eq_cutColumn_of_mem {u v : GridState n}
     {P : GridCommutationHexagonBetween a C.turnRow s' u v} (hP : P ∈ H u v) {c : Fin n}
     (h : (c, G.X c) ∈ P.toGridRectangleBetween.toGridRectangle.coveredSquares) :
@@ -726,8 +733,8 @@ private theorem eq_cutColumn_of_mem {u v : GridState n}
 
 open GridHexagonCompositeDecomposition in
 include hXcol hXnext hH hcut in
-/-- The case of `exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff` in which the composite is a
-hexagon followed by a rectangle. -/
+/-- The case of {forward}`exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff` in which the
+composite is a hexagon followed by a rectangle. -/
 private theorem exists_pentagonPair_of_hasMixedSideOverlap_of_inl {x z : GridState n}
     {F : GridHexagonRectangleDecomposition a C.turnRow s' x z}
     (hF : (Sum.inl F : GridHexagonCompositeDecomposition a C.turnRow s' x z) ∈
@@ -787,8 +794,8 @@ private theorem exists_pentagonPair_of_hasMixedSideOverlap_of_inl {x z : GridSta
 
 open GridHexagonCompositeDecomposition in
 include hXcol hXnext hH hcut in
-/-- The case of `exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff` in which the composite is a
-rectangle followed by a hexagon. -/
+/-- The case of {forward}`exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff` in which the
+composite is a rectangle followed by a hexagon. -/
 private theorem exists_pentagonPair_of_hasMixedSideOverlap_of_inr {x z : GridState n}
     {F : GridRectangleHexagonDecomposition a C.turnRow s' x z}
     (hF : (Sum.inr F : GridHexagonCompositeDecomposition a C.turnRow s' x z) ∈
@@ -849,14 +856,15 @@ private theorem exists_pentagonPair_of_hasMixedSideOverlap_of_inr {x z : GridSta
         hfalse hcommon P.left_eq P.lower_mem P.upper_mem hX)
 
 include hXcol hXnext hH in
-/-- **Unpaired composites are pentagon partners.** Let the `X`-marking of column `a` lie in the
-rows from `s'` up to the turn row `s` of `C`, and that of column `b` in the rows from `s` up to
-`s'`, and let the hexagons with corners in the rows `s` and `s'` be counted by their markings. A
-counted hexagon composite with a mixed-side overlap whose recut underlies no counted composite is
-then the partner of a pentagon pair, made of a counted pentagon of `G` turning in row `s` and a
-counted pentagon of `G.swapColumns a b` at the same columns in row `s'`: either both pentagons turn
-on the same side of the replaced grid line and the pair recuts the composite, or they turn on
-opposite sides and the pair has the rectangles of the composite. -/
+/-- *Unpaired composites are pentagon partners.* Let the {name}`X`-marking of column $`a` lie in the
+rows from {lean}`s'` up to the turn row $`s` of {lean}`C`, and that of column $`b` in the rows from
+$`s` up to {lean}`s'`, and let the hexagons with corners in the rows $`s` and {lean}`s'` be counted
+by their markings. A counted hexagon composite with a mixed-side overlap whose recut underlies no
+counted composite is then the partner of a pentagon pair, made of a counted pentagon of {lean}`G`
+turning in row $`s` and a counted pentagon of $`\operatorname{swapColumns}(G, a, b)` at the same
+columns in row {lean}`s'`: either both pentagons turn on the same side of the replaced grid line and
+the pair recuts the composite, or they turn on opposite sides and the pair has the rectangles of the
+composite. -/
 theorem exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff {x z : GridState n}
     {F : GridHexagonCompositeDecomposition a C.turnRow s' x z}
     (hF : F ∈ (GridTwoStepDecomposition.decompositionsOf H G.unblockedRectangles x z).disjSum

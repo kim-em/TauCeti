@@ -7,35 +7,41 @@ module
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import TauCeti.KnotTheory.Grid.Diagram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-step decompositions of grid domains
 
 Many identities in grid homology compare sums over composite domains: a domain of one kind from a
-grid state `x` to an intermediate grid state, followed by a domain of another kind from there to a
-grid state `z`. This file packages such a pair, for arbitrary families of domains indexed by their
-source and target states, as `TauCeti.GridTwoStepDecomposition`. The two-step rectangle
+grid state $`x` to an intermediate grid state, followed by a domain of another kind from there to a
+grid state $`z`. This file packages such a pair, for arbitrary families of domains indexed by their
+source and target states, as {forward}`TauCeti.GridTwoStepDecomposition`. The two-step rectangle
 decompositions of the square of the grid differential and the rectangle--pentagon,
 hexagon--rectangle and pentagon--pentagon decompositions of grid commutation all specialize it.
 
 ## Main definitions
 
-* `TauCeti.GridTwoStepDecomposition`: a domain followed by a second domain through an
+* {forward}`TauCeti.GridTwoStepDecomposition`: a domain followed by a second domain through an
   intermediate grid state.
-* `TauCeti.GridTwoStepDecomposition.decompositionsOf`: the finite family of two-step
+* {forward}`TauCeti.GridTwoStepDecomposition.decompositionsOf`: the finite family of two-step
   decompositions whose constituent domains lie in prescribed finite families.
-* `TauCeti.GridTwoStepDecomposition.map`: apply a map of domains to each of the two steps.
+* {forward}`TauCeti.GridTwoStepDecomposition.map`: apply a map of domains to each of the two steps.
 
 ## Main results
 
-* `TauCeti.GridTwoStepDecomposition.map_injective`: mapping both steps by injective maps is
+* {forward}`TauCeti.GridTwoStepDecomposition.map_injective`: mapping both steps by injective maps is
   injective.
-* `TauCeti.GridTwoStepDecomposition.mem_decompositionsOf` characterizes membership in
-  `decompositionsOf`, and `TauCeti.GridTwoStepDecomposition.map_mem_decompositionsOf` that of a
-  mapped decomposition.
-* `TauCeti.GridTwoStepDecomposition.card_decompositionsOf` counts `decompositionsOf`.
-* `TauCeti.GridTwoStepDecomposition.sum_decompositionsOf` rewrites a sum over `decompositionsOf`
-  as the iterated sum over the intermediate state and the two constituent domains.
+* {forward}`TauCeti.GridTwoStepDecomposition.mem_decompositionsOf` characterizes membership in
+  {forward (full := TauCeti.GridTwoStepDecomposition.decompositionsOf)}`decompositionsOf`, and
+  {forward}`TauCeti.GridTwoStepDecomposition.map_mem_decompositionsOf` that of a mapped
+  decomposition.
+* {forward}`TauCeti.GridTwoStepDecomposition.card_decompositionsOf` counts
+  {forward (full := TauCeti.GridTwoStepDecomposition.decompositionsOf)}`decompositionsOf`.
+* {forward}`TauCeti.GridTwoStepDecomposition.sum_decompositionsOf` rewrites a sum over
+  {forward (full := TauCeti.GridTwoStepDecomposition.decompositionsOf)}`decompositionsOf` as the
+  iterated sum over the intermediate state and the two constituent domains.
 -/
 
 public section
@@ -78,20 +84,20 @@ section map
 
 variable {A' B' : GridState n → GridState n → Type*}
 
-/-- Apply a map of domains to each step of a two-step decomposition from `x` to `z`. As the source
-`x` and the target `z` are fixed, the step maps `f` and `g` are indexed by the intermediate state
-alone. -/
+/-- Apply a map of domains to each step of a two-step decomposition from {lean}`x` to {lean}`z`. As
+the source {lean}`x` and the target {lean}`z` are fixed, the step maps {lean}`f` and {lean}`g` are
+indexed by the intermediate state alone. -/
 @[expose] def map (f : ∀ y : GridState n, A x y → A' x y) (g : ∀ y : GridState n, B y z → B' y z)
     (D : GridTwoStepDecomposition A B x z) : GridTwoStepDecomposition A' B' x z :=
   ⟨D.middle, f _ D.first, g _ D.second⟩
 
-/-- `map` on an explicit decomposition. -/
+/-- {name}`map` on an explicit decomposition. -/
 @[simp]
 theorem map_mk (f : ∀ y : GridState n, A x y → A' x y) (g : ∀ y : GridState n, B y z → B' y z)
     (m : GridState n) (P : A x m) (Q : B m z) :
     map f g ⟨m, P, Q⟩ = ⟨m, f m P, g m Q⟩ := rfl
 
-/-- `map` keeps the intermediate state. -/
+/-- {name}`map` keeps the intermediate state. -/
 @[simp]
 theorem map_middle (f : ∀ y : GridState n, A x y → A' x y)
     (g : ∀ y : GridState n, B y z → B' y z) (D : GridTwoStepDecomposition A B x z) :
@@ -150,7 +156,7 @@ noncomputable def decompositionsOf
   exact ((Finset.univ.sigma fun y => (first x y).sigma fun _ => second y z).map
     (sigmaEquiv (A := A) (B := B) (x := x) (z := z)).symm.toEmbedding)
 
-/-- Membership in `decompositionsOf` is membership of both constituent domains. -/
+/-- Membership in {name}`decompositionsOf` is membership of both constituent domains. -/
 @[simp]
 theorem mem_decompositionsOf
     (first : ∀ u v : GridState n, Finset (A u v))
@@ -161,8 +167,9 @@ theorem mem_decompositionsOf
   classical
   simp [decompositionsOf, sigmaEquiv]
 
-/-- Membership of a mapped decomposition in `decompositionsOf` is membership of the images of its
-two steps, stated in terms of the intermediate state `D.middle` of the original decomposition. -/
+/-- Membership of a mapped decomposition in {name}`decompositionsOf` is membership of the images of
+its two steps, stated in terms of the intermediate state {lean}`D.middle` of the original
+decomposition. -/
 @[simp high]
 theorem map_mem_decompositionsOf {A' B' : GridState n → GridState n → Type*}
     (f : ∀ y : GridState n, A x y → A' x y) (g : ∀ y : GridState n, B y z → B' y z)

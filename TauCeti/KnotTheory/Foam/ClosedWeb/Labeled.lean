@@ -12,43 +12,49 @@ public import Mathlib.Algebra.Opposites
 public import Mathlib.GroupTheory.Perm.Basic
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled closed webs
 
 A labelled closed web assigns a label to each interval edge and each vertex-free circle of a
-`ClosedWeb`, subject to an ordered rule at every trivalent vertex. Labels live in a type `Λ` with
-an addition that need be neither commutative nor associative. At a vertex, `c` labels the end
-whose orientation differs from the other two (slot zero of `ClosedWeb.ends`), and `a`, `b` label
-the next two ends in cyclic order (slots one and two); the rule is the ordered equation
-`a + b = c`. This one equation covers merges and splits alike: the merge/split role is recorded
-by the underlying web, never inferred from labels, so it survives when labels coincide or vanish.
+{forward_lean (ns := TauCeti.LabeledClosedWeb.Iso)}`ClosedWeb`, subject to an ordered rule at every
+trivalent vertex. Labels live in a type $`\Lambda` with an addition that need be neither commutative
+nor associative. At a vertex, $`c` labels the end whose orientation differs from the other two (slot
+zero of {name (full := TauCeti.ClosedWeb.ends)}`ClosedWeb.ends`), and $`a`, $`b` label the next two
+ends in cyclic order (slots one and two); the rule is the ordered equation $`a + b = c`. This one
+equation covers merges and splits alike: the merge/split role is recorded by the underlying web,
+never inferred from labels, so it survives when labels coincide or vanish.
 
 Because the rule is ordered, mirror reversal of cyclic orders does not preserve it: a mirrored
-labelled web carries its labels in the additive opposite `Λᵃᵒᵖ`. When the label addition is
-commutative the mirror of a labelling is again a labelling in `Λ`. Orientation reversal keeps the
-odd end odd and the cyclic orders unchanged, so it preserves labellings with the same labels.
+labelled web carries its labels in the additive opposite $`\Lambda^{aop}`. When the label addition
+is commutative the mirror of a labelling is again a labelling in $`\Lambda`. Orientation reversal
+keeps the odd end odd and the cyclic orders unchanged, so it preserves labellings with the same
+labels.
 
 ## Main definitions
 
-* `TauCeti.ClosedWeb.IsLabeling`: the ordered vertex rule for an edge-label function.
-* `TauCeti.LabeledClosedWeb`: a closed web with edge and circle labels satisfying the rule.
-* `TauCeti.LabeledClosedWeb.Iso`: web isomorphisms preserving every label.
-* `TauCeti.LabeledClosedWeb.map`: change of labels along an additive map.
-* `TauCeti.LabeledClosedWeb.reverse`, `TauCeti.LabeledClosedWeb.mirror` and
-  `TauCeti.LabeledClosedWeb.sum`: orientation reversal, mirror reversal into opposite labels,
-  and disjoint union with its unit, associativity and symmetry isomorphisms.
+* {forward}`TauCeti.ClosedWeb.IsLabeling`: the ordered vertex rule for an edge-label function.
+* {forward}`TauCeti.LabeledClosedWeb`: a closed web with edge and circle labels satisfying the rule.
+* {forward}`TauCeti.LabeledClosedWeb.Iso`: web isomorphisms preserving every label.
+* {forward}`TauCeti.LabeledClosedWeb.map`: change of labels along an additive map.
+* {forward}`TauCeti.LabeledClosedWeb.reverse`, {forward}`TauCeti.LabeledClosedWeb.mirror` and
+  {forward}`TauCeti.LabeledClosedWeb.sum`: orientation reversal, mirror reversal into opposite
+  labels, and disjoint union with its unit, associativity and symmetry isomorphisms.
 
 ## Main results
 
-* `TauCeti.ClosedWeb.isLabeling_mirror_op_comp_iff`: mirroring corresponds to opposite labels.
-* `TauCeti.ClosedWeb.isLabeling_theta_iff`: labellings of the theta web are determined by the
-  ordered sum `ℓ 1 + ℓ 2 = ℓ 0`.
-* `TauCeti.ClosedWeb.exists_isLabeling_theta_not_isLabeling_mirror`: with labels in the
-  symmetric group `S₃`, a labelling of the theta web need not be a labelling of its mirror,
-  since `(0 1)(1 2) ≠ (1 2)(0 1)`.
-* `TauCeti.LabeledClosedWeb.nonempty_iso_circle_iff`: one-circle webs with labels `a` and `b`
-  are isomorphic exactly when `a = b`.
+* {forward}`TauCeti.ClosedWeb.isLabeling_mirror_op_comp_iff`: mirroring corresponds to opposite
+  labels.
+* {forward}`TauCeti.ClosedWeb.isLabeling_theta_iff`: labellings of the theta web are determined by
+  the ordered sum $`\mathcal{l} 1 + \mathcal{l} 2 = \mathcal{l} 0`.
+* {forward}`TauCeti.ClosedWeb.exists_isLabeling_theta_not_isLabeling_mirror`: with labels in the
+  symmetric group $`S_3`, a labelling of the theta web need not be a labelling of its mirror,
+  since $`(0 1)(1 2) \ne (1 2)(0 1)`.
+* {forward}`TauCeti.LabeledClosedWeb.nonempty_iso_circle_iff`: one-circle webs with labels $`a` and
+  $`b` are isomorphic exactly when $`a = b`.
 
 The vertex convention is that of Goertz–Marino–Wedrich, *Monoidal 2-categories from foam
 evaluation*, arXiv:2602.11120v1, Definition 3.12.
@@ -70,8 +76,8 @@ section IsLabeling
 
 variable [Add Λ]
 
-/-- An edge labelling satisfies the ordered vertex rule `a + b = c` at each vertex, where `c`
-labels the end of odd orientation and `a`, `b` label the next two ends in cyclic order. -/
+/-- An edge labelling satisfies the ordered vertex rule $`a + b = c` at each vertex, where $`c`
+labels the end of odd orientation and $`a`, $`b` label the next two ends in cyclic order. -/
 def IsLabeling (ℓ : W.Edge → Λ) : Prop :=
   ∀ v, ℓ (W.ends (v, 1)).1 + ℓ (W.ends (v, 2)).1 = ℓ (W.ends (v, 0)).1
 
@@ -138,9 +144,9 @@ theorem isLabeling_theta_mirror_iff (ℓ : Fin 3 → Λ) :
     theta.mirror.IsLabeling ℓ ↔ ℓ 2 + ℓ 1 = ℓ 0 := by
   simp [isLabeling_mirror_iff]
 
-/-- With labels in the symmetric group `S₃`, a labelling of the theta web need not label its
-mirror: the inputs `(0 1)` and `(1 2)` have ordered output `(0 1)(1 2)`, which is not
-`(1 2)(0 1)`. -/
+/-- With labels in the symmetric group $`S_3`, a labelling of the theta web need not label its
+mirror: the inputs $`(0\ 1)` and $`(1\ 2)` have ordered output $`(0\ 1)(1\ 2)`, which is not
+$`(1\ 2)(0\ 1)`. -/
 theorem exists_isLabeling_theta_not_isLabeling_mirror :
     ∃ ℓ : Fin 3 → Additive (Equiv.Perm (Fin 3)),
       theta.IsLabeling ℓ ∧ ¬theta.mirror.IsLabeling ℓ := by
@@ -171,8 +177,8 @@ theorem isLabeling_zero [AddZeroClass Λ] : W.IsLabeling (0 : W.Edge → Λ) :=
 
 end ClosedWeb
 
-/-- A closed web whose interval edges and vertex-free circles carry labels in `Λ`, satisfying
-the ordered vertex rule `a + b = c` of `ClosedWeb.IsLabeling`. -/
+/-- A closed web whose interval edges and vertex-free circles carry labels in {lean}`Λ`, satisfying
+the ordered vertex rule $`a + b = c` of {name}`ClosedWeb.IsLabeling`. -/
 structure LabeledClosedWeb (Λ : Type w) [Add Λ] extends ClosedWeb.{u} where
   /-- The label of each interval edge. -/
   edgeLabel : Edge → Λ
@@ -185,8 +191,8 @@ namespace LabeledClosedWeb
 
 variable [Add Λ] (W : LabeledClosedWeb.{u} Λ)
 
-/-- If the three labels at a vertex lie in `{1,2}`, the odd end has label `2` and the two
-other ends have label `1`. -/
+/-- If the three labels at a vertex lie in $`\{1,2\}`, the odd end has label $`2` and the two
+other ends have label $`1`. -/
 theorem edgeLabel_ends_of_one_or_two (W : LabeledClosedWeb.{u} ℕ) (v : W.Vertex)
     (hl : ∀ i : Fin 3, W.edgeLabel (W.ends (v, i)).1 = 1 ∨
       W.edgeLabel (W.ends (v, i)).1 = 2) :
@@ -209,7 +215,7 @@ private theorem orientation_zero_incident_of_one_or_two (W : LabeledClosedWeb.{u
   fin_cases i <;> simp [h0, h1, h2]
 
 /-- The odd ends at the two vertices incident to an edge have opposite orientations when
-the labels at both vertices lie in `{1,2}`. -/
+the labels at both vertices lie in $`\{1,2\}`. -/
 theorem orientation_zero_incident_opposite_eq_not_of_one_or_two
     (W : LabeledClosedWeb.{u} ℕ) (d : W.End)
     (hl : ∀ i : Fin 3, W.edgeLabel (W.ends (W.incident d, i)).1 = 1 ∨
@@ -221,7 +227,7 @@ theorem orientation_zero_incident_opposite_eq_not_of_one_or_two
     W.orientation_zero_incident_of_one_or_two (d.1, !d.2) hl']
   split_ifs <;> simp
 
-/-- An edge whose incident labels lie in `{1,2}` joins a split to a merge or a merge to a
+/-- An edge whose incident labels lie in $`\{1,2\}` joins a split to a merge or a merge to a
 split. Only the labels at its two endpoints are constrained. -/
 theorem isSplit_incident_iff_isMerge_incident_opposite_of_one_or_two
     (W : LabeledClosedWeb.{u} ℕ) (d : W.End)
@@ -329,7 +335,7 @@ theorem trans_assoc {U T : LabeledClosedWeb Λ} (f : W.Iso V) (g : V.Iso U) (h :
 
 end Iso
 
-/-! The record constructors below are reducible, like those of `ClosedWeb`, so that their
+/-! The record constructors below are reducible, like those of {name}`ClosedWeb`, so that their
 carriers and labels compute. Their label equations are explicit rewrite lemmas, not simp lemmas:
 projections of these constructors already reduce. -/
 
@@ -373,7 +379,7 @@ theorem reverse_circleLabel (c : W.Circle) : W.reverse.circleLabel c = W.circleL
   (rfl)
 
 /-- Reverse cyclic orders. The two ordered inputs at each vertex are exchanged, so the labels
-pass to the additive opposite `Λᵃᵒᵖ`. -/
+pass to the additive opposite $`\Lambda^{aop}`. -/
 abbrev mirror : LabeledClosedWeb.{u} Λᵃᵒᵖ where
   toClosedWeb := W.toClosedWeb.mirror
   edgeLabel := AddOpposite.op ∘ W.edgeLabel
@@ -389,7 +395,7 @@ theorem mirror_circleLabel (c : W.Circle) :
 /-- Orientation reversal and mirror reversal commute. -/
 theorem mirror_reverse : W.reverse.mirror = W.mirror.reverse := (rfl)
 
-/-- Mirror reversal is an involution up to the identification `Λᵃᵒᵖᵃᵒᵖ ≃+ Λ`. -/
+/-- Mirror reversal is an involution up to the identification {lean}`Λᵃᵒᵖᵃᵒᵖ ≃+ Λ`. -/
 @[simp] theorem mirror_mirror : W.mirror.mirror = W.map (AddEquiv.opOp Λ).toAddHom :=
   ext W.toClosedWeb.mirror_mirror .rfl .rfl
 
@@ -419,7 +425,7 @@ abbrev circles (C : Type u) [Finite C] (ℓ : C → Λ) : LabeledClosedWeb.{u} �
 /-- The empty labelled web. -/
 abbrev empty : LabeledClosedWeb.{u} Λ := circles PEmpty PEmpty.elim
 
-/-- One vertex-free circle with label `a`. -/
+/-- One vertex-free circle with label {lean}`a`. -/
 abbrev circle (a : Λ) : LabeledClosedWeb.{u} Λ := circles PUnit fun _ ↦ a
 
 /-- One-circle labelled webs are isomorphic exactly when their labels agree. -/
@@ -543,8 +549,8 @@ def sum {W' V' : LabeledClosedWeb Λ} (f : W.Iso V) (g : W'.Iso V') :
 
 end Iso
 
-/-- The oriented theta web with edges one and two labelled `a` and `b`, and edge zero, the odd
-end at both the merge and the split, labelled `a + b`. -/
+/-- The oriented theta web with edges one and two labelled {lean}`a` and {lean}`b`, and edge zero,
+the odd end at both the merge and the split, labelled $`a + b`. -/
 abbrev theta (a b : Λ) : LabeledClosedWeb Λ where
   toClosedWeb := ClosedWeb.theta
   edgeLabel := ![a + b, a, b]

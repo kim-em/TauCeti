@@ -10,57 +10,64 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.Algebra.Homology.HomotopyCofiber
 public import TauCeti.KnotTheory.Grid.Chain.Complex
 public import TauCeti.KnotTheory.Grid.Stabilization.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unblocked complex of a stabilized grid as a mapping cone
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking
-of column `s`, whose new `2 × 2` block is centered at the grid point `c = (s.succ, (G.X s).succ)`
-(see `TauCeti.KnotTheory.Grid.Stabilization.Unblocked`). Write `S = R[V₀, …, V_n]` for the
-coefficient ring of `GC⁻(G')`.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let
+$`G' = G.\operatorname{stabilizeX}(s.\operatorname{castSucc}, (G.X(s)).\operatorname{castSucc}, s)`
+be the stabilization splitting the $`X`-marking of column $`s`, whose new $`2 \times 2` block is
+centered at the grid point $`c = (s + 1, X(s) + 1)` (see
+{module}`TauCeti.KnotTheory.Grid.Stabilization.Unblocked`). Write $`S = R[V_0, \ldots, V_n]` for the
+coefficient ring of $`GC^-(G')`.
 
-The grid states of `G'` split into the *center states*, those containing `c`, and the
-*off-center states* (the sets `I` and `N` of Ozsváth--Stipsicz--Szabó). The center states are the
-states `x.insertPoint s.succ (G.X s).succ` for `x` a grid state of `G`, so as an `S`-module
+The grid states of $`G'` split into the _center states_, those containing $`c`, and the _off-center
+states_ (the sets $`I` and $`N` of Ozsváth--Stipsicz--Szabó). The center states are the states $`x`
+with the point $`(s + 1, X(s) + 1)` inserted for $`x` a grid state of $`G`, so as an $`S`-module
 
-`GC⁻(G') = (GridState n →₀ S) ⊕ (off-center states →₀ S)`.
+$`GC^-(G') = (\operatorname{GridState}(n) \to_0 S) \oplus (\text{off-center states} \to_0 S)`.
 
 The unblocked differential has no component from off-center states to center states
-(`unblockedCoefficient_stabilizeX_eq_zero`), so the off-center states span a subcomplex, and in
-characteristic two `GC⁻(G')` is the mapping cone of the component of `∂⁻` from the center block to
-the off-center block. This file packages that statement with Mathlib's `homotopyCofiber`.
+({name (full := TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_eq_zero)}`unblockedCoefficient_stabilizeX_eq_zero`),
+so the off-center states span a subcomplex, and in characteristic two $`GC^-(G')` is the mapping
+cone of the component of $`\partial^-` from the center block to the off-center block. This file
+packages that statement with Mathlib's {name}`HomologicalComplex.homotopyCofiber`.
 
-* The *center complex* has the grid states of `G` as generators and, by
-  `unblockedCoefficient_stabilizeX_insertPoint`, the differential of `GC⁻(G)` with its variables
-  renamed into `S` (`stabilizeXCenterDifferential_single_apply`). The variable of the new
-  `O`-marking never occurs, so this is `GC⁻(G)` with one free variable adjoined.
-* The *off-center complex* is the subcomplex spanned by the off-center states.
-* The *connecting map* is the component of `∂⁻` from center states to off-center states.
+* The _center complex_ has the grid states of $`G` as generators and, by
+  {name (full := TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_insertPoint)}`unblockedCoefficient_stabilizeX_insertPoint`,
+  the differential of $`GC^-(G)` with its variables renamed into $`S`
+  ({forward (full := TauCeti.GridDiagram.stabilizeXCenterDifferential_single_apply)}`stabilizeXCenterDifferential_single_apply`).
+  The variable of the new $`O`-marking never occurs, so this is $`GC^-(G)` with one free variable
+  adjoined.
+* The _off-center complex_ is the subcomplex spanned by the off-center states.
+* The _connecting map_ is the component of $`\partial^-` from center states to off-center states.
 
-The stabilization invariance of `GH⁻` then reduces to comparing the off-center complex and the
-connecting map with `GC⁻(G)` and multiplication by `V₁ - V₂`; that comparison is not made here.
+The stabilization invariance of $`GH^-` then reduces to comparing the off-center complex and the
+connecting map with $`GC^-(G)` and multiplication by $`V_1 - V_2`; that comparison is not made here.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.stabilizeXConeStateEquiv`: identifies the off-center states together with
-  the grid states of `G` (the center states) with all grid states of `G'`.
-* `TauCeti.GridDiagram.stabilizeXCenterComplex`: the complex of center states.
-* `TauCeti.GridDiagram.stabilizeXOffCenterComplex`: the complex of off-center states.
-* `TauCeti.GridDiagram.stabilizeXConnectingHom`: the connecting chain map between them.
-* `TauCeti.GridDiagram.unblockedComplexStabilizeXIsoHomotopyCofiber`: the isomorphism of
-  `GC⁻(G')` with the mapping cone of the connecting chain map.
+* {forward}`TauCeti.GridDiagram.stabilizeXConeStateEquiv`: identifies the off-center states together
+  with the grid states of $`G` (the center states) with all grid states of $`G'`.
+* {forward}`TauCeti.GridDiagram.stabilizeXCenterComplex`: the complex of center states.
+* {forward}`TauCeti.GridDiagram.stabilizeXOffCenterComplex`: the complex of off-center states.
+* {forward}`TauCeti.GridDiagram.stabilizeXConnectingHom`: the connecting chain map between them.
+* {forward}`TauCeti.GridDiagram.unblockedComplexStabilizeXIsoHomotopyCofiber`: the isomorphism of
+  $`GC^-(G')` with the mapping cone of the connecting chain map.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedDifferential_comp_stabilizeXCenterInclusion` and
-  `TauCeti.GridDiagram.unblockedDifferential_comp_stabilizeXOffCenterInclusion`: the block
-  lower-triangular form of `∂⁻` on `GC⁻(G')`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_comp_stabilizeXCenterInclusion` and
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_comp_stabilizeXOffCenterInclusion`: the block
+  lower-triangular form of $`\partial^-` on $`GC^-(G')`.
 
 ## References
 
 This is the decomposition of the stabilized complex as a mapping cone in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2.
 -/
 
 public section
@@ -73,8 +80,9 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (s : Fin n)
 
-/-- The grid states of the `X`-stabilization `G.stabilizeX s.castSucc (G.X s).castSucc s` that do
-not contain the center `(s.succ, (G.X s).succ)` of its new block. -/
+/-- The grid states of the {name}`X`-stabilization
+{lean}`G.stabilizeX s.castSucc (G.X s).castSucc s` that do not contain the center
+{lean}`(s.succ, (G.X s).succ)` of its new block. -/
 abbrev StabilizeXOffCenterState : Type :=
   {y : GridState (n + 1) // y s.succ ≠ (G.X s).succ}
 
@@ -97,8 +105,8 @@ private noncomputable def stabilizeXCenterStateEquiv :
   Equiv.ofBijective _
     ⟨G.stabilizeXCenterState_injective s, G.stabilizeXCenterState_surjective s⟩
 
-/-- Mapping-cone generators for the fully blocked `X`-stabilization comparison are naturally the
-grid states of the stabilized diagram. The left summand consists of off-center states; the right
+/-- Mapping-cone generators for the fully blocked {name}`X`-stabilization comparison are naturally
+the grid states of the stabilized diagram. The left summand consists of off-center states; the right
 summand consists of states obtained by inserting the center of the new block. -/
 noncomputable def stabilizeXConeStateEquiv :
     G.StabilizeXOffCenterState s ⊕ GridState n ≃ GridState (n + 1) :=
@@ -125,7 +133,7 @@ variable (R : Type*) [CommSemiring R]
 
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- The inclusion of the center block: a grid state `x` of `G` goes to the state of the
+/-- The inclusion of the center block: a grid state $`x` of {lean}`G` goes to the state of the
 stabilization obtained by inserting the center of the new block. -/
 noncomputable def stabilizeXCenterInclusion :
     (GridState n →₀ S) →ₗ[S] GridChainMinus R (n + 1) :=
@@ -271,8 +279,8 @@ noncomputable def stabilizeXConnecting :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R ∘ₗ
       G.stabilizeXCenterInclusion s R
 
-/-- **The center block is `GC⁻(G)` over one more variable.** The matrix coefficients of the center
-differential are those of the unblocked differential of `G`, with the variable of each column
+/-- *The center block is $`GC^-(G)` over one more variable.* The matrix coefficients of the center
+differential are those of the unblocked differential of {lean}`G`, with the variable of each column
 renamed to the variable of the corresponding column of the stabilization. -/
 @[simp]
 theorem stabilizeXCenterDifferential_single_apply (x y : GridState n) :
@@ -280,8 +288,8 @@ theorem stabilizeXCenterDifferential_single_apply (x y : GridState n) :
       rename s.castSucc.succAbove (G.unblockedCoefficient R x y) := by
   simp [stabilizeXCenterDifferential]
 
-/-- On chains with coefficients renamed from `R[V₀, …, V_{n-1}]`, the center differential is the
-unblocked differential of `G` followed by the renaming of the coefficients. -/
+/-- On chains with coefficients renamed from $`R[V_0, \ldots, V_{n-1}]`, the center differential is
+the unblocked differential of {lean}`G` followed by the renaming of the coefficients. -/
 @[simp]
 theorem stabilizeXCenterDifferential_mapRange_rename (f : GridChainMinus R n) :
     G.stabilizeXCenterDifferential s R
@@ -316,8 +324,8 @@ theorem stabilizeXConnecting_single_apply (x : GridState n) (z : G.StabilizeXOff
         (x.insertPoint s.succ (G.X s).succ) z := by
   simp [stabilizeXConnecting]
 
-/-- **The block form of `∂⁻` on center states.** On the center block, the unblocked differential
-of the stabilization is the center differential plus the connecting map. -/
+/-- *The block form of $`\partial^-` on center states.* On the center block, the unblocked
+differential of the stabilization is the center differential plus the connecting map. -/
 theorem unblockedDifferential_comp_stabilizeXCenterInclusion :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R ∘ₗ
         G.stabilizeXCenterInclusion s R =
@@ -325,7 +333,7 @@ theorem unblockedDifferential_comp_stabilizeXCenterInclusion :
         G.stabilizeXOffCenterInclusion s R ∘ₗ G.stabilizeXConnecting s R :=
   LinearMap.ext fun _ => (G.stabilizeXCenterInclusion_projection_add_offCenter s R _).symm
 
-/-- **The off-center states span a subcomplex.** On the off-center block, the unblocked
+/-- *The off-center states span a subcomplex.* On the off-center block, the unblocked
 differential of the stabilization is the off-center differential. -/
 theorem unblockedDifferential_comp_stabilizeXOffCenterInclusion :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R ∘ₗ
@@ -390,10 +398,10 @@ theorem stabilizeXConnecting_comp_centerDifferential :
 
 /-! ### The mapping cone -/
 
-/-- The complex of center states: the center block of the unblocked complex of the
-stabilization, as a one-object complex over `R[V₀, …, V_n]`. Its generators are the grid states
-of `G`, and its differential is that of `GC⁻(G)` with the variables renamed
-(`stabilizeXCenterDifferential_single_apply`). -/
+/-- The complex of center states: the center block of the unblocked complex of the stabilization, as
+a one-object complex over $`R[V_0, \ldots, V_n]`. Its generators are the grid states of {lean}`G`,
+and its differential is that of $`GC^-(G)` with the variables renamed
+({name}`stabilizeXCenterDifferential_single_apply`). -/
 noncomputable def stabilizeXCenterComplex :
     HomologicalComplex (ModuleCat S) (ComplexShape.refl Unit) :=
   oneObjectHomologicalComplex (ModuleCat.of S (GridState n →₀ S))
@@ -401,7 +409,7 @@ noncomputable def stabilizeXCenterComplex :
       rw [← ModuleCat.ofHom_comp, G.stabilizeXCenterDifferential_comp_self_eq_zero s R,
         ModuleCat.ofHom_zero])
 
-/-- The unique object of the center complex is the free module on the grid states of `G`. -/
+/-- The unique object of the center complex is the free module on the grid states of {lean}`G`. -/
 @[simp]
 theorem stabilizeXCenterComplex_X (i : Unit) :
     (G.stabilizeXCenterComplex s R).X i = ModuleCat.of S (GridState n →₀ S) :=
@@ -514,8 +522,8 @@ private noncomputable def stabilizeXSplitting :
               eqToHom
                 ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedComplex_X R ()).symm) h
 
-/-- **The unblocked complex of an `X`-stabilization is a mapping cone.** The unblocked complex
-`GC⁻` of the stabilization `G.stabilizeX s.castSucc (G.X s).castSucc s` is isomorphic to the
+/-- *The unblocked complex of an {name}`X`-stabilization is a mapping cone.* The unblocked complex
+$`GC^-` of the stabilization {lean}`G.stabilizeX s.castSucc (G.X s).castSucc s` is isomorphic to the
 mapping cone of the connecting chain map from the center complex (the states containing the
 center of the new block) to the off-center complex (the other states). -/
 noncomputable def unblockedComplexStabilizeXIsoHomotopyCofiber :

@@ -9,81 +9,90 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Burau representation of the braid group
 
-The braid group `TauCeti.BraidGroup n` acts on the first homology of the infinite cyclic cover of
-the `n`-punctured disc relative to the fibre over a basepoint. This relative homology is free of
-rank `n` over the ring of Laurent polynomials, and a choice of basis gives the *unreduced Burau
-representation*. This file constructs it over an arbitrary commutative ring `R` and an arbitrary
-unit `t : Rˣ`, so the Laurent-polynomial case is the instance `R = ℤ[T;T⁻¹]`, `t = T`. The absolute
-first homology of the cover instead has rank `n - 1` and carries the reduced representation.
+The braid group {forward_lean}`TauCeti.BraidGroup n` acts on the first homology of the infinite
+cyclic cover of the $`n`-punctured disc relative to the fibre over a basepoint. This relative
+homology is free of rank $`n` over the ring of Laurent polynomials, and a choice of basis gives the
+*unreduced Burau representation*. This file constructs it over an arbitrary commutative ring $`R`
+and an arbitrary unit $`t : R^x`, so the Laurent-polynomial case is the instance
+$`R = \mathbb{Z}[T;T^{-1}]`, $`t = T`. The absolute first homology of the cover instead has rank
+$`n - 1` and carries the reduced representation.
 
-Concretely the elementary braid `σ i` is sent to the matrix that is the identity outside the two
-strands it crosses and is
-`!![1 - t, t; 1, 0]`
-on them. The whole file is organised around the observation that this matrix differs from the
-identity by a **rank-one** matrix,
-`burauMatrix t i = 1 - vecMulVec (burauCol t i) (burauRow R i)`,
-where `burauCol t i = t • e i - e (i + 1)` and `burauRow R i = e i - e (i + 1)`. Products of
-rank-one matrices are governed by a single scalar, `vecMulVec u v * vecMulVec u' v' =
-(v ⬝ᵥ u') • vecMulVec u v'`, so all four dot products between the rows and columns attached to two
-elementary braids are computed once, and both defining braid relations, the inverse matrix, and the
-determinant follow from them by pure module algebra. This is what keeps the verification of the
-relations short: the braid relation reduces to `U * U = (t + 1) • U`,
-`U * V * U = t • U` and their mirror images.
+Concretely the elementary braid $`\sigma i` is sent to the matrix that is the identity outside the
+two strands it crosses and is {forward_lean}`!![1 - t, t; 1, 0]` on them. The whole file is
+organised around the observation that this matrix differs from the identity by a *rank-one* matrix,
+$`\operatorname{burauMatrix}(t, i) = 1 - \operatorname{vecMulVec}(\operatorname{burauCol}(t, i), \operatorname{burauRow}(R, i))`,
+where $`\operatorname{burauCol}(t, i) = t \cdot e(i) - e(i + 1)` and
+$`\operatorname{burauRow}(R, i) = e(i) - e(i + 1)`. Products of rank-one matrices are governed by a
+single scalar,
+$`\operatorname{vecMulVec}(u, v) \cdot \operatorname{vecMulVec}(u', v') = (v \cdot u') \cdot \operatorname{vecMulVec}(u, v')`,
+so all four dot products between the rows and columns attached to two elementary braids are computed
+once, and both defining braid relations, the inverse matrix, and the determinant follow from them by
+pure module algebra. This is what keeps the verification of the relations short: the braid relation
+reduces to $`U \cdot U = (t + 1) \cdot U`, $`U \cdot V \cdot U = t \cdot U` and their mirror images.
 
-Two theorems keep the representation honest. `TauCeti.KnotTheory.det_burauMatrix` computes the
-determinant of an elementary Burau matrix as `-t`, so the representation is by genuinely invertible
-matrices and its determinant character is `(-t)` to the exponent sum;
-`TauCeti.KnotTheory.coe_burau_one_eq_permMatrix` identifies the specialisation at `t = 1` with the
-permutation representation `TauCeti.BraidGroup.permHom` of the strands, so the Burau representation
-is a one-parameter deformation of the permutation representation. Over a nontrivial ring no
-elementary Burau matrix is the identity (`TauCeti.KnotTheory.burauMatrix_ne_one`), so as soon as
-`2 ≤ n` — that is, as soon as there is an elementary braid at all — the representation is not
-trivial.
+Two theorems keep the representation honest. {forward}`TauCeti.KnotTheory.det_burauMatrix` computes
+the determinant of an elementary Burau matrix as $`-t`, so the representation is by genuinely
+invertible matrices and its determinant character is $`(-t)` to the exponent sum;
+{forward}`TauCeti.KnotTheory.coe_burau_one_eq_permMatrix` identifies the specialisation at $`t = 1`
+with the permutation representation {name}`TauCeti.BraidGroup.permHom` of the strands, so the Burau
+representation is a one-parameter deformation of the permutation representation. Over a nontrivial
+ring no elementary Burau matrix is the identity ({forward}`TauCeti.KnotTheory.burauMatrix_ne_one`),
+so as soon as $`2 \le n` — that is, as soon as there is an elementary braid at all — the
+representation is not trivial.
 
-Finally there are two dual invariant vectors, unconditionally in `n` and `R`: the all-ones column
-vector is fixed (`TauCeti.KnotTheory.burau_mulVec_one`), and the row vector
-`(1, t, …, t ^ (n - 1))` is fixed (`TauCeti.KnotTheory.vecMul_burau_geom`). The kernel of the
-latter covector is therefore an invariant submodule, and for `2 ≤ n` over a nontrivial ring it is
-a proper nonzero one, which is the reducibility that the *reduced* Burau representation — the
-restriction to that kernel — is carved out of. The restriction and an explicit basis of its kernel
-are constructed in `TauCeti.KnotTheory.Burau.Reduced.Basic`; its comparison with the Seifert-matrix
-Alexander polynomial of `TauCeti/KnotTheory/Alexander.lean` still needs the closure of a braid to
-a link.
+Finally there are two dual invariant vectors, unconditionally in $`n` and $`R`: the all-ones column
+vector is fixed ({forward}`TauCeti.KnotTheory.burau_mulVec_one`), and the row vector
+$`(1, t, \ldots, t^{n - 1})` is fixed ({forward}`TauCeti.KnotTheory.vecMul_burau_geom`). The kernel
+of the latter covector is therefore an invariant submodule, and for $`2 \le n` over a nontrivial
+ring it is a proper nonzero one, which is the reducibility that the _reduced_ Burau representation —
+the restriction to that kernel — is carved out of. The restriction and an explicit basis of its
+kernel are constructed in {module -checked}`TauCeti.KnotTheory.Burau.Reduced.Basic`; its comparison
+with the Seifert-matrix Alexander polynomial of {module -checked}`TauCeti.KnotTheory.Alexander`
+still needs the closure of a braid to a link.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.burauCol` and `TauCeti.KnotTheory.burauRow`: the column and row vector whose
-  outer product is the rank-one part of an elementary Burau matrix.
-* `TauCeti.KnotTheory.burauMatrix`: the unreduced Burau matrix of an elementary braid.
-* `TauCeti.KnotTheory.burauGL`: the same matrix as an element of the general linear group, with its
-  inverse `1 - t⁻¹ • vecMulVec (burauCol t i) (burauRow R i)` named.
-* `TauCeti.KnotTheory.burau`: the unreduced Burau representation `BraidGroup n →* GL (Fin n) R`.
+* {forward}`TauCeti.KnotTheory.burauCol` and {forward}`TauCeti.KnotTheory.burauRow`: the column and
+  row vector whose outer product is the rank-one part of an elementary Burau matrix.
+* {forward}`TauCeti.KnotTheory.burauMatrix`: the unreduced Burau matrix of an elementary braid.
+* {forward}`TauCeti.KnotTheory.burauGL`: the same matrix as an element of the general linear group,
+  with its inverse
+  $`1 - t^{-1} \cdot \operatorname{vecMulVec}(\operatorname{burauCol}(t, i), \operatorname{burauRow}(R, i))`
+  named.
+* {forward}`TauCeti.KnotTheory.burau`: the unreduced Burau representation a monoid homomorphism from
+  {name}`TauCeti.BraidGroup` on $`n` strands to $`\operatorname{GL}(\operatorname{Fin}(n), R)`.
 
 ## Main results
 
-* `TauCeti.KnotTheory.burauMatrix_mul_comm` and `TauCeti.KnotTheory.burauMatrix_braid`: the two
-  braid relations, verified for the elementary Burau matrices.
-* `TauCeti.KnotTheory.det_burauMatrix` and `TauCeti.KnotTheory.det_burau`: the determinant of an
-  elementary Burau matrix is `-t`, hence the determinant of the Burau matrix of a braid is `-t` to
-  its exponent sum.
-* `TauCeti.KnotTheory.burauMatrix_ne_one`: an elementary Burau matrix is never the identity.
-* `TauCeti.KnotTheory.coe_burau_one_eq_permMatrix`: at `t = 1` the Burau representation is the
-  permutation representation of the strands.
-* `TauCeti.KnotTheory.burau_mulVec_one` and `TauCeti.KnotTheory.vecMul_burau_geom`: the invariant
-  column vector `(1, …, 1)` and the invariant row vector `(1, t, …, t ^ (n - 1))`.
-* `TauCeti.KnotTheory.submatrix_burau_strandIncl` and
-  `TauCeti.KnotTheory.col_burau_strandIncl_last`: adding an uncrossed strand preserves the
+* {forward}`TauCeti.KnotTheory.burauMatrix_mul_comm` and
+  {forward}`TauCeti.KnotTheory.burauMatrix_braid`: the two braid relations, verified for the
+  elementary Burau matrices.
+* {forward}`TauCeti.KnotTheory.det_burauMatrix` and {forward}`TauCeti.KnotTheory.det_burau`: the
+  determinant of an elementary Burau matrix is $`-t`, hence the determinant of the Burau matrix of a
+  braid is $`-t` to its exponent sum.
+* {forward}`TauCeti.KnotTheory.burauMatrix_ne_one`: an elementary Burau matrix is never the
+  identity.
+* {forward}`TauCeti.KnotTheory.coe_burau_one_eq_permMatrix`: at $`t = 1` the Burau representation is
+  the permutation representation of the strands.
+* {forward}`TauCeti.KnotTheory.burau_mulVec_one` and
+  {forward}`TauCeti.KnotTheory.vecMul_burau_geom`: the invariant column vector $`(1, \ldots, 1)` and
+  the invariant row vector $`(1, t, \ldots, t^{n - 1})`.
+* {forward}`TauCeti.KnotTheory.submatrix_burau_strandIncl` and
+  {forward}`TauCeti.KnotTheory.col_burau_strandIncl_last`: adding an uncrossed strand preserves the
   old-strand block and fixes the new strand.
 
 ## References
 
-* W. Burau, *Über Zopfgruppen und gleichsinnig verdrillte Verkettungen*, Abh. Math. Sem. Univ.
+* W. Burau, _Über Zopfgruppen und gleichsinnig verdrillte Verkettungen_, Abh. Math. Sem. Univ.
   Hamburg 11 (1935), 179-186.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82, Princeton
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82, Princeton
   University Press (1974), Chapter 3 (the Burau matrices and the reduced Burau representation).
 -/
 
@@ -101,13 +110,13 @@ variable [Ring R]
 
 /-! ### The rank-one part of an elementary Burau matrix -/
 
-/-- The column vector `t • e i - e (i + 1)` indexed by the strands, where `i` and `i + 1` are the
-two strands crossed by the elementary braid `TauCeti.BraidGroup.sigma i`. -/
+/-- The column vector $`t \cdot e i - e (i + 1)` indexed by the strands, where {lean}`i` and
+$`i + 1` are the two strands crossed by the elementary braid {lean}`TauCeti.BraidGroup.sigma i`. -/
 def burauCol (t : R) (i : Fin (n - 1)) : Fin n → R :=
   Pi.single (BraidGroup.strand i) t - Pi.single (BraidGroup.strandSucc i) 1
 
-/-- The row vector `e i - e (i + 1)` indexed by the strands, where `i` and `i + 1` are the two
-strands crossed by the elementary braid `TauCeti.BraidGroup.sigma i`. -/
+/-- The row vector $`e(i) - e(i + 1)` indexed by the strands, where {lean}`i` and $`i + 1` are the
+two strands crossed by the elementary braid {lean}`TauCeti.BraidGroup.sigma i`. -/
 def burauRow (R : Type*) [Ring R] {n : ℕ} (i : Fin (n - 1)) : Fin n → R :=
   Pi.single (BraidGroup.strand i) 1 - Pi.single (BraidGroup.strandSucc i) 1
 
@@ -162,13 +171,13 @@ theorem dotProduct_burauCol (t : R) (i : Fin (n - 1)) (w : Fin n → R) :
     w ⬝ᵥ burauCol t i = w (BraidGroup.strand i) * t - w (BraidGroup.strandSucc i) := by
   simp [burauCol, dotProduct_sub, dotProduct_single]
 
-/-- The row and column vectors of one and the same elementary braid pair to `t + 1`. -/
+/-- The row and column vectors of one and the same elementary braid pair to $`t + 1`. -/
 theorem burauRow_dotProduct_burauCol_self (t : R) (i : Fin (n - 1)) :
     burauRow R i ⬝ᵥ burauCol t i = t + 1 := by
   rw [burauRow_dotProduct, burauCol_strand, burauCol_strandSucc, sub_neg_eq_add]
 
 /-- For two consecutive elementary braids the row of the first pairs with the column of the second
-to `-t`. -/
+to $`-t`. -/
 theorem burauRow_dotProduct_burauCol_of_succ (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 1 = j) :
     burauRow R i ⬝ᵥ burauCol t j = -t := by
@@ -180,7 +189,7 @@ theorem burauRow_dotProduct_burauCol_of_succ (t : R) {i j : Fin (n - 1)}
     ← BraidGroup.strand_eq_strandSucc_of_succ h, burauCol_strand, zero_sub]
 
 /-- For two consecutive elementary braids the row of the second pairs with the column of the first
-to `-1`. -/
+to $`-1`. -/
 theorem burauRow_dotProduct_burauCol_of_succ_rev (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 1 = j) :
     burauRow R j ⬝ᵥ burauCol t i = -1 := by
@@ -213,14 +222,14 @@ theorem burauRow_dotProduct_burauCol_of_not_adjacent (t : R) {i j : Fin (n - 1)}
 
 /-! ### The elementary Burau matrices -/
 
-/-- The unreduced Burau matrix of the elementary braid `TauCeti.BraidGroup.sigma i` at the
-parameter `t`: the identity outside the two strands crossed by `sigma i`, and `!![1 - t, t; 1, 0]`
-on them. -/
+/-- The unreduced Burau matrix of the elementary braid {lean}`TauCeti.BraidGroup.sigma i` at the
+parameter {lean}`t`: the identity outside the two strands crossed by $`\operatorname{sigma}(i)`, and
+{lean}`!![1 - t, t; 1, 0]` on them. -/
 def burauMatrix (t : R) (i : Fin (n - 1)) : Matrix (Fin n) (Fin n) R :=
   1 - vecMulVec (burauCol t i) (burauRow R i)
 
 /-- The defining formula for an elementary Burau matrix: it differs from the identity by the
-rank-one matrix `vecMulVec (burauCol t i) (burauRow R i)`. -/
+rank-one matrix {lean}`vecMulVec (burauCol t i) (burauRow R i)`. -/
 theorem burauMatrix_def (t : R) (i : Fin (n - 1)) :
     burauMatrix t i = 1 - vecMulVec (burauCol t i) (burauRow R i) := by
   rw [burauMatrix]
@@ -266,8 +275,8 @@ theorem burauMatrix_apply_of_ne (t : R) (i : Fin (n - 1)) {a : Fin n}
   simp [h, h']
 
 /-- An elementary Burau matrix is never the identity: the entry at which the two crossed strands
-meet is `1` rather than `0`. Since an `i : Fin (n - 1)` exists exactly when `2 ≤ n`, this says that
-the Burau representation is nontrivial for `2 ≤ n` over a nontrivial ring. -/
+meet is $`1` rather than $`0`. Since an {lean}`i : Fin (n - 1)` exists exactly when $`2 \le n`, this
+says that the Burau representation is nontrivial for $`2 \le n` over a nontrivial ring. -/
 theorem burauMatrix_ne_one [Nontrivial R] (t : R) (i : Fin (n - 1)) : burauMatrix t i ≠ 1 := by
   intro h
   have hentry := congrArg (fun M : Matrix (Fin n) (Fin n) R =>
@@ -276,7 +285,7 @@ theorem burauMatrix_ne_one [Nontrivial R] (t : R) (i : Fin (n - 1)) : burauMatri
     Matrix.one_apply_ne (BraidGroup.strand_ne_strandSucc i).symm] at hentry
   exact one_ne_zero hentry
 
-/-- At `t = 1` an elementary Burau matrix is the permutation matrix of the transposition of the two
+/-- At $`t = 1` an elementary Burau matrix is the permutation matrix of the transposition of the two
 crossed strands. -/
 theorem burauMatrix_one_eq_permMatrix (i : Fin (n - 1)) :
     burauMatrix (1 : R) i = (BraidGroup.transposition i).permMatrix R := by
@@ -322,12 +331,13 @@ theorem burauMatrix_mulVec_one (t : R) (i : Fin (n - 1)) :
   simp only [Pi.one_apply, sub_self]
   simp
 
-/-- The geometric row vector `(1, t, …, t ^ (n - 1))` annihilates every Burau column. -/
+/-- The geometric row vector $`(1, t, \ldots, t^{n - 1})` annihilates every Burau column. -/
 theorem geom_dotProduct_burauCol_eq_zero (t : R) (i : Fin (n - 1)) :
     (fun k : Fin n => t ^ (k : ℕ)) ⬝ᵥ burauCol t i = 0 := by
   rw [dotProduct_burauCol, BraidGroup.val_strand, BraidGroup.val_strandSucc, pow_succ, sub_self]
 
-/-- The geometric row vector `(1, t, …, t ^ (n - 1))` is fixed by every elementary Burau matrix. -/
+/-- The geometric row vector $`(1, t, \ldots, t^{n - 1})` is fixed by every elementary Burau matrix.
+-/
 @[simp]
 theorem vecMul_burauMatrix_geom (t : R) (i : Fin (n - 1)) :
     (fun k : Fin n => t ^ (k : ℕ)) ᵥ* burauMatrix t i = fun k : Fin n => t ^ (k : ℕ) := by
@@ -349,7 +359,7 @@ private theorem burauMatrix_mul_burauMatrix (t : R) (i j : Fin (n - 1)) :
     vecMulVec_smul]
   abel
 
-/-- **The distant commutation relation** for the elementary Burau matrices. -/
+/-- *The distant commutation relation* for the elementary Burau matrices. -/
 theorem burauMatrix_mul_comm (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i) :
     burauMatrix t i * burauMatrix t j = burauMatrix t j * burauMatrix t i := by
@@ -360,7 +370,7 @@ theorem burauMatrix_mul_comm (t : R) {i j : Fin (n - 1)}
   abel
 
 /-- The braid relation for two consecutive elementary Burau matrices, in the asymmetric form from
-which the symmetric statement `TauCeti.KnotTheory.burauMatrix_braid` follows. -/
+which the symmetric statement {forward}`TauCeti.KnotTheory.burauMatrix_braid` follows. -/
 private theorem burauMatrix_braid_of_succ (t : R) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j) :
     burauMatrix t i * burauMatrix t j * burauMatrix t i =
       burauMatrix t j * burauMatrix t i * burauMatrix t j := by
@@ -372,7 +382,7 @@ private theorem burauMatrix_braid_of_succ (t : R) {i j : Fin (n - 1)} (h : (i : 
     vecMulVec_smul, smul_mul_assoc, smul_smul, hii, hjj, hij, hji]
   module
 
-/-- **The braid relation** for the elementary Burau matrices. -/
+/-- *The braid relation* for the elementary Burau matrices. -/
 theorem burauMatrix_braid (t : R) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
     burauMatrix t i * burauMatrix t j * burauMatrix t i =
       burauMatrix t j * burauMatrix t i * burauMatrix t j := by
@@ -381,9 +391,9 @@ theorem burauMatrix_braid (t : R) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j ∨
   · exact (burauMatrix_braid_of_succ t h).symm
 
 /-- The inverse of an elementary Burau matrix is
-`1 - t⁻¹ • vecMulVec (burauCol t i) (burauRow R i)`. This is the witness that builds
-`TauCeti.KnotTheory.burauGL`; the public statement of the inverse is
-`TauCeti.KnotTheory.inv_burauMatrix`. -/
+$`1 - t^{-1} \cdot \operatorname{vecMulVec}(\operatorname{burauCol}(t, i), \operatorname{burauRow}(R, i))`.
+This is the witness that builds {forward}`TauCeti.KnotTheory.burauGL`; the public statement of the
+inverse is {forward}`TauCeti.KnotTheory.inv_burauMatrix`. -/
 private theorem burauMatrix_mul_inv (t : Rˣ) (i : Fin (n - 1)) :
     burauMatrix (t : R) i *
       (1 - ((t⁻¹ : Rˣ) : R) • vecMulVec (burauCol (t : R) i) (burauRow R i)) = 1 := by
@@ -397,13 +407,13 @@ private theorem burauMatrix_mul_inv (t : Rˣ) (i : Fin (n - 1)) :
   rw [smul_smul, hc, add_smul, one_smul]
   abel
 
-/-- The other side of `burauMatrix_mul_inv`. -/
+/-- The other side of {name}`burauMatrix_mul_inv`. -/
 private theorem burauMatrix_inv_mul (t : Rˣ) (i : Fin (n - 1)) :
     (1 - ((t⁻¹ : Rˣ) : R) • vecMulVec (burauCol (t : R) i) (burauRow R i)) *
       burauMatrix (t : R) i = 1 :=
   mul_eq_one_comm.mp (burauMatrix_mul_inv t i)
 
-/-- The determinant of an elementary Burau matrix is `-t`. -/
+/-- The determinant of an elementary Burau matrix is $`-t`. -/
 @[simp]
 theorem det_burauMatrix (t : R) (i : Fin (n - 1)) : (burauMatrix t i).det = -t := by
   rw [burauMatrix_def, sub_eq_add_neg, ← neg_vecMulVec, vecMulVec_eq Unit,
@@ -414,15 +424,16 @@ theorem det_burauMatrix (t : R) (i : Fin (n - 1)) : (burauMatrix t i).det = -t :
 /-! ### The Burau representation -/
 
 /-- An elementary Burau matrix as an element of the general linear group: its underlying matrix is
-`TauCeti.KnotTheory.burauMatrix t i`, with inverse
-`1 - t⁻¹ • vecMulVec (burauCol t i) (burauRow R i)`. -/
+{lean}`TauCeti.KnotTheory.burauMatrix (t : R) i`, with inverse
+$`1 - t^{-1} \cdot \operatorname{vecMulVec}(\operatorname{burauCol}(t, i), \operatorname{burauRow}(R, i))`.
+-/
 def burauGL (t : Rˣ) (i : Fin (n - 1)) : GL (Fin n) R where
   val := burauMatrix (t : R) i
   inv := 1 - ((t⁻¹ : Rˣ) : R) • vecMulVec (burauCol (t : R) i) (burauRow R i)
   val_inv := burauMatrix_mul_inv t i
   inv_val := burauMatrix_inv_mul t i
 
-/-- The matrix underlying `TauCeti.KnotTheory.burauGL`. -/
+/-- The matrix underlying {name}`TauCeti.KnotTheory.burauGL`. -/
 @[simp]
 theorem coe_burauGL (t : Rˣ) (i : Fin (n - 1)) :
     (burauGL t i : Matrix (Fin n) (Fin n) R) = burauMatrix (t : R) i :=
@@ -435,8 +446,9 @@ theorem inv_burauMatrix (t : Rˣ) (i : Fin (n - 1)) :
       1 - ((t⁻¹ : Rˣ) : R) • vecMulVec (burauCol (t : R) i) (burauRow R i) :=
   Matrix.inv_eq_right_inv (burauMatrix_mul_inv t i)
 
-/-- **The unreduced Burau representation** of the braid group on `n` strands at a unit `t`, sending
-the elementary braid `sigma i` to `TauCeti.KnotTheory.burauGL t i`. -/
+/-- *The unreduced Burau representation* of the braid group on {lean}`n` strands at a unit
+{lean}`t`, sending the elementary braid $`\operatorname{sigma}(i)` to
+the invertible elementary Burau matrix {name}`burauGL` gives at {lean}`t` and $`i`. -/
 def burau (n : ℕ) (t : Rˣ) : BraidGroup n →* GL (Fin n) R :=
   BraidGroup.lift (burauGL t) (fun h => Units.ext (burauMatrix_mul_comm _ h))
     (fun h => Units.ext (burauMatrix_braid _ h))
@@ -447,7 +459,7 @@ theorem burau_sigma (t : Rˣ) (i : Fin (n - 1)) :
     burau n t (BraidGroup.sigma i) = (burauGL t i : GL (Fin n) R) :=
   BraidGroup.lift_sigma _ _ _ i
 
-/-- The determinant of the Burau matrix of a braid is `-t` raised to its exponent sum. -/
+/-- The determinant of the Burau matrix of a braid is $`-t` raised to its exponent sum. -/
 theorem det_burau (t : Rˣ) (b : BraidGroup n) :
     Matrix.GeneralLinearGroup.det (burau n t b : GL (Fin n) R) =
       (-t) ^ Multiplicative.toAdd (ArtinGroup.exponentSum (CoxeterMatrix.A (n - 1)) b) := by
@@ -458,12 +470,12 @@ theorem det_burau (t : Rˣ) (b : BraidGroup n) :
     simp [det_burauMatrix]
   exact congrArg (fun f : BraidGroup n →* Rˣ => f b) key
 
-/-! ### The permutation representation as the specialisation at `t = 1` -/
+/-! ### The permutation representation as the specialisation at $`t = 1` -/
 
-/-- **The Burau representation at `t = 1` is the permutation representation of the strands.** Note
-that `TauCeti.BraidGroup.permHom` is a homomorphism while `Equiv.Perm.permMatrix` is an
-antihomomorphism, so the comparison is with `Matrix.permMatrixHom`, which inverts before taking the
-permutation matrix. -/
+/-- *The Burau representation at $`t = 1` is the permutation representation of the strands.* Note
+that {name}`TauCeti.BraidGroup.permHom` is a homomorphism while {name}`Equiv.Perm.permMatrix` is an
+antihomomorphism, so the comparison is with {name}`Matrix.permMatrixHom`, which inverts before
+taking the permutation matrix. -/
 theorem burau_one_eq_permMatrixHom_comp (n : ℕ) :
     (burau n (1 : Rˣ) : BraidGroup n →* GL (Fin n) R) =
       (Matrix.permMatrixHom (R := R)).toHomUnits.comp (BraidGroup.permHom n) := by
@@ -476,7 +488,7 @@ theorem burau_one_eq_permMatrixHom_comp (n : ℕ) :
     Units.val_one]
   simpa using burauMatrix_one_eq_permMatrix (R := R) i
 
-/-- At `t = 1` the Burau matrix of a braid is the permutation matrix of the underlying permutation
+/-- At $`t = 1` the Burau matrix of a braid is the permutation matrix of the underlying permutation
 of the strands. -/
 theorem coe_burau_one_eq_permMatrix (b : BraidGroup n) :
     (burau n (1 : Rˣ) b : Matrix (Fin n) (Fin n) R) =
@@ -509,7 +521,7 @@ theorem vecMul_burau_of_forall {t : Rˣ} {w : Fin n → R}
     rwa [hb] at hmul
 
 /-- A matrix intertwining every elementary Burau matrix with the corresponding value of a
-representation `ρ` intertwines the whole Burau representation with `ρ`. -/
+representation {lean}`ρ` intertwines the whole Burau representation with {lean}`ρ`. -/
 theorem burau_mul_of_forall {β : Type*} [Fintype β] [DecidableEq β] {t : Rˣ}
     {C : Matrix (Fin n) β R} {ρ : BraidGroup n →* GL β R}
     (h : ∀ i : Fin (n - 1),
@@ -548,17 +560,17 @@ theorem burau_mulVec_of_forall {t : Rˣ} {v : Fin n → R}
     rw [← Matrix.replicateCol_mulVec, h i, MonoidHom.one_apply, Units.val_one,
       Matrix.mul_one]) b, MonoidHom.one_apply, Units.val_one, Matrix.mul_one]
 
-/-- **The all-ones column vector is fixed by the Burau representation.** The line it spans is
-therefore an invariant submodule; for `2 ≤ n` over a nontrivial ring it is a proper nonzero one,
+/-- *The all-ones column vector is fixed by the Burau representation.* The line it spans is
+therefore an invariant submodule; for $`2 \le n` over a nontrivial ring it is a proper nonzero one,
 so the unreduced Burau representation is reducible. -/
 @[simp]
 theorem burau_mulVec_one (t : Rˣ) (b : BraidGroup n) :
     (burau n t b : Matrix (Fin n) (Fin n) R) *ᵥ (1 : Fin n → R) = 1 :=
   burau_mulVec_of_forall (fun i => burauMatrix_mulVec_one (t : R) i) b
 
-/-- **The geometric row vector `(1, t, …, t ^ (n - 1))` is fixed by the Burau representation.** Its
-kernel is therefore an invariant submodule — for `2 ≤ n` over a nontrivial ring a proper nonzero
-one — and it is what carries the reduced Burau representation. -/
+/-- *The geometric row vector $`(1, t, \ldots, t^{n - 1})` is fixed by the Burau representation.*
+Its kernel is therefore an invariant submodule — for $`2 \le n` over a nontrivial ring a proper
+nonzero one — and it is what carries the reduced Burau representation. -/
 @[simp]
 theorem vecMul_burau_geom (t : Rˣ) (b : BraidGroup n) :
     (fun k : Fin n => (t : R) ^ (k : ℕ)) ᵥ* (burau n t b : Matrix (Fin n) (Fin n) R) =
@@ -567,7 +579,7 @@ theorem vecMul_burau_geom (t : Rˣ) (b : BraidGroup n) :
 
 /-! ### The Burau matrix of a braid with an extra uncrossed strand -/
 
-/-- The new strand of `TauCeti.BraidGroup.strandIncl b` is fixed by the Burau matrix: the last
+/-- The new strand of {lean}`TauCeti.BraidGroup.strandIncl b` is fixed by the Burau matrix: the last
 column is the last standard basis vector. -/
 @[simp]
 theorem col_burau_strandIncl_last (t : Rˣ) (b : BraidGroup (n + 1)) :
@@ -593,7 +605,7 @@ theorem col_burau_strandIncl_last (t : Rˣ) (b : BraidGroup (n + 1)) :
         map_one, map_one, Units.val_one, Matrix.one_mulVec]
     rwa [hb] at hmul
 
-/-- **The Burau matrix of a braid with an uncrossed strand added.** Deleting the new strand's row
+/-- *The Burau matrix of a braid with an uncrossed strand added.* Deleting the new strand's row
 and column recovers the Burau matrix of the original braid. -/
 @[simp]
 theorem submatrix_burau_strandIncl (t : Rˣ) (b : BraidGroup (n + 1)) :

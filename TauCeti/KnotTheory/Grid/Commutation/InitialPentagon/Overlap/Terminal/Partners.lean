@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Terminal.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric characterization of initial-side terminal-overlap partners
 
@@ -22,11 +24,11 @@ in the commutation chain-map equation.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The inverse promotion follows the existing formal arguments in
-`InitialPentagon.Overlap.Mixed.RightLeft.Partners` and the recut geometry in
-`Differential.Square.Recut.Pairing`.
+the module InitialPentagon.Overlap.Mixed.RightLeft.Partners and the recut geometry in
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing`.
 -/
 
 public section

@@ -9,17 +9,19 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # X-avoidance of the rectangle in a common-initial-side commutation recut
 
 When a rectangle followed by a pentagon shares its initial side, recutting their union produces
-a pentagon followed by a rectangle. The new rectangle must avoid the X-markings in the *commuted*
+a pentagon followed by a rectangle. The new rectangle must avoid the X-markings in the _commuted_
 grid. In one cyclic column order it covers neither commuted column; in the other it covers the
 terminal subinterval of the original rectangle, and the column swap replaces a covered column
 by the excluded one. The latter case uses the X-avoidance transfer for subintervals.
 
 The recut is the common-initial-side part of the pentagon chain-map argument in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section

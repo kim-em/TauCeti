@@ -15,61 +15,68 @@ public import TauCeti.KnotTheory.Grid.Stabilization.NorthEast.SimplyBlocked
 public import TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Bigraded
 
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariance of the bigraded simply blocked grid homology `G-hat` under grid moves
+# Invariance of the bigraded simply blocked grid homology $`\widehat{GH}` under grid moves
 
-The simply blocked grid homology `G-hat` of a knot grid `G`, blocking the `O`-marking of column `i`,
-is the homology of the specialization of the unblocked complex at `V_i = 0`. Viewed as a module
-over the coefficient ring `R` (restricting scalars along the constant polynomials), it carries the
-internal `(O-Maslov, Alexander)` bigrading `OddComponentGridDiagram.bigradedHatHomologyGrading`.
-Two knot grids, with chosen blocked columns, have isomorphic `G-hat` as bigraded `R`-modules
-(`GridDiagram.IsKnot.BigradedSimplyBlockedHomologyIsomorphic`) when some `R`-linear equivalence
-between the two homologies maps each bigraded piece into the piece of the same bidegree. This
-relation is reflexive, symmetric and transitive.
+The simply blocked grid homology $`\widehat{GH}` of a knot grid $`G`, blocking the $`O`-marking of
+column $`i`, is the homology of the specialization of the unblocked complex at $`V_i = 0`. Viewed as
+a module over the coefficient ring $`R` (restricting scalars along the constant polynomials), it
+carries the internal $`(O\text{-Maslov}, \text{Alexander})` bigrading
+{name (full := TauCeti.OddComponentGridDiagram.bigradedHatHomologyGrading)}`OddComponentGridDiagram.bigradedHatHomologyGrading`.
+Two knot grids, with chosen blocked columns, have isomorphic $`\widehat{GH}` as bigraded
+$`R`-modules
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedSimplyBlockedHomologyIsomorphic)}`GridDiagram.IsKnot.BigradedSimplyBlockedHomologyIsomorphic`)
+when some $`R`-linear equivalence between the two homologies maps each bigraded piece into the piece
+of the same bidegree. This relation is reflexive, symmetric and transitive.
 
 On a single knot grid the blocked column does not matter
-(`GridDiagram.IsKnot.simplyBlockedHomologyColumnChangeEquiv`), so the relation for one choice of
-blocked columns gives it for every choice
-(`GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_congr_blocked`). The cyclic
-permutations, the column commutations (through the pentagon map), the diagonal reflection and the
-south-west and north-east corner `X`-stabilizations have specified comparison equivalences on
-`G-hat` that preserve the bigrading. Row commutations reduce to column commutations through the
-diagonal reflection, and every stabilization reduces to the two corner `X`-stabilizations up to
-cyclic permutations and commutations (`GridDiagram.IsStabilization.exists_commutationMovesTo`).
-Hence knot grids connected by grid moves have isomorphic `G-hat` as bigraded `R`-modules, for every
-choice of the blocked columns and every commutative ring `R` of characteristic two
-(`GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo`). Over a field this
-makes the bigraded Poincaré series and the Alexander-graded Euler characteristic of `G-hat`
-grid-move invariants.
+({name (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyColumnChangeEquiv)}`GridDiagram.IsKnot.simplyBlockedHomologyColumnChangeEquiv`),
+so the relation for one choice of blocked columns gives it for every choice
+({forward (full := TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_congr_blocked)}`GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_congr_blocked`).
+The cyclic permutations, the column commutations (through the pentagon map), the diagonal reflection
+and the south-west and north-east corner $`X`-stabilizations have specified comparison equivalences
+on $`\widehat{GH}` that preserve the bigrading. Row commutations reduce to column commutations
+through the diagonal reflection, and every stabilization reduces to the two corner
+$`X`-stabilizations up to cyclic permutations and commutations
+({name (full := TauCeti.GridDiagram.IsStabilization.exists_commutationMovesTo)}`GridDiagram.IsStabilization.exists_commutationMovesTo`).
+Hence knot grids connected by grid moves have isomorphic $`\widehat{GH}` as bigraded $`R`-modules,
+for every choice of the blocked columns and every commutative ring $`R` of characteristic two
+({forward (full := TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo)}`GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo`).
+Over a field this makes the bigraded Poincaré series and the Alexander-graded Euler characteristic
+of $`\widehat{GH}` grid-move invariants.
 
 The statement concerns the isomorphism class of the bigraded module: the maps attached to
 different move sequences are not compared.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsKnot.BigradedSimplyBlockedHomologyIsomorphic`: `G-hat` of two knot grids,
-  with chosen blocked columns, are isomorphic as `(O-Maslov, Alexander)`-bigraded modules over the
-  coefficient ring.
+* {forward}`TauCeti.GridDiagram.IsKnot.BigradedSimplyBlockedHomologyIsomorphic`: $`\widehat{GH}` of
+  two knot grids, with chosen blocked columns, are isomorphic as
+  $`(O\text{-Maslov}, \text{Alexander})`-bigraded modules over the coefficient ring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_isMove`: each elementary
-  grid move, including a destabilization, preserves the bigraded `G-hat`.
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo`: **invariance of
-  the bigraded `G-hat`**, knot grids connected by grid moves have isomorphic `G-hat` as bigraded
-  modules, for any choice of the blocked `O`-markings.
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_eq_of_movesTo`: over a
-  field of characteristic two, the bigraded Poincaré series of `G-hat` is a grid-move invariant.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_isMove`: each
+  elementary grid move, including a destabilization, preserves the bigraded $`\widehat{GH}`.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo`:
+  *invariance of the bigraded $`\widehat{GH}`*, knot grids connected by grid moves have isomorphic
+  $`\widehat{GH}` as bigraded modules, for any choice of the blocked $`O`-markings.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_eq_of_movesTo`:
+  over a field of characteristic two, the bigraded Poincaré series of $`\widehat{GH}` is a grid-move
+  invariant.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Theorem 5.3.1 (invariance of the
-bigraded `G-hat` of a knot) with Corollary 4.6.17 (independence of the blocked marking), and the
-commutation and stabilization comparisons of Sections 5.1 and 5.2;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Theorem 5.3.1 (invariance of the
+bigraded $`\widehat{GH}` of a knot) with Corollary 4.6.17 (independence of the blocked marking), and
+the commutation and stabilization comparisons of Sections 5.1 and 5.2;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3
 (arXiv:math/0610559). The unblocked counterpart is
-`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`.
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance")}`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_movesTo`.
 -/
 
 public section
@@ -86,11 +93,11 @@ variable {n m l : ℕ} {G : GridDiagram n} {G' : GridDiagram m} {G'' : GridDiagr
   (hG : G.IsKnot) (i : Fin n) (hG' : G'.IsKnot) (i' : Fin m) (hG'' : G''.IsKnot) (i'' : Fin l)
   (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The simply blocked grid homologies `G-hat` of two knot grids, blocking the columns `i` and `i'`,
-are **isomorphic as bigraded `R`-modules**: some `R`-linear equivalence between them maps each
-`(O-Maslov, Alexander)` piece into the piece of the same bidegree. The two grids may have
-different sizes, and the coefficient action is restriction of the polynomial action along the
-constant polynomials. -/
+/-- The simply blocked grid homologies $`\widehat{GH}` of two knot grids, blocking the columns
+{lean}`i` and {lean}`i'`, are *isomorphic as bigraded {lean}`R`-modules*: some {lean}`R`-linear
+equivalence between them maps each $`(O\text{-Maslov}, \text{Alexander})` piece into the piece of
+the same bidegree. The two grids may have different sizes, and the coefficient action is restriction
+of the polynomial action along the constant polynomials. -/
 def BigradedSimplyBlockedHomologyIsomorphic : Prop :=
   ∃ e : (ModuleCat.restrictScalars
         (MvPolynomial.C : R →+* MvPolynomial {c : Fin n // c ≠ i} R)).obj
@@ -102,14 +109,14 @@ def BigradedSimplyBlockedHomologyIsomorphic : Prop :=
       (hG.toOddComponentGridDiagram.bigradedHatHomologyGrading R i).piece
       (hG'.toOddComponentGridDiagram.bigradedHatHomologyGrading R i').piece 0
 
-/-- Every knot grid has `G-hat` isomorphic to itself as a bigraded module. -/
+/-- Every knot grid has $`\widehat{GH}` isomorphic to itself as a bigraded module. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.refl :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG i R :=
   ⟨LinearEquiv.refl _ _, LinearMap.isHomogeneous_id _⟩
 
 variable {hG i hG' i' hG'' i'' R}
 
-/-- Unfold `BigradedSimplyBlockedHomologyIsomorphic` to the existence of a bigraded
+/-- Unfold {name}`BigradedSimplyBlockedHomologyIsomorphic` to the existence of a bigraded
 equivalence. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_def :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R ↔
@@ -124,15 +131,15 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_def :
           (hG'.toOddComponentGridDiagram.bigradedHatHomologyGrading R i').piece 0 :=
   Iff.rfl
 
-/-- Isomorphism of bigraded `G-hat` is symmetric: since both bigradings are internal direct sum
-decompositions, the inverse of a bigraded equivalence is bigraded. -/
+/-- Isomorphism of bigraded $`\widehat{GH}` is symmetric: since both bigradings are internal direct
+sum decompositions, the inverse of a bigraded equivalence is bigraded. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.symm
     (h : hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R) :
     hG'.BigradedSimplyBlockedHomologyIsomorphic i' hG i R := by
   obtain ⟨e, he⟩ := h
   exact ⟨e.symm, he.linearEquiv_symm⟩
 
-/-- Isomorphism of bigraded `G-hat` is transitive: bigraded equivalences compose. -/
+/-- Isomorphism of bigraded $`\widehat{GH}` is transitive: bigraded equivalences compose. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.trans
     (h : hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R)
     (h' : hG'.BigradedSimplyBlockedHomologyIsomorphic i' hG'' i'' R) :
@@ -141,16 +148,17 @@ theorem BigradedSimplyBlockedHomologyIsomorphic.trans
   obtain ⟨e', he'⟩ := h'
   exact ⟨e.trans e', by simpa only [LinearEquiv.coe_trans, add_zero] using he'.comp he⟩
 
-/-- Isomorphism of bigraded `G-hat` holds in one direction exactly when it holds in the other. -/
+/-- Isomorphism of bigraded $`\widehat{GH}` holds in one direction exactly when it holds in the
+other. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_comm :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R ↔
       hG'.BigradedSimplyBlockedHomologyIsomorphic i' hG i R :=
   ⟨.symm, .symm⟩
 
 /-- A bijection between the simply blocked homologies of two knot grids makes them isomorphic as
-bigraded modules if it maps each `(O-Maslov, Alexander)` piece into the piece of the same
-bidegree and is semilinear along a ring homomorphism `σ` of the surviving polynomial rings that
-fixes the constants, such as a renaming of the surviving variables. -/
+bigraded modules if it maps each $`(O\text{-Maslov}, \text{Alexander})` piece into the piece of the
+same bidegree and is semilinear along a ring homomorphism {lean}`σ` of the surviving polynomial
+rings that fixes the constants, such as a renaming of the surviving variables. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.of_semilinearMap
     {σ : MvPolynomial {c : Fin n // c ≠ i} R →+* MvPolynomial {c : Fin m // c ≠ i'} R}
     (hσ : ∀ r, σ (MvPolynomial.C r) = MvPolynomial.C r)
@@ -174,15 +182,15 @@ section Moves
 
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- **`G-hat` does not depend on the blocked column.** For a knot grid, the simply blocked
+/-- *$`\widehat{GH}` does not depend on the blocked column.* For a knot grid, the simply blocked
 homologies blocking any two columns are isomorphic as bigraded modules. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_columnChange (i j : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG j R :=
   ⟨hG.simplyBlockedHomologyColumnChangeEquiv R i j,
     hG.isHomogeneous_simplyBlockedHomologyColumnChangeEquiv R i j⟩
 
-/-- The relation between the bigraded `G-hat` of two knot grids does not depend on the blocked
-columns. -/
+/-- The relation between the bigraded $`\widehat{GH}` of two knot grids does not depend on the
+blocked columns. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_congr_blocked {m : ℕ} {G' : GridDiagram m}
     {hG' : G'.IsKnot} (i j : Fin n) (i' j' : Fin m) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R ↔
@@ -192,8 +200,8 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_congr_blocked {m : ℕ} {G' : Gr
     fun h ↦ (hG.bigradedSimplyBlockedHomologyIsomorphic_columnChange R i j).trans
       (h.trans (hG'.bigradedSimplyBlockedHomologyIsomorphic_columnChange R j' i'))⟩
 
-/-- **Cyclic permutation of the rows preserves the bigraded `G-hat`** of a knot grid, keeping the
-blocked column. -/
+/-- *Cyclic permutation of the rows preserves the bigraded $`\widehat{GH}`* of a knot grid, keeping
+the blocked column. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_relabelRows_finRotate (i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i
       ((G.isKnot_relabelRows (finRotate n)).mpr hG) i R :=
@@ -203,8 +211,8 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_relabelRows_finRotate (i : Fin n
       (hG.simplyBlockedHomologyRelabelRowsFinRotateEquiv_mem_bigradedHatHomologyPiece_iff R i).mpr
         hy
 
-/-- **Cyclic permutation of the columns preserves the bigraded `G-hat`** of a knot grid, moving the
-blocked column `i` to `finRotate n i`. -/
+/-- *Cyclic permutation of the columns preserves the bigraded $`\widehat{GH}`* of a knot grid,
+moving the blocked column {lean}`i` to {lean}`finRotate n i`. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_relabelColumns_finRotate (i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i
       ((G.isKnot_relabelColumns (finRotate n)).mpr hG) (finRotate n i) R :=
@@ -214,9 +222,9 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_relabelColumns_finRotate (i : Fi
       (hG.simplyBlockedHomologyRelabelColumnsFinRotateEquiv_mem_bigradedHatHomologyPiece_iff R
         i).mpr hy
 
-/-- **Diagonal reflection preserves the bigraded `G-hat`** of a knot grid, moving the blocked column
-`i` to `G.O i`. The reflection is not a grid move; it reduces row commutations to column
-commutations. -/
+/-- *Diagonal reflection preserves the bigraded $`\widehat{GH}`* of a knot grid, moving the blocked
+column {lean}`i` to {lean}`G.O i`. The reflection is not a grid move; it reduces row commutations to
+column commutations. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_transpose (i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i (G.isKnot_transpose.mpr hG) (G.O i) R :=
   .of_semilinearMap (simplyBlockedRenameEquiv R G.O.toPerm i).commutes
@@ -224,9 +232,9 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_transpose (i : Fin n) :
     (hG.simplyBlockedHomologyTransposeEquiv R i).bijective fun _ _ hy ↦
       (hG.simplyBlockedHomologyTransposeEquiv_mem_bigradedHatHomologyPiece_iff R i).mpr hy
 
-/-- **The bigraded `G-hat` is invariant under column commutation.** The commuted diagram of a knot
-grid along validated column-commutation data, with the blocked column transported by the column
-transposition, has `G-hat` isomorphic to that of the original as a bigraded module. -/
+/-- *The bigraded $`\widehat{GH}` is invariant under column commutation.* The commuted diagram of a
+knot grid along validated column-commutation data, with the blocked column transported by the column
+transposition, has $`\widehat{GH}` isomorphic to that of the original as a bigraded module. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_swapColumns (C : ColumnCommutationData G)
     (i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i (C.isColumnCommutation.isKnot_iff.mpr hG)
@@ -234,10 +242,10 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_swapColumns (C : ColumnCommutati
   ⟨hG.simplyBlockedHomologyCommutationCoefficientEquiv R C i,
     hG.isHomogeneous_simplyBlockedHomologyCommutationCoefficientEquiv R C i⟩
 
-/-- **The bigraded `G-hat` is invariant under the south-west corner `X`-stabilization**, the
-stabilization of a knot grid splitting the `X`-marking of column `s` with its new `O`-marking in
-the south-west corner of the new block; the blocked column `i` is transported to
-`s.castSucc.succAbove i`. -/
+/-- *The bigraded $`\widehat{GH}` is invariant under the south-west corner {name}`X`-stabilization*,
+the stabilization of a knot grid splitting the {name}`X`-marking of column {lean}`s` with its new
+{name}`O`-marking in the south-west corner of the new block; the blocked column {lean}`i` is
+transported to {lean}`s.castSucc.succAbove i`. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_stabilizeX (s i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i
       ((G.isKnot_stabilizeX s.castSucc (G.X s).castSucc s).mpr hG) (s.castSucc.succAbove i) R :=
@@ -245,9 +253,9 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_stabilizeX (s i : Fin n) :
     hG.toOddComponentGridDiagram.isHomogeneous_oneVariableSpecializationStabilizeXHomologyEquiv
       s i R⟩
 
-/-- **The bigraded `G-hat` is invariant under the north-east corner `X`-stabilization**, whose new
-`O`-marking is the north-east corner of the new block; the blocked column `i` is transported to
-`s.succ.succAbove i`. -/
+/-- *The bigraded $`\widehat{GH}` is invariant under the north-east corner {name}`X`-stabilization*,
+whose new {name}`O`-marking is the north-east corner of the new block; the blocked column {lean}`i`
+is transported to {lean}`s.succ.succAbove i`. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_stabilizeX_succ (s i : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i
       ((G.isKnot_stabilizeX s.succ (G.X s).succ s).mpr hG) (s.succ.succAbove i) R :=
@@ -255,8 +263,8 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_stabilizeX_succ (s i : Fin n) :
     hG.toOddComponentGridDiagram.isHomogeneous_oneVariableSpecializationStabilizeXSuccHomologyEquiv
       s i R⟩
 
-/-- **The bigraded `G-hat` is invariant under elementary column commutations**, for any choice of
-the blocked columns. -/
+/-- *The bigraded $`\widehat{GH}` is invariant under elementary column commutations*, for any choice
+of the blocked columns. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_isColumnCommutation {G' : GridDiagram n}
     (hG' : G'.IsKnot) (h : IsColumnCommutation G G') (i i' : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R := by
@@ -264,7 +272,7 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_of_isColumnCommutation {G' : Gri
   exact (hG.bigradedSimplyBlockedHomologyIsomorphic_congr_blocked R _ i _ i').mp
     (hG.bigradedSimplyBlockedHomologyIsomorphic_swapColumns R C i)
 
-/-- **The bigraded `G-hat` is invariant under elementary commutations**, for any choice of the
+/-- *The bigraded $`\widehat{GH}` is invariant under elementary commutations*, for any choice of the
 blocked columns. A row commutation is a column commutation of the diagonal reflections. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_isCommutation {G' : GridDiagram n}
     (hG' : G'.IsKnot) (h : IsCommutation G G') (i i' : Fin n) :
@@ -285,8 +293,8 @@ section MovesTo
 variable {n m : ℕ} {G : GridDiagram n} {G' : GridDiagram m}
     (hG : G.IsKnot) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- Cyclic permutations and commutations preserve the bigraded `G-hat` along every size-preserving
-sequence, for any choice of the blocked columns. -/
+/-- Cyclic permutations and commutations preserve the bigraded $`\widehat{GH}` along every
+size-preserving sequence, for any choice of the blocked columns. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_commutationMovesTo {H : GridDiagram n}
     (hH : H.IsKnot) (h : G.CommutationMovesTo H) (i i' : Fin n) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hH i' R := by
@@ -305,7 +313,7 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_of_commutationMovesTo {H : GridD
         (ih' (h.movesTo.isKnot_iff.mpr hA) hB j)) hG hH i
 
 /-- Every elementary stabilization, of either marking and in any corner, preserves the bigraded
-`G-hat`, for any choice of the blocked columns. -/
+$`\widehat{GH}`, for any choice of the blocked columns. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_isStabilization {H : GridDiagram (n + 1)}
     (hH : H.IsKnot) (h : G.IsStabilization H) (i : Fin n) (i' : Fin (n + 1)) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hH i' R := by
@@ -315,8 +323,8 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_of_isStabilization {H : GridDiag
   · exact (hG.bigradedSimplyBlockedHomologyIsomorphic_stabilizeX_succ R s i).trans
       (bigradedSimplyBlockedHomologyIsomorphic_of_commutationMovesTo _ R hH hs.symm _ i')
 
-/-- Each elementary grid move, including a destabilization, preserves `G-hat` as a bigraded module,
-for any choice of the blocked columns. -/
+/-- Each elementary grid move, including a destabilization, preserves $`\widehat{GH}` as a bigraded
+module, for any choice of the blocked columns. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_isMove (hG' : G'.IsKnot)
     (h : IsMove ⟨n, G⟩ ⟨m, G'⟩) (i : Fin n) (i' : Fin m) :
     hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R := by
@@ -340,9 +348,10 @@ theorem bigradedSimplyBlockedHomologyIsomorphic_of_isMove (hG' : G'.IsKnot)
     exact (hG'.bigradedSimplyBlockedHomologyIsomorphic_of_isStabilization R hG
       ((isDestabilization_iff_isStabilization _ _).mp h) i' i).symm
 
-/-- **Invariance of the bigraded `G-hat` under grid moves.** Knot grid diagrams connected by
+/-- *Invariance of the bigraded $`\widehat{GH}` under grid moves.* Knot grid diagrams connected by
 arbitrary grid moves have isomorphic simply blocked grid homologies as
-`(O-Maslov, Alexander)`-bigraded `R`-modules, for any choice of the blocked `O`-markings. -/
+$`(O\text{-Maslov}, \text{Alexander})`-bigraded {lean}`R`-modules, for any choice of the blocked
+{name}`O`-markings. -/
 theorem bigradedSimplyBlockedHomologyIsomorphic_of_movesTo (hG' : G'.IsKnot) (h : G.MovesTo G')
     (i : Fin n) (i' : Fin m) : hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' R := by
   exact h.induction_on
@@ -366,7 +375,7 @@ section Field
 variable {n m : ℕ} {G : GridDiagram n} {G' : GridDiagram m} {hG : G.IsKnot} {hG' : G'.IsKnot}
   {i : Fin n} {i' : Fin m} {K : Type*} [Field K] [CharP K 2]
 
-/-- Knot grids with isomorphic bigraded `G-hat` have the same bigraded Poincaré series. -/
+/-- Knot grids with isomorphic bigraded $`\widehat{GH}` have the same bigraded Poincaré series. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.bigradedSimplyBlockedHomologyPoincareSeries_eq
     (h : hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' K) :
     hG.bigradedSimplyBlockedHomologyPoincareSeries K i =
@@ -377,7 +386,7 @@ theorem BigradedSimplyBlockedHomologyIsomorphic.bigradedSimplyBlockedHomologyPoi
   exact (hG.toOddComponentGridDiagram.bigradedHatHomologyPieceEquiv K i
     hG'.toOddComponentGridDiagram i' e he g).finrank_eq
 
-/-- Knot grids with isomorphic bigraded `G-hat` have the same Alexander-graded Euler
+/-- Knot grids with isomorphic bigraded $`\widehat{GH}` have the same Alexander-graded Euler
 characteristic. -/
 theorem BigradedSimplyBlockedHomologyIsomorphic.gradedSimplyBlockedHomologyEulerChar_eq
     (h : hG.BigradedSimplyBlockedHomologyIsomorphic i hG' i' K) :
@@ -388,18 +397,18 @@ theorem BigradedSimplyBlockedHomologyIsomorphic.gradedSimplyBlockedHomologyEuler
 
 variable (hG i i' K)
 
-/-- **The bigraded Poincaré series of `G-hat` is a grid-move invariant**: over a field of
+/-- *The bigraded Poincaré series of $`\widehat{GH}` is a grid-move invariant*: over a field of
 characteristic two, knot grids connected by grid moves have the same bigraded Poincaré series of
-`G-hat`, for any choice of the blocked columns. -/
+$`\widehat{GH}`, for any choice of the blocked columns. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_eq_of_movesTo (h : G.MovesTo G') :
     hG.bigradedSimplyBlockedHomologyPoincareSeries K i =
       (h.isKnot_iff.mpr hG).bigradedSimplyBlockedHomologyPoincareSeries K i' :=
   (hG.bigradedSimplyBlockedHomologyIsomorphic_of_movesTo K _ h i
     i').bigradedSimplyBlockedHomologyPoincareSeries_eq
 
-/-- **The Alexander-graded Euler characteristic of `G-hat` is a grid-move invariant**: over a field
-of characteristic two, knot grids connected by grid moves have the same graded Euler
-characteristic of `G-hat`, for any choice of the blocked columns. -/
+/-- *The Alexander-graded Euler characteristic of $`\widehat{GH}` is a grid-move invariant*: over a
+field of characteristic two, knot grids connected by grid moves have the same graded Euler
+characteristic of $`\widehat{GH}`, for any choice of the blocked columns. -/
 theorem gradedSimplyBlockedHomologyEulerChar_eq_of_movesTo (h : G.MovesTo G') :
     hG.gradedSimplyBlockedHomologyEulerChar K i =
       (h.isKnot_iff.mpr hG).gradedSimplyBlockedHomologyEulerChar K i' :=

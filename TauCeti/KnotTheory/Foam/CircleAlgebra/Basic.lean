@@ -9,22 +9,28 @@ public import TauCeti.Algebra.Polynomial.Chern
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant circle-algebra presentation
 
-For a commutative ring `R`, the coefficient ring is `R[e₁, …, e_N]`. The algebra of an
-`a`-labelled circle, for `a ≤ N`, has two families of elementary generators `c₁, …, c_a` and
-`b₁, …, b_(N-a)`, with the relations `c(t)b(t) = e(t)`, where all three constant
-coefficients are one. These are algebraic presentations; no foam evaluation or geometric
-cohomology is used here.
+For a commutative ring $`R`, the coefficient ring is $`R[e_1, \ldots, e_N]`. The algebra of an
+$`a`-labelled circle, for $`a \le N`, has two families of elementary generators $`c_1, \ldots, c_a`
+and $`b_1, \ldots, b_{N-a}`, with the relations $`c(t)b(t) = e(t)`, where all three constant
+coefficients are one. These are algebraic presentations; no foam evaluation or geometric cohomology
+is used here.
 
-For `a ≤ N`, `CircleAlgebra.homEquiv` characterizes maps from the presentation by
-factorizations of the coefficient polynomial. `CircleAlgebra.polynomialEquiv` eliminates the
-parameters `e_i`: as an `R`-algebra, the quotient is a polynomial ring in the `c_i` and `b_j`.
-The action of the equivariant coefficient ring is retained explicitly by the convolution formula
-`CircleAlgebra.polynomialEquiv_e`. Thus this equivalence does not assert freeness over the
-equivariant coefficient ring; that requires a separate rectangular Schur-basis theorem.
+For $`a \le N`, {forward (full := TauCeti.CircleAlgebra.homEquiv)}`CircleAlgebra.homEquiv`
+characterizes maps from the presentation by factorizations of the coefficient polynomial.
+{forward (full := TauCeti.CircleAlgebra.polynomialEquiv)}`CircleAlgebra.polynomialEquiv` eliminates
+the parameters $`e_i`: as an $`R`-algebra, the quotient is a polynomial ring in the $`c_i` and
+$`b_j`. The action of the equivariant coefficient ring is retained explicitly by the convolution
+formula
+{forward (full := TauCeti.CircleAlgebra.polynomialEquiv_e)}`CircleAlgebra.polynomialEquiv_e`. Thus
+this equivalence does not assert freeness over the equivariant coefficient ring; that requires a
+separate rectangular Schur-basis theorem.
 
 The elementary-generator presentation is the algebraic presentation of equivariant
 Grassmannian cohomology, used for circle state spaces in H. Wu, *Equivariant colored
@@ -39,12 +45,12 @@ open MvPolynomial
 
 namespace TauCeti
 
-/-- The ambient polynomial ring in the two elementary-generator families `c_i` and `b_j`
-over `R[e₁, …, e_N]`, before imposing the circle relations. -/
+/-- The ambient polynomial ring in the two elementary-generator families $`c_i` and $`b_j`
+over $`R[e_1, \ldots, e_N]`, before imposing the circle relations. -/
 abbrev CirclePolynomial (R : Type*) [CommSemiring R] (N a : ℕ) :=
   MvPolynomial (Fin a ⊕ Fin (N - a)) (MvPolynomial (Fin N) R)
 
-/-- The coefficient of degree `r+1` in `c(t)b(t) - e(t)`. -/
+/-- The coefficient of degree $`r+1` in $`c(t)b(t) - e(t)`. -/
 def circleRelation (R : Type*) [CommRing R] (N a : ℕ) (r : Fin N) : CirclePolynomial R N a :=
   (chernPolynomial (fun i : Fin a ↦ X (Sum.inl i)) *
     chernPolynomial (fun j : Fin (N - a) ↦ X (Sum.inr j))).coeff (r.val + 1) - C (X r)
@@ -56,7 +62,7 @@ theorem circleRelation_def (R : Type*) [CommRing R] (N a : ℕ) (r : Fin N) :
         chernPolynomial (fun j : Fin (N - a) ↦ X (Sum.inr j))).coeff (r.val + 1) - C (X r) :=
   (rfl)
 
-/-- The defining ideal of the equivariant circle algebra, generated in degrees one to `N`. -/
+/-- The defining ideal of the equivariant circle algebra, generated in degrees one to {lean}`N`. -/
 def circleIdeal (R : Type*) [CommRing R] (N a : ℕ) : Ideal (CirclePolynomial R N a) :=
   Ideal.span (Set.range (circleRelation R N a))
 
@@ -70,8 +76,8 @@ theorem circleIdeal_le_iff {R : Type*} [CommRing R] {N a : ℕ}
     circleIdeal R N a ≤ I ↔ ∀ r, circleRelation R N a r ∈ I := by
   simp only [circleIdeal, Ideal.span_le, Set.range_subset_iff, SetLike.mem_coe]
 
-/-- The elementary-generator presentation of the equivariant `a`-labelled circle algebra.
-The coefficient ring is `MvPolynomial (Fin N) R`; the intended range is `a ≤ N`. -/
+/-- The elementary-generator presentation of the equivariant {lean}`a`-labelled circle algebra.
+The coefficient ring is {lean}`MvPolynomial (Fin N) R`; the intended range is $`a \le N`. -/
 abbrev CircleAlgebra (R : Type*) [CommRing R] (N a : ℕ) :=
   CirclePolynomial R N a ⧸ circleIdeal R N a
 
@@ -93,13 +99,13 @@ def parameterMap (R : Type*) [CommSemiring R] (N a : ℕ) :
 
 variable {R : Type*} [CommRing R] {N a : ℕ}
 
-/-- The class `c_(i+1)` of the first elementary-generator family. -/
+/-- The class $`c_{i+1}` of the first elementary-generator family. -/
 def c (i : Fin a) : CircleAlgebra R N a := Ideal.Quotient.mk _ (X (Sum.inl i))
 
-/-- The class `b_(j+1)` of the complementary elementary-generator family. -/
+/-- The class $`b_{j+1}` of the complementary elementary-generator family. -/
 def b (j : Fin (N - a)) : CircleAlgebra R N a := Ideal.Quotient.mk _ (X (Sum.inr j))
 
-/-- The equivariant parameter `e_(r+1)` acting on the circle algebra. -/
+/-- The equivariant parameter $`e_{r+1}` acting on the circle algebra. -/
 def e (r : Fin N) : CircleAlgebra R N a :=
   algebraMap (MvPolynomial (Fin N) R) _ (X r)
 
@@ -221,7 +227,7 @@ def homEquiv (ha : a ≤ N) (S : Type*) [CommRing S] [Algebra (MvPolynomial (Fin
 
 variable (R N a)
 
-/-- Substitute for the `e_i` in the polynomial presentation, leaving `c_i` and `b_j` free. -/
+/-- Substitute for the $`e_i` in the polynomial presentation, leaving $`c_i` and $`b_j` free. -/
 private def eliminatePolynomial :
     CirclePolynomial R N a →ₐ[R] MvPolynomial (Fin a ⊕ Fin (N - a)) R :=
   aevalTower (parameterMap R N a) X
@@ -256,8 +262,8 @@ private theorem includeChern_parameterMap (r : Fin N) :
     aeval_X, Sum.elim_inl, Sum.elim_inr] using
       (coeff_mul_chernPolynomial (R := R) (a := a) r)
 
-/-- Eliminating the equivariant parameters gives a polynomial algebra in the two Chern
-families over `R`. The equivariant coefficient action is `parameterMap`, not scalar inclusion. -/
+/-- Eliminating the equivariant parameters gives a polynomial algebra in the two Chern families over
+{lean}`R`. The equivariant coefficient action is {name}`parameterMap`, not scalar inclusion. -/
 def polynomialEquiv : CircleAlgebra R N a ≃ₐ[R] MvPolynomial (Fin a ⊕ Fin (N - a)) R :=
   AlgEquiv.ofAlgHom (eliminate R N a) (includeChern R N a)
     (by ext (i | j) <;> simp [includeChern, c, b])
@@ -288,7 +294,7 @@ for the equivariant parameters and leaves both Chern families unchanged. -/
   rw [b, polynomialEquiv_mk]
   simp
 
-/-- The `e_i` act as convolution polynomials after the parameter elimination. -/
+/-- The $`e_i` act as convolution polynomials after the parameter elimination. -/
 @[simp] theorem polynomialEquiv_e (r : Fin N) :
     polynomialEquiv R N a (e r) = parameterMap R N a (X r) := by
   rw [e_eq_mk, polynomialEquiv_mk]

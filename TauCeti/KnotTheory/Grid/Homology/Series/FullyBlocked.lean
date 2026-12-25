@@ -10,80 +10,87 @@ public import TauCeti.Algebra.Bigraded.Stabilization
 public import TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Bigraded
 public import TauCeti.KnotTheory.Grid.Homology.Series.SimplyBlocked
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigraded series of fully blocked grid homology
 
-For a grid diagram `G` of size `n` presenting an `ℓ`-component link, fully blocked grid homology
-`GH~` is simply blocked grid homology `G-hat` tensored with `n - ℓ` copies of the
-two-dimensional bigraded space `W`, which has one generator in bidegree `(0, 0)` and one in
-bidegree `(-1, -1)`. At the level of Poincaré series this reads
+For a grid diagram $`G` of size $`n` presenting an $`\mathcal{l}`-component link, fully blocked grid
+homology $`\widetilde{GH}` is simply blocked grid homology $`\widehat{GH}` tensored with
+$`n - \mathcal{l}` copies of the two-dimensional bigraded space $`W`, which has one generator in
+bidegree $`(0, 0)` and one in bidegree $`(-1, -1)`. At the level of Poincaré series this reads
 
-`P(GH~(G)) = P(G-hat(G)) * W ^ (n - ℓ)`
+$`P(\widetilde{GH}(G)) = P(\widehat{GH}(G)) \cdot W^{n - \mathcal{l}}`
 
-(`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`), with
-both series in the (`O`-Maslov, collapsed Alexander) bidegrees over `𝔽₂`, for any number of
-components.
-It refines the dimension count `dim GH~ = 2 ^ (n - ℓ) dim G-hat`
-(`TauCeti.GridDiagram.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`) to each
-bidegree. In particular the two series have the same class modulo `W`-stabilization
-(`TauCeti.Bigraded.stableMk_mul_W_pow`).
+({forward}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`),
+with both series in the ($`O`-Maslov, collapsed Alexander) bidegrees over $`\mathbb{F}_2`, for any
+number of components. It refines the dimension count
+$`\dim \widetilde{GH} = 2^{n - \mathcal{l}} \dim \widehat{GH}`
+({name}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_eq_two_pow_sub_componentCount_mul`) to each
+bidegree. In particular the two series have the same class modulo $`W`-stabilization
+({name}`TauCeti.Bigraded.stableMk_mul_W_pow`).
 
-* **Partially blocked series.** The partially blocked homology
-  `TauCeti.GridDiagram.partiallyBlockedHomology S` of a set `S` of columns meeting every link
-  component is finite-dimensional, so its collapsed bigrading has a finite Poincaré series
-  (`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries`, an instance of
-  `TauCeti.InternalGrading.poincareSeries`). When `S` has
-  exactly one column on each component this is the series of `G-hat` of the link, and it does not
-  depend on the choice of `S`
-  (`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn`).
-* **Blocking more columns.** Blocking one more column `t` on the component of a blocked column
-  splits the homology along a homotopy of bidegree `(-1, -1)`, so the bidegree-`g` piece after
-  blocking `t` has the rank of the bidegree-`g` piece plus that of the bidegree-`(g + (1, 1))`
-  piece before
-  (`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`). This
-  is the coefficient formula `(P * W)(g) = P(g) + P(g + (1, 1))` of `TauCeti.Bigraded.W`, so
-  blocking the columns of `T ⊇ S` multiplies the series by `W ^ (|T| - |S|)`
-  (`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_mul_W_pow`).
-* **Fully blocked homology.** Blocking every column gives `GH~`
-  (`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`), graded by transport along that
-  identification (`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`). For an odd
-  number of components this is the `(O-Maslov, Alexander)` bigrading of `GH~` with the Alexander
-  degree shifted by `(ℓ - 1) / 2`
-  (`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq`),
-  so its collapsed series is the `(O-Maslov, Alexander)` series of `GH~` shifted by
-  `(0, (ℓ - 1) / 2)`
-  (`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq`).
+* *Partially blocked series.* The partially blocked homology
+  {forward_lean}`TauCeti.GridDiagram.partiallyBlockedHomology S` of a set $`S` of columns meeting
+  every link component is finite-dimensional, so its collapsed bigrading has a finite Poincaré
+  series ({forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries`, an
+  instance of {name}`TauCeti.InternalGrading.poincareSeries`). When $`S` has exactly one column on
+  each component this is the series of $`\widehat{GH}` of the link, and it does not depend on the
+  choice of $`S`
+  ({forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn`).
+* *Blocking more columns.* Blocking one more column $`t` on the component of a blocked column splits
+  the homology along a homotopy of bidegree $`(-1, -1)`, so the bidegree-$`g` piece after blocking
+  $`t` has the rank of the bidegree-$`g` piece plus that of the bidegree-$`(g + (1, 1))` piece
+  before
+  ({name}`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`).
+  This is the coefficient formula $`(P \cdot W)(g) = P(g) + P(g + (1, 1))` of
+  {name}`TauCeti.Bigraded.W`, so blocking the columns of $`T \supseteq S` multiplies the series by
+  $`W^{|T| - |S|}`
+  ({forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_mul_W_pow`).
+* *Fully blocked homology.* Blocking every column gives $`\widetilde{GH}`
+  ({name}`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`), graded by transport along that
+  identification ({name}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`). For an
+  odd number of components this is the ($`O`-Maslov, Alexander) bigrading of $`\widetilde{GH}` with
+  the Alexander degree shifted by $`(\mathcal{l} - 1) / 2`
+  ({name}`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq`),
+  so its collapsed series is the ($`O`-Maslov, Alexander) series of $`\widetilde{GH}` shifted by
+  $`(0, (\mathcal{l} - 1) / 2)`
+  ({forward}`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq`).
   For a knot the two bigradings agree, and the formula specializes to
-  `P(GH~(G)) = P(G-hat(G)) * W ^ (n - 1)` in the `(O-Maslov, Alexander)` bidegrees
-  (`TauCeti.GridDiagram.IsKnot.bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`).
+  $`P(\widetilde{GH}(G)) = P(\widehat{GH}(G)) \cdot W^{n - 1}` in the ($`O`-Maslov, Alexander)
+  bidegrees
+  ({forward}`TauCeti.GridDiagram.IsKnot.bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`).
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries`: the Poincaré
-  series of partially blocked homology, for columns meeting every link component.
-* `TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries`: the Poincaré series
-  of `GH~` in the collapsed bigrading.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries`: the
+  Poincaré series of partially blocked homology, for columns meeting every link component.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries`: the Poincaré
+  series of $`\widetilde{GH}` in the collapsed bigrading.
 
 ## Main results
 
-* `TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`: the
-  Poincaré series of `GH~` of a grid of size `n` presenting an `ℓ`-component link is that of
-  `G-hat` times `W ^ (n - ℓ)`.
-* `TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn`: the
-  Poincaré series of `G-hat` of a link does not depend on the blocked markings.
-* `TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq`: for an
-  odd number of components, comparison with the `(O-Maslov, Alexander)` series of `GH~`.
-* `TauCeti.GridDiagram.IsKnot.bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`: the case of
-  a knot, in the `(O-Maslov, Alexander)` bidegrees.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`:
+  the Poincaré series of $`\widetilde{GH}` of a grid of size $`n` presenting an
+  $`\mathcal{l}`-component link is that of $`\widehat{GH}` times $`W^{n - \mathcal{l}}`.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn`:
+  the Poincaré series of $`\widehat{GH}` of a link does not depend on the blocked markings.
+* {forward}`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyPoincareSeries_eq`:
+  for an odd number of components, comparison with the ($`O`-Maslov, Alexander) series of
+  $`\widetilde{GH}`.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow`: the
+  case of a knot, in the ($`O`-Maslov, Alexander) bidegrees.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
-  and Monographs 208, 2015, Section 4.6 (Proposition 4.6.15: `GH~ ≅ G-hat ⊗ W ^ (n - 1)` as
-  bigraded vector spaces for knots) and Section 8.2 (Proposition 8.2.8: `GH~ ≅ G-hat ⊗ W ^ (n - ℓ)`
-  for an `ℓ`-component link).
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
+  and Monographs 208, 2015, Section 4.6 (Proposition 4.6.15:
+  $`\widetilde{GH} \cong \widehat{GH} \otimes W^{n - 1}` as bigraded vector spaces for knots) and
+  Section 8.2 (Proposition 8.2.8: $`\widetilde{GH} \cong \widehat{GH} \otimes W^{n - \mathcal{l}}`
+  for an $`\mathcal{l}`-component link).
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2.
 -/
 
@@ -102,16 +109,16 @@ section PartiallyBlocked
 variable {S : Finset (Fin n)} (hS : ∀ t, ∃ i ∈ S, G.componentPerm.SameCycle t i)
 include hS
 
-/-- The (`O`-Maslov, collapsed Alexander) Poincaré series of the partially blocked grid homology
-of a set `S` of columns meeting every link component: its coefficient in bidegree `g` is the
-dimension of the bidegree-`g` piece. When `S` has exactly one column on each component, this is
-the series of simply blocked grid homology `G-hat` of the link. -/
+/-- The ({name}`O`-Maslov, collapsed Alexander) Poincaré series of the partially blocked grid
+homology of a set {lean}`S` of columns meeting every link component: its coefficient in bidegree
+$`g` is the dimension of the bidegree-$`g` piece. When {lean}`S` has exactly one column on each
+component, this is the series of simply blocked grid homology $`\widehat{GH}` of the link. -/
 noncomputable def collapsedBigradedPartiallyBlockedHomologyPoincareSeries : Bigraded.Series :=
   have := G.finite_partiallyBlockedHomology hS
   (G.collapsedBigradedPartiallyBlockedHomologyGrading S).poincareSeries
 
-/-- The coefficient of the partially blocked series in bidegree `g` is the dimension of the
-collapsed bidegree-`g` piece. -/
+/-- The coefficient of the partially blocked series in bidegree {lean}`g` is the dimension of the
+collapsed bidegree-{lean}`g` piece. -/
 @[simp]
 theorem coeff_collapsedBigradedPartiallyBlockedHomologyPoincareSeries (g : ℤ × ℤ) :
     (G.collapsedBigradedPartiallyBlockedHomologyPoincareSeries hS).coeff g =
@@ -128,8 +135,8 @@ theorem totalDim_collapsedBigradedPartiallyBlockedHomologyPoincareSeries :
   have := G.finite_partiallyBlockedHomology hS
   InternalGrading.totalDim_poincareSeries _
 
-/-- Blocking the columns of `U` in addition to columns `S` meeting every link component multiplies
-the partially blocked series by `W ^ |U|`, bidegree by bidegree. -/
+/-- Blocking the columns of {lean}`U` in addition to columns {lean}`S` meeting every link component
+multiplies the partially blocked series by $`W^{|U|}`, bidegree by bidegree. -/
 private theorem rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_union
     {U : Finset (Fin n)} (hSU : Disjoint S U) (g : ℤ × ℤ) :
     Module.rank F ((G.collapsedBigradedPartiallyBlockedHomologyGrading (S ∪ U)).piece g) =
@@ -148,9 +155,10 @@ private theorem rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_unio
       hti (Finset.mem_union_left U hi) (by simp [htS, htU]), ih hSU' g, ih hSU' (g + (1, 1)),
       Finset.card_insert_of_notMem htU, pow_succ, ← mul_assoc, Bigraded.coeff_mul_W, Nat.cast_add]
 
-/-- **Blocking more columns multiplies the series by a power of `W`.** If the columns `S` meet
-every link component and `S ⊆ T`, the (`O`-Maslov, collapsed Alexander) Poincaré series of the
-partially blocked homology of `T` is that of `S` times `W ^ (|T| - |S|)`. -/
+/-- *Blocking more columns multiplies the series by a power of $`W`.* If the columns {lean}`S` meet
+every link component and $`S \subseteq T`, the ({name}`O`-Maslov, collapsed Alexander) Poincaré
+series of the partially blocked homology of {lean}`T` is that of {lean}`S` times $`W^{|T| - |S|}`.
+-/
 theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_mul_W_pow {T : Finset (Fin n)}
     (hST : S ⊆ T) :
     G.collapsedBigradedPartiallyBlockedHomologyPoincareSeries
@@ -168,9 +176,9 @@ theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_mul_W_pow {T 
 
 end PartiallyBlocked
 
-/-- **The series of `G-hat` of a link does not depend on the blocked markings.** Any two sets
-`S` and `S'` containing exactly one column of each link component have the same partially blocked
-series. -/
+/-- *The series of $`\widehat{GH}` of a link does not depend on the blocked markings.* Any two sets
+{lean}`S` and {lean}`S'` containing exactly one column of each link component have the same
+partially blocked series. -/
 theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn
     {S S' : Finset (Fin n)} (hS : Set.BijOn G.componentOfColumn S Set.univ)
     (hS' : Set.BijOn G.componentOfColumn S' Set.univ) :
@@ -185,14 +193,15 @@ theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_eq_of_bijOn
 
 /-! ### The collapsed series of fully blocked homology -/
 
-/-- The finite (`O`-Maslov, collapsed Alexander) Poincaré series of fully blocked grid homology
-`GH~`: its coefficient in bidegree `g` is the dimension of the bidegree-`g` piece. -/
+/-- The finite ({name}`O`-Maslov, collapsed Alexander) Poincaré series of fully blocked grid
+homology $`\widetilde{GH}`: its coefficient in bidegree $`g` is the dimension of the bidegree-$`g`
+piece. -/
 noncomputable def collapsedBigradedFullyBlockedHomologyPoincareSeries : Bigraded.Series :=
   G.collapsedBigradedPartiallyBlockedHomologyPoincareSeries (S := Finset.univ)
     fun t => ⟨t, Finset.mem_univ t, Equiv.Perm.SameCycle.refl _ t⟩
 
-/-- The coefficient of the series of `GH~` in bidegree `g` is the dimension of the collapsed
-bidegree-`g` piece. -/
+/-- The coefficient of the series of $`\widetilde{GH}` in bidegree {lean}`g` is the dimension of the
+collapsed bidegree-{lean}`g` piece. -/
 @[simp]
 theorem coeff_collapsedBigradedFullyBlockedHomologyPoincareSeries (g : ℤ × ℤ) :
     G.collapsedBigradedFullyBlockedHomologyPoincareSeries.coeff g =
@@ -201,7 +210,7 @@ theorem coeff_collapsedBigradedFullyBlockedHomologyPoincareSeries (g : ℤ × �
     coeff_collapsedBigradedPartiallyBlockedHomologyPoincareSeries,
     collapsedBigradedFullyBlockedHomologyGrading_piece, LinearEquiv.finrank_map_eq]
 
-/-- The total dimension of the series of `GH~` is the dimension of `GH~`. -/
+/-- The total dimension of the series of $`\widetilde{GH}` is the dimension of $`\widetilde{GH}`. -/
 @[simp]
 theorem totalDim_collapsedBigradedFullyBlockedHomologyPoincareSeries :
     Bigraded.totalDim G.collapsedBigradedFullyBlockedHomologyPoincareSeries =
@@ -210,11 +219,12 @@ theorem totalDim_collapsedBigradedFullyBlockedHomologyPoincareSeries :
     totalDim_collapsedBigradedPartiallyBlockedHomologyPoincareSeries,
     G.partiallyBlockedHomologyUnivEquiv.finrank_eq]
 
-/-- **Fully blocked grid homology is `G-hat ⊗ W ^ (n - ℓ)`, bigraded.** For a grid diagram of size
-`n` presenting an `ℓ`-component link and a set `S` containing exactly one column of each
-component, the (`O`-Maslov, collapsed Alexander) Poincaré series of fully blocked grid homology
-`GH~` is that of simply blocked grid homology `G-hat`, the partially blocked homology of `S`, times
-`W ^ (n - ℓ)`, where `W` has one generator in bidegree `(0, 0)` and one in bidegree `(-1, -1)`. -/
+/-- *Fully blocked grid homology is $`\widehat{GH} \otimes W^{n - \mathcal{l}}`, bigraded.* For a
+grid diagram of size {lean}`n` presenting an $`\mathcal{l}`-component link and a set {lean}`S`
+containing exactly one column of each component, the ({name}`O`-Maslov, collapsed Alexander)
+Poincaré series of fully blocked grid homology $`\widetilde{GH}` is that of simply blocked grid
+homology $`\widehat{GH}`, the partially blocked homology of {lean}`S`, times $`W^{n - \mathcal{l}}`,
+where $`W` has one generator in bidegree $`(0, 0)` and one in bidegree $`(-1, -1)`. -/
 theorem collapsedBigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow {S : Finset (Fin n)}
     (hS : Set.BijOn G.componentOfColumn S Set.univ) :
     G.collapsedBigradedFullyBlockedHomologyPoincareSeries =
@@ -232,9 +242,10 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- **Comparison with the series of `GH~`.** For a grid diagram with an odd number `ℓ` of
-components, the collapsed-bidegree Poincaré series of fully blocked grid homology `GH~` is its
-`(O-Maslov, Alexander)` Poincaré series shifted by `(0, (ℓ - 1) / 2)`. -/
+/-- *Comparison with the series of $`\widetilde{GH}`.* For a grid diagram with an odd number
+$`\mathcal{l}` of components, the collapsed-bidegree Poincaré series of fully blocked grid homology
+$`\widetilde{GH}` is its ($`O`-Maslov, Alexander) Poincaré series shifted by
+$`(0, (\mathcal{l} - 1) / 2)`. -/
 theorem collapsedBigradedFullyBlockedHomologyPoincareSeries_eq :
     G.val.collapsedBigradedFullyBlockedHomologyPoincareSeries =
       G.bigradedFullyBlockedHomologyPoincareSeries *
@@ -257,7 +268,7 @@ variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
 
 local notation "F" => ZMod 2
 
-/-- For a knot, the collapsed series of fully blocked homology is its `(O-Maslov, Alexander)`
+/-- For a knot, the collapsed series of fully blocked homology is its ($`O`-Maslov, Alexander)
 series. -/
 theorem collapsedBigradedFullyBlockedHomologyPoincareSeries_eq :
     G.collapsedBigradedFullyBlockedHomologyPoincareSeries =
@@ -268,8 +279,8 @@ theorem collapsedBigradedFullyBlockedHomologyPoincareSeries_eq :
       hG.collapsedBigradedFullyBlockedHomologyGrading_piece_eq,
       bigradedFullyBlockedHomologyGrading_piece])
 
-/-- For a knot, the collapsed series of the partially blocked homology of one column `i` is the
-`(O-Maslov, Alexander)` series of simply blocked homology `G-hat`. -/
+/-- For a knot, the collapsed series of the partially blocked homology of one column {lean}`i` is
+the ($`O`-Maslov, Alexander) series of simply blocked homology $`\widehat{GH}`. -/
 theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_singleton_eq (i : Fin n) :
     G.collapsedBigradedPartiallyBlockedHomologyPoincareSeries (S := {i})
         (fun t => ⟨i, Finset.mem_singleton_self i, hG.sameCycle_componentPerm t i⟩) =
@@ -281,10 +292,11 @@ theorem collapsedBigradedPartiallyBlockedHomologyPoincareSeries_singleton_eq (i 
       ((hG.isHomogeneous_partiallyBlockedHomologySingletonEquiv i).pieceEquiv g).finrank_eq,
       bigradedHatHomologyGrading_piece])
 
-/-- **Fully blocked grid homology is `G-hat ⊗ W ^ (n - 1)`, bigraded.** For a knot grid of size
-`n` and any blocked column `i`, the `(O-Maslov, Alexander)` Poincaré series of fully blocked grid
-homology `GH~` is that of simply blocked grid homology `G-hat` times `W ^ (n - 1)`, where `W` has
-one generator in bidegree `(0, 0)` and one in bidegree `(-1, -1)`. -/
+/-- *Fully blocked grid homology is $`\widehat{GH} \otimes W^{n - 1}`, bigraded.* For a knot grid of
+size {lean}`n` and any blocked column {lean}`i`, the ($`O`-Maslov, Alexander) Poincaré series of
+fully blocked grid homology $`\widetilde{GH}` is that of simply blocked grid homology
+$`\widehat{GH}` times $`W^{n - 1}`, where $`W` has one generator in bidegree $`(0, 0)` and one in
+bidegree $`(-1, -1)`. -/
 theorem bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow (i : Fin n) :
     hG.toOddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries =
       hG.bigradedSimplyBlockedHomologyPoincareSeries F i * Bigraded.W ^ (n - 1) := by

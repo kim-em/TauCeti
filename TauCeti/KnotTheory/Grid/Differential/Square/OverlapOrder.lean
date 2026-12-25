@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.SideOverlap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic order for overlapping empty grid rectangles
@@ -31,22 +34,23 @@ order.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.side_eq_cases_of_hasOneCommonSide`: the four possible
+* {name}`TauCeti.GridRectangleDecomposition.side_eq_cases_of_hasOneCommonSide`: the four possible
   orientations of the unique common side, with the two other sides distinct.
-* `TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left`: when the common
-  side is the initial side of both empty rectangles, their other side columns determine one of
-  two cyclic orders and the shared corner row lies between the other two rows.
-* `TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_right_eq_right`: the corresponding
-  order constraint when the common side is terminal for both rectangles.
-* `TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_right` and
-  `cyclicOrder_of_isEmpty_of_right_eq_left`: the two mixed-orientation constraints.
-* `TauCeti.GridRectangleBetween.bottom_mem_cIoo_and_top_eq_of_right_eq_right` and
-  `top_mem_cIoo_and_bottom_eq_of_left_eq_left`: two composable empty rectangles with one common
-  side of the same orientation are stacked along it.
+* {forward}`TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_left`: when the
+  common side is the initial side of both empty rectangles, their other side columns determine one
+  of two cyclic orders and the shared corner row lies between the other two rows.
+* {forward}`TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_right_eq_right`: the
+  corresponding order constraint when the common side is terminal for both rectangles.
+* {forward}`TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_left_eq_right` and
+  {forward (full := TauCeti.GridRectangleDecomposition.cyclicOrder_of_isEmpty_of_right_eq_left)}`cyclicOrder_of_isEmpty_of_right_eq_left`:
+  the two mixed-orientation constraints.
+* {forward}`TauCeti.GridRectangleBetween.bottom_mem_cIoo_and_top_eq_of_right_eq_right` and
+  {forward (full := TauCeti.GridRectangleBetween.top_mem_cIoo_and_bottom_eq_of_left_eq_left)}`top_mem_cIoo_and_bottom_eq_of_left_eq_left`:
+  two composable empty rectangles with one common side of the same orientation are stacked along it.
 
 ## References
 
-The cyclic-order argument follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The cyclic-order argument follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 

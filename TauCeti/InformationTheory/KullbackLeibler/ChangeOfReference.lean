@@ -6,35 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the reference measure of a relative entropy
 
-For measures `γ ≪ π ≪ R`, the Radon–Nikodym chain rule `dγ/dR = dγ/dπ · dπ/dR` turns into an
-additive rule for log-likelihood ratios, `llr γ R = llr γ π + llr π R` almost everywhere with
-respect to `γ`. Integrating it against `γ` relates the relative entropies of `γ` against the two
-references `R` and `π`, up to the term `∫ llr π R dγ`. When this term equals its value
-`∫ llr π R dπ` at `γ = π`, the relation is **Csiszár's Pythagorean identity**
-`klDiv γ R = klDiv γ π + klDiv π R`.
+For measures $`\gamma \ll \pi \ll R`, the Radon–Nikodym chain rule
+$`\frac{d\gamma}{dR} = \frac{d\gamma}{d\pi} \cdot \frac{d\pi}{dR}` turns into an additive rule for
+log-likelihood ratios,
+$`\operatorname{llr}(\gamma, R) = \operatorname{llr}(\gamma, \pi) + \operatorname{llr}(\pi, R)`
+almost everywhere with respect to $`\gamma`. Integrating it against $`\gamma` relates the relative
+entropies of $`\gamma` against the two references $`R` and $`\pi`, up to the term
+$`\int \operatorname{llr}(\pi, R) \, d\gamma`. When this term equals its value
+$`\int \operatorname{llr}(\pi, R) \, d\pi` at $`\gamma = \pi`, the relation is *Csiszár's
+Pythagorean identity*
+$`\operatorname{klDiv}(\gamma, R) = \operatorname{klDiv}(\gamma, \pi) + \operatorname{klDiv}(\pi, R)`.
 
-The typical use is to identify an I-projection: if `π` belongs to a family of measures and
-`log (dπ/dR)` integrates to the same value against every member `γ ≪ π` of the family, then the
-identity shows at once that `π` minimises `klDiv · R` over the family. In entropic optimal
-transport the family is the set of couplings of two fixed marginals and `log (dπ/dR)` is a sum
-`φ(x) + ψ(y)` of two potentials, whose integral depends on a coupling only through its
-marginals.
+The typical use is to identify an I-projection: if $`\pi` belongs to a family of measures and
+$`\log(d\pi/dR)` integrates to the same value against every member $`\gamma \ll \pi` of the family,
+then the identity shows at once that $`\pi` minimises $`\operatorname{klDiv}(\cdot, R)` over the
+family. In entropic optimal transport the family is the set of couplings of two fixed marginals and
+$`\log(d\pi/dR)` is a sum $`\varphi(x) + \psi(y)` of two potentials, whose integral depends on a
+coupling only through its marginals.
 
 ## Main statements
 
-* `TauCeti.llr_withDensity_exp`: the log-likelihood ratio of `R.withDensity (exp ∘ f)` against
-  `R` is `f`.
-* `TauCeti.llr_add_llr`: the chain rule `llr γ π + llr π R = llr γ R`, `γ`-almost everywhere,
-  for `γ` absolutely continuous with respect to both `π` and `R`.
-* `TauCeti.klDiv_eq_klDiv_add_klDiv`: the Pythagorean identity.
+* {forward}`TauCeti.llr_withDensity_exp`: the log-likelihood ratio of the measure $`R` with density
+  $`\exp \circ f` against $`R` is $`f`.
+* {forward}`TauCeti.llr_add_llr`: the chain rule
+  $`\operatorname{llr}(\gamma, \pi) + \operatorname{llr}(\pi, R) = \operatorname{llr}(\gamma, R)`,
+  $`\gamma`-almost everywhere, for $`\gamma` absolutely continuous with respect to both $`\pi` and
+  $`R`.
+* {forward}`TauCeti.klDiv_eq_klDiv_add_klDiv`: the Pythagorean identity.
 
 ## References
 
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
   Ann. Probab. 3 (1975), 146–158.
 -/
 
@@ -47,17 +56,17 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {γ π R : Measure α}
 
-/-- The log-likelihood ratio of the measure with density `exp ∘ f` with respect to `R` is `f`,
-almost everywhere. -/
+/-- The log-likelihood ratio of the measure with density $`\exp \circ f` with respect to {lean}`R`
+is {lean}`f`, almost everywhere. -/
 theorem llr_withDensity_exp [SigmaFinite R] {f : α → ℝ} (hf : AEMeasurable f R) :
     llr (R.withDensity fun x ↦ ENNReal.ofReal (Real.exp (f x))) R =ᵐ[R] f := by
   filter_upwards [Measure.rnDeriv_withDensity₀ R (f := fun x ↦ ENNReal.ofReal (Real.exp (f x)))
     (by fun_prop)] with x hx
   simp [llr_def, hx, ENNReal.toReal_ofReal (Real.exp_pos _).le]
 
-/-- **Chain rule for log-likelihood ratios.** If `γ ≪ π` and `γ ≪ R`, then
-`llr γ π + llr π R = llr γ R`, `γ`-almost everywhere. No relation between `π` and `R` is
-needed. -/
+/-- *Chain rule for log-likelihood ratios.* If $`\gamma \ll \pi` and $`\gamma \ll R`, then
+{lean}`llr γ π + llr π R = llr γ R`, {lean}`γ`-almost everywhere. No relation between {lean}`π` and
+{lean}`R` is needed. -/
 theorem llr_add_llr [SigmaFinite γ] [SigmaFinite π] [SigmaFinite R] (hγπ : γ ≪ π)
     (hγR : γ ≪ R) : llr γ π + llr π R =ᵐ[γ] llr γ R := by
   filter_upwards [hγR.ae_le (Measure.rnDeriv_mul_rnDeriv hγπ), Measure.rnDeriv_pos hγR,
@@ -67,9 +76,9 @@ theorem llr_add_llr [SigmaFinite γ] [SigmaFinite π] [SigmaFinite R] (hγπ : �
   obtain ⟨h₂, h₃⟩ := mul_ne_zero_iff.1 h
   simp [llr_def, ← hx, Real.log_mul h₂ h₃]
 
-/-- **Csiszár's Pythagorean identity.** Let `γ ≪ π ≪ R` be finite measures such that `llr π R` is
-integrable against both `γ` and `π`, with the same integral. Then
-`klDiv γ R = klDiv γ π + klDiv π R`. -/
+/-- *Csiszár's Pythagorean identity.* Let $`\gamma \ll \pi \ll R` be finite measures such that
+{lean}`llr π R` is integrable against both {lean}`γ` and {lean}`π`, with the same integral. Then
+{lean}`klDiv γ R = klDiv γ π + klDiv π R`. -/
 theorem klDiv_eq_klDiv_add_klDiv [IsFiniteMeasure γ] [IsFiniteMeasure π] [IsFiniteMeasure R]
     (hγπ : γ ≪ π) (hπR : π ≪ R) (hγ : Integrable (llr π R) γ) (hπ : Integrable (llr π R) π)
     (h : ∫ x, llr π R x ∂γ = ∫ x, llr π R x ∂π) :

@@ -7,38 +7,49 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Equation
 public import TauCeti.KnotTheory.Grid.Homology.Commutation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutation invariance of `GH⁻`
+# Commutation invariance of $`GH^{-}`
 
-Let `C` be validated data for a column commutation of a grid diagram `G`, exchanging the column
-`a = C.column` with `b = finRotate n a`, and let `G' = G.swapColumns a b` be the commuted
-diagram. The reverse data `C.reverse` commutes `G'` back to `G'.swapColumns a b`, which is `G`
-again. Write `Φ : GC⁻(G) → GC⁻(G')` for the pentagon-counting map of `C`,
-`Ψ : GC⁻(G') → GC⁻(G)` for that of `C.reverse`, and `H`, `H'` for the hexagon-counting maps of
-`C` and `C.reverse`. Over a commutative semiring of characteristic two, the homotopy equation
-`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq` of `C.reverse` reads
+Let $`C` be validated data for a column commutation of a grid diagram $`G`, exchanging the column
+$`a = C.\mathrm{column}` with $`b = \operatorname{finRotate}(n, a)`, and let $`G'`, the result of
+{name}`TauCeti.GridDiagram.swapColumns` applied to $`G` at $`a` and $`b` be the commuted diagram.
+The reverse data {name}`TauCeti.GridDiagram.ColumnCommutationData.reverse` of $`C` commutes $`G'`
+back to $`\operatorname{swapColumns}(G', a, b)`, which is $`G` again. Write
+$`\Phi : GC^{-}(G) \to GC^{-}(G')` for the pentagon-counting map of $`C`,
+$`\Psi : GC^{-}(G') \to GC^{-}(G)` for that of $`\operatorname{reverse}(C)`, and $`H`, $`H'` for the
+hexagon-counting maps of $`C` and {name}`TauCeti.GridDiagram.ColumnCommutationData.reverse` of $`C`.
+Over a commutative semiring of characteristic two, the homotopy equation
+{name (full := TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq)}`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`
+of $`\operatorname{reverse}(C)` reads
 
-  `∂' ∘ H' + H' ∘ ∂' = 1 + Φ ∘ Ψ`,
+  $`\partial' \circ H' + H' \circ \partial' = 1 + \Phi \circ \Psi`,
 
-once the double swap is identified with `G`
-(`GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`), and `Ψ` is a chain map
-`GC⁻(G') → GC⁻(G)` (`GridDiagram.commutationMap_reverse_comp_unblockedDifferential`). Together
-with the homotopy equation of `C` itself, `Φ` and `Ψ` are mutually inverse chain homotopy
-equivalences. In particular, on cycles, `Ψ ∘ Φ` and `Φ ∘ Ψ` are the identity up to a boundary.
+once the double swap is identified with $`G`
+({name (full := TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq)}`GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`),
+and $`\Psi` is a chain map $`GC^{-}(G') \to GC^{-}(G)`
+({name (full := TauCeti.GridDiagram.commutationMap_reverse_comp_unblockedDifferential)}`GridDiagram.commutationMap_reverse_comp_unblockedDifferential`).
+Together with the homotopy equation of $`C` itself, $`\Phi` and $`\Psi` are mutually inverse chain
+homotopy equivalences. In particular, on cycles, $`\Psi \circ \Phi` and $`\Phi \circ \Psi` are the
+identity up to a boundary.
 
-Over a commutative ring of characteristic two this shows that the map `Φ_*` induced on `GH⁻`
-(`GridDiagram.unblockedHomologyCommutationMap`) is bijective
-(`GridDiagram.unblockedHomologyCommutationMap_bijective`). Since `Φ_*` preserves the
-`(O-Maslov, Alexander)` bigrading and is semilinear along a renaming of the variables, for knot
-grids it is a bigraded `R[U]`-isomorphism of degree zero, so `GH⁻` does not change under any
-elementary commutation (`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_isCommutation`,
-in `Homology/Bigraded/Invariance.lean`).
+Over a commutative ring of characteristic two this shows that the map $`\Phi_*` induced on $`GH^{-}`
+({name (full := TauCeti.GridDiagram.unblockedHomologyCommutationMap)}`GridDiagram.unblockedHomologyCommutationMap`)
+is bijective
+({forward (full := TauCeti.GridDiagram.unblockedHomologyCommutationMap_bijective)}`GridDiagram.unblockedHomologyCommutationMap_bijective`).
+Since $`\Phi_*` preserves the $`(O\text{-Maslov}, \text{Alexander})` bigrading and is semilinear
+along a renaming of the variables, for knot grids it is a bigraded $`R[U]`-isomorphism of degree
+zero, so $`GH^{-}` does not change under any elementary commutation
+({name (scope := "TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance")}`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_of_isCommutation`,
+in {module -checked}`TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedHomologyCommutationMap_bijective`: **commutation invariance of
-  `GH⁻`**, the commutation map on unblocked grid homology is bijective.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyCommutationMap_bijective`: *commutation invariance
+  of $`GH^{-}`*, the commutation map on unblocked grid homology is bijective.
 
 ## References
 
@@ -61,7 +72,7 @@ local notation "G'" => G.swapColumns C.column (finRotate n C.column)
 
 variable [CommRing R] [CharP R 2]
 
-/-- **Commutation invariance of `GH⁻`.** The map induced on unblocked grid homology by the
+/-- *Commutation invariance of $`GH^{-}`.* The map induced on unblocked grid homology by the
 pentagon map of a validated column commutation is bijective. -/
 theorem unblockedHomologyCommutationMap_bijective :
     Function.Bijective (G.unblockedHomologyCommutationMap R C) := by

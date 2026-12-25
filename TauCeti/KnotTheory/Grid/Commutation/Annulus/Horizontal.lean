@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Empty
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 
+set_option doc.verso true
+
 /-!
 # X-markings in horizontal commutation annuli
 
@@ -23,7 +25,7 @@ cannot both contribute, since X-markings occupy distinct rows in distinct column
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 -/
 

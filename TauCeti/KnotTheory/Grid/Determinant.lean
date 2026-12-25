@@ -8,70 +8,81 @@ module
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import TauCeti.KnotTheory.Grid.Grading.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grid determinant formula
 
-The alternating Alexander *state sum* of a grid diagram is
+The alternating Alexander _state sum_ of a grid diagram is
 
-`∑_{x ∈ S(G)} (-1)^{M_O(x)} T^{2 A(x)}`,
+$`\sum_{x \in S(G)} (-1)^{M_O(x)} T^{2 A(x)}`,
 
-one term for each of the `n!` grid states. For odd-component diagrams, this corresponds to the
-graded Euler characteristic of the grid chain module after identifying `T` with a square root of
+one term for each of the $`n!` grid states. For odd-component diagrams, this corresponds to the
+graded Euler characteristic of the grid chain module after identifying $`T` with a square root of
 the usual Alexander variable; that identification is
-`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum` in
-`Grid/EulerCharacteristic.lean`. This file evaluates the state sum in closed form: it is a sign
-times a monomial times the determinant of an explicit `n × n` matrix of monomials read off the
-diagram. Two facts combine to produce the determinant.
+{name (scope := "TauCeti.KnotTheory.Grid.EulerCharacteristic")}`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum`
+in {module -checked}`TauCeti.KnotTheory.Grid.EulerCharacteristic`. This file evaluates the state sum
+in closed form: it is a sign times a monomial times the determinant of an explicit $`n \times n`
+matrix of monomials read off the diagram. Two facts combine to produce the determinant.
 
-*The sign is the sign of a permutation.* A grid state is a permutation of the columns, and
-`GridDiagram.negOnePow_maslovOℤ` says that `(-1)^{M_O(x)}` is that permutation's sign, up to a
-factor depending only on the diagram. So the alternating sum over states is an alternating sum
-over the symmetric group.
+_The sign is the sign of a permutation._ A grid state is a permutation of the columns, and
+{name (full := TauCeti.GridDiagram.negOnePow_maslovOℤ)}`GridDiagram.negOnePow_maslovOℤ` says that
+$`(-1)^{M_O(x)}` is that permutation's sign, up to a factor depending only on the diagram. So the
+alternating sum over states is an alternating sum over the symmetric group.
 
-*The Alexander grading is a sum of local weights.* Twice the Alexander grading is
-`2 A(x) = M_O(x) - M_X(x) - (n - 1)`, in which the two `J`-self-pairings of `x` cancel and only
-the numerators of the two pairings of `x` against the markings survive. Each is a count of column
-pairs, so fibring it over the column of its grid-state entry writes it as a sum over the
-columns of `x` of a quantity `GridState.JNumCenterAt` depending only on the grid point occupied
-there. Twice the Alexander grading is therefore `∑_c w(c, x c) + K` for the weight
-`GridDiagram.alexanderTwoWeight` and a constant `GridDiagram.alexanderTwoShift`.
+_The Alexander grading is a sum of local weights._ Twice the Alexander grading is
+$`2 A(x) = M_O(x) - M_X(x) - (n - 1)`, in which the two $`J`-self-pairings of $`x` cancel and only
+the numerators of the two pairings of $`x` against the markings survive. Each is a count of column
+pairs, so fibring it over the column of its grid-state entry writes it as a sum over the columns of
+$`x` of a quantity {name (full := TauCeti.GridState.JNumCenterAt)}`GridState.JNumCenterAt` depending
+only on the grid point occupied there. Twice the Alexander grading is therefore
+$`\sum_c w(c, x c) + K` for the weight
+{forward (full := TauCeti.GridDiagram.alexanderTwoWeight)}`GridDiagram.alexanderTwoWeight` and a
+constant {forward (full := TauCeti.GridDiagram.alexanderTwoShift)}`GridDiagram.alexanderTwoShift`.
 
-Together these turn the state sum into `∑_σ sgn(σ) ∏_c T^{w(c, σ c)}`, which is by definition the
-determinant of `GridDiagram.weightMatrix`, the weight matrix whose `(c, r)` entry is the monomial
-`T^{w(c, r)}`. That is `GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`, the grid
-determinant formula.
+Together these turn the state sum into
+$`\sum_{\sigma} \operatorname{sgn}(\sigma) \prod_c T^{w(c, \sigma c)}`, which is by definition the
+determinant of {forward (full := TauCeti.GridDiagram.weightMatrix)}`GridDiagram.weightMatrix`, the
+weight matrix whose $`(c, r)` entry is the monomial $`T^{w(c, r)}`. That is
+{forward (full := TauCeti.GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix)}`GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`,
+the grid determinant formula.
 
-The grading variable `T` is a square root of the Alexander variable: the exponents are values of
-`GridDiagram.alexanderTwoℤ`, which is twice the Alexander grading, because the Alexander grading
-itself is only a half-integer unless the diagram presents an odd number of components. Working
-with the doubled grading keeps every statement here free of that hypothesis; specialising to a
-knot grid, where `2 A(x)` is even, costs nothing.
+The grading variable $`T` is a square root of the Alexander variable: the exponents are values of
+{name (full := TauCeti.GridDiagram.alexanderTwoℤ)}`GridDiagram.alexanderTwoℤ`, which is twice the
+Alexander grading, because the Alexander grading itself is only a half-integer unless the diagram
+presents an odd number of components. Working with the doubled grading keeps every statement here
+free of that hypothesis; specialising to a knot grid, where $`2 A(x)` is even, costs nothing.
 
-A first consequence, and a check that the formula is not vacuous: setting `T = 1` makes every
-entry of the weight matrix equal to `1`, so its determinant vanishes as soon as the grid has two
-columns. Hence `∑_x (-1)^{M_O(x)} = 0`, that is, on any grid of size at least two exactly half of
-the states have even `O`-Maslov grading (`GridDiagram.sum_negOnePow_maslovOℤ_eq_zero`).
+A first consequence, and a check that the formula is not vacuous: setting $`T = 1` makes every entry
+of the weight matrix equal to $`1`, so its determinant vanishes as soon as the grid has two columns.
+Hence $`\sum_x (-1)^{M_O(x)} = 0`, that is, on any grid of size at least two exactly half of the
+states have even $`O`-Maslov grading
+({forward (full := TauCeti.GridDiagram.sum_negOnePow_maslovOℤ_eq_zero)}`GridDiagram.sum_negOnePow_maslovOℤ_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.alexanderTwoWeight`, `TauCeti.GridDiagram.alexanderTwoShift`: the local
-  weight of a grid point and the constant in the decomposition of twice the Alexander grading.
-* `TauCeti.GridDiagram.weightMatrix`: the weight matrix, with monomial entries `T^{w(c, r)}`.
-* `TauCeti.GridDiagram.stateSum`: the alternating state sum with exponents given by twice the
-  Alexander grading.
+* {forward}`TauCeti.GridDiagram.alexanderTwoWeight`,
+  {forward}`TauCeti.GridDiagram.alexanderTwoShift`: the local weight of a grid point and the
+  constant in the decomposition of twice the Alexander grading.
+* {forward}`TauCeti.GridDiagram.weightMatrix`: the weight matrix, with monomial entries
+  $`T^{w(c, r)}`.
+* {forward}`TauCeti.GridDiagram.stateSum`: the alternating state sum with exponents given by twice
+  the Alexander grading.
 
 ## Main results
 
-* `TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_alexanderTwoWeight_add_shift`: twice the Alexander
-  grading is a sum of local weights plus a constant.
-* `TauCeti.GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`: the grid determinant formula.
-* `TauCeti.GridDiagram.sum_negOnePow_maslovOℤ_eq_zero`: the alternating sign sum over grid states
-  vanishes on every grid of size at least two.
+* {forward}`TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_alexanderTwoWeight_add_shift`: twice the
+  Alexander grading is a sum of local weights plus a constant.
+* {forward}`TauCeti.GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`: the grid determinant
+  formula.
+* {forward}`TauCeti.GridDiagram.sum_negOnePow_maslovOℤ_eq_zero`: the alternating sign sum over grid
+  states vanishes on every grid of size at least two.
 
 ## References
 
-The determinant formula is Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter
+The determinant formula is Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter
 3.3; identifying the determinant with the Alexander polynomial of the link the diagram presents is
 not done here.
 -/
@@ -88,11 +99,11 @@ namespace GridDiagram
 
 variable (G : GridDiagram n)
 
-/-- The local weight of the grid point `(c, r)` in a grid diagram: the local `X`-marking-pairing
-numerator minus the local `O`-marking-pairing numerator.
+/-- The local weight of the grid point $`(c, r)` in a grid diagram: the local
+{name}`X`-marking-pairing numerator minus the local {name}`O`-marking-pairing numerator.
 
 Twice the Alexander grading of a grid state is the sum of these weights over the grid points the
-state occupies, up to the constant `GridDiagram.alexanderTwoShift`. -/
+state occupies, up to the constant {forward}`GridDiagram.alexanderTwoShift`. -/
 def alexanderTwoWeight (c r : Fin n) : ℤ :=
   (G.X.JNumCenterAt c r : ℤ) - (G.O.JNumCenterAt c r : ℤ)
 
@@ -115,7 +126,7 @@ theorem alexanderTwoShift_def :
 /-- Twice the Alexander grading of a grid state is the sum of the local weights of the grid points
 it occupies, plus a constant depending only on the diagram.
 
-The two `J`-self-pairings of the state cancel in `2 A = M_O - M_X - (n - 1)`, and each surviving
+The two $`J`-self-pairings of the state cancel in $`2 A = M_O - M_X - (n - 1)`, and each surviving
 marking-pairing numerator fibres over the columns. -/
 theorem alexanderTwoℤ_eq_sum_alexanderTwoWeight_add_shift (x : GridState n) :
     G.alexanderTwoℤ x = (∑ c : Fin n, G.alexanderTwoWeight c (x c)) + G.alexanderTwoShift := by
@@ -125,8 +136,8 @@ theorem alexanderTwoℤ_eq_sum_alexanderTwoWeight_add_shift (x : GridState n) :
   push_cast
   ring
 
-/-- The weight matrix of a grid diagram: the `(c, r)` entry is the monomial whose exponent is the
-local Alexander weight of the grid point in column `c` and row `r`. -/
+/-- The weight matrix of a grid diagram: the $`(c, r)` entry is the monomial whose exponent is the
+local Alexander weight of the grid point in column $`c` and row $`r`. -/
 noncomputable def weightMatrix : Matrix (Fin n) (Fin n) ℤ[T;T⁻¹] :=
   Matrix.of fun c r => T (G.alexanderTwoWeight c r)
 
@@ -136,14 +147,14 @@ theorem weightMatrix_apply (c r : Fin n) :
     G.weightMatrix c r = T (G.alexanderTwoWeight c r) := by
   rw [weightMatrix, Matrix.of_apply]
 
-/-- The alternating Alexander state sum over the `n!` grid states, with monomial exponents given
+/-- The alternating Alexander state sum over the $`n!` grid states, with monomial exponents given
 by twice their Alexander gradings.
 
-The exponents are values of `GridDiagram.alexanderTwoℤ`, so the variable `T` is a square root of
-the usual Alexander variable. For odd-component diagrams, this state sum corresponds to the
+The exponents are values of {name}`GridDiagram.alexanderTwoℤ`, so the variable {name}`T` is a square
+root of the usual Alexander variable. For odd-component diagrams, this state sum corresponds to the
 graded Euler characteristic of the grid chain module after that change of variable; this is
-`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum` in
-`Grid/EulerCharacteristic.lean`. -/
+{name (scope := "TauCeti.KnotTheory.Grid.EulerCharacteristic")}`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum`
+in {module -checked}`TauCeti.KnotTheory.Grid.EulerCharacteristic`. -/
 noncomputable def stateSum : ℤ[T;T⁻¹] :=
   ∑ x : GridState n, (G.maslovOℤ x).negOnePow • T (G.alexanderTwoℤ x)
 
@@ -152,11 +163,11 @@ theorem stateSum_def :
     G.stateSum = ∑ x : GridState n, (G.maslovOℤ x).negOnePow • T (G.alexanderTwoℤ x) := by
   rw [stateSum]
 
-/-- **The grid determinant formula.** The alternating Alexander state sum is a sign times a
+/-- *The grid determinant formula.* The alternating Alexander state sum is a sign times a
 monomial times the determinant of the weight matrix.
 
 The sign and the monomial depend only on the markings and the grid size, so the determinant of
-`GridDiagram.weightMatrix` carries all of the state-sum information. -/
+{name}`GridDiagram.weightMatrix` carries all of the state-sum information. -/
 theorem stateSum_eq_smul_T_mul_det_weightMatrix :
     G.stateSum =
       (Equiv.Perm.sign G.O.toPerm * ((n : ℤ) + 1).negOnePow) •
@@ -176,10 +187,10 @@ theorem stateSum_eq_smul_T_mul_det_weightMatrix :
   ring
 
 /-- The alternating sign sum over grid states vanishes on every grid of size at least two: exactly
-half of the `n!` grid states have even `O`-Maslov grading.
+half of the $`n!` grid states have even {name}`O`-Maslov grading.
 
-This is the grid determinant formula evaluated at `T = 1`, where every entry of the weight matrix
-becomes `1` and the determinant has two equal rows. -/
+This is the grid determinant formula evaluated at $`T = 1`, where every entry of the weight matrix
+becomes $`1` and the determinant has two equal rows. -/
 theorem sum_negOnePow_maslovOℤ_eq_zero (hn : 2 ≤ n) :
     ∑ x : GridState n, ((G.maslovOℤ x).negOnePow : ℤ) = 0 := by
   set f : ℤ[T;T⁻¹] →+* ℤ := LaurentPolynomial.eval₂ (RingHom.id ℤ) 1 with hf

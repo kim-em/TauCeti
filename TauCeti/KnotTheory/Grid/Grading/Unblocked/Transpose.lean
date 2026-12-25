@@ -7,25 +7,32 @@ module
 
 public import TauCeti.KnotTheory.Grid.Differential.Transpose
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal reflection preserves the bigrading of the unblocked grid complex
 
-The diagonal reflection carries a grid diagram `G` to `G.transpose` and its grid states to their
-reflections; on unblocked chains it also renames the coefficient variables along the permutation
-`G.O` (`GridDiagram.transposeRenameEquiv`, in `Differential/Transpose.lean`). It preserves the
-`O`-Maslov grading and the collapsed Alexander grading of grid states, so on chains it preserves
-the (`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of components. For an
-odd number of components the knot-normalized bigrading is a shift of it, so the reflection
-preserves that bigrading too. These chain-level statements work over commutative semirings;
-`Homology/Transpose.lean` descends them to `GH⁻`.
+The diagonal reflection carries a grid diagram $`G` to
+{name}`TauCeti.OddComponentGridDiagram.transpose` of $`G` and its grid states to their reflections;
+on unblocked chains it also renames the coefficient variables along the permutation
+{name}`TauCeti.GridDiagram.O` of $`G`
+({name (full := TauCeti.GridDiagram.transposeRenameEquiv)}`GridDiagram.transposeRenameEquiv`, in
+{module}`TauCeti.KnotTheory.Grid.Differential.Transpose`). It preserves the $`O`-Maslov grading and
+the collapsed Alexander grading of grid states, so on chains it preserves the ($`O`-Maslov,
+collapsed Alexander) bigrading of a diagram with any number of components. For an odd number of
+components the knot-normalized bigrading is a shift of it, so the reflection preserves that
+bigrading too. These chain-level statements work over commutative semirings;
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.Transpose` descends them to $`GH^-`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.transposeRenameEquiv_mem_collapsedBigradedChainMinusPiece`: the diagonal
-  reflection preserves the (`O`-Maslov, collapsed Alexander) bigrading of unblocked chains.
-* `TauCeti.OddComponentGridDiagram.transposeRenameEquiv_mem_bigradedChainMinusPiece`: for an odd
-  number of components it preserves the `O`-Maslov--Alexander bigrading of unblocked chains.
+* {forward}`TauCeti.GridDiagram.transposeRenameEquiv_mem_collapsedBigradedChainMinusPiece`: the
+  diagonal reflection preserves the ($`O`-Maslov, collapsed Alexander) bigrading of unblocked
+  chains.
+* {forward}`TauCeti.OddComponentGridDiagram.transposeRenameEquiv_mem_bigradedChainMinusPiece`: for
+  an odd number of components it preserves the $`O`-Maslov--Alexander bigrading of unblocked chains.
 
 ## References
 
@@ -41,9 +48,9 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- The diagonal reflection, including the renaming of the coefficient variables along `G.O`,
-preserves the (`O`-Maslov, collapsed Alexander) bigrading of unblocked chains, for a diagram with
-any number of components. -/
+/-- The diagonal reflection, including the renaming of the coefficient variables along {lean}`G.O`,
+preserves the ({name}`O`-Maslov, collapsed Alexander) bigrading of unblocked chains, for a diagram
+with any number of components. -/
 theorem transposeRenameEquiv_mem_collapsedBigradedChainMinusPiece {n : ℕ} (G : GridDiagram n)
     (R : Type*) [CommSemiring R] {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.collapsedBigradedChainMinusPiece R g) :
@@ -71,8 +78,9 @@ namespace OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n) (R : Type*) [CommSemiring R]
 
-/-- The diagonal reflection, including the renaming of the coefficient variables along `G.O`,
-preserves the full `O`-Maslov--Alexander bigrading of unblocked chains. -/
+/-- The diagonal reflection, including the renaming of the coefficient variables along
+{name}`TauCeti.GridDiagram.O` of $`G`, preserves the full $`O`-Maslov--Alexander bigrading of
+unblocked chains. -/
 theorem transposeRenameEquiv_mem_bigradedChainMinusPiece {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.transposeRenameEquiv R c ∈ G.transpose.bigradedChainMinusPiece R g := by

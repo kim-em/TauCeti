@@ -10,11 +10,13 @@ public import TauCeti.KnotTheory.Burau.Reduced.Basic
 public import TauCeti.LinearAlgebra.Matrix.InvariantReduction
 import Mathlib.Tactic.DSimpPercent
 
+set_option doc.verso true
+
 /-!
 # The reduced Burau determinant and the braid Alexander polynomial
 
-For an `(n + 1)`-strand braid, the determinant of its reduced Burau matrix minus the
-identity is the geometric sum `1 + t + ⋯ + t^n`, times `t⁻ⁿ` times the corner-minor
+For an $`(n + 1)`-strand braid, the determinant of its reduced Burau matrix minus the
+identity is the geometric sum $`1 + t + \cdots + t^n`, times $`t^{-n}` times the corner-minor
 Alexander invariant. This identifies the reduced determinant algorithm with the existing
 unreduced algorithm, with its exact unit factor. It does not identify either algorithm
 with a geometric knot's Seifert matrix.
@@ -24,13 +26,13 @@ the geometric sum: in particular it remains valid at roots of unity and in posit
 characteristic. Over a field where the sum is nonzero, it gives the usual quotient formula.
 
 The calculation uses the existing Burau-column intertwining identity and Mathlib's
-rank-one determinant formula through `Matrix.det_of_intertwining_of_mulVec_eq_zero`.
+rank-one determinant formula through {name}`Matrix.det_of_intertwining_of_mulVec_eq_zero`.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82,
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82,
   Princeton University Press (1974), Chapter 3.
-* A. Conway, *Burau maps and twisted Alexander polynomials*, Proceedings of the Edinburgh
+* A. Conway, _Burau maps and twisted Alexander polynomials_, Proceedings of the Edinburgh
   Mathematical Society 61 (2018), 479–497, introduction (the classical Burau formula).
 -/
 
@@ -42,8 +44,8 @@ namespace TauCeti.KnotTheory
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The reduced Burau determinant is the geometric sum times the existing braid Alexander
-invariant, with unit factor `t⁻ⁿ`. This equality remains valid when the geometric sum is zero. -/
+/-- The reduced Burau determinant is the geometric sum times the existing braid Alexander invariant,
+with unit factor $`t^{-n}`. This equality remains valid when the geometric sum is zero. -/
 @[simp] theorem det_reducedBurauCol_sub_one (b : BraidGroup (n + 1)) (t : Rˣ) :
     -- Normalize dimension arithmetic in implicit coercion and instance arguments too.
     (dsimp% only [Nat.add_one_sub_one]

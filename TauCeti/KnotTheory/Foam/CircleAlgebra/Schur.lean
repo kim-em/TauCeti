@@ -10,26 +10,30 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Chern
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.DualJacobiTrudi
 import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur representatives in the circle presentation
 
-The elementary generators `c₁, …, c_a` specify Schur polynomials by the dual Jacobi–Trudi
-determinant. `circleSchurPolynomial` is this determinant in the polynomial ring in both
-Chern families, before passing to the circle quotient. Substituting elementary symmetric
-polynomials in an alphabet of size `a` recovers the usual Schur polynomial. The complementary
-`b`-family does not occur, so its values in this substitution are arbitrary.
+The elementary generators $`c_1, \ldots, c_a` specify Schur polynomials by the dual Jacobi–Trudi
+determinant. {forward (full := TauCeti.circleSchurPolynomial)}`circleSchurPolynomial` is this
+determinant in the polynomial ring in both Chern families, before passing to the circle quotient.
+Substituting elementary symmetric polynomials in an alphabet of size $`a` recovers the usual Schur
+polynomial. The complementary $`b`-family does not occur, so its values in this substitution are
+arbitrary.
 
-For a diagram contained in the `a × (N-a)` rectangle, its representative is weighted
-homogeneous of degree twice its number of cells when `c_i` and `b_i` have degree `2i`.
-These representatives specify the classes whose basis property is needed over the equivariant
-coefficient ring. `CircleAlgebra.schur` gives the corresponding quotient classes;
-no basis or trace pairing is asserted here.
+For a diagram contained in the $`a \times (N-a)` rectangle, its representative is weighted
+homogeneous of degree twice its number of cells when $`c_i` and $`b_i` have degree $`2i`. These
+representatives specify the classes whose basis property is needed over the equivariant coefficient
+ring. {forward (full := TauCeti.CircleAlgebra.schur)}`CircleAlgebra.schur` gives the corresponding
+quotient classes; no basis or trace pairing is asserted here.
 
 The elementary-generator convention follows H. Wu, *Equivariant colored sl(N)-homology
 for links*, arXiv:1002.2662v2, §2.3. The determinant is Macdonald's dual Jacobi–Trudi formula,
-*Symmetric Functions and Hall Polynomials*, Chapter I, (3.5), using the existing
-`TauCeti.diagramSchurPoly_eq_det_esymmInt`.
+_Symmetric Functions and Hall Polynomials_, Chapter I, (3.5), using the existing
+{name}`TauCeti.diagramSchurPoly_eq_det_esymmInt`.
 -/
 
 public section
@@ -41,7 +45,7 @@ namespace TauCeti
 open MvPolynomial
 
 /-- The dual Jacobi–Trudi representative in the elementary Chern generators. The matrix
-has `N-a` rows and columns; its indices are integers, so negative indices give zero. -/
+has $`N-a` rows and columns; its indices are integers, so negative indices give zero. -/
 def circleSchurPolynomial (R : Type*) [CommRing R] (N a : ℕ) (μ : YoungDiagram) :
     MvPolynomial (Fin a ⊕ Fin (N - a)) R :=
   Matrix.det (Matrix.of fun i j : Fin (N - a) ↦
@@ -98,7 +102,7 @@ theorem aeval_circleSchurPolynomial {R : Type*} [CommRing R] (N a : ℕ) (μ : Y
   simp
 
 /-- A circle Schur representative has the prescribed quantum degree. This requires only
-the column bound on the diagram; it also holds when the number of rows exceeds `a`. -/
+the column bound on the diagram; it also holds when the number of rows exceeds {lean}`a`. -/
 theorem isWeightedHomogeneous_circleSchurPolynomial {R : Type*} [CommRing R]
     (N a : ℕ) (μ : YoungDiagram) (hμ : μ.rowLen 0 ≤ N - a) :
     IsWeightedHomogeneous

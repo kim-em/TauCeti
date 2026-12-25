@@ -11,6 +11,9 @@ public import TauCeti.KnotTheory.PDCode.Visit
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 import Mathlib.Logic.Equiv.Bool
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading Gauss codes from oriented PD-codes
@@ -27,14 +30,17 @@ counterclockwise order at crossings under an explicit half-edge identification, 
 preserves planarity. Reading the PD-code of a Gauss code in its original order recovers that
 Gauss code exactly.
 
-The component permutation is `OrientedPDCode.componentPermOutgoing`; the forward conversion
-is `BasedOrientedGaussCode.toOrientedPDCode`. Explicit crossing-free circles are ignored:
-a single Gauss word describes the component that meets the crossings.
+The component permutation is
+{name (full := TauCeti.OrientedPDCode.componentPermOutgoing)}`OrientedPDCode.componentPermOutgoing`;
+the forward conversion is
+{name (full := TauCeti.BasedOrientedGaussCode.toOrientedPDCode)}`BasedOrientedGaussCode.toOrientedPDCode`.
+Explicit crossing-free circles are ignored: a single Gauss word describes the component that meets
+the crossings.
 
 ## References
 
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1.
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1.
 -/
 
 public noncomputable section
@@ -44,7 +50,7 @@ namespace TauCeti.OrientedPDCode
 variable {n : ℕ}
 
 /-- Read the visits of a PD-code in a specified order. For a diagram traversal, the numbering
-must carry cyclic rotation to `componentPermOutgoing`; see `exists_gaussTraversal`.
+must carry cyclic rotation to {name}`componentPermOutgoing`; see {forward}`exists_gaussTraversal`.
 This construction reads all crossing-bearing components and ignores explicit crossing-free
 circles. -/
 def gaussCodeOfEquiv (D : OrientedPDCode n)

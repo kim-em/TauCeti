@@ -3966,3 +3966,5 @@
 2026-12-25 00:47:44 chunk 159: 500 files from TauCeti/GroupTheory/InfWord/Basic.lean to TauCeti/GroupTheory/SpecificGroups/CFSG/Tits/Basic.lean
 2026-12-25 01:24:52 chunk 159 done in 2228s: 500 files, chunk cost $36.85, escalated 134, errors 0; total 47051 files, $3044.13
 2026-12-25 01:24:54 chunk 160: 500 files from TauCeti/GroupTheory/SpecificGroups/CFSG/Tits/Carrier.lean to TauCeti/InformationTheory/SecretSharing/Realizability.lean
+2026-12-25 01:58:49 chunk 160 done in 2035s: 500 files, chunk cost $30.42, escalated 121, errors 0; total 47551 files, $3074.55
+2026-12-25 01:58:52 chunk 161: 500 files from TauCeti/InformationTheory/SecretSharing/Shamir.lean to TauCeti/KnotTheory/Khovanov/Resolution/Edge.lean

@@ -8,22 +8,25 @@ module
 public import TauCeti.KnotTheory.Foam.LabelingDatum.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.BaseChange
 public import Mathlib.Data.PNat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric-polynomial labelling data
 
-The natural-label datum assigns `R[x₁, …, xₐ]` invariant under permutations to label `a`.
+The natural-label datum assigns $`R[x_1, \ldots, x_a]` invariant under permutations to label $`a`.
 There is no bound on the label: the evaluation rank is not part of this datum. Its
-positive-label version is the restriction along `PNat.coeAddHom`. Label zero has only
+positive-label version is the restriction along {name}`PNat.coeAddHom`. Label zero has only
 scalar decorations, and extension of coefficients gives the same datum as constructing
 symmetric decorations directly over the new ring.
 
-In particular, taking `R = ℤ` gives integral decorations, and taking
-`R = MvPolynomial (Fin N) ℤ` gives equivariant decorations. The comparison uses
-`TauCeti.symmetricBaseChangeEquiv`, with no flatness assumption.
+In particular, taking $`R = \mathbb{Z}` gives integral decorations, and taking
+{forward_lean}`R = MvPolynomial (Fin N) ℤ` gives equivariant decorations. The comparison uses
+{name}`TauCeti.symmetricBaseChangeEquiv`, with no flatness assumption.
 
 The instances follow H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1,
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1,
 Examples 2.10–2.11. Elementary-symmetric coordinates use Mathlib's fundamental theorem
 of symmetric polynomials.
 -/
@@ -38,7 +41,7 @@ namespace TauCeti.LabelingDatum
 
 variable (R : Type*) [CommRing R]
 
-/-- Natural labels with symmetric-polynomial decorations over `R`. Labels are unbounded. -/
+/-- Natural labels with symmetric-polynomial decorations over {lean}`R`. Labels are unbounded. -/
 abbrev symmetric : LabelingDatum R where
   Label := ℕ
   Decoration a := symmetricSubalgebra (Fin a) R

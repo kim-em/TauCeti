@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Disjoint.Pairing
 
+set_option doc.verso true
+
 /-!
 # The disjoint contribution to the pentagon chain-map equation
 

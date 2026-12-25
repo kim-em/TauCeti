@@ -8,25 +8,27 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Horizontal
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Vertical
 
+set_option doc.verso true
+
 /-!
 # Monomial weights of initial-side commutation annuli
 
 The diagonal terms involving initial-side pentagons are thin vertical or horizontal annuli.
 Their constituent domains cover disjoint squares, so their composite monomial counts each
-covered `O`-marking once. This file gives the resulting formulas in both composition orders.
+covered $`O`-marking once. This file gives the resulting formulas in both composition orders.
 
 Vertical weights are products of at most one variable from each commuted column. Horizontal
-weights are the variable of the unique `O`-marking in the turn row. These formulas are in the
+weights are the variable of the unique $`O`-marking in the turn row. These formulas are in the
 variables of the commuted diagram and are ready to compare with the terminal-side annular terms
 in the commutation chain-map equation.
 
 ## References
 
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 
 This file adapts the terminal-side formalization in
-`TauCeti.KnotTheory.Grid.Commutation.Annulus.Weight`.
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Weight`.
 -/
 
 public section
@@ -38,7 +40,7 @@ variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n)
 variable (R : Type*) [CommSemiring R] {x : GridState n}
 
 /-- A vertical rectangle--initial-side pentagon annulus has one factor for each covered
-`O`-marking in the commuted columns. -/
+{name}`O`-marking in the commuted columns. -/
 theorem rectangleInitialPentagonWeight_of_same_side_order
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x)
     (hleft : D.first.left = D.second.left)
@@ -55,7 +57,7 @@ theorem rectangleInitialPentagonWeight_of_same_side_order
   simp only [Equiv.swap_apply_left, Equiv.swap_apply_right]
 
 /-- A vertical initial-side pentagon--rectangle annulus has one factor for each covered
-`O`-marking in the commuted columns. -/
+{name}`O`-marking in the commuted columns. -/
 theorem initialPentagonRectangleWeight_of_same_side_order
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x)
     (hleft : D.second.left = D.first.left)
@@ -73,7 +75,7 @@ theorem initialPentagonRectangleWeight_of_same_side_order
     Equiv.swap_apply_left, Equiv.swap_apply_right]
 
 /-- A horizontal rectangle--initial-side pentagon annulus contributes the turn row's variable
-unless the `O`-marking is in the omitted second commuted column. -/
+unless the {name}`O`-marking is in the omitted second commuted column. -/
 theorem rectangleInitialPentagonWeight_of_opposite_side_order
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x)
     (hleft : D.first.left = D.pentagon.right)
@@ -88,7 +90,7 @@ theorem rectangleInitialPentagonWeight_of_opposite_side_order
   rw [G.prod_OColumnsOfSquares_univ_erase_product_singleton]
 
 /-- A horizontal initial-side pentagon--rectangle annulus contributes the turn row's variable
-unless the `O`-marking is in the omitted first commuted column. -/
+unless the {name}`O`-marking is in the omitted first commuted column. -/
 theorem initialPentagonRectangleWeight_of_opposite_side_order
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x)
     (hleft : D.second.left = D.pentagon.right)
@@ -131,7 +133,7 @@ theorem initialPentagonRectangleWeight_of_mem_initialPentagonRectangleSameSideOr
     (G.pentagon_right_eq_finRotate_left_of_mem_initialPentagonRectangleSameSideOrder C x D hD)
 
 /-- Every counted horizontal rectangle--initial-side pentagon term contributes the variable of
-the unique `O`-marking in the turn row. -/
+the unique {name}`O`-marking in the turn row. -/
 @[simp]
 theorem rectangleInitialPentagonWeight_of_mem_rectangleInitialPentagonOppositeSideOrder
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x)
@@ -149,7 +151,7 @@ theorem rectangleInitialPentagonWeight_of_mem_rectangleInitialPentagonOppositeSi
   exact ite_eq_right (fun hO => G.disjoint (finRotate n C.column) (hO.trans hX.symm))
 
 /-- Every counted horizontal initial-side pentagon--rectangle term contributes the variable of
-the unique `O`-marking in the turn row. -/
+the unique {name}`O`-marking in the turn row. -/
 @[simp]
 theorem initialPentagonRectangleWeight_of_mem_initialPentagonRectangleOppositeSideOrder
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x)

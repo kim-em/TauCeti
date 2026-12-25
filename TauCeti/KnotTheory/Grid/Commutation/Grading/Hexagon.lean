@@ -8,49 +8,55 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Hexagon
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutation homotopy raises the Maslov grading by one
 
-Let `C` be a validated column commutation of a grid diagram `G`, exchanging the column
-`a = C.column` with the next column `b = finRotate n a`. The commutation homotopy
-`H : GC⁻(G) → GC⁻(G)` (`GridDiagram.commutationHomotopy`) counts empty hexagons carrying no
-`X`-marking. It is meant to satisfy `∂⁻ ∘ H + H ∘ ∂⁻ = 1 + Ψ ∘ Φ`, with `∂⁻` of bidegree `(-1, 0)`
-and the commutation maps `Φ`, `Ψ` of bidegree `(0, 0)`, so it should have bidegree `(1, 0)`. This
-file proves that it does.
+Let $`C` be a validated column commutation of a grid diagram $`G`, exchanging the column
+$`a = C.\mathrm{column}` with the next column $`b = \operatorname{finRotate}(n, a)`.
+The commutation homotopy
+$`H : GC^-(G) \to GC^-(G)`
+({name (full := TauCeti.GridDiagram.commutationHomotopy)}`GridDiagram.commutationHomotopy`) counts
+empty hexagons carrying no $`X`-marking. It is meant to satisfy
+$`\partial^- \circ H + H \circ \partial^- = 1 + \Psi \circ \Phi`, with $`\partial^-` of bidegree
+$`(-1, 0)` and the commutation maps $`\Phi`, $`\Psi` of bidegree $`(0, 0)`, so it should have
+bidegree $`(1, 0)`. This file proves that it does.
 
-A hexagon is the rectangle with the same corners with one column cut away, and that column holds
-one `O`-marking and one `X`-marking of the rectangle
-(`GridDiagram.OColumns_toGridRectangle_eq_insert_of_hexagon`,
-`GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon`). So for a hexagon
-`P` from `x` to `y` the rectangle formulas give
+A hexagon is the rectangle with the same corners with one column cut away, and that column holds one
+$`O`-marking and one $`X`-marking of the rectangle
+({name (full := TauCeti.GridDiagram.OColumns_toGridRectangle_eq_insert_of_hexagon)}`GridDiagram.OColumns_toGridRectangle_eq_insert_of_hexagon`,
+{name (full := TauCeti.GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon)}`GridDiagram.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon`).
+So for a hexagon $`P` from $`x` to $`y` the rectangle formulas give
 
-* `M_O(y) = M_O(x) + 1 + 2 #(𝕆 ∩ P)` if `P` is empty, since the rectangle is then empty and
-  carries `#(𝕆 ∩ P) + 1` `O`-markings;
-* `A(y) = A(x) + #(𝕆 ∩ P)` if `P` carries no `X`-marking, since the rectangle then carries one
-  `X`-marking and `#(𝕆 ∩ P) + 1` `O`-markings.
+* $`M_O(y) = M_O(x) + 1 + 2 \#(\mathbb{O} \cap P)` if $`P` is empty, since the rectangle is then
+  empty and carries $`\#(\mathbb{O} \cap P) + 1` $`O`-markings;
+* $`A(y) = A(x) + \#(\mathbb{O} \cap P)` if $`P` carries no $`X`-marking, since the rectangle then
+  carries one $`X`-marking and $`\#(\mathbb{O} \cap P) + 1` $`O`-markings.
 
-Since every variable has bidegree `(-2, -1)`, each term `V^{𝕆 ∩ P} · y` of `H(x)` has bidegree
-`(M_O(x) + 1, A(x))`. The same holds for hexagons turning on their initial side.
+Since every variable has bidegree $`(-2, -1)`, each term $`V^{\mathbb{O} \cap P} \cdot y` of $`H(x)`
+has bidegree $`(M_O(x) + 1, A(x))`. The same holds for hexagons turning on their initial side.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovOℤ_eq_of_isEmpty_hexagon`,
-  `TauCeti.GridDiagram.maslovOℤ_eq_of_isEmpty_initialHexagon`: the `O`-Maslov grading across an
-  empty hexagon.
-* `TauCeti.OddComponentGridDiagram.alexanderℤ_eq_of_disjoint_hexagon`,
-  `TauCeti.OddComponentGridDiagram.alexanderℤ_eq_of_disjoint_initialHexagon`: the Alexander
-  grading across a hexagon carrying no `X`-marking.
-* `TauCeti.OddComponentGridDiagram.hexagonMap_mem_bigradedChainMinusPiece`,
-  `TauCeti.OddComponentGridDiagram.initialHexagonMap_mem_bigradedChainMinusPiece`,
-  `TauCeti.OddComponentGridDiagram.commutationHomotopy_mem_bigradedChainMinusPiece`: the hexagon
-  maps and the commutation homotopy have bidegree `(1, 0)`.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_eq_of_isEmpty_hexagon`,
+  {forward}`TauCeti.GridDiagram.maslovOℤ_eq_of_isEmpty_initialHexagon`: the $`O`-Maslov grading
+  across an empty hexagon.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_eq_of_disjoint_hexagon`,
+  {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_eq_of_disjoint_initialHexagon`: the Alexander
+  grading across a hexagon carrying no $`X`-marking.
+* {forward}`TauCeti.OddComponentGridDiagram.hexagonMap_mem_bigradedChainMinusPiece`,
+  {forward}`TauCeti.OddComponentGridDiagram.initialHexagonMap_mem_bigradedChainMinusPiece`,
+  {forward}`TauCeti.OddComponentGridDiagram.commutationHomotopy_mem_bigradedChainMinusPiece`: the
+  hexagon maps and the commutation homotopy have bidegree $`(1, 0)`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical
   Surveys and Monographs 208, 2015, Section 5.1.
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), Section 3.1 (arXiv:math/0610559).
 -/
 
@@ -64,9 +70,10 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnCommutationData G) {x y : GridState n}
 
-/-- **The `O`-Maslov grading across an empty hexagon.** If `P` is an empty hexagon of the column
-commutation `C` from `x` to `y`, then `M_O(y) = M_O(x) + 1 + 2 #(𝕆 ∩ P)`. With every variable of
-weight `-2`, the term `V^{𝕆 ∩ P} · y` of the hexagon map lies one above `x` in the `O`-Maslov
+/-- *The {name}`O`-Maslov grading across an empty hexagon.* If {lean}`P` is an empty hexagon of the
+column commutation {name}`C` from {lean}`x` to {lean}`y`, then
+$`M_O(y) = M_O(x) + 1 + 2 \#(\mathbb{O} \cap P)`. With every variable of weight $`-2`, the term
+$`V^{\mathbb{O} \cap P} \cdot y` of the hexagon map lies one above {lean}`x` in the {name}`O`-Maslov
 grading. -/
 theorem maslovOℤ_eq_of_isEmpty_hexagon
     {P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y} (hP : P.IsEmpty) :
@@ -77,8 +84,8 @@ theorem maslovOℤ_eq_of_isEmpty_hexagon
   push_cast at h
   linarith
 
-/-- **The `O`-Maslov grading across an empty hexagon turning on its initial side**:
-`M_O(y) = M_O(x) + 1 + 2 #(𝕆 ∩ P)`. -/
+/-- *The {name}`O`-Maslov grading across an empty hexagon turning on its initial side*:
+$`M_O(y) = M_O(x) + 1 + 2 \#(\mathbb{O} \cap P)`. -/
 theorem maslovOℤ_eq_of_isEmpty_initialHexagon
     {P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y} (hP : P.IsEmpty) :
     G.maslovOℤ y = G.maslovOℤ x + 1 + 2 * ((G.OColumnsOfSquares P.coveredSquares).card : ℤ) := by
@@ -88,9 +95,9 @@ theorem maslovOℤ_eq_of_isEmpty_initialHexagon
   push_cast at h
   linarith
 
-/-- **The Alexander grading across a hexagon carrying no `X`-marking**, in its doubled integer
-form: such a hexagon from `x` to `y` raises it by twice the number of `O`-markings it carries,
-`2 A(y) = 2 A(x) + 2 #(𝕆 ∩ P)`. -/
+/-- *The Alexander grading across a hexagon carrying no {name}`X`-marking*, in its doubled integer
+form: such a hexagon from {lean}`x` to {lean}`y` raises it by twice the number of {name}`O`-markings
+it carries, $`2 A(y) = 2 A(x) + 2 \#(\mathbb{O} \cap P)`. -/
 theorem alexanderTwoℤ_eq_of_disjoint_hexagon
     {P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y}
     (hP : Disjoint P.coveredSquares G.XSet) :
@@ -101,8 +108,8 @@ theorem alexanderTwoℤ_eq_of_disjoint_hexagon
       Finset.card_insert_of_notMem (by simp [P.mem_coveredSquares])]
   · rw [G.XSet_inter_toGridRectangle_coveredSquares_of_disjoint_hexagon hP, Finset.card_singleton]
 
-/-- **The Alexander grading across a hexagon turning on its initial side and carrying no
-`X`-marking**, in its doubled integer form: `2 A(y) = 2 A(x) + 2 #(𝕆 ∩ P)`. -/
+/-- *The Alexander grading across a hexagon turning on its initial side and carrying no
+{name}`X`-marking*, in its doubled integer form: $`2 A(y) = 2 A(x) + 2 \#(\mathbb{O} \cap P)`. -/
 theorem alexanderTwoℤ_eq_of_disjoint_initialHexagon
     {P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y}
     (hP : Disjoint P.coveredSquares G.XSet) :
@@ -121,9 +128,9 @@ namespace OddComponentGridDiagram
 variable {n : ℕ} (G : OddComponentGridDiagram n) (C : GridDiagram.ColumnCommutationData G.val)
   {x y : GridState n}
 
-/-- **The Alexander grading across a hexagon carrying no `X`-marking**: such a hexagon from `x`
-to `y` raises the Alexander grading by the number of `O`-markings it carries,
-`A(y) = A(x) + #(𝕆 ∩ P)`. -/
+/-- *The Alexander grading across a hexagon carrying no {name}`X`-marking*: such a hexagon from
+{lean}`x` to {lean}`y` raises the Alexander grading by the number of $`O`-markings it carries,
+$`A(y) = A(x) + \#(\mathbb{O} \cap P)`. -/
 theorem alexanderℤ_eq_of_disjoint_hexagon
     {P : GridHexagonBetween C.column C.oppositeTurnRow C.turnRow x y}
     (hP : Disjoint P.coveredSquares G.val.XSet) :
@@ -132,8 +139,8 @@ theorem alexanderℤ_eq_of_disjoint_hexagon
   rw [← two_mul_alexanderℤ, ← two_mul_alexanderℤ] at h
   omega
 
-/-- **The Alexander grading across a hexagon turning on its initial side and carrying no
-`X`-marking**: `A(y) = A(x) + #(𝕆 ∩ P)`. -/
+/-- *The Alexander grading across a hexagon turning on its initial side and carrying no
+{name}`X`-marking*: $`A(y) = A(x) + \#(\mathbb{O} \cap P)`. -/
 theorem alexanderℤ_eq_of_disjoint_initialHexagon
     {P : GridInitialHexagonBetween C.column C.turnRow C.oppositeTurnRow x y}
     (hP : Disjoint P.coveredSquares G.val.XSet) :
@@ -142,7 +149,7 @@ theorem alexanderℤ_eq_of_disjoint_initialHexagon
   rw [← two_mul_alexanderℤ, ← two_mul_alexanderℤ] at h
   omega
 
-/-- Each monomial of a hexagon coefficient raises the bidegree by `(1, 0)`. -/
+/-- Each monomial of a hexagon coefficient raises the bidegree by $`(1, 0)`. -/
 private theorem monomialBidegree_add_of_mem_support_hexagonCoefficient (R : Type*)
     [CommSemiring R] (x y : GridState n) (w : Fin n →₀ ℕ)
     (hw : w ∈ (G.val.hexagonCoefficient R C x y).support) (e : Fin n →₀ ℕ) :
@@ -157,7 +164,7 @@ private theorem monomialBidegree_add_of_mem_support_hexagonCoefficient (R : Type
     (G.val.maslovOℤ_eq_of_isEmpty_hexagon C ((G.val.mem_hexagons P).mp hP).1)
     (by simpa using G.alexanderℤ_eq_of_disjoint_hexagon C ((G.val.mem_hexagons P).mp hP).2)
 
-/-- Each monomial of an initial-side hexagon coefficient raises the bidegree by `(1, 0)`. -/
+/-- Each monomial of an initial-side hexagon coefficient raises the bidegree by $`(1, 0)`. -/
 private theorem monomialBidegree_add_of_mem_support_initialHexagonCoefficient (R : Type*)
     [CommSemiring R] (x y : GridState n) (w : Fin n →₀ ℕ)
     (hw : w ∈ (G.val.initialHexagonCoefficient R C x y).support) (e : Fin n →₀ ℕ) :
@@ -173,9 +180,10 @@ private theorem monomialBidegree_add_of_mem_support_initialHexagonCoefficient (R
     (by simpa using
       G.alexanderℤ_eq_of_disjoint_initialHexagon C ((G.val.mem_initialHexagons P).mp hP).2)
 
-/-- **The hexagon map has bidegree `(1, 0)`.** The hexagon map of a validated column commutation
-`C` sends a chain of `GC⁻(G)` homogeneous of bidegree `g` to one homogeneous of bidegree
-`g + (1, 0)`: it raises the `O`-Maslov grading by one and preserves the Alexander grading. -/
+/-- *The hexagon map has bidegree $`(1, 0)`.* The hexagon map of a validated column commutation
+{name}`C` sends a chain of $`GC^-(G)` homogeneous of bidegree {lean}`g` to one homogeneous of
+bidegree $`g + (1, 0)`: it raises the $`O`-Maslov grading by one and preserves the Alexander
+grading. -/
 theorem hexagonMap_mem_bigradedChainMinusPiece (R : Type*) [CommSemiring R] {g : ℤ × ℤ}
     {c : GridChainMinus R n} (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.hexagonMap R C c ∈ G.bigradedChainMinusPiece R (g + (1, 0)) :=
@@ -183,7 +191,7 @@ theorem hexagonMap_mem_bigradedChainMinusPiece (R : Type*) [CommSemiring R] {g :
     (fun c y => by simp [G.val.hexagonMap_apply_apply R C]) (1, 0)
     (G.monomialBidegree_add_of_mem_support_hexagonCoefficient C R) hc
 
-/-- The map counting hexagons turning on their initial side has bidegree `(1, 0)`. -/
+/-- The map counting hexagons turning on their initial side has bidegree $`(1, 0)`. -/
 theorem initialHexagonMap_mem_bigradedChainMinusPiece (R : Type*) [CommSemiring R]
     {g : ℤ × ℤ} {c : GridChainMinus R n} (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.initialHexagonMap R C c ∈ G.bigradedChainMinusPiece R (g + (1, 0)) :=
@@ -191,8 +199,9 @@ theorem initialHexagonMap_mem_bigradedChainMinusPiece (R : Type*) [CommSemiring 
     (fun c y => by simp [G.val.initialHexagonMap_apply_apply R C]) (1, 0)
     (G.monomialBidegree_add_of_mem_support_initialHexagonCoefficient C R) hc
 
-/-- **The commutation homotopy has bidegree `(1, 0)`.** Counting hexagons of both kinds, it sends a
-chain of `GC⁻(G)` homogeneous of bidegree `g` to one homogeneous of bidegree `g + (1, 0)`. -/
+/-- *The commutation homotopy has bidegree $`(1, 0)`.* Counting hexagons of both kinds, it sends a
+chain of $`GC^-(G)` homogeneous of bidegree {lean}`g` to one homogeneous of bidegree $`g + (1, 0)`.
+-/
 theorem commutationHomotopy_mem_bigradedChainMinusPiece (R : Type*) [CommSemiring R]
     {g : ℤ × ℤ} {c : GridChainMinus R n} (hc : c ∈ G.bigradedChainMinusPiece R g) :
     G.val.commutationHomotopy R C c ∈ G.bigradedChainMinusPiece R (g + (1, 0)) := by

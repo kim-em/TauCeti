@@ -6,49 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.GaussCode.Polygon.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing a polygonal knot reverses its Gauss code
 
-The reversal `poly.reverse` of a polygonal knot `poly`, whose vertex `i` is vertex `-i` of `poly`,
-has the same edges as `poly` (`Polygon.boundary_reverse`) but runs through them in the opposite
-direction, starting from the same vertex `0`: it is the same knot with the opposite orientation.
-This file proves that its Gauss code is the reversal `TauCeti.BasedOrientedGaussCode.reverse` of
-the Gauss code of `poly`, up to a relabelling of the crossings
-(`Polygon.exists_gaussCode_reverse_eq_relabel_reverse`). So the two polygons have the same
+The reversal $`\operatorname{reverse}(\mathit{poly})` of a polygonal knot $`\mathit{poly}`, whose
+vertex $`i` is vertex $`-i` of $`\mathit{poly}`, has the same edges as $`\mathit{poly}`
+({name}`Polygon.boundary_reverse`) but runs through them in the opposite direction, starting from
+the same vertex $`0`: it is the same knot with the opposite orientation. This file proves that its
+Gauss code is the reversal {name}`TauCeti.BasedOrientedGaussCode.reverse` of the Gauss code of
+$`\mathit{poly}`, up to a relabelling of the crossings
+({forward}`Polygon.exists_gaussCode_reverse_eq_relabel_reverse`). So the two polygons have the same
 unoriented Gauss code, up to relabelling the crossings
-(`Polygon.exists_forgetOrientation_gaussCode_reverse_eq_relabel`): reading off the diagram of a
-regular projection is compatible with forgetting the orientation of the knot.
+({forward}`Polygon.exists_forgetOrientation_gaussCode_reverse_eq_relabel`): reading off the diagram
+of a regular projection is compatible with forgetting the orientation of the knot.
 
-Reversal keeps a polygon simple (`Polygon.isSimple_reverse_iff`) and a projection regular
-(`Polygon.isRegularProjection_reverse_iff`). As for the cyclic relabelling of the vertices
-(`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`), the numbers of crossings of
-the two codes are equal but not definitionally equal, and the codes are compared together with
-them.
+Reversal keeps a polygon simple ({name}`Polygon.isSimple_reverse_iff`) and a projection regular
+({name}`Polygon.isRegularProjection_reverse_iff`). As for the cyclic relabelling of the vertices
+({name (scope := "TauCeti.KnotTheory.GaussCode.Polygon.Rotate")}`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`),
+the numbers of crossings of the two codes are equal but not definitionally equal, and the codes are
+compared together with them.
 
-The traversal of `poly.reverse` at time `t` is the traversal of `poly` at time `-t`
-(`Polygon.boundaryParam_reverse`). No crossing time is an integer, since no vertex is a double
-point, so the change of time `t ↦ n - t` carries the crossing times of `poly` in `[0, n)` onto
-those of `poly.reverse`, reversing their order: the `i`-th visit of `poly.reverse` is at the point
-of the `i`-th visit from the end of `poly`. Corresponding visits are at the same point, so they
-have the same over/under data. The two strands through a crossing both run in the opposite
-direction, which does not change the orientation of the frame formed by their directions and the
-direction of projection, so the crossing signs agree. This is the sign convention of Lickorish,
-Chapter 1: the sign of a crossing of an oriented link does not change when the orientations of
-both strands are reversed.
+The traversal of $`\operatorname{reverse}(\mathit{poly})` at time $`t` is the traversal of
+$`\mathit{poly}` at time $`-t` ({name}`Polygon.boundaryParam_reverse`). No crossing time is an
+integer, since no vertex is a double point, so the change of time $`t \mapsto n - t` carries the
+crossing times of $`\mathit{poly}` in $`[0, n)` onto those of
+$`\operatorname{reverse}(\mathit{poly})`, reversing their order: the $`i`-th visit of
+$`\operatorname{reverse}(\mathit{poly})` is at the point of the $`i`-th visit from the end of
+$`\mathit{poly}`. Corresponding visits are at the same point, so they have the same over/under data.
+The two strands through a crossing both run in the opposite direction, which does not change the
+orientation of the frame formed by their directions and the direction of projection, so the crossing
+signs agree. This is the sign convention of Lickorish, Chapter 1: the sign of a crossing of an
+oriented link does not change when the orientations of both strands are reversed.
 
 ## Main results
 
-* `Polygon.exists_gaussCode_reverse_eq_relabel_reverse`: the Gauss code of `poly.reverse` is the
-  reversed Gauss code of `poly`, with the crossings relabelled.
-* `Polygon.exists_forgetOrientation_gaussCode_reverse_eq_relabel`: the unoriented Gauss codes of
-  `poly` and `poly.reverse` differ by a relabelling of the crossings.
+* {forward}`Polygon.exists_gaussCode_reverse_eq_relabel_reverse`: the Gauss code of
+  $`\operatorname{reverse}(\mathit{poly})` is the reversed Gauss code of $`\mathit{poly}`, with the
+  crossings relabelled.
+* {forward}`Polygon.exists_forgetOrientation_gaussCode_reverse_eq_relabel`: the unoriented Gauss
+  codes of $`\mathit{poly}` and {name}`Polygon.reverse` of $`\mathit{poly}` differ by a relabelling
+  of the crossings.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   oriented link diagrams, the reverse of a knot, and the sign of a crossing.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for regular projections of polygonal knots.
 -/
 
@@ -63,22 +70,23 @@ variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ}
 
 /-! ### The change of time -/
 
-/-- The traversal of `poly.reverse` at time `n - t` is the traversal of `poly` at time `t`. -/
+/-- The traversal of {lean}`poly.reverse` at time $`n - t` is the traversal of {lean}`poly` at time
+{lean}`t`. -/
 private theorem boundaryParam_reverse_natCast_sub (t : ℝ) :
     poly.reverse.boundaryParam (n - t) = poly.boundaryParam t := by
   rw [boundaryParam_reverse, neg_sub, poly.periodic_boundaryParam.sub_eq]
 
 omit [Module ℝ V] in
-/-- At time `n - t`, off the vertices, the reversal runs along an edge of `poly` in the opposite
-direction to the edge along which `poly` runs at time `t`. -/
+/-- At time $`n - t`, off the vertices, the reversal runs along an edge of {lean}`poly` in the
+opposite direction to the edge along which {lean}`poly` runs at time {lean}`t`. -/
 private theorem reverse_edge_vsub_natCast_sub {t : ℝ} (ht : Int.fract t ≠ 0) :
     poly.reverse (finRotate n (edgeIndexAt n (n - t))) -ᵥ poly.reverse (edgeIndexAt n (n - t)) =
       -(poly (finRotate n (edgeIndexAt n t)) -ᵥ poly (edgeIndexAt n t)) := by
   rw [periodic_edgeIndexAt.sub_eq', edgeIndexAt_neg ht]
   simp only [reverse_apply, Fin.finRotate_neg_finRotate, neg_neg, neg_vsub_eq_vsub_rev]
 
-/-- The change of time `t ↦ n - t` carries the crossing times of `poly` onto those of
-`poly.reverse`. -/
+/-- The change of time $`t \mapsto n - t` carries the crossing times of {lean}`poly` onto those of
+{lean}`poly.reverse`. -/
 private theorem image_natCast_sub_crossingTimes
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) :
     (fun t ↦ (n : ℝ) - t) '' poly.crossingTimes p₀ d = poly.reverse.crossingTimes p₀ d := by
@@ -102,8 +110,8 @@ private theorem image_natCast_sub_crossingTimes
     rw [← boundaryParam_reverse_natCast_sub, sub_sub_cancel, ← hDP]
     exact ht'₂
 
-/-- **Visit times after reversal.** The `j`-th visit of `poly.reverse` is at time `n - t`, where
-`t` is the time of the `j`-th visit from the end of `poly`. -/
+/-- *Visit times after reversal.* The {lean}`j`-th visit of {lean}`poly.reverse` is at time
+$`n - t`, where $`t` is the time of the {lean}`j`-th visit from the end of {lean}`poly`. -/
 private theorem visitTime_reverse (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (hs' : poly.reverse.IsSimple ℝ)
     (hπ' : poly.reverse.IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -125,12 +133,12 @@ private theorem visitTime_reverse (hs : poly.IsSimple ℝ)
 
 /-! ### The Gauss code -/
 
-/-- **Reversing a polygonal knot reverses its Gauss code.** Let `poly` be a simple polygon in a
-three-dimensional real affine space, oriented by the basis `b`, and let the projection along `d`
-be regular. Then the Gauss code of its reversal `poly.reverse`, which traverses the same knot in
-the opposite direction from the same vertex, is the reversed Gauss code of `poly`, with the
-crossings relabelled. The numbers of crossings agree, and the codes are compared together with
-them. -/
+/-- *Reversing a polygonal knot reverses its Gauss code.* Let {lean}`poly` be a simple polygon in a
+three-dimensional real affine space, oriented by the basis {lean}`b`, and let the projection along
+{lean}`d` be regular. Then the Gauss code of its reversal {lean}`poly.reverse`, which traverses the
+same knot in the opposite direction from the same vertex, is the reversed Gauss code of
+{lean}`poly`, with the crossings relabelled. The numbers of crossings agree, and the codes are
+compared together with them. -/
 theorem exists_gaussCode_reverse_eq_relabel_reverse (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) :
     ∃ e : Equiv.Perm (Fin ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2)),
@@ -185,9 +193,9 @@ theorem exists_gaussCode_reverse_eq_relabel_reverse (hs : poly.IsSimple ℝ)
     (fun i ↦ by simpa only [BasedOrientedGaussCode.over_reverse,
       BasedOrientedGaussCode.visit_reverse, BasedOrientedGaussCode.sign_reverse] using hsign i)
 
-/-- **Reversing a polygonal knot keeps its unoriented Gauss code.** Under the hypotheses of
-`Polygon.exists_gaussCode_reverse_eq_relabel_reverse`, the unoriented Gauss codes of `poly` and of
-its reversal `poly.reverse` differ by a relabelling of the crossings. -/
+/-- *Reversing a polygonal knot keeps its unoriented Gauss code.* Under the hypotheses of
+{name}`Polygon.exists_gaussCode_reverse_eq_relabel_reverse`, the unoriented Gauss codes of
+{lean}`poly` and of its reversal {lean}`poly.reverse` differ by a relabelling of the crossings. -/
 theorem exists_forgetOrientation_gaussCode_reverse_eq_relabel (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) :
     ∃ e : Equiv.Perm (Fin ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2)),

@@ -13,61 +13,67 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
 import TauCeti.Geometry.Manifold.Orientation.Glue
 import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing knot cobordisms
 
-Knot cobordisms compose: a cobordism `S₁` from `K₀` to `K₁` followed by a cobordism `S₂` from `K₁`
-to `K₂` is a cobordism from `K₀` to `K₂`, obtained by stacking the surface of `S₂` on top of that
-of `S₁` in `Sⁿ × [0, 1]`. This is the composition operation that a category whose morphisms are
-knot cobordisms would use, and with the genus it is the step behind the triangle inequality for the
-cobordism distance.
+Knot cobordisms compose: a cobordism $`S_1` from $`K_0` to $`K_1` followed by a cobordism $`S_2`
+from $`K_1` to $`K_2` is a cobordism from $`K_0` to $`K_2`, obtained by stacking the surface of
+$`S_2` on top of that of $`S_1` in $`S^n \times [0, 1]`. This is the composition operation that a
+category whose morphisms are knot cobordisms would use, and with the genus it is the step behind the
+triangle inequality for the cobordism distance.
 
-Knot cobordisms are recorded in collared form (`TauCeti.KnotCobordism`): a boundaryless surface,
-smoothly embedded in `Sⁿ × ℝ`, which is the cylinder over the initial knot at heights at most `ε`
-and the cylinder over the final knot at heights at least `1 - ε`. The composite
-`TauCeti.KnotCobordism.trans` halves the heights of `S₁`, so that its part over `Sⁿ × [0, 1]` goes
-to the heights `[0, 1 / 2]`, and moves the heights `t` of `S₂` to `(t + 1) / 2`, so that its part
-over `Sⁿ × [0, 1]` goes to `[1 / 2, 1]`; the cylinder ends go along. In a band of heights around
-`1 / 2` both rescaled surfaces are the same cylinder over `K₁`. The surface of the composite is
-glued from the part of `S₁` below the top of that band and the part of `S₂` above its bottom,
-identifying the points with the same image in `Sⁿ × ℝ`:
+Knot cobordisms are recorded in collared form ({name}`TauCeti.KnotCobordism`): a boundaryless
+surface, smoothly embedded in $`S^n \times \mathbb{R}`, which is the cylinder over the initial knot
+at heights at most $`\varepsilon` and the cylinder over the final knot at heights at least
+$`1 - \varepsilon`. The composite {forward}`TauCeti.KnotCobordism.trans` halves the heights of
+$`S_1`, so that its part over $`S^n \times [0, 1]` goes to the heights $`[0, 1 / 2]`, and moves the
+heights $`t` of $`S_2` to $`(t + 1) / 2`, so that its part over $`S^n \times [0, 1]` goes to
+$`[1 / 2, 1]`; the cylinder ends go along. In a band of heights around $`1 / 2` both rescaled
+surfaces are the same cylinder over $`K_1`. The surface of the composite is glued from the part of
+$`S_1` below the top of that band and the part of $`S_2` above its bottom, identifying the points
+with the same image in $`S^n \times \mathbb{R}`:
 
 * its charts are pushed forward from the two parts along the quotient map, which has smooth local
   deck transformations because a smooth map into the image of a smooth embedding factors smoothly
-  through it (`Manifold.IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq`);
-* its embedding into `Sⁿ × ℝ` is a topological embedding by construction, and an immersion because
-  on each part it is a rescaled embedding of `S₁` or `S₂` read through a local diffeomorphism;
-* it is connected, being the union of the two halves with their heights pushed towards `1 / 2`,
-  two connected sets meeting along `K₁ × {1 / 2}`;
-* it is orientable: the overlap of the two parts is a connected annulus, so orientations of `S₁`
-  and `S₂` can be chosen to agree on it, and they are then glued to an orientation of the
-  composite (`TauCeti.Manifold.Orientation.glue`).
+  through it ({name}`Manifold.IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq`);
+* its embedding into $`S^n \times \mathbb{R}` is a topological embedding by construction, and an
+  immersion because on each part it is a rescaled embedding of $`S_1` or $`S_2` read through a local
+  diffeomorphism;
+* it is connected, being the union of the two halves with their heights pushed towards $`1 / 2`,
+  two connected sets meeting along $`K_1 \times \{1 / 2\}`;
+* it is orientable: the overlap of the two parts is a connected annulus, so orientations of $`S_1`
+  and $`S_2` can be chosen to agree on it, and they are then glued to an orientation of the
+  composite ({name}`TauCeti.Manifold.Orientation.glue`).
 
-The embedded surface of the composite is described by `TauCeti.KnotCobordism.range_toFun_trans`:
-at heights at most `1 / 2` it is the part of `S₁` at heights at most `1`, with halved heights
-(`TauCeti.KnotCobordism.range_toFun_trans_inter_snd_le`), and at heights at least `1 / 2` the part
-of `S₂` at heights at least `0`, with heights moved to `(t + 1) / 2`
-(`TauCeti.KnotCobordism.range_toFun_trans_inter_le_snd`). Classically the genus of the composite
-is the sum of the genera; that computation, which gives the triangle inequality for the cobordism
-distance, is not done here.
+The embedded surface of the composite is described by
+{forward}`TauCeti.KnotCobordism.range_toFun_trans`: at heights at most $`1 / 2` it is the part of
+$`S_1` at heights at most $`1`, with halved heights
+({forward}`TauCeti.KnotCobordism.range_toFun_trans_inter_snd_le`), and at heights at least $`1 / 2`
+the part of $`S_2` at heights at least $`0`, with heights moved to $`(t + 1) / 2`
+({forward}`TauCeti.KnotCobordism.range_toFun_trans_inter_le_snd`). Classically the genus of the
+composite is the sum of the genera; that computation, which gives the triangle inequality for the
+cobordism distance, is not done here.
 
 ## Main definitions
 
-* `TauCeti.KnotCobordism.trans`: the composite of two knot cobordisms.
+* {forward}`TauCeti.KnotCobordism.trans`: the composite of two knot cobordisms.
 
 ## Main results
 
-* `TauCeti.KnotCobordism.range_toFun_trans`: the embedded surface of the composite.
-* `TauCeti.KnotCobordism.range_toFun_trans_inter_snd_le`,
-  `TauCeti.KnotCobordism.range_toFun_trans_inter_le_snd`: the lower and upper halves of the
+* {forward}`TauCeti.KnotCobordism.range_toFun_trans`: the embedded surface of the composite.
+* {forward}`TauCeti.KnotCobordism.range_toFun_trans_inter_snd_le`,
+  {forward}`TauCeti.KnotCobordism.range_toFun_trans_inter_le_snd`: the lower and upper halves of the
   embedded surface of the composite.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8, for
   knot cobordism.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 15, for gluing orientations along a connected overlap.
 -/
 
@@ -88,11 +94,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-! ### The two halves of the composite -/
 
-/-- The width of the collar at the top of `S₁` used for the composite, at most `1 / 2`. -/
+/-- The width of the collar at the top of {lean}`S₁` used for the composite, at most $`1 / 2`. -/
 private def topWidth : ℝ :=
   min S₁.exists_pos_range_inter_le_snd.choose (1 / 2)
 
-/-- The width of the collar at the bottom of `S₂` used for the composite, at most `1 / 2`. -/
+/-- The width of the collar at the bottom of {lean}`S₂` used for the composite, at most $`1 / 2`. -/
 private def botWidth : ℝ :=
   min S₂.exists_pos_range_inter_snd_le.choose (1 / 2)
 
@@ -106,7 +112,8 @@ private theorem topWidth_le : topWidth S₁ ≤ 1 / 2 := min_le_right _ _
 
 private theorem botWidth_le : botWidth S₂ ≤ 1 / 2 := min_le_right _ _
 
-/-- Above height `1 - topWidth S₁`, the surface of `S₁` is the cylinder over `K₁`. -/
+/-- Above height {lean}`1 - topWidth S₁`, the surface of {lean}`S₁` is the cylinder over {lean}`K₁`.
+-/
 private theorem mem_range_iff_of_topWidth_le {p : sphere (0 : E) 1 × ℝ}
     (hp : 1 - topWidth S₁ ≤ p.2) : p ∈ range S₁.toFun ↔ p.1 ∈ range K₁ := by
   have h := Set.ext_iff.1 S₁.exists_pos_range_inter_le_snd.choose_spec.2 p
@@ -115,7 +122,7 @@ private theorem mem_range_iff_of_topWidth_le {p : sphere (0 : E) 1 × ℝ}
   simp only [mem_inter_iff, mem_ofPred_eq, mem_prod, mem_Ici] at h
   exact ⟨fun hr ↦ (h.1 ⟨hr, hp'⟩).1, fun hK ↦ (h.2 ⟨hK, hp'⟩).1⟩
 
-/-- Below height `botWidth S₂`, the surface of `S₂` is the cylinder over `K₁`. -/
+/-- Below height {lean}`botWidth S₂`, the surface of {lean}`S₂` is the cylinder over {lean}`K₁`. -/
 private theorem mem_range_iff_of_le_botWidth {p : sphere (0 : E) 1 × ℝ}
     (hp : p.2 ≤ botWidth S₂) : p ∈ range S₂.toFun ↔ p.1 ∈ range K₁ := by
   have h := Set.ext_iff.1 S₂.exists_pos_range_inter_snd_le.choose_spec.2 p
@@ -124,12 +131,12 @@ private theorem mem_range_iff_of_le_botWidth {p : sphere (0 : E) 1 × ℝ}
   simp only [mem_inter_iff, mem_ofPred_eq, mem_prod, mem_Iic] at h
   exact ⟨fun hr ↦ (h.1 ⟨hr, hp'⟩).1, fun hK ↦ (h.2 ⟨hK, hp'⟩).1⟩
 
-/-- The lower half of the composite: the surface of `S₁` with its heights halved. -/
+/-- The lower half of the composite: the surface of {lean}`S₁` with its heights halved. -/
 private def lower (x : S₁.carrier) : sphere (0 : E) 1 × ℝ :=
   ((S₁.toFun x).1, (S₁.toFun x).2 / 2)
 
-/-- The upper half of the composite: the surface of `S₂` with its heights `t` moved to
-`(t + 1) / 2`. -/
+/-- The upper half of the composite: the surface of {lean}`S₂` with its heights $`t` moved to
+$`(t + 1) / 2`. -/
 private def upper (y : S₂.carrier) : sphere (0 : E) 1 × ℝ :=
   ((S₂.toFun y).1, ((S₂.toFun y).2 + 1) / 2)
 
@@ -161,33 +168,33 @@ private theorem mem_range_upper_iff {p : sphere (0 : E) 1 × ℝ} :
     p ∈ range (upper S₂) ↔ (p.1, 2 * p.2 - 1) ∈ range S₂.toFun := by
   simp [mem_range, Prod.ext_iff, upper, div_eq_iff, eq_sub_iff_add_eq, mul_comm]
 
-/-- Above height `(1 - topWidth S₁) / 2`, the lower half is the cylinder over `K₁`. -/
+/-- Above height {lean}`(1 - topWidth S₁) / 2`, the lower half is the cylinder over {lean}`K₁`. -/
 private theorem mem_range_lower_iff_of_le {p : sphere (0 : E) 1 × ℝ}
     (hp : (1 - topWidth S₁) / 2 ≤ p.2) : p ∈ range (lower S₁) ↔ p.1 ∈ range K₁ := by
   rw [mem_range_lower_iff]
   exact mem_range_iff_of_topWidth_le S₁ (by dsimp only; linarith)
 
-/-- Below height `(1 + botWidth S₂) / 2`, the upper half is the cylinder over `K₁`. -/
+/-- Below height {lean}`(1 + botWidth S₂) / 2`, the upper half is the cylinder over {lean}`K₁`. -/
 private theorem mem_range_upper_iff_of_le {p : sphere (0 : E) 1 × ℝ}
     (hp : p.2 ≤ (1 + botWidth S₂) / 2) : p ∈ range (upper S₂) ↔ p.1 ∈ range K₁ := by
   rw [mem_range_upper_iff]
   exact mem_range_iff_of_le_botWidth S₂ (by dsimp only; linarith)
 
-/-- In the band of heights between `(1 - topWidth S₁) / 2` and `(1 + botWidth S₂) / 2` the two
-halves are the same cylinder over `K₁`. -/
+/-- In the band of heights between {lean}`(1 - topWidth S₁) / 2` and {lean}`(1 + botWidth S₂) / 2`
+the two halves are the same cylinder over {lean}`K₁`. -/
 private theorem mem_range_lower_iff_mem_range_upper {p : sphere (0 : E) 1 × ℝ}
     (h₁ : (1 - topWidth S₁) / 2 ≤ p.2) (h₂ : p.2 ≤ (1 + botWidth S₂) / 2) :
     p ∈ range (lower S₁) ↔ p ∈ range (upper S₂) :=
   (mem_range_lower_iff_of_le S₁ h₁).trans (mem_range_upper_iff_of_le S₂ h₂).symm
 
-/-- The part of `S₁` used for the composite: the points below height `1 + botWidth S₂`, which
-lie below height `(1 + botWidth S₂) / 2` in the lower half. -/
+/-- The part of {lean}`S₁` used for the composite: the points below height {lean}`1 + botWidth S₂`,
+which lie below height {lean}`(1 + botWidth S₂) / 2` in the lower half. -/
 private def lowerPiece : TopologicalSpace.Opens S₁.carrier :=
   ⟨{x | (S₁.toFun x).2 < 1 + botWidth S₂},
     isOpen_lt (continuous_snd.comp S₁.isSmoothEmbedding.isEmbedding.continuous) continuous_const⟩
 
-/-- The part of `S₂` used for the composite: the points above height `-topWidth S₁`, which lie
-above height `(1 - topWidth S₁) / 2` in the upper half. -/
+/-- The part of {lean}`S₂` used for the composite: the points above height {lean}`-topWidth S₁`,
+which lie above height {lean}`(1 - topWidth S₁) / 2` in the upper half. -/
 private def upperPiece : TopologicalSpace.Opens S₂.carrier :=
   ⟨{y | -topWidth S₁ < (S₂.toFun y).2},
     isOpen_lt continuous_const (continuous_snd.comp S₂.isSmoothEmbedding.isEmbedding.continuous)⟩
@@ -210,11 +217,11 @@ private theorem mem_upperPiece_iff {y : S₂.carrier} :
   rw [mem_upperPiece, upper_snd]
   constructor <;> intro h <;> linarith
 
-/-- The disjoint union of the two parts of `S₁` and `S₂` used for the composite. -/
+/-- The disjoint union of the two parts of {lean}`S₁` and {lean}`S₂` used for the composite. -/
 private abbrev Pieces : Type :=
   lowerPiece S₁ S₂ ⊕ upperPiece S₁ S₂
 
-/-- The embedding of each part into `Sⁿ × ℝ`, through the lower and upper halves. -/
+/-- The embedding of each part into $`S^n \times \mathbb{R}`, through the lower and upper halves. -/
 private def piecesMap : Pieces S₁ S₂ → sphere (0 : E) 1 × ℝ :=
   Sum.elim (fun x ↦ lower S₁ x) (fun y ↦ upper S₂ y)
 
@@ -229,15 +236,15 @@ private theorem piecesMap_inr (y : upperPiece S₁ S₂) : piecesMap S₁ S₂ (
 /-! ### The surface of the composite -/
 
 /-- The surface of the composite: the two parts glued along the points with the same image in
-`Sⁿ × ℝ`. -/
+$`S^n \times \mathbb{R}`. -/
 private def Stack : Type :=
   Quotient (Setoid.ker (piecesMap S₁ S₂))
 
-/-- The embedding of the surface of the composite into `Sⁿ × ℝ`. -/
+/-- The embedding of the surface of the composite into $`S^n \times \mathbb{R}`. -/
 private def stackMap : Stack S₁ S₂ → sphere (0 : E) 1 × ℝ :=
   Setoid.kerLift (piecesMap S₁ S₂)
 
-/-- The surface of the composite carries the topology of its image in `Sⁿ × ℝ`. -/
+/-- The surface of the composite carries the topology of its image in $`S^n \times \mathbb{R}`. -/
 private instance : TopologicalSpace (Stack S₁ S₂) :=
   .induced (stackMap S₁ S₂) inferInstance
 
@@ -268,7 +275,7 @@ private theorem continuous_proj : Continuous (proj S₁ S₂) :=
       (isSmoothEmbedding_upper S₂).isEmbedding.continuous.comp continuous_subtypeVal⟩
 
 /-- The range of the lower part in the composite: the points below height
-`(1 + botWidth S₂) / 2`. -/
+{lean}`(1 + botWidth S₂) / 2`. -/
 private theorem range_proj_inl :
     range (proj S₁ S₂ ∘ Sum.inl) = {t | (stackMap S₁ S₂ t).2 < (1 + botWidth S₂) / 2} := by
   ext t
@@ -289,7 +296,7 @@ private theorem range_proj_inl :
     exact hz
 
 /-- The range of the upper part in the composite: the points above height
-`(1 - topWidth S₁) / 2`. -/
+{lean}`(1 - topWidth S₁) / 2`. -/
 private theorem range_proj_inr :
     range (proj S₁ S₂ ∘ Sum.inr) = {t | (1 - topWidth S₁) / 2 < (stackMap S₁ S₂ t).2} := by
   ext t
@@ -349,10 +356,11 @@ private theorem contMDiff_piecesMap :
   ((isSmoothEmbedding_lower S₁).isImmersion.contMDiff.comp contMDiff_subtypeVal).sumElim
     ((isSmoothEmbedding_upper S₂).isImmersion.contMDiff.comp contMDiff_subtypeVal)
 
-/-- Let `ι : W → Pieces S₁ S₂` include a part `W`, so that `ι` followed by the quotient map is an
-open embedding, and let `ι` followed by the embedding into `Sⁿ × ℝ` be an immersion at `w`. Then a
-point `z` of the parts with the same image in the composite as `ι w` is sent to `w` by a map to
-`W`, smooth at `z`, under which the composite agrees with the quotient map near `z`. -/
+/-- Let {lean}`ι : W → Pieces S₁ S₂` include a part {lean}`W`, so that {lean}`ι` followed by the
+quotient map is an open embedding, and let {lean}`ι` followed by the embedding into
+$`S^n \times \mathbb{R}` be an immersion at {lean}`w`. Then a point {lean}`z` of the parts with the
+same image in the composite as {lean}`ι w` is sent to {lean}`w` by a map to {lean}`W`, smooth at
+{lean}`z`, under which the composite agrees with the quotient map near {lean}`z`. -/
 private theorem exists_deck {W : Type}
     [TopologicalSpace W] [ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) ℝ) W]
     {ι : W → Pieces S₁ S₂} (hι : IsOpenEmbedding (proj S₁ S₂ ∘ ι)) {w : W}
@@ -405,8 +413,8 @@ private theorem isLocalDiffeomorph_proj_inr :
     IsLocalDiffeomorph ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 1).prod 𝓘(ℝ)) ∞ (proj S₁ S₂ ∘ Sum.inr) :=
   fun y ↦ (isLocalDiffeomorph_sumInr y).comp (hg := isLocalDiffeomorph_proj S₁ S₂ _)
 
-/-- The surface of the composite is smoothly embedded in `Sⁿ × ℝ`: on each part its embedding is
-a half of the composite, read through a local diffeomorphism. -/
+/-- The surface of the composite is smoothly embedded in $`S^n \times \mathbb{R}`: on each part its
+embedding is a half of the composite, read through a local diffeomorphism. -/
 private theorem isSmoothEmbedding_stackMap :
     IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) ∞ (stackMap S₁ S₂) := by
   refine ⟨isImmersion_iff_forall_isImmersionAt.2 fun t ↦ ?_, isEmbedding_stackMap S₁ S₂⟩
@@ -419,8 +427,8 @@ private theorem isSmoothEmbedding_stackMap :
       (g := proj S₁ S₂ ∘ Sum.inr) (isLocalDiffeomorph_proj_inr S₁ S₂ y)).1
       (isImmersionAt_upper_val S₁ S₂ y)
 
-/-- The image of the composite: the lower half below height `(1 + botWidth S₂) / 2` and the upper
-half above height `(1 - topWidth S₁) / 2`. -/
+/-- The image of the composite: the lower half below height {lean}`(1 + botWidth S₂) / 2` and the
+upper half above height {lean}`(1 - topWidth S₁) / 2`. -/
 private theorem mem_range_stackMap_iff {p : sphere (0 : E) 1 × ℝ} :
     p ∈ range (stackMap S₁ S₂) ↔ (p ∈ range (lower S₁) ∧ p.2 < (1 + botWidth S₂) / 2) ∨
       (p ∈ range (upper S₂) ∧ (1 - topWidth S₁) / 2 < p.2) := by
@@ -445,7 +453,7 @@ private theorem half_lt_add : 1 / 2 < (1 + botWidth S₂) / 2 := by
 private theorem add_le_three_quarters : (1 + botWidth S₂) / 2 ≤ 3 / 4 := by
   linarith [botWidth_le S₂]
 
-/-- At heights at most `1 / 2`, the image of the composite is the lower half. -/
+/-- At heights at most $`1 / 2`, the image of the composite is the lower half. -/
 private theorem mem_range_lower_of_mem_range_stackMap {p : sphere (0 : E) 1 × ℝ}
     (hp : p ∈ range (stackMap S₁ S₂)) (hle : p.2 ≤ 1 / 2) : p ∈ range (lower S₁) := by
   rcases (mem_range_stackMap_iff S₁ S₂).1 hp with ⟨hl, -⟩ | ⟨hu, hp'⟩
@@ -453,7 +461,7 @@ private theorem mem_range_lower_of_mem_range_stackMap {p : sphere (0 : E) 1 × �
   · exact (mem_range_lower_iff_mem_range_upper S₁ S₂ hp'.le
       (hle.trans (half_lt_add S₂).le)).2 hu
 
-/-- At heights at least `1 / 2`, the image of the composite is the upper half. -/
+/-- At heights at least $`1 / 2`, the image of the composite is the upper half. -/
 private theorem mem_range_upper_of_mem_range_stackMap {p : sphere (0 : E) 1 × ℝ}
     (hp : p ∈ range (stackMap S₁ S₂)) (hle : 1 / 2 ≤ p.2) : p ∈ range (upper S₂) := by
   rcases (mem_range_stackMap_iff S₁ S₂).1 hp with ⟨hl, hp'⟩ | ⟨hu, -⟩
@@ -461,8 +469,8 @@ private theorem mem_range_upper_of_mem_range_stackMap {p : sphere (0 : E) 1 × �
       hp'.le).1 hl
   · exact hu
 
-/-- The image of the composite is the union of the lower half with its heights capped at `1 / 2`
-and the upper half with its heights raised to at least `1 / 2`. -/
+/-- The image of the composite is the union of the lower half with its heights capped at $`1 / 2`
+and the upper half with its heights raised to at least $`1 / 2`. -/
 private theorem range_stackMap_eq_union :
     range (stackMap S₁ S₂) =
       range ((fun p : sphere (0 : E) 1 × ℝ ↦ (p.1, min p.2 (1 / 2))) ∘ lower S₁) ∪
@@ -501,8 +509,8 @@ private theorem range_stackMap_eq_union :
         exact .inr ⟨(mem_range_upper_iff_of_le S₂ h₂.le).2 hK, h₁⟩
 
 /-- The image of the composite is preconnected: it is the union of the lower half with its
-heights capped at `1 / 2` and the upper half with its heights raised to at least `1 / 2`, two
-connected sets meeting along the circle `K₁` at height `1 / 2`. -/
+heights capped at $`1 / 2` and the upper half with its heights raised to at least $`1 / 2`, two
+connected sets meeting along the circle {lean}`K₁` at height $`1 / 2`. -/
 private theorem isPreconnected_range_stackMap : IsPreconnected (range (stackMap S₁ S₂)) := by
   let P : sphere (0 : E) 1 × ℝ → sphere (0 : E) 1 × ℝ := fun p ↦ (p.1, min p.2 (1 / 2))
   let Q : sphere (0 : E) 1 × ℝ → sphere (0 : E) 1 × ℝ := fun p ↦ (p.1, max p.2 (1 / 2))
@@ -537,9 +545,9 @@ private instance : ConnectedSpace (Stack S₁ S₂) := by
   rw [image_univ]
   exact isPreconnected_range_stackMap S₁ S₂
 
-/-- The part of the composite over the slab `Sⁿ × [0, 1]` is compact: it is the union of the
-parts of the two halves over the slabs `Sⁿ × [0, 1 / 2]` and `Sⁿ × [1 / 2, 1]`, which are the
-images of the compact parts of `S₁` and `S₂` over `Sⁿ × [0, 1]`. -/
+/-- The part of the composite over the slab $`S^n \times [0, 1]` is compact: it is the union of the
+parts of the two halves over the slabs $`S^n \times [0, 1 / 2]` and $`S^n \times [1 / 2, 1]`, which
+are the images of the compact parts of {lean}`S₁` and {lean}`S₂` over $`S^n \times [0, 1]`. -/
 private theorem isCompact_preimage_Icc_stackMap :
     IsCompact {t : Stack S₁ S₂ | (stackMap S₁ S₂ t).2 ∈ Icc (0 : ℝ) 1} := by
   have hL : IsCompact (lower S₁ '' {x | (S₁.toFun x).2 ∈ Icc (0 : ℝ) 1}) :=
@@ -578,7 +586,7 @@ private theorem isCompact_preimage_Icc_stackMap :
       rw [hyt] at hy2
       constructor <;> linarith [hy.1, hy.2]
 
-/-- Near height `0` the composite is the cylinder over `K₀`, as `S₁` is. -/
+/-- Near height $`0` the composite is the cylinder over {lean}`K₀`, as {lean}`S₁` is. -/
 private theorem exists_pos_range_stackMap_inter_snd_le :
     ∃ ε > 0, range (stackMap S₁ S₂) ∩ {p | p.2 ≤ ε} = range K₀ ×ˢ Iic ε := by
   obtain ⟨ε₀, hε₀, h₀⟩ := S₁.exists_pos_range_inter_snd_le
@@ -598,7 +606,7 @@ private theorem exists_pos_range_stackMap_inter_snd_le :
     refine ⟨(mem_range_stackMap_iff S₁ S₂).2
       (.inl ⟨(mem_range_lower_iff S₁).2 (key.2 ⟨hK, by linarith⟩).1, by linarith⟩), hle⟩
 
-/-- Near height `1` the composite is the cylinder over `K₂`, as `S₂` is. -/
+/-- Near height $`1` the composite is the cylinder over {lean}`K₂`, as {lean}`S₂` is. -/
 private theorem exists_pos_range_stackMap_inter_le_snd :
     ∃ ε > 0, range (stackMap S₁ S₂) ∩ {p | 1 - ε ≤ p.2} = range K₂ ×ˢ Ici (1 - ε) := by
   obtain ⟨ε₃, hε₃, h₃⟩ := S₂.exists_pos_range_inter_le_snd
@@ -621,7 +629,7 @@ private theorem exists_pos_range_stackMap_inter_le_snd :
 /-! ### Orientability of the composite -/
 
 /-- The overlap of the two parts, read in the lower part: the points above height
-`(1 - topWidth S₁) / 2` in the lower half, where it is the cylinder over `K₁`. -/
+{lean}`(1 - topWidth S₁) / 2` in the lower half, where it is the cylinder over {lean}`K₁`. -/
 private def overlap : TopologicalSpace.Opens (lowerPiece S₁ S₂) :=
   ⟨{q | (1 - topWidth S₁) / 2 < (lower S₁ q).2}, isOpen_lt continuous_const (continuous_snd.comp
     ((isSmoothEmbedding_lower S₁).isEmbedding.continuous.comp continuous_subtypeVal))⟩
@@ -663,7 +671,7 @@ private theorem isLocalDiffeomorph_transition :
     ((isOpenEmbedding_proj_inr S₁ S₂).isEmbedding.continuous_iff.mpr
       hcomp.contMDiff.continuous).continuousAt
 
-/-- The index type of orientations of surfaces modelled on `ℝ¹ × ℝ`. -/
+/-- The index type of orientations of surfaces modelled on $`\mathbb{R}^1 \times \mathbb{R}`. -/
 private abbrev OrientationIndex : Type :=
   Fin (finrank ℝ (EuclideanSpace ℝ (Fin 1) × ℝ))
 
@@ -671,7 +679,7 @@ private theorem mem_overlap_iff {q : lowerPiece S₁ S₂} :
     q ∈ overlap S₁ S₂ ↔ (1 - topWidth S₁) / 2 < (lower S₁ q).2 :=
   Iff.rfl
 
-/-- The overlap is preconnected: its image is the cylinder over `K₁` over an open interval of
+/-- The overlap is preconnected: its image is the cylinder over {lean}`K₁` over an open interval of
 heights. -/
 private instance : PreconnectedSpace (overlap S₁ S₂) := by
   let g : overlap S₁ S₂ → sphere (0 : E) 1 × ℝ :=
@@ -695,16 +703,17 @@ private instance : PreconnectedSpace (overlap S₁ S₂) := by
 
 open Manifold.Orientation
 
-/-- The transition from the overlap to the upper part preserves orientation from `o₁` to `o₂`. -/
+/-- The transition from the overlap to the upper part preserves orientation from {lean}`o₁` to
+{lean}`o₂`. -/
 private def TransitionPreserves
     (o₁ : Manifold.Orientation ((𝓡 1).prod 𝓘(ℝ)) (lowerPiece S₁ S₂) OrientationIndex)
     (o₂ : Manifold.Orientation ((𝓡 1).prod 𝓘(ℝ)) (upperPiece S₁ S₂) OrientationIndex) : Prop :=
   ∀ w : overlap S₁ S₂,
     IsOrientationPreservingAt (o₁.restrict (overlap S₁ S₂)) o₂ (transition S₁ S₂) w
 
-/-- Orientations of `S₁` and `S₂`, restricted to the two parts, can be chosen so that the transition
-preserves orientation on the overlap: the overlap is connected, so the restricted orientation of
-`S₁` there is either the pullback of that of `S₂` or its opposite. -/
+/-- Orientations of {lean}`S₁` and {lean}`S₂`, restricted to the two parts, can be chosen so that
+the transition preserves orientation on the overlap: the overlap is connected, so the restricted
+orientation of {lean}`S₁` there is either the pullback of that of {lean}`S₂` or its opposite. -/
 private theorem exists_transitionPreserves : ∃ o₁ o₂, TransitionPreserves S₁ S₂ o₁ o₂ := by
   obtain ⟨o₁⟩ := S₁.orientable.nonempty_orientation
   obtain ⟨o₂⟩ := S₂.orientable.nonempty_orientation
@@ -747,13 +756,14 @@ private instance : Orientable ((𝓡 1).prod 𝓘(ℝ)) (Stack S₁ S₂) := by
 
 /-! ### The composite -/
 
-/-- **Composing knot cobordisms.** A knot cobordism `S₁` from `K₀` to `K₁` followed by a knot
-cobordism `S₂` from `K₁` to `K₂` is a knot cobordism from `K₀` to `K₂`: the surface of `S₁` with
-its heights halved, so that its part over `Sⁿ × [0, 1]` goes to the heights `[0, 1 / 2]`, stacked
-on the surface of `S₂` with its heights `t` moved to `(t + 1) / 2`, so that its part over
-`Sⁿ × [0, 1]` goes to `[1 / 2, 1]`; the cylinder ends go along. Near the level `1 / 2` both are the
-cylinder over `K₁`, so the two surfaces are glued along a neighbourhood of the circle
-`K₁ × {1 / 2}`. -/
+/-- *Composing knot cobordisms.* A knot cobordism {lean}`S₁` from {lean}`K₀` to {lean}`K₁` followed
+by a knot cobordism {lean}`S₂` from {lean}`K₁` to {lean}`K₂` is a knot cobordism from {lean}`K₀` to
+{lean}`K₂`: the surface of {lean}`S₁` with its heights halved, so that its part over
+$`S^n \times [0, 1]` goes to the heights $`[0, 1 / 2]`, stacked on the surface of {lean}`S₂` with
+its heights $`t` moved to $`(t + 1) / 2`, so that its part over $`S^n \times [0, 1]` goes to
+$`[1 / 2, 1]`; the cylinder ends go along. Near the level $`1 / 2` both are the cylinder over
+{lean}`K₁`, so the two surfaces are glued along a neighbourhood of the circle
+$`K_1 \times \{1 / 2\}`. -/
 def trans : KnotCobordism K₀ K₂ where
   carrier := Stack S₁ S₂
   toFun := stackMap S₁ S₂
@@ -762,8 +772,8 @@ def trans : KnotCobordism K₀ K₂ where
   exists_pos_range_inter_snd_le := exists_pos_range_stackMap_inter_snd_le S₁ S₂
   exists_pos_range_inter_le_snd := exists_pos_range_stackMap_inter_le_snd S₁ S₂
 
-/-- **The lower half of the composite.** At heights at most `1 / 2`, the composite is the part of
-the surface of `S₁` at heights at most `1`, with its heights halved. -/
+/-- *The lower half of the composite.* At heights at most $`1 / 2`, the composite is the part of
+the surface of {lean}`S₁` at heights at most $`1`, with its heights halved. -/
 theorem range_toFun_trans_inter_snd_le :
     range (S₁.trans S₂).toFun ∩ {p | p.2 ≤ 1 / 2} =
       (fun p ↦ (p.1, p.2 / 2)) '' (range S₁.toFun ∩ {p | p.2 ≤ 1}) := by
@@ -778,8 +788,9 @@ theorem range_toFun_trans_inter_snd_le :
     refine ⟨(mem_range_stackMap_iff S₁ S₂).2 (.inl ⟨mem_range_self x, ?_⟩), ?_⟩ <;>
       linarith [lower_snd S₁ x]
 
-/-- **The upper half of the composite.** At heights at least `1 / 2`, the composite is the part of
-the surface of `S₂` at heights at least `0`, with its heights `t` moved to `(t + 1) / 2`. -/
+/-- *The upper half of the composite.* At heights at least $`1 / 2`, the composite is the part of
+the surface of {lean}`S₂` at heights at least $`0`, with its heights $`t` moved to $`(t + 1) / 2`.
+-/
 theorem range_toFun_trans_inter_le_snd :
     range (S₁.trans S₂).toFun ∩ {p | 1 / 2 ≤ p.2} =
       (fun p ↦ (p.1, (p.2 + 1) / 2)) '' (range S₂.toFun ∩ {p | 0 ≤ p.2}) := by
@@ -794,9 +805,9 @@ theorem range_toFun_trans_inter_le_snd :
     refine ⟨(mem_range_stackMap_iff S₁ S₂).2 (.inr ⟨mem_range_self y, ?_⟩), ?_⟩ <;>
       linarith [upper_snd S₂ y]
 
-/-- **The surface of the composite** is the part of `S₁` at heights at most `1`, with its heights
-halved, together with the part of `S₂` at heights at least `0`, with its heights `t` moved to
-`(t + 1) / 2`. -/
+/-- *The surface of the composite* is the part of {lean}`S₁` at heights at most $`1`, with its
+heights halved, together with the part of {lean}`S₂` at heights at least $`0`, with its heights $`t`
+moved to $`(t + 1) / 2`. -/
 @[simp]
 theorem range_toFun_trans :
     range (S₁.trans S₂).toFun =

@@ -11,27 +11,31 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Finsupp.SMulWithZero
 import Mathlib.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality bounds for the fully blocked grid differential support
 
-The fully blocked grid differential is already known to be supported on the
-column-swap neighbours of a grid state. This file makes that computability statement
-quantitative: those neighbours are the image of Mathlib's off-diagonal finite set of ordered
-distinct column pairs. The two orders of the same column swap give the same target state, so
-Mathlib's `Sym2.card_image_offDiag` turns this into the `n.choose 2` bound for possible targets.
+The fully blocked grid differential is already known to be supported on the column-swap neighbours
+of a grid state. This file makes that computability statement quantitative: those neighbours are the
+image of Mathlib's off-diagonal finite set of ordered distinct column pairs. The two orders of the
+same column swap give the same target state, so Mathlib's
+{name (scope := "Mathlib.Data.Sym.Card")}`Sym2.card_image_offDiag` turns this into the
+$`\binom{n}{2}` bound for possible targets.
 
 The same estimate extends to arbitrary finitely supported chains by taking the finite
 union of the neighbour sets attached to the input support. These bounds are the
-finite-row bookkeeping needed before the `∂² = 0` rectangle-pairing proof and before
+finite-row bookkeeping needed before the $`\partial^2 = 0` rectangle-pairing proof and before
 evaluating the fully blocked complex on small explicit grids.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_support_card_le_choose`:
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_support_card_le_choose`:
   the same bound for the support of a differential row.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_support_subset_biUnion` and
-  `TauCeti.GridDiagram.fullyBlockedDifferential_support_card_le`:
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_support_subset_biUnion` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_support_card_le`:
   support and cardinality bounds for the differential of an arbitrary chain.
 
 ## References
@@ -49,14 +53,14 @@ namespace GridDiagram
 variable {n : ℕ} (G : GridDiagram n)
 
 /-- The support of the fully blocked differential of one generator has at most
-`n.choose 2` states. This is the quantitative form of the column-transposition
+{lean}`n.choose 2` states. This is the quantitative form of the column-transposition
 support theorem. -/
 theorem fullyBlockedDifferentialOnGenerator_support_card_le_choose (x : GridState n) :
     (G.fullyBlockedDifferentialOnGenerator x).support.card ≤ n.choose 2 :=
   (G.fullyBlockedDifferentialOnGenerator_support_card_le x).trans x.card_columnSwapNeighbors.le
 
 /-- The support of the fully blocked differential of one generator is empty in grid
-size at most `1`. -/
+size at most $`1`. -/
 theorem fullyBlockedDifferentialOnGenerator_support_eq_empty_of_le_one
     (G : GridDiagram n) (hn : n ≤ 1) (x : GridState n) :
     (G.fullyBlockedDifferentialOnGenerator x).support = ∅ := by
@@ -66,19 +70,19 @@ theorem fullyBlockedDifferentialOnGenerator_support_eq_empty_of_le_one
     ((G.fullyBlockedDifferentialOnGenerator_support_card_le_choose x).trans (by rw [hchoose]))
 
 /-- The support of the fully blocked differential of one generator is empty in grid
-size `0`. -/
+size $`0`. -/
 theorem fullyBlockedDifferentialOnGenerator_support_eq_empty_of_zero (G : GridDiagram 0)
     (x : GridState 0) : (G.fullyBlockedDifferentialOnGenerator x).support = ∅ :=
   G.fullyBlockedDifferentialOnGenerator_support_eq_empty_of_le_one (Nat.zero_le 1) x
 
-/-- The fully blocked differential of a generator is zero in grid size at most `1`. -/
+/-- The fully blocked differential of a generator is zero in grid size at most $`1`. -/
 theorem fullyBlockedDifferentialOnGenerator_eq_zero_of_le_one
     (G : GridDiagram n) (hn : n ≤ 1) (x : GridState n) :
     G.fullyBlockedDifferentialOnGenerator x = 0 :=
   Finsupp.support_eq_empty.mp
     (G.fullyBlockedDifferentialOnGenerator_support_eq_empty_of_le_one hn x)
 
-/-- The fully blocked differential of a generator is zero in grid size `0`. -/
+/-- The fully blocked differential of a generator is zero in grid size $`0`. -/
 @[simp]
 theorem fullyBlockedDifferentialOnGenerator_eq_zero_of_zero (G : GridDiagram 0) (x : GridState 0) :
     G.fullyBlockedDifferentialOnGenerator x = 0 :=
@@ -107,14 +111,14 @@ theorem fullyBlockedDifferential_apply_eq_zero_of_notMem_support_biUnion
     h (G.fullyBlockedDifferential_support_subset_biUnion c hy)
 
 /-- The support of the fully blocked differential of an arbitrary chain has cardinality
-at most the size of the input support times `n.choose 2`. -/
+at most the size of the input support times {lean}`n.choose 2`. -/
 theorem fullyBlockedDifferential_support_card_le (c : GridChain (ZMod 2) n) :
     (G.fullyBlockedDifferential c).support.card ≤ c.support.card * n.choose 2 :=
   (Finset.card_le_card (G.fullyBlockedDifferential_support_subset_biUnion c)).trans
     (Finset.card_biUnion_le_card_mul c.support (fun x : GridState n => x.columnSwapNeighbors)
       (n.choose 2) fun x _ => x.card_columnSwapNeighbors.le)
 
-/-- The fully blocked differential is zero on every chain in grid size at most `1`. -/
+/-- The fully blocked differential is zero on every chain in grid size at most $`1`. -/
 theorem fullyBlockedDifferential_eq_zero_of_le_one (G : GridDiagram n) (hn : n ≤ 1) :
     G.fullyBlockedDifferential = (0 : GridChain (ZMod 2) n →ₗ[ZMod 2] GridChain (ZMod 2) n) := by
   apply LinearMap.ext
@@ -131,7 +135,7 @@ theorem fullyBlockedDifferential_eq_zero_of_le_one (G : GridDiagram n) (hn : n �
     simp
   simpa using Finsupp.notMem_support_iff.mp hy_not
 
-/-- The fully blocked differential is zero on every chain in grid size `0`. -/
+/-- The fully blocked differential is zero on every chain in grid size $`0`. -/
 @[simp]
 theorem fullyBlockedDifferential_eq_zero_of_zero (G : GridDiagram 0) :
     G.fullyBlockedDifferential = (0 : GridChain (ZMod 2) 0 →ₗ[ZMod 2] GridChain (ZMod 2) 0) :=

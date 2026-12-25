@@ -10,6 +10,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.PentagonTerminal.Basic
 import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.MvPolynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Cancellation of terminal self-pairs in the pentagon--rectangle sum
 
@@ -22,8 +24,8 @@ the pentagon chain-map coefficient equation.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1.
 -/
 
 public section

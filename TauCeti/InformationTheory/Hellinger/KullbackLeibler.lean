@@ -10,21 +10,23 @@ public import TauCeti.InformationTheory.Hellinger.Integral
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.RenyiEntropy
 import TauCeti.Topology.Algebra.Order.Field
 
+set_option doc.verso true
+
 /-!
 # The Hellinger integral and Kullback–Leibler divergence near order one
 
-Write `H α` for the Hellinger integral of order `α` of probability measures `P` and `Q`. As `α`
-increases to one, the difference quotient `(H α - 1) / (α - 1)` tends to the Kullback–Leibler
-divergence of `P` and `Q`, including when that divergence is infinite.
+Write $`H \alpha` for the Hellinger integral of order $`\alpha` of probability measures $`P` and
+$`Q`. As $`\alpha` increases to one, the difference quotient $`(H \alpha - 1) / (\alpha - 1)` tends
+to the Kullback–Leibler divergence of $`P` and $`Q`, including when that divergence is infinite.
 
-Below order one, `H α = ∫⁻ (dP/dQ) ^ α dQ`, so with `N = (1 - α)⁻¹` the difference quotient is
-`N` times the sum of the Rényi entropy of `P` relative to `Q` at dimension `N` and the mass of
-`P`. Its limit as `N` tends to infinity is
-`TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`.
+Below order one, $`H(\alpha) = \int^{-} \left(\frac{dP}{dQ}\right)^{\alpha} \, dQ`, so with
+$`N = (1 - \alpha)^{-1}` the difference quotient is $`N` times the sum of the Rényi entropy of $`P`
+relative to $`Q` at dimension $`N` and the mass of $`P`. Its limit as $`N` tends to infinity is
+{name}`TauCeti.tendsto_mul_renyiEntropy_add_measureReal_univ_nhds_boltzmannEntropy`.
 
 ## References
 
-* T. van Erven and P. Harremoës, *Rényi divergence and Kullback–Leibler divergence*,
+* T. van Erven and P. Harremoës, _Rényi divergence and Kullback–Leibler divergence_,
   IEEE Trans. Inform. Theory 60 (2014), arXiv:1206.2459, proof of Theorem 5.
 -/
 

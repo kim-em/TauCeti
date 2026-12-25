@@ -8,19 +8,22 @@ module
 public import TauCeti.InformationTheory.SecretSharing.UnionInter
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Order.UpperLower.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizable access structures
 
 For finitely many parties and a finite secret type with at least two elements,
-`TauCeti.DistributionScheme.exists_realizes_iff` characterizes the families of authorized
+{forward}`TauCeti.DistributionScheme.exists_realizes_iff` characterizes the families of authorized
 sets in perfectly private secret sharing. Each nonempty coalition generates a principal
 upper set, realized by intersecting the schemes for its individual parties. Taking unions
 then realizes every upper set that excludes the empty coalition.
 
 ## References
 
-* A. Beimel, *Secret-sharing schemes: a survey*, Coding and Cryptology (IWCC 2011),
+* A. Beimel, _Secret-sharing schemes: a survey_, Coding and Cryptology (IWCC 2011),
   LNCS 6639, §§3.3–3.4 of the author's copy.
 -/
 

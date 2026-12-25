@@ -9,85 +9,97 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.KnotTheory.Burau.Basic
 public import TauCeti.KnotTheory.Burau.OneSubVecMulVec
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced Burau representation
 
-The unreduced Burau representation on `Rⁿ` fixes the row covector
-`(1, t, ..., t ^ (n - 1))`. Its kernel is consequently an invariant submodule of rank `n - 1`;
-the action on that kernel is the **reduced Burau representation**. This file constructs the
-invariant kernel and the reduced representation over an arbitrary commutative ring at an arbitrary
-unit, both in the canonical tail-coordinate system and in the basis of Burau columns. The latter
-is named with the suffix `BurauCol` to distinguish the two coordinate systems. The column matrix
-and its explicit coordinate inverse are defined over any ring for every parameter `t`, including
-nonunits. The elementary reduced matrices, their braid and quadratic relations, their inverses in
-`GL` and the Burau-column homomorphism `TauCeti.KnotTheory.reducedBurauCol` also need no
-commutativity; its determinant and its comparison with the unreduced representation are stated
-over a commutative ring.
+The unreduced Burau representation on $`R^n` fixes the row covector $`(1, t, \ldots, t^{n - 1})`.
+Its kernel is consequently an invariant submodule of rank $`n - 1`; the action on that kernel is the
+*reduced Burau representation*. This file constructs the invariant kernel and the reduced
+representation over an arbitrary commutative ring at an arbitrary unit, both in the canonical
+tail-coordinate system and in the basis of Burau columns. The latter is named with the suffix
+{lit}`BurauCol` to distinguish the two coordinate systems. The column matrix and its explicit
+coordinate inverse are defined over any ring for every parameter $`t`, including nonunits. The
+elementary reduced matrices, their braid and quadratic relations, their inverses in
+$`\operatorname{GL}` and the Burau-column homomorphism {forward}`TauCeti.KnotTheory.reducedBurauCol`
+also need no commutativity; its determinant and its comparison with the unreduced representation
+are stated over a commutative ring.
 
-For a braid on `n + 1` strands, the coefficient of the zeroth coordinate in the invariant
-covector is `1`. The kernel is therefore canonically free on the remaining `n` coordinates:
-`TauCeti.KnotTheory.reducedBurauSpaceEquiv` sends `x : Fin n → R` to the vector whose tail is
-`x` and whose zeroth coordinate is the unique value making the weighted coordinate sum vanish.
-Transporting the kernel action across this equivalence gives
-`TauCeti.KnotTheory.reducedBurau`, a representation on `Fin n → R` ready for matrix and
-determinant computations.
+For a braid on $`n + 1` strands, the coefficient of the zeroth coordinate in the invariant covector
+is $`1`. The kernel is therefore canonically free on the remaining $`n` coordinates:
+{forward}`TauCeti.KnotTheory.reducedBurauSpaceEquiv` sends
+{forward_lean (ns := TauCeti.KnotTheory)}`(x : Fin n → R)` to the vector whose tail is $`x` and
+whose zeroth coordinate is the unique value making the weighted coordinate sum vanish. Transporting
+the kernel action across this equivalence gives {forward}`TauCeti.KnotTheory.reducedBurau`, a
+representation on {forward_lean}`Fin n → R` ready for matrix and determinant computations.
 
-In the basis of Burau columns `burauCol t i = t • e i - e (i + 1)`, the action of an elementary
-braid is given by the elementary reduced Burau matrix
-`TauCeti.KnotTheory.reducedBurauColMatrix t i`,
-which is a rank-one perturbation `1 - vecMulVec (Pi.single i 1) (reducedBurauColRow t i)`. The
-pairings `burauRow R i ⬝ᵥ burauCol t j` feed the rank-one calculus of
-`TauCeti/LinearAlgebra/Matrix/OneSubVecMulVec.lean`, yielding the braid relations, the inverse,
-the determinant `-t`, and the Iwahori-Hecke quadratic relation.
+In the basis of Burau columns $`\operatorname{burauCol}(t, i) = t \cdot e(i) - e(i + 1)`, the action
+of an elementary braid is given by the elementary reduced Burau matrix
+{forward}`TauCeti.KnotTheory.reducedBurauColMatrix` applied to $`t` and $`i`, which is a rank-one
+perturbation
+{forward_lean (ns := TauCeti.KnotTheory)}`1 - Matrix.vecMulVec (Pi.single i 1) (reducedBurauColRow t i)`.
+The pairings
+$`\operatorname{burauRow}(R, i) \cdot \operatorname{burauCol}(t, j)` feed the rank-one calculus of
+{module}`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec`, yielding the braid relations, the inverse,
+the determinant $`-t`, and the Iwahori-Hecke quadratic relation.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.geometricCovector`: the invariant covector with coordinates `t ^ i`.
-* `TauCeti.KnotTheory.ReducedBurauSpace`: its kernel.
-* `TauCeti.KnotTheory.reducedBurauSpaceEquiv`: the explicit equivalence
-  `(Fin n → R) ≃ₗ ReducedBurauSpace (n + 1) t`.
-* `TauCeti.KnotTheory.burauRepresentation`: the unreduced matrix representation read as a module
-  representation.
-* `TauCeti.KnotTheory.reducedBurauSubrepresentation`: its restriction to the invariant kernel.
-* `TauCeti.KnotTheory.reducedBurau`: the reduced representation in free coordinates.
-* `TauCeti.KnotTheory.reducedBurauCol`: the reduced matrix homomorphism in the basis of Burau
+* {forward}`TauCeti.KnotTheory.geometricCovector`: the invariant covector with coordinates $`t^i`.
+* {forward}`TauCeti.KnotTheory.ReducedBurauSpace`: its kernel.
+* {forward}`TauCeti.KnotTheory.reducedBurauSpaceEquiv`: the explicit equivalence
+  {forward_lean (ns := TauCeti.KnotTheory)}`(Fin n → R) ≃ₗ[R] ReducedBurauSpace (n + 1) t`.
+* {forward}`TauCeti.KnotTheory.burauRepresentation`: the unreduced matrix representation read as a
+  module representation.
+* {forward}`TauCeti.KnotTheory.reducedBurauSubrepresentation`: its restriction to the invariant
+  kernel.
+* {forward}`TauCeti.KnotTheory.reducedBurau`: the reduced representation in free coordinates.
+* {forward}`TauCeti.KnotTheory.reducedBurauCol`: the reduced matrix homomorphism in the basis of
+  Burau columns.
+* {forward}`TauCeti.KnotTheory.burauColMatrix`: the $`n \times (n - 1)` matrix of Burau columns.
+* {forward}`TauCeti.KnotTheory.burauCoordMatrix`: an explicit left inverse of
+  {forward (full := TauCeti.KnotTheory.burauColMatrix)}`burauColMatrix` for every $`t`.
+* {forward}`TauCeti.KnotTheory.reducedBurauColRow`: the pairings of one Burau row against all Burau
   columns.
-* `TauCeti.KnotTheory.burauColMatrix`: the `n × (n - 1)` matrix of Burau columns.
-* `TauCeti.KnotTheory.burauCoordMatrix`: an explicit left inverse of `burauColMatrix` for every `t`.
-* `TauCeti.KnotTheory.reducedBurauColRow`: the pairings of one Burau row against all Burau columns.
-* `TauCeti.KnotTheory.reducedBurauColMatrix`: the reduced Burau matrix of an elementary braid.
-* `TauCeti.KnotTheory.reducedBurauColGL`: an elementary reduced Burau matrix in
-  `GL (Fin (n - 1)) R`.
+* {forward}`TauCeti.KnotTheory.reducedBurauColMatrix`: the reduced Burau matrix of an elementary
+  braid.
+* {forward}`TauCeti.KnotTheory.reducedBurauColGL`: an elementary reduced Burau matrix in
+  $`\operatorname{GL}(\operatorname{Fin}(n - 1), R)`.
 
 ## Main results
 
-* `TauCeti.KnotTheory.geom_vecMul_burauColMatrix_eq_zero` and
-  `TauCeti.KnotTheory.burauColMatrix_mulVec_burauCoordMatrix_mulVec`: the Burau columns lie in and
-  span the invariant kernel `reducedBurauSpace`.
-* `TauCeti.KnotTheory.burauColMatrix_mul_burauCoordMatrix`: the projection onto the invariant
-  kernel along the zeroth coordinate.
-* `TauCeti.KnotTheory.burauMatrix_mul_burauColMatrix`: the elementary Burau matrix restricts to the
-  elementary reduced Burau matrix on the span of the Burau columns.
-* `TauCeti.KnotTheory.burau_mul_burauColMatrix`: the corresponding intertwining identity for every
-  braid.
-* `TauCeti.KnotTheory.reducedBurau_apply_burauColMatrix_mulVec`: comparison of the Burau-column and
-  tail-coordinate reduced representations.
-* `TauCeti.KnotTheory.reducedBurauColMatrix_mul_comm` and
-  `TauCeti.KnotTheory.reducedBurauColMatrix_braid`: the two braid relations for the reduced
+* {forward}`TauCeti.KnotTheory.geom_vecMul_burauColMatrix_eq_zero` and
+  {forward}`TauCeti.KnotTheory.burauColMatrix_mulVec_burauCoordMatrix_mulVec`: the Burau columns lie
+  in and span the invariant kernel
+  {forward (full := TauCeti.KnotTheory.reducedBurauSpace)}`reducedBurauSpace`.
+* {forward}`TauCeti.KnotTheory.burauColMatrix_mul_burauCoordMatrix`: the projection onto the
+  invariant kernel along the zeroth coordinate.
+* {forward}`TauCeti.KnotTheory.burauMatrix_mul_burauColMatrix`: the elementary Burau matrix
+  restricts to the elementary reduced Burau matrix on the span of the Burau columns.
+* {forward}`TauCeti.KnotTheory.burau_mul_burauColMatrix`: the corresponding intertwining identity
+  for every braid.
+* {forward}`TauCeti.KnotTheory.reducedBurau_apply_burauColMatrix_mulVec`: comparison of the
+  Burau-column and tail-coordinate reduced representations.
+* {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_mul_comm` and
+  {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_braid`: the two braid relations for the reduced
   matrices.
-* `TauCeti.KnotTheory.det_reducedBurauColMatrix`: the determinant of an elementary reduced Burau
-  matrix is `-t`.
-* `TauCeti.KnotTheory.reducedBurauColMatrix_mul_self`: the Iwahori-Hecke quadratic relation.
-* `TauCeti.KnotTheory.reducedBurauColMatrix_two` and the two
-  `TauCeti.KnotTheory.reducedBurauColMatrix_three_*` theorems: explicit reduced matrices on two
+* {forward}`TauCeti.KnotTheory.det_reducedBurauColMatrix`: the determinant of an elementary reduced
+  Burau matrix is $`-t`.
+* {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_mul_self`: the Iwahori-Hecke quadratic
+  relation.
+* {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_two`,
+  {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_three_zero` and
+  {forward}`TauCeti.KnotTheory.reducedBurauColMatrix_three_one`: explicit reduced matrices on two
   and three strands.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82,
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82,
   Princeton University Press (1974), Chapter 3.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapters 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapters 1
   and 6.
 -/
 
@@ -103,7 +115,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- The Burau-invariant covector on `Rⁿ`, with coordinates `(1, t, ..., t ^ (n - 1))`. -/
+/-- The Burau-invariant covector on $`R^n`, with coordinates $`(1, t, \ldots, t^{n - 1})`. -/
 def geometricCovector (n : ℕ) (t : R) : (Fin n → R) →ₗ[R] R :=
   dotProductBilin R R fun i ↦ t ^ (i : ℕ)
 
@@ -118,7 +130,7 @@ geometric covector. -/
 def reducedBurauSpace (n : ℕ) (t : R) : Submodule R (Fin n → R) :=
   LinearMap.ker (geometricCovector n t)
 
-/-- The type underlying the invariant submodule `reducedBurauSpace n t`. -/
+/-- The type underlying the invariant submodule {lean}`reducedBurauSpace n t`. -/
 abbrev ReducedBurauSpace (n : ℕ) (t : R) : Type _ := reducedBurauSpace n t
 
 /-- Membership in the reduced Burau space means that the weighted coordinate sum vanishes. -/
@@ -135,44 +147,45 @@ variable [Ring R] {n : ℕ}
 
 /-! ### The submodule spanned by the Burau columns -/
 
-/-- The `n × (n - 1)` matrix whose `i`-th column is the Burau column
-`TauCeti.KnotTheory.burauCol t i`. Its image is the submodule of the unreduced Burau
-representation that carries the reduced one. -/
+/-- The $`n \times (n - 1)` matrix whose $`i`-th column is the Burau column
+{name}`TauCeti.KnotTheory.burauCol` at $`t` and $`i`. Its image is the submodule of the unreduced
+Burau representation that carries the reduced one. -/
 def burauColMatrix (n : ℕ) (t : R) : Matrix (Fin n) (Fin (n - 1)) R :=
   Matrix.of fun a i => burauCol t i a
 
-/-- The entries of `TauCeti.KnotTheory.burauColMatrix`. -/
+/-- The entries of {name}`TauCeti.KnotTheory.burauColMatrix`. -/
 @[simp]
 theorem burauColMatrix_apply (n : ℕ) (t : R) (a : Fin n) (i : Fin (n - 1)) :
     burauColMatrix n t a i = burauCol t i a :=
   (rfl)
 
-/-- Multiplying a matrix into `TauCeti.KnotTheory.burauColMatrix` pairs its rows with the Burau
-columns. -/
+/-- Multiplying a matrix into {name}`TauCeti.KnotTheory.burauColMatrix` pairs its rows with the
+Burau columns. -/
 theorem mul_burauColMatrix_apply {m : ℕ} (M : Matrix (Fin m) (Fin n) R) (t : R) (a : Fin m)
     (i : Fin (n - 1)) : (M * burauColMatrix n t) a i = M a ⬝ᵥ burauCol t i :=
   (rfl)
 
-/-- Multiplying a row vector into `TauCeti.KnotTheory.burauColMatrix` pairs it with the Burau
+/-- Multiplying a row vector into {name}`TauCeti.KnotTheory.burauColMatrix` pairs it with the Burau
 columns. -/
 theorem vecMul_burauColMatrix_apply (t : R) (v : Fin n → R) (i : Fin (n - 1)) :
     (v ᵥ* burauColMatrix n t) i = v ⬝ᵥ burauCol t i :=
   (rfl)
 
-/-- The `i`-th column of `TauCeti.KnotTheory.burauColMatrix` is the `i`-th Burau column. -/
+/-- The {lean}`i`-th column of {name}`TauCeti.KnotTheory.burauColMatrix` is the {lean}`i`-th Burau
+column. -/
 @[simp]
 theorem burauColMatrix_col (n : ℕ) (t : R) (i : Fin (n - 1)) :
     (burauColMatrix n t).col i = burauCol t i :=
   (rfl)
 
-/-- `TauCeti.KnotTheory.burauColMatrix` sends the `i`-th basis vector to the `i`-th Burau
-column. -/
+/-- {name}`TauCeti.KnotTheory.burauColMatrix` sends the {lean}`i`-th basis vector to the
+{lean}`i`-th Burau column. -/
 theorem burauColMatrix_mulVec_single (n : ℕ) (t : R) (i : Fin (n - 1)) :
     burauColMatrix n t *ᵥ Pi.single i 1 = burauCol t i := by
   rw [Matrix.mulVec_single_one, burauColMatrix_col]
 
-/-- **The Burau columns lie in the kernel of the geometric covector**, the invariant submodule of
-`TauCeti.KnotTheory.vecMul_burau_geom`. -/
+/-- *The Burau columns lie in the kernel of the geometric covector*, the invariant submodule of
+{name}`TauCeti.KnotTheory.vecMul_burau_geom`. -/
 @[simp]
 theorem geom_vecMul_burauColMatrix_eq_zero (n : ℕ) (t : R) :
     (fun k : Fin n => t ^ (k : ℕ)) ᵥ* burauColMatrix n t = 0 := by
@@ -180,12 +193,12 @@ theorem geom_vecMul_burauColMatrix_eq_zero (n : ℕ) (t : R) :
   rw [vecMul_burauColMatrix_apply, geom_dotProduct_burauCol_eq_zero, Pi.zero_apply]
 
 /-- Coordinates in the Burau-column basis, recovered from the last coordinate backward.
-The `(i, a)` entry is `-t ^ (a - i - 1)` for `i < a`, and `0` otherwise. This is a left
-inverse of `burauColMatrix` for every `t`, with no invertibility assumption. -/
+The $`(i, a)` entry is $`-t^{a - i - 1}` for $`i < a`, and $`0` otherwise. This is a left
+inverse of {name}`burauColMatrix` for every {lean}`t`, with no invertibility assumption. -/
 def burauCoordMatrix (n : ℕ) (t : R) : Matrix (Fin (n - 1)) (Fin n) R :=
   Matrix.of fun i a => if (i : ℕ) < (a : ℕ) then -t ^ ((a : ℕ) - (i : ℕ) - 1) else 0
 
-/-- The entries of `TauCeti.KnotTheory.burauCoordMatrix`. -/
+/-- The entries of {name}`TauCeti.KnotTheory.burauCoordMatrix`. -/
 @[simp]
 theorem burauCoordMatrix_apply (n : ℕ) (t : R) (i : Fin (n - 1)) (a : Fin n) :
     burauCoordMatrix n t i a =
@@ -205,8 +218,8 @@ private theorem burauCoordMatrix_apply_commute (n : ℕ) (t : R) (i : Fin (n - 1
   · exact ((Commute.refl t).pow_right _).neg_right
   · exact Commute.zero_right t
 
-/-- **The Burau columns are independent**: their matrix has an explicit left inverse for every
-`t`. Over a commutative ring their span is consequently a free direct summand of the module
+/-- *The Burau columns are independent*: their matrix has an explicit left inverse for every
+{lean}`t`. Over a commutative ring their span is consequently a free direct summand of the module
 on the strands. -/
 @[simp]
 theorem burauCoordMatrix_mul_burauColMatrix (n : ℕ) (t : R) :
@@ -329,10 +342,10 @@ theorem burauColMatrix_mul_burauCoordMatrix (n : ℕ) (t : R) :
       · rw [burauColMatrix_mul_burauCoordMatrix_succ]
         simp [Matrix.sub_apply, vecMulVec_apply, Matrix.one_apply]
 
-/-- **The Burau columns span the kernel of the geometric covector**: every vector annihilated by
-`(1, t, …, t ^ (n - 1))` is reconstructed from its `burauCoordMatrix` coordinates, for every
-`t`. Over a commutative ring, together with `burauCoordMatrix_mul_burauColMatrix`, this identifies
-the kernel with the free module on `Fin (n - 1)`. -/
+/-- *The Burau columns span the kernel of the geometric covector*: every vector annihilated by
+$`(1, t, \ldots, t^{n - 1})` is reconstructed from its {name}`burauCoordMatrix` coordinates, for
+every {lean}`t`. Over a commutative ring, together with {name}`burauCoordMatrix_mul_burauColMatrix`,
+this identifies the kernel with the free module on {lean}`Fin (n - 1)`. -/
 theorem burauColMatrix_mulVec_burauCoordMatrix_mulVec (n : ℕ) (t : R) (x : Fin n → R)
     (hx : (fun k : Fin n => t ^ (k : ℕ)) ⬝ᵥ x = 0) :
     burauColMatrix n t *ᵥ (burauCoordMatrix n t *ᵥ x) = x := by
@@ -345,47 +358,47 @@ theorem burauColMatrix_mulVec_burauCoordMatrix_mulVec (n : ℕ) (t : R) (x : Fin
 
 /-! ### The elementary reduced Burau matrices -/
 
-/-- The pairings of the `i`-th Burau row against all the Burau columns. This is the row in which
-the reduced Burau matrix in the Burau-column basis differs from the identity. -/
+/-- The pairings of the {lean}`i`-th Burau row against all the Burau columns. This is the row in
+which the reduced Burau matrix in the Burau-column basis differs from the identity. -/
 def reducedBurauColRow (t : R) (i : Fin (n - 1)) : Fin (n - 1) → R :=
   fun j => burauRow R i ⬝ᵥ burauCol t j
 
 /-- Pairing a Burau row against the Burau columns is what multiplying into
-`TauCeti.KnotTheory.burauColMatrix` computes. -/
+{name}`TauCeti.KnotTheory.burauColMatrix` computes. -/
 theorem burauRow_vecMul_burauColMatrix (t : R) (i : Fin (n - 1)) :
     burauRow R i ᵥ* burauColMatrix n t = reducedBurauColRow t i :=
   (rfl)
 
-/-- The diagonal value of `TauCeti.KnotTheory.reducedBurauColRow` is `t + 1`. -/
+/-- The diagonal value of {name}`TauCeti.KnotTheory.reducedBurauColRow` is $`t + 1`. -/
 @[simp]
 theorem reducedBurauColRow_self (t : R) (i : Fin (n - 1)) : reducedBurauColRow t i i = t + 1 :=
   burauRow_dotProduct_burauCol_self t i
 
-/-- The value of `TauCeti.KnotTheory.reducedBurauColRow` just above the diagonal is `-t`. -/
+/-- The value of {name}`TauCeti.KnotTheory.reducedBurauColRow` just above the diagonal is $`-t`. -/
 theorem reducedBurauColRow_of_succ (t : R) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j) :
     reducedBurauColRow t i j = -t :=
   burauRow_dotProduct_burauCol_of_succ t h
 
-/-- The value of `TauCeti.KnotTheory.reducedBurauColRow` just below the diagonal is `-1`. -/
+/-- The value of {name}`TauCeti.KnotTheory.reducedBurauColRow` just below the diagonal is $`-1`. -/
 theorem reducedBurauColRow_of_succ_rev (t : R) {i j : Fin (n - 1)} (h : (j : ℕ) + 1 = i) :
     reducedBurauColRow t i j = -1 :=
   burauRow_dotProduct_burauCol_of_succ_rev t h
 
 /-- Away from the diagonal and its two neighbours
-`TauCeti.KnotTheory.reducedBurauColRow` vanishes. -/
+{name}`TauCeti.KnotTheory.reducedBurauColRow` vanishes. -/
 theorem reducedBurauColRow_of_not_adjacent (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i) : reducedBurauColRow t i j = 0 :=
   burauRow_dotProduct_burauCol_of_not_adjacent t h
 
 /-- The reduced Burau matrix in the Burau-column basis of the elementary braid
-`TauCeti.BraidGroup.sigma i`: the identity outside the `i`-th row, which is
-`(…, 1, -t, t, …)` with `-t` on the diagonal. -/
+{lean}`TauCeti.BraidGroup.sigma i`: the identity outside the {lean}`i`-th row, which is
+$`(\ldots, 1, -t, t, \ldots)` with $`-t` on the diagonal. -/
 def reducedBurauColMatrix (t : R) (i : Fin (n - 1)) : Matrix (Fin (n - 1)) (Fin (n - 1)) R :=
   1 - vecMulVec (Pi.single i 1) (reducedBurauColRow t i)
 
-/-- The defining formula for an elementary reduced Burau matrix: it differs from the identity by
-the rank-one matrix `vecMulVec (Pi.single i 1) (reducedBurauColRow t i)`, supported in the `i`-th
-row. -/
+/-- The defining formula for an elementary reduced Burau matrix: it differs from the identity by the
+rank-one matrix {lean}`vecMulVec (Pi.single i 1) (reducedBurauColRow t i)`, supported in the
+{lean}`i`-th row. -/
 theorem reducedBurauColMatrix_def (t : R) (i : Fin (n - 1)) :
     reducedBurauColMatrix t i = 1 - vecMulVec (Pi.single i 1) (reducedBurauColRow t i) :=
   (rfl)
@@ -397,13 +410,13 @@ theorem reducedBurauColMatrix_apply (t : R) (i a b : Fin (n - 1)) :
   rw [reducedBurauColMatrix_def, Matrix.sub_apply, vecMulVec_apply, Matrix.one_apply,
     Pi.single_apply]
 
-/-- Outside its `i`-th row an elementary reduced Burau matrix has the rows of the identity. -/
+/-- Outside its {lean}`i`-th row an elementary reduced Burau matrix has the rows of the identity. -/
 theorem reducedBurauColMatrix_apply_of_ne (t : R) {i a : Fin (n - 1)} (h : a ≠ i)
     (b : Fin (n - 1)) :
     reducedBurauColMatrix t i a b = if a = b then 1 else 0 := by
   rw [reducedBurauColMatrix_apply, ite_eq_right h, zero_mul, sub_zero]
 
-/-- The diagonal entry of an elementary reduced Burau matrix in its nontrivial row is `-t`. -/
+/-- The diagonal entry of an elementary reduced Burau matrix in its nontrivial row is $`-t`. -/
 @[simp]
 theorem reducedBurauColMatrix_apply_self (t : R) (i : Fin (n - 1)) :
     reducedBurauColMatrix t i i i = -t := by
@@ -411,7 +424,7 @@ theorem reducedBurauColMatrix_apply_self (t : R) (i : Fin (n - 1)) :
   simp
 
 /-- The entry just above the diagonal in the nontrivial row of an elementary reduced Burau matrix
-is `t`. -/
+is {lean}`t`. -/
 theorem reducedBurauColMatrix_apply_of_succ (t : R) {i j : Fin (n - 1)} (h : (i : ℕ) + 1 = j) :
     reducedBurauColMatrix t i i j = t := by
   have hne : i ≠ j := fun hij => by rw [hij] at h; omega
@@ -419,7 +432,7 @@ theorem reducedBurauColMatrix_apply_of_succ (t : R) {i j : Fin (n - 1)} (h : (i 
   simp
 
 /-- The entry just below the diagonal in the nontrivial row of an elementary reduced Burau matrix
-is `1`. -/
+is $`1`. -/
 theorem reducedBurauColMatrix_apply_of_succ_rev (t : R) {i j : Fin (n - 1)} (h : (j : ℕ) + 1 = i) :
     reducedBurauColMatrix t i i j = 1 := by
   have hne : i ≠ j := fun hij => by rw [hij] at h; omega
@@ -436,7 +449,7 @@ theorem reducedBurauColMatrix_apply_of_not_adjacent (t : R) {i j : Fin (n - 1)}
 
 /-! ### The reduced matrices are the restriction of the unreduced ones -/
 
-/-- **An elementary Burau matrix restricts to the elementary reduced Burau matrix** on the span of
+/-- *An elementary Burau matrix restricts to the elementary reduced Burau matrix* on the span of
 the Burau columns. -/
 theorem burauMatrix_mul_burauColMatrix (t : R) (i : Fin (n - 1)) :
     burauMatrix t i * burauColMatrix n t = burauColMatrix n t * reducedBurauColMatrix t i := by
@@ -447,7 +460,7 @@ theorem burauMatrix_mul_burauColMatrix (t : R) (i : Fin (n - 1)) :
 /-! ### The reduced Burau matrices in the Burau-column basis on two and three strands -/
 
 /-- On two strands the reduced Burau representation is one-dimensional, sending the single
-elementary braid to `-t`. -/
+elementary braid to $`-t`. -/
 theorem reducedBurauColMatrix_two (t : R) (i : Fin (2 - 1)) :
     reducedBurauColMatrix t i = !![-t] := by
   ext a b
@@ -476,7 +489,7 @@ theorem reducedBurauColMatrix_three_one (t : R) :
 
 /-! ### The braid relations and the Hecke relation -/
 
-/-- **The distant commutation relation** for the elementary reduced Burau matrices. -/
+/-- *The distant commutation relation* for the elementary reduced Burau matrices. -/
 theorem reducedBurauColMatrix_mul_comm (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i) :
     reducedBurauColMatrix t i * reducedBurauColMatrix t j =
@@ -486,7 +499,7 @@ theorem reducedBurauColMatrix_mul_comm (t : R) {i j : Fin (n - 1)}
     (by simpa only [dotProduct_single_one] using
       reducedBurauColRow_of_not_adjacent t h.symm)
 
-/-- **The braid relation** for the elementary reduced Burau matrices. -/
+/-- *The braid relation* for the elementary reduced Burau matrices. -/
 theorem reducedBurauColMatrix_braid (t : R) {i j : Fin (n - 1)}
     (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
     reducedBurauColMatrix t i * reducedBurauColMatrix t j * reducedBurauColMatrix t i =
@@ -498,9 +511,9 @@ theorem reducedBurauColMatrix_braid (t : R) {i j : Fin (n - 1)}
       simpa only [dotProduct_single_one] using reducedBurauColRow_of_succ_rev t h)
     h
 
-/-- **The quadratic relation** for the elementary reduced Burau matrices, equivalently
-`(x - 1) * (x + t) = 0`. This is the Iwahori-Hecke quadratic relation in the normalisation with
-eigenvalues `1` and `-t`. It needs no commutativity, since the scalar `t + 1` may be pulled out
+/-- *The quadratic relation* for the elementary reduced Burau matrices, equivalently
+$`(x - 1) \cdot (x + t) = 0`. This is the Iwahori-Hecke quadratic relation in the normalisation with
+eigenvalues $`1` and $`-t`. It needs no commutativity, since the scalar $`t + 1` may be pulled out
 of the rank-one term. -/
 theorem reducedBurauColMatrix_mul_self (t : R) (i : Fin (n - 1)) :
     reducedBurauColMatrix t i * reducedBurauColMatrix t i =
@@ -513,20 +526,21 @@ theorem reducedBurauColMatrix_mul_self (t : R) (i : Fin (n - 1)) :
 /-! ### The reduced Burau homomorphism in the Burau-column basis -/
 
 /-- An elementary reduced Burau matrix as an element of the general linear group, with inverse
-`1 - t⁻¹ • vecMulVec (Pi.single i 1) (reducedBurauColRow t i)`. -/
+{lean}`(1 - t⁻¹ • vecMulVec (Pi.single i 1) (reducedBurauColRow (t : R) i) : Matrix (Fin (n - 1)) (Fin (n - 1)) R)`.
+-/
 def reducedBurauColGL (t : Rˣ) (i : Fin (n - 1)) : GL (Fin (n - 1)) R :=
   oneSubVecMulVecGL t (Pi.single i 1) (reducedBurauColRow (t : R) i)
     (by simpa only [dotProduct_single_one] using reducedBurauColRow_self (t : R) i)
 
-/-- The matrix underlying `TauCeti.KnotTheory.reducedBurauColGL`. -/
+/-- The matrix underlying {name}`TauCeti.KnotTheory.reducedBurauColGL`. -/
 @[simp]
 theorem coe_reducedBurauColGL (t : Rˣ) (i : Fin (n - 1)) :
     (reducedBurauColGL t i : Matrix (Fin (n - 1)) (Fin (n - 1)) R) =
       reducedBurauColMatrix (t : R) i :=
   by rw [reducedBurauColGL, coe_oneSubVecMulVecGL, reducedBurauColMatrix_def]
 
-/-- The matrix underlying the inverse of `TauCeti.KnotTheory.reducedBurauColGL`, over any ring.
-Over a commutative ring it is also `TauCeti.KnotTheory.inv_reducedBurauColMatrix`. -/
+/-- The matrix underlying the inverse of {name}`TauCeti.KnotTheory.reducedBurauColGL`, over any
+ring. Over a commutative ring it is also {forward}`TauCeti.KnotTheory.inv_reducedBurauColMatrix`. -/
 @[simp]
 theorem coe_reducedBurauColGL_inv (t : Rˣ) (i : Fin (n - 1)) :
     (↑(reducedBurauColGL t i)⁻¹ : Matrix (Fin (n - 1)) (Fin (n - 1)) R) =
@@ -534,7 +548,8 @@ theorem coe_reducedBurauColGL_inv (t : Rˣ) (i : Fin (n - 1)) :
   rw [reducedBurauColGL, coe_oneSubVecMulVecGL_inv, vecMulVec_single_one_smul]
 
 /-- The reduced Burau homomorphism in the basis of Burau columns. Its name records the basis to
-distinguish it from `TauCeti.KnotTheory.reducedBurau`, which uses canonical tail coordinates. -/
+distinguish it from {forward}`TauCeti.KnotTheory.reducedBurau`, which uses canonical tail
+coordinates. -/
 def reducedBurauCol (n : ℕ) (t : Rˣ) : BraidGroup n →* GL (Fin (n - 1)) R :=
   braidHomOfOneSubVecMulVec n t (fun i => Pi.single i 1) (reducedBurauColRow (t : R))
     (fun i => by
@@ -576,8 +591,8 @@ section CommRing
 
 variable [CommRing R] {n : ℕ}
 
-/-- The first `n` rows of the Burau-column basis form a lower triangular matrix with
-constant diagonal `t`. Thus they give invertible coordinates whenever `t` is a unit. -/
+/-- The first {lean}`n` rows of the Burau-column basis form a lower triangular matrix with
+constant diagonal {lean}`t`. Thus they give invertible coordinates whenever {lean}`t` is a unit. -/
 @[simp]
 theorem det_burauColMatrix_submatrix_castSucc (n : ℕ) (t : R) :
     ((burauColMatrix (n + 1) t).submatrix Fin.castSucc id).det = t ^ n := by
@@ -613,9 +628,9 @@ theorem burauColMatrix_mulVec_mem_reducedBurauSpace (n : ℕ) (t : R)
       dotProduct_mulVec _ _ _
     _ = 0 := by rw [geom_vecMul_burauColMatrix_eq_zero]; simp
 
-/-- Coordinates on the reduced Burau space of an `(n + 1)`-strand braid. The tail coordinates
+/-- Coordinates on the reduced Burau space of an $`(n + 1)`-strand braid. The tail coordinates
 are free, and the zeroth coordinate is determined by the equation
-`x₀ + ∑ i, t ^ (i + 1) x_(i+1) = 0`. -/
+$`x_0 + \sum_i t^{i + 1} x_{i+1} = 0`. -/
 def reducedBurauSpaceEquiv (n : ℕ) (t : R) :
     (Fin n → R) ≃ₗ[R] ReducedBurauSpace (n + 1) t where
   toFun x := ⟨Fin.cons (-∑ i : Fin n, t ^ ((i : ℕ) + 1) * x i) x, by
@@ -659,7 +674,7 @@ def reducedBurauSpaceEquiv (n : ℕ) (t : R) :
     rw [hsum]
     ring
 
-/-- The vector underlying `reducedBurauSpaceEquiv`: the free coordinates form its tail. -/
+/-- The vector underlying {name}`reducedBurauSpaceEquiv`: the free coordinates form its tail. -/
 @[simp]
 theorem reducedBurauSpaceEquiv_apply_coe (n : ℕ) (t : R) (x : Fin n → R) :
     (reducedBurauSpaceEquiv n t x : Fin (n + 1) → R) =
@@ -729,8 +744,8 @@ theorem coe_reducedBurauSubrepresentation_apply (n : ℕ) (t : Rˣ) (b : BraidGr
     rw [reducedBurauSubrepresentation, Representation.subrepresentation_apply]
     exact burauRepresentation_apply n t b x
 
-/-- The reduced Burau representation of the braid group on `n + 1` strands, transported from the
-invariant kernel to its `n` free tail coordinates. -/
+/-- The reduced Burau representation of the braid group on $`n + 1` strands, transported from the
+invariant kernel to its {lean}`n` free tail coordinates. -/
 def reducedBurau (n : ℕ) (t : Rˣ) : Representation R (BraidGroup (n + 1)) (Fin n → R) :=
   ((reducedBurauSpaceEquiv n (t : R)).symm.conjRingEquiv).toMonoidHom.comp
     (reducedBurauSubrepresentation (n + 1) t)
@@ -752,11 +767,11 @@ theorem reducedBurau_sigma (n : ℕ) (t : Rˣ) (i : Fin n) (x : Fin n → R) :
         (reducedBurauSpaceEquiv n (t : R) x : Fin (n + 1) → R)) := by
   rw [reducedBurau_apply, burau_sigma, coe_burauGL]
 
-/-- The individual free coordinates of the reduced action of an elementary braid: the `j`-th
-coordinate of the reduced action is the `j.succ`-th coordinate of the unreduced action. This is
-`TauCeti.KnotTheory.reducedBurau_sigma` evaluated at a coordinate, using that `Fin.tail v j` is by
-definition `v j.succ`; it is the form in which entrywise computations with the reduced matrices are
-carried out. -/
+/-- The individual free coordinates of the reduced action of an elementary braid: the {lean}`j`-th
+coordinate of the reduced action is the {lean}`j.succ`-th coordinate of the unreduced action. This
+is {name}`TauCeti.KnotTheory.reducedBurau_sigma` evaluated at a coordinate, using that
+{forward_lean}`Fin.tail v j` is by definition $`v(j + 1)`; it is the form in which entrywise
+computations with the reduced matrices are carried out. -/
 theorem reducedBurau_sigma_apply (n : ℕ) (t : Rˣ) (i : Fin n) (x : Fin n → R) (j : Fin n) :
     reducedBurau n t (BraidGroup.sigma i) x j =
       (burauMatrix (n := n + 1) (t : R) i *ᵥ
@@ -765,7 +780,7 @@ theorem reducedBurau_sigma_apply (n : ℕ) (t : Rˣ) (i : Fin n) (x : Fin n → 
   rfl
 
 /-- On two strands the reduced Burau representation sends the elementary braid to multiplication
-by `-t`. This is the first nonzero-dimensional case and fixes the normalization of the reduced
+by $`-t`. This is the first nonzero-dimensional case and fixes the normalization of the reduced
 representation. -/
 @[simp]
 theorem reducedBurau_sigma_zero_apply (t : Rˣ) (x : Fin 1 → R) :
@@ -777,7 +792,7 @@ theorem reducedBurau_sigma_zero_apply (t : Rˣ) (x : Fin 1 → R) :
 
 /-! ### The determinant and the inverse -/
 
-/-- The determinant of an elementary reduced Burau matrix is `-t`, as for the unreduced one. -/
+/-- The determinant of an elementary reduced Burau matrix is $`-t`, as for the unreduced one. -/
 @[simp]
 theorem det_reducedBurauColMatrix (t : R) (i : Fin (n - 1)) :
     (reducedBurauColMatrix t i).det = -t := by
@@ -794,7 +809,7 @@ theorem inv_reducedBurauColMatrix (t : Rˣ) (i : Fin (n - 1)) :
     inv_one_sub_vecMulVec t (by
       simpa only [dotProduct_single_one] using reducedBurauColRow_self (t : R) i)]
 
-/-- The determinant of the Burau-column reduced matrix of a braid is `-t` raised to its exponent
+/-- The determinant of the Burau-column reduced matrix of a braid is $`-t` raised to its exponent
 sum, as for the unreduced representation. -/
 theorem det_reducedBurauCol (t : Rˣ) (b : BraidGroup n) :
     Matrix.GeneralLinearGroup.det (reducedBurauCol n t b) =

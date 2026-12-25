@@ -9,6 +9,8 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.MeasureTheory.Measure.LogLikelihoodRatio
 
+set_option doc.verso true
+
 /-!
 # Kullback–Leibler divergence in terms of the reciprocal density
 
@@ -26,8 +28,8 @@ namespace InformationTheory
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α} [SigmaFinite μ] [SigmaFinite ν]
 
-/-- The finite value of the divergence in terms of the density of `ν` relative to `μ`.
-The singular part of `ν` contributes to its total mass. -/
+/-- The finite value of the divergence in terms of the density of {lean}`ν` relative to {lean}`μ`.
+The singular part of {lean}`ν` contributes to its total mass. -/
 theorem klDiv_of_ae_pos_reverse_rnDeriv
     (hpos : ∀ᵐ x ∂μ, 0 < (ν.rnDeriv μ x).toReal)
     (hlog : Integrable (fun x ↦ Real.log (ν.rnDeriv μ x).toReal) μ) :

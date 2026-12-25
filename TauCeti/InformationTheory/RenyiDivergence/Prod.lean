@@ -8,30 +8,35 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import TauCeti.InformationTheory.RenyiDivergence.Basic
 import TauCeti.InformationTheory.Hellinger.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of the Rényi divergence over products
 
 For probability measures, the Rényi divergence is additive over products:
-`renyiDiv α (P.prod P') (Q.prod Q') = renyiDiv α P Q + renyiDiv α P' Q'` and
-`renyiDiv α (Measure.pi P) (Measure.pi Q) = ∑ i, renyiDiv α (P i) (Q i)`. Both identities hold for
-every real order `α`, including the orders `α = 1` and `α ≤ 0` where the divergence takes junk
-values.
+$`\operatorname{renyiDiv}(\alpha, P \otimes P', Q \otimes Q') = \operatorname{renyiDiv}(\alpha, P, Q) + \operatorname{renyiDiv}(\alpha, P', Q')`
+and, for the finite product measure {name}`MeasureTheory.Measure.pi`,
+$`\operatorname{renyiDiv}(\alpha, \bigotimes_i P_i, \bigotimes_i Q_i) = \sum_i \operatorname{renyiDiv}(\alpha, P_i, Q_i)`.
+Both identities hold for every real order $`\alpha`, including the orders $`\alpha = 1` and
+$`\alpha \le 0` where the divergence takes junk values.
 
-The Hellinger integral is multiplicative over products (`TauCeti.hellingerIntegral_prod`,
-`TauCeti.hellingerIntegral_pi`), and the logarithm turns the product into a sum. An exceptional
-factor needs care: for probability measures the Hellinger integral lies in `[0, 1]` when
-`0 ≤ α ≤ 1` and in `[1, ∞]` otherwise, so a factor `0` makes the product `0` and a factor `∞` makes
-it `∞`, and the divergence of the product is `∞` together with one of the summands.
+The Hellinger integral is multiplicative over products ({name}`TauCeti.hellingerIntegral_prod`,
+{name}`TauCeti.hellingerIntegral_pi`), and the logarithm turns the product into a sum. An
+exceptional factor needs care: for probability measures the Hellinger integral lies in $`[0, 1]`
+when $`0 \le \alpha \le 1` and in $`[1, \infty]` otherwise, so a factor $`0` makes the product $`0`
+and a factor $`\infty` makes it $`\infty`, and the divergence of the product is $`\infty` together
+with one of the summands.
 
 ## Main results
 
-* `TauCeti.renyiDiv_prod`: additivity over binary products.
-* `TauCeti.renyiDiv_pi`: additivity over finite products, for dependent products.
+* {forward}`TauCeti.renyiDiv_prod`: additivity over binary products.
+* {forward}`TauCeti.renyiDiv_pi`: additivity over finite products, for dependent products.
 
 ## References
 
-* Tim van Erven and Peter Harremoës, *Rényi divergence and Kullback-Leibler divergence*,
+* Tim van Erven and Peter Harremoës, _Rényi divergence and Kullback-Leibler divergence_,
   arXiv:1206.2459, version 2 (2014), published in IEEE Transactions on Information Theory 60
   (2014): Theorem 28, (42), p. 15.
 -/
@@ -47,9 +52,9 @@ universe u v
 
 variable {X Y Z : Type*} [MeasurableSpace X] [MeasurableSpace Y] [MeasurableSpace Z]
 
-/-- If the Hellinger integral of order `α` of a pair `P`, `Q` is the product of the Hellinger
-integrals of two pairs of probability measures, and the Rényi divergence of the first pair is
-infinite, then so is the Rényi divergence of `P` from `Q`. -/
+/-- If the Hellinger integral of order {lean}`α` of a pair {lean}`P`, {lean}`Q` is the product of
+the Hellinger integrals of two pairs of probability measures, and the Rényi divergence of the first
+pair is infinite, then so is the Rényi divergence of {lean}`P` from {lean}`Q`. -/
 private lemma renyiDiv_eq_top_of_hellingerIntegral_eq_mul {P Q : Measure X} {P₁ Q₁ : Measure Y}
     {P₂ Q₂ : Measure Z} [IsProbabilityMeasure P₁] [IsProbabilityMeasure Q₁]
     [IsProbabilityMeasure P₂] [IsProbabilityMeasure Q₂] {α : ℝ}
@@ -69,9 +74,9 @@ private lemma renyiDiv_eq_top_of_hellingerIntegral_eq_mul {P Q : Measure X} {P�
       · exact one_le_hellingerIntegral hα1.le
     exact .inr (by rw [ha, ENNReal.top_mul (zero_lt_one.trans_le h1).ne'])
 
-/-- If the Hellinger integral of order `α` of a pair `P`, `Q` is the product of the Hellinger
-integrals of two pairs of probability measures, then the Rényi divergence of `P` from `Q` is the
-sum of their Rényi divergences, for every real `α`. -/
+/-- If the Hellinger integral of order {lean}`α` of a pair {lean}`P`, {lean}`Q` is the product of
+the Hellinger integrals of two pairs of probability measures, then the Rényi divergence of {lean}`P`
+from {lean}`Q` is the sum of their Rényi divergences, for every real {lean}`α`. -/
 private lemma renyiDiv_eq_add_of_hellingerIntegral_eq_mul {P Q : Measure X} {P₁ Q₁ : Measure Y}
     {P₂ Q₂ : Measure Z} [IsProbabilityMeasure P₁] [IsProbabilityMeasure Q₁]
     [IsProbabilityMeasure P₂] [IsProbabilityMeasure Q₂] {α : ℝ}
@@ -101,16 +106,16 @@ private lemma renyiDiv_eq_add_of_hellingerIntegral_eq_mul {P Q : Measure X} {P�
   have hb := hle _ (one_le_hellingerIntegral_of_nonpos (P := P₂) (Q := Q₂) hα.le) hbtop
   simp [ENNReal.ofReal_of_nonpos, ha, hb, add_nonpos ha hb]
 
-/-- **Additivity of the Rényi divergence over binary products** of probability measures, for
-every real order `α` (cf. van Erven and Harremoës, Theorem 28). -/
+/-- *Additivity of the Rényi divergence over binary products* of probability measures, for
+every real order {lean}`α` (cf. van Erven and Harremoës, Theorem 28). -/
 theorem renyiDiv_prod (α : ℝ) (P Q : Measure X) (P' Q' : Measure Y) [IsProbabilityMeasure P]
     [IsProbabilityMeasure Q] [IsProbabilityMeasure P'] [IsProbabilityMeasure Q'] :
     renyiDiv α (P.prod P') (Q.prod Q') = renyiDiv α P Q + renyiDiv α P' Q' :=
   renyiDiv_eq_add_of_hellingerIntegral_eq_mul (hellingerIntegral_prod α P Q P' Q')
 
-/-- **Additivity of the Rényi divergence over finite products** of probability measures, for
-every real order `α` (cf. van Erven and Harremoës, Theorem 28). For an empty index type both sides
-are `0`. -/
+/-- *Additivity of the Rényi divergence over finite products* of probability measures, for every
+real order {lean}`α` (cf. van Erven and Harremoës, Theorem 28). For an empty index type both sides
+are $`0`. -/
 theorem renyiDiv_pi {ι : Type u} [Fintype ι] {X : ι → Type v} [∀ i, MeasurableSpace (X i)]
     (α : ℝ) (P Q : ∀ i, Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]
     [∀ i, IsProbabilityMeasure (Q i)] :

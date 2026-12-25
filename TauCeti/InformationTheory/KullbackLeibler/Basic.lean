@@ -11,6 +11,9 @@ public import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.InformationTheory.KullbackLeibler.KLFun
 import TauCeti.MeasureTheory.Integral.Entropy.Basic
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of Kullback–Leibler divergence
@@ -18,30 +21,35 @@ import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 This file records general-purpose properties of log-likelihood ratios and Kullback–Leibler
 divergence.
 
-The quadratic bound for eventwise close measures is adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Privacy/Basic.lean`.
+The quadratic bound for eventwise close measures is adapted from B. Braams, lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Privacy/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Privacy/Basic.lean).
 
 ## Main results
 
-* `MeasureTheory.Measure.llr_eq_log_real_div_real_singleton`: on a singleton of
+* {forward}`MeasureTheory.Measure.llr_eq_log_real_div_real_singleton`: on a singleton of
   nonzero finite reference mass, the log-likelihood ratio is the logarithm of the quotient of
   the two real singleton masses.
-* `MeasureTheory.Measure.klDiv_map_measurableEquiv`: relative entropy between σ-finite measures
-  is invariant under a measurable equivalence.
-* `MeasureTheory.Measure.toReal_klDiv_withDensity_ofReal`: the relative entropy of the measure
-  with an a.e. nonnegative integrable real density `h` with respect to a finite measure is the
-  integral of `InformationTheory.klFun ∘ h`.
-* `MeasureTheory.Measure.klDiv_le_ofReal_sq_mul_measure_univ_of_abs_measureReal_sub_le`: finite
-  measures with `|μ A - ν A| ≤ δ ν A` for all measurable `A` have `klDiv μ ν ≤ δ² ν univ`.
-* `TauCeti.integrable_llr_of_ae_le`: for finite measures `μ ≪ ν`, the log-likelihood ratio
-  `llr μ ν` is `μ`-integrable as soon as it is bounded above by a `μ`-integrable function.
-* `TauCeti.ae_llr_le_log_of_le_smul`, `TauCeti.klDiv_ne_top_of_le_smul`: for `μ ≤ c • ν`, the
-  log-likelihood ratio is at most `log c` `μ`-almost everywhere, and for finite measures the
-  relative entropy `klDiv μ ν` is finite.
-* `TauCeti.klDiv_le_ofReal_log_of_le_smul`: for probability measures with `μ ≤ c • ν`, the
-  relative entropy `klDiv μ ν` is at most `log c`.
-* `TauCeti.integral_klFun_comp`: under a finite measure, `∫ klFun ∘ h` is
-  `∫ h log h + μ(univ) - ∫ h` when `h` is a.e. strongly measurable and `h log h` is integrable.
+* {forward}`MeasureTheory.Measure.klDiv_map_measurableEquiv`: relative entropy between σ-finite
+  measures is invariant under a measurable equivalence.
+* {forward}`MeasureTheory.Measure.toReal_klDiv_withDensity_ofReal`: the relative entropy of the
+  measure with an a.e. nonnegative integrable real density $`h` with respect to a finite measure is
+  the integral of {forward_lean}`InformationTheory.klFun ∘ h`.
+* {forward}`MeasureTheory.Measure.klDiv_le_ofReal_sq_mul_measure_univ_of_abs_measureReal_sub_le`:
+  finite measures with $`|\mu A - \nu A| \le \delta \nu A` for all measurable $`A` have
+  $`\operatorname{klDiv}(\mu, \nu) \le \delta^2 \nu(\mathrm{univ})`.
+* {forward}`TauCeti.integrable_llr_of_ae_le`: for finite measures $`\mu \ll \nu`, the log-likelihood
+  ratio {forward_lean (ns := MeasureTheory.Measure)}`llr μ ν` is $`\mu`-integrable as soon as it is
+  bounded above by a $`\mu`-integrable function.
+* {forward}`TauCeti.ae_llr_le_log_of_le_smul`, {forward}`TauCeti.klDiv_ne_top_of_le_smul`: for
+  $`\mu \le c \cdot \nu`, the log-likelihood ratio is at most $`\log c` $`\mu`-almost everywhere,
+  and for finite measures the relative entropy $`\operatorname{klDiv}(\mu, \nu)` is finite.
+* {forward}`TauCeti.klDiv_le_ofReal_log_of_le_smul`: for probability measures with
+  $`\mu \le c \cdot \nu`, the relative entropy $`\operatorname{klDiv}(\mu, \nu)` is at most
+  $`\log c`.
+* {forward}`TauCeti.integral_klFun_comp`: under a finite measure,
+  $`\int \operatorname{klFun} \circ h` is $`\int h \log h + \mu(\mathrm{univ}) - \int h` when $`h`
+  is a.e. strongly measurable and $`h \log h` is integrable.
 -/
 
 public section
@@ -83,9 +91,9 @@ theorem klDiv_map_measurableEquiv (μ ν : Measure α) [SigmaFinite μ] [SigmaFi
     simp [measureReal_def, e.map_apply]
   · rw [klDiv_of_not_integrable hi, klDiv_of_not_integrable (mt hint.1 hi)]
 
-/-- The relative entropy of the measure with an a.e. nonnegative integrable real density `h` with
-respect to a finite measure `μ` is `∫ (h log h + 1 - h) dμ`, the integral of
-`InformationTheory.klFun ∘ h`. When this integral diverges, both sides are `0`. -/
+/-- The relative entropy of the measure with an a.e. nonnegative integrable real density {lean}`h`
+with respect to a finite measure {lean}`μ` is $`\int (h \log h + 1 - h) \, d\mu`, the integral of
+{lean}`InformationTheory.klFun ∘ h`. When this integral diverges, both sides are $`0`. -/
 theorem toReal_klDiv_withDensity_ofReal {μ : Measure α} [IsFiniteMeasure μ] {h : α → ℝ}
     (hh : 0 ≤ᵐ[μ] h) (hhi : Integrable h μ) :
     (klDiv (μ.withDensity fun x ↦ ENNReal.ofReal (h x)) μ).toReal = ∫ x, klFun (h x) ∂μ := by
@@ -96,9 +104,9 @@ theorem toReal_klDiv_withDensity_ofReal {μ : Measure α} [IsFiniteMeasure μ] {
   filter_upwards [rnDeriv_withDensity₀ μ hhi.aemeasurable.ennreal_ofReal, hh] with x hx hx0
   rw [hx, ENNReal.toReal_ofReal hx0]
 
-/-- If finite measures `μ` and `ν` satisfy `|μ A - ν A| ≤ δ ν A` for every measurable
-set `A`, then `klDiv μ ν ≤ δ² ν univ`. In particular, the bound is `δ²` when `ν` is a
-probability measure. -/
+/-- If finite measures {lean}`μ` and {lean}`ν` satisfy $`|\mu A - \nu A| \le \delta \nu A` for every
+measurable set $`A`, then $`\operatorname{klDiv}(\mu, \nu) \le \delta^2 \nu(\mathrm{univ})`. In
+particular, the bound is $`\delta^2` when {lean}`ν` is a probability measure. -/
 theorem klDiv_le_ofReal_sq_mul_measure_univ_of_abs_measureReal_sub_le (μ ν : Measure α)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] {δ : ℝ}
     (h : ∀ A, MeasurableSet A → |μ.real A - ν.real A| ≤ δ * ν.real A) :
@@ -139,9 +147,9 @@ open Real
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α} {g : α → ℝ}
 
-/-- For finite measures `μ ≪ ν`, an integrable upper bound on the log-likelihood ratio
-`llr μ ν` makes it integrable. Its negative part needs no hypothesis: `log t ≥ 1 - t⁻¹` bounds it
-below by `1 - dν/dμ`, which is `μ`-integrable since `ν` is finite. -/
+/-- For finite measures $`\mu \ll \nu`, an integrable upper bound on the log-likelihood ratio
+{lean}`llr μ ν` makes it integrable. Its negative part needs no hypothesis: $`\log t \ge 1 - t^{-1}`
+bounds it below by $`1 - d\nu/d\mu`, which is {lean}`μ`-integrable since {lean}`ν` is finite. -/
 theorem integrable_llr_of_ae_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμν : μ ≪ ν)
     (hg : Integrable g μ) (h : ∀ᵐ x ∂μ, llr μ ν x ≤ g x) : Integrable (llr μ ν) μ := by
   refine integrable_of_le_of_le (measurable_llr μ ν).aestronglyMeasurable ?_ h
@@ -151,8 +159,9 @@ theorem integrable_llr_of_ae_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμν
   rw [Pi.sub_apply, ← hx, Pi.inv_apply, ENNReal.toReal_inv]
   exact one_sub_inv_le_log_of_pos (ENNReal.toReal_pos hpos.ne' hlt.ne)
 
-/-- If `μ ≤ c • ν`, then `dμ/dν ≤ c`, so the log-likelihood ratio `llr μ ν` is at most `log c`
-almost everywhere for `μ`. For `c = 0` the measure `μ` is zero and the claim is vacuous. -/
+/-- If $`\mu \le c \cdot \nu`, then $`d\mu/d\nu \le c`, so the log-likelihood ratio {lean}`llr μ ν`
+is at most {lean}`log c` almost everywhere for {lean}`μ`. For $`c = 0` the measure {lean}`μ` is zero
+and the claim is vacuous. -/
 theorem ae_llr_le_log_of_le_smul [SigmaFinite ν] {c : ℝ≥0}
     (h : μ ≤ c • ν) : ∀ᵐ x ∂μ, llr μ ν x ≤ log c := by
   have : SigmaFinite μ := Measure.sigmaFinite_of_le (c • ν) h
@@ -164,17 +173,18 @@ theorem ae_llr_le_log_of_le_smul [SigmaFinite ν] {c : ℝ≥0}
   exact log_le_log (ENNReal.toReal_pos hpos.ne' (hx.trans_lt ENNReal.coe_lt_top).ne)
     (by simpa using ENNReal.toReal_mono ENNReal.coe_ne_top hx)
 
-/-- **Finiteness of the relative entropy of a dominated law.** If the finite measure `μ` is at
-most `c • ν` for a finite measure `ν`, then `klDiv μ ν` is finite. -/
+/-- *Finiteness of the relative entropy of a dominated law.* If the finite measure {lean}`μ` is at
+most $`c \cdot \nu` for a finite measure {lean}`ν`, then {lean}`klDiv μ ν` is finite. -/
 theorem klDiv_ne_top_of_le_smul [IsFiniteMeasure μ] [IsFiniteMeasure ν] {c : ℝ≥0}
     (h : μ ≤ c • ν) : klDiv μ ν ≠ ∞ :=
   have hac : μ ≪ ν := Measure.absolutelyContinuous_of_le_smul (c := c) h
   klDiv_ne_top hac
     (integrable_llr_of_ae_le hac (integrable_const (log c)) (ae_llr_le_log_of_le_smul h))
 
-/-- **Relative entropy of a dominated law.** If the probability measure `μ` is at most `c • ν`
-for a probability measure `ν`, then `dμ/dν ≤ c`, so `klDiv μ ν ≤ log c`. For instance each
-component of a uniform mixture of `M` laws has divergence at most `log M` from the mixture. -/
+/-- *Relative entropy of a dominated law.* If the probability measure {lean}`μ` is at most
+$`c \cdot \nu` for a probability measure {lean}`ν`, then $`d\mu/d\nu \le c`, so
+$`\operatorname{klDiv}(\mu, \nu) \le \log c`. For instance each component of a uniform mixture of
+$`M` laws has divergence at most $`\log M` from the mixture. -/
 theorem klDiv_le_ofReal_log_of_le_smul [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {c : ℝ≥0} (h : μ ≤ c • ν) : klDiv μ ν ≤ ENNReal.ofReal (log c) := by
   have hac : μ ≪ ν := Measure.absolutelyContinuous_of_le_smul (c := c) h
@@ -184,9 +194,11 @@ theorem klDiv_le_ofReal_log_of_le_smul [IsProbabilityMeasure μ] [IsProbabilityM
   refine ENNReal.ofReal_le_ofReal ?_
   simpa using integral_mono_ae hint (integrable_const (log c)) hllr
 
-/-- **The integral of `klFun ∘ h`.** Under a finite measure `μ`, if `h` is a.e. strongly measurable
-and `h log h` is integrable, then `∫ klFun (h x) dμ = ∫ h log h dμ + μ(univ) - ∫ h dμ`; `h` is
-then integrable (`MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_log`). -/
+/-- *The integral of {lean}`klFun ∘ h`.* Under a finite measure {lean}`μ`, if {lean}`h` is a.e.
+strongly measurable and $`h \log h` is integrable, then
+$`\int \operatorname{klFun}(h(x)) \, d\mu = \int h \log h \, d\mu + \mu(\mathrm{univ}) - \int h \, d\mu`;
+{lean}`h` is then integrable
+({name}`MeasureTheory.AEStronglyMeasurable.integrable_of_integrable_mul_log`). -/
 theorem integral_klFun_comp [IsFiniteMeasure μ] {h : α → ℝ} (hm : AEStronglyMeasurable h μ)
     (hlog : Integrable (fun x ↦ h x * log (h x)) μ) :
     ∫ x, klFun (h x) ∂μ = ∫ x, h x * log (h x) ∂μ + μ.real Set.univ - ∫ x, h x ∂μ := by

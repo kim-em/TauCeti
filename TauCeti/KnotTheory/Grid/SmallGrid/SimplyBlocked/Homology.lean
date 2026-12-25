@@ -10,23 +10,26 @@ public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Div
 
+set_option doc.verso true
+
 /-!
 # Simply blocked homology of the two-by-two unknot
 
-The differential is `d(a · id + b · swap) = a V · swap`. Multiplication by `V` is
-injective, even over a coefficient ring with zero divisors. Thus cycles are the multiples
-of `swap`, and boundaries are exactly those whose coefficient has zero constant term.
-Taking the constant term identifies the simply blocked homology with the coefficient
+The differential is
+$`d(a \cdot \operatorname{id} + b \cdot \operatorname{swap}) = a V \cdot \operatorname{swap}`.
+Multiplication by $`V` is injective, even over a coefficient ring with zero divisors. Thus cycles
+are the multiples of {tactic}`swap`, and boundaries are exactly those whose coefficient has zero
+constant term. Taking the constant term identifies the simply blocked homology with the coefficient
 ring, on which the surviving variable acts by zero.
 
-The class of `swap` corresponds to `1` and has bidegree `(0, 0)`; every homogeneous
-cycle of another bidegree is a boundary. In particular, over `ZMod 2` the result is
-one copy of the ground field concentrated in bidegree `(0, 0)`.
+The class of {tactic}`swap` corresponds to $`1` and has bidegree $`(0, 0)`; every homogeneous
+cycle of another bidegree is a boundary. In particular, over {lean}`ZMod 2` the result is
+one copy of the ground field concentrated in bidegree $`(0, 0)`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.4 and 4.6.
-The quotient construction uses Mathlib's `LinearMap.quotKerEquivOfSurjective`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.4 and 4.6.
+The quotient construction uses Mathlib's {name}`LinearMap.quotKerEquivOfSurjective`.
 -/
 
 public section
@@ -159,7 +162,7 @@ theorem twoByTwoSimplyBlockedHomologyEquiv_class (c : Cyc) :
   rfl
 
 /-- The inverse image of one is the class of the transposition-state cycle, which has
-Maslov--Alexander bidegree `(0, 0)`. -/
+Maslov--Alexander bidegree $`(0, 0)`. -/
 @[simp]
 theorem twoByTwoSimplyBlockedHomologyEquiv_symm_one :
     (twoByTwoSimplyBlockedHomologyEquiv R).symm 1 =
@@ -169,7 +172,7 @@ theorem twoByTwoSimplyBlockedHomologyEquiv_symm_one :
   apply (twoByTwoSimplyBlockedHomologyEquiv R).injective
   simp
 
-/-- A homogeneous cycle in a bidegree other than `(0, 0)` represents zero in the
+/-- A homogeneous cycle in a bidegree other than $`(0, 0)` represents zero in the
 simply blocked homology of the standard two-by-two unknot. -/
 theorem twoByTwo_oneVariableSpecializationHomologyClass_eq_zero_of_bidegree_ne
     (c : Cyc) {g : ℤ × ℤ} (hg : g ≠ (0, 0))

@@ -7,45 +7,54 @@ module
 
 public import TauCeti.KnotTheory.GaussCode.Polygon.Basic
 public import TauCeti.KnotTheory.GaussCode.Unbased
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling the vertices of a polygonal knot changes its Gauss code only by a base point
 
-The cyclic relabelling `poly.rotate` of a polygonal knot `poly`, whose vertex `i` is vertex `i + 1`
-of `poly`, is the elementary move `TauCeti.SimplePolygon.IsElementaryMove.rotate`. It does not move
-the knot, but it moves the point from which `Polygon.gaussCode` starts traversing it, from vertex
-`0` to vertex `1`, and the crossings are numbered in the order of their first visits from there.
-This file proves that this is all that changes: the Gauss code of a regular projection of
-`poly.rotate` is obtained from that of `poly` by moving the base point forward past the visits
-between vertices `0` and `1` and relabelling the crossings
-(`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`). Forgetting the base point,
-the two unbased oriented Gauss codes differ only by a relabelling of the crossings
-(`Polygon.exists_forgetBasepoint_gaussCode_rotate_eq_relabel`).
+The cyclic relabelling {name}`Polygon.rotate` of a polygonal knot $`\mathit{poly}`, whose vertex
+$`i` is vertex $`i + 1` of $`\mathit{poly}`, is the elementary move
+{name (scope := "TauCeti.Geometry.Polygon.DeltaMove")}`TauCeti.SimplePolygon.IsElementaryMove.rotate`.
+It does not move the knot, but it moves the point from which {name}`Polygon.gaussCode` starts
+traversing it, from vertex $`0` to vertex $`1`, and the crossings are numbered in the order of their
+first visits from there. This file proves that this is all that changes: the Gauss code of a regular
+projection of {name}`Polygon.rotate` of $`\mathit{poly}` is obtained from that of $`\mathit{poly}`
+by moving the base point forward past the visits between vertices $`0` and $`1` and relabelling the
+crossings
+({forward}`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`). Forgetting the base
+point, the two unbased oriented Gauss codes differ only by a relabelling of the crossings
+({forward}`Polygon.exists_forgetBasepoint_gaussCode_rotate_eq_relabel`).
 
-Cyclic relabelling keeps a polygon simple (`Polygon.isSimple_rotate_iff`) and a projection regular
-(`Polygon.isRegularProjection_rotate_iff`). As for subdividing an edge
-(`Polygon.gaussCode_insertVertex`), the numbers of crossings of the two codes are equal but not
-definitionally equal, and the codes are compared together with them.
+Cyclic relabelling keeps a polygon simple ({name}`Polygon.isSimple_rotate_iff`) and a projection
+regular ({name}`Polygon.isRegularProjection_rotate_iff`). As for subdividing an edge
+({name (scope := "TauCeti.KnotTheory.GaussCode.Polygon.Subdivision")}`Polygon.gaussCode_insertVertex`),
+the numbers of crossings of the two codes are equal but not definitionally equal, and the codes are
+compared together with them.
 
-The traversal of `poly.rotate` at time `t` is the traversal of `poly` at time `t + 1`
-(`Polygon.boundaryParam_rotate`). So if `poly` has `k` crossing times in `[0, 1)`, its `i`-th
-crossing time `t`, shifted back into `[0, n)` by `t ↦ t - 1` or `t ↦ t + n - 1`, is the
-`(i - k)`-th crossing time of `poly.rotate`, read modulo the number of visits. The two traversals
-meet each crossing at the same point and along edges with the same directions, so the two codes
-have the same crossings, over/under data and signs at corresponding visits.
+The traversal of {name}`Polygon.rotate` of $`\mathit{poly}` at time $`t` is the traversal of
+$`\mathit{poly}` at time $`t + 1` ({name}`Polygon.boundaryParam_rotate`). So if $`\mathit{poly}` has
+$`k` crossing times in $`[0, 1)`, its $`i`-th crossing time $`t`, shifted back into $`[0, n)` by
+$`t \mapsto t - 1` or $`t \mapsto t + n - 1`, is the $`(i - k)`-th crossing time of
+{name}`Polygon.rotate` of $`\mathit{poly}`, read modulo the number of visits. The two traversals
+meet each crossing at the same point and along edges with the same directions, so the two codes have
+the same crossings, over/under data and signs at corresponding visits.
 
 ## Main results
 
-* `Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`: the Gauss code of
-  `poly.rotate` is a basepoint rotation of that of `poly`, with the crossings relabelled.
-* `Polygon.exists_forgetBasepoint_gaussCode_rotate_eq_relabel`: the unbased oriented Gauss codes of
-  `poly` and `poly.rotate` differ by a relabelling of the crossings.
+* {forward}`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`: the Gauss code of
+  {name}`Polygon.rotate` of $`\mathit{poly}` is a basepoint rotation of that of $`\mathit{poly}`,
+  with the crossings relabelled.
+* {forward}`Polygon.exists_forgetBasepoint_gaussCode_rotate_eq_relabel`: the unbased oriented Gauss
+  codes of $`\mathit{poly}` and {name}`Polygon.rotate` of $`\mathit{poly}` differ by a relabelling
+  of the crossings.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for the elementary moves on polygonal knots and their regular projections.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   knot diagrams and Gauss codes.
 -/
 
@@ -61,8 +70,8 @@ variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ}
 /-! ### The change of time -/
 
 variable (n) in
-/-- The time in `[0, n)` at which the traversal of `poly.rotate` reaches the point that the
-traversal of `poly` reaches at time `t ∈ [0, n)`. -/
+/-- The time in $`[0, n)` at which the traversal of {name}`Polygon.rotate` of $`\mathit{poly}`
+reaches the point that the traversal of $`\mathit{poly}` reaches at time $`t \in [0, n)`. -/
 private noncomputable def rotateTime (t : ℝ) : ℝ :=
   if t < 1 then t + n - 1 else t - 1
 
@@ -72,10 +81,10 @@ private theorem rotateTime_add_one (t : ℝ) :
   split_ifs
   exacts [.inl (by ring), .inr (by ring)]
 
-/-- Let `τ` be an increasing sequence of times in `[0, n)` whose terms below `1` are its first `k`
-terms. Shifting it cyclically past these `k` terms and applying the change of time `rotateTime`
-keeps it increasing: the terms from the `k`-th on move back by `1`, into `[0, n - 1)`, and the
-first `k` terms move forward by `n - 1`, into `[n - 1, n)`. -/
+/-- Let {lean}`τ` be an increasing sequence of times in $`[0, n)` whose terms below $`1` are its
+first {lean}`k` terms. Shifting it cyclically past these {lean}`k` terms and applying the change of
+time {name}`rotateTime` keeps it increasing: the terms from the {lean}`k`-th on move back by $`1`,
+into $`[0, n - 1)`, and the first {lean}`k` terms move forward by $`n - 1`, into $`[n - 1, n)`. -/
 private theorem strictMono_rotateTime_finRotate_pow {N k : ℕ} {τ : Fin N → ℝ} (hτ : StrictMono τ)
     (hτ₀ : ∀ i, 0 ≤ τ i) (hτn : ∀ i, τ i < n) (hkN : k ≤ N) (hk : ∀ i, τ i < 1 ↔ (i : ℕ) < k) :
     StrictMono fun j ↦ rotateTime n (τ ((finRotate N ^ k) j)) := by
@@ -121,7 +130,8 @@ private theorem finRotate_edgeIndexAt_rotateTime (t : ℝ) :
   rcases rotateTime_add_one (n := n) t with h | h <;> rw [h]
   exact periodic_edgeIndexAt t
 
-/-- The change of time carries the crossing times of `poly` onto those of `poly.rotate`. -/
+/-- The change of time carries the crossing times of {lean}`poly` onto those of {lean}`poly.rotate`.
+-/
 private theorem image_rotateTime_crossingTimes :
     rotateTime n '' poly.crossingTimes p₀ d = poly.rotate.crossingTimes p₀ d := by
   have hn : (1 : ℝ) ≤ n := Nat.one_le_cast.2 (Nat.pos_of_neZero n)
@@ -147,9 +157,9 @@ private theorem image_rotateTime_crossingTimes :
       · rw [rotateTime, ite_eq_left (by linarith)]
         ring
 
-/-- **Visit times after relabelling the vertices.** If `poly` has `k` crossing times in `[0, 1)`,
-then the `j`-th visit of `poly.rotate` is the change of time of the `(j + k)`-th visit of `poly`,
-read modulo the number of visits. -/
+/-- *Visit times after relabelling the vertices.* If {lean}`poly` has $`k` crossing times in
+$`[0, 1)`, then the $`j`-th visit of {lean}`poly.rotate` is the change of time of the $`(j + k)`-th
+visit of {lean}`poly`, read modulo the number of visits. -/
 private theorem exists_visitTime_rotate (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (hs' : poly.rotate.IsSimple ℝ)
     (hπ' : poly.rotate.IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -179,12 +189,13 @@ private theorem exists_visitTime_rotate (hs : poly.IsSimple ℝ)
 
 /-! ### The Gauss code -/
 
-/-- **Relabelling the vertices changes the Gauss code only by a base point.** Let `poly` be a
-simple polygon in a three-dimensional real affine space, oriented by the basis `b`, and let the
-projection along `d` be regular. Then the Gauss code of its cyclic relabelling `poly.rotate`,
-which starts the traversal at vertex `1` instead of vertex `0`, is obtained from the Gauss code of
-`poly` by moving the base point forward `k` visits, for some `k`, and relabelling the crossings.
-The numbers of crossings agree, and the codes are compared together with them. -/
+/-- *Relabelling the vertices changes the Gauss code only by a base point.* Let {lean}`poly` be a
+simple polygon in a three-dimensional real affine space, oriented by the basis {lean}`b`, and let
+the projection along {lean}`d` be regular. Then the Gauss code of its cyclic relabelling
+{lean}`poly.rotate`, which starts the traversal at vertex $`1` instead of vertex $`0`, is obtained
+from the Gauss code of {lean}`poly` by moving the base point forward $`k` visits, for some $`k`, and
+relabelling the crossings. The numbers of crossings agree, and the codes are compared together with
+them. -/
 theorem exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) :
     ∃ (k : ℕ) (e : Equiv.Perm (Fin ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2))),
@@ -238,10 +249,10 @@ theorem exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow (hs : poly.IsSimp
       BasedOrientedGaussCode.visit_rotateBasepoint_pow,
       BasedOrientedGaussCode.sign_rotateBasepoint_pow] using hsign i)
 
-/-- **Relabelling the vertices changes the unbased Gauss code only by relabelling crossings.**
-Under the hypotheses of `Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`, the
-unbased oriented Gauss codes of `poly` and of its cyclic relabelling `poly.rotate` differ by a
-relabelling of the crossings. -/
+/-- *Relabelling the vertices changes the unbased Gauss code only by relabelling crossings.* Under
+the hypotheses of {name}`Polygon.exists_gaussCode_rotate_eq_relabel_rotateBasepoint_pow`, the
+unbased oriented Gauss codes of {lean}`poly` and of its cyclic relabelling {lean}`poly.rotate`
+differ by a relabelling of the crossings. -/
 theorem exists_forgetBasepoint_gaussCode_rotate_eq_relabel (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) :
     ∃ e : Equiv.Perm (Fin ((poly.doublePoints ℝ (projAlong ℝ p₀ d)).ncard / 2)),

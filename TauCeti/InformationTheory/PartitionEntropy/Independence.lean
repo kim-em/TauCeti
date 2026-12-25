@@ -7,28 +7,32 @@ module
 
 public import TauCeti.InformationTheory.PartitionEntropy
 import TauCeti.InformationTheory.PartitionEntropy.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality in subadditivity of partition entropy
 
 Under a probability measure the entropy of the join of two measurable countable labels is at most
-the sum of their entropies, `H(a ∨ b) ≤ H(a) + H(b)`
-(`TauCeti.countablePartitionEntropy_pair_le_add`), with equality for independent labels
-(`TauCeti.countablePartitionEntropy_pair_of_indepFun`). This file proves the converse for labels
-with finitely many values: equality forces independence. On a finite alphabet the partition
-entropy is the real label entropy (`TauCeti.toReal_countablePartitionEntropy`), so this is
-`TauCeti.indepFun_of_labelEntropy_pair_eq_add`.
+the sum of their entropies, $`H(a \lor b) \le H(a) + H(b)`
+({name}`TauCeti.countablePartitionEntropy_pair_le_add`), with equality for independent labels
+({name}`TauCeti.countablePartitionEntropy_pair_of_indepFun`). This file proves the converse for
+labels with finitely many values: equality forces independence. On a finite alphabet the partition
+entropy is the real label entropy ({name}`TauCeti.toReal_countablePartitionEntropy`), so this is
+{name}`TauCeti.indepFun_of_labelEntropy_pair_eq_add`.
 
 ## Main results
 
-* `TauCeti.indepFun_of_countablePartitionEntropy_pair_eq_add`: if `H(a ∨ b) = H(a) + H(b)` for
-  measurable labels with finitely many values, they are independent.
-* `TauCeti.countablePartitionEntropy_pair_eq_add_iff_indepFun`: for such labels,
-  `H(a ∨ b) = H(a) + H(b)` exactly when `a` and `b` are independent.
+* {forward}`TauCeti.indepFun_of_countablePartitionEntropy_pair_eq_add`: if
+  $`H(a \lor b) = H(a) + H(b)` for measurable labels with finitely many values, they are
+  independent.
+* {forward}`TauCeti.countablePartitionEntropy_pair_eq_add_iff_indepFun`: for such labels,
+  $`H(a \lor b) = H(a) + H(b)` exactly when $`a` and $`b` are independent.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Proposition 4.3, p. 106.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Proposition 4.3, p. 106.
 -/
 
 public section
@@ -40,8 +44,8 @@ namespace TauCeti
 variable {X ι κ : Type*} {mX : MeasurableSpace X} {μ : Measure X} [Finite ι] [Finite κ]
   [MeasurableSpace ι] [MeasurableSingletonClass ι] [MeasurableSpace κ] [MeasurableSingletonClass κ]
 
-/-- **Equality in subadditivity.** Under a probability measure (or the zero measure), if two
-measurable labels with finitely many values satisfy `H(a ∨ b) = H(a) + H(b)`, they are
+/-- *Equality in subadditivity.* Under a probability measure (or the zero measure), if two
+measurable labels with finitely many values satisfy $`H(a \lor b) = H(a) + H(b)`, they are
 independent. -/
 theorem indepFun_of_countablePartitionEntropy_pair_eq_add [IsZeroOrProbabilityMeasure μ]
     {a : X → ι} {b : X → κ} (ha : Measurable a) (hb : Measurable b)
@@ -54,8 +58,8 @@ theorem indepFun_of_countablePartitionEntropy_pair_eq_add [IsZeroOrProbabilityMe
   simpa [ENNReal.toReal_add, countablePartitionEntropy_ne_top, toReal_countablePartitionEntropy]
     using congrArg ENNReal.toReal h
 
-/-- **Equality in subadditivity.** Under a probability measure (or the zero measure), measurable
-labels with finitely many values satisfy `H(a ∨ b) = H(a) + H(b)` exactly when they are
+/-- *Equality in subadditivity.* Under a probability measure (or the zero measure), measurable
+labels with finitely many values satisfy $`H(a \lor b) = H(a) + H(b)` exactly when they are
 independent. -/
 theorem countablePartitionEntropy_pair_eq_add_iff_indepFun [IsZeroOrProbabilityMeasure μ]
     {a : X → ι} {b : X → κ} (ha : Measurable a) (hb : Measurable b) :

@@ -9,46 +9,52 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Unpaired
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Side
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Pentagon.Partner
 import TauCeti.Algebra.CharP.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy equation of a grid commutation
 
-Let `C` be a validated column commutation of a grid diagram `G`, with commutation map
-`Φ : GC⁻(G) → GC⁻(G')`, reverse commutation map `Ψ : GC⁻(G') → GC⁻(G)` and hexagon-counting map
-`H : GC⁻(G) → GC⁻(G)`. This file proves the homotopy equation
+Let $`C` be a validated column commutation of a grid diagram $`G`, with commutation map
+$`\Phi : \operatorname{GC}^-(G) \to \operatorname{GC}^-(G')`, reverse commutation map
+$`\Psi : \operatorname{GC}^-(G') \to \operatorname{GC}^-(G)` and hexagon-counting map
+$`H : \operatorname{GC}^-(G) \to \operatorname{GC}^-(G)`. This file proves the homotopy equation
 
-  `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ`
+  $`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi`
 
 over every commutative semiring of characteristic two.
 
-By the diagonal, disjoint, recut and pentagon-pair cancellations, the equation says that, off
-the diagonal, every unpaired hexagon composite is the partner of a pentagon pair: either the recut
-of a same-side pair, or the composite with the rectangles of a mixed-side pair. This is
-`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero`.
+By the diagonal, disjoint, recut and pentagon-pair cancellations, the equation says that, off the
+diagonal, every unpaired hexagon composite is the partner of a pentagon pair: either the recut of a
+same-side pair, or the composite with the rectangles of a mixed-side pair. This is
+{name (full := TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero)}`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero`.
 An unpaired composite has a mixed-side overlap
-(`GridDiagram.hasMixedSideOverlap_of_mem_unpairedHexagonComposites`), and the case analysis
-showing that such a composite is a pentagon partner is shared with the homotopy of a crossing
-change: it is `GridDiagram.exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff`, applied with
-the reverse commutation, whose turn row is the opposite intersection row. Its hypotheses on the
-`X`-markings of the commuted columns are the facts that these markings lie in the bigons between
-the two intersection rows.
+({name (full := TauCeti.GridDiagram.hasMixedSideOverlap_of_mem_unpairedHexagonComposites)}`GridDiagram.hasMixedSideOverlap_of_mem_unpairedHexagonComposites`),
+and the case analysis showing that such a composite is a pentagon partner is shared with the
+homotopy of a crossing change: it is
+{name (full := TauCeti.GridDiagram.exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff)}`GridDiagram.exists_pentagonPair_of_hasMixedSideOverlap_of_mem_iff`,
+applied with the reverse commutation, whose turn row is the opposite intersection row. Its
+hypotheses on the $`X`-markings of the commuted columns are the facts that these markings lie in the
+bigons between the two intersection rows.
 
 ## Main results
 
-* `TauCeti.GridDiagram.mem_sameSidePentagonPartners_or_mem_mixedSidePentagonPartners`: off the
-  diagonal, every unpaired hexagon composite is a same-side or a mixed-side pentagon partner.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`: the homotopy equation
-  `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ` in characteristic two.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`: the homotopy
-  equation `∂' ∘ H' + H' ∘ ∂' = 1 + Φ ∘ Ψ` of the reverse commutation, on the commuted diagram.
-* `TauCeti.GridDiagram.commutationMap_reverse_commutationMap_of_mem_ker` and
-  `TauCeti.GridDiagram.commutationMap_commutationMap_reverse_of_mem_ker`: on cycles, both round
-  trips are the identity up to a boundary.
+* {forward}`TauCeti.GridDiagram.mem_sameSidePentagonPartners_or_mem_mixedSidePentagonPartners`: off
+  the diagonal, every unpaired hexagon composite is a same-side or a mixed-side pentagon partner.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`: the homotopy
+  equation $`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi` in characteristic two.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`: the
+  homotopy equation $`\partial' \circ H' + H' \circ \partial' = 1 + \Phi \circ \Psi` of the reverse
+  commutation, on the commuted diagram.
+* {forward}`TauCeti.GridDiagram.commutationMap_reverse_commutationMap_of_mem_ker` and
+  {forward}`TauCeti.GridDiagram.commutationMap_commutationMap_reverse_of_mem_ker`: on cycles, both
+  round trips are the identity up to a boundary.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559).
 -/
 
@@ -86,9 +92,10 @@ theorem mem_sameSidePentagonPartners_or_mem_mixedSidePentagonPartners {x z : Gri
   · exact Or.inl ⟨hF, _, (G.mem_sameSidePentagonPairs C _).mpr ⟨hpair, hside⟩, hrec⟩
   · exact Or.inr ⟨hF, _, (G.mem_mixedSidePentagonPairs C _).mpr ⟨hpair, hside⟩, hrec⟩
 
-/-- The homotopy equation `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ` of a column commutation, over any
-commutative semiring of characteristic two: the hexagon-counting map `H` is a chain homotopy
-between the identity of `GC⁻(G)` and the round trip through the commuted diagram. -/
+/-- The homotopy equation $`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi` of a column
+commutation, over any commutative semiring of characteristic two: the hexagon-counting map $`H` is a
+chain homotopy between the identity of $`\operatorname{GC}^-(G)` and the round trip through the
+commuted diagram. -/
 theorem unblockedDifferential_commutationHomotopy_add_eq
     (R : Type*) [CommSemiring R] [CharP R 2] (c : GridChainMinus R n) :
     G.unblockedDifferential R (G.commutationHomotopy R C c) +
@@ -100,9 +107,10 @@ theorem unblockedDifferential_commutationHomotopy_add_eq
       exact ((G.mem_sameSidePentagonPartners_or_mem_mixedSidePentagonPartners C hzx hF.1.1).elim
         hF.1.2 hF.2).elim) c
 
-/-- **The homotopy equation on the commuted diagram.** The hexagon map `H'` of the reverse
-commutation is a chain homotopy between the identity of `GC⁻(G')` and the round trip `Φ ∘ Ψ`
-through `G`: `∂' ∘ H' + H' ∘ ∂' = 1 + Φ ∘ Ψ`. -/
+/-- *The homotopy equation on the commuted diagram.* The hexagon map $`H'` of the reverse
+commutation is a chain homotopy between the identity of $`\operatorname{GC}^-(G')` and the round
+trip $`\Phi \circ \Psi` through {lean}`G`:
+$`\partial' \circ H' + H' \circ \partial' = 1 + \Phi \circ \Psi`. -/
 theorem unblockedDifferential_commutationHomotopy_reverse_add_eq
     (R : Type*) [CommSemiring R] [CharP R 2] (c : GridChainMinus R n) :
     (G.swapColumns a b).unblockedDifferential R
@@ -117,8 +125,8 @@ theorem unblockedDifferential_commutationHomotopy_reverse_add_eq
   rw [hturn] at h
   simpa only [ColumnCommutationData.reverse_column, swapColumns_swapColumns] using h
 
-/-- On a cycle `z` of `GC⁻(G)`, the round trip `Ψ ∘ Φ` through the commuted diagram is the
-identity up to the boundary of `H z`. -/
+/-- On a cycle {lean}`z` of $`\operatorname{GC}^-(G)`, the round trip $`\Psi \circ \Phi` through the
+commuted diagram is the identity up to the boundary of $`H(z)`. -/
 theorem commutationMap_reverse_commutationMap_of_mem_ker
     (R : Type*) [CommSemiring R] [CharP R 2] {z : GridChainMinus R n}
     (hz : z ∈ LinearMap.ker (G.unblockedDifferential R)) :
@@ -128,8 +136,8 @@ theorem commutationMap_reverse_commutationMap_of_mem_ker
   rw [LinearMap.mem_ker.mp hz, map_zero, add_zero] at h
   rw [h, ← add_assoc, add_self_eq_zero_of_charTwo (MvPolynomial (Fin n) R) z, zero_add]
 
-/-- On a cycle `z` of `GC⁻(G')`, the round trip `Φ ∘ Ψ` through `G` is the identity up to the
-boundary of `H' z`. -/
+/-- On a cycle {lean}`z` of $`\operatorname{GC}^-(G')`, the round trip $`\Phi \circ \Psi` through
+{lean}`G` is the identity up to the boundary of $`H'(z)`. -/
 theorem commutationMap_commutationMap_reverse_of_mem_ker
     (R : Type*) [CommSemiring R] [CharP R 2] {z : GridChainMinus R n}
     (hz : z ∈ LinearMap.ker ((G.swapColumns a b).unblockedDifferential R)) :

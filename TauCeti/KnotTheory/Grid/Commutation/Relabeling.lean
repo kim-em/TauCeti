@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling and grid commutation arcs
@@ -23,21 +26,22 @@ permutation formulas to the elementary grid commutations used later.
 
 ## Main results
 
-* `TauCeti.GridDiagram.columnArc_relabelColumns` and
-  `TauCeti.GridDiagram.columnsNoninterleaving_relabelColumns`: column commutation data is renamed
-  by column relabeling.
-* `TauCeti.GridDiagram.rowArc_relabelRows` and
-  `TauCeti.GridDiagram.rowsNoninterleaving_relabelRows`: row commutation data is renamed by row
-  relabeling.
-* `TauCeti.GridDiagram.columnArc_swapColumns`,
-  `TauCeti.GridDiagram.columnsNoninterleaving_swapColumns`,
-  `TauCeti.GridDiagram.rowArc_swapRows`, and
-  `TauCeti.GridDiagram.rowsNoninterleaving_swapRows`: the corresponding elementary swap forms.
+* {forward}`TauCeti.GridDiagram.columnArc_relabelColumns` and
+  {forward}`TauCeti.GridDiagram.columnsNoninterleaving_relabelColumns`: column commutation data is
+  renamed by column relabeling.
+* {forward}`TauCeti.GridDiagram.rowArc_relabelRows` and
+  {forward}`TauCeti.GridDiagram.rowsNoninterleaving_relabelRows`: row commutation data is renamed by
+  row relabeling.
+* {forward}`TauCeti.GridDiagram.columnArc_swapColumns`,
+  {forward}`TauCeti.GridDiagram.columnsNoninterleaving_swapColumns`,
+  {forward}`TauCeti.GridDiagram.rowArc_swapRows`, and
+  {forward}`TauCeti.GridDiagram.rowsNoninterleaving_swapRows`: the corresponding elementary swap
+  forms.
 
 ## References
 
 Commutation maps are attached to elementary row and column commutations. The conventions follow
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section

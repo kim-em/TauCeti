@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Disjoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing rectangle--pentagon and pentagon--rectangle decompositions
@@ -21,15 +24,19 @@ bijection preserves weights is left to the weight-identity argument, not claimed
 
 ## Main results
 
-* `TauCeti.GridDiagram.disjointCommuteEquiv`: commuting gives an equivalence between disjoint
-  rectangle--pentagon and pentagon--rectangle decompositions.
-* `TauCeti.GridDiagram.disjointCommuteEquiv_apply`: the forward map acts by `commute`.
-* `TauCeti.GridDiagram.disjointCommuteEquiv_symm_apply`: the inverse map acts by `commute`.
+* {forward}`TauCeti.GridDiagram.disjointCommuteEquiv`: commuting gives an equivalence between
+  disjoint rectangle--pentagon and pentagon--rectangle decompositions.
+* {forward}`TauCeti.GridDiagram.disjointCommuteEquiv_apply`: the forward map acts by
+  {name (full := TauCeti.GridRectanglePentagonDecomposition.commute)}`commute` (resp.
+  {name (full := TauCeti.GridPentagonRectangleDecomposition.commute)}`commute`).
+* {forward}`TauCeti.GridDiagram.disjointCommuteEquiv_symm_apply`: the inverse map acts by
+  {name (full := TauCeti.GridRectanglePentagonDecomposition.commute)}`commute` (resp.
+  {name (full := TauCeti.GridPentagonRectangleDecomposition.commute)}`commute`).
 
 ## References
 
 The pentagon--rectangle juxtaposition argument in Ozsvath--Stipsicz--Szabo,
-*Grid Homology for Knots and Links*, Section 5.1.
+_Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section
@@ -55,7 +62,9 @@ def disjointCommuteEquiv (a s : Fin n) (x z : GridState n) :
   left_inv D := Subtype.ext (D.val.commute_commute D.property)
   right_inv E := Subtype.ext (E.val.commute_commute E.property)
 
-/-- The forward map of `disjointCommuteEquiv` acts by `commute`. -/
+/-- The forward map of {name}`disjointCommuteEquiv` acts by
+{name (full := TauCeti.GridRectanglePentagonDecomposition.commute)}`commute` (resp.
+{name (full := TauCeti.GridPentagonRectangleDecomposition.commute)}`commute`). -/
 @[simp]
 theorem disjointCommuteEquiv_apply (a s : Fin n) (x z : GridState n)
     (D : {D : GridRectanglePentagonDecomposition a s x z // D.HasDisjointSides}) :
@@ -64,7 +73,9 @@ theorem disjointCommuteEquiv_apply (a s : Fin n) (x z : GridState n)
   unfold disjointCommuteEquiv
   rfl
 
-/-- The inverse map of `disjointCommuteEquiv` acts by `commute`. -/
+/-- The inverse map of {name}`disjointCommuteEquiv` acts by
+{name (full := TauCeti.GridRectanglePentagonDecomposition.commute)}`commute` (resp.
+{name (full := TauCeti.GridPentagonRectangleDecomposition.commute)}`commute`). -/
 @[simp]
 theorem disjointCommuteEquiv_symm_apply (a s : Fin n) (x z : GridState n)
     (E : {D : GridPentagonRectangleDecomposition a s x z // D.HasDisjointSides}) :

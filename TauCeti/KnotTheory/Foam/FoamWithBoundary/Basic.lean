@@ -7,65 +7,70 @@ module
 
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Tetrahedron
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unlabelled prefoams with specified boundary
 
-An unlabelled prefoam bounding a closed web `W` is a finite combinatorial record of a
-two-dimensional cell complex: oriented surfaces, the *facets*, meet three at a time along
-*seams*, and the seams meet four at a time at *singular vertices*. Its boundary is `W`: each edge
-of `W` lies on one facet, each vertex of `W` is the end of one seam, and each circle of `W`
+An unlabelled prefoam bounding a closed web $`W` is a finite combinatorial record of a
+two-dimensional cell complex: oriented surfaces, the _facets_, meet three at a time along
+_seams_, and the seams meet four at a time at _singular vertices_. Its boundary is $`W`: each edge
+of $`W` lies on one facet, each vertex of $`W` is the end of one seam, and each circle of $`W`
 bounds one facet. No labels or decorations are recorded.
 
-`TauCeti.FoamWithBoundary W` records such a foam by occurrences, so that repeated global
-incidences are allowed.
+{forward_lean}`TauCeti.FoamWithBoundary W` records such a foam by occurrences, so that repeated
+global incidences are allowed.
 
-* Interval seams are oriented and have a source and a target end, each lying at a boundary vertex
-  or at an interior singular vertex (`TauCeti.FoamIncidence.endpoint`). Circular seams have no
+* Interval seams are oriented and have a source and a target end, each lying at a boundary vertex or
+  at an interior singular vertex ({forward}`TauCeti.FoamIncidence.endpoint`). Circular seams have no
   ends.
-* Each seam carries three *sheet occurrences*, numbered by `Fin 3` like the three ends at a
-  vertex of a web: slot zero is the thick sheet, which runs against the orientation of the seam,
-  and slots one and two are the thin sheets, which run along it
-  (`TauCeti.FoamIncidence.sheetSign`). The numbering is the cyclic order of the sheets around the
-  seam. Two sheet occurrences may lie on the same global facet.
-* The boundary of each facet is a family of oriented cyclic words. A *letter* is a sheet occurrence
-  of an interval seam, traversing it in the direction of its sign, or an edge of `W`, traversed
-  along its orientation. Every letter lies on exactly one word, and the successor of a letter in
-  its word is `TauCeti.FoamIncidence.next`; consecutive letters meet at a common point. The words
-  are the cycles of `next`, so they are taken up to rotation but not reversal, and repeated words
-  on different components remain different. A sheet occurrence of a circular seam, or a circle of
-  `W`, is a boundary component on its own.
-* At a boundary vertex `x` the letters are those of `W`: the seam ending at `x` has its sheets in
-  the slots of the three edges of `W` at `x`, and each edge of `W` is followed and preceded in its
-  word by the sheets at its endpoints.
+* Each seam carries three _sheet occurrences_, numbered by {lean}`Fin 3` like the three ends at a
+  vertex of a web: slot zero is the thick sheet, which runs against the orientation of the seam, and
+  slots one and two are the thin sheets, which run along it
+  ({forward}`TauCeti.FoamIncidence.sheetSign`). The numbering is the cyclic order of the sheets
+  around the seam. Two sheet occurrences may lie on the same global facet.
+* The boundary of each facet is a family of oriented cyclic words. A _letter_ is a sheet occurrence
+  of an interval seam, traversing it in the direction of its sign, or an edge of $`W`, traversed
+  along its orientation. Every letter lies on exactly one word, and the successor of a letter in its
+  word is {forward}`TauCeti.FoamIncidence.next`; consecutive letters meet at a common point. The
+  words are the cycles of {forward (full := TauCeti.FoamIncidence.next)}`next`, so they are taken up
+  to rotation but not reversal, and repeated words on different components remain different. A sheet
+  occurrence of a circular seam, or a circle of $`W`, is a boundary component on its own.
+* At a boundary vertex $`x` the letters are those of $`W`: the seam ending at $`x` has its sheets in
+  the slots of the three edges of $`W` at $`x`, and each edge of $`W` is followed and preceded in
+  its word by the sheets at its endpoints.
 * A facet has a genus and its boundary components; closed facets are those with no boundary.
-* The neighbourhood of an interior vertex `v` is the cone on the orientation reversal of its
-  *link* `TauCeti.FoamIncidence.link` (compare `TauCeti.FoamIncidence.coneLinkIso`), a closed web
-  whose vertices are the four seam ends at `v` and whose edges are the six *corners* at `v`, each
-  between consecutive letters of a word. The link is built with the same slot conventions as the
-  boundary, and it must be tetrahedral (`TauCeti.ClosedWeb.IsTetrahedral`), a condition invariant
-  under orientation reversal.
+* The neighbourhood of an interior vertex $`v` is the cone on the orientation reversal of its _link_
+  {forward}`TauCeti.FoamIncidence.link` (compare {forward}`TauCeti.FoamIncidence.coneLinkIso`), a
+  closed web whose vertices are the four seam ends at $`v` and whose edges are the six _corners_ at
+  $`v`, each between consecutive letters of a word. The link is built with the same slot conventions
+  as the boundary, and it must be tetrahedral ({name}`TauCeti.ClosedWeb.IsTetrahedral`), a condition
+  invariant under orientation reversal.
 
-`TauCeti.FoamIncidence W` is the record without the last condition, and `TauCeti.FoamWithBoundary
-W` adds it. A closed foam (`TauCeti.ClosedFoam`) bounds the empty web.
+{forward_lean}`TauCeti.FoamIncidence W` is the record without the last condition, and
+{forward_lean}`TauCeti.FoamWithBoundary W` adds it. A closed foam ({forward}`TauCeti.ClosedFoam`)
+bounds the empty web.
 
 ## Main definitions
 
-* `TauCeti.FoamIncidence`, `TauCeti.FoamWithBoundary`, `TauCeti.ClosedFoam`.
-* `TauCeti.FoamIncidence.link`: the link of an interior vertex.
-* `TauCeti.FoamIncidence.Component`, `TauCeti.FoamIncidence.eulerChar`: the boundary components
-  of the facets and the Euler characteristic `2 - 2g - b` of each facet.
-* `TauCeti.FoamIncidence.cone`: the cone on a web, with one interior vertex.
-* `TauCeti.FoamWithBoundary.sphere`, `TauCeti.FoamWithBoundary.disk`,
-  `TauCeti.FoamWithBoundary.annulus`, `TauCeti.FoamWithBoundary.theta`,
-  `TauCeti.FoamWithBoundary.cone`: examples.
+* {forward}`TauCeti.FoamIncidence`, {forward}`TauCeti.FoamWithBoundary`,
+  {forward}`TauCeti.ClosedFoam`.
+* {forward}`TauCeti.FoamIncidence.link`: the link of an interior vertex.
+* {forward}`TauCeti.FoamIncidence.Component`, {forward}`TauCeti.FoamIncidence.eulerChar`: the
+  boundary components of the facets and the Euler characteristic $`2 - 2g - b` of each facet.
+* {forward}`TauCeti.FoamIncidence.cone`: the cone on a web, with one interior vertex.
+* {forward}`TauCeti.FoamWithBoundary.sphere`, {forward}`TauCeti.FoamWithBoundary.disk`,
+  {forward}`TauCeti.FoamWithBoundary.annulus`, {forward}`TauCeti.FoamWithBoundary.theta`,
+  {forward}`TauCeti.FoamWithBoundary.cone`: examples.
 
 ## Main results
 
-* `TauCeti.FoamWithBoundary.card_seamEnd`, `TauCeti.FoamWithBoundary.card_corner`: an interior
-  vertex has four seam ends and six corners.
-* `TauCeti.FoamIncidence.coneLinkIso`: the link of the cone point of the cone on `W` is the
-  orientation reversal of `W`, so the cone on a tetrahedral web is a foam.
+* {forward}`TauCeti.FoamWithBoundary.card_seamEnd`, {forward}`TauCeti.FoamWithBoundary.card_corner`:
+  an interior vertex has four seam ends and six corners.
+* {forward}`TauCeti.FoamIncidence.coneLinkIso`: the link of the cone point of the cone on $`W` is
+  the orientation reversal of $`W`, so the cone on a tetrahedral web is a foam.
 * The Euler characteristics of the sphere, disk, annulus and the facets of the theta foam and of
   the cone.
 
@@ -87,9 +92,9 @@ universe u
 
 open Function
 
-/-- The direction in which the sheet in slot `k` of a seam traverses it in the boundary word of
-its facet: the thick sheet in slot zero runs against the orientation of the seam (`false`), and
-the thin sheets in slots one and two run along it (`true`). -/
+/-- The direction in which the sheet in slot {lean}`k` of a seam traverses it in the boundary word
+of its facet: the thick sheet in slot zero runs against the orientation of the seam ({name}`false`),
+and the thin sheets in slots one and two run along it ({name}`true`). -/
 def FoamIncidence.sheetSign (k : Fin 3) : Bool := k != 0
 
 @[simp] theorem FoamIncidence.sheetSign_zero : sheetSign 0 = false := (rfl)
@@ -98,15 +103,17 @@ def FoamIncidence.sheetSign (k : Fin 3) : Bool := k != 0
 
 @[simp] theorem FoamIncidence.sheetSign_two : sheetSign 2 = true := (rfl)
 
-/-- The incidence record of an unlabelled foam with boundary the closed web `W`, without the
+/-- The incidence record of an unlabelled foam with boundary the closed web {lean}`W`, without the
 condition on the links of its singular vertices.
 
-Letters are the sheet occurrences `Seam × Fin 3` of interval seams and the edges of `W`. The sheet
-`(s, k)` traverses the seam `s` from its end `(s, !sheetSign k)` to its end `(s, sheetSign k)`,
-and an edge of `W` runs from its source to its target. The successor `next` of a letter in the
-boundary word of its facet begins where the letter ends. The seam at a boundary vertex `x` ends
-there at its target exactly when `x` is a split of `W`; its sheet in slot `k` meets the edge of
-`W` in slot `k` at `x`. -/
+Letters are the sheet occurrences $`\operatorname{Seam} \times \operatorname{Fin}(3)` of interval
+seams and the edges of {lean}`W`. The sheet $`(s, k)` traverses the seam $`s` from its end
+{forward_lean (ns := TauCeti.FoamIncidence)}`(s, !sheetSign k)` to its end
+{forward_lean (ns := TauCeti.FoamIncidence)}`(s, sheetSign k)`, and an edge of {lean}`W` runs from
+its source to its target. The successor {forward (full := TauCeti.FoamIncidence.next)}`next` of a
+letter in the boundary word of its facet begins where the letter ends. The seam at a boundary vertex
+$`x` ends there at its target exactly when $`x` is a split of {lean}`W`; its sheet in slot $`k`
+meets the edge of {lean}`W` in slot $`k` at $`x`. -/
 structure FoamIncidence (W : ClosedWeb.{u}) where
   /-- Interior singular vertices. -/
   Vertex : Type u
@@ -126,11 +133,12 @@ structure FoamIncidence (W : ClosedWeb.{u}) where
   [finiteFacet : Finite Facet]
   /-- The genus of each facet. -/
   genus : Facet → ℕ
-  /-- The point at each end of an interval seam; `false` is the source and `true` the target. -/
+  /-- The point at each end of an interval seam; {name}`false` is the source and {name}`true` the
+  target. -/
   endpoint : Seam × Bool → W.Vertex ⊕ Vertex
   /-- The seam ending at each boundary vertex. -/
   boundarySeam : W.Vertex → Seam
-  /-- The seam at a boundary vertex ends there, at its target exactly at a split of `W`. -/
+  /-- The seam at a boundary vertex ends there, at its target exactly at a split of {lean}`W`. -/
   endpoint_boundarySeam : ∀ x, endpoint (boundarySeam x, (W.ends (x, 0)).2) = .inl x
   /-- No other seam end lies at a boundary vertex. -/
   eq_of_endpoint_eq_inl : ∀ d x, endpoint d = .inl x → d = (boundarySeam x, (W.ends (x, 0)).2)
@@ -142,16 +150,18 @@ structure FoamIncidence (W : ClosedWeb.{u}) where
         (next l) =
       Sum.elim (fun p ↦ endpoint (p.1, FoamIncidence.sheetSign p.2)) (fun e ↦ .inl (W.target e))
         l
-  /-- An edge of `W` is followed by the sheet of the seam at its target in the slot of the edge. -/
+  /-- An edge of {lean}`W` is followed by the sheet of the seam at its target in the slot of the
+  edge. -/
   next_inr : ∀ e, next (.inr e) = .inl (boundarySeam (W.target e), (W.ends.symm (e, true)).2)
-  /-- An edge of `W` is preceded by the sheet of the seam at its source in the slot of the edge. -/
+  /-- An edge of {lean}`W` is preceded by the sheet of the seam at its source in the slot of the
+  edge. -/
   next_symm_inr : ∀ e,
     next.symm (.inr e) = .inl (boundarySeam (W.source e), (W.ends.symm (e, false)).2)
   /-- The facet on whose boundary each letter lies. -/
   facet : Seam × Fin 3 ⊕ W.Edge → Facet
   /-- Consecutive letters lie on the same facet. -/
   facet_next : ∀ l, facet (next l) = facet l
-  /-- The facet bounded by each sheet occurrence of a circular seam and each circle of `W`. -/
+  /-- The facet bounded by each sheet occurrence of a circular seam and each circle of {lean}`W`. -/
   circleFacet : SeamCircle × Fin 3 ⊕ W.Circle → Facet
 
 namespace FoamIncidence
@@ -160,11 +170,12 @@ attribute [instance] finiteVertex finiteSeam finiteSeamCircle finiteFacet
 
 variable {W : ClosedWeb.{u}} (F : FoamIncidence W)
 
-/-- The letters of the boundary words: sheet occurrences of interval seams and edges of `W`. -/
+/-- The letters of the boundary words: sheet occurrences of interval seams and edges of {lean}`W`.
+-/
 abbrev Letter := F.Seam × Fin 3 ⊕ W.Edge
 
 /-- The boundary components without corners: sheet occurrences of circular seams and circles of
-`W`. -/
+{lean}`W`. -/
 abbrev CircleLetter := F.SeamCircle × Fin 3 ⊕ W.Circle
 
 /-- The point at which a letter begins. -/
@@ -214,8 +225,8 @@ abbrev SeamEnd (v : F.Vertex) := {d : F.Seam × Bool // F.endpoint d = .inr v}
 next letter of the word begins there. -/
 abbrev Corner (v : F.Vertex) := {l : F.Letter // F.letterTarget l = .inr v}
 
-/-- The end of the link in slot `k` at a seam end `d` of the seam `s`: the corner after the sheet
-`(s, k)`, as its source end, when that sheet ends at `d`, and otherwise the corner before the
+/-- The end of the link in slot $`k` at a seam end $`d` of the seam $`s`: the corner after the sheet
+$`(s, k)`, as its source end, when that sheet ends at $`d`, and otherwise the corner before the
 sheet, as its target end. -/
 def linkEnd (v : F.Vertex) (x : F.SeamEnd v × Fin 3) : F.Corner v × Bool :=
   if h : sheetSign x.2 = x.1.val.2 then
@@ -290,12 +301,12 @@ noncomputable def linkEnds (v : F.Vertex) : F.SeamEnd v × Fin 3 ≃ F.Corner v 
 @[simp] theorem linkEnds_apply (v : F.Vertex) (x : F.SeamEnd v × Fin 3) :
     F.linkEnds v x = F.linkEnd v x := (rfl)
 
-/-- The **link** of an interior vertex `v`: the closed web whose vertices are the seam ends at
-`v`, whose edges are the corners at `v`, and whose slots at a seam end are the slots of the
-sheets of its seam. A corner runs from the seam of the letter ending at it to the seam of the
+/-- The *link* of an interior vertex {lean}`v`: the closed web whose vertices are the seam ends at
+{lean}`v`, whose edges are the corners at {lean}`v`, and whose slots at a seam end are the slots of
+the sheets of its seam. A corner runs from the seam of the letter ending at it to the seam of the
 letter beginning at it. These are the conventions of the boundary of a foam. Since the link of the
-cone point of the cone on a web is the orientation reversal of that web (`coneLinkIso`), a
-neighbourhood of `v` is the cone on the orientation reversal of its link; being tetrahedral is
+cone point of the cone on a web is the orientation reversal of that web ({forward}`coneLinkIso`), a
+neighbourhood of {lean}`v` is the cone on the orientation reversal of its link; being tetrahedral is
 invariant under this reversal. -/
 noncomputable abbrev link (v : F.Vertex) : ClosedWeb.{u} where
   Vertex := F.SeamEnd v
@@ -310,8 +321,8 @@ theorem link_ends_apply (v : F.Vertex) (x : F.SeamEnd v × Fin 3) :
 
 /-! ### Boundary components and Euler characteristic -/
 
-/-- The boundary components of the facets: the cycles of `next`, which are the cyclic words, and
-the sheet occurrences of circular seams and circles of `W`. -/
+/-- The boundary components of the facets: the cycles of {name}`next`, which are the cyclic words,
+and the sheet occurrences of circular seams and circles of {lean}`W`. -/
 abbrev Component := Quotient (Equiv.Perm.SameCycle.setoid F.next) ⊕ F.CircleLetter
 
 /-- The facet bounded by a boundary component. -/
@@ -324,7 +335,7 @@ def componentFacet : F.Component → F.Facet :=
 @[simp] theorem componentFacet_inr (c : F.CircleLetter) :
     F.componentFacet (.inr c) = F.circleFacet c := (rfl)
 
-/-- The **Euler characteristic** `2 - 2g - b` of a facet of genus `g` with `b` boundary
+/-- The *Euler characteristic* $`2 - 2g - b` of a facet of genus $`g` with $`b` boundary
 components. -/
 noncomputable def eulerChar (f : F.Facet) : ℤ :=
   2 - 2 * F.genus f - Nat.card {c : F.Component // F.componentFacet c = f}
@@ -335,13 +346,13 @@ theorem eulerChar_def (f : F.Facet) :
 
 end FoamIncidence
 
-/-- An **unlabelled prefoam with boundary** the closed web `W`: an incidence record whose interior
-vertices have tetrahedral links. -/
+/-- An *unlabelled prefoam with boundary* the closed web {lean}`W`: an incidence record whose
+interior vertices have tetrahedral links. -/
 structure FoamWithBoundary (W : ClosedWeb.{u}) extends FoamIncidence W where
   /-- The link of each interior vertex is the tetrahedral web or its mirror image. -/
   isTetrahedral_link : ∀ v, (toFoamIncidence.link v).IsTetrahedral
 
-/-- A **closed prefoam**: a prefoam bounding the empty web. -/
+/-- A *closed prefoam*: a prefoam bounding the empty web. -/
 abbrev ClosedFoam := FoamWithBoundary ClosedWeb.empty.{u}
 
 namespace FoamWithBoundary
@@ -360,9 +371,10 @@ theorem card_corner (v : F.Vertex) : Nat.card (F.Corner v) = 6 := by
 
 /-! ### Nilvalent prefoams -/
 
-/-- The oriented **nilvalent** prefoam with facets `Facet` of the given genera, bounding the
-circles of a web `W` without vertices: it has no seams and no singular vertices, and the circle
-`c` of `W` bounds the facet `circleFacet c`. -/
+/-- The oriented *nilvalent* prefoam with facets {lean}`Facet` of the given genera, bounding the
+circles of a web {lean}`W` without vertices: it has no seams and no singular vertices, and the
+circle $`c` of {lean}`W` bounds the facet
+{forward_lean (ns := TauCeti.FoamIncidence)}`circleFacet c`. -/
 abbrev nilvalent (W : ClosedWeb.{u}) [IsEmpty W.Vertex] (Facet : Type u) [Finite Facet]
     (genus : Facet → ℕ) (circleFacet : W.Circle → Facet) : FoamWithBoundary W where
   Vertex := PEmpty
@@ -388,7 +400,7 @@ section Nilvalent
 variable (W : ClosedWeb.{u}) [IsEmpty W.Vertex] (Facet : Type u) [Finite Facet]
   (genus : Facet → ℕ) (circleFacet : W.Circle → Facet)
 
-/-- A facet of a nilvalent prefoam has as boundary components the circles of `W` it bounds. -/
+/-- A facet of a nilvalent prefoam has as boundary components the circles of {lean}`W` it bounds. -/
 theorem eulerChar_nilvalent (f : Facet) :
     (nilvalent W Facet genus circleFacet).eulerChar f =
       2 - 2 * genus f - Nat.card {c : W.Circle // circleFacet c = f} := by
@@ -398,13 +410,13 @@ theorem eulerChar_nilvalent (f : Facet) :
 
 end Nilvalent
 
-/-- The **sphere**: a closed prefoam with a single facet, of genus zero. -/
+/-- The *sphere*: a closed prefoam with a single facet, of genus zero. -/
 abbrev sphere : ClosedFoam.{u} := nilvalent _ PUnit (fun _ ↦ 0) isEmptyElim
 
-/-- The **disk** bounding a single circle. -/
+/-- The *disk* bounding a single circle. -/
 abbrev disk : FoamWithBoundary ClosedWeb.circle.{u} := nilvalent _ PUnit (fun _ ↦ 0) fun _ ↦ .unit
 
-/-- The **annulus**: a single facet of genus zero bounding two circles. -/
+/-- The *annulus*: a single facet of genus zero bounding two circles. -/
 abbrev annulus : FoamWithBoundary (ClosedWeb.circles (ULift.{u} (Fin 2))) :=
   nilvalent _ PUnit (fun _ ↦ 0) fun _ ↦ .unit
 
@@ -436,8 +448,8 @@ theorem eulerChar_annulus (f : annulus.{u}.Facet) : annulus.eulerChar f = 0 := b
 
 /-! ### The theta foam -/
 
-/-- The **theta foam**: three disks glued along their boundary circles to a single circular seam.
-The disk in slot `k` is bounded by the sheet of the seam in slot `k`. -/
+/-- The *theta foam*: three disks glued along their boundary circles to a single circular seam.
+The disk in slot $`k` is bounded by the sheet of the seam in slot $`k`. -/
 abbrev theta : ClosedFoam.{u} where
   Vertex := PEmpty
   Seam := PEmpty
@@ -486,19 +498,20 @@ namespace FoamIncidence
 
 variable (W : ClosedWeb.{u})
 
-/-- The slot `k` at a vertex `x` of a web has the orientation of the odd end exactly when the
-sheet in slot `k` is thick. -/
+/-- The slot {lean}`k` at a vertex {lean}`x` of a web has the orientation of the odd end exactly
+when the sheet in slot {lean}`k` is thick. -/
 theorem ends_snd_eq_sheetSign_xor (x : W.Vertex) (k : Fin 3) :
     (W.ends (x, k)).2 = (sheetSign k ^^ (W.ends (x, 0)).2) := by
   fin_cases k <;> simp
 
-/-- The ends of the seams of the cone on `W`: the seam over a vertex `x` of `W` ends at `x` in the
-direction prescribed at a boundary vertex, and at the cone point in the other direction. -/
+/-- The ends of the seams of the cone on {lean}`W`: the seam over a vertex $`x` of {lean}`W` ends at
+$`x` in the direction prescribed at a boundary vertex, and at the cone point in the other direction.
+-/
 def coneEndpoint (d : W.Vertex × Bool) : W.Vertex ⊕ PUnit.{u + 1} :=
   if d.2 = (W.ends (d.1, 0)).2 then .inl d.1 else .inr .unit
 
-/-- The seam over a vertex `x` ends at `x` in the direction prescribed at a boundary vertex, and
-no other seam end lies at `x`. -/
+/-- The seam over a vertex {lean}`x` ends at {lean}`x` in the direction prescribed at a boundary
+vertex, and no other seam end lies at {lean}`x`. -/
 theorem coneEndpoint_eq_inl_iff (d : W.Vertex × Bool) (x : W.Vertex) :
     coneEndpoint W d = .inl x ↔ d = (x, (W.ends (x, 0)).2) := by
   rcases d with ⟨y, b⟩
@@ -510,7 +523,7 @@ theorem coneEndpoint_eq_inl_iff (d : W.Vertex × Bool) (x : W.Vertex) :
     rintro rfl
     exact hb
 
-/-- The other end of the seam over a vertex `x` is the cone point. -/
+/-- The other end of the seam over a vertex $`x` is the cone point. -/
 theorem coneEndpoint_eq_inr_iff (d : W.Vertex × Bool) :
     coneEndpoint W d = .inr .unit ↔ d.2 = !(W.ends (d.1, 0)).2 := by
   rcases d with ⟨y, b⟩
@@ -523,8 +536,8 @@ theorem coneEndpoint_eq_inr_iff (d : W.Vertex × Bool) :
   · simp only [true_iff]
     cases b <;> cases h : (W.ends (y, 0)).2 <;> simp_all
 
-/-- The sheet in slot `k` of the seam over `x` ends at the cone point exactly when the edge in
-slot `k` at `x` ends at `x`. -/
+/-- The sheet in slot {lean}`k` of the seam over {lean}`x` ends at the cone point exactly when the
+edge in slot {lean}`k` at {lean}`x` ends at {lean}`x`. -/
 theorem coneEndpoint_sheetSign (x : W.Vertex) (k : Fin 3) :
     coneEndpoint W (x, sheetSign k) = bif (W.ends (x, k)).2 then .inr .unit else .inl x := by
   rw [coneEndpoint, ends_snd_eq_sheetSign_xor W x k]
@@ -535,8 +548,8 @@ theorem coneEndpoint_not_sheetSign (x : W.Vertex) (k : Fin 3) :
   rw [coneEndpoint, ends_snd_eq_sheetSign_xor W x k]
   cases sheetSign k <;> cases (W.ends (x, 0)).2 <;> rfl
 
-/-- The boundary words of the cone on `W`: around the facet over an edge `e`, the edge `e` is
-followed by the sheet of the seam over its target, and then by the sheet of the seam over its
+/-- The boundary words of the cone on {lean}`W`: around the facet over an edge $`e`, the edge $`e`
+is followed by the sheet of the seam over its target, and then by the sheet of the seam over its
 source. -/
 def coneNext : Equiv.Perm (W.Vertex × Fin 3 ⊕ W.Edge) where
   toFun := Sum.elim
@@ -573,10 +586,10 @@ def coneNext : Equiv.Perm (W.Vertex × Fin 3 ⊕ W.Edge) where
     (coneNext W).symm (.inr e) = .inl (W.ends.symm (e, false)) :=
   (rfl)
 
-/-- The **cone** on a closed web `W`: one interior vertex, the cone point, joined by a seam to each
-vertex of `W`, with one triangular disk facet over each edge of `W` and one disk bounding each
-circle of `W`. The link of the cone point is the orientation reversal of `W`
-(`TauCeti.FoamIncidence.coneLinkIso`). -/
+/-- The *cone* on a closed web {lean}`W`: one interior vertex, the cone point, joined by a seam to
+each vertex of {lean}`W`, with one triangular disk facet over each edge of {lean}`W` and one disk
+bounding each circle of {lean}`W`. The link of the cone point is the orientation reversal of
+{lean}`W` ({forward}`TauCeti.FoamIncidence.coneLinkIso`). -/
 abbrev cone : FoamIncidence W where
   Vertex := PUnit
   Seam := W.Vertex
@@ -616,7 +629,7 @@ abbrev cone : FoamIncidence W where
 
 theorem cone_endpoint : (cone W).endpoint = coneEndpoint W := (rfl)
 
-/-- The facet over an edge of `W` is a triangle bounded by a single word. -/
+/-- The facet over an edge of {lean}`W` is a triangle bounded by a single word. -/
 theorem card_component_facet_cone_inl (e : W.Edge) :
     Nat.card {c : (cone W).Component // (cone W).componentFacet c = .inl e} = 1 := by
   refine Nat.card_eq_one_iff_exists.2 ⟨⟨.inl (Quotient.mk _ (.inr e)), rfl⟩, ?_⟩
@@ -642,7 +655,7 @@ theorem card_component_facet_cone_inl (e : W.Edge) :
     · rw [componentFacet_inr] at hc
       simp at hc
 
-/-- The disk bounding a circle of `W` has that circle as its only boundary component. -/
+/-- The disk bounding a circle of {lean}`W` has that circle as its only boundary component. -/
 theorem card_component_facet_cone_inr (c : W.Circle) :
     Nat.card {c' : (cone W).Component // (cone W).componentFacet c' = .inr c} = 1 := by
   refine Nat.card_eq_one_iff_exists.2 ⟨⟨.inr (.inr c), rfl⟩, ?_⟩
@@ -667,9 +680,9 @@ theorem eulerChar_cone (f : (cone W).Facet) : (cone W).eulerChar f = 1 := by
   · rw [eulerChar_def, card_component_facet_cone_inr]
     simp
 
-/-- The **link of the cone point** of the cone on a web without circles is the orientation
-reversal of the web. The seam end over a vertex `x` corresponds to `x`, and the corner of the
-facet over an edge `e` to `e`: it runs from the seam over the target of `e` to the seam over its
+/-- The *link of the cone point* of the cone on a web without circles is the orientation
+reversal of the web. The seam end over a vertex $`x` corresponds to $`x`, and the corner of the
+facet over an edge $`e` to $`e`: it runs from the seam over the target of $`e` to the seam over its
 source. -/
 noncomputable def coneLinkIso [IsEmpty W.Circle] : ((cone W).link .unit).Iso W.reverse where
   vertex :=
@@ -720,7 +733,7 @@ noncomputable def coneLinkIso [IsEmpty W.Circle] : ((cone W).link .unit).Iso W.r
         simp [hk]
       · simp [hs', hk]
 
-/-- The seam end over a vertex `x` of `W` corresponds to `x`. -/
+/-- The seam end over a vertex $`x` of {lean}`W` corresponds to $`x`. -/
 @[simp] theorem coneLinkIso_vertex_apply [IsEmpty W.Circle] (d : (cone W).SeamEnd .unit) :
     (coneLinkIso W).vertex d = d.val.1 :=
   (rfl)
@@ -729,7 +742,7 @@ noncomputable def coneLinkIso [IsEmpty W.Circle] : ((cone W).link .unit).Iso W.r
     ((coneLinkIso W).vertex.symm x : W.Vertex × Bool) = (x, !(W.ends (x, 0)).2) :=
   (rfl)
 
-/-- The corner of the facet over an edge `e` of `W` corresponds to `e`. -/
+/-- The corner of the facet over an edge $`e` of {lean}`W` corresponds to $`e`. -/
 @[simp] theorem coneLinkIso_edge_apply [IsEmpty W.Circle] (l : (cone W).Corner .unit) :
     (coneLinkIso W).edge l = Sum.elim (fun p ↦ (W.ends p).1) id l.val :=
   (rfl)
@@ -742,8 +755,8 @@ end FoamIncidence
 
 namespace FoamWithBoundary
 
-/-- The **cone** on a tetrahedral web: the local model of a singular vertex. For instance
-`cone _ ClosedWeb.isTetrahedral_tetrahedron` is a foam bounding the tetrahedral web with one
+/-- The *cone* on a tetrahedral web: the local model of a singular vertex. For instance
+{lean}`cone _ ClosedWeb.isTetrahedral_tetrahedron` is a foam bounding the tetrahedral web with one
 singular vertex. -/
 abbrev cone (W : ClosedWeb.{u}) (h : W.IsTetrahedral) : FoamWithBoundary W where
   toFoamIncidence := FoamIncidence.cone W

@@ -8,22 +8,26 @@ module
 public import TauCeti.KnotTheory.Grid.Grading.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic permutations preserve the bigrading of the unblocked grid complex
 
 Cyclic row and column relabeling preserve the Maslov--Alexander bidegree of monomials
-and identify the homogeneous pieces of `GC⁻` in both directions. The column map also
+and identify the homogeneous pieces of $`GC^-` in both directions. The column map also
 renames polynomial variables. These chain-level statements work over commutative semirings;
 an odd number of components ensures integral Alexander degrees.
 
-The same holds for the (`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of
-components (`TauCeti.GridDiagram.relabelRowsEquiv_mem_collapsedBigradedChainMinusPiece_iff`,
-`TauCeti.GridDiagram.relabelColumnsRenameEquiv_mem_collapsedBigradedChainMinusPiece_iff`).
+The same holds for the ($`O`-Maslov, collapsed Alexander) bigrading of a diagram with any number of
+components
+({forward}`TauCeti.GridDiagram.relabelRowsEquiv_mem_collapsedBigradedChainMinusPiece_iff`,
+{forward}`TauCeti.GridDiagram.relabelColumnsRenameEquiv_mem_collapsedBigradedChainMinusPiece_iff`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 4.6.
 -/
 
 public section
@@ -48,7 +52,7 @@ theorem collapsedMonomialBidegree_relabelRows_finRotate (x : GridState n) (d : F
 /-- Cyclically permuting columns and renaming the monomial variables preserves the collapsed
 bidegree.
 
-Not a simp lemma: simplification expands `finRotate` inside `Finsupp.mapDomain`. -/
+Not a simp lemma: simplification expands {name}`finRotate` inside {name}`Finsupp.mapDomain`. -/
 theorem collapsedMonomialBidegree_relabelColumns_finRotate (x : GridState n) (d : Fin n →₀ ℕ) :
     (G.relabelColumns (finRotate n)).collapsedMonomialBidegree (x.relabelColumns (finRotate n))
         (d.mapDomain (finRotate n)) = G.collapsedMonomialBidegree x d := by

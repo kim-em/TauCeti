@@ -10,15 +10,17 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Mixed.RightLeft.Basic
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
-/-!
-# Geometric characterization of mixed `right = left` recut partners
+set_option doc.verso true
 
-The recuts of counted rectangle--pentagon domains whose rectangle ends where the pentagon
-starts and whose turn row lies above the rectangle's top row have two possible shapes.
-Their pentagon and rectangle share either their terminal side, with the pentagon starting
-inside the rectangle's columns, or their initial side, with the rectangle ending inside
-the pentagon's columns. This file characterizes the partner family by these sides alone.
-It gives the mixed `right = left` case of the partition of pentagon--rectangle terms in
+/-!
+# Geometric characterization of mixed $`\operatorname{right} = \operatorname{left}` recut partners
+
+The recuts of counted rectangle--pentagon domains whose rectangle ends where the pentagon starts and
+whose turn row lies above the rectangle's top row have two possible shapes. Their pentagon and
+rectangle share either their terminal side, with the pentagon starting inside the rectangle's
+columns, or their initial side, with the rectangle ending inside the pentagon's columns. This file
+characterizes the partner family by these sides alone. It gives the mixed
+$`\operatorname{right} = \operatorname{left}` case of the partition of pentagon--rectangle terms in
 the commutation chain-map equation.
 
 The inverse empty-rectangle recut promotes its second piece to a pentagon. The forward
@@ -26,11 +28,11 @@ corrected-square identity transports marking avoidance back to that inverse sour
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The inverse-promotion argument follows the existing formalizations
-in `Commutation.Overlap.Mixed.LeftRight.Partners` and
-`Commutation.InitialPentagon.Overlap.Mixed.RightLeft.Partners`.
+in the mixed left-right partners module of the commutation overlap development and
+the mixed right-left partners module of the initial-pentagon overlap development.
 -/
 
 public section
@@ -224,7 +226,7 @@ private theorem mem_rightLeftOverlapPartners_of_inverse
     ⟨F, (G.mem_rightLeftOverlapSources C F).2 ⟨hF, hFc, hFt⟩, hback⟩
 
 /-- A counted common-terminal-side domain whose pentagon starts inside its rectangle's
-columns is the recut of a counted mixed `right = left` source. -/
+columns is the recut of a counted mixed $`\operatorname{right} = \operatorname{left}` source. -/
 theorem mem_rightLeftOverlapPartners_of_right_eq_right
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)
@@ -238,7 +240,7 @@ theorem mem_rightLeftOverlapPartners_of_right_eq_right
   exact G.mem_rightLeftOverlapPartners_of_inverse C E hE D hd hc hb ht hcut
 
 /-- A counted common-initial-side domain whose rectangle ends inside its pentagon's
-columns is the recut of a counted mixed `right = left` source. -/
+columns is the recut of a counted mixed $`\operatorname{right} = \operatorname{left}` source. -/
 theorem mem_rightLeftOverlapPartners_of_left_eq_left
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)
@@ -308,9 +310,10 @@ private theorem rightLeftOverlapPartner_sides
     simp only [GridRectangleBetween.bottom_def]
     rw [← h.side_eq, E.toRectangleDecomposition.first.map_right]
 
-/-- The mixed `right = left` partners are exactly the counted pentagon--rectangle domains
-sharing their terminal side with the pentagon starting inside the rectangle's columns, or
-sharing their initial side with the rectangle ending inside the pentagon's columns. -/
+/-- The mixed $`\operatorname{right} = \operatorname{left}` partners are exactly the counted
+pentagon--rectangle domains sharing their terminal side with the pentagon starting inside the
+rectangle's columns, or sharing their initial side with the rectangle ending inside the pentagon's
+columns. -/
 @[grind =]
 theorem mem_rightLeftOverlapPartners_iff_sides
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z) :

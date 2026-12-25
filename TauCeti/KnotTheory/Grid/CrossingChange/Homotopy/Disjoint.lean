@@ -7,54 +7,60 @@ module
 
 public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Decomposition
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling disjoint terms of the crossing change homotopy equation
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t` be a second row. On the left-hand side `∂ ∘ H + H ∘ ∂` of the crossing
-change homotopy equation, a counted hexagon followed by a counted rectangle and a counted
-rectangle followed by a counted hexagon contribute to the same coefficient. If the two pairs of
-vertical sides are disjoint, the underlying rectangles can be applied in the opposite order
-(`TauCeti.GridHexagonRectangleDecomposition.commute`). The toroidal domains are unchanged, so the
-hexagon keeps its shape, the squares it covers as a hexagon of a crossing change, and its weight.
-In characteristic two the two disjoint-side sums cancel, so only composite domains whose
-rectangles share a vertical side remain.
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t` be a second row. On the left-hand side
+$`\partial \circ H + H \circ \partial` of the crossing change homotopy equation, a counted hexagon
+followed by a counted rectangle and a counted rectangle followed by a counted hexagon contribute to
+the same coefficient. If the two pairs of vertical sides are disjoint, the underlying rectangles can
+be applied in the opposite order ({name}`TauCeti.GridHexagonRectangleDecomposition.commute`). The
+toroidal domains are unchanged, so the hexagon keeps its shape, the squares it covers as a hexagon
+of a crossing change, and its weight. In characteristic two the two disjoint-side sums cancel, so
+only composite domains whose rectangles share a vertical side remain.
 
 Together with the diagonal of the equation
-(`GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_single_apply_self`), this reduces
-the crossing change homotopy equation
+({name (full := TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_single_apply_self)}`GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_single_apply_self`),
+this reduces the crossing change homotopy equation
 
-  `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ`,
+  $`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi`,
 
-with `w` the annulus weight `GridDiagram.crossingChangeAnnulusWeight`, to an identity between
-the composite domains sharing a side and the products of pentagon coefficients, between distinct
-grid states. For interleaving columns, with `s` and `t` the rows of the turn points of the
-crossing change maps, `w` is the variable of one of the two columns.
+with $`w` the annulus weight
+{name (full := TauCeti.GridDiagram.crossingChangeAnnulusWeight)}`GridDiagram.crossingChangeAnnulusWeight`,
+to an identity between the composite domains sharing a side and the products of pentagon
+coefficients, between distinct grid states. For interleaving columns, with $`s` and $`t` the rows of
+the turn points of the crossing change maps, $`w` is the variable of one of the two columns.
 
 ## Main results
 
-* `TauCeti.GridDiagram.crossingChangeHexagonRectangleWeight_commute` and
-  `TauCeti.GridDiagram.crossingChangeRectangleHexagonWeight_commute`: reordering a disjoint
+* {forward}`TauCeti.GridDiagram.crossingChangeHexagonRectangleWeight_commute` and
+  {forward}`TauCeti.GridDiagram.crossingChangeRectangleHexagonWeight_commute`: reordering a disjoint
   composite domain gives a counted composite domain of the same weight.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_overlap`: in
-  characteristic two, the equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ`, for any polynomial `w`, is its
-  coefficient identity restricted to composite domains whose rectangles share a vertical side.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne`: if the turn
-  rows differ and the annulus squares carry no `X`-marking, the equation with `w` the annulus
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_overlap`: in
+  characteristic two, the equation $`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi`, for
+  any polynomial $`w`, is its coefficient identity restricted to composite domains whose rectangles
+  share a vertical side.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne`: if the
+  turn rows differ and the annulus squares carry no $`X`-marking, the equation with $`w` the annulus
   weight is equivalent to its off-diagonal identity between composite domains sharing a side and
   pentagon coefficient products.
-* `unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_mem_columnArc` and
-  `unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_notMem_columnArc`, in the
-  namespace `TauCeti.GridDiagram`: the same for the crossing change maps of interleaving columns,
-  with `w` the variable `V_b`, respectively `V_a`.
+* {forward (full := TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_mem_columnArc)}`unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_mem_columnArc`
+  and
+  {forward (full := TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_notMem_columnArc)}`unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_notMem_columnArc`,
+  in the namespace {name}`TauCeti.GridDiagram`: the same for the crossing change maps of
+  interleaving columns, with $`w` the variable $`V_b`, respectively $`V_a`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 5.1 and 6.1: the juxtaposition argument for the hexagon
   homotopies of commutation and of a crossing change.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -237,9 +243,9 @@ private theorem sum_add_sum_eq_sum_add_sum_overlap
     add_add_add_comm, CharTwo.add_self_eq_zero, zero_add]
 
 open scoped Classical in
-/-- In characteristic two, the crossing change homotopy equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ` is
-equivalent to the coefficient identity restricted to composite domains whose rectangles share a
-vertical side. -/
+/-- In characteristic two, the crossing change homotopy equation
+$`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi` is equivalent to the coefficient
+identity restricted to composite domains whose rectangles share a vertical side. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_overlap
     (w : MvPolynomial (Fin n) R) :
     (∀ c : GridChainMinus R n,
@@ -261,12 +267,13 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_overlap
   simp_rw [G.sum_add_sum_eq_sum_add_sum_overlap C t R]
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to distinct states.** If the turn rows
-`s` and `t` differ and the annulus squares carry no `X`-marking, then over a commutative semiring
-of characteristic two the equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ`, with `w` the annulus weight,
-holds on every chain exactly when, for all distinct grid states `x` and `z`, the counted
-composite domains from `x` to `z` whose rectangles share a vertical side have the total weight of
-the products of the coefficients of `Φ`, renamed by the column swap, and of `Ψ`. -/
+/-- *Reduction of the crossing change homotopy equation to distinct states.* If the turn rows $`s`
+and {lean}`t` differ and the annulus squares carry no {name}`X`-marking, then over a commutative
+semiring of characteristic two the equation
+$`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi`, with $`w` the annulus weight, holds on
+every chain exactly when, for all distinct grid states $`x` and $`z`, the counted composite domains
+from $`x` to $`z` whose rectangles share a vertical side have the total weight of the products of
+the coefficients of $`\Phi`, renamed by the column swap, and of $`\Psi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne (hst : C.turnRow ≠ t)
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) :
     (∀ c : GridChainMinus R n,
@@ -301,12 +308,12 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne (hst : C.turn
 variable {G C t}
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to distinct states**, for markings in
-the order `O_b, O_a, X_b, X_a`. If the segments of the columns `a` and `b = finRotate n a`
-interleave with `O_a` on the arc of column `b`, the crossing change maps turn in the rows of
-`O_a` and `X_b`, and `R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_b + Ψ ∘ Φ` holds on every
-chain exactly when its coefficients between distinct grid states agree on the composite domains
-sharing a vertical side. -/
+/-- *Reduction of the crossing change homotopy equation to distinct states*, for markings in the
+order $`O_b, O_a, X_b, X_a`. If the segments of the columns $`a` and
+$`b = \operatorname{finRotate}(n, a)` interleave with $`O_a` on the arc of column $`b`, the crossing
+change maps turn in the rows of $`O_a` and $`X_b`, and {lean}`R` has characteristic two, then
+$`\partial \circ H + H \circ \partial = V_b + \Psi \circ \Phi` holds on every chain exactly when its
+coefficients between distinct grid states agree on the composite domains sharing a vertical side. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_mem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∈ G.columnArc b) (hs : C.turnRow = G.O a)
     (ht : t = G.X b) :
@@ -331,12 +338,13 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_mem_column
     (disjoint_crossingChangeAnnulusSquares_XSet_of_mem_columnArc h hO hs ht)
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to distinct states**, for markings in
-the order `O_b, X_a, X_b, O_a`. If the segments of the columns `a` and `b = finRotate n a`
-interleave with `O_a` off the arc of column `b`, the crossing change maps turn in the rows of
-`X_a` and `O_b`, and `R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_a + Ψ ∘ Φ` holds on every
-chain exactly when its coefficients between distinct grid states agree on the composite domains
-sharing a vertical side. -/
+/-- *Reduction of the crossing change homotopy equation to distinct states*, for markings in the
+order $`O_b, X_a, X_b, O_a`. If the segments of the columns $`a` and
+$`b = \operatorname{finRotate}(n, a)` interleave with $`O_a` off the arc of column $`b`, the
+crossing change maps turn in the rows of $`X_a` and $`O_b`, and {lean}`R` has characteristic two,
+then $`\partial \circ H + H \circ \partial = V_a + \Psi \circ \Phi` holds on every chain exactly
+when its coefficients between distinct grid states agree on the composite domains sharing a vertical
+side. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_ne_of_notMem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∉ G.columnArc b) (hs : C.turnRow = G.X a)
     (ht : t = G.O b) :

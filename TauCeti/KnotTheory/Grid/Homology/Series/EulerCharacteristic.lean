@@ -10,62 +10,69 @@ public import TauCeti.KnotTheory.Grid.Homology.Series.FullyBlocked
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Basic
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler characteristics of `GH~` and of `G-hat`
+# The Euler characteristics of $`\widetilde{GH}` and of $`\widehat{GH}`
 
-For a grid diagram with an odd number of components, fully blocked grid homology `GH~` is bigraded
-by (`O`-Maslov, Alexander) degrees, with Poincaré series
-`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries`, and its graded Euler
-characteristic `TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar` was computed degree by
-degree from the homology of the Maslov-graded complexes
-`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplex a`. This file identifies the two
-descriptions, and deduces the relation between the Euler characteristics of `GH~` and of simply
-blocked grid homology `G-hat` of a knot.
+For a grid diagram with an odd number of components, fully blocked grid homology $`\widetilde{GH}`
+is bigraded by ($`O`-Maslov, Alexander) degrees, with Poincaré series
+{name}`TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries`, and its graded
+Euler characteristic {name}`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar` was computed
+degree by degree from the homology of the Maslov-graded complexes
+{forward_lean}`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplex a`. This file identifies
+the two descriptions, and deduces the relation between the Euler characteristics of
+$`\widetilde{GH}` and of simply blocked grid homology $`\widehat{GH}` of a knot.
 
-* **The graded complex computes the homogeneous pieces.** The homology of the graded complex in
-  Alexander degree `a` and Maslov degree `m` is the bidegree-`(m, a)` piece of `GH~`
-  (`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplexHomologyEquiv`): a cycle of bidegree
-  `(m, a)` is a fully blocked cycle, every homogeneous class is the class of such a cycle, and a
-  cycle of bidegree `(m, a)` that is a boundary is the boundary of the homogeneous part of
-  bidegree `(m + 1, a)` of any of its primitives.
-* **Euler–Poincaré.** Hence the Alexander-graded Euler characteristic `TauCeti.Bigraded.euler` of
-  the Poincaré series of `GH~` is that of the grid chain module, the alternating count of grid
-  states by Alexander degree
-  (`TauCeti.OddComponentGridDiagram.euler_bigradedFullyBlockedHomologyPoincareSeries`).
-* **Knots.** For a knot grid of size `n`, `GH~` is `G-hat ⊗ W ^ (n - 1)` as bigraded vector
-  spaces, and `W` has Euler characteristic `1 - t⁻¹`. So the alternating count of grid states is
-  `(1 - t⁻¹) ^ (n - 1) χ(G-hat)`
-  (`TauCeti.GridDiagram.IsKnot.euler_bigradedPoincareSeries`), which is Ozsváth–Stipsicz–Szabó's
-  `χ(GH~) = (1 - t⁻¹) ^ (n - 1) χ(G-hat)`
-  (`TauCeti.GridDiagram.IsKnot.gradedHomologyEulerChar_eq`, written in the square root `T` of
-  the Alexander variable `t = T ^ 2` used by the grid state sum and the grid determinant). With the
-  grid determinant formula, `(1 - t⁻¹) ^ (n - 1) χ(G-hat)` is the normalized determinant of the
-  weight matrix of the grid
-  (`IsKnot.one_sub_T_pow_mul_gradedSimplyBlockedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix`),
-  and since `ℤ[t, t⁻¹]` has no zero divisors, `χ(GH~)` determines `χ(G-hat)`
-  (`IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq`).
+* *The graded complex computes the homogeneous pieces.* The homology of the graded complex in
+  Alexander degree $`a` and Maslov degree $`m` is the bidegree-$`(m, a)` piece of $`\widetilde{GH}`
+  ({forward}`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplexHomologyEquiv`): a cycle of
+  bidegree $`(m, a)` is a fully blocked cycle, every homogeneous class is the class of such a cycle,
+  and a cycle of bidegree $`(m, a)` that is a boundary is the boundary of the homogeneous part of
+  bidegree $`(m + 1, a)` of any of its primitives.
+* *Euler–Poincaré.* Hence the Alexander-graded Euler characteristic {name}`TauCeti.Bigraded.euler`
+  of the Poincaré series of $`\widetilde{GH}` is that of the grid chain module, the alternating
+  count of grid states by Alexander degree
+  ({forward}`TauCeti.OddComponentGridDiagram.euler_bigradedFullyBlockedHomologyPoincareSeries`).
+* *Knots.* For a knot grid of size $`n`, $`\widetilde{GH}` is
+  $`\widehat{GH} \otimes W^{\otimes (n - 1)}` as bigraded vector spaces, and $`W` has Euler
+  characteristic $`1 - t^{-1}`. So the alternating count of grid states is
+  $`(1 - t^{-1})^{n - 1} \chi(\widehat{GH})`
+  ({forward}`TauCeti.GridDiagram.IsKnot.euler_bigradedPoincareSeries`), which is
+  Ozsváth–Stipsicz–Szabó's $`\chi(\widetilde{GH}) = (1 - t^{-1})^{n - 1} \chi(\widehat{GH})`
+  ({forward}`TauCeti.GridDiagram.IsKnot.gradedHomologyEulerChar_eq`, written in the square root $`T`
+  of the Alexander variable $`t = T^2` used by the grid state sum and the grid determinant). With
+  the grid determinant formula, $`(1 - t^{-1})^{n - 1} \chi(\widehat{GH})` is the normalized
+  determinant of the weight matrix of the grid
+  ({forward (full := TauCeti.GridDiagram.IsKnot.one_sub_T_pow_mul_gradedSimplyBlockedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix)}`IsKnot.one_sub_T_pow_mul_gradedSimplyBlockedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix`),
+  and since $`\mathbb{Z}[t, t^{-1}]` has no zero divisors, $`\chi(\widetilde{GH})` determines
+  $`\chi(\widehat{GH})`
+  ({forward (full := TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq)}`IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq`).
 
-That the grid determinant, and so `χ(G-hat)`, is the symmetrized Alexander polynomial of the knot
-presented by the grid is not proved here.
+That the grid determinant, and so $`\chi(\widehat{GH})`, is the symmetrized Alexander polynomial of
+the knot presented by the grid is not proved here.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplexHomologyEquiv`: the homology of the
-  graded fully blocked complex is a homogeneous piece of `GH~`.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplexHomologyEquiv`: the homology of
+  the graded fully blocked complex is a homogeneous piece of $`\widetilde{GH}`.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.euler_bigradedFullyBlockedHomologyPoincareSeries`: the
-  Euler–Poincaré identity for the Poincaré series of `GH~`.
-* `TauCeti.GridDiagram.IsKnot.euler_bigradedPoincareSeries`: the alternating count of the grid
-  states of a knot grid of size `n` is `(1 - t⁻¹) ^ (n - 1) χ(G-hat)`.
-* `TauCeti.GridDiagram.IsKnot.gradedHomologyEulerChar_eq`: `χ(GH~) = (1 - t⁻¹) ^ (n - 1) χ(G-hat)`.
+* {forward}`TauCeti.OddComponentGridDiagram.euler_bigradedFullyBlockedHomologyPoincareSeries`: the
+  Euler–Poincaré identity for the Poincaré series of $`\widetilde{GH}`.
+* {forward}`TauCeti.GridDiagram.IsKnot.euler_bigradedPoincareSeries`: the alternating count of the
+  grid states of a knot grid of size $`n` is $`(1 - t^{-1})^{n - 1} \chi(\widehat{GH})`.
+* {forward}`TauCeti.GridDiagram.IsKnot.gradedHomologyEulerChar_eq`:
+  $`\chi(\widetilde{GH}) = (1 - t^{-1})^{n - 1} \chi(\widehat{GH})`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 4.7 (the graded Euler
-characteristics of `GH~` and of `G-hat`, and the factor `(1 - t⁻¹) ^ (n - 1)` relating them).
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 4.7 (the graded Euler
+characteristics of $`\widetilde{GH}` and of $`\widehat{GH}`, and the factor $`(1 - t^{-1})^{n - 1}`
+relating them).
 -/
 
 public section
@@ -78,7 +85,7 @@ variable {n : ℕ} (G : OddComponentGridDiagram n)
 
 local notation "F" => ZMod 2
 
-/-- A chain of the graded complex in Maslov degree `m`, as a grid chain. -/
+/-- A chain of the graded complex in Maslov degree {lean}`m`, as a grid chain. -/
 private noncomputable def gradedFullyBlockedComplexInclusion (a m : ℤ) :
     (G.gradedFullyBlockedComplex a).X m →ₗ[F] GridChain F n :=
   G.bigradedChainInclusion F (m, a) ∘ₗ (eqToHom (G.gradedFullyBlockedComplex_X a m)).hom
@@ -120,7 +127,7 @@ private theorem gradedFullyBlockedComplexInclusion_mem_fullyBlockedCycles (a m :
     ← G.gradedFullyBlockedComplexInclusion_d a (sub_add_cancel m 1),
     LinearMap.mem_ker.1 z.property, map_zero]
 
-/-- The class in fully blocked homology of a cycle of the graded complex in bidegree `(m, a)`. -/
+/-- The class in fully blocked homology of a cycle of the graded complex in bidegree $`(m, a)`. -/
 private noncomputable def gradedFullyBlockedComplexHomologyClass (a m : ℤ) :
     LinearMap.ker ((G.gradedFullyBlockedComplex a).d m (m - 1)).hom →ₗ[F]
       G.bigradedFullyBlockedHomologyPiece (m, a) :=
@@ -178,10 +185,11 @@ private theorem gradedFullyBlockedComplexHomologyClass_eq_zero_iff (a m : ℤ)
     exact ⟨G.gradedFullyBlockedComplexInclusion a (m + 1) w, by
       rw [← G.gradedFullyBlockedComplexInclusion_d a rfl, hw]⟩
 
-/-- **The homology of the graded fully blocked complex is a homogeneous piece of `GH~`.** In
-Alexander degree `a`, the homology of the Maslov-graded fully blocked complex in degree `m` is the
-bidegree-`(m, a)` piece of fully blocked grid homology: a cycle of bidegree `(m, a)` goes to its
-class (`TauCeti.OddComponentGridDiagram.coe_gradedFullyBlockedComplexHomologyEquiv`). -/
+/-- *The homology of the graded fully blocked complex is a homogeneous piece of $`\widetilde{GH}`.*
+In Alexander degree {lean}`a`, the homology of the Maslov-graded fully blocked complex in degree
+{lean}`m` is the bidegree-$`(m, a)` piece of fully blocked grid homology: a cycle of bidegree
+$`(m, a)` goes to its class
+({forward}`TauCeti.OddComponentGridDiagram.coe_gradedFullyBlockedComplexHomologyEquiv`). -/
 noncomputable def gradedFullyBlockedComplexHomologyEquiv (a m : ℤ) :
     (G.gradedFullyBlockedComplex a).homology m ≃ₗ[F] G.bigradedFullyBlockedHomologyPiece (m, a) :=
   (G.gradedFullyBlockedComplex a).homologyLinearEquivOfSurjective (by simp) (p := m + 1)
@@ -189,9 +197,9 @@ noncomputable def gradedFullyBlockedComplexHomologyEquiv (a m : ℤ) :
     (G.gradedFullyBlockedComplexHomologyClass_surjective a m)
     (G.gradedFullyBlockedComplexHomologyClass_eq_zero_iff a m)
 
-/-- The identification of the homology of the graded complex with a homogeneous piece of `GH~`
-sends the class of a cycle `z` of the graded complex to the fully blocked homology class of `z`,
-viewed as a grid chain of bidegree `(m, a)`. -/
+/-- The identification of the homology of the graded complex with a homogeneous piece of
+$`\widetilde{GH}` sends the class of a cycle {lean}`z` of the graded complex to the fully blocked
+homology class of {lean}`z`, viewed as a grid chain of bidegree $`(m, a)`. -/
 theorem coe_gradedFullyBlockedComplexHomologyEquiv (a m : ℤ)
     (z : LinearMap.ker ((G.gradedFullyBlockedComplex a).d m (m - 1)).hom)
     (c : G.val.fullyBlockedCycles) (hc : (c : GridChain F n) =
@@ -204,18 +212,18 @@ theorem coe_gradedFullyBlockedComplexHomologyEquiv (a m : ℤ)
     coe_gradedFullyBlockedComplexHomologyClass]
   exact congrArg _ (Subtype.ext hc.symm)
 
-/-- The homology of the graded fully blocked complex in Alexander degree `a` and Maslov degree
-`m` has the dimension of the bidegree-`(m, a)` piece of `GH~`. -/
+/-- The homology of the graded fully blocked complex in Alexander degree {lean}`a` and Maslov degree
+{lean}`m` has the dimension of the bidegree-$`(m, a)` piece of $`\widetilde{GH}`. -/
 theorem finrank_homology_gradedFullyBlockedComplex (a m : ℤ) :
     Module.finrank F ((G.gradedFullyBlockedComplex a).homology m) =
       Module.finrank F (G.bigradedFullyBlockedHomologyPiece (m, a)) :=
   (G.gradedFullyBlockedComplexHomologyEquiv a m).finrank_eq
 
-/-! ### The Euler characteristic of `GH~` -/
+/-! ### The Euler characteristic of $`\widetilde{GH}` -/
 
-/-- **Euler–Poincaré for `GH~`.** The Alexander-graded Euler characteristic of fully blocked grid
-homology is that of the grid chain module: in each Alexander degree, the alternating sum of the
-dimensions of the homology equals the alternating count of the grid states. -/
+/-- *Euler–Poincaré for $`\widetilde{GH}`.* The Alexander-graded Euler characteristic of fully
+blocked grid homology is that of the grid chain module: in each Alexander degree, the alternating
+sum of the dimensions of the homology equals the alternating count of the grid states. -/
 theorem euler_bigradedFullyBlockedHomologyPoincareSeries :
     Bigraded.euler G.bigradedFullyBlockedHomologyPoincareSeries =
       Bigraded.euler (G.bigradedPoincareSeries F) := by
@@ -225,8 +233,9 @@ theorem euler_bigradedFullyBlockedHomologyPoincareSeries :
   simp_rw [coeff_bigradedFullyBlockedHomologyPoincareSeries,
     finrank_homology_gradedFullyBlockedComplex]
 
-/-- The graded Euler characteristic of `GH~`, in the square root `T` of the Alexander variable, is
-its Alexander-graded Euler characteristic after the substitution `T ↦ T ^ 2`. -/
+/-- The graded Euler characteristic of $`\widetilde{GH}`, in the square root {name}`T` of the
+Alexander variable, is its Alexander-graded Euler characteristic after the substitution
+$`T \mapsto T^2`. -/
 theorem gradedHomologyEulerChar_eq_mapDomainAlgHom :
     G.gradedHomologyEulerChar = AddMonoidAlgebra.mapDomainAlgHom ℤ ℤ (AddMonoidHom.mulRight (2 : ℤ))
       (Bigraded.euler G.bigradedFullyBlockedHomologyPoincareSeries) := by
@@ -245,11 +254,11 @@ variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
 
 local notation "F" => ZMod 2
 
-/-- **The grid state count of a knot is `(1 - t⁻¹) ^ (n - 1)` times the Euler characteristic of
-`G-hat`.** For a knot grid of size `n` and any blocked column `i`, the Alexander-graded Euler
-characteristic of the grid chain module, the alternating count of grid states by Alexander degree,
-is `(1 - T⁻¹) ^ (n - 1)` times the Alexander-graded Euler characteristic of simply blocked grid
-homology `G-hat`. -/
+/-- *The grid state count of a knot is $`(1 - t^{-1})^{n - 1}` times the Euler characteristic of
+$`\widehat{GH}`.* For a knot grid of size {lean}`n` and any blocked column {lean}`i`, the
+Alexander-graded Euler characteristic of the grid chain module, the alternating count of grid states
+by Alexander degree, is $`(1 - T^{-1})^{n - 1}` times the Alexander-graded Euler characteristic of
+simply blocked grid homology $`\widehat{GH}`. -/
 theorem euler_bigradedPoincareSeries (i : Fin n) :
     Bigraded.euler (hG.toOddComponentGridDiagram.bigradedPoincareSeries F) =
       (1 - T (-1)) ^ (n - 1) * hG.gradedSimplyBlockedHomologyEulerChar F i := by
@@ -257,10 +266,11 @@ theorem euler_bigradedPoincareSeries (i : Fin n) :
     hG.bigradedFullyBlockedHomologyPoincareSeries_eq_mul_W_pow i, Bigraded.euler_mul_W_pow,
     gradedSimplyBlockedHomologyEulerChar_eq_euler, mul_comm]
 
-/-- **`χ(GH~) = (1 - t⁻¹) ^ (n - 1) χ(G-hat)` for knots.** For a knot grid of size `n` and any
-blocked column `i`, the graded Euler characteristic of fully blocked grid homology, written in the
-square root `T` of the Alexander variable `t = T ^ 2`, is `(1 - T⁻²) ^ (n - 1)` times the
-Alexander-graded Euler characteristic of `G-hat` with `T ^ 2` substituted for `T`. -/
+/-- *$`\chi(\widetilde{GH}) = (1 - t^{-1})^{n - 1} \chi(\widehat{GH})` for knots.* For a knot grid
+of size {lean}`n` and any blocked column {lean}`i`, the graded Euler characteristic of fully blocked
+grid homology, written in the square root {name}`T` of the Alexander variable $`t = T^2`, is
+$`(1 - T^{-2})^{n - 1}` times the Alexander-graded Euler characteristic of $`\widehat{GH}` with
+$`T^2` substituted for {name}`T`. -/
 theorem gradedHomologyEulerChar_eq (i : Fin n) :
     hG.toOddComponentGridDiagram.gradedHomologyEulerChar =
       (1 - T (-2)) ^ (n - 1) * AddMonoidAlgebra.mapDomainAlgHom ℤ ℤ
@@ -270,10 +280,10 @@ theorem gradedHomologyEulerChar_eq (i : Fin n) :
     LaurentPolynomial.mapDomainAlgHom_mulRight_T]
   norm_num
 
-/-- **The Euler characteristic of `G-hat` and the grid determinant.** For a knot grid of size `n`
-and any blocked column `i`, `(1 - T⁻²) ^ (n - 1)` times the Alexander-graded Euler characteristic
-of `G-hat`, with `T ^ 2` substituted for `T`, is the normalized determinant of the weight matrix
-of the grid. -/
+/-- *The Euler characteristic of $`\widehat{GH}` and the grid determinant.* For a knot grid of size
+{lean}`n` and any blocked column {lean}`i`, $`(1 - T^{-2})^{n - 1}` times the Alexander-graded Euler
+characteristic of $`\widehat{GH}`, with $`T^2` substituted for {name}`T`, is the normalized
+determinant of the weight matrix of the grid. -/
 theorem one_sub_T_pow_mul_gradedSimplyBlockedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix
     (i : Fin n) :
     (1 - T (-2)) ^ (n - 1) * AddMonoidAlgebra.mapDomainAlgHom ℤ ℤ
@@ -282,9 +292,11 @@ theorem one_sub_T_pow_mul_gradedSimplyBlockedHomologyEulerChar_eq_smul_T_mul_det
         (T G.alexanderTwoShift * G.weightMatrix.det) := by
   rw [← hG.gradedHomologyEulerChar_eq i, gradedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix]
 
-/-- **`χ(GH~)` determines `χ(G-hat)`.** If the graded Euler characteristic of fully blocked grid
-homology of a knot grid of size `n` is `(1 - T⁻²) ^ (n - 1)` times `p` with `T ^ 2` substituted
-for `T`, then the Alexander-graded Euler characteristic of `G-hat` is `p`. -/
+/-- *$`\chi(\widetilde{GH})` determines $`\chi(\widehat{GH})`.* If the graded Euler characteristic
+of fully blocked grid homology of a knot grid of size {lean}`n` is $`(1 - T^{-2})^{n - 1}` times
+{lean}`p` with $`T^2` substituted for {name}`T`, then the Alexander-graded Euler characteristic of
+$`\widehat{GH}` is {lean}`p`.
+-/
 theorem gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq (i : Fin n)
     {p : ℤ[T;T⁻¹]}
     (h : hG.toOddComponentGridDiagram.gradedHomologyEulerChar =

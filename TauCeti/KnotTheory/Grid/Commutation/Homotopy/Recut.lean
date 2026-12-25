@@ -7,48 +7,52 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Disjoint
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Cancellation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recut pairing of hexagon--rectangle terms in the commutation homotopy equation
 
-The left-hand side `∂ ∘ H + H ∘ ∂` of the homotopy equation of a column commutation counts two-step
-domains made of a commutation hexagon and a rectangle of the original diagram, in either order.
-Forgetting the two turns of the hexagon leaves a two-step rectangle decomposition. When its two
-rectangles share exactly one side column, their union is an L-shaped domain, and the recut from
-the proof of `∂² = 0` cuts it the other way (`TauCeti.GridRectangleDecomposition.recut`).
+The left-hand side $`\partial \circ H + H \circ \partial` of the homotopy equation of a column
+commutation counts two-step domains made of a commutation hexagon and a rectangle of the original
+diagram, in either order. Forgetting the two turns of the hexagon leaves a two-step rectangle
+decomposition. When its two rectangles share exactly one side column, their union is an L-shaped
+domain, and the recut from the proof of $`\partial^2 = 0` cuts it the other way
+({name}`TauCeti.GridRectangleDecomposition.recut`).
 
-Both orders of composition lie on the same side of the equation, so they are treated as one
-family, `TauCeti.GridHexagonCompositeDecomposition`. If the recut of a counted composite is again
-the underlying decomposition of a counted composite, the two terms cancel in characteristic two,
-whatever the orientation of their common side and whichever piece of the recut carries the
-hexagon. The weights agree because both terms cover the same squares and their rectangles carry
-the same single `X`-marking, that of the column the hexagon cuts away
-(`TauCeti.GridCommutationHexagonBetween.cutColumn`): this fixes the variable by which the
+Both orders of composition lie on the same side of the equation, so they are treated as one family,
+{name}`TauCeti.GridHexagonCompositeDecomposition`. If the recut of a counted composite is again the
+underlying decomposition of a counted composite, the two terms cancel in characteristic two,
+whatever the orientation of their common side and whichever piece of the recut carries the hexagon.
+The weights agree because both terms cover the same squares and their rectangles carry the same
+single $`X`-marking, that of the column the hexagon cuts away
+({name}`TauCeti.GridCommutationHexagonBetween.cutColumn`): this fixes the variable by which the
 underlying rectangle weight exceeds the composite weight. A counted composite determines the
 position of its hexagon from its underlying decomposition, since a counted rectangle carries no
-`X`-marking while the rectangle under a counted hexagon carries one. Hence recut partners form a
+$`X`-marking while the rectangle under a counted hexagon carries one. Hence recut partners form a
 fixed-point-free involution.
 
 Off the diagonal, what remains of the hexagon side are the composites whose recut is not again a
-counted composite (`TauCeti.GridDiagram.unpairedHexagonComposites`). In the juxtaposition argument
-these are the terms matched with the pairs of pentagons counted by the round trip `Ψ ∘ Φ` of the
-two commutation maps; that matching is not part of this file.
+counted composite ({forward}`TauCeti.GridDiagram.unpairedHexagonComposites`). In the juxtaposition
+argument these are the terms matched with the pairs of pentagons counted by the round trip
+$`\Psi \circ \Phi` of the two commutation maps; that matching is not part of this file.
 
 ## Main definition
 
-* `TauCeti.GridDiagram.unpairedHexagonComposites`: the counted composites sharing a side column
-  whose recut underlies no counted composite.
+* {forward}`TauCeti.GridDiagram.unpairedHexagonComposites`: the counted composites sharing a side
+  column whose recut underlies no counted composite.
 
 ## Main results
 
-* `TauCeti.GridDiagram.mem_unpairedHexagonComposites_of_toRectangleDecomposition_eq`: a counted
-  composite is unpaired as soon as the canonical recut of its underlying decomposition underlies
-  no counted composite.
-* `TauCeti.GridDiagram.sum_hexagonCompositeWeight_overlap_eq_sum_unpaired`: in characteristic two,
-  the overlapping composites have the total weight of the unpaired ones.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_unpaired`: the homotopy
-  equation is equivalent to its diagonal identity together with the identity between the unpaired
-  composites and the pentagon pairs off the diagonal.
+* {forward}`TauCeti.GridDiagram.mem_unpairedHexagonComposites_of_toRectangleDecomposition_eq`: a
+  counted composite is unpaired as soon as the canonical recut of its underlying decomposition
+  underlies no counted composite.
+* {forward}`TauCeti.GridDiagram.sum_hexagonCompositeWeight_overlap_eq_sum_unpaired`: in
+  characteristic two, the overlapping composites have the total weight of the unpaired ones.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_unpaired`: the
+  homotopy equation is equivalent to its diagonal identity together with the identity between the
+  unpaired composites and the pentagon pairs off the diagonal.
 
 ## References
 
@@ -92,8 +96,8 @@ theorem sum_hexagonCompositeWeight_filter_not_hasDisjointSides (x z : GridState 
 
 /-! ### The recut pairing -/
 
-/-- The counted composites from `x` to `z` whose two rectangles have a common side column and
-whose recut is not the underlying rectangle decomposition of any counted composite. -/
+/-- The counted composites from {lean}`x` to {lean}`z` whose two rectangles have a common side
+column and whose recut is not the underlying rectangle decomposition of any counted composite. -/
 noncomputable def unpairedHexagonComposites (x z : GridState n) :
     Finset (GridHexagonCompositeDecomposition C.column C.turnRow C.oppositeTurnRow x z) := by
   classical
@@ -151,9 +155,10 @@ theorem existsUnique_unpairedHexagonComposite_of_toRectangleDecomposition_eq
 variable [CharP R 2]
 
 open scoped Classical in
-/-- In characteristic two, the counted composites whose rectangles share a
-side column have the total weight of the unpaired ones: recut partners cancel in pairs
-(`GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`). -/
+/-- In characteristic two, the counted composites whose rectangles share a side column have the
+total weight of the unpaired ones: recut partners cancel in pairs
+({name}`GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`).
+-/
 theorem sum_hexagonCompositeWeight_overlap_eq_sum_unpaired {x z : GridState n} :
     ∑ D ∈ (G.hexagonCompositeDecompositions C x z).filter
         (fun D => ¬D.toRectangleDecomposition.HasDisjointSides),

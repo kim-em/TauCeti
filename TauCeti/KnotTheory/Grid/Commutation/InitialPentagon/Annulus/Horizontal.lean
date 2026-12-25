@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Empty
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 
+set_option doc.verso true
+
 /-!
 # X-markings in horizontal initial-side commutation annuli
 
@@ -15,15 +17,15 @@ A thin horizontal initial-side pentagon and its complementary rectangle cover th
 except for one commuted column. The omitted column is the second commuted column when the
 rectangle comes first, and the first commuted column when the rectangle comes second and is read
 back in the original coordinates. Thus a counted term determines which commuted column contains
-the `X`-marking in the turn row.
+the $`X`-marking in the turn row.
 
 ## References
 
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 
 This file adapts the terminal-side formalization in
-`TauCeti.KnotTheory.Grid.Commutation.Annulus.Horizontal`.
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Horizontal`.
 -/
 
 public section
@@ -137,8 +139,8 @@ theorem disjoint_coveredSquares_of_opposite_side_order
   exact (D.pentagon.disjoint_coveredSquares_of_opposite_side_order D.first.toGridRectangle
     (htop.trans (hthin.trans (congrArg (finRotate n) hbottom).symm)) hleft hright').symm
 
-/-- Avoiding `X`-markings in a horizontal rectangle--initial-side pentagon annulus is equivalent
-to the second commuted column containing the `X`-marking in the turn row. -/
+/-- Avoiding $`X`-markings in a horizontal rectangle--initial-side pentagon annulus is equivalent
+to the second commuted column containing the $`X`-marking in the turn row. -/
 theorem disjoint_XSet_iff_X_next_eq_turnRow_of_opposite_side_order
     (D : GridRectangleInitialPentagonDecomposition a s x x) (G : GridDiagram n)
     (hleft : D.first.left = D.pentagon.right)
@@ -205,8 +207,8 @@ theorem disjoint_coveredSquares_map_of_opposite_side_order
   have h := (Finset.disjoint_map e).2 hdisjoint
   rwa [D.pentagon.coveredSquares_map_swap_eq_of_top_eq_finRotate_bottom hthin] at h
 
-/-- Avoiding `X`-markings in a horizontal initial-side pentagon--rectangle annulus is equivalent
-to the first commuted column containing the `X`-marking in the turn row. -/
+/-- Avoiding $`X`-markings in a horizontal initial-side pentagon--rectangle annulus is equivalent
+to the first commuted column containing the $`X`-marking in the turn row. -/
 theorem disjoint_XSet_swapColumns_iff_X_column_eq_turnRow_of_opposite_side_order
     (D : GridInitialPentagonRectangleDecomposition a s x x) (G : GridDiagram n)
     (hleft : D.second.left = D.pentagon.right)
@@ -226,7 +228,7 @@ namespace GridDiagram
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n)
 
 /-- A counted horizontal rectangle--initial-side pentagon term forces the second commuted
-column's `X`-marking to lie in the turn row. -/
+column's {name}`X`-marking to lie in the turn row. -/
 theorem X_next_eq_turnRow_of_mem_rectangleInitialPentagonOppositeSideOrder (x : GridState n)
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x)
     (hD : D ∈ G.rectangleInitialPentagonOppositeSideOrder C x) :
@@ -242,7 +244,7 @@ theorem X_next_eq_turnRow_of_mem_rectangleInitialPentagonOppositeSideOrder (x : 
       ⟨((G.mem_unblockedRectangles _).1 hr).2, ((G.mem_initialPentagons _).1 hP).2⟩
 
 /-- A counted horizontal initial-side pentagon--rectangle term forces the first commuted
-column's `X`-marking to lie in the turn row. -/
+column's {name}`X`-marking to lie in the turn row. -/
 theorem X_column_eq_turnRow_of_mem_initialPentagonRectangleOppositeSideOrder (x : GridState n)
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x)
     (hD : D ∈ G.initialPentagonRectangleOppositeSideOrder C x) :
@@ -262,8 +264,8 @@ theorem X_column_eq_turnRow_of_mem_initialPentagonRectangleOppositeSideOrder (x 
         (((G.swapColumns C.column (finRotate n C.column)).mem_unblockedRectangles _).1 hr).2⟩
 
 /-- An exact characterization of the counted horizontal rectangle--initial-side pentagon terms.
-Thinness implies emptiness of both domains, leaving the test that the `X`-marking in the turn row
-lies in the second commuted column. -/
+Thinness implies emptiness of both domains, leaving the test that the {name}`X`-marking in the turn
+row lies in the second commuted column. -/
 theorem mem_rectangleInitialPentagonOppositeSideOrder_iff_markings (x : GridState n)
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x) :
     D ∈ G.rectangleInitialPentagonOppositeSideOrder C x ↔
@@ -286,7 +288,7 @@ theorem mem_rectangleInitialPentagonOppositeSideOrder_iff_markings (x : GridStat
             using hempty.2, havoid.2⟩⟩, hleft, hright⟩
 
 /-- An exact characterization of the counted horizontal initial-side pentagon--rectangle terms,
-with the rectangle's `X`-markings read in the commuted diagram. -/
+with the rectangle's {name}`X`-markings read in the commuted diagram. -/
 theorem mem_initialPentagonRectangleOppositeSideOrder_iff_markings (x : GridState n)
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x) :
     D ∈ G.initialPentagonRectangleOppositeSideOrder C x ↔
@@ -311,7 +313,7 @@ theorem mem_initialPentagonRectangleOppositeSideOrder_iff_markings (x : GridStat
           ⟨hempty.2, havoid.2⟩⟩, hleft, hright⟩
 
 /-- The horizontal rectangle--initial-side pentagon family is empty unless the second commuted
-column's `X`-marking lies in the turn row. -/
+column's {name}`X`-marking lies in the turn row. -/
 @[simp]
 theorem rectangleInitialPentagonOppositeSideOrder_eq_empty_of_X_next_ne_turnRow
     (x : GridState n) (hX : haveI := C.column.neZero;
@@ -323,7 +325,7 @@ theorem rectangleInitialPentagonOppositeSideOrder_eq_empty_of_X_next_ne_turnRow
     G.X_next_eq_turnRow_of_mem_rectangleInitialPentagonOppositeSideOrder C x D hD)
 
 /-- The horizontal initial-side pentagon--rectangle family is empty unless the first commuted
-column's `X`-marking lies in the turn row. -/
+column's {name}`X`-marking lies in the turn row. -/
 @[simp]
 theorem initialPentagonRectangleOppositeSideOrder_eq_empty_of_X_column_ne_turnRow
     (x : GridState n) (hX : G.X C.column ≠ C.turnRow) :
@@ -333,7 +335,7 @@ theorem initialPentagonRectangleOppositeSideOrder_eq_empty_of_X_column_ne_turnRo
   exact hX (G.X_column_eq_turnRow_of_mem_initialPentagonRectangleOppositeSideOrder C x D hD)
 
 /-- At least one horizontal initial-side family in the diagonal chain-map coefficient is empty,
-because the two commuted columns have `X`-markings in distinct rows. -/
+because the two commuted columns have {name}`X`-markings in distinct rows. -/
 theorem rectangleInitialPentagon_or_initialPentagonRectangle_oppositeSideOrder_eq_empty
     (x : GridState n) :
     G.rectangleInitialPentagonOppositeSideOrder C x = ∅ ∨

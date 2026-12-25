@@ -9,36 +9,42 @@ public import TauCeti.KnotTheory.Grid.Commutation.Components
 public import TauCeti.KnotTheory.Grid.Move.Basic
 public import TauCeti.KnotTheory.Grid.Stabilization.Components
 public import TauCeti.KnotTheory.Grid.TorusLink.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of components of a grid link
 
-Cyclic permutations of the rows or columns, commutations and stabilizations all preserve the
-number of components of the link a grid diagram represents. The number of components is therefore
-an invariant of grid links, `GridLink.componentCount`, and so is the property of being a knot,
-`GridLink.IsKnot`. The diagrams presenting a knot in this sense are exactly the knot grid
-diagrams, on which invariants such as `τ` are defined.
+Cyclic permutations of the rows or columns, commutations and stabilizations all preserve the number
+of components of the link a grid diagram represents. The number of components is therefore an
+invariant of grid links,
+{forward (full := TauCeti.GridLink.componentCount)}`GridLink.componentCount`, and so is the property
+of being a knot, {forward (full := TauCeti.GridLink.IsKnot)}`GridLink.IsKnot`. The diagrams
+presenting a knot in this sense are exactly the knot grid diagrams, on which invariants such as
+$`\tau` are defined.
 
-As a first application, the `4 × 4` grid of the Hopf link and the standard unknot grids present
-different grid links: no sequence of grid moves connects them.
+As a first application, the $`4 \times 4` grid of the Hopf link and the standard unknot grids
+present different grid links: no sequence of grid moves connects them.
 
 ## Main definitions
 
-* `TauCeti.GridLink.componentCount`: the number of components of a grid link.
-* `TauCeti.GridLink.IsKnot`: a grid link is a knot when it has exactly one component.
+* {forward}`TauCeti.GridLink.componentCount`: the number of components of a grid link.
+* {forward}`TauCeti.GridLink.IsKnot`: a grid link is a knot when it has exactly one component.
 
 ## Main results
 
-* `TauCeti.GridDiagram.MovesTo.componentCount_eq` and `TauCeti.GridDiagram.MovesTo.isKnot_iff`:
-  grid moves preserve the number of components and whether a diagram represents a knot.
-* `TauCeti.GridLink.isKnot_toGridLink`: the grid link of a diagram is a knot exactly when the
-  diagram represents a knot.
-* `TauCeti.GridLink.toGridLink_torusLink_one_one_ne_toGridLink_unknot`: the Hopf link grid and
-  the unknot grids present different grid links.
+* {forward}`TauCeti.GridDiagram.MovesTo.componentCount_eq` and
+  {forward}`TauCeti.GridDiagram.MovesTo.isKnot_iff`: grid moves preserve the number of components
+  and whether a diagram represents a knot.
+* {forward}`TauCeti.GridLink.isKnot_toGridLink`: the grid link of a diagram is a knot exactly when
+  the diagram represents a knot.
+* {forward}`TauCeti.GridLink.toGridLink_torusLink_one_one_ne_toGridLink_unknot`: the Hopf link grid
+  and the unknot grids present different grid links.
 
 ## References
 
-The grid moves follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+The grid moves follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -96,8 +102,8 @@ end GridDiagram
 
 namespace GridLink
 
-/-- The `4 × 4` grid of the Hopf link and the standard unknot grid of any size present different
-grid links: the Hopf link has two components. -/
+/-- The $`4 \times 4` grid of the Hopf link and the standard unknot grid of any size present
+different grid links: the Hopf link has two components. -/
 theorem toGridLink_torusLink_one_one_ne_toGridLink_unknot (n : ℕ) :
     (GridDiagram.torusLink 1 1).toGridLink ≠ (GridDiagram.unknot n).toGridLink := by
   intro h

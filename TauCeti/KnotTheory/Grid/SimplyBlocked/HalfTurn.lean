@@ -8,22 +8,29 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.HalfTurn
 public import TauCeti.KnotTheory.Grid.Grading.HalfTurn
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-turn of the simply blocked grid complex
 
-Rotating a grid diagram by a half-turn (`GridDiagram.rotate`) sends the `O`-marking in column `i`
-to `i.rev`. `GridChain.simplyBlockedHalfTurnEquiv` moves grid states by `GridState.halfTurn` and
-renames surviving polynomial variables along `Fin.revPerm`; it commutes with specialization
-(`simplyBlockedSpecialization_halfTurnRenameEquiv`), intertwines the simply blocked differentials
-(`GridDiagram.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv`), and identifies the
-homogeneous chain pieces
-(`OddComponentGridDiagram.simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece_iff`), over any
-commutative semiring.
+Rotating a grid diagram by a half-turn
+({name (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate`) sends the $`O`-marking in column
+$`i` to {name}`Fin.rev` of $`i`.
+{forward (full := TauCeti.GridChain.simplyBlockedHalfTurnEquiv)}`GridChain.simplyBlockedHalfTurnEquiv`
+moves grid states by {name (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn` and renames
+surviving polynomial variables along {name}`Fin.revPerm`; it commutes with specialization
+({forward (full := TauCeti.simplyBlockedSpecialization_halfTurnRenameEquiv)}`simplyBlockedSpecialization_halfTurnRenameEquiv`),
+intertwines the simply blocked differentials
+({forward (full := TauCeti.GridDiagram.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv)}`GridDiagram.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv`),
+and identifies the homogeneous chain pieces
+({forward (full := TauCeti.OddComponentGridDiagram.simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece_iff)}`OddComponentGridDiagram.simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece_iff`),
+over any commutative semiring.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 3 and 4.6.
 -/
 
 public section
@@ -37,7 +44,7 @@ namespace GridChain
 variable {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n)
 
 /-- Move grid states by the half-turn and rename the surviving polynomial variables along
-`Fin.revPerm`, transporting the blocked column from `i` to `i.rev`. -/
+{name}`Fin.revPerm`, transporting the blocked column from {lean}`i` to {lean}`i.rev`. -/
 noncomputable def simplyBlockedHalfTurnEquiv :
     GridChainHat R n i ≃ₛₗ[
       ((simplyBlockedRenameEquiv R (Fin.revPerm (n := n)) i).toRingEquiv :
@@ -85,7 +92,7 @@ theorem simplyBlockedHalfTurnEquiv_single (x : GridState n)
 end GridChain
 
 /-- The half-turn commutes with specialization when the blocked column is transported to
-`i.rev`. -/
+{lean}`i.rev`. -/
 @[simp]
 theorem simplyBlockedSpecialization_halfTurnRenameEquiv {n : ℕ} (R : Type*) [CommSemiring R]
     (i : Fin n) (c : GridChainMinus R n) :
@@ -96,8 +103,8 @@ theorem simplyBlockedSpecialization_halfTurnRenameEquiv {n : ℕ} (R : Type*) [C
     GridChain.simplyBlockedHalfTurnEquiv_apply]
   exact simplyBlockedRingHom_rename R (Fin.revPerm (n := n)) i (c y.halfTurn)
 
-/-- The half-turn intertwines the simply blocked differentials of `G` and `G.rotate`, moving the
-blocked column from `i` to `i.rev`. -/
+/-- The half-turn intertwines the simply blocked differentials of {lean}`G` and {lean}`G.rotate`,
+moving the blocked column from {lean}`i` to {lean}`i.rev`. -/
 @[simp]
 theorem GridDiagram.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv {n : ℕ}
     (G : GridDiagram n) (R : Type*) [CommSemiring R] (i : Fin n) (c : GridChainHat R n i) :
@@ -111,8 +118,8 @@ theorem GridDiagram.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv 
     simplyBlockedSpecialization_halfTurnRenameEquiv,
     simplyBlockedSpecialization_unblockedDifferential]
 
-/-- The half-turn, renaming the surviving variables along `Fin.revPerm`, identifies the
-homogeneous pieces of the specialized complexes blocking `i` and `i.rev`.
+/-- The half-turn, renaming the surviving variables along {name}`Fin.revPerm`, identifies the
+homogeneous pieces of the specialized complexes blocking {lean}`i` and {lean}`i.rev`.
 
 Not a simp lemma: the chain-piece membership criterion is already a simp lemma. -/
 theorem OddComponentGridDiagram.simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece_iff {n : ℕ}

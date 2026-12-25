@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tetrahedral web
 
 The link of a singular vertex of a foam is a closed web with four trivalent vertices and six
 edges, one between each pair of vertices: the one-skeleton of a tetrahedron drawn on the sphere.
-This file supplies it as a `TauCeti.ClosedWeb` and the predicate
-`TauCeti.ClosedWeb.IsTetrahedral` of being isomorphic to it or to its mirror image.
+This file supplies it as a {name}`TauCeti.ClosedWeb` and the predicate
+{forward}`TauCeti.ClosedWeb.IsTetrahedral` of being isomorphic to it or to its mirror image.
 
-`TauCeti.ClosedWeb.tetrahedron` has two merges and two splits. With edges labelled `a`, `b`, `c`,
-`a + b`, `a + b + c` and `b + c`, its vertices carry the ordered equations `a + b = a + b`,
-`(a + b) + c = a + b + c`, `a + (b + c) = a + b + c` and `b + c = b + c`, in the slot order of
-`TauCeti.ClosedWeb`. This is the associativity configuration at a singular vertex. The web is
-compatibly planar (`TauCeti.ClosedWeb.isCompatiblyPlanar_tetrahedron`): its four faces are
-triangles, so `V - E + F = 4 - 6 + 4 = 2`.
+{forward}`TauCeti.ClosedWeb.tetrahedron` has two merges and two splits. With edges labelled $`a`,
+$`b`, $`c`, $`a + b`, $`a + b + c` and $`b + c`, its vertices carry the ordered equations
+$`a + b = a + b`, $`(a + b) + c = a + b + c`, $`a + (b + c) = a + b + c` and $`b + c = b + c`, in
+the slot order of {name}`TauCeti.ClosedWeb`. This is the associativity configuration at a singular
+vertex. The web is compatibly planar ({forward}`TauCeti.ClosedWeb.isCompatiblyPlanar_tetrahedron`):
+its four faces are triangles, so $`V - E + F = 4 - 6 + 4 = 2`.
 
-The two chiralities of a singular vertex have mirror links, so `IsTetrahedral` allows both. It is
-invariant under isomorphism, mirror reversal and orientation reversal: orientation reversal turns
-the tetrahedral web into its mirror (`TauCeti.ClosedWeb.tetrahedronReverseIso`).
+The two chiralities of a singular vertex have mirror links, so
+{forward (full := TauCeti.ClosedWeb.IsTetrahedral)}`IsTetrahedral` allows both. It is invariant
+under isomorphism, mirror reversal and orientation reversal: orientation reversal turns the
+tetrahedral web into its mirror ({forward}`TauCeti.ClosedWeb.tetrahedronReverseIso`).
 
 ## References
 
-* L.-H. Robert, E. Wagner, *A closed formula for the evaluation of foams*, Quantum Topology 11
+* L.-H. Robert, E. Wagner, _A closed formula for the evaluation of foams_, Quantum Topology 11
   (2020), arXiv:1702.04140v3, Definition 2.1 and Remark 2.2.
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Definition 2.1.
 -/
 
@@ -42,12 +46,12 @@ universe u v
 
 namespace ClosedWeb
 
-/-- The oriented tetrahedral web. Vertices `0` and `1` are merges and `2` and `3` splits. Edges
-`0`, `1`, `2`, `3`, `4`, `5` play the roles of the labels `a`, `b`, `c`, `a + b`, `a + b + c` and
-`b + c`: edge `3` runs from merge `0` to merge `1`, edge `4` from merge `1` to split `2`, edge `5`
-from split `2` to split `3`, and the edges `0`, `1`, `2` run from the splits back to the merges.
-Each vertex lists its odd end and then the two other ends in the order of the ordered vertex rule
-`a + b = c`. -/
+/-- The oriented tetrahedral web. Vertices $`0` and $`1` are merges and $`2` and $`3` splits. Edges
+$`0`, $`1`, $`2`, $`3`, $`4`, $`5` play the roles of the labels $`a`, $`b`, $`c`, $`a + b`,
+$`a + b + c` and $`b + c`: edge $`3` runs from merge $`0` to merge $`1`, edge $`4` from merge $`1`
+to split $`2`, edge $`5` from split $`2` to split $`3`, and the edges $`0`, $`1`, $`2` run from the
+splits back to the merges. Each vertex lists its odd end and then the two other ends in the order of
+the ordered vertex rule $`a + b = c`. -/
 abbrev tetrahedron : ClosedWeb where
   Vertex := Fin 4
   Edge := Fin 6
@@ -129,14 +133,14 @@ theorem facePerm_tetrahedron_ne_self (d : tetrahedron.End) : tetrahedron.facePer
       mul_mem (mul_mem (hR k) tetrahedron.toRibbonGraph.rotW_mem_rotationGroup) (hR j), ?_⟩
     simp only [Equiv.Perm.mul_apply, Equiv.Perm.coe_pow, hrot, endSwap_apply, Bool.cond_true]
 
-/-- **The tetrahedral web is compatibly planar**: it has `V - E + F = 4 - 6 + 4 = 2`. -/
+/-- *The tetrahedral web is compatibly planar*: it has $`V - E + F = 4 - 6 + 4 = 2`. -/
 theorem isCompatiblyPlanar_tetrahedron : tetrahedron.IsCompatiblyPlanar := by
   rw [isCompatiblyPlanar_def, eulerChar_def, faceCount_tetrahedron, card_component_tetrahedron]
   simp
 
-/-- Orientation reversal turns the tetrahedral web into its mirror image. The vertices `0`, `1`,
-`2`, `3` go to `3`, `2`, `1`, `0`, and the edges `a`, `c`, `a + b`, `b + c` go to `c`, `a`,
-`b + c`, `a + b`, while `b` and `a + b + c` are fixed. -/
+/-- Orientation reversal turns the tetrahedral web into its mirror image. The vertices $`0`, $`1`,
+$`2`, $`3` go to $`3`, $`2`, $`1`, $`0`, and the edges $`a`, $`c`, $`a + b`, $`b + c` go to $`c`,
+$`a`, $`b + c`, $`a + b`, while $`b` and $`a + b + c` are fixed. -/
 def tetrahedronReverseIso : tetrahedron.reverse.Iso tetrahedron.mirror where
   vertex := Fin.revPerm
   edge :=
@@ -147,7 +151,7 @@ def tetrahedronReverseIso : tetrahedron.reverse.Iso tetrahedron.mirror where
   circle := Equiv.refl _
   map_ends := by decide
 
-/-- A closed web is **tetrahedral** when it is isomorphic to the tetrahedral web or to its mirror
+/-- A closed web is *tetrahedral* when it is isomorphic to the tetrahedral web or to its mirror
 image. These are the links of the two chiralities of a singular vertex of a foam. -/
 def IsTetrahedral (W : ClosedWeb.{u}) : Prop :=
   Nonempty (W.Iso tetrahedron) ∨ Nonempty (W.Iso tetrahedron.mirror)

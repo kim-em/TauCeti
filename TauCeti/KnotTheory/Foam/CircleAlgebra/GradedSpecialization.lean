@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.Grading
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.Specialization
 public import TauCeti.Algebra.Category.GradedModuleCat.ExtendScalars
 
+set_option doc.verso true
+
 /-!
 # Graded specialization of circle algebras
 
@@ -19,15 +21,16 @@ Schur classes retain their quantum degrees after specialization, without flatnes
 characteristic assumptions. The degree pieces are submodules over the original ground
 ring, rather than over the whole specialized coefficient ring.
 
-The specialized presentation is moreover a commutative monoid object in the unsigned
-symmetric monoidal category of modules over its graded coefficient ring, with unit the
-coefficient-algebra map and product the balanced multiplication in the quotient. The
-graded comparison preserves both, so it is an isomorphism of commutative monoid objects
-between the image of the universal circle algebra under the strong symmetric monoidal
-functor `GradedModuleCat.extendScalars` (via Mathlib's `Functor.mapCommMon`) and the
-specialized presentation.
+The specialized presentation is moreover a commutative monoid object in the unsigned symmetric
+monoidal category of modules over its graded coefficient ring, with unit the coefficient-algebra map
+and product the balanced multiplication in the quotient. The graded comparison preserves both, so it
+is an isomorphism of commutative monoid objects between the image of the universal circle algebra
+under the strong symmetric monoidal functor
+{name (full := TauCeti.GradedModuleCat.extendScalars)}`GradedModuleCat.extendScalars` (via Mathlib's
+{name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon`) and the specialized
+presentation.
 
-The presentation follows H. Wu, *Equivariant colored sl(N)-homology for links*,
+The presentation follows H. Wu, _Equivariant colored sl(N)-homology for links_,
 arXiv:1002.2662v2, §2.3. The grading uses the balanced tensor over the internally graded
 equivariant coefficient ring.
 -/
@@ -51,7 +54,8 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 namespace Specialization
 
-/-- The Chern-presentation equivalence `baseChangeEquiv`, as an `R`-linear equivalence. -/
+/-- The Chern-presentation equivalence {name}`baseChangeEquiv`, as an {lean}`R`-linear equivalence.
+-/
 def baseChangeLinearEquiv : S ⊗[MvPolynomial (Fin N) R] CircleAlgebra R N a ≃ₗ[R]
     Specialization a (fun i : Fin N ↦ algebraMap (MvPolynomial (Fin N) R) S (X i)) where
   __ := (baseChangeEquiv (R := R) (S := S) (N := N) (a := a)).toEquiv
@@ -84,7 +88,7 @@ theorem grading_piece (d : ℤ) :
   unfold grading
   exact InternalGrading.apply_mem_map_piece_iff _ _ _ _
 
-/-- A specialized degree piece is generated over `R` by products of homogeneous coefficients
+/-- A specialized degree piece is generated over {lean}`R` by products of homogeneous coefficients
 and specialized homogeneous circle classes whose degrees add to the given degree. -/
 theorem grading_piece_le {d : ℤ}
     {U : Submodule R

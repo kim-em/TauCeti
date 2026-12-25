@@ -8,41 +8,45 @@ module
 public import TauCeti.KnotTheory.Grid.Stabilization.Homology
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.Basic
 import TauCeti.KnotTheory.Grid.Homology.ExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply blocked stabilization chain map
 
-An `X`-stabilization inserts a new `O`-marking and carries each old `O`-marking to its
+An $`X`-stabilization inserts a new $`O`-marking and carries each old $`O`-marking to its
 inserted column. Blocking one of those old markings specializes the unblocked stabilization
 map to a semilinear chain map. Its scalar homomorphism first merges the two stabilization
 variables and then kills the chosen old variable; it need not be a renaming of variables.
 
 The specialization identity characterizes the map on all chains and proves that it commutes
 with the differentials. These constructions apply to arbitrary grid diagrams. For knots,
-blocking one `O`-marking gives the simply blocked theory.
+blocking one $`O`-marking gives the simply blocked theory.
 
-The specialized map is again a quasi-isomorphism. Specialization at a variable `V` is the
-quotient of `GC⁻` by multiplication by `V`, which is injective, and the unblocked stabilization
-map carries the variable of the transported marking to that of the original marking. So the
-unblocked and specialized maps form a morphism of short exact sequences of complexes, and the
-five lemma for their long exact homology sequences
-as applied in `TauCeti.GridDiagram.exists_sub_map_mem_range_simplyBlockedDifferential` and
-`TauCeti.GridDiagram.mem_range_simplyBlockedDifferential_of_map_mem_range` transfers stabilization
-invariance of `GH⁻` to the specialized complexes.
+The specialized map is again a quasi-isomorphism. Specialization at a variable $`V` is the quotient
+of $`GC^-` by multiplication by $`V`, which is injective, and the unblocked stabilization map
+carries the variable of the transported marking to that of the original marking. So the unblocked
+and specialized maps form a morphism of short exact sequences of complexes, and the five lemma for
+their long exact homology sequences as applied in
+{name}`TauCeti.GridDiagram.exists_sub_map_mem_range_simplyBlockedDifferential` and
+{name}`TauCeti.GridDiagram.mem_range_simplyBlockedDifferential_of_map_mem_range` transfers
+stabilization invariance of $`GH^-` to the specialized complexes.
 
 ## Main results
 
-* `TauCeti.GridDiagram.simplyBlockedStabilizeXMap_simplyBlockedSpecialization`: the specialized
-  map is the descent of the unblocked stabilization map through specialization.
-* `TauCeti.GridDiagram.simplyBlockedStabilizeXMap_simplyBlockedDifferential`: it is a chain map.
-* `TauCeti.GridDiagram.exists_sub_simplyBlockedStabilizeXMap_mem_range` and
-  `TauCeti.GridDiagram.mem_range_of_simplyBlockedStabilizeXMap_mem_range`: it induces a bijection
-  on homology, in elementwise form.
+* {forward}`TauCeti.GridDiagram.simplyBlockedStabilizeXMap_simplyBlockedSpecialization`: the
+  specialized map is the descent of the unblocked stabilization map through specialization.
+* {forward}`TauCeti.GridDiagram.simplyBlockedStabilizeXMap_simplyBlockedDifferential`: it is a chain
+  map.
+* {forward}`TauCeti.GridDiagram.exists_sub_simplyBlockedStabilizeXMap_mem_range` and
+  {forward}`TauCeti.GridDiagram.mem_range_of_simplyBlockedStabilizeXMap_mem_range`: it induces a
+  bijection on homology, in elementwise form.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.2;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.2;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 Section 3.2 (arXiv:math/0610559).
 -/
 
@@ -62,13 +66,13 @@ local notation "j" => s.castSucc.succAbove i
 local notation "A" => MvPolynomial {c : Fin n // c ≠ i} R
 local notation "S" => MvPolynomial {c : Fin (n + 1) // c ≠ j} R
 
-/-- The coefficient homomorphism of stabilization after blocking the transported old marking.
-Merge the stabilization columns using `s.predAbove`, then kill the variable of column `i`. -/
+/-- The coefficient homomorphism of stabilization after blocking the transported old marking. Merge
+the stabilization columns using {lean}`s.predAbove`, then kill the variable of column {lean}`i`. -/
 noncomputable def simplyBlockedStabilizeXRingHom : S →+* A :=
   simplyBlockedRingHomAlong R s.predAbove i j
 
 /-- A surviving source variable is merged and then specialized in the old grid. In particular,
-when `i = s`, the other variable of the stabilization block also maps to zero. -/
+when $`i = s`, the other variable of the stabilization block also maps to zero. -/
 @[simp]
 theorem simplyBlockedStabilizeXRingHom_X (c : {c : Fin (n + 1) // c ≠ j}) :
     simplyBlockedStabilizeXRingHom s i R (MvPolynomial.X c) =
@@ -99,7 +103,7 @@ section Semiring
 
 variable [CommSemiring R]
 
-/-- The stabilization comparison with the transported old `O`-marking blocked. Its image on a
+/-- The stabilization comparison with the transported old {name}`O`-marking blocked. Its image on a
 generator is the specialization of the unblocked stabilization comparison. -/
 noncomputable def simplyBlockedStabilizeXMap :
     GridChainHat R (n + 1) j →ₛₗ[simplyBlockedStabilizeXRingHom s i R] GridChainHat R n i :=
@@ -157,7 +161,7 @@ theorem simplyBlockedStabilizeXMap_simplyBlockedDifferential (c : GridChainHat R
 local notation "G'" => GridDiagram.stabilizeX G (Fin.castSucc s)
   (Fin.castSucc (GridDiagram.X G s)) s
 
-/-- Every simply blocked cycle of `G` differs from the image of a simply blocked cycle of the
+/-- Every simply blocked cycle of {lean}`G` differs from the image of a simply blocked cycle of the
 stabilized diagram by a boundary. -/
 theorem exists_sub_simplyBlockedStabilizeXMap_mem_range {y : GridChainHat R n i}
     (hy : y ∈ LinearMap.ker (G.simplyBlockedDifferential R i)) :
@@ -172,8 +176,8 @@ theorem exists_sub_simplyBlockedStabilizeXMap_mem_range {y : GridChainHat R n i}
     (fun _ hc => G.exists_sub_stabilizeXChainMap_mem_range s R hc)
     (fun _ hx h => G.mem_range_of_stabilizeXChainMap_mem_range s R hx h) hy
 
-/-- A simply blocked cycle of the stabilized diagram whose image in `G` is a boundary is itself a
-boundary. -/
+/-- A simply blocked cycle of the stabilized diagram whose image in {lean}`G` is a boundary is
+itself a boundary. -/
 theorem mem_range_of_simplyBlockedStabilizeXMap_mem_range {x : GridChainHat R (n + 1) j}
     (hx : x ∈ LinearMap.ker ((G').simplyBlockedDifferential R j))
     (h : G.simplyBlockedStabilizeXMap s i R x ∈

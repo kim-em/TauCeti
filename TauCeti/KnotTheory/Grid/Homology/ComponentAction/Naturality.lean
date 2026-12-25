@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Homology.ComponentAction.Basic
 public import TauCeti.KnotTheory.Grid.Homology.CyclicPermutation
 
+set_option doc.verso true
+
 /-!
 # Naturality of the component-variable action in grid homology
 
@@ -15,7 +17,7 @@ A map of unblocked grid homologies that commutes with renaming the column variab
 commutes with renaming the component variables, provided the two renamings agree on the
 component of each column. In particular, the usual cyclic row and column move equivalences
 are semilinear for the relabeling of components. The underlying grid move maps are those of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 5 and 11.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 5 and 11.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Kernel.Basic
 public import TauCeti.InformationTheory.PartitionEntropy
 
+set_option doc.verso true
+
 /-!
 # Measurability of kernel partition entropy
 

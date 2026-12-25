@@ -7,105 +7,118 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Reflection
 public import TauCeti.KnotTheory.Mirror
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum of knots
 
-The **connected sum** `K₁ # K₂` of two oriented knots is obtained by cutting each of them at a
-point and joining the two resulting arcs: a `2`-sphere meeting `K₁ # K₂` in two points cuts it
+The *connected sum* $`K_1 \# K_2` of two oriented knots is obtained by cutting each of them at a
+point and joining the two resulting arcs: a $`2`-sphere meeting $`K_1 \# K_2` in two points cuts it
 into the two knotted arcs, and closing either arc by an unknotted arc gives back the summand. It is
 the group operation of the knot concordance group.
 
-Here a knot is a smooth circle embedding `K : S¹ → Sⁿ` into the unit sphere of a real inner product
-space `E` of dimension `n + 1` (`TauCeti.SmoothCircleEmbedding`), with `S³ ⊆ ℝ⁴` the case `n = 3`.
-The construction fixes a great circle, given by a linear isometry `ι : ℂ →ₗᵢ[ℝ] E` as
-`TauCeti.SmoothCircleEmbedding.greatCircle ι`, and the great sphere `{x | ⟪x, ι i⟫ = 0}`, which
-meets that circle in the two points `ι 1` and `ι (-1)`. A knot `K` is in **connected-sum
-position** (`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition ι K`) when
+Here a knot is a smooth circle embedding $`K : S^1 \to S^n` into the unit sphere of a real inner
+product space $`E` of dimension $`n + 1` ({name}`TauCeti.SmoothCircleEmbedding`), with
+$`S^3 \subseteq \mathbb{R}^4` the case $`n = 3`. The construction fixes a great circle, given by a
+linear isometry $`\iota` from $`\mathbb{C}` to $`E` (over $`\mathbb{R}`) as
+{name}`TauCeti.SmoothCircleEmbedding.greatCircle` ι, and the great sphere
+$`\{x \mid \langle x, \iota(i) \rangle = 0\}`, which meets that circle in the two points $`\iota 1`
+and $`\iota (-1)`. A knot $`K` is in *connected-sum position*
+({forward}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition` ι K) when
 
-* near every point `z` of the closed lower half `Im z ≤ 0` of the standard circle, `K` agrees with
-  the great circle, so that the lower half is an unknotted arc in the closed lower hemisphere;
-* the open upper half `Im z > 0` is carried into the open upper hemisphere `⟪x, ι i⟫ > 0`.
+* near every point $`z` of the closed lower half $`\operatorname{Im} z \le 0` of the standard
+  circle, $`K` agrees with the great circle, so that the lower half is an unknotted arc in the
+  closed lower hemisphere;
+* the open upper half $`\operatorname{Im} z > 0` is carried into the open upper hemisphere
+  $`\langle x, \iota(i) \rangle > 0`.
 
-So all the knotting of `K` happens in the upper hemisphere. The great circle itself is in
-connected-sum position (`TauCeti.SmoothCircleEmbedding.isConnectedSumPosition_greatCircle`).
+So all the knotting of $`K` happens in the upper hemisphere. The great circle itself is in
+connected-sum position
+({forward}`TauCeti.SmoothCircleEmbedding.isConnectedSumPosition_greatCircle`).
 
-For `K₁`, `K₂` in connected-sum position, `TauCeti.SmoothCircleEmbedding.connectedSum` keeps the
-upper half of `K₁` and replaces its lower half by the upper half of `K₂` turned over into the lower
-hemisphere by the half-turn `ρ` of `E` in the plane `ι ℂ`, the rotation by `π` in that plane
-fixing its orthogonal complement:
+For $`K_1`, $`K_2` in connected-sum position, {forward}`TauCeti.SmoothCircleEmbedding.connectedSum`
+keeps the upper half of $`K_1` and replaces its lower half by the upper half of $`K_2` turned over
+into the lower hemisphere by the half-turn $`\rho` of $`E` in the plane $`\iota \mathbb{C}`, the
+rotation by $`\pi` in that plane fixing its orthogonal complement:
 
-`(K₁ # K₂) z = K₁ z` if `Im z ≥ 0`, and `(K₁ # K₂) z = ρ (K₂ (-z))` if `Im z < 0`.
+$`(K_1 \# K_2)(z) = K_1(z)` if $`\operatorname{Im} z \ge 0`, and $`(K_1 \# K_2)(z) = \rho(K_2(-z))`
+if $`\operatorname{Im} z < 0`.
 
-Near the two points `±1` of the circle both halves are the great circle (`ρ (ι (-z)) = ι z`), so the
-result is again a smooth embedding. Since `ρ` is a rotation and `z ↦ -z` is a rotation of the
-circle, the lower half of `K₁ # K₂` is the knotted arc of `K₂` moved by an orientation-preserving
-isometry, with its orientation kept; so this is the connected sum of the oriented knots `K₁` and
-`K₂`, not of `K₁` and the reverse or the mirror image of `K₂`. The great sphere `⟪x, ι i⟫ = 0`
-splits it into the two knotted arcs: the sign of `⟪(K₁ # K₂) z, ι i⟫` is the sign of `Im z`
-(`TauCeti.SmoothCircleEmbedding.sign_inner_connectedSum`).
+Near the two points $`\pm1` of the circle both halves are the great circle
+($`\rho (\iota (-z)) = \iota z`), so the result is again a smooth embedding. Since $`\rho` is a
+rotation and $`z \mapsto -z` is a rotation of the circle, the lower half of $`K_1 \# K_2` is the
+knotted arc of $`K_2` moved by an orientation-preserving isometry, with its orientation kept; so
+this is the connected sum of the oriented knots $`K_1` and $`K_2`, not of $`K_1` and the reverse or
+the mirror image of $`K_2`. The great sphere $`\langle x, \iota(i) \rangle = 0` splits it into the
+two knotted arcs: the sign of $`\langle (K_1 \# K_2)(z), \iota(i) \rangle` is the sign of
+$`\operatorname{Im} z` ({forward}`TauCeti.SmoothCircleEmbedding.sign_inner_connectedSum`).
 
 The great circle is a right unit on the nose
-(`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`), and a left unit up to replacing the
-knot by `TauCeti.SmoothCircleEmbedding.turnOver`, which moves it by the half-turn and rotates its
-parametrization by `-1` (`TauCeti.SmoothCircleEmbedding.greatCircle_connectedSum`). An isometry
-fixing the plane `ι ℂ` pointwise preserves connected-sum position and commutes with the connected
-sum; in particular the mirror image of a connected sum of knots in `S³ ⊆ ℝ⁴`, in position for the
-unknot, is the connected sum of the mirror images
-(`TauCeti.SmoothCircleEmbedding.mirror_connectedSum`).
+({forward}`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`), and a left unit up to replacing
+the knot by {forward}`TauCeti.SmoothCircleEmbedding.turnOver`, which moves it by the half-turn and
+rotates its parametrization by $`-1`
+({forward}`TauCeti.SmoothCircleEmbedding.greatCircle_connectedSum`). An isometry fixing the plane
+$`\iota \mathbb{C}` pointwise preserves connected-sum position and commutes with the connected sum;
+in particular the mirror image of a connected sum of knots in $`S^3 \subseteq \mathbb{R}^4`, in
+position for the unknot, is the connected sum of the mirror images
+({forward}`TauCeti.SmoothCircleEmbedding.mirror_connectedSum`).
 
-The reverse mirror image `TauCeti.SmoothCircleEmbedding.reverseMirror ι K`, the candidate inverse
-of `K` in the concordance group, is a turned-over copy of the reverse of `K` moved by a reflection
-(`TauCeti.SmoothCircleEmbedding.reverseMirror_eq_turnOver`). For knots in the unit sphere of
-`ℝⁿ⁺¹` it is therefore smoothly concordant to the mirror image of the reverse,
-`K.reverse.mirror`, whatever the great circle `ι`
-(`TauCeti.SmoothCircleEmbedding.concordant_reverseMirror_reverse_mirror`).
+The reverse mirror image {forward}`TauCeti.SmoothCircleEmbedding.reverseMirror` ι K, the candidate
+inverse of $`K` in the concordance group, is a turned-over copy of the reverse of $`K` moved by a
+reflection ({forward}`TauCeti.SmoothCircleEmbedding.reverseMirror_eq_turnOver`). For knots in the
+unit sphere of $`\mathbb{R}^{n+1}` it is therefore smoothly concordant to the mirror image of the
+reverse, {name}`TauCeti.SmoothCircleEmbedding.mirror` of
+{name}`TauCeti.SmoothCircleEmbedding.reverse` of K, whatever the great circle $`\iota`
+({forward}`TauCeti.SmoothCircleEmbedding.concordant_reverseMirror_reverse_mirror`).
 
-Concordances in connected-sum position can themselves be summed, giving a concordance between
-the connected sums (`TauCeti.KnotTheory.ConnectedSum.Concordance`), and in a sphere of dimension
-at least two every knot is concordant to one in connected-sum position
-(`TauCeti.KnotTheory.ConnectedSum.Position`). In fact every knot in a sphere of dimension at
-least two is smoothly ambient isotopic to one in that position
-(`TauCeti.KnotTheory.ConnectedSum.Isotopy`). Not formalized here: that the resulting operation on
-isotopy or concordance classes does not depend on the choices. The latter is the remaining step
-from this construction to the knot concordance group.
+Concordances in connected-sum position can themselves be summed, giving a concordance between the
+connected sums ({module -checked}`TauCeti.KnotTheory.ConnectedSum.Concordance`), and in a sphere of
+dimension at least two every knot is concordant to one in connected-sum position
+({module -checked}`TauCeti.KnotTheory.ConnectedSum.Position`). In fact every knot in a sphere of
+dimension at least two is smoothly ambient isotopic to one in that position
+({module -checked}`TauCeti.KnotTheory.ConnectedSum.Isotopy`). Not formalized here: that the
+resulting operation on isotopy or concordance classes does not depend on the choices. The latter is
+the remaining step from this construction to the knot concordance group.
 
 ## Main definitions
 
-* `TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition ι K`: the knot `K` is standard on the lower
-  half of the circle and knotted only in the upper hemisphere determined by `ι`.
-* `TauCeti.SmoothCircleEmbedding.turnOver ι K`: the knot `K` moved by the half-turn `ρ` and
-  reparametrized by `z ↦ -z`, the second summand of a connected sum.
-* `TauCeti.SmoothCircleEmbedding.connectedSum`: the connected sum of two knots in connected-sum
-  position.
-* `TauCeti.SmoothCircleEmbedding.reverseMirror`: the reverse mirror image of a knot, in
+* {forward}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition` ι K: the knot $`K` is standard on
+  the lower half of the circle and knotted only in the upper hemisphere determined by $`\iota`.
+* {name}`TauCeti.SmoothCircleEmbedding.turnOver` ι K: the knot $`K` moved by the half-turn $`\rho`
+  and reparametrized by $`z \mapsto -z`, the second summand of a connected sum.
+* {forward}`TauCeti.SmoothCircleEmbedding.connectedSum`: the connected sum of two knots in
+  connected-sum position.
+* {forward}`TauCeti.SmoothCircleEmbedding.reverseMirror`: the reverse mirror image of a knot, in
   connected-sum position whenever the knot is.
 
 ## Main results
 
-* `TauCeti.SmoothCircleEmbedding.smoothIsotopic_turnOver`,
-  `TauCeti.SmoothCircleEmbedding.concordant_turnOver`: turning a knot over preserves its smooth
-  isotopy and concordance classes.
-* `TauCeti.SmoothCircleEmbedding.connectedSum_apply_of_im_nonneg`,
-  `TauCeti.SmoothCircleEmbedding.coe_connectedSum_apply_of_im_neg`: the two halves of the connected
-  sum.
-* `TauCeti.SmoothCircleEmbedding.sign_inner_connectedSum`: the great sphere `⟪x, ι i⟫ = 0` meets
-  the connected sum exactly at `ι (±1)` and separates the two summands.
-* `TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`,
-  `TauCeti.SmoothCircleEmbedding.greatCircle_connectedSum`: the great circle is a unit.
-* `TauCeti.SmoothCircleEmbedding.transDiffeomorph_connectedSum`,
-  `TauCeti.SmoothCircleEmbedding.mirror_connectedSum`: compatibility with isometries fixing `ι ℂ`,
-  and with mirroring.
-* `TauCeti.SmoothCircleEmbedding.concordant_reverseMirror_reverse_mirror`: the reverse mirror
-  image is smoothly concordant to the mirror image of the reverse.
+* {forward}`TauCeti.SmoothCircleEmbedding.smoothIsotopic_turnOver`,
+  {forward}`TauCeti.SmoothCircleEmbedding.concordant_turnOver`: turning a knot over preserves its
+  smooth isotopy and concordance classes.
+* {forward}`TauCeti.SmoothCircleEmbedding.connectedSum_apply_of_im_nonneg`,
+  {forward}`TauCeti.SmoothCircleEmbedding.coe_connectedSum_apply_of_im_neg`: the two halves of the
+  connected sum.
+* {forward}`TauCeti.SmoothCircleEmbedding.sign_inner_connectedSum`: the great sphere
+  $`\langle x, \iota(i) \rangle = 0` meets the connected sum exactly at $`\iota (\pm1)` and
+  separates the two summands.
+* {forward}`TauCeti.SmoothCircleEmbedding.connectedSum_greatCircle`,
+  {forward}`TauCeti.SmoothCircleEmbedding.greatCircle_connectedSum`: the great circle is a unit.
+* {forward}`TauCeti.SmoothCircleEmbedding.transDiffeomorph_connectedSum`,
+  {forward}`TauCeti.SmoothCircleEmbedding.mirror_connectedSum`: compatibility with isometries fixing
+  $`\iota \mathbb{C}`, and with mirroring.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_reverseMirror_reverse_mirror`: the reverse
+  mirror image is smoothly concordant to the mirror image of the reverse.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (the sum
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (the sum
   of two knots).
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., de Gruyter (2003), Chapter 2 (the product, or
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., de Gruyter (2003), Chapter 2 (the product, or
   connected sum, of knots).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the concordance group).
 -/
 
@@ -130,15 +143,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 /-! ### Connected-sum position -/
 
 variable (ι) in
-/-- A knot `K` in the unit sphere of `E` is in **connected-sum position** with respect to the great
-circle `ι` when it agrees with the great circle `TauCeti.SmoothCircleEmbedding.greatCircle ι` near
-every point `z` of the closed lower half `Im z ≤ 0` of the standard circle, and carries the open
-upper half `Im z > 0` into the open hemisphere `⟪x, ι i⟫ > 0`. All the knotting of `K` then
-happens in that hemisphere. -/
+/-- A knot {lean}`K` in the unit sphere of {lean}`E` is in *connected-sum position* with respect to
+the great circle {lean}`ι` when it agrees with the great circle
+{name}`TauCeti.SmoothCircleEmbedding.greatCircle` ι near every point $`z` of the closed lower half
+$`\operatorname{Im} z \le 0` of the standard circle, and carries the open upper half
+$`\operatorname{Im} z > 0` into the open hemisphere $`\langle x, \iota(i) \rangle > 0`. All the
+knotting of {lean}`K` then happens in that hemisphere. -/
 structure IsConnectedSumPosition (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) : Prop where
   /-- Near the closed lower half of the circle the knot is the great circle. -/
   eventuallyEq_greatCircle {z : Circle} (hz : (z : ℂ).im ≤ 0) : ⇑K =ᶠ[𝓝 z] ⇑(greatCircle (n := n) ι)
-  /-- The open upper half of the circle goes into the open hemisphere `⟪x, ι i⟫ > 0`. -/
+  /-- The open upper half of the circle goes into the open hemisphere
+  $`\langle x, \iota(i) \rangle > 0`. -/
   inner_pos {z : Circle} (hz : 0 < (z : ℂ).im) : 0 < ⟪(K z : E), ι Complex.I⟫
 
 variable {K K₁ K₂ : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
@@ -149,8 +164,9 @@ theorem IsConnectedSumPosition.apply_eq (h : IsConnectedSumPosition ι K) {z : C
     (hz : (z : ℂ).im ≤ 0) : K z = greatCircle (n := n) ι z :=
   (h.eventuallyEq_greatCircle hz).eq_of_nhds
 
-/-- A knot in connected-sum position meets the great sphere `⟪x, ι i⟫ = 0` only at `ι (±1)`: the
-height `⟪K z, ι i⟫` has the sign of `Im z`. -/
+/-- A knot in connected-sum position meets the great sphere $`\langle x, \iota(i) \rangle = 0` only
+at $`\iota (\pm1)`: the height $`\langle K(z), \iota(i) \rangle` has the sign of
+$`\operatorname{Im} z`. -/
 theorem IsConnectedSumPosition.sign_inner (h : IsConnectedSumPosition ι K) (z : Circle) :
     SignType.sign ⟪(K z : E), ι Complex.I⟫ = SignType.sign (z : ℂ).im := by
   rcases lt_or_ge 0 (z : ℂ).im with hz | hz
@@ -165,7 +181,8 @@ theorem isConnectedSumPosition_greatCircle :
   eventuallyEq_greatCircle _ := EventuallyEq.rfl
   inner_pos {z} hz := by simpa [ι.inner_map_map, Complex.inner] using hz
 
-/-- An isometry of `E` fixing the plane `ι ℂ` pointwise preserves connected-sum position. -/
+/-- An isometry of {lean}`E` fixing the plane $`\iota \mathbb{C}` pointwise preserves connected-sum
+position. -/
 theorem IsConnectedSumPosition.transDiffeomorph (h : IsConnectedSumPosition ι K)
     {e : E ≃ₗᵢ[ℝ] E} (he : ∀ w, e (ι w) = ι w) :
     IsConnectedSumPosition ι
@@ -181,9 +198,9 @@ theorem IsConnectedSumPosition.transDiffeomorph (h : IsConnectedSumPosition ι K
 
 /-! ### The turned-over second summand -/
 
-/-- The second summand of a connected sum: the knot moved into the lower hemisphere by the
-half-turn in the plane `ι ℂ`, and reparametrized by the rotation `z ↦ -z` of the circle, so that
-its knotted arc lies over the lower half of the circle. -/
+/-- The second summand of a connected sum: the knot moved into the lower hemisphere by the half-turn
+in the plane $`\iota \mathbb{C}`, and reparametrized by the rotation $`z \mapsto -z` of the circle,
+so that its knotted arc lies over the lower half of the circle. -/
 def turnOver (ι : ℂ →ₗᵢ[ℝ] E) (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   rotate (K.transDiffeomorph
@@ -197,9 +214,9 @@ theorem coe_turnOver_apply (ι : ℂ →ₗᵢ[ℝ] E)
   simp [turnOver]
 
 variable (ι) in
-/-- **A knot is smoothly isotopic to its turned-over copy**: `K` and `turnOver ι K`, the knot moved
-by the half-turn in the plane `ι ℂ` and reparametrized by `z ↦ -z`, are joined by a jointly smooth
-isotopy through parametrized embeddings. -/
+/-- *A knot is smoothly isotopic to its turned-over copy*: {lean}`K` and {lean}`turnOver ι K`, the
+knot moved by the half-turn in the plane $`\iota \mathbb{C}` and reparametrized by $`z \mapsto -z`,
+are joined by a jointly smooth isotopy through parametrized embeddings. -/
 theorem smoothIsotopic_turnOver (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothIsotopic K.toContMDiffMap (turnOver ι K).toContMDiffMap := by
   apply smoothIsotopic_def.mpr
@@ -248,7 +265,7 @@ theorem smoothIsotopic_turnOver (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 :
       rotate_apply, F, ContMDiffMap.coeFn_mk] using hslice
 
 variable (ι) in
-/-- **Turning a knot over does not change its concordance class.** -/
+/-- *Turning a knot over does not change its concordance class.* -/
 theorem concordant_turnOver (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothEmbedding.Concordant K (turnOver ι K) :=
   SmoothEmbedding.Concordant.of_smoothIsotopic (smoothIsotopic_turnOver ι K) (by simp) le_rfl
@@ -270,14 +287,15 @@ private theorem IsConnectedSumPosition.eventuallyEq_turnOver (h : IsConnectedSum
 
 /-! ### The connected sum -/
 
-/-- The underlying map of the connected sum: `K₁` on the closed upper half of the circle, and the
-turned-over `K₂` on the open lower half. -/
+/-- The underlying map of the connected sum: {lean}`K₁` on the closed upper half of the circle, and
+the turned-over {lean}`K₂` on the open lower half. -/
 private def connectedSumFun (ι : ℂ →ₗᵢ[ℝ] E)
     (K₁ K₂ : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) (z : Circle) : sphere (0 : E) 1 :=
   if 0 ≤ (z : ℂ).im then K₁ z else turnOver ι K₂ z
 
-/-- Near every point the connected sum agrees with one of three smooth embeddings: `K₁` over the
-open upper half, the turned-over `K₂` over the open lower half, and the great circle near `±1`. -/
+/-- Near every point the connected sum agrees with one of three smooth embeddings: {lean}`K₁` over
+the open upper half, the turned-over {lean}`K₂` over the open lower half, and the great circle near
+$`\pm1`. -/
 private theorem exists_eventuallyEq_connectedSumFun (h₁ : IsConnectedSumPosition ι K₁)
     (h₂ : IsConnectedSumPosition ι K₂) (z : Circle) :
     ∃ G : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1), connectedSumFun ι K₁ K₂ =ᶠ[𝓝 z] ⇑G := by
@@ -296,7 +314,7 @@ private theorem exists_eventuallyEq_connectedSumFun (h₁ : IsConnectedSumPositi
       (Complex.continuous_im.comp continuous_subtypeVal)).mem_nhds hz] with w (hw : 0 < (w : ℂ).im)
     simp [connectedSumFun, hw.le]
 
-/-- The height of the connected sum has the sign of `Im z`. -/
+/-- The height of the connected sum has the sign of $`\operatorname{Im} z`. -/
 private theorem sign_inner_connectedSumFun (h₁ : IsConnectedSumPosition ι K₁)
     (h₂ : IsConnectedSumPosition ι K₂) (z : Circle) :
     SignType.sign ⟪(connectedSumFun ι K₁ K₂ z : E), ι Complex.I⟫ = SignType.sign (z : ℂ).im := by
@@ -336,10 +354,10 @@ private theorem isSmoothEmbedding_connectedSumFun (h₁ : IsConnectedSumPosition
   obtain ⟨G, hG⟩ := exists_eventuallyEq_connectedSumFun h₁ h₂ z
   exact (G.isImmersion.isImmersionAt z).congr_of_eventuallyEq hG.symm
 
-/-- The **connected sum** `K₁ # K₂` of two knots in connected-sum position with respect to the
-great circle `ι`: it is `K₁` over the closed upper half of the circle, and over the open lower half
-it is `z ↦ ρ (K₂ (-z))`, the knotted arc of `K₂` turned over into the lower hemisphere by the
-half-turn `ρ` of `E` in the plane `ι ℂ`. -/
+/-- The *connected sum* $`K_1 \# K_2` of two knots in connected-sum position with respect to the
+great circle {lean}`ι`: it is {lean}`K₁` over the closed upper half of the circle, and over the open
+lower half it is $`z \mapsto \rho (K_2 (-z))`, the knotted arc of {lean}`K₂` turned over into the
+lower hemisphere by the half-turn $`\rho` of {lean}`E` in the plane $`\iota \mathbb{C}`. -/
 def connectedSum (K₁ K₂ : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1))
     (h₁ : IsConnectedSumPosition ι K₁) (h₂ : IsConnectedSumPosition ι K₂) :
     SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
@@ -353,14 +371,15 @@ theorem connectedSum_apply_of_im_nonneg {z : Circle} (hz : 0 ≤ (z : ℂ).im) :
   simp [connectedSum, connectedSumFun, hz]
 
 /-- Over the open lower half of the circle the connected sum is the second summand, turned over
-by the half-turn in the plane `ι ℂ`: `(K₁ # K₂) z = ρ (K₂ (-z))`. -/
+by the half-turn in the plane $`\iota \mathbb{C}`: $`(K_1 \# K_2)(z) = \rho(K_2(-z))`. -/
 theorem coe_connectedSum_apply_of_im_neg {z : Circle} (hz : (z : ℂ).im < 0) :
     (connectedSum K₁ K₂ h₁ h₂ z : E) = (LinearMap.range ι.toLinearMap)ᗮ.reflection (K₂ (-z)) := by
   simp [connectedSum, connectedSumFun, hz.not_ge, coe_turnOver_apply]
 
-/-- **The great sphere splits the connected sum into its two summands**: the height
-`⟪(K₁ # K₂) z, ι i⟫` has the sign of `Im z`, so the connected sum meets the great sphere
-`⟪x, ι i⟫ = 0` exactly at `ι (±1)`, with the knotted arc of `K₁` above it and that of `K₂` below. -/
+/-- *The great sphere splits the connected sum into its two summands*: the height
+$`\langle (K_1 \# K_2)(z), \iota(i) \rangle` has the sign of $`\operatorname{Im} z`, so the
+connected sum meets the great sphere $`\langle x, \iota(i) \rangle = 0` exactly at $`\iota (\pm1)`,
+with the knotted arc of {lean}`K₁` above it and that of {lean}`K₂` below. -/
 theorem sign_inner_connectedSum (z : Circle) :
     SignType.sign ⟪(connectedSum K₁ K₂ h₁ h₂ z : E), ι Complex.I⟫ = SignType.sign (z : ℂ).im := by
   rw [connectedSum, SmoothEmbedding.ofIsSmoothEmbedding_apply]
@@ -368,7 +387,7 @@ theorem sign_inner_connectedSum (z : Circle) :
 
 /-! ### The great circle is a unit -/
 
-/-- **The great circle is a right unit** for the connected sum. -/
+/-- *The great circle is a right unit* for the connected sum. -/
 @[simp]
 theorem connectedSum_greatCircle (h₀ : IsConnectedSumPosition ι (greatCircle ι)) :
     connectedSum K₁ (greatCircle ι) h₁ h₀ = K₁ := by
@@ -379,9 +398,9 @@ theorem connectedSum_greatCircle (h₀ : IsConnectedSumPosition ι (greatCircle 
     rw [coe_connectedSum_apply_of_im_neg _ _ hz, h₁.apply_eq hz.le,
       reflection_greatCircle_neg, coe_greatCircle_apply]
 
-/-- **The great circle is a left unit** for the connected sum, up to moving the knot by the
-half-turn `ρ` in the plane `ι ℂ` and rotating its parametrization by `-1`; as `ρ` is a rotation,
-the result is ambient isotopic to the knot. -/
+/-- *The great circle is a left unit* for the connected sum, up to moving the knot by the half-turn
+$`\rho` in the plane $`\iota \mathbb{C}` and rotating its parametrization by $`-1`; as $`\rho` is a
+rotation, the result is ambient isotopic to the knot. -/
 theorem greatCircle_connectedSum (h₀ : IsConnectedSumPosition ι (greatCircle ι)) :
     connectedSum (greatCircle ι) K₂ h₀ h₂ =
       rotate (K₂.transDiffeomorph ((LinearMap.range ι.toLinearMap)ᗮ.reflection.unitSphereDiffeomorph
@@ -395,7 +414,8 @@ theorem greatCircle_connectedSum (h₀ : IsConnectedSumPosition ι (greatCircle 
 
 /-! ### Isometries fixing the plane of the great circle, and mirroring -/
 
-/-- An isometry of `E` fixing the plane `ι ℂ` pointwise commutes with the connected sum. -/
+/-- An isometry of {lean}`E` fixing the plane $`\iota \mathbb{C}` pointwise commutes with the
+connected sum. -/
 theorem transDiffeomorph_connectedSum {e : E ≃ₗᵢ[ℝ] E} (he : ∀ w, e (ι w) = ι w) :
     (connectedSum K₁ K₂ h₁ h₂).transDiffeomorph (e.unitSphereDiffeomorph (n := n) (k := n) ∞) =
       connectedSum (K₁.transDiffeomorph (e.unitSphereDiffeomorph ∞))
@@ -416,22 +436,26 @@ theorem transDiffeomorph_connectedSum {e : E ≃ₗᵢ[ℝ] E} (he : ∀ w, e (�
 /-! ### The reverse mirror image -/
 
 variable (ι) in
-/-- The **reverse mirror image** `-K` of a knot `K`, placed in connected-sum position whenever `K`
-is (`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.reverseMirror`): `z ↦ ρ (σ (K (-z)⁻¹))`,
-where `σ` is the reflection of `E` in the great sphere `⟪x, ι i⟫ = 0`
-and `ρ` is the half-turn in the plane `ι ℂ`. The isometry `ρ ∘ σ` negates `ι 1` and fixes `ι i`
-and the orthogonal complement of `ι ℂ`, so it is the reflection in the great sphere
-`⟪x, ι 1⟫ = 0` and reverses the orientation of `E`; the reparametrization `z ↦ (-z)⁻¹` reverses the
-orientation of the circle. This is the knot whose connected sum with `K` is smoothly slice
-(`TauCeti.SmoothCircleEmbedding.isSmoothlySlice_connectedSum_reverseMirror`). -/
+/-- The *reverse mirror image* $`-K` of a knot {lean}`K`, placed in connected-sum position whenever
+{lean}`K` is ({forward}`TauCeti.SmoothCircleEmbedding.IsConnectedSumPosition.reverseMirror`):
+$`z \mapsto \rho (\sigma (K (-z)^{-1}))`, where $`\sigma` is the reflection of {lean}`E` in the
+great sphere $`\langle x, \iota(i) \rangle = 0` and $`\rho` is the half-turn in the plane
+$`\iota \mathbb{C}`. The isometry $`\rho \circ \sigma` negates {lean}`ι 1` and fixes $`\iota i` and
+the orthogonal complement of $`\iota \mathbb{C}`, so it is the reflection in the great sphere
+$`\langle x, \iota(1) \rangle = 0` and reverses the orientation of {lean}`E`; the reparametrization
+$`z \mapsto (-z)^{-1}` reverses the orientation of the circle. This is the knot whose connected sum
+with {lean}`K` is smoothly slice
+({name (scope := "TauCeti.KnotTheory.Slice.ConnectedSum")}`TauCeti.SmoothCircleEmbedding.isSmoothlySlice_connectedSum_reverseMirror`).
+-/
 def reverseMirror (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   (K.reverse.rotate (-1)).transDiffeomorph
     (((ℝ ∙ ι Complex.I)ᗮ.reflection.trans
       (LinearMap.range ι.toLinearMap)ᗮ.reflection).unitSphereDiffeomorph (n := n) (k := n) ∞)
 
-/-- The reverse mirror image sends `z` to `ρ (σ (K (-z)⁻¹))`, for `σ` the reflection in the great
-sphere `⟪x, ι i⟫ = 0` and `ρ` the half-turn in the plane `ι ℂ`. -/
+/-- The reverse mirror image sends {lean}`z` to $`\rho (\sigma (K (-z)^{-1}))`, for $`\sigma` the
+reflection in the great sphere $`\langle x, \iota(i) \rangle = 0` and $`\rho` the half-turn in the
+plane $`\iota \mathbb{C}`. -/
 @[simp]
 theorem coe_reverseMirror_apply (z : Circle) :
     (reverseMirror ι K z : E) =
@@ -465,7 +489,7 @@ theorem IsConnectedSumPosition.reverseMirror (h : IsConnectedSumPosition ι K) :
 
 variable (ι) in
 /-- The reverse mirror image is the turned-over copy of the reversed knot reflected in the great
-sphere `⟪x, ι i⟫ = 0`. -/
+sphere $`\langle x, \iota(i) \rangle = 0`. -/
 theorem reverseMirror_eq_turnOver (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     reverseMirror ι K = turnOver ι (K.reverse.transDiffeomorph
       ((ℝ ∙ ι Complex.I)ᗮ.reflection.unitSphereDiffeomorph (n := n) (k := n) ∞)) :=
@@ -481,10 +505,11 @@ attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
 variable {n : ℕ} (ι : ℂ →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1)))
 
-/-- **The reverse mirror image is concordant to the mirror image of the reverse.** For a knot `K`
-in the unit sphere of `ℝⁿ⁺¹` and any great circle `ι`, the reverse mirror image `reverseMirror ι K`
-is smoothly concordant to `K.reverse.mirror`: it is a turned-over copy of `K.reverse` moved by a
-reflection, and the mirror image does not depend on the reflection up to ambient isotopy. -/
+/-- *The reverse mirror image is concordant to the mirror image of the reverse.* For a knot
+{lean}`K` in the unit sphere of $`\mathbb{R}^{n+1}` and any great circle {lean}`ι`, the reverse
+mirror image {lean}`reverseMirror ι K` is smoothly concordant to {lean}`K.reverse.mirror`: it is a
+turned-over copy of {lean}`K.reverse` moved by a reflection, and the mirror image does not depend on
+the reflection up to ambient isotopy. -/
 theorem concordant_reverseMirror_reverse_mirror
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :
     SmoothEmbedding.Concordant (reverseMirror ι K) K.reverse.mirror := by
@@ -496,7 +521,7 @@ theorem concordant_reverseMirror_reverse_mirror
 
 end ReverseMirror
 
-/-! ### Mirroring knots in `S³` -/
+/-! ### Mirroring knots in $`S^3` -/
 
 section Mirror
 
@@ -504,14 +529,14 @@ attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
 variable {K K₁ K₂ : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)}
 
-/-- The mirror image of a knot in `S³` in connected-sum position for the unknot is again in
+/-- The mirror image of a knot in $`S^3` in connected-sum position for the unknot is again in
 connected-sum position. -/
 theorem IsConnectedSumPosition.mirror (h : IsConnectedSumPosition complexToEuclideanFour K) :
     IsConnectedSumPosition complexToEuclideanFour K.mirror := by
   rw [mirror_def]
   exact h.transDiffeomorph mirror_reflection_complexToEuclideanFour
 
-/-- **The mirror image of a connected sum** of knots in `S³` is the connected sum of the mirror
+/-- *The mirror image of a connected sum* of knots in $`S^3` is the connected sum of the mirror
 images. -/
 @[simp]
 theorem mirror_connectedSum (h₁ : IsConnectedSumPosition complexToEuclideanFour K₁)

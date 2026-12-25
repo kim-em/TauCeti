@@ -11,6 +11,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Pentagon.Pair
 import TauCeti.Algebra.BigOperators.Finset.Pairing
 import TauCeti.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Removing same-side pentagon pairs from the commutation homotopy equation
 
@@ -25,10 +27,11 @@ classification of unpaired composites is assumed.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559). The geometric input is the weighted recut matching in
-`Homotopy.TerminalPair` and `Homotopy.InitialPair.Weight`.
+{module}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.TerminalPair` and
+{module}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.InitialPair.Weight`.
 -/
 
 public section

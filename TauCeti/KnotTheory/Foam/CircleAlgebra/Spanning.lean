@@ -10,11 +10,13 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.Nonequivariant
 import TauCeti.Algebra.Module.GradedModule.Nakayama.Basic
 import TauCeti.Algebra.Module.GradedModule.Span
 
+set_option doc.verso true
+
 /-!
 # Rectangular Schur generators over the equivariant coefficient ring
 
-The Schur classes indexed by diagrams in the `a × (N-a)` rectangle generate the circle
-algebra over `R[e₁, …, e_N]`, for every commutative ring `R` and `a ≤ N`.
+The Schur classes indexed by diagrams in the $`a \times (N-a)` rectangle generate the circle
+algebra over $`R[e_1, \ldots, e_N]`, for every commutative ring $`R` and $`a \le N`.
 In particular the algebra is finite over its equivariant coefficient ring.
 
 The zero-parameter Schur basis supplies generators modulo the positive-degree parameters.
@@ -25,7 +27,7 @@ questions.
 
 The Chern presentation and rectangular Schur classes follow H. Wu, *Equivariant colored
 sl(N)-homology for links*, arXiv:1002.2662v2, §2.3. The lifting argument uses the bounded-below
-graded Nakayama theorem in `TauCeti.Algebra.Module.GradedModule.Nakayama.Basic`.
+graded Nakayama theorem in {module}`TauCeti.Algebra.Module.GradedModule.Nakayama.Basic`.
 -/
 
 public section

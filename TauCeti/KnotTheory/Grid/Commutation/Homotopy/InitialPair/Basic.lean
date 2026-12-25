@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Recut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Recutting pairs of initial-side commutation pentagons
 
@@ -18,15 +20,15 @@ first column interval, the recut is an initial-side hexagon followed by a rectan
 complementary order it is a rectangle followed by an initial-side hexagon. The two turn rows occur
 in the required order on either hexagon.
 
-If the pentagons avoid the `X`-markings in the forward and reverse diagrams, both recuts are
+If the pentagons avoid the $`X`-markings in the forward and reverse diagrams, both recuts are
 counted and have no counted hexagon-composite recut partner. These are the two initial--initial
 geometric cases in the matching between unpaired hexagon composites and pentagon pairs in the
 commutation homotopy equation. No homotopy equation or weight identity is asserted here.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 Section 3.1, Proposition 3.2 (arXiv:math/0610559).
 -/
 
@@ -209,9 +211,9 @@ private theorem initialPair_notMem_XSet_away {x y z : GridState n}
   · apply Finset.disjoint_left.mp hQ ((Q.mem_coveredSquares_iff_of_ne ha hb).mpr hp)
     simpa only [G.mem_XSet_swapColumns, Equiv.swap_apply_of_ne_of_ne ha hb] using hX
 
-/-- A point of a rectangle with columns in `[l, r)`, for `l` strictly between the two commuted
-columns and `r`, lies away from both commuted columns, so an initial-side pentagon pair covering
-it avoids the `X`-markings there. -/
+/-- A point of a rectangle with columns in $`[l, r)`, for {lean}`l` strictly between the two
+commuted columns and {lean}`r`, lies away from both commuted columns, so an initial-side pentagon
+pair covering it avoids the {name}`X`-markings there. -/
 private theorem initialPair_notMem_XSet_of_mem_cIco {x y z : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y)
     (Q : GridInitialPentagonBetween C.column C.oppositeTurnRow y z)
@@ -233,8 +235,8 @@ private theorem initialPair_notMem_XSet_of_mem_cIco {x y z : GridState n}
       (Grid.left_mem_cIco (Grid.ne_left_of_mem_cIoo hcol).symm) (heq ▸ hcolumn)
   exact G.initialPair_notMem_XSet_away C P Q hP hQ ha hb hp
 
-/-- An initial-side hexagon on column `C.column` whose squares lie in the union of the covered
-squares of an initial-side pentagon pair covers no `X`-marking. -/
+/-- An initial-side hexagon on column {lean}`C.column` whose squares lie in the union of the covered
+squares of an initial-side pentagon pair covers no {name}`X`-marking. -/
 private theorem initialPair_disjoint_initialHexagon_XSet {x y z u v : GridState n} {s s' : Fin n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y)
     (Q : GridInitialPentagonBetween C.column C.oppositeTurnRow y z)
@@ -257,7 +259,7 @@ private theorem initialPair_disjoint_initialHexagon_XSet {x y z u v : GridState 
   exact G.initialPair_notMem_XSet_away C P Q hP hQ ha hb (hcov hp) hpX
 
 /-- The initial-side pentagon recut is a counted hexagon--rectangle composite when the
-forward pentagon and the reverse pentagon avoid their respective `X`-markings. -/
+forward pentagon and the reverse pentagon avoid their respective {name}`X`-markings. -/
 theorem recutHexagonRectangle_mem_hexagonRectangleDecompositions {x y z : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y)
     (Q : GridInitialPentagonBetween C.column C.oppositeTurnRow y z)
@@ -311,7 +313,7 @@ theorem recutHexagonRectangle_mem_hexagonRectangleDecompositions {x y z : GridSt
       (hcov (Finset.mem_union_right _ hp)) hpX
 
 /-- The complementary initial-side pentagon recut is a counted rectangle--hexagon composite
-when the forward and reverse pentagons avoid their respective `X`-markings. -/
+when the forward and reverse pentagons avoid their respective {name}`X`-markings. -/
 theorem recutRectangleHexagon_mem_rectangleHexagonDecompositions {x y z : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y)
     (Q : GridInitialPentagonBetween C.column C.oppositeTurnRow y z)
@@ -484,7 +486,7 @@ theorem recutRectangleHexagon_mem_unpairedHexagonComposites {x y z : GridState n
 
 /-- Two counted initial-side pentagons for an actual commutation and its reverse admit
 an unpaired hexagon-composite recut in the strict interior-terminal-side branch.
-The reverse pentagon retains the indices of `C.reverse`. -/
+The reverse pentagon retains the indices of {lean}`C.reverse`. -/
 theorem exists_unpairedHexagonComposite_of_initialPentagonPair {x y z : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y)
     (Q : GridInitialPentagonBetween C.reverse.column C.reverse.turnRow y z)

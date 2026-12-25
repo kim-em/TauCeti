@@ -7,49 +7,53 @@ module
 
 public import TauCeti.KnotTheory.Grid.CyclicInterval.Noninterleaving
 public import TauCeti.KnotTheory.Grid.Diagram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grid diagram commutation moves
 
 This file starts the commutation-move API for grid diagrams. The total row and column swap
-operations used as underlying relabelings live in `TauCeti.KnotTheory.Grid.Diagram.Basic`, next to
-the general row and column relabeling API. Here we add the move-specific hypothesis: two rows or
-columns are commutable when their marking segments do not interleave around the torus.
+operations used as underlying relabelings live in {module}`TauCeti.KnotTheory.Grid.Diagram.Basic`,
+next to the general row and column relabeling API. Here we add the move-specific hypothesis: two
+rows or columns are commutable when their marking segments do not interleave around the torus.
 
-For columns, the vertical segment in column `c` has endpoints `G.O c` and `G.X c`, and two columns
-are non-interleaving when each pair of endpoints lies on one side of the other column's endpoint
-pair. The row version is the same definition after reading, in each row, the unique columns
-containing the `O` and `X` markings.
+For columns, the vertical segment in column $`c` has endpoints the $`O`-marking of $`G` in column
+$`c` and the $`X`-marking of $`G` in column $`c`, and two columns are non-interleaving when each
+pair of endpoints lies on one side of the other column's endpoint pair. The row version is the same
+definition after reading, in each row, the unique columns containing the $`O` and $`X` markings.
 
 The predicates are intentionally just the combinatorial hypotheses. The pentagon-counting maps and
 chain homotopies for commutation invariance are built on them elsewhere.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.columnArc`: the open cyclic interval between the two markings in a column.
-* `TauCeti.GridDiagram.rowArc`: the open cyclic interval between the two markings in a row.
-* `TauCeti.GridDiagram.ColumnsNoninterleaving`: the hypothesis for a column commutation.
-* `TauCeti.GridDiagram.RowsNoninterleaving`: the hypothesis for a row commutation.
+* {forward}`TauCeti.GridDiagram.columnArc`: the open cyclic interval between the two markings in a
+  column.
+* {forward}`TauCeti.GridDiagram.rowArc`: the open cyclic interval between the two markings in a row.
+* {forward}`TauCeti.GridDiagram.ColumnsNoninterleaving`: the hypothesis for a column commutation.
+* {forward}`TauCeti.GridDiagram.RowsNoninterleaving`: the hypothesis for a row commutation.
 
 ## Main results
 
-* `TauCeti.GridDiagram.columnsNoninterleaving_comm` and
-  `TauCeti.GridDiagram.rowsNoninterleaving_comm`: non-interleaving is symmetric in the two rows or
-  columns.
-* `TauCeti.GridDiagram.rowsNoninterleaving_transpose` and
-  `TauCeti.GridDiagram.columnsNoninterleaving_transpose`: diagonal reflection exchanges row and
-  column non-interleaving.
-* `TauCeti.GridDiagram.columnsNoninterleaving_of_X_eq_finRotate_O` and
-  `TauCeti.GridDiagram.rowsNoninterleaving_of_X_eq_finRotate_O`: a column (or row) whose two
-  markings are adjacent, with the `X`-marking cyclically after the `O`-marking, is
+* {forward}`TauCeti.GridDiagram.columnsNoninterleaving_comm` and
+  {forward}`TauCeti.GridDiagram.rowsNoninterleaving_comm`: non-interleaving is symmetric in the two
+  rows or columns.
+* {forward}`TauCeti.GridDiagram.rowsNoninterleaving_transpose` and
+  {forward}`TauCeti.GridDiagram.columnsNoninterleaving_transpose`: diagonal reflection exchanges row
+  and column non-interleaving.
+* {forward}`TauCeti.GridDiagram.columnsNoninterleaving_of_X_eq_finRotate_O` and
+  {forward}`TauCeti.GridDiagram.rowsNoninterleaving_of_X_eq_finRotate_O`: a column (or row) whose
+  two markings are adjacent, with the $`X`-marking cyclically after the $`O`-marking, is
   non-interleaving with every column (or row).
-* `TauCeti.GridDiagram.rowsNoninterleaving_of_apply`: row non-interleaving read off the columns
-  of the markings in the two rows.
+* {forward}`TauCeti.GridDiagram.rowsNoninterleaving_of_apply`: row non-interleaving read off the
+  columns of the markings in the two rows.
 
 ## References
 
 This file isolates the non-interleaving condition for row and column commutations in the grid
-homology construction of Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+homology construction of Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 @[expose] public section
@@ -60,55 +64,58 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The open vertical arc from the `O` marking to the `X` marking in a column of a grid diagram.
+/-- The open vertical arc from the {name}`O` marking to the {name}`X` marking in a column of a grid
+diagram.
 
 This is the one-dimensional cyclic interval in the row coordinate. Its opposite arc is obtained by
 swapping the two markings, not by changing the column. -/
 noncomputable def columnArc (c : Fin n) : Finset (Fin n) :=
   Grid.cIoo (G.O c) (G.X c)
 
-/-- Membership in a column arc is membership in the open cyclic interval from that column's `O`
-row to its `X` row. -/
+/-- Membership in a column arc is membership in the open cyclic interval from that column's
+{name}`O` row to its {name}`X` row. -/
 @[simp]
 theorem mem_columnArc (c r : Fin n) : r ∈ columnArc G c ↔ r ∈ Grid.cIoo (G.O c) (G.X c) :=
   Iff.rfl
 
-/-- The `O` endpoint of a column is not in its own open column arc. -/
+/-- The {name}`O` endpoint of a column is not in its own open column arc. -/
 theorem O_notMem_columnArc (c : Fin n) : G.O c ∉ columnArc G c := by
   simp [columnArc]
 
-/-- The `X` endpoint of a column is not in its own open column arc. -/
+/-- The {name}`X` endpoint of a column is not in its own open column arc. -/
 theorem X_notMem_columnArc (c : Fin n) : G.X c ∉ columnArc G c := by
   simp [columnArc]
 
-/-- The open horizontal arc from the `O` marking to the `X` marking in a row of a grid diagram.
+/-- The open horizontal arc from the {name}`O` marking to the {name}`X` marking in a row of a grid
+diagram.
 
-This is the column-coordinate version of `columnArc`: it starts at the unique column containing
-the row's `O` marking and ends at the unique column containing the row's `X` marking. -/
+This is the column-coordinate version of {name}`columnArc`: it starts at the unique column
+containing the row's {name}`O` marking and ends at the unique column containing the row's {name}`X`
+marking. -/
 noncomputable def rowArc (r : Fin n) : Finset (Fin n) :=
   Grid.cIoo (G.O.transpose r) (G.X.transpose r)
 
-/-- Membership in a row arc is membership in the open cyclic interval from that row's `O` column
-to its `X` column. -/
+/-- Membership in a row arc is membership in the open cyclic interval from that row's {name}`O`
+column to its {name}`X` column. -/
 @[simp]
 theorem mem_rowArc (r c : Fin n) :
     c ∈ rowArc G r ↔ c ∈ Grid.cIoo (G.O.transpose r) (G.X.transpose r) :=
   Iff.rfl
 
-/-- The `O` endpoint of a row is not in its own open row arc. -/
+/-- The {name}`O` endpoint of a row is not in its own open row arc. -/
 theorem OColumn_notMem_rowArc (r : Fin n) : G.O.transpose r ∉ rowArc G r := by
   simp [rowArc]
 
-/-- The `X` endpoint of a row is not in its own open row arc. -/
+/-- The {name}`X` endpoint of a row is not in its own open row arc. -/
 theorem XColumn_notMem_rowArc (r : Fin n) : G.X.transpose r ∉ rowArc G r := by
   simp [rowArc]
 
 /-- Two columns of a grid diagram have non-interleaving marking segments.
 
-The condition is phrased in both directions: the two endpoints in column `a` lie on the same side
-of the endpoint pair in column `b`, and conversely. This symmetric form is robust in degenerate
-row-sharing cases, where one endpoint of a segment may have the same row coordinate as an endpoint
-of the other segment. -/
+The condition is phrased in both directions: the two endpoints in column {lean}`a` lie on the same
+side of the endpoint pair in column {lean}`b`, and conversely. This symmetric form is robust in
+degenerate row-sharing cases, where one endpoint of a segment may have the same row coordinate as an
+endpoint of the other segment. -/
 def ColumnsNoninterleaving (a b : Fin n) : Prop :=
   Grid.Noninterleaving (G.O a) (G.X a) (G.O b) (G.X b)
 
@@ -141,8 +148,8 @@ theorem columnsNoninterleaving_self (a : Fin n) : ColumnsNoninterleaving G a a :
 theorem rowsNoninterleaving_self (a : Fin n) : RowsNoninterleaving G a a := by
   simp [RowsNoninterleaving]
 
-/-- A column whose `X`-marking lies directly above its `O`-marking is non-interleaving with
-every column. -/
+/-- A column whose {name}`X`-marking lies directly above its {name}`O`-marking is non-interleaving
+with every column. -/
 theorem columnsNoninterleaving_of_X_eq_finRotate_O {a : Fin n}
     (h : G.X a = finRotate n (G.O a)) (b : Fin n) : ColumnsNoninterleaving G a b := by
   rcases eq_or_ne b a with rfl | hba
@@ -150,8 +157,8 @@ theorem columnsNoninterleaving_of_X_eq_finRotate_O {a : Fin n}
   · exact Grid.noninterleaving_of_eq_finRotate h (fun h' ↦ hba (G.O.toPerm.injective h'))
       (fun h' ↦ hba (G.X.toPerm.injective h'))
 
-/-- A row whose `X`-marking lies directly right of its `O`-marking is non-interleaving with every
-row. -/
+/-- A row whose {name}`X`-marking lies directly right of its {name}`O`-marking is non-interleaving
+with every row. -/
 theorem rowsNoninterleaving_of_X_eq_finRotate_O {a : Fin n}
     (h : G.X.transpose a = finRotate n (G.O.transpose a)) (b : Fin n) :
     RowsNoninterleaving G a b := by
@@ -161,8 +168,8 @@ theorem rowsNoninterleaving_of_X_eq_finRotate_O {a : Fin n}
       (fun h' ↦ hba (G.O.transpose.toPerm.injective h'))
       (fun h' ↦ hba (G.X.transpose.toPerm.injective h'))
 
-/-- Two rows do not interleave when the columns of their markings, `c` and `d` for the first and
-`c'` and `d'` for the second, do not interleave. -/
+/-- Two rows do not interleave when the columns of their markings, {lean}`c` and {lean}`d` for the
+first and {lean}`c'` and {lean}`d'` for the second, do not interleave. -/
 theorem rowsNoninterleaving_of_apply {G : GridDiagram n} {a b c d c' d' : Fin n}
     (hc : G.O c = a) (hd : G.X d = a) (hc' : G.O c' = b) (hd' : G.X d' = b)
     (h : Grid.Noninterleaving c d c' d') : G.RowsNoninterleaving a b := by

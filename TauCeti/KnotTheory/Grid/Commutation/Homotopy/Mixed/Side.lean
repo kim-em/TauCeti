@@ -10,42 +10,45 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Pair
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.SameSideRecut
 import TauCeti.Algebra.BigOperators.Finset.Pairing
 import TauCeti.Algebra.CharP.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing mixed-side pentagon pairs from the commutation homotopy equation
 
-Off the diagonal, a counted pair of a forward and a reverse commutation pentagon turning on
-opposite sides of the replaced grid line has the same underlying rectangle decomposition as a
-unique unpaired hexagon composite, and the two have the same weight
-(`Homotopy.Mixed.Pair`). Since a pentagon pair is determined by its underlying rectangles, this
-matches the mixed-side pairs bijectively with their image, which therefore has the same total
-weight.
+Off the diagonal, a counted pair of a forward and a reverse commutation pentagon turning on opposite
+sides of the replaced grid line has the same underlying rectangle decomposition as a unique unpaired
+hexagon composite, and the two have the same weight
+({module}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Pair`). Since a pentagon pair is
+determined by its underlying rectangles, this matches the mixed-side pairs bijectively with their
+image, which therefore has the same total weight.
 
 That image is disjoint from the recut image of the same-side pairs removed in
-`Homotopy.SameSide`. Every rectangle of a commutation pentagon has the replaced grid line as a
-side, so this line is the unique common side of a mixed-side pair. A same-side pair shares it as
-an initial or as a terminal side of both rectangles, and the recut of such a decomposition never
-has the original common column as a common side.
+{module}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.SameSide`. Every rectangle of a commutation
+pentagon has the replaced grid line as a side, so this line is the unique common side of a
+mixed-side pair. A same-side pair shares it as an initial or as a terminal side of both rectangles,
+and the recut of such a decomposition never has the original common column as a common side.
 
-Removing both families, the homotopy equation `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ` in characteristic two
-becomes the statement that, off the diagonal, the unpaired hexagon composites lying in neither
-partner image have total weight zero. No classification of these residual composites is
-assumed here.
+Removing both families, the homotopy equation
+$`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi` in characteristic two becomes the
+statement that, off the diagonal, the unpaired hexagon composites lying in neither partner image
+have total weight zero. No classification of these residual composites is assumed here.
 
 ## Main results
 
-* `TauCeti.GridDiagram.sum_pentagonPairWeight_mixedSide_eq_sum_partners`: off the diagonal, the
-  mixed-side pentagon pairs and their hexagon-composite image have equal total weight.
-* `TauCeti.GridDiagram.disjoint_sameSidePentagonPartners_mixedSidePentagonPartners`: the two
-  partner images are disjoint.
-* `TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero`:
-  in characteristic two, the homotopy equation holds exactly when the residual unpaired
-  composites have total weight zero off the diagonal.
+* {forward}`TauCeti.GridDiagram.sum_pentagonPairWeight_mixedSide_eq_sum_partners`: off the diagonal,
+  the mixed-side pentagon pairs and their hexagon-composite image have equal total weight.
+* {forward}`TauCeti.GridDiagram.disjoint_sameSidePentagonPartners_mixedSidePentagonPartners`: the
+  two partner images are disjoint.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero`:
+  in characteristic two, the homotopy equation holds exactly when the residual unpaired composites
+  have total weight zero off the diagonal.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
 Proposition 3.2 (arXiv:math/0610559).
 -/
 
@@ -209,10 +212,10 @@ theorem sum_sdiff_sameSide_eq_sum_sdiff_sameSide_iff_sum_residual_eq_zero
   exact add_eq_right
 
 open scoped Classical in
-/-- In characteristic two, the commutation homotopy equation `∂ ∘ H + H ∘ ∂ = 1 + Ψ ∘ Φ` holds
-on every chain exactly when, off the diagonal, the unpaired hexagon composites lying neither in
-the recut image of the same-side pentagon pairs nor in the image of the mixed-side pentagon pairs
-have total weight zero. -/
+/-- In characteristic two, the commutation homotopy equation
+$`\partial \circ H + H \circ \partial = 1 + \Psi \circ \Phi` holds on every chain exactly when, off
+the diagonal, the unpaired hexagon composites lying neither in the recut image of the same-side
+pentagon pairs nor in the image of the mixed-side pentagon pairs have total weight zero. -/
 theorem unblockedDifferential_commutationHomotopy_add_eq_iff_sum_residual_eq_zero
     (R : Type*) [CommSemiring R] [CharP R 2] :
     (∀ c : GridChainMinus R n,

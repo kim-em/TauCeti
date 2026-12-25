@@ -8,13 +8,15 @@ module
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 public import TauCeti.KnotTheory.Grid.Chain.Complex
 
+set_option doc.verso true
+
 /-!
 # The bigraded simply blocked grid complex
 
-Setting one variable `V_i` to zero preserves the bigrading of the unblocked grid complex.
-The surviving monomial `V^e x` has bidegree `(M_O(x) - 2 |e|, A(x) - |e|)`.
+Setting one variable $`V_i` to zero preserves the bigrading of the unblocked grid complex.
+The surviving monomial $`V^e x` has bidegree $`(M_O(x) - 2 |e|, A(x) - |e|)`.
 The homogeneous pieces are submodules over the ground ring, since the remaining variables
-have degree `(-2, -1)`. The differential has degree `(-1, 0)`, giving a Maslov-indexed
+have degree $`(-2, -1)`. The differential has degree $`(-1, 0)`, giving a Maslov-indexed
 chain complex for each Alexander degree.
 
 As for the unblocked grading, an odd number of components makes the Alexander grading
@@ -28,7 +30,7 @@ each piece, allowing the unblocked grading-change theorem to descend directly.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 4.6,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 4.6,
 particularly Definition 4.6.12.
 -/
 
@@ -40,9 +42,9 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- The homogeneous piece of the specialization `V_i = 0` in bidegree `g`, over the
+/-- The homogeneous piece of the specialization $`V_i = 0` in bidegree {lean}`g`, over the
 ground semiring. A chain belongs to this piece exactly when including its surviving
-variables in the full polynomial ring gives an unblocked chain of bidegree `g`. -/
+variables in the full polynomial ring gives an unblocked chain of bidegree {lean}`g`. -/
 noncomputable def bigradedChainHatPiece (R : Type*) [CommSemiring R] (i : Fin n)
     (g : ℤ × ℤ) : Submodule R (GridChainHat R n i) :=
   (G.bigradedChainMinusPiece R g).comap (simplyBlockedLift R i)
@@ -77,7 +79,7 @@ theorem mem_bigradedChainHatPiece {R : Type*} [CommSemiring R] {i : Fin n}
       Prod.fst_sub, Prod.snd_sub, bidegree_fst, bidegree_snd, Finsupp.degree_mapDomain]
       using h x e he
 
-/-- Specialization at `V_i = 0` preserves bidegrees. -/
+/-- Specialization at $`V_i = 0` preserves bidegrees. -/
 theorem simplyBlockedSpecialization_mem_bigradedChainHatPiece {R : Type*} [CommSemiring R]
     (i : Fin n) {g : ℤ × ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.bigradedChainMinusPiece R g) :
@@ -100,7 +102,7 @@ theorem mem_bigradedChainHatPiece_iff_exists {R : Type*} [CommSemiring R]
   · rintro ⟨b, hb, rfl⟩
     exact G.simplyBlockedSpecialization_mem_bigradedChainHatPiece i hb
 
-/-- Coefficient specialization at `V_i = 0` between homogeneous chain modules. -/
+/-- Coefficient specialization at $`V_i = 0` between homogeneous chain modules. -/
 noncomputable def gradedSimplyBlockedSpecialization (R : Type*) [CommSemiring R]
     (i : Fin n) (g : ℤ × ℤ) :
     G.bigradedChainMinusPiece R g →ₗ[R] G.bigradedChainHatPiece R i g where
@@ -156,7 +158,7 @@ theorem simplyBlockedDifferential_mem_bigradedChainHatPiece {R : Type*} [CommSem
   exact G.simplyBlockedSpecialization_mem_bigradedChainHatPiece i
     (G.unblockedDifferential_mem_bigradedChainMinusPiece hb)
 
-/-- Multiplication by a surviving variable lowers bidegree by `(2, 1)`. -/
+/-- Multiplication by a surviving variable lowers bidegree by $`(2, 1)`. -/
 theorem X_smul_mem_bigradedChainHatPiece {R : Type*} [CommSemiring R]
     {i : Fin n} (j : {c : Fin n // c ≠ i}) {g : ℤ × ℤ} {c : GridChainHat R n i}
     (hc : c ∈ G.bigradedChainHatPiece R i g) :
@@ -238,7 +240,7 @@ theorem gradedSimplyBlockedDifferential_comp_eq_zero (i : Fin n) (a m : ℤ) :
     coe_gradedSimplyBlockedDifferential, ZeroMemClass.coe_zero]
   exact LinearMap.congr_fun (G.val.simplyBlockedDifferential_comp_self_eq_zero R i) c
 
-/-- The Maslov-graded specialization `V_i = 0` in Alexander degree `a`.
+/-- The Maslov-graded specialization $`V_i = 0` in Alexander degree {lean}`a`.
 For a knot grid this is the graded simply blocked complex. -/
 noncomputable def gradedSimplyBlockedComplex (i : Fin n) (a : ℤ) :
     ChainComplex (ModuleCat R) ℤ :=
@@ -265,8 +267,9 @@ theorem gradedSimplyBlockedComplex_d (i : Fin n) (a m : ℤ) :
   ext c
   rfl
 
-/-- Moving grid states along a bidegree-preserving surjection `φ` and renaming the surviving
-polynomial variables along `κ` identifies homogeneous pieces of the specialized chain modules. -/
+/-- Moving grid states along a bidegree-preserving surjection {lean}`φ` and renaming the surviving
+polynomial variables along {lean}`κ` identifies homogeneous pieces of the specialized chain modules.
+-/
 theorem mem_bigradedChainHatPiece_iff_of_rename {n m : ℕ}
     {G : OddComponentGridDiagram n} {G' : OddComponentGridDiagram m}
     {R : Type*} [CommSemiring R] {κ : Fin n ≃ Fin m} {i : Fin n}

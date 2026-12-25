@@ -8,31 +8,36 @@ module
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
 public import TauCeti.KnotTheory.Grid.Unblocked
 public import TauCeti.KnotTheory.Grid.Unknot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangles in the standard unknot grid
 
 This file characterizes when a rectangle in a standard unknot grid avoids all markings. Since the
-`O` markings lie on the diagonal and the `X` markings one row above it, the condition can be read
+$`O` markings lie on the diagonal and the $`X` markings one row above it, the condition can be read
 off column by column. It also records the cyclic-shift parity criterion for rectangles into the
-`X`-marking state of the standard unknot grids (`even_card_unblockedRectangles_unknot_X` and its
-`2 × 2` case `even_card_unblockedRectangles_twoByTwo_X`).
+$`X`-marking state of the standard unknot grids
+({forward (full := TauCeti.GridDiagram.even_card_unblockedRectangles_unknot_X)}`even_card_unblockedRectangles_unknot_X`
+and its $`2 \times 2` case
+{forward (full := TauCeti.GridDiagram.even_card_unblockedRectangles_twoByTwo_X)}`even_card_unblockedRectangles_twoByTwo_X`).
 
 In grid number three the characterization leaves no freedom at all: both the column arc and the
 row arc must be single, the row arc must be the one row the column arc does not forbid, and the
-avoidance conditions force the source state to equal the *subdiagonal* state
-`GridState.subdiagonal 3`.
+avoidance conditions force the source state to equal the _subdiagonal_ state
+{forward_lean (ns := TauCeti.GridDiagram)}`GridState.subdiagonal 3`.
 
 ## Main results
 
-* `TauCeti.GridRectangle.avoidsMarkings_unknot_iff`: marking avoidance in the standard unknot
-  grid of any size.
-* `TauCeti.GridRectangleBetween.avoidsMarkings_unknot_one_iff`: in grid number three a rectangle
-  avoids the markings exactly when it leaves the subdiagonal state through two cyclically
+* {forward}`TauCeti.GridRectangle.avoidsMarkings_unknot_iff`: marking avoidance in the standard
+  unknot grid of any size.
+* {forward}`TauCeti.GridRectangleBetween.avoidsMarkings_unknot_one_iff`: in grid number three a
+  rectangle avoids the markings exactly when it leaves the subdiagonal state through two cyclically
   consecutive columns.
-* `TauCeti.GridDiagram.even_card_unblockedRectangles_unknot_X` and
-  `TauCeti.GridDiagram.even_card_unblockedRectangles_twoByTwo_X`: every grid state has an even
-  number of counted rectangles into the `X`-marking state of the standard unknot diagrams.
+* {forward}`TauCeti.GridDiagram.even_card_unblockedRectangles_unknot_X` and
+  {forward}`TauCeti.GridDiagram.even_card_unblockedRectangles_twoByTwo_X`: every grid state has an
+  even number of counted rectangles into the $`X`-marking state of the standard unknot diagrams.
 
 ## References
 
@@ -75,19 +80,19 @@ theorem avoidsMarkings_unknot_iff (R : GridRectangleBetween x y) :
 
 end GridRectangleBetween
 
-/-! ### Rectangles into the `X`-marking state -/
+/-! ### Rectangles into the $`X`-marking state -/
 
 namespace GridDiagram
 
-/-- Every grid state of the standard unknot diagram of size `n + 2` has an even number, zero or
-two, of rectangles into the `X`-marking state counted by the unblocked differential. -/
+/-- Every grid state of the standard unknot diagram of size $`n + 2` has an even number, zero or
+two, of rectangles into the {name}`X`-marking state counted by the unblocked differential. -/
 theorem even_card_unblockedRectangles_unknot_X (n : ℕ) (y : GridState (n + 2)) :
     Even ((unknot n).unblockedRectangles y (unknot n).X).card :=
   (unknot n).even_card_unblockedRectangles_X_of_X_toPerm_eq_finRotate_pow y (k := 1)
     (by rw [unknot_X_toPerm, pow_one])
 
-/-- Every grid state of the standard `2 × 2` unknot diagram has an even number, zero or two, of
-rectangles into the `X`-marking state counted by the unblocked differential. -/
+/-- Every grid state of the standard $`2 \times 2` unknot diagram has an even number, zero or two,
+of rectangles into the {name}`X`-marking state counted by the unblocked differential. -/
 theorem even_card_unblockedRectangles_twoByTwo_X (y : GridState 2) :
     Even (twoByTwo.unblockedRectangles y twoByTwo.X).card := by
   rw [← unknot_zero]
@@ -97,17 +102,17 @@ end GridDiagram
 
 /-! ### Grid number three -/
 
-/-- In three columns a half-open arc of columns `[l, r)` and the arc of rows the unknot markings
-force it to avoid leave room for a nonempty row arc `[b, t)` only when `r = l + 1` and the row
-arc is the single row `l + 2`. -/
+/-- In three columns a half-open arc of columns $`[l, r)` and the arc of rows the unknot markings
+force it to avoid leave room for a nonempty row arc $`[b, t)` only when $`r = l + 1` and the row
+arc is the single row $`l + 2`. -/
 private theorem unknot_one_sides : ∀ l r b t : Fin 3, l ≠ r → b ≠ t →
     (∀ c : Fin 3, c ∈ Grid.cIco l r → c ∉ Grid.cIco b t ∧ c + 1 ∉ Grid.cIco b t) →
     r = l + 1 ∧ b = l + 2 ∧ t = l := by
   simp only [Grid.mem_cIco]
   decide
 
-/-- In three columns the single row below the diagonal of the column `l` is disjoint from the two
-rows that the column `l` forces a rectangle to avoid. -/
+/-- In three columns the single row below the diagonal of the column {lean}`l` is disjoint from the
+two rows that the column {lean}`l` forces a rectangle to avoid. -/
 private theorem unknot_one_avoids : ∀ l c : Fin 3, c ∈ Grid.cIco l (l + 1) →
     c ∉ Grid.cIco (l - 1) (l + 1 - 1) ∧ c + 1 ∉ Grid.cIco (l - 1) (l + 1 - 1) := by
   simp only [Grid.mem_cIco]
@@ -123,7 +128,7 @@ namespace GridRectangleBetween
 
 variable {x y : GridState 3}
 
-/-- A rectangle of the `3 × 3` unknot grid avoids the markings exactly when it leaves the
+/-- A rectangle of the $`3 \times 3` unknot grid avoids the markings exactly when it leaves the
 subdiagonal state and its two side columns are cyclically consecutive. -/
 theorem avoidsMarkings_unknot_one_iff (R : GridRectangleBetween x y) :
     R.AvoidsMarkings (GridDiagram.unknot 1) ↔

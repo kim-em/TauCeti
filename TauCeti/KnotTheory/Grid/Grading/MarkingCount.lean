@@ -11,73 +11,85 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 public import TauCeti.KnotTheory.Grid.Grading.Change
 public import TauCeti.KnotTheory.Grid.Rectangle.Squares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading changes across a rectangle are marking counts
 
-`Grading/Change.lean` localizes the grading changes across a rectangle move to the four corners
-of the rectangle: each change is an alternating combination of the pairings of the two source
-corners and the two target corners against the marking sets, plus, for the Maslov gradings, the
-pairings of those corners against each other and against the squares the two states share. This
-file evaluates all of those combinations and so puts the grading changes in the closed form the
-rest of the theory uses,
+{module}`TauCeti.KnotTheory.Grid.Grading.Change` localizes the grading changes across a rectangle
+move to the four corners of the rectangle: each change is an alternating combination of the pairings
+of the two source corners and the two target corners against the marking sets, plus, for the Maslov
+gradings, the pairings of those corners against each other and against the squares the two states
+share. This file evaluates all of those combinations and so puts the grading changes in the closed
+form the rest of the theory uses,
 
-`A(x) - A(y) = #(𝕏 ∩ r) - #(𝕆 ∩ r)` for every rectangle, and
-`M_O(x) - M_O(y) = 2 #(x ∩ r) - 1 - 2 #(𝕆 ∩ r)` for every rectangle. For an empty
-rectangle the latter specializes to `M_O(x) - M_O(y) = 1 - 2 #(𝕆 ∩ r)`,
+$`A(x) - A(y) = \#(\mathbb{X} \cap r) - \#(\mathbb{O} \cap r)` for every rectangle, and
+$`M_O(x) - M_O(y) = 2 \#(x \cap r) - 1 - 2 \#(\mathbb{O} \cap r)` for every rectangle. For an empty
+rectangle the latter specializes to $`M_O(x) - M_O(y) = 1 - 2 \#(\mathbb{O} \cap r)`,
 
-where `r` is the set of squares the rectangle covers (`GridRectangle.coveredSquares`).
+where $`r` is the set of squares the rectangle covers
+({name (full := TauCeti.GridRectangle.coveredSquares)}`GridRectangle.coveredSquares`).
 
-The evaluation is pointwise in the marking. Writing `u`, `v`, `s`, `t` for the indicators of the
-four comparisons `left ≤ c`, `right ≤ c`, `bottom ≤ r`, `top ≤ r` of a marked square `(c, r)`,
-the four corner terms contribute `2 (u - v) (s - t)` to twice the alternating combination, an
-identity of polynomials in four variables. The factor `u - v` is the indicator of the covered
-columns when the rectangle does not wrap around the torus horizontally, and that indicator minus
-one when it does; likewise for `s - t` and the covered rows. Summing over a marking set therefore
-produces the count of markings inside the rectangle, corrected by terms proportional to the
-number of covered columns, the number of covered rows and the grid size. Those corrections are
-the same for `𝕆` and for `𝕏`, because each marking set meets every column and every row exactly
-once, so they cancel in the Alexander grading and the wrapping of the rectangle leaves no trace.
+The evaluation is pointwise in the marking. Writing $`u`, $`v`, $`s`, $`t` for the indicators of the
+four comparisons {forward_lean (ns := TauCeti.GridRectangle)}`left ≤ c`,
+{forward_lean (ns := TauCeti.GridRectangle)}`right ≤ c`,
+{forward_lean (ns := TauCeti.GridRectangle)}`bottom ≤ r`,
+{forward_lean (ns := TauCeti.GridRectangle)}`top ≤ r` of a marked square $`(c, r)`, the four corner
+terms contribute $`2 (u - v) (s - t)` to twice the alternating combination, an identity of
+polynomials in four variables. The factor $`u - v` is the indicator of the covered columns when the
+rectangle does not wrap around the torus horizontally, and that indicator minus one when it does;
+likewise for $`s - t` and the covered rows. Summing over a marking set therefore produces the count
+of markings inside the rectangle, corrected by terms proportional to the number of covered columns,
+the number of covered rows and the grid size. Those corrections are the same for $`\mathbb{O}` and
+for $`\mathbb{X}`, because each marking set meets every column and every row exactly once, so they
+cancel in the Alexander grading and the wrapping of the rectangle leaves no trace.
 
-The same evaluation, applied to the two `J`-terms that the Maslov grading change carries in
-addition, gives the general Maslov formula above. For an **empty** rectangle, the rectangle covers
+The same evaluation, applied to the two $`J`-terms that the Maslov grading change carries in
+addition, gives the general Maslov formula above. For an *empty* rectangle, the rectangle covers
 only one occupied square of its source state, its own lower-left corner, yielding the familiar
-constant `1`. Here the wrapping corrections do not cancel between two marking sets; instead they
+constant $`1`. Here the wrapping corrections do not cancel between two marking sets; instead they
 cancel against the corner pairings and the shared squares.
 
-Together the two formulas give bidegree `(-1, 0)` when an empty rectangle's
-`GridRectangle.coveredSquares` are disjoint from the markings, which is the marking-avoidance
-predicate `GridRectangle.AvoidsMarkings` of the grid differential. Two further consequences are
-recorded: the Alexander grading changes by an integer across any rectangle move, even though the
-grading itself is a priori only rational, and a square-disjoint rectangle preserves it outright.
+Together the two formulas give bidegree $`(-1, 0)` when an empty rectangle's
+{name (full := TauCeti.GridRectangle.coveredSquares)}`GridRectangle.coveredSquares` are disjoint
+from the markings, which is the marking-avoidance predicate
+{name (full := TauCeti.GridRectangle.AvoidsMarkings)}`GridRectangle.AvoidsMarkings` of the grid
+differential. Two further consequences are recorded: the Alexander grading changes by an integer
+across any rectangle move, even though the grading itself is a priori only rational, and a
+square-disjoint rectangle preserves it outright.
 
 ## Main results
 
-* `TauCeti.GridDiagram.alexander_sub_alexander_eq_card_sub_card`: the Alexander grading change
-  across a rectangle move is the number of `X`-markings in the squares the rectangle covers minus
-  the number of `O`-markings there.
-* `TauCeti.GridDiagram.maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card`,
-  `TauCeti.GridDiagram.maslovX_sub_maslovX_eq_two_mul_card_sub_one_sub_two_mul_card`: the Maslov
-  grading changes across any rectangle move in terms of the covered source-state squares and
+* {forward}`TauCeti.GridDiagram.alexander_sub_alexander_eq_card_sub_card`: the Alexander grading
+  change across a rectangle move is the number of $`X`-markings in the squares the rectangle covers
+  minus the number of $`O`-markings there.
+* {forward}`TauCeti.GridDiagram.maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card`,
+  {forward}`TauCeti.GridDiagram.maslovX_sub_maslovX_eq_two_mul_card_sub_one_sub_two_mul_card`: the
+  Maslov grading changes across any rectangle move in terms of the covered source-state squares and
   corresponding marking count.
-* `TauCeti.GridDiagram.maslovO_sub_maslovO_eq_one_sub_two_mul_card`,
-  `TauCeti.GridDiagram.maslovX_sub_maslovX_eq_one_sub_two_mul_card`: the Maslov grading changes
-  across an *empty* rectangle move are one minus twice the corresponding marking count.
-* `TauCeti.GridDiagram.alexander_eq_alexander_of_disjoint_coveredSquares`,
-  `TauCeti.GridDiagram.maslovO_sub_maslovO_eq_one_of_disjoint_coveredSquares`,
-  `TauCeti.GridDiagram.maslovX_sub_maslovX_eq_one_of_disjoint_coveredSquares`: a square-disjoint
-  empty rectangle move preserves the Alexander grading and drops either Maslov grading by one.
-* `TauCeti.GridDiagram.exists_int_alexander_sub_alexander`: the Alexander gradings of two grid
-  states joined by a rectangle differ by an integer.
-* `TauCeti.GridRectangleBetween.JWeight_sub_JWeight_eq_sum`: the pairing `GridState.JWeight`
-  against an integer weight on the squares whose rows and columns sum to zero changes across a
-  rectangle by the total weight of the covered squares.
+* {forward}`TauCeti.GridDiagram.maslovO_sub_maslovO_eq_one_sub_two_mul_card`,
+  {forward}`TauCeti.GridDiagram.maslovX_sub_maslovX_eq_one_sub_two_mul_card`: the Maslov grading
+  changes across an _empty_ rectangle move are one minus twice the corresponding marking count.
+* {forward}`TauCeti.GridDiagram.alexander_eq_alexander_of_disjoint_coveredSquares`,
+  {forward}`TauCeti.GridDiagram.maslovO_sub_maslovO_eq_one_of_disjoint_coveredSquares`,
+  {forward}`TauCeti.GridDiagram.maslovX_sub_maslovX_eq_one_of_disjoint_coveredSquares`: a
+  square-disjoint empty rectangle move preserves the Alexander grading and drops either Maslov
+  grading by one.
+* {forward}`TauCeti.GridDiagram.exists_int_alexander_sub_alexander`: the Alexander gradings of two
+  grid states joined by a rectangle differ by an integer.
+* {forward}`TauCeti.GridRectangleBetween.JWeight_sub_JWeight_eq_sum`: the pairing
+  {forward (full := TauCeti.GridState.JWeight)}`GridState.JWeight` against an integer weight on the
+  squares whose rows and columns sum to zero changes across a rectangle by the total weight of the
+  covered squares.
 
 ## References
 
-The formulas are Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.3, where
-the grading changes across a rectangle `r` from `x` to `y` are `A(x) - A(y) = #(r ∩ 𝕏) - #(r ∩ 𝕆)`
-and, for an empty rectangle, `M_O(x) - M_O(y) = 1 - 2 #(r ∩ 𝕆)`.
+The formulas are Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.3, where
+the grading changes across a rectangle $`r` from $`x` to $`y` are
+$`A(x) - A(y) = \#(r \cap \mathbb{X}) - \#(r \cap \mathbb{O})` and, for an empty rectangle,
+$`M_O(x) - M_O(y) = 1 - 2 \#(r \cap \mathbb{O})`.
 -/
 
 public section
@@ -106,11 +118,11 @@ private theorem two_mul_JCenter_singleton_left_eq_sum (p : Fin n × Fin n)
   simp only [hle, hsw]
   by_cases h1 : p.1 ≤ q.1 <;> by_cases h2 : p.2 ≤ q.2 <;> simp [h1, h2]
 
-/-- The alternating combination of the pairings of the four corners of a rectangle against a set
-of marked squares, as a single sum over the marked squares. The two source corners
-`(left, bottom)`, `(right, top)` enter with a plus sign and the two target corners
-`(left, top)`, `(right, bottom)` with a minus sign, and the summand factors as a product of a
-column difference and a row difference. -/
+/-- The alternating combination of the pairings of the four corners of a rectangle against a set of
+marked squares, as a single sum over the marked squares. The two source corners
+{lean}`(left, bottom)`, {lean}`(right, top)` enter with a plus sign and the two target corners
+{lean}`(left, top)`, {lean}`(right, bottom)` with a minus sign, and the summand factors as a product
+of a column difference and a row difference. -/
 private theorem JCenter_corner_alternating (left right bottom top : Fin n)
     (P : Finset (Fin n × Fin n)) :
     JCenter {(left, bottom)} P + JCenter {(right, top)} P -
@@ -125,7 +137,7 @@ private theorem JCenter_corner_alternating (left right bottom top : Fin n)
     ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun q _ => by ring
 
-/-- Away from the row and column through `p`, the strict grid-point pairing agrees with the
+/-- Away from the row and column through {lean}`p`, the strict grid-point pairing agrees with the
 center-shifted marking pairing. -/
 private theorem J_singleton_left_eq_JCenter (p : Fin n × Fin n)
     (S : Finset (Fin n × Fin n))
@@ -147,10 +159,10 @@ private theorem J_singleton_left_eq_JCenter (p : Fin n × Fin n)
       · exact Or.inr hqp
   rw [J_singleton_left, JCenter_singleton_left, hfilter]
 
-/-- The alternating combination of the `J`-pairings of the four corners of a rectangle against a
-set of grid points that avoids all four sides of the rectangle. Off the four sides every strict
-comparison against a side agrees with the corresponding weak one, so the sum takes the same shape
-as for the pairing against markings. -/
+/-- The alternating combination of the {name}`J`-pairings of the four corners of a rectangle against
+a set of grid points that avoids all four sides of the rectangle. Off the four sides every strict
+comparison against a side agrees with the corresponding weak one, so the sum takes the same shape as
+for the pairing against markings. -/
 private theorem J_corner_alternating (left right bottom top : Fin n)
     (S : Finset (Fin n × Fin n))
     (hS : ∀ q ∈ S, q.1 ≠ left ∧ q.1 ≠ right ∧ q.2 ≠ bottom ∧ q.2 ≠ top) :
@@ -257,7 +269,7 @@ private theorem sum_pointSet_side_product (R : GridRectangle n) (w : GridState n
 
 /-- The four-corner alternating pairing of a toroidal rectangle against the occupied squares of a
 grid state counts the occupied squares the rectangle covers, up to the wrapping correction of
-`GridRectangle.sum_pointSet_side_product`. -/
+{name}`GridRectangle.sum_pointSet_side_product`. -/
 private theorem JCenter_corner_alternating_pointSet (R : GridRectangle n) (w : GridState n) :
     GridPoint.JCenter {(R.left, R.bottom)} w.pointSet +
           GridPoint.JCenter {(R.right, R.top)} w.pointSet -
@@ -316,7 +328,7 @@ private theorem pointSet_inter_coveredSquares (hR : R.IsEmpty) :
     Finset.disjoint_iff_inter_eq_empty.mp hR.symm]
   simp
 
-/-- The `J`-pairing of the two source corners of a rectangle against each other, minus that of
+/-- The $`J`-pairing of the two source corners of a rectangle against each other, minus that of
 the two target corners: it records only how the rectangle wraps around the torus. -/
 private theorem J_corner_corner :
     GridPoint.J {(R.left, R.bottom)} {(R.right, R.top)} -
@@ -328,7 +340,7 @@ private theorem J_corner_corner :
   simp only [GridPoint.J_singleton_singleton, GridPoint.isSouthWest_iff]
   split_ifs <;> first | (exfalso; omega) | (push_cast; ring)
 
-/-- The alternating combination of the `J`-pairings of the four rectangle corners against the
+/-- The alternating combination of the $`J`-pairings of the four rectangle corners against the
 squares its source and target states share, expressed using the source-state squares covered by
 the rectangle. -/
 private theorem J_corner_alternating_inter :
@@ -388,12 +400,12 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) {x y : GridState n}
 
-/-- The Alexander grading change across a rectangle move is the number of `X`-markings in the
-squares the rectangle covers minus the number of `O`-markings there.
+/-- The Alexander grading change across a rectangle move is the number of {name}`X`-markings in the
+squares the rectangle covers minus the number of {name}`O`-markings there.
 
-This is the closed form of `GridDiagram.alexander_change_rectangle`: the corner pairings evaluate
-to marking counts, and the corrections recording how the rectangle wraps around the torus are the
-same for the two marking sets, so they cancel. -/
+This is the closed form of {name}`GridDiagram.alexander_change_rectangle`: the corner pairings
+evaluate to marking counts, and the corrections recording how the rectangle wraps around the torus
+are the same for the two marking sets, so they cancel. -/
 theorem alexander_sub_alexander_eq_card_sub_card (R : GridRectangleBetween x y) :
     G.alexander x - G.alexander y =
       ((G.XSet ∩ R.toGridRectangle.coveredSquares).card : ℚ) -
@@ -405,8 +417,8 @@ theorem alexander_sub_alexander_eq_card_sub_card (R : GridRectangleBetween x y) 
   rw [G.alexander_change_rectangle R, XSet_def, OSet_def, hX, hO]
   ring
 
-/-- The `O`-Maslov grading change across any rectangle move is twice the number of covered
-source-state squares, minus one, minus twice the number of covered `O`-markings. -/
+/-- The {name}`O`-Maslov grading change across any rectangle move is twice the number of covered
+source-state squares, minus one, minus twice the number of covered {name}`O`-markings. -/
 theorem maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card
     (R : GridRectangleBetween x y) :
     G.maslovO x - G.maslovO y =
@@ -415,8 +427,8 @@ theorem maslovO_sub_maslovO_eq_two_mul_card_sub_one_sub_two_mul_card
   rw [G.maslovO_change_rectangle R, OSet_def]
   exact R.maslov_change_eq G.O
 
-/-- The `X`-Maslov grading change across any rectangle move is twice the number of covered
-source-state squares, minus one, minus twice the number of covered `X`-markings. -/
+/-- The {name}`X`-Maslov grading change across any rectangle move is twice the number of covered
+source-state squares, minus one, minus twice the number of covered {name}`X`-markings. -/
 theorem maslovX_sub_maslovX_eq_two_mul_card_sub_one_sub_two_mul_card
     (R : GridRectangleBetween x y) :
     G.maslovX x - G.maslovX y =
@@ -425,8 +437,8 @@ theorem maslovX_sub_maslovX_eq_two_mul_card_sub_one_sub_two_mul_card
   rw [G.maslovX_change_rectangle R, XSet_def]
   exact R.maslov_change_eq G.X
 
-/-- The `O`-Maslov grading change across an *empty* rectangle move is one minus twice the number
-of `O`-markings in the squares the rectangle covers.
+/-- The {name}`O`-Maslov grading change across an _empty_ rectangle move is one minus twice the
+number of {name}`O`-markings in the squares the rectangle covers.
 
 Unlike the Alexander formula, this one needs the rectangle to be empty: the source state's
 occupied squares inside the rectangle would otherwise contribute. -/
@@ -438,8 +450,8 @@ theorem maslovO_sub_maslovO_eq_one_sub_two_mul_card (R : GridRectangleBetween x 
     R.pointSet_inter_coveredSquares hR, Finset.card_singleton, Nat.cast_one]
   ring
 
-/-- The `X`-Maslov grading change across an empty rectangle move is one minus twice the number of
-`X`-markings in the squares the rectangle covers. -/
+/-- The {name}`X`-Maslov grading change across an empty rectangle move is one minus twice the number
+of {name}`X`-markings in the squares the rectangle covers. -/
 theorem maslovX_sub_maslovX_eq_one_sub_two_mul_card (R : GridRectangleBetween x y)
     (hR : R.IsEmpty) :
     G.maslovX x - G.maslovX y =
@@ -448,11 +460,11 @@ theorem maslovX_sub_maslovX_eq_one_sub_two_mul_card (R : GridRectangleBetween x 
     R.pointSet_inter_coveredSquares hR, Finset.card_singleton, Nat.cast_one]
   ring
 
-/-- An empty rectangle move whose squares carry no `O`-marking drops the `O`-Maslov grading by
-exactly one. A rectangle satisfying `GridRectangle.AvoidsMarkings` meets the hypothesis
-(`GridRectangle.disjoint_coveredSquares_OSet_of_avoidsMarkings`). Together with
-`GridDiagram.alexander_eq_alexander_of_disjoint_coveredSquares`, this gives the Maslov part of
-bidegree `(-1, 0)`. -/
+/-- An empty rectangle move whose squares carry no {name}`O`-marking drops the {name}`O`-Maslov
+grading by exactly one. A rectangle satisfying {name}`GridRectangle.AvoidsMarkings` meets the
+hypothesis ({name}`GridRectangle.disjoint_coveredSquares_OSet_of_avoidsMarkings`). Together with
+{forward}`GridDiagram.alexander_eq_alexander_of_disjoint_coveredSquares`, this gives the Maslov part
+of bidegree $`(-1, 0)`. -/
 theorem maslovO_sub_maslovO_eq_one_of_disjoint_coveredSquares (R : GridRectangleBetween x y)
     (hR : R.IsEmpty) (h : Disjoint R.toGridRectangle.coveredSquares G.OSet) :
     G.maslovO x - G.maslovO y = 1 := by
@@ -461,9 +473,9 @@ theorem maslovO_sub_maslovO_eq_one_of_disjoint_coveredSquares (R : GridRectangle
   rw [G.maslovO_sub_maslovO_eq_one_sub_two_mul_card R hR, hO]
   norm_num
 
-/-- An empty rectangle move whose covered squares carry no `X`-marking drops the `X`-Maslov
-grading by exactly one. A rectangle satisfying `GridRectangle.AvoidsMarkings` meets the hypothesis
-(`GridRectangle.disjoint_coveredSquares_XSet_of_avoidsMarkings`). -/
+/-- An empty rectangle move whose covered squares carry no {name}`X`-marking drops the
+{name}`X`-Maslov grading by exactly one. A rectangle satisfying {name}`GridRectangle.AvoidsMarkings`
+meets the hypothesis ({name}`GridRectangle.disjoint_coveredSquares_XSet_of_avoidsMarkings`). -/
 theorem maslovX_sub_maslovX_eq_one_of_disjoint_coveredSquares (R : GridRectangleBetween x y)
     (hR : R.IsEmpty) (h : Disjoint R.toGridRectangle.coveredSquares G.XSet) :
     G.maslovX x - G.maslovX y = 1 := by
@@ -473,7 +485,7 @@ theorem maslovX_sub_maslovX_eq_one_of_disjoint_coveredSquares (R : GridRectangle
   norm_num
 
 /-- A rectangle move whose covered squares carry no marking preserves the Alexander grading.
-The hypothesis is `GridRectangle.AvoidsMarkings` for the underlying toroidal rectangle. -/
+The hypothesis is {name}`GridRectangle.AvoidsMarkings` for the underlying toroidal rectangle. -/
 theorem alexander_eq_alexander_of_disjoint_coveredSquares (R : GridRectangleBetween x y)
     (h : Disjoint R.toGridRectangle.coveredSquares (G.OSet ∪ G.XSet)) :
     G.alexander x = G.alexander y := by
@@ -504,9 +516,10 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The pairing of a grid state against an integer weight `w` on the squares of the grid: the sum,
-over the squares `q`, of `w q` times the pairing `GridPoint.JCenter` of the state with the single
-square `q`. It extends the pairing against a set of marked squares to integer weights. -/
+/-- The pairing of a grid state against an integer weight {lean}`w` on the squares of the grid: the
+sum, over the squares $`q`, of $`w(q)` times the pairing {name}`GridPoint.JCenter` of the state with
+the single square $`q`. It extends the pairing against a set of marked squares to integer weights.
+-/
 noncomputable def JWeight (w : Fin n × Fin n → ℤ) (x : GridState n) : ℚ :=
   ∑ q, (w q : ℚ) * GridPoint.JCenter x.pointSet {q}
 
@@ -521,7 +534,7 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n}
 
-/-- **The pairing against a balanced weight changes by the covered weight.** If an integer weight
+/-- *The pairing against a balanced weight changes by the covered weight.* If an integer weight
 on the squares sums to zero along every column and every row, its pairing with the source of a
 rectangle minus its pairing with the target is the total weight of the squares the rectangle
 covers. The wrapping corrections of the four-corner evaluation are proportional to the column and

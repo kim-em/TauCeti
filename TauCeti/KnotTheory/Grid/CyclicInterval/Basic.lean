@@ -8,64 +8,69 @@ module
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Order.Circular.ZMod
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary cyclic intervals in finite grids
 
-This file records finite-set bookkeeping for the clockwise cyclic intervals used by toroidal
-grid rectangles. For distinct endpoints `a` and `b`, the two open arcs `cIoo a b` and `cIoo b a`
-are disjoint and together contain exactly the points other than `a` and `b`. The half-open arc
-`cIco a b` restores the initial endpoint, except in the degenerate case, and indexes the columns
-or rows of squares covered by a rectangle.
+This file records finite-set bookkeeping for the clockwise cyclic intervals used by toroidal grid
+rectangles. For distinct endpoints $`a` and $`b`, the two open arcs
+{forward_lean (ns := TauCeti.Grid)}`cIoo a b` and {forward_lean (ns := TauCeti.Grid)}`cIoo b a` are
+disjoint and together contain exactly the points other than $`a` and $`b`. The half-open arc
+{forward_lean (ns := TauCeti.Grid)}`cIco a b` restores the initial endpoint, except in the
+degenerate case, and indexes the columns or rows of squares covered by a rectangle.
 
-These lemmas are deliberately stated at the one-dimensional `Fin n` level. Rectangle-pair
-arguments for the grid differential can then apply them independently in the column and row
-directions before taking products. Subdivision and nesting lemmas live in
-`TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision`, reversal and cyclic-rotation lemmas in
-`TauCeti.KnotTheory.Grid.CyclicInterval.Rotate`, and the non-interleaving relation on endpoint
-pairs in `TauCeti.KnotTheory.Grid.CyclicInterval.Noninterleaving`.
+These lemmas are deliberately stated at the one-dimensional {forward_lean}`Fin n` level.
+Rectangle-pair arguments for the grid differential can then apply them independently in the column
+and row directions before taking products. Subdivision and nesting lemmas live in
+{module -checked}`TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision`, reversal and cyclic-rotation
+lemmas in {module -checked}`TauCeti.KnotTheory.Grid.CyclicInterval.Rotate`, and the non-interleaving
+relation on endpoint pairs in
+{module -checked}`TauCeti.KnotTheory.Grid.CyclicInterval.Noninterleaving`.
 
 ## Main definitions
 
-* `TauCeti.Grid.cIoo`: the clockwise open cyclic interval in `Fin n`.
-* `TauCeti.Grid.cIco`: the clockwise half-open arc, the one-dimensional shape of the squares a
-  toroidal rectangle covers.
+* {forward}`TauCeti.Grid.cIoo`: the clockwise open cyclic interval in {forward_lean}`Fin n`.
+* {forward}`TauCeti.Grid.cIco`: the clockwise half-open arc, the one-dimensional shape of the
+  squares a toroidal rectangle covers.
 
 ## Main results
 
-* `TauCeti.Grid.mem_cIoo`, `TauCeti.Grid.mem_cIco`: membership in the clockwise open and half-open
-  arcs, unfolded as inequalities between standard representatives.
-* `TauCeti.Grid.card_cIco`: the length of a half-open arc in standard representatives.
-* `TauCeti.Grid.disjoint_cIco_swap`, `TauCeti.Grid.cIco_union_swap`: opposite nondegenerate
-  half-open arcs partition the grid.
-* `TauCeti.Grid.disjoint_cIoo_swap`: opposite open arcs are disjoint.
-* `TauCeti.Grid.mem_cIoo_or_mem_cIoo_swap_iff`: a point lies in one opposite arc exactly when
-  it is not an endpoint.
-* `TauCeti.Grid.cIoo_union_swap`: the two opposite arcs cover the endpoint complement.
-* `TauCeti.Grid.mem_cIoo_cyclic_left`, `TauCeti.Grid.mem_cIoo_cyclic_right`: the two rotations
-  of a cyclic order of three points.
-* `TauCeti.Grid.notMem_cIoo_of_mem_cIoo`: if `a` lies on the arc from `d` to `b`, then `d` is not
-  on the arc from `a` to `b`.
-* `TauCeti.Grid.mem_cIoo_swap_of_notMem`: a point off both endpoints that misses one arc lies on
-  the opposite arc.
-* `TauCeti.Grid.mem_cIoo_of_mem_cIoo_of_mem_cIoo_swap`: if `a` and `b` lie on opposite arcs from
-  `c` to `d`, then `d` lies on the clockwise arc from `a` to `b`.
-* `TauCeti.Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem`: cyclic separation is symmetric, so `c` and
-  `d` then lie on the two opposite arcs between `a` and `b`.
-* `TauCeti.Grid.card_cIoo_add_card_cIoo_swap`: the two arc lengths add to `n - 2`.
-* `TauCeti.Grid.mem_cIoo_succAbove_succAbove`,
-  `TauCeti.Grid.mem_cIco_succAbove_succAbove`: inserting a point into the cycle with
-  `Fin.succAbove` preserves the arcs between old points, and
-  `TauCeti.Grid.mem_cIoo_succ_succAbove_succ_succAbove_iff` locates the inserted point.
-* `TauCeti.Grid.mem_cIco_succ_succAbove_succ_succAbove_iff`: after inserting a point immediately
-  after `i`, a half-open arc between old points is the preimage of the old arc under the collapse
-  `Fin.predAbove i`.
+* {forward}`TauCeti.Grid.mem_cIoo`, {forward}`TauCeti.Grid.mem_cIco`: membership in the clockwise
+  open and half-open arcs, unfolded as inequalities between standard representatives.
+* {forward}`TauCeti.Grid.card_cIco`: the length of a half-open arc in standard representatives.
+* {forward}`TauCeti.Grid.disjoint_cIco_swap`, {forward}`TauCeti.Grid.cIco_union_swap`: opposite
+  nondegenerate half-open arcs partition the grid.
+* {forward}`TauCeti.Grid.disjoint_cIoo_swap`: opposite open arcs are disjoint.
+* {forward}`TauCeti.Grid.mem_cIoo_or_mem_cIoo_swap_iff`: a point lies in one opposite arc exactly
+  when it is not an endpoint.
+* {forward}`TauCeti.Grid.cIoo_union_swap`: the two opposite arcs cover the endpoint complement.
+* {forward}`TauCeti.Grid.mem_cIoo_cyclic_left`, {forward}`TauCeti.Grid.mem_cIoo_cyclic_right`: the
+  two rotations of a cyclic order of three points.
+* {forward}`TauCeti.Grid.notMem_cIoo_of_mem_cIoo`: if $`a` lies on the arc from $`d` to $`b`, then
+  $`d` is not on the arc from $`a` to $`b`.
+* {forward}`TauCeti.Grid.mem_cIoo_swap_of_notMem`: a point off both endpoints that misses one arc
+  lies on the opposite arc.
+* {forward}`TauCeti.Grid.mem_cIoo_of_mem_cIoo_of_mem_cIoo_swap`: if $`a` and $`b` lie on opposite
+  arcs from $`c` to $`d`, then $`d` lies on the clockwise arc from $`a` to $`b`.
+* {forward}`TauCeti.Grid.mem_cIoo_and_mem_cIoo_swap_of_notMem`: cyclic separation is symmetric, so
+  $`c` and $`d` then lie on the two opposite arcs between $`a` and $`b`.
+* {forward}`TauCeti.Grid.card_cIoo_add_card_cIoo_swap`: the two arc lengths add to $`n - 2`.
+* {forward}`TauCeti.Grid.mem_cIoo_succAbove_succAbove`,
+  {forward}`TauCeti.Grid.mem_cIco_succAbove_succAbove`: inserting a point into the cycle with
+  {name}`Fin.succAbove` preserves the arcs between old points, and
+  {forward}`TauCeti.Grid.mem_cIoo_succ_succAbove_succ_succAbove_iff` locates the inserted point.
+* {forward}`TauCeti.Grid.mem_cIco_succ_succAbove_succ_succAbove_iff`: after inserting a point
+  immediately after $`i`, a half-open arc between old points is the preimage of the old arc under
+  the collapse {forward_lean}`Fin.predAbove i`.
 
 ## References
 
-The annular cases in the juxtaposition proof of `∂² = 0` for grid complexes use the fact that the
-two complementary cyclic intervals partition the non-endpoint columns or rows. The terminology
-follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+The annular cases in the juxtaposition proof of $`\partial^2 = 0` for grid complexes use the fact
+that the two complementary cyclic intervals partition the non-endpoint columns or rows. The
+terminology follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -76,11 +81,11 @@ namespace Grid
 
 variable {n : ℕ}
 
-/-- The clockwise open cyclic interval from `a` to `b` in `Fin n`.
+/-- The clockwise open cyclic interval from {lean}`a` to {lean}`b` in {lean}`Fin n`.
 
-If `a < b` in the standard representatives, this is the ordinary open interval
-`a < x < b`. If `b ≤ a` and `a ≠ b`, it wraps around `0`, so it is the union of
-`a < x` and `x < b`. The interval from a point to itself is empty. -/
+If $`a < b` in the standard representatives, this is the ordinary open interval
+$`a < x < b`. If $`b \le a` and $`a \ne b`, it wraps around $`0`, so it is the union of
+$`a < x` and $`x < b`. The interval from a point to itself is empty. -/
 noncomputable def cIoo (a b : Fin n) : Finset (Fin n) :=
   ((Set.finite_univ : (Set.univ : Set (Fin n)).Finite).subset
     (Set.subset_univ (Set.cIoo a b : Set (Fin n)))).toFinset
@@ -155,14 +160,15 @@ theorem ne_right_of_mem_cIoo {a b x : Fin n} (h : x ∈ cIoo a b) : x ≠ b := b
   rintro rfl
   exact right_notMem_cIoo _ _ h
 
-/-- The clockwise half-open cyclic interval from `a` to `b` in `Fin n`.
+/-- The clockwise half-open cyclic interval from {lean}`a` to {lean}`b` in {lean}`Fin n`.
 
-This is the arc that starts at `a` and stops just before `b`, so it is the open arc `cIoo a b`
-with its initial endpoint restored, and it is empty when the two endpoints agree. It is the
-one-dimensional shape of the set of *squares* a toroidal rectangle covers, whereas `cIoo` is the
-shape of the set of grid *points* strictly inside it. Mathlib's circular-order intervals stop at
-`Set.cIcc` and `Set.cIoo` precisely because a half-open circular interval cannot be described
-without separating the degenerate case, which is why the definition below is by cases. -/
+This is the arc that starts at {lean}`a` and stops just before {lean}`b`, so it is the open arc
+{lean}`cIoo a b` with its initial endpoint restored, and it is empty when the two endpoints agree.
+It is the one-dimensional shape of the set of _squares_ a toroidal rectangle covers, whereas
+{name}`cIoo` is the shape of the set of grid _points_ strictly inside it. Mathlib's circular-order
+intervals stop at {name}`Set.cIcc` and {name}`Set.cIoo` precisely because a half-open circular
+interval cannot be described without separating the degenerate case, which is why the definition
+below is by cases. -/
 noncomputable def cIco (a b : Fin n) : Finset (Fin n) :=
   if a = b then ∅ else insert a (cIoo a b)
 
@@ -178,7 +184,7 @@ theorem cIco_self (a : Fin n) : cIco a a = ∅ := by
 
 /-- Membership in a clockwise half-open cyclic interval, unfolded as inequalities between the
 standard representatives. Only the comparison against the initial endpoint is weakened relative
-to `Grid.mem_cIoo`. -/
+to {name}`Grid.mem_cIoo`. -/
 @[simp]
 theorem mem_cIco (a b x : Fin n) :
     x ∈ cIco a b ↔
@@ -245,7 +251,7 @@ theorem card_cIco_of_ne {a b : Fin n} (h : a ≠ b) :
     (cIco a b).card = (cIoo a b).card + 1 := by
   rw [cIco_of_ne h, Finset.card_insert_of_notMem (left_notMem_cIoo a b)]
 
-/-- A non-wrapping half-open cyclic interval is the ordinary half-open interval in `Fin n`. -/
+/-- A non-wrapping half-open cyclic interval is the ordinary half-open interval in {lean}`Fin n`. -/
 theorem cIco_eq_Ico_of_lt {a b : Fin n} (h : a.val < b.val) :
     cIco a b = Finset.Ico a b := by
   ext x
@@ -389,8 +395,8 @@ theorem mem_cIoo_or_mem_cIoo_swap_iff {a b x : Fin n} (h : a ≠ b) :
           have hxb : x.val < b.val := Nat.lt_of_le_of_ne (Nat.le_of_not_gt hbx) (by omega)
           simp [hab, hxb]⟩)
 
-/-- A point outside the clockwise interval from `a` to `b` is either an endpoint or lies in
-the opposite clockwise interval. -/
+/-- A point outside the clockwise interval from {lean}`a` to {lean}`b` is either an endpoint or lies
+in the opposite clockwise interval. -/
 theorem not_mem_cIoo_iff {a b x : Fin n} (h : a ≠ b) :
     x ∉ cIoo a b ↔ x = a ∨ x = b ∨ x ∈ cIoo b a := by
   constructor
@@ -409,26 +415,26 @@ theorem not_mem_cIoo_iff {a b x : Fin n} (h : a ≠ b) :
     · intro hxab
       exact not_mem_cIoo_and_cIoo_swap a b x ⟨hxab, hx⟩
 
-/-- For distinct endpoints, the closed cyclic interval from `a` to `b` is the complement of the
-open cyclic interval from `b` to `a`. -/
+/-- For distinct endpoints, the closed cyclic interval from {lean}`a` to {lean}`b` is the complement
+of the open cyclic interval from {lean}`b` to {lean}`a`. -/
 theorem mem_insert_cIco_iff_notMem_cIoo {a b x : Fin n} (h : a ≠ b) :
     x ∈ insert b (cIco a b) ↔ x ∉ cIoo b a := by
   rw [not_mem_cIoo_iff h.symm, cIco_of_ne h, Finset.mem_insert, Finset.mem_insert]
 
-/-- Rotating a cyclic order: if `b` lies on the clockwise arc from `a` to `c`, then `c` lies on
-the clockwise arc from `b` to `a`. -/
+/-- Rotating a cyclic order: if {lean}`b` lies on the clockwise arc from {lean}`a` to {lean}`c`,
+then {lean}`c` lies on the clockwise arc from {lean}`b` to {lean}`a`. -/
 theorem mem_cIoo_cyclic_left {a b c : Fin n} (h : b ∈ cIoo a c) : c ∈ cIoo b a := by
   simp only [cIoo, Set.Finite.mem_toFinset, Set.mem_cIoo] at h ⊢
   exact sbtw_cyclic_left h
 
-/-- Rotating a cyclic order the other way: if `b` lies on the clockwise arc from `a` to `c`, then
-`a` lies on the clockwise arc from `c` to `b`. -/
+/-- Rotating a cyclic order the other way: if {lean}`b` lies on the clockwise arc from {lean}`a` to
+{lean}`c`, then {lean}`a` lies on the clockwise arc from {lean}`c` to {lean}`b`. -/
 theorem mem_cIoo_cyclic_right {a b c : Fin n} (h : b ∈ cIoo a c) : a ∈ cIoo c b := by
   simp only [cIoo, Set.Finite.mem_toFinset, Set.mem_cIoo] at h ⊢
   exact sbtw_cyclic_right h
 
-/-- If `a` lies on the clockwise arc from `d` to `b`, then `d` does not lie on the clockwise arc
-from `a` to `b`. -/
+/-- If {lean}`a` lies on the clockwise arc from {lean}`d` to {lean}`b`, then {lean}`d` does not lie
+on the clockwise arc from {lean}`a` to {lean}`b`. -/
 theorem notMem_cIoo_of_mem_cIoo {a b d : Fin n} (h : a ∈ cIoo d b) : d ∉ cIoo a b := fun h' =>
   (Finset.disjoint_left.mp (disjoint_cIoo_swap a b)) h' (mem_cIoo_cyclic_right h)
 
@@ -437,20 +443,20 @@ theorem mem_cIoo_swap_of_notMem {a b u : Fin n} (hab : a ≠ b)
     (hua : u ≠ a) (hub : u ≠ b) (hout : u ∉ cIoo a b) : u ∈ cIoo b a :=
   ((mem_cIoo_or_mem_cIoo_swap_iff hab).mpr ⟨hua, hub⟩).resolve_left hout
 
-/-- If `a` and `b` lie on opposite arcs from `c` to `d`, then `d` lies on the clockwise arc from
-`a` to `b`.
+/-- If {lean}`a` and {lean}`b` lie on opposite arcs from {lean}`c` to {lean}`d`, then {lean}`d` lies
+on the clockwise arc from {lean}`a` to {lean}`b`.
 
-If `a` lies on the clockwise arc from `c` to `d` while `b` lies on the opposite arc, then the four
-points occur in the cyclic order `c`, `a`, `d`, `b`, so `d` lies on the clockwise arc from `a` to
-`b`. -/
+If {lean}`a` lies on the clockwise arc from {lean}`c` to {lean}`d` while {lean}`b` lies on the
+opposite arc, then the four points occur in the cyclic order {lean}`c`, {lean}`a`, {lean}`d`,
+{lean}`b`, so {lean}`d` lies on the clockwise arc from {lean}`a` to {lean}`b`. -/
 theorem mem_cIoo_of_mem_cIoo_of_mem_cIoo_swap {a b c d : Fin n} (ha : a ∈ cIoo c d)
     (hb : b ∈ cIoo d c) : d ∈ cIoo a b := by
   simp only [cIoo, Set.Finite.mem_toFinset, Set.mem_cIoo] at ha hb ⊢
   exact sbtw_cyclic_left (sbtw_trans_left (sbtw_cyclic_left hb) ha)
 
-/-- Cyclic separation is symmetric: if `a` lies on the clockwise arc from `c` to `d` while `b`,
-distinct from both endpoints, lies off it, then `c` and `d` lie on the two opposite arcs between
-`a` and `b`. -/
+/-- Cyclic separation is symmetric: if {lean}`a` lies on the clockwise arc from {lean}`c` to
+{lean}`d` while {lean}`b`, distinct from both endpoints, lies off it, then {lean}`c` and {lean}`d`
+lie on the two opposite arcs between {lean}`a` and {lean}`b`. -/
 theorem mem_cIoo_and_mem_cIoo_swap_of_notMem {a b c d : Fin n} (hbc : b ≠ c) (hbd : b ≠ d)
     (hbout : b ∉ cIoo c d) (ha : a ∈ cIoo c d) :
     d ∈ cIoo a b ∧ c ∈ cIoo b a :=
@@ -489,7 +495,7 @@ theorem cIoo_swap_eq_erase_erase_sdiff {a b : Fin n} (h : a ≠ b) :
     · exact ((Finset.mem_sdiff.mp hx).2 hxab).elim
     · exact hxba
 
-/-- The two complementary cyclic intervals have total cardinality `n - 2`. -/
+/-- The two complementary cyclic intervals have total cardinality $`n - 2`. -/
 theorem card_cIoo_add_card_cIoo_swap {a b : Fin n} (h : a ≠ b) :
     (cIoo a b).card + (cIoo b a).card = n - 2 := by
   have hcard := congrArg Finset.card (cIoo_union_swap h)
@@ -512,30 +518,31 @@ theorem cIoo_eq_empty_of_le_two (hn : n ≤ 2) (a b : Fin n) : cIoo a b = ∅ :=
 
 /-! ### Inserting a point into a cycle -/
 
-/-- Inserting a new point into the cycle `Fin n` preserves the clockwise open arcs between old
+/-- Inserting a new point into the cycle {lean}`Fin n` preserves the clockwise open arcs between old
 points. -/
 theorem mem_cIoo_succAbove_succAbove (p : Fin (n + 1)) (a b x : Fin n) :
     p.succAbove x ∈ cIoo (p.succAbove a) (p.succAbove b) ↔ x ∈ cIoo a b := by
   simp only [mem_cIoo, ne_eq, Fin.succAbove, Fin.lt_def, ← Fin.val_inj]
   split_ifs <;> simp only [Fin.val_castSucc, Fin.val_succ] at * <;> omega
 
-/-- Inserting a new point into the cycle `Fin n` preserves the clockwise half-open arcs between
-old points. -/
+/-- Inserting a new point into the cycle {lean}`Fin n` preserves the clockwise half-open arcs
+between old points. -/
 theorem mem_cIco_succAbove_succAbove (p : Fin (n + 1)) (a b x : Fin n) :
     p.succAbove x ∈ cIco (p.succAbove a) (p.succAbove b) ↔ x ∈ cIco a b := by
   simp only [mem_cIco, ne_eq, Fin.succAbove, Fin.lt_def, ← Fin.val_inj]
   split_ifs <;> simp only [Fin.val_castSucc, Fin.val_succ] at * <;> omega
 
-/-- A point inserted immediately after `i` lies strictly inside the arc between two old points
-exactly when the arc passes from `i` to its successor, that is, when `i` lies in the half-open
-arc. -/
+/-- A point inserted immediately after {lean}`i` lies strictly inside the arc between two old points
+exactly when the arc passes from {lean}`i` to its successor, that is, when {lean}`i` lies in the
+half-open arc. -/
 theorem mem_cIoo_succ_succAbove_succ_succAbove_iff (i a b : Fin n) :
     i.succ ∈ cIoo (i.succ.succAbove a) (i.succ.succAbove b) ↔ i ∈ cIco a b := by
   simp only [mem_cIoo, mem_cIco, ne_eq, Fin.succAbove, Fin.lt_def, ← Fin.val_inj]
   split_ifs <;> simp only [Fin.val_castSucc, Fin.val_succ] at * <;> omega
 
-/-- Collapsing the point inserted immediately after `i` back onto `i` with `Fin.predAbove`
-identifies the half-open arcs between old points before and after the insertion. -/
+/-- Collapsing the point inserted immediately after {lean}`i` back onto {lean}`i` with
+{name}`Fin.predAbove` identifies the half-open arcs between old points before and after the
+insertion. -/
 theorem mem_cIco_succ_succAbove_succ_succAbove_iff (i a b : Fin n) (x : Fin (n + 1)) :
     x ∈ cIco (i.succ.succAbove a) (i.succ.succAbove b) ↔ i.predAbove x ∈ cIco a b := by
   induction x using Fin.succAboveCases i.succ with
@@ -545,7 +552,7 @@ theorem mem_cIco_succ_succAbove_succ_succAbove_iff (i a b : Fin n) (x : Fin (n +
     split_ifs <;> simp only [Fin.val_castSucc, Fin.val_succ] at * <;> omega
   | p c => rw [Fin.predAbove_succ_succAbove, mem_cIco_succAbove_succAbove]
 
-/-- The cyclic predecessor of the terminal endpoint `i.succ` lies in every nondegenerate
+/-- The cyclic predecessor of the terminal endpoint {lean}`i.succ` lies in every nondegenerate
 half-open arc ending there. -/
 theorem castSucc_mem_cIco_succ {a : Fin (n + 1)} {i : Fin n} (h : a ≠ i.succ) :
     i.castSucc ∈ cIco a i.succ := by

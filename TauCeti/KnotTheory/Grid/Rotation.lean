@@ -9,53 +9,65 @@ public import Mathlib.Data.Fin.Rev
 public import TauCeti.KnotTheory.Grid.Diagram.Basic
 
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate reversal of grid states and diagrams
 
 This file adds coordinate reversal on the toroidal grid, alongside the diagonal reflection
-(`transpose`) and marking swap (`swapMarkings`). Rotation reverses both the column and the row
-coordinate by the map `(c, r) ↦ (cᵒ, rᵒ)` with `·ᵒ = Fin.rev`. It is the composition of the column
-and row relabelings by the coordinate reversal `Fin.revPerm`, so it reuses the existing relabeling
-API rather than introducing a new primitive. It carries a grid state to a grid state and a grid
-diagram to a grid diagram.
+({forward_lean (ns := TauCeti.GridDiagram)}`transpose`) and marking swap
+({forward_lean (ns := TauCeti.GridDiagram)}`swapMarkings`). Rotation reverses both the column and
+the row coordinate by the map $`(c, r) \mapsto (c^o, r^o)` with $`\cdot^o` equal to {name}`Fin.rev`.
+It is the composition of the column and row relabelings by the coordinate reversal
+{name}`Fin.revPerm`, so it reuses the existing relabeling API rather than introducing a new
+primitive. It carries a grid state to a grid state and a grid diagram to a grid diagram.
 
-In the coordinate convention used here, `GridState.rotate` reverses grid-point coordinates,
-whereas `GridDiagram.rotate` reverses the lower-left-coordinate names of marking squares. These
-are half-turns about different centres on the torus. Thus the paired operations preserve the
-grading results below but not marking avoidance, and do not give a symmetry of the fully blocked
-complex. The operation on grid states that does match `GridDiagram.rotate` is the half-turn
-`GridState.halfTurn`, which negates both coordinates of a grid point modulo `n`; together with
-`GridDiagram.rotate` it is a symmetry of the grid complexes
-(`TauCeti.KnotTheory.Grid.Differential.HalfTurn`).
+In the coordinate convention used here,
+{forward (full := TauCeti.GridState.rotate)}`GridState.rotate` reverses grid-point coordinates,
+whereas {forward (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate` reverses the
+lower-left-coordinate names of marking squares. These are half-turns about different centres on the
+torus. Thus the paired operations preserve the grading results below but not marking avoidance, and
+do not give a symmetry of the fully blocked complex. The operation on grid states that does match
+{forward (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate` is the half-turn
+{forward (full := TauCeti.GridState.halfTurn)}`GridState.halfTurn`, which negates both coordinates
+of a grid point modulo $`n`; together with
+{forward (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate` it is a symmetry of the grid
+complexes ({module -checked}`TauCeti.KnotTheory.Grid.Differential.HalfTurn`).
 
 Only the basic state/diagram operation and its point-set lemmas live here, parallel to where
-`transpose` is developed; the invariance of the `J`-pairing of two grid states under coordinate
-reversal is in `TauCeti.KnotTheory.Grid.JFunction.Basic` (`GridState.J_rotate`). The gradings
-themselves are *not* rotation invariant: they pair a grid state against the markings, which sit at
-the centres of their squares, so the half-turn about a grid point that rotates a state and the
-half-turn about a square centre that rotates the markings are different maps of the torus.
-This distinction and its grading consequence follow the analysis in
-[TauCeti pull request #3135](https://github.com/TauCetiProject/TauCeti/pull/3135).
+{forward_lean (ns := TauCeti.GridDiagram)}`transpose` is developed; the invariance of the
+$`J`-pairing of two grid states under coordinate reversal is in
+{module -checked}`TauCeti.KnotTheory.Grid.JFunction.Basic`
+({name (scope := "TauCeti.KnotTheory.Grid.JFunction.Basic")}`TauCeti.GridState.J_rotate`). The
+gradings themselves are _not_ rotation invariant: they pair a grid state against the markings, which
+sit at the centres of their squares, so the half-turn about a grid point that rotates a state and
+the half-turn about a square centre that rotates the markings are different maps of the torus. This
+distinction and its grading consequence follow the analysis in [TauCeti pull request
+#3135](https://github.com/TauCetiProject/TauCeti/pull/3135).
 
 ## Main definitions
 
-* `TauCeti.GridState.rotate`: coordinate reversal of a grid state.
-* `TauCeti.GridDiagram.rotate`: coordinate reversal of a grid diagram's marking-square names.
-* `TauCeti.GridState.halfTurn`: the half-turn of a grid state that matches `GridDiagram.rotate`,
-  negating both coordinates of its points modulo `n`.
+* {forward}`TauCeti.GridState.rotate`: coordinate reversal of a grid state.
+* {forward}`TauCeti.GridDiagram.rotate`: coordinate reversal of a grid diagram's marking-square
+  names.
+* {forward}`TauCeti.GridState.halfTurn`: the half-turn of a grid state that matches
+  {forward (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate`, negating both coordinates of
+  its points modulo $`n`.
 
 ## Main results
 
-* `TauCeti.GridState.rotate_rotate`, `TauCeti.GridDiagram.rotate_rotate`,
-  `TauCeti.GridState.halfTurn_halfTurn`: rotation and the half-turn are involutions on grid
+* {forward}`TauCeti.GridState.rotate_rotate`, {forward}`TauCeti.GridDiagram.rotate_rotate`,
+  {forward}`TauCeti.GridState.halfTurn_halfTurn`: rotation and the half-turn are involutions on grid
   states and grid diagrams.
-* `TauCeti.GridState.rotate_pointSet`, `TauCeti.GridDiagram.rotate_OSet`,
-  `TauCeti.GridDiagram.rotate_XSet`: the state point set and the diagram's marking-square sets
-  are the coordinate reversals of the original sets.
-* `TauCeti.GridState.relabelRows_rotate`, `TauCeti.GridState.relabelColumns_rotate`,
-  `TauCeti.GridDiagram.swapMarkings_rotate`: rotation interacts predictably with the existing
-  relabeling, swap, and marking-swap operations.
+* {forward}`TauCeti.GridState.rotate_pointSet`, {forward}`TauCeti.GridDiagram.rotate_OSet`,
+  {forward}`TauCeti.GridDiagram.rotate_XSet`: the state point set and the diagram's marking-square
+  sets are the coordinate reversals of the original sets.
+* {forward}`TauCeti.GridState.relabelRows_rotate`,
+  {forward}`TauCeti.GridState.relabelColumns_rotate`,
+  {forward}`TauCeti.GridDiagram.swapMarkings_rotate`: rotation interacts predictably with the
+  existing relabeling, swap, and marking-swap operations.
 
 ## References
 
@@ -98,10 +110,10 @@ namespace GridState
 
 /-- Coordinate reversal of a grid state.
 
-This reverses both coordinates of the occupied grid points and is the composition of the column
-and row relabelings by `Fin.revPerm`. Geometrically it is a half-turn about a square center; the
-same operation on lower-left square names in `GridDiagram.rotate` is a half-turn about a grid
-point, so the two operations do not together preserve marking avoidance. -/
+This reverses both coordinates of the occupied grid points and is the composition of the column and
+row relabelings by {name}`Fin.revPerm`. Geometrically it is a half-turn about a square center; the
+same operation on lower-left square names in {forward}`GridDiagram.rotate` is a half-turn about a
+grid point, so the two operations do not together preserve marking avoidance. -/
 def rotate (x : GridState n) : GridState n :=
   (x.relabelColumns Fin.revPerm).relabelRows Fin.revPerm
 
@@ -172,21 +184,22 @@ theorem swapColumns_rotate (a b : Fin n) (x : GridState n) :
   rw [swapColumns, relabelColumns_rotate, revPerm_trans_swap_trans_revPerm]
   rfl
 
-/-- The half-turn of a grid state that matches the half-turn `GridDiagram.rotate` of a grid
+/-- The half-turn of a grid state that matches the half-turn {forward}`GridDiagram.rotate` of a grid
 diagram.
 
-It moves the grid point `(c, r)` to `(finRotate n c.rev, finRotate n r.rev)`, negating both
-coordinates modulo `n`. This is the half-turn of the torus that moves the square named by its
-lower-left corner `(c, r)` to the square named by `(c.rev, r.rev)`, which is how
-`GridDiagram.rotate` moves the markings. So, unlike `GridState.rotate`, it carries the rectangles
-of a grid diagram to the rectangles of the rotated diagram together with the markings they
-cover. -/
+It moves the grid point $`(c, r)` to
+$`(\operatorname{finRotate}(n, \operatorname{rev}(c)), \operatorname{finRotate}(n, \operatorname{rev}(r)))`,
+negating both coordinates modulo {lean}`n`. This is the half-turn of the torus that moves the square
+named by its lower-left corner $`(c, r)` to the square named by
+$`(\operatorname{rev}(c), \operatorname{rev}(r))`, which is how {forward}`GridDiagram.rotate` moves
+the markings. So, unlike {name}`GridState.rotate`, it carries the rectangles of a grid diagram to
+the rectangles of the rotated diagram together with the markings they cover. -/
 def halfTurn (x : GridState n) : GridState n :=
   (x.relabelColumns (Fin.revPerm.trans (finRotate n))).relabelRows
     (Fin.revPerm.trans (finRotate n))
 
-/-- The half-turn of a grid state sends the point in column `c` to the point in column
-`finRotate n c.rev`, negating both coordinates. -/
+/-- The half-turn of a grid state sends the point in column {lean}`c` to the point in column
+{lean}`finRotate n c.rev`, negating both coordinates. -/
 theorem halfTurn_apply_finRotate_rev (x : GridState n) (c : Fin n) :
     x.halfTurn (finRotate n c.rev) = finRotate n (x c).rev := by
   rw [halfTurn, relabelRows_apply, relabelColumns_apply, Equiv.trans_apply, Fin.revPerm_apply]
@@ -194,7 +207,7 @@ theorem halfTurn_apply_finRotate_rev (x : GridState n) (c : Fin n) :
   rw [Equiv.symm_apply_eq, Equiv.trans_apply, Fin.revPerm_apply]
 
 /-- The half-turn of a grid state, read off a column: the column and the row are both negated
-modulo `n`. -/
+modulo {lean}`n`. -/
 theorem halfTurn_apply (x : GridState n) (c : Fin n) :
     x.halfTurn c = finRotate n (x (finRotate n c.rev)).rev := by
   conv_lhs => rw [← Fin.finRotate_rev_finRotate_rev c]
@@ -219,43 +232,45 @@ variable {n : ℕ} (G : GridDiagram n)
 
 /-- Coordinate reversal of a grid diagram's marking-square names.
 
-It is the composition of the column and row relabelings by the coordinate reversal `Fin.revPerm`,
-applied to both marking states at once. Each relabeling is again a grid diagram, so rotation
-preserves the condition that no square carries both an `O` and an `X` marking. Here `Fin.rev`
-acts on the lower-left-coordinate names of marking squares, so this operation and
-`GridState.rotate` do not together preserve marking avoidance. -/
+It is the composition of the column and row relabelings by the coordinate reversal
+{name}`Fin.revPerm`, applied to both marking states at once. Each relabeling is again a grid
+diagram, so rotation preserves the condition that no square carries both an {name}`O` and an
+{name}`X` marking. Here {name}`Fin.rev` acts on the lower-left-coordinate names of marking squares,
+so this operation and {name}`GridState.rotate` do not together preserve marking avoidance. -/
 def rotate (G : GridDiagram n) : GridDiagram n :=
   (G.relabelColumns Fin.revPerm).relabelRows Fin.revPerm
 
-/-- The `O`-marking state of the rotated diagram is the rotation of the original `O`-state. -/
+/-- The {name}`O`-marking state of the rotated diagram is the rotation of the original
+{name}`O`-state. -/
 @[simp]
 theorem rotate_O : G.rotate.O = G.O.rotate :=
   rfl
 
-/-- The `X`-marking state of the rotated diagram is the rotation of the original `X`-state. -/
+/-- The {name}`X`-marking state of the rotated diagram is the rotation of the original
+{name}`X`-state. -/
 @[simp]
 theorem rotate_X : G.rotate.X = G.X.rotate :=
   rfl
 
-/-- The `O`-markings of the rotated diagram are the coordinate reversal of the original
-`O`-markings. -/
+/-- The {name}`O`-markings of the rotated diagram are the coordinate reversal of the original
+{name}`O`-markings. -/
 theorem rotate_OSet : G.rotate.OSet = G.OSet.image (Prod.map Fin.rev Fin.rev) :=
   GridState.rotate_pointSet G.O
 
-/-- The `X`-markings of the rotated diagram are the coordinate reversal of the original
-`X`-markings. -/
+/-- The {name}`X`-markings of the rotated diagram are the coordinate reversal of the original
+{name}`X`-markings. -/
 theorem rotate_XSet : G.rotate.XSet = G.XSet.image (Prod.map Fin.rev Fin.rev) :=
   GridState.rotate_pointSet G.X
 
-/-- A square lies in the rotated diagram's `O`-marking set exactly when its coordinate reversal
-lies in the original `O`-marking set. -/
+/-- A square lies in the rotated diagram's {name}`O`-marking set exactly when its coordinate
+reversal lies in the original {name}`O`-marking set. -/
 theorem mem_OSet_rotate (p : Fin n × Fin n) :
     p ∈ G.rotate.OSet ↔ Prod.map Fin.rev Fin.rev p ∈ G.OSet := by
   rw [OSet_def, OSet_def, rotate_O]
   exact GridState.mem_pointSet_rotate G.O p
 
-/-- A square lies in the rotated diagram's `X`-marking set exactly when its coordinate reversal
-lies in the original `X`-marking set. -/
+/-- A square lies in the rotated diagram's {name}`X`-marking set exactly when its coordinate
+reversal lies in the original {name}`X`-marking set. -/
 theorem mem_XSet_rotate (p : Fin n × Fin n) :
     p ∈ G.rotate.XSet ↔ Prod.map Fin.rev Fin.rev p ∈ G.XSet := by
   rw [XSet_def, XSet_def, rotate_X]

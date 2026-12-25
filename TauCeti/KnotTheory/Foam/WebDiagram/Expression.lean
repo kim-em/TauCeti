@@ -7,22 +7,27 @@ module
 
 public import TauCeti.KnotTheory.Foam.WebDiagram.Basic
 public import TauCeti.KnotTheory.Foam.WebExpr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpreting raw web expressions as monoidal diagrams
 
-`WebDiagram Λ s t` is the space of morphisms between the ordered signed boundary words
-`s` and `t` in `WebDiagramCat Λ`. `WebExpr.toDiagram` interprets the existing raw syntax in
-this presented category. Stacking becomes composition, and side-by-side placement becomes
-tensor product with the canonical ordered-list comparison maps. In particular independent
-events interchange after interpretation, although they remain different raw expressions.
+{forward_lean (ns := TauCeti)}`WebDiagram Λ s t` is the space of morphisms between the ordered
+signed boundary words $`s` and $`t` in {forward_lean (ns := TauCeti)}`WebDiagramCat Λ`.
+{forward (full := TauCeti.WebExpr.toDiagram)}`WebExpr.toDiagram` interprets the existing raw
+syntax in this presented category. Stacking becomes composition, and side-by-side
+placement becomes tensor product with the canonical ordered-list comparison maps. In particular
+independent events interchange after interpretation, although they remain different raw expressions.
 
-The interpretation retains the cup, cap, merge and split generators, without imposing
-linear skein relations. Composing it with `WebDiagramCat.lift` interprets raw webs in any
-monoidal category with the prescribed oriented strand dualities and vertex maps.
+The interpretation retains the cup, cap, merge and split generators, without imposing linear skein
+relations. Composing it with {name (full := TauCeti.WebDiagramCat.lift)}`WebDiagramCat.lift`
+interprets raw webs in any monoidal category with the prescribed oriented strand dualities and
+vertex maps.
 
 The generator conventions are those of Goertz–Marino–Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Definition 4.2 and Convention 4.3.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Definition 4.2 and Convention 4.3.
 -/
 
 public section

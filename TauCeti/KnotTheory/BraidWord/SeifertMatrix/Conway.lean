@@ -9,52 +9,58 @@ public import TauCeti.KnotTheory.BraidWord.SeifertMatrix.Basic
 public import TauCeti.KnotTheory.SeifertMatrix.Conway
 
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conway skein relation for the Seifert determinant of a closed braid
 
-For a braid word `w`, Seifert's algorithm on its closure gives the canonical Seifert surface whose
-Seifert matrix is `TauCeti.BraidWord.seifertMatrix w`, and `Δ(w) = det(s V - s⁻¹ Vᵀ)` is its
-half-power Seifert determinant `Matrix.seifertConwayDeterminant`, with `s` the square root of the
-Alexander variable. This file proves that `Δ` satisfies the oriented Conway skein relation on
-braid words: changing one letter `σᵢ` to `σᵢ⁻¹` and deleting it give the three closures of a
-skein triple, and
+For a braid word $`w`, Seifert's algorithm on its closure gives the canonical Seifert surface whose
+Seifert matrix is {forward_lean}`TauCeti.BraidWord.seifertMatrix w`, and
+$`\Delta(w) = \det(s V - s^{-1} V^T)` is its half-power Seifert determinant
+{name}`Matrix.seifertConwayDeterminant`, with $`s` the square root of the Alexander variable. This
+file proves that $`\Delta` satisfies the oriented Conway skein relation on braid words: changing one
+letter $`\sigma_i` to $`\sigma_i^{-1}` and deleting it give the three closures of a skein triple,
+and
 
-`Δ(u σᵢ v) - Δ(u σᵢ⁻¹ v) = (s⁻¹ - s) Δ(u v)`
+$`\Delta(u \sigma_i v) - \Delta(u \sigma_i^{-1} v) = (s^{-1} - s) \Delta(u v)`
 
-whenever the level `i` already carries a letter of `u v`
-(`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_skein`). This is the relation that
-the normalized Burau invariant satisfies (`TauCeti.MarkovBraid.normalizedBurauAlexander_skein`),
-so it is the Seifert-matrix side of the comparison of the two routes to the Alexander polynomial
-of a closed braid.
+whenever the level $`i` already carries a letter of $`u v`
+({forward}`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_skein`). This is the relation
+that the normalized Burau invariant satisfies
+({name (scope := "TauCeti.KnotTheory.Burau.Skein")}`TauCeti.MarkovBraid.normalizedBurauAlexander_skein`),
+so it is the Seifert-matrix side of the comparison of the two routes to the Alexander polynomial of
+a closed braid.
 
 The proof first moves the changed letter to the end of the word. Cyclic rotation cuts the same
 closed braid at another place and changes the Seifert matrix by a unimodular congruence
-(`TauCeti.BraidWord.exists_seifertMatrix_append_singleton`), so it keeps `Δ`
-(`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_rotate`). For a letter `σᵢ^ε` at the end
-of the word `v σᵢ^ε`, the canonical surface is that of `v` with one more band, and the loops are
-those of `v` together with the loop `α` through the last letter of level `i` in `v` and the new
-band. The sign `ε` of the new band enters the Seifert matrix only through the diagonal entry at
-`α`, which drops by one when `ε` goes from `-1` to `1`, and deleting the row and column of `α`
-leaves the Seifert matrix of `v`. The skein calculation for a single diagonal entry
-(`Matrix.seifertConwayDeterminant_add_diagonal_single`) then gives the relation.
+({name}`TauCeti.BraidWord.exists_seifertMatrix_append_singleton`), so it keeps $`\Delta`
+({forward}`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_rotate`). For a letter
+$`\sigma_i^{\varepsilon}` at the end of the word $`v \sigma_i^{\varepsilon}`, the canonical surface
+is that of $`v` with one more band, and the loops are those of $`v` together with the loop $`\alpha`
+through the last letter of level $`i` in $`v` and the new band. The sign $`\varepsilon` of the new
+band enters the Seifert matrix only through the diagonal entry at $`\alpha`, which drops by one when
+$`\varepsilon` goes from $`-1` to $`1`, and deleting the row and column of $`\alpha` leaves the
+Seifert matrix of $`v`. The skein calculation for a single diagonal entry
+({name}`Matrix.seifertConwayDeterminant_add_diagonal_single`) then gives the relation.
 
-The hypothesis on the level cannot be dropped. On two strands, `σ₁` and `σ₁⁻¹` both have the empty
-Seifert matrix and determinant `1`, as does the empty word, whose canonical surface consists of two
-disjoint discs: the left side of the relation vanishes and the right side does not.
+The hypothesis on the level cannot be dropped. On two strands, $`\sigma_1` and $`\sigma_1^{-1}` both
+have the empty Seifert matrix and determinant $`1`, as does the empty word, whose canonical surface
+consists of two disjoint discs: the left side of the relation vanishes and the right side does not.
 
 ## Main results
 
-* `TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_rotate`: cyclic rotation of a braid
-  word keeps the Seifert determinant.
-* `TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_skein`: the Seifert determinant of
-  closed braids satisfies the Conway skein relation.
+* {forward}`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_rotate`: cyclic rotation of a
+  braid word keeps the Seifert determinant.
+* {forward}`TauCeti.BraidWord.seifertConwayDeterminant_seifertMatrix_skein`: the Seifert determinant
+  of closed braids satisfies the Conway skein relation.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 6
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 6
   (Seifert matrices) and Chapter 8, Theorem 8.6 (the Conway-normalized skein relation).
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 3 (the Burau representation and the Alexander polynomial of a closed braid).
 -/
 
@@ -96,7 +102,8 @@ variable {v : BraidWord n} {i : Fin (n - 1)} {t : ℕ} (ht : t < v.length)
   (htl : v.levelAt t = some (i : ℕ)) (htg : ∀ k, t < k → v.levelAt k ≠ some (i : ℕ))
 include ht htl htg
 
-/-- The last letter of level `i` in `v` and an appended letter of level `i` span a loop. -/
+/-- The last letter of level {lean}`i` in {lean}`v` and an appended letter of level {lean}`i` span a
+loop. -/
 private theorem isSeifertLoop_append_singleton_last (ε : ℤˣ) :
     (v ++ [(i, ε)]).IsSeifertLoop (t, v.length) := by
   refine (isSeifertLoop_iff _).2 ⟨ht, by simp, ?_, fun k hk hk' ↦ ?_⟩
@@ -106,7 +113,8 @@ private theorem isSeifertLoop_append_singleton_last (ε : ℤˣ) :
     rw [levelAt_append_singleton_of_lt v _ hk, levelAt_append_singleton_of_lt v _ ht, htl]
     exact htg k hk'
 
-/-- Every loop of `v ++ [(i, ε)]` is a loop of `v` or the loop through the appended letter. -/
+/-- Every loop of $`v ++ [(i, \varepsilon)]` is a loop of {lean}`v` or the loop through the appended
+letter. -/
 private theorem IsSeifertLoop.append_singleton_cases {ε : ℤˣ} {c : ℕ × ℕ}
     (hc : (v ++ [(i, ε)]).IsSeifertLoop c) : c.2 < v.length ∨ c = (t, v.length) := by
   obtain ⟨h12, h2, hl, hb⟩ := (isSeifertLoop_iff _).1 hc
@@ -123,7 +131,7 @@ private theorem IsSeifertLoop.append_singleton_cases {ε : ℤˣ} {c : ℕ × �
         ← hl])
     exact Prod.ext (le_antisymm hle hge) h2'
 
-/-- The loop through the appended letter, read as a loop of `v ++ [(i, ε)]`. -/
+/-- The loop through the appended letter, read as a loop of $`v ++ [(i, \varepsilon)]`. -/
 private def lastLoop (ε : ℤˣ) : (v ++ [(i, ε)]).seifertLoops :=
   ⟨(t, v.length), (mem_seifertLoops _).2 (isSeifertLoop_append_singleton_last ht htl htg ε)⟩
 
@@ -133,9 +141,9 @@ private theorem snd_lt_length_of_ne_lastLoop {ε : ℤˣ} {c : (v ++ [(i, ε)]).
   (((mem_seifertLoops _).1 c.property).append_singleton_cases ht htl htg).resolve_right
     fun h ↦ hc (Subtype.ext h)
 
-/-- **Changing the sign of the appended letter.** Going from `σᵢ⁻¹` to `σᵢ` at the end of the word
-changes the Seifert matrix only in the diagonal entry of the loop through the appended letter,
-which drops by one. -/
+/-- *Changing the sign of the appended letter.* Going from $`\sigma_i^{-1}` to $`\sigma_i` at the
+end of the word changes the Seifert matrix only in the diagonal entry of the loop through the
+appended letter, which drops by one. -/
 private theorem seifertMatrix_append_singleton_one_submatrix :
     (v ++ [(i, 1)]).seifertMatrix.submatrix
         (Equiv.subtypeEquivRight (mem_seifertLoops_append_singleton_iff v i (-1) 1))
@@ -172,7 +180,8 @@ private theorem seifertMatrix_append_singleton_one_submatrix :
     · simp [hb1.ne]
     · simp [h]
 
-/-- Deleting the row and column of the loop through the appended letter leaves the loops of `v`. -/
+/-- Deleting the row and column of the loop through the appended letter leaves the loops of
+{lean}`v`. -/
 private def lastLoopComplEquiv (ε : ℤˣ) :
     {c : (v ++ [(i, ε)]).seifertLoops // c ≠ lastLoop ht htl htg ε} ≃ v.seifertLoops where
   toFun c := ⟨c.val.val, (mem_seifertLoops _).2 ((isSeifertLoop_append_singleton_iff v _
@@ -188,8 +197,8 @@ private def lastLoopComplEquiv (ε : ℤˣ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The minor of the Seifert matrix of `v ++ [(i, ε)]` away from the loop through the appended
-letter is the Seifert matrix of `v`. -/
+/-- The minor of the Seifert matrix of $`v ++ [(i, \varepsilon)]` away from the loop through the
+appended letter is the Seifert matrix of {lean}`v`. -/
 private theorem seifertMatrix_append_singleton_submatrix_ne (ε : ℤˣ) :
     (v ++ [(i, ε)]).seifertMatrix.submatrix
         ((↑) : {c // c ≠ lastLoop ht htl htg ε} → _) (↑) =
@@ -206,7 +215,7 @@ private theorem seifertMatrix_append_singleton_submatrix_ne (ε : ℤˣ) :
     Subtype.ext_iff, levelAt_append_singleton_of_lt v _ ha1, levelAt_append_singleton_of_lt v _ hb1,
     signAt_append_singleton_of_lt v _ ha1, signAt_append_singleton_of_lt v _ ha2]
 
-/-- **The skein relation for an appended letter.** -/
+/-- *The skein relation for an appended letter.* -/
 private theorem seifertConwayDeterminant_seifertMatrix_append_skein :
     (v ++ [(i, 1)]).seifertMatrix.seifertConwayDeterminant -
         (v ++ [(i, -1)]).seifertMatrix.seifertConwayDeterminant =
@@ -224,9 +233,10 @@ end Append
 
 /-! ### The skein relation -/
 
-/-- **The Conway skein relation for the Seifert determinant of a closed braid.** If the level `i`
-carries a letter of `u ++ v`, then the Seifert determinants `Δ = det(s V - s⁻¹ Vᵀ)` of the closures
-of `u σᵢ v`, `u σᵢ⁻¹ v` and `u v` satisfy `Δ₊ - Δ₋ = (s⁻¹ - s) Δ₀`. -/
+/-- *The Conway skein relation for the Seifert determinant of a closed braid.* If the level
+{lean}`i` carries a letter of $`u ++ v`, then the Seifert determinants
+$`\Delta = \det(s V - s^{-1} V^T)` of the closures of $`u \sigma_i v`, $`u \sigma_i^{-1} v` and
+$`u v` satisfy $`\Delta_+ - \Delta_- = (s^{-1} - s) \Delta_0`. -/
 theorem seifertConwayDeterminant_seifertMatrix_skein (u v : BraidWord n) (i : Fin (n - 1))
     (h : ∃ x ∈ u ++ v, x.1 = i) :
     (u ++ (i, 1) :: v).seifertMatrix.seifertConwayDeterminant -

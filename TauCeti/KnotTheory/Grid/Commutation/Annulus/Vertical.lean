@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Annulus.Empty
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Markings in vertical commutation annuli
 
@@ -24,7 +26,7 @@ without assuming emptiness or X-avoidance as extra hypotheses.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 -/
 

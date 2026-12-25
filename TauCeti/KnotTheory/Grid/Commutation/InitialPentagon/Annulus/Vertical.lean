@@ -8,32 +8,36 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Empty
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markings in vertical initial-side commutation annuli
 
 A thin vertical annulus involving an initial-side pentagon is supported in the two columns
 adjacent to the replaced grid line. This file identifies its covered squares in both composition
-orders. The formulas make the two pieces disjoint and expose exactly which `O`- and `X`-markings
+orders. The formulas make the two pieces disjoint and expose exactly which $`O`- and $`X`-markings
 can occur in their composite weights.
 
-The exact marking tests apply to any grid state, hence to both `O`- and `X`-markings. They
+The exact marking tests apply to any grid state, hence to both $`O`- and $`X`-markings. They
 characterize the counted vertical initial-side terms in the diagonal chain-map equation, without
-assuming emptiness or `X`-avoidance as extra hypotheses.
+assuming emptiness or $`X`-avoidance as extra hypotheses.
 
 ## Main results
 
-* `GridDiagram.mem_rectangleInitialPentagonSameSideOrder_iff_markings` and
-  `GridDiagram.mem_initialPentagonRectangleSameSideOrder_iff_markings`: exact membership tests
-  for the counted vertical initial-side terms.
+* {forward (full := TauCeti.GridDiagram.mem_rectangleInitialPentagonSameSideOrder_iff_markings)}`GridDiagram.mem_rectangleInitialPentagonSameSideOrder_iff_markings`
+  and
+  {forward (full := TauCeti.GridDiagram.mem_initialPentagonRectangleSameSideOrder_iff_markings)}`GridDiagram.mem_initialPentagonRectangleSameSideOrder_iff_markings`:
+  exact membership tests for the counted vertical initial-side terms.
 
 ## References
 
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1,
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1,
 Case (P-3), Figures 5.5--5.6.
 
 This file adapts the terminal-side formalization in
-`TauCeti.KnotTheory.Grid.Commutation.Annulus.Vertical`.
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Vertical`.
 -/
 
 public section
@@ -272,7 +276,7 @@ namespace GridDiagram
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n)
 
 /-- An exact characterization of the counted vertical rectangle--initial-side pentagon terms.
-Thinness implies emptiness of both domains, leaving just the two `X`-marking tests. -/
+Thinness implies emptiness of both domains, leaving just the two {name}`X`-marking tests. -/
 theorem mem_rectangleInitialPentagonSameSideOrder_iff_markings (x : GridState n)
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x x) :
     D ∈ G.rectangleInitialPentagonSameSideOrder C x ↔
@@ -300,7 +304,7 @@ theorem mem_rectangleInitialPentagonSameSideOrder_iff_markings (x : GridState n)
         hleft, (D.first.right_eq_right_of_left_eq_left D.second hleft.symm).symm⟩
 
 /-- An exact characterization of the counted vertical initial-side pentagon--rectangle terms,
-with the rectangle's `X`-markings read in the commuted diagram. -/
+with the rectangle's {name}`X`-markings read in the commuted diagram. -/
 theorem mem_initialPentagonRectangleSameSideOrder_iff_markings (x : GridState n)
     (D : GridInitialPentagonRectangleDecomposition C.column C.turnRow x x) :
     D ∈ G.initialPentagonRectangleSameSideOrder C x ↔

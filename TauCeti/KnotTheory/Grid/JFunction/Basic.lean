@@ -12,49 +12,55 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.Ring
 public import TauCeti.KnotTheory.Grid.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The grid `J`-function
+# The grid $`J`-function
 
 This file adds the finite point-pair count used in the Maslov and Alexander gradings of grid
-homology. For finite sets of grid points, `GridPoint.ICount r s t` counts the ordered pairs
-`(p, q) ∈ s × t` with `r p q`; `GridPoint.I s t` is its value at the strict southwest relation,
-and `GridPoint.J s t` is the symmetrized half-count. Keeping the count parametric in the
-relation lets the pairing against markings at the centres of their squares
-(`JFunction/Center.lean`), which weakens the comparison, share this API.
+homology. For finite sets of grid points, {forward}`TauCeti.GridPoint.ICount` applied to $`r`, $`s`
+and $`t` counts the ordered pairs $`(p, q) \in s \times t` with $`r(p, q)`;
+{forward_lean (ns := TauCeti.GridPoint)}`GridPoint.I s t` is its value at the strict southwest
+relation, and {forward_lean (ns := TauCeti.GridPoint)}`GridPoint.J s t` is the symmetrized
+half-count. Keeping the count parametric in the relation lets the pairing against markings at the
+centres of their squares ({module -checked}`TauCeti.KnotTheory.Grid.JFunction.Center`), which
+weakens the comparison, share this API.
 
 The API is deliberately point-set level: later grading definitions apply it to grid-state and
 marking point sets, which the Maslov and Alexander gradings are then assembled from.
 
 ## Main definitions
 
-* `TauCeti.GridPoint.IsSouthWest`: the strict southwest relation on grid squares.
-* `TauCeti.GridPoint.ICount`: the ordered count of pairs of grid points related by a given
+* {forward}`TauCeti.GridPoint.IsSouthWest`: the strict southwest relation on grid squares.
+* {forward}`TauCeti.GridPoint.ICount`: the ordered count of pairs of grid points related by a given
   decidable relation.
-* `TauCeti.GridPoint.I`: the ordered southwest pair count, `ICount` at the strict southwest
-  relation.
-* `TauCeti.GridPoint.JNumMixed`, `TauCeti.GridPoint.JMixed`: the mixed numerator with a variable
-  forward relation and strict southwest reverse relation, and its rational half.
-* `TauCeti.GridPoint.JNum`: the numerator of the symmetrized `J`-function.
-* `TauCeti.GridPoint.J`: the rational-valued symmetrized `J`-function.
-* `TauCeti.GridState.J`: the specialized form for a pair of grid states.
+* {forward}`TauCeti.GridPoint.I`: the ordered southwest pair count,
+  {forward (full := TauCeti.GridPoint.ICount)}`ICount` at the strict southwest relation.
+* {forward}`TauCeti.GridPoint.JNumMixed`, {forward}`TauCeti.GridPoint.JMixed`: the mixed numerator
+  with a variable forward relation and strict southwest reverse relation, and its rational half.
+* {forward}`TauCeti.GridPoint.JNum`: the numerator of the symmetrized $`J`-function.
+* {forward}`TauCeti.GridPoint.J`: the rational-valued symmetrized $`J`-function.
+* {forward}`TauCeti.GridState.J`: the specialized form for a pair of grid states.
 
 ## Main results
 
-* `TauCeti.GridPoint.I_image_swap`, `TauCeti.GridPoint.J_image_swap`,
-  `TauCeti.GridState.J_transpose`: the southwest counts and the `J`-function are invariant
+* {forward}`TauCeti.GridPoint.I_image_swap`, {forward}`TauCeti.GridPoint.J_image_swap`,
+  {forward}`TauCeti.GridState.J_transpose`: the southwest counts and the $`J`-function are invariant
   under reflecting the point sets across the diagonal.
-* `TauCeti.GridPoint.I_image_rev`, `TauCeti.GridPoint.JNum_image_rev`,
-  `TauCeti.GridPoint.J_image_rev`, `TauCeti.GridState.J_rotate`: reversing both coordinates of
-  the point sets exchanges the two arguments of the ordered count `I`, while the symmetrized
-  `JNum` and `J` are invariant.
-* `TauCeti.GridPoint.I_graph_eq_card`, `TauCeti.GridState.J_pointSet_eq_card`: graph point-set
-  `J`-pairings as column-index counts.
+* {forward}`TauCeti.GridPoint.I_image_rev`, {forward}`TauCeti.GridPoint.JNum_image_rev`,
+  {forward}`TauCeti.GridPoint.J_image_rev`, {forward}`TauCeti.GridState.J_rotate`: reversing both
+  coordinates of the point sets exchanges the two arguments of the ordered count
+  {forward (full := TauCeti.GridPoint.I)}`I`, while the symmetrized
+  {forward (full := TauCeti.GridPoint.JNum)}`JNum` and $`J` are invariant.
+* {forward}`TauCeti.GridPoint.I_graph_eq_card`, {forward}`TauCeti.GridState.J_pointSet_eq_card`:
+  graph point-set $`J`-pairings as column-index counts.
 
 ## References
 
-The definition follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.3,
-where `J` is the symmetrization of the northeast/southwest point-pair count.
+The definition follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.3,
+where $`J` is the symmetrization of the northeast/southwest point-pair count.
 -/
 
 public section
@@ -66,8 +72,8 @@ namespace GridPoint
 variable {n : ℕ}
 
 /-- A grid point is strictly southwest of another when both its column and row coordinates are
-strictly smaller. This is the affine point-pair relation used in the grid `J`-function; it is
-not the toroidal cyclic order used for rectangles. -/
+strictly smaller. This is the affine point-pair relation used in the grid {forward}`J`-function; it
+is not the toroidal cyclic order used for rectangles. -/
 @[expose] def IsSouthWest (p q : Fin n × Fin n) : Prop :=
   p.1.val < q.1.val ∧ p.2.val < q.2.val
 
@@ -107,10 +113,10 @@ theorem isSouthWest_swap (p q : Fin n × Fin n) :
   unfold IsSouthWest
   exact and_comm
 
-/-- The ordered count of pairs `(p, q) ∈ s × t` related by `r`. The two relations used on grids
-are the strict southwest relation `GridPoint.IsSouthWest`, giving the `J`-function of this file,
-and the weak product order, giving the pairing of grid points against markings sitting at the
-centres of their squares. -/
+/-- The ordered count of pairs $`(p, q) \in s \times t` related by {lean}`r`. The two relations used
+on grids are the strict southwest relation {name}`GridPoint.IsSouthWest`, giving the
+{forward}`J`-function of this file, and the weak product order, giving the pairing of grid points
+against markings sitting at the centres of their squares. -/
 def ICount (r : (Fin n × Fin n) → (Fin n × Fin n) → Prop) [DecidableRel r]
     (s t : Finset (Fin n × Fin n)) : ℕ :=
   ((s ×ˢ t).filter fun pq : (Fin n × Fin n) × (Fin n × Fin n) => r pq.1 pq.2).card
@@ -218,7 +224,7 @@ theorem ICount_graph_eq_card (f g : Fin n → Fin n) :
     Finset.univ_product_univ]
   exact congrArg Finset.card (Finset.filter_congr fun _ _ => Iff.rfl)
 
-/-- The ordered count of pairs `(p, q) ∈ s × t` with `p` strictly southwest of `q`. -/
+/-- The ordered count of pairs $`(p, q) \in s \times t` with $`p` strictly southwest of $`q`. -/
 @[expose] def I (s t : Finset (Fin n × Fin n)) : ℕ :=
   ICount IsSouthWest s t
 
@@ -229,7 +235,7 @@ theorem I_def (s t : Finset (Fin n × Fin n)) :
         IsSouthWest pq.1 pq.2).card :=
   ICount_def IsSouthWest s t
 
-/-- Membership in the finite set counted by `GridPoint.I`. -/
+/-- Membership in the finite set counted by {name}`GridPoint.I`. -/
 theorem mem_filter_product_isSouthWest (s t : Finset (Fin n × Fin n))
   (pq : (Fin n × Fin n) × (Fin n × Fin n)) :
     pq ∈ (s ×ˢ t).filter (fun pq => IsSouthWest pq.1 pq.2) ↔
@@ -407,30 +413,30 @@ theorem JMixed_image_swap
     JMixed r (s.image Prod.swap) (t.image Prod.swap) = JMixed r s t := by
   rw [JMixed, JMixed, JNumMixed_image_swap r hr]
 
-/-- The numerator of the symmetrized `J`-function. Keeping the numerator as a natural number is
-convenient for parity and integrality lemmas before passing to rational values. -/
+/-- The numerator of the symmetrized {forward}`J`-function. Keeping the numerator as a natural
+number is convenient for parity and integrality lemmas before passing to rational values. -/
 @[expose] def JNum (s t : Finset (Fin n × Fin n)) : ℕ :=
   JNumMixed IsSouthWest s t
 
-/-- The numerator of `J` is the sum of the two ordered southwest counts. -/
+/-- The numerator of {forward}`J` is the sum of the two ordered southwest counts. -/
 theorem JNum_def (s t : Finset (Fin n × Fin n)) : JNum s t = I s t + I t s :=
   by simp only [JNum, JNumMixed, I]
 
-/-- The symmetrized numerator of the `J`-function on a point set with itself is even: it is twice
-the ordered southwest count. -/
+/-- The symmetrized numerator of the {forward}`J`-function on a point set with itself is even: it is
+twice the ordered southwest count. -/
 @[simp]
 theorem JNum_self (s : Finset (Fin n × Fin n)) : JNum s s = 2 * I s s := by
   rw [JNum_def, two_mul]
 
-/-- The rational-valued symmetrized grid `J`-function. -/
+/-- The rational-valued symmetrized grid {name}`J`-function. -/
 @[expose] def J (s t : Finset (Fin n × Fin n)) : ℚ :=
   JMixed IsSouthWest s t
 
-/-- The rational-valued `J`-function is half of its symmetrized numerator. -/
+/-- The rational-valued {name}`J`-function is half of its symmetrized numerator. -/
 theorem J_def (s t : Finset (Fin n × Fin n)) : GridPoint.J s t = ((JNum s t : ℕ) : ℚ) / 2 :=
   by simp only [GridPoint.J, JMixed, JNum]
 
-/-- The `J`-function on a point set with itself is an integer, namely the ordered southwest
+/-- The {name}`J`-function on a point set with itself is an integer, namely the ordered southwest
 count. The two southwest comparisons of a pair contribute symmetrically, so the division by two
 is exact. -/
 @[simp]
@@ -439,81 +445,81 @@ theorem J_self (s : Finset (Fin n × Fin n)) : GridPoint.J s s = (I s s : ℚ) :
   push_cast
   ring
 
-/-- The numerator of `J` is symmetric. -/
+/-- The numerator of {name}`J` is symmetric. -/
 theorem JNum_comm (s t : Finset (Fin n × Fin n)) : JNum s t = JNum t s := by
   simp only [JNum, JNumMixed, I, Nat.add_comm]
 
-/-- The grid `J`-function is symmetric. -/
+/-- The grid {name}`J`-function is symmetric. -/
 theorem J_comm (s t : Finset (Fin n × Fin n)) : GridPoint.J s t = GridPoint.J t s := by
   rw [J_def, J_def, JNum_comm]
 
-/-- The numerator of `J` vanishes when the left point set is empty. -/
+/-- The numerator of {name}`J` vanishes when the left point set is empty. -/
 @[simp]
 theorem JNum_empty_left (s : Finset (Fin n × Fin n)) : JNum ∅ s = 0 :=
   JNumMixed_empty_left _ s
 
-/-- The numerator of `J` vanishes when the right point set is empty. -/
+/-- The numerator of {name}`J` vanishes when the right point set is empty. -/
 @[simp]
 theorem JNum_empty_right (s : Finset (Fin n × Fin n)) : JNum s ∅ = 0 :=
   JNumMixed_empty_right _ s
 
-/-- The numerator of `J` is additive in the left point set over disjoint unions. -/
+/-- The numerator of {name}`J` is additive in the left point set over disjoint unions. -/
 theorem JNum_union_left {s₁ s₂ t : Finset (Fin n × Fin n)} (h : Disjoint s₁ s₂) :
     JNum (s₁ ∪ s₂) t = JNum s₁ t + JNum s₂ t :=
   JNumMixed_union_left _ h
 
-/-- The numerator of `J` is additive in the right point set over disjoint unions. -/
+/-- The numerator of {name}`J` is additive in the right point set over disjoint unions. -/
 theorem JNum_union_right {s t₁ t₂ : Finset (Fin n × Fin n)} (h : Disjoint t₁ t₂) :
     JNum s (t₁ ∪ t₂) = JNum s t₁ + JNum s t₂ :=
   JNumMixed_union_right _ h
 
-/-- The numerator of `J` after inserting a fresh point on the left. -/
+/-- The numerator of {name}`J` after inserting a fresh point on the left. -/
 theorem JNum_insert_left {p : Fin n × Fin n} {s t : Finset (Fin n × Fin n)} (h : p ∉ s) :
     JNum (insert p s) t = JNum {p} t + JNum s t :=
   JNumMixed_insert_left _ h
 
-/-- The numerator of `J` after inserting a fresh point on the right. -/
+/-- The numerator of {name}`J` after inserting a fresh point on the right. -/
 theorem JNum_insert_right {p : Fin n × Fin n} {s t : Finset (Fin n × Fin n)} (h : p ∉ t) :
     JNum s (insert p t) = JNum s {p} + JNum s t :=
   JNumMixed_insert_right _ h
 
-/-- `J` vanishes when the left point set is empty. -/
+/-- {name}`J` vanishes when the left point set is empty. -/
 @[simp]
 theorem J_empty_left (s : Finset (Fin n × Fin n)) : GridPoint.J ∅ s = 0 :=
   JMixed_empty_left _ s
 
-/-- `J` vanishes when the right point set is empty. -/
+/-- {name}`J` vanishes when the right point set is empty. -/
 @[simp]
 theorem J_empty_right (s : Finset (Fin n × Fin n)) : GridPoint.J s ∅ = 0 :=
   JMixed_empty_right _ s
 
-/-- The grid `J`-function is additive in the left point set over disjoint unions. -/
+/-- The grid {name}`J`-function is additive in the left point set over disjoint unions. -/
 theorem J_union_left {s₁ s₂ t : Finset (Fin n × Fin n)} (h : Disjoint s₁ s₂) :
     GridPoint.J (s₁ ∪ s₂) t = GridPoint.J s₁ t + GridPoint.J s₂ t :=
   JMixed_union_left _ h
 
-/-- The grid `J`-function is additive in the right point set over disjoint unions. -/
+/-- The grid {name}`J`-function is additive in the right point set over disjoint unions. -/
 theorem J_union_right {s t₁ t₂ : Finset (Fin n × Fin n)} (h : Disjoint t₁ t₂) :
     GridPoint.J s (t₁ ∪ t₂) = GridPoint.J s t₁ + GridPoint.J s t₂ :=
   JMixed_union_right _ h
 
-/-- The grid `J`-function after inserting a fresh point on the left. -/
+/-- The grid {name}`J`-function after inserting a fresh point on the left. -/
 theorem J_insert_left {p : Fin n × Fin n} {s t : Finset (Fin n × Fin n)} (h : p ∉ s) :
     GridPoint.J (insert p s) t = GridPoint.J {p} t + GridPoint.J s t :=
   JMixed_insert_left _ h
 
-/-- The grid `J`-function after inserting a fresh point on the right. -/
+/-- The grid {name}`J`-function after inserting a fresh point on the right. -/
 theorem J_insert_right {p : Fin n × Fin n} {s t : Finset (Fin n × Fin n)} (h : p ∉ t) :
     GridPoint.J s (insert p t) = GridPoint.J s {p} + GridPoint.J s t :=
   JMixed_insert_right _ h
 
-/-- The grid `J`-function is the sum of the pairings with the single points of its right point
+/-- The grid {name}`J`-function is the sum of the pairings with the single points of its right point
 set. -/
 theorem J_eq_sum_singleton_right (s t : Finset (Fin n × Fin n)) :
     GridPoint.J s t = ∑ p ∈ t, GridPoint.J s {p} :=
   JMixed_eq_sum_singleton_right _ s t
 
-/-- The numerator of `J` on singleton point sets records whether either point is southwest of
+/-- The numerator of {name}`J` on singleton point sets records whether either point is southwest of
 the other. -/
 @[simp]
 theorem JNum_singleton_singleton (p q : Fin n × Fin n) :
@@ -521,7 +527,7 @@ theorem JNum_singleton_singleton (p q : Fin n × Fin n) :
       (if IsSouthWest p q then 1 else 0) + (if IsSouthWest q p then 1 else 0) := by
   simp [JNum, JNumMixed]
 
-/-- The `J`-function on singleton point sets is half the number of southwest comparisons
+/-- The {name}`J`-function on singleton point sets is half the number of southwest comparisons
 between the two points. -/
 @[simp]
 theorem J_singleton_singleton (p q : Fin n × Fin n) :
@@ -530,7 +536,7 @@ theorem J_singleton_singleton (p q : Fin n × Fin n) :
         (if IsSouthWest q p then 1 else 0) : ℕ) : ℚ) / 2 := by
   simp [GridPoint.J, JMixed, JNumMixed]
 
-/-- The `J`-function of two comparable singleton point sets is `1 / 2`. -/
+/-- The {name}`J`-function of two comparable singleton point sets is $`1 / 2`. -/
 theorem J_singleton_singleton_of_isSouthWest_or_isSouthWest {p q : Fin n × Fin n}
     (h : IsSouthWest p q ∨ IsSouthWest q p) :
     GridPoint.J {p} {q} = (1 : ℚ) / 2 := by
@@ -552,7 +558,7 @@ theorem J_singleton_singleton_of_isSouthWest_or_isSouthWest {p q : Fin n × Fin 
       exact hpqcoord ⟨Fin.lt_def.mp h.1, Fin.lt_def.mp h.2⟩
     simp [J_singleton_singleton, hpqfin, hqpcoord]
 
-/-- The `J`-function of a singleton with itself is zero. -/
+/-- The {name}`J`-function of a singleton with itself is zero. -/
 theorem J_singleton_self (p : Fin n × Fin n) : GridPoint.J {p} {p} = 0 := by
   rw [J_self, I_singleton_self]
   norm_num
@@ -567,12 +573,12 @@ theorem I_mono_right {s t₁ t₂ : Finset (Fin n × Fin n)} (h : t₁ ⊆ t₂)
     I s t₁ ≤ I s t₂ :=
   ICount_mono_right _ h
 
-/-- The numerator of `J` is monotone in its left point set. -/
+/-- The numerator of {name}`J` is monotone in its left point set. -/
 theorem JNum_mono_left {s₁ s₂ t : Finset (Fin n × Fin n)} (h : s₁ ⊆ s₂) :
     JNum s₁ t ≤ JNum s₂ t :=
   Nat.add_le_add (I_mono_left h) (I_mono_right h)
 
-/-- The numerator of `J` is monotone in its right point set. -/
+/-- The numerator of {name}`J` is monotone in its right point set. -/
 theorem JNum_mono_right {s t₁ t₂ : Finset (Fin n × Fin n)} (h : t₁ ⊆ t₂) :
     JNum s t₁ ≤ JNum s t₂ := by
   rw [JNum_comm s t₁, JNum_comm s t₂]
@@ -584,13 +590,13 @@ theorem I_image_swap (s t : Finset (Fin n × Fin n)) :
     I (s.image Prod.swap) (t.image Prod.swap) = I s t :=
   ICount_image_swap _ isSouthWest_swap s t
 
-/-- The numerator of the `J`-function is invariant under reflecting both point sets across the
+/-- The numerator of the {name}`J`-function is invariant under reflecting both point sets across the
 diagonal. -/
 theorem JNum_image_swap (s t : Finset (Fin n × Fin n)) :
     JNum (s.image Prod.swap) (t.image Prod.swap) = JNum s t :=
   JNumMixed_image_swap _ isSouthWest_swap s t
 
-/-- The symmetrized grid `J`-function is invariant under reflecting both point sets across the
+/-- The symmetrized grid {name}`J`-function is invariant under reflecting both point sets across the
 diagonal. -/
 theorem J_image_swap (s t : Finset (Fin n × Fin n)) :
     GridPoint.J (s.image Prod.swap) (t.image Prod.swap) = GridPoint.J s t :=
@@ -622,9 +628,9 @@ private theorem prodMap_prodMap_rev_injective :
   prodMap_rev_injective.prodMap prodMap_rev_injective
 
 /-- The ordered southwest count is invariant, up to exchanging the two point sets, under reversing
-both coordinates of both point sets. The reversal turns each southwest comparison into the
-opposite comparison, so the count of southwest pairs from `s` to `t` becomes the count from `t`
-to `s`. -/
+both coordinates of both point sets. The reversal turns each southwest comparison into the opposite
+comparison, so the count of southwest pairs from {lean}`s` to {lean}`t` becomes the count from
+{lean}`t` to {lean}`s`. -/
 theorem I_image_rev (s t : Finset (Fin n × Fin n)) :
     I (s.image (Prod.map Fin.rev Fin.rev)) (t.image (Prod.map Fin.rev Fin.rev)) = I t s := by
   classical
@@ -636,20 +642,20 @@ theorem I_image_rev (s t : Finset (Fin n × Fin n)) :
   refine congrArg Finset.card (Finset.filter_congr fun pq _ => ?_)
   simpa using isSouthWest_rev pq.1 pq.2
 
-/-- The numerator of the `J`-function is invariant under reversing both coordinates of both point
-sets. The two ordered counts are exchanged by the reversal, and their sum is symmetric. -/
+/-- The numerator of the {name}`J`-function is invariant under reversing both coordinates of both
+point sets. The two ordered counts are exchanged by the reversal, and their sum is symmetric. -/
 theorem JNum_image_rev (s t : Finset (Fin n × Fin n)) :
     JNum (s.image (Prod.map Fin.rev Fin.rev)) (t.image (Prod.map Fin.rev Fin.rev)) = JNum s t := by
   rw [JNum_def, JNum_def, I_image_rev, I_image_rev, Nat.add_comm]
 
-/-- The symmetrized grid `J`-function is invariant under reversing both coordinates of both point
-sets. -/
+/-- The symmetrized grid {name}`J`-function is invariant under reversing both coordinates of both
+point sets. -/
 theorem J_image_rev (s t : Finset (Fin n × Fin n)) :
     GridPoint.J (s.image (Prod.map Fin.rev Fin.rev)) (t.image (Prod.map Fin.rev Fin.rev))
       = GridPoint.J s t := by
   rw [J_def, J_def, JNum_image_rev]
 
-/-- The ordered southwest count of two graph point sets is the number of column pairs `c < d`
+/-- The ordered southwest count of two graph point sets is the number of column pairs $`c < d`
 where the source row precedes the target row. This graph-level statement does not require either
 row assignment to be a permutation. -/
 theorem I_graph_eq_card (f g : Fin n → Fin n) :
@@ -666,46 +672,48 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The grid `J`-function applied to the point sets of two grid states. -/
+/-- The grid {name}`J`-function applied to the point sets of two grid states. -/
 @[expose] def J (x y : GridState n) : ℚ :=
   GridPoint.J x.pointSet y.pointSet
 
-/-- The state-level grid `J`-function is the point-set `J`-function on state point sets. -/
+/-- The state-level grid {name}`J`-function is the point-set {name}`J`-function on state point sets.
+-/
 @[simp]
 theorem J_def (x y : GridState n) : GridState.J x y = GridPoint.J x.pointSet y.pointSet :=
   rfl
 
-/-- The state-level grid `J`-function is symmetric. -/
+/-- The state-level grid {name}`J`-function is symmetric. -/
 theorem J_comm (x y : GridState n) : GridState.J x y = GridState.J y x :=
   GridPoint.J_comm x.pointSet y.pointSet
 
-/-- The state-level grid `J`-function is invariant under reflecting both states across the
+/-- The state-level grid {name}`J`-function is invariant under reflecting both states across the
 diagonal. -/
 theorem J_transpose (x y : GridState n) :
     GridState.J x.transpose y.transpose = GridState.J x y := by
   rw [J_def, J_def, transpose_pointSet, transpose_pointSet, GridPoint.J_image_swap]
 
-/-- The state-level grid `J`-function is invariant under the half-turn rotation of both states. -/
+/-- The state-level grid {name}`J`-function is invariant under the half-turn rotation of both
+states. -/
 theorem J_rotate (x y : GridState n) :
     GridState.J x.rotate y.rotate = GridState.J x y := by
   rw [J_def, J_def, rotate_pointSet, rotate_pointSet, GridPoint.J_image_rev]
 
 /-- The ordered southwest count of the point sets of two grid states is the number of column
-pairs `c < d` at which the source row precedes the target row. -/
+pairs $`c < d` at which the source row precedes the target row. -/
 theorem I_pointSet_eq_card (x y : GridState n) :
     GridPoint.I x.pointSet y.pointSet =
       (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ x p.1 < y p.2).card := by
   rw [pointSet, pointSet, GridPoint.I_graph_eq_card]
 
-/-- The symmetrized numerator of the grid `J`-function on two state point sets, as a sum of two
-column-index counts. -/
+/-- The symmetrized numerator of the grid {name}`J`-function on two state point sets, as a sum of
+two column-index counts. -/
 theorem JNum_pointSet_eq_card (x y : GridState n) :
     GridPoint.JNum x.pointSet y.pointSet =
       (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ x p.1 < y p.2).card +
         (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ y p.1 < x p.2).card := by
   rw [GridPoint.JNum_def, I_pointSet_eq_card, I_pointSet_eq_card]
 
-/-- The rational grid `J`-function on two state point sets is half the sum of the two
+/-- The rational grid {name}`J`-function on two state point sets is half the sum of the two
 column-index counts. -/
 theorem J_pointSet_eq_card (x y : GridState n) :
     GridState.J x y =
@@ -714,17 +722,17 @@ theorem J_pointSet_eq_card (x y : GridState n) :
         / 2 := by
   rw [GridState.J_def, GridPoint.J_def, JNum_pointSet_eq_card]
 
-/-- The self southwest count of a grid state is the number of *non-inversions* of its
-permutation: column pairs `c < d` whose occupied rows are in the same order. -/
+/-- The self southwest count of a grid state is the number of _non-inversions_ of its
+permutation: column pairs $`c < d` whose occupied rows are in the same order. -/
 theorem I_self_pointSet_eq_card (x : GridState n) :
     GridPoint.I x.pointSet x.pointSet =
       (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ x p.1 < x p.2).card :=
   I_pointSet_eq_card x x
 
 /-- The non-inversions and the inversions of a grid state partition the ordered column pairs: the
-number of pairs `c < d` with `x c < x d` plus the number with `x d < x c` is the total number of
-pairs `c < d`. The state's permutation is injective, so on each ordered column pair exactly one of
-the two strict row comparisons holds. -/
+number of pairs $`c < d` with $`x(c) < x(d)` plus the number with $`x(d) < x(c)` is the total number
+of pairs $`c < d`. The state's permutation is injective, so on each ordered column pair exactly one
+of the two strict row comparisons holds. -/
 theorem card_filter_noninversion_add_card_filter_inversion (x : GridState n) :
     (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ x p.1 < x p.2).card +
         (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ x p.2 < x p.1).card =

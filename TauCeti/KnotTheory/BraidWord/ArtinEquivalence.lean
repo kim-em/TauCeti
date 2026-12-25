@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.BraidWord.BraidRelation
 public import TauCeti.KnotTheory.BraidWord.Commute
 
+set_option doc.verso true
+
 /-!
 # Artin relations in braid-word closures
 
@@ -94,9 +96,9 @@ theorem length_eq {w w' : BraidWord n} (h : ArtinEquiv w w') : w.length = w'.len
   h.induction ArtinStep.length_eq (fun _ ↦ rfl) (fun _ ih ↦ ih.symm)
     (fun _ _ ih ih' ↦ ih.trans ih')
 
-/-- **Free cancellation is needed**: the word `σ₀ σ₀⁻¹` and the empty word both represent the
-trivial braid on two strands, but Artin moves alone do not relate them, since they preserve
-length. -/
+/-- *Free cancellation is needed*: the word $`\sigma_0 \sigma_0^{-1}` and the empty word both
+represent the trivial braid on two strands, but Artin moves alone do not relate them, since they
+preserve length. -/
 theorem _root_.TauCeti.BraidWord.not_artinEquiv_cancel_nil :
     ¬ ArtinEquiv ([(0, 1), (0, -1)] : BraidWord 2) [] :=
   fun h ↦ by simpa using h.length_eq

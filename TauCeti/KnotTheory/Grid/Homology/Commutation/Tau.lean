@@ -7,37 +7,46 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.Commutation.Basic
 public import TauCeti.KnotTheory.Grid.Homology.Tau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutation maps with a homotopy inverse up to `U ^ k`, and the invariant `τ`
+# Commutation maps with a homotopy inverse up to $`U^k`, and the invariant $`\tau`
 
-Let `C` be a column turn at the columns `a = C.column` and `b = finRotate n a` of a knot grid `G`,
-and let `G' = G.swapColumns a b`. Write `Φ : GC⁻(G) → GC⁻(G')` for the commutation map of `C`
-and `Ψ : GC⁻(G') → GC⁻(G)` for the commutation map of `G'` turning at the same columns in
-another row `t`; the target of `Ψ` is the complex of `G'.swapColumns a b`, which is `G`.
+Let $`C` be a column turn at the columns $`a`, the column of $`C`, and
+$`b = \operatorname{finRotate}(n, a)` of a knot grid $`G`, and let
+$`G' = \operatorname{swapColumns}(G, a, b)`. Write $`\Phi : GC^-(G) \to GC^-(G')` for the
+commutation map of $`C` and $`\Psi : GC^-(G') \to GC^-(G)` for the commutation map of $`G'` turning
+at the same columns in another row $`t`; the target of $`\Psi` is the complex of
+$`\operatorname{swapColumns}(G', a, b)`, which is $`G`.
 
-Suppose `ΨΦ` is chain homotopic to multiplication by a polynomial `p` with `p(U, …, U) = U ^ k`.
-Since `ΨΦ` then acts on `GH⁻(G)` as `p`
-(`GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap`), the induced
-`K[U]`-linear maps `Φ_*` and `Ψ_*` satisfy `Ψ_* ∘ Φ_* = U ^ k`. So `Φ_*` reflects torsion,
-`GH⁻(G')` is not torsion if `GH⁻(G)` is not
-(`GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`), and the comparison lemma
-`GridDiagram.IsKnot.tau_le_tau_sub_of_comp_eq_X_pow_smul` bounds `τ(G')` by `τ(G)` minus the
-Alexander degree of `Φ` (`GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`). The crossing change
-inequality, in `CrossingChange/Tau.lean`, applies this in both directions.
+Suppose $`\Psi\Phi` is chain homotopic to multiplication by a polynomial $`p` with
+$`p(U, \ldots, U) = U^k`. Since $`\Psi\Phi` then acts on $`GH^-(G)` as $`p`
+({name (full := TauCeti.GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap)}`GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap`),
+the induced $`K[U]`-linear maps $`\Phi_*` and $`\Psi_*` satisfy $`\Psi_* \circ \Phi_* = U^k`. So
+$`\Phi_*` reflects torsion, $`GH^-(G')` is not torsion if $`GH^-(G)` is not
+({forward (full := TauCeti.GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy)}`GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`),
+and the comparison lemma
+{name (full := TauCeti.GridDiagram.IsKnot.tau_le_tau_sub_of_comp_eq_X_pow_smul)}`GridDiagram.IsKnot.tau_le_tau_sub_of_comp_eq_X_pow_smul`
+bounds $`\tau(G')` by $`\tau(G)` minus the Alexander degree of $`\Phi`
+({forward (full := TauCeti.GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy)}`GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`).
+The crossing change inequality, in {module -checked}`TauCeti.KnotTheory.Grid.CrossingChange.Tau`,
+applies this in both directions.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`: for a knot grid and
-  `ΨΦ ≃ p` with `p(U, …, U) = U ^ k`, `GH⁻(G')` is not torsion when `GH⁻(G)` is not.
-* `TauCeti.GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`: in that case `τ(G')` is at most
-  `τ(G)` minus the Alexander degree of `Φ`.
+* {forward}`TauCeti.GridDiagram.IsKnot.not_isTorsion_swapColumns_of_homotopy`: for a knot grid and
+  $`\Psi\Phi \simeq p` with $`p(U, \ldots, U) = U^k`, $`GH^-(G')` is not torsion when $`GH^-(G)` is
+  not.
+* {forward}`TauCeti.GridDiagram.IsKnot.tau_swapColumns_le_of_homotopy`: in that case $`\tau(G')` is
+  at most $`\tau(G)` minus the Alexander degree of $`\Phi`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 6.1 and 6.2: maps between grid complexes and the resulting
-  inequalities for `τ`.
+  inequalities for $`\tau`.
 -/
 
 public section
@@ -57,7 +66,7 @@ local notation "a" => C.column
 local notation "b" => finRotate n C.column
 local notation "G'" => G.swapColumns a b
 
-/-- The identity of `GH⁻` as a `K[U]`-linear equivalence between two equal knot grids. -/
+/-- The identity of $`GH^-` as a $`K[U]`-linear equivalence between two equal knot grids. -/
 private noncomputable def linearEquivOfEq {G₁ : GridDiagram n} (h₁ : G₁.IsKnot) (h : G₁ = G) :
     letI := h₁.unblockedHomologyModule K
     letI := hG.unblockedHomologyModule K
@@ -76,9 +85,10 @@ private theorem linearEquivOfEq_unblockedHomologyClass {G₁ : GridDiagram n} (h
   subst h
   rfl
 
-/-- The `K[U]`-linear map `GH⁻(G') → GH⁻(G)` induced by the commutation map back, turning at the
-columns of `C` in row `t`. Its natural target is `GH⁻` of `G'.swapColumns a b`, which is read as
-`GH⁻(G)` through the identity of the two diagrams. -/
+/-- The $`K[U]`-linear map $`GH^-(G') \to GH^-(G)` induced by the commutation map back, turning at
+the columns of {name}`C` in row {lean}`t`. Its natural target is $`GH^-` of
+$`\operatorname{swapColumns}(G', a, b)`, which is read as $`GH^-(G)` through the identity of the two
+diagrams. -/
 private noncomputable def returnLinearMap :
     letI := (hG.swapColumns a b).unblockedHomologyModule K
     letI := hG.unblockedHomologyModule K
@@ -91,8 +101,8 @@ private noncomputable def returnLinearMap :
     (hG.swapColumns a b).unblockedHomologyCommutationLinearMap K (C.withTurnRow t)
 
 variable {K C t} in
-/-- If `ΨΦ` is chain homotopic to multiplication by a polynomial `p` with `p(U, …, U) = U ^ k`,
-the return map is a left inverse of `Φ_*` up to `U ^ k`. -/
+/-- If $`\Psi\Phi` is chain homotopic to multiplication by a polynomial {lean}`p` with
+$`p(U, \ldots, U) = U^k`, the return map is a left inverse of $`\Phi_*` up to $`U^k`. -/
 private theorem returnLinearMap_unblockedHomologyCommutationMap
     {H : GridChainMinus K n →ₗ[MvPolynomial (Fin n) K] GridChainMinus K n}
     {p : MvPolynomial (Fin n) K} {k : ℕ}
@@ -112,9 +122,9 @@ private theorem returnLinearMap_unblockedHomologyCommutationMap
     unblockedHomologyCommutationMap_unblockedHomologyClass]
   exact linearEquivOfEq_unblockedHomologyClass ..
 
-/-- If `ΨΦ` is chain homotopic to multiplication by a polynomial `p` with `p(U, …, U) = U ^ k`,
-then `GH⁻(G')` is not a torsion `K[U]`-module as soon as `GH⁻(G)` is not: `Φ_*` reflects torsion,
-since it has a left inverse up to `U ^ k`. -/
+/-- If $`\Psi\Phi` is chain homotopic to multiplication by a polynomial {lean}`p` with
+$`p(U, \ldots, U) = U^k`, then $`GH^-(G')` is not a torsion $`K[U]`-module as soon as $`GH^-(G)` is
+not: $`\Phi_*` reflects torsion, since it has a left inverse up to $`U^k`. -/
 theorem not_isTorsion_swapColumns_of_homotopy
     (H : GridChainMinus K n →ₗ[MvPolynomial (Fin n) K] GridChainMinus K n)
     {p : MvPolynomial (Fin n) K} {k : ℕ}
@@ -135,9 +145,10 @@ theorem not_isTorsion_swapColumns_of_homotopy
       (hG.returnLinearMap_unblockedHomologyCommutationMap hp hH)).le
       (Submodule.mem_comap.mpr ((Submodule.mem_torsion_iff _).mpr (@hT' _)))
 
-/-- **Comparison of `τ` along a column turn with a homotopy inverse up to `U ^ k`.** If `ΨΦ` is
-chain homotopic to multiplication by a polynomial `p` with `p(U, …, U) = U ^ k` and `GH⁻(G)` is not
-torsion, then `τ(G')` is at most `τ(G)` minus the Alexander degree of the commutation map `Φ`. -/
+/-- *Comparison of $`\tau` along a column turn with a homotopy inverse up to $`U^k`.* If $`\Psi\Phi`
+is chain homotopic to multiplication by a polynomial {lean}`p` with $`p(U, \ldots, U) = U^k` and
+$`GH^-(G)` is not torsion, then $`\tau(G')` is at most $`\tau(G)` minus the Alexander degree of the
+commutation map $`\Phi`. -/
 theorem tau_swapColumns_le_of_homotopy
     (H : GridChainMinus K n →ₗ[MvPolynomial (Fin n) K] GridChainMinus K n)
     {p : MvPolynomial (Fin n) K} {k : ℕ}

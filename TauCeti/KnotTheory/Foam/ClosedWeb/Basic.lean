@@ -12,22 +12,25 @@ public import Mathlib.Logic.Equiv.Prod
 public import Mathlib.Logic.Equiv.Sum
 public import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unlabelled closed webs
 
 A closed web is a finite oriented trivalent graph together with vertex-free circles.
-An interval edge has distinct source and target *ends*, even if both lie at one vertex.
+An interval edge has distinct source and target _ends_, even if both lie at one vertex.
 
-At a trivalent vertex the merge/split orientation singles out one end. Starting the cyclic
-order at that end gives a canonical numbering by `Fin 3`: slot zero is the odd end, and slots
-one and two follow it in cyclic order. Thus `ClosedWeb.ends` records precisely incidence,
-cyclic order and orientation, without choosing an additional basepoint of the cyclic order.
-The direction `false` denotes a source end and `true` a target end. A vertex is a merge when
-its odd end is a source, and a split when its odd end is a target.
-For the compatible surface rotation, use the stored cyclic order at split vertices and
-its inverse at merge vertices. Planarity of this rotation system is a separate condition,
-not imposed by this record; higher-genus structures are allowed.
+At a trivalent vertex the merge/split orientation singles out one end. Starting the cyclic order at
+that end gives a canonical numbering by {lean}`Fin 3`: slot zero is the odd end, and slots one and
+two follow it in cyclic order. Thus {forward (full := TauCeti.ClosedWeb.ends)}`ClosedWeb.ends`
+records precisely incidence, cyclic order and orientation, without choosing an additional basepoint
+of the cyclic order. The direction {name}`false` denotes a source end and {name}`true` a target end.
+A vertex is a merge when its odd end is a source, and a split when its odd end is a target. For the
+compatible surface rotation, use the stored cyclic order at split vertices and its inverse at merge
+vertices. Planarity of this rotation system is a separate condition, not imposed by this record;
+higher-genus structures are allowed.
 
 This file supplies incidence fibres, isomorphisms, orientation reversal, mirror reversal,
 and disjoint union. Nilvalent webs have no vertices and consist solely of circles; in
@@ -376,10 +379,11 @@ theorem trans_assoc {U T : ClosedWeb} (f : W.Iso V) (g : V.Iso U) (h : U.Iso T) 
 
 end Iso
 
-/-! The record constructors below are reducible so their finite vertex, edge and circle
-carriers compute. This lets incidence maps be used without equality transports of types.
-Their characteristic ends equations are explicit rewrite lemmas, not simp lemmas: generic
-`Equiv` simp rules already reduce their left-hand sides, so `simpNF` rejects those annotations. -/
+/-! The record constructors below are reducible so their finite vertex, edge and circle carriers
+compute. This lets incidence maps be used without equality transports of types. Their characteristic
+ends equations are explicit rewrite lemmas, not simp lemmas: generic {name}`Equiv` simp rules
+already reduce their left-hand sides, so
+{name (full := Batteries.Linter.simpNF)}`simpNF` rejects those annotations. -/
 
 /-- Transport all finite incidence data along bijections of vertices, edges and circles. -/
 abbrev relabel {V E C : Type v}

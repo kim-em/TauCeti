@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.BraidWord.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of braid words modulo moves
 
-Braid words modulo Artin relations and free cancellation (`TauCeti.BraidWord.WordEquiv`) form a
-group `TauCeti.BraidWordGroup n` under concatenation: the relation is a congruence for
-concatenation (`TauCeti.BraidWord.WordEquiv.append`), the empty word is the identity, and the
-inverse of a word is its reverse with every sign negated. The represented braid
-`TauCeti.BraidWord.toBraid` descends to a multiplicative equivalence
-`TauCeti.BraidWordGroup.toBraidMulEquiv` with the braid group `TauCeti.BraidGroup n`. It is
-multiplicative by `TauCeti.BraidWord.toBraid_append`, injective by the completeness of the moves
-(`TauCeti.BraidWord.toBraid_eq_iff_wordEquiv`) and surjective by
-`TauCeti.BraidWord.toBraid_surjective`. A closure invariant which respects the moves is therefore
-a function on the braid group.
+Braid words modulo Artin relations and free cancellation ({name}`TauCeti.BraidWord.WordEquiv`) form
+a group {forward_lean}`TauCeti.BraidWordGroup n` under concatenation: the relation is a congruence
+for concatenation ({name}`TauCeti.BraidWord.WordEquiv.append`), the empty word is the identity, and
+the inverse of a word is its reverse with every sign negated. The represented braid
+{name}`TauCeti.BraidWord.toBraid` descends to a multiplicative equivalence
+{forward}`TauCeti.BraidWordGroup.toBraidMulEquiv` with the braid group
+{forward_lean}`TauCeti.BraidGroup n`. It is multiplicative by
+{name}`TauCeti.BraidWord.toBraid_append`, injective by the completeness of the moves
+({name}`TauCeti.BraidWord.toBraid_eq_iff_wordEquiv`) and surjective by
+{name}`TauCeti.BraidWord.toBraid_surjective`. A closure invariant which respects the moves is
+therefore a function on the braid group.
 
-Free cancellation is needed: Artin steps preserve the length of a word, so the one-letter-pair
-word `[(0, 1), (0, -1)]` and the empty word, which both represent `1` in `B₂`, are not related by
-Artin steps alone (`TauCeti.BraidWord.not_artinEquiv_cancel_nil`).
+Free cancellation is needed: Artin steps preserve the length of a word, so the one-letter-pair word
+$`[(0, 1), (0, -1)]` and the empty word, which both represent $`1` in $`B_2`, are not related by
+Artin steps alone ({name}`TauCeti.BraidWord.not_artinEquiv_cancel_nil`).
 
 ## Main definitions
 
-* `TauCeti.BraidWordGroup n`: braid words on `n` strands modulo `WordEquiv`, as a group, with
-  `TauCeti.BraidWordGroup.lift` for functions invariant under the moves.
-* `TauCeti.BraidWordGroup.toBraidMulEquiv`: **braid words modulo moves are the braid group.**
+* {forward_lean}`TauCeti.BraidWordGroup n`: braid words on $`n` strands modulo
+  {name}`TauCeti.BraidWord.WordEquiv`, as a group, with {forward}`TauCeti.BraidWordGroup.lift` for
+  functions invariant under the moves.
+* {forward}`TauCeti.BraidWordGroup.toBraidMulEquiv`: *braid words modulo moves are the braid group.*
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 1 (the Artin presentation).
 -/
 
@@ -71,7 +76,7 @@ def lift {α : Sort*} (f : BraidWord n → α) (hf : ∀ w w', BraidWord.WordEqu
     BraidWordGroup n → α :=
   Quotient.lift (s := BraidWord.wordSetoid n) f hf
 
-/-- The lift of `f` takes the class of `w` to `f w`. -/
+/-- The lift of {lean}`f` takes the class of {lean}`w` to {lean}`f w`. -/
 @[simp]
 theorem lift_mk {α : Sort*} (f : BraidWord n → α)
     (hf : ∀ w w', BraidWord.WordEquiv w w' → f w = f w') (w : BraidWord n) :
@@ -134,7 +139,7 @@ def toBraid : BraidWordGroup n →* BraidGroup n where
 
 @[simp] theorem toBraid_mk (w : BraidWord n) : toBraid (mk w) = w.toBraid := (rfl)
 
-/-- **Braid words modulo moves are the braid group**: the represented braid is a multiplicative
+/-- *Braid words modulo moves are the braid group*: the represented braid is a multiplicative
 equivalence from classes of braid words modulo Artin relations and free cancellation to the braid
 group. -/
 noncomputable def toBraidMulEquiv : BraidWordGroup n ≃* BraidGroup n :=

@@ -8,6 +8,9 @@ module
 import Mathlib.Tactic.Ring
 public import TauCeti.KnotTheory.Grid.Gradings
 public import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading changes across a rectangle move
@@ -20,47 +23,51 @@ Two grading functions with the same changes across rectangles agree everywhere o
 at one grid state, by rectangle connectivity.
 
 The two Maslov gradings split the same way: their difference is the change in the state's
-`J`-self-pairing minus twice the change in the marking pairing,
-`M_O(x) - M_O(y) = (J(x, x) - J(y, y)) - 2 (J_O(x) - J_O(y))`, and similarly for `M_X`. The
+$`J`-self-pairing minus twice the change in the marking pairing,
+$`M_O(x) - M_O(y) = (J(x, x) - J(y, y)) - 2 (J_O(x) - J_O(y))`, and similarly for $`M_X`. The
 state-self-pairing term is identical in both Maslov gradings, so it cancels in the Alexander
 grading, leaving the clean marking-only identity
-`A(x) - A(y) = (J_X(x) - J_X(y)) - (J_O(x) - J_O(y))`. None of these three reductions needs any
-relationship between `x` and `y`.
+$`A(x) - A(y) = (J_X(x) - J_X(y)) - (J_O(x) - J_O(y))`. None of these three reductions needs any
+relationship between $`x` and $`y`.
 
-When `y` is obtained from `x` by a rectangle move `R : GridRectangleBetween x y`, the two states
-share all but two of their occupied squares (`RectangleSwap.lean`), so each marking pairing
-`J_O(x) - J_O(y)` collapses to a difference of four corner `JCenter`-singletons: the source
-corners `(left, bottom)`, `(right, top)` against the target corners `(left, top)`,
-`(right, bottom)`.
-For Maslov gradings the state self-pairing does not cancel, so this file also localizes its
-change to the moving corners and their pairings with the shared part of the two states. Feeding
-these localized formulas back into the grading reductions removes the opaque whole-state
-self-pairing term from the rectangle Maslov formulas, while the Alexander formula remains purely
-marking-local because the state self-pairing cancels there.
+When $`y` is obtained from $`x` by a rectangle move
+{forward_lean (ns := TauCeti)}`(R : GridRectangleBetween x y)`, the two states share all but two of
+their occupied squares (the rectangle-swap file), so each marking pairing $`J_O(x) - J_O(y)`
+collapses to a difference of four corner
+{forward_lean (ns := TauCeti.GridPoint)}`JCenter`-singletons: the source corners
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(left, bottom)`,
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(right, top)` against the target corners
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(left, top)`,
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(right, bottom)`. For Maslov gradings the state
+self-pairing does not cancel, so this file also localizes its change to the moving corners and their
+pairings with the shared part of the two states. Feeding these localized formulas back into the
+grading reductions removes the opaque whole-state self-pairing term from the rectangle Maslov
+formulas, while the Alexander formula remains purely marking-local because the state self-pairing
+cancels there.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovO_sub_maslovO_eq`, `TauCeti.GridDiagram.maslovX_sub_maslovX_eq`: the
-  difference of a Maslov grading at two states splits into the state self-pairing change and
-  twice the marking pairing change.
-* `TauCeti.GridDiagram.alexander_sub_alexander_eq`: the Alexander grading change is the difference
-  of the two marking pairing changes; the state self-pairing cancels.
-* `TauCeti.GridRectangleBetween.JCenter_pointSet_sub_eq`: across a rectangle move, the change in
-  the marking pairing of a state's points against an arbitrary fixed point set collapses to the
-  four moving corners.
-* `TauCeti.GridDiagram.JO_sub_JO_eq`, `TauCeti.GridDiagram.JX_sub_JX_eq`: across a
+* {forward}`TauCeti.GridDiagram.maslovO_sub_maslovO_eq`,
+  {forward}`TauCeti.GridDiagram.maslovX_sub_maslovX_eq`: the difference of a Maslov grading at two
+  states splits into the state self-pairing change and twice the marking pairing change.
+* {forward}`TauCeti.GridDiagram.alexander_sub_alexander_eq`: the Alexander grading change is the
+  difference of the two marking pairing changes; the state self-pairing cancels.
+* {forward}`TauCeti.GridRectangleBetween.JCenter_pointSet_sub_eq`: across a rectangle move, the
+  change in the marking pairing of a state's points against an arbitrary fixed point set collapses
+  to the four moving corners.
+* {forward}`TauCeti.GridDiagram.JO_sub_JO_eq`, {forward}`TauCeti.GridDiagram.JX_sub_JX_eq`: across a
   rectangle move the marking pairing change is a difference of four corner
-  `JCenter`-singletons.
-* `TauCeti.GridRectangleBetween.J_self_sub_J_self_eq`: across a rectangle move, the state
+  {forward_lean (ns := TauCeti.GridPoint)}`JCenter`-singletons.
+* {forward}`TauCeti.GridRectangleBetween.J_self_sub_J_self_eq`: across a rectangle move, the state
   self-pairing change is localized to the moving corners and the shared state points.
-* `TauCeti.GridDiagram.alexander_change_rectangle`,
-  `TauCeti.GridDiagram.maslovO_change_rectangle`,
-  `TauCeti.GridDiagram.maslovX_change_rectangle`: the grading changes across a rectangle move,
-  localized to the four corners.
+* {forward}`TauCeti.GridDiagram.alexander_change_rectangle`,
+  {forward}`TauCeti.GridDiagram.maslovO_change_rectangle`,
+  {forward}`TauCeti.GridDiagram.maslovX_change_rectangle`: the grading changes across a rectangle
+  move, localized to the four corners.
 
 ## References
 
-The formulas follow the `J`-function bookkeeping in Ozsváth--Stipsicz--Szabó, *Grid Homology for
+The formulas follow the $`J`-function bookkeeping in Ozsváth--Stipsicz--Szabó, *Grid Homology for
 Knots and Links*, Chapters 3 and 4.
 -/
 
@@ -72,16 +79,16 @@ namespace GridPoint
 
 variable {n : ℕ}
 
-/-- Splitting a two-point insertion out of the left argument of the `J`-function. The two fresh
-points contribute their singleton pairings and the rest is untouched; this is the bookkeeping a
-corner-localized grading-change computation rests on. -/
+/-- Splitting a two-point insertion out of the left argument of the {name}`J`-function. The two
+fresh points contribute their singleton pairings and the rest is untouched; this is the bookkeeping
+a corner-localized grading-change computation rests on. -/
 private theorem J_insert_pair_left {S P : Finset (Fin n × Fin n)} {a b : Fin n × Fin n}
     (hab : a ∉ insert b S) (hb : b ∉ S) :
     GridPoint.J (insert a (insert b S)) P =
       GridPoint.J {a} P + GridPoint.J {b} P + GridPoint.J S P := by
   rw [GridPoint.J_insert_left hab, GridPoint.J_insert_left hb, add_assoc]
 
-/-- Splitting a two-point insertion out of the right argument of the `J`-function. -/
+/-- Splitting a two-point insertion out of the right argument of the {name}`J`-function. -/
 private theorem J_insert_pair_right {S P : Finset (Fin n × Fin n)} {a b : Fin n × Fin n}
     (hab : a ∉ insert b S) (hb : b ∉ S) :
     GridPoint.J P (insert a (insert b S)) =
@@ -112,15 +119,17 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n} (R : GridRectangleBetween x y)
 
-/-- The source corner `(left, bottom)` is distinct from the other source corner `(right, top)`
-and avoids the shared part of the two states, so it does not lie in their insertion. -/
+/-- The source corner {lean}`(left, bottom)` is distinct from the other source corner
+{lean}`(right, top)` and avoids the shared part of the two states, so it does not lie in their
+insertion. -/
 private theorem left_bottom_notMem_insert_inter :
     (R.left, R.bottom) ∉ insert (R.right, R.top) (x.pointSet ∩ y.pointSet) := by
   simp only [Finset.mem_insert, not_or]
   exact ⟨fun h => R.left_ne_right (Prod.ext_iff.mp h).1, R.left_bottom_notMem_inter⟩
 
-/-- The target corner `(left, top)` is distinct from the other target corner `(right, bottom)`
-and avoids the shared part of the two states, so it does not lie in their insertion. -/
+/-- The target corner {lean}`(left, top)` is distinct from the other target corner
+{lean}`(right, bottom)` and avoids the shared part of the two states, so it does not lie in their
+insertion. -/
 private theorem left_top_notMem_insert_inter :
     (R.left, R.top) ∉ insert (R.right, R.bottom) (x.pointSet ∩ y.pointSet) := by
   simp only [Finset.mem_insert, not_or]
@@ -128,7 +137,7 @@ private theorem left_top_notMem_insert_inter :
 
 /-- Across a rectangle move, the change in the state self-pairing is localized to the four
 moving corners and their pairings with the shared part of the two states. This removes the
-opaque `GridState.J x x - GridState.J y y` term from the Maslov grading-change formulas. -/
+opaque {lean}`GridState.J x x - GridState.J y y` term from the Maslov grading-change formulas. -/
 theorem J_self_sub_J_self_eq :
     GridState.J x x - GridState.J y y =
       2 * ((GridPoint.J {(R.left, R.bottom)} {(R.right, R.top)} +
@@ -148,10 +157,10 @@ theorem J_self_sub_J_self_eq :
   ring
 
 /-- Across a rectangle move, the change in the pairing of a state's points against an arbitrary
-fixed point set `P` collapses to the four moving corners: the source corners `(left, bottom)`,
-`(right, top)` against the target corners `(left, top)`, `(right, bottom)`. The shared part of the
-two states cancels. The marking-pairing localizations specialize this at the `O`- and
-`X`-marking sets. -/
+fixed point set {lean}`P` collapses to the four moving corners: the source corners
+{lean}`(left, bottom)`, {lean}`(right, top)` against the target corners {lean}`(left, top)`,
+{lean}`(right, bottom)`. The shared part of the two states cancels. The marking-pairing
+localizations specialize this at the $`O`- and $`X`-marking sets. -/
 theorem JCenter_pointSet_sub_eq (P : Finset (Fin n × Fin n)) :
     GridPoint.JCenter x.pointSet P - GridPoint.JCenter y.pointSet P =
       (GridPoint.JCenter {(R.left, R.bottom)} P + GridPoint.JCenter {(R.right, R.top)} P) -
@@ -188,8 +197,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The difference of the `O`-Maslov grading at two grid states splits into the change in the
-state self-pairing and twice the change in the `O`-marking pairing. The two states need not be
+/-- The difference of the {name}`O`-Maslov grading at two grid states splits into the change in the
+state self-pairing and twice the change in the {name}`O`-marking pairing. The two states need not be
 related: this is the algebraic shape of the grading formula. -/
 theorem maslovO_sub_maslovO_eq (x y : GridState n) :
     G.maslovO x - G.maslovO y =
@@ -197,8 +206,8 @@ theorem maslovO_sub_maslovO_eq (x y : GridState n) :
   rw [maslovO_def, maslovO_def]
   ring
 
-/-- The difference of the `X`-Maslov grading at two grid states splits into the change in the
-state self-pairing and twice the change in the `X`-marking pairing. -/
+/-- The difference of the {name}`X`-Maslov grading at two grid states splits into the change in the
+state self-pairing and twice the change in the {name}`X`-marking pairing. -/
 theorem maslovX_sub_maslovX_eq (x y : GridState n) :
     G.maslovX x - G.maslovX y =
       (GridState.J x x - GridState.J y y) - 2 * (G.JX x - G.JX y) := by
@@ -208,7 +217,7 @@ theorem maslovX_sub_maslovX_eq (x y : GridState n) :
 /-- The Alexander grading change at two grid states is the difference of the two marking pairing
 changes. The state self-pairing term is common to both Maslov gradings and the normalization
 shift depends only on the grid size, so both cancel, leaving a marking-only identity that needs
-no relationship between `x` and `y`. -/
+no relationship between {lean}`x` and {lean}`y`. -/
 theorem alexander_sub_alexander_eq (x y : GridState n) :
     G.alexander x - G.alexander y = (G.JX x - G.JX y) - (G.JO x - G.JO y) := by
   rw [alexander_eq, alexander_eq]
@@ -216,9 +225,12 @@ theorem alexander_sub_alexander_eq (x y : GridState n) :
 
 variable {x y : GridState n}
 
-/-- Across a rectangle move the `O`-marking pairing change collapses to the four corners: the
-source corners `(left, bottom)`, `(right, top)` against the target corners `(left, top)`,
-`(right, bottom)`. The two states share all but their corners, and the shared part cancels. -/
+/-- Across a rectangle move the {name}`O`-marking pairing change collapses to the four corners: the
+source corners {forward_lean (ns := TauCeti.GridRectangleBetween)}`(left, bottom)`,
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(right, top)` against the target corners
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(left, top)`,
+{forward_lean (ns := TauCeti.GridRectangleBetween)}`(right, bottom)`. The two states share all but
+their corners, and the shared part cancels. -/
 theorem JO_sub_JO_eq (R : GridRectangleBetween x y) :
     G.JO x - G.JO y =
       (GridPoint.JCenter {(R.left, R.bottom)} G.OSet +
@@ -228,7 +240,7 @@ theorem JO_sub_JO_eq (R : GridRectangleBetween x y) :
   rw [JO_def, JO_def]
   exact R.JCenter_pointSet_sub_eq G.OSet
 
-/-- Across a rectangle move the `X`-marking pairing change collapses to the four corners. -/
+/-- Across a rectangle move the {name}`X`-marking pairing change collapses to the four corners. -/
 theorem JX_sub_JX_eq (R : GridRectangleBetween x y) :
     G.JX x - G.JX y =
       (GridPoint.JCenter {(R.left, R.bottom)} G.XSet +
@@ -239,9 +251,10 @@ theorem JX_sub_JX_eq (R : GridRectangleBetween x y) :
   exact R.JCenter_pointSet_sub_eq G.XSet
 
 /-- The Alexander grading change across a rectangle move, localized to the four corners: it is the
-four `X`-corner pairings minus the four `O`-corner pairings, in each case the two source corners
-against the two target corners. The state self-pairing cancels (`alexander_sub_alexander_eq`) and
-the shared squares cancel (`JX_sub_JX_eq`, `JO_sub_JO_eq`). -/
+four {name}`X`-corner pairings minus the four {name}`O`-corner pairings, in each case the two source
+corners against the two target corners. The state self-pairing cancels
+({name}`alexander_sub_alexander_eq`) and the shared squares cancel ({name}`JX_sub_JX_eq`,
+{name}`JO_sub_JO_eq`). -/
 theorem alexander_change_rectangle (R : GridRectangleBetween x y) :
     G.alexander x - G.alexander y =
       ((GridPoint.JCenter {(R.left, R.bottom)} G.XSet +
@@ -254,8 +267,8 @@ theorem alexander_change_rectangle (R : GridRectangleBetween x y) :
             GridPoint.JCenter {(R.right, R.bottom)} G.OSet)) := by
   rw [alexander_sub_alexander_eq, JX_sub_JX_eq G R, JO_sub_JO_eq G R]
 
-/-- The `O`-Maslov grading change across a rectangle move, with both the state self-pairing
-change and the `O`-marking pairing change localized to the rectangle corners. -/
+/-- The {name}`O`-Maslov grading change across a rectangle move, with both the state self-pairing
+change and the {name}`O`-marking pairing change localized to the rectangle corners. -/
 theorem maslovO_change_rectangle (R : GridRectangleBetween x y) :
     G.maslovO x - G.maslovO y =
       2 * ((GridPoint.J {(R.left, R.bottom)} {(R.right, R.top)} +
@@ -270,8 +283,8 @@ theorem maslovO_change_rectangle (R : GridRectangleBetween x y) :
             GridPoint.JCenter {(R.right, R.bottom)} G.OSet)) := by
   rw [maslovO_sub_maslovO_eq, R.J_self_sub_J_self_eq, JO_sub_JO_eq G R]
 
-/-- The `X`-Maslov grading change across a rectangle move, with both the state self-pairing
-change and the `X`-marking pairing change localized to the rectangle corners. -/
+/-- The {name}`X`-Maslov grading change across a rectangle move, with both the state self-pairing
+change and the {name}`X`-marking pairing change localized to the rectangle corners. -/
 theorem maslovX_change_rectangle (R : GridRectangleBetween x y) :
     G.maslovX x - G.maslovX y =
       2 * ((GridPoint.J {(R.left, R.bottom)} {(R.right, R.top)} +

@@ -9,29 +9,34 @@ public import Mathlib.Data.Fin.Rev
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import TauCeti.KnotTheory.Grid.CyclicInterval.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-interleaving endpoint pairs in cyclic intervals
 
-This file defines the `TauCeti.Grid.Noninterleaving` relation on pairs of endpoints in `Fin n`
-(used to express the commutation-move hypothesis for rows and columns of a grid diagram) and
-records its symmetry, reversal, adjacent-pair, and closed-arc exclusion properties.
+This file defines the {forward}`TauCeti.Grid.Noninterleaving` relation on pairs of endpoints in
+{forward_lean}`Fin n` (used to express the commutation-move hypothesis for rows and columns of a
+grid diagram) and records its symmetry, reversal, adjacent-pair, and closed-arc exclusion
+properties.
 
 ## Main definitions
 
-* `TauCeti.Grid.Noninterleaving`: two endpoint pairs lie on the same cyclic side of each other.
+* {forward}`TauCeti.Grid.Noninterleaving`: two endpoint pairs lie on the same cyclic side of each
+  other.
 
 ## Main results
 
-* `TauCeti.Grid.noninterleaving_self`, `TauCeti.Grid.noninterleaving_comm`: reflexivity and
-  symmetry of the non-interleaving relation.
-* `TauCeti.Grid.noninterleaving_of_eq_finRotate`, `TauCeti.Grid.noninterleaving_of_finRotate_eq`:
-  an endpoint pair of two cyclically adjacent points is non-interleaving with every endpoint pair
-  that avoids its endpoints suitably.
-* `TauCeti.Grid.noninterleaving_rev`: non-interleaving is preserved by reversing every endpoint
-  with `Fin.rev`, exchanging the two endpoints within each pair.
-* `TauCeti.Grid.notMem_cIco_of_noninterleaving`: cyclic-order exclusion for non-interleaving
-  distinct endpoint pairs on opposite closed arcs.
+* {forward}`TauCeti.Grid.noninterleaving_self`, {forward}`TauCeti.Grid.noninterleaving_comm`:
+  reflexivity and symmetry of the non-interleaving relation.
+* {forward}`TauCeti.Grid.noninterleaving_of_eq_finRotate`,
+  {forward}`TauCeti.Grid.noninterleaving_of_finRotate_eq`: an endpoint pair of two cyclically
+  adjacent points is non-interleaving with every endpoint pair that avoids its endpoints suitably.
+* {forward}`TauCeti.Grid.noninterleaving_rev`: non-interleaving is preserved by reversing every
+  endpoint with {name}`Fin.rev`, exchanging the two endpoints within each pair.
+* {forward}`TauCeti.Grid.notMem_cIco_of_noninterleaving`: cyclic-order exclusion for
+  non-interleaving distinct endpoint pairs on opposite closed arcs.
 -/
 
 public section
@@ -44,13 +49,13 @@ variable {n : ℕ}
 
 /-- Two oriented cyclic intervals have non-interleaving endpoint pairs.
 
-The endpoints `a₀`, `a₁` lie on the same side of the pair `b₀`, `b₁`, and conversely. This
-two-sided formulation handles shared-endpoint cases uniformly. -/
+The endpoints {lean}`a₀`, {lean}`a₁` lie on the same side of the pair {lean}`b₀`, {lean}`b₁`, and
+conversely. This two-sided formulation handles shared-endpoint cases uniformly. -/
 @[expose] def Noninterleaving (a₀ a₁ b₀ b₁ : Fin n) : Prop :=
   (a₀ ∈ cIoo b₀ b₁ ↔ a₁ ∈ cIoo b₀ b₁) ∧
     (b₀ ∈ cIoo a₀ a₁ ↔ b₁ ∈ cIoo a₀ a₁)
 
-/-- The defining endpoint-side conditions for `Grid.Noninterleaving`. -/
+/-- The defining endpoint-side conditions for {name}`Grid.Noninterleaving`. -/
 theorem noninterleaving_iff (a₀ a₁ b₀ b₁ : Fin n) :
     Noninterleaving a₀ a₁ b₀ b₁ ↔
       (a₀ ∈ cIoo b₀ b₁ ↔ a₁ ∈ cIoo b₀ b₁) ∧
@@ -88,7 +93,7 @@ theorem noninterleaving_of_finRotate_eq {a₀ a₁ b₀ b₁ : Fin n} (ha : a₀
   rw [mem_cIoo_finRotate_left_iff, mem_cIoo_finRotate_left_iff]
   exact ⟨fun _ ↦ ⟨hb₁', hb₁⟩, fun _ ↦ ⟨hb₀', hb₀⟩⟩
 
-/-- Non-interleaving is preserved by reversing every endpoint with `Fin.rev`, with the cyclic
+/-- Non-interleaving is preserved by reversing every endpoint with {name}`Fin.rev`, with the cyclic
 orientation reversal accounted for by exchanging the two endpoints within each pair. -/
 theorem noninterleaving_rev (a₀ a₁ b₀ b₁ : Fin n) :
     Noninterleaving a₀.rev a₁.rev b₀.rev b₁.rev ↔ Noninterleaving a₁ a₀ b₁ b₀ := by
@@ -96,9 +101,10 @@ theorem noninterleaving_rev (a₀ a₁ b₀ b₁ : Fin n) :
   simp only [mem_cIoo_rev_rev]
   tauto
 
-/-- Let the distinct points `c₀`, `c₁` lie on the closed arc from `b` to `a` and the distinct
-points `d₀`, `d₁` on the closed arc from `a` to `b`. If the pairs do not interleave and `a ≠ d₁`,
-then `d₀` is not on the half-open arc from `c₁` to `a`. -/
+/-- Let the distinct points {lean}`c₀`, {lean}`c₁` lie on the closed arc from {lean}`b` to {lean}`a`
+and the distinct points {lean}`d₀`, {lean}`d₁` on the closed arc from {lean}`a` to {lean}`b`. If the
+pairs do not interleave and $`a \ne d_1`, then {lean}`d₀` is not on the half-open arc from
+{lean}`c₁` to {lean}`a`. -/
 theorem notMem_cIco_of_noninterleaving {a b c₀ c₁ d₀ d₁ : Fin n}
     (hc₀ : c₀ ∈ insert a (cIco b a)) (hc₁ : c₁ ∈ insert a (cIco b a))
     (hd₀ : d₀ ∈ insert b (cIco a b)) (hd₁ : d₁ ∈ insert b (cIco a b))

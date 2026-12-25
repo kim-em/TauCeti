@@ -9,58 +9,66 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.UniformOn
 public import TauCeti.InformationTheory.LabelEntropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shannon ciphers and perfect secrecy
 
-A *Shannon cipher* over a key type `K`, a message type `M` and a ciphertext type `C` is a pair of
-maps `enc : K → M → C` and `dec : K → C → M` with `dec k (enc k m) = m`. Encryption is
-deterministic: all the randomness is in the key, which is drawn from a *key law* `κ`, a measure
-on `K`. The cipher is *perfectly secure* for `κ` when, for every ciphertext `c`, the probability
-that encrypting `m` gives `c` does not depend on the message `m`. This is Shannon's notion of
-perfect secrecy, stated for an arbitrary key law rather than only for the uniform one.
+A _Shannon cipher_ over a key type $`K`, a message type $`M` and a ciphertext type $`C` is a pair of
+maps {forward}`TauCeti.ShannonCipher.enc` $`: K \to M \to C` and
+{forward}`TauCeti.ShannonCipher.dec` $`: K \to C \to M` with
+{forward_lean (ns := TauCeti.ShannonCipher)}`dec k (enc k m) = m`. Encryption is deterministic: all
+the randomness is in the key, which is drawn from a _key law_ $`\kappa`, a measure on $`K`. The
+cipher is _perfectly secure_ for $`\kappa` when, for every ciphertext $`c`, the probability that
+encrypting $`m` gives $`c` does not depend on the message $`m`. This is Shannon's notion of perfect
+secrecy, stated for an arbitrary key law rather than only for the uniform one.
 
 ## Main definitions
 
-* `TauCeti.ShannonCipher K M C`: a cipher with keys `K`, messages `M` and ciphertexts `C`.
-* `TauCeti.ShannonCipher.IsPerfectlySecure E κ`: perfect security of `E` for the key law `κ`.
-* `TauCeti.ShannonCipher.oneTimePad G`: the one-time pad `m ↦ m + k` over an additive group.
+* {forward_lean}`TauCeti.ShannonCipher K M C`: a cipher with keys $`K`, messages $`M` and
+  ciphertexts $`C`.
+* {forward_lean}`TauCeti.ShannonCipher.IsPerfectlySecure E κ`: perfect security of $`E`
+  for the key law $`\kappa`.
+* {forward}`TauCeti.ShannonCipher.oneTimePad` of $`G`: the one-time pad $`m \mapsto m + k` over an
+  additive group.
 
 ## Main results
 
-* `TauCeti.ShannonCipher.isPerfectlySecure_uniformOn_iff`: for the uniform key law on a finite
-  key type, perfect security says that the number of keys encrypting `m` to `c` does not depend
-  on `m`.
-* `TauCeti.ShannonCipher.isPerfectlySecure_iff_forall_set`: for a countable key type, perfect
-  security says that the probability that the ciphertext of `m` lies in any set `A` does not
-  depend on `m`.
-* `TauCeti.ShannonCipher.indepFun_enc_of_isPerfectlySecure`: if a cipher with countably many keys
-  and countably many messages is perfectly secure for the law of a key independent of a measurable
-  message, then the message is independent of the ciphertext.
-* `TauCeti.ShannonCipher.isPerfectlySecure_of_indepFun`: conversely, if the key is independent of
-  a message taking every value with positive probability and the message is independent of the
-  ciphertext, then the cipher is perfectly secure for the law of the key;
-  `TauCeti.ShannonCipher.isPerfectlySecure_iff_indepFun` combines the two directions.
-* `TauCeti.ShannonCipher.isPerfectlySecure_oneTimePad_iff`: the one-time pad over a finite
+* {forward}`TauCeti.ShannonCipher.isPerfectlySecure_uniformOn_iff`: for the uniform key law on a
+  finite key type, perfect security says that the number of keys encrypting $`m` to $`c` does not
+  depend on $`m`.
+* {forward}`TauCeti.ShannonCipher.isPerfectlySecure_iff_forall_set`: for a countable key type,
+  perfect security says that the probability that the ciphertext of $`m` lies in any set $`A` does
+  not depend on $`m`.
+* {forward}`TauCeti.ShannonCipher.indepFun_enc_of_isPerfectlySecure`: if a cipher with countably
+  many keys and countably many messages is perfectly secure for the law of a key independent of a
+  measurable message, then the message is independent of the ciphertext.
+* {forward}`TauCeti.ShannonCipher.isPerfectlySecure_of_indepFun`: conversely, if the key is
+  independent of a message taking every value with positive probability and the message is
+  independent of the ciphertext, then the cipher is perfectly secure for the law of the key;
+  {forward}`TauCeti.ShannonCipher.isPerfectlySecure_iff_indepFun` combines the two directions.
+* {forward}`TauCeti.ShannonCipher.isPerfectlySecure_oneTimePad_iff`: the one-time pad over a finite
   additive group is perfectly secure for a key law that is a probability measure exactly when the
   key law is uniform.
-* `TauCeti.ShannonCipher.exists_injective_of_isPerfectlySecure`: Shannon's bound. For a cipher
-  with countably many keys that is perfectly secure for a nonzero key law (for instance a
+* {forward}`TauCeti.ShannonCipher.exists_injective_of_isPerfectlySecure`: Shannon's bound. For a
+  cipher with countably many keys that is perfectly secure for a nonzero key law (for instance a
   probability measure), the messages inject into the keys of positive mass;
-  `TauCeti.ShannonCipher.natCard_le_natCard_of_isPerfectlySecure` deduces
-  `Nat.card M ≤ Nat.card K` when `K` is finite. For the zero measure every cipher is perfectly
-  secure, so the nonzero assumption cannot be dropped.
-* `TauCeti.ShannonCipher.labelEntropy_le_labelEntropy_of_indepFun`: Shannon's bound in entropy
-  form. For finite key, message and ciphertext types, if the message is independent of the
+  {forward}`TauCeti.ShannonCipher.natCard_le_natCard_of_isPerfectlySecure` deduces
+  {forward_lean}`Nat.card M ≤ Nat.card K` when $`K` is finite. For the zero measure every cipher is
+  perfectly secure, so the nonzero assumption cannot be dropped.
+* {forward}`TauCeti.ShannonCipher.labelEntropy_le_labelEntropy_of_indepFun`: Shannon's bound in
+  entropy form. For finite key, message and ciphertext types, if the message is independent of the
   ciphertext, then the entropy of the message is at most that of the key;
-  `TauCeti.ShannonCipher.labelEntropy_le_labelEntropy_of_isPerfectlySecure` derives the
+  {forward}`TauCeti.ShannonCipher.labelEntropy_le_labelEntropy_of_isPerfectlySecure` derives the
   hypothesis from perfect security for the law of a key independent of the message.
 
 ## References
 
-* C. E. Shannon, *Communication theory of secrecy systems*, Bell System Technical Journal 28
+* C. E. Shannon, _Communication theory of secrecy systems_, Bell System Technical Journal 28
   (1949).
-* D. Boneh and V. Shoup, *A Graduate Course in Applied Cryptography*, version 0.6, Chapter 2:
+* D. Boneh and V. Shoup, _A Graduate Course in Applied Cryptography_, version 0.6, Chapter 2:
   Definition 2.1, Theorems 2.1, 2.2, 2.3, 2.4 and 2.5, Examples 2.1 and 2.7.
 -/
 
@@ -70,8 +78,9 @@ public section
 
 namespace TauCeti
 
-/-- A Shannon cipher over keys `K`, messages `M` and ciphertexts `C`: an encryption map, a
-decryption map, and correctness `dec k (enc k m) = m`. -/
+/-- A Shannon cipher over keys {lean}`K`, messages {lean}`M` and ciphertexts {lean}`C`: an
+encryption map, a decryption map, and correctness
+{forward_lean (ns := TauCeti.ShannonCipher)}`dec k (enc k m) = m`. -/
 @[ext]
 structure ShannonCipher (K M C : Type*) where
   /-- Encryption of a message under a key. -/
@@ -91,19 +100,19 @@ section IsPerfectlySecure
 
 variable [MeasurableSpace K]
 
-/-- A cipher `E` is *perfectly secure* for the key law `κ` when, for all messages `m₀`, `m₁` and
-every ciphertext `c`, the events `E.enc k m₀ = c` and `E.enc k m₁ = c` have the same
-probability under `κ`. -/
+/-- A cipher {lean}`E` is _perfectly secure_ for the key law {lean}`κ` when, for all messages
+$`m_0`, $`m_1` and every ciphertext $`c`, the events $`\operatorname{enc}_E(k, m_0) = c` and
+$`\operatorname{enc}_E(k, m_1) = c` have the same probability under {lean}`κ`. -/
 def IsPerfectlySecure (E : ShannonCipher K M C) (κ : Measure K) : Prop :=
   ∀ m₀ m₁ c, κ {k | E.enc k m₀ = c} = κ {k | E.enc k m₁ = c}
 
-/-- Unfolding lemma for `IsPerfectlySecure`. -/
+/-- Unfolding lemma for {name}`IsPerfectlySecure`. -/
 theorem isPerfectlySecure_iff {E : ShannonCipher K M C} {κ : Measure K} :
     E.IsPerfectlySecure κ ↔ ∀ m₀ m₁ c, κ {k | E.enc k m₀ = c} = κ {k | E.enc k m₁ = c} :=
   Iff.rfl
 
 /-- For a countable key type, perfect security is equivalent to its version for events: the
-probability that the ciphertext of `m` lies in a set `A` does not depend on `m`. -/
+probability that the ciphertext of $`m` lies in a set $`A` does not depend on $`m`. -/
 theorem isPerfectlySecure_iff_forall_set [Countable K] [MeasurableSingletonClass K]
     {E : ShannonCipher K M C} {κ : Measure K} :
     E.IsPerfectlySecure κ ↔
@@ -127,7 +136,7 @@ theorem isPerfectlySecure_iff_forall_set [Countable K] [MeasurableSingletonClass
   exact tsum_congr fun c => hE m₀ m₁ c
 
 /-- For the uniform key law on a finite key type, perfect security says that, for every
-ciphertext `c`, the number of keys encrypting `m` to `c` does not depend on `m`. -/
+ciphertext $`c`, the number of keys encrypting $`m` to $`c` does not depend on $`m`. -/
 theorem isPerfectlySecure_uniformOn_iff [Finite K] [MeasurableSingletonClass K]
     {E : ShannonCipher K M C} :
     E.IsPerfectlySecure (uniformOn Set.univ) ↔
@@ -145,20 +154,21 @@ end IsPerfectlySecure
 
 /-! ### Perfect security as independence of message and ciphertext
 
-A key `Kv` with law `κ` and a message `Mv` are random variables on a measure space `(Ω, μ)`, and
-the ciphertext is `fun ω => E.enc (Kv ω) (Mv ω)`. Suppose that the key is independent of the
-message, that there are countably many keys and that `μ` is a finite measure. If the message is
-measurable and takes every value with positive probability, then perfect security of `E` for `κ`
-is the independence of the message and the ciphertext.
+A key $`\mathit{Kv}` with law $`\kappa` and a message $`\mathit{Mv}` are random variables on a
+measure space $`(\Omega, \mu)`, and the ciphertext is
+$`\omega \mapsto \operatorname{enc}_E(\mathit{Kv}(\omega), \mathit{Mv}(\omega))`. Suppose that the
+key is independent of the message, that there are countably many keys and that $`\mu` is a finite
+measure. If the message is measurable and takes every value with positive probability, then perfect
+security of $`E` for $`\kappa` is the independence of the message and the ciphertext.
 -/
 
 section Independence
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [MeasurableSpace K] [MeasurableSpace M]
 
-/-- If a key `Kv` with law `κ` is independent of a message `Mv`, the probability that the message
-is `m` and the ciphertext lies in `A` is the probability of `m` times the probability under `κ`
-that a key encrypts `m` into `A`. -/
+/-- If a key {lean}`Kv` with law {lean}`κ` is independent of a message {lean}`Mv`, the probability
+that the message is {lean}`m` and the ciphertext lies in {lean}`A` is the probability of {lean}`m`
+times the probability under {lean}`κ` that a key encrypts {lean}`m` into {lean}`A`. -/
 theorem measure_preimage_singleton_inter_enc_preimage [Countable K] [MeasurableSingletonClass K]
     [MeasurableSingletonClass M] {E : ShannonCipher K M C} {κ : Measure K} {Kv : Ω → K}
     {Mv : Ω → M} (hK : HasLaw Kv κ μ) (hKM : IndepFun Kv Mv μ) (m : M) (A : Set C) :
@@ -173,9 +183,9 @@ theorem measure_preimage_singleton_inter_enc_preimage [Countable K] [MeasurableS
   rw [hset, hKM.measure_inter_preimage_eq_mul _ _ hD (measurableSet_singleton m), mul_comm]
   exact congrArg (μ (Mv ⁻¹' {m}) * ·) (hK.measure_eq hD)
 
-/-- If a cipher with countably many keys and countably many messages is perfectly secure for the
-law `κ` of a key `Kv` independent of a measurable message `Mv`, then the message is independent
-of the ciphertext. -/
+/-- If a cipher with countably many keys and countably many messages is perfectly secure for the law
+{lean}`κ` of a key {lean}`Kv` independent of a measurable message {lean}`Mv`, then the message is
+independent of the ciphertext. -/
 theorem indepFun_enc_of_isPerfectlySecure [Countable K] [MeasurableSingletonClass K] [Countable M]
     [MeasurableSingletonClass M] [MeasurableSpace C] {E : ShannonCipher K M C} {κ : Measure K}
     (hE : E.IsPerfectlySecure κ) {Kv : Ω → K} {Mv : Ω → M} (hK : HasLaw Kv κ μ)
@@ -216,9 +226,9 @@ theorem indepFun_enc_of_isPerfectlySecure [Countable K] [MeasurableSingletonClas
     rw [h, hp1]
   rw [hsum, hC]
 
-/-- If a key `Kv` with law `κ` is independent of a message `Mv` that takes every value with
-positive probability, and the message is independent of the ciphertext, then the cipher is
-perfectly secure for `κ`. -/
+/-- If a key {lean}`Kv` with law {lean}`κ` is independent of a message {lean}`Mv` that takes every
+value with positive probability, and the message is independent of the ciphertext, then the cipher
+is perfectly secure for {lean}`κ`. -/
 theorem isPerfectlySecure_of_indepFun [IsFiniteMeasure μ] [Countable K]
     [MeasurableSingletonClass K] [MeasurableSingletonClass M] [MeasurableSpace C]
     [MeasurableSingletonClass C] {E : ShannonCipher K M C} {κ : Measure K} {Kv : Ω → K}
@@ -233,9 +243,10 @@ theorem isPerfectlySecure_of_indepFun [IsFiniteMeasure μ] [Countable K]
     simpa using ((ENNReal.mul_right_inj (hpos m) (measure_ne_top _ _)).1 h1).symm
   exact fun m₀ m₁ c => (key m₀ c).trans (key m₁ c).symm
 
-/-- On a finite measure space, for a cipher with countably many keys and the law `κ` of a key
-`Kv` independent of a measurable message `Mv` taking every value with positive probability,
-perfect security for `κ` is the independence of the message and the ciphertext. -/
+/-- On a finite measure space, for a cipher with countably many keys and the law {lean}`κ` of a key
+{lean}`Kv` independent of a measurable message {lean}`Mv` taking every value with positive
+probability, perfect security for {lean}`κ` is the independence of the message and the ciphertext.
+-/
 theorem isPerfectlySecure_iff_indepFun [IsFiniteMeasure μ] [Countable K]
     [MeasurableSingletonClass K] [MeasurableSingletonClass M] [MeasurableSpace C]
     [MeasurableSingletonClass C] {E : ShannonCipher K M C} {κ : Measure K} {Kv : Ω → K}
@@ -258,9 +269,9 @@ end Independence
 
 /-! ### The one-time pad -/
 
-/-- The one-time pad over an additive group `G`: keys, messages and ciphertexts are elements of
-`G`, a message is encrypted as `m + k` and a ciphertext decrypted as `c - k`. Bit strings of
-length `n` with exclusive or are the case `G = Fin n → ZMod 2`. -/
+/-- The one-time pad over an additive group {lean}`G`: keys, messages and ciphertexts are elements
+of {lean}`G`, a message is encrypted as $`m + k` and a ciphertext decrypted as $`c - k`. Bit strings
+of length $`n` with exclusive or are the case {forward_lean}`G = Fin n → ZMod 2`. -/
 def oneTimePad (G : Type*) [AddGroup G] : ShannonCipher G G G where
   enc k m := m + k
   dec k c := c - k
@@ -274,8 +285,8 @@ theorem oneTimePad_enc {G : Type*} [AddGroup G] (k m : G) : (oneTimePad G).enc k
 theorem oneTimePad_dec {G : Type*} [AddGroup G] (k c : G) : (oneTimePad G).dec k c = c - k :=
   (rfl)
 
-/-- The one-time pad over any additive group is perfectly secure for a key law `κ` exactly when
-`κ` gives every key the same mass. -/
+/-- The one-time pad over any additive group is perfectly secure for a key law {lean}`κ` exactly
+when {lean}`κ` gives every key the same mass. -/
 theorem isPerfectlySecure_oneTimePad_iff_measure_singleton_eq {G : Type*} [AddGroup G]
     [MeasurableSpace G] {κ : Measure G} :
     (oneTimePad G).IsPerfectlySecure κ ↔ ∀ x y, κ {x} = κ {y} := by
@@ -285,8 +296,8 @@ theorem isPerfectlySecure_oneTimePad_iff_measure_singleton_eq {G : Type*} [AddGr
   simp only [isPerfectlySecure_iff, hfib]
   refine ⟨fun h x y => by simpa using h (-x) (-y) 0, fun h m₀ m₁ c => h _ _⟩
 
-/-- The one-time pad over a finite additive group is perfectly secure for a key law `κ` that is a
-probability measure exactly when `κ` is the uniform law. -/
+/-- The one-time pad over a finite additive group is perfectly secure for a key law {lean}`κ` that
+is a probability measure exactly when {lean}`κ` is the uniform law. -/
 theorem isPerfectlySecure_oneTimePad_iff {G : Type*} [AddGroup G] [Finite G] [MeasurableSpace G]
     [MeasurableSingletonClass G] {κ : Measure G} [IsProbabilityMeasure κ] :
     (oneTimePad G).IsPerfectlySecure κ ↔ κ = uniformOn Set.univ := by
@@ -313,8 +324,8 @@ section ShannonBound
 
 variable [MeasurableSpace K]
 
-/-- **Shannon's bound.** If a cipher with countably many keys is perfectly secure for a nonzero
-key law `κ` (for instance a probability measure), then the messages inject into the keys of
+/-- *Shannon's bound.* If a cipher with countably many keys is perfectly secure for a nonzero
+key law {lean}`κ` (for instance a probability measure), then the messages inject into the keys of
 positive mass. -/
 theorem exists_injective_of_isPerfectlySecure [Countable K] {E : ShannonCipher K M C}
     {κ : Measure K} [NeZero κ] (hE : E.IsPerfectlySecure κ) :
@@ -336,8 +347,8 @@ theorem exists_injective_of_isPerfectlySecure [Countable K] {E : ShannonCipher K
   have hf : ∀ m, E.dec (f m) c = m := fun m => by rw [← (hf m : E.enc (f m) m = c), dec_enc]
   rw [← hf m, ← hf m', hmm']
 
-/-- **Shannon's bound**, counting form: for a cipher with countably many keys that is perfectly
-secure for a nonzero key law `κ`, there are at most as many messages as keys of positive mass. -/
+/-- *Shannon's bound*, counting form: for a cipher with countably many keys that is perfectly secure
+for a nonzero key law {lean}`κ`, there are at most as many messages as keys of positive mass. -/
 theorem enatCard_le_enatCard_of_isPerfectlySecure [Countable K] {E : ShannonCipher K M C}
     {κ : Measure K} [NeZero κ] (hE : E.IsPerfectlySecure κ) :
     ENat.card M ≤ ENat.card {k : K // κ {k} ≠ 0} := by
@@ -345,19 +356,20 @@ theorem enatCard_le_enatCard_of_isPerfectlySecure [Countable K] {E : ShannonCiph
   exact ENat.card_le_card_of_injective (f := fun m => ⟨f m, hfpos m⟩)
     fun m m' h => hf (congrArg Subtype.val h)
 
-/-- **Shannon's bound** for a finite key type: a cipher that is perfectly secure for a nonzero
-key law `κ` has at most as many messages as keys. -/
+/-- *Shannon's bound* for a finite key type: a cipher that is perfectly secure for a nonzero
+key law {lean}`κ` has at most as many messages as keys. -/
 theorem natCard_le_natCard_of_isPerfectlySecure [Finite K] {E : ShannonCipher K M C}
     {κ : Measure K} [NeZero κ] (hE : E.IsPerfectlySecure κ) :
     Nat.card M ≤ Nat.card K := by
   obtain ⟨f, hf, -⟩ := exists_injective_of_isPerfectlySecure hE
   exact Nat.card_le_card_of_injective f hf
 
-/-- **Shannon's bound**, entropy form. Let `E` be a cipher with finitely many keys, messages and
-ciphertexts, and `Kv`, `Mv` measurable key and message labels. If the message is independent of
-the ciphertext `E.enc Kv Mv`, then `H(Mv) ≤ H(Kv)`. No independence of key and message is
-assumed; for a key independent of the message, `indepFun_enc_of_isPerfectlySecure` supplies the
-hypothesis from perfect security. -/
+/-- *Shannon's bound*, entropy form. Let {lean}`E` be a cipher with finitely many keys, messages and
+ciphertexts, and {lean}`Kv`, {lean}`Mv` measurable key and message labels. If the message is
+independent of the ciphertext $`\operatorname{enc}_E(\mathit{Kv}, \mathit{Mv})`, then
+$`H(\mathit{Mv}) \le H(\mathit{Kv})`. No independence of key and message is assumed; for a key
+independent of the message, {name}`indepFun_enc_of_isPerfectlySecure` supplies the hypothesis from
+perfect security. -/
 theorem labelEntropy_le_labelEntropy_of_indepFun [Fintype K] [MeasurableSingletonClass K]
     [Fintype M] [MeasurableSpace M] [MeasurableSingletonClass M] [Finite C] [MeasurableSpace C]
     [MeasurableSingletonClass C] {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -388,9 +400,10 @@ theorem labelEntropy_le_labelEntropy_of_indepFun [Fintype K] [MeasurableSingleto
   have hKC := labelEntropy_pair_le_add (μ := μ) hKv hCv
   linarith
 
-/-- **Shannon's bound**, entropy form for a perfectly secure cipher. Let `E` be a cipher with
-finitely many keys, messages and ciphertexts, and `Kv`, `Mv` independent measurable key and
-message labels. If `E` is perfectly secure for the law of `Kv`, then `H(Mv) ≤ H(Kv)`. -/
+/-- *Shannon's bound*, entropy form for a perfectly secure cipher. Let {lean}`E` be a cipher with
+finitely many keys, messages and ciphertexts, and {lean}`Kv`, {lean}`Mv` independent measurable key
+and message labels. If {lean}`E` is perfectly secure for the law of {lean}`Kv`, then
+$`H(\mathit{Mv}) \le H(\mathit{Kv})`. -/
 theorem labelEntropy_le_labelEntropy_of_isPerfectlySecure [Fintype K] [MeasurableSingletonClass K]
     [Fintype M] [MeasurableSpace M] [MeasurableSingletonClass M] [Finite C] [MeasurableSpace C]
     [MeasurableSingletonClass C] {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

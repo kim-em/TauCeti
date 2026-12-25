@@ -12,40 +12,48 @@ import TauCeti.InformationTheory.PartitionEntropy.Conditional
 import TauCeti.MeasureTheory.Measure.Restrict
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition entropy of labels with finitely many values
 
 On a label with finitely many values, the extended partition entropies
-`TauCeti.countablePartitionEntropy` and `TauCeti.conditionalPartitionEntropy` are the real
-finite-label entropies `TauCeti.labelEntropy` and `TauCeti.condLabelEntropy`, mapped into `ℝ≥0∞`.
-Under a probability (or zero) measure, a label taking values almost everywhere in a finite set `s`
-has entropy at most `log (card s)`, and a label taking at most `N` values on each fibre of a
-conditioning label has conditional entropy at most `log N`.
+{name}`TauCeti.countablePartitionEntropy` and {name}`TauCeti.conditionalPartitionEntropy` are the
+real finite-label entropies {name}`TauCeti.labelEntropy` and {name}`TauCeti.condLabelEntropy`,
+mapped into $`\mathbb{R}\ge0\infty`. Under a probability (or zero) measure, a label taking values
+almost everywhere in a finite set $`s` has entropy at most $`\log(\operatorname{card} s)`, and a
+label taking at most $`N` values on each fibre of a conditioning label has conditional entropy at
+most $`\log N`.
 
 ## Main results
 
-* `TauCeti.countablePartitionEntropy_eq_ofReal_labelEntropy`: under a probability (or zero)
-  measure, `countablePartitionEntropy μ a = ENNReal.ofReal (labelEntropy μ a)`.
-* `TauCeti.conditionalPartitionEntropy_eq_ofReal_condLabelEntropy`: for every measure,
-  `conditionalPartitionEntropy μ a b = ENNReal.ofReal (condLabelEntropy μ a b)`.
-* `TauCeti.conditionalPartitionEntropy_ne_top`: for every measure, the conditional partition
-  entropy is finite on finite alphabets, like `TauCeti.countablePartitionEntropy_ne_top`.
-* `TauCeti.toReal_countablePartitionEntropy` (under a probability or zero measure) and
-  `TauCeti.toReal_conditionalPartitionEntropy` (for every measure): their real parts are the
-  finite-label entropies.
-* `TauCeti.countablePartitionEntropy_le_ofReal_log_card`: under a probability (or zero) measure, a
-  measurable label `a` with `a x ∈ s` for every `x`, for a finite set `s`, has
-  `H(a) ≤ log (card s)`.
-* `TauCeti.countablePartitionEntropy_le_ofReal_log_card_of_ae`: the same bound when `a x ∈ s`
-  holds only for almost every `x`.
-* `TauCeti.conditionalPartitionEntropy_le_ofReal_log_card`: for a measure of total mass at most
-  one, if a measurable label `a` takes at most `N` values on every fibre of a measurable
-  label `b`, then `H(a | b) ≤ log N`; the alphabet of `a` may be infinite.
-* `TauCeti.countablePartitionEntropy_uniformOn_of_injOn`: a label injective on a finite set `s` has
-  entropy `log (card s)` under the uniform law `uniformOn s`.
-* `TauCeti.countablePartitionEntropy_uniformOn_univ_id`: the uniform law `uniformOn univ` on a
-  finite alphabet `ι` has identity-label entropy `log (card ι)`.
+* {forward}`TauCeti.countablePartitionEntropy_eq_ofReal_labelEntropy`: under a probability (or zero)
+  measure,
+  {forward_lean (ns := TauCeti)}`countablePartitionEntropy μ a = ENNReal.ofReal (labelEntropy μ a)`.
+* {forward}`TauCeti.conditionalPartitionEntropy_eq_ofReal_condLabelEntropy`: for every measure,
+  {forward_lean (ns := TauCeti)}`conditionalPartitionEntropy μ a b = ENNReal.ofReal (condLabelEntropy μ a b)`.
+* {forward}`TauCeti.conditionalPartitionEntropy_ne_top`: for every measure, the conditional
+  partition entropy is finite on finite alphabets, like
+  {name}`TauCeti.countablePartitionEntropy_ne_top`.
+* {forward}`TauCeti.toReal_countablePartitionEntropy` (under a probability or zero measure) and
+  {forward}`TauCeti.toReal_conditionalPartitionEntropy` (for every measure): their real parts are
+  the finite-label entropies.
+* {forward}`TauCeti.countablePartitionEntropy_le_ofReal_log_card`: under a probability (or zero)
+  measure, a measurable label $`a` with $`a x \in s` for every $`x`, for a finite set $`s`, has
+  $`H(a) \le \log(\operatorname{card} s)`.
+* {forward}`TauCeti.countablePartitionEntropy_le_ofReal_log_card_of_ae`: the same bound when
+  $`a x \in s` holds only for almost every $`x`.
+* {forward}`TauCeti.conditionalPartitionEntropy_le_ofReal_log_card`: for a measure of total mass at
+  most one, if a measurable label $`a` takes at most $`N` values on every fibre of a measurable
+  label $`b`, then $`H(a | b) \le \log N`; the alphabet of $`a` may be infinite.
+* {forward}`TauCeti.countablePartitionEntropy_uniformOn_of_injOn`: a label injective on a finite set
+  $`s` has entropy $`\log(\operatorname{card} s)` under the uniform law
+  $`\operatorname{uniformOn}(s)`.
+* {forward}`TauCeti.countablePartitionEntropy_uniformOn_univ_id`: the uniform law
+  {name}`ProbabilityTheory.uniformOn` applied to {name}`Set.univ` on a finite alphabet $`\iota` has
+  identity-label entropy $`\log(\operatorname{card} \iota)`.
 -/
 
 public section
@@ -71,8 +79,8 @@ theorem toReal_countablePartitionEntropy [IsZeroOrProbabilityMeasure μ] (a : X 
   rw [countablePartitionEntropy_eq_ofReal_labelEntropy,
     ENNReal.toReal_ofReal (labelEntropy_nonneg a)]
 
-/-- On finite alphabets, for every measure, the conditional partition entropy of `a` given `b` is
-the finite-label conditional entropy. -/
+/-- On finite alphabets, for every measure, the conditional partition entropy of {lean}`a` given
+{lean}`b` is the finite-label conditional entropy. -/
 theorem conditionalPartitionEntropy_eq_ofReal_condLabelEntropy (μ : Measure X) (a : X → ι)
     (b : X → κ) :
     conditionalPartitionEntropy μ a b = ENNReal.ofReal (condLabelEntropy μ a b) := by
@@ -96,8 +104,8 @@ theorem toReal_conditionalPartitionEntropy (μ : Measure X) (a : X → ι) (b : 
   rw [conditionalPartitionEntropy_eq_ofReal_condLabelEntropy,
     ENNReal.toReal_ofReal (condLabelEntropy_nonneg μ a b)]
 
-/-- **Support bound.** Under a probability measure (or the zero measure), a measurable label whose
-values lie in a finite set `s` has entropy at most `log (card s)`. -/
+/-- *Support bound.* Under a probability measure (or the zero measure), a measurable label whose
+values lie in a finite set {lean}`s` has entropy at most $`\log(\operatorname{card} s)`. -/
 theorem countablePartitionEntropy_le_ofReal_log_card {ι : Type*} [IsZeroOrProbabilityMeasure μ]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] {a : X → ι} (ha : Measurable a)
     (s : Finset ι) (hs : ∀ x, a x ∈ s) :
@@ -113,9 +121,9 @@ theorem countablePartitionEntropy_le_ofReal_log_card {ι : Type*} [IsZeroOrProba
   refine ENNReal.ofReal_le_ofReal ?_
   simpa using (labelEntropy_nonneg_le_log_card hb).2
 
-/-- **Almost-everywhere support bound.** Under a probability measure (or the zero measure), a
-measurable label whose values lie almost everywhere in a finite set `s` has entropy at most
-`log (card s)`. -/
+/-- *Almost-everywhere support bound.* Under a probability measure (or the zero measure), a
+measurable label whose values lie almost everywhere in a finite set {lean}`s` has entropy at most
+$`\log(\operatorname{card} s)`. -/
 theorem countablePartitionEntropy_le_ofReal_log_card_of_ae {ι : Type*}
     [IsZeroOrProbabilityMeasure μ] [MeasurableSpace ι] [MeasurableSingletonClass ι] {a : X → ι}
     (ha : Measurable a) (s : Finset ι) (hs : ∀ᵐ x ∂μ, a x ∈ s) :
@@ -132,9 +140,9 @@ theorem countablePartitionEntropy_le_ofReal_log_card_of_ae {ι : Type*}
     by_cases hx : a x ∈ s <;> simp [a', hx, hx₀]
 
 open Set ProbabilityTheory in
-/-- **Conditional support bound.** For a measure of total mass at most one, if a
-measurable label has at most `N` values on each fibre of a measurable label, its
-conditional entropy given that label is at most `log N`. -/
+/-- *Conditional support bound.* For a measure of total mass at most one, if a
+measurable label has at most {lean}`N` values on each fibre of a measurable label, its
+conditional entropy given that label is at most {lean}`log N`. -/
 theorem conditionalPartitionEntropy_le_ofReal_log_card {A B : Type*}
     (hμ : μ Set.univ ≤ 1) [MeasurableSpace A] [MeasurableSingletonClass A]
     [MeasurableSpace B] [MeasurableSingletonClass B]
@@ -163,8 +171,8 @@ theorem conditionalPartitionEntropy_le_ofReal_log_card {A B : Type*}
         fun i j hij ↦ ((Set.disjoint_singleton.2 hij).preimage b).aedisjoint) _).trans ?_
       exact mul_le_of_le_one_left (zero_le) hμ
 
-/-- **Entropy of a uniform law.** A label that is injective on a finite set `s` has entropy
-`log (card s)` under the uniform law `uniformOn s`. -/
+/-- *Entropy of a uniform law.* A label that is injective on a finite set {lean}`s` has entropy
+$`\log(\operatorname{card} s)` under the uniform law $`\operatorname{uniformOn}(s)`. -/
 theorem countablePartitionEntropy_uniformOn_of_injOn {Y κ : Type*} [MeasurableSpace Y]
     [MeasurableSingletonClass Y] {s : Finset Y} {b : Y → κ} (hb : Set.InjOn b s) :
     countablePartitionEntropy (ProbabilityTheory.uniformOn (s : Set Y)) b =
@@ -193,8 +201,8 @@ theorem countablePartitionEntropy_uniformOn_of_injOn {Y κ : Type*} [MeasurableS
   congr 1
   field_simp
 
-/-- The uniform law `uniformOn univ` on a finite alphabet `ι` has identity-label entropy
-`log (card ι)`. -/
+/-- The uniform law {name}`ProbabilityTheory.uniformOn` applied to {name}`Set.univ` on a finite
+alphabet {lean}`ι` has identity-label entropy $`\log(\operatorname{card} \iota)`. -/
 theorem countablePartitionEntropy_uniformOn_univ_id [MeasurableSpace ι]
     [MeasurableSingletonClass ι] :
     countablePartitionEntropy (ProbabilityTheory.uniformOn (Set.univ : Set ι)) id =

@@ -8,28 +8,37 @@ module
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Labeled
 public import TauCeti.KnotTheory.Foam.WebBoundary
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled webs with boundary
 
-A web from the signed boundary word `s` (at the bottom) to `t` (at the top) is a finite oriented
+A web from the signed boundary word $`s` (at the bottom) to $`t` (at the top) is a finite oriented
 trivalent graph with vertex-free circles, whose interval edges may also end at the positions of
-the two boundary words. An upward strand of `s` and a downward strand of `t` are the sources of
-their edges; a downward strand of `s` and an upward strand of `t` are their targets.
+the two boundary words. An upward strand of $`s` and a downward strand of $`t` are the sources of
+their edges; a downward strand of $`s` and an upward strand of $`t` are their targets.
 
-`WebWithBoundary Λ s t` records such a web by its merge and split vertices and the bijection
-`next` from edge sources to edge targets. Each interval edge is determined by its source, so the
-labels of interval edges are a function on sources. At a merge the outgoing end is the end of odd
-orientation, followed in cyclic order by the two incoming ends; at a split the incoming end is
-followed by the two outgoing ends. The ordered vertex rule `a + b = c` is imposed at both, and
-boundary edges carry the labels of their boundary positions.
+$`\operatorname{WebWithBoundary}(\Lambda, s, t)` records such a web by its merge and split vertices
+and the bijection {forward (full := TauCeti.WebWithBoundary.next)}`next` from edge sources to edge
+targets. Each interval edge is determined by its source, so the labels of interval edges are a
+function on sources. At a merge the outgoing end is the end of odd orientation, followed in cyclic
+order by the two incoming ends; at a split the incoming end is followed by the two outgoing ends.
+The ordered vertex rule $`a + b = c` is imposed at both, and boundary edges carry the labels of
+their boundary positions.
 
-The elementary webs are identity strands, oriented cups and caps, and upward merges and splits.
-Webs are placed side by side by `WebWithBoundary.tensor` and stacked by `WebWithBoundary.comp`.
-Stacking joins the edges at the common boundary word by `Equiv.trace`: following an edge across
-the middle word may pass through it several times before it leaves at an outer end, and the
-edges which never leave close up into new vertex-free circles. Without boundary,
-`WebWithBoundary.toClosedWeb` is a `LabeledClosedWeb`.
+The elementary webs are identity strands, oriented cups and caps, and upward merges and splits. Webs
+are placed side by side by
+{name (scope := "TauCeti.KnotTheory.Foam.WebWithBoundary.Composition")}`TauCeti.WebWithBoundary.tensor`
+and stacked by
+{name (scope := "TauCeti.KnotTheory.Foam.WebWithBoundary.Composition")}`TauCeti.WebWithBoundary.comp`.
+Stacking joins the edges at the common boundary word by
+{name (scope := "TauCeti.Logic.Equiv.Trace")}`Equiv.trace`: following an edge across the middle word
+may pass through it several times before it leaves at an outer end, and the edges which never leave
+close up into new vertex-free circles. Without boundary,
+{forward (full := TauCeti.WebWithBoundary.toClosedWeb)}`WebWithBoundary.toClosedWeb` is a
+{forward_lean (ns := TauCeti.WebWithBoundary)}`LabeledClosedWeb`.
 
 The webs and their slot conventions are those of Goertz–Marino–Wedrich, *Monoidal 2-categories
 from foam evaluation*, arXiv:2602.11120v1, Definitions 3.4 and 3.12; the elementary webs are the
@@ -46,15 +55,16 @@ variable {Λ : Type w}
 
 open WebBoundary
 
-/-- A labelled web from the boundary word `s` at the bottom to `t` at the top.
+/-- A labelled web from the boundary word {lean}`s` at the bottom to {lean}`t` at the top.
 
-Edge sources are the outgoing ends of merges, the two outgoing ends of splits, the upward
-positions of `s` and the downward positions of `t`; edge targets are the two incoming ends of
-merges, the incoming ends of splits, the downward positions of `s` and the upward positions of
-`t`. An interval edge is recorded by its source, and `next` gives its target. Labels of interval
-edges are stored on sources. At a merge, the labels of the two incoming ends in their cyclic
-order add up to the outgoing label; at a split, the labels of the two outgoing ends add up to the
-incoming label. -/
+Edge sources are the outgoing ends of merges, the two outgoing ends of splits, the upward positions
+of {lean}`s` and the downward positions of {lean}`t`; edge targets are the two incoming ends of
+merges, the incoming ends of splits, the downward positions of {lean}`s` and the upward positions of
+{lean}`t`. An interval edge is recorded by its source, and
+{forward (full := TauCeti.WebWithBoundary.next)}`next` gives its target. Labels of interval edges
+are stored on sources. At a merge, the labels of the two incoming ends in their cyclic order add up
+to the outgoing label; at a split, the labels of the two outgoing ends add up to the incoming label.
+-/
 structure WebWithBoundary (Λ : Type w) [Add Λ] (s t : WebBoundary Λ) where
   /-- Merge vertices: two incoming ends and one outgoing end. -/
   Merge : Type
@@ -132,7 +142,7 @@ theorem headLabel_target_up (W : WebWithBoundary Λ s t) (p : Port t true) :
     W.headLabel (.inr (.inr (.inr p))) = t[p.val].1 :=
   W.label_target_up p
 
-/-! ### Elementary webs -/
+/-! ## Elementary webs -/
 
 section Elementary
 
@@ -204,7 +214,7 @@ private def cupNext (a : Λ) (b : Bool) :
     · exact isEmptyElim p
     · simp
 
-/-- An oriented cup: the edge joins the two positions of `[(a, b), (a, !b)]`. -/
+/-- An oriented cup: the edge joins the two positions of {lean}`[(a, b), (a, !b)]`. -/
 def cup (a : Λ) (b : Bool) : WebWithBoundary Λ [] [(a, b), (a, !b)] where
   Merge := PEmpty
   Split := PEmpty
@@ -248,7 +258,7 @@ private def capNext (a : Λ) (b : Bool) :
     · simp
     · exact isEmptyElim p
 
-/-- An oriented cap: the edge joins the two positions of `[(a, b), (a, !b)]`. -/
+/-- An oriented cap: the edge joins the two positions of {lean}`[(a, b), (a, !b)]`. -/
 def cap (a : Λ) (b : Bool) : WebWithBoundary Λ [(a, b), (a, !b)] [] where
   Merge := PEmpty
   Split := PEmpty
@@ -302,7 +312,8 @@ private def mergeLabel (a b c : Λ) :
   | .inr (.inr (.inl p)) => ([(a, true), (b, true)] : WebBoundary Λ)[p.val].1
   | .inr (.inr (.inr p)) => isEmptyElim p
 
-/-- An upward merge of strands labelled `a` and `b`, in this order, into one labelled `c`. -/
+/-- An upward merge of strands labelled {lean}`a` and {lean}`b`, in this order, into one labelled
+{lean}`c`. -/
 def merge {a b c : Λ} (h : a + b = c) : WebWithBoundary Λ [(a, true), (b, true)] [(c, true)] where
   Merge := PUnit
   Split := PEmpty
@@ -358,8 +369,8 @@ private def splitLabel (a b c : Λ) :
   | .inr (.inr (.inl _)) => c
   | .inr (.inr (.inr p)) => isEmptyElim p
 
-/-- An upward split of a strand labelled `c` into strands labelled `a` and `b`, in this
-order. -/
+/-- An upward split of a strand labelled {lean}`c` into strands labelled {lean}`a` and {lean}`b`, in
+this order. -/
 def split {a b c : Λ} (h : a + b = c) : WebWithBoundary Λ [(c, true)] [(a, true), (b, true)] where
   Merge := PEmpty
   Split := PUnit
@@ -376,7 +387,7 @@ def split {a b c : Λ} (h : a + b = c) : WebWithBoundary Λ [(c, true)] [(a, tru
   label_source_down p := isEmptyElim p
   label_target_up _ := (rfl)
 
-/-! #### Characteristic facts about the elementary webs -/
+/-! ### Characteristic facts about the elementary webs -/
 
 instance isEmpty_merge_id (s : WebBoundary Λ) : IsEmpty (id s).Merge :=
   inferInstanceAs (IsEmpty PEmpty)
@@ -472,14 +483,14 @@ instance isEmpty_circle_split {a b c : Λ} (h : a + b = c) : IsEmpty (split h).C
     (p : Port ([(c, true)] : WebBoundary Λ) true) :
     (split h).label (.inr (.inr (.inl p))) = c := (rfl)
 
-/-- The edge of a cup is labelled `a`. -/
+/-- The edge of a cup is labelled {lean}`a`. -/
 @[simp] theorem cup_label (a : Λ) (b : Bool) (x : (cup a b).Tail) : (cup a b).label x = a := (rfl)
 
 /-- The edge of a cup runs from its downward to its upward position. -/
 @[simp] theorem cup_next (a : Λ) (b : Bool) (q : Port ([(a, b), (a, !b)] : WebBoundary Λ) false) :
     (cup a b).next (.inr (.inr (.inr q))) = .inr (.inr (.inr (cupPortEquiv a b q))) := (rfl)
 
-/-- The edge of a cap is labelled `a`. -/
+/-- The edge of a cap is labelled {lean}`a`. -/
 @[simp] theorem cap_label (a : Λ) (b : Bool) (x : (cap a b).Tail) : (cap a b).label x = a := (rfl)
 
 /-- The edge of a cap runs from its upward to its downward position. -/
@@ -509,8 +520,8 @@ private def headSlot : W.Head → (W.Merge ⊕ W.Split) × Fin 3
   | .inr (.inr (.inl p)) => isEmptyElim p
   | .inr (.inr (.inr p)) => isEmptyElim p
 
-/-- The interval-edge end at each vertex slot, numbered as in `ClosedWeb`: slot zero of a merge
-is its outgoing end and slot zero of a split its incoming end. -/
+/-- The interval-edge end at each vertex slot, numbered as in {name}`ClosedWeb`: slot zero of a
+merge is its outgoing end and slot zero of a split its incoming end. -/
 def closedEnds : (W.Merge ⊕ W.Split) × Fin 3 ≃ W.Tail × Bool where
   toFun
     | (.inl v, i) => Fin.cases (.inl v, false) (fun j ↦ (W.next.symm (.inl (v, j)), true)) i

@@ -7,48 +7,54 @@ module
 
 public import TauCeti.KnotTheory.Grid.Grading.Integer
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander grading as a sum of southwest marking counts
 
-The pairing of a grid point `(c, r)` against the squares occupied by a grid state `m`
-(`GridState.JNumCenterAt`) counts the points of `m` weakly northeast of `(c, r)` together with
-those strictly southwest of it. Since `m` occupies one point in every column and every row, the
-northeast count is determined by the southwest count: writing `southwestCount m c r` for the
-number of columns `d < c` with `m d < r`,
+The pairing of a grid point $`(c, r)` against the squares occupied by a grid state $`m`
+({name (full := TauCeti.GridState.JNumCenterAt)}`GridState.JNumCenterAt`) counts the points of $`m`
+weakly northeast of $`(c, r)` together with those strictly southwest of it. Since $`m` occupies one
+point in every column and every row, the northeast count is determined by the southwest count:
+writing {forward_lean (ns := TauCeti.GridState)}`southwestCount m c r` for the number of columns
+$`d < c` with $`m(d) < r`,
 
-`JNumCenterAt m c r + c + r = n + 2 · southwestCount m c r`
-(`GridState.JNumCenterAt_add_add`).
+{forward_lean (ns := TauCeti.GridState)}`JNumCenterAt m c r + c + r = n + 2 * southwestCount m c r`
+({forward (full := TauCeti.GridState.JNumCenterAt_add_add)}`GridState.JNumCenterAt_add_add`).
 
-Substituting this into the two marking pairings of the Alexander grading formula, the terms that
-do not involve the markings cancel between the `O`- and `X`-pairings, and the doubled integer
-Alexander grading of a grid state `x` becomes a sum over its columns
-(`GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`):
+Substituting this into the two marking pairings of the Alexander grading formula, the terms that do
+not involve the markings cancel between the $`O`- and $`X`-pairings, and the doubled integer
+Alexander grading of a grid state $`x` becomes a sum over its columns
+({forward (full := TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_southwestCount)}`GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`):
 
-`2 A(x) = 2 ∑_c (southwestCount 𝕏 c (x c) - southwestCount 𝕆 c (x c))
-  + ∑_c southwestCount 𝕆 c (𝕆 c) - ∑_c southwestCount 𝕏 c (𝕏 c) - (n - 1)`.
+$`2 A(x) = 2 \sum_c (\operatorname{southwestCount}(\mathbb{X}, c, x(c)) - \operatorname{southwestCount}(\mathbb{O}, c, x(c))) + \sum_c \operatorname{southwestCount}(\mathbb{O}, c, \mathbb{O}(c)) - \sum_c \operatorname{southwestCount}(\mathbb{X}, c, \mathbb{X}(c)) - (n - 1)`.
 
-The summands `southwestCount 𝕏 c (x c) - southwestCount 𝕆 c (x c)` are, up to sign, the winding
-numbers of the link diagram around the points of `x`; the two remaining sums are the numbers of
-non-inversions of the marking permutations (`GridState.I_self_pointSet_eq_sum_southwestCount`).
+The summands
+$`\operatorname{southwestCount}(\mathbb{X}, c, x(c)) - \operatorname{southwestCount}(\mathbb{O}, c, x(c))`
+are, up to sign, the winding numbers of the link diagram around the points of $`x`; the two
+remaining sums are the numbers of non-inversions of the marking permutations
+({forward (full := TauCeti.GridState.I_self_pointSet_eq_sum_southwestCount)}`GridState.I_self_pointSet_eq_sum_southwestCount`).
 This is the form in which the Alexander grading of a grid state is compared with that of a
-distinguished state, since each summand is bounded by `min c (x c)`
-(`GridState.southwestCount_le_min`), with equality for the identity state
-(`GridState.southwestCount_of_apply_eq`).
+distinguished state, since each summand is bounded by $`\min(c, x(c))`
+({forward (full := TauCeti.GridState.southwestCount_le_min)}`GridState.southwestCount_le_min`), with
+equality for the identity state
+({forward (full := TauCeti.GridState.southwestCount_of_apply_eq)}`GridState.southwestCount_of_apply_eq`).
 
 ## Main definitions
 
-* `TauCeti.GridState.southwestCount`: the number of points of a grid state strictly southwest of
-  a grid point.
+* {forward}`TauCeti.GridState.southwestCount`: the number of points of a grid state strictly
+  southwest of a grid point.
 
 ## Main results
 
-* `TauCeti.GridState.JNumCenterAt_add_add`: the marking pairing of a point is determined by the
-  southwest count.
-* `TauCeti.GridState.I_self_pointSet_eq_sum_southwestCount`: the non-inversion count of a grid
-  state is the sum over its columns of the southwest counts at its own points.
-* `TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`: the doubled Alexander grading as a
-  sum over columns.
+* {forward}`TauCeti.GridState.JNumCenterAt_add_add`: the marking pairing of a point is determined by
+  the southwest count.
+* {forward}`TauCeti.GridState.I_self_pointSet_eq_sum_southwestCount`: the non-inversion count of a
+  grid state is the sum over its columns of the southwest counts at its own points.
+* {forward}`TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`: the doubled Alexander grading
+  as a sum over columns.
 
 ## References
 
@@ -66,8 +72,8 @@ namespace GridState
 
 variable {n : ℕ} (m : GridState n) (c r : Fin n)
 
-/-- The number of points of the grid state `m` strictly southwest of the grid point `(c, r)`: the
-columns `d < c` whose point lies in a row below `r`. -/
+/-- The number of points of the grid state {lean}`m` strictly southwest of the grid point $`(c, r)`:
+the columns $`d < c` whose point lies in a row below {lean}`r`. -/
 def southwestCount : ℕ :=
   (Finset.univ.filter fun d : Fin n => d < c ∧ m d < r).card
 
@@ -76,12 +82,13 @@ theorem southwestCount_def :
     m.southwestCount c r = (Finset.univ.filter fun d : Fin n => d < c ∧ m d < r).card :=
   (rfl)
 
-/-- The southwest count of `(c, r)` is at most the number `c` of columns to the left of `c`. -/
+/-- The southwest count of $`(c, r)` is at most the number {lean}`c` of columns to the left of
+{lean}`c`. -/
 theorem southwestCount_le_left : m.southwestCount c r ≤ c := by
   rw [southwestCount_def, ← Fin.card_Iio c]
   exact Finset.card_le_card fun d hd => Finset.mem_Iio.mpr (Finset.mem_filter.mp hd).2.1
 
-/-- A grid state has exactly `r` points in the rows below `r`. -/
+/-- A grid state has exactly {lean}`r` points in the rows below {lean}`r`. -/
 theorem card_filter_apply_lt : (Finset.univ.filter fun d : Fin n => m d < r).card = r := by
   rw [← Fin.card_Iio r]
   refine Finset.card_bij (fun d _ => m d) (fun d hd => ?_) (fun a _ b _ h => m.toPerm.injective h)
@@ -89,17 +96,17 @@ theorem card_filter_apply_lt : (Finset.univ.filter fun d : Fin n => m d < r).car
   · exact Finset.mem_Iio.mpr (Finset.mem_filter.mp hd).2
   · simpa using Finset.mem_Iio.mp hb
 
-/-- The southwest count of `(c, r)` is at most the number `r` of rows below `r`. -/
+/-- The southwest count of $`(c, r)` is at most the number {lean}`r` of rows below {lean}`r`. -/
 theorem southwestCount_le_right : m.southwestCount c r ≤ r := by
   rw [southwestCount_def, ← m.card_filter_apply_lt r]
   exact Finset.card_le_card (Finset.monotone_filter_right _ fun d _ h => h.2)
 
-/-- The southwest count of `(c, r)` is at most `min c r`. -/
+/-- The southwest count of $`(c, r)` is at most {lean}`min c r`. -/
 theorem southwestCount_le_min : m.southwestCount c r ≤ min (c : ℕ) r :=
   le_min (m.southwestCount_le_left c r) (m.southwestCount_le_right c r)
 
 /-- The southwest counts of the identity state, whose points lie on the diagonal, are
-`min c r`. -/
+{lean}`min c r`. -/
 theorem southwestCount_of_apply_eq (hm : ∀ d, m d = d) :
     m.southwestCount c r = min (c : ℕ) r := by
   rw [southwestCount_def, ← Fin.val_min, ← Fin.card_Iio]
@@ -107,10 +114,11 @@ theorem southwestCount_of_apply_eq (hm : ∀ d, m d = d) :
   ext d
   simp [hm, lt_min_iff]
 
-/-- The marking pairing of the grid point `(c, r)` against the squares of `m` is determined by
-the southwest count: `JNumCenterAt m c r + c + r = n + 2 · southwestCount m c r`. The northeast
-count is the `n - c` columns from `c` on, minus those whose point lies below `r`, and the latter
-are the `r` points below `r` minus the southwest count. -/
+/-- The marking pairing of the grid point $`(c, r)` against the squares of {lean}`m` is determined
+by the southwest count:
+{forward_lean (ns := TauCeti.GridState)}`JNumCenterAt m c r + c + r = n + 2 * southwestCount m c r`.
+The northeast count is the $`n - c` columns from {lean}`c` on, minus those whose point lies below
+{lean}`r`, and the latter are the {lean}`r` points below {lean}`r` minus the southwest count. -/
 theorem JNumCenterAt_add_add : m.JNumCenterAt c r + c + r = n + 2 * m.southwestCount c r := by
   classical
   rw [JNumCenterAt_eq_card, southwestCount_def]
@@ -160,10 +168,10 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- **The Alexander grading as a sum over columns.** Twice the integer Alexander grading of a
-grid state `x` is twice the sum over the columns `c` of the differences of the southwest counts
-of `(c, x c)` for the `X`- and the `O`-markings, corrected by the non-inversion counts of the two
-marking states and the normalization shift. -/
+/-- *The Alexander grading as a sum over columns.* Twice the integer Alexander grading of a grid
+state {lean}`x` is twice the sum over the columns $`c` of the differences of the southwest counts of
+$`(c, x(c))` for the {name}`X`- and the {name}`O`-markings, corrected by the non-inversion counts of
+the two marking states and the normalization shift. -/
 theorem alexanderTwoℤ_eq_sum_southwestCount (x : GridState n) :
     G.alexanderTwoℤ x =
       2 * ∑ c : Fin n, ((G.X.southwestCount c (x c) : ℤ) - G.O.southwestCount c (x c)) +

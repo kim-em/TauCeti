@@ -13,82 +13,104 @@ public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 public import TauCeti.KnotTheory.Grid.Rectangle.Swap
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grading changes across grid commutation pentagons
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) of a grid diagram `G`, exchanging the column
-`a = C.column` with the next column `b = finRotate n a` and turning in the square row
-`s = C.turnRow`, and let `G'` be the diagram `G.swapColumns a b`. The pentagon map
-`Φ : GC⁻(G) → GC⁻(G')` (`GridDiagram.pentagonMap`) sends a state `x` to the sum, over the empty
-pentagons `P` from `x` carrying no `X`-marking and turning on their terminal side, of
-`V^{𝕆 ∩ P} · y` with `y` the target of `P`. This file proves the state-grading formulas for
-pentagons turning on either side. `Grading/Map.lean` uses them to prove that both parts and the
-full commutation map `GridDiagram.commutationMap` are homogeneous for the (`O`-Maslov, Alexander)
-bigrading of `Grading/Unblocked/Chain.lean`, of the bidegree `GridDiagram.commutationBidegree C`
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+of a grid diagram $`G`, exchanging the column $`a`, the
+{name (full := TauCeti.GridDiagram.ColumnTurn.column)}`GridDiagram.ColumnTurn.column` of $`C`, with
+the next column $`b = \operatorname{finRotate}(n, a)` and turning in the square row $`s`, the
+{name (full := TauCeti.GridDiagram.ColumnTurn.turnRow)}`GridDiagram.ColumnTurn.turnRow` of $`C`, and
+let $`G'` be the diagram obtained from $`G` by
+{name (full := TauCeti.GridDiagram.swapColumns)}`GridDiagram.swapColumns` at $`a` and $`b`. The
+pentagon map $`\Phi : GC^-(G) \to GC^-(G')`
+({name (full := TauCeti.GridDiagram.pentagonMap)}`GridDiagram.pentagonMap`) sends a state $`x` to
+the sum, over the empty pentagons $`P` from $`x` carrying no $`X`-marking and turning on their
+terminal side, of $`V^{\mathbb{O} \cap P} \cdot y` with $`y` the target of $`P`. This file proves
+the state-grading formulas for pentagons turning on either side.
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Grading.Map` uses them to prove that both
+parts and the full commutation map
+{name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` are homogeneous for
+the ($`O`-Maslov, Alexander) bigrading of {module}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`,
+of the bidegree
+{forward_lean (ns := TauCeti.GridDiagram.ColumnCommutationData)}`GridDiagram.commutationBidegree C`
 defined here.
 
-The grid states of `G` and `G'` are the same permutations, and the comparison rests on two
+The grid states of $`G` and $`G'` are the same permutations, and the comparison rests on two
 grading formulas.
 
-* **Changing the diagram.** Exchanging the two markings of the adjacent columns `a` and `b`
-  changes the `O`-Maslov grading of a fixed state `x` by `±1`
-  (`GridDiagram.maslovOℤ_swapColumns_finRotate`). It rises by one exactly when the point of `x`
-  on the grid line between the two columns lies on one of the lines `G.O a + 1, …, G.O b`, which
-  the two `O`-markings pass when they trade columns.
-* **Following a pentagon.** For every empty pentagon `P` from `x` to `y`,
-  `M_O'(y) = M_O(x) + 2 #(𝕆 ∩ P)` (`GridDiagram.maslovOℤ_swapColumns_of_isEmpty`), and likewise
-  `M_X'(y) = M_X(x) + 2 #(𝕏 ∩ P)` (`GridDiagram.maslovXℤ_swapColumns_of_isEmpty`), counting the
-  markings of `G` that `P` carries and writing `M_O'`, `M_X'` for the gradings of `G'`, up to a
-  correction `-2` when `s` lies strictly between the two `O`-markings, respectively `X`-markings,
-  of the columns `b` and `a`, going up.
+* *Changing the diagram.* Exchanging the two markings of the adjacent columns $`a` and $`b` changes
+  the $`O`-Maslov grading of a fixed state $`x` by $`\pm1`
+  ({forward (full := TauCeti.GridDiagram.maslovOℤ_swapColumns_finRotate)}`GridDiagram.maslovOℤ_swapColumns_finRotate`).
+  It rises by one exactly when the point of $`x` on the grid line between the two columns lies on
+  one of the lines $`O_G(a) + 1, \ldots, O_G(b)`, which the two $`O`-markings pass when they trade
+  columns.
+* *Following a pentagon.* For every empty pentagon $`P` from $`x` to $`y`,
+  $`M_O'(y) = M_O(x) + 2\,\#(\mathbb{O} \cap P)`
+  ({forward (full := TauCeti.GridDiagram.maslovOℤ_swapColumns_of_isEmpty)}`GridDiagram.maslovOℤ_swapColumns_of_isEmpty`),
+  and likewise $`M_X'(y) = M_X(x) + 2\,\#(\mathbb{X} \cap P)`
+  ({forward (full := TauCeti.GridDiagram.maslovXℤ_swapColumns_of_isEmpty)}`GridDiagram.maslovXℤ_swapColumns_of_isEmpty`),
+  counting the markings of $`G` that $`P` carries and writing $`M_O'`, $`M_X'` for the gradings of
+  $`G'`, up to a correction $`-2` when $`s` lies strictly between the two $`O`-markings,
+  respectively $`X`-markings, of the columns $`b` and $`a`, going up.
 
 The correction is the bookkeeping of the cut at the turn row: the pentagon carries a marking of
-column `a` exactly when it lies above `s` and one of column `b` exactly when it lies below `s`.
-For a column commutation, whose markings lie in the bigons below and above the turn, the
-corrections vanish (`GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`). When the
-two marking segments interleave they need not, which is the source of the nonzero bidegrees of
-the crossing change maps in `TauCeti.KnotTheory.Grid.CrossingChange.Grading`.
+column $`a` exactly when it lies above $`s` and one of column $`b` exactly when it lies below $`s`.
+For a column commutation, whose markings lie in the bigons below and above the turn, the corrections
+vanish
+({forward (full := TauCeti.GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero)}`GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`).
+When the two marking segments interleave they need not, which is the source of the nonzero bidegrees
+of the crossing change maps in {module -checked}`TauCeti.KnotTheory.Grid.CrossingChange.Grading`.
 
-A counted pentagon carries no `X`-marking, so it changes `M_X` only by the correction and raises
-the Alexander grading by the number of `O`-markings it carries plus the Alexander component of
-`GridDiagram.commutationBidegree C` (`GridDiagram.alexanderTwoℤ_swapColumns_of_mem_pentagons` and
-`OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_pentagons`). Exchanging two columns keeps
-the number of link components, so the same holds for the collapsed Alexander grading of a diagram
-with any number of components (`GridDiagram.collapsedAlexander_swapColumns_of_mem_pentagons` and
-`GridDiagram.collapsedAlexander_swapColumns_of_mem_initialPentagons`). Since every variable has
-bidegree `(-2, -1)`, each term `V^{𝕆 ∩ P} · y` of `Φ(x)` has the bidegree of `x` plus
-`GridDiagram.commutationBidegree C`.
+A counted pentagon carries no $`X`-marking, so it changes $`M_X` only by the correction and raises
+the Alexander grading by the number of $`O`-markings it carries plus the Alexander component of
+{forward_lean (ns := TauCeti.GridDiagram.ColumnCommutationData)}`GridDiagram.commutationBidegree C`
+({forward (full := TauCeti.GridDiagram.alexanderTwoℤ_swapColumns_of_mem_pentagons)}`GridDiagram.alexanderTwoℤ_swapColumns_of_mem_pentagons`
+and
+{forward (full := TauCeti.OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_pentagons)}`OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_pentagons`).
+Exchanging two columns keeps the number of link components, so the same holds for the collapsed
+Alexander grading of a diagram with any number of components
+({forward (full := TauCeti.GridDiagram.collapsedAlexander_swapColumns_of_mem_pentagons)}`GridDiagram.collapsedAlexander_swapColumns_of_mem_pentagons`
+and
+{forward (full := TauCeti.GridDiagram.collapsedAlexander_swapColumns_of_mem_initialPentagons)}`GridDiagram.collapsedAlexander_swapColumns_of_mem_initialPentagons`).
+Since every variable has bidegree $`(-2, -1)`, each term $`V^{\mathbb{O} \cap P} \cdot y` of
+$`\Phi(x)` has the bidegree of $`x` plus
+{forward_lean (ns := TauCeti.GridDiagram.ColumnCommutationData)}`GridDiagram.commutationBidegree C`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.commutationBidegree`: the bidegree of the pentagon maps of a column turn.
-* `TauCeti.OddComponentGridDiagram.swapColumns`: the diagram with the two columns of a column
-  turn exchanged, again with an odd number of components.
+* {forward}`TauCeti.GridDiagram.commutationBidegree`: the bidegree of the pentagon maps of a column
+  turn.
+* {forward}`TauCeti.OddComponentGridDiagram.swapColumns`: the diagram with the two columns of a
+  column turn exchanged, again with an odd number of components.
 
 ## Main results
 
-* `TauCeti.GridDiagram.maslovOℤ_swapColumns_finRotate`: the `O`-Maslov grading of a state under
-  an exchange of two adjacent columns of the diagram.
-* `TauCeti.GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`: the turn of a column
-  commutation has bidegree zero.
-* `TauCeti.GridDiagram.maslovOℤ_swapColumns_of_isEmpty`,
-  `TauCeti.GridDiagram.maslovXℤ_swapColumns_of_isEmpty`: the two Maslov gradings across an empty
-  pentagon.
-* `TauCeti.GridDiagram.maslovOℤ_swapColumns_initialPentagon_of_isEmpty`,
-  `TauCeti.GridDiagram.maslovXℤ_swapColumns_initialPentagon_of_isEmpty`: the Maslov grading changes
-  across an empty initial-side pentagon.
-* `TauCeti.OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_initialPentagons`: the
+* {forward}`TauCeti.GridDiagram.maslovOℤ_swapColumns_finRotate`: the $`O`-Maslov grading of a state
+  under an exchange of two adjacent columns of the diagram.
+* {forward}`TauCeti.GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`: the turn of a
+  column commutation has bidegree zero.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_swapColumns_of_isEmpty`,
+  {forward}`TauCeti.GridDiagram.maslovXℤ_swapColumns_of_isEmpty`: the two Maslov gradings across an
+  empty pentagon.
+* {forward}`TauCeti.GridDiagram.maslovOℤ_swapColumns_initialPentagon_of_isEmpty`,
+  {forward}`TauCeti.GridDiagram.maslovXℤ_swapColumns_initialPentagon_of_isEmpty`: the Maslov grading
+  changes across an empty initial-side pentagon.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_initialPentagons`: the
   Alexander grading change across a counted initial-side pentagon.
-* `TauCeti.OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_pentagons`: the Alexander
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ_swapColumns_of_mem_pentagons`: the Alexander
   grading across a counted pentagon.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical
   Surveys and Monographs 208, 2015, Section 5.1, where the pentagon map of a commutation is shown
   to preserve the Maslov and Alexander gradings, and Section 6.1 for the crossing change maps.
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), Section 3.1 (arXiv:math/0610559).
 -/
 
@@ -102,9 +124,9 @@ namespace GridDiagram
 
 variable {n : ℕ}
 
-/-! ### The `O`-Maslov grading under an adjacent column swap -/
+/-! ### The {name}`O`-Maslov grading under an adjacent column swap -/
 
-/-- The number of `O`-markings in a set of squares, as a sum over the columns. -/
+/-- The number of {name}`O`-markings in a set of squares, as a sum over the columns. -/
 private theorem card_OSet_inter_eq_sum (G : GridDiagram n) (S : Finset (Fin n × Fin n)) :
     ((G.OSet ∩ S).card : ℤ) = ∑ c, if (c, G.O c) ∈ S then 1 else 0 := by
   classical
@@ -115,9 +137,10 @@ private theorem card_OSet_inter_eq_sum (G : GridDiagram n) (S : Finset (Fin n ×
   push_cast
   rfl
 
-/-- Swapping two columns of the diagram changes the difference of the `O`-Maslov gradings at the
-two ends of a rectangle by twice the change in the number of covered `O`-markings. The rectangle
-need not be empty: the count of covered source-state squares is the same in both diagrams. -/
+/-- Swapping two columns of the diagram changes the difference of the {name}`O`-Maslov gradings at
+the two ends of a rectangle by twice the change in the number of covered {name}`O`-markings. The
+rectangle need not be empty: the count of covered source-state squares is the same in both diagrams.
+-/
 private theorem maslovOℤ_swapColumns_sub_sub (G : GridDiagram n) (a b : Fin n) {x y : GridState n}
     (R : GridRectangleBetween x y) :
     ((G.swapColumns a b).maslovOℤ x - G.maslovOℤ x) -
@@ -135,9 +158,9 @@ private theorem maslovOℤ_swapColumns_sub_sub (G : GridDiagram n) (a b : Fin n)
     linarith
   exact_mod_cast hq
 
-/-- Across the rectangle from `x` to `x.swapColumns i j`, the change in the number of covered
-`O`-markings caused by swapping two columns `a` and `b` of the diagram only sees those two
-columns. -/
+/-- Across the rectangle from $`x` to {name}`GridState.swapColumns` of $`x`, $`i` and $`j`, the
+change in the number of covered {name}`O`-markings caused by swapping two columns {lean}`a` and
+{lean}`b` of the diagram only sees those two columns. -/
 private theorem card_OSet_inter_sub_card_swapColumns_OSet_inter (G : GridDiagram n) {a b : Fin n}
     (hab : a ≠ b) (S : Finset (Fin n × Fin n)) :
     ((G.OSet ∩ S).card : ℤ) - ((G.swapColumns a b).OSet ∩ S).card =
@@ -149,10 +172,10 @@ private theorem card_OSet_inter_sub_card_swapColumns_OSet_inter (G : GridDiagram
   · rintro c ⟨hca, hcb⟩
     simp [GridState.swapColumns_apply, Equiv.swap_apply_of_ne_of_ne hca hcb]
 
-/-- Exchanging the cyclically adjacent columns `a` and `b = finRotate n a` of the diagram changes
-the `O`-Maslov grading of a state `u` and of its column swap `u.swapColumns i j` by amounts that
-differ by twice the change in whether the point on the grid line `b` lies on one of the lines
-`G.O a + 1, …, G.O b`. -/
+/-- Exchanging the cyclically adjacent columns {lean}`a` and $`b = \operatorname{finRotate}(n, a)`
+of the diagram changes the {name}`O`-Maslov grading of a state {lean}`u` and of its column swap
+{lean}`u.swapColumns i j` by amounts that differ by twice the change in whether the point on the
+grid line $`b` lies on one of the lines $`O_G(a) + 1, \ldots, O_G(b)`. -/
 private theorem maslovOℤ_swapColumns_sub_sub_swapColumns (G : GridDiagram n) {a : Fin n}
     (ha : a ≠ finRotate n a) (u : GridState n) {i j : Fin n} (hij : i ≠ j) :
     ((G.swapColumns a (finRotate n a)).maslovOℤ u - G.maslovOℤ u) -
@@ -195,9 +218,10 @@ private theorem maslovOℤ_swapColumns_sub_sub_swapColumns (G : GridDiagram n) {
     · simp [hai, hiff.mp hai]
     · simp [hai, mt hiff.mpr hai]
 
-/-- Exchanging the cyclically adjacent columns `a` and `b = finRotate n a` raises the `O`-Maslov
-grading of the `O`-marking state by one: in the commuted diagram, the `O`-marking state is the
-target of the thin rectangle in column `a` that starts from the original `O`-marking state. -/
+/-- Exchanging the cyclically adjacent columns {lean}`a` and $`b = \operatorname{finRotate}(n, a)`
+raises the {name}`O`-Maslov grading of the {name}`O`-marking state by one: in the commuted diagram,
+the {name}`O`-marking state is the target of the thin rectangle in column {lean}`a` that starts from
+the original {name}`O`-marking state. -/
 private theorem maslovOℤ_swapColumns_O (G : GridDiagram n) {a : Fin n} (ha : a ≠ finRotate n a) :
     (G.swapColumns a (finRotate n a)).maslovOℤ G.O = G.maslovOℤ G.O + 1 := by
   set b := finRotate n a with hb
@@ -224,12 +248,12 @@ private theorem maslovOℤ_swapColumns_O (G : GridDiagram n) {a : Fin n} (ha : a
   rw [G.maslovOℤ_O]
   linarith
 
-/-- **The `O`-Maslov grading under an adjacent column swap.** Exchanging two cyclically adjacent
-columns `a` and `b = finRotate n a` of a grid diagram changes the `O`-Maslov grading of a grid
-state `x` by `±1`: it rises by one exactly when the point of `x` on the grid line between the two
-columns, in row `x b`, lies strictly above the `O`-marking of column `a` and weakly below that of
-column `b`, cyclically. Those are the lines `G.O a + 1, …, G.O b`, which the two markings pass
-when they trade columns. -/
+/-- *The {name}`O`-Maslov grading under an adjacent column swap.* Exchanging two cyclically adjacent
+columns {lean}`a` and $`b = \operatorname{finRotate}(n, a)` of a grid diagram changes the
+{name}`O`-Maslov grading of a grid state {lean}`x` by $`\pm1`: it rises by one exactly when the
+point of {lean}`x` on the grid line between the two columns, in row $`x(b)`, lies strictly above the
+{name}`O`-marking of column {lean}`a` and weakly below that of column $`b`, cyclically. Those are
+the lines $`O_G(a) + 1, \ldots, O_G(b)`, which the two markings pass when they trade columns. -/
 theorem maslovOℤ_swapColumns_finRotate (G : GridDiagram n) {a : Fin n} (ha : a ≠ finRotate n a)
     (x : GridState n) :
     (G.swapColumns a (finRotate n a)).maslovOℤ x = G.maslovOℤ x +
@@ -274,19 +298,21 @@ theorem maslovOℤ_swapColumns_finRotate (G : GridDiagram n) {a : Fin n} (ha : a
 
 variable (G : GridDiagram n)
 
-/-- The bidegree of the pentagon maps of the column turn `C` of `G`, for the (`O`-Maslov,
-Alexander) bigrading. Write `a = C.column`, `b = finRotate n a` and `s = C.turnRow`. The
-`O`-markings of the two columns contribute `(-2, -1)` when `s` lies strictly between `G.O b` and
-`G.O a` going up, that is, outside the closed arc from `G.O a` up to `G.O b`. The `X`-markings
-contribute `(0, 1)` when `s` lies strictly between `G.X b` and `G.X a`. For the turn of a column
-commutation both contributions vanish
-(`GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`); when the two marking segments
-interleave they need not. -/
+/-- The bidegree of the pentagon maps of the column turn {name}`C` of {lean}`G`, for the
+({name}`O`-Maslov, Alexander) bigrading. Write $`a`, the
+{name (full := TauCeti.GridDiagram.ColumnTurn.column)}`GridDiagram.ColumnTurn.column` of $`C`,,
+$`b = \operatorname{finRotate}(n, a)` and $`s` = {lean}`C.turnRow`. The {name}`O`-markings of the
+two columns contribute $`(-2, -1)` when $`s` lies strictly between $`O_G(b)` and $`O_G(a)` going
+up, that is, outside the closed arc from $`O_G(a)` up to $`O_G(b)`. The {name}`X`-markings
+contribute $`(0, 1)` when $`s` lies strictly between $`X_G(b)` and $`X_G(a)`. For the turn of a
+column commutation both contributions vanish
+({forward}`GridDiagram.ColumnCommutationData.commutationBidegree_eq_zero`);
+when the two marking segments interleave they need not. -/
 noncomputable def commutationBidegree (C : ColumnTurn n) : ℤ × ℤ :=
   (if C.turnRow ∈ Grid.cIoo (G.O (finRotate n C.column)) (G.O C.column) then (-2, -1) else 0) +
     if C.turnRow ∈ Grid.cIoo (G.X (finRotate n C.column)) (G.X C.column) then (0, 1) else 0
 
-/-- The `O`-Maslov component of the bidegree of a column turn. -/
+/-- The {name}`O`-Maslov component of the bidegree of a column turn. -/
 @[simp]
 theorem commutationBidegree_fst (C : ColumnTurn n) :
     (G.commutationBidegree C).1 =
@@ -318,8 +344,8 @@ theorem ColumnCommutationData.commutationBidegree_eq_zero (C : ColumnCommutation
 
 /-! ### The gradings across a pentagon -/
 
-/-- The `O`-Maslov grading across an empty pentagon turning in the square row `s`, for arbitrary
-positions of the `O`-markings of the two exchanged columns. -/
+/-- The {name}`O`-Maslov grading across an empty pentagon turning in the square row {lean}`s`, for
+arbitrary positions of the {name}`O`-markings of the two exchanged columns. -/
 private theorem maslovOℤ_swapColumns_of_isEmpty_aux {a s : Fin n} {x y : GridState n}
     (P : GridPentagonBetween a s x y) (hP : P.IsEmpty) :
     (G.swapColumns a (finRotate n a)).maslovOℤ y =
@@ -369,12 +395,13 @@ private theorem maslovOℤ_swapColumns_of_isEmpty_aux {a s : Fin n} {x y : GridS
 
 variable (C : ColumnTurn n) {x y : GridState n}
 
-/-- **The `O`-Maslov grading across a pentagon.** If `P` is an empty pentagon of the column turn
-`C` from a state `x` of `G` to a state `y` of the diagram with the two columns of `C` exchanged,
-then `M_O(y) = M_O(x) + 2 #(𝕆 ∩ P) + δ`, counting the `O`-markings of `G` that `P` carries, where
-`δ` is the Maslov component of `G.commutationBidegree C`. With every variable of weight `-2`, the
-term `V^{𝕆 ∩ P} · y` of the pentagon map has the `O`-Maslov grading of `x` shifted by `δ`, which
-vanishes for a column commutation. -/
+/-- *The {name}`O`-Maslov grading across a pentagon.* If {lean}`P` is an empty pentagon of the
+column turn {name}`C` from a state {lean}`x` of {lean}`G` to a state {lean}`y` of the diagram with
+the two columns of {name}`C` exchanged, then $`M_O(y) = M_O(x) + 2\,\#(\mathbb{O} \cap P) + \delta`,
+counting the {name}`O`-markings of {lean}`G` that {lean}`P` carries, where $`\delta` is the Maslov
+component of {lean}`G.commutationBidegree C`. With every variable of weight $`-2`, the term
+$`V^{\mathbb{O} \cap P} \cdot y` of the pentagon map has the {name}`O`-Maslov grading of {lean}`x`
+shifted by $`\delta`, which vanishes for a column commutation. -/
 theorem maslovOℤ_swapColumns_of_isEmpty {P : GridPentagonBetween C.column C.turnRow x y}
     (hP : P.IsEmpty) :
     (G.swapColumns C.column (finRotate n C.column)).maslovOℤ y =
@@ -382,9 +409,10 @@ theorem maslovOℤ_swapColumns_of_isEmpty {P : GridPentagonBetween C.column C.tu
   rw [card_pentagonOColumns, G.maslovOℤ_swapColumns_of_isEmpty_aux P hP, commutationBidegree_fst]
   split_ifs <;> ring
 
-/-- **The `X`-Maslov grading across a pentagon.** If `P` is an empty pentagon of the column turn
-`C` from `x` to `y`, then `M_X(y) = M_X(x) + 2 #(𝕏 ∩ P)`, corrected by `-2` when the turn row lies
-strictly between the `X`-markings of the second and the first column of `C`, going up. -/
+/-- *The {name}`X`-Maslov grading across a pentagon.* If {lean}`P` is an empty pentagon of the
+column turn {name}`C` from {lean}`x` to {lean}`y`, then
+$`M_X(y) = M_X(x) + 2\,\#(\mathbb{X} \cap P)`, corrected by $`-2` when the turn row lies strictly
+between the {name}`X`-markings of the second and the first column of {name}`C`, going up. -/
 theorem maslovXℤ_swapColumns_of_isEmpty {P : GridPentagonBetween C.column C.turnRow x y}
     (hP : P.IsEmpty) :
     (G.swapColumns C.column (finRotate n C.column)).maslovXℤ y =
@@ -394,9 +422,9 @@ theorem maslovXℤ_swapColumns_of_isEmpty {P : GridPentagonBetween C.column C.tu
   rwa [← swapColumns_swapMarkings, maslovOℤ_swapMarkings, maslovOℤ_swapMarkings,
     swapMarkings_OSet, swapMarkings_O] at h
 
-/-- A pentagon counted by the pentagon map carries no `X`-marking, so it changes the `X`-Maslov
-grading only by the correction of `maslovXℤ_swapColumns_of_isEmpty`; in particular it preserves
-the `X`-Maslov grading for a column commutation. -/
+/-- A pentagon counted by the pentagon map carries no {name}`X`-marking, so it changes the
+{name}`X`-Maslov grading only by the correction of {name}`maslovXℤ_swapColumns_of_isEmpty`; in
+particular it preserves the {name}`X`-Maslov grading for a column commutation. -/
 theorem maslovXℤ_swapColumns_of_mem_pentagons {P : GridPentagonBetween C.column C.turnRow x y}
     (hP : P ∈ G.pentagons C x y) :
     (G.swapColumns C.column (finRotate n C.column)).maslovXℤ y =
@@ -407,9 +435,10 @@ theorem maslovXℤ_swapColumns_of_mem_pentagons {P : GridPentagonBetween C.colum
     Finset.disjoint_iff_inter_eq_empty.mp hP.2.symm]
   simp
 
-/-- **The Alexander grading across a counted pentagon**, in its doubled integer form: a pentagon
-counted by the pentagon map from `x` to `y` raises it by twice the number of `O`-markings it
-carries, shifted by twice the Alexander component of `G.commutationBidegree C`. -/
+/-- *The Alexander grading across a counted pentagon*, in its doubled integer form: a pentagon
+counted by the pentagon map from {lean}`x` to {lean}`y` raises it by twice the number of
+{name}`O`-markings it carries, shifted by twice the Alexander component of
+{lean}`G.commutationBidegree C`. -/
 theorem alexanderTwoℤ_swapColumns_of_mem_pentagons
     {P : GridPentagonBetween C.column C.turnRow x y} (hP : P ∈ G.pentagons C x y) :
     (G.swapColumns C.column (finRotate n C.column)).alexanderTwoℤ y =
@@ -421,8 +450,8 @@ theorem alexanderTwoℤ_swapColumns_of_mem_pentagons
     commutationBidegree_snd]
   split_ifs <;> ring
 
-/-- The `O`-Maslov grading across an empty initial-side pentagon turning in the square row `s`,
-for arbitrary positions of the `O`-markings of the two exchanged columns. -/
+/-- The {name}`O`-Maslov grading across an empty initial-side pentagon turning in the square row
+{lean}`s`, for arbitrary positions of the {name}`O`-markings of the two exchanged columns. -/
 private theorem maslovOℤ_swapColumns_initialPentagon_of_isEmpty_aux {a s : Fin n}
     {x y : GridState n} (P : GridInitialPentagonBetween a s x y) (hP : P.IsEmpty)
     (hab : a ≠ finRotate n a) :
@@ -462,8 +491,9 @@ private theorem maslovOℤ_swapColumns_initialPentagon_of_isEmpty_aux {a s : Fin
     (G.O.toPerm.injective.ne hab)
   linarith
 
-/-- An empty pentagon turning on its initial side raises the target `O`-Maslov grading by twice
-its number of covered `O`-markings, shifted by the Maslov component of `G.commutationBidegree C`. -/
+/-- An empty pentagon turning on its initial side raises the target {name}`O`-Maslov grading by
+twice its number of covered {name}`O`-markings, shifted by the Maslov component of
+{lean}`G.commutationBidegree C`. -/
 theorem maslovOℤ_swapColumns_initialPentagon_of_isEmpty
     {P : GridInitialPentagonBetween C.column C.turnRow x y} (hP : P.IsEmpty) :
     (G.swapColumns C.column (finRotate n C.column)).maslovOℤ y =
@@ -474,9 +504,9 @@ theorem maslovOℤ_swapColumns_initialPentagon_of_isEmpty
     commutationBidegree_fst]
   split_ifs <;> ring
 
-/-- An empty pentagon turning on its initial side raises the target `X`-Maslov grading by twice
-its number of covered `X`-markings, corrected by `-2` when the turn row lies strictly between the
-`X`-markings of the second and the first column of `C`, going up. -/
+/-- An empty pentagon turning on its initial side raises the target {name}`X`-Maslov grading by
+twice its number of covered {name}`X`-markings, corrected by $`-2` when the turn row lies strictly
+between the {name}`X`-markings of the second and the first column of {name}`C`, going up. -/
 theorem maslovXℤ_swapColumns_initialPentagon_of_isEmpty
     {P : GridInitialPentagonBetween C.column C.turnRow x y} (hP : P.IsEmpty) :
     (G.swapColumns C.column (finRotate n C.column)).maslovXℤ y =
@@ -487,8 +517,9 @@ theorem maslovXℤ_swapColumns_initialPentagon_of_isEmpty
   rwa [← swapColumns_swapMarkings, maslovOℤ_swapMarkings, maslovOℤ_swapMarkings,
     swapMarkings_OSet, swapMarkings_O] at h
 
-/-- A counted initial-side pentagon avoids every `X`-marking, so it changes the `X`-Maslov
-grading only by the correction of `maslovXℤ_swapColumns_initialPentagon_of_isEmpty`. -/
+/-- A counted initial-side pentagon avoids every {name}`X`-marking, so it changes the
+{name}`X`-Maslov grading only by the correction of
+{name}`maslovXℤ_swapColumns_initialPentagon_of_isEmpty`. -/
 theorem maslovXℤ_swapColumns_of_mem_initialPentagons
     {P : GridInitialPentagonBetween C.column C.turnRow x y}
     (hP : P ∈ G.initialPentagons C x y) :
@@ -500,8 +531,9 @@ theorem maslovXℤ_swapColumns_of_mem_initialPentagons
     Finset.disjoint_iff_inter_eq_empty.mp hP.2.symm]
   simp
 
-/-- A counted initial-side pentagon raises the doubled Alexander grading by twice its number
-of covered `O`-markings, shifted by twice the Alexander component of `G.commutationBidegree C`. -/
+/-- A counted initial-side pentagon raises the doubled Alexander grading by twice its number of
+covered {name}`O`-markings, shifted by twice the Alexander component of
+{lean}`G.commutationBidegree C`. -/
 theorem alexanderTwoℤ_swapColumns_of_mem_initialPentagons
     {P : GridInitialPentagonBetween C.column C.turnRow x y}
     (hP : P ∈ G.initialPentagons C x y) :
@@ -515,10 +547,11 @@ theorem alexanderTwoℤ_swapColumns_of_mem_initialPentagons
     commutationBidegree_snd]
   split_ifs <;> ring
 
-/-- **The collapsed Alexander grading across a counted pentagon**: a pentagon counted by the
-pentagon map from `x` to `y` raises the collapsed Alexander grading by the number of `O`-markings
-it carries, shifted by the Alexander component of `G.commutationBidegree C`. Exchanging two columns
-keeps the number of link components, so this holds for every number of components. -/
+/-- *The collapsed Alexander grading across a counted pentagon*: a pentagon counted by the pentagon
+map from {lean}`x` to {lean}`y` raises the collapsed Alexander grading by the number of
+{name}`O`-markings it carries, shifted by the Alexander component of
+{lean}`G.commutationBidegree C`. Exchanging two columns keeps the number of link components, so this
+holds for every number of components. -/
 theorem collapsedAlexander_swapColumns_of_mem_pentagons
     {P : GridPentagonBetween C.column C.turnRow x y} (hP : P ∈ G.pentagons C x y) :
     (G.swapColumns C.column (finRotate n C.column)).collapsedAlexander y =
@@ -530,8 +563,8 @@ theorem collapsedAlexander_swapColumns_of_mem_pentagons
   have h'' := G.two_mul_collapsedAlexander_eq_alexanderTwoℤ_add x
   omega
 
-/-- A counted initial-side pentagon raises the collapsed Alexander grading by its number of
-covered `O`-markings, shifted by the Alexander component of `G.commutationBidegree C`. -/
+/-- A counted initial-side pentagon raises the collapsed Alexander grading by its number of covered
+{name}`O`-markings, shifted by the Alexander component of {lean}`G.commutationBidegree C`. -/
 theorem collapsedAlexander_swapColumns_of_mem_initialPentagons
     {P : GridInitialPentagonBetween C.column C.turnRow x y}
     (hP : P ∈ G.initialPentagons C x y) :
@@ -559,14 +592,15 @@ abbrev swapColumns : OddComponentGridDiagram n :=
     rw [GridDiagram.swapColumns, GridDiagram.componentCount_relabelColumns]
     exact G.property⟩
 
-/-- The underlying grid diagram of `G.swapColumns C` exchanges the two columns of `C`. -/
+/-- The underlying grid diagram of {lean}`G.swapColumns C` exchanges the two columns of {name}`C`.
+-/
 theorem val_swapColumns : (G.swapColumns C).val = G.val.swapColumns C.column (finRotate n C.column)
     :=
   (rfl)
 
-/-- **The Alexander grading across a counted pentagon**: a pentagon counted by the pentagon map
-from `x` to `y` raises the Alexander grading by the number of `O`-markings it carries, shifted by
-the Alexander component of `G.commutationBidegree C`. -/
+/-- *The Alexander grading across a counted pentagon*: a pentagon counted by the pentagon map from
+{lean}`x` to {lean}`y` raises the Alexander grading by the number of $`O`-markings it carries,
+shifted by the Alexander component of {lean}`G.val.commutationBidegree C`. -/
 theorem alexanderℤ_swapColumns_of_mem_pentagons
     {P : GridPentagonBetween C.column C.turnRow x y} (hP : P ∈ G.val.pentagons C x y) :
     (G.swapColumns C).alexanderℤ y =
@@ -576,7 +610,7 @@ theorem alexanderℤ_swapColumns_of_mem_pentagons
   omega
 
 /-- A counted initial-side pentagon raises the integer Alexander grading by its number of
-covered `O`-markings, shifted by the Alexander component of `G.commutationBidegree C`. -/
+covered $`O`-markings, shifted by the Alexander component of {lean}`G.val.commutationBidegree C`. -/
 theorem alexanderℤ_swapColumns_of_mem_initialPentagons
     {P : GridInitialPentagonBetween C.column C.turnRow x y}
     (hP : P ∈ G.val.initialPentagons C x y) :

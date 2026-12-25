@@ -8,83 +8,92 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Pentagon
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pentagons turning on their initial side, and the commutation map
 
-Let `b = finRotate n a`, and draw a column commutation of `G` as in `Commutation/Pentagon.lean`:
-the vertical grid line `β` with index `b` is replaced by a curve `γ` meeting it at the turn point,
-in square row `s`, where `γ` crosses from the left of `β` to its right going upwards, and at one
-other point. The pentagons of `TauCeti.GridPentagonBetween` lie to the left of `β ∪ γ`: their
-terminal side runs up `γ` to the turn point and then up `β`. The commutation map `Φ` of
-Ozsváth--Stipsicz--Szabó also counts the empty pentagons lying to the right of `β ∪ γ`, whose
-*initial* side runs up `β` to the turn point and then up `γ`.
+Let $`b = \operatorname{finRotate}(n, a)`, and draw a column commutation of $`G` as in
+{module}`TauCeti.KnotTheory.Grid.Commutation.Pentagon`: the vertical grid line $`\beta` with index
+$`b` is replaced by a curve $`\gamma` meeting it at the turn point, in square row $`s`, where
+$`\gamma` crosses from the left of $`\beta` to its right going upwards, and at one other point. The
+pentagons of {name}`TauCeti.GridPentagonBetween` lie to the left of $`\beta \cup \gamma`: their
+terminal side runs up $`\gamma` to the turn point and then up $`\beta`. The commutation map $`\Phi`
+of Ozsváth--Stipsicz--Szabó also counts the empty pentagons lying to the right of
+$`\beta \cup \gamma`, whose _initial_ side runs up $`\beta` to the turn point and then up $`\gamma`.
 
-Such a pentagon from a state `x` of `G` to a state `y` of `G'` starts at the point of `x` on
-`β`, runs right along a horizontal circle to a point of `y`, up a vertical line to a point of `x`,
-left along a horizontal circle to the point of `y` on `γ`, down `γ` to an intersection point of
-`β` and `γ`, and down `β` back to the start. Convexity of the corner at the intersection point
-forces it to be the same turn point as for the terminal-side pentagons. Its corners are those of
-the oriented rectangle from `x` to `y` whose initial side is the line `b`, and the turn row must
-lie among the rows that side spans (`TauCeti.GridInitialPentagonBetween`).
+Such a pentagon from a state $`x` of $`G` to a state $`y` of $`G'` starts at the point of $`x` on
+$`\beta`, runs right along a horizontal circle to a point of $`y`, up a vertical line to a point of
+$`x`, left along a horizontal circle to the point of $`y` on $`\gamma`, down $`\gamma` to an
+intersection point of $`\beta` and $`\gamma`, and down $`\beta` back to the start. Convexity of the
+corner at the intersection point forces it to be the same turn point as for the terminal-side
+pentagons. Its corners are those of the oriented rectangle from $`x` to $`y` whose initial side is
+the line $`b`, and the turn row must lie among the rows that side spans
+({forward}`TauCeti.GridInitialPentagonBetween`).
 
-Away from columns `a` and `b` such a pentagon carries the markings of the underlying rectangle.
-The column-`a` markings lie in the bigon below the turn point, between `γ` and `β`; the pentagon
-contains such a marking exactly when it lies above the turn row, where its initial side runs
-along `γ`. The column-`b` markings lie in the bigon above the turn point, between `β` and `γ`; the
-pentagon contains such a marking exactly when it lies below the turn row, where its initial side
-runs along `β`. These are the same two arcs as for a terminal-side pentagon
-(`TauCeti.GridInitialPentagonBetween.coveredSquares`).
+Away from columns $`a` and $`b` such a pentagon carries the markings of the underlying rectangle.
+The column-$`a` markings lie in the bigon below the turn point, between $`\gamma` and $`\beta`; the
+pentagon contains such a marking exactly when it lies above the turn row, where its initial side
+runs along $`\gamma`. The column-$`b` markings lie in the bigon above the turn point, between
+$`\beta` and $`\gamma`; the pentagon contains such a marking exactly when it lies below the turn
+row, where its initial side runs along $`\beta`. These are the same two arcs as for a terminal-side
+pentagon ({forward}`TauCeti.GridInitialPentagonBetween.coveredSquares`).
 
 Both kinds of pentagon are needed. A rectangle followed by a terminal-side pentagon can make a
-corner of angle `3π/2` at the turn point. Cutting that domain along the other curve through the
-turn point decomposes it again, now as a rectangle followed by an initial-side pentagon. Without
-the initial-side pentagons the pentagon-counting map is not a chain map. For example, take the
-`4 × 4` diagram with `O = (0, 2, 1, 3)` and `X = (2, 3, 0, 1)`, commute columns `0` and `1`, and
-use turn row `2` with the other intersection in row `0`. The identity state then has the diagonal
-coefficient `V₁` in `Φ ∘ ∂⁻ - ∂⁻' ∘ Φ` when only terminal-side pentagons are counted. Counting
-initial-side pentagons too gives a second rectangle--pentagon term with the same weight, so the
-coefficient vanishes in characteristic two.
+corner of angle $`3\pi/2` at the turn point. Cutting that domain along the other curve through the
+turn point decomposes it again, now as a rectangle followed by an initial-side pentagon. Without the
+initial-side pentagons the pentagon-counting map is not a chain map. For example, take the
+$`4 \times 4` diagram with $`O = (0, 2, 1, 3)` and $`X = (2, 3, 0, 1)`, commute columns $`0` and
+$`1`, and use turn row $`2` with the other intersection in row $`0`. The identity state then has the
+diagonal coefficient $`V_1` in $`\Phi \circ \partial^- - \partial^{-\prime} \circ \Phi` when only
+terminal-side pentagons are counted. Counting initial-side pentagons too gives a second
+rectangle--pentagon term with the same weight, so the coefficient vanishes in characteristic two.
 
 ## Main definitions
 
-* `TauCeti.GridInitialPentagonBetween`: the combinatorial shape of a pentagon turning on its
-  initial side.
-* `TauCeti.GridInitialPentagonBetween.coveredSquares`: the squares of `G` whose marking lies
-  inside such a pentagon.
-* `TauCeti.GridDiagram.initialPentagons`: the empty ones carrying no `X`-marking.
-* `TauCeti.GridDiagram.initialPentagonWeight`, `TauCeti.GridDiagram.initialPentagonCoefficient`:
-  their monomial weights and the resulting matrix coefficients.
-* `TauCeti.GridDiagram.initialPentagonMap`: the map counting them.
-* `TauCeti.GridDiagram.commutationMap`: the commutation map
-  `Φ : GC⁻(G) → GC⁻(G.swapColumns a b)`, counting pentagons of both kinds, with matrix
-  coefficients `TauCeti.GridDiagram.commutationPentagonCoefficient`.
+* {forward}`TauCeti.GridInitialPentagonBetween`: the combinatorial shape of a pentagon turning on
+  its initial side.
+* {forward}`TauCeti.GridInitialPentagonBetween.coveredSquares`: the squares of $`G` whose marking
+  lies inside such a pentagon.
+* {forward}`TauCeti.GridDiagram.initialPentagons`: the empty ones carrying no $`X`-marking.
+* {forward}`TauCeti.GridDiagram.initialPentagonWeight`,
+  {forward}`TauCeti.GridDiagram.initialPentagonCoefficient`: their monomial weights and the
+  resulting matrix coefficients.
+* {forward}`TauCeti.GridDiagram.initialPentagonMap`: the map counting them.
+* {forward}`TauCeti.GridDiagram.commutationMap`: the commutation map $`\Phi : GC^-(G) \to GC^-(G')`,
+  with $`G'` the diagram obtained from $`G` by swapping columns $`a` and $`b`,, counting pentagons
+  of both kinds, with matrix coefficients
+  {forward}`TauCeti.GridDiagram.commutationPentagonCoefficient`.
 
 ## Main results
 
-* `TauCeti.GridInitialPentagonBetween.nonempty_iff`: such a pentagon from `x` to `y` exists
-  exactly when `y` is `x` with column `b` swapped against another column `j` and the turn row lies
-  between the rows of `x` on `b` and on `j`; `Subsingleton` records that it is then unique.
-* `TauCeti.GridInitialPentagonBetween.mem_coveredSquares_iff_of_ne`: away from columns `a` and `b`
-  the covered squares are those of the underlying rectangle;
-  `TauCeti.GridInitialPentagonBetween.mk_mem_coveredSquares_left_column` and
-  `TauCeti.GridInitialPentagonBetween.mk_mem_coveredSquares_right_column` give them in those two
-  columns;
-  `TauCeti.GridInitialPentagonBetween.mk_mem_toGridRectangle_coveredSquares_right_column` and
-  `TauCeti.GridInitialPentagonBetween.mk_notMem_toGridRectangle_coveredSquares_left_column` give
-  those of the underlying rectangle.
-* `TauCeti.GridInitialPentagonBetween.disjoint_coveredSquares_XSet_iff`: the `X`-avoidance
+* {forward}`TauCeti.GridInitialPentagonBetween.nonempty_iff`: such a pentagon from $`x` to $`y`
+  exists exactly when $`y` is $`x` with column $`b` swapped against another column $`j` and the turn
+  row lies between the rows of $`x` on $`b` and on $`j`; {name}`Subsingleton` records that it is
+  then unique.
+* {forward}`TauCeti.GridInitialPentagonBetween.mem_coveredSquares_iff_of_ne`: away from columns $`a`
+  and $`b` the covered squares are those of the underlying rectangle;
+  {forward}`TauCeti.GridInitialPentagonBetween.mk_mem_coveredSquares_left_column` and
+  {forward}`TauCeti.GridInitialPentagonBetween.mk_mem_coveredSquares_right_column` give them in
+  those two columns;
+  {forward}`TauCeti.GridInitialPentagonBetween.mk_mem_toGridRectangle_coveredSquares_right_column`
+  and
+  {forward}`TauCeti.GridInitialPentagonBetween.mk_notMem_toGridRectangle_coveredSquares_left_column`
+  give those of the underlying rectangle.
+* {forward}`TauCeti.GridInitialPentagonBetween.disjoint_coveredSquares_XSet_iff`: the $`X`-avoidance
   condition column by column.
-* `TauCeti.GridDiagram.commutationMap_apply_apply`: the matrix coefficients of `Φ` are the sums of
-  those of the two pentagon maps; `TauCeti.GridDiagram.commutationMap_single_apply` states this on
-  a generator.
+* {forward}`TauCeti.GridDiagram.commutationMap_apply_apply`: the matrix coefficients of $`\Phi` are
+  the sums of those of the two pentagon maps;
+  {forward}`TauCeti.GridDiagram.commutationMap_single_apply` states this on a generator.
 
 ## References
 
-The commutation map is `P` of Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
-Section 5.1, and `Φ_{βγ}` of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer
-homology*, Section 3.1 (arXiv:math/0610559), both of which count every empty pentagon with a
-corner at the turn point.
+The commutation map is $`P` of Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
+Section 5.1, and $`\Phi_{\beta\gamma}` of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial
+link Floer homology*, Section 3.1 (arXiv:math/0610559), both of which count every empty pentagon
+with a corner at the turn point.
 -/
 
 public section
@@ -93,17 +102,18 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- The combinatorial shape of a pentagon turning on its initial side, for columns `a` and
-`finRotate n a`, with turn point in square row `s`, from a grid state `x` to a grid state `y`.
+/-- The combinatorial shape of a pentagon turning on its initial side, for columns {lean}`a` and
+{lean}`finRotate n a`, with turn point in square row {lean}`s`, from a grid state {lean}`x` to a
+grid state {lean}`y`.
 
-It is recorded by the oriented rectangle from `x` to `y` with the same corners, whose initial
-side is the grid line `finRotate n a` together with the curve `γ` replacing it above the turn
-point; the rows that side spans must contain the turn row. The points of `x` sit at the
-lower-left corner, on `β`, and the upper-right corner; those of `y` at the upper-left corner, on
-`γ`, and the lower-right corner. -/
+It is recorded by the oriented rectangle from {lean}`x` to {lean}`y` with the same corners, whose
+initial side is the grid line {lean}`finRotate n a` together with the curve $`\gamma` replacing it
+above the turn point; the rows that side spans must contain the turn row. The points of {lean}`x`
+sit at the lower-left corner, on $`\beta`, and the upper-right corner; those of {lean}`y` at the
+upper-left corner, on $`\gamma`, and the lower-right corner. -/
 structure GridInitialPentagonBetween {n : ℕ} (a s : Fin n) (x y : GridState n)
     extends GridRectangleBetween x y where
-  /-- The initial side lies on the grid line between column `a` and the next column. -/
+  /-- The initial side lies on the grid line between column {lean}`a` and the next column. -/
   left_eq : left = finRotate n a
   /-- The turn point lies on the initial side: its row is among the rows that side spans. -/
   turn_mem : s ∈ Grid.cIco (x left) (x right)
@@ -113,7 +123,7 @@ namespace GridInitialPentagonBetween
 variable {n : ℕ} {a s : Fin n} {x y : GridState n}
 
 /-- The terminal side of a pentagon turning on its initial side is not the line replaced by
-`γ`. -/
+$`\gamma`. -/
 theorem right_ne (P : GridInitialPentagonBetween a s x y) : P.right ≠ finRotate n a :=
   P.left_eq ▸ P.left_ne_right.symm
 
@@ -126,8 +136,8 @@ theorem ne_finRotate (P : GridInitialPentagonBetween a s x y) : a ≠ finRotate 
       (Grid.left_mem_cIco P.right_ne.symm)
   simp at hmem
 
-/-- The turn row lies in the rows spanned by the initial side, from the row of `x` on the replaced
-line to its row on the terminal side. -/
+/-- The turn row lies in the rows spanned by the initial side, from the row of {lean}`x` on the
+replaced line to its row on the terminal side. -/
 theorem turn_mem_cIco (P : GridInitialPentagonBetween a s x y) :
     s ∈ Grid.cIco (x (finRotate n a)) (x P.right) :=
   P.left_eq ▸ P.turn_mem
@@ -179,13 +189,14 @@ noncomputable instance : Fintype (GridInitialPentagonBetween a s x y) :=
   Fintype.ofInjective _ toGridRectangleBetween_injective
 
 /-- The target of a pentagon turning on its initial side is its source with the line replaced by
-`γ` swapped against the terminal side. -/
+$`\gamma` swapped against the terminal side. -/
 theorem target_eq_swapColumns (P : GridInitialPentagonBetween a s x y) :
     y = x.swapColumns (finRotate n a) P.right :=
   P.left_eq ▸ P.toGridRectangleBetween.target_eq_swapColumns
 
-/-- The pentagon turning on its initial side from `x` to `x.swapColumns (finRotate n a) j`, when
-the turn row lies between the rows of `x` on the two sides. -/
+/-- The pentagon turning on its initial side from {lean}`x` to
+{lean}`x.swapColumns (finRotate n a) j`, when the turn row lies between the rows of {lean}`x` on the
+two sides. -/
 def ofSwapColumns (x : GridState n) (j : Fin n) (hj : j ≠ finRotate n a)
     (hs : s ∈ Grid.cIco (x (finRotate n a)) (x j)) :
     GridInitialPentagonBetween a s x (x.swapColumns (finRotate n a) j) where
@@ -205,9 +216,9 @@ theorem ofSwapColumns_right (x : GridState n) (j : Fin n) (hj : j ≠ finRotate 
     (ofSwapColumns x j hj hs).right = j :=
   (rfl)
 
-/-- A pentagon turning on its initial side from `x` to `y` exists exactly when `y` is `x` with
-the line replaced by `γ` swapped against some other column `j`, and the turn row lies between the
-rows of `x` on that line and on `j`. -/
+/-- A pentagon turning on its initial side from {lean}`x` to {lean}`y` exists exactly when {lean}`y`
+is {lean}`x` with the line replaced by $`\gamma` swapped against some other column $`j`, and the
+turn row lies between the rows of {lean}`x` on that line and on $`j`. -/
 theorem nonempty_iff :
     Nonempty (GridInitialPentagonBetween a s x y) ↔
       ∃ j, j ≠ finRotate n a ∧ s ∈ Grid.cIco (x (finRotate n a)) (x j) ∧
@@ -221,12 +232,12 @@ theorem nonempty_iff :
 /-- The squares of the original diagram whose marking lies inside a pentagon turning on its
 initial side.
 
-Away from the two columns next to the replaced line these are the squares covered by the
-underlying rectangle. In column `a` they are the rows strictly above the turn row, up to the top
-side, where the initial side runs along `γ` to the left of `β`; in column `finRotate n a` they are
-the rows from the bottom side up to and excluding the turn row, where the initial side runs along
-`β`. The markings of these two columns in the turn row lie below and above the turn point
-respectively, and neither is inside the pentagon. As for `GridPentagonBetween.coveredSquares`,
+Away from the two columns next to the replaced line these are the squares covered by the underlying
+rectangle. In column {lean}`a` they are the rows strictly above the turn row, up to the top side,
+where the initial side runs along $`\gamma` to the left of $`\beta`; in column {lean}`finRotate n a`
+they are the rows from the bottom side up to and excluding the turn row, where the initial side runs
+along $`\beta`. The markings of these two columns in the turn row lie below and above the turn point
+respectively, and neither is inside the pentagon. As for {name}`GridPentagonBetween.coveredSquares`,
 only the marked squares of those two columns matter. -/
 noncomputable def coveredSquares (P : GridInitialPentagonBetween a s x y) :
     Finset (Fin n × Fin n) :=
@@ -304,9 +315,10 @@ theorem coveredSquares_eq_product_singleton_of_top_eq_finRotate_bottom
   simp only [hthin, Grid.cIoo_finRotate_eq_empty, Grid.cIco_self,
     Finset.notMem_empty, and_false, or_false, and_assoc]
 
-/-- A pentagon turning on its initial side carries no `X`-marking exactly when the underlying
-rectangle carries none away from columns `a` and `finRotate n a`, the `X`-marking of column `a` is
-not above the turn row, and the `X`-marking of column `finRotate n a` is not below it. -/
+/-- A pentagon turning on its initial side carries no {name}`X`-marking exactly when the underlying
+rectangle carries none away from columns {lean}`a` and {lean}`finRotate n a`, the {name}`X`-marking
+of column {lean}`a` is not above the turn row, and the {name}`X`-marking of column
+{lean}`finRotate n a` is not below it. -/
 theorem disjoint_coveredSquares_XSet_iff (P : GridInitialPentagonBetween a s x y)
     (G : GridDiagram n) :
     Disjoint P.coveredSquares G.XSet ↔
@@ -347,15 +359,15 @@ variable {n : ℕ} (G : GridDiagram n)
 
 /-! ### The pentagons turning on their initial side counted by the commutation map -/
 
-/-- The pentagons turning on their initial side from `x` to `y` counted at a column turn: the
-empty ones carrying no `X`-marking. -/
+/-- The pentagons turning on their initial side from {lean}`x` to {lean}`y` counted at a column
+turn: the empty ones carrying no {name}`X`-marking. -/
 noncomputable def initialPentagons (C : ColumnTurn n) (x y : GridState n) :
     Finset (GridInitialPentagonBetween C.column C.turnRow x y) := by
   classical
   exact Finset.univ.filter fun P => P.IsEmpty ∧ Disjoint P.coveredSquares G.XSet
 
 /-- Membership in the counted pentagons turning on their initial side is emptiness together with
-`X`-avoidance. -/
+{name}`X`-avoidance. -/
 @[simp]
 theorem mem_initialPentagons {C : ColumnTurn n} {x y : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y) :
@@ -371,16 +383,17 @@ theorem card_initialPentagons_le_one (C : ColumnTurn n) (x y : GridState n) :
 variable (R : Type*) [CommSemiring R]
 
 /-- The weight of a pentagon turning on its initial side: the product of the variables that the
-commuted diagram `G.swapColumns a (finRotate n a)` attaches to the `O`-markings the pentagon
-carries. As for `GridDiagram.pentagonWeight`, the `O`-marking of column `c` of `G` contributes the
-variable of column `Equiv.swap a (finRotate n a) c`. -/
+commuted diagram $`G` with columns $`a` and $`\operatorname{finRotate}(n, a)` swapped attaches to
+the {name}`O`-markings the pentagon carries. As for {name}`GridDiagram.pentagonWeight`, the
+{name}`O`-marking of column $`c` of {lean}`G` contributes the variable of column
+$`\operatorname{swap}(a, \operatorname{finRotate}(n, a))(c)`. -/
 noncomputable def initialPentagonWeight {x y : GridState n} (C : ColumnTurn n)
     (P : GridInitialPentagonBetween C.column C.turnRow x y) : MvPolynomial (Fin n) R :=
   ∏ c ∈ G.OColumnsOfSquares P.coveredSquares,
     MvPolynomial.X (Equiv.swap C.column (finRotate n C.column) c)
 
 /-- The weight of an initial-side pentagon is the monomial with one renamed variable for each
-covered `O`-marking. -/
+covered {name}`O`-marking. -/
 theorem initialPentagonWeight_eq_monomial {x y : GridState n}
     (C : ColumnTurn n) (P : GridInitialPentagonBetween C.column C.turnRow x y) :
     G.initialPentagonWeight R C P =
@@ -391,7 +404,7 @@ theorem initialPentagonWeight_eq_monomial {x y : GridState n}
   simp only [← X_pow_eq_monomial, pow_one]
 
 /-- The weight of a pentagon turning on its initial side as a product over the squares it covers:
-the renamed variable of the column at each `O`-marked square and `1` elsewhere. -/
+the renamed variable of the column at each {name}`O`-marked square and $`1` elsewhere. -/
 theorem initialPentagonWeight_eq_prod_coveredSquares {x y : GridState n}
     (C : ColumnTurn n) (P : GridInitialPentagonBetween C.column C.turnRow x y) :
     G.initialPentagonWeight R C P =
@@ -403,8 +416,8 @@ theorem initialPentagonWeight_eq_prod_coveredSquares {x y : GridState n}
       MvPolynomial (Fin n) R))]
 
 /-- Renamed back by the column swap, the weight of a pentagon turning on its initial side is the
-product, over the squares it covers, of the variable of the square's column in `G` at the
-`O`-marked squares and of `1` elsewhere. -/
+product, over the squares it covers, of the variable of the square's column in {lean}`G` at the
+{name}`O`-marked squares and of $`1` elsewhere. -/
 theorem rename_initialPentagonWeight {x y : GridState n} (C : ColumnTurn n)
     (P : GridInitialPentagonBetween C.column C.turnRow x y) :
     rename (Equiv.swap C.column (finRotate n C.column)) (G.initialPentagonWeight R C P) =
@@ -414,10 +427,10 @@ theorem rename_initialPentagonWeight {x y : GridState n} (C : ColumnTurn n)
   refine Finset.prod_congr rfl fun p _ => ?_
   split_ifs <;> simp
 
-/-- The weight of a pentagon turning on its initial side in column `C.column`, counted in the
+/-- The weight of a pentagon turning on its initial side in column {lean}`C.column`, counted in the
 diagram obtained by exchanging that column with the next one, is the product, over the squares it
-covers read in `G` by exchanging the two columns, of the variable of the square's column at the
-`O`-marked squares of `G` and of `1` elsewhere. -/
+covers read in {lean}`G` by exchanging the two columns, of the variable of the square's column at
+the {name}`O`-marked squares of {lean}`G` and of $`1` elsewhere. -/
 theorem initialPentagonWeight_swapColumns {y z : GridState n} (C : ColumnTurn n)
     (Q : GridInitialPentagonBetween C.column C.turnRow y z) :
     (G.swapColumns C.column (finRotate n C.column)).initialPentagonWeight R C Q =
@@ -430,9 +443,9 @@ theorem initialPentagonWeight_swapColumns {y z : GridState n} (C : ColumnTurn n)
     Equiv.coe_refl, Prod.map, id_eq]
 
 /-- The weight of a pentagon of the reverse commutation turning on its initial side, counted in the
-commuted diagram, is the product, over the squares it covers read in `G` by exchanging the two
-commuted columns, of the variable of the square's column at the `O`-marked squares of `G` and of
-`1` elsewhere. -/
+commuted diagram, is the product, over the squares it covers read in {lean}`G` by exchanging the two
+commuted columns, of the variable of the square's column at the {name}`O`-marked squares of
+{lean}`G` and of $`1` elsewhere. -/
 theorem initialPentagonWeight_reverse {y z : GridState n} (C : ColumnCommutationData G)
     (Q : GridInitialPentagonBetween C.reverse.column C.reverse.turnRow y z) :
     (G.swapColumns C.column (finRotate n C.column)).initialPentagonWeight R C.reverse Q =
@@ -442,8 +455,8 @@ theorem initialPentagonWeight_reverse {y z : GridState n} (C : ColumnCommutation
   simpa only [ColumnCommutationData.reverse_column] using
     G.initialPentagonWeight_swapColumns R C.reverse.toColumnTurn Q
 
-/-- The matrix coefficient from `x` to `y` of the map counting pentagons turning on their initial
-side: the sum of the weights of the counted ones. -/
+/-- The matrix coefficient from {lean}`x` to {lean}`y` of the map counting pentagons turning on
+their initial side: the sum of the weights of the counted ones. -/
 noncomputable def initialPentagonCoefficient (C : ColumnTurn n) (x y : GridState n) :
     MvPolynomial (Fin n) R :=
   ∑ P ∈ G.initialPentagons C x y, G.initialPentagonWeight R C P
@@ -455,9 +468,10 @@ theorem initialPentagonCoefficient_def (C : ColumnTurn n) (x y : GridState n) :
       ∑ P ∈ G.initialPentagons C x y, G.initialPentagonWeight R C P :=
   (rfl)
 
-/-- The map `GC⁻(G) → GC⁻(G.swapColumns C.column (finRotate n C.column))` counting the
-pentagons that turn on their initial side, semilinear over the renaming of the variables by
-`Equiv.swap C.column (finRotate n C.column)`. -/
+/-- The map $`GC^-(G) \to GC^-(G')`, where $`G'` is
+{lean}`G.swapColumns C.column (finRotate n C.column)`, counting the pentagons that turn on their
+initial side, semilinear over the renaming of the variables by
+{lean}`Equiv.swap C.column (finRotate n C.column)`. -/
 noncomputable def initialPentagonMap (C : ColumnTurn n) :
     GridChainMinus R n →ₛₗ[((renameEquiv R
       (Equiv.swap C.column (finRotate n C.column))).toRingEquiv :
@@ -465,7 +479,7 @@ noncomputable def initialPentagonMap (C : ColumnTurn n) :
   GridChain.renameMatrixMap R (Equiv.swap C.column (finRotate n C.column))
     (G.initialPentagonCoefficient R C)
 
-/-- The initial-side pentagon map sends a generator with coefficient `p` to the renamed
+/-- The initial-side pentagon map sends a generator with coefficient {lean}`p` to the renamed
 coefficient times the row of its matrix coefficients. -/
 @[simp]
 theorem initialPentagonMap_single (C : ColumnTurn n) (x : GridState n)
@@ -487,10 +501,11 @@ theorem initialPentagonMap_apply_apply (C : ColumnTurn n) (c : GridChainMinus R 
 
 /-! ### The commutation map -/
 
-/-- The commutation map `Φ : GC⁻(G) → GC⁻(G.swapColumns C.column (finRotate n C.column))` of the
-column turn `C`: it counts the empty pentagons carrying no `X`-marking with a
-corner at the turn point, both those turning on their terminal side (`GridDiagram.pentagonMap`)
-and those turning on their initial side (`GridDiagram.initialPentagonMap`). -/
+/-- The commutation map $`\Phi : GC^-(G) \to GC^-(G')`, where $`G'` is
+{lean}`G.swapColumns C.column (finRotate n C.column)`, of the column turn {name}`C`: it counts the
+empty pentagons carrying no {name}`X`-marking with a corner at the turn point, both those turning on
+their terminal side ({name}`GridDiagram.pentagonMap`) and those turning on their initial side
+({name}`GridDiagram.initialPentagonMap`). -/
 noncomputable def commutationMap (C : ColumnTurn n) :
     GridChainMinus R n →ₛₗ[((renameEquiv R
       (Equiv.swap C.column (finRotate n C.column))).toRingEquiv :
@@ -514,8 +529,8 @@ theorem commutationMap_apply_apply (C : ColumnTurn n) (c : GridChainMinus R n)
   simp only [commutationMap_apply, add_apply, pentagonMap_apply_apply,
     initialPentagonMap_apply_apply, mul_add, Finsupp.sum_add]
 
-/-- The matrix coefficient of the commutation map from `x` to `y`, counting the pentagons turning
-on either side. -/
+/-- The matrix coefficient of the commutation map from {lean}`x` to {lean}`y`, counting the
+pentagons turning on either side. -/
 noncomputable def commutationPentagonCoefficient (C : ColumnTurn n)
     (x y : GridState n) : MvPolynomial (Fin n) R :=
   G.pentagonCoefficient R C x y + G.initialPentagonCoefficient R C x y

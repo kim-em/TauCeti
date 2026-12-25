@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.PartitionEntropy.Conditional
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 
+set_option doc.verso true
+
 /-!
 # Entropy after one kernel step
 
@@ -25,7 +27,7 @@ namespace TauCeti
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
   [MeasurableSingletonClass α] [MeasurableSingletonClass β]
 
-/-- **The composition-product chain rule.** The entropy of the pair is the entropy of the first
+/-- *The composition-product chain rule.* The entropy of the pair is the entropy of the first
 coordinate plus the expected entropy of the next coordinate under the kernel. -/
 theorem countablePartitionEntropy_id_compProd [Countable α] [Countable β]
     (μ : Measure α) [IsProbabilityMeasure μ] (κ : Kernel α β) [IsMarkovKernel κ] :

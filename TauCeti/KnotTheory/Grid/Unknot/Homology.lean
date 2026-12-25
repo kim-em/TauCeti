@@ -12,53 +12,59 @@ public import TauCeti.KnotTheory.Grid.Homology.Basic
 public import TauCeti.KnotTheory.Grid.Rectangle.Count
 public import TauCeti.KnotTheory.Grid.Rectangle.Swap
 public import TauCeti.KnotTheory.Grid.Unknot.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fully blocked homology of the three-by-three unknot grid
 
-In the standard unknot grid diagram the `O` markings sit on the diagonal and the `X` markings
-one row above it, so the markings a rectangle covers can be read off from its columns alone. A
-rectangle whose column arc is the half-open arc `[l, r)` covers the `O` markings of the rows in
-`[l, r)` and the `X` markings of the rows in `[l + 1, r]`, so it avoids the markings exactly when
-its row arc misses the arc `[l, r]`, which is one row longer than its column arc
-(`GridRectangleBetween.avoidsMarkings_unknot_iff` states this column by column).
+In the standard unknot grid diagram the $`O` markings sit on the diagonal and the $`X` markings one
+row above it, so the markings a rectangle covers can be read off from its columns alone. A rectangle
+whose column arc is the half-open arc $`[l, r)` covers the $`O` markings of the rows in $`[l, r)`
+and the $`X` markings of the rows in $`[l + 1, r]`, so it avoids the markings exactly when its row
+arc misses the arc $`[l, r]`, which is one row longer than its column arc
+({name (full := TauCeti.GridRectangleBetween.avoidsMarkings_unknot_iff)}`GridRectangleBetween.avoidsMarkings_unknot_iff`
+states this column by column).
 
-In grid number three this leaves no freedom at all. Both arcs must be single, the row arc must
-be the one row the column arc does not forbid, and the source state is pinned down to the
-*subdiagonal* state `GridState.subdiagonal 3`, whose point in each column lies one row below the
-diagonal. Conversely every rectangle leaving that state through a pair of cyclically consecutive
-columns is fully blocked
-(`GridRectangleBetween.avoidsMarkings_unknot_one_iff`). So the fully blocked differential of the
-`3 × 3` unknot grid kills all five other grid states and sends the subdiagonal state to the sum
-of its three cyclically consecutive column transpositions.
+In grid number three this leaves no freedom at all. Both arcs must be single, the row arc must be
+the one row the column arc does not forbid, and the source state is pinned down to the _subdiagonal_
+state {forward_lean (ns := TauCeti.GridDiagram)}`GridState.subdiagonal 3`, whose point in each
+column lies one row below the diagonal. Conversely every rectangle leaving that state through a pair
+of cyclically consecutive columns is fully blocked
+({name (full := TauCeti.GridRectangleBetween.avoidsMarkings_unknot_one_iff)}`GridRectangleBetween.avoidsMarkings_unknot_one_iff`).
+So the fully blocked differential of the $`3 \times 3` unknot grid kills all five other grid states
+and sends the subdiagonal state to the sum of its three cyclically consecutive column
+transpositions.
 
-This is the first grid diagram on which the fully blocked differential is nonzero: on grids of
-size at most two every square is marked and no rectangle survives. The resulting homology has
-`ZMod 2`-dimension `4`, against dimension `2` on the `2 × 2` unknot grid
-(`GridDiagram.finrank_fullyBlockedHomology_of_two`). Those are the ranks `2 ^ (N - 1)` of the
-`(N - 1)`-fold tensor power of `W = 𝔽 ⊕ 𝔽`, the stabilization factor predicted for an `N`-grid
-unknot, so the dependence of the fully blocked theory on the grid number is real. The bigrading
-of the homology is not computed here.
+This is the first grid diagram on which the fully blocked differential is nonzero: on grids of size
+at most two every square is marked and no rectangle survives. The resulting homology has
+{lean}`ZMod 2`-dimension $`4`, against dimension $`2` on the $`2 \times 2` unknot grid
+({name (full := TauCeti.GridDiagram.finrank_fullyBlockedHomology_of_two)}`GridDiagram.finrank_fullyBlockedHomology_of_two`).
+Those are the ranks $`2^{N - 1}` of the $`(N - 1)`-fold tensor power of
+$`W = \mathbb{F} \oplus \mathbb{F}`, the stabilization factor predicted for an $`N`-grid unknot, so
+the dependence of the fully blocked theory on the grid number is real. The bigrading of the homology
+is not computed here.
 
 ## Main results
 
-* `TauCeti.GridDiagram.mem_fullyBlockedRectangles_unknot_one_iff`: in grid number three a
+* {forward}`TauCeti.GridDiagram.mem_fullyBlockedRectangles_unknot_one_iff`: in grid number three a
   rectangle is fully blocked exactly when it leaves the subdiagonal state through two cyclically
   consecutive columns.
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount_unknot_one_eq_one_iff`: the matrix entries of
-  the fully blocked differential of the `3 × 3` unknot grid.
-* `TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal`: the value of
-  the differential on its unique nonzero generator.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_unknot_one_ne_zero`: that differential is
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_unknot_one_eq_one_iff`: the matrix
+  entries of the fully blocked differential of the $`3 \times 3` unknot grid.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal`: the
+  value of the differential on its unique nonzero generator.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_unknot_one_ne_zero`: that differential is
   nonzero.
-* `TauCeti.GridDiagram.finrank_fullyBlockedHomology_unknot_one`: the fully blocked homology of
-  the `3 × 3` unknot grid has dimension four.
+* {forward}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_unknot_one`: the fully blocked homology
+  of the $`3 \times 3` unknot grid has dimension four.
 
 ## References
 
 The diagram and the fully blocked theory follow Ozsváth--Stipsicz--Szabó, *Grid Homology for
-Knots and Links*, Chapters 3 and 4; the rank `2 ^ (N - 1)` expected of the fully blocked
-homology of an `N`-grid unknot is the stabilization statement of Chapter 4.6 there.
+Knots and Links*, Chapters 3 and 4; the rank $`2^{N - 1}` expected of the fully blocked
+homology of an $`N`-grid unknot is the stabilization statement of Chapter 4.6 there.
 -/
 
 public section
@@ -67,7 +73,7 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- A rectangle of the `3 × 3` unknot grid is fully blocked exactly when it leaves the
+/-- A rectangle of the $`3 \times 3` unknot grid is fully blocked exactly when it leaves the
 subdiagonal state and its two side columns are cyclically consecutive: emptiness is then
 automatic, there being no column strictly between them. -/
 theorem mem_fullyBlockedRectangles_unknot_one_iff {x y : GridState 3}
@@ -79,7 +85,7 @@ theorem mem_fullyBlockedRectangles_unknot_one_iff {x y : GridState 3}
     ⟨R.isEmpty_of_right_eq_finRotate (by rw [h.2, finRotate_apply]), h⟩⟩
 
 /-- Each of the three cyclically consecutive column transpositions of the subdiagonal state is
-joined to it by exactly one fully blocked rectangle of the `3 × 3` unknot grid. -/
+joined to it by exactly one fully blocked rectangle of the $`3 \times 3` unknot grid. -/
 theorem fullyBlockedRectangleCount_unknot_one_subdiagonal (l : Fin 3) :
     (unknot 1).fullyBlockedRectangleCount (GridState.subdiagonal 3)
         ((GridState.subdiagonal 3).swapColumns l (l + 1)) = 1 := by
@@ -102,8 +108,8 @@ theorem fullyBlockedRectangleCount_unknot_one_subdiagonal (l : Fin 3) :
     ⟩
   rw [fullyBlockedRectangleCount_def, hsingle, Finset.card_singleton, Nat.cast_one]
 
-/-- The `3 × 3` unknot grid has no fully blocked rectangle except from the subdiagonal state to
-one of its cyclically consecutive column transpositions. -/
+/-- The $`3 \times 3` unknot grid has no fully blocked rectangle except from the subdiagonal state
+to one of its cyclically consecutive column transpositions. -/
 theorem fullyBlockedRectangles_unknot_one_eq_empty {x y : GridState 3}
     (h : ¬ (x = GridState.subdiagonal 3 ∧ ∃ l : Fin 3, y = x.swapColumns l (l + 1))) :
     (unknot 1).fullyBlockedRectangles x y = ∅ := by
@@ -111,9 +117,9 @@ theorem fullyBlockedRectangles_unknot_one_eq_empty {x y : GridState 3}
   obtain ⟨hx, hr⟩ := (mem_fullyBlockedRectangles_unknot_one_iff R).mp hR
   exact ⟨hx, R.left, hr ▸ R.target_eq_swapColumns⟩
 
-/-- The matrix entries of the fully blocked differential of the `3 × 3` unknot grid: the entry
-from `x` to `y` is one exactly when `x` is the subdiagonal state and `y` is obtained from it by
-exchanging two cyclically consecutive columns. -/
+/-- The matrix entries of the fully blocked differential of the $`3 \times 3` unknot grid: the entry
+from {lean}`x` to {lean}`y` is one exactly when {lean}`x` is the subdiagonal state and {lean}`y` is
+obtained from it by exchanging two cyclically consecutive columns. -/
 theorem fullyBlockedRectangleCount_unknot_one_eq_one_iff (x y : GridState 3) :
     (unknot 1).fullyBlockedRectangleCount x y = 1 ↔
       x = GridState.subdiagonal 3 ∧ ∃ l : Fin 3, y = x.swapColumns l (l + 1) := by
@@ -123,8 +129,8 @@ theorem fullyBlockedRectangleCount_unknot_one_eq_one_iff (x y : GridState 3) :
   · rintro ⟨rfl, l, rfl⟩
     exact fullyBlockedRectangleCount_unknot_one_subdiagonal l
 
-/-- The fully blocked differential of the `3 × 3` unknot grid kills every grid state other than
-the subdiagonal one. -/
+/-- The fully blocked differential of the $`3 \times 3` unknot grid kills every grid state other
+than the subdiagonal one. -/
 theorem fullyBlockedDifferentialOnGenerator_unknot_one_eq_zero {x : GridState 3}
     (hx : x ≠ GridState.subdiagonal 3) :
     (unknot 1).fullyBlockedDifferentialOnGenerator x = 0 := by
@@ -134,7 +140,7 @@ theorem fullyBlockedDifferentialOnGenerator_unknot_one_eq_zero {x : GridState 3}
       fun h => hx h.1]
   simp
 
-/-- The fully blocked differential of the subdiagonal state of the `3 × 3` unknot grid is the
+/-- The fully blocked differential of the subdiagonal state of the $`3 \times 3` unknot grid is the
 sum of its three cyclically consecutive column transpositions. -/
 theorem fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal :
     (unknot 1).fullyBlockedDifferentialOnGenerator (GridState.subdiagonal 3) =
@@ -161,7 +167,7 @@ theorem fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal :
     fullyBlockedRectangleCount_unknot_one_eq_one_iff]
   simpa using hsum.symm
 
-/-- The subdiagonal state of the `3 × 3` unknot grid is not a cycle. -/
+/-- The subdiagonal state of the $`3 \times 3` unknot grid is not a cycle. -/
 theorem fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal_ne_zero :
     (unknot 1).fullyBlockedDifferentialOnGenerator (GridState.subdiagonal 3) ≠ 0 := by
   intro h
@@ -172,15 +178,15 @@ theorem fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal_ne_zero :
   rw [h] at hy
   simp at hy
 
-/-- The fully blocked differential of the `3 × 3` unknot grid is nonzero: the first grid diagram
-on which the fully blocked theory sees a rectangle at all. -/
+/-- The fully blocked differential of the $`3 \times 3` unknot grid is nonzero: the first grid
+diagram on which the fully blocked theory sees a rectangle at all. -/
 theorem fullyBlockedDifferential_unknot_one_ne_zero :
     (unknot 1).fullyBlockedDifferential ≠ 0 := by
   intro h
   refine fullyBlockedDifferentialOnGenerator_unknot_one_subdiagonal_ne_zero ?_
   rw [← fullyBlockedDifferential_single, h, LinearMap.zero_apply]
 
-/-- The boundaries of the `3 × 3` unknot grid are the multiples of the differential of the
+/-- The boundaries of the $`3 \times 3` unknot grid are the multiples of the differential of the
 subdiagonal state, the only grid state with a nonzero differential. -/
 theorem range_fullyBlockedDifferential_unknot_one :
     LinearMap.range (unknot 1).fullyBlockedDifferential =
@@ -199,10 +205,10 @@ theorem range_fullyBlockedDifferential_unknot_one :
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact ⟨Finsupp.single (GridState.subdiagonal 3) 1, by simp⟩
 
-/-- The fully blocked grid homology of the `3 × 3` unknot grid is four-dimensional: the six grid
-states carry a rank-one differential, so five cycles modulo one boundary. This is the rank of
-`W ^ ⊗ 2` with `W = 𝔽 ⊕ 𝔽`, the stabilization factor predicted for a grid number three
-unknot. -/
+/-- The fully blocked grid homology of the $`3 \times 3` unknot grid is four-dimensional: the six
+grid states carry a rank-one differential, so five cycles modulo one boundary. This is the rank of
+$`W^{\otimes 2}` with $`W = \mathbb{F} \oplus \mathbb{F}`, the stabilization factor predicted for a
+grid number three unknot. -/
 theorem finrank_fullyBlockedHomology_unknot_one :
     Module.finrank (ZMod 2) (unknot 1).fullyBlockedHomology = 4 := by
   have hB : Module.finrank (ZMod 2) (LinearMap.range (unknot 1).fullyBlockedDifferential) = 1 := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Right
 public import TauCeti.KnotTheory.Grid.Rectangle.Squares
 
+set_option doc.verso true
+
 /-!
 # X-avoidance of the remaining rectangle in a terminal-side overlap
 
@@ -20,7 +22,7 @@ branch it is a subrectangle of the original pentagon away from the two columns a
 commutation.
 
 The recut is the common-terminal-side case of Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Section 5.1.
+_Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section

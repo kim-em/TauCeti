@@ -12,75 +12,89 @@ public import TauCeti.Algebra.Homology.SquareZero
 public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.Algebra.MvPolynomial.AevalConstX
 public import TauCeti.KnotTheory.Grid.XHomotopy.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unblocked grid homology as a module over `R[U]`
+# Unblocked grid homology as a module over $`R[U]`
 
-The unblocked grid homology `GH⁻(G)` of a grid diagram `G` of size `n` is the homology of the
-unblocked complex `GC⁻(G)`, a module over `R[V₀, …, V_{n-1}]` (`unblockedHomology`). The
-`X`-marking homotopies show that two variables `V_c`, `V_{c'}` whose columns lie on the same link
-component act identically on it (`X_smul_unblockedHomology_eq_of_sameCycle`). Consequently every
-polynomial acts on `GH⁻(G)` as does its image under any renaming of the variables that keeps each
-column on its component (`smul_unblockedHomology_eq_rename_smul`).
+The unblocked grid homology $`GH^-(G)` of a grid diagram $`G` of size $`n` is the homology of the
+unblocked complex $`GC^-(G)`, a module over $`R[V_0, \ldots, V_{n-1}]`
+({forward (full := TauCeti.GridDiagram.unblockedHomology)}`unblockedHomology`). The $`X`-marking
+homotopies show that two variables $`V_c`, $`V_{c'}` whose columns lie on the same link component
+act identically on it
+({forward (full := TauCeti.GridDiagram.X_smul_unblockedHomology_eq_of_sameCycle)}`X_smul_unblockedHomology_eq_of_sameCycle`).
+Consequently every polynomial acts on $`GH^-(G)` as does its image under any renaming of the
+variables that keeps each column on its component
+({forward (full := TauCeti.GridDiagram.smul_unblockedHomology_eq_rename_smul)}`smul_unblockedHomology_eq_rename_smul`).
 
-For a knot grid all variables lie on one component, so the action of `R[V₀, …, V_{n-1}]` factors
-through the evaluation `π : R[V₀, …, V_{n-1}] → R[U]` sending every `V_c` to `U`: `GH⁻(G)` is
-annihilated by the kernel of `π` (`IsKnot.isTorsionBySet_unblockedHomology`). Since `π` is
-surjective, this makes `GH⁻(G)` a module over `R[U]` (`IsKnot.unblockedHomologyModule`), with
-`π p` acting as `p` (`IsKnot.aeval_smul_unblockedHomology`) and in particular `U` acting as any
-one of the variables `V_c` (`IsKnot.X_smul_unblockedHomology`). The construction involves no
-choice of a distinguished column. This is the `𝔽[U]`-module structure on the grid homology of a
-knot through which the concordance invariant `τ` is defined.
+For a knot grid all variables lie on one component, so the action of $`R[V_0, \ldots, V_{n-1}]`
+factors through the evaluation $`\pi : R[V_0, \ldots, V_{n-1}] \to R[U]` sending every $`V_c` to
+$`U`: $`GH^-(G)` is annihilated by the kernel of $`\pi`
+({forward (full := TauCeti.GridDiagram.IsKnot.isTorsionBySet_unblockedHomology)}`IsKnot.isTorsionBySet_unblockedHomology`).
+Since $`\pi` is surjective, this makes $`GH^-(G)` a module over $`R[U]`
+({forward (full := TauCeti.GridDiagram.IsKnot.unblockedHomologyModule)}`IsKnot.unblockedHomologyModule`),
+with $`\pi p` acting as $`p`
+({forward (full := TauCeti.GridDiagram.IsKnot.aeval_smul_unblockedHomology)}`IsKnot.aeval_smul_unblockedHomology`)
+and in particular $`U` acting as any one of the variables $`V_c`
+({forward (full := TauCeti.GridDiagram.IsKnot.X_smul_unblockedHomology)}`IsKnot.X_smul_unblockedHomology`).
+The construction involves no choice of a distinguished column. This is the $`\mathbb{F}[U]`-module
+structure on the grid homology of a knot through which the concordance invariant $`\tau` is defined.
 
-Concretely, `GH⁻(G)` is the quotient `ker ∂⁻ ⧸ im ∂⁻` of the cycles of `GC⁻(G)` by the boundaries
-(`unblockedHomologyIso`), so every class is the class of a cycle (`unblockedHomologyClass`), and a
-cycle has zero class exactly when it is a boundary. Structure on `GC⁻(G)` that the differential
+Concretely, $`GH^-(G)` is the quotient $`\ker \partial^- / \operatorname{im} \partial^-` of the
+cycles of $`GC^-(G)` by the boundaries
+({forward (full := TauCeti.GridDiagram.unblockedHomologyIso)}`unblockedHomologyIso`), so every class
+is the class of a cycle
+({forward (full := TauCeti.GridDiagram.unblockedHomologyClass)}`unblockedHomologyClass`), and a
+cycle has zero class exactly when it is a boundary. Structure on $`GC^-(G)` that the differential
 respects, such as the Alexander grading, descends to this quotient.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.unblockedHomology`: the unblocked grid homology `GH⁻`.
-* `TauCeti.GridDiagram.unblockedHomologyBaseModule`: the coefficient-ring action obtained by
-  restricting the polynomial action.
-* `TauCeti.GridDiagram.unblockedHomologyIso`: `GH⁻` is `ker ∂⁻ ⧸ im ∂⁻`.
-* `TauCeti.GridDiagram.unblockedHomologyClass`: the class in `GH⁻` of a cycle.
-* `TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining`: the equivalence of unblocked grid
-  homologies induced by a semilinear equivalence intertwining the differentials.
-* `TauCeti.GridDiagram.IsKnot.unblockedHomologyModule`: the `R[U]`-module structure on the
+* {forward}`TauCeti.GridDiagram.unblockedHomology`: the unblocked grid homology $`GH^-`.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyBaseModule`: the coefficient-ring action obtained
+  by restricting the polynomial action.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyIso`: $`GH^-` is
+  $`\ker \partial^- / \operatorname{im} \partial^-`.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyClass`: the class in $`GH^-` of a cycle.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining`: the equivalence of unblocked
+  grid homologies induced by a semilinear equivalence intertwining the differentials.
+* {forward}`TauCeti.GridDiagram.IsKnot.unblockedHomologyModule`: the $`R[U]`-module structure on the
   unblocked grid homology of a knot grid.
-* `TauCeti.GridDiagram.IsKnot.unblockedHomologyLinearMapOfSemilinear`: a map between knot grid
-  homologies that is semilinear along a ring homomorphism commuting with `V_j ↦ U`, as an
-  `R[U]`-linear map.
+* {forward}`TauCeti.GridDiagram.IsKnot.unblockedHomologyLinearMapOfSemilinear`: a map between knot
+  grid homologies that is semilinear along a ring homomorphism commuting with $`V_j \mapsto U`, as
+  an $`R[U]`-linear map.
 
 ## Main results
 
-* `TauCeti.GridDiagram.X_smul_unblockedHomology_eq_of_sameCycle`: variables on the same
-  component act identically on `GH⁻`.
-* `TauCeti.GridDiagram.smul_unblockedHomology_eq_rename_smul`: renaming the variables within
-  components does not change the action of a polynomial on `GH⁻`.
-* `TauCeti.GridDiagram.unblockedHomologyClass_surjective` and
-  `TauCeti.GridDiagram.unblockedHomologyClass_eq_zero_iff`: every class is the class of a cycle,
-  and a cycle has zero class exactly when it is a boundary.
-* `TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining_unblockedHomologyClass`: the
-  equivalence induced by an intertwining map sends the class of a cycle `z` to the class of its
+* {forward}`TauCeti.GridDiagram.X_smul_unblockedHomology_eq_of_sameCycle`: variables on the same
+  component act identically on $`GH^-`.
+* {forward}`TauCeti.GridDiagram.smul_unblockedHomology_eq_rename_smul`: renaming the variables
+  within components does not change the action of a polynomial on $`GH^-`.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyClass_surjective` and
+  {forward}`TauCeti.GridDiagram.unblockedHomologyClass_eq_zero_iff`: every class is the class of a
+  cycle, and a cycle has zero class exactly when it is a boundary.
+* {forward}`TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining_unblockedHomologyClass`: the
+  equivalence induced by an intertwining map sends the class of a cycle $`z` to the class of its
   image.
-* `TauCeti.GridDiagram.IsKnot.isTorsionBySet_unblockedHomology`: for a knot grid, `GH⁻` is
-  annihilated by the kernel of `R[V₀, …, V_{n-1}] → R[U]`.
-* `TauCeti.GridDiagram.IsKnot.aeval_smul_unblockedHomology` and
-  `TauCeti.GridDiagram.IsKnot.X_smul_unblockedHomology`: the action of `R[U]` on `GH⁻` of a knot
-  grid.
-* `TauCeti.GridDiagram.IsKnot.isScalarTower_unblockedHomology`: the coefficient action agrees
-  with the `R[U]`-module structure.
-* `TauCeti.GridDiagram.IsKnot.isTorsion_unblockedHomology_iff_of_eq`: equal knot grids have
+* {forward}`TauCeti.GridDiagram.IsKnot.isTorsionBySet_unblockedHomology`: for a knot grid, $`GH^-`
+  is annihilated by the kernel of $`R[V_0, \ldots, V_{n-1}] \to R[U]`.
+* {forward}`TauCeti.GridDiagram.IsKnot.aeval_smul_unblockedHomology` and
+  {forward}`TauCeti.GridDiagram.IsKnot.X_smul_unblockedHomology`: the action of $`R[U]` on $`GH^-`
+  of a knot grid.
+* {forward}`TauCeti.GridDiagram.IsKnot.isScalarTower_unblockedHomology`: the coefficient action
+  agrees with the $`R[U]`-module structure.
+* {forward}`TauCeti.GridDiagram.IsKnot.isTorsion_unblockedHomology_iff_of_eq`: equal knot grids have
   unblocked homology modules that are torsion simultaneously.
-* `TauCeti.GridDiagram.IsKnot.isTorsion_unblockedHomology_swapColumns_swapColumns_iff`: exchanging
-  the same two columns twice does not change whether `GH⁻` of a knot grid is torsion.
+* {forward}`TauCeti.GridDiagram.IsKnot.isTorsion_unblockedHomology_swapColumns_swapColumns_iff`:
+  exchanging the same two columns twice does not change whether $`GH^-` of a knot grid is torsion.
 
 ## References
 
-This is Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 4.6: by
-Lemma 4.6.9 the variables of a knot grid act identically on `GH⁻`, which is thereby regarded as a
-module over `𝔽[U]`.
+This is Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 4.6: by
+Lemma 4.6.9 the variables of a knot grid act identically on $`GH^-`, which is thereby regarded as a
+module over $`\mathbb{F}[U]`.
 -/
 
 public section
@@ -93,8 +107,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The unblocked grid homology `GH⁻(G)`: the homology of the unblocked grid complex, a module over
-the polynomial ring `R[V₀, …, V_{n-1}]`. -/
+/-- The unblocked grid homology $`GH^-(G)`: the homology of the unblocked grid complex, a module
+over the polynomial ring $`R[V_0, \ldots, V_{n-1}]`. -/
 noncomputable abbrev unblockedHomology : ModuleCat (MvPolynomial (Fin n) R) :=
   (G.unblockedComplex R).homology ()
 
@@ -142,7 +156,7 @@ variable (G R)
 
 /-- The unblocked complex with its unique object and differential spelled out, so that its
 homology is the homology of the unblocked grid differential in the sense of
-`LinearMap.homology`. -/
+{name}`LinearMap.homology`. -/
 noncomputable abbrev unblockedComplex' :
     HomologicalComplex (ModuleCat (MvPolynomial (Fin n) R)) (ComplexShape.refl Unit) where
   X _ := ModuleCat.of (MvPolynomial (Fin n) R) (GridChainMinus R n)
@@ -150,21 +164,22 @@ noncomputable abbrev unblockedComplex' :
   d_comp_d' _ _ _ _ _ :=
     ((G.unblockedDifferential R).shortComplex (G.unblockedDifferential_comp_self_eq_zero R)).zero
 
-/-- The unblocked complex is isomorphic to its spelled-out form `unblockedComplex'`. -/
+/-- The unblocked complex is isomorphic to its spelled-out form {name}`unblockedComplex'`. -/
 noncomputable def unblockedComplexIso : G.unblockedComplex R ≅ G.unblockedComplex' R :=
   HomologicalComplex.Hom.isoOfComponents (fun i ↦ eqToIso (G.unblockedComplex_X R i)) (by
     rintro ⟨⟩ ⟨⟩ -
     simp)
 
-/-- The components of `unblockedComplexIso` are the identifications `unblockedComplex_X` of the
-unique object. -/
+/-- The components of {name}`unblockedComplexIso` are the identifications {name}`unblockedComplex_X`
+of the unique object. -/
 @[simp]
 theorem unblockedComplexIso_hom_f (i : Unit) :
     (G.unblockedComplexIso R).hom.f i = eqToHom (G.unblockedComplex_X R i) :=
   (rfl)
 
-/-- The unblocked grid homology `GH⁻` is the homology `ker ∂⁻ ⧸ im ∂⁻` of the unblocked grid
-differential: the cycles of `GC⁻` modulo the boundaries. -/
+/-- The unblocked grid homology $`GH^-` is the homology
+$`\ker \partial^- / \operatorname{im} \partial^-` of the unblocked grid differential: the cycles of
+$`GC^-` modulo the boundaries. -/
 noncomputable def unblockedHomologyIso :
     G.unblockedHomology R ≅
       ModuleCat.of (MvPolynomial (Fin n) R)
@@ -173,13 +188,13 @@ noncomputable def unblockedHomologyIso :
     (G.unblockedComplex' R).homologyIsoSc' () () () rfl rfl ≪≫
       (G.unblockedDifferential R).homologyIso (G.unblockedDifferential_comp_self_eq_zero R)
 
-/-- The linear map sending a cycle of `GC⁻` to its class in `GH⁻`. -/
+/-- The linear map sending a cycle of $`GC^-` to its class in $`GH^-`. -/
 noncomputable def unblockedHomologyClass :
     LinearMap.ker (G.unblockedDifferential R) →ₗ[MvPolynomial (Fin n) R] G.unblockedHomology R :=
   (G.unblockedHomologyIso R).inv.hom ∘ₗ
     (G.unblockedDifferential R).homologyπ (G.unblockedDifferential_comp_self_eq_zero R)
 
-/-- Under `unblockedHomologyIso`, the class of a cycle is its class modulo the boundaries. -/
+/-- Under {name}`unblockedHomologyIso`, the class of a cycle is its class modulo the boundaries. -/
 @[simp]
 theorem unblockedHomologyIso_hom_unblockedHomologyClass
     (z : LinearMap.ker (G.unblockedDifferential R)) :
@@ -187,14 +202,14 @@ theorem unblockedHomologyIso_hom_unblockedHomologyClass
       (G.unblockedDifferential R).homologyπ (G.unblockedDifferential_comp_self_eq_zero R) z := by
   simp [unblockedHomologyClass]
 
-/-- Every class in `GH⁻` is represented by a cycle. -/
+/-- Every class in $`GH^-` is represented by a cycle. -/
 theorem unblockedHomologyClass_surjective : Function.Surjective (G.unblockedHomologyClass R) := by
   rw [unblockedHomologyClass, LinearMap.coe_comp]
   exact ((ModuleCat.epi_iff_surjective (G.unblockedHomologyIso R).inv).mp inferInstance).comp
     ((G.unblockedDifferential R).homologyπ_surjective
       (G.unblockedDifferential_comp_self_eq_zero R))
 
-/-- A cycle represents zero in `GH⁻` exactly when it is a boundary. -/
+/-- A cycle represents zero in $`GH^-` exactly when it is a boundary. -/
 @[simp]
 theorem unblockedHomologyClass_eq_zero_iff (z : LinearMap.ker (G.unblockedDifferential R)) :
     G.unblockedHomologyClass R z = 0 ↔ (z : GridChainMinus R n) ∈
@@ -282,7 +297,7 @@ private noncomputable def unblockedCyclesEquivOfIntertwining :
   e.ofSubmodules _ _ (e.map_ker_of_intertwine e _ _ he)
 
 omit [CharP R 2] in
-/-- The cycle equivalence acts on underlying chains by `e`. -/
+/-- The cycle equivalence acts on underlying chains by {lean}`e`. -/
 @[simp]
 private theorem coe_unblockedCyclesEquivOfIntertwining_apply
     (z : LinearMap.ker (G.unblockedDifferential R)) :
@@ -312,9 +327,10 @@ private theorem map_boundariesInKer_unblockedCyclesEquivOfIntertwining :
     · rw [coe_unblockedCyclesEquivOfIntertwining_apply]
       exact hwz
 
-/-- **The equivalence of unblocked grid homologies induced by an intertwining map.** A
-semilinear equivalence `e` of chain modules with `∂⁻' ∘ e = e ∘ ∂⁻` induces a semilinear
-equivalence `GH⁻(G) ≃ GH⁻(G')`, sending the class of a cycle `z` to the class of `e z`. -/
+/-- *The equivalence of unblocked grid homologies induced by an intertwining map.* A semilinear
+equivalence {lean}`e` of chain modules with $`\partial^{-\prime} \circ e = e \circ \partial^-`
+induces a semilinear equivalence $`GH^-(G) \simeq GH^-(G')`, sending the class of a cycle $`z` to
+the class of $`e(z)`. -/
 noncomputable def unblockedHomologyEquivOfIntertwining :
     G.unblockedHomology R ≃ₛₗ[σ] G'.unblockedHomology R :=
   (G.unblockedHomologyIso R).toLinearEquiv.trans <|
@@ -322,8 +338,8 @@ noncomputable def unblockedHomologyEquivOfIntertwining :
       (G.map_boundariesInKer_unblockedCyclesEquivOfIntertwining R G' e he)).trans
         (G'.unblockedHomologyIso R).toLinearEquiv.symm
 
-/-- `unblockedHomologyEquivOfIntertwining` sends the class of a cycle `z` to the class of its
-image. -/
+/-- {name}`unblockedHomologyEquivOfIntertwining` sends the class of a cycle {lean}`z` to the class
+of its image. -/
 @[simp]
 theorem unblockedHomologyEquivOfIntertwining_unblockedHomologyClass
     (z : LinearMap.ker (G.unblockedDifferential R)) :
@@ -343,14 +359,14 @@ end Intertwining
 namespace IsKnot
 
 /-- On a knot grid every polynomial acts on the unblocked grid homology as its renaming with every
-variable replaced by one fixed variable `V_c`. -/
+variable replaced by one fixed variable $`V_c`. -/
 private theorem smul_eq_rename_const_smul (hG : G.IsKnot) (c : Fin n)
     (p : MvPolynomial (Fin n) R) (x : G.unblockedHomology R) :
     p • x = MvPolynomial.rename (fun _ => c) p • x :=
   smul_unblockedHomology_eq_rename_smul _ (fun c' => hG.sameCycle_componentPerm c' c) p x
 
 /-- On a knot grid the unblocked grid homology is annihilated by the kernel of the evaluation
-`R[V₀, …, V_{n-1}] → R[U]` sending every variable to `U`. -/
+$`R[V_0, \ldots, V_{n-1}] \to R[U]` sending every variable to $`U`. -/
 theorem isTorsionBySet_unblockedHomology (hG : G.IsKnot) :
     Module.IsTorsionBySet (MvPolynomial (Fin n) R) (G.unblockedHomology R)
       (RingHom.ker (MvPolynomial.aeval (R := R) fun _ : Fin n => (Polynomial.X : Polynomial R) :
@@ -363,8 +379,9 @@ theorem isTorsionBySet_unblockedHomology (hG : G.IsKnot) :
     map_zero, zero_smul]
 
 variable (R) in
-/-- The `R[U]`-module structure on the unblocked grid homology of a knot grid: a polynomial `q`
-acts as any `p ∈ R[V₀, …, V_{n-1}]` with `p(U, …, U) = q`, so `U` acts as each variable `V_c`. -/
+/-- The $`R[U]`-module structure on the unblocked grid homology of a knot grid: a polynomial $`q`
+acts as any $`p \in R[V_0, \ldots, V_{n-1}]` with $`p(U, \ldots, U) = q`, so $`U` acts as each
+variable $`V_c`. -/
 @[instance_reducible]
 noncomputable def unblockedHomologyModule (hG : G.IsKnot) :
     Module (Polynomial R) (G.unblockedHomology R) :=
@@ -373,8 +390,9 @@ noncomputable def unblockedHomologyModule (hG : G.IsKnot) :
   Module.compHom _ (Ideal.quotientKerAlgEquivOfSurjective
     (MvPolynomial.aeval_const_X_surjective (Fin n) R)).symm.toRingHom
 
-/-- The `R[U]`-action on the unblocked grid homology of a knot grid is the action of the
-quotient `R[V₀, …, V_{n-1}] ⧸ ker π` transported along `R[V₀, …, V_{n-1}] ⧸ ker π ≃ R[U]`. -/
+/-- The $`R[U]`-action on the unblocked grid homology of a knot grid is the action of the quotient
+$`R[V_0, \ldots, V_{n-1}] / \ker \pi` transported along
+$`R[V_0, \ldots, V_{n-1}] / \ker \pi \simeq R[U]`. -/
 private theorem smul_unblockedHomology_def (hG : G.IsKnot)
     (hπ : Function.Surjective
       (MvPolynomial.aeval (R := R) fun _ : Fin n => (Polynomial.X : Polynomial R)))
@@ -384,8 +402,8 @@ private theorem smul_unblockedHomology_def (hG : G.IsKnot)
     q • x = (Ideal.quotientKerAlgEquivOfSurjective hπ).symm q • x :=
   rfl
 
-/-- On a knot grid, the evaluation `p(U, …, U)` of a polynomial acts on the unblocked grid
-homology as `p` does. -/
+/-- On a knot grid, the evaluation $`p(U, \ldots, U)` of a polynomial acts on the unblocked grid
+homology as {lean}`p` does. -/
 @[simp]
 theorem aeval_smul_unblockedHomology (hG : G.IsKnot) (p : MvPolynomial (Fin n) R)
     (x : G.unblockedHomology R) :
@@ -396,14 +414,14 @@ theorem aeval_smul_unblockedHomology (hG : G.IsKnot) (p : MvPolynomial (Fin n) R
   rw [smul_unblockedHomology_def hG (MvPolynomial.aeval_const_X_surjective (Fin n) R),
     Ideal.quotientKerAlgEquivOfSurjective_symm_apply, Module.IsTorsionBySet.mk_smul]
 
-/-- On a knot grid, `U` acts on the unblocked grid homology as each variable `V_c`. -/
+/-- On a knot grid, $`U` acts on the unblocked grid homology as each variable $`V_c`. -/
 theorem X_smul_unblockedHomology (hG : G.IsKnot) (c : Fin n) (x : G.unblockedHomology R) :
     letI := unblockedHomologyModule R hG
     (Polynomial.X : Polynomial R) • x = (MvPolynomial.X c : MvPolynomial (Fin n) R) • x := by
   simpa using aeval_smul_unblockedHomology hG (MvPolynomial.X c) x
 
 /-- The coefficient action on knot grid homology agrees with the constant polynomials in the
-`R[U]`-module structure. -/
+$`R[U]`-module structure. -/
 theorem isScalarTower_unblockedHomology (hG : G.IsKnot) :
     letI := hG.unblockedHomologyModule R
     IsScalarTower R (Polynomial R) (G.unblockedHomology R) := by
@@ -421,9 +439,9 @@ variable {m : ℕ} {G' : GridDiagram m}
 
 variable (R) in
 /-- A map between the unblocked homologies of two knot grids that is semilinear along a ring
-homomorphism `σ` of the polynomial rings commuting with the evaluation `V_j ↦ U`, such as a
-renaming of the variables, as an `R[U]`-linear map. Since `U` acts on both homologies as any one
-grid variable, the semilinearity along `σ` becomes linearity over `R[U]`. -/
+homomorphism {lean}`σ` of the polynomial rings commuting with the evaluation $`V_j \mapsto U`, such
+as a renaming of the variables, as an $`R[U]`-linear map. Since $`U` acts on both homologies as any
+one grid variable, the semilinearity along {lean}`σ` becomes linearity over $`R[U]`. -/
 noncomputable def unblockedHomologyLinearMapOfSemilinear (hG : G.IsKnot) (hG' : G'.IsKnot)
     {σ : MvPolynomial (Fin n) R →+* MvPolynomial (Fin m) R}
     (hσ : ∀ p, MvPolynomial.aeval (fun _ ↦ (Polynomial.X : Polynomial R)) (σ p) =
@@ -442,7 +460,7 @@ noncomputable def unblockedHomologyLinearMapOfSemilinear (hG : G.IsKnot) (hG' : 
       rw [hG.aeval_smul_unblockedHomology, LinearMap.map_smulₛₗ, RingHom.id_apply, ← hσ,
         hG'.aeval_smul_unblockedHomology] }
 
-/-- The `R[U]`-linear map of a semilinear map between knot grid homologies is that map. -/
+/-- The $`R[U]`-linear map of a semilinear map between knot grid homologies is that map. -/
 @[simp]
 theorem coe_unblockedHomologyLinearMapOfSemilinear {hG : G.IsKnot} {hG' : G'.IsKnot}
     {σ : MvPolynomial (Fin n) R →+* MvPolynomial (Fin m) R}
@@ -467,7 +485,7 @@ theorem isTorsion_unblockedHomology_iff_of_eq {G₁ : GridDiagram n} (hG : G.IsK
   exact Iff.rfl
 
 variable (R) in
-/-- Exchanging the same two columns twice returns the original knot grid, whose `GH⁻` is torsion
+/-- Exchanging the same two columns twice returns the original knot grid, whose $`GH^-` is torsion
 exactly when it was before. -/
 theorem isTorsion_unblockedHomology_swapColumns_swapColumns_iff (hG : G.IsKnot) (a b : Fin n) :
     letI := hG.unblockedHomologyModule R

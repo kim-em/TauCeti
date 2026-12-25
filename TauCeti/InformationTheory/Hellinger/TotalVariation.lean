@@ -13,36 +13,43 @@ import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.MeasureTheory.Measure.TotalVariation.RNDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Le Cam's inequalities between the Hellinger and total variation distances
 
-For probability measures `P` and `Q` with Hellinger affinity `ρ = hellingerAffinity P Q`,
-*Le Cam's inequality* states
+For probability measures $`P` and $`Q` with Hellinger affinity
+$`\rho = \operatorname{hellingerAffinity}(P, Q)`, _Le Cam's inequality_ states
 
-```text
+```
 ρ² + (tvDist P Q / 2)² ≤ 1.
 ```
 
-With densities `p` and `q` relative to `P + Q`, it is the Cauchy–Schwarz inequality applied to
-`√(min p q) · √(max p q) = √(p q)`, together with Scheffé's identity
-`∫ min p q = 1 - tvDist P Q / 2`. Since `tvDist P Q / 2 ≤ 1`, it gives `ρ² ≤ 2 - tvDist P Q`:
-half the squared affinity bounds the overlap `1 - tvDist P Q / 2` of the two laws, that is, the
-least total error of a test between them, from below.
+With densities $`p` and $`q` relative to $`P + Q`, it is the Cauchy–Schwarz inequality applied to
+$`\sqrt{\min p q} \cdot \sqrt{\max p q} = \sqrt{p q}`, together with Scheffé's identity
+$`\int \min(p, q) = 1 - \operatorname{tvDist}(P, Q) / 2`. Since
+$`\operatorname{tvDist}(P, Q) / 2 \le 1`, it gives $`\rho^2 \le 2 - \operatorname{tvDist}(P, Q)`:
+half the squared affinity bounds the overlap $`1 - \operatorname{tvDist}(P, Q) / 2` of the two laws,
+that is, the least total error of a test between them, from below.
 
 ## Main results
 
-* `TauCeti.sq_hellingerAffinity_add_sq_tvDist_div_two_le_one`: Le Cam's inequality
-  `ρ² + (tvDist P Q / 2)² ≤ 1`;
-* `TauCeti.sq_hellingerAffinity_le_two_sub_tvDist`: its consequence `ρ² ≤ 2 - tvDist P Q`.
-* `TauCeti.sq_one_sub_sqHellinger_le_integral_min`: Le Cam's lower bound
-  `½ (1 - h² / 2)² ≤ ∫ min (dP/dν) (dQ/dν) dν` of the overlap, `ν = P + Q`, for the squared
-  Hellinger distance `h² = sqHellinger P Q` (in `[0, 2]`, not halved).
-* `TauCeti.sqHellinger_le_tvDist_le`: Le Cam's inequalities `h² ≤ tvDist P Q ≤ √(h² (4 - h²))`.
+* {forward}`TauCeti.sq_hellingerAffinity_add_sq_tvDist_div_two_le_one`: Le Cam's inequality
+  $`\rho^2 + (\operatorname{tvDist}(P, Q) / 2)^2 \le 1`;
+* {forward}`TauCeti.sq_hellingerAffinity_le_two_sub_tvDist`: its consequence
+  $`\rho^2 \le 2 - \operatorname{tvDist}(P, Q)`.
+* {forward}`TauCeti.sq_one_sub_sqHellinger_le_integral_min`: Le Cam's lower bound
+  $`\tfrac{1}{2} (1 - h^2 / 2)^2 \le \int \min(dP/d\nu, dQ/d\nu) \, d\nu` of the overlap,
+  $`\nu = P + Q`, for the squared Hellinger distance $`h^2 = \operatorname{sqHellinger}(P, Q)` (in
+  $`[0, 2]`, not halved).
+* {forward}`TauCeti.sqHellinger_le_tvDist_le`: Le Cam's inequalities
+  $`h^2 \le \operatorname{tvDist}(P, Q) \le \sqrt{h^2 (4 - h^2)}`.
 
 ## References
 
-* A. B. Tsybakov, *Introduction to Nonparametric Estimation*, Springer, 2009, Lemma 2.3, p. 86.
+* A. B. Tsybakov, _Introduction to Nonparametric Estimation_, Springer, 2009, Lemma 2.3, p. 86.
 -/
 
 public section
@@ -54,9 +61,10 @@ namespace TauCeti
 variable {α : Type*} [MeasurableSpace α] {P Q : Measure α}
   [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
 
-/-- **Le Cam's inequality.** For probability measures, the squared Hellinger affinity and the
-square of half the total variation distance add up to at most `1`. Equivalently, for the squared
-Hellinger distance `h² = sqHellinger P Q`, `tvDist P Q ≤ √(h² (4 - h²))`. -/
+/-- *Le Cam's inequality.* For probability measures, the squared Hellinger affinity and the square
+of half the total variation distance add up to at most $`1`. Equivalently, for the squared Hellinger
+distance $`h^2 = \operatorname{sqHellinger}(P, Q)`,
+$`\operatorname{tvDist}(P, Q) \le \sqrt{h^2 (4 - h^2)}`. -/
 theorem sq_hellingerAffinity_add_sq_tvDist_div_two_le_one :
     hellingerAffinity P Q ^ 2 + (tvDist P Q / 2) ^ 2 ≤ 1 := by
   set ν := P + Q
@@ -92,15 +100,17 @@ theorem sq_hellingerAffinity_add_sq_tvDist_div_two_le_one :
   rw [hA]
   nlinarith
 
-/-- Le Cam's lower bound on the overlap: for probability measures, the squared Hellinger affinity
-is at most `2 - tvDist P Q`, so half of it is at most the overlap `1 - tvDist P Q / 2`. -/
+/-- Le Cam's lower bound on the overlap: for probability measures, the squared Hellinger affinity is
+at most {lean}`2 - tvDist P Q`, so half of it is at most the overlap {lean}`1 - tvDist P Q / 2`. -/
 theorem sq_hellingerAffinity_le_two_sub_tvDist :
     hellingerAffinity P Q ^ 2 ≤ 2 - tvDist P Q := by
   have h := sq_hellingerAffinity_add_sq_tvDist_div_two_le_one (P := P) (Q := Q)
   nlinarith [tvDist_nonneg (μ := P) (ν := Q), tvDist_div_two_le_one (μ := P) (ν := Q)]
 
-/-- **Le Cam's lower bound of the overlap.** For probability measures `P` and `Q`, with
-`ν = P + Q`, `½ (1 - sqHellinger P Q / 2)² ≤ ∫ min (dP/dν) (dQ/dν) dν`. -/
+/-- *Le Cam's lower bound of the overlap.* For probability measures {lean}`P` and {lean}`Q`, with
+$`\nu = P + Q`,
+$`\tfrac{1}{2} (1 - \operatorname{sqHellinger}(P, Q) / 2)^2 \le \int \min(dP/d\nu, dQ/d\nu) \, d\nu`.
+-/
 theorem sq_one_sub_sqHellinger_le_integral_min :
     (1 - sqHellinger P Q / 2) ^ 2 / 2 ≤
       ∫ x, min (P.rnDeriv (P + Q) x).toReal (Q.rnDeriv (P + Q) x).toReal ∂(P + Q) := by
@@ -111,9 +121,9 @@ theorem sq_one_sub_sqHellinger_le_integral_min :
     show 1 - 2 * (1 - hellingerAffinity P Q) / 2 = hellingerAffinity P Q by ring]
   linarith [sq_hellingerAffinity_le_two_sub_tvDist (P := P) (Q := Q)]
 
-/-- **Le Cam's inequalities.** For probability measures `P` and `Q`, the squared Hellinger
+/-- *Le Cam's inequalities.* For probability measures {lean}`P` and {lean}`Q`, the squared Hellinger
 distance is at most the total variation distance, which is at most
-`√(sqHellinger P Q * (4 - sqHellinger P Q))`. -/
+{lean}`√(sqHellinger P Q * (4 - sqHellinger P Q))`. -/
 theorem sqHellinger_le_tvDist_le :
     sqHellinger P Q ≤ tvDist P Q ∧
       tvDist P Q ≤ √(sqHellinger P Q * (4 - sqHellinger P Q)) := by

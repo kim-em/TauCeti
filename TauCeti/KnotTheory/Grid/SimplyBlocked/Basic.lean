@@ -8,82 +8,91 @@ module
 public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.Algebra.MvPolynomial.Rename
 public import TauCeti.KnotTheory.Grid.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply blocked grid map
 
-The unblocked grid complex `GC⁻` has one polynomial variable `V_c` for each `O`-marking.  Blocking
-the `O`-marking in a chosen column `i` means setting `V_i = 0`.  The resulting simply blocked
-construction keeps the variables indexed by the other columns and counts exactly the empty
-rectangles which cover neither an `X`-marking nor the blocked `O`-marking.  This specialization is
-defined for every grid diagram and every commutative coefficient semiring.  For a knot grid over a
-coefficient semiring of characteristic two, it is the simply blocked differential.  Outside
+The unblocked grid complex $`GC^-` has one polynomial variable $`V_c` for each $`O`-marking.
+Blocking the $`O`-marking in a chosen column $`i` means setting $`V_i = 0`. The resulting simply
+blocked construction keeps the variables indexed by the other columns and counts exactly the empty
+rectangles which cover neither an $`X`-marking nor the blocked $`O`-marking. This specialization is
+defined for every grid diagram and every commutative coefficient semiring. For a knot grid over a
+coefficient semiring of characteristic two, it is the simply blocked differential. Outside
 characteristic two it is only the unsigned candidate linear map: exactly as for the unblocked
 differential it specializes, the unsigned rectangle count squares to zero only after a sign
-assignment, and signs use additive inverses, so the sign-corrected construction needs a
-commutative coefficient ring.  For a multi-component link, the corresponding simply blocked theory
-instead requires blocking one `O`-marking on each component.
+assignment, and signs use additive inverses, so the sign-corrected construction needs a commutative
+coefficient ring. For a multi-component link, the corresponding simply blocked theory instead
+requires blocking one $`O`-marking on each component.
 
-The coefficients form the polynomial semiring `R[V_c | c ≠ i]`, rather than one carrying a
-redundant variable known to act by zero.  Mathlib's `MvPolynomial.killCompl` makes the relation to
-`GC⁻` explicit, while `simplyBlockedCoefficient_eq_sum` identifies the terms that remain after
-specialization.
+The coefficients form the polynomial semiring $`R[V_c | c \ne i]`, rather than one carrying a
+redundant variable known to act by zero. Mathlib's {name}`MvPolynomial.killCompl` makes the relation
+to $`GC^-` explicit, while
+{forward (full := TauCeti.GridDiagram.simplyBlockedCoefficient_eq_sum)}`simplyBlockedCoefficient_eq_sum`
+identifies the terms that remain after specialization.
 
 ## Main definitions
 
-* `TauCeti.GridChainHat`: the free module underlying the one-variable specialization.
-* `TauCeti.simplyBlockedRingHom`: setting `V_i` to zero, as a ring homomorphism.
-* `TauCeti.simplyBlockedRingHomAlong`: rename surviving variables along a column map, then block
-  the target column.
-* `TauCeti.simplyBlockedSpecialization`: coefficientwise specialization of `GC⁻` at `V_i = 0`.
-* `TauCeti.simplyBlockedSpecializationLinearMap`: the same, as a linear map over the ground
+* {forward}`TauCeti.GridChainHat`: the free module underlying the one-variable specialization.
+* {forward}`TauCeti.simplyBlockedRingHom`: setting $`V_i` to zero, as a ring homomorphism.
+* {forward}`TauCeti.simplyBlockedRingHomAlong`: rename surviving variables along a column map, then
+  block the target column.
+* {forward}`TauCeti.simplyBlockedSpecialization`: coefficientwise specialization of $`GC^-` at
+  $`V_i = 0`.
+* {forward}`TauCeti.simplyBlockedSpecializationLinearMap`: the same, as a linear map over the ground
   semiring.
-* `TauCeti.simplyBlockedLift`: coefficientwise inclusion of the surviving variables, a section
-  of the specialization (`TauCeti.simplyBlockedSpecialization_simplyBlockedLift`).
-* `TauCeti.simplyBlockedRenameEquiv`: rename surviving variables and transport the blocked column.
-* `TauCeti.simplyBlockedRenameRingHomInvPair`, `TauCeti.simplyBlockedRenameRingHomInvPairSymm`:
-  the renaming and its inverse form a `RingHomInvPair`.
-* `TauCeti.simplyBlockedMap`: coefficient specialization of a semilinear map of `GC⁻`.
-* `TauCeti.GridChain.simplyBlockedRelabelColumnsEquiv`: relabel the columns of a specialized
-  chain by a permutation and rename its surviving variables, transporting the blocked column.
-* `TauCeti.GridDiagram.simplyBlockedRectangles`: the empty, `X`-avoiding rectangles which also
-  avoid the chosen `O`-marking.
-* `TauCeti.GridDiagram.simplyBlockedCoefficient`: the matrix coefficient of the specialized map.
-* `TauCeti.GridDiagram.simplyBlockedDifferential`: the map obtained from `GC⁻` by
-  specializing `V_i` to zero.
+* {forward}`TauCeti.simplyBlockedLift`: coefficientwise inclusion of the surviving variables, a
+  section of the specialization ({forward}`TauCeti.simplyBlockedSpecialization_simplyBlockedLift`).
+* {forward}`TauCeti.simplyBlockedRenameEquiv`: rename surviving variables and transport the blocked
+  column.
+* {forward}`TauCeti.simplyBlockedRenameRingHomInvPair`,
+  {forward}`TauCeti.simplyBlockedRenameRingHomInvPairSymm`: the renaming and its inverse form a
+  {name}`RingHomInvPair`.
+* {forward}`TauCeti.simplyBlockedMap`: coefficient specialization of a semilinear map of $`GC^-`.
+* {forward}`TauCeti.GridChain.simplyBlockedRelabelColumnsEquiv`: relabel the columns of a
+  specialized chain by a permutation and rename its surviving variables, transporting the blocked
+  column.
+* {forward}`TauCeti.GridDiagram.simplyBlockedRectangles`: the empty, $`X`-avoiding rectangles which
+  also avoid the chosen $`O`-marking.
+* {forward}`TauCeti.GridDiagram.simplyBlockedCoefficient`: the matrix coefficient of the specialized
+  map.
+* {forward}`TauCeti.GridDiagram.simplyBlockedDifferential`: the map obtained from $`GC^-` by
+  specializing $`V_i` to zero.
 
 ## Main results
 
-* `TauCeti.simplyBlockedRingHom_rename`: blocking commutes with column renaming when the
+* {forward}`TauCeti.simplyBlockedRingHom_rename`: blocking commutes with column renaming when the
   blocked column is transported.
-* `TauCeti.simplyBlockedSpecialization_relabelRowsEquiv` and
-  `TauCeti.simplyBlockedSpecialization_relabelColumnsRenameEquiv`: row and column relabelings
-  commute with specialization.
-* `TauCeti.simplyBlockedSpecialization_apply_eq_of_single`: compatible semilinear maps commute
-  with specialization whenever they do so on basis generators.
-* `TauCeti.simplyBlockedRingHomAlong_specialization`: column maps commute with blocking when
-  they carry the blocked source column to the blocked target column.
-* `TauCeti.simplyBlockedMap_simplyBlockedSpecialization`: specialization intertwines an
-  unblocked semilinear map with its specialization `TauCeti.simplyBlockedMap`.
-* `TauCeti.simplyBlockedSpecialization_simplyBlockedLift`: specializing the lift of a specialized
-  chain recovers it.
-* `TauCeti.simplyBlockedSpecialization_surjective` and
-  `TauCeti.exact_X_smul_simplyBlockedSpecialization`: specialization presents the specialized
-  chain module as the quotient of `GC⁻` by the multiples of `V_i`, which
-  `TauCeti.X_smul_gridChainMinus_injective` says form a copy of `GC⁻`.
-  `TauCeti.simplyBlockedSpecializationLinearMap_surjective` and
-  `TauCeti.exact_X_smul_simplyBlockedSpecializationLinearMap` are the same for the linear maps
-  over the ground semiring.
-* `TauCeti.GridDiagram.simplyBlockedCoefficient_eq_sum`: a matrix coefficient is the sum, over the
-  rectangles which avoid the blocked `O`-marking, of the product of the variables of the other
-  `O`-markings the rectangle covers.
-* `TauCeti.GridDiagram.simplyBlockedSpecialization_unblockedDifferential`: coefficientwise
+* {forward}`TauCeti.simplyBlockedSpecialization_relabelRowsEquiv` and
+  {forward}`TauCeti.simplyBlockedSpecialization_relabelColumnsRenameEquiv`: row and column
+  relabelings commute with specialization.
+* {forward}`TauCeti.simplyBlockedSpecialization_apply_eq_of_single`: compatible semilinear maps
+  commute with specialization whenever they do so on basis generators.
+* {forward}`TauCeti.simplyBlockedRingHomAlong_specialization`: column maps commute with blocking
+  when they carry the blocked source column to the blocked target column.
+* {forward}`TauCeti.simplyBlockedMap_simplyBlockedSpecialization`: specialization intertwines an
+  unblocked semilinear map with its specialization {forward}`TauCeti.simplyBlockedMap`.
+* {forward}`TauCeti.simplyBlockedSpecialization_simplyBlockedLift`: specializing the lift of a
+  specialized chain recovers it.
+* {forward}`TauCeti.simplyBlockedSpecialization_surjective` and
+  {forward}`TauCeti.exact_X_smul_simplyBlockedSpecialization`: specialization presents the
+  specialized chain module as the quotient of $`GC^-` by the multiples of $`V_i`, which
+  {forward}`TauCeti.X_smul_gridChainMinus_injective` says form a copy of $`GC^-`.
+  {forward}`TauCeti.simplyBlockedSpecializationLinearMap_surjective` and
+  {forward}`TauCeti.exact_X_smul_simplyBlockedSpecializationLinearMap` are the same for the linear
+  maps over the ground semiring.
+* {forward}`TauCeti.GridDiagram.simplyBlockedCoefficient_eq_sum`: a matrix coefficient is the sum,
+  over the rectangles which avoid the blocked $`O`-marking, of the product of the variables of the
+  other $`O`-markings the rectangle covers.
+* {forward}`TauCeti.GridDiagram.simplyBlockedSpecialization_unblockedDifferential`: coefficientwise
   specialization intertwines the unblocked differential with the simply blocked map, so the latter
-  really is the `V_i = 0` reduction of the former;
-  `TauCeti.GridDiagram.simplyBlockedSpecializationLinearMap_comp_unblockedDifferential` is the same
-  over the ground semiring.
-* `TauCeti.GridDiagram.map_simplyBlockedDifferential_of_simplyBlockedSpecialization`: a compatible
-  function between specialized chains inherits the unblocked chain equation.
+  really is the $`V_i = 0` reduction of the former;
+  {forward}`TauCeti.GridDiagram.simplyBlockedSpecializationLinearMap_comp_unblockedDifferential` is
+  the same over the ground semiring.
+* {forward}`TauCeti.GridDiagram.map_simplyBlockedDifferential_of_simplyBlockedSpecialization`: a
+  compatible function between specialized chains inherits the unblocked chain equation.
 
 ## References
 
@@ -98,21 +107,21 @@ namespace TauCeti
 open MvPolynomial
 
 /-- The chain module underlying the one-variable specialization, freely generated by grid states
-over the polynomial semiring in the columns other than the blocked column `i`.  Its homology, for
-a knot grid in characteristic two, is the simply blocked grid homology, which is not defined
+over the polynomial semiring in the columns other than the blocked column {lean}`i`. Its homology,
+for a knot grid in characteristic two, is the simply blocked grid homology, which is not defined
 here. -/
 abbrev GridChainHat (R : Type*) [CommSemiring R] (n : ℕ) (i : Fin n) : Type _ :=
   GridChain (MvPolynomial {c : Fin n // c ≠ i} R) n
 
-/-- Setting the blocked variable `V_i` to zero, as a ring homomorphism
-`R[V₀, …, V_{n-1}] → R[V_c | c ≠ i]`. It is the homomorphism over which
-`TauCeti.simplyBlockedSpecialization` is semilinear. -/
+/-- Setting the blocked variable $`V_i` to zero, as a ring homomorphism
+$`R[V_0, \ldots, V_{n-1}] \to R[V_c | c \ne i]`. It is the homomorphism over which
+{forward}`TauCeti.simplyBlockedSpecialization` is semilinear. -/
 noncomputable abbrev simplyBlockedRingHom {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n) :
     MvPolynomial (Fin n) R →+* MvPolynomial {c : Fin n // c ≠ i} R :=
   (MvPolynomial.killCompl (R := R) (f := (Subtype.val : {c : Fin n // c ≠ i} → Fin n))
     Subtype.val_injective).toRingHom
 
-/-- The coefficient specialization is `MvPolynomial.killCompl`. -/
+/-- The coefficient specialization is {name}`MvPolynomial.killCompl`. -/
 @[simp]
 theorem simplyBlockedRingHom_apply {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n)
     (p : MvPolynomial (Fin n) R) :
@@ -125,22 +134,22 @@ theorem simplyBlockedRingHom_apply {n : ℕ} (R : Type*) [CommSemiring R] (i : F
 
 /-- The blocked variable specializes to zero.
 
-Not a `simp` lemma: `TauCeti.simplyBlockedRingHom_apply` and
-`MvPolynomial.killCompl_X_of_notMem_range` already rewrite the left-hand side to `0`. -/
+Not a {tactic}`simp` lemma: {name}`TauCeti.simplyBlockedRingHom_apply` and
+{name}`MvPolynomial.killCompl_X_of_notMem_range` already rewrite the left-hand side to $`0`. -/
 theorem simplyBlockedRingHom_X_eq_zero {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n) :
     simplyBlockedRingHom R i (MvPolynomial.X i) = 0 := by
   rw [simplyBlockedRingHom_apply]
   exact MvPolynomial.killCompl_X_of_notMem_range Subtype.val_injective (by simp)
 
-/-- Coefficientwise specialization of an unblocked grid chain at `V_i = 0`.
+/-- Coefficientwise specialization of an unblocked grid chain at $`V_i = 0`.
 
-This is semilinear over `MvPolynomial.killCompl`: specializing a polynomial multiple of a chain
-specializes both the scalar and every coefficient. -/
+This is semilinear over {name}`MvPolynomial.killCompl`: specializing a polynomial multiple of a
+chain specializes both the scalar and every coefficient. -/
 noncomputable def simplyBlockedSpecialization {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n) :
     GridChainMinus R n →ₛₗ[simplyBlockedRingHom R i] GridChainHat R n i :=
   Finsupp.mapRange.linearMap (simplyBlockedRingHom R i).toSemilinearMap
 
-/-- Specializing a grid chain applies `MvPolynomial.killCompl` to each coefficient. -/
+/-- Specializing a grid chain applies {name}`MvPolynomial.killCompl` to each coefficient. -/
 @[simp]
 theorem simplyBlockedSpecialization_apply {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n)
     (c : GridChainMinus R n) (x : GridState n) :
@@ -162,7 +171,7 @@ theorem simplyBlockedSpecialization_single {n : ℕ} (R : Type*) [CommSemiring R
     RingHom.coe_toSemilinearMap, simplyBlockedRingHom_apply]
 
 /-- Renaming the unblocked columns also renames the surviving variables, carrying the blocked
-column `i` to `e i`. -/
+column {lean}`i` to {lean}`e i`. -/
 noncomputable def simplyBlockedRenameEquiv {n m : ℕ} (R : Type*) [CommSemiring R]
     (e : Fin n ≃ Fin m) (i : Fin n) :
     MvPolynomial {c : Fin n // c ≠ i} R ≃ₐ[R]
@@ -171,14 +180,14 @@ noncomputable def simplyBlockedRenameEquiv {n m : ℕ} (R : Type*) [CommSemiring
 
 /-- Renaming the surviving variables is polynomial renaming along the induced equivalence
 of complements of the blocked columns. This expansion is for support computations;
-simplification instead uses the variable-level formula `simplyBlockedRenameEquiv_X`. -/
+simplification instead uses the variable-level formula {forward}`simplyBlockedRenameEquiv_X`. -/
 theorem simplyBlockedRenameEquiv_apply {n m : ℕ} (R : Type*) [CommSemiring R]
     (e : Fin n ≃ Fin m) (i : Fin n) (p : MvPolynomial {c : Fin n // c ≠ i} R) :
     simplyBlockedRenameEquiv R e i p =
       rename (e.subtypeEquiv fun _ => not_congr e.injective.eq_iff.symm) p :=
   (rfl)
 
-/-- Renaming the surviving variables and its inverse form a `RingHomInvPair`, so that maps
+/-- Renaming the surviving variables and its inverse form a {name}`RingHomInvPair`, so that maps
 semilinear along the renaming can be inverted. -/
 noncomputable instance simplyBlockedRenameRingHomInvPair {n m : ℕ} (R : Type*)
     [CommSemiring R] (e : Fin n ≃ Fin m) (i : Fin n) :
@@ -190,7 +199,7 @@ noncomputable instance simplyBlockedRenameRingHomInvPair {n m : ℕ} (R : Type*)
   RingHomInvPair.of_ringEquiv _
 
 /-- The inverse renaming of the surviving variables and the forward renaming form a
-`RingHomInvPair`. -/
+{name}`RingHomInvPair`. -/
 noncomputable instance simplyBlockedRenameRingHomInvPairSymm {n m : ℕ} (R : Type*)
     [CommSemiring R] (e : Fin n ≃ Fin m) (i : Fin n) :
     RingHomInvPair
@@ -238,7 +247,7 @@ variable {n m : ℕ} (R : Type*)
 
 variable [CommSemiring R] (π : Fin m → Fin n) (i : Fin n) (j : Fin m)
 
-/-- Rename surviving source variables along `π`, then block the target column. -/
+/-- Rename surviving source variables along {lean}`π`, then block the target column. -/
 noncomputable def simplyBlockedRingHomAlong :
     MvPolynomial {c : Fin m // c ≠ j} R →+* MvPolynomial {c : Fin n // c ≠ i} R :=
   (simplyBlockedRingHom R i).comp
@@ -256,7 +265,8 @@ theorem simplyBlockedRingHomAlong_C (r : R) :
     simplyBlockedRingHomAlong R π i j (C r) = C r := by
   simp [simplyBlockedRingHomAlong]
 
-/-- Renaming commutes with blocking when `π` carries the blocked source column to the target. -/
+/-- Renaming commutes with blocking when {lean}`π` carries the blocked source column to the target.
+-/
 theorem simplyBlockedRingHomAlong_specialization (hπ : π j = i)
     (p : MvPolynomial (Fin m) R) :
     simplyBlockedRingHomAlong R π i j (simplyBlockedRingHom R j p) =
@@ -309,8 +319,8 @@ variable (τ : MvPolynomial {c : Fin m // c ≠ j} R →+* MvPolynomial {c : Fin
   (f : GridChainMinus R m →ₛₗ[σ] GridChainMinus R n)
 
 /-- Specialize the matrix coefficients of a semilinear unblocked grid map along a homomorphism
-`τ` of surviving coefficient rings. The full coefficient homomorphism `σ` need not be a variable
-renaming, and compatibility with blocking is needed only for the descent equations. -/
+{lean}`τ` of surviving coefficient rings. The full coefficient homomorphism {lean}`σ` need not be a
+variable renaming, and compatibility with blocking is needed only for the descent equations. -/
 noncomputable def simplyBlockedMap :
     GridChainHat R m j →ₛₗ[τ] GridChainHat R n i :=
   (Finsupp.linearCombination _ fun x : GridState m =>
@@ -357,7 +367,7 @@ section LinearMap
 
 variable {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n)
 
-/-- Setting `V_i = 0` in a squarefree monomial discards it if it contains `V_i`; otherwise it
+/-- Setting $`V_i = 0` in a squarefree monomial discards it if it contains $`V_i`; otherwise it
 leaves the product of the same variables. -/
 theorem killCompl_monomial_sum_single_one (s : Finset (Fin n)) :
     MvPolynomial.killCompl (R := R) (f := Subtype.val)
@@ -394,7 +404,7 @@ variable {n : ℕ} (R : Type*) [CommSemiring R] (i : Fin n)
 theorem simplyBlockedRingHom_surjective : Function.Surjective (simplyBlockedRingHom R i) :=
   fun p ↦ ⟨MvPolynomial.rename Subtype.val p, by simp⟩
 
-/-- Specialization at `V_i = 0` is surjective: renaming the surviving variables back is a
+/-- Specialization at $`V_i = 0` is surjective: renaming the surviving variables back is a
 section of it. -/
 theorem simplyBlockedSpecialization_surjective :
     Function.Surjective (simplyBlockedSpecialization R i) := by
@@ -405,9 +415,10 @@ theorem simplyBlockedSpecialization_surjective :
   unfold simplyBlockedSpecialization
   exact hf
 
-/-- Including the surviving variables `V_c`, `c ≠ i`, in the full polynomial ring, coefficientwise.
-It is a section of the specialization at `V_i = 0`
-(`TauCeti.simplyBlockedSpecialization_simplyBlockedLift`), linear over the ground semiring. -/
+/-- Including the surviving variables $`V_c`, $`c \ne i`, in the full polynomial ring,
+coefficientwise. It is a section of the specialization at $`V_i = 0`
+({forward}`TauCeti.simplyBlockedSpecialization_simplyBlockedLift`), linear over the ground semiring.
+-/
 noncomputable def simplyBlockedLift : GridChainHat R n i →ₗ[R] GridChainMinus R n :=
   Finsupp.mapRange.linearMap (MvPolynomial.rename Subtype.val).toLinearMap
 
@@ -417,41 +428,41 @@ theorem simplyBlockedLift_apply (c : GridChainHat R n i) (x : GridState n) :
     simplyBlockedLift R i c x = MvPolynomial.rename Subtype.val (c x) :=
   (rfl)
 
-/-- Specializing the lift of a chain at `V_i = 0` recovers the chain. -/
+/-- Specializing the lift of a chain at $`V_i = 0` recovers the chain. -/
 @[simp]
 theorem simplyBlockedSpecialization_simplyBlockedLift (c : GridChainHat R n i) :
     simplyBlockedSpecialization R i (simplyBlockedLift R i c) = c := by
   ext x
   rw [simplyBlockedSpecialization_apply, simplyBlockedLift_apply, killCompl_rename_app]
 
-/-- Specialization at `V_i = 0`, as a linear map over the ground semiring. -/
+/-- Specialization at $`V_i = 0`, as a linear map over the ground semiring. -/
 noncomputable def simplyBlockedSpecializationLinearMap :
     GridChainMinus R n →ₗ[R] GridChainHat R n i :=
   Finsupp.mapRange.linearMap
     (MvPolynomial.killCompl (R := R) (f := (Subtype.val : {c : Fin n // c ≠ i} → Fin n))
       Subtype.val_injective).toLinearMap
 
-/-- The linear specialization is `simplyBlockedSpecialization`. -/
+/-- The linear specialization is {name}`simplyBlockedSpecialization`. -/
 @[simp]
 theorem simplyBlockedSpecializationLinearMap_apply (c : GridChainMinus R n) :
     simplyBlockedSpecializationLinearMap R i c = simplyBlockedSpecialization R i c :=
   (rfl)
 
-/-- The linear specialization at `V_i = 0` is surjective. -/
+/-- The linear specialization at $`V_i = 0` is surjective. -/
 theorem simplyBlockedSpecializationLinearMap_surjective :
     Function.Surjective (simplyBlockedSpecializationLinearMap (n := n) R i) := by
   intro y
   simpa only [simplyBlockedSpecializationLinearMap_apply] using
     simplyBlockedSpecialization_surjective R i y
 
-/-- Multiplication by the blocked variable `V_i` is injective on the unblocked grid chain
+/-- Multiplication by the blocked variable $`V_i` is injective on the unblocked grid chain
 module. -/
 theorem X_smul_gridChainMinus_injective :
     Function.Injective
       fun c : GridChainMinus R n => (MvPolynomial.X i : MvPolynomial (Fin n) R) • c :=
   (MvPolynomial.isRegular_X (R := R) (n := i)).left.isSMulRegular.finsupp
 
-/-- Multiplication by `V_i` and coefficient specialization form an exact pair. -/
+/-- Multiplication by $`V_i` and coefficient specialization form an exact pair. -/
 theorem exact_X_mul_simplyBlockedRingHom :
     Function.Exact (fun p : MvPolynomial (Fin n) R => MvPolynomial.X i * p)
       (simplyBlockedRingHom R i) := by
@@ -463,10 +474,10 @@ theorem exact_X_mul_simplyBlockedRingHom :
     MvPolynomial.killCompl_eq_zero_iff_X_dvd Subtype.val_injective hrange]
   constructor <;> rintro ⟨q, hq⟩ <;> exact ⟨q, hq.symm⟩
 
-/-- The chains killed by specialization at `V_i = 0` are exactly the multiples of `V_i`:
-together with `TauCeti.X_smul_gridChainMinus_injective` and
-`TauCeti.simplyBlockedSpecialization_surjective` this presents the specialized chain module as
-the quotient of `GC⁻` by a copy of itself. -/
+/-- The chains killed by specialization at $`V_i = 0` are exactly the multiples of $`V_i`:
+together with {name}`TauCeti.X_smul_gridChainMinus_injective` and
+{name}`TauCeti.simplyBlockedSpecialization_surjective` this presents the specialized chain module as
+the quotient of $`GC^-` by a copy of itself. -/
 theorem exact_X_smul_simplyBlockedSpecialization :
     Function.Exact
       (fun c : GridChainMinus R n => (MvPolynomial.X i : MvPolynomial (Fin n) R) • c)
@@ -483,8 +494,8 @@ theorem exact_X_smul_simplyBlockedSpecialization :
     Set.mem_ofPred_eq]
   exact forall_congr' fun x => exact_X_mul_simplyBlockedRingHom R i (c x)
 
-/-- `TauCeti.exact_X_smul_simplyBlockedSpecialization` with multiplication by `V_i` and the
-specialization at `V_i = 0` as linear maps over the ground semiring. -/
+/-- {name}`TauCeti.exact_X_smul_simplyBlockedSpecialization` with multiplication by $`V_i` and the
+specialization at $`V_i = 0` as linear maps over the ground semiring. -/
 theorem exact_X_smul_simplyBlockedSpecializationLinearMap :
     Function.Exact
       (DistribSMul.toLinearMap R (GridChainMinus R n) (MvPolynomial.X i : MvPolynomial (Fin n) R))
@@ -494,7 +505,7 @@ theorem exact_X_smul_simplyBlockedSpecializationLinearMap :
     DistribSMul.toLinearMap_apply] using
     exact_X_smul_simplyBlockedSpecialization R i c
 
-/-- Specialization at `V_i = 0` kills multiples of `V_i`. -/
+/-- Specialization at $`V_i = 0` kills multiples of $`V_i`. -/
 @[simp]
 theorem simplyBlockedSpecialization_X_smul (c : GridChainMinus R n) :
     simplyBlockedSpecialization R i ((MvPolynomial.X i : MvPolynomial (Fin n) R) • c) = 0 :=
@@ -508,8 +519,8 @@ variable {n : ℕ} (R : Type*) [CommSemiring R]
 
 namespace GridChain
 
-/-- Relabel the columns of a chain of the specialization `V_i = 0` by `κ`, renaming its surviving
-variables by `κ` as well, so that the blocked column becomes `κ i`. -/
+/-- Relabel the columns of a chain of the specialization $`V_i = 0` by {lean}`κ`, renaming its
+surviving variables by {lean}`κ` as well, so that the blocked column becomes {lean}`κ i`. -/
 noncomputable def simplyBlockedRelabelColumnsEquiv (κ : Equiv.Perm (Fin n)) (i : Fin n) :
     GridChainHat R n i ≃ₛₗ[((simplyBlockedRenameEquiv R κ i).toRingEquiv :
       MvPolynomial {c : Fin n // c ≠ i} R →+* MvPolynomial {c : Fin n // c ≠ κ i} R)]
@@ -554,7 +565,7 @@ theorem simplyBlockedRelabelColumnsEquiv_single (κ : Equiv.Perm (Fin n)) (i : F
 
 end GridChain
 
-/-- Row relabeling commutes with setting `V_i = 0`. -/
+/-- Row relabeling commutes with setting $`V_i = 0`. -/
 @[simp]
 theorem simplyBlockedSpecialization_relabelRowsEquiv (ρ : Equiv.Perm (Fin n)) (i : Fin n)
     (c : GridChainMinus R n) :
@@ -583,7 +594,7 @@ namespace GridDiagram
 variable {n : ℕ} (G : GridDiagram n)
 variable (R : Type*) [CommSemiring R]
 
-/-- A rectangle covering the blocked `O`-marking has weight zero after specialization. -/
+/-- A rectangle covering the blocked {name}`O`-marking has weight zero after specialization. -/
 @[simp]
 theorem killCompl_OMonomial_eq_zero_of_mem {i : Fin n} {r : GridRectangle n}
     (hi : i ∈ G.OColumns r) :
@@ -593,8 +604,8 @@ theorem killCompl_OMonomial_eq_zero_of_mem {i : Fin n} {r : GridRectangle n}
       (G.OMonomial R r) = 0 := by
   rw [G.OMonomial_eq_monomial R, killCompl_monomial_sum_single_one, ite_eq_left hi]
 
-/-- A rectangle avoiding the blocked `O`-marking keeps as its weight the product of the variables
-of the other `O`-markings it covers. -/
+/-- A rectangle avoiding the blocked {name}`O`-marking keeps as its weight the product of the
+variables of the other {name}`O`-markings it covers. -/
 @[simp]
 theorem killCompl_OMonomial_eq_prod_of_notMem {i : Fin n} {r : GridRectangle n}
     (hi : i ∉ G.OColumns r) :
@@ -604,14 +615,14 @@ theorem killCompl_OMonomial_eq_prod_of_notMem {i : Fin n} {r : GridRectangle n}
       ∏ c ∈ (G.OColumns r).subtype (· ≠ i), MvPolynomial.X c := by
   rw [G.OMonomial_eq_monomial R, killCompl_monomial_sum_single_one, ite_eq_right hi]
 
-/-- The rectangles counted after blocking column `i`: unblocked rectangles which do not cover
-the `O`-marking in column `i`. -/
+/-- The rectangles counted after blocking column {lean}`i`: unblocked rectangles which do not cover
+the {name}`O`-marking in column {lean}`i`. -/
 noncomputable def simplyBlockedRectangles (i : Fin n) (x y : GridState n) :
     Finset (GridRectangleBetween x y) :=
   (G.unblockedRectangles x y).filter fun r => i ∉ G.OColumns r.toGridRectangle
 
-/-- Membership in the simply blocked rectangle set is emptiness, `X`-avoidance, and avoidance of
-the `O`-marking in the selected column. -/
+/-- Membership in the simply blocked rectangle set is emptiness, {name}`X`-avoidance, and avoidance
+of the {name}`O`-marking in the selected column. -/
 @[simp]
 theorem mem_simplyBlockedRectangles (i : Fin n) {x y : GridState n}
     (r : GridRectangleBetween x y) :
@@ -634,7 +645,7 @@ theorem simplyBlockedRectangles_self (i : Fin n) (x : GridState n) :
   simp [simplyBlockedRectangles]
 
 /-- The matrix coefficient of the simply blocked map, obtained by specializing the
-corresponding coefficient of `GC⁻`. -/
+corresponding coefficient of $`GC^-`. -/
 noncomputable def simplyBlockedCoefficient (i : Fin n) (x y : GridState n) :
     MvPolynomial {c : Fin n // c ≠ i} R :=
   MvPolynomial.killCompl (f := Subtype.val) Subtype.val_injective
@@ -642,7 +653,7 @@ noncomputable def simplyBlockedCoefficient (i : Fin n) (x y : GridState n) :
 
 /-- The simply blocked coefficient is the finite sum over the contributing rectangles.  Terms
 covering the blocked marking disappear; each of the other terms is the product of the variables of
-the remaining `O`-markings the rectangle covers. -/
+the remaining {name}`O`-markings the rectangle covers. -/
 theorem simplyBlockedCoefficient_eq_sum (i : Fin n) (x y : GridState n) :
     G.simplyBlockedCoefficient R i x y =
       ∑ r ∈ G.simplyBlockedRectangles i x y,
@@ -660,11 +671,11 @@ theorem simplyBlockedCoefficient_eq_sum (i : Fin n) (x y : GridState n) :
       exact hri (Finset.mem_filter.mpr ⟨hr, hi⟩)
     exact G.killCompl_OMonomial_eq_zero_of_mem R hi
 
-/-- Setting `V_i = 0` in a coefficient of `GC⁻` gives the simply blocked coefficient.
+/-- Setting $`V_i = 0` in a coefficient of $`GC^-` gives the simply blocked coefficient.
 
-Not a `simp` lemma: `TauCeti.simplyBlockedRingHom_apply` rewrites the left-hand side to the
-`MvPolynomial.killCompl` form, which is `TauCeti.GridDiagram.simplyBlockedCoefficient` by
-definition. -/
+Not a {tactic}`simp` lemma: {name}`TauCeti.simplyBlockedRingHom_apply` rewrites the left-hand side
+to the {name}`MvPolynomial.killCompl` form, which is
+{name}`TauCeti.GridDiagram.simplyBlockedCoefficient` by definition. -/
 theorem simplyBlockedRingHom_unblockedCoefficient (i : Fin n) (x y : GridState n) :
     simplyBlockedRingHom R i (G.unblockedCoefficient R x y) =
       G.simplyBlockedCoefficient R i x y := by
@@ -681,7 +692,7 @@ noncomputable def simplyBlockedDifferentialOnGenerator (i : Fin n) (x : GridStat
     GridChainHat R n i :=
   Finsupp.equivFunOnFinite.symm (G.simplyBlockedCoefficient R i x)
 
-/-- The `y`-coefficient of the simply blocked map on the generator `x`. -/
+/-- The {lean}`y`-coefficient of the simply blocked map on the generator {lean}`x`. -/
 @[simp]
 theorem simplyBlockedDifferentialOnGenerator_apply (i : Fin n) (x y : GridState n) :
     G.simplyBlockedDifferentialOnGenerator R i x y = G.simplyBlockedCoefficient R i x y :=
@@ -710,7 +721,7 @@ theorem simplyBlockedSpecialization_unblockedDifferentialOnGenerator (i : Fin n)
     G.simplyBlockedDifferentialOnGenerator_apply R i x y,
     G.unblockedDifferentialOnGenerator_apply R x y, simplyBlockedCoefficient]
 
-/-- The linear map obtained from the `GC⁻` differential by setting `V_i = 0`.  For a knot grid
+/-- The linear map obtained from the $`GC^-` differential by setting $`V_i = 0`.  For a knot grid
 over a coefficient semiring of characteristic two it is the simply blocked differential;
 outside characteristic two it is only the unsigned candidate map, since sign correction uses
 additive inverses and so needs a commutative coefficient ring.  A link with multiple components

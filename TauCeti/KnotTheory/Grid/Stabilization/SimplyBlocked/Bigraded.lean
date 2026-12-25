@@ -10,54 +10,66 @@ public import TauCeti.KnotTheory.Grid.Stabilization.Components
 public import TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Grading
 public import TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Homology
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bigraded stabilization invariance of simply blocked grid homology
 
-Let `G` be a grid diagram of size `n` with an odd number of link components, let `s` and `i` be
-columns of `G`, and let `G' = G.stabilizeX s` be the south-west corner `X`-stabilization
-(`G.1.stabilizeX s.castSucc (G.1.X s).castSucc s` on the underlying grid) splitting the `X`-marking
-of column `s`, with `j = s.castSucc.succAbove i` the column of `G'` carrying the old `O`-marking of
-column `i`. Over any commutative ring `R` of characteristic two, the homologies of the one-variable
-specializations at `V_j = 0` and `V_i = 0` carry the internal `(O-Maslov, Alexander)` bigradings of
-`Homology/HatBigrading.lean`.
+Let $`G` be a grid diagram of size $`n` with an odd number of link components, let $`s` and $`i` be
+columns of $`G`, and let $`G' = \operatorname{stabilizeX}(G, s)` be the south-west corner
+$`X`-stabilization
+($`\operatorname{stabilizeX}(G_1, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)` on
+the underlying grid) splitting the $`X`-marking of column $`s`, with
+$`j = \operatorname{succAbove}(\operatorname{castSucc}(s), i)` the column of $`G'` carrying the old
+$`O`-marking of column $`i`. Over any commutative ring $`R` of characteristic two, the homologies of
+the one-variable specializations at $`V_j = 0` and $`V_i = 0` carry the internal ($`O`-Maslov,
+Alexander) bigradings of {module}`TauCeti.KnotTheory.Grid.Homology.HatBigrading`.
 
 This file shows that the stabilization comparison
-`GridDiagram.oneVariableSpecializationStabilizeXHomologyMap` preserves and reflects both bidegrees,
-so its restricted-scalar `R`-linear equivalence is homogeneous of bidegree `(0, 0)` and restricts
-to specified `R`-linear equivalences on every homogeneous homology piece
-(`oneVariableSpecializationStabilizeXHomologyPieceEquiv`).
+{name (full := TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap)}`GridDiagram.oneVariableSpecializationStabilizeXHomologyMap`
+preserves and reflects both bidegrees, so its restricted-scalar $`R`-linear equivalence is
+homogeneous of bidegree $`(0, 0)` and restricts to specified $`R`-linear equivalences on every
+homogeneous homology piece
+({forward (full := TauCeti.OddComponentGridDiagram.oneVariableSpecializationStabilizeXHomologyPieceEquiv)}`oneVariableSpecializationStabilizeXHomologyPieceEquiv`).
 
-For a knot grid (`hG : G.IsKnot`), applying this equivalence to `hG.toOddComponentGridDiagram` gives
-bigraded invariance of simply blocked grid homology `G-hat` under the south-west corner
-`X`-stabilization `G.stabilizeX s.castSucc (G.X s).castSucc s`. Unlike fully blocked grid homology
-`GH~`, whose Poincaré series is multiplied by `W` under this stabilization, both the bigraded
-Poincaré series (`bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX`) and the Alexander-graded
-Euler characteristic (`gradedSimplyBlockedHomologyEulerChar_stabilizeX`) of `G-hat` over a field of
-characteristic two are unchanged by `G.stabilizeX s.castSucc (G.X s).castSucc s`. Only this
-south-west corner `X`-stabilization is treated here.
+For a knot grid (a proof $`hG` of {name}`TauCeti.GridDiagram.IsKnot` for $`G`), applying this
+equivalence to {name}`TauCeti.GridDiagram.IsKnot.toOddComponentGridDiagram` of $`hG` gives bigraded
+invariance of simply blocked grid homology $`\widehat{G}` under the south-west corner
+$`X`-stabilization
+$`\operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)`.
+Unlike fully blocked grid homology $`\widetilde{GH}`, whose Poincaré series is multiplied by $`W`
+under this stabilization, both the bigraded Poincaré series
+({forward (full := TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX)}`bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX`)
+and the Alexander-graded Euler characteristic
+({forward (full := TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_stabilizeX)}`gradedSimplyBlockedHomologyEulerChar_stabilizeX`)
+of $`\widehat{G}` over a field of characteristic two are unchanged by
+$`\operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)`. Only
+this south-west corner $`X`-stabilization is treated here.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.oneVariableSpecializationStabilizeXHomologyPieceEquiv`: the
-  `R`-linear equivalence on bidegree-`g` homology pieces of the one-variable specialization.
+* {forward}`TauCeti.OddComponentGridDiagram.oneVariableSpecializationStabilizeXHomologyPieceEquiv`:
+  the $`R`-linear equivalence on bidegree-$`g` homology pieces of the one-variable specialization.
 
 ## Main results
 
-* `oneVariableSpecializationStabilizeXHomologyMap_mem_bigradedHatHomologyPiece_iff`:
+* {forward (full := TauCeti.OddComponentGridDiagram.oneVariableSpecializationStabilizeXHomologyMap_mem_bigradedHatHomologyPiece_iff)}`oneVariableSpecializationStabilizeXHomologyMap_mem_bigradedHatHomologyPiece_iff`:
   the stabilization comparison preserves and reflects homology bidegrees.
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX`: over a field
-  of characteristic two, the south-west corner `X`-stabilization
-  `G.stabilizeX s.castSucc (G.X s).castSucc s` preserves the bigraded Poincaré series of `G-hat`.
-* `TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_stabilizeX`: over a field of
-  characteristic two, the south-west corner `X`-stabilization
-  `G.stabilizeX s.castSucc (G.X s).castSucc s` preserves the Alexander-graded Euler characteristic
-  of `G-hat`.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX`: over
+  a field of characteristic two, the south-west corner $`X`-stabilization
+  $`\operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)`
+  preserves the bigraded Poincaré series of $`\widehat{G}`.
+* {forward}`TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_stabilizeX`: over a
+  field of characteristic two, the south-west corner $`X`-stabilization
+  $`\operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)`
+  preserves the Alexander-graded Euler characteristic of $`\widehat{G}`.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.2.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.2.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2
   (arXiv:math/0610559).
 -/
 
@@ -78,8 +90,8 @@ local notation "S" => MvPolynomial {c : Fin (n + 1) // c ≠ j} R
 local notation "BaseA" => ModuleCat.restrictScalars (MvPolynomial.C : R →+* A)
 local notation "BaseS" => ModuleCat.restrictScalars (MvPolynomial.C : R →+* S)
 
-/-- As an `R`-linear equivalence, the stabilization comparison on the homology of the one-variable
-specialization is homogeneous of bidegree `(0, 0)`. -/
+/-- As an {lean}`R`-linear equivalence, the stabilization comparison on the homology of the
+one-variable specialization is homogeneous of bidegree $`(0, 0)`. -/
 theorem isHomogeneous_oneVariableSpecializationStabilizeXHomologyEquiv :
     LinearMap.IsHomogeneous
       (G.val.oneVariableSpecializationStabilizeXHomologyEquiv s i R).toLinearMap
@@ -146,7 +158,7 @@ noncomputable def oneVariableSpecializationStabilizeXHomologyPieceEquiv (g : ℤ
     (G.val.oneVariableSpecializationStabilizeXHomologyEquiv s i R)
     (G.isHomogeneous_oneVariableSpecializationStabilizeXHomologyEquiv s i R) g
 
-/-- On homogeneous classes, `oneVariableSpecializationStabilizeXHomologyPieceEquiv` is the
+/-- On homogeneous classes, {name}`oneVariableSpecializationStabilizeXHomologyPieceEquiv` is the
 total stabilization equivalence. -/
 @[simp]
 theorem coe_oneVariableSpecializationStabilizeXHomologyPieceEquiv_apply (g : ℤ × ℤ)
@@ -168,8 +180,8 @@ theorem coe_oneVariableSpecializationStabilizeXHomologyPieceEquiv_symm_apply (g 
     (G.val.oneVariableSpecializationStabilizeXHomologyEquiv s i R)
     (G.isHomogeneous_oneVariableSpecializationStabilizeXHomologyEquiv s i R) g y
 
-/-- The south-west corner `X`-stabilization `G.stabilizeX s` preserves the `R`-rank of every
-homogeneous piece of the homology of the one-variable specialization. -/
+/-- The south-west corner $`X`-stabilization {lean}`G.stabilizeX s` preserves the {lean}`R`-rank of
+every homogeneous piece of the homology of the one-variable specialization. -/
 theorem finrank_bigradedHatHomologyPiece_stabilizeX (g : ℤ × ℤ) :
     Module.finrank R ((G.stabilizeX s).bigradedHatHomologyPiece R j g) =
       Module.finrank R (G.bigradedHatHomologyPiece R i g) :=
@@ -188,10 +200,10 @@ local notation "j" => Fin.succAbove (Fin.castSucc s) i
 local notation "hG'" => Iff.mpr
   (GridDiagram.isKnot_stabilizeX G (Fin.castSucc s) (Fin.castSucc (GridDiagram.X G s)) s) hG
 
-/-- **South-west `X`-stabilization invariance of the Poincaré series of `G-hat`.** Over any field of
-characteristic two, the south-west corner `X`-stabilization
-`G.stabilizeX s.castSucc (G.X s).castSucc s` (blocking the transported old `O`-marking
-`s.castSucc.succAbove i`) preserves the bigraded Poincaré series of simply blocked knot-grid
+/-- *South-west {name}`X`-stabilization invariance of the Poincaré series of $`\widehat{G}`.* Over
+any field of characteristic two, the south-west corner {name}`X`-stabilization
+{lean}`G.stabilizeX s.castSucc (G.X s).castSucc s` (blocking the transported old {name}`O`-marking
+{lean}`s.castSucc.succAbove i`) preserves the bigraded Poincaré series of simply blocked knot-grid
 homology. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX :
     (hG').bigradedSimplyBlockedHomologyPoincareSeries R j =
@@ -203,11 +215,11 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX :
     coeff_bigradedSimplyBlockedHomologyPoincareSeries, hstab]
   exact hG.toOddComponentGridDiagram.finrank_bigradedHatHomologyPiece_stabilizeX s i R g
 
-/-- **South-west `X`-stabilization invariance of the Alexander-graded Euler characteristic of
-`G-hat`.** Over any field of characteristic two, the south-west corner `X`-stabilization
-`G.stabilizeX s.castSucc (G.X s).castSucc s` (blocking the transported old `O`-marking
-`s.castSucc.succAbove i`) preserves the Alexander-graded Euler characteristic of simply blocked
-knot-grid homology. -/
+/-- *South-west {name}`X`-stabilization invariance of the Alexander-graded Euler characteristic of
+$`\widehat{G}`.* Over any field of characteristic two, the south-west corner {name}`X`-stabilization
+{lean}`G.stabilizeX s.castSucc (G.X s).castSucc s` (blocking the transported old {name}`O`-marking
+{lean}`s.castSucc.succAbove i`) preserves the Alexander-graded Euler characteristic of simply
+blocked knot-grid homology. -/
 theorem gradedSimplyBlockedHomologyEulerChar_stabilizeX :
     (hG').gradedSimplyBlockedHomologyEulerChar R j =
       hG.gradedSimplyBlockedHomologyEulerChar R i := by

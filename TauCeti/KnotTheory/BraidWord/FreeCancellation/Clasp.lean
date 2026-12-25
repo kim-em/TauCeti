@@ -10,6 +10,9 @@ import TauCeti.KnotTheory.BraidWord.DoubleCrossing.ExternalArcs
 import TauCeti.KnotTheory.BraidWord.CrossinglessComponents
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Circle.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free cancellation as an algebraic clasp
@@ -17,34 +20,39 @@ import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Circle.Orientation
 An adjacent inverse pair prepended to a braid word cuts the two affected strands at the closure
 and inserts a Reidemeister-II clasp:
 
-* When both positions already meet crossings, this is the two-arc clasp `PDCode.insertClasp` on
-  their closing arcs, up to relabeling and crossing rotation
-  (`reidemeisterEquiv_closure_cons_cons_freeCancel_insertClasp`). Together with the closing-arc
-  face condition from `BraidWord.ClosingArcs`, this gives a Reidemeister-II move.
-* When both positions are crossing-free, it is the two-circle clasp `adjoinTwoCircleClasp`.
+* When both positions already meet crossings, this is the two-arc clasp
+  {name (full := TauCeti.PDCode.insertClasp)}`PDCode.insertClasp` on their closing arcs, up to
+  relabeling and crossing rotation
+  ({forward (full := TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel_insertClasp)}`reidemeisterEquiv_closure_cons_cons_freeCancel_insertClasp`).
+  Together with the closing-arc face condition from
+  {module}`TauCeti.KnotTheory.BraidWord.ClosingArcs`, this gives a Reidemeister-II move.
+* When both positions are crossing-free, it is the two-circle clasp
+  {name (full := TauCeti.OrientedPDCode.adjoinTwoCircleClasp)}`adjoinTwoCircleClasp`.
 * When only the lower position meets crossings, it is the circle-and-arc clasp
-  `insertCircleClasp`.
+  {name (full := TauCeti.OrientedPDCode.insertCircleClasp)}`insertCircleClasp`.
 * When only the higher position meets crossings, the isolated circle on the lower position runs
   against the arc it is pushed across: after reversing that circle
-  (`TauCeti.OrientedPDCode.reidemeisterEquiv_adjoinCircle_not`) it is again `insertCircleClasp`,
-  with the second new crossing read from its opposite slot.
+  ({name}`TauCeti.OrientedPDCode.reidemeisterEquiv_adjoinCircle_not`) it is again
+  {name (full := TauCeti.OrientedPDCode.insertCircleClasp)}`insertCircleClasp`, with the second new
+  crossing read from its opposite slot.
 
 Combining all four cases yields unrestricted free-cancellation invariance for a prepended inverse
-pair (`reidemeisterEquiv_closure_cons_cons_freeCancel`).
+pair
+({forward (full := TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel)}`reidemeisterEquiv_closure_cons_cons_freeCancel`).
 
 ## Main results
 
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel_insertClasp`: identify a
-  prepended inverse pair with the algebraic clasp on the two existing closing arcs, using only
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel_insertClasp`: identify
+  a prepended inverse pair with the algebraic clasp on the two existing closing arcs, using only
   relabeling and crossing rotation (no common-face or planarity hypothesis).
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel`: prepending an inverse pair
-  preserves the oriented braid closure up to Reidemeister moves, with no assumption on whether
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_cons_cons_freeCancel`: prepending an inverse
+  pair preserves the oriented braid closure up to Reidemeister moves, with no assumption on whether
   either affected position already meets crossings.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Chapter 2.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1.
 -/
 
 public section
@@ -98,8 +106,9 @@ private def claspCross (N : ℕ) : Fin (N + 2) ≃ Fin (N + 2) :=
     (claspCross N).symm 1 = Fin.last (N + 1) :=
   (claspCross N).symm_apply_eq.mpr (claspCross_second N).symm
 
-/-- Half-edge relabeling moving the two trailing clasp crossings to positions `0` and `1` while
-applying slot permutations `f₀` and `f₁` to those two crossings and leaving old crossings fixed. -/
+/-- Half-edge relabeling moving the two trailing clasp crossings to positions $`0` and $`1` while
+applying slot permutations {lean}`f₀` and {lean}`f₁` to those two crossings and leaving old
+crossings fixed. -/
 private def claspHalfWith (N : ℕ) (f₀ f₁ : Fin 4 ≃ Fin 4) :
     Fin (4 * (N + 2)) ≃ Fin (4 * (N + 2)) :=
   (crossingSlotEquiv (N + 2)).symm.trans
@@ -629,8 +638,8 @@ end TwoCircles
 
 section CircleArc
 
-/-- Shared old-crossing arc comparison for `insertCircleClasp`, covering both the higher-circle
-and lower-circle readings. -/
+/-- Shared old-crossing arc comparison for {name}`insertCircleClasp`, covering both the
+higher-circle and lower-circle readings. -/
 private theorem readInsertCircleClasp_edgePair_old {v : BraidWord n} {i : Fin (n - 1)} {ε : ℤˣ}
     {pArc pCircle : Fin n} (hpArc : v.crossingsAt pArc ≠ []) (hpCircle : v.crossingsAt pCircle = [])
     (hpArc_mem : pArc = strand i ∨ pArc = strandSucc i)

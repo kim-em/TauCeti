@@ -11,75 +11,77 @@ public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Decomposition
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composite domains cut at the turn point
 
-Let `b = finRotate n a` be the grid line replaced in a column commutation, and `s` the turn row.
-A pentagon turning on its terminal side ends on `b`, and one turning on its initial side starts
-on `b`. Consider two oriented rectangles, the first ending on `b` and the second starting on it,
-both spanning the turn row. Their union is cut at the turn point by the line `β` on one side
-and by the curve `γ` on the other, and it decomposes in two ways in the chain-map equation of the
-commutation map: as a rectangle of the original diagram followed by an initial-side pentagon, or
-as a terminal-side pentagon followed by a rectangle of the commuted diagram. The same holds in the
-other order, for a first rectangle starting on `b` and a second one ending on `b`: a rectangle
-followed by a terminal-side pentagon, or an initial-side pentagon followed by a rectangle of the
-commuted diagram.
+Let $`b = \operatorname{finRotate}(n, a)` be the grid line replaced in a column commutation, and
+$`s` the turn row. A pentagon turning on its terminal side ends on $`b`, and one turning on its
+initial side starts on $`b`. Consider two oriented rectangles, the first ending on $`b` and the
+second starting on it, both spanning the turn row. Their union is cut at the turn point by the line
+$`\beta` on one side and by the curve $`\gamma` on the other, and it decomposes in two ways in the
+chain-map equation of the commutation map: as a rectangle of the original diagram followed by an
+initial-side pentagon, or as a terminal-side pentagon followed by a rectangle of the commuted
+diagram. The same holds in the other order, for a first rectangle starting on $`b` and a second one
+ending on $`b`: a rectangle followed by a terminal-side pentagon, or an initial-side pentagon
+followed by a rectangle of the commuted diagram.
 
 No recut is involved: the two decompositions have the same underlying rectangles, and only the
-reading of the turn point changes. In the first order the two rectangles share their bottom row,
-and the readings differ only in column `a`: one covers the rows of the first rectangle and the
-rows of the second above the turn row, the other the rows of the second rectangle and the rows of
-the first above the turn row, and both make up the same multiset of rows. In the second order the
-two rectangles share their top row, and the readings differ only in column `b`, where the rows
-below the turn row play the same part. So the two composite domains cover the same squares with
-the same multiplicities, once the rectangle of the commuted diagram is read with its two commuted
-columns exchanged
-(`GridPentagonBetween.coveredSquares_val_add_val_turnCut` and
-`GridInitialPentagonBetween.coveredSquares_val_add_val_turnCut`). Hence a counted decomposition
-read the other way is counted and has the same monomial weight over any commutative semiring.
-Thus in each order the two readings have equal total weight; when addition is cancellative, these
-matched totals can be removed from the two sides of the chain-map equation (`GridDiagram.
-sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_iff_sdiff_turnCuts`).
+reading of the turn point changes. In the first order the two rectangles share their bottom row, and
+the readings differ only in column $`a`: one covers the rows of the first rectangle and the rows of
+the second above the turn row, the other the rows of the second rectangle and the rows of the first
+above the turn row, and both make up the same multiset of rows. In the second order the two
+rectangles share their top row, and the readings differ only in column $`b`, where the rows below
+the turn row play the same part. So the two composite domains cover the same squares with the same
+multiplicities, once the rectangle of the commuted diagram is read with its two commuted columns
+exchanged
+({forward (full := TauCeti.GridPentagonBetween.coveredSquares_val_add_val_turnCut)}`GridPentagonBetween.coveredSquares_val_add_val_turnCut`
+and
+{forward (full := TauCeti.GridInitialPentagonBetween.coveredSquares_val_add_val_turnCut)}`GridInitialPentagonBetween.coveredSquares_val_add_val_turnCut`).
+Hence a counted decomposition read the other way is counted and has the same monomial weight over
+any commutative semiring. Thus in each order the two readings have equal total weight; when addition
+is cancellative, these matched totals can be removed from the two sides of the chain-map equation
+({forward (full := TauCeti.GridDiagram.sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_iff_sdiff_turnCuts)}`GridDiagram.sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_iff_sdiff_turnCuts`).
 
 ## Main definitions
 
-* `TauCeti.GridRectangleInitialPentagonDecomposition.toPentagonRectangle` and
-  `TauCeti.GridPentagonRectangleDecomposition.toRectangleInitialPentagon`: the two mutually
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.toPentagonRectangle` and
+  {forward}`TauCeti.GridPentagonRectangleDecomposition.toRectangleInitialPentagon`: the two mutually
   inverse readings in the first order.
-* `TauCeti.GridRectanglePentagonDecomposition.toInitialPentagonRectangle` and
-  `TauCeti.GridInitialPentagonRectangleDecomposition.toRectanglePentagon`: the two mutually
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.toInitialPentagonRectangle` and
+  {forward}`TauCeti.GridInitialPentagonRectangleDecomposition.toRectanglePentagon`: the two mutually
   inverse readings in the second order.
-* `TauCeti.GridDiagram.rectangleInitialPentagonTurnCuts`,
-  `TauCeti.GridDiagram.pentagonRectangleTurnCuts`, `TauCeti.GridDiagram.rectanglePentagonTurnCuts`
-  and `TauCeti.GridDiagram.initialPentagonRectangleTurnCuts`: the counted decompositions of each
-  kind that admit the other reading.
+* {forward}`TauCeti.GridDiagram.rectangleInitialPentagonTurnCuts`,
+  {forward}`TauCeti.GridDiagram.pentagonRectangleTurnCuts`,
+  {forward}`TauCeti.GridDiagram.rectanglePentagonTurnCuts` and
+  {forward}`TauCeti.GridDiagram.initialPentagonRectangleTurnCuts`: the counted decompositions of
+  each kind that admit the other reading.
 
 ## Main results
 
-* `TauCeti.GridDiagram.
-  pentagonRectangleWeight_eq_rectangleInitialPentagonWeight_of_val_add_val_eq` and
-  `TauCeti.GridDiagram.
-  initialPentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq`:
+* {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_eq_rectangleInitialPentagonWeight_of_val_add_val_eq`
+  and
+  {forward}`TauCeti.GridDiagram.initialPentagonRectangleWeight_eq_rectanglePentagonWeight_of_val_add_val_eq`:
   composite domains of the two kinds of pentagon covering the same squares have the same weight.
-* `TauCeti.GridDiagram.toPentagonRectangle_mem_pentagonRectangleDecompositions` and its three
-  siblings, and `TauCeti.GridDiagram.pentagonRectangleWeight_toPentagonRectangle` and its three
-  siblings: a counted decomposition read the other way is counted, with the same weight.
-* `TauCeti.GridDiagram.
-  sum_rectangleInitialPentagonWeight_turnCuts_eq_sum_pentagonRectangleWeight` and
-  `TauCeti.GridDiagram.
-  sum_rectanglePentagonWeight_turnCuts_eq_sum_initialPentagonRectangleWeight`:
+* {forward}`TauCeti.GridDiagram.toPentagonRectangle_mem_pentagonRectangleDecompositions` and its
+  three siblings, and {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_toPentagonRectangle` and
+  its three siblings: a counted decomposition read the other way is counted, with the same weight.
+* {forward}`TauCeti.GridDiagram.sum_rectangleInitialPentagonWeight_turnCuts_eq_sum_pentagonRectangleWeight`
+  and
+  {forward}`TauCeti.GridDiagram.sum_rectanglePentagonWeight_turnCuts_eq_sum_initialPentagonRectangleWeight`:
   the two readings identify the total weights of the families.
-* `TauCeti.GridDiagram.
-  sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_iff_sdiff_turnCuts`:
+* {forward}`TauCeti.GridDiagram.sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_iff_sdiff_turnCuts`:
   all four families can be removed from the chain-map equation.
 
 ## References
 
 These are the domains of the chain-map equation with a corner at the turn point, which
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
-(arXiv:math/0610559), decompose by cutting along `β` or along `γ`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
+(arXiv:math/0610559), decompose by cutting along $`\beta` or along $`\gamma`.
 -/
 
 public section
@@ -570,7 +572,7 @@ noncomputable def rectangleInitialPentagonTurnCuts :
   exact (G.rectangleInitialPentagonDecompositions C x z).filter fun D =>
     D.first.right = b ∧ C.turnRow ∈ Grid.cIco D.first.bottom D.first.top
 
-/-- Membership in `GridDiagram.rectangleInitialPentagonTurnCuts`. -/
+/-- Membership in {name}`GridDiagram.rectangleInitialPentagonTurnCuts`. -/
 @[simp]
 theorem mem_rectangleInitialPentagonTurnCuts
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x z) :
@@ -589,7 +591,7 @@ noncomputable def pentagonRectangleTurnCuts :
   exact (G.pentagonRectangleDecompositions C x z).filter fun E =>
     E.rectangle.left = b ∧ C.turnRow ∈ Grid.cIco E.rectangle.bottom E.rectangle.top
 
-/-- Membership in `GridDiagram.pentagonRectangleTurnCuts`. -/
+/-- Membership in {name}`GridDiagram.pentagonRectangleTurnCuts`. -/
 @[simp]
 theorem mem_pentagonRectangleTurnCuts
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z) :
@@ -608,7 +610,7 @@ noncomputable def rectanglePentagonTurnCuts :
   exact (G.rectanglePentagonDecompositions C x z).filter fun D =>
     D.rectangle.left = b ∧ C.turnRow ∈ Grid.cIco D.rectangle.bottom D.rectangle.top
 
-/-- Membership in `GridDiagram.rectanglePentagonTurnCuts`. -/
+/-- Membership in {name}`GridDiagram.rectanglePentagonTurnCuts`. -/
 @[simp]
 theorem mem_rectanglePentagonTurnCuts
     (D : GridRectanglePentagonDecomposition C.column C.turnRow x z) :
@@ -627,7 +629,7 @@ noncomputable def initialPentagonRectangleTurnCuts :
   exact (G.initialPentagonRectangleDecompositions C x z).filter fun E =>
     E.second.right = b ∧ C.turnRow ∈ Grid.cIco E.second.bottom E.second.top
 
-/-- Membership in `GridDiagram.initialPentagonRectangleTurnCuts`. -/
+/-- Membership in {name}`GridDiagram.initialPentagonRectangleTurnCuts`. -/
 @[simp]
 theorem mem_initialPentagonRectangleTurnCuts
     (E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z) :

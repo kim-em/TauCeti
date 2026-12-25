@@ -10,12 +10,14 @@ public import TauCeti.Combinatorics.Young.Rect.Basic
 public import TauCeti.Combinatorics.Young.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Difference-alphabet Schur decorations
 
-The Chern relation `E(A,t) E(B,t) = E(S,t)` identifies the complete-symmetric
-series `H(A,t) / H(S,t)` with the polynomial `E(B,-t)`. Consequently the
-Jacobi–Trudi determinant for `s_μ(A-S)` is a determinant of signed complementary
+The Chern relation $`E(A,t) E(B,t) = E(S,t)` identifies the complete-symmetric
+series $`H(A,t) / H(S,t)` with the polynomial $`E(B,-t)`. Consequently the
+Jacobi–Trudi determinant for $`s_{\mu}(A-S)` is a determinant of signed complementary
 Chern classes. These are the difference-alphabet decorations occurring in
 complementary Schur duality for equivariant circles. The determinant calculations
 here do not assert the trace pairing identity.
@@ -26,7 +28,7 @@ Integer indices retain the vanishing of negative complete coefficients.
 
 The difference-alphabet convention follows H. Wu, *Equivariant colored sl(N)-homology
 for links*, arXiv:1002.2662v2, Theorem 2.10 and Remark 2.11. The determinantal
-convention is Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter I,
+convention is Macdonald, _Symmetric Functions and Hall Polynomials_, Chapter I,
 (3.4) and (3.5).
 -/
 
@@ -40,14 +42,14 @@ open MvPolynomial
 
 variable (R : Type*) [CommRing R] (N a : ℕ)
 
-/-- Every complete coefficient of `A-S` is a signed complementary Chern class. -/
+/-- Every complete coefficient of $`A-S` is a signed complementary Chern class. -/
 theorem chernDifferenceCoeff_eq (ha : a ≤ N) (r : ℤ) :
     chernDifferenceCoeff (c (R := R) (N := N) (a := a)) e r =
       (-1 : CircleAlgebra R N a) ^ r.toNat * elementaryCoefficient b r :=
   chernDifferenceCoeff_eq_of_mul _ _ _ (chernPolynomial_c_mul_chernPolynomial_b ha) r
 
-/-- The Schur decoration `s_μ(A-S)`, using the complete-symmetric Jacobi–Trudi
-matrix with `a` rows, for a diagram in the `a × (N-a)` rectangle. -/
+/-- The Schur decoration $`s_{\mu}(A-S)`, using the complete-symmetric Jacobi–Trudi
+matrix with {lean}`a` rows, for a diagram in the $`a \times (N-a)` rectangle. -/
 def differenceSchur (μ : Set.Iic (YoungDiagram.rect a (N - a))) : CircleAlgebra R N a :=
   Matrix.det (Matrix.of fun i j : Fin a ↦
     chernDifferenceCoeff (c (R := R) (N := N) (a := a)) e

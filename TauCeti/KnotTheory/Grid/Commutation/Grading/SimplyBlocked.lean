@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.SimplyBlocked
 public import TauCeti.KnotTheory.Grid.Commutation.Grading.Map
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
 
+set_option doc.verso true
+
 /-!
 # The bigrading of the simply blocked commutation map
 
@@ -20,8 +22,8 @@ interpretation as simply blocked knot homology requires a knot.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

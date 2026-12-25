@@ -11,39 +11,51 @@ import Mathlib.Algebra.Field.ZMod
 import TauCeti.KnotTheory.Grid.Grading.Unblocked.BaseChange
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation of homogeneous unblocked cycle pieces in characteristic two
 
-For a grid diagram with an odd number of link components (`OddComponentGridDiagram`) and any
-commutative ring `R` of characteristic two (without a Noetherian hypothesis), every homogeneous
-cycle piece of the unblocked grid complex `GC⁻`—whether in a fixed `(O-Maslov, Alexander)`
-bidegree or in a fixed Alexander degree—is finitely generated over `R`.
+For a grid diagram with an odd number of link components
+({forward_lean (ns := TauCeti.OddComponentGridDiagram)}`OddComponentGridDiagram`) and any
+commutative ring $`R` of characteristic two (without a Noetherian hypothesis), every homogeneous
+cycle piece of the unblocked grid complex $`GC^-`—whether in a fixed
+$`(\text{O-Maslov}, \text{Alexander})` bidegree or in a fixed Alexander degree—is finitely generated
+over $`R`.
 
-Because `ZMod 2` is a field, whenever only finitely many monomial basis elements have degrees in a
-set `S`, the supported submodule `GridChainMinus.monomialDegreeSupported (ZMod 2) deg S` is
-finite-dimensional over `ZMod 2`. Restricting `unblockedDifferential (ZMod 2)` to this supported
-submodule defines a `ZMod 2`-linear map whose kernel stays finitely generated after base change
-along `ZMod 2 →+* R` (`LinearMap.finite_ker_baseChange`). Comparing that base-changed differential
-with the restriction of `unblockedDifferential R` to `GridChainMinus.monomialDegreeSupported R deg
-S` via `GridChainMinus.baseChangeSupportedEquiv` and `GridChainMinus.baseChangeChainEquiv` yields
-finite generation of the cycle pieces over `R`.
+Because {lean}`ZMod 2` is a field, whenever only finitely many monomial basis elements have degrees
+in a set $`S`, the supported submodule
+{name (full := TauCeti.GridChainMinus.monomialDegreeSupported)}`GridChainMinus.monomialDegreeSupported`
+of {lean}`ZMod 2`, $`\operatorname{deg}` and $`S` is finite-dimensional over {lean}`ZMod 2`.
+Restricting $`\operatorname{unblockedDifferential}(\operatorname{ZMod}(2))` to this supported
+submodule defines a {lean}`ZMod 2`-linear map whose kernel stays finitely generated after base
+change along the ring homomorphism from {lean}`ZMod 2` to $`R`
+({name}`LinearMap.finite_ker_baseChange`). Comparing that base-changed differential with the
+restriction of $`\operatorname{unblockedDifferential}(R)` to
+{name (full := TauCeti.GridChainMinus.monomialDegreeSupported)}`GridChainMinus.monomialDegreeSupported`
+of $`R`, $`\operatorname{deg}` and $`S` via
+{name (full := TauCeti.GridChainMinus.baseChangeSupportedEquiv)}`GridChainMinus.baseChangeSupportedEquiv`
+and
+{name (full := TauCeti.GridChainMinus.baseChangeChainEquiv)}`GridChainMinus.baseChangeChainEquiv`
+yields finite generation of the cycle pieces over $`R`.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.finite_ker_unblockedDifferential_bigradedChainMinusPiece`:
-  over any commutative ring of characteristic two, the kernel of `∂⁻` restricted to a
+* {forward}`TauCeti.OddComponentGridDiagram.finite_ker_unblockedDifferential_bigradedChainMinusPiece`:
+  over any commutative ring of characteristic two, the kernel of $`\partial^-` restricted to a
   Maslov--Alexander chain piece is finitely generated over the ground ring.
-* `TauCeti.OddComponentGridDiagram.finite_ker_unblockedDifferential_alexanderChainMinusPiece`:
-  over any commutative ring of characteristic two, the kernel of `∂⁻` restricted to an Alexander
-  chain piece is finitely generated over the ground ring.
+* {forward}`TauCeti.OddComponentGridDiagram.finite_ker_unblockedDifferential_alexanderChainMinusPiece`:
+  over any commutative ring of characteristic two, the kernel of $`\partial^-` restricted to an
+  Alexander chain piece is finitely generated over the ground ring.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4; the chain bigrading and
-Alexander pieces are in `TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`, while
-`TauCeti.KnotTheory.Grid.Homology.Finite` proves `MvPolynomial`-finite generation of unblocked
-homology over Noetherian coefficients.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4; the chain bigrading and
+Alexander pieces are in {module}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`, while
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.Finite` proves {name}`MvPolynomial`-finite
+generation of unblocked homology over Noetherian coefficients.
 -/
 
 public section

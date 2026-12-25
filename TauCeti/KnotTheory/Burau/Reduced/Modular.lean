@@ -14,26 +14,30 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjJ.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ModularGroup
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 import TauCeti.NumberTheory.Modular.Amalgam
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three-strand braid lifts of integral slopes
 
-The two positive crossings of `B₃` act on the integral plane by the upper shear `T` and
-`S T S⁻¹`, the **inverse** of the lower shear with parameter one. The half twist `Δ` maps to
-`S⁻¹`, so right multiplication by it moves column zero to column one without changing sign.
-The full twist `Δ²` is central but maps to `-1`, not `1`.
+The two positive crossings of $`B_3` act on the integral plane by the upper shear $`T` and
+$`S T S^{-1}`, the *inverse* of the lower shear with parameter one. The half twist $`\Delta` maps to
+$`S^{-1}`, so right multiplication by it moves column zero to column one without changing sign.
+The full twist $`\Delta^2` is central but maps to $`-1`, not $`1`.
 
-* `TauCeti.BraidGroup.ker_modularHom` identifies the kernel as the powers of `Δ⁴`.
-  The presentation `TauCeti.ModularGroup.sl2zPresentationEquiv` gives an inverse modulo `Δ⁴`.
-* `TauCeti.BraidGroup.modularHom_col_eq_iff` describes the ambiguity in lifting a primitive
-  column: a power of its elementary crossing and a power of `Δ⁴`.
-* `TauCeti.BraidGroup.smul_eq_of_modularHom_col_eq_iff` tests independence of both completion
-  and lift for a point in a braid action. The kernel need not fix the whole space.
+* {forward}`TauCeti.BraidGroup.ker_modularHom` identifies the kernel as the powers of $`\Delta^4`.
+  The presentation {name}`TauCeti.ModularGroup.sl2zPresentationEquiv` gives an inverse modulo
+  $`\Delta^4`.
+* {forward}`TauCeti.BraidGroup.modularHom_col_eq_iff` describes the ambiguity in lifting a primitive
+  column: a power of its elementary crossing and a power of $`\Delta^4`.
+* {forward}`TauCeti.BraidGroup.smul_eq_of_modularHom_col_eq_iff` tests independence of both
+  completion and lift for a point in a braid action. The kernel need not fix the whole space.
 
 This separates the group calculation for DAHA slope operators from the question of which
 polynomials the automorphisms fix. For the two column conventions see I. Cherednik,
-*Jones polynomials of torus knots via DAHA*, §2.1, and E. Gorsky and A. Negut,
-*Refined knot invariants and Hilbert schemes*, §2.4.
+_Jones polynomials of torus knots via DAHA_, §2.1, and E. Gorsky and A. Negut,
+_Refined knot invariants and Hilbert schemes_, §2.4.
 -/
 
 public section
@@ -47,9 +51,9 @@ namespace TauCeti.BraidGroup
 local notation "σ₀" => sigma (n := 3) 0
 local notation "σ₁" => sigma (n := 3) 1
 
-/-- The modular representation of the three-strand braid group. Conjugating the reduced
-Burau representation `TauCeti.KnotTheory.reducedBurauCol` at `-1` by `diag(-1, 1)` makes
-both crossings act by positive twists about the coordinate vectors. -/
+/-- The modular representation of the three-strand braid group. Conjugating the reduced Burau
+representation {name}`TauCeti.KnotTheory.reducedBurauCol` at $`-1` by $`\operatorname{diag}(-1, 1)`
+makes both crossings act by positive twists about the coordinate vectors. -/
 def modularHom : BraidGroup 3 →* SL(2, ℤ) :=
   conjJMulAut.toMonoidHom.comp <| toGLKerEquiv.symm.toMonoidHom.comp <|
     (reducedBurauCol 3 (-1 : ℤˣ)).codRestrict _ fun b => by
@@ -169,7 +173,7 @@ theorem modularHom_col_eq_iff_exists_zpow (b c : BraidGroup 3) (j : Fin 2) :
   rw [mul_assoc, (h.zpow_right n).eq, ← mul_assoc]
   simp only [map_mul, mul_left_inj]
 
-/-- **Stabilizer of a lifted slope.** Two braids give the same oriented column precisely when
+/-- *Stabilizer of a lifted slope.* Two braids give the same oriented column precisely when
 one differs from the other by right multiplication by a power of the corresponding crossing
 and an even power of the full twist. -/
 theorem modularHom_col_eq_iff (b c : BraidGroup 3) (j : Fin 2) :

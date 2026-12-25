@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.Square.Coefficient
 public import TauCeti.KnotTheory.Grid.Differential.Square.Decomposition
 public import TauCeti.KnotTheory.Grid.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting two-rectangle decompositions
@@ -17,51 +20,55 @@ states of products of rectangle counts. This file identifies that expression wit
 single finite set: the set of pairs of composable fully blocked empty rectangles with prescribed
 source and target.
 
-This is the algebraic handoff needed by the juxtaposition proof of `∂² = 0`. Its geometric part can
-now act directly on `GridDiagram.fullyBlockedDecompositions G x z`: a fixed-point-free involution
-of this finite set proves that its cardinality is even, and hence that the corresponding
-coefficient of the differential square vanishes.
+This is the algebraic handoff needed by the juxtaposition proof of $`\partial^2 = 0`. Its geometric
+part can now act directly on
+{forward_lean (ns := TauCeti.GridDiagram)}`GridDiagram.fullyBlockedDecompositions G x z`: a
+fixed-point-free involution of this finite set proves that its cardinality is even, and hence that
+the corresponding coefficient of the differential square vanishes.
 
 The same shared decomposition construction also reindexes the matrix entries of the unblocked
-differential square as weighted sums over pairs of empty, `X`-avoiding rectangles. This is the
+differential square as weighted sums over pairs of empty, $`X`-avoiding rectangles. This is the
 counting form used by the disjoint and one-common-side cases.
 
-*Which region carries a marking.* Every fully blocked statement below is relative to the ambient
-`GridDiagram.fullyBlockedRectangles`, and none of them unfolds the marking condition: they relate
-two objects assembled from that one finite set. The marking region is fixed upstream by
-`GridRectangle.AvoidsMarkings`, which asks that no square a rectangle covers carry an `O` or an
-`X` marking.
+_Which region carries a marking._ Every fully blocked statement below is relative to the ambient
+{name (full := TauCeti.GridDiagram.fullyBlockedRectangles)}`GridDiagram.fullyBlockedRectangles`, and
+none of them unfolds the marking condition: they relate two objects assembled from that one finite
+set. The marking region is fixed upstream by
+{name (full := TauCeti.GridRectangle.AvoidsMarkings)}`GridRectangle.AvoidsMarkings`, which asks that
+no square a rectangle covers carry an $`O` or an $`X` marking.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedDecompositions`: composable pairs of fully blocked empty
+* {forward}`TauCeti.GridDiagram.fullyBlockedDecompositions`: composable pairs of fully blocked empty
   rectangles with fixed endpoints.
-* `TauCeti.GridDiagram.fullyBlockedDecompositionCount`: the cardinality of this set modulo two.
-* `TauCeti.GridDiagram.unblockedDecompositions`: composable pairs of rectangles counted by the
-  unblocked differential.
-* `TauCeti.GridDiagram.unblockedDecompositionWeight`: the product of their two monomial weights.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDecompositionCount`: the cardinality of this set modulo
+  two.
+* {forward}`TauCeti.GridDiagram.unblockedDecompositions`: composable pairs of rectangles counted by
+  the unblocked differential.
+* {forward}`TauCeti.GridDiagram.unblockedDecompositionWeight`: the product of their two monomial
+  weights.
 
 ## Main results
 
-* `TauCeti.GridDiagram.mem_fullyBlockedDecompositions`: membership means that both rectangles in
-  the decomposition are fully blocked.
-* `TauCeti.GridDiagram.card_fullyBlockedDecompositions`: the cardinality is the sum, over
+* {forward}`TauCeti.GridDiagram.mem_fullyBlockedDecompositions`: membership means that both
+  rectangles in the decomposition are fully blocked.
+* {forward}`TauCeti.GridDiagram.card_fullyBlockedDecompositions`: the cardinality is the sum, over
   intermediate states, of the product of the two rectangle-set cardinalities.
-* `TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_sum`: the parity count is the coefficient
-  sum appearing in the square of the differential.
-* `TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_zero_iff_even`: its vanishing is exactly
-  evenness of the finite decomposition set.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero_iff_decompositionCount`: the
-  differential squares to zero exactly when every decomposition count vanishes.
-* `TauCeti.GridDiagram.sum_unblockedDecompositions`: a sum over the unblocked decompositions is
-  the iterated sum over intermediate states and counted rectangles.
-* `TauCeti.GridDiagram.sum_unblockedCoefficient_mul_unblockedCoefficient`: an unblocked two-step
-  matrix entry is the weighted sum over the corresponding decompositions.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_sum`: the parity count is the
+  coefficient sum appearing in the square of the differential.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDecompositionCount_eq_zero_iff_even`: its vanishing is
+  exactly evenness of the finite decomposition set.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_comp_self_eq_zero_iff_decompositionCount`:
+  the differential squares to zero exactly when every decomposition count vanishes.
+* {forward}`TauCeti.GridDiagram.sum_unblockedDecompositions`: a sum over the unblocked
+  decompositions is the iterated sum over intermediate states and counted rectangles.
+* {forward}`TauCeti.GridDiagram.sum_unblockedCoefficient_mul_unblockedCoefficient`: an unblocked
+  two-step matrix entry is the weighted sum over the corresponding decompositions.
 
 ## References
 
 This is the counting step of the proof that the grid differential squares to zero. The pairing of
-juxtaposed empty rectangles follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+juxtaposed empty rectangles follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 
@@ -73,11 +80,12 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (x z : GridState n)
 
-/-- The finite set of decompositions from `x` to `z` in which both constituent rectangles are
-fully blocked and empty for the grid diagram `G`.
+/-- The finite set of decompositions from {lean}`x` to {lean}`z` in which both constituent
+rectangles are fully blocked and empty for the grid diagram {lean}`G`.
 
-The intermediate state is retained as part of `GridRectangleDecomposition`; it is determined by
-the first rectangle, but is the index over which the differential-square coefficient is summed. -/
+The intermediate state is retained as part of {name}`GridRectangleDecomposition`; it is determined
+by the first rectangle, but is the index over which the differential-square coefficient is summed.
+-/
 noncomputable def fullyBlockedDecompositions :
     Finset (GridRectangleDecomposition x z) :=
   GridTwoStepDecomposition.decompositionsOf G.fullyBlockedRectangles G.fullyBlockedRectangles x z
@@ -94,8 +102,8 @@ theorem mem_fullyBlockedDecompositions (D : GridRectangleDecomposition x z) :
 
 /-! ### The unblocked differential -/
 
-/-- The two-step rectangle decompositions from `x` to `z` both of whose rectangles the unblocked
-differential counts: both are empty and cover no `X`-marking. -/
+/-- The two-step rectangle decompositions from {lean}`x` to {lean}`z` both of whose rectangles the
+unblocked differential counts: both are empty and cover no {name}`X`-marking. -/
 noncomputable def unblockedDecompositions : Finset (GridRectangleDecomposition x z) :=
   GridTwoStepDecomposition.decompositionsOf G.unblockedRectangles G.unblockedRectangles x z
 
@@ -122,7 +130,7 @@ section
 variable (R : Type*) [CommSemiring R]
 
 /-- The weight of a two-step rectangle decomposition in the square of the unblocked differential:
-the product of the weights `V^{O(r)}` of its two rectangles. -/
+the product of the weights $`V^{O(r)}` of its two rectangles. -/
 noncomputable def unblockedDecompositionWeight {x z : GridState n}
     (D : GridRectangleDecomposition x z) :
     MvPolynomial (Fin n) R :=
@@ -194,19 +202,20 @@ theorem card_fullyBlockedDecompositions :
   exact GridTwoStepDecomposition.card_decompositionsOf G.fullyBlockedRectangles
     G.fullyBlockedRectangles x z
 
-/-- There are no fully blocked decompositions from `x` to a state outside the two-step
-column-swap support of `x`. -/
+/-- There are no fully blocked decompositions from {lean}`x` to a state outside the two-step
+column-swap support of {lean}`x`. -/
 theorem fullyBlockedDecompositions_eq_empty_of_notMem_twoStep
     (hz : z ∉ x.twoStepColumnSwapNeighbors) : G.fullyBlockedDecompositions x z = ∅ :=
   Finset.eq_empty_iff_forall_notMem.mpr fun D _ =>
     hz D.target_mem_twoStepColumnSwapNeighbors
 
-/-- The number modulo two of fully blocked two-rectangle decompositions from `x` to `z`. -/
+/-- The number modulo two of fully blocked two-rectangle decompositions from {lean}`x` to {lean}`z`.
+-/
 noncomputable def fullyBlockedDecompositionCount : ZMod 2 :=
   (G.fullyBlockedDecompositions x z).card
 
 /-- The fully blocked decomposition count is the cardinality of
-`fullyBlockedDecompositions`, coerced to `ZMod 2`. -/
+{name}`fullyBlockedDecompositions`, coerced to {lean}`ZMod 2`. -/
 theorem fullyBlockedDecompositionCount_def :
     G.fullyBlockedDecompositionCount x z =
       ((G.fullyBlockedDecompositions x z).card : ZMod 2) :=
@@ -236,8 +245,8 @@ theorem fullyBlockedDecompositionCount_eq_sum :
   rw [fullyBlockedDecompositionCount_def, G.card_fullyBlockedDecompositions x z]
   simp only [Nat.cast_sum, Nat.cast_mul, fullyBlockedRectangleCount_def]
 
-/-- The coefficient of `z` in the square of the differential applied to the generator `x` is the
-parity of the fully blocked decompositions from `x` to `z`. -/
+/-- The coefficient of {lean}`z` in the square of the differential applied to the generator
+{lean}`x` is the parity of the fully blocked decompositions from {lean}`x` to {lean}`z`. -/
 theorem fullyBlockedDifferential_sq_single_apply_eq_decompositionCount :
     G.fullyBlockedDifferential
         (G.fullyBlockedDifferential (Finsupp.single x (1 : ZMod 2))) z =

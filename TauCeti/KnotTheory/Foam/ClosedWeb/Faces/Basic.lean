@@ -10,28 +10,32 @@ public import TauCeti.KnotTheory.Foam.ClosedWeb.Labeled
 public import TauCeti.Combinatorics.RibbonGraph.Faces
 import TauCeti.Dynamics.PeriodicPts.Bool
 import TauCeti.GroupTheory.Perm.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face lengths and small faces of closed webs
 
-Faces are cycles of the effective face traversal on interval ends. The third end at each
-face corner is `faceExternalEnd`; together with the arriving and departing boundary ends,
-it exhausts the incidence fibre at that vertex. Face lengths count boundary occurrences,
-including repeated visits to the same edge or vertex. Vertex-free
+Faces are cycles of the effective face traversal on interval ends. The third end at each face corner
+is {forward (full := TauCeti.ClosedWeb.faceExternalEnd)}`faceExternalEnd`; together with the
+arriving and departing boundary ends, it exhausts the incidence fibre at that vertex. Face lengths
+count boundary occurrences, including repeated visits to the same edge or vertex. Vertex-free
 circles do not enter this rotation system and are treated separately in web reduction.
 
-Trivalence gives the identity `∑ f, (6 - length f) = 6 * eulerChar`. For a compatibly
-planar web the right side is twelve times the number of components with vertices. Thus
-any such web with vertices has a face of length less than six. A labelling by `1` and `2`
-forces every edge to join a merge to a split, so every face has even length: there is a
-digon or a square. These are face-boundary statements; they do not assume the boundary
-is a simple cycle or select an orientation type of square.
+Trivalence gives the identity
+$`\sum_f (6 - \operatorname{length}(f)) = 6 \cdot \operatorname{eulerChar}`. For a compatibly planar
+web the right side is twelve times the number of components with vertices. Thus any such web with
+vertices has a face of length less than six. A labelling by $`1` and $`2` forces every edge to join
+a merge to a split, so every face has even length: there is a digon or a square. These are
+face-boundary statements; they do not assume the boundary is a simple cycle or select an orientation
+type of square.
 
 The rotation-system conventions follow Goertz–Marino–Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Definition 3.4.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Definition 3.4.
 The small-face argument follows directly from the Euler identity and trivalence.
 For background on four-valent planar reduction, see Carpentier,
-*From planar graphs to embedded graphs*, arXiv:math/0005128v1, Lemma 2.
+_From planar graphs to embedded graphs_, arXiv:math/0005128v1, Lemma 2.
 The finite counts use the native permutation cycle and quotient APIs.
 -/
 
@@ -48,8 +52,8 @@ namespace ClosedWeb
 
 variable (W : ClosedWeb.{u})
 
-/-- The third end at the corner reached from `d` by face traversal. The two boundary
-ends at this vertex are `endSwap d` and `facePerm d`. -/
+/-- The third end at the corner reached from {lean}`d` by face traversal. The two boundary
+ends at this vertex are {forward_lean}`endSwap d` and {forward_lean}`facePerm d`. -/
 def faceExternalEnd (d : W.End) : W.End := W.rotation (W.facePerm d)
 
 /-- The external end is the next effective rotation after the departing boundary end. -/
@@ -57,7 +61,7 @@ theorem faceExternalEnd_def (d : W.End) :
     W.faceExternalEnd d = W.rotation (W.facePerm d) := (rfl)
 
 /-- The external corner end is incident to the same vertex as the departing boundary
-end `facePerm d`. -/
+end {forward_lean}`facePerm d`. -/
 @[simp] theorem incident_faceExternalEnd (d : W.End) :
     W.incident (W.faceExternalEnd d) = W.incident (W.facePerm d) := by
   simp [faceExternalEnd]
@@ -158,7 +162,8 @@ theorem sum_faceLength : ∑ f : W.Face, W.faceLength f = 2 * Nat.card W.Edge :=
   exact W.card_end
 
 /-- The total face-degree defect of a trivalent rotation system is six times its Euler
-characteristic. The subtraction takes place in `ℤ`, so long faces contribute negatively. -/
+characteristic. The subtraction takes place in $`\mathbb{Z}`, so long faces contribute negatively.
+-/
 theorem sum_six_sub_faceLength :
     ∑ f : W.Face, (6 - (W.faceLength f : ℤ)) = 6 * W.eulerChar := by
   have hval := W.three_mul_card_vertex_eq_two_mul_card_edge
@@ -233,7 +238,7 @@ namespace LabeledClosedWeb
 
 variable (W : LabeledClosedWeb.{u} ℕ)
 
-/-- In a `{1,2}`-labelled web, the orientation at slot zero gives a vertex two-colouring
+/-- In a $`\{1,2\}`-labelled web, the orientation at slot zero gives a vertex two-colouring
 that flips across every interval edge. -/
 theorem incident_endSwap_orientation_of_one_or_two
     (hl : ∀ e, W.edgeLabel e = 1 ∨ W.edgeLabel e = 2) (d : W.End) :
@@ -243,13 +248,13 @@ theorem incident_endSwap_orientation_of_one_or_two
     W.orientation_zero_incident_opposite_eq_not_of_one_or_two d
       (fun _ ↦ hl _) (fun _ ↦ hl _)
 
-/-- Every face of a `{1,2}`-labelled web has even boundary length. -/
+/-- Every face of a $`\{1,2\}`-labelled web has even boundary length. -/
 theorem even_faceLength_of_one_or_two (hl : ∀ e, W.edgeLabel e = 1 ∨ W.edgeLabel e = 2)
     (f : W.toClosedWeb.Face) : Even (W.toClosedWeb.faceLength f) :=
   W.toClosedWeb.even_faceLength_of_bipartition (fun v => (W.ends (v, 0)).2)
     (W.incident_endSwap_orientation_of_one_or_two hl) f
 
-/-- A compatibly planar `{1,2}`-labelled closed web with a vertex has a digon or square
+/-- A compatibly planar $`\{1,2\}`-labelled closed web with a vertex has a digon or square
 face boundary. This counts occurrences and makes no assertion that the boundary is simple. -/
 theorem exists_faceLength_two_or_four (hl : ∀ e, W.edgeLabel e = 1 ∨ W.edgeLabel e = 2)
     (hp : W.toClosedWeb.IsCompatiblyPlanar) [Nonempty W.Vertex] :

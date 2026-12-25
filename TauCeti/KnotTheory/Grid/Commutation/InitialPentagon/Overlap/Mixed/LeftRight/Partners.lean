@@ -7,36 +7,43 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Geometric characterization of initial-side mixed `left = right` recut partners
+# Geometric characterization of initial-side mixed $`\operatorname{left} = \operatorname{right}`
+recut partners
 
 Consider a rectangle followed by an initial-side commutation pentagon, where the rectangle
 starts on the column where the pentagon ends. When the first piece of its recut contains the
-turn row, the recut is an initial-side pentagon followed by a rectangle. Write `b` for the
+turn row, the recut is an initial-side pentagon followed by a rectangle. Write $`b` for the
 replaced grid line. These recuts are exactly the counted initial-side-pentagon--rectangle
 domains of the following two kinds:
 
-* both pieces start on `b`, and the pentagon ends strictly inside the rectangle's column
+* both pieces start on $`b`, and the pentagon ends strictly inside the rectangle's column
   interval;
 * both pieces end on the same column, and the rectangle starts strictly inside the pentagon's
   column interval.
 
-The two kinds are the two branches of the recut, according to the order of the three corner
-rows. `GridDiagram.mem_initialPentagonLeftRightOverlapPartners_iff_sides` describes the partner
-family without quantifying over recut sources. This is one case of the partition of the
-initial-side-pentagon--rectangle coefficient sum in the commutation chain-map equation. The
-other common-initial-side order consists of self-pairs
-(`GridDiagram.mem_initialPentagonRectangleInitialSelfPairs_iff_sides`). The other
-common-terminal-side order consists of the mixed `right = left` partners
-(`GridDiagram.mem_initialPentagonRightLeftOverlapPartners_iff_sides`).
+The two kinds are the two branches of the recut, according to the order of the three corner rows.
+{forward (full := TauCeti.GridDiagram.mem_initialPentagonLeftRightOverlapPartners_iff_sides)}`GridDiagram.mem_initialPentagonLeftRightOverlapPartners_iff_sides`
+describes the partner family without quantifying over recut sources. This is one case of the
+partition of the initial-side-pentagon--rectangle coefficient sum in the commutation chain-map
+equation. The other common-initial-side order consists of self-pairs
+({name (scope := "TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.PentagonInitial.Mixed")}`TauCeti.GridDiagram.mem_initialPentagonRectangleInitialSelfPairs_iff_sides`).
+The other common-terminal-side order consists of the mixed
+$`\operatorname{right} = \operatorname{left}` partners
+({name (scope := "TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.RightLeft.Partners")}`TauCeti.GridDiagram.mem_initialPentagonRightLeftOverlapPartners_iff_sides`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
-(arXiv:math/0610559). The argument inverts the forward recut formalized in `LeftRight.Basic`,
-following the inverse recut of `InitialPentagon.Overlap.Mixed.RightLeft.Partners`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
+(arXiv:math/0610559). The argument inverts the forward recut formalized in
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Basic`,
+following the inverse recut of the companion module
+InitialPentagon.Overlap.Mixed.RightLeft.Partners.
 -/
 
 public section
@@ -45,9 +52,9 @@ namespace TauCeti.GridInitialPentagonRectangleDecomposition
 
 variable {n : ℕ} {a s : Fin n} {x z : GridState n}
 
-/-- When both pieces start on the same column and the pentagon ends inside the rectangle's
-column interval, the recut has a mixed `left = right` common side, its second piece starts
-where the pentagon starts, and that piece contains the turn row. -/
+/-- When both pieces start on the same column and the pentagon ends inside the rectangle's column
+interval, the recut has a mixed $`\operatorname{left} = \operatorname{right}` common side, its
+second piece starts where the pentagon starts, and that piece contains the turn row. -/
 private theorem leftRightInverse_geometry_of_left_eq_left
     (E : GridInitialPentagonRectangleDecomposition a s x z)
     (hcommon : E.first.left = E.second.left)
@@ -84,9 +91,9 @@ private theorem leftRightInverse_geometry_of_left_eq_left
   · exact (Finset.disjoint_left.mp (Grid.disjoint_cIoo_swap E.first.left E.second.right)
       hcol (Grid.mem_cIoo_cyclic_left hcol')).elim
 
-/-- When both pieces end on the same column and the rectangle starts inside the pentagon's
-column interval, the recut has a mixed `left = right` common side, its second piece has the
-pentagon's sides and rows, and that piece contains the turn row. -/
+/-- When both pieces end on the same column and the rectangle starts inside the pentagon's column
+interval, the recut has a mixed $`\operatorname{left} = \operatorname{right}` common side, its
+second piece has the pentagon's sides and rows, and that piece contains the turn row. -/
 private theorem leftRightInverse_geometry_of_right_eq_right
     (E : GridInitialPentagonRectangleDecomposition a s x z)
     (hcommon : E.first.right = E.second.right)
@@ -150,9 +157,10 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n) {x z : GridState n}
 
-/-- A counted initial-side-pentagon--rectangle domain whose recut is a mixed `left = right`
-domain, with second piece starting where the pentagon starts and containing the turn row, is a
-mixed `left = right` partner. -/
+/-- A counted initial-side-pentagon--rectangle domain whose recut is a mixed
+$`\operatorname{left} = \operatorname{right}` domain, with second piece starting where the pentagon
+starts and containing the turn row, is a mixed $`\operatorname{left} = \operatorname{right}`
+partner. -/
 private theorem mem_initialPentagonLeftRightOverlapPartners_of_recut
     (E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.initialPentagonRectangleDecompositions C x z)
@@ -201,8 +209,8 @@ private theorem mem_initialPentagonLeftRightOverlapPartners_of_recut
       ⟨hD, hcommon, hother, E.toGridRectangleDecomposition, hback, E.first_turn_mem⟩, hback⟩
 
 /-- A counted common-initial-side initial-side-pentagon--rectangle domain whose pentagon ends
-strictly inside the rectangle's column interval is the recut of a counted mixed `left = right`
-source. -/
+strictly inside the rectangle's column interval is the recut of a counted mixed
+$`\operatorname{left} = \operatorname{right}` source. -/
 theorem mem_initialPentagonLeftRightOverlapPartners_of_left_eq_left
     (E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.initialPentagonRectangleDecompositions C x z)
@@ -217,7 +225,7 @@ theorem mem_initialPentagonLeftRightOverlapPartners_of_left_eq_left
 
 /-- A counted common-terminal-side initial-side-pentagon--rectangle domain whose rectangle
 starts strictly inside the pentagon's column interval is the recut of a counted mixed
-`left = right` source. -/
+$`\operatorname{left} = \operatorname{right}` source. -/
 theorem mem_initialPentagonLeftRightOverlapPartners_of_right_eq_right
     (E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.initialPentagonRectangleDecompositions C x z)
@@ -230,9 +238,9 @@ theorem mem_initialPentagonLeftRightOverlapPartners_of_right_eq_right
   exact G.mem_initialPentagonLeftRightOverlapPartners_of_recut C E hE _ hf hs
     hDcommon hDother hleft hturn
 
-/-- A mixed `left = right` partner either shares its initial side, with the pentagon ending
-strictly inside the rectangle's column interval, or shares its terminal side, with the rectangle
-starting strictly inside the pentagon's column interval. -/
+/-- A mixed $`\operatorname{left} = \operatorname{right}` partner either shares its initial side,
+with the pentagon ending strictly inside the rectangle's column interval, or shares its terminal
+side, with the rectangle starting strictly inside the pentagon's column interval. -/
 private theorem sides_of_mem_initialPentagonLeftRightOverlapPartners
     {E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z}
     (hE : E ∈ G.initialPentagonLeftRightOverlapPartners C x z) :
@@ -280,10 +288,10 @@ private theorem sides_of_mem_initialPentagonLeftRightOverlapPartners
     rw [GridRectangleBetween.bottom_def, GridRectangleBetween.bottom_def, ← hdir.side_eq,
       E.first.map_right]
 
-/-- The mixed `left = right` partners of initial-side pentagons are exactly the counted
-initial-side-pentagon--rectangle terms that either share their initial side, with the
-pentagon ending strictly inside the rectangle's column interval, or share their terminal side,
-with the rectangle starting strictly inside the pentagon's column interval. -/
+/-- The mixed $`\operatorname{left} = \operatorname{right}` partners of initial-side pentagons are
+exactly the counted initial-side-pentagon--rectangle terms that either share their initial side,
+with the pentagon ending strictly inside the rectangle's column interval, or share their terminal
+side, with the rectangle starting strictly inside the pentagon's column interval. -/
 @[grind =]
 theorem mem_initialPentagonLeftRightOverlapPartners_iff_sides
     (E : GridInitialPentagonRectangleDecomposition C.column C.turnRow x z) :

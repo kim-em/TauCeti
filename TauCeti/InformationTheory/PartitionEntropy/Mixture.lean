@@ -10,26 +10,32 @@ public import TauCeti.InformationTheory.PartitionEntropy
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition entropy of a mixture of probability measures
 
-For probability measures `μ`, `ν` and `a ∈ [0, 1]` (in `ℝ≥0∞`), write `m = a • μ + (1 - a) • ν`
-for their mixture. For a countable label `ξ`, concavity of `negMulLog` gives
-`a H_μ(ξ) + (1 - a) H_ν(ξ) ≤ H_m(ξ)`. For a measurable `ξ`, subadditivity of `negMulLog`
-(`Real.negMulLog_add_le`) with `negMulLog (x * y) = y negMulLog x + x negMulLog y` gives the
-reverse inequality up to the bounded error `binEntropy a = negMulLog a + negMulLog (1 - a)`.
+For probability measures $`\mu`, $`\nu` and $`a \in [0, 1]` (in $`\mathbb{R}\ge0\infty`), write
+$`m = a \cdot \mu + (1 - a) \cdot \nu` for their mixture. For a countable label $`\xi`, concavity of
+{name (full := Real.negMulLog)}`negMulLog` gives
+$`a H_{\mu}(\xi) + (1 - a) H_{\nu}(\xi) \le H_m(\xi)`. For a measurable $`\xi`, subadditivity of
+{name (full := Real.negMulLog)}`negMulLog` ({name}`Real.negMulLog_add_le`) with
+{lean}`∀ x y : ℝ, Real.negMulLog (x * y) = y * Real.negMulLog x + x * Real.negMulLog y` gives the
+reverse inequality up to the bounded error
+$`\operatorname{binEntropy}(a) = \operatorname{negMulLog}(a) + \operatorname{negMulLog}(1 - a)`.
 
 ## Main results
 
-* `TauCeti.mul_add_mul_le_countablePartitionEntropy_smul_add_smul`:
-  `a H_μ(ξ) + (1 - a) H_ν(ξ) ≤ H_m(ξ)`.
-* `TauCeti.countablePartitionEntropy_smul_add_smul_le`:
-  `H_m(ξ) ≤ a H_μ(ξ) + (1 - a) H_ν(ξ) + binEntropy a`.
+* {forward}`TauCeti.mul_add_mul_le_countablePartitionEntropy_smul_add_smul`:
+  $`a H_{\mu}(\xi) + (1 - a) H_{\nu}(\xi) \le H_m(\xi)`.
+* {forward}`TauCeti.countablePartitionEntropy_smul_add_smul_le`:
+  $`H_m(\xi) \le a H_{\mu}(\xi) + (1 - a) H_{\nu}(\xi) + \operatorname{binEntropy}(a)`.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Problem 4.6, p. 130.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Problem 4.6, p. 130.
 -/
 
 public section
@@ -42,7 +48,8 @@ namespace TauCeti
 variable {X ι : Type*} {mX : MeasurableSpace X} {μ ν : Measure X} {a : ℝ≥0∞}
   [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- The weighted per-cell entropy sum of `a • μ + (1 - a) • ν` moves across `ENNReal.ofReal`. -/
+/-- The weighted per-cell entropy sum of $`a \cdot \mu + (1 - a) \cdot \nu` moves across
+{name}`ENNReal.ofReal`. -/
 private theorem ofReal_mul_negMulLog_add_mul_negMulLog (ha : a ≤ 1) (s : Set X) :
     ENNReal.ofReal (a.toReal * negMulLog (μ.real s) + (1 - a).toReal * negMulLog (ν.real s)) =
       a * ENNReal.ofReal (negMulLog (μ.real s)) +
@@ -52,8 +59,8 @@ private theorem ofReal_mul_negMulLog_add_mul_negMulLog (ha : a ≤ 1) (s : Set X
   simp [ENNReal.ofReal_add, ENNReal.ofReal_mul, mul_nonneg, hp, hq,
     ha.trans_lt ENNReal.one_lt_top |>.ne]
 
-/-- **Concavity.** The entropy of a label under a mixture is at least the mixture of its
-entropies: `a H_μ(ξ) + (1 - a) H_ν(ξ) ≤ H_{a μ + (1 - a) ν}(ξ)`. -/
+/-- *Concavity.* The entropy of a label under a mixture is at least the mixture of its
+entropies: $`a H_{\mu}(\xi) + (1 - a) H_{\nu}(\xi) \le H_{a \mu + (1 - a) \nu}(\xi)`. -/
 theorem mul_add_mul_le_countablePartitionEntropy_smul_add_smul (ha : a ≤ 1) (ξ : X → ι) :
     a * countablePartitionEntropy μ ξ + (1 - a) * countablePartitionEntropy ν ξ ≤
       countablePartitionEntropy (a • μ + (1 - a) • ν) ξ := by
@@ -69,8 +76,9 @@ theorem mul_add_mul_le_countablePartitionEntropy_smul_add_smul (ha : a ≤ 1) (�
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι]
 
-/-- **Bounded defect.** The entropy of a measurable label under a mixture exceeds the mixture of
-its entropies by at most the binary entropy `binEntropy a = negMulLog a + negMulLog (1 - a)`. -/
+/-- *Bounded defect.* The entropy of a measurable label under a mixture exceeds the mixture of its
+entropies by at most the binary entropy
+{forward_lean}`binEntropy a = negMulLog a + negMulLog (1 - a)`. -/
 theorem countablePartitionEntropy_smul_add_smul_le (ha : a ≤ 1) {ξ : X → ι} (hξ : Measurable ξ) :
     countablePartitionEntropy (a • μ + (1 - a) • ν) ξ ≤
       a * countablePartitionEntropy μ ξ + (1 - a) * countablePartitionEntropy ν ξ +

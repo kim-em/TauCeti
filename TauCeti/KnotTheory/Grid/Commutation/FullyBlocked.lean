@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Residual.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fully blocked commutation chain map
@@ -15,18 +18,18 @@ pentagons avoiding both kinds of markings. Both terminal-side and initial-side p
 contribute. The resulting map is linear over the coefficient semiring: the variable permutation
 in the unblocked map disappears under constant coefficients.
 
-`GridDiagram.fullyBlockedCommutationMap_mapRange_constantCoeff` expresses this specialization on
-arbitrary chains. Over `ZMod 2`,
-`GridDiagram.fullyBlockedCommutationMap_comp_fullyBlockedDifferential` proves that it is a chain map
-between the fully blocked complexes, and
-`GridDiagram.fullyBlockedCommutationMap_reverse_comp_fullyBlockedDifferential` does the same for the
-reverse commutation. The hexagon homotopies relating the two maps are in
-`TauCeti.KnotTheory.Grid.Commutation.Homotopy.FullyBlocked`.
+{forward (full := TauCeti.GridDiagram.fullyBlockedCommutationMap_mapRange_constantCoeff)}`GridDiagram.fullyBlockedCommutationMap_mapRange_constantCoeff`
+expresses this specialization on arbitrary chains. Over {lean}`ZMod 2`,
+{forward (full := TauCeti.GridDiagram.fullyBlockedCommutationMap_comp_fullyBlockedDifferential)}`GridDiagram.fullyBlockedCommutationMap_comp_fullyBlockedDifferential`
+proves that it is a chain map between the fully blocked complexes, and
+{forward (full := TauCeti.GridDiagram.fullyBlockedCommutationMap_reverse_comp_fullyBlockedDifferential)}`GridDiagram.fullyBlockedCommutationMap_reverse_comp_fullyBlockedDifferential`
+does the same for the reverse commutation. The hexagon homotopies relating the two maps are in
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.FullyBlocked`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.4 and 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.4 and 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -39,8 +42,9 @@ open MvPolynomial
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
   (C : ColumnCommutationData G)
 
-/-- A terminal-side pentagon contributes a constant term precisely when it covers no `O`-marking.
-Its `X`-avoidance is imposed separately by membership in `pentagons`. -/
+/-- A terminal-side pentagon contributes a constant term precisely when it covers no
+{name}`O`-marking. Its {name}`X`-avoidance is imposed separately by membership in {name}`pentagons`.
+-/
 @[simp]
 theorem constantCoeff_pentagonWeight {x y : GridState n}
     (P : GridPentagonBetween C.column C.turnRow x y) :
@@ -51,7 +55,7 @@ theorem constantCoeff_pentagonWeight {x y : GridState n}
     Finset.sum_eq_zero_iff, Finset.eq_empty_iff_forall_notMem]
 
 /-- An initial-side pentagon contributes a constant term precisely when it covers no
-`O`-marking. -/
+{name}`O`-marking. -/
 @[simp]
 theorem constantCoeff_initialPentagonWeight {x y : GridState n}
     (P : GridInitialPentagonBetween C.column C.turnRow x y) :
@@ -62,7 +66,8 @@ theorem constantCoeff_initialPentagonWeight {x y : GridState n}
     Finset.sum_eq_zero_iff, Finset.eq_empty_iff_forall_notMem]
 
 /-- The constant coefficient counts the pentagons of both kinds which also avoid every
-`O`-marking. The counted sets already impose emptiness and avoidance of all `X`-markings. -/
+{name}`O`-marking. The counted sets already impose emptiness and avoidance of all
+{name}`X`-markings. -/
 @[simp]
 theorem constantCoeff_commutationPentagonCoefficient (x y : GridState n) :
     constantCoeff (G.commutationPentagonCoefficient R C x y) =
@@ -74,8 +79,8 @@ theorem constantCoeff_commutationPentagonCoefficient (x y : GridState n) :
     initialPentagonCoefficient_def, map_sum]
 
 /-- The fully blocked commutation map: its matrix entries are the constant coefficients of the
-unblocked pentagon coefficients. It counts empty pentagons carrying neither `X` nor `O` markings,
-over any commutative coefficient semiring. -/
+unblocked pentagon coefficients. It counts empty pentagons carrying neither {name}`X` nor {name}`O`
+markings, over any commutative coefficient semiring. -/
 noncomputable def fullyBlockedCommutationMap : GridChain R n →ₗ[R] GridChain R n :=
   (G.commutationMap R C).constantCoeffReduction
 
@@ -126,7 +131,7 @@ theorem fullyBlockedCommutationMap_comp_fullyBlockedDifferential :
   · exact G.commutationMap_comp_unblockedDifferential C (ZMod 2)
 
 /-- The fully blocked pentagon map of the reverse commutation intertwines the fully blocked
-differentials of the commuted diagram and of `G`. -/
+differentials of the commuted diagram and of {lean}`G`. -/
 theorem fullyBlockedCommutationMap_reverse_comp_fullyBlockedDifferential :
     (G.swapColumns C.column (finRotate n C.column)).fullyBlockedCommutationMap (ZMod 2)
         C.reverse ∘ₗ (G.swapColumns C.column (finRotate n C.column)).fullyBlockedDifferential =

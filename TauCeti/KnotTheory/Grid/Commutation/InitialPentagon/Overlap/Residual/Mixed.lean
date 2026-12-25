@@ -10,6 +10,9 @@ public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Pentag
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Terminal.Partners
 public import TauCeti.KnotTheory.Grid.Commutation.TurnCut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual mixed initial-side pentagon--rectangle terms of grid commutation
@@ -23,29 +26,29 @@ order of their top rows and the position of the turn row identify the domain as 
 terminal-overlap recut partner, a common-initial-side cross partner, or the mixed member of an
 initial-side self-pair.
 
-This file partitions the off-diagonal mixed-side terms into these four disjoint families.
-After removing the two recut partner families, only the turn cuts and the mixed initial-side
-self-pairs remain. The resulting sum formula supplies the initial-side-pentagon mixed-side
-contribution in `GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap`.
-The mixed members of the self-pairs are retained: their cancelling partners have same-side
-overlap, so their mixed-side sum alone need not vanish.
+This file partitions the off-diagonal mixed-side terms into these four disjoint families. After
+removing the two recut partner families, only the turn cuts and the mixed initial-side self-pairs
+remain. The resulting sum formula supplies the initial-side-pentagon mixed-side contribution in
+{name (scope := "TauCeti.KnotTheory.Grid.Commutation.Overlap.Orientation")}`GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_oriented_overlap`.
+The mixed members of the self-pairs are retained: their cancelling partners have same-side overlap,
+so their mixed-side sum alone need not vanish.
 
 ## Main results
 
-* `GridDiagram.filter_hasMixedSideOverlap_initialPentagonRectangleDecompositions_eq_union`:
+* {forward (full := TauCeti.GridDiagram.filter_hasMixedSideOverlap_initialPentagonRectangleDecompositions_eq_union)}`GridDiagram.filter_hasMixedSideOverlap_initialPentagonRectangleDecompositions_eq_union`:
   the off-diagonal mixed-side terms are the disjoint union of the four families.
-* `GridDiagram.sum_initialPentagonRectangle_mixedSide_eq_sum_partners_add_turnCuts_add_selfPairs`:
+* {forward (full := TauCeti.GridDiagram.sum_initialPentagonRectangle_mixedSide_eq_sum_partners_add_turnCuts_add_selfPairs)}`GridDiagram.sum_initialPentagonRectangle_mixedSide_eq_sum_partners_add_turnCuts_add_selfPairs`:
   the corresponding splitting of any additive weight.
-* `GridDiagram.sum_initialPentagonRectangle_mixedSide_sdiff_partners_eq_sum_turnCuts_add_selfPairs`:
+* {forward (full := TauCeti.GridDiagram.sum_initialPentagonRectangle_mixedSide_sdiff_partners_eq_sum_turnCuts_add_selfPairs)}`GridDiagram.sum_initialPentagonRectangle_mixedSide_sdiff_partners_eq_sum_turnCuts_add_selfPairs`:
   the residual sum after removing the two recut partner families.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). The terminal-side analogue is
-`TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.TerminalMixed`, whose structure this file
-follows.
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.TerminalMixed`, whose
+structure this file follows.
 -/
 
 public section

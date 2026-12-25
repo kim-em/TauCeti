@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Backtracking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intermediate states in two column swaps
 
 The support of the square of the fully blocked grid differential is contained in the states
-reached from `x` by two nontrivial column swaps. This file records the exact finite set of possible
-intermediate states between a source `x` and a target `z`: the intersection of their one-swap
+reached from $`x` by two nontrivial column swaps. This file records the exact finite set of possible
+intermediate states between a source $`x` and a target $`z`: the intersection of their one-swap
 neighbour sets.
 
-For a diagonal path `x → y → x`, this set is exactly the full one-swap neighbour set of
-`x`. For a nondiagonal path, conjugating the first transposition by the second gives another
+For a diagonal path $`x \to y \to x`, this set is exactly the full one-swap neighbour set of
+$`x`. For a nondiagonal path, conjugating the first transposition by the second gives another
 factorization through a distinct intermediate state. Consequently every nonempty nondiagonal
 intermediate set has at least two elements.
 
@@ -26,23 +29,23 @@ They provide the finite diagonal/nondiagonal case split on which that argument i
 
 ## Main definitions
 
-* `TauCeti.GridState.twoStepColumnSwapIntermediates`: the possible middle states in a two-swap
-  path from `x` to `z`.
+* {forward}`TauCeti.GridState.twoStepColumnSwapIntermediates`: the possible middle states in a
+  two-swap path from $`x` to $`z`.
 
 ## Main results
 
-* `TauCeti.GridState.nonempty_twoStepColumnSwapIntermediates_iff`: the intermediate set is
+* {forward}`TauCeti.GridState.nonempty_twoStepColumnSwapIntermediates_iff`: the intermediate set is
   nonempty exactly for a two-step neighbour.
-* `TauCeti.GridState.twoStepColumnSwapIntermediates_self`: the intermediates between `x` and
-  itself are exactly its one-swap neighbours.
-* `TauCeti.GridState.one_lt_card_twoStepColumnSwapIntermediates`: a nondiagonal two-step
+* {forward}`TauCeti.GridState.twoStepColumnSwapIntermediates_self`: the intermediates between $`x`
+  and itself are exactly its one-swap neighbours.
+* {forward}`TauCeti.GridState.one_lt_card_twoStepColumnSwapIntermediates`: a nondiagonal two-step
   path has at least two possible intermediate states.
 
 ## References
 
-The square-zero proof (`TauCeti.KnotTheory.Grid.Differential.Square.Zero`) pairs juxtaposed
-rectangle decompositions as in Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
-Chapter 4.6.
+The square-zero proof ({module -checked}`TauCeti.KnotTheory.Grid.Differential.Square.Zero`) pairs
+juxtaposed rectangle decompositions as in Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and
+Links_, Chapter 4.6.
 -/
 
 public section
@@ -53,23 +56,24 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The grid states that can occur between `x` and `z` in a path of two nontrivial column swaps.
+/-- The grid states that can occur between {lean}`x` and {lean}`z` in a path of two nontrivial
+column swaps.
 
 The definition is symmetric in the endpoints: an intermediate state is a one-swap neighbour of
 both. -/
 def twoStepColumnSwapIntermediates (x z : GridState n) : Finset (GridState n) :=
   x.columnSwapNeighbors ∩ z.columnSwapNeighbors
 
-/-- A state is an intermediate between `x` and `z` exactly when it is a one-swap neighbour of
-both endpoints. -/
+/-- A state is an intermediate between {lean}`x` and {lean}`z` exactly when it is a one-swap
+neighbour of both endpoints. -/
 @[simp]
 theorem mem_twoStepColumnSwapIntermediates {x y z : GridState n} :
     y ∈ x.twoStepColumnSwapIntermediates z ↔
       y ∈ x.columnSwapNeighbors ∧ y ∈ z.columnSwapNeighbors := by
   simp [twoStepColumnSwapIntermediates]
 
-/-- A state is an intermediate between `x` and `z` exactly when it is reached from `x` by one
-nontrivial column swap and `z` is reached from it by another. -/
+/-- A state is an intermediate between {lean}`x` and {lean}`z` exactly when it is reached from
+{lean}`x` by one nontrivial column swap and {lean}`z` is reached from it by another. -/
 theorem mem_twoStepColumnSwapIntermediates_iff_mem_columnSwapNeighbors {x y z : GridState n} :
     y ∈ x.twoStepColumnSwapIntermediates z ↔
       y ∈ x.columnSwapNeighbors ∧ z ∈ y.columnSwapNeighbors := by
@@ -96,15 +100,15 @@ theorem twoStepColumnSwapIntermediates_comm (x z : GridState n) :
     x.twoStepColumnSwapIntermediates z = z.twoStepColumnSwapIntermediates x := by
   rw [twoStepColumnSwapIntermediates, twoStepColumnSwapIntermediates, Finset.inter_comm]
 
-/-- The possible intermediate states between `x` and itself are exactly its one-swap
+/-- The possible intermediate states between {lean}`x` and itself are exactly its one-swap
 neighbours. -/
 @[simp]
 theorem twoStepColumnSwapIntermediates_self (x : GridState n) :
     x.twoStepColumnSwapIntermediates x = x.columnSwapNeighbors := by
   rw [twoStepColumnSwapIntermediates, Finset.inter_self]
 
-/-- There is a two-step intermediate between `x` and `z` exactly when `z` is a two-step
-column-swap neighbour of `x`. -/
+/-- There is a two-step intermediate between {lean}`x` and {lean}`z` exactly when {lean}`z` is a
+two-step column-swap neighbour of {lean}`x`. -/
 theorem nonempty_twoStepColumnSwapIntermediates_iff {x z : GridState n} :
     (x.twoStepColumnSwapIntermediates z).Nonempty ↔ z ∈ x.twoStepColumnSwapNeighbors := by
   rw [mem_twoStepColumnSwapNeighbors]

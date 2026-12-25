@@ -7,17 +7,21 @@ module
 
 public import TauCeti.KnotTheory.Foam.WebExpr.Basic
 public import Mathlib.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word duals and closure of web expressions
 
-The dual of a signed boundary word, given by `FreeGroup.invRev`, reverses its order
-and every strand direction.
-`WebExpr.cupWord` and `WebExpr.capWord` join a word to its dual by nested, crossing-free
-cups and caps. They are explicit raw expressions, with no categorical or skein relations
-imposed. `WebExpr.closure f g` closes two parallel expressions by reflecting the second,
-stacking, and joining the matching boundary ends. Thus open boundaries never serve as
-closed webs merely by taking their disjoint union.
+The dual of a signed boundary word, given by {name}`FreeGroup.invRev`, reverses its order and every
+strand direction. {forward (full := TauCeti.WebExpr.cupWord)}`WebExpr.cupWord` and
+{forward (full := TauCeti.WebExpr.capWord)}`WebExpr.capWord` join a word to its dual by nested,
+crossing-free cups and caps. They are explicit raw expressions, with no categorical or skein
+relations imposed. {forward (full := TauCeti.WebExpr.closure)}`WebExpr.closure` applied to $`f` and
+$`g` closes two parallel expressions by reflecting the second, stacking, and joining the matching
+boundary ends. Thus open boundaries never serve as closed webs merely by taking their disjoint
+union.
 
 The vertex and extremum counts record precisely the generators introduced by closure.
 For one identity strand on each side there are no vertices and exactly two extrema;
@@ -25,7 +29,7 @@ for empty boundaries no cups or caps are inserted. Incidence interpretation and 
 from these expressions to abstract closed webs are separate constructions.
 
 The nested cups and caps follow H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Construction 4.9.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Construction 4.9.
 -/
 
 public section
@@ -130,7 +134,7 @@ theorem closure_def (f g : WebExpr Λ s t) : closure f g = trace (comp f g.flip)
     (closure f g).vertexCount = f.vertexCount + g.vertexCount := by
   simp [closure]
 
-/-- Only the source closure connectors add extrema; reflection retains the extrema of `g`. -/
+/-- Only the source closure connectors add extrema; reflection retains the extrema of {lean}`g`. -/
 @[simp] theorem extremumCount_closure (f g : WebExpr Λ s t) :
     (closure f g).extremumCount = f.extremumCount + g.extremumCount + 2 * s.length := by
   simp [closure]

@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.BasicCycles
 public import TauCeti.KnotTheory.Grid.SmallGrid.Differential
 public import TauCeti.KnotTheory.Grid.Chain.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-grid cycles and boundaries for the fully blocked grid differential
@@ -17,10 +20,12 @@ the already-proved zero-differential small-grid case.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedCycles_eq_top_of_le_two` and
-  `TauCeti.GridDiagram.fullyBlockedBoundaries_eq_bot_of_le_two`: the small-grid computation.
-* `TauCeti.GridDiagram.natCard_fullyBlockedCycles_of_le_two` and
-  `TauCeti.GridDiagram.natCard_fullyBlockedBoundaries_of_le_two`: the small-grid cardinalities.
+* {forward}`TauCeti.GridDiagram.fullyBlockedCycles_eq_top_of_le_two` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedBoundaries_eq_bot_of_le_two`: the small-grid
+  computation.
+* {forward}`TauCeti.GridDiagram.natCard_fullyBlockedCycles_of_le_two` and
+  {forward}`TauCeti.GridDiagram.natCard_fullyBlockedBoundaries_of_le_two`: the small-grid
+  cardinalities.
 -/
 
 public section
@@ -43,13 +48,13 @@ theorem fullyBlockedBoundaries_eq_bot_of_le_two (hn : n ≤ 2) :
   G.fullyBlockedBoundaries_eq_bot_of_fullyBlockedDifferential_eq_zero
     (G.fullyBlockedDifferential_eq_zero_of_le_two hn)
 
-/-- On every `2 × 2` grid, every chain is a cycle for the fully blocked differential. -/
+/-- On every $`2 \times 2` grid, every chain is a cycle for the fully blocked differential. -/
 @[simp]
 theorem fullyBlockedCycles_eq_top_of_two (G : GridDiagram 2) :
     G.fullyBlockedCycles = ⊤ :=
   G.fullyBlockedCycles_eq_top_of_le_two le_rfl
 
-/-- On every `2 × 2` grid, the only boundary for the fully blocked differential is zero. -/
+/-- On every $`2 \times 2` grid, the only boundary for the fully blocked differential is zero. -/
 @[simp]
 theorem fullyBlockedBoundaries_eq_bot_of_two (G : GridDiagram 2) :
     G.fullyBlockedBoundaries = ⊥ :=
@@ -67,18 +72,18 @@ theorem mem_fullyBlockedBoundaries_iff_eq_zero_of_le_two (hn : n ≤ 2) (c : Gri
   rw [G.fullyBlockedBoundaries_eq_bot_of_le_two hn]
   exact Submodule.mem_bot (R := ZMod 2)
 
-/-- On every `2 × 2` grid, every chain is a fully blocked cycle. -/
+/-- On every $`2 \times 2` grid, every chain is a fully blocked cycle. -/
 theorem mem_fullyBlockedCycles_of_two (G : GridDiagram 2) (c : GridChain (ZMod 2) 2) :
     c ∈ G.fullyBlockedCycles :=
   G.mem_fullyBlockedCycles_of_le_two le_rfl c
 
-/-- On every `2 × 2` grid, a fully blocked boundary is exactly the zero chain. -/
+/-- On every $`2 \times 2` grid, a fully blocked boundary is exactly the zero chain. -/
 theorem mem_fullyBlockedBoundaries_iff_eq_zero_of_two
     (G : GridDiagram 2) (c : GridChain (ZMod 2) 2) :
     c ∈ G.fullyBlockedBoundaries ↔ c = 0 :=
   G.mem_fullyBlockedBoundaries_iff_eq_zero_of_le_two le_rfl c
 
-/-- In grid size at most two, there are `2 ^ n!` fully blocked cycles. -/
+/-- In grid size at most two, there are $`2^n!` fully blocked cycles. -/
 theorem natCard_fullyBlockedCycles_of_le_two (hn : n ≤ 2) :
     Nat.card G.fullyBlockedCycles = 2 ^ n.factorial := by
   classical
@@ -95,13 +100,13 @@ theorem natCard_fullyBlockedBoundaries_of_le_two (hn : n ≤ 2) :
   rw [G.fullyBlockedBoundaries_eq_bot_of_le_two hn]
   simp
 
-/-- Every `2 × 2` grid has four fully blocked cycles. -/
+/-- Every $`2 \times 2` grid has four fully blocked cycles. -/
 theorem natCard_fullyBlockedCycles_of_two (G : GridDiagram 2) :
     Nat.card G.fullyBlockedCycles = 4 := by
   rw [G.natCard_fullyBlockedCycles_of_le_two le_rfl]
   simp
 
-/-- Every `2 × 2` grid has one fully blocked boundary. -/
+/-- Every $`2 \times 2` grid has one fully blocked boundary. -/
 theorem natCard_fullyBlockedBoundaries_of_two (G : GridDiagram 2) :
     Nat.card G.fullyBlockedBoundaries = 1 :=
   G.natCard_fullyBlockedBoundaries_of_le_two le_rfl

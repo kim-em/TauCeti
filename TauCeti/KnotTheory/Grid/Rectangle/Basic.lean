@@ -10,71 +10,84 @@ public import TauCeti.KnotTheory.Grid.CyclicInterval.Basic
 public import TauCeti.KnotTheory.Grid.Diagram.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangles in grid diagrams
 
 The grid lives on a torus, so the basic one-dimensional ingredient of a rectangle is the circular
-interval in `Fin n`. A grid rectangle carries two finite coordinate sets built from such intervals:
-its `interior`, the product of two open intervals, records the grid points strictly inside and
-is what a grid state must avoid for the rectangle to be empty; its `coveredSquares`, the product
-of two half-open intervals, records the region the rectangle covers and is what must avoid the
-`O` and `X` markings.
+interval in {forward_lean}`Fin n`. A grid rectangle carries two finite coordinate sets built from
+such intervals: its {forward (full := TauCeti.GridRectangle.interior)}`interior`, the product of two
+open intervals, records the grid points strictly inside and is what a grid state must avoid for the
+rectangle to be empty; its {forward (full := TauCeti.GridRectangle.coveredSquares)}`coveredSquares`,
+the product of two half-open intervals, records the region the rectangle covers and is what must
+avoid the $`O` and $`X` markings.
 
-The final section packages an oriented rectangle from one grid state to another: two columns
-where the states exchange rows, and agreement everywhere else. This is the shape counted by
-the grid differential; the `IsEmptyFor` and `AvoidsMarkings` predicates record the two
-finite-set disjointness conditions used for empty rectangles and marking-avoiding rectangles.
+The final section packages an oriented rectangle from one grid state to another: two columns where
+the states exchange rows, and agreement everywhere else. This is the shape counted by the grid
+differential; the {forward (full := TauCeti.GridRectangle.IsEmptyFor)}`IsEmptyFor` and
+{forward_lean (ns := TauCeti.GridRectangle)}`AvoidsMarkings` predicates record the two finite-set
+disjointness conditions used for empty rectangles and marking-avoiding rectangles.
 
-`AvoidsMarkings` tests `coveredSquares`, so a marking counts as covered exactly when its square
-lies under the rectangle: marking indices are the southwest corners of square-centred markings,
-the convention the Maslov and Alexander gradings use. `Rectangle/Squares.lean` develops the
-covered squares further for the gradings.
+{forward_lean (ns := TauCeti.GridRectangle)}`AvoidsMarkings` tests
+{forward (full := TauCeti.GridRectangle.coveredSquares)}`coveredSquares`, so a marking counts as
+covered exactly when its square lies under the rectangle: marking indices are the southwest corners
+of square-centred markings, the convention the Maslov and Alexander gradings use.
+{module -checked}`TauCeti.KnotTheory.Grid.Rectangle.Squares` develops the covered squares further
+for the gradings.
 
 ## Main definitions
 
-* `TauCeti.GridRectangle`: a toroidal rectangle, represented by its four cyclic sides.
-* `TauCeti.GridRectangle.transpose`: the diagonal reflection of a toroidal rectangle, exchanging
-  the column and row sides.
-* `TauCeti.GridRectangle.interior`: the finite set of grid points strictly inside the rectangle.
-* `TauCeti.GridRectangle.coveredSquares`: the finite set of squares the rectangle covers, each
-  named by its lower-left grid point.
-* `TauCeti.GridRectangle.IsEmptyFor`: a toroidal rectangle is empty for a grid state when no point
-  of the state lies in its interior.
-* `TauCeti.GridRectangle.AvoidsMarkings`: a toroidal rectangle avoids a grid diagram's markings
-  when no `O` or `X` marking lies in a square it covers.
-* `TauCeti.GridRectangleBetween`: an oriented rectangle from one grid state to another.
-* `TauCeti.GridRectangleBetween.toGridRectangle`: the toroidal rectangle of an oriented rectangle,
-  with the same side columns and with the source-state rows in those columns as its horizontal
-  sides.
-* `TauCeti.GridRectangleBetween.IsEmpty`: an oriented rectangle is empty when its toroidal
+* {forward}`TauCeti.GridRectangle`: a toroidal rectangle, represented by its four cyclic sides.
+* {forward}`TauCeti.GridRectangle.transpose`: the diagonal reflection of a toroidal rectangle,
+  exchanging the column and row sides.
+* {forward}`TauCeti.GridRectangle.interior`: the finite set of grid points strictly inside the
+  rectangle.
+* {forward}`TauCeti.GridRectangle.coveredSquares`: the finite set of squares the rectangle covers,
+  each named by its lower-left grid point.
+* {forward}`TauCeti.GridRectangle.IsEmptyFor`: a toroidal rectangle is empty for a grid state when
+  no point of the state lies in its interior.
+* {forward}`TauCeti.GridRectangle.AvoidsMarkings`: a toroidal rectangle avoids a grid diagram's
+  markings when no $`O` or $`X` marking lies in a square it covers.
+* {forward}`TauCeti.GridRectangleBetween`: an oriented rectangle from one grid state to another.
+* {forward}`TauCeti.GridRectangleBetween.toGridRectangle`: the toroidal rectangle of an oriented
+  rectangle, with the same side columns and with the source-state rows in those columns as its
+  horizontal sides.
+* {forward}`TauCeti.GridRectangleBetween.IsEmpty`: an oriented rectangle is empty when its toroidal
   rectangle is empty for the source state.
-* `TauCeti.GridRectangleBetween.swapSides`: the other oriented rectangle from `x` to `y` on the same
-  two side columns, which runs along the complementary column arc and the complementary row arc.
-* `TauCeti.GridRectangleBetween.transpose`: the diagonal reflection of an oriented rectangle, from
-  `x.transpose` to `y.transpose`.
-* `TauCeti.GridRectangleBetween.transposeEquiv`: the diagonal reflection packaged as an involutive
-  equivalence with oriented rectangles from `x.transpose` to `y.transpose`.
-* `TauCeti.GridRectangleBetween.emptyRectangles`: the empty rectangles from `x` to `y`.
+* {forward}`TauCeti.GridRectangleBetween.swapSides`: the other oriented rectangle from $`x` to $`y`
+  on the same two side columns, which runs along the complementary column arc and the complementary
+  row arc.
+* {forward}`TauCeti.GridRectangleBetween.transpose`: the diagonal reflection of an oriented
+  rectangle, from {name}`TauCeti.GridState.transpose` of $`x` to {name}`TauCeti.GridState.transpose`
+  of $`y`.
+* {forward}`TauCeti.GridRectangleBetween.transposeEquiv`: the diagonal reflection packaged as an
+  involutive equivalence with oriented rectangles from {name}`TauCeti.GridState.transpose` of $`x`
+  to {name}`TauCeti.GridState.transpose` of $`y`.
+* {forward}`TauCeti.GridRectangleBetween.emptyRectangles`: the empty rectangles from $`x` to $`y`.
 
 ## Main results
 
-* `TauCeti.GridRectangle.isEmptyFor_iff_forall_notMem_cIoo`: emptiness of a toroidal rectangle
-  for a grid state, quantified over the columns strictly inside it, and
-  `TauCeti.GridRectangleBetween.isEmpty_iff_forall_notMem_cIoo`, its form for an oriented
+* {forward}`TauCeti.GridRectangle.isEmptyFor_iff_forall_notMem_cIoo`: emptiness of a toroidal
+  rectangle for a grid state, quantified over the columns strictly inside it, and
+  {forward}`TauCeti.GridRectangleBetween.isEmpty_iff_forall_notMem_cIoo`, its form for an oriented
   rectangle and its source state, with
-  `TauCeti.GridRectangleBetween.isEmpty_iff_forall_notMem_cIoo_target` the same test read through
-  the target state.
-* `TauCeti.GridRectangleBetween.isEmpty_of_right_eq_finRotate`: a rectangle one column wide is
-  empty.
-* `TauCeti.GridRectangle.avoidsMarkings_iff_forall`: marking avoidance tested column by column.
+  {forward}`TauCeti.GridRectangleBetween.isEmpty_iff_forall_notMem_cIoo_target` the same test read
+  through the target state.
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_of_right_eq_finRotate`: a rectangle one column wide
+  is empty.
+* {forward}`TauCeti.GridRectangle.avoidsMarkings_iff_forall`: marking avoidance tested column by
+  column.
 
 ## References
 
 The encoding follows the toroidal grid-diagram convention from Ozsváth--Stipsicz--Szabó, *Grid
-Homology for Knots and Links*, Chapter 3. Rectangles connecting two grid states, `Rect(x, y)`, and
-the empty ones among them, `Rect°(x, y)` (Definition 4.2.1), are in Chapter 4, Section 4.2; the
-marking-avoidance condition defining the fully blocked complex is in Section 4.4.
+Homology for Knots and Links*, Chapter 3. Rectangles connecting two grid states,
+$`\operatorname{Rect}(x, y)`, and the empty ones among them, $`\operatorname{Rect}^{\circ}(x, y)`
+(Definition 4.2.1), are in Chapter 4, Section 4.2; the marking-avoidance condition defining the
+fully blocked complex is in Section 4.4.
 -/
 
 @[expose] public section
@@ -83,8 +96,9 @@ namespace TauCeti
 
 /-- A toroidal grid rectangle, represented by its oriented column and row sides.
 
-The interior is the product of the clockwise open interval from `left` to `right` with the
-clockwise open interval from `bottom` to `top`. Degenerate side choices are allowed at this
+The interior is the product of the clockwise open interval from {tactic}`left` to {tactic}`right`
+with the clockwise open interval from {forward_lean (ns := TauCeti.GridRectangle)}`bottom` to
+{forward_lean (ns := TauCeti.GridRectangle)}`top`. Degenerate side choices are allowed at this
 level; their interiors are empty in the degenerate direction. -/
 @[ext]
 structure GridRectangle (n : ℕ) where
@@ -217,11 +231,11 @@ theorem mem_coveredRows (r : Fin n) : r ∈ R.coveredRows ↔ r ∈ Grid.cIco R.
 
 /-- The finite set of squares a toroidal grid rectangle covers, each square named by its
 lower-left grid point, following the marking-coordinate convention documented with
-`GridDiagram.OSet` and `GridDiagram.XSet`.
+{name}`GridDiagram.OSet` and {name}`GridDiagram.XSet`.
 
-Where `interior` records the grid points strictly inside the rectangle — what a grid state must
-avoid for the rectangle to be empty — `coveredSquares` records the region the rectangle covers,
-which is what contains or avoids the `O` and `X` markings placed in the squares of a grid
+Where {name}`interior` records the grid points strictly inside the rectangle — what a grid state
+must avoid for the rectangle to be empty — {name}`coveredSquares` records the region the rectangle
+covers, which is what contains or avoids the $`O` and $`X` markings placed in the squares of a grid
 diagram: a marking sits at the centre of its square, so it lies inside the rectangle exactly when
 its column and row indices lie in the two half-open arcs. If either pair of sides coincides, the
 covered set is empty. -/
@@ -289,21 +303,21 @@ theorem isEmptyFor_of_eq_away {u v : GridState n} (a b : Fin n)
   exact (R.isEmptyFor_iff v).mp hv p (haway p hpa hpb hp) hmem
 
 /-- A rectangle avoids the markings of a grid diagram when none of the squares it covers
-carries an `O` or `X` marking. -/
+carries an $`O` or $`X` marking. -/
 def AvoidsMarkings (G : GridDiagram n) : Prop :=
   Disjoint R.coveredSquares (G.OSet ∪ G.XSet)
 
-/-- A marking-avoiding rectangle covers no square carrying an `O` marking. -/
+/-- A marking-avoiding rectangle covers no square carrying an $`O` marking. -/
 theorem disjoint_coveredSquares_OSet_of_avoidsMarkings {G : GridDiagram n}
     (h : R.AvoidsMarkings G) : Disjoint R.coveredSquares G.OSet :=
   h.mono_right Finset.subset_union_left
 
-/-- A marking-avoiding rectangle covers no square carrying an `X` marking. -/
+/-- A marking-avoiding rectangle covers no square carrying an $`X` marking. -/
 theorem disjoint_coveredSquares_XSet_of_avoidsMarkings {G : GridDiagram n}
     (h : R.AvoidsMarkings G) : Disjoint R.coveredSquares G.XSet :=
   h.mono_right Finset.subset_union_right
 
-/-- A rectangle avoids markings exactly when neither the `O` nor the `X` marking set meets
+/-- A rectangle avoids markings exactly when neither the $`O` nor the $`X` marking set meets
 the squares it covers. -/
 theorem avoidsMarkings_iff (G : GridDiagram n) :
     R.AvoidsMarkings G ↔
@@ -311,7 +325,7 @@ theorem avoidsMarkings_iff (G : GridDiagram n) :
   rw [AvoidsMarkings, Finset.disjoint_union_right]
 
 /-- A rectangle avoids markings exactly when, in each column of squares it covers, neither the
-`O` marking nor the `X` marking of that column lies in a covered row. -/
+$`O` marking nor the $`X` marking of that column lies in a covered row. -/
 theorem avoidsMarkings_iff_forall (G : GridDiagram n) :
     R.AvoidsMarkings G ↔
       ∀ c ∈ R.coveredColumns, G.O c ∉ R.coveredRows ∧ G.X c ∉ R.coveredRows := by
@@ -323,7 +337,7 @@ theorem avoidsMarkings_iff_forall (G : GridDiagram n) :
   · rintro h c r ⟨hc, hr⟩
     exact ⟨fun hO => (h c hc).1 (hO ▸ hr), fun hX => (h c hc).2 (hX ▸ hr)⟩
 
-/-- Marking avoidance is unchanged by swapping the `O` and `X` markings, since it only refers to
+/-- Marking avoidance is unchanged by swapping the $`O` and $`X` markings, since it only refers to
 the union of the two marking sets. -/
 @[simp]
 theorem avoidsMarkings_swapMarkings (G : GridDiagram n) :
@@ -336,7 +350,7 @@ theorem avoidsMarkings_swapMarkings (G : GridDiagram n) :
 two horizontal sides.
 
 Reflecting across the main diagonal turns columns into rows and rows into columns, so the
-interior is reflected by `Prod.swap`. -/
+interior is reflected by {name}`Prod.swap`. -/
 @[simps]
 def transpose : GridRectangle n where
   left := R.bottom
@@ -379,10 +393,10 @@ end GridRectangle
 
 /-- An oriented toroidal rectangle from one grid state to another.
 
-The two states agree outside the two side columns, and in those side columns they exchange the
-two rows. Swapping `left` and `right` gives the other oriented rectangle from `x` to `y` on the
-same side columns (`GridRectangleBetween.swapSides`). The two side columns determine the rectangle
-(`GridRectangleBetween.ext`). -/
+The two states agree outside the two side columns, and in those side columns they exchange the two
+rows. Swapping {tactic}`left` and {tactic}`right` gives the other oriented rectangle from {lean}`x`
+to {lean}`y` on the same side columns ({forward}`GridRectangleBetween.swapSides`). The two side
+columns determine the rectangle ({forward}`GridRectangleBetween.ext`). -/
 @[ext]
 structure GridRectangleBetween {n : ℕ} (x y : GridState n) where
   /-- The initial vertical side. -/
@@ -391,9 +405,9 @@ structure GridRectangleBetween {n : ℕ} (x y : GridState n) where
   right : Fin n
   /-- The two side columns are distinct. -/
   left_ne_right : left ≠ right
-  /-- At the initial side, `y` uses the row that `x` uses at the terminal side. -/
+  /-- At the initial side, {lean}`y` uses the row that {lean}`x` uses at the terminal side. -/
   map_left : y left = x right
-  /-- At the terminal side, `y` uses the row that `x` uses at the initial side. -/
+  /-- At the terminal side, {lean}`y` uses the row that {lean}`x` uses at the initial side. -/
   map_right : y right = x left
   /-- Away from the side columns, the two states agree. -/
   map_of_ne : ∀ c : Fin n, c ≠ left → c ≠ right → y c = x c
@@ -423,7 +437,8 @@ theorem sidePair_injective :
   fun _ _ h ↦ GridRectangleBetween.ext (Prod.ext_iff.1 h).1 (Prod.ext_iff.1 h).2
 
 /-- A rectangle between two fixed grid states is determined by its initial side column alone: the
-exchange condition `y R.left = x R.right` fixes the terminal one. -/
+exchange condition {lean}`∀ R : GridRectangleBetween x y, y R.left = x R.right` fixes the terminal
+one. -/
 theorem left_injective : Function.Injective fun R : GridRectangleBetween x y => R.left :=
   fun R S h ↦ GridRectangleBetween.ext h
     (x.toPerm.injective (R.map_left.symm.trans ((congrArg y h).trans S.map_left)))
@@ -435,7 +450,7 @@ instance : DecidableEq (GridRectangleBetween x y) :=
 
 /-- For fixed source and target grid states, the oriented rectangles between them form a
 finite type: a rectangle is its ordered pair of side columns, and the pairs that occur form a
-decidable subset of `Fin n × Fin n`. The instance is computable, so `decide` can count
+decidable subset of {lean}`Fin n × Fin n`. The instance is computable, so {name}`decide` can count
 rectangles on a concrete grid. -/
 instance : Fintype (GridRectangleBetween x y) :=
   Fintype.ofEquiv {p : Fin n × Fin n // p.1 ≠ p.2 ∧ y p.1 = x p.2 ∧ y p.2 = x p.1 ∧
@@ -448,11 +463,11 @@ instance : Fintype (GridRectangleBetween x y) :=
 
 variable (R : GridRectangleBetween x y)
 
-/-- The row of `x` on the initial side. -/
+/-- The row of {lean}`x` on the initial side. -/
 def bottom : Fin n :=
   x R.left
 
-/-- The row of `x` on the terminal side. -/
+/-- The row of {lean}`x` on the terminal side. -/
 def top : Fin n :=
   x R.right
 
@@ -488,8 +503,8 @@ theorem mem_coveredColumns (c : Fin n) :
   rw [GridRectangle.mem_coveredColumns, toGridRectangle_left, toGridRectangle_right]
 
 /-- A rectangle between states whose terminal column lies strictly inside the cyclic interval from
-its initial column to the rotation of `a` covers only columns of that interval, and misses both
-`a` and its rotation. -/
+its initial column to the rotation of {lean}`a` covers only columns of that interval, and misses
+both {lean}`a` and its rotation. -/
 theorem coveredColumns_subset_and_notMem_of_right_mem_cIoo {a : Fin n}
     (hcol : R.right ∈ Grid.cIoo R.left (finRotate n a)) :
     R.toGridRectangle.coveredColumns ⊆ Grid.cIco R.left (finRotate n a) ∧
@@ -579,7 +594,7 @@ source state. -/
 theorem isEmpty_iff_toGridRectangle_isEmptyFor :
     R.IsEmpty ↔ R.toGridRectangle.IsEmptyFor x := Iff.rfl
 
-/-- The finite set of empty oriented rectangles from `x` to `y`. -/
+/-- The finite set of empty oriented rectangles from {lean}`x` to {lean}`y`. -/
 noncomputable def emptyRectangles (x y : GridState n) : Finset (GridRectangleBetween x y) := by
   classical
   exact Finset.univ.filter fun R => R.IsEmpty
@@ -652,7 +667,7 @@ theorem notMem_interior_target_of_isEmpty (h : R.IsEmpty) {p : Fin n × Fin n}
 between its two side columns to a row outside the open arc between its two side rows, read
 through the target state: from its row at the terminal side to its row at the initial side.
 
-This is `isEmpty_iff_forall_notMem_cIoo` for rectangles into a distinguished target state. -/
+This is {name}`isEmpty_iff_forall_notMem_cIoo` for rectangles into a distinguished target state. -/
 theorem isEmpty_iff_forall_notMem_cIoo_target :
     R.IsEmpty ↔ ∀ c ∈ Grid.cIoo R.left R.right, y c ∉ Grid.cIoo (y R.right) (y R.left) := by
   rw [isEmpty_iff_forall_notMem_cIoo, bottom_def, top_def, R.map_left, R.map_right]
@@ -672,21 +687,21 @@ theorem avoidsMarkings_iff (G : GridDiagram n) :
         Disjoint R.toGridRectangle.coveredSquares G.XSet :=
   R.toGridRectangle.avoidsMarkings_iff G
 
-/-- A marking-avoiding rectangle between states covers no square carrying an `O` marking. -/
+/-- A marking-avoiding rectangle between states covers no square carrying an $`O` marking. -/
 theorem disjoint_coveredSquares_OSet_of_avoidsMarkings {G : GridDiagram n}
     (h : R.AvoidsMarkings G) : Disjoint R.toGridRectangle.coveredSquares G.OSet :=
   R.toGridRectangle.disjoint_coveredSquares_OSet_of_avoidsMarkings h
 
-/-- A marking-avoiding rectangle between states covers no square carrying an `X` marking. -/
+/-- A marking-avoiding rectangle between states covers no square carrying an $`X` marking. -/
 theorem disjoint_coveredSquares_XSet_of_avoidsMarkings {G : GridDiagram n}
     (h : R.AvoidsMarkings G) : Disjoint R.toGridRectangle.coveredSquares G.XSet :=
   R.toGridRectangle.disjoint_coveredSquares_XSet_of_avoidsMarkings h
 
-/-- The diagonal reflection of an oriented rectangle from `x` to `y`, an oriented rectangle from
-`x.transpose` to `y.transpose`.
+/-- The diagonal reflection of an oriented rectangle from {lean}`x` to {lean}`y`, an oriented
+rectangle from {lean}`x.transpose` to {lean}`y.transpose`.
 
 Reflecting across the main diagonal exchanges the side columns with the side rows: the new side
-columns are the two rows `x R.left` and `x R.right` that `R` connects. -/
+columns are the two rows {lean}`x R.left` and {lean}`x R.right` that {lean}`R` connects. -/
 @[simps left right]
 def transpose (R : GridRectangleBetween x y) :
     GridRectangleBetween x.transpose y.transpose where
@@ -746,13 +761,13 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n}
 
-/-- The oriented rectangle from `x` to `y` obtained by exchanging the two side columns.
+/-- The oriented rectangle from {lean}`x` to {lean}`y` obtained by exchanging the two side columns.
 
-It connects the same two states `x` and `y` -- the two states still exchange rows at the two
-side columns and agree elsewhere -- but runs along the complementary column arc and the
-complementary row arc. Cutting the torus along the two side columns and the two side rows, `R` and
-`R.swapSides` are diagonally opposite pieces; the other two pieces lie in neither. This is not the
-opposite rectangle `symm`, which runs from `y` back to `x`. -/
+It connects the same two states {lean}`x` and {lean}`y` -- the two states still exchange rows at the
+two side columns and agree elsewhere -- but runs along the complementary column arc and the
+complementary row arc. Cutting the torus along the two side columns and the two side rows, {lean}`R`
+and {lean}`R.swapSides` are diagonally opposite pieces; the other two pieces lie in neither. This is
+not the opposite rectangle {name}`symm`, which runs from {lean}`y` back to {lean}`x`. -/
 def swapSides (R : GridRectangleBetween x y) : GridRectangleBetween x y where
   left := R.right
   right := R.left
@@ -818,9 +833,9 @@ variable {n : ℕ} {x y : GridState n}
 theorem transpose_transpose (R : GridRectangleBetween x y) : R.transpose.transpose = R :=
   GridRectangleBetween.ext (transpose_bottom R) (transpose_top R)
 
-/-- The diagonal reflection as an equivalence between oriented rectangles from `x` to `y` and
-oriented rectangles from `x.transpose` to `y.transpose`. Since reflecting twice is the identity,
-`transpose` is its own inverse. -/
+/-- The diagonal reflection as an equivalence between oriented rectangles from {lean}`x` to
+{lean}`y` and oriented rectangles from {lean}`x.transpose` to {lean}`y.transpose`. Since reflecting
+twice is the identity, {name}`transpose` is its own inverse. -/
 def transposeEquiv (x y : GridState n) :
     GridRectangleBetween x y ≃ GridRectangleBetween x.transpose y.transpose where
   toFun := transpose
@@ -870,7 +885,7 @@ theorem avoidsMarkings_transpose (R : GridRectangleBetween x y) (G : GridDiagram
   rw [transpose_toGridRectangle]
   exact R.toGridRectangle.avoidsMarkings_transpose G
 
-/-- Swapping the `O` and `X` markings preserves marking avoidance of a rectangle between grid
+/-- Swapping the $`O` and $`X` markings preserves marking avoidance of a rectangle between grid
 states. -/
 @[simp]
 theorem avoidsMarkings_swapMarkings (R : GridRectangleBetween x y) (G : GridDiagram n) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Move.Components
 public import TauCeti.KnotTheory.Grid.Stabilization.Transpose
 
+set_option doc.verso true
+
 /-!
 # Transposition on grid links
 
@@ -16,7 +18,7 @@ It therefore descends to an involution on grid links, not merely on their presen
 diagrams. No identification of a link with its transpose is imposed.
 
 The grid move conventions follow Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 3.
+_Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section

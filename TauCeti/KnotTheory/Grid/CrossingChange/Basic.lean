@@ -7,59 +7,66 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Move
 public import TauCeti.KnotTheory.Grid.Diagram.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross-commutations of grid diagrams
 
-A commutation exchanges two adjacent columns (or rows) whose marking segments do not interleave,
-and does not change the represented link. Exchanging two adjacent columns whose segments *do*
-interleave is a *cross-commutation*. Topologically, the two diagrams then present links that
-differ by a single crossing change, and every crossing change between two knots arises this way
-for suitable grid diagrams (Ozsváth--Stipsicz--Szabó, Chapter 6); these statements about embedded
-links are not formalised here. Grid homology reaches crossing changes through this move: the
-crossing change maps of Ozsváth--Stipsicz--Szabó, which bound the change of `τ`, are maps between
-the grid complexes of two diagrams related by a cross-commutation.
+A commutation exchanges two adjacent columns (or rows) whose marking segments do not interleave, and
+does not change the represented link. Exchanging two adjacent columns whose segments _do_ interleave
+is a _cross-commutation_. Topologically, the two diagrams then present links that differ by a single
+crossing change, and every crossing change between two knots arises this way for suitable grid
+diagrams (Ozsváth--Stipsicz--Szabó, Chapter 6); these statements about embedded links are not
+formalised here. Grid homology reaches crossing changes through this move: the crossing change maps
+of Ozsváth--Stipsicz--Szabó, which bound the change of $`\tau`, are maps between the grid complexes
+of two diagrams related by a cross-commutation.
 
 Two columns interleave when one marking of the first lies on the open arc of the second, from its
-`O`-marking up to its `X`-marking, and the other marking lies on the opposite open arc
-(`GridDiagram.ColumnsInterleaving`). The four markings then lie in four distinct rows that
-alternate between the two columns around the vertical circle. On a planar picture of the grid,
-this says that the two vertical segments overlap but neither contains the other. This is exactly
-the failure of the non-interleaving hypothesis of a commutation, except in the degenerate case in
-which an `O`-marking of one column shares its row with the `X`-marking of the other
-(`GridDiagram.columnsInterleaving_iff_not_columnsNoninterleaving`). Two segments sharing an
-endpoint are never interleaving.
+$`O`-marking up to its $`X`-marking, and the other marking lies on the opposite open arc
+({forward (full := TauCeti.GridDiagram.ColumnsInterleaving)}`GridDiagram.ColumnsInterleaving`). The
+four markings then lie in four distinct rows that alternate between the two columns around the
+vertical circle. On a planar picture of the grid, this says that the two vertical segments overlap
+but neither contains the other. This is exactly the failure of the non-interleaving hypothesis of a
+commutation, except in the degenerate case in which an $`O`-marking of one column shares its row
+with the $`X`-marking of the other
+({forward (full := TauCeti.GridDiagram.columnsInterleaving_iff_not_columnsNoninterleaving)}`GridDiagram.columnsInterleaving_iff_not_columnsNoninterleaving`).
+Two segments sharing an endpoint are never interleaving.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.ColumnsInterleaving`, `TauCeti.GridDiagram.RowsInterleaving`: the marking
-  segments of two columns, or of two rows, interleave.
-* `TauCeti.GridDiagram.IsColumnCrossCommutation`, `TauCeti.GridDiagram.IsRowCrossCommutation`:
-  two diagrams differ by exchanging two adjacent interleaving columns, or rows.
-* `TauCeti.GridDiagram.IsCrossCommutation`: one cross-commutation of either kind.
+* {forward}`TauCeti.GridDiagram.ColumnsInterleaving`,
+  {forward}`TauCeti.GridDiagram.RowsInterleaving`: the marking segments of two columns, or of two
+  rows, interleave.
+* {forward}`TauCeti.GridDiagram.IsColumnCrossCommutation`,
+  {forward}`TauCeti.GridDiagram.IsRowCrossCommutation`: two diagrams differ by exchanging two
+  adjacent interleaving columns, or rows.
+* {forward}`TauCeti.GridDiagram.IsCrossCommutation`: one cross-commutation of either kind.
 
 ## Main results
 
-* `TauCeti.GridDiagram.columnsInterleaving_iff_not_columnsNoninterleaving`: interleaving is the
-  negation of non-interleaving, for segments with four distinct endpoints.
-* `TauCeti.GridDiagram.columnsInterleaving_comm`: interleaving is symmetric in the two columns.
-* `TauCeti.GridDiagram.ColumnsInterleaving.O_mem_columnArc_iff`: for interleaving segments,
-  exactly one `O`-marking lies on the arc of the other column.
-* `TauCeti.GridDiagram.ColumnsInterleaving.O_swapColumns_mem_columnArc_iff`: exchanging the two
-  columns exchanges the two orders of the markings.
-* `TauCeti.GridDiagram.isCrossCommutation_comm`: cross-commutations are reversible.
-* `TauCeti.GridDiagram.isCrossCommutation_transpose`: diagonal reflection exchanges row and column
-  cross-commutations.
-* `TauCeti.GridDiagram.IsCrossCommutation.componentCount_eq`,
-  `TauCeti.GridDiagram.IsCrossCommutation.isKnot_iff`: a cross-commutation preserves the number of
-  components, as a crossing change must.
+* {forward}`TauCeti.GridDiagram.columnsInterleaving_iff_not_columnsNoninterleaving`: interleaving is
+  the negation of non-interleaving, for segments with four distinct endpoints.
+* {forward}`TauCeti.GridDiagram.columnsInterleaving_comm`: interleaving is symmetric in the two
+  columns.
+* {forward}`TauCeti.GridDiagram.ColumnsInterleaving.O_mem_columnArc_iff`: for interleaving segments,
+  exactly one $`O`-marking lies on the arc of the other column.
+* {forward}`TauCeti.GridDiagram.ColumnsInterleaving.O_swapColumns_mem_columnArc_iff`: exchanging the
+  two columns exchanges the two orders of the markings.
+* {forward}`TauCeti.GridDiagram.isCrossCommutation_comm`: cross-commutations are reversible.
+* {forward}`TauCeti.GridDiagram.isCrossCommutation_transpose`: diagonal reflection exchanges row and
+  column cross-commutations.
+* {forward}`TauCeti.GridDiagram.IsCrossCommutation.componentCount_eq`,
+  {forward}`TauCeti.GridDiagram.IsCrossCommutation.isKnot_iff`: a cross-commutation preserves the
+  number of components, as a crossing change must.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 6: crossing changes realised by cross-commutations, and the
   crossing change maps.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Definition 2.2:
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Definition 2.2:
   the cross-commutation move.
 -/
 
@@ -75,17 +82,17 @@ section Interleaving
 
 variable (G : GridDiagram n)
 
-/-- The marking segments of columns `a` and `b` interleave: one marking of column `a` lies on the
-open arc of column `b`, from its `O`-marking up to its `X`-marking, and the other lies on the
-opposite open arc. The four markings then lie in four distinct rows which alternate between the
-two columns around the vertical circle. -/
+/-- The marking segments of columns {lean}`a` and {lean}`b` interleave: one marking of column
+{lean}`a` lies on the open arc of column {lean}`b`, from its {name}`O`-marking up to its
+{name}`X`-marking, and the other lies on the opposite open arc. The four markings then lie in four
+distinct rows which alternate between the two columns around the vertical circle. -/
 def ColumnsInterleaving (a b : Fin n) : Prop :=
   G.O a ∈ G.columnArc b ∧ G.X a ∈ Grid.cIoo (G.X b) (G.O b) ∨
     G.O a ∈ Grid.cIoo (G.X b) (G.O b) ∧ G.X a ∈ G.columnArc b
 
-/-- The marking segments of rows `a` and `b` interleave: one marking of row `a` lies on the open
-arc of row `b`, from the column of its `O`-marking to the column of its `X`-marking, and the
-other lies on the opposite open arc. -/
+/-- The marking segments of rows {lean}`a` and {lean}`b` interleave: one marking of row {lean}`a`
+lies on the open arc of row {lean}`b`, from the column of its {name}`O`-marking to the column of its
+{name}`X`-marking, and the other lies on the opposite open arc. -/
 def RowsInterleaving (a b : Fin n) : Prop :=
   G.O.transpose a ∈ G.rowArc b ∧
       G.X.transpose a ∈ Grid.cIoo (G.X.transpose b) (G.O.transpose b) ∨
@@ -133,8 +140,8 @@ theorem columnsInterleaving_comm (a b : Fin n) :
     G.ColumnsInterleaving a b ↔ G.ColumnsInterleaving b a :=
   ⟨ColumnsInterleaving.symm, ColumnsInterleaving.symm⟩
 
-/-- Two columns interleave exactly when they fail to be non-interleaving and no `O`-marking of
-one shares its row with the `X`-marking of the other. -/
+/-- Two columns interleave exactly when they fail to be non-interleaving and no {name}`O`-marking of
+one shares its row with the {name}`X`-marking of the other. -/
 theorem columnsInterleaving_iff_not_columnsNoninterleaving (a b : Fin n) :
     G.ColumnsInterleaving a b ↔
       ¬G.ColumnsNoninterleaving a b ∧ G.O a ≠ G.X b ∧ G.X a ≠ G.O b := by
@@ -186,9 +193,9 @@ theorem columnsInterleaving_swapColumns (a b : Fin n) :
   simp [ColumnsInterleaving, GridState.swapColumns_apply]
 
 variable {G} in
-/-- For interleaving segments in columns `a` and `b`, exactly one of the two `O`-markings lies on
-the open arc of the other column: the `O`-marking of `b` lies on the arc of `a` exactly when that
-of `a` does not lie on the arc of `b`. -/
+/-- For interleaving segments in columns {lean}`a` and {lean}`b`, exactly one of the two
+{name}`O`-markings lies on the open arc of the other column: the {name}`O`-marking of {lean}`b` lies
+on the arc of {lean}`a` exactly when that of {lean}`a` does not lie on the arc of {lean}`b`. -/
 theorem ColumnsInterleaving.O_mem_columnArc_iff {a b : Fin n} (h : G.ColumnsInterleaving a b) :
     G.O b ∈ G.columnArc a ↔ G.O a ∉ G.columnArc b := by
   by_cases hO : G.O a ∈ G.columnArc b
@@ -202,9 +209,9 @@ theorem ColumnsInterleaving.O_mem_columnArc_iff {a b : Fin n} (h : G.ColumnsInte
     · exact iff_of_true (Grid.mem_cIoo_of_mem_cIoo_of_mem_cIoo_swap h₁ h₂) hO
 
 variable {G} in
-/-- A cross-commutation exchanges the two orders of the markings of interleaving columns: after
-the columns `a` and `b` are exchanged, the `O`-marking of `a` lies on the arc of `b` exactly when
-it did not before. -/
+/-- A cross-commutation exchanges the two orders of the markings of interleaving columns: after the
+columns {lean}`a` and {lean}`b` are exchanged, the {name}`O`-marking of {lean}`a` lies on the arc of
+{lean}`b` exactly when it did not before. -/
 theorem ColumnsInterleaving.O_swapColumns_mem_columnArc_iff {a b : Fin n}
     (h : G.ColumnsInterleaving a b) :
     (G.swapColumns a b).O a ∈ (G.swapColumns a b).columnArc b ↔ G.O a ∉ G.columnArc b := by
@@ -231,8 +238,8 @@ theorem rowsInterleaving_comm (a b : Fin n) :
     G.RowsInterleaving a b ↔ G.RowsInterleaving b a := by
   rw [← columnsInterleaving_transpose, ← columnsInterleaving_transpose, columnsInterleaving_comm]
 
-/-- Two rows interleave exactly when they fail to be non-interleaving and no `O`-marking of one
-shares its column with the `X`-marking of the other. -/
+/-- Two rows interleave exactly when they fail to be non-interleaving and no {name}`O`-marking of
+one shares its column with the {name}`X`-marking of the other. -/
 theorem rowsInterleaving_iff_not_rowsNoninterleaving (a b : Fin n) :
     G.RowsInterleaving a b ↔
       ¬G.RowsNoninterleaving a b ∧ G.O.transpose a ≠ G.X.transpose b ∧

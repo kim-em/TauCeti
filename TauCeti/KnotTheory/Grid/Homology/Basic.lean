@@ -16,6 +16,9 @@ public import TauCeti.Algebra.Homology.SquareZero
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fully blocked grid homology
@@ -23,50 +26,57 @@ import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 This file introduces the homology of the fully blocked grid complex as the subquotient of the
 finite free grid chain module by cycles over boundaries, and evaluates it on the smallest grids.
 
-The cycle submodule (`fullyBlockedCycles`, the kernel of the differential) and the boundary
-submodule (`fullyBlockedBoundaries`, its range) were built in `BasicCycles.lean`. Viewing the
-boundaries inside the cycles gives `fullyBlockedBoundariesInCycles`, and the homology is their
-subquotient
+The cycle submodule ({forward_lean (ns := TauCeti.GridDiagram)}`fullyBlockedCycles`, the kernel of
+the differential) and the boundary submodule
+({forward_lean (ns := TauCeti.GridDiagram)}`fullyBlockedBoundaries`, its range) were built in
+{module}`TauCeti.KnotTheory.Grid.BasicCycles`. Viewing the boundaries inside the cycles gives
+{forward (full := TauCeti.GridDiagram.fullyBlockedBoundariesInCycles)}`fullyBlockedBoundariesInCycles`,
+and the homology is their subquotient
 
-`fullyBlockedHomology G = fullyBlockedCycles G ⧸ fullyBlockedBoundariesInCycles G`,
+$`\operatorname{fullyBlockedHomology}(G) = \operatorname{fullyBlockedCycles}(G) / \operatorname{fullyBlockedBoundariesInCycles}(G)`,
 
 the cycles modulo the boundaries that are themselves cycles. Whenever the differential squares to
-zero every boundary is a cycle (`fullyBlockedBoundaries_le_cycles`), so the subquotient is the
-genuine homology `Z / B`; the general subquotient form is what lets us name the object before the
-square-zero theorem is available in every grid size. Two cycles represent the same homology class
-exactly when their difference is a boundary (`fullyBlockedHomology_mk_eq_iff`), independently of
-square-zeroness.
+zero every boundary is a cycle
+({name (full := TauCeti.GridDiagram.fullyBlockedBoundaries_le_cycles)}`fullyBlockedBoundaries_le_cycles`),
+so the subquotient is the genuine homology $`Z / B`; the general subquotient form is what lets us
+name the object before the square-zero theorem is available in every grid size. Two cycles represent
+the same homology class exactly when their difference is a boundary
+({forward (full := TauCeti.GridDiagram.fullyBlockedHomology_mk_eq_iff)}`fullyBlockedHomology_mk_eq_iff`),
+independently of square-zeroness.
 
-For grids of size at most two the differential vanishes (`SmallGridDifferential.lean`), so every
-chain is a cycle and the only boundary is zero. The homology is therefore the whole chain module:
-it is `ZMod 2`-linearly isomorphic to `GridChain (ZMod 2) n`, has `2 ^ n!` elements, and has
-`ZMod 2`-dimension `n!`. On the standard `2 × 2` unknot grid this is dimension two, the rank of
-the stabilization factor `W = 𝔽 ⊕ 𝔽` predicted by the standard grid-homology formula for the
-unknot.
+For grids of size at most two the differential vanishes (see the companion file on the small-grid
+differential), so every chain is a cycle and the only boundary is zero. The homology is therefore
+the whole chain module: it is {lean}`ZMod 2`-linearly isomorphic to
+{forward_lean (ns := TauCeti.GridDiagram)}`GridChain (ZMod 2) n`, has $`2^n!` elements, and has
+{lean}`ZMod 2`-dimension $`n!`. On the standard $`2 \times 2` unknot grid this is dimension two, the
+rank of the stabilization factor $`W = \mathbb{F} \oplus \mathbb{F}` predicted by the standard
+grid-homology formula for the unknot.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedBoundariesInCycles`: the boundaries viewed inside the cycles.
-* `TauCeti.GridDiagram.fullyBlockedHomology`: the fully blocked grid homology, cycles modulo the
-  boundaries lying in them.
-* `TauCeti.GridDiagram.fullyBlockedHomologyEquivChainOfLeTwo`: for `n ≤ 2` the homology is
-  isomorphic to the whole chain module.
+* {forward}`TauCeti.GridDiagram.fullyBlockedBoundariesInCycles`: the boundaries viewed inside the
+  cycles.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomology`: the fully blocked grid homology, cycles
+  modulo the boundaries lying in them.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomologyEquivChainOfLeTwo`: for $`n \le 2` the homology
+  is isomorphic to the whole chain module.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedBoundariesInCycles_eq_comap`: the boundaries inside the cycles
-  are the preimage of the boundaries under the inclusion of the cycles.
-* `TauCeti.GridDiagram.fullyBlockedHomology_mk_eq_iff`: two cycles are homologous exactly when
-  their difference is a boundary, and `TauCeti.GridDiagram.fullyBlockedHomology_mk_eq_zero_iff`:
-  a class vanishes exactly when a representing cycle is a boundary.
-* `TauCeti.GridDiagram.finrank_fullyBlockedHomology_add_two_mul_finrank_range`: rank-nullity for
-  the fully blocked differential, which squares to zero.
-* `TauCeti.GridDiagram.natCard_fullyBlockedHomology_of_le_two` and
-  `TauCeti.GridDiagram.finrank_fullyBlockedHomology_of_le_two`: the small-grid cardinality
-  `2 ^ n!` and dimension `n!`.
-* `TauCeti.GridDiagram.natCard_fullyBlockedHomology_of_two` and
-  `TauCeti.GridDiagram.finrank_fullyBlockedHomology_of_two`: the four-element, dimension-two
-  homology of the `2 × 2` unknot grid, exhibiting the rank-two `W` factor.
+* {forward}`TauCeti.GridDiagram.fullyBlockedBoundariesInCycles_eq_comap`: the boundaries inside the
+  cycles are the preimage of the boundaries under the inclusion of the cycles.
+* {forward}`TauCeti.GridDiagram.fullyBlockedHomology_mk_eq_iff`: two cycles are homologous exactly
+  when their difference is a boundary, and
+  {forward}`TauCeti.GridDiagram.fullyBlockedHomology_mk_eq_zero_iff`: a class vanishes exactly when
+  a representing cycle is a boundary.
+* {forward}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_add_two_mul_finrank_range`:
+  rank-nullity for the fully blocked differential, which squares to zero.
+* {forward}`TauCeti.GridDiagram.natCard_fullyBlockedHomology_of_le_two` and
+  {forward}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_of_le_two`: the small-grid cardinality
+  $`2^n!` and dimension $`n!`.
+* {forward}`TauCeti.GridDiagram.natCard_fullyBlockedHomology_of_two` and
+  {forward}`TauCeti.GridDiagram.finrank_fullyBlockedHomology_of_two`: the four-element,
+  dimension-two homology of the $`2 \times 2` unknot grid, exhibiting the rank-two $`W` factor.
 
 ## References
 
@@ -82,31 +92,32 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- Shortcut instance. The subquotient `fullyBlockedHomology` below needs the elaborator to
-identify the module structure on `fullyBlockedCycles` that appears in a `Submodule` argument with
-the one produced by instance search; a direct head match makes that identification syntactic
-instead of relying on unfolding a `ZMod 2` instance diamond, which fails. -/
+/-- Shortcut instance. The subquotient {forward}`fullyBlockedHomology` below needs the elaborator to
+identify the module structure on {name}`fullyBlockedCycles` that appears in a {name}`Submodule`
+argument with the one produced by instance search; a direct head match makes that identification
+syntactic instead of relying on unfolding a {lean}`ZMod 2` instance diamond, which fails. -/
 noncomputable instance : AddCommGroup G.fullyBlockedCycles := inferInstance
 
-/-- Shortcut instance, paired with the `AddCommGroup` one above. -/
+/-- Shortcut instance, paired with the {name}`AddCommGroup` one above. -/
 noncomputable instance : Module (ZMod 2) G.fullyBlockedCycles := inferInstance
 
-/-- The fully blocked boundaries, viewed as a submodule of the fully blocked cycles: the cycles
-that are hit by the differential. This is `B ⊓ Z` sitting inside `Z`, and equals `B` itself once
-the differential squares to zero (`fullyBlockedBoundaries_le_cycles`). -/
+/-- The fully blocked boundaries, viewed as a submodule of the fully blocked cycles: the cycles that
+are hit by the differential. This is $`B \sqcap Z` sitting inside $`Z`, and equals $`B` itself once
+the differential squares to zero ({name}`fullyBlockedBoundaries_le_cycles`). -/
 noncomputable def fullyBlockedBoundariesInCycles : Submodule (ZMod 2) G.fullyBlockedCycles :=
   G.fullyBlockedBoundaries.submoduleOf G.fullyBlockedCycles
 
 /-- The boundaries inside the cycles are the preimage of the boundaries under the inclusion of the
-cycles. The body of `fullyBlockedBoundariesInCycles` is not exposed outside this module, so this
-restatement is what lets consumers reason about it as a comap. -/
+cycles. The body of {name}`fullyBlockedBoundariesInCycles` is not exposed outside this module, so
+this restatement is what lets consumers reason about it as a comap. -/
 theorem fullyBlockedBoundariesInCycles_eq_comap :
     G.fullyBlockedBoundariesInCycles =
       G.fullyBlockedBoundaries.comap G.fullyBlockedCycles.subtype := by
   rw [fullyBlockedBoundariesInCycles, Submodule.submoduleOf]
 
-/-- A cycle lies in `fullyBlockedBoundariesInCycles` exactly when it is a fully blocked boundary,
-letting membership be established without unfolding `submoduleOf`. -/
+/-- A cycle lies in {name}`fullyBlockedBoundariesInCycles` exactly when it is a fully blocked
+boundary, letting membership be established without unfolding
+{name (full := Submodule.submoduleOf)}`submoduleOf`. -/
 @[simp]
 theorem mem_fullyBlockedBoundariesInCycles (x : G.fullyBlockedCycles) :
     x ∈ G.fullyBlockedBoundariesInCycles ↔
@@ -117,10 +128,10 @@ theorem mem_fullyBlockedBoundariesInCycles (x : G.fullyBlockedCycles) :
 /-- The fully blocked grid homology: the cycles of the fully blocked differential modulo the
 boundaries that lie inside them.
 
-This is the subquotient `Z ⧸ (B ⊓ Z)`, which is the genuine homology `Z / B` once every boundary
-is a cycle, i.e. once the differential squares to zero (`fullyBlockedBoundaries_le_cycles`). Using
-the subquotient lets the object be named uniformly, before the square-zero theorem is available in
-every grid size. -/
+This is the subquotient $`Z / (B \sqcap Z)`, which is the genuine homology $`Z / B` once every
+boundary is a cycle, i.e. once the differential squares to zero
+({name}`fullyBlockedBoundaries_le_cycles`). Using the subquotient lets the object be named
+uniformly, before the square-zero theorem is available in every grid size. -/
 abbrev fullyBlockedHomology : Type _ :=
   G.fullyBlockedCycles ⧸ G.fullyBlockedBoundariesInCycles
 
@@ -133,8 +144,8 @@ theorem fullyBlockedHomology_mk_eq_iff (a b : G.fullyBlockedCycles) :
   rw [Submodule.Quotient.eq, fullyBlockedBoundariesInCycles_eq_comap, Submodule.mem_comap]
   simp
 
-/-- A fully blocked homology class is zero exactly when a representing cycle is a boundary,
-letting classes be shown trivial without unfolding `submoduleOf`. -/
+/-- A fully blocked homology class is zero exactly when a representing cycle is a boundary, letting
+classes be shown trivial without unfolding {name (full := Submodule.submoduleOf)}`submoduleOf`. -/
 theorem fullyBlockedHomology_mk_eq_zero_iff (a : G.fullyBlockedCycles) :
     (Submodule.Quotient.mk a : G.fullyBlockedHomology) = 0 ↔
       (a : GridChain (ZMod 2) n) ∈ G.fullyBlockedBoundaries := by
@@ -218,27 +229,27 @@ theorem fullyBlockedHomologyEquivChainOfLeTwo_apply_mk (hn : n ≤ 2) (c : G.ful
   rw [fullyBlockedHomologyEquivChainOfLeTwo]
   rfl
 
-/-- In grid size at most two the fully blocked homology has `2 ^ n!` elements: the size of the
+/-- In grid size at most two the fully blocked homology has $`2^n!` elements: the size of the
 whole chain module, since the differential vanishes. -/
 theorem natCard_fullyBlockedHomology_of_le_two (hn : n ≤ 2) :
     Nat.card G.fullyBlockedHomology = 2 ^ n.factorial := by
   rw [Nat.card_congr (G.fullyBlockedHomologyEquivChainOfLeTwo hn).toEquiv,
     GridChain.natCard_zmod_two]
 
-/-- In grid size at most two the fully blocked homology has `ZMod 2`-dimension `n!`. -/
+/-- In grid size at most two the fully blocked homology has {lean}`ZMod 2`-dimension $`n!`. -/
 theorem finrank_fullyBlockedHomology_of_le_two (hn : n ≤ 2) :
     Module.finrank (ZMod 2) G.fullyBlockedHomology = n.factorial := by
   rw [(G.fullyBlockedHomologyEquivChainOfLeTwo hn).finrank_eq, Module.finrank_finsupp_self,
     GridState.card]
 
-/-- Every `2 × 2` grid has a four-element fully blocked homology. -/
+/-- Every $`2 \times 2` grid has a four-element fully blocked homology. -/
 theorem natCard_fullyBlockedHomology_of_two (G : GridDiagram 2) :
     Nat.card G.fullyBlockedHomology = 4 := by
   rw [G.natCard_fullyBlockedHomology_of_le_two le_rfl]
   decide
 
-/-- Every `2 × 2` grid has a two-dimensional fully blocked homology, the rank of the
-stabilization factor `W = 𝔽 ⊕ 𝔽` predicted for the unknot. -/
+/-- Every $`2 \times 2` grid has a two-dimensional fully blocked homology, the rank of the
+stabilization factor $`W = \mathbb{F} \oplus \mathbb{F}` predicted for the unknot. -/
 theorem finrank_fullyBlockedHomology_of_two (G : GridDiagram 2) :
     Module.finrank (ZMod 2) G.fullyBlockedHomology = 2 := by
   rw [G.finrank_fullyBlockedHomology_of_le_two le_rfl]

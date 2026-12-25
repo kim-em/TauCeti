@@ -10,52 +10,65 @@ public import TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Basic
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization invariance of simply blocked grid homology
 
-Let `G` be a grid diagram of size `n`, let `s` and `i` be columns of `G`, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking of
-column `s`, with `j = s.castSucc.succAbove i` the column of `G'` carrying the old `O`-marking of
-column `i`. The specialized `X`-stabilization chain map `GridDiagram.simplyBlockedStabilizeXMap`
-merges the two variables of the stabilization block along `s.predAbove` and sets `V_i` to zero.
+Let $`G` be a grid diagram of size $`n`, let $`s` and $`i` be columns of $`G`, and let
+$`G' = \operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X(G, s)), s)`
+be the stabilization splitting the $`X`-marking of column $`s`, with
+$`j = \operatorname{succAbove}(\operatorname{castSucc}(s), i)` the column of $`G'` carrying the old
+$`O`-marking of column $`i`. The specialized $`X`-stabilization chain map
+{name (full := TauCeti.GridDiagram.simplyBlockedStabilizeXMap)}`GridDiagram.simplyBlockedStabilizeXMap`
+merges the two variables of the stabilization block along {name}`Fin.predAbove` of $`s` and sets
+$`V_i` to zero.
 
 This file descends that chain map to a specified semilinear map on the homology of the one-variable
-specialization for any grid diagram (`GridDiagram.oneVariableSpecializationStabilizeXHomologyMap`),
-sending each cycle class to the class of its stabilization image. For a knot grid (`G.IsKnot`), the
-one-variable specialization is simply blocked grid homology `G-hat`
-(`GridDiagram.IsKnot.simplyBlockedHomology`), so these declarations apply directly to `G-hat`.
+specialization for any grid diagram
+({forward (full := TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap)}`GridDiagram.oneVariableSpecializationStabilizeXHomologyMap`),
+sending each cycle class to the class of its stabilization image. For a knot grid
+({name (scope := "TauCeti.KnotTheory.Grid.Diagram.Components")}`TauCeti.GridDiagram.IsKnot` of
+$`G`), the one-variable specialization is simply blocked grid homology $`\widehat{GH}`
+({name (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomology)}`GridDiagram.IsKnot.simplyBlockedHomology`),
+so these declarations apply directly to $`\widehat{GH}`.
 
 It then proves that this map is bijective
-(`oneVariableSpecializationStabilizeXHomologyMap_bijective`), establishing invariance of the
-one-variable specialization—and hence of `G-hat` for a knot grid—under this `X`-stabilization.
-Bijectivity is deduced from stabilization invariance of `GH⁻` via the morphism of short exact
-sequences `0 → GC⁻ --V--> GC⁻ → GC^ → 0`
-(`GridDiagram.exists_sub_simplyBlockedStabilizeXMap_mem_range` and
-`GridDiagram.mem_range_of_simplyBlockedStabilizeXMap_mem_range`). Since the coefficient homomorphism
-`simplyBlockedStabilizeXRingHom` fixes ground-ring scalars, restricting scalars along
-`MvPolynomial.C` packages the bijection as an `R`-linear equivalence
-(`oneVariableSpecializationStabilizeXHomologyEquiv`). Bigrading compatibility is treated in
-`TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Bigraded`.
+({forward (full := TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap_bijective)}`oneVariableSpecializationStabilizeXHomologyMap_bijective`),
+establishing invariance of the one-variable specialization—and hence of $`\widehat{GH}` for a knot
+grid—under this $`X`-stabilization. Bijectivity is deduced from stabilization invariance of $`GH^-`
+via the morphism of short exact sequences $`0 \to GC^- \xrightarrow{V} GC^- \to \widehat{GC} \to 0`
+({name (full := TauCeti.GridDiagram.exists_sub_simplyBlockedStabilizeXMap_mem_range)}`GridDiagram.exists_sub_simplyBlockedStabilizeXMap_mem_range`
+and
+{name (full := TauCeti.GridDiagram.mem_range_of_simplyBlockedStabilizeXMap_mem_range)}`GridDiagram.mem_range_of_simplyBlockedStabilizeXMap_mem_range`).
+Since the coefficient homomorphism
+{forward_lean (ns := TauCeti.GridDiagram)}`simplyBlockedStabilizeXRingHom` fixes ground-ring
+scalars, restricting scalars along {name}`MvPolynomial.C` packages the bijection as an $`R`-linear
+equivalence
+({forward (full := TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyEquiv)}`oneVariableSpecializationStabilizeXHomologyEquiv`).
+Bigrading compatibility is treated in
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Bigraded`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.oneVariableSpecializationStabilizeXCyclesMap` and
-  `TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap`: the stabilization
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationStabilizeXCyclesMap` and
+  {forward}`TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap`: the stabilization
   comparisons on cycles and homology of the one-variable specialization of an arbitrary grid.
-* `TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyEquiv`: the homology comparison
-  as an `R`-linear equivalence after restricting scalars to the ground ring.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyEquiv`: the homology
+  comparison as an $`R`-linear equivalence after restricting scalars to the ground ring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap_bijective`: **stabilization
-  invariance for the one-variable specialization** (and therefore of `G-hat` for a knot grid) under
-  the south-west corner `X`-stabilization.
+* {forward}`TauCeti.GridDiagram.oneVariableSpecializationStabilizeXHomologyMap_bijective`:
+  *stabilization invariance for the one-variable specialization* (and therefore of $`\widehat{GH}`
+  for a knot grid) under the south-west corner $`X`-stabilization.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.2.
-* Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.2.
+* Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
   Section 3.2 (arXiv:math/0610559).
 -/
 
@@ -74,8 +87,8 @@ local notation "G'" => GridDiagram.stabilizeX G (Fin.castSucc s)
 local notation "A" => MvPolynomial {c : Fin n // c ≠ i} R
 local notation "S" => MvPolynomial {c : Fin (n + 1) // c ≠ j} R
 
-/-- Stabilization on cycles of the one-variable specialization, with the chosen old `O`-marking
-blocked in each diagram. -/
+/-- Stabilization on cycles of the one-variable specialization, with the chosen old
+{name}`O`-marking blocked in each diagram. -/
 noncomputable def oneVariableSpecializationStabilizeXCyclesMap :
     LinearMap.ker (((G').simplyBlockedComplex R j).d () ()).hom
       →ₛₗ[simplyBlockedStabilizeXRingHom s i R]
@@ -85,7 +98,7 @@ noncomputable def oneVariableSpecializationStabilizeXCyclesMap :
     (G.simplyBlockedStabilizeXMap_simplyBlockedDifferential s i R)
 
 /-- Under the explicit chain identifications, the map on cycles of the one-variable specialization
-is `simplyBlockedStabilizeXMap`. -/
+is {name}`simplyBlockedStabilizeXMap`. -/
 @[simp]
 theorem simplyBlockedChainEquiv_oneVariableSpecializationStabilizeXCyclesMap
     (z : LinearMap.ker (((G').simplyBlockedComplex R j).d () ()).hom) :
@@ -120,9 +133,10 @@ theorem oneVariableSpecializationStabilizeXHomologyMap_oneVariableSpecialization
     (G.simplyBlockedStabilizeXMap s i R)
     (G.simplyBlockedStabilizeXMap_simplyBlockedDifferential s i R) z
 
-/-- **Stabilization invariance for the one-variable specialization.** For any grid diagram `G`, the
-stabilization map from the homology of the specialization `V_{s.castSucc.succAbove i} = 0` of `G'`
-to the homology of the specialization `V_i = 0` of `G` is bijective. -/
+/-- *Stabilization invariance for the one-variable specialization.* For any grid diagram {lean}`G`,
+the stabilization map from the homology of the specialization
+$`V_{\operatorname{succAbove}(\operatorname{castSucc}(s), i)} = 0` of $`G'` to the homology of the
+specialization $`V_i = 0` of {lean}`G` is bijective. -/
 theorem oneVariableSpecializationStabilizeXHomologyMap_bijective :
     Function.Bijective (G.oneVariableSpecializationStabilizeXHomologyMap s i R) := by
   apply oneVariableSpecializationHomologyMapOfIntertwining_bijective
@@ -137,7 +151,7 @@ theorem oneVariableSpecializationStabilizeXHomologyMap_bijective :
       G.exists_sub_simplyBlockedStabilizeXMap_mem_range s i R (LinearMap.mem_ker.mpr hy)
 
 /-- The stabilization comparison on the homology of the one-variable specialization, packaged as an
-`R`-linear equivalence by restricting scalars along `MvPolynomial.C`. -/
+{lean}`R`-linear equivalence by restricting scalars along {name}`MvPolynomial.C`. -/
 noncomputable def oneVariableSpecializationStabilizeXHomologyEquiv :
     (ModuleCat.restrictScalars (MvPolynomial.C : R →+* S)).obj
         (((G').simplyBlockedComplex R j).homology ()) ≃ₗ[R]
@@ -149,8 +163,8 @@ noncomputable def oneVariableSpecializationStabilizeXHomologyEquiv :
     (simplyBlockedStabilizeXRingHom_C s i R)
     (G.oneVariableSpecializationStabilizeXHomologyMap_bijective s i R)
 
-/-- On elements, `oneVariableSpecializationStabilizeXHomologyEquiv` is the semilinear stabilization
-comparison. -/
+/-- On elements, {name}`oneVariableSpecializationStabilizeXHomologyEquiv` is the semilinear
+stabilization comparison. -/
 theorem oneVariableSpecializationStabilizeXHomologyEquiv_apply
     (y : (ModuleCat.restrictScalars (MvPolynomial.C : R →+* S)).obj
       (((G').simplyBlockedComplex R j).homology ())) :

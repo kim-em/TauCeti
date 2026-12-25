@@ -12,44 +12,55 @@ import TauCeti.Data.Fin.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Alexander grading of the `X`-marking state of a torus link grid
+# The Alexander grading of the $`X`-marking state of a torus link grid
 
-In the standard torus link grid `torusLink p q` of grid number `n = (p + 1) + (q + 1)`, the
-`X`-marking in column `c` sits in row `c + (q + 1)` taken modulo `n`: in row `c + q + 1` for
-`c ≤ p` and in row `c - (p + 1)` for `c > p` (`torusLink_X_val_of_le`, `torusLink_X_val_of_lt`).
-This file computes the Alexander grading of the `X`-marking state `G.X` and shows that no grid
-state has a larger one.
+In the standard torus link grid {forward_lean (ns := TauCeti.GridDiagram)}`torusLink p q` of grid
+number $`n = (p + 1) + (q + 1)`, the $`X`-marking in column $`c` sits in row $`c + (q + 1)` taken
+modulo $`n`: in row $`c + q + 1` for $`c \le p` and in row $`c - (p + 1)` for $`c > p`
+({name (full := TauCeti.GridDiagram.torusLink_X_val_of_le)}`torusLink_X_val_of_le`,
+{name (full := TauCeti.GridDiagram.torusLink_X_val_of_lt)}`torusLink_X_val_of_lt`). This file
+computes the Alexander grading of the $`X`-marking state $`G_{X}` and shows that no grid state has a
+larger one.
 
 Both facts come from the column-sum form of the Alexander grading
-(`GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`): twice the Alexander grading of a state `x`
-is, up to a constant depending only on the diagram, twice the sum over the columns `c` of
-`southwestCount 𝕏 c (x c) - min c (x c)`. Each summand is at most zero
-(`GridState.southwestCount_le_min`), and at the `X`-marking state every summand vanishes
-(`southwestCount_X_torusLink_X`): the `X`-markings southwest of an `X`-corner are exactly those of
-the columns to its left in the same block of the shifted diagonal. Hence
-`A(x) ≤ A(G.X)` for every grid state `x` (`alexanderTwoℤ_le_torusLink_X`), and evaluating the
-constant gives `2 A(G.X) = p q` (`alexanderTwoℤ_torusLink_X`).
+({name (full := TauCeti.GridDiagram.alexanderTwoℤ_eq_sum_southwestCount)}`GridDiagram.alexanderTwoℤ_eq_sum_southwestCount`):
+twice the Alexander grading of a state $`x` is, up to a constant depending only on the diagram,
+twice the sum over the columns $`c` of
+$`\operatorname{southwestCount}(\mathbb{X}, c, x(c)) - \min(c, x(c))`. Each summand is at most zero
+({name (full := TauCeti.GridState.southwestCount_le_min)}`GridState.southwestCount_le_min`), and at
+the $`X`-marking state every summand vanishes
+({forward (full := TauCeti.GridDiagram.southwestCount_X_torusLink_X)}`southwestCount_X_torusLink_X`):
+the $`X`-markings southwest of an $`X`-corner are exactly those of the columns to its left in the
+same block of the shifted diagonal. Hence $`A(x) \le A(G_{X})` for every grid state $`x`
+({forward (full := TauCeti.GridDiagram.alexanderTwoℤ_le_torusLink_X)}`alexanderTwoℤ_le_torusLink_X`),
+and evaluating the constant gives $`2 A(G_{X}) = p q`
+({forward (full := TauCeti.GridDiagram.alexanderTwoℤ_torusLink_X)}`alexanderTwoℤ_torusLink_X`).
 
-When `p + 1` and `q + 1` are coprime the diagram is a knot grid and its Alexander grading is
-integral; then `A(G.X) = p q / 2`, which is the Seifert genus `(p q) / 2` of the `(p + 1, q + 1)`
-torus knot (`two_mul_alexanderℤ_torusLink_X`, `alexanderℤ_le_torusLink_X`).
+When $`p + 1` and $`q + 1` are coprime the diagram is a knot grid and its Alexander grading is
+integral; then $`A(G_{X}) = p q / 2`, which is the Seifert genus $`(p q) / 2` of the
+$`(p + 1, q + 1)` torus knot
+({forward (full := TauCeti.GridDiagram.two_mul_alexanderℤ_torusLink_X)}`two_mul_alexanderℤ_torusLink_X`,
+{forward (full := TauCeti.GridDiagram.alexanderℤ_le_torusLink_X)}`alexanderℤ_le_torusLink_X`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.southwestCount_X_torusLink_X`: at an `X`-corner of a torus link grid the
-  southwest count of the `X`-markings is `min c (𝕏 c)`.
-* `TauCeti.GridDiagram.alexanderTwoℤ_torusLink_X`: `2 A(G.X) = p q`.
-* `TauCeti.GridDiagram.alexanderTwoℤ_le_torusLink_X`: the `X`-marking state has the largest
-  Alexander grading among the grid states.
-* `TauCeti.GridDiagram.two_mul_alexanderℤ_torusLink_X` and
-  `TauCeti.GridDiagram.alexanderℤ_le_torusLink_X`: the integer forms on a torus knot grid.
+* {forward}`TauCeti.GridDiagram.southwestCount_X_torusLink_X`: at an $`X`-corner of a torus link
+  grid the southwest count of the $`X`-markings is $`\min(c, \mathbb{X}(c))`.
+* {forward}`TauCeti.GridDiagram.alexanderTwoℤ_torusLink_X`: $`2 A(G_{X}) = p q`.
+* {forward}`TauCeti.GridDiagram.alexanderTwoℤ_le_torusLink_X`: the $`X`-marking state has the
+  largest Alexander grading among the grid states.
+* {forward}`TauCeti.GridDiagram.two_mul_alexanderℤ_torusLink_X` and
+  {forward}`TauCeti.GridDiagram.alexanderℤ_le_torusLink_X`: the integer forms on a torus knot grid.
 
 ## References
 
 The Alexander grading of the canonical generator of the torus knot grid is computed in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 6.
 -/
 
 public section
@@ -60,11 +71,11 @@ namespace GridDiagram
 
 variable (p q : ℕ)
 
-/-! ### Southwest counts at the `X`-corners -/
+/-! ### Southwest counts at the {name}`X`-corners -/
 
-/-- At an `X`-corner `(c, 𝕏 c)` of a torus link grid, the `X`-markings strictly southwest are
-exactly those of the columns to the left of `c` in the same block of the shifted diagonal, so
-their number is `min c (𝕏 c)`. -/
+/-- At an {name}`X`-corner $`(c, \mathbb{X} c)` of a torus link grid, the {name}`X`-markings
+strictly southwest are exactly those of the columns to the left of {lean}`c` in the same block of
+the shifted diagonal, so their number is $`\min(c, \mathbb{X}(c))`. -/
 theorem southwestCount_X_torusLink_X (c : Fin (p + 1 + (q + 1))) :
     (torusLink p q).X.southwestCount c ((torusLink p q).X c) =
       min (c : ℕ) ((torusLink p q).X c) := by
@@ -95,8 +106,8 @@ theorem southwestCount_X_torusLink_X (c : Fin (p + 1 + (q + 1))) :
       rw [torusLink_X_val_of_lt p q (by omega), hXc]
       omega
 
-/-- The sum over the columns of a torus link grid of `min c (𝕏 c)` is
-`p (p + 1) / 2 + q (q + 1) / 2`: each block of the shifted diagonal contributes the sum of its
+/-- The sum over the columns of a torus link grid of $`\min(c, \mathbb{X}(c))` is
+$`p(p + 1) / 2 + q(q + 1) / 2`: each block of the shifted diagonal contributes the sum of its
 column indices within the block. -/
 theorem two_mul_sum_min_torusLink_X :
     2 * ∑ c : Fin (p + 1 + (q + 1)), min (c : ℕ) ((torusLink p q).X c) =
@@ -123,15 +134,15 @@ theorem two_mul_sum_min_torusLink_X :
 
 /-! ### The Alexander grading -/
 
-/-- The southwest counts of the `O`-markings of a torus link grid, which lie on the diagonal, are
-`min c r`. -/
+/-- The southwest counts of the {name}`O`-markings of a torus link grid, which lie on the diagonal,
+are {lean}`min c r`. -/
 @[simp]
 theorem southwestCount_O_torusLink (c r : Fin (p + 1 + (q + 1))) :
     (torusLink p q).O.southwestCount c r = min (c : ℕ) r :=
   GridState.southwestCount_of_apply_eq _ c r (torusLink_O_apply p q)
 
-/-- **The Alexander grading of the `X`-marking state of a torus link grid**: twice the Alexander
-grading of `G.X` is `p q`. -/
+/-- *The Alexander grading of the {name}`X`-marking state of a torus link grid*: twice the Alexander
+grading of $`G_{X}` is {lean}`p * q`. -/
 theorem alexanderTwoℤ_torusLink_X :
     (torusLink p q).alexanderTwoℤ (torusLink p q).X = p * q := by
   rw [alexanderTwoℤ_eq_sum_southwestCount]
@@ -151,8 +162,8 @@ theorem alexanderTwoℤ_torusLink_X :
   refine mul_left_cancel₀ (two_ne_zero' ℤ) ?_
   linear_combination hA - hB
 
-/-- Every grid state of a torus link grid has Alexander grading at most that of the `X`-marking
-state. -/
+/-- Every grid state of a torus link grid has Alexander grading at most that of the
+{name}`X`-marking state. -/
 theorem alexanderTwoℤ_le_torusLink_X (x : GridState (p + 1 + (q + 1))) :
     (torusLink p q).alexanderTwoℤ x ≤ (torusLink p q).alexanderTwoℤ (torusLink p q).X := by
   rw [alexanderTwoℤ_eq_sum_southwestCount, alexanderTwoℤ_eq_sum_southwestCount]
@@ -168,17 +179,17 @@ section Knot
 
 variable {p q} (h : (p + 1).Coprime (q + 1))
 
-/-- On a torus knot grid, twice the integer Alexander grading of the `X`-marking state is `p q`:
-the state sits in Alexander degree `p q / 2`, the Seifert genus of the `(p + 1, q + 1)` torus
-knot. -/
+/-- On a torus knot grid, twice the integer Alexander grading of the {name}`X`-marking state is
+{lean}`p * q`: the state sits in Alexander degree $`p q / 2`, the Seifert genus of the
+$`(p + 1, q + 1)` torus knot. -/
 theorem two_mul_alexanderℤ_torusLink_X :
     2 * ((isKnot_torusLink_iff p q).mpr h).toOddComponentGridDiagram.alexanderℤ
       (torusLink p q).X = p * q := by
   rw [OddComponentGridDiagram.two_mul_alexanderℤ]
   exact alexanderTwoℤ_torusLink_X p q
 
-/-- On a torus knot grid, the `X`-marking state has the largest integer Alexander grading among
-the grid states. -/
+/-- On a torus knot grid, the {name}`X`-marking state has the largest integer Alexander grading
+among the grid states. -/
 theorem alexanderℤ_le_torusLink_X (x : GridState (p + 1 + (q + 1))) :
     ((isKnot_torusLink_iff p q).mpr h).toOddComponentGridDiagram.alexanderℤ x ≤
       ((isKnot_torusLink_iff p q).mpr h).toOddComponentGridDiagram.alexanderℤ

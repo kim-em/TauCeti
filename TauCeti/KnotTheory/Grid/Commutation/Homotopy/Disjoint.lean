@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Disjoint
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Cancelling disjoint hexagon--rectangle terms
 
@@ -16,7 +18,7 @@ In the commutation homotopy equation, a hexagon followed by a rectangle and a re
 followed by a hexagon contribute to the same coefficient. If the two pairs of vertical sides
 are disjoint, the underlying rectangles can be applied in the opposite order. Their toroidal
 domains are unchanged, so the hexagon retains both intersection rows and its turn-side kind.
-Emptiness, `X`-avoidance and the `O`-monomial weight are preserved.
+Emptiness, $`X`-avoidance and the $`O`-monomial weight are preserved.
 
 This gives a weight-preserving bijection for both kinds of commutation hexagon at once.
 In characteristic two, the two disjoint-side sums cancel. Consequently the hexagon side
@@ -24,12 +26,12 @@ of the homotopy equation can be restricted to domains sharing a vertical side.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 
 The reordering and emptiness proofs reuse the rectangle pairing in
-`TauCeti.KnotTheory.Grid.Differential.Square.Disjoint`.
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Disjoint`.
 -/
 
 public section

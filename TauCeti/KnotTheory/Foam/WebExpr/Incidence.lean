@@ -7,21 +7,27 @@ module
 
 public import TauCeti.KnotTheory.Foam.WebExpr.Basic
 public import TauCeti.KnotTheory.Foam.WebWithBoundary.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-incidence interpretation of web expressions
 
-`WebExpr.toWeb` interprets a raw web expression `WebExpr Λ s t` as the finite labelled web
-`WebWithBoundary Λ s t` it describes. Identity strands, cups, caps, merges and splits become the
-corresponding elementary webs, side-by-side placement becomes `WebWithBoundary.tensor`, and
-stacking becomes `WebWithBoundary.comp`, which joins edges across the middle word and turns the
-edges closing up there into vertex-free circles. A closed expression thus gives a labelled closed
-web, `WebExpr.toClosedWeb`.
+{forward (full := TauCeti.WebExpr.toWeb)}`WebExpr.toWeb` interprets a raw web expression
+$`\operatorname{WebExpr}(\Lambda, s, t)` as the finite labelled web
+$`\operatorname{WebWithBoundary}(\Lambda, s, t)` it describes. Identity strands, cups, caps, merges
+and splits become the corresponding elementary webs, side-by-side placement becomes
+{name (full := TauCeti.WebWithBoundary.tensor)}`WebWithBoundary.tensor`, and stacking becomes
+{name (full := TauCeti.WebWithBoundary.comp)}`WebWithBoundary.comp`, which joins edges across the
+middle word and turns the edges closing up there into vertex-free circles. A closed expression thus
+gives a labelled closed web, {forward (full := TauCeti.WebExpr.toClosedWeb)}`WebExpr.toClosedWeb`.
 
 The interpretation keeps exactly the trivalent vertices of the expression: their number is
-`WebExpr.vertexCount`. The planar positions of the generators are forgotten, except through the
-cyclic orders at the vertices. In particular a cup followed by a cap is a single vertex-free
-circle with the label of its strand, rather than the empty web.
+{name (full := TauCeti.WebExpr.vertexCount)}`WebExpr.vertexCount`. The planar positions of the
+generators are forgotten, except through the cyclic orders at the vertices. In particular a cup
+followed by a cap is a single vertex-free circle with the label of its strand, rather than the empty
+web.
 
 The generators and their composition follow Goertz–Marino–Wedrich, *Monoidal 2-categories from
 foam evaluation*, arXiv:2602.11120v1, Definition 4.2 and Construction 4.6, with the finite
@@ -71,7 +77,7 @@ theorem toWeb_cast_heq {s' t' : WebBoundary Λ} (hs : s = s') (ht : t = t') (f :
   rw [cast_rfl]
 
 /-- The interpretation keeps the number of trivalent vertices: the web of an expression has
-`vertexCount` merges and splits in total. -/
+{name}`vertexCount` merges and splits in total. -/
 theorem card_merge_add_card_split_toWeb (f : WebExpr Λ s t) :
     Nat.card f.toWeb.Merge + Nat.card f.toWeb.Split = f.vertexCount := by
   induction f with
@@ -97,8 +103,8 @@ theorem card_vertex_toClosedWeb (f : WebExpr Λ [] []) :
     Nat.card f.toClosedWeb.Vertex = f.vertexCount := by
   rw [toClosedWeb_def, WebWithBoundary.card_vertex_toClosedWeb, card_merge_add_card_split_toWeb]
 
-/-- **A cup followed by a cap is one circle.** The closed web of `WebExpr.circle a b` is a
-single vertex-free circle labelled `a`, not the empty web. -/
+/-- *A cup followed by a cap is one circle.* The closed web of {lean}`WebExpr.circle a b` is a
+single vertex-free circle labelled {lean}`a`, not the empty web. -/
 theorem nonempty_iso_toClosedWeb_circle_circle (a : Λ) (b : Bool) :
     Nonempty ((circle a b).toClosedWeb.Iso (LabeledClosedWeb.circle.{0} a)) := by
   rw [toClosedWeb_def, circle_def, toWeb_comp, toWeb_cup, toWeb_cap]

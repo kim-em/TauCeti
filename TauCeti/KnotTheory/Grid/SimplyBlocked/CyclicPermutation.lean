@@ -8,40 +8,44 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Grading.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic permutations of the simply blocked grid complex
 
-Cyclically permuting the rows of a grid diagram fixes every `O`-marking column, so the row
-relabeling of grid chains commutes with setting `V_i = 0` and intertwines the simply blocked
-differentials with the same blocked column `i`. Cyclically permuting the columns moves the
-`O`-marking of column `i` to column `finRotate n i`. The column relabeling therefore renames the
-surviving variables along the same permutation, as `TauCeti.simplyBlockedRenameEquiv` does, and
-intertwines the differential blocking column `i` with the one blocking column `finRotate n i`.
+Cyclically permuting the rows of a grid diagram fixes every $`O`-marking column, so the row
+relabeling of grid chains commutes with setting $`V_i = 0` and intertwines the simply blocked
+differentials with the same blocked column $`i`. Cyclically permuting the columns moves the
+$`O`-marking of column $`i` to column {forward_lean}`finRotate n i`. The column relabeling therefore
+renames the surviving variables along the same permutation, as
+{name}`TauCeti.simplyBlockedRenameEquiv` does, and intertwines the differential blocking column $`i`
+with the one blocking column {forward_lean}`finRotate n i`.
 
-Both relabelings also identify the homogeneous pieces of the `(O-Maslov, Alexander)` bigrading of
+Both relabelings also identify the homogeneous pieces of the (O-Maslov, Alexander) bigrading of
 an odd-component grid in both directions.
 
-The column relabeling `TauCeti.GridChain.simplyBlockedRelabelColumnsEquiv` is defined, and both
-relabelings commute with specialization, for arbitrary permutations in
-`TauCeti.KnotTheory.Grid.SimplyBlocked.Basic`; only the comparison of differentials needs a cyclic
-permutation, since only cyclic permutations carry empty rectangles on the torus to empty
+The column relabeling {name}`TauCeti.GridChain.simplyBlockedRelabelColumnsEquiv` is defined, and
+both relabelings commute with specialization, for arbitrary permutations in
+{module}`TauCeti.KnotTheory.Grid.SimplyBlocked.Basic`; only the comparison of differentials needs a
+cyclic permutation, since only cyclic permutations carry empty rectangles on the torus to empty
 rectangles. The chain identities hold over any commutative semiring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.simplyBlockedDifferential_relabelRows_finRotate_apply` and
-  `TauCeti.GridDiagram.simplyBlockedDifferential_relabelColumns_finRotate_apply`: the cyclic
-  relabelings intertwine the simply blocked differentials.
-* `TauCeti.OddComponentGridDiagram.relabelRowsEquiv_mem_bigradedChainHatPiece_iff` and
-  `TauCeti.OddComponentGridDiagram.simplyBlockedRelabelColumnsEquiv_mem_bigradedChainHatPiece_iff`:
+* {forward}`TauCeti.GridDiagram.simplyBlockedDifferential_relabelRows_finRotate_apply` and
+  {forward}`TauCeti.GridDiagram.simplyBlockedDifferential_relabelColumns_finRotate_apply`: the
+  cyclic relabelings intertwine the simply blocked differentials.
+* {forward}`TauCeti.OddComponentGridDiagram.relabelRowsEquiv_mem_bigradedChainHatPiece_iff` and
+  {forward}`TauCeti.OddComponentGridDiagram.simplyBlockedRelabelColumnsEquiv_mem_bigradedChainHatPiece_iff`:
   they identify the homogeneous chain pieces.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1. The chain
-identities specialize `TauCeti.GridDiagram.unblockedDifferential_relabelRows_finRotate_apply` and
-`TauCeti.GridDiagram.unblockedDifferential_relabelColumns_finRotate_apply`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1. The chain
+identities specialize {name}`TauCeti.GridDiagram.unblockedDifferential_relabelRows_finRotate_apply`
+and {name}`TauCeti.GridDiagram.unblockedDifferential_relabelColumns_finRotate_apply`.
 -/
 
 public section
@@ -71,7 +75,7 @@ theorem simplyBlockedDifferential_relabelRows_finRotate_apply (c : GridChainHat 
     exact (G.unblockedDifferential_relabelRows_finRotate_apply R c).symm
 
 /-- The column relabeling by a cyclic permutation, renaming the surviving variables, intertwines
-the simply blocked differentials, with the blocked column moved to `finRotate n i`. -/
+the simply blocked differentials, with the blocked column moved to {lean}`finRotate n i`. -/
 @[simp]
 theorem simplyBlockedDifferential_relabelColumns_finRotate_apply (c : GridChainHat R n i) :
     (G.relabelColumns (finRotate n)).simplyBlockedDifferential R (finRotate n i)
@@ -112,7 +116,7 @@ theorem relabelRowsEquiv_mem_bigradedChainHatPiece_iff {g : ℤ × ℤ} {c : Gri
     exact hc x e he
 
 /-- Cyclic column relabeling, renaming the surviving variables, identifies the homogeneous pieces
-of the specialized complexes blocking `i` and `finRotate n i`.
+of the specialized complexes blocking {lean}`i` and {lean}`finRotate n i`.
 
 Not a simp lemma: the chain-piece membership criterion is already a simp lemma. -/
 theorem simplyBlockedRelabelColumnsEquiv_mem_bigradedChainHatPiece_iff {g : ℤ × ℤ}

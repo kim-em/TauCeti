@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Squares
 public import TauCeti.KnotTheory.Grid.Stabilization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangles under grid-point insertion
@@ -18,25 +21,25 @@ inserted point, and compares emptiness before and after transport.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleBetween.insertPoint`: an oriented rectangle between two grid states,
-  transported to the states obtained by inserting one point.
+* {forward}`TauCeti.GridRectangleBetween.insertPoint`: an oriented rectangle between two grid
+  states, transported to the states obtained by inserting one point.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.exists_insertPoint_eq`: every rectangle between two states with
-  a common inserted point is transported from the smaller grid.
-* `TauCeti.GridRectangleBetween.mem_coveredSquares_insertPoint`: transport preserves
+* {forward}`TauCeti.GridRectangleBetween.exists_insertPoint_eq`: every rectangle between two states
+  with a common inserted point is transported from the smaller grid.
+* {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_insertPoint`: transport preserves
   membership of embedded squares in the covered region.
-* `TauCeti.GridRectangleBetween.mem_coveredSquares_insertPoint_succ_succ`: covered-square
+* {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_insertPoint_succ_succ`: covered-square
   membership for insertion immediately after specified coordinates is detected by collapsing
-  those coordinates with `Fin.predAbove`.
-* `TauCeti.GridRectangleBetween.isEmpty_insertPoint_iff`: a transported rectangle is empty
+  those coordinates with {name}`Fin.predAbove`.
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_insertPoint_iff`: a transported rectangle is empty
   exactly when the original one is and the inserted point is not in its interior.
 
 ## References
 
 For the analogous rectangle correspondence under cyclic permutation of a grid diagram, see
-`TauCeti/KnotTheory/Grid/Differential/CyclicPermutation.lean`.
+{module -checked}`TauCeti.KnotTheory.Grid.Differential.CyclicPermutation`.
 -/
 
 public section
@@ -47,8 +50,9 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n}
 
-/-- An oriented rectangle from `x` to `y`, transported to the states obtained from `x` and `y`
-by inserting the point `(p, q)`. Its side columns are the embedded side columns. -/
+/-- An oriented rectangle from {lean}`x` to {lean}`y`, transported to the states obtained from
+{lean}`x` and {lean}`y` by inserting the point $`(p, q)`. Its side columns are the embedded side
+columns. -/
 def insertPoint (R : GridRectangleBetween x y) (p q : Fin (n + 1)) :
     GridRectangleBetween (x.insertPoint p q) (y.insertPoint p q) where
   left := p.succAbove R.left
@@ -140,9 +144,9 @@ theorem mem_coveredSquares_insertPoint (c r : Fin n) :
     toGridRectangle_bottom, toGridRectangle_top, insertPoint_left, insertPoint_right,
     insertPoint_bottom, insertPoint_top, Grid.mem_cIco_succAbove_succAbove]
 
-/-- When the point is inserted immediately after the column `i` and the row `j`, a square of
-the larger grid is covered by a transported rectangle exactly when its collapse under
-`Fin.predAbove` is covered by the original rectangle. -/
+/-- When the point is inserted immediately after the column {lean}`i` and the row {lean}`j`, a
+square of the larger grid is covered by a transported rectangle exactly when its collapse under
+{name}`Fin.predAbove` is covered by the original rectangle. -/
 theorem mem_coveredSquares_insertPoint_succ_succ (i j : Fin n) (a : Fin (n + 1) × Fin (n + 1)) :
     a ∈ (R.insertPoint i.succ j.succ).toGridRectangle.coveredSquares ↔
       (i.predAbove a.1, j.predAbove a.2) ∈ R.toGridRectangle.coveredSquares := by

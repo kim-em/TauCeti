@@ -7,14 +7,18 @@ module
 
 public import TauCeti.KnotTheory.Grid.Diagram.Crossings
 public import TauCeti.KnotTheory.Grid.TorusLink.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossings of the torus link grids
 
 Every crossing of the planar diagram of the standard torus link grid
-`TauCeti.GridDiagram.torusLink p q` is negative (`TauCeti.GridDiagram.crossingSign_torusLink`).
-On the `5 × 5` trefoil grid `torusLink 1 2` there are exactly three crossings
-(`TauCeti.GridDiagram.crossings_torusLink_one_two`). These are the signs of the left-handed
+{forward_lean}`TauCeti.GridDiagram.torusLink p q` is negative
+({forward}`TauCeti.GridDiagram.crossingSign_torusLink`). On the $`5 \times 5` trefoil grid
+{forward_lean (ns := TauCeti.GridDiagram)}`torusLink 1 2` there are exactly three crossings
+({forward}`TauCeti.GridDiagram.crossings_torusLink_one_two`). These are the signs of the left-handed
 trefoil, the mirror of the positive torus knot.
 -/
 
@@ -26,11 +30,11 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- **Every crossing of a torus link grid is negative.** In the first `p + 1` columns the vertical
-segment runs down from the `X`-marking `q + 1` rows above the diagonal, and every crossing on it
-lies in a row whose horizontal segment runs to the left; in the last `q + 1` columns the vertical
-segment runs up, and every crossing on it lies in a row whose horizontal segment runs to the
-right. -/
+/-- *Every crossing of a torus link grid is negative.* In the first $`p + 1` columns the vertical
+segment runs down from the {name}`X`-marking $`q + 1` rows above the diagonal, and every crossing on
+it lies in a row whose horizontal segment runs to the left; in the last $`q + 1` columns the
+vertical segment runs up, and every crossing on it lies in a row whose horizontal segment runs to
+the right. -/
 theorem crossingSign_torusLink (p q : ℕ) {x : Fin (p + 1 + (q + 1)) × Fin (p + 1 + (q + 1))}
     (hx : x ∈ (torusLink p q).crossings) : (torusLink p q).crossingSign x = -1 := by
   obtain ⟨c, r⟩ := x
@@ -56,7 +60,8 @@ theorem crossingSign_torusLink (p q : ℕ) {x : Fin (p + 1 + (q + 1)) × Fin (p 
   have := d.isLt
   omega
 
-/-- The crossings of the `5 × 5` trefoil grid: the squares `(1, 3)`, `(2, 1)` and `(3, 2)`. -/
+/-- The crossings of the $`5 \times 5` trefoil grid: the squares $`(1, 3)`, $`(2, 1)` and $`(3, 2)`.
+-/
 theorem crossings_torusLink_one_two :
     (torusLink 1 2).crossings = {(1, 3), (2, 1), (3, 2)} := by
   ext ⟨c, r⟩
@@ -66,7 +71,7 @@ theorem crossings_torusLink_one_two :
   revert c r
   decide
 
-/-- The `5 × 5` trefoil grid has three crossings. -/
+/-- The $`5 \times 5` trefoil grid has three crossings. -/
 theorem card_crossings_torusLink_one_two : (torusLink 1 2).crossings.card = 3 := by
   rw [crossings_torusLink_one_two]
   decide

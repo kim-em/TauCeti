@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.BraidWord.Alexander.Basic
 public import TauCeti.KnotTheory.Burau.MinorsIdeal
 
+set_option doc.verso true
+
 /-!
 # The Alexander ideal of a braid diagram
 
@@ -17,15 +19,17 @@ braid. This identifies the diagram presentation algorithm with the Burau determi
 at the level of Alexander ideals, including links and words with crossing-free components.
 It does not choose a Conway-normalized generator of that ideal.
 
-The comparison combines `BraidWord.elementaryIdeal_closure`, which identifies diagram ideals
-with Burau minors, and `MarkovBraid.minorsIdeal_range_burau_sub_one_eq_span_burauAlexander`,
+The comparison combines
+{name (full := TauCeti.BraidWord.elementaryIdeal_closure)}`BraidWord.elementaryIdeal_closure`, which
+identifies diagram ideals with Burau minors, and
+{name (full := TauCeti.MarkovBraid.minorsIdeal_range_burau_sub_one_eq_span_burauAlexander)}`MarkovBraid.minorsIdeal_range_burau_sub_one_eq_span_burauAlexander`,
 which identifies the codimension-one minors with the corner determinant.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82
   (1974), Chapter 3, Theorem 3.11.
-* R. H. Crowell and R. H. Fox, *Introduction to Knot Theory*, Chapters VI--VII.
+* R. H. Crowell and R. H. Fox, _Introduction to Knot Theory_, Chapters VI--VII.
 -/
 
 public section

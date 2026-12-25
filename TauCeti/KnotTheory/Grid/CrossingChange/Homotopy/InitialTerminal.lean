@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Decomposition
 import TauCeti.Data.Finset.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Initial--terminal pentagon pairs in the crossing-change homotopy
 
@@ -19,17 +21,17 @@ rectangle underlies the hexagon.
 
 The matching preserves both the union and the intersection of the covered-square sets,
 after reading the second pentagon in the original diagram. Thus it preserves multiplicities,
-not just support: the composite avoids the `X`-markings and has exactly the polynomial
+not just support: the composite avoids the $`X`-markings and has exactly the polynomial
 weight of the pentagon pair. These are the initial--terminal contributions to the
 crossing-change homotopy equation. No placement assumption on the markings is needed.
 
 ## References
 
-* Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 6.1.
-* Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3.
+* Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 6.1.
+* Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3.
 
 The hexagon selection follows the initial--terminal commutation argument in
-`TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Pair`; here the crossing-change
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.Mixed.Pair`; here the crossing-change
 squares retain the bigons, so square identities replace the commutation marking estimates.
 -/
 
@@ -137,8 +139,8 @@ private theorem initialTerminal_square_match
     simp only [Finset.mem_union, Finset.mem_inter, hH]
     by_cases hcc : c = cut <;> by_cases hcr : c = recut <;> grind only
 
-/-- The square match of `exists_initialTerminal_square_match` when the second rectangle bears the
-hexagon. -/
+/-- The square match of {forward}`TauCeti.GridDiagram.exists_initialTerminal_square_match` when the
+second rectangle bears the hexagon. -/
 private theorem exists_initialTerminal_square_match_of_mem_cIoo_top
     (hturn : C.turnRow ∈ Grid.cIoo t P.top) :
     ∃ F : GridHexagonCompositeDecomposition a C.turnRow t x z,

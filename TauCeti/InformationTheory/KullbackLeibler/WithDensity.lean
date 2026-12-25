@@ -10,14 +10,16 @@ import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.InformationTheory.KullbackLeibler.KLFun
 import TauCeti.InformationTheory.KullbackLeibler.Variational
 
+set_option doc.verso true
+
 /-!
 # Relative entropy in terms of two densities
 
-For densities `p` and `q` of finite measures relative to a common reference measure, the
-integrand for relative entropy is `p log (p / q) - p + q` if `p` vanishes almost everywhere
-on the zero set of `q`. The nonnegative integral retains the value infinity when the
-log-likelihood ratio is not integrable against the first measure. If `q` has infinite
-mass and `p` still has finite mass, this integral always diverges.
+For densities $`p` and $`q` of finite measures relative to a common reference measure, the
+integrand for relative entropy is $`p \log(p / q) - p + q` if $`p` vanishes almost everywhere
+on the zero set of $`q`. The nonnegative integral retains the value infinity when the
+log-likelihood ratio is not integrable against the first measure. If $`q` has infinite
+mass and $`p` still has finite mass, this integral always diverges.
 This last case arises for Poisson intensities on unbounded windows.
 -/
 
@@ -30,8 +32,8 @@ namespace TauCeti
 
 variable {S : Type*} [MeasurableSpace S] {μ : Measure S} {p q : S → ℝ≥0}
 
-/-- The relative entropy of two finite measures with densities `p` and `q` against a common
-measure. The absolute continuity condition allows both densities to vanish together. -/
+/-- The relative entropy of two finite measures with densities {lean}`p` and {lean}`q` against a
+common measure. The absolute continuity condition allows both densities to vanish together. -/
 theorem klDiv_withDensity_withDensity (hp : AEMeasurable p μ) (hq : AEMeasurable q μ)
     (hac : ∀ᵐ u ∂μ, q u = 0 → p u = 0)
     (hp' : ∫⁻ u, p u ∂μ ≠ ∞) (hq' : ∫⁻ u, q u ∂μ ≠ ∞) :

@@ -10,65 +10,74 @@ public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Collapsed
 public import TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Link
 import TauCeti.Data.Set.Function
 import TauCeti.KnotTheory.Grid.XHomotopy.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collapsed bigrading of simply blocked grid homology of a link
 
-For a grid diagram `G` presenting an `ℓ`-component link, the unblocked grid complex `GC⁻` carries
-the (`O`-Maslov, collapsed Alexander) bigrading
-`TauCeti.GridDiagram.collapsedBigradedChainMinusGrading`, with collapsed Alexander grading
-`(M_O - M_X) / 2 - (n - ℓ) / 2`, for any number of components. The chains blocked for a set `S` of
-columns form a homogeneous submodule
-(`TauCeti.GridDiagram.isHomogeneous_blockedChains_collapsedBigradedChainMinusGrading`), so the
-partially blocked grid homology `G.partiallyBlockedHomology S` inherits the bigrading
-(`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`). When `S` contains exactly
-one column of each link component this is simply blocked grid homology `G-hat` of the link, and
-with this bigrading it is the bigraded vector space of Ozsváth--Stipsicz--Szabó, Definition 8.2.7.
+For a grid diagram $`G` presenting an $`\mathcal{l}`-component link, the unblocked grid complex
+$`GC^-` carries the ($`O`-Maslov, collapsed Alexander) bigrading
+{name}`TauCeti.GridDiagram.collapsedBigradedChainMinusGrading`, with collapsed Alexander grading
+$`(M_O - M_X) / 2 - (n - \mathcal{l}) / 2`, for any number of components. The chains blocked for a
+set $`S` of columns form a homogeneous submodule
+({forward}`TauCeti.GridDiagram.isHomogeneous_blockedChains_collapsedBigradedChainMinusGrading`), so
+the partially blocked grid homology {name}`TauCeti.GridDiagram.partiallyBlockedHomology` of $`G` and
+$`S` inherits the bigrading
+({forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`). When $`S`
+contains exactly one column of each link component this is simply blocked grid homology
+$`\widehat{G}` of the link, and with this bigrading it is the bigraded vector space of
+Ozsváth--Stipsicz--Szabó, Definition 8.2.7.
 
-* **Independence of the blocked markings, bigraded.** Changing the blocked column of a component
-  to another column of the same component along a homotopy of bidegree `(-1, -1)` between their
-  variables, such as the `X`-marking homotopies, preserves the bigrading
-  (`TauCeti.GridDiagram.isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy`). Hence any two
-  choices of one column on each component give isomorphic bigraded homologies
-  (`TauCeti.GridDiagram.exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn`,
+* *Independence of the blocked markings, bigraded.* Changing the blocked column of a component to
+  another column of the same component along a homotopy of bidegree $`(-1, -1)` between their
+  variables, such as the $`X`-marking homotopies, preserves the bigrading
+  ({forward}`TauCeti.GridDiagram.isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy`). Hence any
+  two choices of one column on each component give isomorphic bigraded homologies
+  ({forward}`TauCeti.GridDiagram.exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn`,
   Proposition 8.2.9), with pieces of equal dimension in every bidegree.
-* **Blocking one more column, bigraded.** Blocking a further column `t` on the component of a
-  blocked column splits the bidegree-`g` piece as the bidegree-`g` piece plus the
-  bidegree-`(g + (1, 1))` piece before
-  (`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`): the
-  graded form of the doubling behind `GH~ ≅ G-hat ⊗ W ^ (n - ℓ)`.
-* **Fully blocked homology.** Blocking every column gives `GH~`
-  (`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`), which this file grades by transport
-  along that identification (`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`).
+* *Blocking one more column, bigraded.* Blocking a further column $`t` on the component of a blocked
+  column splits the bidegree-$`g` piece as the bidegree-$`g` piece plus the bidegree-$`(g + (1, 1))`
+  piece before
+  ({forward}`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`):
+  the graded form of the doubling behind
+  $`\widetilde{GH} \cong \widehat{G} \otimes W^{n - \mathcal{l}}`.
+* *Fully blocked homology.* Blocking every column gives $`\widetilde{GH}`
+  ({name}`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`), which this file grades by
+  transport along that identification
+  ({forward}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`).
 
-For a diagram with an odd number of components, `Homology/PartiallyBlocked/Bigraded.lean` compares
-this bigrading with the knot-normalized one.
+For a diagram with an odd number of components,
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Bigraded` compares this
+bigrading with the knot-normalized one.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`: the
-  (`O`-Maslov, collapsed Alexander) grading of partially blocked grid homology.
-* `TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`: the
-  (`O`-Maslov, collapsed Alexander) grading of fully blocked grid homology `GH~`.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`: the
+  ($`O`-Maslov, collapsed Alexander) grading of partially blocked grid homology.
+* {forward}`TauCeti.GridDiagram.collapsedBigradedFullyBlockedHomologyGrading`: the
+  ($`O`-Maslov, collapsed Alexander) grading of fully blocked grid homology $`\widetilde{GH}`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.mem_collapsedBigradedPartiallyBlockedHomologyGrading_piece_iff`: a class is
-  homogeneous of bidegree `g` exactly when it is the class of a chain of bidegree `g`.
-* `TauCeti.GridDiagram.isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy`: the change of one
-  blocked column along a homotopy of bidegree `(-1, -1)` has degree zero.
-* `TauCeti.GridDiagram.exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn` and
-  `TauCeti.GridDiagram.finrank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq_of_bijOn`:
+* {forward}`TauCeti.GridDiagram.mem_collapsedBigradedPartiallyBlockedHomologyGrading_piece_iff`: a
+  class is homogeneous of bidegree $`g` exactly when it is the class of a chain of bidegree $`g`.
+* {forward}`TauCeti.GridDiagram.isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy`: the change
+  of one blocked column along a homotopy of bidegree $`(-1, -1)` has degree zero.
+* {forward}`TauCeti.GridDiagram.exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn`
+  and
+  {forward}`TauCeti.GridDiagram.finrank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq_of_bijOn`:
   bigraded simply blocked homology of a link does not depend on the blocked markings.
-* `TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`: the
-  graded doubling when one more column of a blocked component is blocked.
+* {forward}`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`:
+  the graded doubling when one more column of a blocked component is blocked.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 8.2 (equation (8.2), Definition 8.2.7, Propositions 8.2.8 and
   8.2.9).
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2.
 -/
 
@@ -84,7 +93,7 @@ local notation "F" => ZMod 2
 
 /-! ### Blocked chains form a homogeneous submodule -/
 
-/-- The chains blocked for a set of columns form a homogeneous submodule of `GC⁻` for the
+/-- The chains blocked for a set of columns form a homogeneous submodule of $`GC^-` for the
 collapsed bigrading: a monomial involves a blocked variable whatever its bidegree. -/
 theorem isHomogeneous_blockedChains_collapsedBigradedChainMinusGrading (R : Type*) [CommRing R]
     (S : Finset (Fin n)) :
@@ -95,8 +104,8 @@ theorem isHomogeneous_blockedChains_collapsedBigradedChainMinusGrading (R : Type
 
 /-! ### The collapsed bigrading of partially blocked homology -/
 
-/-- Over `𝔽₂`, the unblocked differential, viewed as an `𝔽₂`-linear map, has collapsed bidegree
-`(-1, 0)`. -/
+/-- Over $`\mathbb{F}_2`, the unblocked differential, viewed as an $`\mathbb{F}_2`-linear map, has
+collapsed bidegree $`(-1, 0)`. -/
 private theorem isHomogeneous_restrictScalars_unblockedDifferential :
     LinearMap.IsHomogeneous ((G.unblockedDifferential F).restrictScalars F)
       (G.collapsedBigradedChainMinusGrading F).piece
@@ -109,10 +118,10 @@ private theorem isHomogeneous_restrictScalars_blockedChains (S : Finset (Fin n))
       ((blockedChains F S).restrictScalars F) :=
   fun g _ hc => G.isHomogeneous_blockedChains_collapsedBigradedChainMinusGrading F S g hc
 
-/-- The internal (`O`-Maslov, collapsed Alexander) grading of the partially blocked grid homology
-of the columns `S`, for a grid diagram with any number of link components: its bidegree-`g` piece
-consists of the classes of the chains of `GC⁻` of collapsed bidegree `g` whose boundaries are
-blocked. -/
+/-- The internal ({name}`O`-Maslov, collapsed Alexander) grading of the partially blocked grid
+homology of the columns {lean}`S`, for a grid diagram with any number of link components: its
+bidegree-$`g` piece consists of the classes of the chains of $`GC^-` of collapsed bidegree $`g`
+whose boundaries are blocked. -/
 noncomputable def collapsedBigradedPartiallyBlockedHomologyGrading (S : Finset (Fin n)) :
     InternalGrading F (G.partiallyBlockedHomology S) (ℤ × ℤ) :=
   (G.collapsedBigradedChainMinusGrading F).quotientHomology
@@ -121,8 +130,8 @@ noncomputable def collapsedBigradedPartiallyBlockedHomologyGrading (S : Finset (
     (G.blockedChains_le_comap_unblockedDifferential S)
     (G.isHomogeneous_restrictScalars_blockedChains S)
 
-/-- A class of partially blocked homology is homogeneous of collapsed bidegree `g` exactly when it
-is the class of a chain of collapsed bidegree `g` whose boundary is blocked. -/
+/-- A class of partially blocked homology is homogeneous of collapsed bidegree {lean}`g` exactly
+when it is the class of a chain of collapsed bidegree {lean}`g` whose boundary is blocked. -/
 theorem mem_collapsedBigradedPartiallyBlockedHomologyGrading_piece_iff {S : Finset (Fin n)}
     {g : ℤ × ℤ} {y : G.partiallyBlockedHomology S} :
     y ∈ (G.collapsedBigradedPartiallyBlockedHomologyGrading S).piece g ↔
@@ -137,11 +146,11 @@ theorem mem_collapsedBigradedPartiallyBlockedHomologyGrading_piece_iff {S : Fins
   -- values and members as the polynomial-linear originals.
   rfl
 
-/-- **Blocking one more column of a blocked component, bigraded.** If the column `i` is blocked,
-`t` is not, and `t` and `i` lie on the same link component, then the collapsed bidegree-`g` piece
-of the partially blocked homology after blocking `t` has the rank of the bidegree-`g` piece plus
-that of the bidegree-`(g + (1, 1))` piece before. The second copy is the image of an `X`-marking
-homotopy from `V_t` to `V_i`, of bidegree `(-1, -1)`. -/
+/-- *Blocking one more column of a blocked component, bigraded.* If the column {lean}`i` is blocked,
+{lean}`t` is not, and {lean}`t` and {lean}`i` lie on the same link component, then the collapsed
+bidegree-{lean}`g` piece of the partially blocked homology after blocking {lean}`t` has the rank of
+the bidegree-{lean}`g` piece plus that of the bidegree-$`(g + (1, 1))` piece before. The second copy
+is the image of an {name}`X`-marking homotopy from $`V_t` to $`V_i`, of bidegree $`(-1, -1)`. -/
 theorem rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert {S : Finset (Fin n)}
     {i t : Fin n} (hti : G.componentPerm.SameCycle t i) (hi : i ∈ S) (ht : t ∉ S) (g : ℤ × ℤ) :
     Module.rank F ((G.collapsedBigradedPartiallyBlockedHomologyGrading (insert t S)).piece g) =
@@ -185,8 +194,8 @@ section Homotopy
 variable {S : Finset (Fin n)} {i j : Fin n}
   {H : GridChainMinus F n →ₗ[MvPolynomial (Fin n) F] GridChainMinus F n}
 
-/-- Multiplication by the variable `V_k`, as an `𝔽₂`-linear map of `GC⁻`, has collapsed bidegree
-`(-2, -1)`. -/
+/-- Multiplication by the variable $`V_k`, as an $`\mathbb{F}_2`-linear map of $`GC^-`, has
+collapsed bidegree $`(-2, -1)`. -/
 private theorem isHomogeneous_X_smul (k : Fin n) :
     LinearMap.IsHomogeneous
       (DistribSMul.toLinearMap F (GridChainMinus F n)
@@ -198,9 +207,10 @@ private theorem isHomogeneous_X_smul (k : Fin n) :
     simpa only [sub_eq_add_neg, DistribSMul.toLinearMap_apply] using
       G.X_smul_mem_collapsedBigradedChainMinusPiece k hc
 
-/-- If a chain `b` of collapsed bidegree `g` has boundary blocked for `S` and `i`, then
-`V_i • a + ∂⁻ b` is blocked for `S` for some chain `a` of collapsed bidegree `g + (1, 1)`: take
-the bidegree-`(g + (1, 1))` component of any `u` with `∂⁻ b - V_i • u` blocked for `S`. -/
+/-- If a chain {lean}`b` of collapsed bidegree {lean}`g` has boundary blocked for {lean}`S` and
+{lean}`i`, then $`V_i \cdot a + \partial^- b` is blocked for {lean}`S` for some chain $`a` of
+collapsed bidegree $`g + (1, 1)`: take the bidegree-$`(g + (1, 1))` component of any $`u` with
+$`\partial^- b - V_i \cdot u` blocked for {lean}`S`. -/
 private theorem exists_X_smul_add_unblockedDifferential_mem_blockedChains {g : ℤ × ℤ}
     {b : GridChainMinus F n} (hb : b ∈ G.collapsedBigradedChainMinusPiece F g)
     (hdb : G.unblockedDifferential F b ∈ blockedChains F (insert i S)) :
@@ -238,12 +248,13 @@ variable (hi : i ∉ S) (hj : j ∉ S)
   (hH : G.unblockedDifferential F ∘ₗ H + H ∘ₗ G.unblockedDifferential F =
     (MvPolynomial.X i + MvPolynomial.X j : MvPolynomial (Fin n) F) • LinearMap.id)
 
-/-- **Changing one blocked column preserves the collapsed bigrading.** If the columns `i` and `j`
-are not in `S` and `H` is a map of collapsed bidegree `(-1, -1)` on `GC⁻` with
-`∂⁻ H + H ∂⁻ = V_i + V_j`, then the change of blocked column
-`TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy` from the partially blocked homology
-of `S` with `i` to that of `S` with `j` has degree zero. The component-path `X`-marking homotopies
-are such maps when `i` and `j` lie on the same link component. -/
+/-- *Changing one blocked column preserves the collapsed bigrading.* If the columns {lean}`i` and
+{lean}`j` are not in {lean}`S` and {lean}`H` is a map of collapsed bidegree $`(-1, -1)` on $`GC^-`
+with $`\partial^- H + H \partial^- = V_i + V_j`, then the change of blocked column
+{name}`TauCeti.GridDiagram.partiallyBlockedHomologyEquivOfHomotopy` from the partially blocked
+homology of {lean}`S` with {lean}`i` to that of {lean}`S` with {lean}`j` has degree zero. The
+component-path {name}`X`-marking homotopies are such maps when {lean}`i` and {lean}`j` lie on the
+same link component. -/
 theorem isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy
     (hHg : ∀ ⦃g : ℤ × ℤ⦄ ⦃c : GridChainMinus F n⦄, c ∈ G.collapsedBigradedChainMinusPiece F g →
       H c ∈ G.collapsedBigradedChainMinusPiece F (g - (1, 1))) :
@@ -262,10 +273,10 @@ theorem isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy
 
 end Homotopy
 
-/-- Two columns `i` and `j` on the same link component, neither in `S`, give partially blocked
-homologies of `S` with `i` and of `S` with `j` that are isomorphic by a degree-zero equivalence
-for the collapsed bigradings: the change of blocked column along a component-path `X`-marking
-homotopy. -/
+/-- Two columns {lean}`i` and {lean}`j` on the same link component, neither in {lean}`S`, give
+partially blocked homologies of {lean}`S` with {lean}`i` and of {lean}`S` with {lean}`j` that are
+isomorphic by a degree-zero equivalence for the collapsed bigradings: the change of blocked column
+along a component-path {name}`X`-marking homotopy. -/
 theorem exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_insert {S : Finset (Fin n)}
     {i j : Fin n} (hij : G.componentPerm.SameCycle i j) (hi : i ∉ S) (hj : j ∉ S) :
     ∃ e : G.partiallyBlockedHomology (insert i S) ≃ₗ[F] G.partiallyBlockedHomology (insert j S),
@@ -279,9 +290,9 @@ theorem exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_insert {S : Fi
     G.isHomogeneous_partiallyBlockedHomologyEquivOfHomotopy hi hj hH fun _ _ hc =>
       G.componentPathXHomotopy_mem_collapsedBigradedChainMinusPiece i m hc⟩
 
-/-- **Bigraded simply blocked homology of a link does not depend on the blocked markings.** Any
-two sets `S` and `S'` containing exactly one column of each link component give partially blocked
-homologies that are isomorphic by a degree-zero equivalence for the collapsed bigradings. -/
+/-- *Bigraded simply blocked homology of a link does not depend on the blocked markings.* Any two
+sets {lean}`S` and {lean}`S'` containing exactly one column of each link component give partially
+blocked homologies that are isomorphic by a degree-zero equivalence for the collapsed bigradings. -/
 theorem exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn
     {S S' : Finset (Fin n)} (hS : Set.BijOn G.componentOfColumn S Set.univ)
     (hS' : Set.BijOn G.componentOfColumn S' Set.univ) :
@@ -320,8 +331,8 @@ theorem exists_isHomogeneous_linearEquiv_partiallyBlockedHomology_of_bijOn
     obtain ⟨e₂, he₂⟩ := ih hT hcard
     exact ⟨e₁.trans e₂, by simpa using he₂.comp he₁⟩
 
-/-- **The bigraded dimensions of simply blocked homology of a link do not depend on the blocked
-markings.** For any two sets containing exactly one column of each link component, the
+/-- *The bigraded dimensions of simply blocked homology of a link do not depend on the blocked
+markings.* For any two sets containing exactly one column of each link component, the
 partially blocked homologies have pieces of the same dimension in every collapsed bidegree. -/
 theorem finrank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq_of_bijOn
     {S S' : Finset (Fin n)} (hS : Set.BijOn G.componentOfColumn S Set.univ)
@@ -333,18 +344,20 @@ theorem finrank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq_of_bij
 
 /-! ### The collapsed bigrading of fully blocked homology -/
 
-/-- The (`O`-Maslov, collapsed Alexander) grading of the fully blocked grid homology `GH~` of a
-grid diagram with any number of link components, transported from the partially blocked homology
-of every column (`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`). For an odd number of
-components it is the `(O-Maslov, Alexander)` grading shifted in the Alexander degree
-(`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq`). -/
+/-- The ({name}`O`-Maslov, collapsed Alexander) grading of the fully blocked grid homology
+$`\widetilde{GH}` of a grid diagram with any number of link components, transported from the
+partially blocked homology of every column
+({name}`TauCeti.GridDiagram.partiallyBlockedHomologyUnivEquiv`). For an odd number of components it
+is the ($`O`-Maslov, Alexander) grading shifted in the Alexander degree
+({name (scope := "TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Bigraded")}`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq`).
+-/
 noncomputable def collapsedBigradedFullyBlockedHomologyGrading :
     InternalGrading F G.fullyBlockedHomology (ℤ × ℤ) :=
   (G.collapsedBigradedPartiallyBlockedHomologyGrading Finset.univ).map
     G.partiallyBlockedHomologyUnivEquiv
 
-/-- The bidegree-`g` piece of `GH~` is the image of the bidegree-`g` piece of the partially blocked
-homology of every column. -/
+/-- The bidegree-{lean}`g` piece of $`\widetilde{GH}` is the image of the bidegree-{lean}`g` piece
+of the partially blocked homology of every column. -/
 @[simp]
 theorem collapsedBigradedFullyBlockedHomologyGrading_piece (g : ℤ × ℤ) :
     G.collapsedBigradedFullyBlockedHomologyGrading.piece g =
@@ -352,8 +365,8 @@ theorem collapsedBigradedFullyBlockedHomologyGrading_piece (g : ℤ × ℤ) :
         G.partiallyBlockedHomologyUnivEquiv.toLinearMap :=
   InternalGrading.map_piece _ _ _
 
-/-- A class of `GH~` is homogeneous of collapsed bidegree `g` exactly when the corresponding class
-of the partially blocked homology of every column is. -/
+/-- A class of $`\widetilde{GH}` is homogeneous of collapsed bidegree {lean}`g` exactly when the
+corresponding class of the partially blocked homology of every column is. -/
 theorem mem_collapsedBigradedFullyBlockedHomologyGrading_piece_iff {g : ℤ × ℤ}
     {y : G.fullyBlockedHomology} :
     y ∈ G.collapsedBigradedFullyBlockedHomologyGrading.piece g ↔

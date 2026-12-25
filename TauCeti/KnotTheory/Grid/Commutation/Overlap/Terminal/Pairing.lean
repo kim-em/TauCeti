@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Marking
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.RectangleMarking
 
+set_option doc.verso true
+
 /-!
 # Counted partners in the terminal-side self-pairing
 
@@ -16,19 +18,19 @@ side can recut to another rectangle followed by a pentagon. This happens when th
 rectangle of the recut inherits the replaced grid line. The two terms belong to the same
 coefficient sum, rather than to opposite sides of the equation.
 
-This file proves that this partner is counted by the original diagram's differential and
-pentagon map. The remaining rectangle avoids both columns involved in the commutation, so
-its previously established avoidance in the commuted diagram also gives avoidance in the
-original diagram. The partner is unique among counted recuts, has a different intermediate
-state. By `GridRectanglePentagonDecomposition.recutRightEqRightSecond_inj`, it also
-determines the original term. Thus this branch supplies distinct, unambiguous terms
-for the same-sum cancellation;
-the weight identity and assembly of the full overlap pairing are separate arguments.
+This file proves that this partner is counted by the original diagram's differential and pentagon
+map. The remaining rectangle avoids both columns involved in the commutation, so its previously
+established avoidance in the commuted diagram also gives avoidance in the original diagram. The
+partner is unique among counted recuts, has a different intermediate state. By
+{name (full := TauCeti.GridRectanglePentagonDecomposition.recutRightEqRightSecond_inj)}`GridRectanglePentagonDecomposition.recutRightEqRightSecond_inj`,
+it also determines the original term. Thus this branch supplies distinct, unambiguous terms for the
+same-sum cancellation; the weight identity and assembly of the full overlap pairing are separate
+arguments.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1.
 -/
 
 public section
@@ -69,7 +71,7 @@ theorem recutRightEqRightSecond_mem_rectanglePentagonDecompositions
 
 /-- A counted common-terminal-side term whose second recut rectangle inherits the replaced
 grid line has exactly one counted rectangle--pentagon recut. Its intermediate state differs
-from that of the original term, as recorded by `GridRectangleDecomposition.IsRecut.middle_ne`.
+from that of the original term, as recorded by {name}`GridRectangleDecomposition.IsRecut.middle_ne`.
 -/
 theorem existsUnique_counted_recut_of_right_eq_right_second
     (D : GridRectanglePentagonDecomposition C.column C.turnRow x z)

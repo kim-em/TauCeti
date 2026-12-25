@@ -21,43 +21,47 @@ set_option doc.verso true
 
 A function on the words $`\iota \to \alpha` is a _$`t`-junta_ when it depends on at most $`t`
 coordinates, that is when it is {name}`DependsOn` some set $`S` of at most $`t` coordinates.
-`TauCeti.juntaSpan R t` is the span of the $`t`-juntas with values in a semiring $`R`. These spaces
-filter the functions on the words: `juntaSpan R 0` is the constants, `juntaSpan R t` is every
-function once $`t` reaches the word length, and, for commutative $`R`, the product of an $`s`-junta
-and a $`t`-junta lies in `juntaSpan R (s + t)`. For a finite alphabet the filtration is
-multiplicative on the nose, `juntaSpan R (s + t) = juntaSpan R s * juntaSpan R t`.
+{forward}`TauCeti.juntaSpan` $`R` $`t` is the span of the $`t`-juntas with values in a semiring
+$`R`. These spaces filter the functions on the words: $`\operatorname{juntaSpan}(R, 0)` is the
+constants, $`\operatorname{juntaSpan}(R, t)` is every function once $`t` reaches the word length,
+and, for commutative $`R`, the product of an $`s`-junta and a $`t`-junta lies in
+$`\operatorname{juntaSpan}(R, s + t)`. For a finite alphabet the filtration is multiplicative on the
+nose,
+$`\operatorname{juntaSpan}(R, s + t) = \operatorname{juntaSpan}(R, s) \cdot \operatorname{juntaSpan}(R, t)`.
 
 For a finite alphabet, a function depends on the coordinates in $`S` exactly when it is a
-combination of the indicators of the cylinders `{x | ∀ i ∈ S, x i = u i}`, and as soon as there
-are at least $`t` coordinates, `juntaSpan R t` is spanned by the indicators of the cylinders over
-exactly $`t` coordinates.
+combination of the indicators of the cylinders $`\{x \mid \forall i \in S,\ x(i) = u(i)\}`, and as
+soon as there are at least $`t` coordinates, $`\operatorname{juntaSpan}(R, t)` is spanned by the
+indicators of the cylinders over exactly $`t` coordinates.
 
-The real spaces `juntaSpan ℝ t` describe the eigenspaces of the Hamming association scheme: in its
-standard order of primitive idempotents $`E_0, \ldots, E_n`, the column space of
-$`E_0 + \cdots + E_t` is `juntaSpan ℝ t` (Godsil, §4.4). That identification is not proved in this
-file. Granted it, the pairing of a set of words with the cylinder indicators over $`t` coordinates
-is what identifies Delsarte's $`t`-designs in the Hamming scheme with the orthogonal arrays of
-strength $`t` (Martin–Tanaka, Example 5.2), and the product formula is what makes the scheme
-cometric.
+The real spaces $`\operatorname{juntaSpan}(\mathbb{R}, t)` describe the eigenspaces of the Hamming
+association scheme: in its standard order of primitive idempotents $`E_0, \ldots, E_n`, the column
+space of $`E_0 + \cdots + E_t` is $`\operatorname{juntaSpan}(\mathbb{R}, t)` (Godsil, §4.4). That
+identification is not proved in this file. Granted it, the pairing of a set of words with the
+cylinder indicators over $`t` coordinates is what identifies Delsarte's $`t`-designs in the Hamming
+scheme with the orthogonal arrays of strength $`t` (Martin–Tanaka, Example 5.2), and the product
+formula is what makes the scheme cometric.
 
 ## Main definitions
 
-* `TauCeti.juntaSpan R t`: the span of the functions on words depending on at most $`t`
-  coordinates.
+* {forward}`TauCeti.juntaSpan` $`R` $`t`: the span of the functions on words depending on at most
+  $`t` coordinates.
 
 ## Main results
 
 * {forward}`TauCeti.dependsOn_iff_mem_span_indicator`: over a finite alphabet, a function depends on
   $`S` exactly when it lies in the span of the indicators of the cylinders over $`S`.
 * {forward}`TauCeti.juntaSpan_eq_span_indicator`,
-  {forward}`TauCeti.juntaSpan_eq_span_indicator_of_le_card`: `juntaSpan R t` is spanned by the
-  cylinder indicators over at most $`t` coordinates, and over exactly $`t` coordinates when there
-  are at least $`t` of them.
+  {forward}`TauCeti.juntaSpan_eq_span_indicator_of_le_card`: $`\operatorname{juntaSpan}(R, t)` is
+  spanned by the cylinder indicators over at most $`t` coordinates, and over exactly $`t`
+  coordinates when there are at least $`t` of them.
 * {forward}`TauCeti.juntaSpan_zero`, {forward}`TauCeti.juntaSpan_eq_top`: the $`0`-juntas are the
-  constants, and `juntaSpan R t` is everything once $`t` is at least the word length.
+  constants, and $`\operatorname{juntaSpan}(R, t)` is everything once $`t` is at least
+  the word length.
 * {forward}`TauCeti.juntaSpan_mul_juntaSpan_le`, {forward}`TauCeti.juntaSpan_add`: products of
-  juntas, and the equality `juntaSpan R (s + t) = juntaSpan R s * juntaSpan R t` for a finite
-  alphabet.
+  juntas, and the equality
+  $`\operatorname{juntaSpan}(R, s + t) = \operatorname{juntaSpan}(R, s) \cdot \operatorname{juntaSpan}(R, t)`
+  for a finite alphabet.
 
 ## References
 
@@ -93,7 +97,8 @@ theorem juntaSpan_def (t : ℕ) :
     juntaSpan R t = Submodule.span R {f : (ι → α) → R | ∃ S : Finset ι, #S ≤ t ∧ DependsOn f S} :=
   (rfl)
 
-/-- A function that depends on a set of at most {lean}`t` coordinates lies in `juntaSpan R t`. -/
+/-- A function that depends on a set of at most {lean}`t` coordinates lies in
+$`\operatorname{juntaSpan}(R, t)`. -/
 theorem mem_juntaSpan_of_dependsOn {t : ℕ} {f : (ι → α) → R} {S : Finset ι}
     (hf : DependsOn f S) (hS : #S ≤ t) : f ∈ juntaSpan R t :=
   Submodule.subset_span ⟨S, hS, hf⟩
@@ -110,7 +115,8 @@ theorem juntaSpan_mono : Monotone (juntaSpan R (ι := ι) (α := α)) := fun _ _
   juntaSpan_le_iff.2 fun _ _ hf hS ↦ mem_juntaSpan_of_dependsOn hf (hS.trans hst)
 
 /-- Over a finite alphabet, a function on words depends on the coordinates in {lean}`S` exactly when
-it is a linear combination of the indicators of the cylinders `{x | ∀ i ∈ S, x i = u i}`. -/
+it is a linear combination of the indicators of the cylinders
+$`\{x \mid \forall i \in S,\ x(i) = u(i)\}`. -/
 theorem dependsOn_iff_mem_span_indicator [Finite α] {f : (ι → α) → R} {S : Finset ι} :
     DependsOn f S ↔ f ∈ Submodule.span R
       (Set.range fun u : ι → α ↦ {x | ∀ i ∈ S, x i = u i}.indicator 1) := by
@@ -202,8 +208,8 @@ theorem juntaSpan_zero : juntaSpan R (ι := ι) (α := α) 0 = 1 := by
       exact ⟨f z, funext fun x ↦ hf.empty z x⟩
   · exact mem_juntaSpan_of_dependsOn (S := ∅) (fun _ _ _ ↦ rfl) le_rfl
 
-/-- The product of the submodules {lean}`juntaSpan R s` and `juntaSpan R t` lies in
-`juntaSpan R (s + t)`. -/
+/-- The product of the submodules {lean}`juntaSpan R s` and $`\operatorname{juntaSpan}(R, t)` lies
+in $`\operatorname{juntaSpan}(R, s + t)`. -/
 theorem juntaSpan_mul_juntaSpan_le (s t : ℕ) :
     juntaSpan R (ι := ι) (α := α) s * juntaSpan R t ≤ juntaSpan R (s + t) := by
   classical
@@ -214,8 +220,8 @@ theorem juntaSpan_mul_juntaSpan_le (s t : ℕ) :
   rw [coe_union]
   exact hf.mul hg
 
-/-- The product of an element of {lean}`juntaSpan R s` and one of `juntaSpan R t` lies in
-`juntaSpan R (s + t)`. -/
+/-- The product of an element of {lean}`juntaSpan R s` and one of $`\operatorname{juntaSpan}(R, t)`
+lies in $`\operatorname{juntaSpan}(R, s + t)`. -/
 theorem mul_mem_juntaSpan {s t : ℕ} {f g : (ι → α) → R} (hf : f ∈ juntaSpan R s)
     (hg : g ∈ juntaSpan R t) : f * g ∈ juntaSpan R (s + t) :=
   juntaSpan_mul_juntaSpan_le s t (Submodule.mul_mem_mul hf hg)

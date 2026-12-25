@@ -7,58 +7,61 @@ module
 
 public import TauCeti.KnotTheory.Grid.Filtered.Basic
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander filtration of the filtered grid complex
 
-The filtered grid differential (`TauCeti.KnotTheory.Grid.Filtered.Basic`) counts every empty
-rectangle, each weighted by the monomial `V^{O(r)}` of the `O`-markings it covers. With the
-standard convention of `Grading/Unblocked/Chain.lean`, in which `V_c` has `O`-Maslov degree `-2`
-and Alexander degree `-1`, a rectangle `r` from `x` to `y` gives a term `V^{O(r)} · y` of Maslov
-grading `M_O(x) - 1` and of Alexander grading `A(x) - #(X ∩ r)`: it lowers the Alexander grading by
-the number of `X`-markings it covers.
+The filtered grid differential ({module}`TauCeti.KnotTheory.Grid.Filtered.Basic`) counts every empty
+rectangle, each weighted by the monomial $`V^{O(r)}` of the $`O`-markings it covers. With the
+standard convention of {module}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`, in which $`V_c`
+has $`O`-Maslov degree $`-2` and Alexander degree $`-1`, a rectangle $`r` from $`x` to $`y` gives a
+term $`V^{O(r)} \cdot y` of Maslov grading $`M_O(x) - 1` and of Alexander grading
+$`A(x) - \#(X \cap r)`: it lowers the Alexander grading by the number of $`X`-markings it covers.
 
 So the filtered differential still lowers the Maslov grading by exactly one
-(`GridDiagram.isWeightedHomogeneous_filteredCoefficient`), but it no longer preserves the
-Alexander grading; it only never raises it. The level `F_a` of the *Alexander filtration*
-consists of the chains all of whose monomials `V^e · x` have Alexander grading
-`A(x) - |e| ≤ a`. It is a submodule over the polynomial ring, since every variable lowers the
-Alexander grading, and the filtered differential maps it into itself. The rectangles that preserve
-the Alexander grading are exactly those covering no `X`-marking, which are the rectangles of the
-unblocked differential `∂⁻`. Hence on `F_a` the filtered differential agrees with `∂⁻` up to terms
-in `F_{a-1}`: the associated graded complex of the filtered grid complex is the unblocked grid
-complex `GC⁻`. The filtration is exhaustive and separated.
+({forward (full := TauCeti.GridDiagram.isWeightedHomogeneous_filteredCoefficient)}`GridDiagram.isWeightedHomogeneous_filteredCoefficient`),
+but it no longer preserves the Alexander grading; it only never raises it. The level $`F_a` of the
+_Alexander filtration_ consists of the chains all of whose monomials $`V^e \cdot x` have Alexander
+grading $`A(x) - |e| \le a`. It is a submodule over the polynomial ring, since every variable lowers
+the Alexander grading, and the filtered differential maps it into itself. The rectangles that
+preserve the Alexander grading are exactly those covering no $`X`-marking, which are the rectangles
+of the unblocked differential $`\partial^-`. Hence on $`F_a` the filtered differential agrees with
+$`\partial^-` up to terms in $`F_{a-1}`: the associated graded complex of the filtered grid complex
+is the unblocked grid complex $`GC^-`. The filtration is exhaustive and separated.
 
-As for the Alexander grading of `GC⁻`, the integer Alexander grading requires a grid diagram with
+As for the Alexander grading of $`GC^-`, the integer Alexander grading requires a grid diagram with
 an odd number of link components, so the filtration is defined for
-`TauCeti.OddComponentGridDiagram`.
+{name}`TauCeti.OddComponentGridDiagram`.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.alexanderFiltration`: the level `F_a` of the Alexander
-  filtration, a submodule of `GC⁻` over the polynomial ring.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderFiltration`: the level $`F_a` of the Alexander
+  filtration, a submodule of $`GC^-` over the polynomial ring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.isWeightedHomogeneous_filteredCoefficient`: with every variable of weight
-  `-2`, each matrix coefficient of the filtered differential from `x` to `y` is weighted homogeneous
-  of degree `M_O(x) - 1 - M_O(y)`.
-* `TauCeti.OddComponentGridDiagram.alexanderFiltration_mono`,
-  `TauCeti.OddComponentGridDiagram.iSup_alexanderFiltration_eq_top` and
-  `TauCeti.OddComponentGridDiagram.iInf_alexanderFiltration_eq_bot`: the levels increase with `a`,
-  and the filtration is exhaustive and separated.
-* `TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderFiltration`: each variable `V_i` lowers the
-  filtration level by one.
-* `TauCeti.OddComponentGridDiagram.alexanderChainMinusPiece_le_alexanderFiltration`: the
-  Alexander-homogeneous chains of degree `a` lie in `F_a`.
-* `TauCeti.OddComponentGridDiagram.filteredDifferential_mem_alexanderFiltration`: the filtered
-  differential preserves each level `F_a`.
-* `filteredDifferential_sub_unblockedDifferential_mem_alexanderFiltration`:
-  on `F_a` the filtered differential differs from `∂⁻` by a chain in `F_{a-1}`.
+* {forward}`TauCeti.GridDiagram.isWeightedHomogeneous_filteredCoefficient`: with every variable of
+  weight $`-2`, each matrix coefficient of the filtered differential from $`x` to $`y` is weighted
+  homogeneous of degree $`M_O(x) - 1 - M_O(y)`.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderFiltration_mono`,
+  {forward}`TauCeti.OddComponentGridDiagram.iSup_alexanderFiltration_eq_top` and
+  {forward}`TauCeti.OddComponentGridDiagram.iInf_alexanderFiltration_eq_bot`: the levels increase
+  with $`a`, and the filtration is exhaustive and separated.
+* {forward}`TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderFiltration`: each variable $`V_i`
+  lowers the filtration level by one.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderChainMinusPiece_le_alexanderFiltration`: the
+  Alexander-homogeneous chains of degree $`a` lie in $`F_a`.
+* {forward}`TauCeti.OddComponentGridDiagram.filteredDifferential_mem_alexanderFiltration`: the
+  filtered differential preserves each level $`F_a`.
+* {forward (full := TauCeti.OddComponentGridDiagram.filteredDifferential_sub_unblockedDifferential_mem_alexanderFiltration)}`filteredDifferential_sub_unblockedDifferential_mem_alexanderFiltration`:
+  on $`F_a` the filtered differential differs from $`\partial^-` by a chain in $`F_{a-1}`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 13 (the Alexander filtration of the grid complex and its
   associated graded complex).
 -/
@@ -73,9 +76,9 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
 
-/-- **The filtered differential lowers the `O`-Maslov grading by one**, in the form of its matrix
-coefficients: with every variable of weight `-2`, the coefficient from `x` to `y` is weighted
-homogeneous of degree `M_O(x) - 1 - M_O(y)`. -/
+/-- *The filtered differential lowers the {name}`O`-Maslov grading by one*, in the form of its
+matrix coefficients: with every variable of weight $`-2`, the coefficient from {lean}`x` to
+{lean}`y` is weighted homogeneous of degree $`M_O(x) - 1 - M_O(y)`. -/
 theorem isWeightedHomogeneous_filteredCoefficient (x y : GridState n) :
     IsWeightedHomogeneous (fun _ : Fin n ↦ (-2 : ℤ)) (G.filteredCoefficient R x y)
       (G.maslovOℤ x - 1 - G.maslovOℤ y) := by
@@ -92,8 +95,8 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- The level `F_a` of the Alexander filtration of the grid chain module `GC⁻`: the chains all of
-whose monomials `V^e · x` have Alexander grading `A(x) - |e| ≤ a`. Each variable lowers the
+/-- The level $`F_a` of the Alexander filtration of the grid chain module $`GC^-`: the chains all of
+whose monomials $`V^e \cdot x` have Alexander grading $`A(x) - |e| \le a`. Each variable lowers the
 Alexander grading, so this is a submodule over the polynomial ring. -/
 def alexanderFiltration (a : ℤ) : Submodule (MvPolynomial (Fin n) R) (GridChainMinus R n) where
   carrier := {c | ∀ x : GridState n, ∀ e ∈ (c x).support, G.alexanderℤ x - (e.degree : ℤ) ≤ a}
@@ -113,8 +116,8 @@ def alexanderFiltration (a : ℤ) : Submodule (MvPolynomial (Fin n) R) (GridChai
     omega
 
 variable {G R} in
-/-- A chain lies in the level `F_a` of the Alexander filtration exactly when every monomial
-`V^e · x` occurring in it has Alexander grading `A(x) - |e| ≤ a`. -/
+/-- A chain lies in the level $`F_a` of the Alexander filtration exactly when every monomial
+$`V^e \cdot x` occurring in it has Alexander grading $`A(x) - |e| \le a`. -/
 @[simp]
 theorem mem_alexanderFiltration {a : ℤ} {c : GridChainMinus R n} :
     c ∈ G.alexanderFiltration R a ↔
@@ -125,8 +128,8 @@ theorem mem_alexanderFiltration {a : ℤ} {c : GridChainMinus R n} :
 theorem alexanderFiltration_mono : Monotone (G.alexanderFiltration R) :=
   fun _ _ hab _ hc x e he ↦ (hc x e he).trans hab
 
-/-- **The variable `V_i` has Alexander degree `-1`**: multiplying a chain in the level `F_a` by a
-variable gives a chain in `F_{a-1}`. -/
+/-- *The variable $`V_i` has Alexander degree $`-1`*: multiplying a chain in the level $`F_a` by a
+variable gives a chain in $`F_{a-1}`. -/
 theorem X_smul_mem_alexanderFiltration (i : Fin n) {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderFiltration R a) :
     (X i : MvPolynomial (Fin n) R) • c ∈ G.alexanderFiltration R (a - 1) := by
@@ -139,7 +142,7 @@ theorem X_smul_mem_alexanderFiltration (i : Fin n) {a : ℤ} {c : GridChainMinus
   have h := hc x f hf
   omega
 
-/-- The Alexander-homogeneous chains of degree `a` lie in the level `F_a`. -/
+/-- The Alexander-homogeneous chains of degree {lean}`a` lie in the level $`F_a`. -/
 theorem alexanderChainMinusPiece_le_alexanderFiltration (a : ℤ) :
     G.alexanderChainMinusPiece R a ≤ (G.alexanderFiltration R a).restrictScalars R :=
   fun _ hc x e he ↦ (G.mem_alexanderChainMinusPiece.mp hc x e he).le
@@ -163,9 +166,9 @@ theorem iInf_alexanderFiltration_eq_bot : ⨅ a, G.alexanderFiltration R a = ⊥
   have h := (Submodule.mem_iInf _).mp hc (G.alexanderℤ x - (e.degree : ℤ) - 1) x e he
   omega
 
-/-- The common estimate behind both filtration statements: if every rectangle of a family covers
-at least `k` of the `X`-markings, then the matrix map counting that family with the weights
-`V^{O(r)}` sends `F_a` into `F_{a-k}`. -/
+/-- The common estimate behind both filtration statements: if every rectangle of a family covers at
+least {lean}`k` of the {name}`X`-markings, then the matrix map counting that family with the weights
+$`V^{O(r)}` sends $`F_a` into $`F_{a-k}`. -/
 private theorem le_of_mem_support_sum_mul_sum_OMonomial {a : ℤ} (k : ℕ)
     (s : ∀ x y : GridState n, Finset (GridRectangleBetween x y))
     (hs : ∀ x y, ∀ r ∈ s x y, k ≤ (G.val.XSet ∩ r.toGridRectangle.coveredSquares).card)
@@ -188,7 +191,7 @@ private theorem le_of_mem_support_sum_mul_sum_OMonomial {a : ℤ} (k : ℕ)
   rw [hdeg]
   omega
 
-/-- **The filtered differential respects the Alexander filtration**: it maps each level `F_a` into
+/-- *The filtered differential respects the Alexander filtration*: it maps each level $`F_a` into
 itself, since no rectangle raises the Alexander grading. -/
 theorem filteredDifferential_mem_alexanderFiltration {a : ℤ} {c : GridChainMinus R n}
     (hc : c ∈ G.alexanderFiltration R a) :
@@ -203,10 +206,10 @@ end CommSemiring
 
 variable [CommRing R]
 
-/-- **The associated graded complex of the filtered grid complex is `GC⁻`**: on the level `F_a`
-the filtered differential differs from the unblocked differential `∂⁻` by a chain in `F_{a-1}`.
-The extra terms come from the rectangles covering an `X`-marking, each of which lowers the
-Alexander grading. -/
+/-- *The associated graded complex of the filtered grid complex is $`GC^-`*: on the level $`F_a` the
+filtered differential differs from the unblocked differential $`\partial^-` by a chain in
+$`F_{a-1}`. The extra terms come from the rectangles covering an {name}`X`-marking, each of which
+lowers the Alexander grading. -/
 theorem filteredDifferential_sub_unblockedDifferential_mem_alexanderFiltration {a : ℤ}
     {c : GridChainMinus R n} (hc : c ∈ G.alexanderFiltration R a) :
     G.val.filteredDifferential R c - G.val.unblockedDifferential R c ∈

@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Disjoint
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 
+set_option doc.verso true
+
 /-!
 # Disjoint-side pairing for initial-side pentagons
 
@@ -21,7 +23,7 @@ Consequently the two orders of counted disjoint-side domains have equal total mo
 weight. This is the initial-side part of the disjoint contribution to the commutation
 chain-map equation. Domains with common sides are not included in this pairing.
 
-The argument follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The argument follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Section 5.1, and the existing terminal-side disjoint-domain pairing.
 -/
 

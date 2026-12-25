@@ -8,42 +8,47 @@ module
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of a braid word is a first Reidemeister move
 
 The Markov stabilization move adds a strand to a braid and crosses it once, in either sense, with
-the previous last strand. On braid words it is `TauCeti.BraidWord.stabilize`, which places the new
-letter `σ (Fin.last n) ^ ε` at the top of the word. In the closure of the stabilized word the new
-strand runs from the new crossing back to it through the closure, meeting no other crossing, so it
-is a small loop: the closure gains a kink. This file proves that the closures before and after
+the previous last strand. On braid words it is {name}`TauCeti.BraidWord.stabilize`, which places the
+new letter {forward_lean (ns := TauCeti)}`BraidGroup.sigma (n := n + 2) (Fin.last n) ^ (ε : ℤ)` at
+the top of the word. In the closure of the stabilized word the new strand runs from the new
+crossing back to it through the closure, meeting no other crossing, so
+it is a small loop: the closure gains a kink. This file proves that the closures before and after
 stabilization are Reidemeister equivalent, which is the diagram-level content of the stabilization
-moves of `TauCeti.IsMarkovMove`.
+moves of {name}`TauCeti.IsMarkovMove`.
 
 ## Main results
 
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_stabilize`: the closure of a stabilized braid word
-  is Reidemeister equivalent to the closure of the original word.
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_stabilize`: the closure of a stabilized
+  braid word is Reidemeister equivalent to the closure of the original word.
 
 ## Implementation notes
 
-There are two cases. If some letter of `w` involves its last strand position, the kink lies on the
-arc of the closure of `w` leaving the topmost such crossing upwards, which runs through the closure
+There are two cases. If some letter of $`w` involves its last strand position, the kink lies on the
+arc of the closure of $`w` leaving the topmost such crossing upwards, which runs through the closure
 back to the lowest one. The closure of the stabilized word is then
-`TauCeti.OrientedPDCode.reidemeisterOne` applied to that arc, with the new crossing read from its
-slot `2` (two applications of `TauCeti.OrientedPDCode.rotateCrossing`) and crossings and half-edges
-renamed. Otherwise the last strand position of `w` closes up to a crossing-free circle, and the
-stabilized closure adds a kink to that circle, `TauCeti.OrientedPDCode.adjoinKink`. In both cases
-the arcs are compared through `TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`, at the
-slots where strands leave their crossings.
+{name}`TauCeti.OrientedPDCode.reidemeisterOne` applied to that arc, with the new crossing read from
+its slot $`2` (two applications of {name}`TauCeti.OrientedPDCode.rotateCrossing`) and crossings and
+half-edges renamed. Otherwise the last strand position of $`w` closes up to a crossing-free circle,
+and the stabilized closure adds a kink to that circle, {name}`TauCeti.OrientedPDCode.adjoinKink`. In
+both cases the arcs are compared through
+{name}`TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`, at the slots where strands leave
+their crossings.
 
 ## References
 
-* A. A. Markov, *Über die freie Äquivalenz der geschlossenen Zöpfe*, Rec. Math. Moscou 1 (1935),
+* A. A. Markov, _Über die freie Äquivalenz der geschlossenen Zöpfe_, Rec. Math. Moscou 1 (1935),
   73-78.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 and
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 and
   Proposition 16.10.
 -/
 
@@ -57,7 +62,7 @@ open BraidGroup PDCode
 
 variable {n : ℕ} (w : BraidWord (n + 1)) (ε : ℤˣ)
 
-/-- The crossings of the stabilized word: those of `w`, followed by the new one. -/
+/-- The crossings of the stabilized word: those of {lean}`w`, followed by the new one. -/
 private def stabilizeCrossingEquiv : Fin (w.length + 1) ≃ Fin (w.stabilize ε).length :=
   finCongr (length_stabilize w ε).symm
 
@@ -150,7 +155,7 @@ private theorem crossingsAt_stabilize_last :
     simp
 
 /-- On an old strand position other than the last, the stabilized word passes through the old
-crossings as `w` does. -/
+crossings as {lean}`w` does. -/
 private theorem nextCrossing_stabilize_castSucc {p : Fin (n + 1)} (hp : p ≠ Fin.last n)
     (j : Fin w.length) :
     (w.stabilize ε).nextCrossing p.castSucc (w.oldCrossing ε j) =
@@ -159,7 +164,7 @@ private theorem nextCrossing_stabilize_castSucc {p : Fin (n + 1)} (hp : p ≠ Fi
     List.formPerm_map_apply (w.oldCrossing_injective ε), nextCrossing_def]
 
 /-- On the last old position, the stabilized word passes through the new crossing right after the
-topmost old crossing `t`. -/
+topmost old crossing {lean}`t`. -/
 private theorem nextCrossing_stabilize_castSucc_last {l : List (Fin w.length)} {t : Fin w.length}
     (hl : w.crossingsAt (Fin.last n) = l ++ [t]) :
     (w.stabilize ε).nextCrossing (Fin.last n).castSucc =
@@ -181,7 +186,7 @@ private theorem nextCrossing_stabilize_last :
     (w.stabilize ε).nextCrossing (Fin.last (n + 1)) = 1 := by
   rw [nextCrossing_def, crossingsAt_stabilize_last, List.formPerm_singleton]
 
-/-- The old crossings enter and leave the old positions at the same slots as in `w`. -/
+/-- The old crossings enter and leave the old positions at the same slots as in {lean}`w`. -/
 private theorem incomingSlot_stabilize_oldCrossing {j : Fin w.length} {p : Fin (n + 1)}
     (hj : j ∈ w.crossingsAt p) :
     (w.stabilize ε).incomingSlot (w.oldCrossing ε j) p.castSucc = w.incomingSlot j p := by
@@ -206,7 +211,7 @@ private theorem outgoingSlot_stabilize_oldCrossing {j : Fin w.length} {p : Fin (
   · rw [hs, outgoingSlot_strand]
   · rw [hs', outgoingSlot_strandSucc]
 
-/-- The new crossing is entered from below at slot `3` on the last old position. -/
+/-- The new crossing is entered from below at slot $`3` on the last old position. -/
 private theorem incomingSlot_stabilize_newCrossing_castSucc :
     (w.stabilize ε).incomingSlot (w.newCrossing ε) (Fin.last n).castSucc = 3 := by
   have hs := (w.stabilize ε).incomingSlot_strand (w.newCrossing ε)
@@ -242,10 +247,10 @@ private theorem card_crossingsAt_stabilize_eq_nil :
   rw [Fin.sum_univ_castSucc (n := n), Fin.sum_univ_castSucc (n := n)]
   simp [Fin.castSucc_ne_last]
 
-/-! ### Facts about the closure of `w` -/
+/-! ### Facts about the closure of $`w` -/
 
-/-- `TauCeti.BraidWord.edgePair_closure_outgoingSlot` with the half-edges of the closure written
-as crossing slots. -/
+/-- {name}`TauCeti.BraidWord.edgePair_closure_outgoingSlot` with the half-edges of the closure
+written as crossing slots. -/
 private theorem edgePair_closure_crossingSlotEquiv_outgoingSlot {j : Fin w.length} {p : Fin (n + 1)}
     (hj : j ∈ w.crossingsAt p) :
     w.closure.edgePair.val (crossingSlotEquiv w.length (j, w.outgoingSlot j p)) =
@@ -255,24 +260,24 @@ private theorem edgePair_closure_crossingSlotEquiv_outgoingSlot {j : Fin w.lengt
 
 /-! ### Case one: the last old position meets a crossing
 
-Write the crossings on the last old position, from the bottom, as `l ++ [t]`. The arc of the
-closure of `w` leaving the topmost crossing `t` upwards runs through the closure back to the
-lowest crossing on that position. The stabilized closure is the closure of `w` with a kink added
-to that arc, its new crossing read from slot `2`. -/
+Write the crossings on the last old position, from the bottom, as $`l ++ [t]`. The arc of the
+closure of $`w` leaving the topmost crossing $`t` upwards runs through the closure back to the
+lowest crossing on that position. The stabilized closure is the closure of $`w` with a kink added
+to that arc, its new crossing read from slot $`2`. -/
 
-/-- The half-edge at which the arc leaving `t` upwards along the last old position enters the
+/-- The half-edge at which the arc leaving {lean}`t` upwards along the last old position enters the
 next crossing. -/
 private def kinkHalfEdge (t : Fin w.length) : Fin (4 * w.length) :=
   crossingSlotEquiv w.length
     (w.nextCrossing (Fin.last n) t, w.incomingSlot (w.nextCrossing (Fin.last n) t) (Fin.last n))
 
-/-- The closure of `w` with a kink added to the arc ending at `w.kinkHalfEdge t`, the new crossing
-read from slot `2`. -/
+/-- The closure of {lean}`w` with a kink added to the arc ending at {lean}`w.kinkHalfEdge t`, the
+new crossing read from slot $`2`. -/
 private def kinkCode (t : Fin w.length) : OrientedPDCode (w.length + 1) :=
   (((w.closure.reidemeisterOne (w.kinkHalfEdge t) (decide (ε = 1))).rotateCrossing
     (Fin.last _)).rotateCrossing (Fin.last _))
 
-/-- The half-edge renaming identifying `w.kinkCode ε t` with the stabilized closure. -/
+/-- The half-edge renaming identifying {lean}`w.kinkCode ε t` with the stabilized closure. -/
 private def kinkHalf (t : Fin w.length) :
     Fin (4 * (w.length + 1)) ≃ Fin (4 * (w.stabilize ε).length) :=
   (w.kinkCode ε t).halfEdge.symm.trans (crossingBlockEquiv (w.stabilizeCrossingEquiv ε))
@@ -329,8 +334,9 @@ private theorem kinkCode_edgePair :
 
 variable {ε t} {l : List (Fin w.length)}
 
-/-- Along the last old position, the stabilized word leaves the topmost old crossing `t` for the
-new crossing, and the new crossing for the lowest old crossing; elsewhere it follows `w`. -/
+/-- Along the last old position, the stabilized word leaves the topmost old crossing {lean}`t` for
+the new crossing, and the new crossing for the lowest old crossing; elsewhere it follows {lean}`w`.
+-/
 private theorem nextCrossing_stabilize_oldCrossing (hl : w.crossingsAt (Fin.last n) = l ++ [t])
     {j : Fin w.length} {p : Fin (n + 1)} (hj : j ∈ w.crossingsAt p)
     (hjt : ¬(p = Fin.last n ∧ j = t)) :
@@ -357,14 +363,14 @@ private theorem nextCrossing_stabilize_newCrossing (hl : w.crossingsAt (Fin.last
   rw [w.nextCrossing_stabilize_castSucc_last ε hl, Equiv.Perm.mul_apply, Equiv.swap_apply_right,
     List.formPerm_map_apply (w.oldCrossing_injective ε), nextCrossing_def]
 
-/-- The arc of the closure of `w` leaving `t` upwards is the arc the kink cuts. -/
+/-- The arc of the closure of {lean}`w` leaving {lean}`t` upwards is the arc the kink cuts. -/
 private theorem edgePair_closure_kinkHalfEdge (ht : t ∈ w.crossingsAt (Fin.last n)) :
     w.closure.edgePair.val (w.kinkHalfEdge t) =
       crossingSlotEquiv _ (t, w.outgoingSlot t (Fin.last n)) :=
   PerfectMatching.apply_eq_of_apply_eq _ (w.edgePair_closure_crossingSlotEquiv_outgoingSlot ht)
 
 /-- The arc leaving an old crossing of the stabilized closure upwards, read at an old position, is
-the renamed arc of `w.kinkCode ε t`. -/
+the renamed arc of {lean}`w.kinkCode ε t`. -/
 private theorem edgePair_closure_stabilize_outgoingSlot_oldCrossing
     (hl : w.crossingsAt (Fin.last n) = l ++ [t]) {j : Fin w.length} {p : Fin (n + 1)}
     (hi : w.oldCrossing ε j ∈ (w.stabilize ε).crossingsAt p.castSucc) :
@@ -407,7 +413,7 @@ private theorem edgePair_closure_stabilize_outgoingSlot_oldCrossing
       kinkHalf_inl]
 
 /-- Every arc of the stabilized closure, read from the crossing it leaves upwards, is the renamed
-arc of `w.kinkCode ε t`. -/
+arc of {lean}`w.kinkCode ε t`. -/
 private theorem edgePair_closure_stabilize_outgoingSlot
     (hl : w.crossingsAt (Fin.last n) = l ++ [t]) {i : Fin (w.stabilize ε).length}
     {q : Fin (n + 2)} (hi : i ∈ (w.stabilize ε).crossingsAt q) :
@@ -461,8 +467,8 @@ private theorem kinkCode_overPair_last :
   simp only [kinkCode, OrientedPDCode.toPDCode_rotateCrossing, PDCode.rotateCrossing_overPair_self,
     OrientedPDCode.toPDCode_reidemeisterOne, reidemeisterOne_overPair_last, Bool.not_not]
 
-/-- **The closure of a stabilized word is a kink added to the closure of `w`**, when an old crossing
-involves the last old position, with topmost such crossing `t`. -/
+/-- *The closure of a stabilized word is a kink added to the closure of {lean}`w`*, when an old
+crossing involves the last old position, with topmost such crossing {lean}`t`. -/
 private theorem closure_stabilize_eq_relabel_kinkCode
     (hl : w.crossingsAt (Fin.last n) = l ++ [t]) :
     (w.stabilize ε).closure =
@@ -508,7 +514,7 @@ private theorem closure_stabilize_eq_relabel_kinkCode
 
 /-! ### Case two: the last old position meets no crossing
 
-Then the last old position closes up to a crossing-free circle of the closure of `w`, and the
+Then the last old position closes up to a crossing-free circle of the closure of $`w`, and the
 stabilized closure is that circle with a kink added. -/
 
 variable {D₀ : OrientedPDCode w.length}
@@ -567,8 +573,8 @@ private theorem edgePair_closure_stabilize_outgoingSlot_of_nil
       norm_num [Equiv.Perm.mul_apply, Equiv.swap_apply_def]
       rw [← crossingSlotEquiv_succ_last, crossingBlockEquiv_apply_crossingSlotEquiv]
 
-/-- **The closure of a stabilized word is a kink added to a crossing-free circle of the closure of
-`w`**, when no old crossing involves the last old position. -/
+/-- *The closure of a stabilized word is a kink added to a crossing-free circle of the closure of
+{lean}`w`*, when no old crossing involves the last old position. -/
 private theorem closure_stabilize_eq_relabel_adjoinKink
     (hl : w.crossingsAt (Fin.last n) = []) (hD₀ : w.closure = D₀.adjoinCircle true) :
     (w.stabilize ε).closure =
@@ -622,7 +628,7 @@ private theorem closure_stabilize_eq_relabel_adjoinKink
 /-! ### Stabilization is a first Reidemeister move -/
 
 open OrientedPDCode in
-/-- **Markov stabilization of a braid word is a first Reidemeister move on its closure.** Adding a
+/-- *Markov stabilization of a braid word is a first Reidemeister move on its closure.* Adding a
 strand to a braid word and crossing it once with the previous last strand, in either sense, gives
 a word whose closure is Reidemeister equivalent to the closure of the original word. -/
 theorem reidemeisterEquiv_closure_stabilize (w : BraidWord (n + 1)) (ε : ℤˣ) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.PDCode.Planar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closing arcs of braid closures
@@ -15,11 +18,12 @@ For every strand position which meets a crossing, the closing arc of a braid clo
 the outgoing half-edge at the last crossing on that position to the incoming half-edge at its
 first crossing. This file names the outgoing endpoint and records its partner.
 
-Closing endpoints on different positions are distinct. Moreover, no closing endpoint is paired
-with any closing endpoint, since all of them point out of their crossings while their partners
-point in. These are precisely the disjointness conditions needed to cut two closing arcs and
-insert a Reidemeister-II clasp. In particular, they supply the legality hypotheses for identifying
-the closure of a braid word with an inserted inverse pair with `PDCode.insertClasp`.
+Closing endpoints on different positions are distinct. Moreover, no closing endpoint is paired with
+any closing endpoint, since all of them point out of their crossings while their partners point in.
+These are precisely the disjointness conditions needed to cut two closing arcs and insert a
+Reidemeister-II clasp. In particular, they supply the legality hypotheses for identifying the
+closure of a braid word with an inserted inverse pair with
+{name (scope := "TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic")}`TauCeti.KnotTheory.PDCode.insertClasp`.
 
 Adjacent closing arcs border a common face on the sides used by clasp insertion, or belong
 to different components of the underlying crossing graph. The common face can be followed
@@ -29,24 +33,25 @@ condition for a Reidemeister-II clasp insertion.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.closingHalfEdge`: the outgoing endpoint of the closing arc at a strand
+* {forward}`TauCeti.BraidWord.closingHalfEdge`: the outgoing endpoint of the closing arc at a strand
   position.
 
 ## Main results
 
-* `TauCeti.BraidWord.edgePair_closingHalfEdge`: the other endpoint is the incoming half-edge at
-  the first crossing on the position.
-* `TauCeti.BraidWord.closingHalfEdge_ne`: different positions have different closing endpoints.
-* `TauCeti.BraidWord.closingHalfEdge_ne_edgePair_closingHalfEdge`: closing endpoints are never
-  paired with one another.
-* `TauCeti.BraidWord.closingHalfEdge_clasp_face_condition`: adjacent closing arcs border a
+* {forward}`TauCeti.BraidWord.edgePair_closingHalfEdge`: the other endpoint is the incoming
+  half-edge at the first crossing on the position.
+* {forward}`TauCeti.BraidWord.closingHalfEdge_ne`: different positions have different closing
+  endpoints.
+* {forward}`TauCeti.BraidWord.closingHalfEdge_ne_edgePair_closingHalfEdge`: closing endpoints are
+  never paired with one another.
+* {forward}`TauCeti.BraidWord.closingHalfEdge_clasp_face_condition`: adjacent closing arcs border a
   common face on the selected sides, or lie in separate graph components.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -152,9 +157,9 @@ theorem crossing_outgoingSlot_eq_closingHalfEdge_iff (v : BraidWord n) {j : Fin 
     rfl
 
 open BraidGroup in
-/-- An old outgoing half-edge which is neither closing endpoint on the two strand positions `i` and
-`i + 1` does not lie on one of the two positions at the crossing whose successor wraps around to
-the first crossing there. -/
+/-- An old outgoing half-edge which is neither closing endpoint on the two strand positions
+{lean}`i` and $`i + 1` does not lie on one of the two positions at the crossing whose successor
+wraps around to the first crossing there. -/
 theorem not_nextCrossing_eq_head_of_ne_closingHalfEdge (v : BraidWord n) (i : Fin (n - 1))
     (hp : v.crossingsAt (strand i) ≠ []) (hq : v.crossingsAt (strandSucc i) ≠ [])
     {j : Fin v.length} {p : Fin n} (hjold : j ∈ v.crossingsAt p)

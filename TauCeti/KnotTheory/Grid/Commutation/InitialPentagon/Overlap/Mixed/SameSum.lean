@@ -8,52 +8,62 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Basic
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.SameSum
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed partners of initial-side same-sum pairs
 
 Consider a rectangle of the original diagram followed by a commutation pentagon turning on its
-initial side, which is the grid line `b = finRotate n a` replaced in the commutation.
-`GridDiagram.initialPentagonInitialSelfPairs` collects the counted such domains whose two pieces
-share their initial side `b`, the rectangle ending strictly inside the pentagon's column interval,
-together with their recuts, which are again rectangle--initial-side-pentagon domains. This file
-identifies these recuts without reference to the sources: they are exactly the counted mixed
-overlaps in which the rectangle starts where the pentagon ends, with no other common side, and
-whose recut does not have the turn row in its first rectangle. These are the mixed `left = right`
-overlaps that `GridDiagram.initialPentagonLeftRightOverlapSources` leaves out.
+initial side, which is the grid line $`b = \operatorname{finRotate}(n, a)` replaced in the
+commutation.
+{name (full := TauCeti.GridDiagram.initialPentagonInitialSelfPairs)}`GridDiagram.initialPentagonInitialSelfPairs`
+collects the counted such domains whose two pieces share their initial side $`b`, the rectangle
+ending strictly inside the pentagon's column interval, together with their recuts, which are again
+rectangle--initial-side-pentagon domains. This file identifies these recuts without reference to the
+sources: they are exactly the counted mixed overlaps in which the rectangle starts where the
+pentagon ends, with no other common side, and whose recut does not have the turn row in its first
+rectangle. These are the mixed $`\operatorname{left} = \operatorname{right}` overlaps that
+{name (full := TauCeti.GridDiagram.initialPentagonLeftRightOverlapSources)}`GridDiagram.initialPentagonLeftRightOverlapSources`
+leaves out.
 
 When the first rectangle of the generic recut of such a mixed overlap misses the turn row, the
-second recut rectangle starts on `b` and contains the turn row
-(`GridRectangleInitialPentagonDecomposition.recutLeftEqRight_turn`), so the recut is again a
-rectangle followed by an initial-side pentagon, both starting on `b`. Recutting it returns the
-original domain, which does not start on `b`; this forces the recut's rectangle to end strictly
-inside its pentagon's column interval. The recut is therefore a same-sum source, its own same-sum
-recut is the original domain, and the two cover the same squares with the same multiplicities, so
-the recut is counted (`GridDiagram.mem_initialPentagonInitialSelfPairs_of_left_eq_right`).
+second recut rectangle starts on $`b` and contains the turn row
+({name (full := TauCeti.GridRectangleInitialPentagonDecomposition.recutLeftEqRight_turn)}`GridRectangleInitialPentagonDecomposition.recutLeftEqRight_turn`),
+so the recut is again a rectangle followed by an initial-side pentagon, both starting on $`b`.
+Recutting it returns the original domain, which does not start on $`b`; this forces the recut's
+rectangle to end strictly inside its pentagon's column interval. The recut is therefore a same-sum
+source, its own same-sum recut is the original domain, and the two cover the same squares with the
+same multiplicities, so the recut is counted
+({forward (full := TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_of_left_eq_right)}`GridDiagram.mem_initialPentagonInitialSelfPairs_of_left_eq_right`).
 
-Conversely, the turn row of a same-sum source lies outside its rectangle's rows: the pentagon's
-rows start at the rectangle's top row, which emptiness places strictly between the rectangle's
-bottom row and the pentagon's top row
-(`GridRectangleInitialPentagonDecomposition.turn_notMem_cIco_first_of_left_eq_left`). The recut of
-a source's partner is the source, so no partner is a mixed `left = right` source
-(`GridDiagram.mem_initialPentagonInitialSelfPairs_iff_sides`).
+Conversely, the turn row of a same-sum source lies outside its rectangle's rows: the pentagon's rows
+start at the rectangle's top row, which emptiness places strictly between the rectangle's bottom row
+and the pentagon's top row
+({forward (full := TauCeti.GridRectangleInitialPentagonDecomposition.turn_notMem_cIco_first_of_left_eq_left)}`GridRectangleInitialPentagonDecomposition.turn_notMem_cIco_first_of_left_eq_left`).
+The recut of a source's partner is the source, so no partner is a mixed
+$`\operatorname{left} = \operatorname{right}` source
+({forward (full := TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_iff_sides)}`GridDiagram.mem_initialPentagonInitialSelfPairs_iff_sides`).
 
 ## Main results
 
-* `TauCeti.GridRectangleInitialPentagonDecomposition.turn_notMem_cIco_first_of_left_eq_left`: the
-  turn row of a domain whose two pieces share exactly their initial side, in particular of a
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.turn_notMem_cIco_first_of_left_eq_left`:
+  the turn row of a domain whose two pieces share exactly their initial side, in particular of a
   same-sum source, lies outside its rectangle's rows.
-* `TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_of_left_eq_right`: a counted mixed
-  `left = right` overlap outside `GridDiagram.initialPentagonLeftRightOverlapSources` is a
-  same-sum pair.
-* `TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_iff_sides`: the same-sum pairs are the
-  counted same-sum sources and the counted mixed `left = right` overlaps sharing one side column
-  whose recut misses the turn row in its first rectangle.
+* {forward}`TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_of_left_eq_right`: a counted
+  mixed $`\operatorname{left} = \operatorname{right}` overlap outside
+  {name (full := TauCeti.GridDiagram.initialPentagonLeftRightOverlapSources)}`GridDiagram.initialPentagonLeftRightOverlapSources`
+  is a same-sum pair.
+* {forward}`TauCeti.GridDiagram.mem_initialPentagonInitialSelfPairs_iff_sides`: the same-sum pairs
+  are the counted same-sum sources and the counted mixed
+  $`\operatorname{left} = \operatorname{right}` overlaps sharing one side column whose recut misses
+  the turn row in its first rectangle.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -84,10 +94,10 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n) {x z : GridState n}
 
-/-- A counted mixed `left = right` overlap with one common side whose recut misses the turn row in
-its first rectangle is a same-sum pair: its recut is a counted rectangle--initial-side-pentagon
-domain whose two pieces share their initial side, with the rectangle ending strictly inside the
-pentagon's column interval. -/
+/-- A counted mixed $`\operatorname{left} = \operatorname{right}` overlap with one common side whose
+recut misses the turn row in its first rectangle is a same-sum pair: its recut is a counted
+rectangle--initial-side-pentagon domain whose two pieces share their initial side, with the
+rectangle ending strictly inside the pentagon's column interval. -/
 theorem mem_initialPentagonInitialSelfPairs_of_left_eq_right
     (D : GridRectangleInitialPentagonDecomposition C.column C.turnRow x z)
     (hD : D ∈ G.rectangleInitialPentagonDecompositions C x z)

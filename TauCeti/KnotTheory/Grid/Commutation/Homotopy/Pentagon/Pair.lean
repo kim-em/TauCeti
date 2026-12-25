@@ -12,6 +12,8 @@ import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Empty
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Diagonal
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Returning pentagon pairs
 
@@ -31,8 +33,8 @@ indicators proves the diagonal coefficient of the homotopy equation in character
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -66,8 +68,8 @@ theorem isEmpty_and_isEmpty_iff (P : GridPentagonBetween a s x y)
     P.right_eq]
   exact ⟨fun h => (finRotate n).injective h.symm, fun h => congrArg (finRotate n) h.symm⟩
 
-/-- A pair of terminal-side pentagons leaving a grid state in column `a` and returning to it is
-unique, whatever the column and turn row of the returning pentagon. -/
+/-- A pair of terminal-side pentagons leaving a grid state in column {lean}`a` and returning to it
+is unique, whatever the column and turn row of the returning pentagon. -/
 theorem sigma_eq_of_left_eq {a' : Fin n} {y' : GridState n} (P : GridPentagonBetween a s x y)
     (Q : GridPentagonBetween a' t y x) (P' : GridPentagonBetween a s x y')
     (Q' : GridPentagonBetween a' t y' x) (hP : P.left = a) (hP' : P'.left = a) :
@@ -79,10 +81,11 @@ theorem sigma_eq_of_left_eq {a' : Fin n} {y' : GridState n} (P : GridPentagonBet
   obtain rfl : Q = Q' := Subsingleton.elim _ _
   rfl
 
-/-- A pair of terminal-side pentagons at the column `a' = a`, turning in the rows `s` and `t`,
-leaves `x` in column `a` and returns to it exactly when `s` lies between the rows of `x` in the
-column `a` and the next one, and `t` between those in the next column and `a`. It is then the
-empty thin annulus in column `a` (`GridPentagonBetween.isEmpty_and_isEmpty_iff`). -/
+/-- A pair of terminal-side pentagons at the column $`a' = a`, turning in the rows {lean}`s` and
+{lean}`t`, leaves {lean}`x` in column {lean}`a` and returns to it exactly when {lean}`s` lies
+between the rows of {lean}`x` in the column {lean}`a` and the next one, and {lean}`t` between those
+in the next column and {lean}`a`. It is then the empty thin annulus in column {lean}`a`
+({name}`GridPentagonBetween.isEmpty_and_isEmpty_iff`). -/
 theorem exists_left_eq_iff {a' : Fin n} (ha' : a' = a) :
     (∃ (y : GridState n) (P : GridPentagonBetween a s x y) (_ : GridPentagonBetween a' t y x),
         P.left = a) ↔
@@ -148,8 +151,8 @@ theorem left_eq_left_and_bottom_eq_top_and_top_eq_bottom (P : GridInitialPentago
     P.toGridRectangleBetween.bottom_eq_top_of_left_eq_left Q.toGridRectangleBetween hleft,
     P.toGridRectangleBetween.top_eq_bottom_of_left_eq_left Q.toGridRectangleBetween hleft⟩
 
-/-- A pair of initial-side pentagons leaving a grid state with terminal column two after `a` and
-returning to it is unique, whatever the column and turn row of the returning pentagon. -/
+/-- A pair of initial-side pentagons leaving a grid state with terminal column two after {lean}`a`
+and returning to it is unique, whatever the column and turn row of the returning pentagon. -/
 theorem sigma_eq_of_right_eq {a' : Fin n} {y' : GridState n}
     (P : GridInitialPentagonBetween a s x y) (Q : GridInitialPentagonBetween a' t y x)
     (P' : GridInitialPentagonBetween a s x y') (Q' : GridInitialPentagonBetween a' t y' x)
@@ -162,11 +165,12 @@ theorem sigma_eq_of_right_eq {a' : Fin n} {y' : GridState n}
   obtain rfl : Q = Q' := Subsingleton.elim _ _
   rfl
 
-/-- A pair of initial-side pentagons at the column `a' = a`, turning in the rows `s` and `t`,
-leaves `x` with terminal column two after `a` and returns to it exactly when `s` lies between the
-rows of `x` in the column after `a` and the next one, and `t` between those in the next column and
-the column after `a`. It is then the empty thin annulus in the column after `a`
-(`GridInitialPentagonBetween.isEmpty_and_isEmpty_iff`). -/
+/-- A pair of initial-side pentagons at the column $`a' = a`, turning in the rows {lean}`s` and
+{lean}`t`, leaves {lean}`x` with terminal column two after {lean}`a` and returns to it exactly when
+{lean}`s` lies between the rows of {lean}`x` in the column after {lean}`a` and the next one, and
+{lean}`t` between those in the next column and the column after {lean}`a`. It is then the empty thin
+annulus in the column after {lean}`a` ({name}`GridInitialPentagonBetween.isEmpty_and_isEmpty_iff`).
+-/
 theorem exists_right_eq_iff {a' : Fin n} (ha' : a' = a) :
     (∃ (y : GridState n) (P : GridInitialPentagonBetween a s x y)
         (_ : GridInitialPentagonBetween a' t y x), P.right = finRotate n (finRotate n a)) ↔
@@ -324,7 +328,7 @@ private theorem returning_pentagon_pair_iff
           ⟨⟨a, C.oppositeTurnRow, hne⟩, C.turnRow, hnon, hOa, hXa, hOb, hXb⟩
           Q P h.symm _ hXa hXb
 
-/-- A counted returning pentagon pair has two terminal-side turns and occupies column `a`,
+/-- A counted returning pentagon pair has two terminal-side turns and occupies column $`a`,
 or two initial-side turns and occupies its successor. Mixed turn sides cannot return. -/
 theorem mem_pentagonPairDecompositions_diagonal_iff {x : GridState n}
     (D : GridPentagonPairDecomposition a C.turnRow C.reverse.column C.reverse.turnRow x x) :
@@ -517,7 +521,7 @@ theorem reverse_commutationMap_commutationMap_single_apply_self
   simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 
 /-- The diagonal coefficient of the commutation homotopy equation
-`∂H + H∂ = 1 + ΨΦ`, over any commutative semiring of characteristic two. -/
+$`\partial H + H \partial = 1 + \Psi \Phi`, over any commutative semiring of characteristic two. -/
 theorem unblockedDifferential_commutationHomotopy_add_single_apply_self_eq_one_add
     (R : Type*) [CommSemiring R] [CharP R 2] (x : GridState n) :
     (G.unblockedDifferential R (G.commutationHomotopy R C (Finsupp.single x 1)) +

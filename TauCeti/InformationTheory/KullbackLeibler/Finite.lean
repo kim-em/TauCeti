@@ -9,23 +9,27 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 public import TauCeti.Data.Matrix.Scaling.Basic
 public import TauCeti.InformationTheory.KullbackLeibler.Basic
 public import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy on a finite measurable space
 
 For finite measures on a finite type, a reference measure that charges every singleton
 dominates every measure. Its Kullback–Leibler divergence is the finite sum of the
-`klFun` values of the ratios of singleton masses. This formula connects the
+{name}`InformationTheory.klFun` values of the ratios of singleton masses. This formula connects the
 measure-theoretic entropy to finite matrix objectives, including the finite
 Schrödinger problem and Sinkhorn scaling.
 
-Mathlib's `InformationTheory.klDiv` includes the finite-measure mass correction; the
-formula here uses its `klFun` representation, so it remains valid when the two total
+Mathlib's {name}`InformationTheory.klDiv` includes the finite-measure mass correction; the formula
+here uses its {name}`InformationTheory.klFun` representation, so it remains valid when the two total
 masses differ. The Radon–Nikodym derivative at each atom is provided by
-`MeasureTheory.Measure.rnDeriv_eq_measure_singleton_div`.
+{name}`MeasureTheory.Measure.rnDeriv_eq_measure_singleton_div`.
 
-The log-ratio form also shows that `klDiv μ ν` tends to `0` as the point masses of `ν` tend to
-those of `μ` (`TauCeti.tendsto_klDiv_zero_of_tendsto_measureReal_singleton`), the form in which
+The log-ratio form also shows that $`\operatorname{klDiv}(\mu, \nu)` tends to $`0` as the point
+masses of $`\nu` tend to those of $`\mu`
+({forward}`TauCeti.tendsto_klDiv_zero_of_tendsto_measureReal_singleton`), the form in which
 approximation of a law by a family of laws is measured in relative entropy.
 -/
 
@@ -40,7 +44,7 @@ variable {α : Type*} [Fintype α] [MeasurableSpace α] [MeasurableSingletonClas
   {μ ν : Measure α}
 
 /-- On a finite space with a full-support finite reference measure, relative entropy is the
-finite sum of the `klFun` values of the ratios of singleton masses, weighted by the
+finite sum of the {name}`klFun` values of the ratios of singleton masses, weighted by the
 reference masses. This includes the mass correction for unequal total masses. -/
 theorem klDiv_eq_sum_klFun_singleton [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hν : ∀ x : α, ν {x} ≠ 0) :
@@ -52,9 +56,9 @@ theorem klDiv_eq_sum_klFun_singleton [IsFiniteMeasure μ] [IsFiniteMeasure ν]
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [Measure.rnDeriv_eq_measure_singleton_div (hν x) (measure_ne_top ν _)]
 
-/-- The log-ratio form of finite relative entropy, for `μ ≪ ν`. Points that `μ` does not charge
-contribute nothing to the sum. The last two terms are Mathlib's finite-measure mass correction,
-and cancel when the measures have the same mass. -/
+/-- The log-ratio form of finite relative entropy, for $`\mu \ll \nu`. Points that {lean}`μ` does
+not charge contribute nothing to the sum. The last two terms are Mathlib's finite-measure mass
+correction, and cancel when the measures have the same mass. -/
 theorem klDiv_eq_ofReal_sum_log_singleton [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hac : μ ≪ ν) :
     klDiv μ ν = ENNReal.ofReal
@@ -71,9 +75,9 @@ theorem klDiv_eq_ofReal_sum_log_singleton [IsFiniteMeasure μ] [IsFiniteMeasure 
       (measure_ne_top _ _)]
 
 omit [Fintype α] in
-/-- **Relative entropy vanishes along converging point masses.** On a finite space, if the
-singleton masses of finite measures `ν b` converge to those of `μ`, then `klDiv μ (ν b)` tends to
-`0`. No measure is assumed to charge every point. -/
+/-- *Relative entropy vanishes along converging point masses.* On a finite space, if the singleton
+masses of finite measures $`\nu b` converge to those of {lean}`μ`, then
+$`\operatorname{klDiv}(\mu, \nu(b))` tends to $`0`. No measure is assumed to charge every point. -/
 theorem tendsto_klDiv_zero_of_tendsto_measureReal_singleton [Finite α] {β : Type*}
     {l : Filter β} [IsFiniteMeasure μ] {ν : β → Measure α} [∀ b, IsFiniteMeasure (ν b)]
     (h : ∀ x, Tendsto (fun b ↦ (ν b).real {x}) l (𝓝 (μ.real {x}))) :
@@ -117,7 +121,7 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 /-- For finite measures on a finite product, KL divergence is matrix entropy plus Mathlib's
 finite-measure mass correction when the first measure vanishes at every zero of the reference.
 The measures are encoded by their singleton masses; no separate nonnegativity assumption on
-`P` or `K` is needed. -/
+{lean}`P` or {lean}`K` is needed. -/
 theorem klDiv_eq_ofReal_relEntropy_add_mass_correction_of_real_singleton
     (π R : Measure (ι × κ)) [IsFiniteMeasure π] [IsFiniteMeasure R]
     (P K : Matrix ι κ ℝ)

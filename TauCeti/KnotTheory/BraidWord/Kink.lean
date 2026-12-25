@@ -8,26 +8,31 @@ module
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.PDCode.Components
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closure of a single crossing is a kink
 
-The closure of the one-letter braid word `σ 0 ^ ε` on two strands is the one-crossing diagram of
-the unknot, `TauCeti.PDCode.kink` for `ε = 1` and its mirror image for `ε = -1`. This checks the
-slot, arc and over-strand conventions of `TauCeti.BraidWord.closure` against the kink used by the
-first Reidemeister move, and shows that these closures are knots.
+The closure of the one-letter braid word $`\sigma 0^{\varepsilon}` on two strands is the
+one-crossing diagram of the unknot, {name}`TauCeti.PDCode.kink` for $`\varepsilon = 1` and its
+mirror image for $`\varepsilon = -1`. This checks the slot, arc and over-strand conventions of
+{name}`TauCeti.BraidWord.closure` against the kink used by the first Reidemeister move, and shows
+that these closures are knots.
 
 ## Main results
 
-* `TauCeti.BraidWord.closure_sigma_zero`: the closure of `σ 0` is the positive kink
-  `TauCeti.OrientedPDCode.positiveKink`.
-* `TauCeti.BraidWord.closure_sigma_zero_inv`: the closure of `σ 0⁻¹` is the mirror image of the
-  positive kink.
-* `TauCeti.BraidWord.toPDCode_closure_sigma_zero`: forgetting the orientation, the closure of
-  `σ 0` is the kink.
-* `TauCeti.BraidWord.toPDCode_closure_sigma_zero_inv`: the closure of `σ 0⁻¹` is the mirror kink.
-* `TauCeti.BraidWord.componentCount_closure_single`: the closure of `σ 0 ^ ε` has one
-  component.
+* {forward}`TauCeti.BraidWord.closure_sigma_zero`: the closure of $`\sigma 0` is the positive kink
+  {name}`TauCeti.OrientedPDCode.positiveKink`.
+* {forward}`TauCeti.BraidWord.closure_sigma_zero_inv`: the closure of $`\sigma 0^{-1}` is the mirror
+  image of the positive kink.
+* {forward}`TauCeti.BraidWord.toPDCode_closure_sigma_zero`: forgetting the orientation, the closure
+  of $`\sigma 0` is the kink.
+* {forward}`TauCeti.BraidWord.toPDCode_closure_sigma_zero_inv`: the closure of $`\sigma 0^{-1}` is
+  the mirror kink.
+* {forward}`TauCeti.BraidWord.componentCount_closure_single`: the closure of
+  $`\sigma 0^{\varepsilon}` has one component.
 -/
 
 public section
@@ -89,7 +94,7 @@ private theorem crossinglessComponents_closure_single (ε : ℤˣ) :
   rw [crossinglessComponents_closure, Finset.card_eq_zero.2, Multiset.replicate_zero]
   exact Finset.filter_eq_empty_iff.2 fun p _ ↦ crossingsAt_single_ne_nil ε p
 
-/-- The closure of the positive crossing `σ 0` on two strands is the kink. -/
+/-- The closure of the positive crossing $`\sigma 0` on two strands is the kink. -/
 theorem toPDCode_closure_sigma_zero : (closure ([(0, 1)] : BraidWord 2)).toPDCode = kink := by
   apply PDCode.ext
   · simp
@@ -100,7 +105,7 @@ theorem toPDCode_closure_sigma_zero : (closure ([(0, 1)] : BraidWord 2)).toPDCod
   · funext i
     simp
 
-/-- The closure of the negative crossing `σ 0⁻¹` on two strands is the mirror image of the
+/-- The closure of the negative crossing $`\sigma 0^{-1}` on two strands is the mirror image of the
 kink. -/
 theorem toPDCode_closure_sigma_zero_inv :
     (closure ([(0, -1)] : BraidWord 2)).toPDCode = kink.mirror := by
@@ -114,7 +119,7 @@ theorem toPDCode_closure_sigma_zero_inv :
   · funext i
     simp
 
-/-- The closure of the positive crossing `σ 0` on two strands is the positive kink. -/
+/-- The closure of the positive crossing $`\sigma 0` on two strands is the positive kink. -/
 theorem closure_sigma_zero :
     closure ([(0, 1)] : BraidWord 2) = OrientedPDCode.positiveKink := by
   apply OrientedPDCode.ext
@@ -123,7 +128,7 @@ theorem closure_sigma_zero :
   · rw [OrientedPDCode.crossinglessComponents_positiveKink]
     exact crossinglessComponents_closure_single 1
 
-/-- The closure of the negative crossing `σ 0⁻¹` on two strands is the mirror image of the
+/-- The closure of the negative crossing $`\sigma 0^{-1}` on two strands is the mirror image of the
 positive kink. -/
 theorem closure_sigma_zero_inv :
     closure ([(0, -1)] : BraidWord 2) = OrientedPDCode.positiveKink.mirror := by

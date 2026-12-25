@@ -10,16 +10,17 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.DifferenceSchur
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Specialization of the equivariant circle presentation
 
-Given coefficients `e₁, …, e_N` in a commutative ring `S`, the specialized circle algebra
-has Chern generators `c₁, …, c_a` and `b₁, …, b_(N-a)`. For `a ≤ N` its
-convolution relations express `c(t)b(t) = e(t)`; in general they prescribe coefficients
-one through `N` of this equation. For any coefficient algebra `S` over
-`R[e₁, …, e_N]`, this presentation is canonically the scalar extension of `CircleAlgebra R N a`.
-No flatness assumption is needed: this is base change of a presented algebra, rather than
-of a pairing radical.
+Given coefficients $`e_1, \ldots, e_N` in a commutative ring $`S`, the specialized circle algebra
+has Chern generators $`c_1, \ldots, c_a` and $`b_1, \ldots, b_{N-a}`. For $`a \le N` its convolution
+relations express $`c(t)b(t) = e(t)`; in general they prescribe coefficients one through $`N` of
+this equation. For any coefficient algebra $`S` over $`R[e_1, \ldots, e_N]`, this presentation is
+canonically the scalar extension of $`\operatorname{CircleAlgebra}(R, N, a)`. No flatness assumption
+is needed: this is base change of a presented algebra, rather than of a pairing radical.
 
 The comparison retains the Chern generators and the integral Schur representatives, and
 the complementary-Chern determinant of each difference-alphabet Schur decoration.
@@ -27,9 +28,9 @@ It applies in particular when all positive equivariant parameters vanish, as wel
 to specialization in positive characteristic or to nonhomogeneous parameter values.
 No assertion about grading is made for arbitrary specializations.
 
-The Chern presentation follows H. Wu, *Equivariant colored sl(N)-homology for links*,
+The Chern presentation follows H. Wu, _Equivariant colored sl(N)-homology for links_,
 arXiv:1002.2662v2, §2.3. The construction reuses Mathlib's
-`Algebra.TensorProduct.tensorQuotientEquiv` and `MvPolynomial.algebraTensorAlgEquiv`.
+{name}`Algebra.TensorProduct.tensorQuotientEquiv` and {name}`MvPolynomial.algebraTensorAlgEquiv`.
 -/
 
 public section
@@ -129,9 +130,9 @@ def baseChangeEquiv [Algebra (MvPolynomial (Fin N) R) S] :
       (Ideal.quotientEquivAlg _ _
         (MvPolynomial.algebraTensorAlgEquiv (MvPolynomial (Fin N) R) S) baseChangeIdeal)
 
-/-- The Chern-presentation equivalence `baseChangeEquiv`, as an `S`-linear equivalence. It is built
-from the underlying equivalence because `AlgEquiv.toLinearEquiv` does not elaborate through the
-module structure of the quotient `Specialization`. -/
+/-- The Chern-presentation equivalence {name}`baseChangeEquiv`, as an {lean}`S`-linear equivalence.
+It is built from the underlying equivalence because {name}`AlgEquiv.toLinearEquiv` does not
+elaborate through the module structure of the quotient {name}`Specialization`. -/
 @[expose] def baseChangeSLinearEquiv [Algebra (MvPolynomial (Fin N) R) S] :
     S ⊗[MvPolynomial (Fin N) R] CircleAlgebra R N a ≃ₗ[S]
       Specialization a (fun i : Fin N ↦ algebraMap (MvPolynomial (Fin N) R) S (X i)) where
@@ -200,7 +201,7 @@ theorem schur_eq_mk (μ : YoungDiagram) : schur a e μ =
   · exact hb j
 
 /-- Evaluation in Chern families whose convolution has the prescribed coefficients.
-Only the defining coefficients are required, so this universal map also exists for `a > N`. -/
+Only the defining coefficients are required, so this universal map also exists for $`a > N`. -/
 def lift {T : Type*} [CommRing T] [Algebra S T]
     (x : Fin a → T) (y : Fin (N - a) → T)
     (h : ∀ r : Fin N, (chernPolynomial x * chernPolynomial y).coeff (r.val + 1) =
@@ -383,7 +384,7 @@ coefficient action. No basis assertion is needed for this comparison. -/
   rfl
 
 /-- Specialization preserves the complete-symmetric Jacobi–Trudi determinant defining
-any difference-alphabet Schur decoration, including when `a > N`. -/
+any difference-alphabet Schur decoration, including when $`a > N`. -/
 theorem _root_.RingHom.specializeCircleAlgebra_differenceSchur_eq_det
     (f : MvPolynomial (Fin N) R →+* S) (μ : Set.Iic (YoungDiagram.rect a (N - a))) :
     f.specializeCircleAlgebra (differenceSchur R N a μ) =

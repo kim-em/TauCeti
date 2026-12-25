@@ -8,12 +8,15 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Decomposition
 public import TauCeti.KnotTheory.Grid.Commutation.Grading.Hexagon
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simply blocked commutation homotopy
 
-Setting the variable of a chosen `O`-marking to zero in the commutation hexagon map
-retains exactly the empty hexagons avoiding that marking and all `X`-markings.
+Setting the variable of a chosen $`O`-marking to zero in the commutation hexagon map
+retains exactly the empty hexagons avoiding that marking and all $`X`-markings.
 Both turn sides contribute. The resulting endomorphism of the simply blocked chain
 module raises Maslov degree by one and preserves Alexander degree.
 
@@ -26,10 +29,11 @@ diagrams (with an odd number of components for the integral Alexander grading).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1,
-and Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
-Section 3.1 (arXiv:math/0610559). The construction specializes the existing
-`GridDiagram.commutationHomotopy` using `simplyBlockedMap`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
+(arXiv:math/0610559). The construction specializes the existing
+{name (full := TauCeti.GridDiagram.commutationHomotopy)}`GridDiagram.commutationHomotopy` using
+{forward_lean (ns := TauCeti.GridDiagram)}`simplyBlockedMap`.
 -/
 
 public section
@@ -43,7 +47,7 @@ namespace GridDiagram
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
   (C : ColumnCommutationData G)
 
-/-- The hexagon-counting endomorphism after setting the variable of column `i` to zero.
+/-- The hexagon-counting endomorphism after setting the variable of column {lean}`i` to zero.
 It counts both turn sides, with coefficients in the variables of the remaining columns. -/
 noncomputable def simplyBlockedCommutationHomotopy (i : Fin n) :
     GridChainHat R n i →ₗ[MvPolynomial {c : Fin n // c ≠ i} R] GridChainHat R n i :=
@@ -81,7 +85,7 @@ theorem simplyBlockedSpecialization_commutationHomotopy (i : Fin n) (c : GridCha
   (simplyBlockedMap_simplyBlockedSpecialization R i i (RingHom.id _)
     (G.commutationHomotopy R C) (fun _ => rfl) c).symm
 
-/-- Blocking a hexagon weight discards the term if the hexagon covers the chosen `O`-marking;
+/-- Blocking a hexagon weight discards the term if the hexagon covers the chosen {name}`O`-marking;
 otherwise it is the product of the surviving marking variables. -/
 theorem simplyBlockedRingHom_commutationHexagonWeight (i : Fin n) {x y : GridState n}
     (P : GridCommutationHexagonBetween C.column C.turnRow C.oppositeTurnRow x y) :
@@ -98,7 +102,7 @@ theorem simplyBlockedRingHom_commutationHexagonWeight (i : Fin n) {x y : GridSta
   rw [simplyBlockedRingHom_apply, hw, killCompl_monomial_sum_single_one]
 
 /-- A simply blocked matrix entry is the sum of the weights of exactly those counted
-hexagons which avoid the blocked `O`-marking. -/
+hexagons which avoid the blocked {name}`O`-marking. -/
 theorem simplyBlockedCommutationHomotopy_single_apply_eq_sum (i : Fin n)
     (x y : GridState n) :
     G.simplyBlockedCommutationHomotopy R C i (Finsupp.single x 1) y =
@@ -119,7 +123,7 @@ namespace OddComponentGridDiagram
 variable {n : ℕ} (G : OddComponentGridDiagram n) (R : Type*) [CommSemiring R]
   (C : GridDiagram.ColumnCommutationData G.val)
 
-/-- The simply blocked commutation homotopy has bidegree `(1, 0)` over any commutative
+/-- The simply blocked commutation homotopy has bidegree $`(1, 0)` over any commutative
 coefficient semiring: Maslov degree increases by one and Alexander degree is preserved. -/
 theorem simplyBlockedCommutationHomotopy_mem_bigradedChainHatPiece (i : Fin n)
     {g : ℤ × ℤ} {c : GridChainHat R n i} (hc : c ∈ G.bigradedChainHatPiece R i g) :

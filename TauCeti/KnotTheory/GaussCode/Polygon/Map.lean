@@ -7,65 +7,70 @@ module
 
 public import Mathlib.LinearAlgebra.Orientation
 public import TauCeti.KnotTheory.GaussCode.Polygon.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss code of a polygonal knot is natural
 
-The Gauss code `Polygon.gaussCode hs hπ b` of a regular projection of a polygonal knot `poly`
-along a direction `d` is read off from three pieces of data: the polygon, the direction `d` with
-the origin of the projection, and the basis `b` orienting the ambient space. This file shows that
-it depends on them only as it should.
+The Gauss code {name}`Polygon.gaussCode` applied to hs, hπ and b of a regular projection of a
+polygonal knot $`\mathit{poly}` along a direction $`d` is read off from three pieces of data: the
+polygon, the direction $`d` with the origin of the projection, and the basis $`b` orienting the
+ambient space. This file shows that it depends on them only as it should.
 
-* **Affine equivalences.** Moving the knot, the direction and the basis together by an affine
-  equivalence `e` does not change the diagram: the Gauss code of `poly.map e` projected along
-  `e.linear d`, oriented by `b.map e.linear`, is the Gauss code of `poly`
-  (`Polygon.gaussCode_map`). The traversals of the two polygons pass through corresponding points
-  at the same times (`Polygon.boundaryParam_map`), so they have the same crossing times
-  (`Polygon.crossingTimes_map`), and `e` carries the over/under data and the oriented frames of
-  the crossings along.
-* **The orientation.** Only the orientation `b.orientation` matters: two bases defining the same
-  orientation give the same Gauss code (`Polygon.gaussCode_eq_of_orientation_eq`), and two bases
-  defining opposite orientations give mirror Gauss codes, with every crossing sign negated
-  (`Polygon.gaussCode_eq_mirror_of_orientation_eq_neg`). Hence the image of a polygonal knot under
-  an orientation-reversing affine equivalence, such as its reflection in a plane containing the
-  direction of projection, has the mirror Gauss code (`Polygon.gaussCode_map_eq_mirror`). This is
-  the convention of Lickorish, Chapter 1: the mirror image of an oriented knot is its reflection,
-  and reflection negates every crossing sign.
-* **The direction.** Only the ray of `d` matters, and not the origin of the projection:
-  projecting along `c • d`, for `c > 0`, from any origin, gives the same Gauss code
-  (`Polygon.gaussCode_smul`).
+* *Affine equivalences.* Moving the knot, the direction and the basis together by an affine
+  equivalence $`e` does not change the diagram: the Gauss code of $`e(\mathit{poly})` projected
+  along {name}`AffineEquiv.linear` of $`e`, applied to $`d`, oriented by {name}`Module.Basis.map` of
+  $`b` along {name}`AffineEquiv.linear` of $`e`, is the Gauss code of $`\mathit{poly}`
+  ({forward}`Polygon.gaussCode_map`). The traversals of the two polygons pass through corresponding
+  points at the same times ({name}`Polygon.boundaryParam_map`), so they have the same crossing times
+  ({forward}`Polygon.crossingTimes_map`), and $`e` carries the over/under data and the oriented
+  frames of the crossings along.
+* *The orientation.* Only the orientation {name}`Module.Basis.orientation` of $`b` matters: two
+  bases defining the same orientation give the same Gauss code
+  ({forward}`Polygon.gaussCode_eq_of_orientation_eq`), and two bases defining opposite orientations
+  give mirror Gauss codes, with every crossing sign negated
+  ({forward}`Polygon.gaussCode_eq_mirror_of_orientation_eq_neg`). Hence the image of a polygonal
+  knot under an orientation-reversing affine equivalence, such as its reflection in a plane
+  containing the direction of projection, has the mirror Gauss code
+  ({forward}`Polygon.gaussCode_map_eq_mirror`). This is the convention of Lickorish, Chapter 1: the
+  mirror image of an oriented knot is its reflection, and reflection negates every crossing sign.
+* *The direction.* Only the ray of $`d` matters, and not the origin of the projection:
+  projecting along $`c \cdot d`, for $`c > 0`, from any origin, gives the same Gauss code
+  ({forward}`Polygon.gaussCode_smul`).
 
 So the diagram of a regular projection of a polygonal knot in an oriented three-dimensional real
 affine space depends only on the knot, the ray of the direction and the orientation, and is
 transported by affine equivalences. For instance, projecting a polygonal knot along a direction
-`d'` gives the same Gauss code as projecting its image under a rotation carrying `d'` to `d` along
-`d`. This lets a comparison of the diagrams of polygonal knots along one fixed direction be applied
-to projections along different directions (Burde and Zieschang, Chapter 1).
+$`d'` gives the same Gauss code as projecting its image under a rotation carrying $`d'` to $`d`
+along $`d`. This lets a comparison of the diagrams of polygonal knots along one fixed direction be
+applied to projections along different directions (Burde and Zieschang, Chapter 1).
 
-The numbers of crossings of the compared codes are computed from different sets of double points,
-so they are equal but not definitionally equal, and the codes are compared together with them, as
-in `Polygon.gaussCode_insertVertex`.
+The numbers of crossings of the compared codes are computed from different sets of double points, so
+they are equal but not definitionally equal, and the codes are compared together with them, as in
+{name (scope := "TauCeti.KnotTheory.GaussCode.Polygon.Subdivision")}`Polygon.gaussCode_insertVertex`.
 
 ## Main results
 
-* `Polygon.crossingTimes_map`: an affine map with injective linear part does not change the
+* {forward}`Polygon.crossingTimes_map`: an affine map with injective linear part does not change the
   crossing times.
-* `Polygon.gaussCode_map`: the Gauss code is invariant under affine equivalences of the ambient
-  space, moving the direction and the basis along.
-* `Polygon.gaussCode_eq_of_orientation_eq`: the Gauss code only depends on the orientation of the
-  ambient space.
-* `Polygon.gaussCode_eq_mirror_of_orientation_eq_neg`: reversing the orientation of the ambient
-  space mirrors the Gauss code.
-* `Polygon.gaussCode_map_eq_mirror`: the image of a polygonal knot under an orientation-reversing
-  affine equivalence has the mirror Gauss code.
-* `Polygon.gaussCode_smul`: the Gauss code only depends on the ray of the direction of the
+* {forward}`Polygon.gaussCode_map`: the Gauss code is invariant under affine equivalences of the
+  ambient space, moving the direction and the basis along.
+* {forward}`Polygon.gaussCode_eq_of_orientation_eq`: the Gauss code only depends on the orientation
+  of the ambient space.
+* {forward}`Polygon.gaussCode_eq_mirror_of_orientation_eq_neg`: reversing the orientation of the
+  ambient space mirrors the Gauss code.
+* {forward}`Polygon.gaussCode_map_eq_mirror`: the image of a polygonal knot under an
+  orientation-reversing affine equivalence has the mirror Gauss code.
+* {forward}`Polygon.gaussCode_smul`: the Gauss code only depends on the ray of the direction of the
   projection, and not on its origin.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for regular projections of polygonal knots.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   knot diagrams and the sign of a crossing.
 -/
 
@@ -80,11 +85,12 @@ variable {V V' P P' : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] [Ad
 
 /-! ### Comparing two Gauss codes -/
 
-/-- **Comparison of Gauss codes.** Let `g` be an injective map carrying the traversal of `poly` to
-that of `poly'`, time by time. If `g` carries the relation "lies above, seen from `d`" to "lies
-above, seen from `d'`" (which makes it carry the fibres of the projection along `d` to those of the
-projection along `d'`), and the orientation of the frames formed by two edge directions and `d`
-with respect to `b` to that with respect to `b'`, then the two Gauss codes agree. -/
+/-- *Comparison of Gauss codes.* Let {lean}`g` be an injective map carrying the traversal of
+{lean}`poly` to that of {lean}`poly'`, time by time. If {lean}`g` carries the relation "lies above,
+seen from {lean}`d`" to "lies above, seen from {lean}`d'`" (which makes it carry the fibres of the
+projection along {lean}`d` to those of the projection along {lean}`d'`), and the orientation of the
+frames formed by two edge directions and {lean}`d` with respect to {lean}`b` to that with respect to
+{lean}`b'`, then the two Gauss codes agree. -/
 private theorem gaussCode_eq_of_boundaryParam_eq_comp {poly' : Polygon P' n} {q₀ : P'} {d' : V'}
     (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     (hs' : poly'.IsSimple ℝ) (hπ' : poly'.IsRegularProjection ℝ (projAlong ℝ q₀ d'))
@@ -121,21 +127,22 @@ private theorem gaussCode_eq_of_boundaryParam_eq_comp {poly' : Polygon P' n} {q�
 
 /-! ### Affine maps -/
 
-/-- **An affine map does not change the crossing times.** For an affine map `f` with injective
-linear part, the traversal of `poly.map f` passes through double points of the projection along
-`f.linear d` at the same times as the traversal of `poly` passes through double points of the
-projection along `d`. -/
+/-- *An affine map does not change the crossing times.* For an affine map {lean}`f` with injective
+linear part, the traversal of {lean}`poly.map f` passes through double points of the projection
+along {lean}`f.linear d` at the same times as the traversal of {lean}`poly` passes through double
+points of the projection along {lean}`d`. -/
 theorem crossingTimes_map {f : P →ᵃ[ℝ] P'} (hf : Injective f.linear) (q₀ : P') :
     (poly.map f).crossingTimes q₀ (f.linear d) = poly.crossingTimes p₀ d := by
   ext t
   rw [mem_crossingTimes, mem_crossingTimes, boundaryParam_map,
     doublePoints_map_projAlong hf q₀ p₀ d, ((linear_injective_iff f).1 hf).mem_set_image]
 
-/-- **The Gauss code is invariant under affine equivalences.** Let `e` be an affine equivalence
-between three-dimensional real affine spaces, and `poly` a simple polygon with a regular projection
-along `d`. Then the Gauss code of its image `poly.map e`, projected along `e.linear d` and oriented
-by the image `b.map e.linear` of the basis `b`, is the Gauss code of `poly`. The numbers of
-crossings agree, and the codes are compared together with them. -/
+/-- *The Gauss code is invariant under affine equivalences.* Let {lean}`e` be an affine equivalence
+between three-dimensional real affine spaces, and {lean}`poly` a simple polygon with a regular
+projection along {lean}`d`. Then the Gauss code of its image {lean}`poly.map e`, projected along
+{lean}`e.linear d` and oriented by the image {lean}`b.map e.linear` of the basis {lean}`b`, is the
+Gauss code of {lean}`poly`. The numbers of crossings agree, and the codes are compared together with
+them. -/
 theorem gaussCode_map (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     (e : P ≃ᵃ[ℝ] P') {q₀ : P'} (hs' : (poly.map e).IsSimple ℝ)
     (hπ' : (poly.map e).IsRegularProjection ℝ (projAlong ℝ q₀ (e.linear d)))
@@ -155,8 +162,8 @@ theorem gaussCode_map (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection �
 
 /-! ### The orientation -/
 
-/-- **The Gauss code only depends on the orientation.** Two bases `b` and `b'` defining the same
-orientation of the ambient space give the same Gauss code. -/
+/-- *The Gauss code only depends on the orientation.* Two bases {lean}`b` and {lean}`b'` defining
+the same orientation of the ambient space give the same Gauss code. -/
 theorem gaussCode_eq_of_orientation_eq (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {b b' : Basis (Fin 3) ℝ V}
     (h : b.orientation = b'.orientation) : gaussCode hs hπ b = gaussCode hs hπ b' := by
@@ -166,9 +173,9 @@ theorem gaussCode_eq_of_orientation_eq (hs : poly.IsSimple ℝ)
       rw [b'.det.eq_smul_basis_det b, smul_apply, smul_eq_mul, sign_mul, sign_pos hpos, one_mul]
   exact eq_of_heq (Sigma.mk.inj_iff.1 this).2
 
-/-- **Opposite orientations give mirror Gauss codes.** Two bases `b` and `b'` defining opposite
-orientations of the ambient space give Gauss codes that are mirror images of each other: the
-traversal and the over/under data agree, and every crossing sign is negated. -/
+/-- *Opposite orientations give mirror Gauss codes.* Two bases {lean}`b` and {lean}`b'` defining
+opposite orientations of the ambient space give Gauss codes that are mirror images of each other:
+the traversal and the over/under data agree, and every crossing sign is negated. -/
 theorem gaussCode_eq_mirror_of_orientation_eq_neg (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {b b' : Basis (Fin 3) ℝ V}
     (h : b'.orientation = -b.orientation) : gaussCode hs hπ b' = (gaussCode hs hπ b).mirror := by
@@ -197,11 +204,11 @@ theorem gaussCode_eq_mirror_of_orientation_eq_neg (hs : poly.IsSimple ℝ)
       gaussCode_sign_visit b hs hπ (by rwa [← hover]), hpartner, b'.det.eq_smul_basis_det b]
     simp [← hD, sign_mul, sign_neg hneg]
 
-/-- **An orientation-reversing motion mirrors the Gauss code.** Let `e` be an affine equivalence
+/-- *An orientation-reversing motion mirrors the Gauss code.* Let {lean}`e` be an affine equivalence
 of the ambient space whose linear part has negative determinant, such as the reflection in a plane
-containing `d`. Then the Gauss code of the image `poly.map e`, projected along `e.linear d` and
-oriented by the same basis `b`, is the mirror image of the Gauss code of `poly`. The numbers of
-crossings agree, and the codes are compared together with them. -/
+containing {lean}`d`. Then the Gauss code of the image {lean}`poly.map e`, projected along
+{lean}`e.linear d` and oriented by the same basis {lean}`b`, is the mirror image of the Gauss code
+of {lean}`poly`. The numbers of crossings agree, and the codes are compared together with them. -/
 theorem gaussCode_map_eq_mirror (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (e : P ≃ᵃ[ℝ] P)
     (he : LinearMap.det (e.linear : V →ₗ[ℝ] V) < 0) {q₀ : P} (hs' : (poly.map e).IsSimple ℝ)
@@ -218,9 +225,10 @@ theorem gaussCode_map_eq_mirror (hs : poly.IsSimple ℝ)
 
 /-! ### The direction of the projection -/
 
-/-- **The Gauss code only depends on the ray of the direction.** Projecting along `c • d`, for
-`c > 0`, from an arbitrary origin `p₀'`, gives the same Gauss code as projecting along `d` from
-`p₀`. The numbers of crossings agree, and the codes are compared together with them. -/
+/-- *The Gauss code only depends on the ray of the direction.* Projecting along $`c \cdot d`, for
+$`c > 0`, from an arbitrary origin {lean}`p₀'`, gives the same Gauss code as projecting along
+{lean}`d` from {lean}`p₀`. The numbers of crossings agree, and the codes are compared together with
+them. -/
 theorem gaussCode_smul (hs : poly.IsSimple ℝ) (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     {c : ℝ} (hc : 0 < c) {p₀' : P} (hπ' : poly.IsRegularProjection ℝ (projAlong ℝ p₀' (c • d)))
     (b : Basis (Fin 3) ℝ V) :

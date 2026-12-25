@@ -7,14 +7,17 @@ module
 
 public import TauCeti.KnotTheory.Grid.Diagram.Crossings
 public import TauCeti.KnotTheory.Grid.Unknot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar diagram of the unknot grids has no crossings
 
-In the standard unknot grid `TauCeti.GridDiagram.unknot n` the vertical segment of every column
-but the last spans no row, and the only row whose horizontal segment spans a column is the bottom
-one, which meets the vertical segment of the last column only at its `X`-marking. So the planar
-diagram has no crossings (`TauCeti.GridDiagram.crossings_unknot`).
+In the standard unknot grid {forward_lean}`TauCeti.GridDiagram.unknot n` the vertical segment of
+every column but the last spans no row, and the only row whose horizontal segment spans a column is
+the bottom one, which meets the vertical segment of the last column only at its $`X`-marking. So the
+planar diagram has no crossings ({forward}`TauCeti.GridDiagram.crossings_unknot`).
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace GridDiagram
 
 /-- The standard unknot grids have no crossings: the vertical segment of every column but the last
 spans no row, and the only row whose horizontal segment spans a column is the bottom one, which
-meets the vertical segment of the last column only at its `X`-marking. -/
+meets the vertical segment of the last column only at its {name}`X`-marking. -/
 @[simp]
 theorem crossings_unknot (n : ℕ) : (unknot n).crossings = ∅ := by
   ext ⟨c, r⟩

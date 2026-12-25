@@ -7,46 +7,59 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.FullyBlocked
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fully blocked commutation homotopy
 
-Setting every marking variable to zero in the hexagon-counting commutation homotopy `H` of a
-validated column commutation `C` retains exactly the empty hexagons avoiding every `O`- and
-`X`-marking. The result is the hexagon map `H~` of the fully blocked complex `GC~(G)`, which is the
-reduction of `H` modulo the variables (`LinearMap.constantCoeffReduction`).
+Setting every marking variable to zero in the hexagon-counting commutation homotopy $`H` of a
+validated column commutation $`C` retains exactly the empty hexagons avoiding every $`O`- and
+$`X`-marking. The result is the hexagon map $`\tilde{H}` of the fully blocked complex
+$`\widetilde{GC}(G)`, which is the reduction of $`H` modulo the variables
+({name}`LinearMap.constantCoeffReduction`).
 
-Reducing the two homotopy equations of the unblocked complex modulo the variables gives their
-fully blocked versions. Write `Φ~ : GC~(G) → GC~(G')` and `Ψ~ : GC~(G') → GC~(G)` for the fully
-blocked pentagon maps of `C` and of its reverse, where `G'` is the commuted diagram, and `H~'` for
-the fully blocked hexagon map of the reverse commutation. Then
+Reducing the two homotopy equations of the unblocked complex modulo the variables gives their fully
+blocked versions. Write $`\tilde{\Phi} \colon \widetilde{GC}(G) \to \widetilde{GC}(G')` and
+$`\tilde{\Psi} \colon \widetilde{GC}(G') \to \widetilde{GC}(G)` for the fully blocked pentagon maps
+of $`C` and of its reverse, where $`G'` is the commuted diagram, and $`\tilde{H}'` for the fully
+blocked hexagon map of the reverse commutation. Then
 
-  `∂~ ∘ H~ + H~ ∘ ∂~ = 1 + Ψ~ ∘ Φ~` and `∂~' ∘ H~' + H~' ∘ ∂~' = 1 + Φ~ ∘ Ψ~`,
+  $`\tilde{\partial} \circ \tilde{H} + \tilde{H} \circ \tilde{\partial} = 1 + \tilde{\Psi} \circ \tilde{\Phi}`
+  and
+  $`\tilde{\partial}' \circ \tilde{H}' + \tilde{H}' \circ \tilde{\partial}' = 1 + \tilde{\Phi} \circ \tilde{\Psi}`,
 
-so `Φ~` and `Ψ~` are mutually inverse chain homotopy equivalences of the fully blocked complexes.
-Reduction modulo the variables needs no identification of the chain modules of `G` and of the
-doubly commuted diagram, since the fully blocked chain module `GridChain (ZMod 2) n` does not
-depend on the diagram.
+so $`\tilde{\Phi}` and $`\tilde{\Psi}` are mutually inverse chain homotopy equivalences of the fully
+blocked complexes. Reduction modulo the variables needs no identification of the chain modules of
+$`G` and of the doubly commuted diagram, since the fully blocked chain module
+{forward_lean (ns := TauCeti.GridDiagram)}`GridChain (ZMod 2) n` does not depend on the diagram.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedCommutationHomotopy`: the fully blocked hexagon map.
+* {forward}`TauCeti.GridDiagram.fullyBlockedCommutationHomotopy`: the fully blocked hexagon map.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedCommutationHomotopy_mapRange_constantCoeff`: the fully blocked
-  hexagon map is the reduction of the unblocked one.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_fullyBlockedCommutationHomotopy_add_eq`: the
-  homotopy equation `∂~ ∘ H~ + H~ ∘ ∂~ = 1 + Ψ~ ∘ Φ~`.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_fullyBlockedCommutationHomotopy_reverse_add_eq`:
-  the homotopy equation `∂~' ∘ H~' + H~' ∘ ∂~' = 1 + Φ~ ∘ Ψ~` on the commuted diagram.
+* {forward}`TauCeti.GridDiagram.fullyBlockedCommutationHomotopy_mapRange_constantCoeff`: the fully
+  blocked hexagon map is the reduction of the unblocked one.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_fullyBlockedCommutationHomotopy_add_eq`:
+  the homotopy equation
+  $`\tilde{\partial} \circ \tilde{H} + \tilde{H} \circ \tilde{\partial} = 1 + \tilde{\Psi} \circ \tilde{\Phi}`.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_fullyBlockedCommutationHomotopy_reverse_add_eq`:
+  the homotopy equation
+  $`\tilde{\partial}' \circ \tilde{H}' + \tilde{H}' \circ \tilde{\partial}' = 1 + \tilde{\Phi} \circ \tilde{\Psi}`
+  on the commuted diagram.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.4 and 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
-(arXiv:math/0610559). The construction reduces the existing `GridDiagram.commutationHomotopy`
-modulo the variables, as `GridDiagram.fullyBlockedCommutationMap` reduces the pentagon map.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.4 and 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
+(arXiv:math/0610559). The construction reduces the existing
+{name (full := TauCeti.GridDiagram.commutationHomotopy)}`GridDiagram.commutationHomotopy` modulo the
+variables, as
+{name (full := TauCeti.GridDiagram.fullyBlockedCommutationMap)}`GridDiagram.fullyBlockedCommutationMap`
+reduces the pentagon map.
 -/
 
 public section
@@ -63,7 +76,7 @@ local notation "b" => finRotate n C.column
 
 /-- The fully blocked commutation homotopy: its matrix entries are the constant coefficients of
 the hexagon coefficients of the commutation homotopy. It counts the empty hexagons carrying
-neither `X`- nor `O`-markings, over any commutative coefficient semiring. -/
+neither {name}`X`- nor {name}`O`-markings, over any commutative coefficient semiring. -/
 noncomputable def fullyBlockedCommutationHomotopy : GridChain R n →ₗ[R] GridChain R n :=
   (G.commutationHomotopy R C).constantCoeffReduction
 
@@ -81,9 +94,11 @@ theorem fullyBlockedCommutationHomotopy_mapRange_constantCoeff (c : GridChainMin
       (G.commutationHomotopy R C c).mapRange constantCoeff (map_zero _) :=
   LinearMap.constantCoeffReduction_mapRange_constantCoeff _ c
 
-/-- **The fully blocked homotopy equation.** The fully blocked hexagon map `H~` is a chain
-homotopy between the identity of `GC~(G)` and the round trip `Ψ~ ∘ Φ~` through the commuted
-diagram: `∂~ ∘ H~ + H~ ∘ ∂~ = 1 + Ψ~ ∘ Φ~`. -/
+/-- *The fully blocked homotopy equation.* The fully blocked hexagon map $`\tilde{H}` is a chain
+homotopy between the identity of $`\widetilde{GC}(G)` and the round trip
+$`\tilde{\Psi} \circ \tilde{\Phi}` through the commuted diagram:
+$`\tilde{\partial} \circ \tilde{H} + \tilde{H} \circ \tilde{\partial} = 1 + \tilde{\Psi} \circ \tilde{\Phi}`.
+-/
 theorem fullyBlockedDifferential_fullyBlockedCommutationHomotopy_add_eq
     (c : GridChain (ZMod 2) n) :
     G.fullyBlockedDifferential (G.fullyBlockedCommutationHomotopy (ZMod 2) C c) +
@@ -99,9 +114,11 @@ theorem fullyBlockedDifferential_fullyBlockedCommutationHomotopy_add_eq
     fullyBlockedDifferential_mapRange_constantCoeff,
     fullyBlockedCommutationMap_mapRange_constantCoeff] using h
 
-/-- **The fully blocked homotopy equation on the commuted diagram.** The fully blocked hexagon
-map `H~'` of the reverse commutation is a chain homotopy between the identity of `GC~(G')` and the
-round trip `Φ~ ∘ Ψ~` through `G`: `∂~' ∘ H~' + H~' ∘ ∂~' = 1 + Φ~ ∘ Ψ~`. -/
+/-- *The fully blocked homotopy equation on the commuted diagram.* The fully blocked hexagon map
+$`\tilde{H}'` of the reverse commutation is a chain homotopy between the identity of
+$`\widetilde{GC}(G')` and the round trip $`\tilde{\Phi} \circ \tilde{\Psi}` through {lean}`G`:
+$`\tilde{\partial}' \circ \tilde{H}' + \tilde{H}' \circ \tilde{\partial}' = 1 + \tilde{\Phi} \circ \tilde{\Psi}`.
+-/
 theorem fullyBlockedDifferential_fullyBlockedCommutationHomotopy_reverse_add_eq
     (c : GridChain (ZMod 2) n) :
     (G.swapColumns a b).fullyBlockedDifferential

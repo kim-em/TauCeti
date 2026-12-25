@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.ConnectedSum.Position
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Extension
 
+set_option doc.verso true
+
 /-!
 # Ambient-isotopic representatives in connected-sum position
 
@@ -18,15 +20,15 @@ not merely its concordance class. Independence of the connected sum from the cho
 representatives is a separate question.
 
 The positioning uses the first-order alignment and local straightening of a circle embedding,
-followed by the sphere boost from `ConnectedSum.Position`. The boost and its compensating
-reparametrization of the circle give a jointly smooth isotopy through embeddings. Isotopy
-extension then realizes the entire positioning by an ambient diffeotopy.
+followed by the sphere boost from {module}`TauCeti.KnotTheory.ConnectedSum.Position`. The boost and
+its compensating reparametrization of the circle give a jointly smooth isotopy through embeddings.
+Isotopy extension then realizes the entire positioning by an ambient diffeotopy.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1
   (connected sum of oriented knots).
-* M. W. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §1, Theorem 1.3
+* M. W. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §1, Theorem 1.3
   (isotopy extension).
 -/
 

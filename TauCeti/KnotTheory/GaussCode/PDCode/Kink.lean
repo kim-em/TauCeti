@@ -9,48 +9,55 @@ public import TauCeti.KnotTheory.GaussCode.Kink
 public import TauCeti.KnotTheory.GaussCode.PDCode.Basic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kinks in Gauss codes are first Reidemeister moves
 
-A *kink* is a small loop of a knot diagram crossing itself once. Read along the traversal of the
-knot, it is a crossing whose two visits come one right after the other, and the first
-Reidemeister move adds or removes one. This file shows that inserting a kink into a based oriented
-Gauss code changes the PD-code of the diagram (`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`)
-only up to Reidemeister equivalence.
+A _kink_ is a small loop of a knot diagram crossing itself once. Read along the traversal of the
+knot, it is a crossing whose two visits come one right after the other, and the first Reidemeister
+move adds or removes one. This file shows that inserting a kink into a based oriented Gauss code
+changes the PD-code of the diagram ({name}`TauCeti.BasedOrientedGaussCode.toOrientedPDCode`) only up
+to Reidemeister equivalence.
 
-`TauCeti.BasedOrientedGaussCode.insertKink D k o s`, from `TauCeti.KnotTheory.GaussCode.Kink`,
-inserts two visits of a new crossing, the last one, at positions `k` and `k + 1` of the traversal
-of `D`: the first of them is over exactly when `o` is true, and the new crossing has sign `s`.
-This file first reads the crossing slots and directions of the new code off those of `D`.
+{forward_lean}`TauCeti.BasedOrientedGaussCode.insertKink D k o s`, from
+{module}`TauCeti.KnotTheory.GaussCode.Kink`, inserts two visits of a new crossing, the last one, at
+positions $`k` and $`k + 1` of the traversal of $`D`: the first of them is over exactly when $`o` is
+true, and the new crossing has sign $`s`. This file first reads the crossing slots and directions of
+the new code off those of $`D`.
 
-**Kinks are first Reidemeister moves**
-(`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_insertKink`): the PD-codes of
-`D` and of `D.insertKink k o s` are Reidemeister equivalent. When `D` has crossings, the kink with
-its loop on one side of the cut arc is the kink that `TauCeti.OrientedPDCode.reidemeisterOne`
-inserts at the outgoing end of the visit before it, and the kink on the other side is the one it
-inserts at the incoming end of the visit after it. In both cases the two crossing types differ in
-the over-pair indicator of the new crossing, and the slots are matched with the conventions of
-`toOrientedPDCode` by reading the new crossing from another slot
-(`TauCeti.OrientedPDCode.rotateCrossing`). When `D` has no crossing, its PD-code is a crossing-free
-circle and the kink is `TauCeti.OrientedPDCode.adjoinKink`. In each case the comparison of the
-codes is `TauCeti.BasedOrientedGaussCode.relabel_toOrientedPDCode_eq`: a PD-code whose arcs,
-directions and crossings are read off the traversal of a Gauss code is a relabelling of the
-PD-code of that Gauss code.
+*Kinks are first Reidemeister moves*
+({forward}`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_insertKink`): the
+PD-codes of $`D` and of {name}`TauCeti.BasedOrientedGaussCode.insertKink` applied to $`D`, $`k`,
+$`o` and $`s` are Reidemeister equivalent. When $`D` has crossings, the kink with its loop on one
+side of the cut arc is the kink that {name}`TauCeti.OrientedPDCode.reidemeisterOne` inserts at the
+outgoing end of the visit before it, and the kink on the other side is the one it inserts at the
+incoming end of the visit after it. In both cases the two crossing types differ in the over-pair
+indicator of the new crossing, and the slots are matched with the conventions of
+{forward_lean (ns := TauCeti.BasedOrientedGaussCode)}`toOrientedPDCode` by reading the new crossing
+from another slot ({name}`TauCeti.OrientedPDCode.rotateCrossing`). When $`D` has no crossing, its
+PD-code is a crossing-free circle and the kink is {name}`TauCeti.OrientedPDCode.adjoinKink`. In each
+case the comparison of the codes is
+{name}`TauCeti.BasedOrientedGaussCode.relabel_toOrientedPDCode_eq`: a PD-code whose arcs, directions
+and crossings are read off the traversal of a Gauss code is a relabelling of the PD-code of that
+Gauss code.
 
 This is how a first Reidemeister move shows up in a Gauss code, for instance in one read off a
-regular projection of a polygonal knot (`Polygon.gaussCode`).
+regular projection of a polygonal knot
+({name (scope := "TauCeti.KnotTheory.GaussCode.Polygon.Basic")}`TauCeti.Polygon.gaussCode`).
 
 ## Main results
 
-* `TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_insertKink`: inserting a
-  kink does not change the PD-code up to Reidemeister equivalence.
+* {forward}`TauCeti.BasedOrientedGaussCode.reidemeisterEquiv_toOrientedPDCode_insertKink`: inserting
+  a kink does not change the PD-code up to Reidemeister equivalence.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (knot
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (knot
   diagrams and the Reidemeister moves).
-* M. Mastin, *Links and Planar Diagram Codes*, Definitions 2--3 (the PD convention).
+* M. Mastin, _Links and Planar Diagram Codes_, Definitions 2--3 (the PD convention).
 -/
 
 public section
@@ -73,8 +80,8 @@ theorem crossingVisit_insertKink_castSucc (c : Fin n) (slot : Fin 4) :
   apply (D.insertKink k o s).visitDataEquiv.injective
   simp [visitDataEquiv_apply]
 
-/-- Slots `0` and `2` of the new crossing hold its over visit, which is the first inserted visit
-exactly when `o` is true; slots `1` and `3` hold its under visit. -/
+/-- Slots $`0` and $`2` of the new crossing hold its over visit, which is the first inserted visit
+exactly when {lean}`o` is true; slots $`1` and $`3` hold its under visit. -/
 @[simp]
 theorem crossingVisit_insertKink_last (slot : Fin 4) :
     (D.insertKink k o s).crossingVisit (Fin.last n) slot =
@@ -95,7 +102,7 @@ theorem crossingOutgoing_insertKink_castSucc (c : Fin n) (slot : Fin 4) :
     (D.insertKink k o s).crossingOutgoing c.castSucc slot = D.crossingOutgoing c slot := by
   simp [crossingOutgoing_def]
 
-/-- The directions at the slots of the new crossing are those of a crossing of sign `s`. -/
+/-- The directions at the slots of the new crossing are those of a crossing of sign {lean}`s`. -/
 @[simp]
 theorem crossingOutgoing_insertKink_last (slot : Fin 4) :
     (D.insertKink k o s).crossingOutgoing (Fin.last n) slot =
@@ -105,9 +112,9 @@ theorem crossingOutgoing_insertKink_last (slot : Fin 4) :
 /-! ### The PD-code of a code with a kink -/
 
 /-- The slots of the kink taken by the incoming and outgoing ends of the two inserted visits. For
-`side = false` the kink is the one `TauCeti.OrientedPDCode.reidemeisterOne` cuts into the arc at
-the outgoing end of the visit before it, entered at slot `0`; for `side = true` it is the one cut
-into the same arc at the incoming end of the visit after it, entered at slot `1`. -/
+{lean}`side = false` the kink is the one {name}`TauCeti.OrientedPDCode.reidemeisterOne` cuts into
+the arc at the outgoing end of the visit before it, entered at slot $`0`; for {lean}`side = true` it
+is the one cut into the same arc at the incoming end of the visit after it, entered at slot $`1`. -/
 private def kinkSlot (side : Bool) (p : Fin 2 × Bool) : Fin 4 :=
   if side then (if p.1 = 0 then (if p.2 then 3 else 1) else (if p.2 then 0 else 2))
   else (if p.1 = 0 then (if p.2 then 2 else 0) else (if p.2 then 1 else 3))
@@ -124,7 +131,7 @@ private theorem kinkSlotEquiv_apply (side : Bool) (p : Fin 2 × Bool) :
 
 /-- The half-edges of the PD-code with one crossing more, labelled by the ends of the visits of the
 code with a kink: an end of an old visit by the same end in the old code, an end of an inserted
-visit by a slot of the new crossing, as prescribed by `τ`. -/
+visit by a slot of the new crossing, as prescribed by {lean}`τ`. -/
 private noncomputable def kinkHalfEdgeEquiv (k : Fin (2 * n + 1)) (τ : Fin 2 × Bool ≃ Fin 4) :
     Fin (2 * (n + 1)) × Bool ≃ Fin (4 * (n + 1)) :=
   (Equiv.prodCongr (kinkVisitEquiv n k).symm (Equiv.refl Bool)).trans <|
@@ -185,9 +192,9 @@ private theorem finRotate_kinkVisitEquiv_inr_one :
     kinkPrev_val, Fin.val_one]
   split_ifs <;> omega
 
-/-- The end of the cut arc at which `TauCeti.OrientedPDCode.reidemeisterOne` inserts the kink: the
-outgoing end of the visit before it for `side = false`, and the incoming end of the visit after it
-for `side = true`. -/
+/-- The end of the cut arc at which {name}`TauCeti.OrientedPDCode.reidemeisterOne` inserts the kink:
+the outgoing end of the visit before it for {lean}`side = false`, and the incoming end of the visit
+after it for {lean}`side = true`. -/
 private def kinkArcEnd (k : Fin (2 * (n + 1) + 1)) (side : Bool) : Fin (4 * (n + 1)) :=
   if side then visitHalfEdgeEquiv (n + 1) (finRotate _ (kinkPrev k), false)
   else visitHalfEdgeEquiv (n + 1) (kinkPrev k, true)
@@ -210,7 +217,7 @@ private theorem orientation_kinkArcEnd (side : Bool) :
   cases side <;> simp [kinkArcEnd]
 
 /-- The arcs of the code with the kink cut in follow the traversal of the Gauss code with the
-kink, through the labelling `kinkHalfEdgeEquiv`. -/
+kink, through the labelling {name}`kinkHalfEdgeEquiv`. -/
 private theorem edgePair_reidemeisterOne_kinkHalfEdgeEquiv (side b : Bool)
     (i : Fin (2 * (n + 1 + 1))) :
     (D.toOrientedPDCode.reidemeisterOne (kinkArcEnd k side) b).edgePair.val
@@ -260,10 +267,10 @@ private theorem orientation_reidemeisterOne_kinkHalfEdgeEquiv (side b : Bool)
       simp [kinkSlotEquiv_apply, kinkSlot, orientation_kinkArcEnd]
 
 /-- The PD-code of a Gauss code with a kink is a relabelling of the code obtained from the old one
-by `TauCeti.OrientedPDCode.reidemeisterOne` at the end `kinkArcEnd k side` of the cut arc, with
-over-pair indicator `b`, its new crossing then read `r` times from the next slot, as soon as these
-choices put the ends of the two inserted visits in the slots that the conversion of Gauss codes
-uses. -/
+by {name}`TauCeti.OrientedPDCode.reidemeisterOne` at the end {lean}`kinkArcEnd k side` of the cut
+arc, with over-pair indicator {lean}`b`, its new crossing then read {lean}`r` times from the next
+slot, as soon as these choices put the ends of the two inserted visits in the slots that the
+conversion of Gauss codes uses. -/
 private theorem relabel_toOrientedPDCode_insertKink_eq (side b : Bool) (r : ℕ)
     (hslot : ∀ slot : Fin 4, kinkSlot side (if decide (slot = 0 ∨ slot = 2) = o then 0 else 1,
       if s = 1 then decide (slot = 2 ∨ slot = 3) else decide (slot = 1 ∨ slot = 2)) =
@@ -343,10 +350,10 @@ private theorem finRotate_kinkVisitEquiv_zero (t : Fin 2) :
   simp only [Fin.coe_finRotate_eq_ite, kinkVisitEquiv_apply_inr_val, hk]
   fin_cases t <;> simp
 
-/-- The PD-code of the crossing-free Gauss code with a kink is a relabelling of the kink adjoined
-to the crossing-free circle, its crossing read `r` times from the next slot, as soon as `τ` puts
-the ends of the two visits into the slots of that kink and the conversion of Gauss codes puts
-them where `τ` does. -/
+/-- The PD-code of the crossing-free Gauss code with a kink is a relabelling of the kink adjoined to
+the crossing-free circle, its crossing read {lean}`r` times from the next slot, as soon as {lean}`τ`
+puts the ends of the two visits into the slots of that kink and the conversion of Gauss codes puts
+them where {lean}`τ` does. -/
 private theorem relabel_toOrientedPDCode_insertKink_eq_zero (τ : Fin 2 × Bool → Fin 4)
     (hτ : Function.Bijective τ) (b : Bool) (r : ℕ)
     (hedge : ∀ t, PDCode.slotSmoothing true (τ (t, true)) = τ (t + 1, false))
@@ -428,12 +435,12 @@ end Circle
 
 /-! ### Kinks are first Reidemeister moves -/
 
-/-- **Kinks are first Reidemeister moves.** Inserting a kink into a based oriented Gauss code,
+/-- *Kinks are first Reidemeister moves.* Inserting a kink into a based oriented Gauss code,
 with a crossing of either sign whose first visit is over or under, so on either side of the cut
 arc, changes the PD-code of the diagram by a first Reidemeister move: the two PD-codes are
 Reidemeister equivalent. For the crossing-free code the kink is added to the crossing-free circle
-(`TauCeti.OrientedPDCode.adjoinKink`); otherwise it is cut into an arc
-(`TauCeti.OrientedPDCode.reidemeisterOne`), in both cases up to reading the new crossing from
+({name}`TauCeti.OrientedPDCode.adjoinKink`); otherwise it is cut into an arc
+({name}`TauCeti.OrientedPDCode.reidemeisterOne`), in both cases up to reading the new crossing from
 another slot and relabelling. -/
 theorem reidemeisterEquiv_toOrientedPDCode_insertKink (D : BasedOrientedGaussCode n)
     (k : Fin (2 * n + 1)) (o : Bool) (s : ℤˣ) :

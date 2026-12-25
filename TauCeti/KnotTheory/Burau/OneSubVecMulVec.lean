@@ -7,30 +7,35 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 public import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Braid-group homomorphisms from the matrices `1 - u ⊗ v`
+# Braid-group homomorphisms from the matrices $`1 - u \otimes v`
 
-This file constructs a braid-group homomorphism into `GL` from a family of rank-one perturbations
-of the identity `1 - vecMulVec (u i) (v i)`, indexed by the elementary braids, whose pairings have
-the values occurring in the Burau representation. The calculus of a single such matrix, or of a
-pair of them, is in `TauCeti/LinearAlgebra/Matrix/OneSubVecMulVec.lean`; the braid relation in the
-form indexed by adjacent elementary braids is here, since it is the generator adjacency of
-`Fin (n - 1)` that it is phrased in.
+This file constructs a braid-group homomorphism into $`\operatorname{GL}` from a family of rank-one
+perturbations of the identity $`1 - \operatorname{vecMulVec}(u(i), v(i))`, indexed by the elementary
+braids, whose pairings have the values occurring in the Burau representation. The calculus of a
+single such matrix, or of a pair of them, is in
+{module}`TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec`; the braid relation in the form indexed by
+adjacent elementary braids is here, since it is the generator adjacency of
+{forward_lean}`Fin (n - 1)` that it is phrased in.
 
 The braid relation and the homomorphism hold over an arbitrary ring; only the determinant
 character needs a commutative ring.
 
 ## Main definitions
 
-* `TauCeti.KnotTheory.braidHomOfOneSubVecMulVec`: the braid-group homomorphism into `GL`
-  defined by a family with the Burau pairings.
+* {forward}`TauCeti.KnotTheory.braidHomOfOneSubVecMulVec`: the braid-group homomorphism into
+  $`\operatorname{GL}` defined by a family with the Burau pairings.
 
 ## Main results
 
-* `TauCeti.KnotTheory.one_sub_vecMulVec_braid_of_adjacent`: the braid relation for two adjacent
-  members of such a family.
-* `TauCeti.KnotTheory.det_braidHomOfOneSubVecMulVec`: the determinant character of the homomorphism.
+* {forward}`TauCeti.KnotTheory.one_sub_vecMulVec_braid_of_adjacent`: the braid relation for two
+  adjacent members of such a family.
+* {forward}`TauCeti.KnotTheory.det_braidHomOfOneSubVecMulVec`: the determinant character of the
+  homomorphism.
 -/
 
 public section
@@ -67,8 +72,8 @@ theorem one_sub_vecMulVec_braid_of_adjacent (t : R) (u v : Fin (n - 1) → α �
     · rw [hself, hreverse h, hforward h]
       grind
 
-/-- The braid-group homomorphism into `GL` associated to a family of rank-one perturbations of the
-identity with the Burau pairings. -/
+/-- The braid-group homomorphism into $`\operatorname{GL}` associated to a family of rank-one
+perturbations of the identity with the Burau pairings. -/
 def braidHomOfOneSubVecMulVec (n : ℕ) (t : Rˣ) (u v : Fin (n - 1) → α → R)
     (hself : ∀ i, v i ⬝ᵥ u i = (t : R) + 1)
     (hcomm : ∀ {i j : Fin (n - 1)}, (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i →

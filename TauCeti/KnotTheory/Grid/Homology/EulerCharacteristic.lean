@@ -15,15 +15,18 @@ import Mathlib.Algebra.Homology.CochainComplexOpposite
 import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
 import TauCeti.Algebra.Homology.Embedding.Restriction.Basic
 import TauCeti.Algebra.Homology.EulerCharacteristic.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of fully blocked grid homology
 
 The fully blocked grid differential preserves the Alexander grading and lowers the Maslov grading.
 For a fixed Alexander degree, this file regards its graded complex as a bounded complex of
-finite-dimensional `ZMod 2`-vector spaces. Reindexing Maslov degree `m` as cohomological degree
-`-m` puts the complex in the cochain convention used by the finite-dimensional Euler--Poincaré
-theorem.
+finite-dimensional {lean}`ZMod 2`-vector spaces. Reindexing Maslov degree $`m` as cohomological
+degree $`-m` puts the complex in the cochain convention used by the finite-dimensional
+Euler--Poincaré theorem.
 
 The resulting homology Euler characteristic agrees with the alternating count of grid states in
 each Alexander degree. Summing these coefficients identifies the graded Euler characteristic of
@@ -31,19 +34,19 @@ fully blocked grid homology with the existing grid-determinant expression.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar`: the alternating dimension of the
-  homology in one Alexander degree.
-* `TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar`: these characteristics assembled as a
-  Laurent polynomial in the Alexander variable.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar`: the alternating dimension
+  of the homology in one Alexander degree.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar`: these characteristics
+  assembled as a Laurent polynomial in the Alexander variable.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar_eq_finsum_finrank`: the
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar_eq_finsum_finrank`: the
   coefficient is the alternating dimension of the homology groups of the public graded complex.
-* `TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar_eq_alexanderEulerChar`: the
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderHomologyEulerChar_eq_alexanderEulerChar`: the
   coefficientwise Euler--Poincaré identity.
-* `TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix`: the
-  graded homology Euler characteristic is the normalized grid determinant.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix`:
+  the graded homology Euler characteristic is the normalized grid determinant.
 
 ## References
 
@@ -60,8 +63,8 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- The fully blocked grid complex in Alexander degree `a`, with its homogeneous pieces regarded
-as finite-dimensional `ZMod 2`-modules. -/
+/-- The fully blocked grid complex in Alexander degree {lean}`a`, with its homogeneous pieces
+regarded as finite-dimensional {lean}`ZMod 2`-modules. -/
 private noncomputable def gradedFullyBlockedFGComplex (a : ℤ) :
     ChainComplex (FGModuleCat (ZMod 2)) ℤ :=
   ChainComplex.of
@@ -72,7 +75,7 @@ private noncomputable def gradedFullyBlockedFGComplex (a : ℤ) :
       rw [FGModuleCat.hom_hom_comp]
       exact G.gradedFullyBlockedDifferential_comp_eq_zero a m)
 
-/-- The object in Maslov degree `m` of the finite-dimensional fully blocked grid complex. -/
+/-- The object in Maslov degree {lean}`m` of the finite-dimensional fully blocked grid complex. -/
 @[simp]
 private theorem gradedFullyBlockedFGComplex_X (a m : ℤ) :
     (G.gradedFullyBlockedFGComplex a).X m =
@@ -94,7 +97,7 @@ private noncomputable def gradedFullyBlockedFGCochainComplex (a : ℤ) :
   (ComplexShape.embeddingUpIntDownInt.restrictionFunctor (FGModuleCat (ZMod 2))).obj
     (G.gradedFullyBlockedFGComplex a)
 
-/-- Cohomological degree `i` is Maslov degree `-i` in the reindexed grid complex. -/
+/-- Cohomological degree {lean}`i` is Maslov degree $`-i` in the reindexed grid complex. -/
 @[simp]
 private theorem gradedFullyBlockedFGCochainComplex_X (a i : ℤ) :
     (G.gradedFullyBlockedFGCochainComplex a).X i =
@@ -195,8 +198,8 @@ private noncomputable def gradedFullyBlockedCochainComplexIso (a : ℤ) :
     (ComplexShape.embeddingUpIntDownInt.restrictionFunctor (ModuleCat (ZMod 2))).mapIso
       (G.gradedFullyBlockedComplexIso a)
 
-/-- Reindexing the forgotten finite-dimensional complex identifies its cohomology in degree `i`
-with the homology of the public grid complex in Maslov degree `-i`. -/
+/-- Reindexing the forgotten finite-dimensional complex identifies its cohomology in degree
+{lean}`i` with the homology of the public grid complex in Maslov degree $`-i`. -/
 private theorem finrank_homology_gradedFullyBlockedCochainComplex (a i : ℤ) :
     Module.finrank (ZMod 2) ((G.gradedFullyBlockedCochainComplex a).homology i) =
       Module.finrank (ZMod 2)
@@ -281,14 +284,14 @@ private theorem exists_isStrictlyBounded_gradedFullyBlockedFGCochainComplex (a :
       s.min'_le _ (by simp [s])
     omega
 
-/-- The Euler characteristic of fully blocked grid homology in Alexander degree `a`.
+/-- The Euler characteristic of fully blocked grid homology in Alexander degree {lean}`a`.
 
 The homology is taken after forgetting the finite-dimensionality witness from the bounded
 cochain complex whose cohomological degree is the negative Maslov degree. -/
 noncomputable def alexanderHomologyEulerChar (a : ℤ) : ℤ :=
   (G.gradedFullyBlockedCochainComplex a).homologyEulerChar
 
-/-- The Euler characteristic in Alexander degree `a` is the alternating `finsum` of the
+/-- The Euler characteristic in Alexander degree {lean}`a` is the alternating {name}`finsum` of the
 dimensions of the homology groups of the public Maslov-graded fully blocked complex. -/
 theorem alexanderHomologyEulerChar_eq_finsum_finrank (a : ℤ) :
     G.alexanderHomologyEulerChar a =
@@ -304,7 +307,7 @@ theorem alexanderHomologyEulerChar_eq_finsum_finrank (a : ℤ) :
   simp only [Equiv.neg_apply, ComplexShape.eulerCharSignsUpInt_χ]
   rw [G.finrank_homology_gradedFullyBlockedCochainComplex a i, Int.negOnePow_neg]
 
-/-- **Euler--Poincaré in one Alexander degree.** The alternating dimension of fully blocked grid
+/-- *Euler--Poincaré in one Alexander degree.* The alternating dimension of fully blocked grid
 homology equals the alternating count of grid states. -/
 @[simp]
 theorem alexanderHomologyEulerChar_eq_alexanderEulerChar (a : ℤ) :
@@ -333,8 +336,8 @@ theorem alexanderHomologyEulerChar_eq_zero_of_notMem {a : ℤ}
     G.alexanderEulerChar_eq_zero_of_notMem (ZMod 2) ha]
 
 /-- The graded Euler characteristic of fully blocked grid homology, assembled from its Alexander
-degrees. The variable `T` is a square root of the usual Alexander variable, so degree `a` appears
-with exponent `2a`. -/
+degrees. The variable {name}`T` is a square root of the usual Alexander variable, so degree $`a`
+appears with exponent $`2a`. -/
 noncomputable def gradedHomologyEulerChar : ℤ[T;T⁻¹] :=
   ∑ a ∈ G.alexanderSupport, G.alexanderHomologyEulerChar a • T (2 * a)
 
@@ -348,8 +351,8 @@ theorem gradedHomologyEulerChar_eq_gradedEulerChar :
   intro a _
   rw [G.alexanderHomologyEulerChar_eq_alexanderEulerChar]
 
-/-- **The graded Euler characteristic of fully blocked grid homology is the normalized grid
-determinant.** -/
+/-- *The graded Euler characteristic of fully blocked grid homology is the normalized grid
+determinant.* -/
 theorem gradedHomologyEulerChar_eq_smul_T_mul_det_weightMatrix :
     G.gradedHomologyEulerChar =
       (Equiv.Perm.sign G.val.O.toPerm * ((n : ℤ) + 1).negOnePow) •

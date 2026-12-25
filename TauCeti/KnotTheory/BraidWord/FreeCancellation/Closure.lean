@@ -9,16 +9,19 @@ public import TauCeti.KnotTheory.BraidWord.Equivalence
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Equivalence
 import TauCeti.KnotTheory.BraidWord.Cyclic
 import TauCeti.KnotTheory.BraidWord.FreeCancellation.Clasp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid closures depend only on the braid
 
-Inserting or deleting an adjacent inverse pair `σᵢ ^ ε σᵢ ^ (-ε)` anywhere in a braid word
-changes its oriented closure only by Reidemeister moves. At the top of the word the pair is a
-clasp: between the two closing arcs when both participating positions already meet crossings,
-between a closing arc and an isolated circle when exactly one does, and between two isolated
-circles when neither does. When only the higher position meets crossings, the isolated lower
-circle is first reversed before the clasp is inserted. Cyclic rotation of the word moves an
+Inserting or deleting an adjacent inverse pair $`\sigma_i^{\varepsilon} \sigma_i^{-\varepsilon}`
+anywhere in a braid word changes its oriented closure only by Reidemeister moves. At the top of the
+word the pair is a clasp: between the two closing arcs when both participating positions already
+meet crossings, between a closing arc and an isolated circle when exactly one does, and between two
+isolated circles when neither does. When only the higher position meets crossings, the isolated
+lower circle is first reversed before the clasp is inserted. Cyclic rotation of the word moves an
 arbitrary insertion to the top.
 
 Together with the invariance under the Artin relations, and the completeness of Artin relations
@@ -27,17 +30,17 @@ braid have Reidemeister-equivalent oriented closures.
 
 ## Main results
 
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_of_freeCancelStep` and
-  `TauCeti.BraidWord.reidemeisterEquiv_closure_of_freeCancelEquiv`: free cancellation preserves
-  the oriented closure up to Reidemeister moves.
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_of_toBraid_eq`: words representing the same braid
-  have Reidemeister-equivalent oriented closures.
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_of_freeCancelStep` and
+  {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_of_freeCancelEquiv`: free cancellation
+  preserves the oriented closure up to Reidemeister moves.
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_of_toBraid_eq`: words representing the same
+  braid have Reidemeister-equivalent oriented closures.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -84,7 +87,7 @@ theorem reidemeisterEquiv_closure_of_wordEquiv {w w' : BraidWord n} (h : WordEqu
     (fun _ ↦ OrientedPDCode.ReidemeisterEquiv.refl _) (fun _ ih ↦ ih.symm)
     (fun _ _ ih ih' ↦ ih.trans ih') h
 
-/-- **The closure of a braid is well defined up to Reidemeister moves.** Two braid words
+/-- *The closure of a braid is well defined up to Reidemeister moves.* Two braid words
 representing the same braid have Reidemeister-equivalent oriented closures. -/
 theorem reidemeisterEquiv_closure_of_toBraid_eq {w w' : BraidWord n}
     (h : toBraid w = toBraid w') : OrientedPDCode.ReidemeisterEquiv (closure w) (closure w') :=

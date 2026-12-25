@@ -10,11 +10,14 @@ public import TauCeti.KnotTheory.Grid.Commutation.Components
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Basic
 import TauCeti.Algebra.CharP.Two
 import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutation map on simply blocked grid homology
 
-For a knot grid, the specialized pentagon map induces a specified semilinear map on `G-hat`.
+For a knot grid, the specialized pentagon map induces a specified semilinear map on $`\widehat{GH}`.
 The chosen blocked marking is transported by the column transposition, and the coefficient
 ring is the polynomial ring on the remaining columns. The cycle-class formula retains the
 underlying pentagon map, rather than only asserting existence of a homology map.
@@ -22,34 +25,36 @@ underlying pentagon map, rather than only asserting existence of a homology map.
 The construction uses the existing categorical chain identifications and cycles-modulo-boundaries
 presentation of simply blocked homology.
 
-This map is bijective, so `G-hat` is invariant under column commutation. The argument lifts
-simply blocked chains to the unblocked complex `GC⁻`, where the pentagon map `Φ` of a commutation
-and the pentagon map `Ψ` of the reverse commutation are chain maps whose composites are homotopic
-to the identity through the hexagon maps
-(`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq` and
-`GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`). It then specializes
-back. Specialization at `V_i = 0` kills exactly the multiples of `V_i`, and every map involved is
-linear over the polynomial ring or semilinear along the column transposition, which carries `V_i`
-to `V_{σ i}`. So each error term of an unblocked identity specializes to zero once the blocked
-variable divides it. In particular the specialized maps of `Ψ` and of the hexagon maps never have
-to be compared across the identification of the doubly commuted diagram with the original one.
+This map is bijective, so $`\widehat{GH}` is invariant under column commutation. The argument lifts
+simply blocked chains to the unblocked complex $`GC^-`, where the pentagon map $`\Phi` of a
+commutation and the pentagon map $`\Psi` of the reverse commutation are chain maps whose composites
+are homotopic to the identity through the hexagon maps
+({name (full := TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_add_eq)}`GridDiagram.unblockedDifferential_commutationHomotopy_add_eq`
+and
+{name (full := TauCeti.GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq)}`GridDiagram.unblockedDifferential_commutationHomotopy_reverse_add_eq`).
+It then specializes back. Specialization at $`V_i = 0` kills exactly the multiples of $`V_i`, and
+every map involved is linear over the polynomial ring or semilinear along the column transposition,
+which carries $`V_i` to $`V_{\sigma i}`. So each error term of an unblocked identity specializes to
+zero once the blocked variable divides it. In particular the specialized maps of $`\Psi` and of the
+hexagon maps never have to be compared across the identification of the doubly commuted diagram with
+the original one.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap`: the map induced on `G-hat`
-  by the pentagon map of a column commutation.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationEquiv`: the same map as a
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap`: the map induced on
+  $`\widehat{GH}` by the pentagon map of a column commutation.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationEquiv`: the same map as a
   semilinear equivalence.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap_bijective`: **commutation
-  invariance of `G-hat`**, the commutation map on simply blocked grid homology is bijective.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyCommutationMap_bijective`: *commutation
+  invariance of $`\widehat{GH}`*, the commutation map on simply blocked grid homology is bijective.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -70,16 +75,17 @@ local notation "σ" => Equiv.swap C.column (finRotate n C.column)
 local notation "G'" => G.swapColumns C.column (finRotate n C.column)
 
 omit [CharP R 2] in
-/-- The pentagon map of the reverse commutation carries multiples of `V_{σ i}` to multiples of
-`V_i`. -/
+/-- The pentagon map of the reverse commutation carries multiples of $`V_{\sigma i}` to multiples of
+$`V_i`. -/
 private theorem commutationMap_reverse_X_smul (Q : GridChainMinus R n) :
     (G').commutationMap R C.reverse ((MvPolynomial.X (σ i) : MvPolynomial (Fin n) R) • Q) =
       (MvPolynomial.X i : MvPolynomial (Fin n) R) • (G').commutationMap R C.reverse Q := by
   rw [LinearMap.map_smulₛₗ]
   simp
 
-/-- If the boundary of an unblocked chain `Z` vanishes at `V_i = 0`, and its pentagon image `Φ Z`
-is a boundary at `V_{σ i} = 0`, then `Z` itself is a boundary at `V_i = 0`. -/
+/-- If the boundary of an unblocked chain {lean}`Z` vanishes at $`V_i = 0`, and its pentagon image
+$`\Phi Z` is a boundary at $`V_{\sigma i} = 0`, then {lean}`Z` itself is a boundary at $`V_i = 0`.
+-/
 private theorem simplyBlockedSpecialization_mem_range_of_commutationMap
     {Z : GridChainMinus R n}
     (hZ : simplyBlockedSpecialization R i (G.unblockedDifferential R Z) = 0)
@@ -111,8 +117,9 @@ private theorem simplyBlockedSpecialization_mem_range_of_commutationMap
   rw [← simplyBlockedSpecialization_unblockedDifferential, key, map_add,
     simplyBlockedSpecialization_X_smul, add_zero]
 
-/-- If the boundary of an unblocked chain `Y` of the commuted diagram vanishes at `V_{σ i} = 0`,
-then the boundary of its image `Ψ Y` under the reverse pentagon map vanishes at `V_i = 0`. -/
+/-- If the boundary of an unblocked chain {lean}`Y` of the commuted diagram vanishes at
+$`V_{\sigma i} = 0`, then the boundary of its image $`\Psi Y` under the reverse pentagon map
+vanishes at $`V_i = 0`. -/
 private theorem simplyBlockedSpecialization_unblockedDifferential_commutationMap_reverse
     {Y : GridChainMinus R n}
     (hY : simplyBlockedSpecialization R (σ i) ((G').unblockedDifferential R Y) = 0) :
@@ -124,8 +131,9 @@ private theorem simplyBlockedSpecialization_unblockedDifferential_commutationMap
   rw [← hΨ, ← hP, commutationMap_reverse_X_smul]
   exact simplyBlockedSpecialization_X_smul R i _
 
-/-- If the boundary of an unblocked chain `Y` of the commuted diagram vanishes at
-`V_{σ i} = 0`, then at `V_{σ i} = 0` the round trip `Φ Ψ Y` differs from `Y` by a boundary. -/
+/-- If the boundary of an unblocked chain {lean}`Y` of the commuted diagram vanishes at
+$`V_{\sigma i} = 0`, then at $`V_{\sigma i} = 0` the round trip $`\Phi \Psi Y` differs from
+{lean}`Y` by a boundary. -/
 private theorem simplyBlockedSpecialization_commutationMap_commutationMap_reverse_sub_mem_range
     {Y : GridChainMinus R n}
     (hY : simplyBlockedSpecialization R (σ i) ((G').unblockedDifferential R Y) = 0) :
@@ -205,10 +213,10 @@ theorem simplyBlockedHomologyCommutationMap_oneVariableSpecializationHomologyCla
     (G.simplyBlockedCommutationMap R C i)
     (G.simplyBlockedCommutationMap_simplyBlockedDifferential R C i) z
 
-/-! ### Invariance of `G-hat` under commutation -/
+/-! ### Invariance of $`\widehat{GH}` under commutation -/
 
-/-- **Commutation invariance of `G-hat`.** The map induced on simply blocked grid homology by the
-pentagon map of a validated column commutation is bijective. -/
+/-- *Commutation invariance of $`\widehat{GH}`.* The map induced on simply blocked grid homology by
+the pentagon map of a validated column commutation is bijective. -/
 theorem simplyBlockedHomologyCommutationMap_bijective :
     Function.Bijective (hG.simplyBlockedHomologyCommutationMap R C i) := by
   apply oneVariableSpecializationHomologyMapOfIntertwining_bijective

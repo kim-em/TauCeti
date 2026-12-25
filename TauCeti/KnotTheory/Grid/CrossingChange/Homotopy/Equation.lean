@@ -9,53 +9,65 @@ public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Unpaired
 public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.SameSide
 public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Mixed
 import TauCeti.Algebra.BigOperators.Finset.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy equation of a crossing change
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t ≠ s` be a second row such that the annulus squares
-`GridDiagram.crossingChangeAnnulusSquares C t` carry no `X`-marking. Write
-`Φ : GC⁻(G) → GC⁻(G')` for the commutation map of `C`, where `G' = G.swapColumns a b`,
-`Ψ : GC⁻(G') → GC⁻(G)` for the commutation map of `G'` turning in row `t`, and `H` for the
-hexagon-counting map `GridDiagram.crossingChangeHomotopy`. This file proves the homotopy equation
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t \ne s` be a second row such that the annulus squares
+{forward_lean (ns := TauCeti.GridDiagram)}`GridDiagram.crossingChangeAnnulusSquares C t` carry no
+$`X`-marking. Write $`\Phi : GC^-(G) \to GC^-(G')` for the commutation map of $`C`, where $`G'` the
+grid diagram {name}`TauCeti.GridDiagram.swapColumns` of $`G` at $`a` and $`b`,
+$`\Psi : GC^-(G') \to GC^-(G)` for the commutation map of $`G'` turning in row $`t`, and $`H` for
+the hexagon-counting map
+{name (full := TauCeti.GridDiagram.crossingChangeHomotopy)}`GridDiagram.crossingChangeHomotopy`.
+This file proves the homotopy equation
 
-  `∂ ∘ H + H ∘ ∂ = w • 1 + Ψ ∘ Φ`
+  $`\partial \circ H + H \circ \partial = w \cdot 1 + \Psi \circ \Phi`
 
-over every commutative semiring of characteristic two, where `w` is the annulus weight. For the
-two crossing changes between interleaving columns, `w` is the variable `V_b` or `V_a`. These are
-the two homotopies of the crossing change inequality for `τ`.
+over every commutative semiring of characteristic two, where $`w` is the annulus weight. For the
+two crossing changes between interleaving columns, $`w` is the variable $`V_b` or $`V_a`. These are
+the two homotopies of the crossing change inequality for $`\tau`.
 
 The diagonal, disjoint and recut cancellations reduce the equation to the statement that, off the
 diagonal, the unpaired hexagon composites have the total weight of the pentagon pairs counted by
-`Ψ ∘ Φ` (`GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired`). Here
-these two families are matched bijectively, with equal weights. A pair whose two pentagons turn
-on the same side of the replaced grid line `b` is matched with the composite recutting its
-rectangles, and a pair turning on opposite sides with the composite having its rectangles. Each
-pair has exactly one partner (`Homotopy.SameSide`, `Homotopy.Mixed`), and every unpaired
-composite is a partner (`Homotopy.Unpaired`). Two pairs never share a partner: same-side pairs
-are recovered from their recut, mixed-side pairs from their rectangles, and `b` is a common side
-of the rectangles of every pair but not of the recut of a same-side pair.
+$`\Psi \circ \Phi`
+({name (full := TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired)}`GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired`).
+Here these two families are matched bijectively, with equal weights. A pair whose two pentagons turn
+on the same side of the replaced grid line $`b` is matched with the composite recutting its
+rectangles, and a pair turning on opposite sides with the composite having its rectangles. Each pair
+has exactly one partner ({module}`TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.SameSide`,
+{module}`TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Mixed`), and every unpaired composite is a
+partner ({module}`TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Unpaired`). Two pairs never share
+a partner: same-side pairs are recovered from their recut, mixed-side pairs from their rectangles,
+and $`b` is a common side of the rectangles of every pair but not of the recut of a same-side pair.
 
 ## Main definitions and results
 
-* `TauCeti.GridDiagram.pentagonPairDecompositions` and `TauCeti.GridDiagram.pentagonPairWeight`
-  from `Commutation.Homotopy.Decomposition` supply the pairs counted by `Ψ ∘ Φ` and their weights.
-* `TauCeti.GridDiagram.sum_pentagonPairWeight_eq_sum_crossingChangeUnpairedHexagonComposites`:
+* {name}`TauCeti.GridDiagram.pentagonPairDecompositions` and
+  {name}`TauCeti.GridDiagram.pentagonPairWeight` from
+  {module}`TauCeti.KnotTheory.Grid.Commutation.Homotopy.Decomposition` supply the pairs counted by
+  $`\Psi \circ \Phi` and their weights.
+* {forward}`TauCeti.GridDiagram.sum_pentagonPairWeight_eq_sum_crossingChangeUnpairedHexagonComposites`:
   off the diagonal, the pentagon pairs and the unpaired composites have the same total weight.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq`: the homotopy
-  equation `∂ ∘ H + H ∘ ∂ = w • 1 + Ψ ∘ Φ` in characteristic two.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc` and
-  `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_notMem_columnArc`:
-  the composites of the crossing change maps are homotopic to multiplication by `V_b` and by
-  `V_a`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq`: the homotopy
+  equation $`\partial \circ H + H \circ \partial = w \cdot 1 + \Psi \circ \Phi` in characteristic
+  two.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc`
+  and
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_notMem_columnArc`:
+  the composites of the crossing change maps are homotopic to multiplication by $`V_b` and by
+  $`V_a`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 6.1, Lemma 6.1.4: the homotopies of the composites of the
   crossing change maps.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -126,10 +138,10 @@ private theorem exists_unpaired_partner (hst : C.turnRow ≠ t)
     simpa only [GridPentagonPairDecomposition.toRectangleDecomposition,
       GridCommutationPentagonBetween.toGridRectangleBetween_inr] using hrecut
 
-/-- **Pentagon pairs and unpaired composites.** If the turn rows `s` and `t` differ and the annulus
-squares carry no `X`-marking, then off the diagonal the pentagon pairs counted by the round trip
-`Ψ ∘ Φ` and the unpaired composites of the crossing change homotopy equation have the same total
-weight, over every commutative semiring. -/
+/-- *Pentagon pairs and unpaired composites.* If the turn rows $`s` and {lean}`t` differ and the
+annulus squares carry no {name}`X`-marking, then off the diagonal the pentagon pairs counted by the
+round trip $`\Psi \circ \Phi` and the unpaired composites of the crossing change homotopy equation
+have the same total weight, over every commutative semiring. -/
 theorem sum_pentagonPairWeight_eq_sum_crossingChangeUnpairedHexagonComposites
     (hst : C.turnRow ≠ t) (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
     {x z : GridState n} (hzx : z ≠ x) :
@@ -175,11 +187,12 @@ theorem sum_pentagonPairWeight_eq_sum_crossingChangeUnpairedHexagonComposites
 
 variable [CharP R 2]
 
-/-- **The homotopy equation of a crossing change.** If the turn rows `s` and `t` differ and the
-annulus squares carry no `X`-marking, then over a commutative semiring of characteristic two the
-hexagon-counting map `H` satisfies `∂ ∘ H + H ∘ ∂ = w • 1 + Ψ ∘ Φ`, where `w` is the annulus weight
-and `Ψ ∘ Φ` is the round trip of the commutation maps of `G` turning in row `s` and of
-`G.swapColumns a b` turning in row `t`. -/
+/-- *The homotopy equation of a crossing change.* If the turn rows $`s` and {lean}`t` differ and the
+annulus squares carry no {name}`X`-marking, then over a commutative semiring of characteristic two
+the hexagon-counting map $`H` satisfies
+$`\partial \circ H + H \circ \partial = w \cdot 1 + \Psi \circ \Phi`, where $`w` is the annulus
+weight and $`\Psi \circ \Phi` is the round trip of the commutation maps of {lean}`G` turning in row
+$`s` and of $`\operatorname{swapColumns}(G, a, b)` turning in row {lean}`t`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq (hst : C.turnRow ≠ t)
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) (c : GridChainMinus R n) :
     G.unblockedDifferential R (G.crossingChangeHomotopy R C t c) +
@@ -192,10 +205,11 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq (hst : C.turnRow ≠
     C (C.withTurnRow t) R,
     sum_pentagonPairWeight_eq_sum_crossingChangeUnpairedHexagonComposites R hst hX (Ne.symm hxz)]
 
-/-- **The homotopy of the composite of the crossing change maps**, for markings in the order
-`O_b, O_a, X_b, X_a`. If the segments of the columns `a` and `b = finRotate n a` interleave with
-`O_a` on the arc of column `b`, the crossing change maps turn in the rows of `O_a` and `X_b`, and
-`R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_b + Ψ ∘ Φ`. -/
+/-- *The homotopy of the composite of the crossing change maps*, for markings in the order
+$`O_b, O_a, X_b, X_a`. If the segments of the columns $`a` and $`b = \operatorname{finRotate}(n, a)`
+interleave with $`O_a` on the arc of column $`b`, the crossing change maps turn in the rows of
+$`O_a` and $`X_b`, and {lean}`R` has characteristic two, then
+$`\partial \circ H + H \circ \partial = V_b + \Psi \circ \Phi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∈ G.columnArc b) (hs : C.turnRow = G.O a)
     (ht : t = G.X b) (c : GridChainMinus R n) :
@@ -208,10 +222,11 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc
     (by rw [hs, ht]; exact ((columnsInterleaving_iff_not_columnsNoninterleaving G _ _).mp h).2.1)
     (disjoint_crossingChangeAnnulusSquares_XSet_of_mem_columnArc h hO hs ht) c
 
-/-- **The homotopy of the composite of the crossing change maps**, for markings in the order
-`O_b, X_a, X_b, O_a`. If the segments of the columns `a` and `b = finRotate n a` interleave with
-`O_a` off the arc of column `b`, the crossing change maps turn in the rows of `X_a` and `O_b`, and
-`R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_a + Ψ ∘ Φ`. -/
+/-- *The homotopy of the composite of the crossing change maps*, for markings in the order
+$`O_b, X_a, X_b, O_a`. If the segments of the columns $`a` and $`b = \operatorname{finRotate}(n, a)`
+interleave with $`O_a` off the arc of column $`b`, the crossing change maps turn in the rows of
+$`X_a` and $`O_b`, and {lean}`R` has characteristic two, then
+$`\partial \circ H + H \circ \partial = V_a + \Psi \circ \Phi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_of_notMem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∉ G.columnArc b) (hs : C.turnRow = G.X a)
     (ht : t = G.O b) (c : GridChainMinus R n) :

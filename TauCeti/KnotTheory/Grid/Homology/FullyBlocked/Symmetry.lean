@@ -12,39 +12,46 @@ public import TauCeti.KnotTheory.Grid.Grading.CyclicPermutation
 public import TauCeti.KnotTheory.Grid.Grading.HalfTurn
 public import TauCeti.KnotTheory.Grid.Homology.FullyBlocked.Bigraded
 public import TauCeti.KnotTheory.Grid.Homology.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of fully blocked grid homology
 
-For a grid diagram `G` with an odd number of components, a cyclic permutation of the rows or of
-the columns, the diagonal reflection and the half-turn each relabel grid states, intertwine the
-fully blocked differentials and preserve the `(O-Maslov, Alexander)` bidegree of every state. So
-they preserve the Poincaré series `P(G)` of the fully blocked grid homology `GH~(G)`.
+For a grid diagram $`G` with an odd number of components, a cyclic permutation of the rows or of the
+columns, the diagonal reflection and the half-turn each relabel grid states, intertwine the fully
+blocked differentials and preserve the $`(\text{O-Maslov}, \text{Alexander})` bidegree of every
+state. So they preserve the Poincaré series $`P(G)` of the fully blocked grid homology
+$`\widetilde{GH}(G)`.
 
-Exchanging the `O`- and `X`-markings leaves the fully blocked differential unchanged but does not
-preserve bidegrees: it moves a state of bidegree `(m, a)` to bidegree `(m - 2a - (n - 1),
--a - (n - 1))`. So it acts on `P(G)` by the conjugation symmetry `TauCeti.Bigraded.conjugate`,
-followed by a shift.
+Exchanging the $`O`- and $`X`-markings leaves the fully blocked differential unchanged but does not
+preserve bidegrees: it moves a state of bidegree $`(m, a)` to bidegree
+$`(m - 2a - (n - 1), -a - (n - 1))`. So it acts on $`P(G)` by the conjugation symmetry
+{name}`TauCeti.Bigraded.conjugate`, followed by a shift.
 
 ## Main results
 
-* `OddComponentGridDiagram.coeff_bigradedFullyBlockedHomologyPoincareSeries_of_intertwining`: a
-  relabeling of grid states that intertwines the fully blocked differentials and moves bidegrees
-  along an injective map `φ` identifies the coefficients of `P(G)` at `g` and of `P(G')` at `φ g`.
-* `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining`: a
-  relabeling of grid states that intertwines the fully blocked differentials and preserves
-  bidegrees identifies the Poincaré series of `GH~`.
-* `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelRows_finRotate`,
-  `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelColumns_finRotate`,
-  `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_transpose`,
-  `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_rotate`: the cyclic
-  permutations, the diagonal reflection and the half-turn preserve the Poincaré series of `GH~`.
-* `OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_swapMarkings`: the
-  marking swap conjugates the Poincaré series of `GH~` and shifts it by `(1 - n, 1 - n)`.
+* {forward (full := TauCeti.OddComponentGridDiagram.coeff_bigradedFullyBlockedHomologyPoincareSeries_of_intertwining)}`OddComponentGridDiagram.coeff_bigradedFullyBlockedHomologyPoincareSeries_of_intertwining`:
+  a relabeling of grid states that intertwines the fully blocked differentials and moves bidegrees
+  along an injective map $`\varphi` identifies the coefficients of $`P(G)` at $`g` and of $`P(G')`
+  at $`\varphi g`.
+* {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining`:
+  a relabeling of grid states that intertwines the fully blocked differentials and preserves
+  bidegrees identifies the Poincaré series of $`\widetilde{GH}`.
+* {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelRows_finRotate)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelRows_finRotate`,
+  {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelColumns_finRotate)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_relabelColumns_finRotate`,
+  {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_transpose)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_transpose`,
+  {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_rotate)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_rotate`:
+  the cyclic permutations, the diagonal reflection and the half-turn preserve the Poincaré series of
+  $`\widetilde{GH}`.
+* {forward (full := TauCeti.OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_swapMarkings)}`OddComponentGridDiagram.bigradedFullyBlockedHomologyPoincareSeries_swapMarkings`:
+  the marking swap conjugates the Poincaré series of $`\widetilde{GH}` and shifts it by
+  $`(1 - n, 1 - n)`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapters 3 and 4, and Section 7.1 for the marking swap.
 -/
 
@@ -62,8 +69,8 @@ local notation "P" => bigradedFullyBlockedHomologyPoincareSeries
 
 /-- A linear equivalence of grid chains that intertwines the fully blocked differentials and moves
 each grid state to a grid state whose bidegree is the image of the original bidegree under an
-injective map `φ` identifies the coefficient of the Poincaré series of `GH~` in bidegree `g` with
-the coefficient of the target series in bidegree `φ g`. -/
+injective map {lean}`φ` identifies the coefficient of the Poincaré series of $`\widetilde{GH}` in
+bidegree {lean}`g` with the coefficient of the target series in bidegree {lean}`φ g`. -/
 theorem coeff_bigradedFullyBlockedHomologyPoincareSeries_of_intertwining
     (G G' : OddComponentGridDiagram n) (e : GridChain F n ≃ₗ[F] GridChain F n)
     (he : ∀ c, G'.val.fullyBlockedDifferential (e c) = e (G.val.fullyBlockedDifferential c))
@@ -102,7 +109,7 @@ theorem bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining
 
 variable (G : OddComponentGridDiagram n)
 
-/-- A cyclic permutation of the rows preserves the Poincaré series of `GH~`. -/
+/-- A cyclic permutation of the rows preserves the Poincaré series of $`\widetilde{GH}`. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyPoincareSeries_relabelRows_finRotate :
     P (G.relabelRows (finRotate n)) = P G :=
@@ -113,7 +120,7 @@ theorem bigradedFullyBlockedHomologyPoincareSeries_relabelRows_finRotate :
     (fun x => GridChain.relabelRowsEquiv_single _ x 1)
     (G.bidegree_relabelRows_finRotate)).symm
 
-/-- A cyclic permutation of the columns preserves the Poincaré series of `GH~`. -/
+/-- A cyclic permutation of the columns preserves the Poincaré series of $`\widetilde{GH}`. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyPoincareSeries_relabelColumns_finRotate :
     P (G.relabelColumns (finRotate n)) = P G :=
@@ -124,7 +131,7 @@ theorem bigradedFullyBlockedHomologyPoincareSeries_relabelColumns_finRotate :
     (fun x => GridChain.relabelColumnsEquiv_single _ x 1)
     (G.bidegree_relabelColumns_finRotate)).symm
 
-/-- The diagonal reflection preserves the Poincaré series of `GH~`. -/
+/-- The diagonal reflection preserves the Poincaré series of $`\widetilde{GH}`. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyPoincareSeries_transpose : P G.transpose = P G :=
   (bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining G _
@@ -132,18 +139,18 @@ theorem bigradedFullyBlockedHomologyPoincareSeries_transpose : P G.transpose = P
     (LinearMap.congr_fun G.val.fullyBlockedDifferential_transpose) _
     (fun x => GridChain.transposeEquiv_single x 1) G.bidegree_transpose).symm
 
-/-- The half-turn preserves the Poincaré series of `GH~`. -/
+/-- The half-turn preserves the Poincaré series of $`\widetilde{GH}`. -/
 @[simp]
 theorem bigradedFullyBlockedHomologyPoincareSeries_rotate : P G.rotate = P G :=
   (bigradedFullyBlockedHomologyPoincareSeries_eq_of_intertwining G _
     (GridChain.halfTurnEquiv F) G.val.fullyBlockedDifferential_rotate_halfTurnEquiv _
     (fun x => GridChain.halfTurnEquiv_single F x 1) G.bidegree_rotate_halfTurn).symm
 
-/-- **Conjugation symmetry of `GH~` under the marking swap.** Exchanging the `O`- and
-`X`-markings of a grid of size `n` leaves the fully blocked complex unchanged, and moves a grid
-state of bidegree `(m, a)` to bidegree `(m - 2a - (n - 1), -a - (n - 1))`. So the Poincaré series
-of `GH~` of the swapped diagram is the conjugate series `(m, a) ↦ (m - 2a, -a)`, shifted by
-`(1 - n, 1 - n)`. -/
+/-- *Conjugation symmetry of $`\widetilde{GH}` under the marking swap.* Exchanging the {name}`O`-
+and {name}`X`-markings of a grid of size {lean}`n` leaves the fully blocked complex unchanged, and
+moves a grid state of bidegree $`(m, a)` to bidegree $`(m - 2a - (n - 1), -a - (n - 1))`. So the
+Poincaré series of $`\widetilde{GH}` of the swapped diagram is the conjugate series
+$`(m, a) \mapsto (m - 2a, -a)`, shifted by $`(1 - n, 1 - n)`. -/
 theorem bigradedFullyBlockedHomologyPoincareSeries_swapMarkings :
     P G.swapMarkings =
       AddMonoidAlgebra.single (1 - (n : ℤ), 1 - (n : ℤ)) 1 * Bigraded.conjugate (P G) := by

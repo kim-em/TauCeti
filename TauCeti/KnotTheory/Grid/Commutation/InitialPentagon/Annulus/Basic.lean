@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Annulus.Basic
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annular orientations for initial-side pentagons
@@ -16,33 +19,34 @@ equation are returning pairs of rectangles after forgetting the distinguished tu
 two ordered pairs of side columns therefore either agree or occur in opposite orders. These are
 the vertical and horizontal annular orientations.
 
-This file records that dichotomy for both composition orders, partitions the two finite families
-of counted diagonal terms, and splits their weighted sums. It is the initial-side counterpart of
-`TauCeti.KnotTheory.Grid.Commutation.Annulus.Basic`; the geometric thinness forced by emptiness is
-developed in `TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Empty`.
+This file records that dichotomy for both composition orders, partitions the two finite families of
+counted diagonal terms, and splits their weighted sums. It is the initial-side counterpart of
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Basic`; the geometric thinness forced
+by emptiness is developed in
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Empty`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.rectangleInitialPentagonSameSideOrder` and
-  `TauCeti.GridDiagram.rectangleInitialPentagonOppositeSideOrder`: the two orientations when a
-  rectangle precedes an initial-side pentagon.
-* `TauCeti.GridDiagram.initialPentagonRectangleSameSideOrder` and
-  `TauCeti.GridDiagram.initialPentagonRectangleOppositeSideOrder`: the corresponding orientations
-  in the opposite composition order.
+* {forward}`TauCeti.GridDiagram.rectangleInitialPentagonSameSideOrder` and
+  {forward}`TauCeti.GridDiagram.rectangleInitialPentagonOppositeSideOrder`: the two orientations
+  when a rectangle precedes an initial-side pentagon.
+* {forward}`TauCeti.GridDiagram.initialPentagonRectangleSameSideOrder` and
+  {forward}`TauCeti.GridDiagram.initialPentagonRectangleOppositeSideOrder`: the corresponding
+  orientations in the opposite composition order.
 
 ## Main results
 
-* `TauCeti.GridDiagram.rectangleInitialPentagonSameSideOrder_union_oppositeSideOrder` and
-  `TauCeti.GridDiagram.initialPentagonRectangleSameSideOrder_union_oppositeSideOrder`: each pair
-  of families exhausts the relevant diagonal terms.
-* `TauCeti.GridDiagram.sum_rectangleInitialPentagonDecompositions_self` and
-  `TauCeti.GridDiagram.sum_initialPentagonRectangleDecompositions_self`: the corresponding
+* {forward}`TauCeti.GridDiagram.rectangleInitialPentagonSameSideOrder_union_oppositeSideOrder` and
+  {forward}`TauCeti.GridDiagram.initialPentagonRectangleSameSideOrder_union_oppositeSideOrder`: each
+  pair of families exhausts the relevant diagonal terms.
+* {forward}`TauCeti.GridDiagram.sum_rectangleInitialPentagonDecompositions_self` and
+  {forward}`TauCeti.GridDiagram.sum_initialPentagonRectangleDecompositions_self`: the corresponding
   weighted sums split along the two annular orientations.
 
 ## References
 
 This is the initial-side part of Case (P-3) in Ozsvath--Stipsicz--Szabo,
-*Grid Homology for Knots and Links*, Section 5.1, especially Figures 5.5 and 5.6.
+_Grid Homology for Knots and Links_, Section 5.1, especially Figures 5.5 and 5.6.
 -/
 
 public section

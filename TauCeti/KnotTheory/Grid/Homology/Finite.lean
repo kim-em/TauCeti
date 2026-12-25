@@ -8,6 +8,8 @@ module
 public import TauCeti.KnotTheory.Grid.Homology.Unblocked
 public import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite generation of unblocked grid homology
 
@@ -19,12 +21,12 @@ needed to bound the Alexander degrees used in the definition of the grid concord
 
 The argument uses the Noetherian property of a polynomial ring in finitely many variables and the
 surjective cycle-class map. It applies to any Noetherian coefficient ring of characteristic two;
-in particular it applies over `ZMod 2`.
+in particular it applies over {lean}`ZMod 2`.
 
 ## References
 
-The use of a finitely generated `𝔽[U]`-module for knot grid homology follows
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 4 and 6.
+The use of a finitely generated $`\mathbb{F}[U]`-module for knot grid homology follows
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 4 and 6.
 -/
 
 public section
@@ -55,8 +57,8 @@ theorem finite_unblockedHomology :
 
 namespace IsKnot
 
-/-- The unblocked homology of a knot grid is finitely generated over `R[U]`: every grid
-variable acts as `U` on homology. -/
+/-- The unblocked homology of a knot grid is finitely generated over $`R[U]`: every grid
+variable acts as $`U` on homology. -/
 theorem finite_unblockedHomology (hG : G.IsKnot) :
     letI := hG.unblockedHomologyModule R
     Module.Finite (Polynomial R) (G.unblockedHomology R) := by

@@ -11,19 +11,24 @@ public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Sum
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Residual.Assembly
 import TauCeti.KnotTheory.Grid.Commutation.Overlap.Partners
 import TauCeti.Algebra.CharP.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grid commutation map is a chain map
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram `G`, write `G'` for the
-diagram `G.swapColumns C.column (finRotate n C.column)`, `∂` and `∂'` for the unblocked
-differentials of `G` and `G'`, and `Φ` for the commutation map `GridDiagram.commutationMap`,
-which counts empty pentagons turning on either side of the replaced grid line. This file proves
-the chain-map equation `Φ ∘ ∂ = ∂' ∘ Φ` over every commutative semiring of characteristic two, in
-particular over `𝔽₂`.
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram $`G`, write $`G'` for the diagram
+{lean}`fun {n : ℕ} (G : TauCeti.GridDiagram n) (C : TauCeti.GridDiagram.ColumnTurn n) => G.swapColumns C.column (finRotate n C.column)`,
+$`\partial` and $`\partial'` for the unblocked differentials of $`G` and $`G'`, and $`\Phi` for the
+commutation map {name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap`,
+which counts empty pentagons turning on either side of the replaced grid line. This file proves the
+chain-map equation $`\Phi \circ \partial = \partial' \circ \Phi` over every commutative semiring of
+characteristic two, in particular over $`\mathbb{F}_2`.
 
 The terminal-side contributions have already been reduced to the initial-side ones, so it remains
-to account for an initial-side pentagon followed by a rectangle of `G'` whose two pieces share a
+to account for an initial-side pentagon followed by a rectangle of $`G'` whose two pieces share a
 side column. The same-side such terms are two recut-partner families and the sources of the
 initial-side self-pairing; the mixed-side ones are two further recut-partner families, the turn
 cuts and the other members of those self-pairs. The self-pairs cancel in characteristic two, so
@@ -33,18 +38,19 @@ initial-side-pentagon overlaps, which proves the equation.
 
 ## Main results
 
-* `GridDiagram.sum_initialPentagonRectangleWeight_overlap_eq_sum_partners`: off the diagonal,
-  the initial-side pentagon--rectangle overlap terms have the total weight of the four
-  recut-partner families and the turn cuts.
-* `GridDiagram.commutationMap_comp_unblockedDifferential`: the commutation map is a chain map
-  between the unblocked grid complexes, at every column turn.
-* `GridDiagram.commutationMap_reverse_comp_unblockedDifferential`: the commutation map of the
-  reverse of validated commutation data is a chain map back to the original diagram.
+* {forward (full := TauCeti.GridDiagram.sum_initialPentagonRectangleWeight_overlap_eq_sum_partners)}`GridDiagram.sum_initialPentagonRectangleWeight_overlap_eq_sum_partners`:
+  off the diagonal, the initial-side pentagon--rectangle overlap terms have the total weight of the
+  four recut-partner families and the turn cuts.
+* {forward (full := TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential)}`GridDiagram.commutationMap_comp_unblockedDifferential`:
+  the commutation map is a chain map between the unblocked grid complexes, at every column turn.
+* {forward (full := TauCeti.GridDiagram.commutationMap_reverse_comp_unblockedDifferential)}`GridDiagram.commutationMap_reverse_comp_unblockedDifferential`:
+  the commutation map of the reverse of validated commutation data is a chain map back to the
+  original diagram.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -103,7 +109,7 @@ theorem sum_initialPentagonRectangleWeight_overlap_eq_sum_partners (hzx : z ≠ 
       ac_rfl
     _ = _ := by rw [← hself, add_zero]
 
-/-- **The commutation map is a chain map.** Over a commutative semiring of characteristic two,
+/-- *The commutation map is a chain map.* Over a commutative semiring of characteristic two,
 counting empty pentagons turning on either side of the replaced grid line intertwines the unblocked
 differentials of a grid diagram and of the diagram with the two columns of the turn exchanged.
 This holds at every column turn: the two marking segments need not be non-interleaving. -/
@@ -128,9 +134,9 @@ theorem commutationMap_comp_unblockedDifferential :
     (add_right_cancel (hterminal.trans (add_comm _ _)))
     (add_right_cancel (hinitial.trans (add_comm _ _)))
 
-/-- **The reverse commutation map is a chain map back to `G`.** For validated column-commutation
-data `D`, the pentagon map of the reverse data `D.reverse` intertwines the unblocked differential
-of the commuted diagram with that of `G`. -/
+/-- *The reverse commutation map is a chain map back to {lean}`G`.* For validated column-commutation
+data {lean}`D`, the pentagon map of the reverse data {lean}`D.reverse` intertwines the unblocked
+differential of the commuted diagram with that of {lean}`G`. -/
 theorem commutationMap_reverse_comp_unblockedDifferential (D : ColumnCommutationData G) :
     ((G.swapColumns D.column (finRotate n D.column)).commutationMap R D.reverse).comp
         ((G.swapColumns D.column (finRotate n D.column)).unblockedDifferential R) =

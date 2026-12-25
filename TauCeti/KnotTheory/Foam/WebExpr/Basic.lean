@@ -9,25 +9,28 @@ public import TauCeti.KnotTheory.Foam.WebBoundary
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Tactic.CongrExclamation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Typed expressions for labelled webs
 
-`WebExpr s t` is a crossing-free expression with ordered signed boundaries `s` and `t`.
-It retains identity strands, cups, caps, trivalent vertices, stacking and side-by-side
-placement as syntax. No isotopy, monoidal interchange or skein relation is imposed.
-In particular a circle, expressed as a cup followed by a cap, differs from the empty identity.
+{forward}`TauCeti.WebExpr` $`s` $`t` is a crossing-free expression with ordered signed boundaries
+$`s` and $`t`. It retains identity strands, cups, caps, trivalent vertices, stacking and
+side-by-side placement as syntax. No isotopy, monoidal interchange or skein relation is imposed. In
+particular a circle, expressed as a cup followed by a cap, differs from the empty identity.
 
-A boundary entry `(a, true)` points upwards, in the direction of composition, and
-`(a, false)` points downwards. Labels have only an addition operation: the two smaller
+A boundary entry {forward_lean}`(a, true)` points upwards, in the direction of composition, and
+{forward_lean}`(a, false)` points downwards. Labels have only an addition operation: the two smaller
 labels at a vertex are ordered, and their sum is the third label. Zero and arbitrarily
 large natural labels are permitted. Bending the uniformly oriented trivalent generators
 with cups and caps gives the other boundary orientations.
 
-The reflection `WebExpr.flip` exchanges source and target, cups and caps, and merges and
-splits. Geometrically this is height reflection together with reversal of every arrow,
-so the signs relative to the upward direction are unchanged. It reverses stacking and
-preserves the order of tensor factors. Label transport preserves the entire expression tree.
+The reflection {forward (full := TauCeti.WebExpr.flip)}`WebExpr.flip` exchanges source and target,
+cups and caps, and merges and splits. Geometrically this is height reflection together with reversal
+of every arrow, so the signs relative to the upward direction are unchanged. It reverses stacking
+and preserves the order of tensor factors. Label transport preserves the entire expression tree.
 
 The counting and conservation results constrain subsequent incidence interpretations:
 trivalent vertices and extrema have prescribed effects on boundary length, and signed
@@ -35,7 +38,7 @@ label weight is conserved. The progressive fragment has only upward strands and 
 its intermediate boundaries are proved upward as well.
 
 The generator conventions follow H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1,
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1,
 Definition 4.2 and Construction 4.6. This file constructs raw syntax only.
 -/
 
@@ -74,10 +77,10 @@ def weight [AddGroup Λ] (s : WebBoundary Λ) : Λ :=
 
 end WebBoundary
 
-/-- Raw, typed planar web expressions. `comp f g` means first `f`, then `g`.
-The equation at a vertex uses the ordered pair of small labels; no commutativity or rank
-bound is imposed. Only upward merges and splits are primitive; rotated versions are
-expressed by bending with cups and caps. -/
+/-- Raw, typed planar web expressions. {forward}`TauCeti.WebExpr.comp` $`f` $`g` means first $`f`,
+then $`g`. The equation at a vertex uses the ordered pair of small labels; no commutativity or rank
+bound is imposed. Only upward merges and splits are primitive; rotated versions are expressed by
+bending with cups and caps. -/
 inductive WebExpr (Λ : Type u) [Add Λ] : WebBoundary Λ → WebBoundary Λ → Type u
   /-- Straight strands. -/
   | id (s) : WebExpr Λ s s
@@ -282,8 +285,8 @@ def extremumCount : {s t : WebBoundary Λ} → WebExpr Λ s t → ℕ
 @[simp] theorem extremumCount_tensor {s' t'} (f : WebExpr Λ s t) (g : WebExpr Λ s' t') :
     (tensor f g).extremumCount = f.extremumCount + g.extremumCount := (rfl)
 
-/-- The signed change in the number of boundary strands. Merges contribute `-1`, splits `1`,
-cups `2`, and caps `-2`. -/
+/-- The signed change in the number of boundary strands. Merges contribute $`-1`, splits $`1`,
+cups $`2`, and caps $`-2`. -/
 def boundaryChange : {s t : WebBoundary Λ} → WebExpr Λ s t → ℤ
   | _, _, .id _ => 0
   | _, _, .cup _ _ => 2

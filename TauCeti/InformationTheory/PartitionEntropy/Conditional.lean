@@ -12,36 +12,41 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional partition entropy as an average over atoms
 
-For a measurable label `b`, the conditional partition entropy
-`H(a | b)` is the average over the atoms `B_j = b ⁻¹' {j}` of the entropy of `a` under the
-conditional probability `μ[|B_j]`, weighted by `μ B_j`. This formula gives the refinement,
+For a measurable label $`b`, the conditional partition entropy
+$`H(a \mid b)` is the average over the atoms $`B_j = b^{-1}(\{j\})` of the entropy of $`a` under the
+conditional probability $`\mu[|B_j]`, weighted by $`\mu B_j`. This formula gives the refinement,
 subadditivity and independence properties of conditional entropy.
 
 ## Main results
 
-* `TauCeti.conditionalPartitionEntropy_eq_tsum_cond`:
-  `H(a | b) = ∑' j, μ (b ⁻¹' {j}) * H_{μ[|b ⁻¹' {j}]}(a)`.
-* `TauCeti.conditionalPartitionEntropy_eq_of_indepFun`: `H(a | b) = H(a)` when `a` is
-  independent of a measurable countable label `b`.
-* `TauCeti.conditionalPartitionEntropy_comp_le`: coarsening the conditioned label does not
-  increase conditional entropy, `H(f ∘ a | b) ≤ H(a | b)`.
-* `TauCeti.conditionalPartitionEntropy_pair_le`, `TauCeti.conditionalPartitionEntropy_le_comp`:
-  refining the conditioning label does not increase conditional entropy,
-  `H(a | b ∨ c) ≤ H(a | b)` and `H(a | c) ≤ H(a | f ∘ c)`.
-* `TauCeti.conditionalPartitionEntropy_pair_left_le_add`,
-  `TauCeti.conditionalPartitionEntropy_pair_pair_le_add`: conditional subadditivity,
-  `H(a ∨ a' | b) ≤ H(a | b) + H(a' | b)` and `H(a ∨ a' | b ∨ b') ≤ H(a | b) + H(a' | b')`.
+* {forward}`TauCeti.conditionalPartitionEntropy_eq_tsum_cond`:
+  $`H(a \mid b) = \sum_j \mu(b^{-1}(\{j\})) \cdot H_{\mu[|b^{-1}(\{j\})]}(a)`.
+* {forward}`TauCeti.conditionalPartitionEntropy_eq_of_indepFun`: $`H(a \mid b) = H(a)` when $`a` is
+  independent of a measurable countable label $`b`.
+* {forward}`TauCeti.conditionalPartitionEntropy_comp_le`: coarsening the conditioned label does not
+  increase conditional entropy, $`H(f \circ a | b) \le H(a | b)`.
+* {forward}`TauCeti.conditionalPartitionEntropy_pair_le`,
+  {forward}`TauCeti.conditionalPartitionEntropy_le_comp`: refining the conditioning label does not
+  increase conditional entropy, $`H(a | b \lor c) \le H(a | b)` and
+  $`H(a | c) \le H(a | f \circ c)`.
+* {forward}`TauCeti.conditionalPartitionEntropy_pair_left_le_add`,
+  {forward}`TauCeti.conditionalPartitionEntropy_pair_pair_le_add`: conditional subadditivity,
+  $`H(a \lor a' | b) \le H(a | b) + H(a' | b)` and
+  $`H(a \lor a' | b \lor b') \le H(a | b) + H(a' | b')`.
 
-Together with `TauCeti.conditionalPartitionEntropy_le` these give `H(ξ | η) ≤ H(ξ)` with equality
-for independent labels, and monotonicity of `H(ξ | η)` in both arguments.
+Together with {name}`TauCeti.conditionalPartitionEntropy_le` these give $`H(\xi | \eta) \le H(\xi)`
+with equality for independent labels, and monotonicity of $`H(\xi | \eta)` in both arguments.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Propositions 4.2–4.3, p. 106.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Propositions 4.2–4.3, p. 106.
 -/
 
 public section
@@ -53,9 +58,9 @@ namespace TauCeti
 
 variable {X ι κ κ' : Type*} {mX : MeasurableSpace X} {μ : Measure X}
 
-/-- The per-cell identity behind `conditionalPartitionEntropy_eq_tsum_cond`: the mass of an atom
-`B` times the `negMulLog` of the conditional mass of `A` given `B` is the cell term
-`p log (q / p)` of `A ∩ B`. -/
+/-- The per-cell identity behind {forward}`conditionalPartitionEntropy_eq_tsum_cond`: the mass of an
+atom {lean}`B` times the {name}`negMulLog` of the conditional mass of {lean}`A` given {lean}`B` is
+the cell term $`p \log(q / p)` of $`A \cap B`. -/
 private theorem measure_mul_ofReal_negMulLog_cond (μ : Measure X) {B : Set X}
     (hB : MeasurableSet B) (A : Set X) :
     μ B * ENNReal.ofReal (negMulLog (μ[|B].real A)) =
@@ -66,9 +71,10 @@ private theorem measure_mul_ofReal_negMulLog_cond (μ : Measure X) {B : Set X}
   rw [Set.inter_comm, ← ofReal_measureReal htop, ← ENNReal.ofReal_mul measureReal_nonneg,
     mul_negMulLog_div]
 
-/-- **Conditional entropy as an average.** For a measurable label `b`, the conditional entropy
-`H(a | b)` is the sum over the atoms `b ⁻¹' {j}` of their mass times the entropy of `a` under the
-conditional probability given the atom. Atoms of infinite mass contribute zero on both sides. -/
+/-- *Conditional entropy as an average.* For a measurable label {lean}`b`, the conditional entropy
+$`H(a \mid b)` is the sum over the atoms {forward_lean}`b ⁻¹' {j}` of their mass times the entropy
+of {lean}`a` under the conditional probability given the atom. Atoms of infinite mass contribute
+zero on both sides. -/
 theorem conditionalPartitionEntropy_eq_tsum_cond [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (a : X → ι) {b : X → κ} (hb : Measurable b) :
     conditionalPartitionEntropy μ a b =
@@ -103,8 +109,8 @@ private theorem conditionalPartitionEntropy_eq_of_indepFun_of_isZeroOrProbabilit
   simp only [hatom, ENNReal.tsum_mul_right, tsum_measure_preimage_singleton_eq_measure_univ hb]
   obtain rfl | _ := eq_zero_or_isProbabilityMeasure (μ := μ) <;> simp
 
-/-- **Independence.** Conditioning on an independent measurable countable label does not change
-the entropy: `H(a | b) = H(a)`. This holds for every measure, not only for probability
+/-- *Independence.* Conditioning on an independent measurable countable label does not change
+the entropy: $`H(a \mid b) = H(a)`. This holds for every measure, not only for probability
 measures. -/
 theorem conditionalPartitionEntropy_eq_of_indepFun [Countable κ] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] {a : X → ι} {b : X → κ} (hb : Measurable b)
@@ -123,8 +129,8 @@ theorem conditionalPartitionEntropy_eq_of_indepFun [Countable κ] [MeasurableSpa
   have := hab.isZeroOrProbabilityMeasure
   exact conditionalPartitionEntropy_eq_of_indepFun_of_isZeroOrProbabilityMeasure hb hab
 
-/-- **Coarsening the conditioned label.** For a measurable label `b`, `H(f ∘ a | b) ≤ H(a | b)`
-for every countable label `a`. -/
+/-- *Coarsening the conditioned label.* For a measurable label {lean}`b`,
+$`H(f \circ a | b) \le H(a | b)` for every countable label {lean}`a`. -/
 theorem conditionalPartitionEntropy_comp_le [Countable ι] (a : X → ι)
     (f : ι → κ') {b : X → κ} (hb : Measurable b) :
     conditionalPartitionEntropy μ (f ∘ a) b ≤ conditionalPartitionEntropy μ a b := by
@@ -133,8 +139,8 @@ theorem conditionalPartitionEntropy_comp_le [Countable ι] (a : X → ι)
   exact countablePartitionEntropy_comp_le a f
 
 /-- The conditional entropy given a join, as an average over the atoms of the first label: for a
-finite measure and measurable labels `b`, `c`,
-`H(a | b ∨ c) = ∑' j, μ (b ⁻¹' {j}) * H_{μ[|b ⁻¹' {j}]}(a | c)`. -/
+finite measure and measurable labels {lean}`b`, {lean}`c`,
+$`H(a \mid b \lor c) = \sum_j \mu(b^{-1}(\{j\})) \cdot H_{\mu[|b^{-1}(\{j\})]}(a \mid c)`. -/
 theorem conditionalPartitionEntropy_pair_eq_tsum_cond [IsFiniteMeasure μ] [MeasurableSpace κ']
     [MeasurableSingletonClass κ'] (a : X → ι) {b : X → κ} {c : X → κ'} (hb : Measurable b)
     (hc : Measurable c) :
@@ -151,8 +157,8 @@ theorem conditionalPartitionEntropy_pair_eq_tsum_cond [IsFiniteMeasure μ] [Meas
   rw [hcell, cond_cond_eq_cond_inter hB hC, ← mul_assoc, mul_comm (μ (b ⁻¹' {j})),
     cond_mul_eq_inter' hB (measure_ne_top μ _)]
 
-/-- **Refining the conditioning label.** For a finite measure and measurable labels `b`, `c`, the
-second into a countable type, `H(a | b ∨ c) ≤ H(a | b)`. -/
+/-- *Refining the conditioning label.* For a finite measure and measurable labels {lean}`b`,
+{lean}`c`, the second into a countable type, $`H(a | b \lor c) \le H(a | b)`. -/
 theorem conditionalPartitionEntropy_pair_le [IsFiniteMeasure μ] [MeasurableSpace κ']
     [MeasurableSingletonClass κ'] [Countable κ'] (a : X → ι) {b : X → κ} {c : X → κ'}
     (hb : Measurable b) (hc : Measurable c) :
@@ -162,8 +168,8 @@ theorem conditionalPartitionEntropy_pair_le [IsFiniteMeasure μ] [MeasurableSpac
   gcongr
   exact conditionalPartitionEntropy_le a hc
 
-/-- **Coarsening the conditioning label.** For a finite measure and a measurable label `c` into a
-countable type, `H(a | c) ≤ H(a | f ∘ c)` for every map `f`. -/
+/-- *Coarsening the conditioning label.* For a finite measure and a measurable label {lean}`c` into
+a countable type, $`H(a | c) \le H(a | f \circ c)` for every map {lean}`f`. -/
 theorem conditionalPartitionEntropy_le_comp [IsFiniteMeasure μ] [Countable κ]
     [MeasurableSpace κ'] [MeasurableSingletonClass κ'] (a : X → ι) {c : X → κ} (hc : Measurable c)
     (f : κ → κ') :
@@ -174,9 +180,9 @@ theorem conditionalPartitionEntropy_le_comp [IsFiniteMeasure μ] [Countable κ]
           fun _ _ h ↦ congrArg Prod.snd h).symm
     _ ≤ _ := conditionalPartitionEntropy_pair_le a ((measurable_of_countable f).comp hc) hc
 
-/-- **Conditional subadditivity.** For a measurable label `b`, conditional entropy is subadditive
-in the conditioned label: `H(a ∨ a' | b) ≤ H(a | b) + H(a' | b)` for measurable countable labels
-`a`, `a'`. -/
+/-- *Conditional subadditivity.* For a measurable label {lean}`b`, conditional entropy is
+subadditive in the conditioned label: $`H(a \lor a' | b) \le H(a | b) + H(a' | b)` for measurable
+countable labels {lean}`a`, {lean}`a'`. -/
 theorem conditionalPartitionEntropy_pair_left_le_add {ι' : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι'] [MeasurableSpace ι']
     [MeasurableSingletonClass ι'] {a : X → ι} {a' : X → ι'} (ha : Measurable a)
@@ -190,8 +196,8 @@ theorem conditionalPartitionEntropy_pair_left_le_add {ι' : Type*} [Countable ι
   gcongr
   exact countablePartitionEntropy_pair_le_add ha ha'
 
-/-- **Subadditivity of conditional entropy over joins.** For a finite measure and measurable
-countable labels, `H(a ∨ a' | b ∨ b') ≤ H(a | b) + H(a' | b')`. -/
+/-- *Subadditivity of conditional entropy over joins.* For a finite measure and measurable
+countable labels, $`H(a \lor a' | b \lor b') \le H(a | b) + H(a' | b')`. -/
 theorem conditionalPartitionEntropy_pair_pair_le_add {ι' : Type*} [IsFiniteMeasure μ]
     [Countable ι] [MeasurableSpace ι] [MeasurableSingletonClass ι] [Countable ι']
     [MeasurableSpace ι'] [MeasurableSingletonClass ι'] [Countable κ] [Countable κ']

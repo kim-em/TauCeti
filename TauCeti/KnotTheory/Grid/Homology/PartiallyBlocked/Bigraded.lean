@@ -10,58 +10,64 @@ public import TauCeti.KnotTheory.Grid.Homology.FullyBlocked.Bigraded
 public import TauCeti.KnotTheory.Grid.Homology.HatBigrading
 public import TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Basic
 public import TauCeti.KnotTheory.Grid.Homology.PartiallyBlocked.Collapsed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bigrading of partially blocked grid homology
 
-For a grid diagram `G` with an odd number of components and a set `S` of columns, the chains of
-`GC⁻` blocked for `S` form a homogeneous submodule for the `(O-Maslov, Alexander)` bigrading
-(`TauCeti.OddComponentGridDiagram.isHomogeneous_blockedChains`), so the partially blocked grid
-homology `TauCeti.GridDiagram.partiallyBlockedHomology S` inherits the bigrading
-(`TauCeti.OddComponentGridDiagram.bigradedPartiallyBlockedHomologyGrading`).
+For a grid diagram $`G` with an odd number of components and a set $`S` of columns, the chains of
+$`GC^-` blocked for $`S` form a homogeneous submodule for the ($`O`-Maslov, Alexander) bigrading
+({forward}`TauCeti.OddComponentGridDiagram.isHomogeneous_blockedChains`), so the partially blocked
+grid homology {forward_lean}`TauCeti.GridDiagram.partiallyBlockedHomology S` inherits the bigrading
+({forward}`TauCeti.OddComponentGridDiagram.bigradedPartiallyBlockedHomologyGrading`).
 
 This bigrading is the collapsed bigrading
-`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`, defined for any number of
-components, shifted in the Alexander degree by `(ℓ - 1) / 2` for `ℓ` components
-(`TauCeti.OddComponentGridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq`);
+{name}`TauCeti.GridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading`, defined for any number
+of components, shifted in the Alexander degree by $`(\mathcal{l} - 1) / 2` for $`\mathcal{l}`
+components
+({forward}`TauCeti.OddComponentGridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq`);
 for a knot the two coincide
-(`TauCeti.GridDiagram.IsKnot.collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq`). So
-blocking one more column `t` on the component of a blocked column `i`, which splits the homology
-along a homotopy from `V_t` to `V_i` of bidegree `(-1, -1)`, gives a bidegree-`g` piece with the
-rank of the bidegree-`g` piece plus that of the bidegree-`(g + (1, 1))` piece before
-(`TauCeti.OddComponentGridDiagram.rank_bigradedPartiallyBlockedHomologyGrading_piece_insert`).
+({forward}`TauCeti.GridDiagram.IsKnot.collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq`).
+So blocking one more column $`t` on the component of a blocked column $`i`, which splits the
+homology along a homotopy from $`V_t` to $`V_i` of bidegree $`(-1, -1)`, gives a bidegree-$`g` piece
+with the rank of the bidegree-$`g` piece plus that of the bidegree-$`(g + (1, 1))` piece before
+({forward}`TauCeti.OddComponentGridDiagram.rank_bigradedPartiallyBlockedHomologyGrading_piece_insert`).
 
-The identifications of partially blocked homology with fully blocked homology `GH~` (every column
-blocked) and, for a knot, with simply blocked homology `G-hat` (one column blocked) have degree
-zero for these bigradings.
+The identifications of partially blocked homology with fully blocked homology $`\widetilde{GH}`
+(every column blocked) and, for a knot, with simply blocked homology $`\widehat{GH}` (one column
+blocked) have degree zero for these bigradings.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.bigradedPartiallyBlockedHomologyGrading`: the
-  `(O-Maslov, Alexander)` grading of partially blocked grid homology.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedPartiallyBlockedHomologyGrading`: the
+  ($`O`-Maslov, Alexander) grading of partially blocked grid homology.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.mem_bigradedPartiallyBlockedHomologyGrading_piece_iff`: a class
-  is homogeneous of bidegree `g` exactly when it is the class of a chain of bidegree `g`.
-* `TauCeti.OddComponentGridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq`
-  and `TauCeti.GridDiagram.IsKnot.collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq`:
+* {forward}`TauCeti.OddComponentGridDiagram.mem_bigradedPartiallyBlockedHomologyGrading_piece_iff`:
+  a class is homogeneous of bidegree $`g` exactly when it is the class of a chain of bidegree $`g`.
+* {forward}`TauCeti.OddComponentGridDiagram.collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq`
+  and
+  {forward}`TauCeti.GridDiagram.IsKnot.collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq`:
   comparison with the collapsed bigrading.
-* `TauCeti.OddComponentGridDiagram.rank_bigradedPartiallyBlockedHomologyGrading_piece_insert`:
+* {forward}`TauCeti.OddComponentGridDiagram.rank_bigradedPartiallyBlockedHomologyGrading_piece_insert`:
   the graded doubling when one more column of a blocked component is blocked.
-* `TauCeti.OddComponentGridDiagram.isHomogeneous_partiallyBlockedHomologyUnivEquiv`: the
-  identification with `GH~` has degree zero.
-* `TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq` and
-  `TauCeti.GridDiagram.IsKnot.collapsedBigradedFullyBlockedHomologyGrading_piece_eq`: comparison
-  of the collapsed bigrading of `GH~` with its `(O-Maslov, Alexander)` bigrading.
-* `TauCeti.GridDiagram.IsKnot.isHomogeneous_partiallyBlockedHomologySingletonEquiv`: for a knot,
-  the identification with `G-hat` has degree zero.
+* {forward}`TauCeti.OddComponentGridDiagram.isHomogeneous_partiallyBlockedHomologyUnivEquiv`: the
+  identification with $`\widetilde{GH}` has degree zero.
+* {forward}`TauCeti.OddComponentGridDiagram.collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq`
+  and {forward}`TauCeti.GridDiagram.IsKnot.collapsedBigradedFullyBlockedHomologyGrading_piece_eq`:
+  comparison of the collapsed bigrading of $`\widetilde{GH}` with its ($`O`-Maslov, Alexander)
+  bigrading.
+* {forward}`TauCeti.GridDiagram.IsKnot.isHomogeneous_partiallyBlockedHomologySingletonEquiv`: for a
+  knot, the identification with $`\widehat{GH}` has degree zero.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 4.6.
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2.
 -/
 
@@ -77,7 +83,7 @@ local notation "F" => ZMod 2
 
 /-! ### Blocked chains form a homogeneous submodule -/
 
-/-- The chains blocked for a set of columns form a homogeneous submodule of `GC⁻`: a monomial
+/-- The chains blocked for a set of columns form a homogeneous submodule of $`GC^-`: a monomial
 involves a blocked variable whatever its bidegree. -/
 theorem isHomogeneous_blockedChains (R : Type*) [CommRing R] (S : Finset (Fin n)) :
     DirectSum.SetLike.IsHomogeneous (G.bigradedChainMinusGrading R).piece
@@ -87,8 +93,8 @@ theorem isHomogeneous_blockedChains (R : Type*) [CommRing R] (S : Finset (Fin n)
 
 /-! ### The bigrading of partially blocked homology -/
 
-/-- Over `𝔽₂`, the unblocked differential, viewed as an `𝔽₂`-linear map, has bidegree
-`(-1, 0)`. -/
+/-- Over $`\mathbb{F}_2`, the unblocked differential, viewed as an $`\mathbb{F}_2`-linear map, has
+bidegree $`(-1, 0)`. -/
 private theorem isHomogeneous_restrictScalars_unblockedDifferential :
     LinearMap.IsHomogeneous ((G.val.unblockedDifferential F).restrictScalars F)
       (G.bigradedChainMinusGrading F).piece (G.bigradedChainMinusGrading F).piece (-(1, 0)) :=
@@ -100,9 +106,9 @@ private theorem isHomogeneous_restrictScalars_blockedChains (S : Finset (Fin n))
       ((GridDiagram.blockedChains F S).restrictScalars F) :=
   fun g _ hc => G.isHomogeneous_blockedChains F S g hc
 
-/-- The internal `(O-Maslov, Alexander)` grading of the partially blocked grid homology of the
-columns `S`: its bidegree-`g` piece consists of the classes of the chains of `GC⁻` of bidegree
-`g` whose boundaries are blocked. -/
+/-- The internal ($`O`-Maslov, Alexander) grading of the partially blocked grid homology of the
+columns {lean}`S`: its bidegree-$`g` piece consists of the classes of the chains of $`GC^-` of
+bidegree $`g` whose boundaries are blocked. -/
 noncomputable def bigradedPartiallyBlockedHomologyGrading (S : Finset (Fin n)) :
     InternalGrading F (G.val.partiallyBlockedHomology S) (ℤ × ℤ) :=
   (G.bigradedChainMinusGrading F).quotientHomology
@@ -111,8 +117,8 @@ noncomputable def bigradedPartiallyBlockedHomologyGrading (S : Finset (Fin n)) :
     (G.val.blockedChains_le_comap_unblockedDifferential S)
     (G.isHomogeneous_restrictScalars_blockedChains S)
 
-/-- A class of partially blocked homology is homogeneous of bidegree `g` exactly when it is the
-class of a chain of bidegree `g` whose boundary is blocked. -/
+/-- A class of partially blocked homology is homogeneous of bidegree {lean}`g` exactly when it is
+the class of a chain of bidegree {lean}`g` whose boundary is blocked. -/
 theorem mem_bigradedPartiallyBlockedHomologyGrading_piece_iff {S : Finset (Fin n)} {g : ℤ × ℤ}
     {y : G.val.partiallyBlockedHomology S} :
     y ∈ (G.bigradedPartiallyBlockedHomologyGrading S).piece g ↔
@@ -127,9 +133,9 @@ theorem mem_bigradedPartiallyBlockedHomologyGrading_piece_iff {S : Finset (Fin n
   -- values and members as the polynomial-linear originals.
   rfl
 
-/-- For a diagram with an odd number `ℓ` of components, the collapsed homogeneous pieces of
-partially blocked homology are the (`O`-Maslov, Alexander) ones, with the Alexander degree
-shifted by `(ℓ - 1) / 2`. -/
+/-- For a diagram with an odd number $`\mathcal{l}` of components, the collapsed homogeneous pieces
+of partially blocked homology are the ($`O`-Maslov, Alexander) ones, with the Alexander degree
+shifted by $`(\mathcal{l} - 1) / 2`. -/
 theorem collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq (S : Finset (Fin n))
     (g : ℤ × ℤ) :
     (G.val.collapsedBigradedPartiallyBlockedHomologyGrading S).piece
@@ -140,12 +146,13 @@ theorem collapsedBigradedPartiallyBlockedHomologyGrading_piece_add_eq (S : Finse
     mem_bigradedPartiallyBlockedHomologyGrading_piece_iff,
     collapsedBigradedChainMinusPiece_add_eq_bigradedChainMinusPiece]
 
-/-- **Blocking one more column of a blocked component, bigraded.** If the column `i` is blocked,
-`t` is not, and `t` and `i` lie on the same link component, then the bidegree-`g` piece of the
-partially blocked homology after blocking `t` has the rank of the bidegree-`g` piece plus that of
-the bidegree-`(g + (1, 1))` piece before. This is the collapsed statement
-`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert` shifted
-by `(0, (ℓ - 1) / 2)`. -/
+/-- *Blocking one more column of a blocked component, bigraded.* If the column {lean}`i` is blocked,
+{lean}`t` is not, and {lean}`t` and {lean}`i` lie on the same link component, then the
+bidegree-{lean}`g` piece of the partially blocked homology after blocking {lean}`t` has the rank of
+the bidegree-{lean}`g` piece plus that of the bidegree-$`(g + (1, 1))` piece before. This is the
+collapsed statement
+{name}`TauCeti.GridDiagram.rank_collapsedBigradedPartiallyBlockedHomologyGrading_piece_insert`
+shifted by $`(0, (\mathcal{l} - 1) / 2)`. -/
 theorem rank_bigradedPartiallyBlockedHomologyGrading_piece_insert {S : Finset (Fin n)}
     {i t : Fin n} (hti : G.val.componentPerm.SameCycle t i) (hi : i ∈ S) (ht : t ∉ S) (g : ℤ × ℤ) :
     Module.rank F ((G.bigradedPartiallyBlockedHomologyGrading (insert t S)).piece g) =
@@ -159,7 +166,7 @@ theorem rank_bigradedPartiallyBlockedHomologyGrading_piece_insert {S : Finset (F
 /-! ### Comparison with fully blocked homology -/
 
 /-- The identification of the partially blocked homology of every column with fully blocked
-grid homology `GH~` has degree zero for the `(O-Maslov, Alexander)` bigradings. -/
+grid homology $`\widetilde{GH}` has degree zero for the ($`O`-Maslov, Alexander) bigradings. -/
 theorem isHomogeneous_partiallyBlockedHomologyUnivEquiv :
     LinearMap.IsHomogeneous G.val.partiallyBlockedHomologyUnivEquiv.toLinearMap
       (G.bigradedPartiallyBlockedHomologyGrading Finset.univ).piece
@@ -172,9 +179,9 @@ theorem isHomogeneous_partiallyBlockedHomologyUnivEquiv :
     exact G.mem_bigradedFullyBlockedHomologyPiece_iff_exists.2
       ⟨_, G.mapRange_constantCoeff_mem_range_bigradedChainInclusion hcp, rfl⟩
 
-/-- For a diagram with an odd number `ℓ` of components, the collapsed homogeneous pieces of fully
-blocked homology `GH~` are the (`O`-Maslov, Alexander) ones, with the Alexander degree shifted by
-`(ℓ - 1) / 2`. -/
+/-- For a diagram with an odd number $`\mathcal{l}` of components, the collapsed homogeneous pieces
+of fully blocked homology $`\widetilde{GH}` are the ($`O`-Maslov, Alexander) ones, with the
+Alexander degree shifted by $`(\mathcal{l} - 1) / 2`. -/
 theorem collapsedBigradedFullyBlockedHomologyGrading_piece_add_eq (g : ℤ × ℤ) :
     G.val.collapsedBigradedFullyBlockedHomologyGrading.piece
         (g + (0, ((G.val.componentCount : ℤ) - 1) / 2)) =
@@ -195,8 +202,8 @@ variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
 
 local notation "F" => ZMod 2
 
-/-- For a knot grid, the identification of the partially blocked homology of one column `i` with
-simply blocked grid homology `G-hat` has degree zero for the `(O-Maslov, Alexander)`
+/-- For a knot grid, the identification of the partially blocked homology of one column {lean}`i`
+with simply blocked grid homology $`\widehat{GH}` has degree zero for the ($`O`-Maslov, Alexander)
 bigradings. -/
 theorem isHomogeneous_partiallyBlockedHomologySingletonEquiv (i : Fin n) :
     LinearMap.IsHomogeneous (hG.partiallyBlockedHomologySingletonEquiv i).toLinearMap
@@ -212,7 +219,7 @@ theorem isHomogeneous_partiallyBlockedHomologySingletonEquiv (i : Fin n) :
     exact hG.toOddComponentGridDiagram.simplyBlockedSpecialization_mem_bigradedChainHatPiece i hcp
 
 /-- For a knot the collapsed homogeneous pieces of partially blocked homology are the
-(`O`-Maslov, Alexander) ones. -/
+({name}`O`-Maslov, Alexander) ones. -/
 theorem collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq (S : Finset (Fin n)) (g : ℤ × ℤ) :
     (G.collapsedBigradedPartiallyBlockedHomologyGrading S).piece g =
       (hG.toOddComponentGridDiagram.bigradedPartiallyBlockedHomologyGrading S).piece g := by
@@ -221,8 +228,8 @@ theorem collapsedBigradedPartiallyBlockedHomologyGrading_piece_eq (S : Finset (F
     OddComponentGridDiagram.mem_bigradedPartiallyBlockedHomologyGrading_piece_iff,
     hG.collapsedBigradedChainMinusPiece_eq]
 
-/-- For a knot the collapsed homogeneous pieces of fully blocked homology `GH~` are the
-(`O`-Maslov, Alexander) ones. -/
+/-- For a knot the collapsed homogeneous pieces of fully blocked homology $`\widetilde{GH}` are the
+({name}`O`-Maslov, Alexander) ones. -/
 theorem collapsedBigradedFullyBlockedHomologyGrading_piece_eq (g : ℤ × ℤ) :
     G.collapsedBigradedFullyBlockedHomologyGrading.piece g =
       hG.toOddComponentGridDiagram.bigradedFullyBlockedHomologyGrading.piece g := by

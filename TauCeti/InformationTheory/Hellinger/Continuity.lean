@@ -8,6 +8,8 @@ module
 public import TauCeti.InformationTheory.Hellinger.Integral
 import TauCeti.MeasureTheory.Integral.Lebesgue.RpowNhdsLTOne
 
+set_option doc.verso true
+
 /-!
 # The Hellinger integral near order one
 
@@ -17,12 +19,12 @@ probability measures this limit is one exactly when the first measure is absolut
 continuous with respect to the second. This distinction is essential when taking the
 order-one limit of the Rényi divergence.
 
-Below order one the Hellinger integral is `∫⁻ (dP/dQ) ^ α dQ`, so the limit is
-`TauCeti.tendsto_lintegral_rpow_nhdsLT_one` applied to `dP/dQ`.
+Below order one the Hellinger integral is $`\int \left(\frac{dP}{dQ}\right)^{\alpha} \, dQ`, so the
+limit is {name}`TauCeti.tendsto_lintegral_rpow_nhdsLT_one` applied to $`\frac{dP}{dQ}`.
 
 ## References
 
-* T. van Erven and P. Harremoës, *Rényi divergence and Kullback–Leibler divergence*,
+* T. van Erven and P. Harremoës, _Rényi divergence and Kullback–Leibler divergence_,
   IEEE Trans. Inform. Theory 60 (2014), arXiv:1206.2459, proof of Theorem 5.
 -/
 

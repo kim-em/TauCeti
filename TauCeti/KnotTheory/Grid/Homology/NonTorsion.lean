@@ -7,62 +7,77 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.KnotAlexander
 public import TauCeti.Algebra.Module.GradedModule.NonTorsionDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-torsion classes in unblocked grid homology from rectangle parity
 
-The `X`-marking state `G.X` of a grid diagram, the grid state whose point in each column is the
-lower-left corner of the `X`-marked square, is a cycle of the unblocked grid complex `GC⁻`
-(`GridDiagram.unblockedDifferential_single_X`). This file studies when its class `XMarkingClass`
-in `GH⁻` is not torsion.
+The $`X`-marking state {name (full := TauCeti.GridDiagram.X)}`GridDiagram.X` of a grid diagram $`G`,
+the grid state whose point in each column is the lower-left corner of the $`X`-marked square, is a
+cycle of the unblocked grid complex $`GC^-`
+({name (full := TauCeti.GridDiagram.unblockedDifferential_single_X)}`GridDiagram.unblockedDifferential_single_X`).
+This file studies when its class
+{forward (full := TauCeti.GridDiagram.XMarkingClass)}`XMarkingClass` in $`GH^-` is not torsion.
 
-The tool is the evaluation of the coefficient ring `R[V₀, …, V_{n-1}]` at `V₀ = ⋯ = V_{n-1} = 1`.
-It sends the weight `V^{O(r)}` of every rectangle to `1`, hence sends each matrix coefficient of
-`∂⁻` to the number of rectangles it counts (`eval_one_unblockedCoefficient`). If every grid state
-has an even number of counted rectangles ending at a state `z`, then in characteristic two the
-`z`-coefficient of every boundary evaluates to zero
-(`eval_one_unblockedDifferential_apply_eq_zero`), so `p • z` is a boundary only when
-`p(1, …, 1) = 0` (`eval_one_eq_zero_of_smul_single_mem_range`), and no monomial multiple of `z` is
-a boundary. Applied to `z = G.X`, no power of `U` kills `XMarkingClass`
-(`X_pow_smul_XMarkingClass_ne_zero`).
+The tool is the evaluation of the coefficient ring $`R[V_0, \ldots, V_{n-1}]` at
+$`V_0 = \cdots = V_{n-1} = 1`. It sends the weight $`V^{O(r)}` of every rectangle to $`1`, hence
+sends each matrix coefficient of $`\partial^-` to the number of rectangles it counts
+({forward (full := TauCeti.GridDiagram.eval_one_unblockedCoefficient)}`eval_one_unblockedCoefficient`).
+If every grid state has an even number of counted rectangles ending at a state $`z`, then in
+characteristic two the $`z`-coefficient of every boundary evaluates to zero
+({forward (full := TauCeti.GridDiagram.eval_one_unblockedDifferential_apply_eq_zero)}`eval_one_unblockedDifferential_apply_eq_zero`),
+so $`p \cdot z` is a boundary only when $`p(1, \ldots, 1) = 0`
+({forward (full := TauCeti.GridDiagram.eval_one_eq_zero_of_smul_single_mem_range)}`eval_one_eq_zero_of_smul_single_mem_range`),
+and no monomial multiple of $`z` is a boundary. Applied to $`z` the $`X`-marking state of $`G`, no
+power of $`U` kills {forward (full := TauCeti.GridDiagram.XMarkingClass)}`XMarkingClass`
+({forward_lean (ns := TauCeti.GridDiagram)}`X_pow_smul_XMarkingClass_ne_zero`).
 
-For a knot grid the class is homogeneous of Alexander degree `A(G.X)`
-(`IsKnot.XMarkingClass_mem_alexanderUnblockedHomologyGrading_piece`), so over any commutative ring
-of characteristic two the parity hypothesis makes `A(G.X)` a non-torsion degree of the `R[U]`-module
-`GH⁻` (`IsKnot.alexanderℤ_X_mem_nonTorsionDegrees`); in particular `GH⁻` is not a torsion module.
-A degree bound on the grid states bounds the non-torsion degrees
-(`IsKnot.nonTorsionDegrees_subset_Iic`), so when `G.X` has the largest Alexander grading among
-the grid states, `A(G.X)` is the maximal non-torsion degree
-(`IsKnot.supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq`). The standard torus knot
-grids satisfy both hypotheses; they are treated in `TorusLink/Homology.lean`.
+For a knot grid the class is homogeneous of Alexander degree $`A` of the $`X`-marking state of $`G`
+({forward (full := TauCeti.GridDiagram.IsKnot.XMarkingClass_mem_alexanderUnblockedHomologyGrading_piece)}`IsKnot.XMarkingClass_mem_alexanderUnblockedHomologyGrading_piece`),
+so over any commutative ring of characteristic two the parity hypothesis makes $`A` of the
+$`X`-marking state of $`G` a non-torsion degree of the $`R[U]`-module $`GH^-`
+({forward (full := TauCeti.GridDiagram.IsKnot.alexanderℤ_X_mem_nonTorsionDegrees)}`IsKnot.alexanderℤ_X_mem_nonTorsionDegrees`);
+in particular $`GH^-` is not a torsion module. A degree bound on the grid states bounds the
+non-torsion degrees
+({forward (full := TauCeti.GridDiagram.IsKnot.nonTorsionDegrees_subset_Iic)}`IsKnot.nonTorsionDegrees_subset_Iic`),
+so when the $`X`-marking state of $`G` has the largest Alexander grading among the grid states, $`A`
+of the $`X`-marking state of $`G` is the maximal non-torsion degree
+({forward (full := TauCeti.GridDiagram.IsKnot.supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq)}`IsKnot.supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq`).
+The standard torus knot grids satisfy both hypotheses; they are treated in
+{module -checked}`TauCeti.KnotTheory.Grid.TorusLink.Homology`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.XMarkingCycle`: the `X`-marking state as a cycle of `GC⁻`.
-* `TauCeti.GridDiagram.XMarkingClass`: its class in `GH⁻`.
+* {forward}`TauCeti.GridDiagram.XMarkingCycle`: the $`X`-marking state as a cycle of $`GC^-`.
+* {forward}`TauCeti.GridDiagram.XMarkingClass`: its class in $`GH^-`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.eval_one_eq_zero_of_smul_single_mem_range`: if every state has an even
-  number of counted rectangles into `z`, a multiple `p • z` is a boundary only when
-  `p(1, …, 1) = 0`.
-* `TauCeti.GridDiagram.eq_zero_of_monomial_smul_XMarkingClass_eq_zero` and
-  `TauCeti.GridDiagram.IsKnot.eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero`: under that parity
-  hypothesis at `G.X`, any scalar multiple of a monomial or `U`-power action on `XMarkingClass`
-  vanishes only when the scalar vanishes, so no power of a grid variable or of `U` kills
-  `XMarkingClass` (`TauCeti.GridDiagram.X_pow_smul_XMarkingClass_ne_zero`,
-  `TauCeti.GridDiagram.IsKnot.X_pow_smul_XMarkingClass_ne_zero`).
-* `TauCeti.GridDiagram.IsKnot.alexanderℤ_X_mem_nonTorsionDegrees` and
-  `TauCeti.GridDiagram.IsKnot.supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq`: the
-  Alexander grading of `G.X` is a non-torsion degree, and the maximal one when `G.X` has maximal
-  Alexander grading among the grid states.
+* {forward}`TauCeti.GridDiagram.eval_one_eq_zero_of_smul_single_mem_range`: if every state has an
+  even number of counted rectangles into $`z`, a multiple $`p \cdot z` is a boundary only when
+  $`p(1, \ldots, 1) = 0`.
+* {forward}`TauCeti.GridDiagram.eq_zero_of_monomial_smul_XMarkingClass_eq_zero` and
+  {forward}`TauCeti.GridDiagram.IsKnot.eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero`: under that
+  parity hypothesis at the $`X`-marking state of $`G`, any scalar multiple of a monomial or
+  $`U`-power action on {forward (full := TauCeti.GridDiagram.XMarkingClass)}`XMarkingClass` vanishes
+  only when the scalar vanishes, so no power of a grid variable or of $`U` kills
+  {forward (full := TauCeti.GridDiagram.XMarkingClass)}`XMarkingClass`
+  ({forward}`TauCeti.GridDiagram.X_pow_smul_XMarkingClass_ne_zero`,
+  {forward}`TauCeti.GridDiagram.IsKnot.X_pow_smul_XMarkingClass_ne_zero`).
+* {forward}`TauCeti.GridDiagram.IsKnot.alexanderℤ_X_mem_nonTorsionDegrees` and
+  {forward}`TauCeti.GridDiagram.IsKnot.supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq`:
+  the Alexander grading of the $`X`-marking state
+  {name (full := TauCeti.GridDiagram.X)}`GridDiagram.X` is a non-torsion degree, and the maximal one
+  when the $`X`-marking state of $`G` has maximal Alexander grading among the grid states.
 
 ## References
 
-The class of the `X`-marking state is the canonical generator used by Ozsváth--Stipsicz--Szabó,
-*Grid Homology for Knots and Links*, Chapter 6, to compute `τ` of torus knots; the argument
-through the evaluation at `1` is the observation that torsion in `GH⁻` is invisible to the count
-of `X`-avoiding rectangles.
+The class of the $`X`-marking state is the canonical generator used by Ozsváth--Stipsicz--Szabó,
+_Grid Homology for Knots and Links_, Chapter 6, to compute $`\tau` of torus knots; the argument
+through the evaluation at $`1` is the observation that torsion in $`GH^-` is invisible to the count
+of $`X`-avoiding rectangles.
 -/
 
 public section
@@ -81,14 +96,14 @@ variable (R : Type*) [CommSemiring R]
 
 /-! ### Evaluating the grid variables at one -/
 
-/-- Setting every grid variable to `1` sends the weight of a rectangle to `1`. -/
+/-- Setting every grid variable to $`1` sends the weight of a rectangle to $`1`. -/
 @[simp]
 theorem eval_one_OMonomial (r : GridRectangle n) :
     eval (fun _ : Fin n => (1 : R)) (G.OMonomial R r) = 1 := by
   rw [OMonomial_eq_monomial, eval_monomial]
   simp
 
-/-- Setting every grid variable to `1` sends a matrix coefficient of `∂⁻` to the number of
+/-- Setting every grid variable to $`1` sends a matrix coefficient of $`\partial^-` to the number of
 rectangles it counts. -/
 @[simp]
 theorem eval_one_unblockedCoefficient (x y : GridState n) :
@@ -97,8 +112,9 @@ theorem eval_one_unblockedCoefficient (x y : GridState n) :
   rw [unblockedCoefficient_def, map_sum]
   simp
 
-/-- Setting every grid variable to `1` in the `z`-coefficient of `∂⁻ c` gives the sum, over the
-support of `c`, of the evaluated coefficients weighted by the numbers of counted rectangles. -/
+/-- Setting every grid variable to $`1` in the {lean}`z`-coefficient of $`\partial^-` applied to
+{lean}`c` gives the sum, over the support of {lean}`c`, of the evaluated coefficients weighted by
+the numbers of counted rectangles. -/
 theorem eval_one_unblockedDifferential_apply (c : GridChainMinus R n) (z : GridState n) :
     eval (fun _ : Fin n => (1 : R)) (G.unblockedDifferential R c z) =
       c.sum fun x a =>
@@ -112,8 +128,9 @@ variable [CharP R 2] {z : GridState n}
   (hz : ∀ x : GridState n, Even (G.unblockedRectangles x z).card)
 include hz
 
-/-- If every grid state has an even number of counted rectangles into `z`, then in characteristic
-two the `z`-coefficient of every boundary vanishes once the grid variables are set to `1`. -/
+/-- If every grid state has an even number of counted rectangles into {lean}`z`, then in
+characteristic two the {lean}`z`-coefficient of every boundary vanishes once the grid variables are
+set to $`1`. -/
 theorem eval_one_unblockedDifferential_apply_eq_zero (c : GridChainMinus R n) :
     eval (fun _ : Fin n => (1 : R)) (G.unblockedDifferential R c z) = 0 := by
   rw [eval_one_unblockedDifferential_apply]
@@ -121,8 +138,8 @@ theorem eval_one_unblockedDifferential_apply_eq_zero (c : GridChainMinus R n) :
   dsimp only
   rw [(CharP.cast_eq_zero_iff R 2 _).mpr (even_iff_two_dvd.mp (hz x)), mul_zero]
 
-/-- If every grid state has an even number of counted rectangles into `z`, then a multiple
-`p • z` of the generator `z` is a boundary only when `p(1, …, 1) = 0`. -/
+/-- If every grid state has an even number of counted rectangles into {lean}`z`, then a multiple
+$`p \cdot z` of the generator {lean}`z` is a boundary only when $`p(1, \ldots, 1) = 0`. -/
 theorem eval_one_eq_zero_of_smul_single_mem_range {p : MvPolynomial (Fin n) R}
     (hp : p • (Finsupp.single z 1 : GridChainMinus R n) ∈
       LinearMap.range (G.unblockedDifferential R)) :
@@ -132,8 +149,8 @@ theorem eval_one_eq_zero_of_smul_single_mem_range {p : MvPolynomial (Fin n) R}
   simp only [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
   rw [← h, G.eval_one_unblockedDifferential_apply_eq_zero R hz]
 
-/-- If every grid state has an even number of counted rectangles into `z`, then no monomial
-multiple of the generator `z` is a boundary. -/
+/-- If every grid state has an even number of counted rectangles into {lean}`z`, then no monomial
+multiple of the generator {lean}`z` is a boundary. -/
 theorem monomial_smul_single_notMem_range (e : Fin n →₀ ℕ) :
     (monomial e (1 : R)) • (Finsupp.single z 1 : GridChainMinus R n) ∉
       LinearMap.range (G.unblockedDifferential R) := by
@@ -145,13 +162,13 @@ theorem monomial_smul_single_notMem_range (e : Fin n →₀ ℕ) :
 
 end Parity
 
-/-! ### The `X`-marking state as a cycle -/
+/-! ### The {name}`X`-marking state as a cycle -/
 
-/-- The `X`-marking state, as a cycle of the unblocked grid complex `GC⁻`. -/
+/-- The {name}`X`-marking state, as a cycle of the unblocked grid complex $`GC^-`. -/
 noncomputable def XMarkingCycle : LinearMap.ker (G.unblockedDifferential R) :=
   ⟨Finsupp.single G.X 1, LinearMap.mem_ker.mpr (G.unblockedDifferential_single_X R)⟩
 
-/-- The cycle `XMarkingCycle` is the generator of `GC⁻` at the `X`-marking state. -/
+/-- The cycle {name}`XMarkingCycle` is the generator of $`GC^-` at the {name}`X`-marking state. -/
 @[simp]
 theorem coe_XMarkingCycle :
     (G.XMarkingCycle R : GridChainMinus R n) = Finsupp.single G.X 1 :=
@@ -163,16 +180,16 @@ section Homology
 
 variable (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The class of the `X`-marking state in the unblocked grid homology `GH⁻`. -/
+/-- The class of the {name}`X`-marking state in the unblocked grid homology $`GH^-`. -/
 noncomputable def XMarkingClass : G.unblockedHomology R :=
   G.unblockedHomologyClass R (G.XMarkingCycle R)
 
-/-- The class of the `X`-marking state is the class of its cycle. -/
+/-- The class of the {name}`X`-marking state is the class of its cycle. -/
 theorem XMarkingClass_def : G.XMarkingClass R = G.unblockedHomologyClass R (G.XMarkingCycle R) :=
   (rfl)
 
-/-- If every grid state has an even number of counted rectangles into the `X`-marking state, then
-a monomial multiple `monomial e r • G.XMarkingClass R` vanishes only when `r = 0`. -/
+/-- If every grid state has an even number of counted rectangles into the {name}`X`-marking state,
+then a monomial multiple {lean}`monomial e r • G.XMarkingClass R` vanishes only when $`r = 0`. -/
 theorem eq_zero_of_monomial_smul_XMarkingClass_eq_zero
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) {e : Fin n →₀ ℕ} {r : R}
     (hr : (monomial e r : MvPolynomial (Fin n) R) • G.XMarkingClass R = 0) : r = 0 := by
@@ -187,9 +204,10 @@ private theorem smul_monomial_one_smul_XMarkingClass (r : R) (e : Fin n →₀ �
   rw [← algebraMap_smul (MvPolynomial (Fin n) R), smul_smul, algebraMap_eq,
     C_mul_monomial, mul_one]
 
-/-- If every grid state has an even number of counted rectangles into the `X`-marking state, then
-the `R`-linear map `R →ₗ[R] P` sending `r` to `r • (monomial e 1 • G.XMarkingClass R)` is
-injective whenever `P` is an `R`-submodule of `GH⁻` containing that class. -/
+/-- If every grid state has an even number of counted rectangles into the {name}`X`-marking state,
+then the {lean}`R`-linear map {lean}`R →ₗ[R] P` sending $`r` to $`r \cdot m` with $`m` =
+{lean}`monomial e (1 : R) • G.XMarkingClass R` is injective whenever {lean}`P` is an
+{lean}`R`-submodule of $`GH^-` containing that class. -/
 theorem injective_toSpanSingleton_monomial_smul_XMarkingClass
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) (e : Fin n →₀ ℕ)
     {P : Submodule R (G.unblockedHomology R)}
@@ -204,16 +222,16 @@ theorem injective_toSpanSingleton_monomial_smul_XMarkingClass
   rw [G.smul_monomial_one_smul_XMarkingClass R] at hval
   exact sub_eq_zero.mp (G.eq_zero_of_monomial_smul_XMarkingClass_eq_zero R hX hval)
 
-/-- If every grid state has an even number of counted rectangles into the `X`-marking state, then
-no monomial in the grid variables kills its class in `GH⁻`. -/
+/-- If every grid state has an even number of counted rectangles into the {name}`X`-marking state,
+then no monomial in the grid variables kills its class in $`GH^-`. -/
 theorem monomial_smul_XMarkingClass_ne_zero
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) (e : Fin n →₀ ℕ) :
     (monomial e (1 : R)) • G.XMarkingClass R ≠ 0 := by
   have := CharP.nontrivial_of_char_ne_one (R := R) (v := 2) (by decide)
   exact fun h ↦ one_ne_zero (G.eq_zero_of_monomial_smul_XMarkingClass_eq_zero R hX h)
 
-/-- If every grid state has an even number of counted rectangles into the `X`-marking state, then
-no power of a grid variable kills its class in `GH⁻`. -/
+/-- If every grid state has an even number of counted rectangles into the {name}`X`-marking state,
+then no power of a grid variable kills its class in $`GH^-`. -/
 theorem X_pow_smul_XMarkingClass_ne_zero
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) (i : Fin n) (k : ℕ) :
     (MvPolynomial.X i ^ k : MvPolynomial (Fin n) R) • G.XMarkingClass R ≠ 0 := by
@@ -227,9 +245,9 @@ namespace IsKnot
 variable {G R} (hG : G.IsKnot)
 include hG
 
-/-- On a knot grid whose `X`-marking state receives an even number of counted rectangles from
-every grid state, a ground-ring multiple `r • (U ^ k • G.XMarkingClass R)` vanishes only when
-`r = 0`. -/
+/-- On a knot grid whose {name}`X`-marking state receives an even number of counted rectangles from
+every grid state, a ground-ring multiple $`r \cdot (U^k \cdot c)` with $`c` =
+{lean}`G.XMarkingClass R` vanishes only when $`r = 0`. -/
 theorem eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) (k : ℕ) {r : R}
     (hr : letI := hG.unblockedHomologyModule R
@@ -241,8 +259,8 @@ theorem eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero
   rw [hU, G.smul_monomial_one_smul_XMarkingClass R] at hr
   exact G.eq_zero_of_monomial_smul_XMarkingClass_eq_zero R hX hr
 
-/-- On a knot grid whose `X`-marking state receives an even number of counted rectangles from
-every grid state, no power of `U` kills the class of the `X`-marking state in `GH⁻`. -/
+/-- On a knot grid whose {name}`X`-marking state receives an even number of counted rectangles from
+every grid state, no power of $`U` kills the class of the {name}`X`-marking state in $`GH^-`. -/
 theorem X_pow_smul_XMarkingClass_ne_zero
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) (k : ℕ) :
     letI := hG.unblockedHomologyModule R
@@ -252,8 +270,8 @@ theorem X_pow_smul_XMarkingClass_ne_zero
   exact fun h ↦ one_ne_zero (hG.eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero hX k
     (by rw [one_smul]; exact h))
 
-/-- On a knot grid the class of the `X`-marking state is homogeneous of Alexander degree
-`A(G.X)`. -/
+/-- On a knot grid the class of the {name}`X`-marking state is homogeneous of Alexander degree
+$`A` of the $`X`-marking state of $`G`. -/
 theorem XMarkingClass_mem_alexanderUnblockedHomologyGrading_piece :
     G.XMarkingClass R ∈ (hG.alexanderUnblockedHomologyGrading R).piece
       (hG.toOddComponentGridDiagram.alexanderℤ G.X) := by
@@ -271,7 +289,7 @@ theorem XMarkingClass_mem_alexanderUnblockedHomologyGrading_piece :
   rwa [OddComponentGridDiagram.bidegree_snd] at hmem
 
 omit [CharP R 2] in
-/-- A homogeneous nonzero chain of `GC⁻` has Alexander degree at most the Alexander grading of
+/-- A homogeneous nonzero chain of $`GC^-` has Alexander degree at most the Alexander grading of
 some grid state, so at most any common upper bound of the Alexander gradings of the grid
 states. -/
 theorem le_of_mem_alexanderChainMinusPiece_of_ne_zero {a₀ : ℤ}
@@ -287,7 +305,7 @@ theorem le_of_mem_alexanderChainMinusPiece_of_ne_zero {a₀ : ℤ}
   omega
 
 /-- On a knot grid, an upper bound for the Alexander gradings of the grid states bounds the
-non-torsion degrees of `GH⁻`. -/
+non-torsion degrees of $`GH^-`. -/
 theorem nonTorsionDegrees_subset_Iic {a₀ : ℤ}
     (h : ∀ x : GridState n, hG.toOddComponentGridDiagram.alexanderℤ x ≤ a₀) :
     letI := hG.unblockedHomologyModule R
@@ -306,7 +324,7 @@ theorem nonTorsionDegrees_subset_Iic {a₀ : ℤ}
     (hzy.symm.trans (map_zero _).symm)
 
 variable (R) in
-/-- The Alexander degrees containing a non-torsion class of `GH⁻` are bounded above. -/
+/-- The Alexander degrees containing a non-torsion class of $`GH^-` are bounded above. -/
 theorem bddAbove_nonTorsionDegrees_alexanderUnblockedHomologyGrading :
     letI := hG.unblockedHomologyModule R
     BddAbove (hG.alexanderUnblockedHomologyGrading R).nonTorsionDegrees := by
@@ -315,9 +333,9 @@ theorem bddAbove_nonTorsionDegrees_alexanderUnblockedHomologyGrading :
   exact ⟨a₀, hG.nonTorsionDegrees_subset_Iic (R := R)
     fun x => ha₀ (Set.mem_range_self x)⟩
 
-/-- On a knot grid whose `X`-marking state receives an even number of counted rectangles from
-every grid state, the Alexander grading of the `X`-marking state is a non-torsion degree of the
-`R[U]`-module `GH⁻`: the class of that state is homogeneous and not torsion. -/
+/-- On a knot grid whose {name}`X`-marking state receives an even number of counted rectangles from
+every grid state, the Alexander grading of the {name}`X`-marking state is a non-torsion degree of
+the $`R[U]`-module $`GH^-`: the class of that state is homogeneous and not torsion. -/
 theorem alexanderℤ_X_mem_nonTorsionDegrees
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) :
     letI := hG.unblockedHomologyModule R
@@ -339,8 +357,8 @@ theorem alexanderℤ_X_mem_nonTorsionDegrees
   rw [hax, DirectSum.decompose_zero, DirectSum.zero_apply, ZeroMemClass.coe_zero] at hcomp
   simpa using hG.eq_zero_of_smul_X_pow_smul_XMarkingClass_eq_zero hX k hcomp.symm
 
-/-- On a knot grid whose `X`-marking state receives an even number of counted rectangles from
-every grid state, `GH⁻` is not a torsion `R[U]`-module. -/
+/-- On a knot grid whose {name}`X`-marking state receives an even number of counted rectangles from
+every grid state, $`GH^-` is not a torsion $`R[U]`-module. -/
 theorem not_isTorsion_unblockedHomology
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card) :
     letI := hG.unblockedHomologyModule R
@@ -349,9 +367,9 @@ theorem not_isTorsion_unblockedHomology
   exact (InternalGrading.nonTorsionDegrees_nonempty_iff _).mp
     ⟨_, hG.alexanderℤ_X_mem_nonTorsionDegrees hX⟩
 
-/-- On a knot grid whose `X`-marking state receives an even number of counted rectangles from
+/-- On a knot grid whose {name}`X`-marking state receives an even number of counted rectangles from
 every grid state and has the largest Alexander grading among the grid states, that grading is the
-maximal non-torsion degree of the `R[U]`-module `GH⁻`. -/
+maximal non-torsion degree of the $`R[U]`-module $`GH^-`. -/
 theorem supNonTorsionDegree_alexanderUnblockedHomologyGrading_eq
     (hX : ∀ x : GridState n, Even (G.unblockedRectangles x G.X).card)
     (h : ∀ x : GridState n, hG.toOddComponentGridDiagram.alexanderℤ x ≤

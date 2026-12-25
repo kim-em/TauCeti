@@ -7,78 +7,88 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Concordance
 public import TauCeti.KnotTheory.ConnectedSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected sum of concordances
 
 The knot concordance group has the connected sum as its operation, so the connected sum has to be
-compatible with concordance: if `K₁` is concordant to `K₁'` and `K₂` to `K₂'`, then `K₁ # K₂` is
-concordant to `K₁' # K₂'`. The classical argument first arranges both concordance annuli to be
-standard near an arc running from one end to the other, then cuts them along those arcs and glues
-the two cut annuli together, exactly as the connected sum of knots glues two cut circles. This
-file carries out the gluing, for concordances already in that standard form.
+compatible with concordance: if $`K_1` is concordant to $`K_1'` and $`K_2` to $`K_2'`, then
+$`K_1 \# K_2` is concordant to $`K_1' \# K_2'`. The classical argument first arranges both
+concordance annuli to be standard near an arc running from one end to the other, then cuts them
+along those arcs and glues the two cut annuli together, exactly as the connected sum of knots glues
+two cut circles. This file carries out the gluing, for concordances already in that standard form.
 
-Fix, as in `TauCeti.KnotTheory.ConnectedSum.Basic`, a great circle `ι : ℂ →ₗᵢ[ℝ] E` in the unit
-sphere `Sⁿ` of a real inner product space `E` of dimension `n + 1`. A smooth concordance
-`F : S¹ × ℝ → Sⁿ × ℝ` (`TauCeti.SmoothEmbedding.Concordance`) is in **connected-sum position**
-(`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition ι F`) when
+Fix, as in {module}`TauCeti.KnotTheory.ConnectedSum.Basic`, a great circle $`\iota`, a real linear
+isometry from $`\mathbb{C}` to $`E`, in the unit sphere $`S^n` of a real inner product space $`E` of
+dimension $`n + 1`. A smooth concordance $`F : S^1 \times \mathbb{R} \to S^n \times \mathbb{R}`
+({name}`TauCeti.SmoothEmbedding.Concordance`) is in *connected-sum position*
+({forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition` of $`\iota` and $`F`) when
 
-* near every point `(z, t)` with `Im z ≤ 0` it agrees with the product of the great circle with the
-  identity of the time line, so the lower half of the annulus is the standard strip;
-* every point `(z, t)` with `Im z > 0` goes into the open upper hemisphere `⟪x, ι i⟫ > 0`, times
-  the line.
+* near every point $`(z, t)` with $`\operatorname{Im} z \le 0` it agrees with the product of the
+  great circle with the identity of the time line, so the lower half of the annulus is the standard
+  strip;
+* every point $`(z, t)` with $`\operatorname{Im} z > 0` goes into the open upper hemisphere
+  $`\langle x, \iota(i) \rangle > 0`, times the line.
 
 Its two ends are then knots in connected-sum position
-(`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.initial`, `.final`), and the constant
+({forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.initial`,
+{forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.final`), and the constant
 concordance of a knot in connected-sum position is in connected-sum position. For two such
-concordances `F₁` from `K₁` to `K₁'` and `F₂` from `K₂` to `K₂'`,
-`TauCeti.SmoothEmbedding.Concordance.connectedSum` is the concordance
+concordances $`F_1` from $`K_1` to $`K_1'` and $`F_2` from $`K_2` to $`K_2'`,
+{forward}`TauCeti.SmoothEmbedding.Concordance.connectedSum` is the concordance
 
-`(F₁ # F₂) (z, t) = F₁ (z, t)` if `Im z ≥ 0`, and `(F₁ # F₂) (z, t) = (ρ × id) (F₂ (-z, t))` if
-`Im z < 0`,
+$`(F_1 \# F_2)(z, t) = F_1(z, t)` if $`\operatorname{Im} z \ge 0`, and
+$`(F_1 \# F_2)(z, t) = (\rho \times \operatorname{id})(F_2(-z, t))` if $`\operatorname{Im} z < 0`,
 
-from `K₁ # K₂` to `K₁' # K₂'`, where `ρ` is the half-turn of `E` in the plane `ι ℂ`. Near the seam
-`Im z = 0` both halves are the standard strip, so the result is again smooth and an immersion;
-the height `⟪x, ι i⟫` separates the two halves, so it is injective; and since it is a collared
-track with compact source, it is a closed embedding (`TauCeti.IsCollaredTrack.isClosedEmbedding`).
+from $`K_1 \# K_2` to $`K_1' \# K_2'`, where $`\rho` is the half-turn of $`E` in the plane
+$`\iota \mathbb{C}`. Near the seam $`\operatorname{Im} z = 0` both halves are the standard strip, so
+the result is again smooth and an immersion; the height $`\langle x, \iota(i) \rangle` separates the
+two halves, so it is injective; and since it is a collared track with compact source, it is a closed
+embedding ({name}`TauCeti.IsCollaredTrack.isClosedEmbedding`).
 
 Not formalized here: that any two concordant knots in connected-sum position are joined by a
 concordance in connected-sum position, an isotopy-extension argument moving a standard arc of the
 annulus onto the strip. That is the step from this construction to the connected sum being well
-defined on concordance classes. `TauCeti.KnotTheory.ConnectedSum.BoostConcordance` carries it out
-for concordances which are already the standard strip near the arc `{-i} × ℝ`.
+defined on concordance classes. {module -checked}`TauCeti.KnotTheory.ConnectedSum.BoostConcordance`
+carries it out for concordances which are already the standard strip near the arc
+$`\{-i\} \times \mathbb{R}`.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition ι F`: the concordance `F` is the
-  standard strip over the lower half of the circle, and lies over the upper hemisphere elsewhere.
-* `TauCeti.SmoothEmbedding.Concordance.connectedSum`: the connected sum of two concordances in
-  connected-sum position.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition` of $`\iota` and $`F`: the
+  concordance $`F` is the standard strip over the lower half of the circle, and lies over the upper
+  hemisphere elsewhere.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.connectedSum`: the connected sum of two concordances
+  in connected-sum position.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.initial`,
-  `TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.final`: the ends of a concordance in
-  connected-sum position are knots in connected-sum position.
-* `TauCeti.SmoothEmbedding.Concordance.isConnectedSumPosition_refl`,
-  `TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.symm`,
-  `TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.trans`: the constant, the reversed
-  and the stacked concordances are in connected-sum position.
-* `TauCeti.SmoothEmbedding.Concordance.isConnectedSumPosition_of_mem_imp_eq`: a criterion for
-  connected-sum position, through the parameters at which a concordance is the standard strip.
-* `TauCeti.SmoothEmbedding.Concordance.connectedSum_refl`,
-  `TauCeti.SmoothEmbedding.Concordance.symm_connectedSum`: the connected sum of constant
+* {forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.initial`,
+  {forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.final`: the ends of a
+  concordance in connected-sum position are knots in connected-sum position.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.isConnectedSumPosition_refl`,
+  {forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.symm`,
+  {forward}`TauCeti.SmoothEmbedding.Concordance.IsConnectedSumPosition.trans`: the constant, the
+  reversed and the stacked concordances are in connected-sum position.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.isConnectedSumPosition_of_mem_imp_eq`: a criterion
+  for connected-sum position, through the parameters at which a concordance is the standard strip.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.connectedSum_refl`,
+  {forward}`TauCeti.SmoothEmbedding.Concordance.symm_connectedSum`: the connected sum of constant
   concordances is constant, and reversal distributes over the connected sum.
-* `TauCeti.SmoothCircleEmbedding.concordant_connectedSum`: the connected sums of the ends of two
-  concordances in connected-sum position are concordant.
-* `TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left`,
-  `TauCeti.SmoothCircleEmbedding.concordant_connectedSum_right`: the same, varying one summand.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum`: the connected sums of the ends
+  of two concordances in connected-sum position are concordant.
+* {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_left`,
+  {forward}`TauCeti.SmoothCircleEmbedding.concordant_connectedSum_right`: the same, varying one
+  summand.
 
 ## References
 
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the concordance group, with the connected sum as its operation).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 8 (knot
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 8 (knot
   cobordism and the cobordism group of knots).
 -/
 
@@ -105,18 +115,19 @@ open SmoothCircleEmbedding
 /-! ### Concordances in connected-sum position -/
 
 variable (ι) in
-/-- A concordance `F` between knots in the unit sphere of `E` is in **connected-sum position** with
-respect to the great circle `ι` when it agrees with the product of the great circle
-`TauCeti.SmoothCircleEmbedding.greatCircle ι` and the identity of the time line near every point
-`(z, t)` with `Im z ≤ 0`, and carries every point `(z, t)` with `Im z > 0` over the open hemisphere
-`⟪x, ι i⟫ > 0`. All the knotting of the annulus then happens over that hemisphere. -/
+/-- A concordance {lean}`F` between knots in the unit sphere of {lean}`E` is in *connected-sum
+position* with respect to the great circle {lean}`ι` when it agrees with the product of the great
+circle {lean}`TauCeti.SmoothCircleEmbedding.greatCircle (n := n) ι` and the identity of the time
+line near every point $`(z, t)` with $`\operatorname{Im} z \le 0`, and carries every point $`(z, t)`
+with $`\operatorname{Im} z > 0` over the open hemisphere $`\langle x, \iota(i) \rangle > 0`. All the
+knotting of the annulus then happens over that hemisphere. -/
 structure IsConnectedSumPosition {K K' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
     (F : Concordance K K') : Prop where
   /-- Over the closed lower half of the circle the concordance is the standard strip. -/
   eventuallyEq_prodMap {p : Circle × ℝ} (hp : (p.1 : ℂ).im ≤ 0) :
     ⇑F =ᶠ[𝓝 p] Prod.map (greatCircle (n := n) ι) _root_.id
   /-- Over the open upper half of the circle the concordance lies over the open hemisphere
-  `⟪x, ι i⟫ > 0`. -/
+  $`\langle x, \iota(i) \rangle > 0`. -/
   inner_pos {p : Circle × ℝ} (hp : 0 < (p.1 : ℂ).im) : 0 < ⟪((F p).1 : E), ι Complex.I⟫
 
 variable {K K' K₁ K₁' K₂ K₂' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
@@ -128,14 +139,15 @@ theorem IsConnectedSumPosition.apply_eq (hF : F.IsConnectedSumPosition ι) {p : 
     (hp : (p.1 : ℂ).im ≤ 0) : F p = (greatCircle (n := n) ι p.1, p.2) :=
   (hF.eventuallyEq_prodMap hp).eq_of_nhds
 
-/-- The height `⟪x, ι i⟫` of a concordance in connected-sum position has the sign of `Im z`. -/
+/-- The height $`\langle x, \iota(i) \rangle` of a concordance in connected-sum position has the
+sign of $`\operatorname{Im} z`. -/
 theorem IsConnectedSumPosition.sign_inner (hF : F.IsConnectedSumPosition ι) (p : Circle × ℝ) :
     SignType.sign ⟪((F p).1 : E), ι Complex.I⟫ = SignType.sign (p.1 : ℂ).im := by
   rcases lt_or_ge 0 (p.1 : ℂ).im with hp | hp
   · rw [sign_pos hp, sign_pos (hF.inner_pos hp)]
   · simp [hF.apply_eq hp, ι.inner_map_map, Complex.inner]
 
-/-- A knot which is the time-`c` slice of a concordance in connected-sum position is in
+/-- A knot which is the time-{lean}`c` slice of a concordance in connected-sum position is in
 connected-sum position. -/
 private theorem IsConnectedSumPosition.of_apply_eq (hF : F.IsConnectedSumPosition ι)
     {L : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)} {c : ℝ} (hL : ∀ w, F (w, c) = (L w, c)) :
@@ -207,10 +219,10 @@ theorem IsConnectedSumPosition.trans {K'' : SmoothCircleEmbedding (𝓡 n) (sphe
     · simpa [trans_apply_of_le _ _ _ ht] using hF.inner_pos (p := (z, 3 * t)) hp
     · simpa [trans_apply_of_lt _ _ _ ht] using hG.inner_pos (p := (z, 3 * t - 2)) hp
 
-/-- A criterion for connected-sum position, through a continuous map `g` to the parameter circle
-and an open set `U` of parameters: the concordance `G` is the standard strip at every `q` with
-`g q ∈ U`, `g` maps the closed lower half of the circle into `U`, and elsewhere over the open upper
-half `G` lies over the open upper hemisphere. -/
+/-- A criterion for connected-sum position, through a continuous map {lean}`g` to the parameter
+circle and an open set {lean}`U` of parameters: the concordance {lean}`G` is the standard strip at
+every $`q` with $`g q \in U`, {lean}`g` maps the closed lower half of the circle into {lean}`U`, and
+elsewhere over the open upper half {lean}`G` lies over the open upper hemisphere. -/
 theorem isConnectedSumPosition_of_mem_imp_eq {G : Concordance K K'}
     {g : Circle × ℝ → Circle} (hg : Continuous g) {U : Set Circle} (hU : IsOpen U)
     (hstrip : ∀ q, g q ∈ U → G q = (greatCircle (n := n) ι q.1, q.2))
@@ -227,15 +239,16 @@ theorem isConnectedSumPosition_of_mem_imp_eq {G : Concordance K K'}
 
 /-! ### The turned-over second concordance -/
 
-/-- The half-turn of the unit sphere of `E` in the plane `ι ℂ`, which fixes the great circle
-`ι` up to the antipodal map and exchanges the two hemispheres `⟪x, ι i⟫ > 0` and `⟪x, ι i⟫ < 0`. -/
+/-- The half-turn of the unit sphere of {lean}`E` in the plane $`\iota \mathbb{C}`, which fixes the
+great circle {lean}`ι` up to the antipodal map and exchanges the two hemispheres
+$`\langle x, \iota(i) \rangle > 0` and $`\langle x, \iota(i) \rangle < 0`. -/
 private abbrev halfTurn (ι : ℂ →ₗᵢ[ℝ] E) :
     sphere (0 : E) 1 ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ sphere (0 : E) 1 :=
   (LinearMap.range ι.toLinearMap)ᗮ.reflection.unitSphereDiffeomorph (n := n) (k := n) ∞
 
 /-- The second summand of a connected sum of concordances: the concordance moved over the lower
-hemisphere by the half-turn in the plane `ι ℂ`, and reparametrized by the rotation `z ↦ -z` of the
-circle, so that its knotted half lies over the lower half of the circle. -/
+hemisphere by the half-turn in the plane $`\iota \mathbb{C}`, and reparametrized by the rotation
+$`z \mapsto -z` of the circle, so that its knotted half lies over the lower half of the circle. -/
 private def turnOver (ι : ℂ →ₗᵢ[ℝ] E) (F : Concordance K K') :
     Concordance (((K.transDiffeomorph (halfTurn ι))).compDiffeomorph (circleRotationHom (-1)))
       (((K'.transDiffeomorph (halfTurn ι))).compDiffeomorph (circleRotationHom (-1))) :=
@@ -257,7 +270,7 @@ private theorem IsConnectedSumPosition.eventuallyEq_turnOver (hF : F.IsConnected
   ext <;> simp [turnOver_apply, hq,
     Submodule.reflection_mem_subspace_orthogonal_precomplement_eq_neg]
 
-/-- The height of the turned-over concordance has the sign of `Im z`. -/
+/-- The height of the turned-over concordance has the sign of $`\operatorname{Im} z`. -/
 private theorem IsConnectedSumPosition.sign_inner_turnOver (hF : F.IsConnectedSumPosition ι)
     (p : Circle × ℝ) :
     SignType.sign ⟪((turnOver ι F p).1 : E), ι Complex.I⟫ = SignType.sign (p.1 : ℂ).im := by
@@ -279,7 +292,7 @@ variable {F₁ : Concordance K₁ K₁'} {F₂ : Concordance K₂ K₂'}
 
 /-- Near every point the track agrees with one of three smooth embeddings: the first concordance
 over the open upper half, the turned-over second concordance over the open lower half, and the
-standard strip near the seam `Im z = 0`. -/
+standard strip near the seam $`\operatorname{Im} z = 0`. -/
 private theorem exists_eventuallyEq_connectedSumTrack (hF₁ : F₁.IsConnectedSumPosition ι)
     (hF₂ : F₂.IsConnectedSumPosition ι) (p : Circle × ℝ) :
     ∃ G : SmoothEmbedding ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) ∞ (Circle × ℝ)
@@ -299,7 +312,7 @@ private theorem exists_eventuallyEq_connectedSumTrack (hF₁ : F₁.IsConnectedS
     filter_upwards [(isOpen_lt continuous_const him).mem_nhds hp] with q (hq : 0 < (q.1 : ℂ).im)
     simp [connectedSumTrack, hq.le]
 
-/-- The height of the track has the sign of `Im z`. -/
+/-- The height of the track has the sign of $`\operatorname{Im} z`. -/
 private theorem sign_inner_connectedSumTrack (hF₁ : F₁.IsConnectedSumPosition ι)
     (hF₂ : F₂.IsConnectedSumPosition ι) (p : Circle × ℝ) :
     SignType.sign ⟪((connectedSumTrack ι F₁ F₂ p).1 : E), ι Complex.I⟫ =
@@ -324,7 +337,7 @@ private theorem injective_connectedSumTrack (hF₁ : F₁.IsConnectedSumPosition
     simp only [connectedSumTrack, hp, hq, ↓reduceIte] at hpq
     exact F₁.toSmoothEmbedding.isEmbedding.injective hpq
 
-/-- The track is a collared track from `K₁ # K₂` to `K₁' # K₂'`. -/
+/-- The track is a collared track from $`K_1 \# K_2` to $`K_1' \# K_2'`. -/
 private theorem isCollaredTrack_connectedSumTrack (hF₁ : F₁.IsConnectedSumPosition ι)
     (hF₂ : F₂.IsConnectedSumPosition ι) :
     IsCollaredTrack (SmoothCircleEmbedding.connectedSum K₁ K₂ hF₁.initial hF₂.initial)
@@ -377,11 +390,12 @@ private theorem isSmoothEmbedding_connectedSumTrack (hF₁ : F₁.IsConnectedSum
   obtain ⟨G, hG⟩ := exists_eventuallyEq_connectedSumTrack hF₁ hF₂ p
   exact (G.isImmersion.isImmersionAt p).congr_of_eventuallyEq hG.symm
 
-/-- The **connected sum** `F₁ # F₂` of a concordance `F₁` from `K₁` to `K₁'` and a concordance
-`F₂` from `K₂` to `K₂'`, both in connected-sum position with respect to the great circle `ι`: a
-concordance from `K₁ # K₂` to `K₁' # K₂'`. It is `F₁` over the closed upper half of the circle,
-and over the open lower half it is `(z, t) ↦ (ρ × id) (F₂ (-z, t))`, the knotted half of `F₂`
-turned over the lower hemisphere by the half-turn `ρ` of `E` in the plane `ι ℂ`. -/
+/-- The *connected sum* $`F_1 \# F_2` of a concordance {lean}`F₁` from {lean}`K₁` to {lean}`K₁'` and
+a concordance {lean}`F₂` from {lean}`K₂` to {lean}`K₂'`, both in connected-sum position with respect
+to the great circle {lean}`ι`: a concordance from $`K_1 \# K_2` to $`K_1' \# K_2'`. It is {lean}`F₁`
+over the closed upper half of the circle, and over the open lower half it is
+$`(z, t) \mapsto (\rho \times id) (F_2 (-z, t))`, the knotted half of {lean}`F₂` turned over the
+lower hemisphere by the half-turn $`\rho` of {lean}`E` in the plane $`\iota \mathbb{C}`. -/
 def connectedSum (F₁ : Concordance K₁ K₁') (F₂ : Concordance K₂ K₂')
     (hF₁ : F₁.IsConnectedSumPosition ι) (hF₂ : F₂.IsConnectedSumPosition ι) :
     Concordance (SmoothCircleEmbedding.connectedSum K₁ K₂ hF₁.initial hF₂.initial)
@@ -401,8 +415,8 @@ theorem connectedSum_apply_of_im_nonneg {p : Circle × ℝ} (hp : 0 ≤ (p.1 : �
   simp [connectedSumTrack, hp]
 
 /-- Over the open lower half of the circle the connected sum of concordances is the second
-concordance, turned over by the half-turn `ρ` in the plane `ι ℂ`:
-`(F₁ # F₂) (z, t) = (ρ (F₂ (-z, t)).1, (F₂ (-z, t)).2)`. -/
+concordance, turned over by the half-turn $`\rho` in the plane $`\iota \mathbb{C}`:
+$`(F_1 \# F_2)(z, t) = (\rho((F_2(-z, t))_1), (F_2(-z, t))_2)`. -/
 theorem connectedSum_apply_of_im_neg {p : Circle × ℝ} (hp : (p.1 : ℂ).im < 0) :
     F₁.connectedSum F₂ hF₁ hF₂ p =
       Prod.map ((LinearMap.range ι.toLinearMap)ᗮ.reflection.unitSphereDiffeomorph (n := n) (k := n)
@@ -451,9 +465,9 @@ open SmoothEmbedding
 variable {K₁ K₁' K₂ K₂' : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
   {F₁ : Concordance K₁ K₁'} {F₂ : Concordance K₂ K₂'}
 
-/-- **The connected sum respects concordance in connected-sum position**: if `K₁` is concordant to
-`K₁'` and `K₂` to `K₂'` through concordances in connected-sum position with respect to `ι`, then
-`K₁ # K₂` is concordant to `K₁' # K₂'`. -/
+/-- *The connected sum respects concordance in connected-sum position*: if {lean}`K₁` is concordant
+to {lean}`K₁'` and {lean}`K₂` to {lean}`K₂'` through concordances in connected-sum position with
+respect to {lean}`ι`, then $`K_1 \# K_2` is concordant to $`K_1' \# K_2'`. -/
 theorem concordant_connectedSum (hF₁ : F₁.IsConnectedSumPosition ι)
     (hF₂ : F₂.IsConnectedSumPosition ι) :
     Concordant (connectedSum K₁ K₂ hF₁.initial hF₂.initial)

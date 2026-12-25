@@ -8,42 +8,46 @@ module
 public import TauCeti.KnotTheory.Grid.Chain.Basic
 public import TauCeti.KnotTheory.Grid.Differential.Square.Annulus
 import TauCeti.KnotTheory.Grid.StateCardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grid differentials on grids of size at most two
 
 This file records the small-grid computations for the grid differentials.
 
-For the fully blocked differential the whole differential vanishes. An oriented rectangle needs
-two distinct side columns, so grids of size at most one have no rectangles at all. On a `2 × 2`
-grid, an oriented rectangle covers a single square, and the four markings of the diagram occupy
-all four squares — two `O` markings and two `X` markings on the two diagonals — so every oriented
-rectangle contains a marking and no rectangle is fully blocked. In either case every fully
-blocked count vanishes, hence so does the whole differential.
+For the fully blocked differential the whole differential vanishes. An oriented rectangle needs two
+distinct side columns, so grids of size at most one have no rectangles at all. On a $`2 \times 2`
+grid, an oriented rectangle covers a single square, and the four markings of the diagram occupy all
+four squares — two $`O` markings and two $`X` markings on the two diagonals — so every oriented
+rectangle contains a marking and no rectangle is fully blocked. In either case every fully blocked
+count vanishes, hence so does the whole differential.
 
-The cases `n = 0` and `n = 1` already follow from the column-swap support bound. The new content
+The cases $`n = 0` and $`n = 1` already follow from the column-swap support bound. The new content
 here is the size-two computation, which is the first sanity check for the marking-avoidance
-condition defining the fully blocked grid complex: on the `2 × 2` unknot grid every square is
+condition defining the fully blocked grid complex: on the $`2 \times 2` unknot grid every square is
 marked, so the fully blocked theory sees no rectangles at all.
 
-The unblocked differential `∂⁻` need not vanish, but it does square to zero, and on these grids
-the annular case of `Differential/Square/Annulus.lean` settles that on its own. At most two grid
-states are available, which leaves no room for the disjoint and overlapping juxtaposition cases:
-if the source and the target of a two-step term are distinct they exhaust the grid states, so
-every intermediate state is one of them and its term carries a diagonal matrix coefficient, while
-if the source and the target coincide the term is annular.
+The unblocked differential $`\partial^-` need not vanish, but it does square to zero, and on these
+grids the annular case of {module}`TauCeti.KnotTheory.Grid.Differential.Square.Annulus` settles that
+on its own. At most two grid states are available, which leaves no room for the disjoint and
+overlapping juxtaposition cases: if the source and the target of a two-step term are distinct they
+exhaust the grid states, so every intermediate state is one of them and its term carries a diagonal
+matrix coefficient, while if the source and the target coincide the term is annular.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedRectangles_eq_empty_of_le_two`: no rectangle is fully
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangles_eq_empty_of_le_two`: no rectangle is fully
   blocked in grid size at most two.
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount_eq_zero_of_le_two`: every fully blocked
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_eq_zero_of_le_two`: every fully blocked
   rectangle coefficient vanishes in grid size at most two.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_eq_zero_of_le_two`: the fully blocked
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_eq_zero_of_le_two`: the fully blocked
   differential is the zero linear map in grid size at most two.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_eq_zero_of_two`: the explicit `2 × 2` form.
-* `TauCeti.GridDiagram.unblockedDifferential_comp_self_eq_zero_of_le_two`: in grid size at most
-  two the unblocked differential squares to zero.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_eq_zero_of_two`: the explicit $`2 \times 2`
+  form.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_comp_self_eq_zero_of_le_two`: in grid size at
+  most two the unblocked differential squares to zero.
 
 ## References
 
@@ -95,7 +99,7 @@ theorem fullyBlockedRectangleCount_eq_zero_of_le_two (hn : n ≤ 2) (x y : GridS
   rw [fullyBlockedRectangleCount_def, G.fullyBlockedRectangles_eq_empty_of_le_two hn]
   simp
 
-/-- Every fully blocked rectangle coefficient vanishes on every `2 × 2` grid. -/
+/-- Every fully blocked rectangle coefficient vanishes on every $`2 \times 2` grid. -/
 @[simp]
 theorem fullyBlockedRectangleCount_eq_zero_of_two (G : GridDiagram 2) (x y : GridState 2) :
     G.fullyBlockedRectangleCount x y = 0 :=
@@ -107,7 +111,7 @@ theorem fullyBlockedDifferentialOnGenerator_eq_zero_of_le_two (hn : n ≤ 2) (x 
   ext y
   simp [fullyBlockedRectangleCount_eq_zero_of_le_two G hn x y]
 
-/-- The fully blocked differential of one generator vanishes on every `2 × 2` grid. -/
+/-- The fully blocked differential of one generator vanishes on every $`2 \times 2` grid. -/
 @[simp]
 theorem fullyBlockedDifferentialOnGenerator_eq_zero_of_two (G : GridDiagram 2) (x : GridState 2) :
     G.fullyBlockedDifferentialOnGenerator x = 0 :=
@@ -119,8 +123,8 @@ theorem fullyBlockedDifferential_eq_zero_of_le_two (hn : n ≤ 2) :
   refine Finsupp.lhom_ext' fun x => LinearMap.ext_ring ?_
   simp [fullyBlockedDifferentialOnGenerator_eq_zero_of_le_two G hn x]
 
-/-- The fully blocked differential is zero on every `2 × 2` grid. This is the first sanity
-check for the marking-avoidance condition: every square of a `2 × 2` grid is marked. -/
+/-- The fully blocked differential is zero on every $`2 \times 2` grid. This is the first sanity
+check for the marking-avoidance condition: every square of a $`2 \times 2` grid is marked. -/
 @[simp]
 theorem fullyBlockedDifferential_eq_zero_of_two (G : GridDiagram 2) :
     G.fullyBlockedDifferential =
@@ -133,14 +137,14 @@ variable (R : Type*) [CommSemiring R]
 
 /-- On a grid of size at most two the unblocked differential squares to zero.
 
-At most two grid states are available. If the source and the target of a two-step term are
-distinct they exhaust those states, so every intermediate state coincides with the source or with
-the target and its term is killed by the vanishing of the diagonal matrix coefficient. If instead
-the source and the target coincide, the term returns to its source and the annular argument
-applies. Unlike the general square-zero theorem
-`GridDiagram.unblockedDifferential_comp_self_eq_zero`, which pairs juxtaposed rectangles and so
-needs characteristic two, this small-grid instance holds over every commutative coefficient
-semiring. -/
+At most two grid states are available. If the source and the target of a two-step term are distinct
+they exhaust those states, so every intermediate state coincides with the source or with the target
+and its term is killed by the vanishing of the diagonal matrix coefficient. If instead the source
+and the target coincide, the term returns to its source and the annular argument applies. Unlike the
+general square-zero theorem
+{name (scope := "TauCeti.KnotTheory.Grid.Differential.Square.Zero")}`TauCeti.GridDiagram.unblockedDifferential_comp_self_eq_zero`,
+which pairs juxtaposed rectangles and so needs characteristic two, this small-grid instance holds
+over every commutative coefficient semiring. -/
 theorem unblockedDifferential_comp_self_eq_zero_of_le_two (hn : n ≤ 2) :
     G.unblockedDifferential R ∘ₗ G.unblockedDifferential R =
       (0 : GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n) := by

@@ -10,6 +10,9 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Pairing
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Weight
 import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of terminal-overlap self-pairs
@@ -21,16 +24,17 @@ has a mixed common side: the rectangle's terminal side is the pentagon's initial
 Consequently the sources and partners are disjoint families, not two terms on opposite
 sides of the chain-map equation.
 
-This file collects these sources and their recuts into `GridDiagram.terminalSelfPairs`.
-The recut is injective, both terms are counted, and their weights agree. Their total
-contribution therefore vanishes in characteristic two. The final theorem removes this
-whole family from the rectangle--pentagon coefficient sum. Other overlap orientations
-and the pairing with the pentagon--rectangle sum are not addressed here.
+This file collects these sources and their recuts into
+{forward (full := TauCeti.GridDiagram.terminalSelfPairs)}`GridDiagram.terminalSelfPairs`. The recut
+is injective, both terms are counted, and their weights agree. Their total contribution therefore
+vanishes in characteristic two. The final theorem removes this whole family from the
+rectangle--pentagon coefficient sum. Other overlap orientations and the pairing with the
+pentagon--rectangle sum are not addressed here.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1.
 -/
 
 public section

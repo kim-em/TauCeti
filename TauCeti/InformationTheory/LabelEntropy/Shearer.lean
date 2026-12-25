@@ -10,43 +10,47 @@ public import TauCeti.Order.Lattice.Submodular
 import Mathlib.Probability.UniformOn
 import TauCeti.InformationTheory.PartitionEntropy.Finite
 import TauCeti.MeasureTheory.MeasurableSpace.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shearer's lemma
 
-Let `X i : Ω → L i`, for `i` in a finite type `ι`, be a family of labels into finite types with
-measurable fibres, and let `F j`, for `j ∈ s`, be finite sets of indices such that every index lies
-in at least `k` of them. Shearer's lemma says that, under a probability measure, `k` times the
-entropy of the whole family is at most the sum of the entropies of the subfamilies indexed by the
-`F j`:
+Let $`X i : \Omega \to L i`, for $`i` in a finite type $`\iota`, be a family of labels into finite
+types with measurable fibres, and let $`F(j)`, for $`j \in s`, be finite sets of indices such that
+every index lies in at least $`k` of them. Shearer's lemma says that, under a probability measure,
+$`k` times the entropy of the whole family is at most the sum of the entropies of the subfamilies
+indexed by the $`F(j)`:
 
-`k H(X) ≤ ∑ j ∈ s, H(X_(F j))`.
+$`k H(X) \le \sum_{j \in s} H(X_{F(j)})`.
 
-The cases `F j = ι \ {j}` and `F j = {j}` are Han's inequality and the subadditivity of entropy.
-In counting form: for `k ≥ 1`, a finite set `T` of families `(i : ι) → A i` has
-`#T ^ k ≤ ∏ j ∈ s, #T_j`, where `T_j` is the set of restrictions of the members of `T` to `F j`.
+The cases $`F(j) = \iota \setminus \{j\}` and $`F(j) = \{j\}` are Han's inequality and the
+subadditivity of entropy. In counting form: for $`k \ge 1`, a finite set $`T` of families
+$`(i : \iota) \to A i` has $`\#T^k \le \prod_{j \in s} \#T_j`, where $`T_j` is the set of
+restrictions of the members of $`T` to $`F(j)`.
 
 The entropy of the joint labels of finite subfamilies is a monotone submodular set function that
-vanishes on the empty family (`TauCeti.isSubmodular_labelEntropy_restrict`), so the entropy form is
-Shearer's inequality for such set functions,
-`TauCeti.IsSubmodular.nsmul_le_sum_of_le_card_filter_mem`.
-The counting form applies it to the coordinates of the uniform law on `T`: the whole family then
-has entropy `log #T`, and the restriction to `F j` takes at most `#T_j` values.
+vanishes on the empty family ({forward}`TauCeti.isSubmodular_labelEntropy_restrict`), so the entropy
+form is Shearer's inequality for such set functions,
+{name}`TauCeti.IsSubmodular.nsmul_le_sum_of_le_card_filter_mem`. The counting form applies it to the
+coordinates of the uniform law on $`T`: the whole family then has entropy $`\log \#T`, and the
+restriction to $`F(j)` takes at most $`\#T_j` values.
 
 ## Main results
 
-* `TauCeti.isSubmodular_labelEntropy_restrict`: `S ↦ H(X_S)` is submodular under a finite
-  measure.
-* `TauCeti.mul_labelEntropy_le_sum_labelEntropy_restrict`: Shearer's lemma, entropy form.
-* `Finset.card_pow_le_prod_card_image_restrict`: Shearer's lemma, counting form.
+* {forward}`TauCeti.isSubmodular_labelEntropy_restrict`: $`S \mapsto H(X_S)` is submodular under a
+  finite measure.
+* {forward}`TauCeti.mul_labelEntropy_le_sum_labelEntropy_restrict`: Shearer's lemma, entropy form.
+* {forward}`Finset.card_pow_le_prod_card_image_restrict`: Shearer's lemma, counting form.
 
 ## References
 
 * F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer, *Some intersection theorems for
   ordered sets and graphs*, J. Combin. Theory Ser. A 43 (1986), 23–37.
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2025, Theorem 1.8 (online draft).
-* D. Galvin, *Three tutorial lectures on entropy and counting*, arXiv:1406.7872, Lemmas 2.8
+* D. Galvin, _Three tutorial lectures on entropy and counting_, arXiv:1406.7872, Lemmas 2.8
   and 2.9.
 -/
 
@@ -59,7 +63,7 @@ namespace TauCeti
 
 variable {Ω ι J : Type*} {L : ι → Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
-/-- Under a finite measure, the entropy `S ↦ H(X_S)` of the joint labels of the finite
+/-- Under a finite measure, the entropy $`S \mapsto H(X_S)` of the joint labels of the finite
 subfamilies of a family of labels with measurable fibres is submodular. -/
 theorem isSubmodular_labelEntropy_restrict [DecidableEq ι] [∀ i, Fintype (L i)]
     [IsFiniteMeasure μ] (X : (i : ι) → Ω → L i) (hX : ∀ i a, MeasurableSet (X i ⁻¹' {a})) :
@@ -68,10 +72,10 @@ theorem isSubmodular_labelEntropy_restrict [DecidableEq ι] [∀ i, Fintype (L i
     (MeasureTheory.measurableSet_preimage_restrict_singleton X hX _)
     (MeasureTheory.measurableSet_preimage_restrict_singleton X hX _)
 
-/-- **Shearer's lemma.** Let `X` be a family of labels into finite types with measurable fibres,
+/-- *Shearer's lemma.* Let {lean}`X` be a family of labels into finite types with measurable fibres,
 indexed by a finite type, under a probability (or zero) measure. If every index lies in at least
-`k` of the finite sets `F j`, `j ∈ s`, then `k` times the entropy of the whole family is at most
-the sum of the entropies of the subfamilies indexed by the `F j`. -/
+{lean}`k` of the finite sets $`F(j)`, $`j \in s`, then {lean}`k` times the entropy of the whole
+family is at most the sum of the entropies of the subfamilies indexed by the $`F(j)`. -/
 theorem mul_labelEntropy_le_sum_labelEntropy_restrict [Fintype ι] [DecidableEq ι]
     [∀ i, Fintype (L i)] [IsZeroOrProbabilityMeasure μ] (X : (i : ι) → Ω → L i)
     (hX : ∀ i a, MeasurableSet (X i ⁻¹' {a})) (s : Finset J) (F : J → Finset ι) {k : ℕ}
@@ -88,8 +92,8 @@ section Counting
 
 variable {A : ι → Type*} [∀ i, DecidableEq (A i)] {T : Finset ((i : ι) → A i)}
 
-/-- The `i`-th coordinate of a member of a finite set `T` of families, as a label with values in
-the finite set of `i`-th coordinates of members of `T`. -/
+/-- The {lean}`i`-th coordinate of a member of a finite set {lean}`T` of families, as a label with
+values in the finite set of {lean}`i`-th coordinates of members of {lean}`T`. -/
 private def coordLabel (T : Finset ((i : ι) → A i)) (i : ι) (t : T) : T.image (· i) :=
   ⟨t.val i, Finset.mem_image_of_mem _ t.property⟩
 
@@ -98,8 +102,9 @@ private theorem coordLabel_val (i : ι) (t : T) : (coordLabel T i t).val = t.val
 
 variable [DecidableEq ι] [MeasurableSpace T] [DiscreteMeasurableSpace T]
 
-/-- Under the uniform law on a finite set `T` of families, the family of coordinate
-labels, with values in the finite sets of coordinates of members of `T`, has entropy `log #T`. -/
+/-- Under the uniform law on a finite set {lean}`T` of families, the family of coordinate labels,
+with values in the finite sets of coordinates of members of {lean}`T`, has entropy {lean}`log #T`.
+-/
 private theorem labelEntropy_uniformOn_coord [Fintype ι] :
     labelEntropy (uniformOn (Set.univ : Set T)) (fun t i ↦ coordLabel T i t) = log #T := by
   -- The family of coordinates is injective on `T`.
@@ -109,9 +114,9 @@ private theorem labelEntropy_uniformOn_coord [Fintype ι] :
   simpa [toReal_countablePartitionEntropy, log_natCast_nonneg] using
     congrArg ENNReal.toReal (countablePartitionEntropy_uniformOn_of_injOn (s := .univ) hX.injOn)
 
-/-- Under a probability measure on a finite set `T` of families, the joint coordinate label on
-`S` takes its values among the restrictions of the members of `T` to `S`, so its entropy is at
-most `log #T_S`. -/
+/-- Under a probability measure on a finite set {lean}`T` of families, the joint coordinate label on
+{lean}`S` takes its values among the restrictions of the members of {lean}`T` to {lean}`S`, so its
+entropy is at most $`\log \#T_S`. -/
 private theorem labelEntropy_restrict_coord_le (μ : Measure T) [IsProbabilityMeasure μ]
     (S : Finset ι) :
     labelEntropy μ (fun t ↦ S.restrict fun i ↦ coordLabel T i t) ≤
@@ -135,10 +140,10 @@ end TauCeti
 
 open TauCeti
 
-/-- **Shearer's lemma, counting form.** Let `F j`, `j ∈ s`, be finite sets of indices such that
-every index lies in at least `k ≥ 1` of them. A finite set `T` of families `(i : ι) → A i` has
-at most `∏ j ∈ s, #T_j` elements to the power `k`, where `T_j` is the set of restrictions of the
-members of `T` to `F j`. -/
+/-- *Shearer's lemma, counting form.* Let $`F(j)`, $`j \in s`, be finite sets of indices such that
+every index lies in at least $`k \ge 1` of them. A finite set {lean}`T` of families
+{lean}`(i : ι) → A i` has at most $`\prod_{j \in s} \#T_j` elements to the power {lean}`k`, where
+$`T_j` is the set of restrictions of the members of {lean}`T` to $`F(j)`. -/
 theorem Finset.card_pow_le_prod_card_image_restrict [DecidableEq ι] {A : ι → Type*}
     [∀ i, DecidableEq (A i)] (T : Finset ((i : ι) → A i)) (s : Finset J) (F : J → Finset ι)
     {k : ℕ} (hk₀ : k ≠ 0) (hk : ∀ i, k ≤ #{j ∈ s | i ∈ F j}) :

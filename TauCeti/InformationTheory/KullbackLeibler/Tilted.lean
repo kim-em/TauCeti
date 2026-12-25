@@ -9,52 +9,60 @@ public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.MeasureTheory.Measure.LogLikelihoodRatio
 
 import TauCeti.InformationTheory.KullbackLeibler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy against an exponentially tilted reference
 
-Let `ν` be a probability measure and `f ≥ 0` a measurable potential. The tilted measure
-`ν.tilted (-f)` is the Gibbs probability measure `Z⁻¹ e^{-f} ν`, where `Z = ∫ e^{-f} dν` lies in
-`(0, 1]`. Changing the reference measure of a relative entropy from `ν` to this Gibbs measure
-trades the potential energy `∫ f dμ` against the free energy `-log Z`:
-`klDiv μ (ν.tilted (-f)) - log Z = ∫ f dμ + klDiv μ ν` for every probability measure `μ`.
+Let $`\nu` be a probability measure and $`f \ge 0` a measurable potential. The tilted measure
+$`\operatorname{tilted}(\nu, -f)` is the Gibbs probability measure $`Z^{-1} e^{-f} \nu`, where
+$`Z = \int e^{-f} \, d\nu` lies in $`(0, 1]`. Changing the reference measure of a relative entropy
+from $`\nu` to this Gibbs measure trades the potential energy $`\int f \, d\mu` against the free
+energy $`-\log Z`:
+$`\operatorname{klDiv}(\mu, \operatorname{tilted}(\nu, -f)) - \log Z = \int f \, d\mu + \operatorname{klDiv}(\mu, \nu)`
+for every probability measure $`\mu`.
 
-Mathlib's `MeasureTheory.integral_llr_tilted_right` gives the real-valued form of this identity,
-under the hypotheses that `f` is `μ`-integrable and both log-likelihood ratios are integrable.
-The statement `TauCeti.klDiv_tilted_neg_add_ofReal_neg_log` is the one in `ℝ≥0∞`, for `f ≥ 0`
-and with no integrability hypothesis: each side is infinite exactly when the other is. Its two
-genuinely new cases are a measure `μ` that is not absolutely continuous with respect to `ν`, and a
-potential that is not `μ`-integrable, where the relative entropy against the Gibbs measure has to
-be shown infinite. The latter rests on `TauCeti.integrable_llr_of_ae_le`: the negative part of a
-log-likelihood ratio between finite measures is always integrable, so an integrable upper bound
-makes the ratio integrable.
+Mathlib's {name}`MeasureTheory.integral_llr_tilted_right` gives the real-valued form of this
+identity, under the hypotheses that $`f` is $`\mu`-integrable and both log-likelihood ratios are
+integrable. The statement {forward}`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log` is the one in
+$`\mathbb{R}\ge0\infty`, for $`f \ge 0` and with no integrability hypothesis: each side is infinite
+exactly when the other is. Its two genuinely new cases are a measure $`\mu` that is not absolutely
+continuous with respect to $`\nu`, and a potential that is not $`\mu`-integrable, where the relative
+entropy against the Gibbs measure has to be shown infinite. The latter rests on
+{name}`TauCeti.integrable_llr_of_ae_le`: the negative part of a log-likelihood ratio between finite
+measures is always integrable, so an integrable upper bound makes the ratio integrable.
 
-This is the change-of-reference step behind entropic optimal transport, where `f` is the cost
-divided by the temperature and `ν` is the product of the two marginals.
+This is the change-of-reference step behind entropic optimal transport, where $`f` is the cost
+divided by the temperature and $`\nu` is the product of the two marginals.
 
-The file also restates Mathlib's `MeasureTheory.integral_llr_tilted_right` and
-`MeasureTheory.log_rnDeriv_tilted_left_self` as facts about `klDiv`, for a real-valued potential
-of any sign tilting `ν` to `ν.tilted f`: the Gibbs variational identity in `ℝ`, under
-integrability hypotheses and finite relative entropy `klDiv μ ν`, and the finiteness of the
-relative entropies to and from the tilted measure. These are the facts behind the PAC-Bayesian
-Gibbs posterior, the prior tilted by minus the scaled empirical risk.
+The file also restates Mathlib's {name}`MeasureTheory.integral_llr_tilted_right` and
+{name}`MeasureTheory.log_rnDeriv_tilted_left_self` as facts about {name}`InformationTheory.klDiv`,
+for a real-valued potential of any sign tilting $`\nu` to $`\operatorname{tilted}(\nu, f)`: the
+Gibbs variational identity in $`\mathbb{R}`, under integrability hypotheses and finite relative
+entropy $`\operatorname{klDiv}(\mu, \nu)`, and the finiteness of the relative entropies to and from
+the tilted measure. These are the facts behind the PAC-Bayesian Gibbs posterior, the prior tilted by
+minus the scaled empirical risk.
 
 ## Main statements
 
-* `TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`: the change-of-reference identity
-  `klDiv μ (ν.tilted (-f)) + ENNReal.ofReal (-log Z) = ∫⁻ x, ENNReal.ofReal (f x) ∂μ + klDiv μ ν`.
-* `TauCeti.toReal_klDiv_tilted_right`: the real form
-  `(klDiv μ (ν.tilted f)).toReal = (klDiv μ ν).toReal - ∫ f dμ + log ∫ e^f dν`, for a potential
-  of any sign that is `μ`-integrable and has `e^f` `ν`-integrable, when `klDiv μ ν ≠ ∞`; then
-  `klDiv μ (ν.tilted f)` is finite too (`TauCeti.klDiv_tilted_right_ne_top`). It writes the free
-  energy `klDiv μ ν - ∫ f dμ` as `-log Z` plus a relative entropy to the tilted measure, which
-  therefore minimises it.
-* `TauCeti.klDiv_tilted_left_ne_top`: the tilted measure has finite relative entropy to `ν` when
-  the potential is integrable against it.
+* {forward}`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`: the change-of-reference identity
+  {forward_lean (ns := InformationTheory)}`klDiv μ (ν.tilted (-f)) + ENNReal.ofReal (-Real.log Z) = ∫⁻ x, ENNReal.ofReal (f x) ∂μ + klDiv μ ν`.
+* {forward}`TauCeti.toReal_klDiv_tilted_right`: the real form
+  $`\operatorname{toReal}(\operatorname{klDiv}(\mu, \operatorname{tilted}(\nu, f))) = \operatorname{toReal}(\operatorname{klDiv}(\mu, \nu)) - \int f \, d\mu + \log \int e^f \, d\nu`,
+  for a potential of any sign that is $`\mu`-integrable and has $`e^f` $`\nu`-integrable, when
+  $`\operatorname{klDiv}(\mu, \nu) \ne \infty`; then
+  $`\operatorname{klDiv}(\mu, \operatorname{tilted}(\nu, f))` is finite too
+  ({forward}`TauCeti.klDiv_tilted_right_ne_top`). It writes the free energy
+  $`\operatorname{klDiv}(\mu, \nu) - \int f \, d\mu` as $`-\log Z` plus a relative entropy to the
+  tilted measure, which therefore minimises it.
+* {forward}`TauCeti.klDiv_tilted_left_ne_top`: the tilted measure has finite relative entropy to
+  $`\nu` when the potential is integrable against it.
 
 ## References
 
-* M. Nutz, *Introduction to Entropic Optimal Transport*, lecture notes, Columbia University, 2021,
+* M. Nutz, _Introduction to Entropic Optimal Transport_, lecture notes, Columbia University, 2021,
   for the Gibbs reformulation of entropically regularised transport.
 -/
 
@@ -67,11 +75,12 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α} {f : α → ℝ}
 
-/-- **Change of reference to a Gibbs measure.** For probability measures `μ` and `ν` and a
-nonnegative potential `f`, the relative entropy of `μ` against the Gibbs measure
-`ν.tilted (-f) = Z⁻¹ e^{-f} ν`, with `Z = ∫ e^{-f} dν`, satisfies
-`klDiv μ (ν.tilted (-f)) - log Z = ∫ f dμ + klDiv μ ν`. Since `0 < Z ≤ 1`, every term is
-nonnegative, and the identity holds in `ℝ≥0∞` with no integrability hypothesis. -/
+/-- *Change of reference to a Gibbs measure.* For probability measures {lean}`μ` and {lean}`ν` and a
+nonnegative potential {lean}`f`, the relative entropy of {lean}`μ` against the Gibbs measure
+$`\operatorname{tilted}(\nu, -f) = Z^{-1} e^{-f} \nu`, with $`Z = \int e^{-f} \, d\nu`, satisfies
+$`\operatorname{klDiv}(\mu, \operatorname{tilted}(\nu, -f)) - \log Z = \int f \, d\mu + \operatorname{klDiv}(\mu, \nu)`.
+Since $`0 < Z \le 1`, every term is nonnegative, and the identity holds in $`\mathbb{R}\ge0\infty`
+with no integrability hypothesis. -/
 theorem klDiv_tilted_neg_add_ofReal_neg_log [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hf : AEMeasurable f ν) (hf0 : 0 ≤ᵐ[ν] f) :
     klDiv μ (ν.tilted fun x ↦ -f x) + ENNReal.ofReal (-log (∫ x, exp (-f x) ∂ν)) =
@@ -131,8 +140,8 @@ theorem klDiv_tilted_neg_add_ofReal_neg_log [IsProbabilityMeasure μ] [IsProbabi
   congr 1
   ring
 
-/-- Tilting the reference measure `ν` by a potential `f` that is `μ`-integrable, with `exp ∘ f`
-`ν`-integrable, keeps the relative entropy of `μ` finite. -/
+/-- Tilting the reference measure {lean}`ν` by a potential {lean}`f` that is {lean}`μ`-integrable,
+with $`\exp \circ f` {lean}`ν`-integrable, keeps the relative entropy of {lean}`μ` finite. -/
 theorem klDiv_tilted_right_ne_top [IsFiniteMeasure μ] [SigmaFinite ν] (hfμ : Integrable f μ)
     (hfν : Integrable (fun x ↦ exp (f x)) ν) (hμν : klDiv μ ν ≠ ∞) :
     klDiv μ (ν.tilted f) ≠ ∞ := by
@@ -140,10 +149,11 @@ theorem klDiv_tilted_right_ne_top [IsFiniteMeasure μ] [SigmaFinite ν] (hfμ : 
   exact klDiv_ne_top (hac.trans (absolutelyContinuous_tilted hfν))
     (integrable_llr_tilted_right hac hfμ hint hfν)
 
-/-- **The Gibbs variational identity.** For probability measures `μ` and `ν` with
-`klDiv μ ν ≠ ∞` and a potential `f` that is `μ`-integrable, with `exp ∘ f` `ν`-integrable, the
-relative entropy of `μ` against the tilted measure `ν.tilted f = Z⁻¹ e^f ν`, with
-`Z = ∫ e^f dν`, is `klDiv μ ν - ∫ f dμ + log Z`. -/
+/-- *The Gibbs variational identity.* For probability measures {lean}`μ` and {lean}`ν` with
+{lean}`klDiv μ ν ≠ ∞` and a potential {lean}`f` that is {lean}`μ`-integrable, with $`\exp \circ f`
+{lean}`ν`-integrable, the relative entropy of {lean}`μ` against the tilted measure
+$`\operatorname{tilted}(\nu, f) = Z^{-1} e^f \nu`, with $`Z = \int e^f \, d\nu`, is
+$`\operatorname{klDiv}(\mu, \nu) - \int f \, d\mu + \log Z`. -/
 theorem toReal_klDiv_tilted_right [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hfμ : Integrable f μ) (hfν : Integrable (fun x ↦ exp (f x)) ν) (hμν : klDiv μ ν ≠ ∞) :
     (klDiv μ (ν.tilted f)).toReal =
@@ -155,8 +165,8 @@ theorem toReal_klDiv_tilted_right [IsProbabilityMeasure μ] [IsProbabilityMeasur
     integral_llr_tilted_right hac hfμ hfν hint]
   simp
 
-/-- The tilted measure `ν.tilted f` has finite relative entropy to `ν` as soon as the potential `f`
-is integrable against it. -/
+/-- The tilted measure {lean}`ν.tilted f` has finite relative entropy to {lean}`ν` as soon as the
+potential {lean}`f` is integrable against it. -/
 theorem klDiv_tilted_left_ne_top [SigmaFinite ν] (hf : Integrable f (ν.tilted f)) :
     klDiv (ν.tilted f) ν ≠ ∞ := by
   by_cases hfν : Integrable (fun x ↦ exp (f x)) ν

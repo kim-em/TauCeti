@@ -8,54 +8,61 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PlaneRotation
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Inner
 public import TauCeti.KnotTheory.ConnectedSum.BoostConcordance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the connected sum of knots up to concordance
 
-The connected sum `TauCeti.SmoothCircleEmbedding.connectedSum` of two knots `K₁`, `K₂` in the unit
-sphere of `E`, in connected-sum position for a great circle `ι`, keeps `K₁` over the upper half of
-the circle and puts `K₂`, turned over by the half-turn of the plane `ι ℂ`, over the lower half. The
-result is not in connected-sum position again, so `(K₁ # K₂) # K₃` only makes sense after `K₁ # K₂`
-is replaced by a concordant knot in connected-sum position. This file proves that such
-replacements can be chosen so that the two bracketings agree up to concordance
-(`TauCeti.SmoothCircleEmbedding.exists_concordant_connectedSum_assoc`): there are knots `P` and
-`Q` in connected-sum position, concordant to `K₁ # K₂` and to `K₂ # K₃`, with `P # K₃` concordant
-to `K₁ # Q`. Together with the independence of the connected sum from the representatives in
-connected-sum position, this is the associativity of the knot concordance group.
+The connected sum {name}`TauCeti.SmoothCircleEmbedding.connectedSum` of two knots $`K_1`, $`K_2` in
+the unit sphere of $`E`, in connected-sum position for a great circle $`\iota`, keeps $`K_1` over
+the upper half of the circle and puts $`K_2`, turned over by the half-turn of the plane
+$`\iota \mathbb{C}`, over the lower half. The result is not in connected-sum position again, so
+$`(K_1 \# K_2) \# K_3` only makes sense after $`K_1 \# K_2` is replaced by a concordant knot in
+connected-sum position. This file proves that such replacements can be chosen so that the two
+bracketings agree up to concordance
+({forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_connectedSum_assoc`): there are knots
+$`P` and $`Q` in connected-sum position, concordant to $`K_1 \# K_2` and to $`K_2 \# K_3`, with
+$`P \# K_3` concordant to $`K_1 \# Q`. Together with the independence of the connected sum from the
+representatives in connected-sum position, this is the associativity of the knot concordance group.
 
 The proof slides knotted arcs along the great circle.
 
-* **Small caps.** Boosting a knot in connected-sum position toward `ι i`
-  (`TauCeti.SmoothCircleEmbedding.boost`) concentrates its knotting: for large rapidity the boosted
-  knot is the great circle outside the arc `Im z > r` around `i`, and carries that arc into the cap
-  `⟪x, ι i⟫ > r` around `ι i`, for any `r < 1`. The boost concordance is in connected-sum position,
-  so this changes connected sums only up to concordance.
-* **Sliding.** The rotation of `E` by `c ∈ S¹` in the plane `ι ℂ`
-  (`LinearIsometry.planeRotation`), with the parameter rotated back by `c⁻¹`, slides such a knot
-  along the great circle, moving its arc and its cap to the arc and the cap around `c i`.
-* **Cap sums.** Knots `K_j` slid by `c_j` whose caps are pairwise disjoint, which happens when
-  `⟪c_j, c_k⟫ < 2 r² - 1`, superpose to a single knot `ι + ∑_j (c_j • K_j - ι)`: near each of the
-  arcs it is the slid knot `c_j • K_j`, and elsewhere it is the great circle. Moving the points
-  `c_j` along paths that keep the caps disjoint is a smooth isotopy of cap sums.
+* *Small caps.* Boosting a knot in connected-sum position toward $`\iota i`
+  ({name}`TauCeti.SmoothCircleEmbedding.boost`) concentrates its knotting: for large rapidity the
+  boosted knot is the great circle outside the arc $`\operatorname{Im} z > r` around $`i`, and
+  carries that arc into the cap $`\langle x, \iota(i) \rangle > r` around $`\iota i`, for any
+  $`r < 1`. The boost concordance is in connected-sum position, so this changes connected sums only
+  up to concordance.
+* *Sliding.* The rotation of $`E` by $`c \in S^1` in the plane $`\iota \mathbb{C}`
+  ({name}`LinearIsometry.planeRotation`), with the parameter rotated back by $`c^{-1}`, slides such
+  a knot along the great circle, moving its arc and its cap to the arc and the cap around $`c i`.
+* *Cap sums.* Knots $`K_j` slid by $`c_j` whose caps are pairwise disjoint, which happens when
+  $`\langle c_j, c_k \rangle < 2 r^2 - 1`, superpose to a single knot
+  $`\iota + \sum_j (c_j \cdot K_j - \iota)`: near each of the arcs it is the slid knot
+  $`c_j \cdot K_j`, and elsewhere it is the great circle. Moving the points $`c_j` along paths that
+  keep the caps disjoint is a smooth isotopy of cap sums.
 
-The connected sum of two small-cap knots is their cap sum at `1` and `-1`. Sliding the second cap
-from `-1` to `ω = exp (7πi/4)` puts it into the upper hemisphere next to the first, which gives the
-knot `P` in connected-sum position; likewise `Q`. Then `P # K₃` is the cap sum of `K₁`, `K₂`, `K₃`
-at `1`, `ω`, `-1`, and `K₁ # Q` is their cap sum at `1`, `-1`, `-ω`. The three caps come in the
-same cyclic order, so sliding the second cap from `-1` to `ω` and the third from `-ω` to `-1`,
-which keeps the caps disjoint throughout, is a smooth isotopy from one to the other.
+The connected sum of two small-cap knots is their cap sum at $`1` and $`-1`. Sliding the second cap
+from $`-1` to $`\omega = \exp(7\pi i/4)` puts it into the upper hemisphere next to the first, which
+gives the knot $`P` in connected-sum position; likewise $`Q`. Then $`P \# K_3` is the cap sum of
+$`K_1`, $`K_2`, $`K_3` at $`1`, $`\omega`, $`-1`, and $`K_1 \# Q` is their cap sum at $`1`, $`-1`,
+$`-\omega`. The three caps come in the same cyclic order, so sliding the second cap from $`-1` to
+$`\omega` and the third from $`-\omega` to $`-1`, which keeps the caps disjoint throughout, is a
+smooth isotopy from one to the other.
 
 ## Main results
 
-* `TauCeti.SmoothCircleEmbedding.exists_concordant_connectedSum_assoc`: the connected sum of knots
-  in connected-sum position is associative up to concordance and the choice of representatives in
-  connected-sum position.
+* {forward}`TauCeti.SmoothCircleEmbedding.exists_concordant_connectedSum_assoc`: the connected sum
+  of knots in connected-sum position is associative up to concordance and the choice of
+  representatives in connected-sum position.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1 (the
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1 (the
   sum of knots is associative) and Chapter 8 (the concordance group).
-* C. Livingston, *A survey of classical knot concordance*, in *Handbook of Knot Theory* (2005),
+* C. Livingston, _A survey of classical knot concordance_, in _Handbook of Knot Theory_ (2005),
   Section 2 (the concordance group, whose operation is the connected sum).
 -/
 
@@ -78,8 +85,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 /-! ### Sliding a knot along the great circle -/
 
 variable (ι) in
-/-- The knot `K` slid along the great circle `ι` by `c`: moved by the rotation by `c` of the plane
-`ι ℂ`, and reparametrized by the rotation by `c⁻¹` of the circle. -/
+/-- The knot {lean}`K` slid along the great circle {lean}`ι` by {lean}`c`: moved by the rotation by
+{lean}`c` of the plane $`\iota \mathbb{C}`, and reparametrized by the rotation by $`c^{-1}` of the
+circle. -/
 private def slide (c : Circle) (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   (K.rotate c⁻¹).transDiffeomorph ((ι.planeRotation c).unitSphereDiffeomorph (n := n) (k := n) ∞)
@@ -88,13 +96,13 @@ private theorem coe_slide_apply (c : Circle) (K : SmoothCircleEmbedding (𝓡 n)
     (z : Circle) : (slide ι c K z : E) = ι.planeRotation c (K (c⁻¹ * z)) := by
   simp [slide]
 
-/-- Sliding by `1` does not move the knot. -/
+/-- Sliding by $`1` does not move the knot. -/
 private theorem slide_one_apply (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1))
     (z : Circle) : slide ι 1 K z = K z := by
   ext
   simp [coe_slide_apply]
 
-/-- Turning a slid knot over, at the antipodal parameter, slides it by `-c`. -/
+/-- Turning a slid knot over, at the antipodal parameter, slides it by $`-c`. -/
 private theorem reflection_slide_neg (c : Circle)
     (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) (z : Circle) :
     ι.rangeᗮ.reflection (slide ι c K (-z) : E) = slide ι (-c) K z := by
@@ -109,8 +117,9 @@ private theorem reflection_slide_neg (c : Circle)
 /-! ### Knots knotted in a small cap -/
 
 variable (ι) in
-/-- A knot is in **`r`-cap position** for the great circle `ι` when it is the great circle outside
-the arc `Im z > r` of the circle, and carries that arc into the cap `⟪x, ι i⟫ > r`. -/
+/-- A knot is in *{lean}`r`-cap position* for the great circle {lean}`ι` when it is the great circle
+outside the arc $`\operatorname{Im} z > r` of the circle, and carries that arc into the cap
+$`\langle x, \iota(i) \rangle > r`. -/
 private structure IsCapPosition (r : ℝ) (K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) :
     Prop where
   apply_eq {z : Circle} (hz : (z : ℂ).im ≤ r) : K z = greatCircle (n := n) ι z
@@ -118,13 +127,14 @@ private structure IsCapPosition (r : ℝ) (K : SmoothCircleEmbedding (𝓡 n) (s
 
 variable {r : ℝ} {K : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- Outside its arc around `c i`, a slid knot in cap position is the great circle. -/
+/-- Outside its arc around $`c i`, a slid knot in cap position is the great circle. -/
 private theorem IsCapPosition.coe_slide_apply_of_le (hK : IsCapPosition ι r K) {c z : Circle}
     (hz : ⟪(z : ℂ), (c : ℂ) * Complex.I⟫ ≤ r) : (slide ι c K z : E) = ι z := by
   rw [coe_slide_apply, hK.apply_eq (by rwa [Circle.im_inv_mul_eq_inner]), coe_greatCircle_apply,
     LinearIsometry.planeRotation_apply_map, ← Circle.coe_mul, mul_inv_cancel_left]
 
-/-- A slid knot in cap position is in the cap around `ι (c i)` exactly over the arc around `c i`. -/
+/-- A slid knot in cap position is in the cap around $`\iota(c i)` exactly over the arc around
+$`c i`. -/
 private theorem IsCapPosition.lt_inner_slide_iff (hK : IsCapPosition ι r K) (c z : Circle) :
     r < ⟪(slide ι c K z : E), ι ((c : ℂ) * Complex.I)⟫ ↔ r < ⟪(z : ℂ), (c : ℂ) * Complex.I⟫ := by
   have hinner : ⟪(slide ι c K z : E), ι ((c : ℂ) * Complex.I)⟫ =
@@ -136,7 +146,7 @@ private theorem IsCapPosition.lt_inner_slide_iff (hK : IsCapPosition ι r K) (c 
   rw [hK.apply_eq h', coe_greatCircle_apply, ι.inner_map_map, Complex.real_inner_I_right]
   exact h'
 
-/-- A knot in cap position for some `r > 0` is in connected-sum position. -/
+/-- A knot in cap position for some $`r > 0` is in connected-sum position. -/
 private theorem IsCapPosition.isConnectedSumPosition (hK : IsCapPosition ι r K) (hr : 0 < r) :
     IsConnectedSumPosition ι K where
   eventuallyEq_greatCircle {z} hz := by
@@ -149,8 +159,8 @@ private theorem IsCapPosition.isConnectedSumPosition (hK : IsCapPosition ι r K)
 
 /-! ### Boosting a knot into a small cap -/
 
-/-- **Boosting a knot into a small cap.** For `r < 1`, a large enough boost toward `ι i` puts a
-knot in connected-sum position into `r`-cap position. -/
+/-- *Boosting a knot into a small cap.* For $`r < 1`, a large enough boost toward $`\iota i` puts a
+knot in connected-sum position into {lean}`r`-cap position. -/
 private theorem IsConnectedSumPosition.eventually_isCapPosition_boost
     (hK : IsConnectedSumPosition ι K) (hr : r < 1) :
     ∀ᶠ a in atTop, IsCapPosition ι r (boost ι a K) := by
@@ -194,15 +204,15 @@ private theorem IsConnectedSumPosition.eventually_isCapPosition_boost
 variable {m : ℕ}
 
 variable (ι) in
-/-- The superposition of the knots `K j` slid by `c j`: the great circle, plus the displacement of
-each slid knot from the great circle. -/
+/-- The superposition of the knots $`K(j)` slid by $`c(j)`: the great circle, plus the displacement
+of each slid knot from the great circle. -/
 private def capSumFun (c : Fin m → Circle) (K : Fin m → SmoothCircleEmbedding (𝓡 n)
     (sphere (0 : E) 1)) (z : Circle) : E :=
   ι z + ∑ j, ((slide ι (c j) (K j) z : E) - ι z)
 
 variable (ι) in
-/-- A **cap configuration**: the knots `K j` are in `r`-cap position, `r > 0`, and the caps around
-the points `ι (c j i)` are pairwise disjoint. -/
+/-- A *cap configuration*: the knots $`K(j)` are in {lean}`r`-cap position, $`r > 0`, and the caps
+around the points $`\iota(c(j) i)` are pairwise disjoint. -/
 private structure IsCapConfig (r : ℝ) (c : Fin m → Circle)
     (K : Fin m → SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)) : Prop where
   pos : 0 < r
@@ -211,7 +221,7 @@ private structure IsCapConfig (r : ℝ) (c : Fin m → Circle)
 
 variable {c : Fin m → Circle} {Ks : Fin m → SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- The closed arcs around the points `c j i` of a cap configuration are disjoint. -/
+/-- The closed arcs around the points $`c(j) i` of a cap configuration are disjoint. -/
 private theorem IsCapConfig.inner_lt_of_le (h : IsCapConfig ι r c Ks) {j k : Fin m} (hjk : j ≠ k)
     {z : Circle} (hz : r ≤ ⟪(z : ℂ), (c j : ℂ) * Complex.I⟫) :
     ⟪(z : ℂ), (c k : ℂ) * Complex.I⟫ < r :=
@@ -219,7 +229,7 @@ private theorem IsCapConfig.inner_lt_of_le (h : IsCapConfig ι r c Ks) {j k : Fi
     (by rw [mul_comm _ Complex.I, mul_comm _ Complex.I,
       Complex.inner_mul_mul_of_norm_eq_one Complex.norm_I]; exact h.inner_lt hjk) hz
 
-/-- The closed caps around the points `ι (c j i)` of a cap configuration are disjoint. -/
+/-- The closed caps around the points $`\iota(c(j) i)` of a cap configuration are disjoint. -/
 private theorem IsCapConfig.inner_lt_of_le' (h : IsCapConfig ι r c Ks) {j k : Fin m} (hjk : j ≠ k)
     {x : E} (hx : ‖x‖ = 1) (hxj : r ≤ ⟪x, ι ((c j : ℂ) * Complex.I)⟫) :
     ⟪x, ι ((c k : ℂ) * Complex.I)⟫ < r :=
@@ -227,8 +237,8 @@ private theorem IsCapConfig.inner_lt_of_le' (h : IsCapConfig ι r c Ks) {j k : F
     (by rw [ι.inner_map_map, mul_comm _ Complex.I, mul_comm _ Complex.I,
       Complex.inner_mul_mul_of_norm_eq_one Complex.norm_I]; exact h.inner_lt hjk) hxj
 
-/-- Off the closed arcs around the points `c k i`, `k ≠ j`, the cap sum is the `j`-th slid
-knot. -/
+/-- Off the closed arcs around the points $`c(k) i`, $`k \ne j`, the cap sum is the {lean}`j`-th
+slid knot. -/
 private theorem IsCapConfig.capSumFun_eq_slide (h : IsCapConfig ι r c Ks) (j : Fin m) {z : Circle}
     (hz : ∀ k, k ≠ j → ⟪(z : ℂ), (c k : ℂ) * Complex.I⟫ ≤ r) :
     capSumFun ι c Ks z = slide ι (c j) (Ks j) z := by
@@ -271,7 +281,7 @@ private theorem IsCapConfig.capSumFun_mem_sphere (h : IsCapConfig ι r c Ks) (z 
   rw [hG.self_of_nhds]
   exact (G z).property
 
-/-- The cap sum is in the cap around `ι (c j i)` exactly over the arc around `c j i`. -/
+/-- The cap sum is in the cap around $`\iota(c(j) i)` exactly over the arc around $`c(j) i`. -/
 private theorem IsCapConfig.lt_inner_capSumFun_iff (h : IsCapConfig ι r c Ks) (j : Fin m)
     (z : Circle) :
     r < ⟪capSumFun ι c Ks z, ι ((c j : ℂ) * Complex.I)⟫ ↔
@@ -326,7 +336,7 @@ private theorem isSmoothEmbedding_capSumSphere (h : IsCapConfig ι r c Ks) :
   obtain ⟨G, hG⟩ := hloc z
   exact (G.isImmersion.isImmersionAt z).congr_of_eventuallyEq hG.symm
 
-/-- The **cap sum** of a cap configuration. -/
+/-- The *cap sum* of a cap configuration. -/
 private def capSum (h : IsCapConfig ι r c Ks) : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1) :=
   SmoothEmbedding.ofIsSmoothEmbedding _ (isSmoothEmbedding_capSumSphere h)
 
@@ -363,7 +373,7 @@ private theorem IsCapConfig.isConnectedSumPosition_capSum (h : IsCapConfig ι r 
 
 /-! ### Sliding caps is an isotopy -/
 
-/-- **Moving the caps is a smooth isotopy.** Moving the points of a cap configuration along smooth
+/-- *Moving the caps is a smooth isotopy.* Moving the points of a cap configuration along smooth
 paths which keep the caps disjoint is a smooth isotopy of cap sums. -/
 private theorem smoothIsotopic_capSum {c : unitInterval → Fin m → Circle}
     (hc : ∀ j, ContMDiff (𝓡∂ 1) (𝓡 1) ∞ fun t => c t j) (h : ∀ t, IsCapConfig ι r (c t) Ks) :
@@ -392,13 +402,13 @@ private theorem smoothIsotopic_capSum {c : unitInterval → Fin m → Circle}
 
 /-! ### Connected sums as cap sums -/
 
-/-- The height of a point toward the cap at `-1` is minus its imaginary part. -/
+/-- The height of a point toward the cap at $`-1` is minus its imaginary part. -/
 private theorem inner_neg_one_mul_I (z : ℂ) : ⟪z, ((-1 : Circle) : ℂ) * Complex.I⟫ = -z.im := by
   simp
 
 variable {K₁ K₂ K₃ : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1)}
 
-/-- The connected sum of two knots in cap position is their cap sum at `1` and `-1`. -/
+/-- The connected sum of two knots in cap position is their cap sum at $`1` and $`-1`. -/
 private theorem connectedSum_eq_capSum {c : Fin 2 → Circle} (h : IsCapConfig ι r c ![K₁, K₂])
     (hc₀ : c 0 = 1) (hc₁ : c 1 = -1) (h₁ : IsConnectedSumPosition ι K₁)
     (h₂ : IsConnectedSumPosition ι K₂) : connectedSum K₁ K₂ h₁ h₂ = capSum h := by
@@ -418,7 +428,7 @@ private theorem connectedSum_eq_capSum {c : Fin 2 → Circle} (h : IsCapConfig �
       simpa [Complex.real_inner_I_right] using hz.le.trans h.pos.le
 
 /-- The connected sum of a cap sum of two knots, with its caps in the upper hemisphere, and a
-third knot is their cap sum with the third cap at `-1`. -/
+third knot is their cap sum with the third cap at $`-1`. -/
 private theorem connectedSum_capSum_eq {c : Fin 2 → Circle} {c' : Fin 3 → Circle}
     (h : IsCapConfig ι r c ![K₁, K₂]) (h' : IsCapConfig ι r c' ![K₁, K₂, K₃])
     (hc₀ : c' 0 = c 0) (hc₁ : c' 1 = c 1) (hc₂ : c' 2 = -1)
@@ -448,7 +458,7 @@ private theorem connectedSum_capSum_eq {c : Fin 2 → Circle} {c' : Fin 3 → Ci
           hz.not_ge (Circle.im_pos_of_le_inner h.pos (hc _) (hc' _) h''.le).le
 
 /-- The connected sum of a knot and a cap sum of two knots, with its caps in the upper
-hemisphere, is their cap sum with the first cap at `1` and the other two turned over. -/
+hemisphere, is their cap sum with the first cap at $`1` and the other two turned over. -/
 private theorem connectedSum_capSum_eq' {c : Fin 2 → Circle} {c' : Fin 3 → Circle}
     (h : IsCapConfig ι r c ![K₂, K₃]) (h' : IsCapConfig ι r c' ![K₁, K₂, K₃])
     (hc₀ : c' 0 = 1) (hc₁ : c' 1 = -c 0) (hc₂ : c' 2 = -c 1)
@@ -487,11 +497,11 @@ private theorem connectedSum_capSum_eq' {c : Fin 2 → Circle} {c' : Fin 3 → C
 
 /-! ### The configurations of the proof -/
 
-/-- The threshold `r = 19 / 20` of the caps, whose angular radius is a little over `18°`. -/
+/-- The threshold $`r = 19 / 20` of the caps, whose angular radius is a little over $`18^\circ`. -/
 private abbrev capRadius : ℝ := 19 / 20
 
-/-- Two points of the circle at an angle between `π / 4` and `7 π / 4` have disjoint caps of
-height `19 / 20`: their inner product is at most `cos (π / 4) < 2 r² - 1`. -/
+/-- Two points of the circle at an angle between $`\pi / 4` and $`7 \pi / 4` have disjoint caps of
+height $`19 / 20`: their inner product is at most $`\cos (\pi / 4) < 2 r^2 - 1`. -/
 private theorem cos_lt_of_mem_Icc {x : ℝ} (hx : π / 4 ≤ x) (hx' : x ≤ 7 * π / 4) :
     cos x < 2 * capRadius ^ 2 - 1 := by
   have hle : cos x ≤ cos (π / 4) := by
@@ -506,11 +516,11 @@ private theorem cos_lt_of_mem_Icc {x : ℝ} (hx : π / 4 ≤ x) (hx' : x ≤ 7 *
   norm_num [capRadius]
   linarith
 
-/-- The point `ω = exp (7 π i / 4)` of the circle, where the second cap of the summands in
+/-- The point $`\omega = \exp(7 \pi i / 4)` of the circle, where the second cap of the summands in
 connected-sum position sits. -/
 private abbrev capPoint : Circle := Circle.exp (7 * π / 4)
 
-/-- Turning `-1` through `3 π / 4` reaches `capPoint`; this is the end of the second cap's
+/-- Turning $`-1` through $`3 \pi / 4` reaches {name}`capPoint`; this is the end of the second cap's
 path. -/
 private theorem circleExp_pi_add_three_pi_div_four : Circle.exp (π + 3 * π / 4) = capPoint := by
   rw [capPoint]
@@ -531,11 +541,12 @@ private theorem re_capPoint :
   rw [div_pow, sq_sqrt (by norm_num)]
   norm_num [capRadius]
 
-/-- The path of the second cap, from `-1` to `capPoint`. -/
+/-- The path of the second cap, from $`-1` to {name}`capPoint`. -/
 private def pathTwo (t : unitInterval) : Fin 2 → Circle :=
   ![Circle.exp 0, Circle.exp (π + 3 * π / 4 * t)]
 
-/-- The path of the second and third caps, from `-1` and `-capPoint` to `capPoint` and `-1`. -/
+/-- The path of the second and third caps, from $`-1` and {lean}`-capPoint` to {name}`capPoint` and
+$`-1`. -/
 private def pathThree (t : unitInterval) : Fin 3 → Circle :=
   ![Circle.exp 0, Circle.exp (π + 3 * π / 4 * t), Circle.exp (3 * π / 4 + π / 4 * t)]
 
@@ -563,7 +574,8 @@ private theorem pathThree_one : pathThree 1 = ![1, capPoint, -1] := by
   · have hangle : 3 * π / 4 + π / 4 = π := by ring
     simp [pathThree, hangle, Circle.exp_pi]
 
-/-- At the end of `pathTwo` both caps are in the closed right half-plane, close to the real axis. -/
+/-- At the end of {name}`pathTwo` both caps are in the closed right half-plane, close to the real
+axis. -/
 private theorem re_pathTwo_one (j : Fin 2) :
     0 ≤ (pathTwo 1 j : ℂ).re ∧ 1 - (pathTwo 1 j : ℂ).re ^ 2 < capRadius ^ 2 := by
   rw [pathTwo_one]
@@ -585,8 +597,8 @@ private theorem contMDiff_pathThree (j : Fin 3) :
     | exact contMDiff_circleExp.comp (contMDiff_const.add
         (contMDiff_const.mul (contMDiff_subtypeVal_Icc (x := 0) (y := 1))))
 
-/-- Points `exp (a i)` and `exp (b i)` at an angle `a - b` or `b - a` between `π / 4` and
-`7 π / 4` are separated. -/
+/-- Points $`\exp(a(i))` and $`\exp(b(i))` at an angle $`a - b` or $`b - a` between $`\pi / 4` and
+$`7 \pi / 4` are separated. -/
 private theorem inner_circleExp_lt {a b : ℝ}
     (h : π / 4 ≤ a - b ∧ a - b ≤ 7 * π / 4 ∨ π / 4 ≤ b - a ∧ b - a ≤ 7 * π / 4) :
     ⟪(Circle.exp a : ℂ), (Circle.exp b : ℂ)⟫ < 2 * capRadius ^ 2 - 1 := by
@@ -619,11 +631,11 @@ private theorem inner_pathThree_lt (t : unitInterval) {j k : Fin 3} (hjk : j ≠
 
 /-! ### Associativity -/
 
-/-- **The connected sum is associative up to concordance.** For knots `K₁`, `K₂`, `K₃` in
-connected-sum position for the great circle `ι`, there are knots `P` and `Q` in connected-sum
-position, concordant to `K₁ # K₂` and to `K₂ # K₃`, such that `P # K₃` is concordant to `K₁ # Q`.
-Once the connected sum is known not to depend on the representatives in connected-sum position,
-this is the associativity of the connected sum of concordance classes. -/
+/-- *The connected sum is associative up to concordance.* For knots {lean}`K₁`, {lean}`K₂`,
+{lean}`K₃` in connected-sum position for the great circle {lean}`ι`, there are knots $`P` and $`Q`
+in connected-sum position, concordant to $`K_1 \# K_2` and to $`K_2 \# K_3`, such that $`P \# K_3`
+is concordant to $`K_1 \# Q`. Once the connected sum is known not to depend on the representatives
+in connected-sum position, this is the associativity of the connected sum of concordance classes. -/
 theorem exists_concordant_connectedSum_assoc (h₁ : IsConnectedSumPosition ι K₁)
     (h₂ : IsConnectedSumPosition ι K₂) (h₃ : IsConnectedSumPosition ι K₃) :
     ∃ (P Q : SmoothCircleEmbedding (𝓡 n) (sphere (0 : E) 1))

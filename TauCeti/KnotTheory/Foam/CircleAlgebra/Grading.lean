@@ -9,11 +9,13 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.Schur
 public import TauCeti.Algebra.Category.GradedModuleCat.Algebra
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 
+set_option doc.verso true
+
 /-!
 # The graded equivariant circle algebra
 
-The Chern presentation carries an internal integer grading with `c_i`, `b_i` and the
-coefficient parameter `e_i` all in degree `2i`. Parameter elimination transports the
+The Chern presentation carries an internal integer grading with $`c_i`, $`b_i` and the
+coefficient parameter $`e_i` all in degree $`2i`. Parameter elimination transports the
 weighted polynomial decomposition to the quotient. The convolution formula makes the
 coefficient-ring action graded, so this is a module over the graded equivariant ring,
 rather than a grading by submodules over that whole ring.
@@ -37,7 +39,7 @@ open MvPolynomial
 
 variable (R : Type*) [CommRing R] (N a : ℕ)
 
-/-- The coefficient-ring grading, with `e_(i+1)` in degree `2(i+1)`. -/
+/-- The coefficient-ring grading, with $`e_{i+1}` in degree $`2(i+1)`. -/
 abbrev coefficientGrading : ℤ → Submodule R (MvPolynomial (Fin N) R) :=
   weightedHomogeneousSubmodule R (fun i : Fin N ↦ 2 * (i.val + 1 : ℤ))
 

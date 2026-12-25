@@ -7,37 +7,43 @@ module
 
 public import TauCeti.KnotTheory.Grid.Move.Stabilization
 public import TauCeti.KnotTheory.Grid.Move.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unknot as a grid link
 
-The standard unknot grids of all sizes present one grid link, the unknot `GridLink.unknot`. The
-standard grid of size `n + 3` is the `X`-stabilization of the standard grid of size `n + 2` that
-splits the `X`-marking in its first column (`GridDiagram.isXStabilization_unknot_succ`), so by
-induction every standard unknot grid is connected to the `2 × 2` grid by grid moves
-(`GridDiagram.toGridLink_unknot`). This makes the unknot a well-defined grid link, independent of
-the grid size used to present it.
+The standard unknot grids of all sizes present one grid link, the unknot
+{forward (full := TauCeti.GridLink.unknot)}`GridLink.unknot`. The standard grid of size $`n + 3` is
+the $`X`-stabilization of the standard grid of size $`n + 2` that splits the $`X`-marking in its
+first column
+({forward (full := TauCeti.GridDiagram.isXStabilization_unknot_succ)}`GridDiagram.isXStabilization_unknot_succ`),
+so by induction every standard unknot grid is connected to the $`2 \times 2` grid by grid moves
+({forward (full := TauCeti.GridDiagram.toGridLink_unknot)}`GridDiagram.toGridLink_unknot`). This
+makes the unknot a well-defined grid link, independent of the grid size used to present it.
 
 ## Main definitions
 
-* `TauCeti.GridLink.unknot`: the unknot as a grid link.
+* {forward}`TauCeti.GridLink.unknot`: the unknot as a grid link.
 
 ## Main results
 
-* `TauCeti.GridDiagram.unknot_succ_eq_stabilizeX`: the explicit stabilization relating
+* {forward}`TauCeti.GridDiagram.unknot_succ_eq_stabilizeX`: the explicit stabilization relating
   consecutive standard unknot grids.
-* `TauCeti.GridDiagram.isXStabilization_unknot_succ`: consecutive standard unknot grids are related
-  by an `X`-stabilization.
-* `TauCeti.GridDiagram.isColumnCommutation_stabilizeX_zero_unknot`: the south-west stabilization
-  splitting the first column of a standard unknot grid commutes to the next standard unknot grid.
-* `TauCeti.GridDiagram.toGridLink_unknot`: every standard unknot grid presents the unknot.
-* `TauCeti.GridDiagram.movesTo_twoByTwo_of_toGridLink_eq_unknot`: every grid diagram of the unknot
-  is related by grid moves to the `2 × 2` grid diagram.
-* `TauCeti.GridLink.isKnot_unknot`: the unknot is a knot.
+* {forward}`TauCeti.GridDiagram.isXStabilization_unknot_succ`: consecutive standard unknot grids are
+  related by an $`X`-stabilization.
+* {forward}`TauCeti.GridDiagram.isColumnCommutation_stabilizeX_zero_unknot`: the south-west
+  stabilization splitting the first column of a standard unknot grid commutes to the next standard
+  unknot grid.
+* {forward}`TauCeti.GridDiagram.toGridLink_unknot`: every standard unknot grid presents the unknot.
+* {forward}`TauCeti.GridDiagram.movesTo_twoByTwo_of_toGridLink_eq_unknot`: every grid diagram of the
+  unknot is related by grid moves to the $`2 \times 2` grid diagram.
+* {forward}`TauCeti.GridLink.isKnot_unknot`: the unknot is a knot.
 
 ## References
 
-The grid moves follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.
+The grid moves follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 3.
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace TauCeti
 
 namespace GridDiagram
 
-/-- The standard unknot grid of size `n + 3` is the `X`-stabilization of the standard unknot grid
-of size `n + 2` that splits the `X`-marking in its first column, with the new `O`-marking in
-column `1` and row `1`. -/
+/-- The standard unknot grid of size $`n + 3` is the {name}`X`-stabilization of the standard unknot
+grid of size $`n + 2` that splits the {name}`X`-marking in its first column, with the new
+{name}`O`-marking in column $`1` and row $`1`. -/
 theorem unknot_succ_eq_stabilizeX (n : ℕ) : unknot (n + 1) = (unknot n).stabilizeX 1 1 0 := by
   refine GridDiagram.ext (GridState.ext fun c ↦ ?_) (GridState.ext fun c ↦ ?_)
   · rw [unknot_O_apply, stabilizeX_O]
@@ -81,8 +87,8 @@ theorem unknot_succ_eq_stabilizeX (n : ℕ) : unknot (n + 1) = (unknot n).stabil
             Fin.val_last, hv]
           split_ifs <;> simp_all
 
-/-- The standard unknot grid of size `n + 3` is the `X`-stabilization of the standard unknot grid
-of size `n + 2` that splits the `X`-marking in its first column. -/
+/-- The standard unknot grid of size $`n + 3` is the {name}`X`-stabilization of the standard unknot
+grid of size $`n + 2` that splits the {name}`X`-marking in its first column. -/
 theorem isXStabilization_unknot_succ (n : ℕ) : IsXStabilization (unknot n) (unknot (n + 1)) := by
   refine (isXStabilization_iff _ _).mpr ⟨1, 1, 0, Or.inr ?_, Or.inl ?_, unknot_succ_eq_stabilizeX n⟩
   · ext
@@ -91,8 +97,8 @@ theorem isXStabilization_unknot_succ (n : ℕ) : IsXStabilization (unknot n) (un
     simp only [unknot_X_apply_eq_add_one, Fin.succAbove, Fin.lt_def]
     simp [Fin.val_add_one, Fin.ext_iff, Nat.mod_eq_of_lt]
 
-/-- The south-west `X`-stabilization of the standard unknot grid of size `n + 2` splitting the
-`X`-marking of its first column differs from the standard unknot grid of size `n + 3` by
+/-- The south-west {name}`X`-stabilization of the standard unknot grid of size $`n + 2` splitting
+the {name}`X`-marking of its first column differs from the standard unknot grid of size $`n + 3` by
 exchanging the two columns of the new block. -/
 theorem isColumnCommutation_stabilizeX_zero_unknot (n : ℕ) :
     IsColumnCommutation ((unknot n).stabilizeX 0 1 0) (unknot (n + 1)) := by
@@ -106,8 +112,8 @@ end GridDiagram
 
 namespace GridLink
 
-/-- The unknot as a grid link: the grid link of the `2 × 2` grid diagram. Every standard unknot
-grid presents it (`GridDiagram.toGridLink_unknot`). -/
+/-- The unknot as a grid link: the grid link of the $`2 \times 2` grid diagram. Every standard
+unknot grid presents it ({forward}`GridDiagram.toGridLink_unknot`). -/
 def unknot : GridLink :=
   (GridDiagram.unknot 0).toGridLink
 
@@ -125,11 +131,11 @@ theorem toGridLink_unknot (n : ℕ) : (unknot n).toGridLink = GridLink.unknot :=
     exact (IsStabilization.toGridLink_eq
       ((isStabilization_iff _ _).mpr (Or.inr (isXStabilization_unknot_succ n)))).symm
 
-/-- The `2 × 2` grid diagram presents the unknot. -/
+/-- The $`2 \times 2` grid diagram presents the unknot. -/
 theorem toGridLink_twoByTwo : twoByTwo.toGridLink = GridLink.unknot := by
   rw [← unknot_zero, toGridLink_unknot]
 
-/-- Every grid diagram of the unknot is related by grid moves to the `2 × 2` grid diagram. -/
+/-- Every grid diagram of the unknot is related by grid moves to the $`2 \times 2` grid diagram. -/
 theorem movesTo_twoByTwo_of_toGridLink_eq_unknot {n : ℕ} {G : GridDiagram n}
     (h : G.toGridLink = GridLink.unknot) : G.MovesTo twoByTwo :=
   (toGridLink_eq_iff_movesTo G).1 (h.trans toGridLink_twoByTwo.symm)

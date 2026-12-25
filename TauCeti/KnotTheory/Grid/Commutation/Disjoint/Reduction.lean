@@ -8,31 +8,36 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.ChainMap
 public import TauCeti.KnotTheory.Grid.Commutation.Disjoint.Sum
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing the commutation chain-map equation to overlapping domains
 
 The coefficient of a pentagon map composed with a grid differential is a sum over
-rectangle--pentagon decompositions. Reversing the order gives a sum over
-pentagon--rectangle decompositions. Domains whose vertical side pairs are disjoint
-have equal total weights by the commuting bijection. Splitting each finite sum at
-`HasDisjointSides` therefore reduces the chain-map equation, coefficient by coefficient,
-to domains with a common side.
+rectangle--pentagon decompositions. Reversing the order gives a sum over pentagon--rectangle
+decompositions. Domains whose vertical side pairs are disjoint have equal total weights by the
+commuting bijection. Splitting each finite sum at
+{name}`TauCeti.GridRectanglePentagonDecomposition.HasDisjointSides` (and
+{name}`TauCeti.GridPentagonRectangleDecomposition.HasDisjointSides`) therefore reduces the chain-map
+equation, coefficient by coefficient, to domains with a common side.
 
-The reduction is an equivalence: no condition on the overlapping terms is built into
-its hypotheses. It is first stated for `GridDiagram.pentagonMap` alone, which counts only the
-pentagons turning on their terminal side and is not a chain map by itself. The same splitting,
-together with the disjoint-side pairing for pentagons turning on their initial side, reduces the
-chain-map equation of the full commutation map `GridDiagram.commutationMap` to the four families
+The reduction is an equivalence: no condition on the overlapping terms is built into its hypotheses.
+It is first stated for {name (full := TauCeti.GridDiagram.pentagonMap)}`GridDiagram.pentagonMap`
+alone, which counts only the pentagons turning on their terminal side and is not a chain map by
+itself. The same splitting, together with the disjoint-side pairing for pentagons turning on their
+initial side, reduces the chain-map equation of the full commutation map
+{name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap` to the four families
 of common-side domains, two for each kind of pentagon. The pentagon--rectangle juxtaposition is
-described in Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1.
+described in Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1.
 
 ## Main results
 
-* `TauCeti.GridDiagram.pentagonMap_unblockedDifferential_single_eq_iff_overlap`: the
+* {forward}`TauCeti.GridDiagram.pentagonMap_unblockedDifferential_single_eq_iff_overlap`: the
   terminal-side pentagon map commutes with the differentials on a generator exactly when the
   common-side sums agree.
-* `TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_overlap`: the full
+* {forward}`TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff_overlap`: the full
   commutation map is a chain map exactly when the common-side sums, for pentagons turning on
   either side, agree.
 -/
@@ -126,8 +131,8 @@ theorem sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_eq_if
 
 open Classical in
 /-- The commutation map commutes with the unblocked differentials exactly when, for all grid
-states `x` and `z`, the counted common-side rectangle--pentagon and pentagon--rectangle
-decompositions from `x` to `z`, with pentagons turning on either side, have the same total
+states $`x` and $`z`, the counted common-side rectangle--pentagon and pentagon--rectangle
+decompositions from $`x` to $`z`, with pentagons turning on either side, have the same total
 weight. -/
 theorem commutationMap_comp_unblockedDifferential_eq_iff_overlap :
     (G.commutationMap R C).comp (G.unblockedDifferential R) =

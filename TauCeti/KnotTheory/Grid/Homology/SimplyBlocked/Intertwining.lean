@@ -7,46 +7,50 @@ module
 
 public import TauCeti.Algebra.Module.Equiv.Basic
 public import TauCeti.KnotTheory.Grid.Homology.Series.SimplyBlocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply blocked homology equivalences induced by intertwining chain equivalences
 
 Several symmetries of grid diagrams act on the simply blocked chain modules by explicit
 equivalences of free modules that commute with the differentials. Such an equivalence may move
-the blocked `O`-marking from column `i` to another column `j`, and may be semilinear along a
+the blocked $`O`-marking from column $`i` to another column $`j`, and may be semilinear along a
 renaming of the surviving polynomial variables. This file passes any such intertwining
-equivalence to simply blocked knot-grid homology `G-hat`, characterized on cycle classes.
+equivalence to simply blocked knot-grid homology $`\widehat{G}`, characterized on cycle classes.
 
 If the chain equivalence moreover fixes the coefficient scalars and preserves the
-`(O-Maslov, Alexander)` bidegree of chains, the induced homology equivalence preserves and
-reflects the bigrading of `G-hat`. It then restricts to coefficient-linear equivalences of
-homogeneous homology pieces, so the bigraded Poincaré series and the Alexander-graded Euler
-characteristic of the two diagrams agree.
+$`(O\text{-Maslov}, \text{Alexander})` bidegree of chains, the induced homology equivalence
+preserves and reflects the bigrading of $`\widehat{G}`. It then restricts to coefficient-linear
+equivalences of homogeneous homology pieces, so the bigraded Poincaré series and the
+Alexander-graded Euler characteristic of the two diagrams agree.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedCyclesEquivOfIntertwining`: the equivalence of cycle
-  modules induced by an intertwining chain equivalence.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining`: the induced equivalence
-  of simply blocked homologies.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyPieceEquivOfIntertwining`: its restriction to a
-  homogeneous piece, when the chain equivalence preserves bidegrees.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedCyclesEquivOfIntertwining`: the equivalence of
+  cycle modules induced by an intertwining chain equivalence.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining`: the induced
+  equivalence of simply blocked homologies.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyPieceEquivOfIntertwining`: its
+  restriction to a homogeneous piece, when the chain equivalence preserves bidegrees.
 
 ## Main results
 
-* `IsKnot.simplyBlockedHomologyEquivOfIntertwining_oneVariableSpecializationHomologyClass`: the
-  class of a cycle goes to the class of its image.
-* `IsKnot.simplyBlockedHomologyEquivOfIntertwining_mem_bigradedHatHomologyPiece_iff`: the induced
-  equivalence preserves and reflects the bigrading.
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_eq_of_intertwining` and
-  `TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_intertwining`: the
-  bigraded Poincaré series and the Euler characteristic agree.
+* {forward (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining_oneVariableSpecializationHomologyClass)}`IsKnot.simplyBlockedHomologyEquivOfIntertwining_oneVariableSpecializationHomologyClass`:
+  the class of a cycle goes to the class of its image.
+* {forward (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyEquivOfIntertwining_mem_bigradedHatHomologyPiece_iff)}`IsKnot.simplyBlockedHomologyEquivOfIntertwining_mem_bigradedHatHomologyPiece_iff`:
+  the induced equivalence preserves and reflects the bigrading.
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_eq_of_intertwining`
+  and {forward}`TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_intertwining`:
+  the bigraded Poincaré series and the Euler characteristic agree.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1. The descent
-to homology uses Mathlib's `LinearEquiv.ofSubmodules` and `Submodule.Quotient.equiv`, as in the
-unblocked construction `TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1. The descent to
+homology uses Mathlib's {name}`LinearEquiv.ofSubmodules` and {name}`Submodule.Quotient.equiv`, as in
+the unblocked construction
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.Unblocked")}`TauCeti.GridDiagram.unblockedHomologyEquivOfIntertwining`.
 -/
 
 public section
@@ -119,9 +123,10 @@ private theorem map_boundaries_simplyBlockedCyclesEquivOfIntertwining :
       (congrArg ((G'.simplyBlockedComplex R j).d () ())
         ((simplyBlockedChainEquivOfIntertwining R e).apply_symm_apply c))
 
-/-- **The equivalence of simply blocked homologies induced by an intertwining map.** A
-semilinear equivalence `e` of the specialized chain modules blocking `i` and `j`, with
-`∂̂' ∘ e = e ∘ ∂̂`, induces a semilinear equivalence `G-hat(G) ≃ G-hat(G')`. -/
+/-- *The equivalence of simply blocked homologies induced by an intertwining map.* A semilinear
+equivalence {lean}`e` of the specialized chain modules blocking {lean}`i` and {lean}`j`, with
+$`\hat{\partial}' \circ e = e \circ \hat{\partial}`, induces a semilinear equivalence
+$`G-\operatorname{hat}(G) \simeq G-\operatorname{hat}(G')`. -/
 def simplyBlockedHomologyEquivOfIntertwining :
     hG.simplyBlockedHomology R i ≃ₛₗ[σ] hG'.simplyBlockedHomology R j :=
   (hG.simplyBlockedHomologyIsoQuotient R i).toLinearEquiv.trans <|
@@ -155,7 +160,7 @@ local notation "Base'" => ModuleCat.restrictScalars (MvPolynomial.C :
   R →+* MvPolynomial {c : Fin n // c ≠ j} R)
 
 /-- The coefficient action on source homology is the action selected by
-`ModuleCat.restrictScalars` along the inclusion of constant polynomials. -/
+{name}`ModuleCat.restrictScalars` along the inclusion of constant polynomials. -/
 local instance intertwiningSourceCoefficientModule : Module R (hG.simplyBlockedHomology R i) :=
   Module.compHom _ (MvPolynomial.C : R →+* MvPolynomial {c : Fin n // c ≠ i} R)
 /-- The coefficient action on target homology is the same restricted-scalar action. -/
@@ -214,7 +219,7 @@ private theorem simplyBlockedHomologyCoefficientEquivOfIntertwining_homogeneous 
 
 include hσ hpiece in
 /-- If the chain equivalence fixes the coefficient scalars and preserves bidegrees, the induced
-equivalence preserves and reflects the bigrading of `G-hat`. -/
+equivalence preserves and reflects the bigrading of $`\widehat{G}`. -/
 theorem simplyBlockedHomologyEquivOfIntertwining_mem_bigradedHatHomologyPiece_iff
     {g : ℤ × ℤ} {y : (Base).obj (hG.simplyBlockedHomology R i)} :
     hG.simplyBlockedHomologyEquivOfIntertwining R hG' e he y ∈
@@ -279,7 +284,7 @@ variable (K : Type*) [Field K] [CharP K 2] (hG' : G'.IsKnot)
 include he hσ hpiece
 
 /-- A chain equivalence that intertwines the simply blocked differentials, fixes the coefficient
-scalars and preserves bidegrees identifies the bigraded Poincaré series of `G-hat`. -/
+scalars and preserves bidegrees identifies the bigraded Poincaré series of $`\widehat{G}`. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_eq_of_intertwining :
     hG'.bigradedSimplyBlockedHomologyPoincareSeries K j =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i := by
@@ -289,7 +294,7 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_eq_of_intertwining :
 
 /-- A chain equivalence that intertwines the simply blocked differentials, fixes the coefficient
 scalars and preserves bidegrees identifies the Alexander-graded Euler characteristic of
-`G-hat`. -/
+$`\widehat{G}`. -/
 theorem gradedSimplyBlockedHomologyEulerChar_eq_of_intertwining :
     hG'.gradedSimplyBlockedHomologyEulerChar K j = hG.gradedSimplyBlockedHomologyEulerChar K i := by
   rw [gradedSimplyBlockedHomologyEulerChar_eq_euler, gradedSimplyBlockedHomologyEulerChar_eq_euler,

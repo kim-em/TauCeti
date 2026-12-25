@@ -7,15 +7,17 @@ module
 
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 
+set_option doc.verso true
+
 /-!
 # Maslov-homogeneous polynomial grid chains
 
-The `O`-Maslov degree of `V^e · x` is `M_O(x) - 2|e|`. The corresponding
+The $`O`-Maslov degree of $`V^e \cdot x` is $`M_O(x) - 2|e|`. The corresponding
 homogeneous pieces of the polynomial grid chain module are submodules over the
 coefficient ring, not over the polynomial ring. Unlike the integral Alexander
 grading, this grading is defined for every grid diagram. It grades both the
 unblocked differential and the differential that allows rectangles through
-`X`-markings, so it can be used before taking the Alexander associated graded.
+$`X`-markings, so it can be used before taking the Alexander associated graded.
 
 The convention is that of Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and
 Links*, Sections 4.3, 4.6 and Chapter 13.
@@ -29,9 +31,9 @@ open MvPolynomial
 
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R]
 
-/-- Polynomial grid chains homogeneous of `O`-Maslov degree `m`. Each variable
-has degree `-2`; the coefficient at a state `x` therefore has weighted degree
-`m - M_O(x)`. -/
+/-- Polynomial grid chains homogeneous of {name}`O`-Maslov degree {lean}`m`. Each variable
+has degree $`-2`; the coefficient at a state $`x` therefore has weighted degree
+$`m - M_O(x)`. -/
 noncomputable def maslovChainMinusPiece (m : ℤ) : Submodule R (GridChainMinus R n) :=
   ⨅ x : GridState n, (weightedHomogeneousSubmodule R (fun _ : Fin n => (-2 : ℤ))
     (m - G.maslovOℤ x)).comap (FunLike.evalLinearMap _ _ x)

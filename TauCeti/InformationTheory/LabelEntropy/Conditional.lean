@@ -9,6 +9,8 @@ public import TauCeti.InformationTheory.LabelEntropy
 public import TauCeti.Probability.ConditionalProbability
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 
+set_option doc.verso true
+
 /-!
 # Conditional entropy as an average
 
@@ -19,7 +21,7 @@ It allows entropy inequalities for probability measures to be applied separately
 
 ## References
 
-* Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University
+* Y. Polyanskiy and Y. Wu, _Information Theory: From Coding to Learning_, Cambridge University
   Press, 2025, §1.4.
 -/
 

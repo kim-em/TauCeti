@@ -7,35 +7,40 @@ module
 
 public import TauCeti.KnotTheory.Hecke.Trace
 public import TauCeti.KnotTheory.Markov.Skein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skein characterization of normalized Hecke traces
 
-The normalized braid trace `MarkovBraid.heckeTrace` and its Markov invariance are defined in
-`TauCeti.KnotTheory.Hecke.Trace` for any Hecke Markov trace, together with its split-unknot
-factor and skein relations. This file proves its characterization by the skein relation and
-normalization.
+The normalized braid trace {name (full := TauCeti.MarkovBraid.heckeTrace)}`MarkovBraid.heckeTrace`
+and its Markov invariance are defined in {module}`TauCeti.KnotTheory.Hecke.Trace` for any Hecke
+Markov trace, together with its split-unknot factor and skein relations. This file proves its
+characterization by the skein relation and normalization.
 
-After importing `TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Basic`, the canonical
-specialization is obtained by taking `τ = ocneanuTrace R q z` and
-`hτ = isMarkovTrace_ocneanuTrace z`. In this case the invariant is the braid-closure invariant
-Jones constructs from the Ocneanu trace; its comparison with the finite-colour Jimbo traces and the
-HOMFLY polynomial is proved in `TauCeti.KnotTheory.Hecke.Homfly`, its regular Laurent
+After importing {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.OcneanuTrace.Basic`, the
+canonical specialization is obtained by taking $`\tau = \operatorname{ocneanuTrace}(R, q, z)` and
+`hτ = isMarkovTrace_ocneanuTrace z`. In this case the invariant is the braid-closure invariant Jones
+constructs from the Ocneanu trace; its comparison with the finite-colour Jimbo traces and the HOMFLY
+polynomial is proved in {module -checked}`TauCeti.KnotTheory.Hecke.Homfly`, its regular Laurent
 polynomial extension across the zero-factor specializations is constructed in
-`TauCeti.KnotTheory.Hecke.Regular`, and its hyperbolic `(α, θ)` specialization is proved in
-`TauCeti.KnotTheory.Hecke.Hyperbolic`. The skein relation itself needs only linearity of `τ`.
+{module -checked}`TauCeti.KnotTheory.Hecke.Regular`, and its hyperbolic $`(\alpha, \theta)`
+specialization is proved in {module -checked}`TauCeti.KnotTheory.Hecke.Hyperbolic`. The skein
+relation itself needs only linearity of $`\tau`.
 
 ## Main results
 
-* `TauCeti.MarkovBraid.eq_heckeTrace_of_skein`: the skein characterization.
-* `TauCeti.MarkovBraid.heckeTrace_eq_pow_componentCount_of_sub_inv_eq_zero`: closed-form evaluation
-  of any normalized Hecke Markov trace at `(q : R) - ↑q⁻¹ = 0` as `C ^ (β.componentCount - 1)`.
+* {forward}`TauCeti.MarkovBraid.eq_heckeTrace_of_skein`: the skein characterization.
+* {forward}`TauCeti.MarkovBraid.heckeTrace_eq_pow_componentCount_of_sub_inv_eq_zero`: closed-form
+  evaluation of any normalized Hecke Markov trace at `(q : R) - ↑q⁻¹ = 0` as
+  `C ^ (β.componentCount - 1)`.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 6.
-* C. Kassel and V. Turaev, *Braid Groups*, Springer GTM 247 (2008), Section 4.2.
+* C. Kassel and V. Turaev, _Braid Groups_, Springer GTM 247 (2008), Section 4.2.
 -/
 
 public section
@@ -47,10 +52,11 @@ open BraidGroup MarkovBraid InfiniteTypeAHeckeAlgebra
 variable {R : Type*} [CommRing R] {q : Rˣ} {z : R}
   {τ : InfiniteTypeAHeckeAlgebra R q →ₗ[R] R} {l : Rˣ} {C : R}
 
-/-- **The skein characterization of the normalized Hecke trace.** A Markov invariant `F`
-satisfying the skein relation `l⁻¹ * F(σᵢ c) - l * F(σᵢ⁻¹ c) = (q - q⁻¹) * F(c)`, multiplied by
-`C` when an uncrossed strand is added, and with value `1` on the unknot, is the normalized Hecke
-trace. In particular this applies to the Ocneanu trace. -/
+/-- *The skein characterization of the normalized Hecke trace.* A Markov invariant {lean}`F`
+satisfying the skein relation
+$`l^{-1} \cdot F(\sigma_i(c)) - l \cdot F(\sigma_i^{-1}(c)) = (q - q^{-1}) \cdot F(c)`, multiplied
+by {lean}`C` when an uncrossed strand is added, and with value $`1` on the unknot, is the normalized
+Hecke trace. In particular this applies to the Ocneanu trace. -/
 theorem MarkovBraid.eq_heckeTrace_of_skein (hτ : IsMarkovTrace z τ)
     (hpos : C * l * z = 1)
     (hneg : C * ↑l⁻¹ * (z - ((q : R) - ↑q⁻¹)) = 1) {F : MarkovBraid → R}
@@ -70,9 +76,9 @@ theorem MarkovBraid.eq_heckeTrace_of_skein (hτ : IsMarkovTrace z τ)
     (fun n b ↦ by rw [smul_eq_mul, τ.heckeTrace_strandIncl])
     (by rw [h₁, heckeTrace_one_strand hτ.map_one])
 
-/-- **Zero-factor evaluation of a normalized Hecke trace.** When `(q : R) - ↑q⁻¹ = 0`, any
-normalized Markov trace with normalization parameters `(C, l)` evaluates on every braid closure `β`
-to `C ^ (β.componentCount - 1)`. -/
+/-- *Zero-factor evaluation of a normalized Hecke trace.* When {lean}`(q : R) - ↑q⁻¹ = 0`, any
+normalized Markov trace with normalization parameters $`(C, l)` evaluates on every braid closure
+{lean}`β` to {lean}`C ^ (β.componentCount - 1)`. -/
 theorem MarkovBraid.heckeTrace_eq_pow_componentCount_of_sub_inv_eq_zero (β : MarkovBraid)
     (hτ : IsMarkovTrace z τ) (hpos : C * l * z = 1)
     (hneg : C * ↑l⁻¹ * (z - ((q : R) - ↑q⁻¹)) = 1) (hq : (q : R) - ↑q⁻¹ = 0) :

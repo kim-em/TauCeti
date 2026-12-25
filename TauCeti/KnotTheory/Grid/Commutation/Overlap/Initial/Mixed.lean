@@ -8,46 +8,51 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Initial.Sum
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed partners of common-initial-side overlaps
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram `G`, replacing the line
-`b = finRotate n a`. `GridDiagram.initialOverlapPartners` collects the recuts of the counted
-rectangle--pentagon domains whose two pieces share their initial side and no other side; these
-recuts are pentagon--rectangle domains. This file identifies them without reference to the
-sources: they are exactly the counted pentagon--rectangle domains of two mixed kinds.
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram $`G`, replacing the line $`b = \operatorname{finRotate}(n, a)`.
+{name (full := TauCeti.GridDiagram.initialOverlapPartners)}`GridDiagram.initialOverlapPartners`
+collects the recuts of the counted rectangle--pentagon domains whose two pieces share their initial
+side and no other side; these recuts are pentagon--rectangle domains. This file identifies them
+without reference to the sources: they are exactly the counted pentagon--rectangle domains of two
+mixed kinds.
 
-* The rectangle starts on `b`, where the pentagon ends, with no other common side, and the turn
+* The rectangle starts on $`b`, where the pentagon ends, with no other common side, and the turn
   row lies outside the rectangle's rows. Both pieces then start in the same row, and emptiness
   puts the rectangle's top row strictly inside the pentagon's rows, above the turn row.
 * The rectangle ends where the pentagon starts, with no other common side, and the pentagon's
   bottom row lies strictly between the rectangle's bottom row and the pentagon's top row.
 
 In both cases the generic empty-rectangle recut consists of two rectangles sharing their initial
-side, the second ending on `b` and containing the turn row: a rectangle followed by a pentagon.
+side, the second ending on $`b` and containing the turn row: a rectangle followed by a pentagon.
 The two composite domains cover the same squares with the same multiplicities, so the recut is a
 counted common-initial-side source, and the original domain is its partner. Conversely, the
 recut of a common-initial-side source is of one of these two kinds, according to the column order
 of the two terminal sides. In the first kind the turn row lies in the pentagon's rows of the
 source, which are disjoint from its rectangle's rows.
 
-In particular, a counted pentagon--rectangle domain whose rectangle starts on `b` with no other
+In particular, a counted pentagon--rectangle domain whose rectangle starts on $`b` with no other
 common side is either a partner of a common-initial-side source or cut at the turn point
-(`GridDiagram.pentagonRectangleTurnCuts`).
+({name (scope := "TauCeti.KnotTheory.Grid.Commutation.TurnCut")}`GridDiagram.pentagonRectangleTurnCuts`).
 
 ## Main results
 
-* `TauCeti.GridPentagonRectangleDecomposition.hasOneCommonSide_of_left_eq_right` and
-  `TauCeti.GridPentagonRectangleDecomposition.hasOneCommonSide_of_right_eq_left`: the two mixed
-  orientations with distinct other sides share exactly one side column.
-* `TauCeti.GridDiagram.mem_initialOverlapPartners_iff_sides`: the partners of the
+* {forward}`TauCeti.GridPentagonRectangleDecomposition.hasOneCommonSide_of_left_eq_right` and
+  {forward}`TauCeti.GridPentagonRectangleDecomposition.hasOneCommonSide_of_right_eq_left`: the two
+  mixed orientations with distinct other sides share exactly one side column.
+* {forward}`TauCeti.GridDiagram.mem_initialOverlapPartners_iff_sides`: the partners of the
   common-initial-side sources are the counted pentagon--rectangle domains of the two kinds above.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -85,9 +90,9 @@ private theorem second_right_eq_of_middle_eq_swapRows {D : GridRectangleDecompos
     ((GridRectangleBetween.top_def _).symm.trans htop)
   rwa [GridState.swapRows_apply, Equiv.swap_apply_eq_iff, Equiv.swap_apply_of_ne_of_ne hu hv] at h
 
-/-- If the intermediate state of a two-step decomposition exchanges the rows `u` and `v` of the
-source state and the second rectangle starts in row `v`, the source state has row `u` on its
-initial side. -/
+/-- If the intermediate state of a two-step decomposition exchanges the rows {lean}`u` and {lean}`v`
+of the source state and the second rectangle starts in row {lean}`v`, the source state has row
+{lean}`u` on its initial side. -/
 private theorem source_second_left_eq_of_middle_eq_swapRows {D : GridRectangleDecomposition x z}
     {u v : Fin n} (hmiddle : D.middle = x.swapRows u v) (hbottom : D.second.bottom = v) :
     x D.second.left = u := by

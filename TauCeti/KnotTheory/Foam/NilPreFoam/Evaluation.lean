@@ -9,67 +9,72 @@ public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import TauCeti.Algebra.Algebra.Frobenius.Coalgebra.Graded
 public import TauCeti.KnotTheory.Foam.NilPreFoam.Basic
 public import TauCeti.KnotTheory.Khovanov.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unoriented Bar-Natan evaluation of nilvalent prefoams
 
-Let `A` be an algebra over a commutative semiring `R` with a comultiplication `Δ` and a counit
-`ε`, and let `h = m ∘ Δ` be its handle operator (`Coalgebra.handleOp`). The Bar-Natan
-evaluation of a closed connected orientable surface of genus `g` decorated by `a : A` is
-`ε (h^g a)`, and the evaluation of a closed surface is the product of the evaluations of its
-components.
+Let $`A` be an algebra over a commutative semiring $`R` with a comultiplication $`\Delta` and a
+counit $`\varepsilon`, and let $`h = m \circ \Delta` be its handle operator
+({name}`Coalgebra.handleOp`). The Bar-Natan evaluation of a closed connected orientable surface of
+genus $`g` decorated by $`a : A` is $`\varepsilon(h^g(a))`, and the evaluation of a closed surface
+is the product of the evaluations of its components.
 
 In the unoriented Bar-Natan theory with the identity as Frobenius involution, a reflection of a
-boundary circle acts by the identity of `A`. A Klein bottle is then evaluated like a torus, and
-more generally a nonorientable surface with `2m` crosscaps like an orientable surface of genus
-`m`. Only even crosscap numbers occur in the nilvalent prefoams of `TauCeti.NilPreFoam`, so a
-component of surface type `s` is evaluated by `ε ∘ h^n` with `n = SurfaceType.handles s`, and the
-evaluation of a component depends only on its Euler characteristic `2 - 2n`.
+boundary circle acts by the identity of $`A`. A Klein bottle is then evaluated like a torus, and
+more generally a nonorientable surface with $`2m` crosscaps like an orientable surface of genus
+$`m`. Only even crosscap numbers occur in the nilvalent prefoams of {name}`TauCeti.NilPreFoam`, so a
+component of surface type $`s` is evaluated by $`\varepsilon \circ h^n` with
+{forward_lean (ns := TauCeti.NilPreFoam.Iso)}`n = SurfaceType.handles s`, and the evaluation of a
+component depends only on its Euler characteristic $`2 - 2n`.
 
 The evaluation of a decorated nilvalent prefoam is multilinear in the decorations of its
 components. It only reads the surface types of the components: for a prefoam with boundary it is
 the evaluation of the closed surface obtained by capping every boundary circle with an
 undecorated disk, and for a closed prefoam it is the Bar-Natan evaluation.
 
-When `A` is a Frobenius algebra, `h` is multiplication by the handle element `H = m (Δ 1)`
-(`Coalgebra.handleElem`), so a component of type `s` decorated by `a` evaluates to
-`ε (a * H ^ s.handles)`. If `A` is `ℤ`-graded and `ε` has degree `-2c`, the evaluation of a
-component decorated in degree `p` vanishes unless `p = c * χ`, where `χ` is the Euler
-characteristic of its capped surface type: a closed foam whose degree, decoration degree minus
-`c` times Euler characteristic, is nonzero evaluates to zero.
+When $`A` is a Frobenius algebra, $`h` is multiplication by the handle element $`H = m (\Delta 1)`
+({name}`Coalgebra.handleElem`), so a component of type $`s` decorated by $`a` evaluates to
+$`\varepsilon(a \cdot H^{\operatorname{handles}(s)})`. If $`A` is $`\mathbb{Z}`-graded and
+$`\varepsilon` has degree $`-2c`, the evaluation of a component decorated in degree $`p` vanishes
+unless $`p = c \cdot \chi`, where $`\chi` is the Euler characteristic of its capped surface type: a
+closed foam whose degree, decoration degree minus $`c` times Euler characteristic, is nonzero
+evaluates to zero.
 
 ## Main definitions
 
-* `TauCeti.SurfaceType.barNatanEval`: the evaluation `ε ∘ h ^ s.handles` of a closed connected
-  surface of type `s`.
-* `TauCeti.NilPreFoam.barNatanEval`: the evaluation of a nilvalent prefoam, multilinear in the
-  decorations of its components.
+* {forward}`TauCeti.SurfaceType.barNatanEval`: the evaluation
+  $`\varepsilon \circ h^{\operatorname{handles}(s)}` of a closed connected surface of type $`s`.
+* {forward}`TauCeti.NilPreFoam.barNatanEval`: the evaluation of a nilvalent prefoam, multilinear in
+  the decorations of its components.
 
 ## Main results
 
-* `TauCeti.SurfaceType.barNatanEval_apply`: for a Frobenius algebra, a surface of type `s`
-  decorated by `a` evaluates to `ε (a * H ^ s.handles)`.
-* `TauCeti.SurfaceType.barNatanEval_eq_of_eulerChar_eq`: admissible surface types with equal Euler
-  characteristic have equal evaluations; in particular the Klein bottle is evaluated like the
-  torus (`TauCeti.SurfaceType.barNatanEval_nonorientable`).
-* `TauCeti.NilPreFoam.barNatanEval_sum`, `TauCeti.NilPreFoam.barNatanEval_of_isEmpty`: the
-  evaluation is multiplicative under disjoint union, and a prefoam without components evaluates
-  to `1`.
-* `TauCeti.NilPreFoam.Iso.barNatanEval_eq_domDomCongr`: isomorphic prefoams have the same
+* {forward}`TauCeti.SurfaceType.barNatanEval_apply`: for a Frobenius algebra, a surface of type $`s`
+  decorated by $`a` evaluates to $`\varepsilon(a \cdot H^{\operatorname{handles}(s)})`.
+* {forward}`TauCeti.SurfaceType.barNatanEval_eq_of_eulerChar_eq`: admissible surface types with
+  equal Euler characteristic have equal evaluations; in particular the Klein bottle is evaluated
+  like the torus ({forward}`TauCeti.SurfaceType.barNatanEval_nonorientable`).
+* {forward}`TauCeti.NilPreFoam.barNatanEval_sum`,
+  {forward}`TauCeti.NilPreFoam.barNatanEval_of_isEmpty`: the evaluation is multiplicative under
+  disjoint union, and a prefoam without components evaluates to $`1`.
+* {forward}`TauCeti.NilPreFoam.Iso.barNatanEval_eq_domDomCongr`: isomorphic prefoams have the same
   evaluation, after transporting decorations along the bijection of components.
-* `TauCeti.NilPreFoam.barNatanEval_eq_zero_of_sum_ne`: in the graded case, a prefoam whose degree,
-  measured using the capped surface types, is nonzero evaluates to zero.
-* For the Khovanov Frobenius algebra on the dual numbers `R[ε]`: the undecorated sphere, torus and
-  genus-two surface evaluate to `0`, `2` and `0`, the sphere decorated by `ε` evaluates to `1`,
-  and the Klein bottle evaluates to `2`.
+* {forward}`TauCeti.NilPreFoam.barNatanEval_eq_zero_of_sum_ne`: in the graded case, a prefoam whose
+  degree, measured using the capped surface types, is nonzero evaluates to zero.
+* For the Khovanov Frobenius algebra on the dual numbers $`R[\varepsilon]`: the undecorated sphere,
+  torus and genus-two surface evaluate to $`0`, $`2` and $`0`, the sphere decorated by
+  $`\varepsilon` evaluates to $`1`, and the Klein bottle evaluates to $`2`.
 
 ## References
 
-* F. Goertz, L. Marino, P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* F. Goertz, L. Marino, P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Example 2.9, Definition 3.35 and Example 3.38.
-* L. Goertz, P. Wedrich, *Unoriented cobordisms generated by orientable ones*,
+* L. Goertz, P. Wedrich, _Unoriented cobordisms generated by orientable ones_,
   arXiv:2511.19373v2, Propositions 10 and 11.
-* D. Bar-Natan, *Khovanov's homology for tangles and cobordisms*, Geom. Topol. 9 (2005).
+* D. Bar-Natan, _Khovanov's homology for tangles and cobordisms_, Geom. Topol. 9 (2005).
 -/
 
 public section
@@ -89,17 +94,18 @@ section Evaluation
 variable (R A : Type*) [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
   [SMulCommClass R A A] [IsScalarTower R A A] [CoalgebraStruct R A]
 
-/-- The Bar-Natan evaluation `a ↦ ε (h ^ n a)` of a closed connected surface of type `s` with
-`n = s.handles` handles, decorated by `a`, where `h = m ∘ Δ` is the handle operator. A
-nonorientable surface with `2m` crosscaps is evaluated like an orientable surface of genus `m`:
-the reflection of a boundary circle acts by the identity. -/
+/-- The Bar-Natan evaluation $`a \mapsto \varepsilon(h^n(a))` of a closed connected surface of type
+{lean}`s` with $`n` equal to {lean}`s.handles` handles, decorated by $`a`, where
+$`h = m \circ \Delta` is the handle operator. A nonorientable surface with $`2m` crosscaps is
+evaluated like an orientable surface of genus $`m`: the reflection of a boundary circle acts by the
+identity. -/
 def barNatanEval (s : SurfaceType) : A →ₗ[R] R :=
   counit ∘ₗ handleOp R A ^ s.handles
 
 theorem barNatanEval_def (s : SurfaceType) :
     s.barNatanEval R A = counit ∘ₗ handleOp R A ^ s.handles := (rfl)
 
-/-- The Bar-Natan evaluation of a surface type with `n` handles applies the handle operator `n`
+/-- The Bar-Natan evaluation of a surface type with $`n` handles applies the handle operator $`n`
 times and then the counit. -/
 theorem barNatanEval_apply_eq_counit_iterate (s : SurfaceType) (a : A) :
     s.barNatanEval R A a = counit ((handleOp R A)^[s.handles] a) := by
@@ -109,8 +115,8 @@ theorem barNatanEval_apply_eq_counit_iterate (s : SurfaceType) (a : A) :
 @[simp] theorem barNatanEval_orientable_zero : (orientable 0).barNatanEval R A = counit := by
   simp [barNatanEval_def, Module.End.one_eq_id]
 
-/-- A nonorientable surface with `2m` crosscaps is evaluated like an orientable surface of genus
-`m`. In particular the Klein bottle is evaluated like the torus. -/
+/-- A nonorientable surface with $`2m` crosscaps is evaluated like an orientable surface of genus
+{lean}`m`. In particular the Klein bottle is evaluated like the torus. -/
 theorem barNatanEval_nonorientable (m : ℕ) :
     (nonorientable (2 * m)).barNatanEval R A = (orientable m).barNatanEval R A := by
   simp [barNatanEval_def]
@@ -128,21 +134,22 @@ section Frobenius
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Module R A] [SMulCommClass R A A]
   [IsScalarTower R A A] [CoalgebraStruct R A] [Coalgebra.IsFrobenius R A]
 
-/-- For a Frobenius algebra, a surface of type `s` decorated by `a` evaluates to
-`ε (a * H ^ s.handles)`, where `H = m (Δ 1)` is the handle element. -/
+/-- For a Frobenius algebra, a surface of type {lean}`s` decorated by {lean}`a` evaluates to
+$`\varepsilon(a \cdot H^{\operatorname{handles}(s)})`, where $`H = m (\Delta 1)` is the handle
+element. -/
 theorem barNatanEval_apply (s : SurfaceType) (a : A) :
     s.barNatanEval R A a = counit (a * handleElem R A ^ s.handles) := by
   rw [barNatanEval_apply_eq_counit_iterate, iterate_handleOp_apply]
 
-/-- For a Frobenius algebra, the undecorated torus evaluates to `ε H`. -/
+/-- For a Frobenius algebra, the undecorated torus evaluates to $`\varepsilon H`. -/
 theorem barNatanEval_orientable_one_one :
     (orientable 1).barNatanEval R A 1 = counit (handleElem R A) := by
   simp [barNatanEval_apply]
 
 end Frobenius
 
-/-- For a commutative Frobenius algebra with a finite basis indexed by `ι`, the undecorated torus
-evaluates to the rank `Fintype.card ι`. -/
+/-- For a commutative Frobenius algebra with a finite basis indexed by {lean}`ι`, the undecorated
+torus evaluates to the rank {lean}`Fintype.card ι`. -/
 theorem barNatanEval_orientable_one_one_eq_card {R A : Type*} [CommSemiring R] [CommSemiring A]
     [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [Coalgebra R A]
     [Coalgebra.IsFrobenius R A] {ι : Type*} [Fintype ι] (b : Module.Basis ι R A) :
@@ -154,9 +161,9 @@ section Graded
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] (𝒜 : ℤ → Submodule R A)
   [GradedAlgebra 𝒜] [Coalgebra R A] [Coalgebra.IsFrobenius R A]
 
-/-- If the counit has degree `-2c`, the evaluation of an admissible surface type `s` decorated in
-degree `p` vanishes unless `p = c * s.eulerChar`, that is unless the foam degree, decoration
-degree minus `c` times Euler characteristic, is zero. -/
+/-- If the counit has degree $`-2c`, the evaluation of an admissible surface type {lean}`s`
+decorated in degree {lean}`p` vanishes unless {lean}`p = c * s.eulerChar`, that is unless the foam
+degree, decoration degree minus {lean}`c` times Euler characteristic, is zero. -/
 theorem barNatanEval_eq_zero_of_mem_graded {c : ℤ}
     (hε : LinearMap.IsHomogeneous (counit (R := R) (A := A)) 𝒜 (trivialGrading R R) (-2 * c))
     {s : SurfaceType} (hs : s.IsAdmissible) {p : ℤ} {a : A} (ha : a ∈ 𝒜 p)
@@ -185,9 +192,9 @@ variable (R A : Type*) [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R 
   [SMulCommClass R A A] [IsScalarTower R A A] [CoalgebraStruct R A]
 
 /-- The unoriented Bar-Natan evaluation of a nilvalent prefoam, as a multilinear function of the
-decorations of its components: the product over the components `K` of the evaluations
-`SurfaceType.barNatanEval` of their surface types at their decorations. It only reads the surface
-types, so for a prefoam with boundary it is the evaluation of the closed surface obtained by
+decorations of its components: the product over the components $`K` of the evaluations
+{name}`SurfaceType.barNatanEval` of their surface types at their decorations. It only reads the
+surface types, so for a prefoam with boundary it is the evaluation of the closed surface obtained by
 capping each boundary circle with an undecorated disk. -/
 def barNatanEval (F : NilPreFoam C) : (F.Component → A) →ₘₗ[R] R :=
   letI := Fintype.ofFinite F.Component
@@ -201,14 +208,14 @@ theorem barNatanEval_apply (F : NilPreFoam C) [Fintype F.Component] (d : F.Compo
   simp only [barNatanEval, MultilinearMap.compLinearMap_apply, MultilinearMap.mkPiAlgebra_apply]
   congr!
 
-/-- A nilvalent prefoam without components evaluates to `1`. -/
+/-- A nilvalent prefoam without components evaluates to $`1`. -/
 @[simp]
 theorem barNatanEval_of_isEmpty (F : NilPreFoam C) [IsEmpty F.Component] (d : F.Component → A) :
     F.barNatanEval R A d = 1 := by
   have := Fintype.ofFinite F.Component
   simp [barNatanEval_apply]
 
-/-- **Multiplicativity.** The evaluation of a disjoint union is the product of the
+/-- *Multiplicativity.* The evaluation of a disjoint union is the product of the
 evaluations. -/
 @[simp]
 theorem barNatanEval_sum {D : Type u} [Finite D] (F : NilPreFoam C) (G : NilPreFoam D)
@@ -220,7 +227,7 @@ theorem barNatanEval_sum {D : Type u} [Finite D] (F : NilPreFoam C) (G : NilPreF
   rw [barNatanEval_apply, barNatanEval_apply, barNatanEval_apply, Fintype.prod_sum_type]
   simp
 
-/-- **Isomorphism invariance.** Isomorphic prefoams have the same evaluation, after transporting
+/-- *Isomorphism invariance.* Isomorphic prefoams have the same evaluation, after transporting
 the decorations along the bijection of components. -/
 theorem Iso.barNatanEval_eq_domDomCongr {F G : NilPreFoam C} (φ : F.Iso G) :
     G.barNatanEval R A = (F.barNatanEval R A).domDomCongr φ.component := by
@@ -231,8 +238,8 @@ theorem Iso.barNatanEval_eq_domDomCongr {F G : NilPreFoam C} (φ : F.Iso G) :
     ← φ.component.prod_comp]
   simp [φ.surface_component]
 
-/-- The connected closed surface of type `s` decorated by `a` evaluates to
-`s.barNatanEval R A a`. -/
+/-- The connected closed surface of type {lean}`s` decorated by $`a` evaluates to
+$`\operatorname{barNatanEval}(s)(a)`. -/
 @[simp]
 theorem barNatanEval_closed (s : SurfaceType) (hs : s.IsAdmissible)
     (d : (closed.{u} s hs).Component → A) :
@@ -253,9 +260,9 @@ section Graded
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] (𝒜 : ℤ → Submodule R A)
   [GradedAlgebra 𝒜] [Coalgebra R A] [Coalgebra.IsFrobenius R A]
 
-/-- If the counit has degree `-2c` and some component `K` of a prefoam is decorated in a degree
-`p K` different from `c` times the Euler characteristic of its surface type, the prefoam
-evaluates to zero. -/
+/-- If the counit has degree $`-2c` and some component $`K` of a prefoam is decorated in a degree
+{lean}`p` evaluated at $`K` different from {lean}`c` times the Euler characteristic of its surface
+type, the prefoam evaluates to zero. -/
 theorem barNatanEval_eq_zero_of_exists_ne {c : ℤ}
     (hε : LinearMap.IsHomogeneous (counit (R := R) (A := A)) 𝒜 (trivialGrading R R) (-2 * c))
     (F : NilPreFoam C) {p : F.Component → ℤ} {d : F.Component → A} (hd : ∀ K, d K ∈ 𝒜 (p K))
@@ -266,11 +273,11 @@ theorem barNatanEval_eq_zero_of_exists_ne {c : ℤ}
   exact Finset.prod_eq_zero (Finset.mem_univ K)
     (SurfaceType.barNatanEval_eq_zero_of_mem_graded 𝒜 hε (F.isAdmissible_surface K) (hd K) hK)
 
-/-- **Degree.** If the counit has degree `-2c`, a prefoam evaluates to zero when the total
-degree of its decorations minus `c` times the sum of the Euler characteristics of its
+/-- *Degree.* If the counit has degree $`-2c`, a prefoam evaluates to zero when the total
+degree of its decorations minus {lean}`c` times the sum of the Euler characteristics of its
 component surface types is nonzero. These are the closed surfaces obtained by capping every
 boundary circle; for a closed prefoam their Euler characteristics equal those of its
-components (`eulerChar_eq_surface_eulerChar`). -/
+components ({name}`eulerChar_eq_surface_eulerChar`). -/
 theorem barNatanEval_eq_zero_of_sum_ne {c : ℤ}
     (hε : LinearMap.IsHomogeneous (counit (R := R) (A := A)) 𝒜 (trivialGrading R R) (-2 * c))
     (F : NilPreFoam C) [Fintype F.Component] {p : F.Component → ℤ} {d : F.Component → A}
@@ -295,30 +302,30 @@ variable (R : Type*) [CommSemiring R]
 
 namespace SurfaceType
 
-/-- For the Khovanov Frobenius algebra, the undecorated sphere evaluates to `0`. -/
+/-- For the Khovanov Frobenius algebra, the undecorated sphere evaluates to $`0`. -/
 theorem barNatanEval_orientable_zero_dualNumber_one :
     (orientable 0).barNatanEval R R[ε] 1 = 0 := by
   simp
 
-/-- For the Khovanov Frobenius algebra, the sphere decorated by `ε` evaluates to `1`. -/
+/-- For the Khovanov Frobenius algebra, the sphere decorated by $`\varepsilon` evaluates to $`1`. -/
 theorem barNatanEval_orientable_zero_dualNumber_eps :
     (orientable 0).barNatanEval R R[ε] ε = 1 := by
   simp
 
-/-- For the Khovanov Frobenius algebra, the undecorated torus evaluates to `2`. -/
+/-- For the Khovanov Frobenius algebra, the undecorated torus evaluates to $`2`. -/
 theorem barNatanEval_orientable_one_dualNumber_one :
     (orientable 1).barNatanEval R R[ε] 1 = 2 := by
   rw [barNatanEval_orientable_one_one, counit_handleElem_eq_two]
 
 /-- For the Khovanov Frobenius algebra, every decorated orientable surface of genus at least two
-evaluates to `0`, since the square of the handle element vanishes. -/
+evaluates to $`0`, since the square of the handle element vanishes. -/
 theorem barNatanEval_orientable_dualNumber_eq_zero_of_two_le {g : ℕ} (hg : 2 ≤ g) (a : R[ε]) :
     (orientable g).barNatanEval R R[ε] a = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hg
   rw [barNatanEval_apply, handles_orientable, pow_add, handleElem_sq]
   simp
 
-/-- For the Khovanov Frobenius algebra, the undecorated Klein bottle evaluates to `2`. -/
+/-- For the Khovanov Frobenius algebra, the undecorated Klein bottle evaluates to $`2`. -/
 theorem barNatanEval_nonorientable_two_dualNumber_one :
     (nonorientable 2).barNatanEval R R[ε] 1 = 2 := by
   simp [barNatanEval_apply]
@@ -327,11 +334,11 @@ end SurfaceType
 
 namespace NilPreFoam
 
-/-- For the Khovanov Frobenius algebra, the undecorated torus evaluates to `2`. -/
+/-- For the Khovanov Frobenius algebra, the undecorated torus evaluates to $`2`. -/
 theorem barNatanEval_torus_dualNumber : torus.{u}.barNatanEval R R[ε] 1 = 2 := by
   rw [barNatanEval_closed, Pi.one_apply, SurfaceType.barNatanEval_orientable_one_dualNumber_one]
 
-/-- For the Khovanov Frobenius algebra, the undecorated Klein bottle evaluates to `2`, like the
+/-- For the Khovanov Frobenius algebra, the undecorated Klein bottle evaluates to $`2`, like the
 torus. -/
 theorem barNatanEval_kleinBottle_dualNumber : kleinBottle.{u}.barNatanEval R R[ε] 1 = 2 := by
   rw [barNatanEval_kleinBottle, barNatanEval_torus_dualNumber]

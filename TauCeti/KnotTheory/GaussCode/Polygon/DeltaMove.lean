@@ -13,60 +13,66 @@ import TauCeti.LinearAlgebra.AffineSpace.Basis
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.AffineSpace.Triangle.Exit
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Δ-moves that do not change the Gauss code
 
-A Δ-move (`Polygon.IsDeltaMove`) replaces edge `i` of a polygonal knot `poly`, from vertex `i` to
-the next vertex, by the two other sides of a triangle through a new vertex `c`: the polygon becomes
-`poly.insertVertex i c`. In the argument that diagrams of combinatorially equivalent polygonal
-knots are related by Reidemeister moves (Lickorish, Chapter 1; Burde–Zieschang, Chapter 1), the
-Δ-moves are cut into small ones, and the effect of each on the diagram is read off from how the
-projection of its triangle meets the rest of the diagram. This file treats the two cases in which
-the diagram only changes by a planar isotopy, so that the Gauss code is unchanged.
+A Δ-move ({name}`Polygon.IsDeltaMove`) replaces edge $`i` of a polygonal knot
+$`\operatorname{poly}`, from vertex $`i` to the next vertex, by the two other sides of a triangle
+through a new vertex $`c`: the polygon becomes {name}`Polygon.insertVertex` of
+$`\operatorname{poly}` at $`i` with new vertex $`c` (poly, i, c). In the argument that diagrams of
+combinatorially equivalent polygonal knots are related by Reidemeister moves (Lickorish, Chapter 1;
+Burde–Zieschang, Chapter 1), the Δ-moves are cut into small ones, and the effect of each on the
+diagram is read off from how the projection of its triangle meets the rest of the diagram. This file
+treats the two cases in which the diagram only changes by a planar isotopy, so that the Gauss code
+is unchanged.
 
-**No strand meets the moved edges** (`Polygon.gaussCode_insertVertex_of_disjoint`): if, for the
-projection along `d`, edge `i` of `poly` contains no double point, and the two sides through `c`
-contain no double point of `poly.insertVertex i c`, then the two Gauss codes are equal whenever the
-projection is regular for both polygons. The Δ-move condition itself is not needed: the hypotheses
-only concern the edges that change. Under these hypotheses both polygons have the same double
-points (`Polygon.doublePoints_insertVertex_of_disjoint`), lying on the edges they share, and away
-from edge `i` the two traversals differ by an increasing change of time running along the same
-edges (`Polygon.exists_strictMono_boundaryParam_insertVertex`). So the crossing times correspond in
-order, at the same points and along edges with the same directions, and
-`Polygon.gaussCode_eq_of_strictMono` applies.
+*No strand meets the moved edges* ({forward}`Polygon.gaussCode_insertVertex_of_disjoint`): if, for
+the projection along $`d`, edge $`i` of $`\operatorname{poly}` contains no double point, and the two
+sides through $`c` contain no double point of
+$`\operatorname{insertVertex}(\operatorname{poly}, i, c)`, then the two Gauss codes are equal
+whenever the projection is regular for both polygons. The Δ-move condition itself is not needed: the
+hypotheses only concern the edges that change. Under these hypotheses both polygons have the same
+double points ({name}`Polygon.doublePoints_insertVertex_of_disjoint`), lying on the edges they
+share, and away from edge $`i` the two traversals differ by an increasing change of time running
+along the same edges ({name}`Polygon.exists_strictMono_boundaryParam_insertVertex`). So the crossing
+times correspond in order, at the same points and along edges with the same directions, and
+{name}`Polygon.gaussCode_eq_of_strictMono` applies.
 
-**One strand slides across the triangle** (`Polygon.gaussCode_insertVertex_of_crossing`): suppose
-that the triangle `D = a a' c`, with `a = poly i` and `a'` the next vertex, projects onto a
-nondegenerate triangle `T`, that edge `j` crosses edge `i` in the diagram, and that apart from edges
-`i` and `j` the polygon meets the prism over `T` only in `a` and `a'`. Read edge `j` in the
-barycentric coordinates of `T` (Mathlib's `AffineBasis.coord`); along the edge they are affine
-functions of the parameter. The edge enters `T` across the side `a a'` and its endpoints lie outside
-`T`, so it leaves `T` across one of the two other sides, the projections of the new edges, at a
-single point, which is not a vertex (`TauCeti.exists_triangle_exit`). So after the move edge `j`
-crosses the new edges exactly once, at the point `y` of the new edges over the point `y'` where it
-leaves `T`, and every other crossing is unchanged. The crossing has only slid along edge `j`, from
-`x'` to `y'`, past no other crossing, and from `x` on edge `i` to `y`. It stays on the same side:
-the segment from `x` to `y` lies in `D` and the segment from `x'` to `y'` on edge `j`, which `D`
-does not meet, so their difference never crosses zero along the way
-(`Affine.Simplex.pos_iff_pos_of_disjoint`). It keeps its sign: the determinant of the edge
-directions with `d`, as a function of the direction of the moving strand, vanishes on `y - x`, and
-this forces the old and new directions `a' - a` and `c - a` (or `a' - c`) to give determinants of
-the same sign. The codes are then compared by `Polygon.gaussCode_eq_of_strictMonoOn`, which allows
-crossing points to move.
+*One strand slides across the triangle* ({forward}`Polygon.gaussCode_insertVertex_of_crossing`):
+suppose that the triangle $`D = a a' c`, with $`a = \operatorname{poly}(i)` and $`a'` the next
+vertex, projects onto a nondegenerate triangle $`T`, that edge $`j` crosses edge $`i` in the
+diagram, and that apart from edges $`i` and $`j` the polygon meets the prism over $`T` only in $`a`
+and $`a'`. Read edge $`j` in the barycentric coordinates of $`T` (Mathlib's
+{name}`AffineBasis.coord`); along the edge they are affine functions of the parameter. The edge
+enters $`T` across the side $`a a'` and its endpoints lie outside $`T`, so it leaves $`T` across one
+of the two other sides, the projections of the new edges, at a single point, which is not a vertex
+({name}`TauCeti.exists_triangle_exit`). So after the move edge $`j` crosses the new edges exactly
+once, at the point $`y` of the new edges over the point $`y'` where it leaves $`T`, and every other
+crossing is unchanged. The crossing has only slid along edge $`j`, from $`x'` to $`y'`, past no
+other crossing, and from $`x` on edge $`i` to $`y`. It stays on the same side: the segment from $`x`
+to $`y` lies in $`D` and the segment from $`x'` to $`y'` on edge $`j`, which $`D` does not meet, so
+their difference never crosses zero along the way ({name}`Affine.Simplex.pos_iff_pos_of_disjoint`).
+It keeps its sign: the determinant of the edge directions with $`d`, as a function of the direction
+of the moving strand, vanishes on $`y - x`, and this forces the old and new directions $`a' - a` and
+$`c - a` (or $`a' - c`) to give determinants of the same sign. The codes are then compared by
+{name}`Polygon.gaussCode_eq_of_strictMonoOn`, which allows crossing points to move.
 
 ## Main results
 
-* `Polygon.gaussCode_insertVertex_of_disjoint`: a Δ-move whose moved edges carry no crossings does
-  not change the Gauss code of a regular projection.
-* `Polygon.gaussCode_insertVertex_of_crossing`: a Δ-move across which a single strand of the
-  diagram slides does not change the Gauss code of a regular projection.
+* {forward}`Polygon.gaussCode_insertVertex_of_disjoint`: a Δ-move whose moved edges carry no
+  crossings does not change the Gauss code of a regular projection.
+* {forward}`Polygon.gaussCode_insertVertex_of_crossing`: a Δ-move across which a single strand of
+  the diagram slides does not change the Gauss code of a regular projection.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for Δ-moves and the Reidemeister moves they induce on regular projections.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1,
   pp. 2–4, for triangle moves and their effect on link diagrams.
 -/
 
@@ -83,13 +89,14 @@ section Disjoint
 variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ} [NeZero n]
   {poly : Polygon P n} {p₀ : P} {d : V}
 
-/-- **A Δ-move away from the crossings does not change the Gauss code.** Let `poly` be a simple
-polygon in a three-dimensional real affine space, and `poly.insertVertex i c` the simple polygon in
-which edge `i` is replaced by the segments from vertex `i` to `c` and from `c` to the next vertex.
-Suppose that the projection along `d` is regular for both polygons, that edge `i` of `poly`
-contains no double point of `poly`, and that the two new segments contain no double point of
-`poly.insertVertex i c`. Then the two polygons have the same Gauss code. The numbers of crossings
-agree, and the codes are compared together with them. -/
+/-- *A Δ-move away from the crossings does not change the Gauss code.* Let {lean}`poly` be a simple
+polygon in a three-dimensional real affine space, and {lean}`poly.insertVertex i c` the simple
+polygon in which edge {lean}`i` is replaced by the segments from vertex {lean}`i` to {lean}`c` and
+from {lean}`c` to the next vertex. Suppose that the projection along {lean}`d` is regular for both
+polygons, that edge {lean}`i` of {lean}`poly` contains no double point of {lean}`poly`, and that the
+two new segments contain no double point of {lean}`poly.insertVertex i c`. Then the two polygons
+have the same Gauss code. The numbers of crossings agree, and the codes are compared together with
+them. -/
 theorem gaussCode_insertVertex_of_disjoint (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i : Fin n} {c : P}
     (hs' : (poly.insertVertex i c).IsSimple ℝ)
@@ -116,24 +123,25 @@ end Disjoint
 
 /-! ### A strand sliding across the triangle
 
-The proof of `Polygon.gaussCode_insertVertex_of_crossing` runs in five stages, each cut into the
-private lemmas below: the crossing of edges `i` and `j`; the point `y'` where edge `j` leaves the
-projected triangle and the point `y` of the new edges over it; the correspondence of double points;
-the change of time; and the over/under and sign checks. These lemmas are steps of that one
-argument, stated about the data it constructs, and are not meant to be used on their own. Below,
-`π` is the projection along `d`, `a = poly i` and `a' = poly (i + 1)` are the endpoints of edge `i`,
-`D` is the triangle of the Δ-move, `N` is the union of the two new edges, `q` is the polygon
-`poly.insertVertex i c`, and `x = a + r (a' - a)` on edge `i` crosses `x'` at the parameter `s₀`
-of edge `j`. -/
+The proof of {forward}`Polygon.gaussCode_insertVertex_of_crossing` runs in five stages, each cut
+into the private lemmas below: the crossing of edges $`i` and $`j`; the point $`y'` where edge $`j`
+leaves the projected triangle and the point $`y` of the new edges over it; the correspondence of
+double points; the change of time; and the over/under and sign checks. These lemmas are steps of
+that one argument, stated about the data it constructs, and are not meant to be used on their own.
+Below, $`\pi` is the projection along $`d`, $`a = \operatorname{poly}(i)` and
+$`a' = \operatorname{poly}(i + 1)` are the endpoints of edge $`i`, $`D` is the triangle of the
+Δ-move, $`N` is the union of the two new edges, $`q` is the polygon {name}`Polygon.insertVertex` of
+$`\operatorname{poly}` at $`i` with new vertex $`c` (poly, i, c), and $`x = a + r(a' - a)` on edge
+$`i` crosses $`x'` at the parameter $`s_0` of edge $`j`. -/
 
 section CrossingAux
 
 variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ}
   {poly : Polygon P n} {p₀ : P} {d : V}
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if edges `i` and
-`j` of a simple polygon meet in a regular projection along `d` at the pairs `(x, x')` and `(z, w)`,
-then `z = x` and `w = x'`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if edges
+{lean}`i` and {lean}`j` of a simple polygon meet in a regular projection along {lean}`d` at the
+pairs $`(x, x')` and $`(z, w)`, then $`z = x` and $`w = x'`. -/
 private theorem eq_of_mem_edgeSet_of_projAlong_eq (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} (hji : j ≠ i)
     {x x' z w : P} (hx : x ∈ poly.edgeSet ℝ i) (hx' : x' ∈ poly.edgeSet ℝ j)
@@ -142,10 +150,11 @@ private theorem eq_of_mem_edgeSet_of_projAlong_eq (hs : poly.IsSimple ℝ)
     z = x ∧ w = x' :=
   Prod.mk.inj (hπ.subsingleton_setOf_mem_edgeSet hs hji.symm ⟨hz, hw, hπz⟩ ⟨hx, hx', hπx⟩)
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if edges `i` and
-`j` of a simple polygon cross at `x` over `x'` in a regular projection along `d`, then `d ≠ 0`, the
-two edges are distinct, the endpoints of edge `i` do not lie on edge `j`, `x` and `x'` are double
-points lying inside the two edges, and they are the only points of the polygon over `π x`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if edges
+{lean}`i` and {lean}`j` of a simple polygon cross at {lean}`x` over {lean}`x'` in a regular
+projection along {lean}`d`, then $`d \ne 0`, the two edges are distinct, the endpoints of edge
+{lean}`i` do not lie on edge {lean}`j`, {lean}`x` and {lean}`x'` are double points lying inside the
+two edges, and they are the only points of the polygon over $`\pi x`. -/
 private theorem exists_mem_Ioo_of_crossing (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {x x' : P}
     (hx : x ∈ poly.edgeSet ℝ i) (hx' : x' ∈ poly.edgeSet ℝ j) (hxx' : x ≠ x')
@@ -186,10 +195,11 @@ private theorem exists_mem_Ioo_of_crossing (hs : poly.IsSimple ℝ)
     · exact hπ.apply_notMem_doublePoints j (by simpa using hx'DP)
     · exact hπ.apply_notMem_doublePoints _ (by simpa using hx'DP)
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: when the
-triangle of a Δ-move projects onto a nondegenerate triangle of the plane `V ⧸ ℝ ∙ d`, the projected
-vertices form an affine basis `β`, the projection is injective on the triangle, and a point of the
-plane lies in the projected triangle if and only if its coordinates in `β` are nonnegative. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: when the
+triangle of a Δ-move projects onto a nondegenerate triangle of the plane $`V / \mathbb{R} \cdot d`,
+the projected vertices form an affine basis $`\beta`, the projection is injective on the triangle,
+and a point of the plane lies in the projected triangle if and only if its coordinates in $`\beta`
+are nonnegative. -/
 private theorem exists_affineBasis_projAlong {i : Fin n} {c : P} (hΔ : poly.IsDeltaMove ℝ i c)
     (hT : AffineIndependent ℝ ![projAlong ℝ p₀ d (poly i),
       projAlong ℝ p₀ d (poly (finRotate n i)), projAlong ℝ p₀ d c])
@@ -232,9 +242,10 @@ private theorem exists_affineBasis_projAlong {i : Fin n} {c : P} (hΔ : poly.IsD
     · rw [hπcomb _ hw, β.affineCombination_coord_eq_self]
 
 variable [NeZero n] in
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if every point
-of an edge other than edges `i` and `j` projecting into `π D` is `a` or `a'`, which do not lie on
-edge `j`, then the endpoints of edge `j` project outside `π D`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: if every
+point of an edge other than edges {lean}`i` and {lean}`j` projecting into $`\pi D` is $`a` or $`a'`,
+which do not lie on edge {lean}`j`, then the endpoints of edge {lean}`j` project outside $`\pi D`.
+-/
 private theorem projAlong_notMem_image_closedInterior (hs : poly.IsSimple ℝ) {i j : Fin n}
     {c : P} (hΔ : poly.IsDeltaMove ℝ i c)
     (hprism : ∀ k, k ≠ i → k ≠ j → ∀ z ∈ poly.edgeSet ℝ k,
@@ -263,8 +274,8 @@ private theorem projAlong_notMem_image_closedInterior (hs : poly.IsSimple ℝ) {
   · rw [← h]
     exact hvj'
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge `j` avoids
-the projections of the three vertices of the triangle of the Δ-move. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge
+{lean}`j` avoids the projections of the three vertices of the triangle of the Δ-move. -/
 private theorem projAlong_edgePath_ne (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d))
     {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -286,11 +297,11 @@ private theorem projAlong_edgePath_ne (hπ : poly.IsRegularProjection ℝ (projA
     (hc h ▸ hpj) (by simpa using hΔ.triangle.point_mem_closedInterior 2)
 
 variable [NeZero n] in
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: in the
-coordinates `f k` of an affine basis `β` on the projected vertices of the triangle of the Δ-move,
-edge `j`, which crosses edge `i` at the parameter `s₀`, satisfies the hypotheses of
-`TauCeti.exists_triangle_exit`, and so leaves the projected triangle at a single parameter
-`s₁`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: in the
+coordinates $`f(k)` of an affine basis {lean}`β` on the projected vertices of the triangle of the
+Δ-move, edge {lean}`j`, which crosses edge {lean}`i` at the parameter {lean}`s₀`, satisfies the
+hypotheses of {name}`TauCeti.exists_triangle_exit`, and so leaves the projected triangle at a single
+parameter $`s_1`. -/
 private theorem exists_triangle_exit_edgePath (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -344,9 +355,10 @@ private theorem exists_triangle_exit_edgePath (hs : poly.IsSimple ℝ)
     refine (hv hs).2.2 ?_
     rw [hext 2 fun k ↦ by fin_cases k <;> simp <;> linarith [hsum s], hβ2]
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the two new
-edges project onto the sides from `β 0` to `β 2` and from `β 2` to `β 1` of the projected
-triangle, so on them coordinate `1` or coordinate `0` vanishes, and the others are nonnegative. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the two
+new edges project onto the sides from {lean}`β 0` to {lean}`β 2` and from {lean}`β 2` to {lean}`β 1`
+of the projected triangle, so on them coordinate $`1` or coordinate $`0` vanishes, and the others
+are nonnegative. -/
 private theorem coord_projAlong_of_mem_union {i : Fin n} {c : P}
     {β : AffineBasis (Fin 3) ℝ (V ⧸ ℝ ∙ d)}
     (hβ0 : projAlong ℝ p₀ d (poly i) = β 0)
@@ -366,10 +378,11 @@ private theorem coord_projAlong_of_mem_union {i : Fin n} {c : P}
     exact ⟨.inr ⟨by ring, by linarith [ht.1]⟩, by linarith [ht.2]⟩
 
 variable [NeZero n] in
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge `j`, which
-crosses edge `i` at the parameter `s₀`, leaves `π D` at a parameter `s₁`, at its point `y'` over a
-point of one of the new edges. Between `s₀` and `s₁` it runs over `π D`; it meets the projection of
-the new edges only at `s₁`; and `x` does not lie over the new edges. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge
+{lean}`j`, which crosses edge {lean}`i` at the parameter {lean}`s₀`, leaves $`\pi D` at a parameter
+$`s_1`, at its point $`y'` over a point of one of the new edges. Between {lean}`s₀` and $`s_1` it
+runs over $`\pi D`; it meets the projection of the new edges only at $`s_1`; and $`x` does not lie
+over the new edges. -/
 private theorem exists_exit (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -431,10 +444,11 @@ private theorem exists_exit (hs : poly.IsSimple ℝ)
       rw [hβ1, hβ2, β.coord_lineMap, ← hf]
       fin_cases k <;> simp [lineMap_apply_ring'] <;> linarith
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point
-`y = a + ρ (c - a)` of the first new edge over `y'`, with `0 < ρ < 1`, lies in `D` and is reached
-at the time `i + ρ` of `q`. The direction `c - a` of `q` there gives a linear form `L` vanishing on
-`y - x` the sign of `a' - a`, since `ρ L (c - a) = r L (a' - a)`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point
+$`y = a + \rho (c - a)` of the first new edge over {lean}`y'`, with $`0 < \rho < 1`, lies in $`D`
+and is reached at the time $`i + \rho` of $`q`. The direction $`c - a` of $`q` there gives a linear
+form {lean}`L` vanishing on $`y - x` the sign of $`a' - a`, since $`\rho L (c - a) = r L (a' - a)`.
+-/
 private theorem exists_lift_left {i : Fin n} {c : P} (hΔ : poly.IsDeltaMove ℝ i c)
     {L : V →ₗ[ℝ] ℝ} {r ρ : ℝ} {y' : P} (hr : r ∈ Ioo (0 : ℝ) 1) (hρ : ρ ∈ Ioo (0 : ℝ) 1)
     (hπy : projAlong ℝ p₀ d (lineMap (poly i) c ρ) = projAlong ℝ p₀ d y')
@@ -465,10 +479,11 @@ private theorem exists_lift_left {i : Fin n} {c : P} (hΔ : poly.IsDeltaMove ℝ
     have h := congrArg SignType.sign h
     rwa [sign_mul, sign_mul, sign_pos hρ.1, sign_pos hr.1, one_mul, one_mul] at h
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point
-`y = c + t (a' - c)` of the second new edge over `y'`, with `0 < t < 1`, lies in `D` and is reached
-at the time `i + 1 + t` of `q`. The direction `a' - c` of `q` there gives a linear form `L`
-vanishing on `y - x` the sign of `a' - a`, since `(1 - t) L (a' - c) = (1 - r) L (a' - a)`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point
+$`y = c + t(a' - c)` of the second new edge over {lean}`y'`, with $`0 < t < 1`, lies in $`D` and is
+reached at the time $`i + 1 + t` of $`q`. The direction $`a' - c` of $`q` there gives a linear form
+{lean}`L` vanishing on $`y - x` the sign of $`a' - a`, since
+$`(1 - t) L(a' - c) = (1 - r) L(a' - a)`. -/
 private theorem exists_lift_right {i : Fin n} {c : P} (hΔ : poly.IsDeltaMove ℝ i c)
     {L : V →ₗ[ℝ] ℝ} {r t : ℝ} {y' : P} (hr : r ∈ Ioo (0 : ℝ) 1) (ht : t ∈ Ioo (0 : ℝ) 1)
     (hπy : projAlong ℝ p₀ d (lineMap c (poly (finRotate n i)) t) = projAlong ℝ p₀ d y')
@@ -501,10 +516,10 @@ private theorem exists_lift_right {i : Fin n} {c : P} (hΔ : poly.IsDeltaMove �
     rwa [sign_mul, sign_mul, sign_pos (sub_pos.2 ht.2), sign_pos (sub_pos.2 hr.2), one_mul,
       one_mul] at h
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the only double
-point on edge `i` is its crossing point `x` with edge `j`. The partner of another one would lie on
-an edge other than edges `i` and `j`, over `π D`, so it would be `a` or `a'`, which are not double
-points. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the only
+double point on edge {lean}`i` is its crossing point {lean}`x` with edge {lean}`j`. The partner of
+another one would lie on an edge other than edges {lean}`i` and {lean}`j`, over $`\pi D`, so it
+would be $`a` or $`a'`, which are not double points. -/
 private theorem eq_of_mem_edgeSet_of_mem_doublePoints (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hΔ : poly.IsDeltaMove ℝ i c)
@@ -527,8 +542,9 @@ private theorem eq_of_mem_edgeSet_of_mem_doublePoints (hs : poly.IsSimple ℝ)
     exact (hne (hπ.eq_vertex_of_apply_eq _ (subset_iUnion (poly.edgeSet ℝ) i hz)
       hπeq.symm).symm).elim
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: between the
-parameters `s₀` and `s₁`, along which edge `j` runs over `π D`, its only double point is `x'`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: between
+the parameters {lean}`s₀` and {lean}`s₁`, along which edge {lean}`j` runs over $`\pi D`, its only
+double point is $`x'`. -/
 private theorem eq_of_mem_uIcc_of_mem_doublePoints (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hΔ : poly.IsDeltaMove ℝ i c)
@@ -558,11 +574,12 @@ private theorem eq_of_mem_uIcc_of_mem_doublePoints (hs : poly.IsSimple ℝ)
     exact (hne (hπ.eq_vertex_of_apply_eq _ (subset_iUnion (poly.edgeSet ℝ) j ⟨s, hsI, rfl⟩)
       hπeq.symm).symm).elim
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point `w` of
-`q` other than a point `z` of the new edges, with the same projection, is the point `y'` of edge
-`j`, and then `z` is the point `y` over `y'`. The point `w` cannot lie on the new edges, on which
-`π` is injective, nor on an edge of `poly` other than edges `i` and `j`, which carries no point over
-`π D` but the vertices `a` and `a'` of `q`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: a point
+{lean}`w` of $`q` other than a point {lean}`z` of the new edges, with the same projection, is the
+point $`y'` of edge {lean}`j`, and then {lean}`z` is the point {lean}`y` over $`y'`. The point
+{lean}`w` cannot lie on the new edges, on which $`\pi` is injective, nor on an edge of {lean}`poly`
+other than edges {lean}`i` and {lean}`j`, which carries no point over $`\pi D` but the vertices $`a`
+and $`a'` of $`q`. -/
 private theorem eq_of_mem_union_of_apply_eq {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))
     (hΔ : poly.IsDeltaMove ℝ i c)
@@ -598,13 +615,13 @@ private theorem eq_of_mem_union_of_apply_eq {i j : Fin n} {c : P}
     exact (hne (this h.symm).symm).elim
 
 variable [NeZero n] in
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge `j` leaves
-`π D` at its point `y'` at a parameter `s₁`, over a point `y` of the new edges, reached at a
-time `τy` of `q` along an edge whose direction gives `L = det (·, w, d)` the sign of `a' - a`, for
-the direction `w` of edge `j`. The points `y` and `y'` form a double point of `q`, and `x` does not
-lie on `q`; the only double point of `poly` on edge `j` from `x'` to
-`y'` is `x'`; and a point of the new edges sharing its projection with another point of `q` is
-`y`, the other point being `y'`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: edge
+{lean}`j` leaves $`\pi D` at its point $`y'` at a parameter $`s_1`, over a point $`y` of the new
+edges, reached at a time $`\tau_y` of $`q` along an edge whose direction gives
+$`L = \det (\cdot, w, d)` the sign of $`a' - a`, for the direction $`w` of edge {lean}`j`. The
+points $`y` and $`y'` form a double point of $`q`, and $`x` does not lie on $`q`; the only double
+point of {lean}`poly` on edge {lean}`j` from $`x'` to $`y'` is $`x'`; and a point of the new edges
+sharing its projection with another point of $`q` is $`y`, the other point being $`y'`. -/
 private theorem exists_slide (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))
@@ -673,10 +690,11 @@ private theorem exists_slide (hs : poly.IsSimple ℝ)
     ⟨-, h'⟩ | ⟨-, h'⟩ <;>
     exact hπ.apply_notMem_doublePoints _ (h' ▸ hxDP)
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
-correspondence `g`, sending `x ↦ y` and `x' ↦ y'` and fixing every other point, maps the double
-points of `poly` to those of `q`. A double point other than `x` and `x'` lies, with its partner,
-off edge `i`, whose only double point is `x`; so both lie on `q`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
+correspondence {lean}`g`, sending $`x \mapsto y` and $`x' \mapsto y'` and fixing every other point,
+maps the double points of {lean}`poly` to those of $`q`. A double point other than {lean}`x` and
+{lean}`x'` lies, with its partner, off edge {lean}`i`, whose only double point is {lean}`x`; so both
+lie on $`q`. -/
 private theorem mapsTo_doublePoints_insertVertex {i : Fin n} {c : P} {g : P → P}
     {x x' y y' : P} (hgx : g x = y) (hgx' : g x' = y') (hgo : ∀ z, z ≠ x → z ≠ x' → g z = z)
     (hDPi : ∀ z ∈ poly.edgeSet ℝ i, z ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d) → z = x)
@@ -703,10 +721,11 @@ private theorem mapsTo_doublePoints_insertVertex {i : Fin n} {c : P} {g : P → 
     exacts [h₁ h', h₂ h']
   exact mem_doublePoints.2 ⟨hoff hzb fun h ↦ h₁ (hDPi z h hz), w, hoff hw hwi, hne, hπeq⟩
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: every double
-point of `q` comes from a double point of `poly` under the correspondence `g`. One on the new edges
-is `y`, its partner being `y'`; otherwise both points lie on edges of `poly` other than edge `i`,
-and form a double point of `poly` other than `x` and `x'`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: every
+double point of $`q` comes from a double point of {lean}`poly` under the correspondence {lean}`g`.
+One on the new edges is {lean}`y`, its partner being {lean}`y'`; otherwise both points lie on edges
+of {lean}`poly` other than edge {lean}`i`, and form a double point of {lean}`poly` other than
+{lean}`x` and {lean}`x'`. -/
 private theorem exists_mem_doublePoints_eq {i : Fin n} {c : P}
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {g : P → P} {x x' y y' : P}
     (hgx : g x = y) (hgx' : g x' = y') (hgo : ∀ z, z ≠ x → z ≠ x' → g z = z)
@@ -746,9 +765,10 @@ section CrossingTimesAux
 
 variable [NeZero n]
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: `i + r` and
-`j + s₀`, the times of `x` and `x'`, are crossing times; the only crossing time on edge `i` is
-`i + r`; and the only crossing time between `j + s₀` and `j + s₁` is `j + s₀`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: $`i + r`
+and $`j + s_0`, the times of $`x` and $`x'`, are crossing times; the only crossing time on edge
+{lean}`i` is $`i + r`; and the only crossing time between $`j + s_0` and $`j + s_1` is $`j + s_0`.
+-/
 private theorem natCast_add_mem_crossingTimes (hs : poly.IsSimple ℝ) {i j : Fin n}
     {r s₀ s₁ : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (hs₀ : s₀ ∈ Ioo (0 : ℝ) 1) (hs₁ : s₁ ∈ Ioo (0 : ℝ) 1)
     (hxDP : lineMap (poly i) (poly (finRotate n i)) r ∈ poly.doublePoints ℝ (projAlong ℝ p₀ d))
@@ -781,11 +801,11 @@ private theorem natCast_add_mem_crossingTimes (hs : poly.IsSimple ℝ) {i j : Fi
       Ioo_subset_Ico_self (ordConnected_Ioo.uIcc_subset hs₀ hs₁ hsu)
     rw [hDPj _ hsu ((mem_crossingTimes_natCast_add_iff j hu).1 ht)]
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: moving the
-crossing time `j + s₀` of `x'` to the time `j + s₁` of `y'` passes no other crossing time, so it is
-increasing on the crossing times. Every crossing time `t` other than `i + r` is moved to a time
-off edge `i`, on the same edge and on the same side of edge `i`, at which `poly` is at the image
-under `g` of its point at time `t`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: moving
+the crossing time $`j + s_0` of $`x'` to the time $`j + s_1` of $`y'` passes no other crossing time,
+so it is increasing on the crossing times. Every crossing time $`t` other than $`i + r` is moved to
+a time off edge {lean}`i`, on the same edge and on the same side of edge {lean}`i`, at which
+{lean}`poly` is at the image under {lean}`g` of its point at time $`t`. -/
 private theorem exists_strictMonoOn_update
     (hbpinj : InjOn poly.boundaryParam (poly.crossingTimes p₀ d)) {i j : Fin n} (hji : j ≠ i)
     {r s₀ s₁ : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (hs₀ : s₀ ∈ Ioo (0 : ℝ) 1) (hs₁ : s₁ ∈ Ioo (0 : ℝ) 1)
@@ -839,11 +859,12 @@ private theorem exists_strictMonoOn_update
     rwa [add_sub_cancel] at this
   exact hside.imp (fun h ↦ ⟨h, h⟩) fun h ↦ ⟨h, h⟩
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the change of
-time `φ`, sending the time `i + r` of `x` to the time `τy` of `y`, and otherwise moving the time
-`j + s₀` of `x'` to the time `j + s₁` of `y'` and reparametrizing for the inserted vertex, is
-increasing on the crossing times, maps them onto those of `q`, matches the two boundary
-parametrizations through `g`, and keeps the edge directions at every crossing time but `i + r`. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
+change of time $`\varphi`, sending the time $`i + r` of $`x` to the time {lean}`τy` of {lean}`y`,
+and otherwise moving the time $`j + s_0` of $`x'` to the time $`j + s_1` of $`y'` and
+reparametrizing for the inserted vertex, is increasing on the crossing times, maps them onto those
+of $`q`, matches the two boundary parametrizations through {lean}`g`, and keeps the edge directions
+at every crossing time but $`i + r`. -/
 private theorem exists_strictMonoOn_crossingTimes
     (hbpinj : InjOn poly.boundaryParam (poly.crossingTimes p₀ d)) {i j : Fin n} {c : P}
     (hs' : (poly.insertVertex i c).IsSimple ℝ) (hji : j ≠ i) {r s₀ s₁ τy : ℝ}
@@ -917,10 +938,11 @@ private theorem exists_strictMonoOn_crossingTimes
 
 end CrossingTimesAux
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
-correspondence `g` keeps over/under. At the moved crossing, `x` and `y` lie in `D` and `x'` and
-`y'` on edge `j`, which `D` does not meet, so the heights of `x` over `x'` and of `y` over `y'` have
-the same sign (`Affine.Simplex.pos_iff_pos_of_disjoint`); elsewhere `g` is the identity. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
+correspondence {lean}`g` keeps over/under. At the moved crossing, {lean}`x` and {lean}`y` lie in
+$`D` and {lean}`x'` and {lean}`y'` on edge {lean}`j`, which $`D` does not meet, so the heights of
+{lean}`x` over {lean}`x'` and of {lean}`y` over {lean}`y'` have the same sign
+({name}`Affine.Simplex.pos_iff_pos_of_disjoint`); elsewhere {lean}`g` is the identity. -/
 private theorem exists_pos_smul_eq_vsub {i j : Fin n} {c : P}
     (hΔ : poly.IsDeltaMove ℝ i c) (ha : poly i ∉ poly.edgeSet ℝ j)
     (ha' : poly (finRotate n i) ∉ poly.edgeSet ℝ j) {g : P → P} {x x' y y' : P}
@@ -970,10 +992,10 @@ section Crossing
 variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {n : ℕ} [NeZero n]
   {poly : Polygon P n} {p₀ : P} {d : V}
 
-/-- A stage of `Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the change of
-time `φ` keeps the signs of the crossings. At the moved crossing, the edge of `q` at `φ (i + r)`
-gives `L = det (·, w, d)` the sign of `a' - a`, and edge `j` keeps its direction `w`; at every other
-crossing both edges keep their directions. -/
+/-- A stage of {forward}`Polygon.gaussCode_insertVertex_of_crossing`, private to its proof: the
+change of time {lean}`φ` keeps the signs of the crossings. At the moved crossing, the edge of $`q`
+at {lean}`φ (i + r)` gives $`L = \det (\cdot, w, d)` the sign of $`a' - a`, and edge {lean}`j` keeps
+its direction $`w`; at every other crossing both edges keep their directions. -/
 private theorem sign_det_eq_of_slide
     (hbpinj : InjOn poly.boundaryParam (poly.crossingTimes p₀ d))
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) (b : Basis (Fin 3) ℝ V) {i j : Fin n}
@@ -1038,15 +1060,16 @@ private theorem sign_det_eq_of_slide
     rw [hbpτx', ← hpx, ← hbpτx, ← h, htt', hπ.involutive_doublePointPartner]))
   rw [hdir t ht htx, hdir t' ht' ht'x]
 
-/-- **A strand sliding across the triangle of a Δ-move does not change the Gauss code.** Let `poly`
-be a simple polygon in a three-dimensional real affine space, and `poly.insertVertex i c` the
-simple polygon obtained from it by a Δ-move across the triangle `D` with vertices `a = poly i`,
-`a' = poly (i + 1)` and `c`. Suppose that the projection `π` along `d` is regular for both
-polygons and carries `D` onto a nondegenerate triangle, that edge `j` of `poly` crosses edge `i` in
-the diagram, and that every point of another edge projecting into `π D` is `a` or `a'`. Then edge
-`j` leaves `π D` across one of the projections of the two new edges, the move slides the crossing
-of the two strands from edge `i` to that new edge, and the two polygons have the same Gauss code.
-The numbers of crossings agree, and the codes are compared together with them. -/
+/-- *A strand sliding across the triangle of a Δ-move does not change the Gauss code.* Let
+{lean}`poly` be a simple polygon in a three-dimensional real affine space, and
+{lean}`poly.insertVertex i c` the simple polygon obtained from it by a Δ-move across the triangle
+$`D` with vertices $`a = \operatorname{poly}(i)`, $`a' = \operatorname{poly}(i + 1)` and {lean}`c`.
+Suppose that the projection $`\pi` along {lean}`d` is regular for both polygons and carries $`D`
+onto a nondegenerate triangle, that edge {lean}`j` of {lean}`poly` crosses edge {lean}`i` in the
+diagram, and that every point of another edge projecting into $`\pi D` is $`a` or $`a'`. Then edge
+{lean}`j` leaves $`\pi D` across one of the projections of the two new edges, the move slides the
+crossing of the two strands from edge {lean}`i` to that new edge, and the two polygons have the same
+Gauss code. The numbers of crossings agree, and the codes are compared together with them. -/
 theorem gaussCode_insertVertex_of_crossing (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {c : P}
     (hπ' : (poly.insertVertex i c).IsRegularProjection ℝ (projAlong ℝ p₀ d))

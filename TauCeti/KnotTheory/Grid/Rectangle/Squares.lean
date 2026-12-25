@@ -6,49 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squares a toroidal rectangle covers
 
-A toroidal grid rectangle has two different finite domains, and the grid gradings need both.
-Its corners are grid points, that is, intersections of grid lines, and the grid points strictly
-inside it are `GridRectangle.interior`, the product of the two open cyclic intervals: this is the
-domain against which a grid state is tested for emptiness. The `O`- and `X`-markings, however,
-sit at the centres of squares, so a marked square lies inside the rectangle exactly when its
-index lies in the **half-open** cyclic interval in each direction. That domain is
-`GridRectangle.coveredSquares`, the product of the two half-open arcs
-`Grid.cIco left right` and `Grid.cIco bottom top`.
+A toroidal grid rectangle has two different finite domains, and the grid gradings need both. Its
+corners are grid points, that is, intersections of grid lines, and the grid points strictly inside
+it are {name (full := TauCeti.GridRectangle.interior)}`GridRectangle.interior`, the product of the
+two open cyclic intervals: this is the domain against which a grid state is tested for emptiness.
+The $`O`- and $`X`-markings, however, sit at the centres of squares, so a marked square lies inside
+the rectangle exactly when its index lies in the *half-open* cyclic interval in each direction. That
+domain is {name (full := TauCeti.GridRectangle.coveredSquares)}`GridRectangle.coveredSquares`, the
+product of the two half-open arcs $`\operatorname{cIco}(\operatorname{left}, \operatorname{right})`
+and $`\operatorname{cIco}(\operatorname{bottom}, \operatorname{top})`.
 
-When the vertical sides differ, `coveredSquares` includes the initial column in addition to the
-open column interval; when they coincide, both column sets are empty. The analogous statement
-holds for rows. `GridRectangle.interior_subset_coveredSquares` records the resulting inclusion
-without a nondegeneracy hypothesis.
+When the vertical sides differ, {forward_lean (ns := TauCeti.GridRectangle)}`coveredSquares`
+includes the initial column in addition to the open column interval; when they coincide, both column
+sets are empty. The analogous statement holds for rows.
+{forward (full := TauCeti.GridRectangle.interior_subset_coveredSquares)}`GridRectangle.interior_subset_coveredSquares`
+records the resulting inclusion without a nondegeneracy hypothesis.
 
-The convention that markings sit at the centres of their squares is the one the Maslov and
-Alexander gradings already use (`JFunction/Center.lean`). `GridRectangle.coveredColumns`,
-`GridRectangle.coveredRows` and `GridRectangle.coveredSquares` are defined with the rectangles in
-`Rectangle/Basic.lean`, where the marking-avoidance predicate of the grid differential,
-`GridRectangle.AvoidsMarkings`, tests the covered squares; this file develops them for the
-gradings, and `Grading/MarkingCount.lean` uses them to turn the Maslov and Alexander grading
-changes across a rectangle move into marking counts.
+The convention that markings sit at the centres of their squares is the one the Maslov and Alexander
+gradings already use ({module -checked}`TauCeti.KnotTheory.Grid.JFunction.Center`).
+{name (full := TauCeti.GridRectangle.coveredColumns)}`GridRectangle.coveredColumns`,
+{name (full := TauCeti.GridRectangle.coveredRows)}`GridRectangle.coveredRows` and
+{name (full := TauCeti.GridRectangle.coveredSquares)}`GridRectangle.coveredSquares` are defined with
+the rectangles in {module}`TauCeti.KnotTheory.Grid.Rectangle.Basic`, where the marking-avoidance
+predicate of the grid differential,
+{name (full := TauCeti.GridRectangle.AvoidsMarkings)}`GridRectangle.AvoidsMarkings`, tests the
+covered squares; this file develops them for the gradings, and
+{module -checked}`TauCeti.KnotTheory.Grid.Grading.MarkingCount` uses them to turn the Maslov and
+Alexander grading changes across a rectangle move into marking counts.
 
 ## Main results
 
-* `TauCeti.GridRectangle.interior_subset_coveredSquares`: every grid point strictly inside a
-  rectangle names a square the rectangle covers.
-* `TauCeti.GridRectangle.disjoint_coveredSquares_iff`: two covered-square domains are disjoint
-  exactly when their covered columns or their covered rows are disjoint.
-* `TauCeti.GridRectangle.card_coveredSquares`: the number of covered squares is the product of the
-  two arc lengths.
-* `TauCeti.GridDiagram.disjoint_coveredSquares_XSet_swapColumns_of_subinterval`: X-avoidance
-  transfers across a column swap to a rectangle whose covered columns are contained in an
-  X-avoiding rectangle's covered columns and whose rows are contained in its rows, provided
-  the swapped-out column is covered by the original rectangle but not by the new one.
-* `TauCeti.GridDiagram.X_not_mem_coveredRows_of_disjoint`: the X-marking of a covered column
-  avoids an X-avoiding rectangle's covered rows.
-* `TauCeti.GridRectangleBetween.pointSet_inter_coveredSquares_eq_insert`,
-  `TauCeti.GridRectangleBetween.card_pointSet_inter_coveredSquares`: the source-state points in
-  the squares a rectangle covers are its interior points and its lower-left corner.
+* {forward}`TauCeti.GridRectangle.interior_subset_coveredSquares`: every grid point strictly inside
+  a rectangle names a square the rectangle covers.
+* {forward}`TauCeti.GridRectangle.disjoint_coveredSquares_iff`: two covered-square domains are
+  disjoint exactly when their covered columns or their covered rows are disjoint.
+* {forward}`TauCeti.GridRectangle.card_coveredSquares`: the number of covered squares is the product
+  of the two arc lengths.
+* {forward}`TauCeti.GridDiagram.disjoint_coveredSquares_XSet_swapColumns_of_subinterval`:
+  X-avoidance transfers across a column swap to a rectangle whose covered columns are contained in
+  an X-avoiding rectangle's covered columns and whose rows are contained in its rows, provided the
+  swapped-out column is covered by the original rectangle but not by the new one.
+* {forward}`TauCeti.GridDiagram.X_not_mem_coveredRows_of_disjoint`: the X-marking of a covered
+  column avoids an X-avoiding rectangle's covered rows.
+* {forward}`TauCeti.GridRectangleBetween.pointSet_inter_coveredSquares_eq_insert`,
+  {forward}`TauCeti.GridRectangleBetween.card_pointSet_inter_coveredSquares`: the source-state
+  points in the squares a rectangle covers are its interior points and its lower-left corner.
 
 ## References
 
@@ -134,7 +143,7 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- Avoidance of the `X`-markings is unchanged by swapping two columns of the diagram when the
+/-- Avoidance of the {name}`X`-markings is unchanged by swapping two columns of the diagram when the
 rectangle either covers both columns or covers neither. -/
 theorem disjoint_coveredSquares_XSet_swapColumns_iff_of_coveredColumns (R : GridRectangle n)
     {a b : Fin n} (h : a ∈ R.coveredColumns ↔ b ∈ R.coveredColumns) :
@@ -189,7 +198,7 @@ theorem disjoint_coveredSquares_XSet_swapColumns_of_subinterval
     exact (Finset.disjoint_left.mp hX) hmem hx
 
 /-- The X-marking of a covered column avoids an X-avoiding rectangle's covered rows: if
-`G.X b` were in the row interval, `(b, G.X b)` would be a covered square carrying an
+{lean}`G.X b` were in the row interval, {lean}`(b, G.X b)` would be a covered square carrying an
 X-marking. -/
 theorem X_not_mem_coveredRows_of_disjoint (R : GridRectangle n) {b : Fin n}
     (hX : Disjoint R.coveredSquares G.XSet)

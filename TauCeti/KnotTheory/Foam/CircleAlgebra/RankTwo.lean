@@ -13,21 +13,24 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant rank-two circle algebra
 
-The one-labelled circle at evaluation rank two has algebra
-`R[e₁,e₂][x]/(x² - e₁x + e₂)`. We identify the Chern-generator presentation with
-Mathlib's quadratic algebra, retaining its coefficient-ring action. The transported basis
-is `(1,x)`. The normalized sphere functional sends `1` to zero and `x` to a prescribed
-unit `σ`; its perfect pairing has dual basis `(σ⁻¹(x-e₁), σ⁻¹)`.
+The one-labelled circle at evaluation rank two has algebra $`R[e_1,e_2][x]/(x^2 - e_1x + e_2)`. We
+identify the Chern-generator presentation with Mathlib's quadratic algebra, retaining its
+coefficient-ring action. The transported basis is $`(1,x)`. The normalized sphere functional sends
+$`1` to zero and {forward (full := TauCeti.CircleAlgebra.RankTwo.x)}`x` to a prescribed unit
+$`\sigma`; its perfect pairing has dual basis $`(\sigma^{-1}(x-e_1), \sigma^{-1})`.
 
-The `e₁` correction is essential before setting the equivariant parameters to zero.
+The $`e_1` correction is essential before setting the equivariant parameters to zero.
 These are algebraic calculations over an arbitrary commutative base ring, with no field
 or characteristic assumptions. The circle presentation and normalization conventions follow
-H. Wu, *Equivariant colored sl(N)-homology for links*, arXiv:1002.2662v2, §2.3, and
-M. Ehrig, D. Tubbenhauer and P. Wedrich, *Functoriality of colored link homologies*,
+H. Wu, _Equivariant colored sl(N)-homology for links_, arXiv:1002.2662v2, §2.3, and
+M. Ehrig, D. Tubbenhauer and P. Wedrich, _Functoriality of colored link homologies_,
 arXiv:1703.06691v2, Example 2.5 and Remark 2.24.
 -/
 
@@ -56,7 +59,7 @@ def x : RankTwo R := c 0
 /-- The quadratic generator is the first Chern class in the circle presentation. -/
 theorem x_eq_c : x R = c (R := R) (N := 2) (a := 1) 0 := (rfl)
 
-/-- The complementary Chern generator is `e₁-x`. -/
+/-- The complementary Chern generator is $`e_1-x`. -/
 theorem b_zero_eq : b (R := R) (N := 2) (a := 1) 0 = e 0 - x R := by
   have h := coeff_mul_chernPolynomial (R := R) (N := 2) (a := 1) 0
   simp only [Fin.val_zero, zero_add, Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_succ,
@@ -69,7 +72,7 @@ theorem b_zero_eq : b (R := R) (N := 2) (a := 1) 0 = e 0 - x R := by
   rw [hc, hb] at h
   exact eq_sub_of_add_eq h
 
-/-- The quadratic relation `x²=e₁x-e₂` in the circle presentation. -/
+/-- The quadratic relation $`x^2=e_1x-e_2` in the circle presentation. -/
 theorem x_sq : x R ^ 2 = e 0 * x R - e 1 := by
   have h := coeff_mul_chernPolynomial (R := R) (N := 2) (a := 1) 1
   have hc : (chernPolynomial (c (R := R) (N := 2) (a := 1))).coeff 1 = x R :=
@@ -117,7 +120,7 @@ private def toQuadratic :
               (Nat.add_le_add (natDegree_chernPolynomial_le _)
                 (natDegree_chernPolynomial_le _))) (by omega)))
 
-/-- The Chern presentation is the quadratic algebra with `x²=e₁x-e₂`.
+/-- The Chern presentation is the quadratic algebra with $`x^2=e_1x-e_2`.
 This is an equivalence over the full equivariant coefficient ring. -/
 def quadraticEquiv : RankTwo R ≃ₐ[RankTwoCoefficients R]
     QuadraticAlgebra (RankTwoCoefficients R) (-X 1) (X 0) :=
@@ -143,7 +146,7 @@ def quadraticEquiv : RankTwo R ≃ₐ[RankTwoCoefficients R]
   apply (quadraticEquiv R).injective
   simp
 
-/-- The basis `(1,x)` over `R[e₁,e₂]`. -/
+/-- The basis $`(1,x)` over $`R[e_1,e_2]`. -/
 def basis : Module.Basis (Fin 2) (RankTwoCoefficients R) (RankTwo R) :=
   (QuadraticAlgebra.basis (-X 1) (X 0)).map (quadraticEquiv R).symm.toLinearEquiv
 
@@ -161,7 +164,7 @@ theorem basis_repr (z : RankTwo R) :
     (basis R).repr z = ![(quadraticEquiv R z).re, (quadraticEquiv R z).im] := by
   simp [basis, Module.Basis.map_repr, QuadraticAlgebra.basis_repr_apply]
 
-/-- Multiplication by `x` in the ordered basis `(1,x)`. -/
+/-- Multiplication by {name}`x` in the ordered basis $`(1,x)`. -/
 theorem toMatrix_mulLeft_x :
     LinearMap.toMatrix (basis R) (basis R)
       (LinearMap.mulLeft (RankTwoCoefficients R) (x R)) = !![0, -X 1; 1, X 0] := by
@@ -171,7 +174,7 @@ theorem toMatrix_mulLeft_x :
 
 variable (σ : (RankTwoCoefficients R)ˣ)
 
-/-- The normalized sphere functional, `ε(1)=0` and `ε(x)=σ`.
+/-- The normalized sphere functional, $`\varepsilon(1)=0` and $`\varepsilon(x)=\sigma`.
 This is the top basis coordinate, not the algebraic field trace. -/
 def sphereTrace : RankTwo R →ₗ[RankTwoCoefficients R] RankTwoCoefficients R :=
   (σ : RankTwoCoefficients R) • (basis R).coord 1
@@ -187,7 +190,7 @@ theorem sphereTrace_apply (z : RankTwo R) :
 @[simp] theorem sphereTrace_x : sphereTrace R σ (x R) = σ := by
   simp [sphereTrace_apply]
 
-/-- The sphere functional is uniquely specified by its values on `1` and `x`. -/
+/-- The sphere functional is uniquely specified by its values on $`1` and {name}`x`. -/
 theorem eq_sphereTrace_iff (f : RankTwo R →ₗ[RankTwoCoefficients R] RankTwoCoefficients R) :
     f = sphereTrace R σ ↔ f 1 = 0 ∧ f (x R) = σ := by
   constructor
@@ -235,7 +238,7 @@ instance instIsPerfPairSphereTrace :
       simp [sphereTrace_apply, e_def, map_mul, QuadraticAlgebra.im_mul,
         mul_comm, mul_left_comm]
 
-/-- The equivariant correction in the element dual to `1`. -/
+/-- The equivariant correction in the element dual to $`1`. -/
 @[simp] theorem traceDualBasis_zero :
     (sphereTrace R σ).traceDualBasis (basis R) 0 =
       ((σ⁻¹ : (RankTwoCoefficients R)ˣ) : RankTwoCoefficients R) • (x R - e 0) := by
@@ -249,7 +252,7 @@ instance instIsPerfPairSphereTrace :
     simp [basis_repr, sphereTrace_apply, e_def, map_mul,
       QuadraticAlgebra.im_mul, mul_comm]
 
-/-- The element dual to `x` is the inverse sphere-normalization scalar. -/
+/-- The element dual to {name}`x` is the inverse sphere-normalization scalar. -/
 @[simp] theorem traceDualBasis_one :
     (sphereTrace R σ).traceDualBasis (basis R) 1 =
       ((σ⁻¹ : (RankTwoCoefficients R)ˣ) : RankTwoCoefficients R) • (1 : RankTwo R) := by
@@ -264,7 +267,7 @@ instance instIsPerfPairSphereTrace :
 
 open scoped TensorProduct
 
-/-- The coproduct reconstructed from the perfect sphere trace, in the basis `(1,x)`.
+/-- The coproduct reconstructed from the perfect sphere trace, in the basis $`(1,x)`.
 Together with the usual multiplication and unit, this is the Frobenius structure of
 the equivariant quadratic presentation. -/
 theorem comul_apply (z : RankTwo R) :

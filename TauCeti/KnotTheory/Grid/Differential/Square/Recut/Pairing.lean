@@ -6,35 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Mixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The recut pairing on two-step grid rectangle decompositions
 
-A nondiagonal term in the square of the unblocked grid differential `∂⁻` is a pair of composable
-empty rectangles whose two pairs of side columns are disjoint or share exactly one column. In the
-second case the two rectangles meet at a corner, their union is an L-shaped hexagon, and cutting
-that hexagon the other way gives a second such pair through a different intermediate grid state.
-The four orientations of the common column are constructed in `Recut/Initial.lean`,
-`Recut/Terminal.lean` and `Recut/Mixed.lean`, each as the unique decomposition carrying the side
-data computed there. This file assembles those four constructions into a single involution, the
-pairing that cancels the one-common-side terms of `∂⁻ ∘ ∂⁻` in characteristic two.
+A nondiagonal term in the square of the unblocked grid differential $`\partial^-` is a pair of
+composable empty rectangles whose two pairs of side columns are disjoint or share exactly one
+column. In the second case the two rectangles meet at a corner, their union is an L-shaped hexagon,
+and cutting that hexagon the other way gives a second such pair through a different intermediate
+grid state. The four orientations of the common column are constructed in
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Initial`,
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Terminal` and
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Mixed`, each as the unique decomposition
+carrying the side data computed there. This file assembles those four constructions into a single
+involution, the pairing that cancels the one-common-side terms of $`\partial^- \circ \partial^-` in
+characteristic two.
 
-`GridRectangleDecomposition.IsRecut` collects the four side-data alternatives into one relation.
-A decomposition has at most one orientation of its common column, so exactly one alternative can
-hold and the relation has a unique solution. Recutting twice returns the original decomposition:
-a common initial or terminal column recuts to a mixed common column and conversely, and in each of
-the eight resulting configurations the original decomposition satisfies precisely the side data
-that describes the recut of the recut. On the decompositions by two empty rectangles sharing
-exactly one side column -- the only ones for which a recut is constructed -- the relation is
-therefore symmetric, and uniqueness turns it into an involution `GridRectangleDecomposition.recut`
-of that set. It has no fixed point, since the intermediate state changes, and it preserves the
+{forward (full := TauCeti.GridRectangleDecomposition.IsRecut)}`GridRectangleDecomposition.IsRecut`
+collects the four side-data alternatives into one relation. A decomposition has at most one
+orientation of its common column, so exactly one alternative can hold and the relation has a unique
+solution. Recutting twice returns the original decomposition: a common initial or terminal column
+recuts to a mixed common column and conversely, and in each of the eight resulting configurations
+the original decomposition satisfies precisely the side data that describes the recut of the recut.
+On the decompositions by two empty rectangles sharing exactly one side column -- the only ones for
+which a recut is constructed -- the relation is therefore symmetric, and uniqueness turns it into an
+involution
+{forward (full := TauCeti.GridRectangleDecomposition.recut)}`GridRectangleDecomposition.recut` of
+that set. It has no fixed point, since the intermediate state changes, and it preserves the
 covered-square domain, hence every weight computed from the squares a two-step term covers: the
-monomial `V^{O(r₁)} · V^{O(r₂)}` that the square of the differential attaches to it, and which
-markings the domain carries.
+monomial $`V^{O(r_1)} \cdot V^{O(r_2)}` that the square of the differential attaches to it, and
+which markings the domain carries.
 
 The pairing is stated for empty rectangles, with no condition on the markings they cover: any
-condition on the markings in the covered domain, such as the avoidance of `X`-markings that
-`∂⁻ ∘ ∂⁻` requires, is transported separately along `GridRectangleDecomposition.IsRepartition`.
+condition on the markings in the covered domain, such as the avoidance of $`X`-markings that
+$`\partial^- \circ \partial^-` requires, is transported separately along
+{name (full := TauCeti.GridRectangleDecomposition.IsRepartition)}`GridRectangleDecomposition.IsRepartition`.
 
 The geometric input is the cyclic order forced by emptiness of both rectangles: for a common
 initial or terminal column the corner row of the common side lies strictly between the other two
@@ -44,44 +53,48 @@ the recut's own side data holds.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqLeft`,
-  `TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight`,
-  `TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqRight` and
-  `TauCeti.GridRectangleDecomposition.IsRecutOfRightEqLeft`: the side data computed for the recut
-  in each of the four orientations of the common side column.
-* `TauCeti.GridRectangleDecomposition.IsRecut`: a second two-step decomposition repartitioning the
-  same domain into empty rectangles, through a different intermediate state, with the side data of
-  the matching orientation.
-* `TauCeti.GridRectangleDecomposition.recut`: the recut of a decomposition sharing exactly one
-  side column.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqLeft`,
+  {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight`,
+  {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqRight` and
+  {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfRightEqLeft`: the side data computed for the
+  recut in each of the four orientations of the common side column.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecut`: a second two-step decomposition
+  repartitioning the same domain into empty rectangles, through a different intermediate state, with
+  the side data of the matching orientation.
+* {forward}`TauCeti.GridRectangleDecomposition.recut`: the recut of a decomposition sharing exactly
+  one side column.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.existsUnique_isRecut`: a decomposition by two empty
+* {forward}`TauCeti.GridRectangleDecomposition.existsUnique_isRecut`: a decomposition by two empty
   rectangles sharing exactly one side column has exactly one recut.
-* `TauCeti.GridRectangleDecomposition.IsRecut.symm`: such a decomposition is a recut of its own
-  recut.
-* `TauCeti.GridRectangleDecomposition.recut_recut`: recutting is an involution.
-* `TauCeti.GridRectangleDecomposition.recut_ne`: it has no fixed point.
-* `TauCeti.GridRectangleDecomposition.hasOneCommonSide_recut`: the recut again shares exactly one
-  side column, so the involution stays inside the one-common-side terms.
-* `TauCeti.GridRectangleDecomposition.sideColumns_union_recut`: recutting preserves the three
-  columns used by the composite domain.
-* `TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqLeft.first_left_notMem_commonSideColumns` and
-  `TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight.first_right_notMem_commonSideColumns`:
-  the recut of a decomposition with a common initial or terminal column does not keep that column
-  as a common side.
-* `TauCeti.GridRectangleDecomposition.isRecutOfLeftEqLeft_recut` and its three siblings: the
-  recut is classified by the orientation of the original decomposition's common side.
-* `TauCeti.GridRectangleDecomposition.recut_sides_of_left_eq_left_of_mem_cIoo` and
-  `recut_first_bottom_top_of_left_eq_left_of_mem_cIoo`: the sides and the first recut
-  rectangle's rows of a common-initial-side recut whose second rectangle ends inside the first's
-  column interval.
-* `TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_mem_cIoo` and
-  `recut_geometry_of_right_eq_right_of_second_left_mem_cIoo`: the sides and rows of a
-  common-terminal-side recut, in the two orders of the initial sides.
-* The `side_eq`, `recut_sides` and `recut_branch` theorems on each orientation predicate, together
-  with `TauCeti.GridRectangleDecomposition.IsRecut.orientation`, expose the recut data without
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecut.symm`: such a decomposition is a recut of its
+  own recut.
+* {forward}`TauCeti.GridRectangleDecomposition.recut_recut`: recutting is an involution.
+* {forward}`TauCeti.GridRectangleDecomposition.recut_ne`: it has no fixed point.
+* {forward}`TauCeti.GridRectangleDecomposition.hasOneCommonSide_recut`: the recut again shares
+  exactly one side column, so the involution stays inside the one-common-side terms.
+* {forward}`TauCeti.GridRectangleDecomposition.sideColumns_union_recut`: recutting preserves the
+  three columns used by the composite domain.
+* {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfLeftEqLeft.first_left_notMem_commonSideColumns`
+  and
+  {forward}`TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight.first_right_notMem_commonSideColumns`:
+  the recut of a decomposition with a common initial or terminal column does not keep that column as
+  a common side.
+* {forward}`TauCeti.GridRectangleDecomposition.isRecutOfLeftEqLeft_recut` and its three siblings:
+  the recut is classified by the orientation of the original decomposition's common side.
+* {forward}`TauCeti.GridRectangleDecomposition.recut_sides_of_left_eq_left_of_mem_cIoo` and
+  {forward (full := TauCeti.GridRectangleDecomposition.recut_first_bottom_top_of_left_eq_left_of_mem_cIoo)}`recut_first_bottom_top_of_left_eq_left_of_mem_cIoo`:
+  the sides and the first recut rectangle's rows of a common-initial-side recut whose second
+  rectangle ends inside the first's column interval.
+* {forward}`TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_mem_cIoo` and
+  {forward (full := TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_second_left_mem_cIoo)}`recut_geometry_of_right_eq_right_of_second_left_mem_cIoo`:
+  the sides and rows of a common-terminal-side recut, in the two orders of the initial sides.
+* The {forward_lean (ns := TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight)}`side_eq`,
+  {forward_lean (ns := TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight)}`recut_sides` and
+  {forward_lean (ns := TauCeti.GridRectangleDecomposition.IsRecutOfRightEqRight)}`recut_branch`
+  theorems on each orientation predicate, together with
+  {forward}`TauCeti.GridRectangleDecomposition.IsRecut.orientation`, expose the recut data without
   unfolding these predicates.
 
 ## References
@@ -145,9 +158,9 @@ def IsRecutOfRightEqLeft (D E : GridRectangleDecomposition x z) : Prop :=
           E.middle = x.swapRows D.first.bottom D.second.top ∧
             E.first.bottom = D.first.bottom ∧ E.second.bottom = D.second.top))
 
-/-- `E` is the recut of the two-step decomposition `D`: it repartitions the same domain into two
-empty rectangles, passes through a different intermediate state, and carries the side data
-computed for the orientation of the common side column of `D`. -/
+/-- {lean}`E` is the recut of the two-step decomposition {lean}`D`: it repartitions the same domain
+into two empty rectangles, passes through a different intermediate state, and carries the side data
+computed for the orientation of the common side column of {lean}`D`. -/
 def IsRecut (D E : GridRectangleDecomposition x z) : Prop :=
   D.IsRepartition E ∧ E.middle ≠ D.middle ∧ E.first.IsEmpty ∧ E.second.IsEmpty ∧
     (D.IsRecutOfLeftEqLeft E ∨ D.IsRecutOfRightEqRight E ∨
@@ -155,15 +168,16 @@ def IsRecut (D E : GridRectangleDecomposition x z) : Prop :=
 
 namespace IsRecutOfLeftEqLeft
 
-/-- The common initial side in the `left = left` recut orientation. -/
+/-- The common initial side in the $`\operatorname{left} = \operatorname{left}` recut orientation.
+-/
 theorem side_eq {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqLeft E) :
     D.first.left = D.second.left := h.1
 
-/-- The outer sides retained by a `left = left` recut. -/
+/-- The outer sides retained by a $`\operatorname{left} = \operatorname{left}` recut. -/
 theorem recut_sides {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqLeft E) :
     E.first.right = D.second.right ∧ E.second.right = D.first.right := ⟨h.2.1, h.2.2.1⟩
 
-/-- The column and branch data of a `left = left` recut. -/
+/-- The column and branch data of a $`\operatorname{left} = \operatorname{left}` recut. -/
 theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqLeft E) :
     (D.first.right ∈ Grid.cIoo D.first.left D.second.right ∧
         E.middle = x.swapColumns D.first.right D.second.right ∧
@@ -172,7 +186,8 @@ theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeft
         E.middle = x.swapColumns D.first.left D.second.right ∧
           E.first.left = D.first.left ∧ E.second.left = D.second.right) := h.2.2.2
 
-/-- The common initial side of `D` is not a common side column of its `left = left` recut. -/
+/-- The common initial side of {lean}`D` is not a common side column of its
+$`\operatorname{left} = \operatorname{left}` recut. -/
 theorem first_left_notMem_commonSideColumns {D E : GridRectangleDecomposition x z}
     (h : D.IsRecutOfLeftEqLeft E) : D.first.left ∉ E.commonSideColumns := by
   have h₁ := D.first.left_ne_right
@@ -187,15 +202,16 @@ end IsRecutOfLeftEqLeft
 
 namespace IsRecutOfRightEqRight
 
-/-- The common terminal side in the `right = right` recut orientation. -/
+/-- The common terminal side in the $`\operatorname{right} = \operatorname{right}` recut
+orientation. -/
 theorem side_eq {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqRight E) :
     D.first.right = D.second.right := h.1
 
-/-- The outer sides retained by a `right = right` recut. -/
+/-- The outer sides retained by a $`\operatorname{right} = \operatorname{right}` recut. -/
 theorem recut_sides {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqRight E) :
     E.first.left = D.second.left ∧ E.second.left = D.first.left := ⟨h.2.1, h.2.2.1⟩
 
-/-- The column and branch data of a `right = right` recut. -/
+/-- The column and branch data of a $`\operatorname{right} = \operatorname{right}` recut. -/
 theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqRight E) :
     (D.first.left ∈ Grid.cIoo D.second.left D.first.right ∧
         E.middle = x.swapColumns D.second.left D.first.left ∧
@@ -204,8 +220,8 @@ theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRigh
         E.middle = x.swapColumns D.second.left D.first.right ∧
           E.first.right = D.first.right ∧ E.second.right = D.second.left) := h.2.2.2
 
-/-- The common terminal side of `D` is not a common side column of its `right = right`
-recut. -/
+/-- The common terminal side of {lean}`D` is not a common side column of its
+$`\operatorname{right} = \operatorname{right}` recut. -/
 theorem first_right_notMem_commonSideColumns {D E : GridRectangleDecomposition x z}
     (h : D.IsRecutOfRightEqRight E) : D.first.right ∉ E.commonSideColumns := by
   have h₁ := D.first.left_ne_right
@@ -220,15 +236,15 @@ end IsRecutOfRightEqRight
 
 namespace IsRecutOfLeftEqRight
 
-/-- The mixed common side in the `left = right` recut orientation. -/
+/-- The mixed common side in the $`\operatorname{left} = \operatorname{right}` recut orientation. -/
 theorem side_eq {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqRight E) :
     D.first.left = D.second.right := h.1
 
-/-- The outer sides retained by a `left = right` recut. -/
+/-- The outer sides retained by a $`\operatorname{left} = \operatorname{right}` recut. -/
 theorem recut_sides {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqRight E) :
     E.first.bottom = D.second.bottom ∧ E.second.bottom = D.first.bottom := ⟨h.2.1, h.2.2.1⟩
 
-/-- The row and branch data of a `left = right` recut. -/
+/-- The row and branch data of a $`\operatorname{left} = \operatorname{right}` recut. -/
 theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfLeftEqRight E) :
     (D.first.bottom ∈ Grid.cIoo D.second.bottom D.first.top ∧
         E.middle = x.swapRows D.second.bottom D.first.bottom ∧
@@ -241,15 +257,15 @@ end IsRecutOfLeftEqRight
 
 namespace IsRecutOfRightEqLeft
 
-/-- The mixed common side in the `right = left` recut orientation. -/
+/-- The mixed common side in the $`\operatorname{right} = \operatorname{left}` recut orientation. -/
 theorem side_eq {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqLeft E) :
     D.first.right = D.second.left := h.1
 
-/-- The outer sides retained by a `right = left` recut. -/
+/-- The outer sides retained by a $`\operatorname{right} = \operatorname{left}` recut. -/
 theorem recut_sides {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqLeft E) :
     E.first.top = D.second.top ∧ E.second.top = D.first.top := ⟨h.2.1, h.2.2.1⟩
 
-/-- The row and branch data of a `right = left` recut. -/
+/-- The row and branch data of a $`\operatorname{right} = \operatorname{left}` recut. -/
 theorem recut_branch {D E : GridRectangleDecomposition x z} (h : D.IsRecutOfRightEqLeft E) :
     (D.first.top ∈ Grid.cIoo D.first.bottom D.second.top ∧
         E.middle = x.swapRows D.first.top D.second.top ∧
@@ -309,7 +325,7 @@ theorem hasOneCommonSide_of_isRecut {D E : GridRectangleDecomposition x z} (h : 
   · exact E.hasOneCommonSide_of_mem_commonSideColumns (c := E.first.right) (by simp [hc]) hzx
 
 /-- A recut of a decomposition whose rectangles share their initial side column has the
-`left = left` side data. -/
+$`\operatorname{left} = \operatorname{left}` side data. -/
 theorem IsRecut.isRecutOfLeftEqLeft {D E : GridRectangleDecomposition x z}
     (h : D.IsRecut E) (hcommon : D.first.left = D.second.left) : D.IsRecutOfLeftEqLeft E := by
   rcases h.orientation with hdata | hdata | hdata | hdata
@@ -321,7 +337,7 @@ theorem IsRecut.isRecutOfLeftEqLeft {D E : GridRectangleDecomposition x z}
   · exact (D.first.left_ne_right (hcommon.trans hdata.side_eq.symm)).elim
 
 /-- A recut of a decomposition whose rectangles share their terminal side column has the
-`right = right` side data. -/
+$`\operatorname{right} = \operatorname{right}` side data. -/
 theorem IsRecut.isRecutOfRightEqRight {D E : GridRectangleDecomposition x z}
     (h : D.IsRecut E) (hcommon : D.first.right = D.second.right) :
     D.IsRecutOfRightEqRight E := by
@@ -501,7 +517,8 @@ private theorem isRecut_symm_of_right_eq_right {D E : GridRectangleDecomposition
     · rw [hEtop₁, GridRectangleBetween.top_def]
     · rw [hEbot₂, hDtop₂]
 
-/-- The terminal-side-column branch of `isRecut_symm_of_left_eq_right`: when the recut has both
+/-- The terminal-side-column branch of
+{forward}`TauCeti.GridRectangleDecomposition.isRecut_symm_of_left_eq_right`: when the recut has both
 its rectangles on the same terminal side column, the side data of the original decomposition
 describes it as a recut of the recut. -/
 private theorem isRecut_symm_of_left_eq_right_of_terminal {D E : GridRectangleDecomposition x z}
@@ -575,7 +592,8 @@ private theorem isRecut_symm_of_left_eq_right {D E : GridRectangleDecomposition 
     · rw [hEl₁]
   · exact isRecut_symm_of_left_eq_right_of_terminal hcommon hE₁ hE₂ hvm hrot hDbot₂ hEmid hEt₁ hEt₂
 
-/-- The initial-side-column branch of `isRecut_symm_of_right_eq_left`: when the recut has both
+/-- The initial-side-column branch of
+{forward}`TauCeti.GridRectangleDecomposition.isRecut_symm_of_right_eq_left`: when the recut has both
 its rectangles on the same initial side column, the side data of the original decomposition
 describes it as a recut of the recut. -/
 private theorem isRecut_symm_of_right_eq_left_of_initial {D E : GridRectangleDecomposition x z}
@@ -646,9 +664,10 @@ private theorem isRecut_symm_of_right_eq_left {D E : GridRectangleDecomposition 
     · rw [hEr₁]
   · exact isRecut_symm_of_right_eq_left_of_initial hcommon hE₁ hE₂ hvm hcol hDtop₂ hEmid hEb₁ hEb₂
 
-/-- If `E` is a recut of a two-step decomposition `D` by two empty rectangles sharing exactly one
-side column, then `D` is a recut of `E`: in each of the four orientations of the common column of
-`D`, the recut carries precisely the side data that describes `D` as its recut. -/
+/-- If {lean}`E` is a recut of a two-step decomposition {lean}`D` by two empty rectangles sharing
+exactly one side column, then {lean}`D` is a recut of {lean}`E`: in each of the four orientations of
+the common column of {lean}`D`, the recut carries precisely the side data that describes {lean}`D`
+as its recut. -/
 theorem IsRecut.symm {D E : GridRectangleDecomposition x z} (h : D.IsRecut E)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty) :
     E.IsRecut D := by
@@ -707,7 +726,7 @@ theorem isRecut_recut (D : GridRectangleDecomposition x z) (hone : D.HasOneCommo
   (D.existsUnique_isRecut hone hfirst hsecond).choose_spec.1
 
 /-- A decomposition whose rectangles share their initial side has a recut classified by the
-`left = left` side data of the original decomposition. -/
+$`\operatorname{left} = \operatorname{left}` side data of the original decomposition. -/
 theorem isRecutOfLeftEqLeft_recut (D : GridRectangleDecomposition x z)
     (hcommon : D.first.left = D.second.left) (hone : D.HasOneCommonSide)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty) :
@@ -857,7 +876,7 @@ theorem recut_second_bottom_top_of_left_eq_left_of_first_right_mem_cIoo
         (Grid.mem_cIoo_cyclic_left h))
 
 /-- A decomposition whose rectangles share their terminal side has a recut classified by the
-`right = right` side data of the original decomposition. -/
+$`\operatorname{right} = \operatorname{right}` side data of the original decomposition. -/
 theorem isRecutOfRightEqRight_recut (D : GridRectangleDecomposition x z)
     (hcommon : D.first.right = D.second.right) (hone : D.HasOneCommonSide)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty) :
@@ -945,7 +964,7 @@ theorem recut_geometry_of_right_eq_right_of_second_left_mem_cIoo
     exact ⟨hfr, hsr, hfirstBottom, hfirstTop, hsecondBottom, hsecondTop⟩
 
 /-- A decomposition whose first initial side is the second terminal side has a recut classified
-by the `left = right` side data of the original decomposition. -/
+by the $`\operatorname{left} = \operatorname{right}` side data of the original decomposition. -/
 theorem isRecutOfLeftEqRight_recut (D : GridRectangleDecomposition x z)
     (hcommon : D.first.left = D.second.right) (hone : D.HasOneCommonSide)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty) :
@@ -961,7 +980,7 @@ theorem isRecutOfLeftEqRight_recut (D : GridRectangleDecomposition x z)
       hdata.side_eq, Finset.pair_comm]
 
 /-- A decomposition whose first terminal side is the second initial side has a recut classified
-by the `right = left` side data of the original decomposition. -/
+by the $`\operatorname{right} = \operatorname{left}` side data of the original decomposition. -/
 theorem isRecutOfRightEqLeft_recut (D : GridRectangleDecomposition x z)
     (hcommon : D.first.right = D.second.left) (hone : D.HasOneCommonSide)
     (hfirst : D.first.IsEmpty) (hsecond : D.second.IsEmpty) :

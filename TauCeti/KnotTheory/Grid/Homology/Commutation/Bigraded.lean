@@ -11,24 +11,26 @@ public import TauCeti.KnotTheory.Grid.Homology.Series.SimplyBlocked
 
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Bigraded commutation invariance of simply blocked grid homology
 
-The specified pentagon comparison on simply blocked knot-grid homology preserves and
-reflects the integral `(O-Maslov, Alexander)` bigrading. Restricting it gives a coefficient-linear
-equivalence on each homogeneous piece. Consequently both the bigraded Poincaré series and
-the Alexander-graded Euler characteristic are unchanged by column commutation.
+The specified pentagon comparison on simply blocked knot-grid homology preserves and reflects the
+integral $`(\operatorname{O-Maslov}, \operatorname{Alexander})` bigrading. Restricting it gives a
+coefficient-linear equivalence on each homogeneous piece. Consequently both the bigraded Poincaré
+series and the Alexander-graded Euler characteristic are unchanged by column commutation.
 
-The total comparison is semilinear over the surviving polynomial variables, which are renamed
-by the column transposition. Its coefficient-linear presentation below uses the actual
-`ModuleCat.restrictScalars` homology carriers, so it is compatible with their internal gradings.
-The inverse preserves degrees because an equivalence preserving the pieces of two internal
+The total comparison is semilinear over the surviving polynomial variables, which are renamed by the
+column transposition. Its coefficient-linear presentation below uses the actual
+{name}`ModuleCat.restrictScalars` homology carriers, so it is compatible with their internal
+gradings. The inverse preserves degrees because an equivalence preserving the pieces of two internal
 gradings also preserves their unique homogeneous decompositions.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Initial.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric characterization of common-initial-side cross partners
 
@@ -22,10 +24,10 @@ pentagon's top.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559). Related formalization:
-`InitialPentagon.Overlap.PentagonInitial.Mixed`.
+the module InitialPentagon.Overlap.PentagonInitial.Mixed.
 -/
 
 public section

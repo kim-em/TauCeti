@@ -8,28 +8,33 @@ module
 import TauCeti.KnotTheory.Grid.Grading.Unblocked.Finite
 public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 
+set_option doc.verso true
+
 /-!
-# Finite generation of the Maslov--Alexander pieces of `GH⁻`
+# Finite generation of the Maslov--Alexander pieces of $`GH^-`
 
 For a grid diagram with an odd number of link components, each Maslov--Alexander chain piece
-`bigradedChainMinusPiece R g` is finitely generated over `R`
-(`OddComponentGridDiagram.finite_bigradedChainMinusPiece` in
-`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`; see `TauCeti.KnotTheory.Grid.Homology.Alexander`
-for the Alexander-graded homology pieces).
+$`\operatorname{bigradedChainMinusPiece}(R, g)` is finitely generated over $`R`
+({name (full := TauCeti.OddComponentGridDiagram.finite_bigradedChainMinusPiece)}`OddComponentGridDiagram.finite_bigradedChainMinusPiece`
+in {module}`TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain`; see
+{module}`TauCeti.KnotTheory.Grid.Homology.Alexander` for the Alexander-graded homology pieces).
 
-Over a Noetherian commutative ring `R`, this finiteness passes to the homogeneous cycle pieces
-`bigradedUnblockedCyclesPiece R g` as submodules of the chain pieces. In characteristic two, over
-any commutative ring `R` (without a Noetherian hypothesis), base change from `ZMod 2` gives finite
-generation of the homogeneous cycle pieces, and hence of the homogeneous homology pieces
-`bigradedUnblockedHomologyPiece R g` (and the bundled pieces
-`(bigradedUnblockedHomologyGrading R).piece g`) as images of those cycles under
-`unblockedHomologyClass`. Over a field of characteristic two, finite-dimensional pieces let readers
-compare graded dimensions in tower and torsion decompositions, and compare homogeneous piece
-`finrank`s in `TauCeti.KnotTheory.Grid.Move.Bigraded`.
+Over a Noetherian commutative ring $`R`, this finiteness passes to the homogeneous cycle pieces
+$`\operatorname{bigradedUnblockedCyclesPiece}(R, g)` as submodules of the chain pieces. In
+characteristic two, over any commutative ring $`R` (without a Noetherian hypothesis), base change
+from {lean}`ZMod 2` gives finite generation of the homogeneous cycle pieces, and hence of the
+homogeneous homology pieces $`\operatorname{bigradedUnblockedHomologyPiece}(R, g)` (and the bundled
+pieces the piece at $`g` of
+{name (full := TauCeti.OddComponentGridDiagram.bigradedUnblockedHomologyGrading)}`bigradedUnblockedHomologyGrading`
+over $`R`) as images of those cycles under
+{name (full := TauCeti.GridDiagram.unblockedHomologyClass)}`unblockedHomologyClass`. Over a field of
+characteristic two, finite-dimensional pieces let readers compare graded dimensions in tower and
+torsion decompositions, and compare homogeneous piece {name (full := Module.finrank)}`finrank`s in
+{module -checked}`TauCeti.KnotTheory.Grid.Move.Bigraded`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 4.6.
 -/
 
 public section
@@ -42,7 +47,7 @@ section Cycles
 
 variable [CommRing R] [IsNoetherianRing R]
 
-/-- Over a Noetherian commutative ring, each Maslov--Alexander cycle piece of `GC⁻` is finitely
+/-- Over a Noetherian commutative ring, each Maslov--Alexander cycle piece of $`GC^-` is finitely
 generated over the ground ring. -/
 instance finite_bigradedUnblockedCyclesPiece (g : ℤ × ℤ) :
     Module.Finite R (G.bigradedUnblockedCyclesPiece R g) := by
@@ -58,7 +63,7 @@ section Homology
 variable [CommRing R] [CharP R 2]
 
 /-- Over any commutative ring of characteristic two, each Maslov--Alexander piece of the cycles
-of `GC⁻` is finitely generated over the ground ring. -/
+of $`GC^-` is finitely generated over the ground ring. -/
 instance finite_ker_bigradedChainMinusGrading_piece (g : ℤ × ℤ) :
     Module.Finite R (((G.bigradedChainMinusGrading R).ker
       (G.isHomogeneous_unblockedDifferential_bigradedChainMinusGrading R)).piece g) := by
@@ -68,14 +73,14 @@ instance finite_ker_bigradedChainMinusGrading_piece (g : ℤ × ℤ) :
     ((G.bigradedChainMinusGrading R).kerPieceEquivKerRestrict
       (G.isHomogeneous_unblockedDifferential_bigradedChainMinusGrading R) g).symm
 
-/-- Over any commutative ring of characteristic two, each Maslov--Alexander cycle piece of `GC⁻`
+/-- Over any commutative ring of characteristic two, each Maslov--Alexander cycle piece of $`GC^-`
 is finitely generated over the ground ring. -/
 instance finite_bigradedUnblockedCyclesPiece_of_charP_two (g : ℤ × ℤ) :
     Module.Finite R (G.bigradedUnblockedCyclesPiece R g) := by
   rw [← G.ker_bigradedChainMinusGrading_piece R g]
   infer_instance
 
-/-- Over any commutative ring of characteristic two, each Maslov--Alexander piece of `GH⁻` is
+/-- Over any commutative ring of characteristic two, each Maslov--Alexander piece of $`GH^-` is
 finitely generated over the ground ring. -/
 instance finite_bigradedUnblockedHomologyPiece (g : ℤ × ℤ) :
     Module.Finite R (G.bigradedUnblockedHomologyPiece R g) := by
@@ -89,7 +94,7 @@ instance finite_bigradedUnblockedHomologyPiece (g : ℤ × ℤ) :
   exact ⟨⟨z, (G.mem_bigradedUnblockedCyclesPiece R).mpr hz⟩, Subtype.ext hzy⟩
 
 /-- Over any commutative ring of characteristic two, each bundled piece of
-`bigradedUnblockedHomologyGrading` is finitely generated over the ground ring. -/
+{name}`bigradedUnblockedHomologyGrading` is finitely generated over the ground ring. -/
 instance finite_bigradedUnblockedHomologyGrading_piece (g : ℤ × ℤ) :
     Module.Finite R ((G.bigradedUnblockedHomologyGrading R).piece g) := by
   rw [bigradedUnblockedHomologyGrading_piece]

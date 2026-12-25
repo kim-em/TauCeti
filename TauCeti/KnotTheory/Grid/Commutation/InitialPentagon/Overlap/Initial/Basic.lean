@@ -10,67 +10,72 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
 import TauCeti.Algebra.BigOperators.Finset.SDiff
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common-initial-side recuts of a rectangle followed by an initial-side pentagon
 
-Let `b = finRotate n a` be the grid line replaced in a column commutation. A pentagon turning on
-its initial side starts on the line `b`. Take a rectangle of the original diagram followed by
-such a pentagon, sharing exactly one side column, namely their initial side, which is therefore
-`b` itself. Let `d` and `f` be the terminal sides of the rectangle and of the pentagon. Forgetting
-the turn point, the two domains form an L-shaped domain of two empty rectangles sharing their
-initial side, and the generic recut of `Differential/Square/Recut` cuts it the other way.
-Which way depends on the column order.
+Let $`b = \operatorname{finRotate}(n, a)` be the grid line replaced in a column commutation. A
+pentagon turning on its initial side starts on the line $`b`. Take a rectangle of the original
+diagram followed by such a pentagon, sharing exactly one side column, namely their initial side,
+which is therefore $`b` itself. Let $`d` and $`f` be the terminal sides of the rectangle and of the
+pentagon. Forgetting the turn point, the two domains form an L-shaped domain of two empty rectangles
+sharing their initial side, and the generic recut
+{name}`TauCeti.GridRectangleDecomposition.recut` of
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing` cuts it the other way. Which way
+depends on the column order.
 
-When `f ∈ (b, d)`, the column interval of the pentagon lies inside that of the rectangle. The
-first recut rectangle then runs from `b` to `f`, with rows from the row of `x` on `b` up to the
-pentagon's top row. Emptiness of the original rectangle puts the rows of `x` on `b`, `d` and `f`
-in this cyclic order, so these rows contain the original pentagon's rows, hence the turn row.
-The first recut rectangle is therefore again an initial-side pentagon, and the recut is an
-initial-side pentagon followed by a rectangle of the commuted diagram, from `f` to `d`
-(`GridRectangleInitialPentagonDecomposition.recutLeftEqLeft`). That rectangle meets neither of
-the two columns next to `b`. In the column after `b`, the squares below the turn row covered by
-the original rectangle and the original pentagon are exactly those covered by the new pentagon,
-and in the column before `b` both pentagons cover the rows strictly above the turn row up to the
-row of `x` on `f`. So the two composite domains cover the same squares with the same multiplicities
-(`coveredSquares_val_add_val_recutLeftEqLeft`). Hence the recut is counted by the commutation
-map's chain-map equation whenever the original domain is, and it has the same monomial weight.
-These terms therefore cancel between the rectangle--initial-pentagon and
-initial-pentagon--rectangle sums of that equation
-(`GridDiagram.add_sum_rectangleInitialPentagonWeight_eq_add_sum_iff_sdiff_initialCrossOverlap`).
+When $`f \in (b, d)`, the column interval of the pentagon lies inside that of the rectangle. The
+first recut rectangle then runs from $`b` to $`f`, with rows from the row of $`x` on $`b` up to the
+pentagon's top row. Emptiness of the original rectangle puts the rows of $`x` on $`b`, $`d` and $`f`
+in this cyclic order, so these rows contain the original pentagon's rows, hence the turn row. The
+first recut rectangle is therefore again an initial-side pentagon, and the recut is an initial-side
+pentagon followed by a rectangle of the commuted diagram, from $`f` to $`d`
+({forward (full := TauCeti.GridRectangleInitialPentagonDecomposition.recutLeftEqLeft)}`GridRectangleInitialPentagonDecomposition.recutLeftEqLeft`).
+That rectangle meets neither of the two columns next to $`b`. In the column after $`b`, the squares
+below the turn row covered by the original rectangle and the original pentagon are exactly those
+covered by the new pentagon, and in the column before $`b` both pentagons cover the rows strictly
+above the turn row up to the row of $`x` on $`f`. So the two composite domains cover the same
+squares with the same multiplicities
+({forward (full := TauCeti.GridRectangleInitialPentagonDecomposition.coveredSquares_val_add_val_recutLeftEqLeft)}`coveredSquares_val_add_val_recutLeftEqLeft`).
+Hence the recut is counted by the commutation map's chain-map equation whenever the original domain
+is, and it has the same monomial weight. These terms therefore cancel between the
+rectangle--initial-pentagon and initial-pentagon--rectangle sums of that equation
+({forward (full := TauCeti.GridDiagram.add_sum_rectangleInitialPentagonWeight_eq_add_sum_iff_sdiff_initialCrossOverlap)}`GridDiagram.add_sum_rectangleInitialPentagonWeight_eq_add_sum_iff_sdiff_initialCrossOverlap`).
 
-In the other column order, `d ∈ (b, f)`, the recut instead has its *second* rectangle starting
-on `b`, while its first rectangle starts on the terminal side of the second; that case is not
+In the other column order, $`d \in (b, f)`, the recut instead has its _second_ rectangle starting
+on $`b`, while its first rectangle starts on the terminal side of the second; that case is not
 treated here.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleInitialPentagonDecomposition.recutLeftEqLeft`: the recut in the column
-  order `f ∈ (b, d)`, promoted to an initial-side pentagon followed by a rectangle.
-* `TauCeti.GridDiagram.initialPentagonInitialCrossOverlapSources`: the counted
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.recutLeftEqLeft`: the recut in the
+  column order $`f \in (b, d)`, promoted to an initial-side pentagon followed by a rectangle.
+* {forward}`TauCeti.GridDiagram.initialPentagonInitialCrossOverlapSources`: the counted
   rectangle--initial-side pentagon domains with a common initial side whose pentagon's terminal
   side lies strictly inside the rectangle's column interval.
-* `TauCeti.GridDiagram.initialPentagonInitialCrossOverlapPartners`: their recuts.
+* {forward}`TauCeti.GridDiagram.initialPentagonInitialCrossOverlapPartners`: their recuts.
 
 ## Main results
 
-* `TauCeti.GridRectangleInitialPentagonDecomposition.isRecut_recutLeftEqLeft`: forgetting the
-  turn row, the promoted decomposition is the generic recut.
-* `TauCeti.GridRectangleInitialPentagonDecomposition.coveredSquares_val_add_val_recutLeftEqLeft`:
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.isRecut_recutLeftEqLeft`: forgetting
+  the turn row, the promoted decomposition is the generic recut.
+* {forward}`TauCeti.GridRectangleInitialPentagonDecomposition.coveredSquares_val_add_val_recutLeftEqLeft`:
   both decompositions cover the same squares with the same multiplicities.
-* `TauCeti.GridDiagram.recutLeftEqLeft_mem_initialPentagonRectangleDecompositions` and
-  `TauCeti.GridDiagram.initialPentagonRectangleWeight_recutLeftEqLeft`: the recut of a counted
-  domain is counted, with the same weight.
-* `TauCeti.GridDiagram.
-  sum_rectangleInitialPentagonWeight_initialCrossOverlapSources_eq_sum_partners` and
-  `TauCeti.GridDiagram.
-  add_sum_rectangleInitialPentagonWeight_eq_add_sum_iff_sdiff_initialCrossOverlap`: the sources
-  and their recuts contribute equally and can be removed from the chain-map equation.
+* {forward}`TauCeti.GridDiagram.recutLeftEqLeft_mem_initialPentagonRectangleDecompositions` and
+  {forward}`TauCeti.GridDiagram.initialPentagonRectangleWeight_recutLeftEqLeft`: the recut of a
+  counted domain is counted, with the same weight.
+* {forward}`TauCeti.GridDiagram.sum_rectangleInitialPentagonWeight_initialCrossOverlapSources_eq_sum_partners`
+  and
+  {forward}`TauCeti.GridDiagram.add_sum_rectangleInitialPentagonWeight_eq_add_sum_iff_sdiff_initialCrossOverlap`:
+  the sources and their recuts contribute equally and can be removed from the chain-map equation.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -333,7 +338,7 @@ private theorem initialPentagonInitialCrossOverlapPartner_mem
 variable (x z) in
 /-- The initial-side pentagon--rectangle partners obtained by recutting the counted
 common-initial-side cross sources: the exact recut image of
-`GridDiagram.initialPentagonInitialCrossOverlapSources`. -/
+{name}`GridDiagram.initialPentagonInitialCrossOverlapSources`. -/
 noncomputable def initialPentagonInitialCrossOverlapPartners :
     Finset (GridInitialPentagonRectangleDecomposition C.column C.turnRow x z) := by
   classical

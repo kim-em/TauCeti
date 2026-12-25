@@ -7,34 +7,40 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Decomposition
 public import TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain-map equation of the grid commutation map
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram `G`, write `G'` for the
-diagram `G.swapColumns C.column (finRotate n C.column)`, `∂` and `∂'` for the unblocked
-differentials of `G` and `G'`, and `Φ` for the commutation map `GridDiagram.commutationMap`,
-which counts pentagons turning on either side. This file writes the equation `Φ ∘ ∂ = ∂' ∘ Φ`
-as a finite combinatorial identity.
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram $`G`, write $`G'` for the diagram
+{forward_lean (ns := TauCeti.GridDiagram)}`(G : TauCeti.GridDiagram n).swapColumns (C : TauCeti.GridDiagram.ColumnTurn n).column (finRotate n C.column)`,
+$`\partial` and $`\partial'` for the unblocked differentials of $`G` and $`G'`, and $`\Phi` for the
+commutation map {name (full := TauCeti.GridDiagram.commutationMap)}`GridDiagram.commutationMap`,
+which counts pentagons turning on either side. This file writes the equation
+$`\Phi \circ \partial = \partial' \circ \Phi` as a finite combinatorial identity.
 
-The `(x, z)` matrix coefficient of `Φ ∘ ∂` is the total weight of the counted domains made of a
-rectangle of `G` followed by a pentagon, of either kind. That of `∂' ∘ Φ` is the total weight of
-the counted domains made of a pentagon, of either kind, followed by a rectangle of `G'`. Since
-both composites are semilinear over the same renaming of the variables, they agree exactly when
-these four-term coefficient identities hold for all pairs of grid states.
+The $`(x, z)` matrix coefficient of $`\Phi \circ \partial` is the total weight of the counted
+domains made of a rectangle of $`G` followed by a pentagon, of either kind. That of
+$`\partial' \circ \Phi` is the total weight of the counted domains made of a pentagon, of either
+kind, followed by a rectangle of $`G'`. Since both composites are semilinear over the same renaming
+of the variables, they agree exactly when these four-term coefficient identities hold for all pairs
+of grid states.
 
 ## Main results
 
-* `TauCeti.GridDiagram.commutationMap_unblockedDifferential_single_apply` and
-  `TauCeti.GridDiagram.unblockedDifferential_commutationMap_single_apply`: the coefficients of
-  the two composites on a grid-state generator.
-* `TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff`: the commutation map
-  commutes with the differentials exactly when the composite-domain sums agree.
+* {forward}`TauCeti.GridDiagram.commutationMap_unblockedDifferential_single_apply` and
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_commutationMap_single_apply`: the coefficients
+  of the two composites on a grid-state generator.
+* {forward}`TauCeti.GridDiagram.commutationMap_comp_unblockedDifferential_eq_iff`: the commutation
+  map commutes with the differentials exactly when the composite-domain sums agree.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -71,8 +77,8 @@ theorem unblockedDifferential_commutationMap_single_apply (x z : GridState n) :
     G.unblockedDifferential_initialPentagonMap_single_apply C R x z]
 
 /-- The commutation map commutes with the unblocked differentials exactly when, for all grid
-states `x` and `z`, the counted rectangle--pentagon and pentagon--rectangle decompositions from
-`x` to `z`, with pentagons turning on either side, have the same total weight. -/
+states $`x` and $`z`, the counted rectangle--pentagon and pentagon--rectangle decompositions from
+$`x` to $`z`, with pentagons turning on either side, have the same total weight. -/
 theorem commutationMap_comp_unblockedDifferential_eq_iff :
     (G.commutationMap R C).comp (G.unblockedDifferential R) =
         ((G.swapColumns C.column (finRotate n C.column)).unblockedDifferential R).comp

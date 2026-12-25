@@ -13,19 +13,21 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.FullColumns
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # One-labelled equivariant circle algebras
 
-The one-labelled circle at rank `N > 0` is the quotient by the monic polynomial
-`x^N - e₁ x^(N-1) + ⋯ + (-1)^N e_N`. Its powers through `x^(N-1)` form a basis
+The one-labelled circle at rank $`N > 0` is the quotient by the monic polynomial
+$`x^N - e_1 x^{N-1} + \cdots + (-1)^N e_N`. Its powers through $`x^{N-1}` form a basis
 over the full equivariant coefficient ring, and coincide with the prescribed rectangular
-Schur classes. Extracting the last coordinate and multiplying by a unit `σ` gives the
+Schur classes. Extracting the last coordinate and multiplying by a unit $`\sigma` gives the
 normalized perfect sphere trace over arbitrary commutative rings. These bases and
 pairings supply the algebraic circle decomposition, without a separability assumption.
 
-The Chern presentation follows H. Wu, *Equivariant colored sl(N)-homology for links*,
+The Chern presentation follows H. Wu, _Equivariant colored sl(N)-homology for links_,
 arXiv:1002.2662v2, §2.3. The coefficient trace uses the monic-quotient pairing from
-`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.PerfectPairing`.
+{module}`TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.PerfectPairing`.
 -/
 
 public section
@@ -124,19 +126,19 @@ private theorem partialPolynomial_coeff (n i : ℕ) (hi : i ≤ n) :
         using ih i (by omega)
 
 /-- The monic characteristic polynomial with equivariant elementary coefficients.
-It is `x^N - e₁ x^(N-1) + ⋯ + (-1)^N e_N`. -/
+It is $`x^N - e_1 x^{N-1} + \cdots + (-1)^N e_N`. -/
 def singleLabelPolynomial : Polynomial (MvPolynomial (Fin N) R) := partialPolynomial R N N
 
 /-- The characteristic polynomial is monic over every commutative coefficient ring. -/
 theorem singleLabelPolynomial_monic : (singleLabelPolynomial R N).Monic :=
   partialPolynomial_monic R N N
 
-/-- Over a nonzero base ring, the characteristic polynomial has degree `N`. -/
+/-- Over a nonzero base ring, the characteristic polynomial has degree {lean}`N`. -/
 @[simp] theorem singleLabelPolynomial_natDegree [Nontrivial R] :
     (singleLabelPolynomial R N).natDegree = N := partialPolynomial_natDegree R N N
 
-/-- The coefficient of `x^i` is the signed equivariant elementary coefficient `e_(N-i)`;
-coefficient `e₀` is one. -/
+/-- The coefficient of $`x^i` is the signed equivariant elementary coefficient $`e_{N-i}`;
+coefficient $`e_0` is one. -/
 theorem singleLabelPolynomial_coeff (i : ℕ) (hi : i ≤ N) :
     (singleLabelPolynomial R N).coeff i = (-1) ^ (N - i) *
       (chernPolynomial (X : Fin N → MvPolynomial (Fin N) R)).coeff (N - i) :=
@@ -238,7 +240,7 @@ private theorem singleLabel_span (hN : 0 < N) :
   exact (funext (singleLabelPowerBasis_apply R N hN)) ▸
     (singleLabelPowerBasis R N hN).span_eq
 
-/-- The basis `1, c₁, …, c₁^(N-1)` of the one-labelled circle, valid over every
+/-- The basis $`1, c_1, \ldots, c_1^{N-1}` of the one-labelled circle, valid over every
 commutative base ring. -/
 def singleLabelBasis (hN : 0 < N) :
     Module.Basis (Fin N) (MvPolynomial (Fin N) R) (CircleAlgebra R N 1) :=
@@ -296,7 +298,7 @@ instance [hN : Fact (1 ≤ N)] :
   .of_basis (singleLabelBasis R N hN.out)
 
 /-- The normalized sphere trace on a one-labelled circle. It extracts the coefficient of
-`c₁^(N-1)` and multiplies it by the normalization unit `σ`. -/
+$`c_1^{N-1}` and multiplies it by the normalization unit {lean}`σ`. -/
 def singleLabelSphereTrace (hN : 0 < N) (σ : (MvPolynomial (Fin N) R)ˣ) :
     CircleAlgebra R N 1 →ₗ[MvPolynomial (Fin N) R] MvPolynomial (Fin N) R :=
   (σ : MvPolynomial (Fin N) R) •
@@ -309,7 +311,7 @@ theorem singleLabelSphereTrace_apply (hN : 0 < N) (σ : (MvPolynomial (Fin N) R)
     singleLabelSphereTrace R N hN σ z = (σ : MvPolynomial (Fin N) R) *
       AdjoinRoot.lastCoeff (singleLabelPolynomial_monic R N) (singleLabelEquiv R N hN z) := (rfl)
 
-/-- The sphere trace is `σ` on the top power and zero on all lower basis powers. -/
+/-- The sphere trace is {lean}`σ` on the top power and zero on all lower basis powers. -/
 @[simp] theorem singleLabelSphereTrace_pow (hN : 0 < N)
     (σ : (MvPolynomial (Fin N) R)ˣ) (i : Fin N) :
     singleLabelSphereTrace R N hN σ ((c (R := R) (N := N) (a := 1) 0) ^ i.val) =

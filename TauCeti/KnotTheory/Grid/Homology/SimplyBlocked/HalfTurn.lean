@@ -7,22 +7,31 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Intertwining
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.HalfTurn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-turn on simply blocked grid homology
 
-For a knot grid, rotating the torus by a half-turn (`GridDiagram.rotate`) induces a semilinear
-equivalence on `G-hat` (`GridDiagram.IsKnot.simplyBlockedHomologyRotateEquiv`), moving the blocked
-column from `i` to `i.rev` and renaming surviving variables along `Fin.revPerm`. It preserves and
-reflects the `(O-Maslov, Alexander)` bigrading
-(`simplyBlockedHomologyRotateEquiv_mem_bigradedHatHomologyPiece_iff`), restricts to linear
-equivalences on homogeneous pieces (`simplyBlockedHomologyRotatePieceEquiv`), and preserves the
-bigraded Poincaré series (`bigradedSimplyBlockedHomologyPoincareSeries_rotate`) and Euler
-characteristic (`gradedSimplyBlockedHomologyEulerChar_rotate`).
+For a knot grid, rotating the torus by a half-turn
+({name (full := TauCeti.GridDiagram.rotate)}`GridDiagram.rotate`) induces a semilinear equivalence
+on $`\widehat{GH}`
+({forward (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRotateEquiv)}`GridDiagram.IsKnot.simplyBlockedHomologyRotateEquiv`),
+moving the blocked column from $`i` to $`\operatorname{rev}(i)` and renaming surviving variables
+along {name}`Fin.revPerm`. It preserves and reflects the $`(\text{O-Maslov}, \text{Alexander})`
+bigrading
+({forward (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRotateEquiv_mem_bigradedHatHomologyPiece_iff)}`simplyBlockedHomologyRotateEquiv_mem_bigradedHatHomologyPiece_iff`),
+restricts to linear equivalences on homogeneous pieces
+({forward (full := TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRotatePieceEquiv)}`simplyBlockedHomologyRotatePieceEquiv`),
+and preserves the bigraded Poincaré series
+({forward (full := TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_rotate)}`bigradedSimplyBlockedHomologyPoincareSeries_rotate`)
+and Euler characteristic
+({forward (full := TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_rotate)}`gradedSimplyBlockedHomologyEulerChar_rotate`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 3, 4.6, and 5.2.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 3, 4.6, and 5.2.
 -/
 
 public section
@@ -51,9 +60,9 @@ section Ring
 
 variable (R : Type*) [CommRing R] [CharP R 2] (i : Fin n)
 
-/-- **The half-turn on `G-hat`.** Moving grid states by `GridState.halfTurn` and renaming the
-surviving variables along `Fin.revPerm` induces an equivalence onto the simply blocked homology of
-`G.rotate` blocking column `i.rev`. -/
+/-- *The half-turn on $`\widehat{GH}`.* Moving grid states by {name}`GridState.halfTurn` and
+renaming the surviving variables along {name}`Fin.revPerm` induces an equivalence onto the simply
+blocked homology of {lean}`G.rotate` blocking column {lean}`i.rev`. -/
 def simplyBlockedHomologyRotateEquiv :
     hG.simplyBlockedHomology R i ≃ₛₗ[
       ((simplyBlockedRenameEquiv R (Fin.revPerm (n := n)) i).toRingEquiv :
@@ -73,7 +82,7 @@ theorem simplyBlockedHomologyRotateEquiv_oneVariableSpecializationHomologyClass
           (G.simplyBlockedDifferential_rotate_simplyBlockedHalfTurnEquiv R i) z) :=
   hG.simplyBlockedHomologyEquivOfIntertwining_oneVariableSpecializationHomologyClass R hGᵣ _ _ z
 
-/-- The half-turn preserves and reflects both homology degrees of `G-hat`. -/
+/-- The half-turn preserves and reflects both homology degrees of $`\widehat{GH}`. -/
 @[simp]
 theorem simplyBlockedHomologyRotateEquiv_mem_bigradedHatHomologyPiece_iff
     {g : ℤ × ℤ} {y : (Base(R, n, i)).obj (hG.simplyBlockedHomology R i)} :
@@ -84,7 +93,7 @@ theorem simplyBlockedHomologyRotateEquiv_mem_bigradedHatHomologyPiece_iff
     (simplyBlockedRenameEquiv R (Fin.revPerm (n := n)) i).commutes
     (simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece hG)
 
-/-- The half-turn restricted to a homogeneous bidegree piece of `G-hat`. -/
+/-- The half-turn restricted to a homogeneous bidegree piece of $`\widehat{GH}`. -/
 def simplyBlockedHomologyRotatePieceEquiv (g : ℤ × ℤ) :
     hG.toOddComponentGridDiagram.bigradedHatHomologyPiece R i g ≃ₗ[R]
       (hGᵣ).toOddComponentGridDiagram.bigradedHatHomologyPiece R (Fin.revPerm i) g :=
@@ -93,7 +102,8 @@ def simplyBlockedHomologyRotatePieceEquiv (g : ℤ × ℤ) :
     (simplyBlockedRenameEquiv R (Fin.revPerm (n := n)) i).commutes
     (simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece hG) g
 
-/-- On underlying classes, the homogeneous-piece half-turn is `simplyBlockedHomologyRotateEquiv`. -/
+/-- On underlying classes, the homogeneous-piece half-turn is
+{name}`simplyBlockedHomologyRotateEquiv`. -/
 @[simp]
 theorem coe_simplyBlockedHomologyRotatePieceEquiv (g : ℤ × ℤ)
     (y : hG.toOddComponentGridDiagram.bigradedHatHomologyPiece R i g) :
@@ -112,8 +122,8 @@ section Field
 
 variable (K : Type*) [Field K] [CharP K 2] (i : Fin n)
 
-/-- The bigraded Poincaré series of `G-hat` is invariant under the half-turn, transporting the
-blocked column from `i` to `i.rev`. -/
+/-- The bigraded Poincaré series of $`\widehat{GH}` is invariant under the half-turn, transporting
+the blocked column from {lean}`i` to {lean}`i.rev`. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_rotate :
     (hGᵣ).bigradedSimplyBlockedHomologyPoincareSeries K (Fin.revPerm i) =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i :=
@@ -122,7 +132,8 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_rotate :
     (simplyBlockedRenameEquiv K (Fin.revPerm (n := n)) i).commutes
     (simplyBlockedHalfTurnEquiv_mem_bigradedChainHatPiece hG)
 
-/-- The Alexander-graded Euler characteristic of `G-hat` is invariant under the half-turn. -/
+/-- The Alexander-graded Euler characteristic of $`\widehat{GH}` is invariant under the half-turn.
+-/
 theorem gradedSimplyBlockedHomologyEulerChar_rotate :
     (hGᵣ).gradedSimplyBlockedHomologyEulerChar K (Fin.revPerm i) =
       hG.gradedSimplyBlockedHomologyEulerChar K i :=

@@ -26,8 +26,8 @@ $`q - 1` other letters.
   zero, at length zero and for alphabets of at most one letter, and the step from radius $`t` to
   radius $`t + 1`.
 * {forward}`Nat.hammingBallVolume_eq_pow_of_le`: for $`q \ge 1` and $`t \ge n` the volume is $`q^n`.
-* {forward}`TauCeti.card_filter_filter_ne_eq`: exactly $`\prod_{j \in s} (|\beta j| - 1)` words of $`\forall j,\ \beta j`
-  differ from $`x` exactly on $`s`.
+* {forward}`TauCeti.card_filter_filter_ne_eq`: exactly $`\prod_{j \in s} (|\beta j| - 1)` words of
+  $`\forall j,\ \beta j` differ from $`x` exactly on $`s`.
 * {forward}`TauCeti.card_filter_hammingDist_eq`: exactly $`\binom{n}{i} (q - 1)^i` words are at
   distance $`i` from $`x`.
 * {forward}`TauCeti.exists_hammingDist_eq`: over at least two letters, every word has words at each
@@ -47,8 +47,8 @@ open Finset
 
 namespace Nat
 
-/-- The volume $`V_q(n, t) = \sum_{i \le t} \binom{n}{i} (q - 1)^i` of a Hamming ball of radius {lean}`t`
-in the words of length {lean}`n` over an alphabet of {lean}`q` letters. -/
+/-- The volume $`V_q(n, t) = \sum_{i \le t} \binom{n}{i} (q - 1)^i` of a Hamming ball of radius
+{lean}`t` in the words of length {lean}`n` over an alphabet of {lean}`q` letters. -/
 def hammingBallVolume (q n t : ℕ) : ℕ :=
   ∑ i ∈ range (t + 1), n.choose i * (q - 1) ^ i
 
@@ -100,9 +100,9 @@ namespace TauCeti
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
 
-/-- Exactly $`\prod_{j \in s} (|\beta j| - 1)` words $`y` of type {lean}`∀ j, β j` differ from {lean}`x` exactly on the
-coordinates in {lean}`s`: at each $`j \in s` the word $`y` takes one of the $`|\beta j| - 1` letters
-other than $`x(j)`, and off {lean}`s` it agrees with {lean}`x`. -/
+/-- Exactly $`\prod_{j \in s} (|\beta j| - 1)` words $`y` of type {lean}`∀ j, β j` differ from
+{lean}`x` exactly on the coordinates in {lean}`s`: at each $`j \in s` the word $`y` takes one of the
+$`|\beta j| - 1` letters other than $`x(j)`, and off {lean}`s` it agrees with {lean}`x`. -/
 theorem card_filter_filter_ne_eq {β : ι → Type*} [∀ j, Fintype (β j)]
     [∀ j, DecidableEq (β j)] (x : ∀ j, β j) (s : Finset ι) :
     #{y : ∀ j, β j | ({j | x j ≠ y j} : Finset ι) = s} = ∏ j ∈ s, (Fintype.card (β j) - 1) := by

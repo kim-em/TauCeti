@@ -9,30 +9,36 @@ public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Collapsed
 public import TauCeti.KnotTheory.Grid.Stabilization.Components
 public import TauCeti.KnotTheory.Grid.Stabilization.Homology
 public import TauCeti.KnotTheory.Grid.Stabilization.Map.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bigraded stabilization invariance of unblocked grid homology
 
-For the stabilization splitting an `X`-marking, the comparison on `GH⁻` is a bijection and
-preserves both O-Maslov and Alexander degrees. Its inverse also preserves the bigrading,
-giving specified linear equivalences on every homogeneous homology piece.
+For the stabilization splitting an $`X`-marking, the comparison on $`\operatorname{GH}^-` is a
+bijection and preserves both O-Maslov and Alexander degrees. Its inverse also preserves the
+bigrading, giving specified linear equivalences on every homogeneous homology piece.
 
-Chain-level preservation holds over a commutative ring. Homology-level preservation,
-reflection, and the piece equivalences require characteristic two (`[CommRing R] [CharP R 2]`).
+Chain-level preservation holds over a commutative ring. Homology-level preservation, reflection, and
+the piece equivalences require characteristic two
+({lean}`∀ (R : Type) [CommRing R] [CharP R 2], True`).
 
 The equivalences are over the ground ring. The total comparison retains its semilinearity
 along the renaming that merges the two variables in the stabilization block. Only the
-stabilization `G.stabilizeX s.castSucc (G.X s).castSucc s` is treated here.
+stabilization
+{lean}`fun {n : ℕ} (G : TauCeti.GridDiagram n) (s : Fin n) => G.stabilizeX s.castSucc (G.X s).castSucc s`
+is treated here.
 
-For a diagram with any number of components the comparison preserves the (`O`-Maslov, collapsed
+For a diagram with any number of components the comparison preserves the ($`O`-Maslov, collapsed
 Alexander) bigrading, on chains
-(`TauCeti.GridDiagram.stabilizeXChainMap_mem_collapsedBigradedChainMinusPiece`) and on homology
-(`TauCeti.GridDiagram.stabilizeXHomologyMap_mem_collapsedBigradedPiece`).
+({forward}`TauCeti.GridDiagram.stabilizeXChainMap_mem_collapsedBigradedChainMinusPiece`) and on
+homology ({forward}`TauCeti.GridDiagram.stabilizeXHomologyMap_mem_collapsedBigradedPiece`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2;
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2;
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2.
 -/
 
 public section
@@ -45,8 +51,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (s : Fin n) (R : Type*) [CommRing R]
 
-/-- The stabilization chain map preserves the (`O`-Maslov, collapsed Alexander) bigrading, for a
-diagram with any number of components. -/
+/-- The stabilization chain map preserves the ({name}`O`-Maslov, collapsed Alexander) bigrading, for
+a diagram with any number of components. -/
 theorem stabilizeXChainMap_mem_collapsedBigradedChainMinusPiece {g : ℤ × ℤ}
     {c : GridChainMinus R (n + 1)}
     (hc : c ∈ (G.stabilizeX s.castSucc (G.X s).castSucc s).collapsedBigradedChainMinusPiece R g) :
@@ -56,7 +62,7 @@ theorem stabilizeXChainMap_mem_collapsedBigradedChainMinusPiece {g : ℤ × ℤ}
 
 variable [CharP R 2]
 
-/-- The stabilization comparison on homology preserves the (`O`-Maslov, collapsed Alexander)
+/-- The stabilization comparison on homology preserves the ({name}`O`-Maslov, collapsed Alexander)
 bigrading, for a diagram with any number of components. -/
 theorem stabilizeXHomologyMap_mem_collapsedBigradedPiece {g : ℤ × ℤ}
     {y : (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedHomology R}

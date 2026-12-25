@@ -11,11 +11,13 @@ public import TauCeti.KnotTheory.Grid.Grading.Parity
 public import TauCeti.KnotTheory.Grid.Rectangle.Relabeling
 import TauCeti.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+
 /-!
 # Gradings under the half-turn
 
-The half-turn moves marking squares by `Fin.rev` and grid points by negation modulo the
-grid size. These different coordinate maps preserve the absolute `O`-Maslov and Alexander gradings.
+The half-turn moves marking squares by {name}`Fin.rev` and grid points by negation modulo the
+grid size. These different coordinate maps preserve the absolute $`O`-Maslov and Alexander gradings.
 Consequently the half-turn equivalence on grid homology can be used in grading-sensitive
 arguments, such as comparison of the two corner types of stabilization.
 
@@ -26,7 +28,7 @@ invariant under reversal of the marking coordinates, as are the marking self-pai
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 5.2.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 5.2.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The half-turn preserves the absolute `O`-Maslov grading, including its normalization. -/
+/-- The half-turn preserves the absolute {name}`O`-Maslov grading, including its normalization. -/
 theorem maslovO_rotate_halfTurn (x : GridState n) :
     G.rotate.maslovO x.halfTurn = G.maslovO x := by
   have hdiag (c : Fin n) : (GridState.mk 1 : GridState n) c = c := rfl
@@ -55,7 +57,7 @@ theorem maslovO_rotate_halfTurn (x : GridState n) :
     GridRectangleBetween.card_source_pointSet_inter_halfTurnEquiv,
     OSet_def, OSet_def, rotate_O, GridRectangleBetween.card_pointSet_inter_halfTurnEquiv]
 
-/-- The half-turn preserves the integer `O`-Maslov grading. -/
+/-- The half-turn preserves the integer {name}`O`-Maslov grading. -/
 theorem maslovOℤ_rotate_halfTurn (x : GridState n) :
     G.rotate.maslovOℤ x.halfTurn = G.maslovOℤ x := by
   have h := G.maslovO_rotate_halfTurn x
@@ -100,7 +102,7 @@ theorem alexanderℤ_rotate_halfTurn (x : GridState n) :
   rw [← G.val_rotate, alexander_eq_intCast, alexander_eq_intCast] at h
   exact_mod_cast h
 
-/-- The half-turn preserves the `(O-Maslov, Alexander)` bidegree of a grid state. -/
+/-- The half-turn preserves the (O-Maslov, Alexander) bidegree of a grid state. -/
 @[simp]
 theorem bidegree_rotate_halfTurn (x : GridState n) :
     G.rotate.bidegree x.halfTurn = G.bidegree x := by

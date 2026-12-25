@@ -9,69 +9,76 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Basic
 import TauCeti.Algebra.BigOperators.Finset.SDiff
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recutting a rectangle that ends where a pentagon starts
 
 Consider a rectangle of the original diagram followed by a commutation pentagon turning on its
-terminal side, which is the grid line `b = finRotate n a` replaced in the commutation. This file
-treats the mixed overlap in which the rectangle's terminal side is the pentagon's initial side.
+terminal side, which is the grid line $`b = \operatorname{finRotate}(n, a)` replaced in the
+commutation. This file treats the mixed overlap in which the rectangle's terminal side is the
+pentagon's initial side.
 
-Write `p` and `q` for the rectangle's sides and `q`, `b` for the pentagon's. The two domains share
-their bottom row, the row of the source state on `p`. The generic empty-rectangle recut has its
-first rectangle ending on `b`, with the pentagon's top row as its top row. Emptiness leaves two
+Write $`p` and $`q` for the rectangle's sides and $`q`, $`b` for the pentagon's. The two domains
+share their bottom row, the row of the source state on $`p`. The generic empty-rectangle recut has
+its first rectangle ending on $`b`, with the pentagon's top row as its top row. Emptiness leaves two
 branches: either the rectangle's top row lies strictly between the common bottom row and the
-pentagon's top row, and the first recut rectangle spans the rows from the former to the latter;
-or the pentagon's top row lies strictly inside the rectangle's rows, and the first recut rectangle
+pentagon's top row, and the first recut rectangle spans the rows from the former to the latter; or
+the pentagon's top row lies strictly inside the rectangle's rows, and the first recut rectangle
 spans exactly the pentagon's rows. In both branches it contains the turn row exactly when the turn
-row lies in the rows from the rectangle's top to the pentagon's top. It then promotes to a
-pentagon followed by a rectangle of the commuted diagram.
+row lies in the rows from the rectangle's top to the pentagon's top. It then promotes to a pentagon
+followed by a rectangle of the commuted diagram.
 
-The promoted pentagon and the original one both end on `b`, have the same top row and contain
-the turn row, while the original rectangle has no side on `b` and so covers the two columns next
-to `b` in the same rows. Counting the squares of these two columns against the generic
-repartition therefore shows that both composite domains cover the same squares with the same
-multiplicities (`coveredSquares_val_add_val_recutRightEqLeft`). The recut of a counted domain is
-counted with the same monomial weight, and these terms cancel between the rectangle--pentagon and
-pentagon--rectangle sums of the chain-map equation
-(`GridDiagram.add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap`).
+The promoted pentagon and the original one both end on $`b`, have the same top row and contain the
+turn row, while the original rectangle has no side on $`b` and so covers the two columns next to
+$`b` in the same rows. Counting the squares of these two columns against the generic repartition
+therefore shows that both composite domains cover the same squares with the same multiplicities
+({forward (full := TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_recutRightEqLeft)}`coveredSquares_val_add_val_recutRightEqLeft`).
+The recut of a counted domain is counted with the same monomial weight, and these terms cancel
+between the rectangle--pentagon and pentagon--rectangle sums of the chain-map equation
+({forward (full := TauCeti.GridDiagram.add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap)}`GridDiagram.add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap`).
 
 In the remaining case, where the rectangle's top row lies between the common bottom row and the
 pentagon's top row and the turn row lies below the rectangle's top row, the second recut rectangle
-ends on `b` instead. The recut then stays among rectangle--pentagon terms, as the partner of a
-common-terminal-side self-pair (`GridDiagram.terminalSelfPairs`). This file is the half-turn
-mirror of the mixed `left = right` overlap of initial-side pentagons in
-`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Basic`.
+ends on $`b` instead. The recut then stays among rectangle--pentagon terms, as the partner of a
+common-terminal-side self-pair
+({name (scope := "TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Sum")}`TauCeti.GridDiagram.terminalSelfPairs`).
+This file is the half-turn mirror of the mixed $`\operatorname{left} = \operatorname{right}` overlap
+of initial-side pentagons in
+{module -checked}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Overlap.Mixed.LeftRight.Basic`.
 
 ## Main definitions
 
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft`: the promoted
-  pentagon--rectangle recut of the mixed `right = left` overlap.
-* `TauCeti.GridDiagram.rightLeftOverlapSources`: the counted rectangle--pentagon domains with this
-  mixed overlap whose recut lands in the pentagon--rectangle sum.
-* `TauCeti.GridDiagram.rightLeftOverlapPartners`: their recuts.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft`: the promoted
+  pentagon--rectangle recut of the mixed $`\operatorname{right} = \operatorname{left}` overlap.
+* {forward}`TauCeti.GridDiagram.rightLeftOverlapSources`: the counted rectangle--pentagon domains
+  with this mixed overlap whose recut lands in the pentagon--rectangle sum.
+* {forward}`TauCeti.GridDiagram.rightLeftOverlapPartners`: their recuts.
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.isRecut_recutRightEqLeft`: the promoted
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.isRecut_recutRightEqLeft`: the promoted
   decomposition is an empty-rectangle recut of the original domain.
-* `TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft_top` and
-  `TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft_geometry`: the promoted recut
-  retains both outer top rows, places the pentagon on the replaced grid line, and contains the turn
-  row in that pentagon.
-* `TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_recutRightEqLeft`: both
-  decompositions cover the same squares with the same multiplicities.
-* `TauCeti.GridDiagram.recutRightEqLeft_mem_pentagonRectangleDecompositions` and
-  `TauCeti.GridDiagram.pentagonRectangleWeight_recutRightEqLeft`: the recut of a counted domain is
-  counted, with the same weight.
-* `TauCeti.GridDiagram.sum_rectanglePentagonWeight_rightLeftOverlapSources_eq_sum_partners` and
-  `TauCeti.GridDiagram.add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap`:
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft_top` and
+  {forward}`TauCeti.GridRectanglePentagonDecomposition.recutRightEqLeft_geometry`: the promoted
+  recut retains both outer top rows, places the pentagon on the replaced grid line, and contains the
+  turn row in that pentagon.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.coveredSquares_val_add_val_recutRightEqLeft`:
+  both decompositions cover the same squares with the same multiplicities.
+* {forward}`TauCeti.GridDiagram.recutRightEqLeft_mem_pentagonRectangleDecompositions` and
+  {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_recutRightEqLeft`: the recut of a counted
+  domain is counted, with the same weight.
+* {forward}`TauCeti.GridDiagram.sum_rectanglePentagonWeight_rightLeftOverlapSources_eq_sum_partners`
+  and
+  {forward}`TauCeti.GridDiagram.add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap`:
   the sources and their recuts contribute equally and can be removed from the chain-map equation.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -104,8 +111,8 @@ theorem hasOneCommonSide_of_right_eq_left (D : GridRectanglePentagonDecompositio
   D.toRectangleDecomposition.hasOneCommonSide_of_right_eq_left (by simpa using hcommon)
     (by simpa using hother)
 
-/-- The generic recut of a mixed `right = left` overlap whose turn row lies in the rows from the
-rectangle's top to the pentagon's top. -/
+/-- The generic recut of a mixed $`\operatorname{right} = \operatorname{left}` overlap whose turn
+row lies in the rows from the rectangle's top to the pentagon's top. -/
 private noncomputable def rightLeftRecut (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.left)
     (hrectangle : D.rectangle.IsEmpty) (hpentagon : D.pentagon.IsEmpty)
@@ -172,8 +179,9 @@ private theorem rightLeftRecut_geometry (D : GridRectanglePentagonDecomposition 
     rw [hEfb]
     exact hturnWhole
 
-/-- Promote the first generic recut rectangle of a mixed `right = left` overlap to a pentagon,
-when the turn row lies in the rows from the rectangle's top to the pentagon's top. -/
+/-- Promote the first generic recut rectangle of a mixed
+$`\operatorname{right} = \operatorname{left}` overlap to a pentagon, when the turn row lies in the
+rows from the rectangle's top to the pentagon's top. -/
 noncomputable def recutRightEqLeft (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.left)
     (hrectangle : D.rectangle.IsEmpty) (hpentagon : D.pentagon.IsEmpty)
@@ -218,8 +226,8 @@ theorem isRecut_recutRightEqLeft (D : GridRectanglePentagonDecomposition a s x z
   rw [recutRightEqLeft_toRectangleDecomposition]
   exact D.isRecut_recutOfIsEmpty _ _ _
 
-/-- The promoted pentagon of a mixed `right = left` recut has the original pentagon's top row,
-and the promoted rectangle has the original rectangle's top row. -/
+/-- The promoted pentagon of a mixed $`\operatorname{right} = \operatorname{left}` recut has the
+original pentagon's top row, and the promoted rectangle has the original rectangle's top row. -/
 theorem recutRightEqLeft_top (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.left)
     (hrectangle : D.rectangle.IsEmpty) (hpentagon : D.pentagon.IsEmpty)
@@ -255,9 +263,9 @@ theorem recutRightEqLeft_geometry (D : GridRectanglePentagonDecomposition a s x 
   · simpa only [E, recutRightEqLeft, GridPentagonRectangleDecomposition.pentagon,
       GridPentagonBetween.ofRightEq_bottom, GridPentagonBetween.ofRightEq_top] using hturn'
 
-/-- The promoted recut of a mixed `right = left` overlap covers the squares of the original domain
-with the same multiplicities, the rectangle of the commuted diagram being read in the original
-diagram with the two columns next to the replaced line exchanged. -/
+/-- The promoted recut of a mixed $`\operatorname{right} = \operatorname{left}` overlap covers the
+squares of the original domain with the same multiplicities, the rectangle of the commuted diagram
+being read in the original diagram with the two columns next to the replaced line exchanged. -/
 theorem coveredSquares_val_add_val_recutRightEqLeft
     (D : GridRectanglePentagonDecomposition a s x z)
     (hcommon : D.rectangle.right = D.pentagon.left)
@@ -324,8 +332,8 @@ variable {x z : GridState n}
   (hrectangle : D.rectangle.IsEmpty) (hpentagon : D.pentagon.IsEmpty)
   (hturn : C.turnRow ∈ Grid.cIco D.rectangle.top D.pentagon.top)
 
-/-- Recutting a mixed `right = left` overlap into the pentagon--rectangle sum preserves the
-weight. -/
+/-- Recutting a mixed $`\operatorname{right} = \operatorname{left}` overlap into the
+pentagon--rectangle sum preserves the weight. -/
 @[simp]
 theorem pentagonRectangleWeight_recutRightEqLeft :
     G.pentagonRectangleWeight C R (D.recutRightEqLeft hcommon hrectangle hpentagon hturn) =
@@ -341,8 +349,9 @@ variable {x z : GridState n}
   (hrectangle : D.rectangle.IsEmpty) (hpentagon : D.pentagon.IsEmpty)
   (hturn : C.turnRow ∈ Grid.cIco D.rectangle.top D.pentagon.top)
 
-/-- The recut of a counted mixed `right = left` overlap whose turn row lies in the rows from the
-rectangle's top to the pentagon's top is a counted pentagon--rectangle domain. -/
+/-- The recut of a counted mixed $`\operatorname{right} = \operatorname{left}` overlap whose turn
+row lies in the rows from the rectangle's top to the pentagon's top is a counted pentagon--rectangle
+domain. -/
 theorem recutRightEqLeft_mem_pentagonRectangleDecompositions
     (hD : D ∈ G.rectanglePentagonDecompositions C x z) :
     D.recutRightEqLeft hcommon hrectangle hpentagon hturn ∈
@@ -353,20 +362,21 @@ theorem recutRightEqLeft_mem_pentagonRectangleDecompositions
     (GridPentagonRectangleDecomposition.isEmpty_rectangle_of_isRecut _ hrecut)
     (D.coveredSquares_val_add_val_recutRightEqLeft hcommon hrectangle hpentagon hturn)
 
-/-! ### Cancelling the mixed `right = left` cross terms -/
+/-! ### Cancelling the mixed $`\operatorname{right} = \operatorname{left}` cross terms -/
 
 variable (x z) in
 /-- The counted rectangle--pentagon decompositions whose rectangle ends where the pentagon starts
 and whose turn row lies in the rows from the rectangle's top to the pentagon's top: the mixed
-`right = left` overlaps whose recut lands in the pentagon--rectangle sum. -/
+$`\operatorname{right} = \operatorname{left}` overlaps whose recut lands in the pentagon--rectangle
+sum. -/
 noncomputable def rightLeftOverlapSources :
     Finset (GridRectanglePentagonDecomposition C.column C.turnRow x z) := by
   classical
   exact (G.rectanglePentagonDecompositions C x z).filter fun D =>
     D.rectangle.right = D.pentagon.left ∧ C.turnRow ∈ Grid.cIco D.rectangle.top D.pentagon.top
 
-/-- Membership in the mixed `right = left` source family records counting, the common side and
-the position of the turn row. -/
+/-- Membership in the mixed $`\operatorname{right} = \operatorname{left}` source family records
+counting, the common side and the position of the turn row. -/
 @[simp]
 theorem mem_rightLeftOverlapSources :
     D ∈ G.rightLeftOverlapSources C x z ↔
@@ -431,8 +441,9 @@ private theorem rightLeftOverlapPartner_injective :
     hD.isEmpty_first hD.isEmpty_second).unique hbackD hbackE
 
 variable (x z) in
-/-- The pentagon--rectangle partners obtained by recutting the mixed `right = left` sources: the
-exact recut image of `GridDiagram.rightLeftOverlapSources`. -/
+/-- The pentagon--rectangle partners obtained by recutting the mixed
+$`\operatorname{right} = \operatorname{left}` sources: the exact recut image of
+{name}`GridDiagram.rightLeftOverlapSources`. -/
 noncomputable def rightLeftOverlapPartners :
     Finset (GridPentagonRectangleDecomposition C.column C.turnRow x z) := by
   classical
@@ -440,7 +451,7 @@ noncomputable def rightLeftOverlapPartners :
     ⟨G.rightLeftOverlapPartner C, G.rightLeftOverlapPartner_injective C⟩
 
 /-- A pentagon--rectangle term is a partner exactly when its underlying rectangles are the recut
-of a mixed `right = left` source. -/
+of a mixed $`\operatorname{right} = \operatorname{left}` source. -/
 @[simp]
 theorem mem_rightLeftOverlapPartners
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z) :
@@ -460,7 +471,8 @@ theorem mem_rightLeftOverlapPartners
     exact (D.toRectangleDecomposition.existsUnique_isRecut hone hf hs).unique
       (G.rightLeftOverlapPartner_isRecut C ⟨D, hD⟩) hrecut
 
-/-- Each mixed `right = left` source belongs to the rectangle--pentagon sum. -/
+/-- Each mixed $`\operatorname{right} = \operatorname{left}` source belongs to the
+rectangle--pentagon sum. -/
 theorem rightLeftOverlapSources_subset :
     G.rightLeftOverlapSources C x z ⊆ G.rectanglePentagonDecompositions C x z := fun D hD =>
   ((G.mem_rightLeftOverlapSources C D).1 hD).1
@@ -478,8 +490,9 @@ theorem rightLeftOverlapPartners_subset :
 variable (R : Type*) [CommSemiring R]
 
 variable (x z) in
-/-- Recutting identifies the total contribution of the mixed `right = left` sources with the total
-contribution of their partners. -/
+/-- Recutting identifies the total contribution of the mixed
+$`\operatorname{right} = \operatorname{left}` sources with the total contribution of their partners.
+-/
 theorem sum_rectanglePentagonWeight_rightLeftOverlapSources_eq_sum_partners :
     ∑ D ∈ G.rightLeftOverlapSources C x z, G.rectanglePentagonWeight C R D =
       ∑ E ∈ G.rightLeftOverlapPartners C x z, G.pentagonRectangleWeight C R E := by
@@ -491,8 +504,8 @@ theorem sum_rectanglePentagonWeight_rightLeftOverlapSources_eq_sum_partners :
 variable (x z) in
 open scoped Classical in
 /-- In an equation between the rectangle--pentagon sum and the pentagon--rectangle sum, each
-augmented by further terms, the mixed `right = left` sources and their partners can be
-removed. -/
+augmented by further terms, the mixed $`\operatorname{right} = \operatorname{left}` sources and
+their partners can be removed. -/
 theorem add_sum_rectanglePentagonWeight_eq_add_sum_iff_sdiff_rightLeftOverlap
     [IsCancelAdd R] (A B : MvPolynomial (Fin n) R) :
     A + ∑ D ∈ G.rectanglePentagonDecompositions C x z, G.rectanglePentagonWeight C R D =

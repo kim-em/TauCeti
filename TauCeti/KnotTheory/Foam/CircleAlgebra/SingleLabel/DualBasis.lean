@@ -9,11 +9,13 @@ public import TauCeti.KnotTheory.Foam.CircleAlgebra.SingleLabel.Basic
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.Trace
 public import TauCeti.Algebra.Algebra.Frobenius.AdjoinRoot.DualBasis
 
+set_option doc.verso true
+
 /-!
 # Complementary dual bases for one-labelled circles
 
-At positive evaluation rank `N`, the sphere-trace dual of `c₁^i` is
-`σ⁻¹ (-1)^(N-1-i) b_(N-1-i)`, where `b₀ = 1`. Thus the complementary
+At positive evaluation rank $`N`, the sphere-trace dual of $`c_1^i` is
+$`\sigma^{-1} (-1)^{N-1-i} b_{N-1-i}`, where $`b_0 = 1`. Thus the complementary
 Chern family supplies the equivariant corrections to the reversed power basis.
 The formula gives an explicit neck-cutting coproduct over arbitrary commutative
 base rings. It uses the actual top-Schur sphere trace, without inverting a
@@ -22,10 +24,10 @@ discriminant or imposing separability.
 The complementary-alphabet convention follows H. Wu, *Equivariant colored
 sl(N)-homology for links*, arXiv:1002.2662v2, Theorem 2.10 and Remark 2.11.
 The normalization follows M. Ehrig, D. Tubbenhauer and P. Wedrich,
-*Functoriality of colored link homologies*, arXiv:1703.06691v2,
+_Functoriality of colored link homologies_, arXiv:1703.06691v2,
 Example 2.5 and Remark 2.24. The proof identifies complementary Chern classes
 with the Horner tails of the characteristic polynomial, using
-`AdjoinRoot.lastCoeff_mk_iterate_divX_mul_root_pow`.
+{name}`AdjoinRoot.lastCoeff_mk_iterate_divX_mul_root_pow`.
 -/
 
 public section

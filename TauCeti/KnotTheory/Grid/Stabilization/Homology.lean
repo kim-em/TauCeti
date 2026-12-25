@@ -7,56 +7,71 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.Unblocked
 public import TauCeti.KnotTheory.Grid.Stabilization.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stabilization invariance of `GH⁻`
+# Stabilization invariance of $`\operatorname{GH}^-`
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking
-of column `s`. Write `A = R[V₀, …, V_{n-1}]` and `S = R[V₀, …, V_n]` for the coefficient rings of
-`GC⁻(G)` and `GC⁻(G')`, and `σ : S → A` for the renaming of variables along `s.predAbove`, which
-merges the two variables `V_{s.castSucc}` and `V_{s.succ}` of the new block into `V_s`.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let
+$`G' = \operatorname{stabilizeX}_G(\operatorname{castSucc}(s), \operatorname{castSucc}(X_G(s)), s)`
+be the stabilization splitting the $`X`-marking of column $`s`. Write $`A = R[V_0, \ldots, V_{n-1}]`
+and $`S = R[V_0, \ldots, V_n]` for the coefficient rings of $`\operatorname{GC}^-(G)` and
+$`\operatorname{GC}^-(G')`, and $`\sigma : S \to A` for the renaming of variables along
+{name (scope := "Mathlib.Data.Fin.SuccPred")}`Fin.predAbove` of $`s`, which merges the two variables
+$`V_{\operatorname{castSucc}(s)}` and $`V_{\operatorname{succ}(s)}` of the new block into $`V_s`.
 
-The stabilization chain map `GC⁻(G') ⟶ GC⁻(G)` (`GridDiagram.stabilizeXMap`) is a
-quasi-isomorphism of complexes of `A`-modules (`GridDiagram.quasiIso_stabilizeXMap`, with
-`GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom`). On chains it is `H_I^N` of the off-center
-part followed by `σ` on coefficients, so it is even `σ`-semilinear over `S`
-(`GridDiagram.stabilizeXChainMap`). This file descends it to a `σ`-semilinear map
-`GH⁻(G') → GH⁻(G)` on unblocked grid homology (`GridDiagram.stabilizeXHomologyMap`), sending the
-class of a cycle `z` to the class of its image, and shows that this map is bijective.
+The stabilization chain map $`\operatorname{GC}^-(G') \longrightarrow \operatorname{GC}^-(G)`
+({name (full := TauCeti.GridDiagram.stabilizeXMap)}`GridDiagram.stabilizeXMap`) is a
+quasi-isomorphism of complexes of $`A`-modules
+({name (full := TauCeti.GridDiagram.quasiIso_stabilizeXMap)}`GridDiagram.quasiIso_stabilizeXMap`,
+with
+{name (full := TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom)}`GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom`).
+On chains it is $`H_I^N` of the off-center part followed by $`\sigma` on coefficients, so it is even
+$`\sigma`-semilinear over $`S`
+({forward (full := TauCeti.GridDiagram.stabilizeXChainMap)}`GridDiagram.stabilizeXChainMap`). This
+file descends it to a $`\sigma`-semilinear map $`\operatorname{GH}^-(G') \to \operatorname{GH}^-(G)`
+on unblocked grid homology
+({forward (full := TauCeti.GridDiagram.stabilizeXHomologyMap)}`GridDiagram.stabilizeXHomologyMap`),
+sending the class of a cycle $`z` to the class of its image, and shows that this map is bijective.
 
-For a knot grid `G`, the diagram `G'` is again a knot grid, and `U` acts on both homologies as
-any one variable. Since `σ` commutes with the evaluation `V_j ↦ U` and the map preserves the
-`O`-Maslov and Alexander gradings (`Stabilization/Bigraded.lean`), it is an isomorphism of bigraded
-`R[U]`-modules (`GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_stabilizeX`, in
-`Homology/Bigraded/Invariance.lean`). Only this one stabilization type is treated here; the other
-stabilization types and commutation moves are not.
+For a knot grid $`G`, the diagram $`G'` is again a knot grid, and $`U` acts on both homologies as
+any one variable. Since $`\sigma` commutes with the evaluation $`V_j \mapsto U` and the map
+preserves the $`O`-Maslov and Alexander gradings
+({module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Bigraded`), it is an isomorphism of
+bigraded $`R[U]`-modules
+({name (scope := "TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance")}`TauCeti.GridDiagram.IsKnot.bigradedUnblockedHomologyIsomorphic_stabilizeX`,
+in {module -checked}`TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance`). Only this one
+stabilization type is treated here; the other stabilization types and commutation moves are not.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.stabilizeXChainMap`: the stabilization chain map `GC⁻(G') → GC⁻(G)` as a
-  `σ`-semilinear map.
-* `TauCeti.GridDiagram.stabilizeXHomologyEquiv`: the comparison as an equivalence over `R`.
-* `TauCeti.GridDiagram.stabilizeXHomologyMap`: the induced `σ`-semilinear map
-  `GH⁻(G') → GH⁻(G)`.
+* {forward}`TauCeti.GridDiagram.stabilizeXChainMap`: the stabilization chain map
+  $`\operatorname{GC}^-(G') \to \operatorname{GC}^-(G)` as a $`\sigma`-semilinear map.
+* {forward}`TauCeti.GridDiagram.stabilizeXHomologyEquiv`: the comparison as an equivalence over
+  $`R`.
+* {forward}`TauCeti.GridDiagram.stabilizeXHomologyMap`: the induced $`\sigma`-semilinear map
+  $`\operatorname{GH}^-(G') \to \operatorname{GH}^-(G)`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.stabilizeXChainMap_unblockedDifferential`: `stabilizeXChainMap` commutes
-  with the unblocked differentials.
-* `TauCeti.GridDiagram.exists_sub_stabilizeXChainMap_mem_range` and
-  `TauCeti.GridDiagram.mem_range_of_stabilizeXChainMap_mem_range`: the chain-level form of
+* {forward}`TauCeti.GridDiagram.stabilizeXChainMap_unblockedDifferential`:
+  {forward (full := TauCeti.GridDiagram.stabilizeXChainMap)}`stabilizeXChainMap` commutes with the
+  unblocked differentials.
+* {forward}`TauCeti.GridDiagram.exists_sub_stabilizeXChainMap_mem_range` and
+  {forward}`TauCeti.GridDiagram.mem_range_of_stabilizeXChainMap_mem_range`: the chain-level form of
   bijectivity on homology, for transfer to quotient complexes.
-* `TauCeti.GridDiagram.stabilizeXHomologyMap_unblockedHomologyClass`: the class of a cycle `z`
-  goes to the class of `stabilizeXChainMap z`.
-* `TauCeti.GridDiagram.stabilizeXHomologyMap_bijective`: **stabilization invariance of `GH⁻`**,
-  the map on homology is bijective.
+* {forward}`TauCeti.GridDiagram.stabilizeXHomologyMap_unblockedHomologyClass`: the class of a cycle
+  $`z` goes to the class of {forward_lean (ns := TauCeti.GridDiagram)}`stabilizeXChainMap z`.
+* {forward}`TauCeti.GridDiagram.stabilizeXHomologyMap_bijective`: *stabilization invariance of
+  $`\operatorname{GH}^-`*, the map on homology is bijective.
 
 ## References
 
-This is stabilization invariance of `GH⁻` for this stabilization type in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2; see also
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Geom. Topol. 11
+This is stabilization invariance of $`\operatorname{GH}^-` for this stabilization type in
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2; see also
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Geom. Topol. 11
 (2007), Section 3.2.
 -/
 
@@ -79,16 +94,17 @@ variable (R : Type*) [CommSemiring R]
 local notation "A" => MvPolynomial (Fin n) R
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- **The chain map of an `X`-stabilization, as a semilinear map.** On a chain `c` of `GC⁻(G')`
-it is `H_I^N` of the off-center part of `c`, followed by renaming every coefficient along
-`s.predAbove`. It is semilinear along that renaming `S → A`, and its underlying function is the
-unique component of `stabilizeXMap` (`stabilizeXMap_f_apply`). -/
+/-- *The chain map of an {name}`X`-stabilization, as a semilinear map.* On a chain $`c` of
+$`\operatorname{GC}^-(G')` it is $`H_I^N` of the off-center part of $`c`, followed by renaming every
+coefficient along {lean}`s.predAbove`. It is semilinear along that renaming $`S \to A`, and its
+underlying function is the unique component of {name}`stabilizeXMap`
+({name}`stabilizeXMap_f_apply`). -/
 noncomputable def stabilizeXChainMap :
     GridChainMinus R (n + 1) →ₛₗ[(↑(rename (R := R) s.predAbove) : S →+* A)] GridChainMinus R n :=
   (Finsupp.mapRange.linearMap (↑(rename (R := R) s.predAbove) : S →+* A).toSemilinearMap).comp
     (G.stabilizeXOffCenterToCenter s R ∘ₗ G.stabilizeXOffCenterProjection s R)
 
-/-- `stabilizeXChainMap` renames the coefficients of `H_I^N` of the off-center part. -/
+/-- {name}`stabilizeXChainMap` renames the coefficients of $`H_I^N` of the off-center part. -/
 theorem stabilizeXChainMap_apply (c : GridChainMinus R (n + 1)) :
     G.stabilizeXChainMap s R c = Finsupp.mapRange (rename s.predAbove) (map_zero _)
       (G.stabilizeXOffCenterToCenter s R (G.stabilizeXOffCenterProjection s R c)) :=
@@ -101,7 +117,8 @@ variable (R : Type*) [CommRing R] [CharP R 2]
 local notation "A" => MvPolynomial (Fin n) R
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- `GC⁻(G')` with scalars restricted to `A`, with its object and differential spelled out. -/
+/-- $`\operatorname{GC}^-(G')` with scalars restricted to $`A`, with its object and differential
+spelled out. -/
 private noncomputable abbrev stabilizeXSourceComplex :
     HomologicalComplex (ModuleCat A) (ComplexShape.refl Unit) where
   X _ := (ModuleCat.restrictScalars
@@ -114,7 +131,7 @@ private noncomputable abbrev stabilizeXSourceComplex :
     rw [← Functor.map_comp, ← ModuleCat.ofHom_comp, unblockedDifferential_comp_self_eq_zero,
       ModuleCat.ofHom_zero, Functor.map_zero]
 
-/-- The source of `stabilizeXMap` is isomorphic to its spelled-out form. -/
+/-- The source of {name}`stabilizeXMap` is isomorphic to its spelled-out form. -/
 private noncomputable def stabilizeXSourceComplexIso :
     ((ModuleCat.restrictScalars
       (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).mapHomologicalComplex
@@ -127,7 +144,7 @@ private noncomputable def stabilizeXSourceComplexIso :
     rintro ⟨⟩ ⟨⟩ -
     simp [← Functor.map_comp])
 
-/-- `stabilizeXMap` between the spelled-out complexes. -/
+/-- {name}`stabilizeXMap` between the spelled-out complexes. -/
 private noncomputable def stabilizeXMap' :
     G.stabilizeXSourceComplex s R ⟶ G.unblockedComplex' R :=
   (G.stabilizeXSourceComplexIso s R).inv ≫ G.stabilizeXMap s R ≫
@@ -137,14 +154,14 @@ private instance quasiIso_stabilizeXMap' : QuasiIso (G.stabilizeXMap' s R) := by
   rw [stabilizeXMap']
   infer_instance
 
-/-- The component of `stabilizeXMap'` is `stabilizeXChainMap`. -/
+/-- The component of {name}`stabilizeXMap'` is {name}`stabilizeXChainMap`. -/
 private theorem stabilizeXMap'_f_apply (c : GridChainMinus R (n + 1)) :
     ((G.stabilizeXMap' s R).f ()).hom c = G.stabilizeXChainMap s R c := by
   rw [stabilizeXChainMap_apply, ← stabilizeXMap_f_apply]
   simp [stabilizeXMap', stabilizeXSourceComplexIso]
 
-/-- **`stabilizeXChainMap` is a chain map**: it intertwines the unblocked differentials of `G'`
-and `G`. -/
+/-- *{name}`stabilizeXChainMap` is a chain map*: it intertwines the unblocked differentials of $`G'`
+and {lean}`G`. -/
 theorem stabilizeXChainMap_unblockedDifferential (c : GridChainMinus R (n + 1)) :
     G.stabilizeXChainMap s R
         ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R c) =
@@ -154,7 +171,8 @@ theorem stabilizeXChainMap_unblockedDifferential (c : GridChainMinus R (n + 1)) 
   rw [← stabilizeXMap'_f_apply, ← stabilizeXMap'_f_apply]
   exact h
 
-/-- `stabilizeXChainMap` sends cycles of `GC⁻(G')` to cycles of `GC⁻(G)`. -/
+/-- {name}`stabilizeXChainMap` sends cycles of $`\operatorname{GC}^-(G')` to cycles of
+$`\operatorname{GC}^-(G)`. -/
 theorem stabilizeXChainMap_mem_ker {c : GridChainMinus R (n + 1)}
     (hc : c ∈ LinearMap.ker
       ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R)) :
@@ -162,7 +180,8 @@ theorem stabilizeXChainMap_mem_ker {c : GridChainMinus R (n + 1)}
   rw [LinearMap.mem_ker] at hc ⊢
   rw [← stabilizeXChainMap_unblockedDifferential, hc, map_zero]
 
-/-- Every cycle of `GC⁻(G)` differs from the image of a cycle of `GC⁻(G')` by a boundary. -/
+/-- Every cycle of $`\operatorname{GC}^-(G)` differs from the image of a cycle of
+$`\operatorname{GC}^-(G')` by a boundary. -/
 theorem exists_sub_stabilizeXChainMap_mem_range {c : GridChainMinus R n}
     (hc : c ∈ LinearMap.ker (G.unblockedDifferential R)) :
     ∃ m ∈ LinearMap.ker ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R),
@@ -173,7 +192,8 @@ theorem exists_sub_stabilizeXChainMap_mem_range {c : GridChainMinus R n}
   obtain ⟨m, hm, hcm⟩ := h c hc
   exact ⟨m, hm, G.stabilizeXMap'_f_apply s R m ▸ hcm⟩
 
-/-- A cycle of `GC⁻(G')` whose image in `GC⁻(G)` is a boundary is itself a boundary. -/
+/-- A cycle of $`\operatorname{GC}^-(G')` whose image in $`\operatorname{GC}^-(G)` is a boundary is
+itself a boundary. -/
 theorem mem_range_of_stabilizeXChainMap_mem_range {m : GridChainMinus R (n + 1)}
     (hm : m ∈ LinearMap.ker ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R))
     (h : G.stabilizeXChainMap s R m ∈ LinearMap.range (G.unblockedDifferential R)) :
@@ -185,9 +205,10 @@ theorem mem_range_of_stabilizeXChainMap_mem_range {m : GridChainMinus R (n + 1)}
 
 /-! ### The map on homology -/
 
-/-- **The map of an `X`-stabilization on unblocked grid homology**, `GH⁻(G') → GH⁻(G)`: the class
-of a cycle `z` goes to the class of `stabilizeXChainMap z`. It is semilinear along the renaming
-`S → A` along `s.predAbove`. -/
+/-- *The map of an {name}`X`-stabilization on unblocked grid homology*,
+$`\operatorname{GH}^-(G') \to \operatorname{GH}^-(G)`: the class of a cycle $`z` goes to the class
+of {forward_lean}`stabilizeXChainMap z`. It is semilinear along the renaming $`S \to A` along
+{lean}`s.predAbove`. -/
 noncomputable def stabilizeXHomologyMap :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedHomology R →ₛₗ[
       (↑(rename (R := R) s.predAbove) : S →+* A)] G.unblockedHomology R :=
@@ -200,8 +221,8 @@ noncomputable def stabilizeXHomologyMap :
       rw [← stabilizeXChainMap_unblockedDifferential, hw])).comp
     ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedHomologyIso R).toLinearEquiv.toLinearMap
 
-/-- `stabilizeXHomologyMap` sends the class of a cycle `z` to the class of
-`stabilizeXChainMap z`. -/
+/-- {name}`stabilizeXHomologyMap` sends the class of a cycle {lean}`z` to the class of
+{forward_lean}`stabilizeXChainMap z`. -/
 @[simp]
 theorem stabilizeXHomologyMap_unblockedHomologyClass
     (z : LinearMap.ker ((G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedDifferential R)) :
@@ -216,8 +237,9 @@ theorem stabilizeXHomologyMap_unblockedHomologyClass
     unblockedHomologyIso_hom_unblockedHomologyClass]
   simp [LinearMap.restrict_apply]
 
-/-- **Stabilization invariance of `GH⁻`.** The map `GH⁻(G') → GH⁻(G)` induced by the
-stabilization chain map is bijective. -/
+/-- *Stabilization invariance of $`\operatorname{GH}^-`.* The map
+$`\operatorname{GH}^-(G') \to \operatorname{GH}^-(G)` induced by the stabilization chain map is
+bijective. -/
 theorem stabilizeXHomologyMap_bijective : Function.Bijective (G.stabilizeXHomologyMap s R) := by
   refine ⟨(injective_iff_map_eq_zero _).mpr fun y hy ↦ ?_, fun y ↦ ?_⟩
   · obtain ⟨z, rfl⟩ := unblockedHomologyClass_surjective _ R y
@@ -231,8 +253,8 @@ theorem stabilizeXHomologyMap_bijective : Function.Bijective (G.stabilizeXHomolo
       ← neg_sub]
     exact neg_mem hcm
 
-/-- The specified `X`-stabilization comparison on `GH⁻`, as an equivalence over the ground ring.
-Its forward map is the existing semilinear stabilization homology map. -/
+/-- The specified {name}`X`-stabilization comparison on $`\operatorname{GH}^-`, as an equivalence
+over the ground ring. Its forward map is the existing semilinear stabilization homology map. -/
 noncomputable def stabilizeXHomologyEquiv :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedHomology R ≃ₗ[R]
       G.unblockedHomology R :=

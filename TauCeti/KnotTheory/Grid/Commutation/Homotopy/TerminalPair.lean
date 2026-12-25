@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Homotopy.Recut
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recutting two terminal-side commutation pentagons
@@ -28,31 +31,38 @@ composite of the same weight.
 
 ## Main results
 
-* `GridDiagram.recutTerminalPentagonPair` and
-  `GridDiagram.recutTerminalPentagonPairHexagonRectangle`: the recuts in the two branches.
-* `GridDiagram.recutTerminalPentagonPair_toRectangleDecomposition` and
-  `GridDiagram.recutTerminalPentagonPairHexagonRectangle_toRectangleDecomposition`: their
-  underlying rectangle decompositions are the canonical recut.
-* `GridDiagram.recutTerminalPentagonPair_mem_rectangleHexagonDecompositions` and
-  `GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_hexagonRectangleDecompositions`:
+* {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPair)}`GridDiagram.recutTerminalPentagonPair`
+  and
+  {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPairHexagonRectangle)}`GridDiagram.recutTerminalPentagonPairHexagonRectangle`:
+  the recuts in the two branches.
+* {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPair_toRectangleDecomposition)}`GridDiagram.recutTerminalPentagonPair_toRectangleDecomposition`
+  and
+  {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPairHexagonRectangle_toRectangleDecomposition)}`GridDiagram.recutTerminalPentagonPairHexagonRectangle_toRectangleDecomposition`:
+  their underlying rectangle decompositions are the canonical recut.
+* {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPair_mem_rectangleHexagonDecompositions)}`GridDiagram.recutTerminalPentagonPair_mem_rectangleHexagonDecompositions`
+  and
+  {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_hexagonRectangleDecompositions)}`GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_hexagonRectangleDecompositions`:
   countedness.
-* `GridDiagram.rectangleHexagonWeight_recutTerminalPentagonPair` and
-  `GridDiagram.hexagonRectangleWeight_recutTerminalPentagonPairHexagonRectangle`: weight
-  preservation.
-* `GridDiagram.recutTerminalPentagonPair_mem_unpairedHexagonComposites` and
-  `GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_unpairedHexagonComposites`: the
-  resulting composites have no counted hexagon recut partner.
-* `GridDiagram.existsUnique_unpairedHexagonComposite_of_terminalPentagonPair`: a counted pair of
-  terminal-side pentagons with distinct initial sides has a unique unpaired hexagon-composite
-  recut, of the same weight.
+* {forward (full := TauCeti.GridDiagram.rectangleHexagonWeight_recutTerminalPentagonPair)}`GridDiagram.rectangleHexagonWeight_recutTerminalPentagonPair`
+  and
+  {forward (full := TauCeti.GridDiagram.hexagonRectangleWeight_recutTerminalPentagonPairHexagonRectangle)}`GridDiagram.hexagonRectangleWeight_recutTerminalPentagonPairHexagonRectangle`:
+  weight preservation.
+* {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPair_mem_unpairedHexagonComposites)}`GridDiagram.recutTerminalPentagonPair_mem_unpairedHexagonComposites`
+  and
+  {forward (full := TauCeti.GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_unpairedHexagonComposites)}`GridDiagram.recutTerminalPentagonPairHexagonRectangle_mem_unpairedHexagonComposites`:
+  the resulting composites have no counted hexagon recut partner.
+* {forward (full := TauCeti.GridDiagram.existsUnique_unpairedHexagonComposite_of_terminalPentagonPair)}`GridDiagram.existsUnique_unpairedHexagonComposite_of_terminalPentagonPair`:
+  a counted pair of terminal-side pentagons with distinct initial sides has a unique unpaired
+  hexagon-composite recut, of the same weight.
 
 ## References
 
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1,
-Proposition 3.2 (arXiv:math/0610559), and Ozsváth--Stipsicz--Szabó, *Grid Homology for
-Knots and Links*, Section 5.1. The underlying rectangle recuts are
-`GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_mem_cIoo` and
-`GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_second_left_mem_cIoo`.
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1,
+Proposition 3.2 (arXiv:math/0610559), and Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and
+Links*, Section 5.1. The underlying rectangle recuts are
+{name (full := TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_mem_cIoo)}`GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_mem_cIoo`
+and
+{name (full := TauCeti.GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_second_left_mem_cIoo)}`GridRectangleDecomposition.recut_geometry_of_right_eq_right_of_second_left_mem_cIoo`.
 -/
 
 public section
@@ -127,8 +137,8 @@ private theorem terminal_pair_turns {x y z : GridState n}
   simp only [Grid.mem_cIco, Grid.mem_cIoo, ne_eq, ← Fin.val_inj] at hs ht hrow ⊢
   split_ifs at * <;> omega
 
-/-- Away from column `a`, a square covered by the union of the two pentagons carries no
-`X`-marking. -/
+/-- Away from column $`a`, a square covered by the union of the two pentagons carries no
+{name}`X`-marking. -/
 private theorem terminal_pair_notMem_XSet {x y z : GridState n}
     (P : GridPentagonBetween a C.turnRow x y)
     (Q : GridPentagonBetween C.reverse.column C.reverse.turnRow y z)
@@ -277,7 +287,7 @@ private theorem terminal_pair_marking_filters {x y z : GridState n}
     · tauto
 
 /-- The weight of a square of the original diagram shared by both cuts of a terminal-side
-pentagon pair: the variable of an `O`-marking outside column `a`, and `1` elsewhere. -/
+pentagon pair: the variable of an {name}`O`-marking outside column $`a`, and $`1` elsewhere. -/
 private noncomputable def terminalPairSquareWeight (R : Type*) [CommSemiring R]
     (p : Fin n × Fin n) : MvPolynomial (Fin n) R :=
   if p.1 ≠ a ∧ p ∈ G.OSet then MvPolynomial.X p.1 else 1

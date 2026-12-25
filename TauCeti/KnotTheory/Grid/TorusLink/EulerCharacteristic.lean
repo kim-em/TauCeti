@@ -12,45 +12,55 @@ public import TauCeti.KnotTheory.Grid.TorusLink.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of the trefoil grid
 
-The size-five grid `GridDiagram.torusLink 1 2` has diagonal `O` markings and `X` rows
-`[3, 4, 0, 1, 2]`. Its alternating Alexander state sum and its fully blocked homology Euler
-characteristic are both
-`(1 - T (-2)) ^ 4 * (T 2 - 1 + T (-2))`, with integer coefficients.
+The size-five grid {forward_lean (ns := TauCeti.GridDiagram)}`GridDiagram.torusLink 1 2` has
+diagonal $`O` markings and $`X` rows $`[3, 4, 0, 1, 2]`. Its alternating Alexander state sum and its
+fully blocked homology Euler characteristic are both $`(1 - T(-2))^4 (T(2) - 1 + T(-2))`, with
+integer coefficients.
 
-Here `T` records twice the Alexander grading, so the usual variable is `t = T 2`. The factor
-`T 2 - 1 + T (-2)` is the symmetric trefoil polynomial `t - 1 + t⁻¹`. The four factors
-`1 - T (-2)` record the four copies of the stabilization space `W`, whose bigradings are
-`(0, 0)` and `(-1, -1)`, in fully blocked homology on a size-five knot grid. Thus the result
-computes the Euler characteristic of `GH-tilde`, including its grid-size dependence.
+Here $`T` records twice the Alexander grading, so the usual variable is $`t = T(2)`. The factor
+$`T(2) - 1 + T(-2)` is the symmetric trefoil polynomial $`t - 1 + t^{-1}`. The four factors
+$`1 - T(-2)` record the four copies of the stabilization space $`W`, whose bigradings are
+$`(0, 0)` and $`(-1, -1)`, in fully blocked homology on a size-five knot grid. Thus the result
+computes the Euler characteristic of $`\widetilde{GH}`, including its grid-size dependence.
 
-The calculation uses `GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`, with local finite
-marking counts and a determinant factorization. The homology statement then follows from
-`OddComponentGridDiagram.gradedHomologyEulerChar_eq_gradedEulerChar` and
-`OddComponentGridDiagram.gradedEulerChar_eq_stateSum`; no homology ranks are computed here.
-The polynomial factor has the normalization computed independently by
-`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix`. This calculation does not identify the grid
-and Seifert-matrix presentations as knots.
+The calculation uses
+{name (full := TauCeti.GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix)}`GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`,
+with local finite marking counts and a determinant factorization. The homology statement then
+follows from
+{name (full := TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_eq_gradedEulerChar)}`OddComponentGridDiagram.gradedHomologyEulerChar_eq_gradedEulerChar`
+and
+{name (full := TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum)}`OddComponentGridDiagram.gradedEulerChar_eq_stateSum`;
+no homology ranks are computed here. The polynomial factor has the normalization computed
+independently by
+{name (scope := "TauCeti.KnotTheory.Alexander")}`TauCeti.KnotTheory.alexander_trefoilSeifertMatrix`.
+This calculation does not identify the grid and Seifert-matrix presentations as knots.
 
-Cancelling the four factors `1 - t⁻¹` with
-`GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq` then
-gives the Euler characteristic of simply blocked homology `G-hat`: it is `t - 1 + t⁻¹`, written
-`T 1 - 1 + T (-1)` because that Euler characteristic records the Alexander grading itself.
+Cancelling the four factors $`1 - t^{-1}` with
+{name (full := TauCeti.GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq)}`GridDiagram.IsKnot.gradedSimplyBlockedHomologyEulerChar_eq_of_gradedHomologyEulerChar_eq`
+then gives the Euler characteristic of simply blocked homology $`\widehat{G}`: it is
+$`t - 1 + t^{-1}`, written $`T(1) - 1 + T(-1)` because that Euler characteristic records the
+Alexander grading itself.
 
 ## Main results
 
-* `TauCeti.GridDiagram.stateSum_torusLink_one_two`: the factored state sum of the trefoil grid.
-* `TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_torusLink_one_two`: the same formula
-  for the graded Euler characteristic of its fully blocked homology over `ZMod 2`.
-* `TauCeti.GridDiagram.gradedSimplyBlockedHomologyEulerChar_torusLink_one_two`: the Euler
-  characteristic of its simply blocked homology `G-hat` over `ZMod 2` is `t - 1 + t⁻¹`.
+* {forward}`TauCeti.GridDiagram.stateSum_torusLink_one_two`: the factored state sum of the trefoil
+  grid.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_torusLink_one_two`: the same
+  formula for the graded Euler characteristic of its fully blocked homology over {lean}`ZMod 2`.
+* {forward}`TauCeti.GridDiagram.gradedSimplyBlockedHomologyEulerChar_torusLink_one_two`: the Euler
+  characteristic of its simply blocked homology $`\widehat{G}` over {lean}`ZMod 2` is
+  $`t - 1 + t^{-1}`.
 
 ## References
 
-P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
 and Monographs 208, 2015: Chapter 3 (gradings and the determinant formula, especially §3.3)
 and §§4.3--4.4 (fully blocked homology and its stabilization factors). The formal determinant
 and Euler--Poincaré comparisons credited above supply the conventions used in this computation.
@@ -99,7 +109,7 @@ private theorem weightMatrix_torusLink_one_two :
   fin_cases c <;> fin_cases r <;> norm_num [T_pow]
 
 /-- The alternating state sum of the size-five trefoil grid, including the four fully blocked
-stabilization factors. The variable `T` records twice the Alexander grading. -/
+stabilization factors. The variable {name}`T` records twice the Alexander grading. -/
 theorem stateSum_torusLink_one_two :
     (torusLink 1 2).stateSum =
       (1 - T (-2)) ^ 4 * (T 2 - 1 + T (-2)) := by
@@ -144,8 +154,8 @@ end GridDiagram
 
 namespace OddComponentGridDiagram
 
-/-- The graded Euler characteristic of fully blocked homology over `ZMod 2` on the size-five
-trefoil grid is `(1 - t⁻¹)^4 (t - 1 + t⁻¹)`, where `t = T 2`. -/
+/-- The graded Euler characteristic of fully blocked homology over {lean}`ZMod 2` on the size-five
+trefoil grid is $`(1 - t^{-1})^4 (t - 1 + t^{-1})`, where $`t = T(2)`. -/
 theorem gradedHomologyEulerChar_torusLink_one_two :
     (GridDiagram.isKnot_torusLink_one_two.toOddComponentGridDiagram).gradedHomologyEulerChar =
         (1 - T (-2)) ^ 4 * (T 2 - 1 + T (-2)) := by
@@ -156,11 +166,11 @@ end OddComponentGridDiagram
 
 namespace GridDiagram
 
-/-- The Alexander-graded Euler characteristic of simply blocked homology `G-hat` over `ZMod 2` of
-the size-five trefoil grid is `t - 1 + t⁻¹`, for every blocked column `i`: the factor
-`(1 - t⁻¹) ^ (n - 1)` of
-`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_torusLink_one_two` comes from the `n - 1`
-unblocked columns. -/
+/-- The Alexander-graded Euler characteristic of simply blocked homology $`\widehat{G}` over
+{lean}`ZMod 2` of the size-five trefoil grid is $`t - 1 + t^{-1}`, for every blocked column
+{lean}`i`: the factor $`(1 - t^{-1})^{n - 1}` of
+{name}`TauCeti.OddComponentGridDiagram.gradedHomologyEulerChar_torusLink_one_two` comes from the
+$`n - 1` unblocked columns. -/
 theorem gradedSimplyBlockedHomologyEulerChar_torusLink_one_two (i : Fin (1 + 1 + (2 + 1))) :
     isKnot_torusLink_one_two.gradedSimplyBlockedHomologyEulerChar (ZMod 2) i =
       T 1 - 1 + T (-1) := by

@@ -9,6 +9,9 @@ public import TauCeti.GroupTheory.SpecificGroups.Braid.Word
 public import TauCeti.KnotTheory.PDCode.Basic
 public import Mathlib.GroupTheory.Perm.List
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closure of a braid word as a PD-code
@@ -18,49 +21,52 @@ oriented link. This file writes that link down as an oriented PD-code, with one 
 every letter of a braid word. It is the combinatorial edge from the braid presentation of a
 link to the diagram presentation.
 
-The braid is drawn with its strands running upwards, the letters of the word from the bottom to
-the top, and the closing strands passing to the side. The four slots of the crossing of a
-letter `(i, ε)` are, counterclockwise: slot `0` entering from below on position `i + 1`, slot `1`
-leaving above on position `i + 1`, slot `2` leaving above on position `i`, and slot `3` entering
-from below on position `i`. So the strand entering on position `i` occupies slots `3` and `1`;
-it is the over-strand when `ε = 1`, which makes the crossing positive, and the under-strand when
-`ε = -1`. Leaving a crossing upwards on position `p`, a strand next meets the first crossing
-above it that involves position `p`, or else runs through the closure back to the lowest such
-crossing; that successor is `TauCeti.BraidWord.nextCrossing`. A position involved in no crossing
-closes up to a crossing-free circle.
+The braid is drawn with its strands running upwards, the letters of the word from the bottom to the
+top, and the closing strands passing to the side. The four slots of the crossing of a letter
+$`(i, \varepsilon)` are, counterclockwise: slot $`0` entering from below on position $`i + 1`, slot
+$`1` leaving above on position $`i + 1`, slot $`2` leaving above on position $`i`, and slot $`3`
+entering from below on position $`i`. So the strand entering on position $`i` occupies slots $`3`
+and $`1`; it is the over-strand when $`\varepsilon = 1`, which makes the crossing positive, and the
+under-strand when $`\varepsilon = -1`. Leaving a crossing upwards on position $`p`, a strand next
+meets the first crossing above it that involves position $`p`, or else runs through the closure back
+to the lowest such crossing; that successor is {forward}`TauCeti.BraidWord.nextCrossing`. A position
+involved in no crossing closes up to a crossing-free circle.
 
 ## Main definitions
 
-* `TauCeti.BraidWord.crossingsAt`: the crossings involving a strand position, from the bottom.
-* `TauCeti.BraidWord.nextCrossing`: the next crossing met along a strand position.
-* `TauCeti.BraidWord.closure`: the oriented PD-code of the closure of a braid word.
-* `TauCeti.BraidWord.crossinglessPosition`: the strand position of a crossing-free circle of the
-  closure.
+* {forward}`TauCeti.BraidWord.crossingsAt`: the crossings involving a strand position, from the
+  bottom.
+* {forward}`TauCeti.BraidWord.nextCrossing`: the next crossing met along a strand position.
+* {forward}`TauCeti.BraidWord.closure`: the oriented PD-code of the closure of a braid word.
+* {forward}`TauCeti.BraidWord.crossinglessPosition`: the strand position of a crossing-free circle
+  of the closure.
 
 ## Main results
 
-* `TauCeti.BraidWord.crossingsAt_cons`: a letter added at the bottom of a word comes first along
-  its two strand positions.
-* `TauCeti.BraidWord.edgePair_closure_outgoingSlot`: the arcs of the closure join each crossing
-  to the next crossing along the same strand position.
-* `TauCeti.BraidWord.edgePair_closure_incomingSlot`: the same arcs, read from the crossing they
-  enter.
-* `TauCeti.BraidWord.edgePair_closure_crossingSlotEquiv_zero` and its siblings for the slots `1`,
-  `2` and `3`: the arc at each slot of a crossing of the closure.
-* `TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`: a perfect matching of the half-edges
-  agreeing with the arcs of the closure at the slots where strands leave their crossings is the arc
-  matching of the closure.
-* `TauCeti.BraidWord.crossingSign_closure`: the sign of each crossing is the sign of its letter.
-* `TauCeti.BraidWord.writhe_closure`: the writhe of the closure is the exponent sum of the braid.
-* `TauCeti.BraidWord.range_crossinglessPosition`: the crossing-free circles of the closure are the
-  strand positions crossed by no letter.
-* `TauCeti.BraidWord.closure_nil`: the closure of the empty word on `n` strands is the
-  `n`-component unlink.
+* {forward}`TauCeti.BraidWord.crossingsAt_cons`: a letter added at the bottom of a word comes first
+  along its two strand positions.
+* {forward}`TauCeti.BraidWord.edgePair_closure_outgoingSlot`: the arcs of the closure join each
+  crossing to the next crossing along the same strand position.
+* {forward}`TauCeti.BraidWord.edgePair_closure_incomingSlot`: the same arcs, read from the crossing
+  they enter.
+* {forward}`TauCeti.BraidWord.edgePair_closure_crossingSlotEquiv_zero` and its siblings for the
+  slots $`1`, $`2` and $`3`: the arc at each slot of a crossing of the closure.
+* {forward}`TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`: a perfect matching of the
+  half-edges agreeing with the arcs of the closure at the slots where strands leave their crossings
+  is the arc matching of the closure.
+* {forward}`TauCeti.BraidWord.crossingSign_closure`: the sign of each crossing is the sign of its
+  letter.
+* {forward}`TauCeti.BraidWord.writhe_closure`: the writhe of the closure is the exponent sum of the
+  braid.
+* {forward}`TauCeti.BraidWord.range_crossinglessPosition`: the crossing-free circles of the closure
+  are the strand positions crossed by no letter.
+* {forward}`TauCeti.BraidWord.closure_nil`: the closure of the empty word on $`n` strands is the
+  $`n`-component unlink.
 
 ## References
 
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
 -/
 
@@ -76,8 +82,8 @@ variable {n : ℕ} (w : BraidWord n)
 
 /-! ### Following a strand position through the crossings -/
 
-/-- The crossings of a braid word involving the strand position `p`, listed from the bottom: the
-letters `(i, ε)` with `p = i` or `p = i + 1`. -/
+/-- The crossings of a braid word involving the strand position {lean}`p`, listed from the bottom:
+the letters $`(i, \varepsilon)` with $`p = i` or $`p = i + 1`. -/
 def crossingsAt (p : Fin n) : List (Fin w.length) :=
   (List.finRange w.length).filter fun j ↦ p = strand w[j.val].1 ∨ p = strandSucc w[j.val].1
 
@@ -173,9 +179,9 @@ theorem crossingsAt_cons_cons_same_index (v : BraidWord n) (i : Fin (n - 1)) (ε
   rw [crossingsAt_cons, crossingsAt_cons]
   split_ifs <;> simp
 
-/-- The crossing met next along the strand position `p` after the crossing `j`: the next
-crossing above `j` involving `p`, or, through the closure, the lowest one. Crossings not
-involving `p` are fixed. -/
+/-- The crossing met next along the strand position {lean}`p` after the crossing $`j`: the next
+crossing above $`j` involving {lean}`p`, or, through the closure, the lowest one. Crossings not
+involving {lean}`p` are fixed. -/
 def nextCrossing (p : Fin n) : Equiv.Perm (Fin w.length) :=
   (w.crossingsAt p).formPerm
 
@@ -185,7 +191,7 @@ theorem nextCrossing_def (p : Fin n) : w.nextCrossing p = (w.crossingsAt p).form
   (rfl)
 
 /-- Along a strand position, each crossing involving it is followed by the next one in the
-bottom-to-top list `TauCeti.BraidWord.crossingsAt`, and the topmost by the lowest. -/
+bottom-to-top list {name}`TauCeti.BraidWord.crossingsAt`, and the topmost by the lowest. -/
 theorem nextCrossing_apply_getElem (p : Fin n) (k : ℕ) (hk : k < (w.crossingsAt p).length) :
     w.nextCrossing p (w.crossingsAt p)[k] =
       (w.crossingsAt p)[(k + 1) % (w.crossingsAt p).length]'(Nat.mod_lt _ (by omega)) :=
@@ -209,45 +215,47 @@ theorem pow_nextCrossing_mem_crossingsAt {j : Fin w.length} {p : Fin n}
   rw [nextCrossing_def, ← zpow_natCast]
   exact List.form_perm_zpow_apply_mem_imp_mem _ _ hj _
 
-/-- The slot of the crossing `j` at which a strand enters it from below on the position `p`:
-slot `3` on the lower position `i` of the letter, slot `0` on the upper position `i + 1`. -/
+/-- The slot of the crossing {lean}`j` at which a strand enters it from below on the position
+{lean}`p`: slot $`3` on the lower position $`i` of the letter, slot $`0` on the upper position
+$`i + 1`. -/
 def incomingSlot (j : Fin w.length) (p : Fin n) : Fin 4 :=
   if p = strand w[j.val].1 then 3 else 0
 
-/-- The slot of the crossing `j` at which a strand leaves it upwards on the position `p`:
-slot `2` on the lower position `i` of the letter, slot `1` on the upper position `i + 1`. -/
+/-- The slot of the crossing {lean}`j` at which a strand leaves it upwards on the position
+{lean}`p`: slot $`2` on the lower position $`i` of the letter, slot $`1` on the upper position
+$`i + 1`. -/
 def outgoingSlot (j : Fin w.length) (p : Fin n) : Fin 4 :=
   if p = strand w[j.val].1 then 2 else 1
 
-/-- A strand enters a crossing on the lower position of its letter at slot `3`. -/
+/-- A strand enters a crossing on the lower position of its letter at slot $`3`. -/
 @[simp]
 theorem incomingSlot_strand (j : Fin w.length) : w.incomingSlot j (strand w[j.val].1) = 3 := by
   simp [incomingSlot]
 
-/-- A strand enters a crossing on the upper position of its letter at slot `0`. -/
+/-- A strand enters a crossing on the upper position of its letter at slot $`0`. -/
 @[simp]
 theorem incomingSlot_strandSucc (j : Fin w.length) :
     w.incomingSlot j (strandSucc w[j.val].1) = 0 := by
   simp [incomingSlot, (strand_ne_strandSucc _).symm]
 
-/-- A strand leaves a crossing on the lower position of its letter at slot `2`. -/
+/-- A strand leaves a crossing on the lower position of its letter at slot $`2`. -/
 @[simp]
 theorem outgoingSlot_strand (j : Fin w.length) : w.outgoingSlot j (strand w[j.val].1) = 2 := by
   simp [outgoingSlot]
 
-/-- A strand leaves a crossing on the upper position of its letter at slot `1`. -/
+/-- A strand leaves a crossing on the upper position of its letter at slot $`1`. -/
 @[simp]
 theorem outgoingSlot_strandSucc (j : Fin w.length) :
     w.outgoingSlot j (strandSucc w[j.val].1) = 1 := by
   simp [outgoingSlot, (strand_ne_strandSucc _).symm]
 
-/-- A strand enters a crossing at slot `0` or slot `3`. -/
+/-- A strand enters a crossing at slot $`0` or slot $`3`. -/
 theorem incomingSlot_eq_zero_or_three (j : Fin w.length) (p : Fin n) :
     w.incomingSlot j p = 0 ∨ w.incomingSlot j p = 3 := by
   unfold incomingSlot
   split_ifs <;> simp
 
-/-- A strand leaves a crossing at slot `1` or slot `2`. -/
+/-- A strand leaves a crossing at slot $`1` or slot $`2`. -/
 theorem outgoingSlot_eq_one_or_two (j : Fin w.length) (p : Fin n) :
     w.outgoingSlot j p = 1 ∨ w.outgoingSlot j p = 2 := by
   unfold outgoingSlot
@@ -273,7 +281,7 @@ theorem outgoingSlot_congr {w w' : BraidWord n} {j : Fin w'.length} {i : Fin w.l
 
 /-! ### The arcs of the closure -/
 
-/-- The strand position of a slot of the crossing `j`. -/
+/-- The strand position of a slot of the crossing {lean}`j`. -/
 private def slotStrand (j : Fin w.length) (slot : Fin 4) : Fin n :=
   if slot = 0 ∨ slot = 1 then strandSucc w[j.val].1 else strand w[j.val].1
 
@@ -382,11 +390,11 @@ private theorem arcMatching_apply (x : Fin w.length × Fin 4) : w.arcMatching.va
 
 /-- The closure of a braid word, as an oriented PD-code with one crossing for each letter.
 
-The half-edges are labelled by their crossing slots. The strands run upwards, so a half-edge
-points away from its crossing exactly at the slots `1` and `2`. The strand entering the crossing
-of a letter `(i, ε)` on position `i` occupies slots `3` and `1` and is over exactly when
-`ε = 1`. Every strand position involved in no crossing closes up to a crossing-free circle, all of
-them with the orientation `true`. -/
+The half-edges are labelled by their crossing slots. The strands run upwards, so a half-edge points
+away from its crossing exactly at the slots $`1` and $`2`. The strand entering the crossing of a
+letter $`(i, \varepsilon)` on position $`i` occupies slots $`3` and $`1` and is over exactly when
+$`\varepsilon = 1`. Every strand position involved in no crossing closes up to a crossing-free
+circle, all of them with the orientation {name}`true`. -/
 def closure : OrientedPDCode w.length where
   halfEdge := 1
   edgePair := PerfectMatching.congr (crossingSlotEquiv w.length) w.arcMatching
@@ -414,9 +422,9 @@ theorem crossing_closure (j : Fin w.length) (slot : Fin 4) :
     w.closure.crossing j slot = crossingSlotEquiv w.length (j, slot) := by
   simp [closure]
 
-/-- The arc leaving a crossing upwards on the position `p` enters the next crossing along `p`
-from below. Since every slot is the incoming or the outgoing slot of its crossing on one of the
-two positions of its letter, this determines every arc of the closure. -/
+/-- The arc leaving a crossing upwards on the position {lean}`p` enters the next crossing along
+{lean}`p` from below. Since every slot is the incoming or the outgoing slot of its crossing on one
+of the two positions of its letter, this determines every arc of the closure. -/
 theorem edgePair_closure_outgoingSlot {j : Fin w.length} {p : Fin n}
     (hj : j ∈ w.crossingsAt p) :
     w.closure.edgePair.val (w.closure.crossing j (w.outgoingSlot j p)) =
@@ -425,8 +433,8 @@ theorem edgePair_closure_outgoingSlot {j : Fin w.length} {p : Fin n}
   simp only [closure, PerfectMatching.congr_val_apply, Equiv.symm_apply_apply, arcMatching_apply,
     arc, w.isOutgoing_outgoingSlot j p, ↓reduceIte, w.slotStrand_outgoingSlot hj]
 
-/-- The arc entering a crossing from below on the position `p` leaves the previous crossing along
-`p` upwards. -/
+/-- The arc entering a crossing from below on the position {lean}`p` leaves the previous crossing
+along {lean}`p` upwards. -/
 theorem edgePair_closure_incomingSlot {j : Fin w.length} {p : Fin n}
     (hj : j ∈ w.crossingsAt p) :
     w.closure.edgePair.val (w.closure.crossing j (w.incomingSlot j p)) =
@@ -436,7 +444,7 @@ theorem edgePair_closure_incomingSlot {j : Fin w.length} {p : Fin n}
   simp only [closure, PerfectMatching.congr_val_apply, Equiv.symm_apply_apply, arcMatching_apply,
     arc, w.not_isOutgoing_incomingSlot j p, ↓reduceIte, w.slotStrand_incomingSlot hj]
 
-/-- The arc at slot `0` of a crossing, entering it from below on the upper position of its letter,
+/-- The arc at slot $`0` of a crossing, entering it from below on the upper position of its letter,
 leaves the previous crossing along that position upwards. -/
 @[simp]
 theorem edgePair_closure_crossingSlotEquiv_zero (j : Fin w.length) :
@@ -446,7 +454,7 @@ theorem edgePair_closure_crossingSlotEquiv_zero (j : Fin w.length) :
             := by
   simpa [crossing_closure] using w.edgePair_closure_incomingSlot (w.mem_crossingsAt_strandSucc j)
 
-/-- The arc at slot `1` of a crossing, leaving it upwards on the upper position of its letter,
+/-- The arc at slot $`1` of a crossing, leaving it upwards on the upper position of its letter,
 enters the next crossing along that position from below. -/
 @[simp]
 theorem edgePair_closure_crossingSlotEquiv_one (j : Fin w.length) :
@@ -455,7 +463,7 @@ theorem edgePair_closure_crossingSlotEquiv_one (j : Fin w.length) :
         w.incomingSlot (w.nextCrossing (strandSucc w[j.val].1) j) (strandSucc w[j.val].1)) := by
   simpa [crossing_closure] using w.edgePair_closure_outgoingSlot (w.mem_crossingsAt_strandSucc j)
 
-/-- The arc at slot `2` of a crossing, leaving it upwards on the lower position of its letter,
+/-- The arc at slot $`2` of a crossing, leaving it upwards on the lower position of its letter,
 enters the next crossing along that position from below. -/
 @[simp]
 theorem edgePair_closure_crossingSlotEquiv_two (j : Fin w.length) :
@@ -464,7 +472,7 @@ theorem edgePair_closure_crossingSlotEquiv_two (j : Fin w.length) :
         w.incomingSlot (w.nextCrossing (strand w[j.val].1) j) (strand w[j.val].1)) := by
   simpa [crossing_closure] using w.edgePair_closure_outgoingSlot (w.mem_crossingsAt_strand j)
 
-/-- The arc at slot `3` of a crossing, entering it from below on the lower position of its letter,
+/-- The arc at slot $`3` of a crossing, entering it from below on the lower position of its letter,
 leaves the previous crossing along that position upwards. -/
 @[simp]
 theorem edgePair_closure_crossingSlotEquiv_three (j : Fin w.length) :
@@ -479,7 +487,7 @@ exactly for a positive letter. -/
 theorem overPair_closure (j : Fin w.length) : w.closure.overPair j = decide (w[j.val].2 = 1) := by
   simp [closure]
 
-/-- A half-edge of the closure points away from its crossing exactly at the slots `1` and `2`,
+/-- A half-edge of the closure points away from its crossing exactly at the slots $`1` and $`2`,
 where the strands leave the crossing upwards. -/
 @[simp]
 theorem orientation_closure (j : Fin w.length) (slot : Fin 4) :
@@ -515,7 +523,7 @@ theorem crossinglessComponentCount_closure :
       (Finset.univ.filter fun p ↦ w.crossingsAt p = []).card := by
   simp [closure]
 
-/-- The crossing-free circles of the closure all carry the orientation `true`. -/
+/-- The crossing-free circles of the closure all carry the orientation {name}`true`. -/
 @[simp]
 theorem crossinglessComponents_closure :
     w.closure.crossinglessComponents =
@@ -577,7 +585,7 @@ theorem writhe_closure :
 
 /-! ### Small closures -/
 
-/-- The closure of the empty word on `n` strands is the `n`-component unlink. -/
+/-- The closure of the empty word on {lean}`n` strands is the {lean}`n`-component unlink. -/
 @[simp]
 theorem closure_nil : closure ([] : BraidWord n) =
     OrientedPDCode.unlink (Multiset.replicate n true) := by

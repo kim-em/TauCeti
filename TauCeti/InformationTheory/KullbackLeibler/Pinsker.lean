@@ -8,26 +8,37 @@ module
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import Mathlib.Probability.Moments.SubGaussian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pinsker's inequality
 
-Pinsker's inequality bounds total variation by relative entropy, with natural logarithms.
-We use Mathlib's `InformationTheory.klDiv` and total variation distance `etvDist`.
-The latter is the signed-measure norm, twice the usual total-variation distance for probability
-measures. Thus `etvDist_sq_le_two_mul_klDiv` states the classical bound
-`dTV(μ, ν)² ≤ klDiv μ ν / 2`. For finite measures with common mass `M`,
-`etvDist_sq_le_two_mul_mass_mul_klDiv` gives the rescaled bound
-`‖μ - ν‖² ≤ 2 * M * klDiv μ ν`. Both include infinite entropy and require only a measurable
-space; the finite-measure version also covers zero mass.
+Pinsker's inequality bounds total variation by relative entropy, with natural logarithms. We use
+Mathlib's {name}`InformationTheory.klDiv` and total variation distance
+{name (full := MeasureTheory.etvDist)}`etvDist`. The latter is the signed-measure norm, twice the
+usual total-variation distance for probability measures. Thus
+{forward (full := TauCeti.etvDist_sq_le_two_mul_klDiv)}`etvDist_sq_le_two_mul_klDiv` states the
+classical bound $`\operatorname{dTV}(\mu, \nu)^2 \le \operatorname{klDiv}(\mu, \nu) / 2`. For finite
+measures with common mass $`M`,
+{forward (full := TauCeti.etvDist_sq_le_two_mul_mass_mul_klDiv)}`etvDist_sq_le_two_mul_mass_mul_klDiv`
+gives the rescaled bound $`\|\mu - \nu\|^2 \le 2 M \operatorname{klDiv}(\mu, \nu)`. Both include
+infinite entropy and require only a measurable space; the finite-measure version also covers zero
+mass.
 
-The measurable-event versions are `two_mul_sq_measureReal_sub_le_klDiv` and
-`two_mul_sq_measureReal_sub_le_mul_klDiv`. They use real subtraction before squaring, so
-they control the absolute difference in both directions.
+The measurable-event versions are
+{forward (full := TauCeti.two_mul_sq_measureReal_sub_le_klDiv)}`two_mul_sq_measureReal_sub_le_klDiv`
+and
+{forward (full := TauCeti.two_mul_sq_measureReal_sub_le_mul_klDiv)}`two_mul_sq_measureReal_sub_le_mul_klDiv`.
+They use real subtraction before squaring, so they control the absolute difference in both
+directions.
 
-These bounds turn small relative entropy into uniform control of probabilities of measurable
-events and of the total-variation distance. In real form, `tvDist_div_two_le_sqrt_of_klDiv_le`
-states that `klDiv μ ν ≤ a` gives `tvDist μ ν / 2 ≤ √(a / 2)` for probability measures.
+These bounds turn small relative entropy into uniform control of probabilities of measurable events
+and of the total-variation distance. In real form,
+{forward (full := TauCeti.tvDist_div_two_le_sqrt_of_klDiv_le)}`tvDist_div_two_le_sqrt_of_klDiv_le`
+states that $`\operatorname{klDiv}(\mu, \nu) \le a` gives
+$`\operatorname{tvDist}(\mu, \nu) / 2 \le \sqrt{a / 2}` for probability measures.
 -/
 
 public section
@@ -43,7 +54,7 @@ variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α}
 `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` applied to an indicator function. The
 eventwise characterization of total variation then gives the measure-level statement. -/
 
-/-- **Pinsker's inequality for events**, with natural logarithms. The extended-valued right
+/-- *Pinsker's inequality for events*, with natural logarithms. The extended-valued right
 side includes infinite relative entropy, without an absolute-continuity hypothesis. -/
 theorem two_mul_sq_measureReal_sub_le_klDiv [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {s : Set α} (hs : MeasurableSet s) :
@@ -71,8 +82,9 @@ theorem two_mul_sq_measureReal_sub_le_klDiv [IsProbabilityMeasure μ] [IsProbabi
   dsimp [t] at *
   nlinarith
 
-/-- The event form of **Pinsker's inequality** for finite measures of equal mass `M`:
-`2 * (μ s - ν s)² ≤ M * klDiv μ ν`. This also covers zero mass and infinite entropy. -/
+/-- The event form of *Pinsker's inequality* for finite measures of equal mass $`M`:
+$`2 (\mu(s) - \nu(s))^2 \le M \operatorname{klDiv}(\mu, \nu)`. This also covers zero mass and
+infinite entropy. -/
 theorem two_mul_sq_measureReal_sub_le_mul_klDiv [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hmass : μ univ = ν univ) {s : Set α} (hs : MeasurableSet s) :
     ENNReal.ofReal (2 * (μ.real s - ν.real s) ^ 2) ≤ μ univ * klDiv μ ν := by
@@ -107,9 +119,10 @@ theorem two_mul_sq_measureReal_sub_le_mul_klDiv [IsFiniteMeasure μ] [IsFiniteMe
       rw [ENNReal.coe_inv hcN, pow_two, mul_assoc, ← mul_assoc (c : ℝ≥0∞) _ (klDiv μ ν),
         ENNReal.mul_inv_cancel hc0 ENNReal.coe_ne_top, one_mul, hc]
 
-/-- **Pinsker's inequality** for finite measures of equal mass, using Mathlib's total variation
-distance `etvDist`, the signed-measure norm. If their common mass is `M`, this says
-`‖μ - ν‖² ≤ 2 * M * klDiv μ ν`. There is no finiteness assumption on relative entropy. -/
+/-- *Pinsker's inequality* for finite measures of equal mass, using Mathlib's total variation
+distance {name}`etvDist`, the signed-measure norm. If their common mass is $`M`, this says
+$`\|\mu - \nu\|^2 \le 2 M \operatorname{klDiv}(\mu, \nu)`. There is no finiteness assumption on
+relative entropy. -/
 theorem etvDist_sq_le_two_mul_mass_mul_klDiv [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hmass : μ univ = ν univ) :
     etvDist μ ν ^ 2 ≤ 2 * μ univ * klDiv μ ν := by
@@ -144,16 +157,17 @@ theorem etvDist_sq_le_two_mul_mass_mul_klDiv [IsFiniteMeasure μ] [IsFiniteMeasu
         _ = 2 * μ univ * klDiv μ ν := by
           rw [ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top, mul_one]
 
-/-- **Pinsker's inequality** for probability measures, with natural logarithms and no
-absolute-continuity assumption. Mathlib's `etvDist` on the left is twice the usual distance
-`dTV(μ, ν) = sup_s |μ s - ν s|`, so the bound is equivalently `2 * dTV(μ, ν)² ≤ klDiv μ ν`. -/
+/-- *Pinsker's inequality* for probability measures, with natural logarithms and no
+absolute-continuity assumption. Mathlib's {name}`etvDist` on the left is twice the usual distance
+$`\operatorname{dTV}(\mu, \nu) = \sup_s |\mu(s) - \nu(s)|`, so the bound is equivalently
+$`2 \operatorname{dTV}(\mu, \nu)^2 \le \operatorname{klDiv}(\mu, \nu)`. -/
 theorem etvDist_sq_le_two_mul_klDiv [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     etvDist μ ν ^ 2 ≤ 2 * klDiv μ ν := by
   simpa using etvDist_sq_le_two_mul_mass_mul_klDiv (μ := μ) (ν := ν) (by simp)
 
-/-- **Pinsker's inequality** in real form: for probability measures with `klDiv μ ν ≤ a`, the
-statistical distance `tvDist μ ν / 2` is at most `√(a / 2)`. For `a ≤ 0` the hypothesis forces
-`tvDist μ ν = 0`. -/
+/-- *Pinsker's inequality* in real form: for probability measures with
+{forward_lean}`klDiv μ ν ≤ a`, the statistical distance {lean}`tvDist μ ν / 2` is at most
+$`\sqrt{a / 2}`. For $`a \le 0` the hypothesis forces {lean}`tvDist μ ν = 0`. -/
 theorem tvDist_div_two_le_sqrt_of_klDiv_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {a : ℝ} (h : klDiv μ ν ≤ ENNReal.ofReal a) : tvDist μ ν / 2 ≤ √(a / 2) := by
   have hP : etvDist μ ν ^ 2 ≤ 2 * ENNReal.ofReal a :=

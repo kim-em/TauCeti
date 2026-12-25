@@ -8,11 +8,13 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
 
+set_option doc.verso true
+
 /-!
 # The Maslov-graded unblocked grid complex
 
-At each Alexander degree `a`, the homogeneous pieces of `GC⁻` form a chain complex
-indexed by Maslov degree. Its homology in degree `m` is the `(m, a)`-graded unblocked
+At each Alexander degree $`a`, the homogeneous pieces of $`GC^-` form a chain complex
+indexed by Maslov degree. Its homology in degree $`m` is the $`(m, a)`-graded unblocked
 grid homology. The differential is the restriction of the total rectangle-counting
 differential; its square vanishes over any commutative ring of characteristic two.
 
@@ -29,7 +31,7 @@ Mathlib's homological-complex API.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 4.6.
 -/
 
 public section
@@ -40,7 +42,7 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n)
 
-/-- The unblocked differential between consecutive Maslov degrees at Alexander degree `a`. -/
+/-- The unblocked differential between consecutive Maslov degrees at Alexander degree {lean}`a`. -/
 noncomputable def gradedUnblockedDifferential (R : Type*) [CommSemiring R] (a m : ℤ) :
     G.bigradedChainMinusPiece R (m + 1, a) →ₗ[R] G.bigradedChainMinusPiece R (m, a) :=
   ((G.val.unblockedDifferential R).restrictScalars R).restrict fun c hc => by
@@ -53,7 +55,7 @@ theorem coe_gradedUnblockedDifferential (R : Type*) [CommSemiring R] (a m : ℤ)
     (G.gradedUnblockedDifferential R a m c : GridChainMinus R n) =
       G.val.unblockedDifferential R c := (rfl)
 
-/-- Multiplication by `V_i` between homogeneous pieces of `GC⁻`. -/
+/-- Multiplication by $`V_i` between homogeneous pieces of $`GC^-`. -/
 noncomputable def gradedUnblockedX (R : Type*) [CommSemiring R] (i : Fin n) (g : ℤ × ℤ) :
     G.bigradedChainMinusPiece R g →ₗ[R] G.bigradedChainMinusPiece R (g - (2, 1)) :=
   ((LinearMap.lsmul (MvPolynomial (Fin n) R) (GridChainMinus R n) (X i)).restrictScalars R).restrict
@@ -74,8 +76,8 @@ theorem gradedUnblockedX_injective (R : Type*) [CommSemiring R] (i : Fin n) (g :
   exact X_smul_gridChainMinus_injective R i
     (by simpa only [coe_gradedUnblockedX] using congrArg Subtype.val h)
 
-/-- At every bidegree, the kernel of specialization at `V_i = 0` consists exactly
-of the multiples of `V_i` coming from the piece two higher in Maslov and one higher
+/-- At every bidegree, the kernel of specialization at $`V_i = 0` consists exactly
+of the multiples of $`V_i` coming from the piece two higher in Maslov and one higher
 in Alexander. Together with injectivity and surjectivity, this is the degreewise
 short exact sequence relating the unblocked and simply blocked chain modules. -/
 theorem exact_gradedUnblockedX_gradedSimplyBlockedSpecialization
@@ -110,8 +112,8 @@ theorem gradedUnblockedDifferential_comp_eq_zero (a m : ℤ) :
     ZeroMemClass.coe_zero]
   exact LinearMap.congr_fun (G.val.unblockedDifferential_comp_self_eq_zero R) c
 
-/-- The Maslov-graded unblocked grid complex in Alexander degree `a`. Its degree-`m`
-homology is the unblocked grid homology in bidegree `(m, a)`. -/
+/-- The Maslov-graded unblocked grid complex in Alexander degree {lean}`a`. Its degree-$`m`
+homology is the unblocked grid homology in bidegree $`(m, a)`. -/
 noncomputable def gradedUnblockedComplex (a : ℤ) : ChainComplex (ModuleCat R) ℤ :=
   ChainComplex.of (fun m => ModuleCat.of R (G.bigradedChainMinusPiece R (m, a)))
     (fun m => ModuleCat.ofHom (G.gradedUnblockedDifferential R a m)) (fun m => by
@@ -136,7 +138,7 @@ theorem gradedUnblockedComplex_d (a m : ℤ) :
   ext c
   rfl
 
-/-- Specialization at `V_i = 0` as a chain map preserving both gradings. -/
+/-- Specialization at $`V_i = 0` as a chain map preserving both gradings. -/
 noncomputable def gradedSimplyBlockedSpecializationMap (i : Fin n) (a : ℤ) :
     G.gradedUnblockedComplex R a ⟶ G.gradedSimplyBlockedComplex R i a :=
   ChainComplex.ofHom (fun m => eqToHom (G.gradedUnblockedComplex_X R a m) ≫

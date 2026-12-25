@@ -9,31 +9,39 @@ public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 public import TauCeti.KnotTheory.Grid.Homology.NonTorsion
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.KnotTheory.Grid.Homology.Bigraded.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bigraded homogeneity and positive `finrank` of the `X`-marking class
+# Bigraded homogeneity and positive {name}`Module.finrank` of the $`X`-marking class
 
-For a grid diagram `G` with an odd number of link components and any commutative ring `R` of
-characteristic two (`[CommRing R] [CharP R 2]`), the class `G.val.XMarkingClass R` of the
-`X`-marking state in `GH⁻(G)` lies in the Maslov--Alexander bidegree `(M_O(G.X), A(G.X))`
-(`OddComponentGridDiagram.XMarkingClass_mem_bigradedUnblockedHomologyPiece`).
+For a grid diagram $`G` with an odd number of link components and any commutative ring $`R` of
+characteristic two ({name}`CommRing` $`R` and {name}`CharP` $`R` $`2`), the class
+{lean}`fun (n : ℕ) (G : TauCeti.OddComponentGridDiagram n) (R : Type) [CommRing R] [CharP R 2] => G.val.XMarkingClass R`
+of the $`X`-marking state in $`GH^-(G)` lies in the Maslov--Alexander bidegree $`(M_O(X), A(X))`,
+where $`X` is the $`X`-marking state of $`G`
+({forward (full := TauCeti.OddComponentGridDiagram.XMarkingClass_mem_bigradedUnblockedHomologyPiece)}`OddComponentGridDiagram.XMarkingClass_mem_bigradedUnblockedHomologyPiece`).
 
-When every grid state has an even number of counted rectangles into `G.X`, each monomial multiple
-`V^e • λ⁻` generates an injective ground-ring line inside the piece of bidegree
-`bidegree G.X - (2 |e|, |e|)`, giving positive ground-ring `finrank` along the entire monomial cone
-(`OddComponentGridDiagram.finrank_bigradedUnblockedHomologyPiece_pos`).
+When every grid state has an even number of counted rectangles into the $`X`-marking state of $`G`,
+each monomial multiple $`V^e \cdot \lambda^-` generates an injective ground-ring line inside the
+piece of bidegree $`\operatorname{bidegree}(X) - (2|e|, |e|)`, giving positive ground-ring
+{name}`Module.finrank` along the entire monomial cone
+({forward (full := TauCeti.OddComponentGridDiagram.finrank_bigradedUnblockedHomologyPiece_pos)}`OddComponentGridDiagram.finrank_bigradedUnblockedHomologyPiece_pos`).
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.XMarkingClass_mem_bigradedUnblockedHomologyPiece`: the
-  `X`-marking class lies in `bigradedUnblockedHomologyPiece R (G.bidegree G.val.X)`.
-* `TauCeti.OddComponentGridDiagram.finrank_bigradedUnblockedHomologyPiece_pos`: under the
-  even-rectangle parity hypothesis at `G.X`, every monomial multiple `V^e • λ⁻` witnesses positive
-  ground-ring `finrank` in bidegree `G.bidegree G.val.X - (2 |e|, |e|)`.
+* {forward}`TauCeti.OddComponentGridDiagram.XMarkingClass_mem_bigradedUnblockedHomologyPiece`: the
+  $`X`-marking class lies in
+  {lean}`fun (n : ℕ) (G : TauCeti.OddComponentGridDiagram n) (R : Type) [CommRing R] [CharP R 2] => G.bigradedUnblockedHomologyPiece R (G.bidegree G.val.X)`.
+* {forward}`TauCeti.OddComponentGridDiagram.finrank_bigradedUnblockedHomologyPiece_pos`: under the
+  even-rectangle parity hypothesis at the $`X`-marking state of $`G`, every monomial multiple
+  $`V^e \cdot \lambda^-` witnesses positive ground-ring {name}`Module.finrank` in bidegree
+  $`\operatorname{bidegree}(X) - (2|e|, |e|)`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3, 4.6, and Chapter 6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3, 4.6, and Chapter 6.
 -/
 
 public section
@@ -42,8 +50,8 @@ open MvPolynomial
 
 namespace TauCeti.OddComponentGridDiagram
 
-/-- On a grid diagram with an odd number of link components, the class of the `X`-marking state is
-homogeneous of bidegree `(M_O(G.val.X), A(G.val.X))`. -/
+/-- On a grid diagram with an odd number of link components, the class of the {name}`X`-marking
+state is homogeneous of bidegree $`(M_O(X), A(X))`, where $`X` is the $`X`-marking state of $`G`. -/
 theorem XMarkingClass_mem_bigradedUnblockedHomologyPiece {n : ℕ}
     (G : OddComponentGridDiagram n) (R : Type*) [CommRing R] [CharP R 2] :
     G.val.XMarkingClass R ∈ G.bigradedUnblockedHomologyPiece R (G.bidegree G.val.X) := by
@@ -52,9 +60,11 @@ theorem XMarkingClass_mem_bigradedUnblockedHomologyPiece {n : ℕ}
   rw [G.val.coe_XMarkingCycle]
   exact G.single_one_mem_bigradedChainMinusPiece R G.val.X
 
-/-- On an odd-component grid diagram whose `X`-marking state receives an even number of counted
-rectangles from every grid state, every monomial multiple `V^e • λ⁻` witnesses positive `finrank`
-in bidegree `bidegree X - (2 |e|, |e|)` over any commutative ring of characteristic two. -/
+/-- On an odd-component grid diagram whose {name}`X`-marking state receives an even number of
+counted rectangles from every grid state, every monomial multiple $`V^e \cdot \lambda^-` witnesses
+positive {name}`Module.finrank` in bidegree $`\operatorname{bidegree}(X) - (2|e|, |e|)` over any
+commutative ring of characteristic two.
+-/
 theorem finrank_bigradedUnblockedHomologyPiece_pos {n : ℕ} (G : OddComponentGridDiagram n)
     (K : Type*) [CommRing K] [CharP K 2]
     (hX : ∀ x : GridState n, Even (G.val.unblockedRectangles x G.val.X).card) (e : Fin n →₀ ℕ) :

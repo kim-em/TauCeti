@@ -10,13 +10,16 @@ public import TauCeti.MeasureTheory.Measure.Regular
 import Mathlib.Data.Set.Finite.Lemmas
 import TauCeti.InformationTheory.PartitionEntropy.Mismatch
 import TauCeti.MeasureTheory.Measure.Regular.Relabel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional entropy given partitions with shrinking atoms
 
 The conditional entropy of a finite measurable label given finite measurable partitions
 with shrinking atoms tends to zero
-(`Measurable.tendsto_conditionalPartitionEntropy_of_small_atoms`). A best relabeling of
+({forward}`Measurable.tendsto_conditionalPartitionEntropy_of_small_atoms`). A best relabeling of
 each partition approximates the label, and the entropy of the disagreement controls
 conditional entropy.
 -/

@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancelling recut partners in a family of two-step domains
 
-The recut (`TauCeti.GridRectangleDecomposition.recut`) pairs a decomposition by two empty
+The recut ({name}`TauCeti.GridRectangleDecomposition.recut`) pairs a decomposition by two empty
 rectangles sharing exactly one side column with a second such decomposition of the same domain.
 Juxtaposition arguments apply it to families of two-step domains whose members carry more data
 than their rectangles: a hexagon and a rectangle, say, counted with a weight. This file isolates the
 cancellation step shared by these arguments.
 
-Let `S` be a finite family of domains from `x` to `z`, each with an underlying decomposition by
+Let $`S` be a finite family of domains from $`x` to $`z`, each with an underlying decomposition by
 two empty rectangles, such that a member is determined by its decomposition and members
 repartitioning the same squares have the same weight. A member whose rectangles share a side
 column and whose recut is again the decomposition of a member has a unique such partner, which
@@ -26,7 +29,7 @@ so the members whose rectangles share a side column have the total weight of the
 
 ## Main results
 
-* `GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`:
+* {forward (full := TauCeti.GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut)}`GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`:
   the recut cancellation in a family of two-step domains.
 
 ## References
@@ -44,11 +47,12 @@ namespace GridRectangleDecomposition
 variable {n : ℕ} {x z : GridState n} {α M : Type*} [AddCommMonoid M]
 
 open scoped Classical in
-/-- **Recut cancellation.** Let `S` be a finite family of domains from `x` to `z`, with
-underlying decompositions `f D` by two empty rectangles, such that `f` is injective on `S` and the
-weight `w` agrees on members whose decompositions repartition the same squares. If `m + m = 0` for
-every weight `m`, as in characteristic two, the members whose rectangles share a side column have
-the total weight of those among them whose recut is the decomposition of no member. -/
+/-- *Recut cancellation.* Let {lean}`S` be a finite family of domains from {lean}`x` to {lean}`z`,
+with underlying decompositions $`f(D)` by two empty rectangles, such that {lean}`f` is injective on
+{lean}`S` and the weight {lean}`w` agrees on members whose decompositions repartition the same
+squares. If $`m + m = 0` for every weight $`m`, as in characteristic two, the members whose
+rectangles share a side column have the total weight of those among them whose recut is the
+decomposition of no member. -/
 theorem sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut (S : Finset α)
     (f : α → GridRectangleDecomposition x z) (w : α → M) (hM : ∀ m : M, m + m = 0)
     (hempty : ∀ D ∈ S, (f D).first.IsEmpty ∧ (f D).second.IsEmpty) (hinj : Set.InjOn f S)

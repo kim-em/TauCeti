@@ -8,75 +8,83 @@ module
 public import TauCeti.KnotTheory.Grid.CrossingChange.Homotopy.Disjoint
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Cancellation
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recut pairing in the crossing change homotopy equation
 
-Let `C` be a column turn at the columns `a` and `b = finRotate n a` of a grid diagram `G`, turning
-in row `s`, and let `t` be a second row. The left-hand side `∂ ∘ H + H ∘ ∂` of the crossing change
-homotopy equation counts two-step domains made of a crossing-change hexagon and a rectangle of
-`G`, in either order. Both orders are treated as one family of composites
-(`TauCeti.GridHexagonCompositeDecomposition`), as for the commutation homotopy. When the two
-rectangles of a composite share exactly one side column, their union is an L-shaped domain and the
-recut from the proof of `∂² = 0` cuts it the other way
-(`TauCeti.GridRectangleDecomposition.recut`). If the recut of a counted composite underlies a
+Let $`C` be a column turn at the columns $`a` and $`b = \operatorname{finRotate}(n, a)` of a grid
+diagram $`G`, turning in row $`s`, and let $`t` be a second row. The left-hand side
+$`\partial \circ H + H \circ \partial` of the crossing change homotopy equation counts two-step
+domains made of a crossing-change hexagon and a rectangle of $`G`, in either order. Both orders are
+treated as one family of composites ({name}`TauCeti.GridHexagonCompositeDecomposition`), as for the
+commutation homotopy. When the two rectangles of a composite share exactly one side column, their
+union is an L-shaped domain and the recut from the proof of $`\partial^2 = 0` cuts it the other way
+({name}`TauCeti.GridRectangleDecomposition.recut`). If the recut of a counted composite underlies a
 counted composite again, the two terms cancel in characteristic two.
 
-The weights agree when the annulus squares `GridDiagram.crossingChangeAnnulusSquares` carry no
-`X`-marking, as they do for the crossing change maps of interleaving columns. Then a hexagon
-cutting from `t` up to `s` cuts away the `X`-marking of column `a`, and one cutting from `s` up to
-`t` that of column `b`; so the rectangle under a counted hexagon carries exactly one `X`-marking,
-in the column the hexagon cuts away (`TauCeti.GridCommutationHexagonBetween.cutColumn`), while a
-counted rectangle carries none. Two
-composites with the same union therefore carry the same single `X`-marking, so their hexagons
-have the same shape. The weight of a hexagon differs from that of its rectangle by the
-`O`-markings in the squares it cuts away and in those it adds, which depend only on its shape, so
-the two composites have the same weight. The position of the `X`-marking also determines which
-rectangle of a composite underlies its hexagon, so recut partners form a fixed-point-free
-involution.
+The weights agree when the annulus squares
+{name (full := TauCeti.GridDiagram.crossingChangeAnnulusSquares)}`GridDiagram.crossingChangeAnnulusSquares`
+carry no $`X`-marking, as they do for the crossing change maps of interleaving columns. Then a
+hexagon cutting from $`t` up to $`s` cuts away the $`X`-marking of column $`a`, and one cutting from
+$`s` up to $`t` that of column $`b`; so the rectangle under a counted hexagon carries exactly one
+$`X`-marking, in the column the hexagon cuts away
+({name}`TauCeti.GridCommutationHexagonBetween.cutColumn`), while a counted rectangle carries none.
+Two composites with the same union therefore carry the same single $`X`-marking, so their hexagons
+have the same shape. The weight of a hexagon differs from that of its rectangle by the $`O`-markings
+in the squares it cuts away and in those it adds, which depend only on its shape, so the two
+composites have the same weight. The position of the $`X`-marking also determines which rectangle of
+a composite underlies its hexagon, so recut partners form a fixed-point-free involution.
 
-Off the diagonal, what remains of the left-hand side are the counted composites whose recut is
-not again a counted composite (`TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites`).
-They are to be matched with the pairs of pentagons counted by `Ψ ∘ Φ`; that matching is not part
-of this file.
+Off the diagonal, what remains of the left-hand side are the counted composites whose recut is not
+again a counted composite ({forward}`TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites`).
+They are to be matched with the pairs of pentagons counted by $`\Psi \circ \Phi`; that matching is
+not part of this file.
 
 ## Main definition
 
-* `TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites`: the counted composites sharing a
-  side column whose recut underlies no counted composite.
+* {forward}`TauCeti.GridDiagram.crossingChangeUnpairedHexagonComposites`: the counted composites
+  sharing a side column whose recut underlies no counted composite.
 
 ## Main results
 
-* `TauCeti.GridDiagram.X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares` and
-  `TauCeti.GridDiagram.X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares`: if the
-  annulus squares carry no `X`-marking, the `X`-marking of column `a` lies in the rows from `t` up
-  to the turn row `s`, and that of column `b` in the rows from `s` up to `t`.
-* `TauCeti.GridDiagram.mem_crossingChangeCommutationHexagons_iff_XSet_inter_eq`: if the annulus
-  squares carry no `X`-marking, a hexagon is counted exactly when its rectangle is empty and
-  carries only the `X`-marking of the column the hexagon cuts away; that marking always lies in
+* {forward}`TauCeti.GridDiagram.X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares`
+  and
+  {forward}`TauCeti.GridDiagram.X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares`: if
+  the annulus squares carry no $`X`-marking, the $`X`-marking of column $`a` lies in the rows from
+  $`t` up to the turn row $`s`, and that of column $`b` in the rows from $`s` up to $`t`.
+* {forward}`TauCeti.GridDiagram.mem_crossingChangeCommutationHexagons_iff_XSet_inter_eq`: if the
+  annulus squares carry no $`X`-marking, a hexagon is counted exactly when its rectangle is empty
+  and carries only the $`X`-marking of the column the hexagon cuts away; that marking always lies in
   the rectangle
-  (`cutColumn_X_mem_toGridRectangle_coveredSquares_of_disjoint_crossingChangeAnnulusSquares`).
-* `TauCeti.GridDiagram.crossingChangeHexagonCompositeWeight_eq_of_isRepartition`: two counted
-  composites repartitioning the same squares have the same weight.
-* `TauCeti.GridDiagram.injOn_toRectangleDecomposition_crossingChangeHexagonCompositeDecompositions`:
+  ({forward (full := TauCeti.GridDiagram.cutColumn_X_mem_toGridRectangle_coveredSquares_of_disjoint_crossingChangeAnnulusSquares)}`cutColumn_X_mem_toGridRectangle_coveredSquares_of_disjoint_crossingChangeAnnulusSquares`).
+* {forward}`TauCeti.GridDiagram.crossingChangeHexagonCompositeWeight_eq_of_isRepartition`: two
+  counted composites repartitioning the same squares have the same weight.
+* {forward}`TauCeti.GridDiagram.injOn_toRectangleDecomposition_crossingChangeHexagonCompositeDecompositions`:
   a counted composite is determined by its underlying rectangle decomposition.
-* `TauCeti.GridDiagram.mem_crossingChangeUnpairedHexagonComposites_of_toRectangleDecomposition_eq`:
+* {forward}`TauCeti.GridDiagram.mem_crossingChangeUnpairedHexagonComposites_of_toRectangleDecomposition_eq`:
   a counted composite is unpaired as soon as the canonical recut of its underlying decomposition
   underlies no counted composite.
-* `TauCeti.GridDiagram.sum_crossingChangeHexagonCompositeWeight_overlap_eq_sum_unpaired`: in
-  characteristic two, the overlapping composites have the total weight of the unpaired ones.
-* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired`: the
-  equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ`, with `w` the annulus weight, is equivalent to the identity
-  between the unpaired composites and the pentagon coefficient products off the diagonal. Its
-  versions `_of_mem_columnArc` and `_of_notMem_columnArc` treat the crossing change maps of
-  interleaving columns, with `w = V_b`, respectively `w = V_a`.
+* {forward}`TauCeti.GridDiagram.sum_crossingChangeHexagonCompositeWeight_overlap_eq_sum_unpaired`:
+  in characteristic two, the overlapping composites have the total weight of the unpaired ones.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired`:
+  the equation $`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi`, with $`w` the annulus
+  weight, is equivalent to the identity between the unpaired composites and the pentagon coefficient
+  products off the diagonal. Its versions
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired_of_mem_columnArc`
+  and
+  {forward}`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired_of_notMem_columnArc`
+  treat the crossing change maps of interleaving columns, with $`w = V_b`, respectively
+  $`w = V_a`.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Sections 5.1 and 6.1: the juxtaposition argument for the hexagon
   homotopies of commutation and of a crossing change.
-* M. Kendall, *Crossing change maps in filtered grid homology*, arXiv:2303.04227, Section 3: the
+* M. Kendall, _Crossing change maps in filtered grid homology_, arXiv:2303.04227, Section 3: the
   homotopy equations for the hexagons with corners at the two turn points.
 -/
 
@@ -179,8 +187,8 @@ section Markings
 
 variable {G C t}
 
-/-- If the annulus squares carry no `X`-marking, the `X`-marking of column `a` lies in the rows
-from `t` up to the turn row. -/
+/-- If the annulus squares carry no {name}`X`-marking, the {name}`X`-marking of column $`a` lies in
+the rows from {lean}`t` up to the turn row. -/
 theorem X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares (hst : C.turnRow ≠ t)
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) :
     G.X a ∈ insert C.turnRow (Grid.cIco t C.turnRow) := by
@@ -188,8 +196,8 @@ theorem X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares (hst :
   exact fun h => Finset.disjoint_left.mp hX
     ((mem_crossingChangeAnnulusSquares C t _).mpr (Or.inl ⟨rfl, h⟩)) ((G.mk_mem_XSet _ _).mpr rfl)
 
-/-- If the annulus squares carry no `X`-marking, the `X`-marking of column `b` lies in the rows
-from the turn row up to `t`. -/
+/-- If the annulus squares carry no {name}`X`-marking, the {name}`X`-marking of column $`b` lies in
+the rows from the turn row up to {lean}`t`. -/
 theorem X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares (hst : C.turnRow ≠ t)
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) :
     G.X b ∈ insert t (Grid.cIco C.turnRow t) := by
@@ -197,8 +205,8 @@ theorem X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares (hst : C
   exact fun h => Finset.disjoint_left.mp hX
     ((mem_crossingChangeAnnulusSquares C t _).mpr (Or.inr ⟨rfl, h⟩)) ((G.mk_mem_XSet _ _).mpr rfl)
 
-/-- If the annulus squares carry no `X`-marking, then the rectangle under a counted
-crossing-change hexagon carries exactly one `X`-marking, that of the column the hexagon cuts
+/-- If the annulus squares carry no {name}`X`-marking, then the rectangle under a counted
+crossing-change hexagon carries exactly one {name}`X`-marking, that of the column the hexagon cuts
 away. -/
 theorem XSet_inter_coveredSquares_of_mem_crossingChangeCommutationHexagons
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet)
@@ -222,8 +230,8 @@ theorem XSet_inter_coveredSquares_of_mem_crossingChangeCommutationHexagons
     exact XSet_inter_eq_of_initialHexagon
       (X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares hst hX) hK
 
-/-- If the annulus squares carry no `X`-marking, a crossing-change hexagon cuts away the
-`X`-marking of the column it cuts away. -/
+/-- If the annulus squares carry no {name}`X`-marking, a crossing-change hexagon cuts away the
+{name}`X`-marking of the column it cuts away. -/
 private theorem cutColumn_X_mem_crossingCutSquares
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
@@ -241,8 +249,8 @@ private theorem cutColumn_X_mem_crossingCutSquares
       true_and]
     exact X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares hst hX
 
-/-- If the annulus squares carry no `X`-marking, the squares a crossing-change hexagon adds to its
-rectangle carry no `X`-marking. -/
+/-- If the annulus squares carry no {name}`X`-marking, the squares a crossing-change hexagon adds to
+its rectangle carry no {name}`X`-marking. -/
 private theorem disjoint_crossingAddedSquares_XSet
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
@@ -267,8 +275,8 @@ private theorem disjoint_crossingAddedSquares_XSet
     exact (Grid.mem_insert_cIco_iff_notMem_cIoo hst.symm).mp
       (X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares hst hX) hr
 
-/-- If the annulus squares carry no `X`-marking, the rectangle under a crossing-change hexagon
-covers the `X`-marking of the column the hexagon cuts away. -/
+/-- If the annulus squares carry no {name}`X`-marking, the rectangle under a crossing-change hexagon
+covers the {name}`X`-marking of the column the hexagon cuts away. -/
 theorem cutColumn_X_mem_toGridRectangle_coveredSquares_of_disjoint_crossingChangeAnnulusSquares
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
@@ -277,9 +285,9 @@ theorem cutColumn_X_mem_toGridRectangle_coveredSquares_of_disjoint_crossingChang
     (X_column_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares P.ne hX)
     (X_next_mem_insert_cIco_of_disjoint_crossingChangeAnnulusSquares P.ne hX)
 
-/-- If the annulus squares carry no `X`-marking, a crossing-change hexagon is counted exactly when
-its underlying rectangle is empty and carries exactly one `X`-marking, that of the column the
-hexagon cuts away. -/
+/-- If the annulus squares carry no {name}`X`-marking, a crossing-change hexagon is counted exactly
+when its underlying rectangle is empty and carries exactly one {name}`X`-marking, that of the column
+the hexagon cuts away. -/
 theorem mem_crossingChangeCommutationHexagons_iff_XSet_inter_eq
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
@@ -303,8 +311,8 @@ end Markings
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The weight of a crossing-change hexagon times the `O`-weight of the squares it cuts away is
-the weight of its rectangle times the `O`-weight of the squares it adds. -/
+/-- The weight of a crossing-change hexagon times the {name}`O`-weight of the squares it cuts away
+is the weight of its rectangle times the {name}`O`-weight of the squares it adds. -/
 private theorem crossingChangeCommutationHexagonWeight_mul_prod {x y : GridState n}
     (P : GridCommutationHexagonBetween a C.turnRow t x y) :
     G.crossingChangeCommutationHexagonWeight C t R P *
@@ -354,10 +362,9 @@ private noncomputable def compositeAddedSquares {s s' : Fin n} {x z : GridState 
     (D : GridHexagonCompositeDecomposition C.column s s' x z) : Finset (Fin n × Fin n) :=
   D.elim (fun D => D.hexagon.crossingAddedSquares) fun D => D.hexagon.crossingAddedSquares
 
-/-- If the annulus squares carry no `X`-marking, a counted composite
-carries exactly one `X`-marking, in the column its hexagon cuts away, and its weight differs from
-the product of the weights of its two rectangles by the `O`-markings its hexagon cuts away and
-adds. -/
+/-- If the annulus squares carry no {name}`X`-marking, a counted composite carries exactly one
+{name}`X`-marking, in the column its hexagon cuts away, and its weight differs from the product of
+the weights of its two rectangles by the {name}`O`-markings its hexagon cuts away and adds. -/
 private theorem XSet_inter_and_weight_of_mem
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x z : GridState n}
     {D : GridHexagonCompositeDecomposition a C.turnRow t x z}
@@ -400,7 +407,7 @@ private theorem XSet_inter_and_weight_of_mem
         compositeCutSquares, compositeAddedSquares, Sum.elim_inr]
       rw [mul_assoc, crossingChangeCommutationHexagonWeight_mul_prod, mul_assoc]
 
-/-- If the annulus squares carry no `X`-marking, two counted composites
+/-- If the annulus squares carry no {name}`X`-marking, two counted composites
 whose underlying rectangle decompositions repartition the same squares have the same weight. -/
 theorem crossingChangeHexagonCompositeWeight_eq_of_isRepartition
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x z : GridState n}
@@ -426,7 +433,7 @@ theorem crossingChangeHexagonCompositeWeight_eq_of_isRepartition
   -- Cancel the variables of the `O`-markings both hexagons cut away.
   exact ((isRegular_prod_X _).right hEw).symm
 
-/-- If the annulus squares carry no `X`-marking, a counted composite is
+/-- If the annulus squares carry no {name}`X`-marking, a counted composite is
 determined by its underlying rectangle decomposition, including the order of its hexagon and
 rectangle. -/
 theorem injOn_toRectangleDecomposition_crossingChangeHexagonCompositeDecompositions
@@ -457,8 +464,8 @@ theorem injOn_toRectangleDecomposition_crossingChangeHexagonCompositeDecompositi
 
 variable (G C t)
 
-/-- The counted composites from `x` to `z` whose two rectangles have a common side column and
-whose recut is not the underlying rectangle decomposition of any counted composite. -/
+/-- The counted composites from {lean}`x` to {lean}`z` whose two rectangles have a common side
+column and whose recut is not the underlying rectangle decomposition of any counted composite. -/
 noncomputable def crossingChangeUnpairedHexagonComposites (x z : GridState n) :
     Finset (GridHexagonCompositeDecomposition a C.turnRow t x z) := by
   classical
@@ -500,7 +507,7 @@ theorem mem_crossingChangeUnpairedHexagonComposites_of_toRectangleDecomposition_
   · rw [hFD] at hrec
     exact (D.existsUnique_isRecut hone hfirst hsecond).unique hrec (D.isRecut_recut _ _ _)
 
-/-- If the annulus squares carry no `X`-marking, a counted composite whose underlying
+/-- If the annulus squares carry no {name}`X`-marking, a counted composite whose underlying
 decomposition has exactly one common side, and whose recut underlies no counted composite, is the
 only unpaired composite with this decomposition. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_toRectangleDecomposition_eq
@@ -523,10 +530,10 @@ theorem existsUnique_crossingChangeUnpairedHexagonComposite_of_toRectangleDecomp
     ((G.mem_crossingChangeUnpairedHexagonComposites C t F').mp hF'.1).1 hF
     (hF'.2.1.trans hFD.symm)
 
-/-- Let `D` be a decomposition into two empty rectangles with exactly one common side, which
-underlies no hexagon composite. If its recut underlies a counted composite of weight `w` and the
-annulus squares carry no `X`-marking, then exactly one unpaired composite recuts `D`, and every
-unpaired composite recutting `D` has weight `w`. -/
+/-- Let {lean}`D` be a decomposition into two empty rectangles with exactly one common side, which
+underlies no hexagon composite. If its recut underlies a counted composite of weight {lean}`w` and
+the annulus squares carry no {name}`X`-marking, then exactly one unpaired composite recuts
+{lean}`D`, and every unpaired composite recutting {lean}`D` has weight {lean}`w`. -/
 theorem existsUnique_crossingChangeUnpairedHexagonComposite_isRecut
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x z : GridState n}
     {D : GridRectangleDecomposition x z} (hone : D.HasOneCommonSide)
@@ -564,10 +571,11 @@ theorem existsUnique_crossingChangeUnpairedHexagonComposite_isRecut
 variable [CharP R 2]
 
 open scoped Classical in
-/-- If the annulus squares carry no `X`-marking, then in characteristic two
-the counted composites whose rectangles share a side column have the total weight of the unpaired
-ones: recut partners cancel in pairs
-(`GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`). -/
+/-- If the annulus squares carry no {name}`X`-marking, then in characteristic two the counted
+composites whose rectangles share a side column have the total weight of the unpaired ones: recut
+partners cancel in pairs
+({name}`GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sum_filter_forall_not_isRecut`).
+-/
 theorem sum_crossingChangeHexagonCompositeWeight_overlap_eq_sum_unpaired
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) {x z : GridState n} :
     ∑ D ∈ (G.crossingChangeHexagonCompositeDecompositions C t x z).filter
@@ -585,12 +593,13 @@ theorem sum_crossingChangeHexagonCompositeWeight_overlap_eq_sum_unpaired
   simp only [Finset.mem_filter, mem_crossingChangeUnpairedHexagonComposites]
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to unpaired composites.** If the turn
-rows `s` and `t` differ and the annulus squares carry no `X`-marking, then over a commutative
-semiring of characteristic two the equation `∂ ∘ H + H ∘ ∂ = w + Ψ ∘ Φ`, with `w` the annulus
-weight, holds on every chain exactly when, for all distinct grid states `x` and `z`, the unpaired
-composites from `x` to `z` have the total weight of the products of the coefficients of `Φ`,
-renamed by the column swap, and of `Ψ`. -/
+/-- *Reduction of the crossing change homotopy equation to unpaired composites.* If the turn rows
+$`s` and {lean}`t` differ and the annulus squares carry no {name}`X`-marking, then over a
+commutative semiring of characteristic two the equation
+$`\partial \circ H + H \circ \partial = w + \Psi \circ \Phi`, with $`w` the annulus weight, holds on
+every chain exactly when, for all distinct grid states $`x` and $`z`, the unpaired composites from
+$`x` to $`z` have the total weight of the products of the coefficients of $`\Phi`, renamed by the
+column swap, and of $`\Psi`. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired (hst : C.turnRow ≠ t)
     (hX : Disjoint (crossingChangeAnnulusSquares C t) G.XSet) :
     (∀ c : GridChainMinus R n,
@@ -610,12 +619,13 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired (hst : 
     sum_crossingChangeHexagonCompositeWeight_overlap_eq_sum_unpaired R hX]
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to unpaired composites**, for markings in
-the order `O_b, O_a, X_b, X_a`. If the segments of the columns `a` and `b = finRotate n a`
-interleave with `O_a` on the arc of column `b`, the crossing change maps turn in the rows of
-`O_a` and `X_b`, and `R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_b + Ψ ∘ Φ` holds on every
-chain exactly when, between distinct grid states, the unpaired composites have the total weight of
-the pentagon coefficient products. -/
+/-- *Reduction of the crossing change homotopy equation to unpaired composites*, for markings in the
+order $`O_b, O_a, X_b, X_a`. If the segments of the columns $`a` and
+$`b = \operatorname{finRotate}(n, a)` interleave with $`O_a` on the arc of column $`b`, the crossing
+change maps turn in the rows of $`O_a` and $`X_b`, and {lean}`R` has characteristic two, then
+$`\partial \circ H + H \circ \partial = V_b + \Psi \circ \Phi` holds on every chain exactly when,
+between distinct grid states, the unpaired composites have the total weight of the pentagon
+coefficient products. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired_of_mem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∈ G.columnArc b) (hs : C.turnRow = G.O a)
     (ht : t = G.X b) :
@@ -636,12 +646,13 @@ theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired_of_mem_
     (disjoint_crossingChangeAnnulusSquares_XSet_of_mem_columnArc h hO hs ht)
 
 open scoped Classical in
-/-- **Reduction of the crossing change homotopy equation to unpaired composites**, for markings in
-the order `O_b, X_a, X_b, O_a`. If the segments of the columns `a` and `b = finRotate n a`
-interleave with `O_a` off the arc of column `b`, the crossing change maps turn in the rows of
-`X_a` and `O_b`, and `R` has characteristic two, then `∂ ∘ H + H ∘ ∂ = V_a + Ψ ∘ Φ` holds on every
-chain exactly when, between distinct grid states, the unpaired composites have the total weight of
-the pentagon coefficient products. -/
+/-- *Reduction of the crossing change homotopy equation to unpaired composites*, for markings in the
+order $`O_b, X_a, X_b, O_a`. If the segments of the columns $`a` and
+$`b = \operatorname{finRotate}(n, a)` interleave with $`O_a` off the arc of column $`b`, the
+crossing change maps turn in the rows of $`X_a` and $`O_b`, and {lean}`R` has characteristic two,
+then $`\partial \circ H + H \circ \partial = V_a + \Psi \circ \Phi` holds on every chain exactly
+when, between distinct grid states, the unpaired composites have the total weight of the pentagon
+coefficient products. -/
 theorem unblockedDifferential_crossingChangeHomotopy_add_eq_iff_unpaired_of_notMem_columnArc
     (h : G.ColumnsInterleaving a b) (hO : G.O a ∉ G.columnArc b) (hs : C.turnRow = G.X a)
     (ht : t = G.O b) :

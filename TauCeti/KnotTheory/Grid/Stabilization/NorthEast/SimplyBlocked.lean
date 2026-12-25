@@ -13,32 +13,36 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.Data.Fin.SuccAbove
 
+set_option doc.verso true
+
 /-!
 # North-east stabilization of one-variable-specialization homology
 
-The north-east corner `X`-stabilization inserts a column after the split column `s` and a row
-after its `X`-marking. The old `O`-marking of column `i` then lies in column
-`s.succ.succAbove i`. Blocking that marking gives one-variable-specialization homology in the
-same absolute `(O-Maslov, Alexander)` bidegrees as the original diagram whenever its component
-count is odd. For knots this specialization is simply blocked homology.
+The north-east corner $`X`-stabilization inserts a column after the split column $`s` and a row
+after its $`X`-marking. The old $`O`-marking of column $`i` then lies in column
+{name}`Fin.succAbove` of {name}`Fin.succ` $`s` at $`i`. Blocking that marking gives
+one-variable-specialization homology in the same absolute $`(O\text{-Maslov}, \text{Alexander})`
+bidegrees as the original diagram whenever its component count is odd. For knots this specialization
+is simply blocked homology.
 
-This file specializes the existing unblocked north-east comparison to a semilinear map over
-the surviving polynomial variables. It descends to a bijective semilinear homology map and,
-after restricting scalars, a coefficient-linear equivalence on total homology and every
-homogeneous piece. The cycle-class and chain-evaluation equations hide all carrier transport.
-The underlying unblocked comparison conjugates the south-west comparison by half-turns,
-retaining the grading normalization and unrotated column indexing. Thus `s.predAbove` sends
-the transported old `O`-marking column `s.succ.succAbove i` to `i`. For knots over a field of
-characteristic two, the bigraded Poincaré series and Alexander-graded Euler characteristic
+This file specializes the existing unblocked north-east comparison to a semilinear map over the
+surviving polynomial variables. It descends to a bijective semilinear homology map and, after
+restricting scalars, a coefficient-linear equivalence on total homology and every homogeneous piece.
+The cycle-class and chain-evaluation equations hide all carrier transport. The underlying unblocked
+comparison conjugates the south-west comparison by half-turns, retaining the grading normalization
+and unrotated column indexing. Thus {name}`Fin.predAbove` of $`s` sends the transported old
+$`O`-marking column {name}`Fin.succAbove` of {name}`Fin.succ` $`s` at $`i` to $`i`. For knots over a
+field of characteristic two, the bigraded Poincaré series and Alexander-graded Euler characteristic
 are unchanged.
 
 The chain-level specialization construction is shared with the south-west comparison through
-`SimplyBlocked/Basic.lean`, and the exact-sequence quasi-isomorphism transfer is shared through
-`Homology/ExactSequence.lean`.
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.SimplyBlocked.Basic`, and the exact-sequence
+quasi-isomorphism transfer is shared through
+{module}`TauCeti.KnotTheory.Grid.Homology.ExactSequence`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.2.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.2.
 -/
 
 public section
@@ -59,13 +63,13 @@ local notation "j" => s.succ.succAbove i
 local notation "A" => MvPolynomial {c : Fin n // c ≠ i} R
 local notation "S" => MvPolynomial {c : Fin (n + 1) // c ≠ j} R
 
-/-- The coefficient homomorphism of stabilization after blocking the transported old marking.
-Merge the stabilization columns using `s.predAbove`, then kill the variable of column `i`. -/
+/-- The coefficient homomorphism of stabilization after blocking the transported old marking. Merge
+the stabilization columns using {lean}`s.predAbove`, then kill the variable of column {lean}`i`. -/
 noncomputable def simplyBlockedStabilizeXSuccRingHom : S →+* A :=
   simplyBlockedRingHomAlong R s.predAbove i j
 
 /-- A surviving source variable is merged and then specialized in the old grid. In particular,
-when `i = s`, the other variable of the stabilization block also maps to zero. -/
+when $`i = s`, the other variable of the stabilization block also maps to zero. -/
 @[simp]
 theorem simplyBlockedStabilizeXSuccRingHom_X (c : {c : Fin (n + 1) // c ≠ j}) :
     simplyBlockedStabilizeXSuccRingHom s i R (MvPolynomial.X c) =
@@ -97,7 +101,7 @@ section Semiring
 
 variable [CommSemiring R]
 
-/-- The stabilization comparison with the transported old `O`-marking blocked. Its image on a
+/-- The stabilization comparison with the transported old {name}`O`-marking blocked. Its image on a
 generator is the specialization of the unblocked stabilization comparison. -/
 noncomputable def simplyBlockedStabilizeXSuccMap :
     GridChainHat R (n + 1) j →ₛₗ[simplyBlockedStabilizeXSuccRingHom s i R]
@@ -156,7 +160,7 @@ theorem simplyBlockedStabilizeXSuccMap_simplyBlockedDifferential (c : GridChainH
 local notation "G'" => GridDiagram.stabilizeX G (Fin.succ s)
   (Fin.succ (GridDiagram.X G s)) s
 
-/-- Every simply blocked cycle of `G` differs from the image of a simply blocked cycle of the
+/-- Every simply blocked cycle of {lean}`G` differs from the image of a simply blocked cycle of the
 stabilized diagram by a boundary. -/
 theorem exists_sub_simplyBlockedStabilizeXSuccMap_mem_range {y : GridChainHat R n i}
     (hy : y ∈ LinearMap.ker (G.simplyBlockedDifferential R i)) :
@@ -171,8 +175,8 @@ theorem exists_sub_simplyBlockedStabilizeXSuccMap_mem_range {y : GridChainHat R 
     (fun _ hc => G.exists_sub_stabilizeXSuccChainMap_mem_range s R hc)
     (fun _ hx h => G.mem_range_of_stabilizeXSuccChainMap_mem_range s R hx h) hy
 
-/-- A simply blocked cycle of the stabilized diagram whose image in `G` is a boundary is itself a
-boundary. -/
+/-- A simply blocked cycle of the stabilized diagram whose image in {lean}`G` is a boundary is
+itself a boundary. -/
 theorem mem_range_of_simplyBlockedStabilizeXSuccMap_mem_range {x : GridChainHat R (n + 1) j}
     (hx : x ∈ LinearMap.ker ((G').simplyBlockedDifferential R j))
     (h : G.simplyBlockedStabilizeXSuccMap s i R x ∈
@@ -199,8 +203,8 @@ local notation "G'" => GridDiagram.stabilizeX G (Fin.succ s)
 local notation "A" => MvPolynomial {c : Fin n // c ≠ i} R
 local notation "S" => MvPolynomial {c : Fin (n + 1) // c ≠ j} R
 
-/-- Stabilization on cycles of the one-variable specialization, with the chosen old `O`-marking
-blocked in each diagram. -/
+/-- Stabilization on cycles of the one-variable specialization, with the chosen old
+{name}`O`-marking blocked in each diagram. -/
 noncomputable def oneVariableSpecializationStabilizeXSuccCyclesMap :
     LinearMap.ker (((G').simplyBlockedComplex R j).d () ()).hom
       →ₛₗ[simplyBlockedStabilizeXSuccRingHom s i R]
@@ -210,7 +214,7 @@ noncomputable def oneVariableSpecializationStabilizeXSuccCyclesMap :
     (G.simplyBlockedStabilizeXSuccMap_simplyBlockedDifferential s i R)
 
 /-- Under the explicit chain identifications, the map on cycles of the one-variable specialization
-is `simplyBlockedStabilizeXSuccMap`. -/
+is {name}`simplyBlockedStabilizeXSuccMap`. -/
 @[simp]
 theorem simplyBlockedChainEquiv_oneVariableSpecializationStabilizeXSuccCyclesMap
     (z : LinearMap.ker (((G').simplyBlockedComplex R j).d () ()).hom) :
@@ -245,9 +249,10 @@ theorem oneVariableSpecializationStabilizeXSuccHomologyMap_oneVariableSpecializa
     (G.simplyBlockedStabilizeXSuccMap s i R)
     (G.simplyBlockedStabilizeXSuccMap_simplyBlockedDifferential s i R) z
 
-/-- **Stabilization invariance for the one-variable specialization.** For any grid diagram `G`, the
-stabilization map from the homology of the specialization `V_{s.succ.succAbove i} = 0` of `G'`
-to the homology of the specialization `V_i = 0` of `G` is bijective. -/
+/-- *Stabilization invariance for the one-variable specialization.* For any grid diagram {lean}`G`,
+the stabilization map from the homology of the specialization
+$`V_{\operatorname{succAbove}(\operatorname{succ}(s), i)} = 0` of $`G'` to the homology of the
+specialization $`V_i = 0` of {lean}`G` is bijective. -/
 theorem oneVariableSpecializationStabilizeXSuccHomologyMap_bijective :
     Function.Bijective (G.oneVariableSpecializationStabilizeXSuccHomologyMap s i R) := by
   apply oneVariableSpecializationHomologyMapOfIntertwining_bijective
@@ -262,7 +267,7 @@ theorem oneVariableSpecializationStabilizeXSuccHomologyMap_bijective :
       G.exists_sub_simplyBlockedStabilizeXSuccMap_mem_range s i R (LinearMap.mem_ker.mpr hy)
 
 /-- The stabilization comparison on the homology of the one-variable specialization, packaged as an
-`R`-linear equivalence by restricting scalars along `MvPolynomial.C`. -/
+{lean}`R`-linear equivalence by restricting scalars along {name}`MvPolynomial.C`. -/
 noncomputable def oneVariableSpecializationStabilizeXSuccHomologyEquiv :
     (ModuleCat.restrictScalars (MvPolynomial.C : R →+* S)).obj
         (((G').simplyBlockedComplex R j).homology ()) ≃ₗ[R]
@@ -392,8 +397,8 @@ theorem oneVariableSpecializationStabilizeXSuccHomologyMap_mem_bigradedHatHomolo
   exact G.oneVariableSpecializationStabilizeXSuccHomologyEquiv_mem_bigradedHatHomologyPiece_iff
     s i R g y
 
-/-- North-east `X`-stabilization identifies each homogeneous piece, blocking the transported old
-`O`-marking and preserving absolute `O`-Maslov and Alexander bidegrees. -/
+/-- North-east $`X`-stabilization identifies each homogeneous piece, blocking the transported old
+{name}`O`-marking and preserving absolute {name}`O`-Maslov and Alexander bidegrees. -/
 noncomputable def oneVariableSpecializationStabilizeXSuccHomologyPieceEquiv (g : ℤ × ℤ) :
     (G.stabilizeXSucc s).bigradedHatHomologyPiece R j g ≃ₗ[R]
       G.bigradedHatHomologyPiece R i g :=
@@ -423,7 +428,7 @@ theorem coe_oneVariableSpecializationStabilizeXSuccHomologyPieceEquiv_symm_apply
     (G.val.oneVariableSpecializationStabilizeXSuccHomologyEquiv s i R)
     (G.isHomogeneous_oneVariableSpecializationStabilizeXSuccHomologyEquiv s i R) g y
 
-/-- North-east `X`-stabilization preserves the coefficient-ring rank in every bidegree. -/
+/-- North-east $`X`-stabilization preserves the coefficient-ring rank in every bidegree. -/
 theorem finrank_bigradedHatHomologyPiece_stabilizeXSucc (g : ℤ × ℤ) :
     Module.finrank R ((G.stabilizeXSucc s).bigradedHatHomologyPiece R j g) =
       Module.finrank R (G.bigradedHatHomologyPiece R i g) :=
@@ -442,8 +447,8 @@ local notation "j" => Fin.succAbove (Fin.succ s) i
 local notation "hG'" => Iff.mpr
   (GridDiagram.isKnot_stabilizeX G (Fin.succ s) (Fin.succ (GridDiagram.X G s)) s) hG
 
-/-- North-east corner `X`-stabilization preserves the bigraded Poincaré series of simply
-blocked knot-grid homology, blocking the transported old `O`-marking. -/
+/-- North-east corner {name}`X`-stabilization preserves the bigraded Poincaré series of simply
+blocked knot-grid homology, blocking the transported old {name}`O`-marking. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX_succ :
     (hG').bigradedSimplyBlockedHomologyPoincareSeries K j =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i := by
@@ -454,8 +459,8 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_stabilizeX_succ :
     coeff_bigradedSimplyBlockedHomologyPoincareSeries, hstab]
   exact hG.toOddComponentGridDiagram.finrank_bigradedHatHomologyPiece_stabilizeXSucc s i K g
 
-/-- North-east corner `X`-stabilization preserves the Alexander-graded Euler characteristic of
-simply blocked knot-grid homology, blocking the transported old `O`-marking. -/
+/-- North-east corner {name}`X`-stabilization preserves the Alexander-graded Euler characteristic of
+simply blocked knot-grid homology, blocking the transported old {name}`O`-marking. -/
 theorem gradedSimplyBlockedHomologyEulerChar_stabilizeX_succ :
     (hG').gradedSimplyBlockedHomologyEulerChar K j =
       hG.gradedSimplyBlockedHomologyEulerChar K i := by

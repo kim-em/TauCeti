@@ -11,14 +11,17 @@ public import Mathlib.Data.List.Defs
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Logic.Equiv.Sum
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed boundaries for labelled webs
 
-Boundary words record strand labels and orientations in their horizontal order.
-They are shared by raw web expressions and their monoidal diagram presentation.
-`WebBoundary.Port` selects positions of a given direction, with equivalences for concatenated
-words and for the two positions of a cup or cap.
+Boundary words record strand labels and orientations in their horizontal order. They are shared by
+raw web expressions and their monoidal diagram presentation.
+{forward (full := TauCeti.WebBoundary.Port)}`WebBoundary.Port` selects positions of a given
+direction, with equivalences for concatenated words and for the two positions of a cup or cap.
 -/
 
 public section
@@ -27,14 +30,15 @@ universe u
 
 namespace TauCeti
 
-/-- An ordered word of strand labels and directions; `true` means upward. -/
+/-- An ordered word of strand labels and directions; {name}`true` means upward. -/
 abbrev WebBoundary (Λ : Type u) := List (Λ × Bool)
 
 variable {Λ : Type u}
 
 namespace WebBoundary
 
-/-- The positions of a boundary word whose strands have direction `b`; `true` is upward. -/
+/-- The positions of a boundary word whose strands have direction {lean}`b`; {name}`true` is upward.
+-/
 abbrev Port (s : WebBoundary Λ) (b : Bool) : Type := {i : Fin s.length // s[i].2 = b}
 
 instance isEmpty_port_nil (b : Bool) : IsEmpty (Port ([] : WebBoundary Λ) b) :=
@@ -72,19 +76,19 @@ theorem getElem_portAppendEquiv_symm_inr {s s' : WebBoundary Λ} {b : Bool}
   simp only [val_val_portAppendEquiv_symm_inr, List.getElem_append_right,
     Nat.le_add_right, Nat.add_sub_cancel_left]
 
-/-- The two positions of the boundary word `[(a, b), (a, !b)]` of a cup or cap carry the same
+/-- The two positions of the boundary word {lean}`[(a, b), (a, !b)]` of a cup or cap carry the same
 label and opposite directions. -/
 theorem getElem_cupWord_rev (a : Λ) (b : Bool) (i : Fin 2) :
     ([(a, b), (a, !b)] : WebBoundary Λ)[i.rev] =
       (a, !([(a, b), (a, !b)] : WebBoundary Λ)[i].2) := by
   fin_cases i <;> simp
 
-/-- Both positions of the boundary word of a cup or cap are labelled `a`. -/
+/-- Both positions of the boundary word of a cup or cap are labelled {lean}`a`. -/
 theorem getElem_cupWord_fst (a : Λ) (b : Bool) (i : Fin 2) :
     ([(a, b), (a, !b)] : WebBoundary Λ)[i].1 = a := by
   fin_cases i <;> rfl
 
-/-- The word `[(a, b), (a, !b)]` has at most one position of each direction. -/
+/-- The word {lean}`[(a, b), (a, !b)]` has at most one position of each direction. -/
 instance subsingleton_port_cupWord (a : Λ) (b c : Bool) :
     Subsingleton (Port ([(a, b), (a, !b)] : WebBoundary Λ) c) :=
   ⟨fun ⟨i, hi⟩ ⟨j, hj⟩ ↦ Subtype.ext <| by
@@ -94,7 +98,7 @@ instance subsingleton_port_cupWord (a : Λ) (b c : Bool) :
     rw [hi] at hj
     simp at hj⟩
 
-/-- Reversing the two positions of `[(a, b), (a, !b)]` exchanges its two directions. -/
+/-- Reversing the two positions of {lean}`[(a, b), (a, !b)]` exchanges its two directions. -/
 def cupPortEquiv (a : Λ) (b : Bool) :
     Port ([(a, b), (a, !b)] : WebBoundary Λ) false ≃
       Port ([(a, b), (a, !b)] : WebBoundary Λ) true :=

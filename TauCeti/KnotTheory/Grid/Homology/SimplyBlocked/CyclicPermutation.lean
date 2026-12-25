@@ -7,40 +7,46 @@ module
 
 public import TauCeti.KnotTheory.Grid.Homology.SimplyBlocked.Intertwining
 public import TauCeti.KnotTheory.Grid.SimplyBlocked.CyclicPermutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic permutations preserve bigraded simply blocked grid homology
 
 For a knot grid, cyclically permuting the rows or the columns induces specified equivalences on
-simply blocked grid homology `G-hat`, characterized on cycle classes. The row equivalence is
-linear over the surviving polynomial variables and keeps the blocked column `i`. The column
-equivalence moves the blocked `O`-marking to column `finRotate n i` and is semilinear along the
-renaming of the surviving variables by `finRotate n`.
+simply blocked grid homology $`\widehat{G}`, characterized on cycle classes. The row equivalence is
+linear over the surviving polynomial variables and keeps the blocked column $`i`. The column
+equivalence moves the blocked $`O`-marking to column {forward_lean}`finRotate n i` and is semilinear
+along the renaming of the surviving variables by {forward_lean}`finRotate n`.
 
-Both equivalences preserve and reflect the `(O-Maslov, Alexander)` bigrading. Consequently the
-bigraded Poincaré series and the Alexander-graded Euler characteristic of `G-hat` are unchanged by
-both cyclic permutations. Together with the commutation and stabilization comparisons, these are
-the cyclic-permutation cases of the invariance of bigraded `G-hat` under grid moves.
+Both equivalences preserve and reflect the $`(O\text{-Maslov}, \text{Alexander})` bigrading.
+Consequently the bigraded Poincaré series and the Alexander-graded Euler characteristic of
+$`\widehat{G}` are unchanged by both cyclic permutations. Together with the commutation and
+stabilization comparisons, these are the cyclic-permutation cases of the invariance of bigraded
+$`\widehat{G}` under grid moves.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRelabelRowsFinRotateEquiv`: the equivalence
-  induced by cyclically permuting the rows.
-* `TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRelabelColumnsFinRotateEquiv`: the
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRelabelRowsFinRotateEquiv`: the
+  equivalence induced by cyclically permuting the rows.
+* {forward}`TauCeti.GridDiagram.IsKnot.simplyBlockedHomologyRelabelColumnsFinRotateEquiv`: the
   equivalence induced by cyclically permuting the columns.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_relabelRows_finRotate`
+* {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_relabelRows_finRotate`
   and
-  `TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_relabelColumns_finRotate`:
-  the bigraded Poincaré series of `G-hat` is invariant under both cyclic permutations.
+  {forward}`TauCeti.GridDiagram.IsKnot.bigradedSimplyBlockedHomologyPoincareSeries_relabelColumns_finRotate`:
+  the bigraded Poincaré series of $`\widehat{G}` is invariant under both cyclic permutations.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.6 and 5.1. The
-unblocked counterparts are `TauCeti.GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv` and
-`TauCeti.GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.6 and 5.1. The unblocked
+counterparts are
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.CyclicPermutation")}`TauCeti.GridDiagram.unblockedHomologyRelabelRowsFinRotateEquiv`
+and
+{name (scope := "TauCeti.KnotTheory.Grid.Homology.CyclicPermutation")}`TauCeti.GridDiagram.unblockedHomologyRelabelColumnsFinRotateEquiv`.
 -/
 
 public section
@@ -90,8 +96,8 @@ variable (R : Type*) [CommRing R] [CharP R 2] (i : Fin n)
 
 /-! ### Cyclic permutation of the rows -/
 
-/-- **Invariance of `G-hat` under cyclic permutation of the rows.** Relabeling the grid states
-along `finRotate n` induces an isomorphism of modules over the surviving polynomial variables,
+/-- *Invariance of $`\widehat{G}` under cyclic permutation of the rows.* Relabeling the grid states
+along {lean}`finRotate n` induces an isomorphism of modules over the surviving polynomial variables,
 keeping the blocked column. -/
 def simplyBlockedHomologyRelabelRowsFinRotateEquiv :
     hG.simplyBlockedHomology R i ≃ₗ[MvPolynomial {c : Fin n // c ≠ i} R]
@@ -124,10 +130,10 @@ theorem simplyBlockedHomologyRelabelRowsFinRotateEquiv_mem_bigradedHatHomologyPi
 
 /-! ### Cyclic permutation of the columns -/
 
-/-- **Invariance of `G-hat` under cyclic permutation of the columns.** Relabeling the grid states
-along `finRotate n` and renaming the surviving variables along the same permutation induces an
-equivalence onto the simply blocked homology blocking column `finRotate n i`, semilinear along the
-renaming. -/
+/-- *Invariance of $`\widehat{G}` under cyclic permutation of the columns.* Relabeling the grid
+states along {lean}`finRotate n` and renaming the surviving variables along the same permutation
+induces an equivalence onto the simply blocked homology blocking column {lean}`finRotate n i`,
+semilinear along the renaming. -/
 def simplyBlockedHomologyRelabelColumnsFinRotateEquiv :
     hG.simplyBlockedHomology R i ≃ₛₗ[((simplyBlockedRenameEquiv R (finRotate n) i).toRingEquiv :
       MvPolynomial {c : Fin n // c ≠ i} R →+*
@@ -170,7 +176,8 @@ section Field
 
 variable (K : Type*) [Field K] [CharP K 2] (i : Fin n)
 
-/-- The bigraded Poincaré series of `G-hat` is invariant under cyclic permutation of the rows. -/
+/-- The bigraded Poincaré series of $`\widehat{G}` is invariant under cyclic permutation of the
+rows. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_relabelRows_finRotate :
     (hGᵣ).bigradedSimplyBlockedHomologyPoincareSeries K i =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i :=
@@ -178,16 +185,16 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_relabelRows_finRotate :
     (G.simplyBlockedDifferential_relabelRows_finRotate_apply K i) (fun _ => rfl)
     (relabelRowsEquiv_mem_bigradedChainHatPiece hG)
 
-/-- The Alexander-graded Euler characteristic of `G-hat` is invariant under cyclic permutation of
-the rows. -/
+/-- The Alexander-graded Euler characteristic of $`\widehat{G}` is invariant under cyclic
+permutation of the rows. -/
 theorem gradedSimplyBlockedHomologyEulerChar_relabelRows_finRotate :
     (hGᵣ).gradedSimplyBlockedHomologyEulerChar K i =
       hG.gradedSimplyBlockedHomologyEulerChar K i := by
   rw [gradedSimplyBlockedHomologyEulerChar_eq_euler, gradedSimplyBlockedHomologyEulerChar_eq_euler,
     hG.bigradedSimplyBlockedHomologyPoincareSeries_relabelRows_finRotate K i]
 
-/-- The bigraded Poincaré series of `G-hat` is invariant under cyclic permutation of the columns,
-moving the blocked marking to column `finRotate n i`. -/
+/-- The bigraded Poincaré series of $`\widehat{G}` is invariant under cyclic permutation of the
+columns, moving the blocked marking to column {lean}`finRotate n i`. -/
 theorem bigradedSimplyBlockedHomologyPoincareSeries_relabelColumns_finRotate :
     (hGc).bigradedSimplyBlockedHomologyPoincareSeries K (finRotate n i) =
       hG.bigradedSimplyBlockedHomologyPoincareSeries K i :=
@@ -196,8 +203,8 @@ theorem bigradedSimplyBlockedHomologyPoincareSeries_relabelColumns_finRotate :
     (simplyBlockedRenameEquiv K (finRotate n) i).commutes
     (simplyBlockedRelabelColumnsEquiv_mem_bigradedChainHatPiece hG)
 
-/-- The Alexander-graded Euler characteristic of `G-hat` is invariant under cyclic permutation of
-the columns. -/
+/-- The Alexander-graded Euler characteristic of $`\widehat{G}` is invariant under cyclic
+permutation of the columns. -/
 theorem gradedSimplyBlockedHomologyEulerChar_relabelColumns_finRotate :
     (hGc).gradedSimplyBlockedHomologyEulerChar K (finRotate n i) =
       hG.gradedSimplyBlockedHomologyEulerChar K i := by

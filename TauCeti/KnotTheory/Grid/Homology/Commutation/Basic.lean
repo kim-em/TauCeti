@@ -11,33 +11,40 @@ public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Basic
 public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Collapsed
 public import TauCeti.KnotTheory.Grid.Homology.Alexander
 public import TauCeti.KnotTheory.Grid.Homology.KnotAlexander
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pentagon map on unblocked grid homology
 
-The pentagon-counting map of a column turn (`GridDiagram.ColumnTurn`) intertwines the unblocked
-differentials. It therefore induces a specified map on `GH⁻`, sending the class of a cycle
-to the class of its pentagon image. The map is semilinear along the transposition of the
-two coefficient variables. Over any commutative ring of characteristic two, for diagrams with an
-odd number of link components it raises the Maslov--Alexander bigrading by the bidegree
-`GridDiagram.commutationBidegree` of the turn, which vanishes for a column commutation. For knot
-grids it is linear over `R[U]` and homogeneous for the Alexander grading
-(`GridDiagram.IsKnot.isHomogeneous_unblockedHomologyCommutationLinearMap`). For a diagram with
-any number of components it raises the (`O`-Maslov, collapsed Alexander) bigrading by the same
-bidegree (`GridDiagram.unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add`), so for a
-column commutation it preserves the collapsed bigrading of `GH⁻` of a link.
+The pentagon-counting map of a column turn
+({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`) intertwines the unblocked
+differentials. It therefore induces a specified map on $`GH^-`, sending the class of a cycle to the
+class of its pentagon image. The map is semilinear along the transposition of the two coefficient
+variables. Over any commutative ring of characteristic two, for diagrams with an odd number of link
+components it raises the Maslov--Alexander bigrading by the bidegree
+{name (full := TauCeti.GridDiagram.commutationBidegree)}`GridDiagram.commutationBidegree` of the
+turn, which vanishes for a column commutation. For knot grids it is linear over $`R[U]` and
+homogeneous for the Alexander grading
+({forward (full := TauCeti.GridDiagram.IsKnot.isHomogeneous_unblockedHomologyCommutationLinearMap)}`GridDiagram.IsKnot.isHomogeneous_unblockedHomologyCommutationLinearMap`).
+For a diagram with any number of components it raises the ($`O`-Maslov, collapsed Alexander)
+bigrading by the same bidegree
+({forward (full := TauCeti.GridDiagram.unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add)}`GridDiagram.unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add`),
+so for a column commutation it preserves the collapsed bigrading of $`GH^-` of a link.
 
-The construction uses the concrete cycle quotient through `unblockedHomologyIso` and
-Mathlib's `Submodule.mapQ`. It supplies the homology map itself; invertibility requires
-the hexagon homotopy identities. In one direction this is recorded here: if the commutation map
-`Φ` of a column turn followed by a commutation map `Ψ` back at the same columns is chain homotopic
-to multiplication by a polynomial `p`, then `ΨΦ` acts on `GH⁻` as `p`
-(`GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap`).
+The construction uses the concrete cycle quotient through
+{forward_lean (ns := TauCeti.GridDiagram.IsKnot)}`unblockedHomologyIso` and Mathlib's
+{name}`Submodule.mapQ`. It supplies the homology map itself; invertibility requires the hexagon
+homotopy identities. In one direction this is recorded here: if the commutation map $`\Phi` of a
+column turn followed by a commutation map $`\Psi` back at the same columns is chain homotopic to
+multiplication by a polynomial $`p`, then $`\Psi\Phi` acts on $`GH^-` as $`p`
+({forward (full := TauCeti.GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap)}`GridDiagram.unblockedHomologyClass_commutationMap_withTurnRow_commutationMap`).
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -91,7 +98,7 @@ private theorem commutationCyclesMap_mem_boundariesInKer
   simpa only [LinearMap.comp_apply, hw, coe_commutationCyclesMap] using h.symm
 
 /-- The commutation map of a column turn followed by the commutation map back, turning at the same
-columns in any row `t`, sends cycles of `GC⁻(G)` to cycles of `GC⁻(G)`. -/
+columns in any row {lean}`t`, sends cycles of $`GC^-(G)` to cycles of $`GC^-(G)`. -/
 theorem commutationMap_withTurnRow_commutationMap_mem_ker (t : Fin n) {z : GridChainMinus R n}
     (hz : z ∈ LinearMap.ker (G.unblockedDifferential R)) :
     (G').commutationMap R (C.withTurnRow t) (G.commutationMap R C z) ∈
@@ -141,11 +148,11 @@ theorem unblockedHomologyCommutationMap_unblockedHomologyClass
     LinearMap.homologyπ_apply, Submodule.mapQ_apply]
   exact congrArg Submodule.Quotient.mk (Subtype.ext (G.coe_commutationCyclesMap R C z))
 
-/-- **The return composite on homology.** Let `Φ` be the commutation map of the column turn `C`
-and `Ψ` the commutation map back, turning at the same columns in row `t`. If `ΨΦ` is chain
-homotopic to multiplication by a polynomial `p`, that is `∂H + H∂ = p + ΨΦ` over a ring of
-characteristic two, then `ΨΦ` sends the class in `GH⁻(G)` of every cycle `z` to `p` times that
-class. -/
+/-- *The return composite on homology.* Let $`\Phi` be the commutation map of the column turn
+{name}`C` and $`\Psi` the commutation map back, turning at the same columns in row {lean}`t`. If
+$`\Psi\Phi` is chain homotopic to multiplication by a polynomial {lean}`p`, that is
+$`\partial H + H \partial = p + \Psi\Phi` over a ring of characteristic two, then $`\Psi\Phi` sends
+the class in $`GH^-(G)` of every cycle {lean}`z` to {lean}`p` times that class. -/
 theorem unblockedHomologyClass_commutationMap_withTurnRow_commutationMap (t : Fin n)
     (H : GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n)
     (p : MvPolynomial (Fin n) R)
@@ -162,8 +169,10 @@ theorem unblockedHomologyClass_commutationMap_withTurnRow_commutationMap (t : Fi
   rw [h, Submodule.coe_sub, Submodule.coe_smul, sub_eq_add_neg, ← neg_smul, CharTwo.neg_eq,
     add_comm]
 
-/-- The commutation map of a column turn `C` on `GH⁻` raises the (`O`-Maslov, collapsed Alexander)
-bidegree by `G.commutationBidegree C`, for a diagram with any number of components. -/
+/-- The commutation map of a column turn {name}`C` on $`GH^-` raises the ({name}`O`-Maslov,
+collapsed Alexander) bidegree by {lean}`G.commutationBidegree C`, for a diagram with any number of
+components.
+-/
 theorem unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add {g : ℤ × ℤ}
     {y : G.unblockedHomology R} (hy : y ∈ (G.collapsedBigradedUnblockedHomologyGrading R).piece g) :
     G.unblockedHomologyCommutationMap R C y ∈
@@ -173,8 +182,8 @@ theorem unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add {g : ℤ 
   exact (G').unblockedHomologyClass_mem_collapsedBigradedUnblockedHomologyGrading_piece R
     (G.commutationMap_mem_collapsedBigradedChainMinusPiece_add R C hz)
 
-/-- For a column commutation the commutation map on `GH⁻` preserves the (`O`-Maslov, collapsed
-Alexander) bigrading, for a diagram with any number of components. -/
+/-- For a column commutation the commutation map on $`GH^-` preserves the ({name}`O`-Maslov,
+collapsed Alexander) bigrading, for a diagram with any number of components. -/
 theorem unblockedHomologyCommutationMap_mem_collapsedBigradedPiece (D : ColumnCommutationData G)
     {g : ℤ × ℤ} {y : G.unblockedHomology R}
     (hy : y ∈ (G.collapsedBigradedUnblockedHomologyGrading R).piece g) :
@@ -193,8 +202,8 @@ section Turn
 
 variable (C : GridDiagram.ColumnTurn n)
 
-/-- The commutation map of a column turn `C` on `GH⁻` raises the full Maslov--Alexander bidegree
-by `G.commutationBidegree C`. -/
+/-- The commutation map of a column turn {name}`C` on $`GH^-` raises the full Maslov--Alexander
+bidegree by {lean}`G.val.commutationBidegree C`. -/
 theorem unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece_add
     {g : ℤ × ℤ} {y : G.val.unblockedHomology R}
     (hy : y ∈ G.bigradedUnblockedHomologyPiece R g) :
@@ -206,8 +215,8 @@ theorem unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece_add
   rw [hcount, add_right_comm]
   exact G.val.unblockedHomologyCommutationMap_mem_collapsedBigradedPiece_add R C hy
 
-/-- The commutation map of a column turn `C` on `GH⁻` raises the Alexander grading by the
-Alexander component of `G.commutationBidegree C`. -/
+/-- The commutation map of a column turn {name}`C` on $`GH^-` raises the Alexander grading by the
+Alexander component of {lean}`G.val.commutationBidegree C`. -/
 theorem unblockedHomologyCommutationMap_mem_alexanderUnblockedHomologyGrading_piece_add
     {a : ℤ} {y : G.val.unblockedHomology R}
     (hy : y ∈ (G.alexanderUnblockedHomologyGrading R).piece a) :
@@ -230,7 +239,7 @@ end Turn
 
 variable (C : GridDiagram.ColumnCommutationData G.val)
 
-/-- The commutation map on `GH⁻` preserves the full Maslov--Alexander bigrading. -/
+/-- The commutation map on $`GH^-` preserves the full Maslov--Alexander bigrading. -/
 theorem unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece
     {g : ℤ × ℤ} {y : G.val.unblockedHomology R}
     (hy : y ∈ G.bigradedUnblockedHomologyPiece R g) :
@@ -238,7 +247,7 @@ theorem unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece
       (G.swapColumns C).bigradedUnblockedHomologyPiece R g := by
   simpa using G.unblockedHomologyCommutationMap_mem_bigradedUnblockedHomologyPiece_add R C hy
 
-/-- The commutation map on `GH⁻` preserves the Alexander grading. -/
+/-- The commutation map on $`GH^-` preserves the Alexander grading. -/
 theorem unblockedHomologyCommutationMap_mem_alexanderUnblockedHomologyGrading_piece
     {a : ℤ} {y : G.val.unblockedHomology R}
     (hy : y ∈ (G.alexanderUnblockedHomologyGrading R).piece a) :
@@ -254,8 +263,8 @@ namespace GridDiagram.IsKnot
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot) (R : Type*) [CommRing R] [CharP R 2]
   (C : ColumnTurn n)
 
-/-- For a knot grid, the specified commutation map of a column turn is linear over `R[U]`, since
-renaming the grid variables commutes with their common specialization to `U`. -/
+/-- For a knot grid, the specified commutation map of a column turn is linear over $`R[U]`, since
+renaming the grid variables commutes with their common specialization to $`U`. -/
 noncomputable def unblockedHomologyCommutationLinearMap :
     letI := hG.unblockedHomologyModule R
     letI := (hG.swapColumns C.column (finRotate n C.column)).unblockedHomologyModule R
@@ -264,7 +273,7 @@ noncomputable def unblockedHomologyCommutationLinearMap :
   hG.unblockedHomologyLinearMapOfSemilinear R (hG.swapColumns C.column (finRotate n C.column))
     (fun p => by simp [aeval_rename, Function.comp_def]) (G.unblockedHomologyCommutationMap R C)
 
-/-- The `R[U]`-linear map acts by the specified semilinear commutation map. -/
+/-- The $`R[U]`-linear map acts by the specified semilinear commutation map. -/
 @[simp]
 theorem unblockedHomologyCommutationLinearMap_apply (y : G.unblockedHomology R) :
     hG.unblockedHomologyCommutationLinearMap R C y =
@@ -272,8 +281,8 @@ theorem unblockedHomologyCommutationLinearMap_apply (y : G.unblockedHomology R) 
   rw [unblockedHomologyCommutationLinearMap, coe_unblockedHomologyLinearMapOfSemilinear]
 
 open OddComponentGridDiagram in
-/-- For a knot grid, the `R[U]`-linear commutation map of a column turn `C` is homogeneous for the
-Alexander gradings, of degree the Alexander component of `G.commutationBidegree C`. -/
+/-- For a knot grid, the $`R[U]`-linear commutation map of a column turn {name}`C` is homogeneous
+for the Alexander gradings, of degree the Alexander component of {lean}`G.commutationBidegree C`. -/
 theorem isHomogeneous_unblockedHomologyCommutationLinearMap :
     letI := hG.unblockedHomologyModule R
     letI := (hG.swapColumns C.column (finRotate n C.column)).unblockedHomologyModule R

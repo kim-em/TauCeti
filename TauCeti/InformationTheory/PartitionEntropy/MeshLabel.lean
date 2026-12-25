@@ -9,17 +9,21 @@ public import TauCeti.InformationTheory.PartitionEntropy.Code
 public import TauCeti.MeasureTheory.MeasurableSpace.Sigma
 import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Algebra.Order.Floor.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite labels at each mesh depth
 
-The type `MeshLabel` records the depth and one cell index per coordinate.
-The map `meshLabel` computes the indices from the shifted coordinates.
-The lemma `meshLabel_eq_iff` characterizes equality by depth and cell indices.
+The type {forward (full := TauCeti.MeshLabel)}`MeshLabel` records the depth and one cell index per
+coordinate. The map {forward (full := TauCeti.meshLabel)}`meshLabel` computes the indices from the
+shifted coordinates. The lemma {forward (full := TauCeti.meshLabel_eq_iff)}`meshLabel_eq_iff`
+characterizes equality by depth and cell indices.
 
-The label is measurable if the coordinates and the depth are measurable.
-For finitely many coordinates and an integrable depth, the partition has
-finite entropy by `countablePartitionEntropy_meshLabel_ne_top`.
+The label is measurable if the coordinates and the depth are measurable. For finitely many
+coordinates and an integrable depth, the partition has finite entropy by
+{forward (full := TauCeti.countablePartitionEntropy_meshLabel_ne_top)}`countablePartitionEntropy_meshLabel_ne_top`.
 
 See Margulis and Tomanov, *Invariant measures for actions of unipotent
 groups over local fields on homogeneous spaces* (1994), Lemma 9.2 and
@@ -35,7 +39,8 @@ namespace TauCeti
 
 variable {q : ℕ} (hq : 1 < q)
 
-/-- A mesh label consists of a depth `n` and one cell index in `Fin (q^(n+1))` per coordinate. -/
+/-- A mesh label consists of a depth $`n` and one cell index in {forward_lean}`Fin (q^(n+1))` per
+coordinate. -/
 abbrev MeshLabel (q : ℕ) (ι : Type*) := Σ n : ℕ, ι → Fin (q ^ (n + 1))
 
 variable {X ι : Type*} {f : ι → X → ℝ} {t : ι → ℝ}

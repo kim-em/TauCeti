@@ -7,21 +7,24 @@ module
 
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.Schur
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A faithful root realization of the equivariant circle algebra
 
-The two Chern families of the circle algebra can be split into two disjoint alphabets
-of independent roots. The map `rootMap` sends each Chern class to the corresponding
-elementary symmetric polynomial and is injective over every commutative base ring.
-The equivariant parameters become the elementary symmetric polynomials of the combined
-alphabet. In particular their action on the circle algebra is faithful.
+The two Chern families of the circle algebra can be split into two disjoint alphabets of independent
+roots. The map {forward (full := TauCeti.CircleAlgebra.rootMap)}`rootMap` sends each Chern class to
+the corresponding elementary symmetric polynomial and is injective over every commutative base ring.
+The equivariant parameters become the elementary symmetric polynomials of the combined alphabet. In
+particular their action on the circle algebra is faithful.
 
 The specified circle Schur classes become ordinary Schur polynomials in the first
 alphabet. Thus equalities in the Chern presentation can be tested in a polynomial ring
 of independent roots, without specializing roots to equal scalar values or passing to
 a field. This is the splitting-principle model for the integral equivariant
-Grassmannian presentation used by H. Wu, *Equivariant colored sl(N)-homology for links*,
+Grassmannian presentation used by H. Wu, _Equivariant colored sl(N)-homology for links_,
 arXiv:1002.2662v2, §2.3. The injection reuses the fundamental theorem of symmetric
 polynomials separately in each alphabet; no Schur-basis or flatness assertion is assumed.
 -/

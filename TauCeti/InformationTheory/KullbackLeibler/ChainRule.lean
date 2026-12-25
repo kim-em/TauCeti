@@ -14,71 +14,86 @@ import Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous
 import Mathlib.Probability.Kernel.Composition.RadonNikodym
 import TauCeti.InformationTheory.KullbackLeibler.Basic
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional chain rule for relative entropy
 
-Mathlib's chain rule `InformationTheory.klDiv_compProd_eq_add` writes the relative entropy of two
-composition-products as
-`klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η)`,
+Mathlib's chain rule {name}`InformationTheory.klDiv_compProd_eq_add` writes the relative entropy of
+two composition-products as
+$`\operatorname{klDiv}(\mu \otimes_m \kappa, \nu \otimes_m \eta) = \operatorname{klDiv}(\mu, \nu) + \operatorname{klDiv}(\mu \otimes_m \kappa, \mu \otimes_m \eta)`,
 leaving the conditional term as the relative entropy of two measures on the product. This file
 identifies that term with the average of the relative entropies of the kernels,
-`klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η) = ∫⁻ a, klDiv (κ a) (η a) ∂μ`, which gives the conditional chain rule
-`klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ a, klDiv (κ a) (η a) ∂μ`.
+$`\operatorname{klDiv}(\mu \otimes_m \kappa, \mu \otimes_m \eta) = \int^{-} \operatorname{klDiv}(\kappa(a), \eta(a)) \, \partial\mu(a)`,
+which gives the conditional chain rule
+$`\operatorname{klDiv}(\mu \otimes_m \kappa, \nu \otimes_m \eta) = \operatorname{klDiv}(\mu, \nu) + \int^{-} \operatorname{klDiv}(\kappa(a), \eta(a)) \, \partial\mu(a)`.
 
-The obstruction is measurability of `a ↦ klDiv (κ a) (η a)`. When the target `β` is countably
-generated (or the source `α` is countable), Mathlib's kernel Radon–Nikodym derivative
-`ProbabilityTheory.Kernel.rnDeriv κ η` is jointly measurable and is a version of each
-`∂(κ a)/∂(η a)`, and the set of `a` with `κ a ≪ η a` is measurable. Writing `klDiv` as the
-integral of `klFun` of that derivative gives the measurability. The identification of the
-conditional term holds for finite kernels, since the mass corrections built into `klDiv` are
-carried along by `klFun`; the chain rule itself inherits the Markov-kernel hypothesis of
-Mathlib's `InformationTheory.klDiv_compProd_eq_add`.
+The obstruction is measurability of $`a \mapsto \operatorname{klDiv}(\kappa(a), \eta(a))`. When the
+target $`\beta` is countably generated (or the source $`\alpha` is countable), Mathlib's kernel
+Radon–Nikodym derivative {name}`ProbabilityTheory.Kernel.rnDeriv` of $`\kappa` with respect to
+$`\eta` is jointly measurable and is a version of each $`\partial(\kappa a)/\partial(\eta a)`,
+and the set of $`a` with $`\kappa a \ll \eta a` is measurable. Writing
+{name}`InformationTheory.klDiv` as the integral of
+{name}`InformationTheory.klFun` of that derivative gives the measurability. The identification of
+the conditional term holds for finite kernels, since the mass corrections built into
+{name}`InformationTheory.klDiv` are carried along by {name}`InformationTheory.klFun`; the chain rule
+itself inherits the Markov-kernel hypothesis of Mathlib's
+{name}`InformationTheory.klDiv_compProd_eq_add`.
 
-Disintegrating a finite measure on `α × Ω` with standard Borel `Ω` along its first marginal gives
-the form used for laws of pairs: the relative entropy of `ρ` against `σ` is that of their first
-marginals plus the averaged relative entropy of their conditional laws, and, when the first term
-is finite, it equals that term exactly when the conditional laws agree almost everywhere. In
-entropic optimal transport this is the step that reduces an entropy minimization over laws of
-paths, or of triples, to one over their endpoint couplings.
+Disintegrating a finite measure on $`\alpha \times \Omega` with standard Borel $`\Omega` along its
+first marginal gives the form used for laws of pairs: the relative entropy of $`\rho` against
+$`\sigma` is that of their first marginals plus the averaged relative entropy of their conditional
+laws, and, when the first term is finite, it equals that term exactly when the conditional laws
+agree almost everywhere. In entropic optimal transport this is the step that reduces an entropy
+minimization over laws of paths, or of triples, to one over their endpoint couplings.
 
-Relative entropy also tensorizes: for finite measures with `μ₂ univ = ν₂ univ`,
-`klDiv (μ₁.prod μ₂) (ν₁.prod ν₂) = μ₂ univ * klDiv μ₁ ν₁ + μ₁ univ * klDiv μ₂ ν₂`.
-For probability second factors the first coefficient is one. These identities need no
-hypothesis on the measurable spaces.
+Relative entropy also tensorizes: for finite measures with
+$`\mu_2(\operatorname{univ}) = \nu_2(\operatorname{univ})`,
+$`\operatorname{klDiv}(\operatorname{prod}(\mu_1, \mu_2), \operatorname{prod}(\nu_1, \nu_2)) = \mu_2(\operatorname{univ}) \cdot \operatorname{klDiv}(\mu_1, \nu_1) + \mu_1(\operatorname{univ}) \cdot \operatorname{klDiv}(\mu_2, \nu_2)`.
+For probability second factors the first coefficient is one. These identities need no hypothesis on
+the measurable spaces.
 
 ## Main statements
 
-* `ProbabilityTheory.Kernel.measurable_klDiv`: `a ↦ klDiv (κ a) (η a)` is measurable for finite
-  kernels into a countably generated space.
-* `TauCeti.klDiv_compProd_right`: `klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η) = ∫⁻ a, klDiv (κ a) (η a) ∂μ`.
-* `TauCeti.klDiv_compProd_comap`: when both kernels read their input through the same map `f`,
-  `klDiv (ρ ⊗ₘ κ.comap f) (ρ ⊗ₘ η.comap f) = klDiv (ρ.map f ⊗ₘ κ) (ρ.map f ⊗ₘ η)`.
-* `TauCeti.klDiv_compProd_eq_add_lintegral`: the conditional chain rule
-  `klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ a, klDiv (κ a) (η a) ∂μ`.
-* `TauCeti.klDiv_compProd_eq_klDiv_iff`: when `klDiv μ ν` is finite, the chain rule loses nothing
-  exactly when `κ a = η a` for `μ`-almost every `a`.
-* `TauCeti.klDiv_comp_le_lintegral`: the relative entropy of a mixture `κ ∘ₘ μ` against a fixed
-  finite measure is at most the average of the relative entropies of its components, by data
-  processing along the second projection.
-* `TauCeti.klDiv_eq_klDiv_fst_add_lintegral_condKernel` and `TauCeti.klDiv_eq_klDiv_fst_iff`: the
-  same two statements for finite measures on `α × Ω`, through their conditional kernels.
-* `TauCeti.klDiv_compProd_prodMkLeft_eq_add`: if `rev` is the conditional law of `g` given `b`
-  under `ρ ⊗ₘ post`, where `ρ` is the law of `(a, b)`, then for every Markov kernel `κ`,
-  `klDiv (ρ ⊗ₘ post) (ρ ⊗ₘ Kernel.prodMkLeft _ κ)` is `klDiv (ρ.snd ⊗ₘ rev) (ρ.snd ⊗ₘ κ)` plus
-  the same divergence with `κ = rev`, which does not depend on `κ`.
-* `TauCeti.klDiv_prod_prod_eq_add` and `TauCeti.klDiv_prod_prod`: tensorization of relative
-  entropy over products.
+* {forward}`ProbabilityTheory.Kernel.measurable_klDiv`:
+  $`a \mapsto \operatorname{klDiv}(\kappa(a), \eta(a))` is measurable for finite kernels into a
+  countably generated space.
+* {forward}`TauCeti.klDiv_compProd_right`:
+  $`\operatorname{klDiv}(\mu \otimes_m \kappa, \mu \otimes_m \eta) = \int^{-} \operatorname{klDiv}(\kappa(a), \eta(a)) \, \partial\mu(a)`.
+* {forward}`TauCeti.klDiv_compProd_comap`: when both kernels read their input through the same map
+  $`f`,
+  $`\operatorname{klDiv}(\rho \otimes_m \operatorname{comap}(\kappa, f), \rho \otimes_m \operatorname{comap}(\eta, f)) = \operatorname{klDiv}(\operatorname{map}(f, \rho) \otimes_m \kappa, \operatorname{map}(f, \rho) \otimes_m \eta)`.
+* {forward}`TauCeti.klDiv_compProd_eq_add_lintegral`: the conditional chain rule
+  $`\operatorname{klDiv}(\mu \otimes_m \kappa, \nu \otimes_m \eta) = \operatorname{klDiv}(\mu, \nu) + \int^{-} \operatorname{klDiv}(\kappa(a), \eta(a)) \, \partial\mu(a)`.
+* {forward}`TauCeti.klDiv_compProd_eq_klDiv_iff`: when $`\operatorname{klDiv}(\mu, \nu)` is finite,
+  the chain rule loses nothing exactly when $`\kappa a = \eta a` for $`\mu`-almost every $`a`.
+* {forward}`TauCeti.klDiv_comp_le_lintegral`: the relative entropy of a mixture
+  $`\kappa \circ_m \mu` against a fixed finite measure is at most the average of the relative
+  entropies of its components, by data processing along the second projection.
+* {forward}`TauCeti.klDiv_eq_klDiv_fst_add_lintegral_condKernel` and
+  {forward}`TauCeti.klDiv_eq_klDiv_fst_iff`: the same two statements for finite measures on
+  $`\alpha \times \Omega`, through their conditional kernels.
+* {forward}`TauCeti.klDiv_compProd_prodMkLeft_eq_add`: if $`\operatorname{rev}` is the conditional
+  law of $`g` given $`b` under $`\rho \otimes_m \operatorname{post}`, where $`\rho` is the law of
+  $`(a, b)`, then for every Markov kernel $`\kappa`,
+  $`\operatorname{klDiv}(\rho \otimes_m \operatorname{post}, \rho \otimes_m \operatorname{prodMkLeft}(\kappa))`
+  is
+  $`\operatorname{klDiv}(\operatorname{snd}(\rho) \otimes_m \operatorname{rev}, \operatorname{snd}(\rho) \otimes_m \kappa)`
+  plus the same divergence with $`\kappa = \operatorname{rev}`, which does not depend on $`\kappa`.
+* {forward}`TauCeti.klDiv_prod_prod_eq_add` and {forward}`TauCeti.klDiv_prod_prod`: tensorization of
+  relative entropy over products.
 
 ## Implementation notes
 
-The computation of `klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η)` follows Mathlib's proof of
-`InformationTheory.klDiv_compProd_left`, with `ProbabilityTheory.rnDeriv_measure_compProd_right`
-in place of its left-hand analogue.
+The computation of $`\operatorname{klDiv}(\mu \otimes_m \kappa, \mu \otimes_m \eta)` follows
+Mathlib's proof of {name}`InformationTheory.klDiv_compProd_left`, with
+{name}`ProbabilityTheory.rnDeriv_measure_compProd_right` in place of its left-hand analogue.
 
 ## References
 
-* T. M. Cover and J. A. Thomas, *Elements of Information Theory*, 2nd ed., Wiley, 2006,
+* T. M. Cover and J. A. Thomas, _Elements of Information Theory_, 2nd ed., Wiley, 2006,
   Theorem 2.5.3, for the chain rule for relative entropy.
 * C. Léonard, *A survey of the Schrödinger problem and some of its connections with optimal
   transport*, Discrete Contin. Dyn. Syst. 34 (2014), for the disintegration of relative entropy
@@ -95,8 +110,8 @@ namespace ProbabilityTheory.Kernel
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {κ η : Kernel α β}
   [MeasurableSpace.CountableOrCountablyGenerated α β] [IsFiniteKernel κ] [IsFiniteKernel η]
 
-/-- Where `κ a ≪ η a`, the relative entropy of `κ a` against `η a` is the integral of `klFun` of
-the jointly measurable kernel Radon–Nikodym derivative `κ.rnDeriv η`. -/
+/-- Where {lean}`κ a ≪ η a`, the relative entropy of {lean}`κ a` against {lean}`η a` is the integral
+of {name}`klFun` of the jointly measurable kernel Radon–Nikodym derivative {lean}`κ.rnDeriv η`. -/
 theorem klDiv_eq_lintegral_klFun_of_ac {a : α} (h : κ a ≪ η a) :
     klDiv (κ a) (η a) = ∫⁻ b, ENNReal.ofReal (klFun (κ.rnDeriv η a b).toReal) ∂η a := by
   rw [InformationTheory.klDiv_eq_lintegral_klFun_of_ac h]
@@ -105,8 +120,8 @@ theorem klDiv_eq_lintegral_klFun_of_ac {a : α} (h : κ a ≪ η a) :
   rw [hb]
 
 variable (κ η) in
-/-- The relative entropy `a ↦ klDiv (κ a) (η a)` of two finite kernels is measurable when the
-target is countably generated or the source is countable. -/
+/-- The relative entropy $`a \mapsto \operatorname{klDiv}(\kappa(a), \eta(a))` of two finite kernels
+is measurable when the target is countably generated or the source is countable. -/
 @[fun_prop]
 theorem measurable_klDiv : Measurable fun a ↦ klDiv (κ a) (η a) := by
   classical
@@ -157,7 +172,7 @@ theorem klDiv_compProd_right [IsFiniteMeasure μ] [IsFiniteKernel κ] [IsFiniteK
       fun h0 ↦ h (ae_iff.2 (measure_mono_null (fun a ha ↦ klDiv_of_not_ac ha) h0))
 
 /-- The relative entropy of two composition-products whose kernels read their input through the
-same measurable map `f` is computed on the image of the base measure under `f`. -/
+same measurable map {lean}`f` is computed on the image of the base measure under {lean}`f`. -/
 theorem klDiv_compProd_comap {γ : Type*} {mγ : MeasurableSpace γ}
     [MeasurableSpace.CountableOrCountablyGenerated γ β] {ρ : Measure γ} [IsFiniteMeasure ρ]
     [IsFiniteKernel κ] [IsFiniteKernel η] {f : γ → α} (hf : Measurable f) :
@@ -166,16 +181,16 @@ theorem klDiv_compProd_comap {γ : Type*} {mγ : MeasurableSpace γ}
     lintegral_map (Kernel.measurable_klDiv κ η) hf]
   simp only [Kernel.comap_apply]
 
-/-- **Chain rule** for relative entropy, with the conditional term written as the average of the
+/-- *Chain rule* for relative entropy, with the conditional term written as the average of the
 relative entropies of the two kernels:
-`klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ a, klDiv (κ a) (η a) ∂μ`. -/
+{lean}`klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ a, klDiv (κ a) (η a) ∂μ`. -/
 theorem klDiv_compProd_eq_add_lintegral [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsMarkovKernel κ]
     [IsMarkovKernel η] :
     klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ a, klDiv (κ a) (η a) ∂μ := by
   rw [klDiv_compProd_eq_add, klDiv_compProd_right]
 
-/-- When `klDiv μ ν` is finite, the relative entropy of `μ ⊗ₘ κ` against `ν ⊗ₘ η` reduces to
-`klDiv μ ν` exactly when the kernels agree `μ`-almost everywhere. -/
+/-- When {lean}`klDiv μ ν` is finite, the relative entropy of {lean}`μ ⊗ₘ κ` against {lean}`ν ⊗ₘ η`
+reduces to {lean}`klDiv μ ν` exactly when the kernels agree {lean}`μ`-almost everywhere. -/
 theorem klDiv_compProd_eq_klDiv_iff [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsMarkovKernel κ]
     [IsMarkovKernel η] (h : klDiv μ ν ≠ ∞) :
     klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν ↔ ∀ᵐ a ∂μ, κ a = η a := by
@@ -184,9 +199,9 @@ theorem klDiv_compProd_eq_klDiv_iff [IsFiniteMeasure μ] [IsFiniteMeasure ν] [I
   rw [ENNReal.add_right_inj h, lintegral_eq_zero_iff (Kernel.measurable_klDiv κ η)]
   simp only [Filter.EventuallyEq, Pi.zero_apply, klDiv_eq_zero_iff]
 
-/-- **Convexity of relative entropy along a mixture.** The relative entropy of the mixture
-`κ ∘ₘ μ` against a fixed finite measure `ν` is at most the average of the relative entropies of
-its components `κ a`. -/
+/-- *Convexity of relative entropy along a mixture.* The relative entropy of the mixture
+{lean}`κ ∘ₘ μ` against a fixed finite measure {lean}`ν` is at most the average of the relative
+entropies of its components $`\kappa a`. -/
 theorem klDiv_comp_le_lintegral [IsProbabilityMeasure μ] [IsFiniteKernel κ] (ν : Measure β)
     [IsFiniteMeasure ν] : klDiv (κ ∘ₘ μ) ν ≤ ∫⁻ a, klDiv (κ a) ν ∂μ := by
   have hν : (μ ⊗ₘ Kernel.const α ν).snd = ν := by simp
@@ -200,16 +215,16 @@ section CondKernel
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω] [Nonempty Ω]
   {ρ σ : Measure (α × Ω)} [IsFiniteMeasure ρ] [IsFiniteMeasure σ]
 
-/-- **Disintegration of relative entropy**: for finite measures on `α × Ω` with `Ω` standard
-Borel, the relative entropy is that of the first marginals plus the averaged relative entropy of
-the conditional laws. -/
+/-- *Disintegration of relative entropy*: for finite measures on $`\alpha \times \Omega` with
+{lean}`Ω` standard Borel, the relative entropy is that of the first marginals plus the averaged
+relative entropy of the conditional laws. -/
 theorem klDiv_eq_klDiv_fst_add_lintegral_condKernel :
     klDiv ρ σ = klDiv ρ.fst σ.fst + ∫⁻ a, klDiv (ρ.condKernel a) (σ.condKernel a) ∂ρ.fst := by
   conv_lhs => rw [← ρ.disintegrate ρ.condKernel, ← σ.disintegrate σ.condKernel]
   exact klDiv_compProd_eq_add_lintegral
 
-/-- When the first marginals have finite relative entropy, the relative entropy of finite
-measures on `α × Ω` equals that of their first marginals exactly when their conditional laws
+/-- When the first marginals have finite relative entropy, the relative entropy of finite measures
+on $`\alpha \times \Omega` equals that of their first marginals exactly when their conditional laws
 agree almost everywhere. -/
 theorem klDiv_eq_klDiv_fst_iff (h : klDiv ρ.fst σ.fst ≠ ∞) :
     klDiv ρ σ = klDiv ρ.fst σ.fst ↔ ∀ᵐ a ∂ρ.fst, ρ.condKernel a = σ.condKernel a := by
@@ -218,13 +233,13 @@ theorem klDiv_eq_klDiv_fst_iff (h : klDiv ρ.fst σ.fst ≠ ∞) :
 
 variable {γ : Type*} {mγ : MeasurableSpace γ}
 
-/-- **The posterior-conditioned chain rule.** Let `ρ` be the law of a pair `(a, b)`, let `post`
-be a kernel drawing `g` given `(a, b)`, and let `rev` be the conditional law of `g` given `b`
-alone under `ρ ⊗ₘ post`. Then, for every Markov kernel `κ` from `b` to `g`, the relative
-entropy of `ρ ⊗ₘ post` against the law in which `g` is drawn from `κ b` exceeds the relative
-entropy of the reverse step, `klDiv (ρ.snd ⊗ₘ rev) (ρ.snd ⊗ₘ κ)`, by a term that does not
-depend on `κ`: the conditional mutual information of `a` and `g` given `b`, which is the case
-`κ = rev`. -/
+/-- *The posterior-conditioned chain rule.* Let {lean}`ρ` be the law of a pair $`(a, b)`, let
+{lean}`post` be a kernel drawing $`g` given $`(a, b)`, and let {lean}`rev` be the conditional law of
+$`g` given $`b` alone under {lean}`ρ ⊗ₘ post`. Then, for every Markov kernel {lean}`κ` from $`b` to
+$`g`, the relative entropy of {lean}`ρ ⊗ₘ post` against the law in which $`g` is drawn from
+$`\kappa b` exceeds the relative entropy of the reverse step,
+{lean}`klDiv (ρ.snd ⊗ₘ rev) (ρ.snd ⊗ₘ κ)`, by a term that does not depend on {lean}`κ`: the
+conditional mutual information of $`a` and $`g` given $`b`, which is the case {lean}`κ = rev`. -/
 theorem klDiv_compProd_prodMkLeft_eq_add (ρ : Measure (Ω × α)) [IsFiniteMeasure ρ]
     (post : Kernel (Ω × α) γ) [IsFiniteKernel post] (rev κ : Kernel α γ) [IsMarkovKernel rev]
     [IsMarkovKernel κ] (hrev : (ρ ⊗ₘ post).map (fun p ↦ (p.1.2, p.2)) = ρ.snd ⊗ₘ rev) :
@@ -292,7 +307,7 @@ theorem _root_.MeasureTheory.Measure.klDiv_prod_right (ρ : Measure α) [IsFinit
   · simpa [Measure.prod_swap] using klDiv_map_le (μ'.prod ρ) (ν'.prod ρ) measurable_swap
   · simpa [Measure.prod_swap] using klDiv_map_le (ρ.prod μ') (ρ.prod ν') measurable_swap
 
-/-- **Tensorization** of relative entropy for finite measures whose second factors have the
+/-- *Tensorization* of relative entropy for finite measures whose second factors have the
 same mass. The common mass scales the relative entropy of the first factors. -/
 theorem klDiv_prod_prod_eq_add [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFiniteMeasure μ']
     [IsFiniteMeasure ν'] (hmass : μ' univ = ν' univ) :
@@ -319,9 +334,9 @@ theorem klDiv_prod_prod_eq_add [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFini
     klDiv_smul_same, hchain, klDiv_smul_same]
   simp [mul_add, mul_left_comm]
 
-/-- **Tensorization** with probability first law and probability second factors; the first
+/-- *Tensorization* with probability first law and probability second factors; the first
 reference measure may be any finite measure:
-`klDiv (μ.prod μ') (ν.prod ν') = klDiv μ ν + klDiv μ' ν'`. -/
+{lean}`klDiv (μ.prod μ') (ν.prod ν') = klDiv μ ν + klDiv μ' ν'`. -/
 theorem klDiv_prod_prod [IsProbabilityMeasure μ] [IsFiniteMeasure ν] [IsProbabilityMeasure μ']
     [IsProbabilityMeasure ν'] : klDiv (μ.prod μ') (ν.prod ν') = klDiv μ ν + klDiv μ' ν' := by
   rw [klDiv_prod_prod_eq_add (by simp), measure_univ, measure_univ, one_mul, one_mul]

@@ -7,59 +7,65 @@ module
 
 import Mathlib.GroupTheory.Perm.Support.Basic
 public import TauCeti.KnotTheory.Grid.Differential.Square.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Side-column overlap in two-step rectangle decompositions
 
-A term in the square of the grid differential is a pair of composable rectangles. The
-juxtaposition proof of `∂² = 0` splits according to how the two pairs of vertical sides meet.
-This file makes that split exact: the pairs are disjoint, have one common column, or coincide.
-The last case occurs exactly when the two rectangle moves return to the source state.
+A term in the square of the grid differential is a pair of composable rectangles. The juxtaposition
+proof of $`\partial^2 = 0` splits according to how the two pairs of vertical sides meet. This file
+makes that split exact: the pairs are disjoint, have one common column, or coincide. The last case
+occurs exactly when the two rectangle moves return to the source state.
 
-The finite set `GridRectangleDecomposition.commonSideColumns` is the intersection of the two
-two-element side sets. Its cardinality is therefore at most two. Cardinality zero is the predicate
-`HasDisjointSides`; cardinality one is named `HasOneCommonSide`; and cardinality two is equivalent
-to equality of the source and target states. Consequently a nondiagonal coefficient of the
-differential square has precisely the two geometric cases of the rectangle pairing: disjoint
-rectangles or rectangles sharing exactly one side column.
+The finite set
+{forward (full := TauCeti.GridRectangleDecomposition.commonSideColumns)}`GridRectangleDecomposition.commonSideColumns`
+is the intersection of the two two-element side sets. Its cardinality is therefore at most two.
+Cardinality zero is the predicate
+{forward_lean (ns := TauCeti.GridRectangleDecomposition)}`HasDisjointSides`; cardinality one is
+named {forward (full := TauCeti.GridRectangleDecomposition.HasOneCommonSide)}`HasOneCommonSide`; and
+cardinality two is equivalent to equality of the source and target states. Consequently a
+nondiagonal coefficient of the differential square has precisely the two geometric cases of the
+rectangle pairing: disjoint rectangles or rectangles sharing exactly one side column.
 
 ## Main definitions
 
-* `TauCeti.GridRectangleDecomposition.commonSideColumns`: the side columns used by both
+* {forward}`TauCeti.GridRectangleDecomposition.commonSideColumns`: the side columns used by both
   rectangles in a decomposition.
-* `TauCeti.GridRectangleDecomposition.HasOneCommonSide`: the two rectangles share exactly one
-  side column.
-* `TauCeti.GridRectangleDecomposition.HasSameSideOverlap` and
-  `TauCeti.GridRectangleDecomposition.HasMixedSideOverlap`: the common column has the same or
-  opposite orientation in the two rectangles.
+* {forward}`TauCeti.GridRectangleDecomposition.HasOneCommonSide`: the two rectangles share exactly
+  one side column.
+* {forward}`TauCeti.GridRectangleDecomposition.HasSameSideOverlap` and
+  {forward}`TauCeti.GridRectangleDecomposition.HasMixedSideOverlap`: the common column has the same
+  or opposite orientation in the two rectangles.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.card_commonSideColumns_le_two`: at most two side columns
-  are common.
-* `TauCeti.GridRectangleDecomposition.card_commonSideColumns_eq_two_iff`: both side columns are
-  common exactly for a diagonal two-step path.
-* `TauCeti.GridRectangleDecomposition.hasOneCommonSide_iff_sameSideOverlap_or_mixedSideOverlap`:
+* {forward}`TauCeti.GridRectangleDecomposition.card_commonSideColumns_le_two`: at most two side
+  columns are common.
+* {forward}`TauCeti.GridRectangleDecomposition.card_commonSideColumns_eq_two_iff`: both side columns
+  are common exactly for a diagonal two-step path.
+* {forward}`TauCeti.GridRectangleDecomposition.hasOneCommonSide_iff_sameSideOverlap_or_mixedSideOverlap`:
   the same-side and mixed-side orientations exhaust the one-common-side case.
-* `TauCeti.GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sameSide_add_mixedSide`:
+* {forward}`TauCeti.GridRectangleDecomposition.sum_filter_not_hasDisjointSides_eq_sameSide_add_mixedSide`:
   off the diagonal, any weighted family splits into its two overlap orientations.
-* `TauCeti.GridRectangleDecomposition.hasDisjointSides_or_hasOneCommonSide_or_eq`: every
+* {forward}`TauCeti.GridRectangleDecomposition.hasDisjointSides_or_hasOneCommonSide_or_eq`: every
   decomposition belongs to one of the three cases.
-* `TauCeti.GridRectangleDecomposition.hasDisjointSides_of_disjoint`: a decomposition whose target
-  applies two disjoint column transpositions has disjoint side pairs.
-* `TauCeti.GridRectangleDecomposition.target_ne_source_iff`: a decomposition is nondiagonal
+* {forward}`TauCeti.GridRectangleDecomposition.hasDisjointSides_of_disjoint`: a decomposition whose
+  target applies two disjoint column transpositions has disjoint side pairs.
+* {forward}`TauCeti.GridRectangleDecomposition.target_ne_source_iff`: a decomposition is nondiagonal
   exactly when its sides are disjoint or have exactly one column in common.
-* `TauCeti.GridRectangleDecomposition.sideColumns_ne_of_hasOneCommonSide`: sharing exactly one
-  side column means the two side pairs differ.
-* `TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_mem_commonSideColumns`: a nondiagonal
-  decomposition with a common side column has exactly one.
-* `TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_right_eq_left_of_ne` and
-  `TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_left_eq_right_of_ne`: off the diagonal,
-  two rectangles sharing a grid line with opposite orientations share no other side.
-* `TauCeti.GridRectangleDecomposition.target_apply_ne_iff_mem_sideColumns_union`: when exactly
-  one side is common, the three side columns are precisely the columns moved between the endpoint
-  states.
-* `TauCeti.GridRectangleDecomposition.sideColumns_union_eq_of_hasOneCommonSide`: two
+* {forward}`TauCeti.GridRectangleDecomposition.sideColumns_ne_of_hasOneCommonSide`: sharing exactly
+  one side column means the two side pairs differ.
+* {forward}`TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_mem_commonSideColumns`: a
+  nondiagonal decomposition with a common side column has exactly one.
+* {forward}`TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_right_eq_left_of_ne` and
+  {forward}`TauCeti.GridRectangleDecomposition.hasOneCommonSide_of_left_eq_right_of_ne`: off the
+  diagonal, two rectangles sharing a grid line with opposite orientations share no other side.
+* {forward}`TauCeti.GridRectangleDecomposition.target_apply_ne_iff_mem_sideColumns_union`: when
+  exactly one side is common, the three side columns are precisely the columns moved between the
+  endpoint states.
+* {forward}`TauCeti.GridRectangleDecomposition.sideColumns_union_eq_of_hasOneCommonSide`: two
   decompositions between the same endpoint states, one of which has one common side, use the same
   three columns.
 
@@ -322,8 +328,8 @@ theorem commonSideColumns_eq_empty_iff (D : GridRectangleDecomposition x z) :
 
 /-- The common-side set has cardinality zero exactly when the side pairs are disjoint.
 
-This is not a separate simp lemma: `Finset.card_eq_zero` followed by
-`commonSideColumns_eq_empty_iff` already gives the same normal form. -/
+This is not a separate simp lemma: {name}`Finset.card_eq_zero` followed by
+{name}`commonSideColumns_eq_empty_iff` already gives the same normal form. -/
 theorem card_commonSideColumns_eq_zero_iff (D : GridRectangleDecomposition x z) :
     D.commonSideColumns.card = 0 ↔ D.HasDisjointSides := by
   rw [Finset.card_eq_zero, D.commonSideColumns_eq_empty_iff]
@@ -391,7 +397,7 @@ theorem hasDisjointSides_or_hasOneCommonSide_or_eq
 of the resulting state can share a side column.
 
 This is the entry point that puts a two-step term over such a target in the disjoint-side case of
-`hasDisjointSides_or_hasOneCommonSide_or_eq`. -/
+{name}`hasDisjointSides_or_hasOneCommonSide_or_eq`. -/
 theorem hasDisjointSides_of_disjoint (x : GridState n) {a b c d : Fin n} (hab : a ≠ b)
     (hcd : c ≠ d) (hdisjoint : Disjoint ({a, b} : Finset (Fin n)) {c, d})
     (D : GridRectangleDecomposition x ((x.swapColumns a b).swapColumns c d)) :

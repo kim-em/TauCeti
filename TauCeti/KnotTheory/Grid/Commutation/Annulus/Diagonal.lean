@@ -12,56 +12,63 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal coefficient of the commutation chain-map equation
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram, exchanging the column `a`
-with the next column `b = finRotate n a`, with turn row `s`. The diagonal coefficient of the
-chain-map equation `Φ ∘ ∂ = ∂' ∘ Φ` for the commutation map counts two-step domains from a grid
-state `x` back to itself: a rectangle followed by a pentagon of either kind, or a pentagon of either
-kind followed by a rectangle. Such a domain is a thin annulus, vertical or horizontal
-(`Annulus/Basic.lean`, `InitialPentagon/Annulus/Basic.lean`), and each of the eight resulting
-families has at most one counted element, determined by `x`.
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram, exchanging the column $`a` with the next column
+$`b = \operatorname{finRotate}(n, a)`, with turn row $`s`. The diagonal coefficient of the chain-map
+equation $`\Phi \circ \partial = \partial' \circ \Phi` for the commutation map counts two-step
+domains from a grid state $`x` back to itself: a rectangle followed by a pentagon of either kind, or
+a pentagon of either kind followed by a rectangle. Such a domain is a thin annulus, vertical or
+horizontal ({module}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Basic`,
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Basic`), and each of the eight
+resulting families has at most one counted element, determined by $`x`.
 
-* **Horizontal annuli.** They occupy the turn row. A rectangle followed by a pentagon turning on
-  its terminal side, and a pentagon turning on its initial side followed by a rectangle, are both
-  counted exactly when the row of `x` on the line `b` is `s` and the `X`-marking in row `s` lies
-  in column `a`. The other two horizontal families are both counted exactly when the row of `x` on
-  the line `b` is the successor of `s` and the `X`-marking in row `s` lies in column `b`. All four
-  carry the variable of the `O`-marking in row `s`, so the horizontal terms cancel in pairs across
-  the equation, over every coefficient semiring.
-* **Vertical annuli.** Every vertical term covers squares of columns `a` and `b` only, cut at the
-  turn row and at the row `p` of `x` on the line `b`. If `p = s`, only one vertical family on each
-  side can occur, and the two are counted under the same marking condition with the same weight.
-  Otherwise all four vertical families have the same marking condition and the same weight, and
-  which of them occur depends only on the position of `s` relative to `p` and to the rows of `x`
-  on the lines `a` and `finRotate n b`. The two families with a pentagon turning on its terminal
-  side occur in complementary cases, and so do the two with a pentagon turning on its initial
-  side. So, when counted, the vertical terms number two in total. They may lie on the same side of
-  the equation, so they cancel only in characteristic two.
+* *Horizontal annuli.* They occupy the turn row. A rectangle followed by a pentagon turning on its
+  terminal side, and a pentagon turning on its initial side followed by a rectangle, are both
+  counted exactly when the row of $`x` on the line $`b` is $`s` and the $`X`-marking in row $`s`
+  lies in column $`a`. The other two horizontal families are both counted exactly when the row of
+  $`x` on the line $`b` is the successor of $`s` and the $`X`-marking in row $`s` lies in column
+  $`b`. All four carry the variable of the $`O`-marking in row $`s`, so the horizontal terms cancel
+  in pairs across the equation, over every coefficient semiring.
+* *Vertical annuli.* Every vertical term covers squares of columns $`a` and $`b` only, cut at the
+  turn row and at the row $`p` of $`x` on the line $`b`. If $`p = s`, only one vertical family on
+  each side can occur, and the two are counted under the same marking condition with the same
+  weight. Otherwise all four vertical families have the same marking condition and the same weight,
+  and which of them occur depends only on the position of $`s` relative to $`p` and to the rows of
+  $`x` on the lines $`a` and {forward_lean}`finRotate n b`. The two families with a pentagon turning
+  on its terminal side occur in complementary cases, and so do the two with a pentagon turning on
+  its initial side. So, when counted, the vertical terms number two in total. They may lie on the
+  same side of the equation, so they cancel only in characteristic two.
 
-Hence the diagonal coefficients of `Φ ∘ ∂` and `∂' ∘ Φ` agree over every coefficient semiring of
-characteristic two.
+Hence the diagonal coefficients of $`\Phi \circ \partial` and $`\partial' \circ \Phi` agree over
+every coefficient semiring of characteristic two.
 
 ## Main results
 
-All in the namespace `TauCeti.GridDiagram`:
+All in the namespace {name}`TauCeti.GridDiagram`:
 
-* `sum_rectanglePentagonOppositeSideOrder_eq_sum_initialPentagonRectangleOppositeSideOrder` and
-  `sum_rectangleInitialPentagonOppositeSideOrder_eq_sum_pentagonRectangleOppositeSideOrder`: the
-  horizontal terms cancel in pairs.
-* `sum_rectanglePentagonSameSideOrder_add_sum_rectangleInitialPentagonSameSideOrder`: the
-  vertical terms cancel in characteristic two.
-* `sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_self` and
-  `commutationMap_unblockedDifferential_single_apply_self`: the diagonal coefficient identity of
-  the commutation chain-map equation in characteristic two.
+* {forward (full := TauCeti.GridDiagram.sum_rectanglePentagonOppositeSideOrder_eq_sum_initialPentagonRectangleOppositeSideOrder)}`sum_rectanglePentagonOppositeSideOrder_eq_sum_initialPentagonRectangleOppositeSideOrder`
+  and
+  {forward (full := TauCeti.GridDiagram.sum_rectangleInitialPentagonOppositeSideOrder_eq_sum_pentagonRectangleOppositeSideOrder)}`sum_rectangleInitialPentagonOppositeSideOrder_eq_sum_pentagonRectangleOppositeSideOrder`:
+  the horizontal terms cancel in pairs.
+* {forward (full := TauCeti.GridDiagram.sum_rectanglePentagonSameSideOrder_add_sum_rectangleInitialPentagonSameSideOrder)}`sum_rectanglePentagonSameSideOrder_add_sum_rectangleInitialPentagonSameSideOrder`:
+  the vertical terms cancel in characteristic two.
+* {forward (full := TauCeti.GridDiagram.sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_self)}`sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_self`
+  and
+  {forward (full := TauCeti.GridDiagram.commutationMap_unblockedDifferential_single_apply_self)}`commutationMap_unblockedDifferential_single_apply_self`:
+  the diagonal coefficient identity of the commutation chain-map equation in characteristic two.
 
 ## References
 
 This is Case (P-3) of the proof that the commutation map is a chain map in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, Figures 5.5--5.6; see
-also Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, Figures 5.5--5.6; see
+also Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -75,13 +82,15 @@ variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n)
 /-! ### Vertical annuli
 
 Each family below is evaluated in the same way. The side columns of both domains of a member are
-determined by `x`, so the family has at most one member. Such a member is counted exactly when the
-turn row lies among its pentagon's rows and the marking test of `Annulus/Vertical.lean` or
-`InitialPentagon/Annulus/Vertical.lean` holds, and it is then built from column swaps of `x`. -/
+determined by $`x`, so the family has at most one member. Such a member is counted exactly when the
+turn row lies among its pentagon's rows and the marking test of
+{module}`TauCeti.KnotTheory.Grid.Commutation.Annulus.Vertical` or
+{module}`TauCeti.KnotTheory.Grid.Commutation.InitialPentagon.Annulus.Vertical` holds, and it is then
+built from column swaps of $`x`. -/
 
 open Classical in
-/-- The vertical rectangle--pentagon term at `x` exists when the turn row lies between the rows of
-`x` on the two commuted lines, from `b` up to `a`. -/
+/-- The vertical rectangle--pentagon term at {lean}`x` exists when the turn row lies between the
+rows of {lean}`x` on the two commuted lines, from $`b` up to $`a`. -/
 private theorem sum_rectanglePentagonSameSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.rectanglePentagonSameSideOrder C x, G.rectanglePentagonWeight C R D =
       if C.turnRow ∈ Grid.cIco (x (finRotate n C.column)) (x C.column) ∧
@@ -140,8 +149,8 @@ private theorem sum_rectanglePentagonSameSideOrder_eq (x : GridState n) :
         ((G.mem_rectanglePentagonSameSideOrder_iff_markings C x D).1 hD).2.2
 
 open Classical in
-/-- The vertical pentagon--rectangle term at `x` exists when the turn row lies between the rows of
-`x` on the two commuted lines, from `a` up to `b`. -/
+/-- The vertical pentagon--rectangle term at {lean}`x` exists when the turn row lies between the
+rows of {lean}`x` on the two commuted lines, from $`a` up to $`b`. -/
 private theorem sum_pentagonRectangleSameSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.pentagonRectangleSameSideOrder C x, G.pentagonRectangleWeight C R D =
       if C.turnRow ∈ Grid.cIco (x C.column) (x (finRotate n C.column)) ∧
@@ -198,8 +207,8 @@ private theorem sum_pentagonRectangleSameSideOrder_eq (x : GridState n) :
         ((G.mem_pentagonRectangleSameSideOrder_iff_markings C x D).1 hD).2.2
 
 open Classical in
-/-- The vertical rectangle--initial-side pentagon term at `x` exists when the turn row lies
-between the rows of `x` on the lines `finRotate n b` and `b`. -/
+/-- The vertical rectangle--initial-side pentagon term at {lean}`x` exists when the turn row lies
+between the rows of {lean}`x` on the lines {forward_lean}`finRotate n b` and $`b`. -/
 private theorem sum_rectangleInitialPentagonSameSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.rectangleInitialPentagonSameSideOrder C x, G.rectangleInitialPentagonWeight C R D =
       if C.turnRow ∈
@@ -263,8 +272,8 @@ private theorem sum_rectangleInitialPentagonSameSideOrder_eq (x : GridState n) :
         ((G.mem_rectangleInitialPentagonSameSideOrder_iff_markings C x D).1 hD).2.2
 
 open Classical in
-/-- The vertical initial-side pentagon--rectangle term at `x` exists when the turn row lies
-between the rows of `x` on the lines `b` and `finRotate n b`. -/
+/-- The vertical initial-side pentagon--rectangle term at {lean}`x` exists when the turn row lies
+between the rows of {lean}`x` on the lines $`b` and {forward_lean}`finRotate n b`. -/
 private theorem sum_initialPentagonRectangleSameSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.initialPentagonRectangleSameSideOrder C x, G.initialPentagonRectangleWeight C R D =
       if C.turnRow ∈
@@ -330,10 +339,10 @@ private theorem sum_initialPentagonRectangleSameSideOrder_eq (x : GridState n) :
 /-! ### Horizontal annuli
 
 As for the vertical annuli, each family has at most one member: its rectangle and pentagon have
-the side columns `b` and the line on which `x` sits one row above, or one row below, its row on
-`b`. -/
+the side columns $`b` and the line on which $`x` sits one row above, or one row below, its row on
+$`b`. -/
 
-/-- The rectangle starts on `b` and ends on the line where `x` sits one row higher. -/
+/-- The rectangle starts on $`b` and ends on the line where {lean}`x` sits one row higher. -/
 private theorem sideColumns_of_mem_rectanglePentagonOppositeSideOrder (x : GridState n) (D)
     (hD : D ∈ G.rectanglePentagonOppositeSideOrder C x) :
     D.rectangle.left = finRotate n C.column ∧ D.pentagon.right = finRotate n C.column ∧
@@ -356,8 +365,8 @@ private theorem sideColumns_of_mem_rectanglePentagonOppositeSideOrder (x : GridS
     (by rw [hPtop, hbottom, htop])).symm
 
 open Classical in
-/-- The horizontal rectangle--pentagon term at `x` exists when the row of `x` on the line `b` is
-the turn row. -/
+/-- The horizontal rectangle--pentagon term at {lean}`x` exists when the row of {lean}`x` on the
+line $`b` is the turn row. -/
 private theorem sum_rectanglePentagonOppositeSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.rectanglePentagonOppositeSideOrder C x, G.rectanglePentagonWeight C R D =
       if x (finRotate n C.column) = C.turnRow ∧ G.X C.column = C.turnRow then
@@ -408,8 +417,8 @@ private theorem sum_rectanglePentagonOppositeSideOrder_eq (x : GridState n) :
       G.X_column_eq_turnRow_of_mem_rectanglePentagonOppositeSideOrder C x D hD⟩).elim
 
 open Classical in
-/-- The horizontal initial-side pentagon--rectangle term at `x` exists when the row of `x` on the
-line `b` is the turn row. -/
+/-- The horizontal initial-side pentagon--rectangle term at {lean}`x` exists when the row of
+{lean}`x` on the line $`b` is the turn row. -/
 private theorem sum_initialPentagonRectangleOppositeSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.initialPentagonRectangleOppositeSideOrder C x,
         G.initialPentagonRectangleWeight C R D =
@@ -471,7 +480,7 @@ private theorem sum_initialPentagonRectangleOppositeSideOrder_eq (x : GridState 
     exact Finset.sum_eq_zero fun D hD => (h ⟨(hgeom D hD).2.2.2.2,
       G.X_column_eq_turnRow_of_mem_initialPentagonRectangleOppositeSideOrder C x D hD⟩).elim
 
-/-- The rectangle ends on `b` and starts on the line where `x` sits in the turn row. -/
+/-- The rectangle ends on $`b` and starts on the line where {lean}`x` sits in the turn row. -/
 private theorem sideColumns_of_mem_rectangleInitialPentagonOppositeSideOrder (x : GridState n) (D)
     (hD : D ∈ G.rectangleInitialPentagonOppositeSideOrder C x) :
     D.first.right = finRotate n C.column ∧ D.second.left = finRotate n C.column ∧
@@ -495,8 +504,8 @@ private theorem sideColumns_of_mem_rectangleInitialPentagonOppositeSideOrder (x 
   exact ⟨h₁, D.second_left_eq, hleft.symm, hturn.symm, hturn ▸ hthin'⟩
 
 open Classical in
-/-- The horizontal rectangle--initial-side pentagon term at `x` exists when the row of `x` on the
-line `b` is the successor of the turn row. -/
+/-- The horizontal rectangle--initial-side pentagon term at {lean}`x` exists when the row of
+{lean}`x` on the line $`b` is the successor of the turn row. -/
 private theorem sum_rectangleInitialPentagonOppositeSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.rectangleInitialPentagonOppositeSideOrder C x,
         G.rectangleInitialPentagonWeight C R D =
@@ -542,7 +551,7 @@ private theorem sum_rectangleInitialPentagonOppositeSideOrder_eq (x : GridState 
     exact Finset.sum_eq_zero fun D hD => (h ⟨(hgeom D hD).2.2.2.2,
       G.X_next_eq_turnRow_of_mem_rectangleInitialPentagonOppositeSideOrder C x D hD⟩).elim
 
-/-- The pentagon ends on `b` and starts on the line where `x` sits in the turn row. -/
+/-- The pentagon ends on $`b` and starts on the line where {lean}`x` sits in the turn row. -/
 private theorem sideColumns_of_mem_pentagonRectangleOppositeSideOrder (x : GridState n) (D)
     (hD : D ∈ G.pentagonRectangleOppositeSideOrder C x) :
     D.pentagon.right = finRotate n C.column ∧ D.rectangle.left = finRotate n C.column ∧
@@ -558,8 +567,8 @@ private theorem sideColumns_of_mem_pentagonRectangleOppositeSideOrder (x : GridS
     GridRectangleBetween.bottom_def, ← hturn]
 
 open Classical in
-/-- The horizontal pentagon--rectangle term at `x` exists when the row of `x` on the line `b` is
-the successor of the turn row. -/
+/-- The horizontal pentagon--rectangle term at {lean}`x` exists when the row of {lean}`x` on the
+line $`b` is the successor of the turn row. -/
 private theorem sum_pentagonRectangleOppositeSideOrder_eq (x : GridState n) :
     ∑ D ∈ G.pentagonRectangleOppositeSideOrder C x, G.pentagonRectangleWeight C R D =
       if x (finRotate n C.column) = finRotate n C.turnRow ∧
@@ -612,8 +621,9 @@ private theorem sum_pentagonRectangleOppositeSideOrder_eq (x : GridState n) :
 /-- The horizontal annular terms made of a rectangle followed by a pentagon turning on its terminal
 side, and those made of a pentagon turning on its initial side followed by a rectangle, contribute
 equally to the two sides of the commutation chain-map equation: both exist exactly when the row of
-`x` on the replaced line is the turn row, both are counted exactly when the `X`-marking in the turn
-row lies in the first commuted column, and both carry the variable of the turn row's `O`-marking. -/
+{lean}`x` on the replaced line is the turn row, both are counted exactly when the {name}`X`-marking
+in the turn row lies in the first commuted column, and both carry the variable of the turn row's
+{name}`O`-marking. -/
 theorem sum_rectanglePentagonOppositeSideOrder_eq_sum_initialPentagonRectangleOppositeSideOrder
     (x : GridState n) :
     ∑ D ∈ G.rectanglePentagonOppositeSideOrder C x, G.rectanglePentagonWeight C R D =
@@ -625,9 +635,9 @@ theorem sum_rectanglePentagonOppositeSideOrder_eq_sum_initialPentagonRectangleOp
 /-- The horizontal annular terms made of a rectangle followed by a pentagon turning on its initial
 side, and those made of a pentagon turning on its terminal side followed by a rectangle, contribute
 equally to the two sides of the commutation chain-map equation: both exist exactly when the row of
-`x` on the replaced line is the successor of the turn row, both are counted exactly when the
-`X`-marking in the turn row lies in the second commuted column, and both carry the variable of the
-turn row's `O`-marking. -/
+{lean}`x` on the replaced line is the successor of the turn row, both are counted exactly when the
+{name}`X`-marking in the turn row lies in the second commuted column, and both carry the variable of
+the turn row's {name}`O`-marking. -/
 theorem sum_rectangleInitialPentagonOppositeSideOrder_eq_sum_pentagonRectangleOppositeSideOrder
     (x : GridState n) :
     ∑ D ∈ G.rectangleInitialPentagonOppositeSideOrder C x,
@@ -637,10 +647,9 @@ theorem sum_rectangleInitialPentagonOppositeSideOrder_eq_sum_pentagonRectangleOp
     G.sum_pentagonRectangleOppositeSideOrder_eq C R x]
 
 /-- In characteristic two, the vertical annular terms contribute equally to the two sides of the
-commutation chain-map equation. When the row of `x` on the replaced line is the turn row, at most
-one term occurs on each side, and the two have the same marking condition and weight. Otherwise
-all four terms share one marking condition and one weight, and occur in two complementary
-pairs. -/
+commutation chain-map equation. When the row of {lean}`x` on the replaced line is the turn row, at
+most one term occurs on each side, and the two have the same marking condition and weight. Otherwise
+all four terms share one marking condition and one weight, and occur in two complementary pairs. -/
 theorem sum_rectanglePentagonSameSideOrder_add_sum_rectangleInitialPentagonSameSideOrder
     [CharP R 2] (x : GridState n) :
     ∑ D ∈ G.rectanglePentagonSameSideOrder C x, G.rectanglePentagonWeight C R D +
@@ -705,8 +714,8 @@ theorem sum_rectanglePentagonWeight_add_sum_rectangleInitialPentagonWeight_self 
       abel
 
 /-- In characteristic two, the commutation map commutes with the unblocked differentials on the
-diagonal: the coefficient of a grid state `x` in the image of `x` is the same for `Φ ∘ ∂` and
-`∂' ∘ Φ`. -/
+diagonal: the coefficient of a grid state {lean}`x` in the image of {lean}`x` is the same for
+$`\Phi \circ \partial` and $`\partial' \circ \Phi`. -/
 theorem commutationMap_unblockedDifferential_single_apply_self [CharP R 2] (x : GridState n) :
     G.commutationMap R C (G.unblockedDifferential R (Finsupp.single x 1)) x =
       (G.swapColumns C.column (finRotate n C.column)).unblockedDifferential R

@@ -7,23 +7,26 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.KnotTheory.PDCode.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of the closure of a braid word
 
-The closure of a braid word on at least one strand is never the empty diagram: it has at least
-one component (`TauCeti.BraidWord.componentCount_closure_pos`). If the word is empty, every strand
-closes up to a crossing-free circle; otherwise the closure has a crossing, and so a component
+The closure of a braid word on at least one strand is never the empty diagram: it has at least one
+component ({forward}`TauCeti.BraidWord.componentCount_closure_pos`). If the word is empty, every
+strand closes up to a crossing-free circle; otherwise the closure has a crossing, and so a component
 through it.
 
 ## Main results
 
-* `TauCeti.BraidWord.componentCount_closure_pos`: the closure of a braid word on at least one
-  strand has a component.
+* {forward}`TauCeti.BraidWord.componentCount_closure_pos`: the closure of a braid word on at least
+  one strand has a component.
 
 ## References
 
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapter 2.
 -/
 

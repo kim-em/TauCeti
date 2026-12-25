@@ -8,27 +8,32 @@ module
 public import TauCeti.InformationTheory.KullbackLeibler.Basic
 public import TauCeti.InformationTheory.RenyiDivergence.Basic
 public import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rényi divergence as a cumulant-generating function quotient
 
-For `P ≪ Q` the Hellinger integral of positive order `α` is the exponential moment of
-the log-likelihood ratio `llr P Q` under `P` at rate `α - 1`. Mathlib's `MeasureTheory.exp_neg_llr`
-identifies the reverse density under `P`, so the formula also applies when the moment is infinite.
-When this moment is finite and `P` is nonzero, `renyiDiv_eq_ofReal_cgf_div` expresses Rényi
+For $`P \ll Q` the Hellinger integral of positive order $`\alpha` is the exponential moment of the
+log-likelihood ratio $`\operatorname{llr}(P, Q)` under $`P` at rate $`\alpha - 1`. Mathlib's
+{name}`MeasureTheory.exp_neg_llr` identifies the reverse density under $`P`, so the formula also
+applies when the moment is infinite. When this moment is finite and $`P` is nonzero,
+{forward (full := TauCeti.renyiDiv_eq_ofReal_cgf_div)}`renyiDiv_eq_ofReal_cgf_div` expresses Rényi
 divergence in terms of the cumulant-generating function.
 
-For probability measures, a finite positive exponential moment controls the upper tail of
-the log-likelihood ratio. Then `TauCeti.integrable_llr_of_ae_le` gives integrability and
-Jensen's inequality (`TauCeti.exp_mul_integral_le_mgf`) gives `klDiv_le_renyiDiv` above order one.
-In particular, infinite relative entropy forces every higher divergence to be infinite.
-If some higher divergence is finite, `TauCeti.tendsto_cgf_div_nhdsGT_zero` identifies the
-right limit at one with the mean log-likelihood ratio, again giving relative entropy.
-These cases constitute `tendsto_renyiDiv_nhdsGT_one`.
+For probability measures, a finite positive exponential moment controls the upper tail of the
+log-likelihood ratio. Then {name}`TauCeti.integrable_llr_of_ae_le` gives integrability and Jensen's
+inequality ({name}`TauCeti.exp_mul_integral_le_mgf`) gives
+{forward (full := TauCeti.klDiv_le_renyiDiv)}`klDiv_le_renyiDiv` above order one. In particular,
+infinite relative entropy forces every higher divergence to be infinite. If some higher divergence
+is finite, {name}`TauCeti.tendsto_cgf_div_nhdsGT_zero` identifies the right limit at one with the
+mean log-likelihood ratio, again giving relative entropy. These cases constitute
+{forward (full := TauCeti.tendsto_renyiDiv_nhdsGT_one)}`tendsto_renyiDiv_nhdsGT_one`.
 
 ## References
 
-* T. van Erven and P. Harremoës, *Rényi divergence and Kullback–Leibler divergence*,
+* T. van Erven and P. Harremoës, _Rényi divergence and Kullback–Leibler divergence_,
   arXiv:1206.2459v2, Theorem 3 and Theorem 5, equation (18).
 -/
 
@@ -45,8 +50,8 @@ section ExponentialMoment
 
 variable [SigmaFinite P] [SigmaFinite Q]
 
-/-- For positive orders and `P ≪ Q`, the Hellinger integral is the exponential moment of
-the log-likelihood ratio under `P`, including when this moment is infinite. -/
+/-- For positive orders and $`P \ll Q`, the Hellinger integral is the exponential moment of
+the log-likelihood ratio under {lean}`P`, including when this moment is infinite. -/
 theorem hellingerIntegral_eq_lintegral_exp_llr (hα : 0 < α) (hPQ : P ≪ Q) :
     hellingerIntegral α P Q =
       ∫⁻ x, ENNReal.ofReal (exp ((α - 1) * llr P Q x)) ∂P := by
@@ -59,7 +64,7 @@ theorem hellingerIntegral_eq_lintegral_exp_llr (hα : 0 < α) (hPQ : P ≪ Q) :
     ENNReal.ofReal_toReal hfin.ne]
 
 /-- With a finite exponential moment, Rényi divergence is the truncated quotient of the
-cumulant-generating function of the log-likelihood ratio by its argument `α - 1`. -/
+cumulant-generating function of the log-likelihood ratio by its argument $`\alpha - 1`. -/
 theorem renyiDiv_eq_ofReal_cgf_div [NeZero P] (hα : 0 < α) (hPQ : P ≪ Q)
     (hint : Integrable (fun x ↦ exp ((α - 1) * llr P Q x)) P) :
     renyiDiv α P Q = ENNReal.ofReal (cgf (llr P Q) P (α - 1) / (α - 1)) := by

@@ -12,48 +12,53 @@ import TauCeti.KnotTheory.Markov.Skein
 public import TauCeti.KnotTheory.TemperleyLieb
 import Mathlib.Tactic.LinearCombination
 import TauCeti.KnotTheory.BraidWord.FreeCancellation.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two routes to the Jones polynomial of a closed braid agree
 
-The Jones polynomial of a closed braid can be computed in two ways. The diagram route closes a
-braid word to an oriented PD-code (`TauCeti.BraidWord.closure`) and takes the writhe-normalized
+The Jones polynomial of a closed braid can be computed in two ways. The diagram route closes a braid
+word to an oriented PD-code ({name}`TauCeti.BraidWord.closure`) and takes the writhe-normalized
 Kauffman bracket of the diagram, a state sum over its smoothings. The braid route sends the braid to
 the Temperley–Lieb algebra by the Jones representation and takes the writhe-normalized Markov trace
-`TauCeti.MarkovBraid.jonesTrace`. This file proves that they agree: for every braid word `w`, the
-trace of the braid `w` represents is `δ` times the normalized bracket of the closure of `w`, where
-`δ = -(A² + A⁻²)` is the loop value (`TauCeti.BraidWord.jonesTrace_toBraid`). The factor `δ` is
-the difference of normalizations: the bracket gives the unknot the value `1`, the Markov trace the
-value `δ`. In terms of the Jones polynomial, the trace is `δ` times the Jones polynomial of the
-closure evaluated at `t ^ (1/2) = A⁻²`
-(`TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`); when `δ` is a non-zero-divisor
-(for instance over `ℤ[A, A⁻¹]`, where `δ` is not a unit) the evaluated Jones polynomial is the
-unique quotient of the trace by `δ`.
+{name}`TauCeti.MarkovBraid.jonesTrace`. This file proves that they agree: for every braid word $`w`,
+the trace of the braid $`w` represents is $`\delta` times the normalized bracket of the closure of
+$`w`, where $`\delta = -(A^2 + A^{-2})` is the loop value
+({forward}`TauCeti.BraidWord.jonesTrace_toBraid`). The factor $`\delta` is the difference of
+normalizations: the bracket gives the unknot the value $`1`, the Markov trace the value $`\delta`.
+In terms of the Jones polynomial, the trace is $`\delta` times the Jones polynomial of the closure
+evaluated at $`t^{1/2} = A^{-2}`
+({forward}`TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`); when $`\delta` is a
+non-zero-divisor (for instance over $`\mathbb{Z}[A, A^{-1}]`, where $`\delta` is not a unit) the
+evaluated Jones polynomial is the unique quotient of the trace by $`\delta`.
 
-The proof is the uniqueness of skein invariants, `TauCeti.MarkovBraid.eq_of_skein`. Both sides are
-Markov invariants. The trace is one by `TauCeti.MarkovEquiv.jonesTrace_eq`; the bracket of the
-closure is one since closures of Markov-equivalent braids are Reidemeister equivalent
-(`TauCeti.MarkovEquiv.reidemeisterEquiv_closure`). Both satisfy the skein relation
-`A⁴ V(σᵢ c) - A⁻⁴ V(σᵢ⁻¹ c) = (A⁻² - A²) V(c)`: the trace by `TauCeti.MarkovBraid.jonesTrace_skein`,
-and the bracket by `TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`, applied to a
-word for `c` beginning with `σᵢ σᵢ⁻¹`, so that both positions of the crossing already meet the
-diagram. Both are multiplied by `δ` when an uncrossed strand is added, and the trace and `δ` times
-the bracket both take the value `δ` on the unknot. The comparison holds over every commutative
-ring, without dividing by `δ`.
+The proof is the uniqueness of skein invariants, {name}`TauCeti.MarkovBraid.eq_of_skein`. Both sides
+are Markov invariants. The trace is one by {name}`TauCeti.MarkovEquiv.jonesTrace_eq`; the bracket of
+the closure is one since closures of Markov-equivalent braids are Reidemeister equivalent
+({name}`TauCeti.MarkovEquiv.reidemeisterEquiv_closure`). Both satisfy the skein relation
+$`A^4 V(\sigma_i c) - A^{-4} V(\sigma_i^{-1} c) = (A^{-2} - A^2) V(c)`: the trace by
+{name}`TauCeti.MarkovBraid.jonesTrace_skein`, and the bracket by
+{name}`TauCeti.BraidWord.normalizedKauffmanBracket_closure_cons_skein`, applied to a word for $`c`
+beginning with $`\sigma_i \sigma_i^{-1}`, so that both positions of the crossing already meet the
+diagram. Both are multiplied by $`\delta` when an uncrossed strand is added, and the trace and
+$`\delta` times the bracket both take the value $`\delta` on the unknot. The comparison holds over
+every commutative ring, without dividing by $`\delta`.
 
 ## Main results
 
-* `TauCeti.BraidWord.jonesTrace_toBraid`: the writhe-normalized Markov trace of the Jones
-  representation is `δ` times the normalized Kauffman bracket of the closure.
-* `TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`: the same in terms of the Jones
-  polynomial of the closure.
+* {forward}`TauCeti.BraidWord.jonesTrace_toBraid`: the writhe-normalized Markov trace of the Jones
+  representation is $`\delta` times the normalized Kauffman bracket of the closure.
+* {forward}`TauCeti.BraidWord.jonesTrace_toBraid_eq_eval₂_jonesPolynomial`: the same in terms of the
+  Jones polynomial of the closure.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388.
-* L. H. Kauffman, *State models and the Jones polynomial*, Topology 26 (1987), 395-407.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapters 1 and 3.
+* L. H. Kauffman, _State models and the Jones polynomial_, Topology 26 (1987), 395-407.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapters 1 and 3.
 -/
 
 public section
@@ -64,8 +69,8 @@ open BraidGroup TemperleyLieb LaurentPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- The diagram route on a braid: `δ` times the normalized bracket of the closure of a chosen word
-representing it. -/
+/-- The diagram route on a braid: $`\delta` times the normalized bracket of the closure of a chosen
+word representing it. -/
 private noncomputable def closureBracket (a : Rˣ) (β : MarkovBraid) : R :=
   jonesDelta a * (toBraid_surjective β.braid).choose.closure.normalizedKauffmanBracket a
 
@@ -116,10 +121,10 @@ private theorem closureBracket_strandIncl (a : Rˣ) (n : ℕ) (b : BraidGroup (n
   rw [← toBraid_strandIncl, closureBracket_mk, closureBracket_mk,
     normalizedKauffmanBracket_closure_strandIncl]
 
-/-- **The braid and diagram routes to the Jones polynomial agree.** For a braid word `w` on
-`n + 1` strands, the writhe-normalized Markov trace of the Jones representation of the braid
-represented by `w` is `δ = -(A² + A⁻²)` times the writhe-normalized Kauffman bracket of the closure
-of `w`, over every commutative ring. -/
+/-- *The braid and diagram routes to the Jones polynomial agree.* For a braid word {lean}`w` on
+$`n + 1` strands, the writhe-normalized Markov trace of the Jones representation of the braid
+represented by {lean}`w` is $`\delta = -(A^2 + A^{-2})` times the writhe-normalized Kauffman bracket
+of the closure of {lean}`w`, over every commutative ring. -/
 theorem jonesTrace_toBraid (a : Rˣ) {n : ℕ} (w : BraidWord (n + 1)) :
     MarkovBraid.jonesTrace ⟨n, w.toBraid⟩ a =
       jonesDelta a * w.closure.normalizedKauffmanBracket a := by
@@ -139,8 +144,8 @@ theorem jonesTrace_toBraid (a : Rˣ) {n : ℕ} (w : BraidWord (n + 1)) :
   rw [congrFun h, closureBracket_mk]
 
 /-- The braid and diagram routes agree, in terms of the Jones polynomial: the writhe-normalized
-Markov trace of the Jones representation is `δ` times the Jones polynomial of the closure at
-`t ^ (1/2) = A⁻²`. -/
+Markov trace of the Jones representation is $`\delta` times the Jones polynomial of the closure at
+$`t^{1/2} = A^{-2}`. -/
 theorem jonesTrace_toBraid_eq_eval₂_jonesPolynomial (a : Rˣ) {n : ℕ} (w : BraidWord (n + 1)) :
     MarkovBraid.jonesTrace ⟨n, w.toBraid⟩ a =
       jonesDelta a * eval₂ (Int.castRingHom R) (a⁻¹ ^ 2) w.closure.jonesPolynomial := by

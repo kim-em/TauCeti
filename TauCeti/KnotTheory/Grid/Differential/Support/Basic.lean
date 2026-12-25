@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Chain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of the fully blocked grid differential
 
-A grid rectangle from `x` to `y` exists only when the two states differ at exactly two columns,
-where they exchange their rows: `RectangleSwap.lean` records that the target of any oriented
-rectangle is `y = x.swapColumns R.left R.right` for the two distinct side columns. Reading this
-backwards bounds the *support* of the fully blocked grid differential: the coefficient of `y` in
-`∂ x` can only be nonzero when `y` is one of the finitely many column transpositions of `x`.
+A grid rectangle from $`x` to $`y` exists only when the two states differ at exactly two columns,
+where they exchange their rows: the rectangle-swap file records that the target of any oriented
+rectangle is $`y = \operatorname{swapColumns}(x, \operatorname{left}(R), \operatorname{right}(R))`
+for the two distinct side columns. Reading this backwards bounds the _support_ of the fully blocked
+grid differential: the coefficient of $`y` in $`\partial x` can only be nonzero when $`y` is one of
+the finitely many column transpositions of $`x`.
 
 This is the structural fact that makes the fully blocked complex computable. Although there are
-`n!` grid states, the differential of a generator only ever reaches the `O(n²)` states obtained
-by swapping a pair of columns, so an evaluation of `∂` never has to range over all of `GridState
-n`. It is also a step the rectangle-pairing `∂² = 0` argument relies on: a length-two sequence of
-rectangles `x → y → z` passes through a column transposition `y` of `x`, not an arbitrary state.
+$`n!` grid states, the differential of a generator only ever reaches the $`O(n^2)` states obtained
+by swapping a pair of columns, so an evaluation of $`\partial` never has to range over all of
+{forward_lean (ns := TauCeti.GridDiagram)}`GridState n`. It is also a step the rectangle-pairing
+$`\partial^2 = 0` argument relies on: a length-two sequence of rectangles $`x \to y \to z` passes
+through a column transposition $`y` of $`x`, not an arbitrary state.
 
 ## Key API
 
-* `TauCeti.GridState.columnSwapNeighbors`: the grid states obtained from `x` by transposing a
-  pair of distinct columns -- the states a rectangle from `x` can reach.
+* {name}`TauCeti.GridState.columnSwapNeighbors`: the grid states obtained from $`x` by transposing a
+  pair of distinct columns -- the states a rectangle from $`x` can reach.
 
 ## Main results
 
-* `TauCeti.GridDiagram.exists_swapColumns_of_fullyBlockedRectangleCount_ne_zero`: a nonzero
+* {name}`TauCeti.GridDiagram.exists_swapColumns_of_fullyBlockedRectangleCount_ne_zero`: a nonzero
   differential coefficient forces the target to be a column transposition of the source.
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount_eq_zero_of_forall_ne`: the coefficient vanishes
-  whenever the target is not any column transposition of the source.
-* `TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_support_subset` and
-  `TauCeti.GridDiagram.fullyBlockedDifferential_single_support_subset`: the differential of a
-  generator is supported on the column-swap neighbours of the state.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_eq_zero_of_forall_ne`: the coefficient
+  vanishes whenever the target is not any column transposition of the source.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferentialOnGenerator_support_subset` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_single_support_subset`: the differential of
+  a generator is supported on the column-swap neighbours of the state.
 
 ## References
 
@@ -60,7 +65,7 @@ theorem fullyBlockedRectangles_nonempty_of_count_ne_zero
 
 /-- The fully blocked rectangle count vanishes whenever the target is not any column transposition
 of the source. This is the contrapositive of
-`exists_swapColumns_of_fullyBlockedRectangleCount_ne_zero`. -/
+{name}`exists_swapColumns_of_fullyBlockedRectangleCount_ne_zero`. -/
 theorem fullyBlockedRectangleCount_eq_zero_of_forall_ne
     (h : ∀ c d : Fin n, c ≠ d → y ≠ x.swapColumns c d) :
     G.fullyBlockedRectangleCount x y = 0 := by
@@ -68,8 +73,8 @@ theorem fullyBlockedRectangleCount_eq_zero_of_forall_ne
   obtain ⟨c, d, hcd, hy⟩ := G.exists_swapColumns_of_fullyBlockedRectangleCount_ne_zero x y hne
   exact h c d hcd hy
 
-/-- The fully blocked rectangle count is supported on column transpositions: if `y` is not a
-column-swap neighbour of `x`, the coefficient is zero. -/
+/-- The fully blocked rectangle count is supported on column transpositions: if {lean}`y` is not a
+column-swap neighbour of {lean}`x`, the coefficient is zero. -/
 theorem fullyBlockedRectangleCount_eq_zero_of_notMem_columnSwapNeighbors
     (h : y ∉ x.columnSwapNeighbors) : G.fullyBlockedRectangleCount x y = 0 :=
   G.fullyBlockedRectangleCount_eq_zero_of_forall_ne fun c d hcd hy =>
@@ -83,9 +88,9 @@ theorem fullyBlockedDifferentialOnGenerator_apply_eq_zero_of_notMem_columnSwapNe
   rw [fullyBlockedDifferentialOnGenerator_apply]
   exact G.fullyBlockedRectangleCount_eq_zero_of_notMem_columnSwapNeighbors h
 
-/-- The fully blocked differential of a generator `x` is supported on the column-swap neighbours
-of `x`: although there are `n!` grid states, `∂ x` only reaches the states obtained by
-transposing a pair of columns. -/
+/-- The fully blocked differential of a generator {lean}`x` is supported on the column-swap
+neighbours of {lean}`x`: although there are $`n!` grid states, $`\partial x` only reaches the states
+obtained by transposing a pair of columns. -/
 theorem fullyBlockedDifferentialOnGenerator_support_subset (x : GridState n) :
     (G.fullyBlockedDifferentialOnGenerator x).support ⊆ x.columnSwapNeighbors := by
   intro y hy

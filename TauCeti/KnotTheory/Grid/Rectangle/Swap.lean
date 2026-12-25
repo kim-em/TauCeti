@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A grid rectangle move is a column transposition
 
-An oriented rectangle `R : GridRectangleBetween x y` records the two side columns at which the
-target state `y` differs from the source state `x`: at the initial side column `y` reads the
-row `x` uses at the terminal side, and vice versa, while the two states agree away from the two
-side columns. That is exactly the effect of swapping the two side columns of `x`, so the target
-state is the column transposition `x.swapColumns R.left R.right`.
+An oriented rectangle {forward_lean (ns := TauCeti)}`(R : GridRectangleBetween x y)` records the two
+side columns at which the target state $`y` differs from the source state $`x`: at the initial side
+column $`y` reads the row $`x` uses at the terminal side, and vice versa, while the two states agree
+away from the two side columns. That is exactly the effect of swapping the two side columns of $`x`,
+so the target state is the column transposition {name}`TauCeti.GridState.swapColumns` of $`x` at the
+columns $`R.left` and $`R.right`.
 
 This file makes that identification precise and draws the point-set consequences: the two
 states share all but two of their occupied grid points, and each occupied grid point they do not
 share is one of the four corners of the rectangle. The shared grid points are exactly the
-intersection of the two point sets, which has `n - 2` elements. These are the bookkeeping facts
+intersection of the two point sets, which has $`n - 2` elements. These are the bookkeeping facts
 a Maslov or Alexander grading-change computation across a rectangle rests on, and they let later
-`∂² = 0`-style arguments reason about `x` and `y` through a single transposition.
+$`\partial^2 = 0`-style arguments reason about $`x` and $`y` through a single transposition.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.target_eq_swapColumns`: the target state of a rectangle is the
-  source state with the two side columns swapped.
-* `TauCeti.GridRectangleBetween.target_eq_swapRows`: equivalently, the source state with the two
-  rows those columns occupy swapped.
-* `TauCeti.GridRectangleBetween.nonempty_iff`: oriented rectangles between `x` and `y` exist
-  exactly when `y` is a column transposition of `x`.
-* `TauCeti.GridRectangleBetween.source_eq_swapColumns`: the symmetric statement recovering the
-  source from the target.
-* `TauCeti.GridRectangleBetween.mem_pointSet_inter_iff`: a grid point is shared by the two states
-  exactly when it belongs to the source and avoids the two side columns -- the rectangle
-  specialization of `GridState.mem_pointSet_inter_swapColumns_iff` from `Diagram.lean`.
-* `TauCeti.GridRectangleBetween.source_pointSet_eq`,
-  `TauCeti.GridRectangleBetween.target_pointSet_eq`: each state's point set is the shared part
-  together with its own two corners.
-* `TauCeti.GridRectangleBetween.card_pointSet_inter`: the two states share exactly `n - 2`
+* {forward}`TauCeti.GridRectangleBetween.target_eq_swapColumns`: the target state of a rectangle is
+  the source state with the two side columns swapped.
+* {forward}`TauCeti.GridRectangleBetween.target_eq_swapRows`: equivalently, the source state with
+  the two rows those columns occupy swapped.
+* {forward}`TauCeti.GridRectangleBetween.nonempty_iff`: oriented rectangles between $`x` and $`y`
+  exist exactly when $`y` is a column transposition of $`x`.
+* {forward}`TauCeti.GridRectangleBetween.source_eq_swapColumns`: the symmetric statement recovering
+  the source from the target.
+* {forward}`TauCeti.GridRectangleBetween.mem_pointSet_inter_iff`: a grid point is shared by the two
+  states exactly when it belongs to the source and avoids the two side columns -- the rectangle
+  specialization of
+  {name (full := TauCeti.GridState.mem_pointSet_inter_swapColumns_iff)}`GridState.mem_pointSet_inter_swapColumns_iff`
+  from the grid diagram file.
+* {forward}`TauCeti.GridRectangleBetween.source_pointSet_eq`,
+  {forward}`TauCeti.GridRectangleBetween.target_pointSet_eq`: each state's point set is the shared
+  part together with its own two corners.
+* {forward}`TauCeti.GridRectangleBetween.card_pointSet_inter`: the two states share exactly $`n - 2`
   grid points.
-* `TauCeti.GridState.rectangle_induction_on`: any two grid states are joined by a sequence of
-  rectangle moves.
+* {forward}`TauCeti.GridState.rectangle_induction_on`: any two grid states are joined by a sequence
+  of rectangle moves.
 
 ## References
 
 The column-transposition picture of a rectangle move follows
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.
 -/
 
 public section
@@ -138,9 +144,10 @@ theorem ofSwapColumns_toGridRectangle (x y : GridState n) (a b : Fin n) (hab : a
   subst y
   rfl
 
-/-- Oriented rectangles between `x` and `y` exist exactly when `y` is a column transposition of
-`x`. A rectangle realizes its side columns as a transposition taking `x` to `y`, and conversely a
-column transposition exhibits an oriented rectangle on those two columns. -/
+/-- Oriented rectangles between {lean}`x` and {lean}`y` exist exactly when {lean}`y` is a column
+transposition of {lean}`x`. A rectangle realizes its side columns as a transposition taking
+{lean}`x` to {lean}`y`, and conversely a column transposition exhibits an oriented rectangle on
+those two columns. -/
 theorem nonempty_iff :
     Nonempty (GridRectangleBetween x y) ↔ ∃ a b : Fin n, a ≠ b ∧ y = x.swapColumns a b := by
   constructor
@@ -206,7 +213,7 @@ theorem right_bottom_notMem_inter : (R.right, R.bottom) ∉ x.pointSet ∩ y.poi
   exact hright rfl
 
 /-- The source state's point set is its shared intersection with the target point set together
-with the two source corners `(R.left, R.bottom)` and `(R.right, R.top)`. -/
+with the two source corners {lean}`(R.left, R.bottom)` and {lean}`(R.right, R.top)`. -/
 theorem source_pointSet_eq :
     x.pointSet =
       insert (R.left, R.bottom) (insert (R.right, R.top) (x.pointSet ∩ y.pointSet)) := by
@@ -221,8 +228,8 @@ theorem target_pointSet_eq :
     GridState.swapColumns_pointSet_eq_insert_insert_inter x R.left R.right
 
 include R in
-/-- The source and target states share exactly `n - 2` grid points: all of the source's `n` grid
-points except its two corners. -/
+/-- The source and target states share exactly $`n - 2` grid points: all of the source's {lean}`n`
+grid points except its two corners. -/
 theorem card_pointSet_inter : (x.pointSet ∩ y.pointSet).card = n - 2 := by
   simpa [target_eq_swapColumns R] using
     GridState.card_pointSet_inter_swapColumns x R.left_ne_right
@@ -233,10 +240,10 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- **Any two grid states are joined by rectangle moves.** A property of grid states that holds
-at one state `x₀` and passes from the source to the target of every oriented rectangle holds at
-every state: every grid state is reached from `x₀` by a sequence of column transpositions, and
-each column transposition is a rectangle move. -/
+/-- *Any two grid states are joined by rectangle moves.* A property of grid states that holds at one
+state {lean}`x₀` and passes from the source to the target of every oriented rectangle holds at every
+state: every grid state is reached from {lean}`x₀` by a sequence of column transpositions, and each
+column transposition is a rectangle move. -/
 theorem rectangle_induction_on {P : GridState n → Prop} (x₀ : GridState n) (h₀ : P x₀)
     (h : ∀ x y, GridRectangleBetween x y → P x → P y) (x : GridState n) : P x := by
   have key : ∀ σ : Equiv.Perm (Fin n), P (x₀.relabelColumns σ) := by

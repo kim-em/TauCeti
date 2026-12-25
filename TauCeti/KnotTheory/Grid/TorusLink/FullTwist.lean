@@ -10,51 +10,57 @@ public import TauCeti.KnotTheory.Grid.Move.Stabilization
 public import TauCeti.KnotTheory.Grid.TorusLink.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing a full twist from a torus link grid
 
-Write `P = p + 1` and `Q = q + 1`. As a braid closure, the `(P, Q + P)` torus link is the
-`(P, Q)` torus link with one more full twist `Δ²` on its `P` strands. The full twist is the square
-of the half twist `Δ`, a positive braid with `P (P - 1) / 2 = (P choose 2)` crossings, so changing
-these crossings turns `Δ²` into `Δ⁻¹ Δ`, the trivial braid. This file carries out that argument
-on the standard torus link grids (`GridDiagram.torusLink`): the grid links of the standard grids of
-the `(P, Q + P)` and the `(P, Q)` torus links are joined by at most `P choose 2` crossing changes
-(`GridLink.crossingChangeGraph_edist_torusLink_add_le`).
+Write $`P = p + 1` and $`Q = q + 1`. As a braid closure, the $`(P, Q + P)` torus link is the
+$`(P, Q)` torus link with one more full twist $`\Delta^2` on its $`P` strands. The full twist is the
+square of the half twist $`\Delta`, a positive braid with $`P (P - 1) / 2 = \binom{P}{2}` crossings,
+so changing these crossings turns $`\Delta^2` into $`\Delta^{-1} \Delta`, the trivial braid. This
+file carries out that argument on the standard torus link grids
+({name (full := TauCeti.GridDiagram.torusLink)}`GridDiagram.torusLink`): the grid links of the
+standard grids of the $`(P, Q + P)` and the $`(P, Q)` torus links are joined by at most
+$`\binom{P}{2}` crossing changes
+({forward (full := TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le)}`GridLink.crossingChangeGraph_edist_torusLink_add_le`).
 
-The proof runs through a family of intermediate grids. For `m ≤ P`, the private grid
-`twistGrid p q m` of size `P + Q + m` has its `O`-markings on the diagonal and the `X`-marking of
-column `j` in row `j + P + Q` for `j < m`, in row `j + Q` for `m ≤ j < P`, and in row `j - P`
-for `j ≥ P`. With `m = P` it is the standard grid of the `(P, Q + P)` torus link, and with
-`m = 0` the standard grid of the `(P, Q)` torus link. From `m + 1` to `m`, move the first column,
-with its markings in the rows `0` and `P + Q`, to the right, one adjacent column at a time,
-until it reaches column `P - 1`.
+The proof runs through a family of intermediate grids. For $`m \le P`, the private grid
+$`\operatorname{twistGrid}(p, q, m)` of size $`P + Q + m` has its $`O`-markings on the diagonal and
+the $`X`-marking of column $`j` in row $`j + P + Q` for $`j < m`, in row $`j + Q` for
+$`m \le j < P`, and in row $`j - P` for $`j \ge P`. With $`m = P` it is the standard grid of the
+$`(P, Q + P)` torus link, and with $`m = 0` the standard grid of the $`(P, Q)` torus link. From
+$`m + 1` to $`m`, move the first column, with its markings in the rows $`0` and $`P + Q`, to the
+right, one adjacent column at a time, until it reaches column $`P - 1`.
 
-* The first `m` exchanges pass the columns `j < m + 1`, whose markings lie in the rows `j` and
-  `j + P + Q`. These segments interleave with that of the moving column, so each exchange is a
+* The first $`m` exchanges pass the columns $`j < m + 1`, whose markings lie in the rows $`j` and
+  $`j + P + Q`. These segments interleave with that of the moving column, so each exchange is a
   cross-commutation, a crossing change.
-* The remaining exchanges pass the columns `m + 1 ≤ j < P`, whose segments, from row `j` to row
-  `j + Q`, are nested inside that of the moving column, so each exchange is a commutation.
-* The moving column now sits just before column `P`, whose `X`-marking is in row `0`, next to
-  the `O`-marking of the moving column. The result is the `X`-stabilization of `twistGrid p q m`
-  splitting the `X`-marking of column `P - 1`, with the new column just before the split column
-  and the new row at the bottom, which is connected to `twistGrid p q m` by grid moves
-  (`GridDiagram.movesTo_stabilizeX_castSucc`).
+* The remaining exchanges pass the columns $`m + 1 \le j < P`, whose segments, from row $`j` to row
+  $`j + Q`, are nested inside that of the moving column, so each exchange is a commutation.
+* The moving column now sits just before column $`P`, whose $`X`-marking is in row $`0`, next to the
+  $`O`-marking of the moving column. The result is the $`X`-stabilization of
+  $`\operatorname{twistGrid}(p, q, m)` splitting the $`X`-marking of column $`P - 1`, with the new
+  column just before the split column and the new row at the bottom, which is connected to
+  $`\operatorname{twistGrid}(p, q, m)` by grid moves
+  ({name (full := TauCeti.GridDiagram.movesTo_stabilizeX_castSucc)}`GridDiagram.movesTo_stabilizeX_castSucc`).
 
-So the `m`-th step costs `m` crossing changes, and the `P` steps together cost
-`0 + 1 + ⋯ + (P - 1) = P choose 2`.
+So the $`m`-th step costs $`m` crossing changes, and the $`P` steps together cost
+$`0 + 1 + \cdots + (P - 1) = \binom{P}{2}`.
 
 ## Main results
 
-* `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`: the grid links of the standard
-  grids of the `(P, Q + P)` and the `(P, Q)` torus links are at distance at most `P choose 2` in
-  the crossing change graph.
+* {forward}`TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`: the grid links of the
+  standard grids of the $`(P, Q + P)` and the $`(P, Q)` torus links are at distance at most
+  $`\binom{P}{2}` in the crossing change graph.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 6: crossing changes as cross-commutations, the unknotting
-  number, and the Milnor conjecture `u(T_{p,q}) = (p - 1) (q - 1) / 2`.
+  number, and the Milnor conjecture $`u(T_{p,q}) = (p - 1) (q - 1) / 2`.
 -/
 
 public section
@@ -67,7 +73,8 @@ variable (p q : ℕ)
 
 /-! ### The intermediate grids -/
 
-/-- The row of the `X`-marking in column `j` of the intermediate grid with parameter `m`. -/
+/-- The row of the {name}`X`-marking in column {lean}`j` of the intermediate grid with parameter
+{lean}`m`. -/
 private def twistXRow (m j : ℕ) : ℕ :=
   if j < m then j + (p + 1) + (q + 1) else if j ≤ p then j + (q + 1) else j - (p + 1)
 
@@ -81,8 +88,9 @@ private theorem twistXRow_inj {n m i j : ℕ} (hm : m ≤ p + 1) (hn : n = p + 1
   unfold twistXRow at h
   split_ifs at h <;> omega
 
-/-- The intermediate grid of size `(p + 1) + (q + 1) + m`: its `O`-markings are on the diagonal,
-and the `X`-marking of column `j` is in row `twistXRow p q m j`. -/
+/-- The intermediate grid of size $`(p + 1) + (q + 1) + m`: its {name}`O`-markings are on the
+diagonal, and the {name}`X`-marking of column $`j` is in row
+$`\operatorname{twistXRow}(p, q, m, j)`. -/
 private noncomputable def twistGrid {n : ℕ} (m : ℕ) (hm : m ≤ p + 1)
     (hn : n = p + 1 + (q + 1) + m) : GridDiagram n where
   O := ⟨1⟩
@@ -107,7 +115,7 @@ private theorem twistGrid_X_val (c : Fin n) :
 
 end TwistGrid
 
-/-- With no twisted column, the intermediate grid is the standard `(p + 1, q + 1)` torus link
+/-- With no twisted column, the intermediate grid is the standard $`(p + 1, q + 1)` torus link
 grid. -/
 private theorem twistGrid_zero : twistGrid p q 0 (Nat.zero_le _) rfl = torusLink p q := by
   refine GridDiagram.ext (GridState.ext fun c ↦ ?_) (GridState.ext fun c ↦ Fin.ext ?_)
@@ -119,8 +127,8 @@ private theorem twistGrid_zero : twistGrid p q 0 (Nat.zero_le _) rfl = torusLink
     · rw [torusLink_X_val_of_lt p q h]
       split_ifs <;> omega
 
-/-- With all `p + 1` columns twisted, the intermediate grid is the standard
-`(p + 1, (q + (p + 1)) + 1)` torus link grid. -/
+/-- With all $`p + 1` columns twisted, the intermediate grid is the standard
+$`(p + 1, (q + (p + 1)) + 1)` torus link grid. -/
 private theorem twistGrid_top :
     twistGrid p q (n := p + 1 + (q + (p + 1) + 1)) (p + 1) le_rfl (by omega) =
       torusLink p (q + (p + 1)) := by
@@ -135,11 +143,11 @@ private theorem twistGrid_top :
 
 /-! ### Sliding the first column to the right -/
 
-/-- The cycle `(0 1 ⋯ i)` on natural numbers. -/
+/-- The cycle $`(0 1 \cdots i)` on natural numbers. -/
 private def cycleVal (i c : ℕ) : ℕ :=
   if c < i then c + 1 else if c = i then 0 else c
 
-/-- The intermediate grid with its first column moved to position `i`. -/
+/-- The intermediate grid with its first column moved to position {lean}`i`. -/
 private noncomputable def twistSlide {n m : ℕ} (hm : m ≤ p + 1) (hn : n = p + 1 + (q + 1) + m)
     (i : Fin n) : GridDiagram n :=
   (twistGrid p q m hm hn).relabelColumns (Fin.cycleRange i).symm
@@ -179,7 +187,7 @@ private theorem twistSlide_succ (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     simp only [Fin.ext_iff, cycleVal]
     split_ifs <;> simp_all <;> omega
 
-/-- While the moving column passes a column `j < m`, the exchange is a cross-commutation. -/
+/-- While the moving column passes a column $`j < m`, the exchange is a cross-commutation. -/
 private theorem columnsInterleaving_twistSlide (i : Fin n) (hi : (i : ℕ) + 1 < m) :
     (twistSlide p q hm hn i).ColumnsInterleaving i (finRotate n i) := by
   rw [(Fin.ext (Fin.coe_finRotate_of_add_one_lt (by omega)) : finRotate n i = ⟨i + 1, by omega⟩),
@@ -189,7 +197,7 @@ private theorem columnsInterleaving_twistSlide (i : Fin n) (hi : (i : ℕ) + 1 <
     twistXRow, cycleVal]
   split_ifs <;> omega
 
-/-- Once the moving column passes the columns `m ≤ j ≤ p`, the exchanges are commutations. -/
+/-- Once the moving column passes the columns $`m \le j \le p`, the exchanges are commutations. -/
 private theorem columnsNoninterleaving_twistSlide (h0 : 0 < m) (i : Fin n)
     (hi₁ : m ≤ (i : ℕ) + 1) (hi₂ : (i : ℕ) + 1 ≤ p) :
     (twistSlide p q hm hn i).ColumnsNoninterleaving i (finRotate n i) := by
@@ -203,7 +211,7 @@ private theorem columnsNoninterleaving_twistSlide (h0 : 0 < m) (i : Fin n)
 end TwistSlide
 
 /-- At the end of the slide, the moving column sits just before the split column of an
-`X`-stabilization of the intermediate grid with one fewer twisted column. -/
+{name}`X`-stabilization of the intermediate grid with one fewer twisted column. -/
 private theorem twistSlide_last {n m : ℕ} (hm : m + 1 ≤ p + 1) (hn : n = p + 1 + (q + 1) + m) :
     twistSlide p q (n := n + 1) hm (by omega) ⟨p, by omega⟩ =
       (twistGrid p q m (by omega) hn).stabilizeX (⟨p, by omega⟩ : Fin n).castSucc 0
@@ -231,8 +239,8 @@ private theorem twistSlide_last {n m : ℕ} (hm : m + 1 ≤ p + 1) (hn : n = p +
 
 /-! ### Crossing-change distances -/
 
-/-- After `k ≤ m` exchanges of the slide of the first column, the grid link is at crossing-change
-distance at most `k` from the starting link. -/
+/-- After $`k \le m` exchanges of the slide of the first column, the grid link is at crossing-change
+distance at most {lean}`k` from the starting link. -/
 private theorem edist_twistSlide_le {n m : ℕ} (hm : m + 1 ≤ p + 1)
     (hn' : n = p + 1 + (q + 1) + (m + 1)) (k : ℕ) (hk : k ≤ m) :
     GridLink.crossingChangeGraph.edist
@@ -253,7 +261,7 @@ private theorem edist_twistSlide_le {n m : ℕ} (hm : m + 1 ≤ p + 1)
         · exact ih (by omega)
         · exact hstep.isCrossingChange.edist_le_one
 
-/-- The exchanges of the slide of the first column after the `m`th do not change the link. -/
+/-- The exchanges of the slide of the first column after the {lean}`m`th do not change the link. -/
 private theorem toGridLink_twistSlide_eq {n m : ℕ} (hm : m + 1 ≤ p + 1)
     (hn' : n = p + 1 + (q + 1) + (m + 1)) (k : ℕ) (hk₁ : m ≤ k) (hk₂ : k ≤ p) :
     (twistSlide p q hm hn' ⟨m, by omega⟩).toGridLink =
@@ -266,7 +274,7 @@ private theorem toGridLink_twistSlide_eq {n m : ℕ} (hm : m + 1 ≤ p + 1)
     exact movesTo_swapColumns _ _ <| columnsNoninterleaving_twistSlide hm hn' (by omega) _
       (by simp only; omega) (by simp only; omega)
 
-/-- From `m + 1` twisted columns to `m`, at most `m` crossing changes are needed. -/
+/-- From $`m + 1` twisted columns to {lean}`m`, at most {lean}`m` crossing changes are needed. -/
 private theorem edist_twistGrid_succ_le {n m : ℕ} (hm : m + 1 ≤ p + 1)
     (hn : n = p + 1 + (q + 1) + m) :
     GridLink.crossingChangeGraph.edist
@@ -281,8 +289,8 @@ private theorem edist_twistGrid_succ_le {n m : ℕ} (hm : m + 1 ≤ p + 1)
     ← toGridLink_twistSlide_eq p q hm hn' p (by omega) le_rfl]
   exact edist_twistSlide_le p q hm hn' m le_rfl
 
-/-- The intermediate grid with `m` twisted columns is at most `m choose 2` crossing changes away
-from the standard `(p + 1, q + 1)` torus link grid. -/
+/-- The intermediate grid with {lean}`m` twisted columns is at most {lean}`m.choose 2` crossing
+changes away from the standard $`(p + 1, q + 1)` torus link grid. -/
 private theorem edist_twistGrid_le (m : ℕ) (hm : m ≤ p + 1) {n : ℕ}
     (hn : n = p + 1 + (q + 1) + m) :
     GridLink.crossingChangeGraph.edist (twistGrid p q m hm hn).toGridLink
@@ -304,10 +312,11 @@ end GridDiagram
 
 namespace GridLink
 
-/-- **Removing a full twist from a torus link costs `(p + 1) choose 2` crossing changes.** The grid
-links of the standard grids of the `(p + 1, (q + (p + 1)) + 1)` and the `(p + 1, q + 1)` torus
-links are at distance at most `(p + 1) choose 2` in the crossing change graph: the former has one
-more full twist on its `p + 1` strands, and changing the crossings of a half twist removes it. -/
+/-- *Removing a full twist from a torus link costs {lean}`(p + 1).choose 2` crossing changes.* The
+grid links of the standard grids of the $`(p + 1, (q + (p + 1)) + 1)` and the $`(p + 1, q + 1)`
+torus links are at distance at most {lean}`(p + 1).choose 2` in the crossing change graph: the
+former has one more full twist on its $`p + 1` strands, and changing the crossings of a half twist
+removes it. -/
 theorem crossingChangeGraph_edist_torusLink_add_le (p q : ℕ) :
     crossingChangeGraph.edist (GridDiagram.torusLink p (q + (p + 1))).toGridLink
       (GridDiagram.torusLink p q).toGridLink ≤ (p + 1).choose 2 := by

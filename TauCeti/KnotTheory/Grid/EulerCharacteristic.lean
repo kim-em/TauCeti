@@ -11,67 +11,76 @@ public import TauCeti.KnotTheory.Grid.Determinant
 public import TauCeti.KnotTheory.Grid.Grading.Complex
 import Mathlib.Algebra.MonoidAlgebra.MapDomain
 import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Euler characteristic of the grid chain module
 
-`Grading/Chain.lean` decomposes the grid chain module of a diagram with an odd number of link
-components into its homogeneous pieces, one for each pair (`O`-Maslov grading, Alexander grading),
-and `Determinant.lean` evaluates the alternating Alexander state sum of a grid diagram as a
-determinant. This file joins the two: the graded Euler characteristic of the bigraded grid chain
-module *is* the state sum, hence is a normalized grid-determinant expression.
+{module}`TauCeti.KnotTheory.Grid.Grading.Chain` decomposes the grid chain module of a diagram with
+an odd number of link components into its homogeneous pieces, one for each pair ($`O`-Maslov
+grading, Alexander grading), and {module}`TauCeti.KnotTheory.Grid.Determinant` evaluates the
+alternating Alexander state sum of a grid diagram as a determinant. This file joins the two: the
+graded Euler characteristic of the bigraded grid chain module _is_ the state sum, hence is a
+normalized grid-determinant expression.
 
-Freezing one Alexander degree `a` leaves a module graded by the `O`-Maslov degree alone, and its
-Euler characteristic is Mathlib's `GradedObject.eulerChar` for the complex shape
-`ComplexShape.down ℤ`, the shape of a differential dropping the Maslov grading by one. That
-integer, `OddComponentGridDiagram.alexanderEulerChar`, is the alternating count of grid states in
-Alexander degree `a` weighted by the parity of their Maslov grading. Applying the generic
-`Bigraded.euler` map to the rank Poincaré series and then doubling its Alexander exponents gives
-`OddComponentGridDiagram.gradedEulerChar`.
+Freezing one Alexander degree $`a` leaves a module graded by the $`O`-Maslov degree alone, and its
+Euler characteristic is Mathlib's {name}`GradedObject.eulerChar` for the complex shape
+{lean}`ComplexShape.down ℤ`, the shape of a differential dropping the Maslov grading by one. That
+integer,
+{forward (full := TauCeti.OddComponentGridDiagram.alexanderEulerChar)}`OddComponentGridDiagram.alexanderEulerChar`,
+is the alternating count of grid states in Alexander degree $`a` weighted by the parity of their
+Maslov grading. Applying the generic {name (full := TauCeti.Bigraded.euler)}`Bigraded.euler` map to
+the rank Poincaré series and then doubling its Alexander exponents gives
+{forward (full := TauCeti.OddComponentGridDiagram.gradedEulerChar)}`OddComponentGridDiagram.gradedEulerChar`.
 
-Two conventions are inherited rather than reinvented. The grading variable `T` is a square root of
-the usual Alexander variable, exactly as in `Determinant.lean`: the summand in bidegree `(m, a)`
-contributes `(-1)^m T^{2a}`, so that the graded Euler characteristic lives in the same ring as the
-state sum and compares with the determinant on the nose. The Maslov grading is the one that the
-grid differential drops, which is why the alternating signs are read off `ComplexShape.down ℤ`.
+Two conventions are inherited rather than reinvented. The grading variable $`T` is a square root of
+the usual Alexander variable, exactly as in {module}`TauCeti.KnotTheory.Grid.Determinant`: the
+summand in bidegree $`(m, a)` contributes $`(-1)^m T^{2a}`, so that the graded Euler characteristic
+lives in the same ring as the state sum and compares with the determinant on the nose. The Maslov
+grading is the one that the grid differential drops, which is why the alternating signs are read off
+{lean}`ComplexShape.down ℤ`.
 
-The graded-object Euler characteristic is defined by ranks alone. Over `ZMod 2`, it is also the
-Euler characteristic of `OddComponentGridDiagram.gradedFullyBlockedComplex`, whose differential
-lowers the Maslov degree and preserves the Alexander degree. The comparison with the Euler
-characteristic of its homology remains a separate step.
+The graded-object Euler characteristic is defined by ranks alone. Over {lean}`ZMod 2`, it is also
+the Euler characteristic of
+{name (full := TauCeti.OddComponentGridDiagram.gradedFullyBlockedComplex)}`OddComponentGridDiagram.gradedFullyBlockedComplex`,
+whose differential lowers the Maslov degree and preserves the Alexander degree. The comparison with
+the Euler characteristic of its homology remains a separate step.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.alexanderGradedObject`: the Maslov-graded object of a fixed
-  Alexander degree.
-* `TauCeti.OddComponentGridDiagram.alexanderEulerChar`: its Euler characteristic.
-* `TauCeti.OddComponentGridDiagram.bigradedPoincareSeries`: the Poincaré series of the grid chain
-  module in its (`O`-Maslov, Alexander) bidegrees.
-* `TauCeti.OddComponentGridDiagram.gradedEulerChar`: the graded Euler characteristic of the
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderGradedObject`: the Maslov-graded object of a
+  fixed Alexander degree.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderEulerChar`: its Euler characteristic.
+* {forward}`TauCeti.OddComponentGridDiagram.bigradedPoincareSeries`: the Poincaré series of the grid
+  chain module in its ($`O`-Maslov, Alexander) bidegrees.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedEulerChar`: the graded Euler characteristic of the
   bigraded grid chain module, as a Laurent polynomial in the square root of the Alexander variable.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.eulerChar_gradedFullyBlockedComplex`: the graded complex has
-  Euler characteristic `alexanderEulerChar (ZMod 2) a` in Alexander degree `a`.
-* `TauCeti.OddComponentGridDiagram.alexanderEulerChar_eq_sum_states`: the Euler characteristic in
-  one Alexander degree is the alternating count of the grid states of that degree.
-* `TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum`: the graded Euler characteristic is
-  the alternating Alexander state sum.
-* `TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_smul_T_mul_det_weightMatrix`: the graded Euler
-  characteristic is a sign times a monomial times the grid determinant.
-* `TauCeti.OddComponentGridDiagram.sum_alexanderEulerChar_eq_zero`: the ungraded Euler
+* {forward}`TauCeti.OddComponentGridDiagram.eulerChar_gradedFullyBlockedComplex`: the graded complex
+  has Euler characteristic {forward}`TauCeti.OddComponentGridDiagram.alexanderEulerChar` with
+  coefficients {lean}`ZMod 2` at $`a` in Alexander degree $`a`.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderEulerChar_eq_sum_states`: the Euler
+  characteristic in one Alexander degree is the alternating count of the grid states of that degree.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_stateSum`: the graded Euler
+  characteristic is the alternating Alexander state sum.
+* {forward}`TauCeti.OddComponentGridDiagram.gradedEulerChar_eq_smul_T_mul_det_weightMatrix`: the
+  graded Euler characteristic is a sign times a monomial times the grid determinant.
+* {forward}`TauCeti.OddComponentGridDiagram.sum_alexanderEulerChar_eq_zero`: the ungraded Euler
   characteristic of a grid chain module of size at least two vanishes.
-* `TauCeti.OddComponentGridDiagram.alexanderEulerChar_eq_coeff_smul_T_mul_det_weightMatrix`: the
-  Euler characteristic of an Alexander degree is the corresponding coefficient of the normalized
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderEulerChar_eq_coeff_smul_T_mul_det_weightMatrix`:
+  the Euler characteristic of an Alexander degree is the corresponding coefficient of the normalized
   grid determinant expression.
 
 ## References
 
 This is the Euler characteristic side of the identification of the graded Euler characteristic of
 grid homology with the Alexander polynomial via the grid determinant formula; the grid determinant
-side is `Determinant.lean`. The conventions follow Ozsváth--Stipsicz--Szabó, *Grid Homology for
-Knots and Links*, Chapter 3.3 and Chapter 4.
+side is {module}`TauCeti.KnotTheory.Grid.Determinant`. The conventions follow
+Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3.3 and Chapter 4.
 -/
 
 public section
@@ -100,19 +109,19 @@ private theorem filter_bidegree_eq (a m : ℤ) :
 
 /-! ### The Euler characteristic of one Alexander degree -/
 
-/-- The `O`-Maslov-graded object underlying the grid chain module in a fixed Alexander degree. -/
+/-- The $`O`-Maslov-graded object underlying the grid chain module in a fixed Alexander degree. -/
 noncomputable def alexanderGradedObject (R : Type*) [Ring R] (a : ℤ) :
     GradedObject ℤ (ModuleCat R) :=
   fun m => ModuleCat.of R (G.BigradedChainPiece R (m, a))
 
-/-- The degree-`m` component of the Maslov-graded object in Alexander degree `a`. -/
+/-- The degree-{lean}`m` component of the Maslov-graded object in Alexander degree {lean}`a`. -/
 @[simp]
 theorem alexanderGradedObject_apply (R : Type*) [Ring R] (a m : ℤ) :
     G.alexanderGradedObject R a m = ModuleCat.of R (G.BigradedChainPiece R (m, a)) := by
   rw [alexanderGradedObject]
 
-/-- The rank of the Maslov-graded object in degree `m` is the number of grid states of bidegree
-`(m, a)`. -/
+/-- The rank of the Maslov-graded object in degree {lean}`m` is the number of grid states of
+bidegree $`(m, a)`. -/
 theorem finrank_alexanderGradedObject (R : Type*) [Ring R] [StrongRankCondition R] (a m : ℤ) :
     Module.finrank R (G.alexanderGradedObject R a m) =
       (Finset.univ.filter fun x : GridState n => G.bidegree x = (m, a)).card := by
@@ -130,16 +139,17 @@ private theorem finrankSupport_alexanderGradedObject_subset (R : Type*) [Ring R]
   exact hm (Finset.mem_coe.2 ((G.mem_maslovSupport_iff a m).2 ⟨x, hx⟩))
 
 /-- The Euler characteristic of the grid chain module in a fixed Alexander degree, taken with
-respect to the `O`-Maslov grading.
+respect to the $`O`-Maslov grading.
 
-The complex shape is `ComplexShape.down ℤ` because the grid differential drops the Maslov
+The complex shape is {lean}`ComplexShape.down ℤ` because the grid differential drops the Maslov
 grading by one. -/
 noncomputable def alexanderEulerChar (R : Type*) [Ring R] (a : ℤ) : ℤ :=
   GradedObject.eulerChar (ComplexShape.down ℤ) (G.alexanderGradedObject R a)
 
-/-- The Euler characteristic of `gradedFullyBlockedComplex a` equals
-`alexanderEulerChar (ZMod 2) a`. Its identification with the alternating state count is given by
-`alexanderEulerChar_eq_sum_states`. -/
+/-- The Euler characteristic of {forward_lean}`gradedFullyBlockedComplex a` equals
+{forward}`TauCeti.OddComponentGridDiagram.alexanderEulerChar` with coefficients {lean}`ZMod 2` at
+$`a`. Its identification with the alternating state count is given by
+{forward}`alexanderEulerChar_eq_sum_states`. -/
 @[simp]
 theorem eulerChar_gradedFullyBlockedComplex (a : ℤ) :
     (G.gradedFullyBlockedComplex a).eulerChar = G.alexanderEulerChar (ZMod 2) a := by
@@ -162,7 +172,7 @@ theorem alexanderEulerChar_eq_sum_maslovSupport (R : Type*) [Ring R] [StrongRank
       ComplexShape.eulerCharSignsDownInt_χ]
 
 /-- The Euler characteristic of an Alexander degree is the alternating count of the grid states of
-that degree, weighted by the parity of their `O`-Maslov grading. -/
+that degree, weighted by the parity of their $`O`-Maslov grading. -/
 theorem alexanderEulerChar_eq_sum_states (R : Type*) [Ring R] [StrongRankCondition R] (a : ℤ) :
     G.alexanderEulerChar R a =
       ∑ x ∈ Finset.univ.filter fun x : GridState n => G.alexanderℤ x = a,
@@ -206,7 +216,7 @@ theorem alexanderEulerChar_eq_zero_of_notMem (R : Type*) [Ring R] {a : ℤ}
 /-! ### The graded Euler characteristic -/
 
 /-- The Poincaré series of the bigraded grid chain module in the standard
-(`O`-Maslov, Alexander) convention. -/
+($`O`-Maslov, Alexander) convention. -/
 noncomputable def bigradedPoincareSeries (R : Type*) [Semiring R] : Bigraded.Series :=
   ∑ g ∈ G.bidegreeSupport, AddMonoidAlgebra.single g
     (Module.finrank R (G.BigradedChainPiece R g))
@@ -224,7 +234,7 @@ theorem coeff_bigradedPoincareSeries (R : Type*) [Semiring R] [StrongRankConditi
       Nat.eq_zero_of_not_pos fun h => hg ((G.finrank_bigradedChainPiece_pos_iff R g).1 h)
     simp [bigradedPoincareSeries, Finsupp.single_apply, hg, hzero]
 
-/-- The total dimension of the grid-chain Poincaré series is the number `n!` of grid states. -/
+/-- The total dimension of the grid-chain Poincaré series is the number $`n!` of grid states. -/
 @[simp]
 theorem totalDim_bigradedPoincareSeries (R : Type*) [Semiring R] [StrongRankCondition R] :
     Bigraded.totalDim (G.bigradedPoincareSeries R) = n.factorial := by
@@ -236,22 +246,23 @@ theorem totalDim_bigradedPoincareSeries (R : Type*) [Semiring R] [StrongRankCond
 private noncomputable def doubleExponents : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹] :=
   AddMonoidAlgebra.mapDomainRingHom ℤ (nsmulAddMonoidHom 2 : ℤ →+ ℤ)
 
-/-- Doubling exponents sends a Laurent monomial in degree `a` to one in degree `2a`. -/
+/-- Doubling exponents sends a Laurent monomial in degree {lean}`a` to one in degree $`2a`. -/
 private theorem doubleExponents_single (a z : ℤ) :
     doubleExponents (AddMonoidAlgebra.single a z) = AddMonoidAlgebra.single (2 * a) z := by
   rw [doubleExponents, AddMonoidAlgebra.mapDomainRingHom_apply,
     AddMonoidAlgebra.mapDomain_single]
   rfl
 
-/-- The graded Euler characteristic obtained by applying `Bigraded.euler` to the rank Poincaré
+/-- The graded Euler characteristic obtained by applying {name}`Bigraded.euler` to the rank Poincaré
 series of the bigraded grid chain module and then doubling every Alexander exponent.
 
-The grading variable `T` is a square root of the Alexander variable, as in `Determinant.lean`, so
-Alexander degree `a` contributes the monomial `T^{2a}`. -/
+The grading variable {name}`T` is a square root of the Alexander variable, as in
+{module}`TauCeti.KnotTheory.Grid.Determinant`, so Alexander degree $`a` contributes the monomial
+$`T^{2a}`. -/
 noncomputable def gradedEulerChar (R : Type*) [Semiring R] : ℤ[T;T⁻¹] :=
   doubleExponents (Bigraded.euler (G.bigradedPoincareSeries R))
 
-/-- **The graded Euler characteristic is the alternating Alexander state sum.** Regrouping the
+/-- *The graded Euler characteristic is the alternating Alexander state sum.* Regrouping the
 states of the diagram by their bidegree turns the rank-weighted sum over occupied degrees into the
 sum over states. -/
 theorem gradedEulerChar_eq_stateSum (R : Type*) [Semiring R] [StrongRankCondition R] :
@@ -283,8 +294,8 @@ theorem gradedEulerChar_eq_stateSum (R : Type*) [Semiring R] [StrongRankConditio
   rw [hC]
 
 /-- The graded Euler characteristic is the Alexander-graded Euler characteristic
-`TauCeti.Bigraded.euler` of the grid chain module after the substitution `T ↦ T ^ 2`, which doubles
-every exponent. -/
+{name}`TauCeti.Bigraded.euler` of the grid chain module after the substitution $`T \mapsto T^2`,
+which doubles every exponent. -/
 theorem gradedEulerChar_eq_mapDomainAlgHom (R : Type*) [Semiring R] :
     G.gradedEulerChar R = AddMonoidAlgebra.mapDomainAlgHom ℤ ℤ (AddMonoidHom.mulRight (2 : ℤ))
       (Bigraded.euler (G.bigradedPoincareSeries R)) := by
@@ -293,8 +304,8 @@ theorem gradedEulerChar_eq_mapDomainAlgHom (R : Type*) [Semiring R] :
   rw [gradedEulerChar, doubleExponents, h, AddMonoidAlgebra.mapDomainRingHom_apply,
     AddMonoidAlgebra.mapDomainAlgHom_apply]
 
-/-- **The graded Euler characteristic is a normalized grid-determinant expression.** Combining
-`OddComponentGridDiagram.gradedEulerChar_eq_stateSum` with the grid determinant formula, the
+/-- *The graded Euler characteristic is a normalized grid-determinant expression.* Combining
+{name}`OddComponentGridDiagram.gradedEulerChar_eq_stateSum` with the grid determinant formula, the
 graded Euler characteristic of the bigraded grid chain module is a sign times a monomial times the
 determinant of the weight matrix of the diagram. -/
 theorem gradedEulerChar_eq_smul_T_mul_det_weightMatrix (R : Type*) [Semiring R]
@@ -307,7 +318,7 @@ theorem gradedEulerChar_eq_smul_T_mul_det_weightMatrix (R : Type*) [Semiring R]
 /-- The ungraded Euler characteristic of the grid chain module vanishes on every grid of size at
 least two: the Euler characteristics of the Alexander degrees cancel.
 
-This is the graded Euler characteristic evaluated at `T = 1`, where the weight matrix of the
+This is the graded Euler characteristic evaluated at $`T = 1`, where the weight matrix of the
 determinant formula acquires two equal rows. -/
 theorem sum_alexanderEulerChar_eq_zero (R : Type*) [Ring R] [StrongRankCondition R] (hn : 2 ≤ n) :
     ∑ a ∈ G.alexanderSupport, G.alexanderEulerChar R a = 0 := by
@@ -356,8 +367,8 @@ theorem coeff_gradedEulerChar_of_odd (R : Type*) [Semiring R] {k : ℤ}
   simp only [nsmulAddMonoidHom_apply, nsmul_eq_mul, Nat.cast_ofNat] at hj
   omega
 
-/-- The graded Euler characteristic loses nothing: its coefficient in exponent `2a` is the Euler
-characteristic of Alexander degree `a`. -/
+/-- The graded Euler characteristic loses nothing: its coefficient in exponent $`2a` is the Euler
+characteristic of Alexander degree {lean}`a`. -/
 @[simp]
 theorem coeff_gradedEulerChar_two_mul (R : Type*) [Ring R] [StrongRankCondition R] (a : ℤ) :
     (G.gradedEulerChar R).coeff (2 * a) = G.alexanderEulerChar R a := by
@@ -375,8 +386,8 @@ theorem coeff_gradedEulerChar_two_mul (R : Type*) [Ring R] [StrongRankCondition 
     subst b
     exact (ha hb).elim
 
-/-- The coefficient of `T^a` in the Alexander-graded Euler characteristic of the grid chain
-module is the Euler characteristic of Alexander degree `a`. -/
+/-- The coefficient of $`T^a` in the Alexander-graded Euler characteristic of the grid chain
+module is the Euler characteristic of Alexander degree {lean}`a`. -/
 @[simp]
 theorem coeff_euler_bigradedPoincareSeries (R : Type*) [Ring R] [StrongRankCondition R] (a : ℤ) :
     (Bigraded.euler (G.bigradedPoincareSeries R)).coeff a = G.alexanderEulerChar R a := by
@@ -386,10 +397,10 @@ theorem coeff_euler_bigradedPoincareSeries (R : Type*) [Ring R] [StrongRankCondi
   exact (Finsupp.mapDomain_apply_of_injective (mul_left_injective₀ (two_ne_zero : (2 : ℤ) ≠ 0))
     _ a).symm
 
-/-- **The Euler characteristics of the Alexander degrees are the coefficients of the normalized
-grid-determinant expression.** The alternating count of grid states of Alexander degree `a`,
-weighted by the parity of their Maslov grading, is the coefficient of `T^{2a}` in the expression of
-`GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`. -/
+/-- *The Euler characteristics of the Alexander degrees are the coefficients of the normalized
+grid-determinant expression.* The alternating count of grid states of Alexander degree {lean}`a`,
+weighted by the parity of their Maslov grading, is the coefficient of $`T^{2a}` in the expression of
+{name}`GridDiagram.stateSum_eq_smul_T_mul_det_weightMatrix`. -/
 theorem alexanderEulerChar_eq_coeff_smul_T_mul_det_weightMatrix (R : Type*) [Ring R]
     [StrongRankCondition R] (a : ℤ) :
     G.alexanderEulerChar R a =

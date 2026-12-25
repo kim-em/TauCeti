@@ -7,35 +7,37 @@ module
 
 public import TauCeti.KnotTheory.Grid.XHomotopy.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal of the `X`-marking anticommutator
+# The diagonal of the $`X`-marking anticommutator
 
-This file computes the diagonal matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻`, where `H_k` is the
-`X`-marking homotopy of `TauCeti.KnotTheory.Grid.XHomotopy.Basic`.
+This file computes the diagonal matrix entries of $`\partial^- \circ H_k + H_k \circ \partial^-`,
+where $`H_k` is the $`X`-marking homotopy of {module}`TauCeti.KnotTheory.Grid.XHomotopy.Basic`.
 
-A two-step decomposition from a grid state `x` back to `x` covers a full vertical or horizontal
+A two-step decomposition from a grid state $`x` back to $`x` covers a full vertical or horizontal
 band of the torus, and its two rectangles cover disjoint squares. The decomposition is counted
-exactly when both rectangles are empty and the band carries a single `X`-marking, namely `X_k`. A
-vertical band carries one `X`-marking in each column it covers, and a horizontal band one in
-each row it covers, so it must be the column annulus of column `k` or the row annulus of the row
-of `X_k`, each one square thick. On a
-grid of size at least two, each thin annulus is cut by `x` into exactly one pair of rectangles,
-both automatically empty. The column annulus covers the single `O`-marking of column `k`, and the
-row annulus covers the `O`-marking in the row of `X_k`, so the diagonal entry is
-`V_k + V_j`, where `O_j` is the `O`-marking in the row of `X_k`
-(`sum_XHomotopyDecompositions_self`).
+exactly when both rectangles are empty and the band carries a single $`X`-marking, namely $`X_k`. A
+vertical band carries one $`X`-marking in each column it covers, and a horizontal band one in each
+row it covers, so it must be the column annulus of column $`k` or the row annulus of the row of
+$`X_k`, each one square thick. On a grid of size at least two, each thin annulus is cut by $`x` into
+exactly one pair of rectangles, both automatically empty. The column annulus covers the single
+$`O`-marking of column $`k`, and the row annulus covers the $`O`-marking in the row of $`X_k`, so
+the diagonal entry is $`V_k + V_j`, where $`O_j` is the $`O`-marking in the row of $`X_k`
+({forward (full := TauCeti.GridDiagram.sum_XHomotopyDecompositions_self)}`sum_XHomotopyDecompositions_self`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedDecompositionWeight_eq_prod_union`: the weight of a returning
-  pair of rectangles is a product over the band it covers.
-* `TauCeti.GridDiagram.sum_XHomotopyDecompositions_self`: on a grid of size at least two, the
-  diagonal entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻` are `V_k + V_j`.
+* {forward}`TauCeti.GridDiagram.unblockedDecompositionWeight_eq_prod_union`: the weight of a
+  returning pair of rectangles is a product over the band it covers.
+* {forward}`TauCeti.GridDiagram.sum_XHomotopyDecompositions_self`: on a grid of size at least two,
+  the diagonal entries of $`\partial^- \circ H_k + H_k \circ \partial^-` are $`V_k + V_j`.
 
 ## References
 
-The annular terms follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The annular terms follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 4.6.
 -/
 
@@ -50,7 +52,7 @@ open GridRectangleDecomposition GridRectangleBetween
 variable {n : ℕ} (G : GridDiagram n)
 
 /-- The weight of a returning pair of rectangles is the product, over the band of squares they
-cover together, of the variable of the column of each `O`-marked square. -/
+cover together, of the variable of the column of each {name}`O`-marked square. -/
 theorem unblockedDecompositionWeight_eq_prod_union (R : Type*) [CommSemiring R]
     {x : GridState n} (D : GridRectangleDecomposition x x) :
     G.unblockedDecompositionWeight R D =
@@ -66,16 +68,16 @@ section Annuli
 
 variable (x : GridState n)
 
-/-- The decomposition from `x` back to `x` whose two rectangles cover the column annulus of
-column `k`. -/
+/-- The decomposition from {lean}`x` back to {lean}`x` whose two rectangles cover the column annulus
+of column {lean}`k`. -/
 private def columnAnnulus (k : Fin n) (hk : k ≠ finRotate n k) :
     GridRectangleDecomposition x x where
   middle := x.swapColumns k (finRotate n k)
   first := ofSwapColumns x _ k (finRotate n k) hk rfl
   second := ofSwapColumns _ x k (finRotate n k) hk (GridState.swapColumns_swapColumns _ _ _).symm
 
-/-- The decomposition from `x` back to `x` whose two rectangles cover the row annulus of row
-`r`. -/
+/-- The decomposition from {lean}`x` back to {lean}`x` whose two rectangles cover the row annulus of
+row {lean}`r`. -/
 private def rowAnnulus (r : Fin n) (hr : r ≠ finRotate n r) :
     GridRectangleDecomposition x x where
   middle := x.swapColumns (x.transpose r) (x.transpose (finRotate n r))
@@ -130,7 +132,7 @@ end Annuli
 
 /-! ### The diagonal entries -/
 
-/-- The covered `X`-markings of a column band are the markings of its columns. -/
+/-- The covered {name}`X`-markings of a column band are the markings of its columns. -/
 private theorem product_univ_inter_XSet_eq_singleton_iff (k : Fin n) (s : Finset (Fin n)) :
     s ×ˢ Finset.univ ∩ G.XSet = {(k, G.X k)} ↔ s = {k} := by
   constructor
@@ -148,7 +150,7 @@ private theorem product_univ_inter_XSet_eq_singleton_iff (k : Fin n) (s : Finset
     · rintro rfl
       exact ⟨rfl, rfl⟩
 
-/-- The covered `X`-markings of a row band are the markings of its rows. -/
+/-- The covered {name}`X`-markings of a row band are the markings of its rows. -/
 private theorem univ_product_inter_XSet_eq_singleton_iff (k : Fin n) (s : Finset (Fin n)) :
     Finset.univ ×ˢ s ∩ G.XSet = {(k, G.X k)} ↔ s = {G.X k} := by
   constructor
@@ -173,8 +175,8 @@ private theorem univ_product_inter_XSet_eq_singleton_iff (k : Fin n) (s : Finset
     · rintro rfl
       exact ⟨rfl, rfl⟩
 
-/-- On a grid of size at least two, the decompositions from `x` back to `x` counted by
-`∂⁻ ∘ H_k + H_k ∘ ∂⁻` are exactly the two thin annuli through `X_k`. -/
+/-- On a grid of size at least two, the decompositions from {lean}`x` back to {lean}`x` counted by
+$`\partial^- \circ H_k + H_k \circ \partial^-` are exactly the two thin annuli through $`X_k`. -/
 private theorem XHomotopyDecompositions_self (hn : 1 < n) (k : Fin n) (x : GridState n) :
     G.XHomotopyDecompositions k x x =
       {columnAnnulus x k (Grid.finRotate_ne_self hn k).symm,
@@ -221,9 +223,10 @@ private theorem XHomotopyDecompositions_self (hn : 1 < n) (k : Fin n) (x : GridS
     · refine ⟨(rowAnnulus_isEmpty x _ _).1, (rowAnnulus_isEmpty x _ _).2, ?_⟩
       rw [rowAnnulus_coveredSquares, univ_product_inter_XSet_eq_singleton_iff]
 
-/-- On a grid of size at least two, the diagonal matrix entries of `∂⁻ ∘ H_k + H_k ∘ ∂⁻` are
-`V_k + V_j`, where `O_j` is the `O`-marking in the row of `X_k`: the column annulus through
-`X_k` covers `O_k` and the row annulus through `X_k` covers `O_j`. -/
+/-- On a grid of size at least two, the diagonal matrix entries of
+$`\partial^- \circ H_k + H_k \circ \partial^-` are $`V_k + V_j`, where $`O_j` is the
+{name}`O`-marking in the row of $`X_k`: the column annulus through $`X_k` covers $`O_k` and the row
+annulus through $`X_k` covers $`O_j`. -/
 theorem sum_XHomotopyDecompositions_self (R : Type*) [CommSemiring R] (hn : 1 < n) (k : Fin n)
     (x : GridState n) :
     ∑ D ∈ G.XHomotopyDecompositions k x x, G.unblockedDecompositionWeight R D =

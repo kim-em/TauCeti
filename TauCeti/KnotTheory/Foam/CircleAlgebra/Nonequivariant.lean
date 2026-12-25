@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.RingTheory.MvPolynomial.Tower
 
+set_option doc.verso true
+
 /-!
 # Nonequivariant circle algebras
 
@@ -20,10 +22,10 @@ recovers the quotient of symmetric polynomials by the complete symmetric functio
 the rectangle width. The comparison identifies the specified Schur determinants, giving
 a rectangular Schur basis over every commutative ring.
 
-The presentation follows H. Wu, *Equivariant colored sl(N)-homology for links*,
+The presentation follows H. Wu, _Equivariant colored sl(N)-homology for links_,
 arXiv:1002.2662v2, §2.3. The Schur basis uses the algebraic Grassmannian presentation
-of W. Fulton, *Young Tableaux*, §9.4, as formalized in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Grassmannian.Basic`.
+of W. Fulton, _Young Tableaux_, §9.4, as formalized in
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Grassmannian.Basic`.
 -/
 
 public section
@@ -166,7 +168,7 @@ private theorem fromNonequivariant_symmetricTo (p : symmetricSubalgebra (Fin a) 
 namespace Nonequivariant
 
 /-- The zero-parameter Chern presentation is the classical symmetric-polynomial quotient
-by `h_{N-a+1}, …, h_N`. The first Chern family maps to the elementary symmetric classes. -/
+by $`h_{N-a+1}, \ldots, h_N`. The first Chern family maps to the elementary symmetric classes. -/
 def grassmannianEquiv (ha : a ≤ N) : Nonequivariant R N a ≃ₐ[R]
     (symmetricSubalgebra (Fin a) R ⧸ grassmannianIdeal a (N - a) R) :=
   AlgEquiv.ofAlgHom (fromNonequivariant R N a) (toNonequivariant R N a ha)

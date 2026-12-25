@@ -8,21 +8,26 @@ module
 public import TauCeti.KnotTheory.Grid.Homology.Series.SimplyBlocked
 public import TauCeti.KnotTheory.Grid.SmallGrid.SimplyBlocked.Bigrading
 
+set_option doc.verso true
+
 /-!
 # The simply blocked series of the two-by-two unknot
 
-The standard two-by-two toroidal grid has simply blocked homology equal to the coefficient
-field in bidegree `(O-Maslov, Alexander) = (0, 0)`. This file computes its Poincaré series and
-Alexander-graded Euler characteristic as `1` over any field of characteristic two.
+The standard two-by-two toroidal grid has simply blocked homology equal to the coefficient field in
+bidegree $`(\operatorname{O\text{-}Maslov}, \operatorname{Alexander}) = (0, 0)`. This file computes
+its Poincaré series and Alexander-graded Euler characteristic as $`1` over any field of
+characteristic two.
 
-The equivalence `GridDiagram.twoByTwoSimplyBlockedHomologyEquiv` identifies homology with
-the coefficient field. It sends the class of the cycle `GridDiagram.twoByTwoSimplyBlockedCycle`
-to `1`, and the surviving variable acts by zero. The homogeneous piece at `(0, 0)` is
+The equivalence
+{name (full := TauCeti.GridDiagram.twoByTwoSimplyBlockedHomologyEquiv)}`GridDiagram.twoByTwoSimplyBlockedHomologyEquiv`
+identifies homology with the coefficient field. It sends the class of the cycle
+{name (full := TauCeti.GridDiagram.twoByTwoSimplyBlockedCycle)}`GridDiagram.twoByTwoSimplyBlockedCycle`
+to $`1`, and the surviving variable acts by zero. The homogeneous piece at $`(0, 0)` is
 one-dimensional, and all other pieces vanish.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3--4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3--4.6.
 -/
 
 public section
@@ -50,7 +55,7 @@ private noncomputable def twoByTwoHomologyCoefficientEquiv :
   exact (twoByTwoSimplyBlockedHomologyEquiv R).restrictScalars R
 
 /-- The simply blocked Poincaré series of the standard two-by-two unknot is one copy of the
-coefficient field in bidegree `(0, 0)`. -/
+coefficient field in bidegree $`(0, 0)`. -/
 @[simp]
 theorem bigradedSimplyBlockedHomologyPoincareSeries_twoByTwo :
     twoByTwo.isKnot_of_two.bigradedSimplyBlockedHomologyPoincareSeries R 0 = 1 := by

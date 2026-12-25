@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of relative entropy along density convergence
 
-For a finite reference measure `ρ`, relative entropy is lower semicontinuous along sequences of
-measures whose Radon–Nikodym densities with respect to `ρ` converge `ρ`-almost everywhere: the
-measure with the limit density has relative entropy at most the `liminf` of the entropies. The
-proof is Fatou's lemma applied to the entropy integrand `InformationTheory.klFun` of the
+For a finite reference measure $`\rho`, relative entropy is lower semicontinuous along sequences of
+measures whose Radon–Nikodym densities with respect to $`\rho` converge $`\rho`-almost everywhere:
+the measure with the limit density has relative entropy at most the $`\liminf` of the entropies. The
+proof is Fatou's lemma applied to the entropy integrand {name}`InformationTheory.klFun` of the
 densities.
 
 ## Main results
 
-* `TauCeti.klDiv_withDensity_le_liminf`: if the densities of measures `p n` converge
-  `ρ`-almost everywhere to `g`, then `klDiv (ρ.withDensity g) ρ` is at most
-  `liminf (klDiv (p n) ρ)`.
+* {forward}`TauCeti.klDiv_withDensity_le_liminf`: if the densities of measures $`p(n)` converge
+  $`\rho`-almost everywhere to $`g`, then
+  {forward_lean (ns := TauCeti)}`InformationTheory.klDiv (MeasureTheory.Measure.withDensity ρ g) ρ`
+  is at most $`\liminf(\operatorname{klDiv}(p(n), \rho))`.
 -/
 
 public section
@@ -30,10 +34,11 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Lower semicontinuity of relative entropy along density convergence.** If the densities
-`(p n).rnDeriv ρ` of measures `p n` converge `ρ`-almost everywhere to `g`, then the measure with
-density `g` has relative entropy at most the `liminf` of the relative entropies `klDiv (p n) ρ`,
-by Fatou's lemma. A measure which is not absolutely continuous has infinite entropy. -/
+/-- *Lower semicontinuity of relative entropy along density convergence.* If the densities
+$`\operatorname{rnDeriv}(p(n), \rho)` of measures $`p(n)` converge {lean}`ρ`-almost everywhere
+to {lean}`g`, then the measure with density {lean}`g` has relative entropy at most the
+{name}`liminf` of the relative entropies $`\operatorname{klDiv}(p(n), \rho)`, by Fatou's lemma.
+A measure which is not absolutely continuous has infinite entropy. -/
 theorem klDiv_withDensity_le_liminf {α : Type*} [MeasurableSpace α] {ρ : Measure α}
     {p : ℕ → Measure α} {g : α → ℝ}
     [IsFiniteMeasure ρ] [IsFiniteMeasure (ρ.withDensity fun z ↦ ENNReal.ofReal (g z))]

@@ -7,49 +7,56 @@ module
 
 public import TauCeti.KnotTheory.Grid.Stabilization.Rectangle
 public import TauCeti.KnotTheory.Grid.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unblocked complex of a stabilized grid
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization that splits the
-`X`-marking of column `s` by inserting a new column immediately before `s` and a new row
-immediately below that marking. In `G'` the new `2 × 2` block is centred at the grid point
-`c = (s.succ, (G.X s).succ)`: its two `X`-markings lie in the squares northwest and southeast
-of `c`, the new `O`-marking in the square southwest of `c`, and the square northeast of `c` is
-empty.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let
+$`G' = \operatorname{stabilizeX}_G(\operatorname{castSucc}(s), \operatorname{castSucc}(X(s)), s)` be
+the stabilization that splits the $`X`-marking of column $`s` by inserting a new column immediately
+before $`s` and a new row immediately below that marking. In $`G'` the new $`2 \times 2` block is
+centred at the grid point $`c = (\operatorname{succ}(s), \operatorname{succ}(X(s)))`: its two
+$`X`-markings lie in the squares northwest and southeast of $`c`, the new $`O`-marking in the square
+southwest of $`c`, and the square northeast of $`c` is empty.
 
-The grid states of `G'` split into those that contain `c`, denoted `I`, and the others, denoted
-`N`. This file proves two coefficient-level facts about the unblocked differential `∂⁻` of
-`G'`. They are the ingredients of the presentation of `GC⁻(G')` as the mapping cone of the
-component `I → N` of `∂⁻` in `TauCeti.KnotTheory.Grid.Stabilization.Cone`, with the `I` block
-identified with `GC⁻(G)` over one more variable; this is the form in which Ozsváth, Stipsicz and
-Szabó compare the stabilized complex with `GC⁻(G)`.
+The grid states of $`G'` split into those that contain $`c`, denoted $`I`, and the others, denoted
+$`N`. This file proves two coefficient-level facts about the unblocked differential $`\partial^-` of
+$`G'`. They are the ingredients of the presentation of $`\operatorname{GC}^-(G')` as the mapping
+cone of the component $`I \to N` of $`\partial^-` in
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Cone`, with the $`I` block identified with
+$`\operatorname{GC}^-(G)` over one more variable; this is the form in which Ozsváth, Stipsicz and
+Szabó compare the stabilized complex with $`\operatorname{GC}^-(G)`.
 
-* **The `N`-to-`I` coefficient block vanishes.** A rectangle from a state outside `I` to a state
-  in `I` has `c` as a corner, so it covers one of the two `X`-marked squares of the block. Hence
-  `∂⁻` has no matrix coefficient from `N` to `I` (`unblockedCoefficient_stabilizeX_eq_zero`).
-* **The `I` coefficient block agrees with `GC⁻(G)` over one more variable.** Every state of `I`
-  is obtained from a unique state of `G` by inserting `c` (`GridState.insertPoint`), and inserting
-  `c` identifies the rectangles counted by `∂⁻` between states in `I` with those counted by
-  `∂⁻` on `GC⁻(G)`. The two
-  `X`-markings of the block cover exactly the squares that the `X`-marking of column `s` covers
-  in `G`, and a rectangle avoiding them never covers `c` or the new `O`-marking. So the matrix
-  coefficients agree after renaming the variables of `G` into those of `G'`; the variable of
-  the new `O`-marking never occurs (`unblockedCoefficient_stabilizeX_insertPoint`).
+* *The $`N`-to-$`I` coefficient block vanishes.* A rectangle from a state outside $`I` to a state in
+  $`I` has $`c` as a corner, so it covers one of the two $`X`-marked squares of the block. Hence
+  $`\partial^-` has no matrix coefficient from $`N` to $`I`
+  ({forward (full := TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_eq_zero)}`unblockedCoefficient_stabilizeX_eq_zero`).
+* *The $`I` coefficient block agrees with $`\operatorname{GC}^-(G)` over one more variable.* Every
+  state of $`I` is obtained from a unique state of $`G` by inserting $`c`
+  ({name (full := TauCeti.GridState.insertPoint)}`GridState.insertPoint`), and inserting $`c`
+  identifies the rectangles counted by $`\partial^-` between states in $`I` with those counted by
+  $`\partial^-` on $`\operatorname{GC}^-(G)`. The two $`X`-markings of the block cover exactly the
+  squares that the $`X`-marking of column $`s` covers in $`G`, and a rectangle avoiding them never
+  covers $`c` or the new $`O`-marking. So the matrix coefficients agree after renaming the variables
+  of $`G` into those of $`G'`; the variable of the new $`O`-marking never occurs
+  ({forward (full := TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_insertPoint)}`unblockedCoefficient_stabilizeX_insertPoint`).
 
 ## Main results
 
-* `TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_insertPoint`: the matrix coefficients of
-  `∂⁻` between states containing `c` are the renamed coefficients of `∂⁻` for `G`.
-* `TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_eq_zero`: `∂⁻` has no matrix coefficient
-  from a state not containing `c` to a state containing it.
+* {forward}`TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_insertPoint`: the matrix
+  coefficients of $`\partial^-` between states containing $`c` are the renamed coefficients of
+  $`\partial^-` for $`G`.
+* {forward}`TauCeti.GridDiagram.unblockedCoefficient_stabilizeX_eq_zero`: $`\partial^-` has no
+  matrix coefficient from a state not containing $`c` to a state containing it.
 
 ## References
 
 These coefficient identities are part of the stabilization-invariance argument in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2, where the complex of
-the stabilized diagram is identified with a mapping cone built from the complex of `G`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, where the complex of
+the stabilized diagram is identified with a mapping cone built from the complex of $`G`.
 -/
 
 public section
@@ -65,9 +72,9 @@ variable {n : ℕ} (G : GridDiagram n) (s : Fin n)
 open GridRectangleBetween
 
 variable {s} in
-/-- A rectangle between states containing the centre `c = (s.succ, (G.X s).succ)` of the new
-block avoids the `X`-markings of the stabilization exactly when the rectangle it is transported
-from avoids the `X`-markings of `G`. -/
+/-- A rectangle between states containing the centre $`c` = {lean}`(s.succ, (G.X s).succ)` of the
+new block avoids the {name}`X`-markings of the stabilization exactly when the rectangle it is
+transported from avoids the {name}`X`-markings of {lean}`G`. -/
 theorem disjoint_XSet_stabilizeX_insertPoint {x y : GridState n} (R : GridRectangleBetween x y) :
     Disjoint (R.insertPoint s.succ (G.X s).succ).toGridRectangle.coveredSquares
         (G.stabilizeX s.castSucc (G.X s).castSucc s).XSet ↔
@@ -84,9 +91,9 @@ theorem disjoint_XSet_stabilizeX_insertPoint {x y : GridState n} (R : GridRectan
     exact h _ _ rfl hc
 
 variable {s} in
-/-- If a transported rectangle avoids the split `X`-square, it covers the `O`-markings of the old
-columns of the stabilization that the original rectangle covers in `G`, and never the new
-`O`-marking. -/
+/-- If a transported rectangle avoids the split {name}`X`-square, it covers the {name}`O`-markings
+of the old columns of the stabilization that the original rectangle covers in {lean}`G`, and never
+the new {name}`O`-marking. -/
 @[simp]
 theorem OColumns_stabilizeX_insertPoint {x y : GridState n} {R : GridRectangleBetween x y}
     (hXs : (s, G.X s) ∉ R.toGridRectangle.coveredSquares) :
@@ -108,7 +115,7 @@ theorem OColumns_stabilizeX_insertPoint {x y : GridState n} {R : GridRectangleBe
 variable (R : Type*) [CommSemiring R]
 
 variable {s} in
-/-- If a transported rectangle avoids the split `X`-square, its weight is the weight of the
+/-- If a transported rectangle avoids the split {name}`X`-square, its weight is the weight of the
 original rectangle with the variables renamed into those of the stabilization. -/
 @[simp]
 theorem OMonomial_stabilizeX_insertPoint {x y : GridState n} {r : GridRectangleBetween x y}
@@ -121,9 +128,9 @@ theorem OMonomial_stabilizeX_insertPoint {x y : GridState n} {r : GridRectangleB
   simp [Finsupp.mapDomain_single]
 
 variable {s} in
-/-- Transporting along the insertion of the centre `c = (s.succ, (G.X s).succ)` identifies the
-rectangles counted by the unblocked differential of `G` with those counted by the unblocked
-differential of the stabilization between states containing `c`. -/
+/-- Transporting along the insertion of the centre $`c` = {lean}`(s.succ, (G.X s).succ)` identifies
+the rectangles counted by the unblocked differential of {lean}`G` with those counted by the
+unblocked differential of the stabilization between states containing $`c`. -/
 theorem mem_unblockedRectangles_stabilizeX_insertPoint {x y : GridState n}
     (r : GridRectangleBetween x y) :
     r.insertPoint s.succ (G.X s).succ ∈
@@ -146,8 +153,9 @@ theorem mem_unblockedRectangles_stabilizeX_insertPoint {x y : GridState n}
   exact Finset.disjoint_left.mp h.2 hcov ((G.mem_XSet _).mpr rfl)
 
 variable {s} in
-/-- Transporting along the insertion of the centre `c = (s.succ, (G.X s).succ)` identifies the
-fully blocked rectangles of `G` with those of the stabilization between states containing `c`. -/
+/-- Transporting along the insertion of the centre $`c` = {lean}`(s.succ, (G.X s).succ)` identifies
+the fully blocked rectangles of {lean}`G` with those of the stabilization between states containing
+$`c`. -/
 theorem mem_fullyBlockedRectangles_stabilizeX_insertPoint {x y : GridState n}
     (r : GridRectangleBetween x y) :
     r.insertPoint s.succ (G.X s).succ ∈
@@ -161,11 +169,11 @@ theorem mem_fullyBlockedRectangles_stabilizeX_insertPoint {x y : GridState n}
     (G.disjoint_XSet_of_mem_unblockedRectangles hr) h ((G.mem_XSet _).mpr rfl),
     Finset.map_eq_empty]
 
-/-- **The `I` coefficient block of the stabilized complex.** Between grid states containing the
-centre `c = (s.succ, (G.X s).succ)` of the new block, the matrix coefficients of the unblocked
-differential of the stabilization are those of `G`, with the variable of each column renamed to
-the variable of the corresponding old column. The variable of the new `O`-marking does not
-occur. -/
+/-- *The $`I` coefficient block of the stabilized complex.* Between grid states containing the
+centre $`c` = {lean}`(s.succ, (G.X s).succ)` of the new block, the matrix coefficients of the
+unblocked differential of the stabilization are those of {lean}`G`, with the variable of each column
+renamed to the variable of the corresponding old column. The variable of the new {name}`O`-marking
+does not occur. -/
 @[simp]
 theorem unblockedCoefficient_stabilizeX_insertPoint (x y : GridState n) :
     (G.stabilizeX s.castSucc (G.X s).castSucc s).unblockedCoefficient R
@@ -182,10 +190,10 @@ theorem unblockedCoefficient_stabilizeX_insertPoint (x y : GridState n) :
   obtain ⟨r, rfl⟩ := exists_insertPoint_eq r'
   exact ⟨r, (G.mem_unblockedRectangles_stabilizeX_insertPoint r).mp hr', rfl⟩
 
-/-- **The `N`-to-`I` coefficient block vanishes.** The unblocked differential of the stabilization
-has no matrix coefficient from a grid state not containing the centre
-`c = (s.succ, (G.X s).succ)` of the new block to one containing it: such a rectangle has `c` as
-a corner and covers one of the two `X`-marked squares of the block. -/
+/-- *The $`N`-to-$`I` coefficient block vanishes.* The unblocked differential of the stabilization
+has no matrix coefficient from a grid state not containing the centre $`c` =
+{lean}`(s.succ, (G.X s).succ)` of the new block to one containing it: such a rectangle has $`c` as a
+corner and covers one of the two {name}`X`-marked squares of the block. -/
 @[simp]
 theorem unblockedCoefficient_stabilizeX_eq_zero {y z : GridState (n + 1)}
     (hy : y s.succ ≠ (G.X s).succ) (hz : z s.succ = (G.X s).succ) :

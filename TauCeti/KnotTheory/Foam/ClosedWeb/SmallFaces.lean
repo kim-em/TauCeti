@@ -11,12 +11,14 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 
+set_option doc.verso true
+
 /-!
 # Simple digon and square boundaries in closed webs
 
 In a loopless trivalent rotation system, a face of length two or four visits each
 of its vertices and edges exactly once. Thus the small faces found by the Euler
-argument in a compatibly planar `{1,2}`-labelled web give actual digons and squares,
+argument in a compatibly planar $`\{1,2\}`-labelled web give actual digons and squares,
 rather than merely short boundary walks. Parallel edges are allowed: a digon has
 two distinct edges with the same two endpoints.
 
@@ -162,7 +164,7 @@ namespace TauCeti.LabeledClosedWeb
 
 open Function
 
-/-- Every compatibly planar `{1,2}`-labelled web with vertices has a genuine digon or
+/-- Every compatibly planar $`\{1,2\}`-labelled web with vertices has a genuine digon or
 square face: its cyclic boundary has distinct vertices and distinct interval edges.
 Neither connectedness nor simplicity of the whole web is assumed. -/
 theorem exists_simple_face_of_one_or_two (W : LabeledClosedWeb ℕ)

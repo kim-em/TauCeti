@@ -8,63 +8,80 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import TauCeti.KnotTheory.Grid.Stabilization.PolynomialExtension
 public import TauCeti.KnotTheory.Grid.Stabilization.XHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chain map of an `X`-stabilization
+# The chain map of an $`X`-stabilization
 
-Let `G` be a grid diagram of size `n`, let `s` be a column, and let
-`G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization splitting the `X`-marking
-of column `s`. Write `A = R[V₀, …, V_{n-1}]` and `S = R[V₀, …, V_n]` for the coefficient rings of
-`GC⁻(G)` and `GC⁻(G')`, with `S` an `A`-algebra through the renaming of the columns of `G` into
-those of `G'`.
+Let $`G` be a grid diagram of size $`n`, let $`s` be a column, and let
+$`G' = \operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X_G(s)), s)`
+be the stabilization splitting the $`X`-marking of column $`s`. Write $`A = R[V_0, \ldots, V_{n-1}]`
+and $`S = R[V_0, \ldots, V_n]` for the coefficient rings of $`GC^-(G)` and $`GC^-(G')`, with $`S` an
+$`A`-algebra through the renaming of the columns of $`G` into those of $`G'`.
 
-This file assembles the comparison map `GC⁻(G') ⟶ GC⁻(G)` of complexes of `A`-modules from the
-three pieces already available:
+This file assembles the comparison map $`GC^-(G') \longrightarrow GC^-(G)` of complexes of
+$`A`-modules from the three pieces already available:
 
-* `GC⁻(G')` is the mapping cone of the connecting map `∂_I^N` from the center complex `I` to the
-  off-center complex `N` (`unblockedComplexStabilizeXIsoHomotopyCofiber`);
-* the component `H_I^N : N ⟶ I` of the `X`-marking homotopy satisfies
-  `∂_I^N ≫ H_I^N = V_{s.succ} + V_{s.castSucc}`
-  (`stabilizeXConnectingHom_comp_offCenterToCenterHom`), so the pair `(𝟙, H_I^N)` is a
-  morphism from the arrow `∂_I^N` to the arrow given by multiplication by
-  `V_{s.succ} + V_{s.castSucc}` on `I`, and induces a map of mapping cones (`stabilizeXConeMap`);
-* after restricting scalars to `A`, the mapping cone of multiplication by
-  `V_{s.succ} + V_{s.castSucc}` on `I` is homotopy equivalent to `GC⁻(G)`
-  (`stabilizeXCenterConeHomotopyEquiv`).
+* $`GC^-(G')` is the mapping cone of the connecting map $`\partial_I^N` from the center complex $`I`
+  to the off-center complex $`N`
+  ({forward_lean (ns := TauCeti.GridDiagram)}`unblockedComplexStabilizeXIsoHomotopyCofiber`);
+* the component $`H_I^N : N \longrightarrow I` of the $`X`-marking homotopy satisfies
+  $`H_I^N \circ \partial_I^N = V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`
+  ({name (full := TauCeti.GridDiagram.stabilizeXConnectingHom_comp_offCenterToCenterHom)}`stabilizeXConnectingHom_comp_offCenterToCenterHom`),
+  so the pair $`(𝟙, H_I^N)` is a morphism from the arrow $`\partial_I^N` to the arrow given by
+  multiplication by $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on $`I`, and
+  induces a map of mapping cones
+  ({forward (full := TauCeti.GridDiagram.stabilizeXConeMap)}`stabilizeXConeMap`);
+* after restricting scalars to $`A`, the mapping cone of multiplication by
+  $`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on $`I` is homotopy equivalent to
+  $`GC^-(G)` ({forward_lean (ns := TauCeti.GridDiagram)}`stabilizeXCenterConeHomotopyEquiv`).
 
-On off-center chains the composite `stabilizeXMap` is `H_I^N` followed by the evaluation
-`V_{s.castSucc} ↦ V_s` that merges the two variables of the new block
-(`map_offCenterInclusion_comp_stabilizeXMap`). It vanishes on center chains
-(`map_centerInclusion_comp_stabilizeXMap`). Since maps of mapping cones induced by
-quasi-isomorphisms are quasi-isomorphisms
-(`HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom`), `stabilizeXMap` is a
-quasi-isomorphism as soon as `H_I^N` is (`quasiIso_stabilizeXMap`). This reduces the
-stabilization invariance of `GH⁻` for this stabilization to the statement that `H_I^N` is a
-quasi-isomorphism, which is proved in `TauCeti.KnotTheory.Grid.Stabilization.Comparison`.
+On off-center chains the composite
+{forward (full := TauCeti.GridDiagram.stabilizeXMap)}`stabilizeXMap` is $`H_I^N` followed by the
+evaluation $`V_{\operatorname{castSucc}(s)} \mapsto V_s` that merges the two variables of the new
+block
+({forward (full := TauCeti.GridDiagram.map_offCenterInclusion_comp_stabilizeXMap)}`map_offCenterInclusion_comp_stabilizeXMap`).
+It vanishes on center chains
+({forward (full := TauCeti.GridDiagram.map_centerInclusion_comp_stabilizeXMap)}`map_centerInclusion_comp_stabilizeXMap`).
+Since maps of mapping cones induced by quasi-isomorphisms are quasi-isomorphisms
+({name}`HomologicalComplex.homotopyCofiber.quasiIso_mapArrowHom`),
+{forward (full := TauCeti.GridDiagram.stabilizeXMap)}`stabilizeXMap` is a quasi-isomorphism as soon
+as $`H_I^N` is
+({forward (full := TauCeti.GridDiagram.quasiIso_stabilizeXMap)}`quasiIso_stabilizeXMap`). This
+reduces the stabilization invariance of $`GH^-` for this stabilization to the statement that
+$`H_I^N` is a quasi-isomorphism, which is proved in
+{module -checked}`TauCeti.KnotTheory.Grid.Stabilization.Comparison`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.stabilizeXConeMap`: the map of mapping cones induced by `(𝟙, H_I^N)`.
-* `TauCeti.GridDiagram.stabilizeXMap`: the chain map `GC⁻(G') ⟶ GC⁻(G)` of complexes of
-  `A`-modules.
+* {forward}`TauCeti.GridDiagram.stabilizeXConeMap`: the map of mapping cones induced by
+  $`(𝟙, H_I^N)`.
+* {forward}`TauCeti.GridDiagram.stabilizeXMap`: the chain map $`GC^-(G') \longrightarrow GC^-(G)` of
+  complexes of $`A`-modules.
 
 ## Main results
 
-* `TauCeti.GridDiagram.quasiIso_stabilizeXConeMap` and `TauCeti.GridDiagram.quasiIso_stabilizeXMap`:
-  both maps are quasi-isomorphisms if `H_I^N` is.
-* `TauCeti.GridDiagram.map_offCenterInclusion_comp_stabilizeXMap`: on off-center chains,
-  `stabilizeXMap` is `H_I^N` followed by evaluation at `V_s`.
-* `TauCeti.GridDiagram.stabilizeXMap_f_apply`: on an arbitrary chain, `stabilizeXMap` is `H_I^N`
-  of its off-center part with the coefficients renamed along `s.predAbove`.
-* `TauCeti.GridDiagram.inlX_stabilizeXConeMap` and
-  `TauCeti.GridDiagram.map_centerInclusion_comp_stabilizeXMap`: the cone map is the identity on
-  the center summand, while `stabilizeXMap` vanishes there.
+* {forward}`TauCeti.GridDiagram.quasiIso_stabilizeXConeMap` and
+  {forward}`TauCeti.GridDiagram.quasiIso_stabilizeXMap`: both maps are quasi-isomorphisms if
+  $`H_I^N` is.
+* {forward}`TauCeti.GridDiagram.map_offCenterInclusion_comp_stabilizeXMap`: on off-center chains,
+  {forward (full := TauCeti.GridDiagram.stabilizeXMap)}`stabilizeXMap` is $`H_I^N` followed by
+  evaluation at $`V_s`.
+* {forward}`TauCeti.GridDiagram.stabilizeXMap_f_apply`: on an arbitrary chain,
+  {forward (full := TauCeti.GridDiagram.stabilizeXMap)}`stabilizeXMap` is $`H_I^N` of its off-center
+  part with the coefficients renamed along {name}`Fin.predAbove` of $`s`.
+* {forward}`TauCeti.GridDiagram.inlX_stabilizeXConeMap` and
+  {forward}`TauCeti.GridDiagram.map_centerInclusion_comp_stabilizeXMap`: the cone map is the
+  identity on the center summand, while
+  {forward (full := TauCeti.GridDiagram.stabilizeXMap)}`stabilizeXMap` vanishes there.
 
 ## References
 
-This is the comparison of the stabilized complex with the mapping cone of `V₁ - V₂` in
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.2, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.2.
+This is the comparison of the stabilized complex with the mapping cone of $`V_1 - V_2` in
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.2, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.2.
 -/
 
 public section
@@ -82,8 +99,8 @@ variable {n : ℕ} (G : GridDiagram n) (s : Fin n) (R : Type u) [CommRing R] [Ch
 local notation "A" => MvPolynomial (Fin n) R
 local notation "S" => MvPolynomial (Fin (n + 1)) R
 
-/-- The square `(𝟙, H_I^N)` from the connecting map `∂_I^N` to multiplication by
-`V_{s.succ} + V_{s.castSucc}` on the center complex. -/
+/-- The square $`(𝟙, H_I^N)` from the connecting map $`\partial_I^N` to multiplication by
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the center complex. -/
 private noncomputable def stabilizeXConeArrowHom :
     Arrow.mk (G.stabilizeXConnectingHom s R) ⟶
       Arrow.mk ((MvPolynomial.X s.succ + MvPolynomial.X s.castSucc : S) •
@@ -91,10 +108,11 @@ private noncomputable def stabilizeXConeArrowHom :
   Arrow.homMk' (𝟙 _) (G.stabilizeXOffCenterToCenterHom s R)
     (by rw [Category.id_comp, G.stabilizeXConnectingHom_comp_offCenterToCenterHom s R])
 
-/-- **The map of mapping cones induced by `H_I^N`.** The pair `(𝟙, H_I^N)` maps the connecting
-map `∂_I^N` from the center complex to the off-center complex to multiplication by
-`V_{s.succ} + V_{s.castSucc}` on the center complex, and so induces a map from the mapping cone of
-`∂_I^N`, which is `GC⁻(G')`, to the mapping cone of `V_{s.succ} + V_{s.castSucc}`. -/
+/-- *The map of mapping cones induced by $`H_I^N`.* The pair $`(𝟙, H_I^N)` maps the connecting map
+$`\partial_I^N` from the center complex to the off-center complex to multiplication by
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the center complex, and so induces
+a map from the mapping cone of $`\partial_I^N`, which is $`GC^-(G')`, to the mapping cone of
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`. -/
 noncomputable def stabilizeXConeMap :
     homotopyCofiber (G.stabilizeXConnectingHom s R) ⟶
       homotopyCofiber ((MvPolynomial.X s.succ + MvPolynomial.X s.castSucc : S) •
@@ -102,15 +120,16 @@ noncomputable def stabilizeXConeMap :
   homotopyCofiber.mapArrowHom _ _ (fun j => ⟨j, ComplexShape.refl_rel_self j⟩)
     (G.stabilizeXConeArrowHom s R)
 
-/-- On the off-center summand of the cone, `stabilizeXConeMap` is `H_I^N` followed by the
-inclusion of the center complex into the cone of `V_{s.succ} + V_{s.castSucc}`. -/
+/-- On the off-center summand of the cone, {name}`stabilizeXConeMap` is $`H_I^N` followed by the
+inclusion of the center complex into the cone of
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}`. -/
 @[reassoc (attr := simp)]
 theorem inr_stabilizeXConeMap :
     homotopyCofiber.inr _ ≫ G.stabilizeXConeMap s R =
       G.stabilizeXOffCenterToCenterHom s R ≫ homotopyCofiber.inr _ := by
   simp [stabilizeXConeMap, stabilizeXConeArrowHom]
 
-/-- On the center summand, `stabilizeXConeMap` is the identity into the center summand of
+/-- On the center summand, {name}`stabilizeXConeMap` is the identity into the center summand of
 the target cone. -/
 @[reassoc (attr := simp)]
 theorem inlX_stabilizeXConeMap :
@@ -121,7 +140,7 @@ theorem inlX_stabilizeXConeMap :
           𝟙 (G.stabilizeXCenterComplex s R)) () () (ComplexShape.refl_rel_self ()) := by
   simp [stabilizeXConeMap, stabilizeXConeArrowHom]
 
-/-- The map of cones `stabilizeXConeMap` is a quasi-isomorphism if `H_I^N` is. -/
+/-- The map of cones {name}`stabilizeXConeMap` is a quasi-isomorphism if $`H_I^N` is. -/
 theorem quasiIso_stabilizeXConeMap [QuasiIso (G.stabilizeXOffCenterToCenterHom s R)] :
     QuasiIso (G.stabilizeXConeMap s R) := by
   have : QuasiIso (G.stabilizeXConeArrowHom s R).left := inferInstanceAs (QuasiIso (𝟙 _))
@@ -129,10 +148,11 @@ theorem quasiIso_stabilizeXConeMap [QuasiIso (G.stabilizeXOffCenterToCenterHom s
     inferInstanceAs (QuasiIso (G.stabilizeXOffCenterToCenterHom s R))
   exact homotopyCofiber.quasiIso_mapArrowHom _ _ _ _
 
-/-- **The chain map of an `X`-stabilization.** The map `GC⁻(G') ⟶ GC⁻(G)` of complexes of
-`A`-modules obtained by presenting `GC⁻(G')` as the mapping cone of `∂_I^N`, applying the map of
-cones induced by `(𝟙, H_I^N)`, and comparing the mapping cone of `V_{s.succ} + V_{s.castSucc}` on
-the center complex with `GC⁻(G)`. The source is `GC⁻(G')` with scalars restricted to `A`. -/
+/-- *The chain map of an {name}`X`-stabilization.* The map $`GC^-(G') \longrightarrow GC^-(G)` of
+complexes of $`A`-modules obtained by presenting $`GC^-(G')` as the mapping cone of $`\partial_I^N`,
+applying the map of cones induced by $`(𝟙, H_I^N)`, and comparing the mapping cone of
+$`V_{\operatorname{succ}(s)} + V_{\operatorname{castSucc}(s)}` on the center complex with
+$`GC^-(G)`. The source is $`GC^-(G')` with scalars restricted to $`A`. -/
 noncomputable def stabilizeXMap :
     ((ModuleCat.restrictScalars
       (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).mapHomologicalComplex
@@ -144,19 +164,19 @@ noncomputable def stabilizeXMap :
       G.stabilizeXConeMap s R) ≫
     (G.stabilizeXCenterConeHomotopyEquiv s R).hom
 
-/-- **Stabilization invariance reduces to `H_I^N`.** The chain map `GC⁻(G') ⟶ GC⁻(G)` of an
-`X`-stabilization is a quasi-isomorphism if the component `H_I^N` of the `X`-marking homotopy
-from off-center states to center states is. -/
+/-- *Stabilization invariance reduces to $`H_I^N`.* The chain map
+$`GC^-(G') \longrightarrow GC^-(G)` of an {name}`X`-stabilization is a quasi-isomorphism if the
+component $`H_I^N` of the {name}`X`-marking homotopy from off-center states to center states is. -/
 instance quasiIso_stabilizeXMap [QuasiIso (G.stabilizeXOffCenterToCenterHom s R)] :
     QuasiIso (G.stabilizeXMap s R) := by
   have := G.quasiIso_stabilizeXConeMap s R
   rw [stabilizeXMap]
   infer_instance
 
-/-- On off-center chains, the chain map of an `X`-stabilization is `H_I^N` followed by the
-evaluation `V_{s.castSucc} ↦ V_s` of the polynomial extension of `GC⁻(G)`. Here
-`homotopyCofiber.inr _ ≫ (unblockedComplexStabilizeXIsoHomotopyCofiber G s R).inv` is the
-inclusion of the off-center complex into `GC⁻(G')`. -/
+/-- On off-center chains, the chain map of an {name}`X`-stabilization is $`H_I^N` followed by the
+evaluation $`V_{\operatorname{castSucc}(s)} \mapsto V_s` of the polynomial extension of $`GC^-(G)`.
+Here {lean}`homotopyCofiber.inr _ ≫ (unblockedComplexStabilizeXIsoHomotopyCofiber G s R).inv` is the
+inclusion of the off-center complex into $`GC^-(G')`. -/
 @[simp] theorem map_offCenterInclusion_comp_stabilizeXMap :
     ((ModuleCat.restrictScalars
       (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).mapHomologicalComplex
@@ -181,8 +201,8 @@ inclusion of the off-center complex into `GC⁻(G')`. -/
         Iso.inv_hom_id_assoc, inr_stabilizeXConeMap, Functor.map_comp, Category.assoc,
         map_inr_comp_stabilizeXCenterConeHomotopyEquiv_hom]
 
-/-- On center states, `stabilizeXMap` vanishes. The first factor includes the center summand
-of the cone into `GC⁻(G')`, with scalars restricted to `A`. -/
+/-- On center states, {name}`stabilizeXMap` vanishes. The first factor includes the center summand
+of the cone into $`GC^-(G')`, with scalars restricted to $`A`. -/
 @[simp] theorem map_centerInclusion_comp_stabilizeXMap :
     (ModuleCat.restrictScalars
       (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).map
@@ -210,8 +230,8 @@ of the cone into `GC⁻(G')`, with scalars restricted to `A`. -/
     HomologicalComplex.id_f]
   simp [inlX_stabilizeXConeMap, map_inlX_comp_stabilizeXCenterConeHomotopyEquiv_hom]
 
-/-- The component of `stabilizeXMap`: the off-center projection, then `H_I^N`, then evaluation
-at `V_s` on the polynomial extension of `GC⁻(G)`. The center part of a chain does not
+/-- The component of {name}`stabilizeXMap`: the off-center projection, then $`H_I^N`, then
+evaluation at $`V_s` on the polynomial extension of $`GC^-(G)`. The center part of a chain does not
 contribute. -/
 private theorem stabilizeXMap_f :
     (G.stabilizeXMap s R).f () =
@@ -236,7 +256,8 @@ private theorem stabilizeXMap_f :
   simp only [Functor.map_comp, Category.assoc, map_inlX_comp_stabilizeXCenterConeHomotopyEquiv_hom,
     hev, Limits.comp_zero, zero_add, HomologicalComplex.comp_f]
 
-/-- On the polynomial extension of `GC⁻(G)`, evaluation at `V_s` sends `p ⊗ f` to `p(V_s) • f`. -/
+/-- On the polynomial extension of $`GC^-(G)`, evaluation at $`V_s` sends $`p \otimes f` to
+$`p(V_s) \cdot f`. -/
 private theorem polynomialExtensionEval_X_tmul (p : Polynomial A) (f : GridChainMinus R n) :
     (ModuleCat.of A (Polynomial A) ◁ eqToHom (G.unblockedComplex_X R ()).symm ≫
         ((G.unblockedComplex R).polynomialExtensionEval (MvPolynomial.X s)).f () ≫
@@ -253,7 +274,7 @@ private theorem polynomialExtensionEval_X_tmul (p : Polynomial A) (f : GridChain
   rfl
 
 /-- Going to the center complex through the identification with the polynomial extension of
-`GC⁻(G)` and back cancels, leaving evaluation at `V_s` on the polynomial extension. -/
+$`GC^-(G)` and back cancels, leaving evaluation at $`V_s` on the polynomial extension. -/
 private theorem polynomialExtensionIsoStabilizeXCenter_hom_comp_eval :
     (ModuleCat.of A (Polynomial A) ◁ eqToHom (G.unblockedComplex_X R ()).symm ≫
         (G.polynomialExtensionIsoStabilizeXCenter s R).hom.f () ≫
@@ -273,9 +294,11 @@ private theorem polynomialExtensionIsoStabilizeXCenter_hom_comp_eval :
     CategoryTheory.Functor.map_id, Category.id_comp, ← HomologicalComplex.comp_f_assoc,
     Iso.hom_inv_id_assoc]
 
-/-- Send a pure tensor `p ⊗ₜ[A] f` of the polynomial extension of `GC⁻(G)` into the center complex
-by the identification with the polynomial extension. Undoing that identification and evaluating at
-`V_s` maps this image to `f` scaled by the polynomial factor `p` evaluated at `V_s`. -/
+/-- Send a pure tensor $`p \otimes_A f` of the polynomial extension of $`GC^-(G)` into the center
+complex by the identification with the polynomial extension. Undoing that identification and
+evaluating at $`V_s` maps this image to {lean}`f` scaled by the polynomial factor {lean}`p`
+evaluated at $`V_s`.
+-/
 private theorem polynomialExtensionEval_stabilizeXCenter_tmul (p : Polynomial A)
     (f : GridChainMinus R n) :
     ((ModuleCat.restrictScalars
@@ -294,8 +317,9 @@ private theorem polynomialExtensionEval_stabilizeXCenter_tmul (p : Polynomial A)
     polynomialExtensionIsoStabilizeXCenter_hom_comp_eval, polynomialExtensionEval_X_tmul]
 
 /-- On the center complex, the inverse of the identification with the polynomial extension of
-`GC⁻(G)`, followed by evaluation at `V_s`, renames every coefficient along `s.predAbove`: the
-variables `V_{s.castSucc}` and `V_{s.succ}` of the new block both become `V_s`. -/
+$`GC^-(G)`, followed by evaluation at $`V_s`, renames every coefficient along {lean}`s.predAbove`:
+the variables $`V_{\operatorname{castSucc}(s)}` and $`V_{\operatorname{succ}(s)}` of the new block
+both become $`V_s`. -/
 private theorem polynomialExtensionEval_stabilizeXCenter_apply (g : GridState n →₀ S) :
     ((ModuleCat.restrictScalars
         (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).map
@@ -329,11 +353,12 @@ private theorem polynomialExtensionEval_stabilizeXCenter_apply (g : GridState n 
     rw [Finsupp.mapRange_single, ← hpre, polynomialExtensionEval_stabilizeXCenter_tmul, heval,
       Finsupp.smul_single, smul_eq_mul, mul_one]
 
-/-- **The chain map of an `X`-stabilization on chains.** On a chain `c` of `GC⁻(G')`,
-`stabilizeXMap` is `H_I^N` applied to the off-center part of `c`, followed by renaming every
-coefficient along `s.predAbove`, which sends both variables `V_{s.castSucc}` and `V_{s.succ}` of
-the new block to `V_s` and every other variable `V_{s.castSucc.succAbove j}` to `V_j`. The
-`eqToHom`s identify the chain modules with the underlying free modules. -/
+/-- *The chain map of an {name}`X`-stabilization on chains.* On a chain {lean}`c` of $`GC^-(G')`,
+{name}`stabilizeXMap` is $`H_I^N` applied to the off-center part of {lean}`c`, followed by renaming
+every coefficient along {lean}`s.predAbove`, which sends both variables
+$`V_{\operatorname{castSucc}(s)}` and $`V_{\operatorname{succ}(s)}` of the new block to $`V_s` and
+every other variable $`V_{\operatorname{succAbove}(\operatorname{castSucc}(s), j)}` to $`V_j`. The
+{name}`eqToHom`s identify the chain modules with the underlying free modules. -/
 theorem stabilizeXMap_f_apply (c : GridChainMinus R (n + 1)) :
     ((ModuleCat.restrictScalars
         (↑(rename (R := R) (Fin.succAbove (Fin.castSucc s))) : A →+* S)).map

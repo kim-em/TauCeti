@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.ProductMeasure
 public import TauCeti.InformationTheory.PartitionEntropy
 
+set_option doc.verso true
+
 /-!
 # Partition entropy of a product coordinate
 

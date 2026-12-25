@@ -17,15 +17,16 @@ set_option doc.verso true
 # The Fisher information of a density
 
 For a function $`p : F \to \mathbb{R}` on a real inner product space $`F` with a reference measure
-`volume`, the _location Fisher information_ is
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, the _location Fisher information_ is
 
-`J(p) = ∫⁻ y, ‖∇p(y)‖² / p(y)`,
+$`J(p) = \int^{-} \|\nabla p(y)\|^2 / p(y) \, dy`,
 
 valued in $`[0, \infty]`. For a positive differentiable probability density $`p`, it is the second
-moment `∫ ‖∇ log p‖² p` of the score $`\nabla \log p` of the law with density $`p`; on the line it
-is the Fisher information at $`\theta = 0` of the location family $`p(\cdot - \theta)`. This is a
-different object from `TauCeti.fisherInformation`, the Fisher information of a real-parameter family
-of laws.
+moment $`\int \|\nabla \log p\|^2 p` of the score $`\nabla \log p` of the law with density $`p`; on
+the line it is the Fisher information at $`\theta = 0` of the location family $`p(\cdot - \theta)`.
+This is a different object from
+{name (scope := "TauCeti.Statistics.Estimation.Information")}`TauCeti.fisherInformation`, the Fisher
+information of a real-parameter family of laws.
 
 The definition is meant for positive differentiable densities. On other functions the junk values of
 {name}`gradient` and of division make it meaningless: the indicator function of $`[0, 1]` gets the
@@ -38,13 +39,15 @@ power inequality.
 
 ## Main definitions
 
-* `TauCeti.locationFisherInformation p`: the Fisher information `∫⁻ ‖∇p‖² / p` of $`p`.
+* {forward}`TauCeti.locationFisherInformation` of $`p`: the Fisher information
+  $`\int^{-} \|\nabla p\|^2 / p` of $`p`.
 
 ## Main results
 
-* {forward}`TauCeti.locationFisherInformation_const_mul`: `J(k p) = k J(p)` for $`k \ge 0`.
-* {forward}`TauCeti.locationFisherInformation_comp_smul`: `J(p(a • ·)) = a² |a|⁻ⁿ J(p)` on a space
-  of dimension $`n` with an additive Haar measure.
+* {forward}`TauCeti.locationFisherInformation_const_mul`: $`J(k p) = k J(p)` for $`k \ge 0`.
+* {forward}`TauCeti.locationFisherInformation_comp_smul`:
+  $`J(p(a \bullet \cdot)) = a^2 |a|^{-n} J(p)` on a space of dimension $`n` with an additive Haar
+  measure.
 
 ## References
 
@@ -66,10 +69,11 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   [MeasureSpace F]
 
-/-- The *location Fisher information* `J(p) = ∫⁻ ‖∇p(y)‖² / p(y) dy` of a function {lean}`p`, in
-$`[0, \infty]`. It is meant for positive differentiable densities, for which it is the second moment
-of the score $`\nabla \log p` (`TauCeti.locationFisherInformation_eq_lintegral_gradient_log` in
-{module -checked}`TauCeti.InformationTheory.FisherInformation.Relative`); on other functions the
+/-- The *location Fisher information* $`J(p) = \int^{-} \|\nabla p(y)\|^2 / p(y) \, dy` of a
+function {lean}`p`, in $`[0, \infty]`. It is meant for positive differentiable densities, for which
+it is the second moment of the score $`\nabla \log p`
+({name (scope := "TauCeti.InformationTheory.FisherInformation.Relative")}`TauCeti.locationFisherInformation_eq_lintegral_gradient_log`
+in {module -checked}`TauCeti.InformationTheory.FisherInformation.Relative`); on other functions the
 junk values of {name}`gradient` and of division make it meaningless. -/
 def locationFisherInformation (p : F → ℝ) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal (‖∇ p y‖ ^ 2 / p y)
@@ -79,7 +83,7 @@ theorem locationFisherInformation_def (p : F → ℝ) :
     locationFisherInformation p = ∫⁻ y, ENNReal.ofReal (‖∇ p y‖ ^ 2 / p y) :=
   (rfl)
 
-/-- *Homogeneity of the Fisher information:* `J(k p) = k J(p)` for $`k \ge 0`. -/
+/-- *Homogeneity of the Fisher information:* $`J(k p) = k J(p)` for $`k \ge 0`. -/
 theorem locationFisherInformation_const_mul {k : ℝ} (hk : 0 ≤ k) (p : F → ℝ) :
     locationFisherInformation (fun y ↦ k * p y) =
       ENNReal.ofReal k * locationFisherInformation p := by
@@ -99,7 +103,7 @@ theorem locationFisherInformation_const_mul {k : ℝ} (hk : 0 ≤ k) (p : F → 
   exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
 /-- *Dilation of the Fisher information.* On a space of dimension $`n` with an additive Haar
-measure, `J(p(a • ·)) = a² |a|⁻ⁿ J(p)`. For $`a = 0` both sides vanish. -/
+measure, $`J(p(a \bullet \cdot)) = a^2 |a|^{-n} J(p)`. For $`a = 0` both sides vanish. -/
 theorem locationFisherInformation_comp_smul [BorelSpace F] [FiniteDimensional ℝ F]
     [(volume : Measure F).IsAddHaarMeasure] (p : F → ℝ) (a : ℝ) :
     locationFisherInformation (fun y ↦ p (a • y)) =

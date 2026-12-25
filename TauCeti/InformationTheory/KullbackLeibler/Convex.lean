@@ -11,47 +11,50 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.MeasureTheory.Measure.LogLikelihoodRatio
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of relative entropy
 
-For a fixed finite reference measure `ρ`, relative entropy is convex in the measure being
-compared to `ρ`, and in both finite measures jointly it is sublinear and hence jointly convex
-(`TauCeti.klDiv_add_le` and `TauCeti.klDiv_smul_add_smul_smul_add_smul_le`). On its finite-value
-domain in the first argument it is strictly convex: mixing two distinct finite measures with
-positive weights gives strictly less than their weighted entropies. This is the uniqueness
-mechanism for entropy minimization over convex sets of measures, in particular sets with
+For a fixed finite reference measure $`\rho`, relative entropy is convex in the measure being
+compared to $`\rho`, and in both finite measures jointly it is sublinear and hence jointly convex
+({forward}`TauCeti.klDiv_add_le` and {forward}`TauCeti.klDiv_smul_add_smul_smul_add_smul_le`). On
+its finite-value domain in the first argument it is strictly convex: mixing two distinct finite
+measures with positive weights gives strictly less than their weighted entropies. This is the
+uniqueness mechanism for entropy minimization over convex sets of measures, in particular sets with
 prescribed marginals.
 
-The statements use Mathlib's finite-measure I-divergence `InformationTheory.klDiv`, including
+The statements use Mathlib's finite-measure I-divergence {name}`InformationTheory.klDiv`, including
 its mass correction. Neither normalization nor a topology on the measurable carrier is needed.
 Infinite values are retained in the convexity inequality; strictness requires both endpoint
 values to be finite. Equality for an interior mixture holds exactly when the measures agree.
 
 For absolutely continuous measures, relative entropy is the integral of
-`InformationTheory.klFun` of the Radon–Nikodym density. Strict convexity of this integrand
-on `[0, ∞)` forces those densities to agree almost everywhere in the equality case.
+{name}`InformationTheory.klFun` of the Radon–Nikodym density. Strict convexity of this integrand
+on $`[0, \infty)` forces those densities to agree almost everywhere in the equality case.
 
-`MeasureTheory.Measure.integral_log_sum_le` gives an integral log-sum inequality for a.e.
+{forward}`MeasureTheory.Measure.integral_log_sum_le` gives an integral log-sum inequality for a.e.
 nonnegative integrable densities when the first vanishes almost everywhere where the second does
 and the weighted logarithmic difference is integrable. The equivalent split-log form is
-`MeasureTheory.Measure.integral_log_sum_split_le`.
+{forward}`MeasureTheory.Measure.integral_log_sum_split_le`.
 
-Strict convexity also holds quantitatively. The midpoint convexity defect of `klFun` at two
-nonnegative reals bounds the square of their distance relative to their sum, and integrating
-this bound shows that the convexity defect of relative entropy at the midpoint of two measures
-controls the `L¹(ρ)` distance of their densities, that is, their total variation distance. This
-is the estimate that makes a minimizing sequence of an entropy minimization problem over a
-convex set of measures a Cauchy sequence.
+Strict convexity also holds quantitatively. The midpoint convexity defect of
+{name}`InformationTheory.klFun` at two nonnegative reals bounds the square of their distance
+relative to their sum, and integrating this bound shows that the convexity defect of relative
+entropy at the midpoint of two measures controls the $`L^1(\rho)` distance of their densities, that
+is, their total variation distance. This is the estimate that makes a minimizing sequence of an
+entropy minimization problem over a convex set of measures a Cauchy sequence.
 
 ## References
 
-* Mathlib, `InformationTheory.klDiv_eq_lintegral_klFun_of_ac` and
-  `InformationTheory.strictConvexOn_klFun`.
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
+* Mathlib, {name}`InformationTheory.klDiv_eq_lintegral_klFun_of_ac` and
+  {name}`InformationTheory.strictConvexOn_klFun`.
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
   Ann. Probability 3 (1975), 146–158. The quantitative midpoint estimate plays the role of the
   parallelogram identity in the proof of his Theorem 2.1.
-* T. M. Cover and J. A. Thomas, *Elements of Information Theory*, 2nd ed., Wiley, 2006,
+* T. M. Cover and J. A. Thomas, _Elements of Information Theory_, 2nd ed., Wiley, 2006,
   Theorem 2.7.2, for the log-sum inequality and joint convexity of relative entropy.
 -/
 
@@ -62,9 +65,10 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 
-/-- For `A = ∫ f dμ` and `B = ∫ h dμ`, the log-sum inequality is
-`A log (A / B) ≤ ∫ (f log f - f log h) dμ`. A zero of `h` must also be a zero of `f` almost
-everywhere. Integrability is required for the difference, not for each logarithmic term. -/
+/-- For $`A = \int f \, d\mu` and $`B = \int h \, d\mu`, the log-sum inequality is
+$`A \log(A / B) \le \int (f \log f - f \log h) \, d\mu`. A zero of {lean}`h` must also be a zero of
+{lean}`f` almost everywhere. Integrability is required for the difference, not for each logarithmic
+term. -/
 theorem integral_log_sum_le {α : Type*} [MeasurableSpace α] (μ : Measure α)
     {f h : α → ℝ} (hf : 0 ≤ᵐ[μ] f) (hh : 0 ≤ᵐ[μ] h)
     (hzero : ∀ᵐ x ∂μ, h x = 0 → f x = 0)
@@ -186,7 +190,7 @@ private theorem lintegral_weighted_klFun_rnDeriv (hμac : μ ≪ ρ) (hνac : ν
   rw [lintegral_add_left (by fun_prop), lintegral_const_mul _ (by fun_prop),
     lintegral_const_mul _ (by fun_prop)]
 
-/-- **Convexity of relative entropy.** For finite measures and nonnegative weights summing to
+/-- *Convexity of relative entropy.* For finite measures and nonnegative weights summing to
 one, the entropy of their mixture against a fixed finite reference is at most the weighted
 sum of their entropies. This includes infinite endpoint values and zero weights. -/
 theorem klDiv_smul_add_smul_le (hab : a + b = 1) :
@@ -208,7 +212,7 @@ theorem klDiv_smul_add_smul_le (hab : a + b = 1) :
   exact lintegral_mono_ae ((klFun_rnDeriv_smul_add_smul_le hab).mono fun _ hx ↦
     ENNReal.ofReal_le_ofReal hx)
 
-/-- **Strict convexity of relative entropy on its finite-value domain.** Two distinct finite
+/-- *Strict convexity of relative entropy on its finite-value domain.* Two distinct finite
 measures with finite entropy against a finite reference have a strict convexity inequality
 for every mixture with positive weights. The measures need not have equal mass. -/
 theorem klDiv_smul_add_smul_lt (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1)
@@ -264,7 +268,7 @@ theorem convex_setOf_isFiniteMeasure_klDiv_ne_top :
     (ENNReal.add_ne_top.2 ⟨by finiteness, by finiteness⟩) (klDiv_smul_add_smul_le hab)⟩
 
 /-- Relative entropy, read as a real-valued function on its finite-value domain, is strictly
-convex. This allows the usual `StrictConvexOn.eq_of_isMinOn` uniqueness theorem to be used. -/
+convex. This allows the usual {name}`StrictConvexOn.eq_of_isMinOn` uniqueness theorem to be used. -/
 theorem strictConvexOn_toReal_klDiv :
     StrictConvexOn ℝ≥0 {μ : Measure α | IsFiniteMeasure μ ∧ klDiv μ ρ ≠ ∞}
       (fun μ ↦ (klDiv μ ρ).toReal) := by
@@ -281,8 +285,8 @@ theorem strictConvexOn_toReal_klDiv :
 
 /-! ### Quantitative strict convexity -/
 
-/-- **Quantitative strict convexity of the entropy integrand.** The midpoint convexity defect
-of `InformationTheory.klFun` at two nonnegative reals bounds the square of their distance,
+/-- *Quantitative strict convexity of the entropy integrand.* The midpoint convexity defect
+of {name}`InformationTheory.klFun` at two nonnegative reals bounds the square of their distance,
 relative to their sum. -/
 theorem sq_sub_le_mul_klFun_add_klFun_sub {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     (x - y) ^ 2 ≤ 4 * (x + y) * (klFun x + klFun y - 2 * klFun (2⁻¹ * x + 2⁻¹ * y)) := by
@@ -312,7 +316,8 @@ theorem sq_sub_le_mul_klFun_add_klFun_sub {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤
         mul_le_mul h2 h1 (sq_nonneg _) (by nlinarith [sq_nonneg (√x - √y)])
     _ = _ := by ring
 
-/-- The linear form of `TauCeti.sq_sub_le_mul_klFun_add_klFun_sub`, with a free scale `t`. -/
+/-- The linear form of {name}`TauCeti.sq_sub_le_mul_klFun_add_klFun_sub`, with a free scale
+{lean}`t`. -/
 private theorem mul_abs_sub_add_two_mul_klFun_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) {t : ℝ}
     (ht : 0 ≤ t) :
     t * |x - y| + 2 * klFun (2⁻¹ * x + 2⁻¹ * y) ≤ t ^ 2 * (x + y) + klFun x + klFun y := by
@@ -328,8 +333,8 @@ private theorem mul_abs_sub_add_two_mul_klFun_le {x y : ℝ} (hx : 0 ≤ x) (hy 
   rw [mul_pow, sq_abs]
   nlinarith [sq_nonneg (t ^ 2 * (x + y) - J), mul_le_mul_of_nonneg_left h (sq_nonneg t)]
 
-/-- The pointwise `ℝ≥0∞` form of `TauCeti.mul_abs_sub_add_two_mul_klFun_le`, with the
-entropy integrand and the densities read through `ENNReal.ofReal`. -/
+/-- The pointwise $`\mathbb{R}\ge0\infty` form of {name}`TauCeti.mul_abs_sub_add_two_mul_klFun_le`,
+with the entropy integrand and the densities read through {name}`ENNReal.ofReal`. -/
 private theorem mul_enorm_sub_add_two_mul_ofReal_klFun_le {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     (t : ℝ≥0) :
     (t : ℝ≥0∞) * ‖x - y‖ₑ + 2 * ENNReal.ofReal (klFun (2⁻¹ * x + 2⁻¹ * y)) ≤
@@ -348,12 +353,13 @@ private theorem mul_enorm_sub_add_two_mul_ofReal_klFun_le {x y : ℝ} (hx : 0 �
           ENNReal.ofReal_add hx hy, ENNReal.ofReal_pow t.coe_nonneg]
         simp
 
-/-- **Quantitative strict convexity of relative entropy.** For finite measures `μ`, `ν` and a
-finite reference `ρ`, the convexity defect of relative entropy at the midpoint of `μ` and `ν`
-controls the `L¹(ρ)` distance of their densities: for every scale `t ≥ 0`,
-`t * ‖dμ/dρ - dν/dρ‖₁ + 2 * klDiv (μ/2 + ν/2) ρ ≤ t² * (μ(univ) + ν(univ)) + klDiv μ ρ +
-klDiv ν ρ`. Choosing `t` as the square root of the defect bounds the distance by a multiple of
-that square root. The inequality holds trivially when an endpoint entropy is infinite. -/
+/-- *Quantitative strict convexity of relative entropy.* For finite measures {lean}`μ`, {lean}`ν`
+and a finite reference {lean}`ρ`, the convexity defect of relative entropy at the midpoint of
+{lean}`μ` and {lean}`ν` controls the $`L^1(\rho)` distance of their densities: for every scale
+$`t \ge 0`,
+$`t \cdot \|d\mu/d\rho - d\nu/d\rho\|_1 + 2 \cdot \operatorname{klDiv}(\mu/2 + \nu/2, \rho) \le t^2 (\mu(\operatorname{univ}) + \nu(\operatorname{univ})) + \operatorname{klDiv}(\mu, \rho) + \operatorname{klDiv}(\nu, \rho)`.
+Choosing {lean}`t` as the square root of the defect bounds the distance by a multiple of that square
+root. The inequality holds trivially when an endpoint entropy is infinite. -/
 theorem mul_lintegral_enorm_sub_add_two_mul_klDiv_le (t : ℝ≥0) :
     t * ∫⁻ x, ‖(μ.rnDeriv ρ x).toReal - (ν.rnDeriv ρ x).toReal‖ₑ ∂ρ +
         2 * klDiv ((2⁻¹ : ℝ≥0) • μ + (2⁻¹ : ℝ≥0) • ν) ρ ≤
@@ -399,8 +405,8 @@ theorem mul_lintegral_enorm_sub_add_two_mul_klDiv_le (t : ℝ≥0) :
 
 /-! ### Subadditivity and joint convexity -/
 
-/-- When `μ ≪ ν ≪ ξ`, the relative entropy `klDiv μ ν` is the `ξ`-integral of the perspective
-`(dν/dξ) * klFun ((dμ/dξ) / (dν/dξ))`. -/
+/-- When $`\mu \ll \nu \ll \xi`, the relative entropy {lean}`klDiv μ ν` is the {lean}`ξ`-integral of
+the perspective $`(d\nu/d\xi) \cdot \operatorname{klFun}((d\mu/d\xi) / (d\nu/d\xi))`. -/
 private theorem klDiv_eq_lintegral_rnDeriv_mul_klFun_div {ξ : Measure α} [IsFiniteMeasure ξ]
     (hμν : μ ≪ ν) (hνξ : ν ≪ ξ) :
     klDiv μ ν = ∫⁻ x, ν.rnDeriv ξ x *
@@ -411,8 +417,8 @@ private theorem klDiv_eq_lintegral_rnDeriv_mul_klFun_div {ξ : Measure α} [IsFi
   filter_upwards [Measure.rnDeriv_eq_div hμξ hνξ] with x hx
   rw [hx, ENNReal.toReal_div]
 
-/-- Normalized log-sum inequality for `InformationTheory.klFun`: when `v₁ + v₂ = 1` and
-`vᵢ = 0 → uᵢ = 0`, the perspective sum bounds `klFun (u₁ + u₂)`. -/
+/-- Normalized log-sum inequality for {name}`InformationTheory.klFun`: when $`v_1 + v_2 = 1` and
+$`v_i = 0 \to u_i = 0`, the perspective sum bounds {lean}`klFun (u₁ + u₂)`. -/
 private theorem klFun_add_le_of_add_eq_one {u₁ u₂ v₁ v₂ : ℝ} (hu₁ : 0 ≤ u₁) (hu₂ : 0 ≤ u₂)
     (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) (hvsum : v₁ + v₂ = 1) (h₁ : v₁ = 0 → u₁ = 0)
     (h₂ : v₂ = 0 → u₂ = 0) :
@@ -423,8 +429,9 @@ private theorem klFun_add_le_of_add_eq_one {u₁ u₂ v₁ v₂ : ℝ} (hu₁ : 
   simpa only [smul_eq_mul] using
     convexOn_klFun.2 (div_nonneg hu₁ hv₁) (div_nonneg hu₂ hv₂) hv₁ hv₂ hvsum
 
-/-- **Subadditivity of relative entropy.** For finite measures `μ₁, μ₂, ν₁, ν₂`, the relative
-entropy of `μ₁ + μ₂` against `ν₁ + ν₂` is at most `klDiv μ₁ ν₁ + klDiv μ₂ ν₂`. -/
+/-- *Subadditivity of relative entropy.* For finite measures $`\mu_1, \mu_2, \nu_1, \nu_2`, the
+relative entropy of $`\mu_1 + \mu_2` against $`\nu_1 + \nu_2` is at most
+{lean}`klDiv μ₁ ν₁ + klDiv μ₂ ν₂`. -/
 theorem klDiv_add_le {μ₁ μ₂ ν₁ ν₂ : Measure α} [IsFiniteMeasure μ₁] [IsFiniteMeasure μ₂]
     [IsFiniteMeasure ν₁] [IsFiniteMeasure ν₂] :
     klDiv (μ₁ + μ₂) (ν₁ + ν₂) ≤ klDiv μ₁ ν₁ + klDiv μ₂ ν₂ := by
@@ -460,9 +467,10 @@ theorem klDiv_add_le {μ₁ μ₂ ν₁ ν₂ : Measure α} [IsFiniteMeasure μ�
     ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_mul ENNReal.toReal_nonneg,
     ENNReal.ofReal_toReal hν₁fin.ne, ENNReal.ofReal_toReal hν₂fin.ne]
 
-/-- **Joint convexity and sublinearity of relative entropy.** For finite measures `μ₁, μ₂, ν₁, ν₂`
-and nonnegative weights `a, b : ℝ≥0`, the relative entropy of `a • μ₁ + b • μ₂` against
-`a • ν₁ + b • ν₂` is at most `a * klDiv μ₁ ν₁ + b * klDiv μ₂ ν₂`. -/
+/-- *Joint convexity and sublinearity of relative entropy.* For finite measures
+$`\mu_1, \mu_2, \nu_1, \nu_2` and nonnegative weights $`a, b : \mathbb{R}\ge0`, the relative entropy
+of $`a \cdot \mu_1 + b \cdot \mu_2` against $`a \cdot \nu_1 + b \cdot \nu_2` is at most
+{lean}`a * klDiv μ₁ ν₁ + b * klDiv μ₂ ν₂`. -/
 theorem klDiv_smul_add_smul_smul_add_smul_le {μ₁ μ₂ ν₁ ν₂ : Measure α} [IsFiniteMeasure μ₁]
     [IsFiniteMeasure μ₂] [IsFiniteMeasure ν₁] [IsFiniteMeasure ν₂] (a b : ℝ≥0) :
     klDiv (a • μ₁ + b • μ₂) (a • ν₁ + b • ν₂) ≤ a * klDiv μ₁ ν₁ + b * klDiv μ₂ ν₂ :=

@@ -9,6 +9,8 @@ public import TauCeti.KnotTheory.GaussCode.PDCode.Basic
 public import TauCeti.KnotTheory.PDCode.Components
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 
+set_option doc.verso true
+
 /-!
 # Component traversal of the PD-code of a Gauss code
 
@@ -21,7 +23,7 @@ The traversal comparison is the component bookkeeping needed to recover a Gauss 
 traversing a one-component oriented PD-code from a chosen start. It compares combinatorial
 codes, without imposing planar realizability.
 
-The conventions follow M. Mastin, *Links and Planar Diagram Codes*, Definitions 2–3.
+The conventions follow M. Mastin, _Links and Planar Diagram Codes_, Definitions 2–3.
 -/
 
 public section

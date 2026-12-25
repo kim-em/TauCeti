@@ -9,39 +9,47 @@ public import TauCeti.KnotTheory.Grid.Mirror
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oriented grid rectangles under the mirror reflection
 
-An oriented rectangle from a grid state `x` to a grid state `y` has the points of `x` at its
-south-west and north-east corners and those of `y` at its north-west and south-east corners.
-Reflecting the torus in a vertical axis exchanges west and east, so it turns the rectangle into
-one whose south-west and north-east corners lie on the reflected `y`: the reflection reverses the
-direction of rectangles. This file records that correspondence, between the rectangles from `x`
-to `y` and those from `y.mirror` to `x.mirror` (`GridRectangleBetween.mirrorEquiv`), together with
-the facts that it preserves emptiness and carries the covered squares, and so marking avoidance,
-along the reflection `GridDiagram.mirror` of the marking squares.
+An oriented rectangle from a grid state $`x` to a grid state $`y` has the points of $`x` at its
+south-west and north-east corners and those of $`y` at its north-west and south-east corners.
+Reflecting the torus in a vertical axis exchanges west and east, so it turns the rectangle into one
+whose south-west and north-east corners lie on the reflected $`y`: the reflection reverses the
+direction of rectangles. This file records that correspondence, between the rectangles from $`x` to
+$`y` and those from {name (full := TauCeti.GridState.mirror)}`GridState.mirror` of $`y` to
+{name (full := TauCeti.GridState.mirror)}`GridState.mirror` of $`x`
+({forward (full := TauCeti.GridRectangleBetween.mirrorEquiv)}`GridRectangleBetween.mirrorEquiv`),
+together with the facts that it preserves emptiness and carries the covered squares, and so marking
+avoidance, along the reflection {name (full := TauCeti.GridDiagram.mirror)}`GridDiagram.mirror` of
+the marking squares.
 
 The reversal is what makes the complex of the mirror image the dual of the original complex
 (Ozsváth--Stipsicz--Szabó, Section 7.1).
 
 ## Main definitions
 
-* `TauCeti.GridRectangleBetween.mirrorEquiv`: the oriented rectangles from `x` to `y` correspond
-  to the oriented rectangles from `y.mirror` to `x.mirror`.
+* {forward}`TauCeti.GridRectangleBetween.mirrorEquiv`: the oriented rectangles from $`x` to $`y`
+  correspond to the oriented rectangles from
+  {name (full := TauCeti.GridState.mirror)}`GridState.mirror` of $`y` to
+  {name (full := TauCeti.GridState.mirror)}`GridState.mirror` of $`x`.
 
 ## Main results
 
-* `TauCeti.GridRectangleBetween.isEmpty_mirrorEquiv`: the reflection preserves and reflects
+* {forward}`TauCeti.GridRectangleBetween.isEmpty_mirrorEquiv`: the reflection preserves and reflects
   emptiness.
-* `TauCeti.GridRectangleBetween.mem_coveredSquares_mirrorEquiv`: the reflected rectangle covers
-  the reflected squares.
-* `TauCeti.GridRectangleBetween.avoidsMarkings_mirrorEquiv`: the reflected rectangle avoids the
-  markings of the reflected diagram exactly when the original rectangle avoids the markings.
+* {forward}`TauCeti.GridRectangleBetween.mem_coveredSquares_mirrorEquiv`: the reflected rectangle
+  covers the reflected squares.
+* {forward}`TauCeti.GridRectangleBetween.avoidsMarkings_mirrorEquiv`: the reflected rectangle avoids
+  the markings of the reflected diagram exactly when the original rectangle avoids the markings.
 
 ## References
 
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 7.1.
 -/
 
@@ -53,10 +61,10 @@ namespace GridRectangleBetween
 
 variable {n : ℕ} {x y : GridState n}
 
-/-- The reflection in a vertical axis carries an oriented rectangle from `x` to `y` to an
-oriented rectangle from `y.mirror` to `x.mirror`. It negates the side columns modulo `n`, which
-reverses their cyclic order, so the image of the terminal side column becomes the initial one;
-the rows are unchanged. -/
+/-- The reflection in a vertical axis carries an oriented rectangle from {lean}`x` to {lean}`y` to
+an oriented rectangle from {lean}`y.mirror` to {lean}`x.mirror`. It negates the side columns modulo
+{lean}`n`, which reverses their cyclic order, so the image of the terminal side column becomes the
+initial one; the rows are unchanged. -/
 def mirrorEquiv (x y : GridState n) :
     GridRectangleBetween x y ≃ GridRectangleBetween y.mirror x.mirror where
   toFun R :=
@@ -138,8 +146,8 @@ theorem mirrorEquiv_apply_top (R : GridRectangleBetween x y) :
   rw [top_def, mirrorEquiv_apply_right, GridState.mirror_apply_finRotate_rev, R.map_left, top_def]
 
 /-- The reflection preserves and reflects emptiness of a rectangle. The reflected rectangle is
-tested against its source `y.mirror`, the original one against its target `y`; the two states
-agree in the interior columns. -/
+tested against its source {lean}`y.mirror`, the original one against its target {lean}`y`; the two
+states agree in the interior columns. -/
 @[simp]
 theorem isEmpty_mirrorEquiv (R : GridRectangleBetween x y) :
     (mirrorEquiv x y R).IsEmpty ↔ R.IsEmpty := by

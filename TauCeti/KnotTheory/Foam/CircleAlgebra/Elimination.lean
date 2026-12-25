@@ -8,17 +8,21 @@ module
 public import TauCeti.KnotTheory.Foam.CircleAlgebra.Basic
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.PowerSeries.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eliminating the complementary Chern generators
 
-Over the equivariant coefficient ring, the first Chern family generates the circle algebra.
-The complementary classes are coefficients of the formal series `e(t)/c(t)`. Keeping its
-coefficients through degree `N-a` gives an explicit polynomial expression for each `b_j`.
-The remaining coefficients of `c(t)b(t)-e(t)` give a presentation using only the `c_i`.
-Using Mathlib's elementary-symmetric coordinate equivalence, `decorationMap` realizes this
-presentation as a surjection from the symmetric-polynomial decoration algebra, with its
-kernel specified in elementary-symmetric coordinates.
+Over the equivariant coefficient ring, the first Chern family generates the circle algebra. The
+complementary classes are coefficients of the formal series $`e(t)/c(t)`. Keeping its coefficients
+through degree $`N-a` gives an explicit polynomial expression for each $`b_j`. The remaining
+coefficients of $`c(t)b(t)-e(t)` give a presentation using only the $`c_i`. Using Mathlib's
+elementary-symmetric coordinate equivalence,
+{forward (full := TauCeti.CircleAlgebra.decorationMap)}`decorationMap` realizes this presentation as
+a surjection from the symmetric-polynomial decoration algebra, with its kernel specified in
+elementary-symmetric coordinates.
 
 All constructions work over an arbitrary commutative ring, including rings with zero divisors.
 The formal inverse uses the constant coefficient one, rather than division by an equivariant
@@ -43,7 +47,7 @@ private def complementarySeries : PowerSeries (DecorationPolynomial R N a) :=
   chernQuotientSeries (X : Fin a → DecorationPolynomial R N a)
     (fun i : Fin N ↦ (C (X i) : DecorationPolynomial R N a))
 
-/-- Coefficient `n` of `e(t)/c(t)`, as a polynomial in the first Chern family and the
+/-- Coefficient {lean}`n` of $`e(t)/c(t)`, as a polynomial in the first Chern family and the
 equivariant parameters. Coefficient zero is one. -/
 def complementaryCoefficient (n : ℕ) : DecorationPolynomial R N a :=
   PowerSeries.coeff n (complementarySeries R N a)
@@ -58,8 +62,8 @@ private theorem chern_mul_complementarySeries :
   simp [complementaryCoefficient, complementarySeries,
     PowerSeries.coeff_zero_eq_constantCoeff_apply]
 
-/-- Triangular recurrence for the coefficients of `e(t)/c(t)`. Every complementary
-coefficient on the right has index at most `n`. -/
+/-- Triangular recurrence for the coefficients of $`e(t)/c(t)`. Every complementary
+coefficient on the right has index at most {lean}`n`. -/
 theorem complementaryCoefficient_succ (n : ℕ) :
     complementaryCoefficient R N a (n + 1) =
       (chernPolynomial (fun i : Fin N ↦ (C (X i) : DecorationPolynomial R N a))).coeff
@@ -153,8 +157,8 @@ private theorem coeff_mul_complementaryCoefficient {n : ℕ} (hn : n ≤ N - a) 
   rw [Polynomial.coeff_coe, coeff_chern_complementaryCoefficient R N a hj]
   rfl
 
-/-- The remaining relation in degree `N-a+r+1` after eliminating the complementary Chern
-classes. There are `a` relations in the `a` decoration generators. -/
+/-- The remaining relation in degree $`N-a+r+1` after eliminating the complementary Chern
+classes. There are {lean}`a` relations in the {lean}`a` decoration generators. -/
 def decorationRelation (r : Fin a) : DecorationPolynomial R N a :=
   (chernPolynomial (X : Fin a → DecorationPolynomial R N a) *
     chernPolynomial (fun j : Fin (N - a) ↦
@@ -162,7 +166,7 @@ def decorationRelation (r : Fin a) : DecorationPolynomial R N a :=
     (chernPolynomial (fun i : Fin N ↦ (C (X i) : DecorationPolynomial R N a))).coeff
       (N - a + r.val + 1)
 
-/-- The eliminated relation is a high coefficient of `c(t)b(t)-e(t)`, with the second
+/-- The eliminated relation is a high coefficient of $`c(t)b(t)-e(t)`, with the second
 factor replaced by the finite complementary-coefficient family. -/
 theorem decorationRelation_def (r : Fin a) :
     decorationRelation R N a r =
@@ -176,7 +180,7 @@ theorem decorationRelation_def (r : Fin a) :
 def decorationIdeal : Ideal (DecorationPolynomial R N a) :=
   Ideal.span (Set.range (decorationRelation R N a))
 
-/-- Containment of the eliminated ideal is equivalent to containment of its `a` relations. -/
+/-- Containment of the eliminated ideal is equivalent to containment of its {lean}`a` relations. -/
 theorem decorationIdeal_le_iff (I : Ideal (DecorationPolynomial R N a)) :
     decorationIdeal R N a ≤ I ↔ ∀ r, decorationRelation R N a r ∈ I := by
   simp only [decorationIdeal, Ideal.span_le, Set.range_subset_iff, SetLike.mem_coe]
@@ -248,8 +252,8 @@ private def toDecoration (ha : a ≤ N) : CircleAlgebra R N a →ₐ[MvPolynomia
     (decoration_factorization R N a ha)
 
 /-- The equivariant circle algebra has a presentation in the first Chern family alone.
-The `a` relations are the high coefficients of the factorization after substituting the
-coefficients of `e(t)/c(t)` for the complementary classes. -/
+The {lean}`a` relations are the high coefficients of the factorization after substituting the
+coefficients of $`e(t)/c(t)` for the complementary classes. -/
 def decorationEquiv (ha : a ≤ N) :
     (DecorationPolynomial R N a ⧸ decorationIdeal R N a) ≃ₐ[MvPolynomial (Fin N) R]
       CircleAlgebra R N a :=

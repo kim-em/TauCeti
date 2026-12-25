@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Counted
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Weight
 import TauCeti.Algebra.BigOperators.Finset.SDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing common-initial-side contributions from the pentagon chain-map equation
@@ -17,16 +20,18 @@ recuts to a counted pentagon followed by a rectangle. The recut is injective and
 the monomial weight. This file identifies the total contributions of these sources and
 their partners and removes them from the two coefficient sums in the chain-map equation.
 
-`GridDiagram.initialOverlapPartners` is precisely the image of
-`GridDiagram.initialOverlapSources` under this recut. Its membership characterization uses
-the recut relation on the underlying rectangles; it does not assert that every mixed-side
-pentagon--rectangle decomposition belongs to the image. Requiring exactly one common side
-excludes annular decompositions sharing both side columns.
+{forward (full := TauCeti.GridDiagram.initialOverlapPartners)}`GridDiagram.initialOverlapPartners`
+is precisely the image of
+{forward (full := TauCeti.GridDiagram.initialOverlapSources)}`GridDiagram.initialOverlapSources`
+under this recut. Its membership characterization uses the recut relation on the underlying
+rectangles; it does not assert that every mixed-side pentagon--rectangle decomposition belongs to
+the image. Requiring exactly one common side excludes annular decompositions sharing both side
+columns.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1.
 -/
 
 public section
@@ -120,7 +125,7 @@ private theorem initialOverlapPartner_mem
     ((G.mem_unblockedRectangles _).1 hr).2 ((G.mem_pentagons _).1 hP).2
 
 /-- The pentagon--rectangle partners obtained by recutting the counted common-initial-side
-sources. This family is the exact recut image of `initialOverlapSources`. -/
+sources. This family is the exact recut image of {name}`initialOverlapSources`. -/
 noncomputable def initialOverlapPartners (x z : GridState n) :
     Finset (GridPentagonRectangleDecomposition C.column C.turnRow x z) := by
   classical

@@ -8,14 +8,18 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.Transpose
 public import TauCeti.KnotTheory.Grid.Grading.SimplyBlocked
 
+set_option doc.verso true
+
 /-!
 # Diagonal reflection of the simply blocked grid complex
 
-Reflection sends the `O`-marking in column `i` to column `G.O i`. Consequently it identifies
-chains with `V_i = 0` with reflected chains with `V_{G.O i} = 0`, renaming the surviving
-variables along `G.O`. The specified semilinear equivalence commutes with specialization
-from the unblocked complex, intertwines the simply blocked differentials, and identifies the
-homogeneous pieces of the `(O-Maslov, Alexander)` bigrading of an odd-component grid.
+Reflection sends the $`O`-marking in column $`i` to column $`G`'s {name}`TauCeti.GridDiagram.O`
+applied to $`i`. Consequently it identifies chains with $`V_i = 0` with reflected chains with
+$`V_{O(i)} = 0`, renaming the surviving variables along
+{name (full := TauCeti.GridDiagram.O)}`GridDiagram.O` of $`G`. The specified semilinear equivalence
+commutes with specialization from the unblocked complex, intertwines the simply blocked
+differentials, and identifies the homogeneous pieces of the $`(\text{O-Maslov}, \text{Alexander})`
+bigrading of an odd-component grid.
 
 This symmetry exchanges row and column commutations while retaining the chosen blocked marking.
 The unsigned chain identities hold over any commutative semiring; characteristic two is needed
@@ -23,8 +27,10 @@ only when taking homology.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapters 3 and 4.6.
-The construction specializes `GridDiagram.transposeRenameEquiv` and its differential identity.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapters 3 and 4.6. The construction
+specializes
+{name (full := TauCeti.GridDiagram.transposeRenameEquiv)}`GridDiagram.transposeRenameEquiv` and its
+differential identity.
 -/
 
 public section
@@ -37,7 +43,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (R : Type*) [CommSemiring R] (i : Fin n)
 
-/-- Reflect grid states and rename the surviving variables, blocking the reflected `O`-marking. -/
+/-- Reflect grid states and rename the surviving variables, blocking the reflected
+{name}`O`-marking. -/
 noncomputable def simplyBlockedTransposeEquiv :
     GridChainHat R n i ≃ₛₗ[((simplyBlockedRenameEquiv R G.O.toPerm i).toRingEquiv :
       MvPolynomial {c : Fin n // c ≠ i} R →+*
@@ -89,7 +96,7 @@ theorem simplyBlockedSpecialization_transposeRenameEquiv (c : GridChainMinus R n
   exact simplyBlockedRingHom_rename R G.O.toPerm i (c y.transpose)
 
 /-- Reflection intertwines the simply blocked differentials with the blocked marking transported
-along `G.O`. -/
+along {lean}`G.O`. -/
 @[simp]
 theorem simplyBlockedDifferential_transpose_simplyBlockedTransposeEquiv
     (c : GridChainHat R n i) :
@@ -108,8 +115,9 @@ namespace OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n) {R : Type*} [CommSemiring R] {i : Fin n}
 
-/-- Diagonal reflection, renaming the surviving variables along `G.O`, identifies the homogeneous
-pieces of the specialized complexes blocking `i` and `G.O i`.
+/-- Diagonal reflection, renaming the surviving variables along the permutation $`O` of $`G`,
+identifies the homogeneous pieces of the specialized complexes blocking {lean}`i` and $`G`'s
+{name}`TauCeti.GridDiagram.O` applied to $`i`.
 
 Not a simp lemma: the chain-piece membership criterion is already a simp lemma. -/
 theorem simplyBlockedTransposeEquiv_mem_bigradedChainHatPiece_iff {g : ℤ × ℤ}

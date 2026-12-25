@@ -8,46 +8,53 @@ module
 public import TauCeti.KnotTheory.BraidWord.Cyclic
 public import TauCeti.KnotTheory.PDCode.Oriented.Reidemeister.Three.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The braid relation in braid-word closures
 
-The braid relation `σ i σ (i + 1) σ i = σ (i + 1) σ i σ (i + 1)` is the third Reidemeister move:
-the three crossings of either side bound a triangle in the closure diagram, and the move slides one
-strand across the crossing of the other two. This file proves that replacing the three letters
-`σ i ^ ε₁ σ (i + 1) ^ ε₂ σ i ^ ε₃` of a braid word by `σ (i + 1) ^ ε₃ σ i ^ ε₂ σ (i + 1) ^ ε₁`
-gives a Reidemeister equivalent closure, provided the signs give the three strands an acyclic height
-order (`ε₁ = ε₃` forces `ε₂ = ε₁`). With all three signs equal this is the braid relation itself.
+The braid relation $`\sigma i \sigma (i + 1) \sigma i = \sigma (i + 1) \sigma i \sigma (i + 1)` is
+the third Reidemeister move: the three crossings of either side bound a triangle in the closure
+diagram, and the move slides one strand across the crossing of the other two. This file proves that
+replacing the three letters
+$`\sigma i^{\varepsilon}_1 \sigma (i + 1)^{\varepsilon}_2 \sigma i^{\varepsilon}_3` of a braid word
+by $`\sigma (i + 1)^{\varepsilon}_3 \sigma i^{\varepsilon}_2 \sigma (i + 1)^{\varepsilon}_1` gives a
+Reidemeister equivalent closure, provided the signs give the three strands an acyclic height order
+($`\varepsilon_1 = \varepsilon_3` forces $`\varepsilon_2 = \varepsilon_1`). With all three signs
+equal this is the braid relation itself.
 
-Like cyclic rotation (`TauCeti.BraidWord.reidemeisterEquiv_closure_rotate`) and the exchange of
-letters on disjoint strands (`TauCeti.BraidWord.reidemeisterEquiv_closure_append_cons_cons_comm`),
-this is the diagram-level form of a relation of the braid group: it is one step towards showing
-that braid words representing the same braid have Reidemeister equivalent closures, the
-combinatorial half of the comparison between Markov equivalence of braids and Reidemeister
-equivalence of their closures.
+Like cyclic rotation ({name}`TauCeti.BraidWord.reidemeisterEquiv_closure_rotate`) and the exchange
+of letters on disjoint strands
+({name (scope := "TauCeti.KnotTheory.BraidWord.Commute")}`TauCeti.BraidWord.reidemeisterEquiv_closure_append_cons_cons_comm`),
+this is the diagram-level form of a relation of the braid group: it is one step towards showing that
+braid words representing the same braid have Reidemeister equivalent closures, the combinatorial
+half of the comparison between Markov equivalence of braids and Reidemeister equivalence of their
+closures.
 
 ## Main results
 
-* `TauCeti.BraidWord.reidemeisterEquiv_closure_append_cons_cons_cons_braid`: the closures of two
-  braid words related by the braid relation are Reidemeister equivalent.
+* {forward}`TauCeti.BraidWord.reidemeisterEquiv_closure_append_cons_cons_cons_braid`: the closures
+  of two braid words related by the braid relation are Reidemeister equivalent.
 
 ## Implementation notes
 
 After a cyclic rotation the three letters are at the bottom of the word. In the closure their
-crossings `0`, `1`, `2` form the triangular tangle of `TauCeti.PDCode.reidemeisterThree` once each
-of them is read from its opposite slot: the closure numbers the slots of a crossing from the
-south-east and the move from the north-west. The move at the triangle `2, 1, 0` then produces
+crossings $`0`, $`1`, $`2` form the triangular tangle of {name}`TauCeti.PDCode.reidemeisterThree`
+once each of them is read from its opposite slot: the closure numbers the slots of a crossing from
+the south-east and the move from the north-west. The move at the triangle $`2, 1, 0` then produces
 exactly the closure of the other word, read in the same way. Its arcs are compared at the slots
-where strands leave their crossings (`TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`).
+where strands leave their crossings ({name}`TauCeti.BraidWord.edgePair_closure_eq_of_outgoingSlot`).
 Along the three strand positions of the triangle the crossings of the remaining letters are met in
 the same order in both words, and only the arcs entering or leaving the triangle are moved.
 
 ## References
 
-* E. Artin, *Theorie der Zöpfe*, Abh. Math. Sem. Univ. Hamburg 4 (1925), 47-72.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974),
+* E. Artin, _Theorie der Zöpfe_, Abh. Math. Sem. Univ. Hamburg 4 (1925), 47-72.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974),
   Chapters 1 and 2.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -62,7 +69,7 @@ variable {n m : ℕ}
 
 /-! ### Reading a crossing from its opposite slot -/
 
-/-- Read the crossing `k` from its opposite slot: two quarter turns. -/
+/-- Read the crossing {lean}`k` from its opposite slot: two quarter turns. -/
 private def halfTurn (D : OrientedPDCode m) (k : Fin m) : OrientedPDCode m :=
   (D.rotateCrossing k).rotateCrossing k
 
@@ -275,7 +282,7 @@ private theorem fin_cases_triangle (k : Fin (N + 1 + 1 + 1)) :
 
 /-! ### Successors along a strand position -/
 
-/-- Along a position whose crossings are `T ++ V`, the successor of a crossing in `V`. -/
+/-- Along a position whose crossings are $`T ++ V`, the successor of a crossing in {lean}`V`. -/
 private theorem nextCrossing_of_mem_right {w : BraidWord n} {p : Fin n} {T V : List (Fin w.length)}
     (hw : w.crossingsAt p = T ++ V) {x : Fin w.length} (hx : x ∈ V) :
     w.nextCrossing p x =
@@ -285,20 +292,22 @@ private theorem nextCrossing_of_mem_right {w : BraidWord n} {p : Fin n} {T V : L
   rw [nextCrossing_def, hw]
   exact List.formPerm_append_apply_of_mem_right (hw ▸ (w.sortedLT_crossingsAt p).nodup) hx
 
-/-- Along a position whose crossings are `T ++ V`, the successor of the last crossing of `T`. -/
+/-- Along a position whose crossings are $`T ++ V`, the successor of the last crossing of {lean}`T`.
+-/
 private theorem nextCrossing_getLast_left {w : BraidWord n} {p : Fin n} {T V : List (Fin w.length)}
     (hw : w.crossingsAt p = T ++ V) (hT : T ≠ []) :
     w.nextCrossing p (T.getLast hT) = (V ++ T).head (by simp [hT]) := by
   rw [nextCrossing_def, hw]
   exact List.formPerm_append_apply_getLast_left (hw ▸ (w.sortedLT_crossingsAt p).nodup) hT
 
-/-- Along a position whose crossings start with `x, y`, the successor of `x` is `y`. -/
+/-- Along a position whose crossings start with $`x, y`, the successor of {lean}`x` is {lean}`y`. -/
 private theorem nextCrossing_of_cons_cons {w : BraidWord n} {p : Fin n} {x y : Fin w.length}
     {l : List (Fin w.length)} (hw : w.crossingsAt p = x :: y :: l) : w.nextCrossing p x = y := by
   rw [nextCrossing_def, hw]
   exact List.formPerm_apply_head x y l (hw ▸ (w.sortedLT_crossingsAt p).nodup)
 
-/-- Along a position whose crossings start with `x, y, z`, the successor of `y` is `z`. -/
+/-- Along a position whose crossings start with $`x, y, z`, the successor of {lean}`y` is {lean}`z`.
+-/
 private theorem nextCrossing_of_cons_cons_cons {w : BraidWord n} {p : Fin n}
     {x y z : Fin w.length} {l : List (Fin w.length)} (hw : w.crossingsAt p = x :: y :: z :: l) :
     w.nextCrossing p y = z := by
@@ -311,8 +320,8 @@ private theorem nextCrossing_of_cons_cons_cons {w : BraidWord n} {p : Fin n}
 
 /-! ### Entry and exit slots
 
-`TauCeti.BraidWord.incomingSlot_strand` and its siblings, with the strand position given by a
-hypothesis, so that `simp` applies them once it has computed the letter of the crossing. -/
+{name}`TauCeti.BraidWord.incomingSlot_strand` and its siblings, with the strand position given by a
+hypothesis, so that {tactic}`simp` applies them once it has computed the letter of the crossing. -/
 
 private theorem incomingSlot_eq_three {w : BraidWord n} {k : Fin w.length} {p : Fin n}
     (hp : p = strand w[k.val].1) : w.incomingSlot k p = 3 := by
@@ -332,9 +341,10 @@ private theorem outgoingSlot_eq_one {w : BraidWord n} {k : Fin w.length} {p : Fi
 
 /-! ### Closures of words with three letters at the bottom
 
-The closure of `x :: y :: z :: v` has `v.length + 1 + 1 + 1` crossings, definitionally but not
-syntactically `(x :: y :: z :: v).length`. The following restatements of the closure lemmas use
-the former, so that they apply to half-edges named through it. -/
+The closure of $`x :: y :: z :: v` has {forward_lean}`(v : BraidWord n).length + 1 + 1 + 1`
+crossings, definitionally but not syntactically {forward_lean}`(x :: y :: z :: v).length`. The
+following restatements of the closure lemmas use the former, so that they apply to half-edges named
+through it. -/
 
 private theorem orientation_closure_cons₃ (x y z : Fin (n - 1) × ℤˣ) (v : BraidWord n)
     (k : Fin (v.length + 1 + 1 + 1)) (s : Fin 4) :
@@ -462,8 +472,8 @@ private theorem rewire_port_right :
   · simpa using h
   all_goals simp
 
-/-- The rewire fixes the half-edges at the crossings of `v`, which sit at the same slots of the
-same letters in both words. -/
+/-- The rewire fixes the half-edges at the crossings of {lean}`v`, which sit at the same slots of
+the same letters in both words. -/
 private theorem rewire_sh (k : Fin v.length) (p : Fin n) :
     ρ (crossingSlotEquiv _ (sh k, incomingSlot W₁ (sh k) p)) =
       crossingSlotEquiv _ (sh k, incomingSlot W₂ (sh k) p) := by
@@ -478,8 +488,9 @@ private theorem rewire_of_mem {p : Fin n} {y : Fin (v.length + 1 + 1 + 1)}
   obtain ⟨k, -, rfl⟩ := List.mem_map.1 hy
   exact rewire_sh v ε₁ ε₂ ε₃ k p
 
-/-- Along a position with crossings `T ++ V` in `W₁` and `T' ++ V` in `W₂`, the rewire carries the
-arc leaving the last crossing of `V` (or of `T`, if `V` is empty) to the corresponding arc. -/
+/-- Along a position with crossings $`T ++ V` in $`W_1` and $`T' ++ V` in $`W_2`, the rewire carries
+the arc leaving the last crossing of {lean}`V` (or of {lean}`T`, if {lean}`V` is empty) to the
+corresponding arc. -/
 private theorem rewire_head {p : Fin n} {T T' V : List (Fin (v.length + 1 + 1 + 1))}
     (hV : ∀ y ∈ V, y ∈ (v.crossingsAt p).map sh) (hT : T ≠ []) (hT' : T' ≠ [])
     (hport : ρ (crossingSlotEquiv _ (T.head hT, incomingSlot W₁ (T.head hT) p)) =
@@ -494,8 +505,8 @@ private theorem rewire_head {p : Fin n} {T T' V : List (Fin (v.length + 1 + 1 + 
     simp only [List.cons_append, List.head_cons]
     exact rewire_of_mem v ε₁ ε₂ ε₃ (hV y List.mem_cons_self)
 
-/-- Along a position with crossings `T ++ V` in `W₁` and `T' ++ V` in `W₂`, the rewire carries the
-arc leaving a crossing of `V` to the corresponding arc. -/
+/-- Along a position with crossings $`T ++ V` in $`W_1` and $`T' ++ V` in $`W_2`, the rewire carries
+the arc leaving a crossing of $`V` to the corresponding arc. -/
 private theorem rewire_next_of_mem {p : Fin n} {T T' : List (Fin (v.length + 1 + 1 + 1))}
     (hT : T ≠ []) (hT' : T' ≠ [])
     (hw₁ : crossingsAt W₁ p = T ++ (v.crossingsAt p).map sh)
@@ -589,7 +600,7 @@ private theorem rewire_port_mid :
   · simpa using h
   all_goals simp [strand_eq_strandSucc hij]
 
-/-- After the half turns, the three bottom crossings of the closure of `W₁` form the triangle of
+/-- After the half turns, the three bottom crossings of the closure of $`W_1` form the triangle of
 the third Reidemeister move, and the signs give its strands an acyclic height order. -/
 private theorem hasReidemeisterThreeTriangle_readTriple (h : ε₁ = ε₃ → ε₂ = ε₁) :
     (readTriple (closure W₁)).HasReidemeisterThreeTriangle (triangle v.length) := by
@@ -671,9 +682,9 @@ private theorem crossingsAt_eq_nil_iff_triple (p : Fin n) :
   rw [crossingsAt_triple_other v ε₁ ε₂ ε₃ hij hL hM hR,
     crossingsAt_triple'_other v ε₁ ε₂ ε₃ hij hL hM hR]
 
-/-! The arcs of the closure of `W₂` at the slots where strands leave their crossings, compared
-with the arcs of the closure of `W₁` moved by the rewire: first at the three crossings of the
-triangle, from the top down, then at the crossings of `v`. -/
+/-! The arcs of the closure of $`W_2` at the slots where strands leave their crossings, compared
+with the arcs of the closure of $`W_1` moved by the rewire: first at the three crossings of the
+triangle, from the top down, then at the crossings of $`v`. -/
 
 private theorem edgePair_closure_triple'_two {p : Fin n}
     (hp : p = strandSucc i ∨ p = strandSucc j) :
@@ -769,8 +780,9 @@ private theorem edgePair_closure_triple'_zero {p : Fin n}
     simp [reidemeisterThreeSlots_apply] at h
     simp [incomingSlot_eq_three, incomingSlot_eq_zero, h]
 
-/-- At a crossing of `v` the same letter sits at the same place in both words, so the arc leaving
-it ends at the same crossing of `v`, or else enters the triangle through corresponding ports. -/
+/-- At a crossing of {lean}`v` the same letter sits at the same place in both words, so the arc
+leaving it ends at the same crossing of {lean}`v`, or else enters the triangle through corresponding
+ports. -/
 private theorem edgePair_closure_triple'_sh (k : Fin v.length) {p : Fin n}
     (hk : p = strand v[k.val].1 ∨ p = strandSucc v[k.val].1) :
     (closure W₂).edgePair.val
@@ -814,8 +826,8 @@ private theorem edgePair_closure_triple'_sh (k : Fin v.length) {p : Fin n}
   rw [hnext]
   exact (rewire_of_mem v ε₁ ε₂ ε₃ hmem).symm
 
-/-- The arcs of the closure of `W₂`, at the slots where strands leave their crossings, are the
-arcs of the closure of `W₁` moved by the rewire. -/
+/-- The arcs of the closure of $`W_2`, at the slots where strands leave their crossings, are the
+arcs of the closure of $`W_1` moved by the rewire. -/
 private theorem edgePair_closure_triple' (k : Fin (v.length + 1 + 1 + 1)) (p : Fin n)
     (hk : k ∈ crossingsAt W₂ p) :
     (closure W₂).edgePair.val
@@ -882,12 +894,14 @@ private theorem reidemeisterEquiv_closure_cons_braid (h : ε₁ = ε₃ → ε�
 
 end BraidRelation
 
-/-- **The braid relation in braid-word closures.** Replacing three adjacent letters
-`σ i ^ ε₁ σ (i + 1) ^ ε₂ σ i ^ ε₃` of a braid word by `σ (i + 1) ^ ε₃ σ i ^ ε₂ σ (i + 1) ^ ε₁`
-gives a Reidemeister equivalent closure, as long as `ε₁ = ε₃` forces `ε₂ = ε₁`. With all three
-signs equal this is the braid relation `σ i σ (i + 1) σ i = σ (i + 1) σ i σ (i + 1)`. The condition
-on the signs says that the three strands crossing in the triangle have an acyclic height order, so
-that the move is a third Reidemeister move. -/
+/-- *The braid relation in braid-word closures.* Replacing three adjacent letters
+$`\sigma i^{\varepsilon}_1 \sigma (i + 1)^{\varepsilon}_2 \sigma i^{\varepsilon}_3` of a braid word
+by $`\sigma (i + 1)^{\varepsilon}_3 \sigma i^{\varepsilon}_2 \sigma (i + 1)^{\varepsilon}_1` gives a
+Reidemeister equivalent closure, as long as $`\varepsilon_1 = \varepsilon_3` forces
+$`\varepsilon_2 = \varepsilon_1`. With all three signs equal this is the braid relation
+$`\sigma i \sigma (i + 1) \sigma i = \sigma (i + 1) \sigma i \sigma (i + 1)`. The condition on the
+signs says that the three strands crossing in the triangle have an acyclic height order, so that the
+move is a third Reidemeister move. -/
 theorem reidemeisterEquiv_closure_append_cons_cons_cons_braid (u v : BraidWord n)
     {i j : Fin (n - 1)} (hij : (j : ℕ) = i + 1) {ε₁ ε₂ ε₃ : ℤˣ} (h : ε₁ = ε₃ → ε₂ = ε₁) :
     OrientedPDCode.ReidemeisterEquiv (closure (u ++ (i, ε₁) :: (j, ε₂) :: (i, ε₃) :: v))

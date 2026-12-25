@@ -10,39 +10,44 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.KnotTheory.Grid.Rectangle.Basic
 import TauCeti.KnotTheory.Grid.Rectangle.Count
 import TauCeti.KnotTheory.Grid.Rectangle.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fully blocked empty rectangles in grid diagrams
 
-This file packages the finite rectangle counts used by the fully blocked grid differential.
-For grid states `x` and `y`, the already-defined `GridRectangleBetween x y` records an
-oriented toroidal rectangle from `x` to `y`. Here we filter the generic empty-rectangle
-enumeration to rectangles none of whose covered squares carries an `O` or `X` marking of a
-grid diagram.
+This file packages the finite rectangle counts used by the fully blocked grid differential. For grid
+states $`x` and $`y`, the already-defined
+{forward_lean (ns := TauCeti.GridDiagram)}`GridRectangleBetween x y` records an oriented toroidal
+rectangle from $`x` to $`y`. Here we filter the generic empty-rectangle enumeration to rectangles
+none of whose covered squares carries an $`O` or $`X` marking of a grid diagram.
 
-The final count is valued in `ZMod 2`, the coefficients over which the fully blocked grid complex is
-defined.
+The final count is valued in {lean}`ZMod 2`, the coefficients over which the fully blocked grid
+complex is defined.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.fullyBlockedRectangles`: empty rectangles avoiding all markings.
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount`: the corresponding count in `ZMod 2`.
-* `TauCeti.GridDiagram.card_fullyBlockedRectangles_le_two`: at most two fully blocked rectangles
-  contribute to each matrix coefficient.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangles`: empty rectangles avoiding all markings.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount`: the corresponding count in
+  {lean}`ZMod 2`.
+* {forward}`TauCeti.GridDiagram.card_fullyBlockedRectangles_le_two`: at most two fully blocked
+  rectangles contribute to each matrix coefficient.
 
 ## Main results
 
-* `TauCeti.GridDiagram.fullyBlockedRectangleCount_transpose`: the count is invariant under the
-  diagonal reflection of a grid diagram and its two states.
-* `TauCeti.GridDiagram.fullyBlockedRectangles_swapMarkings` and
-  `TauCeti.GridDiagram.fullyBlockedRectangleCount_swapMarkings`: the rectangle set and its count
-  are unchanged by swapping the `O` and `X` markings.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_transpose`: the count is invariant under
+  the diagonal reflection of a grid diagram and its two states.
+* {forward}`TauCeti.GridDiagram.fullyBlockedRectangles_swapMarkings` and
+  {forward}`TauCeti.GridDiagram.fullyBlockedRectangleCount_swapMarkings`: the rectangle set and its
+  count are unchanged by swapping the $`O` and $`X` markings.
 
 ## References
 
-The fully blocked grid complex over `𝔽₂` counts rectangles avoiding all markings. The objects and
-terminology follow Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 3; the
-marking-avoidance condition defining the fully blocked complex is in Chapter 4, Section 4.4.
+The fully blocked grid complex over $`\mathbb{F}_2` counts rectangles avoiding all markings. The
+objects and terminology follow Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
+Chapter 3; the marking-avoidance condition defining the fully blocked complex is in Chapter 4,
+Section 4.4.
 -/
 
 public section
@@ -53,11 +58,11 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (x y : GridState n)
 
-/-- The finite set of fully blocked empty rectangles from `x` to `y` in a grid diagram.
+/-- The finite set of fully blocked empty rectangles from {lean}`x` to {lean}`y` in a grid diagram.
 
-"Fully blocked" means that the rectangle is empty for the source grid state and none of the
-squares it covers carries an `O` or `X` marking. This is the rectangle set whose parity gives
-the coefficient of `y` in the fully blocked grid differential applied to `x`. -/
+"Fully blocked" means that the rectangle is empty for the source grid state and none of the squares
+it covers carries an {name}`O` or {name}`X` marking. This is the rectangle set whose parity gives
+the coefficient of {lean}`y` in the fully blocked grid differential applied to {lean}`x`. -/
 noncomputable def fullyBlockedRectangles : Finset (GridRectangleBetween x y) := by
   classical
   exact (GridRectangleBetween.emptyRectangles x y).filter fun R => R.AvoidsMarkings G
@@ -75,7 +80,7 @@ theorem isEmpty_of_mem_fullyBlockedRectangles {R : GridRectangleBetween x y}
     (hR : R ∈ G.fullyBlockedRectangles x y) : R.IsEmpty :=
   (G.mem_fullyBlockedRectangles x y R).mp hR |>.1
 
-/-- Every fully blocked rectangle avoids the `O` and `X` markings. -/
+/-- Every fully blocked rectangle avoids the {name}`O` and {name}`X` markings. -/
 theorem avoidsMarkings_of_mem_fullyBlockedRectangles {R : GridRectangleBetween x y}
     (hR : R ∈ G.fullyBlockedRectangles x y) : R.AvoidsMarkings G :=
   (G.mem_fullyBlockedRectangles x y R).mp hR |>.2
@@ -93,12 +98,13 @@ blocked differential. -/
 theorem card_fullyBlockedRectangles_le_two : (G.fullyBlockedRectangles x y).card ≤ 2 :=
   GridRectangleBetween.card_le_two (G.fullyBlockedRectangles x y)
 
-/-- The number of fully blocked empty rectangles from `x` to `y`, reduced modulo `2`. -/
+/-- The number of fully blocked empty rectangles from {lean}`x` to {lean}`y`, reduced modulo $`2`.
+-/
 @[expose] noncomputable def fullyBlockedRectangleCount : ZMod 2 :=
   (G.fullyBlockedRectangles x y).card
 
-/-- The fully blocked rectangle count is the cardinality of `fullyBlockedRectangles`, coerced
-to `ZMod 2`. -/
+/-- The fully blocked rectangle count is the cardinality of {name}`fullyBlockedRectangles`, coerced
+to {lean}`ZMod 2`. -/
 theorem fullyBlockedRectangleCount_def :
     G.fullyBlockedRectangleCount x y = ((G.fullyBlockedRectangles x y).card : ZMod 2) :=
   rfl
@@ -150,8 +156,8 @@ theorem fullyBlockedRectangleCount_transpose (x y : GridState n) :
   exact (Finset.card_equiv (GridRectangleBetween.transposeEquiv x y) fun R =>
     (G.mem_fullyBlockedRectangles_transpose x y R).symm).symm
 
-/-- The fully blocked rectangles are unchanged by swapping the `O` and `X` markings, since
-marking avoidance only refers to the union of the two marking sets. -/
+/-- The fully blocked rectangles are unchanged by swapping the {name}`O` and {name}`X` markings,
+since marking avoidance only refers to the union of the two marking sets. -/
 @[simp]
 theorem fullyBlockedRectangles_swapMarkings (x y : GridState n) :
     G.swapMarkings.fullyBlockedRectangles x y = G.fullyBlockedRectangles x y := by
@@ -159,7 +165,8 @@ theorem fullyBlockedRectangles_swapMarkings (x y : GridState n) :
   rw [mem_fullyBlockedRectangles, mem_fullyBlockedRectangles,
     GridRectangleBetween.avoidsMarkings_swapMarkings]
 
-/-- The fully blocked rectangle count is invariant under swapping the `O` and `X` markings. -/
+/-- The fully blocked rectangle count is invariant under swapping the {name}`O` and {name}`X`
+markings. -/
 @[simp]
 theorem fullyBlockedRectangleCount_swapMarkings (x y : GridState n) :
     G.swapMarkings.fullyBlockedRectangleCount x y = G.fullyBlockedRectangleCount x y := by

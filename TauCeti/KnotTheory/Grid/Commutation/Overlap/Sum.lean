@@ -13,33 +13,42 @@ public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Terminal.Mixed
 public import TauCeti.KnotTheory.Grid.Commutation.TurnCut
 import Mathlib.Algebra.CharP.Two
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rectangle--pentagon overlap terms of the commutation chain-map equation
 
-Let `C` be a column turn (`GridDiagram.ColumnTurn`) for a grid diagram `G`, replacing the line
-`b = finRotate n a`. In the chain-map equation of the commutation map, the coefficient of the
-commutation map after the original differential counts, among others, the rectangle--pentagon
-domains: a rectangle of `G` followed by a pentagon turning on its terminal side `b`. Off the
-diagonal, those whose two pieces have a common side column share exactly one, and the common
-column occupies one of four positions. Six families, each matched by a recut or by reading the
-turn point the other way, cover these positions:
+Let $`C` be a column turn ({name (full := TauCeti.GridDiagram.ColumnTurn)}`GridDiagram.ColumnTurn`)
+for a grid diagram $`G`, replacing the line $`b = \operatorname{finRotate}(n, a)`. In the chain-map
+equation of the commutation map, the coefficient of the commutation map after the original
+differential counts, among others, the rectangle--pentagon domains: a rectangle of $`G` followed by
+a pentagon turning on its terminal side $`b`. Off the diagonal, those whose two pieces have a common
+side column share exactly one, and the common column occupies one of four positions. Six families,
+each matched by a recut or by reading the turn point the other way, cover these positions:
 
-* the common initial side: `GridDiagram.initialOverlapSources`, recut into pentagon--rectangle
-  domains;
+* the common initial side:
+  {name (full := TauCeti.GridDiagram.initialOverlapSources)}`GridDiagram.initialOverlapSources`,
+  recut into pentagon--rectangle domains;
 * the common terminal side, the pentagon starting inside the rectangle's column interval:
-  `GridDiagram.terminalCrossOverlapSources`, recut into pentagon--rectangle domains;
-* the rectangle starting on `b`, where the pentagon ends, and avoiding the turn row:
-  `GridDiagram.leftRightOverlapSources`, recut into pentagon--rectangle domains;
+  {name (full := TauCeti.GridDiagram.terminalCrossOverlapSources)}`GridDiagram.terminalCrossOverlapSources`,
+  recut into pentagon--rectangle domains;
+* the rectangle starting on $`b`, where the pentagon ends, and avoiding the turn row:
+  {name (full := TauCeti.GridDiagram.leftRightOverlapSources)}`GridDiagram.leftRightOverlapSources`,
+  recut into pentagon--rectangle domains;
 * the rectangle ending where the pentagon starts, the turn row lying in the rows from the
-  rectangle's top to the pentagon's top: `GridDiagram.rightLeftOverlapSources`, recut into
-  pentagon--rectangle domains;
-* the rectangle starting on `b` and spanning the turn row: `GridDiagram.rectanglePentagonTurnCuts`,
+  rectangle's top to the pentagon's top:
+  {name (full := TauCeti.GridDiagram.rightLeftOverlapSources)}`GridDiagram.rightLeftOverlapSources`,
+  recut into pentagon--rectangle domains;
+* the rectangle starting on $`b` and spanning the turn row:
+  {name (full := TauCeti.GridDiagram.rectanglePentagonTurnCuts)}`GridDiagram.rectanglePentagonTurnCuts`,
   read at the turn point as initial-side-pentagon--rectangle domains;
 * the common terminal side, the rectangle starting inside the pentagon's column interval, and the
   remaining domains in which the rectangle ends where the pentagon starts: the two halves of
-  `GridDiagram.terminalSelfPairs` (`GridDiagram.mem_terminalSelfPairs_iff_sides`), which recut
-  into each other and cancel in characteristic two.
+  {name (full := TauCeti.GridDiagram.terminalSelfPairs)}`GridDiagram.terminalSelfPairs`
+  ({name (full := TauCeti.GridDiagram.mem_terminalSelfPairs_iff_sides)}`GridDiagram.mem_terminalSelfPairs_iff_sides`),
+  which recut into each other and cancel in characteristic two.
 
 This file shows that these six families partition the off-diagonal overlap terms, so that over a
 coefficient ring of characteristic two the total weight of these terms is that of their partners
@@ -47,18 +56,18 @@ on the other side of the chain-map equation.
 
 ## Main results
 
-* `TauCeti.GridDiagram.filter_not_hasDisjointSides_rectanglePentagonDecompositions_eq_union`:
-  off the diagonal, the counted rectangle--pentagon domains with a common side column are the
-  union of the six families.
-* `TauCeti.GridDiagram.sum_rectanglePentagonWeight_overlap_eq_sum_partners`: off the diagonal and
-  in characteristic two, the overlap terms of the rectangle--pentagon sum have the total weight of
-  the partners of the five cross families, four in the pentagon--rectangle sum and one in the
-  initial-side-pentagon--rectangle sum.
+* {forward}`TauCeti.GridDiagram.filter_not_hasDisjointSides_rectanglePentagonDecompositions_eq_union`:
+  off the diagonal, the counted rectangle--pentagon domains with a common side column are the union
+  of the six families.
+* {forward}`TauCeti.GridDiagram.sum_rectanglePentagonWeight_overlap_eq_sum_partners`: off the
+  diagonal and in characteristic two, the overlap terms of the rectangle--pentagon sum have the
+  total weight of the partners of the five cross families, four in the pentagon--rectangle sum and
+  one in the initial-side-pentagon--rectangle sum.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
 (arXiv:math/0610559).
 -/
 
@@ -154,7 +163,7 @@ theorem filter_not_hasDisjointSides_rectanglePentagonDecompositions_eq_union (hz
 open scoped Classical in
 /-- Off the diagonal, the six overlap families of rectangle--pentagon domains are pairwise
 disjoint: each is disjoint from the union of those listed before it in
-`filter_not_hasDisjointSides_rectanglePentagonDecompositions_eq_union`. -/
+{name}`filter_not_hasDisjointSides_rectanglePentagonDecompositions_eq_union`. -/
 theorem disjoint_overlap_families (hzx : z ≠ x) :
     Disjoint (G.initialOverlapSources C x z ∪ G.terminalCrossOverlapSources C x z ∪
         G.leftRightOverlapSources C x z ∪ G.rightLeftOverlapSources C x z ∪

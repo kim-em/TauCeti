@@ -8,8 +8,10 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Overlap.Mixed.LeftRight.Basic
 import TauCeti.KnotTheory.Grid.CyclicInterval.Subdivision
 
+set_option doc.verso true
+
 /-!
-# Geometric characterization of mixed `left = right` recut partners
+# Geometric characterization of mixed $`\operatorname{left} = \operatorname{right}` recut partners
 
 The partners of a rectangle starting where a terminal-side commutation pentagon ends are
 pentagon--rectangle domains sharing their initial side. The pentagon's terminal side lies
@@ -19,9 +21,10 @@ of the pentagon--rectangle coefficient sum in the commutation chain-map equation
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.1, and
-Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*, Section 3.1
-(arXiv:math/0610559). The forward recut is formalized in `LeftRight.Basic`.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.1, and
+Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_, Section 3.1
+(arXiv:math/0610559). The forward recut is formalized in
+{module}`TauCeti.KnotTheory.Grid.Commutation.Overlap.Mixed.LeftRight.Basic`.
 -/
 
 public section
@@ -129,8 +132,9 @@ namespace TauCeti.GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n) (C : ColumnTurn n) {x z : GridState n}
 
-/-- A counted common-initial-side pentagon--rectangle domain whose pentagon ends strictly inside
-its rectangle's column interval is the recut of a counted mixed `left = right` source. -/
+/-- A counted common-initial-side pentagon--rectangle domain whose pentagon ends strictly inside its
+rectangle's column interval is the recut of a counted mixed
+$`\operatorname{left} = \operatorname{right}` source. -/
 theorem mem_leftRightOverlapPartners_of_left_eq_left
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z)
     (hE : E ∈ G.pentagonRectangleDecompositions C x z)
@@ -178,9 +182,9 @@ theorem mem_leftRightOverlapPartners_of_left_eq_left
   exact (G.mem_leftRightOverlapPartners C E).2
     ⟨D, (G.mem_leftRightOverlapSources C D).2 ⟨hD, hDcommon, hturn⟩, hback⟩
 
-/-- The mixed `left = right` partners are exactly the counted pentagon--rectangle domains
-sharing their initial side, with the pentagon's terminal side strictly inside the rectangle's
-column interval. -/
+/-- The mixed $`\operatorname{left} = \operatorname{right}` partners are exactly the counted
+pentagon--rectangle domains sharing their initial side, with the pentagon's terminal side strictly
+inside the rectangle's column interval. -/
 @[grind =]
 theorem mem_leftRightOverlapPartners_iff_sides
     (E : GridPentagonRectangleDecomposition C.column C.turnRow x z) :

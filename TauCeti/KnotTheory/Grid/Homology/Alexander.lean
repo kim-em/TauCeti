@@ -9,48 +9,51 @@ public import TauCeti.Algebra.Module.GradedModule.Homology
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 import TauCeti.KnotTheory.Grid.Grading.Unblocked.Finite
 public import TauCeti.KnotTheory.Grid.Homology.Unblocked
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander grading of unblocked grid homology
 
-For a grid diagram `G` with an odd number of link components, the unblocked grid chain module
-`GC⁻` is the internal direct sum of its Alexander pieces over the coefficient ring `R`, and the
-unblocked grid differential `∂⁻` preserves the Alexander grading
-(`TauCeti.OddComponentGridDiagram.alexanderChainMinusGrading`). The grading therefore descends to
-the homology `ker ∂⁻ ⧸ im ∂⁻`, which is the unblocked grid homology `GH⁻`
-(`TauCeti.GridDiagram.unblockedHomologyIso`): a class has Alexander degree `a` when it is the class
-of a cycle all of whose monomials `V^e · x` have `A(x) - |e| = a`.
+For a grid diagram $`G` with an odd number of link components, the unblocked grid chain module
+$`GC^-` is the internal direct sum of its Alexander pieces over the coefficient ring $`R`, and the
+unblocked grid differential $`\partial^-` preserves the Alexander grading
+({name}`TauCeti.OddComponentGridDiagram.alexanderChainMinusGrading`). The grading therefore descends
+to the homology $`\ker \partial^- / \operatorname{im} \partial^-`, which is the unblocked grid
+homology $`GH^-` ({name}`TauCeti.GridDiagram.unblockedHomologyIso`): a class has Alexander degree
+$`a` when it is the class of a cycle all of whose monomials $`V^e \cdot x` have $`A(x) - |e| = a`.
 
-Each variable `V_c` has Alexander degree `-1` on `GC⁻`, on the concrete homology quotient, and
-on Mathlib's categorical homology `GH⁻`. The grading on `GH⁻` is transported across the
-cycle-quotient isomorphism. Its homogeneous pieces are modules over `R`, since the variables move
-the Alexander grading. For a knot, every variable acts as `U`; the resulting degree rule for
-`U` is in `Homology/KnotAlexander`.
+Each variable $`V_c` has Alexander degree $`-1` on $`GC^-`, on the concrete homology quotient, and
+on Mathlib's categorical homology $`GH^-`. The grading on $`GH^-` is transported across the
+cycle-quotient isomorphism. Its homogeneous pieces are modules over $`R`, since the variables move
+the Alexander grading. For a knot, every variable acts as $`U`; the resulting degree rule for
+$`U` is in the knot Alexander module of the grid homology files.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram.alexanderHomologyGrading`: the Alexander grading of
-  `ker ∂⁻ ⧸ im ∂⁻`.
-* `TauCeti.OddComponentGridDiagram.alexanderUnblockedHomologyGrading`: the corresponding
-  grading of categorical `GH⁻`.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderHomologyGrading`: the Alexander grading of
+  $`\ker \partial^- / \operatorname{im} \partial^-`.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderUnblockedHomologyGrading`: the corresponding
+  grading of categorical $`GH^-`.
 
 ## Main results
 
-* `TauCeti.OddComponentGridDiagram.mem_alexanderHomologyGrading_piece_iff`: a class has Alexander
-  degree `a` exactly when it is the class of a cycle of Alexander degree `a`.
-* `TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderHomologyGrading_piece`: each variable
-  `V_c` lowers the Alexander grading of grid homology by one.
-* `TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderUnblockedHomologyGrading_piece`: the
-  same degree rule on categorical `GH⁻`.
-* `TauCeti.OddComponentGridDiagram.finite_alexanderHomologyGrading_piece` and
-  `TauCeti.OddComponentGridDiagram.finite_alexanderUnblockedHomologyGrading_piece`: over any
-  commutative ring of characteristic two, every Alexander piece of `GH⁻` is finitely generated over
-  the ground ring.
+* {forward}`TauCeti.OddComponentGridDiagram.mem_alexanderHomologyGrading_piece_iff`: a class has
+  Alexander degree $`a` exactly when it is the class of a cycle of Alexander degree $`a`.
+* {forward}`TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderHomologyGrading_piece`: each
+  variable $`V_c` lowers the Alexander grading of grid homology by one.
+* {forward}`TauCeti.OddComponentGridDiagram.X_smul_mem_alexanderUnblockedHomologyGrading_piece`: the
+  same degree rule on categorical $`GH^-`.
+* {forward}`TauCeti.OddComponentGridDiagram.finite_alexanderHomologyGrading_piece` and
+  {forward}`TauCeti.OddComponentGridDiagram.finite_alexanderUnblockedHomologyGrading_piece`: over
+  any commutative ring of characteristic two, every Alexander piece of $`GH^-` is finitely generated
+  over the ground ring.
 
 ## References
 
-The Alexander grading of `GH⁻` and the action of `U` in Alexander degree `-1` are those of
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4; the definition of `τ`
+The Alexander grading of $`GH^-` and the action of $`U` in Alexander degree $`-1` are those of
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4; the definition of $`\tau`
 from them is in Chapter 6.
 -/
 
@@ -62,9 +65,10 @@ namespace TauCeti.OddComponentGridDiagram
 
 variable {n : ℕ} (G : OddComponentGridDiagram n) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- **The Alexander grading of unblocked grid homology**: the grading of `ker ∂⁻ ⧸ im ∂⁻` induced
-by the Alexander grading of `GC⁻`, which `∂⁻` preserves. Its degree-`a` piece consists of the
-classes of the cycles of Alexander degree `a`. -/
+/-- *The Alexander grading of unblocked grid homology*: the grading of
+$`\ker \partial^- / \operatorname{im} \partial^-` induced by the Alexander grading of $`GC^-`, which
+$`\partial^-` preserves. Its degree-$`a` piece consists of the classes of the cycles of Alexander
+degree $`a`. -/
 noncomputable def alexanderHomologyGrading :
     InternalGrading R
       ((G.val.unblockedDifferential R).homology
@@ -75,8 +79,8 @@ noncomputable def alexanderHomologyGrading :
 
 variable {G R}
 
-/-- A class in `ker ∂⁻ ⧸ im ∂⁻` has Alexander degree `a` exactly when it is the class of a cycle of
-Alexander degree `a`. -/
+/-- A class in $`\ker \partial^- / \operatorname{im} \partial^-` has Alexander degree {lean}`a`
+exactly when it is the class of a cycle of Alexander degree {lean}`a`. -/
 theorem mem_alexanderHomologyGrading_piece_iff {a : ℤ}
     {y : (G.val.unblockedDifferential R).homology
       (G.val.unblockedDifferential_comp_self_eq_zero R)} :
@@ -90,7 +94,7 @@ theorem mem_alexanderHomologyGrading_piece_iff {a : ℤ}
 
 variable (G R)
 
-/-- Over any commutative ring of characteristic two, each Alexander piece of the cycles of `GC⁻`
+/-- Over any commutative ring of characteristic two, each Alexander piece of the cycles of $`GC^-`
 is finitely generated over the ground ring. -/
 instance finite_ker_alexanderChainMinusGrading_piece (a : ℤ) :
     Module.Finite R (((G.alexanderChainMinusGrading R).ker
@@ -101,8 +105,8 @@ instance finite_ker_alexanderChainMinusGrading_piece (a : ℤ) :
     ((G.alexanderChainMinusGrading R).kerPieceEquivKerRestrict
       (G.isHomogeneous_unblockedDifferential_alexanderChainMinusGrading R) a).symm
 
-/-- Over any commutative ring of characteristic two, each Alexander piece of `ker ∂⁻ ⧸ im ∂⁻` is
-finitely generated over the ground ring. -/
+/-- Over any commutative ring of characteristic two, each Alexander piece of
+$`\ker \partial^- / \operatorname{im} \partial^-` is finitely generated over the ground ring. -/
 instance finite_alexanderHomologyGrading_piece (a : ℤ) :
     Module.Finite R ((G.alexanderHomologyGrading R).piece a) := by
   rw [alexanderHomologyGrading]
@@ -110,7 +114,7 @@ instance finite_alexanderHomologyGrading_piece (a : ℤ) :
 
 variable {G R}
 
-/-- **The variable `V_c` lowers the Alexander grading of grid homology by one.** -/
+/-- *The variable $`V_c` lowers the Alexander grading of grid homology by one.* -/
 theorem X_smul_mem_alexanderHomologyGrading_piece (i : Fin n) {a : ℤ}
     {y : (G.val.unblockedDifferential R).homology
       (G.val.unblockedDifferential_comp_self_eq_zero R)}
@@ -125,20 +129,20 @@ theorem X_smul_mem_alexanderHomologyGrading_piece (i : Fin n) {a : ℤ}
 variable (G R)
 
 /-- The Alexander grading on the categorical unblocked grid homology, transported from the
-cycle quotient. Its degree-`a` piece consists of the classes of Alexander-homogeneous cycles. -/
+cycle quotient. Its degree-$`a` piece consists of the classes of Alexander-homogeneous cycles. -/
 noncomputable def alexanderUnblockedHomologyGrading :
     InternalGrading R (G.val.unblockedHomology R) ℤ :=
   (G.alexanderHomologyGrading R).map
     ((G.val.unblockedHomologyIso R).symm.toLinearEquiv.restrictScalars R)
 
-/-- Over any commutative ring of characteristic two, each Alexander piece of `GH⁻` is finitely
+/-- Over any commutative ring of characteristic two, each Alexander piece of $`GH^-` is finitely
 generated over the ground ring. -/
 instance finite_alexanderUnblockedHomologyGrading_piece (a : ℤ) :
     Module.Finite R ((G.alexanderUnblockedHomologyGrading R).piece a) := by
   rw [alexanderUnblockedHomologyGrading]
   infer_instance
 
-/-- A class of `GH⁻` is Alexander-homogeneous of degree `a` exactly when its image in the
+/-- A class of $`GH^-` is Alexander-homogeneous of degree {lean}`a` exactly when its image in the
 cycle quotient is homogeneous of that degree. -/
 @[simp]
 theorem mem_alexanderUnblockedHomologyGrading_piece_iff (a : ℤ)
@@ -147,7 +151,7 @@ theorem mem_alexanderUnblockedHomologyGrading_piece_iff (a : ℤ)
       (G.val.unblockedHomologyIso R).hom y ∈ (G.alexanderHomologyGrading R).piece a := by
   exact InternalGrading.mem_map_piece_iff _ _ _ _
 
-/-- A grid variable lowers the Alexander degree of a class of `GH⁻` by one. -/
+/-- A grid variable lowers the Alexander degree of a class of $`GH^-` by one. -/
 theorem X_smul_mem_alexanderUnblockedHomologyGrading_piece (i : Fin n) {a : ℤ}
     {y : G.val.unblockedHomology R}
     (hy : y ∈ (G.alexanderUnblockedHomologyGrading R).piece a) :

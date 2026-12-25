@@ -6,51 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Homology.Bigraded.Knot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isomorphism of the bigraded `K[U]`-modules `GH⁻` of knot grids
+# Isomorphism of the bigraded $`K[U]`-modules $`GH^-` of knot grids
 
-The unblocked grid homology `GH⁻` of a knot grid carries two gradings, the `O`-Maslov grading and
-the Alexander grading (`OddComponentGridDiagram.bigradedUnblockedHomologyGrading`), and the action
-of `U` lowers them by `(2, 1)`. Two knot grids, possibly of different sizes, have isomorphic `GH⁻`
-as bigraded `K[U]`-modules when some `K[U]`-linear equivalence between their homologies maps each
-bigraded piece into the piece of the same bidegree
-(`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`). This relation is reflexive,
-symmetric and transitive; its inverse direction uses that both bigradings are internal direct sum
-decompositions.
+The unblocked grid homology $`GH^-` of a knot grid carries two gradings, the $`O`-Maslov grading and
+the Alexander grading
+({name (full := TauCeti.OddComponentGridDiagram.bigradedUnblockedHomologyGrading)}`OddComponentGridDiagram.bigradedUnblockedHomologyGrading`),
+and the action of $`U` lowers them by $`(2, 1)`. Two knot grids, possibly of different sizes, have
+isomorphic $`GH^-` as bigraded $`K[U]`-modules when some $`K[U]`-linear equivalence between their
+homologies maps each bigraded piece into the piece of the same bidegree
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic)}`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`).
+This relation is reflexive, symmetric and transitive; its inverse direction uses that both
+bigradings are internal direct sum decompositions.
 
 The comparison maps of grid moves are semilinear maps over the polynomial rings in the grid
 variables; a bijective one that preserves the bigrading witnesses the relation
-(`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`). Forgetting the
-Maslov grading gives the Alexander-graded relation
-(`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`), because the
-Alexander grading of `GH⁻` is the coarsening of the bigrading
-(`OddComponentGridDiagram.coarsen_bigradedUnblockedHomologyGrading_snd`). Restricting to each
-bidegree yields `R`-linear equivalences on all homogeneous pieces
-(`BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv`), hence equal piece `finrank`s
-(`BigradedUnblockedHomologyIsomorphic.finrank_piece_eq`). The invariance of the relation under
-grid moves is in `Homology/Bigraded/Invariance.lean`.
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap)}`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`).
+Forgetting the Maslov grading gives the Alexander-graded relation
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic)}`GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`),
+because the Alexander grading of $`GH^-` is the coarsening of the bigrading
+({name (full := TauCeti.OddComponentGridDiagram.coarsen_bigradedUnblockedHomologyGrading_snd)}`OddComponentGridDiagram.coarsen_bigradedUnblockedHomologyGrading_snd`).
+Restricting to each bidegree yields $`R`-linear equivalences on all homogeneous pieces
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv)}`BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv`),
+hence equal piece {name (full := Module.finrank)}`finrank`s
+({forward (full := TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.finrank_piece_eq)}`BigradedUnblockedHomologyIsomorphic.finrank_piece_eq`).
+The invariance of the relation under grid moves is in
+{module -checked}`TauCeti.KnotTheory.Grid.Homology.Bigraded.Invariance`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`: `GH⁻` of two knot grids are
-  isomorphic as `(O-Maslov, Alexander)`-bigraded `K[U]`-modules.
+* {forward}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic`: $`GH^-` of two knot
+  grids are isomorphic as $`(O\text{-Maslov}, \text{Alexander})`-bigraded $`K[U]`-modules.
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`: a bijective
-  bigrading-preserving map, semilinear along a ring homomorphism commuting with the evaluation of
-  every variable at `U`, witnesses the relation.
-* `TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`:
-  the relation implies isomorphism as Alexander-graded `K[U]`-modules.
-* `TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv` and
-  `TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.finrank_piece_eq`: bigraded
-  isomorphisms induce linear equivalences and equal ground-ring `finrank` on every bidegree piece.
+* {forward}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.of_semilinearMap`: a
+  bijective bigrading-preserving map, semilinear along a ring homomorphism commuting with the
+  evaluation of every variable at $`U`, witnesses the relation.
+* {forward}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic`:
+  the relation implies isomorphism as Alexander-graded $`K[U]`-modules.
+* {forward}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv`
+  and {forward}`TauCeti.GridDiagram.IsKnot.BigradedUnblockedHomologyIsomorphic.finrank_piece_eq`:
+  bigraded isomorphisms induce linear equivalences and equal ground-ring
+  {name (full := Module.finrank)}`finrank` on every bidegree piece.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Section 5.3 (the bigraded
-`GH⁻` of a knot and its invariance).
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Section 5.3 (the bigraded
+$`GH^-` of a knot and its invariance).
 -/
 
 public section
@@ -62,10 +69,10 @@ namespace TauCeti.GridDiagram.IsKnot
 variable {n m l : ℕ} {G : GridDiagram n} {G' : GridDiagram m} {G'' : GridDiagram l}
   (hG : G.IsKnot) (hG' : G'.IsKnot) (hG'' : G''.IsKnot) (R : Type*) [CommRing R] [CharP R 2]
 
-/-- The unblocked grid homologies of two knot grids are **isomorphic as bigraded
-`R[U]`-modules**: some `R[U]`-linear equivalence `GH⁻(G) ≃ GH⁻(G')` maps each
-`(O-Maslov, Alexander)` piece into the piece of the same bidegree. The two grids may have
-different sizes. -/
+/-- The unblocked grid homologies of two knot grids are *isomorphic as bigraded $`R[U]`-modules*:
+some $`R[U]`-linear equivalence $`GH^-(G) \simeq GH^-(G')` maps each
+$`(O\text{-Maslov}, \text{Alexander})` piece into the piece of the same bidegree. The two grids may
+have different sizes. -/
 def BigradedUnblockedHomologyIsomorphic : Prop :=
   letI := hG.unblockedHomologyModule R
   letI := hG'.unblockedHomologyModule R
@@ -74,14 +81,15 @@ def BigradedUnblockedHomologyIsomorphic : Prop :=
       (hG.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading R).piece
       (hG'.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading R).piece 0
 
-/-- Every knot grid has `GH⁻` isomorphic to itself as a bigraded `R[U]`-module. -/
+/-- Every knot grid has $`GH^-` isomorphic to itself as a bigraded $`R[U]`-module. -/
 theorem BigradedUnblockedHomologyIsomorphic.refl : hG.BigradedUnblockedHomologyIsomorphic hG R := by
   let _ := hG.unblockedHomologyModule R
   exact ⟨LinearEquiv.refl _ _, LinearMap.isHomogeneous_id _⟩
 
 variable {hG hG' hG'' R}
 
-/-- Unfold `BigradedUnblockedHomologyIsomorphic` to the existence of a bigraded equivalence. -/
+/-- Unfold {name}`BigradedUnblockedHomologyIsomorphic` to the existence of a bigraded equivalence.
+-/
 theorem bigradedUnblockedHomologyIsomorphic_def :
     hG.BigradedUnblockedHomologyIsomorphic hG' R ↔
       letI := hG.unblockedHomologyModule R
@@ -92,7 +100,7 @@ theorem bigradedUnblockedHomologyIsomorphic_def :
           (hG'.toOddComponentGridDiagram.bigradedUnblockedHomologyGrading R).piece 0 :=
   Iff.rfl
 
-/-- Equal knot grids have isomorphic bigraded `GH⁻`. This transports the relation along a
+/-- Equal knot grids have isomorphic bigraded $`GH^-`. This transports the relation along a
 propositional equation of diagrams, such as one between two descriptions of a moved diagram. -/
 theorem bigradedUnblockedHomologyIsomorphic_of_eq {G₁ : GridDiagram n} {hG₁ : G₁.IsKnot}
     (h : G = G₁) : hG.BigradedUnblockedHomologyIsomorphic hG₁ R := by
@@ -127,10 +135,10 @@ theorem bigradedUnblockedHomologyIsomorphic_comm :
     hG.BigradedUnblockedHomologyIsomorphic hG' R ↔ hG'.BigradedUnblockedHomologyIsomorphic hG R :=
   ⟨.symm, .symm⟩
 
-/-- A bijection between the unblocked homologies of two knot grids makes them isomorphic as
-bigraded `R[U]`-modules if it preserves the `(O-Maslov, Alexander)` bigrading and is semilinear
-along a ring homomorphism `σ` of the polynomial rings that commutes with the evaluation
-`V_j ↦ U`, such as a renaming of the variables. -/
+/-- A bijection between the unblocked homologies of two knot grids makes them isomorphic as bigraded
+$`R[U]`-modules if it preserves the $`(O\text{-Maslov}, \text{Alexander})` bigrading and is
+semilinear along a ring homomorphism {lean}`σ` of the polynomial rings that commutes with the
+evaluation $`V_j \mapsto U`, such as a renaming of the variables. -/
 theorem BigradedUnblockedHomologyIsomorphic.of_semilinearMap
     {σ : MvPolynomial (Fin n) R →+* MvPolynomial (Fin m) R}
     (hσ : ∀ p, aeval (fun _ ↦ (Polynomial.X : Polynomial R)) (σ p) =
@@ -150,8 +158,8 @@ theorem BigradedUnblockedHomologyIsomorphic.of_semilinearMap
         coe_unblockedHomologyLinearMapOfSemilinear]
   exact hg g y hy
 
-/-- Knot grids whose `GH⁻` are isomorphic as bigraded `R[U]`-modules have isomorphic `GH⁻` as
-Alexander-graded `R[U]`-modules, since the Alexander grading is the coarsening of the bigrading
+/-- Knot grids whose $`GH^-` are isomorphic as bigraded $`R[U]`-modules have isomorphic $`GH^-` as
+Alexander-graded $`R[U]`-modules, since the Alexander grading is the coarsening of the bigrading
 along the Alexander degree. -/
 theorem BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic
     (h : hG.BigradedUnblockedHomologyIsomorphic hG' R) : hG.UnblockedHomologyIsomorphic hG' R := by
@@ -172,8 +180,8 @@ theorem BigradedUnblockedHomologyIsomorphic.unblockedHomologyIsomorphic
     ← OddComponentGridDiagram.mem_alexanderUnblockedHomologyGrading_piece_iff] at hy ⊢
   exact hc.map_mem hy
 
-/-- A bigraded `R[U]`-isomorphism restricts in every bidegree `g` to an `R`-linear equivalence
-between the homogeneous pieces. -/
+/-- A bigraded $`R[U]`-isomorphism restricts in every bidegree {lean}`g` to an {lean}`R`-linear
+equivalence between the homogeneous pieces. -/
 theorem BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv
     (h : hG.BigradedUnblockedHomologyIsomorphic hG' R) (g : ℤ × ℤ) :
     Nonempty (((hG.bigradedUnblockedHomologyGrading R).piece g) ≃ₗ[R]
@@ -190,8 +198,8 @@ theorem BigradedUnblockedHomologyIsomorphic.nonempty_piece_linearEquiv
   exact ⟨LinearMap.IsHomogeneous.pieceEquiv (e := e.restrictScalars R)
     (he.restrictScalars R) g⟩
 
-/-- Knot grids with isomorphic bigraded `GH⁻` have equal ground-ring `finrank` in every
-Maslov--Alexander bidegree. -/
+/-- Knot grids with isomorphic bigraded $`GH^-` have equal ground-ring
+{name (full := Module.finrank)}`finrank` in every Maslov--Alexander bidegree. -/
 theorem BigradedUnblockedHomologyIsomorphic.finrank_piece_eq
     (h : hG.BigradedUnblockedHomologyIsomorphic hG' R) (g : ℤ × ℤ) :
     Module.finrank R ((hG.bigradedUnblockedHomologyGrading R).piece g) =

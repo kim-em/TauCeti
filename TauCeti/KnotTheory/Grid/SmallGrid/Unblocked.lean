@@ -8,29 +8,39 @@ module
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.Chain
 public import TauCeti.KnotTheory.Grid.SmallGrid.Gradings
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bigrading of `GC⁻` on the `2 × 2` unknot grid diagram
+# The bigrading of $`GC^{-}` on the $`2 \times 2` unknot grid diagram
 
-The standard `2 × 2` unknot grid diagram `OddComponentGridDiagram.twoByTwo` has two grid states:
-`GridState.twoByTwoSwap` (`= twoByTwo.1.X`) in bidegree `(0, 0)` and `GridState.twoByTwoId` in
-bidegree `(-1, -1)` (`SmallGrid/Gradings.lean`). Since each polynomial variable has bidegree
-`(-2, -1)`, a monomial basis element `V^e · x` has bidegree `(-2 |e|, -|e|)` when
-`x = twoByTwoSwap` and `(-1 - 2 |e|, -1 - |e|)` when `x = twoByTwoId`.
+The standard $`2 \times 2` unknot grid diagram
+{name (full := TauCeti.OddComponentGridDiagram.twoByTwo)}`OddComponentGridDiagram.twoByTwo` has two
+grid states: {name (full := TauCeti.GridState.twoByTwoSwap)}`GridState.twoByTwoSwap` (=
+{lean}`TauCeti.OddComponentGridDiagram.twoByTwo.1.X`) in bidegree $`(0, 0)` and
+{name (full := TauCeti.GridState.twoByTwoId)}`GridState.twoByTwoId` in bidegree $`(-1, -1)`
+({module}`TauCeti.KnotTheory.Grid.SmallGrid.Gradings`). Since each polynomial variable has bidegree
+$`(-2, -1)`, a monomial basis element $`V^e \cdot x` has bidegree $`(-2 |e|, -|e|)` when $`x` is
+{name (full := TauCeti.GridState.twoByTwoSwap)}`twoByTwoSwap` and $`(-1 - 2 |e|, -1 - |e|)` when
+$`x` is {name (full := TauCeti.GridState.twoByTwoId)}`twoByTwoId`.
 
 Consequently, every bidegree outside the monomial cone
-`{(2a, a) | a ≤ 0} ∪ {(2a + 1, a) | a < 0}` has trivial chain piece
-(`bigradedChainMinusPiece_twoByTwo_eq_bot`), and every chain in bidegree `(0, 0)` is a ground-ring
-multiple of the `X`-marking generator `twoByTwoSwap`
-(`eq_smul_single_twoByTwoSwap_of_mem_bigradedChainMinusPiece_zero`). These chain-level bounds
-constrain homogeneous cycle representatives in `GH⁻(twoByTwo)`—forcing cycle representatives
-outside the cone to vanish and degree-`(0, 0)` cycle representatives to be scalar multiples of the
-`X`-marking cycle—and thereby feed the unknot `bigradedUnblockedHomologyPieceFinrank` computations
-in `TauCeti.KnotTheory.Grid.Move.Bigraded`.
+$`\{(2a, a) \mid a \le 0\} \cup \{(2a + 1, a) \mid a < 0\}` has trivial chain piece
+({forward (full := TauCeti.OddComponentGridDiagram.bigradedChainMinusPiece_twoByTwo_eq_bot)}`bigradedChainMinusPiece_twoByTwo_eq_bot`),
+and every chain in bidegree $`(0, 0)` is a ground-ring multiple of the $`X`-marking generator
+{name (full := TauCeti.GridState.twoByTwoSwap)}`twoByTwoSwap`
+({forward (full := TauCeti.OddComponentGridDiagram.eq_smul_single_twoByTwoSwap_of_mem_bigradedChainMinusPiece_zero)}`eq_smul_single_twoByTwoSwap_of_mem_bigradedChainMinusPiece_zero`).
+These chain-level bounds constrain homogeneous cycle representatives in $`GH^{-}` of
+{name (full := TauCeti.OddComponentGridDiagram.twoByTwo)}`twoByTwo`—forcing cycle representatives
+outside the cone to vanish and degree-$`(0, 0)` cycle representatives to be scalar multiples of the
+$`X`-marking cycle—and thereby feed the unknot
+{name (scope := "TauCeti.KnotTheory.Grid.Move.Bigraded")}`TauCeti.OddComponentGridDiagram.bigradedUnblockedHomologyPieceFinrank`
+computations in {module -checked}`TauCeti.KnotTheory.Grid.Move.Bigraded`.
 
 ## References
 
-Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Sections 4.3 and 4.6.
+Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Sections 4.3 and 4.6.
 -/
 
 public section
@@ -39,7 +49,9 @@ open MvPolynomial
 
 namespace TauCeti.OddComponentGridDiagram
 
-/-- In the `2 × 2` unknot diagram, `V^e · twoByTwoId` has bidegree `(-1 - 2 |e|, -1 - |e|)`. -/
+/-- In the $`2 \times 2` unknot diagram, $`V^e \cdot`
+{name (full := TauCeti.GridState.twoByTwoId)}`twoByTwoId` has bidegree $`(-1 - 2 |e|, -1 - |e|)`.
+-/
 @[simp]
 theorem monomialBidegree_twoByTwo_twoByTwoId (e : Fin 2 →₀ ℕ) :
     twoByTwo.monomialBidegree GridState.twoByTwoId e =
@@ -51,7 +63,8 @@ theorem monomialBidegree_twoByTwo_twoByTwoId (e : Fin 2 →₀ ℕ) :
   exact Prod.ext (by simp only [monomialBidegree_fst, hM])
     (by simp only [monomialBidegree_snd, hA])
 
-/-- In the `2 × 2` unknot diagram, `V^e · twoByTwoSwap` has bidegree `(-2 |e|, -|e|)`. -/
+/-- In the $`2 \times 2` unknot diagram, $`V^e \cdot`
+{name (full := TauCeti.GridState.twoByTwoSwap)}`twoByTwoSwap` has bidegree $`(-2 |e|, -|e|)`. -/
 @[simp]
 theorem monomialBidegree_twoByTwo_twoByTwoSwap (e : Fin 2 →₀ ℕ) :
     twoByTwo.monomialBidegree GridState.twoByTwoSwap e =
@@ -68,8 +81,8 @@ theorem monomialBidegree_twoByTwo_twoByTwoSwap (e : Fin 2 →₀ ℕ) :
 
 variable (R : Type*) [CommSemiring R]
 
-/-- On the `2 × 2` unknot diagram, every bidegree outside the monomial cone of the two states
-`(0, 0)` and `(-1, -1)` has trivial chain piece. -/
+/-- On the $`2 \times 2` unknot diagram, every bidegree outside the monomial cone of the two states
+$`(0, 0)` and $`(-1, -1)` has trivial chain piece. -/
 theorem bigradedChainMinusPiece_twoByTwo_eq_bot {g : ℤ × ℤ}
     (hg : ¬ ((g.snd ≤ 0 ∧ g.fst = 2 * g.snd) ∨ (g.snd < 0 ∧ g.fst = 2 * g.snd + 1))) :
     twoByTwo.bigradedChainMinusPiece R g = ⊥ := by
@@ -87,8 +100,9 @@ theorem bigradedChainMinusPiece_twoByTwo_eq_bot {g : ℤ × ℤ}
     rw [← hdeg] at hg
     exact hg (Or.inl ⟨by omega, by omega⟩)
 
-/-- Every chain in bidegree `(0, 0)` on the `2 × 2` unknot diagram is a scalar multiple of the
-`X`-marking state generator `twoByTwoSwap`. -/
+/-- Every chain in bidegree $`(0, 0)` on the $`2 \times 2` unknot diagram is a scalar multiple of
+the {name}`X`-marking state generator {name (full := TauCeti.GridState.twoByTwoSwap)}`twoByTwoSwap`.
+-/
 theorem eq_smul_single_twoByTwoSwap_of_mem_bigradedChainMinusPiece_zero
     {c : GridChainMinus R 2} (hc : c ∈ twoByTwo.bigradedChainMinusPiece R (0, 0)) :
     c = ((c GridState.twoByTwoSwap).coeff 0) • Finsupp.single GridState.twoByTwoSwap 1 := by

@@ -11,57 +11,69 @@ public import TauCeti.KnotTheory.Grid.Stabilization.Reduction
 import TauCeti.Algebra.Homology.SquareZero.Contraction
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
 import TauCeti.KnotTheory.Grid.Rectangle.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization invariance: the reduced comparison is a quasi-isomorphism
 
-Let `G' = G.stabilizeX s.castSucc (G.X s).castSucc s` be the stabilization of a grid diagram `G`
-splitting the `X`-marking of column `s`, write `κ = s.castSucc`, `ρ = (G.X s).castSucc`, and
-`ρ' = (G.X s).succ` for the row above `ρ`. `TauCeti.KnotTheory.Grid.Stabilization.Reduction`
-reduces stabilization invariance of `GH⁻` along `G'` to one statement over the coefficient ring
-`R` with every variable set to zero: the reduced `H_I^N`, from the reduced off-center complex
-(fully blocked rectangles of `G'` between states not containing the center `(s.succ, ρ')` of the
-new block) to the reduced center complex (fully blocked rectangles of `G`), induces a bijection on
-homology. This file proves that statement, so `H_I^N` is a quasi-isomorphism without further
-hypotheses. With the instance `TauCeti.GridDiagram.quasiIso_stabilizeXMap`, the comparison map
-`GC⁻(G') ⟶ GC⁻(G)` is then a quasi-isomorphism.
+Let
+$`G' = \operatorname{stabilizeX}(G, \operatorname{castSucc}(s), \operatorname{castSucc}(X_G(s)), s)`
+be the stabilization of a grid diagram $`G` splitting the $`X`-marking of column $`s`, write
+$`\kappa = \operatorname{castSucc}(s)`, $`\rho = \operatorname{castSucc}(X_G(s))`, and
+$`\rho' = \operatorname{succ}(X_G(s))` for the row above $`\rho`.
+{module}`TauCeti.KnotTheory.Grid.Stabilization.Reduction` reduces stabilization invariance of
+$`GH^-` along $`G'` to one statement over the coefficient ring $`R` with every variable set to zero:
+the reduced $`H_I^N`, from the reduced off-center complex (fully blocked rectangles of $`G'` between
+states not containing the center $`(\operatorname{succ}(s), \rho')` of the new block) to the reduced
+center complex (fully blocked rectangles of $`G`), induces a bijection on homology. This file proves
+that statement, so $`H_I^N` is a quasi-isomorphism without further hypotheses. With the instance
+{name}`TauCeti.GridDiagram.quasiIso_stabilizeXMap`, the comparison map
+$`GC^-(G') \longrightarrow GC^-(G)` is then a quasi-isomorphism.
 
-The proof shows that the mapping cone of the reduced `H_I^N`, a square-zero endomorphism of the
-free module on the generators `G.StabilizeXOffCenterState s ⊕ GridState n`, is exact
-(`LinearMap.ker_le_range_mappingCone_iff`), by the matching criterion
-`LinearMap.ker_le_range_of_matching` applied to the generator matching of
-`TauCeti.KnotTheory.Grid.Stabilization.Matching`: the involution
-`TauCeti.GridDiagram.stabilizeXMatching` swapping the rows `ρ` and `ρ'`, with the sources
-`TauCeti.GridDiagram.StabilizeXMatchingSource`. It remains to show that every term of the cone
-strictly lowers a weight except the edges of this matching, which have coefficient one.
+The proof shows that the mapping cone of the reduced $`H_I^N`, a square-zero endomorphism of the
+free module on the generators
+$`\operatorname{StabilizeXOffCenterState}(G, s) \oplus \operatorname{GridState}(n)`, is exact
+({name}`LinearMap.ker_le_range_mappingCone_iff`), by the matching criterion
+{name}`LinearMap.ker_le_range_of_matching` applied to the generator matching of
+{module}`TauCeti.KnotTheory.Grid.Stabilization.Matching`: the involution
+{name}`TauCeti.GridDiagram.stabilizeXMatching` swapping the rows $`\rho` and $`\rho'`, with the
+sources {name}`TauCeti.GridDiagram.StabilizeXMatchingSource`. It remains to show that every term of
+the cone strictly lowers a weight except the edges of this matching, which have coefficient one.
 
-Generators are weighted lexicographically by the level of their underlying state of `G'`
-(`GridDiagram.stabilizeXLevel`), which is constant on matched pairs
-(`GridDiagram.stabilizeXLevel_stabilizeXMatching`), and by the position of the row the state
-uses in column `s.succ`, read cyclically from the row above `ρ'` (`Grid.cyclicPosition`), a
-center generator getting the position of `ρ`. The terms of equal weight are the row swaps, along
-the thin rectangle in row `ρ` between a state and its row swap
-(`GridDiagram.stabilizeXRowSwapRectangle`); the other rectangles covering no outer square are
-width-one moves in column `κ`, which lower the position. A row swap term of the cone is a
-matching edge:
+Generators are weighted lexicographically by the level of their underlying state of $`G'`
+({name (full := TauCeti.GridDiagram.stabilizeXLevel)}`GridDiagram.stabilizeXLevel`), which is
+constant on matched pairs
+({name (full := TauCeti.GridDiagram.stabilizeXLevel_stabilizeXMatching)}`GridDiagram.stabilizeXLevel_stabilizeXMatching`),
+and by the position of the row the state uses in column $`\operatorname{succ}(s)`, read cyclically
+from the row above $`\rho'` ({name (full := TauCeti.Grid.cyclicPosition)}`Grid.cyclicPosition`), a
+center generator getting the position of $`\rho`. The terms of equal weight are the row swaps, along
+the thin rectangle in row $`\rho` between a state and its row swap
+({name (full := TauCeti.GridDiagram.stabilizeXRowSwapRectangle)}`GridDiagram.stabilizeXRowSwapRectangle`);
+the other rectangles covering no outer square are width-one moves in column $`\kappa`, which lower
+the position. A row swap term of the cone is a matching edge:
 
-* between off-center states using neither `ρ` nor `ρ'` in column `s.succ`, the thin rectangle
-  from the source avoids the markings `O_new = (κ, ρ)` and `X₂ = (s.succ, ρ)` of row `ρ`, while
-  the one from its partner covers them;
-* an off-center state using `ρ` in column `s.succ` is a source, matched with the center state of
-  its row swap along the thin rectangle through `X₂` counted by the reduced `H_I^N`.
+* between off-center states using neither $`\rho` nor $`\rho'` in column $`\operatorname{succ}(s)`,
+  the thin rectangle from the source avoids the markings $`O_{\mathrm{new}} = (\kappa, \rho)` and
+  $`X_2 = (\operatorname{succ}(s), \rho)` of row $`\rho`, while the one from its partner covers
+  them;
+* an off-center state using $`\rho` in column $`\operatorname{succ}(s)` is a source, matched with
+  the center state of its row swap along the thin rectangle through $`X_2` counted by the reduced
+  $`H_I^N`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.homologyMap_constantCoeffReduction_stabilizeXOffCenterToCenter_bijective`:
-  the reduced `H_I^N` induces a bijection on homology.
-* `TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom`: `H_I^N` is a quasi-isomorphism.
+* {forward}`TauCeti.GridDiagram.homologyMap_constantCoeffReduction_stabilizeXOffCenterToCenter_bijective`:
+  the reduced $`H_I^N` induces a bijection on homology.
+* {forward}`TauCeti.GridDiagram.quasiIso_stabilizeXOffCenterToCenterHom`: $`H_I^N` is a
+  quasi-isomorphism.
 
 ## References
 
 The statement is stabilization invariance in the form of Ozsváth--Stipsicz--Szabó, *Grid Homology
 for Knots and Links*, Section 5.2, for the fully blocked comparison. The weight refines the
-`Q`-filtration of Manolescu--Ozsváth--Szabó--Thurston, *On combinatorial link Floer homology*,
+$`Q`-filtration of Manolescu--Ozsváth--Szabó--Thurston, _On combinatorial link Floer homology_,
 Geom. Topol. 11 (2007), Section 3.2. Where MOST split the associated graded complex, the leading
 terms are here matched by row swaps, in the sense of algebraic discrete Morse theory (Sköldberg,
 Trans. Amer. Math. Soc. 358 (2006)).
@@ -79,15 +91,15 @@ variable {n : ℕ} (G : GridDiagram n) (s : Fin n)
 
 /-! ### The row swap rectangle -/
 
-/-- A state whose row swap avoids the row `(G.X s).succ` in column `s.succ` does not use the row
-`(G.X s).castSucc` there. -/
+/-- A state whose row swap avoids the row {lean}`(G.X s).succ` in column {lean}`s.succ` does not use
+the row {lean}`(G.X s).castSucc` there. -/
 private theorem apply_succ_ne_castSucc_of_swapRows_apply_ne {y : GridState (n + 1)}
     (h : y.swapRows (G.X s).castSucc (G.X s).succ s.succ ≠ (G.X s).succ) :
     y s.succ ≠ (G.X s).castSucc := fun hy ↦ h (by
   rw [GridState.swapRows_apply, hy, Equiv.swap_apply_left])
 
-/-- A state whose row swap is a center insertion uses the row `(G.X s).castSucc` in column
-`s.succ`. -/
+/-- A state whose row swap is a center insertion uses the row {lean}`(G.X s).castSucc` in column
+{lean}`s.succ`. -/
 private theorem apply_succ_eq_castSucc_of_insertPoint_eq_swapRows {x : GridState n}
     {y : GridState (n + 1)}
     (h : x.insertPoint s.succ (G.X s).succ = y.swapRows (G.X s).castSucc (G.X s).succ) :
@@ -99,7 +111,7 @@ private theorem apply_succ_eq_castSucc_of_insertPoint_eq_swapRows {x : GridState
 /-! ### Rectangles to the row swap -/
 
 /-- The row swap rectangle is fully blocked exactly when its columns avoid the two marked columns
-`s.castSucc` and `s.succ` of the row `(G.X s).castSucc`. -/
+{lean}`s.castSucc` and {lean}`s.succ` of the row {lean}`(G.X s).castSucc`. -/
 private theorem stabilizeXRowSwapRectangle_mem_fullyBlockedRectangles_iff (y : GridState (n + 1)) :
     G.stabilizeXRowSwapRectangle s y ∈
         (G.stabilizeX s.castSucc (G.X s).castSucc s).fullyBlockedRectangles y
@@ -118,8 +130,8 @@ private theorem stabilizeXRowSwapRectangle_mem_fullyBlockedRectangles_iff (y : G
   · rintro ⟨h₁, h₂⟩ c hc
     exact ⟨by rintro rfl; exact h₁ hc, by rintro rfl; exact h₂ hc⟩
 
-/-- The side swap of the row swap rectangle covers every row but `(G.X s).castSucc`, so it covers
-one of the two markings of its initial column. -/
+/-- The side swap of the row swap rectangle covers every row but {lean}`(G.X s).castSucc`, so it
+covers one of the two markings of its initial column. -/
 private theorem not_avoidsMarkings_swapSides_stabilizeXRowSwapRectangle
     (y : GridState (n + 1)) :
     ¬(G.stabilizeXRowSwapRectangle s y).swapSides.AvoidsMarkings
@@ -153,9 +165,9 @@ private theorem fullyBlockedRectangles_swapRows_subset (y : GridState (n + 1)) :
   · exact absurd (avoidsMarkings_of_mem_fullyBlockedRectangles _ _ _ ht)
       (G.not_avoidsMarkings_swapSides_stabilizeXRowSwapRectangle s y)
 
-/-- From a state using the row `(G.X s).castSucc` in column `s.succ`, the row swap rectangle is
-counted by the reduced `H_I^N`: it starts at column `s.succ`, is empty, covers `X₂` as its only
-`X`-marking and covers no `O`-marking. -/
+/-- From a state using the row {lean}`(G.X s).castSucc` in column {lean}`s.succ`, the row swap
+rectangle is counted by the reduced $`H_I^N`: it starts at column {lean}`s.succ`, is empty, covers
+$`X_2` as its only {name}`X`-marking and covers no {name}`O`-marking. -/
 private theorem stabilizeXRowSwapRectangle_mem_filter_XHomotopyRectangles {y : GridState (n + 1)}
     (hy : y s.succ = (G.X s).castSucc) :
     G.stabilizeXRowSwapRectangle s y ∈
@@ -195,9 +207,9 @@ private theorem stabilizeXRowSwapRectangle_mem_filter_XHomotopyRectangles {y : G
     exact Finset.disjoint_left.mp (Grid.disjoint_cIco_swap _ _) hc
       (Grid.castSucc_mem_cIco_succ hbs)
 
-/-- The side swap of the row swap rectangle from a state using the row `(G.X s).castSucc` in
-column `s.succ` covers the marking `X₁ = (s.castSucc, (G.X s).succ)`, so it is not counted by the
-`X`-marking homotopy through `X₂`. -/
+/-- The side swap of the row swap rectangle from a state using the row {lean}`(G.X s).castSucc` in
+column {lean}`s.succ` covers the marking $`X_1 =` {lean}`(s.castSucc, (G.X s).succ)`, so it is not
+counted by the {name}`X`-marking homotopy through $`X_2`. -/
 private theorem swapSides_stabilizeXRowSwapRectangle_notMem_XHomotopyRectangles
     {y : GridState (n + 1)} (hy : y s.succ = (G.X s).castSucc) :
     (G.stabilizeXRowSwapRectangle s y).swapSides ∉
@@ -222,9 +234,9 @@ private theorem swapSides_stabilizeXRowSwapRectangle_notMem_XHomotopyRectangles
   rw [hX, Finset.mem_singleton, Prod.mk.injEq] at hp
   exact Fin.castSucc_lt_succ.ne hp.1
 
-/-- From a state using the row `(G.X s).castSucc` in column `s.succ`, exactly one rectangle to
-its row swap is counted by the reduced comparison: the row swap rectangle, and not its side
-swap. -/
+/-- From a state using the row {lean}`(G.X s).castSucc` in column {lean}`s.succ`, exactly one
+rectangle to its row swap is counted by the reduced comparison: the row swap rectangle, and not its
+side swap. -/
 private theorem card_filter_XHomotopyRectangles_swapRows {y : GridState (n + 1)}
     (hy : y s.succ = (G.X s).castSucc) :
     (((G.stabilizeX s.castSucc (G.X s).castSucc s).XHomotopyRectangles s.succ y
@@ -259,8 +271,8 @@ private theorem stabilizeXMatching_eq_inr_iff (i : G.StabilizeXOffCenterState s 
   rw [← (G.stabilizeXConeStateEquiv s).injective.eq_iff,
     stabilizeXConeStateEquiv_apply_stabilizeXMatching, stabilizeXConeStateEquiv_apply_inr, eq_comm]
 
-/-- An off-center state using the row `(G.X s).castSucc` in column `s.succ` is a matching
-source. -/
+/-- An off-center state using the row {lean}`(G.X s).castSucc` in column {lean}`s.succ` is a
+matching source. -/
 private theorem stabilizeXMatchingSource_inl_of_eq {y : G.StabilizeXOffCenterState s}
     (hy : y.val s.succ = (G.X s).castSucc) : G.StabilizeXMatchingSource s (.inl y) := by
   have ha : y.val.transpose (G.X s).castSucc = s.succ := by
@@ -283,7 +295,7 @@ private theorem stabilizeXMatchingSource_inl_of_mem_fullyBlockedRectangles
   exact ((G.stabilizeXRowSwapRectangle_mem_fullyBlockedRectangles_iff s y.val).mp hr).1
 
 /-- The row swap rectangle from an off-center source using neither row of the new block in
-column `s.succ` is fully blocked. -/
+column {lean}`s.succ` is fully blocked. -/
 private theorem stabilizeXRowSwapRectangle_mem_fullyBlockedRectangles_of_source
     {y : G.StabilizeXOffCenterState s} (hy : y.val s.succ ≠ (G.X s).castSucc)
     (hsrc : G.StabilizeXMatchingSource s (.inl y)) :
@@ -303,10 +315,10 @@ private theorem stabilizeXRowSwapRectangle_mem_fullyBlockedRectangles_of_source
 
 /-! ### The weight -/
 
-/-- The weight of a generator of the reduced cone: the level of its state, then the position of
-the row its state uses in column `s.succ`, read cyclically from the row above `(G.X s).succ` so
-that the two stabilization rows come last. Center generators get the position of the row
-`(G.X s).castSucc`. -/
+/-- The weight of a generator of the reduced cone: the level of its state, then the position of the
+row its state uses in column {lean}`s.succ`, read cyclically from the row above {lean}`(G.X s).succ`
+so that the two stabilization rows come last. Center generators get the position of the row
+{lean}`(G.X s).castSucc`. -/
 private noncomputable def stabilizeXConeWeight : G.StabilizeXOffCenterState s ⊕ GridState n → ℚ ×ₗ ℕ
   | .inl y => toLex (G.stabilizeXLevel s y.val, Grid.cyclicPosition (G.X s).succ (y.val s.succ))
   | .inr x => toLex (G.stabilizeXLevel s (x.insertPoint s.succ (G.X s).succ),
@@ -335,9 +347,9 @@ private theorem stabilizeXConeWeight_stabilizeXMatching
 
 /-! ### Rectangles lower the weight -/
 
-/-- A rectangle of the stabilization that covers only the column `s.castSucc` and avoids the marking
-`X₁ = (s.castSucc, (G.X s).succ)` lowers the cyclic position of the row used in the column
-`s.succ`. -/
+/-- A rectangle of the stabilization that covers only the column {lean}`s.castSucc` and avoids the
+marking $`X_1 =` {lean}`(s.castSucc, (G.X s).succ)` lowers the cyclic position of the row used in
+the column {lean}`s.succ`. -/
 private theorem cyclicPosition_lt_of_coveredColumns_eq_singleton {y z : GridState (n + 1)}
     (r : GridRectangleBetween y z)
     (hX : Disjoint r.toGridRectangle.coveredSquares
@@ -361,7 +373,7 @@ private theorem cyclicPosition_lt_of_coveredColumns_eq_singleton {y z : GridStat
   · simpa [GridRectangleBetween.bottom_def, GridRectangleBetween.top_def, hleft, hright]
       using hρ'
 
-/-- **Off-center to off-center.** A fully blocked rectangle of the stabilization between two
+/-- *Off-center to off-center.* A fully blocked rectangle of the stabilization between two
 off-center states strictly lowers the weight, unless it is the matching edge from a source to
 its partner. -/
 private theorem stabilizeXConeWeight_lt_or_of_mem_fullyBlockedRectangles
@@ -393,7 +405,7 @@ private theorem stabilizeXConeWeight_lt_or_of_mem_fullyBlockedRectangles
     exact Or.inl (Or.inr ⟨(G.stabilizeXLevel_eq_of_disjoint s r hdisj).symm,
       G.cyclicPosition_lt_of_coveredColumns_eq_singleton s r hX hcols⟩)
 
-/-- **Off-center to center.** A rectangle counted by the reduced `H_I^N` strictly lowers the
+/-- *Off-center to center.* A rectangle counted by the reduced $`H_I^N` strictly lowers the
 weight, unless it is the matching edge from a source to its partner. -/
 private theorem stabilizeXConeWeight_lt_or_of_mem_XHomotopyRectangles
     (y : G.StabilizeXOffCenterState s) (x : GridState n)
@@ -431,7 +443,7 @@ private theorem stabilizeXConeWeight_lt_or_of_mem_XHomotopyRectangles
     ((G.stabilizeXMatching_eq_inr_iff s _ _).mpr
       (by rw [stabilizeXConeStateEquiv_apply_inl, hswap])).symm⟩
 
-/-- **Center to center.** A fully blocked rectangle of `G` strictly lowers the weight of the
+/-- *Center to center.* A fully blocked rectangle of {lean}`G` strictly lowers the weight of the
 corresponding center generators. -/
 private theorem stabilizeXConeWeight_lt_of_mem_fullyBlockedRectangles (x x' : GridState n)
     {r : GridRectangleBetween x x'} (hr : r ∈ G.fullyBlockedRectangles x x') :
@@ -478,8 +490,8 @@ section ReducedCone
 
 variable (R : Type*) [CommRing R]
 
-/-- The mapping cone of the reduced `H_I^N`, on the free module over the generators
-`G.StabilizeXOffCenterState s ⊕ GridState n`. -/
+/-- The mapping cone of the reduced $`H_I^N`, on the free module over the generators
+{lean}`G.StabilizeXOffCenterState s ⊕ GridState n`. -/
 private noncomputable abbrev stabilizeXReducedCone :
     (G.StabilizeXOffCenterState s ⊕ GridState n →₀ R) →ₗ[R]
       (G.StabilizeXOffCenterState s ⊕ GridState n →₀ R) :=
@@ -548,7 +560,7 @@ private theorem stabilizeXReducedCone_single_apply_stabilizeXMatching
       constantCoeffReduction_stabilizeXOffCenterToCenter_single_apply, hx,
       G.card_filter_XHomotopyRectangles_swapRows s hy, Nat.cast_one, one_mul]
 
-/-- **The reduced comparison is a quasi-isomorphism.** The reduction of `H_I^N` modulo the
+/-- *The reduced comparison is a quasi-isomorphism.* The reduction of $`H_I^N` modulo the
 variables induces a bijection from the homology of the reduced off-center complex to the homology
 of the reduced center complex. -/
 theorem homologyMap_constantCoeffReduction_stabilizeXOffCenterToCenter_bijective :
@@ -569,9 +581,9 @@ theorem homologyMap_constantCoeffReduction_stabilizeXOffCenterToCenter_bijective
       exact isUnit_one)
     (G.stabilizeXConeWeight_lt_or_of_mem_support s R)
 
-/-- **`H_I^N` is a quasi-isomorphism.** Together with the instance `quasiIso_stabilizeXMap`, the
-chain map `GC⁻(G') ⟶ GC⁻(G)` of the stabilization splitting the `X`-marking of column `s` is a
-quasi-isomorphism. -/
+/-- *$`H_I^N` is a quasi-isomorphism.* Together with the instance {name}`quasiIso_stabilizeXMap`,
+the chain map $`GC^-(G') \longrightarrow GC^-(G)` of the stabilization splitting the
+{name}`X`-marking of column {lean}`s` is a quasi-isomorphism. -/
 instance quasiIso_stabilizeXOffCenterToCenterHom :
     QuasiIso (G.stabilizeXOffCenterToCenterHom s R) :=
   G.quasiIso_stabilizeXOffCenterToCenterHom_of_bijective s R

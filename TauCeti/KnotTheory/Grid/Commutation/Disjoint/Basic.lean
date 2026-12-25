@@ -8,6 +8,9 @@ module
 public import TauCeti.KnotTheory.Grid.Commutation.Decomposition
 public import TauCeti.KnotTheory.Grid.Differential.Square.Disjoint
 import TauCeti.KnotTheory.Grid.CyclicInterval.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint domains in the grid commutation map
@@ -24,24 +27,25 @@ fact needed to transport the rectangle count from the original diagram to the co
 
 ## Main results
 
-* `TauCeti.GridRectanglePentagonDecomposition.commute`: reorder a rectangle and pentagon with
-  disjoint side pairs.
-* `TauCeti.GridPentagonRectangleDecomposition.commute`: the inverse reordering.
-* `TauCeti.GridRectanglePentagonDecomposition.commute_commute` and
-  `TauCeti.GridPentagonRectangleDecomposition.commute_commute`: the two reorderings are inverse.
-* `TauCeti.GridDiagram.commute_mem_pentagonRectangleDecompositions`: reordering sends counted
-  domains to counted domains.
-* `TauCeti.GridDiagram.commute_mem_rectanglePentagonDecompositions`: the reverse reordering sends
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.commute`: reorder a rectangle and pentagon
+  with disjoint side pairs.
+* {forward}`TauCeti.GridPentagonRectangleDecomposition.commute`: the inverse reordering.
+* {forward}`TauCeti.GridRectanglePentagonDecomposition.commute_commute` and
+  {forward}`TauCeti.GridPentagonRectangleDecomposition.commute_commute`: the two reorderings are
+  inverse.
+* {forward}`TauCeti.GridDiagram.commute_mem_pentagonRectangleDecompositions`: reordering sends
   counted domains to counted domains.
-* `TauCeti.GridDiagram.pentagonRectangleWeight_commute_rectanglePentagon`: reordering preserves
-  the monomial weight of a composite domain.
-* `TauCeti.GridDiagram.rectanglePentagonWeight_commute_pentagonRectangle`: weight preservation in
-  the reverse direction.
+* {forward}`TauCeti.GridDiagram.commute_mem_rectanglePentagonDecompositions`: the reverse reordering
+  sends counted domains to counted domains.
+* {forward}`TauCeti.GridDiagram.pentagonRectangleWeight_commute_rectanglePentagon`: reordering
+  preserves the monomial weight of a composite domain.
+* {forward}`TauCeti.GridDiagram.rectanglePentagonWeight_commute_pentagonRectangle`: weight
+  preservation in the reverse direction.
 
 ## References
 
 This is the disjoint-domain case of the pentagon--rectangle juxtaposition argument in
-Ozsvath--Stipsicz--Szabo, *Grid Homology for Knots and Links*, Section 5.1.
+Ozsvath--Stipsicz--Szabo, _Grid Homology for Knots and Links_, Section 5.1.
 -/
 
 public section

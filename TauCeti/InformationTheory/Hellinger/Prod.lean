@@ -10,33 +10,39 @@ public import TauCeti.InformationTheory.Hellinger.Integral
 import TauCeti.MeasureTheory.Measure.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hellinger integral of product measures
 
-The Hellinger integral of order `α` is multiplicative over products of σ-finite measures, for
-every real order `α`:
-`hellingerIntegral α (P.prod P') (Q.prod Q') = hellingerIntegral α P Q * hellingerIntegral α P' Q'`
-and `hellingerIntegral α (Measure.pi P) (Measure.pi Q) = ∏ i, hellingerIntegral α (P i) (Q i)`.
+The Hellinger integral of order $`\alpha` is multiplicative over products of σ-finite measures, for
+every real order $`\alpha`:
+$`\operatorname{hellingerIntegral}(\alpha, P \otimes P', Q \otimes Q') = \operatorname{hellingerIntegral}(\alpha, P, Q) \cdot \operatorname{hellingerIntegral}(\alpha, P', Q')`
+and
+$`\operatorname{hellingerIntegral}(\alpha, \bigotimes_i P_i, \bigotimes_i Q_i) = \prod_i \operatorname{hellingerIntegral}(\alpha, P_i, Q_i)`.
 
-With the dominating measures `P + Q` on each factor, the density of a product is the product of
+With the dominating measures $`P + Q` on each factor, the density of a product is the product of
 the densities, which are finite almost everywhere; so the power of a product is the product of the
 powers, and the integral of a product of functions of separate coordinates is the product of the
 integrals.
 
 ## Main results
 
-* `TauCeti.hellingerIntegral_prod`: the Hellinger integral of binary products.
-* `TauCeti.hellingerIntegral_pi`: the Hellinger integral of finite products, for dependent
+* {forward}`TauCeti.hellingerIntegral_prod`: the Hellinger integral of binary products.
+* {forward}`TauCeti.hellingerIntegral_pi`: the Hellinger integral of finite products, for dependent
   products.
 
-The proofs adapt the earlier direct proofs of `TauCeti.hellingerAffinity_prod` and
-`TauCeti.hellingerAffinity_pi`. The module `TauCeti.InformationTheory.Hellinger.Pi` derives those
-affinity identities from the identities of this file.
+The proofs adapt the earlier direct proofs of
+{name (scope := "TauCeti.InformationTheory.Hellinger.Pi")}`TauCeti.hellingerAffinity_prod` and
+{name (scope := "TauCeti.InformationTheory.Hellinger.Pi")}`TauCeti.hellingerAffinity_pi`. The module
+{module -checked}`TauCeti.InformationTheory.Hellinger.Pi` derives those affinity identities from the
+identities of this file.
 
 ## References
 
-* Tim van Erven and Peter Harremoës, *Rényi divergence and Kullback-Leibler divergence*,
+* Tim van Erven and Peter Harremoës, _Rényi divergence and Kullback-Leibler divergence_,
   arXiv:1206.2459, version 2 (2014), published in IEEE Transactions on Information Theory 60
   (2014): Theorem 28, (42), p. 15, for the additivity of the Rényi divergence that follows from
   these identities.
@@ -51,8 +57,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- The Hellinger integral of order `α` of binary products of σ-finite measures is the product of
-the Hellinger integrals, for every real `α`. -/
+/-- The Hellinger integral of order {lean}`α` of binary products of σ-finite measures is the product
+of the Hellinger integrals, for every real {lean}`α`. -/
 theorem hellingerIntegral_prod (α : ℝ) (P Q : Measure X) (P' Q' : Measure Y) [SigmaFinite P]
     [SigmaFinite Q] [SigmaFinite P'] [SigmaFinite Q'] :
     hellingerIntegral α (P.prod P') (Q.prod Q') =
@@ -70,8 +76,8 @@ theorem hellingerIntegral_prod (α : ℝ) (P Q : Measure X) (P' Q' : Measure Y) 
   rw [ENNReal.mul_rpow_of_ne_top hz.1.1.ne hz.2.1.ne,
     ENNReal.mul_rpow_of_ne_top hz.1.2.ne hz.2.2.ne, mul_mul_mul_comm]
 
-/-- The Hellinger integral of order `α` of finite products of σ-finite measures is the product of
-the Hellinger integrals, for every real `α`. -/
+/-- The Hellinger integral of order {lean}`α` of finite products of σ-finite measures is the product
+of the Hellinger integrals, for every real {lean}`α`. -/
 theorem hellingerIntegral_pi {ι : Type*} [Fintype ι] {X : ι → Type*}
     [∀ i, MeasurableSpace (X i)] (α : ℝ) (P Q : ∀ i, Measure (X i)) [∀ i, SigmaFinite (P i)]
     [∀ i, SigmaFinite (Q i)] :

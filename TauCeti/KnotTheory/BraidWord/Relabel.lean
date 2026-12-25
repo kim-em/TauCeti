@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.BraidWord.PDCode
 public import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closures of braid words with the same crossings along every strand
@@ -18,14 +21,15 @@ closure up to renaming crossings and half-edges, as soon as along every strand p
 crossings of one word are met in the same cyclic order as the corresponding crossings of the
 other.
 
-This is the common source of the word-level moves that keep the closure diagram: cyclically
-rotating a word (`TauCeti.BraidWord.closure_rotate`) and exchanging two adjacent letters on
-disjoint strands (`TauCeti.BraidWord.closure_append_cons_cons_comm`).
+This is the common source of the word-level moves that keep the closure diagram: cyclically rotating
+a word ({name (scope := "TauCeti.KnotTheory.BraidWord.Cyclic")}`TauCeti.BraidWord.closure_rotate`)
+and exchanging two adjacent letters on disjoint strands
+({name (scope := "TauCeti.KnotTheory.BraidWord.Commute")}`TauCeti.BraidWord.closure_append_cons_cons_comm`).
 
 ## Main results
 
-* `TauCeti.BraidWord.closure_eq_relabel_of_isRotated`: if a renaming of crossings matches the
-  letters of two words and carries the crossings of one word along each strand position to a
+* {forward}`TauCeti.BraidWord.closure_eq_relabel_of_isRotated`: if a renaming of crossings matches
+  the letters of two words and carries the crossings of one word along each strand position to a
   cyclic rotation of those of the other, the two closures differ by that renaming.
 -/
 
@@ -41,8 +45,8 @@ variable {n : ℕ} {w w' : BraidWord n}
 
 variable (e : Fin w'.length ≃ Fin w.length) {p : Fin n}
 
-/-- If a renaming carries the crossings of `w'` along a strand position to a cyclic rotation of
-those of `w`, it intertwines the two successor permutations along that position. -/
+/-- If a renaming carries the crossings of {lean}`w'` along a strand position to a cyclic rotation
+of those of {lean}`w`, it intertwines the two successor permutations along that position. -/
 private theorem apply_nextCrossing_of_isRotated
     (hrot : (w'.crossingsAt p).map e ~r w.crossingsAt p) (j : Fin w'.length) :
     e (w'.nextCrossing p j) = w.nextCrossing p (e j) := by
@@ -76,8 +80,8 @@ private theorem crossingsAt_eq_nil_iff_of_isRotated
   · intro h0
     rwa [h0, List.isRotated_nil_iff] at hrot
 
-/-- The closure arc at a slot of a crossing of `w'` is the renamed closure arc of `w` at the same
-slot of the corresponding crossing. -/
+/-- The closure arc at a slot of a crossing of {lean}`w'` is the renamed closure arc of {lean}`w` at
+the same slot of the corresponding crossing. -/
 private theorem edgePair_closure_crossingSlotEquiv_of_isRotated
     (he : ∀ j : Fin w'.length, w'[j.val] = w[(e j).val])
     (hrot : ∀ p, (w'.crossingsAt p).map e ~r w.crossingsAt p) (j : Fin w'.length)
@@ -95,10 +99,11 @@ private theorem edgePair_closure_crossingSlotEquiv_of_isRotated
       nextCrossing_eq_symm_apply_of_isRotated e (hrot _),
       nextCrossing_symm_eq_symm_apply_of_isRotated e (hrot _)]
 
-/-- Two braid words have the same closure up to renaming, if a renaming `e` of their crossings
-matches their letters and carries the crossings of `w'` along every strand position to a cyclic
-rotation of the crossings of `w` along that position. The crossings are renamed by `e.symm`, and
-`PDCode.crossingBlockEquiv` applies the same renaming to all four slots of each crossing. -/
+/-- Two braid words have the same closure up to renaming, if a renaming {lean}`e` of their crossings
+matches their letters and carries the crossings of {lean}`w'` along every strand position to a
+cyclic rotation of the crossings of {lean}`w` along that position. The crossings are renamed by
+{lean}`e.symm`, and {name}`PDCode.crossingBlockEquiv` applies the same renaming to all four slots of
+each crossing. -/
 theorem closure_eq_relabel_of_isRotated (he : ∀ j : Fin w'.length, w'[j.val] = w[(e j).val])
     (hrot : ∀ p, (w'.crossingsAt p).map e ~r w.crossingsAt p) :
     w'.closure = w.closure.relabel (crossingBlockEquiv e.symm) e.symm := by

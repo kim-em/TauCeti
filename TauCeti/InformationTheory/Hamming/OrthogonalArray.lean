@@ -8,13 +8,15 @@ module
 public import TauCeti.InformationTheory.Hamming.Junta
 import TauCeti.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Cylinder counts and sums of juntas
 
-For words on a finite alphabet and `t` at most the word length, matching a scaled counting measure
-on cylinders that fix `t` coordinates is equivalent to matching it on every function in the
-`t`-junta space. This is the cylinder-indicator step in the characterization of Hamming-scheme
-designs by orthogonal arrays (Martin and Tanaka, *Commutative association schemes*, Example 5.2).
+For words on a finite alphabet and $`t` at most the word length, matching a scaled counting measure
+on cylinders that fix $`t` coordinates is equivalent to matching it on every function in the
+$`t`-junta space. This is the cylinder-indicator step in the characterization of Hamming-scheme
+designs by orthogonal arrays (Martin and Tanaka, _Commutative association schemes_, Example 5.2).
 -/
 
 public section
@@ -25,9 +27,9 @@ variable {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq
 
 namespace TauCeti
 
-/-- Matching the full-space sum up to a common factor for all functions in the `t`-junta
-space is equivalent to matching the cylinder counts for all patterns on exactly `t` coordinates.
-In the real-valued orthogonal array application the factor is the fraction of words in `Y`. -/
+/-- Matching the full-space sum up to a common factor for all functions in the {lean}`t`-junta space
+is equivalent to matching the cylinder counts for all patterns on exactly {lean}`t` coordinates. In
+the real-valued orthogonal array application the factor is the fraction of words in {lean}`Y`. -/
 theorem sum_eq_mul_sum_of_mem_juntaSpan_iff {R : Type*} [Semiring R]
     {t : ℕ} (ht : t ≤ Fintype.card ι) (Y : Finset (ι → α)) (c : R) :
     (∀ f ∈ juntaSpan R (ι := ι) (α := α) t, ∑ x ∈ Y, f x = c * ∑ x, f x) ↔

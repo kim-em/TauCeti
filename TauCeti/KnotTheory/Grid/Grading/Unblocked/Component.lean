@@ -9,54 +9,61 @@ import Mathlib.Tactic.Linarith
 public import TauCeti.KnotTheory.Grid.Grading.Component
 public import TauCeti.KnotTheory.Grid.Grading.Unblocked.MonomialDegree
 public import TauCeti.LinearAlgebra.Graded.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Alexander multigrading of `GC⁻`
+# The Alexander multigrading of $`GC^-`
 
-`Grading/Component.lean` gives a grid diagram one Alexander grading `A_q` of grid states for each
-link component `q`. This file extends them to the unblocked grid complex `GC⁻`.
+{module}`TauCeti.KnotTheory.Grid.Grading.Component` gives a grid diagram one Alexander grading
+$`A_q` of grid states for each link component $`q`. This file extends them to the unblocked grid
+complex $`GC^-`.
 
-The variable `V_c` has multidegree `-e_q` for the component `q` of column `c`, so the monomial
-`V^e · x` has `q`-th Alexander grading `A_q(x) - ∑_{c ∈ q} e_c`
-(`GridDiagram.monomialComponentAlexander`). The unblocked differential counts rectangles with no
-`X`-marking and weights each by the variables of the `O`-markings it covers; such a rectangle
-raises `A_q` by the number of covered `O`-markings of `q`, so the differential preserves every
-component grading (`GridDiagram.unblockedDifferential_mem_componentAlexanderChainMinusPiece`).
+The variable $`V_c` has multidegree $`-e_q` for the component $`q` of column $`c`, so the monomial
+$`V^e \cdot x` has $`q`-th Alexander grading $`A_q(x) - \sum_{c \in q} e_c`
+({forward (full := TauCeti.GridDiagram.monomialComponentAlexander)}`GridDiagram.monomialComponentAlexander`).
+The unblocked differential counts rectangles with no $`X`-marking and weights each by the variables
+of the $`O`-markings it covers; such a rectangle raises $`A_q` by the number of covered
+$`O`-markings of $`q`, so the differential preserves every component grading
+({forward (full := TauCeti.GridDiagram.unblockedDifferential_mem_componentAlexanderChainMinusPiece)}`GridDiagram.unblockedDifferential_mem_componentAlexanderChainMinusPiece`).
 The gradings are rational and, for a link, need not be integers, so the multidegrees are valued in
-`ℚ`.
+$`\mathbb{Q}`.
 
-The pieces and the internal grading are the instance `deg = monomialComponentAlexander` of the
-grading of `GC⁻` by monomial degrees, `GridChainMinus.monomialDegreeGrading`.
+The pieces and the internal grading are the instance $`\operatorname{deg} =`
+{forward}`TauCeti.GridDiagram.monomialComponentAlexander` of the grading of $`GC^-` by monomial
+degrees,
+{name (full := TauCeti.GridChainMinus.monomialDegreeGrading)}`GridChainMinus.monomialDegreeGrading`.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.monomialComponentAlexander`: the Alexander multidegree of a monomial
-  `V^e · x` of `GC⁻`.
-* `TauCeti.GridDiagram.componentAlexanderChainMinusPiece`: the chains of `GC⁻` homogeneous of a
-  given Alexander multidegree.
-* `TauCeti.GridDiagram.componentAlexanderChainMinusGrading`: the Alexander multigrading of `GC⁻`
-  as an internal grading over the coefficient ring.
+* {forward}`TauCeti.GridDiagram.monomialComponentAlexander`: the Alexander multidegree of a monomial
+  $`V^e \cdot x` of $`GC^-`.
+* {forward}`TauCeti.GridDiagram.componentAlexanderChainMinusPiece`: the chains of $`GC^-`
+  homogeneous of a given Alexander multidegree.
+* {forward}`TauCeti.GridDiagram.componentAlexanderChainMinusGrading`: the Alexander multigrading of
+  $`GC^-` as an internal grading over the coefficient ring.
 
 ## Main results
 
-* `TauCeti.GridDiagram.componentAlexander_sub_card_inter_OColumns_eq`: a rectangle with no
-  `X`-marking raises each component grading by the number of covered `O`-markings on it.
-* `TauCeti.GridDiagram.sum_monomialComponentAlexander`: the entries of the multidegree of a
-  monomial add up to its Alexander grading plus the link correction `(ℓ - 1) / 2`.
-* `TauCeti.GridDiagram.unblockedDifferential_mem_componentAlexanderChainMinusPiece`: the unblocked
-  differential preserves the Alexander multidegree.
-* `TauCeti.GridDiagram.X_smul_mem_componentAlexanderChainMinusPiece`: the variable `V_c` lowers
-  the grading of the component of `c` by one and preserves the others.
-* `TauCeti.GridDiagram.iSup_componentAlexanderChainMinusPiece_eq_top`,
-  `TauCeti.GridDiagram.iSupIndep_componentAlexanderChainMinusPiece`: `GC⁻` is the direct sum of its
-  multigraded pieces.
+* {forward}`TauCeti.GridDiagram.componentAlexander_sub_card_inter_OColumns_eq`: a rectangle with no
+  $`X`-marking raises each component grading by the number of covered $`O`-markings on it.
+* {forward}`TauCeti.GridDiagram.sum_monomialComponentAlexander`: the entries of the multidegree of a
+  monomial add up to its Alexander grading plus the link correction $`(\mathcal{l} - 1) / 2`.
+* {forward}`TauCeti.GridDiagram.unblockedDifferential_mem_componentAlexanderChainMinusPiece`: the
+  unblocked differential preserves the Alexander multidegree.
+* {forward}`TauCeti.GridDiagram.X_smul_mem_componentAlexanderChainMinusPiece`: the variable $`V_c`
+  lowers the grading of the component of $`c` by one and preserves the others.
+* {forward}`TauCeti.GridDiagram.iSup_componentAlexanderChainMinusPiece_eq_top`,
+  {forward}`TauCeti.GridDiagram.iSupIndep_componentAlexanderChainMinusPiece`: $`GC^-` is the direct
+  sum of its multigraded pieces.
 
 ## References
 
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), [arXiv:math/0610559](https://arxiv.org/abs/math/0610559), Section 2:
   the Alexander multigrading of the link grid complex.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Section 11.1: the Alexander multigrading of the grid complex of a
   link.
 -/
@@ -73,8 +80,8 @@ variable {n : ℕ} (G : GridDiagram n)
 
 /-! ### Rectangles counted by the unblocked differential -/
 
-/-- The `O`-markings of a component covered by a rectangle are indexed by the covered `O`-columns
-on that component. -/
+/-- The {name}`O`-markings of a component covered by a rectangle are indexed by the covered
+{name}`O`-columns on that component. -/
 theorem card_componentOSet_inter_coveredSquares (q : G.Components) (r : GridRectangle n) :
     (G.componentOSet q ∩ r.coveredSquares).card = (G.componentColumns q ∩ G.OColumns r).card := by
   rw [componentOSet_def, Finset.filter_inter, ← Finset.inter_filter, ← card_OColumnsOfSquares]
@@ -82,9 +89,10 @@ theorem card_componentOSet_inter_coveredSquares (q : G.Components) (r : GridRect
   ext c
   simp [mem_componentColumns, mem_OColumns, and_comm]
 
-/-- A rectangle with no `X`-marking raises the grading of each component by the number of covered
-`O`-markings on it. So, with each variable `V_c` charged `-1` in the grading of the component of
-`c`, the term `V^{O(r)} · y` of `∂⁻ x` has the same component gradings as `x`. -/
+/-- A rectangle with no {name}`X`-marking raises the grading of each component by the number of
+covered {name}`O`-markings on it. So, with each variable $`V_c` charged $`-1` in the grading of the
+component of $`c`, the term $`V^{O(r)} \cdot y` of $`\partial^-(x)` has the same component gradings
+as {lean}`x`. -/
 theorem componentAlexander_sub_card_inter_OColumns_eq (q : G.Components) {x y : GridState n}
     {r : GridRectangleBetween x y} (hr : Disjoint r.toGridRectangle.coveredSquares G.XSet) :
     G.componentAlexander q y -
@@ -99,9 +107,9 @@ theorem componentAlexander_sub_card_inter_OColumns_eq (q : G.Components) {x y : 
 
 /-! ### The Alexander multidegree of a monomial -/
 
-/-- The Alexander multidegree of the monomial `V^e · x` of `GC⁻`: its `q`-th entry is
-`A_q(x) - ∑_{c ∈ q} e_c`, so that the variable `V_c` lowers the grading of the component of `c`
-by one. -/
+/-- The Alexander multidegree of the monomial $`V^e \cdot x` of $`GC^-`: its {lean}`q`-th entry is
+$`A_q(x) - \sum_{c \in q} e_c`, so that the variable $`V_c` lowers the grading of the component of
+$`c` by one. -/
 def monomialComponentAlexander (x : GridState n) (e : Fin n →₀ ℕ) (q : G.Components) : ℚ :=
   G.componentAlexander q x - ∑ c ∈ G.componentColumns q, (e c : ℚ)
 
@@ -120,7 +128,7 @@ theorem monomialComponentAlexander_zero (x : GridState n) :
   simp [monomialComponentAlexander_apply]
 
 /-- The entries of the Alexander multidegree of a monomial add up to its Alexander grading
-`A(x) - |e|`, plus the link correction `(ℓ - 1) / 2`. -/
+$`A(x) - |e|`, plus the link correction $`(\mathcal{l} - 1) / 2`. -/
 theorem sum_monomialComponentAlexander (x : GridState n) (e : Fin n →₀ ℕ) :
     ∑ q, G.monomialComponentAlexander x e q =
       G.alexander x - (e.degree : ℚ) + ((G.componentCount : ℚ) - 1) / 2 := by
@@ -129,8 +137,8 @@ theorem sum_monomialComponentAlexander (x : GridState n) (e : Fin n →₀ ℕ) 
   simp only [monomialComponentAlexander_apply, Finset.sum_sub_distrib, sum_componentAlexander, he]
   ring
 
-/-- Multiplying the monomial `V^e · x` by the variable `V_i` lowers the grading of the component
-of the column `i` by one and preserves the other entries of the multidegree. -/
+/-- Multiplying the monomial $`V^e \cdot x` by the variable $`V_i` lowers the grading of the
+component of the column {lean}`i` by one and preserves the other entries of the multidegree. -/
 theorem monomialComponentAlexander_single_add (x : GridState n) (i : Fin n)
     (e : Fin n →₀ ℕ) :
     G.monomialComponentAlexander x (Finsupp.single i 1 + e) =
@@ -146,7 +154,7 @@ theorem monomialComponentAlexander_single_add (x : GridState n) (i : Fin n)
   · simp [h, Ne.symm h]
 
 /-- Passing along a rectangle counted by the unblocked differential and multiplying by its weight
-`V^{O(r)}` preserves the Alexander multidegree. -/
+$`V^{O(r)}` preserves the Alexander multidegree. -/
 theorem monomialComponentAlexander_add_of_mem_unblockedRectangles {x y : GridState n}
     {r : GridRectangleBetween x y} (hr : r ∈ G.unblockedRectangles x y) (e : Fin n →₀ ℕ) :
     G.monomialComponentAlexander y
@@ -164,16 +172,17 @@ theorem monomialComponentAlexander_add_of_mem_unblockedRectangles {x y : GridSta
     Finset.sum_add_distrib, hO]
   linarith
 
-/-- The chains of `GC⁻` homogeneous of Alexander multidegree `a`: those all of whose monomials
-`V^e · x` have multidegree `a`.
+/-- The chains of $`GC^-` homogeneous of Alexander multidegree {lean}`a`: those all of whose
+monomials $`V^e \cdot x` have multidegree {lean}`a`.
 
-The variables move the multidegree, so this is a submodule over the coefficient ring `R` only. -/
+The variables move the multidegree, so this is a submodule over the coefficient ring {lean}`R` only.
+-/
 noncomputable def componentAlexanderChainMinusPiece (R : Type*) [CommSemiring R]
     (a : G.Components → ℚ) : Submodule R (GridChainMinus R n) :=
   GridChainMinus.monomialDegreePiece R G.monomialComponentAlexander a
 
-/-- A chain of `GC⁻` is homogeneous of Alexander multidegree `a` exactly when every monomial
-occurring in it has multidegree `a`. -/
+/-- A chain of $`GC^-` is homogeneous of Alexander multidegree {lean}`a` exactly when every monomial
+occurring in it has multidegree {lean}`a`. -/
 @[simp]
 theorem mem_componentAlexanderChainMinusPiece {R : Type*} [CommSemiring R]
     {a : G.Components → ℚ} {c : GridChainMinus R n} :
@@ -181,14 +190,14 @@ theorem mem_componentAlexanderChainMinusPiece {R : Type*} [CommSemiring R]
       ∀ x : GridState n, ∀ e ∈ (c x).support, G.monomialComponentAlexander x e = a :=
   GridChainMinus.mem_monomialDegreePiece
 
-/-- A single monomial `V^e · x` is homogeneous of its own Alexander multidegree. -/
+/-- A single monomial $`V^e \cdot x` is homogeneous of its own Alexander multidegree. -/
 theorem single_monomial_mem_componentAlexanderChainMinusPiece (R : Type*) [CommSemiring R]
     (x : GridState n) (e : Fin n →₀ ℕ) (b : R) :
     Finsupp.single x (monomial e b) ∈
       G.componentAlexanderChainMinusPiece R (G.monomialComponentAlexander x e) :=
   GridChainMinus.single_monomial_mem_monomialDegreePiece R G.monomialComponentAlexander x e b
 
-/-- **The unblocked grid differential preserves the Alexander multidegree.** -/
+/-- *The unblocked grid differential preserves the Alexander multidegree.* -/
 theorem unblockedDifferential_mem_componentAlexanderChainMinusPiece {R : Type*} [CommSemiring R]
     {a : G.Components → ℚ} {c : GridChainMinus R n}
     (hc : c ∈ G.componentAlexanderChainMinusPiece R a) :
@@ -196,7 +205,7 @@ theorem unblockedDifferential_mem_componentAlexanderChainMinusPiece {R : Type*} 
   G.unblockedDifferential_mem_monomialDegreePiece (φ := id)
     (fun _ _ _ hr e => G.monomialComponentAlexander_add_of_mem_unblockedRectangles hr e) hc
 
-/-- The unblocked grid differential maps each Alexander multigraded piece of `GC⁻` into itself. -/
+/-- The unblocked grid differential maps each Alexander multigraded piece of $`GC^-` into itself. -/
 theorem map_unblockedDifferential_componentAlexanderChainMinusPiece_le (R : Type*)
     [CommSemiring R] (a : G.Components → ℚ) :
     Submodule.map ((G.unblockedDifferential R).restrictScalars R)
@@ -205,7 +214,7 @@ theorem map_unblockedDifferential_componentAlexanderChainMinusPiece_le (R : Type
   rintro _ ⟨c, hc, rfl⟩
   exact G.unblockedDifferential_mem_componentAlexanderChainMinusPiece hc
 
-/-- **The variable `V_i` has multidegree `-e_q`** for the component `q` of the column `i`:
+/-- *The variable $`V_i` has multidegree $`-e_q`* for the component $`q` of the column {lean}`i`:
 multiplying a homogeneous chain by it lowers the grading of that component by one and preserves
 the others. -/
 theorem X_smul_mem_componentAlexanderChainMinusPiece {R : Type*} [CommSemiring R] (i : Fin n)
@@ -218,27 +227,27 @@ theorem X_smul_mem_componentAlexanderChainMinusPiece {R : Type*} [CommSemiring R
     (fun x e => G.monomialComponentAlexander_single_add x i e) hc
   rwa [← MvPolynomial.X] at h
 
-/-! ### `GC⁻` is the direct sum of its multigraded pieces -/
+/-! ### $`GC^-` is the direct sum of its multigraded pieces -/
 
-/-- The multigraded pieces of `GC⁻` span it: every chain is a finite sum of monomial multiples of
+/-- The multigraded pieces of $`GC^-` span it: every chain is a finite sum of monomial multiples of
 grid-state generators. -/
 theorem iSup_componentAlexanderChainMinusPiece_eq_top (R : Type*) [CommSemiring R] :
     ⨆ a, G.componentAlexanderChainMinusPiece R a = ⊤ :=
   GridChainMinus.iSup_monomialDegreePiece_eq_top R G.monomialComponentAlexander
 
-/-- The multigraded pieces of `GC⁻` are independent: every monomial of a chain has exactly one
+/-- The multigraded pieces of $`GC^-` are independent: every monomial of a chain has exactly one
 Alexander multidegree. -/
 theorem iSupIndep_componentAlexanderChainMinusPiece (R : Type*) [CommSemiring R] :
     iSupIndep (G.componentAlexanderChainMinusPiece R) :=
   GridChainMinus.iSupIndep_monomialDegreePiece R G.monomialComponentAlexander
 
-/-- **The Alexander multigrading of `GC⁻`**: the unblocked grid chain module is the internal direct
-sum of its multigraded pieces, as a module over the coefficient ring `R`. -/
+/-- *The Alexander multigrading of $`GC^-`*: the unblocked grid chain module is the internal direct
+sum of its multigraded pieces, as a module over the coefficient ring {lean}`R`. -/
 noncomputable def componentAlexanderChainMinusGrading (R : Type*) [CommRing R] :
     InternalGrading R (GridChainMinus R n) (G.Components → ℚ) :=
   GridChainMinus.monomialDegreeGrading R G.monomialComponentAlexander
 
-/-- The pieces of the Alexander multigrading of `GC⁻` are its multigraded pieces. -/
+/-- The pieces of the Alexander multigrading of $`GC^-` are its multigraded pieces. -/
 @[simp]
 theorem componentAlexanderChainMinusGrading_piece (R : Type*) [CommRing R]
     (a : G.Components → ℚ) :

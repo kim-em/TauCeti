@@ -10,68 +10,75 @@ public import Mathlib.Algebra.Ring.NegOnePow
 import TauCeti.GroupTheory.Perm.Inversion
 public import TauCeti.KnotTheory.Grid.Diagram.Components
 public import TauCeti.KnotTheory.Grid.Grading.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity of the gradings, and integrality of the Alexander grading
 
 The Maslov gradings of a grid diagram are integers, and the Alexander grading
-`A = (M_O - M_X) / 2 - (n - 1) / 2` is a priori only a half-integer. This file computes the parity
-of both Maslov gradings and settles the parity-sensitive question: `A` is an integer exactly when
+$`A = (M_O - M_X) / 2 - (n - 1) / 2` is a priori only a half-integer. This file computes the parity
+of both Maslov gradings and settles the parity-sensitive question: $`A` is an integer exactly when
 the diagram presents an odd number of link components, in particular whenever it presents a knot.
 
-The mechanism is that `(-1)^{M_O(x)}` is, up to a factor depending only on the diagram, the sign
-of the permutation underlying the grid state `x`. Writing `𝕆` for the `O`-marking state,
+The mechanism is that $`(-1)^{M_O(x)}` is, up to a factor depending only on the diagram, the sign
+of the permutation underlying the grid state $`x`. Writing $`\mathbb{O}` for the $`O`-marking state,
 
-`M_O(x) = I(x, x) - JNumCenter(x, 𝕆) + I(𝕆, 𝕆) + 1`,
+$`M_O(x) = I(x, x) - \operatorname{JNumCenter}(x, \mathbb{O}) + I(\mathbb{O}, \mathbb{O}) + 1`,
 
-the two self-pairings are the non-inversion counts of `x` and of `𝕆`, while the mixed term has the
-parity of the grid size. Fibring the mixed count over the columns of `x`, the fibre over `c`
-contributes `n - x(c) + c` up to an even correction. The sums `∑ x(c)` and `∑ c` agree because
-`x` is a permutation, so the whole count is `n²` up to an even correction.
+the two self-pairings are the non-inversion counts of $`x` and of $`\mathbb{O}`, while the mixed
+term has the parity of the grid size. Fibring the mixed count over the columns of $`x`, the fibre
+over $`c` contributes $`n - x(c) + c` up to an even correction. The sums $`\sum x(c)` and $`\sum c`
+agree because $`x` is a permutation, so the whole count is $`n^2` up to an even correction.
 
-Consequently `(-1)^{M_O(x) - M_X(x)}` is independent of `x`: it is the product of the signs of
-the two marking permutations, hence the sign of the component permutation `𝕏⁻¹ ∘ 𝕆`, and equals
-`(-1)^{n + ℓ}` for `ℓ` link components. The normalization shift `n - 1` leaves
-`2 A(x) ≡ ℓ - 1 (mod 2)`.
+Consequently $`(-1)^{M_O(x) - M_X(x)}` is independent of $`x`: it is the product of the signs of the
+two marking permutations, hence the sign of the component permutation
+$`\mathbb{X}^{-1} \circ \mathbb{O}`, and equals $`(-1)^{n + \mathcal{l}}` for $`\mathcal{l}` link
+components. The normalization shift $`n - 1` leaves
+$`2 A(x) \equiv \mathcal{l} - 1 (\operatorname{mod}(2))`.
 
 ## Main definitions
 
-* `TauCeti.OddComponentGridDiagram`: a grid diagram with an odd number of link components.
-* `TauCeti.GridDiagram.IsKnot.toOddComponentGridDiagram`: a knot grid has one, hence an odd
+* {forward}`TauCeti.OddComponentGridDiagram`: a grid diagram with an odd number of link components.
+* {forward}`TauCeti.GridDiagram.IsKnot.toOddComponentGridDiagram`: a knot grid has one, hence an odd
   number of components.
-* `TauCeti.OddComponentGridDiagram.relabelRows`, `TauCeti.OddComponentGridDiagram.relabelColumns`:
-  relabeling keeps the number of link components odd.
-* `TauCeti.OddComponentGridDiagram.swapMarkings`: exchanging the `O`- and `X`-markings keeps the
-  number of link components odd.
-* `TauCeti.OddComponentGridDiagram.alexanderℤ`: the integer Alexander grading.
-* `TauCeti.OddComponentGridDiagram.bidegree`: the (`O`-Maslov, Alexander) degree of a grid state.
-* `TauCeti.OddComponentGridDiagram.alexanderSupport`: the Alexander degrees occupied by grid
-  states.
-* `TauCeti.OddComponentGridDiagram.maslovSupport`: the Maslov degrees occupied in a fixed
+* {forward}`TauCeti.OddComponentGridDiagram.relabelRows`,
+  {forward}`TauCeti.OddComponentGridDiagram.relabelColumns`: relabeling keeps the number of link
+  components odd.
+* {forward}`TauCeti.OddComponentGridDiagram.swapMarkings`: exchanging the $`O`- and $`X`-markings
+  keeps the number of link components odd.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderℤ`: the integer Alexander grading.
+* {forward}`TauCeti.OddComponentGridDiagram.bidegree`: the ($`O`-Maslov, Alexander) degree of a grid
+  state.
+* {forward}`TauCeti.OddComponentGridDiagram.alexanderSupport`: the Alexander degrees occupied by
+  grid states.
+* {forward}`TauCeti.OddComponentGridDiagram.maslovSupport`: the Maslov degrees occupied in a fixed
   Alexander degree.
 
 ## Main results
 
-* `TauCeti.GridState.even_JNumCenter_pointSet_add`: the marking-pairing numerator of two grid
-  states has the parity of the grid size.
-* `TauCeti.GridDiagram.negOnePow_maslovOℤ`, `TauCeti.GridDiagram.negOnePow_maslovXℤ`: the parity
-  of a Maslov grading is the sign of the state times the sign of the marking permutation,
-  corrected by the grid-size factor `((n : ℤ) + 1).negOnePow`.
-* `TauCeti.GridDiagram.negOnePow_alexanderTwoℤ`: twice the Alexander grading has the parity of
-  the number of link components minus one.
-* `TauCeti.GridDiagram.even_alexanderTwoℤ_iff`: the Alexander grading is an integer exactly when
-  the number of link components is odd.
-* `TauCeti.GridDiagram.alexander_exists_int_iff`: the direct integrality characterization.
-* `TauCeti.GridDiagram.alexander_exists_int_of_isKnot`: the Alexander grading of a knot grid is
-  an integer.
-* `TauCeti.OddComponentGridDiagram.bidegree_swapMarkings`: exchanging the markings moves the
-  bidegree `(m, a)` of a grid state to `(m - 2a - (n - 1), -a - (n - 1))`.
+* {forward}`TauCeti.GridState.even_JNumCenter_pointSet_add`: the marking-pairing numerator of two
+  grid states has the parity of the grid size.
+* {forward}`TauCeti.GridDiagram.negOnePow_maslovOℤ`,
+  {forward}`TauCeti.GridDiagram.negOnePow_maslovXℤ`: the parity of a Maslov grading is the sign of
+  the state times the sign of the marking permutation, corrected by the grid-size factor
+  {forward_lean}`((n : ℤ) + 1).negOnePow`.
+* {forward}`TauCeti.GridDiagram.negOnePow_alexanderTwoℤ`: twice the Alexander grading has the parity
+  of the number of link components minus one.
+* {forward}`TauCeti.GridDiagram.even_alexanderTwoℤ_iff`: the Alexander grading is an integer exactly
+  when the number of link components is odd.
+* {forward}`TauCeti.GridDiagram.alexander_exists_int_iff`: the direct integrality characterization.
+* {forward}`TauCeti.GridDiagram.alexander_exists_int_of_isKnot`: the Alexander grading of a knot
+  grid is an integer.
+* {forward}`TauCeti.OddComponentGridDiagram.bidegree_swapMarkings`: exchanging the markings moves
+  the bidegree $`(m, a)` of a grid state to $`(m - 2a - (n - 1), -a - (n - 1))`.
 
 ## References
 
-Integrality of `A` on a knot diagram, and the half-integer shift for an even number of components,
-are from Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*, Chapter 4.3. The Lean proof
-is adapted from Tau Ceti split-branch commit `05c2722248`.
+Integrality of $`A` on a knot diagram, and the half-integer shift for an even number of components,
+are from Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_, Chapter 4.3. The Lean proof
+is adapted from Tau Ceti split-branch commit 05c2722248.
 -/
 
 public section
@@ -84,8 +91,8 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The columns whose marking row is at least `k` split into those at or after `c` and those
-before `c`. -/
+/-- The columns whose marking row is at least {lean}`k` split into those at or after {lean}`c` and
+those before {lean}`c`. -/
 private theorem card_ge_split (y : GridState n) (k c : Fin n) :
     (Finset.univ.filter fun d : Fin n ↦ c ≤ d ∧ k ≤ y d).card
         + (Finset.univ.filter fun d : Fin n ↦ d < c ∧ k ≤ y d).card =
@@ -104,8 +111,8 @@ private theorem card_ge_split (y : GridState n) (k c : Fin n) :
   rw [← e₁, ← e₂]
   exact Finset.card_filter_add_card_filter_not _
 
-/-- There are `n - k` columns whose marking row is at least `k`, because the rows of a grid state
-run over every row exactly once. -/
+/-- There are $`n - k` columns whose marking row is at least {lean}`k`, because the rows of a grid
+state run over every row exactly once. -/
 private theorem card_ge_add_val (y : GridState n) (k : Fin n) :
     (Finset.univ.filter fun d : Fin n ↦ k ≤ y d).card + (k : ℕ) = n := by
   classical
@@ -120,8 +127,8 @@ private theorem card_ge_add_val (y : GridState n) (k : Fin n) :
   rw [hcomp, hIci, Fin.card_Ici]
   omega
 
-/-- The columns before `c` split according to whether their marking row lies below the row `x c`
-occupied by the grid state. -/
+/-- The columns before {lean}`c` split according to whether their marking row lies below the row
+{lean}`x c` occupied by the grid state. -/
 private theorem card_lt_split (x y : GridState n) (c : Fin n) :
     (Finset.univ.filter fun d : Fin n ↦ d < c ∧ y d < x c).card
         + (Finset.univ.filter fun d : Fin n ↦ d < c ∧ x c ≤ y d).card = (c : ℕ) := by
@@ -139,7 +146,7 @@ private theorem card_lt_split (x y : GridState n) (c : Fin n) :
     simp
   rw [← e₁, ← e₂, Finset.card_filter_add_card_filter_not, hIio, Fin.card_Iio]
 
-/-- The marking-pairing numerator of two grid states differs from `n²` by an even amount. -/
+/-- The marking-pairing numerator of two grid states differs from $`n^2` by an even amount. -/
 private theorem JNumCenter_pointSet_add_two_mul_eq (x y : GridState n) :
     GridPoint.JNumCenter x.pointSet y.pointSet
         + 2 * ∑ c : Fin n,
@@ -193,13 +200,13 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- `(-1)` to a natural power, as the `negOnePow` of the corresponding integer. -/
+/-- $`(-1)` to a natural power, as the {name}`Int.negOnePow` of the corresponding integer. -/
 private theorem neg_one_pow_eq_negOnePow (m : ℕ) :
     (-1 : ℤˣ) ^ m = ((m : ℕ) : ℤ).negOnePow := by
   rw [Int.negOnePow_def, zpow_natCast]
 
-/-- The parity of the `O`-Maslov grading is the sign of the state permutation, corrected by the
-sign of the `O`-marking permutation and by the grid size. -/
+/-- The parity of the {name}`O`-Maslov grading is the sign of the state permutation, corrected by
+the sign of the {name}`O`-marking permutation and by the grid size. -/
 theorem negOnePow_maslovOℤ (x : GridState n) :
     (G.maslovOℤ x).negOnePow =
       Equiv.Perm.sign x.toPerm * Equiv.Perm.sign G.O.toPerm * ((n : ℤ) + 1).negOnePow := by
@@ -234,7 +241,8 @@ theorem negOnePow_maslovOℤ (x : GridState n) :
     ← neg_one_pow_eq_negOnePow, ← Finset.inversions_univ, ← Finset.inversions_univ,
     ← sign_eq_neg_one_pow_card_inversion, ← sign_eq_neg_one_pow_card_inversion]
 
-/-- The parity of the `X`-Maslov grading is the analogous expression using the `X` markings. -/
+/-- The parity of the {name}`X`-Maslov grading is the analogous expression using the {name}`X`
+markings. -/
 theorem negOnePow_maslovXℤ (x : GridState n) :
     (G.maslovXℤ x).negOnePow =
       Equiv.Perm.sign x.toPerm * Equiv.Perm.sign G.X.toPerm * ((n : ℤ) + 1).negOnePow := by
@@ -242,7 +250,7 @@ theorem negOnePow_maslovXℤ (x : GridState n) :
   rwa [maslovOℤ_swapMarkings, swapMarkings_O] at h
 
 /-- The signs of the marking permutations multiply to the sign of the component permutation,
-which is `(-1)` to the grid size plus the number of link components. -/
+which is $`(-1)` to the grid size plus the number of link components. -/
 theorem sign_O_mul_sign_X :
     Equiv.Perm.sign G.O.toPerm * Equiv.Perm.sign G.X.toPerm =
       ((n : ℤ) + G.componentCount).negOnePow := by
@@ -311,7 +319,7 @@ theorem even_alexanderTwoℤ_of_isKnot (hG : G.IsKnot) (x : GridState n) :
   rw [even_alexanderTwoℤ_iff, h₁]
   exact odd_one
 
-/-- **The Alexander grading of a knot grid diagram is an integer.** -/
+/-- *The Alexander grading of a knot grid diagram is an integer.* -/
 theorem alexander_exists_int_of_isKnot (hG : G.IsKnot) (x : GridState n) :
     ∃ a : ℤ, G.alexander x = (a : ℚ) := by
   rw [G.alexander_exists_int_iff]
@@ -332,7 +340,7 @@ variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
 abbrev toOddComponentGridDiagram : OddComponentGridDiagram n :=
   ⟨G, by rw [G.isKnot_def.mp hG]; exact odd_one⟩
 
-/-- The underlying grid diagram of `hG.toOddComponentGridDiagram` is `G`. -/
+/-- The underlying grid diagram of {lean}`hG.toOddComponentGridDiagram` is {lean}`G`. -/
 @[simp]
 theorem val_toOddComponentGridDiagram : hG.toOddComponentGridDiagram.val = G :=
   (rfl)
@@ -347,7 +355,7 @@ variable {n : ℕ} (G : OddComponentGridDiagram n)
 def relabelRows (ρ : Equiv.Perm (Fin n)) : OddComponentGridDiagram n :=
   ⟨G.val.relabelRows ρ, by rw [GridDiagram.componentCount_relabelRows]; exact G.property⟩
 
-/-- The underlying grid diagram of `G.relabelRows ρ` is the row-relabeled diagram. -/
+/-- The underlying grid diagram of {lean}`G.relabelRows ρ` is the row-relabeled diagram. -/
 @[simp]
 theorem val_relabelRows (ρ : Equiv.Perm (Fin n)) : (G.relabelRows ρ).val = G.val.relabelRows ρ :=
   (rfl)
@@ -356,7 +364,7 @@ theorem val_relabelRows (ρ : Equiv.Perm (Fin n)) : (G.relabelRows ρ).val = G.v
 def relabelColumns (κ : Equiv.Perm (Fin n)) : OddComponentGridDiagram n :=
   ⟨G.val.relabelColumns κ, by rw [GridDiagram.componentCount_relabelColumns]; exact G.property⟩
 
-/-- The underlying grid diagram of `G.relabelColumns κ` is the column-relabeled diagram. -/
+/-- The underlying grid diagram of {lean}`G.relabelColumns κ` is the column-relabeled diagram. -/
 @[simp]
 theorem val_relabelColumns (κ : Equiv.Perm (Fin n)) :
     (G.relabelColumns κ).val = G.val.relabelColumns κ :=
@@ -390,7 +398,7 @@ theorem val_transpose : G.transpose.val = G.val.transpose :=
 theorem transpose_transpose : G.transpose.transpose = G :=
   Subtype.ext G.val.transpose_transpose
 
-/-- The `O`/`X` marking swap of a diagram with an odd number of components. -/
+/-- The $`O`/$`X` marking swap of a diagram with an odd number of components. -/
 abbrev swapMarkings : OddComponentGridDiagram n :=
   ⟨G.val.swapMarkings, by rw [GridDiagram.componentCount_swapMarkings]; exact G.property⟩
 
@@ -444,11 +452,11 @@ theorem alexander_eq_intCast (x : GridState n) :
   push_cast at htwo
   linarith
 
-/-- The (`O`-Maslov, Alexander) bidegree of a grid state. -/
+/-- The ($`O`-Maslov, Alexander) bidegree of a grid state. -/
 def bidegree (x : GridState n) : ℤ × ℤ :=
   (G.val.maslovOℤ x, G.alexanderℤ x)
 
-/-- The first component of the grid bidegree is the integer `O`-Maslov grading. -/
+/-- The first component of the grid bidegree is the integer $`O`-Maslov grading. -/
 @[simp]
 theorem bidegree_fst (x : GridState n) : (G.bidegree x).1 = G.val.maslovOℤ x :=
   by rw [bidegree]
@@ -458,7 +466,7 @@ theorem bidegree_fst (x : GridState n) : (G.bidegree x).1 = G.val.maslovOℤ x :
 theorem bidegree_snd (x : GridState n) : (G.bidegree x).2 = G.alexanderℤ x :=
   by rw [bidegree]
 
-/-- Diagonal reflection preserves the `(O-Maslov, Alexander)` bidegree of a grid state. -/
+/-- Diagonal reflection preserves the ($`O`-Maslov, Alexander) bidegree of a grid state. -/
 @[simp]
 theorem bidegree_transpose (x : GridState n) :
     G.transpose.bidegree x.transpose = G.bidegree x := by
@@ -467,7 +475,7 @@ theorem bidegree_transpose (x : GridState n) :
   · rw [bidegree_snd, bidegree_snd, alexanderℤ_transpose]
 
 /-- The marking swap negates the integer Alexander grading, up to the normalization shift:
-`A_swap(x) = -A(x) - (n - 1)`. -/
+$`A_{\operatorname{swap}}(x) = -A(x) - (n - 1)`. -/
 @[simp]
 theorem alexanderℤ_swapMarkings (x : GridState n) :
     G.swapMarkings.alexanderℤ x = -G.alexanderℤ x - ((n : ℤ) - 1) := by
@@ -475,8 +483,8 @@ theorem alexanderℤ_swapMarkings (x : GridState n) :
   rw [val_swapMarkings, GridDiagram.alexanderTwoℤ_swapMarkings, ← G.two_mul_alexanderℤ x] at h
   omega
 
-/-- The marking swap sends the `(O-Maslov, Alexander)` bidegree `(m, a)` of a grid state to
-`(m - 2a - (n - 1), -a - (n - 1))`: its `O`-Maslov grading is the `X`-Maslov grading of the
+/-- The marking swap sends the ($`O`-Maslov, Alexander) bidegree $`(m, a)` of a grid state to
+$`(m - 2a - (n - 1), -a - (n - 1))`: its $`O`-Maslov grading is the $`X`-Maslov grading of the
 original diagram. -/
 theorem bidegree_swapMarkings (x : GridState n) :
     G.swapMarkings.bidegree x =
@@ -515,12 +523,12 @@ theorem mem_alexanderSupport_iff (a : ℤ) :
   · rintro ⟨x, rfl⟩
     exact ⟨G.bidegree x, ⟨x, rfl⟩, G.bidegree_snd x⟩
 
-/-- The `O`-Maslov degrees occupied by the grid states of a fixed Alexander degree. -/
+/-- The $`O`-Maslov degrees occupied by the grid states of a fixed Alexander degree. -/
 noncomputable def maslovSupport (a : ℤ) : Finset ℤ :=
   (G.bidegreeSupport.filter fun g ↦ g.2 = a).image Prod.fst
 
-/-- A Maslov degree is occupied in Alexander degree `a` exactly when some grid state has
-bidegree `(m, a)`. -/
+/-- A Maslov degree is occupied in Alexander degree {lean}`a` exactly when some grid state has
+bidegree $`(m, a)`. -/
 @[simp]
 theorem mem_maslovSupport_iff (a m : ℤ) :
     m ∈ G.maslovSupport a ↔ ∃ x : GridState n, G.bidegree x = (m, a) := by
@@ -537,20 +545,20 @@ namespace GridDiagram.IsKnot
 
 variable {n : ℕ} {G : GridDiagram n} (hG : G.IsKnot)
 
-/-- Half-turning the odd-component diagram of a knot grid equals that of `G.rotate`. -/
+/-- Half-turning the odd-component diagram of a knot grid equals that of {lean}`G.rotate`. -/
 theorem rotate_toOddComponentGridDiagram :
     hG.toOddComponentGridDiagram.rotate =
       (G.isKnot_rotate.mpr hG).toOddComponentGridDiagram :=
   Subtype.ext (by rw [OddComponentGridDiagram.val_rotate, val_toOddComponentGridDiagram])
 
-/-- Reflecting the odd-component diagram of a knot grid equals that of `G.transpose`. -/
+/-- Reflecting the odd-component diagram of a knot grid equals that of {lean}`G.transpose`. -/
 theorem transpose_toOddComponentGridDiagram :
     hG.toOddComponentGridDiagram.transpose =
       (G.isKnot_transpose.mpr hG).toOddComponentGridDiagram :=
   Subtype.ext (by rw [OddComponentGridDiagram.val_transpose, val_toOddComponentGridDiagram])
 
 /-- Swapping the markings of the odd-component diagram of a knot grid gives that of
-`G.swapMarkings`. -/
+{lean}`G.swapMarkings`. -/
 theorem swapMarkings_toOddComponentGridDiagram :
     hG.toOddComponentGridDiagram.swapMarkings =
       (G.isKnot_swapMarkings.mpr hG).toOddComponentGridDiagram :=

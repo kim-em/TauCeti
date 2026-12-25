@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Initial
 public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Terminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recutting two-step grid rectangle decompositions with a mixed common side
@@ -14,20 +17,22 @@ public import TauCeti.KnotTheory.Grid.Differential.Square.Recut.Terminal
 Two composable empty rectangles sharing exactly one side column form an L-shaped domain with a
 second cut uniquely characterized by its computed side rows and row configuration. The cases where
 the common column is initial for both rectangles or terminal for both are handled in
-`Recut.Initial` and `Recut.Terminal`. This file treats the two remaining orientations: the common
-column is initial for one rectangle and terminal for the other.
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Initial` and
+{module}`TauCeti.KnotTheory.Grid.Differential.Square.Recut.Terminal`. This file treats the two
+remaining orientations: the common column is initial for one rectangle and terminal for the other.
 
 Diagonal reflection turns either mixed column orientation into one of the same-side orientations.
-Reflecting its recut back gives the required second decomposition. Accordingly, its side *rows*
+Reflecting its recut back gives the required second decomposition. Accordingly, its side _rows_
 rather than its side columns are computed explicitly. The reflected domain is still a repartition,
 so the new rectangles cover the same squares as the old ones.
 
 ## Main results
 
-* `TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_left_eq_right` and
-  `exists_isRepartition_of_isEmpty_of_right_eq_left`: the two mixed common-side configurations
-  admit recuts through different intermediate states, uniquely characterized by their computed
-  side rows and row configurations, with both new rectangles empty.
+* {forward}`TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_left_eq_right` and
+  {forward (full := TauCeti.GridRectangleDecomposition.exists_isRepartition_of_isEmpty_of_right_eq_left)}`exists_isRepartition_of_isEmpty_of_right_eq_left`:
+  the two mixed common-side configurations admit recuts through different intermediate states,
+  uniquely characterized by their computed side rows and row configurations, with both new
+  rectangles empty.
 
 ## References
 

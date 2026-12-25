@@ -8,46 +8,51 @@ module
 public import TauCeti.KnotTheory.Grid.Differential.Square.Zero
 public import TauCeti.KnotTheory.Grid.SignAssignment.Basic
 public import TauCeti.LinearAlgebra.Finsupp.SignReversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed unblocked grid complex
 
-Given a sign assignment `S` for grid states of size `n`, the *signed* unblocked differential of a
-grid diagram counts each empty `X`-avoiding rectangle `r` from `x` to `y` with the sign `S(r)`:
+Given a sign assignment $`S` for grid states of size $`n`, the _signed_ unblocked differential of a
+grid diagram counts each empty $`X`-avoiding rectangle $`r` from $`x` to $`y` with the sign $`S(r)`:
 
-`∂⁻_S x = ∑_y ∑_r S(r) V^{O(r)} · y`.
+$`\partial^-_S x = \sum_y \sum_r S(r) V^{O(r)} \cdot y`.
 
-It is defined over the polynomial ring `R[V₀, …, V_{n-1}]` for an arbitrary commutative ring `R`,
-and it squares to zero there: the juxtaposition argument pairs the two-step terms of `∂⁻_S ∘ ∂⁻_S`
-off two by two, the two terms of a pair cover the same domain, so they have equal weights and, by
-the square rule, opposite signs. The annular two-step terms cover an `X`-marking and are not
-counted at all, so the annulus rules are not needed here.
+It is defined over the polynomial ring $`R[V_0, \ldots, V_{n-1}]` for an arbitrary commutative ring
+$`R`, and it squares to zero there: the juxtaposition argument pairs the two-step terms of
+$`\partial^-_S \circ \partial^-_S` off two by two, the two terms of a pair cover the same domain, so
+they have equal weights and, by the square rule, opposite signs. The annular two-step terms cover an
+$`X`-marking and are not counted at all, so the annulus rules are not needed here.
 
-In characteristic two every sign is `1`, and the signed differential is the unblocked differential
-`TauCeti.GridDiagram.unblockedDifferential`. Changing the sign assignment by a gauge `f`
-conjugates the signed differential by the diagonal automorphism `x ↦ f(x) x` of `GC⁻`, the sign
-change `Finsupp.signEquiv` by `f`, so the signed complexes of gauge-equivalent sign assignments are
-isomorphic.
+In characteristic two every sign is $`1`, and the signed differential is the unblocked differential
+{name}`TauCeti.GridDiagram.unblockedDifferential`. Changing the sign assignment by a gauge $`f`
+conjugates the signed differential by the diagonal automorphism $`x \mapsto f(x) x` of $`GC^-`, the
+sign change {name}`Finsupp.signEquiv` by $`f`, so the signed complexes of gauge-equivalent sign
+assignments are isomorphic.
 
 ## Main definitions
 
-* `TauCeti.GridDiagram.signedUnblockedCoefficient`: the matrix coefficient of `∂⁻_S`.
-* `TauCeti.GridDiagram.signedUnblockedDifferential`: the signed unblocked differential `∂⁻_S`.
+* {forward}`TauCeti.GridDiagram.signedUnblockedCoefficient`: the matrix coefficient of
+  $`\partial^-_S`.
+* {forward}`TauCeti.GridDiagram.signedUnblockedDifferential`: the signed unblocked differential
+  $`\partial^-_S`.
 
 ## Main results
 
-* `TauCeti.GridDiagram.signedUnblockedDifferential_comp_self_eq_zero`: `∂⁻_S ∘ ∂⁻_S = 0` over
-  every commutative ring.
-* `TauCeti.GridDiagram.signedUnblockedDifferential_eq_unblockedDifferential`: in characteristic
-  two the signed differential is the unblocked differential.
-* `TauCeti.GridDiagram.signedUnblockedDifferential_gauge`: a gauge transform of the sign
-  assignment conjugates the signed differential by the sign change `Finsupp.signEquiv`.
+* {forward}`TauCeti.GridDiagram.signedUnblockedDifferential_comp_self_eq_zero`:
+  $`\partial^-_S \circ \partial^-_S = 0` over every commutative ring.
+* {forward}`TauCeti.GridDiagram.signedUnblockedDifferential_eq_unblockedDifferential`: in
+  characteristic two the signed differential is the unblocked differential.
+* {forward}`TauCeti.GridDiagram.signedUnblockedDifferential_gauge`: a gauge transform of the sign
+  assignment conjugates the signed differential by the sign change {name}`Finsupp.signEquiv`.
 
 ## References
 
-* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, *On combinatorial link Floer homology*,
+* C. Manolescu, P. Ozsváth, Z. Szabó, D. Thurston, _On combinatorial link Floer homology_,
   Geom. Topol. 11 (2007), Section 4: the complex with signs.
-* P. Ozsváth, A. Stipsicz, Z. Szabó, *Grid Homology for Knots and Links*, AMS Mathematical Surveys
+* P. Ozsváth, A. Stipsicz, Z. Szabó, _Grid Homology for Knots and Links_, AMS Mathematical Surveys
   and Monographs 208, 2015, Chapter 15: grid homology with integer coefficients.
 -/
 
@@ -63,8 +68,9 @@ variable {n : ℕ} (G : GridDiagram n) (S : GridSignAssignment n) (R : Type*) [C
 
 /-! ### The signed differential -/
 
-/-- The matrix coefficient of the signed unblocked differential from `x` to `y`: the signed sum of
-the weights of the empty rectangles from `x` to `y` that carry no `X`-marking. -/
+/-- The matrix coefficient of the signed unblocked differential from {lean}`x` to {lean}`y`: the
+signed sum of the weights of the empty rectangles from {lean}`x` to {lean}`y` that carry no
+{name}`X`-marking. -/
 noncomputable def signedUnblockedCoefficient (x y : GridState n) : MvPolynomial (Fin n) R :=
   ∑ r ∈ G.unblockedRectangles x y, (S.signOf r : ℤ) • G.OMonomial R r.toGridRectangle
 
@@ -80,14 +86,14 @@ theorem signedUnblockedCoefficient_self (x : GridState n) :
     G.signedUnblockedCoefficient S R x x = 0 := by
   rw [signedUnblockedCoefficient_def, unblockedRectangles_self, Finset.sum_empty]
 
-/-- The signed unblocked differential `∂⁻_S` of a grid diagram, for the sign assignment `S`, as a
-linear map on `GC⁻` over the polynomial ring. -/
+/-- The signed unblocked differential $`\partial^-_S` of a grid diagram, for the sign assignment
+{lean}`S`, as a linear map on $`GC^-` over the polynomial ring. -/
 noncomputable def signedUnblockedDifferential :
     GridChainMinus R n →ₗ[MvPolynomial (Fin n) R] GridChainMinus R n :=
   GridChain.matrixMap R (G.signedUnblockedCoefficient S R)
 
-/-- The `y`-coefficient of the signed differential of the generator `x` is the signed matrix
-coefficient. -/
+/-- The {lean}`y`-coefficient of the signed differential of the generator {lean}`x` is the signed
+matrix coefficient. -/
 theorem signedUnblockedDifferential_single_apply (x y : GridState n) :
     G.signedUnblockedDifferential S R (Finsupp.single x 1) y =
       G.signedUnblockedCoefficient S R x y := by
@@ -100,7 +106,7 @@ theorem signedUnblockedDifferential_apply_apply (c : GridChainMinus R n) (y : Gr
       c.sum fun x a => a * G.signedUnblockedCoefficient S R x y :=
   GridChain.matrixMap_apply_apply R _ c y
 
-/-- The matrix of the square of the signed differential: its `(x, z)` entry is the sum over
+/-- The matrix of the square of the signed differential: its $`(x, z)` entry is the sum over
 intermediate grid states of the products of the two matrix coefficients. -/
 theorem signedUnblockedDifferential_sq_single_apply (x z : GridState n) :
     G.signedUnblockedDifferential S R (G.signedUnblockedDifferential S R (Finsupp.single x 1)) z =
@@ -183,7 +189,7 @@ theorem signedUnblockedDifferential_comp_self_eq_zero :
 
 /-! ### Characteristic two -/
 
-/-- In characteristic two every sign is `1`, so the signed matrix coefficient is the unblocked
+/-- In characteristic two every sign is $`1`, so the signed matrix coefficient is the unblocked
 one. -/
 theorem signedUnblockedCoefficient_eq_unblockedCoefficient [CharP R 2] (x y : GridState n) :
     G.signedUnblockedCoefficient S R x y = G.unblockedCoefficient R x y := by
@@ -204,7 +210,8 @@ theorem signedUnblockedDifferential_eq_unblockedDifferential [CharP R 2] :
 
 /-! ### Gauge transforms -/
 
-/-- A gauge transform multiplies the signed matrix coefficient from `x` to `y` by `f x * f y`. -/
+/-- A gauge transform multiplies the signed matrix coefficient from {lean}`x` to {lean}`y` by
+{lean}`f x * f y`. -/
 theorem signedUnblockedCoefficient_gauge (f : GridState n → ℤˣ) (x y : GridState n) :
     G.signedUnblockedCoefficient (S.gauge f) R x y =
       ((f x * f y : ℤˣ) : ℤ) • G.signedUnblockedCoefficient S R x y := by
@@ -212,8 +219,8 @@ theorem signedUnblockedCoefficient_gauge (f : GridState n → ℤˣ) (x y : Grid
   refine Finset.sum_congr rfl fun r hr => ?_
   rw [S.signOf_gauge f (G.isEmpty_of_mem_unblockedRectangles hr), Units.val_mul, mul_smul]
 
-/-- A gauge transform of the sign assignment by `f` conjugates the signed differential by the
-diagonal automorphism of `GC⁻` multiplying the generator of each grid state `x` by `f x`. In
+/-- A gauge transform of the sign assignment by {lean}`f` conjugates the signed differential by the
+diagonal automorphism of $`GC^-` multiplying the generator of each grid state $`x` by $`f(x)`. In
 particular the signed complexes of gauge-equivalent sign assignments are isomorphic. -/
 theorem signedUnblockedDifferential_gauge (f : GridState n → ℤˣ) :
     G.signedUnblockedDifferential (S.gauge f) R =

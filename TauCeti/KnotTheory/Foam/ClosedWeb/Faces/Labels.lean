@@ -7,10 +7,12 @@ module
 
 public import TauCeti.KnotTheory.Foam.ClosedWeb.Faces.Basic
 
+set_option doc.verso true
+
 /-!
 # Labels and orientations along small web faces
 
-At a vertex with interval labels in `{1,2}`, there are two thin ends and one thick
+At a vertex with interval labels in $`\{1,2\}`, there are two thin ends and one thick
 end. The hypotheses below constrain only the vertices at the relevant face corners.
 Consecutive edges of such a face cannot both be thick. The third end at each corner has
 label four minus the sum of the two boundary labels. Face traversal reverses its agreement
@@ -24,7 +26,7 @@ other vertices of the face, and no assumption about an embedded exterior is made
 
 The web conventions follow Goertz–Marino–Wedrich, *Monoidal 2-categories from foam
 evaluation*, arXiv:2602.11120v1, Definition 3.4. The digon and square configurations
-are used in Carpentier, *From planar graphs to embedded graphs*, arXiv:math/0005128v1,
+are used in Carpentier, _From planar graphs to embedded graphs_, arXiv:math/0005128v1,
 Lemma 2. No foam relation or reduction termination is asserted here.
 -/
 
@@ -34,8 +36,8 @@ namespace TauCeti.LabeledClosedWeb
 
 variable (W : LabeledClosedWeb ℕ)
 
-/-- At a face corner the two boundary labels and the external label are `1,1,2`
-in some order, provided the three labels at that corner lie in `{1,2}`.
+/-- At a face corner the two boundary labels and the external label are $`1,1,2`
+in some order, provided the three labels at that corner lie in $`\{1,2\}`.
 In particular, two consecutive boundary edges cannot both be thick. -/
 theorem face_corner_labels_of_one_or_two (d : W.End)
     (hl : ∀ i : Fin 3,

@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.KnotTheory.Grid.Differential.Support.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-step support for the fully blocked grid differential
 
-This file records the finite support bookkeeping for applying the fully blocked grid
-differential twice. The one-step support theorem says that `∂ x` is supported on the states
-obtained from `x` by one nontrivial column transposition. Applying that theorem again gives a
-small ambient set for `∂ (∂ x)`: the union of the column-swap neighbours of those neighbours.
+This file records the finite support bookkeeping for applying the fully blocked grid differential
+twice. The one-step support theorem says that $`\partial x` is supported on the states obtained from
+$`x` by one nontrivial column transposition. Applying that theorem again gives a small ambient set
+for $`\partial (\partial x)`: the union of the column-swap neighbours of those neighbours.
 
-The `∂² = 0` identity is not asserted here. These lemmas only isolate the finite target set on which
-the rectangle-pairing argument checks cancellation.
+The $`\partial^2 = 0` identity is not asserted here. These lemmas only isolate the finite target set
+on which the rectangle-pairing argument checks cancellation.
 
 ## Main results
 
-* `TauCeti.GridState.twoStepColumnSwapNeighbors`: the states reachable from `x` by two
+* {forward}`TauCeti.GridState.twoStepColumnSwapNeighbors`: the states reachable from $`x` by two
   nontrivial column transpositions.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_support_subset`: the support of
-  `∂ (∂ x)` lies in that two-step neighbour set.
-* `TauCeti.GridDiagram.fullyBlockedDifferential_sq_support_subset_biUnion`: the corresponding
-  support bound for an arbitrary finitely supported chain.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_sq_single_support_subset`: the support of
+  $`\partial (\partial x)` lies in that two-step neighbour set.
+* {forward}`TauCeti.GridDiagram.fullyBlockedDifferential_sq_support_subset_biUnion`: the
+  corresponding support bound for an arbitrary finitely supported chain.
 
 ## References
 
@@ -41,10 +44,10 @@ namespace GridState
 
 variable {n : ℕ}
 
-/-- The grid states reachable from `x` by two nontrivial column transpositions.
+/-- The grid states reachable from {lean}`x` by two nontrivial column transpositions.
 
-This is the finite ambient set for the support of `∂ (∂ x)` before the rectangle-pairing
-argument proves that all of its coefficients cancel. -/
+This is the finite ambient set for the support of $`\partial (\partial x)` before the
+rectangle-pairing argument proves that all of its coefficients cancel. -/
 def twoStepColumnSwapNeighbors (x : GridState n) : Finset (GridState n) :=
   x.columnSwapNeighbors.biUnion fun y => y.columnSwapNeighbors
 
@@ -74,7 +77,7 @@ theorem mem_twoStepColumnSwapNeighbors_iff_exists_swaps {x z : GridState n} :
     · rw [mem_columnSwapNeighbors]
       exact ⟨c, d, hcd, hz⟩
 
-/-- The two-step neighbour set has at most `(n.choose 2) ^ 2` states. -/
+/-- The two-step neighbour set has at most {lean}`(n.choose 2) ^ 2` states. -/
 theorem card_twoStepColumnSwapNeighbors_le (x : GridState n) :
     x.twoStepColumnSwapNeighbors.card ≤ (n.choose 2) ^ 2 := by
   rw [twoStepColumnSwapNeighbors, sq]
@@ -83,7 +86,7 @@ theorem card_twoStepColumnSwapNeighbors_le (x : GridState n) :
       fun y _ => y.card_columnSwapNeighbors.le).trans
     (by rw [x.card_columnSwapNeighbors])
 
-/-- In grid size at most `1`, no state is reachable by two nontrivial column swaps. -/
+/-- In grid size at most $`1`, no state is reachable by two nontrivial column swaps. -/
 theorem twoStepColumnSwapNeighbors_eq_empty_of_le_one (x : GridState n) (hn : n ≤ 1) :
     x.twoStepColumnSwapNeighbors = ∅ := by
   have hchoose : n.choose 2 = 0 := Nat.choose_eq_zero_of_lt (Nat.lt_succ_of_le hn)
@@ -91,13 +94,13 @@ theorem twoStepColumnSwapNeighbors_eq_empty_of_le_one (x : GridState n) (hn : n 
   exact Nat.eq_zero_of_le_zero
     ((x.card_twoStepColumnSwapNeighbors_le).trans (by rw [hchoose, zero_pow (by decide)]))
 
-/-- In grid size `0`, no state is reachable by two nontrivial column swaps. -/
+/-- In grid size $`0`, no state is reachable by two nontrivial column swaps. -/
 @[simp]
 theorem twoStepColumnSwapNeighbors_eq_empty_of_zero (x : GridState 0) :
     x.twoStepColumnSwapNeighbors = ∅ :=
   x.twoStepColumnSwapNeighbors_eq_empty_of_le_one (Nat.zero_le 1)
 
-/-- In grid size `1`, no state is reachable by two nontrivial column swaps. -/
+/-- In grid size $`1`, no state is reachable by two nontrivial column swaps. -/
 @[simp]
 theorem twoStepColumnSwapNeighbors_eq_empty_of_one (x : GridState 1) :
     x.twoStepColumnSwapNeighbors = ∅ :=
@@ -109,8 +112,8 @@ namespace GridDiagram
 
 variable {n : ℕ} (G : GridDiagram n)
 
-/-- The support of `∂ (∂ c)` is contained in the union of the two-step neighbour sets attached
-to the states appearing in the input chain. -/
+/-- The support of $`\partial (\partial c)` is contained in the union of the two-step neighbour sets
+attached to the states appearing in the input chain. -/
 theorem fullyBlockedDifferential_sq_support_subset_biUnion (c : GridChain (ZMod 2) n) :
     (G.fullyBlockedDifferential (G.fullyBlockedDifferential c)).support ⊆
       c.support.biUnion fun x : GridState n => x.twoStepColumnSwapNeighbors := by
@@ -126,7 +129,7 @@ theorem fullyBlockedDifferential_sq_support_subset_biUnion (c : GridChain (ZMod 
   exact ⟨y, hyx, hzy⟩
 
 /-- If a state is not in any two-step neighbour set attached to the input support, its
-coefficient in `∂ (∂ c)` is zero. -/
+coefficient in $`\partial (\partial c)` is zero. -/
 theorem fullyBlockedDifferential_sq_apply_eq_zero_of_notMem_support_biUnion
     (c : GridChain (ZMod 2) n) {z : GridState n}
     (hz : z ∉ c.support.biUnion fun x : GridState n => x.twoStepColumnSwapNeighbors) :
@@ -134,8 +137,8 @@ theorem fullyBlockedDifferential_sq_apply_eq_zero_of_notMem_support_biUnion
   Finsupp.notMem_support_iff.mp fun hsupport =>
     hz (G.fullyBlockedDifferential_sq_support_subset_biUnion c hsupport)
 
-/-- The support of `∂ (∂ c)` has cardinality at most
-`c.support.card * (n.choose 2) ^ 2`. -/
+/-- The support of $`\partial (\partial c)` has cardinality at most
+{lean}`c.support.card * (n.choose 2) ^ 2`. -/
 theorem fullyBlockedDifferential_sq_support_card_le (c : GridChain (ZMod 2) n) :
     (G.fullyBlockedDifferential (G.fullyBlockedDifferential c)).support.card ≤
       c.support.card * (n.choose 2) ^ 2 :=
@@ -144,9 +147,9 @@ theorem fullyBlockedDifferential_sq_support_card_le (c : GridChain (ZMod 2) n) :
       (fun x : GridState n => x.twoStepColumnSwapNeighbors) ((n.choose 2) ^ 2)
       fun x _ => x.card_twoStepColumnSwapNeighbors_le)
 
-/-- The support of `∂ (∂ x)` is contained in the states reachable from `x` by two column
-transpositions. This is the finite search space for the rectangle-pairing proof of `∂² = 0` on
-generators. -/
+/-- The support of $`\partial (\partial x)` is contained in the states reachable from {lean}`x` by
+two column transpositions. This is the finite search space for the rectangle-pairing proof of
+$`\partial^2 = 0` on generators. -/
 theorem fullyBlockedDifferential_sq_single_support_subset (x : GridState n) :
     (G.fullyBlockedDifferential (G.fullyBlockedDifferential (Finsupp.single x 1))).support ⊆
         x.twoStepColumnSwapNeighbors := by
@@ -154,8 +157,8 @@ theorem fullyBlockedDifferential_sq_single_support_subset (x : GridState n) :
   have hz' := G.fullyBlockedDifferential_sq_support_subset_biUnion (Finsupp.single x 1) hz
   simpa using hz'
 
-/-- If a state is not reachable by two column swaps from `x`, its coefficient in
-`∂ (∂ x)` is zero. -/
+/-- If a state is not reachable by two column swaps from {lean}`x`, its coefficient in
+$`\partial (\partial x)` is zero. -/
 theorem fullyBlockedDifferential_sq_single_apply_eq_zero_of_notMem_twoStep
     (x : GridState n) {z : GridState n} (hz : z ∉ x.twoStepColumnSwapNeighbors) :
     G.fullyBlockedDifferential
@@ -163,7 +166,7 @@ theorem fullyBlockedDifferential_sq_single_apply_eq_zero_of_notMem_twoStep
   Finsupp.notMem_support_iff.mp fun hsupport =>
     hz (G.fullyBlockedDifferential_sq_single_support_subset x hsupport)
 
-/-- The support of `∂ (∂ x)` has at most `(n.choose 2) ^ 2` states. -/
+/-- The support of $`\partial (\partial x)` has at most {lean}`(n.choose 2) ^ 2` states. -/
 theorem fullyBlockedDifferential_sq_single_support_card_le (x : GridState n) :
     (G.fullyBlockedDifferential (G.fullyBlockedDifferential (Finsupp.single x 1))).support.card ≤
         (n.choose 2) ^ 2 :=

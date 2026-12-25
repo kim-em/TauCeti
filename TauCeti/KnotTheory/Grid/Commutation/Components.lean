@@ -7,6 +7,9 @@ module
 
 public import TauCeti.KnotTheory.Grid.Commutation.Move
 public import TauCeti.KnotTheory.Grid.Diagram.Components
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Link components under grid commutation
@@ -23,19 +26,19 @@ grid homology attaches pentagon-counting chain maps to the same elementary commu
 
 ## Main results
 
-* `TauCeti.GridDiagram.IsRowCommutation.componentPerm_eq`: row commutation leaves the component
-  permutation unchanged.
-* `TauCeti.GridDiagram.IsColumnCommutation.componentPerm_eq_conj`: column commutation conjugates
-  the component permutation.
-* `TauCeti.GridDiagram.IsCommutation.componentCycleType_eq`: every commutation preserves the
-  multiset of component sizes.
-* `TauCeti.GridDiagram.IsCommutation.componentCount_eq` and
-  `TauCeti.GridDiagram.IsCommutation.isKnot_iff`: every commutation preserves component count and
-  the knot predicate.
+* {forward}`TauCeti.GridDiagram.IsRowCommutation.componentPerm_eq`: row commutation leaves the
+  component permutation unchanged.
+* {forward}`TauCeti.GridDiagram.IsColumnCommutation.componentPerm_eq_conj`: column commutation
+  conjugates the component permutation.
+* {forward}`TauCeti.GridDiagram.IsCommutation.componentCycleType_eq`: every commutation preserves
+  the multiset of component sizes.
+* {forward}`TauCeti.GridDiagram.IsCommutation.componentCount_eq` and
+  {forward}`TauCeti.GridDiagram.IsCommutation.isKnot_iff`: every commutation preserves component
+  count and the knot predicate.
 
 ## References
 
-The grid-move convention follows Ozsváth--Stipsicz--Szabó, *Grid Homology for Knots and Links*,
+The grid-move convention follows Ozsváth--Stipsicz--Szabó, _Grid Homology for Knots and Links_,
 Chapter 3.
 -/
 
